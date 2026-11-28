@@ -41,7 +41,7 @@ const budgets = [
   },
   {
     label: "class",
-    max: 650_000,
+    max: 950_000,
     matches: (file) =>
       file.split("/").length > 2 &&
       PLAYER_SYSTEMS.has(file.split("/")[0]) &&

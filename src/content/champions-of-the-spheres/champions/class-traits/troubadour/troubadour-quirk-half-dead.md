@@ -1,0 +1,10 @@
+---
+id: "troubadour-quirk-half-dead"
+name: "Half Dead"
+className: "troubadour"
+featureId: "troubadour-method-acting"
+tags: ["supernatural"]
+requires: "Monster trope"
+---
+
+You are healed by negative energy and harmed by positive energy. You gain a +4 insight bonus to saves against channeled positive energy.
