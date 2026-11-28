@@ -40,7 +40,10 @@ const diamondBooks = allBooks.filter(b => bookPublisher(b) === 'Diamond Recreati
 const latestFirstParty = latestBook(allBooks, isOfficialPublisher);
 const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst)[0];
 ---
-<WikiPage title="Store — Spheres Wiki">
+<WikiPage
+  title="Store — Spheres Wiki"
+  description="Browse Drop Dead Studios, Diamond Recreational Studios, and third-party Spheres sourcebooks referenced across Spheres Wiki."
+>
 
   <h1 class="page-title">Store</h1>
   <hr class="page-title-rule" />

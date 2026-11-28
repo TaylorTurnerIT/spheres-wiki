@@ -161,4 +161,31 @@ describe("tabbedContentClient (#42)", () => {
     ).toBe(true);
     expect(document.querySelector(".loaded-drawbacks")).toBeNull();
   });
+
+  it("extracts only the data-tab-fragment wrapper from noindex HTML fragment documents (#47)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () =>
+          '<!doctype html><html><head><meta name="robots" content="noindex, nofollow" /><title>Tab</title></head><body><div data-tab-fragment data-pagefind-ignore><div class="loaded-drawbacks">Scoped body</div></div></body></html>',
+      }),
+    );
+
+    initializeTabbedContent();
+    await flush();
+    document
+      .querySelector<HTMLButtonElement>('[data-tab="drawbacks"]')
+      ?.click();
+    await flush();
+
+    const panel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="drawbacks"]',
+    );
+    expect(panel?.querySelector(".loaded-drawbacks")?.textContent).toBe(
+      "Scoped body",
+    );
+    expect(panel?.querySelector("meta")).toBeNull();
+    expect(panel?.querySelector("title")).toBeNull();
+  });
 });

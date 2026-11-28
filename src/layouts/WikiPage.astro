@@ -9,6 +9,8 @@ import SiteFooter from '@/components/SiteFooter.astro';
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
   activeNamespace?: string;
   pagefindIgnore?: boolean;
 }
@@ -16,11 +18,13 @@ interface Props {
 const {
   title,
   description,
+  canonicalPath,
+  noindex = false,
   activeNamespace,
   pagefindIgnore = false,
 } = Astro.props;
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} canonicalPath={canonicalPath} noindex={noindex}>
   <slot name="head" slot="head" />
   <a href="#main-content" class="skip-link">Skip to content</a>
   <SiteHeader />

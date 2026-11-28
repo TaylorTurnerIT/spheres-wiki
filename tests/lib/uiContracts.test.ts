@@ -1,5 +1,11 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { ANNOUNCEMENT } from "../../src/config/site";
+import {
+  CHANGELOG_ENTRIES,
+  LATEST_ANNOUNCEMENT,
+} from "../../src/data/changelog";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
@@ -46,5 +52,69 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const config = readSrc("astro.config.mjs");
     expect(config).toContain("concurrency: 6");
     expect(config).not.toMatch(/incrementalBuild\s*:\s*true/);
+  });
+
+  it("loads Fontsource without postinstall patching and preloads only critical upright Latin faces (#24)", () => {
+    const pkg = readSrc("package.json");
+    const base = readSrc("src/layouts/Base.astro");
+    const fonts = readSrc("src/styles/fonts.css");
+    expect(pkg).not.toContain("patch-fontsource");
+    expect(
+      existsSync(
+        path.resolve(process.cwd(), "scripts", "patch-fontsource.mjs"),
+      ),
+    ).toBe(false);
+    const preloadMatches = base.match(/rel="preload"[^>]*as="font"/g) ?? [];
+    expect(preloadMatches).toHaveLength(3);
+    expect(base).toContain("cinzel-latin-700-normal.woff2?url");
+    expect(base).toContain("crimson-text-latin-400-normal.woff2?url");
+    expect(base).toContain("crimson-text-latin-600-normal.woff2?url");
+    expect(base).not.toContain("italic.woff2?url");
+    expect(fonts).toContain("font-display: optional;");
+    expect(fonts).not.toContain("font-display: block;");
+  });
+
+  it("emits canonical, Open Graph, Twitter, and noindex policy metadata (#47)", () => {
+    const base = readSrc("src/layouts/Base.astro");
+    const tabFragment = readSrc(
+      "src/pages/power/casting-traditions/tabs/[slug].astro",
+    );
+    const robots = readSrc("public/robots.txt");
+    expect(base).toContain('<link rel="canonical" href={canonicalUrl} />');
+    expect(base).toContain('property="og:title"');
+    expect(base).toContain('property="og:url"');
+    expect(base).toContain('name="twitter:card"');
+    expect(base).toContain('name="robots" content="noindex, follow"');
+    expect(tabFragment).toContain('name="robots" content="noindex, nofollow"');
+    expect(tabFragment).toContain("data-tab-fragment");
+    expect(robots).toContain(
+      "Disallow: /spheres-wiki/power/casting-traditions/tabs/",
+    );
+  });
+
+  it("publishes dated Recent Changes entries shared with the site announcement banner (#49)", () => {
+    const page = readSrc("src/pages/recent-changes/index.astro");
+    expect(CHANGELOG_ENTRIES.length).toBeGreaterThanOrEqual(3);
+    expect(LATEST_ANNOUNCEMENT).toBeTruthy();
+    expect(ANNOUNCEMENT).toBe(LATEST_ANNOUNCEMENT);
+    expect(page).not.toContain("will appear here as they are published");
+    expect(page).toContain("CHANGELOG_ENTRIES");
+  });
+
+  it("coordinates theme transitions via View Transitions with reduced-motion fallback (#56)", () => {
+    const switcher = readSrc("src/components/ThemeSwitcher.astro");
+    const css = readSrc("src/styles/global.css");
+    expect(switcher).toContain("startViewTransition");
+    expect(switcher).toContain("prefers-reduced-motion: reduce");
+    expect(switcher).toContain("theme-switching");
+    expect(css).toContain(".theme-switching");
+  });
+
+  it("avoids unnecessary named heading transitions and isolates view-transition blend modes (#62)", () => {
+    const heading = readSrc("src/components/PageHeading.astro");
+    const css = readSrc("src/styles/global.css");
+    expect(heading).not.toContain("transition:name");
+    expect(css).toContain("::view-transition-old(*)");
+    expect(css).toContain("::view-transition-new(*)");
   });
 });

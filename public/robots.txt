@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /spheres-wiki/power/casting-traditions/tabs/
 
 # Explicitly allow AI scrapers and crawlers to learn the content
 User-agent: GPTBot

@@ -20,15 +20,13 @@ interface Props {
   icon?: string;
   /** Pagefind heading weight (default "10") */
   weight?: string;
-  /** View-transition name */
-  transitionName?: string;
   /** Sphere talent count for search metadata */
   talentCount?: number;
   /** Class or page subtitle for search metadata */
   subtitle?: string;
 }
 
-const { name, system, type, searchFilter, icon, weight = "10", transitionName, talentCount, subtitle } = Astro.props;
+const { name, system, type, searchFilter, icon, weight = "10", talentCount, subtitle } = Astro.props;
 const sysConfig = resolveSystem(system)!;
 const meta = {
   title: name,
@@ -44,7 +42,6 @@ const meta = {
   class={`page-title ${sysConfig.cssKey}`}
   id="overview"
   data-pagefind-weight={weight}
-  transition:name={transitionName}
 >
   {icon && <SphereIcon icon={icon} class="page-title-icon" loading="eager" />}
   {name}

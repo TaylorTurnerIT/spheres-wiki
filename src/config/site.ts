@@ -1,3 +1,5 @@
+import { LATEST_ANNOUNCEMENT } from "@/data/changelog";
+
 export const SITE_TITLE = "Spheres Wiki";
 
 export const HEADER_NAV = [
@@ -86,8 +88,7 @@ export const SYSTEM_DEFAULT = {
 } as const;
 
 /**
- * Shown as a banner at the top of the home page. Set to null to hide.
- * Format: plain text; use · as separator between items.
+ * Shown as a banner at the top of the home page. Derived from `src/data/changelog.ts`
+ * so the announcement and `/recent-changes/` stay synchronized (#49).
  */
-export const ANNOUNCEMENT: string | null =
-  "Baron's Uncanny Gateway added (2/11) · Coming Soon: Diamond Spheres: Expanded Tinker & Silverminds · Arcforge Players' Compendium";
+export const ANNOUNCEMENT: string | null = LATEST_ANNOUNCEMENT;
