@@ -1,5 +1,11 @@
 import { ordinal } from "./levelLabel";
-import type { ClassFeatureEntry } from "./types";
+import type { ClassEntry, ClassFeatureEntry } from "./types";
+
+export function isPrestigeClass(
+  cls: Pick<ClassEntry, "isPrestige" | "tags">,
+): boolean {
+  return Boolean(cls.isPrestige || cls.tags?.includes("prestige"));
+}
 
 export type ParsedClassTable = {
   extraHeaders: string[];

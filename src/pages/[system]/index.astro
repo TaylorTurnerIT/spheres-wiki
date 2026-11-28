@@ -6,13 +6,13 @@ import { resolveEntries } from '@/lib/resolveEntries';
 import SphereBadgeGrid from '@/components/SphereBadgeGrid.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
+import { isPrestigeClass } from '@/lib/classProgression';
 import { getSystemPaths, resolveSystem } from '@/lib/systems';
 import type { SphereEntry, ClassEntry } from '@/lib/types';
 
 interface Props {
   spheres: SphereEntry[];
   classes: ClassEntry[];
-  prestigeClasses: ClassEntry[];
 }
 
 export async function getStaticPaths() {
@@ -31,19 +31,17 @@ export async function getStaticPaths() {
       .filter(s => s.system === system)
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    const allSystemClasses = [...classMap.values()].filter(c => c.system === system);
+    const allSystemClasses = [...classMap.values()].filter(
+      (c) => c.system === system && !isPrestigeClass(c),
+    );
 
     const classes = system === 'power'
       ? allSystemClasses.filter(c => baseClassIds.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name))
       : allSystemClasses.sort((a, b) => a.name.localeCompare(b.name));
 
-    const prestigeClasses = system === 'power'
-      ? allSystemClasses.filter(c => !baseClassIds.includes(c.id) && c.tags?.includes('prestige')).sort((a, b) => a.name.localeCompare(b.name))
-      : [];
-
     paths.push({
       params: { system },
-      props: { spheres, classes, prestigeClasses },
+      props: { spheres, classes },
     });
   }
 
@@ -51,7 +49,7 @@ export async function getStaticPaths() {
 }
 
 const system = Astro.params.system as 'power' | 'might' | 'guile' | 'champions';
-const { spheres, classes, prestigeClasses } = Astro.props;
+const { spheres, classes } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 
@@ -237,22 +235,6 @@ const cards = [
                 </div>
               );
             })}
-
-            {prestigeClasses.length > 0 && (
-              <div class="class-tier-group">
-                <div class="class-tier-label">Prestige Classes</div>
-                <div class="class-roster">
-                  {prestigeClasses.map(c => (
-                    <a href={url(`/${system}/classes/${c.id}/`)} class="class-item" data-astro-prefetch="hover">
-                      <div class="class-item-header">
-                        <span class="class-item-name">{c.name}</span>
-                      </div>
-                      {classDescs[c.id] && <p class="class-item-desc">{classDescs[c.id]}</p>}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </>
       )}

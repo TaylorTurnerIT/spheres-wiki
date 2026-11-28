@@ -6,6 +6,7 @@ import {
   computeMagicTalents,
   computeSave,
   formatBAB,
+  isPrestigeClass,
   parseClassTable,
 } from "../../src/lib/classProgression";
 import type { ClassFeatureEntry } from "../../src/lib/types";
@@ -74,5 +75,17 @@ describe("class progression", () => {
       ],
       5: [{ id: "one-and-five", name: "one-and-five" }],
     });
+  });
+
+  it("identifies prestige classes via isPrestige or the prestige tag", () => {
+    expect(isPrestigeClass({ isPrestige: true, tags: [] })).toBe(true);
+    expect(isPrestigeClass({ isPrestige: false, tags: ["prestige"] })).toBe(
+      true,
+    );
+    expect(isPrestigeClass({ isPrestige: true, tags: ["prestige"] })).toBe(
+      true,
+    );
+    expect(isPrestigeClass({ isPrestige: false, tags: [] })).toBe(false);
+    expect(isPrestigeClass({ tags: [] })).toBe(false);
   });
 });
