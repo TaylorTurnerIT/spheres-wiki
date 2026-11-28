@@ -7,7 +7,7 @@ replaces:
   - armorist-bound-equipment-su
 ---
 
-As a move action a darkshaper may animate her shadow as an extra limb. Her shadow limb possesses a primary natural attack with with a reach of 5 ft. that deals 1d4 slashing and piercing damage (1d3 for small darkshapers). A darkshaper may use her Charisma modifier in place of her Strength modifier on attack and damage rolls and on combat maneuver checks using her shadow. Her shadow is dexterous enough to manipulate delicate objects and wield weapons, activate spell completion or spell trigger items. A shadow is too flimsy to function as a suit of armor or shield, though it may wield a shield.
+As a move action a darkshaper may animate her shadow as an extra limb. Her shadow limb possesses a primary natural attack with a reach of 5 ft. that deals 1d4 slashing and piercing damage (1d3 for small darkshapers). A darkshaper may use her Charisma modifier in place of her Strength modifier on attack and damage rolls and on combat maneuver checks using her shadow. Her shadow is dexterous enough to manipulate delicate objects and wield weapons, activate spell completion or spell trigger items. A shadow is too flimsy to function as a suit of armor or shield, though it may wield a shield.
 
 At 5th level and every five levels thereafter, a darkshaper's shadow adds 5 ft. to her shadow limb's reach, to a maximum of 20 ft. at 20th level.
 

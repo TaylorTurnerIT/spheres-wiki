@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkHtmlIntegrity } from "./lib/html-integrity.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, "../dist");
@@ -117,18 +118,18 @@ const errors = [];
 const hrefPattern = /<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/g;
 for (const filePath of findHtmlFiles(distDir)) {
   const html = fs.readFileSync(filePath, "utf8");
+  const relPath = path.relative(distDir, filePath);
   const sourceUrl = pageUrl(filePath);
   let match;
   while ((match = hrefPattern.exec(html))) {
     const error = validateHref(match[1], sourceUrl, htmlCache);
-    if (error) errors.push(`${path.relative(distDir, filePath)}: ${error}`);
+    if (error) errors.push(`${relPath}: ${error}`);
   }
+  errors.push(...checkHtmlIntegrity(html, relPath));
 }
 
 if (errors.length) {
-  console.error(
-    `Route/link audit failed: ${errors.length} broken internal link(s).`,
-  );
+  console.error(`Route/link/HTML audit failed: ${errors.length} issue(s).`);
   for (const error of errors.slice(0, 200)) console.error(`- ${error}`);
   if (errors.length > 200) console.error(`- ... ${errors.length - 200} more`);
   process.exit(1);

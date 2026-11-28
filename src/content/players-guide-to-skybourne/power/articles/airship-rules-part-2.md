@@ -24,7 +24,7 @@ The following are the vital roles an officer may fulfill aboard a ship.
 **Cabin Boy/Girl**
 **Important Skills:** Profession (servant). A cabin boy/girl is usually a youth learning the ropes of ship command, but may just as likely be a professional valet, or indeed anyone trained to accomplish the hundreds of mundane tasks that helps a ship run smoothly, from polishing the captain’s boots, to keeping the carpenter’s tools in great repair, to delivering messages as needed throughout the ship.
 
-As an overland standard action, the cabin boy/girl may use their Profession (servant) skill to aid all creatures aboard their ship. Many large ships will even have dedicated crews of of assistants, who the cabin boy/girl can lead in a crisis. Among ships equipped with cannons, these crews are often called ‘powder monkeys’, as their job often involves running shot from the powder room to the various ship’s gunners.
+As an overland standard action, the cabin boy/girl may use their Profession (servant) skill to aid all creatures aboard their ship. Many large ships will even have dedicated crews of assistants, who the cabin boy/girl can lead in a crisis. Among ships equipped with cannons, these crews are often called ‘powder monkeys’, as their job often involves running shot from the powder room to the various ship’s gunners.
 
 **Captain**
 **Important Skills:** None. A ship’s captain leads the crew, and is often responsible for making the split-second decisions required during combat to keep a ship out of danger.

@@ -5,7 +5,7 @@ level: 1
 tags: ["supernatural"]
 ---
 
-An invidian's inner demon empowers him with strength and subtlety far beyond what most casters can achieve. If a blackened psyche effect calls for a saving throw, the DC is is equal to 10 + 1/2 the invidian's level + his Intelligence modifier. This functions and counts as the symbiat's psionics ability, with the following modifications:
+An invidian's inner demon empowers him with strength and subtlety far beyond what most casters can achieve. If a blackened psyche effect calls for a saving throw, the DC is equal to 10 + 1/2 the invidian's level + his Intelligence modifier. This functions and counts as the symbiat's psionics ability, with the following modifications:
 
 *Shadow Manipulation:* The invidian may use his influence over shadows to manipulate the battlefield. So long as this effect is active, the invidian may, as an immediate action, grant concealment to an ally within 60 ft. of him until the beginning of the invidian's next turn. The miss chance for this concealment is 20% + 5% for every three levels in invidian. Darkvision and see in darkness do not thwart this ability, but creatures that lack the ability to see are immune to this effect.
 
