@@ -54,9 +54,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(config).not.toMatch(/incrementalBuild\s*:\s*true/);
   });
 
-  it("loads Fontsource without postinstall patching and preloads only critical Latin faces (#24)", () => {
+  it("loads Fontsource without postinstall patching and preloads only critical upright Latin faces (#24)", () => {
     const pkg = readSrc("package.json");
     const base = readSrc("src/layouts/Base.astro");
+    const fonts = readSrc("src/styles/fonts.css");
     expect(pkg).not.toContain("patch-fontsource");
     expect(
       existsSync(
@@ -64,9 +65,13 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       ),
     ).toBe(false);
     const preloadMatches = base.match(/rel="preload"[^>]*as="font"/g) ?? [];
-    expect(preloadMatches).toHaveLength(2);
+    expect(preloadMatches).toHaveLength(3);
     expect(base).toContain("cinzel-latin-700-normal.woff2?url");
     expect(base).toContain("crimson-text-latin-400-normal.woff2?url");
+    expect(base).toContain("crimson-text-latin-600-normal.woff2?url");
+    expect(base).not.toContain("italic.woff2?url");
+    expect(fonts).toContain("font-display: optional;");
+    expect(fonts).not.toContain("font-display: block;");
   });
 
   it("emits canonical, Open Graph, Twitter, and noindex policy metadata (#47)", () => {

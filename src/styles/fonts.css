@@ -1,17 +1,16 @@
 /* ── Font faces + display policy (sole declaration home) ── */
 /*
- * Keep the webfonts blocking until the intended face is available. This is
- * the behavior used before the Lighthouse CLS experiment changed these
- * declarations to font-display: optional. Base.astro preloads the Latin
- * faces used by the site, while extended ranges load on demand. The
- * size-adjust values are fontsource's own, so metrics stay matched during
- * the block period.
+ * Self-hosted @fontsource faces with font-display: optional so late-arriving
+ * non-preloaded faces (italics, latin-ext) never cause post-paint layout shifts
+ * (CLS). Base.astro preloads the three critical upright Latin faces used across
+ * the header, sidebar, and body (Cinzel 700, Crimson Text 400, Crimson Text 600)
+ * so fast and warm loads paint immediately with the intended typefaces.
  */
 /* ── Cinzel (display) ── */
 @font-face {
   font-family: "Cinzel";
   font-style: normal;
-  font-display: block;
+  font-display: optional;
   font-weight: 700;
   src: url("@fontsource/cinzel/files/cinzel-latin-700-normal.woff2")
     format("woff2");
@@ -21,7 +20,7 @@
 @font-face {
   font-family: "Cinzel";
   font-style: normal;
-  font-display: block;
+  font-display: optional;
   font-weight: 700;
   src: url("@fontsource/cinzel/files/cinzel-latin-ext-700-normal.woff2")
     format("woff2");
@@ -33,7 +32,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: block;
+  font-display: optional;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2")
     format("woff2");
@@ -43,7 +42,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: block;
+  font-display: optional;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-400-normal.woff2")
     format("woff2");
@@ -53,7 +52,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: block;
+  font-display: optional;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-400-italic.woff2")
     format("woff2");
@@ -63,7 +62,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: block;
+  font-display: optional;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-400-italic.woff2")
     format("woff2");
@@ -73,7 +72,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: block;
+  font-display: optional;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2")
     format("woff2");
@@ -83,7 +82,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: block;
+  font-display: optional;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-600-normal.woff2")
     format("woff2");
@@ -93,7 +92,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: block;
+  font-display: optional;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-600-italic.woff2")
     format("woff2");
@@ -103,7 +102,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: block;
+  font-display: optional;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-600-italic.woff2")
     format("woff2");
