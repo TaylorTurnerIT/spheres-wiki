@@ -1731,6 +1731,10 @@
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
     },
     {
+      "key": "barons-glorious-arena:power:ascendant-avenger",
+      "sourceDescription": "aristeia-feats.txt#tab:Diamond-Polished"
+    },
+    {
       "key": "barons-glorious-arena:power:bonded-alliance",
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
     },
@@ -2307,6 +2311,10 @@
     {
       "key": "arcforge-players-compendium:champions:chain-collectives",
       "sourceDescription": "imperator.txt"
+    },
+    {
+      "key": "barons-glorious-arena:power:ascendant-avenger",
+      "sourceDescription": "aristeia-feats.txt#tab:Diamond-Polished"
     },
     {
       "key": "barons-glorious-arena:power:bonded-alliance",
