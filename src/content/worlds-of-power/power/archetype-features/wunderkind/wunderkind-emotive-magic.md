@@ -36,8 +36,8 @@ Creatures within the wunderkind's Fey Aura are allowed a Will save to ignore her
 | Roll | Effect |
 | --- | --- |
 | 1-25% | All in your Fey Aura treat others at -3 attitude for 1 round |
-| 26-50% | All in your Fey Aura treat treat others at -2 attitude for 1 round |
-| 51-75% | All in your Fey Aura treat treat others at -1 attitude for 1 round |
+| 26-50% | All in your Fey Aura treat others at -2 attitude for 1 round |
+| 51-75% | All in your Fey Aura treat others at -1 attitude for 1 round |
 | 76-100%+ | All foes in your Fey Aura treat others at -3 attitude for 1 round |
 
 #### Fear Wild Magic Effect

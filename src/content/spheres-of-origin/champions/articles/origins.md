@@ -1007,7 +1007,7 @@ You are considered to possess no type or subtypes, causing no effects which incr
 
 ##### Endure Level Drain [auxiliary]
 
-**Prerequisites:** Essence sphere (Artificial Soul [potent]), Negative Energy Affinity [auxiliary], or Resist Level Drain [auxiliary]).
+**Prerequisites:** Essence sphere (Artificial Soul [potent], Negative Energy Affinity [auxiliary], or Resist Level Drain [auxiliary]).
 
 You take no penalties from energy drain effects, though you can still be killed if you accrue more negative levels than you have Hit Dice. After 24 hours, any negative levels you take are removed without the need for an additional saving throw. This talent only negates the penalties of negative levels taken from energy drain effects, spell effects, magic items, wild magic effects, and sphere effects. You cannot use this talent to ignore penalties from negative levels you have inflicted upon yourself.
 
@@ -1023,7 +1023,7 @@ Each time you take bleed or blood drain damage, each creature currently adjacent
 
 ##### Hollow Soul [auxiliary]
 
-**Prerequisites:** Aptitude sphere (Developed Tolerance (death effects) [auxiliary]); or Essence sphere (Artificial Soul [potent]) or Negative Energy Affinity [auxiliary]).
+**Prerequisites:** Aptitude sphere (Developed Tolerance (death effects) [auxiliary]); or Essence sphere (Artificial Soul [potent] or Negative Energy Affinity [auxiliary]).
 
 You gain immunity to death effects.
 
@@ -1105,7 +1105,7 @@ When you gain the Overflowing Energies talent, you may gain the Witchmarked gene
 
 ##### Partial Construction
 
-You may have your body be partially made of metal, crystal, wood, or stone, chosen when you take this variation. This causes you to be treated as a creature made mostly of the corresponding material for the purpose of how magic affects you (for example, a creature made of metal could be affected by the Nature sphere’s Magnetize and would take a penalty to AC and saving throws against the Destruction sphere’s Electric Blast.
+You may have your body be partially made of metal, crystal, wood, or stone, chosen when you take this variation. This causes you to be treated as a creature made mostly of the corresponding material for the purpose of how magic affects you (for example, a creature made of metal could be affected by the Nature sphere’s Magnetize and would take a penalty to AC and saving throws against the Destruction sphere’s Electric Blast).
 
 You may attempt to hide your artificial parts, but doing so requires a successful Disguise check (DC 10 + your character level, roll is hidden). Alternatively, if attempting to hide your artificial parts as part of a more elaborate disguise, this gives a penalty to that Disguise check equal to your character level. Using an illusion, shapechange, or other magical disguise to hide your artificial parts automatically succeeds. If you choose this, you gain either Hidden Storage or Supplemental Artifice as a bonus talent.
 

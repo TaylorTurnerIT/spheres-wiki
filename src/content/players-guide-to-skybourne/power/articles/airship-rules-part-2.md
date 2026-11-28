@@ -636,7 +636,7 @@ While the negotiations in question are largely up to the GM and should be rolepl
 
 When the PCs gain officers or crew to follow them, they must feed, pay, and house them. While PCs may put up with terrible living conditions and frightening adventures without a word of complaint, NPC crew and officers are not nearly so controlled, and any PC who mistreats their crew runs the risk of them leaving, or worse.
 
-Every crew and officer possesses a Loyalty score, which is used to determine what they will and won’t do. A crew or officer’s loyalty score is equal equal to the Captain’s level + his or her Charisma modifier, with the following modifiers.
+Every crew and officer possesses a Loyalty score, which is used to determine what they will and won’t do. A crew or officer’s loyalty score is equal to the Captain’s level + his or her Charisma modifier, with the following modifiers.
 
 |  | Permanent one-time modifiers (added when crew or officer joins) |
 | --- | --- |

@@ -545,7 +545,7 @@ flurry of blows +3/+3 (1d6+2/x2)
 • shapeshift, touch, 1 minute; Blank Transformation
 ◊ Size Change (Small or Large)
 
-**Nature Sphere:** (geomancing) Plant (Entangle, Harvest, Pummel); Manipulate Nature; Nature’s Carapace (Barkskin) geomancing, close (40 ft.), DC 20)
+**Nature Sphere:** (geomancing) Plant (Entangle, Harvest, Pummel); Manipulate Nature; Nature’s Carapace (Barkskin) (geomancing, close (40 ft.), DC 20)
 ◊ Plant (Entangle, Harvest, Pummel)
 **Manipulate Nature** (Shelter)
 **Nature’s Carapace** (Barkskin, +1 natural armor, +1 Stealth in nature, 1 min, 1 sp)
@@ -996,7 +996,7 @@ N Huge outsider (elemental, extraplanar)
 **Tradition** Natural (none); **CAM** Cha
 **Spell Points** 20
 
-**Destruction Sphere:** Admixture, Extended Range; (blast shape) Energy Leap, Energy Strike, Energy Wall; Explosive Orb; (blast type) Air Blast, Acid Blast, Electric Blast, Fire Blast, Frost Blast, Stone Blast, Thunder Blast)
+**Destruction Sphere:** Admixture, Extended Range; (blast shape) Energy Leap, Energy Strike, Energy Wall; Explosive Orb; (blast type) Air Blast, Acid Blast, Electric Blast, Fire Blast, Frost Blast, Stone Blast, Thunder Blast
 • destructive blast, medium range touch (160 ft.), 3d6 bludgeoning, DC 19
 ◊ Admixture (combine blast types, 1 sp)
 ◊ Energy Leap (move in a straight line, +11 overrun)
@@ -1048,7 +1048,7 @@ N Huge outsider (elemental, extraplanar, air, earth, fire, water)
 **Tradition** Natural (none); **CAM** Cha
 **Spell Points** 24
 
-**Destruction Sphere:** Admixture, Extended Range; (blast shape) Energy Leap, Energy Strike, Energy Tether, Energy Wall; Explosive Orb; (blast type) Air Blast, Acid Blast, Crystal Blast Electric Blast, Fire Blast, Frost Blast, Stone Blast, Thunder Blast)
+**Destruction Sphere:** Admixture, Extended Range; (blast shape) Energy Leap, Energy Strike, Energy Tether, Energy Wall; Explosive Orb; (blast type) Air Blast, Acid Blast, Crystal Blast Electric Blast, Fire Blast, Frost Blast, Stone Blast, Thunder Blast
 • destructive blast, medium range touch (180 ft.), 4d6 bludgeoning, DC 21
 ◊ Admixture (combine blast types, 1 sp)
 ◊ Energy Leap (move in a straight line, +14 overrun)
@@ -1168,7 +1168,7 @@ N Small outsider (elemental, native)
 
 **Magic**
 **Caster Level** 1; **MSB** +2; **MSD** 13; **Concentration** +2
-**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection); **CAM** Wis
+**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection)); **CAM** Wis
 **Spell Points** 1
 **Nature Sphere:** (geomancing) see primal essence; Create Nature, (spirit) Nature’s Weapon
 
@@ -1201,7 +1201,7 @@ N Medium outsider (elemental, native)
 
 **Magic**
 **Caster Level** 2; **MSB** +2; **MSD** 13; **Concentration** +3
-**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection); **CAM** Wis
+**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection)); **CAM** Wis
 **Spell Points** 3
 **Nature Sphere:** (geomancing) see primal essence; Create Nature, (spirit) Nature’s Carapace, Nature’s Weapon
 
@@ -1235,7 +1235,7 @@ N Large outsider (elemental, native)
 
 **Magic**
 **Caster Level** 4; **MSB** +4; **MSD** 15; **Concentration** +7
-**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection); **CAM** Wis
+**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection)); **CAM** Wis
 **Spell Points** 8
 **Nature Sphere:** Grant Spirit, (geomancing) see primal essence; Create Nature, (spirit) Nature’s Carapace, Nature’s Weapon, Wreath Of Elements
 
@@ -1269,7 +1269,7 @@ N Huge outsider (elemental, native)
 
 **Magic**
 **Caster Level** 5; **MSB** +5; **MSD** 16; **Concentration** +10
-**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection); **CAM** Wis
+**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection)); **CAM** Wis
 **Spell Points** 10
 **Nature Sphere:** Deep Nature, Grant Spirit, (geomancing) see primal essence; Create Nature, (spirit) Nature’s Carapace, Nature’s Weapon, Rejuvenation, Wreath Of Elements
 
@@ -1303,7 +1303,7 @@ N Huge outsider (elemental, native)
 
 **Magic**
 **Caster Level** 6; **MSB** +6; **MSD** 17; **Concentration** +13
-**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection); **CAM** Wis
+**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection)); **CAM** Wis
 **Spell Points** 12
 **Nature Sphere:** Deep Nature, Grant Spirit, (geomancing) see primal essence; Create Nature, Nature Lord, (spirit) Nature’s Carapace, Nature’s Weapon, Rejuvenation, Wreath Of Elements
 
@@ -1337,7 +1337,7 @@ N Huge outsider (elemental, native)
 
 **Magic**
 **Caster Level** 8; **MSB** +8; **MSD** 19; **Concentration** +14
-**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection); **CAM** Wis
+**Tradition** Resolute Vanguard (Drawbacks: Emotional Casting, Magical Signs, Verbal Casting, Limited Protection (aegis) (Protection)); **CAM** Wis
 **Spell Points** 18
 **Nature Sphere:** Deep Nature, Grant Spirit, (geomancing) see primal essence; Create Nature, Manipulate Nature, Nature Lord, (spirit) Dragonlung, Nature’s Carapace, Nature’s Weapon, Rejuvenation, Wreath Of Elements
 
@@ -1558,7 +1558,7 @@ LN Medium humanoid (samsaran)
 
 **Magic**
 **Caster Level** 1; **MSB** +1, **MSD** 12, **Concentration** +4
-**Tradition** Fortune Teller (Focus Casting (harrow deck), Skilled Casting (Perform (seance)); **CAM** Cha
+**Tradition** Fortune Teller (Focus Casting (harrow deck), Skilled Casting (Perform (seance))); **CAM** Cha
 **Spell Points** 5
 
 **Divination Sphere:** (divine) Object Reading; (sense) Logos

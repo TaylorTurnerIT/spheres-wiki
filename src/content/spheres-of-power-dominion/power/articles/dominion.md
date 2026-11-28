@@ -355,7 +355,7 @@ Strange fog covers the targeted armies, making them difficult to detect. The arm
 | Platoon (20 soldiers) | 6 | 3 |
 | Company (50 soldiers) | 10 | 5 |
 | Battalion (100 soldiers) | 14 | 7 |
-| Regiment (200 soldiers | 20 | 10 |
+| Regiment (200 soldiers) | 20 | 10 |
 | Brigade (500 soldiers) | 30 | 15 |
 | Legion (1000+ soldiers) | 40 | 20 |
 
@@ -491,7 +491,7 @@ You create an army of undead or summoned creatures, plus an additional army for 
 | Platoon (20 soldiers) | 32 | 16 |
 | Company (50 soldiers) | 64 | 32 |
 | Battalion (100 soldiers) | 128 | 64 |
-| Regiment (200 soldiers | 256 | 128 |
+| Regiment (200 soldiers) | 256 | 128 |
 | Brigade (500 soldiers) | 512 | 256 |
 | Legion (1000+ soldiers) | 1024 | 512 |
 
@@ -711,7 +711,7 @@ CE Small fey
 - Unarmored Training; +5 armor bonus, applies against touch
 **Fencing Sphere**
 
-- fatal thrust (deal +2d6 precision damage vs. flat-footed, flanked, or Dexterity-denied foes with attack actions or AoO
+- fatal thrust (deal +2d6 precision damage vs. flat-footed, flanked, or Dexterity-denied foes with attack actions or AoO)
 
 **STATISTICS**
 **Str** 13, **Dex** 28, **Con** 20, **Int** 10, **Wis** 12, **Cha** 21

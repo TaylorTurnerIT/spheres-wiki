@@ -607,7 +607,7 @@ Thieves avoid fair fights whenever possible. Their favorite tactic is to take th
 
 #### Tempest Dancer
 
-Wielding double-bladed weapons that others find impossible to master, tempest dancers are known for their ability to carve through through enemy ranks, their fluid movements beguiling even the most observant opponents.
+Wielding double-bladed weapons that others find impossible to master, tempest dancers are known for their ability to carve through enemy ranks, their fluid movements beguiling even the most observant opponents.
 **Bonus Talents:**
 - **Equipment:** Double Weapon Training
 - **Dual Wielding sphere**

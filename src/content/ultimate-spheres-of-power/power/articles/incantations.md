@@ -566,7 +566,7 @@ Those that fail 2 consecutive Knowledge checks fail to perform the incantation c
 
 You isolate a realm from the rest of the multiverse.
 **Sphere** Protection; **Level** 9
-**Skill Checks** Knowledge (arcana) (DC 37) 2 successes, Knowledge (planes) (DC 37) 3 successes, Knowledge (religion (DC 37) 2 successes, Use Magic Device (DC 37) 2 successes
+**Skill Checks** Knowledge (arcana) (DC 37) 2 successes, Knowledge (planes) (DC 37) 3 successes, Knowledge (religion) (DC 37) 2 successes, Use Magic Device (DC 37) 2 successes
 **Casting Time** 3 weeks
 **Components** S, M, F (the corpse of an outsider of at least CR 21 which is mounted atop a desecrated altar)
 **Secondary Casters** 118
@@ -800,7 +800,7 @@ From a powerful monolith tied to a dark god or other legendary patron, necromant
 
 **Failure** Living casters are slain and resurrected as unrisen. Undead casters are permanently controlled by the patron entity the monolith was dedicated to as per the Command Undead feat.
 
-**Escalation** If this ritual is performed eight times over the course of two months, the radius extends to 100 miles and creatures rise as more powerful and varied undead with a new CR no greater than their original CR +2 (what types of undead they rise as is left to GM discretion. Any undead which are destroyed in the affected area are restored to full hit points within 1d6 rounds of their destruction unless they are slain by positive energy, in the area of a impedance ward, hallowed totem, bless or hallow spell, a similar magical effect, or if its remains are sprinkled with a vial of holy water.
+**Escalation** If this ritual is performed eight times over the course of two months, the radius extends to 100 miles and creatures rise as more powerful and varied undead with a new CR no greater than their original CR +2 (what types of undead they rise as is left to GM discretion). Any undead which are destroyed in the affected area are restored to full hit points within 1d6 rounds of their destruction unless they are slain by positive energy, in the area of a impedance ward, hallowed totem, bless or hallow spell, a similar magical effect, or if its remains are sprinkled with a vial of holy water.
 
 #### Summit The Chains Of Flesh [SB:UatIF]
 
@@ -815,7 +815,7 @@ Upon the temple of iron and sinew do they reside.
 **Description**
 The primary caster bends, welds, or otherwise affixes the magically-treated iron bars as shackles on its torso and limbs, engraving these bars with runes and fragments of their magical power. The primary caster must complete these engravings and bestowals of power without eating and begins to immediately starve when the sixth bar is locked around his body (following the second Knowledge (religion) skill check). The primary caster suffers 5d6 nonlethal starvation damage for each failed Strength or Constitution check made during this incantation. For every two secondary casters, the primary caster receives a +1 bonus on their Strength or Constitution checks made during this incantation.
 
-When the incantation is complete, the primary caster gains the power lich lich template. Some power liches choose to continue to wear the iron bars they clasped to their body, while others easily burst out of them with their newfound musculature.
+When the incantation is complete, the primary caster gains the power lich template. Some power liches choose to continue to wear the iron bars they clasped to their body, while others easily burst out of them with their newfound musculature.
 
 **Backlash** Any secondary casters suffer 6d6 nonlethal starvation damage as though affected by the Death sphere Hunger (ghost strike).
 

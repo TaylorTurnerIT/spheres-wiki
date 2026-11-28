@@ -273,7 +273,7 @@ You may select a second natural attack. This may be a second instance of a natur
 
 ##### Additional Wings [auxiliary]
 
-**Prerequisites:** Form sphere (Developed Wings (phenomenal, potent), Glider [auxiliary])); or wings from another source.
+**Prerequisites:** Form sphere (Developed Wings (phenomenal, potent), Glider [auxiliary]); or wings from another source.
 
 You gain an additional pair of wings which increase your maneuverability by 1 step (to a maximum of perfect). You may select this talent multiple times.
 
@@ -559,7 +559,7 @@ When you gain the Developed Tolerance talent, you can choose an additional optio
 
 ##### Waterhome
 
-When you take the Aquatic talent, you may reduce your base land speed by 10 feet or 20 feet (minimum 0 feet). For every 10 feet you reduce your land speed, your swim speed improves by 10 feet rather than decreasing (for example, a character normally has a land speed of 30 feet. They reduce their land speed to 10 feet to increase their swim speed to 50 feet.
+When you take the Aquatic talent, you may reduce your base land speed by 10 feet or 20 feet (minimum 0 feet). For every 10 feet you reduce your land speed, your swim speed improves by 10 feet rather than decreasing (for example, a character normally has a land speed of 30 feet. They reduce their land speed to 10 feet to increase their swim speed to 50 feet).
 
 ---
 
@@ -721,7 +721,7 @@ Rather than the base statistics of an animal companion (such as wolf, big cat, o
 
 **Natural Armor:** Every animal companion begins with a +1 natural armor bonus.
 
-**Limbs and Speeds:** The animal companion begins with a land speed of 30 feet and either four legs or two legs and two “hands” which can grip and use basic tools (the companion may use these limbs to wield weapons they are proficient in, but takes a -2 penalty to attack rolls when doing so. These limbs may be changed through origin talents and variations.
+**Limbs and Speeds:** The animal companion begins with a land speed of 30 feet and either four legs or two legs and two “hands” which can grip and use basic tools (the companion may use these limbs to wield weapons they are proficient in, but takes a -2 penalty to attack rolls when doing so). These limbs may be changed through origin talents and variations.
 
 **Origin Talents:** The animal companion gains 1 potent origin talent and 5 auxiliary origin talents, all of which can be selected from the Aptitude and Form spheres. For every 4 effective druid levels the animal companion’s master possesses, they gain either a single potent talent or two auxiliary talents.
 

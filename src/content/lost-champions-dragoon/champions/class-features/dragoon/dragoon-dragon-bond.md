@@ -5,7 +5,7 @@ level: [1, 3, 6, 8, 9, 12, 15, 16, 18]
 tags: []
 ---
 
-At 1st level, as long as a dragoon is adjacent to her drake companion, she can spend 1 spell point as a move action action to draw upon its draconic might to empower herself for 1 minute. If she does so, she gains a +2 bonus to either her Strength, Dexterity, or Charisma score and she gains temporary hit points equal to her class level + her casting modifier which last until this ability ends. She can expend her martial focus as a free action to refresh these temporary hit points. At 8th level and again at 16th level, these bonuses increases by +2 (to +4 at 8th level and +6 at 16th level).
+At 1st level, as long as a dragoon is adjacent to her drake companion, she can spend 1 spell point as a move action to draw upon its draconic might to empower herself for 1 minute. If she does so, she gains a +2 bonus to either her Strength, Dexterity, or Charisma score and she gains temporary hit points equal to her class level + her casting modifier which last until this ability ends. She can expend her martial focus as a free action to refresh these temporary hit points. At 8th level and again at 16th level, these bonuses increases by +2 (to +4 at 8th level and +6 at 16th level).
 
 At 3rd level, she also gains a bite attack as a primary natural weapon which deals 1d6 natural damage. Due to the mystical nature of the transformation, the damage of this natural attack is unaffected by her size.
 
