@@ -67,3 +67,5 @@ When creating a concoction, you may choose to create either an aroma, tincture o
 [Rancher]
 [Horticulturist]
 [Disciplined Physician]
+[Torturous Care]
+[Toxicologist]

@@ -76,3 +76,4 @@ Survivalism talents can have the (ground) or (harvest) tags.
 [Disrupt Terrain]
 
 [Hunter]
+[Iconoclast]
