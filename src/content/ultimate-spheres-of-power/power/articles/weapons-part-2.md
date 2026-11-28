@@ -590,7 +590,7 @@ Shadow wake weapons leave a short-lived trail of unstable shadowstuff when used 
 
 #### Skeptical
 
-Skeptical weapons help their wielder combat magical trickery. The wielder adds the weapon’s enhancement bonus to Will saves and MSD against illusions as well as opposed skill checks against skills augmented by illusion magic. Attacks made with a skeptical weapon also attempt to attempt a dispel check against against all illusions within 10 feet of the target with an MSB equal to 5 + twice the weapon’s enhancement bonus.
+Skeptical weapons help their wielder combat magical trickery. The wielder adds the weapon’s enhancement bonus to Will saves and MSD against illusions as well as opposed skill checks against skills augmented by illusion magic. Attacks made with a skeptical weapon also attempt to attempt a dispel check against all illusions within 10 feet of the target with an MSB equal to 5 + twice the weapon’s enhancement bonus.
 
 **Aura** moderate Divination; **CL** 8th; Smith Magical Weapons and Armor, Divination sphere; **Price** +1 bonus
 
@@ -618,7 +618,7 @@ A spell storing weapon allows a caster to store a single targeted sphere effect 
 
 #### Subtle
 
-When this weapon makes an attack against a creature from Stealth, that creature must succeed at a Perception check to even feel that they have been touched or attacked (DC 15 -1 per point of damage dealt.
+When this weapon makes an attack against a creature from Stealth, that creature must succeed at a Perception check to even feel that they have been touched or attacked (DC 15 -1 per point of damage dealt).
 
 **Aura** moderate illusion or telepathy; CL or ML 6th; Craft Magic Arms and Armor; Illusion sphere<sup>USoP</sup> (Suppression<sup>USoP</sup> (glamer)) or cloud mind<sup>UP</sup>.; Price +2 bonus
 

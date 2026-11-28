@@ -7,6 +7,10 @@ describe("checkHtmlIntegrity passing cases", () => {
       <main>
         <h2 id="overview">Overview</h2>
         <template id="tab-template"><h2 id="overview">Clone</h2></template>
+        <details>
+          <summary>More</summary>
+          <p>Body</p>
+        </details>
         <table>
           <tr><th>Col 1</th><th>Col 2</th></tr>
           <tr><td>A</td><td>B</td></tr>
@@ -60,6 +64,20 @@ describe("checkHtmlIntegrity failing cases", () => {
     const html = "<main><p>Discords &amp;amp; tools</p></main>";
     expect(checkHtmlIntegrity(html, "amp.html")).toEqual([
       "amp.html: double-escaped &amp;amp; entity inside <main>",
+    ]);
+  });
+
+  it("rejects stray closing </summary> tags inside <main>", () => {
+    const html = "<main><details></summary></details></main>";
+    expect(checkHtmlIntegrity(html, "stray-summary.html")).toEqual([
+      "stray-summary.html: unbalanced <summary> tags inside <main> (open=0, close=1)",
+    ]);
+  });
+
+  it("rejects unclosed <details> tags inside <main>", () => {
+    const html = "<main><details><summary>Open</summary><p>Text</p></main>";
+    expect(checkHtmlIntegrity(html, "unclosed-details.html")).toEqual([
+      "unclosed-details.html: unbalanced <details> tags inside <main> (open=1, close=0)",
     ]);
   });
 });

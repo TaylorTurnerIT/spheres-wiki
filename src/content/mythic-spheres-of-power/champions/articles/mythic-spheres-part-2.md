@@ -821,7 +821,7 @@ Unspeakable Name
 **Medium:** Mythic Haunt Channeler, Mythic Location Channel, Mythic Connection Channel, Mythic Ask the Spirits, Mythic Astral Journey
 **Mesmerist:** Mythic Consummate Liar, Mythic Mesmerist Tricks (Mythic Fearsome Guile, Mythic Mesmeric Pantomime, Mythic Misdirection, Mythic Vanish Arrow), Mythic Glib Lie
 **Monk:** Mythic Slow Fall, Mythic High Jump, Mythic Timeless Body, Mythic Tongue of the Sun and the Moon
-**Monk (Unchained):** Mythic Ki Powers (Mythic Feather Balance, Mythic High Jump, Mythic Ki Visions, Mythic Slow Fall, Mythic Tongue of the Sun and the Moon, Mythic Timeless Body
+**Monk (Unchained):** Mythic Ki Powers (Mythic Feather Balance, Mythic High Jump, Mythic Ki Visions, Mythic Slow Fall, Mythic Tongue of the Sun and the Moon, Mythic Timeless Body)
 **Ninja:** Mythic Ninja Tricks (Mythic Acrobatic Master, Mythic Feather Fall, Mythic Sudden Disguise, Mythic Undetected Sabotage, Mythic Ventriloquism), Mythic No Trace, Mythic Master Tricks (Mythic Master Disguise)
 **Occultist:** Mythic Focus Powers (Mythic Future Gaze, Mythic Mind Eye, Mythic Object Seer, Mythic Cloak Image, Mythic Masquerade), Mythic Magic Item Skill, Mythic Aura Sight, Mythic Outside Contact
 **Paladin:** Mythic Detect Evil
@@ -840,7 +840,7 @@ Shaman (Kobold Press): Mythic Bonus Languages, Mythic Nature Lore, Mythic Totem 
 **Summoner (Unchained):** Mythic Life Link, Mythic Bond Senses
 **Swashbuckler:** Mythic Deeds (Mythic Menacing Swordplay, Mythic Swashbuckler’s Edge)
 **Time Thief:** Mythic Temporal Talents (Mythic Steady Hand, Mythic Trapfinding, Mythic Trap Spotter), Mythic Advanced Talents (Mythic Back to the Future, Mythic Déjà Vu, Mythic Retroactive, Mythic Time Runner)
-**Vigilante:** Mythic Dual Identity, Mythic Seamless Guise, Mythic Social Talents (all), Mythic Vigilante Talents (Mythic Blind Spot, Mythic Chase Master, Mythic Perfect Fall, Mythic Silent Dispatch
+**Vigilante:** Mythic Dual Identity, Mythic Seamless Guise, Mythic Social Talents (all), Mythic Vigilante Talents (Mythic Blind Spot, Mythic Chase Master, Mythic Perfect Fall, Mythic Silent Dispatch)
 **Warpriest:** Mythic Bonus Languages
 **White Necromancer:** Mythic Lore of Life and Death, Mythic White Necromancy, Mythic Master of Life and Death
 **Witch:** Mythic Hex (Mythic Disguise, Mythic Tongues)
