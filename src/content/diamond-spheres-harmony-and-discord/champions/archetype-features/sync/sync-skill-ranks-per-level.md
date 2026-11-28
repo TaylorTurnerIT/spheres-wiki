@@ -1,0 +1,10 @@
+---
+id: "sync-skill-ranks-per-level"
+name: "Skill Ranks per Level"
+level: 1
+tags: []
+---
+
+The sync gains 6 + her Intelligence modifier ranks per level.
+
+This alters skill ranks per level.
