@@ -1,0 +1,8 @@
+---
+id: shadow-boxer-class-skills
+name: Class Skills
+level: 1
+tags: []
+---
+
+The shadow boxer loses Knowledge (religion) (Int) as a class skill and gains Knowledge (planes) (Int) and Bluff (Cha) as class skills.
