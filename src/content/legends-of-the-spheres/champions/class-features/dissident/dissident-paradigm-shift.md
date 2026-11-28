@@ -1,7 +1,7 @@
 ---
 id: "dissident-paradigm-shift"
 name: "Paradigm Shift (Ex)"
-level: 1
+level: 16
 tags: []
 ---
 
