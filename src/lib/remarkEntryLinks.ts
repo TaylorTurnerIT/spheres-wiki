@@ -97,15 +97,11 @@ export default function remarkEntryLinks(options: Options = {}) {
     visit(tree, "paragraph", (paraNode: any) => {
       if (!paraNode.children || paraNode.children.length < 2) return;
 
-      const firstChild = paraNode.children[0];
-      const isPrereqStrong =
-        firstChild.type === "strong" &&
-        firstChild.children &&
-        firstChild.children.length === 1 &&
-        firstChild.children[0].type === "text" &&
-        /^Prerequisites?:$/i.test(firstChild.children[0].value.trim());
+      const hasPrereq = paraNode.children.some((_child: any, idx: number) =>
+        isPrereqLabel(paraNode.children, idx),
+      );
 
-      if (isPrereqStrong) {
+      if (hasPrereq) {
         prereqParagraphs.push(paraNode);
       }
     });
@@ -116,25 +112,117 @@ export default function remarkEntryLinks(options: Options = {}) {
   };
 }
 
+function isLineStartChild(children: any[], index: number): boolean {
+  if (index === 0) return true;
+  const prev = children[index - 1];
+  if (prev.type === "break") return true;
+  return prev.type === "text" && /\r?\n[ \t]*$/.test(prev.value);
+}
+
+function getSingleTextStrong(node: any): string | null {
+  if (
+    node.type === "strong" &&
+    node.children?.length === 1 &&
+    node.children[0].type === "text"
+  ) {
+    return node.children[0].value.trim();
+  }
+  return null;
+}
+
+function hasSameLineContent(value: string): boolean {
+  return /^[ \t]/.test(value) && !/^[ \t]*\r?\n/.test(value);
+}
+
+function hasColonPrefix(node: any): boolean {
+  return node?.type === "text" && /^\s*:/.test(node.value);
+}
+
+function isLineStartNoColonPrereq(children: any[], index: number): boolean {
+  const next = children[index + 1];
+  return (
+    isLineStartChild(children, index) &&
+    next?.type === "text" &&
+    hasSameLineContent(next.value)
+  );
+}
+
+function isPrereqLabel(children: any[], index: number): boolean {
+  const label =
+    index < children.length - 1 ? getSingleTextStrong(children[index]) : null;
+  if (!label) return false;
+  if (label.endsWith(":")) return /^Prerequisites?:$/i.test(label);
+  if (!/^Prerequisites?$/i.test(label)) return false;
+
+  return (
+    hasColonPrefix(children[index + 1]) ||
+    isLineStartNoColonPrereq(children, index)
+  );
+}
+
+function isFieldLabelStrong(children: any[], index: number): boolean {
+  const label = getSingleTextStrong(children[index]);
+  if (!label) return false;
+  return label.endsWith(":") || hasColonPrefix(children[index + 1]);
+}
+
+function appendLinkedPrereqText(
+  out: any[],
+  value: string,
+  base: string,
+  resolvers: EntryResolvers,
+): boolean {
+  const nlIndex = value.search(/\r?\n/);
+  const prereqPart = nlIndex === -1 ? value : value.slice(0, nlIndex);
+
+  if (prereqPart) {
+    const linked = parsePrerequisiteText(prereqPart, base, resolvers);
+    if (linked) {
+      out.push(...linked);
+    } else {
+      out.push({ type: "text", value: prereqPart });
+    }
+  }
+
+  if (nlIndex !== -1) {
+    out.push({ type: "text", value: value.slice(nlIndex) });
+    return true;
+  }
+
+  return false;
+}
+
 export function autoLinkPrerequisites(
   paraNode: any,
   base: string,
   resolvers: EntryResolvers = defaultResolvers,
 ) {
-  // Walk children individually so non-text nodes (links, emphasis, code) are preserved
-  const newChildren: any[] = [paraNode.children[0]]; // keep **Prerequisites:** strong node
+  const children = paraNode.children;
+  const newChildren: any[] = [];
+  let inPrereq = false;
 
-  for (let i = 1; i < paraNode.children.length; i++) {
-    const child = paraNode.children[i];
-    if (child.type !== "text") {
-      newChildren.push(child); // preserve existing links, emphasis, etc.
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    if (isPrereqLabel(children, i)) {
+      inPrereq = true;
+      newChildren.push(child);
       continue;
     }
-    const linked = parsePrerequisiteText(child.value, base, resolvers);
-    if (linked) {
-      newChildren.push(...linked);
-    } else {
+    if (!inPrereq) {
       newChildren.push(child);
+      continue;
+    }
+    if (child.type === "break" || isFieldLabelStrong(children, i)) {
+      inPrereq = false;
+      newChildren.push(child);
+      continue;
+    }
+    if (child.type !== "text") {
+      newChildren.push(child);
+      continue;
+    }
+    if (appendLinkedPrereqText(newChildren, child.value, base, resolvers)) {
+      inPrereq = false;
     }
   }
 
