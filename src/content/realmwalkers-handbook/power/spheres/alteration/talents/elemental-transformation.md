@@ -6,11 +6,17 @@ tags: ["transformation"]
 ---
 
 You may grant the form of an elemental with your shapeshift.
+
 **Limbs:** mutable (up to 1 head, 2 legs, 2 arms, chosen when form is granted)
+
 **Speech:** Yes; **Hands:** Yes (if arms granted)
+
 **Speed:** 20 ft. land speed
+
 **Natural weapons:** 2 slams (primary, 1d6 Medium, 1d4 Small)
+
 **AC:** +2 natural armor bonus, +1 per 5 caster levels
+
 **Special:** Darkvision 60 ft. If you spend an additional spell point when granting this form, the target also gains a 25% ability to ignore critical hits and precision damage, which increases by 25% per 5 caster levels to a maximum of 100%.
 
 Additionally, the target gains one of the following packages depending on what kind of elemental is being mimicked. Each elemental package notes separately the granted movement, including abilities related to that movement, and abilities:

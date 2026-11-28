@@ -64,6 +64,36 @@ const BODY_MARKUP_RULES = [
     re: /<INCLUDED-PAGE\b/i,
     hint: "remove raw converter <INCLUDED-PAGE ...> tags",
   },
+  {
+    name: "Concatenated Markdown heading",
+    re: /[^\n#>\s]#{2,6} [^\s#]/,
+    hint: "separate headings from preceding text with a blank line",
+  },
+  {
+    name: "Wikidot tilde horizontal rule",
+    re: /^~{4,}[ \t]*$/m,
+    hint: "remove stray Wikidot ~~~~ dividers or replace with ---",
+  },
+  {
+    name: "Wikidot 4+ dash horizontal rule",
+    re: /^-{4,}[ \t]*$/m,
+    hint: "remove stray Wikidot ----/----- dividers or replace with ---",
+  },
+  {
+    name: "Wikidot plus heading",
+    re: /^\+{1,4} \S/m,
+    hint: "convert Wikidot + heading markup to Markdown # headings or remove leftover nav",
+  },
+  {
+    name: "Raw HTML <sup> note or source",
+    re: /<sup>\s*(?:\*\*)?(?:Wiki Note|Note|Clarification|Source):/i,
+    hint: "replace raw HTML <sup> note/source wrappers with plain Markdown",
+  },
+  {
+    name: "Stray Wikidot citation bracket",
+    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|Jester's HB|3PP)[^\]]*\]/,
+    hint: "remove leftover Wikidot inline book citation tags",
+  },
 ];
 
 function validateBodyMarkup(bodyText, relPath) {

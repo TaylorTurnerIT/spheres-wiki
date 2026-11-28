@@ -29,6 +29,7 @@ Practitioners of the Barroom sphere gain the following abilities:
 [Hard Drinker]
 
 [Smash]
+
 ## Improvised Weapon Damage
 
 Improvised weapons generally follow this chart for determining their damage.

@@ -6,11 +6,17 @@ tags: ["transformation"]
 ---
 
 You grant the form of a land beast or magical beast with your shapeshift.
+
 **Limbs:** 1 head, 4 legs
+
 **Speech:** No; **Hands:** No
+
 **Speed:** 40 ft. land speed, +20 ft. per 5 caster levels
+
 **Natural weapons:** bite (primary, 1d6 Medium, 1d4 Small)
+
 **AC:** +2 natural armor bonus, +1 per 5 caster levels
+
 **Special:** The target also gains the scent ability.
 
 In addition, you may grant the following traits to any form:

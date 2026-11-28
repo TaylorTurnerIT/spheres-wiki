@@ -13,7 +13,7 @@ You may have multiple recruited creatures under your control, but their total Hi
 
 A cohort serves you loyally and will follow you into and aid you during combat, but will not obey obviously suicidal orders nor subject itself to harm for no obvious purpose. Cohorts are usually within 1 alignment step of you, though some exceptions may occur at the GM’s discretion.
 
-<sup>**Wiki Note:** Effects that increase effective BAB or skill ranks in a sphere do not accelerate the strength of leadership cohorts or similar partners, just as increasing your caster level does not accelerate the hit dice of Conjuration sphere companions. Only effects that actually raise your effective level, such as the Spherebound mythic quality or a Conscript sphere specialization, can increase the hit dice of cohorts and similar companions.</sup>
+**Wiki Note:** Effects that increase effective BAB or skill ranks in a sphere do not accelerate the strength of leadership cohorts or similar partners, just as increasing your caster level does not accelerate the hit dice of Conjuration sphere companions. Only effects that actually raise your effective level, such as the Spherebound mythic quality or a Conscript sphere specialization, can increase the hit dice of cohorts and similar companions.
 
 **Table: Settlement Size Modifiers**
 

@@ -1,6 +1,6 @@
 ---
 id: "gemini-dancer"
-name: "Gemini Dancer (stance)"
+name: "Gemini Dancer"
 tier: "basic"
 tags: ["stance"]
 ---

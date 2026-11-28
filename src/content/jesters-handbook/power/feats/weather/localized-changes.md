@@ -14,7 +14,11 @@ summary: "Adjust the weather inside a Time of the Season effect's area."
 **Note:** Changes to weather inside the area of effect should generally match a season's normal weather, such as winter having Cold and snow and summer having Heat, subject to GM discretion. Generally speaking, wind is appropriate in any climate, but Cold, Heat, Precipitation, and Aridity will vary by season, or whatever may be appropriate for that region.
 
 Suggested weather conditions (for each season):
+
 **Winter:** Cold, Precipitation.
+
 **Spring:** Heat, Precipitation.
+
 **Summer:** Heat, Aridity.
+
 **Fall:** Cold, Aridity.

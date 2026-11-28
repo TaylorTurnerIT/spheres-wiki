@@ -31,9 +31,9 @@ If you use this ability while within your demiplane, you may either permanently 
 
 **Bountiful:** If you possess the Nature sphere, you may grant your demiplane a thriving natural ecology, with streams, ponds, waterfalls, and plants. The demiplane provides enough plant-based food (nuts, grains, fruit, fungi, and so on) to support one Medium creature for every 10-foot cube of the demiplane per day. The demiplane does not have any animals unless you transport them there, but the ecology can sustain itself for as long as the demiplane exists without requiring watering, gardening, pollination, and so on; dead organic material decays and returns to the soil in the normal manner. If your demiplane has ambient light, these plants are normal, familiar surface plants; if it is a realm of twilight or darkness, these plants are fungi and other plants adapted to near-darkness or underground locations.
 
-**Elemental:** You may grant your plane the air-, earth-, fire- , or water-elemental dominant trait.
+**Elemental:** You may grant your plane the air-, earth-, fire-, or water-elemental dominant trait.
 
-**Gravity:** By default a demiplane's gravity is normal and oriented in one direction, like what most creatures are used to on the Material Plane. You may adjust the plane's gravity is heavy, light, none, objectively directional, or subjectively directional.
+**Gravity:** By default a demiplane's gravity is normal and oriented in one direction, like what most creatures are used to on the Material Plane. You may adjust the plane's gravity to be heavy, light, none, objectively directional, or subjectively directional.
 
 **Weather:** If you possess the Weather sphere, you may grant a weather and seasonal cycle to your demiplane, customizable as you see fit (for example, your demiplane could always be winter or have week-long seasons).
 

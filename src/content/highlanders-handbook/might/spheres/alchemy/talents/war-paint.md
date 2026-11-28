@@ -7,6 +7,7 @@ tags:
 ---
 
 **Craft DC:** 15
+
 You gain the knowledge of two types of war paint when you gain this talent; you may create any one type of war paint you know, chosen at the time the formulae is crafted.
 
 There are eleven common variations of war paint, each providing a specific benefit to aid their hunters, warriors, and heroes in a variety of tasks. War paint can be applied to any visible part of the body — typically the face, shoulders, legs, or arms. While normally applied to the skin, it can be applied to armor or clothing. Applying a dose of war paint is a full-round action that provokes an attack of opportunity. War paint does not take up an item slot, but you can only benefit from one color of war paint at a time—applying a dose of a different color replaces the effects of the previous application. Once applied, the effects granted by the war paint last for 2 hours. You may select this talent multiple times; each time you gain knowledge of two more types of war paint. War paint have the following effects based on their color:
@@ -24,5 +25,3 @@ There are eleven common variations of war paint, each providing a specific benef
 - **Yellow:** Grants a +5 competence bonus on Perception checks, +1 per 4 ranks in Craft (alchemy).
 
 You can increase the Craft DC for this formulae in increments of 5 to increase the duration of the war paint’s effects by 2 additional hours.
-
------

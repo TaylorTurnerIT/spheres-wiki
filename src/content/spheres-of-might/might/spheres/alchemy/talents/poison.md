@@ -19,6 +19,5 @@ After creating a poison, you may make a melee touch attack against a target (if 
 You cannot gain a (formulae) talent unless you possess the (formulae) package, nor a (toxin) talent unless you possess the (poison) package.
 
 ### Note: The Alchemy Sphere and Other Poisons
-Unless stated otherwise within the talent, Alchemy talents that involve poisons only work for poisons created with the Alchemy sphere itself. They do not improve poisons created through other means, such as traditional crafting or class features from outside the Spheres system.
 
----
+Unless stated otherwise within the talent, Alchemy talents that involve poisons only work for poisons created with the Alchemy sphere itself. They do not improve poisons created through other means, such as traditional crafting or class features from outside the Spheres system.

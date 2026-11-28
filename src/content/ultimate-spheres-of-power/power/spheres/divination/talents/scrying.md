@@ -13,12 +13,12 @@ You may spend 2 spell points and 1 hour to observe a creature or object as if us
 
 | Knowledge | Will Save Modifier |
 |---|---|
-| None^ | +10 |
+| None<sup>1</sup> | +10 |
 | Secondhand (you have heard of the subject) | +5 |
 | Firsthand (you have met the subject) | +0 |
 | Familiar (you know the subject well) | -5 |
 
-^You must have some sort of connection (see below) to a creature of which you have no knowledge
+<sup>1</sup> You must have some sort of connection (see below) to a creature of which you have no knowledge.
 
 **Table: Connection (Scrying)**
 

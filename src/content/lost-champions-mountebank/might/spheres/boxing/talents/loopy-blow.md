@@ -1,6 +1,6 @@
 ---
 id: "loopy-blow"
-name: "Loopy Blow (counter)"
+name: "Loopy Blow"
 tier: "basic"
 tags: ["counter"]
 ---

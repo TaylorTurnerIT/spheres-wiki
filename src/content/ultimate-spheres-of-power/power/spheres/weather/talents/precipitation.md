@@ -14,6 +14,7 @@ Severity of the snow or storm effects depends on the severity of the Precipitati
 **Note:** While water freezes at Cold severity 3, magic cannot cause rain to instantly become snow as it falls until severity level 4, since the magical water/cold is only augmenting the natural process, not replacing it.
 
 **Table: Precipitation Severity**
+
 | Level | Rain Effects | Combined with Cold 4 and higher (Snow Effects) | Combined with Winds 4 and higher (Storm Effects) |
 | --- | --- | --- | --- |
 | 1 | None | None | None |
@@ -25,6 +26,7 @@ Severity of the snow or storm effects depends on the severity of the Precipitati
 | 7 | Great flood | Avalanche | Typhoon |
 
 **Rain Effects**
+
 **Mist:** Mist grants all creatures concealment from any creatures over 100 feet away (all attacks suffer a 20% miss chance).
 
 **Fog:** The caster may create light rain or fog. If fog is chosen, it obscures all sight beyond 5 feet, including darkvision. Creatures 5 feet away have concealment.

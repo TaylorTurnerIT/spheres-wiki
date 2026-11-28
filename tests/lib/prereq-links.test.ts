@@ -122,10 +122,26 @@ describe("V85 — distinct same-name talents", () => {
   });
 
   it("prefers an exact registered name with parentheses to stripping its qualifier", () => {
+    const parenthesizedResolvers: EntryResolvers = {
+      resolveSphere: (name, base) =>
+        name.toLowerCase() === "boxing" ? `${base}might/boxing/` : null,
+      resolveTalent: (name, base) => {
+        const lower = name.toLowerCase();
+        if (lower === "elongated step (stance)") {
+          return `${base}might/boxing/elongated-step/`;
+        }
+        if (lower === "elongated step") {
+          return `${base}might/boxing/elongated-step-stripped/`;
+        }
+        return null;
+      },
+      resolveFeat: () => null,
+    };
     const links = filterLinks(
       parsePrerequisiteText(
         "Boxing sphere (Elongated Step (stance)).",
         "/spheres-wiki/",
+        parenthesizedResolvers,
       ),
     );
     expect(links).toContainEqual({
