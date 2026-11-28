@@ -15,11 +15,51 @@
     'dark-night': 'Dark Night',
   };
 
+  const REDUCED_MOTION = () =>
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  let activeThemeTransition: { skipTransition?: () => void } | null = null;
+
   function applyTheme(value: string) {
     const theme = (LABELS as Record<string, string>)[value] ? value : 'light';
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem(STORAGE_KEY, theme); } catch {}
     syncButton(theme);
+  }
+
+  function switchThemeCoordinated(value: string) {
+    const root = document.documentElement;
+    activeThemeTransition?.skipTransition?.();
+    activeThemeTransition = null;
+
+    const commit = () => {
+      root.classList.add('theme-switching');
+      applyTheme(value);
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    };
+
+    const startVT = (document as Document & {
+      startViewTransition?: (cb: () => void) => {
+        finished?: Promise<unknown>;
+        skipTransition?: () => void;
+      };
+    }).startViewTransition;
+
+    if (typeof startVT === 'function' && !REDUCED_MOTION()) {
+      const vt = startVT.call(document, () => {
+        root.classList.add('theme-switching');
+        applyTheme(value);
+      });
+      activeThemeTransition = vt;
+      vt.finished?.finally(() => {
+        if (activeThemeTransition === vt) activeThemeTransition = null;
+        root.classList.remove('theme-switching');
+      });
+      return;
+    }
+
+    commit();
   }
 
   function syncButton(theme: string) {
@@ -51,7 +91,7 @@
     btn.dataset.bound = 'true';
     btn.addEventListener('click', () => {
       const next = ORDER[(ORDER.indexOf(currentTheme()) + 1) % ORDER.length];
-      applyTheme(next);
+      switchThemeCoordinated(next);
     });
   }
 
