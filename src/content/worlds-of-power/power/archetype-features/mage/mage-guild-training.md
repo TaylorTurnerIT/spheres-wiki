@@ -4,7 +4,7 @@ name: "Guild Training"
 level: 2
 tags: []
 alters:
-  - bonus-feat
+  - incanter-bonus-feat
 ---
 
 Mages have the option to train with a mage's guild. Each guild is built around a particular sphere, and so long as the mage has access to a guild, each time she would gain a bonus feat between 2nd and 14th level she may instead take guild training in a sphere she already possesses. The first time a mage takes guild training in a sphere she gains the minor power from the corresponding guild. Whenever the mage takes guild training thereafter, she may choose to take guild training in a new sphere, or gain access to the next higher power from a guild she has already trained with (lesser, greater, or master). A guild must have a member who already possesses a guild power before it may be taught to a PC.

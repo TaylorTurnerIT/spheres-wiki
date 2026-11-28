@@ -4,9 +4,9 @@ name: "Extended Illusions"
 level: 10
 tags: ["supernatural"]
 replaces:
-  - hide-in-plain-sight-su
+  - fey-adept-hide-in-plain-sight-su
 alters:
-  - permanent-illusion
+  - fey-adept-permanent-illusion
 ---
 
 At 10th level, the immersed may concentrate on Illusion sphere effects for up to 10 minutes per caster level. If he possesses the Focused Imagination talent, he may concentrate up to 1 hour per caster level instead.

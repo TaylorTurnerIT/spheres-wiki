@@ -4,10 +4,10 @@ name: "Creature of Night"
 level: 1
 tags: []
 replaces:
-  - wild-empathy-ex
-  - steal-language-su
-  - boundless-communication-ex
-  - endless-communication-ex
+  - shifter-wild-empathy-ex
+  - shifter-steal-language-su
+  - shifter-boundless-communication-ex
+  - shifter-endless-communication-ex
 ---
 
 The night terror gains the following abilities at the listed levels:

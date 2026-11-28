@@ -4,7 +4,7 @@ name: "Illusion Specialty"
 level: 4
 tags: []
 replaces:
-  - truesight-sp
+  - fey-adept-truesight-sp
 ---
 
 At 4th level and every 4 levels thereafter, the immersed receives a single Illusion sphere talent or Surreal feat as a bonus talent or bonus feat. Whenever the immersed rests to regains spell points, they may exchange these talents or feats for any other Illusion sphere talents or Surreal feats for which he meets the prerequisites.

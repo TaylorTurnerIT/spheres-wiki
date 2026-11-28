@@ -4,7 +4,7 @@ name: "Summon Spirit"
 level: 4
 tags: []
 alters:
-  - bound-nexus
+  - soul-weaver-bound-nexus
 ---
 
 In addition to the other options a shaman may summon with their summon spirit bound nexus powers, they may also summon ghosts (NPCs with a random class and the ghost template).
