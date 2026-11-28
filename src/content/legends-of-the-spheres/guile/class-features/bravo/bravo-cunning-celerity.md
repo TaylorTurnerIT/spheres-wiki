@@ -1,7 +1,7 @@
 ---
 id: "bravo-cunning-celerity"
 name: "Cunning Celerity (Ex)"
-level: 1
+level: 2
 tags: []
 ---
 

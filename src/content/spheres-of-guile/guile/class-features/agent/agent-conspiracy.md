@@ -1,7 +1,7 @@
 ---
 id: "agent-conspiracy"
 name: "Conspiracy"
-level: 1
+level: 2
 tags: []
 isTraitContainer: true
 ---
