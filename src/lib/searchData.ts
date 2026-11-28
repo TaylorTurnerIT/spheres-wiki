@@ -118,6 +118,7 @@ export const CLASS_SUBTITLES: Record<string, string> = {
   bokor: "Vancian & spherecasting hybrid prestige class",
   cyborg: "Personalized cyberware Tinker prestige class",
   "forest-lord": "Nature & Cryptwoods prestige class",
+  "renowned-warrior": "Legacy & martial leadership prestige class",
   superintelligence: "Silvermind host-transfer Tinker prestige class",
   tempestarii: "Weather & airship-storm prestige class",
   "waking-sleeper": "Conditioned recall combat prestige class",
