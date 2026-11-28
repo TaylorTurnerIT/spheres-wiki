@@ -13,14 +13,14 @@ You can provide special maintenance to the flourish associated with the Precious
   - **Armor:** The armor confers a 50% chance to cause any critical hit or source of precision damage made against the wearer to instead be considered a normal hit. If the wearer already has a similar ability (such as fortification), then they can roll the percentile roll twice and choose which result to take whenever they roll to determine the results of the critical hit or precision damage.
   - **Weapon:** When used to sunder, the damage dealt is maximized. If the sunder attempt was a successful critical hit, the weapon’s critical multiplier increases by 1 for the attack.
 - *Alchemical Silver or Mithral:* Whenever a creature with DR/silver is within long range of such an object, the object begins to shed light as a candle.
-    *Special—Singing Steel:* The user can spend an immediate action within 1 round of an object losing resonance to resonate the object without having to brush it.
-    *Special—Sunsilver:* The material’s ability to reflect light can affect a creature within close range.
+  - *Special—Singing Steel:* The user can spend an immediate action within 1 round of an object losing resonance to resonate the object without having to brush it.
+  - *Special—Sunsilver:* The material’s ability to reflect light can affect a creature within close range.
   - **Armor or Shield:** The attack roll penalty associated with this flourish is doubled. Additionally, the damage dealt to a creature that is grappled (or grappling) the wearer increases to 2d6 + the armor or shield’s enhancement bonus.
-      *Singing Steel:* The user gains sonic resistance 5. Additionally, whenever a creature successfully hits the user with a melee attack, the user can dismiss the resonance on the object as a free action usable outside of their turn to deal 1d6 sonic damage per 3 associated ranks to the attacker (Fortitude halves).
-      *Sunsilver:* If a creature fails the saving throw against this material’s ability, they become blinded instead of dazzled on a failed save, or dazzled for 1 minute on a successful save.
+    - *Singing Steel:* The user gains sonic resistance 5. Additionally, whenever a creature successfully hits the user with a melee attack, the user can dismiss the resonance on the object as a free action usable outside of their turn to deal 1d6 sonic damage per 3 associated ranks to the attacker (Fortitude halves).
+    - *Sunsilver:* If a creature fails the saving throw against this material’s ability, they become blinded instead of dazzled on a failed save, or dazzled for 1 minute on a successful save.
   - **Weapon:** The additional damage dealt to creatures with DR/silver increases to 2d6 + the weapon’s enhancement bonus. Additionally, a creature with a radiant wound must succeed at a Fortitude save each round for 1 minute or have the illusion, shapechange, or polymorph effect become suppressed for the remaining duration of the radiant wound.
-      *Singing Steel:* The sonic damage dealt increases to +2d8.
-      *Sunsilver:* While within an area of bright light, the weapon deals +2d8 fire damage, which bypasses any resistances or immunities a creature with DR/good may possess.
+    - *Singing Steel:* The sonic damage dealt increases to +2d8.
+    - *Sunsilver:* While within an area of bright light, the weapon deals +2d8 fire damage, which bypasses any resistances or immunities a creature with DR/good may possess.
 - *Angelskin*
   - **Armor:** The wearer reduces any evil aura they would radiate by +5 Hit Dice–an aura reduced below 1 Hit Die instead causes the creature’s evil aura to register as an equally intense good aura. Additionally, the wearer is always treated as neutral instead of evil for spells and supernatural effects dependent on alignment (as though the percentage chance were increased to 100%).
 - *Arcsilver:* An arcsilver object can be charged as part of moving as a move action (as long as the wearer or wielder moves at least half their speed).

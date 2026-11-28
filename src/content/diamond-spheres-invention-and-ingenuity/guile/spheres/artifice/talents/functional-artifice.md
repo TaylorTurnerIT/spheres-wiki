@@ -22,6 +22,6 @@ This clothing does not count as armor for any purpose, and cannot be granted enh
 
 **Secure (lock) (Craft (locks)):** The Disable Device DC to open the lock increases by 5 + 1/2 your ranks in Craft (locks)–a creature that fails such a check by 5 or more causes any tools being used (usually thieves’ tools) to be destroyed, or broken if they are magical (Fortitude negates).
 
-**Sturdy (Feet) (Craft (shoes):** The wearer can move through up to 5 feet of difficult terrain each round as if it were normal terrain, +5 feet per 10 ranks in Craft (shoes), and may 5-foot step into difficult terrain. Additionally, the wearer can run and charge across difficult terrain (this movement still costs twice as much as normal).
+**Sturdy (Feet) (Craft (shoes)):** The wearer can move through up to 5 feet of difficult terrain each round as if it were normal terrain, +5 feet per 10 ranks in Craft (shoes), and may 5-foot step into difficult terrain. Additionally, the wearer can run and charge across difficult terrain (this movement still costs twice as much as normal).
 
 If this flourish receives special maintenance, the wearer can ignore double the amount of feet of difficult terrain per round.

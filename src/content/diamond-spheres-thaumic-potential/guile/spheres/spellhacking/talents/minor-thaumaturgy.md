@@ -12,7 +12,7 @@ tags:
 You provide minor adjustments to the target object, making them easier or more convenient to use. The object gains any number of the listed options of your choice when it is hacked (which can be changed as a standard action while the object remains within range).
 
 - **Adaptive:** The item instantly shrinks or grows to suit the size of a creature that picks it up (unless it is already attended by another creature). The item reverts to its original size 1 round after it leaves the creature’s possession.
-- **Alter Illumination:** The wielder can spend a swift action to cause the object to shed light as a torch (shedding normal light in a 20-foot radius, and increasing the light level for an additional 20 feet by one step (maximum normal light).
+- **Alter Illumination:** The wielder can spend a swift action to cause the object to shed light as a torch (shedding normal light in a 20-foot radius, and increasing the light level for an additional 20 feet by one step (maximum normal light)).
 
 The wielder can spend a free action to have the object cease shedding light–this includes any other light-based properties that the object may normally produce (such as the magical illumination shed by magical weapons, or weapon qualities such as brilliant energy and flaming), and does not compromise such properties (but may change in appearance).
 
