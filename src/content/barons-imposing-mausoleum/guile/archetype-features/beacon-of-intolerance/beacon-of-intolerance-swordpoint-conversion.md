@@ -14,7 +14,7 @@ This effect can be reversed using a ritual equivalent of the atonement spell or 
 
 ## Alternate Fervor and Channeling options
 
-In addition to using Fervor to deal or heal damage on a creature, a warpriest may choose to gain the divine touch class feature of an avowed paladin, using his warpriest level in place of his paladin level. If he does this, he gains channel divinity at 4th level rather than the warpriest's normal normal channel energy class feature (though channel divinity may be replaced as if it were channel energy). Uses divine touch gained in this way may be spent as if they were uses of fervor for the purpose of warpriest class features.
+In addition to using Fervor to deal or heal damage on a creature, a warpriest may choose to gain the divine touch class feature of an avowed paladin, using his warpriest level in place of his paladin level. If he does this, he gains channel divinity at 4th level rather than the warpriest's normal channel energy class feature (though channel divinity may be replaced as if it were channel energy). Uses divine touch gained in this way may be spent as if they were uses of fervor for the purpose of warpriest class features.
 
 ## Favored Enemy Equivalent
 

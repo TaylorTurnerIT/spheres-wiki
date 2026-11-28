@@ -950,7 +950,7 @@ Distill Compound, Protection sphere (Breathless (aegis)); **Cost** 100 gp
 **Aura** faint (+2), moderate (+4), or strong (+6) Enhancement; **CL** 4th (+2), 7th (+4), or 14th (+6)
 **Weight** 1/10 lbs.; **Price** 400 gp (+2), 700 gp (+4), or 1,400 gp (+6)
 
-This bright white potion potion provides a +2/+4/+6 enhancement bonus to Intelligence for 4/7/14 rounds when consumed.
+This bright white potion provides a +2/+4/+6 enhancement bonus to Intelligence for 4/7/14 rounds when consumed.
 
 **Construction Requirements**
 Distill Compound, Enhancement sphere (Mental Enhancement (enhance)); **Cost** 200 gp (+2), 350 gp (+4), or 700 gp (+6)
@@ -1053,7 +1053,7 @@ Distill Compound, Mind sphere (Courage (charm), Powerful Charm); **Cost** 625 gp
 You can walk on water for the next 5 minutes. Water and all other liquid becomes solid to you, allowing you to move over it as if it were normal ground. Especially turbulent water (such as during a storm) may count as difficult terrain. You may always choose to sink into the water and swim if you so desire, in which case you are considered to have a swim speed equal to your land speed, granting you all the usual benefits of a swim speed, including a racial +8 bonus to Swim checks. This does not, however, grant you the ability to breathe underwater.
 
 **Construction Requirements**
-Distill Compound, Nature sphere ((water) package), Nature’s Movement (spirit)); **Cost** 625 gp
+Distill Compound, Nature sphere ((water) package), Nature’s Movement (spirit); **Cost** 625 gp
 
 #### Potion of Winged Flight
 

@@ -7,7 +7,7 @@ tags: []
 
 *You learn how to make gizmos which contain multiple sets of options as a compact bundle.*
 
-**Augmentation: Multifunctional Augmentations**: Whenever you craft an *augmentation* with multiple options determined at time of its creation, you can craft it with 2 options, +1 option per 10 gizmo levels. The user may switch between chosen options as a standard action; if a battery use ability was active, its remaining duration is shared with the new option (if it is the same battery use ability). In addition, an *augmentation* modified with this talent gains gains the following battery use:
+**Augmentation: Multifunctional Augmentations**: Whenever you craft an *augmentation* with multiple options determined at time of its creation, you can craft it with 2 options, +1 option per 10 gizmo levels. The user may switch between chosen options as a standard action; if a battery use ability was active, its remaining duration is shared with the new option (if it is the same battery use ability). In addition, an *augmentation* modified with this talent gains the following battery use:
 
 - **Battery Use**: The user may deplete 1 battery as a free action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the user may benefit from 2 of the *augmentation's* chosen options simultaneously. Any penalties or limitations of the *augmentation* are applied to the user as normal. When the user spends a standard action to switch chosen options, the user may select one or both of the currently active options to change.
 

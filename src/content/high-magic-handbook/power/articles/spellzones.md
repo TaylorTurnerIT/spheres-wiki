@@ -147,7 +147,7 @@ This spellzone is commonly utilized by spellcasters in their own personal labora
 **Triggered Effects**
 
 - The owner or owners of the room (as designated in the creation of the spellzone) may light or snuff out any fireplaces, torches, or braziers in the room with command words (CL 5th).
-- The owner or owners may speak a command word to reroll a Knowledge check, gaining an additional +2 insight bonus to the check) (CL 4th).
+- The owner or owners may speak a command word to reroll a Knowledge check, gaining an additional +2 insight bonus to the check (CL 4th).
 - The owner or owners may speak a command word to command any unattended object of Small or smaller size to move anywhere else in the room (as designated by the commander) at a rate of 25 feet per round. (CL 5th).
 
 **Construction Requirements**

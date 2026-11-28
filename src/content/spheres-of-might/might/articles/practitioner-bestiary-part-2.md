@@ -902,7 +902,7 @@ N Colossal Dragon
 **Feats** Extra Combat Talent x2, Flyby Attack, Greater Vital Strike, Hover, Improved Vital Strike, Lightning Reflexes, Muscular Reflexes, Power Attack, Skill Focus (Stealth), Toughness, Vital Strike
 **Martial Tradition** Dragon, **PAM** Cha, **DC** 31
 **Talents** Berserker (Beat Down, Bone-Breaker, Deathless,Greater Sunder, Leg-Smasher, Rending Claws, Shieldbreaker), Brute (Earthquake Stomp, Focused Might, Follow-Through, Greater Brute, Greater Shove, Stampede, Unstoppable, Wing Buffet), Equipment (Unarmed Training), Lancer (Gore Toss), Open Hand, Shield (Deflecting Shield, Flexible Cover, Protective Tail, Redirecting Shield)
-**Skills** Bluff +37, Diplomacy +37), Fly +22, Intimidate +37, Knowledge (history) +37, Knowledge (local) +37, Perception +37, Stealth +29, Sense Motive +37, Survival +37, Swim +48, Use Magic Device +37
+**Skills** Bluff +37, Diplomacy +37, Fly +22, Intimidate +37, Knowledge (history) +37, Knowledge (local) +37, Perception +37, Stealth +29, Sense Motive +37, Survival +37, Swim +48, Use Magic Device +37
 **Languages** Common, Cyclops, Draconic, Dwarven, Elvish, Giant, Goblin, Halfling, Undercommon
 
 ---
@@ -969,8 +969,7 @@ LN Large outsider (extraplanar, inevitable, lawful)
 
 **Spell-Like Abilities** (CL 16th; concentration +23)
 Constant—air walk, true seeing
-At will—dimension door, fear (DC 21), greater command (DC
-22), greater dispel magic, mass inflict light wounds (DC 22), locate creature
+At will—dimension door, fear (DC 21), greater command (DC 22), greater dispel magic, mass inflict light wounds (DC 22), locate creature
 1/day—chain lightning (DC 23), circle of death (DC 23), mark of justice, wall of force
 1/week—earthquake (DC 25), geas/quest, plane shift (DC 22)
 
@@ -1034,7 +1033,7 @@ When violence is required, the leprechaun begins by stealing critical items usin
 **Talents** Athletics (climb package, Mighty Conditioning, Scale Foe), Boxing (Gazelle Punch, Shoulder Roll), Dual Wielding (Critical Follow Up), Equipment (Critical Genius, Unarmored Training), Open Hand, Scoundrel
 **Skills** Acrobatics +10, Bluff +15, Climb +14, Escape Artist +15, Knowledge (nature) +9, Perception +23, Perform (comedy) +8, Perform (dance) +8, Sense Motive +14, Sleight of Hand +20, Stealth +19; **Racial Modifiers** +8 Perception, +4 Sleight of Hand
 **Languages** Common, Elven, Halfling, Sylvan
-**SQ** conscript specializations (finesse training (unarmed), resolve, sneak attack (+1d6), leprechaun magic
+**SQ** conscript specializations (finesse training (unarmed), resolve, sneak attack (+1d6)), leprechaun magic
 
 **Special Abilities**
 **Leprechaun Magic (Sp)** When a leprechaun uses any of its spell-like abilities to deceive, trick, or humiliate a creature (at the GM’s discretion), the spell-like ability resolves at caster level 8th rather than 4th. If a leprechaun uses its spell-like abilities in this manner, it has a bonus of +11 on concentration checks.

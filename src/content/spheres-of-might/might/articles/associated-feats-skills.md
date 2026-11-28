@@ -23,7 +23,7 @@ For the full rules on associated feats and associated skills, see Using Spheres 
 | Chairbreaker | Barroom (Shatter talent) |
 | Charge Through | Brute (Unstoppable talent) |
 | Charging Hurler | Athletics (Skillful Charge talent) |
-| Circling Mongoose | Open Hand (Featherlight Positioning (stance) talent [Youxia HB] |
+| Circling Mongoose | Open Hand (Featherlight Positioning (stance) talent) [Youxia HB] |
 | Cleave | Berserker (Advancing Carnage talent) |
 | Cleave Through | Berserker (Advancing Carnage talent x2) |
 | Cleaving Finish | Berserker (Reaper's Momentum talent) |
@@ -96,7 +96,7 @@ For the full rules on associated feats and associated skills, see Using Spheres 
 | Multiweapon Fighting | Practitioner Bestiary (Dual Wielding: Multi-Limbed Combat talent) |
 | Nimble Moves | Warleader (Courier's Dash (tactic) talent x2) |
 | Outflank | Beastmastery (Pack Attack talent) or Leadership (Pack tactics talent) |
-| Pinpoint Targeting | Sniper (Eviscerating Shot (snipe) talent [Conq. HB] |
+| Pinpoint Targeting | Sniper (Eviscerating Shot (snipe) talent) [Conq. HB] |
 | Point-Blank Shot | Barrage (Base) |
 | Power Attack | Equipment (Versatile Fighter (stance) talent) [Youxia HB] |
 | Precise Shot | Sniper (Base) |

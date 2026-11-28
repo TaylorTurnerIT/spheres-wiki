@@ -37,4 +37,4 @@ Additionally, the bravo can outwit a creature as a cost as part of making an att
 
 ###### Impromptu Carnage (Ex)
 
-At 20th level, any improvised weapons that the bravo wields are treated as if they possessed a +5 enhancement bonus for the purposes of bypassing damage reduction (allowing him to bypass damage reduction for cold iron, silver, and adamantine, or damage reduction that is alignment-based.
+At 20th level, any improvised weapons that the bravo wields are treated as if they possessed a +5 enhancement bonus for the purposes of bypassing damage reduction (allowing him to bypass damage reduction for cold iron, silver, and adamantine, or damage reduction that is alignment-based).

@@ -65,7 +65,7 @@ Spheres of Guile associates many feats and skills with its system, either by rep
 | Spirit of the Corps | Performance (Encouraging Jaunt (dance) talent) |
 | Spring Attack | Performance (Dynamic Pace (dance) talent) |
 | Step Up | Study (Predict Movements (theory) talent) |
-| Storm-Lashed | Navigation (Aeronautical Adaptation (acclimation) talent |
+| Storm-Lashed | Navigation (Aeronautical Adaptation (acclimation) talent) |
 | Street Smarts | Faction (Review Intelligence talent) |
 | Stylized Spell | Spellhacking (Misleading Magic talent) |
 | Subjective Mobility | Navigation (Beyonder (acclimation) talent) |
@@ -77,8 +77,8 @@ Spheres of Guile associates many feats and skills with its system, either by rep
 | Visceral Threat | Bluster (Threatening Persona talent) |
 | Weapon Adept | Artifice (Armament Modder talent) |
 | Weathered Warrior | Artifice (Martial Artifice talent (Craft (bows) option)) |
-| Wind Rider | Navigation (Aeronautical Adaptation (acclimation) talent |
-| Wingover | Navigation (Aeronautical Adaptation (acclimation) talent |
+| Wind Rider | Navigation (Aeronautical Adaptation (acclimation) talent) |
+| Wingover | Navigation (Aeronautical Adaptation (acclimation) talent) |
 | Wood Crafter | Navigation (Natural Artifice talent) |
 
 ---

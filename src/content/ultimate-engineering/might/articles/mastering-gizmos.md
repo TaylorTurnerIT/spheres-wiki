@@ -282,7 +282,7 @@ With a successful proficiency check (using the gizmo's associated skill check), 
 
 ### Sources of Mobility
 
-The Pathfinder core rules do not cover how a creature with multiple types of movements can use them during the same turn (or multiple sources of the same type of movement, such as two different base speeds granted by various sources.
+The Pathfinder core rules do not cover how a creature with multiple types of movements can use them during the same turn (or multiple sources of the same type of movement, such as two different base speeds granted by various sources).
 
 This book suggests the following, when considering the Tinker sphere granting numerous different movement modes of the same kind (such as treads for difficult terrain, wheels for flat surfaces, and so on):
 

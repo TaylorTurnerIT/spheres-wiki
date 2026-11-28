@@ -31,7 +31,7 @@ An expanded portable wall is damaged and destroyed as an unattended object, and 
 
 **Modification: Endurance Modifier (gizmo, minor)**: This *modification* is attached to an object (including other gizmos but never another endurance modifier *modification*). The attached object treats its hardness as being equal to the gizmo's hardness, or its own hardness +5, whichever is higher. This *modification* can be attached to objects of up to Medium size + 1 size category larger per 3 gizmo levels.
 
-**Modification: Expanding Shield (gizmo, minor)**: This *modification* is attached to a shield. The attached shield may be used as though it were a portable wall minor gizmo (activating and setting the portable wall down as normal). The attached shield cannot be used as a shield while it is expanded this way (and must be collapsed and made portable again to use normally as a shield.
+**Modification: Expanding Shield (gizmo, minor)**: This *modification* is attached to a shield. The attached shield may be used as though it were a portable wall minor gizmo (activating and setting the portable wall down as normal). The attached shield cannot be used as a shield while it is expanded this way (and must be collapsed and made portable again to use normally as a shield).
 
 - **Advanced Gizmo**: An advanced expanding shield functions as an advanced portable wall gizmo. In addition, the user may spend a swift action to have the attached shield change its form between a buckler, light shield, heavy shield, or tower shield; the attached shield returns to its original form if the *modification* is ever removed.
 
