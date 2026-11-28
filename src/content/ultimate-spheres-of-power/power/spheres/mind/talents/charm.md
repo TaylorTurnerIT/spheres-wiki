@@ -9,9 +9,7 @@ You may place charms on creatures. Charms require a standard action to use, have
 
 When you gain the Mind sphere, you gain the following charm:
 
----
 
----
 
 #### Suggestion
 
@@ -22,5 +20,3 @@ You may plant thoughts into a target's mind.
 **Greater Charm:** This works as the lesser charm, but may be up to a basic request. Very simple requests cause the save to be made with a -2 penalty. The target cannot be asked to do anything it would not normally do.
 
 **Powerful Charm:** This works as the lesser charm, but the creature obeys any course of action given, so long as the suggestion is not obviously fatal or against the target's nature. Basic requests cause the save to be made with a -2 penalty, while very simple requests cause the save to be made with a -4 penalty.
-
----
