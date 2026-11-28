@@ -15,7 +15,7 @@ Roll **1d100** on the table below when a wild magic event is triggered by a [Nat
 | 2 | For 1d6 rounds, the caster is surrounded by a dust storm, as per the Dust Storm talent. |
 | 3 | The spell point cost of the effect increases by 1. If the caster does not have enough spell points, he is instead staggered until the end of his next turn. |
 | 4 | For 1 round per caster level, the caster is polymorphed into a water elemental as the Elemental Transformation talent of the Alteration sphere, granting only the elemental resistance (cold) ability as a trait. This overrides any polymorph effects currently active on the caster. |
-| 5 | For 1 hour per caster level, all plants become hostile to the caster. All plant creatures are hostile to the caster, and if any plant is capable of movement or is animated, such as through the the pummel geomancing ability, they will attack the caster if at all possible, ignoring all other targets. |
+| 5 | For 1 hour per caster level, all plants become hostile to the caster. All plant creatures are hostile to the caster, and if any plant is capable of movement or is animated, such as through the pummel geomancing ability, they will attack the caster if at all possible, ignoring all other targets. |
 | 6 | All creatures within close range of the target or center of the target area must succeed on a Reflex save or catch on fire. |
 | 7 | For 1d6 hours, all flowers within long range of the caster smell foul. All creatures who end a turn standing in a square that has a flower is sickened until leaving the square. Creatures that do not breathe are not affected. |
 | 8 | Effect receives a +2 bonus to caster level. |

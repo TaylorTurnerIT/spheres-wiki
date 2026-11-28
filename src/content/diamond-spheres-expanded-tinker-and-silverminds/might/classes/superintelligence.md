@@ -33,4 +33,3 @@ The superintelligence is a versatile and open-ended prestige class for the silve
 
 **Class Skills**: None (see Adaptive Protocols).
 
-**Table: Superintelligence**

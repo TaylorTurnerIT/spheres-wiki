@@ -420,7 +420,7 @@ This replaces bonus feat. **Special:** A human that selects this alternate racia
 
 #### Ifrit
 
-**Burning Focus:** Ifrit with martial training often learn to channel their natural fire into their weaponry, catching them afire or turning the metal red hot. They can achieve martial focus as a practitioner. When they have martial focus they may convert up to their practitioner modifier in weapon damage they deal to fire damage. In addition, they may expend martial focus to convert all weapon damage they deal to to fire damage until the beginning of their next turn. This replaces fire affinity and spell-like ability.
+**Burning Focus:** Ifrit with martial training often learn to channel their natural fire into their weaponry, catching them afire or turning the metal red hot. They can achieve martial focus as a practitioner. When they have martial focus they may convert up to their practitioner modifier in weapon damage they deal to fire damage. In addition, they may expend martial focus to convert all weapon damage they deal to fire damage until the beginning of their next turn. This replaces fire affinity and spell-like ability.
 
 **Elemental Call:** Scions of powerful genies can claim a servitor as their inheritance. They gain Basic Magic Training in the Conjuration sphere as a bonus feat at 1st level. The companion must take Elemental Creature (form) as its first talent, selecting fire as its element. This replaces fire affinity and the spell-like ability racial traits.
 
@@ -458,7 +458,7 @@ This replaces bonus feat. **Special:** A human that selects this alternate racia
 
 **Fox's Wedding:** Some kitsune possess an affinity for weather magic instead of enchantments. They gain Basic Magic Training in the Weather sphere as a bonus feat. This replaces kitsune magic.
 
-**Human Guise:** Kitsune often take on a humanoid visage to better blend with society. A kitsune with this alternate racial trait receives Transformation as a bonus feat at 1st level, choosing the the Anthropomorphic Transformation (transformation) talent to take the form of a single human (or other suitable humanoid at the GM's discretion). The kitsune does not choose another (form) or (body) talent to emulate and does not gain the additional +2 traits normally granted by Anthropomorphic Transformation. The kitsune must undergo cosmetic changes to disguise as their chosen humanoid form, gaining a +10 bonus on Disguise checks to appear as that humanoid race. This replaces change shape.
+**Human Guise:** Kitsune often take on a humanoid visage to better blend with society. A kitsune with this alternate racial trait receives Transformation as a bonus feat at 1st level, choosing the Anthropomorphic Transformation (transformation) talent to take the form of a single human (or other suitable humanoid at the GM's discretion). The kitsune does not choose another (form) or (body) talent to emulate and does not gain the additional +2 traits normally granted by Anthropomorphic Transformation. The kitsune must undergo cosmetic changes to disguise as their chosen humanoid form, gaining a +10 bonus on Disguise checks to appear as that humanoid race. This replaces change shape.
 
 **Magical Tails:** Some kitsune are naturally gifted in magic and grow additional tails as their innate power increases. Legend says that the fur of such gifted kitsune will change to snow white upon growing their 9th and final tail.
 
