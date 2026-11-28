@@ -74,7 +74,7 @@ Roll **1d100** on the table below when a wild magic event is triggered by a [Tel
 | 61 | For 1 hour per caster level, the weight of the equipment of all creatures within close range is halved. |
 | 62 | (Combat) For 1 round per caster level, all ranged attacks near the caster are partially deflected, imposing a -1 - 1 per 5 caster level penalty on all ranged attacks made with natural or manufactured weapons targeting creatures within close range of the caster. |
 | 63 | (Combat) All allied creatures within close range of the target are targeted by a bull rush maneuver away from the target as the Telekinetic Maneuver talent. |
-| 64 | All hostile creatures within close range of the target or center of the target area are are targeted by a bull rush check to move them directly away from the target or center of the target area as the Telekinetic Maneuver talent. |
+| 64 | All hostile creatures within close range of the target or center of the target area are targeted by a bull rush check to move them directly away from the target or center of the target area as the Telekinetic Maneuver talent. |
 | 65 | The caster gains knowledge of one talent of his choice from this sphere for 1 round. |
 | 66 | The caster immediately flies 100 ft. in a random direction, (as a splash weapon miss). The caster moves to the furthest safe space in this direction up to this distance and stops; the caster cannot slam into a wall or pass through or end the movement in an intrinsically dangerous space. |
 | 67 | All unattended objects of Small size or smaller within close range of the caster begin to spin slowly, like a top, for 1d6 rounds. |

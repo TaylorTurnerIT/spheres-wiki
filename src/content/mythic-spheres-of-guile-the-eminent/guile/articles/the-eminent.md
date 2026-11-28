@@ -581,7 +581,7 @@ You gain the benefits of permanent mind blank, with a caster level equal to your
 
 #### Regression to the Mean (Su)
 
-Whenever you or an ally makes a die roll, you can expend one use of mythic power after the die roll to treat the result of that roll as if it were the mathematical average for that roll, whether it involves a single die or multiple dice, treating each d4 result as 2.5, each d6 as as 3.5, each d8 as 4.5, each d10 as 5.5, each d12 as 6.5, and each d20 as 10.5, rounding down if the die roll involves an odd number of dice (including a single die). This does not require an action. You can expend one use of mythic power (two uses if the target is a mythic creature) as an immediate action to use this ability to affect an opponent’s die roll. You cannot affect an opponent whose mythic rank or tier exceeds yours with this ability.
+Whenever you or an ally makes a die roll, you can expend one use of mythic power after the die roll to treat the result of that roll as if it were the mathematical average for that roll, whether it involves a single die or multiple dice, treating each d4 result as 2.5, each d6 as 3.5, each d8 as 4.5, each d10 as 5.5, each d12 as 6.5, and each d20 as 10.5, rounding down if the die roll involves an odd number of dice (including a single die). This does not require an action. You can expend one use of mythic power (two uses if the target is a mythic creature) as an immediate action to use this ability to affect an opponent’s die roll. You cannot affect an opponent whose mythic rank or tier exceeds yours with this ability.
 
 #### Steal Power (Su)
 

@@ -10,7 +10,7 @@ tags: []
 
 A shadow familiar does not need to eat, breathe, or sleep. This ability replaces deliver touch spells and improved evasion.
 
-**Shadow Rider:** At 7th level, a shadow familiar can make a single Stealth check to covertly merge with another creature’s shadow. When merged, it it completely undetectable by non-magical means, and may safely travel through bright conditions beyond 100 ft. from its master so long as its target casts a shadow to hide in. A shadow familiar can merge with a willing target’s shadow without need of a Stealth check.
+**Shadow Rider:** At 7th level, a shadow familiar can make a single Stealth check to covertly merge with another creature’s shadow. When merged, it is completely undetectable by non-magical means, and may safely travel through bright conditions beyond 100 ft. from its master so long as its target casts a shadow to hide in. A shadow familiar can merge with a willing target’s shadow without need of a Stealth check.
 
 The master always knows the location of her shadow familiar, as if using the Dowsing Divination talent without a range limitation.
 

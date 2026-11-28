@@ -9,7 +9,7 @@ tags: ["gizmo", "transmission"]
 
 **Augmentation & Transmission: Wearable Sensors (gizmo)**: You may craft any *detector* you could make as a wearable sensor; a wearable sensor is an advanced gizmo.
 
-- **Advanced Gizmo**: A wearable sensor remains active and does not require the user to spend actions to keep the sensor active (effectively providing the user with a constant sense; a wearable sensor's signal range is close range (regardless of your *detector's* normal signal range). The user may still adjust the *detector's* parameters as normal.
+- **Advanced Gizmo**: A wearable sensor remains active and does not require the user to spend actions to keep the sensor active (effectively providing the user with a constant sense); a wearable sensor's signal range is close range (regardless of your *detector's* normal signal range). The user may still adjust the *detector's* parameters as normal.
 
 **Computation & Transmission: Data Uplink (accommodation) (requires 5 ranks in associated skill)**: If this accommodation is granted to a gizmo that could gather information or display information, the gizmo may automatically broadcast this information to other gizmos within signal range. For example, a *detector* could constantly broadcast its current sensed targets (or lack thereof), a camera sensory gizmo could share video, a health monitor could broadcast the user's current vitals, and so on.
 

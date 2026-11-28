@@ -21,7 +21,7 @@ summary: "Spend spell points to enhance Artifice flourishes to drastically impro
 
 **Resistant:** The container (and objects stored within) is immune to all non-magical attack forms; even magical effects and abilities have a 75% chance of simply phasing through the object with no effect. This effect is suppressed when affected by the Plane Manipulator Warp sphere talent or similar effects that disrupt teleportation.
 
-The flourishes that benefit from this special maintenance are innately magical, allowing them to be suppressed or dispelled as normal (possessing a caster level equal to your Warp sphere caster level). The weight of an object that is containing an extradimensional space created using this feat is at most only twice the weight of the object itself, regardless of what is stored inside. If such an object becomes broken (or the object is turned inside out), its contents spill out, unharmed (but the object must be fixed or put right before it can be used again.
+The flourishes that benefit from this special maintenance are innately magical, allowing them to be suppressed or dispelled as normal (possessing a caster level equal to your Warp sphere caster level). The weight of an object that is containing an extradimensional space created using this feat is at most only twice the weight of the object itself, regardless of what is stored inside. If such an object becomes broken (or the object is turned inside out), its contents spill out, unharmed (but the object must be fixed or put right before it can be used again).
 
 You also gain the following flourish, which must be maintained with the special maintenance noted above:
 

@@ -11,7 +11,7 @@ A kingking with the self-assurance noble assent gains the following abilities at
 
 - *Noble Presence (Su)*: At 1st level, the kingking’s very presence is imposing, a tangible force of protection or malice, referred to as their “**noble presence**”. The kingking’s noble presence manifests in a number of ways, but primarily as a 30-foot aura that is constantly active. The kingking’s noble presence has a noble presence bonus equal to +2, +1 at 4th and every 3 levels thereafter.
 
-Once per round as as free action, the kingking may determine how their noble presence affects those around him:
+Once per round as a free action, the kingking may determine how their noble presence affects those around him:
 - *Ease*: The kingking and their allies gain a nobility bonus on all saving throws equal to their noble presence bonus.
 - *Impose*: The kingking’s enemies suffer a penalty on all saving throws equal to the kingking’s noble presence bonus.
 - *Force of Personality (Ex)*: At 10th level, the kingking’s force of personality is undeniable. The kingking becomes immune to ability damage, ability drain, and ability score penalties to their mental ability scores and to mind-affecting effects. These immunities are selective–the kingking may choose to be affected by such effects they deem beneficial.
