@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  findBaseAbilityByMarker,
   renderMarkdownFragment,
   splitBodyOnMarkers,
   stripBodySource,
@@ -223,5 +224,26 @@ describe("stripBodySource", () => {
 
   it("trims trailing whitespace after stripping", () => {
     expect(stripBodySource("Body text.\n\n*Source: Book*")).toBe("Body text.");
+  });
+});
+
+describe("findBaseAbilityByMarker", () => {
+  it("matches exact id first", () => {
+    const abilities = [
+      { id: "boost", name: "Boost" },
+      { id: "drain-apc", name: "Drain" },
+    ];
+    expect(findBaseAbilityByMarker(abilities, "boost")).toEqual(abilities[0]);
+  });
+
+  it("matches collision-suffixed base abilities by marker name", () => {
+    const abilities = [
+      { id: "drain-apc", name: "Drain" },
+      { id: "transfer-apc", name: "Transfer" },
+    ];
+    expect(findBaseAbilityByMarker(abilities, "drain")).toEqual(abilities[0]);
+    expect(findBaseAbilityByMarker(abilities, "transfer")).toEqual(
+      abilities[1],
+    );
   });
 });
