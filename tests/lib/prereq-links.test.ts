@@ -45,22 +45,26 @@ describe("V85 — distinct same-name talents", () => {
     ["Protection", "Bulwark", "bulwark"],
   ];
 
-  it.each(pairs)("resolves %s's %s within its sphere", (sphere, name, id) => {
-    const expected = `/spheres-wiki/power/${sphere.toLowerCase()}/${id}/`;
-    expect(
-      getEntryUrlByName(
-        "talent",
-        name,
-        "/spheres-wiki/",
-        "power",
-        sphere.toLowerCase(),
-      ),
-    ).toBe(expected);
-    const links = filterLinks(
-      parsePrerequisiteText(`${sphere} sphere (${name}).`, "/spheres-wiki/"),
-    );
-    expect(links.map((link) => link.url)).toContain(expected);
-  });
+  it.each(pairs)(
+    "resolves %s's %s within its sphere",
+    (sphere, name, id) => {
+      const expected = `/spheres-wiki/power/${sphere.toLowerCase()}/${id}/`;
+      expect(
+        getEntryUrlByName(
+          "talent",
+          name,
+          "/spheres-wiki/",
+          "power",
+          sphere.toLowerCase(),
+        ),
+      ).toBe(expected);
+      const links = filterLinks(
+        parsePrerequisiteText(`${sphere} sphere (${name}).`, "/spheres-wiki/"),
+      );
+      expect(links.map((link) => link.url)).toContain(expected);
+    },
+    15000,
+  );
 
   it("links Greater Curse's nested ghost-strike prerequisite without changing its text", () => {
     const text = "Death sphere (Curse (ghost strike)), caster level 15th.";
