@@ -1,7 +1,7 @@
 ---
 id: "bravo-incredible-stunt"
 name: "Incredible Stunt (Ex)"
-level: 1
+level: 10
 tags: []
 ---
 

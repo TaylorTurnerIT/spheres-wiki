@@ -1,7 +1,7 @@
 ---
 id: "dissident-strife-mastery"
 name: "Strife Mastery (Ex)"
-level: 1
+level: 20
 tags: []
 ---
 

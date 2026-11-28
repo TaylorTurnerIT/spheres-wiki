@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { inferFromPath } from "../src/lib/inferFromPath.ts";
+import { validateClassTable } from "./lib/class-table-validation.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -207,6 +208,16 @@ for (const filePath of allFiles) {
   if (entryType === "tag") {
     definedTags.add(entryId);
     continue;
+  }
+
+  if (entryType === "class") {
+    for (const tableError of validateClassTable(
+      frontmatter.classTable,
+      relPath,
+    )) {
+      console.error(tableError);
+      hasError = true;
+    }
   }
 
   const fmEnd = match.index + match[0].length;

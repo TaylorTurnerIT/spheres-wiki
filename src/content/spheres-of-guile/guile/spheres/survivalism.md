@@ -35,9 +35,9 @@ You also acquire the Canny Survivor ability.
 
 [Canny Survivor]
 
-### Survivalism Packages
+## Survivalism Packages
 
-#### Dredge Package
+### Dredge Package
 
 You can spend 10 minutes to dredge up to an amount of 5-foot squares equal to 5 + twice the number of ranks in the associated skill you possess, applying the effects of one (ground) talent to the area. The chosen squares must be contiguous, and a square must be within your natural reach for you to dredge it. This dredged area lasts for 1 hour per rank in the associated skill you possess.
 
@@ -47,7 +47,7 @@ A dredged area can be noticed with a successful DC 15 Perception check (although
 
 When you first gain this package, you gain the Disrupt Terrain (ground) talent.
 
-#### Harvest Package
+### Harvest Package
 
 You can spend 1 minute to harvest a single component from a Tiny or larger corpse. The component corresponds to one (harvest) talent you have. You cannot harvest a component the corpse does not have or that has already been harvested. Some talents gain benefits depending on the creature type the component was harvested from, known as the component’s ‘associated creature type’. A harvested component lasts indefinitely, but has no market value.
 
