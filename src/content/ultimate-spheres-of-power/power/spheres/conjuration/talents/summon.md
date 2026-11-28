@@ -145,6 +145,8 @@ Your companion only gains half its normal Hit Dice (rounded down), effectively t
 
 #### Guileful Companion
 
+*(Legends of the Spheres)*
+
 A guileful companion may combine skill spheres and talents to perform unique actions. A guileful companion gains Trade Expertise as a bonus talent.
 
 A guileful companion loses either the evasion, devotion, multiattack, and improved evasion special abilities or all natural attacks granted by its base form, and may exchange them both to also gain either the Sage Companion or Skillful Companion talent.
@@ -184,6 +186,8 @@ As a standard action, you may order a puppet companion to follow. Doing so cause
 ---
 
 #### Unwilling
+
+*(Spheres Apocrypha: Cohorts and Companions)*
 
 Your Conjuration sphere companion serves you unwillingly. Whenever you summon the companion, the first time you or it rolls for initiative during a combat encounter, or whenever you are engaged in an activity that requires a skill check and more then 1 round to accomplish (such as crafting items, recuperating, or researching rituals), it must attempt a Will saving throw against your Conjuration sphere DC. If the companion fails the Will save, you establish control over the companion.
 

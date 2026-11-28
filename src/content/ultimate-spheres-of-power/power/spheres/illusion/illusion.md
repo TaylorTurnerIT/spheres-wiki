@@ -114,4 +114,4 @@ For Suppressions, if all senses that make up the complex sense are suppressed by
 
 ### Illusion Talent Types
 
-Some talents are marked (sensory). These talents allow you to create illusions that affect senses beyond sight, such as sound, taste, smell, or touch.
+Some talents are marked (sensory). These talents allow you to create illusions that affect senses beyond sight, such as sound, taste, smell, or touch. The sense added is also noted in the tag.
