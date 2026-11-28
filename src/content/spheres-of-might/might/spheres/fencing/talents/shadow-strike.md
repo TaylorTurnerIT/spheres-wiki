@@ -1,7 +1,7 @@
 ---
 id: "shadow-strike"
 name: "Shadow Strike"
-tier: "basic"
+tier: "advanced"
 tags:
   - "exploit"
 

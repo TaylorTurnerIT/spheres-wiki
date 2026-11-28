@@ -77,3 +77,6 @@ Survivalism talents can have the (ground) or (harvest) tags.
 
 [Hunter]
 [Iconoclast]
+[Ethical Gathering]
+[Survivalist]
+[Particular Trencher]
