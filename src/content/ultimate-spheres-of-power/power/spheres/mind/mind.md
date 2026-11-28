@@ -80,4 +80,33 @@ Finally, the knowledge of an individual's dreamscape is a powerful thing in the 
 (For most purposes, treat this as a spell with only the Mind sphere as a prerequisite. For each point of an individual's mental ability modifiers above 3, and each time an individual has the Sphere Focus or Spell Focus feats, increase the complexity of the spell by 1 (as if the theoretical spell required an additional talent)).
 
 **Example:** An incanter with an Intelligence of 20 and a Wisdom of 18, plus the Sphere Focus (Mind) feat would have the coordinates of his dreamscape treated as a spell with a complexity of 5 (Mind sphere + 4 talents), meaning his coordinates would take up 5 pages and require 5 hours to copy.
-[Psychic Dueling with Psionics and Magic Spheres]
+
+## Psychic Dueling with Psionics and Magic Spheres
+
+In a manner similar to psychic mages, psionicists and spherecasters are capable of projecting their minds onto the universe to create quasi-real planes known as mindscapes. The following rules are added in addition to the rules from psychic dueling introduced in Occult Adventures.
+
+### Psionic and Sphere Abilities in a Duel
+
+For the purpose of use, a psionic character retains their psionic focus while in a psychic duel, and may expend or regain it while in the duel.
+
+The solicit psicrystal power and similar effects which transfer concentration may be used inside of a mindscape to transfer concentration on a thoughtform creature over to another target.
+
+The maximum number of manifestation points a combatant can spend when creating a manifestation is equal either to the highest-level spell the combatant can cast, half the combatant's manifester level, half the combatant's spheres caster level, or 1/4 the combatant's HD (minimum 1 for all and maximum 5 for HD), whichever is higher. A character may use items or other temporary effects to increase their caster or manifester level when creating a manifestation.
+
+Offensive manifestations created using MP from power points, psi-like abilities, or psionic focus use d8s to determine damage. What type of die an offensive manifestation generated with MP gained through spell points uses is dependent on the casting tradition from which the spell points generating the MP come from.
+
+- Casting traditions which include Emotional Casting, Mental Focus, Rigorous Concentration, Unsettling Casting, or other drawbacks or boons at GM discretion generate MP that creates d8s for offensive manifestations.
+- Casting traditions which do not include the previous drawbacks but include Somatic Casting or other drawbacks or boons at GM discretion generate MP that creates d6s for offensive manifestations.
+- All other casting traditions generate MP that creates d4s for offensive manifestations.
+
+### Generating Manifestation Points
+
+In addition to the normal methods of generating manifestation points, a psionic character may generate manifestation points using the following methods.
+
+- **Generating MP from Martial Focus:** As a free action, a combatant may expend martial focus to generate 3 MP.
+- **Generating MP from Martial Maneuvers:** As a free action, a combatant may expend a prepared maneuver to generate 3 MP.
+- **Generating MP from Outwitting:** As a free action, a combatant may outwit another combatant as a cost to generate 3 MP.
+- **Generating MP from Power Points:** As a free action, a combatant may expend power points to generate MP. The combatant generates 1 MP for every 2 power points they expend, to a maximum number of power points spent equal to their manifester level. If the combatant is part of a Metaconcert power or other effect which shares a power point reserve with other creatures or items, he may draw power points from these other sources as well as his own reserve.
+- **Generating MP from Psionic Focus:** As a free action, a combatant may expend psionic focus to generate 3 MP.
+- **Generating MP from Psi-Like abilities:** A combatant can sacrifice a use of a psi-like ability in a way similar to sacrificing spell-like abilities to generate MP. This generates an amount of MP equal to half the manifester level of the psi-like ability +1. However, each at-will psi-like ability can be sacrificed only once during a single psychic duel; it is not a source of infinite MP.
+- **Generating MP from Spell Points:** As a free action, a combatant may expend a spell point to generate MP. The combatant generates 1 MP for every spell point spent plus an additional MP for every 4 points of MSB they possess. If the combatant is part of a manabond or other effect which shares a spell point reserve with other creatures or items, he may draw spell points from these other sources as well as his own reserve.

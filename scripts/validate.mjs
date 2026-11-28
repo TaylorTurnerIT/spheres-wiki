@@ -94,6 +94,11 @@ const BODY_MARKUP_RULES = [
     re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|Jester's HB|3PP)[^\]]*\]/,
     hint: "remove leftover Wikidot inline book citation tags",
   },
+  {
+    name: "Wikidot block tag",
+    re: /\[\[(?:collapsible|note|div|tabview|toc)\b/i,
+    hint: "replace Wikidot [[collapsible]]/[[note]]/[[div]]/[[tabview]]/[[toc]] blocks with standard Markdown or HTML <details>",
+  },
 ];
 
 function validateBodyMarkup(bodyText, relPath) {
