@@ -18,9 +18,29 @@ describe("wikidot-archive deterministic converter", () => {
   it("cleans inline Wikidot markup, color spans, wikilinks, and citation tags", () => {
     expect(
       cleanInlineText(
-        "See [[[archmage|Archmage Path]]] and ##4B0092|Mythic## __focus__ //italic// [Apoc] ^^2nd^^.",
+        "See [[[archmage|Archmage Path]]] and ##4B0092|Mythic## __focus__ //italic// [Apoc] [SoG] ^^2nd^^.",
       ),
     ).toBe("See Archmage Path and Mythic *focus* *italic* <sup>2nd</sup>.");
+  });
+
+  it("handles long italics, long superscripts, unclosed color prefixes, trailing breaks, glued bold labels, and preserves URLs", () => {
+    const longText = "a".repeat(140);
+    const longSup = "b".repeat(60);
+    expect(cleanInlineText(`//${longText}// ^^${longSup}^^`)).toBe(
+      `*${longText}* <sup>${longSup}</sup>`,
+    );
+    expect(cleanInlineText("##000000|Heading Text")).toBe("Heading Text");
+    expect(cleanInlineText("Sentence ending here. _")).toBe(
+      "Sentence ending here.",
+    );
+    expect(cleanInlineText("**Target:**Wielded firearm")).toBe(
+      "**Target:** Wielded firearm",
+    );
+    expect(
+      cleanInlineText(
+        "See https://example.com/a/b and [link](http://foo.example/test)",
+      ),
+    ).toBe("See https://example.com/a/b and [link](http://foo.example/test)");
   });
 
   it("converts headings, tabs, collapsibles, notes, tables, and rules into validate-clean Markdown", () => {

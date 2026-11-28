@@ -7,7 +7,7 @@ import { stringify as stringifyYaml } from "yaml";
 import { convertWikidotTable, normalizeQuotes } from "./wikidot-markup.mjs";
 
 const CITATION_BRACKET_RE =
-  /\s*\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|Jester['’]s HB|3PP)[^\]]*\]/g;
+  /\s*\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\]/g;
 const STRUCTURAL_LINE_RE =
   /^\[\[(?:\/?(?:module|tabview|tab|toc|=|div|include|image|f<|f>|size|span|a)|>|<|\/<|\/>|\/f<|\/f>)\b/i;
 
@@ -58,6 +58,7 @@ export function cleanInlineText(raw) {
   let line = normalizeQuotes(raw).replace(/[\u00a0\u202f\u2060]/g, " ");
   line = line.replace(/<INCLUDED-PAGE\b[^>]*>/gi, "");
   line = line.replace(/##[^|#\n]+\|([^#\n]+)##/g, "$1");
+  line = line.replace(/##[0-9a-fA-F]{6}\|/g, "");
   line = line.replace(
     /\[\[\/?(?:span|size|a|f<|f>|div|note)\b[^\]]*\]\]/gi,
     "",
@@ -74,14 +75,13 @@ export function cleanInlineText(raw) {
     /<sup>\s*(?:\*\*)?(?:Wiki Note|Note|Clarification|Source):([\s\S]*?)<\/sup>/gi,
     "$1",
   );
-  line = line.replace(/\^\^([^\s^][^\n^]{0,40})\^\^/g, "<sup>$1</sup>");
+  line = line.replace(/\^\^([^\s^][^\n^]*)\^\^/g, "<sup>$1</sup>");
   line = line.replace(CITATION_BRACKET_RE, "");
   line = line.replace(/__([^_\n]{1,120})__/g, "*$1*");
-  line = line.replace(
-    /(^|[^:/a-zA-Z0-9])\/\/([^\s/][^/\n]{0,120})\/\//g,
-    "$1*$2*",
-  );
+  line = line.replace(/(^|[^:/a-zA-Z0-9])\/\/([^\s/][^/\n]*)\/\//g, "$1*$2*");
   line = line.replace(/^(\s*)\* /, "$1- ");
+  line = line.replace(/[ \t]+_[ \t]*$/g, "");
+  line = line.replace(/(\*\*[^*\n]+:\*\*)([A-Za-z])/g, "$1 $2");
   return line;
 }
 

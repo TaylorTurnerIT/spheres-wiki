@@ -7,7 +7,7 @@ tags: []
 
 This archetype requires sphere summoner or champion summoner.
 
-//A direct conduit to a vestige of some greater power, godly or otherwise. The void conduit is a capable wielder of their otherworldly companion, capable of limited manifestations to create miracles, devastate their foes, and otherwise channel the elseworlds directly to their own space.//
+*A direct conduit to a vestige of some greater power, godly or otherwise. The void conduit is a capable wielder of their otherworldly companion, capable of limited manifestations to create miracles, devastate their foes, and otherwise channel the elseworlds directly to their own space.*
 
 ## Avatar
 

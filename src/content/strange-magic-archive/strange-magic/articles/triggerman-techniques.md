@@ -215,7 +215,7 @@ You only possess a single dragoon clip, though the blasted thing is somehow alwa
 
 **Style:** Dragoon
 **Range:** Personal
-**Target:**Wielded firearm
+**Target:** Wielded firearm
 **Focus Required:** 0, 1, 2, 3
 **Focus Change:** +1
 **Execution Time:** 1 swift action

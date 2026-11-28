@@ -39,6 +39,7 @@ All casting classes fall into one of three categories: High-Casters (wizards, so
 If you're playing with the fractional base bonus rules, treat low-casting as 1/2 progression, mid-casting as 3/4ths progression, and high-casting as full progression.
 
 **Table: Caster Level**
+
 | Level | High Caster | Mid-Caster | Low Caster |
 |---|---|---|---|
 | 1 | +1 | 0 | 0 |
@@ -127,6 +128,7 @@ Most sphere abilities require a standard action to use, but there are exceptions
 **Note:** Unless otherwise specified, a sphere ability cannot have a shorter casting time than a swift action, nor a longer casting time than 1 hour. Sphere effects with a casting time of a swift or immediate action do not provoke attacks of opportunity.
 
 **Chart: Casting Times**
+
 | 1 Hour |
 |---|
 | 10 Minutes |
@@ -148,6 +150,7 @@ Many sphere abilities and class powers use close, medium, and long as indicators
 Just as with casting times and distances, durations also can increase or decrease by steps, according to Chart: Durations:
 
 **Chart: Durations**
+
 | Durations |
 |---|
 | Permanent |
@@ -387,6 +390,7 @@ Temporary increases to caster levels, as well as increases gained from items, ne
 As the Spheres of Power system of magic does not utilize spell schools, and instead utilizes spheres as a distinction, many effects do not properly translate over. Many sphere effects could easily be considered to be part of multiple schools, and the GM should decide if this is fine for certain effects that enhance a player's sphere effects, or if the effect should only be treated as if they have one school. Effects that increase the caster level of spells from a certain school of magic instead increase the caster level of spheres related to that school of magic, and effects that require a certain spell slot of a school of magic to be cast or otherwise spent instead require a sphere effect to be cast from a related sphere.
 
 **Table: School/Sphere Equivalents**
+
 | Spell School | Sphere Equivalent |
 |---|---|
 | Abjuration | Protection |
@@ -480,6 +484,7 @@ Prior to attempting the Knowledge check, attempt a free Spellcraft check DC 10. 
 In the Pathfinder Roleplaying Game, sizes are measured from Fine (which is far smaller than a single space) to Colossal (which takes up a 30-foot square). In Spheres of Power, certain abilities or effects scale differently and have scaling effects that reach far beyond 30-foot squares, and as such require sizes beyond Colossal. In Spheres of Power, a creature or object that fills a 45-foot square is considered Colossal+, a creature or object that fills a 70-foot square is considered Colossal++, and so on.
 
 **Table: Creature & Object Size beyond Colossal**
+
 | Space | Size |
 |---|---|
 | 45-ft. cube | Colossal+ |
@@ -495,6 +500,7 @@ In the Pathfinder Roleplaying Game, sizes are measured from Fine (which is far s
 Equipment is sized for the person wearing it, and does not reflect its actual size. When dealing with equipment sizes such as with the Creation or Telekinesis spheres, a two-handed weapon or tower shield counts as its size, one-handed weapons and heavy shields count as one size smaller, while light weapons and light shields count as two sizes smaller. Daggers and ammunition count as 3 sizes smaller, while shuriken count as 4 sizes smaller.
 
 **Table: Weapon/Shield Sizes**
+
 | Object Type | Size Adjustment |
 |---|---|
 | Shuriken | Four sizes smaller |

@@ -8,7 +8,7 @@ tags: []
 
 **Magical Training:** If a character receives the Basic Magic Training feat as a racial feature, they may exchange that feat for the Extra Magic Talent feat (as normal) if and when they gain the casting class feature. The provided Extra Magic Talent feat is spent on the same sphere as was originally granted.
 
-**Primordial Performer:** Any race with an elemental affinity (fire affinity, water affinity, etc.) and spell-like ability racial trait (mainly ifrits, oread, undine, or sylphs) may replace these traits to gain the Performance sphere as a bonus skill sphere at 1st level. [SoG]
+**Primordial Performer:** Any race with an elemental affinity (fire affinity, water affinity, etc.) and spell-like ability racial trait (mainly ifrits, oread, undine, or sylphs) may replace these traits to gain the Performance sphere as a bonus skill sphere at 1st level.
 
 ### Enhanced Racial Traits
 
@@ -38,13 +38,13 @@ Cybernetic and psionic enhancement is commonplace across the Aurin system, and b
 
 **Celestial Petitioner:** Some aasimar better know how to call upon the upper planes for aid. Good creatures of the outsider type are always considered as allied when called by a caster of nonevil alignment. Whenever bargaining for the services of a called good creature of the outsider type, they gain a 25% discount on the required payment for any services. This replaces celestial resistance.
 
-**Choral Heritage:** Aasimars are angelic singers, with some even descending from choral angels themselves. These aasimar gain the Performance sphere as a bonus skill talent at 1st level, but must choose the (lyric) package. This replaces spell-like ability. [SoG]
+**Choral Heritage:** Aasimars are angelic singers, with some even descending from choral angels themselves. These aasimar gain the Performance sphere as a bonus skill talent at 1st level, but must choose the (lyric) package. This replaces spell-like ability.
 
 **Creative Nature:** Gain Basic Magic Training with the Creation sphere as a bonus feat with the Limited Creation (create) drawback. They do not gain a bonus talent as is normal for having a sphere-specific drawback, but if they create a holy symbol sized for themselves it lasts for 3 rounds after they stop concentrating. This replaces spell-like ability.
 
 **Divine Mysticism:** Aasimars with this racial trait gain the Occultism sphere as a bonus skill talent with the Community Mystic drawback (and must choose the Alleviate and Anoint (ritual) talents from the granted bonus talents). This replaces spell-like ability.
 
-**Good-Natured:** These aasimar are more vocal with their kind acts, and tend to be very talkative and upfront. These aasimar gain the Communication sphere as a bonus skill talent at 1st level. This replaces skilled. [SoG]
+**Good-Natured:** These aasimar are more vocal with their kind acts, and tend to be very talkative and upfront. These aasimar gain the Communication sphere as a bonus skill talent at 1st level. This replaces skilled.
 
 **Guardian Angel:** Some aasimar follow the path of their ancestors, dedicating themselves to the protection of others. They gain the Guardian sphere as a bonus talent at 1st level. This replaces skilled and spell-like ability.
 
@@ -178,9 +178,9 @@ This modifies the created's creation points (reducing it by 2).
 
 **Drow Weapon Training:** Drow raised in their own culture often learn how to use weapons associated with subterfuge. Drow with this racial trait gain the Equipment sphere choosing Rogue Weapon Training as bonus talent at first level. If they already possess the Equipment sphere, they gain Rogue Weapon Training as a bonus talent instead. This replaces keen senses and weapon familiarity. [Youxia HB]
 
-**Infiltrator:** Discrete out of necessity or enjoyment, these drow gain the Infiltration sphere as a bonus skill talent at 1st level, in addition to the Confident Sniper talent. This replaces spell-like abilities. [SoG]
+**Infiltrator:** Discrete out of necessity or enjoyment, these drow gain the Infiltration sphere as a bonus skill talent at 1st level, in addition to the Confident Sniper talent. This replaces spell-like abilities.
 
-**Influential:** Commanding and authoritative, most drow prefer to lead and govern. These drow gain the Faction sphere as a bonus skill talent at 1st level, in addition to the Assured Lifestyle [utility] talent. This replaces spell-like abilities. [SoG]
+**Influential:** Commanding and authoritative, most drow prefer to lead and govern. These drow gain the Faction sphere as a bonus skill talent at 1st level, in addition to the Assured Lifestyle [utility] talent. This replaces spell-like abilities.
 
 **Subtle Shadow:** Certain drow, often those trained as assassins and spies, forego training their magical abilities and instead hone more basic skills of stealth and perception. They gain the Scout sphere as a bonus talent at 1st level. This replaces spell-like abilities.
 
@@ -210,15 +210,15 @@ This modifies the created's creation points (reducing it by 2).
 
 **Habitual Maintenance:** The innate thrift and craftsmanship of many dwarven cultures can become ingrained, to the point that they repair, sharpen, and maintain their equipment without even thinking about it. They gain a limited version of blacksmith maintenance class feature. They may apply one of the following maintenances to themself with an effective blacksmith level of 1: armor maintenance, cobbling, heavy-duty reinforcement, or pack straps. They may perform this maintenance in addition to any others they can perform. This replaces greed, stonecunning, and weapon familiarity.
 
-**Miner:** Passionate miners of the underground, a lot of dwarves are adept at manipulating stone and metal. These dwarves gain the Survivalism sphere as a bonus skill talent at 1st level, but must choose the (dredge) package. Additionally, whenever they would use their dredge ability, as long as all squares are placed on a stone or metal material, they may choose an additional square to place. This replaces defensive training, greed, and stonecunning. [SoG]
+**Miner:** Passionate miners of the underground, a lot of dwarves are adept at manipulating stone and metal. These dwarves gain the Survivalism sphere as a bonus skill talent at 1st level, but must choose the (dredge) package. Additionally, whenever they would use their dredge ability, as long as all squares are placed on a stone or metal material, they may choose an additional square to place. This replaces defensive training, greed, and stonecunning.
 
 **Minion Builder:** Obsessive tinkering with artificial servants leaves little time for stoking the fires or old enmities in some dwarves and gnomes. They gain the Leadership sphere as a bonus combat talent, taking the (cohort) package. They gain the Construct Controller drawback, granting the Constructor legendary talent normally. For dwarves, this replaces defensive training, greed, and hatred.
 
-**Scrutinizing:** Due to suspicions in their past or a distrust of those around them, these dwarves gain the Investigation sphere as a bonus skill talent at 1st level. This replaces defensive training, greed, and stonecunning. [SoG]
+**Scrutinizing:** Due to suspicions in their past or a distrust of those around them, these dwarves gain the Investigation sphere as a bonus skill talent at 1st level. This replaces defensive training, greed, and stonecunning.
 
 **Superior Dwarven Make**: There is much pride to be had in creating marvels, whether that be weapons and armor to complex machinery and marvels of technology. Dwarves which have made the technological leaps beyond the forge to the machine shop often enjoy piecing together perfectly fit gears into tight, interlocked patterns beneath fitted steel and iron casings. Dwarves with this racial trait gain the Tinker sphere as a bonus talent. This replaces weapon familiarity.
 
-**Tinkerer:** Whereas most dwarves are known for their blacksmithing and grand creations, some prefer the crude or simple nature of creation. These dwarves gain the Artifice sphere as a bonus skill talent at 1st level, and a +2 racial bonus on all Craft and Profession checks related to metal or stone. This replaces defensive training, greed, and hatred. [SoG]
+**Tinkerer:** Whereas most dwarves are known for their blacksmithing and grand creations, some prefer the crude or simple nature of creation. These dwarves gain the Artifice sphere as a bonus skill talent at 1st level, and a +2 racial bonus on all Craft and Profession checks related to metal or stone. This replaces defensive training, greed, and hatred.
 
 #### Elan
 
@@ -226,7 +226,7 @@ This modifies the created's creation points (reducing it by 2).
 
 #### Elf
 
-**Arcane Scholar:** Adept with utilizing magic, some elves have delved into the intricacies of the primal nature of magic. These elves gain the Spellhacking sphere as a bonus skill talent at 1st level. This replaces elven magic. [SoG]
+**Arcane Scholar:** Adept with utilizing magic, some elves have delved into the intricacies of the primal nature of magic. These elves gain the Spellhacking sphere as a bonus skill talent at 1st level. This replaces elven magic.
 
 **Doppelganger-spawn:** Due to the incredible skill of their imitations, the blood of doppelgangers can easily mingle with that of other races. This blood sometimes asserts itself strongly, creating the doppelganger spawn. They gain the Basic Magic Training feat for the Alteration sphere and the Lycanthropic drawback, gaining the Shifting Disguise feat in place of a bonus talent. This replaces elven magic and keen senses.
 
@@ -234,7 +234,7 @@ This modifies the created's creation points (reducing it by 2).
 
 **Elven Ancestral Master:** Some elves chose to undergo a more rigorous study of their people's armaments. They gain the Elven Heritage Equipment talent as a bonus talent at 1st level. This replaces keen senses and weapon familiarity.
 
-**Elven Performer:** Elves are known for their love of the creative arts, so much so that it sometimes supersedes their own arcane studies. These elves gain the Performance sphere as a bonus skill talent at 1st level. This replaces elven magic. [SoG]
+**Elven Performer:** Elves are known for their love of the creative arts, so much so that it sometimes supersedes their own arcane studies. These elves gain the Performance sphere as a bonus skill talent at 1st level. This replaces elven magic.
 
 **Faerie Born:** True children of Faerie, not the exiles born in another world and corrupted by its influence. Faerie born change their type from humanoid to fey, though do not change any subtypes. This modifies type and replaces keen senses.
 
@@ -248,7 +248,7 @@ This modifies the created's creation points (reducing it by 2).
 
 This replaces elven magic.
 
-**Wild Soul:** Some elves possess a wanderlust for the world, and a natural curiosity for adventure and exploration. These elves gain the Navigation sphere as a bonus skill talent at 1st level. This replaces elven magic. [SoG]
+**Wild Soul:** Some elves possess a wanderlust for the world, and a natural curiosity for adventure and exploration. These elves gain the Navigation sphere as a bonus skill talent at 1st level. This replaces elven magic.
 
 #### Fenghuang
 
@@ -294,7 +294,7 @@ This replaces elven magic.
 
 **Arcane Engineer:** Gain the Basic Magic Training feat, selecting either the Creation, Illusion or Nature sphere. This replaces gnome magic.
 
-**Eccentric:** More than normal, these gnomes embrace their quirks and eccentricities, making them supremely at ease and approachably sincere in the eyes of others. These gnomes gain the Communication sphere as a bonus skill talent at 1st level. Additionally, if the gnome shares a motivation with a creature (even if the gnome does not know it), they reduce the DC required to increase their attitude by 4, as long as the target is aware that the gnome shares a motivation. This replaces gnome magic and obsessive. [SoG]
+**Eccentric:** More than normal, these gnomes embrace their quirks and eccentricities, making them supremely at ease and approachably sincere in the eyes of others. These gnomes gain the Communication sphere as a bonus skill talent at 1st level. Additionally, if the gnome shares a motivation with a creature (even if the gnome does not know it), they reduce the DC required to increase their attitude by 4, as long as the target is aware that the gnome shares a motivation. This replaces gnome magic and obsessive.
 
 **Faerie Born:** True children of Faerie, not the exiles born in another world and corrupted by its influence. Faerie born change their type from humanoid to fey, though do not change any subtypes. This modifies type and replaces defensive training.
 
@@ -314,7 +314,7 @@ This replaces elven magic.
 
 **Minion Builder:** Obsessive tinkering with artificial servants leaves little time for stoking the fires or old enmities in some dwarves and gnomes. They gain the Leadership sphere as a bonus combat talent, taking the (cohort) package. They gain the Construct Controller drawback, granting the Constructor legendary talent normally. For gnomes, this replaces defensive training, hatred, and obsessive.
 
-**Performer:** Finding all facets of performance the best way to express themselves properly, these gnomes gain the Performance sphere as a bonus skill talent at 1st level. This replaces gnome magic. [SoG]
+**Performer:** Finding all facets of performance the best way to express themselves properly, these gnomes gain the Performance sphere as a bonus skill talent at 1st level. This replaces gnome magic.
 
 **Quick-Thinking:** Quick to move and process information, some gnomes just simply process information more efficiently. These gnomes gain the Study sphere as a bonus skill talent. This replaces gnome magic.
 
@@ -354,11 +354,11 @@ This replaces adaptability
 
 **Clever Combatant:** In a world full of people larger and stronger, many a halfling learns that quick and clever action is the best method of self-defense. They gain the Scoundrel sphere as a bonus talent at 1st level. This replaces fearless and halfling luck.
 
-**Comedian:** Endlessly humorous (at least to themselves), some halflings thrive off of laughter and humor, and rarely miss a moment to slip in a joke or euphemism. These halflings gain the Communication sphere as a bonus skill talent at 1st level, and may use Perform (comedy) instead of Diplomacy for Communication sphere's associated skill. This replaces fearless and sure-footed. [SoG]
+**Comedian:** Endlessly humorous (at least to themselves), some halflings thrive off of laughter and humor, and rarely miss a moment to slip in a joke or euphemism. These halflings gain the Communication sphere as a bonus skill talent at 1st level, and may use Perform (comedy) instead of Diplomacy for Communication sphere's associated skill. This replaces fearless and sure-footed.
 
 **Doppelganger-spawn:** Due to the incredible skill of their imitations, the blood of doppelgangers can easily mingle with that of other races. This blood sometimes asserts itself strongly, creating the doppelganger spawn. They gain the Basic Magic Training feat for the Alteration sphere and the Lycanthropic drawback, gaining the Shifting Disguise feat in place of a bonus talent. This replaces halfling luck and fearless.
 
-**Inconspicuous:** Relying on their size to remain unseen by others, these halflings gain the Subterfuge sphere and the Effortless Theft talent as bonus skill talents at 1st level. This replaces fearless and sure-footed. [SoG]
+**Inconspicuous:** Relying on their size to remain unseen by others, these halflings gain the Subterfuge sphere and the Effortless Theft talent as bonus skill talents at 1st level. This replaces fearless and sure-footed.
 
 **Infiltrator's Talent**
 Many halflings are forced to blend into society, which has created a culture of talents and tools to make such effort easier. Halflings with this racial trait gain the Tinker sphere as a bonus talent at 1st level and their choice of either Disguised Gizmos or Infiltration Set as an additional bonus talent.
@@ -407,11 +407,11 @@ This replaces fearless, sure-footed, and weapon familiarity.
 
 **End State:** Texts have long written of a next stage of humanity, an age where their ambitions make way for greater connections. Humans with this racial trait gain the ability to communicate telepathically with any creature within 60 feet with which they share a language. Humans with this racial trait sleep but they do not dream. As such, they have immunity to the dream and nightmare spells, as well as any other effect that relies on the target's ability to dream. This replaces skilled.
 
-**Multiskilled:** Multifaceted and understanding a wide range of skills, some humans strive to learn as much as they can. These humans gain a talent from the Vocation sphere as a bonus skill talent at 1st level, 8th level, and 16th level. This replaces skilled. [SoG]
+**Multiskilled:** Multifaceted and understanding a wide range of skills, some humans strive to learn as much as they can. These humans gain a talent from the Vocation sphere as a bonus skill talent at 1st level, 8th level, and 16th level. This replaces skilled.
 
 **Othered:** As the most adaptable race, it is possible for humans to become something otherworldly through prolonged exposure to or interaction with alien forces. Humans with this racial trait change their type from humanoid to either aberration, monstrous humanoid, or outsider (native). This type change does not grant additional abilities such as darkvision or weapon proficiencies. This replaces skilled.
 
-**Studious:** Either hermetic or simply a lover of knowledge, some humans find knowledge and books just as powerful (if not more so) than a sword and shield. These humans gain the Study sphere as a bonus skill talent at 1st level. This replaces skilled. [SoG]
+**Studious:** Either hermetic or simply a lover of knowledge, some humans find knowledge and books just as powerful (if not more so) than a sword and shield. These humans gain the Study sphere as a bonus skill talent at 1st level. This replaces skilled.
 
 **Titan of Industry**
 Human cities are breeding grounds for innovation, and as a result, certain humans become further inspired as inventors. Humans with this racial trait gain the Tinker sphere as a bonus talent at 1st level.
@@ -424,7 +424,7 @@ This replaces bonus feat. **Special:** A human that selects this alternate racia
 
 **Elemental Call:** Scions of powerful genies can claim a servitor as their inheritance. They gain Basic Magic Training in the Conjuration sphere as a bonus feat at 1st level. The companion must take Elemental Creature (form) as its first talent, selecting fire as its element. This replaces fire affinity and the spell-like ability racial traits.
 
-**Extravagant:** Some ifrits possess a volatile, explosive nature that is more endearing or attractive than dangerous or abrasive. These ifrits gain the Subterfuge sphere as a bonus skill talent at 1st level, gaining the Fashionista drawback, but must choose the Flashy Outfit (disguise) talent. This replaces the ifrit's spell-like ability. [SoG]
+**Extravagant:** Some ifrits possess a volatile, explosive nature that is more endearing or attractive than dangerous or abrasive. These ifrits gain the Subterfuge sphere as a bonus skill talent at 1st level, gaining the Fashionista drawback, but must choose the Flashy Outfit (disguise) talent. This replaces the ifrit's spell-like ability.
 
 **Flame Form:** Some ifrit have a stronger connection to their elemental forebears than others. They gain Basic Magic Training in the Alteration sphere as a bonus feat at 1st level with the Beast Soul drawback for Elemental Transformation (fire elemental only), receiving Elemental Transformation as a bonus talent as normal. Once per day, they may use this talent without paying the additional spell point cost. This replaces fire affinity and the spell-like ability racial traits.
 
@@ -588,7 +588,7 @@ Hydrakin lizardfolk are tenacious and quick to recover, but their miraculous hea
 
 **Stone-Faced:** Oreads with this racial trait gain the Body Control sphere as a bonus skill talent at 1st level. This replaces earth affinity and the oread's spell-like ability.
 
-These oreads can choose to replace energy resistance as well when choosing this racial trait, gaining the Stony Demeanor Body Control talent if they do. [SoG]
+These oreads can choose to replace energy resistance as well when choosing this racial trait, gaining the Stony Demeanor Body Control talent if they do.
 
 **Stone Strength:** Oread who learn the parable of stone know that stone's nature is patience and passivity, its unstoppable might showing only in rare moments. They gain the Brute sphere as a bonus talent at 1st level, as well as the Burly drawback (which grants the Muscular Surge talent as normal). This replaces spell-like ability.
 
@@ -736,7 +736,7 @@ Strongwing strix hold many similar qualities to roc, eagles, and vultures, with 
 
 #### Sylph
 
-**Aerial Pilot:** At one with the sky and clouds, some sylphs try to remain in the air as much as they can in their life. These sylphs gain the Navigation sphere as a bonus skill talent at 1st level, taking the (aerial) package, and gaining the Focused Wayfaring drawback. These sylphs must take the Experienced Navigator Navigation talent as the talent they receive from taking the drawback. This replaces air affinity and the sylph's spell-like ability. [SoG]
+**Aerial Pilot:** At one with the sky and clouds, some sylphs try to remain in the air as much as they can in their life. These sylphs gain the Navigation sphere as a bonus skill talent at 1st level, taking the (aerial) package, and gaining the Focused Wayfaring drawback. These sylphs must take the Experienced Navigator Navigation talent as the talent they receive from taking the drawback. This replaces air affinity and the sylph's spell-like ability.
 
 **Air Blooded:** Some sylph are particularly skilled at the offensive application of their natural talents. They gain Basic Magic Training in the Destruction sphere as a bonus feat at 1st level with the Energy Focus drawback for the air, electric, or sonic group, receiving a bonus talent as normal. This replaces air affinity and the spell-like ability racial traits.
 
@@ -756,7 +756,7 @@ Strongwing strix hold many similar qualities to roc, eagles, and vultures, with 
 
 **Quiet Soul:** Some sylphs try to embrace the clouds, wind and air that their race is so connected to, creating an almost monastic training for their mind. These sylphs gain the Body Control sphere as a bonus skill talent at 1st level. This replaces air affinity and the sylph's spell-like ability.
 
-These sylphs can choose to replace energy resistance as well when choosing this racial trait, gaining the Breath Control Body Control talent if they do. [SoG]
+These sylphs can choose to replace energy resistance as well when choosing this racial trait, gaining the Breath Control Body Control talent if they do.
 
 #### Tatulani
 
@@ -846,7 +846,7 @@ Born of the rare crossing between a mortal and titan, titanspawn possess the ins
 
 **Planar Bargainer:** The blood of genies calls to its kind as well as honing one's sense for a deal. Creatures of the outsider type with the water subtype are always considered as allied when called. Whenever bargaining for the services of a called creature of the outsider type with matching subtype, they gain a 25% discount on the required payment for any services. This replaces energy resistance.
 
-**Seafarer:** At one with the sea and water, some undine try to remain within the water as much as they can in their life. These undines gain the Navigation sphere as a bonus skill talent at 1st level, taking the (nautical) package, and gaining the Focused Wayfaring drawback. These undine must take the Experienced Navigator Navigation talent as the talent they receive from taking the drawback. This replaces water affinity. [SoG]
+**Seafarer:** At one with the sea and water, some undine try to remain within the water as much as they can in their life. These undines gain the Navigation sphere as a bonus skill talent at 1st level, taking the (nautical) package, and gaining the Focused Wayfaring drawback. These undine must take the Experienced Navigator Navigation talent as the talent they receive from taking the drawback. This replaces water affinity.
 
 **Watery Heritage:** Gain Basic Magic Training with the Creation sphere as a bonus feat with the Water Wizard drawback. This replaces spell-like ability.
 

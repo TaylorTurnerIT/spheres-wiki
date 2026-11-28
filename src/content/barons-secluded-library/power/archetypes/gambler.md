@@ -1,6 +1,6 @@
 ---
 id: "gambler"
-name: "Gambler [SM—]"
+name: "Gambler"
 className: thaumaturge
 tags: []
 ---

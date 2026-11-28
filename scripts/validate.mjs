@@ -41,12 +41,12 @@ const BODY_MARKUP_RULES = [
   },
   {
     name: "Wikidot italic markup",
-    re: /(?:^|[^:/a-zA-Z0-9])\/\/[^\s/][^/\n]{1,80}\/\//,
+    re: /(?:^|[^:/a-zA-Z0-9])\/\/[^\s/][^/\n]+\/\//,
     hint: "replace //text// with Markdown *text*",
   },
   {
     name: "Wikidot superscript markup",
-    re: /\^\^[^\s^][^\n^]{0,40}\^\^/,
+    re: /\^\^[^\s^][^\n^]*\^\^/,
     hint: "replace ^^text^^ with <sup>text</sup>",
   },
   {
@@ -91,13 +91,33 @@ const BODY_MARKUP_RULES = [
   },
   {
     name: "Stray Wikidot citation bracket",
-    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|Jester's HB|3PP)[^\]]*\]/,
+    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester's HB|3PP)[^\]]*\]/,
     hint: "remove leftover Wikidot inline book citation tags",
   },
   {
     name: "Wikidot block tag",
     re: /\[\[(?:collapsible|note|div|tabview|toc)\b/i,
     hint: "replace Wikidot [[collapsible]]/[[note]]/[[div]]/[[tabview]]/[[toc]] blocks with standard Markdown or HTML <details>",
+  },
+  {
+    name: "Wikidot hex color prefix",
+    re: /##[0-9a-fA-F]{6}\|/,
+    hint: "remove stray Wikidot ##RRGGBB| color prefix",
+  },
+  {
+    name: "Wikidot trailing line break",
+    re: /[ \t]_[ \t]*$/m,
+    hint: "remove Wikidot trailing _ line-break marker",
+  },
+  {
+    name: "Glued bold label",
+    re: /\*\*[^*\n]+:\*\*[A-Za-z]/,
+    hint: "insert a space after bold label colons before following text",
+  },
+  {
+    name: "Glued GFM table",
+    re: /^\*\*[^\n]+\*\*\r?\n\|[^\n]+\|\r?\n\|[\s:|-]+\|/m,
+    hint: "insert a blank line between table caption and Markdown table header",
   },
 ];
 
