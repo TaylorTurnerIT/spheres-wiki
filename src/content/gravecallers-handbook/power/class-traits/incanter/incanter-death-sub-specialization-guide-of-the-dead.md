@@ -32,20 +32,3 @@ Lingering spirits are the souls of the deceased, human or otherwise. These spiri
 The guide of the dead sub-specialization grants incanters, soul weavers with the shepherd of the lost archetype, and others the ability to better interact with lingering spirits, raising them as housed souls. Some may befriend and make use of the same spirit throughout their career, much like a spiritualist and their phantom, while others may be less friendly with those they raise as housed souls, treating them as slaves or tools. Characters with this specialization may choose to continue to use the same spirit, and grant that spirit a new body each time they raise a housed soul or choose new spirits each time. A lingering spirit is not destroyed when the housed soul is destroyed and may choose to remain with the one who raised them or return to wherever they came from.
 
 When GMing for a character with the ability to raise housed souls, giving the spirit a purpose or goal in the nearby area that the soul weaver can achieve to help put the spirit to rest can help add additional depth and roleplay to the soul weaver's narrative. Sometimes this can be as simple as the spirit of a slain animal or adventurer lingering near their killer's lair, where avenging the spirit will be enough to put it at peace. Other spirits may have more complex goals and emotions. Not all spirits need to have a way to put them at peace, and characters can choose to retain the spirit and bring them as a companion on their journey. Ultimately, being flexible with lingering spirits and housed souls and understanding this interaction is a more intimate partnership than ordinary necromancy will help add depth to the character's story.
-
-### Destruction
-
-**Intense Magic (Su):** At 3rd level, whenever the incanter creates a destructive blast that deals hit point damage, he adds 1/2 his incanter level to the damage dealt (minimum +1). This bonus damage is not increased by Empower Spell or similar effects. This damage is of the same type as the destructive blast.
-
-**Penetrating Blast (Sp):** At 8th level, when the incanter uses a destructive blast and rolls to penetrate spell resistance, he may roll twice and take the higher result. He may use this ability once per day at 8th level, and one additional time per day for every 6 levels beyond 8th.
-
-**Indestructible:** At 20th level, the incanter becomes immune to critical hits and precision damage. When below 0 hit points, he does not die until his negative total is in excess of twice his Constitution score.
-
-### Divination
-
-**Forewarned (Su):** At 3rd level, the incanter can always act in the surprise round even if he fails to attempt a Perception roll to notice a foe, but he is still considered flat-footed until he takes an action. In addition, he receives a bonus on initiative checks equal to 1/2 his incanter level (minimum +1).
-
-**Foretell (Su):** At 8th level, the incanter can utter a prediction of the immediate future as a free action. For one round, he emits a 30-foot aura of fortune that aids his allies or hinders his enemies, as chosen by him at the time of prediction. If he chooses to aid, he and his allies gain a +2 luck bonus on ability checks, attack rolls, magic skill checks, saving throws, and skill checks. If he chooses to hinder, his enemies take a –2 penalty on those rolls instead. He can use this ability for a number of rounds per day equal to his incanter level. These rounds do not need to be consecutive.
-
-**Perfect Knowledge:** At 20th level, anytime the incanter would roll for initiative or a Knowledge check, instead assume the roll would have resulted in a natural 20.
-

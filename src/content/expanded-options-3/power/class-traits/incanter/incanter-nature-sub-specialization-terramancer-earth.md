@@ -16,12 +16,3 @@ At 20th level, the incanter may spend an additional spell point when using this 
 **Calcifying Aura (Su):** At 8th level, as a free action the incanter can emit a 30-foot radius that causes creatures to become rigid and stiff for 1 round, for a maximum number of rounds per day equal to his incanter level (these rounds do not need to be consecutive). Hostile creatures within this area must succeed at a Fortitude each round they remain within the area or suffer 1d3 points of Dexterity damage, in addition to a -4 penalty to attacks made as part of an attack of opportunity for that round. These rounds do not need to be consecutive.
 
 **Soul of the Mountain (Su):** At 20th level, the incanter becomes immune to bull-rush, reposition, overrun, and trip combat maneuvers, and gains DR/adamantine equal to his incanter level.
-
-### Protection
-
-**Resistance (Ex):** At 3rd level, the incanter gains resistance equal to his incanter level to an energy type of his choice, chosen when he rests to regain spell points.
-
-**Energy Absorption (Su):** At 8th level, the incanter gains an amount of energy absorption equal to 3 times his incanter level per day. Whenever he takes energy damage, apply immunity, vulnerability (if any), and resistance first and apply the rest to this absorption, reducing his daily total by that amount. Any damage in excess of his absorption is applied to him normally.
-
-**Protected Life (Su):** At 20th level, the first time each day that the incanter would be reduced to 0 or fewer hit points by damage, he is instead reduced to 1.
-
