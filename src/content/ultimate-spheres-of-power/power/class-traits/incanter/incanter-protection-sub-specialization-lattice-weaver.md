@@ -22,11 +22,3 @@ At 10th level, the incanter may use the lattice to strike an enemy within 60 fee
 At 15th level, the incanter may seed a ward with lattice blades, causing all squares within to become difficult terrain for enemies without hindering allies. The lattice floats in the air, affecting flying enemies as well as those on the ground, and even affecting those underwater or underground. The seeding also provides partial cover to allies within the ward. Using this ability is a standard action.
 
 At 20th level, the incanter may spend a standard action to wrap himself in a mobile sphere of lattice crystals. While encased, he gains improved cover against all attacks, has a fly speed of 60 feet with perfect maneuverability, and ignores difficult terrain. Whenever he moves, he can move through enemy squares, and when he does so the enemy must succeed at a Reflex save with a DC of 10 + 1/2 his incanter level + his casting ability modifier or take 1d6 force damage for every level the incanter has gained. A successful save halves this damage. He may carry others with him inside the sphere, if he can physically pick them up but they are effectively unable to act while within.
-
-### Incanter Sphere Specialization: Technomancy
-
-**Extended Sprite (Su):** At 3rd level, any sprite the incanter creates and maintains through concentration lasts a number of additional rounds equal to 1/2 his incanter level after he stops maintaining concentration (minimum 1).
-
-**Warning Sprite (Su):** At 8th level, the incanter gains a +2 insight bonus to AC against attacks made by any creature or any weapon that is a host for his sprites. This bonus increases by 1 at 14th level and every 6 levels thereafter.
-
-**Permanent Sprite (Su):** At 20th level, the incanter can make one sprite permanent. He can have no more than one sprite made permanent in this way at one time. If he designates another sprite as permanent, the previous permanent sprite ends.

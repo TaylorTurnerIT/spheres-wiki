@@ -17,4 +17,8 @@ sectionDefinitions:
 
 ---
 
-Snipers are masters of ranged combat who specialize in making a single, devastating shot. Practitioners of the Sniper sphere gain the deadly shot ability.
+Snipers specialize in making single, deadly shots, often over great distances. Practitioners of the Sniper sphere can shoot or throw ranged weapons at a creature engaged in melee without taking the standard –4 penalty on their attack roll. **Associated Feat:** Precise Shot.
+
+All practitioners of the Sniper sphere gain the following ability:
+
+[Deadly Shot]

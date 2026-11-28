@@ -180,3 +180,66 @@ describe("Feat entry schema: optional summary field", () => {
     }
   });
 });
+
+function extractNormalizedBody(filePath: string): string {
+  const content = fs.readFileSync(filePath, "utf8");
+  const match = content.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  const body = match ? content.slice(match[0].length) : content;
+  return body.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function collectArticleAndTalentBodies(contentDir: string) {
+  const articlesBySystem = new Map<string, string[]>();
+  const talents: Array<{ system: string; path: string; body: string }> = [];
+
+  for (const filePath of getFilesRecursively(contentDir)) {
+    const relativePath = path.relative(contentDir, filePath);
+    if (
+      !relativePath.includes(`${path.sep}articles${path.sep}`) &&
+      !relativePath.includes(`${path.sep}talents${path.sep}`)
+    ) {
+      continue;
+    }
+
+    const inferred = inferFromPath(
+      relativePath.split(path.sep).slice(1).join("/"),
+    );
+    const body = extractNormalizedBody(filePath);
+    if (body.length < 150) continue;
+
+    const system = inferred.system ?? "shared";
+    if (inferred.type === "article") {
+      const list = articlesBySystem.get(system) ?? [];
+      list.push(body);
+      articlesBySystem.set(system, list);
+      continue;
+    }
+    if (inferred.type === "talent") {
+      talents.push({ system, path: relativePath, body });
+    }
+  }
+  return { articlesBySystem, talents };
+}
+
+describe("Issue #22: no talent body duplicates an article section", () => {
+  it("prevents exact normalized body duplication between talent and article entries", () => {
+    const contentDir = path.resolve(__dirname, "../../src/content");
+    const { articlesBySystem, talents } =
+      collectArticleAndTalentBodies(contentDir);
+
+    const haystacks = new Map(
+      [...articlesBySystem.entries()].map(([system, bodies]) => [
+        system,
+        bodies.join("\n"),
+      ]),
+    );
+
+    const duplicates = talents
+      .filter((talent) =>
+        (haystacks.get(talent.system) ?? "").includes(talent.body),
+      )
+      .map((talent) => talent.path);
+
+    expect(duplicates).toEqual([]);
+  }, 15000);
+});

@@ -4,7 +4,7 @@
 **Scope:** All 1,084 Markdown files under `src/content/**/guile/**/*.md` (15 spheres plus feats, classes, archetypes, articles, and tags), audited in 5 parallel batches.
 **Result:** 102 verified findings (9 high, 43 medium, 50 low).
 
-> Note: 8 of 9 high-severity findings (all except the missing Resource Budgets table in `requisition.md`, which requires source verification) and 38 of 43 medium-severity findings were fixed on branch `content/guile-formatting-and-audits`. The remaining medium items (`natural-artifice.md`, `trophy.md`, `investigation.md`, `survivalism.md`) and the 50 low-severity style items are left for follow-up.
+> Note: All 9 high-severity findings (including `Table: Resource Budgets` restored in `requisition.md` from `spheresofpower-wikidot-archive/pages/faction.txt`) and 38 of 43 medium-severity findings were fixed across PR #66 and `content/wikidot-archive-parity-fixes`. The remaining medium items (`natural-artifice.md`, `trophy.md`, `investigation.md`, `survivalism.md`) and the 50 low-severity style items are left for follow-up.
 
 ## Summary by Severity
 
