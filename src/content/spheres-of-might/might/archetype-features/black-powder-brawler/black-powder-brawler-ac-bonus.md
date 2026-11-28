@@ -1,0 +1,8 @@
+---
+id: "black-powder-brawler-ac-bonus"
+name: "AC Bonus"
+level: 1
+tags: ["extraordinary"]
+---
+
+A black powder brawler uses their Wisdom modifier in place of their Constitution modifier when determining her bonus to armor class with this class feature.

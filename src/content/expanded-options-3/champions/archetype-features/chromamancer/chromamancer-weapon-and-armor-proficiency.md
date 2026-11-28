@@ -1,0 +1,8 @@
+---
+id: "chromamancer-weapon-and-armor-proficiency"
+name: "Weapon and Armor Proficiency"
+level: 1
+tags: []
+---
+
+The chromamancer is proficient with all simple weapons, light armor, and shields (except tower shields).

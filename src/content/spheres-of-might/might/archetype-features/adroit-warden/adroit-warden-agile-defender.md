@@ -1,0 +1,8 @@
+---
+id: "adroit-warden-agile-defender"
+name: "Agile Defender"
+level: 2
+tags: ["extraordinary"]
+---
+
+At 2nd level, an adroit warden gains either Unarmored Training or Shield Training from the Equipment sphere as a bonus talent. If she already possesses both of these talents, she may instead gain a (discipline) talent from the Equipment sphere of her choice.
