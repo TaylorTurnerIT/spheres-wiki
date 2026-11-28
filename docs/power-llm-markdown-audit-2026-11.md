@@ -3,6 +3,7 @@
 **Date:** 2026-11-27
 **Scope:** All 3,579 Markdown files under `src/content/**/power/**/*.md` (23 spheres, classes, class features, class traits, feats, casting traditions, articles, and tags), audited in 8 parallel batches.
 **Result:** 184 verified findings (73 high, 78 medium, 33 low).
+**Remediation status (2026-11-27):** Fixed 78 Power files (plus `src/content/__built-in__/articles/legal.md` and `src/content/expanded-spheres-cardcasters-gamble/tags/deck.md`) on branch `content/might-power-formatting-fixes`: all non-`#41`/`#22` Wikidot artifacts, raw HTML `<sup>` and `<a data-tooltip>` markup, caret footnotes, stray book tags, 7 duplicated base-talent files (`cure.md`, `darkness.md`, `glow.md`, `ghost-strike.md`, `totem.md`, `expunge.md`, `aegis.md`), `permanent-illusion.md` split into `permanent-illusion.md` (level 20) + `mimeses.md` (level 3), `blood.md` duplication and table spacing, `summon.md` emphasis, `card-casting.md` / `sin-wizard.md` / `small-weather.md`, and 45+ medium-severity formatting/typo/parenthesis fixes. Deferred to dedicated `#41`/`#22` and Incanter-split PRs: removing/reclassifying standalone non-talent files in `talents/`, splitting the 6 concatenated Incanter sphere-specialization files into 21 standalone `class-trait` files, and resolving cross-book duplicate feat `whole-set-blast.md` / missing reference tables (`store-structure.md`, `fairy-ring-traveler.md`, `forge-charm.md` footnote 1).
 
 | Severity | Count |
 | --- | ---: |

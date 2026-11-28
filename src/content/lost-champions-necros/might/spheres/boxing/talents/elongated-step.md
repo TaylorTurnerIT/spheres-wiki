@@ -1,6 +1,6 @@
 ---
 id: "elongated-step"
-name: "Elongated Step (stance)"
+name: "Elongated Step"
 tier: "basic"
 tags: ["stance"]
 ---

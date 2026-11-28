@@ -9,4 +9,3 @@ You may enhance a weapon, suit of armor, shield, or as many as 50 pieces of ammu
 
 ### Enhancement Talents Types
 Some talents are marked (enhance). These talents grant you new enhancements you may bestow.
-----

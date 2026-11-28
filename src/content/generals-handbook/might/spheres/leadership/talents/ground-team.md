@@ -17,7 +17,7 @@ Your followers can disperse into a settlement, talking, listening, and influenci
 
 **Publicity:** Your followers may spread good words about you, making a settlement more positively disposed toward you and your allies. The disposition of the average member of the settlement toward you increases by one step, to a maximum of friendly. This requires 1 day for a settlement of village size; double the time required for every size larger than village. For every 5 ranks in Diplomacy that you possess, the number of days required is reduced by 1, to a minimum of 1 day.
 
-**Whispers:** If using the Rumors<sup>UI</sup> rules, you may have your followers participate in spreading a rumor, reducing the time required to start a rumor by 1 day, plus 1 day per 4 ranks in Diplomacy (to a minimum of 1 day). You automatically gain a +2 bonus from your follower’s use of the aid another action for all checks to start, spread, influence, or squash a rumor in a settlement where they are present.
+**Whispers:** If using the Rumors *(Ultimate Intrigue)* rules, you may have your followers participate in spreading a rumor, reducing the time required to start a rumor by 1 day, plus 1 day per 4 ranks in Diplomacy (to a minimum of 1 day). You automatically gain a +2 bonus from your follower’s use of the aid another action for all checks to start, spread, influence, or squash a rumor in a settlement where they are present.
 
 Additionally, if you possess the (cohort) package, your followers may aid in recruitment, reducing the time required to recruit a cohort to 1d4 hours, -1 hour for every 6 ranks of Diplomacy you possess (minimum 1 hour required).
 

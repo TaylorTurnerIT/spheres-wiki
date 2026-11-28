@@ -16,7 +16,7 @@ The maximum number of manifestation points a combatant can spend when creating a
 
 Offensive manifestations created using MP from power points, psi-like abilities, or psionic focus use d8s to determine damage. What type of die an offensive manifestation generated with MP gained through spell points uses is dependent on the casting tradition from which the spell points generating the MP come from.
 
-- Casting traditions which include Emotional CastingU, Mental Focus, Rigorous Concentration, Unsettling Casting, or other drawbacks or boons at GM discretion generate MP that creates d8s for offensive manifestations.
+- Casting traditions which include Emotional Casting, Mental Focus, Rigorous Concentration, Unsettling Casting, or other drawbacks or boons at GM discretion generate MP that creates d8s for offensive manifestations.
 - Casting traditions which do not include the previous drawbacks but include Somatic Casting or other drawbacks or boons at GM discretion generate MP that creates d6s for offensive manifestations.
 - All other casting traditions generate MP that creates d4s for offensive manifestations
 
@@ -32,16 +32,22 @@ In addition to the normal methods of generating manifestation points, a psionic 
 - **Generating MP from Spell Points:** As a free action, a combatant may expend a spell point to generate MP. The combatant generates 1 MP for every spell point spent plus an additional MP for every 4 points of MSB they possess. If the combatant is part of a manabond or other effect which shares a spell point reserve with other creatures or items, he may draw spell points from these other sources as well as his own reserve.
 
 ---
+
 ## Banshee
 Banshees are a type of Soul Weaver who specializes in manipulating the mental states of others.
+
 ## Beastlord
 The Beastlord is a Shifter who can command and control animals, magical beasts, and vermin.
+
 ## Cerebral Analyst
 Cerebral Analysts are Investigators who focus their mental powers inward.
+
 ## Egregore
 The Egregore is a Symbiat who has mastered using the Mind sphere to link and empower their allies.
+
 ## Fright Wright
 The Fright Wright is an Eliciter who uses powerful mind magic to cause debilitating fear in their foes.
+
 ## Impressor
 The Impressor is a Fighter who has learned how to apply the Emotions of an Eliciter to targets (friends or foes) during combat.
 
@@ -62,7 +68,7 @@ The Impressor is a Fighter who has learned how to apply the Emotions of an Elici
 | 7 | The next time the caster is targeted by an attack roll, all allied creatures within close range of the caster must make Will saves or be panicked for 1 round. |
 | 8 | For 1 round, the target's mind is filled with the voice of its mother or a similar creature, which shouts constant criticism at it, giving it a penalty to all d20 rolls equal to 1/4 caster level. |
 | 9 | The next time the caster is targeted by an attack roll, all allied creatures within close range of the target must make Will saves or be stunned for 1 round. |
-| 10 | The target is affected normally but also but gains a gaze attack for 1d6 rounds. Any creature affected by the gaze attack must succeed on a Will save equal to the original effect's save or be affected by the effect until the target loses the gaze attack. |
+| 10 | The target is affected normally but also gains a gaze attack for 1d6 rounds. Any creature affected by the gaze attack must succeed on a Will save equal to the original effect's save or be affected by the effect until the target loses the gaze attack. |
 | 11 | For 1 minute per caster level, the caster takes a -4 penalty on all saves against (emotion) effects and abilities granted by the eliciter's emotion class feature. |
 | 12 | (Combat) The caster is stunned for 1 round. |
 | 13 | The caster makes a single magical skill check against all Mind sphere effects and effects with the charm, compulsion, or emotion descriptors within medium range to dispel them as if using the Counterspell feat. This is resolved before the triggering effect. |
@@ -169,5 +175,3 @@ Finally, the knowledge of an individual's dreamscape is a powerful thing in the 
 (For most purposes, treat this as a spell with only the Mind sphere as a prerequisite. For each point of an individual's mental ability modifiers above 3, and each time an individual has the Sphere Focus or Spell Focus feats, increase the complexity of the spell by 1 (as if the theoretical spell required an additional talent)).
 
 **Example:** An incanter with an Intelligence of 20 and a Wisdom of 18, plus the Sphere Focus (Mind) feat would have the coordinates of his dreamscape treated as a spell with a complexity of 5 (Mind sphere + 4 talents), meaning his coordinates would take up 5 pages and require 5 hours to copy.
-
----

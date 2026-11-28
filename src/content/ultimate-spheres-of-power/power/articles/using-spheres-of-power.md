@@ -4,7 +4,7 @@ name: "Using Spheres of Power"
 tags: []
 ---
 
-> **Wiki Note:** This wiki focuses on the <strong>Ultimate Spheres of Power</strong> edition of the rules. If you are looking for the original (legacy) Spheres of Power content, it remains available on the [original Spheres of Power Wikidot wiki](http://spheresofpower.wikidot.com/). If you're new to Spheres of Power, we recommend reading everything on this page. For more help, see [How to Build a Spherecaster](/power/how-to-build-spherecaster/).
+> **Wiki Note:** This wiki focuses on the **Ultimate Spheres of Power** edition of the rules. If you are looking for the original (legacy) Spheres of Power content, it remains available on the [original Spheres of Power Wikidot wiki](http://spheresofpower.wikidot.com/). If you're new to Spheres of Power, we recommend reading everything on this page. For more help, see [How to Build a Spherecaster](/power/how-to-build-spherecaster/).
 
 ## Using The Spheres
 
@@ -479,7 +479,7 @@ Prior to attempting the Knowledge check, attempt a free Spellcraft check DC 10. 
 
 In the Pathfinder Roleplaying Game, sizes are measured from Fine (which is far smaller than a single space) to Colossal (which takes up a 30-foot square). In Spheres of Power, certain abilities or effects scale differently and have scaling effects that reach far beyond 30-foot squares, and as such require sizes beyond Colossal. In Spheres of Power, a creature or object that fills a 45-foot square is considered Colossal+, a creature or object that fills a 70-foot square is considered Colossal++, and so on.
 
-**Table: Creature &amp; Object Size beyond Colossal**
+**Table: Creature & Object Size beyond Colossal**
 | Space | Size |
 |---|---|
 | 45-ft. cube | Colossal+ |

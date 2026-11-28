@@ -9,8 +9,7 @@ tags: []
 
 Spheres of Power Errata: The wiki should reflect the rules as adjusted by errata (listed on Drop Dead Studio's official site) as they appeared on 9/22/2016.
 
-----
-
+---
 This wiki hosts content that has been released under the Open Game License (Version 1.0a). Every effort has been made to avoid posting any material designated as the Product Identity of any publisher under the terms of this license without permission from its owner, and to reference all sources that may have in any way contributed to this content. Please contact the administrator of this Wiki if you see any material that is in violation of the Open Game License - it will be dealt with as promptly as possible. Any part of this site NOT covered by the Open Game License (Version 1.0a) is covered by the Creative Commons Attribution-ShareAlike 3.0 License (see the bottom of the page).
 
 Further, most of the content on this wiki has also been published under the terms of the Pathfinder Roleplaying Game Compatibility License.
@@ -29,8 +28,7 @@ Reference in non-Open Game Content (thus not covered by the Open Game License) i
 
 **Declaration of Open Game Content:** All applicable content of this site not designated as Product Identity is declared Open Game Content as described in Section 1(d) of the Open Game License Version 1.0a. This does not apply to any material already designated Open Game Content (since it does not need to be designated as such again).
 
------
-
+---
 **OPEN GAME LICENSE Version 1.0a**
 
 The following text is the property of Wizards of the Coast, Inc. and is Copyright 2000 Wizards of the Coast, Inc ("Wizards"). All Rights Reserved.
@@ -69,16 +67,14 @@ The following text is the property of Wizards of the Coast, Inc. and is Copyrigh
 
 Spheres of Power Wiki Content © 2016, Spheres of Power Wiki; Author: Rednal
 
-----
-
+---
 **Basic System**
 
 Open Game License v 1.0 © 2000, Wizards of the Coast, Inc.
 
 System Reference Document. © 2000, Wizards of the Coast, Inc.; Authors: Jonathan Tweet, Monte Cook, Skip Williams, based on material by E. Gary Gygax and Dave Arneson.
 
-----
-
+---
 **Paizo Publishing**
 
 Pathfinder RPG Core Rulebook. © 2009, Paizo Publishing, LLC; Author: Jason Bulmahn, based on material by Jonathan Tweet, Monte Cook, and Skip Williams.
@@ -485,7 +481,7 @@ Critical Hit Deck © 2007, Paizo Publishing, LLC; Author: Jason Buhlman
 
 Gamemastery Critical Fumble Deck © 2008, Paizo Publishing, LLC; Author: Jason Buhlman
 
-----
+---
 **Drop Dead Studios**
 
 Ultimate Spheres of Power © 2019, Drop Dead Studios; Authors: Adam Meyers, Darren Smith, Amber Underwood, Michael Uhland, Michael Sayre, Andrew Stoeckle, Andrew J Gibson, Derfael Oliveira, John Little, Johannes Luber, Steven Loftus, Jeff Collins
@@ -738,8 +734,7 @@ Wreckage to Deliverance © 2021 Drop Dead Studios, LLC, Author: Derfael Oliveira
 
 Wreckage to Deliverance Player's Guide © 2021 Drop Dead Studios, LLC, Author: Derfael Oliveira
 
-----
-
+---
 **3PP Spheres Content**
 
 Akashic Spheres: Unwoven Magic, © 2023 Studio M—, Authors: Hal Kennette
@@ -796,8 +791,7 @@ Mythic Spheres of Guile — Features & Feats © 2025, Studio M—, Author: Matt 
 
 Spheres of Power: Dominion © 2022 Studio M—, Authors: Matt Daley
 
-----
-
+---
 **Other Publishers**
 
 #1 With a Bullet Point: 7 Magic Missile Feats. © 2012, Super Genius Games. Author: Owen K.C. Stephens
@@ -2222,8 +2216,7 @@ Zobeck Gazetteer Volume 2: Dwarves of the Ironcrags, © 2009, Open Design LLC., 
 
 Zobeck Gazetteer, © 2008, Open Design LLC; Author: Wolfgang Baur
 
-----
-
+---
 **Art**
 Agave Icon, CC BY 3.0, Game-icons.net; Artist Delapouite.
 
@@ -2247,8 +2240,7 @@ Pine Tree Icon, CC BY 3.0, Game-icons.net; Artist Lorc.
 
 Ship Wreck Icon, CC BY 3.0, Game-icons.net; Artist Delapouite.
 
-----
-
+---
 **Creatures**
 
 Basidirond from the Tome of Horrors, © 2002, Necromancer Games, Inc.; Author Scott Greene, based on original material by Gary Gygax.

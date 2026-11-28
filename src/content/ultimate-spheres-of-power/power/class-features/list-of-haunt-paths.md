@@ -33,7 +33,7 @@ An anima manipulates the very elements around himself.
 - Animated plants require the (plant) package and a plant of at least the given size.
 - Water elementals require the (water) package and a given number of 5-foot cubes of water.
 
-| Class Level | Maximum Elemental Size | Minimum 5-ft. Cubes | Minimum Size<sup>1</sup> |
+| Class Level | Maximum Elemental Size | Minimum 5-ft. Cubes | Minimum Size |
 |---|---|---|---|
 | 2nd | Small (halve hit points, CR 1/2) | 1/4 | Small |
 | 4th | Small | 1/4 | Small |
@@ -96,7 +96,7 @@ Creatures of the vermin type are always counted as willing when the despoiler at
 
 **Greater Path Possession:** The despoiler does not need to spend a spell point to possess creature of the vermin type. Such creatures gain no benefit from the Hallow word of the Fate sphere, the protection from evil spell, or similar effects against possession attempts by the wraith.
 
-### Path of the Gremlin [LG]
+### Path of the Gremlin
 
 A gremlin interferes with technology and machinery, often by seizing direct control.
 
@@ -111,7 +111,7 @@ A gremlin interferes with technology and machinery, often by seizing direct cont
 **Greater Path Possession:** Whenever a gremlin's sprite enters a creature or object, that creature or object must succeed at a Will saving throw against the gremlin's possession DC. On a failed saving throw, the gremlin is considered to be passively possessing the sprite's host for as long as the sprite remains in the host. When the gremlin changes from a passive possession of one of these targets to an active possession, the gremlin immediately teleports to the location of the new host he is actively possessing.
 
 **AI and Construct Possession effects**
-When an AI and a possessing creature both seek control over a single construct body, they compete for control as if they were competing AI. Each competing AI attempts an opposed gizmo penetration checkUEn (1d20 + its gizmo level) while each possessing creature attempts an opposed magic skill check, with magic skill and gizmo penetration checks opposing each other as necessary. The force with the highest result takes control of the host gizmo for that round, with a new opposed gizmo penetration or magic skill check each round. If a competing force has not been in control of the host gizmo for 3 rounds, it loses the ability to compete for control of the gizmo until the force in control of the gizmo relinquishes control.
+When an AI and a possessing creature both seek control over a single construct body, they compete for control as if they were competing AI. Each competing AI attempts an opposed gizmo penetration check (1d20 + its gizmo level) while each possessing creature attempts an opposed magic skill check, with magic skill and gizmo penetration checks opposing each other as necessary. The force with the highest result takes control of the host gizmo for that round, with a new opposed gizmo penetration or magic skill check each round. If a competing force has not been in control of the host gizmo for 3 rounds, it loses the ability to compete for control of the gizmo until the force in control of the gizmo relinquishes control.
 
 ### Path of the Moroi
 Wraith that are drawn to, and sometimes feed on, blood.

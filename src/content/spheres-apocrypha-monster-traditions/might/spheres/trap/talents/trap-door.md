@@ -11,6 +11,7 @@ This door depends on its surroundings and cannot be created freestanding. It is 
 The door is strong enough to support a large object or creature and increases the maximum size category it can support by 1 for every 3 ranks in Craft (trap) you possess. Objects made of stone or heavier substances count as one size category heavier, while soft objects such as cloth count as one size category lighter.
 
 In addition when you create the door you can give it any of the traits from the list below. Unless otherwise stated a trait can be deactivated or reactivated as a standard action by you, or it can be disabled as if a Trap sphere trap by others.
+
 * **Lock:** The door can be locked or unlocked by you as an immediate action. It can also be set to lock automatically after being closed.
 * **One Way:** The door only allows one way movement. Going through it the other way requires forcing it open and cannot be deactivated or disabled.
 * **Reset:** The door closes automatically after being moved through.

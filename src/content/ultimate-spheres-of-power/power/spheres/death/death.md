@@ -49,6 +49,7 @@ Some Death talents are designated (ghost strike), which provide you with additio
 New to The Gravecaller's Handbook is an update and errata to a number of talents that previously used or interacted with the Master's Presence talent. This change standardizes the range of these talents to close range and taking the Ranged Death talent can increase this range.
 
 This handbook has added the (dominion) descriptor to the following talents and advanced talent in addition to other minor changes:
+
 - Dark Sacrifice (Ultimate Spheres of Power pg. 269)
 - Master's Presence (Ultimate Spheres of Power pg. 270)
 - Reanimated Warriors (Ultimate Spheres of Power pg. 270)

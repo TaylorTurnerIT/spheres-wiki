@@ -6,7 +6,7 @@ tags:
   - "trick"
 ---
 
-You quick eyes often lead your deft hands into picking up a small, purring companion. Often one that doesn’t belong to you.
+Your quick eyes often lead your deft hands into picking up a small, purring companion. Often one that doesn’t belong to you.
 
 **Prerequisites:** Sleight of Hand 5 ranks, Scoundrel sphere (Master Thief).
 

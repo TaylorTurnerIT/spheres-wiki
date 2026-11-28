@@ -178,7 +178,7 @@ Creatures are allowed a Reflex save to avoid being frozen. On a failure, they ar
 
 When freezing ice or wet ground, you may also create slick ice. A creature traversing slick ice must spend two squares of movement to first enter a space with ice, and cannot move more than half speed without a successful DC 15 Acrobatic check at the start of the movement, falling prone on a failure.
 
-Running or charging requires a DC 20 Acrobatics check, falling prone on a failure, but increasing the runner's move across the ice by 10 feet if successful by 5 or more, though the runner is considered flat-footed until the start of its next turn.).
+Running or charging requires a DC 20 Acrobatics check, falling prone on a failure, but increasing the runner's move across the ice by 10 feet if successful by 5 or more, though the runner is considered flat-footed until the start of its next turn.
 
 **Table: Creature Size**
 
@@ -197,5 +197,3 @@ Running or charging requires a DC 20 Acrobatics check, falling prone on a failur
 **Vortex:** Concentration, requires a large body of liquid. You may create a spinning vortex in a body of liquid that sucks creatures and objects to its center. This vortex is 5 feet wide at its base, is 10 feet high + 5 feet per 5 caster levels, and is half as wide at the top as it is high. Any creature entering this area must succeed at a Reflex save or suffer bludgeoning damage equal to 1d8 + 1/2 your caster level (minimum 0). If the creature is smaller than the vortex, they must succeed at a second Reflex save or be pulled into the middle of the vortex. Creatures in the middle of the vortex suffer bludgeoning damage once per round with no save, and must succeed at a Reflex save each round or be unable to move, and on a success may only move at half their swim speed. A vortex cannot contain more creatures than would exceed its volume.
 
 You may move the vortex up to 30 feet per round as part of the action required to concentrate on it. If maintaining the effect through a method other than concentration, you may designate a simple pattern for it to move, which you may alter as a move action. Creatures in the middle of the vortex are carried along with it as it moves.
-
----

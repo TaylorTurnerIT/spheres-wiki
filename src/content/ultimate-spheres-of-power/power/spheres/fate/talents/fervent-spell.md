@@ -26,5 +26,3 @@ Hero points represent the ability of true heroes to bend reality to their own st
 **Recover:** You can spend a hero point to regain a spent spell point, kismet point, shadow point, or hypnotism use.
 
 In addition, the following feat and talent may be made available in campaigns using hero points.
-
-### Feats

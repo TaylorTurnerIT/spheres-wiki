@@ -5,7 +5,7 @@ tier: "basic"
 tags: ["trick"]
 ---
 
-**Prerequisites:** Sleight of Hand 10 ranks, Scoundrel sphere (Savage Tricks (trick))
+**Prerequisites:** Sleight of Hand 10 ranks, Scoundrel sphere (Savage Tricks (trick)).
 
 Whenever you use the Savage Tricks talent to inflict a greater condition upon a creature, you may choose to inflict an even more intense condition when expending your martial focus.
 

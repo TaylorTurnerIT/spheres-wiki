@@ -34,8 +34,9 @@ When using Spellcraft to identify the properties of a magic item or ongoing effe
 **Overwhelming Auras:** Whenever an individual divines or senses an aura whose strength is overwhelming, from a source whose Hit Dice or caster level is equal to or greater than the caster's character level + 10, that individual becomes stunned for 1 round.
 
 <details>
-<summary><b>Alternate Divinations</b> <br>
-        If you possess certain other spheres, you may divine for information other than magical auras. These alternate divinations are detailed below.</summary>
+<summary><b>Alternate Divinations</b></summary>
+
+If you possess certain other spheres, you may divine for information other than magical auras. These alternate divinations are detailed below.</summary>
 
 ### Alteration
 **Divine Shapechanger:** You may divine for creatures with the shapechanger subtype. The strength of a shapechanger aura is determined according to Table: Shapechanger. If a creature is not a shapechanger but is under the effect of a shapeshift Alteration sphere (or similar) ability, it shows up with a dim aura.
@@ -110,14 +111,15 @@ Traps, poisons, and other potential perils have no alignment. Creatures with ali
 |  |  |  |  |  | Aura Power |
 |---|---|---|---|---|---|
 | Creature/Object | None | Faint | Moderate | Strong | Overwhelming |
-| Aligned Creature^ (HD) | 4 or lower | 5-10 | 11-25 | 26-50 | 51 or higher |
+| Aligned Creature<sup>1</sup> (HD) | 4 or lower | 5-10 | 11-25 | 26-50 | 51 or higher |
 | Aligned Undead (HD) | - | 2 or lower | 3-8 | 9-20 | 21 or higher |
 | Aligned Outsider (HD) | - | 1 or lower | 2-4 | 5-10 | 11 or higher |
-| Cleric^^ or paladin of an aligned deity (class levels) | - | 1 | 2-4 | 5-10 | 11 or higher |
+| Cleric<sup>2</sup> or paladin of an aligned deity (class levels) | - | 1 | 2-4 | 5-10 | 11 or higher |
 | Aligned magic item or spell (caster level) | 5 or lower | 6-10 | 11-15 | 16-20 | 21 or higher |
 
-^ Except for undead and outsider, which have their own entries on the table.
-^^ Some characters who are not clerics may radiate an aura of equivalent power. The class description will indicate whether this applies.
+<sup>1</sup> Except for undead and outsider, which have their own entries on the table.
+
+<sup>2</sup> Some characters who are not clerics may radiate an aura of equivalent power. The class description will indicate whether this applies.
 
 **Divine Faith:** You may divine the presence of creatures reverent to a specific deity, faith, cause, or community. The creature's personal interpretation of its beliefs determines whether or not it is of a specific faith—hence heretics and splinter cultists of a deity still count as worshipers of that deity. Furthermore, since the spell picks up a creature's current beliefs and feelings, a creature actively pretending to be a member of the same faith also appears to the spell to be a member. Thus, this divination is still useful in locating potential hidden members of the same faith among the general populace, but on its own, it does not weed out spies.
 
@@ -166,7 +168,7 @@ Traps, poisons, and other potential perils have no alignment. Creatures with ali
 ---
 
 ### Mind
-**Divine Cares Given [Jester's HB]:** You may divine for a specific subject of interest, chosen when you divine. This is similar to reading the surface thoughts of nearby creatures, but only locates creatures with strong opinions about a specific topic or subject chosen when you divine, such as politics, war, entertainment, or professional associations. Creatures may have a positive, negative, or uninterested opinion regarding a subject. Only creatures with a positive or negative opinion are located. This effect does not discern what opinion each located creature may hold, only that the creature has an opinion.
+**Divine Cares Given:** You may divine for a specific subject of interest, chosen when you divine. This is similar to reading the surface thoughts of nearby creatures, but only locates creatures with strong opinions about a specific topic or subject chosen when you divine, such as politics, war, entertainment, or professional associations. Creatures may have a positive, negative, or uninterested opinion regarding a subject. Only creatures with a positive or negative opinion are located. This effect does not discern what opinion each located creature may hold, only that the creature has an opinion.
 
 For example, divining about a specific criminal organization, both members of the organization and opposing factions may hold strong feelings, positive or negative. Unconcerned or uninvolved individuals would not be located by the effect, and a located creature's precise opinion is not made known to you.
 
@@ -192,7 +194,7 @@ For example, divining about a specific criminal organization, both members of th
 
 ---
 
-### Technomancy [LG]
+### Technomancy
 
 **Divine Technology:** You may divine the presence of advanced technologies and technological creatures. You detect the location of all technological equipment within medium range as well how many sprites are contained within each object. After one round of observation, you also learn how many charges are in each object, how many batteries are attached to each object, if they are connected to another power source, and signature strength (as per Table: Mechanism Signature Strength).
 

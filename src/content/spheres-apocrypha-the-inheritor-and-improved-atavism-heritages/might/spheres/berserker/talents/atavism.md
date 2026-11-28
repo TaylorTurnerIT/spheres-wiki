@@ -30,7 +30,7 @@ See Table: Atavism Heritages for more details. When you stop using this talent, 
 | Humanoid | Diplomacy or Ride | Human, giant |
 | Magical beast | Survival or Stealth | Hydra, phoenix |
 | Monstrous humanoid | Perception or Survival | Harpy, lamia, minotaur |
-| Ooze | Climb or Escape Artist | Artist Slime, mold, shoggoth |
+| Ooze | Climb or Escape Artist | Slime, mold, shoggoth |
 | Outsider | Sense Motive or Spellcraft | Angel, elemental, rakshasa |
 | Plant | Perception or Stealth | Ghoran, treant |
 | Undead | Intimidate or Sense Motive | Ghoul, vampire, wight |

@@ -59,7 +59,7 @@ You cannot change the direction of the wind, but you may overpower it. If you wi
 
 **Table: Wind**
 
-| Severity Level | Wind Speed | Ranged Attacks Normal/Siege Weapons^ | Checked Size^^ | Blown Away Size^^^ | Fly Penalty |
+| Severity Level | Wind Speed | Ranged Attacks Normal/Siege Weapons<sup>1</sup> | Checked Size<sup>2</sup> | Blown Away Size<sup>3</sup> | Fly Penalty |
 |---|---|---|---|---|---|
 | 1 (light) | 0–10 mph | —/— | — | — | — |
 | 2 (moderate) | 11–20 mph | —/— | — | — | — |
@@ -69,9 +69,11 @@ You cannot change the direction of the wind, but you may overpower it. If you wi
 | 6 (hurricane) | 75–174 mph | Impossible/–8 | Large | Medium | –12 |
 | 7 (tornado) | 175–300 mph | Impossible/impossible | Huge | Large | –16 |
 
-^ The siege weapon category includes ballista and catapult attacks as well as boulders tossed by giants.
-^^ **Checked Size:** Creatures of this size or smaller are unable to move forward against the force of the wind unless they succeed on a DC 10 Strength check (if on the ground) or a DC 20 Fly check if airborne.
-^^^ **Blown Away Size:** Creatures on the ground are knocked prone and rolled 1d4 × 10 feet, taking 1d4 points of nonlethal damage per 10 feet, unless they succeed at a DC 15 Strength check. Flying creatures are blown back 2d6 × 10 feet and take 2d6 points of nonlethal damage due to battering and buffeting, unless they succeed at a DC 25 Fly check.
+<sup>1</sup> The siege weapon category includes ballista and catapult attacks as well as boulders tossed by giants.
+
+<sup>2</sup> **Checked Size:** Creatures of this size or smaller are unable to move forward against the force of the wind unless they succeed on a DC 10 Strength check (if on the ground) or a DC 20 Fly check if airborne.
+
+<sup>3</sup> **Blown Away Size:** Creatures on the ground are knocked prone and rolled 1d4 × 10 feet, taking 1d4 points of nonlethal damage per 10 feet, unless they succeed at a DC 15 Strength check. Flying creatures are blown back 2d6 × 10 feet and take 2d6 points of nonlethal damage due to battering and buffeting, unless they succeed at a DC 25 Fly check.
 
 **Other Wind Effects**
 **Duststorm:** When severity level 4 winds are created in a desert, it can create a duststorm, blowing fine grains of sand that obscure vision, smother unprotected flames, and can even choke protected flames (50% chance). At severity level 5, a duststorm deals 1d3 points of nonlethal damage each round to anyone caught out in the open without shelter and also poses a choking hazard (see Drowning, except that a character with a scarf or similar protection across her mouth and nose does not begin to choke until after a number of rounds equal to 10 + her Constitution score).

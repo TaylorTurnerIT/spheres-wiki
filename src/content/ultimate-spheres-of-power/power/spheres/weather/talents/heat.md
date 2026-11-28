@@ -10,6 +10,7 @@ Heat works very similarly to Cold. Hot environments can deal lethal or nonlethal
 Characters in heavy clothing or armor take a -4 penalty on their saves against Heat. Creatures may use the Survival skill to gain bonuses to saving throws against Heat. Heat deals damage according to Table: Heat.
 
 **Table: Heat**
+
 | Severity Level | Effects |
 | --- | --- |
 | 3 (above 90° F) | Fortitude save each hour (DC 15, +1 per previous check) or take 1d4 points of nonlethal fire damage. |

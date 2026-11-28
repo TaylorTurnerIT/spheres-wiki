@@ -24,7 +24,7 @@ These professions gain a casting tradition in place of their martial tradition a
 
 If you possess the Squad talent, you may form a troop, using 1d4 troop damage and the following abilities based on feats and spheres possessed:
 
-**Channel (requires Spell Attack feat<sup>CotS</sup>):** May add the effect of one sphere effect the cohort possesses that is compatible with Spell Attack to one creature that takes swarm damage. This does not provoke an attack of opportunity.
+**Channel (requires Spell Attack feat *(Champions of the Spheres)*):** May add the effect of one sphere effect the cohort possesses that is compatible with Spell Attack to one creature that takes swarm damage. This does not provoke an attack of opportunity.
 
 **Healing (requires cure):** May spend a spell point as a swift action to grant itself fast healing equal to its Hit Dice for 1 minute. This reflects a few members of the troop healing others without otherwise interrupting combat activities.
 
