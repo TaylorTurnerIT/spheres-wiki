@@ -1,0 +1,15 @@
+---
+id: tactical-change
+name: Tactical Change
+tags:
+  - champion
+tier: feat
+summary: Dismiss an ongoing spell effect when using quick change to cast a new
+  magic sphere effect as a swift action.
+---
+
+**Prerequisites:** Method Acting class feature, Quick Change class feature
+
+**Benefit:** Whenever you use quick change, you may dismiss an ongoing spell effect that you have created as part of the action to use quick change. If you do, you may create a new magic sphere effect as a swift action using the magic talents you have access to in your newly-assumed persona. The spell point cost of this new effect increases by 2 and cannot exceed the spell point cost of the original effect +2.
+
+**Special:** You may select this feat a second time a troubadour level 7th and a third time a troubadour level 13th. For every additional time you take this feat, you may dispel an additional effect and create a new sphere effect as part of the same action.

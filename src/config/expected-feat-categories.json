@@ -115,6 +115,10 @@
   ],
   "counterspell": [
     {
+      "key": "arcforge-players-compendium:champions:disabling-dastard",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
       "key": "arcforge-players-compendium:champions:hacking-counterspell",
       "sourceDescription": "counterspell-feats.txt#tab:Ultimate"
     },
@@ -255,12 +259,60 @@
       "sourceDescription": "champion-feats.txt"
     },
     {
+      "key": "arcforge-players-compendium:champions:ai-summoner",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:disabling-dastard",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:guarded-range",
+      "sourceDescription": "champion-feats.txt"
+    },
+    {
       "key": "arcforge-players-compendium:champions:hacking-counterspell",
       "sourceDescription": "counterspell-feats.txt#tab:Ultimate"
     },
     {
+      "key": "arcforge-players-compendium:champions:hard-wired-sprite",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:impromptu-upgrade",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:magical-observer",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:pilots-savvy",
+      "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:prolific-pugilist",
+      "sourceDescription": "champion-feats.txt"
+    },
+    {
       "key": "arcforge-players-compendium:champions:rush-of-magic",
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:sprite-transit",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:supernatural-security",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:upload-summoner",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "archetypes-of-power:champions:extra-condemnation",
+      "sourceDescription": "grand-purifier.txt"
     },
     {
       "key": "barons-glorious-arena:champions:building-performance",
@@ -285,6 +337,10 @@
     {
       "key": "barons-otherworldly-citadel:champions:shock-to-senses",
       "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "barons-secluded-library:champions:additional-relics",
+      "sourceDescription": "champion-medium.txt"
     },
     {
       "key": "barons-secluded-library:champions:amplifying-adjustment",
@@ -313,6 +369,10 @@
     {
       "key": "barons-secluded-library:champions:theorized-momentum",
       "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "barons-secluded-library:champions:unbound-binding",
+      "sourceDescription": "champion-medium.txt"
     },
     {
       "key": "barons-uncanny-gateway:champions:authentic-conviction",
@@ -345,6 +405,10 @@
     {
       "key": "blood-and-portents:champions:darkrider",
       "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "blood-and-portents:champions:extra-frost-motes",
+      "sourceDescription": "frostweaver.txt"
     },
     {
       "key": "blood-and-portents:champions:glamered-thievery",
@@ -559,6 +623,22 @@
       "sourceDescription": "champion-feats.txt"
     },
     {
+      "key": "diamond-spheres-erudition-and-esoterica:champions:biochemical-brews",
+      "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:champions:organic-spirits",
+      "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:champions:teched-out-minions",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:champions:transmitted-spell",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
       "key": "diamond-spheres-harmony-and-discord:champions:fey-melodies",
       "sourceDescription": "champion-feats.txt"
     },
@@ -609,6 +689,10 @@
     {
       "key": "expanded-spheres-barons-lost-apocrypha:champions:mystical-lorekeeper",
       "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "expanded-spheres-barons-lost-apocrypha:champions:tactical-change",
+      "sourceDescription": "troubadour.txt"
     },
     {
       "key": "expanded-spheres-weaves-of-war:champions:scorched-path",
@@ -715,6 +799,14 @@
       "sourceDescription": "champion-feats.txt"
     },
     {
+      "key": "lost-champions-dragoon:champions:extra-drake-power",
+      "sourceDescription": "dragoon-class.txt"
+    },
+    {
+      "key": "lost-champions-reaper:champions:extra-reaper-technique",
+      "sourceDescription": "reaper.txt"
+    },
+    {
       "key": "spheres-apocrypha-alchemy-poisons-2:champions:arcane-venin",
       "sourceDescription": "champion-feats.txt"
     },
@@ -731,11 +823,23 @@
       "sourceDescription": "champion-feats.txt"
     },
     {
+      "key": "ultimate-engineering:champions:biomechanical-upgrade",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
       "key": "youxia-handbook:champions:disciplined-casting",
       "sourceDescription": "champion-feats.txt"
     }
   ],
   "combat": [
+    {
+      "key": "akashic-spheres-unwoven-magic:champions:centering-mightweaving",
+      "sourceDescription": "raveler-class.txt"
+    },
+    {
+      "key": "akashic-spheres-unwoven-magic:champions:unweaving-strike",
+      "sourceDescription": "raveler-class.txt"
+    },
     {
       "key": "alienists-handbook:might:backup-breaker",
       "sourceDescription": "practitioner-feats.txt"
@@ -769,6 +873,22 @@
       "sourceDescription": "combat-feats.txt#tab:Ultimate"
     },
     {
+      "key": "arcforge-players-compendium:champions:guarded-range",
+      "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:might:combatants-alignment",
+      "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:might:instinctive-stance",
+      "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:might:sages-focus",
+      "sourceDescription": "imperator.txt"
+    },
+    {
       "key": "barons-glorious-arena:might:amateur-striker",
       "sourceDescription": "practitioner-feats.txt"
     },
@@ -791,6 +911,18 @@
     {
       "key": "barons-glorious-arena:power:collective-intensity",
       "sourceDescription": "squadron-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "barons-imposing-mausoleum:might:dice-color-advantage",
+      "sourceDescription": "playpiece-feats.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:might:dice-material-advantage",
+      "sourceDescription": "playpiece-feats.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:might:dice-shape-advantage",
+      "sourceDescription": "playpiece-feats.txt"
     },
     {
       "key": "barons-otherworldly-citadel:champions:rapier-wit",
@@ -989,6 +1121,18 @@
       "sourceDescription": "combat-feats.txt#tab:Ultimate | counterspell-feats.txt#tab:Ultimate"
     },
     {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:might:creator-initiative",
+      "sourceDescription": "silvermind.txt"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:might:gizmo-attack",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:might:technological-weapons-expert",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
       "key": "diamond-spheres-hustle-and-bustle:guile:awesome-stunt",
       "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
     },
@@ -1047,6 +1191,10 @@
     {
       "key": "legends-of-the-spheres:guile:skill-sphere-focus",
       "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
+    },
+    {
+      "key": "spheres-apocrypha-monster-traditions:might:tricky-underlings",
+      "sourceDescription": "practitioner-bestiary.txt"
     },
     {
       "key": "spheres-of-guile:guile:judge-jury-executioner",
@@ -1155,6 +1303,18 @@
     {
       "key": "spheres-of-might:might:unorthodox-unarmed-training",
       "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "spheres-of-power-dominion:champions:kingslayer",
+      "sourceDescription": "dominion.txt"
+    },
+    {
+      "key": "ultimate-engineering:might:extendo-combatant",
+      "sourceDescription": "gizmo-feats.txt"
+    },
+    {
+      "key": "ultimate-engineering:might:moldable-tinker-talent",
+      "sourceDescription": "gizmo-feats.txt"
     },
     {
       "key": "ultimate-spheres-of-power:power:abundant-adrenaline",
@@ -1546,6 +1706,10 @@
     }
   ],
   "drawback": [
+    {
+      "key": "akashic-spheres-unwoven-magic:champions:woven-recharge",
+      "sourceDescription": "raveler-class.txt"
+    },
     {
       "key": "alienists-handbook:power:manifold-foci",
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
@@ -2133,6 +2297,10 @@
   ],
   "teamwork": [
     {
+      "key": "arcforge-players-compendium:champions:chain-collectives",
+      "sourceDescription": "imperator.txt"
+    },
+    {
       "key": "barons-glorious-arena:power:bonded-alliance",
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
     },
@@ -2213,6 +2381,10 @@
   ],
   "channeling": [
     {
+      "key": "akashic-spheres-unwoven-magic:champions:stitched-channeling",
+      "sourceDescription": "raveler-class.txt"
+    },
+    {
       "key": "barons-secluded-library:power:buffeting-channel",
       "sourceDescription": "channeling-feats.txt#tab:Ultimate"
     },
@@ -2223,6 +2395,10 @@
     {
       "key": "barons-secluded-library:power:pulsing-channel",
       "sourceDescription": "channeling-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "barons-uncanny-gateway:guile:determined-channeling",
+      "sourceDescription": "reliance.txt"
     },
     {
       "key": "cataclysm-handbook:power:defilers-channel",
@@ -2343,6 +2519,10 @@
     {
       "key": "diabolists-handbook:power:opportune-spell",
       "sourceDescription": "metamagic-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:champions:transmitted-spell",
+      "sourceDescription": "gizmo-feats.txt"
     },
     {
       "key": "expanded-spheres-barons-lost-apocrypha:power:dueling-spell",
@@ -2617,6 +2797,10 @@
     {
       "key": "alienists-handbook:power:transformation-eternal",
       "sourceDescription": "general-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:dedicate-of-ascension",
+      "sourceDescription": "ascendant-vanguard.txt"
     },
     {
       "key": "barons-glorious-arena:power:inspired-learning",
@@ -3131,6 +3315,10 @@
   ],
   "proxy": [
     {
+      "key": "arcforge-players-compendium:champions:collective-dominion",
+      "sourceDescription": "imperator.txt"
+    },
+    {
       "key": "ultimate-spheres-of-power:power:defensive-proxies",
       "sourceDescription": "proxy-feats.txt"
     },
@@ -3195,6 +3383,10 @@
     {
       "key": "alienists-handbook:power:squadron-network",
       "sourceDescription": "squadron-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:champions:linked-squadron",
+      "sourceDescription": "imperator.txt"
     },
     {
       "key": "barons-glorious-arena:power:collective-intensity",
@@ -3641,6 +3833,18 @@
       "sourceDescription": "practitioner-feats.txt"
     },
     {
+      "key": "arcforge-campaign-setting-spheres-left-behind:might:supernatural-pilot-bond",
+      "sourceDescription": "pilot.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:might:combatants-alignment",
+      "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:might:instinctive-stance",
+      "sourceDescription": "practitioner-feats.txt"
+    },
+    {
       "key": "barons-glorious-arena:might:amateur-striker",
       "sourceDescription": "practitioner-feats.txt"
     },
@@ -3655,6 +3859,10 @@
     {
       "key": "barons-glorious-arena:might:hold-the-note",
       "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "barons-glorious-arena:might:hybridized-specialty",
+      "sourceDescription": "conscript.txt"
     },
     {
       "key": "barons-glorious-arena:might:intense-metamagic",
@@ -3733,6 +3941,10 @@
       "sourceDescription": "practitioner-feats.txt"
     },
     {
+      "key": "diamond-spheres-erudition-and-esoterica:might:compound-mutagen",
+      "sourceDescription": "practitioner-feats.txt"
+    },
+    {
       "key": "expanded-spheres-barons-lost-apocrypha:might:agitating-scout",
       "sourceDescription": "practitioner-feats.txt"
     },
@@ -3743,6 +3955,14 @@
     {
       "key": "expanded-spheres-weaves-of-war:might:stance-adaptation",
       "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "gravecallers-handbook:might:long-shadows",
+      "sourceDescription": "nocturnus.txt"
+    },
+    {
+      "key": "gravecallers-handbook:might:persisting-shroud",
+      "sourceDescription": "nocturnus.txt"
     },
     {
       "key": "highlanders-handbook:might:battle-fanfare",
@@ -3941,6 +4161,10 @@
       "sourceDescription": "practitioner-feats.txt"
     },
     {
+      "key": "spheres-of-might:might:protective-reserve",
+      "sourceDescription": "sentinel.txt"
+    },
+    {
       "key": "spheres-of-might:might:receptive-to-grafts",
       "sourceDescription": "practitioner-feats.txt"
     },
@@ -4111,8 +4335,32 @@
       "sourceDescription": "mythic-spheres-3.txt#tab:Mythic Feats#section:Mythic Feats"
     },
     {
+      "key": "inventors-handbook:might:brew-stable-formulae",
+      "sourceDescription": "tech.txt"
+    },
+    {
+      "key": "inventors-handbook:might:craft-appliances-and-contraptions",
+      "sourceDescription": "tech.txt"
+    },
+    {
+      "key": "inventors-handbook:might:craft-augment-graft",
+      "sourceDescription": "tech.txt"
+    },
+    {
+      "key": "inventors-handbook:might:craft-permanent-gadget",
+      "sourceDescription": "tech.txt"
+    },
+    {
+      "key": "inventors-handbook:might:craft-widgets-and-gizmos",
+      "sourceDescription": "tech.txt"
+    },
+    {
       "key": "spheres-of-might:might:craft-ooze",
       "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "spheres-of-power-dominion:champions:erect-monument",
+      "sourceDescription": "dominion.txt"
     },
     {
       "key": "ultimate-spheres-of-power:power:capture-spell",
@@ -4170,6 +4418,26 @@
     },
     {
       "key": "barons-uncanny-gateway:guile:occult-aptitude",
+      "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:guile:fane-of-power",
+      "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:guile:hex-woven-rite",
+      "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:guile:hymnal-verse",
+      "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:guile:omen-bound-strike",
+      "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:guile:ritual-specialization",
       "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
     },
     {
@@ -4376,6 +4644,22 @@
     }
   ],
   "racial": [
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:might:androids-dream",
+      "sourceDescription": "silvermind.txt"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:might:built-in-their-image",
+      "sourceDescription": "silvermind.txt"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:might:creator-initiative",
+      "sourceDescription": "silvermind.txt"
+    },
+    {
+      "key": "diamond-spheres-expanded-tinker-and-silverminds:might:crossfunctionality",
+      "sourceDescription": "silvermind.txt"
+    },
     {
       "key": "ultimate-spheres-of-power:power:abundant-adrenaline",
       "sourceDescription": "racial-feats.txt"
