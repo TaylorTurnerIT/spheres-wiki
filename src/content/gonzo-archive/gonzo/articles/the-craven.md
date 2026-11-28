@@ -90,8 +90,8 @@ The craven may not use his sell-sword ability in conjunction with this class fea
 
 The craven treats gold coins as if they were martial thrown weapons with the following profile.
 
-| Cost | Damage<sup>1</sup> | Critical Range | Weight | Damage Type |
-|---|---|---|---|---|
+| Cost | Damage<sup>1</sup> | Critical | Range | Weight | Damage Type |
+|---|---|---|---|---|---|
 | 1gp | 1d4 | x2 | 30 ft. | - lbs. | B |
 
 1 Damage is not size based as currency has a standard size.

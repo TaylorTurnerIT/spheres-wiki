@@ -1,6 +1,6 @@
 ---
 id: "proclaimer"
-name: "Proclaimer [LG]"
+name: "Proclaimer"
 className: eliciter
 tags: []
 ---

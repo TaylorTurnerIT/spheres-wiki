@@ -114,7 +114,7 @@ At 12th level, choose one of the two conditions that were not chosen at 8th leve
 
 At 10th level, the oathbearer learns the following talisman as a bonus talisman:
 
-**Gādianfū*
+**Gādianfū**
 *Requires:* Oathbearer 10
 
 Literally "guardian wind", the gādianfū talisman alerts the oathbearer should his ward ever be threatened, then spirits him away to the fray.

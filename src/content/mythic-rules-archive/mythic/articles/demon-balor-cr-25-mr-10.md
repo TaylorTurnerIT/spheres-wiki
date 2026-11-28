@@ -23,7 +23,7 @@ CE Large outsider (chaotic, demon, evil, extraplanar, mythic)
 ## Offense
 
 **Speed** 40 ft., fly 90 ft. (good)
-**Melee+**1 vorpal unholy longsword +36/+31/+26/+21 (2d6+15/19–20 plus 1d6 bleed and 2d6 unholy), +1 vorpal flaming whip +29/+24/+19/+14 (1d4+8 plus 1d6 bleed and 1d6 fire and entangle) or 2 slams +33 (1d10+14 plus 1d6 fire)
+**Melee** +1 vorpal unholy longsword +36/+31/+26/+21 (2d6+15/19–20 plus 1d6 bleed and 2d6 unholy), +1 vorpal flaming whip +29/+24/+19/+14 (1d4+8 plus 1d6 bleed and 1d6 fire and entangle) or 2 slams +33 (1d10+14 plus 1d6 fire)
 **Space** 10 ft.; **Reach** 10 ft. (20 ft. with whip)
 **Special Attacks** conflagrating roar<sup>MA</sup> (DC 34), dragging lash<sup>MA</sup>, dread oppressor<sup>MA</sup> (DC 29), feral savagery (full attack)<sup>MA</sup>, mythic power (10/day, surge 1d12)
 

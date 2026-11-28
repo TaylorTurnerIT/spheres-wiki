@@ -28,4 +28,4 @@ While unwoven, a ravel cannot be unweaved again. If an ability, bonus, or effect
 
 **Saving Throw DC:** If an effect of one of your ravels has a saving throw, the DC of that saving throw is equal to 10 + your ravel modifier + half your effective caster level with that ravel (rounded up, minimum 1).
 
-**Spell Resistance:**Unless noted by the ravel, the effects of a ravel that target creatures or affect creatures in an area are subject to spell resistance, using the ravel’s effective caster level as your caster level for the effect. Your ravels automatically bypass your own spell resistance.
+**Spell Resistance:** Unless noted by the ravel, the effects of a ravel that target creatures or affect creatures in an area are subject to spell resistance, using the ravel’s effective caster level as your caster level for the effect. Your ravels automatically bypass your own spell resistance.

@@ -374,7 +374,7 @@ Shaping this veil grants you the ability to determine the condition of creatures
 
 ### Circle of Six
 
-^^**Legal Note:** The proper names Aphora, Aphos, Ceradon, Duxandus, and Hyandil are copyrighted ©2018 Lost Spheres Publishing and are re-printed here by permission to support the community.^^
+**Legal Note:** The proper names Aphora, Aphos, Ceradon, Duxandus, and Hyandil are copyrighted ©2018 Lost Spheres Publishing and are re-printed here by permission to support the community.
 
 #### Aphora's Belt of Fire
 
@@ -453,7 +453,7 @@ This ability can also be used on an unconscious, helpless, or deceased creature 
 **Slot:** Head, Neck
 **Saving Throw:** None
 
-//Though she loved Ceradon most of all, all love fled Hyandil upon Aphos's betrayal and Maelwyn's death. Flowers that once spoke of life and joy now marked promises of death.//
+*Though she loved Ceradon most of all, all love fled Hyandil upon Aphos's betrayal and Maelwyn's death. Flowers that once spoke of life and joy now marked promises of death.*
 
 Shaping this regal veil shrouds you in brilliant flowers of every color imaginable. You gain a +2 insight bonus to Diplomacy checks and are under the effects of a speak with plants spell for as long as this veil is shaped. You may use Diplomacy to influence creatures of the plant type regardless of their Intelligence; you still cannot convince a plant to perform an action it would not be capable of performing.
 
@@ -470,7 +470,7 @@ Shaping this regal veil shrouds you in brilliant flowers of every color imaginab
 **Slot:** Neck
 **Saving Throw:** None
 
-//She had no name, but was beloved by the rest, in all her forms and infinite appearances, as she danced with the way of Rebirth.//
+*She had no name, but was beloved by the rest, in all her forms and infinite appearances, as she danced with the way of Rebirth.*
 
 Shaping this veil allows you to cast disguise self as an at-will spell-like ability with a caster level equal to your veilweaving level.
 

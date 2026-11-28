@@ -13,13 +13,13 @@ tags: ["gizmo"]
 
 | Type | Speed | Maneuverability | Duration |
 |---|---|---|---|
-| Hover\* | 20 ft., +10 ft. per 4 gizmo levels | Perfect | Constant (no battery required) |
+| Hover† | 20 ft., +10 ft. per 4 gizmo levels | Perfect | Constant (no battery required) |
 | Floater | 40 ft., +10 ft. per 4 gizmo levels | Perfect | 1 hour per gizmo level |
 | Spinner | 60 ft., +10 ft. per 4 gizmo levels | Good | 10 minutes per gizmo level |
-| Thruster\*\* | 80 ft., +20 ft. per 4 gizmo levels | Poor | 1 minute per gizmo level |
+| Thruster‡ | 80 ft., +20 ft. per 4 gizmo levels | Poor | 1 minute per gizmo level |
 
-\*This flight is limited to being up to 3 feet off the ground. When hovering this way, Fly checks are not required to hover or change direction. When not above a solid or liquid surface the user glides down as if with a glider, or can remain in place retaining their vertical position.
-\*\*This flight is limited to moving in straight lines each time the movement is used.
+†This flight is limited to being up to 3 feet off the ground. When hovering this way, Fly checks are not required to hover or change direction. When not above a solid or liquid surface the user glides down as if with a glider, or can remain in place retaining their vertical position.
+‡This flight is limited to moving in straight lines each time the movement is used.
 
 **All-Terrain Mobility Gear (requires Exploration Set)**: Your mobility gear gizmo improves each of its granted movement modes:
 
