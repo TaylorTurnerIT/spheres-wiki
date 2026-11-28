@@ -189,7 +189,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 *Trade Talent Class Skills:* Appraise, Handle Animal , Heal, Knowledge (nature), Ride, Stealth.
  Bluff in place of redundant Handle Animal, \* increased class skill bonus to Knowledge (nobility) checks.
 
-**Adroit Bonus Skill Talent**: Herbalism sphere ((herbal) package (Unconventional Practices [Profession (cook)]) or Vocation sphere (Industrious Worker).
+**Adroit Bonus Skill Talent**: Herbalism sphere ((herbal) package (Unconventional Practices [Profession (cook)])) or Vocation sphere (Industrious Worker).
 
 ### Detective
 
