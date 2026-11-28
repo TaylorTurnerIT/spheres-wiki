@@ -31,3 +31,11 @@ In addition, choose one of the following packages:
 [Poison]
 
 You cannot gain a (formulae) talent unless you possess the Formulae package, nor a (toxin) talent unless you possess the Poison package.
+
+### Mutagen Talents
+
+The (mutagen) tag denotes a type of toxin that provides a benefit to a creature that is subject to its effects, instead of the normal effects of the toxin. Unless otherwise specified, a mutagen lasts for 1 minute. Then, the creature cannot benefit from the same mutagen again for 1 hour—if a creature attempts to, they immediately suffer the mutagen’s toxicity effect (no save) and gain no benefits from the mutagen. This also applies if they attempt to benefit from the same mutagen while benefitting from it.
+
+A mutagen can be delivered as any other toxin, although an inhaled mutagen only fills a 5-foot cube and only retains their effects if administered to one creature—otherwise its effects become too diluted. If a creature is unwilling, they gain a Fortitude save to avoid being subject to the mutagen.
+
+**Toxicity:** Most mutagens have a toxicity effect. After the duration of a mutagen has elapsed, the creature must succeed at a Fortitude save or suffer the listed toxicity effect of the mutagen. This is a poison effect.
