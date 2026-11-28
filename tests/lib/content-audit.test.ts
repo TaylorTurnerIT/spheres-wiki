@@ -243,3 +243,75 @@ describe("Issue #22: no talent body duplicates an article section", () => {
     expect(duplicates).toEqual([]);
   }, 15000);
 });
+
+describe("Issue #41: non-talent rules prose and companion archetypes stay out of talents/", () => {
+  const contentDir = path.resolve(__dirname, "../../src/content");
+
+  it("does not expose companion archetypes, advice prose, or morality subsections as talent files", () => {
+    const disallowedTalentIds = new Set([
+      "distinct-kin",
+      "familiar",
+      "guileful-companion",
+      "martial-companion",
+      "mindless",
+      "unwilling",
+      "warrior",
+      "companion-details",
+      "keep-it-moving",
+      "roleplaying-a-companion",
+      "summoning-and-calling",
+      "too-many-companions",
+      "death-sphere-as-evil",
+      "death-sphere-as-lawful",
+      "death-sphere-as-neutral",
+      "fairy-rings",
+      "traveling-through-faerie",
+      "fervent-spell",
+    ]);
+
+    const found = getFilesRecursively(contentDir).filter((filePath) => {
+      const rel = path.relative(contentDir, filePath);
+      const inferred = inferFromPath(rel.split(path.sep).slice(1).join("/"));
+      return (
+        inferred.type === "talent" &&
+        disallowedTalentIds.has(path.basename(filePath, ".md"))
+      );
+    });
+
+    expect(found).toEqual([]);
+  });
+
+  it("retains moved Conjuration advice, Fallen Fey travel rules, and Fervent Spell feat on their proper surfaces", () => {
+    const conjuration = fs.readFileSync(
+      path.join(
+        contentDir,
+        "ultimate-spheres-of-power/power/spheres/conjuration/conjuration.md",
+      ),
+      "utf8",
+    );
+    expect(conjuration).toContain("### Companion Details");
+    expect(conjuration).toContain("### Keep It Moving");
+    expect(conjuration).toContain("### Roleplaying a Companion");
+
+    const fallenFey = fs.readFileSync(
+      path.join(
+        contentDir,
+        "ultimate-spheres-of-power/power/spheres/fallen-fey/fallen-fey.md",
+      ),
+      "utf8",
+    );
+    expect(fallenFey).toContain("## Fairy Rings");
+    expect(fallenFey).toContain("## Traveling through Faerie");
+
+    const summon = fs.readFileSync(
+      path.join(
+        contentDir,
+        "ultimate-spheres-of-power/power/spheres/conjuration/talents/summon.md",
+      ),
+      "utf8",
+    );
+    expect(summon).toContain("#### Familiar");
+    expect(summon).toContain("#### Guileful Companion");
+    expect(summon).toContain("#### Unwilling");
+  });
+});
