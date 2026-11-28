@@ -20,3 +20,28 @@ You have the following options when you requisition in addition to any options g
 A permanent resource is one that is not normally expended when used (such as armor or a staff), and must be returned or replaced before you can borrow another.
 
 A temporary resource is one that is normally expended (incrementally or completely) when successfully used (such as a wand or service). It need not be returned. Accumulating or selling temporary items without using them is considered embezzlement or otherwise significant misconduct by most organizations.
+
+#### Table: Resource Budgets
+
+| Associated Skill Ranks | Permanent Resource Budget | Temporary Resource Budget |
+| --- | --- | --- |
+| 1 | 25 gp | 5 gp |
+| 2 | 50 gp | 10 gp |
+| 3 | 125 gp | 25 gp |
+| 4 | 250 gp | 50 gp |
+| 5 | 500 gp | 100 gp |
+| 6 | 750 gp | 150 gp |
+| 7 | 1,250 gp | 250 gp |
+| 8 | 1,750 gp | 350 gp |
+| 9 | 2,500 gp | 500 gp |
+| 10 | 3,000 gp | 600 gp |
+| 11 | 4,000 gp | 750 gp |
+| 12 | 5,000 gp | 1,000 gp |
+| 13 | 6,500 gp | 1,250 gp |
+| 14 | 9,000 gp | 1,750 gp |
+| 15 | 12,500 gp | 2,500 gp |
+| 16 | 17,500 gp | 3,500 gp |
+| 17 | 20,000 gp | 4,000 gp |
+| 18 | 25,000 gp | 5,500 gp |
+| 19 | 35,000 gp | 6,500 gp |
+| 20 | 45,000 gp | 8,500 gp |
