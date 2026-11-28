@@ -173,7 +173,7 @@ Click above to find the veils from Akashic Trinity by Lost Spheres Publishing. I
 - **Unicorn's Caparison**
 - **Void's Embrace**
 
-^^**Why are they on a different page?** For technical reasons outside of our control, the content is too long for this page. As such, they've received their own page.^^
+**Why are they on a different page?** For technical reasons outside of our control, the content is too long for this page. As such, they've received their own page.
 
 ---
 

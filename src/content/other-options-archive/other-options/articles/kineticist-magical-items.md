@@ -154,7 +154,7 @@ This light white glove seems to shine in a prism whenever used, flashing brillia
 
 - **+1:** corrosive, cunning, breaking, compassionate, distance*, distracting, flaming, frost, ghost touch, huntsman, liming*, merciful, planar, seeking*, shocking, sniping (normal)*, thundering, veering*
 - **+2:** anarchistic, axiomatic, corrosive burst, cyclonic*, designating (lesser)*, distracting (greater), flaming burst, holy, icy burst, phase locking, igniting, shattering, shocking burst, sniping (improved), stalking, unholy
-^^* This special ability can only be applied to a ranged blast that requires an attack roll.^^
+<sup>\* This special ability can only be applied to a ranged blast that requires an attack roll.</sup>
 
 A focusing glove uses up the wearer's entire hands slot. The wearer may not use another item (even another focusing glove) that also uses the hands slot except for a conduit glove.
 

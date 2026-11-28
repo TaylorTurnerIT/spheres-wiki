@@ -157,7 +157,7 @@ The following describes the requirements and rituals for sealing pacts with Humb
 
 ### Major Granted Abilities
 
-- **Genie Jaunt: You displace a number of targets within 30 feet of you as a standard action, allowing you to teleport one creature per binder level up to 5 feet from its starting square. For every 4 binder levels you possess, you may teleport the target 5 additional feet from its starting space. This movement does not provoke attacks of opportunity. An unwilling target can prevent its movement with a successful Will save. This ability is a teleportation effect. After using this ability, it becomes expended for 5 rounds.
+- **Genie Jaunt:** You displace a number of targets within 30 feet of you as a standard action, allowing you to teleport one creature per binder level up to 5 feet from its starting square. For every 4 binder levels you possess, you may teleport the target 5 additional feet from its starting space. This movement does not provoke attacks of opportunity. An unwilling target can prevent its movement with a successful Will save. This ability is a teleportation effect. After using this ability, it becomes expended for 5 rounds.
 - **Capstone Empowerment:** You can use genie jaunt as an immediate action, but you may only target one creature with it.
 
 ---

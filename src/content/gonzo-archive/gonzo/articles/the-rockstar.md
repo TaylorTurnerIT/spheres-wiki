@@ -65,11 +65,11 @@ Thanks to the special training the rockstar has, he may treat an instrument as a
 
 | Weapon | Cost | Dmg (S) | Dmg (M) | Critical | Range | Weight | Damage Type | Special | Weapon Type |
 |---|---|---|---|---|---|---|---|---|---|
-| Drumstick, pair* | 56 gp | 1d2 | 1d4 | 19-20 x2 | - | 1 lb. | P | Instrument | Light |
+| Drumstick, pair† | 56 gp | 1d2 | 1d4 | 19-20 x2 | - | 1 lb. | P | Instrument | Light |
 | Guitar ("The Axe") | 10 gp | 1d6 | 1d8 | 19-20 x2 | - | 7 lbs. | B or S | Instrument | 2 Hands |
 | Keytar | 25 gp | 1d6 | 1d8 | 19-20 x2 | - | 7 lbs. | S | Instrument | 2 Hands |
 | Mic & Cord | 50 gp | 1d4 | 1d6 | x2 | - | 3 lbs. | B | Instrument, reach, trip, grapple | 2 Hands |
-| Saxophone | 20 gp | 1d8 | 1d10 | x2 | - | 6** lbs. | B | Instrument | 1 Hand |
+| Saxophone | 20 gp | 1d8 | 1d10 | x2 | - | 6‡ lbs. | B | Instrument | 1 Hand |
 | Violin Bow | 15 gp | 1d4 | 1d6 | 19-20 x2 | - | 1 lbs. | P or S | Instrument | 1 Hand |
 
 ---
@@ -78,8 +78,8 @@ Thanks to the special training the rockstar has, he may treat an instrument as a
 |---|---|---|---|---|---|---|---|
 | Violin | 15 gp | +1 | - | -1 | 5% | 5 lbs. | Instrument |
 
-* These two drumsticks are spike tipped. When used as a pair, the penalty for dual wielding them is reduced by -2 (minimum 0). A wearable drum is provided with this to allow for use with the rockstar class features.
-** This is an average. Alto can weigh 3-4; tenor can weigh as much as 8; and a bari can weight up to 15.
+† These two drumsticks are spike tipped. When used as a pair, the penalty for dual wielding them is reduced by -2 (minimum 0). A wearable drum is provided with this to allow for use with the rockstar class features.
+‡ This is an average. Alto can weigh 3-4; tenor can weigh as much as 8; and a bari can weight up to 15.
 
 ### Message
 

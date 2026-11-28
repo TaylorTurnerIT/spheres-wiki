@@ -32,7 +32,7 @@ You may use wild empathy on animals, elementals, fey, humanoids, magical beasts,
 
 You are immune to nonlethal damage from extreme heat and cold and the penalties of the fatigued condition. You can still be fatigued (causing you to become exhausted if you gain a second fatigued condition), but you do not suffer any drawbacks from the fatigued condition.
 
-## ##000000|Mythic Nature's Healing
+## Mythic Nature's Healing
 
 You add half your mythic tier to the bonus you receive to Heal skill checks made when in one of your favored terrains.
 

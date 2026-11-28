@@ -12,9 +12,11 @@ summary: "Place traps, dredge areas with geomancing, or confer spirit talents wi
 
 **Benefit:** You gain the following benefits, depending on the spheres you possess:
 
-- *Buried Traps (Survivalism sphere, Trap sphere):* Whenever you dredge as a full-round action or longer, you can place a Trap sphere trap within the dredged area as part of the action to do so. The trap's area must be contained entirely within the dredged area. _
-**Special:** If you have the Meticulous Hunter Survivalism talent, the Perception DC to notice a trap placed this way increases by 2. _
-**Special:** If you have the Sneaky Trapper Trap sphere talent, you can attempt an associated skill check (usually Survival) instead of Sleight of Hand when attempting to place the trap discreetly. 
+- *Buried Traps (Survivalism sphere, Trap sphere):* Whenever you dredge as a full-round action or longer, you can place a Trap sphere trap within the dredged area as part of the action to do so. The trap's area must be contained entirely within the dredged area.
+
+  **Special:** If you have the Meticulous Hunter Survivalism talent, the Perception DC to notice a trap placed this way increases by 2.
+
+  **Special:** If you have the Sneaky Trapper Trap sphere talent, you can attempt an associated skill check (usually Survival) instead of Sleight of Hand when attempting to place the trap discreetly.
 
 - *Spiritual Dredging (Nature sphere, Survivalism sphere (dredge) package:* Whenever you use a geomancing ability that affects an area and takes at least a standard action to create, you can spend 1 spell point as an immediate action to dredge the area as well. The dredged area lasts for as long as the geomancing ability does, and for 1 round afterwards.
 

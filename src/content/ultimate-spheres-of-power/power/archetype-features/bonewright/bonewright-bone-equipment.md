@@ -37,7 +37,7 @@ Opponents you strike with bone equipment weapon become battered until the end of
 
 *Battered (condition)* Heavy blows have left a creature with this condition vulnerable to further attacks, imposing a -2 penalty to the creature's CMD and preventing them from taking attacks of opportunity provoked by a creature performing a combat maneuver. Some talents have different effects or activation times against battered creatures. The battered condition can be removed by taking the total defense action, or through the restore ability of the Life sphere (see Spheres of Power), the lesser restoration spell, or similar effects. When inflicting the battered condition on a target that is already battered, the rounds stack when determining duration.
 
-*Contorting Strike**
+*Contorting Strike*\*
 You can attempt a melee or ranged attack against an opponent as a special attack action. If successful, you may spend a spell point to force your opponent to make a Fortitude save or have their skeletal structure reformed into bone armor for 1 minute. This armor functions as a broken chain shirt in all ways (+2 AC, maximum Dex bonus +4, -4 armor check penalty, 20% arcane spell failure chance) and causes their armor to disappear until the end of the equipment's duration as normal. Your opponent can spend a standard action to gain a new Fortitude save.
 
 *Marrow Mending*
@@ -46,11 +46,11 @@ While adjacent to a corpse, you can spend a move action and a spell point to abs
 *Shattering Blows*
 Opponents you hit with a bone equipment weapon suffer a -2 penalty to their Fortitude save for 1 minute. At 10th level, this penalty increases to -4. This penalty does not stack with itself.
 
-*Snap Limb**
+*Snap Limb*\*
 You can attempt a melee or ranged attack against an opponent as a special attack action. If successful, you may spend a spell point to choose one of the following conditions; on a failed Fortitude save, the target suffers the chosen effect. Each condition can be ended by a successful Heal skill check (DC 10 + your base attack bonus) or through the application of any magical healing, fast healing, or regeneration.
 
 - The foe is knocked prone and has all forms of movement speed halved for 1 round per class level. The foe cannot take 5-foot steps during this duration. If the creature is flying, it must make a Fly skill check (DC 10 + your base attack bonus) or begin to fall, as the Aerial Trip feat.
 - The foe drops all held items in one limb of your choice. The foe cannot use that limb for attacking, holding or interacting with items for 1 round per class level - it cannot use natural attacks from the limb, wield weapons in that limb, use a two-handed weapon (unless it has more than two working arms), etc.
 
-*Spineless Foes**
+*Spineless Foes*\*
 You can attempt a melee or ranged attack against an opponent as a special attack action. If successful, you may spend a spell point to force your opponent to make a Fortitude save or suffer a -4 penalty to attack and damage rolls against you for 1 minute. Each time the creature successfully attacks you, reduce the penalty by 1. The penalty to attack and damage rolls increases by 1 at 5th level and every 5 levels thereafter (to a maximum of -8 at 20th level). This does not stack with itself.

@@ -945,7 +945,7 @@ The implement provides an enhancement bonus to all spheres of a specific sphere 
 
 **Rule:** With the undead player characters variant rule, any race can accept the following racial trait:
 
-**Undeath: The race’s type changes to undead. It retains any subtypes and uses all the base creature’s statistics and abilities but gains all the traits listed by the undead type. This alters the race’s creature type.
+**Undeath:** The race’s type changes to undead. It retains any subtypes and uses all the base creature’s statistics and abilities but gains all the traits listed by the undead type. This alters the race’s creature type.
 
 *Context and Reasoning:* This option allows any race to have the undead type along with its immunities and weaknesses. It is intentionally left open-ended for characters to choose if they are a more corpse-like undead, such as a zombie, skeletal, or simply preserved, like a vampire.
 

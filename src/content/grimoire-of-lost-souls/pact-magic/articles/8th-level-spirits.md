@@ -114,7 +114,7 @@ The following describes the requirements and rituals for sealing pacts with Doom
 Doomed Salu'im affects you in the following ways.
 
 - **Physical Sign:** The holes that you cut into your body during Doomed Salu'im's ceremony grow small, vestigial eyes. When you activate one of Doomed Salu'im's granted abilities, these eyes detach from your body and orbit your head nine times like ioun stones before returning to their sockets.
-- Personality Influence:** You are paranoid of capture and believe every stranger is pursuing you. You must carry all corpses that you encounter along with you.
+- **Personality Influence:** You are paranoid of capture and believe every stranger is pursuing you. You must carry all corpses that you encounter along with you.
 - **Favored Ally:** Any (half-constructs)
 - **Favored Enemy:** Outsider (any)
 
