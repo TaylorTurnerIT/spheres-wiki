@@ -1,0 +1,8 @@
+---
+id: "professional-weapon-and-armor-proficiencies"
+name: "Weapon and Armor Proficiencies"
+level: 1
+tags: []
+---
+
+Professionals are proficient with simple weapons, plus the hand crossbow, rapier, sap, shortbow, short sword, and sword cane, as well as light armor and bucklers.

@@ -80,6 +80,20 @@ export const CLASS_SUBTITLES: Record<string, string> = {
   thaumaturge: "Risk & reward caster",
   wraith: "Incorporeal darkness specialist",
   "crimson-dancer": "Champion of blood & steel",
+  armiger: "Customized-weapon martial specialist",
+  blacksmith: "Gear maintenance & thunderous-blow warrior",
+  commander: "Battlefield tactics & Warleader specialist",
+  conscript: "Pure martial toolkit practitioner",
+  scholar: "Alchemy, Scout & knack specialist",
+  sentinel: "Heavy-armored Guardian tank",
+  striker: "Tension-fueled unarmed combatant",
+  technician: "Traps, gadgets & inventions specialist",
+  courser: "Wilderness tracker & survivalist",
+  envoy: "Social Virtuoso & Dispiriting Words specialist",
+  professional: "Trade & Professional Method specialist",
+  prodigy: "Sequence-combo martial & magic hybrid",
+  sage: "Unarmored ki & esoteric combatant",
+  troubadour: "Persona-shifting champion & actor",
 };
 
 export function getSphereTalentCount(
