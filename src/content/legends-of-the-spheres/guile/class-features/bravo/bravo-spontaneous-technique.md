@@ -1,7 +1,7 @@
 ---
 id: "bravo-spontaneous-technique"
 name: "Spontaneous Technique (Ex)"
-level: 1
+level: 4
 tags: []
 ---
 
