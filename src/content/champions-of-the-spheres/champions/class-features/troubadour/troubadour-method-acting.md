@@ -3,6 +3,7 @@ id: "troubadour-method-acting"
 name: "Method Acting"
 level: 1
 tags: []
+isTraitContainer: true
 ---
 
 Every non-base persona a troubadour maintains has its own unique abilities, based upon what trope that persona falls into, and as the troubadour steps into those roles, he acquires those abilities. Each persona may possess only one trope. If the troubadour gains a skill rank, feat, or talent as part of his base persona that was also granted to him by a persona, he may immediately replace that skill rank, feat, or talent on the non-base persona.

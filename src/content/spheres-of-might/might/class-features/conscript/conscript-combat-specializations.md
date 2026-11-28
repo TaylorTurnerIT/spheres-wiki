@@ -3,6 +3,7 @@ id: "conscript-combat-specializations"
 name: "Combat Specializations"
 level: 1
 tags: []
+isTraitContainer: true
 ---
 
 At 1st level, a conscript may choose specializations, gaining additional abilities at the cost of some versatility. Every specialization costs a number of the conscript's bonus feats, as indicated on Table: Conscript Specializations. Each specialization costs either 1, 2, or 3 specialization points. A conscript cannot have more than 5 points worth of specializations.
