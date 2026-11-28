@@ -1,4 +1,9 @@
 import { SYSTEMS } from "@/config/site";
+import {
+  type ContentProvenance,
+  classifyBookProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import { getFeatUrl } from "@/lib/featCategories";
 import { resolveEntries } from "@/lib/resolveEntries";
 import { CLASS_SUBTITLES } from "@/lib/searchData";
@@ -13,6 +18,7 @@ export type ManifestEntry = {
   type: string;
   sphere?: string;
   tags?: string;
+  provenance?: ContentProvenance;
   icon?: string;
   talentCount?: number;
   subtitle?: string;
@@ -21,7 +27,7 @@ export type ManifestEntry = {
 
 type ManifestMaps = Awaited<ReturnType<typeof resolveEntries>>;
 
-function add<T>(
+function add<T extends { sourceBook?: string }>(
   manifest: ManifestEntry[],
   entries: Iterable<T>,
   build: (entry: T, maps: ManifestMaps) => ManifestEntry | null,
@@ -29,7 +35,14 @@ function add<T>(
 ): void {
   for (const entry of entries) {
     const item = build(entry, maps);
-    if (item) manifest.push(item);
+    if (!item) continue;
+    const provenance = compactProvenance(
+      classifyBookProvenance(
+        entry.sourceBook ? maps.bookMetaMap.get(entry.sourceBook) : undefined,
+      ),
+    );
+    if (provenance) item.provenance = provenance;
+    manifest.push(item);
   }
 }
 

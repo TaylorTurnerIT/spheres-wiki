@@ -4,6 +4,11 @@
  * and are appended one bounded chunk per sentinel intersection, keeping both
  * the transferred HTML and the rendered DOM bounded.
  */
+import {
+  isEntryVisibleForPreferences,
+  type PreferenceMap,
+  readPreferences,
+} from "@/lib/contentPreferences";
 import { url } from "@/lib/url";
 
 const CHUNK = 250;
@@ -24,6 +29,7 @@ type TagTailRow = {
   s: string;
   sys: string;
   b?: string[];
+  pr?: string;
 };
 
 type TagTailPayload = {
@@ -46,13 +52,35 @@ function rowHtml(row: TagTailRow, labels: Record<string, string>): string {
   const badges = (row.b ?? [])
     .map((id: string) => badgeHtml(id, labels))
     .join("");
+  const provAttr = row.pr ? ` data-provenance="${escapeHtml(row.pr)}"` : "";
   return (
-    `<div class="tag-entry-row" data-system="${escapeHtml(row.sys)}">` +
+    `<div class="tag-entry-row" data-system="${escapeHtml(row.sys)}"${provAttr}>` +
     `<a href="${escapeHtml(url(row.u))}" class="tag-entry-name">${escapeHtml(row.n)}</a>` +
     badges +
     `<span class="tag-entry-sphere">${escapeHtml(row.s)}</span>` +
     `</div>`
   );
+}
+
+function applyTagRowPreferences(prefs: PreferenceMap): number {
+  let visible = 0;
+  document.querySelectorAll<HTMLElement>(".tag-entry-row").forEach((row) => {
+    const allowed = isEntryVisibleForPreferences(
+      row.dataset.system,
+      row.dataset.provenance,
+      prefs,
+    );
+    row.hidden = !allowed;
+    if (allowed) visible += 1;
+  });
+  document.querySelectorAll<HTMLElement>(".section-group").forEach((group) => {
+    const rows = Array.from(
+      group.querySelectorAll<HTMLElement>(".tag-entry-row"),
+    );
+    if (rows.length === 0) return;
+    group.hidden = !rows.some((row) => !row.hidden);
+  });
+  return visible;
 }
 
 function isValidTailPayload(value: unknown): value is TagTailPayload {
@@ -75,6 +103,9 @@ function cleanupTagDetailTail(): void {
 // fallow-ignore-next-line complexity
 export function initTagDetailTail(): void {
   cleanupTagDetailTail();
+  const prefs = readPreferences();
+  applyTagRowPreferences(prefs);
+
   const status = document.querySelector<HTMLElement>("[data-tag-tail-status]");
   if (!status || status.dataset.state === STATUS_DONE) return;
 
@@ -107,15 +138,20 @@ export function initTagDetailTail(): void {
       const list = lists[g];
       if (frag && list) list.appendChild(frag);
     });
+    const visible = applyTagRowPreferences(prefs);
     const shown = Math.min(cursor + 300, data.total);
     status.dataset.state = "partial";
-    status.textContent = `Showing ${shown} of ${data.total} entries`;
+    status.textContent =
+      visible < shown
+        ? `Showing ${visible} visible entries (${shown} of ${data.total} loaded)`
+        : `Showing ${shown} of ${data.total} entries`;
     return cursor < data.tail.length;
   };
 
   const finish = () => {
     if (!data) return;
-    status.textContent = `${data.total} entries`;
+    const visible = applyTagRowPreferences(prefs);
+    status.textContent = `${visible} ${visible === 1 ? "entry" : "entries"}`;
     status.dataset.state = STATUS_DONE;
     observer?.disconnect();
     observer = null;

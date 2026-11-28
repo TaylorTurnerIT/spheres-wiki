@@ -1,3 +1,4 @@
+import { compactProvenance } from "@/lib/contentPreferences";
 import { buildTagDetails, TAG_DETAIL_SSR_CAP } from "@/lib/tagDetail";
 
 /**
@@ -26,9 +27,11 @@ export const GET = async ({ props }: { props: { detail: any } }) => {
     s: string;
     sys: string;
     b: string[];
+    pr?: string;
   }[] = [];
   detail.groups.forEach((group: any, g: number) => {
     for (const row of group.entries) {
+      const provenance = compactProvenance(row.provenance);
       tail.push({
         g,
         n: row.name,
@@ -36,6 +39,7 @@ export const GET = async ({ props }: { props: { detail: any } }) => {
         s: row.sphereName,
         sys: row.system,
         b: row.badges,
+        ...(provenance ? { pr: provenance } : {}),
       });
     }
   });
