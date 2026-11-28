@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { initTagDetailTail } from "../../src/lib/tagDetailClient";
 
 type ObserverInstance = {
@@ -22,6 +22,24 @@ class FakeIntersectionObserver {
   }
 }
 
+function makeRows(count: number) {
+  return Array.from({ length: count }, (_, i) => ({
+    g: 0,
+    n: `Entry ${i}`,
+    u: `/might/spheres/example/entry-${i}/`,
+    s: "Example",
+    sys: "might",
+    b: [],
+  }));
+}
+
+function triggerIntersection(observer: ObserverInstance) {
+  observer.callback(
+    [{ isIntersecting: true } as IntersectionObserverEntry],
+    observer as unknown as IntersectionObserver,
+  );
+}
+
 describe("tag detail tail", () => {
   beforeEach(() => {
     document.body.innerHTML = `
@@ -30,6 +48,14 @@ describe("tag detail tail", () => {
     `;
     observers.length = 0;
     vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+  });
+
+  afterEach(() => {
+    document.dispatchEvent(new Event("astro:before-swap"));
+    vi.unstubAllGlobals();
+  });
+
+  it("renders escaped tail content with its system and cleans up on swap", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -51,16 +77,11 @@ describe("tag detail tail", () => {
         }),
       }),
     );
-  });
 
-  it("renders escaped tail content with its system and cleans up on swap", async () => {
     initTagDetailTail();
     expect(observers).toHaveLength(1);
 
-    observers[0].callback(
-      [{ isIntersecting: true } as IntersectionObserverEntry],
-      observers[0] as unknown as IntersectionObserver,
-    );
+    triggerIntersection(observers[0]);
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     const row = document.querySelector<HTMLElement>(".tag-entry-row");
@@ -78,5 +99,88 @@ describe("tag detail tail", () => {
 
     document.dispatchEvent(new Event("astro:before-swap"));
     expect(observers[0].disconnect).toHaveBeenCalled();
+  });
+
+  it("appends only one bounded chunk per intersection trigger (#18)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          groups: ["Might"],
+          labels: {},
+          total: 900,
+          tail: makeRows(600),
+        }),
+      }),
+    );
+
+    initTagDetailTail();
+    const status = document.querySelector<HTMLElement>(
+      "[data-tag-tail-status]",
+    );
+    if (!status) throw new Error("Missing tag tail status element");
+
+    // First intersection appends only 250 rows and keeps observing
+    triggerIntersection(observers[0]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.querySelectorAll(".tag-entry-row")).toHaveLength(250);
+    expect(status.dataset.state).toBe("partial");
+    expect(observers[0].disconnect).not.toHaveBeenCalled();
+
+    // Second intersection appends the next 250 rows (500 total)
+    triggerIntersection(observers[0]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.querySelectorAll(".tag-entry-row")).toHaveLength(500);
+    expect(observers[0].disconnect).not.toHaveBeenCalled();
+
+    // Third intersection finishes remaining 100 rows and disconnects
+    triggerIntersection(observers[0]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.querySelectorAll(".tag-entry-row")).toHaveLength(600);
+    expect(status.dataset.state).toBe("done");
+    expect(observers[0].disconnect).toHaveBeenCalledOnce();
+  });
+
+  it("handles non-2xx and malformed payloads without throwing and allows retry (#23)", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ broken: true }) })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          groups: ["Might"],
+          labels: {},
+          total: 301,
+          tail: makeRows(1),
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    initTagDetailTail();
+    const status = document.querySelector<HTMLElement>(
+      "[data-tag-tail-status]",
+    );
+    if (!status) throw new Error("Missing tag tail status element");
+
+    // Non-2xx response sets error state without crashing
+    triggerIntersection(observers[0]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(status.dataset.state).toBe("error");
+    expect(status.textContent).toContain("retry");
+    expect(document.querySelectorAll(".tag-entry-row")).toHaveLength(0);
+
+    // Malformed payload stays in error state and remains retryable
+    status.click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(status.dataset.state).toBe("error");
+
+    // Successful retry renders the tail
+    status.click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(status.dataset.state).toBe("done");
+    expect(document.querySelectorAll(".tag-entry-row")).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 });

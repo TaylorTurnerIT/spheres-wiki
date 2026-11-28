@@ -23,12 +23,7 @@ This tonic grants the imbiber a +1 resistance bonus to all saving throws, increa
 | Bland | Sickened, nauseated, ability damage |
 | Cool | Charms, compulsions |
 | Dry | Blinded, dazzled, deafened, entangled |
-
 | Intense | Fear, confused, dazed, fascinated |
-|---|---|
 | Savory | Anger, illusion, language-dependent, sonic |
 | Sour | Disorientation, paralyzed, staggered, stunned |
-
-
 | Sweet | Disease, poison |
-|---|---|

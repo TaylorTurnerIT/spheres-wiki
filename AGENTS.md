@@ -19,7 +19,7 @@ Four player-facing systems: **Power**, **Might**, **Guile**, **Champions**. Path
 
 - **Astro 7.x** static site generator + **TypeScript** (no server runtime)
   - Markdown uses the unified processor configured in `astro.config.mjs`
-  - Incremental content builds are enabled in `astro.config.mjs`
+  - Parallel static page rendering (`build.concurrency: 6`) is configured in `astro.config.mjs` (`experimental.incrementalBuild` is intentionally omitted because Astro disables it when concurrency > 1)
 - **Pagefind** for client-side search (index built at deploy)
 - **TomSelect** for select/dropdown UI; vanilla CSS (`src/styles/global.css`), no framework
 - Self-hosted fonts via `@fontsource/cinzel` + `@fontsource/crimson-text` — **no external CDN, no analytics** (see SPEC V11/V12)

@@ -1,0 +1,204 @@
+---
+import WikiPage from "@/layouts/WikiPage.astro";
+import { SYSTEMS } from "@/config/site";
+import { url } from "@/lib/url";
+
+const systems = Object.values(SYSTEMS);
+---
+
+<WikiPage
+  title="Page Not Found — Spheres Wiki"
+  description="The requested page could not be found on Spheres Wiki. Search the wiki or jump to a Spheres system index."
+  pagefindIgnore={true}
+>
+  <section class="not-found-shell">
+    <p class="not-found-code">404</p>
+    <h1 class="page-title">Page Not Found</h1>
+    <hr class="page-title-rule" />
+    <p class="not-found-lead">
+      That link does not match a page on Spheres Wiki. The entry may have moved,
+      or the URL may have a typo.
+    </p>
+
+    <form class="not-found-search" action={url("/search/")} method="get" role="search">
+      <label class="sr-only" for="not-found-q">Search Spheres Wiki</label>
+      <input
+        id="not-found-q"
+        name="q"
+        type="search"
+        placeholder="Search spheres, talents, feats, classes…"
+        autocomplete="off"
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="not-found-links">
+      <a href={url("/")} class="not-found-home" data-astro-prefetch="hover">
+        Back to Home
+      </a>
+      <a href={url("/search/")} class="not-found-browse" data-astro-prefetch="hover">
+        Open Full Search
+      </a>
+    </div>
+
+    <div class="not-found-systems">
+      <h2>Browse Systems</h2>
+      <ul>
+        {systems.map((sys) => (
+          <li>
+            <a
+              href={url(sys.route)}
+              class={`not-found-sys-link ${sys.cssKey}`}
+              data-astro-prefetch="hover"
+            >
+              <span class="not-found-sys-name">{sys.label}</span>
+              <span class="not-found-sys-sub">{sys.subtitle}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</WikiPage>
+
+<style>
+  .not-found-shell {
+    max-width: 680px;
+    padding: var(--sp-2) 0 var(--sp-6);
+  }
+
+  .not-found-code {
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    margin: 0 0 4px;
+  }
+
+  .not-found-lead {
+    color: var(--clr-text);
+    line-height: 1.6;
+    margin: var(--sp-3) 0 var(--sp-4);
+  }
+
+  .not-found-search {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-4);
+  }
+
+  .not-found-search input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font: inherit;
+  }
+
+  .not-found-search button {
+    padding: 8px 16px;
+    border: 1px solid var(--clr-brand);
+    border-radius: var(--radius);
+    background: var(--clr-brand);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .not-found-search button:hover {
+    opacity: 0.92;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: var(--sp-6);
+  }
+
+  .not-found-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+
+  .not-found-links a:hover {
+    border-color: var(--clr-brand);
+  }
+
+  .not-found-systems h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--clr-muted);
+    margin: 0 0 var(--sp-3);
+  }
+
+  .not-found-systems ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .not-found-sys-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-ns, var(--clr-brand));
+    border-radius: var(--radius);
+    background: var(--clr-surface);
+    text-decoration: none;
+  }
+
+  .not-found-sys-link:hover {
+    border-color: var(--clr-ns, var(--clr-brand));
+  }
+
+  .not-found-sys-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--clr-ns, var(--clr-brand));
+  }
+
+  .not-found-sys-sub {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

@@ -1,0 +1,144 @@
+// @vitest-environment happy-dom
+
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+vi.mock("../../src/lib/tomSelectInit", () => ({
+  createTomSelect: () => ({ destroy: vi.fn(), setValue: vi.fn() }),
+}));
+
+const flush = async () => {
+  for (let i = 0; i < 12; i++) await Promise.resolve();
+};
+
+let idleCallback: IdleRequestCallback = () => {};
+
+beforeAll(async () => {
+  await import("../../src/lib/browseFilterClient");
+});
+
+beforeEach(() => {
+  history.replaceState({}, "", "/spheres-wiki/feats/");
+  window.requestIdleCallback = vi.fn((cb) => {
+    idleCallback = cb;
+    return 1;
+  });
+  document.body.innerHTML = `
+    <div data-browse-root="feats">
+      <h1 id="feats-heading" data-browse-noun="Feats">Browse All Feats</h1>
+      <input id="feats-search" />
+      <select id="feats-sort"><option value="asc">A-Z</option></select>
+      <input id="feats-desc" type="checkbox" />
+      <select id="feats-system"><option value=""></option></select>
+      <select id="feats-category"><option value=""></option></select>
+      <select id="feats-tags" multiple></select>
+      <button id="feats-reset" type="button">Reset</button>
+      <div id="feats-empty" hidden><span class="browse-empty-msg"></span></div>
+      <div id="feats-table">
+        <table>
+          <tbody class="browse-letter-group" data-letter="A">
+            <tr class="browse-row power" data-name="alpha" data-search="alpha" data-system="power" data-category="general" data-tags="" data-href="/power/feats/general/alpha/">
+              <td>Alpha</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-browse-tail-status>Showing 1 of 2 feats</p>
+    </div>
+  `;
+});
+
+afterEach(() => {
+  document.dispatchEvent(new Event("astro:before-swap"));
+  vi.unstubAllGlobals();
+});
+
+describe("browseFilterClient non-2xx handling (#23)", () => {
+  it("keeps SSR rows on non-2xx tail fetch and retries on click", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 502 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          cap: 1,
+          total: 2,
+          labels: {},
+          tail: [
+            {
+              n: "Beta Feat",
+              u: "/power/feats/general/beta/",
+              sys: "power",
+              k: "power",
+              sl: "Spheres of Power",
+              cat: "general",
+              cl: "General",
+              t: [],
+              p: "",
+              m: "Summary",
+              q: "beta feat",
+            },
+          ],
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await flush();
+
+    const status = document.querySelector<HTMLElement>(
+      "[data-browse-tail-status]",
+    );
+    if (!status) throw new Error("Missing browse tail status element");
+    expect(status.dataset.state).toBe("error");
+    expect(status.textContent).toContain("retry");
+    expect(document.querySelectorAll(".browse-row")).toHaveLength(1);
+
+    status.click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(status.dataset.state).toBe("done");
+    expect(document.querySelectorAll(".browse-row")).toHaveLength(2);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("retries feat description fetch after a non-2xx error", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          "/power/feats/general/alpha/": "special fire keyword",
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const desc = document.querySelector<HTMLInputElement>("#feats-desc");
+    if (!desc) throw new Error("Missing description checkbox");
+    desc.checked = true;
+    desc.dispatchEvent(new Event("change"));
+    await flush();
+
+    // First fetch failed; toggling again must retry instead of caching empty {}
+    desc.checked = false;
+    desc.dispatchEvent(new Event("change"));
+    await flush();
+    desc.checked = true;
+    desc.dispatchEvent(new Event("change"));
+    await flush();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+});

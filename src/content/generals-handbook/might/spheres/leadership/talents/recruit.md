@@ -15,6 +15,32 @@ A cohort serves you loyally and will follow you into and aid you during combat, 
 
 <sup>**Wiki Note:** Effects that increase effective BAB or skill ranks in a sphere do not accelerate the strength of leadership cohorts or similar partners, just as increasing your caster level does not accelerate the hit dice of Conjuration sphere companions. Only effects that actually raise your effective level, such as the Spherebound mythic quality or a Conscript sphere specialization, can increase the hit dice of cohorts and similar companions.</sup>
 
-**Table: Settlement Size Modifiers**||~ Population ||~ Settlement Size ||~ DC Modifier || || Fewer than 21 || Thorp || +8 || || 21–60 || Hamlet || +6 || || 61–200 || Village || +4 || || 201–2,000 || Small town || +2 || || 2,001–5,000 || Large town || +1 || || 5,001–10,000 || Small city || +0 || || 10,001–25,000 || Large city || -1 || || More than 25,000 || Metropolis || -2 ||
+**Table: Settlement Size Modifiers**
 
-**Table: Miscellaneous Modifiers**||~ Factor ||~ Modifier || || Settlement is predominantly of a different alignment to you. || +1 per step (cumulative) || || Population of settlement is at least 50% of a particular race you are seeking. || -2 || || 5% to 25% of the population of the settlement is of a particular race you are seeking. || +1 || || Less than 5% of the population is of a particular race you are seeking. || +2 || || You are looking for your own race. || -2 || || You do not specify the profession. || -2 || || You do not specify tradition. || -2 || || You are attempting to recruit a contact. || -5, ignore DC modifications for alignment, race, profession, and tradition. || || A cohort has been killed and not resurrected. || +5 (cumulative for each death, reduced by 1 for each month since the cohort’s death) || || Signing bonus of 10 gp per Hit Die. || -1 (cumulative, may be applied up to 5 times) || || Supplying magical equipment. || Reduces DC equal to half the cumulative enhancement bonus of weapons and armor, (minimum reduction of -1). || || Settlement is particularly insular, isolated, or opposed to you. || Varies, GM decision ||
+| Population | Settlement Size | DC Modifier |
+| --- | --- | --- |
+| Fewer than 21 | Thorp | +8 |
+| 21–60 | Hamlet | +6 |
+| 61–200 | Village | +4 |
+| 201–2,000 | Small town | +2 |
+| 2,001–5,000 | Large town | +1 |
+| 5,001–10,000 | Small city | +0 |
+| 10,001–25,000 | Large city | -1 |
+| More than 25,000 | Metropolis | -2 |
+
+**Table: Miscellaneous Modifiers**
+
+| Factor | Modifier |
+| --- | --- |
+| Settlement is predominantly of a different alignment to you. | +1 per step (cumulative) |
+| Population of settlement is at least 50% of a particular race you are seeking. | -2 |
+| 5% to 25% of the population of the settlement is of a particular race you are seeking. | +1 |
+| Less than 5% of the population is of a particular race you are seeking. | +2 |
+| You are looking for your own race. | -2 |
+| You do not specify the profession. | -2 |
+| You do not specify tradition. | -2 |
+| You are attempting to recruit a contact. | -5, ignore DC modifications for alignment, race, profession, and tradition. |
+| A cohort has been killed and not resurrected. | +5 (cumulative for each death, reduced by 1 for each month since the cohort’s death) |
+| Signing bonus of 10 gp per Hit Die. | -1 (cumulative, may be applied up to 5 times) |
+| Supplying magical equipment. | Reduces DC equal to half the cumulative enhancement bonus of weapons and armor, (minimum reduction of -1). |
+| Settlement is particularly insular, isolated, or opposed to you. | Varies, GM decision |

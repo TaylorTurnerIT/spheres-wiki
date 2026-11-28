@@ -23,6 +23,59 @@ function isSyntheticTag(tag) {
   return BUILTIN_TAGS.has(tag) || tag.endsWith("-sphere");
 }
 
+const BODY_MARKUP_RULES = [
+  {
+    name: "Body setext heading",
+    re: /^[^\r\n]*\S[^\r\n]*\r?\n[ \t]*(?:---|===)[ \t]*$/m,
+    hint: "insert a blank line before --- or === if <hr> is intended",
+  },
+  {
+    name: "Wikidot table delimiter",
+    re: /\|\|~/,
+    hint: "convert Wikidot ||~ table markup to a Markdown GFM table",
+  },
+  {
+    name: "Split GFM table fragment",
+    re: /\|\s*\r?\n(?:\s*\r?\n)+\s*\|/,
+    hint: "merge continuation rows into the preceding Markdown table",
+  },
+  {
+    name: "Wikidot italic markup",
+    re: /(?:^|[^:/a-zA-Z0-9])\/\/[^\s/][^/\n]{1,80}\/\//,
+    hint: "replace //text// with Markdown *text*",
+  },
+  {
+    name: "Wikidot superscript markup",
+    re: /\^\^[^\s^][^\n^]{0,40}\^\^/,
+    hint: "replace ^^text^^ with <sup>text</sup>",
+  },
+  {
+    name: "Wikidot bracket link",
+    re: /\[\[\[[^\]]+\]\]\]/,
+    hint: "replace [[[...]]] with a Markdown link or plain text",
+  },
+  {
+    name: "Wikidot underline markup",
+    re: /__[^_\n]{2,80}__/,
+    hint: "replace __text__ with standard Markdown emphasis",
+  },
+  {
+    name: "Unparsed Wikidot include tag",
+    re: /<INCLUDED-PAGE\b/i,
+    hint: "remove raw converter <INCLUDED-PAGE ...> tags",
+  },
+];
+
+function validateBodyMarkup(bodyText, relPath) {
+  let failed = false;
+  for (const rule of BODY_MARKUP_RULES) {
+    if (!rule.re.test(bodyText)) continue;
+    console.error(`${rule.name} in ${relPath} — ${rule.hint}.`);
+    failed = true;
+  }
+  return failed;
+}
+
 if (!fs.existsSync(contentDir)) {
   console.log("Content directory does not exist.");
   process.exit(0);
@@ -101,24 +154,10 @@ for (const filePath of allFiles) {
     continue;
   }
 
-  // Body setext heading check: "text\n---" (no blank line before ---)
-  // renders the preceding text as an <h2>. Intentional <hr> has blank lines
-  // above and below. YAML frontmatter already stripped — this is body-only.
   const fmEnd = match.index + match[0].length;
   const bodyText = content.substring(fmEnd);
-  const lines = bodyText.split(/\r?\n/);
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    const prev = lines[i - 1].trim();
-    // A setext heading: previous line has text, this line is exactly --- or ===
-    if (prev.length > 0 && (line === "---" || line === "===")) {
-      const relPath = path.relative(contentDir, filePath);
-      console.error(
-        `Body setext: "${prev}" followed by "${line}" in ${relPath} — renders as accidental <h2>/<h1>. Insert blank line if <hr> intended.`,
-      );
-      hasError = true;
-      break; // one violation per file is enough
-    }
+  if (validateBodyMarkup(bodyText, relPath)) {
+    hasError = true;
   }
 
   const tags = frontmatter.tags;

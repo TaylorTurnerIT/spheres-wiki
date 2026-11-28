@@ -25,7 +25,7 @@ interface Props {
 
 const {
   label,
-  level = "group",
+  level,
   id,
   href,
   labelClass,
@@ -34,9 +34,10 @@ const {
   size = "sm",
 } = Astro.props;
 
-const wrapper = level === "group" ? "section-group-header" : "section-heading";
-const labelBase = level === "group" ? "section-group-label" : "section-heading-text";
-const rule = level === "group" ? "section-group-rule" : "section-heading-rule";
+const resolvedLevel = level ?? (size === "md" ? "eyebrow" : "group");
+const wrapper = resolvedLevel === "group" ? "section-group-header" : "section-heading";
+const labelBase = resolvedLevel === "group" ? "section-group-label" : "section-heading-text";
+const rule = resolvedLevel === "group" ? "section-group-rule" : "section-heading-rule";
 ---
 
 <div class:list={[wrapper, wrapperClass, size === "md" && "section-heading-md"]} style={style}>

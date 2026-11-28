@@ -52,11 +52,11 @@ export default defineConfig({
   integrations: [sitemap()],
   // CONCURRENCY NOTE: parallel page rendering — raise if build machine has more cores.
   // getStaticPaths() runs once per page file; concurrency controls simultaneous page renders.
+  // Keep experimental.incrementalBuild off: Astro disables it whenever concurrency > 1,
+  // and concurrent builds are faster on clean CI runs (28.2s vs 29.3s) without experimental
+  // cache-invalidation risk across cross-entry links (#54).
   build: {
     concurrency: 6,
-  },
-  experimental: {
-    incrementalBuild: true,
   },
   server: {
     host: true,

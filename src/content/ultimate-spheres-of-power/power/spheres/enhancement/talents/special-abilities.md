@@ -31,7 +31,7 @@ Construction points allow an animated object to approximate the object being ani
 **Material Properties (Ex; 1 CP):** The animated object's natural attacks are considered to be weapons made from the animated object's special material. The animated object must have metal or special material before it may select this ability.
 **Metal (Ex, 2 CP):** The animated object is made of common metal. Its hardness increases to 10, and it gains a +2 increase to its natural armor bonus. Mithral animated objects cost 4 CP, and gain hardness 15 plus a +4 increase to natural armor. Adamantine animated objects cost 6 CP, gain hardness 20, and receive a +6 increase to natural armor.
 
-__*Special Materials (Ex; 1+ CP)*__
+***Special Materials (Ex; 1+ CP)***
 
 The animated object's hardness is equal to the hardness of the Special Material it is made from. In addition, the animated object gains a natural armor bonus equal to the CP cost of this ability.
 

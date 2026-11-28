@@ -12,4 +12,12 @@ You can hurl cabers up to two size categories larger than you. A “caber” is 
 
 As long as you have martial focus and a suitable caber in your reach, you may pick them up as part of your attack. At +7 and +14 base attack bonus increase the maximum size caber you can throw by one size category.
 
-**Cabers: Affected Area and Damage by Size**||~ Caber Size ||~ Affected Area ||~ Damage || || Medium || 5-ft. line || 1d6 || || Large || 10-ft. line || 1d8 || || Huge || 20-ft. line || 1d10 || || Gargantuan || 50-ft. line || 2d6 || || Colossal || 100-ft. line || 2d8 ||
+**Cabers: Affected Area and Damage by Size**
+
+| Caber Size | Affected Area | Damage |
+| --- | --- | --- |
+| Medium | 5-ft. line | 1d6 |
+| Large | 10-ft. line | 1d8 |
+| Huge | 20-ft. line | 1d10 |
+| Gargantuan | 50-ft. line | 2d6 |
+| Colossal | 100-ft. line | 2d8 |
