@@ -7,7 +7,7 @@ tags: []
 
 <div class="article-content">
 
-Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-06-19.
+Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-11-27.
 
 ### Browser Storage
 
@@ -30,9 +30,9 @@ This site writes small values to your browser's local and session storage to rem
       <td>Indefinite (cleared via Preferences reset)</td>
     </tr>
     <tr>
-      <td><code>pref:*-polished</code></td>
+      <td><code>pref:*-polished</code><br><code>pref:*-third-party</code><br><code>pref:*-april-fools</code></td>
       <td>localStorage</td>
-      <td>Tracks whether Polished (Diamond Recreational Studios) content is enabled for a given system</td>
+      <td>Filters Polished (Diamond Recreational Studios), Third-Party, and April Fools content per system across search and lists</td>
       <td>Indefinite (cleared via Preferences reset)</td>
     </tr>
     <tr>

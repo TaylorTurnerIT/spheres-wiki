@@ -6,6 +6,7 @@ import TagBadge from "@/components/TagBadge.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import { renderMarkdownFragment } from "@/lib/renderBody";
+import { compactProvenance } from "@/lib/contentPreferences";
 import { buildTagDetails, TAG_DETAIL_SSR_CAP, type TagDetailGroup } from "@/lib/tagDetail";
 import type { TagEntry, BookMeta } from "@/lib/types";
 
@@ -101,7 +102,11 @@ const headGroups = groups.map((group) => {
           <SectionHeading label={group.systemLabel} />
           <div class="tag-entry-list">
             {group.head.map((row) => (
-              <div class="tag-entry-row" data-system={row.system}>
+              <div
+                class="tag-entry-row"
+                data-system={row.system}
+                data-provenance={compactProvenance(row.provenance)}
+              >
                 <a href={url(row.href)} class="tag-entry-name" data-astro-prefetch="hover">
                   {row.name}
                 </a>

@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { compactProvenance } from "@/lib/contentPreferences";
 import {
   BROWSE_SSR_CAP,
   browseSearchText,
@@ -16,19 +17,23 @@ export const GET = async () => {
   const collEntriesMap = await getCollEntriesMap();
   const rows = buildFeatBrowseRows(maps, collEntriesMap);
 
-  const tail = rows.slice(BROWSE_SSR_CAP).map((r) => ({
-    n: r.name,
-    u: r.href,
-    sys: r.system,
-    k: r.cssKey,
-    sl: SYSTEMS[r.system]?.label ?? r.system,
-    cat: r.category,
-    cl: r.categoryLabel,
-    t: r.tags,
-    p: r.prerequisites,
-    m: r.summary,
-    q: browseSearchText(r, maps.tagMap),
-  }));
+  const tail = rows.slice(BROWSE_SSR_CAP).map((r) => {
+    const provenance = compactProvenance(r.provenance);
+    return {
+      n: r.name,
+      u: r.href,
+      sys: r.system,
+      k: r.cssKey,
+      sl: SYSTEMS[r.system]?.label ?? r.system,
+      cat: r.category,
+      cl: r.categoryLabel,
+      t: r.tags,
+      p: r.prerequisites,
+      m: r.summary,
+      q: browseSearchText(r, maps.tagMap),
+      ...(provenance ? { pr: provenance } : {}),
+    };
+  });
 
   return new Response(
     JSON.stringify({ cap: BROWSE_SSR_CAP, total: rows.length, tail }),

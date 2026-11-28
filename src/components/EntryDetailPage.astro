@@ -10,6 +10,10 @@ import SourceBookCallout from "@/components/SourceBookCallout.astro";
 import TagBadge from "@/components/TagBadge.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
+import {
+  classifyBookProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import { resolveSystem } from "@/lib/systems";
 import type { BookMeta, TagEntry } from "@/lib/types";
 
@@ -52,6 +56,10 @@ const {
 } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
+const provenance = compactProvenance(classifyBookProvenance(sourceBook));
+const resolvedPagefindMeta = provenance
+  ? { ...pagefindMeta, provenance }
+  : pagefindMeta;
 ---
 
 <WikiPage title={title} activeNamespace={system}>
@@ -60,7 +68,7 @@ const sysConfig = resolveSystem(system)!;
 
   <div class="content-columns">
     <div class="content-main">
-      <PagefindMetadata meta={pagefindMeta} filters={pagefindFilters} />
+      <PagefindMetadata meta={resolvedPagefindMeta} filters={pagefindFilters} />
       <h1
         class={`page-title ${sysConfig.cssKey}`}
         id="overview"

@@ -52,6 +52,7 @@ describe("tag detail tail", () => {
 
   afterEach(() => {
     document.dispatchEvent(new Event("astro:before-swap"));
+    localStorage.clear();
     vi.unstubAllGlobals();
   });
 
@@ -182,5 +183,60 @@ describe("tag detail tail", () => {
     expect(status.dataset.state).toBe("done");
     expect(document.querySelectorAll(".tag-entry-row")).toHaveLength(1);
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("hides disabled provenance rows across SSR and deferred tail chunks and updates counts (#46)", async () => {
+    localStorage.setItem("pref:guile-polished", "false");
+    document.body.innerHTML = `
+      <div class="section-group">
+        <div class="tag-entry-list">
+          <div class="tag-entry-row" data-system="guile" data-provenance="polished">Polished SSR</div>
+          <div class="tag-entry-row" data-system="guile">Core SSR</div>
+        </div>
+      </div>
+      <p data-tag-tail-status data-tag-id="talent">Loading…</p>
+    `;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          groups: ["Spheres of Guile"],
+          labels: {},
+          total: 4,
+          tail: [
+            {
+              g: 0,
+              n: "Diamond Tail",
+              u: "/guile/study/diamond-tail/",
+              s: "Study",
+              sys: "guile",
+              b: [],
+              pr: "polished",
+            },
+            {
+              g: 0,
+              n: "Core Tail",
+              u: "/guile/study/core-tail/",
+              s: "Study",
+              sys: "guile",
+              b: [],
+            },
+          ],
+        }),
+      }),
+    );
+
+    initTagDetailTail();
+    triggerIntersection(observers[0]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const visibleRows = Array.from(
+      document.querySelectorAll<HTMLElement>(".tag-entry-row"),
+    ).filter((r) => !r.hidden);
+    expect(visibleRows).toHaveLength(2);
+    expect(document.querySelector("[data-tag-tail-status]")?.textContent).toBe(
+      "2 entries",
+    );
   });
 });

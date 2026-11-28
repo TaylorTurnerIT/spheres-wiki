@@ -3,6 +3,12 @@
 
 import { SYSTEMS } from "@/config/site";
 import {
+  hasActivePreferenceExclusions,
+  isEntryVisibleForPreferences,
+  type PreferenceMap,
+  readPreferences,
+} from "@/lib/contentPreferences";
+import {
   loadPagefind,
   type PagefindResultHandle,
   type SearchResult,
@@ -70,6 +76,7 @@ let activeSystem: string | null = null;
 let activeType: string | null = null;
 let activeSphere: string | null = null;
 let activeTag: string | null = null;
+let activePrefs: PreferenceMap = readPreferences();
 let tsInstances: Record<string, any> = {};
 let browseAll = false;
 let tagTemplates: Record<string, string> = {};
@@ -99,6 +106,7 @@ async function loadBrowseManifest() {
             type: e.type,
             sphere: e.sphere ?? "",
             tags: e.tags ?? "",
+            provenance: e.provenance ?? "",
           },
           excerpt: "",
         }));
@@ -158,9 +166,18 @@ function parseTags(raw: string): string[] {
     : [];
 }
 
+function isAllowedByPrefs(r: SearchResult): boolean {
+  return isEntryVisibleForPreferences(
+    r.meta?.system,
+    r.meta?.provenance,
+    activePrefs,
+  );
+}
+
 function filtered() {
   // fallow-ignore-next-line complexity
   return allData.filter((r) => {
+    if (!isAllowedByPrefs(r)) return false;
     if (
       activeSystem &&
       systemKeyToMeta(activeSystem) !== (r.meta?.system ?? "")
@@ -174,6 +191,19 @@ function filtered() {
   });
 }
 
+function formatResultCount(
+  filteredTotal: number,
+  total: number,
+  approximate: boolean,
+): string {
+  if (filteredTotal === 0) return "No results found.";
+  if (approximate) return `${filteredTotal}+ results`;
+  if (filteredTotal === total) {
+    return `${total} result${total === 1 ? "" : "s"}`;
+  }
+  return `${filteredTotal} of ${total} result${total === 1 ? "" : "s"}`;
+}
+
 // fallow-ignore-next-line complexity
 function renderResults(appendFrom = 0) {
   const results = browseAll ? filtered() : allData;
@@ -181,21 +211,27 @@ function renderResults(appendFrom = 0) {
   const statusEl = requireSearchElement<HTMLElement>("sp-status");
   const loadMoreEl = requireSearchElement<HTMLButtonElement>("sp-load-more");
 
-  const total = browseAll ? allData.length : resultHandles.length;
-  const filteredTotal = browseAll ? results.length : total;
-  const showing = browseAll ? results.slice(0, displayCount) : results;
   const hasMore = browseAll
     ? results.length > displayCount
     : resultCursor < resultHandles.length;
+  const prefsRestricted = hasActivePreferenceExclusions(activePrefs);
+  const total = browseAll
+    ? prefsRestricted
+      ? allData.filter(isAllowedByPrefs).length
+      : allData.length
+    : prefsRestricted
+      ? allData.length
+      : resultHandles.length;
+  const filteredTotal = browseAll ? results.length : total;
+  const showing = browseAll ? results.slice(0, displayCount) : results;
 
   statusEl.className = "sp-status";
   statusEl.hidden = false;
-  statusEl.textContent =
-    filteredTotal === 0
-      ? "No results found."
-      : filteredTotal === total
-        ? `${total} result${total === 1 ? "" : "s"}`
-        : `${filteredTotal} of ${total} result${total === 1 ? "" : "s"}`;
+  statusEl.textContent = formatResultCount(
+    filteredTotal,
+    total,
+    !browseAll && prefsRestricted && hasMore,
+  );
 
   const input = document.getElementById("sp-input");
   input?.setAttribute("aria-expanded", String(showing.length > 0));
@@ -382,20 +418,48 @@ function showSearchError(): void {
   requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
 }
 
+async function fetchQueryBatch(
+  serial: number,
+  signal: AbortSignal,
+  prefsRestricted: boolean,
+): Promise<boolean> {
+  const page = resultHandles.slice(resultCursor, resultCursor + PAGE_SIZE);
+  if (page.length === 0) return false;
+  const data = await Promise.all(page.map((result) => result.data()));
+  if (!isCurrentSearch(serial, signal)) return false;
+  resultCursor += page.length;
+  allData.push(...(prefsRestricted ? data.filter(isAllowedByPrefs) : data));
+  return true;
+}
+
+function needsMoreQueryMatches(
+  prefsRestricted: boolean,
+  targetCount: number,
+): boolean {
+  return (
+    prefsRestricted &&
+    allData.length < targetCount &&
+    resultCursor < resultHandles.length
+  );
+}
+
 async function appendQueryPage(
   serial: number,
   signal: AbortSignal,
 ): Promise<void> {
   if (!isCurrentSearch(serial, signal) || loadingPageSerial === serial) return;
   loadingPageSerial = serial;
-  const page = resultHandles.slice(resultCursor, resultCursor + PAGE_SIZE);
+  const renderedCount = allData.length;
+  const prefsRestricted = hasActivePreferenceExclusions(activePrefs);
   try {
-    const data = await Promise.all(page.map((result) => result.data()));
-    if (!isCurrentSearch(serial, signal)) return;
-    const renderedCount = allData.length;
-    resultCursor += page.length;
-    allData.push(...data);
-    renderResults(renderedCount);
+    let loaded = await fetchQueryBatch(serial, signal, prefsRestricted);
+    while (
+      loaded &&
+      needsMoreQueryMatches(prefsRestricted, renderedCount + PAGE_SIZE)
+    ) {
+      loaded = await fetchQueryBatch(serial, signal, prefsRestricted);
+    }
+    if (isCurrentSearch(serial, signal)) renderResults(renderedCount);
   } catch {
     if (isCurrentSearch(serial, signal)) showSearchError();
   } finally {
@@ -503,6 +567,7 @@ document.addEventListener("astro:page-load", () => {
   };
 
   // Reset state on each navigation
+  activePrefs = readPreferences();
   activeSystem = null;
   activeType = null;
   activeSphere = null;

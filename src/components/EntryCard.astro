@@ -17,6 +17,8 @@ interface Props {
   transitionName?: string;
   pagefindWeight?: string;
   anchorOn?: "heading" | "block";
+  system?: string;
+  provenance?: string;
 }
 
 const {
@@ -34,13 +36,15 @@ const {
   transitionName,
   pagefindWeight,
   anchorOn = "heading",
+  system,
+  provenance,
 } = Astro.props;
 
 const hasMetadata = metadata && Object.keys(metadata).length > 0;
 ---
 
 <!-- fallow-ignore-next-line complexity -->
-<div class="entry-card-block accent-card" id={anchorOn === "block" ? id : undefined} data-pagefind-weight={pagefindWeight}>
+<div class="entry-card-block accent-card" id={anchorOn === "block" ? id : undefined} data-pagefind-weight={pagefindWeight} data-pref-system={provenance ? system : undefined} data-pref-provenance={provenance}>
   <div class="talent-header">
     <div class="talent-header-top">
       <h3 class="entry-card-heading" id={anchorOn === "heading" ? id : undefined}>

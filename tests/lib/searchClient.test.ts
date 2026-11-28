@@ -111,6 +111,7 @@ beforeEach(() => {
 
 afterEach(() => {
   document.dispatchEvent(new Event("astro:before-swap"));
+  localStorage.clear();
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -304,5 +305,60 @@ describe("complete bounded search V90", () => {
       "Alteration",
     );
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("filters disabled third-party, polished, and april-fools entries across Pagefind queries and counts (#46)", async () => {
+    localStorage.setItem("pref:power-third-party", "false");
+    localStorage.setItem("pref:guile-polished", "false");
+    localStorage.setItem("pref:might-april-fools", "false");
+
+    nativeSearch.mockResolvedValue({
+      results: [
+        {
+          data: async () =>
+            result("Official Strike", { system: "Spheres of Power" }),
+        },
+        {
+          data: async () =>
+            result("Baron Talent", {
+              system: "Spheres of Power",
+              provenance: "third-party",
+            }),
+        },
+        {
+          data: async () =>
+            result("Diamond Guile Talent", {
+              system: "Spheres of Guile",
+              provenance: "polished",
+            }),
+        },
+        {
+          data: async () =>
+            result("Catgirl Pounce", {
+              system: "Spheres of Might",
+              provenance: "april-fools",
+            }),
+        },
+        {
+          data: async () =>
+            result("Baron Might Talent", {
+              system: "Spheres of Might",
+              provenance: "third-party",
+            }),
+        },
+      ],
+    });
+
+    history.replaceState({}, "", "?q=talent");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const text = document.querySelector("#sp-results")?.textContent ?? "";
+    expect(text).toContain("Official Strike");
+    expect(text).toContain("Baron Might Talent");
+    expect(text).not.toContain("Baron Talent");
+    expect(text).not.toContain("Diamond Guile Talent");
+    expect(text).not.toContain("Catgirl Pounce");
+    expect(document.querySelector("#sp-status")?.textContent).toBe("2 results");
   });
 });
