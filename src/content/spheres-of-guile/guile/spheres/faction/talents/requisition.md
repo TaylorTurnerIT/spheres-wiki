@@ -10,6 +10,7 @@ By spending 1 hour finding and interacting with members of your faction, you can
 Certain useful items, skilled retainers, or other requisition options cost a resource called authorizations. You can spend two authorizations per day plus an additional authorization per day for every Faction talent you possess (not including temporary talents or talents from sphere-specific drawbacks). Authorizations you gain from talents with the [utility] tag can only be spent on talents with that tag.
 
 You have the following options when you requisition in addition to any options granted by your package and talents. You can requisition multiple options at once, provided you pay any costs for everything you requisition.
+
 * **Room and Board:** Secure food and simple, shared lodging for yourself.
 * **Favor:** If your campaign uses organizational influence, you can spend 2 Faction sphere authorizations in place of 1 organization favor.
 * **Prestige Award:** If your campaign uses fame and prestige, you can reduce a prestige award’s Prestige Point cost as you purchase it by 1 PP per 2 Faction sphere authorizations you spend, to a minimum of 1 PP.

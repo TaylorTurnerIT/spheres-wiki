@@ -7,6 +7,7 @@ tags:
 ---
 
 **Target:** as a common Disable Device skill sabotage
+
 **Disable Device DC:** 2 + standard DC
 
 As part of a basic sabotage attempt (not another (sabotage) talent), you may expend an alchemical item, splash weapon, or poison to have the creature who triggers the sabotage be targeted by the item, in addition to the normal effects of the sabotage.

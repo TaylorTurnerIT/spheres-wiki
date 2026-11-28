@@ -4,7 +4,7 @@
 **Scope:** All 1,084 Markdown files under `src/content/**/guile/**/*.md` (15 spheres plus feats, classes, archetypes, articles, and tags), audited in 5 parallel batches.
 **Result:** 102 verified findings (9 high, 43 medium, 50 low).
 
-> Note: Five of the high-severity items discovered here (`<INCLUDED-PAGE>` tags in 2 Guile files plus 1 Champions file found by corpus-wide grep, and the 2 `occult-aptitude.md` broken `+` bullet lists) were fixed immediately in the same session. They are marked `[Fixed]` below for traceability.
+> Note: 8 of 9 high-severity findings (all except the missing Resource Budgets table in `requisition.md`, which requires source verification) and 38 of 43 medium-severity findings were fixed on branch `content/guile-formatting-and-audits`. The remaining medium items (`natural-artifice.md`, `trophy.md`, `investigation.md`, `survivalism.md`) and the 50 low-severity style items are left for follow-up.
 
 ## Summary by Severity
 
