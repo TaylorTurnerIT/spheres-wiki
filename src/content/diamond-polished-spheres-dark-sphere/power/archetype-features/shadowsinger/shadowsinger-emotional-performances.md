@@ -1,0 +1,13 @@
+---
+id: shadowsinger-emotional-performances
+name: Emotional Performances
+level: 1
+tags:
+  - extraordinary
+alters:
+  - pf1e-bardic-performance
+---
+
+The shadowsinger may choose to treat any bardic performance as being an emotion effect.
+
+This alters bardic performance, but may be altered or replaced by other archetypes.

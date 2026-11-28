@@ -1,0 +1,13 @@
+---
+id: knave-peak-performance
+name: Peak Performance
+level: 12
+tags:
+  - supernatural
+replaces:
+  - pf1e-soothing-song
+---
+
+At 12th level, the knave may play a song that extends the effect of his sphere abilities. Whenever he uses a sphere ability, any ally within 60 feet who can see or hear him is considered within range, and he may spend a spell point when using a sphere ability to affect any number of allies within 60 feet.
+
+This replaces soothing song.
