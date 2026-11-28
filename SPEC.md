@@ -370,13 +370,13 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T5  | x      | Create `/community-resources/` page                      | V1,I.pages    |
 | T6  | -      | ~~Create `/citations-guide/` page~~ — removed            | V1,I.pages    |
 | T7  | x      | Create `/contact/` page                                  | V1,I.pages    |
-| T8  | ~      | Create `/power/how-to-build-*` guide pages (Spherecaster done; 3 remaining: champion, practitioner, operative — see #45) | V1,I.pages    |
+| T8  | x      | Create `/power/how-to-build-*` guide pages (Spherecaster, Practitioner, Operative, Champion guides published — PR #72, closes #45) | V1,I.pages    |
 | T9  | x      | Remove/fix all dead sidebar links (Other Systems block, subsection stubs) | V1,V9 |
-| T10 | .      | Implement `/recent-changes/` with real content (git-log or manual changelog — see #49) | V1,I.pages |
-| T11 | .      | Wire champion class body + features into `/champions/[slug]` (see #44) | V1,I.pages |
-| T12 | .      | Wire might/guile index card descriptions (currently "wired in R1-6" stubs) | V3 |
+| T10 | x      | Implement `/recent-changes/` with real content (curated `src/data/changelog.ts` — PR #71, closes #49) | V1,I.pages |
+| T11 | x      | Wire champion class body + features into `/champions/[slug]` (13 Might, Guile, and Champions core classes imported — PR #74, closes #44) | V1,I.pages |
+| T12 | x      | Wire might/guile index card descriptions (all 4 systems wired — PR #72, PR #74) | V3 |
 | T13 | .      | Add ErrataNotice to sphere/talent detail pages           | V1            |
-| T14 | .      | Create using-spheres intro pages for might, guile, champions (see #45) | V1,I.pages |
+| T14 | x      | Create using-spheres intro pages for might, guile, champions (PR #72, closes #45) | V1,I.pages |
 | T15 | x      | Create generic article routes for every system-scoped and systemless article — `ArticlePage.astro` renderer + thin dynamic-route wrappers; authored aliases may coexist | V3,V75,I.content  |
 | T16 | x      | Consolidate `site.ts` into single `SYSTEMS` record; delete NAMESPACE_COLORS, NAMESPACE_LABELS, TAB_ORDER | V4,V5,I.config |
 | T17 | x      | Refactor `global.css` accent rules to use `--clr-ns` custom property via `data-system` attribute | V4,V10 |
@@ -388,8 +388,8 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T23 | x      | Add `si-fallback` symbol to SVGSprite.astro; guard icon lookup in `SphereIcon.astro` | V8,I.svg |
 | T24 | x      | Add `@astrojs/sitemap` integration                       | I.pages       |
 | T25 | x      | Create custom base-path-aware `404.astro` page (#48)     | V1,I.pages    |
-| T26 | .      | Add OG/social meta tags to Base.astro (og:title, og:image, og:description, twitter:card, canonical — see #47) | V6 |
-| T27 | .      | Pass per-page `description` from all detail pages to Base.astro (see #47) | V6 |
+| T26 | x      | Add OG/social meta tags to Base.astro (og:title, og:image, og:description, twitter:card, canonical, and `noindex` for deferred fragments — PR #71, closes #47) | V6 |
+| T27 | x      | Pass per-page `description` from all detail pages to Base.astro (PR #71, closes #47) | V6 |
 | T28 | ~      | Add `@media print` stylesheet block to global.css (print light-theme tokens added; print layout polish remains) |               |
 | T29 | x      | Add dark mode toggle with `light`/`dark-parchment`/`dark-night` `[data-theme]` vars and `spheres-wiki-theme` localStorage persistence (PR #34) | |
 | T30 | x      | Add localStorage dismiss to BetaToast component          |               |
@@ -401,8 +401,8 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T36 | x      | Add `public/robots.txt` — allow all crawlers, link sitemap | I.pages |
 | T37 | x      | Add meta http-equiv security headers — `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` (GitHub Pages limitation: true response headers require Cloudflare/Netlify) | |
 | T38 | x      | Document `localStorage` key inventory in code comment at BetaToast.astro — key name, purpose, retention, deletion path | V14 |
-| T39 | .      | Add content version selector (Original/Ultimate/Polished) with thematically appropriate design. Hover effects explain categories. Gray out/disable if content missing. Hide 'Ultimate' entirely for non-'power' systems (see #46). | |
-| T40 | ~      | Create `/preferences/` page for site-wide content filtering (UI + `pref:*` persistence exist; search/list filtering tracked in #46). | |
+| T39 | x      | Add content version/source selector and wired content filtering across search, feats, tags, and sphere lists (PR #73, closes #46). | |
+| T40 | x      | Create `/preferences/` page for site-wide content filtering (UI + `pref:*` persistence + end-to-end filtering wired — PR #73, closes #46). | |
 | T41 | .      | Tag system — resolve 17 multi-sphere tags: assign to primary sphere or leave cross-sphere. Candidates: `admixture` (dest/mana/nature), `air` (dest/nature), `cold` (dest/weather), `fire` (dest/nature), `companion` (alt/conj/mana), `counterspell` (dest/enh/mind), `curse` (death/fate/mana), `light` (dest/light), `metamagic` (fate/ill/warp), `all` (warp/weather), `auxiliary` (dark/div/prot), `champion` (fey/warp), `ghost-strike` (death/fate), `manipulation` (mana/prot), `program` (death/mana/prot), `teamwork` (death/light/weather). | I.content |
 | T42 | .      | Tag system — audit 16 unused tags (defined but not applied to any entry): `background`, `bleed`, `boast`, `cohort`, `equipment`, `item-creation`, `ki-blaster`, `leap`, `legendary`, `minor-artifact`, `mutation`, `potent`, `racial`, `ritual`, `slam`, `stance`. Assign sphere where clear; move cross-sphere ones to `__built-in__`; delete if genuinely obsolete. | I.content |
 | T43 | .      | Tag system — show sphere link on `/tags/[tag]/` detail page when `tag.sphere` is set. | I.pages |
@@ -435,33 +435,33 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T70 | x      | Unify `[system]/[sphere]/feats/[feat].astro` — collapse 3 copies | V48,V53 |
 | T71 | x      | Unify `[system]/index.astro` — collapse 3 copies | V48,V53 |
 | T72 | .      | Audit all pages for inline TagBadge reimplementation — replace with TagBadge component | V49,V51 |
-| T73 | .      | Author 2 missing Power sphere pages from old wiki source: Bear, Technomancy | V1,V55,I.pages |
-| T74 | ~      | Author 7 missing Power talents: Death/Curse + Mana/Bulwark restored (T126/PR #53); 5 remain: Mind/Disrupt Focus+Polyglot, Telekinesis/Flight, War/Commander, Fallen Fey/Ventriloquism | V55 |
-| T75 | .      | Author 20 missing Power feats — see `docs/audit-report-power.md` §Missing Feats | V55,V58 |
-| T76 | .      | Fix Power categorization errors — re-tag items as base abilities/section headers/rules text; remove talent-entry card rendering (historical count 73; see #41, #22) | V56 |
-| T77 | .      | Fix Martial Companion slug: `993300martial-companion` → `martial-companion` | V59 |
-| T78 | .      | Add About Dreamscapes appendix text to Mind sphere page | V55 |
-| T79 | .      | Add Grimalkin Shade to Fallen Fey TOC sidebar (present in body, missing data-toc-item) | V57 |
-| T80 | .      | Shield: author 9 missing talents + Note: Shields and Shield Bonuses overview from old wiki source | V55 |
-| T81 | .      | Equipment: author 8 missing talents from old wiki source | V55 |
-| T82 | .      | Leadership: author 9 missing overview sections (Wealth, Building Cohort, Dividing Followers, Re-Recruiting, Roleplaying Cohorts, Roleplaying Followers, Followers And Statistics, Party Followers, Toolbox) | V55 |
-| T83 | .      | Wrestling: author 4 missing talents + Practitioner Unarmed Damage table | V55 |
-| T84 | .      | Gladiator: author 4 missing demoralization talents (Booming Roar, Dullahan's Call, Hear Their Screams, Ominous Presence) | V55 |
-| T85 | .      | Trap: author 3 missing talents (Scatter Trap, Trap Door, Well-Planned Surprise) | V55 |
-| T86 | .      | Brute: author 2 missing talents (Momentous Force, Underfoot Trample) | V55 |
-| T87 | .      | Single-talent gaps — author 1 talent each for Athletics/Mobility, Berserker/Deathless, Dual Wielding/Underhanded Blades, Duelist/Ruthless Opportunist, Fencing/Shadow Strike, Open Hand/Rapid Sweep, Scoundrel/Snatching Dash, Scout/Honed Sense, Warleader/Dispiriting Roar | V55 |
-| T88 | .      | Author missing Might overview sections: Athletics Packages+Types, Barroom Improvised Weapon Damage, Beastmastery Packages, Scoundrel Swift Hands | V55 |
-| T89 | .      | Add 8 TOC-invisible items to sidebar: Alchemy/Note: Crafting Alchemical Items, Guardian/Punishment, Open Hand/Sweep, Scoundrel/Marked Target, Shield/Active Defense, Sniper/Deadly Shot, Navigation/Cartographer+Pointer | V57 |
-| T90 | .      | Add Unarmed Combatants overview sections to Boxing, Brute, Open Hand, Wrestling sphere pages | V55 |
-| T91 | .      | Add Practitioner Unarmed Damage table to Wrestling sphere page | V55 |
-| T92 | .      | Author 5 missing Guile talents: Navigation/Focused Wayfaring+Heedless Advance+Tracker, Subterfuge/Veil of Mystery, Vocation/Crowd Pleaser | V55 |
-| T93 | .      | Copy 3 cross-sphere feats to secondary pages: Grandiose Charms→Bluster, Detailed Charting→Investigation, Speculative Analysis→Study | V58 |
-| T94 | .      | Author 25 missing Guile overview sections: Talent Types for 12 spheres + package descriptions for Artifice, Faction, Herbalism, Performance, Survivalism | V55 |
-| T95 | .      | Fix 3 Guile categorization errors: re-tag Authoritative (Bluster) + Exceptional Discipline (Body Control) as base abilities, not talent cards | V56 |
-| T96 | .      | Add 5 TOC-invisible items to sidebar: Navigation/Cartographer+Pointer, Artifice/Tug The Heartstrings+Drawbacks, Faction/Resource Budgets+Retainer Statistics | V57 |
-| T97 | .      | Add Optional Detailed Statistics table to Faction sphere page | V55 |
-| T98 | .      | Add 5 missing rule notes/sidebars: Spellhacking/Dispel Checks+Hacking Instrument, Faction/New and Old Factions+Authority and Responsibility, Performance/Ally Coordination | V55 |
-| T99 | .      | Cross-system completeness verification — re-run full audit after T73-T98; confirm 0 genuine gaps across all 64 spheres | V55 |
+| T73 | x      | Author 2 missing Power sphere pages from old wiki source: Bear (28 talents), Technomancy (34 talents) | V1,V55,I.pages |
+| T74 | x      | Author missing Power talents: Death/Curse + Mana/Bulwark (PR #53) plus all 24 missing Power talents from Baron's Imposing Mausoleum & Diamond Spheres: Erudition & Esoterica | V55 |
+| T75 | x      | Author 16 missing Power sphere feats from Arcforge Players Compendium & Diamond Spheres: Erudition & Esoterica (all other historical candidates already present) | V55,V58 |
+| T76 | x      | Fix Power categorization errors — 64 non-talent entries removed/reclassified out of `talents/` (PR #69, closes #41) and duplicate Fallen Fey Seasons removed (PR #68, closes #22) | V56 |
+| T77 | x      | Fix Martial Companion slug: `993300martial-companion` → `martial-companion` | V59 |
+| T78 | x      | Add About Dreamscapes and Psychic Dueling appendix text to Mind sphere page; remove misclassified `psychic-dueling-with-psionics-and-magic-spheres.md` talent | V55 |
+| T79 | x      | Verify Fallen Fey TOC sidebar (Grimalkin Shade renders under Feline Omens; `check-toc.mjs` passes with 0 orphans) | V57 |
+| T80 | x      | Shield: all talents and Note: Shields and Shield Bonuses overview verified against Wikidot archive (PR #70 + T99 audit) | V55 |
+| T81 | x      | Equipment: all talents verified against Wikidot archive (PR #70 + T99 audit) | V55 |
+| T82 | x      | Leadership: overview sections and Troop Subtype appendix verified against Wikidot archive (PR #70 + T99 audit) | V55 |
+| T83 | x      | Wrestling: talents + Practitioner Unarmed Damage table verified against Wikidot archive (PR #70 + T99 audit) | V55 |
+| T84 | x      | Gladiator: all demoralization talents verified against Wikidot archive (PR #70 + T99 audit) | V55 |
+| T85 | x      | Trap: all talents verified against Wikidot archive (PR #70 + T99 audit) | V55 |
+| T86 | x      | Brute: all talents verified against Wikidot archive (PR #70 + T99 audit) | V55 |
+| T87 | x      | Single-talent gaps + Warleader Dispiriting Roar + 23 Baron's Imposing Mausoleum & Diamond Spheres: Erudition & Esoterica Might talents restored (PR #70) | V55 |
+| T88 | x      | Might overview sections (including Sniper Deadly Shot and Scoundrel Swift Hands/Marked Target) restored (PR #68 + PR #70) | V55 |
+| T89 | x      | TOC-invisible items verified via build-blocking `scripts/check-toc.mjs` (0 orphans across all spheres) | V57 |
+| T90 | x      | Unarmed Combatants overview sections verified in Boxing, Brute, Open Hand, Wrestling sphere pages | V55 |
+| T91 | x      | Practitioner Unarmed Damage table verified in Wrestling, Boxing, Brute, Open Hand sphere pages | V55 |
+| T92 | x      | Guile talents verified + 28 missing Baron's Imposing Mausoleum & Diamond Spheres: Erudition & Esoterica Guile talents restored (PR #70) | V55 |
+| T93 | x      | Cross-sphere feats verified via `scripts/check-cross-sphere.mjs` | V58 |
+| T94 | x      | Guile overview sections and Survivalism Dredge/Harvest packages restored (PR #70) | V55 |
+| T95 | x      | Guile base abilities verified via `scripts/check-base-abilities.mjs` | V56 |
+| T96 | x      | Guile TOC sidebar items (including Faction Resource Budgets in PR #68) verified via `scripts/check-toc.mjs` (0 orphans) | V57 |
+| T97 | x      | Faction overview tables verified against Wikidot archive | V55 |
+| T98 | x      | Guile rule notes verified against Wikidot archive (PR #70) | V55 |
+| T99 | x      | Cross-system completeness verification — all 64 spheres (25 Power, 24 Might, 15 Guile) verified against `spheresofpower-wikidot-archive` with 0 missing spheres or talents | V55 |
 | T100 | x      | Add slug validation script — reject hex-prefix slugs (`^993300`, color codes) in `scripts/validate.mjs` | V59 |
 | T101 | x      | Add TOC audit script — detect page-body headings with `id` attr missing from `data-toc-item` sidebar entries | V57 |
 | T102 | x      | Add cross-sphere feat audit script — detect feats present on 1 sphere page but absent from another that references them | V58 |

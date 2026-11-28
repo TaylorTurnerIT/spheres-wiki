@@ -21,6 +21,22 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
     date: "2026-11-27",
     title:
+      "Full 64-Sphere Parity (Bear & Technomancy), 13 Core Classes, Guides & Content Filtering",
+    bannerText:
+      "Added Bear & Technomancy spheres (64/64 sphere parity), 13 Might/Guile/Champions core classes, getting-started guides, and live content preference filtering",
+    summary:
+      "Added the Bear sphere (28 talents) and Technomancy sphere (34 talents), 24 missing Spheres of Power talents, and 16 Power sphere feats to reach full 64-sphere Wikidot parity. Imported all 13 Might, Guile, and Champions core classes with 193 class features, published 9 Might/Guile/Champions getting-started guides and tradition pages, and wired saved content preferences across search, feats, tags, and sphere listings.",
+    links: [
+      { label: "Bear Sphere", href: "/power/bear/" },
+      { label: "Technomancy Sphere", href: "/power/technomancy/" },
+      { label: "Spheres of Might", href: "/might/" },
+      { label: "Champions of the Spheres", href: "/champions/" },
+      { label: "Content Preferences", href: "/preferences/" },
+    ],
+  },
+  {
+    date: "2026-11-27",
+    title:
       "Baron's Imposing Mausoleum & Diamond Spheres: Erudition & Esoterica",
     bannerText:
       "Added 51 Guile & Might talents (Baron's Imposing Mausoleum, Diamond Spheres: Erudition & Esoterica) · Restored Sniper/Scoundrel/Faction/Incanter rules",
