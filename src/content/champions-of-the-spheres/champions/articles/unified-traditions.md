@@ -123,7 +123,7 @@ Death knights command undead forces, often leading them from the front lines. Wh
 A packmother is a druid who learned the ways of magic through an adopted animal family. From this family, the caster learns the intricacies of nature. From the caster, the animals gain power beyond their own. Packmothers are considered part of the druidic tradition, and as such learn Druidic as a bonus language and gain +1 spell point, +1 per three levels gained in a casting class.
 
 **Bonus Combat Talents:**
-- **Beastmastery sphere** ((handle animal) package, Animal Companion
+- **Beastmastery sphere** ((handle animal) package, Animal Companion)
 - **Scout sphere**
 - **Variable:** Packmothers gain either Staff Mastery or Huntsman Training from the Equipment sphere.
 

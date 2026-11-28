@@ -15,7 +15,7 @@ A Heroic Advantage grants a bonus when you spend a hero point. If a Heroic Advan
 - **Adept's Action:** you treat your caster level as 5 higher for the purpose of determining the range and area of your magical abilities until the end of your next turn.
 - **Aerial Action (Su):** you gain a fly speed of 40 feet (good maneuverability) until the end of your next turn. In addition, when you spend the hero point, you may move up to your speed as a free action
 - **Ardent Action:** you may move up to your speed without provoking attack of opportunity or make a new saving throw against any ongoing effect they are currently suffering from that normally grants a saving throw using the original DC, even if you have already failed the initial save and would not normally be granted another. Poison and disease effects that can worsen on a failed saving throw do not count this saving throw as a failure when determining such effects if it is unsuccessful. 
-- **Argent Action (requires Guardian Sphere (challenge package):** you may use your challenge ability as a free action. If you have the Mass Challenge talent, you may use that talent as a free action.
+- **Argent Action (requires Guardian Sphere (challenge package)):** you may use your challenge ability as a free action. If you have the Mass Challenge talent, you may use that talent as a free action.
 - **Awesome Action:** Whenever you damage a target before the end of your next turn, that target takes a -2 penalty to AC and saving throws for 1 round.
 - **Deathly Action:** the next attack you make before the end of your next turn ignores all damage reduction, hardness, and energy resistance the target possesses
 - **Dimensional Action (Su):** You teleport up to 20 feet + 5 feet per 5 character levels.

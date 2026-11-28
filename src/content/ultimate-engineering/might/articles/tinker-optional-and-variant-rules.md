@@ -83,7 +83,7 @@ The creation cost to craft a permanent gizmo is half the price of the gizmo in g
 
 Permanent gizmos can still become depleted, destroyed, or otherwise unable to function. Permanent gizmos can be repaired and restored by a Tinker practitioner whose ranks in the associated skill + their practitioner modifier are equal to or greater than the permanent gizmo's gizmo level (i.e. a 10th level permanent gizmo could be maintained by a Tinker practitioner with 6 ranks in the associated skill and a practitioner modifier of 4). The Tinker practitioner must succeed at an associated skill check as part of restoring the gizmo.
 
-Subject to GM discretion, repairing a permanent gizmo that suffered damage may require more than general maintenance. Similar to repairing magic items, a damaged gizmo may require material components equal to half the cost to create the permanent gizmo multiplied by the percentage of hit points missing. For example, if a damaged gizmo is only missing 20% of its hit points, the material components required would be 20% of the crafting price of the gizmo).
+Subject to GM discretion, repairing a permanent gizmo that suffered damage may require more than general maintenance. Similar to repairing magic items, a damaged gizmo may require material components equal to half the cost to create the permanent gizmo multiplied by the percentage of hit points missing. For example, if a damaged gizmo is only missing 20% of its hit points, the material components required would be 20% of the crafting price of the gizmo.
 
 #### Spheres of Guile
 

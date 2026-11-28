@@ -201,7 +201,7 @@ Any creature attempting to activate or use the battery use ability of a gizmo yo
 *Your gizmos are a combination of living parts and machinery, whether that is cell cultures, plant material, or miniaturized creatures which help power and operate the gizmo.*
 
 Gizmos you craft are considered to be living creatures and objects, simultaneously (referred to as “living gizmos”). Living gizmos maintain the benefits of being an object, and are still treated as objects, but also gain the following properties:
-- Living gizmos gizmos gain a Strength, Dexterity, and Constitution score of 10 (unless the gizmo already possesses that ability score, in which case that ability score is unmodified).
+- Living gizmos gain a Strength, Dexterity, and Constitution score of 10 (unless the gizmo already possesses that ability score, in which case that ability score is unmodified).
 - Living gizmos are treated as having 0 Hit Dice for the purposes of other effects (unless they would gain them normally, like a *mechanoid*).
 - Effects that affect or target your gizmos treat the gizmo as a living creature only if they would be disadvantageous to the gizmo. Damaging effects still treat a living gizmo as an object for the purposes of its hardness, etc. This does not cause an effect that would only target objects to fail, but does allow effects that could only target living creatures to succeed (if it would be harmful to the gizmo).
 - Your gizmos need to breathe, eat, and sleep, as a normal living creature does. A gizmo can “eat” by consuming a battery gizmo, or other suitable food subject to GM discretion (as some living gizmos may be more primitively capable than others).
@@ -399,7 +399,7 @@ The sample traditions in this section are separated into “common” and “exo
 
 *Your standard fare in the cyber-concrete jungle, this highly advanced technological equipment is exceedingly versatile and reliable, but relies on expensive and specialized material-science and facilities to create and maintain. - Contributed in part by Zephyrm, DDS Community.*
 
-**Drawbacks**: Damage Vulnerability (electric), Double Major (Knowledge (engineering), Expensive Craft (electronics-grade metals), Explosive Instability (electric).
+**Drawbacks**: Damage Vulnerability (electric), Double Major (Knowledge (engineering)), Expensive Craft (electronics-grade metals), Explosive Instability (electric).
 **Boons**: +1 gizmo limit, +1.5 gizmo limit per rank in the associated skill.
 **Associated Skill**: Craft (electronics).
 **Suggested Package Bans**: None.

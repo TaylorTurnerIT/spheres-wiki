@@ -11,4 +11,4 @@ At 9th level, whenever the shadowsinger uses the shadow whisper cantata masterpi
 
 At 15th level, the shadowsinger may adjust the *gloom* as a free action (but no more than once each round per parameter). In addition, the *gloom* created by the shadow whisper cantata may lower the light level up to 4 steps (to supernatural darkness).
 
-**Author's Note:** See DRS Bardic Masterpieces for the shadow whisper cantata masterpiece).
+**Author's Note:** See DRS Bardic Masterpieces for the shadow whisper cantata masterpiece.

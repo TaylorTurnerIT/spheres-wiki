@@ -8,7 +8,7 @@ tags: ["manipulation"]
 
 As a full-round action, you may spend two spell points and attempt to control an opponent within range of your manipulate. They are permitted a Will save to resist this effect, otherwise you begin to wrestle for control over that creature's magical powers.
 
-At the start of each of your turns, your target must succeed at a Will save. If the target fails their Will save, you can can force the target to cast any sphere effect you know they are capable of utilizing (such as through the Analyze Caster feat) by taking the same type of action that sphere effect requires, although you must pay any spell points required to use that sphere effect, and utilize the target's casting tradition and caster level. Forcing a creature to use a sphere effect is a mindaffecting compulsion effect.
+At the start of each of your turns, your target must succeed at a Will save. If the target fails their Will save, you can force the target to cast any sphere effect you know they are capable of utilizing (such as through the Analyze Caster feat) by taking the same type of action that sphere effect requires, although you must pay any spell points required to use that sphere effect, and utilize the target's casting tradition and caster level. Forcing a creature to use a sphere effect is a mindaffecting compulsion effect.
 
 This talent's effects last for 1 round per caster level. Creatures suffering from this effect can spend a full-round action to attempt a magic skill check against you to end the effect early, gaining a +1 bonus to the check for every round they have attempted this check.
 

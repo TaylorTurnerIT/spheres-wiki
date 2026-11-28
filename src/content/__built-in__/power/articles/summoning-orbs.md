@@ -521,7 +521,7 @@ CN Small undead (halfling, extraplanar)
 **Space** 5 ft.; **Reach** 5 ft.
 
 **Martial**
-**Tradition** Ninjutsu (Equipment sphere: Finesse Fighting, Monk Weapon Training; Scoundrel sphere; Scout sphere; **PAM** Wis
+**Tradition** Ninjutsu (Equipment sphere: Finesse Fighting, Monk Weapon Training; Scoundrel sphere; Scout sphere); **PAM** Wis
 **Equipment Sphere** - **DC** 11, **Talents** Finesse Fighting, Monk Weapon Training
  . discipline (proficient w/ all weapons with the monk special feature)
  . finesse fighting (use Dex instead of Str for attack rolls)
@@ -564,7 +564,7 @@ CN Small undead (halfling, extraplanar)
 **Space** 5 ft.; **Reach** 5 ft.
 
 **Martial**
-**Tradition** Ninjutsu (Equipment sphere: Finesse Fighting, Monk Weapon Training; Scoundrel sphere; Scout sphere; **PAM** Wis
+**Tradition** Ninjutsu (Equipment sphere: Finesse Fighting, Monk Weapon Training; Scoundrel sphere; Scout sphere); **PAM** Wis
 **Equipment Sphere** - **DC** 14, **Talents** Finesse Fighting, Monk Weapon Training
  . discipline (proficient w/ all weapons with the monk special feature)
  . finesse fighting (use Dex instead of Str for attack rolls)
@@ -607,7 +607,7 @@ CN Small undead (halfling, extraplanar)
 **Space** 5 ft.; **Reach** 5 ft.
 
 **Martial**
-**Tradition** Ninjutsu (Equipment sphere: Finesse Fighting, Monk Weapon Training; Scoundrel sphere; Scout sphere; **PAM** Wis
+**Tradition** Ninjutsu (Equipment sphere: Finesse Fighting, Monk Weapon Training; Scoundrel sphere; Scout sphere); **PAM** Wis
 **Equipment Sphere** - **DC** 17, **Talents** Finesse Fighting, Monk Weapon Training
  . discipline (proficient w/ all weapons with the monk special feature)
  . finesse fighting (use Dex instead of Str for attack rolls)
