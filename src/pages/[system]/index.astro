@@ -68,6 +68,23 @@ const classDescs: Record<string, string> = {
   'incanter':     'Not so much a class as a toolkit — trades class abilities for more Magic Talents and casting-focused feats than anyone else.',
   'soul-weaver':  'An expert in the use of Life and Death, with a particular emphasis on summoning and bolstering the spirits of the dead.',
   'thaumaturge':  'A dedicated specialist — knows fewer Magic Talents but can enhance and break the limits of what they focus on.',
+  // Spheres of Might
+  'armiger':      'A full-BAB weapon master who bonds with customized weapons to switch fighting styles on the fly.',
+  'blacksmith':   'A master crafter and frontline warrior who maintains party gear and shatters foes with Thunderous Blows.',
+  'commander':    'A battlefield tactician who leads allies with Warleader shouts, enhanced tactics, and coordinated commands.',
+  'conscript':    'The ultimate martial toolkit — trades class features for unmatched Combat Talents, bonus feats, and Combat Specializations.',
+  'scholar':      'An intellect-driven specialist using Alchemy, Scout, Material Impositions, and Scholar\'s Knacks to solve problems.',
+  'sentinel':     'A heavy-armored defender using the Guardian sphere, challenges, and resilience to anchor the front line.',
+  'striker':      'A mobile unarmed brawler who builds and spends Tension on explosive combos and Striker Arts.',
+  'technician':   'An inventive gadgeteer who builds traps, contraptions, and custom Inventions to reshape encounters.',
+  // Spheres of Guile
+  'courser':      'A relentless wilderness tracker and forager who blends martial mobility with Survivalism and ventures.',
+  'envoy':        'A Virtuoso speaker who sways social encounters and weakens foes with Dispiriting Words and Fortes.',
+  'professional': 'A versatile master of craft and trade who adapts to any challenge through specialized Professional Methods.',
+  // Champions of the Spheres
+  'prodigy':      'A flexible martial-magical genius who chains Openers, Links, and Finishers into devastating Sequences.',
+  'sage':         'An unarmored ki master who channels Esoteric Training and Style Talents into mystic blasts and strikes.',
+  'troubadour':   'A master of Personas who shifts identities, talents, and roles to fit combat or social intrigue.',
 };
 
 const classTiers = [
@@ -252,6 +269,7 @@ const cards = [
                     <div class="class-item-header">
                       <span class="class-item-name">{c.name}</span>
                     </div>
+                    {classDescs[c.id] && <p class="class-item-desc">{classDescs[c.id]}</p>}
                   </a>
                 ))}
               </div>
