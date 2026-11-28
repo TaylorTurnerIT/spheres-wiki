@@ -13,6 +13,8 @@ interface Props {
   article: ArticleEntry;
   book?: BookMeta;
   description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
   headings?: RenderedHeading[];
   showToc?: boolean;
 }
@@ -21,6 +23,8 @@ const {
   article,
   book,
   description,
+  canonicalPath,
+  noindex = false,
   headings = [],
   showToc = true,
 } = Astro.props;
@@ -30,9 +34,18 @@ const sys = article.system;
 const sysLabel = sys ? SYSTEMS[sys as keyof typeof SYSTEMS]?.label : undefined;
 
 const tocItems = showToc ? buildTocTree(headings) : [];
+const pageDescription =
+  description ??
+  `${article.name}${sysLabel ? ` — ${sysLabel}` : ""} reference article on Spheres Wiki.`;
 ---
 
-<WikiPage title={article.name} description={description} activeNamespace={sys}>
+<WikiPage
+  title={`${article.name} — Spheres Wiki`}
+  description={pageDescription}
+  canonicalPath={canonicalPath}
+  noindex={noindex}
+  activeNamespace={sys}
+>
   <div class="article-header">
     <Breadcrumb
       crumbs={[

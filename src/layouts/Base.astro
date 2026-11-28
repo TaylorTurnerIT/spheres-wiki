@@ -9,19 +9,27 @@ import "@/styles/fonts.css";
 
 import cinzel700 from '@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?url';
 import crimson400 from '@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2?url';
-import crimson400Italic from '@fontsource/crimson-text/files/crimson-text-latin-400-italic.woff2?url';
 import crimson600 from '@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2?url';
-import crimson600Italic from '@fontsource/crimson-text/files/crimson-text-latin-600-italic.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: string;
 }
 
 const {
   title = "Spheres of Power Wiki",
-  description = "A quick reference site for the Spheres system.",
+  description = "Fast, searchable reference wiki for Drop Dead Studios' Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres.",
+  canonicalPath,
+  noindex = false,
+  ogType = "website",
 } = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
+const canonicalPathname = canonicalPath ? url(canonicalPath) : Astro.url.pathname;
+const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -30,14 +38,22 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <link rel="shortcut icon" href={url("/favicon.ico")} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Spheres Wiki" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={crimson400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={crimson400Italic} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={crimson600} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={crimson600Italic} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <ClientRouter />
     <style is:inline>

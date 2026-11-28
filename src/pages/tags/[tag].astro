@@ -60,7 +60,11 @@ const headGroups = groups.map((group) => {
 });
 ---
 
-<WikiPage title={`${tag.label} — Tags — Spheres Wiki`} pagefindIgnore={true}>
+<WikiPage
+  title={`${tag.label} — Tags — Spheres Wiki`}
+  description={`Entries tagged ${tag.label} on Spheres Wiki (${totalRows} tagged entries).`}
+  pagefindIgnore={true}
+>
   <Breadcrumb crumbs={[
     { label: "Home", href: url("/") },
     { label: "Tags", href: url("/tags/") },

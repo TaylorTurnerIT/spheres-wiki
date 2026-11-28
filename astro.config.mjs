@@ -30,6 +30,13 @@ const yamlPlugin = {
 
 const siteBase = "/spheres-wiki/";
 
+const SITEMAP_EXCLUDED_PATTERNS = [
+  /\/casting-traditions\/tabs\//,
+  /\/404(?:\.html|\/)?$/,
+  /\/power\/articles\/using-spheres-of-power\/?$/,
+  /\/power\/articles\/how-to-build-spherecaster\/?$/,
+];
+
 export default defineConfig({
   site: "https://taylorturnerit.github.io",
   base: siteBase,
@@ -49,7 +56,12 @@ export default defineConfig({
       ],
     }),
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !SITEMAP_EXCLUDED_PATTERNS.some((pattern) => pattern.test(page)),
+    }),
+  ],
   // CONCURRENCY NOTE: parallel page rendering — raise if build machine has more cores.
   // getStaticPaths() runs once per page file; concurrency controls simultaneous page renders.
   // Keep experimental.incrementalBuild off: Astro disables it whenever concurrency > 1,

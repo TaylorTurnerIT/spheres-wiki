@@ -153,6 +153,98 @@ function outputPath(route) {
   return path.join(distDir, route.slice(1), "index.html");
 }
 
+function assertHtmlContains(relPath, patterns, failures) {
+  const fullPath = path.join(distDir, relPath);
+  if (!fs.existsSync(fullPath)) {
+    failures.push(`Missing expected output file: ${relPath}`);
+    return;
+  }
+  const html = fs.readFileSync(fullPath, "utf8");
+  for (const [label, pattern] of patterns) {
+    if (!pattern.test(html)) {
+      failures.push(`${relPath} failed check: ${label}`);
+    }
+  }
+}
+
+function checkSitemapExclusions(failures) {
+  const sitemapFiles = fs
+    .readdirSync(distDir)
+    .filter((name) => /^sitemap-\d+\.xml$/.test(name));
+  if (sitemapFiles.length === 0) {
+    failures.push("No generated sitemap-*.xml file found in dist/");
+    return;
+  }
+  const combined = sitemapFiles
+    .map((file) => fs.readFileSync(path.join(distDir, file), "utf8"))
+    .join("\n");
+  const forbidden = [
+    "/casting-traditions/tabs/",
+    "/power/articles/using-spheres-of-power/",
+    "/power/articles/how-to-build-spherecaster/",
+    "/404",
+  ];
+  for (const needle of forbidden) {
+    if (combined.includes(needle)) {
+      failures.push(
+        `Sitemap must exclude non-canonical/fragment URL: ${needle}`,
+      );
+    }
+  }
+}
+
+function checkSeoAndFragmentOutput() {
+  const failures = [];
+  const siteBase = "https://taylorturnerit.github.io/spheres-wiki";
+  assertHtmlContains(
+    "index.html",
+    [
+      [
+        "canonical URL with base path",
+        new RegExp(`<link rel="canonical" href="${siteBase}/"`),
+      ],
+      ["og:url", new RegExp(`<meta property="og:url" content="${siteBase}/"`)],
+      ["meta description", /<meta name="description" content="[^"]+"/],
+    ],
+    failures,
+  );
+  assertHtmlContains(
+    "power/articles/using-spheres-of-power/index.html",
+    [
+      [
+        "canonical points to /power/using-spheres-of-power/",
+        new RegExp(
+          `<link rel="canonical" href="${siteBase}/power/using-spheres-of-power/"`,
+        ),
+      ],
+      [
+        "noindex on alias route",
+        /<meta name="robots" content="noindex, follow"/,
+      ],
+    ],
+    failures,
+  );
+  assertHtmlContains(
+    "power/casting-traditions/tabs/general-drawbacks/index.html",
+    [
+      [
+        "noindex, nofollow on fragment",
+        /<meta name="robots" content="noindex, nofollow"/,
+      ],
+      [
+        "canonical points to casting-traditions#general-drawbacks",
+        new RegExp(
+          `<link rel="canonical" href="${siteBase}/power/casting-traditions/#general-drawbacks"`,
+        ),
+      ],
+      ["data-tab-fragment container", /data-tab-fragment/],
+    ],
+    failures,
+  );
+  checkSitemapExclusions(failures);
+  return failures;
+}
+
 if (!fs.existsSync(distDir)) {
   throw new Error("dist/ is missing; run astro build before the route check");
 }
@@ -175,12 +267,23 @@ for (const { entry } of assignSystemUniqueIds(records)) {
   }
 }
 
-if (missing.length > 0) {
-  console.error(
-    `Content route check failed: ${missing.length} missing route(s).`,
-  );
-  for (const item of missing.slice(0, 200)) console.error(`- ${item}`);
+const seoFailures = checkSeoAndFragmentOutput();
+if (missing.length > 0 || seoFailures.length > 0) {
+  if (missing.length > 0) {
+    console.error(
+      `Content route check failed: ${missing.length} missing route(s).`,
+    );
+    for (const item of missing.slice(0, 200)) console.error(`- ${item}`);
+  }
+  if (seoFailures.length > 0) {
+    console.error(
+      `SEO and fragment output check failed: ${seoFailures.length} issue(s).`,
+    );
+    for (const item of seoFailures) console.error(`- ${item}`);
+  }
   process.exit(1);
 }
 
-console.log(`Content route check passed for ${records.length} entries.`);
+console.log(
+  `Content route and SEO checks passed for ${records.length} entries.`,
+);
