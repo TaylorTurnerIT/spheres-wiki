@@ -53,6 +53,7 @@ describe("wikidot-archive deterministic converter", () => {
       "[[tabview]]",
       "[[tab Abilities]]",
       "++ Tier 1",
+      "++++* Unnumbered Heading",
       "||~ Name ||~ Effect ||",
       "|| Surge || Add 1d6 ||",
       '[[collapsible show="+ Details"]]',
@@ -70,6 +71,8 @@ describe("wikidot-archive deterministic converter", () => {
     expect(converted).toContain("\n\n---\n\n");
     expect(converted).toContain("### Abilities");
     expect(converted).toContain("### Tier 1");
+    expect(converted).toContain("##### Unnumbered Heading");
+    expect(converted).not.toContain("++++*");
     expect(converted).toContain("| Name | Effect |");
     expect(converted).toContain("<details>\n<summary>Details</summary>");
     expect(converted).toContain("- Bullet item");
