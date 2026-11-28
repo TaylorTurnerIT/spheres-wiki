@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
+import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
 import { FEAT_CATEGORY_SOURCE_MANIFEST } from "./lib/feat-category-sources.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -62,10 +63,12 @@ let hasError = false;
 let checked = 0;
 
 for (const filePath of markdownFiles(contentDir)) {
+  const relativePath = path.relative(contentDir, filePath);
+  const systemSegment = relativePath.split(path.sep)[1];
+  if (STAGED_SYSTEMS.has(systemSegment)) continue;
   const frontmatter = readFrontmatter(filePath);
   if (frontmatter?.featCategory !== true) continue;
   checked++;
-  const relativePath = path.relative(contentDir, filePath);
 
   if (hasPlaceholderDescription(frontmatter.description)) {
     const source = DESCRIPTION_SOURCES[frontmatter.id] ?? "unmapped source";

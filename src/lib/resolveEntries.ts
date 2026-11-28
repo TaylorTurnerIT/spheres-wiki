@@ -7,6 +7,7 @@ import {
   type IdentityRecord,
 } from "./entryIdentity";
 import { normalizeEntryData } from "./entryNormalization";
+import { STAGED_SYSTEMS } from "./inferFromPath";
 import { systemIdKey } from "./systems";
 import type {
   AnyEntry,
@@ -35,10 +36,14 @@ type RawTagEntry = {
   priority: number;
   description: string;
   featCategory?: boolean;
-  system?: "power" | "might" | "guile" | "champions";
+  system?: string;
   sphere?: string;
   hidden?: boolean;
 };
+
+function isStagedSystem(system: string | undefined): boolean {
+  return system !== undefined && STAGED_SYSTEMS.has(system);
+}
 
 // ── Typed-map dispatch ───────────────────────────────────────────────────────
 
@@ -196,13 +201,15 @@ export function buildResolvedMaps(
   }>,
 ): ResolvedMaps {
   const records: IdentityRecord<AnyEntry>[] = books.flatMap((book) =>
-    book.entries.map((entry, sourceIndex) => ({
-      sourceBook: book.slug,
-      sourceBookTitle: book.sourceBookTitle,
-      publishedDate: book.publishedDate,
-      sourceIndex,
-      entry,
-    })),
+    book.entries
+      .filter((entry) => !isStagedSystem(entry.system))
+      .map((entry, sourceIndex) => ({
+        sourceBook: book.slug,
+        sourceBookTitle: book.sourceBookTitle,
+        publishedDate: book.publishedDate,
+        sourceIndex,
+        entry,
+      })),
   );
 
   return buildResolvedMapsFromAssigned(assignSystemUniqueIds(records));
@@ -392,6 +399,7 @@ function processBookEntries(
     if (!normalized) continue;
 
     if (normalized.kind === "tag") {
+      if (isStagedSystem(normalized.tag.system)) continue;
       tagEntries.push(normalized.tag);
       tagCollEntries.push([
         contentEntryKey("tag", undefined, normalized.tag.id),
@@ -400,6 +408,7 @@ function processBookEntries(
       continue;
     }
 
+    if (isStagedSystem(normalized.record.entry.system)) continue;
     contentRecords.push(normalized.record);
   }
 

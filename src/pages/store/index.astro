@@ -15,7 +15,7 @@ import {
 } from '@/lib/bookCuration';
 import type { BookMeta } from '@/lib/types';
 const { bookMetaMap } = await resolveEntries();
-const allBooks = [...bookMetaMap.values()];
+const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 
 // Featured Core Books (with "Coming Soon" placeholders for missing)
 type FeaturedBook = BookMeta & { isComingSoon?: boolean };

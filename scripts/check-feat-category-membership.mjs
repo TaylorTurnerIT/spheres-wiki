@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
 import {
   loadFeatCategoryTagMeta,
   loadFeatEntries,
@@ -17,7 +18,9 @@ const expectedMembership = JSON.parse(
 );
 
 const tagMeta = loadFeatCategoryTagMeta();
-const feats = loadFeatEntries();
+const feats = loadFeatEntries().filter(
+  (feat) => !STAGED_SYSTEMS.has(feat.system),
+);
 
 let hasError = false;
 

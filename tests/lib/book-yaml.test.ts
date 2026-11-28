@@ -10,6 +10,7 @@ const REQUIRED_FIELDS = [
   "price",
   "buyUrl",
 ] as const;
+const STAGED_REQUIRED_FIELDS = ["title", "publisher"] as const;
 const EPOCH_DATE = "1970-01-01";
 // Price must match $_.__ format (dollar + digits + dot + two digits). PLACEHOLDER is not acceptable.
 const PRICE_RE = /^\$\d+\.\d{2}$/;
@@ -39,6 +40,20 @@ function loadBookYaml(book: string): Record<string, unknown> | null {
 
 const sourceBooks = getSourceBookDirs();
 
+function findCoverViolation(
+  book: string,
+  cover: string,
+  coversDir: string,
+): string | null {
+  if (/^(?:https?:)?\/\//.test(cover)) {
+    return `${book}: coverImage="${cover}" (cannot be a hotlink)`;
+  }
+  if (!fs.existsSync(path.join(coversDir, cover))) {
+    return `${book}: coverImage="${cover}" (file does not exist in src/assets/covers/)`;
+  }
+  return null;
+}
+
 describe("_book.yaml validation", () => {
   it("every source book directory has a _book.yaml", () => {
     const missing = sourceBooks.filter(
@@ -54,7 +69,9 @@ describe("_book.yaml validation", () => {
     for (const book of sourceBooks) {
       const data = loadBookYaml(book);
       if (!data) continue;
-      for (const field of REQUIRED_FIELDS) {
+      const fields =
+        data.staged === true ? STAGED_REQUIRED_FIELDS : REQUIRED_FIELDS;
+      for (const field of fields) {
         const val = data[field];
         if (val === undefined || String(val).trim() === "") {
           violations.push(`${book}: "${field}" is empty or missing`);
@@ -68,11 +85,11 @@ describe("_book.yaml validation", () => {
     }
   });
 
-  it("no _book.yaml uses epoch date placeholder (1970-01-01)", () => {
+  it("no live _book.yaml uses epoch date placeholder (1970-01-01)", () => {
     const violations: string[] = [];
     for (const book of sourceBooks) {
       const data = loadBookYaml(book);
-      if (!data) continue;
+      if (!data || data.staged === true) continue;
       if (String(data.publishedDate ?? "") === EPOCH_DATE) {
         violations.push(book);
       }
@@ -82,11 +99,11 @@ describe("_book.yaml validation", () => {
     }
   });
 
-  it("no _book.yaml uses PLACEHOLDER for price — must be $_.__ format", () => {
+  it("no live _book.yaml uses PLACEHOLDER for price — must be $_.__ format", () => {
     const violations: string[] = [];
     for (const book of sourceBooks) {
       const data = loadBookYaml(book);
-      if (!data) continue;
+      if (!data || data.staged === true) continue;
       const price = String(data.price ?? "");
       if (price === "PLACEHOLDER" || !PRICE_RE.test(price)) {
         violations.push(
@@ -100,29 +117,14 @@ describe("_book.yaml validation", () => {
   });
 
   it("coverImage must be a local file and must exist in src/assets/covers/", () => {
-    const violations: string[] = [];
     const coversDir = path.resolve(__dirname, "../../src/assets/covers");
-    for (const book of sourceBooks) {
-      const data = loadBookYaml(book);
-      if (!data) continue;
-      const cover = String(data.coverImage ?? "").trim();
-      if (!cover || cover === "undefined") continue;
-
-      if (
-        cover.startsWith("http://") ||
-        cover.startsWith("https://") ||
-        cover.startsWith("//")
-      ) {
-        violations.push(`${book}: coverImage="${cover}" (cannot be a hotlink)`);
-        continue;
-      }
-
-      if (!fs.existsSync(path.join(coversDir, cover))) {
-        violations.push(
-          `${book}: coverImage="${cover}" (file does not exist in src/assets/covers/)`,
-        );
-      }
-    }
+    const violations = sourceBooks
+      .map((book) => {
+        const cover = String(loadBookYaml(book)?.coverImage ?? "").trim();
+        if (!cover || cover === "undefined") return null;
+        return findCoverViolation(book, cover, coversDir);
+      })
+      .filter((item): item is string => item !== null);
     if (violations.length > 0) {
       expect.fail(`Invalid coverImage in:\n  ${violations.join("\n  ")}`);
     }
