@@ -1,0 +1,49 @@
+---
+id: "wunderkind"
+name: "Wunderkind"
+className: fey-adept
+tags: []
+---
+
+**Wiki Note:** This archetype is from Worlds of Power, and is not part of the normal options available to Spherecasters. Some of its formatting has been updated for consistency. In addition, it is different enough from the base version that it is effectively an Alternate Class, rather than an Archetype, so GMs are encouraged to thoroughly read it and ensure they know how it works prior to permitting it in their games.
+
+The Wunderkind are even closer to the fey realm than most of their kind - although whether this is a blessing or a curse depends on who you ask...
+
+### Class Features
+
+**Table: The Wunderkind**
+
+| Level | Base Attack Bonus | Fort Save | Ref Save | Will Save | Special | Base Caster Level | Talents |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1st | +0 | +0 | +0 | +2 | Casting, Spell pool, Emotive Magic, Fey Aura, Persistent Illusions | +1 | 1 (+2) |
+| 2nd | +1 | +0 | +0 | +3 | Fey Will | +2 | 2 |
+| 3rd | +1 | +1 | +1 | +3 | Emotion | +3 | 3 |
+| 4th | +2 | +1 | +1 | +4 | The Sight (1/day) | +4 | 4 |
+| 5th | +2 | +1 | +1 | +4 | Emotion | +5 | 5 |
+| 6th | +3 | +2 | +2 | +5 | Mingling Realities | +6 | 6 |
+| 7th | +3 | +2 | +2 | +5 | Emotion | +7 | 7 |
+| 8th | +4 | +2 | +2 | +6 | The Sight (2/day) | +8 | 8 |
+| 9th | +4 | +3 | +3 | +6 | Emotion | +9 | 9 |
+| 10th | +5 | +3 | +3 | +7 | Fey Step | +10 | 10 |
+| 11th | +5 | +3 | +3 | +7 | Emotion | +11 | 11 |
+| 12th | +6/1 | +4 | +4 | +8 | Mingling Realities (improved), The Sight (3/day) | +12 | 12 |
+| 13th | +6/1 | +4 | +4 | +8 | Emotion | +13 | 13 |
+| 14th | +7/2 | +4 | +4 | +9 | Fey Resistance | +14 | 14 |
+| 15th | +7/2 | +5 | +5 | +9 | Emotion | +15 | 15 |
+| 16th | +8/3 | +5 | +5 | +10 | The Sight (4/day) | +16 | 16 |
+| 17th | +8/3 | +5 | +5 | +10 | Emotion | +17 | 17 |
+| 18th | +9/4 | +6 | +6 | +11 | Mingling Realities (improved) | +18 | 18 |
+| 19th | +9/4 | +6 | +6 | +11 | Master of Emotion | +19 | 19 |
+| 20th | +10/5 | +6 | +6 | +12 | Taken by the Fey, Permanent Illusions, The Sight 5/day | +20 | 20 |
+
+**Alignment:** Any
+
+**Hit Die:** d8
+
+**Starting Wealth:** 3d6 x 10 gp (Average 105 gp) In addition, each character begins with an outfit worth 10 gp or less.
+
+**Class Skills:** The wunderkind's class skills are Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Fly (Dex), Intimidate (Cha), Knowledge (Arcana; Int), Knowledge (Geography; Int), Knowledge (Local; Int), Knowledge (Nature; Int), Knowledge (Nobility; Int), Perform (Cha), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int).
+
+**Skill Ranks Per Level:** 4 + Int modifier
+
+**Weapon and Armor Proficiency:** The wunderkinder is proficient with simple weapons and light armor.
