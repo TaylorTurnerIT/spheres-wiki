@@ -118,7 +118,11 @@ function renderSsrCard(entry: ManifestEntry): string {
 const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).join(' ');
 ---
 <!-- fallow-ignore-next-line complexity -->
-<WikiPage title="Search — Spheres Wiki" pagefindIgnore={true}>
+<WikiPage
+  title="Search — Spheres Wiki"
+  description="Search spheres, talents, feats, classes, archetypes, and rules articles across Spheres of Power, Might, Guile, and Champions."
+  pagefindIgnore={true}
+>
 
   <h1 class="page-title">Search</h1>
   <hr class="page-title-rule" />

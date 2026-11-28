@@ -80,7 +80,11 @@ const sphereGroups = [...sphereGroupMap.values()]
   .sort((a, b) => a.sphereName.localeCompare(b.sphereName));
 ---
 
-<WikiPage title="Tags — Spheres Wiki" pagefindIgnore={true}>
+<WikiPage
+  title="Tags — Spheres Wiki"
+  description="Browse every mechanical and thematic tag used across Spheres of Power, Might, Guile, and Champions."
+  pagefindIgnore={true}
+>
   <Breadcrumb crumbs={[
     { label: "Home", href: url("/") },
     { label: "Tags" },

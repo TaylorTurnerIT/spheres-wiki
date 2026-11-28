@@ -8,6 +8,13 @@ let cleanupTabsPage = () => {};
 let initializedContainers: HTMLElement[] = [];
 let activeTabsController: AbortController | null = null;
 
+function parseTabFragment(html: string): DocumentFragment {
+  const parsed = new DOMParser().parseFromString(html, "text/html");
+  const fragmentRoot = parsed.querySelector("[data-tab-fragment]");
+  const markup = fragmentRoot ? fragmentRoot.outerHTML : html;
+  return document.createRange().createContextualFragment(markup);
+}
+
 function createTabHydrator(signal: AbortSignal) {
   const contentLoads = new WeakMap<HTMLElement, Promise<void>>();
 
@@ -36,8 +43,7 @@ function createTabHydrator(signal: AbortSignal) {
       })
       .then((html) => {
         if (signal.aborted) return;
-        const fragment = document.createRange().createContextualFragment(html);
-        targetPanel.appendChild(fragment);
+        targetPanel.appendChild(parseTabFragment(html));
         for (const anchor of targetPanel.querySelectorAll<HTMLElement>(
           "[data-deferred-anchor-id]",
         )) {

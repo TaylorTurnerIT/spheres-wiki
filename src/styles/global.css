@@ -47,8 +47,18 @@ svg {
 }
 
 ::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-new(root),
+::view-transition-old(*),
+::view-transition-new(*) {
   mix-blend-mode: normal;
+}
+
+/* Synchronize theme switches so no element lags behind on hover/focus transitions (#56) */
+html[data-theme].theme-switching,
+html[data-theme].theme-switching *,
+html[data-theme].theme-switching *::before,
+html[data-theme].theme-switching *::after {
+  transition: none;
 }
 
 /* ── Skip navigation ────────────────────────────────────── */

@@ -46,7 +46,11 @@ const systemData = Object.keys(SYSTEMS).map(id => ({
   classes: [...classMap.values()].filter(c => c.system === id),
 }));
 ---
-<WikiPage title="Home — Spheres Wiki" pagefindIgnore={true}>
+<WikiPage
+  title="Home — Spheres Wiki"
+  description="Fast, searchable reference wiki for Drop Dead Studios' Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres."
+  pagefindIgnore={true}
+>
   <link
     rel="preload"
     as="image"

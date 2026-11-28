@@ -1,21 +1,98 @@
 ---
-import WikiPage from '@/layouts/WikiPage.astro';
-import { ANNOUNCEMENT } from '@/config/site';
+import WikiPage from "@/layouts/WikiPage.astro";
+import { ANNOUNCEMENT } from "@/config/site";
+import { CHANGELOG_ENTRIES } from "@/data/changelog";
+import { url } from "@/lib/url";
 ---
-<WikiPage title="Recent Changes — Spheres Wiki" pagefindIgnore={true}>
-
+<WikiPage
+  title="Recent Changes — Spheres Wiki"
+  description="Dated history of Spheres Wiki content additions, rules restorations, and site improvements."
+  pagefindIgnore={true}
+>
   <h1 class="page-title">Recent Changes</h1>
   <hr class="page-title-rule" />
 
   {ANNOUNCEMENT && (
     <div class="update-banner">
-      <strong>Latest Update:</strong> <Fragment set:html={ANNOUNCEMENT} />
+      <strong>Latest Update:</strong> {ANNOUNCEMENT}
     </div>
   )}
 
-  <div class="entry-description">
-    A detailed changelog will appear here once the site launches.
-    The announcement banner above reflects the most recent content additions.
-  </div>
+  <p class="entry-description">
+    Notable content additions, source-verified rules restorations, and site updates are listed below newest first.
+  </p>
 
+  <ol class="changelog-list">
+    {CHANGELOG_ENTRIES.map((entry) => (
+      <li class="changelog-entry">
+        <div class="changelog-entry-header">
+          <time class="changelog-date" datetime={entry.date}>{entry.date}</time>
+          <h2 class="changelog-title">{entry.title}</h2>
+        </div>
+        <p class="changelog-summary">{entry.summary}</p>
+        {entry.links.length > 0 && (
+          <ul class="changelog-links">
+            {entry.links.map((link) => (
+              <li>
+                <a href={url(link.href)} data-astro-prefetch="hover">{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
 </WikiPage>
+
+<style>
+  .changelog-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    margin-top: var(--sp-5);
+  }
+  .changelog-entry {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: var(--sp-4) var(--sp-5);
+  }
+  .changelog-entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-2);
+  }
+  .changelog-date {
+    font-family: var(--font-mono, monospace);
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    white-space: nowrap;
+  }
+  .changelog-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    color: var(--clr-heading);
+    margin: 0;
+  }
+  .changelog-summary {
+    margin: 0 0 var(--sp-3);
+    line-height: 1.6;
+  }
+  .changelog-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+  .changelog-links a {
+    color: var(--clr-brand);
+    text-decoration: none;
+  }
+  .changelog-links a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -39,12 +39,27 @@ if (![
 ].includes(slug)) {
   throw new Error(`Unknown casting tradition tab: ${slug}`);
 }
+const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
+const canonicalUrl = new URL(
+  `${url("/power/casting-traditions/")}#${slug}`,
+  siteOrigin,
+).toString();
 ---
-
-<div data-pagefind-ignore>
-  <CastingTraditionTab
-    slug={slug}
-    data={data}
-    hrefPrefix={url("/power/casting-traditions/")}
-  />
-</div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>Casting Traditions — {slug}</title>
+  </head>
+  <body>
+    <div data-tab-fragment data-pagefind-ignore>
+      <CastingTraditionTab
+        slug={slug}
+        data={data}
+        hrefPrefix={url("/power/casting-traditions/")}
+      />
+    </div>
+  </body>
+</html>
