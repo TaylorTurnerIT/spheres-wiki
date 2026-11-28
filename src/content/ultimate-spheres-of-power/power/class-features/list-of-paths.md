@@ -207,8 +207,8 @@ She may connect to multiple groups in the same dream (connecting to each separat
 **Path Grand Secrets:** A hedgewitch with the dreamwalker path adds the following grand secrets to those she can select:
 
 - **Dream Travel:** After successfully connecting the dreamwalker's dreamspace to a target, she may spend a spell point at any point during the merged dream to physically transfer her body through dreamspace. Her physical body teleports to an unoccupied space adjacent to the target, regardless of the distance between them or if the target is on another plane.
-- **Expansive Dreamscape:** For each 10-foot cube of your dreamspace, you instead gain 4 10-foot cubes which you may arrange however you wish. [**Source:** Baron's Secluded Library]
-- **Overnight Delivery:** If you have the dream travel grand secret, whenever you merge your dreamspace with the dream of another, you may transfer any items in your possession to a willing creature who you contacted in the dream, causing those items to appear around the dreamer when they wake up. [**Source:** Baron's Secluded Library]
+- **Expansive Dreamscape:** For each 10-foot cube of your dreamspace, you instead gain 4 10-foot cubes which you may arrange however you wish.
+- **Overnight Delivery:** If you have the dream travel grand secret, whenever you merge your dreamspace with the dream of another, you may transfer any items in your possession to a willing creature who you contacted in the dream, causing those items to appear around the dreamer when they wake up.
 - **Subjective Time:** The dreamwalker can adjust the effective time in her dreamspace, allowing experiences to occur faster or slower in the quasi-real space. Time in her dreamspace may either be doubled, allowing her to experience two rounds for every round in the real world, or halved, experiencing one round in dreamspace for every two rounds in the real world. She may adjust the effective time of her dreamspace when entering or part of the same standard action to adjust other traits of her dreamspace.
 
 **Path Mastery:** Merging the dreamwalker's dreamspace with a target's dreams no longer costs a spell point.
@@ -286,15 +286,15 @@ A hedgewitch can only have one target of studied combat at a time. This ability 
 - **Investigative Knack:** A font of inspiration can select an investigator talent, but cannot select any talents that require a class feature they do not have. She may select this secret multiple times, each time picking a new investigator talent.
 - **Prescient Dodger:** She gains the prescient dodger rogue talent, using her hedgewitch level in place of her rogue level. This stacks with any rogue levels she possesses. If the hedgewitch already has this rogue talent, she can select another rogue talent she qualifies for.
 - **Third Eye Wide Open:** The font of inspiration gains Expanded Divination as a bonus talent. Whenever she gains a new sphere, she may reselect her alternate divinations from this secret. She may select this secret multiple times.
-- **Web of Secrets:** The hedgewitch chooses a single agent conspiracy. She gains the web of secrets ability associated with that conspiracy. [LotS]
+- **Web of Secrets:** The hedgewitch chooses a single agent conspiracy. She gains the web of secrets ability associated with that conspiracy.
 
 **Path Grand Secrets:** A hedgewitch with the font of inspiration may also select from the following for grand secrets.
 
-- **Readied Plans:** The hedgewitch may reveal a plan as a move action rather than a full-round action. [LotS]
+- **Readied Plans:** The hedgewitch may reveal a plan as a move action rather than a full-round action.
 
 **Path Mastery:** The font of inspiration gains a +2 bonus to her casting ability score.
 
-### Fortune [SM—]
+### Fortune
 
 The fortuneteller reads the strands of fates and understands how to twist them to their advantage in a variety of scenarios.
 
@@ -413,7 +413,7 @@ At 17th level, she may change the effect of her poison to making the target slee
 
 **Path Mastery:** At 20th level, the herbalist's healing concoction always heals maximum hit points and her herbalist's poison deals maximum damage.
 
-### Lamentation [SA:BG]
+### Lamentation
 Lamenters glorify the passing of the dead, often holding strong feelings for those who have passed, or will soon pass. They have close relationships with banshees, gaining many of their powers in a unique form.
 
 **Class Skills:** Intimidate (Cha), Knowledge (religion) (Int), Perception (Wis).
@@ -531,12 +531,12 @@ At 17th level, she may gain the benefit of one magic talent as an immediate acti
 - **Bodily Possession (requires Spheres of Might):** The spiritualist may select combat talents in place of magic talents when channeling spirit allies.
 - **Extra Spirit:** The spiritualist increases the number of times she may channel spirit allies in a day by 2. If she cannot channel spirit allies, she may now do so 2 times per day. She may select this secret multiple times. The effects stack.
 - **Infuse Other:** As a standard action, she may touch a willing target and spend 2 uses of the spiritualism path power to grant knowledge of a magic talent to that ally for 1 minute. The target must possess the casting class feature and uses its own spell points and caster level if granted a magic talent. If you possess the Bodily Possession secret, you may grant a combat talent instead of a magic talent when using this ability.
-- **Skillful Possession:** The spiritualist may select skill talents in place of magic talents when channeling spirit allies. [LotS]
+- **Skillful Possession:** The spiritualist may select skill talents in place of magic talents when channeling spirit allies.
 - **Spiritualist Combatant:** Rather than gaining the benefits of a magic talent, she may use the spiritualism path power to grant herself a +1 dodge bonus to AC and a +1 circumstance bonus to attack rolls. She may increase these bonuses to +2 in place of two magic talents or +3 in place of three magic talents.
 
 **Path Mastery:** The spiritualist may channel spirit allies to gain the benefit of any number of magic talents as a swift action. Each magic talent selected counts toward her daily uses of this ability.
 
-### Technomancer [LG]
+### Technomancer
 
 Technomancers supplement unusual technologies with magic and ritual, restoring function and pattern where mechanical knowledge is sparse.
 
@@ -654,7 +654,7 @@ In addition, she gains access to the following deeds:
 
 **Path Mastery:** The temporal traveler's insights from different times and places let her see all manner of things from all manner of angles. She can take 20 on any Knowledge check, and may do so without spending any increased time.
 
-### Tinker [CotS]
+### Tinker
 You experiment with complex devices.
 
 **Class Skills:** Disable Device (Dex), Knowledge (dungeoneering) (Int), Knowledge (engineering) (Int)

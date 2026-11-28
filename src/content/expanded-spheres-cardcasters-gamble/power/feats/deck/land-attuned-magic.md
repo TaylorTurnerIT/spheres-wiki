@@ -15,8 +15,11 @@ summary: "Gain a +1 competence bonus to caster level with terrain-associated sph
 
 **Forest:** Alteration, Enhancement
 **Island or Sea:** Illusion, Mind
+
 **Mountain:** Destruction, War
+
 **Plains:** Life, Protection
+
 **Swamp:** Darkness, Death
 
 **Special:** If you possess the Card Casting drawback with Mana Pool, this feat counts as a Deck feat and any mana cards you have in play allow you to spend up 2 additional spell points on sphere effects associated with the terrain rather than just 1 additional spell point.

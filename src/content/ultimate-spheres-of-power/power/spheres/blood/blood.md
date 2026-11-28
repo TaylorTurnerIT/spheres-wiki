@@ -44,7 +44,7 @@ Blood loss is inflicted on the creature whose blood is manipulated by a blood ar
 
 A creature who cannot suffer blood loss cannot be the target of a blood art. Targets that gain immunity to bleed damage from their creature type, subtype, or a template cannot suffer blood loss. Creatures that gain immunity to bleed damage from other sources are susceptible to blood loss, but still benefit from their immunity against bleed damage. Some creatures that are normally immune to bleed damage but that frequently feed on blood may be susceptible to blood loss. Any creature that has used the blood drain universal monster ability in the previous hour or any creature composed largely of blood (such as a blood golem) may suffer blood loss. Other appropriate creatures may also suffer blood loss, at the GM’s discretion.
 
-----
+---
 
 ### Blood Arts 
 
@@ -76,6 +76,7 @@ Particularly hot conditions may reduce this time, while particularly cold ones m
 
 #### Blood Alchemy
 The blood of certain creatures can be used when crafting alchemical items to reduce the required material cost. By inflicting 1 point of Constitution damage on a willing or helpless creature of either the correct race or subtype, or that possesses the necessary ability, you may reduce the cost of crafting a single corresponding alchemical item by half. See the following table for suggestions on what races and types correspond to each alchemical item. Other races and items may be appropriate at the GM’s discretion.
+
 | Alchemical Item | Race or Creature | Creature Subtype | Universal Monster Ability |
 |---|---|---|---|
 | Acid flask | Oread | Earth | - |

@@ -13,4 +13,4 @@ You create a poultice that can be used as a standard action to heal yourself or 
 
 You can increase the Craft DC for this item in increments of 10; each time you do so you increase the healing granted by the salve by 5.
 
-<sup>**Note:** Salves can stop bleeding. Salves can't heal creatures that only regain hit points by repairs or spells such as *make whole* (mainly constructs/objects), but generally can heal undead and similar types of targets.</sup>
+**Note:** Salves can stop bleeding. Salves can't heal creatures that only regain hit points by repairs or spells such as *make whole* (mainly constructs/objects), but generally can heal undead and similar types of targets.

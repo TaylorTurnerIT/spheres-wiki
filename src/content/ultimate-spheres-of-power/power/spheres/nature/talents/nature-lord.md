@@ -11,4 +11,4 @@ When using a geomancing ability dependent on size (such as Affect Fire, Create F
 
 When using Freeze, you may affect twice as many equivalent Medium-sized creatures without affecting the thickness of the ice.
 
-**Author's Note:** You can apply this effect to each applicable effect. For example, if using the Create Nature talent to both Create Fire and Affect Fire, both abilities will receive the size increases from the Nature Lord talent
+**Author's Note:** You can apply this effect to each applicable effect. For example, if using the Create Nature talent to both Create Fire and Affect Fire, both abilities will receive the size increases from the Nature Lord talent.

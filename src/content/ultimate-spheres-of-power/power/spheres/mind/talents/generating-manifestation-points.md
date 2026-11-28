@@ -6,6 +6,7 @@ tags: []
 ---
 
 In addition to the normal methods of generating manifestation points, a psionic character may generate manifestation points using the following methods.
+
 * **Generating MP from Martial Focus:** As a free action, a combatant may expend martial focus to generate 3 MP.
 * **Generating MP from Martial Maneuvers:** As a free action, a combatant may expend a prepared maneuver to generate 3 MP.
 * **Generating MP from Outwitting:** As a free action, a combatant may outwit another combatant as a cost to generate 3 MP.

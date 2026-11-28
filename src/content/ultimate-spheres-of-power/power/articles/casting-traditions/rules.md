@@ -32,7 +32,7 @@ The first component of a casting tradition is its casting ability modifier: the 
 ## Drawbacks
 Do magic-users of this particular tradition need to gesture to invoke magic? Must they speak in a resounding voice? Do they require a special magical focus or magical components, or does their magic only affect animals? If the answer to any of these or other, similar question is ‘yes’, then that casting tradition would make use of a drawback.
 
-Drawbacks come in two varieties: general and sphere-specific. General drawbacks define the method by which a magic- user of that tradition creates magic, while sphere-specific drawbacks help define how that magic manifests. General drawbacks are always considered part of a casting tradition, and cannot be gained after character creation. Sphere-specific drawbacks, however, can be gained as part of a casting tradition, but can also be gained by a player at the time they gain a particular magic sphere.
+Drawbacks come in two varieties: general and sphere-specific. General drawbacks define the method by which a magic-user of that tradition creates magic, while sphere-specific drawbacks help define how that magic manifests. General drawbacks are always considered part of a casting tradition, and cannot be gained after character creation. Sphere-specific drawbacks, however, can be gained as part of a casting tradition, but can also be gained by a player at the time they gain a particular magic sphere.
 
 For example, the sample tradition “Lycanthrope” describes a caster who draws their power from a lycanthropic curse, and so contains the Lycanthropic Alteration sphere drawback, which limits the Alteration sphere to only being able to affect the caster alone. However, a character without the Lycanthrope tradition could still choose, upon gaining the Alteration sphere, to gain the Lycanthropic drawback to reflect that their particular caster only knows how to transform herself. In one case the drawback is a result of the casting tradition, in another case it is a voluntary limitation to reflect the caster’s focus, but both cases are equally viable for gaining that sphere-specific drawback.
 
@@ -43,7 +43,7 @@ In the core Pathfinder magic system this distinction is important when determini
 
 If a GM so desires, they may completely ignore magic type, or decide that every casting tradition must be either arcane, divine, or psychic in nature (and indeed, such distinctions are listed in the ‘standard traditions’ section below for ease of reference). Alternatively, they may invent their own magic types to reflect how magic works within their world (which could include arcane, divine, psychic, occult, primal, blood, draconic, etc.), or treat each custom tradition as if it were its own separate magic type. The choice, ultimately, is up to them.
 
-> ## Technology-Related Casting Drawbacks in Low Technology Settings [SUE]
+> ## Technology-Related Casting Drawbacks in Low Technology Settings
 > GMs are strongly recommended against using the casting tradition drawbacks from *Ultimate Engineering* in a setting where gizmos, mechanical machinery, or the progress of science are not common enough to cause one of these drawbacks to be relevant. If trying to use these casting tradition drawbacks where technology is infrequent, a GM could determine that masterwork metal objects (such as tools, weapons, etc.) and alchemical items (such as an alchemist’s fire) are treated as active Tinker sphere gizmos.
 
 ## Multiple Traditions

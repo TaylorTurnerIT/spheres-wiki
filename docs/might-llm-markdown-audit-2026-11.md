@@ -3,6 +3,7 @@
 **Date:** 2026-11-27
 **Scope:** All 1,435 Markdown files under `src/content/**/might/**/*.md` (24 spheres, feats, articles, and tags), audited in 6 parallel batches.
 **Result:** 110 verified findings (21 high, 43 medium, 46 low).
+**Remediation status (2026-11-27):** Fixed 19 of 21 high-severity, 42 of 43 medium-severity, and 31 of 46 low-severity findings across 73 Might files on branch `content/might-power-formatting-fixes`, and promoted permanent mechanical checks into `scripts/validate.mjs`. Remaining open items requiring Wikidot/source verification: `scoundrel.md` (missing `Marked Target` base ability), `sniper.md` (missing `Deadly Shot` base ability), `craft-ooze.md` (missing oozing vat item description), plus 15 minor low-severity items (bare parenthetical tag nouns in 6 talents, required `system: might` on `tags/practitioner.md` and `tags/monster.md`, and minor phrasing/period nits).
 
 | Severity | Count |
 | --- | ---: |

@@ -12,6 +12,7 @@ Once in Faerie, the travelers must locate a fairy ring that connects to a spot n
 Once the fairy ring has been reached, it may be opened by the same methods and passing through will deposit you near your target destination, with the distance determined by how successful you were in selecting it. See the below table:
 
 **Table 7.2 Distance from destination**
+
 | Destination Accuracy | Distance |
 | --- | --- |
 | Correctly Identified | 1d6 miles |
@@ -22,6 +23,7 @@ Once the fairy ring has been reached, it may be opened by the same methods and p
 Be aware that time travels differently in Faerie. Consult the following table to determine how much time has passed:
 
 **Table 7.3 Time Difference**
+
 | d10 Roll | Time |
 | --- | --- |
 | 1 | 1 day passed per hour in Faerie |

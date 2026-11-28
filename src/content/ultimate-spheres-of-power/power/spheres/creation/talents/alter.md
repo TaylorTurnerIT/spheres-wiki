@@ -8,6 +8,7 @@ tags: []
 Altering an object is a standard action and requires you to touch the object to be altered. Alter is subject to spell resistance. You cannot alter an animate target (such as a golem or animated object) and the object must be non-magical and unattended (not held, worn, or part of a creature's equipment). While some talents may affect these limitations, artifacts can never be altered.
 
 When you gain the Creation sphere, you may alter objects in the following ways:
+
 ### Create
 As a standard action, you may spend a spell point to create a non-magical, unattended object out of vegetable matter such as wood, hemp, or cotton in either your hand or an adjacent square. You may create objects with multiple materials, provided you can create all the materials required. Adamantine cannot be altered or created, except for the Repair and Destroy abilities. The object may be of equivalent size to one Small object per caster level (see chart below) and lasts as long as you continue to concentrate, to a maximum of 1 minute per caster level. When creating an object you may spend an additional spell point to allow that object to persist for 1 minute per caster level without concentration. A created object may be dismissed as a standard action.
 
@@ -127,5 +128,3 @@ A catch is any wall or covering larger than the target underneath it that is dro
 A net functions the same as the exotic weapon of the same name. A catch is similar to a net in that targets underneath it are entangled, but escaping a catch is as easy as moving out from underneath it, in addition to breaking it through dealing damage or making a Strength check.
 
 Cages, on the other hand, do not deal damage, but are also much harder to escape. While it is possible to box someone in with walls and a ceiling, if those walls are not at least 10 feet away from the target on all sides, the target is allowed a Reflex save to immediately move to the nearest unoccupied space on the outside of the cages. Creating a cage 1-inch thick that occupies the same space as a creature is considered the same as creating an object one size larger than the target creature. No matter how small a cage might be, a target may always make attack rolls and Strength checks unimpeded against any cage created around them (with the usual DC of 10 + the object's Hardness +1 per inch in the item's thickness), though the inside may be covered in spikes as a wall at the usual cost of increasing its effective size (or be coated in acid or other harmful materials if you possess the appropriate talents) to discourage such attacks and checks. Targets are not damaged by the material unless they make such attacks or checks.
-
----

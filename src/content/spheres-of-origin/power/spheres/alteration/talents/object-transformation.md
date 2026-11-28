@@ -6,10 +6,15 @@ tags: ["transformation"]
 ---
 
 **Limbs:** None
+
 **Speech:** No; **Hands:** No
+
 **Speed:** 20 ft. land speed
+
 **Natural weapons:** slam (primary, 1d6 Medium, 1d4 Small)
+
 **AC:** +2 natural armor bonus, +1 per 5 caster levels
+
 **Special:** Darkvision 60 ft. The target gains the appearance of a single simple object composed of vegetable matter such as wood, hemp, or cotton. The target retains its normal senses.
 
 If you spend an additional spell point when granting this form, the target gains hardness equal to either half your caster level or the hardness of the mimicked material, whichever is lower and a 25% ability to ignore critical hits and precision damage, which increases by 25% per 5 caster levels to a maximum of 100%.

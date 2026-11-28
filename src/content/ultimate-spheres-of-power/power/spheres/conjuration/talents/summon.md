@@ -65,11 +65,11 @@ Every companion comes with one of the following base forms, chosen by the caster
 | 40th | 30 | +30 | 30 | 15 | +15 | +17 | +10 | - |
 
 **Avian**
-**Size** Medium; **Speed** 20 ft., Fly 15 ft*. (average); **AC** +2 natural armor; **Saves** Fort (good), Ref (good), Will (bad); **Attack** Bite (primary, 1d4 Medium, 1d3 Small), 2 talons (primary, 1d4 Medium, 1d3 Small, creature must be airborne to use); **Str** 12, **Dex** 16, **Con** 13, **Int** 7, **Wis** 10, **Cha** 11
+**Size** Medium; **Speed** 20 ft., Fly 15 ft. (average)*; **AC** +2 natural armor; **Saves** Fort (good), Ref (good), Will (bad); **Attack** Bite (primary, 1d4 Medium, 1d3 Small), 2 talons (primary, 1d4 Medium, 1d3 Small, creature must be airborne to use); **Str** 12, **Dex** 16, **Con** 13, **Int** 7, **Wis** 10, **Cha** 11
 
 Avian creatures are birds and bird-like magical beasts and outsiders. An avian companion has a head, 2 legs, and 2 wings
 
-*This fly speed only functions on the companion's turn. If the companion is not on a surface that can support it on the end of its turn, it glides to the ground, taking no falling damage. If the companion gains a natural fly speed from the Avian Creature (form) talent, increase the maneuverability of that speed by 1 step.
+*This fly speed only functions on the companion's turn. If the companion is not on a surface that can support it on the end of its turn, it glides to the ground, taking no falling damage. If the companion gains a natural fly speed from the Avian Creature (form) talent, increase the maneuverability of that speed by 1 step.*
 **Biped**
 **Size** Medium; **Speed** 30 ft.; **AC** +2 natural armor; **Saves** Fort (good), Ref (bad), Will (good); **Attack** 2 slams (1d4); **Str** 16, **Dex** 12, **Con** 13, **Int** 7, **Wis** 10, **Cha** 11
 
@@ -111,6 +111,7 @@ A companion gains 2 skill points per level (reduced to 1 for low Intelligence) a
 **Multiattack:** At 7 Hit Dice, a companion gains Multiattack as a bonus feat if it has 3 or more natural attacks and does not already have that feat. If it does not have the requisite 3 or more natural attacks (or it is reduced to less than 3 attacks), the companion instead gains a second attack with one of its natural weapons, albeit at a -5 penalty. If the companion later gains 3 or more natural attacks, it loses this additional attack and instead gains Multiattack.
 
 ---
+
 ### Companion Archetypes
 Upon gaining a Conjuration sphere companion, you may select archetypes to apply to it. Once selected, the archetype cannot be removed from that companion. Each companion may have different archetypes. A companion may have more than one archetype as long as the archetypes do not replace or modify the same features or abilities.
 

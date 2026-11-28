@@ -1,6 +1,6 @@
 ---
 id: "knuckle-crusher"
-name: "Knuckle Crusher (counter)"
+name: "Knuckle Crusher"
 tier: "basic"
 tags: ["counter"]
 ---

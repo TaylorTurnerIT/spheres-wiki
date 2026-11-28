@@ -8,4 +8,5 @@ tags: []
 **Prerequisites:** Gladiator Sphere
 
 As long as you have martial focus, you can deliver a coup de grace to cowering or stunned targets as if they were helpless. 
+
 **Associated Feat:** Dastardly Finish
