@@ -185,7 +185,7 @@ This weapon is specially engineered to pierce obstructions. If using the armor p
 
 #### Array
 
-This special ability may only be applied to firearms and heavy weapons. When making an attack with this weapon, the user may have the weapon fire off a storm of shots which target everything in a 10-foot by 10-foot square (as opposed to a single target). The wielder makes a separate attack roll against every target in the area when firing this weapon. The attack damage cannot be modified by precision damage or damage-increasing feats such as Vital Strike. Effects that grant concealment, such as fog or smoke, or the blur, invisibility, or mirror image spells, do not foil an array attack. If any of the attack rolls threaten a critical, confirm the critical for that attack roll alone. Any abilities that would function differently or fail to function for a scatterUC attack are changed in the same manner for an array attack.
+This special ability may only be applied to firearms and heavy weapons. When making an attack with this weapon, the user may have the weapon fire off a storm of shots which target everything in a 10-foot by 10-foot square (as opposed to a single target). The wielder makes a separate attack roll against every target in the area when firing this weapon. The attack damage cannot be modified by precision damage or damage-increasing feats such as Vital Strike. Effects that grant concealment, such as fog or smoke, or the blur, invisibility, or mirror image spells, do not foil an array attack. If any of the attack rolls threaten a critical, confirm the critical for that attack roll alone. Any abilities that would function differently or fail to function for a scatter<sup>UC</sup> attack are changed in the same manner for an array attack.
 
 **Aura** faint conjuration or metacreativity; **CL or ML** 9th; Craft Magic Arms and Armor; Creation sphere (Divided Creation) or hail of crystals; **Price** +1 bonus
 
@@ -249,7 +249,7 @@ You can charge up a weapon with this special ability as a move action. When you 
 
 #### Burst
 
-This special ability may only be applied to firearms and heavy weapons. A weapon with the burst special ability can attack all targets in a line with length equal to its first range increment or a cone out to half its first range increment. In either case, the weapon targets creatures as if it had the scatterUC quality for all purposes, rolling unique attack rolls for each creature and applying the quality’s normal changes regarding precision damage, miss chance, and penalties to attack rolls. If the weapon already possesses the scatter quality, it uses its normal range for the cone and doubles its first range increment when fired in a line). A weapon with this special ability is considered to have the scatter quality.
+This special ability may only be applied to firearms and heavy weapons. A weapon with the burst special ability can attack all targets in a line with length equal to its first range increment or a cone out to half its first range increment. In either case, the weapon targets creatures as if it had the scatter<sup>UC</sup> quality for all purposes, rolling unique attack rolls for each creature and applying the quality’s normal changes regarding precision damage, miss chance, and penalties to attack rolls. If the weapon already possesses the scatter quality, it uses its normal range for the cone and doubles its first range increment when fired in a line. A weapon with this special ability is considered to have the scatter quality.
 
 **Aura** faint evocation or psychokinesis; **CL or ML** 6th; Craft Magic Arms and Armor; Destruction sphere (Sculpt Blast (blast shape)) or energy cone; **Price** +1 bonus
 
@@ -566,7 +566,7 @@ This special ability makes siege weapon ammunition more effective against sails 
 
 #### Selective
 
-This special ability can only be applied to weapons which target an area, line, or cone with their attacks. When you make an attack which targets multiple creatures, you may choose not to attack a number of targets within the area, line, or cone equal to the weapon’s enhancement bonus. A weapon with this special ability is considered to have the scatterUC quality.
+This special ability can only be applied to weapons which target an area, line, or cone with their attacks. When you make an attack which targets multiple creatures, you may choose not to attack a number of targets within the area, line, or cone equal to the weapon’s enhancement bonus. A weapon with this special ability is considered to have the scatter<sup>UC</sup> quality.
 
 **Aura** faint clairsentience or divination; **CL or ML** 4th; Craft Magic Arms and Armor; War sphere (Totem Of Tactical Coordination (totem)) or deflect; **Price** +1 bonus
 
@@ -620,7 +620,7 @@ A spell storing weapon allows a caster to store a single targeted sphere effect 
 
 When this weapon makes an attack against a creature from Stealth, that creature must succeed at a Perception check to even feel that they have been touched or attacked (DC 15 -1 per point of damage dealt.
 
-**Aura** moderate illusion or telepathy; CL or ML 6th; Craft Magic Arms and Armor; Illusion sphereUSoP (SuppressionUSoP (glamer)) or cloud mindUP.; Price +2 bonus
+**Aura** moderate illusion or telepathy; CL or ML 6th; Craft Magic Arms and Armor; Illusion sphere<sup>USoP</sup> (Suppression<sup>USoP</sup> (glamer)) or cloud mind<sup>UP</sup>.; Price +2 bonus
 
 #### Tenebrous
 

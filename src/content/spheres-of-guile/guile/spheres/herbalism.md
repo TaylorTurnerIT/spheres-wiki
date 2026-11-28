@@ -38,6 +38,7 @@ When you gain the Herbalism sphere, you gain one of the following packages:
 **Herbal Package:** You gain the ability to gather herbs and create concoctions. You gain skill leverage with an associated Profession, Craft, or Knowledge skill of your choice. You can identify plants and substances with a successful associated skill check. You can gather potent herbs from natural environments.
 
 **Remedy Package:** You gain expanded abilities to treat wounds and conditions with herbal remedies. You gain skill leverage with the Heal skill. You can use your gathered herbs to create poultices, salves, and other remedies that treat injuries and conditions as described in (remedy) talents.
+
 ## Herbalism Talent Types
 
 ### Concoction

@@ -4,7 +4,7 @@ name: "Passion Talents"
 tags: []
 ---
 
-**Content Warning:** The content in the following section draws from Misfit Studios' *The Book of Passion* and as a result draws on the adult topics of fertility and pregnancy explored within that book. Reader discretion is advised].
+**Content Warning:** The content in the following section draws from Misfit Studios' *The Book of Passion* and as a result draws on the adult topics of fertility and pregnancy explored within that book. Reader discretion is advised.
 
 #### Mechanical Compression
 

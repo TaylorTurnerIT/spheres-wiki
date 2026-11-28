@@ -8,7 +8,7 @@ Like your character's class or race, you choose their trade tradition at charact
 
 As normal, if a trade tradition would grant you a talent you already have, you can instead gain a different talent from the same sphere of your choice (which must be a [utility] talent if the granted talent was one).
 
-**Using Trade Traditions:** If you choose a trade tradition, you do not gain any of the class skills listed for your class (although you still get additional class skills granted by abilities, traits, feats, and other sources beyond your class's skill list). Each trade tradition grants three automatic talents to all characters, and offers three additional talents to especially skilled characters. Most of these are trade talents from the Vocation sphere, which grant new class skills and generally also have some other minor additional benefit. For ease of reference, each trade tradition lists all the skills granted by its trade talents; see the talent descriptions for their additional effects. As described in the Vocation sphere, when you gain the same class skill multiple times from different trade talents, you either increase the class skill bonus with that skill from +3 to +4 or you replace the duplicate with a different skill. The tradition marks such redundant skills with either an asterisk (*) for an increased bonus or a superscript R () for a replacement class skill.
+**Using Trade Traditions:** If you choose a trade tradition, you do not gain any of the class skills listed for your class (although you still get additional class skills granted by abilities, traits, feats, and other sources beyond your class's skill list). Each trade tradition grants three automatic talents to all characters, and offers three additional talents to especially skilled characters. Most of these are trade talents from the Vocation sphere, which grant new class skills and generally also have some other minor additional benefit. For ease of reference, each trade tradition lists all the skills granted by its trade talents; see the talent descriptions for their additional effects. As described in the Vocation sphere, when you gain the same class skill multiple times from different trade talents, you either increase the class skill bonus with that skill from +3 to +4 or you replace the duplicate with a different skill. The tradition marks such redundant skills with either an asterisk (*) for an increased bonus or a superscript R (<sup>R</sup>) for a replacement class skill.
 
 **Trade Rank:** The benefits of a trade tradition depend upon the character's trade rank: competent or adroit. Each operative class lists its trade rank.
 
@@ -54,14 +54,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Duelist, Falconer
 
-*Trade Talent Class Skills:* Bluff, Climb, Fly, Handle Animal*, Intimidate, Knowledge (nature), Linguistics, and Sense Motive.
+*Trade Talent Class Skills:* Bluff, Climb, Fly, Handle Animal\*, Intimidate, Knowledge (nature), Linguistics, and Sense Motive.
 
 **Automatic Skill Sphere:** Body Control sphere
 
 **Adroit Trade Talents:** Roughrider, Sky Pilot
 
 *Trade Talent Class Skills:* Acrobatics, Knowledge (geography), Ride, Survival, and Swim;
- Heal in place of redundant Climb, * increased class skill bonus to Handle Animal checks.
+ Heal in place of redundant Climb, \* increased class skill bonus to Handle Animal checks.
 
 **Adroit Bonus Skill Talent:** Bluster sphere or the Body Control (Breath Control) talent.
 
@@ -69,14 +69,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Artisan, Storyteller
 
-*Trade Talent Class Skills:* Diplomacy*, Disable Device, Disguise, Knowledge (engineering), Knowledge (history), Knowledge (local)*, Knowledge (nobility), and Sleight of Hand.
+*Trade Talent Class Skills:* Diplomacy\*, Disable Device, Disguise, Knowledge (engineering), Knowledge (history), Knowledge (local)\*, Knowledge (nobility), and Sleight of Hand.
 
 **Automatic Skill Sphere:** Artifice sphere (artwork package)
 
 **Adroit Trade Talents:** Builder, Merchant
 
 *Trade Talent Class Skills:* Appraise, Bluff, Climb, Escape Artist, Knowledge (engineering);
- Sense Motive and Knowledge (geography) in place of redundant Disable Device and Knowledge (engineering), * increased class skill bonus to Diplomacy and Knowledge (local) checks.
+ Sense Motive and Knowledge (geography) in place of redundant Disable Device and Knowledge (engineering), \* increased class skill bonus to Diplomacy and Knowledge (local) checks.
 
 **Adroit Bonus Skill Talent:** Faction sphere or the Artifice sphere (Inspiring Composition) talent.
 
@@ -84,7 +84,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Scout, Sleuth
 
-*Trade Talent Class Skills*: Acrobatics, Appraise, Knowledge (geography), Knowledge (nature), Linguistics *, Sense Motive, Stealth *, and Survival R.
+*Trade Talent Class Skills*: Acrobatics, Appraise, Knowledge (geography), Knowledge (nature), Linguistics\*, Sense Motive, Stealth\*, and Survival<sup>R</sup>.
 
  Knowledge (nature) in place of redundant Survival.
 
@@ -94,7 +94,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 *Trade Talent Class Skills:* Knowledge (dungeoneering), Knowledge (planes) , Knowledge (religion), Sleight of Hand, Spellcraft, and Use Magic Device.
 
- Spellcraft in place of redundant Knowledge (planes), * increased class skill bonus to Linguistics and Stealth checks.
+ Spellcraft in place of redundant Knowledge (planes), \* increased class skill bonus to Linguistics and Stealth checks.
 
 **Adroit Bonus Skill Talent**: Study sphere or Foretell (Occultism sphere).
 
@@ -102,14 +102,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Duelist, Sailor
 
-*Trade Talent Class Skills:* Acrobatics, Bluff, Intimidate, Knowledge (geography), Linguistics, Sense Motive, Survival, and Swim*.
+*Trade Talent Class Skills:* Acrobatics, Bluff, Intimidate, Knowledge (geography), Linguistics, Sense Motive, Survival, and Swim\*.
 
 **Automatic Skill Sphere:** Navigation sphere (nautical) package
 
 **Adroit Trade Talents:** Cutpurse, Sea Cultist.
 
 *Trade Talent Class Skills:* Escape Artist, Knowledge (dungeoneering), Knowledge (religion), Sleight of Hand, Stealth, Use Magic Device;
- Climb in place of redundant Acrobatics skill, * increased class skill bonus to Swim checks.
+ Climb in place of redundant Acrobatics skill, \* increased class skill bonus to Swim checks.
 
 **Adroit Bonus Skill Talent:** Bluster sphere or the Navigation sphere (Fleet Movement) talent.
 
@@ -117,14 +117,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents**: Priest, Minstrel.
 
-*Trade Talent Class Skills*: Acrobatics, Diplomacy , Knowledge (local), Knowledge (planes), Knowledge (religion) *, Sense Motive, Sleight of Hand, and Spellcraft.
+*Trade Talent Class Skills*: Acrobatics, Diplomacy , Knowledge (local), Knowledge (planes), Knowledge (religion)\*, Sense Motive, Sleight of Hand, and Spellcraft.
 
 **Automatic Skill Sphere**: Performance sphere ((lyric) package) or Crowd Pleaser (Vocation sphere).
 
 **Adroit Trade Talents**: Faith Healer, Sea Cultist.
 
 *Trade Talent Class Skills*: Appraise, Bluff, Heal, Knowledge (dungeoneering), Knowledge (history) Swim, and Use Magic Device
- Appraise and Knowledge (history) in place of redundant Diplomacy and Knowledge (religion), * increased class skill bonus to Knowledge (religion) checks.
+ Appraise and Knowledge (history) in place of redundant Diplomacy and Knowledge (religion), \* increased class skill bonus to Knowledge (religion) checks.
 
 **Adroit Bonus Skill Talent**: Occultism sphere or Rallying Tune (Performance sphere).
 
@@ -147,7 +147,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents**: Dazzler, Gossip.
 
-*Trade Talent Class Skills:* Bluff, Diplomacy *, Fly, Knowledge (local) , Knowledge (nobility) *, Sense Motive, and Stealth.
+*Trade Talent Class Skills:* Bluff, Diplomacy\*, Fly, Knowledge (local) , Knowledge (nobility)\*, Sense Motive, and Stealth.
  Stealth in place of redundant Knowledge (nobility).
 
 **Automatic Skill Sphere**: Adept Socialite (Vocation sphere) or Communication sphere.
@@ -155,7 +155,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents**: Entertainer, Storyteller.
 
 *Trade Talent Class Skills:* Acrobatics, Disguise, Escape Artist, Knowledge (history), Sleight of Hand.
- Linguistics in place of redundant Knowledge (local), * increased class skill bonus to Diplomacy and Knowledge (nobility) checks.
+ Linguistics in place of redundant Knowledge (local), \* increased class skill bonus to Diplomacy and Knowledge (nobility) checks.
 
 **Adroit Bonus Skill Talent**: Adept Assistant (Vocation sphere) or Performance sphere ((act) or (lyric) package).
 
@@ -163,15 +163,15 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Courtier, Diplomat
 
-*Trade Talent Class Skills:* Bluff, Diplomacy*, Knowledge (history), Knowledge (local), Knowledge (nobility), Linguistics, Sense Motive;
- Knowledge (history) in place of redundant Sense Motive, * increased class skill bonus to Diplomacy checks.
+*Trade Talent Class Skills:* Bluff, Diplomacy\*, Knowledge (history), Knowledge (local), Knowledge (nobility), Linguistics, Sense Motive;
+ Knowledge (history) in place of redundant Sense Motive, \* increased class skill bonus to Diplomacy checks.
 
 **Automatic Skill Sphere:** Performance sphere (act) or (lyric) package.
 
 **Adroit Trade Talents:** Entertainer, Virtuoso
 
-*Trade Talent Class Skills:* Acrobatics, Disguise*, Escape Artist, Sleight of Hand, and Stealth;
- Stealth in place of redundant Knowledge (history), * increased class skill bonus to Disguise checks.
+*Trade Talent Class Skills:* Acrobatics, Disguise\*, Escape Artist, Sleight of Hand, and Stealth;
+ Stealth in place of redundant Knowledge (history), \* increased class skill bonus to Disguise checks.
 
 **Adroit Bonus Skill Talent:** Communication sphere or the Performance sphere (Pleasant Serenade (lyric) or A Gilded Tower (act)) talent.
 
@@ -179,7 +179,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents**: Scrounger, Storyteller
 
-*Trade Talent Class Skills:* Diplomacy, Knowledge (history), Knowledge (local), Knowledge (nobility) * , Sleight of Hand, Survival, Swim.
+*Trade Talent Class Skills:* Diplomacy, Knowledge (history), Knowledge (local), Knowledge (nobility)\*, Sleight of Hand, Survival, Swim.
  Knowledge (geography) in place of redundant Knowledge (local).
 
 **Automatic Skill Sphere**: Survivalism sphere (Hunter drawback, choosing the Meat (harvest) talent) or Vocation sphere (Adept Culinarian).
@@ -187,7 +187,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents**: Farmer, Servant
 
 *Trade Talent Class Skills:* Appraise, Handle Animal , Heal, Knowledge (nature), Ride, Stealth.
- Bluff in place of redundant Handle Animal, * increased class skill bonus to Knowledge (nobility) checks.
+ Bluff in place of redundant Handle Animal, \* increased class skill bonus to Knowledge (nobility) checks.
 
 **Adroit Bonus Skill Talent**: Herbalism sphere ((herbal) package (Unconventional Practices [Profession (cook)]) or Vocation sphere (Industrious Worker).
 
@@ -195,14 +195,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Burglar, Philosopher
 
-*Trade Talent Class Skills:* Climb, Disable Device, Knowledge (history), Knowledge (nature), Knowledge (religion), Sense Motive*, Sleight of Hand, Stealth*.
+*Trade Talent Class Skills:* Climb, Disable Device, Knowledge (history), Knowledge (nature), Knowledge (religion), Sense Motive\*, Sleight of Hand, Stealth\*.
 
 **Automatic Skill Sphere:** Investigation sphere
 
 **Adroit Trade Talents:** Orator, Spy
 
 *Trade Talent Class Skills:* Bluff, Diplomacy, Disguise, Escape Artist, and Intimidate;
- Knowledge (local) in place of redundant Knowledge (history), * increased class skill bonus to Sense Motive and Stealth checks.
+ Knowledge (local) in place of redundant Knowledge (history), \* increased class skill bonus to Sense Motive and Stealth checks.
 
 **Adroit Bonus Skill Talent:** Infiltration sphere or the Investigation sphere (Ascertain Activities) talent.
 
@@ -210,8 +210,8 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents**: Loner, Greenskeeper.
 
-*Trade Talent Class Skills*: Bluff, Heal *, Intimidate, Knowledge (geography), Knowledge (nature), Spellcraft, Survival .
- Spellcraft in place of redundant Survival, * increased class skill bonus to Heal checks.
+*Trade Talent Class Skills*: Bluff, Heal\*, Intimidate, Knowledge (geography), Knowledge (nature), Spellcraft, Survival .
+ Spellcraft in place of redundant Survival, \* increased class skill bonus to Heal checks.
 
 **Automatic Skill Sphere**: Occultism sphere.
 
@@ -242,15 +242,15 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Farmer, Handler
 
-*Trade Talent Class Skills:* Appraise, Handle Animal, Knowledge (nature)/*, Ride*, and Survival*;
- Diplomacy in place of redundant Handle Animal, * increased class skill bonus to Knowledge (nature) and Ride checks.
+*Trade Talent Class Skills:* Appraise, Handle Animal, Knowledge (nature)/\*, Ride\*, and Survival\*;
+ Diplomacy in place of redundant Handle Animal, \* increased class skill bonus to Knowledge (nature) and Ride checks.
 
 **Automatic Skill Sphere:** Herbalism sphere (Rancher alternate start)
 
 **Adroit Trade Talents:** Guide, Racer
 
 *Trade Talent Class Skills:* Fly, Knowledge (geography), Swim;
- Sleight of Hand in place of redundant Knowledge (nature), * increased class skill bonus to Survival checks.
+ Sleight of Hand in place of redundant Knowledge (nature), \* increased class skill bonus to Survival checks.
 
 **Adroit Bonus Skill Talent:** Communication sphere (Animal Whisperer alternate start) or the Herbalism sphere (Expanded Herbalist or Pleasant Fragrance (aroma)) talent.
 
@@ -258,7 +258,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Apothecary, Faith Healer
 
-*Trade Talent Class Skills:* Bluff, Diplomacy, Heal/*, Knowledge (arcana), Knowledge (nature), Knowledge (religion), Use Magic Device.
+*Trade Talent Class Skills:* Bluff, Diplomacy, Heal/\*, Knowledge (arcana), Knowledge (nature), Knowledge (religion), Use Magic Device.
  Knowledge (local) in place of redundant Heal.
 
 **Automatic Skill Sphere:** Survivalism sphere (harvest package)
@@ -266,7 +266,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Greenskeeper, Fey Friend
 
 *Trade Talent Class Skills:* Knowledge (geography), Knowledge (nobility), Linguistics, Spellcraft, and Survival;
- Knowledge (history) in place of redundant Knowledge (nature), * increased class skill bonus to Heal checks.
+ Knowledge (history) in place of redundant Knowledge (nature), \* increased class skill bonus to Heal checks.
 
 **Adroit Bonus Skill Talent:** Herbalism sphere (herbal package) or Survivalism sphere (any one (harvest) talent).
 
@@ -274,15 +274,15 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Merchant, Translator
 
-*Trade Talent Class Skills:* Appraise, Diplomacy, Bluff*, Knowledge (local), Knowledge (nobility), Sense Motive, Linguistics;
+*Trade Talent Class Skills:* Appraise, Diplomacy, Bluff\*, Knowledge (local), Knowledge (nobility), Sense Motive, Linguistics;
  Knowledge (engineering) in place of redundant Knowledge (local).
 
 **Automatic Skill Sphere:** Faction sphere (supply) package
 
 **Adroit Trade Talents:** Smuggler, Entertainer
 
-*Trade Talent Class Skills:* Acrobatics, Disguise, Escape Artist, Sleight of Hand*, Stealth;
- Knowledge (geography) in place of redundant Disguise, * increased class skill bonus to Bluff and Sleight of Hand checks.
+*Trade Talent Class Skills:* Acrobatics, Disguise, Escape Artist, Sleight of Hand\*, Stealth;
+ Knowledge (geography) in place of redundant Disguise, \* increased class skill bonus to Bluff and Sleight of Hand checks.
 
 **Adroit Bonus Skill Talent:** Performance sphere or the Faction sphere (Social Clout) talent.
 
@@ -305,14 +305,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Artificer, Occultist
 
-*Trade Talent Class Skills:* Appraise, Knowledge (arcana), Knowledge (dungeoneering), Knowledge (engineering), Knowledge (planes), Linguistics, Spellcraft, Use Magic Device*.
+*Trade Talent Class Skills:* Appraise, Knowledge (arcana), Knowledge (dungeoneering), Knowledge (engineering), Knowledge (planes), Linguistics, Spellcraft, Use Magic Device\*.
 
 **Automatic Skill Sphere:** Spellhacking sphere
 
 **Adroit Trade Talents:** Experimenter, Philosopher
 
 *Trade Talent Class Skills:* Fly, Intimidate, Knowledge (history), Knowledge (nature), Knowledge (religion), and Sense Motive;
- Knowledge (local) in place of redundant Knowledge (engineering), * increased class skill bonus to Use Magic Device checks.
+ Knowledge (local) in place of redundant Knowledge (engineering), \* increased class skill bonus to Use Magic Device checks.
 
 **Adroit Bonus Skill Talent:** Study sphere or the Spellhacking sphere (Hacker's Analysis) talent.
 
@@ -320,15 +320,15 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Gambler, Soldier Of Fortune
 
-*Trade Talent Class Skills:* Appraise*, Bluff, Intimidate, Knowledge (local)*, Sense Motive, and Sleight of Hand;
- Escape Artist in place of redundant Sense Motive, * increased class skill bonus to Appraise checks
+*Trade Talent Class Skills:* Appraise\*, Bluff, Intimidate, Knowledge (local)\*, Sense Motive, and Sleight of Hand;
+ Escape Artist in place of redundant Sense Motive, \* increased class skill bonus to Appraise checks
 
 **Automatic Skill Sphere:** Faction sphere
 
 **Adroit Trade Talents:** Knight, Scrounger
 
 *Trade Talent Class Skills:* Handle Animal, Knowledge (nobility), Ride, Survival, Swim;
- Stealth in place of redundant Sleight of Hand, * increased class skill bonus to Knowledge (local) checks.
+ Stealth in place of redundant Sleight of Hand, \* increased class skill bonus to Knowledge (local) checks.
 
 **Adroit Bonus Skill Talent:** Body Control sphere or the Faction sphere (Review Intelligence) talent.
 
@@ -336,7 +336,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Guide, Roughrider
 
-*Trade Talent Class Skills:* Climb, Handle Animal, Knowledge (geography), Knowledge (nature), Ride, Swim, Survival*;
+*Trade Talent Class Skills:* Climb, Handle Animal, Knowledge (geography), Knowledge (nature), Ride, Swim, Survival\*;
  Swim in place of redundant Ride
 
 **Automatic Skill Sphere:** Survivalism sphere
@@ -344,7 +344,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Aberration Hunter, Scout
 
 *Trade Talent Class Skills:* Heal, Knowledge (dungeoneering), Spellcraft, Acrobatics, Knowledge (geography), and Stealth;
- either Disable Device or Fly instead of redundant Stealth; * increased class skill bonus to Survival checks
+ either Disable Device or Fly instead of redundant Stealth; \* increased class skill bonus to Survival checks
 
 **Adroit Skill Talent:** Navigation sphere or the Survivalism sphere (Hunter's Eye) talent.
 
@@ -352,7 +352,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Archaeologist, False Mage
 
-*Trade Talent Class Skills:* Appraise, Bluff, Knowledge (arcana), Knowledge (history), Sleight of Hand, Spellcraft*, Use Magic Device;
+*Trade Talent Class Skills:* Appraise, Bluff, Knowledge (arcana), Knowledge (history), Sleight of Hand, Spellcraft\*, Use Magic Device;
  Sense Motive in place of redundant Use Magic Device.
 
 **Automatic Skill Sphere:** Investigation sphere
@@ -360,7 +360,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Mage Hunter, Occultist
 
 *Trade Talent Class Skills:* Disable Device, Disguise, Knowledge (dungeoneering), Knowledge (planes), Linguistics;
- Knowledge (religion) in place of redundant Knowledge (arcana), * increased class skill bonus to Spellcraft checks.
+ Knowledge (religion) in place of redundant Knowledge (arcana), \* increased class skill bonus to Spellcraft checks.
 
 **Adroit Bonus Skill Talent:** Spellhacking sphere or the Investigation sphere (Discern Esoterics) talent.
 
@@ -368,7 +368,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Doctor, Rescuer
 
-*Trade Talent Class Skills:* Climb, Escape Artist, Heal/*, Knowledge (nature), Knowledge (religion)*, Spellcraft*, Swim;
+*Trade Talent Class Skills:* Climb, Escape Artist, Heal/\*, Knowledge (nature), Knowledge (religion)\*, Spellcraft\*, Swim;
  Knowledge (local) in place of redundant Heal skill.
 
 **Automatic Skill Sphere:** Herbalism sphere (remedy package)
@@ -376,7 +376,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Mystic, Servant
 
 *Trade Talent Class Skills:* Handle Animal, Knowledge (nobility), Knowledge (planes), Stealth;
-*: increased class skill bonus Heal, Knowledge (religion), and Spellcraft checks.
+\*: increased class skill bonus Heal, Knowledge (religion), and Spellcraft checks.
 
 **Adroit Bonus Skill Talent:** Investigation sphere (Unorthodox Methods alternate start, choosing the Assess Physicality or Examine Damage talent), or the Herbalism sphere (any one (remedy) talent).
 
@@ -402,7 +402,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Con Artist, Spy
 
-*Trade Talent Class Skills:* Bluff*, Disguise, Escape Artist, Knowledge (local), Linguistics, Sense Motive, Stealth;
+*Trade Talent Class Skills:* Bluff\*, Disguise, Escape Artist, Knowledge (local), Linguistics, Sense Motive, Stealth;
  Diplomacy in place of redundant Disguise skill.
 
 **Automatic Skill Sphere:** Subterfuge sphere
@@ -410,7 +410,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Esoteric Scholar, False Mage
 
 *Trade Talent Class Skills:* Knowledge (arcana, dungeoneering, nature, planes, religion), Sleight of Hand, Use Magic Device;
-*: increased class skill bonus to Bluff checks.
+\*: increased class skill bonus to Bluff checks.
 
 **Adroit Skill Talent:** Communication sphere or the Subterfuge sphere (Community Contacts) talent.
 
@@ -418,14 +418,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents**: Guard, Scout
 
-*Trade Talent Class Skills:* Acrobatics, Diplomacy, Intimidate *, Knowledge (geography), Knowledge (local) *, Sense Motive, Stealth , and Survival .
+*Trade Talent Class Skills:* Acrobatics, Diplomacy, Intimidate\*, Knowledge (geography), Knowledge (local)\*, Sense Motive, Stealth , and Survival .
 
 **Automatic Skill Sphere**: Investigation sphere or Vocation sphere (Adept Adventurer).
 
 **Adroit Trade Talents**: Loner, Thug
 
 *Trade Talent Class Skills:* Bluff, Disguise, Heal.
- Appraise and Climb in place of redundant Survival and Stealth, * increased class skill bonus to Intimidate and Knowledge (local) checks.
+ Appraise and Climb in place of redundant Survival and Stealth, \* increased class skill bonus to Intimidate and Knowledge (local) checks.
 
 **Adroit Bonus Skill Talent**: Acute Senses (Investigation sphere) or Navigation sphere.
 
@@ -433,7 +433,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Anthropologist, Archaeologist
 
-*Trade Talent Class Skills:* Appraise, Knowledge (geography), Knowledge (history), Knowledge (local)*, Knowledge (nobility), Knowledge (religion), Spellcraft, Use Magic Device;
+*Trade Talent Class Skills:* Appraise, Knowledge (geography), Knowledge (history), Knowledge (local)\*, Knowledge (nobility), Knowledge (religion), Spellcraft, Use Magic Device;
  Knowledge (engineering) in place of redundant Knowledge (history).
 
 **Automatic Skill Sphere:** Study sphere
@@ -441,7 +441,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Medium, Storyteller
 
 *Trade Talent Class Skills:* Diplomacy, Fly, Knowledge (arcana), Knowledge (planes);
- Knowledge (dungeoneering) and Knowledge (nature) in place of redundant Knowledge (nobility) and Knowledge (religion), * increased class skill bonus to Knowledge (history) and Knowledge (local) checks.
+ Knowledge (dungeoneering) and Knowledge (nature) in place of redundant Knowledge (nobility) and Knowledge (religion), \* increased class skill bonus to Knowledge (history) and Knowledge (local) checks.
 
 **Adroit Bonus Skill Talent:** Investigation sphere or the Study sphere (Efficient Researcher) talent.
 
@@ -457,7 +457,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Trapper, Thug
 
 *Trade Talent Class Skills:* Disable Device, Intimidate, Knowledge (geography), Knowledge (local), Knowledge (nature), Survival;
-*: increased class skill bonus on Disguise and Stealth checks.
+\*: increased class skill bonus on Disguise and Stealth checks.
 
 **Adroit Bonus Skill Talent:** Infiltration sphere or the Subterfuge sphere (Clever Charlatan) talent.
 
@@ -472,8 +472,8 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Adroit Trade Talents:** Dragon Envoy, Undead Slayer
 
-*Trade Talent Class Skills:* Diplomacy, Fly, Intimidate*, Knowledge (arcana), and Knowledge (planes)*, Knowledge (religion), Survival*;
- Sense Motive in place of Knowledge (arcana), * increased class skill bonus to Intimidate, Knowledge (planes), and Survival checks.
+*Trade Talent Class Skills:* Diplomacy, Fly, Intimidate\*, Knowledge (arcana), and Knowledge (planes)\*, Knowledge (religion), Survival\*;
+ Sense Motive in place of Knowledge (arcana), \* increased class skill bonus to Intimidate, Knowledge (planes), and Survival checks.
 
 **Adroit Bonus Skill Talent:** Body Control sphere or the Spellhacking sphere (Track Caster) talent.
 
@@ -481,15 +481,15 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Builder, Miner
 
-*Trade Talent Class Skills:* Climb, Disable Device*, Escape Artist*, Knowledge (dungeoneering), Knowledge (engineering)/*;
- Knowledge (local) in place of redundant Climb skill, * increased class skill bonus to Escape Artist and Knowledge (engineering) checks.
+*Trade Talent Class Skills:* Climb, Disable Device\*, Escape Artist\*, Knowledge (dungeoneering), Knowledge (engineering)/\*;
+ Knowledge (local) in place of redundant Climb skill, \* increased class skill bonus to Escape Artist and Knowledge (engineering) checks.
 
 **Automatic Skill Sphere:** Artifice sphere
 
 **Adroit Trade Talents:** Engineer, Technician
 
 *Trade Talent Class Skills:* Appraise and Heal;
- Knowledge (arcana) and Knowledge (history) in place of redundant Knowledge (dungeoneering) and Knowledge (engineering), * increased class skill bonus to Disable Device checks.
+ Knowledge (arcana) and Knowledge (history) in place of redundant Knowledge (dungeoneering) and Knowledge (engineering), \* increased class skill bonus to Disable Device checks.
 
 **Adroit Bonus Skill Talent:** Survivalism sphere (dredge) package or the Artifice sphere (Favorite Tools) talent.
 
@@ -497,15 +497,15 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Courtier, Gossip
 
-*Trade Talent Class Skills:* Bluff, Diplomacy*, Knowledge (local), Knowledge (nobility)/*, Sense Motive*;
- Linguistics in place of redundant Knowledge (nobility), * increased class skill bonus to Diplomacy and Sense Motive checks.
+*Trade Talent Class Skills:* Bluff, Diplomacy\*, Knowledge (local), Knowledge (nobility)/\*, Sense Motive\*;
+ Linguistics in place of redundant Knowledge (nobility), \* increased class skill bonus to Diplomacy and Sense Motive checks.
 
 **Automatic Skill Sphere:** Communication sphere
 
 **Adroit Trade Talents:** Diplomat, Storyteller
 
 *Trade Talent Class Skills:* Knowledge (history);
- Sleight of Hand and Intimidate in place of redundant Diplomacy, and Sense Motive skills, * increased class skill bonus to Knowledge (local), Knowledge (nobility), and Linguistics checks.
+ Sleight of Hand and Intimidate in place of redundant Diplomacy, and Sense Motive skills, \* increased class skill bonus to Knowledge (local), Knowledge (nobility), and Linguistics checks.
 
 **Adroit Bonus Skill Talent:** Communication sphere (Wordmonger) talent or the Subterfuge sphere.
 
@@ -544,7 +544,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Geometer, Wildsoul.
 
-*Trade Talent Class Skills:* Diplomacy , Knowledge (arcana), Knowledge (engineering), Knowledge (geography), Knowledge (local) *, Knowledge (nature), Survival, and Use Magic Device .
+*Trade Talent Class Skills:* Diplomacy , Knowledge (arcana), Knowledge (engineering), Knowledge (geography), Knowledge (local)\*, Knowledge (nature), Survival, and Use Magic Device .
 
 **Automatic Skill Sphere:** Communication sphere or Occultism sphere.
 
@@ -552,7 +552,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 *Trade Talent Class Skills:* Intimidate, Knowledge (dungeoneering), Knowledge (history), Knowledge (nobility), Knowledge (planes), Knowledge (religion), Swim.
 
- Knowledge (planes) and Intimidate in place of redundant Diplomacy and Use Magic Device, * increased class skill bonus to Knowledge (local) checks.
+ Knowledge (planes) and Intimidate in place of redundant Diplomacy and Use Magic Device, \* increased class skill bonus to Knowledge (local) checks.
 
 **Adroit Bonus Skill Talent:** Search (Occultism sphere) or Navigation sphere.
 
@@ -560,14 +560,14 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Plane-walker, Sky Pilot
 
-*Trade Talent Class Skills:* Acrobatics, Fly/*, Knowledge (geography), Knowledge (planes), Linguistics, Survival, and Use Magic Device;  Diplomacy in place of redundant Fly.
+*Trade Talent Class Skills:* Acrobatics, Fly/\*, Knowledge (geography), Knowledge (planes), Linguistics, Survival, and Use Magic Device;  Diplomacy in place of redundant Fly.
 
 **Automatic Skill Sphere:** Navigation sphere
 
 **Adroit Trade Talents:** Falconer, Farmer
 
-*Trade Talent Class Skills:* Appraise, Climb, Handle Animal, Knowledge (nature)*, Ride
- Sense Motive in place of redundant Handle Animal, * increased class skill bonus to Fly and Knowledge (nature) checks.
+*Trade Talent Class Skills:* Appraise, Climb, Handle Animal, Knowledge (nature)\*, Ride
+ Sense Motive in place of redundant Handle Animal, \* increased class skill bonus to Fly and Knowledge (nature) checks.
 
 **Adroit Bonus Skill Talent:** Performance sphere or the Navigation sphere (Lay Of The Land) talent.
 
@@ -575,7 +575,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 
 **Automatic Trade Talents:** Interlocutor, Priest
 
-*Trade Talent Class Skills:* Bluff, Diplomacy, Knowledge (planes), Knowledge (religion)*, Linguistics, Sense Motive, and Spellcraft
+*Trade Talent Class Skills:* Bluff, Diplomacy, Knowledge (planes), Knowledge (religion)\*, Linguistics, Sense Motive, and Spellcraft
  Knowledge (local) in place of redundant Sense Motive.
 
 **Automatic Skill Sphere:** Bluster sphere
@@ -583,7 +583,7 @@ All of the bonus talents granted by a trade tradition to characters of adroit ra
 **Adroit Trade Talents:** Commander, Undead Slayer
 
 *Trade Talent Class Skills:* Intimidate, Knowledge (history), Knowledge (nobility), Ride, and Survival
- Heal in place of redundant Diplomacy and Knowledge (planes) skills, * increased class skill bonus to Knowledge (religion) checks.
+ Heal in place of redundant Diplomacy and Knowledge (planes) skills, \* increased class skill bonus to Knowledge (religion) checks.
 
 **Adroit Bonus Skill Talent:** Faction sphere (retainer) package (Knowledge (religion) as associated skill) or the Bluster sphere (Embarrassing Critique) talent.
 

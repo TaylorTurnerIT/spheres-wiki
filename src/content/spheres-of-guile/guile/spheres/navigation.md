@@ -48,6 +48,7 @@ You also acquire the Acclimate and Pathing abilities.
 [Wilderness]
 
 [Clear Shot]
+
 ## Navigation Talent Types
 
 **Acclimation:** Some talents have the (acclimation) tag, granting you one or more new acclimations to apply with your acclimate ability.
