@@ -117,4 +117,27 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(css).toContain("::view-transition-old(*)");
     expect(css).toContain("::view-transition-new(*)");
   });
+
+  it("wires all Might, Guile, and Champions getting-started cards and sidebar links (#45)", () => {
+    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    const sidebar = readSrc("src/components/Sidebar.astro");
+    const expectedRoutes = [
+      "/might/articles/using-spheres-of-might/",
+      "/might/articles/how-to-build-a-practitioner/",
+      "/might/articles/martial-traditions/",
+      "/guile/articles/using-spheres-of-guile/",
+      "/guile/articles/how-to-build-an-operative/",
+      "/guile/articles/trade-traditions/",
+      "/champions/articles/using-champions-of-the-spheres/",
+      "/champions/articles/how-to-build-a-champion/",
+      "/champions/articles/unified-traditions/",
+    ];
+    for (const route of expectedRoutes) {
+      expect(systemIndex).toContain(route);
+      expect(sidebar).toContain(route);
+    }
+    expect(systemIndex).not.toContain("card1Href: '/might/'");
+    expect(systemIndex).not.toContain("card1Href: '/guile/'");
+    expect(systemIndex).not.toContain("card1Href: '/champions/'");
+  });
 });

@@ -47,9 +47,9 @@ export const SYSTEMS: Record<string, SystemConfig> = {
     classLabel: "Practitioner Classes",
     description:
       "For martial characters. Craft fighters, archers, brawlers, and commanders from talents instead of rigid feat trees.",
-    introLinkText: "Explore Spheres of Might →",
-    buildText: "Browse Practitioner Classes →",
-    buildHref: "/might/",
+    introLinkText: "Using Spheres of Might →",
+    buildText: "Using Spheres of Might →",
+    buildHref: "/might/articles/using-spheres-of-might/",
   },
   guile: {
     label: "Spheres of Guile",
@@ -61,9 +61,9 @@ export const SYSTEMS: Record<string, SystemConfig> = {
     classLabel: "Operative Classes",
     description:
       "The skills system. Run organizations, craft masterworks, infiltrate networks — with real mechanical weight.",
-    introLinkText: "Explore Spheres of Guile →",
-    buildText: "Browse Operative Classes →",
-    buildHref: "/guile/",
+    introLinkText: "Using Spheres of Guile →",
+    buildText: "Using Spheres of Guile →",
+    buildHref: "/guile/articles/using-spheres-of-guile/",
   },
   champions: {
     label: "Champions of the Spheres",
@@ -75,9 +75,9 @@ export const SYSTEMS: Record<string, SystemConfig> = {
     classLabel: "Champion Classes",
     description:
       "Blend magic and martial together. Bridge both systems for characters who fight and cast in equal measure.",
-    introLinkText: "Explore Champions →",
-    buildText: "Browse Champion Classes →",
-    buildHref: "/champions/",
+    introLinkText: "Using Champions →",
+    buildText: "Using Champions of the Spheres →",
+    buildHref: "/champions/articles/using-champions-of-the-spheres/",
   },
 };
 
