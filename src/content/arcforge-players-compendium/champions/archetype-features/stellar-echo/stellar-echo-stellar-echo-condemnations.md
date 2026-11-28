@@ -35,7 +35,7 @@ Whenever a stellar echo of decadence invokes her ruin surge, she and any hostile
 
 ##### Treasures of the Vault (Su)
 
-At 1st level, the stellar echo gains a single piece of bound equipment ability of an armoristUSoP of her stellar echo level. The stellar echo does not gain additional pieces of bound equipment at higher levels.
+At 1st level, the stellar echo gains a single piece of bound equipment ability of an armorist<sup>USoP</sup> of her stellar echo level. The stellar echo does not gain additional pieces of bound equipment at higher levels.
 
 ##### Vaunted Spoils
 
@@ -81,7 +81,7 @@ At 5th level and every 4 levels thereafter, the stellar echo gains a rogue talen
 
 ##### Weapons of Thought (Su)
 
-At 20th level, once per day as a free action, the stellar echo may shatter the perceptions of hostiles within range. This functions as ruin surge, save that the penalty increases to -10 and affected creatures become enragedSoG towards other targets of the stellar echo's choice.
+At 20th level, once per day as a free action, the stellar echo may shatter the perceptions of hostiles within range. This functions as ruin surge, save that the penalty increases to -10 and affected creatures become enraged<sup>SoG</sup> towards other targets of the stellar echo's choice.
 
 #### Stagnation
 
@@ -93,7 +93,7 @@ Whenever a stellar echo of conflict invokes her ruin surge, she and any hostile 
 
 ##### Immaculate Doctrine (Su)
 
-At 1st level, the stellar echo gains the judgment ability of an inquisitorAPG of her class level, gaining the second judgment class feature at 8th level and the third judgment class feature at 16th level.
+At 1st level, the stellar echo gains the judgment ability of an inquisitor<sup>APG</sup> of her class level, gaining the second judgment class feature at 8th level and the third judgment class feature at 16th level.
 
 ##### Syncretized Word
 

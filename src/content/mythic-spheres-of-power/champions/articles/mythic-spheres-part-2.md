@@ -251,8 +251,6 @@ This effect lasts for 1 minute or until you or your target is reduced below 0 hi
 
 ## Mythic Sphere Talents
 
-## Mythic Sphere Talents
-
 Mythic sphere talents are 1st-tier universal path abilities except when noted otherwise. You must possess the base sphere for any mythic sphere mastery you choose.
 
 Some mythic sphere talents change the talents you know. When this occurs, you may continue concentrating on abilities or spend a spell point to keep them going if you could normally do so, even if you lose access to the talent before doing either of these things. Existing sphere effects gained through a mythic sphere talent persist for their normal duration regardless of whether or not you currently have access to the talent.

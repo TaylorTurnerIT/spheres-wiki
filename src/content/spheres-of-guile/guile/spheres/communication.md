@@ -33,6 +33,7 @@ You also gain the Betray and Build Rapport abilities.
 [Betray]
 
 [Build Rapport]
+
 ## Communication Talent Types
 
 Some Communication talents have the (rapport) tag described below.

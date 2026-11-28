@@ -21,7 +21,7 @@ The prices below reflect a single dosage of a stimulant.
 
 **Price** 680 gp (1), 1,900 gp (2), 3,750 gp (3), 6,100 gp (4); **Slot** none; CL/ML 6th (1), 10th (2), 14th (3), 18th (4); **Aura** faint (1), moderate (2), strong (3), or overwhelming (4) Mana or telepathy; **Addiction** minor; DC 18 (1), 21 (2), 24 (3), 27 (4); **Duration** 1 hour
 Angel’s whispers has no connection to angels or any other outsider, but the expanded power it grants often feels like a flash of divine inspiration.
-When a creature consumes angel’s whispers, they gain the ability to use anywhere between one and four spells, powers, or magic talents as if they knew them (as part of a single class or casting traditionUSoP of their choice) so long as they are affected by the stimulant. These abilities are chosen when the angel’s whispers is created and the stimulant cannot grant a creature any spells, powers, or magic talents that they do not meet the prerequisites for (granted talents can serve as the prerequisites for other granted talents, however).
+When a creature consumes angel’s whispers, they gain the ability to use anywhere between one and four spells, powers, or magic talents as if they knew them (as part of a single class or casting tradition<sup>USoP</sup> of their choice) so long as they are affected by the stimulant. These abilities are chosen when the angel’s whispers is created and the stimulant cannot grant a creature any spells, powers, or magic talents that they do not meet the prerequisites for (granted talents can serve as the prerequisites for other granted talents, however).
 At GM discretion, special materials may be used when crafting angel’s whispers to grant spells, powers, or talents that the creator does not possess without increasing the crafting DC.
 **Cost** 340 gp (1), 950 gp (2), 1,875 gp (3), 3,050 gp (4); **Feats** Craft Stimulant*; **Spells/Powers** Mana sphere (Gift Of Knowledge (manipulation)) or metaconcert
 
@@ -66,7 +66,7 @@ A creature under the effects of headsplitter gains an additional standard action
 Price 3,750 gp; Slot none; CL/ML 10th; Aura strong Life or psychometabolism; Addiction Severe; DC 21; Duration 24 hours
 Life’s Kiss is an unusual stimulant due to its primary audience, those being unliving creatures aiming to replicate mortal experiences.
 Life’s Kiss can be consumed and utilized by creatures that are typically immune to disease. An intelligent construct or undead which consumes Life’s Kiss loses their immunities to disease and mind-affecting effects for the stimulant’s duration. These immunities return at the end of this duration, although addiction to Life’s Kiss and other stimulants taken while under its effects ignores any immunities creatures may possess.
-Cost 1,875 gp; Feats Craft Stimulant*; Spells/Powers Life sphereUSoP (Esoteric HealingUSoP) or affinity fieldUP
+Cost 1,875 gp; Feats Craft Stimulant*; Spells/Powers Life sphere<sup>USoP</sup> (Esoteric Healing<sup>USoP</sup>) or affinity field<sup>UP</sup>
 
 #### Metamineral
 

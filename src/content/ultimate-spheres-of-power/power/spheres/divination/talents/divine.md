@@ -36,7 +36,7 @@ When using Spellcraft to identify the properties of a magic item or ongoing effe
 <details>
 <summary><b>Alternate Divinations</b></summary>
 
-If you possess certain other spheres, you may divine for information other than magical auras. These alternate divinations are detailed below.</summary>
+If you possess certain other spheres, you may divine for information other than magical auras. These alternate divinations are detailed below.
 
 ### Alteration
 **Divine Shapechanger:** You may divine for creatures with the shapechanger subtype. The strength of a shapechanger aura is determined according to Table: Shapechanger. If a creature is not a shapechanger but is under the effect of a shapeshift Alteration sphere (or similar) ability, it shows up with a dim aura.

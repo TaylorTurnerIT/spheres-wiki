@@ -115,7 +115,7 @@ If using a weapon with the scatter weapon property (or a weapon that could other
 
 ### Additional Sphere Abilities
 
-Some talents may grant new or additional sphere abilities that are separate from the sphere’s base abilities or grant a separate action to interact with one of those base abilities (i.e. talents with the [control] universal spell tag\]. Additional sphere abilities often are part of other categories of rules, such as the Shadow Stash talent granting the *shadow stash* constant sphere ability or the Shaped Darkness talent granting *rolling blackout* and *shifting shadows*, which have the [control] universal spell tag.
+Some talents may grant new or additional sphere abilities that are separate from the sphere’s base abilities or grant a separate action to interact with one of those base abilities (i.e. talents with the [control] universal spell tag). Additional sphere abilities often are part of other categories of rules, such as the Shadow Stash talent granting the *shadow stash* constant sphere ability or the Shaped Darkness talent granting *rolling blackout* and *shifting shadows*, which have the [control] universal spell tag.
 
 Many additional sphere abilities granted this way may have exceptions to how they behave, such as whether they are limited by the user’s casting tradition, whether using the sphere ability provokes attacks of opportunity and so on.
 
