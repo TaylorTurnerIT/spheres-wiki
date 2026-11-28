@@ -29,4 +29,3 @@ To qualify to become a cyborg, a character must fulfill all the following criter
 
 **Class Skills**: The cyborg’s class skills are Knowledge (engineering), plus additional skills as determined by their cybernetic path (see below).
 
-**Table: Cyborg**

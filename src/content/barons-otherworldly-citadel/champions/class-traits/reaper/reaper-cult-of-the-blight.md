@@ -25,7 +25,7 @@ Your mutable physiology is also unwieldy and difficult to control. You take a -2
 ###### Blighted Sovereign (Su)
 
 At 13th level, your essence contaminates your environment and bends it to your will. You may ignore the immunity of plants and oozes to mind-affecting effects (even if they are normally mindless). Whenever you affect a mindless ooze or plant in this way, you gain enough influence over the creature for it to carry out simple commands (such as “guard this room,” “flank this foe,” or “bring me that dead body”). Any hostile creature which detects you with blindsense or blindsight becomes sickened for as long as it does so.
-As your contagion spreads, you become a living biohazard to your allies. Any of your allies within 30 feet of you (excluding yourself and and your servitor) suffer a -2 penalty to all saving throws. You may spend a spell point as a free action to suppress this penalty for 1 minute.
+As your contagion spreads, you become a living biohazard to your allies. Any of your allies within 30 feet of you (excluding yourself and your servitor) suffer a -2 penalty to all saving throws. You may spend a spell point as a free action to suppress this penalty for 1 minute.
 
 ###### Living Plague (Su)
 
