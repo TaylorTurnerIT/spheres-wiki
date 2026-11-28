@@ -8,6 +8,7 @@ tags:
 ---
 
 **Target:** a tool, key, or other item used to interact with objects
+
 **Disable Device DC:** 25
 
 You sabotage the target to subtly sabotage other items. Any effect caused by the sabotaged item is just as hard to notice as your original sabotage.
