@@ -40,14 +40,9 @@ const STANDARD_TOGGLES = [
   <p class="page-subtitle">Configure site-wide options and viewing preferences.</p>
   <hr class="page-title-rule" />
 
-  <div class="wip-notice">
-    <strong>Work in Progress</strong>
-    <p>These toggles do not yet actively filter site content. However, feedback on the visual design and user experience is highly appreciated!</p>
-  </div>
-
   <div class="entry-description" style="margin-bottom: 24px;">
     <h4>Content Filters</h4>
-    <p>Choose which types of rules, talents, and classes you want to see. Content that is toggled off will be completely hidden from searches and lists.</p>
+    <p>Choose which types of rules, talents, and classes you want to see. Content that is toggled off is hidden across search, feat catalogs, tag pages, and sphere listings. Built-in and unattributed core rules always remain visible.</p>
   </div>
 
   <div class="master-toggles-bar">
@@ -122,35 +117,6 @@ const STANDARD_TOGGLES = [
 </WikiPage>
 
 <style>
-
-
-  .wip-notice {
-    position: sticky;
-    top: 60px; /* Below the standard site header */
-    z-index: 100;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    background: color-mix(in srgb, var(--clr-brand) 10%, var(--clr-bg));
-    border-left: 4px solid var(--clr-brand);
-    padding: 16px;
-    margin-bottom: 24px;
-    border-radius: 0 var(--radius) var(--radius) 0;
-    color: var(--clr-text);
-  }
-  .wip-notice strong {
-    display: block;
-    margin-bottom: 4px;
-    color: var(--clr-brand);
-    font-size: var(--fs-sm);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .wip-notice p {
-    margin: 0;
-    font-size: var(--fs-sm);
-    opacity: 0.9;
-    line-height: 1.5;
-  }
-
   .pref-toggle-label-wrap {
     display: flex;
     align-items: center;
@@ -376,6 +342,13 @@ const STANDARD_TOGGLES = [
 </style>
 
 <script>
+  import {
+    buildDefaultPreferences,
+    PREF_STORAGE_PREFIX,
+    readPreferences,
+    STANDARD_PREF_KINDS,
+  } from "@/lib/contentPreferences";
+
   /**
    * LOCALSTORAGE INVENTORY
    * Key: pref:power-original
@@ -388,8 +361,8 @@ const STANDARD_TOGGLES = [
    * Retention: Indefinite
    * Deletion Path: "Restore Defaults" button on this page.
    *
-   * Key: pref:<system>-polished for every system in SYSTEMS
-   * Purpose: Tracks whether "Polished" (DRS) content is enabled for the respective system.
+   * Key: pref:<system>-polished, pref:<system>-third-party, pref:<system>-april-fools
+   * Purpose: Filters Polished (DRS), Third-Party, and April Fools content across search and lists per system.
    * Retention: Indefinite
    * Deletion Path: "Restore Defaults" button on this page.
    */
@@ -404,25 +377,8 @@ const STANDARD_TOGGLES = [
     const systemIds = JSON.parse(
       document.querySelector<HTMLElement>('[data-pref-systems]')?.dataset.prefSystems ?? '[]',
     ) as string[];
-    const defaultPrefs: Record<string, boolean> = {
-      'power-original': false,
-      'power-ultimate': true,
-    };
-    for (const system of systemIds) {
-      defaultPrefs[`${system}-polished`] = true;
-      defaultPrefs[`${system}-third-party`] = true;
-      defaultPrefs[`${system}-april-fools`] = true;
-    }
-
-    let currentPrefs: Record<string, boolean> = { ...defaultPrefs };
-
-    // Load from localStorage
-    Object.keys(currentPrefs).forEach(key => {
-      const stored = localStorage.getItem('pref:' + key);
-      if (stored !== null) {
-        currentPrefs[key] = stored === 'true';
-      }
-    });
+    const defaultPrefs = buildDefaultPreferences(systemIds);
+    let currentPrefs = readPreferences(localStorage, systemIds);
 
     const buttons = document.querySelectorAll('.pref-toggle');
     if (!buttons.length) {
@@ -475,8 +431,7 @@ const STANDARD_TOGGLES = [
     }
 
     function updateMasterStates() {
-      const groups = ['polished', 'third-party', 'april-fools'];
-      groups.forEach(group => {
+      STANDARD_PREF_KINDS.forEach(group => {
         const keys = systemIds.map(s => s + '-' + group);
         const allOn = keys.every(k => currentPrefs[k]);
         const masterBtn = document.querySelector('.pref-toggle[data-master="' + group + '"]');
@@ -500,7 +455,7 @@ const STANDARD_TOGGLES = [
 
         // Toggle state
         currentPrefs[pref] = !currentPrefs[pref];
-        localStorage.setItem('pref:' + pref, String(currentPrefs[pref]));
+        localStorage.setItem(PREF_STORAGE_PREFIX + pref, String(currentPrefs[pref]));
 
         renderState();
       }, { signal });
@@ -511,7 +466,7 @@ const STANDARD_TOGGLES = [
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         Object.keys(defaultPrefs).forEach(key => {
-          localStorage.removeItem('pref:' + key);
+          localStorage.removeItem(PREF_STORAGE_PREFIX + key);
         });
         currentPrefs = { ...defaultPrefs };
         renderState();
@@ -527,7 +482,7 @@ const STANDARD_TOGGLES = [
         const newState = !allOn;
         keys.forEach(k => {
           currentPrefs[k] = newState;
-          localStorage.setItem('pref:' + k, String(newState));
+          localStorage.setItem(PREF_STORAGE_PREFIX + k, String(newState));
         });
         renderState();
       }, { signal });
@@ -547,8 +502,8 @@ const STANDARD_TOGGLES = [
             currentPrefs['power-original'] = false;
             currentPrefs['power-ultimate'] = true;
           }
-          localStorage.setItem('pref:power-original', String(currentPrefs['power-original']));
-          localStorage.setItem('pref:power-ultimate', String(currentPrefs['power-ultimate']));
+          localStorage.setItem(`${PREF_STORAGE_PREFIX}power-original`, String(currentPrefs['power-original']));
+          localStorage.setItem(`${PREF_STORAGE_PREFIX}power-ultimate`, String(currentPrefs['power-ultimate']));
           renderState();
         }, { signal });
       });

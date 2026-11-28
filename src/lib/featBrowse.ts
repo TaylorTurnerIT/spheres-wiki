@@ -12,6 +12,10 @@
  * a generic row contract, not feat-specific fields.
  */
 import { SYSTEMS } from "@/config/site";
+import {
+  type ContentProvenance,
+  classifyBookProvenance,
+} from "@/lib/contentPreferences";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getCanonicalFeatCategory, getFeatUrl } from "@/lib/featCategories";
 import { systemCssKey, systemIdKey } from "@/lib/systems";
@@ -63,6 +67,7 @@ export interface FeatBrowseRow {
   sphereLabel: string;
   sourceBook: string;
   sourceBookTitle: string;
+  provenance: ContentProvenance;
   tags: string[];
   prerequisites: string;
   summary: string;
@@ -161,6 +166,7 @@ function featToBrowseRow(
     sourceBook: feat.sourceBook,
     sourceBookTitle:
       maps.bookMetaMap.get(feat.sourceBook)?.title ?? feat.sourceBook,
+    provenance: classifyBookProvenance(maps.bookMetaMap.get(feat.sourceBook)),
     tags: buildOrderedTagIds(feat, maps.bookMetaMap, maps.tagMap, {
       showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"),
     }),

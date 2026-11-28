@@ -16,6 +16,7 @@
  */
 import TagBadge from "@/components/TagBadge.astro";
 import { SYSTEMS } from "@/config/site";
+import { compactProvenance } from "@/lib/contentPreferences";
 import { browseSearchText, type FeatBrowseRow } from "@/lib/featBrowse";
 import type { BookMeta, TagEntry } from "@/lib/types";
 import { url } from "@/lib/url";
@@ -76,6 +77,7 @@ const letters = [...groups.keys()].sort((a, b) =>
             data-name={row.name.toLowerCase()}
             data-search={browseSearchText(row, tagMap)}
             data-system={row.system}
+            data-provenance={compactProvenance(row.provenance)}
             data-category={row.category}
             data-tags={row.tags.join(" ")}
             data-href={row.href}

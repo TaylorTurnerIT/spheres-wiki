@@ -57,6 +57,7 @@ beforeEach(() => {
 
 afterEach(() => {
   document.dispatchEvent(new Event("astro:before-swap"));
+  localStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -140,5 +141,65 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     await flush();
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("hides disabled third-party and april-fools rows across SSR and tail loads (#46)", async () => {
+    localStorage.setItem("pref:power-third-party", "false");
+    localStorage.setItem("pref:might-april-fools", "false");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          cap: 1,
+          total: 3,
+          labels: {},
+          tail: [
+            {
+              n: "Baron Feat",
+              u: "/power/feats/general/baron-feat/",
+              sys: "power",
+              k: "power",
+              sl: "Spheres of Power",
+              cat: "general",
+              cl: "General",
+              t: [],
+              p: "",
+              m: "3PP",
+              q: "baron feat",
+              pr: "third-party",
+            },
+            {
+              n: "Jester Feat",
+              u: "/might/feats/combat/jester-feat/",
+              sys: "might",
+              k: "might",
+              sl: "Spheres of Might",
+              cat: "combat",
+              cl: "Combat",
+              t: [],
+              p: "",
+              m: "Joke",
+              q: "jester feat",
+              pr: "april-fools",
+            },
+          ],
+        }),
+      }),
+    );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    const visibleRows = Array.from(
+      document.querySelectorAll<HTMLElement>(".browse-row"),
+    ).filter((r) => !r.hidden);
+    expect(visibleRows).toHaveLength(1);
+    expect(visibleRows[0]?.dataset.name).toBe("alpha");
+    expect(
+      document.querySelector("[data-browse-tail-status]")?.textContent,
+    ).toBe("1 feat");
   });
 });

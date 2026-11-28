@@ -1,4 +1,8 @@
 import { SYSTEMS } from "@/config/site";
+import {
+  type ContentProvenance,
+  classifyBookProvenance,
+} from "@/lib/contentPreferences";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getFeatUrl } from "@/lib/featCategories";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
@@ -15,6 +19,7 @@ export type TagDetailRow = {
   entryType: "talent" | "feat" | "sphere";
   sphereName: string;
   sourceBook: string;
+  provenance: ContentProvenance;
   tags: string[];
   tier?: string;
   /** Ordered badge ids for the row, excluding the browsed tag itself
@@ -99,6 +104,7 @@ function rowsFor(
           sphereId ??
           (entryType === "feat" ? "General" : entryType),
         sourceBook: entry.sourceBook,
+        provenance: classifyBookProvenance(bookMetaMap.get(entry.sourceBook)),
         tags: entry.tags,
         tier: entry.tier,
         badges: badges(entry).filter((id) => id !== tagId),
