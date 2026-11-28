@@ -2,7 +2,7 @@
 id: "mageknight-invisibility-core"
 name: "Invisibility [Core]"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 ---
 
 As a swift action, you may spend a spell point to become invisible for 1 round per mageknight level, or until you target a foe with an attack or magic.

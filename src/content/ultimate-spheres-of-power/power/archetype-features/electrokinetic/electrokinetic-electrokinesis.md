@@ -4,7 +4,7 @@ name: "Electrokinesis"
 level: 1
 tags: []
 replaces:
-  - weave-energy
+  - elementalist-weave-energy
 ---
 
 An electrokinetic gains the Destruction sphere, the Telekinesis Sphere, and the Electric Blast Destruction talent as bonus magic talents, but also gains the Energy Focus (electric blast) and Limited Telekinesis (metal objects) drawbacks without gaining bonus talents from them.

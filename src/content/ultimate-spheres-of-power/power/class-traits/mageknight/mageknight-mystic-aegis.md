@@ -2,7 +2,7 @@
 id: "mageknight-mystic-aegis"
 name: "Mystic Aegis"
 tags: ["spell-like"]
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Protection sphere"
 ---
 

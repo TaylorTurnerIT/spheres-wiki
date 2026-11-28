@@ -4,7 +4,7 @@ name: "Symbiotic Skill"
 level: 19
 tags: []
 replaces:
-  - armor-training-ex
+  - armorist-armor-training-ex
 ---
 
 At 19th level, the wielder may choose to use the spirit blade's base attack bonus for all attacks made by the wielder, even if not made using the spirit blade for as long as the spirit blade is in its possession.

@@ -2,7 +2,7 @@
 id: "hedgewitch-skillful-insights"
 name: "Skillful Insights"
 tags: []
-featureId: secret
+featureId: "hedgewitch-secret"
 
 ---
 

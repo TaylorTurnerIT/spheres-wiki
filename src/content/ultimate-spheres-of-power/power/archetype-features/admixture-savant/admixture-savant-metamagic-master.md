@@ -4,7 +4,7 @@ name: "Metamagic Master"
 level: 20
 tags: ["extraordinary"]
 replaces:
-  - energy-body
+  - elementalist-energy-body
 ---
 
 At 20th level, the admixture adept reduces the spell point cost of any metamagic feat applied to a destructive blast by 1, to a minimum of 0.

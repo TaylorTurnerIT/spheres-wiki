@@ -4,8 +4,8 @@ name: "Destructive Blows"
 level: 3
 tags: []
 replaces:
-  - stalwart-ex
-  - marked-su
+  - mageknight-stalwart-ex
+  - mageknight-marked-su
 ---
 
 At 3rd level, the dustbringer gains Improved Sunder as a bonus feat even if she does not meet the prerequisites. Additionally, whenever she attempts an unarmed strike to sunder an object, she adds her alter (destroy) damage to the attack.

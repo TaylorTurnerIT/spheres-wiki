@@ -2,7 +2,7 @@
 id: "shifter-superior-senses"
 name: "Superior Senses"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 10"
 ---
 

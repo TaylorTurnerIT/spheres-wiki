@@ -2,7 +2,7 @@
 id: "shifter-chameleon"
 name: "Chameleon"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 10"
 ---
 

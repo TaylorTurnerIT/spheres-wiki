@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-destruction"
 name: "Destruction Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Intense Magic (Su):** At 3rd level, whenever the incanter creates a destructive blast that deals hit point damage, he adds 1/2 his incanter level to the damage dealt (minimum +1). This bonus damage is not increased by Empower Spell or similar effects. This damage is of the same type as the destructive blast.

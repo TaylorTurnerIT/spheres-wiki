@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-illusion"
 name: "Illusion Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Extended Illusions (Su):** At 3rd level, any illusion the incanter creates and maintains through concentration lasts a number of additional rounds equal to 1/2 his incanter level after he stops maintaining concentration (minimum +1).

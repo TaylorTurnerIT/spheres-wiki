@@ -2,7 +2,7 @@
 id: "wraith-possess-armaments"
 name: "Possess Armaments"
 tags: []
-featureId: wraith-haunts
+featureId: "wraith-wraith-haunts"
 requires: "Enhancement sphere; object ride or path of the poltergeist"
 ---
 

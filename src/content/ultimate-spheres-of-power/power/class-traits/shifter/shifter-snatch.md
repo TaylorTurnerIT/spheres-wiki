@@ -2,7 +2,7 @@
 id: "shifter-snatch"
 name: "Snatch"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "Huge size"
 ---
 

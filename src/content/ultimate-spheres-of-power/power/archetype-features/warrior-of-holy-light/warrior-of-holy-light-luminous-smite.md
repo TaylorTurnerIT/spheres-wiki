@@ -4,7 +4,7 @@ name: "Luminous Smite"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - resist-magic-ex
+  - mageknight-resist-magic-ex
 ---
 
 At 1st level, whenever the warrior of holy light uses the Light sphere to cause a weapon he is wielding to emit bright light, they may spend an additional spell point to empower that weapon against evil. A warrior of holy light may place a glow effect on an unarmed strike or natural attack in this manner. For as long as the bright light effect remains and the warrior of holy light wields the weapon, the warrior of holy light gains a bonus on all attack rolls made with that weapon against evil creatures. This bonus is equal to his Charisma modifier. In addition, the weapon deals an amount of additional damage equal to 1/2 the warrior of holy light's class level (minimum: 1) to all evil creatures.

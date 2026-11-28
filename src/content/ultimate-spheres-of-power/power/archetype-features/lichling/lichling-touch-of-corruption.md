@@ -4,7 +4,7 @@ name: "Touch of Corruption"
 level: 2
 tags: ["supernatural"]
 replaces:
-  - blessingblight
+  - soul-weaver-blessingblight
 ---
 
 Beginning at 2nd level, a lichling may touch a target and fill it with negative energy.

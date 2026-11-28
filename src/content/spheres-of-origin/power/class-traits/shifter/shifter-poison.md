@@ -2,7 +2,7 @@
 id: "shifter-poison"
 name: "Poison"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 6"
 ---
 

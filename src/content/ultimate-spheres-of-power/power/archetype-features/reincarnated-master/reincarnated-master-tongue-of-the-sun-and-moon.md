@@ -4,7 +4,7 @@ name: "Tongue of the Sun and Moon"
 level: 14
 tags: ["extraordinary"]
 replaces:
-  - bonus-feat
+  - incanter-bonus-feat
 ---
 
 At 14th level, the reincarnated master can speak with any living creature.

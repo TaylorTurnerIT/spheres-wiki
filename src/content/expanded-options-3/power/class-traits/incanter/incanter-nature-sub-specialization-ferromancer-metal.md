@@ -2,7 +2,7 @@
 id: "incanter-nature-sub-specialization-ferromancer-metal"
 name: "Nature Sub-Specialization: Ferromancer (metal)"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

@@ -4,7 +4,7 @@ name: "Pact Caster"
 level: 1
 tags: ["spell-like"]
 replaces:
-  - occult-knowledge
+  - thaumaturge-occult-knowledge
 ---
 
 The pact master may form a pact with a powerful being with an 8 hour ritual. Once the pact is made, the pact master may summon a pact companion granted by his patron with a 1 hour ritual. This companion functions as a Conjuration sphere companion with a caster level equal to the pact master's class level. This caster level does not stack with those gained from other sources. The pact companion remains for 24 hours or until dismissed as a standard action and gains a bonus (form) or (type) talent at 2nd level and every 4 levels thereafter (6th, 10th, 14th, 18th). This does not remove the limit on a companion only possessing a single (type) talent. The pact master must still pay any additional spell point costs to summon the pact companion.

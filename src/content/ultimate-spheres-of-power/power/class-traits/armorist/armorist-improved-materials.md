@@ -2,7 +2,7 @@
 id: "armorist-improved-materials"
 name: "Improved Materials"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 6"
 ---
 

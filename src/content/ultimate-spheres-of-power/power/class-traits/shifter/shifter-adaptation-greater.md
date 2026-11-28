@@ -2,7 +2,7 @@
 id: "shifter-adaptation-greater"
 name: "Adaptation, Greater"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "adaptation, improved adaptation, shifter 10"
 ---
 

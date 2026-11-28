@@ -4,7 +4,7 @@ name: "A Genius for War"
 level: 1
 tags: []
 replaces:
-  - mental-powers
+  - symbiat-mental-powers
 ---
 
 The warmonger gains the War sphere and Totemic Presence as bonus talents, as well as the Personal Conflict drawback. This drawback may be bought off as normal. If the warmonger already possesses the War sphere, then the Totemic Presence talent is gained as a bonus talent with no drawback. If both are already possessed, then he may choose any talent from the War sphere as a bonus talent. The warmonger uses his class level as his caster level for this sphere. This stacks normally with caster levels from other sources.

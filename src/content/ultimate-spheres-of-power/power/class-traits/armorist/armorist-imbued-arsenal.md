@@ -2,7 +2,7 @@
 id: "armorist-imbued-arsenal"
 name: "Imbued Arsenal"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "bound equipment"
 ---
 

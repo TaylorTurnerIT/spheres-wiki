@@ -2,7 +2,7 @@
 id: "mageknight-strategic-planning"
 name: "Strategic Planning"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "War sphere"
 ---
 

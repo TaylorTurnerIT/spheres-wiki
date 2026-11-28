@@ -2,7 +2,7 @@
 id: "mageknight-mark-of-pain"
 name: "Mark of Pain"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Marked class feature"
 ---
 

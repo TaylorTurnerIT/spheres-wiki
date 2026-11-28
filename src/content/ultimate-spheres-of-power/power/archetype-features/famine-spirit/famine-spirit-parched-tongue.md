@@ -4,11 +4,11 @@ name: "Parched Tongue"
 level: 1
 tags: []
 replaces:
-  - boundless-communication-ex
-  - endless-communication-ex
-  - steal-language-su
+  - shifter-boundless-communication-ex
+  - shifter-endless-communication-ex
+  - shifter-steal-language-su
 alters:
-  - wild-empathy-ex
+  - shifter-wild-empathy-ex
 ---
 
 The famine spirit's speech calls out to those who share her hunger. At 1st level, this ability functions as wild empathy, except it can be used only on undead with an Intelligence of 2 or less (including mindless undead). Undead typically have a starting attitude of hostile.

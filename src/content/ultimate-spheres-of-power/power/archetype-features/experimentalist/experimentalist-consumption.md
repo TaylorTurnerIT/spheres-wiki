@@ -4,7 +4,7 @@ name: "Consumption"
 level: 2
 tags: []
 replaces:
-  - occult-knowledge
+  - thaumaturge-occult-knowledge
 ---
 
 At 2nd level, an experimentalist may preserve portions of dead creatures for later consumption, gaining the ability to take the creature's shape.

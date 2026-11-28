@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-time"
 name: "Time Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Fast (Su):** At 3rd level, the incanter gains a +10 feet bonus to his base movement speed, +5 feet for every 5 incanter levels he possesses.

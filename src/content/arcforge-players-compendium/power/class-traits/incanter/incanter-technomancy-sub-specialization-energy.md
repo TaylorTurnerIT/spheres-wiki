@@ -2,7 +2,7 @@
 id: "incanter-technomancy-sub-specialization-energy"
 name: "Technomancy Sub-Specialization: Energy"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace extended sprite, warning sprite and permanent sprite.

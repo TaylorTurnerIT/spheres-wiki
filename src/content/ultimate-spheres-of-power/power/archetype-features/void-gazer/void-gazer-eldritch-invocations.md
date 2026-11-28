@@ -4,7 +4,7 @@ name: "Eldritch Invocations"
 level: 1
 tags: []
 alters:
-  - invocations
+  - thaumaturge-invocations
 ---
 
 In an act of madness or desperation, the void gazer may attempt to channel the eldritch powers of the void directly through her psyche to power her magic. The void gazer only gains a number of uses of invocations per day equal to half her casting ability modifier. She may, as a free action, purposely suffer occulted backlash in order to gain an additional use of invocations. At 3rd level, the void gazer gains Stygian Immersion as a bonus talent.

@@ -4,7 +4,7 @@ name: "Channel Energy"
 level: 1
 tags: []
 replaces:
-  - combat-feat
+  - mageknight-combat-feat
 ---
 
 When a warrior of holy light reaches 4th level, he gains the supernatural ability to channel positive energy like a cleric. Using this ability consumes two uses of his lay on hands ability. A warrior of holy light uses her level as his effective cleric level when channeling positive energy. This is a Charisma-based ability.

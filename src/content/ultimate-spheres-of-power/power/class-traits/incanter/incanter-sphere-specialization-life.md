@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-life"
 name: "Life Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Bolstering Essence (Sp):** At 3rd level, the incanter may grant himself temporary hit points equal to his incanter level as a free action. These hit points last for 1 round. He can use this ability a number of times per day equal to 3 + his casting ability modifier.

@@ -4,7 +4,7 @@ name: "Spirit of Wrath"
 level: 1
 tags: []
 replaces:
-  - haunt-path
+  - wraith-haunt-path
 ---
 
 At 1st level, the draugr gains the Berserker sphere as a bonus sphere.

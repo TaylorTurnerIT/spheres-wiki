@@ -2,7 +2,7 @@
 id: "shifter-improved-evasion"
 name: "Improved Evasion"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "evasion, shifter 10"
 ---
 

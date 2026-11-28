@@ -4,7 +4,7 @@ name: "Psionics"
 level: 1
 tags: ["supernatural"]
 alters:
-  - psionics-su
+  - symbiat-psionics-su
 ---
 
 The chronomancer's powers are fundamentally different than those of most symbiats. The chronomancer does not gain any of the psionic effects normally available to the symbiat, and instead gains access to the following psionic effects-

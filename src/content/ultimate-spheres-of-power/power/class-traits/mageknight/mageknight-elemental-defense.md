@@ -2,7 +2,7 @@
 id: "mageknight-elemental-defense"
 name: "Elemental Defense"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Mystic Defense class feature"
 ---
 

@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-mind"
 name: "Mind Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Enchanting Smile (Su):** At 3rd level, the incanter gains Bluff, Diplomacy, and Intimidate as class skills and gains a +2 insight bonus to checks with those skills. This bonus increases by +1 for every five incanter levels he possesses, up to a maximum of +6 at 20th level.

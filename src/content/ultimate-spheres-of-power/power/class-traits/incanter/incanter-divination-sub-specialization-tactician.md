@@ -2,7 +2,7 @@
 id: "incanter-divination-sub-specialization-tactician"
 name: "Divination Sub-Specialization: Tactician"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace forewarned and foretell.

@@ -2,7 +2,7 @@
 id: "armorist-executioner"
 name: "Executioner"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 
 ---
 

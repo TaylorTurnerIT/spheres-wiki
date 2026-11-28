@@ -4,8 +4,8 @@ name: "Countermeasures"
 level: 3
 tags: ["extraordinary"]
 replaces:
-  - pushed-movement-su
-  - danger-sense-ex
+  - symbiat-pushed-movement-su
+  - symbiat-danger-sense-ex
 ---
 
 At 3rd level, a technopath gains a +1 bonus on saving throws against technological effects and a +1 dodge bonus to AC against attacks from technological weapons and constructs. These bonuses increase by +1 every three symbiat levels thereafter.

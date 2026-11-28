@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-creation"
 name: "Creation Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Creator's Focus (Su):** At 3rd level, whenever the incanter maintains an object he has created with the Creation sphere through concentration, that object remains a number of additional rounds equal to 1/2 his incanter level (minimum 1 round) after he ceases concentrating before disappearing.

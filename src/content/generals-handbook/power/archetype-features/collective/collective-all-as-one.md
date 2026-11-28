@@ -4,7 +4,7 @@ name: "All as One"
 level: 20
 tags: []
 replaces:
-  - wraith-form-mastery
+  - wraith-wraith-form-mastery
 ---
 
 At 20th level, the benefit from strength as one and inhabit vessel may be granting to any number of cohorts within collective range subject to his hive mind abilities. The collective may produce a new cohort from his followers in 1 hour. Slain cohorts no longer impose negative levels on other cohorts or penalties on followers.

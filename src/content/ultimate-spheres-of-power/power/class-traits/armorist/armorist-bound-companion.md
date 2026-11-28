@@ -2,7 +2,7 @@
 id: "armorist-bound-companion"
 name: "Bound Companion"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "natural materials or horseman’s materials"
 ---
 

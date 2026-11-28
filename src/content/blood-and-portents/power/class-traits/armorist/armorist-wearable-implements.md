@@ -2,7 +2,7 @@
 id: "armorist-wearable-implements"
 name: "Wearable Implements"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 6, bind implement class feature"
 ---
 

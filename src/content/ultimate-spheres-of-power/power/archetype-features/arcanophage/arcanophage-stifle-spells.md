@@ -4,7 +4,7 @@ name: "Stifle Spells"
 level: 3
 tags: []
 replaces:
-  - favored-element-su
+  - elementalist-favored-element-su
 ---
 
 At 3rd level, the arcanophage gains the Counterspell feat even if he does not meet the prerequisites and may use his spell mimicry ability to gain knowledge of any effects targeted by the counterspell as part of the action required to counterspell.

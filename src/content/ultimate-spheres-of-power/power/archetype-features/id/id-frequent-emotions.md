@@ -4,7 +4,7 @@ name: "Frequent Emotions"
 level: 2
 tags: []
 replaces:
-  - hypnotism-su
+  - eliciter-hypnotism-su
 ---
 
 An Id gains an emotion at 1st, 4th, 7th, 10th, 13th, 16th, and 19th levels, in addition to those gained at 2nd level and every 3 levels thereafter. This does not allow the Id to gain access to a lesser power before 5th level, a greater power before 8th level, or a master power before 11th level.

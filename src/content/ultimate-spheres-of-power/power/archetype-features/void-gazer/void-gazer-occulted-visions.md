@@ -4,7 +4,7 @@ name: "Occulted Visions"
 level: 1
 tags: []
 alters:
-  - forbidden-lore
+  - thaumaturge-forbidden-lore
 ---
 
 Coaxing out the secrets of the dark tapestry comes with a price. Her eyes are stained black by what she's seen, a physical manifestation of the unfathomable source of her knowledge. At 1st level the void gazer gains the Dark sphere as a bonus magic talent and the Clouded Vision oracle curse. If the void gazer has the Dark sphere already, she gains a bonus talent for this sphere instead. For determining the effects of the curse her oracle level is equal to her levels in void gazer plus one for every two Hit Dice or levels in classes other than void gazer. The void gazer may not increase the maximum range of her vision by any means save progressing the curse.

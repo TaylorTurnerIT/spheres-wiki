@@ -2,7 +2,7 @@
 id: "shifter-living-death"
 name: "Living Death"
 tags: ["supernatural"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "adaptation or undead kin"
 ---
 
