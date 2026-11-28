@@ -1854,9 +1854,11 @@ h6 {
 }
 .talent-header-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  row-gap: 2px;
+  column-gap: 8px;
 }
 .talent-header-bottom {
   display: flex;
@@ -1869,6 +1871,8 @@ h6 {
   font-size: var(--fs-md);
   font-weight: 700;
   color: var(--clr-active);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .talent-source {
   font-family: var(--font-display);
@@ -1876,7 +1880,10 @@ h6 {
   font-weight: 600;
   color: var(--clr-muted);
   font-style: italic;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 100%;
 }
 .talent-tag {
   font-family: var(--font-display);

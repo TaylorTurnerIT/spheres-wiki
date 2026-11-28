@@ -49,7 +49,7 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
     {/* New Arrivals */}
     <div class="store-top-col">
       {(latestFirstParty || latestThirdParty) && (
-        <SectionHeading label="New Arrivals" size="md" style="margin-top: 10px;" />
+        <SectionHeading level="eyebrow" label="New Arrivals" size="md" style="margin-top: 10px;" />
       )}
       <div style="display: flex; gap: 14px; padding: 12px 8px 16px 0; margin-top: -12px;">
         {latestFirstParty && (
@@ -69,7 +69,7 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
 
     {/* Featured Releases */}
     <div class="store-top-col">
-      <SectionHeading label="Featured Core Releases" size="md" style="margin-top: 10px;" />
+      <SectionHeading level="eyebrow" label="Featured Core Releases" size="md" style="margin-top: 10px;" />
       
       <StoreCarousel>
         {featuredCoreBooks.map(book => (
@@ -80,7 +80,7 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
   </div>
 
   {/* Official Section */}
-  <SectionHeading label="Official Publishers" size="md" style="margin-top: 20px;" />
+  <SectionHeading level="eyebrow" label="Official Publishers" size="md" style="margin-top: 20px;" />
 
   <div style="margin-top: 15px;">
     <SectionHeading label="Drop Dead Studios" />
@@ -103,7 +103,7 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
   {/* Third Party Section */}
   {sortedTPGroups.length > 0 && (
     <>
-      <SectionHeading label="Third Party Content" size="md" style="margin-top: 20px;" />
+      <SectionHeading level="eyebrow" label="Third Party Content" size="md" style="margin-top: 20px;" />
 
       {sortedTPGroups.map(group => (
         <div style="margin-top: 15px;">

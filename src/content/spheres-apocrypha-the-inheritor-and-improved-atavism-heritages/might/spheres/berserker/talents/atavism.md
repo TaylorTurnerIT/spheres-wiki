@@ -18,4 +18,20 @@ See Table: Atavism Heritages for more details. When you stop using this talent, 
 
 **Special:** You may take this talent multiple times, each time choosing a new heritage. You may only use one heritage at a time.
 
-**Table: Atavism Heritages**||~ Heritage Creature Type ||~ Heritage Associated Skills ||~ Suggested Heritage Thematics || || Aberration || Acrobatics, Climb, Fly, or Swim || Aboleth, naga, otyugh || || Animal || Handle Animal or Survival || Bear, lion, snake || || Construct || Disable Device or Knowledge (engineering) || Android, golem, robot || || Dragon || Intimidate or Fly || Dragon, linnorm, wyvern || || Fey || Bluff or Knowledge (nature) || Dryad, norn, sprite || || Humanoid || Diplomacy or Ride || Human, giant || || Magical beast || Survival or Stealth || Hydra, phoenix || || Monstrous humanoid || Perception or Survival || Harpy, lamia, minotaur || || Ooze || Climb or Escape Artist || Artist Slime, mold, shoggoth || || Outsider || Sense Motive or Spellcraft || Angel, elemental, rakshasa || || Plant || Perception or Stealth || Ghoran, treant || || Undead || Intimidate or Sense Motive || Ghoul, vampire, wight || || Vermin || Acrobatics or Stealth || Ant, crab, rat ||
+**Table: Atavism Heritages**
+
+| Heritage Creature Type | Heritage Associated Skills | Suggested Heritage Thematics |
+| --- | --- | --- |
+| Aberration | Acrobatics, Climb, Fly, or Swim | Aboleth, naga, otyugh |
+| Animal | Handle Animal or Survival | Bear, lion, snake |
+| Construct | Disable Device or Knowledge (engineering) | Android, golem, robot |
+| Dragon | Intimidate or Fly | Dragon, linnorm, wyvern |
+| Fey | Bluff or Knowledge (nature) | Dryad, norn, sprite |
+| Humanoid | Diplomacy or Ride | Human, giant |
+| Magical beast | Survival or Stealth | Hydra, phoenix |
+| Monstrous humanoid | Perception or Survival | Harpy, lamia, minotaur |
+| Ooze | Climb or Escape Artist | Artist Slime, mold, shoggoth |
+| Outsider | Sense Motive or Spellcraft | Angel, elemental, rakshasa |
+| Plant | Perception or Stealth | Ghoran, treant |
+| Undead | Intimidate or Sense Motive | Ghoul, vampire, wight |
+| Vermin | Acrobatics or Stealth | Ant, crab, rat |

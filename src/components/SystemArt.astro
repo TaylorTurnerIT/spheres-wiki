@@ -71,7 +71,7 @@ const stars = system === "power" ? makeStars(isBanner ? 0x50f3 : 0x51f7, isBanne
 
   <rect width={W} height={H} fill={glow.bg} />
   {isBanner && system === "might" && <rect width={W} height={H} fill={`url(#mightpattern-${system})`} opacity="0.3" />}
-  {isBanner && system !== "might" && <rect width={W} height={H} fill={`url(#sysglow-${system})`} />}
+  {isBanner && <rect width={W} height={H} fill={`url(#sysglow-${system})`} />}
 
   {system === "power" && (
     <>

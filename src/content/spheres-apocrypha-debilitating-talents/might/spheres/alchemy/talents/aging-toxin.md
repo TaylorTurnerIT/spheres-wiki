@@ -15,6 +15,4 @@ You may choose for your poison to begin to aggressively age the creature, increa
 | Young Adult | none |
 | Middle Age | -1 to all physical ability scores |
 | Old Age | -2 to all physical ability scores |
-
 | Venerable | -3 to all physical ability scores |
-|---|---|

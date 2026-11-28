@@ -74,9 +74,14 @@ A reader always knows which system they're in by color alone.
 | `--clr-tag-prov` | #474540 | Provenance — 3PP content (warm gray) |
 | `--clr-tag-rules` | #8c1d40 | PF1e rules descriptor — Ex / Su / Sp (crimson) |
 
-### Dark Mode
-**Not implemented.** No dark theme exists. If added later, every Surface, Text, Brand, and System
-Accent token above needs a mapped dark equivalent, plus contrast re-check on the `color-mix` tag buckets.
+### Themes (Light & Dark Modes)
+Three themes are shipped via `document.documentElement.dataset.theme`, persisted in `localStorage` under `spheres-wiki-theme` (applied inline in `Base.astro` before first paint):
+
+- **`light`** (default): parchment-tinted light tokens (`--clr-bg: #e3ddd6`, `--clr-surface: #ede8df`, `--clr-brand: #990000`).
+- **`dark-parchment`**: warm sepia-brown dark surface (`--clr-bg: #211a12`, `--clr-surface: #2c2318`, `--clr-text: #f2e7cf`, `--clr-brand: #f0b34a`) with brightened system accents (`--clr-power: #7fb0f0`, `--clr-might: #f0934e`, `--clr-guile: #c09bf5`, `--clr-champ: #6fd27d`).
+- **`dark-night`**: cool navy dark surface (`--clr-bg: #131a2b`, `--clr-surface: #1e2942`, `--clr-text: #e6ecf8`, `--clr-brand: #8fb0ff`) sharing the brightened dark system accents.
+
+All text/surface pairs target WCAG AA contrast. `@media print` forces light tokens regardless of the active dark theme so printed pages do not waste ink. Remaining polish: synchronizing theme-change transitions across page elements is tracked in issue `#56`.
 
 ---
 
