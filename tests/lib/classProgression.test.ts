@@ -17,6 +17,13 @@ describe("class progression", () => {
     expect(computeBAB(10, "half")).toBe(5);
     expect(computeSave(10, "good")).toBe(7);
     expect(computeSave(10, "poor")).toBe(3);
+    expect(computeSave(1, "good", true)).toBe(1);
+    expect(computeSave(5, "good", true)).toBe(3);
+    expect(computeSave(10, "good", true)).toBe(5);
+    expect(computeSave(1, "poor", true)).toBe(0);
+    expect(computeSave(2, "poor", true)).toBe(1);
+    expect(computeSave(5, "poor", true)).toBe(2);
+    expect(computeSave(10, "poor", true)).toBe(3);
     expect(formatBAB(11)).toBe("+11/+6/+1");
   });
 

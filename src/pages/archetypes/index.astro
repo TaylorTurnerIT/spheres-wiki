@@ -75,16 +75,17 @@ for (const [, arc] of archetypeMap) {
 }
 
 // Sort archetypes within each class group alphabetically,
-// but "Spheres {ClassName}" always first
+// but "Spheres {ClassName}" / "Sphere {ClassName}" always first
 function sortArcs(arcs: ArcRow[], className: string): ArcRow[] {
   const classEntry = arcs.map(({ arc }) => classForArchetype(arc)).find(Boolean);
-  const baseConversionName = `Spheres ${classEntry?.name ?? className}`;
-  return [...arcs].sort((a, b) => compareArcRows(a, b, baseConversionName));
+  const label = classEntry?.name ?? className;
+  const baseNames = new Set([`Spheres ${label}`, `Sphere ${label}`]);
+  return [...arcs].sort((a, b) => compareArcRows(a, b, baseNames));
 }
 
-function compareArcRows(a: ArcRow, b: ArcRow, baseConversionName: string): number {
-  const aPriority = Number(a.arc.name !== baseConversionName);
-  const bPriority = Number(b.arc.name !== baseConversionName);
+function compareArcRows(a: ArcRow, b: ArcRow, baseNames: Set<string>): number {
+  const aPriority = Number(!baseNames.has(a.arc.name));
+  const bPriority = Number(!baseNames.has(b.arc.name));
   return aPriority - bPriority || a.arc.name.localeCompare(b.arc.name);
 }
 
