@@ -28,3 +28,5 @@ A charm uses the crafter's MSB rather than their caster level when determining t
 | Skill bonus (competence) | 1x competence bonus | Mind | +20 | Bonus squared x 100 gp |
 | Spell resistance | 1/2 granted resistance | Protection | - | 10,000 gp per point over SR 12, SR 13 minimum |
 | CMB/CMD (competence, one combat maneuver) | 3x bonus | Enhancement | +5 | Bonus squared x 1,000 gp |
+
+<sup>1</sup> While uncommon, it is possible to have magic items that grant luck, insight, profane, or sacred bonuses to AC or saving throws, morale bonuses to saving throws, or other bonuses. When applying such benefits through a charm, morale bonuses have Mind as a base sphere, insight bonuses have Divination as a base sphere, and luck, profane, and sacred bonuses have Fate as a base sphere.
