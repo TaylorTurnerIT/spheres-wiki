@@ -1,6 +1,10 @@
+import rehypeStringify from "rehype-stringify";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
 import { describe, expect, it } from "vitest";
 import { getEntryUrl, getEntryUrlByName } from "../../src/lib/entryDatabase";
-import {
+import remarkEntryLinks, {
   autoLinkPrerequisites,
   type EntryResolvers,
   parsePrerequisiteText,
@@ -387,6 +391,169 @@ describe("autoLinkPrerequisites — preserves non-text children", () => {
 
     expect(paraNode.children.some((n: any) => n.type === "emphasis")).toBe(
       true,
+    );
+  });
+});
+
+describe("autoLinkPrerequisites — round 6 label and boundary cases", () => {
+  it("links colon outside bold and preserves ': '", () => {
+    const paraNode = {
+      children: [
+        {
+          type: "strong",
+          children: [{ type: "text", value: "Prerequisites" }],
+        },
+        { type: "text", value: ": Alchemy sphere." },
+      ],
+    };
+
+    autoLinkPrerequisites(paraNode, "/", stubResolvers);
+
+    expect(filterLinks(paraNode.children).map((l: any) => l.url)).toEqual([
+      "/might/alchemy/",
+    ]);
+    expect(paraNode.children[1]).toEqual({ type: "text", value: ": " });
+  });
+
+  it("handles glued title/flavor line before prerequisites and stops before trailing body line", () => {
+    const paraNode = {
+      children: [
+        { type: "strong", children: [{ type: "text", value: "Overturn" }] },
+        { type: "text", value: "\n" },
+        {
+          type: "strong",
+          children: [{ type: "text", value: "Prerequisite:" }],
+        },
+        { type: "text", value: " Alchemy sphere.\nBlast in body prose." },
+      ],
+    };
+
+    autoLinkPrerequisites(paraNode, "/", stubResolvers);
+
+    expect(filterLinks(paraNode.children).map((l: any) => l.url)).toEqual([
+      "/might/alchemy/",
+    ]);
+    expect(paraNode.children.at(-1)).toEqual({
+      type: "text",
+      value: "\nBlast in body prose.",
+    });
+  });
+
+  it("stops linking at a same-line trailing section label", () => {
+    const paraNode = {
+      children: [
+        {
+          type: "strong",
+          children: [{ type: "text", value: "Prerequisites:" }],
+        },
+        { type: "text", value: " Alchemy sphere. " },
+        { type: "strong", children: [{ type: "text", value: "Benefit:" }] },
+        { type: "text", value: " Blast." },
+      ],
+    };
+
+    autoLinkPrerequisites(paraNode, "/", stubResolvers);
+
+    expect(filterLinks(paraNode.children).map((l: any) => l.url)).toEqual([
+      "/might/alchemy/",
+    ]);
+  });
+
+  it("supports line-start no-colon Prerequisites and stops at newline before Description", () => {
+    const paraNode = {
+      children: [
+        {
+          type: "strong",
+          children: [{ type: "text", value: "Prerequisites" }],
+        },
+        { type: "text", value: " Alchemy sphere\n" },
+        {
+          type: "strong",
+          children: [{ type: "text", value: "Description" }],
+        },
+        { type: "text", value: "\nBlast." },
+      ],
+    };
+
+    autoLinkPrerequisites(paraNode, "/", stubResolvers);
+
+    expect(filterLinks(paraNode.children).map((l: any) => l.url)).toEqual([
+      "/might/alchemy/",
+    ]);
+  });
+
+  it("preserves inline non-colon bold and continues linking after it", () => {
+    const inlineBold = {
+      type: "strong",
+      children: [{ type: "text", value: "aquatic feature" }],
+    };
+    const paraNode = {
+      children: [
+        {
+          type: "strong",
+          children: [{ type: "text", value: "Prerequisite:" }],
+        },
+        { type: "text", value: ' Alchemy sphere, "' },
+        inlineBold,
+        { type: "text", value: '", Blast.' },
+      ],
+    };
+
+    autoLinkPrerequisites(paraNode, "/", stubResolvers);
+
+    expect(paraNode.children).toContain(inlineBold);
+    expect(filterLinks(paraNode.children).map((l: any) => l.url)).toEqual([
+      "/might/alchemy/",
+      "/power/destruction/blast/",
+    ]);
+  });
+
+  it("does not trigger auto-linking on inline Prerequisites without a colon", () => {
+    const paraNode = {
+      children: [
+        { type: "text", value: "See " },
+        {
+          type: "strong",
+          children: [{ type: "text", value: "Prerequisites" }],
+        },
+        { type: "text", value: " Alchemy sphere for details." },
+      ],
+    };
+
+    autoLinkPrerequisites(paraNode, "/", stubResolvers);
+
+    expect(filterLinks(paraNode.children)).toEqual([]);
+  });
+});
+
+describe("remarkEntryLinks — end-to-end prerequisite paragraph pass", () => {
+  const renderMd = async (md: string) =>
+    String(
+      await unified()
+        .use(remarkParse)
+        .use(remarkEntryLinks, { base: "/spheres-wiki/" })
+        .use(remarkRehype)
+        .use(rehypeStringify)
+        .process(md),
+    );
+
+  it("links colon-outside-bold and glued flavor/body paragraphs without linking trailing body prose", async () => {
+    const colonOutsideBoldHtml = await renderMd(
+      "**Prerequisites**: Alchemy sphere.",
+    );
+    expect(colonOutsideBoldHtml).toContain(
+      '<strong>Prerequisites</strong>: <a href="/spheres-wiki/might/alchemy/">Alchemy sphere</a>.',
+    );
+
+    const gluedHtml = await renderMd(
+      "**Overturn**\n**Prerequisite:** Alchemy sphere.\nWhen you use Duplicate to create a replica.",
+    );
+    expect(gluedHtml).toContain(
+      '<a href="/spheres-wiki/might/alchemy/">Alchemy sphere</a>.',
+    );
+    expect(gluedHtml).toContain("When you use Duplicate to create a replica.");
+    expect(gluedHtml).not.toContain(
+      'href="/spheres-wiki/power/creation/duplicate/"',
     );
   });
 });
