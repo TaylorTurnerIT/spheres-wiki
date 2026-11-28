@@ -55,3 +55,4 @@ You also acquire the Acclimate and Pathing abilities.
 **Pathing:** Some talents have the (pathing) tag, allowing you to grant differing benefits to allies dealing with the specific area you designate.
 [Heedless Advance]
 [Pointer]
+[Cartographer]
