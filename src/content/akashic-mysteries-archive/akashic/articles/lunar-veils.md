@@ -26,7 +26,7 @@ tags: []
 
 **Body:** Cardinal's Cape, Ceradon's Eternity<sup>C7S</sup>, Heart of Yggdrasil<sup>C7S</sup>, Heaven's Blessing<sup>C7S</sup>, Martyr's Toga, Unicorn's Barding<sup>C7S</sup>
 
-^^Veils marked with "C7S" can be found in the City of 7 Seraphs campaign setting.^^
+<sup>Veils marked with "C7S" can be found in the City of 7 Seraphs campaign setting.</sup>
 
 ---
 

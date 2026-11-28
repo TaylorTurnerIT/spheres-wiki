@@ -288,8 +288,8 @@ Craft Wondrous item, transformation trinket class feature, creator must be a hen
 
 | Type | Caster Level | Armor Bonus | Rounds Per Day | Finishing Move | Price |
 |---|---|---|---|---|---|
-| Type | 1 | 5th | 4 | 10 | 3d6 | 3,000 gp |
-| Type | 2 | 10th | 6 | 20 | 5d6 | 8,000 gp |
+| Type 1 | 5th | 4 | 10 | 3d6 | 3,000 gp |
+| Type 2 | 10th | 6 | 20 | 5d6 | 8,000 gp |
 | Type 3 | 15th | 8 | 30 | 8d6 | 30,000 gp |
 
 ## Trash Bag

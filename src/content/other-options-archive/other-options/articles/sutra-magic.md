@@ -67,8 +67,8 @@ The sutra caster level is equal to the character's total levels in any sutra cas
 | 19th | 19th | 10th | 7th |
 | 20th | 20th | 10th | 7th |
 
-^^1 Sutra caster classes include all classes with divine spellcasting, enlightened scholars and monks.^^
-^^2 Alchemists are included with arcane spellcasters for the purpose of determining your effective sutra caster level.^^
+<sup>1 Sutra caster classes include all classes with divine spellcasting, enlightened scholars and monks.</sup>
+<sup>2 Alchemists are included with arcane spellcasters for the purpose of determining your effective sutra caster level.</sup>
 
 ### Effective Spell level
 

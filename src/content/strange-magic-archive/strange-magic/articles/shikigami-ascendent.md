@@ -4,7 +4,7 @@ name: Shikigami Ascendent
 tags: []
 ---
 
-//"I say to you againe, doe not call up Any that you can not put downe; by the Which I meane, Any that can in Turne call up Somewhat against you, whereby your Powerfullest Devices may not be of use. Ask of the Lesser, lest the Greater shal not wish to Answer, and shal commande more than you."// Jedediah Orne, The Case of Charles DexterWard; H.P. Lovecraft (1927)
+*"I say to you againe, doe not call up Any that you can not put downe; by the Which I meane, Any that can in Turne call up Somewhat against you, whereby your Powerfullest Devices may not be of use. Ask of the Lesser, lest the Greater shal not wish to Answer, and shal commande more than you."* Jedediah Orne, The Case of Charles DexterWard; H.P. Lovecraft (1927)
 
 **What Is A Shikigami Ascendant?**
 Most onmyōji bind a nature spirit, or kami, of moderate power to their service. The binding process installs the spirit in a shell of origami paper, a quarterstaff, or some other, physical home, from which it gains an enhanced ability to interact with the physical world at the cost of being bound to that physical world. This bound spirit is generally known as a shikigami. As a spiritual being locked in the physical world by outside forces, a shikigami is not its own master and cannot choose to return from whence it came of its own volition. The spirit's friends and schemes are put to the wayside, all in the name of the onmyōji who called it forth to the material world.

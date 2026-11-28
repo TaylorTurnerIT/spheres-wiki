@@ -577,7 +577,7 @@ When activated as a standard action, a snowy weevil crawls up to a willing creat
 
 #### Stonefly
 
-**Biome(s):**Wetland
+**Biome(s):** Wetland
 **Feed Cost:** 1
 **Reactivation Cost:** 1
 **Duration:** 1 minute/level

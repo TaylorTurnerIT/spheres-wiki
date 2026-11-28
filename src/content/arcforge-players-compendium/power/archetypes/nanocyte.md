@@ -1,6 +1,6 @@
 ---
 id: "nanocyte"
-name: "Nanocyte [LG]"
+name: "Nanocyte"
 className: armorist
 tags: []
 ---

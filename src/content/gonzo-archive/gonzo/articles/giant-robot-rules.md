@@ -497,8 +497,8 @@ The mecha may affect multiple creatures with its beam weapon, this upgrade comes
 
 **Table: Widespread Destruction**
 
-| Area | Type | Range | BP Cost |
-|---|---|---|---|
+| Area Type | Range | BP Cost |
+|---|---|---|
 | Line | 1/2 weapons first range increment | 50 |
 | Cone | 1/4 weapons first range increment | 100 |
 | Burst (centered on mecha) | 0ft (radius - 1/4 weapons first range increment) | 200 |

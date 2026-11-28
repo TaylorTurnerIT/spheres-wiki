@@ -129,7 +129,7 @@ Smith Magical Weapons And Armor, Nature sphere, War sphere; **Price** 8,085 gp
 #### Sheltering Shield, Specialized
 
 **Aura** strong Conjuration, Nature and War; **CL** 15th
-**Slot** none; ****Price 25,170 gp; **Weight** 15 lbs.
+**Slot** none; **Price** 25,170 gp; **Weight** 15 lbs.
 
 This +2 defiant<sup>UE</sup> green-touched intercepting heavy steel shield is similar to its lesser cousin, but with an additional enchantment that raises its protective power against one type of foe. The damage reduction from the defiant special ability does not stack with the damage reduction from the green-touched special ability, but it does apply to attacks after the first each round. Most specialized sheltering shields are tuned to work against undead or some type of evil outsider.
 

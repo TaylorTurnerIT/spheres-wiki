@@ -4,7 +4,7 @@ name: "General Drawbacks"
 type: "article"
 ---
 
-# General Drawbacks
+## General Drawbacks
 General drawbacks are the currency by which a casting tradition grants boons and bonus spell points. The more general drawbacks a tradition has, the more power it can grant its casters.
 
 Some drawbacks are especially powerful; these drawbacks count as two drawbacks when calculating potential boons and bonus spell points. With GM permission a general drawback might be removed after character creation, but the caster must also lose the boon or bonus spell points gained from that drawback.

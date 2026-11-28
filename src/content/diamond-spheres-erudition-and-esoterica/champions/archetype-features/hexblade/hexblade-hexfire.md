@@ -6,7 +6,7 @@ tags:
   - supernatural
 ---
 
-//And all at once her umber skin blazed into an inferno—a flame not born of wood and heat but the blue din of a near-night sky. Strange symbols snaked through her flesh, and from them billowed a smoke so dark that one could almost imagine her gone, if not for her eyes.//
+*And all at once her umber skin blazed into an inferno—a flame not born of wood and heat but the blue din of a near-night sky. Strange symbols snaked through her flesh, and from them billowed a smoke so dark that one could almost imagine her gone, if not for her eyes.*
 
 At 1st level whenever the hexblade uses an Occultism sphere rite, she can choose to become wreathed in hexfire for 2 rounds—using a rite while benefitting from hexfire extends it by 1 round.
 

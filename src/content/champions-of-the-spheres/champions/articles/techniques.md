@@ -320,7 +320,7 @@ You teleport around the battlefield rapidly, delivering strikes to multiple crea
 **Duration** see text
 **Saving Throw** see text; **Spell Resistance** see text
 **Prerequisites** Card Casting
-**Description **
+**Description**
 You search your deck for a single card which costs 4 or fewer spell points and immediately play it
 
 ---

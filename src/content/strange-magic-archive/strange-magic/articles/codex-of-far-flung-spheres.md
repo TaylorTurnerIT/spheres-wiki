@@ -394,6 +394,6 @@ An area of shimmering energy simply crashes into being, and little crackles of e
 **Recitation Level:** 5
 **Duration:** 5 rounds
 **Similar School:** transmutation
-**Saving Throw:**Will negates (harmless)
+**Saving Throw:** Will negates (harmless)
 
 Those who are slow are made fast. Each round at the beginning of your turn, the creature with the lowest Dexterity score within the recitation's area of effect receives the benefits of the grace and haste spells for 1 round.

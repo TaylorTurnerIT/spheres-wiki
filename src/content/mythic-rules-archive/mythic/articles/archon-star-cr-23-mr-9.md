@@ -43,7 +43,7 @@ At will─aid, continual flame, greater teleport (self plus 50 lbs. of objects o
 2nd─cure moderate wounds (4), eagle's splendor, spiritual weapon<sup>D</sup>, status
 1st─cure light wounds (2), divine favor, entropic shield, faerie fire<sup>D</sup>, remove fear, sanctuary (DC 21), shield of faith<sup>MS</sup>
 0 (at will)─guidance, resistance, stabilize, virtue
-\**D** Domain spell; Domains Light, Tactics; **MS** Mythic spell
+**D** Domain spell; Domains Light, Tactics; **MS** Mythic spell
 
 ## Statistics
 
