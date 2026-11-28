@@ -1,7 +1,7 @@
 ---
 id: "momentous-force"
 name: "Momentous Force"
-tier: "basic"
+tier: "advanced"
 ---
 
 **Prerequisites:** Brute Sphere (Quick Force), base attack bonus +10.

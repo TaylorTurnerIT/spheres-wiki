@@ -1,7 +1,7 @@
 ---
 id: "snatching-dash"
 name: "Snatching Dash"
-tier: "basic"
+tier: "advanced"
 ---
 
 **Prerequisites:** Barroom sphere (Take to Go), Scoundrel sphere.
