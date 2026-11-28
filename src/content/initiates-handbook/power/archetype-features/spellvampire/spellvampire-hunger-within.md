@@ -1,0 +1,12 @@
+---
+id: "spellvampire-hunger-within"
+name: "Hunger Within"
+level: 1
+tags: ["extraordinary"]
+replaces:
+  - bestial-trait
+---
+
+At 1st level, the spellvampire gains a bite attack. This is a primary attack that deals 1d6 damage (1d4 Small), and uses 1-1/2 her strength bonus when dealing damage if it is the only attack made on the spellvampire's turn. When dealing damage with this bite attack, she may choose to reduce the damage she deals to 0.
+
+This replaces the bestial trait gained at 2nd level
