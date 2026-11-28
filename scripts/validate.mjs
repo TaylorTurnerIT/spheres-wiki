@@ -81,7 +81,7 @@ const BODY_MARKUP_RULES = [
   },
   {
     name: "Wikidot plus heading",
-    re: /^\+{1,4} \S/m,
+    re: /^\+{1,6}\*? \S/m,
     hint: "convert Wikidot + heading markup to Markdown # headings or remove leftover nav",
   },
   {
