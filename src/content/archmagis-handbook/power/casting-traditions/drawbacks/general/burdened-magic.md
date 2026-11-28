@@ -7,3 +7,7 @@ Without expending proper energy, it becomes difficult for you to utilize your ma
 When using any effect that can enhance or change a sphere effect by spending additional spell points such as (amp) effects, metamagic feats, and dual sphere feats you may include the spellpoint cost of the effect when determining the cost of the sphere effect for this drawback.
 
 This includes the cost from spending a spell point to allow an effect to remain without concentration, but only if it is spent as part of the action to create the sphere effect.
+
+**Addendum (*Baron's Imposing Mausoleum*):** If you have the Burdened Magic drawback, you may apply one of the following additional conditions. Each condition counts as one additional drawback.
+
+**Growing Burden:** For every 4 caster levels you possess, the minimum number of spell points you may use without requiring a concentration check increases by 1. You take a -4 penalty on your concentration check from Burdened Magic for each spell point used below the minimum.
