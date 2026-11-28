@@ -8,7 +8,7 @@ import type { TocItem, TocGroup } from '@/components/TableOfContents.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildSections } from '@/lib/categorize';
 import type { SectionResult } from '@/lib/categorize';
-import { splitBodyOnMarkers, renderMarkdownFragment } from '@/lib/renderBody';
+import { splitBodyOnMarkers, renderMarkdownFragment, findBaseAbilityByMarker } from '@/lib/renderBody';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
 import EntryCard from '@/components/EntryCard.astro';
@@ -133,11 +133,11 @@ const orderedBase: typeof base = [];
 const baseSet = new Set(base.map(t => t.id));
 
 for (const seg of bodySegments) {
-  if (seg.type === 'base-ability' && baseSet.has(seg.id)) {
-    const t = base.find(b => b.id === seg.id);
-    if (t) {
+  if (seg.type === 'base-ability') {
+    const t = findBaseAbilityByMarker(base, seg.id);
+    if (t && baseSet.has(t.id)) {
       orderedBase.push(t);
-      baseSet.delete(seg.id);
+      baseSet.delete(t.id);
     }
   }
 }
@@ -189,8 +189,8 @@ const groups: TocGroup[] = sections.map(sec => ({
         if (seg.type === 'markdown') {
           return <div class="entry-description" set:html={seg.html} />;
         }
-        const t = base.find(b => b.id === seg.id);
-        const tContent = talentRendered.find(r => r.id === seg.id);
+        const t = findBaseAbilityByMarker(base, seg.id);
+        const tContent = t ? talentRendered.find(r => r.id === t.id) : undefined;
         const tBook = t ? bookMetaMap.get(t.sourceBook) : undefined;
         return t ? (
           <div data-pagefind-weight="0.5">

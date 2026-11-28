@@ -11,13 +11,13 @@ A creature subject to this mutagen gains a delayed damage pool equal to twice yo
 
 **Toxicity:** The creature becomes fatigued for 10 minutes on a failed save.
 
-[[collapsible show="+ Rule Reminder—Delayed Damage" hide="- Hide"]]
-[[note]]
-**Rule Reminder—Delayed Damage**
-Whenever you would take damage, you may redirect any amount of it to your delayed damage pool, as long as it does not exceed the pool’s maximum capacity. Damage reduction and resistances are applied before redirecting the damage. 
+<details>
+<summary>Rule Reminder—Delayed Damage</summary>
 
-Your delayed damage pool empties at the end of your turn each round, resetting it to 0 and inflicting any damage stored in the pool on you, bypassing any resistances you possess. Any additional effects of the attack, such as poison, are still incurred immediately even if the entire damage of the attack is redirected to the delayed damage pool. 
+Whenever you would take damage, you may redirect any amount of it to your delayed damage pool, as long as it does not exceed the pool’s maximum capacity. Damage reduction and resistances are applied before redirecting the damage.
+
+Your delayed damage pool empties at the end of your turn each round, resetting it to 0 and inflicting any damage stored in the pool on you, bypassing any resistances you possess. Any additional effects of the attack, such as poison, are still incurred immediately even if the entire damage of the attack is redirected to the delayed damage pool.
 
 Any healing you receive in excess of your maximum hp automatically reduces the amount of damage in your delayed damage pool.
-[[/note]]
-[[/collapsible]]
+
+</details>
