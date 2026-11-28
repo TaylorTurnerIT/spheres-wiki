@@ -4,8 +4,8 @@ name: "Shadow Residue"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - summon-equipment-su
-  - armor-training-ex
+  - armorist-summon-equipment-su
+  - armorist-armor-training-ex
 ---
 
 A darkshaper is able to leave behind some of her shadow on her target. When she lands an attack with her shadow limb, she may cast a (shadow) talent on that target as a swift action at the talent's normal spell point cost.

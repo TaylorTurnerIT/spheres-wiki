@@ -4,7 +4,7 @@ name: "Wraith Form"
 level: 7
 tags: ["supernatural"]
 replaces:
-  - elemental-movement
+  - elementalist-elemental-movement
 ---
 
 At 7th level, the soul adept becomes incorporeal for a maximum number of rounds per day equal to his class level + his casting ability modifier, gaining the incorporeal subtype with the following modifications:

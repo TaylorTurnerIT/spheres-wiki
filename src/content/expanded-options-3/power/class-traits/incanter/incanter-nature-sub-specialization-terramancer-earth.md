@@ -2,7 +2,7 @@
 id: "incanter-nature-sub-specialization-terramancer-earth"
 name: "Nature Sub-Specialization: Terramancer (earth)"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

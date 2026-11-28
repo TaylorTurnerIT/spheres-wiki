@@ -2,7 +2,7 @@
 id: "mageknight-shared-marking"
 name: "Shared Marking"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Marked class feature, War sphere"
 ---
 

@@ -4,7 +4,7 @@ name: "Vajra"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - bound-equipment-su
+  - armorist-bound-equipment-su
 ---
 
 As a swift action a vajrahasta may call to her hands a vajra, a weapon of lightning made solid. This is a thrown weapon (and counts as a weapon in the thrown weapons group) with a 20 ft. range increment that deals 1d6 piercing damage and 1d6 electricity damage. This electricity damage is considered part of the vajra's normal weapon damage dice, and so is multiplied on a critical hit. The vajrahasta is proficient with her vajras.

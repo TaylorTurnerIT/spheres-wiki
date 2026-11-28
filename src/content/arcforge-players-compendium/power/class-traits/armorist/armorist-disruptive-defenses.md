@@ -2,7 +2,7 @@
 id: "armorist-disruptive-defenses"
 name: "Disruptive Defenses"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 
 ---
 

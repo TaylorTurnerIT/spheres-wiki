@@ -4,9 +4,9 @@ name: "Void Blade"
 level: 1
 tags: []
 replaces:
-  - summon-equipment-su
+  - armorist-summon-equipment-su
 alters:
-  - bound-equipment-su
+  - armorist-bound-equipment-su
 ---
 
 At 1st level, the void wielder must bind a special weapon called a void blade, a weapon of terrible power. Any creature slain or destroyed by a void blade finds a fragment of its essence trapped inside. The void blade may retain the essence of up to two creatures at one time. If additional creatures are slain or destroyed, the void wielder may choose to dismiss a retained essence and retain the new essence. Despite the name, the void blade can be any weapon with which the void wielder is proficient. The special abilities of the void blade function only for the void wielder; to any other creature it functions as a normal masterwork weapon of its type. The void blade otherwise functions as a bound weapon and the void wielder still gains additional bound equipment options as normal from leveling, but must always keep her void blade bound.

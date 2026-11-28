@@ -2,7 +2,7 @@
 id: "mageknight-shifted-karma"
 name: "Shifted Karma"
 tags: ["supernatural"]
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Marked class feature"
 ---
 

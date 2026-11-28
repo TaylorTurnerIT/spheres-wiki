@@ -2,7 +2,7 @@
 id: "incanter-protection-sub-specialization-lattice-weaver"
 name: "Protection Sub-Specialization: Lattice Weaver"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 This following ability replaces resistance, energy absorption, and protected life.

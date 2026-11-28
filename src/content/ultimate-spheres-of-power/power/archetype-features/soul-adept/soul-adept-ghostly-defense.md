@@ -4,7 +4,7 @@ name: "Ghostly Defense"
 level: 5
 tags: ["supernatural"]
 replaces:
-  - elemental-defense-su
+  - elementalist-elemental-defense-su
 ---
 
 At 5th level, the soul adept gains a +2 bonus to saving throws vs. mind-affecting effects, death effects, disease, paralysis, poison, sleep effects, and stunning. These bonuses increase by 2 at 11th and 17th level.

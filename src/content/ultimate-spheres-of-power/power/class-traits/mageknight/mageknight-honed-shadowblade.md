@@ -2,7 +2,7 @@
 id: "mageknight-honed-shadowblade"
 name: "Honed Shadowblade"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Shadowblade"
 ---
 

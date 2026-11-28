@@ -4,7 +4,7 @@ name: "Insatiable Consumption"
 level: 20
 tags: ["supernatural"]
 replaces:
-  - second-skin-ex
+  - shifter-second-skin-ex
 ---
 
 At 20th level, whenever a famine spirit uses Greater Vital Strike with a bite attack, it functions as a vorpal weapon. In addition, any creature that she decapitates with this ability or dies while swallowed whole has their soul consumed.

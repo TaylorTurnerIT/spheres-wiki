@@ -2,7 +2,7 @@
 id: "shifter-braineater-savant"
 name: "Braineater Savant"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "braineater"
 ---
 

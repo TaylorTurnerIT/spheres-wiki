@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-fallen-fey"
 name: "Fallen Fey Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Fey Nature (Ex):** At 3rd level, while under the effects of his fey-link the incanter gains DR/cold iron and an insight bonus to attack rolls made with natural weapons granted by the Fallen Fey sphere equal to half his class level.

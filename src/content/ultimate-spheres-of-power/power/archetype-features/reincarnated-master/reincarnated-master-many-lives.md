@@ -4,7 +4,7 @@ name: "Many Lives"
 level: 6
 tags: ["extraordinary"]
 replaces:
-  - bonus-feat
+  - incanter-bonus-feat
 ---
 
 At 6th level, if the reincarnated master is killed, he automatically reincarnates as the spell 1 day later. The reincarnated master appears in a safe location within 1 mile of his previous body. For one week, the reincarnated master always knows the direction and distance to his old body.

@@ -2,7 +2,7 @@
 id: "mageknight-chivalry"
 name: "Chivalry"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Resist Magic class feature, War sphere"
 ---
 

@@ -2,7 +2,7 @@
 id: "mageknight-black-dog-companion"
 name: "Black Dog Companion"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Level 4, 1 talent with the Curse descriptor"
 ---
 

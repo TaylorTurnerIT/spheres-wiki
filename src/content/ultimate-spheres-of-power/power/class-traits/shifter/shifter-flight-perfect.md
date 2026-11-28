@@ -2,7 +2,7 @@
 id: "shifter-flight-perfect"
 name: "Flight, Perfect"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 6"
 ---
 

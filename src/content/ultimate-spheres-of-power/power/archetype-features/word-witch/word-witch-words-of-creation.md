@@ -4,7 +4,7 @@ name: "Words of Creation"
 level: 1
 tags: ["spell-like"]
 replaces:
-  - shadowstuff
+  - fey-adept-shadowstuff
 ---
 
 Word witches gain a limited ability to utilize words of creation. With this power, the word witch can create effects by conjuring forth physical manifestations of the words that describe them.

@@ -2,7 +2,7 @@
 id: "armorist-piercing-specialist"
 name: "Piercing Specialist"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 
 ---
 

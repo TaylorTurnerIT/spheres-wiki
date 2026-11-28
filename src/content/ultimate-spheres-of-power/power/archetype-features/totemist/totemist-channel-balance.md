@@ -4,7 +4,7 @@ name: "Channel Balance"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - channel-energy
+  - soul-weaver-channel-energy
 ---
 
 A totemist, like any other soul weaver, may channel spiritual energy that affect nearby creatures.

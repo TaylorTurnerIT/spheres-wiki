@@ -4,7 +4,7 @@ name: "Hot Hand"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - forbidden-lore
+  - thaumaturge-forbidden-lore
 ---
 
 At 1st level, the gambler gains Ante Up as a bonus feat. He gains a bonus to his caster level and base attack bonus equal to his current ante (to a maximum of 2 + 1 for every four gambler levels they possess beyond 1st) and may use Ante Up to increase his ante as a free action once per round rather than a swift action. This does not allow the gambler to use Ante Up multiple times per round.

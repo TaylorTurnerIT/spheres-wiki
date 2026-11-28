@@ -4,7 +4,7 @@ name: "Steel Sentries"
 level: 3
 tags: ["supernatural"]
 replaces:
-  - armor-training-ex
+  - armorist-armor-training-ex
 ---
 
 At 3rd level you gain the Dancing Weapon talent as a bonus talent.

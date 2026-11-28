@@ -2,7 +2,7 @@
 id: "mageknight-self-reliance"
 name: "Self-Reliance"
 tags: ["extraordinary"]
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Life sphere"
 ---
 

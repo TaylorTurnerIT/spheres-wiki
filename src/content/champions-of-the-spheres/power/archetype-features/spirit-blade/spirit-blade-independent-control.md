@@ -4,7 +4,7 @@ name: "Independent control"
 level: 20
 tags: ["supernatural"]
 replaces:
-  - infinite-arsenal-su
+  - armorist-infinite-arsenal-su
 ---
 
 At 20th level, the spirit blade and wielder fully share all combat talents, magic talents, and combat feats known with each other.

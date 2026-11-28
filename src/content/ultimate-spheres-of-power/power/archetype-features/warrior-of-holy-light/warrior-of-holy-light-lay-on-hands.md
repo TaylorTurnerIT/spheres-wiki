@@ -4,7 +4,7 @@ name: "Lay on Hands"
 level: 2
 tags: ["supernatural"]
 replaces:
-  - mystic-combat-su
+  - mageknight-mystic-combat-su
 ---
 
 Beginning at 2nd level, a warrior of holy light can heal wounds (his own or those of others) by touch. Each day she can use this ability a number of times equal to 1/2 her mageknight level plus her Charisma modifier. With one use of this ability, a warrior of holy light can heal 1d6 hit points of damage for every two warrior of holy light levels he possesses. Using this ability is a standard action, unless the warrior of holy light targets himself, in which case it is a swift action. Despite the name of this ability, a warrior of holy light only needs one free hand to use this ability.

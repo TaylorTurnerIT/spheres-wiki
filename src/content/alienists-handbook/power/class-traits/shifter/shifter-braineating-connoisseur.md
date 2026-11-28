@@ -2,7 +2,7 @@
 id: "shifter-braineating-connoisseur"
 name: "Braineating Connoisseur"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "braineater savant, shifter level 12th"
 ---
 

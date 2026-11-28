@@ -4,7 +4,7 @@ name: "Empathic Link"
 level: 1
 tags: ["spell-like"]
 replaces:
-  - hypnotism-su
+  - eliciter-hypnotism-su
 ---
 
 At 1st level, as a swift action, the empathic duelist may attempt to create an empathic link with a creature within his charm range for a number of rounds equal to his casting ability modifier. The target creature is allowed a Will save to negate this effect with a DC of 10 + 1/2 class level + casting ability modifier + persuasive bonus. If successful, the empathic duelist can read the passive signs from the target's mind and gains a +1 insight bonus to attack and damage rolls against that target as well as to AC and saves against attacks and spells, spell-like abilities, sphere effects, and supernatural abilities originating from that target. This bonus increases by +1 at 5th level and every 4 levels thereafter. This link is suppressed, but not ended, if the target creature moves outside of charm range. The empathic duelist may use this ability a number of times per day equal to 3 plus 1/2 his class level.

@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-divination"
 name: "Divination Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Forewarned (Su):** At 3rd level, the incanter can always act in the surprise round even if he fails to attempt a Perception roll to notice a foe, but he is still considered flat-footed until he takes an action. In addition, he receives a bonus on initiative checks equal to 1/2 his incanter level (minimum +1).

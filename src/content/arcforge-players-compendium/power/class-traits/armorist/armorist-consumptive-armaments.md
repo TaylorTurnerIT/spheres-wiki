@@ -2,7 +2,7 @@
 id: "armorist-consumptive-armaments"
 name: "Consumptive Armaments"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 
 ---
 

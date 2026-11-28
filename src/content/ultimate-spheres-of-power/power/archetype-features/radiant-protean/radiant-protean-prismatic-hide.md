@@ -4,7 +4,7 @@ name: "Prismatic Hide"
 level: 8
 tags: []
 replaces:
-  - immunity-to-poison-ex
+  - shifter-immunity-to-poison-ex
 ---
 
 At 8th level, the radiant protean gains access to the following unique traits which she can add to her shapeshift forms:

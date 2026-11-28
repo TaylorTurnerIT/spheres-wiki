@@ -2,7 +2,7 @@
 id: "armorist-space-bending-equipment"
 name: "Space-Bending Equipment"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 ---
 
 The armorist's summoned and bound armors gain the collapsible special ability. The armorist adds intercepting (+1) to the list of special abilities she can add to summoned and bound shields, and adds phasic (+2) to the list of special abilities she can add to summoned and bound weapons.

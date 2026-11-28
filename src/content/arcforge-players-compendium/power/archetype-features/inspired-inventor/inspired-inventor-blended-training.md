@@ -4,11 +4,11 @@ name: "Blended Training"
 level: 1
 tags: []
 replaces:
-  - master-illusionist-ex
-  - truesight-sp
-  - hide-in-plain-sight-su
-  - see-in-darkness-su
-  - feytouched
+  - fey-adept-master-illusionist-ex
+  - fey-adept-truesight-sp
+  - fey-adept-hide-in-plain-sight-su
+  - fey-adept-see-in-darkness-su
+  - fey-adept-feytouched
 ---
 
 An inspired inventor gains a combat or magic talent every time he gains a class level. Inspired inventors use their casting ability modifier as their practitioner modifier.

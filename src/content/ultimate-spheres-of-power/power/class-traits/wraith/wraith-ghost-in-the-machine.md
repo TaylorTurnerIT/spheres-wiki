@@ -2,7 +2,7 @@
 id: "wraith-ghost-in-the-machine"
 name: "Ghost in the Machine"
 tags: []
-featureId: wraith-haunts
+featureId: "wraith-wraith-haunts"
 requires: "object ride, Technologist feat"
 ---
 

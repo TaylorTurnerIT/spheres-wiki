@@ -2,7 +2,7 @@
 id: "armorist-fully-loaded"
 name: "Fully Loaded"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 
 ---
 

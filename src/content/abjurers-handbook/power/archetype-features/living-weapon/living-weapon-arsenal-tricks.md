@@ -4,7 +4,7 @@ name: "Arsenal Tricks"
 level: 1
 tags: []
 alters:
-  - arsenal-trick
+  - armorist-arsenal-trick
 ---
 
 The living weapon may not gain the Heavy Armor or Tower Shield arsenal tricks. They may choose from the following arsenal tricks in addition to the normal arsenal tricks available to an armorist:

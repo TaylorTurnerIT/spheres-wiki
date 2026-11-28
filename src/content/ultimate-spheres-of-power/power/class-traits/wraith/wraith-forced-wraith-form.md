@@ -2,7 +2,7 @@
 id: "wraith-forced-wraith-form"
 name: "Forced Wraith Form"
 tags: []
-featureId: wraith-haunts
+featureId: "wraith-wraith-haunts"
 requires: "share wraith form"
 ---
 

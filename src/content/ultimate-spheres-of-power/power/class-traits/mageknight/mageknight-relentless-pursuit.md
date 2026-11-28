@@ -2,7 +2,7 @@
 id: "mageknight-relentless-pursuit"
 name: "Relentless Pursuit"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Marked class feature"
 ---
 

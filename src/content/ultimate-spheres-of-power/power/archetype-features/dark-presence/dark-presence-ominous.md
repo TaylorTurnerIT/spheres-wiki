@@ -4,7 +4,7 @@ name: "Ominous"
 level: 6
 tags: []
 replaces:
-  - persuasive-su
+  - eliciter-persuasive-su
 ---
 
 The dark presence gains a +2 bonus to the DCs of his War sphere abilities and dark presence class features, as well as Bluff, Diplomacy and Intimidate checks. These bonuses increase to +3 at 6th level, +4 at 12th level, and +5 at 18th level.

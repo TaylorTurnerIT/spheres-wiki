@@ -2,7 +2,7 @@
 id: "shifter-impaling-charge"
 name: "Impaling Charge"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "powerful charge"
 ---
 

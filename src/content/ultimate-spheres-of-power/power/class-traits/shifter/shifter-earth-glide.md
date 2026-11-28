@@ -2,7 +2,7 @@
 id: "shifter-earth-glide"
 name: "Earth Glide"
 tags: ["supernatural"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "home in the underground, shifter 10"
 ---
 

@@ -2,7 +2,7 @@
 id: "shifter-reach"
 name: "Reach"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 6"
 ---
 

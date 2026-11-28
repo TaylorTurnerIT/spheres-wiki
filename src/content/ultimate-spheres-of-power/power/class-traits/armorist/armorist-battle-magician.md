@@ -2,7 +2,7 @@
 id: "armorist-battle-magician"
 name: "Battle Magician"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 5"
 ---
 

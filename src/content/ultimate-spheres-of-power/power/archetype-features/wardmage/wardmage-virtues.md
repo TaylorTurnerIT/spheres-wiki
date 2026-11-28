@@ -4,7 +4,7 @@ name: "Virtues"
 level: 1
 tags: []
 replaces:
-  - resist-magic-ex
+  - mageknight-resist-magic-ex
 ---
 
 The strength of the mystic ward is modified by the wardmage's virtues. The wardmage receives one virtue at 1st level and an additional virtue every 4 wardmage levels beyond that. She may choose from the following virtues:

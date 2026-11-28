@@ -2,7 +2,7 @@
 id: "shifter-detachable-claws"
 name: "Detachable Claws"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "claws"
 ---
 

@@ -4,7 +4,7 @@ name: "Spirit Totem"
 level: 2
 tags: ["supernatural"]
 replaces:
-  - blessingblight
+  - soul-weaver-blessingblight
 ---
 
 As the totemist gains levels, she learns totems she may use. Beginning at 2nd level the totemist can call upon the spirits of nature to aid allies in various tasks. The spirit totem list is as follows:

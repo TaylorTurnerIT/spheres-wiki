@@ -4,8 +4,8 @@ name: "Bone Equipment"
 level: 1
 tags: ["supernatural"]
 alters:
-  - infinite-arsenal-su
-  - summon-equipment-su
+  - armorist-infinite-arsenal-su
+  - armorist-summon-equipment-su
 ---
 
 At 1st level, a bonewright gains Death as a bonus sphere.

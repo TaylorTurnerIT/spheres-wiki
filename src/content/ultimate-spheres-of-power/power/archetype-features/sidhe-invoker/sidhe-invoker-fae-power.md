@@ -4,7 +4,7 @@ name: "Fae Power"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - shadowstuff
+  - fey-adept-shadowstuff
 ---
 
 Instead of manipulating shadowstuff, the sidhe invoker draws on his ability to manipulate the plane of Faerie. The sidhe invoker gains a pool of fae points equal to 1/2 his class level + his casting ability modifier (minimum 1). The sidhe invoker may spend fae points in place of shadow points when using surreal feats.

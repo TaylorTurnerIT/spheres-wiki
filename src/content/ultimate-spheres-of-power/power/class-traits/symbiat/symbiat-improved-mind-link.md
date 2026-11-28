@@ -2,7 +2,7 @@
 id: "symbiat-improved-mind-link"
 name: "Improved Mind Link"
 tags: []
-featureId: psionics-su
+featureId: "symbiat-psionics-su"
 ---
 
 At 9th level, the symbiat always knows the direction and distance to any creature under the effect of his mind link and any conditions affecting them: confused, disabled, diseased, dying, nauseated, panicked, poisoned, staggered, stunned, unconscious, unharmed, wounded, etc.

@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-death"
 name: "Death Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Power over Undead (Su):** At 3rd level, the incanter receives Command Undead or Turn Undead as a bonus feat. He can channel energy a number of times per day equal to 3 + his casting ability modifier, but only to use the selected feat. He can take other feats to add to this ability, such as Extra Channel and Improved Channel, but not feats that alter this ability, such as Elemental Channel and Alignment Channel. The DC to save against these feats is equal to 10 + 1/2 his incanter level + his casting ability modifier.

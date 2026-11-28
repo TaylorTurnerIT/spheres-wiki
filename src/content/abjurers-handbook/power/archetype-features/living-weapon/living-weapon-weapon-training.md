@@ -4,7 +4,7 @@ name: "Weapon Training"
 level: 5
 tags: ["extraordinary"]
 replaces:
-  - armor-training-ex
+  - armorist-armor-training-ex
 ---
 
 At 5th level, the living weapon gains the weapon training class feature as a fighter of equal level. Any levels he has in the fighter class stack with his living weapon levels for the purpose of this feature. 

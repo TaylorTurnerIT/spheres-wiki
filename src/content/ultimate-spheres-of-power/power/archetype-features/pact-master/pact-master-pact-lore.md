@@ -4,7 +4,7 @@ name: "Pact Lore"
 level: 1
 tags: []
 replaces:
-  - forbidden-lore
+  - thaumaturge-forbidden-lore
 ---
 
 At 1st level, the pact master may call upon his patron to receive greater power. The pact master's active pact companion must spend a move action to channel this boon prior to the pact master casting a sphere effect. The pact master gains a +2 bonus on caster level for the effect, increasing by +1 at 5th level and every 4 levels thereafter (9th, 13th, and 17th). Channeling the extra power weakens the pact companion, inflicting 1d4 points of Constitution burn on the companion. This burn acts as Constitution damage that cannot be healed except by the pact master dismissing the companion and resting to regain spell points. This damage is inflicted regardless of any immunity the companion may have. A pact companion whose Constitution is reduced to 0 by this ability cannot be summoned again for 1 week.

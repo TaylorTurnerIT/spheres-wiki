@@ -2,7 +2,7 @@
 id: "armorist-grenadier"
 name: "Grenadier"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 6"
 
 ---

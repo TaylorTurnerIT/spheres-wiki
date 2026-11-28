@@ -4,7 +4,7 @@ name: "Mighty Rage"
 level: 20
 tags: []
 replaces:
-  - wraith-form-mastery
+  - wraith-wraith-form-mastery
 ---
 
 At 20th level, the draugr gains the mighty rage ability of the barbarian.

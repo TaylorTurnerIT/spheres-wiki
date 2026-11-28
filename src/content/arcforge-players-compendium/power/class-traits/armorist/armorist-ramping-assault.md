@@ -2,7 +2,7 @@
 id: "armorist-ramping-assault"
 name: "Ramping Assault"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 
 ---
 

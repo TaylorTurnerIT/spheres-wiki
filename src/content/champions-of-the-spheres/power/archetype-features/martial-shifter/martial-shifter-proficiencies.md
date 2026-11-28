@@ -4,7 +4,7 @@ name: "Proficiencies"
 level: 2
 tags: []
 replaces:
-  - bestial-trait
+  - shifter-bestial-trait
 ---
 
 Martial shifters are proficient with simple weapons, as well as light armor and bucklers. In addition, if this is this character's first level in any class, they may select a martial tradition of their choice.
