@@ -4,7 +4,7 @@ name: "Swarm Form"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - wraith-form-su
+  - wraith-wraith-form-su
 ---
 
 At 1st level, for a number of rounds per day equal to his class level plus his casting ability modifier, the swarmheart may divide himself into a swarm of vermin.

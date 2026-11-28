@@ -4,8 +4,8 @@ name: "Animal Companion"
 level: 1
 tags: ["extraordinary"]
 replaces:
-  - lingering-transformation
-  - quick-transformation
+  - shifter-lingering-transformation
+  - shifter-quick-transformation
 ---
 
 A pack master gains an animal companion, as the druid class feature, using his shifter level as his effective druid level. The pack master may have more than one animal companion, but he must divide up his effective druid level between his companions to determine the abilities of each companion.

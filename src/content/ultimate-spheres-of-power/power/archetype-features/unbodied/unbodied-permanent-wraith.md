@@ -4,7 +4,7 @@ name: "Permanent Wraith"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - wraith-form-su
+  - wraith-wraith-form-su
 ---
 
 At 1st level, the unbodied is permanently locked in wraith form. If the unbodied ends his turn neither possessing a creature or object, nor manifested in his physical body, he takes 1 point of nonlethal damage. This increases to 2 points at 5th character level, 3 points at 10th character level, 4 points at 15th character level. This damage can't be healed by any means other than by time spent possessing a creature or object and bypasses immunity and resistance to nonlethal damage. Nonlethal damage from this ability can't be reduced or redirected. While possessing a creature or his refuge object (see the object ride wraith haunt), this damage heals at the rate of 1 point per minute. While possessing any other object, it heals at a rate of 1 point per hour. The unbodied does not need to eat and gains no further bonuses or penalties from aging, though still dies permanently when his maximum age is reached.

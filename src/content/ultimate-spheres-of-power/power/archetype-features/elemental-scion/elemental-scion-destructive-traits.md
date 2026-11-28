@@ -4,7 +4,7 @@ name: "Destructive Traits"
 level: 1
 tags: []
 alters:
-  - bestial-trait
+  - shifter-bestial-trait
 ---
 
 The elemental scion may take Destruction talents in place of bestial traits.

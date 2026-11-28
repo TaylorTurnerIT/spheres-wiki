@@ -2,7 +2,7 @@
 id: "wraith-ghost-glide"
 name: "Ghost Glide"
 tags: []
-featureId: wraith-haunts
+featureId: "wraith-wraith-haunts"
 requires: "wraith 7"
 ---
 

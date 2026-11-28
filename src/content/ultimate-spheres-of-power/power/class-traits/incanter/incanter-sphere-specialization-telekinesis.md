@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-telekinesis"
 name: "Telekinesis Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Telekinetic Impediment (Sp):** At 3rd level, the incanter may spend an immediate action to attempt to impede an attack made against a creature within 30 feet of him, including himself. He must declare he is using this ability before the attack roll is made. The attack suffers a -1 penalty, -1 per 5 incanter levels he possesses. He may use this ability a number of times per day equal to 3 + his casting ability modifier.

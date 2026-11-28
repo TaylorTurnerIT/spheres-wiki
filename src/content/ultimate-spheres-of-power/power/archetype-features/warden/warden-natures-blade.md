@@ -4,8 +4,8 @@ name: "Nature's Blade"
 level: 1
 tags: []
 replaces:
-  - armor-training-ex
-  - quick-summons
+  - armorist-armor-training-ex
+  - armorist-quick-summons
 ---
 
 A warden gains the nature sphere as a bonus sphere at 1st level and treats his class level as his caster level for (spirit) talents from the nature sphere. This stacks normally with caster levels gained from other classes.

@@ -4,7 +4,7 @@ name: "Unbreakable Will"
 level: 2
 tags: []
 replaces:
-  - occult-knowledge
+  - thaumaturge-occult-knowledge
 ---
 
 At 2nd level a knight of willpower gains immunity to fear and any other non-allied creature normally immune to fear loses that immunity while within 10 ft. of the knight of willpower, replacing their usual immunity with a +4 bonus to saves against fear effects.

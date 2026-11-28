@@ -4,7 +4,7 @@ name: "Hunter's Call"
 level: 4
 tags: ["supernatural"]
 replaces:
-  - lingering-transformation
+  - shifter-lingering-transformation
 ---
 
 At 4th level, the beastlord may spend 2 spell points to target any number of animals, magical beasts, and vermin at medium range. The targets must make a Will save or else it will treat her words and actions favorably (targets who can't understand her language can only obey simple instructions). The beastlord can give the targets orders, but she must win an opposed Charisma check to convince the creature to do something it wouldn't ordinarily do. Non-mindless targets never follow suicidal or obviously harmful orders, though intelligent targets may be convinced that something dangerous is worth doing.

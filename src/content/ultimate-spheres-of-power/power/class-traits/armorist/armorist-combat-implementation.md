@@ -2,7 +2,7 @@
 id: "armorist-combat-implementation"
 name: "Combat Implementation"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 6, bind implement class feature"
 ---
 

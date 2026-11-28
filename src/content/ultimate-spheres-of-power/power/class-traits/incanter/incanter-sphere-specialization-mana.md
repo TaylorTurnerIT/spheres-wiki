@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-mana"
 name: "Mana Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Mana Master:** The incanter's mastery over magic is unmatched by any other. At 3rd level, he gains a +2 bonus on all Spellcraft and Knowledge (arcana) checks, increasing by +1 at 7th level and every 4 levels thereafter. Additionally, he gains a +1 bonus to all magic skill checks, and his magic skill defense.

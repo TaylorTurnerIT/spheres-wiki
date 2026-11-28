@@ -2,7 +2,7 @@
 id: "shifter-shifting-style"
 name: "Shifting Style"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "At least 1 combat talent not from the Alchemy, Equipment, Tech, or Trap sphere; Knowledge of Many Shapes class feature"
 ---
 

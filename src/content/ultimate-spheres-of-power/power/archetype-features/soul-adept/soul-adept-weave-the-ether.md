@@ -4,7 +4,7 @@ name: "Weave the Ether"
 level: 3
 tags: ["supernatural"]
 replaces:
-  - favored-element-su
+  - elementalist-favored-element-su
 ---
 
 At 3rd level, the soul adept gains Ghostly Admixture as a bonus feat, even if he does not meet the prerequisites, and may make admixtures even without the Admixture talent, so long as they use the Ghostly Admixture feat. When using this feat, he uses the higher of his Destruction and Death caster levels for determining the effects of each sphere.

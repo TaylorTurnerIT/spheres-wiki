@@ -2,7 +2,7 @@
 id: "incanter-nature-sub-specialization-phytomancer-plant"
 name: "Nature Sub-Specialization: Phytomancer (plant)"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

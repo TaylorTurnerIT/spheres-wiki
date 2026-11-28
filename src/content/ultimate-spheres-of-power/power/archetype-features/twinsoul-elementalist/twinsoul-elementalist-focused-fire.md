@@ -4,7 +4,7 @@ name: "Focused Fire"
 level: 3
 tags: []
 replaces:
-  - favored-element-su
+  - elementalist-favored-element-su
 ---
 
 At 3rd level, when the elemental conduit casts a destructive blast benefiting from the elemental conduit's destructive capacitor ability, it deals bonus damage equal to half the twinsoul elementalist's class level. At 9th level, this increases to her full class level. At 15th level, this increases to 1.5 times her class level.

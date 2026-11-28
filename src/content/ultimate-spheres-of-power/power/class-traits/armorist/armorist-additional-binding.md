@@ -2,7 +2,7 @@
 id: "armorist-additional-binding"
 name: "Additional Binding"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "bound equipment"
 ---
 

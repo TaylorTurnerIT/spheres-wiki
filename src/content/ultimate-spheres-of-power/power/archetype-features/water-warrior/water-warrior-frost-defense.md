@@ -4,7 +4,7 @@ name: "Frost Defense"
 level: 5
 tags: ["extraordinary"]
 replaces:
-  - elemental-defense-su
+  - elementalist-elemental-defense-su
 ---
 
 At 5th level, a water warrior gains Frost Resistance equal to 5 + their elementalist level.

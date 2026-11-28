@@ -2,7 +2,7 @@
 id: "armorist-natural-materials"
 name: "Natural Materials"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 ---
 
 The armorist may summon equipment or create bound equipment out of darkwood, darkleaf cloth, greenwood, or normal wood treated with the ironwood ritual.

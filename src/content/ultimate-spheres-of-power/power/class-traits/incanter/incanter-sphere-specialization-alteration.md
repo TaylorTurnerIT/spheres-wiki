@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-alteration"
 name: "Alteration Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Battleshaping (Su):** At 3rd level, the incanter may grant himself or a creature under the effects of his shapeshift one trait as a swift action. This trait cannot cost a spell point and must be one that he can grant through his shapeshift. This trait lasts for 1 round per 2 incanter levels and if the target so chooses they may resist this effect without the need for a saving throw. This trait stacks with polymorph effects, including shapeshift.

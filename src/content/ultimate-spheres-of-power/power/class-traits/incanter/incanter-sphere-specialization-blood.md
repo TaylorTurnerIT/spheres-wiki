@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-blood"
 name: "Blood Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Red Minion (Su):** At 3rd level, the incanter gains a Tiny blood construct as a permanent servant. As the incanter gains levels, he may choose to increase the size of the construct based on the following table, changeable when the incanter gains a level. The incanter may choose to advance the blood construct's Hit Dice to that of an available size without actually increasing its size, if he so chooses.

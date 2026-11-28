@@ -2,7 +2,7 @@
 id: "armorist-overclocked-armaments"
 name: "Overclocked Armaments"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "advanced armaments, armorist 10"
 
 ---

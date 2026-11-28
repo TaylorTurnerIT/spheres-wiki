@@ -2,7 +2,7 @@
 id: "incanter-time-sub-specialization-acceleration"
 name: "Time Sub-Specialization: Acceleration"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace retry and twist time.

@@ -4,7 +4,7 @@ name: "Agile Strength"
 level: 2
 tags: []
 replaces:
-  - mystic-combat-su
+  - mageknight-mystic-combat-su
 ---
 
 At 2nd level, a resizer ignores penalties to ability scores when changing size.

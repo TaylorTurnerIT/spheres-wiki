@@ -4,7 +4,7 @@ name: "Elemental Shapeshifter"
 level: 1
 tags: []
 alters:
-  - shapeshifter
+  - shifter-shapeshifter
 ---
 
 At first level, the elemental scion gains the Alteration sphere and the Elemental Transformation talent as a bonus magic talents, as well as the Beast Soul drawback.

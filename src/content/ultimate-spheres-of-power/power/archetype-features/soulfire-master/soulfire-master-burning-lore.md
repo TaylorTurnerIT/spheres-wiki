@@ -4,7 +4,7 @@ name: "Burning Lore"
 level: 1
 tags: ["supernatural"]
 alters:
-  - forbidden-lore
+  - thaumaturge-forbidden-lore
 ---
 
 At first level, the soulfire master does not risk the usual penalties of backlash when using forbidden lore. Instead, when backlash occurs, the spell is completed normally and the soulfire master suffers a point of Constitution burn. A soulfire master cannot use this ability if doing so would reduce his Constitution to 0. This ability otherwise acts as forbidden lore, including the caster level bonus increasing with class level and for effects that modify the chance of backlash.

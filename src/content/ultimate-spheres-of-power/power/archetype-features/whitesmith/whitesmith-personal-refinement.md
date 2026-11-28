@@ -4,7 +4,7 @@ name: "Personal Refinement"
 level: 3
 tags: ["supernatural"]
 replaces:
-  - bound-equipment-su
+  - armorist-bound-equipment-su
 ---
 
 Whenever a whitesmith enhances a piece of equipment she is holding or wearing, she does not need to concentrate to maintain the enhancement so long as the item is on her person.

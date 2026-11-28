@@ -4,10 +4,10 @@ name: "I Am the Night"
 level: 1
 tags: []
 replaces:
-  - boundless-communication-ex
-  - endless-communication-ex
-  - steal-language-su
-  - wild-empathy-ex
+  - shifter-boundless-communication-ex
+  - shifter-endless-communication-ex
+  - shifter-steal-language-su
+  - shifter-wild-empathy-ex
 ---
 
 At 1st level the nocturnal predator gains a bonus to Stealth equal to 1/2 his class level and Nightvision as a bonus Bestial trait.

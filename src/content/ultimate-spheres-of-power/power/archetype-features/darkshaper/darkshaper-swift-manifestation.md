@@ -4,7 +4,7 @@ name: "Swift Manifestation"
 level: 15
 tags: []
 replaces:
-  - quick-summons
+  - armorist-quick-summons
 ---
 
 At 15th level the darkshaper may use shadow limb as a swift action.

@@ -4,7 +4,7 @@ name: "Wind Focus"
 level: 3
 tags: ["supernatural"]
 replaces:
-  - favored-element-su
+  - elementalist-favored-element-su
 ---
 
 At 3rd level, a wind warrior adds 1/2 their elementalist level to all damage dealt with air blasts.

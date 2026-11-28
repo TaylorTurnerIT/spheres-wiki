@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-conjuration"
 name: "Conjuration Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Summoner's Charm (Su):** At 3rd level, whenever the incanter summons a companion from the Conjuration sphere and maintain its presence through concentration, the companion remains for a number of rounds after he ceases concentrating equal to 1/2 his incanter level (minimum 1) before disappearing.

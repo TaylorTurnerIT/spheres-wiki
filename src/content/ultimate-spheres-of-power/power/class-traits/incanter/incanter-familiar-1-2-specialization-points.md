@@ -2,7 +2,7 @@
 id: "incanter-familiar-1-2-specialization-points"
 name: "Familiar (1-2 specialization points)"
 tags: []
-featureId: incanter-specializations
+featureId: "incanter-incanter-specializations"
 ---
 
 The incanter gains a familiar, as the wizard's arcane bond option, using his incanter levels as wizard levels for this purpose.

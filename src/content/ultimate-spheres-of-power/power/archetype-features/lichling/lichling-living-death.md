@@ -4,7 +4,7 @@ name: "Living Death"
 level: 1
 tags: ["extraordinary"]
 replaces:
-  - channel-energy
+  - soul-weaver-channel-energy
 ---
 
 A lichling uses her Charisma modifier in place of her Constitution modifier when determining the number of hit points gained from her soul weaver levels. She may also use her Charisma modifier in place of her Constitution modifier when calculating her Fortitude saving throw.

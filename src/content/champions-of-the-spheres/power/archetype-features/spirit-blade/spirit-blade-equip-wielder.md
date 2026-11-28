@@ -4,7 +4,7 @@ name: "Equip Wielder"
 level: 5
 tags: []
 alters:
-  - bound-equipment-su
+  - armorist-bound-equipment-su
 ---
 
 At 5th level, when summoning a bound armor, shield, staff, or weapon while in weapon form and being wielded or possessing a wielder, it may appear on the wielder or possessed creature as if they were the spirit blade.

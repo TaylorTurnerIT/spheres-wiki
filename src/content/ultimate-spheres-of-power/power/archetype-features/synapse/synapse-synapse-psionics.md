@@ -4,7 +4,7 @@ name: "Synapse Psionics"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - pushed-movement-su
+  - symbiat-pushed-movement-su
 ---
 
 A synapse gains the following psionic abilities:

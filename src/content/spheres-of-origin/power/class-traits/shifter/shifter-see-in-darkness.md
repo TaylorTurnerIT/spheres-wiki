@@ -2,7 +2,7 @@
 id: "shifter-see-in-darkness"
 name: "See in Darkness"
 tags: ["supernatural"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "darkvision, shifter 10"
 ---
 

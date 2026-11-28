@@ -4,7 +4,7 @@ name: "Adaptation"
 level: 2
 tags: []
 replaces:
-  - mystic-combat-su
+  - mageknight-mystic-combat-su
 ---
 
 At 2nd level, a knight-summoner gains a bonus (form) talent from the Conjuration sphere to be applied to her bonded mount. As a standard action, the knight-summoner may spend a spell point to exchange this talent for another (form) talent, which immediately applies to her bonded mount. This change is instantaneous.

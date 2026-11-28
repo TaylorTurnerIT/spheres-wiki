@@ -2,7 +2,7 @@
 id: "shifter-improved-natural-attack"
 name: "Improved Natural Attack"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 6"
 ---
 

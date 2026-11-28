@@ -2,7 +2,7 @@
 id: "shifter-learned-behavior"
 name: "Learned Behavior"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 ---
 
 The shifter gains the Alteration sphere Mimicry talent as a bonus talent.

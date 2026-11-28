@@ -2,7 +2,7 @@
 id: "shifter-fortification"
 name: "Fortification"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter level 6"
 ---
 

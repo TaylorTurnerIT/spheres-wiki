@@ -2,7 +2,7 @@
 id: "armorist-skillful-implementation"
 name: "Skillful Implementation"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 10"
 ---
 

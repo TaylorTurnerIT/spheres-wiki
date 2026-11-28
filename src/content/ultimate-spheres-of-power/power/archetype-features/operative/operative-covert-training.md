@@ -4,7 +4,7 @@ name: "Covert Training"
 level: 1
 tags: []
 replaces:
-  - mental-powers
+  - symbiat-mental-powers
 ---
 
 The Operative gains the Illusion and War spheres as bonus magical talents.

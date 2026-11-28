@@ -2,7 +2,7 @@
 id: "armorist-horsemans-materials"
 name: "Horseman's Materials"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 ---
 
 The armorist's bound and summoned armor gains the jousting and hosteling special abilities. Creatures contained within hosteling equipment are harmlessly ejected when the equipment is dismissed.

@@ -4,7 +4,7 @@ name: "Fearsome Transformation"
 level: 1
 tags: ["extraordinary"]
 replaces:
-  - shapeshifter
+  - shifter-shapeshifter
 ---
 
 At 1st level, a famine spirit gains the Alteration and Death spheres as bonus magic talents. She does not gain an enhanced caster level with either sphere.

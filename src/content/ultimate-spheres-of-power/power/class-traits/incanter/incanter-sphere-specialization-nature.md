@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-nature"
 name: "Nature Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Animal Companion (Ex):** Beginning at 3rd level, the incanter gains an animal companion, as the druid class feature, treating his incanter levels as druid levels for this purpose.

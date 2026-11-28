@@ -4,7 +4,7 @@ name: "Divine Transubstantiation"
 level: 20
 tags: ["extraordinary"]
 replaces:
-  - spellsword
+  - mageknight-spellsword
 ---
 
 At this point, the base substance of the herculean scion has been stripped away, letting the divine spark shine through unhindered.

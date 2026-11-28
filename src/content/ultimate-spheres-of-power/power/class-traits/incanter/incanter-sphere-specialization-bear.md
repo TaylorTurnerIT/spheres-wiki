@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-bear"
 name: "Bear Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Bear Companion (Su):** You gain an animal companion, as the druid class feature, treating your incanter levels as druid levels for this purpose. This companion must be a bear, and begins with an Intelligence of 6.

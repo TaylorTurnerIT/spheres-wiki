@@ -2,7 +2,7 @@
 id: "shifter-barding"
 name: "Barding"
 tags: ["supernatural"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 6"
 ---
 

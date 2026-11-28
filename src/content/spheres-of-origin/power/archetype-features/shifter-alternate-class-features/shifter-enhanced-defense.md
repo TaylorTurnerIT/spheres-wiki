@@ -3,7 +3,7 @@ id: "shifter-enhanced-defense"
 name: "Enhanced Defense"
 tags: ["extraordinary"]
 level: 4
-replaces: ["enhanced-attacks-su"]
+replaces: ["shifter-enhanced-attacks-su"]
 isAlternateClassFeature: true
 ---
 

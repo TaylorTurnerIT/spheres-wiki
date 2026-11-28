@@ -4,7 +4,7 @@ name: "Summon Twilight Courtier"
 level: 4
 tags: []
 alters:
-  - bound-nexus
+  - soul-weaver-bound-nexus
 ---
 
 At 4th level, the ghost sovereign can expend a soul to summon a member of their court to the nearest unoccupied square. The courtier appears as a finely dressed and slightly translucent member of the sovereign's race, and counts as a summoned creature. It remains for a number of rounds equal to the sovereign's Charisma modifier.

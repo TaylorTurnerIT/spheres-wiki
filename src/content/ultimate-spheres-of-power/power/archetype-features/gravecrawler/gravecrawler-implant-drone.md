@@ -4,7 +4,7 @@ name: "Implant Drone"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - psionics-su
+  - symbiat-psionics-su
 ---
 
 As a standard action, a gravecrawler can touch a creature (requiring a melee touch attack for a non-willing creature) and place one member of their hive on them, which immediately burrows into its new host's body, causing no damage beyond slight discomfort. Once the gravecrawler has implanted a drone in a creature, it remains active for up to 1 day per class level. He can have a number of drones active at a time equal to his casting ability modifier or half his class level (whichever is higher). If the gravecrawler attempts to implant a drone beyond their limit, one existing drone dies immediately (his choice). The gravecrawler is considered to be implanted with one of his own drones.

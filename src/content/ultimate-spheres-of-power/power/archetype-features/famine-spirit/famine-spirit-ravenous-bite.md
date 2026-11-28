@@ -4,8 +4,8 @@ name: "Ravenous Bite"
 level: 8
 tags: ["extraordinary"]
 replaces:
-  - extended-transformation-sp
-  - greater-transformation-su
+  - shifter-extended-transformation-sp
+  - shifter-greater-transformation-su
 ---
 
 At 8th level, the famine spirit gains Vital Strike as a bonus feat. She can only use this feat in conjunction with her bite attack. Her bite attack deals increased base damage, as shown on the table below:
