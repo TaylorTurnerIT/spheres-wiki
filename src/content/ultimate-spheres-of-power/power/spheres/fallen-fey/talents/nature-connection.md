@@ -1,7 +1,7 @@
 ---
 id: "nature-connection"
 name: "Nature-Connection"
-tier: basic
+tier: base
 tags: ["fey-blessing"]
 ---
 
