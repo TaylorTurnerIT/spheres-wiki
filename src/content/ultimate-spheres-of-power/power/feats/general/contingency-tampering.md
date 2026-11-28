@@ -6,7 +6,7 @@ tags:
 tier: feat
 summary: "You may spend a spell point to grant a contingency an additional trigger condition or remove its existing trigger condition for the duration."
 ---
-**Prerequisite:** Enhanced Contingency (see Enhancement feats).
+**Prerequisite:** Contingency, Enhanced (see Enhancement feats).
 
 **Benefit:** You gain the following enhancements, which may be used to enhance sphere abilities augmented by Contingency.
 
