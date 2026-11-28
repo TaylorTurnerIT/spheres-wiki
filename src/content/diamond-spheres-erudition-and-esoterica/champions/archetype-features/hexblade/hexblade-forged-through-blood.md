@@ -1,7 +1,7 @@
 ---
 id: hexblade-forged-through-blood
 name: Forged Through Blood
-level: 1
+level: 4
 tags: []
 replaces:
   - pf1e-patron-spells

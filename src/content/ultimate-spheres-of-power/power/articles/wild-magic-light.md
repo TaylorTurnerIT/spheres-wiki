@@ -79,7 +79,7 @@ Roll **1d100** on the table below when a wild magic event is triggered by a [Lig
 | 66 | For 1 minute per caster level, the target gains the See in Darkness universal monster trait. |
 | 67 | The casting time decreases by 1 step. |
 | 68 | The caster takes untyped nonlethal damage equal to caster level. This damage does not force concentration checks to cast or maintain sphere effects or spells. |
-| 69 | The caster gains glows brightly and and is trapped per the Bound Light talent for 1 round per caster level. |
+| 69 | The caster gains glows brightly and is trapped per the Bound Light talent for 1 round per caster level. |
 | 70 | The spell point cost of the effect increases by 1d4. If the caster does not have enough spell points, he is instead dazed until the end of his next turn. |
 | 71 | A beacon on bright magical light shines down on the caster for as long as he concentrates. Any hostile creature within close range of the caster must succeed on a Will save or become frightened for the duration. |
 | 72 | All creatures within close range of the caster gain the light blindness universal monster ability for 1 minute per caster level. |
@@ -90,9 +90,9 @@ Roll **1d100** on the table below when a wild magic event is triggered by a [Lig
 | 77 | All allied creatures within close range of the target or center of the target area must succeed on a Reflex save or be blinded for 1 round. They are dazzled for 1 round on a successful save. |
 | 78 | All creatures within close range of the caster must succeed on a Reflex save or be blinded for 1 round. |
 | 79 | A stationary pillar of brilliant light appears in the target’s space and follows the target, moving toward him at a rate of 30 ft. + 5 ft. per 2 caster levels, passing through solid objects in the shortest possible route. Any creature occupying a space with the pillar of light at the beginning of its turn is blinded until it ends its turn outside the pillar’s space. This effect lasts for 1 round per caster level. The pillar extends 5 ft. per caster level into the air. |
-| 80 | All allied creatures within close range must succeed on a Reflex save or glow brightly and and be trapped per the Bound Light talent for 1 round per caster level. |
+| 80 | All allied creatures within close range must succeed on a Reflex save or glow brightly and be trapped per the Bound Light talent for 1 round per caster level. |
 | 81 | A glow that is glowing brightly and is affected by every (glow) talent the caster possesses appears centered on the caster’s nearest ally and follows the ally at a rate of 20 ft. per round, plus 5 ft. per 2 caster levels. Effects resolve as if the ally were hostile. This effect persists for 1 round per caster level. |
-| 82 | All hostile creatures within close range must succeed on a Reflex save or glow brightly and and be trapped per the Bound Light talent for 1 round per caster level. |
+| 82 | All hostile creatures within close range must succeed on a Reflex save or glow brightly and be trapped per the Bound Light talent for 1 round per caster level. |
 | 83 | For 1 minute per caster level, the caster treats areas of dim light or darker as if they were solid objects and is unable to enter or pass through such an area, though retains line of effect through such areas. |
 | 84 | The caster glows brightly and gains the benefits of the Encompassing Light talent for 1 round per caster level. |
 | 85 | All mundane light sources within medium range of the caster cease to affect illumination levels until outside that range. |
