@@ -235,20 +235,25 @@ const classTable = parseClassTable(cls.classTable as string | undefined);
 const featuresByLevel = buildFeaturesByLevel(featureEntries);
 
 const hasCasting = cls.casterTier && cls.casterTier !== "none";
+const maxLevel = cls.maxLevel ?? 20;
+const isPrestige = Boolean(cls.isPrestige);
+const saveHeaders = classTable?.customSaveHeaders ?? ["Fort Save", "Ref Save", "Will Save"];
 
 const allHeaders: string[] = [
-  "Level", "Base Attack Bonus", "Fort Save", "Ref Save", "Will Save", "Special",
+  "Level", "Base Attack Bonus", ...saveHeaders, "Special",
   ...(hasCasting ? ["Caster Level", "Magic Talents", "Spell Pool"] : []),
   ...(classTable?.extraHeaders || []),
 ];
 
 interface TableRow { cells: string[]; level: number; }
 const tableRows: TableRow[] = [];
-for (let lvl = 1; lvl <= 20; lvl++) {
-  const bab = computeBAB(lvl, cls.babProgression);
-  const fort = computeSave(lvl, cls.fortSaveProgression);
-  const ref = computeSave(lvl, cls.refSaveProgression);
-  const will = computeSave(lvl, cls.willSaveProgression);
+for (let lvl = 1; lvl <= maxLevel; lvl++) {
+  const bab = computeBAB(lvl, cls.babProgression ?? "3/4");
+  const saveCells = classTable?.customSaveRows?.[lvl] ?? [
+    formatSave(computeSave(lvl, cls.fortSaveProgression ?? "poor", isPrestige)),
+    formatSave(computeSave(lvl, cls.refSaveProgression ?? "poor", isPrestige)),
+    formatSave(computeSave(lvl, cls.willSaveProgression ?? "poor", isPrestige)),
+  ];
 
   const featsAtLevel = featuresByLevel[lvl] || [];
   const special = featsAtLevel.length > 0
@@ -271,7 +276,7 @@ for (let lvl = 1; lvl <= 20; lvl++) {
 
   tableRows.push({
     level: lvl,
-    cells: [levelOrdinal(lvl), formatBAB(bab), formatSave(fort), formatSave(ref), formatSave(will), special, ...castingCells, ...paddedExtras],
+    cells: [levelOrdinal(lvl), formatBAB(bab), ...saveCells, special, ...castingCells, ...paddedExtras],
   });
 }
 

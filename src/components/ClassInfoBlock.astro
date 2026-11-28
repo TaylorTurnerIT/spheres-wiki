@@ -11,14 +11,23 @@ interface Props {
 }
 
 const { cls } = Astro.props;
+const hasInfo = Boolean(
+  cls.alignment ||
+    cls.hitDie ||
+    cls.startingWealth ||
+    (cls.classSkills && cls.classSkills.length > 0) ||
+    cls.skillRanks !== undefined,
+);
 ---
-<div class="class-info-block">
-  <p><strong>Alignment:</strong> <span id="class-val-alignment">{cls.alignment}</span></p>
-  <p><strong>Hit Die:</strong> d<span id="class-val-hitDie">{cls.hitDie}</span></p>
-  <p><strong>Starting Wealth:</strong> <span id="class-val-startingWealth">{cls.startingWealth}</span></p>
-  <p><strong>Class Skills:</strong> <span id="class-val-classSkills">{cls.classSkills.join(", ")}</span></p>
-  <p><strong>Skill Ranks per Level:</strong> <span id="class-val-skillRanks">{cls.skillRanks}</span> + Int modifier</p>
-</div>
+{hasInfo && (
+  <div class="class-info-block">
+    {cls.alignment && <p><strong>Alignment:</strong> <span id="class-val-alignment">{cls.alignment}</span></p>}
+    {cls.hitDie !== undefined && <p><strong>Hit Die:</strong> d<span id="class-val-hitDie">{cls.hitDie}</span></p>}
+    {cls.startingWealth && <p><strong>Starting Wealth:</strong> <span id="class-val-startingWealth">{cls.startingWealth}</span></p>}
+    {cls.classSkills && cls.classSkills.length > 0 && <p><strong>Class Skills:</strong> <span id="class-val-classSkills">{cls.classSkills.join(", ")}</span></p>}
+    {cls.skillRanks !== undefined && <p><strong>Skill Ranks per Level:</strong> <span id="class-val-skillRanks">{cls.skillRanks}</span> + Int modifier</p>}
+  </div>
+)}
 
 <style>
   .class-info-block {

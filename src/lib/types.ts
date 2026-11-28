@@ -197,6 +197,10 @@ export type ClassTableData = {
   specialSource: Record<number, string>;
   /** Extra column values per level (1-20); each value array aligns with extraHeaders */
   extraRowData: Record<number, string[]>;
+  /** Optional custom save column headers (e.g. variable Good/Poor saves on prestige classes) */
+  customSaveHeaders?: string[];
+  /** Optional custom save cell values per level aligned with customSaveHeaders */
+  customSaveRows?: Record<number, string[]>;
 };
 
 export type ClassEntry = {
@@ -207,18 +211,22 @@ export type ClassEntry = {
   sourceBook: string;
   tags: string[];
   modifies?: string;
-  hitDie: number;
-  alignment: string;
-  startingWealth: string;
-  skillRanks: number;
-  classSkills: string[];
-  babProgression: "full" | "3/4" | "half";
-  fortSaveProgression: "good" | "poor";
-  refSaveProgression: "good" | "poor";
-  willSaveProgression: "good" | "poor";
+  hitDie?: number;
+  alignment?: string;
+  startingWealth?: string;
+  skillRanks?: number;
+  classSkills?: string[];
+  babProgression?: "full" | "3/4" | "half";
+  fortSaveProgression?: "good" | "poor";
+  refSaveProgression?: "good" | "poor";
+  willSaveProgression?: "good" | "poor";
   /** Parsed class progression table data (may be a JSON string in frontmatter) */
   classTable?: ClassTableData | string;
   casterTier?: "high" | "mid" | "low" | "none";
+  /** Maximum class level (defaults to 20; 5 or 10 for prestige classes; 0 for conversion-only PrCs) */
+  maxLevel?: number;
+  /** True for prestige classes (uses PF1e prestige save progression formulas) */
+  isPrestige?: boolean;
 };
 
 export type ClassFeatureEntry = {
