@@ -1,0 +1,23 @@
+---
+id: "envoy"
+name: "Envoy"
+hitDie: 6
+alignment: "Any"
+startingWealth: "4d6 × 10 gp (average 105 gp)"
+skillRanks: 6
+casterTier: "none"
+babProgression: "half"
+fortSaveProgression: poor
+refSaveProgression: poor
+willSaveProgression: good
+classSkills:
+  - "Artistry"
+  - "Craft"
+  - "Lore"
+  - "Perception"
+  - "Perform"
+  - "Profession"
+classTable: "{\"extraHeaders\":[\"AC Bonus\",\"Any\",\"Utility\"],\"specialSource\":{\"1\":\"Dispiriting words (-2), exhausting words, forte, incredible confidence, influence, skill expertise, weakening words 1d10\",\"2\":\"Flair, wordless disparagement\",\"3\":\"Confident presence, powerful personality +1\",\"4\":\"Forte ability, harsh words\",\"5\":\"Dispiriting words (-3), flair, rapid persuasion, weakening words 2d10\",\"6\":\"Forte ability\",\"7\":\"Critical words, flair\",\"8\":\"Powerful personality +2, unyielding voice\",\"9\":\"Flair, personable presence\",\"10\":\"Dispiriting words (-4), forte ability, weakening words 3d10\",\"11\":\"Complex phrase, flair\",\"12\":\"Boundless words, calming presence\",\"13\":\"Flair, powerful personality +3\",\"14\":\"Forte ability, wavering words\",\"15\":\"Dispiriting words (-5), flair, mercurial influence, weakening words 4d10\",\"16\":\"Stabilizing presence\",\"17\":\"Crushing words, flair\",\"18\":\"Powerful personality +4, forte ability\",\"19\":\"Flair\",\"20\":\"Dispiriting words (-6), epic socialite, phenomenal charisma, weakening words 5d10\"},\"extraRowData\":{\"1\":[\"+0\",\"1\",\"0\"],\"2\":[\"+0\",\"2\",\"1\"],\"3\":[\"+0\",\"3\",\"1\"],\"4\":[\"+1\",\"3\",\"2\"],\"5\":[\"+1\",\"4\",\"2\"],\"6\":[\"+1\",\"5\",\"3\"],\"7\":[\"+1\",\"6\",\"3\"],\"8\":[\"+2\",\"6\",\"4\"],\"9\":[\"+2\",\"7\",\"4\"],\"10\":[\"+2\",\"8\",\"5\"],\"11\":[\"+2\",\"9\",\"5\"],\"12\":[\"+3\",\"9\",\"6\"],\"13\":[\"+3\",\"10\",\"6\"],\"14\":[\"+3\",\"11\",\"7\"],\"15\":[\"+3\",\"12\",\"7\"],\"16\":[\"+4\",\"12\",\"8\"],\"17\":[\"+4\",\"13\",\"8\"],\"18\":[\"+4\",\"14\",\"9\"],\"19\":[\"+4\",\"15\",\"9\"],\"20\":[\"+5\",\"15\",\"10\"]}}"
+---
+
+Empathic and strong-willed, envoys are adept at conversation in most forms, and often act as bridges and emissaries between people and communities. This inner knack for connection and understanding lend envoys to be rather well-known among those they speak to, and are capable of forming strong bonds with people very quickly.

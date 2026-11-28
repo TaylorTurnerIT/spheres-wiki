@@ -1,0 +1,8 @@
+---
+id: "sage-skill-focus"
+name: "Skill Focus"
+level: [3, 6, 9, 12, 15, 18]
+tags: []
+---
+
+The sage's specialized training gives him keen insight into a variety of different subjects. At 3rd level and every three levels thereafter, the sage gains Skill Focus for a skill of his choice as a bonus feat.
