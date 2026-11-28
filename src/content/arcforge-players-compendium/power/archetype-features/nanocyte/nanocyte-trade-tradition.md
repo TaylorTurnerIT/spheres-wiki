@@ -1,0 +1,10 @@
+---
+id: "nanocyte-trade-tradition"
+name: "Trade Tradition"
+level: 1
+tags: []
+---
+
+If this is the character's first level, they choose a trade traditionSoG. Their trade rank is competent. If this is not the character's first level, they instead choose one trade talent from the Vocation sphere as a bonus talent. 
+
+This replaces the armorist's normal class skills.

@@ -1,0 +1,10 @@
+---
+id: "kinetic-scourge-tethered-maneuvers"
+name: "Tethered Maneuvers"
+level: 2
+tags: ["extraordinary"]
+replaces:
+  - mystic-combat-su
+---
+
+At 2nd level, the kinetic scourge may perform the dirty trick, disarm, steal, and trip combat maneuvers using his Energy Tether, and may perform a drag or reposition on the target without having to move himself. This replaces the mystic combat gained at 2nd level, but counts as having the mystic combat class feature.

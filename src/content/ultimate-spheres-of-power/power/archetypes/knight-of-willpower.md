@@ -1,0 +1,8 @@
+---
+id: "knight-of-willpower"
+name: "Knight Of Willpower"
+className: thaumaturge
+tags: []
+---
+
+Knights of willpower are warrior-mages who have specialized in a very narrow field of magic. Able to create objects made from nothing but pure will, they wield their force of personality as both blade and armor. Focusing their power inward, they can make themselves unmovable in their cause. Focused outward, they can achieve feats of magic far beyond that of mere dabblers in the arts of Creation, Light and Telekinesis.
