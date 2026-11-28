@@ -25,6 +25,7 @@ import {
   computeSave,
   formatBAB,
   formatSave,
+  isPrestigeClass,
   levelOrdinal,
   parseClassTable,
 } from '@/lib/classProgression';
@@ -236,7 +237,7 @@ const featuresByLevel = buildFeaturesByLevel(featureEntries);
 
 const hasCasting = cls.casterTier && cls.casterTier !== "none";
 const maxLevel = cls.maxLevel ?? 20;
-const isPrestige = Boolean(cls.isPrestige);
+const isPrestige = isPrestigeClass(cls);
 const saveHeaders = classTable?.customSaveHeaders ?? ["Fort Save", "Ref Save", "Will Save"];
 
 const allHeaders: string[] = [

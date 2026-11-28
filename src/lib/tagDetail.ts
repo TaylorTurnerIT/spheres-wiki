@@ -16,7 +16,7 @@ export type TagDetailRow = {
   system: string;
   href: string;
   sphereId?: string;
-  entryType: "talent" | "feat" | "sphere";
+  entryType: "talent" | "feat" | "sphere" | "class";
   sphereName: string;
   sourceBook: string;
   provenance: ContentProvenance;
@@ -47,6 +47,13 @@ export type TagDetail = {
 
 type Maps = Awaited<ReturnType<typeof resolveEntries>>;
 
+const FALLBACK_SPHERE_LABEL: Record<TagDetailRow["entryType"], string> = {
+  talent: "talent",
+  feat: "General",
+  sphere: "sphere",
+  class: "Class",
+};
+
 // fallow-ignore-next-line complexity
 function rowsFor(
   tagId: string,
@@ -54,7 +61,7 @@ function rowsFor(
   maps: Maps,
   sphereIndex: Map<string, any>,
 ): TagDetailRow[] {
-  const { talentMap, featMap, sphereMap, bookMetaMap, tagMap } = maps;
+  const { talentMap, featMap, sphereMap, classMap, bookMetaMap, tagMap } = maps;
   const rows: TagDetailRow[] = [];
 
   const badges = (entry: any) =>
@@ -85,6 +92,12 @@ function rowsFor(
       href: (sp) => `/${system}/${sp.id}/`,
       sphereOf: (sp) => sp.id,
     },
+    {
+      entries: classMap,
+      entryType: "class",
+      href: (c) => `/${system}/classes/${c.id}/`,
+      sphereOf: () => undefined,
+    },
   ];
 
   for (const { entries, entryType, href, sphereOf } of sources) {
@@ -100,9 +113,7 @@ function rowsFor(
         sphereId,
         entryType,
         sphereName:
-          sphere?.name ??
-          sphereId ??
-          (entryType === "feat" ? "General" : entryType),
+          sphere?.name ?? sphereId ?? FALLBACK_SPHERE_LABEL[entryType],
         sourceBook: entry.sourceBook,
         provenance: classifyBookProvenance(bookMetaMap.get(entry.sourceBook)),
         tags: entry.tags,
