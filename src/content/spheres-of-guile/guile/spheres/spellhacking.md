@@ -45,7 +45,6 @@ Some Spellhacking talents have the (hack) or (mishap) tags, unlocking options wi
 **Hack:** Talents with the (hack) tag allow you to change the rules of magical effects, most often effects produced by spells and magic items. Each hack can only be applied to an effect that matches its Target entry. An effect may only be altered by one (hack) talent at a time, or two if at least one has the [utility] tag. You cannot apply the same hack to one effect multiple times simultaneously.
 
 **Mishap:** Talents with the (mishap) tag allow you to intentionally create mishaps with magic items or other spellhacking instruments and control the effects of your mishaps. All mishaps are supernatural effects.
-[Dual Hack]
 [Destabilized Focus]
 [Personal Hacking]
 [Stable Instrument]

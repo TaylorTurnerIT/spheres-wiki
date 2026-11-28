@@ -57,7 +57,6 @@ When creating a concoction, you may choose to create either an aroma, tincture o
 **Tonic:** A tonic grants a long-term benefit, lasting for 1 hour per 2 ranks you possess in the associated skill (minimum 1). A creature can only benefit from 1 tonic at one time, plus 1 tonic per 4 Hit Dice they possess.
 [Unconventional Practices]
 [Inedible Source]
-[Natural Sciences]
 [Herbology Expert]
 [Common Uses]
 [Herbal Lore]
@@ -65,7 +64,6 @@ When creating a concoction, you may choose to create either an aroma, tincture o
 [Medical Expertise]
 [Naturalist's Eye]
 [Rancher]
-[Horticulturist]
 [Disciplined Physician]
 [Torturous Care]
 [Toxicologist]
