@@ -1,0 +1,12 @@
+---
+id: "herculean-scion-flesh-of-the-gods"
+name: "Flesh of the Gods"
+level: 7
+tags: ["extraordinary"]
+replaces:
+  - marked-su
+---
+
+As godly flesh replaces mortal meat, a herculean scion leaves behind the weaknesses of mortal existence. At 7th level, she becomes immune to all poisons and diseases, and ages at half the normal rate.
+
+This ability replaces marked.

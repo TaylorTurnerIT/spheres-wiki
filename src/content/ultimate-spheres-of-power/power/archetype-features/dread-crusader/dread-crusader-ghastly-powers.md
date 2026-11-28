@@ -1,0 +1,14 @@
+---
+id: "dread-crusader-ghastly-powers"
+name: "Ghastly Powers"
+level: 1
+tags: ["supernatural"]
+replaces:
+  - resist-magic-ex
+---
+
+At 1st level, the dread crusader gains the Death sphere with the Necromantic Limit drawback (losing reanimate), and gains Cryptic Strike as the bonus talent for that drawback. If she already possesses the Death sphere or the Cryptic Strike talent, she does not gain the Necromantic Limit drawback. If she already possesses both the Death sphere and the Cryptic Strike talents, she does not gain the drawback and gains one magic talent of her choice.
+
+The dread crusader uses her class level as her caster level when using the Cryptic Strike talent. This stacks with caster levels gained from other sources.
+
+This replaces the magic talent gained at 1st level, as well as resist magic.

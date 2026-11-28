@@ -1,0 +1,38 @@
+---
+id: "sidhe-invoker-fae-power"
+name: "Fae Power"
+level: 1
+tags: ["supernatural"]
+replaces:
+  - shadowstuff
+---
+
+Instead of manipulating shadowstuff, the sidhe invoker draws on his ability to manipulate the plane of Faerie. The sidhe invoker gains a pool of fae points equal to 1/2 his class level + his casting ability modifier (minimum 1). The sidhe invoker may spend fae points in place of shadow points when using surreal feats.
+
+A sidhe invoker may spend fae points to create any of the following effects:
+
+##### Summon Ringfort
+
+The sidhe invoker may draw the area around himself partially into Faerie by spending a fae point as a full-round action.
+
+This affects an area of the caster's choice out to a maximum of close range (25 feet + 5 feet per 2 class levels) and persists for 1 minute per class level. Inside the ringfort, colors are more intense, the light shimmers strangely, and the entire area has an unearthly appearance, obscuring what is real and what is not. Creatures within the ringfort take a -1 penalty on saves against Fallen Fey, Illusion, and Mind sphere effects originating from the sidhe invoker.
+
+The ringfort is morphic to the sidhe invoker's will and he may make the following alterations as a standard action:
+
+###### Magic
+
+The sidhe invoker may spend a fae point to suppress either all magic or a single descriptor (fire, polymorph, teleportation, etc.), school, or sphere. Any attempt to use a suppressed ability while within the ringfort or to effect a creature within the ringfort requires a successful magic skill check against the sidhe invoker's MSD. Ongoing effects within the ringfort are suppressed unless the caster succeeds on a magic skill check against the sidhe invoker's MSD. Alternatively, the sidhe invoker may impose a 100% wild magic chance (as the wild magic drawback) on all spells and sphere effects cast within the ring fort. The sidhe invoker may exclude himself from this wild magic chance.
+
+###### Terrain
+
+The sidhe invoker may reshape the terrain within the area, raising or lowering a number of 5-foot squares equal to his class level + his casting ability modifier by up to 5 feet plus 5 feet per 4 class levels and may choose to have them be difficult terrain or to clear existing difficult terrain (magically created difficult terrain can only be cleared by succeeding on a magic skill check against the effect's MSD).
+
+###### Time
+
+At 10th level, the sidhe invoker may speed or slow time within the area by spending a fae point, doubling or halving the passing of time relative to the outside. The warping at the edge of this effect imposes a 50% miss chance on all attack rolls and a 50% failure chance on all spell effect made against targets outside the ringfort from those inside and on those made from outside against those inside (this happens regardless of whether time is sped up or slowed down). If time is sped up, creatures inside the ringfort still act in normal initiative order, but experience two rounds of time (taking two rounds of actions) for every round that passes outside, essentially only allowing creatures outside the area to act every other turn. If time is slowed down, those inside instead act only every other turn. Maintaining fast time requires the sidhe invoker to spend an additional fae point every round after the first as a free action. Additional rounds of actions are all taken after the normal rounds of actions, beginning from the end of the turn where time is altered.
+
+**Example:** Morgana the sidhe invoker summons a ringfort around herself on her turn in round one. On her turn in round 2, she speeds time. All other creatures take their normal turns in initiative order until Morgana's turn comes around again. Then, Morgana and all other creatures inside the ringfort take an additional round of actions in their order of initiative. Then all creatures in the combat take their normal turns in order, etc.
+
+These alterations persist until changed again or until the ringfort ends.
+
+This replaces shadowstuff and shadowmark.
