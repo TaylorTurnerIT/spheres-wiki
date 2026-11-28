@@ -6,8 +6,6 @@ tags: []
 
 ## Mythic Prestige Class Abilities
 
-## Mythic Prestige Class Abilities
-
 Mythic prestige class abilities are the same as mythic class abilities, but may only be taken by members of the respective prestige class.
 
 ### Mythic Aeronaut Captain Class Features
@@ -18,7 +16,7 @@ Add half your tier (rounded down, minimum 1) to your aeronaut captain level when
 
 #### Mythic Siege Engineer
 
-You gain two of the following feats: Siege Commander<sup>UC</sup> (combat), Siege EngineerUC (combat), Siege Gunner<sup>UC</sup> (combat), or Master Siege Engineer<sup>UC</sup> (combat). If you already have the chosen feats, you may immediately retrain them for any other feats that you qualify for.
+You gain two of the following feats: Siege Commander<sup>UC</sup> (combat), Siege Engineer<sup>UC</sup> (combat), Siege Gunner<sup>UC</sup> (combat), or Master Siege Engineer<sup>UC</sup> (combat). If you already have the chosen feats, you may immediately retrain them for any other feats that you qualify for.
 
 #### Mythic Veteran Sailor
 
@@ -143,8 +141,6 @@ When a creature uses a mind-affecting effect against you, you may spend one myth
 #### Mythic Perfect Clarity
 
 When in your state of recall, you gain access to an additional combat feat. This stacks with the bonus from mythic recall. In addition, you gain a +4 inherent bonus to Dexterity, Constitution, or Wisdom while in your state of recall. This must be chosen when you enter your state of recall and can only be changed by exiting this state, then resuming it later.
-
-## Mythic Feats
 
 ## Mythic Feats
 
@@ -406,8 +402,6 @@ The monster gains a number of magic or combat talents equal to half their Hit Di
 
 ## Mythic Simple Templates
 
-## Mythic Simple Templates
-
 #### Acausal (MR 1 or 2, CR +1)
 
 Creatures with the acausal template seem to exist outside the standard structures of time. If the creature has 11 or more Hit Dice, this simple template grants a mythic rank of 2 instead of 1. An acausal creature’s quick and rebuild rules are the same.
@@ -425,8 +419,6 @@ Creatures with the frenzied template display a relentless hunger for battle. If 
 Creatures with the talented template are well-versed in magic, skill, or combat. If the creature has 11 or more Hit Dice, this simple template grants a mythic rank of 2 instead of 1. A talented creature’s quick and rebuild rules are the same.
 
 **Rebuild Rules:** **AC** +2 dodge bonus; **hp** mythic bonus hit points (see Mythic Bonus Hit Points sidebar); **Special Attacks** flexible sphere mastery, talent progression, one of dual initiative or primed action.
-
-## Mythic Spheres Solutions
 
 ## Mythic Spheres Solutions
 

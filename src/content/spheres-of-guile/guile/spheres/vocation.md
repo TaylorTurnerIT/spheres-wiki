@@ -22,6 +22,7 @@ sectionDefinitions:
 The Vocation sphere represents your background and natural aptitude towards certain trades and skill sets. Unlike most skill spheres, there is no base sphere ability or benefit to the Vocation sphere; it has no associated skill and does not unlock skill leverage.
 
 When you first gain the Vocation sphere, choose one Vocation talent of your choice and gain it for free. You can gain the Vocation base sphere as a utility talent; if you do, you must choose a [utility] talent as the free talent.
+
 ## Vocation Talent Types
 
 Some talents have the (specialty) tag. When you gain a (specialty) talent, you choose one of the listed specialty skills — you unlock skill leverage with the skill and gain ranks in the skill equal to your total Hit Dice, plus an additional rank whenever you gain a permanent Hit Die (generally when you gain a level).

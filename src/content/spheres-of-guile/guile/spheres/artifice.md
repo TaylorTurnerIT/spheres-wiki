@@ -48,6 +48,7 @@ When you gain the Artifice sphere, you gain one of the following packages:
 - **(gear):** You gain the Gear ability. You can create and maintain specialized equipment, gaining access to (gear) talents.
 
 You gain skill leverage with the associated skill of your chosen package.
+
 ## Artifice Talent Types
 
 Some talents are marked (artwork), (fabrication) or (gear), granting you unique ways of altering and creating things; you must possess at least one relevant package to gain such a talent.

@@ -113,7 +113,7 @@ While this effect is instantaneous and thus cannot be dispelled, ore breaks back
 | 32 | 350-ft. cube | Gargantuan | 3d6 | 125 tons | Catapult |
 | 64 | 500-ft. cube | Colossal | 4d6 | 2,500 tons | Ship |
 
-*Sample items listed are sized for a Medium-sized creature; modify the object size accordingly for objects sized for smaller or larger creatures.
+\*Sample items listed are sized for a Medium-sized creature; modify the object size accordingly for objects sized for smaller or larger creatures.
 
 **The Value of Recovered Ore:** Ore recovered through the (metal) package from the Nature sphere is of poor quality and degrades quickly, making it impossible to simply create and sell. However, players who possess a metal-based Craft or Profession skill such as Craft (weapons) or Profession (blacksmith) can heat and purify this ore to make it workable. This allows such a character to attempt Craft or Profession checks to earn a wage even without the presence of a market or workshop to work in. Rather than earning money, the check instead creates an amount of raw materials equal to that day or week's wage, which may be sold later or used as raw materials for any metal-based crafting.
 
