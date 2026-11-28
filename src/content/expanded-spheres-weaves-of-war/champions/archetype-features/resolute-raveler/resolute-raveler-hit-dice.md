@@ -1,0 +1,10 @@
+---
+id: resolute-raveler-hit-dice
+name: Hit Dice
+level: 1
+tags: []
+---
+
+The resolute raveler's Hit Dice from their raveler levels is increased to d10.
+
+This modifies the resolute raveler's Hit Dice.
