@@ -149,5 +149,28 @@ Followers are normally intended to be governed by the abilities listed in the fo
 In some games, especially those focused on a traveling group larger than a normal adventuring party, rather than have one player shoulder the burden of spending character resources to have a group of followers and cohorts, the party as a whole could be allowed to gain talents. This could be done in various ways, such as allowing each PC to contribute talents into a group pool. One 'leader' would take the base sphere and benefit from the bonus skill ranks, while others could add additional talents, reflecting the cohorts and followers they attract with their skills. Anyone who possesses a (cohort) talent would be able to use it with any of the shared party cohorts.
 
 Alternatively, the base sphere could simply be granted to the group, with bonus skill ranks removed, then additional talents granted at appropriate intervals based on level, achievement, or wealth (either accumulated or spent). This can be used to reflect being part of a mercenary company, trading caravan, or other group.
+
+## Troop Subtype
+
+The troop subtype represents an organized group of trained soldiers that act as a unit, rather than as individuals. A troop is something of an abstraction, in that the component creatures that make up the troop are mostly irrelevant; only the troop as a whole matters for the purposes of combat. A troop is similar to a swarm, but is normally composed of Small or Medium creatures. Large groups of Tiny or smaller creatures should use the normal swarm rules.
+
+**Traits:** A troop is not subject to flanking, but it is subject to critical hits and sneak attacks if its component creatures are subject to such attacks. Reducing a troop to 0 hit points or fewer causes it to break up, effectively destroying the troop, though the damage taken until that point does not degrade its ability to attack or resist attack.
+
+All troops gain the following traits.
+
+**Troop Subtype:** A troop is a collection of creatures that acts as a single creature, similar to a swarm, but typically as part of a military unit. A troop has the characteristics of its type, except as noted here. A troop has a single pool of Hit Dice and hit points, a single initiative modifier, a single speed, and a single armor class. A troop makes saving throws as a single creature. A single troop occupies a 20-foot-by-20-foot square, equal in size to a Gargantuan creature, though the actual size category of the troop is the same as that of the component creatures. The area occupied by a troop is completely shape-able, though the troop must remain in contiguous squares to accurately reflect the teamwork of trained military units. A troop has a reach equal to that of the component creatures based on size or armament. A troop can move through squares occupied by enemies and vice versa without impediment, although the troop provokes an attack of opportunity if it does so. A troop can move through any area large enough for its component creatures. The exact number of a troop’s component creatures varies, but in general, a troop of Small or Medium creatures consists of approximately 12 to 30 creatures. Larger creatures can form troops, but the area occupied by such a troop should increase proportionally according to the size of the component creatures.
+
+A troop is never staggered or reduced to a dying state by damage.
+
+**Immunity to being Tripped or Bull Rushed:** A troop cannot be tripped, grappled, or bull rushed, except by area effects that include such effects. A troop can grapple an opponent.
+
+**Immunity to Single Target Spells:** A troop is immune to any spell or effect that targets a specific number of creatures (including single-target spells such as disintegrate and multiple target spells such as haste), though it is affected by spells or effects that target an area or a nonspecific number of creatures (such as fireball or mass hold monster). 
+
+**Vulnerable to Area Effect Spells:** A troop takes half again as much damage (+50%) from spells or effects that affect an area. If a troop is rendered unconscious by means of nonlethal damage, it disperses and does not reform until its hit points exceed its nonlethal damage.
+
+**Troop Attack:** Creatures with the troop subtype don’t make standard melee attacks. Instead, they deal automatic damage to any creature within reach or whose space they occupy at the end of their move, with no attack roll needed. A troop’s stat block has “troop” in its Melee entry with no attack bonus given. The amount of damage a troop deals is based on its Hit Dice. Unless stated otherwise, a troop’s attacks are non-magical. Damage reduction sufficient to reduce a troop attack’s damage to 0 or other special abilities can give a creature immunity (or at least resistance) to the troop’s attacks. Some troops also have other special attacks in addition to normal damage. Troops threaten all creatures within their reach or within their area, and attempt attacks of opportunity as normal with their troop attack.
+
+**Chaos of Combat:** Because of the chaos of combat, spellcasting or concentrating on spells within the area of a troop or within its reach requires a caster level check (DC 20 + spell level). Using skills that involve patience and concentration requires a successful DC 20 Will save.
+
 [Caravan]
 [Recruit]
