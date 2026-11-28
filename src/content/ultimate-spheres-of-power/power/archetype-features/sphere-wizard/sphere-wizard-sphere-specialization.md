@@ -1,0 +1,15 @@
+---
+id: "sphere-wizard-sphere-specialization"
+name: "Sphere Specialization"
+level: 1
+tags: []
+replaces:
+  - "pf1e-arcane-school"
+  - "pf1e-arcane-bond"
+---
+
+A sphere wizard gains a sphere specialization of her choice from the list of sphere specializations included in the Incanter class description. They threat their wizard levels as incanter levels for this purpose.
+
+This replaces the arcane school and arcane bond class features.
+
+> **Note:** This ability does not stack with an Incanter specialization (per discussion with an author).
