@@ -1,20 +1,36 @@
 /**
  * Tag detail tail renderer. Tag detail pages server-render the first
  * TAG_DETAIL_SSR_CAP rows; the remaining rows live in tags/<tag>/data.json
- * and are appended on scroll (IntersectionObserver sentinel), keeping both
- * the transferred HTML and the rendered DOM bounded. The four system-tag
- * pages otherwise render up to 3,800 rows / 2.8MB of markup up front.
+ * and are appended one bounded chunk per sentinel intersection, keeping both
+ * the transferred HTML and the rendered DOM bounded.
  */
 import { url } from "@/lib/url";
 
 const CHUNK = 250;
 const STATUS_DONE = "done";
+const STATUS_ERROR = "error";
 const HTML_ESCAPES: Record<string, string> = {
   "&": "&amp;",
   "<": "&lt;",
   ">": "&gt;",
   '"': "&quot;",
   "'": "&#39;",
+};
+
+type TagTailRow = {
+  g: number;
+  n: string;
+  u: string;
+  s: string;
+  sys: string;
+  b?: string[];
+};
+
+type TagTailPayload = {
+  groups: string[];
+  labels?: Record<string, string>;
+  total: number;
+  tail: TagTailRow[];
 };
 
 function escapeHtml(value: unknown): string {
@@ -26,7 +42,7 @@ function badgeHtml(tagId: string, labels: Record<string, string>): string {
   return `<a href="${escapeHtml(url(`/tags/${tagId}/`))}" class="tag-wrapper talent-tag" data-tag="${escapeHtml(tagId)}">${escapeHtml(label)}</a>`;
 }
 
-function rowHtml(row: any, labels: Record<string, string>): string {
+function rowHtml(row: TagTailRow, labels: Record<string, string>): string {
   const badges = (row.b ?? [])
     .map((id: string) => badgeHtml(id, labels))
     .join("");
@@ -36,6 +52,16 @@ function rowHtml(row: any, labels: Record<string, string>): string {
     badges +
     `<span class="tag-entry-sphere">${escapeHtml(row.s)}</span>` +
     `</div>`
+  );
+}
+
+function isValidTailPayload(value: unknown): value is TagTailPayload {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<TagTailPayload>;
+  return (
+    Array.isArray(candidate.groups) &&
+    Array.isArray(candidate.tail) &&
+    typeof candidate.total === "number"
   );
 }
 
@@ -56,8 +82,9 @@ export function initTagDetailTail(): void {
   if (!tagId) return;
   const lists = document.querySelectorAll<HTMLElement>(".tag-entry-list");
 
-  let data: any = null;
+  let data: TagTailPayload | null = null;
   let cursor = 0;
+  let loading = false;
   const controller = new AbortController();
   let observer: IntersectionObserver | null = null;
 
@@ -81,37 +108,65 @@ export function initTagDetailTail(): void {
       if (frag && list) list.appendChild(frag);
     });
     const shown = Math.min(cursor + 300, data.total);
+    status.dataset.state = "partial";
     status.textContent = `Showing ${shown} of ${data.total} entries`;
     return cursor < data.tail.length;
   };
 
   const finish = () => {
+    if (!data) return;
     status.textContent = `${data.total} entries`;
     status.dataset.state = STATUS_DONE;
+    observer?.disconnect();
+    observer = null;
   };
 
-  const load = async (): Promise<void> => {
+  const showError = () => {
+    status.dataset.state = STATUS_ERROR;
+    status.textContent =
+      "Could not load remaining entries. Click or scroll to retry.";
+  };
+
+  const load = async (): Promise<boolean> => {
     const res = await fetch(url(`/tags/${tagId}/data.json`), {
       signal: controller.signal,
     });
-    if (!res.ok) return;
-    data = await res.json();
+    if (!res.ok) {
+      throw new Error(`Tag tail request failed: ${res.status}`);
+    }
+    const parsed: unknown = await res.json();
+    if (!isValidTailPayload(parsed)) {
+      throw new Error("Invalid tag tail payload");
+    }
+    data = parsed;
+    return true;
   };
 
   const advance = async (): Promise<void> => {
-    if (controller.signal.aborted) return;
+    if (controller.signal.aborted || loading) return;
     if (!data) {
+      loading = true;
       try {
         await load();
       } catch {
-        return; // keep the server-rendered head; status stays honest
+        if (!controller.signal.aborted) showError();
+        return;
+      } finally {
+        loading = false;
       }
     }
-    if (controller.signal.aborted) return;
+    if (controller.signal.aborted || !data) return;
     const more = renderChunk();
-    if (more) void advance();
-    else finish();
+    if (!more) finish();
   };
+
+  status.addEventListener(
+    "click",
+    () => {
+      if (status.dataset.state === STATUS_ERROR) void advance();
+    },
+    { signal: controller.signal },
+  );
 
   if (!("IntersectionObserver" in window)) {
     status.textContent = `${status.textContent} (enable JavaScript to view the full list)`;
@@ -122,7 +177,6 @@ export function initTagDetailTail(): void {
     (entries) => {
       if (controller.signal.aborted) return;
       if (entries.some((e) => e.isIntersecting)) {
-        observer?.disconnect();
         void advance();
       }
     },

@@ -370,13 +370,13 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T5  | x      | Create `/community-resources/` page                      | V1,I.pages    |
 | T6  | -      | ~~Create `/citations-guide/` page~~ — removed            | V1,I.pages    |
 | T7  | x      | Create `/contact/` page                                  | V1,I.pages    |
-| T8  | ~      | Create `/power/how-to-build-*` guide pages (Spherecaster done; 3 remaining: champion, practitioner, operative) | V1,I.pages    |
+| T8  | ~      | Create `/power/how-to-build-*` guide pages (Spherecaster done; 3 remaining: champion, practitioner, operative — see #45) | V1,I.pages    |
 | T9  | x      | Remove/fix all dead sidebar links (Other Systems block, subsection stubs) | V1,V9 |
-| T10 | .      | Implement `/recent-changes/` with real content (git-log or manual changelog) | V1,I.pages |
-| T11 | .      | Wire champion class body + features into `/champions/[slug]` | V1,I.pages |
+| T10 | .      | Implement `/recent-changes/` with real content (git-log or manual changelog — see #49) | V1,I.pages |
+| T11 | .      | Wire champion class body + features into `/champions/[slug]` (see #44) | V1,I.pages |
 | T12 | .      | Wire might/guile index card descriptions (currently "wired in R1-6" stubs) | V3 |
 | T13 | .      | Add ErrataNotice to sphere/talent detail pages           | V1            |
-| T14 | .      | Create using-spheres intro pages for might, guile, champions | V1,I.pages |
+| T14 | .      | Create using-spheres intro pages for might, guile, champions (see #45) | V1,I.pages |
 | T15 | x      | Create generic article routes for every system-scoped and systemless article — `ArticlePage.astro` renderer + thin dynamic-route wrappers; authored aliases may coexist | V3,V75,I.content  |
 | T16 | x      | Consolidate `site.ts` into single `SYSTEMS` record; delete NAMESPACE_COLORS, NAMESPACE_LABELS, TAB_ORDER | V4,V5,I.config |
 | T17 | x      | Refactor `global.css` accent rules to use `--clr-ns` custom property via `data-system` attribute | V4,V10 |
@@ -385,13 +385,13 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T20 | x      | Refactor RefCard — delete nsConfigs, read subtitle/classLabel/route from SYSTEMS | V5,I.config |
 | T21 | x      | Refactor `pages/index.astro` home RefCards to loop over SYSTEMS | V3,V5,I.config |
 | T22 | x      | Move IntroCard meta record to SYSTEMS config             | V5,I.config   |
-| T23 | .      | Add `si-fallback` symbol to SVGSprite.astro; guard icon lookup in sphere templates | V8,I.svg |
+| T23 | x      | Add `si-fallback` symbol to SVGSprite.astro; guard icon lookup in `SphereIcon.astro` | V8,I.svg |
 | T24 | x      | Add `@astrojs/sitemap` integration                       | I.pages       |
-| T25 | .      | Create custom `404.astro` page                           | V1,I.pages    |
-| T26 | .      | Add OG/social meta tags to Base.astro (og:title, og:image, og:description, twitter:card, canonical) | V6 |
-| T27 | .      | Pass per-page `description` from all detail pages to Base.astro | V6 |
-| T28 | .      | Add `@media print` stylesheet block to global.css        |               |
-| T29 | .      | Add dark mode toggle with CSS `[data-theme="dark"]` vars and localStorage persistence | |
+| T25 | x      | Create custom base-path-aware `404.astro` page (#48)     | V1,I.pages    |
+| T26 | .      | Add OG/social meta tags to Base.astro (og:title, og:image, og:description, twitter:card, canonical — see #47) | V6 |
+| T27 | .      | Pass per-page `description` from all detail pages to Base.astro (see #47) | V6 |
+| T28 | ~      | Add `@media print` stylesheet block to global.css (print light-theme tokens added; print layout polish remains) |               |
+| T29 | x      | Add dark mode toggle with `light`/`dark-parchment`/`dark-night` `[data-theme]` vars and `spheres-wiki-theme` localStorage persistence (PR #34) | |
 | T30 | x      | Add localStorage dismiss to BetaToast component          |               |
 | T31 | .      | Add JSON-LD breadcrumb structured data to detail pages   | V6            |
 | T32 | .      | Add RSS feed route (`/rss.xml`)                          |               |
@@ -401,8 +401,8 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T36 | x      | Add `public/robots.txt` — allow all crawlers, link sitemap | I.pages |
 | T37 | x      | Add meta http-equiv security headers — `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` (GitHub Pages limitation: true response headers require Cloudflare/Netlify) | |
 | T38 | x      | Document `localStorage` key inventory in code comment at BetaToast.astro — key name, purpose, retention, deletion path | V14 |
-| T39 | .      | Add content version selector (Original/Ultimate/Polished) with thematically appropriate design. Hover effects explain categories. Gray out/disable if content missing. Hide 'Ultimate' entirely for non-'power' systems. | |
-| T40 | .      | Create a "config" page that allows the user to filter out specific content site-wide (e.g. hiding all third-party content, hiding "April Fools" content) and save these preferences. | |
+| T39 | .      | Add content version selector (Original/Ultimate/Polished) with thematically appropriate design. Hover effects explain categories. Gray out/disable if content missing. Hide 'Ultimate' entirely for non-'power' systems (see #46). | |
+| T40 | ~      | Create `/preferences/` page for site-wide content filtering (UI + `pref:*` persistence exist; search/list filtering tracked in #46). | |
 | T41 | .      | Tag system — resolve 17 multi-sphere tags: assign to primary sphere or leave cross-sphere. Candidates: `admixture` (dest/mana/nature), `air` (dest/nature), `cold` (dest/weather), `fire` (dest/nature), `companion` (alt/conj/mana), `counterspell` (dest/enh/mind), `curse` (death/fate/mana), `light` (dest/light), `metamagic` (fate/ill/warp), `all` (warp/weather), `auxiliary` (dark/div/prot), `champion` (fey/warp), `ghost-strike` (death/fate), `manipulation` (mana/prot), `program` (death/mana/prot), `teamwork` (death/light/weather). | I.content |
 | T42 | .      | Tag system — audit 16 unused tags (defined but not applied to any entry): `background`, `bleed`, `boast`, `cohort`, `equipment`, `item-creation`, `ki-blaster`, `leap`, `legendary`, `minor-artifact`, `mutation`, `potent`, `racial`, `ritual`, `slam`, `stance`. Assign sphere where clear; move cross-sphere ones to `__built-in__`; delete if genuinely obsolete. | I.content |
 | T43 | .      | Tag system — show sphere link on `/tags/[tag]/` detail page when `tag.sphere` is set. | I.pages |
@@ -416,8 +416,8 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T51 | x      | Create `_system.yaml` at `src/content/spheres-of-might/might/_system.yaml` — id:might, name:Spheres of Might | V27,V30 |
 | T52 | x      | Remove `system:` frontmatter from all Might Alchemy entries (93 files) — system derived from `might/` dir prefix | V26,V30 |
 | T53 | x      | Refactor `export_might.rs` to write paths `{content_root}/{source_book}/might/spheres/{sphere_id}/...`; remove `MightEntry.system`; add `ensure_system_def` | V26,V27,V30 |
-| T54 | .      | Migrate Power `ultimate-spheres-of-power` content to `power/` subdirectory; strip `system: power` from all entries | V26 |
-| T55 | .      | Migrate companion-book Power content to `{book}/power/` subdirs; strip `system: power` | V26 |
+| T54 | x      | Migrate Power `ultimate-spheres-of-power` content to `power/` subdirectory; strip `system: power` from non-tag entries (verified 0 root Power entries remain) | V26 |
+| T55 | x      | Migrate companion-book Power content to `{book}/power/` subdirs; strip `system: power` from non-tag entries | V26 |
 | T56 | .      | Update `content.config.ts` to auto-discover `_system.yaml` — register systems in collection map; remove `system` from entry `baseFields` (now optional path-derived) | V27,V28 |
 | T57 | x      | Might Alchemy validation — force-write to correct dirs + `--validate` compare pass (0 diffs); verify `inferFromPath` 3-seg sphere paths | V29,V30 |
 | T58 | .      | Upgrade `export_might.rs` — auto-generate `[TalentName]` markers in sphere body for tier:base entries; derive marker names from base-ability slugs | V31,V32 |
@@ -436,9 +436,9 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T71 | x      | Unify `[system]/index.astro` — collapse 3 copies | V48,V53 |
 | T72 | .      | Audit all pages for inline TagBadge reimplementation — replace with TagBadge component | V49,V51 |
 | T73 | .      | Author 2 missing Power sphere pages from old wiki source: Bear, Technomancy | V1,V55,I.pages |
-| T74 | .      | Author 7 missing Power talents: Death/Curse, Mana/Bulwark, Mind/Disrupt Focus+Polyglot, Telekinesis/Flight, War/Commander, Fallen Fey/Ventriloquism | V55 |
+| T74 | ~      | Author 7 missing Power talents: Death/Curse + Mana/Bulwark restored (T126/PR #53); 5 remain: Mind/Disrupt Focus+Polyglot, Telekinesis/Flight, War/Commander, Fallen Fey/Ventriloquism | V55 |
 | T75 | .      | Author 20 missing Power feats — see `docs/audit-report-power.md` §Missing Feats | V55,V58 |
-| T76 | .      | Fix 73 Power categorization errors — re-tag items as base abilities/section headers/rules text; remove talent-entry card rendering | V56 |
+| T76 | .      | Fix Power categorization errors — re-tag items as base abilities/section headers/rules text; remove talent-entry card rendering (historical count 73; see #41, #22) | V56 |
 | T77 | .      | Fix Martial Companion slug: `993300martial-companion` → `martial-companion` | V59 |
 | T78 | .      | Add About Dreamscapes appendix text to Mind sphere page | V55 |
 | T79 | .      | Add Grimalkin Shade to Fallen Fey TOC sidebar (present in body, missing data-toc-item) | V57 |
@@ -462,7 +462,7 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T97 | .      | Add Optional Detailed Statistics table to Faction sphere page | V55 |
 | T98 | .      | Add 5 missing rule notes/sidebars: Spellhacking/Dispel Checks+Hacking Instrument, Faction/New and Old Factions+Authority and Responsibility, Performance/Ally Coordination | V55 |
 | T99 | .      | Cross-system completeness verification — re-run full audit after T73-T98; confirm 0 genuine gaps across all 64 spheres | V55 |
-| T100 | .      | Add slug validation script — reject hex-prefix slugs (`^993300`, color codes) at schema or build-check level | V59 |
+| T100 | x      | Add slug validation script — reject hex-prefix slugs (`^993300`, color codes) in `scripts/validate.mjs` | V59 |
 | T101 | x      | Add TOC audit script — detect page-body headings with `id` attr missing from `data-toc-item` sidebar entries | V57 |
 | T102 | x      | Add cross-sphere feat audit script — detect feats present on 1 sphere page but absent from another that references them | V58 |
 | T103 | .      | Normalize `tier:"base"` → `[TalentName]` marker generation in Might export pipeline; verify all base abilities render via V31 markers | V31,V32,V56 |
@@ -487,13 +487,15 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T122 | x | Make PR Lighthouse checkout fetch full refs and set explicit Fallow base; add workflow contract test | V82,I.build |
 | T123 | x | Make Lighthouse CI base-path setup self-validating: target the real Astro Preview URL, remove the dist symlink workaround, and guard asset/MIME + CLS assertions | V83,I.build |
 | T124 | x | Defer inactive casting-tradition tab bodies and Builder data behind base-path routes; retain initial anchors and hydrate tab content before scroll-spy/Builder activation | V84,V76 |
-| T125 | ~ | SphereIcon native lazy images + inert search templates; inventory 64 URLs / 535620B. Full-resolution q75 hero: light 16440B, night 30500B, parchment 26050B; focused home LCP 2121/2261ms, CLS 0, unchanged assertions pass. Combined 10-route local gate passed at ec6daf03 before hero compression; latest GitHub release proof pending | V76,V78,V91 |
+| T125 | x | SphereIcon native lazy images + inert search templates; inventory 64 URLs / 535620B. Full-resolution q75 hero: light 16440B, night 30500B, parchment 26050B; PR #55 merged and release gate green on `main` | V76,V78,V91 |
 | T126 | x | Restore distinct Death Curse and Mana Bulwark; retain Fate/Protection rules, source attribution, old URLs, sphere-qualified prerequisite links, and search visibility | V85,V74,V33,I.content,I.pages |
 | T127 | x | Provision compatible CI Chrome; preserve browser launch diagnostics; add subprocess startup regression tests | V86,V79,I.build |
 | T128 | x | Gate Pages artifact upload + deployment on same-build browser/Lighthouse success; verify workflow contracts for push/PR/manual entrypoints | V87,V82,V83,I.build |
 | T129 | x | Cancel stale deferred browse/query/paging work at newest input or filter intent (#16) | V88,V25,V77 |
 | T130 | x | Build feat facets from all rows while retaining 300-row SSR cap (#17) | V89,V76 |
 | T131 | x | Apply native search facets before bounded result paging; expose complete counts and all matches (#38) | V90,V88,I.pagefind |
+| T132 | x | Fix raw Wikidot tables (#40), split GFM tables (#21), leftover Wikidot markup (`//`, `^^`, `__`, `[[[`), and enforce body-markup guardrails in `scripts/validate.mjs` | V34,I.build |
+| T133 | x | Fix deferred tab race (#42), bounded tag-detail chunking (#18), non-2xx lazy-fetch handling/retry (#23), mobile source-title wrapping (#43), Might banner glow (#19), store eyebrow headings (#20), base-path 404 page (#48), Astro concurrency/incrementalBuild conflict (#54), and doc reconciliation (#50) | V25,V77,V81,I.pages,I.build |
 
 **Recommended build order:**
 Audit remediation batch: T113→T114→T115→T116→T117→T118→T119→T120→T121→T122→T123→T124. The legacy content-parity backlog below remains independent and is not silently marked complete by this audit batch.

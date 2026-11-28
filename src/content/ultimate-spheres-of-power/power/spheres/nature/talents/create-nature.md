@@ -13,7 +13,7 @@ Create Nature counts as a geomancing ability or effect belonging to the package 
 
 **Earth: Granulate:** You create enough loose dirt or sand to cover a 5-foot radius + 5 feet per 5 caster levels area. You may reduce the spell point cost by 1 (minimum 0 spell points) if you choose to break apart rock and stone within this area (reducing their thickness by 1 inch, +1 inch per 5 caster levels), instead of creating the dirt or sand spontaneously.
 
-__**Collapsing Structures**__
+**Collapsing Structures**
 Generally speaking, single castings of Create Nature (earth) on stone structures will not be enough to compromise the structural integrity of a building. Should half of the structure's load bearing columns, keystones, or walls be reduced to half thickness or less, a weakened area is created. Those who notice the weakened area (with a successful DC 20 Craft (stonemasonry) or Knowledge (engineering) check) may exacerbate the situation by destroying half of the structure's load-bearing objects, triggering a cave-in or collapse. Rules for the cave-in and collapse hazard can be found in the Pathfinder Gamemastery Guide.
 
 **Fire:** While the (fire) package already has the power to Create Fire, you may now combine Create Fire with another geomancing ability, as outlined above. This can include using Affect Fire and Create Fire at the same time to create truly powerful fires. Unlike the uses listed above, you do not need to spend a spell point to combine Create Fire and other geomancing abilities as part of the same action.

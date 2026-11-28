@@ -60,6 +60,8 @@ interface Ctx {
   debounce: ReturnType<typeof setTimeout> | null;
   destroyed: boolean;
   tailLoaded: boolean;
+  tailLoading: boolean;
+  controller: AbortController;
   systemRoutes: Record<string, string>;
 }
 
@@ -77,6 +79,7 @@ function destroyActiveSelects(): void {
 function destroyActiveContexts(): void {
   for (const ctx of activeContexts) {
     ctx.destroyed = true;
+    ctx.controller.abort();
     clearDebounce(ctx);
   }
   activeContexts.clear();
@@ -212,28 +215,33 @@ function applySort(els: BrowseEls, mode: string): void {
   }
 }
 
-async function fetchDescText(): Promise<Record<string, string>> {
-  const res = await fetch(url("/feats/search-text.json"));
-  return await res.json();
+async function fetchDescText(
+  signal: AbortSignal,
+): Promise<Record<string, string>> {
+  const res = await fetch(url("/feats/search-text.json"), { signal });
+  if (!res.ok) {
+    throw new Error(`Feat descriptions request failed: ${res.status}`);
+  }
+  const parsed: unknown = await res.json();
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Invalid feat descriptions payload");
+  }
+  return parsed as Record<string, string>;
 }
 
 function shouldSkipDescLoad(ctx: Ctx): boolean {
   return ctx.destroyed || Boolean(ctx.descText.value);
 }
 
-async function fetchDescTextOrEmpty(): Promise<Record<string, string>> {
-  try {
-    return await fetchDescText();
-  } catch {
-    return {};
-  }
-}
-
 async function loadDescText(ctx: Ctx): Promise<void> {
   if (shouldSkipDescLoad(ctx)) return;
-  const descText = await fetchDescTextOrEmpty();
-  if (ctx.destroyed) return;
-  ctx.descText.value = descText;
+  try {
+    const descText = await fetchDescText(ctx.controller.signal);
+    if (ctx.destroyed) return;
+    ctx.descText.value = descText;
+  } catch {
+    // Keep descText null so toggling or retrying can fetch again.
+  }
 }
 
 function clearDebounce(ctx: Ctx): void {
@@ -379,15 +387,22 @@ const yieldToMain = () => new Promise((r) => setTimeout(r, 0));
     After appending, re-run the active filters over the full table. */
 // fallow-ignore-next-line complexity
 async function loadBrowseTail(ctx: Ctx): Promise<void> {
-  if (ctx.tailLoaded || ctx.destroyed) return;
-  ctx.tailLoaded = true;
+  if (ctx.tailLoaded || ctx.tailLoading || ctx.destroyed) return;
+  ctx.tailLoading = true;
   const status = document.querySelector<HTMLElement>(
     "[data-browse-tail-status]",
   );
   try {
-    const res = await fetch(url("/feats/data.json"));
-    if (!res.ok) return;
+    const res = await fetch(url("/feats/data.json"), {
+      signal: ctx.controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`Browse tail request failed: ${res.status}`);
+    }
     const data = await res.json();
+    if (!data || !Array.isArray(data.tail) || typeof data.total !== "number") {
+      throw new Error("Invalid browse tail payload");
+    }
     const table = ctx.els.table.querySelector("table");
     if (!table) return;
 
@@ -427,15 +442,28 @@ async function loadBrowseTail(ctx: Ctx): Promise<void> {
       }
       await yieldToMain();
     }
+    ctx.tailLoaded = true;
     if (status) {
       status.textContent = `${data.total} feats`;
       status.dataset.state = "done";
     }
     apply(ctx);
   } catch {
-    if (status)
+    if (ctx.destroyed) return;
+    if (status) {
+      status.dataset.state = "error";
       status.textContent =
-        "Showing the first entries — the rest could not be loaded.";
+        "Showing the first entries — the rest could not be loaded. Click to retry.";
+      status.addEventListener(
+        "click",
+        () => {
+          if (status.dataset.state === "error") void loadBrowseTail(ctx);
+        },
+        { once: true, signal: ctx.controller.signal },
+      );
+    }
+  } finally {
+    ctx.tailLoading = false;
   }
 }
 
@@ -456,6 +484,8 @@ function initBrowseFilter(): void {
     debounce: null,
     destroyed: false,
     tailLoaded: false,
+    tailLoading: false,
+    controller: new AbortController(),
     systemRoutes: Object.fromEntries(
       Object.entries(SYSTEMS).map(([id, sys]) => [id, sys.route]),
     ),

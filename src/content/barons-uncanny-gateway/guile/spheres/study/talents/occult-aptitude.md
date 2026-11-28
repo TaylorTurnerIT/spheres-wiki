@@ -6,11 +6,15 @@ tags: []
 ---
 
 You are exceptionally skilled at prying into dangerous or forbidden information.
+
 **Prerequisites:** Knowledge (arcana) 3 ranks, Knowledge (dungeoneering) 3 ranks, or Knowledge (planes) 3 ranks; Study sphere.
 
 **Benefits:** You can begin a theory as a free action whenever you successfully identify the effects of a curse or identify a creature as an aberration. If you do so, the theory begins with one notion.
 
-You add the following methods of gaining a notion to your theories:+You or an ally successfully uses an Occult Skill Unlock to find information about the subject of your theory.+The subject of your theory causes a creature you perceive (including yourself) to take strain damage.
+You add the following methods of gaining a notion to your theories:
+
+- You or an ally successfully uses an Occult Skill Unlock to find information about the subject of your theory.
+- The subject of your theory causes a creature you perceive (including yourself) to take strain damage.
 
 You add the following breakthroughs to your theories:
 

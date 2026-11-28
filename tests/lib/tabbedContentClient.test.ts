@@ -1,0 +1,164 @@
+// @vitest-environment happy-dom
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  initializeTabbedContent,
+  teardownTabbedContent,
+} from "../../src/lib/tabbedContentClient";
+
+const flush = async () => {
+  for (let i = 0; i < 10; i++) await Promise.resolve();
+};
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
+describe("tabbedContentClient (#42)", () => {
+  beforeEach(() => {
+    teardownTabbedContent();
+    history.replaceState({}, "", "/spheres-wiki/power/casting-traditions/");
+    document.body.innerHTML = `
+      <aside id="article-sidebar"><nav class="article-toc" data-toc="initial"></nav></aside>
+      <div class="article-content">
+        <div class="tabbed-content" id="trad-tabs" data-initial-tab="rules">
+          <nav class="tab-nav" role="tablist">
+            <button class="tab active" role="tab" aria-selected="true" tabindex="0" data-tab="rules">Rules</button>
+            <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="drawbacks">Drawbacks</button>
+            <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="boons">Boons</button>
+          </nav>
+          <div class="tab-panels">
+            <div class="tab-panel active" role="tabpanel" data-tab-panel="rules">
+              <template data-toc-template="rules"><nav class="article-toc" data-toc="rules"></nav></template>
+              <p>Rules body</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" hidden data-tab-panel="drawbacks">
+              <template data-toc-template="drawbacks"><nav class="article-toc" data-toc="drawbacks"></nav></template>
+              <span id="drawback-anchor" data-deferred-anchor-id="drawback-anchor" data-deferred-anchor-tab="drawbacks" hidden></span>
+              <template data-tab-content-src="/spheres-wiki/power/casting-traditions/tabs/drawbacks/"></template>
+            </div>
+            <div class="tab-panel" role="tabpanel" hidden data-tab-panel="boons">
+              <template data-toc-template="boons"><nav class="article-toc" data-toc="boons"></nav></template>
+              <template data-tab-content-src="/spheres-wiki/power/casting-traditions/tabs/boons/"></template>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  afterEach(() => {
+    teardownTabbedContent();
+    vi.unstubAllGlobals();
+  });
+
+  it("keeps the latest selected tab when an earlier deferred fetch resolves late and preserves cached content", async () => {
+    const drawbacksFetch = deferred<{
+      ok: boolean;
+      text: () => Promise<string>;
+    }>();
+    const fetchMock = vi.fn().mockImplementation((src: string) => {
+      if (src.includes("/tabs/drawbacks/")) return drawbacksFetch.promise;
+      return Promise.resolve({
+        ok: true,
+        text: async () => "<div class='loaded-boons'>Boons loaded</div>",
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    initializeTabbedContent();
+    await flush();
+
+    const rulesTab =
+      document.querySelector<HTMLButtonElement>('[data-tab="rules"]');
+    const drawbacksTab = document.querySelector<HTMLButtonElement>(
+      '[data-tab="drawbacks"]',
+    );
+    const rulesPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="rules"]',
+    );
+    const drawbacksPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="drawbacks"]',
+    );
+    if (!rulesTab || !drawbacksTab || !rulesPanel || !drawbacksPanel) {
+      throw new Error("Missing tab fixture elements");
+    }
+
+    // Click slow Drawbacks tab, then switch back to Rules before Drawbacks finishes
+    drawbacksTab.click();
+    await flush();
+    rulesTab.click();
+    await flush();
+
+    expect(rulesTab.getAttribute("aria-selected")).toBe("true");
+    expect(rulesPanel.hidden).toBe(false);
+    expect(location.hash).toBe("#rules");
+
+    // Release delayed Drawbacks response
+    drawbacksFetch.resolve({
+      ok: true,
+      text: async () => "<div class='loaded-drawbacks'>Drawbacks loaded</div>",
+    });
+    await flush();
+
+    // Active tab, panel, hash, and TOC stay on Rules
+    expect(rulesTab.getAttribute("aria-selected")).toBe("true");
+    expect(drawbacksTab.getAttribute("aria-selected")).toBe("false");
+    expect(rulesPanel.hidden).toBe(false);
+    expect(drawbacksPanel.hidden).toBe(true);
+    expect(location.hash).toBe("#rules");
+    expect(
+      document
+        .querySelector("#article-sidebar .article-toc")
+        ?.getAttribute("data-toc"),
+    ).toBe("rules");
+
+    // Drawbacks content was still hydrated and cached; switching back does not refetch
+    drawbacksTab.click();
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(drawbacksTab.getAttribute("aria-selected")).toBe("true");
+    expect(drawbacksPanel.hidden).toBe(false);
+    expect(drawbacksPanel.querySelector(".loaded-drawbacks")?.textContent).toBe(
+      "Drawbacks loaded",
+    );
+    expect(location.hash).toBe("#drawbacks");
+  });
+
+  it("ignores delayed responses after View Transition teardown", async () => {
+    const drawbacksFetch = deferred<{
+      ok: boolean;
+      text: () => Promise<string>;
+    }>();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation(() => drawbacksFetch.promise),
+    );
+
+    initializeTabbedContent();
+    await flush();
+    document
+      .querySelector<HTMLButtonElement>('[data-tab="drawbacks"]')
+      ?.click();
+    await flush();
+
+    document.dispatchEvent(new Event("astro:before-swap"));
+    drawbacksFetch.resolve({
+      ok: true,
+      text: async () => "<div class='loaded-drawbacks'>Late</div>",
+    });
+    await flush();
+
+    expect(
+      document.querySelector<HTMLElement>('[data-tab-panel="drawbacks"]')
+        ?.hidden,
+    ).toBe(true);
+    expect(document.querySelector(".loaded-drawbacks")).toBeNull();
+  });
+});

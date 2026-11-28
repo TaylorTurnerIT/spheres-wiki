@@ -15,7 +15,17 @@ Any Appraise checks made while with the followers automatically gain a +2 circum
 
 If using the Downtime rules from Ultimate Campaign, your followers may generate Goods or Influence capital in place of earning gold, with 10 gp equaling 1 Good or 15 gp equaling 1 Influence. Use your Diplomacy modifier for making the earnings checks. This stacks with capital gains from other talents.
 
-**Table: Merchant Equivalent Settlement Size**||~ Diplomacy Ranks ||~ Effective Settlement Size ||~ Base Value || || 1 || Hamlet || 200 gp || || 3 || Village || 500 gp || || 6 || Small town || 1,000 gp || || 9 || Large town || 2,000 gp || || 12 || Small city || 4,000 gp || || 15 || Large city || 8,000 gp || || 18 || Metropolis || 16,000 gp ||
+**Table: Merchant Equivalent Settlement Size**
+
+| Diplomacy Ranks | Effective Settlement Size | Base Value |
+| --- | --- | --- |
+| 1 | Hamlet | 200 gp |
+| 3 | Village | 500 gp |
+| 6 | Small town | 1,000 gp |
+| 9 | Large town | 2,000 gp |
+| 12 | Small city | 4,000 gp |
+| 15 | Large city | 8,000 gp |
+| 18 | Metropolis | 16,000 gp |
 
 **Settlement Base Value:** The base value of a settlement is used to determine what magic items may be easily purchased there. There is a 75% chance that any item of that value or lower can be found for sale in the settlement with little effort.
 

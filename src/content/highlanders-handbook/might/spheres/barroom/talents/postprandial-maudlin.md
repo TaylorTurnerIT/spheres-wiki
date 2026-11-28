@@ -10,4 +10,11 @@ You may eat a meal instead of imbibing an alcoholic drink to gain the drunk stat
 **Food**
 Just as a character can only consume a number of alcoholic beverages before being sickened, so too can one by eating too many meals. In general, a character can consume a number of poor quality meals equal to 1 plus double his Constitution modifier before being sickened for 1 hour per the number of meals above this maximum. Each common meal is the equivalent of 2 poor quality meals, good quality meals are the equivalent of 4 poor quality meals, and banquet quality meals are the equivalent of 8 poor quality meals.
 
-The table below are suggestions for how long it takes to consume meals of various qualities:||~ Meal Quality ||~ Consumption Time || || Poor || Full-round action || || Common || 1 minute || || Good || 10 minutes || || Banquet || 1 hour ||
+The table below are suggestions for how long it takes to consume meals of various qualities:
+
+| Meal Quality | Consumption Time |
+| --- | --- |
+| Poor | Full-round action |
+| Common | 1 minute |
+| Good | 10 minutes |
+| Banquet | 1 hour |
