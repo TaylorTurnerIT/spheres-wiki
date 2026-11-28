@@ -102,13 +102,12 @@ describe("V85 — distinct same-name talents", () => {
     );
     expect(
       getEntryUrlByName(
-        "talent",
+        "feat",
         "Strategic Terrain",
         "/spheres-wiki/",
-        "guile",
-        "warleader",
+        "champions",
       ),
-    ).toBe("/spheres-wiki/guile/survivalism/strategic-terrain/");
+    ).toBe("/spheres-wiki/champions/feats/champion/strategic-terrain/");
   });
 
   it("retains declared universal-sphere references", () => {

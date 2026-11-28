@@ -47,7 +47,7 @@ function formatTabHeading(trimmed) {
 
 /** Convert a Wikidot `+` heading into a Markdown `#` heading (shifted to H2..H6). */
 function formatWikidotHeading(trimmed, minLevel) {
-  const match = trimmed.match(/^(\+{1,6})\s+(.+)$/);
+  const match = trimmed.match(/^(\+{1,6})\*?\s+(.+)$/);
   if (!match) return null;
   const depth = Math.min(Math.max(match[1].length - minLevel + 2, 2), 6);
   return `${"#".repeat(depth)} ${cleanInlineText(match[2].trim())}`;
@@ -88,7 +88,7 @@ export function cleanInlineText(raw) {
 function findMinHeadingLevel(lines) {
   let minLevel = 6;
   for (const line of lines) {
-    const match = line.trim().match(/^(\+{1,6})\s+\S/);
+    const match = line.trim().match(/^(\+{1,6})\*?\s+\S/);
     if (match) minLevel = Math.min(minLevel, match[1].length);
   }
   return minLevel;
