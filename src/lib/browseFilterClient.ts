@@ -21,10 +21,16 @@ import {
   type BrowseState,
   compareLetters,
   compareNames,
+  countLabel,
   parseBrowseParams,
   rowMatches,
   serializeBrowseParams,
 } from "@/lib/browseFilter";
+import {
+  isEntryVisibleForPreferences,
+  type PreferenceMap,
+  readPreferences,
+} from "@/lib/contentPreferences";
 import { createTomSelect } from "@/lib/tomSelectInit";
 import { url } from "@/lib/url";
 
@@ -63,6 +69,7 @@ interface Ctx {
   tailLoading: boolean;
   controller: AbortController;
   systemRoutes: Record<string, string>;
+  prefs: PreferenceMap;
 }
 
 function trackSelect(instance: Selectable | null): Selectable | null {
@@ -127,6 +134,7 @@ function readRowData(row: HTMLElement): BrowseRowData {
     name: ds(row, "name"),
     search: ds(row, "search"),
     system: ds(row, "system"),
+    provenance: ds(row, "provenance"),
     category: ds(row, "category"),
     tags: ds(row, "tags").split(" ").filter(Boolean),
     href: ds(row, "href"),
@@ -143,22 +151,31 @@ function currentState(els: BrowseEls): BrowseState {
   };
 }
 
-/** Filter one letter group; returns how many rows remain visible. */
+/** Filter one letter group; returns visible and preference-eligible row counts. */
 function applyGroup(
   group: HTMLElement,
   state: BrowseState,
   descText: Record<string, string> | null,
-): number {
+  prefs: PreferenceMap,
+): { visible: number; eligible: number } {
   let visible = 0;
+  let eligible = 0;
   group.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
-    const ok = rowMatches(readRowData(row), state, descText);
+    const data = readRowData(row);
+    const allowed = isEntryVisibleForPreferences(
+      data.system,
+      data.provenance,
+      prefs,
+    );
+    if (allowed) eligible += 1;
+    const ok = allowed && rowMatches(data, state, descText);
     row.hidden = !ok;
     if (ok) visible += 1;
   });
   const header = group.querySelector<HTMLElement>("[data-letter-header]");
   if (header) header.hidden = visible === 0;
   group.hidden = visible === 0;
-  return visible;
+  return { visible, eligible };
 }
 
 function updateHeading(ctx: Ctx, category: string): void {
@@ -168,16 +185,36 @@ function updateHeading(ctx: Ctx, category: string): void {
     : `Browse All ${ctx.noun}`;
 }
 
+function updateBrowseStatusCount(
+  ctx: Ctx,
+  visible: number,
+  eligible: number,
+): void {
+  const status = document.querySelector<HTMLElement>(
+    "[data-browse-tail-status]",
+  );
+  if (!status || !ctx.tailLoaded || status.dataset.state === "error") return;
+  const noun = ctx.noun.toLowerCase();
+  status.textContent =
+    visible === eligible
+      ? countLabel(eligible, noun)
+      : `Showing ${visible} of ${countLabel(eligible, noun)}`;
+}
+
 function apply(ctx: Ctx): void {
   if (ctx.destroyed) return;
   const state = currentState(ctx.els);
   let visible = 0;
+  let eligible = 0;
   ctx.els.table
     .querySelectorAll<HTMLElement>(".browse-letter-group")
     .forEach((g) => {
-      visible += applyGroup(g, state, ctx.descText.value);
+      const counts = applyGroup(g, state, ctx.descText.value, ctx.prefs);
+      visible += counts.visible;
+      eligible += counts.eligible;
     });
   updateHeading(ctx, state.category);
+  updateBrowseStatusCount(ctx, visible, eligible);
   ctx.els.empty.hidden = visible !== 0;
   ctx.els.emptyMsg.textContent = `No ${ctx.noun.toLowerCase()} match your search and filters.`;
   history.replaceState(history.state, "", queryFor(state));
@@ -346,9 +383,10 @@ function tailRowHtml(
     )
     .join("");
   const dash = '<span class="browse-blank">—</span>';
+  const provAttr = row.pr ? ` data-provenance="${attr(row.pr)}"` : "";
   return (
     `<tr class="browse-row ${row.k}" data-name="${attr(row.n.toLowerCase())}"` +
-    ` data-search="${attr(row.q)}" data-system="${attr(row.sys)}"` +
+    ` data-search="${attr(row.q)}" data-system="${attr(row.sys)}"${provAttr}` +
     ` data-category="${attr(row.cat)}" data-tags="${attr(row.t.join(" "))}"` +
     ` data-href="${attr(row.u)}">` +
     `<td class="browse-cell browse-cell-name"><span class="browse-cell-label">Name</span>` +
@@ -374,6 +412,7 @@ type TailRow = {
   p: string;
   m: string;
   q: string;
+  pr?: string;
 };
 
 const letterOf = (name: string): string => {
@@ -489,6 +528,7 @@ function initBrowseFilter(): void {
     systemRoutes: Object.fromEntries(
       Object.entries(SYSTEMS).map(([id, sys]) => [id, sys.route]),
     ),
+    prefs: readPreferences(),
   };
   activeContexts.add(ctx);
 

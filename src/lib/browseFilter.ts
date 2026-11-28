@@ -19,6 +19,7 @@ export interface BrowseRowData {
   name: string;
   search: string;
   system: string;
+  provenance?: string;
   category: string;
   tags: string[];
   href: string;

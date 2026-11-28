@@ -17,6 +17,10 @@ import PageHeading from '@/components/PageHeading.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import CollapsibleSectionHeading from '@/components/CollapsibleSectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
+import {
+  classifyBookProvenance,
+  compactProvenance,
+} from '@/lib/contentPreferences';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import type { SphereEntry, TalentEntry, FeatEntry, BookMeta, TagEntry } from '@/lib/types';
 
@@ -199,6 +203,8 @@ const groups: TocGroup[] = sections.map(sec => ({
               href={url(`/${system}/${sphere.id}/${t.id}/`)}
               tagMap={tagMap}
               bookMetaMap={bookMetaMap}
+              system={system}
+              provenance={compactProvenance(classifyBookProvenance(tBook))}
             />
           </div>
         ) : null;
@@ -248,6 +254,8 @@ const groups: TocGroup[] = sections.map(sec => ({
                           Content={content?.Content}
                           tagMap={tagMap}
                           bookMetaMap={bookMetaMap}
+                          system={system}
+                          provenance={compactProvenance(classifyBookProvenance(entryBook))}
                         />
                       );
                     })}

@@ -104,7 +104,11 @@ function renderSsrCard(entry: ManifestEntry): string {
     : '';
   const tagRow = cardTagRowHtml(entry, type);
 
-  return `<a href="${entry.url}" class="sp-result accent-card" role="option" style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
+  const prefAttrs = entry.provenance
+    ? ` data-pref-system="${escapeHtml(entry.system)}" data-pref-provenance="${escapeHtml(entry.provenance)}"`
+    : '';
+
+  return `<a href="${entry.url}" class="sp-result accent-card" role="option"${prefAttrs} style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
     <div class="talent-header">
       <div class="talent-header-top">
         <span class="talent-name">${escapeHtml(title)}</span>

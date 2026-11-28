@@ -50,6 +50,7 @@ const {
 </Base>
 
 <script>
+import { applyDomPreferenceFilters } from '@/lib/preferencesDomClient';
 import { setSidebarSemantics } from '@/lib/sidebarSemantics';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -74,6 +75,7 @@ document.addEventListener('astro:before-swap', () => {
 });
 
 document.addEventListener('astro:page-load', () => {
+  applyDomPreferenceFilters();
   cleanupSidebarPage();
   const toggle  = document.getElementById('sidebar-toggle');
   const sidebar = document.getElementById('site-sidebar') as HTMLElement | null;
