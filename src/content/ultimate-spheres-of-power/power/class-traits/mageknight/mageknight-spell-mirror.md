@@ -2,7 +2,7 @@
 id: "mageknight-spell-mirror"
 name: "Spell Mirror"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Spell Shield, Mageknight 10"
 ---
 

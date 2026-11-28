@@ -2,7 +2,7 @@
 id: "incanter-alteration-sub-specialization-bioreaver"
 name: "Alteration Sub-Specialization: Bioreaver"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace battleshaping, change shape, and shapeshifter's renewal.

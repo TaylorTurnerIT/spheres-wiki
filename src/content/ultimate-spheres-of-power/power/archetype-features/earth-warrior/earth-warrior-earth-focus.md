@@ -4,7 +4,7 @@ name: "Earth Focus"
 level: 3
 tags: ["supernatural"]
 replaces:
-  - favored-element-su
+  - elementalist-favored-element-su
 ---
 
 At 3rd level, an earth warrior adds 1/2 their elementalist level to all damage dealt with stone blasts. At 9th level, this bonus damage increases to become equal to their elementalist level, and the elementalist may use her class level as her caster level when using the Earth package from the Nature sphere. This stacks normally with caster levels gained from other sources.

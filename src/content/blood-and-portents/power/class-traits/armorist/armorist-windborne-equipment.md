@@ -2,7 +2,7 @@
 id: "armorist-windborne-equipment"
 name: "Windborne Equipment"
 tags: ["extraordinary"]
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 6"
 ---
 

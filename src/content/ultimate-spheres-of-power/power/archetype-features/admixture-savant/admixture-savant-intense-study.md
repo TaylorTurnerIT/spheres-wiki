@@ -4,7 +4,7 @@ name: "Intense Study"
 level: 3
 tags: ["supernatural"]
 replaces:
-  - favored-element-su
+  - elementalist-favored-element-su
 ---
 
 At 3rd level, the admixture savant may study a target that he can see as a move action. The admixture savant adds 1/2 his admixture savant level to all damage dealt by destructive blasts to his studied target for 1 minute per admixture savant level or until he studies another target.

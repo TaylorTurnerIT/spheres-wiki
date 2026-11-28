@@ -2,7 +2,7 @@
 id: "shifter-home-in-the-underground"
 name: "Home in the Underground"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 4"
 ---
 

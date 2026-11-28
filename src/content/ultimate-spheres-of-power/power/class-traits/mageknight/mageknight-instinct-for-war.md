@@ -2,7 +2,7 @@
 id: "mageknight-instinct-for-war"
 name: "Instinct for War"
 tags: []
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "War sphere"
 ---
 

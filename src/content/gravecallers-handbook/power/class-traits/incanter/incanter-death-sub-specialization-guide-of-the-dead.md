@@ -2,7 +2,7 @@
 id: "incanter-death-sub-specialization-guide-of-the-dead"
 name: "Death Sub-Specialization: Guide of the Dead"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace power over undead, bolster, and spirit touch.

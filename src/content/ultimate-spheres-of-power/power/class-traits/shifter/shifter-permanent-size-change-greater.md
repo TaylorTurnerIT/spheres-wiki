@@ -2,7 +2,7 @@
 id: "shifter-permanent-size-change-greater"
 name: "Permanent Size Change, Greater"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "permanent size change, shifter 10"
 ---
 

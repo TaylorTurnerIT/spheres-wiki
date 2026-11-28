@@ -4,7 +4,7 @@ name: "Black Dog's Maw"
 level: 1
 tags: []
 replaces:
-  - mystic-combat-su
+  - mageknight-mystic-combat-su
 ---
 
 At 1st level, the grim disciple gains the Fate sphere and a bonus curse talent from the Fate sphere, as well as the Neutrality drawback. This drawback does not grant an additional talent and may be bought off as normal. If she already possesses the Fate sphere, then she gains a talent with the curse descriptor from the Fate sphere with no drawback. If she possesses both, any talent with the curse descriptor from the Fate sphere may be chosen. In addition, the grim disciple uses her class level as her caster level for curse talents from the Fate sphere. This stacks normally with caster levels gained from other sources.

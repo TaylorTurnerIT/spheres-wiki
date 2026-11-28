@@ -2,7 +2,7 @@
 id: "wraith-reactive-possession"
 name: "Reactive Possession"
 tags: []
-featureId: wraith-haunts
+featureId: "wraith-wraith-haunts"
 requires: "possess armaments or path of the poltergeist improved path possession"
 ---
 

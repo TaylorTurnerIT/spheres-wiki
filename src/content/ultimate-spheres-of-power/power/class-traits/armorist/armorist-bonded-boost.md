@@ -2,7 +2,7 @@
 id: "armorist-bonded-boost"
 name: "Bonded Boost"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 10, boost equipment class feature"
 ---
 

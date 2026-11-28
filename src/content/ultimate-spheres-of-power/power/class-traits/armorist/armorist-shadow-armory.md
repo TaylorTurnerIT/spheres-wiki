@@ -2,7 +2,7 @@
 id: "armorist-shadow-armory"
 name: "Shadow Armory"
 tags: ["spell-like"]
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 ---
 
 The armorist gains the Shadow Stash Dark sphere talent, even if she does not possess the Dark sphere. She may use her armorist level as her caster level for this ability if it is higher.

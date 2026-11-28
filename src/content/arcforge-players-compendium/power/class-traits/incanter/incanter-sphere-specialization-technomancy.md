@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-technomancy"
 name: "Technomancy Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Extended Sprite (Su):** At 3rd level, any sprite the incanter creates and maintains through concentration lasts a number of additional rounds equal to 1/2 his incanter level after he stops maintaining concentration (minimum 1).

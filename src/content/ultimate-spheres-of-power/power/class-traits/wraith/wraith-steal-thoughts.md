@@ -2,7 +2,7 @@
 id: "wraith-steal-thoughts"
 name: "Steal Thoughts"
 tags: []
-featureId: wraith-haunts
+featureId: "wraith-wraith-haunts"
 ---
 
 The wraith is intuitively aware of what actions are against his host's nature. When possessing a creature, the wraith may spend a spell point as a standard action to read its mind, allowing him to attempt a single Knowledge check using its skill modifiers (even if the wraith has previously failed the same check using his own modifiers) or receive the answer to a single question that the creature would know (such as 'Where did I leave my key?' or 'What is my mother's maiden name?').

@@ -2,7 +2,7 @@
 id: "shifter-improved-damage-reduction"
 name: "Improved Damage Reduction"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter level 4"
 ---
 

@@ -4,7 +4,7 @@ name: "Mount"
 level: 1
 tags: ["extraordinary"]
 replaces:
-  - bound-equipment-su
+  - armorist-bound-equipment-su
 ---
 
 A warleader gains the service of a loyal and trusty steed to carry him into battle. This mount functions as a druid's animal companion, using the warleader's level as his effective druid level. The creature must be one that he is capable of riding and is suitable as a mount. The mount is always considered combat trained and begins play with Light Armor Proficiency as a bonus feat.

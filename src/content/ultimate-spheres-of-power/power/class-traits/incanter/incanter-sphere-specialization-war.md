@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-war"
 name: "War Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Seize the Initiative (Su):** At 3rd level, whenever the incanter and his allies roll for initiative, he can grant one ally within 30 feet the ability to roll twice and take either result. This decision is made before the initiative roll is made. He can use this ability a number of times per day equal to 3 + his casting ability modifier.

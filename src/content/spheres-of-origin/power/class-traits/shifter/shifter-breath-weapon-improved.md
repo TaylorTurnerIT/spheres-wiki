@@ -2,7 +2,7 @@
 id: "shifter-breath-weapon-improved"
 name: "Breath Weapon, Improved"
 tags: []
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "breath weapon bestial trait, shifter level 4"
 ---
 

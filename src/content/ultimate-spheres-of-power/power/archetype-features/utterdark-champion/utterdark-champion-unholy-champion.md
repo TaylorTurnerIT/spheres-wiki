@@ -4,7 +4,7 @@ name: "Unholy Champion"
 level: 20
 tags: ["supernatural"]
 replaces:
-  - spellsword
+  - mageknight-spellsword
 ---
 
 At 20th level, an utterdark champion becomes a conduit for the might of the evil and dark. He gains DR 10/good, and increases the bonus damage gained through his Tenebrous Smite ability from 1/2 his mageknight level to his mageknight level. In addition, whenever he channels negative energy or uses touch of corruption to damage a creature, he deals the maximum possible amount.

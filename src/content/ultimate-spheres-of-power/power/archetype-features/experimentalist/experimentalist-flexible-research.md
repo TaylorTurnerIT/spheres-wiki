@@ -4,7 +4,7 @@ name: "Flexible Research"
 level: 1
 tags: []
 alters:
-  - bonus-feats
+  - thaumaturge-bonus-feats
 ---
 
 An experimentalist may choose to further her alchemical studies or apply her knowledge of physiology to deadly effect in place of increasing her arcane knowledge. An experimentalist may choose to gain an additional alchemist discoveries or to gain 1d6 sneak attack as the rogue class feature (or unchained rogue, as appropriate to the campaign) in place of her normal bonus feats. Each time a bonus feat is gained an additional discovery may be chosen or her sneak attack can be increased by 1d6.

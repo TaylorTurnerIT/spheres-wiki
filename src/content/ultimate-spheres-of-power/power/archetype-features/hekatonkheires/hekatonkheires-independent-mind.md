@@ -4,7 +4,7 @@ name: "Independent Mind"
 level: 20
 tags: []
 replaces:
-  - greater-psionics
+  - symbiat-greater-psionics
 ---
 
 At 20th level, a hekatonkheires uses a free action instead of a swift action to use her mind limbs (including the six smaller limbs gained at level 15). She may only use each limb once per turn, but may use each limb individually at any point during her turn.

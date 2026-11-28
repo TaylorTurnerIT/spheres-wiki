@@ -2,7 +2,7 @@
 id: "armorist-wand-implementation"
 name: "Wand Implementation"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 5"
 ---
 

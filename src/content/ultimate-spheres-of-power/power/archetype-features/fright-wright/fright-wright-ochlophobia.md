@@ -4,7 +4,7 @@ name: "Ochlophobia"
 level: 15
 tags: []
 replaces:
-  - link-su
+  - eliciter-link-su
 ---
 
 At 15th level, whenever the fright wright makes a target frightened or panicked, she may choose to use a standard action to see and hear through the target's eyes and ears instead of her own, even if they leave her line of sight and as long as they remain on the same plane or are not protected from mental coercion (such as through the Fate sphere's hallow word ability or the protection from evil spell). If the target is aware of another creature, the fright wright may cast any Mind sphere talent or eliciter emotion that causes fear effects through their initial target as long as those talents or emotions do not rely on touching a target.

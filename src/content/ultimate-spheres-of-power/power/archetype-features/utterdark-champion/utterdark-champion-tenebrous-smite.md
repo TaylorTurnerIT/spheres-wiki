@@ -4,7 +4,7 @@ name: "Tenebrous Smite"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - resist-magic-ex
+  - mageknight-resist-magic-ex
 ---
 
 At 1st level, whenever the utterdark champion places a darkness effect on an area, he may spend an additional spell point as a free action to empower themselves against any good creatures caught within that darkness. The utterdark champion gains a bonus equal to his Charisma modifier on all attack rolls made against good-aligned creatures caught within the area of darkness. In addition, the utterdark champion's weapons deal an amount of additional damage equal to 1/2 the utterdark champion's class level (minimum: 1) to all good creatures.

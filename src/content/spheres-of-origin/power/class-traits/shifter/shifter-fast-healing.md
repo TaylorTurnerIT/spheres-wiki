@@ -2,7 +2,7 @@
 id: "shifter-fast-healing"
 name: "Fast Healing"
 tags: ["extraordinary"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "quick healing bestial trait, shifter level 10"
 ---
 

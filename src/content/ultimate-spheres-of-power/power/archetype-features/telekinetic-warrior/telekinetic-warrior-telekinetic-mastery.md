@@ -4,7 +4,7 @@ name: "Telekinetic Mastery"
 level: 1
 tags: []
 replaces:
-  - mental-powers
+  - symbiat-mental-powers
 ---
 
 A telekinetic warrior gains the Telekinesis sphere as a bonus feat at 1st level, and uses his class level as his caster level with this sphere. This stacks normally with caster levels gained from other sources.

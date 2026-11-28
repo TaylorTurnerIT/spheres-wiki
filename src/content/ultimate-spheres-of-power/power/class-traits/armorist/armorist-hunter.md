@@ -2,7 +2,7 @@
 id: "armorist-hunter"
 name: "Hunter"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 10"
 ---
 

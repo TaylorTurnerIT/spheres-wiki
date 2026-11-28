@@ -2,7 +2,7 @@
 id: "incanter-divination-sub-specialization-precognition"
 name: "Divination Sub-Specialization: Precognition"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace foretell and perfect knowledge.

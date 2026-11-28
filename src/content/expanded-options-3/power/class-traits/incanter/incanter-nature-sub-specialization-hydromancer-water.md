@@ -2,7 +2,7 @@
 id: "incanter-nature-sub-specialization-hydromancer-water"
 name: "Nature Sub-Specialization: Hydromancer (water)"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

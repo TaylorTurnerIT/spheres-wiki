@@ -4,7 +4,7 @@ name: "Arsenal Tricks"
 level: 1
 tags: []
 alters:
-  - arsenal-trick
+  - armorist-arsenal-trick
 ---
 
 A soaring blade cannot select the Heavy Armor, Movement, or Tower Shield arsenal tricks, but gains access to the tricks listed below.

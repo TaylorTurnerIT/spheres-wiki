@@ -4,7 +4,7 @@ name: "Fire Focus"
 level: 3
 tags: ["supernatural"]
 replaces:
-  - favored-element-su
+  - elementalist-favored-element-su
 ---
 
 At 3rd level, a flame warrior adds 1/2 their elementalist level to all damage dealt with fire blasts.

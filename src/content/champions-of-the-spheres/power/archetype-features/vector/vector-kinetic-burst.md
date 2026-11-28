@@ -4,7 +4,7 @@ name: "Kinetic Burst"
 level: 16
 tags: []
 replaces:
-  - psionics-su
+  - symbiat-psionics-su
 ---
 
 At 16th level, while in kinetic overload, the vector may expend martial focus as a fullround action to perform a bullrush maneuver with his Telekinetic Maneuvers talent against all hostile creatures within close range.

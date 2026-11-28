@@ -2,7 +2,7 @@
 id: "mageknight-karmic-invigoration"
 name: "Karmic Invigoration"
 tags: ["supernatural"]
-featureId: mystic-combat-su
+featureId: "mageknight-mystic-combat-su"
 requires: "Life sphere, Marked class feature"
 ---
 

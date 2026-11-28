@@ -2,7 +2,7 @@
 id: "armorist-greater-armor-training"
 name: "Greater Armor Training"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 3"
 ---
 

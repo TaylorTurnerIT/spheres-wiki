@@ -2,7 +2,7 @@
 id: "shifter-melded-equipment"
 name: "Melded Equipment"
 tags: ["supernatural"]
-featureId: bestial-trait
+featureId: "shifter-bestial-trait"
 requires: "shifter 10"
 ---
 

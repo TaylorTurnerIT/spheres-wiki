@@ -4,8 +4,8 @@ name: "Infectious Maw"
 level: 4
 tags: ["supernatural"]
 replaces:
-  - lingering-transformation
-  - enhanced-physicality-ex
+  - shifter-lingering-transformation
+  - shifter-enhanced-physicality-ex
 ---
 
 At 4th level, a famine spirit gains the swallow whole ability with her bite attack. Creatures she has swallowed take 1d6 acid damage per round + 1 per class level. Creatures who have suffered this damage come under the effects of a curse with a caster level equal to the famine spirit's class level that urges them to consume flesh; similar to starvation damage, this damage cannot be recovered until 24 hours have passed or the target spends a full-round action consuming the corpse of a creature with Intelligence 3 or higher - until then, not even magic that restores hit points heals this damage. She may use her class level as her base attack bonus for the purpose of grapple and swallow whole CMB and CMD checks; this stacks normally with base attack bonus gained from other sources. She can swallow creatures up to her size category.

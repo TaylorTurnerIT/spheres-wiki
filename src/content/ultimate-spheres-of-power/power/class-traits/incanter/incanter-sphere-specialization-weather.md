@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-weather"
 name: "Weather Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Weatherworn (Ex):** At 3rd level, the incanter can treat the effects of any weather as being 1 step lesser in severity for himself. This improves to 2 steps at 12th level, and 3 steps at 20th level.

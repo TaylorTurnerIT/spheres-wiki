@@ -4,7 +4,7 @@ name: "Rage"
 level: 1
 tags: ["extraordinary"]
 replaces:
-  - wraith-form-su
+  - wraith-wraith-form-su
 ---
 
 The draugr gains rage as the barbarian (or unchained barbarian, if used) class feature, treating his draugr levels as barbarian levels for determining its effects.

@@ -4,7 +4,7 @@ name: "Bound Equipment"
 level: 5
 tags: ["supernatural"]
 alters:
-  - bound-equipment-su
+  - armorist-bound-equipment-su
 ---
 
 A soaring blade may summon their bound equipment anywhere within their telekinesis range, and equipment lifted by a soaring blade's telekinesis counts as being in his hands, and does not disappear. A soaring blade may not have a bound shield, and does not gain the ability to summon armor at 5th level or a staff at 10th level.

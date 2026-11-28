@@ -4,7 +4,7 @@ name: "Redirect"
 level: 1
 tags: []
 replaces:
-  - invocations
+  - thaumaturge-invocations
 ---
 
 At 1st level, when the pact master takes hit point damage, he may direct a part or all of this damage to his pact companion. Alternatively, when the pact companion takes hit point damage, it may direct all or part to the pact master. The pact companion must be within close range. The transferred damage cannot be reduced by resistance, immunity, or any other way and may not be further transferred by any effect.

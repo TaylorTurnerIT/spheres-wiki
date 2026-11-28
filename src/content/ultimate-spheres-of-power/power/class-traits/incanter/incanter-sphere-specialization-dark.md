@@ -2,7 +2,7 @@
 id: "incanter-sphere-specialization-dark"
 name: "Dark Sphere Specialization"
 tags: []
-featureId: list-of-sphere-specializations
+featureId: "incanter-list-of-sphere-specializations"
 ---
 
 **Home in the Dark (Su):** At 3rd level, the incanter gains blindsense 10 feet when within an area of dim light or darkness. This bonus increases by 5 feet per 5 incanter levels he possesses, to a maximum of 30 feet at 20th level.

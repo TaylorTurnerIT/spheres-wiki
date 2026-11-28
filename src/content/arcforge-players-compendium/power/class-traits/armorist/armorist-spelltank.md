@@ -2,7 +2,7 @@
 id: "armorist-spelltank"
 name: "Spelltank"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 
 ---
 

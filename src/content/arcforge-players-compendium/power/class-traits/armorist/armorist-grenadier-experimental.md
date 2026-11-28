@@ -2,7 +2,7 @@
 id: "armorist-grenadier-experimental"
 name: "Grenadier, Experimental"
 tags: []
-featureId: arsenal-trick
+featureId: "armorist-arsenal-trick"
 requires: "armorist 10, grenadier"
 
 ---

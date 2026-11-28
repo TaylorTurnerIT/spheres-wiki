@@ -4,7 +4,7 @@ name: "Fae Reality"
 level: 10
 tags: []
 replaces:
-  - hide-in-plain-sight-su
+  - fey-adept-hide-in-plain-sight-su
 ---
 
 At 10th level, when the sidhe invoker uses create reality, the illusion becomes completely real while inside the ringfort or on the plane of Faerie; creatures are no longer allowed a save to disbelieve the illusion unless it moves beyond the ringfort or leaves Faerie.

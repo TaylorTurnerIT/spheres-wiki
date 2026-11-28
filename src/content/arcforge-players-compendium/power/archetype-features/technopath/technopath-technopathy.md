@@ -4,7 +4,7 @@ name: "Technopathy"
 level: 1
 tags: ["supernatural"]
 replaces:
-  - mental-powers
+  - symbiat-mental-powers
 ---
 
 A technopath gains the Mind and Technomancy spheres as bonus magic talents at 1st level and gains Program Puppeteer as a bonus feat. This replaces Mental Powers.

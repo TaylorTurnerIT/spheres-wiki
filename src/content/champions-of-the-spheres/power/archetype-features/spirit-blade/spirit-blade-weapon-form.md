@@ -4,7 +4,7 @@ name: "Weapon Form"
 level: 1
 tags: []
 replaces:
-  - summon-equipment-su
+  - armorist-summon-equipment-su
 ---
 
 At 1st level, the spirit blade may take the form, including all properties (such as masterwork status, enhancement bonus, materials, and special properties), of one of her bound weapons as a full-round action. This is a polymorph effect and persists until the spirit blade changes back or to a different weapon form. Returning to her normal form is a full-round action. While in weapon form, the spirit blade may be targeted as a magic weapon of the chosen type despite not being an object, though is always counted as being attended. The spirit blade in weapon form may communicate telepathically with her wielder. As part of transforming into weapon form, the spirit blade may touch a willing creature that has at least one hand free; the transformation completes with the weapon form held by that creature. The touched creature may drop a held object to free a hand for this purpose as a free action that can be taken even when it is not that creature's turn. While wielded, the spirit blade is treated as an object for the purpose of effects that target an area.
