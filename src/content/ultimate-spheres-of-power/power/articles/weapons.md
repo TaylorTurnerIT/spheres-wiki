@@ -1,0 +1,754 @@
+---
+id: "weapons"
+name: "Weapons (Part 1 of 2)"
+tags: []
+---
+
+> This reference is split across 2 parts: **Part 1** | [Part 2](@article:weapons-part-2).
+
+**Note:** Some weapons require flask shards for upgrades. For more information about these, see the Marvelous Items page. Some other weapons use a process known as Awakening. See the general Magical Items page for the rules on that process.
+
+---
+
+## Weapons
+
+#### Alfur Vendi
+
+**Aura** strong Nature; **CL** 12th
+**Slot** none; **Price** 80,320 gp; **Weight** 3 lbs.
+
+This +3 fey-forged wooden dueling sword is difficult to master, but also a popular choice among agile and charismatic magic warriors who have the traits required for getting the most from it. It’s particularly popular among elite elven warriors, who often carve the sword by hand as part of the long process of making it. Unlike regular dueling swords, the alfur vendi deals bludgeoning damage due to the difficulty of properly sharpening its edge. In addition to its regular weapon traits, this weapon is a +4 Nature implement that helps spherecasters gather and control their powers.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Implement Of Power, Enhancement sphere (Mental Enhancement (enhance)), Nature sphere; **Cost** 40,160 gp
+
+#### Banishing Blade
+
+**Aura** faint Protection; **CL** 5th
+**Slot** none; **Price** 18,315 gp; **Weight** 3 lbs.
+
+Light and easy to handle, these +1 decisive gladiuses are often used to help repel extraplanar creatures in cases where outright defeating them would take more time and be more dangerous.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Protection sphere, **Cost** 9,157.5 gp
+
+#### Banishing Blade, Greater
+
+**Aura** faint Protection and strong Enhancement; **CL** 12th
+**Slot** none; **Cost** 86,315 gp; **Weight** 3 lbs.
+
+More expensive but also noticeably more powerful than their lesser cousins, these +3 decisive gladiuses also bestow a +6 enhancement bonus to Charisma upon their wielders, helping to maximize the chance of banishing extraplanar creatures away from the material realm. Rumors exist of banishing blades that also have the keen enchantment, though most people who specialize in using this weapon prefer to focus their training on achieving critical hits without needing to rely on weapon enchantments.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Forge Charm, Enhancement sphere (Mental Enhancement (enhance)), Protection sphere; **Cost** 43,157.5 gp
+
+#### Banner of the Saints
+
+**Aura** moderate Protection; **CL** 5th
+**Slot** none; **Cost** 28,505 gp; **Weight** 9 lbs.
+
+This +1 holy mithral longspear has a gleaming banner tied to its end. Once per day, as an immediate action, a creature can activate the banner of the saints to create a ward that repels magic. This functions as the Spell Ward (aegis, ward) talent of the Protection sphere, but instead of attempting a check against your MSD, creatures must attempt a check against a DC of 10 + your character level. This ward remains for one round per caster level of this item.
+
+**Flask Shard Effect:** Increase the CL of this item to the next increment of 5, increase its enhancement bonus by +1, increase the number of times the Spell Ward can be used each day by 1, and increase the DC to overcome the spell ward by 2. At +2, this item becomes a minor artifact. **Flask Shard Limit:** +4
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Fate sphere (Align Object (word)), Protection sphere (Spell Ward (aegis, ward)); **Cost** 14,252.5 gp
+
+#### Barbarian’s Furry
+
+“Oho? What’s this?” -Yarsgall, the Furred King
+**Aura** faint Alteration; **CL** 6th
+**Slot** weapon; **Price** 18,500 gp; **Weight** 10 lbs.
+
+Barbarian’s furry is a +2 battleaxe adorned in furs and skulls which brings out the inner beast of its victims. Twice per day, when the wielder of barbarian’s furry deals damage to a creature with an attack action, the wielder can choose to activate its secondary effect. The target must succeed at a DC 13 Will save or be affected by a shapeshift, gaining the Animalistic Transformation and Bestial Mind trait, and must succeed at an additional DC 13 Will save or be affected by the Bestial Mind trait. This shapeshift lasts 6 minutes. The barbarian’s furry’s ability cannot be used alongside other strike talents.
+
+**Construction Requirements**
+Smith Magical Weapons and Armor, Craft Marvelous Item, Alteration sphere (Animal Mind, Animalistic Transformation (transformation), Transforming Strike), Beast Soul (drawback) Fleshwarper (drawback); **Cost** 9,250 gp
+
+#### Bard-King’s Tongue
+
+**Aura** moderate Destruction and Mind — **CL** 8th — **Scaling** wonder
+**Slot** weapon — **Price** 9,900 gp — **Weight** 2 lbs.
+
+**Description**
+The bard-king’s tongue is a +1 resonant rapier that also functions as a masterwork flute. The wielder gains an enhancement bonus to Perform (wind) checks equal to twice the bard-king’s tongue’s total enhancement bonus.
+
+**10th Level – 18,600 gp:** The bard-king’s tongue is treated as though it were made of singing steel (Adventurer’s Armory 2) in addition to any other materials it is made of, but does not suffer the normal penalty to damage due to being treated as silver. Additionally, it gains the benefits of the Precious Material Refinement flourish (which does not count towards the number of flourishes that could be applied to it). When the wielder uses singing steel as part of starting a Performance sphere instrumental or lyric, its effects persist for 1 round after the wielder stops maintaining it (or after a creature expends it, in the case of a lyric).
+**12th Level – 32,400 gp:** The bard-king’s tongue gains the fey-forged (Ultimate Spheres of Power) special quality. Additionally, whenever the weapon’s resonant weapon quality is active, the wielder can use their Charisma modifier in place of the normal ability score modifier they use to determine its attack bonus.
+**14th Level – 55,500 gp:** The bard-king’s tongue increases its enhancement bonus by +1. Additionally, the singing steel can be used up to three times before it needs to be brushed free of any lingering vibrations.
+
+**Construction**
+Smith Magical Arms and Armor, Destruction sphere (any (blast type) talent from the sonic blast type group) — **Cost** 4,950 gp
+
+#### Blade of the Inspiring Herald
+
+**Aura** strong Mind; **CL** 14th
+**Slot** none; **Price** 98,000 gp; **Weight** 4 lbs.
+
+**Description**
+A fine steel blade with gold filigree inlaid at the handle bearing a crest from a noble house, the blade of the inspiring herald is a +1 courageous rapier that also grants its user a +5 enhancement bonus to caster level with the Mind sphere.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Implement Of Power, Mind sphere; **Cost** 49,000 gp
+
+#### Blasting Stick
+
+**Aura** faint Destruction; **CL** 5th
+**Slot** none; **Price** 9,300 gp; **Weight** 3 lbs.
+
+This long, thin +1 destructive focus elysian bronze club has ornate runes carved down its length that glow and smolder when the wielder casts a spell. Casters with the Destruction sphere may upgrade this weapon’s enhancement bonus or improve its special ability to the greater destructive focus ability as if they possessed the Smith Magical Weapons And Armor feat, but their base caster level (not counting any bonuses, such as from implements or class abilities) must be at least 3x the total enhancement bonus. This cannot be bypassed by raising the DC of the Spellcraft check to finish crafting. Casters must also provide the appropriate amount of additional crafting materials to upgrade this item; this item counts as half its total value in crafting materials and may be used normally throughout the crafting process. (For example, upgrading the blasting stick to a +2 weapon, which gives it +3 total bonus, changes its base cost from 9,300 gp to 19,300 gp and requires an additional 5,000 gp in materials, a caster level of 9, and 10 days of crafting to complete.)
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Destruction sphere; **Cost** 4,650 gp
+
+#### Bow of Order
+
+**Aura** moderate Fate; **CL** 9th
+**Slot** none; **Price** 35,100 gp; **Weight** 3 lbs.
+
+This +1 axiomatic composite longbow (Str +5) is a favored tool of lawmen who hunt chaotic individuals or outsiders, and many pay to enhance it further. Three times per day, when you or one of your allies within 45 feet is making an attack roll, skill check, ability score check, or saving throw, you may activate the bow of order as an immediate action to allow them to make the roll twice and take the highest roll. You must activate this effect before the roll in question is made. You may only activate the bow of order’s reroll effect if your alignment is lawful.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Fate sphere (Bless (word)); **Cost** 17,550 gp
+
+#### Burrower’s Spade
+
+**Aura** moderate Creation — **CL** 6th
+**Slot** weapon — **Price** 24,000 gp — **Weight** 14 lbs.
+
+**Description**
+This +1/+1 grounding monk’s spade looks rough and well-used, with a thin layer of dirt and grime on its shovel side. Twice per day, the wielder can use the Survivalism sphere dredge ability with the Disrupt Terrain (ground) talent (using the wielder's Hit Dice as their associated ranks in the sphere to determine its effects).
+
+Additionally, whenever the wielder would make an off-hand attack with the burrower’s spade in the same round as a main-hand attack, the wielder may forgo the off-hand attack to dredge up to two adjacent squares.
+
+**Construction**
+Smith Magical Arms and Armor, Creation or Nature sphere — **Cost** 12,000 gp
+
+#### Cat o’ Nine
+
+**Aura** moderate Enhancement and Fallen Fey; **CL** 7th
+**Slot** none; **Price** 39,000 gp; **Weight** 2 lbs.
+
+**Description**
+Cat o’ Nine is a +1 fey-forged wounding cat-o’-nine-tails is a saltwarped whip cursed by a vengeful bakemono which would cruelly bleed out its prey. Each end of this whip is adorned with sharp, hook-like fangs which shred flesh. Whenever the cat o’ nine’s wounding special weapon ability would cause a creature to suffer bleed damage, this bleed damage is increased by +1 for every 4 by which your attack roll exceeds the opponent’s AC (maximum 9 bleed).
+
+**Construction Requirements**
+Smith Magical Weapons and Armor, Enhancement (Ragged Edges (enhance)), Fallen Fey; Cost 19,500 gp
+
+#### Chainblade
+
+**Aura** moderate Destruction; **CL** 4th
+**Slot** none; **Price** 25,700 gp; **Weight** 10 lbs.
+
+One of the most fiendishly complex (and intimidating) weapons, the chainblade is a +1 blast vessel tenebrous chainsaw<sup>Inv. HB</sup> in the shape of a two-handed sword that can hold three charges that let it run for up to one hour each, and they can be recharged by spending 15 minutes with it. In addition to their ability to be stored in shadows and channel destructive energies, chainblades also contain sockets to attach up to three chainblade spell engines (although only one can power the blast vessel effect at once). The price of this item includes one of these spell engines. The blast vessel effect of this weapon is inactive unless the chainblade is running, but immediately takes effect (if it has been applied that day) whenever the wielder begins running it.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Spell Engine, Destruction sphere (any (blast type) talent); **Cost** 12,850 gp
+
+#### Chainblade Spell Engine
+
+**Aura** faint Destruction; **CL** 2nd
+**Slot** special; **Price** 1,000 gp; **Weight** 2 lbs.
+
+Chainblade spell engines are small, disc-shaped spell engines of the Destruction sphere that contain a single (blast type) talent. However, these items can only be used to activate the blast vessel special weapon ability on a weapon designed to use them and cannot be used to cast effects independently. Using a chainblade spell engine requires a DC 20 Use Magic Device check unless the user has the Destruction sphere.
+
+**Construction Requirements**
+Craft Spell Engine, Destruction sphere (any (blast type) talent); **Cost** 500 gp
+
+#### Claw of Chaos
+
+**Aura** moderate Fate; **CL** 9th
+**Slot** none; **Price** 25,502 gp; **Weight** 3 lbs.
+
+This +1 anarchic tekko-kagi<sup>UE</sup> is a flexible piece of equipment favored by warriors who have erratic combat styles. Three times per day, when a creature within 45 feet succeeds at a saving throw, skill check, or ability check, or hits with an attack, you may activate the claw of chaos as an immediate action to force them to reroll the saving throw, skill check, ability check, or attack roll. However, starting after the reroll, they gain a +4 bonus to that category of roll until they succeed at another such saving throw or check or, if they reroll an attack roll, until they hit with another attack. Succeeding on the rerolled saving throw or check or hitting with the rerolled attack does not end this effect. You may only activate the claw of chaos’s reroll effect if your alignment is chaotic.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Fate sphere (Align Object (word), Borrow Trouble (word)); **Cost** 12,751 gp
+
+#### Commander’s Blade
+
+**Aura** faint War; **CL** 3rd
+**Slot** none; **Price** 18,322.5 gp; **Weight** 3 lbs.
+
+This +1 adamantine gladius has ornate gold decorations covering its broader sides, making it as much a work of art as a weapon of war. Three times per day, when an enemy misses an ally within 520 feet (including yourself) with a melee attack, you may spend an immediate action to allow that ally to make an attack with a natural or manufactured weapon against the enemy that missed them. If the attack hits, the ally gains a +4 dodge bonus against that enemy until the end of their next turn. If the ally was flat-footed against the enemy, they are no longer flat-footed, unless they are somehow immobilized or the attacker successfully feints after the counterattack.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, War sphere (Counterattack (rally)); **Cost** 9,161.25 gp
+
+#### Cosmic Axe
+
+**Aura** faint Warp; **CL** 3rd
+**Slot** none; **Price** 11,906 gp; **Weight** 3 lbs.
+
+The +1 ghost touch handaxe has a head that lets you look through daylight, cloud cover, and all physical objects to show the view of space through it, allowing one to check constellations and other stellar phenomena even during the day, and through the entire planet if need be. A thin, opaque metal band surrounds the axe head and provides its cutting edge. As a standard action the user can take once per day, the wielder of the cosmic axe can summon a transparent image of the cosmos around them. This functions as the Illusion sphere’s Blur (glamer) applied to the user, granting a miss chance of 35% to all attacks made against them for 3 minutes.
+
+**Awakening Effect:** The cosmic axe becomes a +5 anchoring<sup>UE</sup> ghost touch handaxe, and the miss chance from its blur effect increases to 50%.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Illusion sphere (Blur (glamer)), Warp sphere (Dimension Pierce (space)); **Cost** 5,953 gp
+
+#### Cremator, The
+
+**Aura** moderate Creation; **CL** 10th
+**Slot** none; **Price** 38,310 gp; **Weight** 0.4 lbs.
+
+This +1 plasma blade dagger allows the user to activate or deactivate its blade by speaking a command word. However, what sets this dagger apart from most others is that creatures slain by it are turned to ashes, as if subjected to a disintegration effect. Each time this weapon turns a Small (or larger) creature to ashes, it gains one charge of ashes, to a maximum of five charges stored. As a standard action, the wielder of this blade can use five charges of ashes to envelop a 50-foot sphere in heavy ash, as the severity level 4 effect of the Weather sphere. This weather condition persists for 5 minutes, but does not affect or hinder the wielder of the cremator.
+
+**Awakening Effect:** This weapon becomes a +5 igniting plasma blade dagger, and the weather effect it can create is upgraded to severity level 6.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Creation sphere (Plasma Production (material)), Nature sphere ((earth) package, (fire) package), Weather sphere (Volcano Lord (advanced)); **Cost** 19,155 gp
+
+#### Crystal Laser Axe
+
+**Aura** moderate Light; **CL** 6th
+**Slot** none; **Price** 33,810 gp; **Weight** 6 lbs.
+
+This +2 radiant edge blood crystal<sup>UE</sup> battleaxe can project deadly light in combat, allowing its wielder to reach foes who are farther away. When bleeding foes are struck this way, the blood crystal at the weapon’s core draws the target’s blood up through the light, creating bright red lines in its radiant edge and briefly increasing the intensity of its glow when the blood reaches the crystal. The wielder may activate or deactivate the radiant edge effect as a free action during their turn.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Light sphere; **Cost** 16,905 gp
+
+#### Crystalspawn Mace
+
+**Aura** moderate Destruction; **CL** 6th; **SP** 1
+**Slot** none; **Price** 17,304 gp; **Weight** 6 lbs.
+
+This +2 obsidian<sup>UE</sup> morningstar slowly heals any damage done to it, as if it were made of living steel<sup>UE</sup>. When the wielder strikes an enemy with a standard action attack, or when making an attack with this weapon as a special attack action if the wielder has the Spell Attack feat, the enemy takes an additional 1d4 piercing damage per caster level and must succeed at a Reflex save or be entangled (as the effects of the Destruction sphere’s Crystal Blast (blast type, crystal) talent). This effect does not activate if the user is already applying a strike talent to their attack. The DC of this effect equals 10 + 1/2 this effect’s caster level. This effect’s caster level starts at 6, and the wielder may spend a spell point from this weapon to increase the DC of the Reflex save for this effect by their casting ability modifier (or by their highest mental ability score modifier if they do not have a casting ability modifier). This does not work if the wielder can already apply their casting ability modifier to the saving throw for this effect. The additional piercing damage and entangling effect have a separate caster level from the item’s regular caster level and do not improve if the user increases this item’s enhancement bonus. A creature who has the Destruction sphere may recharge this item’s spell points as if it were a spell engine.
+
+**Flask Shard Effect:** Increase the caster level of this item’s Crystal Blast effect to the next increment of 4, and increase the maximum number of spell points it contains by 1 (at +1) or by 2 (at +2, +3, and +4). The item immediately gains the new spell points when a flask shard is added to it. Adding a flask shard increases the value of this item as if it were a spell engine. **Flask Shard Limit:** +4
+
+**Awakening Effect:** The crystalspawn mace becomes a +5 impact<sup>UE</sup> phase locking<sup>UE</sup> obsidian morningstar, and its flask shard effect immediately increases to +4 (if it is below that level).
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Spell Engine, Destruction sphere (Crystal Blast (blast type, crystal), Energy Strike (blast shape) [strike]); Cost 8,652 gp
+
+#### Devouring Axe
+
+**Aura** faint Alteration And Blood; **CL** 5th
+**Slot** none; **Price** 18,310 gp; **Weight** 6 lbs.
+
+This +1 hungry thirsty battleaxe actively tries to devour enemies in combat, greedily tearing at their flesh and drinking their blood. It often acts much tamer around masters who feed it regularly, and while most casters swear it is not actually intelligent (or alive), wielders often treat it like a pet.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Alteration sphere (Object Transformation (transformation)), Blood sphere; **Cost** 9,155 gp
+
+#### Dragonbone Pistol
+
+**Aura** moderate Enhancement; **CL** 10th
+**Slot** weapon; **Price** 33,300 gp; **Weight** 4 lbs.
+
+**Description**
+A dragonbone pistol is a +1 flaming pistol that appears to be mostly carved from a single piece of bone, with small pieces made of other bone fragments. Draconic runes are inscribed along its barrel, and a DC 20 Heal check will reveal that it is alive. In fact, if damaged or even destroyed, the weapon will regenerate in 1d6 hours.
+
+A dragonbone pistol can be used to deliver sphere effects. The spell must have a single target, require an attack roll, and must have a range beyond touch, such as a destructive blast (Destruction sphere) or ghost strike (Death sphere). When used to deliver magical sphere effects this way, an attack is made as part of the casting, and if it hits, the target takes the effects of the spell and of being hit with the firearm. The firearm must fire a single shot as part of the spell, the charge can not be held and used later. A critical hit does not change any damage the sphere ability might do.
+
+A misfire with a dragonbone pistol causes the spell to be immediately lost. The enhancement bonus from a dragonbone pistol increases the caster level of a spell used with it in the same way an implement would, and the bonus from an implement does not stack with the bonus from this weapon.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Implement Of Power, Destruction sphere (Fire Blast (blast type, fire)), Enhancement sphere; **Cost** 17,300 gp
+
+**Wiki Note:** A dragonbone pistol's enhancement bonus as an implement is equal to its constant enhancement bonus as an item. Other effects which would increase the dragonbone pistole's enhancement bonus, such as using the Enhancement sphere, do not increase the pistol's caster level bonus.
+
+#### Dream Of The Wild
+
+**Aura** moderate Divination and Telekinesis; **CL** 6th
+**Slot** none; **Price** 38,750 gp; **Weight** 1 lb.
+
+This +2 arcing seeking darkwood shortbow is favored by martially-inclined druids and others who hunt in the wilderness. The grip of this elaborately-decorated weapon is marked with the symbol of a unicorn, while each of the limbs is patterned after an outstretched wing. In addition to functioning as a weapon, this bow provides the benefits of a pair of timeshifting glovesTS, allowing the wielder to fire more rapidly when needed.
+
+**Awakening Effect:** The dream of the wild becomes a +5 arcing nimble shot<sup>UE</sup> seeking darkwood shortbow. The timeshifting gloves effect immediately upgrades to +4 if it is below that level. In addition, once per day, the wielder can touch a creature and heal them of all poisons, curses, diseases, and broken or mangled limbs. This effect does not require attempting a check to cure those problems, even if a check would normally be required.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Divination sphere, Telekinesis sphere, Time sphere (Ranged Time [range], Shift Time (time)); **Cost** 19,375 gp
+
+#### Duelist’s Rapier
+
+**Aura** faint Protection; **CL** 5th
+**Slot** none; **Price** 32,320 gp; **Weight** 2 lbs.
+
+Normally used only by the wealthiest duelists, this +3 preventative rapier helps defend its bearer after striking a foe, and that can make all the difference in a serious duel between two nearly-matched competitors. Lesser (+1/18,320 gp) and greater (+5/72,320 gp) versions exist, though the weaker effect of lesser versions makes them less popular and the sheer cost of greater versions often keeps them out of reach.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Protection sphere; **Cost** 16,160 gp
+
+#### Elemental Blade
+
+**Aura** faint Destruction; **CL** 5th
+**Slot** none; **Price** 53,018 gp; **Weight** 4 lbs.
+
+While they take extensive training to use, these +1 corrosive flaming frost shock adamantine falcata can strike foes with a barrage of elemental damage to pinpoint their weakness. As each element can be disabled separately, users are rarely at risk of benefiting their foes.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Destruction sphere (any four (blast type) talents that deal acid, cold, electricity, and fire damage); **Cost** 26,509 gp
+
+#### Elemental Blade, Greater
+
+**Aura** strong Destruction; **CL** 12th
+**Slot** none; **Price** 203,018 gp; **Weight** 4 lbs.
+
+Usually spoken of only in reverent whispers, greater elemental blades are +1 corrosive burst flaming burst icy burst shocking burst thundering adamantine falcata. While they act like their lesser cousins most of the times, critical hits trigger a titanic explosion of elemental damage matched by few other weapons in reality (2d10 each of acid, cold, electricity, and fire damage, 2d8 sonic damage, and the chance to deafen foes, all on top of their regular elemental damage). Only a few greater elemental blades are known to exist, and it takes a true specialist to maximize their potential.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Destruction sphere (any five (blast type) talents that deal acid, cold, electricity, fire, and sonic damage); **Cost** 101,509 gp
+
+#### Energy Sword
+
+**Cost** 12,000 gp
+**Type** one-handed melee; **Proficiency** exotic; **Weight** 1 lbs.
+**Damage** 1d8 (Small), 1d10 (Medium); **Damage Type** E and F; **Critical** 19-20/x3
+**Range** —; **Capacity** 10; **Usage** 1 charge/10 minutes
+
+**Description**
+When activated, an energy sword’s ornate handle projects a quantum field that contains energized plasma in a 2- to 3-ft.-long “blade.” Attacks made with an energy blade resolve as touch attacks. Half the damage it deals is electricity and the other half is fire. This damage bypasses resistance to fire and electricity, but not immunity. Creatures which are immune to fire or electricity take half damage from an energy sword and creatures immune to both take no damage. When the wielder attacks an object, damage from an energy sword ignores the first 20 points of hardness and its damage is not halved (even though energy damage is usually halved when applied to objects). Thanks to its quantum containment, an energy sword deals half damage against incorporeal creatures, despite not being a magical weapon.
+
+#### Eternal Blade [High. HB]
+
+**Price** 450 gp; **Slot** none; **CL** 3rd; **Weight** varies; see text; **Aura** moderate Creation and Nature; **Scaling** prize
+
+The life of a highlander’s sword is not an easy one, especially for the eternal blade.
+
+When first created, the eternal blade takes the form as a greatsword, and is of masterwork quality in all its various forms. Once an eternal blade in greatsword form is damaged enough to gain the broken condition, it changes form into a masterwork bastard sword with full hit points. Similarly, the eternal blade continues to change form each time this happens; changing form from bastard sword to longsword to shortsword and finally to dagger. Only once an eternal blade has reached dagger form can it be broken and destroyed.
+
+Whenever you would score a critical threat against an opponent using the eternal blade, you can give the eternal blade the broken condition to automatically confirm the critical hit. The eternal blade changes form to a smaller blade, if applicable, only after damage has been dealt. An eternal blade can be returned to an earlier form by spending 1/3rd of the eternal blade’s current price in raw materials and 8 hours of work, 4 hours of work if you possess the Smith Magical Weapons and Armor feat (or similar ability) or have levels in blacksmith, or 2 hours if you have both the feat and the levels in blacksmith.
+
+- **6th Level – 2,400 gp:** The eternal blade in all of its forms gains a +1 enhancement bonus.
+- **8th Level – 4,900 gp:** The eternal blade in all its forms turns a shade of green as it becomes made of the living steel special material. Being made of living steel causes the eternal blade to regain 2 hit points each day (or 1 hit point each day if it is in dagger form and with the broken condition). Each day that the eternal blade begins the morning with full hit points, it returns 1 step closer to its original form as a greatsword.
+- **10th Level – 9,300 gp:** The eternal blade in all its forms gains the impervious weapon special ability, which makes it immune to rust, doubles the normal bonus to its hardness and hit points for each point of its enhancement bonus, and gain a +2 bonus to the eternal blade’s break DC and the wielder’s combat maneuver defense against sunder maneuvers.
+
+**Cost** 4,650 gp; **Feats** Smith Magical Weapons and Armor; Spells Creation sphere (Expanded Materials), or Nature sphere (Living Steel).
+
+#### Flamebelcher Rifle
+
+**Aura** moderate Destruction; **CL** 6th
+**Slot** none; **Price** 83,300 gp; **Weight** 12 lbs.
+
+This +2 nimble shot<sup>UE</sup> rifle<sup>UE</sup> is covered with scorch marks. The muzzle is a little heavier than usual thanks to a box crudely clamped on its end. Whenever a creature fires this rifle, it belches a blast of flames into the first square the bullet moves into after leaving the user’s square. This flame deals 2d6 fire damage (Reflex DC 13 halves) to all creatures in that square. This is an area-of-effect blast and is effective against swarms and similar creatures.
+
+**Awakening Effect:** The flamebelcher rifle becomes a +5 flaming nimble shot<sup>UE</sup> rifle<sup>UE</sup>, and the fire damage from its area-of-effect blast increases to 5d6. In addition, as a full-round action, the user may shoot flames from the rifle in a 75-foot cone. These flames deal 10d6 fire damage (Reflex DC 20 halves) to everything within the cone’s line of effect.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Destruction sphere (Explosive Orb (blast shape), Fire Blast (blast type)); **Cost** 41,650 gp
+
+#### Frost Drake’s Maw
+
+**Aura** moderate Destruction; **CL** 6th
+**Slot** none; **Price** 39,010 gp; **Weight** 6 lbs.
+
+This one-headed +2 icy burst frost-forged steel<sup>UE</sup> battleaxe is decorated like a dragon’s head. In addition, this weapon provides the effects of a thunderbolt ring<sup>TS</sup>, except that it deals cold damage instead of electricity damage, strikes creatures in a close-ranged cone (25 feet + 5 feet per 2 caster levels) instead of a line, and does not gain a bonus effect based on the target’s armor. Creatures within the cone may attempt a Reflex save (DC 10 + 1/2 this item’s caster level, initially DC 13) to halve the damage. Rumors claim that similar axes that deal fire, acid, or electricity damage exist.
+
+**Awakening Effect:** The frost drake’s maw becomes a +5 icy burst frost-forged steel<sup>UE</sup> battleaxe. The thunderbolt ring effect immediately upgrades to +4 if it is below that level. Finally, by speaking a command word as a free action, the wielder can cover both the weapon and their arm in ice. This does not hinder the use of the weapon or hurt the user unless they are vulnerable to cold damage (in which case it deals 1d6 cold damage/round), but while this ice is present, the wielder cannot be disarmed of this weapon and all of its damage is converted into cold damage. Speaking the same command word causes this ice to vanish.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Destruction sphere (Frost Blast (blast type), Sculpt Blast (blast shape)); **Cost** 19,505 gp
+
+#### Gáe Bulg [High. HB]
+
+**Price** 2360 gp; **Slot** none; **CL** 4th; **Weight** 9 lbs.; **Aura** moderate Blood and Death; **Scaling** wonder
+
+The gáe bulg is a weapon from the spear weapon group (such as a javelin or longspear) with a +1 enhancement bonus.
+
+- **6th Level** – 4,800 gp: The gáe bulg grants its wielder the Lancer sphere as a temporary bonus sphere. If the wielder already possesses the Lancer sphere, they instead gain a bonus talent from the sphere as a temporary bonus talent, which can be traded out for a different talent from the Lancer sphere as a 4 hour ritual.
+- **8th Level** – 9,900 gp: The gáe bulg grants its wielder the Duelist sphere as a temporary bonus sphere. If the wielder already possesses the Duelist sphere, they instead gain a bonus talent from the sphere as a temporary bonus talent, which can be traded out for a different talent from the Duelist sphere as a 4 hour ritual.
+- **10th Level** – 18,600 gp: In addition to its other enhancements and abilities, the gáe bulg gains the wounding weapon special ability.
+- **12th Level** – 32,400 gp: In addition to its other enhancements and abilities, the gáe bulg gains the bloodsong weapon special ability.
+- **14th Level** – 55,500 gp: In addition to its other enhancements and abilities, the gáe bulg gains the heartseeker weapon special ability.
+
+**Cost** 27,750 gp; **Feats** Smith Magical Weapons and Armor; **Spells** Blood, Death, and Mind sphere
+
+#### Ghost Grip Gauntlets
+
+**Aura** moderate Death; **CL** 10th
+**Price** 30,304 gp; **Weight** 1 lb.
+
+**Description**
+These +1 cold iron ghost touch gauntlets allow the wearer to ignore the immunity to tripping and grappling granted by the incorporeal property. The wearer may treat attacks made with these gloves as unarmed strikes if beneficial.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Warp sphere; **Cost** 15,304 gp
+
+#### Hammer of Expulsion
+
+**Aura** faint Creation; **CL** 3rd
+**Slot** none; **Price** 4,812 gp; **Weight** 5 lbs.
+
+This +1 warhammer has a large quartz orb embedded into its side. Whenever the user would use their thunderous blows feature to sunder a creature’s natural armor or natural weapons, they may instead attempt to reduce a creature’s deflection bonus to armor class (as if sundering natural armor) or enhancement bonuses (as if sundering natural weapons), subject to the same limits on reductions described in the thunderous blows feature.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Creation sphere; **Cost** 2,406 gp
+
+#### Horror’s Ruin
+
+**Aura** moderate Fate; **CL** 3rd; **Scaling** wonder
+**Slot** none; **Price** 1,375 gp; **Weight** 20 lbs.
+
+**Description**
+This articulately made cane unsheathes a masterwork sword cane pistol made of mithril.
+**5th Level – 3,375 gp:** The blade portion of the weapon gains a +1 enhancement bonus.
+**7th Level – 7,625 gp:** The pistol portion gains a +1 enhancement bonus. In addition, once per round the pistol will reload itself after it has been shot, if commanded to do so as a free action.
+**9th Level – 13,625 gp:** The blade gains the greyflame weapon special ability.
+**11th Level – 19,625 gp:** The pistol gains the distance weapon special ability.
+**13th Level – 39,625 gp:** The blade gains the ghost touch weapon special ability. The pistol gains the reliable weapon special ability.
+**15th Level – 67,625 gp:** The blade gains the undead-bane weapon special ability. The pistol gains the aberration-bane weapon special ability.
+**17th Level – 103,625 gp:** Both the blade and the pistol gain the evil-outsider-bane weapon special ability. The pistol if commanded to reload itself, will proceed to do so for the entire round (not just once).
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Enhancement sphere, Fate sphere; **Cost** 51,812.5 gp
+
+| Name | Cost | Dmg (S) | Dmg (M) | Crit | Range | Misfire | Capacity | Weight | Type |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pistol, sword cane | 775 | 1d3 | 1d4 | x3 | 10 ft. | 1 (5 ft.) | 1 | 20 lbs. | B and P |
+
+#### Hungering Pistol
+
+**Aura** faint Death and Telekinesis; **CL** 5th
+**Slot** none; **Price** 17,700 gp; **Weight** 4 lbs.
+
+This +1 arcing revolver is excellent at striking foes behind cover, making it a favored tool of gunslingers who often find themselves fighting foes in cramped, complex areas. However, these pistols also carry the effects of a vampiric maw (see Marvelous Items), allowing gunslingers in tight quarters to harm some of their enemies while restoring their own health.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Death sphere (Greater Ghost Strike, Vampiric Strike (ghost strike)), Telekinesis sphere; **Cost** 8,850 gp
+
+#### Hydrargyrum Hammer
+
+**Aura** faint Creation; **CL** 3rd
+**Slot** none; **Price** 17,812 gp; **Weight** 5 lbs.
+
+This +1 virulent<sup>MCodex</sup> living mercury warhammer occasionally ripples somewhat and always seems perpetually on the verge of losing its shape and draining into the ground. Treat living mercury as living steelUE, except that it is silvery-white in color and is not affected by anything that specifically affects steel. In addition, as a standard action, this hammer’s wielder can use it to create any poison they know of whose cost is equal to or less than the gp amount for this item’s caster level, as detailed in the Creation sphere’s Alchemical Creation (material) talent. This poison is immediately applied to the hydrargyrum hammer and cannot be extracted or used for other purposes. This poison remains until used or overwritten by another poison. The wielder is never at risk of being poisoned by any poison this weapon contains.
+
+**Flask Shard Effect:** Increase this item’s caster level to the next increment of 4. At base, this effect is worth 9,000 gp. At +1, this effect is worth 12,000 gp, and its value increases by another 12,000 gp for each increase thereafter. This effect is different from, and not changed by, the item’s regular enhancement bonus. **Flask Shard Limit:** +4
+
+**Awakening Effect:** The hydrargyrum hammer becomes a +5 toxic<sup>PPC:AoE</sup> virulent<sup>MCodex</sup> living mercury warhammer, and the flask shard effect immediately upgrades to +4 if it is below this level. In addition, while it is held, this weapon creates a field of mercury that hovers around the wielder and automatically intercepts attacks. This has the same effects as the wielder wearing a suit of living steel armor if the opponent rolls a natural 1 on their attacks, and the field of mercury has the same properties as the poison currently infused in the hammer. Any creature that makes physical contact with the mercury field (such as through an unarmed strike or natural attack) is exposed to the poison.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Creation sphere (Alchemical Creation (material), Instill Alteration [instill]); **Cost** 8,906 gp
+
+#### Inferno Blade
+
+**Aura** moderate Creation and strong Destruction; **CL** 20th
+**Slot** none; **Price** 690,975 gp; **Weight** 1.6 lbs.
+**SP** 10; **Range** as weapon
+
+“Craftsman, I fear you may have misunderstood me. I did not say I wanted this sword enchanted with some fire. I said I wanted it enchanted with ALL the fire. The funds you need will be in your account this evening.”
+
+The inferno blade is a +5 flaming burst plasma blade fire-forged steel<sup>UE</sup> greatsword, though its plasma blade special ability only deals (and bypasses resistance, but not immunity, to) fire damage, rather than being half fire and half electricity. Its blade may be activated or deactivated by the wielder as a swift action; none of its other special abilities function while it is deactivated, and the blade completely disappears in this state, leaving it looking like nothing more than an ornate hilt.
+
+The inferno blade also functions as a CL 20th Destruction spell engine with the Energy Strike (blast shape) and Searing Blast (blast type) talents, as well as the Energy Focus (fire) and Shape Focus (Energy Strike) drawbacks. The inferno blade’s wielder can activate its spell engine as part of making a single attack as a standard action, or as part of an attack action if they possess the Spell Attack feat, though they cannot activate this special ability when making attacks or attack actions faster than a standard action. The spell engine adds 10d8 fire damage to a successful strike when used, or 20d8 fire damage if the wielder spends one of its spell points.
+
+As a standard action a wielder can activate any number of times per day, the inferno blade can unleash a torrent of fire in a 30-foot radius burst, a 75-foot cone, or a 300- foot line (Reflex DC 20 halves). This wave of power deals 20d8 fire damage to all creatures and objects in range, affects ethereal targets, and is not halved or subject to a 50% failure chance against incorporeal targets.
+
+Rumors hotly contest the origins and purpose of this item. Some say it was crafted at the behest of an efreeti king, while others say it is part of a set of legendary elemental blades, the lost sword of an angelic general, or even the personal weapon of a harbinger of the apocalypse. Whatever the reality, there’s no denying that it is one of the most expensive weapons ever forged.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Craft Spell Engine, Creation sphere (Plasma Production (material)), Destruction sphere (Energy Strike (blast shape), Sculpt Blast (blast shape), Searing Blast (blast type), Spirit Blast); **Cost** 345,487.5 gp
+
+#### Invisible Gun
+
+**Aura** moderate Illusion; **CL** 8th
+**Slot** none; **Price** 50,487.5 gp; **Weight** 1 lb.
+
+This +1 invisible coat pistol is easy to conceal on the body, but its real value comes from the fact that most creatures besides the wielder cannot see it. More than a few adventurers have ‘pretended’ to be holding a weapon in order to trick foes into letting their guard down.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Illusion sphere (Suppression (glamer)); **Cost** 25,243.75 gp
+
+#### Iron Wall
+
+**Aura** moderate Enhancement; **CL** 7th
+**Slot** none and belt; **Price** 14,340 gp; **Weight** 14 lbs.
+
+The sheer size of this +1 avalanche earth breaker’s hammer head evokes images of being smashed by something more akin to a wall than a weapon. Particularly prized by iron mage hedgewitches who have the Fortified Casting boon as part of their casting tradition, the iron wall also provides the benefits of a +2 belt of mountains, improving both the wielder’s offense with this weapon and their ability to endure blows. 
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Forge Charm, Enhancement sphere (Physical Enhancement (enhance)); **Cost** 7,170 gp
+
+#### Knife Wife
+
+**Aura** moderate Life; **CL** 9th
+**Slot** none; **Price** 47,902 gp; **Weight** 2 lbs.
+
+This healing shiv (see Marvelous Items) is a +3 attendant living steel<sup>UE</sup> dagger. However, it is also an intelligent item, motivated to be owned by people who are eager to use it on both themselves and others. This item can be rather clingy and jealous, and it often activates its attendant power to fly towards its current owner anytime they start to get too far away from it. This knife is known to use its diplomatic prowess to convince potential owners to pick it up and start using it… or to interject in conversations and convince potential challengers to go away.
+
+**Statistics**
+**Alignment** chaotic neutral (accepts any good, chaotic, or true neutral owners)
+**Int** 10, **Wis** 10, **Cha** 20, **Ego** 9
+**Senses** 120 ft., read languages, read magic
+**Languages** Common
+**Abilities** The knife wife has a +10 bonus to Diplomacy (total +15).
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Life sphere (Clarified Strike [strike], Deeper Healing); **Cost** 23,951 gp
+
+#### Lasso of Honesty
+
+**Aura** moderate Fate; **CL** 9th
+**Slot** none; **Price** 54,300.15 gp; **Weight** 5 lbs.
+
+This +3 lasso generates light with a strobe effect whenever the wielder successfully entangles a foe with it, causing it to generate light as a torch until the start of your next turn. As part of making a successful entanglement with the lasso of honesty, or as a standard action against an entangled creature, the wielder can also force the target to speak honestly as the Truth word of the Fate sphere (Will DC 13 negates). This effect may be used an unlimited number of times per day and lasts for six minutes when successful.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Fate sphere (Shrieking Strike [strike], Truth (word)); **Cost** 27,150.075 gp
+
+#### Lucky Pistol
+
+**Aura** faint Divination and Telekinesis; **CL** 5th
+**Slot** none; **Price** 10,085 gp; **Weight** 1 lb.
+
+These +1 arcing dagger pistols also function as lucky charms for their owner (see Marvelous Items), granting the ability to improve the chance of hitting a foe hidden behind cover when it is needed most. 
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Divination sphere (Divine Future), Telekinesis sphere; **Cost** 5,042.5 gp
+
+#### Magebane
+
+**Aura** moderate Fate; **CL** 6th
+**Slot** none; **Price** 32,375 gp; **Weight** 8 lbs.
+
+Magebanes are +2 keen wild critical falchions often carried by warriors who face a lot of spellcasters and want to disrupt their spellcasting. Magebanes have a +2 bonus to critical hit confirmation rolls.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Enhancement sphere (Deadly Weapon (enhance)), Fate sphere, **Cost** 16,187.5 gp
+
+#### Phasing Glaive
+
+**Aura** faint Warp; **CL** 5th
+**Slot** none; **Price** 38,308 gp; **Weight** 10 lbs.
+
+Phasing glaives are +1 phasic glaives, endowed with the ability to strike foes straight through their cover. Twice per day, on a successful hit, a creature wielding a phasing glaive can teleport the struck creature (as the Warp sphere effect) to any location within close range (25 feet + 5 feet per 2 caster levels of this item). A Will save negates this teleport. Creatures teleported this way suffer 1d6 damage per 2 caster levels; this damage bypasses hardness, damage reduction, and energy resistance. While often considered something of a specialty weapon, warriors occasionally use these to teleport foes into prepared traps.
+
+**Flask Shard Effect:** Increase this item’s caster level to the next increment of 5 and increase the number of times it can teleport a creature each day by 1. This weapon is already considered a +1 item for the purpose of flask shards, and therefore can only start its upgrade process with a +2 shard. **Flask Shard Limit:** +4
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Warp sphere (Splinter, Unwilling Teleport, Warping Strike [strike]); **Cost** 19,154 gp
+
+#### Pole of Unlife
+
+**Aura** moderate Death and Fate; **CL** 6th
+**Slot** none; **Price** 32,100 gp; **Weight** 4 lbs.
+
+**Description**
+This quarterstaff is topped with a multitude of what appear to be burning wax candles, except these candles never burn out, and are as hard as steel when used in combat.
+
+This staff functions as both a +2 grayflame quarterstaff and a Death spell engine with 3 spell points. The staff cannot create a ghost strike, but it may reanimate a touched creature of 6 Hit Dice or less, may control a total of 12 Hit Dice of creatures at once, and has access to the Expanded Necromancy talent.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Spell Engine, Death sphere, Fate sphere, masterwork quarterstaff; **Cost** 15,750 gp
+
+#### Pouch of Many Stars
+
+**Aura** faint Enhancement and Warp; **CL** 1st; **Scaling** prize
+**Slot** none; **Price** 100 gp; **Weight** 1 lb.
+
+**Description**
+This pouch which is usually strapped to the waist or thigh has two flaps that open from the top, which each hold a set of 5 masterwork shuriken, which may be drawn as a free action. If any of these 10 shuriken strike a target or the ground (such as on a miss), become damaged, or move more than 400 feet from the pouch, those shuriken rematerialize instantaneously inside the pouch undamaged.
+**3rd Level – 400 gp:** The two sets of shuriken each gain a +1 enhancement bonus to attack and damage rolls.
+**5th Level – 1,600 gp:** The enhancement bonus of the shuriken increases to +2.
+**7th Level – 3,600 gp:** The enhancement bonus of the shuriken increases to +3.
+**9th Level – 6,400 gp:** The enhancement bonus of the shuriken increases to +4.
+**11th Level – 10,000 gp:** The enhancement bonus of the shuriken increases to +5.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Enhancement sphere, Warp sphere; **Cost** 5,000 gp
+
+#### Pulsemage’s Glove of Channeling [Mana HB]
+
+**Aura** strong Mana; **CL** 3rd;
+**Slot** None; **Price** 2,000 gp (+1), 8,000 gp (+2), 18,000 gp (+3), 32,000 gp (+4), 50,000 gp (+5), 72,000 gp (+6), 128,000 gp (+8), 162,000 gp (+9), 200,000 gp (+10) **Weight** 1lb.
+
+**Description**
+This special, mithral and silver laced glove allows a creature to create pulse shots, as a 1st-level arcanopulser. The glove is worn over one hand and pulse shots can only be created in the hand it is worn on.
+
+The glove is purchased with an enhancement bonus, bestowing the bonus to all attack and damage rolls made with the pulse shots. Alternatively, the glove can grant melee or ranged weapon special abilities. Special abilities count as additional bonuses for determining the market value of the gloves, but do not modify attack or damage bonuses. A pulsemage’s gloves of channeling cannot have a modified bonus (enhancement bonus plus special ability bonus equivalents) higher than +10, and may not have an enhancement bonus higher than +5 (prices for gloves higher than that require any bonus above +5 to be spent on special ability bonus equivalents). A pulsemage’s gloves of channeling must have a +1 enhancement bonus to grant a weapon special ability. Ranged special abilities only apply to ranged pulse shots, and melee special abilities only apply to melee pulse shots.
+
+An arcanopulser who utilizes this item can apply the enhancement bonuses and weapon special abilities to any pulse shots made with the hand it is worn with.
+
+**Construction Requirements**
+Smith Magical Weapons and Armor, Mana sphere; **Cost** 1,000 gp (+1), 4,000 gp (+2), 9,000 gp (+3), 16,000 gp (+4), 25,000 gp (+5), 36,000 gp (+6), 64,000 gp (+8), 81,000 gp (+9), 100,000 gp (+10)
+
+#### Pulsemage’s Glove of Protection [Mana HB]
+
+**Aura** strong Mana; **CL** 8th;
+**Slot** None; **Price** 1,000 gp (+1), 4,000 gp (+2), 9,000 gp (+3), 16,000 gp (+4), 25,000 gp (+5), 36,000 gp (+6), 64,000 gp (+8), 81,000 gp (+9), 100,000 gp (+10) **Weight** 1lb.
+
+**Description**
+This thick, adamantine-lined glove allows a creature to create pulse shields, as a 3rd-level arcanopulser. The glove is worn over one hand and pulse shields can only be created in the hand it is worn on.
+
+The glove is purchased with an enhancement bonus, bestowing the wearer a shield enhancement bonus to their armor class as long as the pulse shield is active. Alternatively, the glove can grant a shield special ability. Special abilities count as additional bonuses for determining the market value of the gloves, but do not grant an additional shield enhancement bonus. A pulsemage’s gloves of protection cannot have a modified bonus (enhancement bonus plus special ability bonus equivalents) higher than +10, and may not have an enhancement bonus higher than +5 (prices for gloves higher than that require any bonus above +5 to be spent on special ability bonus equivalents). A pulsemage’s glove of protection must have a +1 enhancement bonus to grant a shield special ability.
+
+An arcanopulser who utilizes this item can apply the enhancement bonuses and shield special abilities to any pulse shields made with the hand it is worn with.
+
+**Construction Requirements**
+Smith Magical Weapons and Armor, Mana sphere; **Cost** 500 gp (+1), 2,000 gp (+2), 4,500 gp (+3), 8,000 gp (+4), 12,500 gp (+5), 18,000 gp (+6), 32,000 gp (+8), 40,500 gp (+9), 50,000 gp (+10)
+
+#### Razorquill Scarf
+
+**Aura** faint Destruction — **CL** 4th — **Scaling** wonder
+**Price** 3,000 gp — **Weight** 2 lbs.
+
+**Description**
+This +1 bladed scarf is almost more blade than scarf—that of which is dyed a deep crimson. 
+
+While maintaining a Performance sphere dance, the wielder deals 1d6 slashing damage to enemies that start their turn within the wearer’s threatened area—if the wielder’s dance has the Belligerent Choreography talent applied to it, the wielder deals slashing damage instead of bludgeoning damage with it, as well as increasing the number of damage dice by +1 and the damage die by +1 step (d6 > d8 > d10).
+
+**8th Level — 9,000 gp**: The razorquill scarf gains the keen special weapon quality. 
+
+**12th Level — 35,000 gp**: The razorquill scarf gains the sharding special weapon quality, although the range increment of such a ranged attack is 40 feet instead of 10 feet. Whenever the wielder successfully confirms a critical hit with the razorquill scarf, they can make a special ranged attack (as though using the sharding quality) at their highest base attack bonus – 5 against a different target.
+
+**14th Level — 56,500 gp**: The razorquill scarf increases its enhancement bonus by +1, and increases its critical multiplier to ×3. On a successful critical hit, the wielder makes two sharding attacks instead of one—each one must target a different creature.
+
+**16th Level — 100,000 gp**: The razorquill scarf gains the wounding special weapon quality. 
+
+**Construction Requirements**
+Smith Magical Arms and Armor, Destruction sphere (any (blast type) talent from the crystal blast type group) — Cost 1,500 gp
+
+#### Returning Javelin
+
+**Aura** faint Telekinesis; **CL** 5th
+**Slot** none; **Price** 3,301 gp; **Weight** 2 lbs.
+
+Favored by warriors and hunters of intermediate skill, this +1 attendant javelin can be hurled, summoned back, and hurled again to help take down distant foes.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Telekinesis sphere; **Cost** 1,650.5 gp
+
+#### Shadow Axe
+
+**Aura** faint Illusion and Light; **CL** 5th
+**Slot** none; **Price** 17,920 gp; **Weight** 12 lbs.
+
+This +1 shadow wake greataxe has a black, slightly transparent blade, as if it is not quite real. In addition to its regular effects, this weapon also has the benefits of an invisible edge (see the chapter on Marvelous Items), granting its wielder the ability to strike harder, and at foes further away, when calling upon its power.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Illusion sphere, Light sphere (Black Light, Encompassing Light (light)); **Cost** 8,960 gp
+
+#### Scimitar Of The Sultan
+
+**Aura** moderate Destruction; **CL** 6th
+**Slot** none; **Price** 29,100 gp; **Weight** 10 lbs.
+
+This +2 adamantine two-bladed scimitar<sup>SoM</sup> pulses with a faint warmth in battle and leaves a trail of flames in the air when swung. However, it is most notable for the effect it can have on foes during battle. Once per day, as a standard action, this weapon’s wielder may create an aura that causes all foes in 30 feet to become shaken (no save) as long as they remain within the aura. This aura functions as the War sphere’s Totem Of Doom (totem) talent, lasts for five minutes, and moves with the wielder. By spending one minute focusing when part of a large battle, the wielder can instead cause this effect to cover an entire battlefield and last for five hours.
+
+**Awakening Effect:** The scimitar of the sultan becomes a +5 adamantine two-bladed scimitar<sup>SoM</sup>. In addition, the user may create the Totem Of Doom effect at-will.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, War sphere (Totemic Aura, Totem Of Doom (totem)); **Cost** 14,550 gp
+
+#### Shark Spear
+
+**Aura** faint Blood and Divination; **CL** 3rd
+**Slot** none; **Price** 20,305 gp; **Weight** 9 lbs.
+
+This +1 wounding longspear is decorated like a shark, with two rows of teeth instead of a traditional spear head. As a standard action, the wielder may use the shark spear to search for bleeding creatures in the area, as the Divination sphere’s Divine Bleeding alternate divination, and with its caster level equal to this item’s caster level. The range of this search effect is increased to long against any creature whose bleeding was caused by the shark spear. This weapon’s caster level is always at least 3x its normal enhancement bonus.
+
+**Awakening Effect:** The shark spear becomes a +5 bane (aquatic) hypochondriac<sup>USoP</sup> wounding longspear, and the bleed damage dealt by its wounding effect is doubled. In addition, the range of its bleed detection increases by one step, to long range (400 feet + 40 feet per caster level) for normal searches, and to extreme range (1,000 feet + 100 feet per caster level) against bleeding caused by this weapon.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Blood sphere, Divination sphere; **Cost** 10,152.5 gp
+
+#### Shrapnel Glove
+
+**Aura** moderate Destruction; **CL** 10th
+**Slot** hands; **Price** 34,302 gp; **Weight** 1 lb.
+
+Popular with many mageknights who like to brawl in close combat, this +1 blast vessel gauntlet is excellent at channeling destructive energies. Once per day, as part of making an attack with a shrapnel glove as a standard action (or when making an attack action, if you possess the Spell Attack feat), you may trigger the shrapnel glove’s additional effect and deal an additional 10d4 slashing damage and 5 bleed damage to the creature you attacked as a barrage of tiny blades shoot out of the front of the glove. This effect ignores spell resistance, spell turning, and can penetrate a globe of invulnerability, antimagic field, or other forms of antimagic, and is not treated as a spell or as magical for the purpose of bypassing damage reduction, damaging incorporeal creatures, or for creatures or classes that gain a bonus to saving throws against magic. If you did not strike the creature with your original attack, they avoid the additional burst of blades from the shrapnel glove.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Destruction sphere (Energy Strike (blast shape), Shrapnel Blast (blast type)); **Cost** 17,151 gp
+
+#### Swallow-Slaying Sword
+
+**Aura** faint Warp; **CL** 5th
+**Slot** none; **Price** 75,050 gp; **Weight** 6 lbs.
+
+The swallow-slaying sword is a +3 dimensional mithril katana with ornate decorations on both the hilt and the blade. They are especially popular with warriors who often face crowds of foes and want to cut them down more efficiently.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Warp sphere (Quick Teleport); **Cost** 37,525 gp
+
+#### Sword Of Oaths
+
+**Aura** moderate Fate; **CL** 10th
+**Slot** none; **Price** 89,157.5 gp; **Weight** 4 lbs.
+
+Although not an artifact, this blade is too expensive and difficult for any regular crafter to create, so only a few have ever been made. While wielded by a creature, the sword of oaths emits a blue glow that sheds light as a torch, although any magical darkness effect can suppress this power. It also functions as a +3 longsword. Its true power, and value, lies outside of its use as a weapon. Each sword of oaths is attuned to a particular code, edict, or similar set of tenets chosen when it is created. While the exact oaths vary, they may resemble a paladin’s code of conduct, the edicts of a samurai order, or a set of monk vows. A creature who has sworn to follow the oaths of one of these blades can use it to cast a binding compulsion on anyone who swears the same oaths in the blade’s presence. This functions as the Fate sphere’s Geas (advanced, word) talent augmented by the Greater Geas and Mark Of Judgment advanced talents, except that it is a permanent effect and is no longer a curse. Swearing oaths this way creates a permanent, visible symbol on the oathtaker’s body that thematically represents the oaths themselves. As long as they uphold the oaths, this symbol appears vivid and new. If they ever break their oaths, the symbol becomes faded. This symbol can be covered, but cannot be changed or hidden by illusion magic.
+
+**Awakening Effect:** The sword of oaths becomes a +5 longsword. In addition, the user can use the Fate sphere’s Atonement (advanced, word) talent at-will, without needing to spend any spell points. This Atonement effect can reverse the effects of any Mark Of Judgment.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Fate sphere (Geas (advanced, word), Greater Geas (advanced), Mark Of Judgment (advanced)); **Cost** 44,578.75 gp
+
+#### Sword Of The Storm
+
+**Aura** strong Creation and Weather; **CL** 15th
+**Slot** none; **Price** 92,515 gp; **Weight** 4 lbs.
+
+The sword of the storm is a +3 crackling howling windblast longsword. However, it only shows its true powers in the hands of a weather mage, because it is also a +1 Weather implement with the Greater Weather talent, though it can only be used to affect both Precipitation and Wind at the same time. Once per day, you may call upon the sword of the storm to control both Precipitation and Wind, then allow the changing weather to last for 15 minutes without concentration (without spending any spell points for these effects).
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Implement Of Power, Weather sphere (Greater Weather, Storm Lord); **Cost** 46,257.5 gp
+
+#### System Scepter
+
+**Aura** moderate Light; **CL** 4th
+**Slot** none; **Price** 36,012 gp; **Weight** 8 lbs.
+
+This +1 arcsilver<sup>USoP</sup> heavy mace is also an accurate orrery of the solar system of the world it was created on, showing the relative position of the sun and all major planets and moons (albeit not with the true distances). Despite the apparent delicacy of the rings, they strike as hard as any solid weapon. When the wielder strikes an enemy with a standard action attack, or as part of an attack action if the wielder has the Spell Attack feat, they can create an area of bright light centered on the system scepter and moving with it, as the basic effects of the Light sphere and with its caster level equal to this weapon’s caster level. This bright light reveals all invisible creatures and objects within its range and lasts for 1 round per caster level. The wielder may also activate this effect as a standard action by holding the system scepter up.
+
+**Awakening Effect:** The system scepter becomes a +5 brilliant energy shock arcsilver<sup>USoP</sup> heavy mace. The bright light it creates also gains the effects of the Light sphere’s Irradiance (light) talent.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Light sphere (Revealing Light (light), Solar Strike [strike]); **Cost** 18,006 gp
+
+#### The Shiniest of Spears
+
+**Aura** strong Mind; **CL** 20th
+**Slot** none; **Price** 40,310 gp; **Weight** 3 lbs.
+
+This javelin made of solid gold<sup>UC</sup> is a poor weapon (and strangely light for its size), but it is rarely used as such anyway. Rather, its true power lies in the +20 competence bonus to diplomacy it offers to any creature who carries it, courtesy of the undeniable allure of so much gold. How the small tribe that first created this weapon managed to do so is unknown, but their leader was certainly able to inspire fanatical loyalty in their followers.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Forge Charm, Mind sphere; **Cost** 20,155 gp
+
+#### Thunderstrike
+
+**Aura** moderate Nature; **CL** 6th
+**Slot** none; **Price** 45,950 gp; **Weight** 8 lbs.
+
+This +2 impervious<sup>UE</sup> shocking burst elysian bronze<sup>UE</sup> greatsword constantly crackles with electrical power and is decorated with sigils of stormclouds moving up and down its sides. It also functions as a thunderbolt ring<sup>TS</sup>, allowing the wielder to unleash a line of electrical wrath upon their foes.
+
+**Awakening Effect:** Thunderstrike becomes a +5 impervious<sup>UE</sup> shocking burst elysian bronze<sup>UE</sup> greatsword. While held, it also cloaks its user in a protective barrier of electricity. This grants electricity resistance 20 and the effects of the Lightning Rod (mantle, storm) talent of the Weather sphere, using the wielder’s casting ability modifier (or their highest mental ability modifier, if they do not have a casting ability modifier) to determine its effects. The thunderbolt ring effect immediately upgrades to +4 if it is below that level.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Marvelous Item, Destruction sphere (Electric Blast (blast type), Sculpt Blast (blast shape)); **Cost** 22,975 gp
+
+#### Unerring Blade
+
+**Aura** moderate Divination — **CL** 8th — **Scaling** wonder
+**Slot** weapon — **Price** 9,900 gp — **Weight** 1 lb.
+
+**Description**
+The unerring blade is a +1 heartseeker dagger. At the start of each day, the wielder can choose to have the unerring blade gain one of the following benefits for 1 day: 
+
+- The unerring blade also functions as a divination implement with an enhancement bonus equal to the item’s permanent enhancement bonus.
+- The unerring blade gains the Investigation informing special weapon quality.
+- The unerring blade allows the wielder to treat their effective ranks in Perception as being an amount higher equal to the item’s permanent enhancement bonus for the purposes of the Scout sphere’s effects.
+**11th Level — 24,600 gp:** The unerring blade is a +1 cunning heartseeker dagger, and the wielder gains the benefits of all three choices.
+**14th Level — 55,500 gp:** The unerring blade is a +2 cunning heartseeker limning dagger
+**17th Level — 129,000 gp:** The unerring blade is a +4 cunning heartseeker dagger. Additionally, the wielder gains a +2 insight bonus to their AC and to all saving throws for as long as they hold the unerring blade.
+
+**Construction**
+Smith Magical Arms and Armor, Divination sphere — **Cost** 4,950 gp
+
+#### Whip of Command
+
+**Aura** moderate Mind; **CL** 10th; **SP** 6
+**Slot** none; **Price** 30,707.5 gp; **Weight** 2 lbs.
+
+A favored weapon of wealthy slavers, the whip of command is a +1 blood crystal<sup>UE</sup> scorpion whip<sup>Adv.Arm.</sup> with cruel, jagged edges. Aside from its value as a weapon, this item is a spell engine for the Mind sphere with the Charming Strike, Expanded Charm, and Powerful Charm talents, as well as five additional spell points. It also possesses the Blatant Side-Effects, Empath (Command (charm)), Lost In Translation, and Tactile Charm drawbacks, which together mean that its effects on creatures are very obvious and can only be delivered through weapon strikes.
+
+Normally, users can only activate the whip of command’s mind control when making a single attack as a standard action, but they may also do it as an attack action if they possess the Spell Attack feat. A DC 15 Will save negates the effects of the Command charm.
+
+**Construction Requirements**
+Smith Magical Weapons And Armor, Craft Spell Engine, Mind sphere (Charming Strike [strike], Expanded Charm, Powerful Charm); **Cost** 15,353.75 gp
+
+---
