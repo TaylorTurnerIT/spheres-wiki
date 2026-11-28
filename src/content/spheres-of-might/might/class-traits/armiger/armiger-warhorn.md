@@ -1,0 +1,9 @@
+---
+id: "armiger-warhorn"
+name: "Warhorn"
+className: "armiger"
+featureId: "armiger-prowess"
+tags: []
+---
+
+The armiger gains the Leadership sphere as a bonus talent. If the armiger already possesses this sphere, she instead gains a Leadership talent of her choice
