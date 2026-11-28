@@ -1779,6 +1779,10 @@
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
     },
     {
+      "key": "barons-imposing-mausoleum:power:rerouted-costs",
+      "sourceDescription": "drawback-feats.txt"
+    },
+    {
       "key": "barons-otherworldly-citadel:power:alternate-win-condition",
       "sourceDescription": "card-and-deck-feats.txt#section:Deck Feats"
     },
@@ -2029,6 +2033,10 @@
     {
       "key": "diabolists-handbook:power:wishbound-casting",
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:power:spellbound-rebuke",
+      "sourceDescription": "drawback-feats.txt"
     },
     {
       "key": "expanded-spheres-barons-lost-apocrypha:power:spells-to-life",

@@ -1,7 +1,7 @@
 ---
 id: "survivalist"
 name: "Survivalist"
-tier: "advanced"
+tier: "base"
 tags: []
 ---
 

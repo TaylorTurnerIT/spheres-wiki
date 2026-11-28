@@ -1,7 +1,7 @@
 ---
 id: "ethical-gathering"
 name: "Ethical Gathering"
-tier: "advanced"
+tier: "base"
 tags: []
 ---
 
