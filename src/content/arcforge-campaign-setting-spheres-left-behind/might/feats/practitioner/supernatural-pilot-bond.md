@@ -1,0 +1,13 @@
+---
+id: supernatural-pilot-bond
+name: Supernatural Pilot Bond
+tags:
+  - practitioner
+tier: feat
+summary: Grant any mech or vehicle you pilot the share spells ability of a
+  familiar and share powers of a psicrystal.
+---
+
+Your magic power flows through your vessel
+
+**Benefit:** Any mech or vehicle your are piloting gains the share spells ability of a familiar as well as the share powers ability of a psicrystalUP.
