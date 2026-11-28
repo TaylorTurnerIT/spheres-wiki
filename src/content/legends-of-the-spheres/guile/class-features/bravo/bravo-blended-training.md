@@ -1,0 +1,8 @@
+---
+id: "bravo-blended-training"
+name: "Blended Training (Ex)"
+level: 1
+tags: []
+---
+
+The bravo gains a combat or skill talent at 1st, 2nd, and 3rd level, and 3/4ths of a talent thereafter, according to Table: Bravo. In addition, they gain a utility talent at every even level. A bravo uses his operative modifier as his practitioner modifier.
