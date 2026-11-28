@@ -33,6 +33,10 @@ In its original publication in Player's Guide to Skybourne, the Fallen Fey spher
 
 [Fey-Link]
 
+When you gain the Fallen Fey sphere, you gain the following fey-blessing:
+
+[Nature-Connection]
+
 ### Fallen Fey Talent Types
 
 Some talents are marked (fey-blessing). These talents grant additional fey-blessed effects.

@@ -5,6 +5,7 @@ import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { parse as parseYaml } from "yaml";
+import rehypeScopeSubentryHeadingIds from "./src/lib/rehypeScopeSubentryHeadingIds.ts";
 import remarkEntryLinks from "./src/lib/remarkEntryLinks.ts";
 import remarkStripTocFlags from "./src/lib/remarkStripTocFlags.ts";
 
@@ -54,6 +55,7 @@ export default defineConfig({
         [remarkEntryLinks, { base: siteBase }],
         remarkStripTocFlags,
       ],
+      rehypePlugins: [rehypeScopeSubentryHeadingIds],
     }),
   },
   integrations: [
