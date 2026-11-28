@@ -1,7 +1,7 @@
 ---
 id: spheredelver
 name: Spheredelver
-className: fighter
+className: fighter-wizard-rogue
 tags: []
 ---
 
