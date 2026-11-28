@@ -36,8 +36,6 @@ The **Mythic Feats** section only has a few options - there was a limit to how m
 
 ## Mythic Traditions
 
-## Mythic Traditions
-
 Just as a casting tradition can represent the training and techniques of a spherecaster, a mythic tradition can represent the way a mythic spherecaster acquires and uses their abilities. The GM is the final arbiter of which traditions a character may take since, in many cases, aspects of each tradition are determined by the plot of a game rather than character choices. Mythic traditions are split into drawbacks (which are significant penalties), qualities (which offer balanced effects), and boons (which can be gained by taking drawbacks). Mythic traditions are usually set when a character first ascends to mythic power, but may change later (at the GM’s discretion).
 
 **Author's Note:** You may only take drawbacks, qualities, or boons once unless they specifically state otherwise (or the GM permits it in order to enable a specific concept). Mythic traditions are unaffected by things that increase your effective tier (such as Mythic Paragon) unless the option specifically states otherwise.

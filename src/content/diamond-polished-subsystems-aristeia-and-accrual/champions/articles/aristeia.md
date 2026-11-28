@@ -78,7 +78,7 @@ Those wishing to push the powers of the Aristeia system to even greater heights 
 
 ## Aristeia Feats
 
-Click the link above to see Aristeia feats.
+See the [Aristeia feats](/tags/aristeia/) page for the full list of Aristeia feats.
 
 ## Ultimate
 
@@ -138,4 +138,4 @@ A character cannot use Aristeia if the negative levels from its backlash would c
 
 ## Aristeia Feats
 
-Click the link above to see Aristeia feats.
+See the [Aristeia feats](/tags/aristeia/) page for the full list of Aristeia feats.

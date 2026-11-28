@@ -36,6 +36,7 @@ You also acquire the Knowledgeable, Prescient Study, and Theorize abilities.
 [Prescient Study]
 
 [Theorize]
+
 ## Study Talent Types
 
 **Complication:** Some talents have the (complication) tag, which allows you to modify your plans by accepting a certain level of risk. You apply a (complication) talent to a plan when you reveal it. Some (complication) talents only apply to certain types of plans, as noted in the description.

@@ -822,7 +822,7 @@ If a class would grant the ability to select psionic feats as bonus feats, a cha
 
 **Power Points:** For any purpose except for manifesting powers, a character may spend spell points in place of power points. A spell point may be spent in place of a number of power points up to 1 + 1 for every 4 points of the caster’s MSB.
 
-For example, a level 5 elanUP dreadUP with the schicksalhand* archetype could spend a spell point to reduce damage taken by 4 with their resilience racial trait, spend 2 spell points to increase the damage from their horrible strike terror by 2d6, or spend a single spell point to empower their deep crystal weapon to deal additional damage, as 1 spell point is worth 2 power points. If the dread were level 13, the dread could spend a spell point to negate 8 points of damage or add 4d6 to horrible strike respectively, as 1 spell point would be worth 4 power points.
+For example, a level 5 elan<sup>UP</sup> dread<sup>UP</sup> with the schicksalhand* archetype could spend a spell point to reduce damage taken by 4 with their resilience racial trait, spend 2 spell points to increase the damage from their horrible strike terror by 2d6, or spend a single spell point to empower their deep crystal weapon to deal additional damage, as 1 spell point is worth 2 power points. If the dread were level 13, the dread could spend a spell point to negate 8 points of damage or add 4d6 to horrible strike respectively, as 1 spell point would be worth 4 power points.
 
 When converting spell points into power points, a character cannot spend a number of effective power points greater than their MSB. 
 

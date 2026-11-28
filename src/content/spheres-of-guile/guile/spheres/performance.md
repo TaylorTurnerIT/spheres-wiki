@@ -45,6 +45,7 @@ When you gain a package, you choose one of the package's associated skills to de
 [Instrumental Package]
 
 [Lyric Package]
+
 ## Performance Talent Types
 
 **Act, Dance, Lyric, and Instrumental:** Some Performance talents are marked (act), (dance), (lyric), or (instrumental), granting you additional options when performing with the corresponding package.

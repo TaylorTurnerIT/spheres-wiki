@@ -31,6 +31,7 @@ You also acquire the Meditate and Slip Past abilities.
 [Meditate]
 
 [Slip Past]
+
 ## Body Control Talent Types
 
 **Clarity:** Some talents are marked (clarity), allowing you to trigger an effect whenever you abandon a meditate approach that has lasted at least 1 round. You may only apply one (clarity) talent at a time. You can apply the clarity talent even if the approach was ended by something outside your control (such as you losing consciousness).
