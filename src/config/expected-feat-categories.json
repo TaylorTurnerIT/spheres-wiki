@@ -2453,6 +2453,10 @@
       "sourceDescription": "metamagic-feats.txt#tab:Ultimate"
     },
     {
+      "key": "ultimate-spheres-of-power:power:fervent-spell",
+      "sourceDescription": "Fate sphere metamagic feat (reclassified from talents/ in #41)"
+    },
+    {
       "key": "ultimate-spheres-of-power:power:flaring-spell",
       "sourceDescription": "metamagic-feats.txt#tab:Ultimate"
     },
