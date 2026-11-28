@@ -27,13 +27,13 @@ Rune feats enhance how runes may be used. Runesingers may choose to gain rune fe
 
 ## Double Stroke (Rune)
 
-**Prerequisite:** Runes class feature, dual wielding sphere.
+**Prerequisite:** Runes class feature, Dual Wielding sphere.
 
 **Benefit:** When you use your dual attack ability, you may expend your martial focus to use another rune attack ability with your first off hand attack. You may not combine this with ancient word.
 
 ## Engraved Weapon (Rune)
 
-**Prerequisite:** Runes class feature, runsinger level 4.
+**Prerequisite:** Runes class feature, runesinger level 4.
 
 **Benefit:** Whenever you use a rune that does fire, cold, electricity, sonic, or acid damage, you may place a mark on the weapon that converts all of that weapons damage to that of the rune. This does not affect additional damage from weapon properties that have their own specific damage types. The mark affects not only the original attack made with the rune, but lasts for 1 minute and can affect other attacks. Using this ability again with the same weapon ends the previous mark, and you can dismiss the mark as a free action.
 
@@ -53,7 +53,7 @@ Rune feats enhance how runes may be used. Runesingers may choose to gain rune fe
 
 ## Fletcher's Mark
 
-**Prerequisite:** Runes class feature, sniper sphere.
+**Prerequisite:** Runes class feature, Sniper sphere.
 
 **Benefit:** You may use rune attack abilities with your deadly shot ability, as if it were a standard attack action.
 
