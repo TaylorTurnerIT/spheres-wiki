@@ -140,4 +140,17 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(systemIndex).not.toContain("card1Href: '/guile/'");
     expect(systemIndex).not.toContain("card1Href: '/champions/'");
   });
+
+  it("excludes prestige classes from home and system normal class rosters", () => {
+    const home = readSrc("src/pages/index.astro");
+    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    const tagDetail = readSrc("src/lib/tagDetail.ts");
+    expect(home).toContain("isPrestigeClass");
+    expect(home).toContain("!isPrestigeClass(c)");
+    expect(systemIndex).toContain("isPrestigeClass");
+    expect(systemIndex).toContain("!isPrestigeClass(c)");
+    expect(systemIndex).not.toContain("prestigeClasses");
+    expect(tagDetail).toContain("classMap");
+    expect(tagDetail).toContain('entryType: "class"');
+  });
 });

@@ -6,6 +6,7 @@ import StoreBar from '@/components/StoreBar.astro';
 import RefCard from '@/components/RefCard.astro';
 import ResourceCard from '@/components/ResourceCard.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import { isPrestigeClass } from '@/lib/classProgression';
 import { resolveEntries } from '@/lib/resolveEntries';
 import { SYSTEMS } from '@/config/site';
 import { getImage } from 'astro:assets';
@@ -43,7 +44,9 @@ const coreBooks = coreBooksOf(bookMetaMap);
 const systemData = Object.keys(SYSTEMS).map(id => ({
   id,
   spheres: [...sphereMap.values()].filter(s => s.system === id),
-  classes: [...classMap.values()].filter(c => c.system === id),
+  classes: [...classMap.values()]
+    .filter((c) => c.system === id && !isPrestigeClass(c))
+    .sort((a, b) => a.name.localeCompare(b.name)),
 }));
 ---
 <WikiPage
