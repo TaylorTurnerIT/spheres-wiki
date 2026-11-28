@@ -12,17 +12,3 @@ In this darkness, bright light (including daylight) becomes dim light, imposing 
 Talents designated as (darkness) add additional effects to a sphere of darkness. Only one such talent may be applied to an individual sphere of darkness, but areas of darkness with different effects may overlap. Individual darkness effects do not stack with themselves.
 
 If an effect that creates light is created inside a darkness effect, the creator of the light effect must attempt a magic skill check against the creator of the darkness effect. If the check succeeds, the light effect functions normally. Otherwise, it functions as any other light source, as described above.
-
-#### Note: Light And Darkness
-Whenever a glow effect (from the Light sphere) interacts with a magical darkness effect (such as from the Dark sphere), the caster of the glow effect must succeed at a magic skill check against the MSD of the darkness effect's caster. If he succeeds, the Light effect functions normally. If he fails, the Dark effect functions normally (outlines are swallowed, light sources are hampered, etc.). An area filled with normal or bright light from a glow effect is no longer considered an area of darkness for Dark sphere abilities.
-
-### Meld
-Melds are effects that can be granted to a creature that alter the way they interact with darkness. The caster must touch a target as a standard action to grant them the benefits of a (meld) talent, and unwilling targets may attempt a Will save to negate. A dark caster begins with knowledge of the following meld:
-
----
-
-#### Darkvision
-
-You may spend a spell point to grant the target darkvision 60 feet for 1 hour per caster level. If the target already possesses darkvision, this instead increases the range of their darkvision by 30 feet.
-
----

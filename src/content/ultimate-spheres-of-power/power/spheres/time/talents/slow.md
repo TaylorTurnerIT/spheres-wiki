@@ -11,4 +11,3 @@ If a Haste and Slow ability are used on the same creature, the second caster mus
 
 ### Time Talent Types
 Some Time talents are marked (time). These talents grant you additional alter time abilities.
-----

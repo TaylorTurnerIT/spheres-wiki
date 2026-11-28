@@ -1,6 +1,6 @@
 ---
 id: "forceful-smash"
-name: "Forceful Smash (counter)"
+name: "Forceful Smash"
 tier: "basic"
 tags: ["counter"]
 ---

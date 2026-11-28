@@ -6,11 +6,17 @@ tags: ["transformation"]
 ---
 
 You may grant the form of a dragon with your shapeshift.
+
 **Limbs:** 1 head, 4 legs (front 2 end in hands), 1 tail
+
 **Speech:** Yes; **Hands:** Yes
+
 **Speed:** 40 ft. land speed
+
 **Natural weapons:** bite (primary, 1d6 Medium, 1d4 Small)
+
 **AC:** +2 natural armor bonus, +1 per 5 caster levels
+
 **Special:** Darkvision 60 ft., a breath weapon. The breath weapon is a 60-ft. line or a 30-ft. cone, and deals either fire, electricity, acid, or cold damage as chosen at the time it is gained. The breath weapon deals 1d8 damage per 2 caster levels, and allows a Reflex save for half damage. The target must wait at least 1d4 rounds between uses of their breath weapon. A target may only possess one breath weapon from the Dragon Transformation talent at a time.
 
 Dragon Transformation offers the following traits, which you may apply to any form:

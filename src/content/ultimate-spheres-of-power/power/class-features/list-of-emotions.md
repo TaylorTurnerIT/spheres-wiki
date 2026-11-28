@@ -56,7 +56,7 @@ Once the creature has attacked the designated target, it loses the eliciter's cr
 
 **Master: Dread:** The eliciter's touch of fear causes targets who fail their save to become panicked for a number of rounds equal to his casting ability modifier. Panicked creatures drop everything held, run away at top speed, and cower if attacked.
 
-### Futility [RW HB]
+### Futility
 The eliciter wields futility, the emotion of failure, ineptitude, and incompetence, which many lesser creatures are afflicted with when faced by the vastness of the cosmos.
 
 **Minor: Touch of Futility (Su):** As a standard action, the eliciter may make a melee touch attack against a target. The creature rolls twice on any d20 rolls made for 1 round, taking the worse result. Once a creature has been affected by touch of futility, it is immune to its effects for 24 hours. The eliciter can use this ability a number of times per day equal to 3 + his casting ability modifier.

@@ -6,10 +6,15 @@ tags: ["transformation"]
 ---
 
 **Limbs:** none
+
 **Speech:** No; **Hands:** No
+
 **Speed:** 20 ft. land speed
+
 **Natural weapons:** slam (primary, 1d6 Medium, 1d4 Small, +1d4 acid)
+
 **AC:** +4 natural armor bonus, +1 per 5 caster levels
+
 **Special:** Additional limbs or natural attacks cannot be added to this form through traits. The target can move through an area as small as one-quarter its space without squeezing or one-eighth its space when squeezing. The target also gains the Amoeba, Gelatinous Cube, Jelly, or Pudding package depending on which ooze or slime is being mimicked. If you spend an additional spell point when granting this form, the target gains a 25% ability to ignore critical hits and precision damage, which increases by 25% per 5 caster levels to a maximum of 100%. This spell point also makes the target blind but grants blindsight out to 60 ft. (thus negating the blind condition's normal penalties) and grants immunity to gaze attacks, visual effects, visual illusions, and other attack forms that rely on sight unless gaining eyes from another source.
 
 The target also gains one of the following packages depending on which ooze or slime is being mimicked:

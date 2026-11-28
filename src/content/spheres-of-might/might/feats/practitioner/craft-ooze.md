@@ -16,7 +16,7 @@ You can use alchemy to create dangerous ooze creatures.
 
 Oozes created with this feat are mindless and uncontrolled, and even normally intelligent oozes like slithering trackers that created this way have no Intelligence score—nor any loyalty to their creator.
 
-While ooze creatures cannot normally be purchased in traditional marketplaces, GMs who wish to include such an option in their games—perhaps with oozes sold as black market commodities— need only double the construction cost of a specific ooze creature in order to figure out a fair market price. The following table lists some of the most commonly crafted oozes and their creation requirements. At the GM’s discretion, other types of ooze creatures can be created with this feat.
+While ooze creatures cannot normally be purchased in traditional marketplaces, GMs who wish to include such an option in their games—perhaps with oozes sold as black market commodities—need only double the construction cost of a specific ooze creature in order to figure out a fair market price. The following table lists some of the most commonly crafted oozes and their creation requirements. At the GM’s discretion, other types of ooze creatures can be created with this feat.
 
 | Ooze Type | Cost (gp) | Craft (alchemy) DC |
 | --- | --- | --- |

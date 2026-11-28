@@ -5,7 +5,7 @@ tier: advanced
 tags: ["utility"]
 ---
 
-**Prerequisites:** Life Sphere (Resurrection (advanced), Resuscitate)), caster level 10th
+**Prerequisites:** Life Sphere (Resurrection (advanced), Resuscitate), caster level 10th
 
 When you use the Resurrection talent, you may spend an additional spell point to bring back the spirit of the target dead creature into another body, provided that the subject's soul is willing to return.
 

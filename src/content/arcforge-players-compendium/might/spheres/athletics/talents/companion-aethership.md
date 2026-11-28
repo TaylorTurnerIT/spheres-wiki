@@ -12,7 +12,7 @@ You gain a companion aethership as the aethertech pilot cavalier class feature. 
 
 Should you abandon your aethership or your aethership is destroyed, you may gain a new aethership after 1 week. If you are in the environment where you could easily acquire an aethership, you may instead gain that new companion in 24 hours.
 
-Abilities that grant talents temporarily can not be used to gain this talent, such as taking the Extra Combat Talent feat with martial flexibility or gaining it from an armiger’sSoM customized weapon.
+Abilities that grant talents temporarily can not be used to gain this talent, such as taking the Extra Combat Talent feat with martial flexibility or gaining it from an armiger’s customized weapon.
 
 You may take this talent a second time. If you do, your effective aethertech pilot level when determining the effects of this talent becomes equal to the highest between your base attack bonus, ranks in Fly, or ranks in Profession (pilot).
 

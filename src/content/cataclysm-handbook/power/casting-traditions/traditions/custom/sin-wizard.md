@@ -27,6 +27,9 @@ Scattered among ancient tomes and strange relics are archives of an arcane tradi
 * **Envy:** Coy Caster, Unsettling Casting
 * **Sloth:** Charged Spells, Painful Magic (replaces Prepared Caster)
 * **Gluttony:** Addictive Casting
+
+**Boon (by Sin):**
+
 * **Wrath:** Deathful Magic
 * **Lust:** Draw Magic
 * **Pride:** Metamagic Expert

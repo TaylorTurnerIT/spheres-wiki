@@ -54,9 +54,6 @@ Choose one of the following packages:
 
 [Swim]
 
-Talents possessing a tag matching one of the packages cannot be taken unless you possess that package.
-
-[Motion]
 ## Athletic Talent Types
 
 Talents possessing a tag matching one of the packages cannot be taken unless you possess that package.
