@@ -22,6 +22,4 @@ You can only maintain your clout in one area. Transferring your clout to a new a
 | 13–14 | One community of any size plus all of at least 10,001 in area | 250-mile radius or 200,000 square miles (large kingdom, minor empire) |
 | 15–16 | One community of any size plus all of at least 5,001 in area | 400-mile radius or 500,000 square miles (small empire) |
 | 17–18 | One community of any size plus all of at least 2,001 in area | 800-mile radius or 2,000,000 square miles (large empire, subcontinent) |
-
 | 19–20 | One community of any size plus all of at least 201 in area | 1,600-mile radius or 8,000,000 square miles (vast empire) |
-|---|---|---|

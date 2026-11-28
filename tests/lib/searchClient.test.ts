@@ -261,4 +261,48 @@ describe("complete bounded search V90", () => {
     });
     expect(new URLSearchParams(location.search).get("tag")).toBe("magic");
   });
+
+  it("handles non-2xx and malformed browse manifest payloads and allows retry (#23)", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ invalid: true }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => [
+          {
+            url: "/spheres-wiki/power/alteration/",
+            title: "Alteration",
+            system: "Spheres of Power",
+            type: "sphere",
+            sphere: "",
+            tags: "",
+          },
+        ],
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    idle({ didTimeout: false, timeRemaining: () => 50 });
+    await flush();
+    expect(document.querySelector("#sp-status")?.textContent).toContain(
+      "could not be loaded",
+    );
+
+    changeFilter("system", "power");
+    await flush();
+    expect(document.querySelector("#sp-status")?.textContent).toContain(
+      "could not be loaded",
+    );
+
+    changeFilter("system", "");
+    await flush();
+    expect(document.querySelector("#sp-results")?.textContent).toContain(
+      "Alteration",
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
 });

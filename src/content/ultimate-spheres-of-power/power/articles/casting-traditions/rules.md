@@ -49,6 +49,6 @@ If a GM so desires, they may completely ignore magic type, or decide that every 
 ## Multiple Traditions
 As a variant rule, a GM may permit a player to follow two traditions (similar to creating a wizard/cleric in traditional Pathfinder). When gaining a level in casting classes beyond their 1st, the caster may apply that casting level to a new tradition.
 
-They gain an entirely separate set of spheres, talents (including the +2 bonus talents gained from a character’s first  level in casting classes), caster level, spell points, drawbacks, and boons, which are determined similarly to but completely separate from the first set. When creating a magical effect, they must choose which of these traditions (and its associated spheres, talents, spell points, etc.) they will use; they cannot use aspects of one tradition to empower the other.
+They gain an entirely separate set of spheres, talents (including the +2 bonus talents gained from a character’s first level in casting classes), caster level, spell points, drawbacks, and boons, which are determined similarly to but completely separate from the first set. When creating a magical effect, they must choose which of these traditions (and its associated spheres, talents, spell points, etc.) they will use; they cannot use aspects of one tradition to empower the other.
 
 Whenever the caster gains a level in casting classes, they must decide which of their traditions that casting class level will be applied to for gaining spell points, casting level, and talents.

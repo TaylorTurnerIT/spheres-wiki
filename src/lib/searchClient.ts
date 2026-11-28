@@ -87,7 +87,10 @@ async function loadBrowseManifest() {
           throw new Error(`Search manifest request failed: ${r.status}`);
         return r.json();
       })
-      .then((entries: any[]) => {
+      .then((entries: unknown) => {
+        if (!Array.isArray(entries)) {
+          throw new Error("Invalid search manifest payload");
+        }
         browseManifest = entries.map((e: any) => ({
           url: e.url,
           meta: {

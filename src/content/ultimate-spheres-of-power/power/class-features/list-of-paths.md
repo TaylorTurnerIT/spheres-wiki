@@ -361,7 +361,7 @@ The herbalist studies the magical nature of plant life, using herbs to harm and 
 
 Concoctions must be drunk (with the exception of herbalist's poison) and can only affect living creatures. If a target is unwilling they are allowed a Fortitude save against a DC of 10 + 1/2 her hedgewitch level + her casting ability modifier to negate the effect. The herbalist gains the following concoctions:
 
-__**Empowering Concoction**__
+**Empowering Concoction**
 The target gains a +2 alchemical bonus to one ability score of her choice (chosen when this concoction is created) and a -2 penalty to its inverse ability score (Strength's inverse is Intelligence, Dexterity's inverse is Wisdom, Charisma's inverse is Constitution, etc.). This benefit lasts for 1 minute.
 
 At 5th level, the target no longer suffers a penalty to their inverse ability score.
@@ -372,7 +372,7 @@ At 13th level, this benefit lasts for 1 hour.
 
 At 17th level, the benefit increases to +4.
 
-__**Fortifying Concoction**__
+**Fortifying Concoction**
 The target gains a +2 alchemical bonus to one saving throw (Fortitude, Reflex, or Will), chosen at the time of brewing, for 1 minute.
 
 At 5th level, the target gains a +3 bonus to one saving throw.
@@ -383,10 +383,10 @@ At 13th level, this benefit lasts 1 hour.
 
 At 17th level, the bonus applies to all saving throws.
 
-__**Healing Concoction**__
+**Healing Concoction**
 The target is healed 1d6 hit points per 2 hedgewitch levels the herbalist possesses (minimum 1d6).
 
-__**Herbalist's Poison**__
+**Herbalist's Poison**
 The herbalist may create an injury poison (Fortitude DC 10 + 1/2 her hedgewitch level + her casting ability modifier, frequency 1/round for 6 rounds, 1 save, effect 1d2 damage to an ability score that is chosen when creating the poison).
 
 At 5th level, the ability damage increases to 1d4, and she may make the poison ingested instead of injury.
@@ -552,7 +552,7 @@ Technomancers supplement unusual technologies with magic and ritual, restoring f
 
 - **Enforce Reliability (Su):** As a free action, the technomancer may spend a spell point to prevent a piece of technological equipment they are holding from glitching for 1 round.
 
-- **Recondition {Su):** Through constant maintenance, a technomancer can keep a single piece of still-functioning timeworn technology in good working order. Reconditioning a timeworn technological item takes 8 hours, after which the item no longer has a chance of glitching when used by the technomancer and can be recharged normally by the technomancer but no one else. Keeping the item working requires 1 hour of maintenance each day, or the item reverts to a normal piece of timeworn technology and must be reconditioned again. At 4th level and every 3 levels thereafter, a technomancer can keep an additional item in good working order, without increasing her daily maintenance time.
+- **Recondition (Su):** Through constant maintenance, a technomancer can keep a single piece of still-functioning timeworn technology in good working order. Reconditioning a timeworn technological item takes 8 hours, after which the item no longer has a chance of glitching when used by the technomancer and can be recharged normally by the technomancer but no one else. Keeping the item working requires 1 hour of maintenance each day, or the item reverts to a normal piece of timeworn technology and must be reconditioned again. At 4th level and every 3 levels thereafter, a technomancer can keep an additional item in good working order, without increasing her daily maintenance time.
 
 - **Study Technology (Ex):** a technomancer can study a construct, technological object, or technological trap within 30 feet as a move action and attempt a Knowledge (engineering) check to identify it. If she succeeds, she gains a +1 competence bonus on attack rolls, combat maneuver checks, saving throws, and skill checks involving the studied creature, object, or trap, as well as a dodge bonus of the same amount against attacks from the subject of her study. This bonus lasts a number of rounds equal to her casting ability modifier (minimum 1) and increases by 1 at 5th level and every 4 hedgewitch levels thereafter. If the technomancer studies a new subject, she loses her bonus against the previous subject. 
 
@@ -580,14 +580,14 @@ At 19th level, whenever she would change states, she may spend a spell point as 
 
 Each state gives different abilities and shades her moods. They do not restrict her from acting contrary to the propensities they give her, nor do they fundamentally alter her personality.
 
-__**Nebulous**__
+**Nebulous**
 In the nebulous state, the tempest-tost is cagey, wary, and averse to sharing secrets. Whenever she uses control weather to create or alter Precipitation or uses a (precipitation) shroud, she treats her class level as her caster level. This stacks normally with caster levels gained from other sources.
 
 At 5th level she also gains the ability to see through mist, fog, and other precipitation, as well as smoke and other vapors, whether natural or magical, as if they did not exist. (She can still perceive them; they just do not hamper her vision.) She also gains a +2 bonus to Bluff checks. This increases by +1 at 6th level and every 3 levels thereafter.
 
 At 13th level she is constantly surrounded by a small fog bank. This provides her with concealment, and she always treats herself as being in precipitation level 3 for the purpose of mantles and other benefits, but not for determining the effects of shrouds or other harmful effects. She may suppress this fog as a free action, losing all of its benefits, but unless she suppresses it again the fog reappears at the beginning of her next turn (even if she is unconscious or otherwise unable to take a free action).
 
-__**Tempestuous**__
+**Tempestuous**
 In the tempestuous state, the tempest-tost is rash, brash, and quick to anger. Whenever she uses control weather to create or alter wind or to use a wind shroud, she treats her class level as her caster level. This stacks normally with caster levels gained from other sources.
 
 At 5th level she never has Perception check DCs increased due to background noise and can attempt hearing- based Perception checks even when they would normally be impossible, such as during a hurricane or tornado. She also gains a +2 bonus to Intimidate checks. This increases by +1 at 6th level and every 3 levels thereafter.
@@ -600,7 +600,7 @@ She may also cause any clothes she wears to billow at any time without spending 
 
 She may suppress this wind as a free action, losing all of its benefits, but unless she suppresses it again the wind reappears at the beginning of her next turn (even if she is unconscious or otherwise unable to take a free action).
 
-__**Thunderous**__
+**Thunderous**
 In the thunderous state, the tempest-tost is loud, gregarious, and open. Whenever she uses a sphere ability that would deal electricity or sonic damage, including using the Storm Lord talent to control where lighting strikes, she deals an additional +1/2 damage per hedgewitch level (minimum 1).
 
 At 5th level she may amplify her voice, reducing the DC to hear her by -20 and allowing creatures to attempt Perception checks to hear her in hurricanes or tornadoes at a -10 penalty. She also gains a +2 bonus to Diplomacy checks. This increases by +1 at 6th level and every 3 levels thereafter.
