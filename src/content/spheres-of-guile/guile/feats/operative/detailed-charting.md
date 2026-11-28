@@ -2,6 +2,7 @@
 id: detailed-charting
 name: Detailed Charting
 sphere: investigation
+dualSphere: navigation
 tags:
   - operative
 tier: feat

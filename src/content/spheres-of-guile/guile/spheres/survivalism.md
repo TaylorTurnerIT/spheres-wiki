@@ -37,10 +37,28 @@ You also acquire the Canny Survivor ability.
 
 ### Survivalism Packages
 
-When you gain the Survivalism sphere, you gain one of the following packages:
+#### Dredge Package
 
-- **(dredge):** You gain the ability to dredge an area, preparing the ground to your advantage. Dredging creates difficult or hazardous terrain that hinders enemies while providing benefits to you and your allies.
-- **(harvest):** You gain the ability to harvest components from creatures you defeat. These components can be refined into talismans that provide ongoing benefits.
+You can spend 10 minutes to dredge up to an amount of 5-foot squares equal to 5 + twice the number of ranks in the associated skill you possess, applying the effects of one (ground) talent to the area. The chosen squares must be contiguous, and a square must be within your natural reach for you to dredge it. This dredged area lasts for 1 hour per rank in the associated skill you possess.
+
+Alternatively, you may spend a full-round action to instead move up to your base speed (provoking attacks of opportunity as normal), dredging up to an amount of 5-foot squares equal to 2 + 2 per 5 ranks in the associated skill you possess, and reducing its duration to 1 round per rank in the associated skill you possess.
+
+A dredged area can be noticed with a successful DC 15 Perception check (although a creature that sees you dredging an area automatically succeeds this check).
+
+When you first gain this package, you gain the Disrupt Terrain (ground) talent.
+
+#### Harvest Package
+
+You can spend 1 minute to harvest a single component from a Tiny or larger corpse. The component corresponds to one (harvest) talent you have. You cannot harvest a component the corpse does not have or that has already been harvested. Some talents gain benefits depending on the creature type the component was harvested from, known as the component’s ‘associated creature type’. A harvested component lasts indefinitely, but has no market value.
+
+You can spend 30 minutes or 15 minutes with a survival kit (*Pathfinder Roleplaying Game: Ultimate Equipment*) to refine a number of components you harvested equal to 1 + 1 per 4 ranks in the associated skill you possess, attempting an associated skill check against the refinement DC of each component refined this way. If you fail the refinement check, the refined component functions as if you had only 1 rank in the associated skill when determining its effects; if you succeed at the refinement check, the component uses your full ranks when determining its additional benefits, if any.
+
+You can only have a number of components refined at one time equal to the number of (harvest) talents you possess + 1/2 your ranks in the associated skill (minimum 1); if you exceed this limit, your oldest refined component spoils 15 minutes later. A refined component grants its benefits for 24 hours before degrading into uselessness.
+
+Some (harvest) talents have a Potency entry. You can increase the refinement DC by 10 to add the listed additional benefits.
+
+When you first gain this package, you gain the Talisman (harvest) talent.
+
 ## Survivalism Talent Types
 
 Survivalism talents can have the (ground) or (harvest) tags.
@@ -48,8 +66,13 @@ Survivalism talents can have the (ground) or (harvest) tags.
 **Ground Talents:** Some talents are marked (ground), granting you additional ways to dredge an area to your advantage. A dredged area can only have the benefits of a single (ground) talent option applied to it at one time; applying a second (ground) talent overrides the first use.
 
 **Harvest Talents:** Some talents are marked (harvest), granting you new components that you can harvest from a creature. Some (harvest) talents allow you to expend that harvested component to grant the extra effect listed in its Talisman entry to one talisman you refine. A talisman can have no more than one extra component added this way, or two if one of them has the [utility] tag.
+
 [Talisman]
+
 [Resourceful Laborer]
+
 [Slow Dredger]
+
 [Disrupt Terrain]
+
 [Hunter]
