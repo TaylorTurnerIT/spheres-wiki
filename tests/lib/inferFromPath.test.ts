@@ -206,6 +206,26 @@ describe("inferFromPath", () => {
     it("unknown system prefix is not recognized (treated as regular path)", () => {
       expect(inferFromPath("pf1e/spheres/fighter.md")).toEqual({});
     });
+    it("staged sibling-system prefixes resolve system and entry type", () => {
+      expect(inferFromPath("mythic/articles/archmage.md")).toEqual({
+        type: "article",
+        id: "archmage",
+        system: "mythic",
+      });
+      expect(
+        inferFromPath("strange-magic/feats/general/truenaming-focus.md"),
+      ).toEqual({
+        type: "feat",
+        category: "general",
+        id: "truenaming-focus",
+        system: "strange-magic",
+      });
+      expect(inferFromPath("akashic/classes/vizier.md")).toEqual({
+        type: "class",
+        id: "vizier",
+        system: "akashic",
+      });
+    });
   });
 
   describe("casting tradition paths", () => {

@@ -8,6 +8,7 @@ import { SYSTEMS } from "../src/config/site.ts";
 import { assignSystemUniqueIds } from "../src/lib/entryIdentity.ts";
 import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
 import { getCanonicalFeatCategory } from "../src/lib/featCategories.ts";
+import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
 import { buildTagMap } from "../src/lib/resolveEntries.ts";
 import { loadBookMeta } from "./lib/book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
@@ -141,11 +142,16 @@ function routeFor(entry, tagMap) {
   return ROUTE_BUILDERS.get(entry.type)?.(entry, tagMap) ?? null;
 }
 
+function isHiddenSystemEntry(entry) {
+  if (entry.type === "class" && entry.system === "pf1e") return true;
+  return Boolean(entry.system && STAGED_SYSTEMS.has(entry.system));
+}
+
 function isEmbeddedEntry(entry) {
   return (
     NON_PUBLIC_TYPES.has(entry.type) ||
     EMBEDDED_TYPES.has(entry.type) ||
-    (entry.type === "class" && entry.system === "pf1e")
+    isHiddenSystemEntry(entry)
   );
 }
 

@@ -9,6 +9,7 @@ export type BookMeta = {
   price?: string;
   buyUrl?: string;
   coverImage?: string;
+  staged?: boolean;
 };
 
 export type TalentCategory = {
@@ -293,7 +294,7 @@ export type TagEntry = {
   description: string;
   sourceBook: string;
   featCategory?: boolean;
-  system?: "power" | "might" | "guile" | "champions";
+  system?: string;
   sphere?: string;
   hidden?: boolean;
 };

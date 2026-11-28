@@ -28,8 +28,30 @@ export type InferredFields = {
   traditionKind?: "standard" | "custom" | "card" | "variant";
 };
 
+/**
+ * Sibling-system prefixes whose archive content is converted into validated
+ * `src/content/` collections before public pages are built for them.
+ */
+export const STAGED_SYSTEMS: ReadonlySet<string> = new Set([
+  "mythic",
+  "strange-magic",
+  "cthulhu-mythos",
+  "creature-templates",
+  "pact-magic",
+  "gonzo",
+  "akashic",
+  "jade-oath",
+  "other-options",
+]);
+
 /** System ids that appear as the first directory segment in content paths. */
-const KNOWN_SYSTEMS = new Set(["power", "might", "guile", "champions"]);
+const KNOWN_SYSTEMS = new Set([
+  "power",
+  "might",
+  "guile",
+  "champions",
+  ...STAGED_SYSTEMS,
+]);
 
 /** Attaches the detected system prefix (if any) onto inferred fields. */
 type WithSystem = (fields: InferredFields) => InferredFields;

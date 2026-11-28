@@ -5,7 +5,7 @@ import { z } from "zod";
 import { normalizeEntryData } from "./lib/entryNormalization";
 
 // Increase listener limit because Astro creates a watcher per book collection
-EventEmitter.defaultMaxListeners = 150;
+EventEmitter.defaultMaxListeners = 300;
 
 function spheresLoader(options: Parameters<typeof glob>[0] & { base: string }) {
   const baseLoader = glob(options);
@@ -277,7 +277,7 @@ export const entrySchema = z.discriminatedUnion("type", [
     priority: z.number().int(),
     description: z.string(),
     featCategory: z.boolean().optional(),
-    system: z.enum(["power", "might", "guile", "champions"]).optional(),
+    system: z.string().optional(),
     sphere: z.string().optional(),
     hidden: z.boolean().optional(),
   }),
