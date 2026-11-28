@@ -5,6 +5,8 @@ export type ParsedClassTable = {
   extraHeaders: string[];
   specialSource: Record<number, string>;
   extraRowData: Record<number, string[]>;
+  customSaveHeaders?: string[];
+  customSaveRows?: Record<number, string[]>;
 };
 
 export function computeBAB(level: number, progression: string): number {
@@ -20,7 +22,16 @@ export function computeBAB(level: number, progression: string): number {
   }
 }
 
-export function computeSave(level: number, progression: string): number {
+export function computeSave(
+  level: number,
+  progression: string,
+  isPrestige = false,
+): number {
+  if (isPrestige) {
+    return progression === "good"
+      ? Math.floor((level + 1) / 2)
+      : Math.floor((level + 1) / 3);
+  }
   switch (progression) {
     case "good":
       return 2 + Math.floor(level / 2);

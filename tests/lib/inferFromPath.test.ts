@@ -203,8 +203,15 @@ describe("inferFromPath", () => {
         system: "might",
       });
     });
+    it("pf1e/classes/{id}.md → class with system:pf1e", () => {
+      expect(inferFromPath("pf1e/classes/wizard.md")).toEqual({
+        type: "class",
+        id: "wizard",
+        system: "pf1e",
+      });
+    });
     it("unknown system prefix is not recognized (treated as regular path)", () => {
-      expect(inferFromPath("pf1e/spheres/fighter.md")).toEqual({});
+      expect(inferFromPath("unknown/spheres/fighter.md")).toEqual({});
     });
     it("staged sibling-system prefixes resolve system and entry type", () => {
       expect(inferFromPath("mythic/articles/archmage.md")).toEqual({

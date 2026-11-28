@@ -50,6 +50,7 @@ const KNOWN_SYSTEMS = new Set([
   "might",
   "guile",
   "champions",
+  "pf1e",
   ...STAGED_SYSTEMS,
 ]);
 
