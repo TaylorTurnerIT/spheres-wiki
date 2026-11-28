@@ -32,7 +32,7 @@ const [heroLight, heroNight, heroParchment] = await Promise.all(
 
 const { sphereMap, classMap, bookMetaMap } = await resolveEntries();
 
-const allBooks = [...bookMetaMap.values()];
+const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 const EXCLUDED = new Set([...CORE_BOOK_SLUGS, 'unknown-source']);
 
 const latestFirstParty = latestBook(allBooks, b => isOfficialPublisher(b) && !EXCLUDED.has(b.slug));

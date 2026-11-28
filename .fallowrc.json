@@ -21,7 +21,8 @@
     "scripts/check-performance.mjs",
     "scripts/purge-dead-links.mjs",
     "scripts/purge-tag-colors.mjs",
-    "scripts/validate-v2.mjs"
+    "scripts/validate-v2.mjs",
+    "scripts/convert-archive-page.mjs"
   ],
   "ignoreDependencies": [
     "lightningcss",

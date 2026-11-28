@@ -231,6 +231,38 @@ describe("buildResolvedMaps", () => {
       "Later by slug",
     );
   });
+
+  it("excludes staged sibling-system entries from live resolved maps", () => {
+    const stagedBook: BookInput = {
+      slug: "mythic-rules-archive",
+      publishedDate: "1970-01-01",
+      entries: [
+        {
+          type: "article",
+          id: "archmage",
+          system: "mythic",
+          name: "Archmage",
+          sourceBook: "mythic-rules-archive",
+          tags: [],
+        },
+        {
+          type: "feat",
+          id: "mythic-power-attack",
+          system: "mythic",
+          name: "Power Attack (Mythic)",
+          sourceBook: "mythic-rules-archive",
+          tags: [],
+        },
+      ],
+    };
+
+    const maps = buildResolvedMaps([baseBook, stagedBook]);
+    expect(maps.articleMap.has(systemIdKey("mythic", "archmage"))).toBe(false);
+    expect(maps.featMap.has(systemIdKey("mythic", "mythic-power-attack"))).toBe(
+      false,
+    );
+    expect(maps.sphereMap.has(systemIdKey("power", "alteration"))).toBe(true);
+  });
 });
 
 describe("classFeatureMap and classTraitMap", () => {
