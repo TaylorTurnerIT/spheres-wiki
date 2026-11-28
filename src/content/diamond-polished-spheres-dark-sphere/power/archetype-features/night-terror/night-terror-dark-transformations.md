@@ -4,7 +4,7 @@ name: "Dark Transformations"
 level: 1
 tags: []
 alters:
-  - shapeshifter
+  - shifter-shapeshifter
 ---
 
 At 1st level, the night terror gains the Alteration sphere and Dark sphere as bonus magic talents. The night terror uses their night terror class level as their caster level with the Alteration and Dark spheres. This stacks normally with caster levels gained from other sources.

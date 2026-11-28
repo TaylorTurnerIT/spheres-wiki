@@ -5,8 +5,8 @@ level: 1
 tags: []
 isAlternateClassFeature: true
 alters:
-  - forbidden-lore
-  - invocations
+  - thaumaturge-forbidden-lore
+  - thaumaturge-invocations
 ---
 
 *The thaumaturge's eyes are stained pitch-black by what they have attempted to see-the physical manifestation of their font of power*.

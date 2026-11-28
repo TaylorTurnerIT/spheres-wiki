@@ -4,7 +4,7 @@ name: "Second Mimesis"
 level: [6, 10, 14, 18]
 tags: []
 alters:
-  - shadowstuff
+  - fey-adept-shadowstuff
 ---
 
 At 6th level, the regisseur selects a second mimesis, gaining that mimesis' associated sphere as a bonus sphere.

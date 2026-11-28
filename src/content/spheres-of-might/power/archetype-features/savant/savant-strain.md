@@ -4,7 +4,7 @@ name: "Strain"
 level: 1
 tags: ["extraordinary"]
 replaces:
-  - forbidden-lore
+  - thaumaturge-forbidden-lore
 ---
 
 At 1st level, as a free action a savant may increase his base attack bonus by 2 until the end of his turn. Doing so is extremely taxing, leaving him fatigued for 1 round. This bonus increases by +1 at 5th level, and by an additional +1 for every 4 levels thereafter to a maximum of +6 at 17th level.

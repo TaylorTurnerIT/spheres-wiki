@@ -4,7 +4,7 @@ name: "Insights"
 level: 1
 tags: ["extraordinary"]
 replaces:
-  - invocations
+  - thaumaturge-invocations
 ---
 
 Savants have learned to master their own bodies, pushing themselves in truly remarkable ways and using this knowledge, they may help or harm others as well. A savant may use insights a number of times per day equal to his practitioner modifier, which refreshes when he rests for 8 hours (or the equivalent). Whenever an insight calls for a saving throw, the DC is equal to 10 + 1/2 the savant's level + the savant's practitioner modifier. A savant may only use insights of his level or lower. Unless noted, using an insight is a free action that may be taken even when it isn't the savant's turn.

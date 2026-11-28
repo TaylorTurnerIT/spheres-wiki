@@ -4,7 +4,7 @@ name: "Pull From Darkness"
 level: 1
 tags: ["supernatural"]
 alters:
-  - invocations
+  - thaumaturge-invocations
 ---
 
 *The ebonmage's magics reach into and beyond the void, channeling its power into absolute darkness.*
