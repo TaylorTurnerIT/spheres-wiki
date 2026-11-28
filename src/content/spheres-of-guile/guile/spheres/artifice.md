@@ -58,6 +58,7 @@ Some talents are marked (artwork), (fabrication) or (gear), granting you unique 
 
 **Flourish:** Some Artifice talents are designated (flourish), granting you ways of modifying objects.
 [Fixer]
+[Fixer (Mender)]
 [Expensive Parts]
 [Rapid Crafter]
 [Fabrication Package]

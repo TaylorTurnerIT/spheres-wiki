@@ -1,7 +1,7 @@
 ---
 id: "particular-trencher"
 name: "Particular Trencher"
-tier: "advanced"
+tier: "base"
 tags: []
 ---
 

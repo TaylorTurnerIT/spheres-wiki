@@ -1,7 +1,7 @@
 ---
 id: "devastating-tricks"
 name: "Devastating Tricks"
-tier: "basic"
+tier: "advanced"
 tags: ["trick"]
 ---
 

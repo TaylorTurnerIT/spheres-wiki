@@ -1,7 +1,7 @@
 ---
 id: "underhanded-blades"
 name: "Underhanded Blades"
-tier: "basic"
+tier: "advanced"
 ---
 
 **Prerequisites:** Dual Wielding sphere.
