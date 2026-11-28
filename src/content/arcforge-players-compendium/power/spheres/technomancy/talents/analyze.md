@@ -1,0 +1,8 @@
+---
+id: "analyze"
+name: "Analyze"
+tier: basic
+tags: ["program"]
+---
+
+The sprite evaluates its host, searching for patterns and weaknesses. You gain an insight bonus on all skill checks attempted to interact with the host equal to 1/2 your caster level (minimum 1) for 1 minute. For a construct host, this could mean bonuses to Bluff and Acrobatics checks against the creature. For an item host, this could mean bonuses to Craft checks made to repair it or Disable Device checks to hack it.

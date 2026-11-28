@@ -23,6 +23,16 @@ function markerId(label: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+export function findBaseAbilityByMarker<T extends { id: string; name: string }>(
+  baseAbilities: T[],
+  segId: string,
+): T | undefined {
+  return (
+    baseAbilities.find((entry) => entry.id === segId) ??
+    baseAbilities.find((entry) => markerId(entry.name) === segId)
+  );
+}
+
 /**
  * Strips a trailing `*Source: Book*` line from a markdown body (V42).
  * Source attribution renders via metadata labels and sidebar callouts,
