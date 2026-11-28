@@ -96,6 +96,7 @@ For games that track detailed NPC statistics, the following guidelines can be us
 A retainer's base ability scores are determined by their profession. Ability scores increase at the normal rate (every 4 levels), which they typically apply to their highest score. Retainers gain feats at the normal rate; their first two feats are always spent on Skill Focus or similar feats that increase their primary and secondary skill modifiers (already factored into their listed skill modifiers). Starting at 5 Hit Dice, they gain feats normally, which they generally spend like NPCs of their profession.
 
 Retainers with NPC stat blocks (typically exceptional talents) use normal NPC stat blocks from sources such as the Pathfinder Roleplaying Game NPC Codex. If the standard retainer skill modifier is higher than the NPC's listed modifier, they use the higher value. They do not gain talents, ability score increases, or feats from being a retainer beyond those already listed in their stat blocks.
+
 ## Faction Talent Types
 
 Some talents have the (retainer) or (supply) tags, adding to your options with the corresponding package. A talent with both tags can be accessed with either package but does not provide its full benefits unless you have both packages.

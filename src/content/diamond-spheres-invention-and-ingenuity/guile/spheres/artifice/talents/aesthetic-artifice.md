@@ -21,7 +21,7 @@ Additionally, choose 1 + 1 skills per 10 ranks in Artistry (literature) or Craft
 
 - **Ink-proud [approach]:** You can reveal artworks applied to you as though it were a distinct trinket function (as per the Clear Interpretations talent).
 
-**Sonorous (flourish) (musical instruments) (Craft (musical instruments)):** The instrument grants a +2 circumstance bonus to Perform checks made to perform with the instrument, +1 per 5 ranks in Craft (musical instruments) you possess.–this bonus stacks with the circumstance bonus due to being masterwork.
+**Sonorous (flourish) (musical instruments) (Craft (musical instruments)):** The instrument grants a +2 circumstance bonus to Perform checks made to perform with the instrument, +1 per 5 ranks in Craft (musical instruments) you possess—this bonus stacks with the circumstance bonus due to being masterwork.
 
 Additionally, whenever the instrument is played, the area that it can be clearly heard is increased by 50% (this includes abilities such as a Performance sphere instrumental or an instrument-based bardic performance). You can also alter the instrument so that it sounds like a different instrument (such as making a lute sound like a guitar, or a keyboard sound like drums), although the qualities of the instrument (such as volume, pitch, method of playing) are unchanged.
 

@@ -23,8 +23,8 @@ tags:
   - **Sweet Herb:** The toxin also halves any hit point healing the affected creature receives. This lasts for an amount of rounds equal to your operative modifier.
   - **Tainted Herb:** If the affected creature succeeds their saving throw against this toxin, they must attempt an additional saving throw at the start of their next turn–if they fail this new saving throw, they are treated as if they had failed their initial saving throw against the toxin.
 
- - *You can only add one herb to a toxin.*
- - *If you possess the Pre-emptive Preparation Herbalism talent, you can reveal the plan as an immediate action when a creature is affected by one of your poisons (but before any saving throw is made), applying one of the above herb effects to it as if it were a twist.*
+  - *You can only add one herb to a toxin.*
+  - *If you possess the Pre-emptive Preparation Herbalism talent, you can reveal the plan as an immediate action when a creature is affected by one of your poisons (but before any saving throw is made), applying one of the above herb effects to it as if it were a twist.*
 
 - *Magical Preparation (Creation sphere, Herbalism sphere (herbal) package):* You can spend 1 spell point as a standard action to immediately gain a batch of herbs (which cannot include herbs gained from exceptional talents), which still counts towards your daily limit. You can spend +1 spell point when using this ability to also prepare a single concoction, spending any herb costs associated with it (which can include the batch of herbs created using this ability). You can choose to have the prepared concoction appear in the hands of a creature within your natural reach, or within the range of your create ability if you possess the Distant Creation talent.
 

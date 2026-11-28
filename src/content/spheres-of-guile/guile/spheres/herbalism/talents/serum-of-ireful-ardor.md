@@ -10,7 +10,7 @@ tags:
 
 **Cost:** 3 herbs or 2 spicy herbs
 
-This tincture grants the imbiber a +2 alchemical bonus to Strength-based ability checks and skill checks, increasing by +2 for every 5 ranks you possess in the associated skill. Additionally, the imbiber reduces any self-imposed penalties to their attack rolls or AC (such as when charging, raging, or using the Power Attack feat) by 1, +1 per 10 ranks in the associated skill you possess. This tincture lasts for 1 round per rank you possess in the associated skill
+This tincture grants the imbiber a +2 alchemical bonus to Strength-based ability checks and skill checks, increasing by +2 for every 5 ranks you possess in the associated skill. Additionally, the imbiber reduces any self-imposed penalties to their attack rolls or AC (such as when charging, raging, or using the Power Attack feat) by 1, +1 per 10 ranks in the associated skill you possess. This tincture lasts for 1 round per rank you possess in the associated skill.
 
 **Twists**
 

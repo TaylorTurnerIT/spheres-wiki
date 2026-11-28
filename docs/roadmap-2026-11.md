@@ -8,12 +8,11 @@ This roadmap organizes all remaining work on `main` after the October 2026 produ
 
 **Goal:** Eliminate Wikidot conversion residue, broken Markdown, and misclassified entries across all 6,253 content files.
 
-1. **Resolve remaining Guile LLM audit findings** ([guile-llm-markdown-audit-2026-11.md](./guile-llm-markdown-audit-2026-11.md))
-   - Remaining 5 high-severity fixes (`requisition.md` missing Resource Budgets table, `wreck-apparatus.md` 4-space code blocks, `precious-material-refinement.md` / `marvelous-material-refinement.md` lazy bullet continuations, `animist.md` unclosed parens).
-   - Batch-fix the 43 medium findings (9 Infiltration `**Target:**`/`**Disable Device DC:**` splits, 5 Faction retainer statblocks, 4 Navigation lazy bullet continuations, unbalanced parens, doubled words, `[DRS]`/`[approach]` residue).
-2. **Run parallel LLM Markdown sweeps on Might and Power**
-   - Reuse the 5-batch workflow pattern used for Guile across Might (24 spheres, ~1,400 files) and Power (23 spheres + classes/feats/traditions, ~3,600 files).
-   - Promote recurring mechanical patterns (such as 4-space indented prose blocks or `<INCLUDED-PAGE` tags) into permanent rules in `scripts/validate.mjs`.
+1. **Resolve LLM Markdown audit findings across all three systems (396 verified findings across 6,098 files)**
+   - **Guile** ([guile-llm-markdown-audit-2026-11.md](./guile-llm-markdown-audit-2026-11.md)): 102 findings across 1,084 files — 8 of 9 high-severity and 38 of 43 medium-severity findings are fixed on `content/guile-formatting-and-audits`. Remaining: verify and restore the missing Resource Budgets table in `requisition.md`, plus 4 medium and 50 low-severity polish items.
+   - **Might** ([might-llm-markdown-audit-2026-11.md](./might-llm-markdown-audit-2026-11.md)): 110 findings across 1,435 files — prioritize missing `Deadly Shot` base ability in `sniper.md`, inline `[Apoc]` / raw HTML `<sup>**Source:**</sup>` links, raw `<sup>Wiki Note</sup>` wrappers, and trailing `-----` rules.
+   - **Power** ([power-llm-markdown-audit-2026-11.md](./power-llm-markdown-audit-2026-11.md)): 184 findings (73 high, 78 medium, 33 low) across 3,579 files — prioritize embedded multi-section Wikidot blocks (`vigilant-gambler.md` `+++ Deck Feats`), stray `~~~~~` horizontal rules, inline book citation tags, and malformed tables/lists.
+   - Promote recurring mechanical patterns (`~~~~~`, `-----`, `+++ `, 4-space indented prose blocks) into permanent rules in `scripts/validate.mjs`.
 3. **Fix non-talent classification defects (`#41`, `#22`)**
    - `#22`: Remove or reclassify the duplicated Fallen Fey `Seasons` entry (exact duplicate of `fallen-fey-setting-application.md`).
    - `#41`: Re-inventory remaining rules prose and companion archetypes sitting in `talents/` (`familiar.md`, `distinct-kin.md`, `companion-details.md`, `keep-it-moving.md`, Death alignment subsections) and move them to overview/article/rules surfaces while preserving anchors.

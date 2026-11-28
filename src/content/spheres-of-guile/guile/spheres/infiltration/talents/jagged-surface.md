@@ -7,6 +7,7 @@ tags:
 ---
 
 **Target:** A contiguous section of surface with solid components or plants (such as a rock cliff or floor but not sand or snow) with an area of one to four 5-foot squares plus an additional 5-foot square per 5 ranks in an associated skill.
+
 **Disable Device DC:** 15 + surface’s hardness
 
 You sabotage to hinder a creature touching it. The sabotaged area becomes difficult terrain. Each time a creature touches the area (or spends a round fighting while touching the area), make an attack roll for the surface (attack bonus equal to your ranks in the associated skill + your operative ability modifier) against the creature. For this attack, the creature’s shield, armor, and deflection bonuses do not count.
