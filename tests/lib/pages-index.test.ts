@@ -1,0 +1,224 @@
+import { describe, expect, it } from "vitest";
+import { SYSTEMS } from "../../src/config/site";
+import {
+  buildPagesIndex,
+  classifyArticleTopic,
+} from "../../src/lib/pagesIndex";
+import type { ArticleEntry, BookMeta, ClassEntry } from "../../src/lib/types";
+
+function makeArticle(
+  id: string,
+  system: string | undefined,
+  name: string,
+  sourceBook = "core-book",
+): ArticleEntry {
+  return {
+    type: "article",
+    id,
+    system,
+    name,
+    sourceBook,
+    tags: [],
+  };
+}
+
+function makeClass(
+  id: string,
+  system: string,
+  name: string,
+  isPrestige = false,
+  sourceBook = "core-book",
+): ClassEntry {
+  return {
+    type: "class",
+    id,
+    system,
+    name,
+    sourceBook,
+    tags: [],
+    isPrestige,
+  };
+}
+
+describe("classifyArticleTopic", () => {
+  it("maps each article pattern into its expected topic bucket", () => {
+    expect(
+      classifyArticleTopic("wild-magic-alteration", "Alteration Wild Magic"),
+    ).toBe("wild-magic");
+    expect(
+      classifyArticleTopic("using-spheres-of-power", "Using Spheres of Power"),
+    ).toBe("getting-started");
+    expect(
+      classifyArticleTopic("using-tinker-sphere", "Using the Tinker Sphere"),
+    ).toBe("getting-started");
+    expect(classifyArticleTopic("tinker-traditions", "Tinker Traditions")).toBe(
+      "getting-started",
+    );
+    expect(classifyArticleTopic("weapons-part-2", "Weapons (Part 2)")).toBe(
+      "equipment",
+    );
+    expect(classifyArticleTopic("sphere-bestiary", "Sphere Bestiary")).toBe(
+      "bestiary",
+    );
+    expect(classifyArticleTopic("cleric-domains", "Cleric Domains")).toBe(
+      "class-options",
+    );
+    expect(classifyArticleTopic("spellcrafting", "Spellcrafting")).toBe(
+      "rules",
+    );
+    expect(
+      classifyArticleTopic(
+        "bb-code-profile-template",
+        "BB Code Profile Template",
+      ),
+    ).toBe("other");
+  });
+});
+
+describe("buildPagesIndex", () => {
+  it("resolves canonical overrides, excludes internal/non-live articles, and separates prestige classes", () => {
+    const bookMetaMap = new Map<string, BookMeta>([
+      [
+        "core-book",
+        {
+          slug: "core-book",
+          title: "Core Book",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2020-01-01",
+        },
+      ],
+    ]);
+
+    const articleMap = new Map<string, ArticleEntry>([
+      [
+        "power:using-spheres-of-power",
+        makeArticle(
+          "using-spheres-of-power",
+          "power",
+          "Using Spheres of Power",
+        ),
+      ],
+      [
+        "power:how-to-build-spherecaster",
+        makeArticle(
+          "how-to-build-spherecaster",
+          "power",
+          "How to Build a Spherecaster",
+        ),
+      ],
+      [
+        "power:casting-traditions",
+        makeArticle("casting-traditions", "power", "Casting Traditions"),
+      ],
+      [
+        "power:spellcrafting",
+        makeArticle("spellcrafting", "power", "Spellcrafting"),
+      ],
+      [
+        "power:rules",
+        makeArticle("rules", "power", "Casting Traditions Rules"),
+      ],
+      [
+        "power:standard-traditions",
+        makeArticle("standard-traditions", "power", "Standard Traditions"),
+      ],
+      [
+        "power:custom-traditions",
+        makeArticle("custom-traditions", "power", "Custom Traditions"),
+      ],
+      [
+        "power:general-drawbacks",
+        makeArticle("general-drawbacks", "power", "General Drawbacks"),
+      ],
+      [
+        "power:sphere-drawbacks",
+        makeArticle("sphere-drawbacks", "power", "Sphere-Specific Drawbacks"),
+      ],
+      ["power:boons", makeArticle("boons", "power", "Boons")],
+      [
+        "might:adventuring-gear",
+        makeArticle("adventuring-gear", "might", "Adventuring Gear"),
+      ],
+      ["guile:skill-rules", makeArticle("skill-rules", "guile", "Skill Rules")],
+      ["champions:oaths", makeArticle("oaths", "champions", "Oaths")],
+      [
+        "champions:bb-code-profile-template",
+        makeArticle(
+          "bb-code-profile-template",
+          "champions",
+          "BB Code Profile Template",
+        ),
+      ],
+      [":about", makeArticle("about", undefined, "About")],
+      [
+        "akashic:veilweaving-rules",
+        makeArticle("veilweaving-rules", "akashic", "Veilweaving Rules"),
+      ],
+    ]);
+
+    const classMap = new Map<string, ClassEntry>([
+      ["power:incanter", makeClass("incanter", "power", "Incanter", false)],
+      ["power:bokor", makeClass("bokor", "power", "Bokor", true)],
+      [
+        "might:aeronaut-captain",
+        makeClass("aeronaut-captain", "might", "Aeronaut Captain", true),
+      ],
+      ["pf1e:wizard", makeClass("wizard", "pf1e", "Wizard", true)],
+    ]);
+
+    const result = buildPagesIndex({ articleMap, classMap, bookMetaMap });
+
+    expect(result.articleCount).toBe(8);
+    expect(result.prestigeCount).toBe(2);
+    expect(result.totalCount).toBe(10);
+
+    const byId = new Map(
+      result.entries.map((entry) => [`${entry.system}/${entry.id}`, entry]),
+    );
+    expect(byId.get("power/using-spheres-of-power")?.href).toBe(
+      "/power/using-spheres-of-power/",
+    );
+    expect(byId.get("power/how-to-build-spherecaster")?.href).toBe(
+      "/power/how-to-build-spherecaster/",
+    );
+    expect(byId.get("power/casting-traditions")?.href).toBe(
+      "/power/casting-traditions/",
+    );
+    expect(byId.get("power/spellcrafting")?.href).toBe(
+      "/power/articles/spellcrafting/",
+    );
+    expect(byId.get("power/bokor")?.href).toBe("/power/classes/bokor/");
+    expect(byId.get("power/bokor")?.kind).toBe("prestige-class");
+
+    for (const excluded of [
+      "power/rules",
+      "power/standard-traditions",
+      "power/custom-traditions",
+      "power/general-drawbacks",
+      "power/sphere-drawbacks",
+      "power/boons",
+      "undefined/about",
+      "akashic/veilweaving-rules",
+      "power/incanter",
+      "pf1e/wizard",
+    ]) {
+      expect(byId.has(excluded)).toBe(false);
+    }
+
+    expect(result.sections.map((section) => section.id)).toEqual([
+      ...Object.keys(SYSTEMS),
+      "prestige-classes",
+    ]);
+
+    const prestigeSection = result.sections.find(
+      (s) => s.id === "prestige-classes",
+    );
+    expect(prestigeSection?.topics[0]?.entries.map((e) => e.name)).toEqual([
+      "Aeronaut Captain",
+      "Bokor",
+    ]);
+
+    const names = result.entries.map((entry) => entry.name);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  });
+});
