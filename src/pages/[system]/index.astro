@@ -155,6 +155,26 @@ const cards = [
   { title: content.card2Title, desc: content.card2Desc, href: content.card2Href },
   { title: content.card3Title, desc: content.card3Desc, href: content.card3Href },
 ];
+
+const quickLinksBySystem: Record<string, Array<{ href: string; label: string }>> = {
+  might: [
+    { href: "/pages/#might", label: "All Spheres of Might pages" },
+    { href: "/feats/", label: "Browse all feats" },
+    { href: "/archetypes/", label: "Browse all archetypes" },
+  ],
+  guile: [
+    { href: "/pages/#guile", label: "All Spheres of Guile pages" },
+    { href: "/feats/", label: "Browse all feats" },
+    { href: "/archetypes/", label: "Browse all archetypes" },
+  ],
+  champions: [
+    { href: "/pages/#champions", label: "All Champions pages" },
+    { href: "/pages/#prestige-classes", label: "Prestige Classes" },
+    { href: "/feats/", label: "Browse all feats" },
+    { href: "/archetypes/", label: "Browse all archetypes" },
+  ],
+};
+const systemQuickLinks = quickLinksBySystem[system];
 ---
 <!-- fallow-ignore-next-line complexity -->
 <WikiPage title={`${sysConfig.label} — Spheres Wiki`} description={sysConfig.description} activeNamespace={system} pagefindIgnore={true}>
@@ -286,25 +306,19 @@ const cards = [
                 <li><a href={url("/power/casting-traditions/")}>Casting Traditions</a></li>
                 <li><a href={url("/power/using-spheres-of-power/#stacking-oaths")}>Stacking Oaths</a></li>
                 <li><a href={url("/power/articles/about-advanced-magic/#wild-magic")}>Wild Magic</a></li>
+                <li><a href={url("/pages/#power")}>All Spheres of Power pages</a></li>
               </ul>
             </div>
           </>
         )}
 
-        {system === 'might' && (
+        {systemQuickLinks && (
           <div class="quick-links-group">
             <h3 class="quick-links-heading">Rules</h3>
             <ul class="quick-links-list">
-              <li><a href={url("/might/")}>Browse Spheres of Might</a></li>
-            </ul>
-          </div>
-        )}
-
-        {system === 'guile' && (
-          <div class="quick-links-group">
-            <h3 class="quick-links-heading">Rules</h3>
-            <ul class="quick-links-list">
-              <li><a href={url("/guile/")}>Browse Spheres of Guile</a></li>
+              {systemQuickLinks.map((item) => (
+                <li><a href={url(item.href)}>{item.label}</a></li>
+              ))}
             </ul>
           </div>
         )}
