@@ -1,0 +1,375 @@
+---
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import CollapsibleSectionHeading from "@/components/CollapsibleSectionHeading.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { SYSTEMS } from "@/config/site";
+import WikiPage from "@/layouts/WikiPage.astro";
+import { buildPagesIndex, TOPIC_META } from "@/lib/pagesIndex";
+import { resolveEntries } from "@/lib/resolveEntries";
+import { systemCssKey } from "@/lib/systems";
+import { url } from "@/lib/url";
+
+const { articleMap, classMap, bookMetaMap } = await resolveEntries();
+const {
+  sections,
+  articleCount,
+  prestigeCount,
+  totalCount,
+  activeTopics,
+} = buildPagesIndex({ articleMap, classMap, bookMetaMap });
+
+const activeTopicIds = new Set(activeTopics.map((topic) => topic.id));
+const topicFilters = TOPIC_META.filter((topic) => activeTopicIds.has(topic.id));
+
+const systemFilters = [
+  { id: "all", label: "All Systems", cssKey: "" },
+  ...Object.entries(SYSTEMS).map(([id, sys]) => ({
+    id,
+    label: sys.label,
+    cssKey: systemCssKey(id),
+  })),
+  { id: "prestige-classes", label: "Prestige Classes", cssKey: "" },
+];
+
+const otherIndexes = [
+  { label: "Archetypes", href: "/archetypes/" },
+  { label: "Feats", href: "/feats/" },
+  { label: "Tags", href: "/tags/" },
+  { label: "Store", href: "/store/" },
+  { label: "Casting Traditions", href: "/power/casting-traditions/" },
+];
+
+const description =
+  "Browse every live Spheres rules article, subsystem guide, wild magic table, equipment list, and prestige class across Power, Might, Guile, and Champions.";
+---
+
+<WikiPage title="All Pages — Spheres Wiki" description={description} pagefindIgnore={true}>
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "All Pages" }]} />
+
+  <h1 class="page-title" id="overview">All Pages</h1>
+  <hr class="page-title-rule" />
+
+  <div class="pages-index" data-pages-index>
+    <p class="pages-intro">
+      {totalCount} pages indexed — {articleCount} rules &amp; reference articles and {prestigeCount} prestige classes.
+    </p>
+
+    <div class="pages-other-indexes" aria-label="Other indexes">
+      <span class="eyebrow">Other Indexes</span>
+      <div class="pages-other-links">
+        {otherIndexes.map((item) => (
+          <a href={url(item.href)} class="btn" data-astro-prefetch="hover">{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <div class="pages-controls">
+      <div class="pages-search-row">
+        <label class="eyebrow" for="pages-search-input">Filter</label>
+        <input
+          type="search"
+          id="pages-search-input"
+          class="pages-search-input"
+          placeholder="Search titles, books, topics, or systems…"
+          autocomplete="off"
+        />
+        <div class="pages-collapse-actions">
+          <button type="button" id="pages-expand-all" class="btn">Expand all</button>
+          <button type="button" id="pages-collapse-all" class="btn">Collapse all</button>
+        </div>
+      </div>
+
+      <div class="pages-filter-group" role="group" aria-label="Filter by system">
+        <span class="eyebrow">System</span>
+        <div class="pages-filter-buttons">
+          {systemFilters.map((filter) => (
+            <button
+              type="button"
+              class:list={["btn", "pages-filter-btn", filter.cssKey, filter.id === "all" && "btn--solid"]}
+              data-pages-system-filter={filter.id}
+              aria-pressed={filter.id === "all" ? "true" : "false"}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="pages-filter-group" role="group" aria-label="Filter by topic">
+        <span class="eyebrow">Topic</span>
+        <div class="pages-filter-buttons">
+          <button
+            type="button"
+            class="btn btn--solid pages-filter-btn"
+            data-pages-topic-filter="all"
+            aria-pressed="true"
+          >
+            All Topics
+          </button>
+          {topicFilters.map((topic) => (
+            <button
+              type="button"
+              class="btn pages-filter-btn"
+              data-pages-topic-filter={topic.id}
+              aria-pressed="false"
+            >
+              {topic.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p class="pages-status" id="pages-filter-status" aria-live="polite">
+        Showing {totalCount} of {totalCount} pages
+      </p>
+    </div>
+
+    <div id="pages-empty" class="pages-empty" hidden>
+      <p>No pages match your current filters.</p>
+      <button type="button" id="pages-reset-btn" class="btn">Reset filters</button>
+    </div>
+
+    {sections.map((section) => (
+      <section id={section.id} class="pages-section" data-pages-section={section.id}>
+        <SectionHeading
+          label={`${section.label} (${section.count})`}
+          labelClass={section.cssKey || undefined}
+        />
+
+        {section.topics.map((topic) => {
+          const groupId = `pages-${section.id}-${topic.topicId}`;
+          const listId = `${groupId}-list`;
+          return (
+            <div class="pages-topic-group">
+              <CollapsibleSectionHeading
+                label={`${topic.label} (${topic.entries.length})`}
+                id={groupId}
+                controls={listId}
+                dataKey="groupId"
+                dataValue={groupId}
+                class="pages-topic-toggle"
+                labelClass={section.cssKey || undefined}
+              />
+
+              <div class="pages-list" id={listId} aria-hidden="false">
+                {topic.entries.map((entry) => (
+                  <div
+                    class="pages-row"
+                    data-pages-row
+                    data-system={entry.system}
+                    data-section={section.id}
+                    data-topic={entry.topicId}
+                    data-search={entry.searchText}
+                  >
+                    <a
+                      href={url(entry.href)}
+                      class:list={["pages-link", entry.cssKey]}
+                      data-astro-prefetch="hover"
+                    >
+                      {entry.name}
+                    </a>
+                    {section.id === "prestige-classes" && (
+                      <span class:list={["sys-pill", "pages-sys-pill", entry.cssKey]}>
+                        {SYSTEMS[entry.system]?.label ?? entry.system}
+                      </span>
+                    )}
+                    <span class="pages-source">{entry.bookTitle}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+    ))}
+  </div>
+</WikiPage>
+
+<script>
+  import "@/lib/pagesIndexClient";
+</script>
+
+<style>
+  .pages-index {
+    max-width: 820px;
+  }
+
+  .pages-intro {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    margin-bottom: 12px;
+  }
+
+  .pages-other-indexes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+  }
+
+  .pages-other-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pages-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--clr-surface);
+    border: 0.5px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .pages-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .pages-search-input {
+    flex: 1 1 240px;
+    min-width: 0;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 7px 11px;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--clr-text);
+  }
+
+  .pages-search-input:focus {
+    outline: none;
+    border-color: var(--clr-active);
+  }
+
+  .pages-collapse-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .pages-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+  }
+
+  .pages-filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pages-filter-btn.btn--solid {
+    background: var(--clr-ns, var(--clr-active));
+    border-color: var(--clr-ns, var(--clr-active));
+  }
+
+  .pages-filter-btn.btn--solid:hover {
+    background: var(--clr-ns, var(--clr-active));
+    border-color: var(--clr-ns, var(--clr-active));
+  }
+
+  .pages-status {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    margin: 0;
+  }
+
+  .pages-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--clr-muted);
+    border: 0.5px solid var(--clr-border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .pages-empty[hidden] {
+    display: none;
+  }
+
+  .pages-empty p {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+
+  .pages-section {
+    margin-top: 24px;
+  }
+
+  .pages-topic-group {
+    margin-bottom: 6px;
+  }
+
+  .pages-list {
+    transition: max-height 0.25s ease, overflow 0.25s ease;
+    overflow: visible;
+  }
+
+  .pages-list[aria-hidden="true"] {
+    max-height: 0 !important;
+    overflow: hidden;
+  }
+
+  .pages-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 12px;
+    border-bottom: 0.5px solid var(--clr-border);
+  }
+
+  .pages-row[hidden] {
+    display: none;
+  }
+
+  .pages-row:last-child {
+    border-bottom: none;
+  }
+
+  .pages-link {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--clr-ns, var(--clr-text));
+  }
+
+  .pages-link:hover {
+    text-decoration: underline;
+  }
+
+  .pages-sys-pill {
+    flex-shrink: 0;
+  }
+
+  .pages-source {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  @media (max-width: 600px) {
+    .pages-row {
+      flex-wrap: wrap;
+    }
+    .pages-source {
+      margin-left: 0;
+      text-align: left;
+      width: 100%;
+    }
+  }
+</style>
