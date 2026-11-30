@@ -178,9 +178,17 @@ function applyPagesFilters(dom: PagesIndexDom, state: PagesIndexState): void {
   updateStatus(dom, visibleCount);
 }
 
+function isToggleNeeded(btn: HTMLButtonElement, expand: boolean): boolean {
+  const group = btn.closest<HTMLElement>(".pages-topic-group");
+  if (group?.hidden) return false;
+  return btn.getAttribute("aria-expanded") !== String(expand);
+}
+
 function setAllGroupsExpanded(dom: PagesIndexDom, expand: boolean): void {
   for (const { btn, list } of dom.toggles) {
-    setCollapsibleState(btn, list, expand);
+    if (isToggleNeeded(btn, expand)) {
+      setCollapsibleState(btn, list, expand);
+    }
   }
 }
 
