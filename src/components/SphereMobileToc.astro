@@ -5,10 +5,9 @@ interface Props {
   orderedBase: Array<{ id: string; name: string }>;
   groups: TocGroup[];
   showWorkbench: boolean;
-  hasSections: boolean;
 }
 
-const { orderedBase, groups, showWorkbench, hasSections } = Astro.props;
+const { orderedBase, groups, showWorkbench } = Astro.props;
 const sectionCount =
   groups.reduce((acc, group) => acc + group.categories.length, 0) + 1;
 ---
@@ -22,19 +21,7 @@ const sectionCount =
     <span class="sphere-mobile-toc-count">{sectionCount} sections</span>
   </summary>
   <div class="sphere-mobile-toc-body">
-    <div class="sphere-mobile-toc-toprow">
-      <a href="#overview" class="sphere-mobile-toc-link">Overview</a>
-      {hasSections && (
-        <button
-          data-toggle-all-sections
-          type="button"
-          class="toc-action-btn"
-          aria-pressed="false"
-        >
-          Collapse all
-        </button>
-      )}
-    </div>
+    <a href="#overview" class="sphere-mobile-toc-link">Overview</a>
     {orderedBase.length > 0 && (
       <div class="sphere-mobile-toc-sub">
         {orderedBase.map((item) => (
@@ -51,7 +38,6 @@ const sectionCount =
         {group.categories.map((cat) => (
           <a href={`#${cat.id}`} class="sphere-mobile-toc-link">
             <span>{cat.label}</span>
-            <span class="sphere-mobile-toc-cat-count">{cat.meta}</span>
           </a>
         ))}
       </div>

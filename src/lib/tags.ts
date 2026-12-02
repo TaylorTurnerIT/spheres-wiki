@@ -54,6 +54,12 @@ function getEntryTypeAndTierTags(entry: AnyEntry): string[] {
   ) {
     tags.push(entry.tier);
   }
+  if (
+    entry.type === "drawback" &&
+    (entry.drawbackKind === "sphere" || entry.drawbackKind === "dual-sphere")
+  ) {
+    tags.push("sphere-specific-drawback");
+  }
   return tags;
 }
 
@@ -70,6 +76,9 @@ function get3ppTag(
 // universal pairing (works with any second sphere) and still counts as
 // dual-sphere — it just doesn't get a concrete {sphere}-sphere identity tag.
 function hasDualSphereField(entry: AnyEntry): boolean {
+  if (entry.type === "drawback" && entry.drawbackKind === "dual-sphere") {
+    return true;
+  }
   return (
     "dualSphere" in entry && entry.dualSphere != null && entry.dualSphere !== ""
   );

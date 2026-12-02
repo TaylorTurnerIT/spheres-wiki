@@ -3,11 +3,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   advancedTierLabel,
+  buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
   buildSphereFilterFacets,
   buildSphereInventorySummary,
   buildSphereMetaDescription,
-  collectPairedSpheres,
+  collectDualSpheres,
   collectSphereDrawbacks,
 } from "../../src/lib/spherePage";
 import {
@@ -122,6 +123,17 @@ const tags = new Map<string, TagEntry>([
       label: "Has Prerequisites",
       priority: -6,
       description: "This entry lists prerequisites.",
+      sourceBook: "__built-in__",
+    },
+  ],
+  [
+    "sphere-specific-drawback",
+    {
+      type: "tag",
+      id: "sphere-specific-drawback",
+      label: "Sphere-Specific Drawback",
+      priority: -10,
+      description: "A sphere-specific casting drawback.",
       sourceBook: "__built-in__",
     },
   ],
@@ -282,7 +294,7 @@ describe("spherePage data helpers", () => {
     );
   });
 
-  it("collects paired spheres and Power sphere drawbacks cleanly", () => {
+  it("collects dual-spheres and Power sphere drawbacks cleanly", () => {
     const sphereMap = new Map<string, SphereEntry>([
       ["power:alteration", alterationSphere],
       ["power:destruction", destructionSphere],
@@ -309,9 +321,16 @@ describe("spherePage data helpers", () => {
         tags: [],
       },
     ];
-    expect(
-      collectPairedSpheres([], feats, sphereMap, alterationSphere),
-    ).toEqual([{ id: "destruction", name: "Destruction", count: 1 }]);
+    expect(collectDualSpheres([], feats, sphereMap, alterationSphere)).toEqual([
+      {
+        id: "destruction",
+        name: "Destruction",
+        icon: "destruction",
+        entries: [
+          { id: "blast-shift", name: "Blast Shift", href: "#blast-shift" },
+        ],
+      },
+    ]);
 
     const drawbacks = new Map<string, DrawbackEntry>([
       [
@@ -357,12 +376,38 @@ describe("spherePage data helpers", () => {
       ],
     ]);
 
-    expect(collectSphereDrawbacks(drawbacks, "power", "alteration")).toEqual([
+    const collected = collectSphereDrawbacks(drawbacks, "power", "alteration");
+    expect(collected.map((d) => ({ id: d.id, name: d.name }))).toEqual([
       { id: "dual-one", name: "Alpha Dual" },
       { id: "lycanthropic", name: "Lycanthropic" },
     ]);
     expect(collectSphereDrawbacks(drawbacks, "might", "alteration")).toEqual(
       [],
+    );
+
+    const renderedDrawbacks = buildRenderedSphereDrawbacks(
+      collected,
+      new Map([
+        ["dual-one", "DUAL_CONTENT"],
+        ["lycanthropic", "LYCAN_CONTENT"],
+      ]),
+      books,
+      tags,
+    );
+    expect(renderedDrawbacks[0]).toMatchObject({
+      id: "dual-one",
+      anchorId: "drawback-dual-one",
+      name: "Alpha Dual",
+      sourceBookTitle: "Ultimate Spheres of Power",
+      Content: "DUAL_CONTENT",
+    });
+    expect(renderedDrawbacks[0].tagIds).toEqual([
+      "sphere-specific-drawback",
+      "dual-sphere",
+    ]);
+    expect(renderedDrawbacks[1].tagIds).toEqual(["sphere-specific-drawback"]);
+    expect(renderedDrawbacks[0].href).toContain(
+      "/power/casting-traditions/#dual-one",
     );
   });
 
@@ -455,7 +500,6 @@ function mountSphereFixture(): void {
       </select>
       <details class="sphere-mobile-toc" open>
         <summary>On this page</summary>
-        <button data-toggle-all-sections type="button">Collapse all</button>
         <a href="#aberrant-body">Aberrant Body</a>
       </details>
       <section class="sphere-workbench" id="sphere-catalog">
@@ -477,8 +521,8 @@ function mountSphereFixture(): void {
           <option value="ultimate-spheres-of-power">Ultimate Spheres of Power</option>
           <option value="alienists-handbook">The Alienist's Handbook</option>
         </select>
+        <span id="sphere-filter-status" class="sr-only"></span>
         <div id="sphere-filter-active-bar" hidden>
-          <span id="sphere-filter-status"></span>
           <button id="sphere-filter-reset" type="button">Reset filters</button>
         </div>
       </section>
@@ -490,7 +534,6 @@ function mountSphereFixture(): void {
           <div class="section-block" id="block-body">
             <button type="button" class="section-heading-toggle" aria-expanded="true" data-cat-id="body-talents">
               <span class="section-heading-text" id="body-talents">Body Talents</span>
-              <span data-section-count="body-talents">2</span>
             </button>
             <div class="section-entries" id="body-talents-entries" aria-hidden="false">
               <details class="entry-card-block entry-card--collapsible" id="aberrant-body" open data-sphere-catalog-card data-entry-tier="basic" data-entry-tags="body" data-entry-book="ultimate-spheres-of-power">
@@ -517,7 +560,6 @@ function mountSphereFixture(): void {
           <div class="section-block" id="block-feats">
             <button type="button" class="section-heading-toggle" aria-expanded="true" data-cat-id="dual-feats">
               <span class="section-heading-text" id="dual-feats">Dual Sphere Feats</span>
-              <span data-section-count="dual-feats">1</span>
             </button>
             <div class="section-entries" id="dual-feats-entries" aria-hidden="false">
               <details class="entry-card-block entry-card--collapsible" id="explosive-shape" open data-sphere-catalog-card data-entry-tier="feat" data-entry-tags="dual-sphere" data-entry-book="alienists-handbook">
@@ -530,18 +572,39 @@ function mountSphereFixture(): void {
           </div>
         </div>
       </div>
-      <nav class="toc">
-        <div class="toc-header">
-          <p class="toc-title">On This Page</p>
-          <button id="toggle-all-sections" data-toggle-all-sections type="button">Collapse all</button>
+      <div class="sphere-related" data-sphere-related>
+        <div class="section-group" id="group-related">
+          <div class="section-block" id="block-drawbacks">
+            <button type="button" class="section-heading-toggle" aria-expanded="true" data-cat-id="sphere-drawbacks">
+              <span class="section-heading-text" id="sphere-drawbacks">Sphere Drawbacks</span>
+            </button>
+            <div class="section-entries" id="sphere-drawbacks-entries" aria-hidden="false">
+              <details class="entry-card-block entry-card--collapsible" id="drawback-lycanthropic">
+                <summary>Lycanthropic</summary>
+                <div class="entry-card-body">
+                  <div class="entry-description">Shapeshift yourself only.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="section-block" id="block-dual-spheres">
+            <button type="button" class="section-heading-toggle" aria-expanded="true" data-cat-id="dual-spheres">
+              <span class="section-heading-text" id="dual-spheres">Dual-Spheres</span>
+            </button>
+            <div class="section-entries" id="dual-spheres-entries" aria-hidden="false">
+              <a id="dual-jump-explosive" href="#explosive-shape">Explosive Shape</a>
+            </div>
+          </div>
         </div>
+      </div>
+      <nav class="toc">
+        <p class="toc-title">On This Page</p>
         <ul class="toc-list">
           <li class="toc-group" id="toc-group-talents">
             <ul class="toc-group-categories">
               <li class="toc-category" data-toc-section="body-talents">
                 <a href="#body-talents" class="toc-cat-link">
                   <span>Body Talents</span>
-                  <span class="toc-cat-level">2</span>
                 </a>
                 <div class="toc-sub-list"><div class="toc-sub-inner">
                   <a href="#aberrant-body" data-toc-item="aberrant-body">Aberrant Body</a>
@@ -555,11 +618,27 @@ function mountSphereFixture(): void {
               <li class="toc-category" data-toc-section="dual-feats">
                 <a href="#dual-feats" class="toc-cat-link">
                   <span>Dual Sphere Feats</span>
-                  <span class="toc-cat-level">1</span>
                 </a>
                 <div class="toc-sub-list"><div class="toc-sub-inner">
                   <a href="#explosive-shape" data-toc-item="explosive-shape">Explosive Shape</a>
                 </div></div>
+              </li>
+            </ul>
+          </li>
+          <li class="toc-group" id="toc-group-related">
+            <ul class="toc-group-categories">
+              <li class="toc-category" data-toc-section="sphere-drawbacks">
+                <a href="#sphere-drawbacks" class="toc-cat-link">
+                  <span>Sphere Drawbacks</span>
+                </a>
+                <div class="toc-sub-list"><div class="toc-sub-inner">
+                  <a href="#drawback-lycanthropic" data-toc-item="drawback-lycanthropic">Lycanthropic</a>
+                </div></div>
+              </li>
+              <li class="toc-category" data-toc-section="dual-spheres">
+                <a href="#dual-spheres" class="toc-cat-link">
+                  <span>Dual-Spheres</span>
+                </a>
               </li>
             </ul>
           </li>
@@ -632,8 +711,23 @@ describe("spherePageClient interactions", () => {
     expect(
       (document.getElementById("toc-group-feats") as HTMLElement).hidden,
     ).toBe(true);
-    expect(status.textContent).toBe("Showing 1 of 3");
+    expect(
+      (document.getElementById("group-related") as HTMLElement).hidden,
+    ).toBe(false);
+    expect(
+      (document.getElementById("toc-group-related") as HTMLElement).hidden,
+    ).toBe(false);
+    expect(status.textContent).toBe("1 of 3 entries match");
     expect(window.location.search).toBe("?q=acid");
+
+    // Clicking a Dual-Sphere link to a filtered-out card clears filters and reveals it
+    (
+      document.getElementById("dual-jump-explosive") as HTMLAnchorElement
+    ).click();
+    expect(
+      (document.getElementById("explosive-shape") as HTMLElement).hidden,
+    ).toBe(false);
+    expect(activeBar.hidden).toBe(true);
   });
 
   it("shows empty state for unmatched queries and resets cleanly", () => {
@@ -641,22 +735,31 @@ describe("spherePageClient interactions", () => {
     const search = document.getElementById(
       "sphere-filter-search",
     ) as HTMLInputElement;
-    const activeBar = document.getElementById("sphere-filter-active-bar");
-    const reset = document.getElementById("sphere-filter-reset");
-    const empty = document.getElementById("sphere-filter-empty");
+    const activeBar = document.getElementById(
+      "sphere-filter-active-bar",
+    ) as HTMLElement;
+    const reset = document.getElementById(
+      "sphere-filter-reset",
+    ) as HTMLButtonElement;
+    const empty = document.getElementById("sphere-filter-empty") as HTMLElement;
 
     search.value = "nonexistent-xyz";
     search.dispatchEvent(new Event("input"));
-    expect(empty?.hidden).toBe(false);
-    expect(document.getElementById("sphere-filter-status")?.textContent).toBe(
-      "Showing 0 of 3",
-    );
+    expect(empty.hidden).toBe(false);
+    expect(
+      (document.getElementById("sphere-filter-status") as HTMLElement)
+        .textContent,
+    ).toBe("0 of 3 entries match");
 
-    reset?.click();
-    expect(empty?.hidden).toBe(true);
-    expect(activeBar?.hidden).toBe(true);
-    expect(document.getElementById("cosmic-body")?.hidden).toBe(false);
-    expect(document.getElementById("group-feats")?.hidden).toBe(false);
+    reset.click();
+    expect(empty.hidden).toBe(true);
+    expect(activeBar.hidden).toBe(true);
+    expect((document.getElementById("cosmic-body") as HTMLElement).hidden).toBe(
+      false,
+    );
+    expect((document.getElementById("group-feats") as HTMLElement).hidden).toBe(
+      false,
+    );
     expect(window.location.search).toBe("");
   });
 
@@ -700,7 +803,7 @@ describe("spherePageClient interactions", () => {
     expect(document.getElementById("aberrant-body")?.hidden).toBe(true);
   });
 
-  it("keeps relocated Collapse all synced across desktop + mobile, opens hash details, and copies links", () => {
+  it("expands collapsed sections and cards on anchor jumps, and copies links and text", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -708,24 +811,16 @@ describe("spherePageClient interactions", () => {
     });
 
     initializeSpherePage();
-    const desktopToggleAll = document.getElementById(
-      "toggle-all-sections",
-    ) as HTMLButtonElement;
-    const allToggleAllBtns = Array.from(
-      document.querySelectorAll<HTMLButtonElement>(
-        "[data-toggle-all-sections]",
-      ),
-    );
     const toggles = Array.from(
       document.querySelectorAll<HTMLButtonElement>(".section-heading-toggle"),
     );
     const card = document.getElementById("aberrant-body") as HTMLDetailsElement;
     card.open = false;
 
-    // Manually collapse all categories -> both Collapse all buttons update to Expand all
+    // Collapse all categories individually
     for (const btn of toggles) btn.click();
-    for (const btn of allToggleAllBtns) {
-      expect(btn.textContent?.trim()).toBe("Expand all");
+    for (const btn of toggles) {
+      expect(btn.getAttribute("aria-expanded")).toBe("false");
     }
 
     // Clicking an anchor inside mobile TOC opens collapsed section + collapsed details card
@@ -738,7 +833,27 @@ describe("spherePageClient interactions", () => {
     expect(
       document.querySelector<HTMLDetailsElement>(".sphere-mobile-toc")?.open,
     ).toBe(false);
-    expect(desktopToggleAll.textContent?.trim()).toBe("Collapse all");
+
+    // Clicking a TOC link to a collapsed drawback opens both its section and <details> card
+    const drawbackLink = document.querySelector(
+      '[data-toc-item="drawback-lycanthropic"]',
+    ) as HTMLAnchorElement;
+    drawbackLink.click();
+    expect(
+      (document.getElementById("drawback-lycanthropic") as HTMLDetailsElement)
+        .open,
+    ).toBe(true);
+
+    // Clicking a collapsed section heading anchor expands that section
+    const dualToggle = document.querySelector(
+      '[data-cat-id="dual-spheres"]',
+    ) as HTMLButtonElement;
+    expect(dualToggle.getAttribute("aria-expanded")).toBe("false");
+    const dualTocLink = document.querySelector(
+      'a[href="#dual-spheres"]',
+    ) as HTMLAnchorElement;
+    dualTocLink.click();
+    expect(dualToggle.getAttribute("aria-expanded")).toBe("true");
 
     // Copy link button copies URL, updates hash, swaps icon to checkmark
     const copyLinkBtn = document.querySelector(
@@ -791,9 +906,10 @@ describe("spherePageClient interactions", () => {
     ) as HTMLInputElement;
     search.value = "acid";
     search.dispatchEvent(new Event("input"));
-    expect(document.getElementById("sphere-filter-status")?.textContent).toBe(
-      "Showing 1 of 2",
-    );
+    expect(
+      (document.getElementById("sphere-filter-status") as HTMLElement)
+        .textContent,
+    ).toBe("1 of 2 entries match");
 
     const focusSpy = vi.spyOn(search, "focus");
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "/" }));

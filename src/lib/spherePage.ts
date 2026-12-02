@@ -40,15 +40,28 @@ export interface SphereFilterFacets {
   bookOptions: SphereFilterOption[];
 }
 
-export interface PairedSphereLink {
+export interface DualSphereEntryLink {
   id: string;
   name: string;
-  count: number;
+  href: string;
 }
 
-export interface SphereDrawbackLink {
+export interface DualSphereGroup {
   id: string;
   name: string;
+  icon: string;
+  entries: DualSphereEntryLink[];
+}
+
+export interface RenderedSphereDrawback {
+  id: string;
+  anchorId: string;
+  name: string;
+  href: string;
+  sourceBookTitle?: string;
+  tagIds: string[];
+  Content: unknown;
+  provenance?: string;
 }
 
 const EXCLUDED_FILTER_TAGS = new Set([
@@ -220,48 +233,82 @@ export function buildSphereFilterFacets(
   };
 }
 
-/** Collect partner spheres linked via dual-sphere talents or feats on this sphere. */
-export function collectPairedSpheres(
+function collectPartnerIds(
+  entry: TalentEntry | FeatEntry,
+  currentSphereId: string,
+  systemSpheres: Map<string, SphereEntry>,
+): string[] {
+  return [entry.sphere, entry.dualSphere].filter(
+    (id): id is string =>
+      typeof id === "string" &&
+      id.length > 0 &&
+      id !== "any" &&
+      id !== currentSphereId &&
+      systemSpheres.has(id),
+  );
+}
+
+/** Collect partner spheres and their linked dual-sphere entries on this sphere. */
+export function collectDualSpheres(
   talents: TalentEntry[],
   feats: FeatEntry[],
   sphereMap: Map<string, SphereEntry>,
   currentSphere: SphereEntry,
-): PairedSphereLink[] {
-  const counts = new Map<string, number>();
+): DualSphereGroup[] {
   const systemSpheres = new Map<string, SphereEntry>();
   for (const s of sphereMap.values()) {
     if (s.system === currentSphere.system) systemSpheres.set(s.id, s);
   }
 
+  const grouped = new Map<string, Map<string, DualSphereEntryLink>>();
   for (const entry of [...talents, ...feats]) {
-    const candidates = [entry.sphere, entry.dualSphere].filter(
-      (id): id is string =>
-        Boolean(id) && id !== "any" && id !== currentSphere.id,
-    );
-    for (const partnerId of candidates) {
-      if (systemSpheres.has(partnerId)) {
-        counts.set(partnerId, (counts.get(partnerId) ?? 0) + 1);
+    for (const partnerId of collectPartnerIds(
+      entry,
+      currentSphere.id,
+      systemSpheres,
+    )) {
+      const links =
+        grouped.get(partnerId) ?? new Map<string, DualSphereEntryLink>();
+      if (!links.has(entry.id)) {
+        links.set(entry.id, {
+          id: entry.id,
+          name: entry.name,
+          href: `#${entry.id}`,
+        });
       }
+      grouped.set(partnerId, links);
     }
   }
 
-  return [...counts.entries()]
-    .map(([id, count]) => ({
-      id,
-      name: systemSpheres.get(id)?.name ?? id,
-      count,
-    }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  return [...grouped.entries()]
+    .flatMap(([id, links]) => {
+      const partner = systemSpheres.get(id);
+      if (!partner) return [];
+      return [
+        {
+          id,
+          name: partner.name,
+          icon: partner.icon,
+          entries: [...links.values()].sort((a, b) =>
+            a.name.localeCompare(b.name),
+          ),
+        },
+      ];
+    })
+    .sort(
+      (a, b) =>
+        b.entries.length - a.entries.length || a.name.localeCompare(b.name),
+    );
 }
 
-/** Collect Power sphere-specific drawbacks that anchor on /power/casting-traditions/. */
+/** Collect Power sphere-specific drawbacks that apply to this sphere. */
 export function collectSphereDrawbacks(
   drawbackMap: Map<string, DrawbackEntry>,
   system: string,
   sphereId: string,
-): SphereDrawbackLink[] {
+): DrawbackEntry[] {
   if (system !== "power") return [];
-  const matches: SphereDrawbackLink[] = [];
+  const matches: DrawbackEntry[] = [];
   for (const drawback of drawbackMap.values()) {
     if (drawback.system !== "power") continue;
     if (
@@ -273,11 +320,31 @@ export function collectSphereDrawbacks(
     const targetsSphere =
       drawback.sphere === sphereId ||
       Boolean(drawback.spheres?.includes(sphereId));
-    if (targetsSphere) {
-      matches.push({ id: drawback.id, name: drawback.name });
-    }
+    if (targetsSphere) matches.push(drawback);
   }
   return matches.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Build EntryCard view models for sphere-specific drawbacks. */
+export function buildRenderedSphereDrawbacks(
+  drawbacks: DrawbackEntry[],
+  drawbackContentMap: Map<string, unknown>,
+  bookMetaMap: Map<string, BookMeta>,
+  tagMap: Map<string, TagEntry>,
+): RenderedSphereDrawback[] {
+  return drawbacks.map((d) => {
+    const entryBook = bookMetaMap.get(d.sourceBook);
+    return {
+      id: d.id,
+      anchorId: `drawback-${d.id}`,
+      name: d.name,
+      href: url(`/power/casting-traditions/#${d.id}`),
+      sourceBookTitle: entryBook?.title,
+      tagIds: buildOrderedTagIds(d, bookMetaMap, tagMap),
+      Content: drawbackContentMap.get(d.id),
+      provenance: compactProvenance(classifyBookProvenance(entryBook)),
+    };
+  });
 }
 
 export interface RenderedSphereCard {

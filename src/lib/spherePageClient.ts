@@ -32,7 +32,6 @@ interface SphereCatalogDom {
   resetBtn: HTMLButtonElement | null;
   emptyEl: HTMLElement | null;
   emptyResetBtn: HTMLButtonElement | null;
-  toggleAllBtns: HTMLButtonElement[];
   switcherSelect: HTMLSelectElement | null;
   mobileToc: HTMLDetailsElement | null;
   cards: HTMLElement[];
@@ -173,9 +172,6 @@ function querySphereDom(): SphereCatalogDom | null {
     emptyResetBtn: document.getElementById(
       "sphere-empty-reset",
     ) as HTMLButtonElement | null,
-    toggleAllBtns: Array.from(
-      root.querySelectorAll<HTMLButtonElement>("[data-toggle-all-sections]"),
-    ),
     switcherSelect: document.getElementById(
       "sphere-switcher",
     ) as HTMLSelectElement | null,
@@ -183,8 +179,16 @@ function querySphereDom(): SphereCatalogDom | null {
     cards: Array.from(
       root.querySelectorAll<HTMLElement>("[data-sphere-catalog-card]"),
     ),
-    sections: Array.from(root.querySelectorAll<HTMLElement>(".section-block")),
-    groups: Array.from(root.querySelectorAll<HTMLElement>(".section-group")),
+    sections: Array.from(
+      root.querySelectorAll<HTMLElement>(
+        "[data-sphere-catalog] .section-block",
+      ),
+    ),
+    groups: Array.from(
+      root.querySelectorAll<HTMLElement>(
+        "[data-sphere-catalog] .section-group",
+      ),
+    ),
     toggles: Array.from(
       root.querySelectorAll<HTMLButtonElement>(".section-heading-toggle"),
     ),
@@ -196,23 +200,7 @@ function sectionTarget(btn: HTMLButtonElement): HTMLElement | null {
   return catId ? document.getElementById(`${catId}-entries`) : null;
 }
 
-function syncToggleAllLabel(dom: SphereCatalogDom): void {
-  if (dom.toggleAllBtns.length === 0) return;
-  const visibleToggles = dom.toggles.filter(
-    (btn) => !btn.closest<HTMLElement>(".section-block")?.hidden,
-  );
-  if (visibleToggles.length === 0) return;
-  const anyExpanded = visibleToggles.some(
-    (btn) => btn.getAttribute("aria-expanded") !== "false",
-  );
-  const label = anyExpanded ? "Collapse all" : "Expand all";
-  for (const btn of dom.toggleAllBtns) {
-    btn.textContent = label;
-    btn.setAttribute("aria-pressed", String(!anyExpanded));
-  }
-}
-
-function syncTocForFilter(filtered: boolean): void {
+function syncTocForFilter(): void {
   const nav = document.querySelector<HTMLElement>(".toc");
   if (!nav) return;
 
@@ -221,18 +209,8 @@ function syncTocForFilter(filtered: boolean): void {
       cat.querySelectorAll<HTMLElement>("[data-toc-item]"),
     );
     if (subLinks.length === 0) return;
-    const eligibleCount = subLinks.filter(
-      (link) => link.dataset.prefHidden !== "true",
-    ).length;
     const visibleCount = subLinks.filter((link) => !link.hidden).length;
     cat.hidden = visibleCount === 0;
-    const meta = cat.querySelector<HTMLElement>(".toc-cat-level");
-    if (meta && cat.dataset.tocSection !== "overview") {
-      meta.textContent =
-        filtered && visibleCount !== eligibleCount
-          ? `${visibleCount}/${eligibleCount}`
-          : String(visibleCount);
-    }
   });
 
   nav.querySelectorAll<HTMLElement>(".toc-group").forEach((group) => {
@@ -279,19 +257,8 @@ function updateSectionBlock(section: HTMLElement, filtered: boolean): void {
     section.hidden = filtered;
     return;
   }
-  const eligible = cards.filter(
-    (card) => card.dataset.prefHidden !== "true",
-  ).length;
   const visible = cards.filter((card) => !card.hidden).length;
   section.hidden = visible === 0;
-
-  const countEl = section.querySelector<HTMLElement>("[data-section-count]");
-  if (countEl) {
-    countEl.textContent =
-      filtered && visible !== eligible
-        ? `${visible} of ${eligible}`
-        : String(visible);
-  }
 
   if (filtered && visible > 0) expandSectionIfCollapsed(section);
 }
@@ -332,6 +299,16 @@ function applyControlsFromState(
 }
 
 function expandCollapsedAncestor(target: HTMLElement): void {
+  const ownToggle = target.closest<HTMLButtonElement>(
+    ".section-heading-toggle",
+  );
+  if (ownToggle && ownToggle.getAttribute("aria-expanded") === "false") {
+    const ownEntries = sectionTarget(ownToggle);
+    if (ownEntries) {
+      setCollapsibleState(ownToggle, ownEntries, true, ownToggle.dataset.catId);
+    }
+    return;
+  }
   const entries = target.closest<HTMLElement>(".section-entries");
   if (!entries?.id.endsWith("-entries")) return;
   const catId = entries.id.slice(0, -"-entries".length);
@@ -359,19 +336,19 @@ function highlightHashTarget(
 
 function revealAnchorById(
   id: string,
-  dom: SphereCatalogDom,
   timers: ReturnType<typeof setTimeout>[],
+  onRevealFiltered?: () => void,
 ): HTMLElement | null {
   if (!id) return null;
   const target = document.getElementById(id);
   if (!target) return null;
+  if (target.dataset.filterHidden === "true") onRevealFiltered?.();
   expandCollapsedAncestor(target);
   const detailsCard = target.closest<HTMLDetailsElement>(
-    "details[data-sphere-catalog-card]",
+    "details.entry-card--collapsible",
   );
   if (detailsCard) detailsCard.open = true;
   highlightHashTarget(target, timers);
-  syncToggleAllLabel(dom);
   return target;
 }
 
@@ -513,6 +490,7 @@ function bindNavigationAndShortcuts(
   dom: SphereCatalogDom,
   signal: AbortSignal,
   timers: ReturnType<typeof setTimeout>[],
+  onRevealFiltered: () => void,
 ): void {
   if (dom.switcherSelect) {
     dom.switcherSelect.addEventListener(
@@ -543,7 +521,7 @@ function bindNavigationAndShortcuts(
         event.target as HTMLElement | null
       )?.closest<HTMLAnchorElement>('a[href^="#"]');
       const hash = link?.getAttribute("href")?.slice(1) ?? "";
-      if (hash) revealAnchorById(hash, dom, timers);
+      if (hash) revealAnchorById(hash, timers, onRevealFiltered);
     },
     { signal },
   );
@@ -552,7 +530,7 @@ function bindNavigationAndShortcuts(
     "hashchange",
     () => {
       const hash = decodeURIComponent(window.location.hash.slice(1));
-      if (hash) revealAnchorById(hash, dom, timers);
+      if (hash) revealAnchorById(hash, timers, onRevealFiltered);
     },
     { signal },
   );
@@ -674,30 +652,6 @@ function bindCollapseControls(
     const entries = sectionTarget(btn);
     if (entries) bindCollapseToggle(btn, entries, btn.dataset.catId, signal);
   }
-
-  document.addEventListener(
-    "class-feature-collapse",
-    () => syncToggleAllLabel(dom),
-    { signal },
-  );
-
-  for (const toggleAllBtn of dom.toggleAllBtns) {
-    toggleAllBtn.addEventListener(
-      "click",
-      () => {
-        const shouldExpand = toggleAllBtn.textContent?.trim() === "Expand all";
-        for (const btn of dom.toggles) {
-          if (btn.closest<HTMLElement>(".section-block")?.hidden) continue;
-          const entries = sectionTarget(btn);
-          if (entries) {
-            setCollapsibleState(btn, entries, shouldExpand, btn.dataset.catId);
-          }
-        }
-        syncToggleAllLabel(dom);
-      },
-      { signal },
-    );
-  }
 }
 
 function syncStatusUi(
@@ -709,14 +663,11 @@ function syncStatusUi(
   if (dom.activeBar) dom.activeBar.hidden = !filtered;
   if (dom.statusEl) {
     dom.statusEl.textContent = filtered
-      ? `Showing ${matchedTotal} of ${eligibleTotal}`
+      ? `${matchedTotal} of ${eligibleTotal} entries match`
       : "";
   }
   if (dom.emptyEl) {
     dom.emptyEl.hidden = matchedTotal > 0 || eligibleTotal === 0;
-  }
-  for (const btn of dom.toggleAllBtns) {
-    btn.hidden = matchedTotal === 0;
   }
 }
 
@@ -741,10 +692,9 @@ function applySphereFilters(
 
   if (dom.catalog) dom.catalog.dataset.density = state.view;
   syncSectionCountsAndVisibility(dom, filtered);
-  syncTocForFilter(filtered);
+  syncTocForFilter();
   applyControlsFromState(dom, state);
   syncStatusUi(dom, filtered, matchedTotal, eligibleTotal);
-  syncToggleAllLabel(dom);
   syncUrlWithState(state);
 }
 
@@ -779,19 +729,25 @@ export function initializeSpherePage(): void {
 
   const applyFilters = () => applySphereFilters(dom, state);
 
-  const resetFilters = () => {
+  const resetFilters = (focusSearch = true) => {
     state.q = DEFAULT_STATE.q;
     state.tier = DEFAULT_STATE.tier;
     state.tag = DEFAULT_STATE.tag;
     state.book = DEFAULT_STATE.book;
     applyFilters();
-    dom.searchInput?.focus();
+    if (focusSearch) dom.searchInput?.focus();
   };
 
   bindCollapseControls(dom, signal);
-  bindFilterControls(dom, state, applyFilters, resetFilters, signal);
+  bindFilterControls(
+    dom,
+    state,
+    applyFilters,
+    () => resetFilters(true),
+    signal,
+  );
   bindCardInteractions(dom, signal, timers);
-  bindNavigationAndShortcuts(dom, signal, timers);
+  bindNavigationAndShortcuts(dom, signal, timers, () => resetFilters(false));
 
   document.addEventListener("spheres:preferences-applied", applyFilters, {
     signal,
@@ -803,7 +759,9 @@ export function initializeSpherePage(): void {
   applyFilters();
 
   const initialHash = decodeURIComponent(window.location.hash.slice(1));
-  if (initialHash) revealAnchorById(initialHash, dom, timers);
+  if (initialHash) {
+    revealAnchorById(initialHash, timers, () => resetFilters(false));
+  }
 
   cleanupSpherePage = () => {
     controller.abort();
