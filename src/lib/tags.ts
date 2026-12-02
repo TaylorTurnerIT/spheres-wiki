@@ -24,6 +24,18 @@ const NON_3PP_PUBLISHERS = new Set([
   "Diamond Recreational Studios",
 ]);
 
+const PREREQ_MARKER_RE =
+  /^\s*(?:\*\*|__)?Prerequisites?(?:\(s\))?(?::(?:\*\*|__)?|(?:\*\*|__)\s*:)/im;
+
+/** Detect whether an entry's markdown body declares a Prerequisites line. */
+export function hasEntryPrerequisites(body: string | undefined): boolean {
+  return typeof body === "string" && PREREQ_MARKER_RE.test(body);
+}
+
+function hasPrerequisitesFlag(entry: AnyEntry): boolean {
+  return "hasPrerequisites" in entry && entry.hasPrerequisites === true;
+}
+
 function lowerUserTags(entry: AnyEntry): string[] {
   return "tags" in entry && Array.isArray(entry.tags)
     ? entry.tags.map((t) => t.toLowerCase())
@@ -42,6 +54,12 @@ function getEntryTypeAndTierTags(entry: AnyEntry): string[] {
   ) {
     tags.push(entry.tier);
   }
+  if (
+    entry.type === "drawback" &&
+    (entry.drawbackKind === "sphere" || entry.drawbackKind === "dual-sphere")
+  ) {
+    tags.push("sphere-specific-drawback");
+  }
   return tags;
 }
 
@@ -58,6 +76,9 @@ function get3ppTag(
 // universal pairing (works with any second sphere) and still counts as
 // dual-sphere — it just doesn't get a concrete {sphere}-sphere identity tag.
 function hasDualSphereField(entry: AnyEntry): boolean {
+  if (entry.type === "drawback" && entry.drawbackKind === "dual-sphere") {
+    return true;
+  }
   return (
     "dualSphere" in entry && entry.dualSphere != null && entry.dualSphere !== ""
   );
@@ -121,6 +142,8 @@ export function getSystemAutoTags(
 
   const ppTag = get3ppTag(entry, bookMetaMap);
   if (ppTag) tags.add(ppTag);
+
+  if (hasPrerequisitesFlag(entry)) tags.add("has-prerequisites");
 
   if (isDualSphere) tags.add("dual-sphere");
 

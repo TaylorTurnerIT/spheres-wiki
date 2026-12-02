@@ -13,6 +13,7 @@ interface Props {
   noindex?: boolean;
   activeNamespace?: string;
   pagefindIgnore?: boolean;
+  mobileFlush?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   noindex = false,
   activeNamespace,
   pagefindIgnore = false,
+  mobileFlush = false,
 } = Astro.props;
 ---
 <Base title={title} description={description} canonicalPath={canonicalPath} noindex={noindex}>
@@ -30,13 +32,13 @@ const {
   <SiteHeader />
   <BetaToast />
 
-  <div class="layout">
+  <div class:list={["layout", mobileFlush && "layout--mobile-flush"]}>
     <Sidebar />
 
     <main class="main" id="main-content" tabindex="-1">
       <TabNav />
       <div
-        class="content-area"
+        class:list={["content-area", mobileFlush && "content-area--mobile-flush"]}
         data-system={activeNamespace}
         data-pagefind-body={pagefindIgnore ? undefined : true}
         data-pagefind-ignore={pagefindIgnore ? true : undefined}

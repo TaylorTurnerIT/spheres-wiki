@@ -36,6 +36,7 @@ const {
 } = Astro.props;
 ---
 <button
+  type="button"
   class:list={["section-heading", "section-heading-toggle", btnClass]}
   aria-expanded={defaultExpanded ? "true" : "false"}
   aria-controls={controls}

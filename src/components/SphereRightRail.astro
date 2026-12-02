@@ -1,0 +1,31 @@
+---
+import TableOfContents from "@/components/TableOfContents.astro";
+import SourceBookCallout from "@/components/SourceBookCallout.astro";
+import type { TocItem, TocGroup } from "@/components/TableOfContents.astro";
+import type { BookMeta } from "@/lib/types";
+
+interface Props {
+  systemCssKey: "power" | "might" | "guile" | "champ";
+  showWorkbench: boolean;
+  overview: TocItem;
+  groups: TocGroup[];
+  sourceBook: BookMeta | undefined;
+}
+
+const {
+  systemCssKey,
+  showWorkbench,
+  overview,
+  groups,
+  sourceBook,
+} = Astro.props;
+---
+
+<aside class="right-rail sphere-right-rail" aria-label="Page contents">
+  {showWorkbench && (
+    <a href="#sphere-catalog" class="rail-filter-jump">Filter and jump</a>
+  )}
+  <TableOfContents overview={overview} groups={groups} system={systemCssKey} />
+
+  <SourceBookCallout book={sourceBook} />
+</aside>

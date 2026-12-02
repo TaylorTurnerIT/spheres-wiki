@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildOrderedTagIds,
   getSystemAutoTags,
+  hasEntryPrerequisites,
   sortTagsByPriority,
 } from "../../src/lib/tags";
 import type { AnyEntry, BookMeta, TagEntry } from "../../src/lib/types";
@@ -49,10 +50,13 @@ const tagMap = new Map<string, TagEntry>([
   ["talent", makeTag("talent", -10)],
   ["feat", makeTag("feat", -10)],
   ["sphere", makeTag("sphere", -10)],
+  ["sphere-specific-drawback", makeTag("sphere-specific-drawback", -10)],
+  ["dual-sphere", makeTag("dual-sphere", 2)],
   ["base", makeTag("base", -9)],
   ["basic", makeTag("basic", -9)],
   ["advanced", makeTag("advanced", -9)],
   ["3pp", makeTag("3pp", -9)],
+  ["has-prerequisites", makeTag("has-prerequisites", -6)],
   ["combat", makeTag("combat", 5)],
   ["utility", makeTag("utility", 10)],
   ["metamagic", makeTag("metamagic", 15)],
@@ -638,5 +642,87 @@ describe("buildOrderedTagIds — edge cases", () => {
     };
     const result = buildOrderedTagIds(entry, noPubMeta, tagMap);
     expect(result).not.toContain("3pp");
+  });
+
+  it('auto-injects "has-prerequisites" when entry hasPrerequisites is true', () => {
+    const withPrereq: AnyEntry = {
+      type: "talent",
+      id: "diffuse-swarm",
+      sphere: "alteration",
+      system: "power",
+      tier: "advanced",
+      name: "Diffuse Swarm",
+      sourceBook: "drop-dead",
+      tags: ["utility"],
+      hasPrerequisites: true,
+    };
+    const result = buildOrderedTagIds(withPrereq, bookMetaMap, tagMap);
+    expect(result).toEqual([
+      "talent",
+      "advanced",
+      "has-prerequisites",
+      "utility",
+    ]);
+  });
+
+  it("detects markdown prerequisite lines across formatting variants", () => {
+    expect(
+      hasEntryPrerequisites("**Prerequisites:** Alteration sphere, CL 5th."),
+    ).toBe(true);
+    expect(hasEntryPrerequisites("**Prerequisite:** Dark sphere.")).toBe(true);
+    expect(hasEntryPrerequisites("**Prerequisite(s):** Bluff 10 ranks.")).toBe(
+      true,
+    );
+    expect(hasEntryPrerequisites("You may grant the form of a dragon.")).toBe(
+      false,
+    );
+    expect(hasEntryPrerequisites(undefined)).toBe(false);
+  });
+
+  it('auto-injects "sphere-specific-drawback" for sphere and dual-sphere drawbacks only', () => {
+    const sphereDrawback: AnyEntry = {
+      type: "drawback",
+      id: "beast-soul",
+      system: "power",
+      name: "Beast Soul",
+      sourceBook: "drop-dead",
+      tags: [],
+      drawbackKind: "sphere",
+      drawbackValue: 1,
+      sphere: "alteration",
+    };
+    const dualDrawback: AnyEntry = {
+      type: "drawback",
+      id: "luminous-form",
+      system: "power",
+      name: "Luminous Form",
+      sourceBook: "third-party-book",
+      tags: [],
+      drawbackKind: "dual-sphere",
+      drawbackValue: 1,
+      spheres: ["light"],
+    };
+    const generalDrawback: AnyEntry = {
+      type: "drawback",
+      id: "draining-casting",
+      system: "power",
+      name: "Draining Casting",
+      sourceBook: "drop-dead",
+      tags: [],
+      drawbackKind: "general",
+      drawbackValue: 1,
+    };
+
+    expect(buildOrderedTagIds(sphereDrawback, bookMetaMap, tagMap)).toEqual([
+      "sphere-specific-drawback",
+    ]);
+    expect(buildOrderedTagIds(dualDrawback, bookMetaMap, tagMap)).toEqual([
+      "sphere-specific-drawback",
+      "3pp",
+      "dual-sphere",
+    ]);
+    expect(buildOrderedTagIds(generalDrawback, bookMetaMap, tagMap)).toEqual(
+      [],
+    );
   });
 });
