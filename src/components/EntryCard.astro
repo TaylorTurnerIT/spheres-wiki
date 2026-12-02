@@ -1,5 +1,6 @@
 ---
 import TagBadge from "@/components/TagBadge.astro";
+import EntryCardDetails from "@/components/EntryCardDetails.astro";
 import type { TagEntry, BookMeta } from "@/lib/types";
 
 interface Props {
@@ -19,6 +20,15 @@ interface Props {
   anchorOn?: "heading" | "block";
   system?: string;
   provenance?: string;
+  variant?: "default" | "base";
+  showAnchorLink?: boolean;
+  collapsible?: boolean;
+  defaultOpen?: boolean;
+  catalogData?: {
+    tier?: string;
+    tags?: string[];
+    book?: string;
+  };
 }
 
 const {
@@ -38,72 +48,112 @@ const {
   anchorOn = "heading",
   system,
   provenance,
+  variant = "default",
+  showAnchorLink = false,
+  collapsible = false,
+  defaultOpen = true,
+  catalogData,
 } = Astro.props;
 
-const hasMetadata = metadata && Object.keys(metadata).length > 0;
+const metaEntries = metadata ? Object.entries(metadata) : [];
+const cardClasses = ["entry-card-block", "accent-card"];
+if (variant === "base") cardClasses.push("entry-card--base");
+if (collapsible) cardClasses.push("entry-card--collapsible");
+const cardClass = cardClasses.join(" ");
+const headerClass = collapsible
+  ? "talent-header entry-card-summary"
+  : "talent-header";
+const RootTag = collapsible ? "details" : "div";
+const HeaderTag = collapsible ? "summary" : "div";
+const openAttr = collapsible ? defaultOpen : undefined;
+const blockId = anchorOn === "block" ? id : undefined;
+const headingId = anchorOn === "heading" ? id : undefined;
+const prefSystem = provenance ? system : undefined;
+const catalogAttr = catalogData ? "" : undefined;
+const entryTagsAttr = catalogData?.tags?.length
+  ? catalogData.tags.join(",")
+  : undefined;
+const anchorCopyId = showAnchorLink && id ? id : undefined;
+const showTitleLink = Boolean(href) && !collapsible;
+const showInlineAnchor = Boolean(anchorCopyId) && !collapsible;
+const showCollapsibleFooter = collapsible && Boolean(href || anchorCopyId);
+const showHeaderRight = Boolean(sourceBookTitle) || collapsible;
 ---
-
-<!-- fallow-ignore-next-line complexity -->
-<div class="entry-card-block accent-card" id={anchorOn === "block" ? id : undefined} data-pagefind-weight={pagefindWeight} data-pref-system={provenance ? system : undefined} data-pref-provenance={provenance}>
-  <div class="talent-header">
+<RootTag
+  class={cardClass}
+  id={blockId}
+  open={openAttr}
+  data-pagefind-weight={pagefindWeight}
+  data-pref-system={prefSystem}
+  data-pref-provenance={provenance}
+  data-sphere-catalog-card={catalogAttr}
+  data-entry-tier={catalogData?.tier}
+  data-entry-tags={entryTagsAttr}
+  data-entry-book={catalogData?.book}
+>
+  <HeaderTag class={headerClass}>
     <div class="talent-header-top">
-      <h3 class="entry-card-heading" id={anchorOn === "heading" ? id : undefined}>
-        {href
+      <h3 class="entry-card-heading" id={headingId}>
+        {showTitleLink
           ? <a href={href} class="talent-name" data-astro-prefetch="hover" transition:name={transitionName}>{name}</a>
-          : <span class="talent-name">{name}</span>
+          : <span class="talent-name" transition:name={transitionName}>{name}</span>
         }
+        {showInlineAnchor && (
+          <span class="entry-inline-actions">
+            <button
+              type="button"
+              class="entry-icon-btn"
+              data-anchor-copy={anchorCopyId}
+              data-anchor-name={name}
+              aria-label={`Copy link to ${name}`}
+              title="Copy link"
+            >
+              <svg class="entry-action-icon" aria-hidden="true"><use href="#ui-link" /></svg>
+            </button>
+            <button
+              type="button"
+              class="entry-icon-btn"
+              data-text-copy={anchorCopyId}
+              data-anchor-name={name}
+              aria-label={`Copy text of ${name}`}
+              title="Copy text"
+            >
+              <svg class="entry-action-icon" aria-hidden="true"><use href="#ui-copy" /></svg>
+            </button>
+          </span>
+        )}
       </h3>
-      {sourceBookTitle && <span class="talent-source">{sourceBookTitle}</span>}
+      {showHeaderRight && (
+        <div class="entry-header-right">
+          {sourceBookTitle && <span class="talent-source">{sourceBookTitle}</span>}
+          {collapsible && <span class="entry-chevron" aria-hidden="true"></span>}
+        </div>
+      )}
     </div>
     {tagIds.length > 0 && (
       <div class="talent-header-bottom">
-        {tagIds.map(tagId => (
+        {tagIds.map((tagId) => (
           <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />
         ))}
       </div>
     )}
+  </HeaderTag>
+
+  <div class="entry-card-body">
+    <slot />
+    <EntryCardDetails
+      metaEntries={metaEntries}
+      entryLists={entryLists}
+      builderActions={builderActions}
+      showFooter={showCollapsibleFooter}
+      href={href}
+      anchorCopyId={anchorCopyId}
+      name={name}
+    >
+      {Content && <div class="entry-description"><Content /></div>}
+    </EntryCardDetails>
   </div>
-  <slot />
-  {hasMetadata && (
-    <div class="entry-card-details">
-      {Object.entries(metadata!).map(([k, v]) => (
-        <div class="ec-meta-row">
-          <strong>{k}:</strong> {v}
-        </div>
-      ))}
-    </div>
-  )}
-  {Content && <div class="entry-description"><Content /></div>}
-  {entryLists.length > 0 && (
-    <div class="entry-card-details">
-      {entryLists.map((list) => (
-        <div class="ec-meta-row">
-          <strong>{list.label}:</strong>{" "}
-          {list.items.map((item, i) => (
-            <>
-              {i > 0 && ", "}
-              {item.href ? <a href={item.href}>{item.name}</a> : <span>{item.name}</span>}
-            </>
-          ))}
-        </div>
-      ))}
-    </div>
-  )}
-  {builderActions.length > 0 && (
-    <div class="entry-card-actions">
-      {builderActions.map((action) => (
-        <button
-          class="entry-card-action-btn"
-          data-action-add={action.entryId}
-          data-action-kind={action.kind}
-          type="button"
-        >
-          Add to Builder
-        </button>
-      ))}
-    </div>
-  )}
-</div>
+</RootTag>
 
 <style>
   /* frame + hover z-index come from the shared .accent-card utility;
@@ -116,9 +166,145 @@ const hasMetadata = metadata && Object.keys(metadata).length > 0;
     font-size: inherit;
     line-height: inherit;
     margin: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
   }
 
-  .entry-card-details {
+  .entry-header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .entry-inline-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .entry-icon-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--clr-muted);
+    cursor: pointer;
+    padding: 0;
+    border-radius: 3px;
+    opacity: 0;
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .entry-card-block:hover .entry-icon-btn,
+  .entry-card-block:focus-within .entry-icon-btn,
+  .entry-icon-btn:focus-visible,
+  .entry-icon-btn[data-copied="true"] {
+    opacity: 0.85;
+  }
+
+  .entry-icon-btn:hover {
+    opacity: 1;
+    color: var(--clr-active);
+    border-color: color-mix(in srgb, var(--clr-active) 35%, var(--clr-border));
+    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
+  }
+
+  .entry-icon-btn[data-copied="true"] {
+    color: var(--clr-active);
+  }
+
+  @media (hover: none) {
+    .entry-icon-btn {
+      opacity: 0.72;
+    }
+  }
+
+  :global(.entry-action-icon) {
+    width: 13px;
+    height: 13px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  :global(.entry-card-footer) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-2);
+    border-top: 1px solid color-mix(in srgb, var(--clr-border) 70%, transparent);
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+  }
+
+  :global(.entry-card-footer-actions) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  :global(.entry-copy-btn) {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: color-mix(in srgb, var(--clr-surface) 70%, transparent);
+    border: 1px solid var(--clr-border);
+    border-radius: 3px;
+    color: var(--clr-muted);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 3px 8px;
+    white-space: nowrap;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.entry-copy-btn:hover) {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 8%, var(--clr-surface));
+  }
+
+  :global(.entry-copy-btn[data-copied="true"]) {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+  }
+
+  :global(.entry-detail-link) {
+    color: var(--clr-active);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  :global(.entry-detail-link:hover) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  :global(.entry-card-details) {
     font-size: var(--fs-sm);
     margin: 6px 0 4px;
     display: flex;
@@ -128,15 +314,19 @@ const hasMetadata = metadata && Object.keys(metadata).length > 0;
     border-bottom: 1px solid var(--clr-border);
   }
 
-  .ec-meta-row strong {
+  :global(.ec-meta-row strong) {
     font-weight: 600;
   }
 
-  .ec-meta-row a {
+  :global(.ec-meta-row a) {
     text-decoration: none;
   }
 
-  .ec-meta-row a:hover {
+  :global(.ec-meta-row a:hover) {
     text-decoration: underline;
+  }
+
+  :global(.ec-meta-item + .ec-meta-item::before) {
+    content: ", ";
   }
 </style>

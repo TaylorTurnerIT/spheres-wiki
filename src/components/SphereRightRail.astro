@@ -1,0 +1,88 @@
+---
+import { url } from "@/lib/url";
+import TableOfContents from "@/components/TableOfContents.astro";
+import SourceBookCallout from "@/components/SourceBookCallout.astro";
+import type { TocItem, TocGroup } from "@/components/TableOfContents.astro";
+import type { PairedSphereLink, SphereDrawbackLink } from "@/lib/spherePage";
+import type { BookMeta } from "@/lib/types";
+
+interface Props {
+  system: string;
+  systemCssKey: "power" | "might" | "guile" | "champ";
+  sphereName: string;
+  showWorkbench: boolean;
+  hasSections: boolean;
+  overview: TocItem;
+  groups: TocGroup[];
+  sphereDrawbacks: SphereDrawbackLink[];
+  pairedSpheres: PairedSphereLink[];
+  sourceBook: BookMeta | undefined;
+}
+
+const {
+  system,
+  systemCssKey,
+  sphereName,
+  showWorkbench,
+  hasSections,
+  overview,
+  groups,
+  sphereDrawbacks,
+  pairedSpheres,
+  sourceBook,
+} = Astro.props;
+const visiblePairedSpheres = pairedSpheres.slice(0, 8);
+---
+
+<aside class="right-rail sphere-right-rail" aria-label="Page contents">
+  {showWorkbench && (
+    <a href="#sphere-catalog" class="rail-filter-jump">Filter and jump</a>
+  )}
+  <TableOfContents overview={overview} groups={groups} system={systemCssKey}>
+    {hasSections && (
+      <button
+        slot="header-action"
+        id="toggle-all-sections"
+        data-toggle-all-sections
+        type="button"
+        class="toc-action-btn"
+        aria-pressed="false"
+      >
+        Collapse all
+      </button>
+    )}
+  </TableOfContents>
+
+  {sphereDrawbacks.length > 0 && (
+    <section class="rail-panel" aria-label={`${sphereName} drawbacks`}>
+      <p class="rail-panel-title">Sphere drawbacks</p>
+      <ul class="rail-link-list">
+        {sphereDrawbacks.map((drawback) => (
+          <li>
+            <a href={url(`/power/casting-traditions/#${drawback.id}`)}>
+              {drawback.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {visiblePairedSpheres.length > 0 && (
+    <section class="rail-panel" aria-label="Paired spheres">
+      <p class="rail-panel-title">Paired spheres</p>
+      <ul class="rail-link-list">
+        {visiblePairedSpheres.map((partner) => (
+          <li>
+            <a href={url(`/${system}/${partner.id}/`)}>
+              <span>{partner.name}</span>
+              <span class="rail-link-count">{partner.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <SourceBookCallout book={sourceBook} />
+</aside>

@@ -9,6 +9,7 @@ import {
 import { normalizeEntryData } from "./entryNormalization";
 import { STAGED_SYSTEMS } from "./inferFromPath";
 import { systemIdKey } from "./systems";
+import { hasEntryPrerequisites } from "./tags";
 import type {
   AnyEntry,
   ArchetypeEntry,
@@ -354,6 +355,10 @@ function normalizeBookEntry(
   const withSource = {
     ...merged,
     sourceBook: slug,
+    ...((type === "talent" || type === "feat") &&
+    hasEntryPrerequisites(collectionEntry.body)
+      ? { hasPrerequisites: true }
+      : {}),
   };
 
   if (type === "tag") {
