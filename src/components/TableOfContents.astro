@@ -20,7 +20,10 @@ interface Props {
 const { overview, groups, system } = Astro.props;
 ---
 <nav class="toc" aria-label="On this page" style={`--clr-system: var(--clr-${system})`}>
-  <p class="toc-title">On This Page</p>
+  <div class="toc-header">
+    <p class="toc-title">On This Page</p>
+    <slot name="header-action" />
+  </div>
   <ul class="toc-list">
 
     <li class="toc-category" data-toc-section={overview.id}>
@@ -96,6 +99,25 @@ function setActive(categories: HTMLElement[], active: HTMLElement | null) {
   });
 }
 
+// Keep the active sub-link visible inside a scrollable sticky right rail
+// without ever scrolling the main document viewport.
+function keepActiveLinkInRailView(
+  nav: HTMLElement,
+  activeSub: HTMLAnchorElement | null,
+) {
+  if (!activeSub || activeSub.hidden) return;
+  const rail = nav.closest<HTMLElement>('.right-rail');
+  if (!rail || rail.scrollHeight <= rail.clientHeight) return;
+  const railRect = rail.getBoundingClientRect();
+  const linkRect = activeSub.getBoundingClientRect();
+  const pad = 28;
+  if (linkRect.top < railRect.top + pad) {
+    rail.scrollTop -= railRect.top + pad - linkRect.top;
+  } else if (linkRect.bottom > railRect.bottom - pad) {
+    rail.scrollTop += linkRect.bottom - (railRect.bottom - pad);
+  }
+}
+
 document.addEventListener('astro:page-load', () => {
   engine?.stop();
   engine = null;
@@ -107,7 +129,11 @@ document.addEventListener('astro:page-load', () => {
   const nav = document.querySelector<HTMLElement>('.toc');
   if (!nav) return;
 
-  engine = createTocEngine({ nav, applyActive: setActive });
+  engine = createTocEngine({
+    nav,
+    applyActive: setActive,
+    onChange: (_active, activeSub) => keepActiveLinkInRailView(nav, activeSub),
+  });
   if (!engine) return;
 
   activeCollapseHandler = () => engine?.recalc();

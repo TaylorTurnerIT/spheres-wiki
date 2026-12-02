@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildOrderedTagIds,
   getSystemAutoTags,
+  hasEntryPrerequisites,
   sortTagsByPriority,
 } from "../../src/lib/tags";
 import type { AnyEntry, BookMeta, TagEntry } from "../../src/lib/types";
@@ -53,6 +54,7 @@ const tagMap = new Map<string, TagEntry>([
   ["basic", makeTag("basic", -9)],
   ["advanced", makeTag("advanced", -9)],
   ["3pp", makeTag("3pp", -9)],
+  ["has-prerequisites", makeTag("has-prerequisites", -6)],
   ["combat", makeTag("combat", 5)],
   ["utility", makeTag("utility", 10)],
   ["metamagic", makeTag("metamagic", 15)],
@@ -638,5 +640,40 @@ describe("buildOrderedTagIds — edge cases", () => {
     };
     const result = buildOrderedTagIds(entry, noPubMeta, tagMap);
     expect(result).not.toContain("3pp");
+  });
+
+  it('auto-injects "has-prerequisites" when entry hasPrerequisites is true', () => {
+    const withPrereq: AnyEntry = {
+      type: "talent",
+      id: "diffuse-swarm",
+      sphere: "alteration",
+      system: "power",
+      tier: "advanced",
+      name: "Diffuse Swarm",
+      sourceBook: "drop-dead",
+      tags: ["utility"],
+      hasPrerequisites: true,
+    };
+    const result = buildOrderedTagIds(withPrereq, bookMetaMap, tagMap);
+    expect(result).toEqual([
+      "talent",
+      "advanced",
+      "has-prerequisites",
+      "utility",
+    ]);
+  });
+
+  it("detects markdown prerequisite lines across formatting variants", () => {
+    expect(
+      hasEntryPrerequisites("**Prerequisites:** Alteration sphere, CL 5th."),
+    ).toBe(true);
+    expect(hasEntryPrerequisites("**Prerequisite:** Dark sphere.")).toBe(true);
+    expect(hasEntryPrerequisites("**Prerequisite(s):** Bluff 10 ranks.")).toBe(
+      true,
+    );
+    expect(hasEntryPrerequisites("You may grant the form of a dragon.")).toBe(
+      false,
+    );
+    expect(hasEntryPrerequisites(undefined)).toBe(false);
   });
 });

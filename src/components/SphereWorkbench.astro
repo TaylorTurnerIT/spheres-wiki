@@ -1,0 +1,111 @@
+---
+import type { SphereFilterFacets } from "@/lib/spherePage";
+
+interface Props {
+  sphereName: string;
+  facets: SphereFilterFacets;
+}
+
+const { sphereName, facets } = Astro.props;
+const showTierFilter = facets.tierOptions.length > 2;
+const showTagFilter = facets.tagOptions.length > 1;
+const showBookFilter = facets.bookOptions.length > 1;
+const showFilterRow = showTierFilter || showTagFilter || showBookFilter;
+const placeholder = `Filter ${sphereName} talents and feats`;
+---
+
+<section class="sphere-workbench" id="sphere-catalog" aria-label={placeholder}>
+  <div class="sphere-wb-row sphere-wb-row--primary">
+    <div class="sphere-wb-search">
+      <svg class="sphere-wb-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" />
+        <path d="M13 13l4 4" stroke-linecap="round" />
+      </svg>
+      <input
+        id="sphere-filter-search"
+        type="search"
+        class="sphere-wb-input"
+        placeholder={placeholder}
+        autocomplete="off"
+        aria-label={placeholder}
+      />
+      <button
+        id="sphere-filter-clear-search"
+        type="button"
+        class="sphere-wb-clear"
+        aria-label="Clear filter text"
+        hidden
+      >×</button>
+      <kbd class="sphere-wb-kbd" aria-hidden="true">/</kbd>
+    </div>
+
+    <fieldset class="sphere-segmented" aria-label="Card display">
+      <legend class="sr-only">Card display</legend>
+      <label class="sphere-seg-option">
+        <input type="radio" name="sphere-view" value="full" checked />
+        <span>Expanded</span>
+      </label>
+      <label class="sphere-seg-option">
+        <input type="radio" name="sphere-view" value="compact" />
+        <span>Collapsed</span>
+      </label>
+    </fieldset>
+  </div>
+
+  {showFilterRow && (
+    <div class="sphere-wb-row sphere-wb-row--filters">
+      {showTierFilter && (
+        <fieldset class="sphere-segmented" aria-label="Filter by entry tier">
+          <legend class="sr-only">Entry tier</legend>
+          {facets.tierOptions.map((opt) => (
+            <label class="sphere-seg-option">
+              <input
+                type="radio"
+                name="sphere-tier"
+                value={opt.value}
+                checked={opt.value === "all"}
+              />
+              <span>
+                {opt.label}
+                <span class="sphere-seg-count">{opt.count}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+
+      <div class="sphere-wb-selects">
+        {showTagFilter && (
+          <label class="sphere-wb-select-wrap">
+            <span class="sr-only">Filter by tag</span>
+            <select id="sphere-filter-tag" class="sphere-wb-select" aria-label="Filter by tag">
+              <option value="all">All tags</option>
+              {facets.tagOptions.map((opt) => (
+                <option value={opt.value}>{opt.label} ({opt.count})</option>
+              ))}
+            </select>
+          </label>
+        )}
+
+        {showBookFilter && (
+          <label class="sphere-wb-select-wrap">
+            <span class="sr-only">Filter by source book</span>
+            <select id="sphere-filter-book" class="sphere-wb-select" aria-label="Filter by source book">
+              <option value="all">All books ({facets.bookOptions.length})</option>
+              {facets.bookOptions.map((opt) => (
+                <option value={opt.value}>{opt.label} ({opt.count})</option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+    </div>
+  )}
+
+  <div id="sphere-filter-active-bar" class="sphere-wb-status-bar" hidden>
+    <span id="sphere-filter-status" class="sphere-wb-status" aria-live="polite"></span>
+    <button id="sphere-filter-reset" type="button" class="sphere-wb-reset">
+      Reset filters
+    </button>
+  </div>
+</section>

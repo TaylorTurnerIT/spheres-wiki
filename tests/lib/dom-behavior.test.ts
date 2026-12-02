@@ -56,6 +56,34 @@ describe("collapse behavior", () => {
     expect(target.getAttribute("aria-hidden")).toBe("true");
     expect(target.inert).toBe(true);
   });
+
+  it("does not freeze maxHeight on no-op expand or reopen after rapid collapse (#106)", () => {
+    const btn = document.createElement("button");
+    const target = document.createElement("section");
+    const child = document.createElement("div");
+    target.append(child);
+    btn.setAttribute("aria-expanded", "true");
+    target.setAttribute("aria-hidden", "false");
+    document.body.append(btn, target);
+
+    // Expanding an already-expanded section must not leave inline maxHeight/overflow hidden
+    setCollapsibleState(btn, target, true, "section");
+    expect(target.style.maxHeight).toBe("");
+    expect(target.style.overflow).toBe("visible");
+
+    // Rapid collapse -> expand -> collapse must cancel prior transitionend listener
+    setCollapsibleState(btn, target, false, "section");
+    setCollapsibleState(btn, target, true, "section");
+    setCollapsibleState(btn, target, false, "section");
+    const evt = new Event("transitionend", { bubbles: true });
+    Object.defineProperty(evt, "propertyName", { value: "max-height" });
+    child.dispatchEvent(evt);
+    target.dispatchEvent(evt);
+
+    expect(btn.getAttribute("aria-expanded")).toBe("false");
+    expect(target.inert).toBe(true);
+    expect(target.style.overflow).toBe("hidden");
+  });
 });
 
 describe("TOC behavior", () => {

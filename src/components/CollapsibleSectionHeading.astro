@@ -22,6 +22,8 @@ interface Props {
   /** extra classes on the label span (e.g. system color class) */
   labelClass?: string;
   defaultExpanded?: boolean;
+  /** optional item count displayed on the right in tabular numerals */
+  count?: number;
 }
 
 const {
@@ -33,9 +35,11 @@ const {
   class: btnClass,
   labelClass,
   defaultExpanded = true,
+  count,
 } = Astro.props;
 ---
 <button
+  type="button"
   class:list={["section-heading", "section-heading-toggle", btnClass]}
   aria-expanded={defaultExpanded ? "true" : "false"}
   aria-controls={controls}
@@ -44,4 +48,7 @@ const {
 >
   <span class="section-heading-chevron" aria-hidden="true">▾</span>
   <span class:list={["section-heading-text", labelClass]} id={id}>{label}</span>
+  {count !== undefined && (
+    <span class="section-heading-count" data-section-count={dataValue}>{count}</span>
+  )}
 </button>

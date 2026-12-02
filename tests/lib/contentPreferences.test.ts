@@ -148,6 +148,53 @@ describe("content preferences provenance & filtering (#46)", () => {
     ).toBe(true);
   });
 
+  it("hides disabled entries and empty categories inside TableOfContents .toc (#105)", () => {
+    document.body.innerHTML = `
+      <nav class="toc">
+        <ul class="toc-list">
+          <li class="toc-group" id="toc-mixed-group">
+            <ul class="toc-group-categories">
+              <li class="toc-category" id="toc-mixed-cat" data-toc-section="mixed">
+                <a href="#mixed" class="toc-cat-link">Mixed</a>
+                <div class="toc-sub-list"><div class="toc-sub-inner">
+                  <a href="#official-t" data-toc-item="official-t">Official</a>
+                  <a href="#third-party-t" data-toc-item="third-party-t">3PP</a>
+                </div></div>
+              </li>
+            </ul>
+          </li>
+          <li class="toc-group" id="toc-3pp-group">
+            <ul class="toc-group-categories">
+              <li class="toc-category" id="toc-3pp-cat" data-toc-section="only-3pp">
+                <a href="#only-3pp" class="toc-cat-link">Only 3PP</a>
+                <div class="toc-sub-list"><div class="toc-sub-inner">
+                  <a href="#only-3pp-t" data-toc-item="only-3pp-t">Only 3PP Talent</a>
+                </div></div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="entry-card-block" id="official-t"></div>
+      <div class="entry-card-block" id="third-party-t" data-pref-system="power" data-pref-provenance="third-party"></div>
+      <div class="entry-card-block" id="only-3pp-t" data-pref-system="power" data-pref-provenance="third-party"></div>
+    `;
+    localStorage.setItem("pref:power-third-party", "false");
+    applyDomPreferenceFilters(readPreferences(localStorage));
+
+    expect(
+      document.querySelector<HTMLElement>('[data-toc-item="official-t"]')
+        ?.hidden,
+    ).toBe(false);
+    expect(
+      document.querySelector<HTMLElement>('[data-toc-item="third-party-t"]')
+        ?.hidden,
+    ).toBe(true);
+    expect(document.getElementById("toc-mixed-cat")?.hidden).toBe(false);
+    expect(document.getElementById("toc-3pp-cat")?.hidden).toBe(true);
+    expect(document.getElementById("toc-3pp-group")?.hidden).toBe(true);
+  });
+
   it("removes the Preferences WIP notice and documents all pref:* keys in privacy.md", () => {
     const prefsPage = readFileSync(
       path.resolve(process.cwd(), "src/pages/preferences/index.astro"),
