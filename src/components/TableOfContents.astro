@@ -20,10 +20,7 @@ interface Props {
 const { overview, groups, system } = Astro.props;
 ---
 <nav class="toc" aria-label="On this page" style={`--clr-system: var(--clr-${system})`}>
-  <div class="toc-header">
-    <p class="toc-title">On This Page</p>
-    <slot name="header-action" />
-  </div>
+  <p class="toc-title">On This Page</p>
   <ul class="toc-list">
 
     <li class="toc-category" data-toc-section={overview.id}>

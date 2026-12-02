@@ -5,6 +5,7 @@ import WikiPage from '@/layouts/WikiPage.astro';
 import SphereWorkbench from '@/components/SphereWorkbench.astro';
 import SphereMobileToc from '@/components/SphereMobileToc.astro';
 import SphereRightRail from '@/components/SphereRightRail.astro';
+import SphereRelatedSections from '@/components/SphereRelatedSections.astro';
 import type { TocItem, TocGroup } from '@/components/TableOfContents.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildSections } from '@/lib/categorize';
@@ -14,7 +15,6 @@ import { buildOrderedTagIds } from '@/lib/tags';
 import EntryCard from '@/components/EntryCard.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import CollapsibleSectionHeading from '@/components/CollapsibleSectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import {
@@ -23,16 +23,23 @@ import {
 } from '@/lib/contentPreferences';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
+  buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
   buildSphereFilterFacets,
   buildSphereInventorySummary,
   buildSphereMetaDescription,
-  collectPairedSpheres,
+  collectDualSpheres,
   collectSphereDrawbacks,
-  type PairedSphereLink,
-  type SphereDrawbackLink,
+  type DualSphereGroup,
 } from '@/lib/spherePage';
-import type { SphereEntry, TalentEntry, FeatEntry, BookMeta, TagEntry } from '@/lib/types';
+import type {
+  SphereEntry,
+  TalentEntry,
+  FeatEntry,
+  DrawbackEntry,
+  BookMeta,
+  TagEntry,
+} from '@/lib/types';
 
 interface Props {
   sphere: SphereEntry;
@@ -41,11 +48,12 @@ interface Props {
   allTalents: TalentEntry[];
   feats: FeatEntry[];
   sections: SectionResult[];
-  pairedSpheres: PairedSphereLink[];
-  sphereDrawbacks: SphereDrawbackLink[];
+  dualSpheres: DualSphereGroup[];
+  sphereDrawbacks: DrawbackEntry[];
   mainCollEntry: any;
   talentCollEntries: Map<string, any>;
   featCollEntries: Map<string, any>;
+  drawbackCollEntries: Map<string, any>;
   sourceBook: BookMeta | undefined;
   bookMetaMap: Map<string, BookMeta>;
   tagMap: Map<string, TagEntry>;
@@ -72,7 +80,7 @@ export async function getStaticPaths() {
       const feats      = [...featMap.values()].filter(f => (f.sphere === sphere.id || f.dualSphere === sphere.id || f.dualSphere === "any") && f.system === system).sort((a, b) => a.name.localeCompare(b.name));
 
       const sections = buildSections(sphere, allTalents.filter(t => t.tier !== 'base'), feats);
-      const pairedSpheres = collectPairedSpheres(allTalents, feats, sphereMap, sphere);
+      const dualSpheres = collectDualSpheres(allTalents, feats, sphereMap, sphere);
       const sphereDrawbacks = collectSphereDrawbacks(drawbackMap, system, sphere.id);
 
       const talentCollEntries = new Map<string, any>();
@@ -87,11 +95,18 @@ export async function getStaticPaths() {
         if (entry) featCollEntries.set(f.id, entry);
       }
 
+      const drawbackCollEntries = new Map<string, any>();
+      for (const d of sphereDrawbacks) {
+        const entry = allCollEntries.get(contentEntryKey('drawback', d.system, d.id));
+        if (entry) drawbackCollEntries.set(d.id, entry);
+      }
+
       const mainCollEntry = allCollEntries.get(contentEntryKey('sphere', sphere.system, sphere.id));
       const digests = [
         mainCollEntry?.digest,
         ...allTalents.map(t => talentCollEntries.get(t.id)?.digest),
         ...feats.map(f => featCollEntries.get(f.id)?.digest),
+        ...sphereDrawbacks.map(d => drawbackCollEntries.get(d.id)?.digest),
       ].filter(Boolean);
       const cacheKey = digests.length > 0 ? digests.join(":") : undefined;
 
@@ -104,11 +119,12 @@ export async function getStaticPaths() {
           allTalents,
           feats,
           sections,
-          pairedSpheres,
+          dualSpheres,
           sphereDrawbacks,
           mainCollEntry,
           talentCollEntries,
           featCollEntries,
+          drawbackCollEntries,
           sourceBook: bookMetaMap.get(sphere.sourceBook),
           bookMetaMap,
           tagMap,
@@ -129,11 +145,12 @@ const {
   allTalents,
   feats,
   sections,
-  pairedSpheres,
+  dualSpheres,
   sphereDrawbacks,
   mainCollEntry,
   talentCollEntries,
   featCollEntries,
+  drawbackCollEntries,
   sourceBook,
   bookMetaMap,
   tagMap,
@@ -160,7 +177,12 @@ type RenderedOverviewItem =
     };
 
 const rawSegments = mainCollEntry ? splitBodyOnMarkers(mainCollEntry.body) : [];
-const [markdownHtmlList, talentRenderedList, featRenderedList] = await Promise.all([
+const [
+  markdownHtmlList,
+  talentRenderedList,
+  featRenderedList,
+  drawbackRenderedList,
+] = await Promise.all([
   Promise.all(
     rawSegments.map(async (seg) =>
       seg.type === 'markdown' ? await renderMarkdownFragment(seg.text) : '',
@@ -174,9 +196,14 @@ const [markdownHtmlList, talentRenderedList, featRenderedList] = await Promise.a
     const { Content } = await render(entry);
     return [id, Content] as const;
   })),
+  Promise.all([...drawbackCollEntries].map(async ([id, entry]) => {
+    const { Content } = await render(entry);
+    return [id, Content] as const;
+  })),
 ]);
 const talentContentMap = new Map(talentRenderedList);
 const featContentMap = new Map(featRenderedList);
+const drawbackContentMap = new Map(drawbackRenderedList);
 
 const overviewItems: RenderedOverviewItem[] = [];
 const orderedBase: typeof base = [];
@@ -246,13 +273,6 @@ const { facets, entryFilterTags } = buildSphereFilterFacets(
 const totalCatalogEntries = sectionTalents.length + feats.length;
 const showWorkbench = totalCatalogEntries > 0;
 const showBrowseJump = showWorkbench && overviewItems.length > 0;
-const drawbackSummaryLabel =
-  sphereDrawbacks.length === 1
-    ? '1 sphere drawback'
-    : `${sphereDrawbacks.length} sphere drawbacks`;
-const firstDrawbackHref = sphereDrawbacks[0]
-  ? url(`/power/casting-traditions/#${sphereDrawbacks[0].id}`)
-  : undefined;
 
 const renderedSections = buildRenderedSphereSections({
   system: system!,
@@ -267,6 +287,13 @@ const renderedSections = buildRenderedSphereSections({
   tagMap,
 });
 
+const renderedDrawbacks = buildRenderedSphereDrawbacks(
+  sphereDrawbacks,
+  drawbackContentMap,
+  bookMetaMap,
+  tagMap,
+);
+
 const overview: TocItem = {
   id: 'overview',
   label: 'Overview',
@@ -278,13 +305,30 @@ const groups: TocGroup[] = sections.map(sec => ({
   categories: sec.categories.map(cat => ({
     id: cat.id,
     label: cat.label,
-    meta: String(cat.entries.length),
     sub: cat.entries.map(e => {
       const entry = e.type === 'talent' ? talentById.get(e.id) : featById.get(e.id);
       return { id: e.id, label: entry?.name ?? e.id };
     }),
   })),
 }));
+
+const relatedTocCategories: TocItem[] = [];
+if (renderedDrawbacks.length > 0) {
+  relatedTocCategories.push({
+    id: 'sphere-drawbacks',
+    label: 'Sphere Drawbacks',
+    sub: renderedDrawbacks.map((d) => ({ id: d.anchorId, label: d.name })),
+  });
+}
+if (dualSpheres.length > 0) {
+  relatedTocCategories.push({
+    id: 'dual-spheres',
+    label: 'Dual-Spheres',
+  });
+}
+if (relatedTocCategories.length > 0) {
+  groups.push({ label: 'Related', categories: relatedTocCategories });
+}
 ---
 <WikiPage
   title={`${sphere.name} — ${sysConfig.label} Wiki`}
@@ -333,10 +377,11 @@ const groups: TocGroup[] = sections.map(sec => ({
             {showBrowseJump && (
               <a href="#sphere-catalog" class="sphere-meta-link">Browse talents and feats</a>
             )}
-            {firstDrawbackHref && (
-              <a href={firstDrawbackHref} class="sphere-meta-link">
-                {drawbackSummaryLabel}
-              </a>
+            {renderedDrawbacks.length > 0 && (
+              <a href="#sphere-drawbacks" class="sphere-meta-link">Sphere drawbacks</a>
+            )}
+            {dualSpheres.length > 0 && (
+              <a href="#dual-spheres" class="sphere-meta-link">Dual-spheres</a>
             )}
           </div>
         </header>
@@ -345,7 +390,6 @@ const groups: TocGroup[] = sections.map(sec => ({
           orderedBase={orderedBase}
           groups={groups}
           showWorkbench={showWorkbench}
-          hasSections={sections.length > 0}
         />
 
         {overviewItems.length > 0 && (
@@ -392,8 +436,6 @@ const groups: TocGroup[] = sections.map(sec => ({
 
           {renderedSections.map((sec) => (
             <div class="section-group">
-              <SectionHeading label={sec.label} />
-
               {sec.categories.map((cat) => (
                 <div class="section-block">
                   <CollapsibleSectionHeading
@@ -402,7 +444,6 @@ const groups: TocGroup[] = sections.map(sec => ({
                     controls={`${cat.id}-entries`}
                     dataKey="catId"
                     dataValue={cat.id}
-                    count={cat.cards.length}
                   />
                   <div class="section-entries" id={`${cat.id}-entries`} aria-hidden="false">
                     {cat.cards.length === 0 ? (
@@ -443,18 +484,22 @@ const groups: TocGroup[] = sections.map(sec => ({
           ))}
         </div>
 
+        <SphereRelatedSections
+          system={system!}
+          sphereName={sphere.name}
+          drawbacks={renderedDrawbacks}
+          dualSpheres={dualSpheres}
+          tagMap={tagMap}
+          bookMetaMap={bookMetaMap}
+        />
+
       </div>
 
       <SphereRightRail
-        system={system!}
         systemCssKey={sysConfig.cssKey as 'power' | 'might' | 'guile' | 'champ'}
-        sphereName={sphere.name}
         showWorkbench={showWorkbench}
-        hasSections={sections.length > 0}
         overview={overview}
         groups={groups}
-        sphereDrawbacks={sphereDrawbacks}
-        pairedSpheres={pairedSpheres}
         sourceBook={sourceBook}
       />
     </div>

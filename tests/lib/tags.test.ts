@@ -50,6 +50,8 @@ const tagMap = new Map<string, TagEntry>([
   ["talent", makeTag("talent", -10)],
   ["feat", makeTag("feat", -10)],
   ["sphere", makeTag("sphere", -10)],
+  ["sphere-specific-drawback", makeTag("sphere-specific-drawback", -10)],
+  ["dual-sphere", makeTag("dual-sphere", 2)],
   ["base", makeTag("base", -9)],
   ["basic", makeTag("basic", -9)],
   ["advanced", makeTag("advanced", -9)],
@@ -675,5 +677,52 @@ describe("buildOrderedTagIds — edge cases", () => {
       false,
     );
     expect(hasEntryPrerequisites(undefined)).toBe(false);
+  });
+
+  it('auto-injects "sphere-specific-drawback" for sphere and dual-sphere drawbacks only', () => {
+    const sphereDrawback: AnyEntry = {
+      type: "drawback",
+      id: "beast-soul",
+      system: "power",
+      name: "Beast Soul",
+      sourceBook: "drop-dead",
+      tags: [],
+      drawbackKind: "sphere",
+      drawbackValue: 1,
+      sphere: "alteration",
+    };
+    const dualDrawback: AnyEntry = {
+      type: "drawback",
+      id: "luminous-form",
+      system: "power",
+      name: "Luminous Form",
+      sourceBook: "third-party-book",
+      tags: [],
+      drawbackKind: "dual-sphere",
+      drawbackValue: 1,
+      spheres: ["light"],
+    };
+    const generalDrawback: AnyEntry = {
+      type: "drawback",
+      id: "draining-casting",
+      system: "power",
+      name: "Draining Casting",
+      sourceBook: "drop-dead",
+      tags: [],
+      drawbackKind: "general",
+      drawbackValue: 1,
+    };
+
+    expect(buildOrderedTagIds(sphereDrawback, bookMetaMap, tagMap)).toEqual([
+      "sphere-specific-drawback",
+    ]);
+    expect(buildOrderedTagIds(dualDrawback, bookMetaMap, tagMap)).toEqual([
+      "sphere-specific-drawback",
+      "3pp",
+      "dual-sphere",
+    ]);
+    expect(buildOrderedTagIds(generalDrawback, bookMetaMap, tagMap)).toEqual(
+      [],
+    );
   });
 });

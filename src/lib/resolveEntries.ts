@@ -478,17 +478,21 @@ function buildResolvedMapsFromAssigned(
   };
 }
 
-function injectSphereTags(
+export function injectSphereTags(
   sphereMap: Map<EntryKey, SphereEntry>,
   tagMap: Map<string, TagEntry>,
 ): void {
+  const existingLabels = new Set(
+    [...tagMap.values()].map((tag) => tag.label.toLowerCase()),
+  );
   for (const [, sphere] of sphereMap) {
     const sphereTagId = `${sphere.id}-sphere`;
     if (!tagMap.has(sphereTagId)) {
+      const collides = existingLabels.has(sphere.name.toLowerCase());
       tagMap.set(sphereTagId, {
         type: "tag",
         id: sphereTagId,
-        label: `${sphere.name} (Sphere)`,
+        label: collides ? `${sphere.name} (Sphere)` : sphere.name,
         priority: 50,
         description: `Associated with the ${sphere.name} sphere.`,
         sourceBook: "__built-in__",

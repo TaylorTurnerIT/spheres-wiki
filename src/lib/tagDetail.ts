@@ -16,7 +16,7 @@ export type TagDetailRow = {
   system: string;
   href: string;
   sphereId?: string;
-  entryType: "talent" | "feat" | "sphere" | "class";
+  entryType: "talent" | "feat" | "sphere" | "class" | "drawback";
   sphereName: string;
   sourceBook: string;
   provenance: ContentProvenance;
@@ -52,6 +52,7 @@ const FALLBACK_SPHERE_LABEL: Record<TagDetailRow["entryType"], string> = {
   feat: "General",
   sphere: "sphere",
   class: "Class",
+  drawback: "Casting Traditions",
 };
 
 // fallow-ignore-next-line complexity
@@ -61,7 +62,15 @@ function rowsFor(
   maps: Maps,
   sphereIndex: Map<string, any>,
 ): TagDetailRow[] {
-  const { talentMap, featMap, sphereMap, classMap, bookMetaMap, tagMap } = maps;
+  const {
+    talentMap,
+    featMap,
+    sphereMap,
+    classMap,
+    drawbackMap,
+    bookMetaMap,
+    tagMap,
+  } = maps;
   const rows: TagDetailRow[] = [];
 
   const badges = (entry: any) =>
@@ -97,6 +106,12 @@ function rowsFor(
       entryType: "class",
       href: (c) => `/${system}/classes/${c.id}/`,
       sphereOf: () => undefined,
+    },
+    {
+      entries: drawbackMap,
+      entryType: "drawback",
+      href: (d) => `/${system}/casting-traditions/#${d.id}`,
+      sphereOf: (d) => d.sphere ?? d.spheres?.[0],
     },
   ];
 
