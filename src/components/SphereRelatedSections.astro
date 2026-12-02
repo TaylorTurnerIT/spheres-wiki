@@ -1,0 +1,114 @@
+---
+import { url } from "@/lib/url";
+import EntryCard from "@/components/EntryCard.astro";
+import CollapsibleSectionHeading from "@/components/CollapsibleSectionHeading.astro";
+import SphereIcon from "@/components/SphereIcon.astro";
+import type {
+  DualSphereGroup,
+  RenderedSphereDrawback,
+} from "@/lib/spherePage";
+import type { BookMeta, TagEntry } from "@/lib/types";
+
+interface Props {
+  system: string;
+  sphereName: string;
+  drawbacks: RenderedSphereDrawback[];
+  dualSpheres: DualSphereGroup[];
+  tagMap: Map<string, TagEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+}
+
+const {
+  system,
+  sphereName,
+  drawbacks,
+  dualSpheres,
+  tagMap,
+  bookMetaMap,
+} = Astro.props;
+const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
+---
+
+{hasRelated && (
+  <div class="sphere-related" data-sphere-related>
+    <div class="section-group">
+      {drawbacks.length > 0 && (
+        <div class="section-block">
+          <CollapsibleSectionHeading
+            label="Sphere Drawbacks"
+            id="sphere-drawbacks"
+            controls="sphere-drawbacks-entries"
+            dataKey="catId"
+            dataValue="sphere-drawbacks"
+          />
+          <div class="section-entries" id="sphere-drawbacks-entries" aria-hidden="false">
+            <p class="sphere-section-blurb">
+              Sphere-specific drawbacks restrict how you use the {sphereName} sphere in exchange for a bonus talent from this sphere.
+              Browse all drawbacks and build a tradition on{" "}
+              <a href={url("/power/casting-traditions/#sphere-specific-drawbacks")}>Casting Traditions</a>.
+            </p>
+            <div class="talent-list">
+              {drawbacks.map((drawback) => (
+                <EntryCard
+                  id={drawback.anchorId}
+                  anchorOn="block"
+                  showAnchorLink={true}
+                  collapsible={true}
+                  defaultOpen={false}
+                  detailLinkLabel="View in Casting Traditions"
+                  pagefindWeight="0.4"
+                  name={drawback.name}
+                  href={drawback.href}
+                  sourceBookTitle={drawback.sourceBookTitle}
+                  tagIds={drawback.tagIds}
+                  Content={drawback.Content}
+                  tagMap={tagMap}
+                  bookMetaMap={bookMetaMap}
+                  system={system}
+                  provenance={drawback.provenance}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {dualSpheres.length > 0 && (
+        <div class="section-block">
+          <CollapsibleSectionHeading
+            label="Dual-Spheres"
+            id="dual-spheres"
+            controls="dual-spheres-entries"
+            dataKey="catId"
+            dataValue="dual-spheres"
+          />
+          <div class="section-entries" id="dual-spheres-entries" aria-hidden="false">
+            <p class="sphere-section-blurb">
+              Dual-sphere feats and talents combine the {sphereName} sphere with a second sphere.
+              Browse every cross-sphere option under the{" "}
+              <a href={url("/tags/dual-sphere/")}>Dual-Sphere tag</a>, or jump to a paired sphere below.
+            </p>
+            <div class="dual-sphere-grid">
+              {dualSpheres.map((partner) => (
+                <div class="dual-sphere-card">
+                  <a href={url(`/${system}/${partner.id}/`)} class="dual-sphere-head">
+                    <SphereIcon icon={partner.icon} class="dual-sphere-icon" />
+                    <span class="dual-sphere-name">{partner.name}</span>
+                    <span class="dual-sphere-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                  <ul class="dual-sphere-entries">
+                    {partner.entries.map((entry) => (
+                      <li>
+                        <a href={entry.href}>{entry.name}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+)}

@@ -4,6 +4,7 @@ import {
   buildResolvedMaps,
   buildTagMap,
   fetchBookCollections,
+  injectSphereTags,
 } from "../../src/lib/resolveEntries";
 import { systemIdKey } from "../../src/lib/systems";
 import type {
@@ -677,6 +678,53 @@ describe("buildTagMap — negative priorities", () => {
       },
     ]);
     expect(map.get("talent")?.priority).toBe(-10);
+  });
+
+  it("omits (Sphere) on non-colliding sphere tags and keeps it only on label collisions", () => {
+    const tagMap = buildTagMap([
+      {
+        slug: "ultimate-spheres-of-power",
+        rawTagEntries: [
+          {
+            id: "light",
+            label: "Light",
+            priority: 15,
+            description: "Light descriptor tag.",
+          },
+        ],
+      },
+    ]);
+    const sphereMap = new Map([
+      [
+        systemIdKey("power", "alteration"),
+        {
+          type: "sphere" as const,
+          id: "alteration",
+          system: "power",
+          name: "Alteration",
+          icon: "alteration",
+          sourceBook: "ultimate-spheres-of-power",
+          tags: [],
+        },
+      ],
+      [
+        systemIdKey("power", "light"),
+        {
+          type: "sphere" as const,
+          id: "light",
+          system: "power",
+          name: "Light",
+          icon: "light",
+          sourceBook: "ultimate-spheres-of-power",
+          tags: [],
+        },
+      ],
+    ]);
+
+    injectSphereTags(sphereMap, tagMap);
+
+    expect(tagMap.get("alteration-sphere")?.label).toBe("Alteration");
+    expect(tagMap.get("light-sphere")?.label).toBe("Light (Sphere)");
   });
 });
 

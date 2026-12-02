@@ -187,6 +187,7 @@ export type TalentEntry = {
   name: string;
   sourceBook: string;
   tags: string[];
+  hasPrerequisites?: boolean;
   modifies?: string;
 };
 
@@ -318,6 +319,7 @@ export type FeatEntry = {
   dualSphere?: string;
   summary?: string;
   tags: string[];
+  hasPrerequisites?: boolean;
   modifies?: string;
 };
 

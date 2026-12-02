@@ -1,0 +1,101 @@
+---
+interface Props {
+  metaEntries: Array<[string, string]>;
+  entryLists: Array<{ label: string; items: { name: string; href?: string }[] }>;
+  builderActions: Array<{
+    entryId: string;
+    kind: "drawback" | "sphere-drawback" | "boon";
+  }>;
+  showFooter: boolean;
+  href?: string;
+  detailLinkLabel?: string;
+  anchorCopyId?: string;
+  name: string;
+}
+
+const {
+  metaEntries,
+  entryLists,
+  builderActions,
+  showFooter,
+  href,
+  detailLinkLabel = "Open full page",
+  anchorCopyId,
+  name,
+} = Astro.props;
+---
+
+{metaEntries.length > 0 && (
+  <div class="entry-card-details">
+    {metaEntries.map(([k, v]) => (
+      <div class="ec-meta-row">
+        <strong>{k}:</strong> {v}
+      </div>
+    ))}
+  </div>
+)}
+<slot />
+{entryLists.length > 0 && (
+  <div class="entry-card-details">
+    {entryLists.map((list) => (
+      <div class="ec-meta-row">
+        <strong>{list.label}:</strong>{" "}
+        {list.items.map((item) => (
+          <span class="ec-meta-item">
+            {item.href ? <a href={item.href}>{item.name}</a> : item.name}
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+)}
+{builderActions.length > 0 && (
+  <div class="entry-card-actions">
+    {builderActions.map((action) => (
+      <button
+        class="entry-card-action-btn"
+        data-action-add={action.entryId}
+        data-action-kind={action.kind}
+        type="button"
+      >
+        Add to Builder
+      </button>
+    ))}
+  </div>
+)}
+{showFooter && (
+  <div class="entry-card-footer">
+    {href && (
+      <a href={href} class="entry-detail-link" data-astro-prefetch="hover">
+        <span>{detailLinkLabel}</span>
+        <span class="entry-detail-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    )}
+    {anchorCopyId && (
+      <div class="entry-card-footer-actions">
+        <button
+          type="button"
+          class="entry-copy-btn"
+          data-anchor-copy={anchorCopyId}
+          data-anchor-name={name}
+          aria-label={`Copy link to ${name}`}
+          title="Copy link"
+        >
+          <svg class="entry-action-icon" aria-hidden="true"><use href="#ui-link" /></svg>
+          <span class="entry-copy-label">Copy link</span>
+        </button>
+        <button
+          type="button"
+          class="entry-copy-btn"
+          data-text-copy={anchorCopyId}
+          data-anchor-name={name}
+          aria-label={`Copy text of ${name}`}
+          title="Copy text"
+        >
+          <svg class="entry-action-icon" aria-hidden="true"><use href="#ui-copy" /></svg>
+          <span class="entry-copy-label">Copy text</span>
+        </button>
+      </div>
+    )}
+  </div>
+)}

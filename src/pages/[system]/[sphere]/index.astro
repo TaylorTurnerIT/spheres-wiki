@@ -2,19 +2,19 @@
 import { render } from 'astro:content';
 import { url } from "@/lib/url";
 import WikiPage from '@/layouts/WikiPage.astro';
-import TableOfContents from '@/components/TableOfContents.astro';
-import SourceBookCallout from '@/components/SourceBookCallout.astro';
+import SphereWorkbench from '@/components/SphereWorkbench.astro';
+import SphereMobileToc from '@/components/SphereMobileToc.astro';
+import SphereRightRail from '@/components/SphereRightRail.astro';
+import SphereRelatedSections from '@/components/SphereRelatedSections.astro';
 import type { TocItem, TocGroup } from '@/components/TableOfContents.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildSections } from '@/lib/categorize';
 import type { SectionResult } from '@/lib/categorize';
 import { splitBodyOnMarkers, renderMarkdownFragment, findBaseAbilityByMarker } from '@/lib/renderBody';
 import { buildOrderedTagIds } from '@/lib/tags';
-import { getFeatUrl } from '@/lib/featCategories';
 import EntryCard from '@/components/EntryCard.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import CollapsibleSectionHeading from '@/components/CollapsibleSectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import {
@@ -22,17 +22,38 @@ import {
   compactProvenance,
 } from '@/lib/contentPreferences';
 import { contentEntryKey } from '@/lib/entryIdentity';
-import type { SphereEntry, TalentEntry, FeatEntry, BookMeta, TagEntry } from '@/lib/types';
+import {
+  buildRenderedSphereDrawbacks,
+  buildRenderedSphereSections,
+  buildSphereFilterFacets,
+  buildSphereInventorySummary,
+  buildSphereMetaDescription,
+  collectDualSpheres,
+  collectSphereDrawbacks,
+  type DualSphereGroup,
+} from '@/lib/spherePage';
+import type {
+  SphereEntry,
+  TalentEntry,
+  FeatEntry,
+  DrawbackEntry,
+  BookMeta,
+  TagEntry,
+} from '@/lib/types';
 
 interface Props {
   sphere: SphereEntry;
+  systemSpheres: Array<{ id: string; name: string }>;
   base: TalentEntry[];
   allTalents: TalentEntry[];
   feats: FeatEntry[];
   sections: SectionResult[];
+  dualSpheres: DualSphereGroup[];
+  sphereDrawbacks: DrawbackEntry[];
   mainCollEntry: any;
   talentCollEntries: Map<string, any>;
   featCollEntries: Map<string, any>;
+  drawbackCollEntries: Map<string, any>;
   sourceBook: BookMeta | undefined;
   bookMetaMap: Map<string, BookMeta>;
   tagMap: Map<string, TagEntry>;
@@ -40,12 +61,17 @@ interface Props {
 
 // fallow-ignore-next-line complexity
 export async function getStaticPaths() {
-  const { sphereMap, talentMap, featMap, bookMetaMap, tagMap } = await resolveEntries();
+  const { sphereMap, talentMap, featMap, drawbackMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
   const paths = [];
 
   for (const { params: { system } } of getSystemPaths()) {
+    const systemSpheres = [...sphereMap.values()]
+      .filter((s) => s.system === system)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((s) => ({ id: s.id, name: s.name }));
+
     for (const [, sphere] of sphereMap) {
       if (sphere.system !== system) continue;
 
@@ -54,6 +80,8 @@ export async function getStaticPaths() {
       const feats      = [...featMap.values()].filter(f => (f.sphere === sphere.id || f.dualSphere === sphere.id || f.dualSphere === "any") && f.system === system).sort((a, b) => a.name.localeCompare(b.name));
 
       const sections = buildSections(sphere, allTalents.filter(t => t.tier !== 'base'), feats);
+      const dualSpheres = collectDualSpheres(allTalents, feats, sphereMap, sphere);
+      const sphereDrawbacks = collectSphereDrawbacks(drawbackMap, system, sphere.id);
 
       const talentCollEntries = new Map<string, any>();
       for (const t of allTalents) {
@@ -67,11 +95,18 @@ export async function getStaticPaths() {
         if (entry) featCollEntries.set(f.id, entry);
       }
 
+      const drawbackCollEntries = new Map<string, any>();
+      for (const d of sphereDrawbacks) {
+        const entry = allCollEntries.get(contentEntryKey('drawback', d.system, d.id));
+        if (entry) drawbackCollEntries.set(d.id, entry);
+      }
+
       const mainCollEntry = allCollEntries.get(contentEntryKey('sphere', sphere.system, sphere.id));
       const digests = [
         mainCollEntry?.digest,
         ...allTalents.map(t => talentCollEntries.get(t.id)?.digest),
         ...feats.map(f => featCollEntries.get(f.id)?.digest),
+        ...sphereDrawbacks.map(d => drawbackCollEntries.get(d.id)?.digest),
       ].filter(Boolean);
       const cacheKey = digests.length > 0 ? digests.join(":") : undefined;
 
@@ -79,13 +114,17 @@ export async function getStaticPaths() {
         params: { system, sphere: sphere.id },
         props: {
           sphere,
+          systemSpheres,
           base,
           allTalents,
           feats,
           sections,
+          dualSpheres,
+          sphereDrawbacks,
           mainCollEntry,
           talentCollEntries,
           featCollEntries,
+          drawbackCollEntries,
           sourceBook: bookMetaMap.get(sphere.sourceBook),
           bookMetaMap,
           tagMap,
@@ -99,47 +138,100 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { sphere, base, allTalents, feats, sections, mainCollEntry, talentCollEntries, featCollEntries, sourceBook, bookMetaMap, tagMap } = Astro.props;
+const {
+  sphere,
+  systemSpheres,
+  base,
+  allTalents,
+  feats,
+  sections,
+  dualSpheres,
+  sphereDrawbacks,
+  mainCollEntry,
+  talentCollEntries,
+  featCollEntries,
+  drawbackCollEntries,
+  sourceBook,
+  bookMetaMap,
+  tagMap,
+} = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
 const searchFilter = getSystemSearchFilter(system!);
 
 const talentById = new Map(allTalents.map(t => [t.id, t]));
 const featById = new Map(feats.map(f => [f.id, f]));
+const sectionTalents = allTalents.filter(t => t.tier !== 'base');
 
-type RenderedSegment = { type: 'markdown'; html: string } | { type: 'base-ability'; id: string };
+type RenderedOverviewItem =
+  | { kind: 'markdown'; html: string }
+  | {
+      kind: 'base-ability';
+      id: string;
+      name: string;
+      href: string;
+      sourceBookTitle?: string;
+      tagIds: string[];
+      Content: any;
+      provenance?: string;
+    };
+
 const rawSegments = mainCollEntry ? splitBodyOnMarkers(mainCollEntry.body) : [];
-const bodySegments: RenderedSegment[] = await Promise.all(
-  rawSegments.map(async (seg) => {
-    if (seg.type === 'markdown') {
-      return { type: 'markdown' as const, html: await renderMarkdownFragment(seg.text) };
-    }
-    return seg as { type: 'base-ability'; id: string };
-  })
-);
-
-const [talentRendered, featRendered] = await Promise.all([
+const [
+  markdownHtmlList,
+  talentRenderedList,
+  featRenderedList,
+  drawbackRenderedList,
+] = await Promise.all([
+  Promise.all(
+    rawSegments.map(async (seg) =>
+      seg.type === 'markdown' ? await renderMarkdownFragment(seg.text) : '',
+    ),
+  ),
   Promise.all([...talentCollEntries].map(async ([id, entry]) => {
     const { Content } = await render(entry);
-    return { id, Content };
+    return [id, Content] as const;
   })),
   Promise.all([...featCollEntries].map(async ([id, entry]) => {
     const { Content } = await render(entry);
-    return { id, Content };
+    return [id, Content] as const;
+  })),
+  Promise.all([...drawbackCollEntries].map(async ([id, entry]) => {
+    const { Content } = await render(entry);
+    return [id, Content] as const;
   })),
 ]);
+const talentContentMap = new Map(talentRenderedList);
+const featContentMap = new Map(featRenderedList);
+const drawbackContentMap = new Map(drawbackRenderedList);
 
+const overviewItems: RenderedOverviewItem[] = [];
 const orderedBase: typeof base = [];
 const baseSet = new Set(base.map(t => t.id));
 
-for (const seg of bodySegments) {
-  if (seg.type === 'base-ability') {
-    const t = findBaseAbilityByMarker(base, seg.id);
-    if (t && baseSet.has(t.id)) {
-      orderedBase.push(t);
-      baseSet.delete(t.id);
-    }
+for (let i = 0; i < rawSegments.length; i += 1) {
+  const seg = rawSegments[i];
+  if (seg.type === 'markdown') {
+    overviewItems.push({ kind: 'markdown', html: markdownHtmlList[i] });
+    continue;
   }
+  const t = findBaseAbilityByMarker(base, seg.id);
+  if (!t) continue;
+  if (baseSet.has(t.id)) {
+    orderedBase.push(t);
+    baseSet.delete(t.id);
+  }
+  const tBook = bookMetaMap.get(t.sourceBook);
+  overviewItems.push({
+    kind: 'base-ability',
+    id: t.id,
+    name: t.name,
+    href: url(`/${system}/${sphere.id}/${t.id}/`),
+    sourceBookTitle: tBook?.title,
+    tagIds: buildOrderedTagIds(t, bookMetaMap, tagMap, { currentSphereId: sphere.id }),
+    Content: talentContentMap.get(t.id),
+    provenance: compactProvenance(classifyBookProvenance(tBook)),
+  });
 }
 
 for (const t of base) {
@@ -147,6 +239,60 @@ for (const t of base) {
     orderedBase.push(t);
   }
 }
+
+const contributingBooks = new Set<string>([
+  sphere.sourceBook,
+  ...allTalents.map(t => t.sourceBook),
+  ...feats.map(f => f.sourceBook),
+].filter(Boolean));
+
+const inventoryCounts = {
+  baseCount: base.length,
+  talentCount: sectionTalents.length,
+  featCount: feats.length,
+  bookCount: contributingBooks.size,
+};
+
+const rawDescription = mainCollEntry?.data?.description as string | undefined;
+const inventorySummary = buildSphereInventorySummary(inventoryCounts);
+const metaDescription = buildSphereMetaDescription(
+  sphere.name,
+  sysConfig.label,
+  rawDescription,
+  inventoryCounts,
+);
+
+const { facets, entryFilterTags } = buildSphereFilterFacets(
+  system!,
+  sphere,
+  sectionTalents,
+  feats,
+  tagMap,
+  bookMetaMap,
+);
+const totalCatalogEntries = sectionTalents.length + feats.length;
+const showWorkbench = totalCatalogEntries > 0;
+const showBrowseJump = showWorkbench && overviewItems.length > 0;
+
+const renderedSections = buildRenderedSphereSections({
+  system: system!,
+  sphereId: sphere.id,
+  sections,
+  talentById,
+  featById,
+  talentContentMap,
+  featContentMap,
+  entryFilterTags,
+  bookMetaMap,
+  tagMap,
+});
+
+const renderedDrawbacks = buildRenderedSphereDrawbacks(
+  sphereDrawbacks,
+  drawbackContentMap,
+  bookMetaMap,
+  tagMap,
+);
 
 const overview: TocItem = {
   id: 'overview',
@@ -157,153 +303,209 @@ const overview: TocItem = {
 const groups: TocGroup[] = sections.map(sec => ({
   label: sec.label,
   categories: sec.categories.map(cat => ({
-            id: cat.id,
-            label: cat.label,
-            sub: cat.entries.map(e => {
+    id: cat.id,
+    label: cat.label,
+    sub: cat.entries.map(e => {
       const entry = e.type === 'talent' ? talentById.get(e.id) : featById.get(e.id);
       return { id: e.id, label: entry?.name ?? e.id };
     }),
   })),
 }));
+
+const relatedTocCategories: TocItem[] = [];
+if (renderedDrawbacks.length > 0) {
+  relatedTocCategories.push({
+    id: 'sphere-drawbacks',
+    label: 'Sphere Drawbacks',
+    sub: renderedDrawbacks.map((d) => ({ id: d.anchorId, label: d.name })),
+  });
+}
+if (dualSpheres.length > 0) {
+  relatedTocCategories.push({
+    id: 'dual-spheres',
+    label: 'Dual-Spheres',
+  });
+}
+if (relatedTocCategories.length > 0) {
+  groups.push({ label: 'Related', categories: relatedTocCategories });
+}
 ---
-<!-- fallow-ignore-next-line complexity -->
-<WikiPage title={`${sphere.name} — ${sysConfig.label} Wiki`} activeNamespace={system}>
+<WikiPage
+  title={`${sphere.name} — ${sysConfig.label} Wiki`}
+  description={metaDescription}
+  activeNamespace={system}
+  mobileFlush={true}
+>
+  <div class="sphere-page" data-sphere-page>
+    <div class="sphere-topbar">
+      <Breadcrumb crumbs={[
+        { label: "Home", href: url("/") },
+        { label: sysConfig.label, href: url(`/${system}/`) },
+        { label: sphere.name },
+      ]} />
 
-  <Breadcrumb crumbs={[
-    { label: "Home", href: url("/") },
-    { label: sysConfig.label, href: url(`/${system}/`) },
-    { label: sphere.name },
-  ]} />
-
-  <div class="content-columns">
-    <div class="content-main">
-
-      <PageHeading name={sphere.name} system={system} type="type:sphere" searchFilter={searchFilter} icon={sphere.icon} talentCount={allTalents.length} />
-      <hr class="page-title-rule" />
-
-      {mainCollEntry?.data?.description && (
-        <p class="sphere-description">{mainCollEntry.data.description}</p>
+      {systemSpheres.length > 1 && (
+        <label class="sphere-switcher-wrap">
+          <span class="sr-only">Switch sphere</span>
+          <select id="sphere-switcher" class="sphere-switcher" aria-label={`Switch ${sysConfig.label} sphere`}>
+            {systemSpheres.map((item) => (
+              <option value={url(`/${system}/${item.id}/`)} selected={item.id === sphere.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
-
-      {bodySegments.map(seg => {
-        if (seg.type === 'markdown') {
-          return <div class="entry-description" set:html={seg.html} />;
-        }
-        const t = findBaseAbilityByMarker(base, seg.id);
-        const tContent = t ? talentRendered.find(r => r.id === t.id) : undefined;
-        const tBook = t ? bookMetaMap.get(t.sourceBook) : undefined;
-        return t ? (
-          <div data-pagefind-weight="0.5">
-            <EntryCard
-              id={t.id}
-              name={t.name}
-              sourceBookTitle={tBook?.title}
-              tagIds={buildOrderedTagIds(t, bookMetaMap, tagMap, { currentSphereId: sphere.id })}
-              Content={tContent?.Content}
-              href={url(`/${system}/${sphere.id}/${t.id}/`)}
-              tagMap={tagMap}
-              bookMetaMap={bookMetaMap}
-              system={system}
-              provenance={compactProvenance(classifyBookProvenance(tBook))}
-            />
-          </div>
-        ) : null;
-      })}
-      {sections.length > 0 && (
-        <div class="page-actions">
-          <button id="toggle-all-sections" class="btn">Collapse All</button>
-        </div>
-      )}
-
-      {sections.map(sec => (
-        <div class="section-group">
-          <SectionHeading label={sec.label} />
-
-          {sec.categories.map(cat => (
-            <div class="section-block">
-              <CollapsibleSectionHeading
-                label={cat.label}
-                id={cat.id}
-                controls={`${cat.id}-entries`}
-                dataKey="catId"
-                dataValue={cat.id}
-              />
-              <div class="section-entries" id={`${cat.id}-entries`} aria-hidden="false">
-              {cat.entries.length === 0
-                ? <p class="section-empty">No entries yet.</p>
-                : <div class="talent-list">
-                    {cat.entries.map(e => {
-                      const talent = e.type === 'talent' ? talentById.get(e.id) : undefined;
-                      const feat = e.type === 'feat' ? featById.get(e.id) : undefined;
-                      const entry = talent ?? feat;
-                      if (!entry) return null;
-
-                      const content = talent ? talentRendered.find(r => r.id === e.id) : featRendered.find(r => r.id === e.id);
-                      const entryBook = bookMetaMap.get(entry.sourceBook);
-
-                      return (
-                        <EntryCard
-                          id={entry.id}
-                          anchorOn="block"
-                          pagefindWeight="0.5"
-                          transitionName={`entry-title-${entry.id}`}
-                          name={entry.name}
-                          href={url(talent ? `/${system}/${sphere.id}/${entry.id}/` : getFeatUrl(entry as FeatEntry, tagMap))}
-                          sourceBookTitle={entryBook?.title}
-                          tagIds={buildOrderedTagIds(entry, bookMetaMap, tagMap, { currentSphereId: sphere.id })}
-                          Content={content?.Content}
-                          tagMap={tagMap}
-                          bookMetaMap={bookMetaMap}
-                          system={system}
-                          provenance={compactProvenance(classifyBookProvenance(entryBook))}
-                        />
-                      );
-                    })}
-                  </div>
-              }
-              </div>
-            </div>
-          ))}
-
-          {sec.categories.length === 0 && (
-            <p class="section-empty">No entries yet.</p>
-          )}
-        </div>
-      ))}
-
     </div>
 
-    <aside class="right-rail" aria-label="Page contents">
-      <TableOfContents overview={overview} groups={groups} system={sysConfig.cssKey as 'power' | 'might' | 'guile' | 'champ'} />
-      <SourceBookCallout book={sourceBook} />
-    </aside>
-  </div>
+    <div class="content-columns sphere-columns">
+      <div class="content-main">
 
+        <header class="sphere-masthead">
+          <PageHeading
+            name={sphere.name}
+            system={system!}
+            type="type:sphere"
+            searchFilter={searchFilter}
+            icon={sphere.icon}
+            talentCount={allTalents.length}
+          />
+          {rawDescription && (
+            <p class="sphere-description">{rawDescription}</p>
+          )}
+          <div class="sphere-masthead-meta">
+            <span class="sphere-inventory">{inventorySummary}</span>
+            {showBrowseJump && (
+              <a href="#sphere-catalog" class="sphere-meta-link">Browse talents and feats</a>
+            )}
+            {renderedDrawbacks.length > 0 && (
+              <a href="#sphere-drawbacks" class="sphere-meta-link">Sphere drawbacks</a>
+            )}
+            {dualSpheres.length > 0 && (
+              <a href="#dual-spheres" class="sphere-meta-link">Dual-spheres</a>
+            )}
+          </div>
+        </header>
+
+        <SphereMobileToc
+          orderedBase={orderedBase}
+          groups={groups}
+          showWorkbench={showWorkbench}
+        />
+
+        {overviewItems.length > 0 && (
+          <section class="sphere-overview" aria-label="Sphere overview">
+            {overviewItems.map((item) =>
+              item.kind === 'markdown' ? (
+                <div class="entry-description" set:html={item.html} />
+              ) : (
+                <div data-pagefind-weight="0.5">
+                  <EntryCard
+                    id={item.id}
+                    anchorOn="block"
+                    variant="base"
+                    showAnchorLink={true}
+                    name={item.name}
+                    sourceBookTitle={item.sourceBookTitle}
+                    tagIds={item.tagIds}
+                    Content={item.Content}
+                    href={item.href}
+                    tagMap={tagMap}
+                    bookMetaMap={bookMetaMap}
+                    system={system}
+                    provenance={item.provenance}
+                  />
+                </div>
+              ),
+            )}
+          </section>
+        )}
+
+        {showWorkbench && (
+          <SphereWorkbench
+            sphereName={sphere.name}
+            facets={facets}
+          />
+        )}
+
+        <div class="sphere-catalog" data-sphere-catalog data-density="full">
+          <div id="sphere-filter-empty" class="sphere-empty-state" hidden>
+            <p class="sphere-empty-title">No {sphere.name} entries match those filters.</p>
+            <p class="sphere-empty-hint">Try broadening the search term, tag, tier, or source book.</p>
+            <button id="sphere-empty-reset" type="button" class="btn">Clear filters</button>
+          </div>
+
+          {renderedSections.map((sec) => (
+            <div class="section-group">
+              {sec.categories.map((cat) => (
+                <div class="section-block">
+                  <CollapsibleSectionHeading
+                    label={cat.label}
+                    id={cat.id}
+                    controls={`${cat.id}-entries`}
+                    dataKey="catId"
+                    dataValue={cat.id}
+                  />
+                  <div class="section-entries" id={`${cat.id}-entries`} aria-hidden="false">
+                    {cat.cards.length === 0 ? (
+                      <p class="section-empty">No entries yet.</p>
+                    ) : (
+                      <div class="talent-list">
+                        {cat.cards.map((card) => (
+                          <EntryCard
+                            id={card.id}
+                            anchorOn="block"
+                            showAnchorLink={true}
+                            collapsible={true}
+                            defaultOpen={true}
+                            catalogData={card.catalogData}
+                            pagefindWeight="0.5"
+                            name={card.name}
+                            href={card.href}
+                            sourceBookTitle={card.sourceBookTitle}
+                            tagIds={card.tagIds}
+                            Content={card.Content}
+                            tagMap={tagMap}
+                            bookMetaMap={bookMetaMap}
+                            system={system}
+                            provenance={card.provenance}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {sec.categories.length === 0 && (
+                <p class="section-empty">No entries yet.</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <SphereRelatedSections
+          system={system!}
+          sphereName={sphere.name}
+          drawbacks={renderedDrawbacks}
+          dualSpheres={dualSpheres}
+          tagMap={tagMap}
+          bookMetaMap={bookMetaMap}
+        />
+
+      </div>
+
+      <SphereRightRail
+        systemCssKey={sysConfig.cssKey as 'power' | 'might' | 'guile' | 'champ'}
+        showWorkbench={showWorkbench}
+        overview={overview}
+        groups={groups}
+        sourceBook={sourceBook}
+      />
+    </div>
+  </div>
 </WikiPage>
 
 <script>
-import { setCollapsibleState, bindCollapseToggle } from '@/lib/collapseClient';
-
-document.addEventListener('astro:page-load', () => {
-  function sectionTarget(btn: HTMLButtonElement): HTMLElement | null {
-    return document.getElementById(`${btn.dataset.catId!}-entries`);
-  }
-
-  document.querySelectorAll<HTMLButtonElement>('.section-heading-toggle').forEach(btn => {
-    const entries = sectionTarget(btn);
-    if (entries) bindCollapseToggle(btn, entries, btn.dataset.catId);
-  });
-
-  const toggleAllBtn = document.getElementById('toggle-all-sections') as HTMLButtonElement | null;
-  if (!toggleAllBtn) return;
-
-  toggleAllBtn.addEventListener('click', () => {
-    const shouldExpand = toggleAllBtn.textContent?.trim() === 'Expand All';
-    document.querySelectorAll<HTMLButtonElement>('.section-heading-toggle').forEach(btn => {
-      const entries = sectionTarget(btn);
-      if (entries) setCollapsibleState(btn, entries, shouldExpand, btn.dataset.catId);
-    });
-    toggleAllBtn.textContent = shouldExpand ? 'Collapse All' : 'Expand All';
-  });
-});
+  import '@/lib/spherePageClient';
 </script>

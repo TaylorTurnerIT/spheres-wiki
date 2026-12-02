@@ -1,5 +1,6 @@
 ---
 import TagBadge from "@/components/TagBadge.astro";
+import EntryCardDetails from "@/components/EntryCardDetails.astro";
 import type { TagEntry, BookMeta } from "@/lib/types";
 
 interface Props {
@@ -14,11 +15,20 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   builderActions?: { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" }[];
-  transitionName?: string;
   pagefindWeight?: string;
   anchorOn?: "heading" | "block";
   system?: string;
   provenance?: string;
+  variant?: "default" | "base";
+  showAnchorLink?: boolean;
+  collapsible?: boolean;
+  defaultOpen?: boolean;
+  detailLinkLabel?: string;
+  catalogData?: {
+    tier?: string;
+    tags?: string[];
+    book?: string;
+  };
 }
 
 const {
@@ -33,77 +43,118 @@ const {
   bookMetaMap,
   entryLists = [],
   builderActions = [],
-  transitionName,
   pagefindWeight,
   anchorOn = "heading",
   system,
   provenance,
+  variant = "default",
+  showAnchorLink = false,
+  collapsible = false,
+  defaultOpen = true,
+  detailLinkLabel,
+  catalogData,
 } = Astro.props;
 
-const hasMetadata = metadata && Object.keys(metadata).length > 0;
+const metaEntries = metadata ? Object.entries(metadata) : [];
+const cardClasses = ["entry-card-block", "accent-card"];
+if (variant === "base") cardClasses.push("entry-card--base");
+if (collapsible) cardClasses.push("entry-card--collapsible");
+const cardClass = cardClasses.join(" ");
+const headerClass = collapsible
+  ? "talent-header entry-card-summary"
+  : "talent-header";
+const RootTag = collapsible ? "details" : "div";
+const HeaderTag = collapsible ? "summary" : "div";
+const openAttr = collapsible ? defaultOpen : undefined;
+const blockId = anchorOn === "block" ? id : undefined;
+const headingId = anchorOn === "heading" ? id : undefined;
+const prefSystem = provenance ? system : undefined;
+const catalogAttr = catalogData ? "" : undefined;
+const entryTagsAttr = catalogData?.tags?.length
+  ? catalogData.tags.join(",")
+  : undefined;
+const anchorCopyId = showAnchorLink && id ? id : undefined;
+const showTitleLink = Boolean(href) && !collapsible;
+const showInlineAnchor = Boolean(anchorCopyId) && !collapsible;
+const showCollapsibleFooter = collapsible && Boolean(href || anchorCopyId);
+const inlineSource = collapsible ? undefined : sourceBookTitle;
+const summarySource = collapsible ? sourceBookTitle : undefined;
 ---
-
-<!-- fallow-ignore-next-line complexity -->
-<div class="entry-card-block accent-card" id={anchorOn === "block" ? id : undefined} data-pagefind-weight={pagefindWeight} data-pref-system={provenance ? system : undefined} data-pref-provenance={provenance}>
-  <div class="talent-header">
-    <div class="talent-header-top">
-      <h3 class="entry-card-heading" id={anchorOn === "heading" ? id : undefined}>
-        {href
-          ? <a href={href} class="talent-name" data-astro-prefetch="hover" transition:name={transitionName}>{name}</a>
-          : <span class="talent-name">{name}</span>
-        }
-      </h3>
-      {sourceBookTitle && <span class="talent-source">{sourceBookTitle}</span>}
-    </div>
-    {tagIds.length > 0 && (
-      <div class="talent-header-bottom">
-        {tagIds.map(tagId => (
-          <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />
-        ))}
+<RootTag
+  class={cardClass}
+  id={blockId}
+  open={openAttr}
+  data-pagefind-weight={pagefindWeight}
+  data-pref-system={prefSystem}
+  data-pref-provenance={provenance}
+  data-sphere-catalog-card={catalogAttr}
+  data-entry-tier={catalogData?.tier}
+  data-entry-tags={entryTagsAttr}
+  data-entry-book={catalogData?.book}
+>
+  <HeaderTag class={headerClass}>
+    <div class="entry-header-main">
+      <div class="talent-header-top">
+        <h3 class="entry-card-heading" id={headingId}>
+          {showTitleLink
+            ? <a href={href} class="talent-name" data-astro-prefetch="hover">{name}</a>
+            : <span class="talent-name">{name}</span>
+          }
+          {showInlineAnchor && (
+            <span class="entry-inline-actions">
+              <button
+                type="button"
+                class="entry-icon-btn"
+                data-anchor-copy={anchorCopyId}
+                data-anchor-name={name}
+                aria-label={`Copy link to ${name}`}
+                title="Copy link"
+              >
+                <svg class="entry-action-icon" aria-hidden="true"><use href="#ui-link" /></svg>
+              </button>
+              <button
+                type="button"
+                class="entry-icon-btn"
+                data-text-copy={anchorCopyId}
+                data-anchor-name={name}
+                aria-label={`Copy text of ${name}`}
+                title="Copy text"
+              >
+                <svg class="entry-action-icon" aria-hidden="true"><use href="#ui-copy" /></svg>
+              </button>
+            </span>
+          )}
+        </h3>
+        {inlineSource && <span class="talent-source">{inlineSource}</span>}
       </div>
-    )}
-  </div>
-  <slot />
-  {hasMetadata && (
-    <div class="entry-card-details">
-      {Object.entries(metadata!).map(([k, v]) => (
-        <div class="ec-meta-row">
-          <strong>{k}:</strong> {v}
-        </div>
-      ))}
-    </div>
-  )}
-  {Content && <div class="entry-description"><Content /></div>}
-  {entryLists.length > 0 && (
-    <div class="entry-card-details">
-      {entryLists.map((list) => (
-        <div class="ec-meta-row">
-          <strong>{list.label}:</strong>{" "}
-          {list.items.map((item, i) => (
-            <>
-              {i > 0 && ", "}
-              {item.href ? <a href={item.href}>{item.name}</a> : <span>{item.name}</span>}
-            </>
+      {tagIds.length > 0 && (
+        <div class="talent-header-bottom">
+          {tagIds.map((tagId) => (
+            <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} prefetch={false} />
           ))}
         </div>
-      ))}
+      )}
     </div>
-  )}
-  {builderActions.length > 0 && (
-    <div class="entry-card-actions">
-      {builderActions.map((action) => (
-        <button
-          class="entry-card-action-btn"
-          data-action-add={action.entryId}
-          data-action-kind={action.kind}
-          type="button"
-        >
-          Add to Builder
-        </button>
-      ))}
-    </div>
-  )}
-</div>
+    {summarySource && <span class="talent-source">{summarySource}</span>}
+    {collapsible && <span class="entry-chevron" aria-hidden="true"></span>}
+  </HeaderTag>
+
+  <div class="entry-card-body">
+    <slot />
+    <EntryCardDetails
+      metaEntries={metaEntries}
+      entryLists={entryLists}
+      builderActions={builderActions}
+      showFooter={showCollapsibleFooter}
+      href={href}
+      detailLinkLabel={detailLinkLabel}
+      anchorCopyId={anchorCopyId}
+      name={name}
+    >
+      {Content && <div class="entry-description"><Content /></div>}
+    </EntryCardDetails>
+  </div>
+</RootTag>
 
 <style>
   /* frame + hover z-index come from the shared .accent-card utility;
@@ -116,9 +167,232 @@ const hasMetadata = metadata && Object.keys(metadata).length > 0;
     font-size: inherit;
     line-height: inherit;
     margin: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
   }
 
-  .entry-card-details {
+  .entry-inline-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  @keyframes entry-icon-pop {
+    0% {
+      transform: scale(0.72);
+    }
+    55% {
+      transform: scale(1.16);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .entry-icon-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--clr-muted);
+    cursor: pointer;
+    padding: 0;
+    border-radius: 3px;
+    opacity: 0;
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .entry-card-block:hover .entry-icon-btn,
+  .entry-card-block:focus-within .entry-icon-btn,
+  .entry-icon-btn:focus-visible,
+  .entry-icon-btn[data-copied="true"] {
+    opacity: 0.85;
+  }
+
+  .entry-icon-btn:hover {
+    opacity: 1;
+    color: var(--clr-active);
+    border-color: color-mix(in srgb, var(--clr-active) 35%, var(--clr-border));
+    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .entry-icon-btn:active {
+    transform: translateY(0) scale(0.92);
+  }
+
+  .entry-icon-btn[data-copied="true"] {
+    color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 12%, transparent);
+  }
+
+  .entry-icon-btn[data-copied="true"] :global(.entry-action-icon) {
+    animation: entry-icon-pop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: none) {
+    .entry-icon-btn {
+      opacity: 0.72;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .entry-icon-btn {
+      width: 44px;
+      height: 44px;
+    }
+
+    :global(.entry-action-icon) {
+      width: 15px;
+      height: 15px;
+    }
+
+    :global(.entry-card-footer) {
+      gap: 8px;
+      margin-top: var(--sp-3);
+      padding-top: var(--sp-3);
+    }
+
+    :global(.entry-card-footer-actions) {
+      gap: 8px;
+    }
+
+    :global(.entry-copy-btn) {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: var(--fs-sm);
+      gap: 6px;
+    }
+
+    :global(.entry-detail-link) {
+      min-height: 44px;
+      padding: 6px 0;
+    }
+  }
+
+  :global(.entry-action-icon) {
+    width: 13px;
+    height: 13px;
+    display: block;
+    flex-shrink: 0;
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.entry-card-footer) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-2);
+    border-top: 1px solid color-mix(in srgb, var(--clr-border) 70%, transparent);
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+  }
+
+  :global(.entry-card-footer-actions) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  :global(.entry-copy-btn) {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: color-mix(in srgb, var(--clr-surface) 70%, transparent);
+    border: 1px solid var(--clr-border);
+    border-radius: 3px;
+    color: var(--clr-muted);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 3px 8px;
+    white-space: nowrap;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.entry-copy-btn:hover) {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-surface));
+    transform: translateY(-1px);
+  }
+
+  :global(.entry-copy-btn:hover .entry-action-icon) {
+    transform: scale(1.08);
+  }
+
+  :global(.entry-copy-btn:active) {
+    transform: translateY(0) scale(0.96);
+  }
+
+  :global(.entry-copy-btn[data-copied="true"]) {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 14%, var(--clr-surface));
+  }
+
+  :global(.entry-copy-btn[data-copied="true"] .entry-action-icon) {
+    animation: entry-icon-pop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.entry-detail-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--clr-active);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  :global(.entry-detail-arrow) {
+    display: inline-block;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.entry-detail-link:hover) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  :global(.entry-detail-link:hover .entry-detail-arrow) {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entry-icon-btn,
+    :global(.entry-copy-btn),
+    :global(.entry-action-icon),
+    :global(.entry-detail-arrow) {
+      animation: none;
+      transition: none;
+      transform: none;
+    }
+  }
+
+  :global(.entry-card-details) {
     font-size: var(--fs-sm);
     margin: 6px 0 4px;
     display: flex;
@@ -128,15 +402,19 @@ const hasMetadata = metadata && Object.keys(metadata).length > 0;
     border-bottom: 1px solid var(--clr-border);
   }
 
-  .ec-meta-row strong {
+  :global(.ec-meta-row strong) {
     font-weight: 600;
   }
 
-  .ec-meta-row a {
+  :global(.ec-meta-row a) {
     text-decoration: none;
   }
 
-  .ec-meta-row a:hover {
+  :global(.ec-meta-row a:hover) {
     text-decoration: underline;
+  }
+
+  :global(.ec-meta-item + .ec-meta-item::before) {
+    content: ", ";
   }
 </style>
