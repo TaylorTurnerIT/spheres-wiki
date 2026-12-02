@@ -38,6 +38,7 @@ interface SphereCatalogDom {
   sections: HTMLElement[];
   groups: HTMLElement[];
   toggles: HTMLButtonElement[];
+  tocLinksById: Map<string, HTMLElement[]>;
 }
 
 const DEFAULT_STATE: SphereFilterState = {
@@ -138,6 +139,20 @@ function syncUrlWithState(state: SphereFilterState): void {
   }
 }
 
+function indexTocItemLinks(): Map<string, HTMLElement[]> {
+  const map = new Map<string, HTMLElement[]>();
+  document
+    .querySelectorAll<HTMLElement>(".toc a[data-toc-item]")
+    .forEach((link) => {
+      const id = link.dataset.tocItem;
+      if (!id) return;
+      const list = map.get(id);
+      if (list) list.push(link);
+      else map.set(id, [link]);
+    });
+  return map;
+}
+
 function querySphereDom(): SphereCatalogDom | null {
   const root = document.querySelector<HTMLElement>("[data-sphere-page]");
   if (!root) return null;
@@ -192,6 +207,7 @@ function querySphereDom(): SphereCatalogDom | null {
     toggles: Array.from(
       root.querySelectorAll<HTMLButtonElement>(".section-heading-toggle"),
     ),
+    tocLinksById: indexTocItemLinks(),
   };
 }
 
@@ -200,17 +216,21 @@ function sectionTarget(btn: HTMLButtonElement): HTMLElement | null {
   return catId ? document.getElementById(`${catId}-entries`) : null;
 }
 
-function syncTocForFilter(): void {
+function syncTocForFilter(forceRecalc: boolean): void {
   const nav = document.querySelector<HTMLElement>(".toc");
   if (!nav) return;
+  let changed = false;
 
   nav.querySelectorAll<HTMLElement>(".toc-category").forEach((cat) => {
     const subLinks = Array.from(
       cat.querySelectorAll<HTMLElement>("[data-toc-item]"),
     );
     if (subLinks.length === 0) return;
-    const visibleCount = subLinks.filter((link) => !link.hidden).length;
-    cat.hidden = visibleCount === 0;
+    const nextHidden = !subLinks.some((link) => !link.hidden);
+    if (cat.hidden !== nextHidden) {
+      cat.hidden = nextHidden;
+      changed = true;
+    }
   });
 
   nav.querySelectorAll<HTMLElement>(".toc-group").forEach((group) => {
@@ -218,26 +238,39 @@ function syncTocForFilter(): void {
       group.querySelectorAll<HTMLElement>(".toc-category"),
     );
     if (cats.length === 0) return;
-    group.hidden = !cats.some((cat) => !cat.hidden);
+    const nextHidden = !cats.some((cat) => !cat.hidden);
+    if (group.hidden !== nextHidden) {
+      group.hidden = nextHidden;
+      changed = true;
+    }
   });
 
-  document.dispatchEvent(
-    new CustomEvent("class-feature-collapse", {
-      detail: { id: "sphere-filter", collapsed: false },
-    }),
-  );
+  if (changed || forceRecalc) {
+    document.dispatchEvent(
+      new CustomEvent("class-feature-collapse", {
+        detail: { id: "sphere-filter", collapsed: false },
+      }),
+    );
+  }
 }
 
-function syncCardTocLink(card: HTMLElement, filterHidden: boolean): void {
+function syncCardTocLink(
+  dom: SphereCatalogDom,
+  card: HTMLElement,
+  filterHidden: boolean,
+): boolean {
   const id = card.id;
-  if (!id) return;
-  const escaped = escapeId(id);
-  document
-    .querySelectorAll<HTMLElement>(`.toc a[data-toc-item="${escaped}"]`)
-    .forEach((link) => {
-      link.dataset.filterHidden = String(filterHidden);
-      link.hidden = filterHidden || link.dataset.prefHidden === "true";
-    });
+  if (!id) return false;
+  let changed = false;
+  for (const link of dom.tocLinksById.get(id) ?? []) {
+    const nextHidden = filterHidden || link.dataset.prefHidden === "true";
+    link.dataset.filterHidden = String(filterHidden);
+    if (link.hidden !== nextHidden) {
+      link.hidden = nextHidden;
+      changed = true;
+    }
+  }
+  return changed;
 }
 
 function expandSectionIfCollapsed(section: HTMLElement): void {
@@ -678,6 +711,7 @@ function applySphereFilters(
   const filtered = hasActiveFilters(state);
   let eligibleTotal = 0;
   let matchedTotal = 0;
+  let tocVisibilityChanged = false;
 
   for (const card of dom.cards) {
     const prefHidden = card.dataset.prefHidden === "true";
@@ -686,13 +720,15 @@ function applySphereFilters(
     const filterHidden = !prefHidden && !matches;
     card.dataset.filterHidden = String(filterHidden);
     card.hidden = prefHidden || filterHidden;
-    syncCardTocLink(card, filterHidden);
+    if (syncCardTocLink(dom, card, filterHidden)) {
+      tocVisibilityChanged = true;
+    }
     if (matches) matchedTotal += 1;
   }
 
   if (dom.catalog) dom.catalog.dataset.density = state.view;
   syncSectionCountsAndVisibility(dom, filtered);
-  syncTocForFilter();
+  syncTocForFilter(tocVisibilityChanged);
   applyControlsFromState(dom, state);
   syncStatusUi(dom, filtered, matchedTotal, eligibleTotal);
   syncUrlWithState(state);
@@ -753,10 +789,17 @@ export function initializeSpherePage(): void {
     signal,
   });
 
+  const hasPrefHidden = dom.cards.some(
+    (card) => card.dataset.prefHidden === "true",
+  );
   if (state.view === "compact") {
     setAllDetailsCardsOpen(dom, false);
   }
-  applyFilters();
+  if (hasActiveFilters(state) || state.view === "compact" || hasPrefHidden) {
+    applyFilters();
+  } else {
+    syncUrlWithState(state);
+  }
 
   const initialHash = decodeURIComponent(window.location.hash.slice(1));
   if (initialHash) {

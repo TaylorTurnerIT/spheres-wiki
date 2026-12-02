@@ -15,7 +15,6 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   builderActions?: { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" }[];
-  transitionName?: string;
   pagefindWeight?: string;
   anchorOn?: "heading" | "block";
   system?: string;
@@ -44,7 +43,6 @@ const {
   bookMetaMap,
   entryLists = [],
   builderActions = [],
-  transitionName,
   pagefindWeight,
   anchorOn = "heading",
   system,
@@ -99,8 +97,8 @@ const summarySource = collapsible ? sourceBookTitle : undefined;
       <div class="talent-header-top">
         <h3 class="entry-card-heading" id={headingId}>
           {showTitleLink
-            ? <a href={href} class="talent-name" data-astro-prefetch="hover" transition:name={transitionName}>{name}</a>
-            : <span class="talent-name" transition:name={transitionName}>{name}</span>
+            ? <a href={href} class="talent-name" data-astro-prefetch="hover">{name}</a>
+            : <span class="talent-name">{name}</span>
           }
           {showInlineAnchor && (
             <span class="entry-inline-actions">
@@ -132,7 +130,7 @@ const summarySource = collapsible ? sourceBookTitle : undefined;
       {tagIds.length > 0 && (
         <div class="talent-header-bottom">
           {tagIds.map((tagId) => (
-            <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />
+            <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} prefetch={false} />
           ))}
         </div>
       )}

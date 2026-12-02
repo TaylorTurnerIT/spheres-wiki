@@ -193,6 +193,23 @@ describe("content preferences provenance & filtering (#46)", () => {
     expect(document.getElementById("toc-mixed-cat")?.hidden).toBe(false);
     expect(document.getElementById("toc-3pp-cat")?.hidden).toBe(true);
     expect(document.getElementById("toc-3pp-group")?.hidden).toBe(true);
+
+    // Re-enabling preferences unhides previously hidden cards and TOC entries
+    localStorage.setItem("pref:power-third-party", "true");
+    expect(applyDomPreferenceFilters(readPreferences(localStorage))).toBe(0);
+    expect(document.getElementById("third-party-t")?.hidden).toBe(false);
+    expect(document.getElementById("toc-3pp-cat")?.hidden).toBe(false);
+    expect(document.getElementById("toc-3pp-group")?.hidden).toBe(false);
+
+    // Subsequent default-preference passes short-circuit without dispatching
+    let dispatched = 0;
+    const onApplied = () => {
+      dispatched += 1;
+    };
+    document.addEventListener("spheres:preferences-applied", onApplied);
+    expect(applyDomPreferenceFilters(buildDefaultPreferences())).toBe(0);
+    document.removeEventListener("spheres:preferences-applied", onApplied);
+    expect(dispatched).toBe(0);
   });
 
   it("removes the Preferences WIP notice and documents all pref:* keys in privacy.md", () => {

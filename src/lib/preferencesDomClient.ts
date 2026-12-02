@@ -1,45 +1,61 @@
 import {
+  hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
   type PreferenceMap,
   readPreferences,
 } from "@/lib/contentPreferences";
 
-function escapeCssId(id: string): string {
-  return typeof CSS !== "undefined" && typeof CSS.escape === "function"
-    ? CSS.escape(id)
-    : id.replace(/"/g, '\\"');
-}
-
 function cardAnchorId(card: HTMLElement): string {
   return card.id || card.querySelector<HTMLElement>("[id]")?.id || "";
 }
 
-function syncLegacySidebarLink(escaped: string, hidden: boolean): void {
-  document
-    .querySelectorAll<HTMLElement>(`.toc-sidebar a[href="#${escaped}"]`)
-    .forEach((link) => {
-      const item = link.closest<HTMLElement>("li") ?? link;
-      item.hidden = hidden;
-    });
+function pushMapItem<T>(map: Map<string, T[]>, key: string, item: T): void {
+  const list = map.get(key);
+  if (list) list.push(item);
+  else map.set(key, [item]);
 }
 
-function syncMainTocLink(escaped: string, hidden: boolean): void {
+function indexLegacySidebarLinks(): Map<string, HTMLElement[]> {
+  const map = new Map<string, HTMLElement[]>();
   document
-    .querySelectorAll<HTMLElement>(
-      `.toc a[data-toc-item="${escaped}"], .toc a[href="#${escaped}"]`,
-    )
+    .querySelectorAll<HTMLAnchorElement>('.toc-sidebar a[href^="#"]')
     .forEach((link) => {
-      link.dataset.prefHidden = String(hidden);
-      link.hidden = hidden || link.dataset.filterHidden === "true";
+      const id = link.getAttribute("href")?.slice(1);
+      if (!id) return;
+      pushMapItem(map, id, link.closest<HTMLElement>("li") ?? link);
     });
+  return map;
 }
 
-function syncTocLinkVisibility(card: HTMLElement, hidden: boolean): void {
+function indexMainTocLinks(): Map<string, HTMLElement[]> {
+  const map = new Map<string, HTMLElement[]>();
+  document
+    .querySelectorAll<HTMLElement>('.toc a[data-toc-item], .toc a[href^="#"]')
+    .forEach((link) => {
+      const itemKey = link.dataset.tocItem;
+      const hrefAttr = link.getAttribute("href");
+      const hrefKey = hrefAttr?.startsWith("#") ? hrefAttr.slice(1) : undefined;
+      if (itemKey) pushMapItem(map, itemKey, link);
+      if (hrefKey && hrefKey !== itemKey) pushMapItem(map, hrefKey, link);
+    });
+  return map;
+}
+
+function syncTocLinkVisibility(
+  card: HTMLElement,
+  hidden: boolean,
+  legacyLinks: Map<string, HTMLElement[]>,
+  mainLinks: Map<string, HTMLElement[]>,
+): void {
   const anchorId = cardAnchorId(card);
   if (!anchorId) return;
-  const escaped = escapeCssId(anchorId);
-  syncLegacySidebarLink(escaped, hidden);
-  syncMainTocLink(escaped, hidden);
+  for (const item of legacyLinks.get(anchorId) ?? []) {
+    item.hidden = hidden;
+  }
+  for (const link of mainLinks.get(anchorId) ?? []) {
+    link.dataset.prefHidden = String(hidden);
+    link.hidden = hidden || link.dataset.filterHidden === "true";
+  }
 }
 
 function syncTocCategoriesAndGroups(): void {
@@ -78,6 +94,15 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".section-group");
 }
 
+function needsPreferencePass(prefs: PreferenceMap): boolean {
+  if (hasActivePreferenceExclusions(prefs)) return true;
+  if (document.querySelector('[data-pref-hidden="true"]') !== null) return true;
+  return (
+    prefs["power-original"] !== true &&
+    document.querySelector('[data-pref-provenance="original"]') !== null
+  );
+}
+
 /**
  * Apply saved `/preferences/` visibility rules to server-rendered card lists
  * (sphere talent/feat lists, casting traditions, class traits, etc.).
@@ -85,31 +110,31 @@ function syncCollapsibleSections(): void {
 export function applyDomPreferenceFilters(
   prefs: PreferenceMap = readPreferences(),
 ): number {
+  if (!needsPreferencePass(prefs)) return 0;
+
+  const cards = document.querySelectorAll<HTMLElement>(
+    "[data-pref-system][data-pref-provenance]",
+  );
+  if (cards.length === 0) return 0;
+
+  const legacyLinks = indexLegacySidebarLinks();
+  const mainLinks = indexMainTocLinks();
   let hiddenCount = 0;
-  document
-    .querySelectorAll<HTMLElement>("[data-pref-system][data-pref-provenance]")
-    .forEach((card) => {
-      const visible = isEntryVisibleForPreferences(
-        card.dataset.prefSystem,
-        card.dataset.prefProvenance,
-        prefs,
-      );
-      card.dataset.prefHidden = String(!visible);
-      card.hidden = !visible || card.dataset.filterHidden === "true";
-      syncTocLinkVisibility(card, !visible);
-      if (!visible) hiddenCount += 1;
-    });
+
+  cards.forEach((card) => {
+    const visible = isEntryVisibleForPreferences(
+      card.dataset.prefSystem,
+      card.dataset.prefProvenance,
+      prefs,
+    );
+    card.dataset.prefHidden = String(!visible);
+    card.hidden = !visible || card.dataset.filterHidden === "true";
+    syncTocLinkVisibility(card, !visible, legacyLinks, mainLinks);
+    if (!visible) hiddenCount += 1;
+  });
+
   syncCollapsibleSections();
   syncTocCategoriesAndGroups();
   document.dispatchEvent(new CustomEvent("spheres:preferences-applied"));
   return hiddenCount;
-}
-
-const runtimeKey = "__spheresWikiPrefDomRuntime";
-const win = globalThis as typeof globalThis & { [runtimeKey]?: boolean };
-if (typeof document !== "undefined" && !win[runtimeKey]) {
-  win[runtimeKey] = true;
-  document.addEventListener("astro:page-load", () => {
-    applyDomPreferenceFilters();
-  });
 }
