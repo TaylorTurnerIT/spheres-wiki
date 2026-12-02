@@ -334,6 +334,7 @@ if (relatedTocCategories.length > 0) {
   title={`${sphere.name} — ${sysConfig.label} Wiki`}
   description={metaDescription}
   activeNamespace={system}
+  mobileFlush={true}
 >
   <div class="sphere-page" data-sphere-page>
     <div class="sphere-topbar">
@@ -459,7 +460,6 @@ if (relatedTocCategories.length > 0) {
                             defaultOpen={true}
                             catalogData={card.catalogData}
                             pagefindWeight="0.5"
-                            transitionName={`entry-title-${card.id}`}
                             name={card.name}
                             href={card.href}
                             sourceBookTitle={card.sourceBookTitle}

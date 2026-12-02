@@ -3421,8 +3421,13 @@ h6 {
   padding: 0;
   border-left-width: 4px;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
   background: color-mix(in srgb, var(--clr-surface) 72%, var(--clr-bg));
   transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sphere-page .entry-card--collapsible:not([open]) {
+  contain-intrinsic-size: auto 60px;
 }
 .sphere-page .entry-card--collapsible:hover {
   background: color-mix(in srgb, var(--clr-surface) 72%, var(--clr-bg));
@@ -3806,14 +3811,14 @@ select.ts-hidden-select {
     margin: 0;
     align-self: auto;
   }
-  .layout:has(.sphere-page) {
+  .layout--mobile-flush {
     padding: 0 0 var(--sp-5);
   }
-  .layout:has(.sphere-page) .tab-nav {
+  .layout--mobile-flush .tab-nav {
     padding: 8px 12px 0;
     border-bottom: 1px solid var(--clr-border);
   }
-  .content-area:has(.sphere-page) {
+  .content-area--mobile-flush {
     background: transparent;
     border: none;
     border-radius: 0;

@@ -27,14 +27,6 @@ function hasPriorityClass(el: Element): boolean {
   return PRIORITY_CLASSES.some((cls) => el.classList.contains(cls));
 }
 
-function safeQuerySelectorAll(selector: string): Element[] {
-  try {
-    return [...document.querySelectorAll(selector)];
-  } catch {
-    return [];
-  }
-}
-
 function getElementByIdFallback(id: string): HTMLElement | null {
   try {
     return document.getElementById(id);
@@ -43,65 +35,104 @@ function getElementByIdFallback(id: string): HTMLElement | null {
   }
 }
 
-function findPrioritizedCandidate(candidates: Element[]): HTMLElement | null {
-  const prioritized = candidates.find((el) => hasPriorityClass(el));
-  return prioritized ? (prioritized as HTMLElement) : null;
+function buildIdTargetMap(): Map<string, HTMLElement> {
+  const map = new Map<string, HTMLElement>();
+  for (const el of document.querySelectorAll<HTMLElement>("[id]")) {
+    const id = el.id;
+    if (!id) continue;
+    const existing = map.get(id);
+    if (!existing || (!hasPriorityClass(existing) && hasPriorityClass(el))) {
+      map.set(id, el);
+    }
+  }
+  return map;
 }
 
-function findTargetElement(id: string | undefined): HTMLElement | null {
+function resolveTarget(
+  id: string | undefined,
+  targetMap: Map<string, HTMLElement>,
+): HTMLElement | null {
   if (!id) return null;
-  const candidates = safeQuerySelectorAll(`[id="${CSS.escape(id)}"]`);
-  if (candidates.length === 0) {
-    return getElementByIdFallback(id);
-  }
-  return findPrioritizedCandidate(candidates) ?? (candidates[0] as HTMLElement);
+  return targetMap.get(id) ?? getElementByIdFallback(id);
+}
+
+interface SubLinkEntry {
+  link: HTMLAnchorElement;
+  target: HTMLElement;
 }
 
 interface HeadingEntry {
   cat: HTMLElement;
   heading: HTMLElement;
-  subLinks: HTMLAnchorElement[];
+  subItems: SubLinkEntry[];
 }
 
-function resolveHeadings(categories: HTMLElement[]): HeadingEntry[] {
+function resolveSubItems(
+  cat: HTMLElement,
+  targetMap: Map<string, HTMLElement>,
+): SubLinkEntry[] {
+  const items: SubLinkEntry[] = [];
+  for (const link of cat.querySelectorAll<HTMLAnchorElement>(
+    "[data-toc-item]",
+  )) {
+    const target = resolveTarget(link.dataset.tocItem, targetMap);
+    if (target) items.push({ link, target });
+  }
+  return items;
+}
+
+function resolveHeadings(
+  categories: HTMLElement[],
+  targetMap: Map<string, HTMLElement>,
+): HeadingEntry[] {
   return categories
     .map((cat) => ({
       cat,
-      heading: findTargetElement(cat.dataset.tocSection),
-      subLinks: [...cat.querySelectorAll<HTMLAnchorElement>("[data-toc-item]")],
+      heading: resolveTarget(cat.dataset.tocSection, targetMap),
+      subItems: resolveSubItems(cat, targetMap),
     }))
     .filter((s): s is HeadingEntry => s.heading !== null);
 }
 
-function isHeadingInViewportTop(el: HTMLElement): boolean {
-  return el.getBoundingClientRect().top <= window.innerHeight * 0.25;
-}
-
-function findCurrentSection(headings: HeadingEntry[]): HTMLElement | null {
+function findCurrentSection(
+  headings: HeadingEntry[],
+  threshold: number,
+): HTMLElement | null {
   if (headings.length === 0) return null;
   let current = headings[0].cat;
   for (const { cat, heading } of headings) {
-    if (isHeadingInViewportTop(heading)) current = cat;
+    if (!heading.hidden && heading.getBoundingClientRect().top <= threshold) {
+      current = cat;
+    }
   }
   return current;
 }
 
-function isSubLinkInViewport(el: HTMLElement): boolean {
-  return (
-    el.getBoundingClientRect().height > 0 &&
-    el.getBoundingClientRect().top <= window.innerHeight * 0.15
-  );
+function isSubLinkInViewport(el: HTMLElement, threshold: number): boolean {
+  if (el.hidden) return false;
+  const rect = el.getBoundingClientRect();
+  return rect.height > 0 && rect.top <= threshold;
 }
 
 function findCurrentSubLink(
-  headings: HeadingEntry[],
+  subItems: SubLinkEntry[],
+  threshold: number,
 ): HTMLAnchorElement | null {
   let active: HTMLAnchorElement | null = null;
-  for (const link of headings.flatMap((h) => h.subLinks)) {
-    const el = findTargetElement(link.dataset.tocItem);
-    if (el && isSubLinkInViewport(el)) active = link;
+  for (const { link, target } of subItems) {
+    if (!link.hidden && isSubLinkInViewport(target, threshold)) active = link;
   }
   return active;
+}
+
+function isNavHidden(nav: HTMLElement): boolean {
+  if (
+    typeof window === "undefined" ||
+    typeof window.getComputedStyle !== "function"
+  ) {
+    return false;
+  }
+  return window.getComputedStyle(nav).display === "none";
 }
 
 export interface TocEngineOptions {
@@ -135,16 +166,20 @@ export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
     ...nav.querySelectorAll<HTMLElement>("[data-toc-section]"),
   ];
   if (categories.length === 0) return null;
-  const headings = resolveHeadings(categories);
+  const targetMap = buildIdTargetMap();
+  const headings = resolveHeadings(categories, targetMap);
   if (headings.length === 0) return null;
 
   const allSubLinks = [
     ...nav.querySelectorAll<HTMLAnchorElement>("[data-toc-item]"),
   ];
+  const allSubItems = headings.flatMap((h) => h.subItems);
 
   function recalc() {
-    const active = findCurrentSection(headings);
-    const activeSub = findCurrentSubLink(headings);
+    if (isNavHidden(nav)) return;
+    const vh = window.innerHeight;
+    const active = findCurrentSection(headings, vh * 0.25);
+    const activeSub = findCurrentSubLink(allSubItems, vh * 0.15);
     applyActive(categories, active);
     for (const link of allSubLinks)
       link.classList.toggle("is-current", link === activeSub);
@@ -169,6 +204,7 @@ export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
     });
   };
   window.addEventListener("scroll", scrollHandler, { passive: true });
+  window.addEventListener("resize", scrollHandler, { passive: true });
   recalc();
 
   return {
@@ -176,6 +212,7 @@ export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
     stop() {
       observer.disconnect();
       window.removeEventListener("scroll", scrollHandler);
+      window.removeEventListener("resize", scrollHandler);
       if (rafId !== null) cancelAnimationFrame(rafId);
       rafPending = false;
       rafId = null;
