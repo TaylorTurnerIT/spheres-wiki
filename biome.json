@@ -10,8 +10,6 @@
       "**",
       "!**/dist",
       "!**/*.astro",
-      "!src/content/batch*.json",
-      "!src/content/current_batch.json",
       "!docs/wikidot-inventory.json"
     ],
     "ignoreUnknown": true
