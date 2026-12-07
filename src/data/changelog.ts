@@ -19,11 +19,102 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-06",
+    title: "Sphere & Index Page Cleanup and Data-Driven Metadata Refactor",
+    bannerText:
+      "Redesigned sphere pages, added the /pages/ articles & prestige classes directory, and streamlined sphere and index pages",
+    summary:
+      "Removed arbitrary inventory, facet, and section counts across sphere pages, /pages/, /archetypes/, /tags/, and search listings (#112). Moved class subtitles and descriptions into content frontmatter and consolidated system, publisher, and article-route metadata into shared configuration (#113).",
+    links: [
+      { label: "Spheres of Power", href: "/power/" },
+      { label: "Pages Directory", href: "/pages/" },
+      { label: "Archetypes Index", href: "/archetypes/" },
+      { label: "Tags Directory", href: "/tags/" },
+    ],
+  },
+  {
+    date: "2026-12-02",
+    title: "Sphere Page UI/UX Redesign",
+    summary:
+      "Redesigned sphere detail pages with a folio masthead, interactive search, tier, tag, and book workbench filtering, collapsible entry cards with Copy link and Copy text actions, contextual Sphere Drawbacks and Paired Spheres right-rail panels, a derived has-prerequisites tag, and responsive mobile outlines (#111).",
+    links: [
+      { label: "Alteration Sphere", href: "/power/alteration/" },
+      { label: "Alchemy Sphere", href: "/might/alchemy/" },
+      { label: "Investigation Sphere", href: "/guile/investigation/" },
+    ],
+  },
+  {
+    date: "2026-11-30",
+    title: "Articles & Prestige Classes Directory (/pages/)",
+    summary:
+      "Added the /pages/ directory as a searchable, filterable index for Spheres articles and prestige classes across all systems, and wired it into the sidebar and footer navigation (#103).",
+    links: [
+      { label: "Pages Directory", href: "/pages/" },
+      { label: "Bokor Prestige Class", href: "/power/classes/bokor/" },
+      { label: "Search", href: "/search/" },
+    ],
+  },
+  {
+    date: "2026-11-28",
+    title: "Nine-Round Content Audit & Validator Hardening",
+    summary:
+      "Completed nine audit rounds across the catalog to resolve Markdown, raw HTML, Wikidot residue, doubled-word typo, unbalanced-parenthesis, and prerequisite auto-linking defects (#94–#102). Repaired 7 class progression tables and misleveled features, deduplicated Guile feats, and added permanent classTable, HTML integrity, and details/summary validator guards.",
+    links: [
+      { label: "Spheres of Power", href: "/power/" },
+      { label: "Spheres of Guile", href: "/guile/" },
+      { label: "Feats Directory", href: "/feats/" },
+    ],
+  },
+  {
+    date: "2026-11-28",
+    title:
+      "PF1e Carrier Classes, Conversion Archetypes, Prestige Classes & Staged Sibling Collections",
+    summary:
+      "Ported 53 PF1e carrier classes, 29 sphere conversion archetypes, 15 Spheres prestige classes, 15 missing base classes, Renowned Warrior, and all remaining PF1e and third-party carrier archetypes (#84, #86, #91). Excluded prestige classes from base class rosters (#93) and converted 1,122 sibling-system archive pages into staged collections (#87).",
+    links: [
+      { label: "Archetypes Index", href: "/archetypes/" },
+      { label: "Pages Directory", href: "/pages/" },
+      {
+        label: "Renowned Warrior",
+        href: "/might/classes/renowned-warrior/",
+      },
+      { label: "Dissident Class", href: "/champions/classes/dissident/" },
+    ],
+  },
+  {
+    date: "2026-11-27",
+    title:
+      "3PP Spheres, Core Rules Articles, Wild Magic & Core Class Archetypes",
+    summary:
+      "Ported the 3PP Tinker, Occultism, and Veilweaving spheres, Aristeia feats, 22 Power Wild Magic tables, 39 core rules articles, 110 Power class archetypes with 492 features, and Might, Guile, and Champions core class archetypes (#79, #80, #85). Reorganized Power class features per class, fixed Hydrogen audit tier and duplicate defects, and added the 19-shard Wikidot archive master inventory (#81–#83).",
+    links: [
+      { label: "Tinker Sphere", href: "/might/tinker/" },
+      { label: "Occultism Sphere", href: "/guile/occultism/" },
+      { label: "Veilweaving Sphere", href: "/power/veilweaving/" },
+      { label: "Wild Magic", href: "/power/articles/wild-magic/" },
+      { label: "Archetypes Index", href: "/archetypes/" },
+    ],
+  },
+  {
+    date: "2026-11-27",
+    title: "Traditions, Drawbacks, Boons, Oaths, 714 Class Traits & 127 Feats",
+    summary:
+      "Ported missing traditions, drawbacks, boons, and oaths across all four systems (#76), added 127 missing Might, Guile, and Champions feats from the Wikidot archive (#77), and imported 714 selectable class traits across Might, Guile, and Champions core classes (#78).",
+    links: [
+      { label: "Casting Traditions", href: "/power/casting-traditions/" },
+      {
+        label: "Martial Traditions",
+        href: "/might/articles/martial-traditions/",
+      },
+      { label: "Trade Traditions", href: "/guile/articles/trade-traditions/" },
+      { label: "Oaths", href: "/champions/articles/oaths/" },
+      { label: "Feats Directory", href: "/feats/" },
+    ],
+  },
+  {
     date: "2026-11-27",
     title:
       "Full 64-Sphere Parity (Bear & Technomancy), 13 Core Classes, Guides & Content Filtering",
-    bannerText:
-      "Added Bear & Technomancy spheres (64/64 sphere parity), 13 Might/Guile/Champions core classes, getting-started guides, and live content preference filtering",
     summary:
       "Added the Bear sphere (28 talents) and Technomancy sphere (34 talents), 24 missing Spheres of Power talents, and 16 Power sphere feats to reach full 64-sphere Wikidot parity. Imported all 13 Might, Guile, and Champions core classes with 193 class features, published 9 Might/Guile/Champions getting-started guides and tradition pages, and wired saved content preferences across search, feats, tags, and sphere listings.",
     links: [
@@ -38,8 +129,6 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-11-27",
     title:
       "Baron's Imposing Mausoleum & Diamond Spheres: Erudition & Esoterica",
-    bannerText:
-      "Added 51 Guile & Might talents (Baron's Imposing Mausoleum, Diamond Spheres: Erudition & Esoterica) · Restored Sniper/Scoundrel/Faction/Incanter rules",
     summary:
       "Added 28 Spheres of Guile talents and 23 Spheres of Might talents from Baron's Imposing Mausoleum and Diamond Spheres: Erudition & Esoterica, plus the Mutagen tag, Survivalism Dredge/Harvest packages, Leadership Troop Subtype appendix, and Warleader's Dispiriting Roar.",
     links: [
@@ -83,6 +172,93 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
       { label: "Search", href: "/search/" },
       { label: "Tags Directory", href: "/tags/" },
       { label: "Preferences", href: "/preferences/" },
+    ],
+  },
+  {
+    date: "2026-09-18",
+    title: "Homepage Redesign, Categorized Quick-Search & Dark Mode Themes",
+    summary:
+      "Redesigned the homepage hero and sticky header search scroll transition, added a categorized quick-search panel with parchment styling, and introduced Light, Dark Parchment, and Dark Night theme variants with header layout tokens (#31–#34). Earlier performance remediation (#25, #27, #28) bounded large feat and tag catalog pages, moved search manifests to fetched JSON, and fixed Lighthouse layout shifts and base-path checks.",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "Search", href: "/search/" },
+      { label: "Tags Directory", href: "/tags/" },
+    ],
+  },
+  {
+    date: "2026-07-07",
+    title:
+      "Search-First Feats Directory (/feats/) & Codebase Cohesion Refactor",
+    summary:
+      "Rebuilt /feats/ as a search-first browse catalog with TomSelect facet filters, debounced search, URL state sync, and 1,286 batch-injected feat summaries. Standardized named-entry cards and detail pages on shared EntryCard and EntryDetailPage primitives, unified Champions routes (#11), and added the check-idioms build guard.",
+    links: [
+      { label: "Feats Directory", href: "/feats/" },
+      { label: "Champions of the Spheres", href: "/champions/" },
+      { label: "Alteration Sphere", href: "/power/alteration/" },
+    ],
+  },
+  {
+    date: "2026-06-19",
+    title: "Casting Tradition Builder, Article TOC Scroll-Spy & Quality Gates",
+    summary:
+      "Added the interactive Casting Tradition builder with structured variant traditions, drawback and boon lists, and saved tradition persistence, alongside article Table of Contents scroll-spy, a scroll-to-top button, and the Preferences content-filtering page. Adopted Bun, Biome, Fallow, and Astro type checking in the build pipeline.",
+    links: [
+      { label: "Casting Traditions", href: "/power/casting-traditions/" },
+      { label: "Preferences", href: "/preferences/" },
+      {
+        label: "Using Spheres of Power",
+        href: "/power/using-spheres-of-power/",
+      },
+    ],
+  },
+  {
+    date: "2026-06-12",
+    title:
+      "Spheres of Might & Guile Sphere Catalogs, Class Rework & @entry Auto-Linking",
+    summary:
+      "Imported 23 Spheres of Might spheres and all 15 Spheres of Guile spheres via deterministic Wikidot parsers, alongside unified [system] routes, reworked class progression tables and alternate class features, and DriveThruRPG sourcebook metadata. Added remarkEntryLinks for automatic @entry cross-linking across Markdown bodies.",
+    links: [
+      { label: "Spheres of Might", href: "/might/" },
+      { label: "Spheres of Guile", href: "/guile/" },
+      { label: "Athletics Sphere", href: "/might/athletics/" },
+      { label: "Navigation Sphere", href: "/guile/navigation/" },
+    ],
+  },
+  {
+    date: "2026-05-30",
+    title:
+      "Astro 6 Upgrade, 23 Power Spheres, 20 Classes, Search & Sourcebook Store",
+    summary:
+      "Upgraded to Astro 6 with the Content Layer API (#2), generated all 23 Spheres of Power sphere pages (1,740 talent and feat files) and 20 classes with 282 archetypes, and added the full Search page with system, type, sphere, and tag filters. Launched Sourcebook Store carousels (#3) plus the Archetypes, Community Resources, Contact, and Privacy pages.",
+    links: [
+      { label: "Spheres of Power", href: "/power/" },
+      { label: "Sourcebook Store", href: "/store/" },
+      { label: "Archetypes Index", href: "/archetypes/" },
+      { label: "Privacy Policy", href: "/privacy/" },
+    ],
+  },
+  {
+    date: "2026-05-15",
+    title:
+      "First-Class Tags, Dual-Sphere Support & Hierarchical Sphere Sections",
+    summary:
+      "Introduced first-class tag entries, priority-sorted TagBadge components with hover tooltips, /tags/ index and detail pages, and native dualSphere cross-sphere support. Added hierarchical sectionDefinitions categorization and a sticky scroll-driven Table of Contents on sphere pages.",
+    links: [
+      { label: "Tags Directory", href: "/tags/" },
+      { label: "Alteration Sphere", href: "/power/alteration/" },
+    ],
+  },
+  {
+    date: "2026-05-12",
+    title:
+      "Initial Spheres Wiki Launch, Per-Book Content Engine & Pagefind Search",
+    summary:
+      "Initialized the Astro static wiki on 2026-04-30 with the Spheres of Power, Might, Guile, and Champions design tokens, errata patch resolution, and three-column layout. Migrated content into per-book GFM collections with /power/, /might/, and /guile/ routes, configured GitHub Pages deployment, and launched Pagefind search and the Alteration sphere.",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "/about/" },
+      { label: "Legal & OGL", href: "/legal/" },
+      { label: "Spheres of Power", href: "/power/" },
     ],
   },
 ] as const;
