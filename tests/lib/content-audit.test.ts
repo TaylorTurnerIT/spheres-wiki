@@ -18,15 +18,18 @@ vi.mock("astro/loaders", () => ({
 import { entrySchema } from "../../src/content.config";
 import { inferFromPath } from "../../src/lib/inferFromPath";
 
-function getFilesRecursively(dir: string): string[] {
+function getFilesRecursively(
+  dir: string,
+  predicate = (file: string) => file.endsWith(".md"),
+): string[] {
   const results: string[] = [];
   const list = fs.readdirSync(dir);
   for (const file of list) {
     const filePath = path.join(dir, file);
     const stat = fs.statSync(filePath);
     if (stat?.isDirectory()) {
-      results.push(...getFilesRecursively(filePath));
-    } else if (file.endsWith(".md")) {
+      results.push(...getFilesRecursively(filePath, predicate));
+    } else if (predicate(file)) {
       results.push(filePath);
     }
   }
@@ -76,6 +79,18 @@ describe("Content Audit", () => {
 
   it(`found some markdown files`, () => {
     expect(mdFiles.length).toBeGreaterThan(0);
+  });
+
+  it("contains only markdown and yaml files inside src/content", () => {
+    const unexpectedFiles = getFilesRecursively(
+      contentDir,
+      (file) => file !== ".DS_Store",
+    )
+      .filter(
+        (filePath) => !filePath.endsWith(".md") && !filePath.endsWith(".yaml"),
+      )
+      .map((filePath) => path.relative(contentDir, filePath));
+    expect(unexpectedFiles).toEqual([]);
   });
 
   for (const filePath of mdFiles) {
