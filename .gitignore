@@ -59,3 +59,7 @@ docs/superpowers/
 
 # Local perf-probing Chrome (not part of the project)
 /chrome/
+
+# Python bytecode
+__pycache__/
+*.pyc
