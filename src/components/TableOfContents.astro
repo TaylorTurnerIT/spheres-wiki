@@ -123,7 +123,7 @@ document.addEventListener('astro:page-load', () => {
     activeCollapseHandler = null;
   }
 
-  const nav = document.querySelector<HTMLElement>('.toc');
+  const nav = document.querySelector<HTMLElement>('.toc:not(.article-toc)');
   if (!nav) return;
 
   engine = createTocEngine({
