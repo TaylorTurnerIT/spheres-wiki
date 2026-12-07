@@ -86,7 +86,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     title:
       "3PP Spheres, Core Rules Articles, Wild Magic & Core Class Archetypes",
     summary:
-      "Ported the 3PP Tinker, Occultism, and Veilweaving spheres, Aristeia feats, 22 Power Wild Magic tables, 39 core rules articles, 110 Power class archetypes with 492 features, and Might, Guile, and Champions core class archetypes (#79, #80, #85). Reorganized Power class features per class, fixed Hydrogen audit tier and duplicate defects, and added the 19-shard Wikidot archive master inventory (#81–#83).",
+      "Ported the 3PP Tinker, Occultism, and Veilweaving spheres, Aristeia feats, 22 Power Wild Magic tables, 39 core rules articles, 110 Power class archetypes with 492 features, and Might, Guile, and Champions core class archetypes (#79, #80, #85). Reorganized Power class features per class, fixed archive-audit tier and duplicate defects, and compiled the Wikidot archive master inventory (#81–#83).",
     links: [
       { label: "Tinker Sphere", href: "/might/tinker/" },
       { label: "Occultism Sphere", href: "/guile/occultism/" },
