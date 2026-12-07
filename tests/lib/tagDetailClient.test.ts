@@ -185,7 +185,7 @@ describe("tag detail tail", () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
-  it("hides disabled provenance rows across SSR and deferred tail chunks and updates counts (#46)", async () => {
+  it("hides disabled provenance rows across SSR and deferred tail chunks and hides status when done (#46)", async () => {
     localStorage.setItem("pref:guile-polished", "false");
     document.body.innerHTML = `
       <div class="section-group">
@@ -235,8 +235,11 @@ describe("tag detail tail", () => {
       document.querySelectorAll<HTMLElement>(".tag-entry-row"),
     ).filter((r) => !r.hidden);
     expect(visibleRows).toHaveLength(2);
-    expect(document.querySelector("[data-tag-tail-status]")?.textContent).toBe(
-      "2 entries",
+    const status = document.querySelector<HTMLElement>(
+      "[data-tag-tail-status]",
     );
+    expect(status?.dataset.state).toBe("done");
+    expect(status?.hidden).toBe(true);
+    expect(status?.textContent).toBe("");
   });
 });

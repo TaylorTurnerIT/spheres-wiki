@@ -11,30 +11,22 @@ import { resolveEntries } from "@/lib/resolveEntries";
 const { tagMap, bookMetaMap, talentMap, featMap, sphereMap, classMap } = await resolveEntries();
 const sphereIndex = buildSystemIdIndex(sphereMap.values());
 
-// Count explicit tag usage per tag id, with per-system breakdown
-type TagStats = {
-  total: number;
-  bySystem: Record<string, number>;
-};
-
-const stats = new Map<string, TagStats>();
+// Track which systems use each tag
+const systemsByTag = new Map<string, Set<string>>();
 for (const [id] of tagMap) {
-  stats.set(id, { total: 0, bySystem: {} });
+  systemsByTag.set(id, new Set());
 }
 
-function tally(tags: string[], system: string) {
+function recordTagSystems(tags: string[], system: string) {
   for (const t of tags) {
-    if (!stats.has(t)) continue;
-    const s = stats.get(t)!;
-    s.total++;
-    s.bySystem[system] = (s.bySystem[system] ?? 0) + 1;
+    systemsByTag.get(t)?.add(system);
   }
 }
 
-for (const t of talentMap.values())  tally(t.tags, t.system);
-for (const f of featMap.values())    tally(f.tags, f.system);
-for (const s of sphereMap.values())  tally(s.tags, s.system);
-for (const c of classMap.values())   tally(c.tags, c.system);
+for (const t of talentMap.values())  recordTagSystems(t.tags, t.system);
+for (const f of featMap.values())    recordTagSystems(f.tags, f.system);
+for (const s of sphereMap.values())  recordTagSystems(s.tags, s.system);
+for (const c of classMap.values())   recordTagSystems(c.tags, c.system);
 
 const SYSTEM_ORDER = Object.keys(SYSTEMS);
 
@@ -110,16 +102,12 @@ const sphereGroups = [...sphereGroupMap.values()]
     </div>
   </div>
 
-  <p class="tags-summary">
-    {tagMap.size} tag{tagMap.size !== 1 ? "s" : ""} total &mdash; {builtinTags.length} system, {userTags.length} content.
-  </p>
-
   {builtinTags.length > 0 && (
     <div class="section-group" style="margin-top: 16px;">
       <SectionHeading label="System Tags" />
       <div class="tag-table">
         {builtinTags.map(tag => (
-          <TagRow tag={tag} stats={stats.get(tag.id)!} systemOrder={SYSTEM_ORDER} tagMap={tagMap} bookMetaMap={bookMetaMap} />
+          <TagRow tag={tag} systems={SYSTEM_ORDER.filter(sys => systemsByTag.get(tag.id)?.has(sys))} tagMap={tagMap} bookMetaMap={bookMetaMap} />
         ))}
       </div>
     </div>
@@ -138,7 +126,7 @@ const sphereGroups = [...sphereGroupMap.values()]
           />
           <div class="tag-table">
             {group.tags.map(tag => (
-              <TagRow tag={tag} stats={stats.get(tag.id)!} systemOrder={SYSTEM_ORDER} tagMap={tagMap} bookMetaMap={bookMetaMap} />
+              <TagRow tag={tag} systems={SYSTEM_ORDER.filter(sys => systemsByTag.get(tag.id)?.has(sys))} tagMap={tagMap} bookMetaMap={bookMetaMap} />
             ))}
           </div>
         </div>
@@ -149,7 +137,7 @@ const sphereGroups = [...sphereGroupMap.values()]
           <SectionHeading label="General" />
           <div class="tag-table">
             {unassignedTags.map(tag => (
-              <TagRow tag={tag} stats={stats.get(tag.id)!} systemOrder={SYSTEM_ORDER} tagMap={tagMap} bookMetaMap={bookMetaMap} />
+              <TagRow tag={tag} systems={SYSTEM_ORDER.filter(sys => systemsByTag.get(tag.id)?.has(sys))} tagMap={tagMap} bookMetaMap={bookMetaMap} />
             ))}
           </div>
         </div>
@@ -192,12 +180,6 @@ const sphereGroups = [...sphereGroupMap.values()]
     .tags-legend {
       grid-template-columns: 1fr;
     }
-  }
-
-  .tags-summary {
-    font-size: var(--fs-sm);
-    color: var(--clr-muted);
-    margin-bottom: 4px;
   }
 
   .tag-table {

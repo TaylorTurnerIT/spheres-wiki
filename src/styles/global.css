@@ -3014,10 +3014,6 @@ h6 {
   gap: var(--sp-2) var(--sp-4);
   font-size: var(--fs-sm);
   color: var(--clr-muted);
-  font-variant-numeric: tabular-nums;
-}
-.sphere-inventory {
-  font-weight: 600;
 }
 .sphere-meta-link {
   color: var(--clr-active);
@@ -3069,13 +3065,6 @@ h6 {
 .sphere-mobile-toc[open] .sphere-mobile-toc-chevron {
   transform: rotate(90deg);
   color: var(--clr-active);
-}
-.sphere-mobile-toc-count {
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--clr-muted);
 }
 .sphere-mobile-toc-body {
   border-top: 1px solid var(--clr-border);
@@ -3294,11 +3283,6 @@ h6 {
 .sphere-seg-option input:focus-visible + span {
   outline: 2px solid var(--clr-brand);
   outline-offset: -2px;
-}
-.sphere-seg-count {
-  font-size: var(--fs-xs);
-  font-variant-numeric: tabular-nums;
-  opacity: 0.78;
 }
 
 .sphere-wb-selects {

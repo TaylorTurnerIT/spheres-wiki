@@ -110,8 +110,6 @@ const pf1eGroups: ClassGroup[] = [...pf1eByClass.entries()].map(([classId, arcs]
   arcs: sortArcs(arcs, classId),
 })).sort((a, b) => a.className.localeCompare(b.className));
 
-const totalCount = archetypeMap.size;
-
 ---
 <WikiPage title="Archetypes Index — Spheres Wiki" pagefindIgnore={true}>
 
@@ -124,7 +122,6 @@ const totalCount = archetypeMap.size;
   <hr class="page-title-rule" />
 
   <p class="arc-intro">
-    {totalCount} archetype{totalCount !== 1 ? "s" : ""} indexed.
     Sphere class archetypes modify a sphere system class. Pathfinder 1e archetypes adapt base classes to use the Spheres system.
   </p>
 

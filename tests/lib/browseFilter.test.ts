@@ -4,7 +4,6 @@ import {
   type BrowseState,
   compareLetters,
   compareNames,
-  countLabel,
   EMPTY_STATE,
   parseBrowseParams,
   rowMatches,
@@ -109,12 +108,5 @@ describe("compareNames", () => {
       "Beta Feat",
       "Alpha Feat",
     ]);
-  });
-});
-
-describe("countLabel", () => {
-  it("singularizes simple plural nouns for one item", () => {
-    expect(countLabel(1, "feats")).toBe("1 feat");
-    expect(countLabel(2, "feats")).toBe("2 feats");
   });
 });

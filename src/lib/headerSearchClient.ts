@@ -1,11 +1,7 @@
 // src/lib/headerSearchClient.ts
 // Header search bar and quick-search panel client logic.
 
-import {
-  CLASS_SUBTITLES,
-  getSphereSubtitle,
-  getSphereTalentCount,
-} from "@/lib/searchData";
+import { CLASS_SUBTITLES, getSphereSubtitle } from "@/lib/searchData";
 import { url } from "@/lib/url";
 
 export interface HeaderSearchItem {
@@ -17,7 +13,6 @@ export interface HeaderSearchItem {
   tier?: string;
   tags?: string[];
   icon?: string;
-  talentCount?: number;
   subtitle?: string;
 }
 
@@ -100,11 +95,10 @@ export function detectEntryType(rawType?: string, itemUrl?: string): string {
 
 // fallow-ignore-next-line complexity
 export function formatSubtitle(item: HeaderSearchItem): string {
-  const { type, system, sphere, title, url } = item;
+  const { type, system, sphere, url } = item;
 
   if (type === "sphere") {
-    const count = item.talentCount ?? getSphereTalentCount(title);
-    return getSphereSubtitle(system, count);
+    return getSphereSubtitle(system);
   }
 
   if (type === "talent" || type === "feat") {

@@ -65,10 +65,7 @@ const placeholder = `Filter ${sphereName} talents and feats`;
                 value={opt.value}
                 checked={opt.value === "all"}
               />
-              <span>
-                {opt.label}
-                <span class="sphere-seg-count">{opt.count}</span>
-              </span>
+              <span>{opt.label}</span>
             </label>
           ))}
         </fieldset>
@@ -81,7 +78,7 @@ const placeholder = `Filter ${sphereName} talents and feats`;
             <select id="sphere-filter-tag" class="sphere-wb-select" aria-label="Filter by tag">
               <option value="all">All tags</option>
               {facets.tagOptions.map((opt) => (
-                <option value={opt.value}>{opt.label} ({opt.count})</option>
+                <option value={opt.value}>{opt.label}</option>
               ))}
             </select>
           </label>
@@ -91,9 +88,9 @@ const placeholder = `Filter ${sphereName} talents and feats`;
           <label class="sphere-wb-select-wrap">
             <span class="sr-only">Filter by source book</span>
             <select id="sphere-filter-book" class="sphere-wb-select" aria-label="Filter by source book">
-              <option value="all">All books ({facets.bookOptions.length})</option>
+              <option value="all">All books</option>
               {facets.bookOptions.map((opt) => (
-                <option value={opt.value}>{opt.label} ({opt.count})</option>
+                <option value={opt.value}>{opt.label}</option>
               ))}
             </select>
           </label>

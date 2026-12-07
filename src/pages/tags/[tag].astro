@@ -63,7 +63,7 @@ const headGroups = groups.map((group) => {
 
 <WikiPage
   title={`${tag.label} — Tags — Spheres Wiki`}
-  description={`Entries tagged ${tag.label} on Spheres Wiki (${totalRows} tagged entries).`}
+  description={`Entries tagged ${tag.label} on Spheres Wiki.`}
   pagefindIgnore={true}
 >
   <Breadcrumb crumbs={[
@@ -134,7 +134,7 @@ const headGroups = groups.map((group) => {
           data-tag-tail-status
           data-tag-id={tag.id}
         >
-          Showing first {ssrRows} of {totalRows} entries — loading the rest…
+          Loading more entries…
         </p>
       )
     }

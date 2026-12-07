@@ -15,23 +15,14 @@ import type {
 } from "@/lib/types";
 import { url } from "@/lib/url";
 
-export interface SphereInventoryCounts {
-  baseCount: number;
-  talentCount: number;
-  featCount: number;
-  bookCount: number;
-}
-
 export interface SphereTierOption {
   value: "all" | "basic" | "advanced" | "feat";
   label: string;
-  count: number;
 }
 
 export interface SphereFilterOption {
   value: string;
   label: string;
-  count: number;
 }
 
 export interface SphereFilterFacets {
@@ -73,10 +64,6 @@ const EXCLUDED_FILTER_TAGS = new Set([
   "sphere",
 ]);
 
-function pluralize(count: number, singular: string, plural: string): string {
-  return `${count} ${count === 1 ? singular : plural}`;
-}
-
 /** Label for advanced-tier talents in each system's own terminology. */
 export function advancedTierLabel(system: string): string {
   if (system === "might") return "Legendary";
@@ -84,43 +71,18 @@ export function advancedTierLabel(system: string): string {
   return "Advanced";
 }
 
-/** Plain-language summary of a sphere's contents (zero middle dots or em-dashes). */
-export function buildSphereInventorySummary(
-  counts: SphereInventoryCounts,
-): string {
-  const parts: string[] = [];
-  if (counts.baseCount > 0) {
-    parts.push(pluralize(counts.baseCount, "base ability", "base abilities"));
-  }
-  if (counts.talentCount > 0) {
-    parts.push(pluralize(counts.talentCount, "talent", "talents"));
-  }
-  if (counts.featCount > 0) {
-    parts.push(pluralize(counts.featCount, "feat", "feats"));
-  }
-
-  const entrySummary =
-    parts.length > 0 ? parts.join(", ") : "Reference rules and overview";
-  if (counts.bookCount > 1) {
-    return `${entrySummary} across ${counts.bookCount} books`;
-  }
-  return entrySummary;
-}
-
 /** Per-page meta/OG description for sphere routes (SPEC V6, #108). */
 export function buildSphereMetaDescription(
   sphereName: string,
   systemLabel: string,
   rawDescription: string | undefined,
-  counts: SphereInventoryCounts,
 ): string {
   const cleaned = rawDescription?.trim();
-  const summary = buildSphereInventorySummary(counts);
-  if (cleaned) {
-    const trimmed = cleaned.endsWith(".") ? cleaned : `${cleaned}.`;
-    return `${trimmed} ${sphereName} sphere (${systemLabel}): ${summary}.`;
+  if (!cleaned) {
+    return `${sphereName} sphere overview, talents, and feats for ${systemLabel} on Spheres Wiki.`;
   }
-  return `${sphereName} sphere for ${systemLabel}: ${summary}.`;
+  const trimmed = cleaned.endsWith(".") ? cleaned : `${cleaned}.`;
+  return `${trimmed} ${sphereName} sphere reference for ${systemLabel}.`;
 }
 
 function buildTierOptions(
@@ -128,30 +90,46 @@ function buildTierOptions(
   sectionTalents: TalentEntry[],
   feats: FeatEntry[],
 ): SphereTierOption[] {
-  const basicCount = sectionTalents.filter((t) => t.tier === "basic").length;
-  const advancedCount = sectionTalents.filter(
-    (t) => t.tier === "advanced",
-  ).length;
-  const featCount = feats.length;
-  const total = basicCount + advancedCount + featCount;
-
-  const options: SphereTierOption[] = [
-    { value: "all", label: "All", count: total },
+  const candidates: Array<{ when: boolean; option: SphereTierOption }> = [
+    { when: true, option: { value: "all", label: "All" } },
+    {
+      when: sectionTalents.some((t) => t.tier === "basic"),
+      option: { value: "basic", label: "Basic" },
+    },
+    {
+      when: sectionTalents.some((t) => t.tier === "advanced"),
+      option: { value: "advanced", label: advancedTierLabel(system) },
+    },
+    {
+      when: feats.length > 0,
+      option: { value: "feat", label: "Feats" },
+    },
   ];
-  if (basicCount > 0) {
-    options.push({ value: "basic", label: "Basic", count: basicCount });
-  }
-  if (advancedCount > 0) {
-    options.push({
-      value: "advanced",
-      label: advancedTierLabel(system),
-      count: advancedCount,
-    });
-  }
-  if (featCount > 0) {
-    options.push({ value: "feat", label: "Feats", count: featCount });
-  }
-  return options;
+  return candidates.filter((c) => c.when).map((c) => c.option);
+}
+
+function incrementCount(counts: Map<string, number>, key: string): void {
+  counts.set(key, (counts.get(key) ?? 0) + 1);
+}
+
+function compareByCountThenLabel(
+  a: SphereFilterOption,
+  b: SphereFilterOption,
+  counts: Map<string, number>,
+): number {
+  const diff = (counts.get(b.value) ?? 0) - (counts.get(a.value) ?? 0);
+  return diff !== 0 ? diff : a.label.localeCompare(b.label);
+}
+
+function compareBookOptions(
+  a: SphereFilterOption,
+  b: SphereFilterOption,
+  primaryBook: string,
+  counts: Map<string, number>,
+): number {
+  if (a.value === primaryBook) return -1;
+  if (b.value === primaryBook) return 1;
+  return compareByCountThenLabel(a, b, counts);
 }
 
 function collectFilterTagsForEntry(
@@ -184,44 +162,34 @@ export function buildSphereFilterFacets(
   const entryFilterTags = new Map<string, string[]>();
 
   for (const entry of allEntries) {
-    const key = `${entry.type}:${entry.id}`;
     const tags = collectFilterTagsForEntry(
       entry,
       bookMetaMap,
       tagMap,
       sphere.id,
     );
-    entryFilterTags.set(key, tags);
+    entryFilterTags.set(`${entry.type}:${entry.id}`, tags);
     for (const tagId of tags) {
-      tagCounts.set(tagId, (tagCounts.get(tagId) ?? 0) + 1);
+      incrementCount(tagCounts, tagId);
     }
     if (entry.sourceBook) {
-      bookCounts.set(
-        entry.sourceBook,
-        (bookCounts.get(entry.sourceBook) ?? 0) + 1,
-      );
+      incrementCount(bookCounts, entry.sourceBook);
     }
   }
 
-  const tagOptions: SphereFilterOption[] = [...tagCounts.entries()]
-    .map(([value, count]) => ({
+  const tagOptions: SphereFilterOption[] = [...tagCounts.keys()]
+    .map((value) => ({
       value,
       label: tagMap.get(value)?.label ?? value,
-      count,
     }))
-    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+    .sort((a, b) => compareByCountThenLabel(a, b, tagCounts));
 
-  const bookOptions: SphereFilterOption[] = [...bookCounts.entries()]
-    .map(([value, count]) => ({
+  const bookOptions: SphereFilterOption[] = [...bookCounts.keys()]
+    .map((value) => ({
       value,
       label: bookMetaMap.get(value)?.title ?? value,
-      count,
     }))
-    .sort((a, b) => {
-      if (a.value === sphere.sourceBook) return -1;
-      if (b.value === sphere.sourceBook) return 1;
-      return b.count - a.count || a.label.localeCompare(b.label);
-    });
+    .sort((a, b) => compareBookOptions(a, b, sphere.sourceBook, bookCounts));
 
   return {
     facets: {
