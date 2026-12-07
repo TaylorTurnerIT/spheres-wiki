@@ -168,9 +168,13 @@ describe("buildPagesIndex", () => {
 
     const result = buildPagesIndex({ articleMap, classMap, bookMetaMap });
 
-    expect(result.articleCount).toBe(8);
-    expect(result.prestigeCount).toBe(2);
-    expect(result.totalCount).toBe(10);
+    expect(result.entries).toHaveLength(10);
+    expect(
+      result.entries.filter((entry) => entry.kind === "article"),
+    ).toHaveLength(8);
+    expect(
+      result.entries.filter((entry) => entry.kind === "prestige-class"),
+    ).toHaveLength(2);
 
     const byId = new Map(
       result.entries.map((entry) => [`${entry.system}/${entry.id}`, entry]),

@@ -50,7 +50,7 @@ beforeEach(() => {
           </tbody>
         </table>
       </div>
-      <p data-browse-tail-status>Showing 1 of 2 feats</p>
+      <p data-browse-tail-status>Loading remaining feats…</p>
     </div>
   `;
 });
@@ -107,6 +107,8 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     status.click();
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(status.dataset.state).toBe("done");
+    expect(status.hidden).toBe(true);
+    expect(status.textContent).toBe("");
     expect(document.querySelectorAll(".browse-row")).toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -198,8 +200,11 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     ).filter((r) => !r.hidden);
     expect(visibleRows).toHaveLength(1);
     expect(visibleRows[0]?.dataset.name).toBe("alpha");
-    expect(
-      document.querySelector("[data-browse-tail-status]")?.textContent,
-    ).toBe("1 feat");
+    const status = document.querySelector<HTMLElement>(
+      "[data-browse-tail-status]",
+    );
+    expect(status?.dataset.state).toBe("done");
+    expect(status?.hidden).toBe(true);
+    expect(status?.textContent).toBe("");
   });
 });

@@ -20,20 +20,17 @@ interface Props {
   icon?: string;
   /** Pagefind heading weight (default "10") */
   weight?: string;
-  /** Sphere talent count for search metadata */
-  talentCount?: number;
   /** Class or page subtitle for search metadata */
   subtitle?: string;
 }
 
-const { name, system, type, searchFilter, icon, weight = "10", talentCount, subtitle } = Astro.props;
+const { name, system, type, searchFilter, icon, weight = "10", subtitle } = Astro.props;
 const sysConfig = resolveSystem(system)!;
 const meta = {
   title: name,
   type: type.replace(/^type:/, ''),
   ...(searchFilter ? { system: searchFilter.replace(/^system:/, '') } : {}),
   ...(icon ? { icon } : {}),
-  ...(talentCount !== undefined ? { talentCount: String(talentCount) } : {}),
   ...(subtitle ? { subtitle } : {}),
 };
 ---
