@@ -21,7 +21,6 @@ import {
   type BrowseState,
   compareLetters,
   compareNames,
-  countLabel,
   parseBrowseParams,
   rowMatches,
   serializeBrowseParams,
@@ -151,15 +150,14 @@ function currentState(els: BrowseEls): BrowseState {
   };
 }
 
-/** Filter one letter group; returns visible and preference-eligible row counts. */
+/** Filter one letter group; returns visible row count. */
 function applyGroup(
   group: HTMLElement,
   state: BrowseState,
   descText: Record<string, string> | null,
   prefs: PreferenceMap,
-): { visible: number; eligible: number } {
+): number {
   let visible = 0;
-  let eligible = 0;
   group.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
     const data = readRowData(row);
     const allowed = isEntryVisibleForPreferences(
@@ -167,7 +165,6 @@ function applyGroup(
       data.provenance,
       prefs,
     );
-    if (allowed) eligible += 1;
     const ok = allowed && rowMatches(data, state, descText);
     row.hidden = !ok;
     if (ok) visible += 1;
@@ -175,7 +172,7 @@ function applyGroup(
   const header = group.querySelector<HTMLElement>("[data-letter-header]");
   if (header) header.hidden = visible === 0;
   group.hidden = visible === 0;
-  return { visible, eligible };
+  return visible;
 }
 
 function updateHeading(ctx: Ctx, category: string): void {
@@ -185,36 +182,16 @@ function updateHeading(ctx: Ctx, category: string): void {
     : `Browse All ${ctx.noun}`;
 }
 
-function updateBrowseStatusCount(
-  ctx: Ctx,
-  visible: number,
-  eligible: number,
-): void {
-  const status = document.querySelector<HTMLElement>(
-    "[data-browse-tail-status]",
-  );
-  if (!status || !ctx.tailLoaded || status.dataset.state === "error") return;
-  const noun = ctx.noun.toLowerCase();
-  status.textContent =
-    visible === eligible
-      ? countLabel(eligible, noun)
-      : `Showing ${visible} of ${countLabel(eligible, noun)}`;
-}
-
 function apply(ctx: Ctx): void {
   if (ctx.destroyed) return;
   const state = currentState(ctx.els);
   let visible = 0;
-  let eligible = 0;
   ctx.els.table
     .querySelectorAll<HTMLElement>(".browse-letter-group")
     .forEach((g) => {
-      const counts = applyGroup(g, state, ctx.descText.value, ctx.prefs);
-      visible += counts.visible;
-      eligible += counts.eligible;
+      visible += applyGroup(g, state, ctx.descText.value, ctx.prefs);
     });
   updateHeading(ctx, state.category);
-  updateBrowseStatusCount(ctx, visible, eligible);
   ctx.els.empty.hidden = visible !== 0;
   ctx.els.emptyMsg.textContent = `No ${ctx.noun.toLowerCase()} match your search and filters.`;
   history.replaceState(history.state, "", queryFor(state));
@@ -431,6 +408,11 @@ async function loadBrowseTail(ctx: Ctx): Promise<void> {
   const status = document.querySelector<HTMLElement>(
     "[data-browse-tail-status]",
   );
+  if (status) {
+    status.hidden = false;
+    status.dataset.state = "loading";
+    status.textContent = "Loading remaining feats…";
+  }
   try {
     const res = await fetch(url("/feats/data.json"), {
       signal: ctx.controller.signal,
@@ -473,26 +455,21 @@ async function loadBrowseTail(ctx: Ctx): Promise<void> {
         tpl.innerHTML = rows.join("");
         group.appendChild(tpl.content);
       }
-      if (status) {
-        status.textContent = `Showing ${Math.min(
-          i + CHUNK + data.cap,
-          data.total,
-        )} of ${data.total} feats`;
-      }
       await yieldToMain();
     }
     ctx.tailLoaded = true;
     if (status) {
-      status.textContent = `${data.total} feats`;
+      status.textContent = "";
+      status.hidden = true;
       status.dataset.state = "done";
     }
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
     if (status) {
+      status.hidden = false;
       status.dataset.state = "error";
-      status.textContent =
-        "Showing the first entries — the rest could not be loaded. Click to retry.";
+      status.textContent = "Some entries could not be loaded. Click to retry.";
       status.addEventListener(
         "click",
         () => {

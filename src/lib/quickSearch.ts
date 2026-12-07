@@ -121,7 +121,6 @@ function toManifestSearchItem(entry: any): HeaderSearchItem {
     sphere: entry.sphere,
     system: entry.system,
     icon: entry.icon,
-    talentCount: entry.talentCount,
     subtitle: entry.subtitle,
     tags: tagList,
     tier: entry.tier,
@@ -165,7 +164,6 @@ function toPagefindSearchItem(r: any): HeaderSearchItem {
     tier: meta.tier,
     tags,
     icon: meta.icon,
-    talentCount: meta.talentCount ? parseInt(meta.talentCount, 10) : undefined,
     subtitle: meta.subtitle,
   };
 }

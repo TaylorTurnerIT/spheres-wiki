@@ -62,8 +62,7 @@ function rowHtml(row: TagTailRow, labels: Record<string, string>): string {
   );
 }
 
-function applyTagRowPreferences(prefs: PreferenceMap): number {
-  let visible = 0;
+function applyTagRowPreferences(prefs: PreferenceMap): void {
   document.querySelectorAll<HTMLElement>(".tag-entry-row").forEach((row) => {
     const allowed = isEntryVisibleForPreferences(
       row.dataset.system,
@@ -71,7 +70,6 @@ function applyTagRowPreferences(prefs: PreferenceMap): number {
       prefs,
     );
     row.hidden = !allowed;
-    if (allowed) visible += 1;
   });
   document.querySelectorAll<HTMLElement>(".section-group").forEach((group) => {
     const rows = Array.from(
@@ -80,7 +78,6 @@ function applyTagRowPreferences(prefs: PreferenceMap): number {
     if (rows.length === 0) return;
     group.hidden = !rows.some((row) => !row.hidden);
   });
-  return visible;
 }
 
 function isValidTailPayload(value: unknown): value is TagTailPayload {
@@ -138,26 +135,25 @@ export function initTagDetailTail(): void {
       const list = lists[g];
       if (frag && list) list.appendChild(frag);
     });
-    const visible = applyTagRowPreferences(prefs);
-    const shown = Math.min(cursor + 300, data.total);
+    applyTagRowPreferences(prefs);
+    status.hidden = false;
     status.dataset.state = "partial";
-    status.textContent =
-      visible < shown
-        ? `Showing ${visible} visible entries (${shown} of ${data.total} loaded)`
-        : `Showing ${shown} of ${data.total} entries`;
+    status.textContent = "Loading more entries…";
     return cursor < data.tail.length;
   };
 
   const finish = () => {
     if (!data) return;
-    const visible = applyTagRowPreferences(prefs);
-    status.textContent = `${visible} ${visible === 1 ? "entry" : "entries"}`;
+    applyTagRowPreferences(prefs);
+    status.textContent = "";
+    status.hidden = true;
     status.dataset.state = STATUS_DONE;
     observer?.disconnect();
     observer = null;
   };
 
   const showError = () => {
+    status.hidden = false;
     status.dataset.state = STATUS_ERROR;
     status.textContent =
       "Could not load remaining entries. Click or scroll to retry.";
@@ -205,7 +201,7 @@ export function initTagDetailTail(): void {
   );
 
   if (!("IntersectionObserver" in window)) {
-    status.textContent = `${status.textContent} (enable JavaScript to view the full list)`;
+    status.textContent = "Enable JavaScript to load the remaining entries.";
     return;
   }
 

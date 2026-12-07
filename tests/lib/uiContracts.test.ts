@@ -153,4 +153,29 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(tagDetail).toContain("classMap");
     expect(tagDetail).toContain('entryType: "class"');
   });
+
+  it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {
+    const sphereIndex = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const spherePage = readSrc("src/lib/spherePage.ts");
+    const mobileToc = readSrc("src/components/SphereMobileToc.astro");
+    const workbench = readSrc("src/components/SphereWorkbench.astro");
+    const tagRow = readSrc("src/components/TagRow.astro");
+    const pagesIndex = readSrc("src/pages/pages/index.astro");
+    const archetypesIndex = readSrc("src/pages/archetypes/index.astro");
+    const tagsIndex = readSrc("src/pages/tags/index.astro");
+    const searchData = readSrc("src/lib/searchData.ts");
+
+    expect(sphereIndex).not.toContain("sphere-inventory");
+    expect(spherePage).not.toContain("buildSphereInventorySummary");
+    expect(mobileToc).not.toContain("sphere-mobile-toc-count");
+    expect(workbench).not.toContain("sphere-seg-count");
+    expect(workbench).not.toContain("All books ({");
+    expect(tagRow).not.toContain("tag-count");
+    expect(pagesIndex).not.toContain("pages indexed");
+    expect(archetypesIndex).not.toContain("archetype{");
+    expect(archetypesIndex).not.toContain("totalCount");
+    expect(tagsIndex).not.toContain("tags-summary");
+    expect(tagsIndex).not.toContain("total &mdash;");
+    expect(searchData).not.toContain("SPHERE_TALENT_COUNTS");
+  });
 });

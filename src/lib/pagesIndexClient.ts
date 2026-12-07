@@ -158,12 +158,21 @@ function filterRows(
   return visibleCount;
 }
 
-function updateStatus(dom: PagesIndexDom, visibleCount: number): void {
+function formatFilterAnnouncement(visibleCount: number, total: number): string {
+  const noun = total === 1 ? "page" : "pages";
+  return `${visibleCount} of ${total} ${noun} match`;
+}
+
+function updateStatus(
+  dom: PagesIndexDom,
+  visibleCount: number,
+  hasActiveFilter: boolean,
+): void {
   if (dom.emptyEl) dom.emptyEl.hidden = visibleCount > 0;
   if (!dom.statusEl) return;
-  const total = dom.rows.length;
-  const noun = total === 1 ? "page" : "pages";
-  dom.statusEl.textContent = `Showing ${visibleCount} of ${total} ${noun}`;
+  dom.statusEl.textContent = hasActiveFilter
+    ? formatFilterAnnouncement(visibleCount, dom.rows.length)
+    : "";
 }
 
 function applyPagesFilters(dom: PagesIndexDom, state: PagesIndexState): void {
@@ -175,7 +184,7 @@ function applyPagesFilters(dom: PagesIndexDom, state: PagesIndexState): void {
   const visibleCount = filterRows(dom.rows, state, query);
   syncTopicGroupsVisibility(dom, hasActiveFilter);
   syncSectionsVisibility(dom);
-  updateStatus(dom, visibleCount);
+  updateStatus(dom, visibleCount, hasActiveFilter);
 }
 
 function isToggleNeeded(btn: HTMLButtonElement, expand: boolean): boolean {

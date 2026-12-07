@@ -20,7 +20,6 @@ export type ManifestEntry = {
   tags?: string;
   provenance?: ContentProvenance;
   icon?: string;
-  talentCount?: number;
   subtitle?: string;
   image?: string;
 };
@@ -61,15 +60,8 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
   add(
     manifest,
     sphereMap.values(),
-    (s, m) => {
+    (s) => {
       if (!SYSTEMS[s.system]) return null;
-      const count = [...m.talentMap.values()].filter(
-        (t) =>
-          (t.sphere === s.id ||
-            t.dualSphere === s.id ||
-            t.dualSphere === "any") &&
-          t.system === s.system,
-      ).length;
       return {
         url: url(`/${s.system}/${s.id}/`),
         title: s.name,
@@ -77,7 +69,6 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         type: "sphere",
         tags: tags(s),
         icon: s.icon,
-        talentCount: count,
       };
     },
     maps,

@@ -10,13 +10,11 @@ import { systemCssKey } from "@/lib/systems";
 import { url } from "@/lib/url";
 
 const { articleMap, classMap, bookMetaMap } = await resolveEntries();
-const {
-  sections,
-  articleCount,
-  prestigeCount,
-  totalCount,
-  activeTopics,
-} = buildPagesIndex({ articleMap, classMap, bookMetaMap });
+const { sections, activeTopics } = buildPagesIndex({
+  articleMap,
+  classMap,
+  bookMetaMap,
+});
 
 const activeTopicIds = new Set(activeTopics.map((topic) => topic.id));
 const topicFilters = TOPIC_META.filter((topic) => activeTopicIds.has(topic.id));
@@ -51,7 +49,7 @@ const description =
 
   <div class="pages-index" data-pages-index>
     <p class="pages-intro">
-      {totalCount} pages indexed — {articleCount} rules &amp; reference articles and {prestigeCount} prestige classes.
+      Rules &amp; reference articles and prestige classes across the Spheres systems.
     </p>
 
     <div class="pages-other-indexes" aria-label="Other indexes">
@@ -119,9 +117,7 @@ const description =
         </div>
       </div>
 
-      <p class="pages-status" id="pages-filter-status" aria-live="polite">
-        Showing {totalCount} of {totalCount} pages
-      </p>
+      <span class="sr-only" id="pages-filter-status" aria-live="polite"></span>
     </div>
 
     <div id="pages-empty" class="pages-empty" hidden>
@@ -132,7 +128,7 @@ const description =
     {sections.map((section) => (
       <section id={section.id} class="pages-section" data-pages-section={section.id}>
         <SectionHeading
-          label={`${section.label} (${section.count})`}
+          label={section.label}
           labelClass={section.cssKey || undefined}
         />
 
@@ -142,7 +138,7 @@ const description =
           return (
             <div class="pages-topic-group">
               <CollapsibleSectionHeading
-                label={`${topic.label} (${topic.entries.length})`}
+                label={topic.label}
                 id={groupId}
                 controls={listId}
                 dataKey="groupId"
@@ -275,12 +271,6 @@ const description =
   .pages-filter-btn.btn--solid:hover {
     background: var(--clr-ns, var(--clr-active));
     border-color: var(--clr-ns, var(--clr-active));
-  }
-
-  .pages-status {
-    font-size: var(--fs-xs);
-    color: var(--clr-muted);
-    margin: 0;
   }
 
   .pages-empty {
