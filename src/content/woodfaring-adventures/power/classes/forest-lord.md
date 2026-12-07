@@ -1,6 +1,7 @@
 ---
 id: "forest-lord"
 name: "Forest Lord"
+subtitle: "Nature & Cryptwoods prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 5

@@ -1,6 +1,8 @@
 ---
 id: "elementalist"
 name: "Elementalist"
+subtitle: "Destruction specialist"
+description: "Focuses on manipulating one or more elements, specializing in the Destruction sphere."
 tags: []
 hitDie: 8
 alignment: "Any"

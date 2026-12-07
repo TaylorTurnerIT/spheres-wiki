@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import { isPrestigeClass } from "@/lib/classProgression";
 import { systemCssKey } from "@/lib/systems";
 import type {
@@ -53,12 +54,6 @@ export interface PagesIndexResult {
   sections: PageSystemSection[];
   activeTopics: Array<{ id: PageTopicId; label: string }>;
 }
-
-const CANONICAL_ARTICLE_HREFS: Record<string, string> = {
-  "power/using-spheres-of-power": "/power/using-spheres-of-power/",
-  "power/how-to-build-spherecaster": "/power/how-to-build-spherecaster/",
-  "power/casting-traditions": "/power/casting-traditions/",
-};
 
 const EXCLUDED_POWER_ARTICLE_IDS = new Set([
   "rules",
@@ -177,9 +172,8 @@ function toArticleIndexEntry(
   const system = article.system as string;
   const topicId = classifyArticleTopic(article.id, article.name);
   const topicLabel = TOPIC_LABELS.get(topicId) ?? "Other Articles";
-  const canonicalKey = `${system}/${article.id}`;
   const href =
-    CANONICAL_ARTICLE_HREFS[canonicalKey] ??
+    getCanonicalArticleHref(system, article.id) ??
     `/${system}/articles/${article.id}/`;
   const bookTitle = resolveBookTitle(article.sourceBook, bookMetaMap);
 

@@ -1,6 +1,7 @@
 ---
 id: renowned-warrior
 name: Renowned Warrior
+subtitle: "Legacy & martial leadership prestige class"
 tags:
   - prestige
 isPrestige: true

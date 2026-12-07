@@ -1,6 +1,8 @@
 ---
 id: "envoy"
 name: "Envoy"
+subtitle: "Social Virtuoso & Dispiriting Words specialist"
+description: "A Virtuoso speaker who sways social encounters and weakens foes with Dispiriting Words and Fortes."
 hitDie: 6
 alignment: "Any"
 startingWealth: "4d6 × 10 gp (average 105 gp)"

@@ -1,6 +1,7 @@
 ---
 id: "crimson-dancer"
 name: "Crimson Dancer"
+subtitle: "Champion of blood & steel"
 hitDie: 10
 alignment: "Any, although many crimson dancers tend to be evil"
 startingWealth: "4d6 x 10 gp (average 140 gp). In addition, each character begins play with an outfit worth 10 gp or less."

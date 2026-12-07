@@ -1,6 +1,7 @@
 ---
 id: "tempestarii"
 name: "Tempestarii"
+subtitle: "Weather & airship-storm prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 5

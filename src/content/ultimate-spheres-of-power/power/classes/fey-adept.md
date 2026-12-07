@@ -1,6 +1,8 @@
 ---
 id: "fey-adept"
 name: "Fey Adept"
+subtitle: "Illusion & shadow specialist"
+description: "Specializes in the Illusion Sphere, with the ability to imitate other powers through Shadowstuff."
 tags: []
 hitDie: 6
 alignment: "Any"

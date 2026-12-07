@@ -1,6 +1,7 @@
 ---
 id: "conduit"
 name: "Conduit"
+subtitle: "Quasi-casting Font & Wonder operative"
 hitDie: 8
 alignment: "Any"
 startingWealth: "4d6 × 10 gp (average 105 gp)"

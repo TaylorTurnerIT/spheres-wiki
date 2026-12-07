@@ -1,6 +1,7 @@
 ---
 id: "reaper"
 name: "Reaper"
+subtitle: "Monster-hunting Cult & Favored Prey champion"
 hitDie: 10
 alignment: "Any"
 startingWealth: "3d6 x 10 gp (average 105 gp). In addition, each character begins play with an outfit worth 10 gp or less."

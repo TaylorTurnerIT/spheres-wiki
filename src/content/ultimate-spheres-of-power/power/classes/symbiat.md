@@ -1,6 +1,8 @@
 ---
 id: "symbiat"
 name: "Symbiat"
+subtitle: "Telekinesis & enhancement specialist"
+description: "Possessed by a spirit granting control of the Mind and Telekinesis spheres, excelling as a battlefield leader."
 tags: []
 hitDie: 8
 alignment: "Any"

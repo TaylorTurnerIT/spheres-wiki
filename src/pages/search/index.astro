@@ -3,6 +3,7 @@ import WikiPage from '@/layouts/WikiPage.astro';
 import TagBadge from '@/components/TagBadge.astro';
 import { resolveEntries } from '@/lib/resolveEntries';
 import { SYSTEMS } from '@/config/site';
+import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from '@/lib/searchData';
 import { buildSearchManifest, type ManifestEntry } from '@/lib/searchManifest';
 
 const { sphereMap, tagMap, bookMetaMap } = await resolveEntries();
@@ -12,7 +13,7 @@ const manifest = await buildSearchManifest();
 const staticSpheres = [...new Set([...sphereMap.values()].map(s => s.name))].sort();
 const sphereNamesLower = new Set(staticSpheres.map(s => s.toLowerCase()));
 const systemKeys = new Set(Object.keys(SYSTEMS));
-const typeKeys   = new Set(['sphere', 'talent', 'feat', 'class', 'archetype', 'class-trait', 'article', 'drawback', 'boon', 'tradition']);
+const typeKeys   = new Set(SEARCH_TYPE_ORDER);
 const staticTags = [...tagMap.entries()]
   .filter(([id]) => !sphereNamesLower.has(id) && !systemKeys.has(id) && !typeKeys.has(id))
   .sort((a, b) => (a[1].priority ?? 999) - (b[1].priority ?? 999) || a[0].localeCompare(b[0]))
@@ -30,12 +31,6 @@ const staticTags = [...tagMap.entries()]
 // sphere pseudo-tag, same card frame), so the client's re-render on
 // astro:page-load is layout-neutral.
 const PAGE_SIZE_SSR = 6;
-
-const TYPE_LABELS_SSR: Record<string, string> = {
-  sphere: 'Sphere', talent: 'Talent', feat: 'Feat', class: 'Class',
-  archetype: 'Archetype', article: 'Article', 'class-trait': 'Trait',
-  drawback: 'Drawback', boon: 'Boon', tradition: 'Tradition',
-};
 
 const SYSTEM_META_BY_LABEL: Record<string, { label: string; cssKey: string }> = Object.fromEntries(
   Object.entries(SYSTEMS).map(([, sys]) => [sys.label, { label: sys.label, cssKey: sys.cssKey }]),
@@ -94,7 +89,7 @@ function renderSsrCard(entry: ManifestEntry): string {
   const title = entry.title ?? 'Untitled';
   const type = entry.type ?? '';
   const sysEntry = SYSTEM_META_BY_LABEL[entry.system ?? ''];
-  const typeLabel = TYPE_LABELS_SSR[type] ?? type;
+  const typeLabel = SEARCH_TYPE_LABELS[type] ?? type;
   let cssColor = 'var(--clr-brand)';
   if (sysEntry?.cssKey) cssColor = `var(--clr-${sysEntry.cssKey})`;
 

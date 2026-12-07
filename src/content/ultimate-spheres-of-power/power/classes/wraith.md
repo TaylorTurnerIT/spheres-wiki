@@ -1,6 +1,8 @@
 ---
 id: "wraith"
 name: "Wraith"
+subtitle: "Incorporeal darkness specialist"
+description: "Excels in a variety of areas thanks to its choice of a Haunt Path and a suite of supernatural Wraith Haunts."
 tags: []
 hitDie: 8
 alignment: "Any"

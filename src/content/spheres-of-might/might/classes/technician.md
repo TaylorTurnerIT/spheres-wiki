@@ -1,6 +1,8 @@
 ---
 id: "technician"
 name: "Technician"
+subtitle: "Traps, gadgets & inventions specialist"
+description: "An inventive gadgeteer who builds traps, contraptions, and custom Inventions to reshape encounters."
 hitDie: 8
 alignment: "Any"
 startingWealth: "5d6 × 10 gp (average 175 gp). In addition, each character begins play with an outfit worth 10 gp or less."

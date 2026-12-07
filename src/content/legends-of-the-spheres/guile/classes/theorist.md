@@ -1,6 +1,7 @@
 ---
 id: "theorist"
 name: "Theorist"
+subtitle: "Hypothesis Dice, Models & Postulates specialist"
 hitDie: 6
 alignment: "Any"
 startingWealth: "2d6 × 10 gp (average 70 gp). In addition, each character begins play with an outfit worth 10 gp or less."

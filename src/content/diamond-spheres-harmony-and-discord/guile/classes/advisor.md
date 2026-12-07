@@ -1,6 +1,7 @@
 ---
 id: "advisor"
 name: "Advisor"
+subtitle: "Synergy, leadership & Tailored Advice specialist"
 hitDie: 8
 alignment: "Any"
 startingWealth: "4d6 × 10 gp (average 105 gp)"

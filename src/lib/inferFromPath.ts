@@ -1,5 +1,7 @@
 // src/lib/inferFromPath.ts
 
+import { SYSTEMS } from "../config/site";
+
 export type EntryType =
   | "sphere"
   | "talent"
@@ -46,10 +48,7 @@ export const STAGED_SYSTEMS: ReadonlySet<string> = new Set([
 
 /** System ids that appear as the first directory segment in content paths. */
 const KNOWN_SYSTEMS = new Set([
-  "power",
-  "might",
-  "guile",
-  "champions",
+  ...Object.keys(SYSTEMS),
   "pf1e",
   ...STAGED_SYSTEMS,
 ]);
