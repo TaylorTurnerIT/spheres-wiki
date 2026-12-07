@@ -140,7 +140,7 @@ const systemData = Object.keys(SYSTEMS).map(id => ({
 </WikiPage>
 
 <script>
-  import { attachQuickSearch } from '@/lib/quickSearch';
+  import { attachQuickSearch, attachHomeTypeToSearch } from '@/lib/quickSearch';
 
   let cleanupHeroSearch = () => {};
 
@@ -164,6 +164,7 @@ const systemData = Object.keys(SYSTEMS).map(id => ({
       iconBtn: heroIconBtn,
       signal: controller.signal,
     });
+    attachHomeTypeToSearch(controller.signal);
 
     const headerAnchor = document.querySelector(
       '.header-search-anchor.header-search--fade'

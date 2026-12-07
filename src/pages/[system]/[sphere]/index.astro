@@ -256,7 +256,6 @@ const { facets, entryFilterTags } = buildSphereFilterFacets(
 );
 const totalCatalogEntries = sectionTalents.length + feats.length;
 const showWorkbench = totalCatalogEntries > 0;
-const showBrowseJump = showWorkbench && overviewItems.length > 0;
 
 const renderedSections = buildRenderedSphereSections({
   system: system!,
@@ -279,9 +278,6 @@ const renderedDrawbacks = buildRenderedSphereDrawbacks(
 );
 
 const mastheadLinks = [
-  ...(showBrowseJump
-    ? [{ href: "#sphere-catalog", label: "Browse talents and feats" }]
-    : []),
   ...(renderedDrawbacks.length > 0
     ? [{ href: "#sphere-drawbacks", label: "Sphere drawbacks" }]
     : []),

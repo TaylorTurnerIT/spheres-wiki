@@ -571,9 +571,11 @@ function bindNavigationAndShortcuts(
   document.addEventListener(
     "keydown",
     (event) => {
+      if (event.defaultPrevented) return;
       if (!dom.searchInput || !isSlashShortcut(event)) return;
       if (isEditableElement(document.activeElement)) return;
       event.preventDefault();
+      event.stopPropagation();
       dom.searchInput.focus();
       dom.searchInput.select();
     },

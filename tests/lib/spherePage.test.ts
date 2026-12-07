@@ -1,6 +1,9 @@
 // @vitest-environment happy-dom
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { attachGlobalSearchShortcut } from "../../src/lib/quickSearch";
 import {
   advancedTierLabel,
   buildRenderedSphereDrawbacks,
@@ -879,5 +882,44 @@ describe("spherePageClient interactions", () => {
     const focusSpy = vi.spyOn(search, "focus");
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "/" }));
     expect(focusSpy).toHaveBeenCalledOnce();
+  });
+
+  it("stops / shortcut propagation so global header search does not steal focus from sphere filter", () => {
+    const headerInput = document.createElement("input");
+    headerInput.id = "page-search";
+    headerInput.type = "search";
+    document.body.appendChild(headerInput);
+
+    const controller = new AbortController();
+    initializeSpherePage();
+    attachGlobalSearchShortcut(controller.signal);
+
+    const search = document.getElementById(
+      "sphere-filter-search",
+    ) as HTMLInputElement;
+    const headerFocusSpy = vi.spyOn(headerInput, "focus");
+
+    try {
+      document.body.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "/",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      expect(document.activeElement).toBe(search);
+      expect(headerFocusSpy).not.toHaveBeenCalled();
+    } finally {
+      controller.abort();
+    }
+  });
+
+  it("omits the Browse talents and feats jump link from sphere mastheads", () => {
+    const spherePageSrc = readFileSync(
+      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+      "utf8",
+    );
+    expect(spherePageSrc).not.toContain("Browse talents and feats");
+    expect(spherePageSrc).not.toContain("showBrowseJump");
   });
 });

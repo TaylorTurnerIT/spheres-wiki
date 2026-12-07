@@ -372,10 +372,15 @@ export function attachQuickSearch({
 function isEditableTarget(target: HTMLElement | null): boolean {
   if (!target) return false;
   const tag = target.tagName;
-  return tag === "INPUT" || tag === "TEXTAREA" || target.isContentEditable;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    target.isContentEditable
+  );
 }
 
-function focusActiveSearchInput(): void {
+function getActiveSearchInput(): HTMLInputElement | null {
   const heroInput = document.getElementById(
     "hero-search-input",
   ) as HTMLInputElement | null;
@@ -388,20 +393,68 @@ function focusActiveSearchInput(): void {
 
   const preferHero =
     heroInput && !headerAnchor?.classList.contains("is-scrolled-in");
-  const targetInput = preferHero ? heroInput : headerInput;
+  return preferHero ? heroInput : headerInput;
+}
 
+function focusActiveSearchInput(): void {
+  const targetInput = getActiveSearchInput();
   if (targetInput) {
     targetInput.focus();
     targetInput.select();
   }
 }
 
+function isPrintableSearchKey(e: KeyboardEvent): boolean {
+  return (
+    e.key.length === 1 &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    !e.isComposing &&
+    e.key !== " " &&
+    e.key !== "/"
+  );
+}
+
+export function attachHomeTypeToSearch(signal: AbortSignal): void {
+  window.addEventListener(
+    "keydown",
+    (e: KeyboardEvent) => {
+      if (e.defaultPrevented || !isPrintableSearchKey(e)) return;
+      if (
+        isEditableTarget(e.target as HTMLElement | null) ||
+        isEditableTarget(document.activeElement as HTMLElement | null)
+      ) {
+        return;
+      }
+      if (document.querySelector('[aria-modal="true"]') !== null) return;
+
+      const targetInput = getActiveSearchInput();
+      if (!targetInput) return;
+
+      e.preventDefault();
+      targetInput.focus();
+      const nextValue = targetInput.value + e.key;
+      targetInput.value = nextValue;
+      targetInput.setSelectionRange?.(nextValue.length, nextValue.length);
+      targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+    },
+    { signal },
+  );
+}
+
 export function attachGlobalSearchShortcut(signal: AbortSignal): void {
   window.addEventListener(
     "keydown",
     (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (isEditableTarget(e.target as HTMLElement | null)) return;
+      if (
+        isEditableTarget(e.target as HTMLElement | null) ||
+        isEditableTarget(document.activeElement as HTMLElement | null)
+      ) {
+        return;
+      }
       e.preventDefault();
       focusActiveSearchInput();
     },
