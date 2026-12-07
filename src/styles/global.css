@@ -97,6 +97,7 @@ html[data-theme].theme-switching *::after {
 /* ── Anchor scroll clearance for sticky site header (#107) ─ */
 #overview,
 #sphere-catalog,
+#sphere-filter-search,
 .section-heading-text[id],
 .entry-card-block[id],
 .entry-card-heading[id],
