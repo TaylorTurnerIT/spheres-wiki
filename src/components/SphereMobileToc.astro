@@ -8,8 +8,6 @@ interface Props {
 }
 
 const { orderedBase, groups, showWorkbench } = Astro.props;
-const sectionCount =
-  groups.reduce((acc, group) => acc + group.categories.length, 0) + 1;
 ---
 
 <details class="sphere-mobile-toc">
@@ -18,7 +16,6 @@ const sectionCount =
       <span class="sphere-mobile-toc-chevron" aria-hidden="true">▸</span>
       <span>On this page</span>
     </span>
-    <span class="sphere-mobile-toc-count">{sectionCount} sections</span>
   </summary>
   <div class="sphere-mobile-toc-body">
     <a href="#overview" class="sphere-mobile-toc-link">Overview</a>

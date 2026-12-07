@@ -1,9 +1,8 @@
 ---
 /**
  * TagRow — one row of the tags-index table: badge, linkified description,
- * and usage stats (total count + per-system pips). Was three byte-identical
- * inline blocks in tags/index.astro; the stats shape is computed by the
- * caller (per-tag tally with per-system breakdown).
+ * and per-system pips. Was three byte-identical inline blocks in
+ * tags/index.astro; the active systems list is computed by the caller.
  */
 import TagBadge from "@/components/TagBadge.astro";
 import { systemCssKey } from "@/lib/systems";
@@ -13,13 +12,12 @@ import type { TagEntry, BookMeta } from "@/lib/types";
 
 interface Props {
   tag: TagEntry;
-  stats: { total: number; bySystem: Record<string, number> };
-  systemOrder: string[];
+  systems: string[];
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
 }
 
-const { tag, stats, systemOrder, tagMap, bookMetaMap } = Astro.props;
+const { tag, systems, tagMap, bookMetaMap } = Astro.props;
 ---
 <div class="tag-row">
   <div class="tag-row-badge">
@@ -27,11 +25,9 @@ const { tag, stats, systemOrder, tagMap, bookMetaMap } = Astro.props;
   </div>
   <div class="tag-row-desc" set:html={mdLinksToHtml(tag.description)} />
   <div class="tag-row-stats">
-    {stats.total > 0 && <span class="tag-count">{stats.total}</span>}
-    {systemOrder.filter(sys => stats.bySystem[sys]).map(sys => (
-      <span class={`sys-pill tag-sys-pip ${systemCssKey(sys)}`}
-        title={`${stats.bySystem[sys]} ${SYSTEMS[sys].label} entries`}>
-        {SYSTEMS[sys].label} {stats.bySystem[sys]}
+    {systems.map(sys => (
+      <span class={`sys-pill tag-sys-pip ${systemCssKey(sys)}`}>
+        {SYSTEMS[sys].label}
       </span>
     ))}
   </div>
@@ -83,17 +79,6 @@ const { tag, stats, systemOrder, tagMap, bookMetaMap } = Astro.props;
     justify-content: flex-end;
     flex-wrap: nowrap;
     min-width: 0;
-  }
-
-  .tag-count {
-    font-family: var(--font-display);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--clr-muted);
-    background: color-mix(in srgb, var(--clr-border) 60%, transparent);
-    padding: 1px 6px;
-    border-radius: 99px;
-    white-space: nowrap;
   }
 
   @media (max-width: 600px) {

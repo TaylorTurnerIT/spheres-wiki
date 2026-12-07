@@ -6,7 +6,6 @@ import {
   buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
   buildSphereFilterFacets,
-  buildSphereInventorySummary,
   buildSphereMetaDescription,
   collectDualSpheres,
   collectSphereDrawbacks,
@@ -166,54 +165,21 @@ describe("spherePage data helpers", () => {
     expect(advancedTierLabel("guile")).toBe("Exceptional");
   });
 
-  it("formats plain inventory summaries and per-page meta descriptions", () => {
-    expect(
-      buildSphereInventorySummary({
-        baseCount: 1,
-        talentCount: 66,
-        featCount: 33,
-        bookCount: 10,
-      }),
-    ).toBe("1 base ability, 66 talents, 33 feats across 10 books");
-
-    expect(
-      buildSphereInventorySummary({
-        baseCount: 0,
-        talentCount: 1,
-        featCount: 0,
-        bookCount: 1,
-      }),
-    ).toBe("1 talent");
-
-    expect(
-      buildSphereInventorySummary({
-        baseCount: 0,
-        talentCount: 0,
-        featCount: 0,
-        bookCount: 1,
-      }),
-    ).toBe("Reference rules and overview");
-
+  it("formats per-page meta descriptions without arbitrary inventory counts", () => {
     expect(
       buildSphereMetaDescription(
         "Alteration",
         "Spheres of Power",
         "Change physical makeup of creatures",
-        { baseCount: 1, talentCount: 66, featCount: 33, bookCount: 10 },
       ),
     ).toBe(
-      "Change physical makeup of creatures. Alteration sphere (Spheres of Power): 1 base ability, 66 talents, 33 feats across 10 books.",
+      "Change physical makeup of creatures. Alteration sphere reference for Spheres of Power.",
     );
 
     expect(
-      buildSphereMetaDescription("Athletics", "Spheres of Might", undefined, {
-        baseCount: 6,
-        talentCount: 40,
-        featCount: 3,
-        bookCount: 4,
-      }),
+      buildSphereMetaDescription("Athletics", "Spheres of Might", undefined),
     ).toBe(
-      "Athletics sphere for Spheres of Might: 6 base abilities, 40 talents, 3 feats across 4 books.",
+      "Athletics sphere overview, talents, and feats for Spheres of Might on Spheres Wiki.",
     );
   });
 
@@ -272,16 +238,15 @@ describe("spherePage data helpers", () => {
       books,
     );
 
-    expect(facets.tierOptions.map((o) => [o.value, o.count])).toEqual([
-      ["all", 4],
-      ["basic", 2],
-      ["advanced", 1],
-      ["feat", 1],
+    expect(facets.tierOptions).toEqual([
+      { value: "all", label: "All" },
+      { value: "basic", label: "Basic" },
+      { value: "advanced", label: "Advanced" },
+      { value: "feat", label: "Feats" },
     ]);
     expect(facets.bookOptions[0]).toEqual({
       value: "ultimate-spheres-of-power",
       label: "Ultimate Spheres of Power",
-      count: 2,
     });
     expect(facets.tagOptions.map((t) => t.value)).toEqual([
       "body",

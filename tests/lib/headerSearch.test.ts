@@ -49,9 +49,8 @@ describe("Header Search Client", () => {
       title: "Alteration",
       type: "sphere",
       system: "Spheres of Power",
-      talentCount: 66,
     };
-    expect(formatSubtitle(alterationSphere)).toBe("Magic sphere · 66 talents");
+    expect(formatSubtitle(alterationSphere)).toBe("Magic sphere");
 
     const sustainingShapeshift: HeaderSearchItem = {
       url: "/power/alteration/sustaining-shapeshift/",
@@ -171,7 +170,6 @@ describe("Header Search Client", () => {
         title: "Alteration",
         type: "sphere",
         system: "Spheres of Power",
-        talentCount: 66,
         icon: "alteration",
       },
       {
@@ -212,7 +210,8 @@ describe("Header Search Client", () => {
     expect(html).toContain("FEATS");
     expect(html).toContain("CLASSES");
     expect(html).toContain("Alteration");
-    expect(html).toContain("Magic sphere · 66 talents");
+    expect(html).toContain("Magic sphere");
+    expect(html).not.toContain("66 talents");
     expect(html).toContain("Sustaining Shapeshift");
     expect(html).toContain("Alteration · talent");
     expect(html).toContain("Extra Trait");

@@ -26,7 +26,6 @@ import {
   buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
   buildSphereFilterFacets,
-  buildSphereInventorySummary,
   buildSphereMetaDescription,
   collectDualSpheres,
   collectSphereDrawbacks,
@@ -240,26 +239,11 @@ for (const t of base) {
   }
 }
 
-const contributingBooks = new Set<string>([
-  sphere.sourceBook,
-  ...allTalents.map(t => t.sourceBook),
-  ...feats.map(f => f.sourceBook),
-].filter(Boolean));
-
-const inventoryCounts = {
-  baseCount: base.length,
-  talentCount: sectionTalents.length,
-  featCount: feats.length,
-  bookCount: contributingBooks.size,
-};
-
 const rawDescription = mainCollEntry?.data?.description as string | undefined;
-const inventorySummary = buildSphereInventorySummary(inventoryCounts);
 const metaDescription = buildSphereMetaDescription(
   sphere.name,
   sysConfig.label,
   rawDescription,
-  inventoryCounts,
 );
 
 const { facets, entryFilterTags } = buildSphereFilterFacets(
@@ -293,6 +277,18 @@ const renderedDrawbacks = buildRenderedSphereDrawbacks(
   bookMetaMap,
   tagMap,
 );
+
+const mastheadLinks = [
+  ...(showBrowseJump
+    ? [{ href: "#sphere-catalog", label: "Browse talents and feats" }]
+    : []),
+  ...(renderedDrawbacks.length > 0
+    ? [{ href: "#sphere-drawbacks", label: "Sphere drawbacks" }]
+    : []),
+  ...(dualSpheres.length > 0
+    ? [{ href: "#dual-spheres", label: "Dual-spheres" }]
+    : []),
+];
 
 const overview: TocItem = {
   id: 'overview',
@@ -368,23 +364,17 @@ if (relatedTocCategories.length > 0) {
             type="type:sphere"
             searchFilter={searchFilter}
             icon={sphere.icon}
-            talentCount={allTalents.length}
           />
           {rawDescription && (
             <p class="sphere-description">{rawDescription}</p>
           )}
-          <div class="sphere-masthead-meta">
-            <span class="sphere-inventory">{inventorySummary}</span>
-            {showBrowseJump && (
-              <a href="#sphere-catalog" class="sphere-meta-link">Browse talents and feats</a>
-            )}
-            {renderedDrawbacks.length > 0 && (
-              <a href="#sphere-drawbacks" class="sphere-meta-link">Sphere drawbacks</a>
-            )}
-            {dualSpheres.length > 0 && (
-              <a href="#dual-spheres" class="sphere-meta-link">Dual-spheres</a>
-            )}
-          </div>
+          {mastheadLinks.length > 0 && (
+            <div class="sphere-masthead-meta">
+              {mastheadLinks.map((link) => (
+                <a href={link.href} class="sphere-meta-link">{link.label}</a>
+              ))}
+            </div>
+          )}
         </header>
 
         <SphereMobileToc

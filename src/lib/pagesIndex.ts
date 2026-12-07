@@ -45,16 +45,12 @@ export interface PageSystemSection {
   system: string | null;
   label: string;
   cssKey: string;
-  count: number;
   topics: PageTopicGroup[];
 }
 
 export interface PagesIndexResult {
   entries: PageIndexEntry[];
   sections: PageSystemSection[];
-  articleCount: number;
-  prestigeCount: number;
-  totalCount: number;
   activeTopics: Array<{ id: PageTopicId; label: string }>;
 }
 
@@ -265,7 +261,6 @@ function buildSystemSection(
     system,
     label: SYSTEMS[system].label,
     cssKey: systemCssKey(system),
-    count: systemEntries.length,
     topics: groupEntriesByTopic(systemEntries),
   };
 }
@@ -281,7 +276,6 @@ function buildPrestigeSection(
     system: null,
     label: "Prestige Classes",
     cssKey: "",
-    count: sorted.length,
     topics:
       sorted.length > 0
         ? [
@@ -326,9 +320,6 @@ export function buildPagesIndex(
   return {
     entries,
     sections,
-    articleCount: articleEntries.length,
-    prestigeCount: prestigeEntries.length,
-    totalCount: entries.length,
     activeTopics,
   };
 }

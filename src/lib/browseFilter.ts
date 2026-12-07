@@ -112,12 +112,3 @@ export function compareNames(
   const cmp = a.localeCompare(b);
   return direction === "desc" ? -cmp : cmp;
 }
-
-/** Singular/plural count label, e.g. "1 feat" / "32 feats". */
-export function countLabel(count: number, pluralNoun: string): string {
-  const noun =
-    count === 1 && pluralNoun.endsWith("s")
-      ? pluralNoun.slice(0, -1)
-      : pluralNoun;
-  return `${count} ${noun}`;
-}
