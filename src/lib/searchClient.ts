@@ -13,6 +13,7 @@ import {
   type PagefindResultHandle,
   type SearchResult,
 } from "@/lib/pagefindClient";
+import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from "@/lib/searchData";
 import { createTomSelect } from "@/lib/tomSelectInit";
 
 const PAGE_SIZE = 40;
@@ -38,32 +39,6 @@ const SYSTEM_MAP: Record<
     },
   ]),
 );
-
-const TYPE_LABELS: Record<string, string> = {
-  sphere: "Sphere",
-  talent: "Talent",
-  feat: "Feat",
-  class: "Class",
-  archetype: "Archetype",
-  article: "Article",
-  "class-trait": "Trait",
-  drawback: "Drawback",
-  boon: "Boon",
-  tradition: "Tradition",
-};
-
-const TYPE_ORDER = [
-  "sphere",
-  "talent",
-  "feat",
-  "class",
-  "archetype",
-  "article",
-  "class-trait",
-  "drawback",
-  "boon",
-  "tradition",
-];
 
 let browseManifest: SearchResult[] = [];
 let allData: SearchResult[] = [];
@@ -251,7 +226,7 @@ function renderResults(appendFrom = 0) {
       const type = r.meta?.type ?? "";
       const sphere = r.meta?.sphere ?? "";
       const sysEntry = SYSTEM_MAP[system];
-      const typeLabel = TYPE_LABELS[type] ?? type;
+      const typeLabel = SEARCH_TYPE_LABELS[type] ?? type;
       const tier = r.meta?.tier ?? "";
 
       // Per-card system color — cascades to .talent-name (--clr-active) and tier tags (--clr-ns)
@@ -281,15 +256,7 @@ function renderResults(appendFrom = 0) {
         .map((t) => {
           const templateHtml = tagTemplates[t];
           if (templateHtml) return templateHtml;
-          // Fallback for tags without a pre-rendered template
-          const displayMap: Record<string, string> = {
-            extraordinary: "Extraordinary",
-            supernatural: "Supernatural",
-            "spell-like": "Spell-Like",
-            base: "Base Ability",
-          };
-          const display = displayMap[t.toLowerCase()] || t;
-          return `<span class="tag-wrapper"><span class="talent-tag" data-tag="${t}">${display}</span></span>`;
+          return `<span class="tag-wrapper"><span class="talent-tag" data-tag="${t}">${t}</span></span>`;
         })
         .join("");
       const sphereTagHtml =
@@ -372,10 +339,12 @@ function initTomSelects(
     value: e.key,
     text: e.label,
   }));
-  const typeOpts = TYPE_ORDER.filter((t) => t in TYPE_LABELS).map((t) => ({
-    value: t,
-    text: TYPE_LABELS[t],
-  }));
+  const typeOpts = SEARCH_TYPE_ORDER.filter((t) => t in SEARCH_TYPE_LABELS).map(
+    (t) => ({
+      value: t,
+      text: SEARCH_TYPE_LABELS[t],
+    }),
+  );
   const sphereOpts = staticSpheres.map((s) => ({ value: s, text: s }));
 
   makeTs("sp-system-select", "system", "Any system…", systemOpts);

@@ -5,6 +5,7 @@ import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { parse as parseYaml } from "yaml";
+import { CANONICAL_ARTICLE_ROUTES } from "./src/lib/articleRoutes.ts";
 import rehypeScopeSubentryHeadingIds from "./src/lib/rehypeScopeSubentryHeadingIds.ts";
 import remarkEntryLinks from "./src/lib/remarkEntryLinks.ts";
 import remarkStripTocFlags from "./src/lib/remarkStripTocFlags.ts";
@@ -34,8 +35,10 @@ const siteBase = "/spheres-wiki/";
 const SITEMAP_EXCLUDED_PATTERNS = [
   /\/casting-traditions\/tabs\//,
   /\/404(?:\.html|\/)?$/,
-  /\/power\/articles\/using-spheres-of-power\/?$/,
-  /\/power\/articles\/how-to-build-spherecaster\/?$/,
+  ...Object.keys(CANONICAL_ARTICLE_ROUTES).map((key) => {
+    const [system, id] = key.split("/");
+    return new RegExp(`/${system}/articles/${id}/?$`);
+  }),
 ];
 
 export default defineConfig({

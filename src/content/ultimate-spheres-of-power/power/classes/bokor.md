@@ -1,6 +1,7 @@
 ---
 id: "bokor"
 name: "Bokor"
+subtitle: "Vancian & spherecasting hybrid prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 10

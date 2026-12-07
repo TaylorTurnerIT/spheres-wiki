@@ -1,6 +1,8 @@
 ---
 id: "hedgewitch"
 name: "Hedgewitch"
+subtitle: "Traditions specialist"
+description: "Built around Paths — thematic combinations of powers that can be mixed to create a uniquely talented individual."
 tags: []
 hitDie: 8
 alignment: "Any"

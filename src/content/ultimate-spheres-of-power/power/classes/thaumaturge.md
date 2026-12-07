@@ -1,6 +1,8 @@
 ---
 id: "thaumaturge"
 name: "Thaumaturge"
+subtitle: "Risk & reward caster"
+description: "A dedicated specialist — knows fewer Magic Talents but can enhance and break the limits of what they focus on."
 tags: []
 hitDie: 8
 alignment: "Any"

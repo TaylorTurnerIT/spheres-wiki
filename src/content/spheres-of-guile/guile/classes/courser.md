@@ -1,6 +1,8 @@
 ---
 id: "courser"
 name: "Courser"
+subtitle: "Wilderness tracker & survivalist"
+description: "A relentless wilderness tracker and forager who blends martial mobility with Survivalism and ventures."
 hitDie: 10
 alignment: "Any"
 startingWealth: "3d6 × 10 gp (average 105 gp). In addition, each character begins play with an outfit worth 10 gp or less."

@@ -1,6 +1,7 @@
 ---
 id: "aeronaut-captain"
 name: "Aeronaut Captain"
+subtitle: "Airship crew leadership prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 5

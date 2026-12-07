@@ -1,6 +1,8 @@
 ---
 id: "sentinel"
 name: "Sentinel"
+subtitle: "Heavy-armored Guardian tank"
+description: "A heavy-armored defender using the Guardian sphere, challenges, and resilience to anchor the front line."
 hitDie: 12
 alignment: "Any"
 startingWealth: "5d6 × 10 gp (average 175 gp). In addition, each character begins play with an outfit worth 10 gp or less."

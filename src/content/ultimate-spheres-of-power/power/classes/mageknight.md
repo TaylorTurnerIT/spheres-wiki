@@ -1,6 +1,8 @@
 ---
 id: "mageknight"
 name: "Mageknight"
+subtitle: "Gish combat specialist"
+description: "Essentially a Magic Swordsman, with natural resilience against magical effects and martial techniques powered by Spell Points."
 tags: []
 hitDie: 10
 alignment: "Any"

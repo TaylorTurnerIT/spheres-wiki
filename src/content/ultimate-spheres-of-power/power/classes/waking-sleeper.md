@@ -1,6 +1,7 @@
 ---
 id: "waking-sleeper"
 name: "Waking Sleeper"
+subtitle: "Conditioned recall combat prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 5

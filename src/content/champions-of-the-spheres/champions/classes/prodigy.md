@@ -1,6 +1,8 @@
 ---
 id: "prodigy"
 name: "Prodigy"
+subtitle: "Sequence-combo martial & magic hybrid"
+description: "A flexible martial-magical genius who chains Openers, Links, and Finishers into devastating Sequences."
 hitDie: 8
 alignment: "Any"
 startingWealth: "3d6 x 10 gp (average 105 gp). In addition, each character begins play with an outfit worth 10 gp or less."

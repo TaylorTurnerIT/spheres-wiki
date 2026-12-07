@@ -1,4 +1,5 @@
-import type { BookMeta } from "@/lib/types";
+import { SYSTEMS } from "../config/site";
+import type { BookMeta } from "./types";
 
 /**
  * Book curation policies shared by the home page (StoreBar) and the store
@@ -7,17 +8,14 @@ import type { BookMeta } from "@/lib/types";
  * keep only their presentation decisions (placeholders, exclusions).
  */
 
-export const CORE_BOOK_SLUGS = [
-  "ultimate-spheres-of-power",
-  "spheres-of-might",
-  "spheres-of-guile",
-  "champions-of-the-spheres",
-];
+export const DDS_PUBLISHER = "Drop Dead Studios";
+export const DRS_PUBLISHER = "Diamond Recreational Studios";
 
-const OFFICIAL_PUBLISHERS = new Set([
-  "Drop Dead Studios",
-  "Diamond Recreational Studios",
-]);
+export const CORE_BOOK_SLUGS = Object.values(SYSTEMS).map(
+  (sys) => sys.coreBook,
+);
+
+const OFFICIAL_PUBLISHERS = new Set([DDS_PUBLISHER, DRS_PUBLISHER]);
 
 export function bookPublisher(book: Pick<BookMeta, "publisher">): string {
   return typeof book.publisher === "string" && book.publisher.trim() !== ""

@@ -18,26 +18,16 @@ interface Props {
 export async function getStaticPaths() {
   const { sphereMap, classMap } = await resolveEntries();
 
-  const baseClassIds = [
-    'armorist', 'elementalist', 'eliciter', 'fey-adept', 'hedgewitch',
-    'incanter', 'mageknight', 'shifter', 'soul-weaver', 'symbiat',
-    'thaumaturge', 'wraith',
-  ];
-
   const paths = [];
 
   for (const { params: { system } } of getSystemPaths()) {
-    let spheres = [...sphereMap.values()]
+    const spheres = [...sphereMap.values()]
       .filter(s => s.system === system)
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    const allSystemClasses = [...classMap.values()].filter(
-      (c) => c.system === system && !isPrestigeClass(c),
-    );
-
-    const classes = system === 'power'
-      ? allSystemClasses.filter(c => baseClassIds.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name))
-      : allSystemClasses.sort((a, b) => a.name.localeCompare(b.name));
+    const classes = [...classMap.values()]
+      .filter((c) => c.system === system && !isPrestigeClass(c))
+      .sort((a, b) => a.name.localeCompare(b.name));
 
     paths.push({
       params: { system },
@@ -53,108 +43,44 @@ const { spheres, classes } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 
-const classDescs: Record<string, string> = {
-  'armorist':     'Focuses on summoning magical weapons and armor to suit the task at hand.',
-  'mageknight':   'Essentially a Magic Swordsman, with natural resilience against magical effects and martial techniques powered by Spell Points.',
-  'elementalist': 'Focuses on manipulating one or more elements, specializing in the Destruction sphere.',
-  'eliciter':     'Focuses on the use of the Mind Sphere to dominate enemies and bend them to your will.',
-  'hedgewitch':   'Built around Paths — thematic combinations of powers that can be mixed to create a uniquely talented individual.',
-  'shifter':      'Focuses on the Alteration Sphere, with unmatched ability to take and exploit different forms.',
-  'symbiat':      'Possessed by a spirit granting control of the Mind and Telekinesis spheres, excelling as a battlefield leader.',
-  'wraith':       'Excels in a variety of areas thanks to its choice of a Haunt Path and a suite of supernatural Wraith Haunts.',
-  'fey-adept':    'Specializes in the Illusion Sphere, with the ability to imitate other powers through Shadowstuff.',
-  'incanter':     'Not so much a class as a toolkit — trades class abilities for more Magic Talents and casting-focused feats than anyone else.',
-  'soul-weaver':  'An expert in the use of Life and Death, with a particular emphasis on summoning and bolstering the spirits of the dead.',
-  'thaumaturge':  'A dedicated specialist — knows fewer Magic Talents but can enhance and break the limits of what they focus on.',
-  // Spheres of Might
-  'armiger':      'A full-BAB weapon master who bonds with customized weapons to switch fighting styles on the fly.',
-  'blacksmith':   'A master crafter and frontline warrior who maintains party gear and shatters foes with Thunderous Blows.',
-  'commander':    'A battlefield tactician who leads allies with Warleader shouts, enhanced tactics, and coordinated commands.',
-  'conscript':    'The ultimate martial toolkit — trades class features for unmatched Combat Talents, bonus feats, and Combat Specializations.',
-  'scholar':      'An intellect-driven specialist using Alchemy, Scout, Material Impositions, and Scholar\'s Knacks to solve problems.',
-  'sentinel':     'A heavy-armored defender using the Guardian sphere, challenges, and resilience to anchor the front line.',
-  'striker':      'A mobile unarmed brawler who builds and spends Tension on explosive combos and Striker Arts.',
-  'technician':   'An inventive gadgeteer who builds traps, contraptions, and custom Inventions to reshape encounters.',
-  // Spheres of Guile
-  'courser':      'A relentless wilderness tracker and forager who blends martial mobility with Survivalism and ventures.',
-  'envoy':        'A Virtuoso speaker who sways social encounters and weakens foes with Dispiriting Words and Fortes.',
-  'professional': 'A versatile master of craft and trade who adapts to any challenge through specialized Professional Methods.',
-  // Champions of the Spheres
-  'prodigy':      'A flexible martial-magical genius who chains Openers, Links, and Finishers into devastating Sequences.',
-  'sage':         'An unarmored ki master who channels Esoteric Training and Style Talents into mystic blasts and strikes.',
-  'troubadour':   'A master of Personas who shifts identities, talents, and roles to fit combat or social intrigue.',
-};
+const POWER_CASTER_TIERS = [
+  { key: 'low', label: 'Low Casters' },
+  { key: 'mid', label: 'Mid Casters' },
+  { key: 'high', label: 'High Casters' },
+] as const;
 
-const classTiers = [
-  { label: 'Low Casters',  ids: ['armorist', 'mageknight'] },
-  { label: 'Mid Casters',  ids: ['elementalist', 'eliciter', 'hedgewitch', 'shifter', 'symbiat', 'wraith'] },
-  { label: 'High Casters', ids: ['fey-adept', 'incanter', 'soul-weaver', 'thaumaturge'] },
-];
+const KNOWN_CASTER_TIERS = new Set<string>(POWER_CASTER_TIERS.map((t) => t.key));
 
-const classById = new Map(classes.map(c => [c.id, c]));
+const powerTierGroups = system === 'power'
+  ? [
+      ...POWER_CASTER_TIERS.map((tier) => ({
+        label: tier.label,
+        classes: classes.filter((c) => c.casterTier === tier.key),
+      })),
+      {
+        label: 'Other Classes',
+        classes: classes.filter((c) => !c.casterTier || !KNOWN_CASTER_TIERS.has(c.casterTier)),
+      },
+    ].filter((group) => group.classes.length > 0)
+  : [];
 
-const systemContent: Record<string, {
-  intro: string;
-  card1Title: string; card1Desc: string; card1Href?: string;
-  card2Title: string; card2Desc: string; card2Href?: string;
-  card3Title: string; card3Desc: string; card3Href?: string;
-}> = {
+const systemContent: Record<string, { intro: string }> = {
   power: {
-    intro: 'Spheres of Power is a unique magic system created by Drop Dead Studios for use with the Pathfinder Roleplaying Game. In this variant system, players choose their magical abilities from among twenty different spheres, spending Magic Talents to create a uniquely customized character. Spheres of Power is more about what you can do than what you can\'t — it gives you the tools you need to create a character, then lets you decide how to flavor it.',
-    card1Title: 'Using Spheres of Power',
-    card1Desc: 'Fundamental rules for casting, spell points, and caster levels.',
-    card1Href: '/power/using-spheres-of-power/',
-    card2Title: 'How to Build a Spherecaster',
-    card2Desc: 'A step-by-step guide to creating your first magical character.',
-    card2Href: '/power/how-to-build-spherecaster/',
-    card3Title: 'Casting Traditions',
-    card3Desc: 'Rules for defining how your character uses magic.',
-    card3Href: '/power/casting-traditions/',
+    intro: 'Spheres of Power is a unique magic system created by Drop Dead Studios for use with the Pathfinder Roleplaying Game. In this variant system, players choose their magical abilities across a wide array of magic spheres, spending Magic Talents to create a uniquely customized character. Spheres of Power is more about what you can do than what you can\'t — it gives you the tools you need to create a character, then lets you decide how to flavor it.',
   },
   might: {
-    intro: 'Spheres of Might is a unique martial system created by Drop Dead Studios for use with the Pathfinder Roleplaying Game. In this system, players choose martial abilities from twenty-three different spheres, spending Combat Talents to create a uniquely customized practitioner. Spheres of Might is extremely flexible and focuses on allowing players to build up an idea, rather than pushing them into a specific role.',
-    card1Title: 'Using Spheres of Might',
-    card1Desc: 'Core rules for combat talents, martial focus, attack actions, and practitioner save DCs.',
-    card1Href: '/might/articles/using-spheres-of-might/',
-    card2Title: 'How to Build a Practitioner',
-    card2Desc: 'A step-by-step guide to creating your first martial character.',
-    card2Href: '/might/articles/how-to-build-a-practitioner/',
-    card3Title: 'Martial Traditions',
-    card3Desc: 'Tradition rules for martial training and starting talents.',
-    card3Href: '/might/articles/martial-traditions/',
+    intro: 'Spheres of Might is a unique martial system created by Drop Dead Studios for use with the Pathfinder Roleplaying Game. In this system, players choose martial abilities across a wide array of martial spheres, spending Combat Talents to create a uniquely customized practitioner. Spheres of Might is extremely flexible and focuses on allowing players to build up an idea, rather than pushing them into a specific role.',
   },
   guile: {
     intro: 'Spheres of Guile is a new skills-focused system created by Drop Dead Studios for use with the Pathfinder Roleplaying Game. In this variant system, players can learn many new ways to use and apply their skills, allowing them to create a uniquely customized character with abilities beyond simple combat and spellcasting. Spheres of Guile can be played standalone, combined with the other Spheres systems, or utilized as an expansion to the core game rules.',
-    card1Title: 'Using Spheres of Guile',
-    card1Desc: 'Core rules for skill spheres, skill expertise, utility talents, associated skills, and operative DCs.',
-    card1Href: '/guile/articles/using-spheres-of-guile/',
-    card2Title: 'How to Build an Operative',
-    card2Desc: 'A step-by-step guide to creating your first skill-based character.',
-    card2Href: '/guile/articles/how-to-build-an-operative/',
-    card3Title: 'Trade Traditions',
-    card3Desc: 'Tradition rules for skill training, trade ranks, and professional focus.',
-    card3Href: '/guile/articles/trade-traditions/',
   },
   champions: {
     intro: 'Champions of the Spheres bridges the gap between magic and martial combat, providing classes and options that seamlessly integrate Spheres of Power and Spheres of Might.',
-    card1Title: 'Using Champions of the Spheres',
-    card1Desc: 'Core rules for Blended Training, champion classes, champion feats, and combining Power and Might.',
-    card1Href: '/champions/articles/using-champions-of-the-spheres/',
-    card2Title: 'How to Build a Champion',
-    card2Desc: 'A step-by-step guide to creating your first hybrid character.',
-    card2Href: '/champions/articles/how-to-build-a-champion/',
-    card3Title: 'Unified Traditions',
-    card3Desc: 'Tradition rules for characters blending magic and martial training.',
-    card3Href: '/champions/articles/unified-traditions/',
   },
 };
 
 const content = systemContent[system]!;
-const cards = [
-  { title: content.card1Title, desc: content.card1Desc, href: content.card1Href },
-  { title: content.card2Title, desc: content.card2Desc, href: content.card2Href },
-  { title: content.card3Title, desc: content.card3Desc, href: content.card3Href },
-];
+const cards = sysConfig.guides;
 
 const quickLinksBySystem: Record<string, Array<{ href: string; label: string }>> = {
   might: [
@@ -237,24 +163,21 @@ const systemQuickLinks = quickLinksBySystem[system];
         <>
           <SectionHeading level="eyebrow" label={sysConfig.classLabel} style="margin-top: 0;" />
           <div class="class-lists">
-            {classTiers.map(tier => {
-              const tierClasses = tier.ids.map(id => classById.get(id)).filter(Boolean);
-              return tierClasses.length > 0 && (
-                <div class="class-tier-group">
-                  <div class="class-tier-label">{tier.label}</div>
-                  <div class="class-roster">
-                    {tierClasses.map(c => (
-                      <a href={url(`/${system}/classes/${c!.id}/`)} class="class-item" data-astro-prefetch="hover">
-                        <div class="class-item-header">
-                          <span class="class-item-name">{c!.name}</span>
-                        </div>
-                        {classDescs[c!.id] && <p class="class-item-desc">{classDescs[c!.id]}</p>}
-                      </a>
-                    ))}
-                  </div>
+            {powerTierGroups.map(group => (
+              <div class="class-tier-group">
+                <div class="class-tier-label">{group.label}</div>
+                <div class="class-roster">
+                  {group.classes.map(c => (
+                    <a href={url(`/${system}/classes/${c.id}/`)} class="class-item" data-astro-prefetch="hover">
+                      <div class="class-item-header">
+                        <span class="class-item-name">{c.name}</span>
+                      </div>
+                      {(c.description ?? c.subtitle) && <p class="class-item-desc">{c.description ?? c.subtitle}</p>}
+                    </a>
+                  ))}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </>
       )}
@@ -271,7 +194,7 @@ const systemQuickLinks = quickLinksBySystem[system];
                     <div class="class-item-header">
                       <span class="class-item-name">{c.name}</span>
                     </div>
-                    {classDescs[c.id] && <p class="class-item-desc">{classDescs[c.id]}</p>}
+                    {(c.description ?? c.subtitle) && <p class="class-item-desc">{c.description ?? c.subtitle}</p>}
                   </a>
                 ))}
               </div>

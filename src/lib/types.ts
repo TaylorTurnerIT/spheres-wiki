@@ -10,6 +10,7 @@ export type BookMeta = {
   buyUrl?: string;
   coverImage?: string;
   staged?: boolean;
+  edition?: "original";
 };
 
 export type TalentCategory = {
@@ -212,6 +213,8 @@ export type ClassEntry = {
   sourceBook: string;
   tags: string[];
   modifies?: string;
+  subtitle?: string;
+  description?: string;
   hitDie?: number;
   alignment?: string;
   startingWealth?: string;

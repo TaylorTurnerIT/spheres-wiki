@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ANNOUNCEMENT } from "../../src/config/site";
+import { ANNOUNCEMENT, SYSTEMS } from "../../src/config/site";
 import {
   CHANGELOG_ENTRIES,
   LATEST_ANNOUNCEMENT,
@@ -121,24 +121,36 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   it("wires all Might, Guile, and Champions getting-started cards and sidebar links (#45)", () => {
     const systemIndex = readSrc("src/pages/[system]/index.astro");
     const sidebar = readSrc("src/components/Sidebar.astro");
-    const expectedRoutes = [
-      "/might/articles/using-spheres-of-might/",
-      "/might/articles/how-to-build-a-practitioner/",
-      "/might/articles/martial-traditions/",
-      "/guile/articles/using-spheres-of-guile/",
-      "/guile/articles/how-to-build-an-operative/",
-      "/guile/articles/trade-traditions/",
-      "/champions/articles/using-champions-of-the-spheres/",
-      "/champions/articles/how-to-build-a-champion/",
-      "/champions/articles/unified-traditions/",
-    ];
-    for (const route of expectedRoutes) {
-      expect(systemIndex).toContain(route);
-      expect(sidebar).toContain(route);
+    const expectedRoutesBySystem: Record<string, string[]> = {
+      might: [
+        "/might/articles/using-spheres-of-might/",
+        "/might/articles/how-to-build-a-practitioner/",
+        "/might/articles/martial-traditions/",
+      ],
+      guile: [
+        "/guile/articles/using-spheres-of-guile/",
+        "/guile/articles/how-to-build-an-operative/",
+        "/guile/articles/trade-traditions/",
+      ],
+      champions: [
+        "/champions/articles/using-champions-of-the-spheres/",
+        "/champions/articles/how-to-build-a-champion/",
+        "/champions/articles/unified-traditions/",
+      ],
+    };
+    for (const [sys, expectedRoutes] of Object.entries(
+      expectedRoutesBySystem,
+    )) {
+      const guideHrefs = SYSTEMS[sys].guides.map((guide) => guide.href);
+      for (const route of expectedRoutes) {
+        expect(guideHrefs).toContain(route);
+      }
     }
-    expect(systemIndex).not.toContain("card1Href: '/might/'");
-    expect(systemIndex).not.toContain("card1Href: '/guile/'");
-    expect(systemIndex).not.toContain("card1Href: '/champions/'");
+    expect(systemIndex).toContain("sysConfig.guides");
+    expect(systemIndex).not.toContain("card1Href");
+    expect(sidebar).toContain("Object.values(SYSTEMS)");
+    expect(sidebar).toContain("sys.guides");
+    expect(sidebar).not.toContain("/might/articles/using-spheres-of-might/");
   });
 
   it("excludes prestige classes from home and system normal class rosters", () => {
@@ -177,5 +189,47 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(tagsIndex).not.toContain("tags-summary");
     expect(tagsIndex).not.toContain("total &mdash;");
     expect(searchData).not.toContain("SPHERE_TALENT_COUNTS");
+  });
+
+  it("does not reintroduce purged hardcoded class, system, publisher, or route maps", () => {
+    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    const searchData = readSrc("src/lib/searchData.ts");
+    const browseTable = readSrc("src/components/BrowseTable.astro");
+    const headerSearch = readSrc("src/lib/headerSearchClient.ts");
+    const tags = readSrc("src/lib/tags.ts");
+    const contentPrefs = readSrc("src/lib/contentPreferences.ts");
+    const searchIndex = readSrc("src/pages/search/index.astro");
+    const searchClient = readSrc("src/lib/searchClient.ts");
+    const pagesIndex = readSrc("src/lib/pagesIndex.ts");
+    const articleDetail = readSrc(
+      "src/pages/[system]/articles/[article].astro",
+    );
+
+    expect(systemIndex).not.toContain("baseClassIds");
+    expect(systemIndex).not.toContain("classDescs");
+    expect(systemIndex).not.toContain("classTiers");
+    expect(systemIndex).not.toContain("twenty different spheres");
+    expect(systemIndex).not.toContain("twenty-three different spheres");
+
+    expect(searchData).not.toContain("CLASS_SUBTITLES");
+    expect(searchData).not.toContain("SPHERE_SYSTEM_SUBTITLES");
+
+    expect(browseTable).not.toContain("systemLabelMap");
+
+    expect(headerSearch).not.toContain("spheres-wiki");
+    expect(headerSearch).not.toContain(
+      '["power", "might", "guile", "champions"]',
+    );
+
+    expect(tags).not.toContain("NON_3PP_PUBLISHERS");
+
+    expect(contentPrefs).not.toContain("APRIL_FOOLS_SLUGS");
+    expect(contentPrefs).not.toContain("ORIGINAL_POWER_ONLY_SLUGS");
+
+    expect(searchIndex).not.toContain("TYPE_LABELS_SSR");
+    expect(searchClient).not.toContain("displayMap");
+
+    expect(pagesIndex).not.toContain("CANONICAL_ARTICLE_HREFS");
+    expect(articleDetail).not.toContain("CANONICAL_ARTICLE_ALIASES");
   });
 });

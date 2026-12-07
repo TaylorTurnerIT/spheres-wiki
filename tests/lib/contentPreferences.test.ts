@@ -60,6 +60,14 @@ describe("content preferences provenance & filtering (#46)", () => {
     expect(classifyBookProvenance(loadBook("jesters-handbook"))).toBe(
       "april-fools",
     );
+    expect(
+      classifyBookProvenance({
+        slug: "legacy-book",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2015-01-01",
+        edition: "original",
+      }),
+    ).toBe("original");
     expect(classifyBookProvenance(loadBook("__built-in__"))).toBe("core");
     expect(classifyBookProvenance(undefined)).toBe("core");
     expect(

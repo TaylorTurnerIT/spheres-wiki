@@ -1,6 +1,8 @@
 ---
 id: "incanter"
 name: "Incanter"
+subtitle: "Pure spherecaster"
+description: "Not so much a class as a toolkit — trades class abilities for more Magic Talents and casting-focused feats than anyone else."
 tags: []
 hitDie: 6
 alignment: "Any"

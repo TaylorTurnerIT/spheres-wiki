@@ -1,6 +1,8 @@
 ---
 id: "armorist"
 name: "Armorist"
+subtitle: "Equipment specialist"
+description: "Focuses on summoning magical weapons and armor to suit the task at hand."
 tags: []
 hitDie: 10
 alignment: "Any"
