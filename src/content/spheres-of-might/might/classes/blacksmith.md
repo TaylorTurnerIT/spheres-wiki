@@ -1,6 +1,8 @@
 ---
 id: "blacksmith"
 name: "Blacksmith"
+subtitle: "Gear maintenance & thunderous-blow warrior"
+description: "A master crafter and frontline warrior who maintains party gear and shatters foes with Thunderous Blows."
 hitDie: 10
 alignment: "Any"
 startingWealth: "4d6 x 10 gp (average 140 gp). In addition, each character begins play with an outfit worth 10 gp or less."

@@ -1,6 +1,8 @@
 ---
 id: "striker"
 name: "Striker"
+subtitle: "Tension-fueled unarmed combatant"
+description: "A mobile unarmed brawler who builds and spends Tension on explosive combos and Striker Arts."
 hitDie: 10
 alignment: "Any"
 startingWealth: "3d6 × 10 gp (average 105 gp). In addition, each character begins play with an outfit worth 10 gp or less."

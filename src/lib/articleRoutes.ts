@@ -1,6 +1,20 @@
 import { contentEntryKey } from "./entryIdentity";
 import type { ArticleEntry, BookMeta } from "./types";
 
+export const CANONICAL_ARTICLE_ROUTES: Record<string, string> = {
+  "power/using-spheres-of-power": "/power/using-spheres-of-power/",
+  "power/how-to-build-spherecaster": "/power/how-to-build-spherecaster/",
+  "power/casting-traditions": "/power/casting-traditions/",
+};
+
+export function getCanonicalArticleHref(
+  system: string | undefined,
+  id: string,
+): string | undefined {
+  if (!system) return undefined;
+  return CANONICAL_ARTICLE_ROUTES[`${system}/${id}`];
+}
+
 export type ArticlePath = {
   params: { article: string; system?: string };
   props: {

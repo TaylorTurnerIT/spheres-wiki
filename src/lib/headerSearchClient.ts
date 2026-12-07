@@ -1,7 +1,8 @@
 // src/lib/headerSearchClient.ts
 // Header search bar and quick-search panel client logic.
 
-import { CLASS_SUBTITLES, getSphereSubtitle } from "@/lib/searchData";
+import { SYSTEMS } from "@/config/site";
+import { getSphereSubtitle } from "@/lib/searchData";
 import { url } from "@/lib/url";
 
 export interface HeaderSearchItem {
@@ -36,6 +37,20 @@ function escapeHtml(str: string): string {
     .replace(/'/g, "&#039;");
 }
 
+function relativeUrlSegments(itemUrl: string): string[] {
+  const baseSegments = (import.meta.env?.BASE_URL ?? "/")
+    .split("/")
+    .filter(Boolean);
+  const parts = itemUrl.split("/").filter(Boolean);
+  const hasBasePrefix =
+    baseSegments.length > 0 && baseSegments.every((seg, i) => parts[i] === seg);
+  return hasBasePrefix ? parts.slice(baseSegments.length) : parts;
+}
+
+function isKnownSystem(seg?: string): boolean {
+  return Boolean(seg && Object.hasOwn(SYSTEMS, seg));
+}
+
 function extractSlug(itemUrl: string): string {
   const parts = itemUrl.split("/").filter(Boolean);
   return parts[parts.length - 1] || "";
@@ -43,11 +58,8 @@ function extractSlug(itemUrl: string): string {
 
 function extractSphere(itemUrl: string, metaSphere?: string): string {
   if (metaSphere) return metaSphere;
-  const parts = itemUrl.split("/").filter(Boolean);
-  if (
-    parts.length >= 3 &&
-    ["power", "might", "guile", "champions"].includes(parts[0])
-  ) {
+  const parts = relativeUrlSegments(itemUrl);
+  if (parts.length >= 3 && isKnownSystem(parts[0])) {
     const slug = parts[1];
     return slug.charAt(0).toUpperCase() + slug.slice(1);
   }
@@ -55,7 +67,7 @@ function extractSphere(itemUrl: string, metaSphere?: string): string {
 }
 
 function extractClassName(itemUrl: string): string {
-  const parts = itemUrl.split("/").filter(Boolean);
+  const parts = relativeUrlSegments(itemUrl);
   const classIdx = parts.indexOf("classes");
   if (classIdx !== -1 && parts[classIdx + 1]) {
     const raw = parts[classIdx + 1];
@@ -71,52 +83,42 @@ export function detectEntryType(rawType?: string, itemUrl?: string): string {
     .trim()
     .toLowerCase();
   if (type) return type;
-  const url = itemUrl || "";
-  if (url.includes("/classes/") && url.includes("/traits/"))
+  const targetUrl = itemUrl || "";
+  if (targetUrl.includes("/classes/") && targetUrl.includes("/traits/"))
     return "class-trait";
-  if (url.includes("/classes/") && url.split("/").filter(Boolean).length >= 4)
-    return "archetype";
-  if (url.includes("/classes/")) return "class";
-  if (url.includes("/feats/")) return "feat";
-  if (url.includes("/articles/")) return "article";
-  const parts = url.split("/").filter(Boolean);
-  if (
-    parts.length === 2 &&
-    ["power", "might", "guile", "champions"].includes(parts[0])
-  )
-    return "sphere";
-  if (
-    parts.length === 3 &&
-    ["power", "might", "guile", "champions"].includes(parts[0])
-  )
-    return "talent";
+  const parts = relativeUrlSegments(targetUrl);
+  if (targetUrl.includes("/classes/") && parts.length >= 4) return "archetype";
+  if (targetUrl.includes("/classes/")) return "class";
+  if (targetUrl.includes("/feats/")) return "feat";
+  if (targetUrl.includes("/articles/")) return "article";
+  if (parts.length === 2 && isKnownSystem(parts[0])) return "sphere";
+  if (parts.length === 3 && isKnownSystem(parts[0])) return "talent";
   return "other";
 }
 
 // fallow-ignore-next-line complexity
 export function formatSubtitle(item: HeaderSearchItem): string {
-  const { type, system, sphere, url } = item;
+  const { type, system, sphere, url: itemUrl } = item;
 
   if (type === "sphere") {
     return getSphereSubtitle(system);
   }
 
   if (type === "talent" || type === "feat") {
-    const parent = extractSphere(url, sphere);
+    const parent = extractSphere(itemUrl, sphere);
     if (parent) return `${parent} · ${type}`;
     if (system) return `${system} · ${type}`;
     return type === "talent" ? "Talent" : "Feat";
   }
 
   if (type === "class") {
-    const slug = extractSlug(url);
-    const sub = item.subtitle || CLASS_SUBTITLES[slug];
+    const sub = item.subtitle;
     if (sub) return `Class · ${sub}`;
     return system ? `Class · ${system}` : "Class";
   }
 
   if (type === "archetype" || type === "class-trait") {
-    const cls = extractClassName(url);
+    const cls = extractClassName(itemUrl);
     const label = type === "archetype" ? "Archetype" : "Trait";
     return cls ? `${label} · ${cls}` : label;
   }
@@ -219,12 +221,10 @@ function extractSphereSlug(itemUrl: string, itemSphere?: string): string {
       .trim()
       .replace(/[\s_]+/g, "-");
   }
-  const parts = itemUrl.split("/").filter(Boolean);
-  const baseIdx = parts.indexOf("spheres-wiki");
-  const relParts = baseIdx !== -1 ? parts.slice(baseIdx + 1) : parts;
+  const relParts = relativeUrlSegments(itemUrl);
   if (
     relParts.length >= 3 &&
-    ["power", "might", "guile", "champions"].includes(relParts[0]) &&
+    isKnownSystem(relParts[0]) &&
     !["classes", "feats", "articles", "tags"].includes(relParts[1])
   ) {
     return relParts[1]
@@ -253,23 +253,17 @@ function resolveSphereIcon(
   return null;
 }
 
-// fallow-ignore-next-line complexity
 function resolveSystemId(rawSystem?: string, itemUrl?: string): string {
   if (rawSystem) {
     const s = rawSystem.toLowerCase();
-    if (s.includes("power")) return "power";
-    if (s.includes("might")) return "might";
-    if (s.includes("guile")) return "guile";
-    if (s.includes("champ")) return "champions";
+    const match = Object.entries(SYSTEMS).find(
+      ([id, cfg]) => s.includes(id) || s.includes(cfg.cssKey),
+    );
+    if (match) return match[0];
   }
   if (itemUrl) {
-    const parts = itemUrl.split("/").filter(Boolean);
-    const baseIdx = parts.indexOf("spheres-wiki");
-    const relParts = baseIdx !== -1 ? parts.slice(baseIdx + 1) : parts;
-    if (
-      relParts[0] &&
-      ["power", "might", "guile", "champions"].includes(relParts[0])
-    ) {
+    const relParts = relativeUrlSegments(itemUrl);
+    if (isKnownSystem(relParts[0])) {
       return relParts[0];
     }
   }
@@ -278,11 +272,7 @@ function resolveSystemId(rawSystem?: string, itemUrl?: string): string {
 
 function resolveSystemLogo(item: HeaderSearchItem): string {
   const sys = resolveSystemId(item.system, item.url);
-  if (sys === "power") return "system-power";
-  if (sys === "might") return "system-might";
-  if (sys === "guile") return "system-guile";
-  if (sys === "champions") return "system-champions";
-  return "system-wiki";
+  return sys ? `system-${sys}` : "system-wiki";
 }
 
 // fallow-ignore-next-line complexity

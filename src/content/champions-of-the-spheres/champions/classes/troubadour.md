@@ -1,6 +1,8 @@
 ---
 id: "troubadour"
 name: "Troubadour"
+subtitle: "Persona-shifting champion & actor"
+description: "A master of Personas who shifts identities, talents, and roles to fit combat or social intrigue."
 hitDie: 8
 alignment: "Any"
 startingWealth: "3d6 × 10 gp (Average 105 gp). In addition, each character begins play with an outfit worth 10 gp or less."

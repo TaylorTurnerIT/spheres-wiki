@@ -1,6 +1,8 @@
 ---
 id: "soul-weaver"
 name: "Soul Weaver"
+subtitle: "Life & death specialist"
+description: "An expert in the use of Life and Death, with a particular emphasis on summoning and bolstering the spirits of the dead."
 tags: []
 hitDie: 6
 alignment: "Any"

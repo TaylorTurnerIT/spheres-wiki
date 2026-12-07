@@ -1,6 +1,8 @@
 ---
 id: "sage"
 name: "Sage"
+subtitle: "Unarmored ki & esoteric combatant"
+description: "An unarmored ki master who channels Esoteric Training and Style Talents into mystic blasts and strikes."
 hitDie: 6
 alignment: "Any"
 startingWealth: "1d6 x 10 gp (Average 35 gp) In addition, each character begins play with an outfit worth 10 gp or less."

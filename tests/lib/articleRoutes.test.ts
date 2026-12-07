@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildArticlePaths } from "../../src/lib/articleRoutes";
+import {
+  buildArticlePaths,
+  getCanonicalArticleHref,
+} from "../../src/lib/articleRoutes";
 import type { ArticleEntry, BookMeta } from "../../src/lib/types";
 
 const bookMeta = new Map<string, BookMeta>([
@@ -70,5 +73,27 @@ describe("buildArticlePaths", () => {
     expect(() => buildArticlePaths([article()], new Map(), bookMeta)).toThrow(
       "Missing collection entry for article: power/rules",
     );
+  });
+});
+
+describe("getCanonicalArticleHref", () => {
+  it("returns canonical overrides for aliased Power articles", () => {
+    expect(getCanonicalArticleHref("power", "using-spheres-of-power")).toBe(
+      "/power/using-spheres-of-power/",
+    );
+    expect(getCanonicalArticleHref("power", "how-to-build-spherecaster")).toBe(
+      "/power/how-to-build-spherecaster/",
+    );
+    expect(getCanonicalArticleHref("power", "casting-traditions")).toBe(
+      "/power/casting-traditions/",
+    );
+  });
+
+  it("returns undefined for regular or systemless articles", () => {
+    expect(getCanonicalArticleHref("power", "spellcrafting")).toBeUndefined();
+    expect(
+      getCanonicalArticleHref("might", "using-spheres-of-might"),
+    ).toBeUndefined();
+    expect(getCanonicalArticleHref(undefined, "about")).toBeUndefined();
   });
 });

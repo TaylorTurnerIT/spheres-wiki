@@ -215,6 +215,8 @@ export const entrySchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("class"),
     ...baseFields,
+    subtitle: z.string().optional(),
+    description: z.string().optional(),
     hitDie: z.number().int().optional(),
     alignment: z.string().optional(),
     startingWealth: z.string().optional(),

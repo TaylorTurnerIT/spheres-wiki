@@ -1,6 +1,7 @@
 ---
 id: "superintelligence"
 name: "Superintelligence"
+subtitle: "Silvermind host-transfer Tinker prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 10

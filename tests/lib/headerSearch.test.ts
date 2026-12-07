@@ -1,5 +1,5 @@
 // tests/lib/headerSearch.test.ts
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   detectEntryType,
   formatSubtitle,
@@ -8,8 +8,13 @@ import {
   renderResultsPanel,
   scoreSearchItem,
 } from "@/lib/headerSearchClient";
+import { getSphereSubtitle } from "@/lib/searchData";
 
 describe("Header Search Client", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("detects entry types correctly from meta or URLs", () => {
     expect(detectEntryType("type:sphere", "/power/alteration/")).toBe("sphere");
     expect(
@@ -75,8 +80,43 @@ describe("Header Search Client", () => {
       title: "Shifter",
       type: "class",
       system: "Spheres of Power",
+      subtitle: "Alteration specialist",
     };
     expect(formatSubtitle(shifterClass)).toBe("Class · Alteration specialist");
+  });
+
+  it("derives sphere subtitles across systems and detects URLs relative to BASE_URL", () => {
+    expect(getSphereSubtitle("Spheres of Power")).toBe("Magic sphere");
+    expect(getSphereSubtitle("Spheres of Might")).toBe("Combat sphere");
+    expect(getSphereSubtitle("Spheres of Guile")).toBe("Skill sphere");
+    expect(getSphereSubtitle("Champions of the Spheres")).toBe(
+      "Champion sphere",
+    );
+    expect(getSphereSubtitle("Unknown")).toBe("Sphere");
+
+    vi.stubEnv("BASE_URL", "/spheres-wiki/");
+    expect(detectEntryType(undefined, "/spheres-wiki/might/athletics/")).toBe(
+      "sphere",
+    );
+    expect(
+      detectEntryType(undefined, "/spheres-wiki/might/athletics/leap/"),
+    ).toBe("talent");
+    expect(
+      detectEntryType(undefined, "/spheres-wiki/power/classes/shifter/"),
+    ).toBe("class");
+    expect(
+      detectEntryType(
+        undefined,
+        "/spheres-wiki/power/classes/shifter/apex-shifter/",
+      ),
+    ).toBe("archetype");
+    expect(
+      formatSubtitle({
+        url: "/spheres-wiki/guile/bluster/quick-quip/",
+        title: "Quick Quip",
+        type: "talent",
+      }),
+    ).toBe("Bluster · talent");
   });
 
   it("groups search results into categories with configured limits", () => {
@@ -110,6 +150,7 @@ describe("Header Search Client", () => {
         title: "Shifter",
         type: "class",
         system: "Spheres of Power",
+        subtitle: "Alteration specialist",
       },
     ];
 
@@ -189,6 +230,7 @@ describe("Header Search Client", () => {
         title: "Shifter",
         type: "class",
         system: "Spheres of Power",
+        subtitle: "Alteration specialist",
       },
     ];
 

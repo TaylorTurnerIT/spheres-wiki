@@ -1,6 +1,7 @@
 ---
 id: "cyborg"
 name: "Cyborg"
+subtitle: "Personalized cyberware Tinker prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 5

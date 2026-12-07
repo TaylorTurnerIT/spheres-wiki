@@ -1,6 +1,7 @@
 ---
 id: "ascendant-vanguard"
 name: "Ascendant Vanguard"
+subtitle: "Paths of Ascension squadron prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 10

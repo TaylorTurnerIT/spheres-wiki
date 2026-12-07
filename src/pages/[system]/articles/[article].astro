@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import { SYSTEMS } from "@/config/site";
 import { resolveEntries, getCollEntriesMap } from "@/lib/resolveEntries";
-import { buildArticlePaths } from "@/lib/articleRoutes";
+import { buildArticlePaths, getCanonicalArticleHref } from "@/lib/articleRoutes";
 import type { ArticleEntry } from "@/lib/types";
 
 interface Props {
@@ -22,11 +22,7 @@ export async function getStaticPaths() {
 const { article, collEntry, book } = Astro.props as Props;
 const { Content, headings } = await render(collEntry);
 
-const CANONICAL_ARTICLE_ALIASES: Record<string, string> = {
-  "power/using-spheres-of-power": "/power/using-spheres-of-power/",
-  "power/how-to-build-spherecaster": "/power/how-to-build-spherecaster/",
-};
-const canonicalAlias = CANONICAL_ARTICLE_ALIASES[`${article.system}/${article.id}`];
+const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
 ---
 
 <ArticlePage

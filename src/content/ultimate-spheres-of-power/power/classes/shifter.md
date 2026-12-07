@@ -1,6 +1,8 @@
 ---
 id: "shifter"
 name: "Shifter"
+subtitle: "Alteration specialist"
+description: "Focuses on the Alteration Sphere, with unmatched ability to take and exploit different forms."
 tags: []
 hitDie: 8
 alignment: "Any non-lawful"

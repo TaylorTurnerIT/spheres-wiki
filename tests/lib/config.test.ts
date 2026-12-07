@@ -20,12 +20,16 @@ describe("site.ts — SYSTEMS record", () => {
   it("each system has required fields", () => {
     const requiredFields: Array<keyof SystemConfig> = [
       "label",
+      "shortLabel",
       "color",
       "darkColor",
       "route",
       "cssKey",
       "subtitle",
+      "sphereLabel",
+      "advancedTierLabel",
       "classLabel",
+      "coreBook",
       "description",
       "introLinkText",
       "buildText",
@@ -36,6 +40,19 @@ describe("site.ts — SYSTEMS record", () => {
       for (const field of requiredFields) {
         expect(sys[field], `${id}.${field} is missing`).toBeDefined();
         expect(sys[field], `${id}.${field} is empty`).not.toBe("");
+      }
+      expect(Array.isArray(sys.guides), `${id}.guides must be an array`).toBe(
+        true,
+      );
+      expect(
+        sys.guides.length,
+        `${id}.guides must be non-empty`,
+      ).toBeGreaterThan(0);
+      for (const guide of sys.guides) {
+        expect(guide.title.length).toBeGreaterThan(0);
+        expect(guide.desc.length).toBeGreaterThan(0);
+        expect(guide.href.startsWith("/")).toBe(true);
+        expect(guide.href.endsWith("/")).toBe(true);
       }
     }
   });

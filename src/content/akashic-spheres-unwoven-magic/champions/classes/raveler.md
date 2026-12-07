@@ -1,6 +1,7 @@
 ---
 id: "raveler"
 name: "Raveler"
+subtitle: "Akashic Ravel & weaving champion"
 hitDie: 8
 alignment: "Any"
 startingWealth: "4d6 x 10 gp (average 140 gp). In addition, each character begins play with an outfit worth 10 gp or less."

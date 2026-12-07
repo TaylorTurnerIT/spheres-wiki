@@ -1,6 +1,8 @@
 ---
 id: "scholar"
 name: "Scholar"
+subtitle: "Alchemy, Scout & knack specialist"
+description: "An intellect-driven specialist using Alchemy, Scout, Material Impositions, and Scholar's Knacks to solve problems."
 hitDie: 6
 alignment: "Any"
 startingWealth: "5d6 x 10 gp (average 175 gp) plus 1 healer's kit. In addition, each character begins play with an outfit worth 10 gp or less."
