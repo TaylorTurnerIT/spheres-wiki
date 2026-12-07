@@ -914,12 +914,27 @@ describe("spherePageClient interactions", () => {
     }
   });
 
-  it("omits the Browse talents and feats jump link from sphere mastheads", () => {
+  it("omits masthead jump links from sphere mastheads while keeping TOC and related sections", () => {
     const spherePageSrc = readFileSync(
       path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
       "utf8",
     );
+    const globalCssSrc = readFileSync(
+      path.resolve(process.cwd(), "src/styles/global.css"),
+      "utf8",
+    );
+    expect(spherePageSrc).not.toContain("mastheadLinks");
+    expect(spherePageSrc).not.toContain("sphere-masthead-meta");
+    expect(spherePageSrc).not.toContain("sphere-meta-link");
     expect(spherePageSrc).not.toContain("Browse talents and feats");
     expect(spherePageSrc).not.toContain("showBrowseJump");
+    expect(spherePageSrc).not.toContain("Sphere drawbacks");
+    expect(spherePageSrc).not.toContain("Dual-spheres");
+    expect(spherePageSrc).toContain("relatedTocCategories");
+    expect(spherePageSrc).toContain("Sphere Drawbacks");
+    expect(spherePageSrc).toContain("Dual-Spheres");
+    expect(spherePageSrc).toContain("<SphereRelatedSections");
+    expect(globalCssSrc).not.toContain(".sphere-masthead-meta");
+    expect(globalCssSrc).not.toContain(".sphere-meta-link");
   });
 });
