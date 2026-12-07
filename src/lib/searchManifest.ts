@@ -6,7 +6,6 @@ import {
 } from "@/lib/contentPreferences";
 import { getFeatUrl } from "@/lib/featCategories";
 import { resolveEntries } from "@/lib/resolveEntries";
-import { CLASS_SUBTITLES } from "@/lib/searchData";
 import { systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
 import { url } from "@/lib/url";
@@ -122,7 +121,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         system: SYSTEMS[c.system].label,
         type: "class",
         tags: tags(c),
-        subtitle: CLASS_SUBTITLES[c.id],
+        subtitle: c.subtitle,
         image: c.id,
       };
     },

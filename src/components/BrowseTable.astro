@@ -30,14 +30,6 @@ interface Props {
 
 const { rows, tagMap, bookMetaMap, idPrefix = "browse" } = Astro.props;
 
-const systemLabelMap: Record<string, string> = {
-  power: "Power",
-  might: "Might",
-  guile: "Guile",
-  champions: "Champions",
-  champ: "Champions",
-};
-
 const EM_DASH = "—";
 
 function letterOf(name: string): string {
@@ -91,7 +83,7 @@ const letters = [...groups.keys()].sort((a, b) =>
               <span class="browse-tag-list">
                 <span class="tag-wrapper">
                   <a href={url(SYSTEMS[row.system]?.route || "/")} class="talent-tag">
-                    {systemLabelMap[row.system] || row.system}
+                    {SYSTEMS[row.system]?.shortLabel ?? row.system}
                   </a>
                 </span>
                 {row.tags.map((tagId) => (

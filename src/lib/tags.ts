@@ -1,3 +1,4 @@
+import { isOfficialPublisher } from "./bookCuration";
 import type { AnyEntry, BookMeta, TagEntry } from "./types";
 
 type SphereTagOptions = {
@@ -17,12 +18,6 @@ const ENTRY_TYPE_AUTO_TAGS: Partial<Record<AnyEntry["type"], string>> = {
 };
 
 const TALENT_TIER_TAGS = new Set(["base", "basic", "advanced"]);
-
-/** Publishers whose content is never flagged "3pp" (3rd-party publisher). */
-const NON_3PP_PUBLISHERS = new Set([
-  "Drop Dead Studios",
-  "Diamond Recreational Studios",
-]);
 
 const PREREQ_MARKER_RE =
   /^\s*(?:\*\*|__)?Prerequisites?(?:\(s\))?(?::(?:\*\*|__)?|(?:\*\*|__)\s*:)/im;
@@ -68,8 +63,8 @@ function get3ppTag(
   entry: AnyEntry,
   bookMetaMap: Map<string, BookMeta>,
 ): string | undefined {
-  const pub = bookMetaMap.get(entry.sourceBook)?.publisher;
-  return pub && !NON_3PP_PUBLISHERS.has(pub) ? "3pp" : undefined;
+  const book = bookMetaMap.get(entry.sourceBook);
+  return book?.publisher && !isOfficialPublisher(book) ? "3pp" : undefined;
 }
 
 // Dual-sphere logic — dualSphere field is single source of truth. "any" means

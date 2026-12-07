@@ -1,6 +1,8 @@
 ---
 id: "conscript"
 name: "Conscript"
+subtitle: "Pure martial toolkit practitioner"
+description: "The ultimate martial toolkit — trades class features for unmatched Combat Talents, bonus feats, and Combat Specializations."
 hitDie: 10
 alignment: "Any"
 startingWealth: "1d6 x 10 gp (average 35 gp) In addition, each character begins play with an outfit worth 10 gp or less. Alternatively, a Conscript may start with 15 GP, an outfit worth 10 GP or less, a melee weapon, a ranged weapon, and a suit of armor (the Conscript must be proficient with the weapons and armor chosen). (Developer Suggestion)"

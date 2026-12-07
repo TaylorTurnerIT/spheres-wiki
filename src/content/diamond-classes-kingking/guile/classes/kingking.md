@@ -1,6 +1,7 @@
 ---
 id: "kingking"
 name: "Kingking"
+subtitle: "Royal court & Kingdom-ruling prestige class"
 tags: ["prestige"]
 isPrestige: true
 maxLevel: 10

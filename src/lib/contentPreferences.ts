@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { DDS_PUBLISHER, DRS_PUBLISHER } from "@/lib/bookCuration";
 import type { BookMeta } from "@/lib/types";
 
 /**
@@ -41,8 +42,6 @@ export const STANDARD_PREF_KINDS = [
   "april-fools",
 ] as const;
 
-const APRIL_FOOLS_SLUGS = new Set(["catgirl-handbook", "jesters-handbook"]);
-const ORIGINAL_POWER_ONLY_SLUGS = new Set(["spheres-of-power-original"]);
 const SYSTEM_LABELS_TO_IDS: Record<string, string> = Object.fromEntries(
   Object.entries(SYSTEMS).flatMap(([id, cfg]) => [
     [id.toLowerCase(), id],
@@ -53,7 +52,10 @@ const SYSTEM_LABELS_TO_IDS: Record<string, string> = Object.fromEntries(
 
 /** Classify a book's metadata into a deterministic provenance bucket. */
 export function classifyBookProvenance(
-  book?: Pick<BookMeta, "slug" | "publisher" | "publishedDate"> | null,
+  book?: Pick<
+    BookMeta,
+    "slug" | "publisher" | "publishedDate" | "edition"
+  > | null,
 ): ContentProvenance {
   if (!book) return "core";
   const slug = (book.slug ?? "").trim().toLowerCase();
@@ -69,16 +71,16 @@ export function classifyBookProvenance(
   ) {
     return "core";
   }
-  if (APRIL_FOOLS_SLUGS.has(slug) || /-04-01$/.test(publishedDate)) {
+  if (/-04-01$/.test(publishedDate)) {
     return "april-fools";
   }
-  if (publisher === "Diamond Recreational Studios") {
+  if (publisher === DRS_PUBLISHER) {
     return "polished";
   }
-  if (publisher !== "Drop Dead Studios") {
+  if (publisher !== DDS_PUBLISHER) {
     return "third-party";
   }
-  if (ORIGINAL_POWER_ONLY_SLUGS.has(slug)) {
+  if (book.edition === "original") {
     return "original";
   }
   return "official";

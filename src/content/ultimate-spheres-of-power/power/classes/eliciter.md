@@ -1,6 +1,8 @@
 ---
 id: "eliciter"
 name: "Eliciter"
+subtitle: "Mind & charm specialist"
+description: "Focuses on the use of the Mind Sphere to dominate enemies and bend them to your will."
 tags: []
 hitDie: 8
 alignment: "Any"

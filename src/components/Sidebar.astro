@@ -1,4 +1,5 @@
 ---
+import { SYSTEMS } from '@/config/site';
 import { url } from '@/lib/url';
 import { Image } from 'astro:assets';
 import ddsLogo from '@/assets/publisher-logos/drop-dead-studios.webp';
@@ -45,49 +46,24 @@ import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp'
       </div>
     </div>
 
-    <hr class="sidebar-divider" />
+    {Object.values(SYSTEMS).map((sys) => (
+      <>
+        <hr class="sidebar-divider" />
 
-    <div class="sidebar-section">
-      <a href={url("/power/")} class="sidebar-heading power" data-astro-prefetch="hover">Spheres of Power</a>
-      <div class="sidebar-links">
-        <a href={url("/power/using-spheres-of-power/")} data-astro-prefetch="hover" class="power">Using Spheres of Power</a>
-        <a href={url("/power/how-to-build-spherecaster/")} data-astro-prefetch="hover" class="power">How to Build a Spherecaster</a>
-        <a href={url("/power/casting-traditions/")} data-astro-prefetch="hover" class="power">Casting Traditions</a>
-      </div>
-    </div>
-
-    <hr class="sidebar-divider" />
-
-    <div class="sidebar-section">
-      <a href={url("/might/")} class="sidebar-heading might" data-astro-prefetch="hover">Spheres of Might</a>
-      <div class="sidebar-links">
-        <a href={url("/might/articles/using-spheres-of-might/")} data-astro-prefetch="hover" class="might">Using Spheres of Might</a>
-        <a href={url("/might/articles/how-to-build-a-practitioner/")} data-astro-prefetch="hover" class="might">How to Build a Practitioner</a>
-        <a href={url("/might/articles/martial-traditions/")} data-astro-prefetch="hover" class="might">Martial Traditions</a>
-      </div>
-    </div>
-
-    <hr class="sidebar-divider" />
-
-    <div class="sidebar-section">
-      <a href={url("/guile/")} class="sidebar-heading guile" data-astro-prefetch="hover">Spheres of Guile</a>
-      <div class="sidebar-links">
-        <a href={url("/guile/articles/using-spheres-of-guile/")} data-astro-prefetch="hover" class="guile">Using Spheres of Guile</a>
-        <a href={url("/guile/articles/how-to-build-an-operative/")} data-astro-prefetch="hover" class="guile">How to Build an Operative</a>
-        <a href={url("/guile/articles/trade-traditions/")} data-astro-prefetch="hover" class="guile">Trade Traditions</a>
-      </div>
-    </div>
-
-    <hr class="sidebar-divider" />
-
-    <div class="sidebar-section">
-      <a href={url("/champions/")} class="sidebar-heading champ" data-astro-prefetch="hover">Champions</a>
-      <div class="sidebar-links">
-        <a href={url("/champions/articles/using-champions-of-the-spheres/")} data-astro-prefetch="hover" class="champ">Using Champions</a>
-        <a href={url("/champions/articles/how-to-build-a-champion/")} data-astro-prefetch="hover" class="champ">How to Build a Champion</a>
-        <a href={url("/champions/articles/unified-traditions/")} data-astro-prefetch="hover" class="champ">Unified Traditions</a>
-      </div>
-    </div>
+        <div class="sidebar-section">
+          <a href={url(sys.route)} class={`sidebar-heading ${sys.cssKey}`} data-astro-prefetch="hover">
+            {sys.sidebarLabel ?? sys.label}
+          </a>
+          <div class="sidebar-links">
+            {sys.guides.map((guide) => (
+              <a href={url(guide.href)} data-astro-prefetch="hover" class={sys.cssKey}>
+                {guide.sidebarLabel ?? guide.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      </>
+    ))}
 
     <hr class="sidebar-divider" />
 

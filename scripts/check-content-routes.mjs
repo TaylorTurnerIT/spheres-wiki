@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../src/config/site.ts";
+import { CANONICAL_ARTICLE_ROUTES } from "../src/lib/articleRoutes.ts";
 import { assignSystemUniqueIds } from "../src/lib/entryIdentity.ts";
 import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
 import { getCanonicalFeatCategory } from "../src/lib/featCategories.ts";
@@ -184,10 +185,15 @@ function checkSitemapExclusions(failures) {
   const combined = sitemapFiles
     .map((file) => fs.readFileSync(path.join(distDir, file), "utf8"))
     .join("\n");
+  const canonicalAliasPaths = Object.keys(CANONICAL_ARTICLE_ROUTES).map(
+    (key) => {
+      const [system, id] = key.split("/");
+      return `/${system}/articles/${id}/`;
+    },
+  );
   const forbidden = [
     "/casting-traditions/tabs/",
-    "/power/articles/using-spheres-of-power/",
-    "/power/articles/how-to-build-spherecaster/",
+    ...canonicalAliasPaths,
     "/404",
   ];
   for (const needle of forbidden) {

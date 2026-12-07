@@ -1,3 +1,4 @@
+import { SYSTEMS } from "@/config/site";
 import type { SectionResult } from "@/lib/categorize";
 import {
   classifyBookProvenance,
@@ -66,9 +67,7 @@ const EXCLUDED_FILTER_TAGS = new Set([
 
 /** Label for advanced-tier talents in each system's own terminology. */
 export function advancedTierLabel(system: string): string {
-  if (system === "might") return "Legendary";
-  if (system === "guile") return "Exceptional";
-  return "Advanced";
+  return SYSTEMS[system]?.advancedTierLabel ?? "Advanced";
 }
 
 /** Per-page meta/OG description for sphere routes (SPEC V6, #108). */

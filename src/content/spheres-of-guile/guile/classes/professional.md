@@ -1,6 +1,8 @@
 ---
 id: "professional"
 name: "Professional"
+subtitle: "Trade & Professional Method specialist"
+description: "A versatile master of craft and trade who adapts to any challenge through specialized Professional Methods."
 hitDie: 8
 alignment: "Any"
 startingWealth: "4d6 x 10 gp (average 140 gp). In addition, each character begins play with an outfit worth 10 gp or less."

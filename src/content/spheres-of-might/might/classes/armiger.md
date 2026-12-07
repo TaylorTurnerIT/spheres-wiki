@@ -1,6 +1,8 @@
 ---
 id: "armiger"
 name: "Armiger"
+subtitle: "Customized-weapon martial specialist"
+description: "A full-BAB weapon master who bonds with customized weapons to switch fighting styles on the fly."
 hitDie: 10
 alignment: "Any"
 startingWealth: "5d6 x 10 gp (average 175 gp). In addition, each character begins play with an outfit worth 10 gp or less."

@@ -1,6 +1,7 @@
 ---
 id: "mastermind"
 name: "Mastermind"
+subtitle: "Conspiracy, schemes & Mastermind Trick operative"
 hitDie: 8
 alignment: "Any"
 startingWealth: "5d6 x 10 (average 175 gp). In addition, each character begins play with an outfit worth 10 gp or less."
