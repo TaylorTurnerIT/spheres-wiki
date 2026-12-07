@@ -99,6 +99,27 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(ANNOUNCEMENT).toBe(LATEST_ANNOUNCEMENT);
     expect(page).not.toContain("will appear here as they are published");
     expect(page).toContain("CHANGELOG_ENTRIES");
+
+    const seenTitles = new Set<string>();
+    let prevDate: string | undefined;
+    for (const entry of CHANGELOG_ENTRIES) {
+      expect(entry.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (prevDate !== undefined) {
+        expect(entry.date <= prevDate).toBe(true);
+      }
+      prevDate = entry.date;
+
+      expect(entry.title.trim().length).toBeGreaterThan(0);
+      expect(seenTitles.has(entry.title)).toBe(false);
+      seenTitles.add(entry.title);
+
+      expect(entry.summary.trim().length).toBeGreaterThan(0);
+
+      for (const link of entry.links) {
+        expect(link.label.trim().length).toBeGreaterThan(0);
+        expect(link.href.startsWith("/")).toBe(true);
+      }
+    }
   });
 
   it("coordinates theme transitions via View Transitions with reduced-motion fallback (#56)", () => {
