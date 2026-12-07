@@ -79,4 +79,10 @@ describe("ArticleTOC rename", () => {
       expect(content).not.toContain("await render(entry)");
     }
   });
+
+  it("TableOfContents.astro ignores .article-toc so View Transitions never collapse article TOC sub-lists", () => {
+    const content = read("src/components/TableOfContents.astro");
+    expect(content).toContain(".toc:not(.article-toc)");
+    expect(content).not.toContain("querySelector<HTMLElement>('.toc')");
+  });
 });
