@@ -2954,26 +2954,6 @@ h6 {
   margin-bottom: 0;
   font-size: var(--fs-sm);
 }
-.sphere-switcher-wrap {
-  display: inline-flex;
-  align-items: center;
-}
-.sphere-switcher {
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--clr-text);
-  background: var(--clr-bg);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  padding: 4px 10px;
-  min-height: 32px;
-  cursor: pointer;
-  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sphere-switcher:hover {
-  border-color: var(--clr-active);
-}
 
 .sphere-columns {
   grid-template-columns: minmax(0, 1fr) 224px;
@@ -3548,39 +3528,6 @@ h6 {
   animation: sphere-target-highlight 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Right rail jump button & related sphere sections */
-.rail-filter-jump {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 7px 12px;
-  background: var(--clr-bg);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--clr-active);
-  text-decoration: none;
-  transition:
-    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.rail-filter-jump:hover {
-  background: color-mix(in srgb, var(--clr-active) 8%, var(--clr-bg));
-  border-color: var(--clr-active);
-  box-shadow: var(--shadow-raised);
-  transform: translateY(-1px);
-  text-decoration: none;
-}
-.rail-filter-jump:active {
-  transform: translateY(0) scale(0.98);
-  box-shadow: none;
-}
-
 /* Main-page related sections (Sphere Drawbacks & Dual-Spheres) */
 .sphere-related {
   margin-top: var(--sp-6);
@@ -3698,7 +3645,6 @@ h6 {
   .sphere-seg-option > span,
   .sphere-wb-clear,
   .sphere-wb-reset,
-  .rail-filter-jump,
   .dual-sphere-card,
   .dual-sphere-arrow,
   .sphere-page .entry-card-block,
@@ -3747,8 +3693,7 @@ select.ts-hidden-select {
   .sphere-mobile-toc {
     display: block;
   }
-  .sphere-right-rail .toc,
-  .sphere-right-rail .rail-filter-jump {
+  .sphere-right-rail .toc {
     display: none;
   }
   .sphere-wb-selects {
@@ -3795,15 +3740,6 @@ select.ts-hidden-select {
     align-items: stretch;
     padding: 0 var(--sp-4);
     gap: var(--sp-2);
-  }
-  .sphere-switcher-wrap,
-  .sphere-switcher {
-    width: 100%;
-  }
-  .sphere-switcher {
-    min-height: 44px;
-    font-size: 1rem;
-    padding: 8px 12px;
   }
   .sphere-masthead {
     padding: var(--sp-1) var(--sp-4) var(--sp-4);
