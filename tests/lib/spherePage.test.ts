@@ -943,4 +943,12 @@ describe("spherePageClient interactions", () => {
     expect(globalCssSrc).not.toContain(".sphere-switcher");
     expect(globalCssSrc).not.toContain(".rail-filter-jump");
   });
+
+  it("does not impose ch-based max-width prose line-length caps in global.css", () => {
+    const globalCssSrc = readFileSync(
+      path.resolve(process.cwd(), "src/styles/global.css"),
+      "utf8",
+    );
+    expect(globalCssSrc).not.toMatch(/max-width:\s*\d+ch\b/);
+  });
 });
