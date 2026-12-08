@@ -5,7 +5,7 @@
  * - URL query synchronization (zero localStorage writes — SPEC V14)
  * - Synchronized category collapse/expand + hash target auto-expand
  * - One-click entry anchor link copy with accessible feedback
- * - Quick sphere switcher + mobile TOC drawer auto-close
+ * - Mobile TOC drawer auto-close
  * - Clean AbortController teardown on Astro View Transition swap (SPEC V25/V77)
  */
 import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
@@ -32,7 +32,6 @@ interface SphereCatalogDom {
   resetBtn: HTMLButtonElement | null;
   emptyEl: HTMLElement | null;
   emptyResetBtn: HTMLButtonElement | null;
-  switcherSelect: HTMLSelectElement | null;
   mobileToc: HTMLDetailsElement | null;
   cards: HTMLElement[];
   sections: HTMLElement[];
@@ -187,9 +186,6 @@ function querySphereDom(): SphereCatalogDom | null {
     emptyResetBtn: document.getElementById(
       "sphere-empty-reset",
     ) as HTMLButtonElement | null,
-    switcherSelect: document.getElementById(
-      "sphere-switcher",
-    ) as HTMLSelectElement | null,
     mobileToc: root.querySelector<HTMLDetailsElement>(".sphere-mobile-toc"),
     cards: Array.from(
       root.querySelectorAll<HTMLElement>("[data-sphere-catalog-card]"),
@@ -525,17 +521,6 @@ function bindNavigationAndShortcuts(
   timers: ReturnType<typeof setTimeout>[],
   onRevealFiltered: () => void,
 ): void {
-  if (dom.switcherSelect) {
-    dom.switcherSelect.addEventListener(
-      "change",
-      () => {
-        const dest = dom.switcherSelect?.value;
-        if (dest) window.location.assign(dest);
-      },
-      { signal },
-    );
-  }
-
   if (dom.mobileToc) {
     dom.mobileToc.addEventListener(
       "click",
