@@ -2985,7 +2985,6 @@ h6 {
   font-style: italic;
   color: var(--clr-text);
   line-height: 1.55;
-  max-width: 65ch;
   margin: var(--sp-2) 0 0;
 }
 
@@ -3078,9 +3077,6 @@ h6 {
 /* Overview & base abilities */
 .sphere-overview {
   margin-bottom: var(--sp-6);
-}
-.sphere-overview > .entry-description :is(p, ul, ol) {
-  max-width: 68ch;
 }
 .entry-card--base {
   border-left-width: 4px;
@@ -3490,9 +3486,6 @@ h6 {
 .sphere-page .entry-card-block .entry-description {
   margin-bottom: 0;
 }
-.sphere-page .entry-card-block .entry-description :is(p, ul, ol) {
-  max-width: 68ch;
-}
 
 .sphere-empty-state {
   background: var(--clr-bg);
@@ -3536,7 +3529,6 @@ h6 {
   font-size: var(--fs-base);
   color: var(--clr-muted);
   line-height: 1.55;
-  max-width: 68ch;
   margin: 0 0 var(--sp-3);
 }
 .sphere-section-blurb a {
