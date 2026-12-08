@@ -462,10 +462,6 @@ describe("spherePage data helpers", () => {
 function mountSphereFixture(): void {
   document.body.innerHTML = `
     <div class="sphere-page" data-sphere-page>
-      <select id="sphere-switcher">
-        <option value="/spheres-wiki/power/alteration/" selected>Alteration</option>
-        <option value="/spheres-wiki/power/destruction/">Destruction</option>
-      </select>
       <details class="sphere-mobile-toc" open>
         <summary>On this page</summary>
         <a href="#aberrant-body">Aberrant Body</a>
@@ -919,6 +915,10 @@ describe("spherePageClient interactions", () => {
       path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
       "utf8",
     );
+    const sphereRightRailSrc = readFileSync(
+      path.resolve(process.cwd(), "src/components/SphereRightRail.astro"),
+      "utf8",
+    );
     const globalCssSrc = readFileSync(
       path.resolve(process.cwd(), "src/styles/global.css"),
       "utf8",
@@ -930,11 +930,17 @@ describe("spherePageClient interactions", () => {
     expect(spherePageSrc).not.toContain("showBrowseJump");
     expect(spherePageSrc).not.toContain("Sphere drawbacks");
     expect(spherePageSrc).not.toContain("Dual-spheres");
+    expect(spherePageSrc).not.toContain("sphere-switcher");
+    expect(spherePageSrc).not.toContain("systemSpheres");
     expect(spherePageSrc).toContain("relatedTocCategories");
     expect(spherePageSrc).toContain("Sphere Drawbacks");
     expect(spherePageSrc).toContain("Dual-Spheres");
     expect(spherePageSrc).toContain("<SphereRelatedSections");
+    expect(sphereRightRailSrc).not.toContain("Filter and jump");
+    expect(sphereRightRailSrc).not.toContain("rail-filter-jump");
     expect(globalCssSrc).not.toContain(".sphere-masthead-meta");
     expect(globalCssSrc).not.toContain(".sphere-meta-link");
+    expect(globalCssSrc).not.toContain(".sphere-switcher");
+    expect(globalCssSrc).not.toContain(".rail-filter-jump");
   });
 });
