@@ -277,15 +277,6 @@ const renderedDrawbacks = buildRenderedSphereDrawbacks(
   tagMap,
 );
 
-const mastheadLinks = [
-  ...(renderedDrawbacks.length > 0
-    ? [{ href: "#sphere-drawbacks", label: "Sphere drawbacks" }]
-    : []),
-  ...(dualSpheres.length > 0
-    ? [{ href: "#dual-spheres", label: "Dual-spheres" }]
-    : []),
-];
-
 const overview: TocItem = {
   id: 'overview',
   label: 'Overview',
@@ -363,13 +354,6 @@ if (relatedTocCategories.length > 0) {
           />
           {rawDescription && (
             <p class="sphere-description">{rawDescription}</p>
-          )}
-          {mastheadLinks.length > 0 && (
-            <div class="sphere-masthead-meta">
-              {mastheadLinks.map((link) => (
-                <a href={link.href} class="sphere-meta-link">{link.label}</a>
-              ))}
-            </div>
           )}
         </header>
 

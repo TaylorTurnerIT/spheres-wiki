@@ -3006,26 +3006,7 @@ h6 {
   color: var(--clr-text);
   line-height: 1.55;
   max-width: 65ch;
-  margin: var(--sp-2) 0 var(--sp-3);
-}
-.sphere-masthead-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--sp-2) var(--sp-4);
-  font-size: var(--fs-sm);
-  color: var(--clr-muted);
-}
-.sphere-meta-link {
-  color: var(--clr-active);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--clr-active) 40%, transparent);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sphere-meta-link:hover {
-  text-decoration-color: var(--clr-active);
+  margin: var(--sp-2) 0 0;
 }
 
 /* Mobile/tablet collapsible page outline — hidden on desktop */
@@ -3827,14 +3808,6 @@ select.ts-hidden-select {
   .sphere-masthead {
     padding: var(--sp-1) var(--sp-4) var(--sp-4);
     margin-bottom: var(--sp-4);
-  }
-  .sphere-masthead-meta {
-    gap: 2px var(--sp-4);
-  }
-  .sphere-meta-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
   .sphere-mobile-toc {
     border-left: none;
