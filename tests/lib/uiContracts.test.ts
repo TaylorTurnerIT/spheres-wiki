@@ -192,6 +192,22 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(tagDetail).toContain('entryType: "class"');
   });
 
+  it("renders every mobile outline through the shared MobileToc (V49)", () => {
+    const shared = readSrc("src/components/MobileToc.astro");
+    expect(shared).toContain('<summary class="sphere-mobile-toc-summary">');
+    for (const consumerPath of [
+      "src/layouts/ArticlePage.astro",
+      "src/components/SphereMobileToc.astro",
+    ]) {
+      const consumer = readSrc(consumerPath);
+      expect(consumer).toContain(
+        'import MobileToc from "@/components/MobileToc.astro";',
+      );
+      expect(consumer).toContain("<MobileToc");
+      expect(consumer).not.toContain("sphere-mobile-toc-summary");
+    }
+  });
+
   it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {
     const sphereIndex = readSrc("src/pages/[system]/[sphere]/index.astro");
     const spherePage = readSrc("src/lib/spherePage.ts");

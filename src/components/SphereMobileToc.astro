@@ -1,4 +1,5 @@
 ---
+import MobileToc from "@/components/MobileToc.astro";
 import type { TocGroup } from "@/components/TableOfContents.astro";
 
 interface Props {
@@ -10,34 +11,26 @@ interface Props {
 const { orderedBase, groups, showWorkbench } = Astro.props;
 ---
 
-<details class="sphere-mobile-toc">
-  <summary class="sphere-mobile-toc-summary">
-    <span class="sphere-mobile-toc-label">
-      <span class="sphere-mobile-toc-chevron" aria-hidden="true">▸</span>
-      <span>On this page</span>
-    </span>
-  </summary>
-  <div class="sphere-mobile-toc-body">
-    <a href="#overview" class="sphere-mobile-toc-link">Overview</a>
-    {orderedBase.length > 0 && (
-      <div class="sphere-mobile-toc-sub">
-        {orderedBase.map((item) => (
-          <a href={`#${item.id}`}>{item.name}</a>
-        ))}
-      </div>
-    )}
-    {showWorkbench && (
-      <a href="#sphere-catalog" class="sphere-mobile-toc-link">Filter talents and feats</a>
-    )}
-    {groups.map((group) => (
-      <div class="sphere-mobile-toc-group">
-        <span class="sphere-mobile-toc-group-label">{group.label}</span>
-        {group.categories.map((cat) => (
-          <a href={`#${cat.id}`} class="sphere-mobile-toc-link">
-            <span>{cat.label}</span>
-          </a>
-        ))}
-      </div>
-    ))}
-  </div>
-</details>
+<MobileToc>
+  <a href="#overview" class="sphere-mobile-toc-link">Overview</a>
+  {orderedBase.length > 0 && (
+    <div class="sphere-mobile-toc-sub">
+      {orderedBase.map((item) => (
+        <a href={`#${item.id}`}>{item.name}</a>
+      ))}
+    </div>
+  )}
+  {showWorkbench && (
+    <a href="#sphere-catalog" class="sphere-mobile-toc-link">Filter talents and feats</a>
+  )}
+  {groups.map((group) => (
+    <div class="sphere-mobile-toc-group">
+      <span class="sphere-mobile-toc-group-label">{group.label}</span>
+      {group.categories.map((cat) => (
+        <a href={`#${cat.id}`} class="sphere-mobile-toc-link">
+          <span>{cat.label}</span>
+        </a>
+      ))}
+    </div>
+  ))}
+</MobileToc>

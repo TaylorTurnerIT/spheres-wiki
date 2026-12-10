@@ -4,6 +4,7 @@ import WikiPage from "@/layouts/WikiPage.astro";
 import BookCard from "@/components/BookCard.astro";
 import ArticleTOC from "@/components/ArticleTOC.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
@@ -70,28 +71,12 @@ const pageDescription =
     <slot name="before-content" />
 
     {hasToc && (
-      <details class="sphere-mobile-toc article-mobile-toc" data-pagefind-ignore>
-        <summary class="sphere-mobile-toc-summary">
-          <span class="sphere-mobile-toc-label">
-            <span class="sphere-mobile-toc-chevron" aria-hidden="true">▸</span>
-            <span>On this page</span>
-          </span>
-        </summary>
-        <nav class="sphere-mobile-toc-body article-mobile-toc-body" aria-label="On this page">
-          {tocItems.map((item) => (
-            <div>
-              <a href={`#${item.id}`} class="sphere-mobile-toc-link">{item.label}</a>
-              {item.children.length > 0 && (
-                <div class="sphere-mobile-toc-sub">
-                  {item.children.map((child) => (
-                    <a href={`#${child.id}`}>{child.label}</a>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </nav>
-      </details>
+      <MobileToc
+        items={tocItems}
+        class="article-mobile-toc"
+        bodyClass="article-mobile-toc-body"
+        pagefindIgnore
+      />
     )}
 
     <div class="article-layout">
