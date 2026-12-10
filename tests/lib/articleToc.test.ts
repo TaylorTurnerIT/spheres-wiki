@@ -98,4 +98,68 @@ describe("buildTocTree", () => {
       { id: "kept-sub", label: "Kept Sub", depth: 3, children: [] },
     ]);
   });
+
+  it("promotes shallowest H3 headings to top-level roots when no H2 headings exist", () => {
+    const headings = [
+      { depth: 3, slug: "general-rules", text: "General Rules" },
+      { depth: 4, slug: "opposed-checks", text: "Opposed Checks" },
+      { depth: 5, slug: "prolonged-checks", text: "Prolonged Checks" },
+      { depth: 3, slug: "skill-uses", text: "Skill Uses" },
+      { depth: 4, slug: "acrobatics", text: "Acrobatics" },
+    ];
+    expect(buildTocTree(headings)).toEqual([
+      {
+        id: "general-rules",
+        label: "General Rules",
+        depth: 2,
+        children: [
+          {
+            id: "opposed-checks",
+            label: "Opposed Checks",
+            depth: 3,
+            children: [],
+          },
+          {
+            id: "prolonged-checks",
+            label: "Prolonged Checks",
+            depth: 3,
+            children: [],
+          },
+        ],
+      },
+      {
+        id: "skill-uses",
+        label: "Skill Uses",
+        depth: 2,
+        children: [
+          { id: "acrobatics", label: "Acrobatics", depth: 3, children: [] },
+        ],
+      },
+    ]);
+  });
+
+  it("promotes H4/H5-only articles and ignores excluded shallower headings when computing min depth", () => {
+    const headings = [
+      { depth: 2, slug: "hidden-root", text: `${EXCLUDE_SENTINEL}Hidden` },
+      { depth: 4, slug: "stimulant-a", text: "Stimulant A" },
+      { depth: 5, slug: "stimulant-a-note", text: "Note" },
+      { depth: 4, slug: "stimulant-b", text: "Stimulant B" },
+    ];
+    expect(buildTocTree(headings)).toEqual([
+      {
+        id: "stimulant-a",
+        label: "Stimulant A",
+        depth: 2,
+        children: [
+          { id: "stimulant-a-note", label: "Note", depth: 3, children: [] },
+        ],
+      },
+      {
+        id: "stimulant-b",
+        label: "Stimulant B",
+        depth: 2,
+        children: [],
+      },
+    ]);
+  });
 });

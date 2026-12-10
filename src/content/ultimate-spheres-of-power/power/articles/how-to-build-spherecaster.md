@@ -8,7 +8,7 @@ Looking for help building your first Spherecaster? You're in the right place. Th
 
 ## Step One: Read the Using Spheres of Power Page
 
-The [Using Spheres of Power](/power/using-spheres-of-power/) page introduces the mechanics of Spheres of Power and is the very first thing you should read if you want to build a Spherecaster. There, you'll find definitions for many of the terms you'll see on this site — as well as information on the ways they differ from the basic character creation system. This includes important things like how you can spend the magic talents (i.e., spells) you get, how to calculate your saving throws, and how to calculate your number of Spell Points (your daily resource pool).
+The [Using Spheres of Power](@power:article:using-spheres-of-power) page introduces the mechanics of Spheres of Power and is the very first thing you should read if you want to build a Spherecaster. There, you'll find definitions for many of the terms you'll see on this site — as well as information on the ways they differ from the basic character creation system. This includes important things like how you can spend the magic talents (i.e., spells) you get, how to calculate your saving throws, and how to calculate your number of Spell Points (your daily resource pool).
 
 **Be sure to doublecheck your character against that page when you're done.** This will help ensure that all of your numbers are correct.
 
@@ -207,7 +207,7 @@ Drawbacks are an important part of the Spheres of Power system — I know, inten
 
 Drawbacks come in two major forms. The first form is **General Drawbacks**, which apply to your character as a whole. For example, if you wanted to recreate the "classic" feel of spellcasting in the Pathfinder Roleplaying Game, you might decide that your character needs to speak and gesture in order to activate their magic. To impose these limits, you'd select the Verbal Casting and Somatic Casting drawbacks from the list. Now that you've done that, you get to decide on the benefits you receive. Normally, selecting General Drawbacks gives your character a certain number of extra Spell Points — but you can also select from a list of useful Boons if you'd rather have those. Each Boon costs 2 General Drawbacks, and you no longer get the bonus Spell Points if you take a Boon instead.
 
-This system allows for a wide variety of possible character designs, and with your GM's permission, you're free to come up with whatever sort of [casting tradition](/power/casting-traditions/) you want. You can also pick from the list of traditions that have been provided — or select none at all if that fits your concept better. General Drawbacks are *not* required, but they do help. Note that these must be selected at character creation.
+This system allows for a wide variety of possible character designs, and with your GM's permission, you're free to come up with whatever sort of [casting tradition](@power:article:casting-traditions) you want. You can also pick from the list of traditions that have been provided — or select none at all if that fits your concept better. General Drawbacks are *not* required, but they do help. Note that these must be selected at character creation.
 
 The other form of Drawback is the **Sphere-Specific Drawback**. These are real limitations on what you can do with a given sphere, often limiting who you can affect with them or which other talents you can select. In return for these limitations, each Sphere-Specific Drawback gives you a bonus Magic Talent for that sphere. These Drawbacks are selected for a sphere when you first gain access to it, and they are **not** permanent — you can "buy back" the Drawback at a later point by spending a Magic Talent.
 
@@ -225,7 +225,7 @@ Now that you've selected your options, it's time to actually fill out your sheet
 - Skill Points
 - Values (Saving Throws, Attack Modifiers, Number of Spell Points, etc.)
 
-Once finished, double-check all your numbers against the [Using Spheres of Power](/power/using-spheres-of-power/) page to make sure everything is correct.
+Once finished, double-check all your numbers against the [Using Spheres of Power](@power:article:using-spheres-of-power) page to make sure everything is correct.
 
 ## What about Equipment?
 
