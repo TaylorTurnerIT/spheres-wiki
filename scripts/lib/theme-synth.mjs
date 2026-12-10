@@ -76,47 +76,47 @@ export const BUILT_IN_THEME_RECIPES = [
   {
     id: "dark-obsidian",
     name: "Obsidian & Brass",
-    description: "Neutral charcoal dark slate with warm antique gold brand.",
+    description: "Neutral charcoal dark slate with warm antique brass brand.",
     polarity: "dark",
     surfaceHue: 250,
     surfaceChroma: 0.012,
     bgLightness: 0.205,
-    brandHue: 84,
+    brandHue: 86,
     minContrast: 4.5,
   },
   {
     id: "dark-forest",
     name: "Verdant Library",
-    description: "Deep pine-slate study hall with warm amber-gold brand.",
+    description: "Deep pine-slate study hall with warm honey-amber brand.",
     polarity: "dark",
     surfaceHue: 162,
     surfaceChroma: 0.024,
     bgLightness: 0.205,
-    brandHue: 78,
+    brandHue: 74,
     minContrast: 4.5,
   },
   {
     id: "dark-plum",
     name: "Arcane Twilight",
     description:
-      "Muted aubergine-indigo dark surface with warm champagne-gold brand.",
+      "Muted aubergine-indigo dark surface with celestial aqua-silver brand.",
     polarity: "dark",
     surfaceHue: 292,
     surfaceChroma: 0.032,
     bgLightness: 0.21,
-    brandHue: 94,
+    brandHue: 186,
     minContrast: 4.5,
   },
   {
     id: "dark-high-contrast",
     name: "High-Contrast Ink",
     description:
-      "Ultra-legible dark slate targeting WCAG AAA (>= 7.0:1) across text and accents.",
+      "Ultra-legible dark slate with bright gold brand targeting WCAG AAA (>= 7.0:1).",
     polarity: "dark",
     surfaceHue: 245,
     surfaceChroma: 0.014,
     bgLightness: 0.145,
-    brandHue: 88,
+    brandHue: 92,
     minContrast: 7.0,
   },
 ];
@@ -786,11 +786,6 @@ function renderThemeCardHtml(theme) {
   const t = theme.tokens;
   const a = theme.audit;
   const vars = CSS_TOKEN_ORDER.map((k) => `${k}:${t[k]}`).join(";");
-  const tierVars =
-    theme.polarity === "dark"
-      ? `--tier-base:color-mix(in srgb,var(--clr-ns) 55%,${t["--clr-text"]} 45%);--tier-adv:color-mix(in srgb,var(--clr-ns) 70%,#cfe8d8 30%)`
-      : "--tier-base:color-mix(in srgb,var(--clr-ns) 55%,#000 45%);--tier-adv:color-mix(in srgb,var(--clr-ns) 60%,#152 40%)";
-
   const rows = SYSTEM_ACCENTS.map((s) => renderSystemRowHtml(s, theme)).join(
     "",
   );
@@ -798,7 +793,7 @@ function renderThemeCardHtml(theme) {
   const worstCvd = a.cvd.worstOverall;
 
   return `
-  <section class="theme-card" style="${vars};${tierVars}">
+  <section class="theme-card" data-polarity="${theme.polarity}" style="${vars}">
     <header class="card-head">
       <div>
         <h2>${escapeHtml(theme.name)}</h2>
@@ -854,10 +849,12 @@ export function renderThemePreviewHtml(themes) {
   .sys-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .sys-name { color: var(--clr-ns); font-weight: 700; width: 64px; }
   .hex-chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--clr-muted); }
-  .pill { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; color: var(--tag-clr); background: color-mix(in srgb, var(--tag-clr) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tag-clr) 40%, transparent); }
-  .pill-base { --tag-clr: var(--tier-base); }
+  .pill { display: inline-flex; align-items: center; line-height: 1.3; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; color: var(--tag-clr); background: color-mix(in srgb, var(--tag-clr) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tag-clr) 40%, transparent); }
+  .theme-card[data-polarity="light"] .pill-base { --tag-clr: color-mix(in srgb, var(--clr-ns) 55%, #000 45%); }
+  .theme-card[data-polarity="light"] .pill-adv { --tag-clr: color-mix(in srgb, var(--clr-ns) 60%, #152 40%); }
+  .theme-card[data-polarity="dark"] .pill-base { --tag-clr: color-mix(in srgb, var(--clr-ns) 55%, var(--clr-text) 45%); }
+  .theme-card[data-polarity="dark"] .pill-adv { --tag-clr: color-mix(in srgb, var(--clr-ns) 70%, #cfe8d8 30%); }
   .pill-basic { --tag-clr: var(--clr-ns); }
-  .pill-adv { --tag-clr: var(--tier-adv); }
   .pill-rules { --tag-clr: var(--clr-tag-rules); }
   .scorecard { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; color: var(--clr-muted); border-top: 1px solid var(--clr-border); padding-top: 8px; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }

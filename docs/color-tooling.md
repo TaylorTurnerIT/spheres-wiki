@@ -81,7 +81,7 @@ Each recipe in `BUILT_IN_THEME_RECIPES` is solved mathematically by `synthesizeT
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `light-vellum` | Ivory Vellum | light | `#e5dfd6` / `#f1ebe1` | `#7d0419` | `#0c559e` / `#844007` / `#643d7f` / `#04613b` | `#6e0d42` | `8/8` | `4.74` | `67.0` | `16.4` | `6.1` | `0.016 / 0.036` |
 | `light-sage` | Botanical Folio | light | `#d7dfd7` / `#e2ebe2` | `#07494c` | `#0c559e` / `#903208` / `#6d377d` / `#106221` | `#67212d` | `8/8` | `4.62` | `65.3` | `19.5` | `6.8` | `0.016 / 0.012` |
-| `dark-obsidian` | Obsidian & Brass | dark | `#13181d` / `#1e2328` | `#e0ba35` | `#35c8e4` / `#f79068` / `#b0a7ff` / `#76ca8a` | `#f89fbd` | `8/8` | `5.59` | `54.7` | `23.6` | `5.2` | `0.015 / 0.013` |
-| `dark-forest` | Verdant Library | dark | `#0d1b14` / `#17261f` | `#e3b835` | `#35c8e4` / `#f79068` / `#b0a7ff` / `#76ca8a` | `#f89fbd` | `8/8` | `5.60` | `54.6` | `23.6` | `5.2` | `0.015 / 0.013` |
-| `dark-plum` | Arcane Twilight | dark | `#191526` / `#242133` | `#caa814` | `#35c8e4` / `#f59a6e` / `#b0a7ff` / `#76ca8a` | `#fe9bbd` | `8/8` | `5.52` | `54.3` | `24.6` | `5.2` | `0.001 / 0.001` |
+| `dark-obsidian` | Obsidian & Brass | dark | `#13181d` / `#1e2328` | `#e3b835` | `#35c8e4` / `#f79068` / `#b0a7ff` / `#76ca8a` | `#f89fbd` | `8/8` | `5.59` | `54.7` | `23.6` | `5.2` | `0.015 / 0.013` |
+| `dark-forest` | Verdant Library | dark | `#0d1b14` / `#17261f` | `#deac27` | `#35c8e4` / `#fc956d` / `#b0a7ff` / `#76ca8a` | `#f89fbd` | `8/8` | `5.86` | `57.2` | `23.3` | `5.2` | `0.001 / 0.013` |
+| `dark-plum` | Arcane Twilight | dark | `#191526` / `#242133` | `#15d9d1` | `#6dbbfe` / `#eca15c` / `#c5a0f4` / `#8cc778` | `#fe849a` | `8/8` | `5.44` | `53.8` | `23.6` | `2.5` | `0.001 / 0.001` |
 | `dark-high-contrast` | High-Contrast Ink | dark | `#060b10` / `#0f151b` | `#f7d856` | `#51c9e8` / `#f99d70` / `#b4acfc` / `#79cd96` | `#fcb2ca` | `8/8` | `7.21` | `61.1` | `22.8` | `3.8` | `0.001 / 0.013` |
