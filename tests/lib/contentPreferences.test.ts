@@ -185,6 +185,44 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(localStorage.length).toBe(0);
   });
 
+  it("migrates legacy per-system and edition keys once and removes them from storage", () => {
+    localStorage.setItem("pref:power-original", "true");
+    localStorage.setItem("pref:power-ultimate", "false");
+    localStorage.setItem("pref:power-polished", "false");
+    localStorage.setItem("pref:might-third-party", "false");
+    localStorage.setItem("pref:guile-april-fools", "false");
+
+    const migrated = readPreferences(localStorage);
+    expect(migrated.powerEdition).toBe("original");
+    expect(migrated.showAprilFools).toBe(false);
+    expect(migrated.hiddenPublishers).toEqual([
+      "diamond-recreational-studios",
+      "studio-m",
+      "lost-spheres-publishing",
+      "legendary-games",
+    ]);
+
+    expect(localStorage.getItem("pref:power-original")).toBeNull();
+    expect(localStorage.getItem("pref:power-ultimate")).toBeNull();
+    expect(localStorage.getItem("pref:power-polished")).toBeNull();
+    expect(localStorage.getItem("pref:might-third-party")).toBeNull();
+    expect(localStorage.getItem("pref:guile-april-fools")).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBe("original");
+    expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBe("false");
+
+    // Existing new keys take precedence over legacy values while still cleaning up old keys
+    localStorage.setItem(PREF_KEYS.hiddenPublishers, '["studio-m"]');
+    localStorage.setItem(PREF_KEYS.showAprilFools, "false");
+    localStorage.setItem("pref:power-polished", "false");
+    localStorage.setItem("pref:power-original", "false");
+
+    const preserved = readPreferences(localStorage);
+    expect(preserved.hiddenPublishers).toEqual(["studio-m"]);
+    expect(preserved.showAprilFools).toBe(false);
+    expect(localStorage.getItem("pref:power-polished")).toBeNull();
+    expect(localStorage.getItem("pref:power-original")).toBeNull();
+  });
+
   it("hides disabled cards, empty sections, and matching TOC links in DOM lists", () => {
     document.body.innerHTML = `
       <aside class="toc-sidebar">

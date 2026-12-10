@@ -3,7 +3,6 @@ import {
   type ContentPreferences,
   DEFAULT_CONTENT_SCALE,
   normalizeContentScale,
-  PREF_STORAGE_PREFIX,
   readPreferences,
   resetAllPreferences,
   savePreferences,
@@ -101,13 +100,14 @@ export function initPreferencesPage(): () => void {
     if (scaleValueEl) {
       scaleValueEl.textContent = `${scale}%`;
     }
-    if (scaleDownBtn) {
-      scaleDownBtn.disabled = scale <= CONTENT_SCALE_STEPS[0];
-    }
-    if (scaleUpBtn) {
-      scaleUpBtn.disabled =
-        scale >= CONTENT_SCALE_STEPS[CONTENT_SCALE_STEPS.length - 1];
-    }
+    scaleDownBtn?.setAttribute(
+      "aria-disabled",
+      String(scale <= CONTENT_SCALE_STEPS[0]),
+    );
+    scaleUpBtn?.setAttribute(
+      "aria-disabled",
+      String(scale >= CONTENT_SCALE_STEPS[CONTENT_SCALE_STEPS.length - 1]),
+    );
   }
 
   function syncFilterControls(): void {
@@ -131,7 +131,9 @@ export function initPreferencesPage(): () => void {
   }
 
   function updateScale(delta: -1 | 1): void {
-    prefs.contentScale = nextScaleStep(prefs.contentScale, delta);
+    const next = nextScaleStep(prefs.contentScale, delta);
+    if (next === prefs.contentScale) return;
+    prefs.contentScale = next;
     savePreferences(prefs);
     syncScaleControls();
   }
@@ -142,15 +144,19 @@ export function initPreferencesPage(): () => void {
       () => {
         if (!radio.checked || !VALID_THEMES.has(radio.value)) return;
         const theme = radio.value;
-        document.documentElement.dataset.theme = theme;
-        try {
-          localStorage.setItem(THEME_STORAGE_KEY, theme);
-        } catch {
-          // Ignore storage access failures.
+        const event = new CustomEvent("spheres:theme-change", {
+          detail: { theme },
+          cancelable: true,
+        });
+        document.dispatchEvent(event);
+        if (!event.defaultPrevented) {
+          document.documentElement.dataset.theme = theme;
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, theme);
+          } catch {
+            // Ignore storage access failures.
+          }
         }
-        document.dispatchEvent(
-          new CustomEvent("spheres:theme-change", { detail: { theme } }),
-        );
       },
       { signal },
     );
@@ -226,9 +232,7 @@ export function initPreferencesPage(): () => void {
   resetBtn?.addEventListener(
     "click",
     () => {
-      // Keeps PREF_STORAGE_PREFIX active in production and clears all pref:* keys.
-      void PREF_STORAGE_PREFIX;
-      prefs = resetAllPreferences(localStorage);
+      prefs = resetAllPreferences();
       renderAll();
     },
     { signal },

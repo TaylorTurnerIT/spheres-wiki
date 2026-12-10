@@ -22,7 +22,7 @@ export interface ContentPreferences {
   contentScale: number;
 }
 
-export const PREF_STORAGE_PREFIX = "pref:";
+const PREF_STORAGE_PREFIX = "pref:";
 
 export const PREF_KEYS = {
   hiddenPublishers: `${PREF_STORAGE_PREFIX}hidden-publishers`,
@@ -38,7 +38,34 @@ export const CONTENT_SCALE_STEPS = [
 export const DEFAULT_CONTENT_SCALE = 100;
 
 const LEGACY_PREF_KINDS = ["polished", "third-party", "april-fools"] as const;
+const LEGACY_SYSTEM_ENTRIES = Object.keys(SYSTEMS).flatMap((system) =>
+  LEGACY_PREF_KINDS.map((kind) => ({
+    key: `${PREF_STORAGE_PREFIX}${system}-${kind}`,
+    kind,
+  })),
+);
+const LEGACY_POWER_KEYS = [
+  `${PREF_STORAGE_PREFIX}power-original`,
+  `${PREF_STORAGE_PREFIX}power-ultimate`,
+] as const;
 const LEGACY_PATTERN = /^pref:.*-(polished|third-party|april-fools)$/;
+const LEGACY_DRS_SLUG = "diamond-recreational-studios";
+const LEGACY_THIRD_PARTY_SLUGS = [
+  "studio-m",
+  "lost-spheres-publishing",
+  "legendary-games",
+] as const;
+
+type ReadableStorage = Pick<Storage, "getItem"> &
+  Partial<Pick<Storage, "setItem" | "removeItem" | "length" | "key">>;
+
+interface LegacyPreferenceSummary {
+  hasLegacy: boolean;
+  hideAprilFools: boolean;
+  hideDrs: boolean;
+  hideThirdParty: boolean;
+  powerOriginal: boolean;
+}
 
 /** Validate a stored or requested content scale percentage (85..125 step 5). */
 export function normalizeContentScale(raw: unknown): number {
@@ -95,13 +122,104 @@ export function buildDefaultPreferences(): ContentPreferences {
   };
 }
 
-function getStorage(
-  storage?: Pick<Storage, "getItem"> | null,
-): Pick<Storage, "getItem"> | null {
+function resolveStorage<T extends object>(storage?: T | null): T | null {
   if (storage !== undefined) return storage;
-  return typeof globalThis.localStorage !== "undefined"
-    ? globalThis.localStorage
-    : null;
+  try {
+    return typeof globalThis.localStorage !== "undefined"
+      ? (globalThis.localStorage as unknown as T)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyLegacyKind(
+  summary: LegacyPreferenceSummary,
+  kind: (typeof LEGACY_PREF_KINDS)[number],
+  val: string,
+): void {
+  if (val !== "false") return;
+  if (kind === "april-fools") summary.hideAprilFools = true;
+  else if (kind === "polished") summary.hideDrs = true;
+  else summary.hideThirdParty = true;
+}
+
+function readLegacyPreferences(
+  store: ReadableStorage,
+): LegacyPreferenceSummary {
+  const summary: LegacyPreferenceSummary = {
+    hasLegacy: false,
+    hideAprilFools: false,
+    hideDrs: false,
+    hideThirdParty: false,
+    powerOriginal: false,
+  };
+  const orig = store.getItem(LEGACY_POWER_KEYS[0]);
+  const ult = store.getItem(LEGACY_POWER_KEYS[1]);
+  if (orig !== null || ult !== null) summary.hasLegacy = true;
+  if (orig === "true") summary.powerOriginal = true;
+
+  for (const entry of LEGACY_SYSTEM_ENTRIES) {
+    const val = store.getItem(entry.key);
+    if (val === null) continue;
+    summary.hasLegacy = true;
+    applyLegacyKind(summary, entry.kind, val);
+  }
+  return summary;
+}
+
+function buildLegacyHiddenPublishers(
+  legacy: LegacyPreferenceSummary,
+): string[] {
+  const hidden: string[] = [];
+  if (legacy.hideDrs) hidden.push(LEGACY_DRS_SLUG);
+  if (legacy.hideThirdParty) hidden.push(...LEGACY_THIRD_PARTY_SLUGS);
+  return hidden;
+}
+
+function applyLegacyFields(
+  store: ReadableStorage,
+  prefs: ContentPreferences,
+  legacy: LegacyPreferenceSummary,
+): void {
+  if (store.getItem(PREF_KEYS.hiddenPublishers) === null) {
+    prefs.hiddenPublishers = buildLegacyHiddenPublishers(legacy);
+  }
+  if (
+    store.getItem(PREF_KEYS.showAprilFools) === null &&
+    legacy.hideAprilFools
+  ) {
+    prefs.showAprilFools = false;
+  }
+  if (store.getItem(PREF_KEYS.powerEdition) === null && legacy.powerOriginal) {
+    prefs.powerEdition = "original";
+  }
+}
+
+function persistMigratedPreferences(
+  store: ReadableStorage,
+  prefs: ContentPreferences,
+): void {
+  if (
+    typeof store.setItem !== "function" ||
+    typeof store.removeItem !== "function"
+  ) {
+    return;
+  }
+  const rwStore = store as Pick<Storage, "setItem" | "removeItem"> &
+    Partial<Pick<Storage, "length" | "key">>;
+  savePreferences(prefs, rwStore);
+  removeLegacyPreferenceKeys(rwStore);
+}
+
+function migrateLegacyPreferences(
+  store: ReadableStorage,
+  prefs: ContentPreferences,
+): void {
+  const legacy = readLegacyPreferences(store);
+  if (!legacy.hasLegacy) return;
+  applyLegacyFields(store, prefs, legacy);
+  persistMigratedPreferences(store, prefs);
 }
 
 function parseHiddenPublishers(raw: string | null): string[] {
@@ -121,12 +239,12 @@ function parseHiddenPublishers(raw: string | null): string[] {
   }
 }
 
-/** Read the active preference state from storage, falling back cleanly to defaults. */
+/** Read the active preference state from storage, migrating legacy `pref:*` keys if present. */
 export function readPreferences(
-  storage?: Pick<Storage, "getItem"> | null,
+  storage?: ReadableStorage | null,
 ): ContentPreferences {
   const prefs = buildDefaultPreferences();
-  const store = getStorage(storage);
+  const store = resolveStorage<ReadableStorage>(storage);
   if (!store) return prefs;
 
   try {
@@ -142,6 +260,7 @@ export function readPreferences(
     prefs.contentScale = normalizeContentScale(
       store.getItem(PREF_KEYS.contentScale),
     );
+    migrateLegacyPreferences(store, prefs);
   } catch {
     // Ignore storage access failures in restricted environments.
   }
@@ -154,11 +273,7 @@ export function savePreferences(
   storage?: Pick<Storage, "setItem" | "removeItem"> | null,
 ): void {
   const store =
-    storage !== undefined
-      ? storage
-      : typeof globalThis.localStorage !== "undefined"
-        ? globalThis.localStorage
-        : null;
+    resolveStorage<Pick<Storage, "setItem" | "removeItem">>(storage);
   if (!store) return;
 
   try {
@@ -197,35 +312,30 @@ export function savePreferences(
 type ResettableStorage = Pick<Storage, "removeItem"> &
   Partial<Pick<Storage, "length" | "key">>;
 
-function removeLegacyPreferenceKeys(store: ResettableStorage): void {
-  store.removeItem(`${PREF_STORAGE_PREFIX}power-original`);
-  store.removeItem(`${PREF_STORAGE_PREFIX}power-ultimate`);
-  for (const system of Object.keys(SYSTEMS)) {
-    for (const kind of LEGACY_PREF_KINDS) {
-      store.removeItem(`${PREF_STORAGE_PREFIX}${system}-${kind}`);
-    }
-  }
+function collectExtraLegacyKeys(store: ResettableStorage): string[] {
   if (typeof store.length !== "number" || typeof store.key !== "function") {
-    return;
+    return [];
   }
+  const activeKeys = new Set<string>(Object.values(PREF_KEYS));
   const extraKeys: string[] = [];
   for (let i = 0; i < store.length; i++) {
     const k = store.key(i);
-    if (k && LEGACY_PATTERN.test(k)) extraKeys.push(k);
+    if (k && !activeKeys.has(k) && LEGACY_PATTERN.test(k)) extraKeys.push(k);
   }
-  for (const k of extraKeys) store.removeItem(k);
+  return extraKeys;
+}
+
+function removeLegacyPreferenceKeys(store: ResettableStorage): void {
+  for (const key of LEGACY_POWER_KEYS) store.removeItem(key);
+  for (const entry of LEGACY_SYSTEM_ENTRIES) store.removeItem(entry.key);
+  for (const key of collectExtraLegacyKeys(store)) store.removeItem(key);
 }
 
 /** Clear all active and legacy `pref:*` keys from storage and return defaults. */
 export function resetAllPreferences(
   storage?: ResettableStorage | null,
 ): ContentPreferences {
-  const store =
-    storage !== undefined
-      ? storage
-      : typeof globalThis.localStorage !== "undefined"
-        ? globalThis.localStorage
-        : null;
+  const store = resolveStorage<ResettableStorage>(storage);
 
   if (store) {
     try {
