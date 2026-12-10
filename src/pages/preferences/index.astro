@@ -246,12 +246,12 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
     line-height: 1;
   }
 
-  .pref-scale-btn:disabled {
+  .pref-scale-btn[aria-disabled="true"] {
     opacity: 0.45;
     cursor: not-allowed;
   }
 
-  .pref-scale-btn:disabled:hover {
+  .pref-scale-btn[aria-disabled="true"]:hover {
     background: none;
     color: var(--clr-muted);
     border-color: var(--clr-border);

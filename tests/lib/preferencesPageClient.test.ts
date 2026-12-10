@@ -121,13 +121,14 @@ describe("preferencesPageClient (#90, #109)", () => {
     const val = q<HTMLElement>("#pref-scale-value");
 
     expect(val.textContent).toBe("100%");
-    expect(down.disabled).toBe(false);
-    expect(up.disabled).toBe(false);
+    expect(down.getAttribute("aria-disabled")).toBe("false");
+    expect(up.getAttribute("aria-disabled")).toBe("false");
 
     // Step up to 125%
     for (let i = 0; i < 6; i++) up.click();
     expect(val.textContent).toBe("125%");
-    expect(up.disabled).toBe(true);
+    expect(up.getAttribute("aria-disabled")).toBe("true");
+    expect(down.getAttribute("aria-disabled")).toBe("false");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("125");
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),
@@ -136,7 +137,8 @@ describe("preferencesPageClient (#90, #109)", () => {
     // Step down to 85%
     for (let i = 0; i < 10; i++) down.click();
     expect(val.textContent).toBe("85%");
-    expect(down.disabled).toBe(true);
+    expect(down.getAttribute("aria-disabled")).toBe("true");
+    expect(up.getAttribute("aria-disabled")).toBe("false");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("85");
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),
@@ -168,6 +170,21 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.theme).toBe("dark-night");
     expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-night");
     expect(events).toEqual(["dark-night"]);
+
+    // When ThemeSwitcher handles spheres:theme-change (calls preventDefault),
+    // preferencesPageClient defers DOM mutation so the View Transition can cross-fade.
+    const onThemeHandled = (e: Event) => {
+      e.preventDefault();
+    };
+    document.addEventListener("spheres:theme-change", onThemeHandled);
+    const lightRadio = q<HTMLInputElement>(
+      'input[name="pref-theme"][value="light"]',
+    );
+    lightRadio.checked = true;
+    lightRadio.dispatchEvent(new Event("change"));
+    expect(document.documentElement.dataset.theme).toBe("dark-night");
+    expect(events).toEqual(["dark-night", "light"]);
+    document.removeEventListener("spheres:theme-change", onThemeHandled);
 
     // Simulate header ThemeSwitcher changing data-theme
     localStorage.setItem("spheres-wiki-theme", "dark-parchment");
