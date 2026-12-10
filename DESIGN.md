@@ -80,13 +80,39 @@ Mixes are `color-mix(in srgb, …)`. `--clr-ns` falls back to `--clr-brand`.
 - **Wiring:** `data-tag` on the badge selects the bucket (`base`, `basic`, `advanced`, and `extraordinary` / `supernatural` / `spell-like` for rules). All other tags use `--clr-ns`. Every pill must reach 4.5:1 in all three themes (`tests/lib/designTokens.test.ts`).
 
 ### Themes (Light & Dark Modes)
-Three themes are shipped via `document.documentElement.dataset.theme`, persisted in `localStorage` under `spheres-wiki-theme` (applied inline in `Base.astro` before first paint):
+Fourteen built-in themes ship, plus one user-built `custom` theme. `src/config/themes.ts` is the single registry. Its tokens match the `:root[data-theme="…"]` blocks in `global.css` one to one (`tests/lib/designTokens.test.ts`).
 
-- **`light`** (default): parchment-tinted light tokens (`--clr-bg: #e3ddd6`, `--clr-surface: #ede8df`, `--clr-brand: #990000`).
-- **`dark-parchment`**: warm sepia-brown dark surface (`--clr-bg: #211a12`, `--clr-surface: #2c2318`, `--clr-text: #f2e7cf`, `--clr-brand: #f0b34a`) with brightened system accents (`--clr-power: #7fb0f0`, `--clr-might: #f0934e`, `--clr-guile: #c09bf5`, `--clr-champ: #6fd27d`).
-- **`dark-night`**: cool navy dark surface (`--clr-bg: #131a2b`, `--clr-surface: #1e2942`, `--clr-text: #e6ecf8`, `--clr-brand: #8fb0ff`) sharing the brightened dark system accents.
+| Polarity | Theme id → label |
+|----------|------------------|
+| Light | `light` → Light (default) · `light-vellum` → Ivory Vellum · `light-sage` → Botanical Folio |
+| Dark | `dark-night` → Dark Night (default) · `dark-parchment` → Aged Leather · `dark-smoked-umber` → Smoked Umber · `dark-mahogany` → Mahogany & Wax Seal · `dark-vellum-slate` → Candlelit Vellum-Slate · `dark-obsidian` → Obsidian & Brass · `dark-forest` → Verdant Library · `dark-plum` → Arcane Twilight · `dark-high-contrast` → High-Contrast Ink (AAA) · `dark-aon` → Archives of Nethys · `dark-orc` → Orchives |
 
-All text/surface pairs target WCAG AA contrast. `@media print` forces light tokens regardless of the active dark theme so printed pages do not waste ink. Remaining polish: synchronizing theme-change transitions across page elements is tracked in issue `#56`.
+- **Attributes:** the root element carries `data-theme` (the id) and `data-polarity` (`light` or `dark`). An inline script in `Base.astro` sets both before first paint.
+- **Polarity:** write dark-mode rules against `:root[data-polarity="dark"]`, never against a list of theme ids. Shadows, image backings, and tag-tier mixes use it, so `custom` themes work too.
+- **Storage:** `spheres-wiki-theme` holds a preset id or `custom`. No value means "Match System", which follows `prefers-color-scheme` live. `spheres-wiki-custom-theme` holds the validated custom palette, applied as inline `--clr-*` properties.
+- **Print:** `@media print` forces light tokens, so printed pages do not waste ink.
+
+All text/surface pairs target WCAG AA contrast.
+
+### Theme Picker Modal
+The round header button opens a native `<dialog class="theme-modal">`.
+
+- Header row: "Color Theme", a **Match System** button that names the resolved default, and a 44×44 close button.
+- Body: **Light** themes on the left, **Dark** themes on the right. They stack, Light first, at ≤640px. A saved custom theme gets its own card above both columns.
+- Footer: a link to the Theme Builder.
+- The dialog is empty in static HTML. `themeModalClient.ts` renders it on first open.
+- Picking a theme closes the dialog and cross-fades the page. Escape and a backdrop click close it. Focus returns to the header button.
+
+### Theme Cards
+`.theme-card` is shared by the modal and `/preferences/`: a mini swatch (canvas, raised surface, border, brand bar, four system dots) beside the label and description. The selected card has a 2px inset `--clr-active` ring. Swatch colors come only from theme tokens, passed as `--sw-*` properties by `themeSwatch.ts`. Never hardcode a theme hex in a card.
+
+### Theme Builder (`/preferences/#theme-builder`)
+Users can clone a preset, generate a palette from hue, tint, depth, and contrast settings, re-solve the accents, or edit each color. The draft changes only a scoped preview (inline `--clr-*` plus its own `data-polarity`) with a contrast scorecard. The page changes only on **Apply & Save**. Palettes export and import as JSON, and copy as CSS.
+
+The color-math modules (`colorMath`, `colorPareto`, `themeSynth`) load on `/preferences/` only. Do not import them from header or layout code.
+
+### Home Hero
+`light` and `light-vellum` use the painted parchment art, and `dark-night` uses the night art. Every other theme, including `custom`, uses a gradient vignette built from its own `--clr-bg`, `--clr-surface`, and `--clr-brand`.
 
 ---
 

@@ -2,6 +2,8 @@
 import WikiPage from "@/layouts/WikiPage.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
+import ThemeBuilder from "@/components/ThemeBuilder.astro";
+import ThemePresetPicker from "@/components/ThemePresetPicker.astro";
 import {
   groupByPublisher,
   isVisiblePublisherBook,
@@ -39,25 +41,15 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
       <SectionHeading id="pref-heading-display" label="Display" level="eyebrow" size="md" />
 
       <div class="pref-panel">
-        <div class="pref-row">
+        <div class="pref-row pref-row--stack">
           <div class="pref-row-copy">
-            <span class="pref-label">Color Theme</span>
-            <p class="pref-desc">Choose between the parchment daylight, sepia dark parchment, and cool navy night palettes.</p>
+            <span class="pref-label" id="pref-theme-label">Color Theme</span>
+            <p class="pref-desc">
+              Match your device, pick a light or dark palette, or{" "}
+              <a class="pref-inline-link" href="#theme-builder">build your own</a>.
+            </p>
           </div>
-          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Color Theme">
-            <label class="sphere-seg-option">
-              <input type="radio" name="pref-theme" value="light" checked />
-              <span>Light</span>
-            </label>
-            <label class="sphere-seg-option">
-              <input type="radio" name="pref-theme" value="dark-parchment" />
-              <span>Dark Parchment</span>
-            </label>
-            <label class="sphere-seg-option">
-              <input type="radio" name="pref-theme" value="dark-night" />
-              <span>Dark Night</span>
-            </label>
-          </div>
+          <ThemePresetPicker />
         </div>
 
         <div class="pref-row pref-row--stack">
@@ -155,6 +147,8 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
       </div>
     </section>
 
+    <ThemeBuilder />
+
     <div class="pref-footer">
       <button type="button" id="resetPrefsBtn" class="btn">Restore Defaults</button>
       <p class="pref-footer-note">
@@ -166,6 +160,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
 
 <script>
   import "@/lib/preferencesPageClient";
+  import "@/lib/themeBuilderClient";
 </script>
 
 <style>
@@ -379,7 +374,8 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
     color: var(--clr-muted);
   }
 
-  .pref-footer-note a {
+  .pref-footer-note a,
+  .pref-inline-link {
     color: var(--clr-active);
     text-decoration: underline;
   }

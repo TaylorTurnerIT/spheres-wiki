@@ -20,10 +20,8 @@ import '@/styles/home-directory.css';
 import { getImage } from 'astro:assets';
 import heroBg from '@/assets/hero-bg.webp';
 import heroBgNight from '@/assets/hero-bg-dark-night.webp';
-import heroBgParchment from '@/assets/hero-bg-dark-parchment.webp';
 
 const HERO_LQIP_NIGHT = "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoYAAkAPxFysFAsJqSisAgBgCIJYwCdAC0HgQgAAP7u2OXsYnwhxkJuq6waeTNJBM3Vbh5QsQKAAA==";
-const HERO_LQIP_PARCHMENT = "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAwAwCdASoYAAkAPxFysFCsJqSisAgBgCIJYwC7AC0HdeAAAP7svSOGAOUAzauJ55Bu3AJCoo8IrAAA";
 import {
   CORE_BOOK_SLUGS,
   coreBooksOf,
@@ -31,8 +29,8 @@ import {
 } from '@/lib/bookCuration';
 
 // Keep the original artwork and full-resolution framing; compress its transfer.
-const [heroLight, heroNight, heroParchment] = await Promise.all(
-  [heroBg, heroBgNight, heroBgParchment].map(src =>
+const [heroLight, heroNight] = await Promise.all(
+  [heroBg, heroBgNight].map(src =>
     getImage({ src, width: src.width, format: 'webp', quality: 75 })
   )
 );
@@ -75,7 +73,7 @@ const wikiSubtitle = latestChange
     fetchpriority="high"
     slot="head"
   />
-  {/* Dark heroes load on demand: preloading all three busts the homepage
+  {/* The Dark Night hero loads on demand: preloading both busts the homepage
       LCP budget (LHCI ≤3000ms). The LQIP underlay + theme-matched
       background-color cover the fetch gap, then the cache makes
       theme switches instant. */}
@@ -83,7 +81,7 @@ const wikiSubtitle = latestChange
 
   <div
     class="hero-section"
-    style={`--hero-light: url('${heroLight.src}'); --hero-light-lqip: url('data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASo8ABYAPu1urVCppqQjrBqoATAdiWUAyF2L6yLajDaJqblDdjlNuQYOKASAAP7xzJf/+wb5T+h72E9biHiDKFi4Fu7VO4Q2GTNQGDDP0E6PEuhDlWZo7G0gkni2T44DOHESCi23diWXh7evF6IxVyovB6/FjBCYkE49sFI+GuZ3GzMLEkqQz9z8xUZ7huGvhxbRV5zdrWR4AZqnFOuE13uhlwwAAA=='); --hero-night: url('${heroNight.src}'); --hero-night-lqip: url('${HERO_LQIP_NIGHT}'); --hero-parchment: url('${heroParchment.src}'); --hero-parchment-lqip: url('${HERO_LQIP_PARCHMENT}');`}
+    style={`--hero-light: url('${heroLight.src}'); --hero-light-lqip: url('data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASo8ABYAPu1urVCppqQjrBqoATAdiWUAyF2L6yLajDaJqblDdjlNuQYOKASAAP7xzJf/+wb5T+h72E9biHiDKFi4Fu7VO4Q2GTNQGDDP0E6PEuhDlWZo7G0gkni2T44DOHESCi23diWXh7evF6IxVyovB6/FjBCYkE49sFI+GuZ3GzMLEkqQz9z8xUZ7huGvhxbRV5zdrWR4AZqnFOuE13uhlwwAAA=='); --hero-night: url('${heroNight.src}'); --hero-night-lqip: url('${HERO_LQIP_NIGHT}');`}
   >
     <h1 class="hero-title">Spheres Wiki</h1>
     <div class="hero-search-wrap" id="hero-search">
@@ -206,28 +204,38 @@ const wikiSubtitle = latestChange
     align-items: center;
     text-align: center;
     margin-bottom: 2rem;
-    background-color: #f5f1e4;
     background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
-    border: 0.5px solid var(--clr-border);
+    border: 1px solid var(--clr-border);
     border-radius: var(--radius);
   }
 
-  /* Per-theme hero art — same 1672×624 geometry + cover, so no layout
-     shift when the theme (or image load state) changes. URLs come from
-     inline --hero-* vars; background-image lives here (not inline) so the
-     theme overrides below can win. */
+  /* Default: a vignette built from the theme tokens, so Botanical Folio and
+     light custom palettes blend into their own canvas. */
   .hero-section {
+    background-color: var(--clr-bg);
+    background-image:
+      radial-gradient(ellipse 70% 100% at 50% 0%, var(--clr-surface), transparent 78%),
+      radial-gradient(ellipse 90% 70% at 50% 115%, color-mix(in srgb, var(--clr-brand) 10%, transparent), transparent 70%);
+  }
+  /* Dark themes: a faint brand-tinted lamp glow over a raised center. */
+  :global(:root[data-polarity="dark"]) .hero-section {
+    background-image:
+      radial-gradient(ellipse 60% 85% at 50% 0%, color-mix(in srgb, var(--clr-brand) 11%, transparent), transparent 72%),
+      radial-gradient(ellipse 75% 90% at 50% 50%, var(--clr-surface), transparent 75%);
+  }
+  /* Painted art for the three themes it was drawn for. Same 1672×624
+     geometry + cover, so no layout shift when the theme (or image load
+     state) changes. URLs come from inline --hero-* vars. */
+  :global(:root:not([data-theme])) .hero-section,
+  :global(:root[data-theme="light"]) .hero-section,
+  :global(:root[data-theme="light-vellum"]) .hero-section {
+    background-color: #f5f1e4;
     background-image: var(--hero-light), var(--hero-light-lqip);
   }
   :global(:root[data-theme="dark-night"]) .hero-section {
-    background-color: #131a2b;
     background-image: var(--hero-night), var(--hero-night-lqip);
-  }
-  :global(:root[data-theme="dark-parchment"]) .hero-section {
-    background-color: #211a12;
-    background-image: var(--hero-parchment), var(--hero-parchment-lqip);
   }
 
   .hero-title {

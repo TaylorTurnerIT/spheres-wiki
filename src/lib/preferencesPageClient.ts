@@ -1,4 +1,3 @@
-import { THEME_BY_ID } from "@/config/themes";
 import {
   CONTENT_SCALE_STEPS,
   type ContentPreferences,
@@ -8,38 +7,90 @@ import {
   resetAllPreferences,
   savePreferences,
 } from "@/lib/contentPreferences";
+import { themeSwatchHtml } from "@/lib/themeSwatch";
 import {
-  applyThemeToDocument,
-  readSavedCustomTheme,
-  readSavedThemePreference,
-  resolveThemeMode,
-  saveThemePreference,
-} from "@/lib/themeRuntime";
+  CUSTOM_THEME_EVENT,
+  isThemeChoice,
+  readThemeState,
+  requestThemeChange,
+  systemThemeLabel,
+  themeChoice,
+} from "@/lib/themeSwitch";
 
-function prefersDarkMode(): boolean {
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+interface PageContext {
+  root: HTMLElement;
+  signal: AbortSignal;
+  prefs: ContentPreferences;
 }
 
-function isSelectableTheme(value: string): boolean {
-  return (
-    value === "system" ||
-    value === "custom" ||
-    Object.hasOwn(THEME_BY_ID, value)
+/** Each binder wires one control group and returns its re-render function. */
+type Binder = (page: PageContext) => () => void;
+
+function find<T extends Element>(
+  page: PageContext,
+  selector: string,
+): T | null {
+  return page.root.querySelector<T>(selector);
+}
+
+function findAll<T extends Element>(page: PageContext, selector: string): T[] {
+  return Array.from(page.root.querySelectorAll<T>(selector));
+}
+
+function onEvent(
+  page: PageContext,
+  target: EventTarget | null,
+  type: string,
+  handler: () => void,
+): void {
+  target?.addEventListener(type, handler, { signal: page.signal });
+}
+
+function syncCustomOption(page: PageContext): void {
+  const option = find<HTMLElement>(page, "[data-pref-custom-theme]");
+  if (!option) return;
+  const record = readThemeState().customRecord;
+  option.hidden = !record;
+  if (!record) return;
+  const name = option.querySelector("[data-pref-custom-name]");
+  if (name) name.textContent = record.name;
+  const swatch = option.querySelector("[data-pref-custom-swatch]");
+  if (swatch) swatch.innerHTML = themeSwatchHtml(record.tokens);
+}
+
+const bindTheme: Binder = (page) => {
+  const radios = findAll<HTMLInputElement>(page, 'input[name="pref-theme"]');
+  const sync = () => {
+    syncCustomOption(page);
+    const label = find(page, "[data-pref-system-label]");
+    if (label) label.textContent = systemThemeLabel();
+    const active = themeChoice(readThemeState().selection);
+    for (const radio of radios) radio.checked = radio.value === active;
+  };
+
+  for (const radio of radios) {
+    onEvent(page, radio, "change", () => {
+      if (radio.checked && isThemeChoice(radio.value)) {
+        requestThemeChange(radio.value);
+      }
+    });
+  }
+  onEvent(page, document, CUSTOM_THEME_EVENT, sync);
+  onEvent(
+    page,
+    window.matchMedia?.("(prefers-color-scheme: dark)") ?? null,
+    "change",
+    sync,
   );
-}
-
-function getStoredTheme(): string {
-  const stored = readSavedThemePreference();
-  const customRecord = readSavedCustomTheme();
-  if (stored && isSelectableTheme(stored)) {
-    return resolveThemeMode(stored, prefersDarkMode(), customRecord).themeId;
-  }
-  const current = document.documentElement.dataset.theme;
-  if (current && isSelectableTheme(current)) {
-    return current;
-  }
-  return resolveThemeMode(null, prefersDarkMode(), customRecord).themeId;
-}
+  // The header modal changes the theme too; follow the document attribute.
+  const observer = new MutationObserver(sync);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  onEvent(page, page.signal, "abort", () => observer.disconnect());
+  return sync;
+};
 
 function applyContentScaleToDocument(scale: number): number {
   const normalized = normalizeContentScale(scale);
@@ -62,10 +113,113 @@ function nextScaleStep(current: number, delta: -1 | 1): number {
   return steps[targetIdx];
 }
 
+const bindScale: Binder = (page) => {
+  const down = find<HTMLButtonElement>(page, "#pref-scale-down");
+  const up = find<HTMLButtonElement>(page, "#pref-scale-up");
+  const value = find<HTMLElement>(page, "#pref-scale-value");
+  const sync = () => {
+    const scale = applyContentScaleToDocument(page.prefs.contentScale);
+    page.prefs.contentScale = scale;
+    if (value) value.textContent = `${scale}%`;
+    down?.setAttribute(
+      "aria-disabled",
+      String(scale <= CONTENT_SCALE_STEPS[0]),
+    );
+    up?.setAttribute(
+      "aria-disabled",
+      String(scale >= CONTENT_SCALE_STEPS[CONTENT_SCALE_STEPS.length - 1]),
+    );
+  };
+  const step = (delta: -1 | 1) => {
+    const next = nextScaleStep(page.prefs.contentScale, delta);
+    if (next === page.prefs.contentScale) return;
+    page.prefs.contentScale = next;
+    savePreferences(page.prefs);
+    sync();
+  };
+  onEvent(page, down, "click", () => step(-1));
+  onEvent(page, up, "click", () => step(1));
+  return sync;
+};
+
+function publisherSlugOf(checkbox: HTMLInputElement): string {
+  return checkbox.dataset.prefPublisher ?? checkbox.value;
+}
+
+const bindPublishers: Binder = (page) => {
+  const checkboxes = findAll<HTMLInputElement>(
+    page,
+    'input[type="checkbox"][data-pref-publisher]',
+  );
+  const sync = () => {
+    const hidden = new Set(page.prefs.hiddenPublishers);
+    for (const cb of checkboxes) {
+      cb.checked = !hidden.has(publisherSlugOf(cb));
+    }
+  };
+  const setHidden = (hidden: HTMLInputElement[]) => {
+    page.prefs.hiddenPublishers = hidden.map(publisherSlugOf).filter(Boolean);
+    savePreferences(page.prefs);
+    sync();
+  };
+
+  for (const cb of checkboxes) {
+    onEvent(page, cb, "change", () =>
+      setHidden(checkboxes.filter((box) => !box.checked)),
+    );
+  }
+  onEvent(page, find(page, "#pref-publishers-show-all"), "click", () =>
+    setHidden([]),
+  );
+  onEvent(page, find(page, "#pref-publishers-hide-all"), "click", () =>
+    setHidden(checkboxes),
+  );
+  return sync;
+};
+
+const bindEdition: Binder = (page) => {
+  const radios = findAll<HTMLInputElement>(
+    page,
+    'input[name="pref-power-edition"]',
+  );
+  for (const radio of radios) {
+    onEvent(page, radio, "change", () => {
+      if (!radio.checked) return;
+      page.prefs.powerEdition =
+        radio.value === "original" ? "original" : "ultimate";
+      savePreferences(page.prefs);
+    });
+  }
+  return () => {
+    for (const radio of radios) {
+      radio.checked = radio.value === page.prefs.powerEdition;
+    }
+  };
+};
+
+const bindAprilFools: Binder = (page) => {
+  const checkbox = find<HTMLInputElement>(page, "#pref-show-april-fools");
+  if (!checkbox) return () => {};
+  onEvent(page, checkbox, "change", () => {
+    page.prefs.showAprilFools = checkbox.checked;
+    savePreferences(page.prefs);
+  });
+  return () => {
+    checkbox.checked = page.prefs.showAprilFools;
+  };
+};
+
+const BINDERS: readonly Binder[] = [
+  bindTheme,
+  bindScale,
+  bindPublishers,
+  bindEdition,
+  bindAprilFools,
+];
+
 let cleanupPreferencesPage = () => {};
 
 /** Bind interactive controls on `/preferences/`. */
-// fallow-ignore-next-line complexity
 export function initPreferencesPage(): () => void {
   cleanupPreferencesPage();
 
@@ -76,199 +230,23 @@ export function initPreferencesPage(): () => void {
   }
 
   const controller = new AbortController();
-  const { signal } = controller;
+  const page: PageContext = {
+    root,
+    signal: controller.signal,
+    prefs: readPreferences(),
+  };
+  const syncers = BINDERS.map((bind) => bind(page));
+  const renderAll = () => {
+    for (const sync of syncers) sync();
+  };
 
-  let prefs: ContentPreferences = readPreferences();
-
-  const themeRadios = Array.from(
-    root.querySelectorAll<HTMLInputElement>('input[name="pref-theme"]'),
-  );
-  const scaleDownBtn =
-    root.querySelector<HTMLButtonElement>("#pref-scale-down");
-  const scaleUpBtn = root.querySelector<HTMLButtonElement>("#pref-scale-up");
-  const scaleValueEl = root.querySelector<HTMLElement>("#pref-scale-value");
-  const publisherCheckboxes = Array.from(
-    root.querySelectorAll<HTMLInputElement>(
-      'input[type="checkbox"][data-pref-publisher]',
-    ),
-  );
-  const showAllBtn = root.querySelector<HTMLButtonElement>(
-    "#pref-publishers-show-all",
-  );
-  const hideAllBtn = root.querySelector<HTMLButtonElement>(
-    "#pref-publishers-hide-all",
-  );
-  const editionRadios = Array.from(
-    root.querySelectorAll<HTMLInputElement>('input[name="pref-power-edition"]'),
-  );
-  const aprilFoolsCb = root.querySelector<HTMLInputElement>(
-    "#pref-show-april-fools",
-  );
-  const resetBtn = root.querySelector<HTMLButtonElement>("#resetPrefsBtn");
-
-  function syncThemeRadios(): void {
-    const activeTheme = getStoredTheme();
-    for (const radio of themeRadios) {
-      radio.checked = radio.value === activeTheme;
-    }
-  }
-
-  function syncScaleControls(): void {
-    const scale = applyContentScaleToDocument(prefs.contentScale);
-    prefs.contentScale = scale;
-    if (scaleValueEl) {
-      scaleValueEl.textContent = `${scale}%`;
-    }
-    scaleDownBtn?.setAttribute(
-      "aria-disabled",
-      String(scale <= CONTENT_SCALE_STEPS[0]),
-    );
-    scaleUpBtn?.setAttribute(
-      "aria-disabled",
-      String(scale >= CONTENT_SCALE_STEPS[CONTENT_SCALE_STEPS.length - 1]),
-    );
-  }
-
-  function syncFilterControls(): void {
-    const hiddenSet = new Set(prefs.hiddenPublishers);
-    for (const cb of publisherCheckboxes) {
-      const slug = cb.dataset.prefPublisher ?? cb.value;
-      cb.checked = !hiddenSet.has(slug);
-    }
-    for (const radio of editionRadios) {
-      radio.checked = radio.value === prefs.powerEdition;
-    }
-    if (aprilFoolsCb) {
-      aprilFoolsCb.checked = prefs.showAprilFools;
-    }
-  }
-
-  function renderAll(): void {
-    syncThemeRadios();
-    syncScaleControls();
-    syncFilterControls();
-  }
-
-  function updateScale(delta: -1 | 1): void {
-    const next = nextScaleStep(prefs.contentScale, delta);
-    if (next === prefs.contentScale) return;
-    prefs.contentScale = next;
-    savePreferences(prefs);
-    syncScaleControls();
-  }
-
-  for (const radio of themeRadios) {
-    radio.addEventListener(
-      "change",
-      () => {
-        if (!radio.checked || !isSelectableTheme(radio.value)) return;
-        const theme = radio.value;
-        const event = new CustomEvent("spheres:theme-change", {
-          detail: { theme },
-          cancelable: true,
-        });
-        document.dispatchEvent(event);
-        if (!event.defaultPrevented) {
-          saveThemePreference(theme);
-          const customRecord = readSavedCustomTheme();
-          const selection = resolveThemeMode(
-            theme,
-            prefersDarkMode(),
-            customRecord,
-          );
-          applyThemeToDocument(
-            document.documentElement,
-            selection,
-            customRecord,
-          );
-        }
-      },
-      { signal },
-    );
-  }
-
-  const themeObserver = new MutationObserver(() => {
-    syncThemeRadios();
+  onEvent(page, find(page, "#resetPrefsBtn"), "click", () => {
+    page.prefs = resetAllPreferences();
+    renderAll();
   });
-  themeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-
-  scaleDownBtn?.addEventListener("click", () => updateScale(-1), { signal });
-  scaleUpBtn?.addEventListener("click", () => updateScale(1), { signal });
-
-  function syncHiddenPublishersFromDom(): void {
-    prefs.hiddenPublishers = publisherCheckboxes
-      .filter((cb) => !cb.checked)
-      .map((cb) => cb.dataset.prefPublisher ?? cb.value)
-      .filter(Boolean);
-    savePreferences(prefs);
-  }
-
-  for (const cb of publisherCheckboxes) {
-    cb.addEventListener("change", syncHiddenPublishersFromDom, { signal });
-  }
-
-  showAllBtn?.addEventListener(
-    "click",
-    () => {
-      prefs.hiddenPublishers = [];
-      savePreferences(prefs);
-      syncFilterControls();
-    },
-    { signal },
-  );
-
-  hideAllBtn?.addEventListener(
-    "click",
-    () => {
-      prefs.hiddenPublishers = publisherCheckboxes
-        .map((cb) => cb.dataset.prefPublisher ?? cb.value)
-        .filter(Boolean);
-      savePreferences(prefs);
-      syncFilterControls();
-    },
-    { signal },
-  );
-
-  for (const radio of editionRadios) {
-    radio.addEventListener(
-      "change",
-      () => {
-        if (!radio.checked) return;
-        prefs.powerEdition =
-          radio.value === "original" ? "original" : "ultimate";
-        savePreferences(prefs);
-      },
-      { signal },
-    );
-  }
-
-  aprilFoolsCb?.addEventListener(
-    "change",
-    () => {
-      prefs.showAprilFools = aprilFoolsCb.checked;
-      savePreferences(prefs);
-    },
-    { signal },
-  );
-
-  resetBtn?.addEventListener(
-    "click",
-    () => {
-      prefs = resetAllPreferences();
-      renderAll();
-    },
-    { signal },
-  );
-
   renderAll();
 
-  cleanupPreferencesPage = () => {
-    controller.abort();
-    themeObserver.disconnect();
-  };
+  cleanupPreferencesPage = () => controller.abort();
   return cleanupPreferencesPage;
 }
 
