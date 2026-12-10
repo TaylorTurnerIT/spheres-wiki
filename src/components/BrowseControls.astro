@@ -17,6 +17,8 @@ type Option = { value: string; text: string };
 interface Props {
   /** Plural noun for the heading, e.g. "Feats" → "Browse All Feats". */
   noun: string;
+  /** Use "h1" when the browse heading is the page's only title. */
+  headingTag?: "h1" | "h2";
   searchPlaceholder: string;
   systemOptions: Option[];
   categoryOptions: Option[];
@@ -27,12 +29,14 @@ interface Props {
 
 const {
   noun,
+  headingTag = "h2",
   searchPlaceholder,
   systemOptions,
   categoryOptions,
   tagOptions,
   idPrefix = "browse",
 } = Astro.props;
+const Heading = headingTag;
 
 const system = Astro.url.searchParams.get("system") ?? "";
 const systemText = systemOptions.find((o) => o.value === system)?.text ?? "Any system…";
@@ -50,14 +54,14 @@ const activeTags = tagsParam
 ---
 
 <div class="browse-controls" data-browse-root={idPrefix}>
-  <h2
+  <Heading
     class="browse-heading"
     id={`${idPrefix}-heading`}
     data-browse-noun={noun}
     aria-live="polite"
   >
     Browse All {noun}
-  </h2>
+  </Heading>
   <slot name="intro" />
 
   <div class="browse-searchbar">
@@ -140,7 +144,7 @@ const activeTags = tagsParam
     letter-spacing: 0.02em;
     color: var(--clr-active);
     text-align: center;
-    margin-bottom: var(--sp-3);
+    margin: 0 0 var(--sp-3);
   }
 
   /* Centered search bar with a comfortable max width (§12.1). */
