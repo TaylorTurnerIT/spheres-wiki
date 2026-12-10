@@ -11,6 +11,7 @@ import ArchetypeSwapper from '@/components/ArchetypeSwapper.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
 import ClassInfoBlock from '@/components/ClassInfoBlock.astro';
+import MobileToc from '@/components/MobileToc.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { stripBodySource } from '@/lib/renderBody';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
@@ -231,6 +232,12 @@ const tocGroups: TocGroup[] = featureRendered.length > 0 ? [{
 }] : [];
 
 
+const hasOutline = featureRendered.length > 0;
+const outlineItems = [
+  tocOverview,
+  ...featureRendered.map(({ feature }) => ({ id: feature.id, label: feature.name })),
+];
+
 const classTable = parseClassTable(cls.classTable as string | undefined);
 const featuresByLevel = buildFeaturesByLevel(featureEntries);
 
@@ -320,6 +327,8 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
       </div>
       <hr class="page-title-rule" />
 
+      {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}
+
       {ClassContent
         ? <div class="entry-description"><ClassContent /></div>
         : <p class="entry-description"><em>Description coming soon.</em></p>
@@ -346,13 +355,17 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
 
     </div>
 
-    <aside class="right-rail" aria-label="Page contents">
+    <aside class:list={["right-rail", hasOutline && "has-mobile-outline"]} aria-label="Page contents">
       <TableOfContents overview={tocOverview} groups={tocGroups} />
       <SourceBookCallout book={sourceBook} />
     </aside>
   </div>
 
 </WikiPage>
+
+<script>
+  import '@/lib/classPageClient';
+</script>
 
 <style>
   .class-header-row {

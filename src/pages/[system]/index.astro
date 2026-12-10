@@ -5,6 +5,7 @@ import SystemArt from '@/components/SystemArt.astro';
 import { resolveEntries } from '@/lib/resolveEntries';
 import SphereBadgeGrid from '@/components/SphereBadgeGrid.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import ClassRoster from '@/components/ClassRoster.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { isPrestigeClass } from '@/lib/classProgression';
 import { getSystemPaths, resolveSystem } from '@/lib/systems';
@@ -173,16 +174,7 @@ const systemQuickLinks = quickLinksBySystem[system];
             {powerTierGroups.map(group => (
               <div class="class-tier-group">
                 <div class="class-tier-label">{group.label}</div>
-                <div class="class-roster">
-                  {group.classes.map(c => (
-                    <a href={url(`/${system}/classes/${c.id}/`)} class="class-item" data-astro-prefetch="hover">
-                      <div class="class-item-header">
-                        <span class="class-item-name">{c.name}</span>
-                      </div>
-                      {(c.description ?? c.subtitle) && <p class="class-item-desc">{c.description ?? c.subtitle}</p>}
-                    </a>
-                  ))}
-                </div>
+                <ClassRoster system={system} classes={group.classes} />
               </div>
             ))}
           </div>
@@ -195,16 +187,7 @@ const systemQuickLinks = quickLinksBySystem[system];
           <div class="class-lists">
             <div class="class-tier-group">
               <div class="class-tier-label">Classes</div>
-              <div class="class-roster">
-                {classes.map(c => (
-                  <a href={url(`/${system}/classes/${c.id}/`)} class="class-item" data-astro-prefetch="hover">
-                    <div class="class-item-header">
-                      <span class="class-item-name">{c.name}</span>
-                    </div>
-                    {(c.description ?? c.subtitle) && <p class="class-item-desc">{c.description ?? c.subtitle}</p>}
-                  </a>
-                ))}
-              </div>
+              <ClassRoster system={system} classes={classes} />
             </div>
           </div>
         </>
@@ -215,16 +198,7 @@ const systemQuickLinks = quickLinksBySystem[system];
           <SectionHeading level="eyebrow" label="Prestige Classes" />
           <div class="class-lists">
             <div class="class-tier-group">
-              <div class="class-roster">
-                {prestigeClasses.map(c => (
-                  <a href={url(`/${system}/classes/${c.id}/`)} class="class-item" data-astro-prefetch="hover">
-                    <div class="class-item-header">
-                      <span class="class-item-name">{c.name}</span>
-                    </div>
-                    {(c.description ?? c.subtitle) && <p class="class-item-desc">{c.description ?? c.subtitle}</p>}
-                  </a>
-                ))}
-              </div>
+              <ClassRoster system={system} classes={prestigeClasses} />
             </div>
           </div>
         </div>

@@ -70,6 +70,8 @@ const { tag, systems, tagMap, bookMetaMap } = Astro.props;
     font-size: var(--fs-sm);
     color: var(--clr-muted);
     line-height: 1.4;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .tag-row-stats {
@@ -77,13 +79,13 @@ const { tag, systems, tagMap, bookMetaMap } = Astro.props;
     align-items: center;
     gap: 4px;
     justify-content: flex-end;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     min-width: 0;
   }
 
   @media (max-width: 600px) {
     .tag-row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
     }
     .tag-row-stats {

@@ -19,9 +19,12 @@ describe("Prestige classes browsing (#92)", () => {
     expect(page).toContain("SYSTEMS");
     expect(page).toContain("SectionHeading");
     expect(page).toContain("sys-pill");
-    expect(page).toContain("class-roster");
-    expect(page).toContain("class-item");
-    expect(page).toContain("talent-source");
+    expect(page).toContain("<ClassRoster");
+    expect(page).toContain("bookMetaMap={bookMetaMap}");
+    const roster = readSrc("src/components/ClassRoster.astro");
+    expect(roster).toContain("class-roster");
+    expect(roster).toContain("class-item");
+    expect(roster).toContain("talent-source");
     expect(page).toMatch(/href=\{`#\$\{group\.system\}`\}/);
     expect(page).toContain("id={group.system}");
     expect(Object.keys(SYSTEMS)).toEqual([

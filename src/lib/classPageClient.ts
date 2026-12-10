@@ -1,0 +1,125 @@
+/**
+ * Client controller for class and archetype pages:
+ * - trait catalog toggles via `collapseClient`, so collapsed traits stay
+ *   reachable by browser Find-in-page (`hidden="until-found"`)
+ * - inline text filter for large trait catalogs
+ * - anchor jumps that open the catalog (and clear a filter) around the target
+ * - mobile outline auto-close
+ * - AbortController teardown on Astro View Transition swap (SPEC V25/V77)
+ */
+import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
+
+/** ArchetypeSwapper fires this after it rebuilds the class feature cards. */
+export const CLASS_FEATURES_RESET_EVENT = "spheres:class-features-reset";
+
+let controller: AbortController | null = null;
+let boundToggles = new WeakSet<HTMLButtonElement>();
+
+function catalogTarget(btn: HTMLButtonElement): HTMLElement | null {
+  return document.getElementById(btn.getAttribute("aria-controls") ?? "");
+}
+
+function bindTraitCatalogs(signal: AbortSignal): void {
+  const toggles = document.querySelectorAll<HTMLButtonElement>(
+    ".trait-catalog-toggle",
+  );
+  for (const btn of toggles) {
+    const target = catalogTarget(btn);
+    if (!target || boundToggles.has(btn)) continue;
+    boundToggles.add(btn);
+    bindCollapseToggle(btn, target, btn.dataset.featureId, signal);
+  }
+}
+
+function matchesTrait(card: HTMLElement, query: string): boolean {
+  return (card.textContent ?? "").toLowerCase().includes(query);
+}
+
+function applyTraitFilter(input: HTMLInputElement): void {
+  const catalog = input.closest<HTMLElement>(".trait-catalog");
+  if (!catalog) return;
+  const query = input.value.trim().toLowerCase();
+  const cards = Array.from(
+    catalog.querySelectorAll<HTMLElement>(":scope > .entry-card-block"),
+  );
+  for (const card of cards) card.hidden = !matchesTrait(card, query);
+  const visible = cards.filter((card) => !card.hidden).length;
+
+  const empty = catalog.querySelector<HTMLElement>("[data-trait-filter-empty]");
+  if (empty) empty.hidden = visible > 0;
+  const status = catalog.querySelector("[data-trait-filter-status]");
+  if (status) {
+    status.textContent = query ? `${visible} of ${cards.length} match` : "";
+  }
+}
+
+function clearTraitFilter(wrapper: HTMLElement): void {
+  const input = wrapper.querySelector<HTMLInputElement>("[data-trait-filter]");
+  if (!input) return;
+  input.value = "";
+  applyTraitFilter(input);
+}
+
+/** Make an anchor target inside a trait catalog visible. */
+function revealTraitAnchor(id: string): void {
+  const target = id ? document.getElementById(id) : null;
+  const wrapper = target?.closest<HTMLElement>(".trait-catalog-wrapper");
+  if (!target || !wrapper) return;
+  if (target.hidden) clearTraitFilter(wrapper);
+  const btn = document.querySelector<HTMLButtonElement>(
+    `.trait-catalog-toggle[aria-controls="${wrapper.id}"]`,
+  );
+  if (btn?.getAttribute("aria-expanded") !== "false") return;
+  setCollapsibleState(btn, wrapper, true, btn.dataset.featureId);
+  requestAnimationFrame(() => target.scrollIntoView?.({ block: "start" }));
+}
+
+function revealCurrentHash(): void {
+  revealTraitAnchor(decodeURIComponent(window.location.hash.slice(1)));
+}
+
+function handleClick(event: Event): void {
+  const link = (event.target as Element).closest?.('a[href^="#"]');
+  if (!link) return;
+  const outline = link.closest<HTMLDetailsElement>("details.sphere-mobile-toc");
+  if (outline) outline.open = false;
+  revealTraitAnchor(link.getAttribute("href")?.slice(1) ?? "");
+}
+
+function handleInput(event: Event): void {
+  const input = event.target;
+  if (input instanceof HTMLInputElement && "traitFilter" in input.dataset) {
+    applyTraitFilter(input);
+  }
+}
+
+export function teardownClassPage(): void {
+  controller?.abort();
+  controller = null;
+  boundToggles = new WeakSet();
+}
+
+export function initializeClassPage(): void {
+  teardownClassPage();
+  controller = new AbortController();
+  const { signal } = controller;
+
+  bindTraitCatalogs(signal);
+  document.addEventListener("click", handleClick, { signal });
+  document.addEventListener("input", handleInput, { signal });
+  document.addEventListener(
+    CLASS_FEATURES_RESET_EVENT,
+    () => bindTraitCatalogs(signal),
+    { signal },
+  );
+  window.addEventListener("hashchange", revealCurrentHash, { signal });
+  revealCurrentHash();
+}
+
+const runtimeKey = "__spheresWikiClassPageRuntime";
+const win = globalThis as typeof globalThis & { [runtimeKey]?: boolean };
+if (typeof document !== "undefined" && !win[runtimeKey]) {
+  win[runtimeKey] = true;
+  document.addEventListener("astro:before-swap", teardownClassPage);
+  document.addEventListener("astro:page-load", initializeClassPage);
+}

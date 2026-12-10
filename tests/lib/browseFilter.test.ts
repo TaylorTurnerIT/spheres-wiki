@@ -5,6 +5,8 @@ import {
   compareLetters,
   compareNames,
   EMPTY_STATE,
+  hasActiveBrowseFilters,
+  letterOf,
   parseBrowseParams,
   rowMatches,
   rowPassesFilters,
@@ -108,5 +110,27 @@ describe("compareNames", () => {
       "Beta Feat",
       "Alpha Feat",
     ]);
+  });
+});
+
+describe("letter groups and active filters", () => {
+  it("files names under their first letter and everything else under #", () => {
+    expect(letterOf("  alpha Strike")).toBe("A");
+    expect(letterOf("Zephyr")).toBe("Z");
+    expect(letterOf("3rd Eye")).toBe("#");
+    expect(letterOf("")).toBe("#");
+  });
+
+  it("reports active filters, ignoring the description toggle alone", () => {
+    expect(hasActiveBrowseFilters(state())).toBe(false);
+    expect(hasActiveBrowseFilters(state({ desc: true }))).toBe(false);
+    for (const active of [
+      { q: "fire" },
+      { system: "power" },
+      { category: "general" },
+      { tags: ["feat"] },
+    ]) {
+      expect(hasActiveBrowseFilters(state(active))).toBe(true);
+    }
   });
 });

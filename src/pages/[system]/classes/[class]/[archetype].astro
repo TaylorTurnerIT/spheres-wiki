@@ -8,6 +8,7 @@ import type { TocItem, TocGroup } from '@/components/TableOfContents.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
 import EntryCard from '@/components/EntryCard.astro';
+import MobileToc from '@/components/MobileToc.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
@@ -223,6 +224,25 @@ if (featsRendered.length > 0) {
 
 
 
+const associatedSections = [
+  {
+    id: 'associated-traits',
+    label: 'Associated Traits',
+    children: traitsRendered.map(({ trait }) => ({ id: trait.id, label: trait.name })),
+  },
+  {
+    id: 'associated-feats',
+    label: 'Associated Feats',
+    children: featsRendered.map(({ feat }) => ({ id: feat.id, label: feat.name })),
+  },
+].filter((section) => section.children.length > 0);
+const outlineItems = [
+  tocOverview,
+  ...featureRendered.map(({ feature }) => ({ id: feature.id, label: feature.name })),
+  ...associatedSections,
+];
+const hasOutline = outlineItems.length > 1;
+
 const formatBaseFeatureName = (id: string) => {
   const clean = id.replace(/^[a-z0-9]+-/, '').replace(/-/g, ' ');
   return clean.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -257,6 +277,8 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
 
       <PageHeading name={archetype.name} system={system} type="type:archetype" searchFilter={searchFilter} />
       <hr class="page-title-rule" />
+
+      {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}
 
       {ArchetypeContent
         ? <div class="entry-description"><ArchetypeContent /></div>
@@ -323,13 +345,17 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
 
     </div>
 
-    <aside class="right-rail" aria-label="Page contents">
+    <aside class:list={["right-rail", hasOutline && "has-mobile-outline"]} aria-label="Page contents">
       <TableOfContents overview={tocOverview} groups={tocGroups} />
       <SourceBookCallout book={sourceBook} />
     </aside>
   </div>
 
 </WikiPage>
+
+<script>
+  import '@/lib/classPageClient';
+</script>
 
 <style>
   .section-title {

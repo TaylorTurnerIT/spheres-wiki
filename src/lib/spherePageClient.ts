@@ -1,13 +1,14 @@
 /**
  * Client controller for `/{system}/{sphere}/` pages:
  * - Instant client-side filtering (keyword search, tier segment, tag, book)
- * - Native <details> card expand/collapse synced with Expanded/Collapsed control
+ * - Native <details> card expand/collapse synced with Summaries/Full text control
  * - URL query synchronization (zero localStorage writes — SPEC V14)
  * - Synchronized category collapse/expand + hash target auto-expand
  * - One-click entry anchor link copy with accessible feedback
  * - Mobile TOC drawer auto-close
  * - Clean AbortController teardown on Astro View Transition swap (SPEC V25/V77)
  */
+import { scrollToAnchor } from "@/lib/anchorScroll";
 import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
 
 export interface SphereFilterState {
@@ -45,7 +46,7 @@ const DEFAULT_STATE: SphereFilterState = {
   tier: "all",
   tag: "all",
   book: "all",
-  view: "full",
+  view: "compact",
 };
 
 const cardSearchCache = new WeakMap<HTMLElement, string>();
@@ -99,6 +100,10 @@ export function matchesSphereCard(
   return true;
 }
 
+function parseView(raw: string | null | undefined): SphereFilterState["view"] {
+  return raw === "full" ? "full" : "compact";
+}
+
 export function readStateFromUrl(
   search: string,
   validTiers: Set<string>,
@@ -110,7 +115,7 @@ export function readStateFromUrl(
   const tierParam = params.get("tier") ?? "all";
   const tagParam = params.get("tag") ?? "all";
   const bookParam = params.get("book") ?? "all";
-  const viewParam = params.get("view") === "compact" ? "compact" : "full";
+  const viewParam = parseView(params.get("view"));
 
   return {
     q,
@@ -128,7 +133,7 @@ function syncUrlWithState(state: SphereFilterState): void {
   if (state.tier !== "all") params.set("tier", state.tier);
   if (state.tag !== "all") params.set("tag", state.tag);
   if (state.book !== "all") params.set("book", state.book);
-  if (state.view === "compact") params.set("view", "compact");
+  if (state.view === "full") params.set("view", "full");
 
   const query = params.toString();
   const nextUrl = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
@@ -327,7 +332,7 @@ function applyControlsFromState(
   if (dom.bookSelect) dom.bookSelect.value = state.book;
 }
 
-function expandCollapsedAncestor(target: HTMLElement): boolean {
+function expandCollapsedAncestor(target: HTMLElement): void {
   const ownToggle = target.closest<HTMLButtonElement>(
     ".section-heading-toggle",
   );
@@ -335,33 +340,17 @@ function expandCollapsedAncestor(target: HTMLElement): boolean {
     const ownEntries = sectionTarget(ownToggle);
     if (ownEntries) {
       setCollapsibleState(ownToggle, ownEntries, true, ownToggle.dataset.catId);
-      return true;
     }
-    return false;
+    return;
   }
   const entries = target.closest<HTMLElement>(".section-entries");
-  if (!entries?.id.endsWith("-entries")) return false;
+  if (!entries?.id.endsWith("-entries")) return;
   const catId = entries.id.slice(0, -"-entries".length);
   const btn = document.querySelector<HTMLButtonElement>(
     `.section-heading-toggle[data-cat-id="${escapeId(catId)}"]`,
   );
   if (btn && btn.getAttribute("aria-expanded") === "false") {
     setCollapsibleState(btn, entries, true, catId);
-    return true;
-  }
-  return false;
-}
-
-function scheduleAnchorScroll(target: HTMLElement): void {
-  const scroll = () => {
-    if (target.isConnected && typeof target.scrollIntoView === "function") {
-      target.scrollIntoView({ block: "start" });
-    }
-  };
-  if (typeof requestAnimationFrame === "function") {
-    requestAnimationFrame(scroll);
-  } else {
-    scroll();
   }
 }
 
@@ -387,20 +376,13 @@ function revealAnchorById(
   if (!id) return null;
   const target = document.getElementById(id);
   if (!target) return null;
-  let expanded = false;
-  if (target.dataset.filterHidden === "true") {
-    onRevealFiltered?.();
-    expanded = true;
-  }
-  if (expandCollapsedAncestor(target)) expanded = true;
+  if (target.dataset.filterHidden === "true") onRevealFiltered?.();
+  expandCollapsedAncestor(target);
   const detailsCard = target.closest<HTMLDetailsElement>(
     "details.entry-card--collapsible",
   );
-  if (detailsCard && !detailsCard.open) {
-    detailsCard.open = true;
-    expanded = true;
-  }
-  if (expanded) scheduleAnchorScroll(target);
+  if (detailsCard) detailsCard.open = true;
+  scrollToAnchor(target);
   highlightHashTarget(target, timers);
   return target;
 }
@@ -690,7 +672,7 @@ function bindFilterControls(
       "change",
       () => {
         if (!input.checked) return;
-        state.view = input.value === "compact" ? "compact" : "full";
+        state.view = parseView(input.value);
         setAllDetailsCardsOpen(dom, state.view === "full");
         apply();
       },
@@ -836,10 +818,10 @@ export function initializeSpherePage(): void {
   const hasPrefHidden = dom.cards.some(
     (card) => card.dataset.prefHidden === "true",
   );
-  if (state.view === "compact") {
-    setAllDetailsCardsOpen(dom, false);
+  if (state.view === "full") {
+    setAllDetailsCardsOpen(dom, true);
   }
-  if (hasActiveFilters(state) || state.view === "compact" || hasPrefHidden) {
+  if (hasActiveFilters(state) || state.view === "full" || hasPrefHidden) {
     applyFilters();
   } else {
     syncUrlWithState(state);
