@@ -230,6 +230,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     );
     expect(controls).not.toContain("-desc`");
     expect(feats).not.toContain("feats-intro");
+    // The browse heading is the page's only title.
+    expect(feats).not.toContain('<h1 class="page-title"');
+    expect(feats).not.toContain("page-title-rule");
+    expect(feats).toContain('headingTag="h1"');
     expect(feats).not.toContain("A searchable catalog of every feat");
   });
 
@@ -326,5 +330,39 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(prefsPage).not.toContain("pref-toggle-track");
     expect(prefsPage).not.toContain("pref-toggle-thumb");
     expect(prefsPage).not.toContain("InfoTooltip");
+  });
+});
+
+describe("tag pill box model", () => {
+  const css = readSrc("src/styles/global.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  /** Bodies of every rule whose selector is exactly `selector`. */
+  const rules = (source: string, selector: string) =>
+    [...source.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter((match) => match[1].trim() === selector)
+      .map((match) => match[2]);
+
+  it("makes .talent-tag a self-contained, centered pill", () => {
+    const pill = rules(css, ".talent-tag").join("\n");
+    expect(pill).toContain("display: inline-flex;");
+    expect(pill).toContain("align-items: center;");
+    expect(pill).toMatch(/line-height:\s*[\d.]+;/);
+  });
+
+  it("never lets .tag-wrapper override the pill display", () => {
+    expect(rules(css, ".tag-wrapper").join("\n")).not.toContain("display:");
+  });
+
+  it("centers sibling tags in the catalog tag list", () => {
+    const table = readSrc("src/components/BrowseTable.astro");
+    expect(rules(table, ".browse-tag-list").join("\n")).toContain(
+      "align-items: center;",
+    );
+  });
+
+  it("keeps TagBadge free of scoped pill overrides", () => {
+    const badge = readSrc("src/components/TagBadge.astro");
+    const style = badge.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? "";
+    expect(style).toContain(".talent-tag-system");
+    expect(style).not.toMatch(/\.talent-tag(?![\w-])/);
   });
 });

@@ -412,3 +412,229 @@ describe("browseFilterClient continuous table, jump strip, and reset bar", () =>
     expect(jumpButton("A").disabled).toBe(false);
   });
 });
+
+describe("browseFilterClient mobile A–Z scrubbing", () => {
+  const LETTERS = ["A", "B", "M"];
+  /** Rail spans y 100–400, one 100px slot per letter. */
+  const Y = { A: 150, B: 250, M: 350 };
+  let scrolled: string[] = [];
+  let narrow = true;
+
+  function rect(top: number, bottom: number): DOMRect {
+    return { top, bottom } as DOMRect;
+  }
+
+  function mountRail(): void {
+    const buttons = LETTERS.map(
+      (l) => `<button type="button" data-letter-jump="${l}">${l}</button>`,
+    ).join("");
+    document
+      .querySelector("#feats-table")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        `<nav id="feats-jump">${buttons}</nav><div id="feats-jump-loupe" hidden></div>`,
+      );
+    rail().getBoundingClientRect = () => rect(100, 400);
+    LETTERS.forEach((letter, i) => {
+      button(letter).getBoundingClientRect = () =>
+        rect(100 + i * 100, 200 + i * 100);
+    });
+  }
+
+  function tailResponse() {
+    const row = (name: string) => ({
+      n: name,
+      u: `/power/feats/general/${name.toLowerCase()}/`,
+      sys: "power",
+      k: "power",
+      sl: "Spheres of Power",
+      cat: "general",
+      cl: "General",
+      t: [],
+      p: "",
+      m: "Summary",
+      q: name.toLowerCase(),
+    });
+    return {
+      ok: true,
+      json: async () => ({
+        cap: 1,
+        total: 3,
+        labels: {},
+        tail: [row("Beta"), row("Mu")],
+      }),
+    };
+  }
+
+  const rail = () => document.getElementById("feats-jump") as HTMLElement;
+  const loupe = () =>
+    document.getElementById("feats-jump-loupe") as HTMLElement;
+  const button = (letter: string) =>
+    document.querySelector<HTMLButtonElement>(
+      `[data-letter-jump="${letter}"]`,
+    ) as HTMLButtonElement;
+  const activeLetters = () =>
+    Array.from(
+      rail().querySelectorAll<HTMLElement>('[data-active="true"]'),
+      (el) => el.dataset.letterJump,
+    );
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 60));
+
+  function pointer(type: string, clientY: number, target: Element = rail()) {
+    const event = new PointerEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      pointerId: 7,
+      isPrimary: true,
+      button: 0,
+      clientY,
+    });
+    target.dispatchEvent(event);
+    return event;
+  }
+
+  async function start(fetchMock = vi.fn().mockResolvedValue(tailResponse())) {
+    mountRail();
+    vi.stubGlobal("fetch", fetchMock);
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    return fetchMock;
+  }
+
+  beforeEach(() => {
+    scrolled = [];
+    narrow = true;
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      () => ({ matches: narrow }) as MediaQueryList,
+    );
+    vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(
+      function (this: HTMLElement) {
+        scrolled.push(this.dataset.name ?? "");
+      },
+    );
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("shows the loupe, follows the drag, and cleans up on release", async () => {
+    const fetchMock = await start();
+
+    const down = pointer("pointerdown", Y.A, button("A"));
+    expect(down.defaultPrevented).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(loupe().hidden).toBe(false);
+    expect(loupe().textContent).toBe("A");
+    expect(loupe().style.getPropertyValue("--loupe-y")).toBe("150px");
+    expect(activeLetters()).toEqual(["A"]);
+    await settle();
+    expect(new Set(scrolled)).toEqual(new Set(["alpha"]));
+
+    scrolled = [];
+    pointer("pointermove", Y.M);
+    expect(loupe().textContent).toBe("M");
+    expect(activeLetters()).toEqual(["M"]);
+    await settle();
+    expect(new Set(scrolled)).toEqual(new Set(["mu"]));
+
+    // Movement inside one letter moves the loupe but does not scroll again.
+    scrolled = [];
+    pointer("pointermove", Y.M + 10);
+    await settle();
+    expect(loupe().style.getPropertyValue("--loupe-y")).toBe("360px");
+    expect(scrolled).toEqual([]);
+    // The drag never takes focus.
+    expect(document.activeElement).toBe(document.body);
+
+    pointer("pointerup", Y.M);
+    expect(loupe().hidden).toBe(true);
+    expect(activeLetters()).toEqual([]);
+    pointer("pointermove", Y.B);
+    expect(loupe().hidden).toBe(true);
+  });
+
+  it("clamps the loupe inside the rail", async () => {
+    await start();
+    pointer("pointerdown", 0);
+    expect(loupe().textContent).toBe("A");
+    expect(loupe().style.getPropertyValue("--loupe-y")).toBe("122px");
+    pointer("pointermove", 999);
+    expect(loupe().textContent).toBe("M");
+    expect(loupe().style.getPropertyValue("--loupe-y")).toBe("378px");
+    pointer("pointercancel", 999);
+    expect(loupe().hidden).toBe(true);
+    expect(activeLetters()).toEqual([]);
+  });
+
+  it("scrolls only to the newest letter once a slow tail arrives", async () => {
+    let release: (value: unknown) => void = () => {};
+    const fetchMock = await start(
+      vi.fn().mockReturnValue(
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+      ),
+    );
+
+    pointer("pointerdown", Y.B);
+    pointer("pointermove", Y.M);
+    pointer("pointerup", Y.M);
+    await settle();
+    expect(scrolled).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    release(tailResponse());
+    await settle();
+    expect(new Set(scrolled)).toEqual(new Set(["mu"]));
+  });
+
+  it("ignores the click after a gesture but keeps keyboard activation", async () => {
+    await start();
+    pointer("pointerdown", Y.B, button("B"));
+    pointer("pointerup", Y.B, button("B"));
+    await settle();
+
+    scrolled = [];
+    button("B").dispatchEvent(
+      new MouseEvent("click", { bubbles: true, detail: 1 }),
+    );
+    await settle();
+    expect(scrolled).toEqual([]);
+
+    // Enter and Space send a click with no click count.
+    button("B").click();
+    await settle();
+    expect(new Set(scrolled)).toEqual(new Set(["beta"]));
+    expect(document.activeElement?.textContent).toBe("Beta");
+  });
+
+  it("leaves the horizontal desktop strip to plain clicks", async () => {
+    narrow = false;
+    await start();
+    const down = pointer("pointerdown", Y.B, button("B"));
+    expect(down.defaultPrevented).toBe(false);
+    expect(loupe().hidden).toBe(true);
+    pointer("pointerup", Y.B, button("B"));
+    button("B").dispatchEvent(
+      new MouseEvent("click", { bubbles: true, detail: 1 }),
+    );
+    await settle();
+    expect(new Set(scrolled)).toEqual(new Set(["beta"]));
+  });
+
+  it("removes the pointer listeners on astro:before-swap", async () => {
+    const fetchMock = await start();
+    document.dispatchEvent(new Event("astro:before-swap"));
+
+    const down = pointer("pointerdown", Y.M);
+    pointer("pointermove", Y.B);
+    await settle();
+
+    expect(down.defaultPrevented).toBe(false);
+    expect(loupe().hidden).toBe(true);
+    expect(activeLetters()).toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(scrolled).toEqual([]);
+  });
+});

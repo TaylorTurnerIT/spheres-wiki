@@ -33,6 +33,7 @@ import {
   isEntryVisibleForPreferences,
   readPreferences,
 } from "@/lib/contentPreferences";
+import { bindJumpScrubber } from "@/lib/jumpScrubber";
 import { createTomSelect } from "@/lib/tomSelectInit";
 import { url } from "@/lib/url";
 
@@ -60,6 +61,7 @@ interface BrowseEls {
   activeBar: HTMLElement | null;
   activeReset: HTMLElement | null;
   jump: HTMLElement | null;
+  jumpLoupe: HTMLElement | null;
 }
 
 interface Ctx {
@@ -72,6 +74,8 @@ interface Ctx {
   destroyed: boolean;
   tailLoaded: boolean;
   tailRequest: Promise<void> | null;
+  /** Newest scrubbed letter that still waits for the tail rows. */
+  pendingScrubLetter: string | null;
   controller: AbortController;
   systemRoutes: Record<string, string>;
   prefs: ContentPreferences;
@@ -129,6 +133,7 @@ function collectEls(): BrowseEls | null {
     activeBar: id<HTMLElement>("active-bar"),
     activeReset: id<HTMLElement>("active-reset"),
     jump: id<HTMLElement>("jump"),
+    jumpLoupe: id<HTMLElement>("jump-loupe"),
   };
   return coreReady(els) ? els : null;
 }
@@ -351,32 +356,64 @@ function resetFilters(ctx: Ctx): void {
   apply(ctx);
 }
 
+/** Scroll to the first visible row of a letter, if that row exists yet. */
+function scrollToLetter(ctx: Ctx, letter: string): HTMLElement | null {
+  const row = letterGroup(ctx, letter)?.querySelector<HTMLElement>(
+    ".browse-row:not([hidden])",
+  );
+  if (!row) return null;
+  scrollToAnchor(row);
+  return row;
+}
+
 /** Letters past the server-rendered rows need the tail before they exist. */
 async function jumpToLetter(ctx: Ctx, letter: string): Promise<void> {
   await loadBrowseTail(ctx);
   if (ctx.destroyed) return;
-  const row = letterGroup(ctx, letter)?.querySelector<HTMLElement>(
-    ".browse-row:not([hidden])",
-  );
-  if (!row) return;
-  scrollToAnchor(row);
   // Keyboard users carry on from this row, not from the jump strip.
-  row
-    .querySelector<HTMLElement>(".browse-name-link")
+  scrollToLetter(ctx, letter)
+    ?.querySelector<HTMLElement>(".browse-name-link")
     ?.focus({ preventScroll: true });
 }
 
+function flushPendingScrub(ctx: Ctx): void {
+  const letter = ctx.pendingScrubLetter;
+  if (!letter || !ctx.tailLoaded || ctx.destroyed) return;
+  ctx.pendingScrubLetter = null;
+  scrollToLetter(ctx, letter);
+}
+
+/** A drag jump leaves focus alone. After a tail load, the newest letter wins. */
+function scrubToLetter(ctx: Ctx, letter: string): void {
+  scrollToLetter(ctx, letter);
+  if (ctx.tailLoaded) return;
+  ctx.pendingScrubLetter = letter;
+  void loadBrowseTail(ctx).then(() => flushPendingScrub(ctx));
+}
+
 function bindJumpStrip(ctx: Ctx): void {
-  ctx.els.jump?.addEventListener(
+  const { jump, jumpLoupe } = ctx.els;
+  if (!jump) return;
+  const { signal } = ctx.controller;
+  const scrubber =
+    jumpLoupe &&
+    bindJumpScrubber({
+      rail: jump,
+      loupe: jumpLoupe,
+      signal,
+      onLetter: (letter) => scrubToLetter(ctx, letter),
+    });
+  jump.addEventListener(
     "click",
     (event) => {
+      if (scrubber?.swallowsClick(event)) return;
       const btn = (event.target as HTMLElement).closest<HTMLElement>(
         "[data-letter-jump]",
       );
       const letter = btn?.dataset.letterJump;
       if (letter) void jumpToLetter(ctx, letter);
     },
-    { signal: ctx.controller.signal },
+    { signal },
   );
 }
 
@@ -436,8 +473,8 @@ function tailRowHtml(
     `<td class="browse-cell browse-cell-name"><span class="browse-cell-label">Name</span>` +
     `<a href="${url(row.u)}" class="browse-name-link">${attr(row.n)}</a></td>` +
     `<td class="browse-cell browse-cell-tags"><span class="browse-cell-label">Tags</span>` +
-    `<span class="browse-tag-list"><span class="tag-wrapper">` +
-    `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="talent-tag">${attr(row.sl)}</a></span>${badges}</span></td>` +
+    `<span class="browse-tag-list">` +
+    `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="tag-wrapper talent-tag">${attr(row.sl)}</a>${badges}</span></td>` +
     `<td class="browse-cell browse-cell-prereq"><span class="browse-cell-label">Prerequisites</span>${row.p ? attr(row.p) : dash}</td>` +
     `<td class="browse-cell browse-cell-summary"><span class="browse-cell-label">Summary</span>${row.m ? attr(row.m) : dash}</td>` +
     `</tr>`
@@ -571,6 +608,7 @@ function initBrowseFilter(): void {
     destroyed: false,
     tailLoaded: false,
     tailRequest: null,
+    pendingScrubLetter: null,
     controller: new AbortController(),
     systemRoutes: Object.fromEntries(
       Object.entries(SYSTEMS).map(([id, sys]) => [id, sys.route]),

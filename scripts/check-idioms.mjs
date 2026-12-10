@@ -18,6 +18,8 @@
 //      in pages/components — use SystemArt.astro.
 //   i) mobile outline markup outside MobileToc.astro (V49).
 //   j) class roster markup outside ClassRoster.astro (V49).
+//   k) `tag-wrapper` without `talent-tag` on the same element: a tag pill is
+//      one element, never a pill nested in a wrapper (V49).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -218,6 +220,18 @@ if (classRosterReimpl.length > 0) {
   failures.push(
     "V49: inline class roster markup — use ClassRoster.astro:",
     ...classRosterReimpl,
+  );
+}
+
+// A class attribute that names tag-wrapper but not talent-tag.
+const splitTagPills = findMatches(
+  srcFiles,
+  /class=(["'])(?![^"']*(?<![\w-])talent-tag(?![\w-]))[^"']*(?<![\w-])tag-wrapper(?![\w-])[^"']*\1/,
+);
+if (splitTagPills.length > 0) {
+  failures.push(
+    "V49: standalone .tag-wrapper — put `tag-wrapper talent-tag` on one element (or use TagBadge.astro):",
+    ...splitTagPills,
   );
 }
 
