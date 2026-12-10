@@ -98,6 +98,34 @@ export function letterOf(name: string): string {
   return /[A-Z]/.test(ch) ? ch : "#";
 }
 
+/** One rail letter and its vertical extent in viewport coordinates. */
+export interface ScrubItem {
+  letter: string;
+  top: number;
+  bottom: number;
+  disabled?: boolean;
+}
+
+/**
+ * The enabled letter nearest to a pointer Y position. Positions above or below
+ * the rail resolve to the first or last enabled letter.
+ */
+export function pickScrubLetter(
+  clientY: number,
+  items: ScrubItem[],
+): string | null {
+  let letter: string | null = null;
+  let best = Number.POSITIVE_INFINITY;
+  for (const item of items) {
+    const distance = Math.abs(clientY - (item.top + item.bottom) / 2);
+    if (!item.disabled && distance < best) {
+      letter = item.letter;
+      best = distance;
+    }
+  }
+  return letter;
+}
+
 /** Is any filter narrowing the list? `desc` only widens the text query. */
 export function hasActiveBrowseFilters(state: BrowseState): boolean {
   return Boolean(
