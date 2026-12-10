@@ -2,6 +2,7 @@
 import WikiPage from "@/layouts/WikiPage.astro";
 import { ANNOUNCEMENT } from "@/config/site";
 import { CHANGELOG_ENTRIES } from "@/data/changelog";
+import { changelogEntryId } from "@/lib/rssFeed";
 import { url } from "@/lib/url";
 ---
 <WikiPage
@@ -9,6 +10,13 @@ import { url } from "@/lib/url";
   description="Dated history of Spheres Wiki content additions, rules restorations, and site improvements."
   pagefindIgnore={true}
 >
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    title="Spheres Wiki — Recent Changes"
+    href={url("/rss.xml")}
+    slot="head"
+  />
   <h1 class="page-title">Recent Changes</h1>
   <hr class="page-title-rule" />
 
@@ -18,13 +26,18 @@ import { url } from "@/lib/url";
     </div>
   )}
 
-  <p class="entry-description">
-    Notable content additions, source-verified rules restorations, and site updates are listed below newest first.
-  </p>
+  <div class="changelog-intro">
+    <p class="entry-description">
+      Notable content additions, source-verified rules restorations, and site updates are listed below newest first.
+    </p>
+    <p class="changelog-links">
+      <a href={url("/rss.xml")}>RSS Feed</a>
+    </p>
+  </div>
 
   <ol class="changelog-list">
     {CHANGELOG_ENTRIES.map((entry) => (
-      <li class="changelog-entry">
+      <li class="changelog-entry" id={changelogEntryId(entry)}>
         <div class="changelog-entry-header">
           <time class="changelog-date" datetime={entry.date}>{entry.date}</time>
           <h2 class="changelog-title">{entry.title}</h2>
@@ -45,6 +58,18 @@ import { url } from "@/lib/url";
 </WikiPage>
 
 <style>
+  .changelog-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-4);
+    margin-bottom: var(--sp-4);
+  }
+  .changelog-intro .entry-description,
+  .changelog-intro .changelog-links {
+    margin: 0;
+  }
   .changelog-list {
     list-style: none;
     display: flex;

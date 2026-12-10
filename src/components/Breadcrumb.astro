@@ -1,8 +1,9 @@
 ---
-interface BreadcrumbCrumb {
-  label: string;
-  href?: string;
-}
+import {
+  buildBreadcrumbJsonLd,
+  serializeBreadcrumbJsonLd,
+  type BreadcrumbCrumb,
+} from "@/lib/breadcrumbJsonLd";
 
 interface Props {
   crumbs: BreadcrumbCrumb[];
@@ -19,6 +20,14 @@ const {
   currentClass,
   prefetch = true,
 } = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
+const serializedJsonLd =
+  crumbs.length > 0
+    ? serializeBreadcrumbJsonLd(
+        buildBreadcrumbJsonLd(crumbs, siteOrigin, Astro.url.pathname),
+      )
+    : null;
 ---
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -37,3 +46,6 @@ const {
     </Fragment>
   ))}
 </nav>
+{serializedJsonLd && (
+  <script type="application/ld+json" set:html={serializedJsonLd} />
+)}
