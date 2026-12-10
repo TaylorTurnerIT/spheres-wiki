@@ -4,6 +4,11 @@
 // full keyboard navigation, and global '/' shortcut.
 
 import {
+  type ContentPreferences,
+  isEntryVisibleForPreferences,
+  readPreferences,
+} from "@/lib/contentPreferences";
+import {
   detectEntryType,
   groupSearchResults,
   type HeaderSearchItem,
@@ -44,11 +49,20 @@ async function loadBrowseManifest(): Promise<void> {
   if (browseManifest.length > 0) return;
   if (!browseManifestPromise) {
     browseManifestPromise = fetch(`${import.meta.env.BASE_URL}search/data.json`)
-      .then((r) => r.json())
-      .then((entries: any[]) => {
-        browseManifest = entries;
+      .then((r) => {
+        if (!r.ok) {
+          throw new Error(`Search manifest request failed: ${r.status}`);
+        }
+        return r.json();
       })
-      .catch(() => {});
+      .then((entries: any[]) => {
+        if (Array.isArray(entries)) {
+          browseManifest = entries;
+        }
+      })
+      .catch(() => {
+        browseManifestPromise = null;
+      });
   }
   await browseManifestPromise;
 }
@@ -124,6 +138,7 @@ function toManifestSearchItem(entry: any): HeaderSearchItem {
     subtitle: entry.subtitle,
     tags: tagList,
     tier: entry.tier,
+    provenance: entry.provenance,
   };
 }
 
@@ -131,12 +146,17 @@ function toManifestSearchItem(entry: any): HeaderSearchItem {
 function queryBrowseManifest(
   query: string,
   seenUrls: Set<string>,
+  prefs: ContentPreferences,
 ): HeaderSearchItem[] {
   if (browseManifest.length === 0) return [];
   const qLower = query.toLowerCase();
   const items: HeaderSearchItem[] = [];
 
   for (const entry of browseManifest) {
+    if (!isEntryVisibleForPreferences(entry.system, entry.provenance, prefs)) {
+      seenUrls.add(entry.url);
+      continue;
+    }
     if (matchesManifestEntry(entry, qLower)) {
       items.push(toManifestSearchItem(entry));
       seenUrls.add(entry.url);
@@ -163,6 +183,7 @@ function toPagefindSearchItem(r: any): HeaderSearchItem {
     system: meta.system,
     tier: meta.tier,
     tags,
+    provenance: meta.provenance,
     icon: meta.icon,
     subtitle: meta.subtitle,
   };
@@ -174,6 +195,7 @@ async function queryPagefind(
   seenUrls: Set<string>,
   signal: AbortSignal,
   serial: number,
+  prefs: ContentPreferences,
 ): Promise<{ items: HeaderSearchItem[]; total: number }> {
   const pf = await getPagefind();
   if (!pf || signal.aborted || serial !== searchSerial) {
@@ -190,12 +212,22 @@ async function queryPagefind(
       return { items: [], total: 0 };
     }
     const items: HeaderSearchItem[] = [];
+    let hiddenByPrefs = 0;
     for (const r of rawData) {
       if (r.url.endsWith("#overview") || seenUrls.has(r.url)) continue;
-      items.push(toPagefindSearchItem(r));
+      const item = toPagefindSearchItem(r);
+      if (!isEntryVisibleForPreferences(item.system, item.provenance, prefs)) {
+        seenUrls.add(r.url);
+        hiddenByPrefs += 1;
+        continue;
+      }
+      items.push(item);
       seenUrls.add(r.url);
     }
-    return { items, total: search.results.length };
+    return {
+      items,
+      total: Math.max(items.length, search.results.length - hiddenByPrefs),
+    };
   } catch {
     return { items: [], total: 0 };
   }
@@ -311,13 +343,15 @@ export function attachQuickSearch({
       await Promise.all([getPagefind(), loadBrowseManifest()]);
       if (signal.aborted || serial !== searchSerial) return;
 
+      const prefs = readPreferences();
       const seenUrls = new Set<string>();
-      const manifestItems = queryBrowseManifest(query, seenUrls);
+      const manifestItems = queryBrowseManifest(query, seenUrls, prefs);
       const { items: pfItems, total: totalPfMatches } = await queryPagefind(
         query,
         seenUrls,
         signal,
         serial,
+        prefs,
       );
       if (signal.aborted || serial !== searchSerial) return;
 
@@ -380,28 +414,59 @@ function isEditableTarget(target: HTMLElement | null): boolean {
   );
 }
 
+const DEDICATED_PAGE_SEARCH_SELECTORS = [
+  "#sp-input",
+  "#browse-search",
+  ".browse-search-input",
+  "#pages-search-input",
+] as const;
+
+function isHiddenByStyle(el: HTMLElement): boolean {
+  if (typeof getComputedStyle !== "function") return false;
+  const style = getComputedStyle(el);
+  return style.display === "none" || style.visibility === "hidden";
+}
+
+function isSearchInputVisible(input: HTMLInputElement | null): boolean {
+  if (!input?.isConnected || input.disabled) return false;
+  if (input.closest("[hidden]") !== null || input.offsetParent === null) {
+    return false;
+  }
+  if (isHiddenByStyle(input)) return false;
+  const anchor = input.closest<HTMLElement>(".header-search-anchor");
+  return !anchor || !isHiddenByStyle(anchor);
+}
+
+function getDedicatedPageSearchInput(): HTMLInputElement | null {
+  for (const selector of DEDICATED_PAGE_SEARCH_SELECTORS) {
+    const input = document.querySelector<HTMLInputElement>(selector);
+    if (isSearchInputVisible(input)) return input;
+  }
+  return null;
+}
+
 function getActiveSearchInput(): HTMLInputElement | null {
+  const dedicated = getDedicatedPageSearchInput();
+  if (dedicated) return dedicated;
+
   const heroInput = document.getElementById(
     "hero-search-input",
   ) as HTMLInputElement | null;
   const headerInput = document.getElementById(
     "page-search",
   ) as HTMLInputElement | null;
-  const headerAnchor = document.querySelector(
+  const headerAnchor = document.querySelector<HTMLElement>(
     ".header-search-anchor",
-  ) as HTMLElement | null;
+  );
 
   const preferHero =
-    heroInput && !headerAnchor?.classList.contains("is-scrolled-in");
-  return preferHero ? heroInput : headerInput;
-}
-
-function focusActiveSearchInput(): void {
-  const targetInput = getActiveSearchInput();
-  if (targetInput) {
-    targetInput.focus();
-    targetInput.select();
-  }
+    heroInput !== null && !headerAnchor?.classList.contains("is-scrolled-in");
+  const candidates = preferHero
+    ? [heroInput, headerInput]
+    : [headerInput, heroInput];
+  return (
+    candidates.find((candidate) => isSearchInputVisible(candidate)) ?? null
+  );
 }
 
 function isPrintableSearchKey(e: KeyboardEvent): boolean {
@@ -416,18 +481,24 @@ function isPrintableSearchKey(e: KeyboardEvent): boolean {
   );
 }
 
+function isPlainSlashKey(e: KeyboardEvent): boolean {
+  return e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+}
+
+function isGlobalShortcutBlocked(e: KeyboardEvent): boolean {
+  if (e.defaultPrevented) return true;
+  if (document.querySelector('[aria-modal="true"]') !== null) return true;
+  return (
+    isEditableTarget(e.target as HTMLElement | null) ||
+    isEditableTarget(document.activeElement as HTMLElement | null)
+  );
+}
+
 export function attachHomeTypeToSearch(signal: AbortSignal): void {
   window.addEventListener(
     "keydown",
     (e: KeyboardEvent) => {
-      if (e.defaultPrevented || !isPrintableSearchKey(e)) return;
-      if (
-        isEditableTarget(e.target as HTMLElement | null) ||
-        isEditableTarget(document.activeElement as HTMLElement | null)
-      ) {
-        return;
-      }
-      if (document.querySelector('[aria-modal="true"]') !== null) return;
+      if (!isPrintableSearchKey(e) || isGlobalShortcutBlocked(e)) return;
 
       const targetInput = getActiveSearchInput();
       if (!targetInput) return;
@@ -447,16 +518,12 @@ export function attachGlobalSearchShortcut(signal: AbortSignal): void {
   window.addEventListener(
     "keydown",
     (e: KeyboardEvent) => {
-      if (e.defaultPrevented) return;
-      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (
-        isEditableTarget(e.target as HTMLElement | null) ||
-        isEditableTarget(document.activeElement as HTMLElement | null)
-      ) {
-        return;
-      }
+      if (!isPlainSlashKey(e) || isGlobalShortcutBlocked(e)) return;
+      const targetInput = getActiveSearchInput();
+      if (!targetInput) return;
       e.preventDefault();
-      focusActiveSearchInput();
+      targetInput.focus();
+      targetInput.select();
     },
     { signal },
   );

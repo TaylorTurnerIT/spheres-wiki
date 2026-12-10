@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   attachGlobalSearchShortcut,
   attachHomeTypeToSearch,
+  attachQuickSearch,
 } from "../../src/lib/quickSearch";
 
 function mountHomeSearchDom(): {
@@ -41,6 +42,8 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   afterEach(() => {
     controller.abort();
     document.body.innerHTML = "";
+    localStorage.clear();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -250,5 +253,205 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
     window.dispatchEvent(slashEvent);
     expect(slashEvent.defaultPrevented).toBe(true);
     expect(document.activeElement).toBe(heroInput);
+  });
+
+  it("ignores / when an aria-modal dialog or drawer is open", () => {
+    const { heroInput } = mountHomeSearchDom();
+    attachGlobalSearchShortcut(controller.signal);
+
+    const modal = document.createElement("aside");
+    modal.setAttribute("aria-modal", "true");
+    document.body.appendChild(modal);
+
+    const slashEvent = new KeyboardEvent("keydown", {
+      key: "/",
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(slashEvent);
+
+    expect(slashEvent.defaultPrevented).toBe(false);
+    expect(document.activeElement).not.toBe(heroInput);
+  });
+
+  it("does not swallow keys into hidden #page-search when scrolled in at <= 768px", () => {
+    const { heroInput, headerInput, headerAnchor } = mountHomeSearchDom();
+    headerAnchor.classList.add("is-scrolled-in");
+    headerAnchor.style.display = "none";
+    Object.defineProperty(headerInput, "offsetParent", {
+      configurable: true,
+      value: null,
+    });
+
+    attachHomeTypeToSearch(controller.signal);
+    attachGlobalSearchShortcut(controller.signal);
+
+    // Falls back to visible hero input instead of hidden header search
+    const typeEvent = new KeyboardEvent("keydown", {
+      key: "a",
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(typeEvent);
+    expect(typeEvent.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(heroInput);
+    expect(heroInput.value).toBe("a");
+    expect(headerInput.value).toBe("");
+
+    // When no visible search input exists at all, returns without preventing default
+    heroInput.blur();
+    heroInput.style.display = "none";
+    Object.defineProperty(heroInput, "offsetParent", {
+      configurable: true,
+      value: null,
+    });
+
+    const hiddenTypeEvent = new KeyboardEvent("keydown", {
+      key: "b",
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(hiddenTypeEvent);
+    expect(hiddenTypeEvent.defaultPrevented).toBe(false);
+    expect(headerInput.value).toBe("");
+
+    const hiddenSlashEvent = new KeyboardEvent("keydown", {
+      key: "/",
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(hiddenSlashEvent);
+    expect(hiddenSlashEvent.defaultPrevented).toBe(false);
+    expect(document.activeElement).not.toBe(headerInput);
+  });
+
+  it.each([
+    {
+      label: "/search/ (#sp-input)",
+      markup: '<input id="sp-input" type="search" />',
+      expectedId: "sp-input",
+    },
+    {
+      label: "/feats/ (#browse-search)",
+      markup:
+        '<input id="browse-search" class="browse-search-input" type="search" />',
+      expectedId: "browse-search",
+    },
+    {
+      label: "/pages/ (#pages-search-input)",
+      markup: '<input id="pages-search-input" type="search" />',
+      expectedId: "pages-search-input",
+    },
+  ])(
+    "focuses the visible dedicated page search input on $label instead of #page-search",
+    ({ markup, expectedId }) => {
+      document.body.innerHTML = `
+        <header>
+          <div class="header-search-anchor">
+            <input id="page-search" type="search" />
+          </div>
+        </header>
+        <main>${markup}</main>
+      `;
+      attachGlobalSearchShortcut(controller.signal);
+
+      const expected = document.getElementById(expectedId) as HTMLInputElement;
+      const slashEvent = new KeyboardEvent("keydown", {
+        key: "/",
+        bubbles: true,
+        cancelable: true,
+      });
+      window.dispatchEvent(slashEvent);
+
+      expect(slashEvent.defaultPrevented).toBe(true);
+      expect(document.activeElement).toBe(expected);
+    },
+  );
+
+  it("filters quick-search results by active content preferences", async () => {
+    const manifest = [
+      {
+        url: "/spheres-wiki/power/alteration/core-talent/",
+        title: "Alpha Core Talent",
+        system: "Spheres of Power",
+        type: "talent",
+        sphere: "Alteration",
+        tags: "talent, basic",
+        provenance: "pub:drop-dead-studios",
+      },
+      {
+        url: "/spheres-wiki/power/alteration/studio-m-talent/",
+        title: "Alpha Studio M Talent",
+        system: "Spheres of Power",
+        type: "talent",
+        sphere: "Alteration",
+        tags: "talent, basic",
+        provenance: "pub:studio-m",
+      },
+      {
+        url: "/spheres-wiki/might/athletics/april-fools-talent/",
+        title: "Alpha April Fools Talent",
+        system: "Spheres of Might",
+        type: "talent",
+        sphere: "Athletics",
+        tags: "talent, basic",
+        provenance: "pub:drop-dead-studios april-fools",
+      },
+      {
+        url: "/spheres-wiki/power/alteration/original-edition-talent/",
+        title: "Alpha Original Talent",
+        system: "Spheres of Power",
+        type: "talent",
+        sphere: "Alteration",
+        tags: "talent, basic",
+        provenance: "pub:drop-dead-studios original",
+      },
+    ];
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => manifest,
+      }),
+    );
+
+    document.body.innerHTML = `
+      <input id="page-search" type="search" />
+      <div id="search-results" hidden></div>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+
+    attachQuickSearch({ input, resultsDiv, signal: controller.signal });
+
+    const runQuery = async (q: string) => {
+      resultsDiv.innerHTML = "";
+      input.value = q;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      return vi.waitFor(() => {
+        const titles = [
+          ...resultsDiv.querySelectorAll<HTMLAnchorElement>(
+            ".search-panel-item",
+          ),
+        ].map((el) => el.textContent ?? "");
+        expect(titles.length).toBeGreaterThan(0);
+        return titles;
+      });
+    };
+
+    // Hide Studio M and April Fools (default Ultimate Power also hides original)
+    localStorage.setItem("pref:hidden-publishers", '["studio-m"]');
+    localStorage.setItem("pref:show-april-fools", "false");
+
+    const filteredTitles = await runQuery("alpha");
+    expect(filteredTitles).toHaveLength(1);
+    expect(filteredTitles[0]).toContain("Alpha Core Talent");
+
+    // Switching to Original Power edition reveals the original-tagged entry
+    localStorage.setItem("pref:power-edition", "original");
+    const originalTitles = await runQuery("alpha original");
+    expect(originalTitles).toHaveLength(1);
+    expect(originalTitles[0]).toContain("Alpha Original Talent");
   });
 });

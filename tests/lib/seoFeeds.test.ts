@@ -62,28 +62,59 @@ describe("buildBreadcrumbJsonLd", () => {
     expect(JSON.parse(serialized)).toEqual(schema);
   });
 
-  it("handles non-terminal crumbs without href by omitting item", () => {
+  it("omits non-final crumbs without href and keeps 1-based consecutive positions", () => {
+    const schema = buildBreadcrumbJsonLd(
+      [
+        { label: "Home", href: "/spheres-wiki/" },
+        { label: "PF1e Base Classes" },
+        { label: "Fighter" },
+        { label: "Spheres Fighter" },
+      ],
+      SITE,
+      "/spheres-wiki/might/classes/fighter/spheres-fighter/",
+    );
+
+    expect(schema.itemListElement).toEqual([
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://taylorturnerit.github.io/spheres-wiki/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Spheres Fighter",
+        item: "https://taylorturnerit.github.io/spheres-wiki/might/classes/fighter/spheres-fighter/",
+      },
+    ]);
+  });
+
+  it("uses an explicit href on the final crumb when provided", () => {
     const schema = buildBreadcrumbJsonLd(
       [
         { label: "Home", href: "/spheres-wiki/" },
         { label: "Group" },
-        { label: "Leaf" },
+        { label: "Leaf", href: "/spheres-wiki/custom/leaf/" },
       ],
       SITE,
-      "/spheres-wiki/group/leaf/",
+      "/spheres-wiki/ignored/",
     );
 
-    expect(schema.itemListElement[1]).toEqual({
-      "@type": "ListItem",
-      position: 2,
-      name: "Group",
-    });
-    expect(schema.itemListElement[2]).toEqual({
-      "@type": "ListItem",
-      position: 3,
-      name: "Leaf",
-      item: "https://taylorturnerit.github.io/spheres-wiki/group/leaf/",
-    });
+    expect(schema.itemListElement).toEqual([
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://taylorturnerit.github.io/spheres-wiki/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Leaf",
+        item: "https://taylorturnerit.github.io/spheres-wiki/custom/leaf/",
+      },
+    ]);
   });
 });
 

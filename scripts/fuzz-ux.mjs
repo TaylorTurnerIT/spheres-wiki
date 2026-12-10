@@ -194,7 +194,37 @@ async function installDomHelpers(page) {
       return out;
     }
 
-    window.__uxFuzzDom = { describe, isVisibleControl, pickProps };
+    function isHorizontalScroller(el) {
+      const overflowX = getComputedStyle(el).overflowX;
+      return (
+        (overflowX === "auto" || overflowX === "scroll") &&
+        el.scrollWidth > el.clientWidth
+      );
+    }
+
+    function isBodyAncestor(el) {
+      return Boolean(
+        el && el !== document.body && el !== document.documentElement,
+      );
+    }
+
+    function hasHorizontalScrollAncestor(el) {
+      for (
+        let cur = el.parentElement;
+        isBodyAncestor(cur);
+        cur = cur.parentElement
+      ) {
+        if (isHorizontalScroller(cur)) return true;
+      }
+      return false;
+    }
+
+    window.__uxFuzzDom = {
+      describe,
+      hasHorizontalScrollAncestor,
+      isVisibleControl,
+      pickProps,
+    };
   });
 }
 
@@ -257,17 +287,22 @@ async function readElementSnapshot(page, token, props) {
       if (!el) return null;
       const pick = window.__uxFuzzDom.pickProps;
       const base = getComputedStyle(el);
+      const childStyles = [...el.children]
+        .slice(0, 6)
+        .map((child) => getComputedStyle(child));
       return {
         base: {
           cursor: base.cursor,
           transitionProperty: base.transitionProperty,
           transitionDuration: base.transitionDuration,
+          childTransitions: childStyles.map((style) => ({
+            transitionProperty: style.transitionProperty,
+            transitionDuration: style.transitionDuration,
+          })),
         },
         snapshot: {
           target: pick(base, diffProps),
-          children: [...el.children]
-            .slice(0, 6)
-            .map((child) => pick(getComputedStyle(child), diffProps)),
+          children: childStyles.map((style) => pick(style, diffProps)),
           before: pick(getComputedStyle(el, "::before"), diffProps),
           after: pick(getComputedStyle(el, "::after"), diffProps),
         },
@@ -435,12 +470,21 @@ async function checkReducedMotionOnPage(page, route, controls) {
   return findings;
 }
 
+async function gotoRoute(page, route, viewportName) {
+  const url = `${BASE_URL}${route}`;
+  const res = await page.goto(url, { waitUntil: "load" });
+  if (!res?.ok()) {
+    const status = res ? res.status() : "no response";
+    throw new Error(`Failed to load ${url} (${viewportName}): HTTP ${status}`);
+  }
+}
+
 async function runDesktopSweep(page, cdp, route) {
   await page.emulateMediaFeatures([
     { name: "prefers-reduced-motion", value: "no-preference" },
   ]);
   await page.setViewport(DESKTOP_VIEWPORT);
-  await page.goto(`${BASE_URL}${route}`, { waitUntil: "load" });
+  await gotoRoute(page, route, DESKTOP_VIEWPORT.name);
   await delay(150);
   const { root } = await cdp.send("DOM.getDocument", { depth: 0 });
 
@@ -515,6 +559,7 @@ async function collectMobileControls(page) {
         classList: [...el.classList],
         inProse: Boolean(el.closest(proseScope)),
         insideStickyHeader: Boolean(el.closest(".site-header-wrap")),
+        insideHorizontalScroller: helpers.hasHorizontalScrollAncestor(el),
         rect: {
           left: r.left,
           right: r.right,
@@ -567,7 +612,11 @@ function evaluateMobileControl(route, viewport, control, stickyBottom) {
     control.rect,
     viewport.width,
     stickyBottom,
-    { insideStickyHeader: control.insideStickyHeader, tolerance: 0.5 },
+    {
+      insideStickyHeader: control.insideStickyHeader,
+      insideHorizontalScroller: control.insideHorizontalScroller,
+      tolerance: 0.5,
+    },
   );
   if (!clipping.ok) {
     findings.push(
@@ -586,7 +635,7 @@ function evaluateMobileControl(route, viewport, control, stickyBottom) {
 
 async function runMobileSweep(page, route, viewport) {
   await page.setViewport(viewport);
-  await page.goto(`${BASE_URL}${route}`, { waitUntil: "load" });
+  await gotoRoute(page, route, viewport.name);
   await delay(150);
 
   const metrics = await readOverflowAndSticky(page);
@@ -674,12 +723,18 @@ async function openAuditSession(report) {
     executablePath,
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
-  const page = await browser.newPage();
-  await installDomHelpers(page);
-  const cdp = await page.createCDPSession();
-  await cdp.send("DOM.enable");
-  await cdp.send("CSS.enable");
-  return { browser, page, cdp };
+  let cdp = null;
+  try {
+    const page = await browser.newPage();
+    await installDomHelpers(page);
+    cdp = await page.createCDPSession();
+    await cdp.send("DOM.enable");
+    await cdp.send("CSS.enable");
+    return { browser, page, cdp };
+  } catch (error) {
+    await closeBrowserSession(cdp, browser);
+    throw error;
+  }
 }
 
 async function main() {
