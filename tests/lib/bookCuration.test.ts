@@ -5,6 +5,7 @@ import {
   CORE_BOOK_SLUGS,
   coreBooksOf,
   groupByPublisher,
+  isDisplayableSourceBook,
   isVisiblePublisherBook,
   latestReleases,
   publisherSlug,
@@ -23,6 +24,38 @@ describe("bookCuration", () => {
   it("normalizes blank publishers to Unknown", () => {
     expect(bookPublisher(book({ publisher: "  " }))).toBe("Unknown");
     expect(bookPublisher(book({ publisher: "Acme Press" }))).toBe("Acme Press");
+  });
+
+  it("hides internal __built-in__ and __system__ books while allowing real and Paizo books", () => {
+    expect(isDisplayableSourceBook(undefined)).toBe(false);
+    expect(
+      isDisplayableSourceBook(
+        book({ slug: "__built-in__", publisher: "__system__" }),
+      ),
+    ).toBe(false);
+    expect(
+      isDisplayableSourceBook(
+        book({ slug: "__built-in__", publisher: "Drop Dead Studios" }),
+      ),
+    ).toBe(false);
+    expect(
+      isDisplayableSourceBook(
+        book({ slug: "internal-book", publisher: "__system__" }),
+      ),
+    ).toBe(false);
+    expect(
+      isDisplayableSourceBook(
+        book({
+          slug: "ultimate-spheres-of-power",
+          publisher: "Drop Dead Studios",
+        }),
+      ),
+    ).toBe(true);
+    expect(
+      isDisplayableSourceBook(
+        book({ slug: "pathfinder-core-rulebook", publisher: "Paizo" }),
+      ),
+    ).toBe(true);
   });
 
   it("identifies visible publisher books neutrally", () => {
