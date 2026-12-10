@@ -26,6 +26,7 @@
     "test:browser": "node tests/e2e/view-transition-smoke.mjs",
     "test:ux-fuzz": "node scripts/fuzz-ux.mjs",
     "check-toc": "bun scripts/check-toc.mjs",
+    "palette": "node scripts/palette-tool.mjs",
     "audit": "bun scripts/validate.mjs && bun scripts/check-base-abilities.mjs && bun scripts/check-cross-sphere.mjs"
   },
   "dependencies": {

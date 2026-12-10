@@ -1,0 +1,294 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  apcaContrast,
+  apcaLuminance,
+  CVD_MATRICES,
+  deltaE2000,
+  formatHex,
+  hueDistance,
+  linearToSrgb,
+  mixSrgb,
+  oklchToRgb,
+  parseHex,
+  relativeLuminance,
+  rgbToLab,
+  rgbToOklch,
+  simulateCvd,
+  srgbToLinear,
+  wcagContrast,
+} from "../../scripts/lib/color-math.mjs";
+import {
+  buildEvaluationContext,
+  computeParetoFrontier,
+  defaultObjectives,
+  deriveTagTiers,
+  evaluateCandidate,
+  findDominators,
+  parseThemePalettes,
+  passesWcagGate,
+  rankFrontierKnees,
+  sweepAccentPareto,
+  worstPillContrast,
+} from "../../scripts/lib/color-pareto.mjs";
+import {
+  auditThemePalette,
+  BUILT_IN_THEME_RECIPES,
+  formatThemeCss,
+  renderThemePreviewHtml,
+  synthesizeNeutrals,
+  synthesizeTheme,
+} from "../../scripts/lib/theme-synth.mjs";
+
+const GLOBAL_CSS = readFileSync(
+  new URL("../../src/styles/global.css", import.meta.url),
+  "utf8",
+);
+
+describe("color-math.mjs", () => {
+  it("parses 3- and 6-digit hex colors and formats normalized #rrggbb", () => {
+    expect(parseHex("#0f8")).toEqual([0, 255, 136]);
+    expect(parseHex("#6DCBF2")).toEqual([109, 203, 242]);
+    expect(formatHex([109, 203, 242])).toBe("#6dcbf2");
+    expect(() => parseHex("not-a-color")).toThrow();
+  });
+
+  it("round-trips sRGB/linear transfer functions and computes WCAG 2.1 contrast", () => {
+    for (const v of [0, 10, 64, 128, 200, 255]) {
+      expect(linearToSrgb(srgbToLinear(v))).toBeCloseTo(v, 5);
+    }
+    expect(relativeLuminance([0, 0, 0])).toBe(0);
+    expect(relativeLuminance([255, 255, 255])).toBeCloseTo(1, 6);
+    expect(wcagContrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 5);
+    expect(mixSrgb([100, 200, 50], 0.5, [200, 100, 150])).toEqual([
+      150, 150, 100,
+    ]);
+  });
+
+  it("matches Sharma et al. CIEDE2000 reference value", () => {
+    const de = deltaE2000([50, 2.6772, -79.7751], [50, 0, -82.7485]);
+    expect(de).toBeCloseTo(2.0425, 4);
+    expect(deltaE2000(rgbToLab([120, 80, 200]), rgbToLab([120, 80, 200]))).toBe(
+      0,
+    );
+  });
+
+  it("matches APCA 0.0.98G-4g reference values", () => {
+    expect(apcaLuminance([255, 255, 255])).toBeCloseTo(1, 5);
+    expect(apcaLuminance([0, 0, 0])).toBeGreaterThan(0);
+    expect(apcaContrast([255, 255, 255], [0, 0, 0])).toBeCloseTo(-107.88, 2);
+    expect(apcaContrast([136, 136, 136], [255, 255, 255])).toBeCloseTo(
+      63.06,
+      2,
+    );
+  });
+
+  it("round-trips OKLCH within sRGB gamut and returns null out of gamut", () => {
+    for (const hex of ["#6dcbf2", "#f0934e", "#c09bf5", "#6fd27d", "#174b93"]) {
+      const rgb = parseHex(hex);
+      const { L, C, H } = rgbToOklch(rgb);
+      const back = oklchToRgb(L, C, H);
+      expect(back).not.toBeNull();
+      expect(back).toEqual(rgb);
+    }
+    expect(oklchToRgb(0.85, 0.4, 145)).toBeNull();
+    expect(oklchToRgb(0.1, 0.35, 260)).toBeNull();
+  });
+
+  it("preserves neutral grays under Machado 2009 CVD matrices and measures hue arcs", () => {
+    expect(Object.keys(CVD_MATRICES)).toEqual([
+      "protanopia",
+      "deuteranopia",
+      "tritanopia",
+    ]);
+    for (const gray of [0, 64, 128, 192, 255]) {
+      const rgb = [gray, gray, gray];
+      for (const type of Object.keys(CVD_MATRICES)) {
+        const sim = simulateCvd(rgb, type);
+        expect(sim[0]).toBeCloseTo(gray, 2);
+        expect(sim[1]).toBeCloseTo(gray, 2);
+        expect(sim[2]).toBeCloseTo(gray, 2);
+      }
+    }
+    const redSim = simulateCvd([240, 40, 40], "protanopia");
+    expect(redSim[0]).toBeLessThan(180);
+    expect(hueDistance(350, 10)).toBeCloseTo(20, 6);
+    expect(hueDistance(10, 190)).toBeCloseTo(180, 6);
+  });
+});
+
+describe("color-pareto.mjs", () => {
+  it("parses all three themes and four tag-tier mixes from src/styles/global.css", () => {
+    const { themes, tierMixes } = parseThemePalettes(GLOBAL_CSS);
+    expect(Object.keys(themes)).toEqual([
+      "light",
+      "dark-parchment",
+      "dark-night",
+    ]);
+    expect(tierMixes).toHaveLength(4);
+    expect(themes["dark-night"]["--clr-bg"]).toBe("#131a2b");
+    expect(themes["dark-night"]["--clr-power"]).toBe("#7fb0f0");
+    const tiers = deriveTagTiers(
+      parseHex("#6dcbf2"),
+      themes["dark-night"],
+      true,
+      tierMixes,
+    );
+    expect(
+      worstPillContrast(themes["dark-night"], tiers.basic),
+    ).toBeGreaterThan(4.5);
+    expect(
+      passesWcagGate(
+        parseHex("#6dcbf2"),
+        themes["dark-night"],
+        true,
+        tierMixes,
+      ),
+    ).toBe(true);
+  });
+
+  it("matches verified dark-night --clr-power metrics for #6dcbf2", () => {
+    const context = buildEvaluationContext(GLOBAL_CSS, {
+      theme: "dark-night",
+      token: "power",
+      complementToken: "might",
+    });
+    const m = evaluateCandidate("#6dcbf2", context);
+    expect(m.passesWcag).toBe(true);
+    expect(m.wcagBg).toBeCloseTo(9.48, 2);
+    expect(m.wcagSurface).toBeCloseTo(7.91, 2);
+    expect(m.apcaSurface).toBeCloseTo(64.7, 1);
+    expect(m.deBrand).toBeCloseTo(15.7, 1);
+    expect(m.worstCvdDe).toBeCloseTo(4.8, 1);
+    expect(m.harm).toBeCloseTo(7.7, 1);
+    expect(defaultObjectives(context).map((o) => o.name)).toContain("harmony");
+  });
+
+  it("computes exact Pareto frontier, knee rankings, and dominators", () => {
+    const points = [
+      { id: "a", x: 10, y: 2 },
+      { id: "b", x: 6, y: 6 },
+      { id: "c", x: 2, y: 10 },
+      { id: "dom", x: 5, y: 5 },
+    ];
+    const objs = [
+      { name: "x", get: (p: { x: number }) => p.x },
+      { name: "y", get: (p: { y: number }) => p.y },
+    ];
+    const frontier = computeParetoFrontier(points, objs);
+    expect(frontier.map((p) => p.id).sort()).toEqual(["a", "b", "c"]);
+
+    const ranked = rankFrontierKnees(frontier, objs);
+    expect(ranked.byMaxMin[0].item.id).toBe("b");
+    expect(ranked.byIdealDist[0].item.id).toBe("b");
+    expect(ranked.extremes.x.item.id).toBe("a");
+    expect(ranked.extremes.y.item.id).toBe("c");
+
+    const doms = findDominators(points[3], frontier, objs);
+    expect(doms.map((d: { id: string }) => d.id)).toEqual(["b"]);
+  });
+
+  it("runs a coarse OKLCH Pareto sweep and evaluates extra hexes", () => {
+    const result = sweepAccentPareto(GLOBAL_CSS, {
+      theme: "dark-night",
+      token: "power",
+      complementToken: "might",
+      hueMin: 210,
+      hueMax: 245,
+      chromaMin: 0.09,
+      chromaMax: 0.14,
+      lightnessMin: 0.72,
+      lightnessMax: 0.82,
+      lStep: 0.04,
+      cStep: 0.025,
+      hStep: 10,
+      extraHexes: ["#6dcbf2", "#62c9e8"],
+    });
+    expect(result.counts.feasible).toBeGreaterThan(0);
+    expect(result.counts.frontierSize).toBeGreaterThan(0);
+    expect(result.knees.length).toBe(result.counts.frontierSize);
+    expect(result.extras).toHaveLength(2);
+    expect(
+      result.extras.every((ex: { passesWcag: boolean }) => ex.passesWcag),
+    ).toBe(true);
+  });
+});
+
+describe("theme-synth.mjs", () => {
+  const { tierMixes } = parseThemePalettes(GLOBAL_CSS);
+
+  it("synthesizes accessible light and dark neutrals with elevation and high text contrast", () => {
+    for (const polarity of ["light", "dark"] as const) {
+      const neutrals = synthesizeNeutrals({
+        polarity,
+        surfaceHue: polarity === "light" ? 80 : 245,
+        surfaceChroma: 0.014,
+      });
+      const bg = parseHex(neutrals["--clr-bg"]);
+      const surface = parseHex(neutrals["--clr-surface"]);
+      const text = parseHex(neutrals["--clr-text"]);
+      const muted = parseHex(neutrals["--clr-muted"]);
+      const border = parseHex(neutrals["--clr-border"]);
+
+      expect(
+        Math.abs(rgbToOklch(surface).L - rgbToOklch(bg).L),
+      ).toBeGreaterThan(0.02);
+      expect(
+        Math.min(wcagContrast(text, bg), wcagContrast(text, surface)),
+      ).toBeGreaterThanOrEqual(10);
+      expect(
+        Math.min(
+          Math.abs(apcaContrast(text, bg)),
+          Math.abs(apcaContrast(text, surface)),
+        ),
+      ).toBeGreaterThanOrEqual(85);
+      expect(
+        Math.min(wcagContrast(muted, bg), wcagContrast(muted, surface)),
+      ).toBeGreaterThanOrEqual(5);
+      expect(wcagContrast(border, surface)).toBeGreaterThanOrEqual(1.4);
+    }
+  });
+
+  it("synthesizes all 6 built-in starter theme recipes passing 100% WCAG and pairwise separation", () => {
+    expect(BUILT_IN_THEME_RECIPES).toHaveLength(6);
+    const themes = BUILT_IN_THEME_RECIPES.map((recipe) =>
+      synthesizeTheme(recipe, tierMixes),
+    );
+
+    for (const theme of themes) {
+      const { audit, tokens } = theme;
+      expect(audit.wcagSummary.allPass).toBe(true);
+      expect(audit.wcagSummary.accentMinWcag).toBeGreaterThanOrEqual(
+        theme.minContrast,
+      );
+      expect(audit.pairwiseDe.weakestPair.deltaE).toBeGreaterThanOrEqual(15);
+      expect(audit.cvd.worstOverall.deltaE).toBeGreaterThanOrEqual(3.5);
+
+      const reAudit = auditThemePalette(
+        tokens,
+        theme.polarity === "dark",
+        tierMixes,
+        theme.minContrast,
+      );
+      expect(reAudit.wcagSummary.allPass).toBe(true);
+
+      const css = formatThemeCss(theme);
+      expect(css).toContain(`:root[data-theme="${theme.id}"]`);
+      expect(css).toContain(`color-scheme: ${theme.polarity};`);
+      expect(css).toContain(`--clr-brand: ${tokens["--clr-brand"]};`);
+      expect(css).toContain(`--clr-power: ${tokens["--clr-power"]};`);
+    }
+
+    const highContrast = themes.find((t) => t.id === "dark-high-contrast");
+    expect(highContrast).toBeDefined();
+    expect(
+      highContrast?.audit.wcagSummary.accentMinWcag,
+    ).toBeGreaterThanOrEqual(7.0);
+
+    const html = renderThemePreviewHtml(themes);
+    expect(html).toContain("<!doctype html>");
+    expect(html).toContain("Ivory Vellum");
+    expect(html).toContain("High-Contrast Ink");
+    expect(html).not.toMatch(/https?:\/\//i);
+  });
+});
