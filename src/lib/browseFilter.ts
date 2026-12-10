@@ -92,6 +92,19 @@ export function rowMatches(
   return rowPassesFilters(row, state) && rowPassesQuery(row, state, descText);
 }
 
+/** Letter bucket for a name; anything outside A–Z shares the "#" bucket. */
+export function letterOf(name: string): string {
+  const ch = name.trim().charAt(0).toUpperCase();
+  return /[A-Z]/.test(ch) ? ch : "#";
+}
+
+/** Is any filter narrowing the list? `desc` only widens the text query. */
+export function hasActiveBrowseFilters(state: BrowseState): boolean {
+  return Boolean(
+    state.q || state.system || state.category || state.tags.length,
+  );
+}
+
 /** Alphabetical letter-group comparator; the "#" bucket sorts last. */
 export function compareLetters(a: string, b: string): number {
   if (a === "#") return 1;

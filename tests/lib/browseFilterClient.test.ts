@@ -275,3 +275,103 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     expect(names).toEqual(["zebra feat", "alpha", "aardvark feat"]);
   });
 });
+
+describe("browseFilterClient letter headers, jump strip, and reset bar", () => {
+  function mountNavigation(): void {
+    document.querySelector("#feats-table")?.insertAdjacentHTML(
+      "beforebegin",
+      `<div id="feats-active-bar" hidden>
+         <button id="feats-active-reset" type="button">Reset filters</button>
+       </div>
+       <nav id="feats-jump">
+         <button type="button" data-letter-jump="A">A</button>
+         <button type="button" data-letter-jump="B">B</button>
+         <button type="button" data-letter-jump="Q">Q</button>
+       </nav>`,
+    );
+  }
+
+  function stubTail(): void {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          cap: 1,
+          total: 2,
+          labels: {},
+          tail: [
+            {
+              n: "Beta Feat",
+              u: "/power/feats/general/beta/",
+              sys: "power",
+              k: "power",
+              sl: "Spheres of Power",
+              cat: "general",
+              cl: "General",
+              t: [],
+              p: "",
+              m: "Summary",
+              q: "beta feat",
+            },
+          ],
+        }),
+      }),
+    );
+  }
+
+  const jumpButton = (letter: string) =>
+    document.querySelector<HTMLButtonElement>(
+      `[data-letter-jump="${letter}"]`,
+    ) as HTMLButtonElement;
+
+  it("loads the tail on jump, adds a header row, and disables empty letters", async () => {
+    mountNavigation();
+    stubTail();
+    const scrolled: Element[] = [];
+    vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(
+      function (this: HTMLElement) {
+        scrolled.push(this);
+      },
+    );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    // Letters beyond the server-rendered rows stay usable before the tail loads.
+    expect(jumpButton("B").disabled).toBe(false);
+
+    jumpButton("B").click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    const header = document.querySelector(
+      '[data-letter="B"] [data-letter-header] th',
+    );
+    expect(header?.textContent).toBe("B");
+    expect(scrolled).toContain(header);
+    expect(jumpButton("B").disabled).toBe(false);
+    expect(jumpButton("Q").disabled).toBe(true);
+    vi.restoreAllMocks();
+  });
+
+  it("shows the reset bar only while a filter is active", async () => {
+    mountNavigation();
+    stubTail();
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const bar = document.getElementById("feats-active-bar") as HTMLElement;
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    expect(bar.hidden).toBe(true);
+
+    search.value = "zzz";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    expect(bar.hidden).toBe(false);
+    expect(jumpButton("A").disabled).toBe(true);
+
+    document.getElementById("feats-active-reset")?.click();
+    expect(search.value).toBe("");
+    expect(bar.hidden).toBe(true);
+    expect(jumpButton("A").disabled).toBe(false);
+  });
+});

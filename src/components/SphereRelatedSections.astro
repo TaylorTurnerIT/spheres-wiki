@@ -2,6 +2,7 @@
 import { url } from "@/lib/url";
 import EntryCard from "@/components/EntryCard.astro";
 import CollapsibleSectionHeading from "@/components/CollapsibleSectionHeading.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
 import SphereIcon from "@/components/SphereIcon.astro";
 import type {
   DualSphereGroup,
@@ -14,6 +15,7 @@ interface Props {
   sphereName: string;
   drawbacks: RenderedSphereDrawback[];
   dualSpheres: DualSphereGroup[];
+  showGroupEyebrow?: boolean;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
 }
@@ -23,6 +25,7 @@ const {
   sphereName,
   drawbacks,
   dualSpheres,
+  showGroupEyebrow = false,
   tagMap,
   bookMetaMap,
 } = Astro.props;
@@ -32,6 +35,9 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
 {hasRelated && (
   <div class="sphere-related" data-sphere-related>
     <div class="section-group">
+      {showGroupEyebrow && (
+        <SectionHeading level="eyebrow" label="Related" class="sphere-group-eyebrow" />
+      )}
       {drawbacks.length > 0 && (
         <div class="section-block">
           <CollapsibleSectionHeading
@@ -55,6 +61,7 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
                   showAnchorLink={true}
                   collapsible={true}
                   defaultOpen={false}
+                  summary={drawback.summary}
                   detailLinkLabel="View in Casting Traditions"
                   pagefindWeight="0.4"
                   name={drawback.name}

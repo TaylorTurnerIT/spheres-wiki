@@ -2,11 +2,14 @@
 /**
  * BrowseTable — generalized, filterable, alphabetically grouped catalog table.
  *
- * Renders every row on load (spec §7.1) grouped under letter headers
- * (`SectionHeading` eyebrow idiom), color-coded by system through the
+ * Renders every row on load (spec §7.1) grouped under visible letter header
+ * rows, with an A–Z jump strip, color-coded by system through the
  * `--clr-ns` mechanism (a `.power|.might|.guile|.champ` class per row — never a
  * raw system hex, and never color-only: the Tags column shows the system
  * textually via `TagBadge showSystem`).
+ *
+ * Jump controls are buttons, not anchors: letters beyond the server-rendered
+ * rows only exist after the tail loads.
  *
  * The client module (`browseFilterClient.ts`) filters by toggling the `hidden`
  * attribute on rows and letter groups — no scoped-CSS class is injected by JS,
@@ -16,6 +19,7 @@
  */
 import TagBadge from "@/components/TagBadge.astro";
 import { SYSTEMS } from "@/config/site";
+import { compareLetters, letterOf } from "@/lib/browseFilter";
 import { compactProvenance } from "@/lib/contentPreferences";
 import { browseSearchText, type FeatBrowseRow } from "@/lib/featBrowse";
 import type { BookMeta, TagEntry } from "@/lib/types";
@@ -26,16 +30,19 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   idPrefix?: string;
+  /** Names of the full catalog, so the jump strip covers rows loaded later */
+  allNames?: string[];
 }
 
-const { rows, tagMap, bookMetaMap, idPrefix = "browse" } = Astro.props;
+const {
+  rows,
+  tagMap,
+  bookMetaMap,
+  idPrefix = "browse",
+  allNames = rows.map((row) => row.name),
+} = Astro.props;
 
 const EM_DASH = "—";
-
-function letterOf(name: string): string {
-  const ch = name.trim().charAt(0).toUpperCase();
-  return /[A-Z]/.test(ch) ? ch : "#";
-}
 
 // Group rows by first letter; `rows` arrives pre-sorted by name (deterministic).
 const groups = new Map<string, FeatBrowseRow[]>();
@@ -43,12 +50,25 @@ for (const row of rows) {
   const letter = letterOf(row.name);
   (groups.get(letter) ?? groups.set(letter, []).get(letter)!).push(row);
 }
-const letters = [...groups.keys()].sort((a, b) =>
-  a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b),
-);
-
-
+const letters = [...groups.keys()].sort(compareLetters);
+const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 ---
+
+<div class="browse-active-bar" id={`${idPrefix}-active-bar`} hidden>
+  <span>Filters are narrowing this list.</span>
+  <button type="button" class="btn" id={`${idPrefix}-active-reset`}>Reset filters</button>
+</div>
+
+<nav class="browse-jump" id={`${idPrefix}-jump`} aria-label="Jump to letter" data-pagefind-ignore>
+  {jumpLetters.map((letter) => (
+    <button
+      type="button"
+      class="browse-jump-btn"
+      data-letter-jump={letter}
+      aria-label={`Jump to ${letter}`}
+    >{letter}</button>
+  ))}
+</nav>
 
 <div class="browse-table-wrap" id={`${idPrefix}-table`} data-pagefind-ignore>
   <table class="browse-table">
@@ -63,6 +83,9 @@ const letters = [...groups.keys()].sort((a, b) =>
 
     {letters.map((letter) => (
       <tbody class="browse-letter-group" data-letter={letter}>
+        <tr class="browse-letter-row" data-letter-header>
+          <th class="browse-letter-cell" colspan="4" scope="rowgroup">{letter}</th>
+        </tr>
         {groups.get(letter)!.map((row) => (
           <tr
             class:list={["browse-row", row.cssKey]}
@@ -230,6 +253,68 @@ const letters = [...groups.keys()].sort((a, b) =>
     display: none;
   }
 
+  .browse-letter-cell {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    text-align: left;
+    color: var(--clr-active);
+    padding: var(--sp-4) 12px var(--sp-1);
+    border-bottom: 2px solid var(--clr-border);
+    scroll-margin-top: calc(var(--header-h) + 8px);
+  }
+
+  .browse-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    margin-bottom: var(--sp-3);
+  }
+  .browse-jump-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 4px;
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--clr-text);
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: 3px;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .browse-jump-btn:hover:not(:disabled) {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+  }
+  .browse-jump-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .browse-active-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+  }
+  .browse-active-bar[hidden] {
+    display: none;
+  }
+
   .browse-empty {
     text-align: center;
     padding: var(--sp-8) 0;
@@ -251,12 +336,25 @@ const letters = [...groups.keys()].sort((a, b) =>
     .browse-table,
     .browse-table tbody,
     .browse-table tr,
+    .browse-table th,
     .browse-table td {
       display: block;
       width: 100%;
     }
-    .browse-letter-row td {
-      padding: var(--sp-4) 0 var(--sp-1);
+    .browse-letter-cell {
+      padding-inline: 0;
+      margin-bottom: var(--sp-2);
+    }
+    /* One swipeable row of full-size touch targets. */
+    .browse-jump {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .browse-jump-btn {
+      flex: 0 0 44px;
+      height: 44px;
     }
     .browse-row {
       border: 1px solid var(--clr-border);

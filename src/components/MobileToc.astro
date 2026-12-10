@@ -15,6 +15,8 @@ interface Props {
   class?: string;
   bodyClass?: string;
   pagefindIgnore?: boolean;
+  /** Pin the outline below the site header on small screens */
+  sticky?: boolean;
 }
 
 const {
@@ -23,11 +25,12 @@ const {
   class: className,
   bodyClass,
   pagefindIgnore = false,
+  sticky = false,
 } = Astro.props;
 ---
 
 <details
-  class:list={["sphere-mobile-toc", className]}
+  class:list={["sphere-mobile-toc", sticky && "mobile-toc--sticky", className]}
   data-pagefind-ignore={pagefindIgnore ? "" : undefined}
 >
   <summary class="sphere-mobile-toc-summary">

@@ -198,14 +198,28 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     for (const consumerPath of [
       "src/layouts/ArticlePage.astro",
       "src/components/SphereMobileToc.astro",
+      "src/pages/[system]/classes/[class].astro",
+      "src/pages/[system]/classes/[class]/[archetype].astro",
     ]) {
       const consumer = readSrc(consumerPath);
-      expect(consumer).toContain(
-        'import MobileToc from "@/components/MobileToc.astro";',
+      expect(consumer).toMatch(
+        /import MobileToc from ["']@\/components\/MobileToc\.astro["'];/,
       );
       expect(consumer).toContain("<MobileToc");
       expect(consumer).not.toContain("sphere-mobile-toc-summary");
     }
+  });
+
+  it("keeps collapsed class traits findable and filterable", () => {
+    const catalog = readSrc("src/components/TraitCatalogSection.astro");
+    const swapper = readSrc("src/components/ArchetypeSwapper.astro");
+
+    expect(catalog).toContain('hidden="until-found"');
+    expect(catalog).not.toMatch(/\sinert[\s>]/);
+    expect(catalog).toContain("data-trait-filter");
+    // classPageClient is the only toggle binding for trait catalogs.
+    expect(swapper).not.toContain(".inert");
+    expect(swapper).toContain("CLASS_FEATURES_RESET_EVENT");
   });
 
   it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {

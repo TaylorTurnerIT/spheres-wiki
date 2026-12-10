@@ -101,8 +101,14 @@ html[data-theme].theme-switching *::after {
 .section-heading-text[id],
 .entry-card-block[id],
 .entry-card-heading[id],
+.class-feature[id],
+h2[id^="associated-"],
 .entry-description :is(h1, h2, h3, h4, h5, h6)[id] {
-  scroll-margin-top: calc(var(--header-h) + 20px);
+  scroll-margin-top: calc(
+    var(--header-h) +
+    20px +
+    var(--sticky-outline-h, 0px)
+  );
 }
 
 /* ── Focus styles ───────────────────────────────────────── */
@@ -579,6 +585,10 @@ a:hover {
 .section-block {
   margin-top: 18px;
 }
+.section-heading-wrap {
+  margin: 0;
+  line-height: inherit;
+}
 .section-empty {
   font-size: var(--fs-xs);
   color: var(--clr-muted);
@@ -624,14 +634,8 @@ a:hover {
 .section-heading-toggle:hover .section-heading-chevron {
   color: var(--clr-active);
 }
-.section-heading-toggle:active .section-heading-chevron {
-  transform: scale(0.9);
-}
 .section-heading-toggle.is-collapsed .section-heading-chevron {
   transform: rotate(-90deg);
-}
-.section-heading-toggle.is-collapsed:active .section-heading-chevron {
-  transform: rotate(-90deg) scale(0.9);
 }
 .section-entries {
   transition: max-height 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -3219,7 +3223,7 @@ h6 {
 .sphere-masthead {
   padding: var(--sp-1) 0 var(--sp-5);
   margin-bottom: var(--sp-5);
-  border-bottom: 1.5px solid
+  border-bottom: 1px solid
     color-mix(in srgb, var(--clr-active) 28%, var(--clr-border));
 }
 .sphere-masthead .page-title {
@@ -3324,9 +3328,9 @@ h6 {
 .sphere-overview {
   margin-bottom: var(--sp-6);
 }
+/* The tint is reserved for Base Abilities so they outrank catalog entries. */
 .entry-card--base {
-  border-left-width: 4px;
-  background: color-mix(in srgb, var(--clr-active) 4%, var(--clr-bg));
+  background: color-mix(in srgb, var(--clr-active) 6%, var(--clr-bg));
   padding: var(--sp-4) var(--sp-5);
 }
 
@@ -3334,7 +3338,7 @@ h6 {
 .sphere-workbench {
   background: var(--clr-bg);
   border: 1px solid var(--clr-border);
-  border-top: 2px solid var(--clr-active);
+  border-top: 1px solid var(--clr-active);
   border-radius: var(--radius);
   padding: var(--sp-3) var(--sp-4);
   margin: var(--sp-6) 0 var(--sp-4);
@@ -3561,13 +3565,20 @@ h6 {
 .sphere-page .section-block {
   margin-top: var(--sp-6);
 }
-.sphere-page .section-block:first-of-type {
+.sphere-page .section-block:first-of-type,
+.sphere-group-eyebrow + .section-block {
   margin-top: 0;
+}
+/* Quiet group label (Talents / Feats / Related) above the large h2 headings. */
+.sphere-group-eyebrow {
+  border-bottom: 0;
+  margin-bottom: var(--sp-1);
+  padding-bottom: 0;
 }
 .sphere-page .section-heading-toggle {
   padding: 6px 4px 10px 0;
   margin-bottom: var(--sp-3);
-  border-bottom: 2px solid
+  border-bottom: 1px solid
     color-mix(in srgb, var(--clr-active) 28%, var(--clr-border));
 }
 .sphere-page .section-heading-toggle:hover {
@@ -3592,7 +3603,7 @@ h6 {
   opacity: 0.85;
 }
 
-/* Catalog and related cards: contrasted blocky header & native collapsible body */
+/* Catalog and related cards: quiet header & native collapsible body */
 .sphere-catalog .section-group:first-of-type {
   margin-top: var(--sp-5);
 }
@@ -3610,18 +3621,20 @@ h6 {
 }
 .sphere-page .entry-card--collapsible {
   padding: 0;
-  border-left-width: 4px;
   overflow: hidden;
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
-  background: color-mix(in srgb, var(--clr-surface) 72%, var(--clr-bg));
   transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sphere-page .entry-card--collapsible:not([open]) {
-  contain-intrinsic-size: auto 60px;
+  contain-intrinsic-size: auto 76px;
+}
+@media (max-width: 768px) {
+  .sphere-page .entry-card--collapsible:not([open]) {
+    contain-intrinsic-size: auto 152px;
+  }
 }
 .sphere-page .entry-card--collapsible:hover {
-  background: color-mix(in srgb, var(--clr-surface) 72%, var(--clr-bg));
   border-color: color-mix(in srgb, var(--clr-active) 44%, var(--clr-border));
   border-left-color: var(--clr-active);
 }
@@ -3636,7 +3649,6 @@ h6 {
   gap: var(--sp-3);
   margin-bottom: 0;
   padding: var(--sp-3) var(--sp-4);
-  background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-bg));
   cursor: pointer;
   user-select: none;
   transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -3645,15 +3657,14 @@ h6 {
   display: none;
 }
 .entry-card--collapsible > summary.entry-card-summary:hover {
-  background: color-mix(in srgb, var(--clr-active) 15%, var(--clr-bg));
+  background: color-mix(in srgb, var(--clr-active) 4%, var(--clr-surface));
 }
 .entry-card--collapsible > summary.entry-card-summary:focus-visible {
   outline: 2px solid var(--clr-brand);
   outline-offset: -2px;
 }
 .entry-card--collapsible[open] > summary.entry-card-summary {
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--clr-active) 28%, var(--clr-border));
+  border-bottom: 1px solid var(--clr-border);
 }
 .entry-card--collapsible .entry-header-main {
   flex: 1 1 0;
@@ -3687,46 +3698,43 @@ h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 3px;
-  border: 1px solid color-mix(in srgb, var(--clr-active) 30%, var(--clr-border));
-  background: color-mix(in srgb, var(--clr-surface) 80%, transparent);
-  color: var(--clr-active);
+  width: 20px;
+  height: 20px;
+  color: var(--clr-muted);
   flex-shrink: 0;
-  transition:
-    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .entry-card--collapsible .entry-chevron::before {
   content: "";
   width: 7px;
   height: 7px;
-  border-right: 1.75px solid currentColor;
-  border-bottom: 1.75px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
   transform: translateY(-1.5px) rotate(45deg);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .entry-card--collapsible[open] .entry-chevron::before {
   transform: translateY(1.5px) rotate(-135deg);
 }
 .entry-card--collapsible > summary.entry-card-summary:hover .entry-chevron {
-  border-color: var(--clr-active);
-  background: var(--clr-surface);
+  color: var(--clr-active);
 }
-.entry-card--collapsible > summary.entry-card-summary:active .entry-chevron {
-  transform: scale(0.92);
+/* One-line preview of a closed card; the open body replaces it. */
+.entry-card-preview {
+  flex-basis: 100%;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--clr-muted);
 }
-.entry-card--collapsible
-  > summary.entry-card-summary:hover
-  .entry-chevron::before {
-  transform: translateY(-0.5px) rotate(45deg);
-}
-.entry-card--collapsible[open]
-  > summary.entry-card-summary:hover
-  .entry-chevron::before {
-  transform: translateY(0.5px) rotate(-135deg);
+details.entry-card--collapsible[open] .entry-card-preview {
+  display: none;
 }
 .entry-card-body {
   display: contents;
@@ -3810,14 +3818,12 @@ h6 {
   gap: var(--sp-2);
   transition:
     border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dual-sphere-card:hover {
   border-color: color-mix(in srgb, var(--clr-active) 45%, var(--clr-border));
   border-left-color: var(--clr-active);
   box-shadow: var(--shadow-raised);
-  transform: translateY(-1px);
 }
 .dual-sphere-head {
   display: flex;
@@ -3848,9 +3854,7 @@ h6 {
   margin-left: auto;
   font-size: var(--fs-sm);
   color: var(--clr-muted);
-  transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dual-sphere-head:hover .dual-sphere-name {
   text-decoration: underline;
@@ -3858,7 +3862,6 @@ h6 {
 }
 .dual-sphere-head:hover .dual-sphere-arrow {
   color: var(--clr-active);
-  transform: translateX(3px);
 }
 .dual-sphere-entries {
   list-style: none;
@@ -3893,8 +3896,6 @@ h6 {
   .dual-sphere-arrow,
   .sphere-page .entry-card-block,
   .entry-card--collapsible > summary.entry-card-summary,
-  .entry-card--collapsible .entry-chevron,
-  .entry-card--collapsible .entry-chevron::before,
   .entry-card-block.is-hash-target {
     animation: none;
     transition: none;
@@ -3937,8 +3938,34 @@ select.ts-hidden-select {
   .sphere-mobile-toc {
     display: block;
   }
-  .sphere-right-rail .toc {
+  .sphere-right-rail .toc,
+  .right-rail.has-mobile-outline .toc {
     display: none;
+  }
+  html:has(.mobile-toc--sticky) {
+    --sticky-outline-h: 44px;
+  }
+  .sphere-mobile-toc.mobile-toc--sticky {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20; /* above card hover (10), below the site header (50) */
+    background: var(--clr-surface);
+  }
+  .mobile-toc--sticky > .sphere-mobile-toc-summary {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  .mobile-toc--sticky > .sphere-mobile-toc-body {
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    right: -1px;
+    max-height: calc(100dvh - var(--header-h) - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow-floating);
   }
   .sphere-wb-selects {
     margin-left: 0;
@@ -4007,8 +4034,16 @@ select.ts-hidden-select {
     background: var(--clr-surface);
   }
   .sphere-mobile-toc-summary {
-    min-height: 46px;
+    min-height: 44px;
     padding: 10px var(--sp-4);
+  }
+  .mobile-toc--sticky > .sphere-mobile-toc-summary {
+    padding-inline: var(--sp-4);
+  }
+  .mobile-toc--sticky > .sphere-mobile-toc-body {
+    left: 0;
+    right: 0;
+    border-inline: 0;
   }
   .sphere-mobile-toc-body {
     padding: 8px var(--sp-4) 12px;
@@ -4095,6 +4130,9 @@ select.ts-hidden-select {
     min-height: 48px;
     padding: 8px var(--sp-4) 10px;
   }
+  .sphere-group-eyebrow {
+    padding-inline: var(--sp-4);
+  }
   .sphere-section-blurb {
     padding: 0 var(--sp-4);
   }
@@ -4138,6 +4176,10 @@ select.ts-hidden-select {
     grid-row: 1;
     gap: 6px 8px;
   }
+  .entry-card-preview {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
   .entry-card--collapsible .talent-source {
     grid-column: 1;
     grid-row: 2;
@@ -4151,8 +4193,6 @@ select.ts-hidden-select {
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: center;
-    width: 30px;
-    height: 30px;
   }
   .dual-sphere-grid {
     gap: 0;

@@ -11,7 +11,7 @@ interface Props {
 const { orderedBase, groups, showWorkbench } = Astro.props;
 ---
 
-<MobileToc>
+<MobileToc sticky>
   <a href="#overview" class="sphere-mobile-toc-link">Overview</a>
   {orderedBase.length > 0 && (
     <div class="sphere-mobile-toc-sub">

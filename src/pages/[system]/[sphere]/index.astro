@@ -16,6 +16,7 @@ import EntryCard from '@/components/EntryCard.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
 import CollapsibleSectionHeading from '@/components/CollapsibleSectionHeading.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import {
   classifyBookProvenance,
@@ -192,6 +193,14 @@ const [
     return [id, Content] as const;
   })),
 ]);
+const bodyMapOf = (entries: Map<string, any>) =>
+  new Map<string, string>(
+    [...entries].map(([id, entry]) => [id, entry.body ?? '']),
+  );
+const talentBodyMap = bodyMapOf(talentCollEntries);
+const featBodyMap = bodyMapOf(featCollEntries);
+const drawbackBodyMap = bodyMapOf(drawbackCollEntries);
+
 const talentContentMap = new Map(talentRenderedList);
 const featContentMap = new Map(featRenderedList);
 const drawbackContentMap = new Map(drawbackRenderedList);
@@ -257,6 +266,8 @@ const renderedSections = buildRenderedSphereSections({
   featById,
   talentContentMap,
   featContentMap,
+  talentBodyMap,
+  featBodyMap,
   entryFilterTags,
   bookMetaMap,
   tagMap,
@@ -267,6 +278,7 @@ const renderedDrawbacks = buildRenderedSphereDrawbacks(
   drawbackContentMap,
   bookMetaMap,
   tagMap,
+  drawbackBodyMap,
 );
 
 const overview: TocItem = {
@@ -304,6 +316,8 @@ if (dualSpheres.length > 0) {
 if (relatedTocCategories.length > 0) {
   groups.push({ label: 'Related', categories: relatedTocCategories });
 }
+// Eyebrows only help when the reader has more than one group to tell apart.
+const showGroupEyebrows = groups.length > 1;
 ---
 <WikiPage
   title={`${sphere.name} — ${sysConfig.label} Wiki`}
@@ -377,7 +391,7 @@ if (relatedTocCategories.length > 0) {
           />
         )}
 
-        <div class="sphere-catalog" data-sphere-catalog data-density="full">
+        <div class="sphere-catalog" data-sphere-catalog data-density="compact">
           <div id="sphere-filter-empty" class="sphere-empty-state" hidden>
             <p class="sphere-empty-title">No {sphere.name} entries match those filters.</p>
             <p class="sphere-empty-hint">Try broadening the search term, tag, tier, or source book.</p>
@@ -386,6 +400,9 @@ if (relatedTocCategories.length > 0) {
 
           {renderedSections.map((sec) => (
             <div class="section-group">
+              {showGroupEyebrows && (
+                <SectionHeading level="eyebrow" label={sec.label} class="sphere-group-eyebrow" />
+              )}
               {sec.categories.map((cat) => (
                 <div class="section-block">
                   <CollapsibleSectionHeading
@@ -406,7 +423,8 @@ if (relatedTocCategories.length > 0) {
                             anchorOn="block"
                             showAnchorLink={true}
                             collapsible={true}
-                            defaultOpen={true}
+                            defaultOpen={false}
+                            summary={card.summary}
                             catalogData={card.catalogData}
                             pagefindWeight="0.5"
                             name={card.name}
@@ -438,6 +456,7 @@ if (relatedTocCategories.length > 0) {
           sphereName={sphere.name}
           drawbacks={renderedDrawbacks}
           dualSpheres={dualSpheres}
+          showGroupEyebrow={showGroupEyebrows}
           tagMap={tagMap}
           bookMetaMap={bookMetaMap}
         />
