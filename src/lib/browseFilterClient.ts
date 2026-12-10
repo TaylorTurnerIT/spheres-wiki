@@ -473,8 +473,8 @@ function tailRowHtml(
     `<td class="browse-cell browse-cell-name"><span class="browse-cell-label">Name</span>` +
     `<a href="${url(row.u)}" class="browse-name-link">${attr(row.n)}</a></td>` +
     `<td class="browse-cell browse-cell-tags"><span class="browse-cell-label">Tags</span>` +
-    `<span class="browse-tag-list"><span class="tag-wrapper">` +
-    `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="talent-tag">${attr(row.sl)}</a></span>${badges}</span></td>` +
+    `<span class="browse-tag-list">` +
+    `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="tag-wrapper talent-tag">${attr(row.sl)}</a>${badges}</span></td>` +
     `<td class="browse-cell browse-cell-prereq"><span class="browse-cell-label">Prerequisites</span>${row.p ? attr(row.p) : dash}</td>` +
     `<td class="browse-cell browse-cell-summary"><span class="browse-cell-label">Summary</span>${row.m ? attr(row.m) : dash}</td>` +
     `</tr>`
