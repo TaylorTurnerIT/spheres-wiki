@@ -2,7 +2,6 @@
 id: harrowed-capability
 name: Harrowed Capability
 tags:
-  - 3pp
   - general
 tier: feat
 summary: "Draw a harrow card each turn in combat to potentially gain bonuses or suffer penalties to attack rolls, combat maneuver checks, and caster level based on how its alignment matches yours."

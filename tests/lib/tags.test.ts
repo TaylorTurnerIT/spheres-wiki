@@ -55,7 +55,6 @@ const tagMap = new Map<string, TagEntry>([
   ["base", makeTag("base", -9)],
   ["basic", makeTag("basic", -9)],
   ["advanced", makeTag("advanced", -9)],
-  ["3pp", makeTag("3pp", -9)],
   ["has-prerequisites", makeTag("has-prerequisites", -6)],
   ["combat", makeTag("combat", 5)],
   ["utility", makeTag("utility", 10)],
@@ -157,67 +156,29 @@ describe("buildOrderedTagIds — spheres", () => {
   });
 });
 
-// ─── 3PP detection ──────────────────────────────────────────────────────────
+// ─── Publisher neutrality (no 3pp auto-tag) ─────────────────────────────────
 
-describe("buildOrderedTagIds — 3PP detection", () => {
-  it('does not add "3pp" for Drop Dead Studios publisher', () => {
-    const entry: AnyEntry = {
-      type: "talent",
-      id: "dds-talent",
-      sphere: "alteration",
-      system: "power",
-      tier: "basic",
-      name: "DDS Talent",
-      sourceBook: "drop-dead",
-      tags: [],
-    };
-    const result = buildOrderedTagIds(entry, bookMetaMap, tagMap);
-    expect(result).not.toContain("3pp");
-  });
-
-  it('does not add "3pp" for Diamond Recreational Studios publisher', () => {
-    const entry: AnyEntry = {
-      type: "talent",
-      id: "drs-talent",
-      sphere: "alteration",
-      system: "power",
-      tier: "basic",
-      name: "DRS Talent",
-      sourceBook: "diamond",
-      tags: [],
-    };
-    const result = buildOrderedTagIds(entry, bookMetaMap, tagMap);
-    expect(result).not.toContain("3pp");
-  });
-
-  it('adds "3pp" for third-party publisher', () => {
-    const entry: AnyEntry = {
-      type: "talent",
-      id: "3pp-talent",
-      sphere: "alteration",
-      system: "power",
-      tier: "basic",
-      name: "3PP Talent",
-      sourceBook: "third-party-book",
-      tags: [],
-    };
-    const result = buildOrderedTagIds(entry, bookMetaMap, tagMap);
-    expect(result).toContain("3pp");
-  });
-
-  it('does not add "3pp" when publisher is missing from bookMetaMap (pub is undefined, guard is falsy)', () => {
-    const entry: AnyEntry = {
-      type: "talent",
-      id: "orphan-talent",
-      sphere: "alteration",
-      system: "power",
-      tier: "basic",
-      name: "Orphan Talent",
-      sourceBook: "unknown-book",
-      tags: [],
-    };
-    const result = buildOrderedTagIds(entry, bookMetaMap, tagMap);
-    expect(result).not.toContain("3pp");
+describe("buildOrderedTagIds — publisher neutrality", () => {
+  it('does not add "3pp" for any publisher', () => {
+    for (const sourceBook of [
+      "drop-dead",
+      "diamond",
+      "third-party-book",
+      "unknown-book",
+    ]) {
+      const entry: AnyEntry = {
+        type: "talent",
+        id: `${sourceBook}-talent`,
+        sphere: "alteration",
+        system: "power",
+        tier: "basic",
+        name: "Test Talent",
+        sourceBook,
+        tags: [],
+      };
+      const result = buildOrderedTagIds(entry, bookMetaMap, tagMap);
+      expect(result).not.toContain("3pp");
+    }
   });
 });
 
@@ -441,19 +402,19 @@ describe("getSystemAutoTags", () => {
     expect(result.has("feat")).toBe(false);
   });
 
-  it("flags 3pp for third-party sourceBook", () => {
+  it("does not flag 3pp for non-DDS sourceBook", () => {
     const entry: AnyEntry = {
       type: "talent",
-      id: "3pp-talent",
+      id: "publisher-talent",
       sphere: "alteration",
       system: "power",
       tier: "basic",
-      name: "3PP Talent",
+      name: "Publisher Talent",
       sourceBook: "third-party-book",
       tags: [],
     };
     const result = getSystemAutoTags(entry, bookMetaMap);
-    expect(result.has("3pp")).toBe(true);
+    expect(result.has("3pp")).toBe(false);
   });
 
   it("does not add sphere identity tag without dualSphere or includeSphere", () => {
@@ -718,7 +679,6 @@ describe("buildOrderedTagIds — edge cases", () => {
     ]);
     expect(buildOrderedTagIds(dualDrawback, bookMetaMap, tagMap)).toEqual([
       "sphere-specific-drawback",
-      "3pp",
       "dual-sphere",
     ]);
     expect(buildOrderedTagIds(generalDrawback, bookMetaMap, tagMap)).toEqual(

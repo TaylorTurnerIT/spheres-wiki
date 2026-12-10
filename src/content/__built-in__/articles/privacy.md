@@ -24,16 +24,28 @@ This site writes small values to your browser's local and session storage to rem
   </thead>
   <tbody>
     <tr>
-      <td><code>pref:power-original</code><br><code>pref:power-ultimate</code></td>
+      <td><code>pref:hidden-publishers</code></td>
       <td>localStorage</td>
-      <td>Tracks whether Original/Ultimate Spheres of Power content is enabled</td>
-      <td>Indefinite (cleared via Preferences reset)</td>
+      <td>JSON array of publisher slugs hidden from search, catalogs, and listings (removed when empty)</td>
+      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>
-      <td><code>pref:*-polished</code><br><code>pref:*-third-party</code><br><code>pref:*-april-fools</code></td>
+      <td><code>pref:show-april-fools</code></td>
       <td>localStorage</td>
-      <td>Filters Polished (Diamond Recreational Studios), Third-Party, and April Fools content per system across search and lists</td>
-      <td>Indefinite (cleared via Preferences reset)</td>
+      <td>Set to <code>false</code> when April Fools supplements are hidden (removed when shown)</td>
+      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
+    </tr>
+    <tr>
+      <td><code>pref:power-edition</code></td>
+      <td>localStorage</td>
+      <td>Set to <code>original</code> when original-edition Spheres of Power rules are enabled (removed for Ultimate)</td>
+      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
+    </tr>
+    <tr>
+      <td><code>pref:content-scale</code></td>
+      <td>localStorage</td>
+      <td>Stores reading text and entry-card size percentage from 85 to 125 (removed at 100%)</td>
+      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>
       <td><code>beta-toast-dismissed</code></td>

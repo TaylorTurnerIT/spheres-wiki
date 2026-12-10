@@ -17,11 +17,9 @@ import heroBgParchment from '@/assets/hero-bg-dark-parchment.webp';
 const HERO_LQIP_NIGHT = "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoYAAkAPxFysFAsJqSisAgBgCIJYwCdAC0HgQgAAP7u2OXsYnwhxkJuq6waeTNJBM3Vbh5QsQKAAA==";
 const HERO_LQIP_PARCHMENT = "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAwAwCdASoYAAkAPxFysFCsJqSisAgBgCIJYwC7AC0HdeAAAP7svSOGAOUAzauJ55Bu3AJCoo8IrAAA";
 import {
-  isOfficialPublisher,
-  isVisibleThirdParty,
-  latestBook,
-  coreBooksOf,
   CORE_BOOK_SLUGS,
+  coreBooksOf,
+  latestReleases,
 } from '@/lib/bookCuration';
 
 // Keep the original artwork and full-resolution framing; compress its transfer.
@@ -36,8 +34,7 @@ const { sphereMap, classMap, bookMetaMap } = await resolveEntries();
 const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 const EXCLUDED = new Set([...CORE_BOOK_SLUGS, 'unknown-source']);
 
-const latestFirstParty = latestBook(allBooks, b => isOfficialPublisher(b) && !EXCLUDED.has(b.slug));
-const latestThirdParty = latestBook(allBooks, b => isVisibleThirdParty(b) && !EXCLUDED.has(b.slug));
+const latestBooks = latestReleases(allBooks, 2, EXCLUDED);
 
 const coreBooks = coreBooksOf(bookMetaMap);
 
@@ -135,7 +132,7 @@ const systemData = Object.keys(SYSTEMS).map(id => ({
     </ResourceCard>
   </div>
 
-  <StoreBar latestFirstParty={latestFirstParty} latestThirdParty={latestThirdParty} coreBooks={coreBooks} />
+  <StoreBar latestBooks={latestBooks} coreBooks={coreBooks} />
 
 </WikiPage>
 

@@ -26,8 +26,8 @@ import {
   serializeBrowseParams,
 } from "@/lib/browseFilter";
 import {
+  type ContentPreferences,
   isEntryVisibleForPreferences,
-  type PreferenceMap,
   readPreferences,
 } from "@/lib/contentPreferences";
 import { createTomSelect } from "@/lib/tomSelectInit";
@@ -68,7 +68,7 @@ interface Ctx {
   tailLoading: boolean;
   controller: AbortController;
   systemRoutes: Record<string, string>;
-  prefs: PreferenceMap;
+  prefs: ContentPreferences;
 }
 
 function trackSelect(instance: Selectable | null): Selectable | null {
@@ -155,7 +155,7 @@ function applyGroup(
   group: HTMLElement,
   state: BrowseState,
   descText: Record<string, string> | null,
-  prefs: PreferenceMap,
+  prefs: ContentPreferences,
 ): number {
   let visible = 0;
   group.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {

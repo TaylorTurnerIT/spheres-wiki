@@ -3,7 +3,6 @@ id: collective-intensity
 name: Collective Intensity
 sphere: war
 tags:
-  - 3pp
   - combat
   - squadron
 tier: feat

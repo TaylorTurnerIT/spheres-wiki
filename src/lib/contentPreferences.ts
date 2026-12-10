@@ -1,56 +1,83 @@
 import { SYSTEMS } from "@/config/site";
-import { DDS_PUBLISHER, DRS_PUBLISHER } from "@/lib/bookCuration";
+import { publisherSlug } from "@/lib/bookCuration";
 import type { BookMeta } from "@/lib/types";
 
 /**
- * Canonical content provenance buckets used for `/preferences/` filtering (#46).
+ * Neutral publisher-based content filtering and reading preferences (#90, #109).
  *
- * Classification policy (evaluated in strict precedence order):
+ * Classification policy:
  * 1. Unknown / missing book metadata, built-in (`__built-in__`, `__system__`),
  *    or base Pathfinder rules (`Paizo`): `"core"` — always visible.
- * 2. April Fools releases (published on April 1st, `YYYY-04-01`, e.g.
- *    `catgirl-handbook`, `jesters-handbook`): `"april-fools"` — controlled by
- *    `pref:<system>-april-fools`. Checked before publisher so Drop Dead Studios
- *    April Fools books are toggleable independently of official content.
- * 3. Diamond Recreational Studios books (`diamond-spheres-*`): `"polished"` —
- *    controlled by `pref:<system>-polished`.
- * 4. Non-official external publishers (e.g. `Studio M—`, `Studio M-`,
- *    `Lost Spheres Publishing`, `Legendary Games`): `"third-party"` —
- *    controlled by `pref:<system>-third-party`.
- * 5. Pre-Ultimate original-only Spheres of Power editions (reserved for books
- *    explicitly marked as original-edition only): `"original"` — controlled by
- *    `pref:power-original`.
- * 6. Official Drop Dead Studios core & supplement releases (including
- *    `ultimate-spheres-of-power`, `spheres-of-might`, `spheres-of-guile`,
- *    `champions-of-the-spheres`, handbooks, and Spheres Apocrypha): `"official"`
- *    — always visible under default settings and when viewing official rules.
+ * 2. Otherwise emits whitespace-separated neutral filter tokens:
+ *    - `"pub:<publisherSlug>"`
+ *    - `"april-fools"` when `/-04-01$/.test(publishedDate)`
+ *    - `"original"` when `book.edition === "original"`
  */
-export type ContentProvenance =
-  | "core"
-  | "official"
-  | "original"
-  | "polished"
-  | "third-party"
-  | "april-fools";
+export type ContentProvenance = string;
 
-export type PreferenceMap = Record<string, boolean>;
+export interface ContentPreferences {
+  hiddenPublishers: string[];
+  showAprilFools: boolean;
+  powerEdition: "ultimate" | "original";
+  contentScale: number;
+}
 
-export const PREF_STORAGE_PREFIX = "pref:";
-export const STANDARD_PREF_KINDS = [
-  "polished",
-  "third-party",
-  "april-fools",
+const PREF_STORAGE_PREFIX = "pref:";
+
+export const PREF_KEYS = {
+  hiddenPublishers: `${PREF_STORAGE_PREFIX}hidden-publishers`,
+  showAprilFools: `${PREF_STORAGE_PREFIX}show-april-fools`,
+  powerEdition: `${PREF_STORAGE_PREFIX}power-edition`,
+  contentScale: `${PREF_STORAGE_PREFIX}content-scale`,
+} as const;
+
+export const CONTENT_SCALE_STEPS = [
+  85, 90, 95, 100, 105, 110, 115, 120, 125,
 ] as const;
 
-const SYSTEM_LABELS_TO_IDS: Record<string, string> = Object.fromEntries(
-  Object.entries(SYSTEMS).flatMap(([id, cfg]) => [
-    [id.toLowerCase(), id],
-    [cfg.label.toLowerCase(), id],
-    [cfg.cssKey.toLowerCase(), id],
-  ]),
-);
+export const DEFAULT_CONTENT_SCALE = 100;
 
-/** Classify a book's metadata into a deterministic provenance bucket. */
+const LEGACY_PREF_KINDS = ["polished", "third-party", "april-fools"] as const;
+const LEGACY_SYSTEM_ENTRIES = Object.keys(SYSTEMS).flatMap((system) =>
+  LEGACY_PREF_KINDS.map((kind) => ({
+    key: `${PREF_STORAGE_PREFIX}${system}-${kind}`,
+    kind,
+  })),
+);
+const LEGACY_POWER_KEYS = [
+  `${PREF_STORAGE_PREFIX}power-original`,
+  `${PREF_STORAGE_PREFIX}power-ultimate`,
+] as const;
+const LEGACY_PATTERN = /^pref:.*-(polished|third-party|april-fools)$/;
+const LEGACY_DRS_SLUG = "diamond-recreational-studios";
+const LEGACY_THIRD_PARTY_SLUGS = [
+  "studio-m",
+  "lost-spheres-publishing",
+  "legendary-games",
+] as const;
+
+type ReadableStorage = Pick<Storage, "getItem"> &
+  Partial<Pick<Storage, "setItem" | "removeItem" | "length" | "key">>;
+
+interface LegacyPreferenceSummary {
+  hasLegacy: boolean;
+  hideAprilFools: boolean;
+  hideDrs: boolean;
+  hideThirdParty: boolean;
+  powerOriginal: boolean;
+}
+
+/** Validate a stored or requested content scale percentage (85..125 step 5). */
+export function normalizeContentScale(raw: unknown): number {
+  const str = typeof raw === "number" ? String(raw) : String(raw ?? "").trim();
+  if (!/^\d+$/.test(str)) return DEFAULT_CONTENT_SCALE;
+  const parsed = Number.parseInt(str, 10);
+  return (CONTENT_SCALE_STEPS as readonly number[]).includes(parsed)
+    ? parsed
+    : DEFAULT_CONTENT_SCALE;
+}
+
+/** Classify a book's metadata into `"core"` or space-separated neutral filter tokens. */
 export function classifyBookProvenance(
   book?: Pick<
     BookMeta,
@@ -71,112 +98,295 @@ export function classifyBookProvenance(
   ) {
     return "core";
   }
+
+  const pubSlug = publisherSlug(publisher);
+  if (!pubSlug) return "core";
+
+  const tokens = [`pub:${pubSlug}`];
   if (/-04-01$/.test(publishedDate)) {
-    return "april-fools";
-  }
-  if (publisher === DRS_PUBLISHER) {
-    return "polished";
-  }
-  if (publisher !== DDS_PUBLISHER) {
-    return "third-party";
+    tokens.push("april-fools");
   }
   if (book.edition === "original") {
-    return "original";
+    tokens.push("original");
   }
-  return "official";
+  return tokens.join(" ");
 }
 
-/** Build the default preference map (all standard toggles on, Power on Ultimate). */
-export function buildDefaultPreferences(
-  systemIds: readonly string[] = Object.keys(SYSTEMS),
-): PreferenceMap {
-  const defaults: PreferenceMap = {
-    "power-original": false,
-    "power-ultimate": true,
+/** Build the default content preferences (all publishers visible, Ultimate Power, 100% scale). */
+export function buildDefaultPreferences(): ContentPreferences {
+  return {
+    hiddenPublishers: [],
+    showAprilFools: true,
+    powerEdition: "ultimate",
+    contentScale: DEFAULT_CONTENT_SCALE,
   };
-  for (const system of systemIds) {
-    for (const kind of STANDARD_PREF_KINDS) {
-      defaults[`${system}-${kind}`] = true;
-    }
+}
+
+function resolveStorage<T extends object>(storage?: T | null): T | null {
+  if (storage !== undefined) return storage;
+  try {
+    return typeof globalThis.localStorage !== "undefined"
+      ? (globalThis.localStorage as unknown as T)
+      : null;
+  } catch {
+    return null;
   }
-  return defaults;
 }
 
-/** Normalize a system id or display label (e.g. "Spheres of Power") to its registry key. */
-function normalizePreferenceSystem(system?: string | null): string | null {
-  if (!system) return null;
-  return SYSTEM_LABELS_TO_IDS[system.trim().toLowerCase()] ?? null;
+function applyLegacyKind(
+  summary: LegacyPreferenceSummary,
+  kind: (typeof LEGACY_PREF_KINDS)[number],
+  val: string,
+): void {
+  if (val !== "false") return;
+  if (kind === "april-fools") summary.hideAprilFools = true;
+  else if (kind === "polished") summary.hideDrs = true;
+  else summary.hideThirdParty = true;
 }
 
-/** Read the active preference map from storage, falling back cleanly to defaults. */
+function readLegacyPreferences(
+  store: ReadableStorage,
+): LegacyPreferenceSummary {
+  const summary: LegacyPreferenceSummary = {
+    hasLegacy: false,
+    hideAprilFools: false,
+    hideDrs: false,
+    hideThirdParty: false,
+    powerOriginal: false,
+  };
+  const orig = store.getItem(LEGACY_POWER_KEYS[0]);
+  const ult = store.getItem(LEGACY_POWER_KEYS[1]);
+  if (orig !== null || ult !== null) summary.hasLegacy = true;
+  if (orig === "true") summary.powerOriginal = true;
+
+  for (const entry of LEGACY_SYSTEM_ENTRIES) {
+    const val = store.getItem(entry.key);
+    if (val === null) continue;
+    summary.hasLegacy = true;
+    applyLegacyKind(summary, entry.kind, val);
+  }
+  return summary;
+}
+
+function buildLegacyHiddenPublishers(
+  legacy: LegacyPreferenceSummary,
+): string[] {
+  const hidden: string[] = [];
+  if (legacy.hideDrs) hidden.push(LEGACY_DRS_SLUG);
+  if (legacy.hideThirdParty) hidden.push(...LEGACY_THIRD_PARTY_SLUGS);
+  return hidden;
+}
+
+function applyLegacyFields(
+  store: ReadableStorage,
+  prefs: ContentPreferences,
+  legacy: LegacyPreferenceSummary,
+): void {
+  if (store.getItem(PREF_KEYS.hiddenPublishers) === null) {
+    prefs.hiddenPublishers = buildLegacyHiddenPublishers(legacy);
+  }
+  if (
+    store.getItem(PREF_KEYS.showAprilFools) === null &&
+    legacy.hideAprilFools
+  ) {
+    prefs.showAprilFools = false;
+  }
+  if (store.getItem(PREF_KEYS.powerEdition) === null && legacy.powerOriginal) {
+    prefs.powerEdition = "original";
+  }
+}
+
+function persistMigratedPreferences(
+  store: ReadableStorage,
+  prefs: ContentPreferences,
+): void {
+  if (
+    typeof store.setItem !== "function" ||
+    typeof store.removeItem !== "function"
+  ) {
+    return;
+  }
+  const rwStore = store as Pick<Storage, "setItem" | "removeItem"> &
+    Partial<Pick<Storage, "length" | "key">>;
+  savePreferences(prefs, rwStore);
+  removeLegacyPreferenceKeys(rwStore);
+}
+
+function migrateLegacyPreferences(
+  store: ReadableStorage,
+  prefs: ContentPreferences,
+): void {
+  const legacy = readLegacyPreferences(store);
+  if (!legacy.hasLegacy) return;
+  applyLegacyFields(store, prefs, legacy);
+  persistMigratedPreferences(store, prefs);
+}
+
+function parseHiddenPublishers(raw: string | null): string[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set<string>();
+    for (const item of parsed) {
+      if (typeof item !== "string") continue;
+      const slug = item.trim();
+      if (slug) seen.add(slug);
+    }
+    return [...seen];
+  } catch {
+    return [];
+  }
+}
+
+/** Read the active preference state from storage, migrating legacy `pref:*` keys if present. */
 export function readPreferences(
-  storage?: Pick<Storage, "getItem"> | null,
-  systemIds: readonly string[] = Object.keys(SYSTEMS),
-): PreferenceMap {
-  const prefs = buildDefaultPreferences(systemIds);
-  const store =
-    storage ??
-    (typeof globalThis.localStorage !== "undefined"
-      ? globalThis.localStorage
-      : null);
+  storage?: ReadableStorage | null,
+): ContentPreferences {
+  const prefs = buildDefaultPreferences();
+  const store = resolveStorage<ReadableStorage>(storage);
   if (!store) return prefs;
 
-  for (const key of Object.keys(prefs)) {
-    try {
-      const raw = store.getItem(`${PREF_STORAGE_PREFIX}${key}`);
-      if (raw === "true" || raw === "false") {
-        prefs[key] = raw === "true";
-      }
-    } catch {
-      // Ignore storage access failures in restricted environments.
+  try {
+    prefs.hiddenPublishers = parseHiddenPublishers(
+      store.getItem(PREF_KEYS.hiddenPublishers),
+    );
+    if (store.getItem(PREF_KEYS.showAprilFools) === "false") {
+      prefs.showAprilFools = false;
     }
+    if (store.getItem(PREF_KEYS.powerEdition) === "original") {
+      prefs.powerEdition = "original";
+    }
+    prefs.contentScale = normalizeContentScale(
+      store.getItem(PREF_KEYS.contentScale),
+    );
+    migrateLegacyPreferences(store, prefs);
+  } catch {
+    // Ignore storage access failures in restricted environments.
   }
   return prefs;
 }
 
-/** Return true if any filterable provenance toggle is turned off. */
-export function hasActivePreferenceExclusions(prefs: PreferenceMap): boolean {
-  for (const system of Object.keys(SYSTEMS)) {
-    for (const kind of STANDARD_PREF_KINDS) {
-      if (prefs[`${system}-${kind}`] === false) return true;
+/** Persist non-default preferences and remove keys that match defaults. */
+export function savePreferences(
+  prefs: ContentPreferences,
+  storage?: Pick<Storage, "setItem" | "removeItem"> | null,
+): void {
+  const store =
+    resolveStorage<Pick<Storage, "setItem" | "removeItem">>(storage);
+  if (!store) return;
+
+  try {
+    if (prefs.hiddenPublishers.length === 0) {
+      store.removeItem(PREF_KEYS.hiddenPublishers);
+    } else {
+      store.setItem(
+        PREF_KEYS.hiddenPublishers,
+        JSON.stringify(prefs.hiddenPublishers),
+      );
     }
+
+    if (prefs.showAprilFools) {
+      store.removeItem(PREF_KEYS.showAprilFools);
+    } else {
+      store.setItem(PREF_KEYS.showAprilFools, "false");
+    }
+
+    if (prefs.powerEdition === "ultimate") {
+      store.removeItem(PREF_KEYS.powerEdition);
+    } else {
+      store.setItem(PREF_KEYS.powerEdition, "original");
+    }
+
+    const scale = normalizeContentScale(prefs.contentScale);
+    if (scale === DEFAULT_CONTENT_SCALE) {
+      store.removeItem(PREF_KEYS.contentScale);
+    } else {
+      store.setItem(PREF_KEYS.contentScale, String(scale));
+    }
+  } catch {
+    // Ignore storage access failures in restricted environments.
   }
-  return false;
 }
 
-/**
- * Evaluate whether an entry in `system` with `provenance` should be visible
- * under the active preference map. Unknown/core provenance always fails open.
- */
-export function isEntryVisibleForPreferences(
-  system: string | null | undefined,
-  provenance: string | null | undefined,
-  prefs: PreferenceMap,
-): boolean {
-  if (!provenance || provenance === "core" || provenance === "official") {
-    return true;
-  }
-  const sysId = normalizePreferenceSystem(system);
-  if (!sysId) return true;
+type ResettableStorage = Pick<Storage, "removeItem"> &
+  Partial<Pick<Storage, "length" | "key">>;
 
-  if (provenance === "original") {
-    return sysId === "power" ? prefs["power-original"] === true : true;
+function collectExtraLegacyKeys(store: ResettableStorage): string[] {
+  if (typeof store.length !== "number" || typeof store.key !== "function") {
+    return [];
   }
-  if (
-    provenance === "polished" ||
-    provenance === "third-party" ||
-    provenance === "april-fools"
-  ) {
-    return prefs[`${sysId}-${provenance}`] !== false;
+  const activeKeys = new Set<string>(Object.values(PREF_KEYS));
+  const extraKeys: string[] = [];
+  for (let i = 0; i < store.length; i++) {
+    const k = store.key(i);
+    if (k && !activeKeys.has(k) && LEGACY_PATTERN.test(k)) extraKeys.push(k);
+  }
+  return extraKeys;
+}
+
+function removeLegacyPreferenceKeys(store: ResettableStorage): void {
+  for (const key of LEGACY_POWER_KEYS) store.removeItem(key);
+  for (const entry of LEGACY_SYSTEM_ENTRIES) store.removeItem(entry.key);
+  for (const key of collectExtraLegacyKeys(store)) store.removeItem(key);
+}
+
+/** Clear all active and legacy `pref:*` keys from storage and return defaults. */
+export function resetAllPreferences(
+  storage?: ResettableStorage | null,
+): ContentPreferences {
+  const store = resolveStorage<ResettableStorage>(storage);
+
+  if (store) {
+    try {
+      for (const key of Object.values(PREF_KEYS)) {
+        store.removeItem(key);
+      }
+      removeLegacyPreferenceKeys(store);
+    } catch {
+      // Ignore storage access failures in restricted environments.
+    }
+  }
+  return buildDefaultPreferences();
+}
+
+/** Return true if any content exclusion preference is active. */
+export function hasActivePreferenceExclusions(
+  prefs: ContentPreferences,
+): boolean {
+  return prefs.hiddenPublishers.length > 0 || !prefs.showAprilFools;
+}
+
+function isTokenVisible(token: string, prefs: ContentPreferences): boolean {
+  if (token === "april-fools") return prefs.showAprilFools;
+  if (token === "original") return prefs.powerEdition === "original";
+  if (token.startsWith("pub:")) {
+    const slug = token.slice(4);
+    return !slug || !prefs.hiddenPublishers.includes(slug);
   }
   return true;
 }
 
-/** Compact provenance tag for serialized JSON payloads (omits always-visible buckets). */
+/**
+ * Evaluate whether an entry with `filterToken` should be visible
+ * under the active preference state. Missing or `"core"` tokens always fail open.
+ */
+export function isEntryVisibleForPreferences(
+  _system: string | null | undefined,
+  filterToken: string | null | undefined,
+  prefs: ContentPreferences,
+): boolean {
+  const trimmed = filterToken?.trim() ?? "";
+  if (!trimmed || trimmed === "core") {
+    return true;
+  }
+  return trimmed.split(/\s+/).every((token) => isTokenVisible(token, prefs));
+}
+
+/** Compact filter token for serialized payloads (omits `"core"` / empty). */
 export function compactProvenance(
-  provenance: ContentProvenance,
-): ContentProvenance | undefined {
-  return provenance === "core" || provenance === "official"
-    ? undefined
-    : provenance;
+  provenance: string | null | undefined,
+): string | undefined {
+  const trimmed = provenance?.trim() ?? "";
+  return !trimmed || trimmed === "core" ? undefined : trimmed;
 }

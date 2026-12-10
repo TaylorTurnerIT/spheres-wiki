@@ -2,7 +2,6 @@
 id: intense-metamagic
 name: Intense Metamagic
 tags:
-  - 3pp
   - combat
   - practitioner
 tier: feat

@@ -2,7 +2,6 @@
 id: dramatic-intensity
 name: Dramatic Intensity
 tags:
-  - 3pp
   - combat
   - practitioner
 tier: feat

@@ -2,7 +2,6 @@
 id: dueling-spell
 name: Dueling Spell
 tags:
-  - 3pp
   - metamagic
 tier: feat
 summary: "You can choose to leave buildings, structures, and environmental features undamaged when using a damaging area spell."

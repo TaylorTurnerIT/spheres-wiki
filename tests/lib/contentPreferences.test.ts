@@ -10,7 +10,11 @@ import {
   compactProvenance,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
+  normalizeContentScale,
+  PREF_KEYS,
   readPreferences,
+  resetAllPreferences,
+  savePreferences,
 } from "../../src/lib/contentPreferences";
 import { applyDomPreferenceFilters } from "../../src/lib/preferencesDomClient";
 
@@ -24,42 +28,47 @@ function loadBook(slug: string) {
   };
 }
 
-describe("content preferences provenance & filtering (#46)", () => {
+describe("content preferences publisher filtering & scale (#90, #109)", () => {
   afterEach(() => {
     localStorage.clear();
     document.body.innerHTML = "";
   });
 
-  it("classifies real Official, Polished, Third-Party, April Fools, and Core/Unknown books", () => {
+  it("classifies real books into neutral pub:<slug>, april-fools, original, and core tokens", () => {
     expect(classifyBookProvenance(loadBook("ultimate-spheres-of-power"))).toBe(
-      "official",
+      "pub:drop-dead-studios",
     );
     expect(classifyBookProvenance(loadBook("spheres-of-might"))).toBe(
-      "official",
+      "pub:drop-dead-studios",
     );
     expect(
       classifyBookProvenance(
         loadBook("diamond-spheres-erudition-and-esoterica"),
       ),
-    ).toBe("polished");
-    expect(
-      classifyBookProvenance(loadBook("diamond-spheres-thaumic-potential")),
-    ).toBe("polished");
+    ).toBe("pub:diamond-recreational-studios");
     expect(classifyBookProvenance(loadBook("barons-imposing-mausoleum"))).toBe(
-      "third-party",
+      "pub:studio-m",
+    );
+    expect(classifyBookProvenance(loadBook("mythic-spheres-3"))).toBe(
+      "pub:studio-m",
     );
     expect(classifyBookProvenance(loadBook("spheres-of-akasha"))).toBe(
-      "third-party",
+      "pub:lost-spheres-publishing",
     );
     expect(
       classifyBookProvenance(loadBook("arcforge-players-compendium")),
-    ).toBe("third-party");
+    ).toBe("pub:legendary-games");
     expect(classifyBookProvenance(loadBook("catgirl-handbook"))).toBe(
-      "april-fools",
+      "pub:drop-dead-studios april-fools",
     );
     expect(classifyBookProvenance(loadBook("jesters-handbook"))).toBe(
-      "april-fools",
+      "pub:drop-dead-studios april-fools",
     );
+    expect(
+      classifyBookProvenance(
+        loadBook("diamond-spheres-tsar-day-1-dlc-and-a-gun"),
+      ),
+    ).toBe("pub:diamond-recreational-studios april-fools");
     expect(
       classifyBookProvenance({
         slug: "legacy-book",
@@ -67,8 +76,11 @@ describe("content preferences provenance & filtering (#46)", () => {
         publishedDate: "2015-01-01",
         edition: "original",
       }),
-    ).toBe("original");
+    ).toBe("pub:drop-dead-studios original");
     expect(classifyBookProvenance(loadBook("__built-in__"))).toBe("core");
+    expect(classifyBookProvenance(loadBook("pathfinder-core-rulebook"))).toBe(
+      "core",
+    );
     expect(classifyBookProvenance(undefined)).toBe("core");
     expect(
       classifyBookProvenance({
@@ -77,81 +89,171 @@ describe("content preferences provenance & filtering (#46)", () => {
         publishedDate: "2025-01-01",
       }),
     ).toBe("core");
-    expect(compactProvenance("official")).toBeUndefined();
+
     expect(compactProvenance("core")).toBeUndefined();
-    expect(compactProvenance("third-party")).toBe("third-party");
+    expect(compactProvenance("")).toBeUndefined();
+    expect(compactProvenance("pub:studio-m")).toBe("pub:studio-m");
+    expect(compactProvenance("pub:drop-dead-studios april-fools")).toBe(
+      "pub:drop-dead-studios april-fools",
+    );
   });
 
-  it("enforces per-system preferences while keeping defaults and unknown entries visible", () => {
+  it("enforces publisher, april-fools, and edition preferences while keeping core entries visible", () => {
     const defaults = buildDefaultPreferences();
     expect(hasActivePreferenceExclusions(defaults)).toBe(false);
-    expect(isEntryVisibleForPreferences("power", "third-party", defaults)).toBe(
-      true,
-    );
-    expect(isEntryVisibleForPreferences("guile", "polished", defaults)).toBe(
-      true,
-    );
-    expect(isEntryVisibleForPreferences("might", "april-fools", defaults)).toBe(
-      true,
+    expect(
+      isEntryVisibleForPreferences("power", "pub:studio-m", defaults),
+    ).toBe(true);
+    expect(
+      isEntryVisibleForPreferences(
+        "might",
+        "pub:drop-dead-studios april-fools",
+        defaults,
+      ),
+    ).toBe(true);
+    expect(
+      isEntryVisibleForPreferences(
+        "power",
+        "pub:drop-dead-studios original",
+        defaults,
+      ),
+    ).toBe(false);
+
+    savePreferences(
+      {
+        hiddenPublishers: ["studio-m", "diamond-recreational-studios"],
+        showAprilFools: false,
+        powerEdition: "original",
+        contentScale: 115,
+      },
+      localStorage,
     );
 
-    localStorage.setItem("pref:power-third-party", "false");
-    localStorage.setItem("pref:guile-polished", "false");
-    localStorage.setItem("pref:might-april-fools", "false");
     const prefs = readPreferences(localStorage);
+    expect(prefs.contentScale).toBe(115);
     expect(hasActivePreferenceExclusions(prefs)).toBe(true);
 
+    expect(isEntryVisibleForPreferences("power", "pub:studio-m", prefs)).toBe(
+      false,
+    );
     expect(
-      isEntryVisibleForPreferences("Spheres of Power", "third-party", prefs),
+      isEntryVisibleForPreferences(
+        "guile",
+        "pub:diamond-recreational-studios",
+        prefs,
+      ),
     ).toBe(false);
     expect(
-      isEntryVisibleForPreferences("Spheres of Might", "third-party", prefs),
+      isEntryVisibleForPreferences(
+        "might",
+        "pub:drop-dead-studios april-fools",
+        prefs,
+      ),
+    ).toBe(false);
+    expect(
+      isEntryVisibleForPreferences("power", "pub:drop-dead-studios", prefs),
     ).toBe(true);
-    expect(isEntryVisibleForPreferences("guile", "polished", prefs)).toBe(
-      false,
-    );
-    expect(isEntryVisibleForPreferences("might", "polished", prefs)).toBe(true);
-    expect(isEntryVisibleForPreferences("might", "april-fools", prefs)).toBe(
-      false,
-    );
-    expect(isEntryVisibleForPreferences("power", "april-fools", prefs)).toBe(
-      true,
-    );
+    expect(
+      isEntryVisibleForPreferences(
+        "power",
+        "pub:drop-dead-studios original",
+        prefs,
+      ),
+    ).toBe(true);
     expect(isEntryVisibleForPreferences("power", "core", prefs)).toBe(true);
     expect(isEntryVisibleForPreferences("power", undefined, prefs)).toBe(true);
+  });
+
+  it("validates contentScale and removes default keys on save/reset", () => {
+    expect(normalizeContentScale("85")).toBe(85);
+    expect(normalizeContentScale("125")).toBe(125);
+    expect(normalizeContentScale("103")).toBe(100);
+    expect(normalizeContentScale("200")).toBe(100);
+    expect(normalizeContentScale("100px")).toBe(100);
+
+    localStorage.setItem("pref:power-original", "true");
+    localStorage.setItem("pref:power-ultimate", "false");
+    localStorage.setItem("pref:power-third-party", "false");
+    localStorage.setItem("pref:guile-polished", "false");
+    localStorage.setItem(PREF_KEYS.hiddenPublishers, '["studio-m"]');
+    localStorage.setItem(PREF_KEYS.showAprilFools, "false");
+    localStorage.setItem(PREF_KEYS.powerEdition, "original");
+    localStorage.setItem(PREF_KEYS.contentScale, "120");
+
+    const reset = resetAllPreferences(localStorage);
+    expect(reset).toEqual(buildDefaultPreferences());
+    expect(localStorage.length).toBe(0);
+  });
+
+  it("migrates legacy per-system and edition keys once and removes them from storage", () => {
+    localStorage.setItem("pref:power-original", "true");
+    localStorage.setItem("pref:power-ultimate", "false");
+    localStorage.setItem("pref:power-polished", "false");
+    localStorage.setItem("pref:might-third-party", "false");
+    localStorage.setItem("pref:guile-april-fools", "false");
+
+    const migrated = readPreferences(localStorage);
+    expect(migrated.powerEdition).toBe("original");
+    expect(migrated.showAprilFools).toBe(false);
+    expect(migrated.hiddenPublishers).toEqual([
+      "diamond-recreational-studios",
+      "studio-m",
+      "lost-spheres-publishing",
+      "legendary-games",
+    ]);
+
+    expect(localStorage.getItem("pref:power-original")).toBeNull();
+    expect(localStorage.getItem("pref:power-ultimate")).toBeNull();
+    expect(localStorage.getItem("pref:power-polished")).toBeNull();
+    expect(localStorage.getItem("pref:might-third-party")).toBeNull();
+    expect(localStorage.getItem("pref:guile-april-fools")).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBe("original");
+    expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBe("false");
+
+    // Existing new keys take precedence over legacy values while still cleaning up old keys
+    localStorage.setItem(PREF_KEYS.hiddenPublishers, '["studio-m"]');
+    localStorage.setItem(PREF_KEYS.showAprilFools, "false");
+    localStorage.setItem("pref:power-polished", "false");
+    localStorage.setItem("pref:power-original", "false");
+
+    const preserved = readPreferences(localStorage);
+    expect(preserved.hiddenPublishers).toEqual(["studio-m"]);
+    expect(preserved.showAprilFools).toBe(false);
+    expect(localStorage.getItem("pref:power-polished")).toBeNull();
+    expect(localStorage.getItem("pref:power-original")).toBeNull();
   });
 
   it("hides disabled cards, empty sections, and matching TOC links in DOM lists", () => {
     document.body.innerHTML = `
       <aside class="toc-sidebar">
         <ul>
-          <li><a href="#official-talent">Official Talent</a></li>
-          <li><a href="#third-party-talent">3PP Talent</a></li>
+          <li><a href="#dds-talent">DDS Talent</a></li>
+          <li><a href="#studiom-talent">Studio M Talent</a></li>
         </ul>
       </aside>
       <div class="section-group" id="group-mixed">
         <div class="section-block" id="block-mixed">
-          <div class="entry-card-block" id="official-talent"></div>
-          <div class="entry-card-block" id="third-party-talent" data-pref-system="power" data-pref-provenance="third-party"></div>
+          <div class="entry-card-block" id="dds-talent" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios"></div>
+          <div class="entry-card-block" id="studiom-talent" data-pref-system="power" data-pref-provenance="pub:studio-m"></div>
         </div>
       </div>
-      <div class="section-group" id="group-only-3pp">
-        <div class="section-block" id="block-only-3pp">
-          <div class="entry-card-block" id="only-3pp-talent" data-pref-system="power" data-pref-provenance="third-party"></div>
+      <div class="section-group" id="group-only-studiom">
+        <div class="section-block" id="block-only-studiom">
+          <div class="entry-card-block" id="only-studiom-talent" data-pref-system="power" data-pref-provenance="pub:studio-m"></div>
         </div>
       </div>
     `;
-    localStorage.setItem("pref:power-third-party", "false");
+    localStorage.setItem(PREF_KEYS.hiddenPublishers, '["studio-m"]');
     const hidden = applyDomPreferenceFilters(readPreferences(localStorage));
     expect(hidden).toBe(2);
-    expect(document.getElementById("official-talent")?.hidden).toBe(false);
-    expect(document.getElementById("third-party-talent")?.hidden).toBe(true);
+    expect(document.getElementById("dds-talent")?.hidden).toBe(false);
+    expect(document.getElementById("studiom-talent")?.hidden).toBe(true);
     expect(document.getElementById("block-mixed")?.hidden).toBe(false);
-    expect(document.getElementById("block-only-3pp")?.hidden).toBe(true);
-    expect(document.getElementById("group-only-3pp")?.hidden).toBe(true);
+    expect(document.getElementById("block-only-studiom")?.hidden).toBe(true);
+    expect(document.getElementById("group-only-studiom")?.hidden).toBe(true);
     expect(
       document
-        .querySelector('.toc-sidebar a[href="#third-party-talent"]')
+        .querySelector('.toc-sidebar a[href="#studiom-talent"]')
         ?.closest("li")?.hidden,
     ).toBe(true);
   });
@@ -165,49 +267,48 @@ describe("content preferences provenance & filtering (#46)", () => {
               <li class="toc-category" id="toc-mixed-cat" data-toc-section="mixed">
                 <a href="#mixed" class="toc-cat-link">Mixed</a>
                 <div class="toc-sub-list"><div class="toc-sub-inner">
-                  <a href="#official-t" data-toc-item="official-t">Official</a>
-                  <a href="#third-party-t" data-toc-item="third-party-t">3PP</a>
+                  <a href="#dds-t" data-toc-item="dds-t">DDS</a>
+                  <a href="#studiom-t" data-toc-item="studiom-t">Studio M</a>
                 </div></div>
               </li>
             </ul>
           </li>
-          <li class="toc-group" id="toc-3pp-group">
+          <li class="toc-group" id="toc-studiom-group">
             <ul class="toc-group-categories">
-              <li class="toc-category" id="toc-3pp-cat" data-toc-section="only-3pp">
-                <a href="#only-3pp" class="toc-cat-link">Only 3PP</a>
+              <li class="toc-category" id="toc-studiom-cat" data-toc-section="only-studiom">
+                <a href="#only-studiom" class="toc-cat-link">Only Studio M</a>
                 <div class="toc-sub-list"><div class="toc-sub-inner">
-                  <a href="#only-3pp-t" data-toc-item="only-3pp-t">Only 3PP Talent</a>
+                  <a href="#only-studiom-t" data-toc-item="only-studiom-t">Only Studio M Talent</a>
                 </div></div>
               </li>
             </ul>
           </li>
         </ul>
       </nav>
-      <div class="entry-card-block" id="official-t"></div>
-      <div class="entry-card-block" id="third-party-t" data-pref-system="power" data-pref-provenance="third-party"></div>
-      <div class="entry-card-block" id="only-3pp-t" data-pref-system="power" data-pref-provenance="third-party"></div>
+      <div class="entry-card-block" id="dds-t" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios"></div>
+      <div class="entry-card-block" id="studiom-t" data-pref-system="power" data-pref-provenance="pub:studio-m"></div>
+      <div class="entry-card-block" id="only-studiom-t" data-pref-system="power" data-pref-provenance="pub:studio-m"></div>
     `;
-    localStorage.setItem("pref:power-third-party", "false");
+    localStorage.setItem(PREF_KEYS.hiddenPublishers, '["studio-m"]');
     applyDomPreferenceFilters(readPreferences(localStorage));
 
     expect(
-      document.querySelector<HTMLElement>('[data-toc-item="official-t"]')
-        ?.hidden,
+      document.querySelector<HTMLElement>('[data-toc-item="dds-t"]')?.hidden,
     ).toBe(false);
     expect(
-      document.querySelector<HTMLElement>('[data-toc-item="third-party-t"]')
+      document.querySelector<HTMLElement>('[data-toc-item="studiom-t"]')
         ?.hidden,
     ).toBe(true);
     expect(document.getElementById("toc-mixed-cat")?.hidden).toBe(false);
-    expect(document.getElementById("toc-3pp-cat")?.hidden).toBe(true);
-    expect(document.getElementById("toc-3pp-group")?.hidden).toBe(true);
+    expect(document.getElementById("toc-studiom-cat")?.hidden).toBe(true);
+    expect(document.getElementById("toc-studiom-group")?.hidden).toBe(true);
 
-    // Re-enabling preferences unhides previously hidden cards and TOC entries
-    localStorage.setItem("pref:power-third-party", "true");
+    // Re-enabling publishers unhides previously hidden cards and TOC entries
+    localStorage.removeItem(PREF_KEYS.hiddenPublishers);
     expect(applyDomPreferenceFilters(readPreferences(localStorage))).toBe(0);
-    expect(document.getElementById("third-party-t")?.hidden).toBe(false);
-    expect(document.getElementById("toc-3pp-cat")?.hidden).toBe(false);
-    expect(document.getElementById("toc-3pp-group")?.hidden).toBe(false);
+    expect(document.getElementById("studiom-t")?.hidden).toBe(false);
+    expect(document.getElementById("toc-studiom-cat")?.hidden).toBe(false);
+    expect(document.getElementById("toc-studiom-group")?.hidden).toBe(false);
 
     // Subsequent default-preference passes short-circuit without dispatching
     let dispatched = 0;
@@ -220,7 +321,7 @@ describe("content preferences provenance & filtering (#46)", () => {
     expect(dispatched).toBe(0);
   });
 
-  it("removes the Preferences WIP notice and documents all pref:* keys in privacy.md", () => {
+  it("documents all active pref:* keys in privacy.md and removes retired keys", () => {
     const prefsPage = readFileSync(
       path.resolve(process.cwd(), "src/pages/preferences/index.astro"),
       "utf8",
@@ -234,7 +335,12 @@ describe("content preferences provenance & filtering (#46)", () => {
     );
     expect(prefsPage).not.toContain("wip-notice");
     expect(prefsPage).not.toContain("do not yet actively filter");
-    expect(privacy).toContain("pref:*-third-party");
-    expect(privacy).toContain("pref:*-april-fools");
+    expect(privacy).toContain("pref:hidden-publishers");
+    expect(privacy).toContain("pref:show-april-fools");
+    expect(privacy).toContain("pref:power-edition");
+    expect(privacy).toContain("pref:content-scale");
+    expect(privacy).not.toContain("pref:*-third-party");
+    expect(privacy).not.toContain("pref:*-polished");
+    expect(privacy).not.toContain("pref:power-original");
   });
 });

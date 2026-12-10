@@ -2,7 +2,6 @@
 id: amateur-striker
 name: Amateur Striker
 tags:
-  - 3pp
   - combat
   - practitioner
 tier: feat

@@ -2,7 +2,6 @@
 id: saboteurs-reclamation
 name: Saboteur's Reclamation
 tags:
-  - 3pp
   - counterspell
 tier: feat
 summary: "Destroying a magic item or physical sphere effect by sundering allows you to treat it as dispelled for Counterspell feats."

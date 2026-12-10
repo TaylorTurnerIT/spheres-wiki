@@ -3,7 +3,6 @@ id: introductory-admixture
 name: Introductory Admixture
 sphere: destruction
 tags:
-  - 3pp
   - admixture
 tier: feat
 

@@ -3,7 +3,6 @@ id: unveiling-admixture
 name: Unveiling Admixture
 sphere: destruction
 tags:
-  - 3pp
   - admixture
 tier: feat
 summary: "Spend an additional spell point when using Admixture to place a viewing sensor in an affected square or apply Sensory Overload to a target damaged by the blast."

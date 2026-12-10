@@ -1,525 +1,425 @@
 ---
+import WikiPage from "@/layouts/WikiPage.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import {
+  groupByPublisher,
+  isVisiblePublisherBook,
+  publisherSlug,
+} from "@/lib/bookCuration";
+import { resolveEntries } from "@/lib/resolveEntries";
 import { url } from "@/lib/url";
-import WikiPage from '@/layouts/WikiPage.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
-import InfoTooltip from '@/components/InfoTooltip.astro';
-import { SYSTEMS } from '@/config/site';
 
-const TOOLTIPS = {
-  originalPower: "Legacy content published prior to Ultimate Spheres of Power.",
-  ultimate: "Content introduced or updated in Ultimate Spheres of Power.",
-  originalStatic: "There hasn't been an \"ultimate\" remaster for these systems, so their original content is always enabled.",
-  polished: "Diamond Recreational Studios content that improves and balances older mechanics.",
-  thirdParty: "Content created by publishers other than Drop Dead Studios or Diamond Recreational Studios.",
-  aprilFools: "Joke or non-serious content, typically published on April 1st.",
-};
-
-const PREFERENCE_SYSTEMS = Object.entries(SYSTEMS)
-  .filter(([id]) => id !== 'power')
-  .map(([id, system]) => ({ id, name: system.label, cssKey: system.cssKey }));
-
-const STANDARD_TOGGLES = [
-  { type: 'polished', label: 'Polished', tip: TOOLTIPS.polished },
-  { type: 'third-party', label: '3rd-Party', tip: TOOLTIPS.thirdParty },
-  { type: 'april-fools', label: 'April Fools', tip: TOOLTIPS.aprilFools }
-];
+const { bookMetaMap } = await resolveEntries();
+const visibleBooks = [...bookMetaMap.values()].filter(
+  (book) => !book.staged && isVisiblePublisherBook(book),
+);
+const publishers = groupByPublisher(visibleBooks).map((group) => ({
+  name: group.name,
+  slug: publisherSlug(group.name),
+}));
 ---
 <WikiPage
   title="Preferences — Spheres Wiki"
-  description="Configure local viewing and content-filtering preferences for Spheres Wiki."
+  description="Configure local reading display, publisher filters, and ruleset preferences for Spheres Wiki."
   activeNamespace=""
   pagefindIgnore={true}
 >
-
   <Breadcrumb crumbs={[
     { label: "Home", href: url("/") },
     { label: "Preferences" },
   ]} />
 
-  <h1 class="page-title">Preferences</h1>
-  <p class="page-subtitle">Configure site-wide options and viewing preferences.</p>
-  <hr class="page-title-rule" />
+  <div class="pref-page" data-preferences-page>
+    <h1 class="page-title">Preferences</h1>
+    <p class="page-subtitle">Configure reading display, publishers, and ruleset options.</p>
+    <hr class="page-title-rule" />
 
-  <div class="entry-description" style="margin-bottom: 24px;">
-    <h4>Content Filters</h4>
-    <p>Choose which types of rules, talents, and classes you want to see. Content that is toggled off is hidden across search, feat catalogs, tag pages, and sphere listings. Built-in and unattributed core rules always remain visible.</p>
-  </div>
+    <section class="pref-section" aria-labelledby="pref-heading-display">
+      <SectionHeading id="pref-heading-display" label="Display" level="eyebrow" size="md" />
 
-  <div class="master-toggles-bar">
-    <div class="master-toggles-title eyebrow">Global Filters:</div>
-    <div class="master-toggles-switches">
-      {STANDARD_TOGGLES.map(t => (
-        <button class="pref-toggle compact" data-master={t.type} role="switch" aria-checked="true">
-          <span class="pref-toggle-label">{t.label}</span>
-          <div class="pref-toggle-track"><div class="pref-toggle-thumb"></div></div>
-        </button>
-      ))}
-    </div>
-    <button class="reset-btn btn" id="resetPrefsBtn">Restore Defaults</button>
-  </div>
-
-  <div class="intro-cards pref-grid" data-pref-systems={JSON.stringify(Object.keys(SYSTEMS))}>
-    <div class="intro-card power">
-      <div class="intro-card-body">
-        <div class="intro-card-name">Spheres of Power</div>
-        <div class="pref-toggles">
-          <div class="segmented-control" id="powerVersionControl" data-state="ultimate">
-            <div class="segmented-slider"></div>
-            <button class="segment-btn" data-val="power-original">
-              Original
-              <InfoTooltip text={TOOLTIPS.originalPower} />
-            </button>
-            <button class="segment-btn active" data-val="power-ultimate">
-              Ultimate
-              <InfoTooltip text={TOOLTIPS.ultimate} />
-            </button>
+      <div class="pref-panel">
+        <div class="pref-row">
+          <div class="pref-row-copy">
+            <span class="pref-label">Color Theme</span>
+            <p class="pref-desc">Choose between the parchment daylight, sepia dark parchment, and cool navy night palettes.</p>
           </div>
-          {STANDARD_TOGGLES.map(t => (
-            <button class="pref-toggle" data-pref={`power-${t.type}`} role="switch" aria-checked="true">
-              <div class="pref-toggle-label-wrap">
-                <span class="pref-toggle-label">{t.label}</span>
-                <InfoTooltip text={t.tip} />
-              </div>
-              <div class="pref-toggle-track"><div class="pref-toggle-thumb"></div></div>
-            </button>
+          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Color Theme">
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-theme" value="light" checked />
+              <span>Light</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-theme" value="dark-parchment" />
+              <span>Dark Parchment</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-theme" value="dark-night" />
+              <span>Dark Night</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pref-row pref-row--stack">
+          <div class="pref-row-head">
+            <div class="pref-row-copy">
+              <span class="pref-label">Reading Text &amp; Card Size</span>
+              <p class="pref-desc">Scale entry cards, headings, and body prose from 85% to 125% while keeping sidebars and headers fixed.</p>
+            </div>
+            <div class="pref-stepper" role="group" aria-label="Reading text and card size">
+              <button
+                type="button"
+                id="pref-scale-down"
+                class="btn pref-scale-btn"
+                aria-label="Decrease reading text and card size"
+              >−</button>
+              <span id="pref-scale-value" class="pref-scale-value" aria-live="polite">100%</span>
+              <button
+                type="button"
+                id="pref-scale-up"
+                class="btn pref-scale-btn"
+                aria-label="Increase reading text and card size"
+              >+</button>
+            </div>
+          </div>
+
+          <div class="pref-preview-card" aria-label="Live reading size preview">
+            <div class="pref-preview-header">
+              <span class="pref-preview-title">Sample Talent</span>
+              <span class="pref-preview-source">Core Reference</span>
+            </div>
+            <div class="entry-description pref-preview-body">
+              <p>Talents, class features, and article prose adjust to this scale across the wiki while navigation chrome remains steady.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pref-section" aria-labelledby="pref-heading-publishers">
+      <SectionHeading id="pref-heading-publishers" label="Publishers" level="eyebrow" size="md" />
+
+      <div class="pref-panel">
+        <div class="pref-section-bar">
+          <p class="pref-desc">Choose which publishers appear across search, feat catalogs, tag indexes, and sphere listings. Built-in and core Pathfinder rules always remain visible.</p>
+          <div class="pref-actions">
+            <button type="button" id="pref-publishers-show-all" class="btn">Show all</button>
+            <button type="button" id="pref-publishers-hide-all" class="btn">Hide all</button>
+          </div>
+        </div>
+
+        <div class="pref-check-list" role="group" aria-label="Visible publishers">
+          {publishers.map((pub) => (
+            <label class="pref-check-row">
+              <input
+                type="checkbox"
+                data-pref-publisher={pub.slug}
+                value={pub.slug}
+                checked
+              />
+              <span class="pref-check-title">{pub.name}</span>
+            </label>
           ))}
         </div>
       </div>
-    </div>
+    </section>
 
-    {PREFERENCE_SYSTEMS.map(sys => (
-      <div class={`intro-card ${sys.cssKey}`}>
-        <div class="intro-card-body">
-          <div class="intro-card-name">{sys.name}</div>
-          <div class="pref-toggles">
-            <button class="pref-toggle disabled-action active" role="switch" aria-checked="true" aria-disabled="true" tabindex="-1">
-              <div class="pref-toggle-label-wrap">
-                <span class="pref-toggle-label">Original</span>
-                <InfoTooltip text={TOOLTIPS.originalStatic} />
-              </div>
-              <div class="pref-toggle-track"><div class="pref-toggle-thumb"></div></div>
-            </button>
-            {STANDARD_TOGGLES.map(t => (
-              <button class="pref-toggle" data-pref={`${sys.id}-${t.type}`} role="switch" aria-checked="true">
-                <div class="pref-toggle-label-wrap">
-                  <span class="pref-toggle-label">{t.label}</span>
-                  <InfoTooltip text={t.tip} />
-                </div>
-                <div class="pref-toggle-track"><div class="pref-toggle-thumb"></div></div>
-              </button>
-            ))}
+    <section class="pref-section" aria-labelledby="pref-heading-rules">
+      <SectionHeading id="pref-heading-rules" label="Rules & Editions" level="eyebrow" size="md" />
+
+      <div class="pref-panel">
+        <div class="pref-row">
+          <div class="pref-row-copy">
+            <span class="pref-label">Spheres of Power Edition</span>
+            <p class="pref-desc">Display Ultimate Spheres of Power by default, or include legacy original-edition rules when available.</p>
+          </div>
+          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Spheres of Power Edition">
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-power-edition" value="ultimate" checked />
+              <span>Ultimate</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-power-edition" value="original" />
+              <span>Original</span>
+            </label>
           </div>
         </div>
-      </div>
-    ))}
-  </div>
 
+        <label class="pref-check-row pref-check-row--standalone">
+          <input type="checkbox" id="pref-show-april-fools" checked />
+          <span class="pref-check-content">
+            <span class="pref-check-title">Show April Fools content</span>
+            <span class="pref-desc">Include joke and seasonal supplements published on April 1st.</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <div class="pref-footer">
+      <button type="button" id="resetPrefsBtn" class="btn">Restore Defaults</button>
+      <p class="pref-footer-note">
+        Preferences save locally in your browser (color theme is preserved on reset). <a href={url("/privacy/")}>Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
 </WikiPage>
 
+<script>
+  import "@/lib/preferencesPageClient";
+</script>
+
 <style>
-  .pref-toggle-label-wrap {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  .pref-page {
+    max-width: 820px;
   }
 
+  .pref-section {
+    margin-top: var(--sp-6);
+  }
 
-
-  .master-toggles-bar {
-    --clr-ns: var(--clr-brand);
+  .pref-panel {
     background: var(--clr-bg);
     border: 1px solid var(--clr-border);
-    border-top: 2.5px solid var(--clr-brand);
-    border-radius: 0 0 var(--radius) var(--radius);
-    padding: 8px 16px;
-    margin-top: -8px;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .master-toggles-title {
-    font-size: var(--fs-sm);
-    color: var(--clr-text);
-  }
-  .master-toggles-switches {
-    display: flex;
-    gap: 12px;
-    flex: 1;
-    flex-wrap: wrap;
-  }
-  .pref-toggle.compact {
-    padding: 6px 12px;
-    width: auto;
-    gap: 12px;
-  }
-
-  .pref-grid {
-    margin-bottom: 16px;
-  }
-
-  .pref-grid .intro-card {
-    transition: none; /* disable lift effect since they are not links */
-    overflow: visible;
-  }
-
-  .pref-grid .intro-card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .pref-grid .intro-card-body {
-    padding: 10px 10px 12px;
-  }
-
-  .pref-grid .intro-card-name {
-    font-size: var(--fs-sm);
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-bottom: 1px solid var(--clr-border);
-    padding-bottom: 6px;
-  }
-
-  .pref-toggles {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-
-  .segmented-control {
-    display: flex;
-    background: color-mix(in srgb, var(--clr-text) 10%, var(--clr-surface));
-    border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-    padding: 4px;
-    position: relative;
-    width: 100%;
-  }
-  .segment-btn {
-    flex: 1;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 12px;
-    font-family: var(--font-display);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--clr-text);
-    opacity: 0.6;
-    background: transparent;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: color 0.3s ease, opacity 0.3s ease;
-    z-index: 1;
-    outline: none;
-  }
-  .segment-btn:focus-visible {
-    outline: 2px solid var(--clr-ns);
-  }
-  .segment-btn:hover {
-    opacity: 1;
-  }
-  .segment-btn.active {
-    color: #fff;
-    opacity: 1;
-  }
-  :global(.segment-btn.active) :global(.info-tooltip .info-icon) {
-    color: #fff;
-    opacity: 0.8;
-  }
-  :global(.segment-btn.active) :global(.info-tooltip:hover .info-icon) {
-    color: #fff;
-    opacity: 1;
-  }
-  .segmented-slider {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc(50% - 4px);
-    background: var(--clr-ns);
-    border-radius: 8px;
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    z-index: 0;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--clr-ns) 30%, transparent);
-  }
-  .segmented-control[data-state="ultimate"] .segmented-slider {
-    transform: translateX(100%);
   }
 
-
-  .pref-toggle {
+  .pref-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    padding: 8px 12px;
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-    user-select: none;
-    font-family: inherit;
-    color: var(--clr-text);
-    appearance: none;
-    outline: none;
+    gap: var(--sp-4);
+    padding: var(--sp-4);
   }
 
-  .pref-toggle:hover:not(.disabled-action) {
-    border-color: color-mix(in srgb, var(--clr-ns) 40%, var(--clr-border));
-    background: color-mix(in srgb, var(--clr-ns) 5%, var(--clr-surface));
+  .pref-row + .pref-row,
+  .pref-row + .pref-check-row {
+    border-top: 1px solid var(--clr-border);
   }
 
-  .pref-toggle:focus-visible {
-    outline: 2px solid var(--clr-ns);
-    outline-offset: 2px;
+  .pref-row--stack {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .pref-toggle-label {
+  .pref-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+
+  .pref-row-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .pref-label,
+  .pref-check-title {
     font-family: var(--font-display);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--clr-text);
   }
 
-  .pref-toggle-track {
-    position: relative;
-    width: 36px;
-    height: 20px;
-    background: color-mix(in srgb, var(--clr-text) 25%, var(--clr-surface));
-    border-radius: 20px;
-    transition: background 0.3s ease;
+  .pref-desc {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    line-height: 1.45;
+  }
+
+  .pref-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
     flex-shrink: 0;
-    box-shadow: inset 0 1px 4px rgba(0,0,0,0.15);
   }
 
-  .pref-toggle-thumb {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 16px;
-    height: 16px;
-    background: #fff;
-    border-radius: 50%;
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  .pref-scale-btn {
+    min-width: 36px;
+    min-height: 36px;
+    justify-content: center;
+    padding: 0 var(--sp-2);
+    font-size: var(--fs-md);
+    line-height: 1;
   }
 
-  .pref-toggle.active .pref-toggle-track {
-    background: var(--clr-ns);
-  }
-
-  .pref-toggle.active .pref-toggle-thumb {
-    transform: translateX(16px);
-  }
-
-  .pref-toggle.disabled-action {
+  .pref-scale-btn[aria-disabled="true"] {
+    opacity: 0.45;
     cursor: not-allowed;
   }
 
-  .pref-toggle.disabled-action .pref-toggle-label,
-  .pref-toggle.disabled-action .pref-toggle-track {
-    opacity: 0.5;
-  }
-
-  .pref-toggle.disabled-action:hover {
-    background: var(--clr-surface);
+  .pref-scale-btn[aria-disabled="true"]:hover {
+    background: none;
+    color: var(--clr-muted);
     border-color: var(--clr-border);
   }
 
-  :global(.preload-transitions *) {
-    transition: none !important;
+  .pref-scale-value {
+    min-width: 3.25rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-text);
+  }
+
+  .pref-preview-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .pref-preview-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin-bottom: 4px;
+  }
+
+  .pref-preview-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--clr-active);
+  }
+
+  .pref-preview-source {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--clr-muted);
+  }
+
+  .pref-preview-body {
+    margin-bottom: 0;
+  }
+
+  .pref-section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--clr-border);
+  }
+
+  .pref-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .pref-check-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pref-check-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .pref-check-row + .pref-check-row {
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .pref-check-row:hover {
+    background: color-mix(in srgb, var(--clr-active) 4%, var(--clr-bg));
+  }
+
+  .pref-check-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--clr-active);
+    cursor: pointer;
+  }
+
+  .pref-check-row--standalone {
+    align-items: flex-start;
+  }
+
+  .pref-check-row--standalone input[type="checkbox"] {
+    margin-top: 3px;
+  }
+
+  .pref-check-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pref-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .pref-footer-note {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+  }
+
+  .pref-footer-note a {
+    color: var(--clr-active);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .pref-row,
+    .pref-row-head,
+    .pref-section-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-3);
+    }
+
+    .pref-segmented {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .pref-segmented .sphere-seg-option {
+      flex: 1 1 auto;
+    }
+
+    .pref-segmented .sphere-seg-option > span {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+    }
+
+    .pref-scale-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .pref-check-row {
+      min-height: 44px;
+    }
+
+    .pref-actions .btn,
+    .pref-footer .btn {
+      min-height: 44px;
+    }
   }
 </style>
-
-<script>
-  import {
-    buildDefaultPreferences,
-    PREF_STORAGE_PREFIX,
-    readPreferences,
-    STANDARD_PREF_KINDS,
-  } from "@/lib/contentPreferences";
-
-  /**
-   * LOCALSTORAGE INVENTORY
-   * Key: pref:power-original
-   * Purpose: Tracks whether "Original" power content is enabled.
-   * Retention: Indefinite
-   * Deletion Path: "Restore Defaults" button on this page.
-   *
-   * Key: pref:power-ultimate
-   * Purpose: Tracks whether "Ultimate" power content is enabled.
-   * Retention: Indefinite
-   * Deletion Path: "Restore Defaults" button on this page.
-   *
-   * Key: pref:<system>-polished, pref:<system>-third-party, pref:<system>-april-fools
-   * Purpose: Filters Polished (DRS), Third-Party, and April Fools content across search and lists per system.
-   * Retention: Indefinite
-   * Deletion Path: "Restore Defaults" button on this page.
-   */
-  let cleanupPreferencesPage = () => {};
-  document.addEventListener('astro:before-swap', () => {
-    cleanupPreferencesPage();
-    cleanupPreferencesPage = () => {};
-  });
-
-  document.addEventListener('astro:page-load', () => {
-    cleanupPreferencesPage();
-    const systemIds = JSON.parse(
-      document.querySelector<HTMLElement>('[data-pref-systems]')?.dataset.prefSystems ?? '[]',
-    ) as string[];
-    const defaultPrefs = buildDefaultPreferences(systemIds);
-    let currentPrefs = readPreferences(localStorage, systemIds);
-
-    const buttons = document.querySelectorAll('.pref-toggle');
-    if (!buttons.length) {
-      cleanupPreferencesPage = () => {};
-      return;
-    } // Exit if not on the preferences page
-
-    const controller = new AbortController();
-    const { signal } = controller;
-    const animationFrames: number[] = [];
-    cleanupPreferencesPage = () => {
-      controller.abort();
-      animationFrames.forEach(cancelAnimationFrame);
-    };
-
-    function renderState() {
-      buttons.forEach(btn => {
-        const pref = btn.getAttribute('data-pref');
-        if (!pref) return;
-
-        // Visual state
-        if (currentPrefs[pref]) {
-          btn.classList.add('active');
-          btn.setAttribute('aria-checked', 'true');
-        } else {
-          btn.classList.remove('active');
-          btn.setAttribute('aria-checked', 'false');
-        }
-
-
-        if (pref === 'power-ultimate' && currentPrefs['power-ultimate'] && !currentPrefs['power-original']) {
-          btn.classList.add('disabled-action');
-        }
-      });
-      updateMasterStates();
-      const powerSegControl = document.getElementById('powerVersionControl');
-      if (powerSegControl) {
-        const powerSegBtns = powerSegControl.querySelectorAll('.segment-btn');
-        if (currentPrefs['power-ultimate']) {
-          powerSegControl.setAttribute('data-state', 'ultimate');
-          powerSegBtns[0].classList.remove('active');
-          powerSegBtns[1].classList.add('active');
-        } else {
-          powerSegControl.setAttribute('data-state', 'original');
-          powerSegBtns[0].classList.add('active');
-          powerSegBtns[1].classList.remove('active');
-        }
-      }
-
-    }
-
-    function updateMasterStates() {
-      STANDARD_PREF_KINDS.forEach(group => {
-        const keys = systemIds.map(s => s + '-' + group);
-        const allOn = keys.every(k => currentPrefs[k]);
-        const masterBtn = document.querySelector('.pref-toggle[data-master="' + group + '"]');
-        if (!masterBtn) return;
-        if (allOn) {
-          masterBtn.classList.add('active');
-          masterBtn.setAttribute('aria-checked', 'true');
-        } else {
-          masterBtn.classList.remove('active');
-          masterBtn.setAttribute('aria-checked', 'false');
-        }
-      });
-    }
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pref = btn.getAttribute('data-pref');
-        if (!pref) return;
-
-
-
-        // Toggle state
-        currentPrefs[pref] = !currentPrefs[pref];
-        localStorage.setItem(PREF_STORAGE_PREFIX + pref, String(currentPrefs[pref]));
-
-        renderState();
-      }, { signal });
-    });
-
-    // Reset button logic
-    const resetBtn = document.getElementById('resetPrefsBtn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        Object.keys(defaultPrefs).forEach(key => {
-          localStorage.removeItem(PREF_STORAGE_PREFIX + key);
-        });
-        currentPrefs = { ...defaultPrefs };
-        renderState();
-      }, { signal });
-    }
-
-    const masterToggles = document.querySelectorAll('.pref-toggle[data-master]');
-    masterToggles.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const group = btn.getAttribute('data-master');
-        const keys = systemIds.map(s => s + '-' + group);
-        const allOn = keys.every(k => currentPrefs[k]);
-        const newState = !allOn;
-        keys.forEach(k => {
-          currentPrefs[k] = newState;
-          localStorage.setItem(PREF_STORAGE_PREFIX + k, String(newState));
-        });
-        renderState();
-      }, { signal });
-    });
-
-
-    const powerSegControl = document.getElementById('powerVersionControl');
-    if (powerSegControl) {
-      const powerSegBtns = powerSegControl.querySelectorAll('.segment-btn');
-      powerSegBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-val');
-          if (val === 'power-original') {
-            currentPrefs['power-original'] = true;
-            currentPrefs['power-ultimate'] = false;
-          } else {
-            currentPrefs['power-original'] = false;
-            currentPrefs['power-ultimate'] = true;
-          }
-          localStorage.setItem(`${PREF_STORAGE_PREFIX}power-original`, String(currentPrefs['power-original']));
-          localStorage.setItem(`${PREF_STORAGE_PREFIX}power-ultimate`, String(currentPrefs['power-ultimate']));
-          renderState();
-        }, { signal });
-      });
-    }
-
-
-    // Initial render
-    document.body.classList.add('preload-transitions');
-    renderState();
-
-    // Force a reflow, then remove the class to re-enable transitions
-    animationFrames.push(requestAnimationFrame(() => {
-      animationFrames.push(requestAnimationFrame(() => {
-        if (signal.aborted) return;
-        document.body.classList.remove('preload-transitions');
-      }));
-    }));
-  });
-</script>

@@ -2,7 +2,6 @@
 id: vitalized-fervency
 name: Vitalized Fervency
 tags:
-  - 3pp
   - champion
 tier: feat
 summary: "Spend a spell point to apply a (Vitality) talent when granting temporary hit points with combat or skill sphere abilities."

@@ -2,7 +2,6 @@
 id: network-of-bonds
 name: Network of Bonds
 tags:
-  - 3pp
   - drawback
 tier: feat
 summary: "Select an additional creature as your bonded creature."

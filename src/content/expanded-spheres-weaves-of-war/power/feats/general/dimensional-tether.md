@@ -2,7 +2,6 @@
 id: dimensional-tether
 name: Dimensional Tether
 tags:
-  - 3pp
   - general
 tier: feat
 summary: "Creatures affected by your energy tether or hardened bond must succeed at a magical skill check against you to teleport or cross planes."
