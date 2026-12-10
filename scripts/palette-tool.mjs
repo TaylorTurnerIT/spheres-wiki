@@ -113,12 +113,11 @@ function printOutput(data, asJson, formatText) {
   console.log(asJson ? JSON.stringify(data, null, 2) : formatText());
 }
 
-function auditSingleTheme(cssText, themeName, themes, tierMixes) {
-  const tokens = themes[themeName];
+function auditSingleTheme(cssText, themeName, parsed) {
+  const tokens = parsed.themes[themeName];
   if (!tokens) {
     throw new Error(`Unknown theme: ${themeName}`);
   }
-  const isDark = themeName !== "light";
   const rows = AUDIT_ACCENTS.map((accent) => {
     const context = buildEvaluationContext(cssText, {
       theme: themeName,
@@ -130,7 +129,11 @@ function auditSingleTheme(cssText, themeName, themes, tierMixes) {
   return {
     theme: themeName,
     rows,
-    summary: auditThemePalette(tokens, isDark, tierMixes),
+    summary: auditThemePalette(
+      tokens,
+      Boolean(parsed.isDark[themeName]),
+      parsed.tierMixes,
+    ),
   };
 }
 
@@ -192,11 +195,11 @@ function runAudit(args) {
     return;
   }
   const cssText = loadGlobalCss();
-  const { themes, tierMixes } = parseThemePalettes(cssText);
+  const parsed = parseThemePalettes(cssText);
   const themeNames =
-    values.theme === "all" ? Object.keys(themes) : [values.theme];
+    values.theme === "all" ? Object.keys(parsed.themes) : [values.theme];
   const reports = themeNames.map((name) =>
-    auditSingleTheme(cssText, name, themes, tierMixes),
+    auditSingleTheme(cssText, name, parsed),
   );
   printOutput(reports, values.json, () =>
     reports.map(formatAuditSection).join("\n"),

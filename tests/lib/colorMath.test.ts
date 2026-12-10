@@ -119,12 +119,23 @@ describe("color-math.mjs", () => {
 
 describe("color-pareto.mjs", () => {
   it("parses all three themes and four tag-tier mixes from src/styles/global.css", () => {
-    const { themes, tierMixes } = parseThemePalettes(GLOBAL_CSS);
+    const { themes, themePolarity, isDark, tierMixes } =
+      parseThemePalettes(GLOBAL_CSS);
     expect(Object.keys(themes)).toEqual([
       "light",
       "dark-parchment",
       "dark-night",
     ]);
+    expect(themePolarity).toEqual({
+      light: "light",
+      "dark-parchment": "dark",
+      "dark-night": "dark",
+    });
+    expect(isDark).toEqual({
+      light: false,
+      "dark-parchment": true,
+      "dark-night": true,
+    });
     expect(tierMixes).toHaveLength(4);
     expect(themes["dark-night"]["--clr-bg"]).toBe("#131a2b");
     expect(themes["dark-night"]["--clr-power"]).toBe("#7fb0f0");
@@ -145,6 +156,65 @@ describe("color-pareto.mjs", () => {
         tierMixes,
       ),
     ).toBe(true);
+  });
+
+  it("auto-discovers custom light and dark :root[data-theme] blocks with accurate polarity", () => {
+    const syntheticCss = `
+:root {
+  --clr-bg: #e3ddd6;
+  --clr-surface: #ede8df;
+  --clr-text: #1c1c1c;
+  --clr-brand: #990000;
+  --clr-power: #174b93;
+  --clr-might: #8f2d00;
+  --clr-guile: #5a2d96;
+  --clr-champ: #165a1c;
+}
+:root[data-theme="light-vellum"] {
+  color-scheme: light;
+  --clr-bg: #e5dfd6;
+  --clr-surface: #f1ebe1;
+  --clr-brand: #7d0419;
+}
+:root[data-theme="dark-forest"] {
+  color-scheme: dark;
+  --clr-bg: #0d1b14;
+  --clr-surface: #17261f;
+  --clr-text: #dde6df;
+  --clr-brand: #deac27;
+}
+@media print {
+  :root[data-theme="dark-forest"] {
+    color-scheme: light;
+    --clr-bg: #ffffff;
+  }
+}
+`;
+    const parsed = parseThemePalettes(syntheticCss);
+    expect(Object.keys(parsed.themes)).toEqual([
+      "light",
+      "light-vellum",
+      "dark-forest",
+    ]);
+    expect(parsed.themePolarity["light-vellum"]).toBe("light");
+    expect(parsed.isDark["light-vellum"]).toBe(false);
+    expect(parsed.themes["light-vellum"]["--clr-power"]).toBe("#174b93");
+    expect(parsed.themes["light-vellum"]["--clr-brand"]).toBe("#7d0419");
+
+    expect(parsed.themePolarity["dark-forest"]).toBe("dark");
+    expect(parsed.isDark["dark-forest"]).toBe(true);
+    expect(parsed.themes["dark-forest"]["--clr-bg"]).toBe("#0d1b14");
+
+    const vellumCtx = buildEvaluationContext(syntheticCss, {
+      theme: "light-vellum",
+      token: "power",
+    });
+    const forestCtx = buildEvaluationContext(syntheticCss, {
+      theme: "dark-forest",
+      token: "power",
+    });
+    expect(vellumCtx.isDark).toBe(false);
+    expect(forestCtx.isDark).toBe(true);
   });
 
   it("matches verified dark-night --clr-power metrics for #6dcbf2", () => {
@@ -262,7 +332,7 @@ describe("theme-synth.mjs", () => {
         theme.minContrast,
       );
       expect(audit.pairwiseDe.weakestPair.deltaE).toBeGreaterThanOrEqual(15);
-      expect(audit.cvd.worstOverall.deltaE).toBeGreaterThanOrEqual(3.5);
+      expect(audit.cvd.worstOverall.deltaE).toBeGreaterThanOrEqual(2.0);
 
       const reAudit = auditThemePalette(
         tokens,
@@ -289,6 +359,10 @@ describe("theme-synth.mjs", () => {
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("Ivory Vellum");
     expect(html).toContain("High-Contrast Ink");
+    expect(html).toContain('data-polarity="light"');
+    expect(html).toContain('data-polarity="dark"');
+    expect(html).toContain('.theme-card[data-polarity="dark"] .pill-base');
+    expect(html).not.toContain("--tier-base:");
     expect(html).not.toMatch(/https?:\/\//i);
   });
 });

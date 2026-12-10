@@ -27,11 +27,8 @@ export const AUDIT_ACCENTS = [
 ];
 export const CVD_TYPES = Object.keys(CVD_MATRICES);
 
-const THEME_SELECTORS = {
-  light: /^:root \{([^}]*)\}/m,
-  "dark-parchment": /^:root\[data-theme="dark-parchment"\] \{([^}]*)\}/m,
-  "dark-night": /^:root\[data-theme="dark-night"\] \{([^}]*)\}/m,
-};
+const ROOT_BLOCK_REGEX = /^:root \{([^}]*)\}/m;
+const DATA_THEME_BLOCK_REGEX = /^:root\[data-theme="([^"]+)"\] \{([^}]*)\}/gm;
 
 const DEFAULT_SWEEP_BOUNDS = {
   hueMin: 0,
@@ -49,14 +46,42 @@ function normalizeTokenName(token) {
   return token.replace(/^--clr-/, "");
 }
 
-function extractHexTokens(css, selector) {
-  const block = css.match(selector)?.[1] ?? "";
+function extractHexTokensFromBlock(block) {
   return Object.fromEntries(
     [...block.matchAll(/(--clr-[\w-]+):\s*(#[0-9a-f]{3,6});/gi)].map((m) => [
       m[1],
       m[2].toLowerCase(),
     ]),
   );
+}
+
+function detectBlockPolarity(block, fallback) {
+  const match = block.match(/color-scheme:\s*(dark|light)\b/i);
+  return match ? match[1].toLowerCase() : fallback;
+}
+
+function mergeThemeBlock(themes, themePolarity, lightTokens, id, body) {
+  const base = themes[id] ?? lightTokens;
+  themes[id] = { ...base, ...extractHexTokensFromBlock(body) };
+  themePolarity[id] = detectBlockPolarity(body, themePolarity[id] ?? "light");
+}
+
+function parseRootThemeBlocks(css) {
+  const rootBody = css.match(ROOT_BLOCK_REGEX)?.[1] ?? "";
+  const lightTokens = extractHexTokensFromBlock(rootBody);
+  /** @type {Record<string, Record<string, string>>} */
+  const themes = { light: lightTokens };
+  /** @type {Record<string, string>} */
+  const themePolarity = {
+    light: detectBlockPolarity(rootBody, "light"),
+  };
+  for (const [, id, body] of css.matchAll(DATA_THEME_BLOCK_REGEX)) {
+    mergeThemeBlock(themes, themePolarity, lightTokens, id, body);
+  }
+  const isDark = Object.fromEntries(
+    Object.entries(themePolarity).map(([id, pol]) => [id, pol === "dark"]),
+  );
+  return { themes, themePolarity, isDark };
 }
 
 function parseTierMixes(flatCss) {
@@ -70,24 +95,14 @@ function parseTierMixes(flatCss) {
 }
 
 /**
- * Parse theme palettes and tag-tier color-mix definitions directly from global.css.
+ * Parse all top-level theme palettes, their light/dark polarity, and tag-tier
+ * color-mix definitions directly from global.css.
  */
 export function parseThemePalettes(cssText) {
   const css = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
   const flatCss = css.replace(/\s+/g, " ").replace(/\( /g, "(");
-  const light = extractHexTokens(css, THEME_SELECTORS.light);
-  const themes = {
-    light,
-    "dark-parchment": {
-      ...light,
-      ...extractHexTokens(css, THEME_SELECTORS["dark-parchment"]),
-    },
-    "dark-night": {
-      ...light,
-      ...extractHexTokens(css, THEME_SELECTORS["dark-night"]),
-    },
-  };
-  return { themes, tierMixes: parseTierMixes(flatCss) };
+  const { themes, themePolarity, isDark } = parseRootThemeBlocks(css);
+  return { themes, themePolarity, isDark, tierMixes: parseTierMixes(flatCss) };
 }
 
 function resolveTierOtherRgb(other, tokens) {
@@ -207,7 +222,7 @@ export function buildEvaluationContext(cssText, options = {}) {
     siblings = undefined,
     minContrast = 4.5,
   } = options;
-  const { themes, tierMixes } = parseThemePalettes(cssText);
+  const { themes, isDark, tierMixes } = parseThemePalettes(cssText);
   const tokens = resolveThemeOrThrow(themes, theme);
   const tokenName = normalizeTokenName(token);
   const siblingList = (siblings ?? defaultSiblingsFor(tokenName)).map(
@@ -232,7 +247,7 @@ export function buildEvaluationContext(cssText, options = {}) {
     theme,
     token: tokenName,
     tokens,
-    isDark: theme !== "light",
+    isDark: Boolean(isDark[theme]),
     tierMixes,
     minContrast,
     siblings: siblingList,
