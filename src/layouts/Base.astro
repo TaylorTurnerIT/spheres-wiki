@@ -1,5 +1,14 @@
 ---
 import { url } from "@/lib/url";
+import {
+  CUSTOM_THEME_STORAGE_KEY,
+  DARK_THEMES,
+  DEFAULT_DARK_THEME,
+  DEFAULT_LIGHT_THEME,
+  LIGHT_THEMES,
+  THEME_STORAGE_KEY,
+  THEME_TOKEN_KEYS,
+} from "@/config/themes";
 import { ClientRouter } from 'astro:transitions';
 import SVGSprite from '@/components/SVGSprite.astro';
 import SphereIconTemplates from '@/components/SphereIconTemplates.astro';
@@ -30,6 +39,8 @@ const {
 const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
 const canonicalPathname = canonicalPath ? url(canonicalPath) : Astro.url.pathname;
 const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
+const darkThemeIds = DARK_THEMES.map((theme) => theme.id);
+const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
 ---
 <!doctype html>
 <html lang="en">
@@ -59,13 +70,102 @@ const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
     <style is:inline>
       .scroll-restoring { opacity: 0; }
     </style>
-    <script is:inline>
-      try {
-        var storedTheme = localStorage.getItem('spheres-wiki-theme');
-        if (storedTheme === 'dark-parchment' || storedTheme === 'dark-night' || storedTheme === 'light') {
-          document.documentElement.dataset.theme = storedTheme;
+    <script
+      is:inline
+      define:vars={{
+        darkThemeIds,
+        lightThemeIds,
+        themeStorageKey: THEME_STORAGE_KEY,
+        customThemeStorageKey: CUSTOM_THEME_STORAGE_KEY,
+        defaultLightTheme: DEFAULT_LIGHT_THEME,
+        defaultDarkTheme: DEFAULT_DARK_THEME,
+        themeTokenKeys: THEME_TOKEN_KEYS,
+      }}
+    >
+      var strictHexRe = /^#[0-9a-f]{6}$/i;
+      var darkIdSet = new Set(darkThemeIds);
+      var lightIdSet = new Set(lightThemeIds);
+      function clearInlineTheme(root) {
+        root.style.removeProperty('color-scheme');
+        for (var i = 0; i < themeTokenKeys.length; i++) {
+          root.style.removeProperty(themeTokenKeys[i]);
         }
-      } catch {}
+      }
+      function readValidCustomTheme() {
+        try {
+          var raw = localStorage.getItem(customThemeStorageKey);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (
+            !parsed ||
+            typeof parsed !== 'object' ||
+            parsed.version !== 1 ||
+            typeof parsed.name !== 'string' ||
+            !parsed.name.trim() ||
+            (parsed.polarity !== 'light' && parsed.polarity !== 'dark') ||
+            !parsed.tokens ||
+            typeof parsed.tokens !== 'object'
+          ) {
+            return null;
+          }
+          var cleanTokens = {};
+          for (var i = 0; i < themeTokenKeys.length; i++) {
+            var key = themeTokenKeys[i];
+            var val = parsed.tokens[key];
+            if (typeof val !== 'string' || !strictHexRe.test(val.trim())) {
+              return null;
+            }
+            cleanTokens[key] = val.trim().toLowerCase();
+          }
+          return { polarity: parsed.polarity, tokens: cleanTokens };
+        } catch {
+          return null;
+        }
+      }
+      function applyStoredTheme() {
+        try {
+          var root = document.documentElement;
+          var stored = localStorage.getItem(themeStorageKey);
+          var trimmed = typeof stored === 'string' ? stored.trim() : '';
+          var prefersDark = !!(
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          );
+          if (trimmed === 'custom') {
+            var custom = readValidCustomTheme();
+            if (custom) {
+              root.dataset.theme = 'custom';
+              root.dataset.polarity = custom.polarity;
+              root.style.colorScheme = custom.polarity;
+              for (var i = 0; i < themeTokenKeys.length; i++) {
+                var key = themeTokenKeys[i];
+                root.style.setProperty(key, custom.tokens[key]);
+              }
+              return;
+            }
+          }
+          if (trimmed && darkIdSet.has(trimmed)) {
+            root.dataset.theme = trimmed;
+            root.dataset.polarity = 'dark';
+            clearInlineTheme(root);
+            return;
+          }
+          if (trimmed && lightIdSet.has(trimmed)) {
+            root.dataset.theme = trimmed;
+            root.dataset.polarity = 'light';
+            clearInlineTheme(root);
+            return;
+          }
+          root.dataset.theme = prefersDark ? defaultDarkTheme : defaultLightTheme;
+          root.dataset.polarity = prefersDark ? 'dark' : 'light';
+          clearInlineTheme(root);
+        } catch {}
+      }
+      applyStoredTheme();
+      if (!window.__spheresThemeBootstrapRuntime) {
+        window.__spheresThemeBootstrapRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredTheme);
+      }
       function applyStoredContentScale() {
         try {
           var rawScale = localStorage.getItem('pref:content-scale');

@@ -1,3 +1,4 @@
+import { THEME_BY_ID } from "@/config/themes";
 import {
   CONTENT_SCALE_STEPS,
   type ContentPreferences,
@@ -7,19 +8,37 @@ import {
   resetAllPreferences,
   savePreferences,
 } from "@/lib/contentPreferences";
+import {
+  applyThemeToDocument,
+  readSavedCustomTheme,
+  readSavedThemePreference,
+  resolveThemeMode,
+  saveThemePreference,
+} from "@/lib/themeRuntime";
 
-const THEME_STORAGE_KEY = "spheres-wiki-theme";
-const VALID_THEMES = new Set(["light", "dark-parchment", "dark-night"]);
+function prefersDarkMode(): boolean {
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+}
+
+function isSelectableTheme(value: string): boolean {
+  return (
+    value === "system" ||
+    value === "custom" ||
+    Object.hasOwn(THEME_BY_ID, value)
+  );
+}
 
 function getStoredTheme(): string {
-  try {
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored && VALID_THEMES.has(stored)) return stored;
-  } catch {
-    // Ignore storage access failures.
+  const stored = readSavedThemePreference();
+  const customRecord = readSavedCustomTheme();
+  if (stored && isSelectableTheme(stored)) {
+    return resolveThemeMode(stored, prefersDarkMode(), customRecord).themeId;
   }
   const current = document.documentElement.dataset.theme;
-  return current && VALID_THEMES.has(current) ? current : "light";
+  if (current && isSelectableTheme(current)) {
+    return current;
+  }
+  return resolveThemeMode(null, prefersDarkMode(), customRecord).themeId;
 }
 
 function applyContentScaleToDocument(scale: number): number {
@@ -142,7 +161,7 @@ export function initPreferencesPage(): () => void {
     radio.addEventListener(
       "change",
       () => {
-        if (!radio.checked || !VALID_THEMES.has(radio.value)) return;
+        if (!radio.checked || !isSelectableTheme(radio.value)) return;
         const theme = radio.value;
         const event = new CustomEvent("spheres:theme-change", {
           detail: { theme },
@@ -150,12 +169,18 @@ export function initPreferencesPage(): () => void {
         });
         document.dispatchEvent(event);
         if (!event.defaultPrevented) {
-          document.documentElement.dataset.theme = theme;
-          try {
-            localStorage.setItem(THEME_STORAGE_KEY, theme);
-          } catch {
-            // Ignore storage access failures.
-          }
+          saveThemePreference(theme);
+          const customRecord = readSavedCustomTheme();
+          const selection = resolveThemeMode(
+            theme,
+            prefersDarkMode(),
+            customRecord,
+          );
+          applyThemeToDocument(
+            document.documentElement,
+            selection,
+            customRecord,
+          );
         }
       },
       { signal },

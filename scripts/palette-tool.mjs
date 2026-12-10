@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // CLI for Spheres Wiki color-science auditing, candidate evaluation,
 // OKLCH Pareto frontier sweeps, and whole-theme synthesis.
 
@@ -12,14 +12,14 @@ import {
   evaluateCandidate,
   parseThemePalettes,
   sweepAccentPareto,
-} from "./lib/color-pareto.mjs";
+} from "../src/lib/colorPareto.ts";
 import {
   auditThemePalette,
   BUILT_IN_THEME_RECIPES,
   formatThemeCss,
   renderThemePreviewHtml,
   synthesizeTheme,
-} from "./lib/theme-synth.mjs";
+} from "../src/lib/themeSynth.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GLOBAL_CSS_PATH = path.resolve(__dirname, "../src/styles/global.css");
@@ -27,11 +27,11 @@ const GLOBAL_CSS_PATH = path.resolve(__dirname, "../src/styles/global.css");
 const HELP_TEXT = `Spheres Wiki Palette Tool
 
 Usage:
-  node scripts/palette-tool.mjs <command> [options]
+  bun scripts/palette-tool.mjs <command> [options]
 
 Commands:
   audit       Audit live accent tokens in src/styles/global.css
-              [--theme <light|dark-parchment|dark-night|all>] [--json]
+              [--theme <theme-id|all>] [--json]
 
   eval        Evaluate one or more candidate hexes against live theme tokens
               --theme <theme> --token <token> [--complement <token>] [--json] <hex1> [hex2 ...]
@@ -47,7 +47,7 @@ Commands:
               --surface-hue <deg> [--surface-chroma <n>] [--bg-l <n>]
               --brand-hue <deg> [--min-contrast <n>] [--css] [--json] [--html <path>]
 
-  presets     Synthesize and display the 6 built-in starter theme recipes
+  presets     Synthesize and display the 8 built-in starter theme recipes
               [--ids <a,b,...>] [--css] [--json] [--html <path>]
 
 Examples:
