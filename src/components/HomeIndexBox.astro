@@ -1,0 +1,42 @@
+---
+/**
+ * Brand-colored card in the RefCard idiom (hairline, 3px top stripe, Cinzel
+ * header, outline CTA) listing cross-system home destinations.
+ */
+import HomeLinkIcon from "@/components/HomeLinkIcon.astro";
+import type { HomeLinkBox } from "@/lib/homeDirectory";
+import { url } from "@/lib/url";
+
+interface Props {
+  box: HomeLinkBox;
+  subtitle: string;
+}
+
+const { box, subtitle } = Astro.props;
+---
+<div class="ref-card home-brand-card">
+  <div class="ref-card-header">
+    <span class="ref-card-title">{box.title}</span>
+    <span class="ref-card-subtitle">{subtitle}</span>
+  </div>
+  <div class="ref-card-body">
+    <div class="ref-card-lists">
+      <ul class="home-index-rows">
+        {box.links.map((link) => (
+          <li>
+            <a href={url(link.href)} class="home-index-row" data-astro-prefetch="hover">
+              <span class="home-index-icon"><HomeLinkIcon icon={link.icon} /></span>
+              <span class="home-index-text">
+                <span class="home-index-name">{link.label}</span>
+                <span class="home-index-desc">{link.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="ref-card-cta">
+      <a href={url(box.cta.href)} class="ref-card-btn" data-astro-prefetch="hover">{box.cta.label} →</a>
+    </div>
+  </div>
+</div>
