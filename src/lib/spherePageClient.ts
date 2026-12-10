@@ -327,7 +327,7 @@ function applyControlsFromState(
   if (dom.bookSelect) dom.bookSelect.value = state.book;
 }
 
-function expandCollapsedAncestor(target: HTMLElement): void {
+function expandCollapsedAncestor(target: HTMLElement): boolean {
   const ownToggle = target.closest<HTMLButtonElement>(
     ".section-heading-toggle",
   );
@@ -335,17 +335,33 @@ function expandCollapsedAncestor(target: HTMLElement): void {
     const ownEntries = sectionTarget(ownToggle);
     if (ownEntries) {
       setCollapsibleState(ownToggle, ownEntries, true, ownToggle.dataset.catId);
+      return true;
     }
-    return;
+    return false;
   }
   const entries = target.closest<HTMLElement>(".section-entries");
-  if (!entries?.id.endsWith("-entries")) return;
+  if (!entries?.id.endsWith("-entries")) return false;
   const catId = entries.id.slice(0, -"-entries".length);
   const btn = document.querySelector<HTMLButtonElement>(
     `.section-heading-toggle[data-cat-id="${escapeId(catId)}"]`,
   );
   if (btn && btn.getAttribute("aria-expanded") === "false") {
     setCollapsibleState(btn, entries, true, catId);
+    return true;
+  }
+  return false;
+}
+
+function scheduleAnchorScroll(target: HTMLElement): void {
+  const scroll = () => {
+    if (target.isConnected && typeof target.scrollIntoView === "function") {
+      target.scrollIntoView({ block: "start" });
+    }
+  };
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(scroll);
+  } else {
+    scroll();
   }
 }
 
@@ -371,12 +387,20 @@ function revealAnchorById(
   if (!id) return null;
   const target = document.getElementById(id);
   if (!target) return null;
-  if (target.dataset.filterHidden === "true") onRevealFiltered?.();
-  expandCollapsedAncestor(target);
+  let expanded = false;
+  if (target.dataset.filterHidden === "true") {
+    onRevealFiltered?.();
+    expanded = true;
+  }
+  if (expandCollapsedAncestor(target)) expanded = true;
   const detailsCard = target.closest<HTMLDetailsElement>(
     "details.entry-card--collapsible",
   );
-  if (detailsCard) detailsCard.open = true;
+  if (detailsCard && !detailsCard.open) {
+    detailsCard.open = true;
+    expanded = true;
+  }
+  if (expanded) scheduleAnchorScroll(target);
   highlightHashTarget(target, timers);
   return target;
 }
@@ -558,11 +582,43 @@ function bindNavigationAndShortcuts(
     (event) => {
       if (event.defaultPrevented) return;
       if (!dom.searchInput || !isSlashShortcut(event)) return;
+      if (document.querySelector('[aria-modal="true"]') !== null) return;
       if (isEditableElement(document.activeElement)) return;
       event.preventDefault();
       event.stopPropagation();
       dom.searchInput.focus();
       dom.searchInput.select();
+    },
+    { signal },
+  );
+}
+
+function bindPrintExpansion(dom: SphereCatalogDom, signal: AbortSignal): void {
+  const openedForPrint = new Set<HTMLDetailsElement>();
+
+  window.addEventListener(
+    "beforeprint",
+    () => {
+      const detailsCards = dom.root.querySelectorAll<HTMLDetailsElement>(
+        "details.entry-card--collapsible",
+      );
+      for (const card of detailsCards) {
+        if (!card.open) {
+          card.open = true;
+          openedForPrint.add(card);
+        }
+      }
+    },
+    { signal },
+  );
+
+  window.addEventListener(
+    "afterprint",
+    () => {
+      for (const card of openedForPrint) {
+        card.open = false;
+      }
+      openedForPrint.clear();
     },
     { signal },
   );
@@ -771,6 +827,7 @@ export function initializeSpherePage(): void {
   );
   bindCardInteractions(dom, signal, timers);
   bindNavigationAndShortcuts(dom, signal, timers, () => resetFilters(false));
+  bindPrintExpansion(dom, signal);
 
   document.addEventListener("spheres:preferences-applied", applyFilters, {
     signal,

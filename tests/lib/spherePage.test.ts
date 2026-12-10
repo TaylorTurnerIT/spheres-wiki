@@ -910,6 +910,91 @@ describe("spherePageClient interactions", () => {
     }
   });
 
+  it("ignores / shortcut when an aria-modal dialog or sidebar is open", () => {
+    initializeSpherePage();
+    const search = document.getElementById(
+      "sphere-filter-search",
+    ) as HTMLInputElement;
+    const focusSpy = vi.spyOn(search, "focus");
+
+    const modal = document.createElement("aside");
+    modal.setAttribute("aria-modal", "true");
+    document.body.appendChild(modal);
+
+    const slashEvent = new KeyboardEvent("keydown", {
+      key: "/",
+      bubbles: true,
+      cancelable: true,
+    });
+    document.dispatchEvent(slashEvent);
+
+    expect(slashEvent.defaultPrevented).toBe(false);
+    expect(focusSpy).not.toHaveBeenCalled();
+  });
+
+  it("re-scrolls anchor targets via requestAnimationFrame after expanding collapsed cards or sections", () => {
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.stubGlobal(
+      "requestAnimationFrame",
+      vi.fn((cb: FrameRequestCallback) => {
+        rafCallbacks.push(cb);
+        return rafCallbacks.length;
+      }),
+    );
+
+    initializeSpherePage();
+    const card = document.getElementById("aberrant-body") as HTMLDetailsElement;
+    card.open = false;
+    const scrollSpy = vi.fn();
+    card.scrollIntoView = scrollSpy;
+
+    const mobileLink = document.querySelector<HTMLAnchorElement>(
+      '.sphere-mobile-toc a[href="#aberrant-body"]',
+    );
+    mobileLink?.click();
+
+    expect(card.open).toBe(true);
+    expect(rafCallbacks).toHaveLength(1);
+    expect(scrollSpy).not.toHaveBeenCalled();
+
+    rafCallbacks[0](0);
+    expect(scrollSpy).toHaveBeenCalledWith({ block: "start" });
+    vi.unstubAllGlobals();
+  });
+
+  it("expands collapsed details cards on beforeprint and restores only script-opened cards on afterprint", () => {
+    initializeSpherePage();
+    const openCard = document.getElementById(
+      "aberrant-body",
+    ) as HTMLDetailsElement;
+    const closedCatalogCard = document.getElementById(
+      "cosmic-body",
+    ) as HTMLDetailsElement;
+    const closedDrawbackCard = document.getElementById(
+      "drawback-lycanthropic",
+    ) as HTMLDetailsElement;
+
+    openCard.open = true;
+    closedCatalogCard.open = false;
+    closedDrawbackCard.open = false;
+
+    window.dispatchEvent(new Event("beforeprint"));
+    expect(openCard.open).toBe(true);
+    expect(closedCatalogCard.open).toBe(true);
+    expect(closedDrawbackCard.open).toBe(true);
+
+    window.dispatchEvent(new Event("afterprint"));
+    expect(openCard.open).toBe(true);
+    expect(closedCatalogCard.open).toBe(false);
+    expect(closedDrawbackCard.open).toBe(false);
+
+    // Listeners detach cleanly on teardown
+    teardownSpherePage();
+    window.dispatchEvent(new Event("beforeprint"));
+    expect(closedCatalogCard.open).toBe(false);
+    expect(closedDrawbackCard.open).toBe(false);
+  });
+
   it("omits masthead jump links from sphere mastheads while keeping TOC and related sections", () => {
     const spherePageSrc = readFileSync(
       path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
