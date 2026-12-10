@@ -13,6 +13,7 @@ export interface HeaderSearchItem {
   system?: string;
   tier?: string;
   tags?: string[];
+  provenance?: string;
   icon?: string;
   subtitle?: string;
 }
