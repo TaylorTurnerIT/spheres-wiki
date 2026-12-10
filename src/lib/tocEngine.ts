@@ -94,22 +94,31 @@ function resolveHeadings(
     .filter((s): s is HeadingEntry => s.heading !== null);
 }
 
+const COLLAPSED_OR_HIDDEN_SELECTOR =
+  '[hidden], [hidden="until-found"], [aria-hidden="true"]';
+
+function isTargetHiddenOrCollapsed(el: HTMLElement): boolean {
+  return el.hidden || el.closest(COLLAPSED_OR_HIDDEN_SELECTOR) !== null;
+}
+
 function findCurrentSection(
   headings: HeadingEntry[],
   threshold: number,
 ): HTMLElement | null {
-  if (headings.length === 0) return null;
-  let current = headings[0].cat;
+  let firstVisible: HTMLElement | null = null;
+  let current: HTMLElement | null = null;
   for (const { cat, heading } of headings) {
-    if (!heading.hidden && heading.getBoundingClientRect().top <= threshold) {
+    if (cat.hidden || isTargetHiddenOrCollapsed(heading)) continue;
+    if (!firstVisible) firstVisible = cat;
+    if (heading.getBoundingClientRect().top <= threshold) {
       current = cat;
     }
   }
-  return current;
+  return current ?? firstVisible;
 }
 
 function isSubLinkInViewport(el: HTMLElement, threshold: number): boolean {
-  if (el.hidden) return false;
+  if (isTargetHiddenOrCollapsed(el)) return false;
   const rect = el.getBoundingClientRect();
   return rect.height > 0 && rect.top <= threshold;
 }
@@ -120,7 +129,12 @@ function findCurrentSubLink(
 ): HTMLAnchorElement | null {
   let active: HTMLAnchorElement | null = null;
   for (const { link, target } of subItems) {
-    if (!link.hidden && isSubLinkInViewport(target, threshold)) active = link;
+    if (
+      !isTargetHiddenOrCollapsed(link) &&
+      isSubLinkInViewport(target, threshold)
+    ) {
+      active = link;
+    }
   }
   return active;
 }

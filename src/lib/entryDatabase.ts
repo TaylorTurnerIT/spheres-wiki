@@ -3,6 +3,7 @@ import path from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
+import { getCanonicalArticleHref } from "./articleRoutes";
 import {
   assignSystemUniqueIds,
   contentEntryKey,
@@ -351,6 +352,8 @@ function buildClassUrl(entry: any, basePath: string): string | null {
 
 function buildArticleUrl(entry: any, basePath: string): string | null {
   if (!hasFields(entry, ["id"])) return null;
+  const canonical = getCanonicalArticleHref(entry.system, entry.id);
+  if (canonical) return `${basePath}${canonical}`;
   return entry.system
     ? `${basePath}/${entry.system}/articles/${entry.id}/`
     : `${basePath}/articles/${entry.id}/`;

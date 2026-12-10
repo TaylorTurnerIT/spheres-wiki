@@ -2,10 +2,12 @@
  * Shared collapse/expand behavior for section toggles.
  *
  * One implementation of the max-height slide animation +
- * aria-expanded/is-collapsed/aria-hidden/inert bookkeeping used by the
- * sphere-index section toggles, pages index, and archetypes index.
- * Dispatches `class-feature-collapse` (when a sectionId is provided) so the
- * sidebar TOC and page-level toggle-all controls stay synchronized.
+ * aria-expanded/is-collapsed/aria-hidden/hidden="until-found" bookkeeping used
+ * by the sphere-index section toggles, pages index, and archetypes index.
+ * Listens for `beforematch` so browser Find-in-page automatically reveals
+ * collapsed sections, and dispatches `class-feature-collapse` (when a
+ * sectionId is provided) so the sidebar TOC and page-level toggle-all controls
+ * stay synchronized.
  */
 
 const activeCleanup = new WeakMap<HTMLElement, () => void>();
@@ -87,18 +89,23 @@ function animate(
   else animateCollapse(target);
 }
 
-export function setCollapsibleState(
+function setHiddenUntilFound(target: HTMLElement, collapsed: boolean): void {
+  if (collapsed) {
+    target.setAttribute("hidden", "until-found");
+  } else {
+    target.removeAttribute("hidden");
+  }
+}
+
+function applyExpandedMetadata(
   btn: HTMLButtonElement,
   target: HTMLElement,
   expand: boolean,
   sectionId?: string,
 ): void {
-  const wasExpanded = btn.getAttribute("aria-expanded") !== "false";
-  animate(target, expand, wasExpanded);
   btn.setAttribute("aria-expanded", String(expand));
   btn.classList.toggle("is-collapsed", !expand);
   target.setAttribute("aria-hidden", String(!expand));
-  target.inert = !expand;
   if (sectionId) {
     document.dispatchEvent(
       new CustomEvent("class-feature-collapse", {
@@ -108,23 +115,66 @@ export function setCollapsibleState(
   }
 }
 
+function expandForBeforeMatch(
+  btn: HTMLButtonElement,
+  target: HTMLElement,
+  sectionId?: string,
+): void {
+  const alreadyExpanded =
+    btn.getAttribute("aria-expanded") === "true" &&
+    target.getAttribute("hidden") !== "until-found" &&
+    target.getAttribute("aria-hidden") !== "true";
+  if (alreadyExpanded) return;
+
+  clearPendingTransition(target);
+  setHiddenUntilFound(target, false);
+  applyImmediateState(target, true);
+  applyExpandedMetadata(btn, target, true, sectionId);
+}
+
+export function setCollapsibleState(
+  btn: HTMLButtonElement,
+  target: HTMLElement,
+  expand: boolean,
+  sectionId?: string,
+): void {
+  const wasExpanded = btn.getAttribute("aria-expanded") !== "false";
+  if (expand) setHiddenUntilFound(target, false);
+  animate(target, expand, wasExpanded);
+  if (!expand) setHiddenUntilFound(target, true);
+  applyExpandedMetadata(btn, target, expand, sectionId);
+}
+
 export function bindCollapseToggle(
   btn: HTMLButtonElement,
   target: HTMLElement,
   sectionId?: string,
   signal?: AbortSignal,
 ): void {
-  const isCollapsed = target.getAttribute("aria-hidden") === "true";
-  target.inert = isCollapsed;
+  const isCollapsed =
+    target.getAttribute("aria-hidden") === "true" ||
+    target.getAttribute("hidden") === "until-found";
+  setHiddenUntilFound(target, isCollapsed);
   if (isCollapsed) {
+    btn.setAttribute("aria-expanded", "false");
+    btn.classList.add("is-collapsed");
+    target.setAttribute("aria-hidden", "true");
     applyImmediateState(target, false);
   }
+  const listenerOptions = signal ? { signal } : undefined;
   btn.addEventListener(
     "click",
     () => {
       const expanded = btn.getAttribute("aria-expanded") === "true";
       setCollapsibleState(btn, target, !expanded, sectionId);
     },
-    signal ? { signal } : undefined,
+    listenerOptions,
+  );
+  target.addEventListener(
+    "beforematch",
+    () => {
+      expandForBeforeMatch(btn, target, sectionId);
+    },
+    listenerOptions,
   );
 }
