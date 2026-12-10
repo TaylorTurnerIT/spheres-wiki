@@ -13,6 +13,7 @@ import type { SphereEntry, ClassEntry } from '@/lib/types';
 interface Props {
   spheres: SphereEntry[];
   classes: ClassEntry[];
+  prestigeClasses: ClassEntry[];
 }
 
 export async function getStaticPaths() {
@@ -29,9 +30,13 @@ export async function getStaticPaths() {
       .filter((c) => c.system === system && !isPrestigeClass(c))
       .sort((a, b) => a.name.localeCompare(b.name));
 
+    const prestigeClasses = [...classMap.values()]
+      .filter((c) => c.system === system && isPrestigeClass(c))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
     paths.push({
       params: { system },
-      props: { spheres, classes },
+      props: { spheres, classes, prestigeClasses },
     });
   }
 
@@ -39,7 +44,7 @@ export async function getStaticPaths() {
 }
 
 const system = Astro.params.system as 'power' | 'might' | 'guile' | 'champions';
-const { spheres, classes } = Astro.props;
+const { spheres, classes, prestigeClasses } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 
@@ -85,17 +90,19 @@ const cards = sysConfig.guides;
 const quickLinksBySystem: Record<string, Array<{ href: string; label: string }>> = {
   might: [
     { href: "/pages/#might", label: "All Spheres of Might pages" },
+    { href: "/prestige-classes/", label: "Prestige classes" },
     { href: "/feats/", label: "Browse all feats" },
     { href: "/archetypes/", label: "Browse all archetypes" },
   ],
   guile: [
     { href: "/pages/#guile", label: "All Spheres of Guile pages" },
+    { href: "/prestige-classes/", label: "Prestige classes" },
     { href: "/feats/", label: "Browse all feats" },
     { href: "/archetypes/", label: "Browse all archetypes" },
   ],
   champions: [
     { href: "/pages/#champions", label: "All Champions pages" },
-    { href: "/pages/#prestige-classes", label: "Prestige Classes" },
+    { href: "/prestige-classes/", label: "Prestige classes" },
     { href: "/feats/", label: "Browse all feats" },
     { href: "/archetypes/", label: "Browse all archetypes" },
   ],
@@ -203,6 +210,26 @@ const systemQuickLinks = quickLinksBySystem[system];
         </>
       )}
 
+      {prestigeClasses.length > 0 && (
+        <div class="prestige-classes-section">
+          <SectionHeading level="eyebrow" label="Prestige Classes" />
+          <div class="class-lists">
+            <div class="class-tier-group">
+              <div class="class-roster">
+                {prestigeClasses.map(c => (
+                  <a href={url(`/${system}/classes/${c.id}/`)} class="class-item" data-astro-prefetch="hover">
+                    <div class="class-item-header">
+                      <span class="class-item-name">{c.name}</span>
+                    </div>
+                    {(c.description ?? c.subtitle) && <p class="class-item-desc">{c.description ?? c.subtitle}</p>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
 
     <div class="quick-links-column">
@@ -230,6 +257,7 @@ const systemQuickLinks = quickLinksBySystem[system];
                 <li><a href={url("/power/using-spheres-of-power/#stacking-oaths")}>Stacking Oaths</a></li>
                 <li><a href={url("/power/articles/about-advanced-magic/#wild-magic")}>Wild Magic</a></li>
                 <li><a href={url("/pages/#power")}>All Spheres of Power pages</a></li>
+                <li><a href={url("/prestige-classes/")}>Prestige classes</a></li>
               </ul>
             </div>
           </>
@@ -251,3 +279,9 @@ const systemQuickLinks = quickLinksBySystem[system];
   </div>
 
 </WikiPage>
+
+<style>
+  .prestige-classes-section {
+    margin-top: 24px;
+  }
+</style>
