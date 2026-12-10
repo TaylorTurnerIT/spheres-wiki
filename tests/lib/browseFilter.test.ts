@@ -8,6 +8,7 @@ import {
   hasActiveBrowseFilters,
   letterOf,
   parseBrowseParams,
+  pickScrubLetter,
   rowMatches,
   rowPassesFilters,
   rowPassesQuery,
@@ -132,5 +133,39 @@ describe("letter groups and active filters", () => {
     ]) {
       expect(hasActiveBrowseFilters(state(active))).toBe(true);
     }
+  });
+});
+
+describe("pickScrubLetter", () => {
+  const items = [
+    { letter: "A", top: 100, bottom: 120 },
+    { letter: "B", top: 120, bottom: 140 },
+    { letter: "C", top: 140, bottom: 160, disabled: true },
+    { letter: "D", top: 160, bottom: 180 },
+  ];
+
+  it("returns the letter under the pointer", () => {
+    expect(pickScrubLetter(101, items)).toBe("A");
+    expect(pickScrubLetter(130, items)).toBe("B");
+    expect(pickScrubLetter(179, items)).toBe("D");
+  });
+
+  it("clamps positions past either end of the rail", () => {
+    expect(pickScrubLetter(-50, items)).toBe("A");
+    expect(pickScrubLetter(900, items)).toBe("D");
+  });
+
+  it("resolves a disabled letter to the nearest enabled one", () => {
+    expect(pickScrubLetter(143, items)).toBe("B");
+    expect(pickScrubLetter(157, items)).toBe("D");
+  });
+
+  it("returns null when no letter is enabled", () => {
+    expect(pickScrubLetter(130, [])).toBeNull();
+    expect(
+      pickScrubLetter(150, [
+        { letter: "C", top: 140, bottom: 160, disabled: true },
+      ]),
+    ).toBeNull();
   });
 });

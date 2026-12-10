@@ -33,11 +33,9 @@ const tagOptions = featTagOptions(allRows, maps.tagMap);
 <WikiPage title="Feats Index — Spheres Wiki" description={description}>
   <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Feats" }]} />
 
-  <h1 class="page-title" id="overview">Feats Index</h1>
-  <hr class="page-title-rule" />
-
   <BrowseControls
     noun="Feats"
+    headingTag="h1"
     searchPlaceholder="Search feats, tags, spheres, or text…"
     systemOptions={systemOptions}
     categoryOptions={categoryOptions}

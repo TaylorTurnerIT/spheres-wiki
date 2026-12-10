@@ -256,12 +256,12 @@ function renderResults(appendFrom = 0) {
         .map((t) => {
           const templateHtml = tagTemplates[t];
           if (templateHtml) return templateHtml;
-          return `<span class="tag-wrapper"><span class="talent-tag" data-tag="${t}">${t}</span></span>`;
+          return `<span class="tag-wrapper talent-tag" data-tag="${t}">${t}</span>`;
         })
         .join("");
       const sphereTagHtml =
         sphere && type !== "sphere"
-          ? `<span class="tag-wrapper"><span class="talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${sphere}</span></span>`
+          ? `<span class="tag-wrapper talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${sphere}</span>`
           : "";
       const headerTagHtml = `${sphereTagHtml}${tagHtml}`;
 

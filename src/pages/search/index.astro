@@ -78,7 +78,7 @@ function cardSourceLabel(entry: ManifestEntry, typeLabel: string): string {
 function cardTagRowHtml(entry: ManifestEntry, type: string): string {
   let html = '';
   if (entry.sphere && type !== 'sphere') {
-    html += `<span class="tag-wrapper"><span class="talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${escapeHtml(entry.sphere)}</span></span>`;
+    html += `<span class="tag-wrapper talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${escapeHtml(entry.sphere)}</span>`;
   }
   const tagIds = (entry.tags ?? '').split(',').map(t => t.trim()).filter(Boolean);
   html += tagIds.map(t => tagBadgeHtml(t)).join('');
