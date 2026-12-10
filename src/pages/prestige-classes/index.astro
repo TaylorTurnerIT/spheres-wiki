@@ -1,0 +1,117 @@
+---
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { SYSTEMS } from "@/config/site";
+import WikiPage from "@/layouts/WikiPage.astro";
+import { isPrestigeClass } from "@/lib/classProgression";
+import { resolveEntries } from "@/lib/resolveEntries";
+import { systemCssKey } from "@/lib/systems";
+import { url } from "@/lib/url";
+
+const { classMap, bookMetaMap } = await resolveEntries();
+
+const systemGroups = Object.entries(SYSTEMS)
+  .map(([system, sys]) => {
+    const classes = [...classMap.values()]
+      .filter((c) => c.system === system && isPrestigeClass(c))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return {
+      system,
+      label: sys.label,
+      cssKey: systemCssKey(system),
+      classes,
+    };
+  })
+  .filter((group) => group.classes.length > 0);
+
+const description =
+  "Browse every live prestige class across Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres.";
+---
+
+<WikiPage title="Prestige Classes — Spheres Wiki" description={description} pagefindIgnore={true}>
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Prestige Classes" }]} />
+
+  <h1 class="page-title" id="overview">Prestige Classes</h1>
+  <hr class="page-title-rule" />
+
+  <div class="prestige-index">
+    <p class="prestige-intro">
+      Specialized prestige classes across the Spheres systems, grouped by system.
+    </p>
+
+    <nav class="prestige-jump" aria-label="Jump to system">
+      {systemGroups.map((group) => (
+        <a href={`#${group.system}`} class:list={["sys-pill", "prestige-jump-pill", group.cssKey]}>
+          {group.label}
+        </a>
+      ))}
+    </nav>
+
+    {systemGroups.map((group) => (
+      <section id={group.system} class:list={["prestige-section", group.cssKey]}>
+        <SectionHeading level="eyebrow" label={group.label} labelClass={group.cssKey} />
+        <div class="class-lists">
+          <div class="class-tier-group">
+            <div class="class-roster">
+              {group.classes.map((c) => {
+                const bookTitle = bookMetaMap.get(c.sourceBook)?.title ?? c.sourceBook;
+                const desc = c.description ?? c.subtitle;
+                return (
+                  <a href={url(`/${group.system}/classes/${c.id}/`)} class="class-item" data-astro-prefetch="hover">
+                    <div class="class-item-header">
+                      <span class="class-item-name">{c.name}</span>
+                      {bookTitle && <span class="talent-source">{bookTitle}</span>}
+                    </div>
+                    {desc && <p class="class-item-desc">{desc}</p>}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</WikiPage>
+
+<style>
+  .prestige-index {
+    max-width: 820px;
+  }
+
+  .prestige-intro {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    margin-bottom: 12px;
+  }
+
+  .prestige-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .prestige-jump-pill {
+    text-decoration: none;
+    padding: 3px 8px;
+    border: 1px solid color-mix(in srgb, var(--clr-ns) 28%, transparent);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .prestige-jump-pill:hover {
+    background: color-mix(in srgb, var(--clr-ns) 18%, transparent);
+    border-color: var(--clr-ns);
+  }
+
+  .prestige-section {
+    margin-top: 24px;
+    scroll-margin-top: calc(var(--header-h) + 20px);
+  }
+
+  .prestige-index .class-item-header {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+</style>

@@ -182,7 +182,8 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(home).toContain("!isPrestigeClass(c)");
     expect(systemIndex).toContain("isPrestigeClass");
     expect(systemIndex).toContain("!isPrestigeClass(c)");
-    expect(systemIndex).not.toContain("prestigeClasses");
+    expect(systemIndex).toContain("prestigeClasses");
+    expect(systemIndex).toContain('label="Prestige Classes"');
     expect(tagDetail).toContain("classMap");
     expect(tagDetail).toContain('entryType: "class"');
   });
