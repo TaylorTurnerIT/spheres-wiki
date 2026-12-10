@@ -4,6 +4,7 @@ import WikiPage from "@/layouts/WikiPage.astro";
 import BookCard from "@/components/BookCard.astro";
 import ArticleTOC from "@/components/ArticleTOC.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
@@ -34,6 +35,10 @@ const sys = article.system;
 const sysLabel = sys ? SYSTEMS[sys as keyof typeof SYSTEMS]?.label : undefined;
 
 const tocItems = showToc ? buildTocTree(headings) : [];
+// A lone H2 still earns an outline when it has subsections.
+const hasToc =
+  tocItems.length >= 2 ||
+  (tocItems.length === 1 && tocItems[0].children.length > 0);
 const pageDescription =
   description ??
   `${article.name}${sysLabel ? ` — ${sysLabel}` : ""} reference article on Spheres Wiki.`;
@@ -53,9 +58,6 @@ const pageDescription =
         ...(sys && sysLabel ? [{ label: sysLabel, href: url(`/${sys}/`) }] : []),
         { label: article.name },
       ]}
-      separator="/"
-      separatorClass="sep"
-      currentClass="current"
       prefetch={false}
     />
 
@@ -65,17 +67,26 @@ const pageDescription =
   <PagefindMetadata meta={{ type: "article", ...(sysLabel ? { system: sysLabel } : {}) }} />
   <hr class="page-title-rule" />
 
-  <div class="article-content entry-description">
+  <div class:list={["article-content", { "has-mobile-toc": hasToc }]}>
     <slot name="before-content" />
 
+    {hasToc && (
+      <MobileToc
+        items={tocItems}
+        class="article-mobile-toc"
+        bodyClass="article-mobile-toc-body"
+        pagefindIgnore
+      />
+    )}
+
     <div class="article-layout">
-      <div class="content-body">
+      <div class="content-body entry-description">
         <slot />
       </div>
 
-      {(book || Astro.slots.has('sidebar') || tocItems.length >= 2) && (
+      {(book || Astro.slots.has('sidebar') || hasToc) && (
         <aside class="article-sidebar" id="article-sidebar">
-          {tocItems.length >= 2 && <ArticleTOC items={tocItems} system={sys} />}
+          {hasToc && <ArticleTOC items={tocItems} system={sys} />}
           <slot name="sidebar" />
           {book && <BookCard book={book} />}
         </aside>

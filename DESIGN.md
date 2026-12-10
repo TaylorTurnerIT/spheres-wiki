@@ -50,7 +50,7 @@ A reader always knows which system they're in by color alone.
 | Token | Hex | Role |
 |-------|-----|------|
 | `--clr-brand` | #990000 | Crimson brand anchor — logo, home nav links, focus rings, default `--clr-active` |
-| `--clr-cta` | #2c8738 | Green call-to-action (shop/buy buttons); hover `#237030` |
+| `--clr-cta` | #2c8738 | Green call-to-action. `.shop-btn` fills with `--clr-champ` instead, for contrast (§4) |
 
 ### System Accents (the swap set)
 | Token | Hex | System | Notes |
@@ -66,12 +66,18 @@ A reader always knows which system they're in by color alone.
 - Drive all per-system color through these two vars; never hardcode a system hex in a component.
 
 ### Tag Semantic Buckets (≤4 hues)
-| Token | Value | Role |
-|-------|-------|------|
-| `--clr-tag-tier-base` | `color-mix(in srgb, var(--clr-ns) 55%, #000 45%)` | Base Ability tag (dark system tint) |
-| `--clr-tag-tier-basic` | `var(--clr-ns)` | Basic talent tag (system color) |
-| `--clr-tag-tier-adv` | `color-mix(in srgb, var(--clr-ns) 60%, #152 40%)` | Advanced talent tag (muted system) |
-| `--clr-tag-rules` | #8c1d40 | PF1e rules descriptor — Ex / Su / Sp (crimson) |
+| Token | Light | Dark themes | Role |
+|-------|-------|-------------|------|
+| `--clr-tag-tier-base` | `--clr-ns` 55% + `#000` 45% | `--clr-ns` 55% + `--clr-text` 45% | Base Ability tag |
+| `--clr-tag-tier-basic` | `--clr-ns` | `--clr-ns` | Basic talent tag (system color) |
+| `--clr-tag-tier-adv` | `--clr-ns` 60% + `#152` 40% | `--clr-ns` 70% + `#cfe8d8` 30% | Advanced talent tag |
+| `--clr-tag-rules` | `#8c1d40` | `#f08ba0` | PF1e rules descriptor — Ex / Su / Sp |
+
+Mixes are `color-mix(in srgb, …)`. `--clr-ns` falls back to `--clr-brand`.
+
+- **Scope:** declare the tier tokens on `.talent-tag`, not `:root`. They derive from the element's own `--clr-ns`, which `:root` cannot resolve.
+- **Dark themes:** accents are pastels, so the tier mixes lighten them instead of adding black. The overrides sit under `@media screen`, so print keeps the light mixes.
+- **Wiring:** `data-tag` on the badge selects the bucket (`base`, `basic`, `advanced`, and `extraordinary` / `supernatural` / `spell-like` for rules). All other tags use `--clr-ns`. Every pill must reach 4.5:1 in all three themes (`tests/lib/designTokens.test.ts`).
 
 ### Themes (Light & Dark Modes)
 Three themes are shipped via `document.documentElement.dataset.theme`, persisted in `localStorage` under `spheres-wiki-theme` (applied inline in `Base.astro` before first paint):
@@ -99,7 +105,7 @@ All `font-size: inherit` is reset on `h1`–`h6`; size comes from the class, not
 
 | Token | Size | Typical Weight | Line Height | Letter Spacing | Font | Usage |
 |-------|------|----------------|-------------|----------------|------|-------|
-| `--fs-xl` | 1.3rem (~20px) | 700 | 1.2 | 0.02em | Display | Site title, page title, prose `h1` |
+| `--fs-xl` | 1.3rem (~20px) | 700 | 1.2 | 0.02em | Display | Site title, page title (non-article), prose `h1` outside articles |
 | `--fs-lg` | 1.125rem (18px) | 700 | 1.2 | 0.02em | Display | Prose `h2` |
 | `--fs-body` | clamp(1rem→1.125rem) fluid | 400 | 1.5 (prose 1.6) | 0 | Body | Body prose, entry descriptions |
 | `--fs-md` | clamp(0.9375rem→1rem) fluid | 400 / 600–700 | 1.55 | 0 | Body / Display | Talent body, nav, class names, prose `h3` |
@@ -110,6 +116,24 @@ All `font-size: inherit` is reset on `h1`–`h6`; size comes from the class, not
 | `--fs-3xs` | 0.75rem (12px) | 700 | — | 0.03–0.08em | Display | Micro caps — source labels, tags, group labels |
 
 > Note: `--fs-2xs`/`--fs-3xs` collapsed to 12px (were 11px/10px) for legibility; kept as distinct tokens for intent.
+
+### Article Heading Hierarchy
+Article pages use a larger, strictly descending scale. Every fixed size multiplies by `--content-scale`.
+Body rules apply to `.article-content .content-body` headings with no class (rendered Markdown), so
+component headings keep their own size.
+
+| Level | Size | Font / Weight | Color | Decoration |
+|-------|------|---------------|-------|------------|
+| Page title (`.article-header .page-title`) | `clamp(1.75rem, 4.2vw, 2.25rem)` | Display 700 | `--clr-active` | line-height 1.15 |
+| `h1` | 1.65rem | Display 700 | `--clr-active` | bottom hairline |
+| `h2` | 1.45rem | Display 700 | `--clr-active` | bottom hairline, `--sp-7` above |
+| `h3` | 1.2rem | Display 700 | `--clr-active` | `--sp-6` above |
+| `h4` | `--fs-body` | Display 700 | `--clr-active` | — |
+| `h5` | `--fs-body` | Body 600 | `--clr-text` | — |
+| `h6` | `--fs-sm` | Display 700 uppercase, 0.07em | `--clr-muted` | eyebrow label |
+
+Headings inside a blockquote drop the hairline. A heading that opens a blockquote has no top margin.
+Blockquotes and `.wiki-note` use `--fs-body` at weight 400.
 
 ### Principles
 - **Uppercase display eyebrows:** section/group/sidebar labels are Cinzel, 700, `text-transform: uppercase`, letter-spacing 0.05–0.1em, color `--clr-muted`.
@@ -125,10 +149,10 @@ Interaction states below are as implemented. Focus is global: `:focus-visible { 
 
 ### Buttons
 **Shop / CTA (`.shop-btn`)** — primary action
-- Background `--clr-cta` (#2c8738) [store-card variant uses `--clr-champ`]; text #fff; Body 600, `--fs-2xs`/`--fs-3xs`
-- Padding 4px 8px; radius 3px (12px pill in store-card context)
-- Hover: background `#237030`, `translateY(-1px)`
-- Transition: `background .15s ease, transform .12s ease`
+- Background and border `--clr-champ`; text `--clr-bg`; Body 600, `--fs-3xs`. This pair meets AA (≥4.5:1) in all three themes. Do not use `#fff` (1.9:1 on the dark-theme green) or `--clr-cta` with `--clr-bg` (3.4:1 in light).
+- Padding 3px 8px; radius 12px (store-card context)
+- Hover (from the parent card): `scale(1.05)` + `--shadow-floating`
+- The same rule applies to any solid accent fill: pair it with `--clr-bg` text.
 
 **Outline (`.ref-card-btn`)** — secondary, system-tinted
 - Transparent bg; border `0.5px solid var(--clr-ns)`; text `--clr-ns`; Display 700 uppercase `--fs-3xs`, letter-spacing 0.06em
@@ -141,7 +165,7 @@ Interaction states below are as implemented. Focus is global: `:focus-visible { 
 
 **Icon round (`.carousel-btn`, `.a11y-trigger`, `.search-icon-btn`)**
 - 32×32, circular (carousel/a11y) or square; transparent or `--clr-bg`
-- Hover: fill `--clr-brand`, text #fff (carousel) / tinted `color-mix(--clr-brand 6-8%)` (a11y, search)
+- Hover: fill `--clr-brand`, text `--clr-bg` (carousel) / tinted `color-mix(--clr-brand 6-8%)` (a11y, search)
 - `.search-icon-btn:active`: `scale(0.85)`
 
 ### Cards (shared idiom)
@@ -152,6 +176,7 @@ Base: background `--clr-bg`, border `0.5px solid --clr-border`, radius `--radius
 - **Entry card** (`.entry-card`): left border `3px solid --clr-ns`, radius 6px; hover bg `color-mix(--clr-ns 4%, --clr-surface)`.
 - **Resource card** (`.resource-card`): flat, radius 4px; hover bg `--clr-surface`, border `--clr-active`, `translateY(-1px)`.
 - **Store card** (`.store-card`): radius 4px, cover aspect 17/22; hover `translateY(-4px)` + `box-shadow: 0 12px 24px -8px rgba(0,0,0,.2)`, border `--clr-brand`.
+- **Store card fallback cover** (`.store-card-cover-placeholder`, `BookCard.astro`): a book without cover art gets a typographic parchment cover at the same 17/22 aspect. `--clr-surface` fill, `1px --clr-border` outline plus an inset second hairline; title in Cinzel 700 (`.store-cover-title`), a short rule, then the publisher in muted italic. Never a blank gray box.
 - **Talent entry / base-ability block**: border `1px solid --clr-border` + left `3px solid --clr-active`; raises `z-index:10` on hover/focus-within (for tag tooltips).
 
 ### Entry Card — canonical named-entry primitive (`EntryCard.astro`)
