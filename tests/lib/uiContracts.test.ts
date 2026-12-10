@@ -127,7 +127,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("coordinates theme transitions via View Transitions with reduced-motion fallback (#56)", () => {
-    const switcher = readSrc("src/components/ThemeSwitcher.astro");
+    const switcher = readSrc("src/lib/themeSwitch.ts");
     const css = readSrc("src/styles/global.css");
     expect(switcher).toContain("startViewTransition");
     expect(switcher).toContain("prefers-reduced-motion: reduce");

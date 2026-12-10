@@ -1,0 +1,265 @@
+// Header theme picker. The static <dialog> is empty; its content renders on
+// first open so the other 8,000 pages pay almost no HTML for it. Do not import
+// the color-math modules here — they belong to /preferences/ only.
+
+import { DARK_THEMES, LIGHT_THEMES } from "@/config/themes";
+import type { CustomThemeRecord } from "@/lib/themeRuntime";
+import { themeSwatchHtml } from "@/lib/themeSwatch";
+import {
+  isThemeChoice,
+  readThemeState,
+  switchThemeCoordinated,
+  syncCurrentTheme,
+  systemThemeLabel,
+  THEME_CHANGE_EVENT,
+  themeChoice,
+} from "@/lib/themeSwitch";
+
+interface ThemeCardModel {
+  id: string;
+  label: string;
+  description: string;
+  isDefault?: boolean;
+  tokens: CustomThemeRecord["tokens"];
+}
+
+function element<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className: string,
+  text?: string,
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function createCard(model: ThemeCardModel): HTMLButtonElement {
+  const card = element("button", "theme-card");
+  card.type = "button";
+  card.dataset.themeChoice = model.id;
+  card.setAttribute("aria-pressed", "false");
+  card.innerHTML = themeSwatchHtml(model.tokens);
+
+  const name = element("span", "theme-card-name", model.label);
+  if (model.isDefault) {
+    name.append(" ", element("span", "theme-card-badge", "Default"));
+  }
+  const copy = element("span", "theme-card-copy");
+  copy.append(name, element("span", "theme-card-desc", model.description));
+  card.append(copy);
+  return card;
+}
+
+function createColumn(
+  title: string,
+  models: readonly ThemeCardModel[],
+): HTMLElement {
+  const column = element("section", "theme-column");
+  column.dataset.themeColumn = title.toLowerCase();
+  column.setAttribute("aria-label", `${title} themes`);
+  column.append(
+    element("h3", "theme-column-title", title),
+    ...models.map(createCard),
+  );
+  return column;
+}
+
+function createHeader(): HTMLElement {
+  const header = element("header", "theme-modal-header");
+  const title = element("h2", "theme-modal-title", "Color Theme");
+  title.id = "theme-modal-title";
+
+  const system = element("button", "theme-system-btn");
+  system.type = "button";
+  system.dataset.themeChoice = "system";
+  system.setAttribute("aria-pressed", "false");
+  system.append(
+    element("span", "theme-system-title", "Match System"),
+    element("span", "theme-system-value"),
+  );
+
+  const close = element("button", "theme-modal-close", "×");
+  close.type = "button";
+  close.dataset.themeClose = "";
+  close.setAttribute("aria-label", "Close theme picker");
+
+  header.append(title, system, close);
+  return header;
+}
+
+function createFooter(builderHref: string): HTMLElement {
+  const footer = element("footer", "theme-modal-footer");
+  const link = element(
+    "a",
+    "theme-modal-builder-link",
+    "Customize in Theme Builder →",
+  );
+  link.href = builderHref;
+  footer.append(link);
+  return footer;
+}
+
+function renderShell(dialog: HTMLDialogElement): void {
+  if (dialog.firstElementChild) return;
+  const columns = element("div", "theme-columns");
+  columns.append(
+    createColumn("Light", LIGHT_THEMES),
+    createColumn("Dark", DARK_THEMES),
+  );
+  const custom = element("div", "theme-custom-slot");
+  const body = element("div", "theme-modal-body");
+  body.append(custom, columns);
+  const panel = element("div", "theme-modal-panel");
+  panel.append(
+    createHeader(),
+    body,
+    createFooter(dialog.dataset.builderHref ?? ""),
+  );
+  dialog.append(panel);
+}
+
+/** The saved custom theme can change between opens, so rebuild its card. */
+function syncCustomCard(
+  dialog: HTMLDialogElement,
+  record: CustomThemeRecord | null,
+): void {
+  const slot = dialog.querySelector(".theme-custom-slot");
+  if (!slot) return;
+  slot.replaceChildren();
+  if (!record) return;
+  slot.append(
+    createCard({
+      id: "custom",
+      label: record.name,
+      description: `Custom ${record.polarity} theme from the Theme Builder.`,
+      tokens: record.tokens,
+    }),
+  );
+}
+
+function syncModal(dialog: HTMLDialogElement): void {
+  const { selection, customRecord } = readThemeState();
+  syncCustomCard(dialog, customRecord);
+  const active = themeChoice(selection);
+  for (const choice of dialog.querySelectorAll<HTMLElement>(
+    "[data-theme-choice]",
+  )) {
+    choice.setAttribute(
+      "aria-pressed",
+      String(choice.dataset.themeChoice === active),
+    );
+  }
+  const systemValue = dialog.querySelector(".theme-system-value");
+  if (systemValue) systemValue.textContent = systemThemeLabel();
+}
+
+function openModal(dialog: HTMLDialogElement, button: HTMLElement): void {
+  if (dialog.open) return;
+  renderShell(dialog);
+  syncModal(dialog);
+  dialog.showModal();
+  // quickSearch keys off this attribute to suspend type-to-search.
+  dialog.setAttribute("aria-modal", "true");
+  button.setAttribute("aria-expanded", "true");
+  dialog.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
+}
+
+function handleDialogClick(dialog: HTMLDialogElement, event: Event): void {
+  const target = event.target as Element;
+  // A click on the dialog element itself is a click on the backdrop.
+  if (
+    target === dialog ||
+    target.closest("[data-theme-close], .theme-modal-builder-link")
+  ) {
+    dialog.close();
+    return;
+  }
+  const choice = target.closest<HTMLElement>("[data-theme-choice]")?.dataset
+    .themeChoice;
+  if (!choice) return;
+  dialog.close();
+  switchThemeCoordinated(choice);
+}
+
+let cleanupThemeModal = () => {};
+
+/** Bind the header button and dialog of the current document. */
+export function initThemeModal(): () => void {
+  cleanupThemeModal();
+  syncCurrentTheme();
+  const button = document.getElementById("theme-cycle-btn");
+  const dialog = document.getElementById(
+    "theme-modal",
+  ) as HTMLDialogElement | null;
+  if (!button || !dialog) {
+    cleanupThemeModal = () => {};
+    return cleanupThemeModal;
+  }
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  button.addEventListener("click", () => openModal(dialog, button), { signal });
+  dialog.addEventListener(
+    "click",
+    (event) => handleDialogClick(dialog, event),
+    {
+      signal,
+    },
+  );
+  dialog.addEventListener(
+    "close",
+    () => {
+      dialog.removeAttribute("aria-modal");
+      button.setAttribute("aria-expanded", "false");
+      button.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+
+  cleanupThemeModal = () => {
+    if (dialog.open) dialog.close();
+    dialog.removeAttribute("aria-modal");
+    button.setAttribute("aria-expanded", "false");
+    controller.abort();
+  };
+  return cleanupThemeModal;
+}
+
+function handleThemeRequest(event: Event): void {
+  const next = (event as CustomEvent<{ theme?: string }>).detail?.theme;
+  if (!next || !isThemeChoice(next)) {
+    syncCurrentTheme();
+    return;
+  }
+  event.preventDefault();
+  switchThemeCoordinated(next);
+}
+
+function handleSystemAppearanceChange(): void {
+  if (readThemeState().selection.mode === "system") syncCurrentTheme();
+  const dialog = document.getElementById(
+    "theme-modal",
+  ) as HTMLDialogElement | null;
+  if (dialog?.open) syncModal(dialog);
+}
+
+const runtimeKey = "__spheresWikiThemeRuntime";
+
+/** Register document listeners once per window, then bind the current page. */
+export function startThemeRuntime(): void {
+  const win = window as typeof window & { [runtimeKey]?: boolean };
+  if (!win[runtimeKey]) {
+    win[runtimeKey] = true;
+    document.addEventListener("astro:page-load", () => {
+      initThemeModal();
+    });
+    document.addEventListener("astro:before-swap", () => cleanupThemeModal());
+    document.addEventListener("astro:after-swap", syncCurrentTheme);
+    document.addEventListener(THEME_CHANGE_EVENT, handleThemeRequest);
+    window
+      .matchMedia?.("(prefers-color-scheme: dark)")
+      .addEventListener?.("change", handleSystemAppearanceChange);
+  }
+  initThemeModal();
+}

@@ -1,0 +1,556 @@
+---
+// Theme Builder for /preferences/. Behavior: src/lib/themeBuilderClient.ts.
+import SectionHeading from "@/components/SectionHeading.astro";
+import { DARK_THEMES, LIGHT_THEMES } from "@/config/themes";
+import {
+  CANVAS_DEPTH,
+  DEFAULT_THEME_NAME,
+  EDITABLE_TOKENS,
+} from "@/lib/themeBuilderModel";
+
+const presetGroups = [
+  { label: "Light", themes: LIGHT_THEMES },
+  { label: "Dark", themes: DARK_THEMES },
+];
+
+const sliders = [
+  { key: "surfaceHue", label: "Surface hue", min: 0, max: 360, step: 1 },
+  { key: "surfaceChroma", label: "Surface tint", min: 0, max: 0.04, step: 0.001 },
+  {
+    key: "bgLightness",
+    label: "Canvas depth",
+    min: CANVAS_DEPTH.light.min,
+    max: CANVAS_DEPTH.light.max,
+    step: 0.001,
+  },
+  { key: "brandHue", label: "Brand hue", min: 0, max: 360, step: 1 },
+];
+
+const choices = [
+  {
+    name: "tb-polarity",
+    label: "Polarity",
+    options: [
+      { value: "light", label: "Light" },
+      { value: "dark", label: "Dark" },
+    ],
+  },
+  {
+    name: "tb-contrast",
+    label: "Contrast target",
+    options: [
+      { value: "4.5", label: "AA 4.5:1" },
+      { value: "7", label: "AAA 7.0:1" },
+    ],
+  },
+];
+
+const systems = [
+  { cssClass: "power", label: "Power" },
+  { cssClass: "might", label: "Might" },
+  { cssClass: "guile", label: "Guile" },
+  { cssClass: "champ", label: "Champions" },
+];
+
+const scores = [
+  { id: "wcag", label: "Contrast checks passed" },
+  { id: "ratio", label: "Minimum WCAG ratio" },
+  { id: "apca", label: "Minimum APCA contrast" },
+  { id: "pair", label: "Closest accent pair (ΔE₀₀)" },
+  { id: "cvd", label: "Worst color-blind pair (ΔE₀₀)" },
+  { id: "spread", label: "System accent spread" },
+];
+---
+<section
+  id="theme-builder"
+  class="theme-builder"
+  data-theme-builder
+  aria-labelledby="tb-heading"
+>
+  <SectionHeading id="tb-heading" label="Theme Builder" level="eyebrow" size="md" />
+
+  <div class="tb-panel">
+    <div class="tb-block">
+      <p class="tb-note">
+        Build your own palette. Changes stay in the preview until you apply them.
+      </p>
+      <div class="tb-basics">
+        <label class="tb-field">
+          <span class="tb-label">Start from preset</span>
+          <select class="tb-input" data-tb-preset>
+            <option value="">Choose a preset…</option>
+            {presetGroups.map((group) => (
+              <optgroup label={group.label}>
+                {group.themes.map((theme) => (
+                  <option value={theme.id}>{theme.label}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <label class="tb-field">
+          <span class="tb-label">Theme name</span>
+          <input
+            class="tb-input"
+            type="text"
+            maxlength="80"
+            value={DEFAULT_THEME_NAME}
+            data-tb-name
+          />
+        </label>
+      </div>
+    </div>
+
+    <div class="tb-workbench">
+      <div class="tb-controls">
+        <div class="tb-block" role="group" aria-labelledby="tb-generator-title">
+          <h3 id="tb-generator-title" class="tb-title">Mathematical Generator</h3>
+
+          {choices.map((choice) => (
+            <div class="tb-choice">
+              <span class="tb-label">{choice.label}</span>
+              <div class="sphere-segmented" role="radiogroup" aria-label={choice.label}>
+                {choice.options.map((option) => (
+                  <label class="sphere-seg-option">
+                    <input type="radio" name={choice.name} value={option.value} />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {sliders.map((slider) => (
+            <label class="tb-slider">
+              <span class="tb-label">{slider.label}</span>
+              <output class="tb-readout" data-tb-readout={slider.key}></output>
+              <input
+                type="range"
+                min={slider.min}
+                max={slider.max}
+                step={slider.step}
+                data-tb-slider={slider.key}
+              />
+            </label>
+          ))}
+
+          <div class="tb-buttons">
+            <button type="button" class="btn btn--solid" data-tb-action="synthesize">
+              Synthesize palette
+            </button>
+            <button type="button" class="btn" data-tb-action="harmonize">
+              Re-harmonize accents
+            </button>
+          </div>
+        </div>
+
+        <details class="tb-block">
+          <summary class="tb-title">Fine-tune individual colors</summary>
+          <div class="tb-colors">
+            {EDITABLE_TOKENS.map((token) => (
+              <div class="tb-color-row">
+                <span class="tb-label">{token.label}</span>
+                <input
+                  type="color"
+                  class="tb-swatch-input"
+                  aria-label={`${token.label} color picker`}
+                  data-tb-color={token.key}
+                />
+                <input
+                  type="text"
+                  class="tb-input tb-hex"
+                  aria-label={`${token.label} hex value`}
+                  maxlength="7"
+                  spellcheck="false"
+                  autocomplete="off"
+                  data-tb-hex={token.key}
+                />
+              </div>
+            ))}
+          </div>
+        </details>
+      </div>
+
+      <div class="tb-output">
+        <div class="theme-preview" data-polarity="light" data-tb-preview aria-label="Theme preview">
+          <div class="tb-sample">
+            <p class="tb-sample-title">Sample Talent</p>
+            <p>
+              Body text on a raised surface, with a{" "}
+              <span class="tb-sample-link">linked rule</span>.
+            </p>
+            <p class="tb-sample-muted">Muted source line · Core Reference</p>
+            <div class="tb-sample-actions">
+              <span class="btn btn--solid">Brand action</span>
+              <span class="tb-sample-shop champ">Shop</span>
+            </div>
+          </div>
+          <ul class="tb-systems">
+            {systems.map((system) => (
+              <li class={`tb-system ${system.cssClass}`}>
+                <span class="tb-system-name">{system.label}</span>
+                <span class="talent-tag" data-tag="base">Base</span>
+                <span class="talent-tag" data-tag="basic">Basic</span>
+                <span class="talent-tag" data-tag="advanced">Advanced</span>
+                <span class="talent-tag" data-tag="extraordinary">Rules</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <dl class="tb-scorecard" aria-label="Palette scorecard">
+          {scores.map((score) => (
+            <div class="tb-score">
+              <dt>{score.label}</dt>
+              <dd data-tb-score={score.id}>—</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <div class="tb-block">
+      <div class="tb-buttons">
+        <button type="button" class="btn btn--solid" data-tb-action="apply">
+          Apply &amp; Save Custom Theme
+        </button>
+        <button type="button" class="btn" data-tb-action="copy">Copy CSS</button>
+        <button type="button" class="btn" data-tb-action="export">Export JSON</button>
+        <button type="button" class="btn" data-tb-action="import">Import JSON</button>
+        <button type="button" class="btn" data-tb-action="delete">Delete Custom Theme</button>
+        <input type="file" accept=".json,application/json" data-tb-import hidden />
+      </div>
+      <p class="tb-status" role="status" data-tb-status></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .theme-builder {
+    margin-top: var(--sp-6);
+  }
+
+  .tb-panel {
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .tb-panel > * + * {
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .tb-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+  }
+
+  details.tb-block {
+    display: block;
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .tb-note,
+  .tb-status {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+  }
+
+  .tb-status:empty {
+    display: none;
+  }
+
+  .tb-status[data-tone="warn"] {
+    color: var(--clr-text);
+    font-weight: 600;
+  }
+
+  .tb-title,
+  .tb-label,
+  .tb-sample-title,
+  .tb-system-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .tb-title {
+    font-size: var(--fs-sm);
+    color: var(--clr-text);
+  }
+
+  summary.tb-title {
+    cursor: pointer;
+    min-height: 28px;
+  }
+
+  .tb-label {
+    font-size: var(--fs-xs);
+    color: var(--clr-text);
+  }
+
+  .tb-basics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+
+  .tb-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .tb-input {
+    min-width: 0;
+    min-height: 36px;
+    padding: var(--sp-1) var(--sp-2);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+  }
+
+  .tb-input[aria-invalid="true"] {
+    border-style: dashed;
+    border-color: var(--clr-brand);
+  }
+
+  .tb-workbench {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .tb-controls {
+    min-width: 0;
+    border-right: 1px solid var(--clr-border);
+  }
+
+  .tb-output {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-3));
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-width: 0;
+    padding: var(--sp-4);
+  }
+
+  .tb-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+  }
+
+  .tb-slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    row-gap: var(--sp-1);
+  }
+
+  .tb-slider input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 28px;
+    accent-color: var(--clr-active);
+    cursor: pointer;
+  }
+
+  .tb-readout {
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-muted);
+  }
+
+  .tb-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .tb-buttons .btn {
+    min-height: 36px;
+  }
+
+  .tb-buttons .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .tb-colors {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+  }
+
+  .tb-color-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px 7rem;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .tb-swatch-input {
+    width: 44px;
+    height: 36px;
+    padding: 2px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .tb-hex {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Every color below resolves against the draft tokens set inline. */
+  .theme-preview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .tb-sample {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-3);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+    font-size: var(--fs-md);
+  }
+
+  .tb-sample-title {
+    color: var(--clr-active);
+  }
+
+  .tb-sample-link {
+    color: var(--clr-active);
+    text-decoration: underline;
+  }
+
+  .tb-sample-muted {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+  }
+
+  .tb-sample-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .tb-sample-actions .btn {
+    cursor: default;
+  }
+
+  .tb-sample-shop {
+    padding: 3px 8px;
+    background: var(--clr-ns);
+    color: var(--clr-bg);
+    border-radius: 12px;
+    font-size: var(--fs-3xs);
+    font-weight: 600;
+  }
+
+  .tb-systems {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    list-style: none;
+  }
+
+  .tb-system {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1);
+  }
+
+  .tb-system-name {
+    flex-basis: 6.5rem;
+    font-size: var(--fs-sm);
+    color: var(--clr-ns);
+  }
+
+  .tb-scorecard {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .tb-score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-1) var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+
+  .tb-score + .tb-score {
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .tb-score dt {
+    color: var(--clr-muted);
+  }
+
+  .tb-score dd {
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-text);
+  }
+
+  .tb-score dd:global([data-tone="pass"]) {
+    font-weight: 700;
+  }
+
+  .tb-score dd:global([data-tone="warn"]) {
+    font-weight: 700;
+    color: var(--clr-brand);
+  }
+
+  @media (max-width: 768px) {
+    .tb-basics,
+    .tb-workbench {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-controls {
+      border-right: 0;
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .tb-output {
+      position: static;
+    }
+
+    .tb-buttons .btn,
+    .tb-input,
+    .tb-swatch-input,
+    .tb-slider input,
+    summary.tb-title {
+      min-height: 44px;
+    }
+  }
+</style>

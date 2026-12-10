@@ -47,6 +47,15 @@ describe("design tokens and theme contrast", () => {
     }
   });
 
+  it("keeps DEFAULT_TIER_MIXES identical to the tag-tier mixes in global.css", () => {
+    // The Theme Builder audits drafts with these mixes, so they must not drift
+    // from what the tag pills actually render.
+    expect(DEFAULT_TIER_MIXES).toHaveLength(4);
+    expect(parseThemePalettes(rawGlobalCss).tierMixes).toEqual(
+      DEFAULT_TIER_MIXES,
+    );
+  });
+
   it.each(cssThemeIds)(
     "keeps solid accent buttons readable in the %s theme",
     (name) => {
