@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import {
   type ContentProvenance,
   classifyBookProvenance,
@@ -42,6 +43,12 @@ function add<T extends { sourceBook?: string }>(
     if (provenance) item.provenance = provenance;
     manifest.push(item);
   }
+}
+
+function resolveArticleUrl(system: string | undefined, id: string): string {
+  const canonicalHref = getCanonicalArticleHref(system, id);
+  if (canonicalHref) return url(canonicalHref);
+  return system ? url(`/${system}/articles/${id}/`) : url(`/articles/${id}/`);
 }
 
 /**
@@ -148,11 +155,8 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
     manifest,
     maps.articleMap.values(),
     (a) => {
-      const articleUrl = a.system
-        ? url(`/${a.system}/articles/${a.id}/`)
-        : url(`/articles/${a.id}/`);
       return {
-        url: articleUrl,
+        url: resolveArticleUrl(a.system, a.id),
         title: a.name,
         system:
           a.system && SYSTEMS[a.system] ? SYSTEMS[a.system].label : "General",

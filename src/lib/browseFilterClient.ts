@@ -463,6 +463,7 @@ async function loadBrowseTail(ctx: Ctx): Promise<void> {
       status.hidden = true;
       status.dataset.state = "done";
     }
+    applySort(ctx.els, ctx.els.sort.value);
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
