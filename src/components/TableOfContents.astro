@@ -14,12 +14,11 @@ export interface TocGroup {
 interface Props {
   overview: TocItem;
   groups: TocGroup[];
-  system: 'power' | 'might' | 'guile' | 'champ';
 }
 
-const { overview, groups, system } = Astro.props;
+const { overview, groups } = Astro.props;
 ---
-<nav class="toc" aria-label="On this page" style={`--clr-system: var(--clr-${system})`}>
+<nav class="toc" aria-label="On this page">
   <p class="toc-title">On This Page</p>
   <ul class="toc-list">
 

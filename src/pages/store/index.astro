@@ -1,5 +1,6 @@
 ---
 import WikiPage from '@/layouts/WikiPage.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
 import BookCard from '@/components/BookCard.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import StoreCarousel from '@/components/StoreCarousel.astro';
@@ -10,6 +11,7 @@ import {
   isVisiblePublisherBook,
   latestReleases,
 } from '@/lib/bookCuration';
+import { url } from '@/lib/url';
 import type { BookMeta } from '@/lib/types';
 
 const { bookMetaMap } = await resolveEntries();
@@ -36,6 +38,7 @@ const publisherGroups = groupByPublisher(allBooks.filter(isVisiblePublisherBook)
   title="Store — Spheres Wiki"
   description="Browse Spheres sourcebooks by publisher referenced across Spheres Wiki."
 >
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Store" }]} />
 
   <h1 class="page-title">Store</h1>
   <hr class="page-title-rule" />

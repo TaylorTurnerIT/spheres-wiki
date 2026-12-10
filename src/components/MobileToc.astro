@@ -1,0 +1,54 @@
+---
+/**
+ * Shared collapsible page outline for small screens (SPEC V49).
+ * Pass `items` for a heading tree, or fill the default slot with custom links.
+ */
+interface MobileTocItem {
+  id: string;
+  label: string;
+  children?: Array<{ id: string; label: string }>;
+}
+
+interface Props {
+  items?: MobileTocItem[];
+  label?: string;
+  class?: string;
+  bodyClass?: string;
+  pagefindIgnore?: boolean;
+}
+
+const {
+  items = [],
+  label = "On this page",
+  class: className,
+  bodyClass,
+  pagefindIgnore = false,
+} = Astro.props;
+---
+
+<details
+  class:list={["sphere-mobile-toc", className]}
+  data-pagefind-ignore={pagefindIgnore ? "" : undefined}
+>
+  <summary class="sphere-mobile-toc-summary">
+    <span class="sphere-mobile-toc-label">
+      <span class="sphere-mobile-toc-chevron" aria-hidden="true">▸</span>
+      <span>{label}</span>
+    </span>
+  </summary>
+  <nav class:list={["sphere-mobile-toc-body", bodyClass]} aria-label={label}>
+    {items.map((item) => (
+      <div>
+        <a href={`#${item.id}`} class="sphere-mobile-toc-link">{item.label}</a>
+        {item.children?.length ? (
+          <div class="sphere-mobile-toc-sub">
+            {item.children.map((child) => (
+              <a href={`#${child.id}`}>{child.label}</a>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    ))}
+    <slot />
+  </nav>
+</details>

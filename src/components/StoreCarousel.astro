@@ -1,7 +1,7 @@
 ---
 ---
 <div class="carousel-wrapper">
-  <button class="carousel-btn prev" aria-label="Scroll left" style="display: none;">
+  <button type="button" class="carousel-btn prev is-hidden" aria-label="Scroll left">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
 
@@ -9,7 +9,7 @@
     <slot />
   </div>
 
-  <button class="carousel-btn next" aria-label="Scroll right">
+  <button type="button" class="carousel-btn next" aria-label="Scroll right">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
   </button>
 </div>
@@ -42,9 +42,9 @@
 
       const updateButtons = () => {
         const { scrollLeft, scrollWidth, clientWidth } = carousel;
-        prevBtn.style.display = scrollLeft <= 0 ? 'none' : 'flex';
+        prevBtn.classList.toggle('is-hidden', scrollLeft <= 0);
         // Use a small buffer for precision issues
-        nextBtn.style.display = (scrollLeft + clientWidth >= scrollWidth - 5) ? 'none' : 'flex';
+        nextBtn.classList.toggle('is-hidden', scrollLeft + clientWidth >= scrollWidth - 5);
       };
 
       carousel.addEventListener('scroll', updateButtons, { signal });
