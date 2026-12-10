@@ -1,8 +1,11 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { THEME_BY_ID, THEMES } from "../../src/config/themes";
 import { PREF_KEYS } from "../../src/lib/contentPreferences";
 import { initPreferencesPage } from "../../src/lib/preferencesPageClient";
+import { clearCustomTheme, saveCustomTheme } from "../../src/lib/themeRuntime";
+import { CUSTOM_THEME_EVENT } from "../../src/lib/themeSwitch";
 
 function q<T extends HTMLElement>(selector: string): T {
   const node = document.querySelector<T>(selector);
@@ -14,9 +17,14 @@ function mountPreferencesDom(): void {
   document.body.innerHTML = `
     <div data-preferences-page>
       <div role="radiogroup" aria-label="Color Theme">
-        <input type="radio" name="pref-theme" value="light" checked />
-        <input type="radio" name="pref-theme" value="dark-parchment" />
-        <input type="radio" name="pref-theme" value="dark-night" />
+        <input type="radio" name="pref-theme" value="system" checked />
+        <span data-pref-system-label>System</span>
+        <label data-pref-custom-theme hidden>
+          <input type="radio" name="pref-theme" value="custom" />
+          <span data-pref-custom-swatch></span>
+          <span data-pref-custom-name>Custom</span>
+        </label>
+        ${THEMES.map((theme) => `<input type="radio" name="pref-theme" value="${theme.id}" />`).join("")}
       </div>
 
       <div>
@@ -195,6 +203,56 @@ describe("preferencesPageClient (#90, #109)", () => {
     );
     expect(parchmentRadio.checked).toBe(true);
     document.removeEventListener("spheres:theme-change", onTheme);
+  });
+
+  it("checks Match System when no theme is stored and clears the key when chosen", () => {
+    cleanup = initPreferencesPage();
+    const system = q<HTMLInputElement>('input[value="system"]');
+    expect(system.checked).toBe(true);
+    expect(q("[data-pref-system-label]").textContent).toBe("System (Light)");
+
+    const orc = q<HTMLInputElement>('input[value="dark-orc"]');
+    orc.checked = true;
+    orc.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-orc");
+    expect(document.documentElement.dataset.polarity).toBe("dark");
+
+    system.checked = true;
+    system.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem("spheres-wiki-theme")).toBeNull();
+    expect(document.documentElement.dataset.theme).toBe("light");
+  });
+
+  it("shows the custom option only while a custom theme is saved", () => {
+    cleanup = initPreferencesPage();
+    const option = q<HTMLElement>("[data-pref-custom-theme]");
+    expect(option.hidden).toBe(true);
+
+    saveCustomTheme({
+      version: 1,
+      name: "Ember",
+      polarity: "dark",
+      tokens: { ...THEME_BY_ID["dark-aon"].tokens },
+    });
+    document.dispatchEvent(new CustomEvent(CUSTOM_THEME_EVENT));
+    expect(option.hidden).toBe(false);
+    expect(q("[data-pref-custom-name]").textContent).toBe("Ember");
+    expect(option.querySelector(".theme-swatch")).not.toBeNull();
+
+    clearCustomTheme();
+    document.dispatchEvent(new CustomEvent(CUSTOM_THEME_EVENT));
+    expect(option.hidden).toBe(true);
+  });
+
+  it("removes its listeners on cleanup", () => {
+    cleanup = initPreferencesPage();
+    cleanup();
+    const orc = q<HTMLInputElement>('input[value="dark-orc"]');
+    orc.checked = true;
+    orc.dispatchEvent(new Event("change"));
+    q<HTMLButtonElement>("#pref-scale-up").click();
+    expect(localStorage.getItem("spheres-wiki-theme")).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
   });
 
   it("resets content preferences and reading scale on Restore Defaults while preserving theme", () => {

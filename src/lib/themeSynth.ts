@@ -102,6 +102,8 @@ export interface ThemeAuditReport {
     passed: number;
     total: number;
     allPass: boolean;
+    /** Names of the checks that miss: accent names, "text", or "muted". */
+    failing: string[];
     accentMinWcag: number;
     accentMinApca: number;
   };
@@ -988,14 +990,16 @@ export function auditThemePalette(
     { name: "text", passes: textMinWcag >= 10 && textMinApca >= 85 },
     { name: "muted", passes: mutedMinWcag >= Math.max(5.0, minContrast) },
   ];
-  const passed = allChecks.filter((c) => c.passes).length;
+  const failing = allChecks.filter((c) => !c.passes).map((c) => c.name);
+  const passed = allChecks.length - failing.length;
 
   return {
     minContrastTarget: minContrast,
     wcagSummary: {
       passed,
       total: allChecks.length,
-      allPass: passed === allChecks.length,
+      allPass: failing.length === 0,
+      failing,
       accentMinWcag: minWcag,
       accentMinApca: minApca,
     },
@@ -1031,6 +1035,22 @@ function assembleThemeTokens(
 }
 
 /**
+ * Solve the accent tokens against fixed neutrals, so hand-tuned surfaces and
+ * text stay exactly as they are. Throws when no accent can meet the contrast
+ * target on those surfaces.
+ */
+export function harmonizeAccents(
+  neutrals: NeutralTokens,
+  spec: ThemeSpec,
+  tierMixes: readonly TierMixSpec[] = DEFAULT_TIER_MIXES,
+): ThemeTokens {
+  const isDark = spec.polarity === "dark";
+  const surfaceLab = rgbToLab(parseHex(neutrals["--clr-surface"]));
+  const pools = buildRolePools({ ...neutrals }, isDark, tierMixes, spec);
+  return assembleThemeTokens(neutrals, optimizeAccentSet(pools, surfaceLab));
+}
+
+/**
  * Mathematically synthesize a complete 12-token (13-property) theme palette.
  */
 export function synthesizeTheme(
@@ -1044,13 +1064,10 @@ export function synthesizeTheme(
     ...spec,
   };
   const isDark = resolved.polarity === "dark";
-  const neutrals = synthesizeNeutrals(resolved);
-  const neutralRecord: CssTokenRecord = { ...neutrals };
-  const surfaceLab = rgbToLab(parseHex(neutrals["--clr-surface"]));
-  const pools = buildRolePools(neutralRecord, isDark, tierMixes, resolved);
-  const tokens = assembleThemeTokens(
-    neutrals,
-    optimizeAccentSet(pools, surfaceLab),
+  const tokens = harmonizeAccents(
+    synthesizeNeutrals(resolved),
+    resolved,
+    tierMixes,
   );
 
   return {
@@ -1073,7 +1090,9 @@ export function synthesizeTheme(
 /**
  * Emit a ready-to-paste CSS block matching src/styles/global.css conventions.
  */
-export function formatThemeCss(theme: SynthesizedTheme): string {
+export function formatThemeCss(
+  theme: Pick<SynthesizedTheme, "id" | "polarity" | "tokens">,
+): string {
   const lines = [
     `:root[data-theme="${theme.id}"] {`,
     `  color-scheme: ${theme.polarity};`,
