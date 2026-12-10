@@ -16,6 +16,7 @@
 //   g) inline tag-row markup in pages — use TagRow.astro.
 //   h) per-system decorative art `<svg viewBox="0 0 800 140"` / `0 0 200 80`
 //      in pages/components — use SystemArt.astro.
+//   i) mobile outline markup outside MobileToc.astro (V49).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -175,6 +176,18 @@ if (inlineTagRow.length > 0) {
   failures.push(
     "tags-index idiom: inline tag-row markup — use TagRow.astro:",
     ...inlineTagRow,
+  );
+}
+
+const mobileTocReimpl = findMatches(
+  srcFiles.filter((f) => f.endsWith(".astro")),
+  /class="sphere-mobile-toc-summary"/,
+  new Set(["src/components/MobileToc.astro"]),
+);
+if (mobileTocReimpl.length > 0) {
+  failures.push(
+    "V49: inline mobile outline markup — use MobileToc.astro:",
+    ...mobileTocReimpl,
   );
 }
 
