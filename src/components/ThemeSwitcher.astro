@@ -7,23 +7,102 @@
 </button>
 
 <script>
-  const STORAGE_KEY = 'spheres-wiki-theme';
-  const ORDER = ['light', 'dark-parchment', 'dark-night'];
-  const LABELS: Record<string, string> = {
-    'light': 'Light',
-    'dark-parchment': 'Dark Parchment',
-    'dark-night': 'Dark Night',
-  };
+  import { THEME_BY_ID } from '@/config/themes';
+  import {
+    applyThemeToDocument,
+    readSavedCustomTheme,
+    readSavedThemePreference,
+    resolveThemeMode,
+    saveThemePreference,
+    type CustomThemeRecord,
+    type ResolvedThemeSelection,
+  } from '@/lib/themeRuntime';
+
+  const CYCLE_ORDER = ['light', 'dark-parchment', 'dark-night'] as const;
 
   const REDUCED_MOTION = () =>
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const PREFERS_DARK = () =>
+    window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   let activeThemeTransition: { skipTransition?: () => void } | null = null;
 
-  function applyTheme(value: string) {
-    const theme = (LABELS as Record<string, string>)[value] ? value : 'light';
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem(STORAGE_KEY, theme); } catch {}
-    syncButton(theme);
+  function isAcceptedThemeRequest(value: string): boolean {
+    return (
+      value === 'system' ||
+      value === 'custom' ||
+      Object.prototype.hasOwnProperty.call(THEME_BY_ID, value)
+    );
+  }
+
+  function resolveCurrent(): {
+    selection: ResolvedThemeSelection;
+    customRecord: CustomThemeRecord | null;
+  } {
+    const customRecord = readSavedCustomTheme();
+    const selection = resolveThemeMode(
+      readSavedThemePreference(),
+      PREFERS_DARK(),
+      customRecord,
+    );
+    return { selection, customRecord };
+  }
+
+  function themeLabelFor(
+    selection: ResolvedThemeSelection,
+    customRecord: CustomThemeRecord | null,
+  ): string {
+    if (selection.themeId === 'custom') {
+      return customRecord?.name ?? 'Custom';
+    }
+    return THEME_BY_ID[selection.themeId]?.label ?? selection.themeId;
+  }
+
+  function syncButton(
+    selection: ResolvedThemeSelection,
+    customRecord: CustomThemeRecord | null,
+  ) {
+    const btn = document.getElementById('theme-cycle-btn');
+    if (!btn) return;
+    const label = themeLabelFor(selection, customRecord);
+    btn.setAttribute(
+      'aria-label',
+      `Color theme: ${label}. Activate to switch theme.`,
+    );
+    const preset = THEME_BY_ID[selection.themeId];
+    const iconKind =
+      selection.polarity === 'light'
+        ? 'light'
+        : preset?.heroVariant === 'parchment'
+          ? 'parchment'
+          : 'night';
+    btn.querySelectorAll('.theme-icon').forEach((icon) => {
+      const show =
+        (iconKind === 'light' && icon.classList.contains('theme-icon-light')) ||
+        (iconKind === 'parchment' &&
+          icon.classList.contains('theme-icon-parchment')) ||
+        (iconKind === 'night' && icon.classList.contains('theme-icon-night'));
+      (icon as HTMLElement).style.display = show ? '' : 'none';
+    });
+  }
+
+  function applyResolved(
+    selection: ResolvedThemeSelection,
+    customRecord: CustomThemeRecord | null,
+  ) {
+    applyThemeToDocument(document.documentElement, selection, customRecord);
+    syncButton(selection, customRecord);
+  }
+
+  function syncCurrentTheme() {
+    const { selection, customRecord } = resolveCurrent();
+    applyResolved(selection, customRecord);
+  }
+
+  function commitThemePreference(value: string) {
+    saveThemePreference(value);
+    const customRecord = readSavedCustomTheme();
+    const selection = resolveThemeMode(value, PREFERS_DARK(), customRecord);
+    applyResolved(selection, customRecord);
   }
 
   function switchThemeCoordinated(value: string) {
@@ -33,7 +112,7 @@
 
     const commit = () => {
       root.classList.add('theme-switching');
-      applyTheme(value);
+      commitThemePreference(value);
       requestAnimationFrame(() => {
         root.classList.remove('theme-switching');
       });
@@ -49,7 +128,7 @@
     if (typeof startVT === 'function' && !REDUCED_MOTION()) {
       const vt = startVT.call(document, () => {
         root.classList.add('theme-switching');
-        applyTheme(value);
+        commitThemePreference(value);
       });
       activeThemeTransition = vt;
       vt.finished?.finally(() => {
@@ -62,35 +141,17 @@
     commit();
   }
 
-  function syncButton(theme: string) {
-    const btn = document.getElementById('theme-cycle-btn');
-    if (!btn) return;
-    btn.setAttribute('aria-label', `Color theme: ${LABELS[theme] ?? theme}. Activate to switch theme.`);
-    btn.querySelectorAll('.theme-icon').forEach((icon) => {
-      const show =
-        (theme === 'light' && icon.classList.contains('theme-icon-light')) ||
-        (theme === 'dark-parchment' && icon.classList.contains('theme-icon-parchment')) ||
-        (theme === 'dark-night' && icon.classList.contains('theme-icon-night'));
-      (icon as HTMLElement).style.display = show ? '' : 'none';
-    });
-  }
-
-  function currentTheme() {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored && (LABELS as Record<string, string>)[stored]) return stored;
-    } catch {}
-    return document.documentElement.dataset.theme || 'light';
-  }
-
   function bindSwitcher() {
     const btn = document.getElementById('theme-cycle-btn') as HTMLButtonElement | null;
-    const theme = currentTheme();
-    applyTheme(theme);
+    syncCurrentTheme();
     if (!btn || btn.dataset.bound === 'true') return;
     btn.dataset.bound = 'true';
     btn.addEventListener('click', () => {
-      const next = ORDER[(ORDER.indexOf(currentTheme()) + 1) % ORDER.length];
+      const { selection } = resolveCurrent();
+      const idx = CYCLE_ORDER.indexOf(
+        selection.themeId as (typeof CYCLE_ORDER)[number],
+      );
+      const next = CYCLE_ORDER[(idx + 1) % CYCLE_ORDER.length];
       switchThemeCoordinated(next);
     });
   }
@@ -104,19 +165,24 @@
   if (!windowWithThemeRuntime[themeRuntimeKey]) {
     windowWithThemeRuntime[themeRuntimeKey] = true;
     document.addEventListener('astro:page-load', bindSwitcher);
-    // View Transitions replace the document on navigation, dropping
-    // documentElement.dataset.theme. Re-stamp synchronously on swap —
-    // same task, before paint — or the new page flashes light theme.
-    document.addEventListener('astro:after-swap', () => applyTheme(currentTheme()));
+    document.addEventListener('astro:after-swap', syncCurrentTheme);
     document.addEventListener('spheres:theme-change', (e) => {
       const next = (e as CustomEvent<{ theme?: string }>).detail?.theme;
-      if (next && (LABELS as Record<string, string>)[next]) {
+      if (next && isAcceptedThemeRequest(next)) {
         e.preventDefault();
         switchThemeCoordinated(next);
       } else {
-        syncButton(currentTheme());
+        syncCurrentTheme();
       }
     });
+    window
+      .matchMedia?.('(prefers-color-scheme: dark)')
+      .addEventListener?.('change', () => {
+        const stored = readSavedThemePreference();
+        if (!stored || stored === 'system') {
+          syncCurrentTheme();
+        }
+      });
   }
   bindSwitcher();
 </script>

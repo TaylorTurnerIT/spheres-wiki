@@ -1,7 +1,20 @@
-// Pure ESM color-science math library (zero external dependencies).
+// Pure browser- and CLI-safe color-science math library (zero external dependencies).
 // Covers sRGB/linear conversions, CSS sRGB mixing, WCAG 2.1 contrast,
 // Bjorn Ottosson OKLab/OKLCH, CIE Lab + CIEDE2000, APCA 0.0.98G-4g,
 // and Machado 2009 color-vision-deficiency (CVD) simulation.
+
+export type RgbTuple = [number, number, number];
+export type LabTuple = [number, number, number];
+
+export interface OklchColor {
+  L: number;
+  C: number;
+  H: number;
+}
+
+export type CvdType = "protanopia" | "deuteranopia" | "tritanopia";
+type CvdRow = readonly [number, number, number];
+type CvdMatrix = readonly [CvdRow, CvdRow, CvdRow];
 
 const DEG_TO_RAD = Math.PI / 180;
 const POW25_7 = 25 ** 7;
@@ -9,7 +22,7 @@ const POW25_7 = 25 ** 7;
 /**
  * Machado et al. (2009) severity-1.0 dichromacy matrices applied in linear RGB.
  */
-export const CVD_MATRICES = {
+export const CVD_MATRICES: Record<CvdType, CvdMatrix> = {
   protanopia: [
     [0.152286, 1.052583, -0.204868],
     [0.114503, 0.786281, 0.099216],
@@ -27,18 +40,18 @@ export const CVD_MATRICES = {
   ],
 };
 
-function clamp01(value) {
+function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-function clampByte(value) {
+function clampByte(value: number): number {
   return Math.min(255, Math.max(0, Math.round(value)));
 }
 
 /**
  * Parse a 3-digit (#rgb) or 6-digit (#rrggbb) hex string into [r, g, b] in 0..255.
  */
-export function parseHex(hex) {
+export function parseHex(hex: string): RgbTuple {
   if (typeof hex !== "string") {
     throw new Error(`Invalid hex color: ${String(hex)}`);
   }
@@ -58,7 +71,7 @@ export function parseHex(hex) {
 /**
  * Format an [r, g, b] triplet (0..255) as a lowercase #rrggbb hex string.
  */
-export function formatHex(rgb) {
+export function formatHex(rgb: readonly [number, number, number]): string {
   return `#${rgb
     .map((v) => clampByte(v).toString(16).padStart(2, "0"))
     .join("")}`;
@@ -67,7 +80,7 @@ export function formatHex(rgb) {
 /**
  * Convert an 8-bit sRGB channel (0..255) to linear-light sRGB (0..1).
  */
-export function srgbToLinear(v) {
+export function srgbToLinear(v: number): number {
   const c = v / 255;
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 }
@@ -75,14 +88,18 @@ export function srgbToLinear(v) {
 /**
  * Convert a linear-light sRGB channel (0..1) to an 8-bit sRGB channel (0..255).
  */
-export function linearToSrgb(v) {
+export function linearToSrgb(v: number): number {
   return 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
 }
 
 /**
  * Linearly interpolate two sRGB colors matching CSS `color-mix(in srgb, a share, b (1 - share))`.
  */
-export function mixSrgb(a, share, b) {
+export function mixSrgb(
+  a: readonly [number, number, number],
+  share: number,
+  b: readonly [number, number, number],
+): RgbTuple {
   const otherShare = 1 - share;
   return [
     a[0] * share + b[0] * otherShare,
@@ -94,7 +111,9 @@ export function mixSrgb(a, share, b) {
 /**
  * WCAG 2.1 relative luminance for an [r, g, b] sRGB triplet.
  */
-export function relativeLuminance(rgb) {
+export function relativeLuminance(
+  rgb: readonly [number, number, number],
+): number {
   return (
     0.2126 * srgbToLinear(rgb[0]) +
     0.7152 * srgbToLinear(rgb[1]) +
@@ -105,7 +124,10 @@ export function relativeLuminance(rgb) {
 /**
  * WCAG 2.1 contrast ratio between two sRGB colors (range 1..21).
  */
-export function wcagContrast(a, b) {
+export function wcagContrast(
+  a: readonly [number, number, number],
+  b: readonly [number, number, number],
+): number {
   const lumA = relativeLuminance(a);
   const lumB = relativeLuminance(b);
   const hi = Math.max(lumA, lumB);
@@ -116,7 +138,7 @@ export function wcagContrast(a, b) {
 /**
  * Convert sRGB [r, g, b] to OKLCH { L, C, H } using Bjorn Ottosson's exact matrices.
  */
-export function rgbToOklch(rgb) {
+export function rgbToOklch(rgb: readonly [number, number, number]): OklchColor {
   const r = srgbToLinear(rgb[0]);
   const g = srgbToLinear(rgb[1]);
   const b = srgbToLinear(rgb[2]);
@@ -135,32 +157,41 @@ export function rgbToOklch(rgb) {
  * Convert OKLCH (L, C, H) to rounded sRGB [r, g, b].
  * Returns null if any linear channel falls outside [-1e-4, 1.0001].
  */
-export function oklchToRgb(L, C, H) {
+export function oklchToRgb(L: number, C: number, H: number): RgbTuple | null {
   const rad = H * DEG_TO_RAD;
   const a = C * Math.cos(rad);
   const b = C * Math.sin(rad);
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const linear = [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ];
-  if (linear.some((x) => x < -1e-4 || x > 1.0001)) {
+  const rLin = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+  const gLin = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+  const bLin = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
+  if (
+    rLin < -1e-4 ||
+    rLin > 1.0001 ||
+    gLin < -1e-4 ||
+    gLin > 1.0001 ||
+    bLin < -1e-4 ||
+    bLin > 1.0001
+  ) {
     return null;
   }
-  return linear.map((x) => Math.round(linearToSrgb(clamp01(x))));
+  return [
+    Math.round(linearToSrgb(clamp01(rLin))),
+    Math.round(linearToSrgb(clamp01(gLin))),
+    Math.round(linearToSrgb(clamp01(bLin))),
+  ];
 }
 
-function xyzToLabComponent(t) {
+function xyzToLabComponent(t: number): number {
   return t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116;
 }
 
 /**
  * Convert sRGB [r, g, b] to CIE L*a*b* (D65) [L, a, b].
  */
-export function rgbToLab(rgb) {
+export function rgbToLab(rgb: readonly [number, number, number]): LabTuple {
   const r = srgbToLinear(rgb[0]);
   const g = srgbToLinear(rgb[1]);
   const b = srgbToLinear(rgb[2]);
@@ -173,12 +204,12 @@ export function rgbToLab(rgb) {
   return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
 }
 
-function labHueDeg(b, a) {
+function labHueDeg(b: number, a: number): number {
   if (a === 0 && b === 0) return 0;
   return (Math.atan2(b, a) / DEG_TO_RAD + 360) % 360;
 }
 
-function deltaHuePrime(h1, h2, cProd) {
+function deltaHuePrime(h1: number, h2: number, cProd: number): number {
   if (cProd === 0) return 0;
   const diff = h2 - h1;
   if (diff > 180) return diff - 360;
@@ -186,7 +217,7 @@ function deltaHuePrime(h1, h2, cProd) {
   return diff;
 }
 
-function meanHuePrime(h1, h2, cProd) {
+function meanHuePrime(h1: number, h2: number, cProd: number): number {
   const sum = h1 + h2;
   if (cProd === 0) return sum;
   if (Math.abs(h1 - h2) <= 180) return sum / 2;
@@ -196,7 +227,10 @@ function meanHuePrime(h1, h2, cProd) {
 /**
  * CIEDE2000 perceptual color difference between two CIE L*a*b* triplets.
  */
-export function deltaE2000(lab1, lab2) {
+export function deltaE2000(
+  lab1: readonly [number, number, number],
+  lab2: readonly [number, number, number],
+): number {
   const [L1, a1, b1] = lab1;
   const [L2, a2, b2] = lab2;
   const cBar = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2;
@@ -247,7 +281,7 @@ const APCA_BLK_CLAMP = 1414 / 1000;
 /**
  * APCA 0.0.98G-4g luminance Y with black soft-clamp.
  */
-export function apcaLuminance(rgb) {
+export function apcaLuminance(rgb: readonly [number, number, number]): number {
   const y =
     0.2126729 * (rgb[0] / 255) ** 2.4 +
     0.7151522 * (rgb[1] / 255) ** 2.4 +
@@ -255,12 +289,12 @@ export function apcaLuminance(rgb) {
   return y < 0.022 ? y + (0.022 - y) ** APCA_BLK_CLAMP : y;
 }
 
-function scaleApcaDarkOnLight(bgY, txtY) {
+function scaleApcaDarkOnLight(bgY: number, txtY: number): number {
   const sapc = (bgY ** 0.56 - txtY ** 0.57) * 1.14;
   return sapc < 0.1 ? 0 : (sapc - 0.027) * 100;
 }
 
-function scaleApcaLightOnDark(bgY, txtY) {
+function scaleApcaLightOnDark(bgY: number, txtY: number): number {
   const sapc = (bgY ** 0.65 - txtY ** 0.62) * 1.14;
   return sapc > -0.1 ? 0 : (sapc + 0.027) * 100;
 }
@@ -269,7 +303,10 @@ function scaleApcaLightOnDark(bgY, txtY) {
  * APCA 0.0.98G-4g signed lightness contrast (Lc).
  * Positive for dark text on light background, negative for light text on dark background.
  */
-export function apcaContrast(textRgb, bgRgb) {
+export function apcaContrast(
+  textRgb: readonly [number, number, number],
+  bgRgb: readonly [number, number, number],
+): number {
   const txtY = apcaLuminance(textRgb);
   const bgY = apcaLuminance(bgRgb);
   if (Math.abs(bgY - txtY) < 0.0005) return 0;
@@ -281,26 +318,47 @@ export function apcaContrast(textRgb, bgRgb) {
 /**
  * Simulate Machado 2009 severity-1.0 color vision deficiency in linear RGB.
  */
-export function simulateCvd(rgb, type) {
+export function simulateCvd(
+  rgb: readonly [number, number, number],
+  type: CvdType,
+): RgbTuple {
   const matrix = CVD_MATRICES[type];
   if (!matrix) {
-    throw new Error(`Unknown CVD type: ${type}`);
+    throw new Error(`Unknown CVD type: ${String(type)}`);
   }
-  const linear = [
+  const linear: RgbTuple = [
     srgbToLinear(rgb[0]),
     srgbToLinear(rgb[1]),
     srgbToLinear(rgb[2]),
   ];
-  return matrix.map((row) =>
+  return [
     linearToSrgb(
-      clamp01(row[0] * linear[0] + row[1] * linear[1] + row[2] * linear[2]),
+      clamp01(
+        matrix[0][0] * linear[0] +
+          matrix[0][1] * linear[1] +
+          matrix[0][2] * linear[2],
+      ),
     ),
-  );
+    linearToSrgb(
+      clamp01(
+        matrix[1][0] * linear[0] +
+          matrix[1][1] * linear[1] +
+          matrix[1][2] * linear[2],
+      ),
+    ),
+    linearToSrgb(
+      clamp01(
+        matrix[2][0] * linear[0] +
+          matrix[2][1] * linear[1] +
+          matrix[2][2] * linear[2],
+      ),
+    ),
+  ];
 }
 
 /**
  * Shortest circular arc between two hue angles in degrees, within [0, 180].
  */
-export function hueDistance(a, b) {
+export function hueDistance(a: number, b: number): number {
   return Math.abs(((((a - b) % 360) + 540) % 360) - 180);
 }
