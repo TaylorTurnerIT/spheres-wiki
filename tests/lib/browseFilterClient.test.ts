@@ -276,7 +276,7 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
   });
 });
 
-describe("browseFilterClient letter headers, jump strip, and reset bar", () => {
+describe("browseFilterClient continuous table, jump strip, and reset bar", () => {
   function mountNavigation(): void {
     document.querySelector("#feats-table")?.insertAdjacentHTML(
       "beforebegin",
@@ -292,32 +292,42 @@ describe("browseFilterClient letter headers, jump strip, and reset bar", () => {
   }
 
   function stubTail(): void {
+    const row = (name: string) => ({
+      n: name,
+      u: `/power/feats/general/${name.toLowerCase().replace(" ", "-")}/`,
+      sys: "power",
+      k: "power",
+      sl: "Spheres of Power",
+      cat: "general",
+      cl: "General",
+      t: [],
+      p: "",
+      m: "Summary",
+      q: name.toLowerCase(),
+    });
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
           cap: 1,
-          total: 2,
+          total: 3,
           labels: {},
-          tail: [
-            {
-              n: "Beta Feat",
-              u: "/power/feats/general/beta/",
-              sys: "power",
-              k: "power",
-              sl: "Spheres of Power",
-              cat: "general",
-              cl: "General",
-              t: [],
-              p: "",
-              m: "Summary",
-              q: "beta feat",
-            },
-          ],
+          tail: [row("Beta One"), row("Beta Two")],
         }),
       }),
     );
+  }
+
+  /** Record which elements the client scrolls into view. */
+  function spyOnScroll(): Element[] {
+    const scrolled: Element[] = [];
+    vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(
+      function (this: HTMLElement) {
+        scrolled.push(this);
+      },
+    );
+    return scrolled;
   }
 
   const jumpButton = (letter: string) =>
@@ -325,15 +335,10 @@ describe("browseFilterClient letter headers, jump strip, and reset bar", () => {
       `[data-letter-jump="${letter}"]`,
     ) as HTMLButtonElement;
 
-  it("loads the tail on jump, adds a header row, and disables empty letters", async () => {
+  it("loads the tail on jump, adds rows without dividers, and disables empty letters", async () => {
     mountNavigation();
     stubTail();
-    const scrolled: Element[] = [];
-    vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(
-      function (this: HTMLElement) {
-        scrolled.push(this);
-      },
-    );
+    const scrolled = spyOnScroll();
 
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
@@ -341,15 +346,47 @@ describe("browseFilterClient letter headers, jump strip, and reset bar", () => {
     expect(jumpButton("B").disabled).toBe(false);
 
     jumpButton("B").click();
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await new Promise((resolve) => setTimeout(resolve, 60));
 
-    const header = document.querySelector(
-      '[data-letter="B"] [data-letter-header] th',
+    const group = document.querySelector('[data-letter="B"]');
+    // The table is continuous: a letter group holds entry rows only.
+    expect(document.querySelector("[data-letter-header]")).toBeNull();
+    expect(group?.querySelectorAll("tr:not(.browse-row)")).toHaveLength(0);
+    // Two alignments on the same row: before and after nearby rows render.
+    const first = group?.querySelector(".browse-row");
+    expect(scrolled).toEqual([first, first]);
+    // Focus follows the jump so keyboard users continue from that row.
+    expect(document.activeElement).toBe(
+      group?.querySelector(".browse-name-link"),
     );
-    expect(header?.textContent).toBe("B");
-    expect(scrolled).toContain(header);
     expect(jumpButton("B").disabled).toBe(false);
     expect(jumpButton("Q").disabled).toBe(true);
+    vi.restoreAllMocks();
+  });
+
+  it("jumps to the first row of a letter that the filters leave visible", async () => {
+    mountNavigation();
+    stubTail();
+    const scrolled = spyOnScroll();
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    jumpButton("B").click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "two";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    // Let the first jump finish its second alignment before recording.
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    scrolled.length = 0;
+    jumpButton("B").click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    expect(
+      new Set(scrolled.map((el) => (el as HTMLElement).dataset.name)),
+    ).toEqual(new Set(["beta two"]));
+    expect(document.activeElement?.textContent).toBe("Beta Two");
     vi.restoreAllMocks();
   });
 

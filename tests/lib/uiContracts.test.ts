@@ -210,6 +210,40 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     }
   });
 
+  it("keeps the feat catalog a continuous table under two control rows", () => {
+    const table = readSrc("src/components/BrowseTable.astro");
+    const controls = readSrc("src/components/BrowseControls.astro");
+    const client = readSrc("src/lib/browseFilterClient.ts");
+    const feats = readSrc("src/pages/feats/index.astro");
+
+    for (const src of [table, client]) {
+      expect(src).not.toContain("data-letter-header");
+      expect(src).not.toContain("browse-letter-row");
+      expect(src).not.toContain("browse-letter-cell");
+    }
+    // Zebra striping restarts in every letter group, so there is none.
+    expect(table).not.toContain("nth-child(even)");
+    expect(table).toContain('class="browse-letter-group" data-letter={letter}');
+    // The description toggle shares the A–Z row instead of the filter row.
+    expect(table).toMatch(
+      /class="browse-jump-row"[\s\S]*-jump`[\s\S]*<\/nav>\s*<label class="browse-desc-toggle">/,
+    );
+    expect(controls).not.toContain("-desc`");
+    expect(feats).not.toContain("feats-intro");
+    expect(feats).not.toContain("A searchable catalog of every feat");
+  });
+
+  it("keeps summary content valid and the closed archetype selector under the outline", () => {
+    const card = readSrc("src/components/EntryCard.astro");
+    const swapper = readSrc("src/components/ArchetypeSwapper.astro");
+
+    // <summary> allows phrasing content only.
+    expect(card).toContain('<span class="entry-card-preview"');
+    expect(card).not.toContain('<p class="entry-card-preview"');
+    expect(swapper).not.toMatch(/style="[^"]*z-index/);
+    expect(swapper).toContain(":has(.ts-wrapper.dropdown-active)");
+  });
+
   it("keeps collapsed class traits findable and filterable", () => {
     const catalog = readSrc("src/components/TraitCatalogSection.astro");
     const swapper = readSrc("src/components/ArchetypeSwapper.astro");

@@ -42,12 +42,7 @@ const tagOptions = featTagOptions(allRows, maps.tagMap);
     systemOptions={systemOptions}
     categoryOptions={categoryOptions}
     tagOptions={tagOptions}
-  >
-    <p class="feats-intro" slot="intro">
-      A searchable catalog of every feat across the Spheres systems. Filter, sort,
-      and open any feat's full page.
-    </p>
-  </BrowseControls>
+  />
 
   <BrowseTable
     rows={rows}
@@ -71,13 +66,3 @@ const tagOptions = featTagOptions(allRows, maps.tagMap);
 <script>
   import "@/lib/browseFilterClient";
 </script>
-
-<style>
-  .feats-intro {
-    font-size: var(--fs-sm);
-    color: var(--clr-muted);
-    line-height: 1.55;
-    margin-bottom: var(--sp-4);
-    text-align: center;
-  }
-</style>

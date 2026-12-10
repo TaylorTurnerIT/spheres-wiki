@@ -8,6 +8,7 @@
  * - Mobile TOC drawer auto-close
  * - Clean AbortController teardown on Astro View Transition swap (SPEC V25/V77)
  */
+import { scrollToAnchor } from "@/lib/anchorScroll";
 import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
 
 export interface SphereFilterState {
@@ -353,24 +354,6 @@ function expandCollapsedAncestor(target: HTMLElement): void {
   }
 }
 
-function scheduleAnchorScroll(target: HTMLElement): void {
-  const scroll = () => {
-    if (target.isConnected && typeof target.scrollIntoView === "function") {
-      target.scrollIntoView({ block: "start" });
-    }
-  };
-  if (typeof requestAnimationFrame !== "function") {
-    scroll();
-    return;
-  }
-  requestAnimationFrame(() => {
-    scroll();
-    // Cards near the target take their real height only after this scroll
-    // (content-visibility), so align once more after they have rendered.
-    requestAnimationFrame(() => requestAnimationFrame(scroll));
-  });
-}
-
 function highlightHashTarget(
   target: HTMLElement,
   timers: ReturnType<typeof setTimeout>[],
@@ -399,7 +382,7 @@ function revealAnchorById(
     "details.entry-card--collapsible",
   );
   if (detailsCard) detailsCard.open = true;
-  scheduleAnchorScroll(target);
+  scrollToAnchor(target);
   highlightHashTarget(target, timers);
   return target;
 }

@@ -20,7 +20,7 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
 ---
 
 {options.length > 0 && (
-  <div class="archetypes-selector-group" style="min-width: 250px; flex: 1; max-width: 400px; z-index: 30;">
+  <div class="archetypes-selector-group" style="min-width: 250px; flex: 1; max-width: 400px;">
     <label for="archetype-select" class="archetypes-selector-label">Archetypes:</label>
     <select id="archetype-select" class="ts-hidden-select" multiple autocomplete="off">
       {options.map(opt => (
@@ -594,10 +594,18 @@ document.addEventListener('astro:page-load', () => {
 </script>
 
 <style>
+  /* Below the sticky mobile outline (z-index 20) while closed, above it while
+     the dropdown is open. */
   .archetypes-selector-group {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  :global(.archetypes-selector-group:has(.ts-wrapper.dropdown-active)) {
+    z-index: 30;
   }
 
   .archetypes-selector-label {
