@@ -8,10 +8,7 @@ import { createTocEngine } from "../../src/lib/tocEngine";
 describe("TOC Scrollspy & Collapsible Section Verification", () => {
   const rootDir = path.resolve(__dirname, "../../");
   const tocPath = path.join(rootDir, "src/components/TableOfContents.astro");
-  const archetypeSwapperPath = path.join(
-    rootDir,
-    "src/components/ArchetypeSwapper.astro",
-  );
+  const classClientPath = path.join(rootDir, "src/lib/classPageClient.ts");
   const spherePath = path.join(
     rootDir,
     "src/pages/[system]/[sphere]/index.astro",
@@ -31,11 +28,11 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
     );
   });
 
-  it("verifies that ArchetypeSwapper.astro dispatches class-feature-collapse event", () => {
-    const content = fs.readFileSync(archetypeSwapperPath, "utf8");
-    expect(content).toContain("class-feature-collapse");
+  it("verifies that trait catalog toggles pass the feature id through collapseClient", () => {
+    const content = fs.readFileSync(classClientPath, "utf8");
+    expect(content).toContain("@/lib/collapseClient");
     expect(content).toContain(
-      "detail: { id: featureId, collapsed: willCollapse }",
+      "bindCollapseToggle(btn, target, btn.dataset.featureId, signal)",
     );
   });
 

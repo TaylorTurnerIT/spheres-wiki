@@ -17,6 +17,7 @@
 //   h) per-system decorative art `<svg viewBox="0 0 800 140"` / `0 0 200 80`
 //      in pages/components — use SystemArt.astro.
 //   i) mobile outline markup outside MobileToc.astro (V49).
+//   j) class roster markup outside ClassRoster.astro (V49).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -60,6 +61,16 @@ function findMatches(files, pattern, exclude = new Set()) {
     });
   }
   return violations;
+}
+
+/** Whole-file match, for markup that spans several lines. */
+function findFileMatches(files, pattern, exclude = new Set()) {
+  return files
+    .map((file) => ({ file, rel: path.relative(rootDir, file) }))
+    .filter(({ file, rel }) => {
+      return !exclude.has(rel) && pattern.test(fs.readFileSync(file, "utf8"));
+    })
+    .map(({ rel }) => rel);
 }
 
 const srcFiles = listSourceFiles(path.join(rootDir, "src"));
@@ -179,15 +190,34 @@ if (inlineTagRow.length > 0) {
   );
 }
 
-const mobileTocReimpl = findMatches(
-  srcFiles.filter((f) => f.endsWith(".astro")),
-  /class="sphere-mobile-toc-summary"/,
-  new Set(["src/components/MobileToc.astro"]),
-);
+// Matches the summary class in any attribute form (class, class:list, a prop)
+// and a hand-rolled <details> outline whose attributes span several lines.
+const astroFiles = srcFiles.filter((f) => f.endsWith(".astro"));
+const MOBILE_TOC_HOME = new Set(["src/components/MobileToc.astro"]);
+const mobileTocReimpl = [
+  ...findMatches(astroFiles, /sphere-mobile-toc-summary/, MOBILE_TOC_HOME),
+  ...findFileMatches(
+    astroFiles,
+    /<details\b[^>]*?\bsphere-mobile-toc(?![\w-])/,
+    MOBILE_TOC_HOME,
+  ),
+];
 if (mobileTocReimpl.length > 0) {
   failures.push(
     "V49: inline mobile outline markup — use MobileToc.astro:",
     ...mobileTocReimpl,
+  );
+}
+
+const classRosterReimpl = findMatches(
+  astroFiles,
+  /class(?::list)?=[^>]*\bclass-(?:roster|item)(?![\w-])/,
+  new Set(["src/components/ClassRoster.astro"]),
+);
+if (classRosterReimpl.length > 0) {
+  failures.push(
+    "V49: inline class roster markup — use ClassRoster.astro:",
+    ...classRosterReimpl,
   );
 }
 

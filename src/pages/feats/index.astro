@@ -49,7 +49,12 @@ const tagOptions = featTagOptions(allRows, maps.tagMap);
     </p>
   </BrowseControls>
 
-  <BrowseTable rows={rows} tagMap={maps.tagMap} bookMetaMap={maps.bookMetaMap} />
+  <BrowseTable
+    rows={rows}
+    tagMap={maps.tagMap}
+    bookMetaMap={maps.bookMetaMap}
+    allNames={allRows.map((row) => row.name)}
+  />
 
   {
     tailCount > 0 && (

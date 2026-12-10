@@ -20,7 +20,7 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
 ---
 
 {options.length > 0 && (
-  <div class="archetypes-selector-group" style="min-width: 250px; flex: 1; max-width: 400px; z-index: 10;">
+  <div class="archetypes-selector-group" style="min-width: 250px; flex: 1; max-width: 400px; z-index: 30;">
     <label for="archetype-select" class="archetypes-selector-label">Archetypes:</label>
     <select id="archetype-select" class="ts-hidden-select" multiple autocomplete="off">
       {options.map(opt => (
@@ -56,6 +56,7 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
 })}
 
 <script>
+import { CLASS_FEATURES_RESET_EVENT } from '@/lib/classPageClient';
 import { createTomSelect } from '@/lib/tomSelectInit';
 import { ordinal } from '@/lib/levelLabel';
 
@@ -97,6 +98,21 @@ function replaceInTextNodes(
   }
 }
 
+/** Point mobile outline links at the features that replaced their targets. */
+function relinkMobileOutline(
+  outline: HTMLElement | null,
+  features: Array<{ featureId: string; name: string; replaces: string[] }>,
+): void {
+  for (const feature of features) {
+    for (const baseId of feature.replaces) {
+      const link = outline?.querySelector<HTMLAnchorElement>(`a[href="#${baseId}"]`);
+      if (!link) continue;
+      link.textContent = feature.name;
+      link.setAttribute('href', `#${feature.featureId}`);
+    }
+  }
+}
+
 document.addEventListener('astro:page-load', () => {
   cleanupArchetypePage();
   const controller = new AbortController();
@@ -109,57 +125,13 @@ document.addEventListener('astro:page-load', () => {
     }
   };
 
-  // ──── TRAIT CATALOG TOGGLE ──────────────────────────────────────────────
-  document.querySelectorAll<HTMLButtonElement>('.trait-catalog-toggle').forEach(btn => {
-    const featureId = btn.dataset.featureId!;
-    const wrapper = document.getElementById(`${featureId}-traits`);
-    if (!wrapper) return;
-
-    btn.addEventListener('click', () => {
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      const willCollapse = isExpanded;
-
-      btn.setAttribute('aria-expanded', (!willCollapse).toString());
-      btn.classList.toggle('is-collapsed', willCollapse);
-      wrapper.setAttribute('aria-hidden', willCollapse.toString());
-      wrapper.inert = willCollapse;
-      wrapper.classList.toggle('is-open', !willCollapse);
-      document.dispatchEvent(new CustomEvent('class-feature-collapse', {
-        detail: { id: featureId, collapsed: willCollapse },
-      }));
-    }, { signal });
-  });
-
-  function rebindTraitToggles() {
-    document.querySelectorAll<HTMLButtonElement>('.trait-catalog-toggle').forEach(btn => {
-      const newBtn = btn.cloneNode(true) as HTMLButtonElement;
-      btn.parentNode!.replaceChild(newBtn, btn);
-
-      const featureId = newBtn.dataset.featureId!;
-      const wrapper = document.getElementById(`${featureId}-traits`);
-      if (!wrapper) return;
-
-      newBtn.addEventListener('click', () => {
-        const isExpanded = newBtn.getAttribute('aria-expanded') === 'true';
-        const willCollapse = isExpanded;
-
-        newBtn.setAttribute('aria-expanded', (!willCollapse).toString());
-        newBtn.classList.toggle('is-collapsed', willCollapse);
-        wrapper.setAttribute('aria-hidden', willCollapse.toString());
-        wrapper.inert = willCollapse;
-        wrapper.classList.toggle('is-open', !willCollapse);
-        document.dispatchEvent(new CustomEvent('class-feature-collapse', {
-          detail: { id: featureId, collapsed: willCollapse },
-        }));
-      }, { signal });
-    });
-  }
-
   // ──── DYNAMIC ARCHETYPE SWAPPER ─────────────────────────────────────────
   const warningBanner = document.querySelector<HTMLElement>('.archetype-warning-banner');
   const table = document.querySelector<HTMLElement>('.class-progression-table');
   const tocGroupContainer = document.querySelector<HTMLElement>('.toc-list');
   const selectEl = document.getElementById('archetype-select') as HTMLSelectElement | null;
+  const mobileOutline = document.querySelector<HTMLElement>('.sphere-mobile-toc-body');
+  const originalOutlineHtml = mobileOutline?.innerHTML ?? '';
 
   let specialColIdx = 5;
   if (table) {
@@ -252,6 +224,8 @@ document.addEventListener('astro:page-load', () => {
       card.id = card.dataset.originalId!;
       card.className = 'class-feature' + (card.dataset.originalHtml!.includes('trait-catalog-toggle') ? ' class-feature--container' : '');
     });
+    // The reset created new trait catalog elements; they need listeners.
+    document.dispatchEvent(new CustomEvent(CLASS_FEATURES_RESET_EVENT));
 
     // 2. Reset class-info overrides
     document.querySelectorAll('[id^="class-val-"]').forEach(el => {
@@ -270,6 +244,7 @@ document.addEventListener('astro:page-load', () => {
 
     // 5. Reset ToC
     if (tocGroupContainer) tocGroupContainer.innerHTML = tocGroupContainer.dataset.originalHtml!;
+    if (mobileOutline) mobileOutline.innerHTML = originalOutlineHtml;
 
     // 6. Reset warning banner
     if (warningBanner) {
@@ -277,10 +252,7 @@ document.addEventListener('astro:page-load', () => {
       warningBanner.innerHTML = '';
     }
 
-    if (selectedArcIds.length === 0) {
-      rebindTraitToggles();
-      return;
-    }
+    if (selectedArcIds.length === 0) return;
 
     // 7. Filter active features
     const activeFeatures = templates.filter(f => selectedArcIds.includes(f.archetypeId));
@@ -558,7 +530,7 @@ document.addEventListener('astro:page-load', () => {
       });
     }
 
-    rebindTraitToggles();
+    relinkMobileOutline(mobileOutline, activeFeatures);
   }
 
   // ── TomSelect initialization (T-005) ──────────────────────────────────────

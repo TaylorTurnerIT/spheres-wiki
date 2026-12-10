@@ -23,9 +23,15 @@ interface Props {
 }
 
 const { featureId, featureName, entries, systemId, className, tagMap, bookMetaMap } = Astro.props;
+
+/** Catalogs at least this long get an inline text filter. */
+const FILTER_THRESHOLD = 12;
+const showFilter = entries.length >= FILTER_THRESHOLD;
+const filterLabel = `Filter ${featureName} options`;
 ---
 
 <button
+  type="button"
   class="trait-catalog-toggle is-collapsed"
   data-feature-id={featureId}
   aria-expanded="false"
@@ -35,8 +41,22 @@ const { featureId, featureName, entries, systemId, className, tagMap, bookMetaMa
   <span class="trait-catalog-toggle-chevron" aria-hidden="true">▾</span>
 </button>
 
-<div class="trait-catalog-wrapper" id={`${featureId}-traits`} aria-hidden="true" inert>
+<!-- hidden="until-found" lets Find-in-page match collapsed traits and open the catalog. -->
+<div class="trait-catalog-wrapper" id={`${featureId}-traits`} aria-hidden="true" hidden="until-found">
   <div class="trait-catalog">
+    {showFilter && (
+      <div class="trait-filter" data-pagefind-ignore>
+        <input
+          type="search"
+          class="trait-filter-input"
+          placeholder={filterLabel}
+          aria-label={filterLabel}
+          autocomplete="off"
+          data-trait-filter
+        />
+        <span class="sr-only" aria-live="polite" data-trait-filter-status></span>
+      </div>
+    )}
     {entries.map(({ trait, Content: TraitContent, sourceBookTitle }) => (
       <EntryCard
         id={trait.id}
@@ -54,6 +74,9 @@ const { featureId, featureName, entries, systemId, className, tagMap, bookMetaMa
         )}
       </EntryCard>
     ))}
+    {showFilter && (
+      <p class="section-empty" data-trait-filter-empty hidden>No options match that filter.</p>
+    )}
   </div>
 </div>
 
@@ -102,26 +125,47 @@ const { featureId, featureName, entries, systemId, className, tagMap, bookMetaMa
     transform: rotate(-90deg);
   }
 
+  /* collapseClient drives max-height; no display rule here, so the
+     `hidden` attribute still works where until-found is unsupported. */
   .trait-catalog-wrapper {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.25s ease;
-  }
-
-  .trait-catalog-wrapper.is-open {
-    grid-template-rows: 1fr;
+    transition: max-height 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .trait-catalog {
-    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 0;
-    overflow: hidden;
   }
 
-  .trait-catalog-wrapper.is-open .trait-catalog {
+  .trait-catalog-wrapper[aria-hidden="false"] .trait-catalog {
     background: color-mix(in srgb, var(--clr-active) 4%, var(--clr-surface));
+  }
+
+  .trait-filter {
+    padding: var(--sp-2) var(--sp-3);
+  }
+
+  .trait-filter-input {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--clr-text);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .trait-filter-input::placeholder {
+    color: var(--clr-muted);
+  }
+
+  @media (max-width: 768px) {
+    .trait-filter-input {
+      min-height: 44px;
+      font-size: 1rem;
+    }
   }
 
   /* Flatten EntryCard's boxed frame into the catalog's row look —
