@@ -7,6 +7,8 @@ import { defineConfig } from "astro/config";
 import { parse as parseYaml } from "yaml";
 import { CANONICAL_ARTICLE_ROUTES } from "./src/lib/articleRoutes.ts";
 import rehypeScopeSubentryHeadingIds from "./src/lib/rehypeScopeSubentryHeadingIds.ts";
+import rehypeTableScroll from "./src/lib/rehypeTableScroll.ts";
+import remarkArticleHeadings from "./src/lib/remarkArticleHeadings.ts";
 import remarkEntryLinks from "./src/lib/remarkEntryLinks.ts";
 import remarkStripTocFlags from "./src/lib/remarkStripTocFlags.ts";
 
@@ -57,8 +59,9 @@ export default defineConfig({
       remarkPlugins: [
         [remarkEntryLinks, { base: siteBase }],
         remarkStripTocFlags,
+        remarkArticleHeadings,
       ],
-      rehypePlugins: [rehypeScopeSubentryHeadingIds],
+      rehypePlugins: [rehypeScopeSubentryHeadingIds, rehypeTableScroll],
     }),
   },
   integrations: [

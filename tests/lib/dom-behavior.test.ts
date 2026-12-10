@@ -36,7 +36,7 @@ describe("sidebar semantics", () => {
 });
 
 describe("collapse behavior", () => {
-  it("keeps aria and inert state synchronized with the toggle", () => {
+  it("keeps aria and hidden=until-found state synchronized with the toggle", () => {
     const btn = document.createElement("button");
     const target = document.createElement("section");
     btn.setAttribute("aria-expanded", "false");
@@ -44,17 +44,56 @@ describe("collapse behavior", () => {
     document.body.append(btn, target);
 
     bindCollapseToggle(btn, target, "section");
-    expect(target.inert).toBe(true);
+    expect(target.getAttribute("hidden")).toBe("until-found");
 
     btn.click();
     expect(btn.getAttribute("aria-expanded")).toBe("true");
+    expect(btn.classList.contains("is-collapsed")).toBe(false);
     expect(target.getAttribute("aria-hidden")).toBe("false");
-    expect(target.inert).toBe(false);
+    expect(target.hasAttribute("hidden")).toBe(false);
 
     setCollapsibleState(btn, target, false, "section");
     expect(btn.getAttribute("aria-expanded")).toBe("false");
+    expect(btn.classList.contains("is-collapsed")).toBe(true);
     expect(target.getAttribute("aria-hidden")).toBe("true");
-    expect(target.inert).toBe(true);
+    expect(target.getAttribute("hidden")).toBe("until-found");
+  });
+
+  it("expands collapsed sections on beforematch and respects AbortSignal cleanup", () => {
+    const controller = new AbortController();
+    const btn = document.createElement("button");
+    const target = document.createElement("section");
+    btn.setAttribute("aria-expanded", "false");
+    btn.classList.add("is-collapsed");
+    target.setAttribute("aria-hidden", "true");
+    document.body.append(btn, target);
+
+    const events: Array<{ id: string; collapsed: boolean }> = [];
+    const onCollapse = (e: Event) => {
+      events.push((e as CustomEvent).detail);
+    };
+    document.addEventListener("class-feature-collapse", onCollapse);
+
+    bindCollapseToggle(btn, target, "talents", controller.signal);
+    expect(target.getAttribute("hidden")).toBe("until-found");
+
+    target.dispatchEvent(new Event("beforematch"));
+    expect(btn.getAttribute("aria-expanded")).toBe("true");
+    expect(btn.classList.contains("is-collapsed")).toBe(false);
+    expect(target.getAttribute("aria-hidden")).toBe("false");
+    expect(target.hasAttribute("hidden")).toBe(false);
+    expect(target.style.maxHeight).toBe("");
+    expect(target.style.overflow).toBe("visible");
+    expect(events).toEqual([{ id: "talents", collapsed: false }]);
+
+    // After aborting, collapsing again and firing beforematch does not re-expand
+    controller.abort();
+    setCollapsibleState(btn, target, false, "talents");
+    target.dispatchEvent(new Event("beforematch"));
+    expect(btn.getAttribute("aria-expanded")).toBe("false");
+    expect(target.getAttribute("hidden")).toBe("until-found");
+
+    document.removeEventListener("class-feature-collapse", onCollapse);
   });
 
   it("does not freeze maxHeight on no-op expand or reopen after rapid collapse (#106)", () => {
@@ -81,7 +120,7 @@ describe("collapse behavior", () => {
     target.dispatchEvent(evt);
 
     expect(btn.getAttribute("aria-expanded")).toBe("false");
-    expect(target.inert).toBe(true);
+    expect(target.getAttribute("hidden")).toBe("until-found");
     expect(target.style.overflow).toBe("hidden");
   });
 });
