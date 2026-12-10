@@ -22,12 +22,14 @@
     "scripts/purge-dead-links.mjs",
     "scripts/purge-tag-colors.mjs",
     "scripts/validate-v2.mjs",
-    "scripts/convert-archive-page.mjs"
+    "scripts/convert-archive-page.mjs",
+    "scripts/fuzz-ux.mjs"
   ],
   "ignoreDependencies": [
     "lightningcss",
     "@astrojs/sitemap",
-    "@astrojs/compiler-rs"
+    "@astrojs/compiler-rs",
+    "puppeteer-core"
   ],
   "duplicates": {
     "minOccurrences": 3,
