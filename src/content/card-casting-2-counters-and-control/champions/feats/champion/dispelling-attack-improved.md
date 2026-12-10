@@ -2,7 +2,6 @@
 id: dispelling-attack-improved
 name: Dispelling Attack, Improved
 tags:
-  - 3pp
   - champion
   - counterspell
 tier: feat

@@ -4,7 +4,6 @@ name: Expedited Incantation (Mythic)
 tier: feat
 tags:
   - mythic
-  - 3pp
 summary: "Perform an incantation in half the time without increasing DCs, or spend mythic power to reduce time to 1/10th."
 ---
 

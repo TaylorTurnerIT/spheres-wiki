@@ -2,7 +2,6 @@
 id: special-transport
 name: Special Transport
 tags:
-  - 3pp
   - general
 tier: feat
 

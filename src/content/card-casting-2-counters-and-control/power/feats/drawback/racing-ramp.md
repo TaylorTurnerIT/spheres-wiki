@@ -3,7 +3,6 @@ id: racing-ramp
 name: Racing Ramp
 sphere: time
 tags:
-  - 3pp
   - drawback
 tier: feat
 summary: "Gain stacking speed increases each combat round while affected by one of your alter time effects."

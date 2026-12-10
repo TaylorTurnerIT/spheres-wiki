@@ -147,23 +147,31 @@ html[data-theme].theme-switching *::after {
   --font-body: "Crimson Text", serif;
 
   /* Type scale */
+  --content-scale: 1;
   --fs-xl: 1.3rem; /* 20px        — site title              */
-  --fs-lg: 1.125rem; /* 18px        — prose h2                */
-  --fs-body: clamp(
+  --fs-lg-base: 1.125rem; /* 18px        — prose h2                */
+  --fs-body-base: clamp(
     1rem,
     0.95rem +
     0.25vw,
     1.125rem
   ); /* 16→18px fluid — body prose      */
-  --fs-md: clamp(
+  --fs-md-base: clamp(
     0.9375rem,
     0.9rem +
     0.25vw,
     1rem
   ); /* 15→16px fluid — talent, nav     */
-  --fs-base: 0.875rem; /* 14px        — compact nav links       */
-  --fs-sm: 0.8125rem; /* 13px        — sidebar, tabs           */
-  --fs-xs: 0.75rem; /* 12px        — metadata, callouts      */
+  --fs-base-base: 0.875rem; /* 14px        — compact nav links       */
+  --fs-sm-base: 0.8125rem; /* 13px        — sidebar, tabs           */
+  --fs-xs-base: 0.75rem; /* 12px        — metadata, callouts      */
+
+  --fs-lg: var(--fs-lg-base);
+  --fs-body: var(--fs-body-base);
+  --fs-md: var(--fs-md-base);
+  --fs-base: var(--fs-base-base);
+  --fs-sm: var(--fs-sm-base);
+  --fs-xs: var(--fs-xs-base);
   --fs-2xs: 0.75rem; /* 12px        — small labels (was 11px) */
   --fs-3xs: 0.75rem; /* 12px        — micro caps (was 10px)   */
 
@@ -194,11 +202,9 @@ html[data-theme].theme-switching *::after {
     var(--clr-ns) 60%,
     #152 40%
   ); /* Advanced talent — muted system */
-  /* Bucket 3: provenance */
-  --clr-tag-prov: #474540; /* warm gray: 3PP content */
-  /* Bucket 4: PF1e rules descriptor */
+  /* Bucket 3: PF1e rules descriptor */
   --clr-tag-rules: #8c1d40; /* crimson: Ex / Su / Sp */
-  /* Bucket 5: sphere cross-reference → auto-gen uses var(--clr-{system}) */
+  /* Bucket 4: sphere cross-reference → auto-gen uses var(--clr-{system}) */
 
   /* Spacing scale */
   --sp-1: 4px;
@@ -238,7 +244,6 @@ html[data-theme].theme-switching *::after {
   --clr-champ: #6fd27d;
   --clr-active: #f0b34a;
   --clr-cta: #6fd27d;
-  --clr-tag-prov: #b8a988;
   --clr-tag-rules: #f08ba0;
   --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.45);
   --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.55);
@@ -258,7 +263,6 @@ html[data-theme].theme-switching *::after {
   --clr-champ: #6fd27d;
   --clr-active: #8fb0ff;
   --clr-cta: #6fd27d;
-  --clr-tag-prov: #9aa7c7;
   --clr-tag-rules: #f08ba0;
   --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.5);
   --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.6);
@@ -288,7 +292,6 @@ html[data-theme].theme-switching *::after {
     --clr-champ: #165a1c;
     --clr-active: #990000;
     --clr-cta: #2c8738;
-    --clr-tag-prov: #474540;
     --clr-tag-rules: #8c1d40;
   }
   .theme-cycle-btn {
@@ -488,15 +491,15 @@ a:hover {
   }
   /* NOTE: .header-nav/grid/.home-store-divider overrides live at the end of
      this file — same-specificity base rules below would otherwise beat them. */
-  .home-store-body {
-    flex-direction: column;
-    gap: 16px;
-  }
   .home-store-item {
+    width: 100%;
     padding: 0;
   }
+  .home-store-row,
   .home-store-core-row {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 8px;
   }
   .page-title-rule {
     width: 100%;
@@ -1388,24 +1391,50 @@ h6 {
 }
 .home-store-body {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  justify-content: space-between;
+  gap: 16px;
 }
 .home-store-item {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.home-store-item--core {
+  flex: 1 1 500px;
 }
 .home-store-divider {
   width: 0;
   border-left: 0.5px solid var(--clr-border);
   align-self: stretch;
   flex-shrink: 0;
-  margin: 0 8px;
+  margin: 0 4px;
 }
+.home-store-row,
 .home-store-core-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+@media (max-width: 1200px) {
+  .home-store-body {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .home-store-item--core {
+    flex: none;
+    width: 100%;
+  }
+  .home-store-divider {
+    width: 100%;
+    height: 0;
+    border-left: none;
+    border-top: 0.5px solid var(--clr-border);
+    margin: 0;
+    align-self: auto;
+  }
 }
 .home-store-group-label {
   font-family: var(--font-display);
@@ -1957,10 +1986,6 @@ h6 {
   border: 1px solid color-mix(in srgb, var(--tag-clr) 40%, transparent);
   white-space: nowrap;
 }
-.talent-tag[data-tag="3pp"] {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
 .tag-wrapper {
   display: inline-block;
 }
@@ -2117,6 +2142,12 @@ h6 {
   max-width: 160px;
   width: 160px;
 }
+@media (max-width: 768px) {
+  .home-store .store-card {
+    width: 100%;
+    max-width: none;
+  }
+}
 .store-card.is-link {
   cursor: pointer;
 }
@@ -2225,6 +2256,17 @@ h6 {
 }
 .content-main {
   min-width: 0;
+}
+.content-main,
+.article-content .content-body,
+.pref-preview-card {
+  --fs-lg: calc(var(--fs-lg-base) * var(--content-scale));
+  --fs-body: calc(var(--fs-body-base) * var(--content-scale));
+  --fs-md: calc(var(--fs-md-base) * var(--content-scale));
+  --fs-base: calc(var(--fs-base-base) * var(--content-scale));
+  --fs-sm: calc(var(--fs-sm-base) * var(--content-scale));
+  --fs-xs: calc(var(--fs-xs-base) * var(--content-scale));
+  font-size: var(--fs-body);
 }
 .right-rail {
   display: flex;

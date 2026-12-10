@@ -3,7 +3,6 @@ id: militant-admixture
 name: Militant Admixture
 sphere: destruction
 tags:
-  - 3pp
   - admixture
 tier: feat
 summary: "You may spend an additional spell point when using Admixture to center a totem effect on an affected square or apply a totemic aura to a damaged target."

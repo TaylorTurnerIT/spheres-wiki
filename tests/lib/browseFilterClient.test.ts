@@ -145,9 +145,9 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it("hides disabled third-party and april-fools rows across SSR and tail loads (#46)", async () => {
-    localStorage.setItem("pref:power-third-party", "false");
-    localStorage.setItem("pref:might-april-fools", "false");
+  it("hides disabled publisher and april-fools rows across SSR and tail loads (#90)", async () => {
+    localStorage.setItem("pref:hidden-publishers", '["studio-m"]');
+    localStorage.setItem("pref:show-april-fools", "false");
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -167,9 +167,9 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
               cl: "General",
               t: [],
               p: "",
-              m: "3PP",
+              m: "Studio M",
               q: "baron feat",
-              pr: "third-party",
+              pr: "pub:studio-m",
             },
             {
               n: "Jester Feat",
@@ -183,7 +183,7 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
               p: "",
               m: "Joke",
               q: "jester feat",
-              pr: "april-fools",
+              pr: "pub:drop-dead-studios april-fools",
             },
           ],
         }),

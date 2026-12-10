@@ -2,7 +2,6 @@
 id: stance-adaptation
 name: Stance Adaptation
 tags:
-  - 3pp
   - combat
   - practitioner
 tier: feat

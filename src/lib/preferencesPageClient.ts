@@ -1,0 +1,257 @@
+import {
+  CONTENT_SCALE_STEPS,
+  type ContentPreferences,
+  DEFAULT_CONTENT_SCALE,
+  normalizeContentScale,
+  PREF_STORAGE_PREFIX,
+  readPreferences,
+  resetAllPreferences,
+  savePreferences,
+} from "@/lib/contentPreferences";
+
+const THEME_STORAGE_KEY = "spheres-wiki-theme";
+const VALID_THEMES = new Set(["light", "dark-parchment", "dark-night"]);
+
+function getStoredTheme(): string {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored && VALID_THEMES.has(stored)) return stored;
+  } catch {
+    // Ignore storage access failures.
+  }
+  const current = document.documentElement.dataset.theme;
+  return current && VALID_THEMES.has(current) ? current : "light";
+}
+
+function applyContentScaleToDocument(scale: number): number {
+  const normalized = normalizeContentScale(scale);
+  if (normalized === DEFAULT_CONTENT_SCALE) {
+    document.documentElement.style.removeProperty("--content-scale");
+  } else {
+    document.documentElement.style.setProperty(
+      "--content-scale",
+      String(normalized / 100),
+    );
+  }
+  return normalized;
+}
+
+function nextScaleStep(current: number, delta: -1 | 1): number {
+  const steps: readonly number[] = CONTENT_SCALE_STEPS;
+  const idx = steps.indexOf(normalizeContentScale(current));
+  const safeIdx = idx === -1 ? steps.indexOf(DEFAULT_CONTENT_SCALE) : idx;
+  const targetIdx = Math.min(steps.length - 1, Math.max(0, safeIdx + delta));
+  return steps[targetIdx];
+}
+
+let cleanupPreferencesPage = () => {};
+
+/** Bind interactive controls on `/preferences/`. */
+// fallow-ignore-next-line complexity
+export function initPreferencesPage(): () => void {
+  cleanupPreferencesPage();
+
+  const root = document.querySelector<HTMLElement>("[data-preferences-page]");
+  if (!root) {
+    cleanupPreferencesPage = () => {};
+    return cleanupPreferencesPage;
+  }
+
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  let prefs: ContentPreferences = readPreferences();
+
+  const themeRadios = Array.from(
+    root.querySelectorAll<HTMLInputElement>('input[name="pref-theme"]'),
+  );
+  const scaleDownBtn =
+    root.querySelector<HTMLButtonElement>("#pref-scale-down");
+  const scaleUpBtn = root.querySelector<HTMLButtonElement>("#pref-scale-up");
+  const scaleValueEl = root.querySelector<HTMLElement>("#pref-scale-value");
+  const publisherCheckboxes = Array.from(
+    root.querySelectorAll<HTMLInputElement>(
+      'input[type="checkbox"][data-pref-publisher]',
+    ),
+  );
+  const showAllBtn = root.querySelector<HTMLButtonElement>(
+    "#pref-publishers-show-all",
+  );
+  const hideAllBtn = root.querySelector<HTMLButtonElement>(
+    "#pref-publishers-hide-all",
+  );
+  const editionRadios = Array.from(
+    root.querySelectorAll<HTMLInputElement>('input[name="pref-power-edition"]'),
+  );
+  const aprilFoolsCb = root.querySelector<HTMLInputElement>(
+    "#pref-show-april-fools",
+  );
+  const resetBtn = root.querySelector<HTMLButtonElement>("#resetPrefsBtn");
+
+  function syncThemeRadios(): void {
+    const activeTheme = getStoredTheme();
+    for (const radio of themeRadios) {
+      radio.checked = radio.value === activeTheme;
+    }
+  }
+
+  function syncScaleControls(): void {
+    const scale = applyContentScaleToDocument(prefs.contentScale);
+    prefs.contentScale = scale;
+    if (scaleValueEl) {
+      scaleValueEl.textContent = `${scale}%`;
+    }
+    if (scaleDownBtn) {
+      scaleDownBtn.disabled = scale <= CONTENT_SCALE_STEPS[0];
+    }
+    if (scaleUpBtn) {
+      scaleUpBtn.disabled =
+        scale >= CONTENT_SCALE_STEPS[CONTENT_SCALE_STEPS.length - 1];
+    }
+  }
+
+  function syncFilterControls(): void {
+    const hiddenSet = new Set(prefs.hiddenPublishers);
+    for (const cb of publisherCheckboxes) {
+      const slug = cb.dataset.prefPublisher ?? cb.value;
+      cb.checked = !hiddenSet.has(slug);
+    }
+    for (const radio of editionRadios) {
+      radio.checked = radio.value === prefs.powerEdition;
+    }
+    if (aprilFoolsCb) {
+      aprilFoolsCb.checked = prefs.showAprilFools;
+    }
+  }
+
+  function renderAll(): void {
+    syncThemeRadios();
+    syncScaleControls();
+    syncFilterControls();
+  }
+
+  function updateScale(delta: -1 | 1): void {
+    prefs.contentScale = nextScaleStep(prefs.contentScale, delta);
+    savePreferences(prefs);
+    syncScaleControls();
+  }
+
+  for (const radio of themeRadios) {
+    radio.addEventListener(
+      "change",
+      () => {
+        if (!radio.checked || !VALID_THEMES.has(radio.value)) return;
+        const theme = radio.value;
+        document.documentElement.dataset.theme = theme;
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, theme);
+        } catch {
+          // Ignore storage access failures.
+        }
+        document.dispatchEvent(
+          new CustomEvent("spheres:theme-change", { detail: { theme } }),
+        );
+      },
+      { signal },
+    );
+  }
+
+  const themeObserver = new MutationObserver(() => {
+    syncThemeRadios();
+  });
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  scaleDownBtn?.addEventListener("click", () => updateScale(-1), { signal });
+  scaleUpBtn?.addEventListener("click", () => updateScale(1), { signal });
+
+  function syncHiddenPublishersFromDom(): void {
+    prefs.hiddenPublishers = publisherCheckboxes
+      .filter((cb) => !cb.checked)
+      .map((cb) => cb.dataset.prefPublisher ?? cb.value)
+      .filter(Boolean);
+    savePreferences(prefs);
+  }
+
+  for (const cb of publisherCheckboxes) {
+    cb.addEventListener("change", syncHiddenPublishersFromDom, { signal });
+  }
+
+  showAllBtn?.addEventListener(
+    "click",
+    () => {
+      prefs.hiddenPublishers = [];
+      savePreferences(prefs);
+      syncFilterControls();
+    },
+    { signal },
+  );
+
+  hideAllBtn?.addEventListener(
+    "click",
+    () => {
+      prefs.hiddenPublishers = publisherCheckboxes
+        .map((cb) => cb.dataset.prefPublisher ?? cb.value)
+        .filter(Boolean);
+      savePreferences(prefs);
+      syncFilterControls();
+    },
+    { signal },
+  );
+
+  for (const radio of editionRadios) {
+    radio.addEventListener(
+      "change",
+      () => {
+        if (!radio.checked) return;
+        prefs.powerEdition =
+          radio.value === "original" ? "original" : "ultimate";
+        savePreferences(prefs);
+      },
+      { signal },
+    );
+  }
+
+  aprilFoolsCb?.addEventListener(
+    "change",
+    () => {
+      prefs.showAprilFools = aprilFoolsCb.checked;
+      savePreferences(prefs);
+    },
+    { signal },
+  );
+
+  resetBtn?.addEventListener(
+    "click",
+    () => {
+      // Keeps PREF_STORAGE_PREFIX active in production and clears all pref:* keys.
+      void PREF_STORAGE_PREFIX;
+      prefs = resetAllPreferences(localStorage);
+      renderAll();
+    },
+    { signal },
+  );
+
+  renderAll();
+
+  cleanupPreferencesPage = () => {
+    controller.abort();
+    themeObserver.disconnect();
+  };
+  return cleanupPreferencesPage;
+}
+
+const runtimeKey = "__spheresWikiPreferencesPageRuntime";
+const win = typeof window !== "undefined" ? (window as any) : null;
+if (typeof document !== "undefined" && !win?.[runtimeKey]) {
+  if (win) win[runtimeKey] = true;
+  document.addEventListener("astro:before-swap", () => {
+    cleanupPreferencesPage();
+    cleanupPreferencesPage = () => {};
+  });
+  document.addEventListener("astro:page-load", () => {
+    initPreferencesPage();
+  });
+}

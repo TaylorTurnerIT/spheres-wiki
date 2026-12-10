@@ -2,7 +2,6 @@
 id: mythic-play
 name: Mythic Play
 tags:
-  - 3pp
   - mythic
 tier: feat
 

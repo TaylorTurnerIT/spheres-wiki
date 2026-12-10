@@ -23,10 +23,14 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const store = readSrc("src/pages/store/index.astro");
     expect(heading).toContain('level ?? (size === "md" ? "eyebrow" : "group")');
     const mdCalls = store.match(/<SectionHeading[^>]*size="md"[^>]*\/>/g) ?? [];
-    expect(mdCalls.length).toBeGreaterThanOrEqual(4);
+    expect(mdCalls.length).toBeGreaterThanOrEqual(3);
     for (const call of mdCalls) {
       expect(call).toContain('level="eyebrow"');
     }
+    expect(store).not.toContain("arrival-badge");
+    expect(store).not.toContain("Official Publishers");
+    expect(store).not.toContain("Third Party Content");
+    expect(store).toContain("Browse by Publisher");
   });
 
   it("allows entry header rows and source titles to wrap on mobile (#43)", () => {
@@ -252,5 +256,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
     expect(pagesIndex).not.toContain("CANONICAL_ARTICLE_HREFS");
     expect(articleDetail).not.toContain("CANONICAL_ARTICLE_ALIASES");
+
+    const prefsPage = readSrc("src/pages/preferences/index.astro");
+    expect(prefsPage).not.toContain("pref-toggle-track");
+    expect(prefsPage).not.toContain("pref-toggle-thumb");
+    expect(prefsPage).not.toContain("InfoTooltip");
   });
 });

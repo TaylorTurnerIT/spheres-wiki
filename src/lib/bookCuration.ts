@@ -2,20 +2,16 @@ import { SYSTEMS } from "../config/site";
 import type { BookMeta } from "./types";
 
 /**
- * Book curation policies shared by the home page (StoreBar) and the store
- * index: official-publisher set, core-book slugs, publisher normalization,
- * first/third-party classification, and newest-first ordering. The pages
- * keep only their presentation decisions (placeholders, exclusions).
+ * Book curation policies shared by the home page (StoreBar), store index, and
+ * preferences page: core-book slugs, publisher normalization, visibility
+ * checks, deterministic publisher slugs, and newest-first ordering.
  */
 
-export const DDS_PUBLISHER = "Drop Dead Studios";
-export const DRS_PUBLISHER = "Diamond Recreational Studios";
-
-export const CORE_BOOK_SLUGS = Object.values(SYSTEMS).map(
-  (sys) => sys.coreBook,
-);
-
-const OFFICIAL_PUBLISHERS = new Set([DDS_PUBLISHER, DRS_PUBLISHER]);
+export const CORE_BOOK_SLUGS = [
+  ...Object.values(SYSTEMS).map((sys) => sys.coreBook),
+  "spheres-of-origin",
+  "legends-of-the-spheres",
+];
 
 export function bookPublisher(book: Pick<BookMeta, "publisher">): string {
   return typeof book.publisher === "string" && book.publisher.trim() !== ""
@@ -23,22 +19,26 @@ export function bookPublisher(book: Pick<BookMeta, "publisher">): string {
     : "Unknown";
 }
 
-export function isOfficialPublisher(
-  book: Pick<BookMeta, "publisher">,
-): boolean {
-  return OFFICIAL_PUBLISHERS.has(bookPublisher(book));
-}
-
-/** Third-party books worth surfacing: named, non-official, not internal slugs. */
-export function isVisibleThirdParty(
+/** Visible publisher books: named, not Paizo base rules, not internal slugs. */
+export function isVisiblePublisherBook(
   book: Pick<BookMeta, "publisher">,
 ): boolean {
   const publisher = bookPublisher(book);
   return (
-    !OFFICIAL_PUBLISHERS.has(publisher) &&
     publisher !== "Unknown" &&
+    publisher !== "Paizo" &&
     !publisher.startsWith("__")
   );
+}
+
+/** Deterministic kebab-case slug for a publisher name (strips em-dashes/punctuation). */
+export function publisherSlug(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export function byNewestFirst(
@@ -50,12 +50,18 @@ export function byNewestFirst(
   );
 }
 
-/** Newest book matching the predicate, or undefined. */
-export function latestBook(
+/** Newest visible books not in `excludeSlugs`, sorted newest-first and sliced to `count`. */
+export function latestReleases(
   books: BookMeta[],
-  predicate: (book: BookMeta) => boolean,
-): BookMeta | undefined {
-  return books.filter(predicate).sort(byNewestFirst)[0];
+  count: number,
+  excludeSlugs?: Set<string>,
+): BookMeta[] {
+  return books
+    .filter(
+      (book) => isVisiblePublisherBook(book) && !excludeSlugs?.has(book.slug),
+    )
+    .sort(byNewestFirst)
+    .slice(0, count);
 }
 
 /** Core system books in canonical order (missing slugs omitted). */
@@ -65,7 +71,7 @@ export function coreBooksOf(bookMetaMap: Map<string, BookMeta>): BookMeta[] {
   );
 }
 
-/** Group books by normalized publisher, groups sorted by size (desc), books newest-first. */
+/** Group books by normalized publisher, groups sorted by size (desc) then name, books newest-first. */
 export function groupByPublisher(
   books: BookMeta[],
 ): { name: string; books: BookMeta[] }[] {
@@ -81,5 +87,7 @@ export function groupByPublisher(
   }
   return [...groups.entries()]
     .map(([name, group]) => ({ name, books: group.sort(byNewestFirst) }))
-    .sort((a, b) => b.books.length - a.books.length);
+    .sort(
+      (a, b) => b.books.length - a.books.length || a.name.localeCompare(b.name),
+    );
 }
