@@ -2,7 +2,6 @@
 id: never-beyond-reach
 name: Never Beyond Reach
 tags:
-  - 3pp
   - drawback
   - teamwork
 tier: feat

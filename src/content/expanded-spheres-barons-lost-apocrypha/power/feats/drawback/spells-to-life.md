@@ -3,7 +3,6 @@ id: spells-to-life
 name: Spells to Life
 sphere: enhancement
 tags:
-  - 3pp
   - drawback
 tier: feat
 summary: "Animate objects created with Substantial Magic, allowing associated area effects to move with them and targeted effects to affect creatures sharing their space."

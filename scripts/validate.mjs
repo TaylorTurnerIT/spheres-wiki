@@ -16,7 +16,6 @@ const BUILTIN_TAGS = new Set([
   "supernatural",
   "spell-like",
   "advanced",
-  "3pp",
   "sphere",
 ]);
 

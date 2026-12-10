@@ -2,7 +2,6 @@
 id: hold-the-note
 name: Hold the Note
 tags:
-  - 3pp
   - combat
   - practitioner
 tier: feat

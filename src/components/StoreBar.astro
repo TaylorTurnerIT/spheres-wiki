@@ -4,12 +4,11 @@ import BookCard from './BookCard.astro';
 import { url } from '@/lib/url';
 
 interface Props {
-  latestFirstParty: BookMeta | undefined;
-  latestThirdParty: BookMeta | undefined;
+  latestBooks: BookMeta[];
   coreBooks: BookMeta[];
 }
 
-const { latestFirstParty, latestThirdParty, coreBooks } = Astro.props;
+const { latestBooks, coreBooks } = Astro.props;
 ---
 <div class="home-store">
   <div class="home-store-header">
@@ -18,33 +17,26 @@ const { latestFirstParty, latestThirdParty, coreBooks } = Astro.props;
   </div>
 
   <div class="home-store-body">
-    {latestFirstParty && (
+    {latestBooks.length > 0 && (
       <div class="home-store-item">
-        <div class="home-store-group-label">Latest First Party</div>
-        <BookCard book={latestFirstParty} />
+        <div class="home-store-group-label">Latest Releases</div>
+        <div class="home-store-row">
+          {latestBooks.map(book => <BookCard book={book} />)}
+        </div>
       </div>
     )}
 
-    {latestThirdParty && (
-      <>
-        <div class="home-store-divider" aria-hidden="true"></div>
-        <div class="home-store-item">
-          <div class="home-store-group-label">Latest Third Party</div>
-          <BookCard book={latestThirdParty} />
-        </div>
-      </>
+    {latestBooks.length > 0 && coreBooks.length > 0 && (
+      <div class="home-store-divider" aria-hidden="true"></div>
     )}
 
     {coreBooks.length > 0 && (
-      <>
-        <div class="home-store-divider" aria-hidden="true"></div>
-        <div class="home-store-item">
-          <div class="home-store-group-label">Core Books</div>
-          <div class="home-store-core-row">
-            {coreBooks.map(book => <BookCard book={book} />)}
-          </div>
+      <div class="home-store-item home-store-item--core">
+        <div class="home-store-group-label">Core Books</div>
+        <div class="home-store-core-row">
+          {coreBooks.map(book => <BookCard book={book} />)}
         </div>
-      </>
+      </div>
     )}
   </div>
 </div>

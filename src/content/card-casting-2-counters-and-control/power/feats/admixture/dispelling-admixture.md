@@ -3,7 +3,6 @@ id: dispelling-admixture
 name: Dispelling Admixture
 sphere: destruction
 tags:
-  - 3pp
   - admixture
   - counterspell
 tier: feat

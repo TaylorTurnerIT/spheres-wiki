@@ -2,7 +2,6 @@
 id: swooping-grapple
 name: Swooping Grapple
 tags:
-  - 3pp
   - combat
   - practitioner
 tier: feat

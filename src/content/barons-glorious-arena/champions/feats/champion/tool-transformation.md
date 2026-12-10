@@ -2,7 +2,6 @@
 id: tool-transformation
 name: Tool Transformation
 tags:
-  - 3pp
   - champion
 tier: feat
 summary: "Transformed creatures can function as a single trinket, trap, or refined component."

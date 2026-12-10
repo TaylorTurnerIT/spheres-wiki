@@ -2,7 +2,6 @@
 id: harrowed-talents
 name: Harrowed Talents
 tags:
-  - 3pp
   - general
 tier: feat
 summary: "Draw a harrow card each turn to temporarily gain a pre-selected combat or magic talent associated with its suit."

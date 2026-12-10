@@ -5,8 +5,8 @@
  * the transferred HTML and the rendered DOM bounded.
  */
 import {
+  type ContentPreferences,
   isEntryVisibleForPreferences,
-  type PreferenceMap,
   readPreferences,
 } from "@/lib/contentPreferences";
 import { url } from "@/lib/url";
@@ -62,7 +62,7 @@ function rowHtml(row: TagTailRow, labels: Record<string, string>): string {
   );
 }
 
-function applyTagRowPreferences(prefs: PreferenceMap): void {
+function applyTagRowPreferences(prefs: ContentPreferences): void {
   document.querySelectorAll<HTMLElement>(".tag-entry-row").forEach((row) => {
     const allowed = isEntryVisibleForPreferences(
       row.dataset.system,

@@ -2,7 +2,6 @@
 id: thoughtbond
 name: Thoughtbond
 tags:
-  - 3pp
   - drawback
   - teamwork
 tier: feat

@@ -3,7 +3,6 @@ id: building-performance
 name: Building Performance
 sphere: performance
 tags:
-  - 3pp
   - champion
 tier: feat
 summary: "Gain tension from performance sphere actions and spend tension to reduce their action cost."

@@ -2,7 +2,6 @@
 id: roiling-anger
 name: Roiling Anger
 tags:
-  - 3pp
   - general
 tier: feat
 

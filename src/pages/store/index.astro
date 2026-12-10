@@ -6,16 +6,12 @@ import StoreCarousel from '@/components/StoreCarousel.astro';
 import { resolveEntries } from '@/lib/resolveEntries';
 import {
   CORE_BOOK_SLUGS,
-  DDS_PUBLISHER,
-  DRS_PUBLISHER,
-  bookPublisher,
-  isVisibleThirdParty,
-  isOfficialPublisher,
-  byNewestFirst,
-  latestBook,
   groupByPublisher,
+  isVisiblePublisherBook,
+  latestReleases,
 } from '@/lib/bookCuration';
 import type { BookMeta } from '@/lib/types';
+
 const { bookMetaMap } = await resolveEntries();
 const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 
@@ -26,25 +22,19 @@ const featuredCoreBooks: FeaturedBook[] = CORE_BOOK_SLUGS.map(slug => {
   if (existing) return existing;
   return {
     title: slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
-    publisher: DDS_PUBLISHER,
+    publisher: "Drop Dead Studios",
     slug,
     publishedDate: '1970-01-01',
     isComingSoon: true
   };
 });
 
-// Groupings by publisher (newest-first within group, groups by size)
-const sortedTPGroups = groupByPublisher(allBooks.filter(isVisibleThirdParty));
-const ddsBooks = allBooks.filter(b => bookPublisher(b) === DDS_PUBLISHER).sort(byNewestFirst);
-const diamondBooks = allBooks.filter(b => bookPublisher(b) === DRS_PUBLISHER).sort(byNewestFirst);
-
-// Latest arrivals
-const latestFirstParty = latestBook(allBooks, isOfficialPublisher);
-const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst)[0];
+const latestArrivals = latestReleases(allBooks, 2);
+const publisherGroups = groupByPublisher(allBooks.filter(isVisiblePublisherBook));
 ---
 <WikiPage
   title="Store — Spheres Wiki"
-  description="Browse Drop Dead Studios, Diamond Recreational Studios, and third-party Spheres sourcebooks referenced across Spheres Wiki."
+  description="Browse Spheres sourcebooks by publisher referenced across Spheres Wiki."
 >
 
   <h1 class="page-title">Store</h1>
@@ -53,29 +43,24 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
   <div class="store-top-row">
     {/* New Arrivals */}
     <div class="store-top-col">
-      {(latestFirstParty || latestThirdParty) && (
-        <SectionHeading level="eyebrow" label="New Arrivals" size="md" style="margin-top: 10px;" />
+      {latestArrivals.length > 0 && (
+        <>
+          <SectionHeading level="eyebrow" label="New Arrivals" size="md" style="margin-top: 10px;" />
+          <div class="new-arrivals-row">
+            {latestArrivals.map(book => (
+              <div class="new-arrival-item">
+                <BookCard book={book} />
+              </div>
+            ))}
+          </div>
+        </>
       )}
-      <div style="display: flex; gap: 14px; padding: 12px 8px 16px 0; margin-top: -12px;">
-        {latestFirstParty && (
-          <div class="new-arrival-item">
-            <BookCard book={latestFirstParty} />
-            <div class="arrival-badge official">Official</div>
-          </div>
-        )}
-        {latestThirdParty && (
-          <div class="new-arrival-item">
-            <BookCard book={latestThirdParty} />
-            <div class="arrival-badge third-party">Third-Party</div>
-          </div>
-        )}
-      </div>
     </div>
 
     {/* Featured Releases */}
     <div class="store-top-col">
       <SectionHeading level="eyebrow" label="Featured Core Releases" size="md" style="margin-top: 10px;" />
-      
+
       <StoreCarousel>
         {featuredCoreBooks.map(book => (
           <BookCard book={book} comingSoon={!!book.isComingSoon} />
@@ -84,34 +69,12 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
     </div>
   </div>
 
-  {/* Official Section */}
-  <SectionHeading level="eyebrow" label="Official Publishers" size="md" style="margin-top: 20px;" />
-
-  <div style="margin-top: 15px;">
-    <SectionHeading label="Drop Dead Studios" />
-    {ddsBooks.length > 0 ? (
-      <StoreCarousel>
-        {ddsBooks.map(book => <BookCard book={book} />)}
-      </StoreCarousel>
-    ) : <p class="store-empty">No DDS books available yet.</p>}
-  </div>
-
-  <div style="margin-top: 15px;">
-    <SectionHeading label="Diamond Recreational Studios" />
-    {diamondBooks.length > 0 ? (
-      <StoreCarousel>
-        {diamondBooks.map(book => <BookCard book={book} />)}
-      </StoreCarousel>
-    ) : <p class="store-empty">No DRS books available yet.</p>}
-  </div>
-
-  {/* Third Party Section */}
-  {sortedTPGroups.length > 0 && (
+  {publisherGroups.length > 0 && (
     <>
-      <SectionHeading level="eyebrow" label="Third Party Content" size="md" style="margin-top: 20px;" />
+      <SectionHeading level="eyebrow" label="Browse by Publisher" size="md" style="margin-top: 20px;" />
 
-      {sortedTPGroups.map(group => (
-        <div style="margin-top: 15px;">
+      {publisherGroups.map(group => (
+        <div class="store-publisher-group">
           <SectionHeading label={group.name} />
           <StoreCarousel>
             {group.books.map(book => <BookCard book={book} />)}
@@ -131,11 +94,22 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
     align-items: start;
     margin-bottom: 25px;
   }
+  .store-top-col {
+    min-width: 0;
+  }
   @media (max-width: 1024px) {
     .store-top-row {
       grid-template-columns: 1fr;
       gap: 0;
     }
+  }
+
+  .new-arrivals-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 8px 16px 0;
+    margin-top: -12px;
   }
 
   .new-arrival-item {
@@ -144,32 +118,9 @@ const latestThirdParty = allBooks.filter(isVisibleThirdParty).sort(byNewestFirst
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-  }
-  .arrival-badge {
-    font-family: var(--font-display);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    text-align: center;
-    padding: 3px 0;
-    border-radius: 3px;
-  }
-  .arrival-badge.official {
-    background: var(--clr-brand);
-    color: #fff;
-  }
-  .arrival-badge.third-party {
-    background: var(--clr-surface);
-    color: var(--clr-text);
-    border: 0.5px solid var(--clr-border);
   }
 
-  .store-empty {
-    font-size: var(--fs-xs);
-    color: var(--clr-muted);
-    font-style: italic;
-    margin: 10px 0 30px;
+  .store-publisher-group {
+    margin-top: 15px;
   }
 </style>

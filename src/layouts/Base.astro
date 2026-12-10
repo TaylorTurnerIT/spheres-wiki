@@ -66,6 +66,22 @@ const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
           document.documentElement.dataset.theme = storedTheme;
         }
       } catch {}
+      function applyStoredContentScale() {
+        try {
+          var rawScale = localStorage.getItem('pref:content-scale');
+          var n = rawScale && /^\d+$/.test(rawScale.trim()) ? parseInt(rawScale, 10) : 100;
+          if (n >= 85 && n <= 125 && n % 5 === 0 && n !== 100) {
+            document.documentElement.style.setProperty('--content-scale', String(n / 100));
+          } else {
+            document.documentElement.style.removeProperty('--content-scale');
+          }
+        } catch {}
+      }
+      applyStoredContentScale();
+      if (!window.__spheresContentScaleRuntime) {
+        window.__spheresContentScaleRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredContentScale);
+      }
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (sessionStorage.getItem('scroll-y')) {
         document.documentElement.classList.add('scroll-restoring');

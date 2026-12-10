@@ -2,7 +2,6 @@
 id: coordinated-combo
 name: Coordinated Combo
 tags:
-  - 3pp
   - drawback
   - teamwork
 tier: feat

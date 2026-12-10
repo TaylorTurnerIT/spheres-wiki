@@ -185,12 +185,15 @@ describe("tag detail tail", () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
-  it("hides disabled provenance rows across SSR and deferred tail chunks and hides status when done (#46)", async () => {
-    localStorage.setItem("pref:guile-polished", "false");
+  it("hides disabled publisher rows across SSR and deferred tail chunks and hides status when done (#90)", async () => {
+    localStorage.setItem(
+      "pref:hidden-publishers",
+      '["diamond-recreational-studios"]',
+    );
     document.body.innerHTML = `
       <div class="section-group">
         <div class="tag-entry-list">
-          <div class="tag-entry-row" data-system="guile" data-provenance="polished">Polished SSR</div>
+          <div class="tag-entry-row" data-system="guile" data-provenance="pub:diamond-recreational-studios">Diamond SSR</div>
           <div class="tag-entry-row" data-system="guile">Core SSR</div>
         </div>
       </div>
@@ -212,7 +215,7 @@ describe("tag detail tail", () => {
               s: "Study",
               sys: "guile",
               b: [],
-              pr: "polished",
+              pr: "pub:diamond-recreational-studios",
             },
             {
               g: 0,

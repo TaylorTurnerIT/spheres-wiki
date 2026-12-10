@@ -2,7 +2,6 @@
 id: pooled-potency
 name: Pooled Potency
 tags:
-  - 3pp
   - combat
 tier: feat
 summary: "Trade bonuses on d20 rolls for added dice or larger altered dice, with repeated selections allowing more dice."

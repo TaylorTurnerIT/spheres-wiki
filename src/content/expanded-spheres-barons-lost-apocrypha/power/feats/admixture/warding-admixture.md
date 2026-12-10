@@ -3,7 +3,6 @@ id: warding-admixture
 name: Warding Admixture
 sphere: destruction
 tags:
-  - 3pp
   - admixture
 tier: feat
 summary: "When using Admixture, spend an additional spell point to center a ward effect on an affected square."

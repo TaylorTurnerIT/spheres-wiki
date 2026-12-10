@@ -2,7 +2,6 @@
 id: inspired-learning-improved
 name: Inspired Learning, Improved
 tags:
-  - 3pp
   - drawback
   - general
 tier: feat

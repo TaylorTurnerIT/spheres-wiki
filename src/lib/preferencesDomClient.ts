@@ -1,7 +1,7 @@
 import {
+  type ContentPreferences,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
-  type PreferenceMap,
   readPreferences,
 } from "@/lib/contentPreferences";
 
@@ -94,12 +94,12 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".section-group");
 }
 
-function needsPreferencePass(prefs: PreferenceMap): boolean {
+function needsPreferencePass(prefs: ContentPreferences): boolean {
   if (hasActivePreferenceExclusions(prefs)) return true;
   if (document.querySelector('[data-pref-hidden="true"]') !== null) return true;
   return (
-    prefs["power-original"] !== true &&
-    document.querySelector('[data-pref-provenance="original"]') !== null
+    prefs.powerEdition !== "original" &&
+    document.querySelector('[data-pref-provenance~="original"]') !== null
   );
 }
 
@@ -108,7 +108,7 @@ function needsPreferencePass(prefs: PreferenceMap): boolean {
  * (sphere talent/feat lists, casting traditions, class traits, etc.).
  */
 export function applyDomPreferenceFilters(
-  prefs: PreferenceMap = readPreferences(),
+  prefs: ContentPreferences = readPreferences(),
 ): number {
   if (!needsPreferencePass(prefs)) return 0;
 

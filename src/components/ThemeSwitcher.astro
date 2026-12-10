@@ -108,6 +108,15 @@
     // documentElement.dataset.theme. Re-stamp synchronously on swap —
     // same task, before paint — or the new page flashes light theme.
     document.addEventListener('astro:after-swap', () => applyTheme(currentTheme()));
+    document.addEventListener('spheres:theme-change', (e) => {
+      const next = (e as CustomEvent<{ theme?: string }>).detail?.theme;
+      if (next && (LABELS as Record<string, string>)[next]) {
+        e.preventDefault();
+        switchThemeCoordinated(next);
+      } else {
+        syncButton(currentTheme());
+      }
+    });
   }
   bindSwitcher();
 </script>
