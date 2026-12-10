@@ -361,6 +361,10 @@ describe("spherePage data helpers", () => {
       ]),
       books,
       tags,
+      new Map([
+        ["dual-one", "You cannot use this sphere on allies. Second sentence."],
+        ["lycanthropic", "You may only shapeshift yourself."],
+      ]),
     );
     expect(renderedDrawbacks[0]).toMatchObject({
       id: "dual-one",
@@ -368,6 +372,7 @@ describe("spherePage data helpers", () => {
       name: "Alpha Dual",
       sourceBookTitle: "Ultimate Spheres of Power",
       Content: "DUAL_CONTENT",
+      summary: "You cannot use this sphere on allies.",
     });
     expect(renderedDrawbacks[0].tagIds).toEqual([
       "sphere-specific-drawback",
@@ -425,6 +430,18 @@ describe("spherePage data helpers", () => {
       featById: new Map([[feat.id, feat]]),
       talentContentMap: new Map([[talent.id, "T_CONTENT"]]),
       featContentMap: new Map([[feat.id, "F_CONTENT"]]),
+      talentBodyMap: new Map([
+        [
+          talent.id,
+          "You gain aberrant anatomy with acid spit. Additional details follow.",
+        ],
+      ]),
+      featBodyMap: new Map([
+        [
+          feat.id,
+          "**Prerequisites:** Alteration sphere.\n\n**Benefit:** Trigger an explosive burst when shapeshifting. Extra text.",
+        ],
+      ]),
       entryFilterTags: new Map([
         ["talent:aberrant-body", ["body"]],
         ["feat:explosive-shape", ["has-prerequisites", "dual-sphere"]],
@@ -438,6 +455,7 @@ describe("spherePage data helpers", () => {
       id: "aberrant-body",
       sourceBookTitle: "Ultimate Spheres of Power",
       Content: "T_CONTENT",
+      summary: "You gain aberrant anatomy with acid spit.",
       catalogData: {
         tier: "basic",
         tags: ["body"],
@@ -447,6 +465,7 @@ describe("spherePage data helpers", () => {
     expect(rendered[0].categories[0].cards[1]).toMatchObject({
       id: "explosive-shape",
       Content: "F_CONTENT",
+      summary: "Trigger an explosive burst when shapeshifting.",
       catalogData: {
         tier: "feat",
         tags: ["has-prerequisites", "dual-sphere"],

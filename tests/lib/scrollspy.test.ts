@@ -1,6 +1,9 @@
+// @vitest-environment happy-dom
+
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createTocEngine } from "../../src/lib/tocEngine";
 
 describe("TOC Scrollspy & Collapsible Section Verification", () => {
   const rootDir = path.resolve(__dirname, "../../");
@@ -15,6 +18,11 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
   );
   const sphereClientPath = path.join(rootDir, "src/lib/spherePageClient.ts");
   const collapseClientPath = path.join(rootDir, "src/lib/collapseClient.ts");
+
+  afterEach(() => {
+    document.body.innerHTML = "";
+    vi.unstubAllGlobals();
+  });
 
   it("verifies TableOfContents.astro queries both data-feature-id and data-cat-id", () => {
     const content = fs.readFileSync(tocPath, "utf8");
@@ -45,5 +53,94 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
     const content = fs.readFileSync(collapseClientPath, "utf8");
     expect(content).toContain("class-feature-collapse");
     expect(content).toContain("detail: { id: sectionId, collapsed: !expand }");
+  });
+
+  it("never activates headings or sub-links inside collapsed or hidden sections", () => {
+    class FakeIntersectionObserver {
+      disconnect = vi.fn();
+      observe = vi.fn();
+    }
+    vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+
+    document.body.innerHTML = `
+      <nav class="toc">
+        <ul>
+          <li data-toc-section="sec-collapsed">
+            <a href="#sec-collapsed">Collapsed Section</a>
+            <a href="#card-in-collapsed" data-toc-item="card-in-collapsed">Collapsed Card</a>
+          </li>
+          <li data-toc-section="sec-visible">
+            <a href="#sec-visible">Visible Section</a>
+            <a href="#card-hidden" data-toc-item="card-hidden">Hidden Card</a>
+            <a href="#card-visible" data-toc-item="card-visible">Visible Card</a>
+          </li>
+        </ul>
+      </nav>
+      <div hidden="until-found" aria-hidden="true">
+        <h2 id="sec-collapsed" class="section-heading-text">Collapsed Section</h2>
+        <div id="card-in-collapsed" class="entry-card-block">Collapsed Card</div>
+      </div>
+      <div>
+        <h2 id="sec-visible" class="section-heading-text">Visible Section</h2>
+        <div id="card-hidden" class="entry-card-block" hidden>Hidden Card</div>
+        <div id="card-visible" class="entry-card-block">Visible Card</div>
+      </div>
+    `;
+
+    for (const id of [
+      "sec-collapsed",
+      "card-in-collapsed",
+      "sec-visible",
+      "card-hidden",
+      "card-visible",
+    ]) {
+      const el = document.getElementById(id);
+      if (!el) throw new Error(`Missing fixture element #${id}`);
+      el.getBoundingClientRect = () =>
+        ({
+          top: 10,
+          bottom: 50,
+          left: 0,
+          right: 200,
+          width: 200,
+          height: 40,
+          x: 0,
+          y: 10,
+          toJSON: () => ({}),
+        }) as DOMRect;
+    }
+
+    const nav = document.querySelector<HTMLElement>(".toc");
+    if (!nav) throw new Error("Missing .toc fixture");
+    const engine = createTocEngine({ nav });
+    expect(engine).not.toBeNull();
+
+    expect(
+      nav
+        .querySelector('[data-toc-section="sec-collapsed"]')
+        ?.classList.contains("is-active"),
+    ).toBe(false);
+    expect(
+      nav
+        .querySelector('[data-toc-section="sec-visible"]')
+        ?.classList.contains("is-active"),
+    ).toBe(true);
+    expect(
+      nav
+        .querySelector('[data-toc-item="card-in-collapsed"]')
+        ?.classList.contains("is-current"),
+    ).toBe(false);
+    expect(
+      nav
+        .querySelector('[data-toc-item="card-hidden"]')
+        ?.classList.contains("is-current"),
+    ).toBe(false);
+    expect(
+      nav
+        .querySelector('[data-toc-item="card-visible"]')
+        ?.classList.contains("is-current"),
+    ).toBe(true);
+
+    engine?.stop();
   });
 });
