@@ -1,0 +1,36 @@
+---
+/** "Rules & Articles" home card: `/pages/` topic entry points with per-system deep links. */
+import { HOME_ALL_PAGES_HREF, type HomeTopic } from "@/lib/homeDirectory";
+import { url } from "@/lib/url";
+
+interface Props {
+  topics: HomeTopic[];
+}
+
+const { topics } = Astro.props;
+---
+<section class="ref-card home-brand-card" aria-labelledby="home-rules-articles">
+  <div class="ref-card-header">
+    <a href={url(HOME_ALL_PAGES_HREF)} class="ref-card-title" id="home-rules-articles" data-astro-prefetch="hover">Rules &amp; Articles</a>
+    <span class="ref-card-subtitle">By topic</span>
+  </div>
+  <div class="ref-card-body">
+    <div class="ref-card-lists">
+      <ul class="home-topics">
+        {topics.map((topic) => (
+          <li class="home-topic">
+            <a href={url(topic.href)} class="home-topic-name" data-astro-prefetch="hover">{topic.label}</a>
+            <span class="home-topic-systems">
+              {topic.systems.map((sys) => (
+                <a href={url(sys.href)} class:list={["home-topic-system", sys.cssKey]} data-astro-prefetch="hover">{sys.label}</a>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="ref-card-cta">
+      <a href={url(HOME_ALL_PAGES_HREF)} class="ref-card-btn" data-astro-prefetch="hover">All Pages →</a>
+    </div>
+  </div>
+</section>
