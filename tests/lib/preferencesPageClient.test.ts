@@ -1,0 +1,216 @@
+// @vitest-environment happy-dom
+
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { PREF_KEYS } from "../../src/lib/contentPreferences";
+import { initPreferencesPage } from "../../src/lib/preferencesPageClient";
+
+function q<T extends HTMLElement>(selector: string): T {
+  const node = document.querySelector<T>(selector);
+  if (!node) throw new Error(`Missing test element: ${selector}`);
+  return node;
+}
+
+function mountPreferencesDom(): void {
+  document.body.innerHTML = `
+    <div data-preferences-page>
+      <div role="radiogroup" aria-label="Color Theme">
+        <input type="radio" name="pref-theme" value="light" checked />
+        <input type="radio" name="pref-theme" value="dark-parchment" />
+        <input type="radio" name="pref-theme" value="dark-night" />
+      </div>
+
+      <div>
+        <button type="button" id="pref-scale-down">-</button>
+        <span id="pref-scale-value" aria-live="polite">100%</span>
+        <button type="button" id="pref-scale-up">+</button>
+      </div>
+
+      <div>
+        <button type="button" id="pref-publishers-show-all">Show all</button>
+        <button type="button" id="pref-publishers-hide-all">Hide all</button>
+        <label><input type="checkbox" data-pref-publisher="drop-dead-studios" value="drop-dead-studios" checked /></label>
+        <label><input type="checkbox" data-pref-publisher="studio-m" value="studio-m" checked /></label>
+        <label><input type="checkbox" data-pref-publisher="diamond-recreational-studios" value="diamond-recreational-studios" checked /></label>
+      </div>
+
+      <div role="radiogroup" aria-label="Spheres of Power Edition">
+        <input type="radio" name="pref-power-edition" value="ultimate" checked />
+        <input type="radio" name="pref-power-edition" value="original" />
+      </div>
+
+      <label><input type="checkbox" id="pref-show-april-fools" checked /></label>
+
+      <button type="button" id="resetPrefsBtn">Restore Defaults</button>
+    </div>
+  `;
+}
+
+describe("preferencesPageClient (#90, #109)", () => {
+  let cleanup = () => {};
+
+  beforeEach(() => {
+    localStorage.clear();
+    delete document.documentElement.dataset.theme;
+    document.documentElement.style.removeProperty("--content-scale");
+    mountPreferencesDom();
+  });
+
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+    delete document.documentElement.dataset.theme;
+    document.documentElement.style.removeProperty("--content-scale");
+    document.body.innerHTML = "";
+  });
+
+  it("updates publisher checkboxes and Show all / Hide all actions", () => {
+    cleanup = initPreferencesPage();
+
+    const studioM = q<HTMLInputElement>(
+      'input[data-pref-publisher="studio-m"]',
+    );
+    studioM.checked = false;
+    studioM.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.hiddenPublishers)).toBe(
+      '["studio-m"]',
+    );
+
+    q<HTMLButtonElement>("#pref-publishers-hide-all").click();
+    expect(localStorage.getItem(PREF_KEYS.hiddenPublishers)).toBe(
+      '["drop-dead-studios","studio-m","diamond-recreational-studios"]',
+    );
+    expect(studioM.checked).toBe(false);
+
+    q<HTMLButtonElement>("#pref-publishers-show-all").click();
+    expect(localStorage.getItem(PREF_KEYS.hiddenPublishers)).toBeNull();
+    expect(studioM.checked).toBe(true);
+  });
+
+  it("toggles Spheres of Power edition and April Fools preference", () => {
+    cleanup = initPreferencesPage();
+
+    const orig = q<HTMLInputElement>(
+      'input[name="pref-power-edition"][value="original"]',
+    );
+    orig.checked = true;
+    orig.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBe("original");
+
+    const ult = q<HTMLInputElement>(
+      'input[name="pref-power-edition"][value="ultimate"]',
+    );
+    ult.checked = true;
+    ult.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
+
+    const april = q<HTMLInputElement>("#pref-show-april-fools");
+    april.checked = false;
+    april.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBe("false");
+
+    april.checked = true;
+    april.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBeNull();
+  });
+
+  it("steps reading scale within 85..125 bounds and updates --content-scale", () => {
+    cleanup = initPreferencesPage();
+
+    const down = q<HTMLButtonElement>("#pref-scale-down");
+    const up = q<HTMLButtonElement>("#pref-scale-up");
+    const val = q<HTMLElement>("#pref-scale-value");
+
+    expect(val.textContent).toBe("100%");
+    expect(down.disabled).toBe(false);
+    expect(up.disabled).toBe(false);
+
+    // Step up to 125%
+    for (let i = 0; i < 6; i++) up.click();
+    expect(val.textContent).toBe("125%");
+    expect(up.disabled).toBe(true);
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("125");
+    expect(
+      document.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("1.25");
+
+    // Step down to 85%
+    for (let i = 0; i < 10; i++) down.click();
+    expect(val.textContent).toBe("85%");
+    expect(down.disabled).toBe(true);
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("85");
+    expect(
+      document.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("0.85");
+
+    // Step back up to 100% -> removes storage key and inline property
+    for (let i = 0; i < 3; i++) up.click();
+    expect(val.textContent).toBe("100%");
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
+    expect(
+      document.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("");
+  });
+
+  it("syncs theme radios bidirectionally with document data-theme and localStorage", async () => {
+    cleanup = initPreferencesPage();
+
+    const events: string[] = [];
+    const onTheme = (e: Event) => {
+      events.push((e as CustomEvent<{ theme: string }>).detail.theme);
+    };
+    document.addEventListener("spheres:theme-change", onTheme);
+
+    const nightRadio = q<HTMLInputElement>(
+      'input[name="pref-theme"][value="dark-night"]',
+    );
+    nightRadio.checked = true;
+    nightRadio.dispatchEvent(new Event("change"));
+    expect(document.documentElement.dataset.theme).toBe("dark-night");
+    expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-night");
+    expect(events).toEqual(["dark-night"]);
+
+    // Simulate header ThemeSwitcher changing data-theme
+    localStorage.setItem("spheres-wiki-theme", "dark-parchment");
+    document.documentElement.dataset.theme = "dark-parchment";
+    await Promise.resolve();
+    const parchmentRadio = q<HTMLInputElement>(
+      'input[name="pref-theme"][value="dark-parchment"]',
+    );
+    expect(parchmentRadio.checked).toBe(true);
+    document.removeEventListener("spheres:theme-change", onTheme);
+  });
+
+  it("resets content preferences and reading scale on Restore Defaults while preserving theme", () => {
+    localStorage.setItem("spheres-wiki-theme", "dark-parchment");
+    document.documentElement.dataset.theme = "dark-parchment";
+    localStorage.setItem(PREF_KEYS.hiddenPublishers, '["studio-m"]');
+    localStorage.setItem(PREF_KEYS.showAprilFools, "false");
+    localStorage.setItem(PREF_KEYS.powerEdition, "original");
+    localStorage.setItem(PREF_KEYS.contentScale, "120");
+    localStorage.setItem("pref:power-third-party", "false");
+
+    cleanup = initPreferencesPage();
+    expect(q<HTMLElement>("#pref-scale-value").textContent).toBe("120%");
+
+    q<HTMLButtonElement>("#resetPrefsBtn").click();
+
+    expect(localStorage.getItem(PREF_KEYS.hiddenPublishers)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
+    expect(localStorage.getItem("pref:power-third-party")).toBeNull();
+    expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-parchment");
+    expect(q<HTMLElement>("#pref-scale-value").textContent).toBe("100%");
+    expect(
+      document.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("");
+    expect(
+      q<HTMLInputElement>('input[data-pref-publisher="studio-m"]').checked,
+    ).toBe(true);
+    expect(q<HTMLInputElement>("#pref-show-april-fools").checked).toBe(true);
+    expect(
+      q<HTMLInputElement>('input[name="pref-power-edition"][value="ultimate"]')
+        .checked,
+    ).toBe(true);
+  });
+});

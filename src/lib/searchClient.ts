@@ -3,9 +3,9 @@
 
 import { SYSTEMS } from "@/config/site";
 import {
+  type ContentPreferences,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
-  type PreferenceMap,
   readPreferences,
 } from "@/lib/contentPreferences";
 import {
@@ -51,7 +51,7 @@ let activeSystem: string | null = null;
 let activeType: string | null = null;
 let activeSphere: string | null = null;
 let activeTag: string | null = null;
-let activePrefs: PreferenceMap = readPreferences();
+let activePrefs: ContentPreferences = readPreferences();
 let tsInstances: Record<string, any> = {};
 let browseAll = false;
 let tagTemplates: Record<string, string> = {};

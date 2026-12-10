@@ -3,7 +3,6 @@ id: faerie-admixture
 name: Faerie Admixture
 sphere: destruction
 tags:
-  - 3pp
   - admixture
 tier: feat
 summary: "When using Admixture, you can spend an additional spell point to apply a fey-link to a target damaged by your destructive blast instead of a second blast type."

@@ -307,43 +307,48 @@ describe("complete bounded search V90", () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
-  it("filters disabled third-party, polished, and april-fools entries across Pagefind queries and counts (#46)", async () => {
-    localStorage.setItem("pref:power-third-party", "false");
-    localStorage.setItem("pref:guile-polished", "false");
-    localStorage.setItem("pref:might-april-fools", "false");
+  it("filters disabled publishers and april-fools entries across Pagefind queries and counts (#90)", async () => {
+    localStorage.setItem(
+      "pref:hidden-publishers",
+      '["studio-m","diamond-recreational-studios"]',
+    );
+    localStorage.setItem("pref:show-april-fools", "false");
 
     nativeSearch.mockResolvedValue({
       results: [
         {
           data: async () =>
-            result("Official Strike", { system: "Spheres of Power" }),
+            result("Official Strike", {
+              system: "Spheres of Power",
+              provenance: "pub:drop-dead-studios",
+            }),
         },
         {
           data: async () =>
             result("Baron Talent", {
               system: "Spheres of Power",
-              provenance: "third-party",
+              provenance: "pub:studio-m",
             }),
         },
         {
           data: async () =>
             result("Diamond Guile Talent", {
               system: "Spheres of Guile",
-              provenance: "polished",
+              provenance: "pub:diamond-recreational-studios",
             }),
         },
         {
           data: async () =>
             result("Catgirl Pounce", {
               system: "Spheres of Might",
-              provenance: "april-fools",
+              provenance: "pub:drop-dead-studios april-fools",
             }),
         },
         {
           data: async () =>
-            result("Baron Might Talent", {
+            result("Lost Spheres Might Talent", {
               system: "Spheres of Might",
-              provenance: "third-party",
+              provenance: "pub:lost-spheres-publishing",
             }),
         },
       ],
@@ -355,7 +360,7 @@ describe("complete bounded search V90", () => {
 
     const text = document.querySelector("#sp-results")?.textContent ?? "";
     expect(text).toContain("Official Strike");
-    expect(text).toContain("Baron Might Talent");
+    expect(text).toContain("Lost Spheres Might Talent");
     expect(text).not.toContain("Baron Talent");
     expect(text).not.toContain("Diamond Guile Talent");
     expect(text).not.toContain("Catgirl Pounce");

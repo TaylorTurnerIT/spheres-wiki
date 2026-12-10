@@ -1,4 +1,3 @@
-import { isOfficialPublisher } from "./bookCuration";
 import type { AnyEntry, BookMeta, TagEntry } from "./types";
 
 type SphereTagOptions = {
@@ -58,15 +57,6 @@ function getEntryTypeAndTierTags(entry: AnyEntry): string[] {
   return tags;
 }
 
-/** "3pp" tag iff the entry's source book's publisher isn't a known in-house publisher. */
-function get3ppTag(
-  entry: AnyEntry,
-  bookMetaMap: Map<string, BookMeta>,
-): string | undefined {
-  const book = bookMetaMap.get(entry.sourceBook);
-  return book?.publisher && !isOfficialPublisher(book) ? "3pp" : undefined;
-}
-
 // Dual-sphere logic — dualSphere field is single source of truth. "any" means
 // universal pairing (works with any second sphere) and still counts as
 // dual-sphere — it just doesn't get a concrete {sphere}-sphere identity tag.
@@ -121,12 +111,12 @@ function getSphereIdentityTags(
 
 /**
  * Computes the system-derived auto-tags for an entry: entry-type tag, tier tag,
- * 3pp flag, and dual-sphere identity tags. Does not include user-authored tags
+ * prerequisite flag, and dual-sphere identity tags. Does not include user-authored tags
  * (see `buildOrderedTagIds`, which merges both before sorting/filtering).
  */
 export function getSystemAutoTags(
   entry: AnyEntry,
-  bookMetaMap: Map<string, BookMeta>,
+  _bookMetaMap: Map<string, BookMeta>,
   options?: SphereTagOptions,
 ): Set<string> {
   const tags = new Set<string>();
@@ -134,9 +124,6 @@ export function getSystemAutoTags(
   const isDualSphere = hasDualSphereField(entry);
 
   for (const t of getEntryTypeAndTierTags(entry)) tags.add(t);
-
-  const ppTag = get3ppTag(entry, bookMetaMap);
-  if (ppTag) tags.add(ppTag);
 
   if (hasPrerequisitesFlag(entry)) tags.add("has-prerequisites");
 

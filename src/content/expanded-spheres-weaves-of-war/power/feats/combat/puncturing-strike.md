@@ -2,7 +2,6 @@
 id: puncturing-strike
 name: Puncturing Strike
 tags:
-  - 3pp
   - combat
 tier: feat
 summary: "Double your bonuses to bypass Spell Resistance from Spell Penetration, Greater Spell Penetration, or Piercing Spell when using a [strike] talent."

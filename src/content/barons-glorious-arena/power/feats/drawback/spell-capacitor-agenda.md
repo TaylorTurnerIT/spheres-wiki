@@ -2,7 +2,6 @@
 id: spell-capacitor-agenda
 name: Spell Capacitor Agenda
 tags:
-  - 3pp
   - drawback
 tier: feat
 summary: "Create a spell capacitor as a physical object and spend momentum to activate it automatically."

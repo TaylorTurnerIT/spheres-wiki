@@ -3,7 +3,6 @@ id: buffeting-blast
 name: Buffeting Blast
 sphere: destruction
 tags:
-  - 3pp
   - champion
 tier: feat
 summary: "Make targets battered for 1 round when they are hit by or fail a save against your destructive blast."

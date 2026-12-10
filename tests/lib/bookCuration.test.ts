@@ -5,9 +5,9 @@ import {
   CORE_BOOK_SLUGS,
   coreBooksOf,
   groupByPublisher,
-  isOfficialPublisher,
-  isVisibleThirdParty,
-  latestBook,
+  isVisiblePublisherBook,
+  latestReleases,
+  publisherSlug,
 } from "@/lib/bookCuration";
 import type { BookMeta } from "@/lib/types";
 
@@ -25,22 +25,34 @@ describe("bookCuration", () => {
     expect(bookPublisher(book({ publisher: "Acme Press" }))).toBe("Acme Press");
   });
 
-  it("classifies official vs visible third party", () => {
-    expect(isOfficialPublisher(book({ publisher: "Drop Dead Studios" }))).toBe(
-      true,
-    );
+  it("identifies visible publisher books neutrally", () => {
     expect(
-      isOfficialPublisher(book({ publisher: "Diamond Recreational Studios" })),
+      isVisiblePublisherBook(book({ publisher: "Drop Dead Studios" })),
     ).toBe(true);
-    expect(isOfficialPublisher(book({ publisher: "Acme" }))).toBe(false);
-    expect(isVisibleThirdParty(book({ publisher: "Acme Press" }))).toBe(true);
-    expect(isVisibleThirdParty(book({ publisher: "Drop Dead Studios" }))).toBe(
+    expect(
+      isVisiblePublisherBook(
+        book({ publisher: "Diamond Recreational Studios" }),
+      ),
+    ).toBe(true);
+    expect(isVisiblePublisherBook(book({ publisher: "Studio M—" }))).toBe(true);
+    expect(isVisiblePublisherBook(book({ publisher: "Paizo" }))).toBe(false);
+    expect(isVisiblePublisherBook(book({ publisher: "Unknown" }))).toBe(false);
+    expect(isVisiblePublisherBook(book({ publisher: "__system__" }))).toBe(
       false,
     );
-    expect(isVisibleThirdParty(book({ publisher: "Unknown" }))).toBe(false);
-    expect(isVisibleThirdParty(book({ publisher: "__internal__" }))).toBe(
-      false,
+    expect(isVisiblePublisherBook(book({ publisher: "" }))).toBe(false);
+  });
+
+  it("produces deterministic kebab-case publisher slugs", () => {
+    expect(publisherSlug("Drop Dead Studios")).toBe("drop-dead-studios");
+    expect(publisherSlug("Studio M—")).toBe("studio-m");
+    expect(publisherSlug("Diamond Recreational Studios")).toBe(
+      "diamond-recreational-studios",
     );
+    expect(publisherSlug("Lost Spheres Publishing")).toBe(
+      "lost-spheres-publishing",
+    );
+    expect(publisherSlug("Legendary Games")).toBe("legendary-games");
   });
 
   it("sorts newest first", () => {
@@ -50,18 +62,35 @@ describe("bookCuration", () => {
     expect([...[a, b]].sort(byNewestFirst)[0]).toBe(b);
   });
 
-  it("picks latest matching book", () => {
+  it("picks latest visible releases respecting excludeSlugs and count", () => {
     const books = [
-      book({ slug: "a", publisher: "X", publishedDate: "2020-01-01" }),
-      book({ slug: "b", publisher: "Acme", publishedDate: "2023-01-01" }),
-      book({ slug: "c", publisher: "Acme", publishedDate: "2022-01-01" }),
+      book({ slug: "paizo", publisher: "Paizo", publishedDate: "2026-01-01" }),
+      book({
+        slug: "core",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2025-01-01",
+      }),
+      book({ slug: "b", publisher: "Studio M—", publishedDate: "2024-01-01" }),
+      book({
+        slug: "c",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2023-01-01",
+      }),
+      book({
+        slug: "d",
+        publisher: "Legendary Games",
+        publishedDate: "2022-01-01",
+      }),
     ];
-    expect(latestBook(books, isVisibleThirdParty)?.slug).toBe("b");
-    expect(latestBook(books, () => false)).toBeUndefined();
+    expect(
+      latestReleases(books, 2, new Set(["core"])).map((b) => b.slug),
+    ).toEqual(["b", "c"]);
+    expect(latestReleases([], 2)).toEqual([]);
   });
 
   it("returns core books in canonical order, omitting missing", () => {
     const map = new Map<string, BookMeta>([
+      ["legends-of-the-spheres", book({ slug: "legends-of-the-spheres" })],
       ["spheres-of-might", book({ slug: "spheres-of-might" })],
       [
         "ultimate-spheres-of-power",
@@ -71,22 +100,33 @@ describe("bookCuration", () => {
     expect(coreBooksOf(map).map((b) => b.slug)).toEqual([
       "ultimate-spheres-of-power",
       "spheres-of-might",
+      "legends-of-the-spheres",
     ]);
   });
 
-  it("groups by publisher sorted by size desc, books newest first", () => {
+  it("groups by publisher sorted by size desc then alphabetically, books newest first", () => {
     const books = [
-      book({ slug: "1", publisher: "A", publishedDate: "2020-01-01" }),
-      book({ slug: "2", publisher: "A", publishedDate: "2023-01-01" }),
-      book({ slug: "3", publisher: "Acme Press", publishedDate: "2021-01-01" }),
+      book({ slug: "1", publisher: "Zeta", publishedDate: "2020-01-01" }),
+      book({ slug: "2", publisher: "Zeta", publishedDate: "2023-01-01" }),
+      book({ slug: "3", publisher: "Beta Press", publishedDate: "2021-01-01" }),
+      book({
+        slug: "4",
+        publisher: "Alpha Press",
+        publishedDate: "2021-01-01",
+      }),
     ];
     const groups = groupByPublisher(books);
-    expect(groups[0].name).toBe("A");
+    expect(groups.map((g) => g.name)).toEqual([
+      "Zeta",
+      "Alpha Press",
+      "Beta Press",
+    ]);
     expect(groups[0].books[0].slug).toBe("2");
-    expect(groups[1].name).toBe("Acme Press");
   });
 
-  it("exposes four core slugs", () => {
-    expect(CORE_BOOK_SLUGS).toHaveLength(4);
+  it("exposes six core slugs including Spheres of Origin and Legends of the Spheres", () => {
+    expect(CORE_BOOK_SLUGS).toHaveLength(6);
+    expect(CORE_BOOK_SLUGS).toContain("spheres-of-origin");
+    expect(CORE_BOOK_SLUGS).toContain("legends-of-the-spheres");
   });
 });

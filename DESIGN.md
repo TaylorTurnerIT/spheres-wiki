@@ -65,13 +65,12 @@ A reader always knows which system they're in by color alone.
 - `--clr-ns` — namespace color for inline/repeated accent (set by `.power/.might/.guile/.champ` classes and the same `[data-system]` attributes).
 - Drive all per-system color through these two vars; never hardcode a system hex in a component.
 
-### Tag Semantic Buckets (≤5 hues)
+### Tag Semantic Buckets (≤4 hues)
 | Token | Value | Role |
 |-------|-------|------|
 | `--clr-tag-tier-base` | `color-mix(in srgb, var(--clr-ns) 55%, #000 45%)` | Base Ability tag (dark system tint) |
 | `--clr-tag-tier-basic` | `var(--clr-ns)` | Basic talent tag (system color) |
 | `--clr-tag-tier-adv` | `color-mix(in srgb, var(--clr-ns) 60%, #152 40%)` | Advanced talent tag (muted system) |
-| `--clr-tag-prov` | #474540 | Provenance — 3PP content (warm gray) |
 | `--clr-tag-rules` | #8c1d40 | PF1e rules descriptor — Ex / Su / Sp (crimson) |
 
 ### Themes (Light & Dark Modes)

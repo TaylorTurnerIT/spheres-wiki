@@ -2,7 +2,6 @@
 id: range-virtuoso
 name: Range Virtuoso
 tags:
-  - 3pp
   - general
 tier: feat
 summary: "Count as possessing all range talents a number of times equal to the most times you have selected a single range talent."

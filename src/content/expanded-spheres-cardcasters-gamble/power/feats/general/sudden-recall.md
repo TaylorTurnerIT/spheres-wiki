@@ -2,7 +2,6 @@
 id: sudden-recall
 name: Sudden Recall
 tags:
-  - 3pp
   - general
 tier: feat
 summary: "Spend a spell point to dismiss a magic effect as an immediate action, and return used cards to your hand if you have the Card Casting drawback."

@@ -2,7 +2,6 @@
 id: specialized-wipe
 name: Specialized Wipe
 tags:
-  - 3pp
   - counterspell
 tier: feat
 summary: "Double an area dispel's radius by limiting it to one magic sphere or school."

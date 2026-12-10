@@ -2,7 +2,6 @@
 id: bonded-alliance
 name: Bonded Alliance
 tags:
-  - 3pp
   - drawback
   - teamwork
 tier: feat

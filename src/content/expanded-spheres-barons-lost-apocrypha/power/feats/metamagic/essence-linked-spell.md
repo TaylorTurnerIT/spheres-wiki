@@ -2,7 +2,6 @@
 id: essence-linked-spell
 name: Essence-Linked Spell
 tags:
-  - 3pp
   - metamagic
 tier: feat
 summary: "Target the caster of a magic effect by targeting a magic effect they have created within your range."
