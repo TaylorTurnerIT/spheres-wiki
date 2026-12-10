@@ -16,6 +16,7 @@
  */
 
 import { SYSTEMS } from "@/config/site";
+import { scrollToAnchor } from "@/lib/anchorScroll";
 import {
   type BrowseRowData,
   type BrowseState,
@@ -177,8 +178,6 @@ function applyGroup(
     row.hidden = !ok;
     if (ok) visible += 1;
   });
-  const header = group.querySelector<HTMLElement>("[data-letter-header]");
-  if (header) header.hidden = visible === 0;
   group.hidden = visible === 0;
   return visible;
 }
@@ -356,9 +355,15 @@ function resetFilters(ctx: Ctx): void {
 async function jumpToLetter(ctx: Ctx, letter: string): Promise<void> {
   await loadBrowseTail(ctx);
   if (ctx.destroyed) return;
-  letterGroup(ctx, letter)
-    ?.querySelector<HTMLElement>("[data-letter-header] th")
-    ?.scrollIntoView({ block: "start" });
+  const row = letterGroup(ctx, letter)?.querySelector<HTMLElement>(
+    ".browse-row:not([hidden])",
+  );
+  if (!row) return;
+  scrollToAnchor(row);
+  // Keyboard users carry on from this row, not from the jump strip.
+  row
+    .querySelector<HTMLElement>(".browse-name-link")
+    ?.focus({ preventScroll: true });
 }
 
 function bindJumpStrip(ctx: Ctx): void {
@@ -456,19 +461,11 @@ type TailRow = {
 
 const yieldToMain = () => new Promise((r) => setTimeout(r, 0));
 
-/** Empty letter group with its visible header row (matches BrowseTable SSR). */
+/** Empty letter group (matches BrowseTable SSR). */
 function createLetterGroup(letter: string): HTMLElement {
   const group = document.createElement("tbody");
   group.className = "browse-letter-group";
   group.dataset.letter = letter;
-  const row = group.appendChild(document.createElement("tr"));
-  row.className = "browse-letter-row";
-  row.dataset.letterHeader = "";
-  const cell = row.appendChild(document.createElement("th"));
-  cell.className = "browse-letter-cell";
-  cell.colSpan = 4;
-  cell.scope = "rowgroup";
-  cell.textContent = letter;
   return group;
 }
 

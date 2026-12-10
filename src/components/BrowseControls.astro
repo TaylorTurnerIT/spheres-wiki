@@ -2,9 +2,9 @@
 /**
  * BrowseControls — generalized catalog control bar.
  *
- * Renders the dynamic browse heading, a prominently centered search input with
- * its sort tool + description-match toggle, and a TomSelect filter row
- * (system / category / tags). Entry-type-agnostic: the noun ("Feats"),
+ * Renders the dynamic browse heading, a prominently centered search input, and
+ * one filter row (system / category / tags / sort). The description-match
+ * toggle lives beside the A–Z strip in `BrowseTable.astro`. Entry-type-agnostic: the noun ("Feats"),
  * placeholder, and the option lists are all props, so talent/archetype/tag
  * browse pages can reuse it unchanged.
  *
@@ -126,18 +126,12 @@ const activeTags = tagsParam
         <option value="desc">Name Z–A</option>
       </select>
     </div>
-    <div class="browse-filter-group">
-      <label class="browse-desc-toggle">
-        <input id={`${idPrefix}-desc`} type="checkbox" />
-        <span>Match description text</span>
-      </label>
-    </div>
   </div>
 </div>
 
 <style is:global>
   .browse-controls {
-    margin-bottom: var(--sp-6);
+    margin-bottom: var(--sp-3);
   }
   .browse-heading {
     font-family: var(--font-display);
@@ -224,28 +218,6 @@ const activeTags = tagsParam
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--clr-brand) 15%, transparent);
     outline: none;
   }
-  .browse-desc-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-body);
-    font-size: var(--fs-xs);
-    color: var(--clr-muted);
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
-  .browse-desc-toggle:hover {
-    color: var(--clr-text);
-  }
-  .browse-desc-toggle input {
-    accent-color: var(--clr-brand);
-    cursor: pointer;
-    transition: transform 0.2s ease;
-  }
-  .browse-desc-toggle:hover input {
-    transform: scale(1.1);
-  }
-
   /* Filter row — mirrors the /search/ TomSelect styling idiom. */
   .browse-filters {
     display: flex;

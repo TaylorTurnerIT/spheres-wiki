@@ -2,9 +2,10 @@
 /**
  * BrowseTable — generalized, filterable, alphabetically grouped catalog table.
  *
- * Renders every row on load (spec §7.1) grouped under visible letter header
- * rows, with an A–Z jump strip, color-coded by system through the
- * `--clr-ns` mechanism (a `.power|.might|.guile|.champ` class per row — never a
+ * Renders every row on load (spec §7.1) as one continuous table. Rows sit in
+ * invisible per-letter `<tbody>` groups, so sorting, filtering, and the A–Z
+ * jump strip stay cheap. The description-match toggle shares the strip's row.
+ * Rows are color-coded by system through the `--clr-ns` mechanism (a `.power|.might|.guile|.champ` class per row — never a
  * raw system hex, and never color-only: the Tags column shows the system
  * textually via `TagBadge showSystem`).
  *
@@ -54,21 +55,27 @@ const letters = [...groups.keys()].sort(compareLetters);
 const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 ---
 
+<div class="browse-jump-row" data-pagefind-ignore>
+  <nav class="browse-jump" id={`${idPrefix}-jump`} aria-label="Jump to letter">
+    {jumpLetters.map((letter) => (
+      <button
+        type="button"
+        class="browse-jump-btn"
+        data-letter-jump={letter}
+        aria-label={`Jump to ${letter}`}
+      >{letter}</button>
+    ))}
+  </nav>
+  <label class="browse-desc-toggle">
+    <input id={`${idPrefix}-desc`} type="checkbox" />
+    <span>Match description text</span>
+  </label>
+</div>
+
 <div class="browse-active-bar" id={`${idPrefix}-active-bar`} hidden>
   <span>Filters are narrowing this list.</span>
   <button type="button" class="btn" id={`${idPrefix}-active-reset`}>Reset filters</button>
 </div>
-
-<nav class="browse-jump" id={`${idPrefix}-jump`} aria-label="Jump to letter" data-pagefind-ignore>
-  {jumpLetters.map((letter) => (
-    <button
-      type="button"
-      class="browse-jump-btn"
-      data-letter-jump={letter}
-      aria-label={`Jump to ${letter}`}
-    >{letter}</button>
-  ))}
-</nav>
 
 <div class="browse-table-wrap" id={`${idPrefix}-table`} data-pagefind-ignore>
   <table class="browse-table">
@@ -83,9 +90,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
     {letters.map((letter) => (
       <tbody class="browse-letter-group" data-letter={letter}>
-        <tr class="browse-letter-row" data-letter-header>
-          <th class="browse-letter-cell" colspan="4" scope="rowgroup">{letter}</th>
-        </tr>
         {groups.get(letter)!.map((row) => (
           <tr
             class:list={["browse-row", row.cssKey]}
@@ -178,9 +182,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
        and paint for rows that are far below the viewport. */
     content-visibility: auto;
     contain-intrinsic-size: auto 72px;
-  }
-  .browse-row:nth-child(even) {
-    background: color-mix(in srgb, var(--clr-muted) 3%, transparent);
+    scroll-margin-top: calc(var(--header-h) + 8px);
   }
   .browse-row:hover {
     background: color-mix(in srgb, var(--clr-ns, var(--clr-active)) 5%, var(--clr-surface));
@@ -222,6 +224,21 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       min-width: 250px;
     }
   }
+  /* The table fits without side scroll here. A scrolling wrapper would trap
+     the header row, so let it stick below the site header. */
+  @media (min-width: 1180px) {
+    .browse-table-wrap {
+      overflow-x: visible;
+    }
+    .browse-table thead th {
+      top: var(--header-h);
+      /* Collapsed borders do not move with a sticky cell. */
+      box-shadow: inset 0 -2px 0 var(--clr-border);
+    }
+    .browse-row {
+      scroll-margin-top: calc(var(--header-h) + 40px);
+    }
+  }
   .browse-cell-name {
     white-space: normal;
   }
@@ -253,28 +270,25 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     display: none;
   }
 
-  .browse-letter-cell {
-    font-family: var(--font-display);
-    font-size: var(--fs-md);
-    font-weight: 700;
-    text-align: left;
-    color: var(--clr-active);
-    padding: var(--sp-4) 12px var(--sp-1);
-    border-bottom: 2px solid var(--clr-border);
-    scroll-margin-top: calc(var(--header-h) + 8px);
-  }
-
-  .browse-jump {
+  /* One line: the letters shrink before anything wraps. */
+  .browse-jump-row {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: var(--sp-4);
     margin-bottom: var(--sp-3);
   }
+  .browse-jump {
+    display: flex;
+    gap: 3px;
+    min-width: 0;
+  }
   .browse-jump-btn {
-    min-width: 28px;
+    flex: 0 1 auto;
+    width: 28px;
+    min-width: 20px;
     height: 28px;
-    padding: 0 4px;
+    padding: 0;
     font-family: var(--font-display);
     font-size: var(--fs-xs);
     font-weight: 700;
@@ -294,6 +308,25 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   .browse-jump-btn:disabled {
     opacity: 0.35;
     cursor: default;
+  }
+  .browse-desc-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .browse-desc-toggle:hover {
+    color: var(--clr-text);
+  }
+  .browse-desc-toggle input {
+    accent-color: var(--clr-brand);
+    cursor: pointer;
   }
 
   .browse-active-bar {
@@ -341,16 +374,19 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       display: block;
       width: 100%;
     }
-    .browse-letter-cell {
-      padding-inline: 0;
-      margin-bottom: var(--sp-2);
+    /* One swipeable row of full-size touch targets, toggle directly below. */
+    .browse-jump-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
     }
-    /* One swipeable row of full-size touch targets. */
     .browse-jump {
-      flex-wrap: nowrap;
-      justify-content: flex-start;
       overflow-x: auto;
       scrollbar-width: thin;
+    }
+    .browse-desc-toggle {
+      align-self: flex-start;
+      min-height: 44px;
     }
     .browse-jump-btn {
       flex: 0 0 44px;
