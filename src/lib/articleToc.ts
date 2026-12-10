@@ -24,14 +24,21 @@ export interface RenderedHeading {
  * deep h3 subtree, etc.) with no fixed level mapping.
  */
 export function buildTocTree(headings: RenderedHeading[]): TocNode[] {
+  const filtered = headings.filter((h) => !h.text.includes(EXCLUDE_SENTINEL));
+  if (filtered.length === 0) return [];
+
+  // Promote the shallowest depth present to root level when an article has no
+  // H1/H2 headings (e.g. H3/H4-only articles like skill-rules.md).
+  const minDepth = Math.min(...filtered.map((h) => h.depth));
+  const rootThreshold = Math.max(2, minDepth);
+
   const roots: TocNode[] = [];
   const stack: TocNode[] = [];
 
-  for (const h of headings) {
-    if (h.text.includes(EXCLUDE_SENTINEL)) continue;
-
-    // Normalize: H1+H2 → root (depth 2), H3+ → one child level (depth 3)
-    const depth = h.depth <= 2 ? 2 : 3;
+  for (const h of filtered) {
+    // Normalize: headings at or shallower than rootThreshold → root (depth 2),
+    // deeper headings → one child level (depth 3).
+    const depth = h.depth <= rootThreshold ? 2 : 3;
 
     const label = h.text.replaceAll(EXCLUDE_SENTINEL, "").trim();
     const node: TocNode = { id: h.slug, label, depth, children: [] };
