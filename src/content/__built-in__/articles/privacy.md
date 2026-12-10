@@ -7,7 +7,7 @@ tags: []
 
 <div class="article-content">
 
-Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-11-27.
+Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-12-10.
 
 ### Browser Storage
 
@@ -56,8 +56,14 @@ This site writes small values to your browser's local and session storage to rem
     <tr>
       <td><code>spheres-wiki-theme</code></td>
       <td>localStorage</td>
-      <td>Remembers the selected color theme (Light, Dark Parchment, or Dark Night) so it persists across visits</td>
-      <td>Until a different theme is selected or browser data is cleared</td>
+      <td>Remembers the selected color theme preference (any built-in preset or <code>custom</code>; removed when following the OS color-scheme default) so it persists across visits</td>
+      <td>Until a different theme is selected, reset to OS default, or browser data is cleared</td>
+    </tr>
+    <tr>
+      <td><code>spheres-wiki-custom-theme</code></td>
+      <td>localStorage</td>
+      <td>Stores the validated JSON payload of user-created custom palette tokens from the Theme Builder (schema version, display name, polarity, hex tokens, and optional recipe parameters; contains no personal information or rendered HTML)</td>
+      <td>Indefinite until cleared via Reset/Delete in the Theme Builder or browser data clear</td>
     </tr>
     <tr>
       <td><code>scroll-y</code></td>
