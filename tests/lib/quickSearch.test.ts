@@ -426,12 +426,18 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
     attachQuickSearch({ input, resultsDiv, signal: controller.signal });
 
     const runQuery = async (q: string) => {
+      resultsDiv.innerHTML = "";
       input.value = q;
       input.dispatchEvent(new Event("input", { bubbles: true }));
-      await new Promise((resolve) => setTimeout(resolve, 10));
-      return [
-        ...resultsDiv.querySelectorAll<HTMLAnchorElement>(".search-panel-item"),
-      ].map((el) => el.textContent ?? "");
+      return vi.waitFor(() => {
+        const titles = [
+          ...resultsDiv.querySelectorAll<HTMLAnchorElement>(
+            ".search-panel-item",
+          ),
+        ].map((el) => el.textContent ?? "");
+        expect(titles.length).toBeGreaterThan(0);
+        return titles;
+      });
     };
 
     // Hide Studio M and April Fools (default Ultimate Power also hides original)
