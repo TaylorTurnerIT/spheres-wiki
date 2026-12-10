@@ -1,0 +1,58 @@
+---
+// "Match System" plus the Light / Dark preset radios on /preferences/.
+// preferencesPageClient.ts keeps the checked state and custom card in sync.
+import { DARK_THEMES, LIGHT_THEMES } from "@/config/themes";
+import { themeSwatchHtml } from "@/lib/themeSwatch";
+
+const columns = [
+  { title: "Light", themes: LIGHT_THEMES },
+  { title: "Dark", themes: DARK_THEMES },
+];
+---
+<div class="theme-picker" role="radiogroup" aria-labelledby="pref-theme-label">
+  <label class="theme-card">
+    <input type="radio" name="pref-theme" value="system" checked />
+    <span class="theme-card-copy">
+      <span class="theme-card-name">Match System</span>
+      <span class="theme-card-desc">
+        Follows your device. Now: <span data-pref-system-label>System</span>
+      </span>
+    </span>
+  </label>
+  <label class="theme-card" data-pref-custom-theme hidden>
+    <input type="radio" name="pref-theme" value="custom" />
+    <span data-pref-custom-swatch></span>
+    <span class="theme-card-copy">
+      <span class="theme-card-name" data-pref-custom-name>Custom</span>
+      <span class="theme-card-desc">Your saved Theme Builder palette.</span>
+    </span>
+  </label>
+  <div class="theme-columns">
+    {columns.map((column) => (
+      <div class="theme-column" data-theme-column={column.title.toLowerCase()}>
+        <h3 class="theme-column-title">{column.title}</h3>
+        {column.themes.map((theme) => (
+          <label class="theme-card">
+            <input type="radio" name="pref-theme" value={theme.id} />
+            <Fragment set:html={themeSwatchHtml(theme.tokens)} />
+            <span class="theme-card-copy">
+              <span class="theme-card-name">
+                {theme.label}
+                {theme.isDefault && <span class="theme-card-badge">Default</span>}
+              </span>
+              <span class="theme-card-desc">{theme.description}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .theme-picker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+</style>
