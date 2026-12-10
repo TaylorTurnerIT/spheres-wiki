@@ -4,12 +4,13 @@ import { SYSTEMS } from '@/config/site';
 
 const pathname = Astro.url.pathname;
 
-function currentTab(): string {
+/** `null` on cross-system pages (feats, tags, search, …): no tab owns them. */
+function currentTab(): string | null {
   const match = Object.entries(SYSTEMS).find(([, sys]) => pathname.startsWith(url(sys.route)));
   if (match) return match[0];
   if (pathname.startsWith(url('/store'))) return 'store';
   if (pathname.startsWith(url('/preferences'))) return 'preferences';
-  return 'home';
+  return pathname === url('/') || pathname === '/' ? 'home' : null;
 }
 
 const active = currentTab();

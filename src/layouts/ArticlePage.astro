@@ -34,6 +34,10 @@ const sys = article.system;
 const sysLabel = sys ? SYSTEMS[sys as keyof typeof SYSTEMS]?.label : undefined;
 
 const tocItems = showToc ? buildTocTree(headings) : [];
+// A lone H2 still earns an outline when it has subsections.
+const hasToc =
+  tocItems.length >= 2 ||
+  (tocItems.length === 1 && tocItems[0].children.length > 0);
 const pageDescription =
   description ??
   `${article.name}${sysLabel ? ` — ${sysLabel}` : ""} reference article on Spheres Wiki.`;
@@ -53,9 +57,6 @@ const pageDescription =
         ...(sys && sysLabel ? [{ label: sysLabel, href: url(`/${sys}/`) }] : []),
         { label: article.name },
       ]}
-      separator="/"
-      separatorClass="sep"
-      currentClass="current"
       prefetch={false}
     />
 
@@ -65,17 +66,42 @@ const pageDescription =
   <PagefindMetadata meta={{ type: "article", ...(sysLabel ? { system: sysLabel } : {}) }} />
   <hr class="page-title-rule" />
 
-  <div class="article-content entry-description">
+  <div class:list={["article-content", { "has-mobile-toc": hasToc }]}>
     <slot name="before-content" />
 
+    {hasToc && (
+      <details class="sphere-mobile-toc article-mobile-toc" data-pagefind-ignore>
+        <summary class="sphere-mobile-toc-summary">
+          <span class="sphere-mobile-toc-label">
+            <span class="sphere-mobile-toc-chevron" aria-hidden="true">▸</span>
+            <span>On this page</span>
+          </span>
+        </summary>
+        <nav class="sphere-mobile-toc-body article-mobile-toc-body" aria-label="On this page">
+          {tocItems.map((item) => (
+            <div>
+              <a href={`#${item.id}`} class="sphere-mobile-toc-link">{item.label}</a>
+              {item.children.length > 0 && (
+                <div class="sphere-mobile-toc-sub">
+                  {item.children.map((child) => (
+                    <a href={`#${child.id}`}>{child.label}</a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+      </details>
+    )}
+
     <div class="article-layout">
-      <div class="content-body">
+      <div class="content-body entry-description">
         <slot />
       </div>
 
-      {(book || Astro.slots.has('sidebar') || tocItems.length >= 2) && (
+      {(book || Astro.slots.has('sidebar') || hasToc) && (
         <aside class="article-sidebar" id="article-sidebar">
-          {tocItems.length >= 2 && <ArticleTOC items={tocItems} system={sys} />}
+          {hasToc && <ArticleTOC items={tocItems} system={sys} />}
           <slot name="sidebar" />
           {book && <BookCard book={book} />}
         </aside>

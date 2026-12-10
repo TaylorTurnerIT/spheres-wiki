@@ -1,6 +1,8 @@
 ---
 import WikiPage from '@/layouts/WikiPage.astro';
 import TagBadge from '@/components/TagBadge.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { url } from '@/lib/url';
 import { resolveEntries } from '@/lib/resolveEntries';
 import { SYSTEMS } from '@/config/site';
 import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from '@/lib/searchData';
@@ -122,6 +124,7 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
   description="Search spheres, talents, feats, classes, archetypes, and rules articles across Spheres of Power, Might, Guile, and Champions."
   pagefindIgnore={true}
 >
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Search" }]} />
 
   <h1 class="page-title">Search</h1>
   <hr class="page-title-rule" />

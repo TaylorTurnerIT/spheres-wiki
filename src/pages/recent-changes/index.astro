@@ -1,4 +1,5 @@
 ---
+import Breadcrumb from "@/components/Breadcrumb.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
 import { ANNOUNCEMENT } from "@/config/site";
 import { CHANGELOG_ENTRIES } from "@/data/changelog";
@@ -17,6 +18,8 @@ import { url } from "@/lib/url";
     href={url("/rss.xml")}
     slot="head"
   />
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Recent Changes" }]} />
+
   <h1 class="page-title">Recent Changes</h1>
   <hr class="page-title-rule" />
 
@@ -82,6 +85,7 @@ import { url } from "@/lib/url";
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
     padding: var(--sp-4) var(--sp-5);
+    scroll-margin-top: calc(var(--header-h) + 20px);
   }
   .changelog-entry-header {
     display: flex;
@@ -99,7 +103,7 @@ import { url } from "@/lib/url";
   .changelog-title {
     font-family: var(--font-display);
     font-size: var(--fs-md);
-    color: var(--clr-heading);
+    color: var(--clr-active);
     margin: 0;
   }
   .changelog-summary {

@@ -36,6 +36,20 @@ import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp'
     <hr class="sidebar-divider" />
 
     <div class="sidebar-section">
+      <h2 class="sidebar-heading nav">Browse</h2>
+      <div class="sidebar-links">
+        <a href={url("/search/")} data-astro-prefetch="hover" class="nav">Search</a>
+        <a href={url("/feats/")} data-astro-prefetch="hover" class="nav">Feats</a>
+        <a href={url("/archetypes/")} data-astro-prefetch="hover" class="nav">Archetypes</a>
+        <a href={url("/tags/")} data-astro-prefetch="hover" class="nav">Tags</a>
+        <a href={url("/store/")} data-astro-prefetch="hover" class="nav">Store</a>
+        <a href={url("/preferences/")} data-astro-prefetch="hover" class="nav">Preferences</a>
+      </div>
+    </div>
+
+    <hr class="sidebar-divider" />
+
+    <div class="sidebar-section">
       <h2 class="sidebar-heading nav">Navigation</h2>
       <div class="sidebar-links">
         <a href={url("/about/")} data-astro-prefetch="hover" class="nav">About</a>
@@ -65,15 +79,6 @@ import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp'
         </div>
       </>
     ))}
-
-    <hr class="sidebar-divider" />
-
-    <div class="sidebar-section">
-      <div class="sidebar-heading nav">Other Systems</div>
-      <div class="sidebar-links">
-        <span class="nav" style="padding: 0.5rem 1.25rem; color: var(--clr-muted); font-style: italic;">Coming soon</span>
-      </div>
-    </div>
 
     <hr class="sidebar-divider" />
 
@@ -150,11 +155,14 @@ import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp'
     text-transform: none;
     font-weight: 400;
     letter-spacing: normal;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: var(--shadow-floating);
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition:
+      opacity 0.15s ease,
+      visibility 0.15s ease,
+      transform 0.15s ease;
     z-index: 100;
     white-space: normal;
   }

@@ -9,9 +9,15 @@ interface Props {
 }
 
 const { book, comingSoon = false } = Astro.props;
+function storeHost(buyUrl: string): string {
+  return URL.canParse(buyUrl)
+    ? new URL(buyUrl).hostname.replace(/^www\./, '')
+    : 'the publisher store';
+}
+
 const CardTag = book.buyUrl && !comingSoon ? 'a' : 'div';
 const cardProps = book.buyUrl && !comingSoon
-  ? { href: book.buyUrl, target: "_blank", rel: "noopener noreferrer", class: "store-card is-link", "aria-label": `${book.title} — buy on DriveThruRPG (opens in new tab)` }
+  ? { href: book.buyUrl, target: "_blank", rel: "noopener noreferrer", class: "store-card is-link", "aria-label": `${book.title} — buy on ${storeHost(book.buyUrl)} (opens in new tab)` }
   : { class: `store-card${comingSoon ? ' coming-soon-card' : ''}` };
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/covers/*.{jpeg,jpg,png,gif,webp}');
@@ -28,7 +34,13 @@ if (book.coverImage) {
     ? <div class="store-card-cover-placeholder"><span>Coming Soon</span></div>
     : coverImg
       ? <Image src={coverImg} alt={book.title} width={360} class="store-card-cover" loading="lazy" decoding="async" />
-      : <div class="store-card-cover-placeholder" aria-hidden="true"></div>
+      : (
+        <div class="store-card-cover-placeholder" aria-hidden="true">
+          <span class="store-cover-title">{book.title}</span>
+          <span class="store-cover-rule"></span>
+          <span class="store-cover-publisher">{book.publisher}</span>
+        </div>
+      )
   }
   <div class="store-title">{book.title}</div>
   <div class="store-publisher">{book.publisher}</div>
@@ -55,9 +67,6 @@ if (book.coverImage) {
     transform: none !important;
   }
   .coming-soon-card .store-card-cover-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: var(--clr-muted);
     font-size: var(--fs-xs);
     font-weight: 700;

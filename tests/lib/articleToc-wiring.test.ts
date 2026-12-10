@@ -52,6 +52,9 @@ describe("ArticleTOC rename", () => {
     expect(content).toContain("buildTocTree");
     expect(content).toContain("<ArticleTOC");
     expect(content).toContain("tocItems.length >= 2");
+    expect(content).toContain(
+      "(tocItems.length === 1 && tocItems[0].children.length > 0)",
+    );
   });
 
   it("BuiltInArticlePage renders articles with headings passed through to ArticlePage", () => {
