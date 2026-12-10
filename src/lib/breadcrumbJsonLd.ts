@@ -7,7 +7,7 @@ interface BreadcrumbListItem {
   "@type": "ListItem";
   position: number;
   name: string;
-  item?: string;
+  item: string;
 }
 
 interface BreadcrumbListSchema {
@@ -26,24 +26,25 @@ export function buildBreadcrumbJsonLd(
   currentPathname: string,
 ): BreadcrumbListSchema {
   const lastIndex = crumbs.length - 1;
+  const linkedCrumbs = crumbs.filter(
+    (crumb, index) => index === lastIndex || Boolean(crumb.href),
+  );
+  const lastLinkedIndex = linkedCrumbs.length - 1;
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((crumb, index) => {
+    itemListElement: linkedCrumbs.map((crumb, index) => {
       const target =
-        crumb.href ?? (index === lastIndex ? currentPathname : undefined);
-      return target !== undefined
-        ? {
-            "@type": "ListItem",
-            position: index + 1,
-            name: crumb.label,
-            item: resolveItemUrl(target, site),
-          }
-        : {
-            "@type": "ListItem",
-            position: index + 1,
-            name: crumb.label,
-          };
+        index === lastLinkedIndex
+          ? (crumb.href ?? currentPathname)
+          : (crumb.href as string);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.label,
+        item: resolveItemUrl(target, site),
+      };
     }),
   };
 }

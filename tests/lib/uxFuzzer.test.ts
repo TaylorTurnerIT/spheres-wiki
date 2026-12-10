@@ -126,6 +126,37 @@ describe("checkTransitionPolicy", () => {
     );
     expect(res.ok).toBe(true);
   });
+
+  it("recognizes explicit transitions declared on direct children (e.g. label.sphere-seg-option > span)", () => {
+    const res = checkTransitionPolicy({
+      transitionProperty: "all",
+      transitionDuration: "0s",
+      childTransitions: [
+        { transitionProperty: "all", transitionDuration: "0s" },
+        {
+          transitionProperty: "background-color, color",
+          transitionDuration: "0.15s, 0.15s",
+        },
+      ],
+    });
+    expect(res.ok).toBe(true);
+    expect(res.hasTransition).toBe(true);
+    expect(res.usesTransitionAll).toBe(false);
+    expect(res.reasons).toEqual([]);
+    expect(res.maxDurationMs).toBe(150);
+
+    const childTransitionAll = checkTransitionPolicy(
+      { transitionProperty: "none", transitionDuration: "0s" },
+      {
+        childStyles: [
+          { transitionProperty: "all", transitionDuration: "0.2s" },
+        ],
+      },
+    );
+    expect(childTransitionAll.ok).toBe(false);
+    expect(childTransitionAll.usesTransitionAll).toBe(true);
+    expect(childTransitionAll.reasons).toEqual(["transition-all"]);
+  });
 });
 
 describe("checkReducedMotionSuppression", () => {
@@ -280,6 +311,28 @@ describe("checkControlClipping", () => {
         56,
       ).ok,
     ).toBe(true);
+  });
+
+  it("skips horizontal clipping checks inside intentional horizontal scroll containers while preserving sticky overlap checks", () => {
+    const carouselItem = checkControlClipping(
+      { left: -40, right: 440, top: 120, bottom: 260 },
+      390,
+      56,
+      { insideHorizontalScroller: true },
+    );
+    expect(carouselItem.ok).toBe(true);
+    expect(carouselItem.clippedLeft).toBe(false);
+    expect(carouselItem.clippedRight).toBe(false);
+    expect(carouselItem.reasons).toEqual([]);
+
+    const overlappingCarouselItem = checkControlClipping(
+      { left: 320, right: 440, top: 30, bottom: 90 },
+      390,
+      56,
+      { insideHorizontalScroller: true },
+    );
+    expect(overlappingCarouselItem.ok).toBe(false);
+    expect(overlappingCarouselItem.reasons).toEqual(["sticky-overlap"]);
   });
 });
 

@@ -147,11 +147,13 @@ Every archetype has a standalone detail page at `/{system}/classes/{class}/{arch
 /contact/                           contact
 /community-resources/               community links
 /archetypes/                        archetype index
+/prestige-classes/                  prestige class index
 /preferences/                       content preference controls
 /power/casting-traditions/          rules, entries, and builder
 /power/how-to-build-spherecaster/   authored guide alias
 /power/using-spheres-of-power/      authored article alias
-/recent-changes/                    reserved route (currently placeholder content)
+/recent-changes/                    curated changelog
+/rss.xml                            RSS 2.0 feed for recent changes
 ```
 `class-feature`, `archetype-feature`, `drawback`, `boon`, and `tradition` entries are rendered through their owning class/casting-traditions surfaces rather than receiving standalone detail routes. All other public entry types have a route checked by `check-content-routes.mjs`; authored aliases may coexist with the generic article route.
 
@@ -366,7 +368,7 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T1  | x      | Create `/might/classes/[class].astro` (port power template, no archetypes) | V1,V3,I.pages |
 | T2  | x      | Create `/guile/classes/[class].astro` (port power template, no archetypes) | V1,V3,I.pages |
 | T3  | x      | Create `/archetypes/` index page — two sections: (1) Sphere Class Archetypes grouped by system→class, color-coded, collapsible; (2) PF1e Archetypes grouped by base class, "Spheres {Class}" always first, arc system badge colored. Links only to routes that exist. | V1,V9,I.pages,I.content |
-| T4  | x      | Enhance `/tags/` index — add per-tag entry counts, system breakdown badges, sort by count/alpha; update home ResourceCard from bb-code-template → tags | V1,V3,I.pages |
+| T4  | x      | Enhance `/tags/` index — system breakdown badges and sphere-grouped, priority-sorted listing (per-tag entry counts removed); update home ResourceCard from bb-code-template → tags | V1,V3,I.pages |
 | T5  | x      | Create `/community-resources/` page                      | V1,I.pages    |
 | T6  | -      | ~~Create `/citations-guide/` page~~ — removed            | V1,I.pages    |
 | T7  | x      | Create `/contact/` page                                  | V1,I.pages    |
@@ -393,8 +395,8 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T28 | ~      | Add `@media print` stylesheet block to global.css (print light-theme tokens added; print layout polish remains) |               |
 | T29 | x      | Add dark mode toggle with `light`/`dark-parchment`/`dark-night` `[data-theme]` vars and `spheres-wiki-theme` localStorage persistence (PR #34) | |
 | T30 | x      | Add localStorage dismiss to BetaToast component          |               |
-| T31 | .      | Add JSON-LD breadcrumb structured data to detail pages   | V6            |
-| T32 | .      | Add RSS feed route (`/rss.xml`)                          |               |
+| T31 | x      | Add JSON-LD breadcrumb structured data to detail pages (PR #123; omits non-final crumbs without `href`) | V6 |
+| T32 | x      | Add RSS feed route (`/rss.xml`) (PR #123)                | I.pages       |
 | T33 | x      | Self-host fonts — install `@fontsource/cinzel` + `@fontsource/crimson-text`, import in Base.astro, delete `fonts.googleapis.com` link; remove all Umami analytics scripts | V11,V12 |
 | T34 | x      | Write `/privacy/` page — localStorage keys, GitHub Pages IP collection, third-party link disclaimer, contact email | V13 |
 | T35 | x      | Add site footer to Base.astro — links: Privacy, Legal (OGL), Contact; appears on all pages | V13,I.pages |

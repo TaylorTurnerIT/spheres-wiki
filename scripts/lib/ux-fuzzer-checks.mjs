@@ -148,18 +148,41 @@ function maxDurationFromCsv(value) {
   return durations.length > 0 ? Math.max(...durations) : 0;
 }
 
-/**
- * Flags `transition: all` (when a transition duration > 0 is configured) or
- * missing transition duration when a transition is expected.
- */
-export function checkTransitionPolicy(style, options = {}) {
-  const expectTransition = options.expectTransition ?? true;
+function evaluateSingleTransition(style) {
   const properties = parseCsvList(style?.transitionProperty);
   const maxDurationMs = maxDurationFromCsv(style?.transitionDuration);
   const hasActiveProperty = properties.some((prop) => prop !== "none");
   const hasTransition =
     maxDurationMs > MIN_ACTIVE_TRANSITION_MS && hasActiveProperty;
   const usesTransitionAll = hasTransition && properties.includes("all");
+  return { properties, maxDurationMs, hasTransition, usesTransitionAll };
+}
+
+function resolveChildTransitionStyles(style, options) {
+  if (Array.isArray(options.childStyles)) return options.childStyles;
+  if (Array.isArray(style?.childTransitions)) return style.childTransitions;
+  return [];
+}
+
+/**
+ * Flags `transition: all` (when a transition duration > 0 is configured) or
+ * missing transition duration when a transition is expected.
+ * Recognizes transitions declared on direct children (e.g. `label.sphere-seg-option > span`).
+ */
+export function checkTransitionPolicy(style, options = {}) {
+  const expectTransition = options.expectTransition ?? true;
+  const own = evaluateSingleTransition(style);
+  const children = resolveChildTransitionStyles(style, options).map(
+    evaluateSingleTransition,
+  );
+  const hasTransition =
+    own.hasTransition || children.some((child) => child.hasTransition);
+  const usesTransitionAll =
+    own.usesTransitionAll || children.some((child) => child.usesTransitionAll);
+  const maxDurationMs = Math.max(
+    own.maxDurationMs,
+    ...children.map((child) => child.maxDurationMs),
+  );
 
   const reasons = [];
   if (usesTransitionAll) reasons.push("transition-all");
@@ -171,7 +194,7 @@ export function checkTransitionPolicy(style, options = {}) {
     hasTransition,
     usesTransitionAll,
     maxDurationMs,
-    properties,
+    properties: own.properties,
   };
 }
 
@@ -332,8 +355,10 @@ export function checkControlClipping(
   options = {},
 ) {
   const tolerance = options.tolerance ?? 0;
-  const clippedLeft = rect.left < -tolerance;
-  const clippedRight = rect.right > viewportWidth + tolerance;
+  const ignoreHorizontalClip = Boolean(options.insideHorizontalScroller);
+  const clippedLeft = !ignoreHorizontalClip && rect.left < -tolerance;
+  const clippedRight =
+    !ignoreHorizontalClip && rect.right > viewportWidth + tolerance;
   const overlappedBySticky =
     !options.insideStickyHeader &&
     stickyTopBottom > 0 &&

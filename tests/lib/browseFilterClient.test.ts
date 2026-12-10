@@ -34,7 +34,10 @@ beforeEach(() => {
     <div data-browse-root="feats">
       <h1 id="feats-heading" data-browse-noun="Feats">Browse All Feats</h1>
       <input id="feats-search" />
-      <select id="feats-sort"><option value="asc">A-Z</option></select>
+      <select id="feats-sort">
+        <option value="asc">A-Z</option>
+        <option value="desc">Z-A</option>
+      </select>
       <input id="feats-desc" type="checkbox" />
       <select id="feats-system"><option value=""></option></select>
       <select id="feats-category"><option value=""></option></select>
@@ -206,5 +209,69 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     expect(status?.dataset.state).toBe("done");
     expect(status?.hidden).toBe(true);
     expect(status?.textContent).toBe("");
+  });
+
+  it("re-applies active sort order after lazy-loaded tail rows are appended", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          cap: 1,
+          total: 3,
+          labels: {},
+          tail: [
+            {
+              n: "Aardvark Feat",
+              u: "/power/feats/general/aardvark-feat/",
+              sys: "power",
+              k: "power",
+              sl: "Spheres of Power",
+              cat: "general",
+              cl: "General",
+              t: [],
+              p: "",
+              m: "Summary A",
+              q: "aardvark feat",
+            },
+            {
+              n: "Zebra Feat",
+              u: "/power/feats/general/zebra-feat/",
+              sys: "power",
+              k: "power",
+              sl: "Spheres of Power",
+              cat: "general",
+              cl: "General",
+              t: [],
+              p: "",
+              m: "Summary Z",
+              q: "zebra feat",
+            },
+          ],
+        }),
+      }),
+    );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    // User switches to descending sort before the tail finishes loading
+    const sort = document.querySelector<HTMLSelectElement>("#feats-sort");
+    if (!sort) throw new Error("Missing sort select");
+    sort.value = "desc";
+    sort.dispatchEvent(new Event("change"));
+
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    const letters = Array.from(
+      document.querySelectorAll<HTMLElement>(".browse-letter-group"),
+    ).map((group) => group.dataset.letter);
+    const names = Array.from(
+      document.querySelectorAll<HTMLElement>(".browse-row"),
+    ).map((row) => row.dataset.name);
+
+    expect(letters).toEqual(["Z", "A"]);
+    expect(names).toEqual(["zebra feat", "alpha", "aardvark feat"]);
   });
 });
