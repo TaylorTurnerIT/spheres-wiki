@@ -410,7 +410,7 @@ const initialTabTocIds = new Set(
   }
 
   .tab:hover:not(.active) {
-    background: rgba(0, 0, 0, 0.04);
+    background: color-mix(in srgb, var(--clr-text) 4%, var(--clr-bg));
   }
 
   .tab.active {
@@ -477,6 +477,13 @@ const initialTabTocIds = new Set(
   /* Sidebar clearance */
   :global(.article-content:has(.tabbed-content) .article-sidebar) {
     margin-top: var(--tab-nav-clearance, 50px);
+  }
+
+  /* The sidebar stacks below the content, so it needs no tab-rail offset. */
+  @media (max-width: 1000px) {
+    :global(.article-content:has(.tabbed-content) .article-sidebar) {
+      margin-top: var(--sp-6);
+    }
   }
 
   @media (max-width: 640px) {

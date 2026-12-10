@@ -4,12 +4,13 @@ import type { TocNode } from '@/lib/articleToc';
 
 interface Props {
   items: TocNode[];
+  /** Scopes --clr-active when a tab belongs to a different system than the page. */
   system?: string;
 }
 
-const { items, system = 'power' } = Astro.props;
+const { items, system } = Astro.props;
 ---
-<nav class="toc article-toc" aria-label="On this page" style={`--clr-system: var(--clr-${system})`}>
+<nav class="toc article-toc" aria-label="On this page" data-system={system}>
   <p class="toc-title">On This Page</p>
   <ul class="toc-list">
     {items.map(item => (

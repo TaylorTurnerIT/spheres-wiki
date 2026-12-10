@@ -189,21 +189,9 @@ html[data-theme].theme-switching *::after {
   /* CTA */
   --clr-cta: #2c8738;
 
-  /* Tag semantic color buckets — ≤5 hues
-     Bucket 1: entry-type  → borrows --clr-power / --clr-might / --clr-brand
-     Bucket 2: tier/level  → derived from active system color (--clr-ns) */
-  --clr-tag-tier-base: color-mix(
-    in srgb,
-    var(--clr-ns) 55%,
-    #000 45%
-  ); /* Base Ability — dark system */
-  --clr-tag-tier-basic: var(--clr-ns); /* Basic talent — system color */
-  --clr-tag-tier-adv: color-mix(
-    in srgb,
-    var(--clr-ns) 60%,
-    #152 40%
-  ); /* Advanced talent — muted system */
-  /* Bucket 3: PF1e rules descriptor */
+  /* Tag semantic color buckets. Bucket 1 (entry type) borrows the system
+     accents. Bucket 2 (tier) is declared on .talent-tag, because it derives
+     from the element's own --clr-ns. Bucket 3 is the PF1e rules descriptor. */
   --clr-tag-rules: #8c1d40; /* crimson: Ex / Su / Sp */
   /* Bucket 4: sphere cross-reference → auto-gen uses var(--clr-{system}) */
 
@@ -411,7 +399,7 @@ a:hover {
   text-decoration: none;
 }
 .tab:hover:not(.active) {
-  background: rgba(0, 0, 0, 0.04);
+  background: color-mix(in srgb, var(--clr-text) 4%, var(--clr-bg));
   text-decoration: none;
 }
 .tab.active {
@@ -489,6 +477,23 @@ a:hover {
   .tab {
     font-size: var(--fs-2xs);
     padding: 4px 8px;
+  }
+  /* Site tabs scroll sideways in one row instead of wrapping into a pile. */
+  .main > .tab-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .main > .tab-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .main > .tab-nav > .tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .main > .tab-nav > .tab:focus-visible {
+    outline-offset: -2px;
   }
   /* NOTE: .header-nav/grid/.home-store-divider overrides live at the end of
      this file — same-specificity base rules below would otherwise beat them. */
@@ -802,7 +807,6 @@ a:hover {
   height: 38px;
   width: 100%;
   pointer-events: all;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease,
@@ -810,10 +814,8 @@ a:hover {
 }
 .search-bar:focus-within {
   border-color: var(--clr-brand);
-  box-shadow:
-    0 0 0 2px var(--clr-brand),
-    0 2px 8px rgba(153, 0, 0, 0.12);
-  background: color-mix(in srgb, var(--clr-bg) 90%, #fff);
+  box-shadow: 0 0 0 2px var(--clr-brand);
+  background: var(--clr-surface);
 }
 .search-icon-btn {
   display: flex;
@@ -860,6 +862,16 @@ a:hover {
 .header-nav a {
   color: var(--clr-brand);
   white-space: nowrap;
+}
+.header-search-link {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--clr-brand);
 }
 .hamburger {
   display: none;
@@ -909,9 +921,7 @@ a:hover {
   background: var(--clr-bg);
   border: 1px solid var(--clr-border);
   border-radius: var(--radius);
-  box-shadow:
-    0 10px 30px -4px rgba(0, 0, 0, 0.22),
-    0 4px 12px -2px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-floating);
   z-index: 1000;
   max-height: clamp(320px, 75vh, 540px);
   overflow-y: auto;
@@ -936,7 +946,7 @@ a:hover {
   text-transform: uppercase;
   color: var(--clr-brand);
   padding: 6px 14px 4px 14px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid color-mix(in srgb, var(--clr-text) 8%, transparent);
   user-select: none;
 }
 
@@ -964,7 +974,7 @@ a:hover {
 .search-panel-item:hover,
 .search-panel-item:focus-visible,
 .search-panel-item.is-selected {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: color-mix(in srgb, var(--clr-text) 6%, transparent);
   border-left-color: var(--clr-ns, var(--clr-brand));
   outline: none;
   text-decoration: none;
@@ -1059,7 +1069,7 @@ a:hover {
   text-transform: uppercase;
   padding: 1px 5px;
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.08);
+  background: color-mix(in srgb, var(--clr-text) 8%, transparent);
   color: var(--clr-muted);
   line-height: 1.3;
 }
@@ -1614,10 +1624,10 @@ h6 {
   transform: translateX(2px) scale(0.96);
 }
 .power-list a:hover {
-  background: rgba(23, 75, 147, 0.06);
+  background: color-mix(in srgb, var(--clr-power) 8%, transparent);
 }
 .might-list a:hover {
-  background: rgba(143, 45, 0, 0.06);
+  background: color-mix(in srgb, var(--clr-might) 8%, transparent);
 }
 
 .ref-card.might .si,
@@ -1628,10 +1638,10 @@ h6 {
 }
 
 .guile-list a:hover {
-  background: rgba(90, 45, 150, 0.06);
+  background: color-mix(in srgb, var(--clr-guile) 8%, transparent);
 }
 .champ-list a:hover {
-  background: rgba(22, 90, 28, 0.06);
+  background: color-mix(in srgb, var(--clr-champ) 8%, transparent);
 }
 .ref-subsection {
   margin-top: 9px;
@@ -1989,6 +1999,51 @@ h6 {
   border: 1px solid color-mix(in srgb, var(--tag-clr) 40%, transparent);
   white-space: nowrap;
 }
+.talent-tag {
+  --clr-tag-tier-base: color-mix(
+    in srgb,
+    var(--clr-ns, var(--clr-brand)) 55%,
+    #000 45%
+  ); /* Base Ability — dark system */
+  --clr-tag-tier-basic: var(--clr-ns, var(--clr-brand)); /* Basic talent */
+  --clr-tag-tier-adv: color-mix(
+    in srgb,
+    var(--clr-ns, var(--clr-brand)) 60%,
+    #152 40%
+  ); /* Advanced talent — muted system */
+}
+/* Dark accents are pastels: lighten the tiers instead of mixing in black. */
+@media screen {
+  :root[data-theme="dark-parchment"] .talent-tag,
+  :root[data-theme="dark-night"] .talent-tag {
+    --clr-tag-tier-base: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 55%,
+      var(--clr-text) 45%
+    );
+    --clr-tag-tier-adv: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 70%,
+      #cfe8d8 30%
+    );
+  }
+}
+.talent-tag[data-tag="base"] {
+  --tag-clr: var(--clr-tag-tier-base);
+}
+.talent-tag[data-tag="basic"] {
+  --tag-clr: var(--clr-tag-tier-basic);
+}
+.talent-tag[data-tag="advanced"] {
+  --tag-clr: var(--clr-tag-tier-adv);
+}
+.talent-tag:is(
+  [data-tag="extraordinary"],
+  [data-tag="supernatural"],
+  [data-tag="spell-like"]
+) {
+  --tag-clr: var(--clr-tag-rules);
+}
 .tag-wrapper {
   display: inline-block;
 }
@@ -2086,13 +2141,16 @@ h6 {
   justify-content: center;
   cursor: pointer;
   z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-floating);
   transition: all 0.2s ease;
 }
 .carousel-btn:hover {
   background: var(--clr-brand);
-  color: #fff;
+  color: var(--clr-bg);
   border-color: var(--clr-brand);
+}
+.carousel-btn.is-hidden {
+  display: none;
 }
 .carousel-btn.prev {
   left: -16px;
@@ -2176,8 +2234,41 @@ h6 {
   width: 100%;
   height: auto;
   aspect-ratio: 17 / 22;
-  background: var(--clr-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  overflow: hidden;
+  text-align: center;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
   border-radius: calc(var(--radius) - 2px);
+  outline: 1px solid var(--clr-border);
+  outline-offset: -6px;
+}
+.store-cover-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--clr-text);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.store-cover-rule {
+  width: 40%;
+  border-top: 1px solid var(--clr-border);
+}
+.store-cover-publisher {
+  font-size: var(--fs-3xs);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--clr-muted);
 }
 .source-callout-wrapper .store-card {
   flex: none;
@@ -2227,7 +2318,7 @@ h6 {
   font-weight: 600;
   border-radius: 12px;
   background: var(--clr-champ);
-  color: #fff;
+  color: var(--clr-bg);
   border: 0.5px solid var(--clr-champ);
   cursor: pointer;
   text-decoration: none;
@@ -2241,7 +2332,7 @@ h6 {
 }
 .store-card.is-link:hover .shop-btn {
   transform: scale(1.05);
-  box-shadow: 0 4px 8px -2px rgba(22, 90, 28, 0.3);
+  box-shadow: var(--shadow-floating);
 }
 
 @media (max-width: 768px) {
@@ -2361,7 +2452,7 @@ h6 {
   color: var(--clr-active);
 }
 .toc-category.is-active > .toc-cat-link {
-  color: var(--clr-system);
+  color: var(--clr-active);
   font-weight: 600;
 }
 .toc-sub-list {
@@ -2377,11 +2468,15 @@ h6 {
   padding: 0;
   padding-inline-start: 0;
 }
-/* Article TOC sub-lists are always open — no collapse animation */
+/* Article TOC: only the section tocEngine marks active (or the one holding
+   keyboard focus) is expanded. visibility keeps collapsed links untabbable. */
 .article-toc .toc-sub-list {
-  max-height: none;
-  overflow: visible;
+  visibility: hidden;
   transition: none;
+}
+.article-toc .toc-category:is(.is-active, :focus-within) > .toc-sub-list {
+  max-height: none;
+  visibility: visible;
 }
 .toc-sub-inner {
   display: flex;
@@ -2523,7 +2618,7 @@ h6 {
 
 /* ── ErrataNotice ───────────────────────────────────────── */
 .errata-notice {
-  background: rgba(143, 45, 0, 0.08);
+  background: color-mix(in srgb, var(--clr-might) 8%, transparent);
   border-left: 3px solid var(--clr-might);
   border-radius: var(--radius);
   padding: 8px 12px;
@@ -2681,7 +2776,7 @@ h6 {
   top: 4px;
   right: 4px;
   background: var(--clr-brand);
-  color: white;
+  color: var(--clr-bg);
   font-size: 8px;
   font-family: var(--font-display);
   font-weight: 700;
@@ -2692,7 +2787,7 @@ h6 {
   z-index: 2;
   pointer-events: none;
   line-height: 1;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-floating);
 }
 .sphere-badge-icon {
   width: 90px;
@@ -2917,7 +3012,7 @@ h6 {
 /* ── Article Layout ────────────────────────────────────────── */
 .article-layout {
   display: flex;
-  gap: 2rem;
+  gap: var(--content-gap, 2rem);
   align-items: flex-start;
   margin-top: 1.5rem;
 }
@@ -2925,6 +3020,9 @@ h6 {
 .article-content .content-body {
   flex: 1;
   min-width: 0;
+  /* .entry-description scrolls horizontally elsewhere. Here that would clip
+     the full-width tab rule; tables scroll on their own instead. */
+  overflow-x: visible;
 }
 
 .article-content {
@@ -2939,6 +3037,8 @@ h6 {
   top: calc(var(--header-h) + 1rem);
   max-height: calc(100vh - var(--header-h) - 2rem);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
 }
 
 /* BookCard fills sidebar width */
@@ -2947,31 +3047,111 @@ h6 {
   max-width: none;
 }
 
+/* Wide tables scroll inside their own wrapper. The second selector covers
+   tables that have no wrapper. */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1em 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
+}
+.table-scroll > table {
+  margin: 0;
+}
+.article-content .content-body > table,
+.article-content .content-body :not(.table-scroll) > table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sphere-mobile-toc.article-mobile-toc {
+  display: none;
+  margin: var(--sp-4) 0 0;
+}
+.article-mobile-toc-body {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
 @media (max-width: 1000px) {
+  .article-content {
+    --rail-w: 0px;
+    --content-gap: 0rem;
+  }
   .article-layout {
     flex-direction: column;
+    align-items: stretch;
   }
   .article-content .article-sidebar {
     width: 100%;
+    margin-top: var(--sp-6);
     position: static;
     max-height: none;
     overflow-y: visible;
   }
+  .sphere-mobile-toc.article-mobile-toc {
+    display: block;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    background: var(--clr-bg);
+  }
+  /* The mobile outline replaces the sidebar TOC. Tabbed pages render no
+     mobile outline, so they keep the per-tab sidebar TOC. */
+  .article-content.has-mobile-toc .article-sidebar .article-toc {
+    display: none;
+  }
 }
 
 /* ── Article prose headers ───────────────────────────────── */
-.article-content .content-body > h1,
-.article-content .content-body > h2,
-.article-content .tab-panel > h1,
-.article-content .tab-panel > h2 {
+/* The page title outranks every heading in the article body. */
+.article-header .page-title {
+  font-size: calc(clamp(1.75rem, 4.2vw, 2.25rem) * var(--content-scale));
+  line-height: 1.15;
+}
+/* Markdown headings carry no class; component headings keep their own size. */
+.article-content .content-body :is(h1, h2, h3, h4, h5, h6):not([class]) {
+  line-height: 1.25;
+}
+.article-content .content-body h1:not([class]) {
+  font-size: calc(1.65rem * var(--content-scale));
+}
+.article-content .content-body h2:not([class]) {
+  font-size: calc(1.45rem * var(--content-scale));
+  margin-top: var(--sp-7);
+}
+.article-content .content-body h3:not([class]) {
+  font-size: calc(1.2rem * var(--content-scale));
+  margin-top: var(--sp-6);
+}
+.article-content .content-body h4:not([class]) {
+  font-size: var(--fs-body);
+}
+.article-content .content-body h5:not([class]) {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--clr-text);
+  margin: 1em 0 0.35em;
+}
+.article-content .content-body h6:not([class]) {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  margin: 1em 0 0.35em;
+}
+.article-content .content-body h1:not([class]),
+.article-content .content-body h2:not([class]) {
   border-bottom: 1px solid var(--clr-border);
   padding-bottom: 0.35rem;
 }
 
-.article-content .content-body > h1:first-child,
-.article-content .content-body > h2:first-child,
-.article-content .tab-panel > h1:first-child,
-.article-content .tab-panel > h2:first-child {
+.article-content .content-body > :is(h1, h2, h3):first-child,
+.article-content .tab-panel > :is(h1, h2, h3):first-child {
   margin-top: 0;
 }
 
@@ -2983,8 +3163,8 @@ h6 {
   border-radius: 0 4px 4px 0;
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
-  font-size: var(--fs-sm);
-  font-weight: 100;
+  font-size: var(--fs-body);
+  font-weight: 400;
 }
 
 .article-content blockquote > :first-child,
@@ -2997,12 +3177,10 @@ h6 {
   margin-bottom: 0;
 }
 
-.article-content blockquote h1,
-.article-content blockquote h2,
-.article-content blockquote h3,
-.article-content blockquote h4 {
+.article-content .content-body blockquote :is(h1, h2, h3, h4):not([class]) {
   border-bottom: 0;
   padding-bottom: 0;
+  margin-top: 0.75em;
 }
 
 /* ── Sphere detail page folio & reference workbench ─────── */
@@ -3763,8 +3941,14 @@ select.ts-hidden-select {
   }
 }
 @media (max-width: 768px) {
+  .site-header {
+    padding: 0 var(--sp-3);
+  }
   .header-nav {
     display: none;
+  }
+  .header-search-link {
+    display: inline-flex;
   }
   .section-group-label {
     white-space: normal;
@@ -3986,5 +4170,20 @@ select.ts-hidden-select {
   }
   .sphere-right-rail {
     padding: 0 var(--sp-4);
+  }
+}
+
+/* The mobile search link leaves too little header room on the narrowest
+   phones, so the title gives some back. */
+@media (max-width: 360px) {
+  .hamburger {
+    margin-right: var(--sp-1);
+  }
+  .site-title {
+    gap: var(--sp-2);
+    padding-right: 0;
+  }
+  .site-title .name {
+    font-size: 1rem;
   }
 }
