@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import rehypeTableScroll from "./rehypeTableScroll";
 import remarkEntryLinks from "./remarkEntryLinks";
 
 export type BodySegment =
@@ -72,6 +73,7 @@ const processor = (base: string) =>
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
+    .use(rehypeTableScroll)
     .use(rehypeStringify, { allowDangerousHtml: true });
 
 export async function renderMarkdownFragment(md: string): Promise<string> {
