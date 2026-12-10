@@ -147,7 +147,8 @@ describe("navigation and layout contracts", () => {
     const tomSelectRules = swapper.match(/:global\([^{]*\.ts-[^{]*\{/g) ?? [];
     expect(tomSelectRules.length).toBeGreaterThan(0);
     for (const rule of tomSelectRules) {
-      expect(rule).toContain(":global(.archetypes-selector-group ");
+      // Descendant rules, or a state on the group itself such as :has().
+      expect(rule).toMatch(/:global\(\.archetypes-selector-group[ :]/);
     }
     expect(swapper).not.toContain("99px");
     expect(swapper).not.toContain("⚠");

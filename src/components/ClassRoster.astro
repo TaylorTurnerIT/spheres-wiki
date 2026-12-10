@@ -1,0 +1,41 @@
+---
+/**
+ * ClassRoster — the two-column list of class links with one-line blurbs,
+ * shared by system index pages and the prestige class index (SPEC V49).
+ * Pass `bookMetaMap` to label each class with its source book.
+ */
+import type { BookMeta, ClassEntry } from "@/lib/types";
+import { url } from "@/lib/url";
+
+interface Props {
+  system: string;
+  classes: ClassEntry[];
+  bookMetaMap?: Map<string, BookMeta>;
+}
+
+const { system, classes, bookMetaMap } = Astro.props;
+
+function bookTitle(sourceBook: string): string | undefined {
+  if (!bookMetaMap) return undefined;
+  return bookMetaMap.get(sourceBook)?.title ?? sourceBook;
+}
+
+const items = classes.map((c) => ({
+  href: url(`/${system}/classes/${c.id}/`),
+  name: c.name,
+  desc: c.description ?? c.subtitle,
+  bookTitle: bookTitle(c.sourceBook),
+}));
+---
+
+<div class="class-roster">
+  {items.map((item) => (
+    <a href={item.href} class="class-item" data-astro-prefetch="hover">
+      <div class="class-item-header">
+        <span class="class-item-name">{item.name}</span>
+        {item.bookTitle && <span class="talent-source">{item.bookTitle}</span>}
+      </div>
+      {item.desc && <p class="class-item-desc">{item.desc}</p>}
+    </a>
+  ))}
+</div>

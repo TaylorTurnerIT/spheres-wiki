@@ -16,11 +16,14 @@
  */
 
 import { SYSTEMS } from "@/config/site";
+import { scrollToAnchor } from "@/lib/anchorScroll";
 import {
   type BrowseRowData,
   type BrowseState,
   compareLetters,
   compareNames,
+  hasActiveBrowseFilters,
+  letterOf,
   parseBrowseParams,
   rowMatches,
   serializeBrowseParams,
@@ -54,6 +57,9 @@ interface BrowseEls {
   empty: HTMLElement;
   emptyMsg: HTMLElement;
   reset: HTMLButtonElement;
+  activeBar: HTMLElement | null;
+  activeReset: HTMLElement | null;
+  jump: HTMLElement | null;
 }
 
 interface Ctx {
@@ -65,7 +71,7 @@ interface Ctx {
   debounce: ReturnType<typeof setTimeout> | null;
   destroyed: boolean;
   tailLoaded: boolean;
-  tailLoading: boolean;
+  tailRequest: Promise<void> | null;
   controller: AbortController;
   systemRoutes: Record<string, string>;
   prefs: ContentPreferences;
@@ -120,6 +126,9 @@ function collectEls(): BrowseEls | null {
     empty,
     emptyMsg: empty.querySelector(".browse-empty-msg") as HTMLElement,
     reset: id<HTMLButtonElement>("reset"),
+    activeBar: id<HTMLElement>("active-bar"),
+    activeReset: id<HTMLElement>("active-reset"),
+    jump: id<HTMLElement>("jump"),
   };
   return coreReady(els) ? els : null;
 }
@@ -169,8 +178,6 @@ function applyGroup(
     row.hidden = !ok;
     if (ok) visible += 1;
   });
-  const header = group.querySelector<HTMLElement>("[data-letter-header]");
-  if (header) header.hidden = visible === 0;
   group.hidden = visible === 0;
   return visible;
 }
@@ -180,6 +187,28 @@ function updateHeading(ctx: Ctx, category: string): void {
   ctx.els.heading.textContent = category
     ? `Browse ${label ?? category} ${ctx.noun}`
     : `Browse All ${ctx.noun}`;
+}
+
+function letterGroup(ctx: Ctx, letter: string): HTMLElement | null {
+  return ctx.els.table.querySelector<HTMLElement>(
+    `.browse-letter-group[data-letter="${letter}"]`,
+  );
+}
+
+/** Disable letters with nothing to show. Unloaded letters stay enabled. */
+function syncJumpStrip(ctx: Ctx): void {
+  ctx.els.jump
+    ?.querySelectorAll<HTMLButtonElement>("[data-letter-jump]")
+    .forEach((btn) => {
+      const group = letterGroup(ctx, btn.dataset.letterJump ?? "");
+      btn.disabled = group ? group.hidden : ctx.tailLoaded;
+    });
+}
+
+function syncActiveBar(ctx: Ctx, state: BrowseState): void {
+  if (ctx.els.activeBar) {
+    ctx.els.activeBar.hidden = !hasActiveBrowseFilters(state);
+  }
 }
 
 function apply(ctx: Ctx): void {
@@ -192,6 +221,8 @@ function apply(ctx: Ctx): void {
       visible += applyGroup(g, state, ctx.descText.value, ctx.prefs);
     });
   updateHeading(ctx, state.category);
+  syncActiveBar(ctx, state);
+  syncJumpStrip(ctx);
   ctx.els.empty.hidden = visible !== 0;
   ctx.els.emptyMsg.textContent = `No ${ctx.noun.toLowerCase()} match your search and filters.`;
   history.replaceState(history.state, "", queryFor(state));
@@ -312,6 +343,43 @@ function restoreSelections(ctx: Ctx, state: BrowseState): void {
   if (state.q) ctx.els.search.value = state.q;
 }
 
+function resetFilters(ctx: Ctx): void {
+  clearDebounce(ctx);
+  ctx.els.search.value = "";
+  ctx.els.desc.checked = false;
+  clearSelections(ctx);
+  apply(ctx);
+}
+
+/** Letters past the server-rendered rows need the tail before they exist. */
+async function jumpToLetter(ctx: Ctx, letter: string): Promise<void> {
+  await loadBrowseTail(ctx);
+  if (ctx.destroyed) return;
+  const row = letterGroup(ctx, letter)?.querySelector<HTMLElement>(
+    ".browse-row:not([hidden])",
+  );
+  if (!row) return;
+  scrollToAnchor(row);
+  // Keyboard users carry on from this row, not from the jump strip.
+  row
+    .querySelector<HTMLElement>(".browse-name-link")
+    ?.focus({ preventScroll: true });
+}
+
+function bindJumpStrip(ctx: Ctx): void {
+  ctx.els.jump?.addEventListener(
+    "click",
+    (event) => {
+      const btn = (event.target as HTMLElement).closest<HTMLElement>(
+        "[data-letter-jump]",
+      );
+      const letter = btn?.dataset.letterJump;
+      if (letter) void jumpToLetter(ctx, letter);
+    },
+    { signal: ctx.controller.signal },
+  );
+}
+
 function bindEvents(ctx: Ctx): void {
   ctx.els.search.addEventListener("input", () => {
     clearDebounce(ctx);
@@ -327,13 +395,12 @@ function bindEvents(ctx: Ctx): void {
     if (ctx.els.desc.checked) await loadDescText(ctx);
     apply(ctx);
   });
-  ctx.els.reset.addEventListener("click", () => {
-    clearDebounce(ctx);
-    ctx.els.search.value = "";
-    ctx.els.desc.checked = false;
-    clearSelections(ctx);
-    apply(ctx);
+  ctx.els.reset.addEventListener("click", () => resetFilters(ctx));
+  ctx.els.activeReset?.addEventListener("click", () => {
+    resetFilters(ctx);
+    ctx.els.search.focus();
   });
+  bindJumpStrip(ctx);
 }
 
 function removePlaceholders(els: BrowseEls): void {
@@ -392,19 +459,29 @@ type TailRow = {
   pr?: string;
 };
 
-const letterOf = (name: string): string => {
-  const ch = name.trim().charAt(0).toUpperCase();
-  return /[A-Z]/.test(ch) ? ch : "#";
-};
-
 const yieldToMain = () => new Promise((r) => setTimeout(r, 0));
+
+/** Empty letter group (matches BrowseTable SSR). */
+function createLetterGroup(letter: string): HTMLElement {
+  const group = document.createElement("tbody");
+  group.className = "browse-letter-group";
+  group.dataset.letter = letter;
+  return group;
+}
+
+/** Load the tail once; concurrent callers share the in-flight request. */
+function loadBrowseTail(ctx: Ctx): Promise<void> {
+  if (ctx.tailLoaded || ctx.destroyed) return Promise.resolve();
+  ctx.tailRequest ??= fetchBrowseTail(ctx).finally(() => {
+    ctx.tailRequest = null;
+  });
+  return ctx.tailRequest;
+}
 
 /** Fetch and append the tail rows, chunked to keep main-thread tasks short.
     After appending, re-run the active filters over the full table. */
 // fallow-ignore-next-line complexity
-async function loadBrowseTail(ctx: Ctx): Promise<void> {
-  if (ctx.tailLoaded || ctx.tailLoading || ctx.destroyed) return;
-  ctx.tailLoading = true;
+async function fetchBrowseTail(ctx: Ctx): Promise<void> {
   const status = document.querySelector<HTMLElement>(
     "[data-browse-tail-status]",
   );
@@ -442,15 +519,9 @@ async function loadBrowseTail(ctx: Ctx): Promise<void> {
         bucket.push(tailRowHtml(row, data.labels ?? {}, ctx.systemRoutes));
       }
       for (const [letter, rows] of byLetter) {
-        let group = ctx.els.table.querySelector<HTMLElement>(
-          `.browse-letter-group[data-letter="${letter}"]`,
-        );
-        if (!group) {
-          group = document.createElement("tbody");
-          group.className = "browse-letter-group";
-          group.dataset.letter = letter;
-          table.appendChild(group);
-        }
+        const group =
+          letterGroup(ctx, letter) ??
+          table.appendChild(createLetterGroup(letter));
         const tpl = document.createElement("template");
         tpl.innerHTML = rows.join("");
         group.appendChild(tpl.content);
@@ -479,8 +550,6 @@ async function loadBrowseTail(ctx: Ctx): Promise<void> {
         { once: true, signal: ctx.controller.signal },
       );
     }
-  } finally {
-    ctx.tailLoading = false;
   }
 }
 
@@ -501,7 +570,7 @@ function initBrowseFilter(): void {
     debounce: null,
     destroyed: false,
     tailLoaded: false,
-    tailLoading: false,
+    tailRequest: null,
     controller: new AbortController(),
     systemRoutes: Object.fromEntries(
       Object.entries(SYSTEMS).map(([id, sys]) => [id, sys.route]),
