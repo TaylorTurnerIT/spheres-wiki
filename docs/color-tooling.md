@@ -4,10 +4,10 @@ This repository includes reusable, zero-dependency color-science libraries and a
 
 ## Modules
 
-- `scripts/lib/color-math.mjs`: Pure ESM color-science primitives (sRGB/linear transfer, CSS `color-mix(in srgb, ...)`, WCAG 2.1 contrast, Björn Ottosson OKLab/OKLCH, CIE L\*a\*b\* + CIEDE2000, APCA 0.0.98G-4g, Machado 2009 severity-1.0 CVD simulation, circular hue distance).
-- `scripts/lib/color-pareto.mjs`: CSS palette parser, 6-angle candidate evaluator, exact sorted-sum Pareto frontier solver, max-min knee and ideal-distance rankers, dominator checks, and configurable OKLCH grid sweeps.
-- `scripts/lib/theme-synth.mjs`: Neutral scale synthesis, whole-theme joint multi-accent optimizer, full-theme harmony scorecard, CSS emitter, self-contained HTML comparison renderer, and 6 parameter-driven starter theme recipes (`BUILT_IN_THEME_RECIPES`).
-- `scripts/palette-tool.mjs`: Executable CLI exposed through `bun run palette`.
+- `src/lib/colorMath.ts`: Pure browser- and CLI-safe TypeScript color-science primitives (sRGB/linear transfer, CSS `color-mix(in srgb, ...)`, WCAG 2.1 contrast, Björn Ottosson OKLab/OKLCH, CIE L\*a\*b\* + CIEDE2000, APCA 0.0.98G-4g, Machado 2009 severity-1.0 CVD simulation, circular hue distance).
+- `src/lib/colorPareto.ts`: CSS palette parser, 6-angle candidate evaluator, exact sorted-sum Pareto frontier solver, max-min knee and ideal-distance rankers, dominator checks, and configurable OKLCH grid sweeps.
+- `src/lib/themeSynth.ts`: Neutral scale synthesis, whole-theme joint multi-accent optimizer (with optional `roleHueOverrides`), full-theme harmony scorecard, CSS emitter, self-contained HTML comparison renderer, and 8 parameter-driven starter theme recipes (`BUILT_IN_THEME_RECIPES`).
+- `scripts/palette-tool.mjs`: Executable CLI exposed through `bun run palette` (`bun scripts/palette-tool.mjs`), importing the shared `src/lib/` engine.
 
 ## Six Color-Theory Evaluation Angles
 
@@ -39,7 +39,7 @@ Every candidate accent is evaluated across six independent perceptual and access
 ## CLI Usage Examples
 
 ```bash
-# Audit all live accent tokens in dark-night (or omit --theme for all 3 themes)
+# Audit all live accent tokens in dark-night (or omit --theme for all 14 built-in themes)
 bun run palette audit --theme dark-night
 
 # Evaluate candidate hexes side-by-side against dark-night --clr-power (complement: might)
@@ -55,7 +55,7 @@ bun run palette sweep --theme dark-night --token power --complement might \
 bun run palette synthesize --id dark-slate --name "Slate Study" --polarity dark \
   --surface-hue 230 --surface-chroma 0.018 --brand-hue 86 --css
 
-# Synthesize all 6 built-in starter theme recipes and write a local HTML preview
+# Synthesize all 8 built-in starter theme recipes and write a local HTML preview
 bun run palette presets --html /tmp/spheres-theme-presets.html
 ```
 
@@ -85,3 +85,5 @@ Each recipe in `BUILT_IN_THEME_RECIPES` is solved mathematically by `synthesizeT
 | `dark-forest` | Verdant Library | dark | `#0d1b14` / `#17261f` | `#deac27` | `#35c8e4` / `#fc956d` / `#b0a7ff` / `#76ca8a` | `#f89fbd` | `8/8` | `5.86` | `57.2` | `23.3` | `5.2` | `0.001 / 0.013` |
 | `dark-plum` | Arcane Twilight | dark | `#191526` / `#242133` | `#15d9d1` | `#6dbbfe` / `#eca15c` / `#c5a0f4` / `#8cc778` | `#fe849a` | `8/8` | `5.44` | `53.8` | `23.6` | `2.5` | `0.001 / 0.001` |
 | `dark-high-contrast` | High-Contrast Ink | dark | `#060b10` / `#0f151b` | `#f7d856` | `#51c9e8` / `#f99d70` / `#b4acfc` / `#79cd96` | `#fcb2ca` | `8/8` | `7.21` | `61.1` | `22.8` | `3.8` | `0.001 / 0.013` |
+| `dark-aon` | Archives of Nethys | dark | `#131517` / `#1e2022` | `#fa8180` | `#3bc7e9` / `#eca15c` / `#b0a7ff` / `#6fcb90` | `#f991d3` | `8/8` | `5.45` | `51.9` | `20.1` | `4.1` | `0.002 / 0.001` |
+| `dark-orc` | Orchives | dark | `#070f06` / `#111910` | `#bdc84a` | `#49c4f0` / `#f39c69` / `#b0a7ff` / `#58cda2` | `#f89fbd` | `8/8` | `6.80` | `59.2` | `24.1` | `2.6` | `0.001 / 0.001` |

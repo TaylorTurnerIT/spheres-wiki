@@ -1,22 +1,27 @@
 // Generalized theme parser, 6-angle color evaluator, and exact Pareto frontier
-// optimizer for Spheres Wiki accent tokens.
+// optimizer for Spheres Wiki accent tokens (browser- and CLI-safe).
 
 import {
   apcaContrast,
   CVD_MATRICES,
+  type CvdType,
   deltaE2000,
   formatHex,
   hueDistance,
+  type LabTuple,
   mixSrgb,
+  type OklchColor,
   oklchToRgb,
   parseHex,
+  type RgbTuple,
   rgbToLab,
   rgbToOklch,
   simulateCvd,
   wcagContrast,
-} from "./color-math.mjs";
+} from "./colorMath";
 
-export const SYSTEM_ACCENTS = ["power", "might", "guile", "champ"];
+export const SYSTEM_ACCENTS = ["power", "might", "guile", "champ"] as const;
+
 export const AUDIT_ACCENTS = [
   "brand",
   "power",
@@ -24,13 +29,196 @@ export const AUDIT_ACCENTS = [
   "guile",
   "champ",
   "tag-rules",
+] as const;
+export type AuditAccent = (typeof AUDIT_ACCENTS)[number];
+
+export const CVD_TYPES = Object.keys(CVD_MATRICES) as CvdType[];
+
+export interface TierMixSpec {
+  tier: "base" | "adv";
+  share: number;
+  other: string;
+}
+
+export const DEFAULT_TIER_MIXES: readonly TierMixSpec[] = [
+  { tier: "base", share: 0.55, other: "#000" },
+  { tier: "adv", share: 0.6, other: "#152" },
+  { tier: "base", share: 0.55, other: "var(--clr-text)" },
+  { tier: "adv", share: 0.7, other: "#cfe8d8" },
 ];
-export const CVD_TYPES = Object.keys(CVD_MATRICES);
+
+export type CssTokenRecord = Record<string, string>;
+
+export interface ParsedThemePalettes {
+  themes: Record<string, CssTokenRecord>;
+  themePolarity: Record<string, "light" | "dark">;
+  isDark: Record<string, boolean>;
+  tierMixes: TierMixSpec[];
+}
+
+export interface TagTiersRgb {
+  basic: RgbTuple;
+  base: RgbTuple;
+  adv: RgbTuple;
+}
+
+export interface EvaluationOptions {
+  theme?: string;
+  token?: string;
+  complementToken?: string | null;
+  siblings?: string[];
+  minContrast?: number;
+}
+
+export interface EvaluationContext {
+  theme: string;
+  token: string;
+  tokens: CssTokenRecord;
+  isDark: boolean;
+  tierMixes: readonly TierMixSpec[];
+  minContrast: number;
+  siblings: string[];
+  cvdTargets: string[];
+  bgRgb: RgbTuple;
+  surfaceRgb: RgbTuple;
+  refLab: Record<string, LabTuple>;
+  refOklch: Record<string, OklchColor>;
+  cvdRef: Record<CvdType, Record<string, LabTuple>>;
+  sibL: number;
+  sibC: number;
+  anchorHex: string;
+  anchorHue: number;
+  complementToken: string | null;
+  complementHue: number | null;
+}
+
+export interface CandidateEvaluation {
+  hex: string;
+  rgb: RgbTuple;
+  oklch: OklchColor;
+  L: number;
+  C: number;
+  H: number;
+  tiers: {
+    basic: string;
+    base: string;
+    adv: string;
+  };
+  wcagBg: number;
+  wcagSurface: number;
+  pillBasic: number;
+  pillBase: number;
+  pillAdv: number;
+  worstPill: number;
+  passesWcag: boolean;
+  apcaBg: number;
+  apcaSurface: number;
+  apcaBgSigned: number;
+  apcaSurfaceSigned: number;
+  deBrand: number;
+  deSurface: number;
+  deSiblings: Record<string, number>;
+  advSiblings: Record<string, number>;
+  minSiblingDe: number;
+  advMinSiblingDe: number;
+  advChamp: number;
+  champSep: number;
+  tierSpacing: {
+    baseBasic: number;
+    basicAdv: number;
+    baseAdv: number;
+  };
+  cvd: Record<CvdType, Record<string, number> & { worst: number }>;
+  worstCvdDe: number;
+  dL: number;
+  dC: number;
+  parity: number;
+  ident: number;
+  harm: number | null;
+  hueGaps: Record<string, number>;
+}
+
+export interface ParetoObjective<T> {
+  name: string;
+  get: (item: T) => number;
+}
+
+export interface RankedFrontierEntry<T> {
+  item: T;
+  minNorm: number;
+  idealDist: number;
+  normalized: number[];
+}
+
+export interface RankedFrontierResult<T> {
+  byMaxMin: RankedFrontierEntry<T>[];
+  byIdealDist: RankedFrontierEntry<T>[];
+  extremes: Record<string, { item: T; value: number }>;
+  bounds: { lo: number[]; hi: number[] };
+}
+
+export interface SweepBounds {
+  hueMin: number;
+  hueMax: number;
+  chromaMin: number;
+  chromaMax: number;
+  lightnessMin: number;
+  lightnessMax: number;
+  lStep: number;
+  cStep: number;
+  hStep: number;
+}
+
+export interface SweepOptions extends EvaluationOptions, Partial<SweepBounds> {
+  objectives?: ParetoObjective<CandidateEvaluation>[];
+  extraHexes?: string[];
+}
+
+export interface ExtraCandidateStatus {
+  hex: string;
+  inGridFeasible: boolean;
+  passesWcag: boolean;
+  inFrontier: boolean;
+  dominatorCount: number;
+  dominators: string[];
+  metrics: CandidateEvaluation;
+}
+
+export interface SweepResult {
+  context: {
+    theme: string;
+    token: string;
+    anchorHex: string;
+    anchorHue: number;
+    complementToken: string | null;
+    complementHue: number | null;
+    siblings: string[];
+    sibL: number;
+    sibC: number;
+    minContrast: number;
+  };
+  bounds: SweepBounds;
+  objectives: string[];
+  counts: {
+    gridPoints: number;
+    inGamut: number;
+    uniqueHex: number;
+    passContrast: number;
+    feasible: number;
+    evaluated: number;
+    frontierSize: number;
+  };
+  frontier: CandidateEvaluation[];
+  knees: RankedFrontierEntry<CandidateEvaluation>[];
+  idealPicks: RankedFrontierEntry<CandidateEvaluation>[];
+  extremes: Record<string, { item: CandidateEvaluation; value: number }>;
+  extras: ExtraCandidateStatus[];
+}
 
 const ROOT_BLOCK_REGEX = /^:root \{([^}]*)\}/m;
 const DATA_THEME_BLOCK_REGEX = /^:root\[data-theme="([^"]+)"\] \{([^}]*)\}/gm;
 
-const DEFAULT_SWEEP_BOUNDS = {
+const DEFAULT_SWEEP_BOUNDS: SweepBounds = {
   hueMin: 0,
   hueMax: 360,
   chromaMin: 0,
@@ -42,11 +230,11 @@ const DEFAULT_SWEEP_BOUNDS = {
   hStep: 1,
 };
 
-function normalizeTokenName(token) {
+function normalizeTokenName(token: string): string {
   return token.replace(/^--clr-/, "");
 }
 
-function extractHexTokensFromBlock(block) {
+function extractHexTokensFromBlock(block: string): CssTokenRecord {
   return Object.fromEntries(
     [...block.matchAll(/(--clr-[\w-]+):\s*(#[0-9a-f]{3,6});/gi)].map((m) => [
       m[1],
@@ -55,24 +243,36 @@ function extractHexTokensFromBlock(block) {
   );
 }
 
-function detectBlockPolarity(block, fallback) {
+function detectBlockPolarity(
+  block: string,
+  fallback: "light" | "dark",
+): "light" | "dark" {
   const match = block.match(/color-scheme:\s*(dark|light)\b/i);
-  return match ? match[1].toLowerCase() : fallback;
+  if (!match) return fallback;
+  return match[1].toLowerCase() === "dark" ? "dark" : "light";
 }
 
-function mergeThemeBlock(themes, themePolarity, lightTokens, id, body) {
+function mergeThemeBlock(
+  themes: Record<string, CssTokenRecord>,
+  themePolarity: Record<string, "light" | "dark">,
+  lightTokens: CssTokenRecord,
+  id: string,
+  body: string,
+): void {
   const base = themes[id] ?? lightTokens;
   themes[id] = { ...base, ...extractHexTokensFromBlock(body) };
   themePolarity[id] = detectBlockPolarity(body, themePolarity[id] ?? "light");
 }
 
-function parseRootThemeBlocks(css) {
+function parseRootThemeBlocks(css: string): {
+  themes: Record<string, CssTokenRecord>;
+  themePolarity: Record<string, "light" | "dark">;
+  isDark: Record<string, boolean>;
+} {
   const rootBody = css.match(ROOT_BLOCK_REGEX)?.[1] ?? "";
   const lightTokens = extractHexTokensFromBlock(rootBody);
-  /** @type {Record<string, Record<string, string>>} */
-  const themes = { light: lightTokens };
-  /** @type {Record<string, string>} */
-  const themePolarity = {
+  const themes: Record<string, CssTokenRecord> = { light: lightTokens };
+  const themePolarity: Record<string, "light" | "dark"> = {
     light: detectBlockPolarity(rootBody, "light"),
   };
   for (const [, id, body] of css.matchAll(DATA_THEME_BLOCK_REGEX)) {
@@ -84,11 +284,11 @@ function parseRootThemeBlocks(css) {
   return { themes, themePolarity, isDark };
 }
 
-function parseTierMixes(flatCss) {
+function parseTierMixes(flatCss: string): TierMixSpec[] {
   const regex =
     /--clr-tag-tier-(base|adv): color-mix\(in srgb, var\(--clr-ns, var\(--clr-brand\)\) (\d+)%, (#[0-9a-f]+|var\(--clr-text\)) \d+%/gi;
   return [...flatCss.matchAll(regex)].map((m) => ({
-    tier: m[1].toLowerCase(),
+    tier: m[1].toLowerCase() === "adv" ? "adv" : "base",
     share: Number(m[2]) / 100,
     other: m[3],
   }));
@@ -98,21 +298,26 @@ function parseTierMixes(flatCss) {
  * Parse all top-level theme palettes, their light/dark polarity, and tag-tier
  * color-mix definitions directly from global.css.
  */
-export function parseThemePalettes(cssText) {
+export function parseThemePalettes(cssText: string): ParsedThemePalettes {
   const css = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
   const flatCss = css.replace(/\s+/g, " ").replace(/\( /g, "(");
   const { themes, themePolarity, isDark } = parseRootThemeBlocks(css);
   return { themes, themePolarity, isDark, tierMixes: parseTierMixes(flatCss) };
 }
 
-function resolveTierOtherRgb(other, tokens) {
+function resolveTierOtherRgb(other: string, tokens: CssTokenRecord): RgbTuple {
   return parseHex(other.startsWith("#") ? other : tokens["--clr-text"]);
 }
 
 /**
  * Derive basic, base, and advanced tag-tier RGB colors for an accent color.
  */
-export function deriveTagTiers(accentRgb, tokens, isDark, tierMixes) {
+export function deriveTagTiers(
+  accentRgb: RgbTuple,
+  tokens: CssTokenRecord,
+  isDark: boolean,
+  tierMixes: readonly TierMixSpec[] = DEFAULT_TIER_MIXES,
+): TagTiersRgb {
   const offset = isDark ? 2 : 0;
   const baseSpec = tierMixes[offset];
   const advSpec = tierMixes[offset + 1];
@@ -134,7 +339,10 @@ export function deriveTagTiers(accentRgb, tokens, isDark, tierMixes) {
 /**
  * Worst WCAG contrast of a tag pill (12% self-tint over --clr-bg and --clr-surface).
  */
-export function worstPillContrast(tokens, rgb) {
+export function worstPillContrast(
+  tokens: CssTokenRecord,
+  rgb: RgbTuple,
+): number {
   const bgRgb = parseHex(tokens["--clr-bg"]);
   const surfaceRgb = parseHex(tokens["--clr-surface"]);
   return Math.min(
@@ -147,12 +355,12 @@ export function worstPillContrast(tokens, rgb) {
  * Check all WCAG gates: --clr-bg, --clr-surface, and basic/base/adv pills.
  */
 export function passesWcagGate(
-  accentRgb,
-  tokens,
-  isDark,
-  tierMixes,
+  accentRgb: RgbTuple,
+  tokens: CssTokenRecord,
+  isDark: boolean,
+  tierMixes: readonly TierMixSpec[] = DEFAULT_TIER_MIXES,
   minContrast = 4.5,
-) {
+): boolean {
   const tiers = deriveTagTiers(accentRgb, tokens, isDark, tierMixes);
   const ratios = [
     wcagContrast(accentRgb, parseHex(tokens["--clr-bg"])),
@@ -164,14 +372,14 @@ export function passesWcagGate(
   return ratios.every((ratio) => ratio >= minContrast);
 }
 
-function defaultSiblingsFor(tokenName) {
-  if (SYSTEM_ACCENTS.includes(tokenName)) {
+function defaultSiblingsFor(tokenName: string): string[] {
+  if ((SYSTEM_ACCENTS as readonly string[]).includes(tokenName)) {
     return SYSTEM_ACCENTS.filter((s) => s !== tokenName);
   }
   return [...SYSTEM_ACCENTS];
 }
 
-function tokenRgb(tokens, name) {
+function tokenRgb(tokens: CssTokenRecord, name: string): RgbTuple {
   const key = `--clr-${name}`;
   const value = tokens[key];
   if (!value) {
@@ -180,7 +388,10 @@ function tokenRgb(tokens, name) {
   return parseHex(value);
 }
 
-function buildCvdReferenceTable(tokens, targets) {
+function buildCvdReferenceTable(
+  tokens: CssTokenRecord,
+  targets: string[],
+): Record<CvdType, Record<string, LabTuple>> {
   return Object.fromEntries(
     CVD_TYPES.map((type) => [
       type,
@@ -191,14 +402,17 @@ function buildCvdReferenceTable(tokens, targets) {
         ]),
       ),
     ]),
-  );
+  ) as Record<CvdType, Record<string, LabTuple>>;
 }
 
-function meanOf(values) {
+function meanOf(values: number[]): number {
   return values.reduce((sum, x) => sum + x, 0) / values.length;
 }
 
-function resolveThemeOrThrow(themes, theme) {
+function resolveThemeOrThrow(
+  themes: Record<string, CssTokenRecord>,
+  theme: string,
+): CssTokenRecord {
   const tokens = themes[theme];
   if (!tokens) {
     throw new Error(`Unknown theme: ${theme}`);
@@ -206,7 +420,10 @@ function resolveThemeOrThrow(themes, theme) {
   return tokens;
 }
 
-function resolveComplementHue(tokens, compName) {
+function resolveComplementHue(
+  tokens: CssTokenRecord,
+  compName: string | null,
+): number | null {
   if (!compName) return null;
   return (rgbToOklch(tokenRgb(tokens, compName)).H + 180) % 360;
 }
@@ -214,7 +431,10 @@ function resolveComplementHue(tokens, compName) {
 /**
  * Precompute reference Lab, OKLCH, and Machado CVD tables for candidate evaluation.
  */
-export function buildEvaluationContext(cssText, options = {}) {
+export function buildEvaluationContext(
+  cssText: string,
+  options: EvaluationOptions = {},
+): EvaluationContext {
   const {
     theme = "dark-night",
     token = "power",
@@ -266,25 +486,46 @@ export function buildEvaluationContext(cssText, options = {}) {
   };
 }
 
-function evaluateSingleCvdType(rgb, type, context) {
+function evaluateSingleCvdType(
+  rgb: RgbTuple,
+  type: CvdType,
+  context: EvaluationContext,
+): Record<string, number> & { worst: number } {
   const simLab = rgbToLab(simulateCvd(rgb, type));
-  const pairs = context.cvdTargets.map((target) => [
-    target,
-    deltaE2000(simLab, context.cvdRef[type][target]),
-  ]);
+  const pairs = context.cvdTargets.map(
+    (target) =>
+      [target, deltaE2000(simLab, context.cvdRef[type][target])] as const,
+  );
   const worst = Math.min(...pairs.map(([, d]) => d));
   return { ...Object.fromEntries(pairs), worst };
 }
 
-function evaluateCvdDistances(rgb, context) {
+function evaluateCvdDistances(
+  rgb: RgbTuple,
+  context: EvaluationContext,
+): {
+  cvd: Record<CvdType, Record<string, number> & { worst: number }>;
+  worstCvdDe: number;
+} {
   const perType = Object.fromEntries(
     CVD_TYPES.map((type) => [type, evaluateSingleCvdType(rgb, type, context)]),
-  );
+  ) as Record<CvdType, Record<string, number> & { worst: number }>;
   const worstCvdDe = Math.min(...CVD_TYPES.map((type) => perType[type].worst));
   return { cvd: perType, worstCvdDe };
 }
 
-function evaluateSiblingDistances(lab, advLab, context) {
+function evaluateSiblingDistances(
+  lab: LabTuple,
+  advLab: LabTuple,
+  context: EvaluationContext,
+): {
+  deSiblings: Record<string, number>;
+  advSiblings: Record<string, number>;
+  minSiblingDe: number;
+  advMinSiblingDe: number;
+  advChamp: number;
+  champSep: number;
+} {
   const deSiblings = Object.fromEntries(
     context.siblings.map((sib) => [sib, deltaE2000(lab, context.refLab[sib])]),
   );
@@ -311,7 +552,14 @@ function evaluateSiblingDistances(lab, advLab, context) {
   };
 }
 
-function evaluateHueGeometry(H, context) {
+function evaluateHueGeometry(
+  H: number,
+  context: EvaluationContext,
+): {
+  ident: number;
+  harm: number | null;
+  hueGaps: Record<string, number>;
+} {
   const gapTargets = [...new Set(["brand", ...context.siblings])];
   const hueGaps = Object.fromEntries(
     gapTargets.map((name) => [name, hueDistance(H, context.refOklch[name].H)]),
@@ -329,7 +577,10 @@ function evaluateHueGeometry(H, context) {
 /**
  * Evaluate a candidate hex across all 6 color-theory angles.
  */
-export function evaluateCandidate(hex, context) {
+export function evaluateCandidate(
+  hex: string,
+  context: EvaluationContext,
+): CandidateEvaluation {
   const rgb = parseHex(hex);
   const { L, C, H } = rgbToOklch(rgb);
   const tiers = deriveTagTiers(
@@ -401,8 +652,10 @@ export function evaluateCandidate(hex, context) {
 /**
  * Default "higher is better" Pareto objectives matching the 6-angle framework.
  */
-export function defaultObjectives(context) {
-  const list = [];
+export function defaultObjectives(
+  context: EvaluationContext,
+): ParetoObjective<CandidateEvaluation>[] {
+  const list: ParetoObjective<CandidateEvaluation>[] = [];
   if (context.token !== "brand") {
     list.push({ name: "brandSep", get: (m) => m.deBrand });
   }
@@ -417,12 +670,15 @@ export function defaultObjectives(context) {
     { name: "identity", get: (m) => -m.ident },
   );
   if (context.complementHue !== null) {
-    list.push({ name: "harmony", get: (m) => -m.harm });
+    list.push({ name: "harmony", get: (m) => -(m.harm ?? 0) });
   }
   return list;
 }
 
-function objectiveBounds(vectors, count) {
+function objectiveBounds(
+  vectors: number[][],
+  count: number,
+): { lo: number[]; hi: number[] } {
   const lo = Array.from({ length: count }, (_, k) =>
     Math.min(...vectors.map((vec) => vec[k])),
   );
@@ -432,14 +688,14 @@ function objectiveBounds(vectors, count) {
   return { lo, hi };
 }
 
-function normalizeVector(vec, lo, hi) {
+function normalizeVector(vec: number[], lo: number[], hi: number[]): number[] {
   return vec.map((value, k) => {
     const span = hi[k] - lo[k];
     return span === 0 ? 1 : (value - lo[k]) / span;
   });
 }
 
-function dominatesVector(a, b) {
+function dominatesVector(a: number[], b: number[]): boolean {
   let strict = false;
   for (let k = 0; k < a.length; k++) {
     if (a[k] < b[k]) return false;
@@ -448,8 +704,14 @@ function dominatesVector(a, b) {
   return strict;
 }
 
-function extractNonDominated(sortedWrapped) {
-  const frontier = [];
+interface WrappedCandidate<T> {
+  item: T;
+  vec: number[];
+  sum: number;
+}
+
+function extractNonDominated<T>(sortedWrapped: WrappedCandidate<T>[]): T[] {
+  const frontier: WrappedCandidate<T>[] = [];
   for (const candidate of sortedWrapped) {
     const isDominated = frontier.some((f) =>
       dominatesVector(f.vec, candidate.vec),
@@ -462,11 +724,15 @@ function extractNonDominated(sortedWrapped) {
 /**
  * Exact Pareto non-dominated frontier using sorted normalized-sum pruning.
  */
-export function computeParetoFrontier(evaluated, objectives) {
+export function computeParetoFrontier<T>(
+  evaluated: T[],
+  objectives: ParetoObjective<T>[],
+): T[] {
   if (evaluated.length === 0) return [];
-  const wrapped = evaluated.map((item) => ({
+  const wrapped: WrappedCandidate<T>[] = evaluated.map((item) => ({
     item,
     vec: objectives.map((o) => o.get(item)),
+    sum: 0,
   }));
   const { lo, hi } = objectiveBounds(
     wrapped.map((w) => w.vec),
@@ -479,7 +745,10 @@ export function computeParetoFrontier(evaluated, objectives) {
   return extractNonDominated(wrapped);
 }
 
-function bestForObjective(frontier, obj) {
+function bestForObjective<T>(
+  frontier: T[],
+  obj: ParetoObjective<T>,
+): { item: T; value: number } {
   return frontier.reduce(
     (best, item) => {
       const value = obj.get(item);
@@ -489,7 +758,10 @@ function bestForObjective(frontier, obj) {
   );
 }
 
-function findObjectiveExtremes(frontier, objectives) {
+function findObjectiveExtremes<T>(
+  frontier: T[],
+  objectives: ParetoObjective<T>[],
+): Record<string, { item: T; value: number }> {
   return Object.fromEntries(
     objectives.map((obj) => [obj.name, bestForObjective(frontier, obj)]),
   );
@@ -498,7 +770,10 @@ function findObjectiveExtremes(frontier, objectives) {
 /**
  * Rank Pareto frontier points by max-min normalized score (knee) and Euclidean ideal distance.
  */
-export function rankFrontierKnees(frontier, objectives) {
+export function rankFrontierKnees<T>(
+  frontier: T[],
+  objectives: ParetoObjective<T>[],
+): RankedFrontierResult<T> {
   if (frontier.length === 0) {
     return {
       byMaxMin: [],
@@ -509,7 +784,7 @@ export function rankFrontierKnees(frontier, objectives) {
   }
   const vectors = frontier.map((item) => objectives.map((o) => o.get(item)));
   const bounds = objectiveBounds(vectors, objectives.length);
-  const scored = frontier.map((item, idx) => {
+  const scored: RankedFrontierEntry<T>[] = frontier.map((item, idx) => {
     const normalized = normalizeVector(vectors[idx], bounds.lo, bounds.hi);
     const minNorm = Math.min(...normalized);
     const idealDist = Math.hypot(...normalized.map((x) => 1 - x));
@@ -533,7 +808,11 @@ export function rankFrontierKnees(frontier, objectives) {
 /**
  * Return every point in `frontier` that strictly Pareto-dominates `candidate`.
  */
-export function findDominators(candidate, frontier, objectives) {
+export function findDominators<T>(
+  candidate: T,
+  frontier: T[],
+  objectives: ParetoObjective<T>[],
+): T[] {
   const candVec = objectives.map((o) => o.get(candidate));
   return frontier.filter((item) =>
     dominatesVector(
@@ -543,13 +822,18 @@ export function findDominators(candidate, frontier, objectives) {
   );
 }
 
-function isInHueRange(hue, hueMin, hueMax) {
+function isInHueRange(hue: number, hueMin: number, hueMax: number): boolean {
   return hueMin <= hueMax
     ? hue >= hueMin && hue <= hueMax
     : hue >= hueMin || hue <= hueMax;
 }
 
-function buildAxisValues(min, max, step, exclusiveEnd = false) {
+function buildAxisValues(
+  min: number,
+  max: number,
+  step: number,
+  exclusiveEnd = false,
+): number[] {
   const limit = exclusiveEnd ? max - 1e-9 : max + 1e-9;
   const count = Math.max(0, Math.floor((limit - min) / step) + 1);
   return Array.from({ length: count }, (_, i) => min + i * step).filter(
@@ -557,7 +841,18 @@ function buildAxisValues(min, max, step, exclusiveEnd = false) {
   );
 }
 
-function sampleHueSlice(L, C, hVals, seen, counters) {
+interface GridCounters {
+  gridPoints: number;
+  inGamut: number;
+}
+
+function sampleHueSlice(
+  L: number,
+  C: number,
+  hVals: number[],
+  seen: Set<number>,
+  counters: GridCounters,
+): void {
   for (const rawH of hVals) {
     counters.gridPoints++;
     const rgb = oklchToRgb(L, C, rawH % 360);
@@ -567,13 +862,23 @@ function sampleHueSlice(L, C, hVals, seen, counters) {
   }
 }
 
-function sampleChromaSlice(L, cVals, hVals, seen, counters) {
+function sampleChromaSlice(
+  L: number,
+  cVals: number[],
+  hVals: number[],
+  seen: Set<number>,
+  counters: GridCounters,
+): void {
   for (const C of cVals) {
     sampleHueSlice(L, C, hVals, seen, counters);
   }
 }
 
-function sampleOklchGrid(bounds) {
+function sampleOklchGrid(bounds: SweepBounds): {
+  seen: Set<number>;
+  gridPoints: number;
+  inGamut: number;
+} {
   const lVals = buildAxisValues(
     bounds.lightnessMin,
     bounds.lightnessMax,
@@ -594,15 +899,15 @@ function sampleOklchGrid(bounds) {
     fullCircle,
   );
 
-  const seen = new Set();
-  const counters = { gridPoints: 0, inGamut: 0 };
+  const seen = new Set<number>();
+  const counters: GridCounters = { gridPoints: 0, inGamut: 0 };
   for (const L of lVals) {
     sampleChromaSlice(L, cVals, hVals, seen, counters);
   }
   return { seen, ...counters };
 }
 
-function isWithinOklchBox(oklch, bounds) {
+function isWithinOklchBox(oklch: OklchColor, bounds: SweepBounds): boolean {
   const checks = [
     oklch.L >= bounds.lightnessMin,
     oklch.L <= bounds.lightnessMax,
@@ -613,11 +918,15 @@ function isWithinOklchBox(oklch, bounds) {
   return checks.every(Boolean);
 }
 
-function unpackRgb(packed) {
+function unpackRgb(packed: number): RgbTuple {
   return [(packed >> 16) & 255, (packed >> 8) & 255, packed & 255];
 }
 
-function filterFeasibleHexes(seen, context, bounds) {
+function filterFeasibleHexes(
+  seen: Set<number>,
+  context: EvaluationContext,
+  bounds: SweepBounds,
+): { passContrast: number; feasible: string[] } {
   const passing = [...seen]
     .map(unpackRgb)
     .filter((rgb) =>
@@ -635,7 +944,12 @@ function filterFeasibleHexes(seen, context, bounds) {
   return { passContrast: passing.length, feasible };
 }
 
-function mergePassingExtras(feasible, feasibleSet, extraHexes, context) {
+function mergePassingExtras(
+  feasible: string[],
+  feasibleSet: Set<string>,
+  extraHexes: string[],
+  context: EvaluationContext,
+): string[] {
   const added = extraHexes
     .map((rawHex) => formatHex(parseHex(rawHex)))
     .filter(
@@ -653,13 +967,13 @@ function mergePassingExtras(feasible, feasibleSet, extraHexes, context) {
 }
 
 function evaluateExtras(
-  extraHexes,
-  feasibleSet,
-  evaluatedByHex,
-  frontier,
-  objectives,
-  context,
-) {
+  extraHexes: string[],
+  feasibleSet: Set<string>,
+  evaluatedByHex: Map<string, CandidateEvaluation>,
+  frontier: CandidateEvaluation[],
+  objectives: ParetoObjective<CandidateEvaluation>[],
+  context: EvaluationContext,
+): ExtraCandidateStatus[] {
   return extraHexes.map((rawHex) => {
     const hex = formatHex(parseHex(rawHex));
     const metrics = evaluatedByHex.get(hex) ?? evaluateCandidate(hex, context);
@@ -676,17 +990,20 @@ function evaluateExtras(
   });
 }
 
-function resolveSweepBounds(options) {
+function resolveSweepBounds(options: SweepOptions): SweepBounds {
   const defined = Object.fromEntries(
     Object.entries(options).filter(([, value]) => value !== undefined),
-  );
+  ) as Partial<SweepBounds>;
   return { ...DEFAULT_SWEEP_BOUNDS, ...defined };
 }
 
 /**
  * Run a configurable OKLCH grid Pareto frontier sweep for any (theme, token).
  */
-export function sweepAccentPareto(cssText, options = {}) {
+export function sweepAccentPareto(
+  cssText: string,
+  options: SweepOptions = {},
+): SweepResult {
   const bounds = resolveSweepBounds(options);
   const context = buildEvaluationContext(cssText, options);
   const objectives = options.objectives ?? defaultObjectives(context);

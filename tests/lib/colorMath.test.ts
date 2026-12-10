@@ -1,9 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "@/config/themes";
 import {
   apcaContrast,
   apcaLuminance,
   CVD_MATRICES,
+  type CvdType,
   deltaE2000,
   formatHex,
   hueDistance,
@@ -11,13 +13,14 @@ import {
   mixSrgb,
   oklchToRgb,
   parseHex,
+  type RgbTuple,
   relativeLuminance,
   rgbToLab,
   rgbToOklch,
   simulateCvd,
   srgbToLinear,
   wcagContrast,
-} from "../../scripts/lib/color-math.mjs";
+} from "@/lib/colorMath";
 import {
   buildEvaluationContext,
   computeParetoFrontier,
@@ -30,7 +33,7 @@ import {
   rankFrontierKnees,
   sweepAccentPareto,
   worstPillContrast,
-} from "../../scripts/lib/color-pareto.mjs";
+} from "@/lib/colorPareto";
 import {
   auditThemePalette,
   BUILT_IN_THEME_RECIPES,
@@ -38,14 +41,14 @@ import {
   renderThemePreviewHtml,
   synthesizeNeutrals,
   synthesizeTheme,
-} from "../../scripts/lib/theme-synth.mjs";
+} from "@/lib/themeSynth";
 
 const GLOBAL_CSS = readFileSync(
   new URL("../../src/styles/global.css", import.meta.url),
   "utf8",
 );
 
-describe("color-math.mjs", () => {
+describe("colorMath.ts", () => {
   it("parses 3- and 6-digit hex colors and formats normalized #rrggbb", () => {
     expect(parseHex("#0f8")).toEqual([0, 255, 136]);
     expect(parseHex("#6DCBF2")).toEqual([109, 203, 242]);
@@ -102,8 +105,8 @@ describe("color-math.mjs", () => {
       "tritanopia",
     ]);
     for (const gray of [0, 64, 128, 192, 255]) {
-      const rgb = [gray, gray, gray];
-      for (const type of Object.keys(CVD_MATRICES)) {
+      const rgb: RgbTuple = [gray, gray, gray];
+      for (const type of Object.keys(CVD_MATRICES) as CvdType[]) {
         const sim = simulateCvd(rgb, type);
         expect(sim[0]).toBeCloseTo(gray, 2);
         expect(sim[1]).toBeCloseTo(gray, 2);
@@ -117,25 +120,15 @@ describe("color-math.mjs", () => {
   });
 });
 
-describe("color-pareto.mjs", () => {
-  it("parses all three themes and four tag-tier mixes from src/styles/global.css", () => {
+describe("colorPareto.ts", () => {
+  it("parses all 14 themes and four tag-tier mixes from src/styles/global.css", () => {
     const { themes, themePolarity, isDark, tierMixes } =
       parseThemePalettes(GLOBAL_CSS);
-    expect(Object.keys(themes)).toEqual([
-      "light",
-      "dark-parchment",
-      "dark-night",
-    ]);
-    expect(themePolarity).toEqual({
-      light: "light",
-      "dark-parchment": "dark",
-      "dark-night": "dark",
-    });
-    expect(isDark).toEqual({
-      light: false,
-      "dark-parchment": true,
-      "dark-night": true,
-    });
+    expect(Object.keys(themes)).toEqual(THEMES.map((t) => t.id));
+    for (const theme of THEMES) {
+      expect(themePolarity[theme.id]).toBe(theme.polarity);
+      expect(isDark[theme.id]).toBe(theme.polarity === "dark");
+    }
     expect(tierMixes).toHaveLength(4);
     expect(themes["dark-night"]["--clr-bg"]).toBe("#131a2b");
     expect(themes["dark-night"]["--clr-power"]).toBe("#7fb0f0");
@@ -255,7 +248,7 @@ describe("color-pareto.mjs", () => {
     expect(ranked.extremes.y.item.id).toBe("c");
 
     const doms = findDominators(points[3], frontier, objs);
-    expect(doms.map((d: { id: string }) => d.id)).toEqual(["b"]);
+    expect(doms.map((d) => d.id)).toEqual(["b"]);
   });
 
   it("runs a coarse OKLCH Pareto sweep and evaluates extra hexes", () => {
@@ -278,13 +271,11 @@ describe("color-pareto.mjs", () => {
     expect(result.counts.frontierSize).toBeGreaterThan(0);
     expect(result.knees.length).toBe(result.counts.frontierSize);
     expect(result.extras).toHaveLength(2);
-    expect(
-      result.extras.every((ex: { passesWcag: boolean }) => ex.passesWcag),
-    ).toBe(true);
+    expect(result.extras.every((ex) => ex.passesWcag)).toBe(true);
   });
 });
 
-describe("theme-synth.mjs", () => {
+describe("themeSynth.ts", () => {
   const { tierMixes } = parseThemePalettes(GLOBAL_CSS);
 
   it("synthesizes accessible light and dark neutrals with elevation and high text contrast", () => {
@@ -319,8 +310,8 @@ describe("theme-synth.mjs", () => {
     }
   });
 
-  it("synthesizes all 6 built-in starter theme recipes passing 100% WCAG and pairwise separation", () => {
-    expect(BUILT_IN_THEME_RECIPES).toHaveLength(6);
+  it("synthesizes all 8 built-in starter theme recipes passing 100% WCAG, separation, and registry parity", () => {
+    expect(BUILT_IN_THEME_RECIPES).toHaveLength(8);
     const themes = BUILT_IN_THEME_RECIPES.map((recipe) =>
       synthesizeTheme(recipe, tierMixes),
     );
@@ -334,8 +325,15 @@ describe("theme-synth.mjs", () => {
       expect(audit.pairwiseDe.weakestPair.deltaE).toBeGreaterThanOrEqual(15);
       expect(audit.cvd.worstOverall.deltaE).toBeGreaterThanOrEqual(2.0);
 
+      // Registry entry must match synthesized tokens 1:1
+      const registered = THEME_BY_ID[theme.id];
+      expect(registered).toBeDefined();
+      for (const key of THEME_TOKEN_KEYS) {
+        expect(registered.tokens[key]).toBe(tokens[key]);
+      }
+
       const reAudit = auditThemePalette(
-        tokens,
+        { ...tokens },
         theme.polarity === "dark",
         tierMixes,
         theme.minContrast,
@@ -355,10 +353,27 @@ describe("theme-synth.mjs", () => {
       highContrast?.audit.wcagSummary.accentMinWcag,
     ).toBeGreaterThanOrEqual(7.0);
 
+    const aon = themes.find((t) => t.id === "dark-aon");
+    expect(aon).toBeDefined();
+    expect(aon?.audit.wcagSummary.allPass).toBe(true);
+    expect(aon?.audit.pairwiseDe.weakestPair.deltaE).toBeGreaterThanOrEqual(18);
+    expect(aon?.audit.cvd.worstOverall.deltaE).toBeGreaterThanOrEqual(4.0);
+    expect(aon?.audit.pairwiseDe.matrix.brand.might).toBeGreaterThanOrEqual(18);
+    expect(
+      aon?.audit.pairwiseDe.matrix.brand["tag-rules"],
+    ).toBeGreaterThanOrEqual(18);
+
+    const orc = themes.find((t) => t.id === "dark-orc");
+    expect(orc).toBeDefined();
+    expect(orc?.audit.wcagSummary.allPass).toBe(true);
+    expect(orc?.audit.pairwiseDe.matrix.brand.champ).toBeGreaterThanOrEqual(16);
+
     const html = renderThemePreviewHtml(themes);
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("Ivory Vellum");
     expect(html).toContain("High-Contrast Ink");
+    expect(html).toContain("Archives of Nethys");
+    expect(html).toContain("Orchives");
     expect(html).toContain('data-polarity="light"');
     expect(html).toContain('data-polarity="dark"');
     expect(html).toContain('.theme-card[data-polarity="dark"] .pill-base');

@@ -1,111 +1,86 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import {
+  DARK_THEMES,
+  LIGHT_THEMES,
+  THEME_BY_ID,
+  THEME_TOKEN_KEYS,
+  THEMES,
+} from "@/config/themes";
+import { parseHex, wcagContrast } from "@/lib/colorMath";
+import {
+  DEFAULT_TIER_MIXES,
+  deriveTagTiers,
+  parseThemePalettes,
+  worstPillContrast,
+} from "@/lib/colorPareto";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
-const css = readSrc("src/styles/global.css").replace(/\/\*[\s\S]*?\*\//g, "");
+const rawGlobalCss = readSrc("src/styles/global.css");
+const css = rawGlobalCss.replace(/\/\*[\s\S]*?\*\//g, "");
 const flatCss = css.replace(/\s+/g, " ").replace(/\( /g, "(");
 
-type Rgb = number[];
-type Tokens = Record<string, string>;
-
-function hexToRgb(hex: string): Rgb {
-  const raw = hex.slice(1);
-  const full = raw.length === 3 ? raw.replace(/./g, "$&$&") : raw;
-  return [0, 2, 4].map((i) => Number.parseInt(full.slice(i, i + 2), 16));
-}
-
-function luminance(rgb: Rgb): number {
-  const [r, g, b] = rgb.map((v) => {
-    const c = v / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(a: Rgb, b: Rgb): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-const mix = (a: Rgb, share: number, b: Rgb): Rgb =>
-  a.map((v, i) => v * share + b[i] * (1 - share));
-
-function hexTokens(selector: RegExp): Tokens {
-  const block = css.match(selector)?.[1] ?? "";
-  return Object.fromEntries(
-    [...block.matchAll(/(--clr-[\w-]+):\s*(#[0-9a-f]{3,6});/gi)].map((m) => [
-      m[1],
-      m[2],
-    ]),
-  );
-}
-
-const light = hexTokens(/^:root \{([^}]*)\}/m);
-const themes: Record<string, Tokens> = {
-  light,
-  "dark-parchment": {
-    ...light,
-    ...hexTokens(/^:root\[data-theme="dark-parchment"\] \{([^}]*)\}/m),
-  },
-  "dark-night": {
-    ...light,
-    ...hexTokens(/^:root\[data-theme="dark-night"\] \{([^}]*)\}/m),
-  },
-};
-const ACCENTS = ["brand", "power", "might", "guile", "champ"];
-
-// Declaration order in global.css: light base, light adv, dark base, dark adv.
-const tierMixes = [
-  ...flatCss.matchAll(
-    /--clr-tag-tier-(?:base|adv): color-mix\(in srgb, var\(--clr-ns, var\(--clr-brand\)\) (\d+)%, (#[0-9a-f]+|var\(--clr-text\)) \d+%/gi,
-  ),
-].map((m) => ({ share: Number(m[1]) / 100, other: m[2] }));
-
-function tagColors(tokens: Tokens, accent: Rgb, dark: boolean): Rgb[] {
-  const tiers = tierMixes.slice(dark ? 2 : 0, dark ? 4 : 2).map((tier) => {
-    const other = tier.other.startsWith("#")
-      ? tier.other
-      : tokens["--clr-text"];
-    return mix(accent, tier.share, hexToRgb(other));
-  });
-  return [accent, hexToRgb(tokens["--clr-tag-rules"]), ...tiers];
-}
-
-// A tag pill is its own colour at 12% over the surface behind it.
-function worstPillContrast(tokens: Tokens, color: Rgb): number {
-  return Math.min(
-    ...["--clr-bg", "--clr-surface"].map((surface) =>
-      contrast(color, mix(color, 0.12, hexToRgb(tokens[surface]))),
-    ),
-  );
-}
+const parsed = parseThemePalettes(rawGlobalCss);
+const cssThemes = parsed.themes;
+const cssThemeIds = Object.keys(cssThemes);
+const ACCENTS = ["brand", "power", "might", "guile", "champ"] as const;
 
 describe("design tokens and theme contrast", () => {
-  it.each(Object.keys(themes))(
+  it("matches all 14 built-in themes 1:1 between src/styles/global.css and src/config/themes.ts", () => {
+    expect(THEMES).toHaveLength(14);
+    expect(LIGHT_THEMES).toHaveLength(3);
+    expect(DARK_THEMES).toHaveLength(11);
+    expect(cssThemeIds).toHaveLength(14);
+    expect([...cssThemeIds].sort()).toEqual(THEMES.map((t) => t.id).sort());
+    expect(parsed.tierMixes).toEqual(DEFAULT_TIER_MIXES);
+
+    for (const theme of THEMES) {
+      const cssTokens = cssThemes[theme.id];
+      expect(cssTokens).toBeDefined();
+      expect(parsed.themePolarity[theme.id]).toBe(theme.polarity);
+      expect(parsed.isDark[theme.id]).toBe(theme.polarity === "dark");
+      for (const key of THEME_TOKEN_KEYS) {
+        expect(cssTokens[key]).toBe(theme.tokens[key]);
+      }
+    }
+  });
+
+  it.each(cssThemeIds)(
     "keeps solid accent buttons readable in the %s theme",
     (name) => {
-      const tokens = themes[name];
+      const tokens = cssThemes[name];
+      const minRatio = name === "dark-high-contrast" ? 7.0 : 4.5;
       for (const fill of ["--clr-champ", "--clr-brand"]) {
         expect(
-          contrast(hexToRgb(tokens["--clr-bg"]), hexToRgb(tokens[fill])),
-        ).toBeGreaterThanOrEqual(4.5);
+          wcagContrast(parseHex(tokens["--clr-bg"]), parseHex(tokens[fill])),
+        ).toBeGreaterThanOrEqual(minRatio);
       }
     },
   );
 
-  it.each(Object.keys(themes))(
+  it.each(cssThemeIds)(
     "keeps every tag pill tier readable in the %s theme",
     (name) => {
-      expect(tierMixes).toHaveLength(4);
-      const tokens = themes[name];
+      expect(parsed.tierMixes).toHaveLength(4);
+      const tokens = cssThemes[name];
+      const isDark = parsed.isDark[name];
+      const minRatio = name === "dark-high-contrast" ? 7.0 : 4.5;
+      const rulesRgb = parseHex(tokens["--clr-tag-rules"]);
+      expect(worstPillContrast(tokens, rulesRgb)).toBeGreaterThanOrEqual(
+        minRatio,
+      );
       for (const accent of ACCENTS) {
-        const rgb = hexToRgb(tokens[`--clr-${accent}`]);
-        for (const color of tagColors(tokens, rgb, name !== "light")) {
-          expect(worstPillContrast(tokens, color)).toBeGreaterThanOrEqual(4.5);
+        const rgb = parseHex(tokens[`--clr-${accent}`]);
+        const tiers = deriveTagTiers(rgb, tokens, isDark, parsed.tierMixes);
+        for (const color of [tiers.basic, tiers.base, tiers.adv]) {
+          expect(worstPillContrast(tokens, color)).toBeGreaterThanOrEqual(
+            minRatio,
+          );
         }
       }
+      expect(THEME_BY_ID[name]).toBeDefined();
     },
   );
 
@@ -114,7 +89,7 @@ describe("design tokens and theme contrast", () => {
     expect(readSrc("src/pages/404.astro")).not.toMatch(/color:\s*#fff/i);
   });
 
-  it("wires tier and rules tokens to tag badges", () => {
+  it("wires tier and rules tokens to tag badges and scopes dark overrides to data-polarity", () => {
     for (const [tag, token] of [
       ["base", "--clr-tag-tier-base"],
       ["basic", "--clr-tag-tier-basic"],
@@ -125,6 +100,12 @@ describe("design tokens and theme contrast", () => {
       );
     }
     expect(flatCss).toContain("--tag-clr: var(--clr-tag-rules);");
+    expect(flatCss).toContain(':root[data-polarity="dark"] img');
+    expect(flatCss).toContain(':root[data-polarity="dark"] .talent-tag');
+    expect(flatCss).toContain(
+      ':root[data-theme="custom"][data-polarity="dark"]',
+    );
+    expect(flatCss).toContain("color-scheme: light !important;");
   });
 
   it("does not reference the removed undefined colour tokens", () => {
