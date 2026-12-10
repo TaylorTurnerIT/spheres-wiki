@@ -1,0 +1,148 @@
+/*
+ * Home page Quick Reference column 4 + directory cards. Imported only by
+ * src/pages/index.astro. Color comes from --clr-ns / --clr-brand and the
+ * surface tokens (DESIGN.md §2); cards reuse the global .ref-card idiom.
+ */
+
+/* ── Equal-height Quick Reference columns ───────────────── */
+.home-ref-grid {
+  align-items: stretch;
+}
+.home-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+/* The last card in column 4 fills the row so every Browse button aligns. */
+.home-col-stack > :last-child {
+  flex: 1;
+}
+
+/* ── Brand cards (Indexes, Rules & Articles, Wiki & Community) ── */
+.home-brand-card {
+  --clr-ns: var(--clr-brand);
+}
+.home-index-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-index-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 4px 6px;
+  border-radius: var(--radius);
+  color: var(--clr-text);
+  text-decoration: none;
+  transition:
+    background 0.12s ease,
+    transform 0.1s ease;
+}
+.home-index-row:hover {
+  background: color-mix(in srgb, var(--clr-ns) 6%, transparent);
+  transform: translateX(2px);
+  text-decoration: none;
+}
+.home-index-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 0.5px solid var(--clr-border);
+  background: color-mix(in srgb, var(--clr-ns) 10%, var(--clr-surface));
+  color: var(--clr-ns);
+}
+.home-index-icon svg {
+  width: 13px;
+  height: 13px;
+}
+.home-index-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.home-index-name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  line-height: 1.15;
+  color: var(--clr-ns);
+}
+.home-index-desc {
+  font-size: var(--fs-xs);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--clr-muted);
+}
+
+/* ── Rules & Articles topic directory ───────────────────── */
+.home-topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px var(--sp-4);
+}
+.home-topic {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 6px;
+  min-width: 0;
+}
+.home-topic-name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  line-height: 1.2;
+  color: var(--clr-brand);
+  text-decoration: none;
+}
+.home-topic-name:hover {
+  text-decoration: underline;
+}
+.home-topic-systems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  margin-top: 2px;
+}
+.home-topic-system {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--clr-ns, var(--clr-muted));
+  text-decoration: none;
+}
+.home-topic-system:hover {
+  text-decoration: underline;
+}
+
+/* ── Directory split below the grid ─────────────────────── */
+.home-split {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .home-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .home-topics {
+    grid-template-columns: 1fr;
+  }
+}

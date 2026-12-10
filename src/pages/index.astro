@@ -1,14 +1,22 @@
 ---
-import { url } from "@/lib/url";
 import WikiPage from '@/layouts/WikiPage.astro';
 import IntroCard from '@/components/IntroCard.astro';
 import StoreBar from '@/components/StoreBar.astro';
 import RefCard from '@/components/RefCard.astro';
-import ResourceCard from '@/components/ResourceCard.astro';
+import HomeIndexBox from '@/components/HomeIndexBox.astro';
+import HomeTopicDirectory from '@/components/HomeTopicDirectory.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { isPrestigeClass } from '@/lib/classProgression';
 import { resolveEntries } from '@/lib/resolveEntries';
 import { SYSTEMS } from '@/config/site';
+import { CHANGELOG_ENTRIES } from '@/data/changelog';
+import {
+  buildHomeTopics,
+  formatChangelogDate,
+  HOME_INDEX_BOX,
+  HOME_WIKI_BOX,
+} from '@/lib/homeDirectory';
+import '@/styles/home-directory.css';
 import { getImage } from 'astro:assets';
 import heroBg from '@/assets/hero-bg.webp';
 import heroBgNight from '@/assets/hero-bg-dark-night.webp';
@@ -29,7 +37,7 @@ const [heroLight, heroNight, heroParchment] = await Promise.all(
   )
 );
 
-const { sphereMap, classMap, bookMetaMap } = await resolveEntries();
+const { sphereMap, classMap, articleMap, bookMetaMap } = await resolveEntries();
 
 const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 const EXCLUDED = new Set([...CORE_BOOK_SLUGS, 'unknown-source']);
@@ -45,6 +53,14 @@ const systemData = Object.keys(SYSTEMS).map(id => ({
     .filter((c) => c.system === id && !isPrestigeClass(c))
     .sort((a, b) => a.name.localeCompare(b.name)),
 }));
+const mainSystems = systemData.filter(({ id }) => id !== 'champions');
+const champions = systemData.find(({ id }) => id === 'champions');
+
+const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
+const latestChange = CHANGELOG_ENTRIES[0];
+const wikiSubtitle = latestChange
+  ? `Updated ${formatChangelogDate(latestChange.date)}`
+  : 'Site & community';
 ---
 <WikiPage
   title="Home — Spheres Wiki"
@@ -102,34 +118,19 @@ const systemData = Object.keys(SYSTEMS).map(id => ({
 
   <SectionHeading label="Quick Reference — All Spheres" />
 
-  <div class="ref-grid">
-    {systemData.map(({ id, spheres, classes }) => (
-      <RefCard system={id} spheres={id === 'champions' ? [] : spheres} classes={classes} />
+  <div class="ref-grid home-ref-grid">
+    {mainSystems.map(({ id, spheres, classes }) => (
+      <RefCard system={id} spheres={spheres} classes={classes} />
     ))}
+    <div class="home-col-stack">
+      {champions && <RefCard system="champions" spheres={[]} classes={champions.classes} />}
+      <HomeIndexBox box={HOME_INDEX_BOX} subtitle="All systems" />
+    </div>
   </div>
 
-  <div class="resources-row">
-    <ResourceCard name="Archetypes Index" description="PF1e crossover archetypes" href={url("/archetypes/")}>
-      <svg slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3"/><path d="M5 8h6M5 10.5h6M5 6h3"/>
-      </svg>
-    </ResourceCard>
-    <ResourceCard name="Tags Index" description="Browse all content tags" href={url("/tags/")}>
-      <svg slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M2 2h5.5l6.5 6.5-5.5 5.5L2 7.5V2z"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/>
-      </svg>
-    </ResourceCard>
-    <ResourceCard name="Feats Index" description="Browse all feats" href={url("/feats/")}>
-      <svg slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="8 1.5 10 6 15 6.5 11 10 12 15 8 12.5 4 15 5 10 1 6.5 6 6 8 1.5"/>
-      </svg>
-    </ResourceCard>
-    <ResourceCard name="Community Resources" description="Discords, forums & tools" href={url("/community-resources/")}>
-      <svg slot="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="5.5" cy="5.5" r="2.5"/><path d="M1.5 13c0-2.5 2-4 4-4s4 1.5 4 4"/>
-        <circle cx="11" cy="4.5" r="2"/><path d="M8.5 13c0-2 1.5-3.5 3-3.5s3 1.5 3 3.5"/>
-      </svg>
-    </ResourceCard>
+  <div class="home-split">
+    <HomeTopicDirectory topics={homeTopics} />
+    <HomeIndexBox box={HOME_WIKI_BOX} subtitle={wikiSubtitle} />
   </div>
 
   <StoreBar latestBooks={latestBooks} coreBooks={coreBooks} />
