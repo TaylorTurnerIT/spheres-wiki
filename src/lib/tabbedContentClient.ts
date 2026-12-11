@@ -4,6 +4,8 @@
  * and View Transition teardown.
  */
 
+import { applyDomPreferenceFilters } from "@/lib/preferencesDomClient";
+
 let cleanupTabsPage = () => {};
 let initializedContainers: HTMLElement[] = [];
 let activeTabsController: AbortController | null = null;
@@ -31,6 +33,7 @@ function createTabHydrator(signal: AbortSignal) {
     if (!source) {
       targetPanel.appendChild(contentTemplate.content.cloneNode(true));
       contentTemplate.remove();
+      applyDomPreferenceFilters();
       return Promise.resolve();
     }
 
@@ -50,6 +53,7 @@ function createTabHydrator(signal: AbortSignal) {
           anchor.remove();
         }
         contentTemplate.remove();
+        applyDomPreferenceFilters();
       })
       .catch((error) => {
         contentLoads.delete(targetPanel);

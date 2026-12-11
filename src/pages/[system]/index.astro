@@ -8,17 +8,22 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import ClassRoster from '@/components/ClassRoster.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { isPrestigeClass } from '@/lib/classProgression';
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from '@/lib/contentPreferences';
 import { getSystemPaths, resolveSystem } from '@/lib/systems';
-import type { SphereEntry, ClassEntry } from '@/lib/types';
+import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
 
 interface Props {
   spheres: SphereEntry[];
   classes: ClassEntry[];
   prestigeClasses: ClassEntry[];
+  bookMetaMap: Map<string, BookMeta>;
 }
 
 export async function getStaticPaths() {
-  const { sphereMap, classMap } = await resolveEntries();
+  const { sphereMap, classMap, bookMetaMap } = await resolveEntries();
 
   const paths = [];
 
@@ -37,7 +42,7 @@ export async function getStaticPaths() {
 
     paths.push({
       params: { system },
-      props: { spheres, classes, prestigeClasses },
+      props: { spheres, classes, prestigeClasses, bookMetaMap },
     });
   }
 
@@ -45,7 +50,15 @@ export async function getStaticPaths() {
 }
 
 const system = Astro.params.system as 'power' | 'might' | 'guile' | 'champions';
-const { spheres, classes, prestigeClasses } = Astro.props;
+const { spheres, classes, prestigeClasses, bookMetaMap } = Astro.props;
+const sphereItems = spheres.map((s) => ({
+  id: s.id,
+  name: s.name,
+  icon: s.icon,
+  provenance: compactProvenance(
+    classifyEntryProvenance(bookMetaMap.get(s.sourceBook), s.edition, s.system),
+  ),
+}));
 
 const sysConfig = resolveSystem(system)!;
 
@@ -157,10 +170,10 @@ const systemQuickLinks = quickLinksBySystem[system];
   </div>
   <hr class="page-title-rule" />
 
-  {spheres.length > 0 && (
+  {sphereItems.length > 0 && (
     <>
       <SectionHeading level="eyebrow" label={sysConfig.subtitle} />
-      <SphereBadgeGrid spheres={spheres} system={system} style={system !== 'power' ? 'margin-bottom: 24px;' : undefined} />
+      <SphereBadgeGrid spheres={sphereItems} system={system} style={system !== 'power' ? 'margin-bottom: 24px;' : undefined} />
     </>
   )}
 
@@ -174,7 +187,7 @@ const systemQuickLinks = quickLinksBySystem[system];
             {powerTierGroups.map(group => (
               <div class="class-tier-group">
                 <div class="class-tier-label">{group.label}</div>
-                <ClassRoster system={system} classes={group.classes} />
+                <ClassRoster system={system} classes={group.classes} provenanceBooks={bookMetaMap} />
               </div>
             ))}
           </div>
@@ -187,7 +200,7 @@ const systemQuickLinks = quickLinksBySystem[system];
           <div class="class-lists">
             <div class="class-tier-group">
               <div class="class-tier-label">Classes</div>
-              <ClassRoster system={system} classes={classes} />
+              <ClassRoster system={system} classes={classes} provenanceBooks={bookMetaMap} />
             </div>
           </div>
         </>
@@ -198,7 +211,7 @@ const systemQuickLinks = quickLinksBySystem[system];
           <SectionHeading level="eyebrow" label="Prestige Classes" />
           <div class="class-lists">
             <div class="class-tier-group">
-              <ClassRoster system={system} classes={prestigeClasses} />
+              <ClassRoster system={system} classes={prestigeClasses} provenanceBooks={bookMetaMap} />
             </div>
           </div>
         </div>

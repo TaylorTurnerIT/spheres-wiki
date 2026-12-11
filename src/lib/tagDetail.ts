@@ -1,7 +1,7 @@
 import { SYSTEMS } from "@/config/site";
 import {
   type ContentProvenance,
-  classifyBookProvenance,
+  classifyEntryProvenance,
 } from "@/lib/contentPreferences";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getFeatUrl } from "@/lib/featCategories";
@@ -130,7 +130,11 @@ function rowsFor(
         sphereName:
           sphere?.name ?? sphereId ?? FALLBACK_SPHERE_LABEL[entryType],
         sourceBook: entry.sourceBook,
-        provenance: classifyBookProvenance(bookMetaMap.get(entry.sourceBook)),
+        provenance: classifyEntryProvenance(
+          bookMetaMap.get(entry.sourceBook),
+          entry.edition,
+          entry.system,
+        ),
         tags: entry.tags,
         tier: entry.tier,
         badges: badges(entry).filter((id) => id !== tagId),

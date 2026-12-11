@@ -2,6 +2,10 @@ import { SYSTEMS } from "@/config/site";
 import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import { isPrestigeClass } from "@/lib/classProgression";
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import { systemCssKey } from "@/lib/systems";
 import type {
   ArticleEntry,
@@ -33,6 +37,7 @@ export interface PageIndexEntry {
   href: string;
   sourceBook: string;
   bookTitle: string;
+  provenance?: string;
   searchText: string;
 }
 
@@ -180,6 +185,13 @@ function toArticleIndexEntry(
     getCanonicalArticleHref(system, article.id) ??
     `/${system}/articles/${article.id}/`;
   const bookTitle = resolveBookTitle(article.sourceBook, bookMetaMap);
+  const provenance = compactProvenance(
+    classifyEntryProvenance(
+      bookMetaMap.get(article.sourceBook),
+      article.edition,
+      system,
+    ),
+  );
 
   return {
     id: article.id,
@@ -192,6 +204,7 @@ function toArticleIndexEntry(
     href,
     sourceBook: article.sourceBook,
     bookTitle,
+    ...(provenance ? { provenance } : {}),
     searchText: buildSearchText(
       article.name,
       bookTitle,
@@ -209,6 +222,13 @@ function toPrestigeIndexEntry(
   const topicId: PageTopicId = "prestige-classes";
   const topicLabel = TOPIC_LABELS.get(topicId) ?? "Prestige Classes";
   const bookTitle = resolveBookTitle(cls.sourceBook, bookMetaMap);
+  const provenance = compactProvenance(
+    classifyEntryProvenance(
+      bookMetaMap.get(cls.sourceBook),
+      cls.edition,
+      cls.system,
+    ),
+  );
 
   return {
     id: cls.id,
@@ -221,6 +241,7 @@ function toPrestigeIndexEntry(
     href: `/${cls.system}/classes/${cls.id}/`,
     sourceBook: cls.sourceBook,
     bookTitle,
+    ...(provenance ? { provenance } : {}),
     searchText: buildSearchText(
       cls.name,
       bookTitle,

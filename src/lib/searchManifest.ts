@@ -2,13 +2,14 @@ import { SYSTEMS } from "@/config/site";
 import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import {
   type ContentProvenance,
-  classifyBookProvenance,
+  classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
 import { getFeatUrl } from "@/lib/featCategories";
 import { resolveEntries } from "@/lib/resolveEntries";
 import { systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
+import type { PowerEdition } from "@/lib/types";
 import { url } from "@/lib/url";
 
 export type ManifestEntry = {
@@ -26,7 +27,9 @@ export type ManifestEntry = {
 
 type ManifestMaps = Awaited<ReturnType<typeof resolveEntries>>;
 
-function add<T extends { sourceBook?: string }>(
+function add<
+  T extends { sourceBook?: string; edition?: PowerEdition; system?: string },
+>(
   manifest: ManifestEntry[],
   entries: Iterable<T>,
   build: (entry: T, maps: ManifestMaps) => ManifestEntry | null,
@@ -36,8 +39,10 @@ function add<T extends { sourceBook?: string }>(
     const item = build(entry, maps);
     if (!item) continue;
     const provenance = compactProvenance(
-      classifyBookProvenance(
+      classifyEntryProvenance(
         entry.sourceBook ? maps.bookMetaMap.get(entry.sourceBook) : undefined,
+        entry.edition,
+        entry.system,
       ),
     );
     if (provenance) item.provenance = provenance;

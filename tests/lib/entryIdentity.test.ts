@@ -109,4 +109,167 @@ describe("assignSystemUniqueIds", () => {
       assigned.find((record) => record.sourceBook === "new-book")?.entry.id,
     ).toBe("ability-nb-2");
   });
+
+  it("never lets an older 2014 original-edition book steal canonical IDs from 2019 ultimate-spheres-of-power", () => {
+    const assigned = assignSystemUniqueIds([
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 0,
+        edition: "original",
+        entry: { type: "sphere", id: "alteration", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 1,
+        edition: "original",
+        entry: { type: "talent", id: "destructive-blast", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 2,
+        edition: "original",
+        entry: { type: "class", id: "incanter", system: "power" },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 0,
+        edition: "ultimate",
+        entry: { type: "sphere", id: "alteration", system: "power" },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 1,
+        edition: "ultimate",
+        entry: { type: "talent", id: "destructive-blast", system: "power" },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 2,
+        edition: "ultimate",
+        entry: { type: "class", id: "incanter", system: "power" },
+      },
+    ]);
+
+    const idOf = (book: string, type: string) =>
+      assigned.find((r) => r.sourceBook === book && r.entry.type === type)
+        ?.entry.id;
+
+    expect(idOf("ultimate-spheres-of-power", "sphere")).toBe("alteration");
+    expect(idOf("ultimate-spheres-of-power", "talent")).toBe(
+      "destructive-blast",
+    );
+    expect(idOf("ultimate-spheres-of-power", "class")).toBe("incanter");
+
+    expect(idOf("spheres-of-power", "sphere")).toBe("alteration-sop");
+    expect(idOf("spheres-of-power", "talent")).toBe("destructive-blast-sop");
+    expect(idOf("spheres-of-power", "class")).toBe("incanter-sop");
+  });
+
+  it("rewrites sphere and class relationships preferring matching sourceBook or edition", () => {
+    type RelEntry = {
+      type: string;
+      id: string;
+      system?: string;
+      sphere?: string;
+      className?: string;
+      edition?: "ultimate" | "original";
+    };
+
+    const assigned = assignSystemUniqueIds<RelEntry>([
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 0,
+        edition: "original",
+        entry: { type: "sphere", id: "alteration", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 1,
+        edition: "original",
+        entry: {
+          type: "talent",
+          id: "blank-form",
+          system: "power",
+          sphere: "alteration",
+        },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 0,
+        edition: "ultimate",
+        entry: { type: "sphere", id: "alteration", system: "power" },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 1,
+        edition: "ultimate",
+        entry: {
+          type: "talent",
+          id: "blank-form",
+          system: "power",
+          sphere: "alteration",
+        },
+      },
+      {
+        sourceBook: "legacy-handbook",
+        sourceBookTitle: "Legacy Handbook",
+        publishedDate: "2015-05-01",
+        sourceIndex: 0,
+        edition: "original",
+        entry: {
+          type: "talent",
+          id: "old-shape",
+          system: "power",
+          sphere: "alteration",
+        },
+      },
+      {
+        sourceBook: "shared-handbook",
+        sourceBookTitle: "Shared Handbook",
+        publishedDate: "2018-01-01",
+        sourceIndex: 0,
+        entry: {
+          type: "talent",
+          id: "shared-shape",
+          system: "power",
+          sphere: "alteration",
+        },
+      },
+    ]);
+
+    const sphereOf = (book: string, originalId: string) =>
+      assigned.find(
+        (r) =>
+          r.sourceBook === book &&
+          r.entry.type === "talent" &&
+          r.originalId === originalId,
+      )?.entry.sphere;
+
+    expect(sphereOf("ultimate-spheres-of-power", "blank-form")).toBe(
+      "alteration",
+    );
+    expect(sphereOf("spheres-of-power", "blank-form")).toBe("alteration-sop");
+    expect(sphereOf("legacy-handbook", "old-shape")).toBe("alteration-sop");
+    expect(sphereOf("shared-handbook", "shared-shape")).toBe("alteration");
+  });
 });

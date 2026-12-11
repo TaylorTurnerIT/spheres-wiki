@@ -129,4 +129,21 @@ describe("_book.yaml validation", () => {
       expect.fail(`Invalid coverImage in:\n  ${violations.join("\n  ")}`);
     }
   });
+
+  it("optional edition field is either 'ultimate' or 'original'", () => {
+    const violations: string[] = [];
+    for (const book of sourceBooks) {
+      const edition = loadBookYaml(book)?.edition;
+      if (
+        edition !== undefined &&
+        edition !== "ultimate" &&
+        edition !== "original"
+      ) {
+        violations.push(`${book}: edition="${String(edition)}"`);
+      }
+    }
+    if (violations.length > 0) {
+      expect.fail(`Invalid edition in:\n  ${violations.join("\n  ")}`);
+    }
+  });
 });

@@ -14,7 +14,7 @@
 import { SYSTEMS } from "@/config/site";
 import {
   type ContentProvenance,
-  classifyBookProvenance,
+  classifyEntryProvenance,
 } from "@/lib/contentPreferences";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getCanonicalFeatCategory, getFeatUrl } from "@/lib/featCategories";
@@ -166,7 +166,11 @@ function featToBrowseRow(
     sourceBook: feat.sourceBook,
     sourceBookTitle:
       maps.bookMetaMap.get(feat.sourceBook)?.title ?? feat.sourceBook,
-    provenance: classifyBookProvenance(maps.bookMetaMap.get(feat.sourceBook)),
+    provenance: classifyEntryProvenance(
+      maps.bookMetaMap.get(feat.sourceBook),
+      feat.edition,
+      feat.system,
+    ),
     tags: buildOrderedTagIds(feat, maps.bookMetaMap, maps.tagMap, {
       showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"),
     }),

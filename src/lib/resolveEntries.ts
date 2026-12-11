@@ -23,6 +23,7 @@ import type {
   DrawbackEntry,
   EntryKey,
   FeatEntry,
+  PowerEdition,
   ResolvedMaps,
   SphereEntry,
   TagEntry,
@@ -189,6 +190,15 @@ export function buildTagMap(
   return tagMap;
 }
 
+function effectivePowerEdition(
+  system: string | undefined,
+  entryEdition: PowerEdition | undefined,
+  bookEdition: PowerEdition | undefined,
+): PowerEdition | undefined {
+  if (system !== "power") return undefined;
+  return entryEdition ?? bookEdition;
+}
+
 /**
  * Pure function for unit tests — no Astro runtime required.
  * Books sorted by publishedDate ascending before processing.
@@ -198,6 +208,7 @@ export function buildResolvedMaps(
     slug: string;
     publishedDate: string;
     sourceBookTitle?: string;
+    edition?: PowerEdition;
     entries: AnyEntry[];
   }>,
 ): ResolvedMaps {
@@ -209,6 +220,11 @@ export function buildResolvedMaps(
         sourceBookTitle: book.sourceBookTitle,
         publishedDate: book.publishedDate,
         sourceIndex,
+        edition: effectivePowerEdition(
+          entry.system,
+          entry.edition,
+          book.edition,
+        ),
         entry,
       })),
   );
@@ -333,6 +349,21 @@ function stringField(...values: unknown[]): string | undefined {
   return undefined;
 }
 
+function entryWithSource(
+  merged: Record<string, unknown>,
+  slug: string,
+  type: string,
+  body: string | undefined,
+): Record<string, unknown> {
+  const withPrereq =
+    (type === "talent" || type === "feat") && hasEntryPrerequisites(body);
+  return {
+    ...merged,
+    sourceBook: slug,
+    ...(withPrereq ? { hasPrerequisites: true } : {}),
+  };
+}
+
 function normalizeBookEntry(
   slug: string,
   meta: BookMeta | undefined,
@@ -352,14 +383,7 @@ function normalizeBookEntry(
   // Path-derived identity is authoritative. Legacy frontmatter can still
   // provide fields absent from the path, and book metadata supplies the
   // system only for legacy layouts without a system directory.
-  const withSource = {
-    ...merged,
-    sourceBook: slug,
-    ...((type === "talent" || type === "feat") &&
-    hasEntryPrerequisites(collectionEntry.body)
-      ? { hasPrerequisites: true }
-      : {}),
-  };
+  const withSource = entryWithSource(merged, slug, type, collectionEntry.body);
 
   if (type === "tag") {
     return {
@@ -369,6 +393,7 @@ function normalizeBookEntry(
     };
   }
 
+  const contentEntry = withSource as AnyEntry;
   return {
     kind: "content",
     record: {
@@ -376,7 +401,12 @@ function normalizeBookEntry(
       sourceBookTitle: meta?.title,
       publishedDate,
       sourceIndex,
-      entry: withSource as AnyEntry,
+      edition: effectivePowerEdition(
+        contentEntry.system,
+        contentEntry.edition,
+        meta?.edition,
+      ),
+      entry: contentEntry,
       collEntry: collectionEntry,
     },
   };

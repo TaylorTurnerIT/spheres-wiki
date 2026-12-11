@@ -78,6 +78,7 @@ const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...coll
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
+  entryEdition={trait.edition}
   Content={TraitContent}
   prerequisites={trait.requires}
   pagefindFilters={["type:class-trait", searchFilter]}

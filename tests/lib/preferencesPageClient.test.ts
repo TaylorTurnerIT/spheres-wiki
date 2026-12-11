@@ -59,6 +59,7 @@ describe("preferencesPageClient (#90, #109)", () => {
   beforeEach(() => {
     localStorage.clear();
     delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.powerEdition;
     document.documentElement.style.removeProperty("--content-scale");
     mountPreferencesDom();
   });
@@ -67,6 +68,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     cleanup();
     localStorage.clear();
     delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.powerEdition;
     document.documentElement.style.removeProperty("--content-scale");
     document.body.innerHTML = "";
   });
@@ -96,6 +98,7 @@ describe("preferencesPageClient (#90, #109)", () => {
 
   it("toggles Spheres of Power edition and April Fools preference", () => {
     cleanup = initPreferencesPage();
+    expect(document.documentElement.dataset.powerEdition).toBe("ultimate");
 
     const orig = q<HTMLInputElement>(
       'input[name="pref-power-edition"][value="original"]',
@@ -103,6 +106,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     orig.checked = true;
     orig.dispatchEvent(new Event("change"));
     expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBe("original");
+    expect(document.documentElement.dataset.powerEdition).toBe("original");
 
     const ult = q<HTMLInputElement>(
       'input[name="pref-power-edition"][value="ultimate"]',
@@ -110,6 +114,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     ult.checked = true;
     ult.dispatchEvent(new Event("change"));
     expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
+    expect(document.documentElement.dataset.powerEdition).toBe("ultimate");
 
     const april = q<HTMLInputElement>("#pref-show-april-fools");
     april.checked = false;
@@ -266,12 +271,14 @@ describe("preferencesPageClient (#90, #109)", () => {
 
     cleanup = initPreferencesPage();
     expect(q<HTMLElement>("#pref-scale-value").textContent).toBe("120%");
+    expect(document.documentElement.dataset.powerEdition).toBe("original");
 
     q<HTMLButtonElement>("#resetPrefsBtn").click();
 
     expect(localStorage.getItem(PREF_KEYS.hiddenPublishers)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
+    expect(document.documentElement.dataset.powerEdition).toBe("ultimate");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
     expect(localStorage.getItem("pref:power-third-party")).toBeNull();
     expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-parchment");
