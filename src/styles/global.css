@@ -3720,6 +3720,78 @@ a.talent-tag:hover {
   font-size: calc(clamp(1.75rem, 4.2vw, 2.25rem) * var(--content-scale));
   line-height: 1.15;
 }
+/* ── Article edition switcher ────────────────────────────── */
+.article-edition-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-2);
+}
+.article-edition-switcher {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+}
+.article-edition-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.5rem;
+  min-height: 28px;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: var(--fs-3xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clr-ns, var(--clr-active));
+}
+a.article-edition-pill:hover {
+  background: color-mix(
+    in srgb,
+    var(--clr-ns, var(--clr-active)) 10%,
+    transparent
+  );
+  text-decoration: none;
+}
+.article-edition-pill[aria-current="page"] {
+  background: var(--clr-ns, var(--clr-active));
+  color: var(--clr-bg);
+}
+/* Hidden by default. The head script sets data-power-edition before first
+   paint, so the notice never flashes. */
+.article-edition-mismatch {
+  display: none;
+  margin: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border-left: 3px solid var(--clr-ns, var(--clr-active));
+  background: var(--clr-bg);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+}
+.article-edition-mismatch a {
+  font-weight: 600;
+  color: var(--clr-ns, var(--clr-active));
+  text-decoration: underline;
+}
+:root[data-power-edition="original"]
+  .article-edition-mismatch[data-article-edition="ultimate"],
+:root[data-power-edition="ultimate"]
+  .article-edition-mismatch[data-article-edition="original"] {
+  display: block;
+}
+@media (pointer: coarse) {
+  .article-edition-pill {
+    min-height: 44px;
+  }
+}
+
 /* Markdown headings carry no class; component headings keep their own size. */
 .article-content .content-body :is(h1, h2, h3, h4, h5, h6):not([class]) {
   line-height: 1.25;
