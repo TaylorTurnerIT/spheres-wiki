@@ -1,4 +1,5 @@
 ---
+import { canonicalSphereId } from '@/lib/entryIdentity';
 import { sphereIcons, vectorSphereIcons } from '@/lib/sphereIconAssets';
 
 interface Props {
@@ -8,8 +9,13 @@ interface Props {
 }
 const { icon, class: className, loading = 'lazy' } = Astro.props;
 const key = icon.replaceAll('_', '-');
-const image = sphereIcons[key];
-const vector = vectorSphereIcons.includes(key) ? key : 'fallback';
+const canonicalKey = canonicalSphereId(key);
+const image = sphereIcons[key] ?? sphereIcons[canonicalKey];
+const vector = vectorSphereIcons.includes(key)
+  ? key
+  : vectorSphereIcons.includes(canonicalKey)
+    ? canonicalKey
+    : 'fallback';
 ---
 {image ? (
   <span class:list={['si', 'sphere-icon', className]} aria-hidden="true" style={`--sphere-image-size: ${image.inset ? '88.8888889%' : '100%'}`}>

@@ -685,4 +685,44 @@ describe("buildOrderedTagIds — edge cases", () => {
       [],
     );
   });
+
+  it("maps suffixed Original sphere references to canonical un-suffixed sphere tags", () => {
+    const origTalent: AnyEntry = {
+      type: "talent",
+      id: "size-change-sop",
+      system: "power",
+      sphere: "alteration-sop",
+      canonicalSphere: "alteration",
+      tier: "basic",
+      name: "Size Change",
+      sourceBook: "drop-dead",
+      edition: "original",
+      tags: [],
+    };
+    const origDualFeat: AnyEntry = {
+      type: "feat",
+      id: "grave-shift-sop",
+      system: "power",
+      sphere: "alteration-sop",
+      dualSphere: "death-sop",
+      name: "Grave Shift",
+      sourceBook: "drop-dead",
+      edition: "original",
+      tags: [],
+    };
+
+    const talentTags = buildOrderedTagIds(origTalent, bookMetaMap, tagMap, {
+      showHidden: true,
+    });
+    expect(talentTags).toContain("alteration-sphere");
+    expect(talentTags).not.toContain("alteration-sop-sphere");
+
+    const featTags = buildOrderedTagIds(origDualFeat, bookMetaMap, tagMap, {
+      showHidden: true,
+    });
+    expect(featTags).toContain("alteration-sphere");
+    expect(featTags).toContain("death-sphere");
+    expect(featTags).not.toContain("alteration-sop-sphere");
+    expect(featTags).not.toContain("death-sop-sphere");
+  });
 });
