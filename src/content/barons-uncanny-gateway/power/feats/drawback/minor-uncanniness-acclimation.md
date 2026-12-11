@@ -3,7 +3,6 @@ id: minor-uncanniness-acclimation
 name: Minor Uncanniness Acclimation
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Ignore strain from 0-spell-point magic sphere effects and gain +2 Will saves until your next turn when creating them."
 ---

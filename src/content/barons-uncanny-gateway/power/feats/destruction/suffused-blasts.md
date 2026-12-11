@@ -2,7 +2,7 @@
 id: "suffused-blasts"
 name: "Suffused Blasts"
 sphere: destruction
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Sicken opposite-alignment targets damaged by qualifying aligned destructive blasts and combine Paradigm Blast and Smiting Blast damage types."
 ---

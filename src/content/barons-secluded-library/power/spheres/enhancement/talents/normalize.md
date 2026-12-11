@@ -2,7 +2,7 @@
 id: "normalize"
 name: "Normalize"
 tier: advanced
-tags: ["enhance", "sm"]
+tags: ["enhance"]
 ---
 
 **Prerequisites:** Enhancement Sphere

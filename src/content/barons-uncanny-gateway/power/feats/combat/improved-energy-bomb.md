@@ -2,8 +2,7 @@
 id: improved-energy-bomb
 name: Improved Energy Bomb
 sphere: destruction
-tags:
-  - sm
+tags: []
 tier: feat
 summary: "Increase energy bomb splash radius and throw bombs as part of instilling them with a standard or full-round action."
 ---

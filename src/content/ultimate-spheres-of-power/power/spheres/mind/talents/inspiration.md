@@ -2,7 +2,7 @@
 id: "inspiration"
 name: "Inspiration"
 tier: basic
-tags: ["charm", "extraordinary"]
+tags: ["charm"]
 ---
 
 You inspire competence in the target.

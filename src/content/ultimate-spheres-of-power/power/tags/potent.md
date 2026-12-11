@@ -1,6 +1,0 @@
----
-id: "potent"
-label: "Potent"
-priority: 0
-description: "A mechanical descriptor identifying this as a potent effect or talent."
----

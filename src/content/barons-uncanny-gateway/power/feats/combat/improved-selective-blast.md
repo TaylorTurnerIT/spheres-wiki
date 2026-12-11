@@ -2,8 +2,7 @@
 id: improved-selective-blast
 name: Improved Selective Blast
 sphere: destruction
-tags:
-  - sm
+tags: []
 tier: feat
 summary: "Exempt any number of creatures from selective blast and filter exemptions by Protection glyph parameters."
 ---

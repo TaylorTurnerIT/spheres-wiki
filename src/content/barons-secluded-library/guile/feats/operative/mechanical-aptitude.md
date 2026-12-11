@@ -3,7 +3,6 @@ id: mechanical-aptitude
 name: Mechanical Aptitude
 tags:
   - operative
-  - sm
 sphere: study
 tier: feat
 summary: "Begin technology-focused theories with a notion and gain mechanical breakthroughs for skill checks, combat maneuvers, and hardness bypass."

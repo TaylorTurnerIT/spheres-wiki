@@ -2,7 +2,7 @@
 id: "adaptation"
 name: "Adaptation"
 tier: advanced
-tags: ["aegis", "extraordinary"]
+tags: ["aegis"]
 ---
 
 **Prerequisites:** Protection sphere (Energy Resistance (aegis, ward)), caster level 10th.

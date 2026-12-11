@@ -3,7 +3,6 @@ id: mental-metamagic
 name: Mental Metamagic
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Expend mental focus to ignore a metamagic casting time increase or reduce one metamagic spell point cost by 1."
 ---

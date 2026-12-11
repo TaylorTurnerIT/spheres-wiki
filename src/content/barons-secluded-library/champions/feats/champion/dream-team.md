@@ -3,7 +3,6 @@ id: dream-team
 name: Dream Team
 tags:
   - champion
-  - sm
 tier: feat
 summary: "Summon magical simulacra known as dream retainers into your dreamspace using authorizations."
 ---

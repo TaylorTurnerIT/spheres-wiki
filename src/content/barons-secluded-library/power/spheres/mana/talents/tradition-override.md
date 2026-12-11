@@ -2,7 +2,7 @@
 id: "tradition-override"
 name: "Tradition Override"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Mana Sphere (Gift of Knowledge (manipulation))

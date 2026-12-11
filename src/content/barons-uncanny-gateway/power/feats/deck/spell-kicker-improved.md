@@ -4,7 +4,6 @@ name: Spell Kicker, Improved
 tags:
   - deck
   - drawback
-  - sm
 tier: feat
 summary: "Select up to three kicker effects for each card or charge instead of one."
 ---

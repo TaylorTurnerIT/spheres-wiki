@@ -3,7 +3,6 @@ id: "commander"
 name: Commander
 tier: advanced
 tags:
-  - trade
   - utility
 ---
 

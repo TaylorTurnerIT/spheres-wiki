@@ -2,7 +2,7 @@
 id: "exorcism"
 name: "Exorcism"
 tier: basic
-tags: ["supernatural", "word"]
+tags: ["word"]
 ---
 
 As a standard action, you may spend a spell point to place this word on a target suffering from a mind-affecting, curse, or possession effect and attempt a magic skill check.

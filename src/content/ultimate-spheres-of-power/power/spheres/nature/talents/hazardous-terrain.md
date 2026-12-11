@@ -2,7 +2,7 @@
 id: "hazardous-terrain"
 name: "Hazardous Terrain"
 tier: basic
-tags: ["geomancing", "ground"]
+tags: ["geomancing"]
 ---
 
 You know how to make many of your geomancing abilities particularly dangerous.

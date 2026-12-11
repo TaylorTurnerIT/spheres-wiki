@@ -3,7 +3,7 @@ id: "projected-presence"
 name: "Projected Presence"
 sphere: illusion
 dualSphere: divination
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Make viewing sensors take illusion forms that move and create sensations like your illusions."
 ---

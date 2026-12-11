@@ -2,7 +2,7 @@
 id: "disrupt-focus"
 name: "Disrupt Focus"
 tier: basic
-tags: ["apply", "charm"]
+tags: ["charm"]
 ---
 
 You can make it harder for a target to concentrate on using their magic.

@@ -4,7 +4,6 @@ name: Rampant Consumption
 tags:
   - combat
   - practitioner
-  - sm
 tier: feat
 summary: "Use Forbidden Consumption Technique additional times when performing a technique, scaling with base attack bonus."
 ---

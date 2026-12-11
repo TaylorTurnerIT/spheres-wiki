@@ -3,7 +3,6 @@ id: distributed-strain
 name: Distributed Strain
 sphere: war
 tags:
-  - sm
   - squadron
 tier: feat
 summary: "Allow willing squadron members to take strain damage for another squadron member."

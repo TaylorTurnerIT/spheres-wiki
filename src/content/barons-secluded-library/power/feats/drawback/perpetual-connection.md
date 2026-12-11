@@ -4,7 +4,6 @@ name: Perpetual Connection
 sphere: communication
 tags:
   - drawback
-  - sm
   - squadron
 tier: feat
 summary: "Choose a permanent squadron member who does not count against your limit and can receive solo Squadron feat effects without resource costs."

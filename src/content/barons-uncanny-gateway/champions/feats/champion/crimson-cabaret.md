@@ -3,7 +3,6 @@ id: crimson-cabaret
 name: Crimson Cabaret
 tags:
   - champion
-  - sm
 tier: feat
 summary: "Gain package-specific interactions between Performance sphere abilities and vitae or bloodletting."
 ---

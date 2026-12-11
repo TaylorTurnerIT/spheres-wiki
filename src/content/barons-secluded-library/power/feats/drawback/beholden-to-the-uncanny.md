@@ -3,7 +3,6 @@ id: beholden-to-the-uncanny
 name: Beholden to the Uncanny
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Gain a DC bonus while you have a greater severance and improve No Cost Too Great's caster level bonus if you possess it."
 ---

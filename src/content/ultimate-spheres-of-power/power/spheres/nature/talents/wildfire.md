@@ -2,7 +2,7 @@
 id: "wildfire"
 name: "Wildfire"
 tier: advanced
-tags: ["fire", "supernatural"]
+tags: ["fire"]
 ---
 
 **Prerequisites:** Nature sphere (fire) package, Ranged Geomancy [range] x2, caster level 5th.

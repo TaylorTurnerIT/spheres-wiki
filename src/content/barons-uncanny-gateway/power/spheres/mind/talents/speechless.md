@@ -2,7 +2,7 @@
 id: "speechless"
 name: "Speechless"
 tier: basic
-tags: ["charm", "sm", "utility"]
+tags: ["charm", "utility"]
 ---
 
 You impose a failure to communicate

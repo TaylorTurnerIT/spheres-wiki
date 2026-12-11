@@ -2,7 +2,7 @@
 id: "possession"
 name: "Possession"
 tier: advanced
-tags: ["spell-like"]
+tags: []
 ---
 
 **Prerequisites:** Death sphere (Project Spirit (advanced)), caster level 10th.

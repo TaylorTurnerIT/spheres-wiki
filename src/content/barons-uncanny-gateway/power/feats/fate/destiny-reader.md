@@ -3,7 +3,7 @@ id: "destiny-reader"
 name: "Destiny Reader"
 sphere: fate
 dualSphere: divination
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Discharge motifs to improve Augury or Divine Future and use a word or consecration as part of those effects."
 ---

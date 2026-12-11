@@ -2,7 +2,7 @@
 id: "morphic-weapon"
 name: "Morphic Weapon"
 tier: basic
-tags: ["supernatural"]
+tags: []
 ---
 
 You may add the following traits to your forms:

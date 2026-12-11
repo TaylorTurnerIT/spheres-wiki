@@ -2,7 +2,7 @@
 id: "blast-juggler"
 name: "Blast Juggler"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Cloud or Energy Sphere)

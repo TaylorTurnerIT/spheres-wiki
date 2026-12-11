@@ -2,7 +2,7 @@
 id: "combo-breaker"
 name: "Combo Breaker"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Time Sphere (eject)

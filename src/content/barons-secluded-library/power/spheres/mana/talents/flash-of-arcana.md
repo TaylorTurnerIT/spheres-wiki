@@ -2,7 +2,7 @@
 id: "flash-of-arcana"
 name: "Flash of Arcana"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Mana Sphere

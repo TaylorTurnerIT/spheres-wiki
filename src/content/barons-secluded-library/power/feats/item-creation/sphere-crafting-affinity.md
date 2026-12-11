@@ -3,7 +3,6 @@ id: sphere-crafting-affinity
 name: Sphere Crafting Affinity
 tags:
   - item-creation
-  - sm
 tier: feat
 summary: "Add your level to checks to learn or create techniques or craft magic items using one chosen sphere."
 ---

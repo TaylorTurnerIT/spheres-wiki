@@ -2,7 +2,7 @@
 id: "overclock"
 name: "Overclock"
 tier: advanced
-tags: ["spell-like"]
+tags: []
 ---
 
 **Prerequisites:** Blood sphere (Control Oxygenation (quicken, still)), caster level 18th.
