@@ -96,6 +96,147 @@ export const OLD_CLASS_CONFIGS = {
       level: 1,
     },
   },
+  mageknight: {
+    id: "mageknight",
+    name: "Mageknight",
+    sourceFile: "old-mageknight.txt",
+    primaryBook: "spheres-of-power",
+    casterTier: "low",
+    subtitle: "Gish combat specialist",
+    description:
+      "Essentially a Magic Swordsman, with natural resilience against magical effects and martial techniques powered by Spell Points.",
+  },
+  shifter: {
+    id: "shifter",
+    name: "Shifter",
+    sourceFile: "old-shifter.txt",
+    primaryBook: "spheres-of-power",
+    casterTier: "mid",
+    subtitle: "Alteration specialist",
+    description:
+      "Focuses on the Alteration Sphere, with unmatched ability to take and exploit different forms.",
+  },
+  "soul-weaver": {
+    id: "soul-weaver",
+    name: "Soul Weaver",
+    sourceFile: "old-soul-weaver.txt",
+    primaryBook: "spheres-of-power",
+    casterTier: "high",
+    subtitle: "Life & death specialist",
+    description:
+      "An expert in the use of Life and Death, with a particular emphasis on summoning and bolstering the spirits of the dead.",
+  },
+  symbiat: {
+    id: "symbiat",
+    name: "Symbiat",
+    sourceFile: "old-symbiat.txt",
+    primaryBook: "spheres-of-power",
+    casterTier: "mid",
+    subtitle: "Telekinesis & enhancement specialist",
+    description:
+      "Possessed by a spirit granting control of the Mind and Telekinesis spheres, excelling as a battlefield leader.",
+  },
+  thaumaturge: {
+    id: "thaumaturge",
+    name: "Thaumaturge",
+    sourceFile: "old-thaumaturge.txt",
+    primaryBook: "spheres-of-power",
+    casterTier: "high",
+    subtitle: "Risk & reward caster",
+    description:
+      "A dedicated specialist — knows fewer Magic Talents but can enhance and break the limits of what they focus on.",
+  },
+  wraith: {
+    id: "wraith",
+    name: "Wraith",
+    sourceFile: "old-wraith.txt",
+    primaryBook: "the-wraith",
+    casterTier: "mid",
+    subtitle: "Incorporeal darkness specialist",
+    description:
+      "Excels in a variety of areas thanks to its choice of a Haunt Path and a suite of supernatural Wraith Haunts.",
+    inlineH4FeatureIds: ["wraith-wraith-form-su", "wraith-possession-su"],
+    extraTraitSections: {
+      "haunt paths": {
+        featureId: "wraith-list-of-haunt-paths",
+        featureName: "List of Haunt Paths",
+        level: 1,
+        headingLevel: 3,
+        intro: "The following haunt paths are available to wraiths.",
+      },
+    },
+    allowedSkippedSections: ["appendix"],
+  },
+  bokor: {
+    id: "bokor",
+    name: "Bokor",
+    sourceFile: "old-bokor.txt",
+    primaryBook: "spheres-of-power",
+    casterTier: "none",
+    isPrestige: true,
+    maxLevel: 10,
+    tags: ["prestige"],
+    subtitle: "Vancian & spherecasting hybrid prestige class",
+  },
+  "waking-sleeper": {
+    id: "waking-sleeper",
+    name: "Waking Sleeper",
+    sourceFile: "old-waking-sleeper.txt",
+    primaryBook: "mentalists-handbook",
+    casterTier: "none",
+    isPrestige: true,
+    maxLevel: 5,
+    tags: ["prestige"],
+    subtitle: "Conditioned recall combat prestige class",
+  },
+  "master-of-vagueries": {
+    id: "master-of-vagueries",
+    name: "Master of Vagueries",
+    sourceFile: "old-master-of-vagueries.txt",
+    primaryBook: "city-of-seven-seraphs",
+    casterTier: "none",
+    isPrestige: true,
+    maxLevel: 10,
+    tags: ["prestige"],
+    subtitle: "Shadow & illusion prestige class",
+  },
+  "trinity-angel": {
+    id: "trinity-angel",
+    name: "Trinity Angel",
+    sourceFile: "old-trinity-angel.txt",
+    primaryBook: "city-of-seven-seraphs",
+    casterTier: "none",
+    isPrestige: true,
+    maxLevel: 10,
+    tags: ["prestige"],
+    subtitle: "Crystalline trinity warrior prestige class",
+  },
+  "spheres-archwizard": {
+    id: "spheres-archwizard",
+    name: "Spheres Archwizard",
+    sourceFile: "old-spheres-archwizard.txt",
+    primaryBook: "spheres-of-power-wiki",
+    casterTier: "none",
+    isPrestige: true,
+    maxLevel: 10,
+    tags: ["prestige"],
+    subtitle: "High-level arcane spherecaster prestige class",
+  },
+};
+
+export const REUSED_EXISTING_CLASSES = {
+  "forest-lord": {
+    sourceFile: "old-forest-lord.txt",
+    bookSlug: "woodfaring-adventures",
+    reason:
+      "Verified identical to edition-neutral woodfaring-adventures/power/classes/forest-lord.md",
+  },
+  tempestarii: {
+    sourceFile: "old-tempestarii.txt",
+    bookSlug: "woodfaring-adventures",
+    reason:
+      "Verified identical to edition-neutral woodfaring-adventures/power/classes/tempestarii.md",
+  },
 };
 
 const ALLOWED_SKIPPED_SECTIONS = new Set([
@@ -108,6 +249,7 @@ const CITATION_BOOK_MAP = {
   core: "spheres-of-power",
   "fey hb": "fey-binders-handbook",
   cs: "champions-of-the-spheres",
+  apoc: "spheres-apocrypha-apex-shifter",
 };
 
 const BODY_SOURCE_BOOK_MAP = {
@@ -132,6 +274,10 @@ const PROTECTED_BOOKS = new Set([
   "ultimate-spheres-of-power",
   "expanded-options-2",
   "generals-handbook",
+  "spheres-apocrypha-apex-shifter",
+  "spheres-of-origin",
+  "woodfaring-adventures",
+  "arcforge-players-compendium",
 ]);
 
 // Verified book attributions for archive traits lacking an inline citation or
@@ -162,12 +308,22 @@ const REUSED_EXISTING_TRAITS = {
     "hedgewitch-champion": "champions-of-the-spheres",
     "hedgewitch-combat-talent": "champions-of-the-spheres",
   },
+  shifter: {
+    "shifter-champion": "champions-of-the-spheres",
+    "shifter-combat-talent": "champions-of-the-spheres",
+    "shifter-accommodating-form": "spheres-apocrypha-apex-shifter",
+    "shifter-defensive-shift": "spheres-apocrypha-apex-shifter",
+    "shifter-feinting-shift": "spheres-apocrypha-apex-shifter",
+    "shifter-resistant-shift": "spheres-apocrypha-apex-shifter",
+    "shifter-shifting-style": "spheres-apocrypha-apex-shifter",
+  },
 };
 
 // Explicitly approved new `[CS]` traits emitted into `champions-of-the-spheres`
 // with explicit `edition: "original"` frontmatter.
 const EMITTED_CS_TRAIT_IDS = {
   hedgewitch: new Set(["hedgewitch-tinker", "hedgewitch-amateur-tinker"]),
+  mageknight: new Set(["mageknight-champion", "mageknight-combat-talent"]),
 };
 
 const ALL_EMITTED_CS_BASENAMES = new Set(
@@ -278,9 +434,15 @@ function rewriteInternalWikidotLinks(text) {
   );
 }
 
+function normalizeWikidotColspanRows(text) {
+  return text.replace(/^\|\|\|\|=\s*/gm, "|| || ");
+}
+
 function preprocessClassSource(rawText) {
   const base = preprocessOldSopSource(rawText);
-  return rewriteInternalWikidotLinks(convertWikidotBlockTables(base));
+  return normalizeWikidotColspanRows(
+    rewriteInternalWikidotLinks(convertWikidotBlockTables(base)),
+  );
 }
 
 function splitTopLevelSections(preprocessed) {
@@ -316,7 +478,7 @@ function cleanClassSkill(rawSkill) {
 
 export function parseClassSkillsLine(rawSkillsText) {
   const stripped = normalizeQuotes(rawSkillsText)
-    .replace(/^[^.]*?(?:class skills are|class skills include)\s+/i, "")
+    .replace(/^[^.]*?class skills(?:\s*\([^)]+\))?\s+(?:are|include)\s+/i, "")
     .replace(/\.\s*$/, "")
     .trim();
   const out = [];
@@ -329,12 +491,31 @@ export function parseClassSkillsLine(rawSkillsText) {
   return out;
 }
 
-function validateStatBlockFields(stats, errors) {
+const STAT_LINE_RE =
+  /^\*\*(?:Alignment|Hit\s+Die|Hit\s+Dice|Starting\s+Wealth|Class\s+Skills|Skill\s+Ranks\s+(?:Per|at\s+Each)\s+Level|Skills?\s+Points\s+at\s+Each\s+Level):\*\*/i;
+
+function normalizeInlineRequirements(text) {
+  return text
+    .replace(/^\*\*Requirements:\*\*\s*(.+)$/im, "++++ Requirements\n\n$1")
+    .replace(/^\*\*Requirements:?\*\*\s*$/im, "++++ Requirements");
+}
+
+function stripStatBlockLines(normalized) {
+  return normalized
+    .split("\n")
+    .filter((line) => !STAT_LINE_RE.test(line.trim()))
+    .join("\n");
+}
+
+function validateStatBlockFields(stats, isPrestige, errors) {
   const checks = [
-    [!stats.alignment, "Missing **Alignment:** field in class intro"],
+    [
+      !isPrestige && !stats.alignment,
+      "Missing **Alignment:** field in class intro",
+    ],
     [!stats.hitDie, "Missing or invalid **Hit Die:** field in class intro"],
     [
-      !stats.startingWealth,
+      !isPrestige && !stats.startingWealth,
       "Missing **Starting Wealth:** field in class intro",
     ],
     [
@@ -351,24 +532,23 @@ function validateStatBlockFields(stats, errors) {
   }
 }
 
-function parseStatBlock(introText, cleanCtx, errors) {
+function parseStatBlock(introText, cleanCtx, errors, isPrestige = false) {
   const normalized = normalizeQuotes(introText);
   const alignment =
     normalized.match(/^\*\*Alignment:\*\*\s*(.+)$/im)?.[1]?.trim() ?? "";
-  const hitDieRaw = normalized.match(/^\*\*Hit Die:\*\*\s*d(\d+)/im)?.[1];
+  const hitDieRaw = normalized.match(
+    /^\*\*Hit\s+(?:Die|Dice):\*\*\s*d(\d+)/im,
+  )?.[1];
   const startingWealth =
     normalized.match(/^\*\*Starting Wealth:\*\*\s*(.+)$/im)?.[1]?.trim() ?? "";
   const classSkillsRaw = normalized
     .match(/^\*\*Class Skills:\*\*\s*(.+)$/im)?.[1]
     ?.trim();
   const skillRanksRaw = normalized.match(
-    /^\*\*Skill Ranks Per Level:\*\*\s*(\d+)/im,
+    /^\*\*(?:Skill\s+Ranks\s+(?:Per|at\s+Each)\s+Level|Skills?\s+Points\s+at\s+Each\s+Level):\*\*\s*(\d+)/im,
   )?.[1];
 
-  const statStart = normalized.search(
-    /^\*\*(?:Alignment|Hit Die|Starting Wealth|Class Skills|Skill Ranks Per Level):\*\*/im,
-  );
-  const proseRaw = statStart >= 0 ? normalized.slice(0, statStart) : normalized;
+  const proseRaw = normalizeInlineRequirements(stripStatBlockLines(normalized));
   const stats = {
     alignment,
     hitDie: hitDieRaw ? Number.parseInt(hitDieRaw, 10) : null,
@@ -377,7 +557,7 @@ function parseStatBlock(introText, cleanCtx, errors) {
     classSkills: classSkillsRaw ? parseClassSkillsLine(classSkillsRaw) : [],
     body: cleanOldSopBody(proseRaw, cleanCtx),
   };
-  validateStatBlockFields(stats, errors);
+  validateStatBlockFields(stats, isPrestige, errors);
   return stats;
 }
 
@@ -391,22 +571,44 @@ function splitWikidotRowCells(line) {
   );
 }
 
-function classifyBabProgression(babByLevel, errors) {
+function classifyBabProgression(babByLevel, maxLevel, errors) {
   const l1 = babByLevel[1];
-  const l20 = babByLevel[20];
-  if (l1 === 1 && l20 === 20) return "full";
-  if (l1 === 0 && l20 === 15) return "3/4";
-  if (l1 === 0 && l20 === 10) return "half";
-  errors.push(`Unrecognized BAB progression (L1=${l1}, L20=${l20})`);
+  const lMax = babByLevel[maxLevel];
+  if (l1 === 1 && lMax === maxLevel) return "full";
+  if (l1 === 0 && lMax === Math.floor(maxLevel * 0.75)) return "3/4";
+  if (l1 === 0 && lMax === Math.floor(maxLevel * 0.5)) return "half";
+  errors.push(`Unrecognized BAB progression (L1=${l1}, L${maxLevel}=${lMax})`);
   return null;
 }
 
-function classifySaveProgression(name, saveByLevel, errors) {
+function matchSaveProgression(l1, lMax, maxLevel, isPrestige) {
+  const goodL1 = isPrestige ? 1 : 2;
+  const goodLMax = isPrestige
+    ? Math.floor((maxLevel + 1) / 2)
+    : 2 + Math.floor(maxLevel / 2);
+  if (l1 === goodL1 && lMax === goodLMax) return "good";
+
+  const poorLMax = isPrestige
+    ? Math.floor((maxLevel + 1) / 3)
+    : Math.floor(maxLevel / 3);
+  if (l1 === 0 && lMax === poorLMax) return "poor";
+  return null;
+}
+
+function classifySaveProgression(
+  name,
+  saveByLevel,
+  maxLevel,
+  isPrestige,
+  errors,
+) {
   const l1 = saveByLevel[1];
-  const l20 = saveByLevel[20];
-  if (l1 === 2 && l20 === 12) return "good";
-  if (l1 === 0 && l20 === 6) return "poor";
-  errors.push(`Unrecognized ${name} save progression (L1=${l1}, L20=${l20})`);
+  const lMax = saveByLevel[maxLevel];
+  const result = matchSaveProgression(l1, lMax, maxLevel, isPrestige);
+  if (result) return result;
+  errors.push(
+    `Unrecognized ${name} save progression (L1=${l1}, L${maxLevel}=${lMax})`,
+  );
   return null;
 }
 
@@ -424,18 +626,15 @@ function findProgressionTableLines(classFeatureLines) {
   return tableLines;
 }
 
-function locateTableColumns(headers, errors) {
+function locateTableColumns(headers, errors, hasCasting = true) {
   const findIdx = (re) => headers.findIndex((h) => re.test(h));
   const cols = {
     level: findIdx(/^Level$/i),
-    bab: findIdx(/^Base Attack Bonus$/i),
-    fort: findIdx(/^Fort(?:\s+Save)?$/i),
-    ref: findIdx(/^Ref(?:\s+Save)?$/i),
+    bab: findIdx(/^(?:Base Attack Bonus|BAB)$/i),
+    fort: findIdx(/^Fort(?:itude)?(?:\s+Save)?$/i),
+    ref: findIdx(/^Ref(?:lex)?(?:\s+Save)?$/i),
     will: findIdx(/^Will(?:\s+Save)?$/i),
     special: findIdx(/^Special$/i),
-    casterLevel: findIdx(/^(?:Base\s+)?Caster Level$/i),
-    talents: findIdx(/^(?:Magic\s+)?Talents$/i),
-    spellPool: findIdx(/^Spell Pool$/i),
   };
   const required = ["level", "bab", "fort", "ref", "will", "special"];
   for (const key of required) {
@@ -443,7 +642,16 @@ function locateTableColumns(headers, errors) {
       errors.push(`Progression table missing required column "${key}"`);
     }
   }
-  const standard = new Set(Object.values(cols).filter((idx) => idx >= 0));
+  const castingIdxs = hasCasting
+    ? [
+        findIdx(/^(?:Base\s+)?Caster Level$/i),
+        findIdx(/^(?:Magic\s+)?Talents$/i),
+        findIdx(/^Spell Pool$/i),
+      ]
+    : [];
+  const standard = new Set(
+    [...Object.values(cols), ...castingIdxs].filter((idx) => idx >= 0),
+  );
   const extraIdxs = headers
     .map((_, idx) => idx)
     .filter((idx) => !standard.has(idx));
@@ -471,10 +679,17 @@ function cleanSpecialCell(raw) {
   );
 }
 
-function parseSingleProgressionRow(line, cols, extraIdxs, state, errors) {
+function parseSingleProgressionRow(
+  line,
+  cols,
+  extraIdxs,
+  maxLevel,
+  state,
+  errors,
+) {
   const cells = splitWikidotRowCells(line);
   const level = parseLeadingSignedInt(cells[cols.level]);
-  if (Number.isNaN(level) || level < 1 || level > 20) {
+  if (Number.isNaN(level) || level < 1 || level > maxLevel) {
     errors.push(
       `Invalid level cell in progression table: "${cells[cols.level]}"`,
     );
@@ -497,7 +712,7 @@ function parseSingleProgressionRow(line, cols, extraIdxs, state, errors) {
   }
 }
 
-function parseProgressionRows(dataLines, cols, extraIdxs, errors) {
+function parseProgressionRows(dataLines, cols, extraIdxs, maxLevel, errors) {
   const state = {
     bab: {},
     fort: {},
@@ -507,9 +722,9 @@ function parseProgressionRows(dataLines, cols, extraIdxs, errors) {
     extraRowData: {},
   };
   for (const line of dataLines) {
-    parseSingleProgressionRow(line, cols, extraIdxs, state, errors);
+    parseSingleProgressionRow(line, cols, extraIdxs, maxLevel, state, errors);
   }
-  for (let lvl = 1; lvl <= 20; lvl += 1) {
+  for (let lvl = 1; lvl <= maxLevel; lvl += 1) {
     if (!Object.hasOwn(state.bab, lvl)) {
       errors.push(`Progression table missing level ${lvl} row`);
     }
@@ -517,7 +732,10 @@ function parseProgressionRows(dataLines, cols, extraIdxs, errors) {
   return state;
 }
 
-export function parseProgressionTable(classFeatureLines, errors) {
+export function parseProgressionTable(classFeatureLines, errors, options = {}) {
+  const maxLevel = options.maxLevel ?? 20;
+  const isPrestige = Boolean(options.isPrestige);
+  const hasCasting = options.hasCasting ?? !isPrestige;
   const tableLines = findProgressionTableLines(classFeatureLines);
   if (tableLines.length < 2) {
     errors.push("Missing class progression table in Class Features section");
@@ -525,25 +743,40 @@ export function parseProgressionTable(classFeatureLines, errors) {
   }
   const headers = splitWikidotRowCells(tableLines[0]);
   const prevErrorCount = errors.length;
-  const { cols, extraIdxs, extraHeaders } = locateTableColumns(headers, errors);
+  const { cols, extraIdxs, extraHeaders } = locateTableColumns(
+    headers,
+    errors,
+    hasCasting,
+  );
   if (errors.length > prevErrorCount) return null;
 
   const parsed = parseProgressionRows(
     tableLines.slice(1),
     cols,
     extraIdxs,
+    maxLevel,
     errors,
   );
-  const babProgression = classifyBabProgression(parsed.bab, errors);
+  const babProgression = classifyBabProgression(parsed.bab, maxLevel, errors);
   const fortSaveProgression = classifySaveProgression(
     "Fort",
     parsed.fort,
+    maxLevel,
+    isPrestige,
     errors,
   );
-  const refSaveProgression = classifySaveProgression("Ref", parsed.ref, errors);
+  const refSaveProgression = classifySaveProgression(
+    "Ref",
+    parsed.ref,
+    maxLevel,
+    isPrestige,
+    errors,
+  );
   const willSaveProgression = classifySaveProgression(
     "Will",
     parsed.will,
+    maxLevel,
+    isPrestige,
     errors,
   );
 
@@ -622,7 +855,11 @@ function detectFeatureLevelFromBody(preambleText) {
   return null;
 }
 
-function detectFeatureLevelFromTable(featureName, specialSource) {
+function detectFeatureLevelFromTable(
+  featureName,
+  specialSource,
+  maxLevel = 20,
+) {
   const bare = featureName
     .replace(/\s*\((?:Ex|Su|Sp)\)\s*$/i, "")
     .trim()
@@ -631,14 +868,23 @@ function detectFeatureLevelFromTable(featureName, specialSource) {
   const escapedBare = bare.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const escapedSingular = singular.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp(`\\b(?:${escapedBare}|${escapedSingular})\\b`, "i");
-  for (let lvl = 1; lvl <= 20; lvl += 1) {
+  for (let lvl = 1; lvl <= maxLevel; lvl += 1) {
     if (re.test(specialSource[lvl] ?? "")) return lvl;
   }
   return null;
 }
 
-function resolveFeatureLevel(featureName, preambleText, specialSource) {
-  const fromTable = detectFeatureLevelFromTable(featureName, specialSource);
+function resolveFeatureLevel(
+  featureName,
+  preambleText,
+  specialSource,
+  maxLevel = 20,
+) {
+  const fromTable = detectFeatureLevelFromTable(
+    featureName,
+    specialSource,
+    maxLevel,
+  );
   if (fromTable !== null) return fromTable;
   const fromBody = detectFeatureLevelFromBody(preambleText);
   return fromBody ?? 1;
@@ -782,14 +1028,14 @@ function resolveTraitBook(
   );
 }
 
-function splitTraitSubBlocks(featureLines) {
+function splitTraitSubBlocks(featureLines, headingLevel = 4) {
   const preambleLines = [];
   const blocks = [];
   let current = null;
 
   for (const line of featureLines) {
     const heading = parseHeadingLine(line.trim());
-    if (heading?.level === 4) {
+    if (heading?.level === headingLevel) {
       if (current) blocks.push(current);
       current = { rawTitle: heading.rawTitle, lines: [] };
       continue;
@@ -927,10 +1173,29 @@ function buildTraitCandidate(rawTitle, rawLines, featureId, options, ctx) {
   ctx.traitsById.set(traitId, candidate);
 }
 
+function stripTrailingTransitionLine(lines) {
+  const out = [...lines];
+  while (out.length > 0 && out[out.length - 1].trim() === "") out.pop();
+  if (
+    out.length > 0 &&
+    /^The \*\*[^*]+\*\* (?:ability list includes|list of abilities is) the following:\s*$/i.test(
+      out[out.length - 1].trim(),
+    )
+  ) {
+    out.pop();
+  }
+  return out;
+}
+
 function processStandardFeatureBlock(block, specialSource, ctx) {
   const name = cleanFeatureHeadingName(block.rawTitle);
   const featureId = `${ctx.classId}-${kebab(name)}`;
-  const { preambleLines, blocks } = splitTraitSubBlocks(block.lines);
+  const keepInlineH4 = Boolean(
+    ctx.config.inlineH4FeatureIds?.includes(featureId),
+  );
+  const { preambleLines, blocks } = keepInlineH4
+    ? { preambleLines: block.lines, blocks: [] }
+    : splitTraitSubBlocks(block.lines);
 
   const isIncanterSpec =
     ctx.config.boldTraitFeatureId === featureId &&
@@ -959,7 +1224,12 @@ function processStandardFeatureBlock(block, specialSource, ctx) {
     ctx.errors.push(msg);
   }
   const body = cleanOldSopBody(cleanPreambleLines.join("\n"), ctx.cleanCtx);
-  const level = resolveFeatureLevel(name, body, specialSource);
+  const level = resolveFeatureLevel(
+    name,
+    body,
+    specialSource,
+    ctx.config.maxLevel ?? 20,
+  );
 
   const isTraitContainer = blocks.length > 0;
   ctx.features.push({
@@ -976,8 +1246,31 @@ function processStandardFeatureBlock(block, specialSource, ctx) {
   for (const traitBlock of blocks) {
     buildTraitCandidate(
       traitBlock.rawTitle,
-      traitBlock.lines,
+      stripTrailingTransitionLine(traitBlock.lines),
       featureId,
+      {},
+      ctx,
+    );
+  }
+}
+
+function processExtraTraitSection(section, spec, ctx) {
+  const { blocks } = splitTraitSubBlocks(section.lines, spec.headingLevel ?? 4);
+  ctx.features.push({
+    id: spec.featureId,
+    name: spec.featureName,
+    className: ctx.classId,
+    level: spec.level ?? 1,
+    isTraitContainer: true,
+    bookSlug: ctx.primaryBook,
+    tags: [],
+    body: spec.intro ?? "",
+  });
+  for (const traitBlock of blocks) {
+    buildTraitCandidate(
+      traitBlock.rawTitle,
+      traitBlock.lines,
+      spec.featureId,
       {},
       ctx,
     );
@@ -1227,26 +1520,50 @@ function createClassParseContext(config, options, cleanCtx) {
   };
 }
 
-function selectClassFeaturesSection(sections, config, ctx) {
-  let classFeaturesSection = null;
-  for (const section of sections) {
-    const secName = cleanFeatureHeadingName(section.rawTitle);
-    const lower = secName.toLowerCase();
-    if (lower === "class features") {
-      classFeaturesSection = section;
-    } else if (ALLOWED_SKIPPED_SECTIONS.has(lower)) {
-      ctx.skippedSections.push(secName);
-    } else {
-      ctx.unexpectedSections.push(secName);
-      ctx.errors.push(
-        `Unexpected top-level section "${secName}" in ${config.id}`,
-      );
-    }
+function isAllowedSkippedClassSection(lower, config) {
+  return (
+    ALLOWED_SKIPPED_SECTIONS.has(lower) ||
+    Boolean(config.allowedSkippedSections?.includes(lower))
+  );
+}
+
+function classifyTopLevelSection(section, config, state, ctx) {
+  const secName = cleanFeatureHeadingName(section.rawTitle);
+  const lower = secName.toLowerCase();
+  if (lower === "class features") {
+    state.classFeaturesSection = section;
+    return;
   }
-  if (!classFeaturesSection) {
+  if (lower === "requirements" && config.isPrestige) {
+    state.requirementsSection = section;
+    return;
+  }
+  const extraSpec = config.extraTraitSections?.[lower];
+  if (extraSpec) {
+    state.extraTraitSections.push({ section, spec: extraSpec });
+    return;
+  }
+  if (isAllowedSkippedClassSection(lower, config)) {
+    ctx.skippedSections.push(secName);
+    return;
+  }
+  ctx.unexpectedSections.push(secName);
+  ctx.errors.push(`Unexpected top-level section "${secName}" in ${config.id}`);
+}
+
+function selectClassSections(sections, config, ctx) {
+  const state = {
+    classFeaturesSection: null,
+    requirementsSection: null,
+    extraTraitSections: [],
+  };
+  for (const section of sections) {
+    classifyTopLevelSection(section, config, state, ctx);
+  }
+  if (!state.classFeaturesSection) {
     ctx.errors.push(`Missing "Class Features" section in ${config.id}`);
   }
-  return classFeaturesSection;
+  return state;
 }
 
 const EMPTY_TABLE_INFO = {
@@ -1257,7 +1574,18 @@ const EMPTY_TABLE_INFO = {
   classTable: null,
 };
 
-function assembleClassEntry(config, statBlock, tableInfo) {
+function mergeRequirementsBody(introBody, requirementsSection, cleanCtx) {
+  if (!requirementsSection) return introBody;
+  const reqBody = cleanOldSopBody(
+    requirementsSection.lines.join("\n"),
+    cleanCtx,
+  );
+  if (!reqBody) return introBody;
+  const reqBlock = `### Requirements\n\n${reqBody}`;
+  return introBody ? `${introBody}\n\n${reqBlock}` : reqBlock;
+}
+
+function assembleClassEntry(config, statBlock, tableInfo, body) {
   const table = tableInfo ?? EMPTY_TABLE_INFO;
   return {
     id: config.id,
@@ -1266,6 +1594,8 @@ function assembleClassEntry(config, statBlock, tableInfo) {
     description: config.description,
     bookSlug: config.primaryBook,
     casterTier: config.casterTier,
+    isPrestige: config.isPrestige,
+    maxLevel: config.maxLevel,
     hitDie: statBlock.hitDie,
     alignment: statBlock.alignment,
     startingWealth: statBlock.startingWealth,
@@ -1276,8 +1606,8 @@ function assembleClassEntry(config, statBlock, tableInfo) {
     refSaveProgression: table.refSaveProgression,
     willSaveProgression: table.willSaveProgression,
     classTable: table.classTable,
-    tags: [],
-    body: statBlock.body,
+    tags: config.tags ?? [],
+    body,
   };
 }
 
@@ -1295,14 +1625,20 @@ export function parseOldSopClass(rawText, config, options = {}) {
   const { introLines, sections } = splitTopLevelSections(
     preprocessClassSource(rawText),
   );
-  const statBlock = parseStatBlock(introLines.join("\n"), cleanCtx, ctx.errors);
-  const classFeaturesSection = selectClassFeaturesSection(
-    sections,
-    config,
-    ctx,
+  const statBlock = parseStatBlock(
+    introLines.join("\n"),
+    cleanCtx,
+    ctx.errors,
+    Boolean(config.isPrestige),
   );
+  const { classFeaturesSection, requirementsSection, extraTraitSections } =
+    selectClassSections(sections, config, ctx);
   const tableInfo = classFeaturesSection
-    ? parseProgressionTable(classFeaturesSection.lines, ctx.errors)
+    ? parseProgressionTable(classFeaturesSection.lines, ctx.errors, {
+        maxLevel: config.maxLevel ?? 20,
+        isPrestige: Boolean(config.isPrestige),
+        hasCasting: config.casterTier !== "none",
+      })
     : null;
 
   if (classFeaturesSection && tableInfo) {
@@ -1318,8 +1654,21 @@ export function parseOldSopClass(rawText, config, options = {}) {
       );
     }
   }
+  for (const { section, spec } of extraTraitSections) {
+    processExtraTraitSection(section, spec, ctx);
+  }
 
-  const classEntry = assembleClassEntry(config, statBlock, tableInfo);
+  const classBody = mergeRequirementsBody(
+    statBlock.body,
+    requirementsSection,
+    cleanCtx,
+  );
+  const classEntry = assembleClassEntry(
+    config,
+    statBlock,
+    tableInfo,
+    classBody,
+  );
   const traits = [...ctx.traitsById.values()];
   validateClassEntries(classEntry, ctx.features, traits, ctx);
 
@@ -1340,6 +1689,63 @@ export function parseOldSopClass(rawText, config, options = {}) {
   };
 }
 
+export function parseOldTechnomancyIncanterOption(rawText, options = {}) {
+  const unmappedLinks = new Set();
+  const cleanCtx = {
+    linkResolver:
+      options.linkResolver ??
+      buildOriginalSafeLinkResolver(
+        options.linkContentDir ?? DEFAULT_CONTENT_DIR,
+      ),
+    unmappedLinks,
+  };
+  const preprocessed = preprocessClassSource(rawText);
+  const lines = preprocessed.split("\n");
+  const start = lines.findIndex((line) =>
+    /^\+{2}\*?\s+Incanter Sphere Specialization\s*$/i.test(line.trim()),
+  );
+  if (start === -1) {
+    return {
+      trait: null,
+      errors: ["Missing Incanter Sphere Specialization section"],
+    };
+  }
+  const sectionLines = [];
+  for (let i = start + 1; i < lines.length; i += 1) {
+    const heading = parseHeadingLine(lines[i].trim());
+    if (heading && heading.level <= 2) break;
+    sectionLines.push(lines[i]);
+  }
+  const { blocks } = splitTraitSubBlocks(sectionLines, 4);
+  const techBlock = blocks.find(
+    (b) => parseTraitHeading(b.rawTitle).slug === "technomancy",
+  );
+  if (!techBlock) {
+    return {
+      trait: null,
+      errors: ["Missing Technomancy specialization block"],
+    };
+  }
+  const body = cleanOldSopBody(techBlock.lines.join("\n"), cleanCtx);
+  const errors = findBodyArtifacts(body).map(
+    (art) => `Leaked ${art} in incanter-sphere-specialization-technomancy`,
+  );
+  return {
+    trait: {
+      id: "incanter-sphere-specialization-technomancy",
+      name: "Technomancy Sphere Specialization",
+      className: "incanter",
+      featureId: "incanter-list-of-sphere-specializations",
+      bookSlug: "arcforge-campaign-setting-spheres-of-influence",
+      edition: undefined,
+      requires: null,
+      tags: [],
+      body,
+    },
+    errors,
+  };
+}
+
 // ─── Stage 6: Markdown + YAML rendering & file planning ──────────────────────
 
 function yamlQuote(value) {
@@ -1355,9 +1761,13 @@ export function renderClassMarkdown(cls) {
   if (cls.subtitle) fm.push(`subtitle: ${yamlQuote(cls.subtitle)}`);
   if (cls.description) fm.push(`description: ${yamlQuote(cls.description)}`);
   fm.push(`tags: ${fmArray(cls.tags ?? [])}`);
+  if (cls.isPrestige) fm.push("isPrestige: true");
+  if (cls.maxLevel) fm.push(`maxLevel: ${cls.maxLevel}`);
   fm.push(`hitDie: ${cls.hitDie}`);
-  fm.push(`alignment: ${yamlQuote(cls.alignment)}`);
-  fm.push(`startingWealth: ${yamlQuote(cls.startingWealth)}`);
+  if (cls.alignment) fm.push(`alignment: ${yamlQuote(cls.alignment)}`);
+  if (cls.startingWealth) {
+    fm.push(`startingWealth: ${yamlQuote(cls.startingWealth)}`);
+  }
   fm.push(`skillRanks: ${cls.skillRanks}`);
   if (cls.casterTier) fm.push(`casterTier: ${yamlQuote(cls.casterTier)}`);
   fm.push("classSkills:");
@@ -1520,6 +1930,10 @@ function applyCliArg(arg, nextVal, opts) {
     opts.mode = arg.slice(2);
     return 0;
   }
+  if (arg === "--technomancy") {
+    opts.includeTechnomancy = true;
+    return 0;
+  }
   const handler = CLI_VALUE_HANDLERS[arg];
   if (handler && nextVal) {
     handler(opts, nextVal);
@@ -1533,13 +1947,14 @@ function parseCliArgs(argv) {
   const opts = {
     mode: "dry-run",
     classes: [],
+    includeTechnomancy: false,
     archiveDir: DEFAULT_ARCHIVE_DIR,
     contentDir: DEFAULT_CONTENT_DIR,
   };
   for (let i = 0; i < argv.length; i += 1) {
     i += applyCliArg(argv[i], argv[i + 1], opts);
   }
-  if (opts.classes.length === 0) {
+  if (opts.classes.length === 0 && !opts.includeTechnomancy) {
     opts.classes = Object.keys(OLD_CLASS_CONFIGS);
   }
   return opts;
@@ -1567,43 +1982,81 @@ function logClassReport(classId, parsed, plan, writeResult) {
   for (const err of parsed.errors) console.error(`  ERROR: ${err}`);
 }
 
+function runTechnomancyOption(opts) {
+  const raw = fs.readFileSync(
+    path.join(opts.archiveDir, "old-technomancy.txt"),
+    "utf8",
+  );
+  const { trait, errors } = parseOldTechnomancyIncanterOption(raw, {
+    linkContentDir: opts.contentDir,
+  });
+  if (errors.length > 0 || !trait) {
+    for (const err of errors) console.error(`  ERROR: ${err}`);
+    return { ok: false, plan: [] };
+  }
+  return {
+    ok: true,
+    plan: [
+      {
+        entryType: "class-trait",
+        bookSlug: trait.bookSlug,
+        filePath: buildTraitFilePath(opts.contentDir, trait),
+        content: renderClassTraitMarkdown(trait),
+      },
+    ],
+  };
+}
+
+function parseSingleClassRun(classId, opts, existingIds) {
+  const config = OLD_CLASS_CONFIGS[classId];
+  if (!config) {
+    console.error(`Unknown Original SoP class: "${classId}"`);
+    process.exit(1);
+  }
+  const sourcePath = path.join(opts.archiveDir, config.sourceFile);
+  const raw = fs.readFileSync(sourcePath, "utf8");
+  const parsed = parseOldSopClass(raw, config, {
+    contentDir: opts.contentDir,
+    existingIds,
+  });
+  return { classId, parsed, plan: buildOutputPlan(parsed, opts.contentDir) };
+}
+
+function abortOnValidationErrors(runs) {
+  for (const run of runs) {
+    logClassReport(run.classId, run.parsed, run.plan, {
+      written: 0,
+      unchanged: 0,
+    });
+  }
+  console.error("Aborting before writing files: validation errors found.");
+  process.exit(1);
+}
+
+function writeAllRuns(runs, techRun, mode) {
+  for (const run of runs) {
+    const result = writeOutputPlan(run.plan, mode);
+    logClassReport(run.classId, run.parsed, run.plan, result);
+  }
+  if (!techRun) return;
+  const result = writeOutputPlan(techRun.plan, mode);
+  console.log(
+    `[technomancy-incanter] files=${techRun.plan.length} written=${result.written} unchanged=${result.unchanged}`,
+  );
+}
+
 function main() {
   const opts = parseCliArgs(process.argv.slice(2));
   const existingIds = scanExistingOriginalClassIds(opts.contentDir);
-  const runs = [];
-
-  for (const classId of opts.classes) {
-    const config = OLD_CLASS_CONFIGS[classId];
-    if (!config) {
-      console.error(`Unknown Original SoP class: "${classId}"`);
-      process.exit(1);
-    }
-    const sourcePath = path.join(opts.archiveDir, config.sourceFile);
-    const raw = fs.readFileSync(sourcePath, "utf8");
-    const parsed = parseOldSopClass(raw, config, {
-      contentDir: opts.contentDir,
-      existingIds,
-    });
-    const plan = buildOutputPlan(parsed, opts.contentDir);
-    runs.push({ classId, parsed, plan });
-  }
-
-  const hasErrors = runs.some((run) => run.parsed.errors.length > 0);
-  if (hasErrors) {
-    for (const run of runs) {
-      logClassReport(run.classId, run.parsed, run.plan, {
-        written: 0,
-        unchanged: 0,
-      });
-    }
-    console.error("Aborting before writing files: validation errors found.");
-    process.exit(1);
-  }
-
-  for (const run of runs) {
-    const result = writeOutputPlan(run.plan, opts.mode);
-    logClassReport(run.classId, run.parsed, run.plan, result);
-  }
+  const runs = opts.classes.map((classId) =>
+    parseSingleClassRun(classId, opts, existingIds),
+  );
+  const techRun = opts.includeTechnomancy ? runTechnomancyOption(opts) : null;
+  const hasErrors =
+    runs.some((run) => run.parsed.errors.length > 0) ||
+    (techRun !== null && !techRun.ok);
+  if (hasErrors) abortOnValidationErrors(runs);
+  writeAllRuns(runs, techRun, opts.mode);
 }
 
 const isMain =
