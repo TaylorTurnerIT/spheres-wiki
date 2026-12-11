@@ -937,7 +937,7 @@ function parseBaseSection(section, config, flagged, cleanCtx) {
   return { baseTalents, overviewBlocks };
 }
 
-function reconcileDuplicateCitation(existing, incoming, flagged, sphere) {
+function reconcileDuplicateCitation(existing, incoming, ctx) {
   if (!incoming.hasExplicitCitation) return;
   if (!existing.hasExplicitCitation) {
     existing.bookSlug = incoming.bookSlug;
@@ -945,20 +945,20 @@ function reconcileDuplicateCitation(existing, incoming, flagged, sphere) {
     return;
   }
   if (existing.bookSlug !== incoming.bookSlug) {
-    flagged.push(
-      `Conflicting explicit citations for duplicate talent "${incoming.name}" in ${sphere}: "${existing.bookSlug}" vs "${incoming.bookSlug}"`,
-    );
+    const msg = `Conflicting explicit citations for duplicate talent "${incoming.name}" in ${ctx.config.sphere}: "${existing.bookSlug}" vs "${incoming.bookSlug}"`;
+    ctx.citationConflicts.push(msg);
+    ctx.flagged.push(msg);
   }
 }
 
-function mergeTalentDuplicate(existing, incoming, flagged, sphere) {
+function mergeTalentDuplicate(existing, incoming, ctx) {
   existing.tags = [...new Set([...existing.tags, ...incoming.tags])].sort();
-  reconcileDuplicateCitation(existing, incoming, flagged, sphere);
+  reconcileDuplicateCitation(existing, incoming, ctx);
   const normA = existing.body.replace(/\s+/g, " ").trim();
   const normB = incoming.body.replace(/\s+/g, " ").trim();
   if (normA !== normB) {
-    flagged.push(
-      `Duplicate talent "${incoming.name}" in ${sphere} had slight body diff (kept first occurrence)`,
+    ctx.flagged.push(
+      `Duplicate talent "${incoming.name}" in ${ctx.config.sphere} had slight body diff (kept first occurrence)`,
     );
   }
 }
@@ -988,7 +988,7 @@ function parseTalentSection(section, sectionTags, ctx) {
     const existing = ctx.talentsById.get(candidate.id);
     if (existing) {
       ctx.stats.deduplicated += 1;
-      mergeTalentDuplicate(existing, candidate, ctx.flagged, ctx.config.sphere);
+      mergeTalentDuplicate(existing, candidate, ctx);
     } else {
       ctx.talentsById.set(candidate.id, candidate);
     }
@@ -1088,6 +1088,7 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     overviewParts: /** @type {string[]} */ ([]),
     skippedSections: /** @type {string[]} */ ([]),
     unexpectedSections: /** @type {string[]} */ ([]),
+    citationConflicts: /** @type {string[]} */ ([]),
     flagged: /** @type {string[]} */ ([]),
     stats: { deduplicated: 0 },
   };
@@ -1110,6 +1111,7 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     basicTalents: [...ctx.talentsById.values()],
     skippedSections: ctx.skippedSections,
     unexpectedSections: ctx.unexpectedSections,
+    citationConflicts: ctx.citationConflicts,
     unmappedLinks: [...unmappedLinks].sort(),
     flagged: ctx.flagged,
     deduplicated: ctx.stats.deduplicated,
@@ -1293,9 +1295,14 @@ function logSphereReport(sphereId, parsed, plan, writeResult) {
   for (const note of parsed.flagged) console.warn(`  FLAG: ${note}`);
 }
 
-function main() {
-  const opts = parseCliArgs(process.argv.slice(2));
-  let hasUnexpectedSections = false;
+function hasBlockingIssues(parsed) {
+  return (
+    parsed.unexpectedSections.length > 0 || parsed.citationConflicts.length > 0
+  );
+}
+
+function collectSphereRuns(opts) {
+  const runs = [];
   for (const sphereId of opts.spheres) {
     const config = OLD_SPHERE_CONFIGS[sphereId];
     if (!config) {
@@ -1307,16 +1314,36 @@ function main() {
     const parsed = parseOldSopSphere(raw, config, {
       contentDir: opts.contentDir,
     });
-    const plan = buildOutputPlan(parsed, opts.contentDir);
-    const writeResult = writePlan(plan, opts.mode);
-    logSphereReport(sphereId, parsed, plan, writeResult);
-    if (parsed.unexpectedSections.length > 0) {
-      hasUnexpectedSections = true;
-    }
+    runs.push({
+      sphereId,
+      parsed,
+      plan: buildOutputPlan(parsed, opts.contentDir),
+    });
   }
-  if (hasUnexpectedSections) {
-    console.error("Aborting: unexpected skipped section(s) encountered.");
+  return runs;
+}
+
+function main() {
+  const opts = parseCliArgs(process.argv.slice(2));
+  const runs = collectSphereRuns(opts);
+  const blocked = runs.some((run) => hasBlockingIssues(run.parsed));
+
+  if (blocked) {
+    for (const run of runs) {
+      logSphereReport(run.sphereId, run.parsed, run.plan, {
+        written: 0,
+        skipped: 0,
+      });
+    }
+    console.error(
+      "Aborting before writing files: unexpected skipped section(s) or conflicting explicit citation(s) encountered.",
+    );
     process.exit(1);
+  }
+
+  for (const run of runs) {
+    const writeResult = writePlan(run.plan, opts.mode);
+    logSphereReport(run.sphereId, run.parsed, run.plan, writeResult);
   }
 }
 
