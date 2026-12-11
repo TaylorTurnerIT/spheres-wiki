@@ -2,9 +2,11 @@
 import { render } from "astro:content";
 import EntryDetailPage from "@/components/EntryDetailPage.astro";
 import { SYSTEMS } from "@/config/site";
+import { editionCacheKey } from "@/lib/articleRoutes";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import {
   buildMagicItemEditionCounterparts,
+  buildMagicItemRulesArticleIndex,
   getCanonicalMagicItemCategory,
   getMagicItemCategoryBrowseUrl,
   getMagicItemCategoryLabel,
@@ -31,26 +33,35 @@ export async function getStaticPaths() {
   const allCollEntries = await getCollEntriesMap();
   const items = Array.from(magicItemMap.values());
   const editions = buildMagicItemEditionCounterparts(items, bookMetaMap);
+  const rulesArticles = buildMagicItemRulesArticleIndex(
+    articleMap.values(),
+    bookMetaMap,
+  );
 
   return items
     .filter((item) => item.system in SYSTEMS)
-    .map((item) => ({
-      params: {
-        system: item.system,
-        category: getCanonicalMagicItemCategory(item),
-        item: item.id,
-      },
-      props: {
-        item,
-        edition: editions.get(systemIdKey(item.system, item.id)),
-        rulesHref: getMagicItemRulesArticleHref(item, articleMap, bookMetaMap),
-        collEntry: allCollEntries.get(
-          contentEntryKey("magic-item", item.system, item.id),
-        ),
-        tagMap,
-        bookMetaMap,
-      },
-    }));
+    .map((item) => {
+      const edition = editions.get(systemIdKey(item.system, item.id));
+      const collEntry = allCollEntries.get(
+        contentEntryKey("magic-item", item.system, item.id),
+      );
+      return {
+        params: {
+          system: item.system,
+          category: getCanonicalMagicItemCategory(item),
+          item: item.id,
+        },
+        props: {
+          item,
+          edition,
+          rulesHref: getMagicItemRulesArticleHref(item, rulesArticles),
+          collEntry,
+          tagMap,
+          bookMetaMap,
+        },
+        ...editionCacheKey(collEntry, edition?.counterpart),
+      };
+    });
 }
 
 const { item, edition, rulesHref, collEntry, tagMap, bookMetaMap } = Astro.props;

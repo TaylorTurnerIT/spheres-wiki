@@ -294,9 +294,9 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     font-weight: 600;
     color: var(--clr-muted);
     background: var(--clr-surface);
-    border: 1px dashed var(--clr-border);
+    border: 0.5px solid var(--clr-border);
     border-radius: 3px;
-    padding: 0 5px;
+    padding: 0 var(--sp-1);
   }
   .browse-blank {
     color: var(--clr-muted);

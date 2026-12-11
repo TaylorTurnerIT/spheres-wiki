@@ -762,6 +762,38 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     expect(names()).toEqual(["bauble", "alpha", "dice", "crown"]);
   });
 
+  /** Whether each letter group was hidden when it first entered the table. */
+  function watchNewLetterGroups(): Record<string, boolean> {
+    const added: Record<string, boolean> = {};
+    const table = document.querySelector<HTMLElement>("#feats-table table");
+    if (!table) throw new Error("missing table");
+    const append = table.appendChild.bind(table);
+    vi.spyOn(table, "appendChild").mockImplementation(
+      <T extends Node>(node: T): T => {
+        const group = node as unknown as HTMLElement;
+        const letter = group.dataset?.letter;
+        if (letter && !group.isConnected) added[letter] = group.hidden;
+        return append(node) as T;
+      },
+    );
+    return added;
+  }
+
+  it("keeps new letter groups hidden while a price sort loads the tail", async () => {
+    const added = watchNewLetterGroups();
+    await sortBy("price-asc");
+
+    expect(added).toEqual({ B: true, C: true, D: true });
+  });
+
+  it("shows new letter groups when the tail loads under a name sort", async () => {
+    const added = watchNewLetterGroups();
+    document.querySelector<HTMLButtonElement>("[data-letter-jump]")?.click();
+    await settle();
+
+    expect(added).toEqual({ B: false, C: false, D: false });
+  });
+
   it("filters the price order and restores the letter groups afterwards", async () => {
     await sortBy("price-asc");
     const search = document.getElementById("feats-search") as HTMLInputElement;

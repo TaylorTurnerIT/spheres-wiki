@@ -335,7 +335,7 @@ export const entrySchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("magic-item"),
     ...baseFields,
-    category: z.string(),
+    category: z.string().min(1),
     slot: z.string().optional(),
     price: z.string().optional(),
     priceValue: z.number().nonnegative().optional(),
