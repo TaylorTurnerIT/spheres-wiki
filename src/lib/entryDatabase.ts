@@ -276,7 +276,7 @@ function readEntry(
   };
 }
 
-function addToEditionBucket(
+export function addToEditionBucket(
   map: Map<string, EditionBucket>,
   key: string,
   entry: any,
@@ -302,13 +302,24 @@ const EDITION_FALLBACK_ORDER: Record<
   original: ["original", "shared", "ultimate", "polished", "first"],
 };
 
-function pickFromBucket(
+/** Editionless callers follow `pickRelatedRecord`: shared, then Ultimate. */
+const EDITIONLESS_FALLBACK_ORDER: ReadonlyArray<keyof EditionBucket> = [
+  "shared",
+  "ultimate",
+  "polished",
+  "original",
+  "first",
+];
+
+export function pickFromBucket(
   bucket: EditionBucket | undefined,
   edition?: PowerEdition,
 ): any {
   if (!bucket) return undefined;
-  if (!edition) return bucket.first;
-  for (const slot of EDITION_FALLBACK_ORDER[edition]) {
+  const order = edition
+    ? EDITION_FALLBACK_ORDER[edition]
+    : EDITIONLESS_FALLBACK_ORDER;
+  for (const slot of order) {
     if (bucket[slot]) return bucket[slot];
   }
   return undefined;

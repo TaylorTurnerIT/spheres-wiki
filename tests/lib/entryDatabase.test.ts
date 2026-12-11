@@ -1,5 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { getEntryUrl } from "../../src/lib/entryDatabase";
+import {
+  addToEditionBucket,
+  getEntryUrl,
+  pickFromBucket,
+} from "../../src/lib/entryDatabase";
+import type { PowerEdition } from "../../src/lib/types";
+
+function bucketOf(...entries: Array<[PowerEdition | undefined, string]>) {
+  const map = new Map();
+  for (const [edition, name] of entries) {
+    addToEditionBucket(map, "k", name, edition);
+  }
+  return map.get("k");
+}
 
 describe("entry database edition fallback with Polished", () => {
   it("resolves a Polished lookup to the Ultimate entry when no Polished rework exists", () => {
@@ -16,25 +29,54 @@ describe("entry database edition fallback with Polished", () => {
     );
   });
 
-  it("keeps an editionless lookup on the first indexed entry", () => {
+  it("keeps an editionless lookup on the Ultimate entry", () => {
     expect(getEntryUrl("sphere", "alteration", "/", "power")).toBe(
       "/power/alteration/",
     );
   });
 
-  it("falls back from Polished to the Original-only entry", () => {
-    // Original-only ids carry a `-sop` suffix; Ultimate lookups reach them last.
-    const original = getEntryUrl(
-      "sphere",
-      "alteration",
-      "/",
-      "power",
-      "original",
+  it("picks Ultimate over Polished for an editionless caller", () => {
+    const bucket = bucketOf(
+      ["polished", "polished"],
+      ["ultimate", "ultimate"],
+      ["original", "original"],
     );
-    expect(original).toMatch(/^\/power\/alteration/);
+    expect(pickFromBucket(bucket)).toBe("ultimate");
+  });
+
+  it("picks a shared entry over Ultimate for an editionless caller", () => {
+    const bucket = bucketOf(
+      ["ultimate", "ultimate"],
+      [undefined, "shared"],
+      ["polished", "polished"],
+    );
+    expect(pickFromBucket(bucket)).toBe("shared");
+  });
+
+  it("falls back for an editionless caller to Polished, Original, then first", () => {
+    expect(pickFromBucket(bucketOf(["original", "o"], ["polished", "p"]))).toBe(
+      "p",
+    );
+    expect(pickFromBucket(bucketOf(["original", "o"]))).toBe("o");
+  });
+
+  it("falls back from Polished to an Original-only entry", () => {
+    const bucket = bucketOf(["original", "original"]);
+    expect(pickFromBucket(bucket, "polished")).toBe("original");
+    expect(pickFromBucket(bucket, "ultimate")).toBe("original");
+  });
+
+  it("prefers Ultimate over shared for a Polished caller", () => {
+    const bucket = bucketOf([undefined, "shared"], ["ultimate", "ultimate"]);
+    expect(pickFromBucket(bucket, "polished")).toBe("ultimate");
+    expect(pickFromBucket(bucket, "original")).toBe("shared");
+  });
+
+  it("returns nothing for an unknown lookup", () => {
     expect(
       getEntryUrl("sphere", "not-a-sphere", "/", "power", "polished"),
     ).toBeNull();
+    expect(pickFromBucket(undefined, "polished")).toBeUndefined();
   });
 
   it("never applies an edition to a non-Power system", () => {

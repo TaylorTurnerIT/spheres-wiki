@@ -22,9 +22,13 @@ import { contentEntryKey } from '@/lib/entryIdentity';
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
+  CLASS_TRAIT_PAIRING,
   editionCacheKey,
   type EditionInfo,
   getEditionInfo,
+  supersededByPolishedChecker,
+  supersededEntryKey,
+  supersededKeysByPolished,
 } from '@/lib/editionCounterparts';
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
 import { classTraitDetailPath } from '@/lib/classAttachments';
@@ -47,6 +51,8 @@ interface Props {
   tagMap: Map<string, import('@/lib/types').TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
+  /** Polished reworks replace this archetype, its traits, or its feats */
+  superseded: { archetype: boolean; traits: Set<string>; feats: Set<string> };
 }
 
 // fallow-ignore-next-line complexity
@@ -107,6 +113,18 @@ export async function getStaticPaths() {
     bookMetaMap,
     ARCHETYPE_PAIRING,
   );
+
+  const isArchetypeSuperseded = supersededByPolishedChecker(
+    archetypeMap.values(),
+    bookMetaMap,
+    ARCHETYPE_PAIRING.scopeOf,
+  );
+  const supersededTraitIds = supersededKeysByPolished(
+    classTraitMap.values(),
+    bookMetaMap,
+    CLASS_TRAIT_PAIRING.scopeOf,
+  );
+  const supersededFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, archetype] of archetypeMap) {
@@ -213,6 +231,11 @@ export async function getStaticPaths() {
           tagMap,
           bookMetaMap,
           edition,
+          superseded: {
+            archetype: isArchetypeSuperseded(archetype),
+            traits: supersededTraitIds,
+            feats: supersededFeatIds,
+          },
         },
         ...(cacheKey ? { cacheKey } : {}),
       });
@@ -237,6 +260,7 @@ const {
   tagMap,
   bookMetaMap,
   edition,
+  superseded,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
@@ -347,7 +371,9 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
   };
 }
 const archetypeProvenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, archetype.edition, archetype.system),
+  classifyEntryProvenance(sourceBook, archetype.edition, archetype.system, {
+    supersededByPolished: superseded.archetype,
+  }),
 );
 const archetypeEdition = resolveEffectivePowerEdition(
   sourceBook,
@@ -425,6 +451,7 @@ const archetypeEdition = resolveEffectivePowerEdition(
                     trait.edition,
                     trait.system,
                     archetypeEdition,
+                    superseded.traits.has(supersededEntryKey(trait)),
                   ),
                 )}
               />
@@ -453,6 +480,7 @@ const archetypeEdition = resolveEffectivePowerEdition(
                     bookMetaMap.get(feat.sourceBook),
                     feat.edition,
                     feat.system,
+                    { supersededByPolished: superseded.feats.has(supersededEntryKey(feat)) },
                   ),
                 )}
               />

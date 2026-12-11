@@ -9,6 +9,7 @@ import {
   buildArticleMagicItemsIndex,
   buildMagicItemEditionCounterparts,
   buildMagicItemRulesArticleIndex,
+  editionsMatch,
   getCanonicalMagicItemCategory,
   getMagicItemCategoryBrowseUrl,
   getMagicItemCategoryLabel,
@@ -423,5 +424,23 @@ describe("groupMagicItemsForCatalog", () => {
     expect(group.rows[0].summary.length).toBeLessThanOrEqual(110);
     expect(group.rows[0].summary.endsWith("…")).toBe(true);
     expect(MAGIC_ITEM_CATALOG_HEADING.slug).toBe("magic-item-catalog");
+  });
+});
+
+describe("editionsMatch", () => {
+  it("treats Polished and Ultimate as compatible", () => {
+    expect(editionsMatch("polished", "ultimate")).toBe(true);
+    expect(editionsMatch("ultimate", "polished")).toBe(true);
+  });
+
+  it("matches shared entries and identical editions", () => {
+    expect(editionsMatch(undefined, "original")).toBe(true);
+    expect(editionsMatch("polished", undefined)).toBe(true);
+    expect(editionsMatch("original", "original")).toBe(true);
+  });
+
+  it("keeps Original apart from Polished and Ultimate", () => {
+    expect(editionsMatch("original", "polished")).toBe(false);
+    expect(editionsMatch("ultimate", "original")).toBe(false);
   });
 });

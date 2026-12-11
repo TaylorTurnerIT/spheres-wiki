@@ -21,6 +21,8 @@ interface Props {
   article: ArticleEntry;
   book?: BookMeta;
   edition?: EditionInfo;
+  /** A Polished rework replaces this article (adds `superseded:polished`) */
+  supersededByPolished?: boolean;
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;
@@ -32,6 +34,7 @@ const {
   article,
   book,
   edition,
+  supersededByPolished = false,
   description,
   canonicalPath,
   noindex = false,
@@ -44,7 +47,7 @@ const sys = article.system;
 const sysLabel = sys ? SYSTEMS[sys as keyof typeof SYSTEMS]?.label : undefined;
 const displayBook = isDisplayableSourceBook(book) ? book : undefined;
 const provenance = compactProvenance(
-  classifyEntryProvenance(book, article.edition, sys),
+  classifyEntryProvenance(book, article.edition, sys, { supersededByPolished }),
 );
 
 const tocItems = showToc ? buildTocTree(headings) : [];

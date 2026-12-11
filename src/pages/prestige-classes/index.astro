@@ -5,13 +5,13 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import { SYSTEMS } from "@/config/site";
 import WikiPage from "@/layouts/WikiPage.astro";
 import { isPrestigeClass } from "@/lib/classProgression";
-import { supersededIdsByPolished } from "@/lib/editionCounterparts";
+import { supersededKeysByPolished } from "@/lib/editionCounterparts";
 import { resolveEntries } from "@/lib/resolveEntries";
 import { systemCssKey } from "@/lib/systems";
 import { url } from "@/lib/url";
 
 const { classMap, bookMetaMap } = await resolveEntries();
-const supersededClassIds = supersededIdsByPolished(classMap.values(), bookMetaMap);
+const supersededClassIds = supersededKeysByPolished(classMap.values(), bookMetaMap);
 
 const systemGroups = Object.entries(SYSTEMS)
   .map(([system, sys]) => {

@@ -3,7 +3,11 @@ import { getCollection, render } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import { buildArticleEditionCounterparts } from "@/lib/articleRoutes";
 import { resolveEntries } from "@/lib/resolveEntries";
-import { getEditionInfo, hasEditionUi } from "@/lib/editionCounterparts";
+import {
+  getEditionInfo,
+  hasEditionUi,
+  supersededByPolishedChecker,
+} from "@/lib/editionCounterparts";
 import { systemIdKey } from "@/lib/systems";
 import type { ArticleEntry } from "@/lib/types";
 
@@ -41,6 +45,10 @@ const editions = buildArticleEditionCounterparts(articleMap.values(), bookMetaMa
 const edition = resolvedArticle?.system
   ? getEditionInfo(editions, { system: resolvedArticle.system, id: resolvedArticle.id })
   : undefined;
+const supersededByPolished = supersededByPolishedChecker(
+  articleMap.values(),
+  bookMetaMap,
+)(article);
 ---
 
 <ArticlePage
@@ -49,6 +57,7 @@ const edition = resolvedArticle?.system
   description={description}
   headings={headings}
   edition={hasEditionUi(edition) ? edition : undefined}
+  supersededByPolished={supersededByPolished}
 >
   <Content />
 </ArticlePage>
