@@ -468,6 +468,98 @@ export function parseOldSopHeading(rawTitle) {
   };
 }
 
+// Intentionally skipped Wikidot boilerplate sections (cross-page directories
+// and Wild Magic tables live on dedicated pages, never inside sphere bodies).
+const ALLOWED_SKIPPED_SECTION_PATTERNS = [
+  /^old\s+.+\s+feats$/i,
+  /^old\s+advanced\s+.+\s+talents$/i,
+  /^old\s+.+\s+drawbacks$/i,
+  /^archetypes\s+specializing\s+in\b/i,
+  /^[\w-]+-focused\s+archetypes$/i,
+  /^wild\s+magic$/i,
+];
+
+const STATIC_WIKIDOT_ROUTES = {
+  "spheres of power": "/power/",
+  "spheres of might": "/might/",
+  "spheres of guile": "/guile/",
+  "champions of the spheres": "/champions/",
+  "champion feats": "/feats/",
+  "sphere feats": "/feats/",
+  "combat feats": "/feats/",
+  feats: "/feats/",
+  "casting traditions": "/power/casting-traditions/",
+};
+
+const linkResolverCache = new Map();
+
+function registerSphereRef(map, system, sphereId) {
+  const ref = `@${system}:sphere:${sphereId}`;
+  const slugKey = sphereId.toLowerCase();
+  const spaceKey = slugKey.replace(/-/g, " ");
+  if (!map.has(slugKey)) map.set(slugKey, ref);
+  if (!map.has(spaceKey)) map.set(spaceKey, ref);
+}
+
+function scanSystemSpheres(bookDir, system, map) {
+  const spheresDir = path.join(bookDir, system, "spheres");
+  if (!fs.existsSync(spheresDir)) return;
+  for (const entry of fs.readdirSync(spheresDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".md")) {
+      registerSphereRef(map, system, entry.name.slice(0, -3));
+    } else if (entry.isDirectory()) {
+      const nested = path.join(spheresDir, entry.name, `${entry.name}.md`);
+      if (fs.existsSync(nested)) registerSphereRef(map, system, entry.name);
+    }
+  }
+}
+
+function scanSphereLinks(contentDir) {
+  const map = new Map();
+  if (!fs.existsSync(contentDir)) return map;
+  for (const book of fs.readdirSync(contentDir, { withFileTypes: true })) {
+    if (!book.isDirectory()) continue;
+    const bookDir = path.join(contentDir, book.name);
+    for (const sys of ["power", "might", "guile", "champions"]) {
+      scanSystemSpheres(bookDir, sys, map);
+    }
+  }
+  return map;
+}
+
+export function buildRepoLinkResolver(contentDir = DEFAULT_CONTENT_DIR) {
+  const resolvedDir = path.resolve(contentDir);
+  if (linkResolverCache.has(resolvedDir)) {
+    return linkResolverCache.get(resolvedDir);
+  }
+  const sphereLinks = scanSphereLinks(resolvedDir);
+  const resolver = (rawTarget) => {
+    const normalized = rawTarget
+      .trim()
+      .replace(/^old[- ]+/i, "")
+      .replace(/\s+sphere$/i, "")
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+    if (Object.hasOwn(STATIC_WIKIDOT_ROUTES, normalized)) {
+      return STATIC_WIKIDOT_ROUTES[normalized];
+    }
+    return (
+      sphereLinks.get(normalized) ?? sphereLinks.get(kebab(normalized)) ?? null
+    );
+  };
+  linkResolverCache.set(resolvedDir, resolver);
+  return resolver;
+}
+
+function isAllowedSkippedSection(name, config) {
+  const lower = name.trim().toLowerCase();
+  const custom = new Set(
+    (config.allowedSkippedSections ?? []).map((s) => s.toLowerCase()),
+  );
+  if (custom.has(lower)) return true;
+  return ALLOWED_SKIPPED_SECTION_PATTERNS.some((re) => re.test(lower));
+}
+
 // ─── Stage 3: Markdown body cleaning ─────────────────────────────────────────
 
 function convertInlineItalics(line) {
@@ -486,9 +578,23 @@ function convertInlineSuperscripts(line) {
   });
 }
 
-function convertInlineLinks(line) {
-  let out = line.replace(/\[\[\[([^\]|]+)\|([^\]]+)\]\]\]/g, "$2");
-  out = out.replace(/\[\[\[([^\]]+)\]\]\]/g, "$1");
+function resolveWikidotToken(rawTarget, rawLabel, cleanCtx) {
+  const label = (rawLabel ?? rawTarget).trim();
+  const target = rawTarget.trim();
+  const href = cleanCtx?.linkResolver ? cleanCtx.linkResolver(target) : null;
+  if (href) return `[${label}](${href})`;
+  cleanCtx?.unmappedLinks?.add(target);
+  return label;
+}
+
+function convertInlineLinks(line, cleanCtx) {
+  let out = line.replace(
+    /\[\[\[([^\]|]+)\|([^\]]+)\]\]\]/g,
+    (_m, target, label) => resolveWikidotToken(target, label, cleanCtx),
+  );
+  out = out.replace(/\[\[\[([^\]]+)\]\]\]/g, (_m, target) =>
+    resolveWikidotToken(target, target, cleanCtx),
+  );
   out = out.replace(
     /\[\*?https?:\/\/spheresofpower\.wikidot\.com[^\s\]]*\s+([^\]]+)\]/gi,
     "$1",
@@ -503,9 +609,9 @@ function stripRawHtml(line) {
     .replace(/<\/?(?:sup|sub|span|div|font|b|i|u|strong|em)\b[^>]*>/gi, "");
 }
 
-function cleanInlineMarkup(line) {
+function cleanInlineMarkup(line, cleanCtx) {
   let out = normalizeQuotes(stripWikidotColor(line));
-  out = convertInlineLinks(out);
+  out = convertInlineLinks(out, cleanCtx);
   out = convertInlineSuperscripts(out);
   out = convertInlineItalics(out);
   out = stripRawHtml(out);
@@ -514,7 +620,7 @@ function cleanInlineMarkup(line) {
   return out.trimEnd();
 }
 
-function convertTableBlock(tableLines) {
+function convertTableBlock(tableLines, cleanCtx) {
   const out = [];
   let hasSeparator = false;
   for (const rawLine of tableLines) {
@@ -524,7 +630,13 @@ function convertTableBlock(tableLines) {
       rawCells.pop();
     }
     const cells = rawCells.map((cell) =>
-      cleanInlineMarkup(cell.replace(/^~?\s*/, "").trim()),
+      cleanInlineMarkup(
+        cell
+          .replace(/^~?[\s\u00a0]*/, "")
+          .replace(/[\s\u00a0]+/g, " ")
+          .trim(),
+        cleanCtx,
+      ),
     );
     out.push(`| ${cells.join(" | ")} |`);
     if (!hasSeparator && (isHeader || out.length === 1)) {
@@ -542,13 +654,13 @@ function isSourceOnlyLine(trimmed) {
   );
 }
 
-function convertFullLineSuperscript(trimmed) {
+function convertFullLineSuperscript(trimmed, cleanCtx) {
   const inner = trimmed.slice(2, -2).trim();
   const numMatch = inner.match(/^(\d+):\s*(.+)$/);
   if (numMatch) {
-    return `*(${numMatch[1]}) ${cleanInlineMarkup(numMatch[2])}*`;
+    return `*(${numMatch[1]}) ${cleanInlineMarkup(numMatch[2], cleanCtx)}*`;
   }
-  return cleanInlineMarkup(inner);
+  return cleanInlineMarkup(inner, cleanCtx);
 }
 
 function headingDepthForBody(wikidotLevel, hasIntermediateHeadings) {
@@ -566,10 +678,10 @@ function pushWithLeadingBlank(out, line) {
   out.push(line);
 }
 
-function flushTable(tableBuffer, out) {
+function flushTable(tableBuffer, out, cleanCtx) {
   if (tableBuffer.length === 0) return;
   if (out.length > 0 && out[out.length - 1].trim() !== "") out.push("");
-  out.push(...convertTableBlock(tableBuffer));
+  out.push(...convertTableBlock(tableBuffer, cleanCtx));
   out.push("");
   tableBuffer.length = 0;
 }
@@ -586,8 +698,8 @@ function isStructuralSkipLine(trimmed) {
   );
 }
 
-function handleHeadingLine(heading, out, hasIntermediateHeadings) {
-  const cleanTitle = cleanInlineMarkup(heading.rawTitle).replace(
+function handleHeadingLine(heading, out, hasIntermediateHeadings, cleanCtx) {
+  const cleanTitle = cleanInlineMarkup(heading.rawTitle, cleanCtx).replace(
     /\s*\[Core\]/gi,
     "",
   );
@@ -606,54 +718,76 @@ function appendGroupedBlockLine(out, line, isSameGroup) {
   out.push(line);
 }
 
-function handleTextLine(rawLine, out) {
-  const cleaned = cleanInlineMarkup(rawLine);
+function handleTextLine(rawLine, out, cleanCtx) {
+  const cleaned = cleanInlineMarkup(rawLine, cleanCtx);
   out.push(cleaned);
   if (/^\*[^*\n]+\*$/.test(cleaned.trim())) {
     out.push("");
   }
 }
 
-function processNonTableLine(rawLine, trimmed, out, hasIntermediateHeadings) {
+function processNonTableLine(
+  rawLine,
+  trimmed,
+  out,
+  hasIntermediateHeadings,
+  cleanCtx,
+) {
   if (trimmed === "") {
     if (out.length > 0 && out[out.length - 1] !== "") out.push("");
     return;
   }
   if (isStructuralSkipLine(trimmed)) return;
   if (/^\^\^.+\^\^$/.test(trimmed)) {
-    pushWithLeadingBlank(out, convertFullLineSuperscript(trimmed));
+    pushWithLeadingBlank(out, convertFullLineSuperscript(trimmed, cleanCtx));
     return;
   }
   const heading = parseHeadingLine(trimmed);
   if (heading) {
-    handleHeadingLine(heading, out, hasIntermediateHeadings);
+    handleHeadingLine(heading, out, hasIntermediateHeadings, cleanCtx);
     return;
   }
   if (/^\s*\*\s+\S/.test(rawLine)) {
-    const cleaned = cleanInlineMarkup(rawLine.replace(/^(\s*)\*\s+/, "$1- "));
+    const cleaned = cleanInlineMarkup(
+      rawLine.replace(/^(\s*)\*\s+/, "$1- "),
+      cleanCtx,
+    );
     appendGroupedBlockLine(out, cleaned, (prev) => /^\s*-\s+/.test(prev));
     return;
   }
   if (trimmed.startsWith(">")) {
-    appendGroupedBlockLine(out, cleanInlineMarkup(rawLine), (prev) =>
+    appendGroupedBlockLine(out, cleanInlineMarkup(rawLine, cleanCtx), (prev) =>
       prev.trim().startsWith(">"),
     );
     return;
   }
-  handleTextLine(rawLine, out);
+  handleTextLine(rawLine, out, cleanCtx);
 }
 
-function processBodyLine(rawLine, out, tableBuffer, hasIntermediateHeadings) {
+function extractTableRow(trimmed) {
+  if (trimmed.startsWith("||")) return trimmed;
+  const quoted = trimmed.match(/^>+\s*(\|\|.*)$/);
+  return quoted ? quoted[1] : null;
+}
+
+function processBodyLine(
+  rawLine,
+  out,
+  tableBuffer,
+  hasIntermediateHeadings,
+  cleanCtx,
+) {
   const trimmed = rawLine.trim();
-  if (trimmed.startsWith("||")) {
-    tableBuffer.push(trimmed);
+  const tableRow = extractTableRow(trimmed);
+  if (tableRow) {
+    tableBuffer.push(tableRow);
     return;
   }
-  flushTable(tableBuffer, out);
-  processNonTableLine(rawLine, trimmed, out, hasIntermediateHeadings);
+  flushTable(tableBuffer, out, cleanCtx);
+  processNonTableLine(rawLine, trimmed, out, hasIntermediateHeadings, cleanCtx);
 }
 
-export function cleanOldSopBody(rawBody) {
+export function cleanOldSopBody(rawBody, cleanCtx) {
   const lines = rawBody.split("\n");
   const hasIntermediateHeadings = lines.some((l) =>
     /^\+{2,3}\*?\s+\S/.test(l.trim()),
@@ -662,9 +796,15 @@ export function cleanOldSopBody(rawBody) {
   const tableBuffer = [];
 
   for (const rawLine of lines) {
-    processBodyLine(rawLine, out, tableBuffer, hasIntermediateHeadings);
+    processBodyLine(
+      rawLine,
+      out,
+      tableBuffer,
+      hasIntermediateHeadings,
+      cleanCtx,
+    );
   }
-  flushTable(tableBuffer, out);
+  flushTable(tableBuffer, out, cleanCtx);
 
   while (out.length > 0 && out[0].trim() === "") out.shift();
   while (out.length > 0 && out[out.length - 1].trim() === "") out.pop();
@@ -729,7 +869,7 @@ function resolveBookSlug(parsedHeading, config, flagged) {
   return config.handbookBook;
 }
 
-function parseBaseSection(section, config, flagged) {
+function parseBaseSection(section, config, flagged, cleanCtx) {
   const baseHeading = parseOldSopHeading(section.rawTitle);
   const baseSubNames = new Set(
     (config.baseSubAbilityHeadings ?? []).map((n) => n.toLowerCase()),
@@ -748,7 +888,7 @@ function parseBaseSection(section, config, flagged) {
           sphere: config.sphere,
           bookSlug: resolveBookSlug(baseHeading, config, flagged),
           tags: baseHeading.tags,
-          body: cleanOldSopBody(section.lines.join("\n")),
+          body: cleanOldSopBody(section.lines.join("\n"), cleanCtx),
         },
       ],
       overviewBlocks: [{ kind: "marker", name: baseHeading.name }],
@@ -771,13 +911,13 @@ function parseBaseSection(section, config, flagged) {
         sphere: config.sphere,
         bookSlug: resolveBookSlug(parsed, config, flagged),
         tags: parsed.tags,
-        body: cleanOldSopBody(block.lines.join("\n")),
+        body: cleanOldSopBody(block.lines.join("\n"), cleanCtx),
       });
       overviewBlocks.push({ kind: "marker", name: parsed.name });
     } else if (baseProseNames.has(lower)) {
       overviewBlocks.push({
         kind: "markdown",
-        text: `### ${parsed.name}\n\n${cleanOldSopBody(block.lines.join("\n"))}`,
+        text: `### ${parsed.name}\n\n${cleanOldSopBody(block.lines.join("\n"), cleanCtx)}`,
       });
     } else {
       mainBodyLines.push(`++++* ${block.rawTitle}`, ...block.lines);
@@ -791,15 +931,29 @@ function parseBaseSection(section, config, flagged) {
     sphere: config.sphere,
     bookSlug: resolveBookSlug(baseHeading, config, flagged),
     tags: baseHeading.tags,
-    body: cleanOldSopBody(mainBodyLines.join("\n")),
+    body: cleanOldSopBody(mainBodyLines.join("\n"), cleanCtx),
   });
 
   return { baseTalents, overviewBlocks };
 }
 
+function reconcileDuplicateCitation(existing, incoming, flagged, sphere) {
+  if (!incoming.hasExplicitCitation) return;
+  if (!existing.hasExplicitCitation) {
+    existing.bookSlug = incoming.bookSlug;
+    existing.hasExplicitCitation = true;
+    return;
+  }
+  if (existing.bookSlug !== incoming.bookSlug) {
+    flagged.push(
+      `Conflicting explicit citations for duplicate talent "${incoming.name}" in ${sphere}: "${existing.bookSlug}" vs "${incoming.bookSlug}"`,
+    );
+  }
+}
+
 function mergeTalentDuplicate(existing, incoming, flagged, sphere) {
-  const mergedTags = [...new Set([...existing.tags, ...incoming.tags])].sort();
-  existing.tags = mergedTags;
+  existing.tags = [...new Set([...existing.tags, ...incoming.tags])].sort();
+  reconcileDuplicateCitation(existing, incoming, flagged, sphere);
   const normA = existing.body.replace(/\s+/g, " ").trim();
   const normB = incoming.body.replace(/\s+/g, " ").trim();
   if (normA !== normB) {
@@ -809,49 +963,52 @@ function mergeTalentDuplicate(existing, incoming, flagged, sphere) {
   }
 }
 
-function parseTalentSection(
-  section,
-  sectionTags,
-  config,
-  talentsById,
-  stats,
-  flagged,
-) {
+function parseTalentSection(section, sectionTags, ctx) {
   const { preambleLines, blocks } = splitH4SubBlocks(section.lines);
   for (const block of blocks) {
     const parsed = parseOldSopHeading(block.rawTitle);
-    const id = config.idOverrides?.[parsed.id] ?? parsed.id;
-    const body = cleanOldSopBody(block.lines.join("\n"));
+    const id = ctx.config.idOverrides?.[parsed.id] ?? parsed.id;
+    const body = cleanOldSopBody(block.lines.join("\n"), ctx.cleanCtx);
     const tags = [...new Set([...parsed.tags, ...sectionTags])].sort();
-    const bookSlug = resolveBookSlug({ ...parsed, id }, config, flagged);
+    const bookSlug = resolveBookSlug(
+      { ...parsed, id },
+      ctx.config,
+      ctx.flagged,
+    );
     const candidate = {
       id,
       name: parsed.name,
       tier: "basic",
-      sphere: config.sphere,
+      sphere: ctx.config.sphere,
       bookSlug,
+      hasExplicitCitation: Boolean(parsed.sourceKey),
       tags,
       body,
     };
-    const existing = talentsById.get(candidate.id);
+    const existing = ctx.talentsById.get(candidate.id);
     if (existing) {
-      stats.deduplicated += 1;
-      mergeTalentDuplicate(existing, candidate, flagged, config.sphere);
+      ctx.stats.deduplicated += 1;
+      mergeTalentDuplicate(existing, candidate, ctx.flagged, ctx.config.sphere);
     } else {
-      talentsById.set(candidate.id, candidate);
+      ctx.talentsById.set(candidate.id, candidate);
     }
   }
-  return cleanOldSopBody(preambleLines.join("\n"));
+  return cleanOldSopBody(preambleLines.join("\n"), ctx.cleanCtx);
 }
 
-function renderOverviewSection(section) {
-  const title = cleanInlineMarkup(section.rawTitle);
-  const body = cleanOldSopBody(section.lines.join("\n"));
+function renderOverviewSection(section, cleanCtx) {
+  const title = cleanInlineMarkup(section.rawTitle, cleanCtx);
+  const body = cleanOldSopBody(section.lines.join("\n"), cleanCtx);
   return `## ${title}\n\n${body}`;
 }
 
 function appendBaseSection(section, ctx) {
-  const parsed = parseBaseSection(section, ctx.config, ctx.flagged);
+  const parsed = parseBaseSection(
+    section,
+    ctx.config,
+    ctx.flagged,
+    ctx.cleanCtx,
+  );
   ctx.baseTalents.push(...parsed.baseTalents);
   for (const blk of parsed.overviewBlocks) {
     ctx.overviewParts.push(blk.kind === "marker" ? `[${blk.name}]` : blk.text);
@@ -859,14 +1016,7 @@ function appendBaseSection(section, ctx) {
 }
 
 function appendTalentSection(section, title, sectionTags, ctx) {
-  const preamble = parseTalentSection(
-    section,
-    sectionTags,
-    ctx.config,
-    ctx.talentsById,
-    ctx.stats,
-    ctx.flagged,
-  );
+  const preamble = parseTalentSection(section, sectionTags, ctx);
   if (preamble) {
     ctx.overviewParts.push(`### ${title}\n\n${preamble}`);
   }
@@ -886,10 +1036,19 @@ function processSphereSection(section, ctx) {
     return;
   }
   if (ctx.overviewNames.has(lowerName)) {
-    ctx.overviewParts.push(renderOverviewSection(section));
+    ctx.overviewParts.push(renderOverviewSection(section, ctx.cleanCtx));
     return;
   }
-  ctx.skippedSections.push(parsedTitle.name || section.rawTitle);
+  const skippedName = cleanInlineMarkup(
+    parsedTitle.name || section.rawTitle,
+  ).trim();
+  ctx.skippedSections.push(skippedName);
+  if (!isAllowedSkippedSection(skippedName, ctx.config)) {
+    ctx.unexpectedSections.push(skippedName);
+    ctx.flagged.push(
+      `Unexpected skipped section "${skippedName}" in ${ctx.config.sphere} — add to base/talent/overview or allowedSkippedSections`,
+    );
+  }
 }
 
 /**
@@ -899,18 +1058,27 @@ function processSphereSection(section, ctx) {
  * @property {"base" | "basic"} tier
  * @property {string} sphere
  * @property {string} bookSlug
+ * @property {boolean} [hasExplicitCitation]
  * @property {string[]} tags
  * @property {string} body
  */
 
-export function parseOldSopSphere(rawText, config) {
+export function parseOldSopSphere(rawText, config, options = {}) {
+  const unmappedLinks = /** @type {Set<string>} */ (new Set());
+  const cleanCtx = {
+    linkResolver:
+      options.linkResolver ??
+      buildRepoLinkResolver(options.contentDir ?? DEFAULT_CONTENT_DIR),
+    unmappedLinks,
+  };
   const preprocessed = preprocessOldSopSource(rawText);
   const { introLines, sections } = splitTopLevelSections(preprocessed);
-  const introText = cleanOldSopBody(introLines.join("\n"));
+  const introText = cleanOldSopBody(introLines.join("\n"), cleanCtx);
   const description = introText || config.defaultDescription || "";
 
   const ctx = {
     config,
+    cleanCtx,
     baseNames: new Set(config.baseHeadingNames.map((n) => n.toLowerCase())),
     overviewNames: new Set(
       (config.overviewSections ?? []).map((n) => n.toLowerCase()),
@@ -919,6 +1087,7 @@ export function parseOldSopSphere(rawText, config) {
     talentsById: /** @type {Map<string, ParsedOldSopTalent>} */ (new Map()),
     overviewParts: /** @type {string[]} */ ([]),
     skippedSections: /** @type {string[]} */ ([]),
+    unexpectedSections: /** @type {string[]} */ ([]),
     flagged: /** @type {string[]} */ ([]),
     stats: { deduplicated: 0 },
   };
@@ -940,6 +1109,8 @@ export function parseOldSopSphere(rawText, config) {
     baseTalents: ctx.baseTalents,
     basicTalents: [...ctx.talentsById.values()],
     skippedSections: ctx.skippedSections,
+    unexpectedSections: ctx.unexpectedSections,
+    unmappedLinks: [...unmappedLinks].sort(),
     flagged: ctx.flagged,
     deduplicated: ctx.stats.deduplicated,
   };
@@ -1105,8 +1276,26 @@ function parseCliArgs(argv) {
   return opts;
 }
 
+function logSphereReport(sphereId, parsed, plan, writeResult) {
+  const byBook = {};
+  for (const item of plan) {
+    byBook[item.bookSlug] = (byBook[item.bookSlug] ?? 0) + 1;
+  }
+  console.log(
+    `[${sphereId}] base=${parsed.baseTalents.length} basic=${parsed.basicTalents.length} dedup=${parsed.deduplicated} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped} books=${JSON.stringify(byBook)}`,
+  );
+  if (parsed.skippedSections.length > 0) {
+    console.log(`  SKIPPED SECTIONS: ${parsed.skippedSections.join(" | ")}`);
+  }
+  if (parsed.unmappedLinks.length > 0) {
+    console.log(`  UNMAPPED LINKS: ${parsed.unmappedLinks.join(" | ")}`);
+  }
+  for (const note of parsed.flagged) console.warn(`  FLAG: ${note}`);
+}
+
 function main() {
   const opts = parseCliArgs(process.argv.slice(2));
+  let hasUnexpectedSections = false;
   for (const sphereId of opts.spheres) {
     const config = OLD_SPHERE_CONFIGS[sphereId];
     if (!config) {
@@ -1115,19 +1304,19 @@ function main() {
     }
     const sourcePath = path.join(opts.archiveDir, config.sourceFile);
     const raw = fs.readFileSync(sourcePath, "utf8");
-    const parsed = parseOldSopSphere(raw, config);
+    const parsed = parseOldSopSphere(raw, config, {
+      contentDir: opts.contentDir,
+    });
     const plan = buildOutputPlan(parsed, opts.contentDir);
-    const { written, skipped } = writePlan(plan, opts.mode);
-    const byBook = {};
-    for (const item of plan) {
-      byBook[item.bookSlug] = (byBook[item.bookSlug] ?? 0) + 1;
+    const writeResult = writePlan(plan, opts.mode);
+    logSphereReport(sphereId, parsed, plan, writeResult);
+    if (parsed.unexpectedSections.length > 0) {
+      hasUnexpectedSections = true;
     }
-    console.log(
-      `[${sphereId}] base=${parsed.baseTalents.length} basic=${parsed.basicTalents.length} dedup=${parsed.deduplicated} totalFiles=${plan.length} written=${written} skipped=${skipped} books=${JSON.stringify(byBook)}`,
-    );
-    if (parsed.flagged.length > 0) {
-      for (const note of parsed.flagged) console.warn(`  FLAG: ${note}`);
-    }
+  }
+  if (hasUnexpectedSections) {
+    console.error("Aborting: unexpected skipped section(s) encountered.");
+    process.exit(1);
   }
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildRepoLinkResolver,
   cleanOldSopBody,
   OLD_SPHERE_CONFIGS,
   parseOldSopHeading,
@@ -185,5 +186,125 @@ describe("parse-old-sop converter", () => {
     const coreMd = renderTalentMarkdown(parsed.basicTalents[0]);
     expect(coreMd).not.toContain("edition:");
     expect(coreMd).not.toContain("system:");
+  });
+
+  it("prefers explicit citations over default handbook book and flags conflicting explicit citations when merging duplicates", () => {
+    const raw = [
+      "title:Old Dark",
+      "Intro.",
+      "",
+      "+* Darkness [Core]",
+      "Base darkness.",
+      "",
+      "+* Blot Talents",
+      "++++* ##000000|Umbral Burst (blot, shadow)##",
+      "Shadow burst body.",
+      "",
+      "++++* ##000000|Conflict Talent (blot) [Core]##",
+      "Conflict body.",
+      "",
+      "+* Shadow Talents",
+      "++++* ##000000|Umbral Burst (blot, shadow) [Apoc]##",
+      "Shadow burst body.",
+      "",
+      "++++* ##000000|Conflict Talent (shadow) [Apoc]##",
+      "Conflict body.",
+    ].join("\n");
+
+    const parsed = parseOldSopSphere(raw, OLD_SPHERE_CONFIGS.dark);
+    const umbral = parsed.basicTalents.find((t) => t.id === "umbral-burst");
+    expect(umbral?.bookSlug).toBe("spheres-apocrypha-dark-talents");
+    expect(umbral?.tags).toEqual(["blot", "shadow"]);
+
+    expect(
+      parsed.flagged.some((msg) =>
+        msg.includes(
+          'Conflicting explicit citations for duplicate talent "Conflict Talent"',
+        ),
+      ),
+    ).toBe(true);
+  });
+
+  it("allows known boilerplate skipped sections and flags unexpected unknown sections", () => {
+    const raw = [
+      "title:Old Blood",
+      "Intro.",
+      "",
+      "+* Blood Control",
+      "Base blood.",
+      "",
+      "+* Old Blood Feats",
+      "Feat link.",
+      "",
+      "+* Archetypes Specializing in Blood",
+      "Archetypes.",
+      "",
+      "+* Wild Magic",
+      "Wild magic table.",
+      "",
+      "+* Surprise Rules Section",
+      "Unexpected content that must not be silently dropped.",
+    ].join("\n");
+
+    const parsed = parseOldSopSphere(raw, OLD_SPHERE_CONFIGS.blood);
+    expect(parsed.skippedSections).toEqual([
+      "Old Blood Feats",
+      "Archetypes Specializing in Blood",
+      "Wild Magic",
+      "Surprise Rules Section",
+    ]);
+    expect(parsed.unexpectedSections).toEqual(["Surprise Rules Section"]);
+    expect(
+      parsed.flagged.some((msg) =>
+        msg.includes('Unexpected skipped section "Surprise Rules Section"'),
+      ),
+    ).toBe(true);
+  });
+
+  it("converts blockquoted Wikidot tables (> || ... ||) into valid GFM Markdown tables", () => {
+    const raw = [
+      "> This variant expands animated objects:",
+      "> ",
+      "> ||~ Caster Level ||~ Size ||~ Hit Dice ||~ \u00a0Maximum Construction Points || ",
+      "> || 30 || Colossal+ || 16d10+100 || 7 || ",
+      "> || 36 || Colossal++ || 19d10+120 || 8 || ",
+      "> ",
+      "> Trailing quote.",
+    ].join("\n");
+
+    const cleaned = cleanOldSopBody(raw);
+    expect(cleaned).toContain(
+      "| Caster Level | Size | Hit Dice | Maximum Construction Points |\n| --- | --- | --- | --- |\n| 30 | Colossal+ | 16d10+100 | 7 |\n| 36 | Colossal++ | 19d10+120 | 8 |",
+    );
+    expect(cleaned).not.toContain("> ||");
+  });
+
+  it("resolves verifiable Wikidot [[[...]]] links to repo targets and reports unmapped links without dead links", () => {
+    const raw = [
+      "title:Old Blood",
+      "Intro.",
+      "",
+      "+* Blood Control",
+      "See the [[[Duelist]]] sphere, [[[Alchemy]]] sphere, [[[Light]]] sphere, [[[Champion Feats]]], [[[Spheres of Might]]], and [[[Sphere Bestiary]]].",
+    ].join("\n");
+
+    const resolver = buildRepoLinkResolver();
+    expect(resolver("Duelist")).toBe("@might:sphere:duelist");
+    expect(resolver("Alchemy")).toBe("@might:sphere:alchemy");
+    expect(resolver("Light")).toBe("@power:sphere:light");
+    expect(resolver("Champion Feats")).toBe("/feats/");
+    expect(resolver("Spheres of Might")).toBe("/might/");
+    expect(resolver("Sphere Bestiary")).toBeNull();
+
+    const parsed = parseOldSopSphere(raw, OLD_SPHERE_CONFIGS.blood);
+    const body = parsed.baseTalents[0].body;
+    expect(body).toContain("[Duelist](@might:sphere:duelist)");
+    expect(body).toContain("[Alchemy](@might:sphere:alchemy)");
+    expect(body).toContain("[Light](@power:sphere:light)");
+    expect(body).toContain("[Champion Feats](/feats/)");
+    expect(body).toContain("[Spheres of Might](/might/)");
+    expect(body).toContain("and Sphere Bestiary.");
+    expect(body).not.toContain("[Sphere Bestiary](");
+    expect(parsed.unmappedLinks).toEqual(["Sphere Bestiary"]);
   });
 });

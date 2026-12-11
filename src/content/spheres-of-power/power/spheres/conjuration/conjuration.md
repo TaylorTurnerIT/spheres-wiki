@@ -63,7 +63,7 @@ A mage companion must still spend feats to gain additional magic talents, as usu
 
 A martial companion may combine combat spheres and talents to create powerful martial techniques. Martial companions use the Proficient talent progression. When first summoned, they may choose either Charisma, Intelligence or Wisdom as their practitioner modifier. A martial companion does not gain the evasion, devotion, multiattack, and improved evasion special abilities. A martial companion may choose to give up the natural attacks granted by its base form to gain the Battle Creature (form) talent as a bonus talent.
 
-This archetype requires Spheres of Might.
+This archetype requires [Spheres of Might](/might/).
 
 ### Mindless
 
