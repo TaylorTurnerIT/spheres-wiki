@@ -1,6 +1,7 @@
 ---
 id: "artificers-healing"
 name: "Artificer's Healing"
+edition: "ultimate"
 sphere: technomancy
 dualSphere: life
 tags: []

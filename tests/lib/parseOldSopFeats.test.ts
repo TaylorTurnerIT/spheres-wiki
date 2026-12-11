@@ -12,8 +12,13 @@ import {
   parseFeatHeading,
   parseOldSopCategoryFeats,
   parseOldSopDualSphereFeats,
+  parseOldSopItemCreationFeats,
+  parseOldSopProtokinesisFeats,
+  parseOldSopRacialFeats,
   parseOldSopSphereFocusedFeats,
+  parseOldSopTechnomancyFeats,
   parseOldSopWave5c2a,
+  parseOldSopWave5c2b1,
   parseTaggedFeatHeading,
   renderFeatMarkdown,
 } from "../../scripts/parse-old-sop-feats.mjs";
@@ -27,6 +32,7 @@ function stubLinkResolver(target: string): string | null {
   const map: Record<string, string> = {
     alteration: "@power:sphere:alteration",
     protection: "@power:sphere:protection",
+    rituals: "@power:article:rituals",
     "sphere bestiary": "@power:article:sphere-bestiary",
   };
   return map[target.trim().toLowerCase()] ?? null;
@@ -807,6 +813,400 @@ describe("parse-old-sop-feats handbook category feats", () => {
       );
       expect(failed.status).not.toBe(0);
       expect(fs.existsSync(outDir)).toBe(false);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+const RACIAL_FIXTURE = [
+  "title:Old Racial Feats",
+  "Intro prose.",
+  "----",
+  "++++* Abundant Adrenaline (Combat, Racial) [Construct]",
+  "**Prerequisites:** Construct type or subtype.",
+  "**Benefit:** Take an extra swift action.",
+  "++++* Alraun Nose (Racial) [Plant]",
+  "**Prerequisites:** Plant subtype.",
+  "**Benefit:** You gain the scent ability.",
+  "++++* Cuazaj Breath, Expanded (Combat, Racial) [Cuazaj]",
+  "**Benefit:** Breath cone doubles.",
+].join("\n");
+
+const ITEM_CREATION_FIXTURE = [
+  "title:Old Item Creation Feats",
+  "Intro prose.",
+  "----",
+  "+++* Capture Spell (replaces Scribe Scroll) (item creation)",
+  "**Prerequisites:** Caster level 1st.",
+  "Create scrolls.",
+  "+++* Craft Rituals (item creation)",
+  "**Benefit:** You may research [[[rituals]]].",
+  "+++* Craft Spell Engine (replaces Craft Wand) (item creation)",
+  "**Table: Wand Pricing**",
+  "||~ Caster Level ||~ Price (gp) ||",
+  "|| 2 (base wand) || 1,000 ||",
+  "+++* Forge Charm (replaces Forge Ring) (item creation)",
+  "**Table: Charm Bonuses**",
+  "||~ Charm ||~ Required Base Sphere ||",
+  "|| AC bonus (other) || Various^^1^^ ||",
+  "^^**1:** Luck bonuses use Fate as a base sphere.^^",
+  "+++* Prepare Consumable",
+  "**Benefit:** Create consumables for one sphere.",
+  "+++* Smith Magical Weapons and Armor (replaces Craft Magical Arms or Armor) (item creation)",
+  "Table: Magical Weapon and Armor Pricing",
+  "||~ Weapon Bonus ||~ Base Price (gp) ||",
+  "|| +1 || 2,000 ||",
+  "**Table: Weapons Special Qualities**",
+  "||~ Weapon Special Quality ||~ Cost ||~ Sphere ||",
+  "|| Adaptive || +1 bonus || Creation ||",
+  "**Table: Armor Special Qualities**",
+  "||~ Armor/Shield Special Quality ||~ Cost ||~ Sphere ||",
+  "|| Benevolent || +1 bonus || War ||",
+  "++++* Versatile Crafter",
+  "**Benefit:** Bypass missing sphere.",
+  "++++* Wand Charger",
+  "**Benefit:** Recharge a wand.",
+].join("\n");
+
+const PROTOKINESIS_FIXTURE = [
+  "title:Old Protokinesis Feats",
+  "Intro prose.",
+  "----",
+  "++* Class Features",
+  "||~ Class ||~ Class Feature ||",
+  "|| Alchemist || Discovery ||",
+  "----",
+  "++* Feats",
+  "++++* Aggressive Mind Limb (combat, Protokinesis) [Apoc]",
+  "**Benefit:** Attack with mind limb.",
+  "++++* Counterweight (Protokinesis)",
+  "**Benefit:** Stand on thin surfaces.",
+  "++++* Equal and Opposite (combat, Protokinesis) [Apoc]",
+  "**Benefit:** Opposed bull rush.",
+  "++++* Improved Force Shield (combat, Protokinesis) [Apoc]",
+  "**Benefit:** Shield bonus increases to +3.",
+  "++++* Kinetic Juggler (Protokinesis) [Apoc]",
+  "**Benefit:** Float weapon.",
+  "++++* Poltergeist’s Fingers (Protokinesis) [Apoc]",
+  "**Benefit:** Steal maneuver.",
+  "++++* Remote Jostle (Combat, Protokinesis) [Apoc]",
+  "**Benefit:** Batter foe.",
+  "++++* Telekinetic Fist (Combat, Protokinesis) [Apoc]",
+  "**Benefit:** Reach +5 ft.",
+  "++++* Telekinetic Trigger (Protokinesis) [Apoc]",
+  "**Benefit:** Activate held items.",
+].join("\n");
+
+const TECHNOMANCY_FIXTURE = [
+  "+ New Casting Drawbacks",
+  "++++ Exposed Matrix",
+  "Visible matrix.",
+  "----",
+  "+ Feats",
+  "++++ Artificer’s Healing (Dual Sphere)",
+  "You restore “life” to your damaged devices",
+  "**Prerequisites:** Life Sphere^^SOP^^, Technomancy Sphere",
+  "",
+  "**Benefit:** Heal damaged objects.",
+  "++++ Harmonic Counter",
+  "Miracles both magical and mechanical buckle before your might",
+  "",
+  "**Prerequisite:** Counterspell^^SoP^^",
+  "",
+  "**Benefit:** Counter technological equipment.",
+  "++++ Heavy Wielding",
+  "**Prerequisites:** Strength 15",
+  "**Benefit:** Wield two-handed weapon one-handed.",
+  "++++ Program Puppeteer (Dual Sphere)",
+  "Your sprites enable you to manipulate artificial minds",
+  "**Prerequisites:** Mind Sphere^^SOP^^, Technomancy Sphere",
+  "",
+  "**Benefit:** Affect sprite-hosted constructs.",
+  "----",
+  "+ Casting Traditions",
+  "++++ Akashic",
+  "Ignore tradition text.",
+].join("\n");
+
+describe("parse-old-sop-feats Wave 5C-2B-1 (racial, item creation, protokinesis, technomancy)", () => {
+  it("strips race brackets on racial feats, maps tags, emits explicit edition, and blocks unknown brackets", () => {
+    const parsed = parseOldSopRacialFeats(RACIAL_FIXTURE, {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map([["alraun-nose", { sphere: "nature" }]]),
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+    expect(parsed.feats).toHaveLength(3);
+
+    const byId = featMapById(parsed.feats);
+    const adrenaline = getFeat(byId, "abundant-adrenaline");
+    expect(adrenaline).toMatchObject({
+      name: "Abundant Adrenaline",
+      bookSlug: "players-guide-to-skybourne",
+      folder: "racial",
+      tags: ["combat", "racial"],
+    });
+    expect(adrenaline.name).not.toContain("[");
+
+    const adrenalineMd = renderFeatMarkdown(adrenaline);
+    expect(adrenalineMd).toContain('edition: "original"');
+    expect(adrenalineMd).not.toContain("system:");
+    expect(adrenalineMd).not.toContain("[Construct]");
+
+    const alraunNose = getFeat(byId, "alraun-nose");
+    expect(alraunNose).toMatchObject({
+      name: "Alraun Nose",
+      sphere: "nature",
+      tags: ["racial"],
+    });
+
+    const badBracket = parseOldSopRacialFeats(
+      "++++* Mystery Feat (Racial) [UnknownRace]\n**Benefit:** Nope.",
+      { linkResolver: stubLinkResolver, usopMeta: new Map() },
+    );
+    expect(hasBlockingIssues(badBracket)).toBe(true);
+    expect(badBracket.unknownSourceKeys).toHaveLength(1);
+  });
+
+  it("parses +++* and ++++* item creation feats, preserves replaces clauses, tables, footnotes, and routing", () => {
+    const parsed = parseOldSopItemCreationFeats(ITEM_CREATION_FIXTURE, {
+      linkResolver: stubLinkResolver,
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+    expect(parsed.feats).toHaveLength(8);
+
+    const byId = featMapById(parsed.feats);
+
+    const capture = getFeat(byId, "capture-spell");
+    expect(capture).toMatchObject({
+      name: "Capture Spell",
+      bookSlug: "spheres-of-power",
+      folder: "item-creation",
+      tags: ["item-creation"],
+    });
+    expect(capture.body.startsWith("*Replaces Scribe Scroll.*\n\n")).toBe(true);
+    const captureMd = renderFeatMarkdown(capture);
+    expect(captureMd).not.toContain("edition:");
+    expect(captureMd).not.toContain("system:");
+
+    expect(getFeat(byId, "craft-rituals").body).toContain(
+      "[rituals](@power:article:rituals)",
+    );
+
+    const engine = getFeat(byId, "craft-spell-engine");
+    expect(engine.body).toContain("*Replaces Craft Wand.*");
+    expect(engine.body).toContain(
+      "| Caster Level | Price (gp) |\n| --- | --- |\n| 2 (base wand) | 1,000 |",
+    );
+
+    const charm = getFeat(byId, "forge-charm");
+    expect(charm.body).toContain("*Replaces Forge Ring.*");
+    expect(charm.body).toContain("| AC bonus (other) | Various (1) |");
+    expect(charm.body).toContain("**1:** Luck bonuses use Fate");
+    expect(charm.body).not.toContain("^^");
+    expect(charm.body).not.toContain("||");
+
+    const smith = getFeat(byId, "smith-magical-weapons-and-armor");
+    expect(smith.name).toBe("Smith Magical Weapons and Armor");
+    expect(smith.body).toContain("*Replaces Craft Magical Arms or Armor.*");
+    expect(smith.body).toContain("| Adaptive | +1 bonus | Creation |");
+    expect(smith.body).toContain("| Benevolent | +1 bonus | War |");
+
+    expect(getFeat(byId, "prepare-consumable")).toMatchObject({
+      folder: "item-creation",
+      tags: [],
+    });
+    expect(getFeat(byId, "versatile-crafter")).toMatchObject({
+      folder: "item-creation",
+      tags: ["item-creation"],
+    });
+    expect(getFeat(byId, "wand-charger")).toMatchObject({
+      folder: "general",
+      tags: ["general"],
+    });
+  });
+
+  it("splits protokinesis feats between telekinetics-handbook and spheres-apocrypha-protokinesis-feats while skipping 7 reused Apoc feats", () => {
+    const parsed = parseOldSopProtokinesisFeats(PROTOKINESIS_FIXTURE, {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map(),
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+    expect(parsed.skippedByCitation).toBe(7);
+    expect(parsed.feats).toHaveLength(2);
+
+    const byId = featMapById(parsed.feats);
+    const counterweight = getFeat(byId, "counterweight");
+    expect(counterweight).toMatchObject({
+      bookSlug: "telekinetics-handbook",
+      folder: "protokinesis",
+      tags: ["protokinesis"],
+    });
+    expect(renderFeatMarkdown(counterweight)).not.toContain("edition:");
+
+    const improved = getFeat(byId, "improved-force-shield");
+    expect(improved).toMatchObject({
+      bookSlug: "spheres-apocrypha-protokinesis-feats",
+      folder: "protokinesis",
+      sphere: "telekinesis",
+      tags: ["combat", "protokinesis"],
+    });
+    const improvedMd = renderFeatMarkdown(improved);
+    expect(improvedMd).toContain('edition: "original"');
+    expect(improvedMd).toContain("sphere: telekinesis");
+    expect(improvedMd).not.toContain("system:");
+
+    const unmappedApoc = parseOldSopProtokinesisFeats(
+      "++* Feats\n++++* Mystery Kinetic (Protokinesis) [Apoc]\n**Benefit:** Nope.",
+      { linkResolver: stubLinkResolver, usopMeta: new Map() },
+    );
+    expect(hasBlockingIssues(unmappedApoc)).toBe(true);
+    expect(unmappedApoc.unknownSourceKeys).toHaveLength(1);
+  });
+
+  it("parses technomancy feats, disambiguates harmonic-counter-technomancy, and strips SOP/SoP superscripts", () => {
+    const parsed = parseOldSopTechnomancyFeats(TECHNOMANCY_FIXTURE, {
+      linkResolver: stubLinkResolver,
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+    expect(parsed.feats).toHaveLength(4);
+
+    const byId = featMapById(parsed.feats);
+
+    const healing = getFeat(byId, "artificers-healing");
+    expect(healing).toMatchObject({
+      name: "Artificer's Healing",
+      bookSlug: "arcforge-campaign-setting-spheres-of-influence",
+      folder: "technomancy",
+      sphere: "technomancy",
+      dualSphere: "life",
+      tags: [],
+    });
+    expect(healing.body).toContain(
+      "**Prerequisites:** Life Sphere, Technomancy Sphere",
+    );
+    expect(healing.body).not.toContain("^^");
+    expect(renderFeatMarkdown(healing)).not.toContain("edition:");
+
+    const harmonic = getFeat(byId, "harmonic-counter-technomancy");
+    expect(harmonic).toMatchObject({
+      id: "harmonic-counter-technomancy",
+      name: "Harmonic Counter",
+      bookSlug: "arcforge-campaign-setting-spheres-of-influence",
+      folder: "counterspell",
+      tags: ["counterspell"],
+    });
+    expect(harmonic.body).toContain("**Prerequisite:** Counterspell");
+    expect(harmonic.body).not.toContain("^^");
+
+    expect(getFeat(byId, "heavy-wielding")).toMatchObject({
+      bookSlug: "arcforge-campaign-setting-spheres-of-influence",
+      folder: "general",
+      tags: ["general"],
+    });
+
+    const puppeteer = getFeat(byId, "program-puppeteer");
+    expect(puppeteer).toMatchObject({
+      bookSlug: "arcforge-campaign-setting-spheres-of-influence",
+      folder: "technomancy",
+      sphere: "technomancy",
+      dualSphere: "mind",
+      tags: [],
+    });
+    expect(puppeteer.body).toContain(
+      "**Prerequisites:** Mind Sphere, Technomancy Sphere",
+    );
+  });
+
+  it("runs combined Wave 5C-2B-1 batch and enforces two-phase CLI write safety", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-wave5c2b1-"));
+    try {
+      const archiveDir = path.join(tmpDir, "archive");
+      const outDir = path.join(tmpDir, "content");
+      fs.mkdirSync(archiveDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(archiveDir, "old-racial-feats.txt"),
+        RACIAL_FIXTURE,
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-item-creation-feats.txt"),
+        ITEM_CREATION_FIXTURE,
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-protokinesis-feats.txt"),
+        PROTOKINESIS_FIXTURE,
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-technomancy.txt"),
+        TECHNOMANCY_FIXTURE,
+      );
+
+      const batch = parseOldSopWave5c2b1(archiveDir, {
+        linkResolver: stubLinkResolver,
+        usopMeta: new Map(),
+      });
+      expect(hasBlockingIssues(batch)).toBe(false);
+      expect(batch.feats).toHaveLength(17);
+      expect(batch.skippedByCitation).toBe(7);
+
+      // Corrupt one file -> --wave5c2b1 --write must abort with 0 files written.
+      fs.writeFileSync(
+        path.join(archiveDir, "old-racial-feats.txt"),
+        `${RACIAL_FIXTURE}\n++++* Bad Race (Racial) [Martian]\n**Benefit:** Bad.`,
+      );
+      const failed = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--wave5c2b1",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+          "--write",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(failed.status).not.toBe(0);
+      expect(fs.existsSync(outDir)).toBe(false);
+
+      // Restore valid archive -> --wave5c2b1 --write succeeds and emits expected paths.
+      fs.writeFileSync(
+        path.join(archiveDir, "old-racial-feats.txt"),
+        RACIAL_FIXTURE,
+      );
+      const passed = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--wave5c2b1",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+          "--write",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(passed.status).toBe(0);
+      expect(
+        fs.existsSync(
+          buildFeatFilePath(outDir, {
+            id: "harmonic-counter-technomancy",
+            folder: "counterspell",
+            bookSlug: "arcforge-campaign-setting-spheres-of-influence",
+          }),
+        ),
+      ).toBe(true);
+      expect(
+        fs.existsSync(
+          buildFeatFilePath(outDir, {
+            id: "improved-force-shield",
+            folder: "protokinesis",
+            bookSlug: "spheres-apocrypha-protokinesis-feats",
+          }),
+        ),
+      ).toBe(true);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
