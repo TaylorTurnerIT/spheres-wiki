@@ -2,7 +2,7 @@
 id: "soul-drain"
 name: "Soul Drain"
 tier: advanced
-tags: ["extraordinary"]
+tags: []
 ---
 
 **Prerequisites:** Death sphere, caster level 5th.

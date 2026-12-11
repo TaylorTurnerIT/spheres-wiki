@@ -2,7 +2,7 @@
 id: "fastidious-mercy"
 name: "Fastidious Mercy"
 sphere: fate
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Use Mercy on yourself for free as a free action and choose which targets take lethal or nonlethal damage from Mercy-limited multi-target damage."
 ---

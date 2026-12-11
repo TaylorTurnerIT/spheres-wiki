@@ -3,7 +3,6 @@ id: in-too-deep
 name: In Too Deep
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Improve No Cost Too Great's caster level bonus while under non-dormant lesser or greater severance."
 ---

@@ -3,7 +3,6 @@ id: pawn-of-prophecy
 name: Pawn of Prophecy
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Increase Divine Future's die while you have a severance, and increase it further with a greater severance."
 ---

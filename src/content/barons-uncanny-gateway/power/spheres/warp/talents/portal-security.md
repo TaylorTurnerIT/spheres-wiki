@@ -2,7 +2,7 @@
 id: "portal-security"
 name: "Portal Security"
 tier: advanced
-tags: ["sm", "space"]
+tags: ["space"]
 ---
 
 **Prerequisites:** Warp sphere, caster level 5th.

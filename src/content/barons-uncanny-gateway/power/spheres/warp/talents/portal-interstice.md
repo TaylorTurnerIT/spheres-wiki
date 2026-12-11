@@ -2,7 +2,7 @@
 id: "portal-interstice"
 name: "Portal Interstice"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Warp sphere (Extradimensional Room, Mass Teleport [mass], Portal (advanced), Wormhole (space)), caster level 5th.

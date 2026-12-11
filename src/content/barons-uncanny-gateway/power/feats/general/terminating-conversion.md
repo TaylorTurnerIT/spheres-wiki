@@ -3,7 +3,6 @@ id: terminating-conversion
 name: Terminating Conversion
 tags:
   - general
-  - sm
 tier: feat
 summary: "Dismiss an active spell while casting to avoid increasing casting time from metamagic feats."
 ---

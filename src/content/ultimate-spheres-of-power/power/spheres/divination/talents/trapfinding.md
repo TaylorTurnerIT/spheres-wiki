@@ -2,7 +2,7 @@
 id: "trapfinding"
 name: "Trapfinding"
 tier: advanced
-tags: ["extraordinary", "sense"]
+tags: ["sense"]
 ---
 
 **Prerequisites:** Divination sphere (See Hazard (sense)), caster level 1st.

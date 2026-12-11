@@ -4,7 +4,6 @@ name: Focusing Control
 sphere: body-control
 tags:
   - champion
-  - sm
 tier: feat
 summary: "Regain martial focus whenever you begin a meditation as a move or standard action."
 ---

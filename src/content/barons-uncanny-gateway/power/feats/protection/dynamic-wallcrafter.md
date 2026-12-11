@@ -2,7 +2,7 @@
 id: "dynamic-wallcrafter"
 name: "Dynamic Wallcrafter"
 sphere: protection
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Move and reshape an energy wall or barrier you created as a move action."
 ---

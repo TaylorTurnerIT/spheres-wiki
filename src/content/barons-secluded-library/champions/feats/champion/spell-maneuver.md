@@ -4,7 +4,6 @@ name: Spell Maneuver
 tags:
   - champion
   - combat
-  - sm
 tier: feat
 summary: "Attempt a combat maneuver in place of a weapon attack when using a strike talent, delivering the magic effect on a success."
 ---

@@ -3,7 +3,6 @@ id: augmented-modulation
 name: Augmented Modulation
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Regain mental focus to change choices for aegis or enhancement effects you created on yourself."
 ---

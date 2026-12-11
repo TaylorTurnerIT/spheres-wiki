@@ -2,7 +2,7 @@
 id: "integrate-item"
 name: "Integrate Item"
 tier: advanced
-tags: ["alter", "sm"]
+tags: ["alter"]
 ---
 
 **Prerequisites:** Creation Sphere (Potent Alteration), caster level 5th

@@ -3,7 +3,6 @@ id: hucksters-hypothetical
 name: Huckster's Hypothetical
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Use cards drawn with Huckster's Gamble to assign values to your hypothesis dice pool."
 ---

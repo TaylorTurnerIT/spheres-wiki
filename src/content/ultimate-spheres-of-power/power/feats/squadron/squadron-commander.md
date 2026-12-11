@@ -3,7 +3,6 @@ id: squadron-commander
 name: Squadron Commander
 sphere: war
 tags:
-  - extraordinary
   - squadron
 tier: feat
 

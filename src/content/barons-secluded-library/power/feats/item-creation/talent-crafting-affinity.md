@@ -3,7 +3,6 @@ id: talent-crafting-affinity
 name: Talent Crafting Affinity
 tags:
   - item-creation
-  - sm
 tier: feat
 summary: "Reduce the complexity increase from one chosen talent when creating techniques or magic items."
 ---

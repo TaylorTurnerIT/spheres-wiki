@@ -2,7 +2,7 @@
 id: "greater-planar-zone"
 name: "Greater Planar Zone"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Warp Sphere (Manifest Planar Zone (advanced)), caster level 5th

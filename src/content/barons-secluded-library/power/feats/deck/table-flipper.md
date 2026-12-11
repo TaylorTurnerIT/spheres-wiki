@@ -3,7 +3,6 @@ id: table-flipper
 name: Table Flipper
 tags:
   - deck
-  - sm
 tier: feat
 summary: "Gain Control Caster-style abilities for interfering with characters who have the Card Casting drawback."
 ---

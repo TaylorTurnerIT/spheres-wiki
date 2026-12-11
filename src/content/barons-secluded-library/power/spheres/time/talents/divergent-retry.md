@@ -2,7 +2,7 @@
 id: "divergent-retry"
 name: "Divergent Retry"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Time Sphere (retry)

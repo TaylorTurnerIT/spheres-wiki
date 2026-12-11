@@ -3,7 +3,6 @@ id: spiteful-end
 name: Spiteful End
 tags:
   - general
-  - sm
 tier: feat
 summary: "Cast a curse sphere effect as an immediate action against a creature that renders you helpless or kills you."
 ---

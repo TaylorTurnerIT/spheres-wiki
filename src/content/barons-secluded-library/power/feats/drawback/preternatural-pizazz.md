@@ -3,7 +3,6 @@ id: preternatural-pizazz
 name: Preternatural Pizazz
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Gain a caster-level-based enhancement bonus to your next Intimidate or Perform check after creating a Magical Signs sphere effect."
 ---

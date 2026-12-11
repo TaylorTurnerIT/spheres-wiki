@@ -7,6 +7,11 @@ import { parse as parseYaml } from "yaml";
 import { inferFromPath } from "../src/lib/inferFromPath.ts";
 import { validateClassTable } from "./lib/class-table-validation.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
+import {
+  validateEntryTags,
+  validateTagDefinition,
+  validateUnusedTags,
+} from "./lib/tag-validation.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.resolve(__dirname, "../src/content");
@@ -185,6 +190,11 @@ function validateBookYamls(dir) {
   return { failed, bookSystems };
 }
 
+function reportErrors(errors) {
+  for (const error of errors) console.error(error);
+  return errors.length > 0;
+}
+
 function validateBodyMarkup(bodyText, relPath) {
   let failed = false;
   for (const rule of BODY_MARKUP_RULES) {
@@ -204,6 +214,7 @@ const allFiles = getMarkdownFilesRecursively(contentDir, {
   skipQuarantine: true,
 });
 const definedTags = new Set();
+const definedTagMeta = new Map(); // tagId -> { bookSlug, relPath }
 const referencedTags = new Map(); // tagId -> [filePaths]
 const idMap = new Map(); // id -> [filePaths]
 const { failed: bookYamlFailed, bookSystems } = validateBookYamls(contentDir);
@@ -277,6 +288,18 @@ for (const filePath of allFiles) {
   // tag checks
   if (entryType === "tag") {
     definedTags.add(entryId);
+    definedTagMeta.set(entryId, { bookSlug, relPath });
+    if (
+      reportErrors(
+        validateTagDefinition({
+          id: entryId,
+          label: frontmatter.label ?? frontmatter.name,
+          relPath,
+        }),
+      )
+    ) {
+      hasError = true;
+    }
     continue;
   }
 
@@ -298,6 +321,14 @@ for (const filePath of allFiles) {
 
   const tags = frontmatter.tags;
   if (!Array.isArray(tags)) continue;
+
+  if (
+    reportErrors(
+      validateEntryTags({ entryType, effectiveSystem, tags, relPath }),
+    )
+  ) {
+    hasError = true;
+  }
 
   for (const tag of tags) {
     if (typeof tag !== "string") continue;
@@ -322,6 +353,10 @@ for (const [tag, files] of [...referencedTags.entries()].sort()) {
   console.error(
     `Undefined tag "${tag}" referenced in ${files.length} file(s): [${fileList}]`,
   );
+  hasError = true;
+}
+
+if (reportErrors(validateUnusedTags(definedTagMeta, referencedTags))) {
   hasError = true;
 }
 

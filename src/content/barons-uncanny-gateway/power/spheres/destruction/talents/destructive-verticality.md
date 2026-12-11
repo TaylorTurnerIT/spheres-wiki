@@ -2,7 +2,7 @@
 id: "destructive-verticality"
 name: "Destructive Verticality"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Sphere, Explosive Orb, or Sculpt Blast)
