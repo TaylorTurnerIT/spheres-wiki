@@ -2,6 +2,7 @@
 id: "sprite-sustenance"
 name: "Sprite Sustenance"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 

@@ -2,6 +2,7 @@
 id: "glitch-manipulation"
 name: "Glitch Manipulation"
 tier: advanced
+edition: "ultimate"
 tags: ["program"]
 ---
 

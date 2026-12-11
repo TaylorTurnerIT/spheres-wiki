@@ -2,6 +2,7 @@
 id: "copious-charge"
 name: "Copious Charge"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 

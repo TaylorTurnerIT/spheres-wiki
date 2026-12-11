@@ -2,6 +2,7 @@
 id: "barrier"
 name: "Barrier"
 tier: basic
+edition: "ultimate"
 tags: ["program"]
 ---
 

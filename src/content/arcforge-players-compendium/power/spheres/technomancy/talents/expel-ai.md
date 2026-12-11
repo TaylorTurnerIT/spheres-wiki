@@ -2,6 +2,7 @@
 id: "expel-ai"
 name: "Expel AI"
 tier: advanced
+edition: "ultimate"
 tags: ["program"]
 ---
 

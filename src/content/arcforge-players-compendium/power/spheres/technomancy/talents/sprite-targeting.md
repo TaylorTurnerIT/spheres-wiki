@@ -2,6 +2,7 @@
 id: "sprite-targeting"
 name: "Sprite Targeting"
 tier: advanced
+edition: "ultimate"
 tags: []
 ---
 

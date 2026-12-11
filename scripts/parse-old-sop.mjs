@@ -83,6 +83,22 @@ const PAREN_TAG_MAP = {
   aegis: "aegis",
   ward: "ward",
   succor: "succor",
+  time: "time",
+  mandate: "mandate",
+  momentum: "momentum",
+  rally: "rally",
+  totem: "totem",
+  space: "space",
+  mantle: "mantle",
+  shroud: "shroud",
+  all: "all",
+  aridity: "aridity",
+  cold: "cold",
+  heat: "heat",
+  precipitation: "precipitation",
+  storm: "storm",
+  wind: "wind",
+  program: "program",
 };
 
 function buildFeatSection(sphereName, extraCategories = []) {
@@ -934,6 +950,209 @@ export const OLD_SPHERE_CONFIGS = {
       ]),
     ],
   },
+  time: {
+    sourceFile: "old-time.txt",
+    sphere: "time",
+    name: "Time",
+    icon: "time",
+    coreBook: "spheres-of-power",
+    handbookBook: "chronomancers-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Alter Time"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Time Sphere Talents": [],
+      "Time Talents": ["time"],
+    },
+    overviewSections: [],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Time Talents", tiers: ["basic"], tags: ["time"] },
+          {
+            label: "Time Sphere Talents",
+            tiers: ["basic"],
+            excludeTags: ["time"],
+          },
+          { label: "Advanced Time Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Time", [COMBAT_FEAT_CATEGORY]),
+    ],
+  },
+  war: {
+    sourceFile: "old-war.txt",
+    sphere: "war",
+    name: "War",
+    icon: "war",
+    introMode: "first-sentence",
+    coreBook: "spheres-of-power",
+    handbookBook: "battlemages-handbook",
+    apocBookByTalentId: {},
+    idOverrides: {
+      revitalize: "revitalize-war",
+    },
+    baseHeadingNames: ["Totem", "Rally"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "War Talents": [],
+      "Mandate Talents": ["mandate"],
+      "Momentum Talents": ["momentum"],
+      "Rally Talents": ["rally"],
+      "Totem Talents": ["totem"],
+    },
+    overviewSections: ["Mandate", "Momentum", "Player's Guide"],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Mandate Talents", tiers: ["basic"], tags: ["mandate"] },
+          { label: "Momentum Talents", tiers: ["basic"], tags: ["momentum"] },
+          { label: "Rally Talents", tiers: ["basic"], tags: ["rally"] },
+          { label: "Totem Talents", tiers: ["basic"], tags: ["totem"] },
+          {
+            label: "War Talents",
+            tiers: ["basic"],
+            excludeTags: ["mandate", "momentum", "rally", "totem"],
+          },
+          { label: "Advanced War Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("War", [
+        COMBAT_FEAT_CATEGORY,
+        { label: "Squadron Feats", tiers: ["feat"], tags: ["squadron"] },
+      ]),
+    ],
+  },
+  warp: {
+    sourceFile: "old-warp.txt",
+    sphere: "warp",
+    name: "Warp",
+    icon: "warp",
+    coreBook: "spheres-of-power",
+    handbookBook: "worldwalkers-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Teleport"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Warp Talents": [],
+      "Space Talents": ["space"],
+    },
+    overviewSections: ["Bend Space"],
+    allowedSkippedSections: [
+      "Warp Feats",
+      "Advanced Warp Talents",
+      "Warp Drawbacks",
+    ],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Space Talents", tiers: ["basic"], tags: ["space"] },
+          {
+            label: "Warp Talents",
+            tiers: ["basic"],
+            excludeTags: ["space"],
+          },
+          { label: "Advanced Warp Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Warp", [COMBAT_FEAT_CATEGORY]),
+    ],
+  },
+  weather: {
+    sourceFile: "old-weather.txt",
+    sphere: "weather",
+    name: "Weather",
+    icon: "weather",
+    introMode: "first-sentence",
+    coreBook: "spheres-of-power",
+    handbookBook: "tempestarians-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Control Weather"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    baseOverviewH2Headings: ["Ash", "Vog", "Additional Talent Types"],
+    talentSections: {
+      "Weather Talents": [],
+      "Mantle Talents": ["mantle"],
+      "Shroud Talents": ["shroud"],
+    },
+    overviewSections: ["GM Advice"],
+    allowedSkippedSections: [
+      "Weather Feats",
+      "Advanced Weather Talents",
+      "Weather Drawbacks",
+    ],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Mantle Talents", tiers: ["basic"], tags: ["mantle"] },
+          { label: "Shroud Talents", tiers: ["basic"], tags: ["shroud"] },
+          {
+            label: "Weather Talents",
+            tiers: ["basic"],
+            excludeTags: ["mantle", "shroud"],
+          },
+          { label: "Advanced Weather Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Weather"),
+    ],
+  },
+  technomancy: {
+    sourceFile: "old-technomancy.txt",
+    sphere: "technomancy",
+    name: "Technomancy",
+    icon: "technomancy",
+    stripIntroWikiNote: true,
+    allowLeadingH2Sections: true,
+    allowH3Talents: true,
+    proseBaseHeader: true,
+    coreBook: "arcforge-campaign-setting-spheres-of-influence",
+    handbookBook: "arcforge-campaign-setting-spheres-of-influence",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Sprite"],
+    baseSubAbilityHeadings: ["Drain", "Interfere", "Power", "Transfer"],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Technomancy Talents": [],
+      "Program Talents": ["program"],
+    },
+    advancedTalentSections: {
+      "Technomancy Advanced Talents": [],
+    },
+    overviewSections: ["Alternate Divination"],
+    allowedSkippedSections: [
+      "Incanter Sphere Specialization",
+      "Prodigy Imbue Sequence",
+      "New Casting Boons",
+      "New Casting Drawbacks",
+      "New Martial Talents",
+      "Feats",
+      "Casting Traditions",
+    ],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          {
+            label: "Technomancy Talents",
+            tiers: ["basic"],
+            excludeTags: ["program"],
+          },
+          { label: "Program Talents", tiers: ["basic"], tags: ["program"] },
+          { label: "Advanced Technomancy Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Technomancy"),
+    ],
+  },
 };
 
 // ─── Stage 1: Preprocess raw Wikidot source ──────────────────────────────────
@@ -1265,6 +1484,7 @@ function cleanInlineMarkup(line, cleanCtx) {
     "$1**$2**",
   );
   out = stripRawHtml(out);
+  out = out.replace(/^(\*\*|\*)([^*\n]+?)\s*\[(?:Core|Apoc)\]\1$/i, "$1$2$1");
   out = out.replace(/(\*\*[^*\n]+:\*\*)([A-Za-z])/g, "$1 $2");
   out = out.replace(/[ \t]+_[ \t]*$/, "");
   return out.trimEnd();
@@ -1429,7 +1649,7 @@ function handleTextLine(rawLine, out, cleanCtx) {
   }
   const cleaned = cleanInlineMarkup(rawLine, cleanCtx);
   out.push(cleaned);
-  if (/^\*[^*\n]+\*$/.test(cleaned.trim())) {
+  if (/^(?:\*\*[^*\n]+\*\*|\*[^*\n]+\*)$/.test(cleaned.trim())) {
     out.push("");
   }
 }
@@ -1474,6 +1694,15 @@ function processContentLine(rawLine, trimmed, state) {
   const { out, headingFlags, cleanCtx } = state;
   if (/^\^\^.+\^\^$/.test(trimmed)) {
     pushWithLeadingBlank(out, convertFullLineSuperscript(trimmed, cleanCtx));
+    return;
+  }
+  const leadingFootnote = trimmed.match(/^\^\^(\d+)\^\^\s+(.+)$/);
+  if (leadingFootnote) {
+    pushWithLeadingBlank(
+      out,
+      `*(${leadingFootnote[1]}) ${cleanInlineMarkup(leadingFootnote[2], cleanCtx)}*`,
+    );
+    out.push("");
     return;
   }
   const heading = parseHeadingLine(trimmed);
@@ -1563,15 +1792,25 @@ export function cleanOldSopBody(rawBody, cleanCtx) {
 
 // ─── Stage 4: Section splitting & entry extraction ───────────────────────────
 
-function splitTopLevelSections(preprocessed) {
+function isTopLevelSectionHeading(heading, seenH1, allowLeadingH2) {
+  if (!heading) return false;
+  return (
+    heading.level === 1 || (allowLeadingH2 && !seenH1 && heading.level === 2)
+  );
+}
+
+function splitTopLevelSections(preprocessed, config = {}) {
   const lines = preprocessed.split("\n");
   const introLines = [];
   const sections = [];
+  const allowLeadingH2 = Boolean(config.allowLeadingH2Sections);
+  let seenH1 = false;
   let current = null;
 
   for (const line of lines) {
     const heading = parseHeadingLine(line.trim());
-    if (heading && heading.level === 1) {
+    if (heading?.level === 1) seenH1 = true;
+    if (isTopLevelSectionHeading(heading, seenH1, allowLeadingH2)) {
       if (current) sections.push(current);
       current = { rawTitle: heading.rawTitle, lines: [] };
       continue;
@@ -1584,14 +1823,14 @@ function splitTopLevelSections(preprocessed) {
   return { introLines, sections };
 }
 
-function splitH4SubBlocks(lines) {
+function splitH4SubBlocks(lines, minLevel = 4) {
   const preambleLines = [];
   const blocks = [];
   let current = null;
 
   for (const line of lines) {
     const heading = parseHeadingLine(line.trim());
-    if (heading && heading.level === 4) {
+    if (heading && heading.level >= minLevel && heading.level <= 4) {
       if (current) blocks.push(current);
       current = { rawTitle: heading.rawTitle, lines: [] };
       continue;
@@ -1684,6 +1923,34 @@ function splitBaseOverviewH2(lines, overviewH2Names) {
   return { keptLines, overviewSections };
 }
 
+function attachBaseHeader(
+  baseHeading,
+  mainBodyLines,
+  baseTalents,
+  overviewBlocks,
+  ctx,
+) {
+  const { config, cleanCtx } = ctx;
+  const body = cleanOldSopBody(mainBodyLines.join("\n"), cleanCtx);
+  if (config.proseBaseHeader) {
+    overviewBlocks.unshift({
+      kind: "markdown",
+      text: `## ${baseHeading.name}\n\n${body}`,
+    });
+    return;
+  }
+  baseTalents.unshift({
+    id: baseHeading.id,
+    name: baseHeading.name,
+    tier: "base",
+    sphere: config.sphere,
+    bookSlug: resolveBookSlug(baseHeading, config, ctx),
+    tags: baseHeading.tags,
+    body,
+  });
+  overviewBlocks.unshift({ kind: "marker", name: baseHeading.name });
+}
+
 function parseBaseSection(section, ctx) {
   const { config, cleanCtx } = ctx;
   const baseHeading = parseOldSopHeading(section.rawTitle);
@@ -1706,29 +1973,16 @@ function parseBaseSection(section, ctx) {
   }));
 
   if (baseSubNames.size === 0 && baseProseNames.size === 0) {
-    return {
-      baseTalents: [
-        {
-          id: baseHeading.id,
-          name: baseHeading.name,
-          tier: "base",
-          sphere: config.sphere,
-          bookSlug: resolveBookSlug(baseHeading, config, ctx),
-          tags: baseHeading.tags,
-          body: cleanOldSopBody(keptLines.join("\n"), cleanCtx),
-        },
-      ],
-      overviewBlocks: [
-        { kind: "marker", name: baseHeading.name },
-        ...trailingOverviewBlocks,
-      ],
-    };
+    const baseTalents = [];
+    const overviewBlocks = [...trailingOverviewBlocks];
+    attachBaseHeader(baseHeading, keptLines, baseTalents, overviewBlocks, ctx);
+    return { baseTalents, overviewBlocks };
   }
 
   const { preambleLines, blocks } = splitH4SubBlocks(keptLines);
   const mainBodyLines = [...preambleLines];
   const baseTalents = [];
-  const overviewBlocks = [{ kind: "marker", name: baseHeading.name }];
+  const overviewBlocks = [];
 
   for (const block of blocks) {
     const parsed = parseOldSopHeading(block.rawTitle);
@@ -1754,16 +2008,13 @@ function parseBaseSection(section, ctx) {
     }
   }
 
-  baseTalents.unshift({
-    id: baseHeading.id,
-    name: baseHeading.name,
-    tier: "base",
-    sphere: config.sphere,
-    bookSlug: resolveBookSlug(baseHeading, config, ctx),
-    tags: baseHeading.tags,
-    body: cleanOldSopBody(mainBodyLines.join("\n"), cleanCtx),
-  });
-
+  attachBaseHeader(
+    baseHeading,
+    mainBodyLines,
+    baseTalents,
+    overviewBlocks,
+    ctx,
+  );
   overviewBlocks.push(...trailingOverviewBlocks);
   return { baseTalents, overviewBlocks };
 }
@@ -1803,7 +2054,8 @@ function resolveTalentId(parsedId, sectionTitle, config) {
 }
 
 function parseTalentSection(section, sectionTitle, sectionTags, ctx, tier) {
-  const { preambleLines, blocks } = splitH4SubBlocks(section.lines);
+  const minLevel = ctx.config.allowH3Talents ? 3 : 4;
+  const { preambleLines, blocks } = splitH4SubBlocks(section.lines, minLevel);
   const targetMap =
     tier === "advanced" ? ctx.advancedTalentsById : ctx.talentsById;
   for (const block of blocks) {
@@ -1919,24 +2171,31 @@ function processSphereSection(section, ctx) {
   handleSkippedSection(section, parsedTitle, ctx);
 }
 
+function normalizeIntroText(introText, config) {
+  if (!config.stripIntroWikiNote) return introText;
+  return introText.replace(/^\*\*Wiki Note:\*\*[^\n]*(?:\n\n|$)/, "").trim();
+}
+
+function splitFirstSentence(text) {
+  const match = text.match(/^([^.!?]+[.!?])\s+([\s\S]+)$/);
+  if (!match) return null;
+  return { description: match[1].trim(), leadingOverview: match[2].trim() };
+}
+
 function resolveIntroAndDescription(introText, config) {
+  const text = normalizeIntroText(introText, config);
   if (config.introMode === "overview") {
     return {
       description: config.defaultDescription || "",
-      leadingOverview: introText || "",
+      leadingOverview: text,
     };
   }
-  if (config.introMode === "first-sentence" && introText) {
-    const match = introText.match(/^([^.!?]+[.!?])\s+([\s\S]+)$/);
-    if (match) {
-      return {
-        description: match[1].trim(),
-        leadingOverview: match[2].trim(),
-      };
-    }
+  if (config.introMode === "first-sentence") {
+    const split = splitFirstSentence(text);
+    if (split) return split;
   }
   return {
-    description: introText || config.defaultDescription || "",
+    description: text || config.defaultDescription || "",
     leadingOverview: "",
   };
 }
@@ -1962,7 +2221,7 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     unmappedLinks,
   };
   const preprocessed = preprocessOldSopSource(rawText);
-  const { introLines, sections } = splitTopLevelSections(preprocessed);
+  const { introLines, sections } = splitTopLevelSections(preprocessed, config);
   const introText = cleanOldSopBody(introLines.join("\n"), cleanCtx);
   const { description, leadingOverview } = resolveIntroAndDescription(
     introText,
