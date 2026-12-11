@@ -105,15 +105,19 @@ export type RepeatRule = {
   valueMode?: "flat" | "per-selection" | "scaling";
 };
 
-export type DrawbackEntry = {
-  type: "drawback";
+type BaseEntry = {
   id: string;
-  system: string;
+  canonicalId?: string;
   name: string;
   sourceBook: string;
   edition?: PowerEdition;
   tags: string[];
   modifies?: string;
+};
+
+export type DrawbackEntry = BaseEntry & {
+  type: "drawback";
+  system: string;
   drawbackKind: "general" | "sphere" | "dual-sphere";
   drawbackValue: number;
   sphere?: string;
@@ -128,15 +132,9 @@ export type DrawbackEntry = {
   rules?: TraditionRule[];
 };
 
-export type BoonEntry = {
+export type BoonEntry = BaseEntry & {
   type: "boon";
-  id: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   boonCost: number;
   repeat?: RepeatRule;
   choices?: TraditionChoice[];
@@ -145,15 +143,9 @@ export type BoonEntry = {
   rules?: TraditionRule[];
 };
 
-export type TraditionEntry = {
+export type TraditionEntry = BaseEntry & {
   type: "tradition";
-  id: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   traditionKind: "standard" | "custom" | "card" | "variant";
   magicType?: "arcane" | "divine" | "psychic" | "other" | "none" | "custom";
   cam: {
@@ -171,36 +163,23 @@ export type TraditionEntry = {
   rules?: TraditionRule[];
 };
 
-export type SphereEntry = {
+export type SphereEntry = BaseEntry & {
   type: "sphere";
-  id: string;
-  canonicalId?: string;
   system: string;
-  name: string;
   icon: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   categoryDefinitions?: TalentCategory[];
   sectionDefinitions?: SectionDefinition[];
 };
 
-export type TalentEntry = {
+export type TalentEntry = BaseEntry & {
   type: "talent";
-  id: string;
   sphere: string;
   canonicalSphere?: string;
   dualSphere?: string;
   canonicalDualSphere?: string;
   system: string;
   tier: "base" | "basic" | "advanced";
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
   hasPrerequisites?: boolean;
-  modifies?: string;
 };
 
 export type ClassTableData = {
@@ -216,15 +195,9 @@ export type ClassTableData = {
   customSaveRows?: Record<number, string[]>;
 };
 
-export type ClassEntry = {
+export type ClassEntry = BaseEntry & {
   type: "class";
-  id: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   subtitle?: string;
   description?: string;
   hitDie?: number;
@@ -245,71 +218,37 @@ export type ClassEntry = {
   isPrestige?: boolean;
 };
 
-export type ClassFeatureEntry = {
+export type ClassFeatureEntry = BaseEntry & {
   type: "class-feature";
-  id: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   className: string;
   level: number | number[];
   isTraitContainer?: boolean;
 };
 
-export type ClassTraitEntry = {
+export type ClassTraitEntry = BaseEntry & {
   type: "class-trait";
-  id: string;
-  canonicalId?: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   className: string;
   featureId: string;
   requires?: string;
 };
 
-export type ArticleEntry = {
+export type ArticleEntry = BaseEntry & {
   type: "article";
-  id: string;
-  canonicalId?: string;
   system?: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
 };
 
-export type ArchetypeEntry = {
+export type ArchetypeEntry = BaseEntry & {
   type: "archetype";
-  id: string;
-  canonicalId?: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   className: string;
   spheres?: string[];
 };
 
-export type ArchetypeFeatureEntry = {
+export type ArchetypeFeatureEntry = BaseEntry & {
   type: "archetype-feature";
-  id: string;
-  canonicalId?: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
-  tags: string[];
-  modifies?: string;
   archetypeId: string;
   level: number | number[];
   replaces?: string[];
@@ -332,23 +271,16 @@ export type TagEntry = {
   hidden?: boolean;
 };
 
-export type FeatEntry = {
+export type FeatEntry = BaseEntry & {
   type: "feat";
-  id: string;
-  canonicalId?: string;
   system: string;
-  name: string;
-  sourceBook: string;
-  edition?: PowerEdition;
   sphere?: string;
   canonicalSphere?: string;
   category?: string;
   dualSphere?: string;
   canonicalDualSphere?: string;
   summary?: string;
-  tags: string[];
   hasPrerequisites?: boolean;
-  modifies?: string;
 };
 
 export type AnyEntry =

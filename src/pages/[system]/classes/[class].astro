@@ -14,6 +14,7 @@ import ClassInfoBlock from '@/components/ClassInfoBlock.astro';
 import MobileToc from '@/components/MobileToc.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import {
+  classifyChildCardProvenance,
   classifyEntryProvenance,
   compactProvenance,
   resolveEffectivePowerEdition,
@@ -308,15 +309,25 @@ function getArchetypeDescription(replaces: string | undefined, rawText: string, 
   return cleanArchetypeDescription(rawText) || fallback;
 }
 
+const classProvenance = compactProvenance(
+  classifyEntryProvenance(sourceBook, cls.edition, cls.system),
+);
+const classEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  cls.edition,
+  cls.system,
+);
+
 function buildArchetypeOption(arc: ArchetypeEntry) {
   const collEntry = archetypeCollEntries.get(arc.id);
   const rawText = collEntry?.body || '';
   const acfReplacesDesc = (arc as any)._acfReplacesDesc as string | undefined;
   const provenance = compactProvenance(
-    classifyEntryProvenance(
+    classifyChildCardProvenance(
       bookMetaMap.get(arc.sourceBook),
       arc.edition,
       arc.system,
+      classEdition,
     ),
   );
   const prefSystem = provenance ? arc.system : undefined;
@@ -331,14 +342,6 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
 
 // Pre-compute archetype selector options for ArchetypeSwapper
 const archetypeOptions = archetypes.map(buildArchetypeOption);
-const classProvenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, cls.edition, cls.system),
-);
-const classEdition = resolveEffectivePowerEdition(
-  sourceBook,
-  cls.edition,
-  cls.system,
-);
 ---
 <WikiPage title={`${cls.name} — ${sysConfig.label} Wiki`} activeNamespace={system}>
 
