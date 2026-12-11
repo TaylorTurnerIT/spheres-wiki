@@ -90,6 +90,7 @@ const TalentContent = collEntry ? (await render(collEntry)).Content : null;
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
+  entryEdition={talent.edition}
   Content={TalentContent}
   pagefindFilters={[searchFilter, "type:talent"]}
   pagefindMeta={{

@@ -377,7 +377,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
         type: "talent",
         sphere: "Alteration",
         tags: "talent, basic",
-        provenance: "pub:drop-dead-studios",
+        provenance: "pub:drop-dead-studios edition:ultimate",
       },
       {
         url: "/spheres-wiki/power/alteration/studio-m-talent/",
@@ -404,7 +404,15 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
         type: "talent",
         sphere: "Alteration",
         tags: "talent, basic",
-        provenance: "pub:drop-dead-studios original",
+        provenance: "pub:drop-dead-studios edition:original",
+      },
+      {
+        url: "/spheres-wiki/champions/classes/sage/",
+        title: "Alpha Champions Sage",
+        system: "Champions of the Spheres",
+        type: "class",
+        tags: "class",
+        provenance: "pub:drop-dead-studios",
       },
     ];
 
@@ -440,18 +448,35 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
       });
     };
 
-    // Hide Studio M and April Fools (default Ultimate Power also hides original)
+    // Hide Studio M and April Fools (default Ultimate Power also hides edition:original)
     localStorage.setItem("pref:hidden-publishers", '["studio-m"]');
     localStorage.setItem("pref:show-april-fools", "false");
 
     const filteredTitles = await runQuery("alpha");
-    expect(filteredTitles).toHaveLength(1);
-    expect(filteredTitles[0]).toContain("Alpha Core Talent");
+    expect(filteredTitles).toHaveLength(2);
+    expect(filteredTitles.some((t) => t.includes("Alpha Core Talent"))).toBe(
+      true,
+    );
+    expect(filteredTitles.some((t) => t.includes("Alpha Champions Sage"))).toBe(
+      true,
+    );
+    expect(
+      filteredTitles.some((t) => t.includes("Alpha Original Talent")),
+    ).toBe(false);
 
-    // Switching to Original Power edition reveals the original-tagged entry
+    // Switching to Original Power edition hides edition:ultimate, reveals edition:original,
+    // and keeps Champions visible
     localStorage.setItem("pref:power-edition", "original");
-    const originalTitles = await runQuery("alpha original");
-    expect(originalTitles).toHaveLength(1);
-    expect(originalTitles[0]).toContain("Alpha Original Talent");
+    const originalTitles = await runQuery("alpha");
+    expect(originalTitles).toHaveLength(2);
+    expect(
+      originalTitles.some((t) => t.includes("Alpha Original Talent")),
+    ).toBe(true);
+    expect(originalTitles.some((t) => t.includes("Alpha Champions Sage"))).toBe(
+      true,
+    );
+    expect(originalTitles.some((t) => t.includes("Alpha Core Talent"))).toBe(
+      false,
+    );
   });
 });

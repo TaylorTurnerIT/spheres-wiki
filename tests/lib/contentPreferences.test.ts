@@ -7,6 +7,8 @@ import { parse as parseYaml } from "yaml";
 import {
   buildDefaultPreferences,
   classifyBookProvenance,
+  classifyChildCardProvenance,
+  classifyEntryProvenance,
   compactProvenance,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
@@ -14,9 +16,11 @@ import {
   PREF_KEYS,
   readPreferences,
   resetAllPreferences,
+  resolveEffectivePowerEdition,
   savePreferences,
 } from "../../src/lib/contentPreferences";
 import { applyDomPreferenceFilters } from "../../src/lib/preferencesDomClient";
+import type { PowerEdition } from "../../src/lib/types";
 
 function loadBook(slug: string) {
   const file = path.resolve(process.cwd(), "src/content", slug, "_book.yaml");
@@ -25,6 +29,7 @@ function loadBook(slug: string) {
     slug,
     publisher: raw.publisher,
     publishedDate: String(raw.publishedDate ?? ""),
+    edition: raw.edition as PowerEdition | undefined,
   };
 }
 
@@ -34,8 +39,24 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     document.body.innerHTML = "";
   });
 
-  it("classifies real books into neutral pub:<slug>, april-fools, original, and core tokens", () => {
-    expect(classifyBookProvenance(loadBook("ultimate-spheres-of-power"))).toBe(
+  it("classifies real books into neutral pub:<slug>, april-fools, edition:*, and core tokens", () => {
+    const usop = loadBook("ultimate-spheres-of-power");
+    expect(classifyBookProvenance(usop)).toBe(
+      "pub:drop-dead-studios edition:ultimate",
+    );
+    expect(classifyEntryProvenance(usop, undefined, "power")).toBe(
+      "pub:drop-dead-studios edition:ultimate",
+    );
+    expect(classifyEntryProvenance(usop, undefined, "champions")).toBe(
+      "pub:drop-dead-studios",
+    );
+    expect(classifyEntryProvenance(usop, undefined, "pf1e")).toBe(
+      "pub:drop-dead-studios",
+    );
+    expect(classifyEntryProvenance(usop, undefined, "might")).toBe(
+      "pub:drop-dead-studios",
+    );
+    expect(classifyEntryProvenance(usop, undefined, "guile")).toBe(
       "pub:drop-dead-studios",
     );
     expect(classifyBookProvenance(loadBook("spheres-of-might"))).toBe(
@@ -69,14 +90,36 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
         loadBook("diamond-spheres-tsar-day-1-dlc-and-a-gun"),
       ),
     ).toBe("pub:diamond-recreational-studios april-fools");
+    const legacyBook = {
+      slug: "legacy-book",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2015-01-01",
+      edition: "original" as const,
+    };
+    expect(classifyBookProvenance(legacyBook)).toBe(
+      "pub:drop-dead-studios edition:original",
+    );
+    expect(classifyEntryProvenance(legacyBook, undefined, "power")).toBe(
+      "pub:drop-dead-studios edition:original",
+    );
+    expect(classifyEntryProvenance(legacyBook, undefined, "champions")).toBe(
+      "pub:drop-dead-studios",
+    );
+    // Per-entry edition overrides book default on Power entries only
     expect(
-      classifyBookProvenance({
-        slug: "legacy-book",
-        publisher: "Drop Dead Studios",
-        publishedDate: "2015-01-01",
-        edition: "original",
-      }),
-    ).toBe("pub:drop-dead-studios original");
+      classifyEntryProvenance(
+        loadBook("spheres-of-might"),
+        "original",
+        "power",
+      ),
+    ).toBe("pub:drop-dead-studios edition:original");
+    expect(
+      classifyEntryProvenance(
+        loadBook("spheres-of-might"),
+        "original",
+        "might",
+      ),
+    ).toBe("pub:drop-dead-studios");
     expect(classifyBookProvenance(loadBook("__built-in__"))).toBe("core");
     expect(classifyBookProvenance(loadBook("pathfinder-core-rulebook"))).toBe(
       "core",
@@ -98,6 +141,71 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     );
   });
 
+  it("omits edition tokens on same-edition intrinsic child cards while keeping publisher filters and cross-edition filtering", () => {
+    const usop = loadBook("ultimate-spheres-of-power");
+    const origBook = {
+      slug: "spheres-of-power",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2014-09-01",
+      edition: "original" as const,
+    };
+    const aprilUltBook = {
+      slug: "usop-april-fools",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2020-04-01",
+      edition: "ultimate" as const,
+    };
+
+    // Effective Power edition resolves for Power and returns undefined for non-Power
+    expect(resolveEffectivePowerEdition(usop, undefined, "power")).toBe(
+      "ultimate",
+    );
+    expect(
+      resolveEffectivePowerEdition(usop, undefined, "champions"),
+    ).toBeUndefined();
+
+    // Same-edition intrinsic child omits edition:* but preserves pub:* (and april-fools)
+    const ultOnUlt = classifyChildCardProvenance(
+      usop,
+      undefined,
+      "power",
+      "ultimate",
+    );
+    expect(ultOnUlt).toBe("pub:drop-dead-studios");
+    expect(
+      classifyChildCardProvenance(origBook, undefined, "power", "original"),
+    ).toBe("pub:drop-dead-studios");
+    expect(
+      classifyChildCardProvenance(aprilUltBook, undefined, "power", "ultimate"),
+    ).toBe("pub:drop-dead-studios april-fools");
+
+    // Direct-linked Ultimate page stays visible in Original mode, yet publisher hide still works
+    const originalMode = {
+      ...buildDefaultPreferences(),
+      powerEdition: "original" as const,
+    };
+    expect(isEntryVisibleForPreferences("power", ultOnUlt, originalMode)).toBe(
+      true,
+    );
+    expect(
+      isEntryVisibleForPreferences("power", ultOnUlt, {
+        ...originalMode,
+        hiddenPublishers: ["drop-dead-studios"],
+      }),
+    ).toBe(false);
+
+    // Cross-edition child cards still emit edition:* tokens
+    expect(
+      classifyChildCardProvenance(origBook, undefined, "power", "ultimate"),
+    ).toBe("pub:drop-dead-studios edition:original");
+    expect(
+      classifyChildCardProvenance(usop, undefined, "power", "original"),
+    ).toBe("pub:drop-dead-studios edition:ultimate");
+    expect(
+      classifyChildCardProvenance(usop, undefined, "power", undefined),
+    ).toBe("pub:drop-dead-studios edition:ultimate");
+  });
+
   it("enforces publisher, april-fools, and edition preferences while keeping core entries visible", () => {
     const defaults = buildDefaultPreferences();
     expect(hasActivePreferenceExclusions(defaults)).toBe(false);
@@ -114,10 +222,85 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(
       isEntryVisibleForPreferences(
         "power",
+        "pub:drop-dead-studios edition:ultimate",
+        defaults,
+      ),
+    ).toBe(true);
+    expect(
+      isEntryVisibleForPreferences(
+        "power",
+        "pub:drop-dead-studios edition:original",
+        defaults,
+      ),
+    ).toBe(false);
+    expect(
+      isEntryVisibleForPreferences(
+        "power",
         "pub:drop-dead-studios original",
         defaults,
       ),
     ).toBe(false);
+
+    // Original-only mode (even with all publishers visible) marks exclusions active
+    // and enforces mutual exclusion for Power while leaving non-Power systems untouched
+    const originalOnly = {
+      ...buildDefaultPreferences(),
+      powerEdition: "original" as const,
+    };
+    expect(hasActivePreferenceExclusions(originalOnly)).toBe(true);
+    expect(
+      isEntryVisibleForPreferences(
+        "power",
+        "pub:drop-dead-studios edition:ultimate",
+        originalOnly,
+      ),
+    ).toBe(false);
+    expect(
+      isEntryVisibleForPreferences(
+        "Spheres of Power",
+        "pub:drop-dead-studios edition:ultimate",
+        originalOnly,
+      ),
+    ).toBe(false);
+    expect(
+      isEntryVisibleForPreferences(
+        "power",
+        "pub:drop-dead-studios edition:original",
+        originalOnly,
+      ),
+    ).toBe(true);
+    expect(
+      isEntryVisibleForPreferences(
+        "Spheres of Power",
+        "pub:drop-dead-studios edition:original",
+        originalOnly,
+      ),
+    ).toBe(true);
+    // Defense-in-depth: non-Power systems ignore edition tokens in both modes
+    for (const nonPowerSystem of [
+      "champions",
+      "Champions of the Spheres",
+      "might",
+      "Spheres of Might",
+      "guile",
+      "Spheres of Guile",
+      "pf1e",
+    ]) {
+      expect(
+        isEntryVisibleForPreferences(
+          nonPowerSystem,
+          "pub:drop-dead-studios edition:ultimate",
+          originalOnly,
+        ),
+      ).toBe(true);
+      expect(
+        isEntryVisibleForPreferences(
+          nonPowerSystem,
+          "pub:drop-dead-studios edition:original",
+          defaults,
+        ),
+      ).toBe(true);
+    }
 
     savePreferences(
       {
@@ -319,6 +502,54 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(applyDomPreferenceFilters(buildDefaultPreferences())).toBe(0);
     document.removeEventListener("spheres:preferences-applied", onApplied);
     expect(dispatched).toBe(0);
+  });
+
+  it("enforces mutually exclusive Power edition visibility in DOM card lists without hiding non-Power cards", () => {
+    document.body.innerHTML = `
+      <div class="section-block" id="block-editions">
+        <div class="entry-card-block" id="ult-card" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate"></div>
+        <div class="entry-card-block" id="orig-card" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original"></div>
+        <div class="entry-card-block" id="shared-card" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios"></div>
+        <div class="entry-card-block" id="champ-card" data-pref-system="champions" data-pref-provenance="pub:drop-dead-studios"></div>
+      </div>
+    `;
+    const hiddenMap = () => ({
+      ult: document.getElementById("ult-card")?.hidden,
+      orig: document.getElementById("orig-card")?.hidden,
+      shared: document.getElementById("shared-card")?.hidden,
+      champ: document.getElementById("champ-card")?.hidden,
+    });
+
+    // Default Ultimate mode hides edition:original and keeps edition:ultimate + shared + champions
+    expect(applyDomPreferenceFilters(buildDefaultPreferences())).toBe(1);
+    expect(hiddenMap()).toEqual({
+      ult: false,
+      orig: true,
+      shared: false,
+      champ: false,
+    });
+
+    // Switching to Original mode hides edition:ultimate and reveals edition:original
+    const originalPrefs = {
+      ...buildDefaultPreferences(),
+      powerEdition: "original" as const,
+    };
+    expect(applyDomPreferenceFilters(originalPrefs)).toBe(1);
+    expect(hiddenMap()).toEqual({
+      ult: true,
+      orig: false,
+      shared: false,
+      champ: false,
+    });
+
+    // Switching back to Ultimate reverses cleanly
+    expect(applyDomPreferenceFilters(buildDefaultPreferences())).toBe(1);
+    expect(hiddenMap()).toEqual({
+      ult: false,
+      orig: true,
+      shared: false,
+      champ: false,
+    });
   });
 
   it("documents all active pref:* keys in privacy.md and removes retired keys", () => {

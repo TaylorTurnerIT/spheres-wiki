@@ -9,6 +9,10 @@ import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import type { ArticleEntry, BookMeta } from "@/lib/types";
 
 interface Props {
@@ -35,6 +39,9 @@ const {
 const sys = article.system;
 const sysLabel = sys ? SYSTEMS[sys as keyof typeof SYSTEMS]?.label : undefined;
 const displayBook = isDisplayableSourceBook(book) ? book : undefined;
+const provenance = compactProvenance(
+  classifyEntryProvenance(book, article.edition, sys),
+);
 
 const tocItems = showToc ? buildTocTree(headings) : [];
 // A lone H2 still earns an outline when it has subsections.
@@ -66,7 +73,13 @@ const pageDescription =
     <h1 class="page-title">{article.name}</h1>
   </div>
 
-  <PagefindMetadata meta={{ type: "article", ...(sysLabel ? { system: sysLabel } : {}) }} />
+  <PagefindMetadata
+    meta={{
+      type: "article",
+      ...(sysLabel ? { system: sysLabel } : {}),
+      ...(provenance ? { provenance } : {}),
+    }}
+  />
   <hr class="page-title-rule" />
 
   <div class:list={["article-content", { "has-mobile-toc": hasToc }]}>

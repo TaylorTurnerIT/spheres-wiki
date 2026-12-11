@@ -1,7 +1,7 @@
 import { SYSTEMS } from "@/config/site";
 import type { SectionResult } from "@/lib/categorize";
 import {
-  classifyBookProvenance,
+  classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
 import { extractEntrySummary } from "@/lib/entrySummary";
@@ -314,7 +314,9 @@ export function buildRenderedSphereDrawbacks(
       sourceBookTitle: entryBook?.title,
       tagIds: buildOrderedTagIds(d, bookMetaMap, tagMap),
       Content: drawbackContentMap.get(d.id),
-      provenance: compactProvenance(classifyBookProvenance(entryBook)),
+      provenance: compactProvenance(
+        classifyEntryProvenance(entryBook, d.edition, d.system),
+      ),
       ...(summary ? { summary } : {}),
     };
   });
@@ -422,7 +424,9 @@ function buildRenderedCard(
       currentSphereId: input.sphereId,
     }),
     Content: content,
-    provenance: compactProvenance(classifyBookProvenance(entryBook)),
+    provenance: compactProvenance(
+      classifyEntryProvenance(entryBook, entry.edition, entry.system),
+    ),
     ...(summary ? { summary } : {}),
     catalogData: {
       tier,

@@ -245,4 +245,33 @@ describe("tag detail tail", () => {
     expect(status?.hidden).toBe(true);
     expect(status?.textContent).toBe("");
   });
+
+  it("enforces mutually exclusive Power edition visibility across tag detail rows", () => {
+    document.body.innerHTML = `
+      <div class="section-group" id="power-group">
+        <div class="tag-entry-list">
+          <div class="tag-entry-row" id="ult-row" data-system="power" data-provenance="pub:drop-dead-studios edition:ultimate">Ultimate Row</div>
+          <div class="tag-entry-row" id="orig-row" data-system="power" data-provenance="pub:drop-dead-studios edition:original">Original Row</div>
+        </div>
+      </div>
+      <div class="section-group" id="champ-group">
+        <div class="tag-entry-list">
+          <div class="tag-entry-row" id="champ-row" data-system="champions" data-provenance="pub:drop-dead-studios">Champions Row</div>
+        </div>
+      </div>
+    `;
+
+    // Default Ultimate mode
+    initTagDetailTail();
+    expect(document.getElementById("ult-row")?.hidden).toBe(false);
+    expect(document.getElementById("orig-row")?.hidden).toBe(true);
+    expect(document.getElementById("champ-row")?.hidden).toBe(false);
+
+    // Original mode
+    localStorage.setItem("pref:power-edition", "original");
+    initTagDetailTail();
+    expect(document.getElementById("ult-row")?.hidden).toBe(true);
+    expect(document.getElementById("orig-row")?.hidden).toBe(false);
+    expect(document.getElementById("champ-row")?.hidden).toBe(false);
+  });
 });

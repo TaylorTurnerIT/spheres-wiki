@@ -1,6 +1,6 @@
 import { SYSTEMS } from "@/config/site";
 import { publisherSlug } from "@/lib/bookCuration";
-import type { BookMeta } from "@/lib/types";
+import type { BookMeta, PowerEdition } from "@/lib/types";
 
 /**
  * Neutral publisher-based content filtering and reading preferences (#90, #109).
@@ -11,14 +11,15 @@ import type { BookMeta } from "@/lib/types";
  * 2. Otherwise emits whitespace-separated neutral filter tokens:
  *    - `"pub:<publisherSlug>"`
  *    - `"april-fools"` when `/-04-01$/.test(publishedDate)`
- *    - `"original"` when `book.edition === "original"`
+ *    - `"edition:ultimate"` or `"edition:original"` when effective edition is set
+ *      and `system` is undefined or `"power"`
  */
 export type ContentProvenance = string;
 
 export interface ContentPreferences {
   hiddenPublishers: string[];
   showAprilFools: boolean;
-  powerEdition: "ultimate" | "original";
+  powerEdition: PowerEdition;
   contentScale: number;
 }
 
@@ -77,27 +78,68 @@ export function normalizeContentScale(raw: unknown): number {
     : DEFAULT_CONTENT_SCALE;
 }
 
-/** Classify a book's metadata into `"core"` or space-separated neutral filter tokens. */
-export function classifyBookProvenance(
+const SYSTEM_ID_BY_ALIAS = new Map<string, string>(
+  Object.entries(SYSTEMS).flatMap(([id, cfg]) => [
+    [id.toLowerCase(), id],
+    [cfg.label.toLowerCase(), id],
+    [cfg.shortLabel.toLowerCase(), id],
+    [cfg.cssKey.toLowerCase(), id],
+  ]),
+);
+
+const NON_POWER_SYSTEMS = new Set(["might", "guile", "champions", "pf1e"]);
+
+function normalizeSystemId(
+  system: string | null | undefined,
+): string | undefined {
+  const trimmed = system?.trim().toLowerCase();
+  if (!trimmed) return undefined;
+  return SYSTEM_ID_BY_ALIAS.get(trimmed) ?? trimmed;
+}
+
+function isCoreBook(slug: string, publisher: string): boolean {
+  return (
+    slug === "__built-in__" ||
+    publisher === "__system__" ||
+    publisher === "Paizo" ||
+    publisher === "" ||
+    publisher === "Unknown"
+  );
+}
+
+/** Resolve an entry's effective Power edition (`undefined` for non-Power systems). */
+export function resolveEffectivePowerEdition(
+  book?: Pick<BookMeta, "edition"> | null,
+  entryEdition?: PowerEdition,
+  system?: string | null,
+): PowerEdition | undefined {
+  const normalizedSystem = normalizeSystemId(system);
+  if (normalizedSystem !== undefined && normalizedSystem !== "power") {
+    return undefined;
+  }
+  return entryEdition ?? book?.edition;
+}
+
+/**
+ * Classify an entry's book, optional per-entry edition override, and system into
+ * `"core"` or space-separated neutral filter tokens.
+ * Non-Power systems never receive `edition:*` tokens.
+ */
+export function classifyEntryProvenance(
   book?: Pick<
     BookMeta,
     "slug" | "publisher" | "publishedDate" | "edition"
   > | null,
+  entryEdition?: PowerEdition,
+  system?: string | null,
+  options?: { omitEdition?: boolean },
 ): ContentProvenance {
   if (!book) return "core";
   const slug = (book.slug ?? "").trim().toLowerCase();
   const publisher = (book.publisher ?? "").trim();
   const publishedDate = (book.publishedDate ?? "").trim();
 
-  if (
-    slug === "__built-in__" ||
-    publisher === "__system__" ||
-    publisher === "Paizo" ||
-    publisher === "" ||
-    publisher === "Unknown"
-  ) {
-    return "core";
-  }
+  if (isCoreBook(slug, publisher)) return "core";
 
   const pubSlug = publisherSlug(publisher);
   if (!pubSlug) return "core";
@@ -106,10 +148,55 @@ export function classifyBookProvenance(
   if (/-04-01$/.test(publishedDate)) {
     tokens.push("april-fools");
   }
-  if (book.edition === "original") {
-    tokens.push("original");
+  if (!options?.omitEdition) {
+    const effectiveEdition = resolveEffectivePowerEdition(
+      book,
+      entryEdition,
+      system,
+    );
+    if (effectiveEdition) {
+      tokens.push(`edition:${effectiveEdition}`);
+    }
   }
   return tokens.join(" ");
+}
+
+/**
+ * Classify provenance for an intrinsic child card (sphere base ability, class
+ * trait, or archetype trait) rendered on an owning page. Omits `edition:*` when
+ * the child belongs to the same effective Power edition as its owner so direct-
+ * linked pages stay coherent in the opposite edition while preserving publisher
+ * and April Fools filters. Cross-edition children retain their `edition:*` token.
+ */
+export function classifyChildCardProvenance(
+  childBook:
+    | Pick<BookMeta, "slug" | "publisher" | "publishedDate" | "edition">
+    | null
+    | undefined,
+  childEdition: PowerEdition | undefined,
+  system: string | null | undefined,
+  ownerEdition: PowerEdition | undefined,
+): ContentProvenance {
+  const effectiveChild = resolveEffectivePowerEdition(
+    childBook,
+    childEdition,
+    system,
+  );
+  const sameEdition =
+    effectiveChild !== undefined && effectiveChild === ownerEdition;
+  return classifyEntryProvenance(childBook, childEdition, system, {
+    omitEdition: sameEdition,
+  });
+}
+
+/** Classify a book's metadata into `"core"` or space-separated neutral filter tokens. */
+export function classifyBookProvenance(
+  book?: Pick<
+    BookMeta,
+    "slug" | "publisher" | "publishedDate" | "edition"
+  > | null,
+): ContentProvenance {
+  return classifyEntryProvenance(book);
 }
 
 /** Build the default content preferences (all publishers visible, Ultimate Power, 100% scale). */
@@ -354,12 +441,35 @@ export function resetAllPreferences(
 export function hasActivePreferenceExclusions(
   prefs: ContentPreferences,
 ): boolean {
-  return prefs.hiddenPublishers.length > 0 || !prefs.showAprilFools;
+  return (
+    prefs.hiddenPublishers.length > 0 ||
+    !prefs.showAprilFools ||
+    prefs.powerEdition === "original"
+  );
 }
 
-function isTokenVisible(token: string, prefs: ContentPreferences): boolean {
+function isEditionTokenVisible(
+  token: string,
+  prefs: ContentPreferences,
+  ignoreEdition: boolean,
+): boolean {
+  if (ignoreEdition) return true;
+  if (token === "edition:ultimate") return prefs.powerEdition === "ultimate";
+  if (token === "edition:original" || token === "original") {
+    return prefs.powerEdition === "original";
+  }
+  return true;
+}
+
+function isTokenVisible(
+  token: string,
+  prefs: ContentPreferences,
+  ignoreEdition = false,
+): boolean {
   if (token === "april-fools") return prefs.showAprilFools;
-  if (token === "original") return prefs.powerEdition === "original";
+  if (token === "original" || token.startsWith("edition:")) {
+    return isEditionTokenVisible(token, prefs, ignoreEdition);
+  }
   if (token.startsWith("pub:")) {
     const slug = token.slice(4);
     return !slug || !prefs.hiddenPublishers.includes(slug);
@@ -372,7 +482,7 @@ function isTokenVisible(token: string, prefs: ContentPreferences): boolean {
  * under the active preference state. Missing or `"core"` tokens always fail open.
  */
 export function isEntryVisibleForPreferences(
-  _system: string | null | undefined,
+  system: string | null | undefined,
   filterToken: string | null | undefined,
   prefs: ContentPreferences,
 ): boolean {
@@ -380,7 +490,12 @@ export function isEntryVisibleForPreferences(
   if (!trimmed || trimmed === "core") {
     return true;
   }
-  return trimmed.split(/\s+/).every((token) => isTokenVisible(token, prefs));
+  const normalizedSystem = normalizeSystemId(system);
+  const ignoreEdition =
+    normalizedSystem !== undefined && NON_POWER_SYSTEMS.has(normalizedSystem);
+  return trimmed
+    .split(/\s+/)
+    .every((token) => isTokenVisible(token, prefs, ignoreEdition));
 }
 
 /** Compact filter token for serialized payloads (omits `"core"` / empty). */

@@ -19,8 +19,10 @@ import CollapsibleSectionHeading from '@/components/CollapsibleSectionHeading.as
 import SectionHeading from '@/components/SectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import {
-  classifyBookProvenance,
+  classifyChildCardProvenance,
+  classifyEntryProvenance,
   compactProvenance,
+  resolveEffectivePowerEdition,
 } from '@/lib/contentPreferences';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
@@ -209,6 +211,12 @@ const overviewItems: RenderedOverviewItem[] = [];
 const orderedBase: typeof base = [];
 const baseSet = new Set(base.map(t => t.id));
 
+const sphereEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  sphere.edition,
+  sphere.system,
+);
+
 for (let i = 0; i < rawSegments.length; i += 1) {
   const seg = rawSegments[i];
   if (seg.type === 'markdown') {
@@ -230,7 +238,9 @@ for (let i = 0; i < rawSegments.length; i += 1) {
     sourceBookTitle: tBook?.title,
     tagIds: buildOrderedTagIds(t, bookMetaMap, tagMap, { currentSphereId: sphere.id }),
     Content: talentContentMap.get(t.id),
-    provenance: compactProvenance(classifyBookProvenance(tBook)),
+    provenance: compactProvenance(
+      classifyChildCardProvenance(tBook, t.edition, t.system, sphereEdition),
+    ),
   });
 }
 
@@ -316,6 +326,9 @@ if (dualSpheres.length > 0) {
 if (relatedTocCategories.length > 0) {
   groups.push({ label: 'Related', categories: relatedTocCategories });
 }
+const sphereProvenance = compactProvenance(
+  classifyEntryProvenance(sourceBook, sphere.edition, sphere.system),
+);
 // Eyebrows only help when the reader has more than one group to tell apart.
 const showGroupEyebrows = groups.length > 1;
 ---
@@ -344,6 +357,7 @@ const showGroupEyebrows = groups.length > 1;
             type="type:sphere"
             searchFilter={searchFilter}
             icon={sphere.icon}
+            provenance={sphereProvenance}
           />
           {rawDescription && (
             <p class="sphere-description">{rawDescription}</p>

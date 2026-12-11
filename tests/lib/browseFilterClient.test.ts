@@ -211,6 +211,38 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     expect(status?.textContent).toBe("");
   });
 
+  it("enforces mutually exclusive Power edition filtering across feat browse rows", async () => {
+    const tbody = document.querySelector(".browse-letter-group");
+    if (!tbody) throw new Error("Missing browse letter group");
+    tbody.innerHTML = `
+      <tr class="browse-row power" data-name="alpha ultimate" data-search="alpha ultimate" data-system="power" data-provenance="pub:drop-dead-studios edition:ultimate" data-category="general" data-tags="" data-href="/power/feats/general/alpha-ult/"><td>Alpha Ultimate</td></tr>
+      <tr class="browse-row power" data-name="alpha original" data-search="alpha original" data-system="power" data-provenance="pub:drop-dead-studios edition:original" data-category="general" data-tags="" data-href="/power/feats/general/alpha-orig/"><td>Alpha Original</td></tr>
+      <tr class="browse-row champ" data-name="alpha champions" data-search="alpha champions" data-system="champions" data-provenance="pub:drop-dead-studios" data-category="general" data-tags="" data-href="/champions/feats/general/alpha-champ/"><td>Alpha Champions</td></tr>
+    `;
+
+    // Default Ultimate mode
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    let visibleNames = Array.from(
+      document.querySelectorAll<HTMLElement>(".browse-row"),
+    )
+      .filter((r) => !r.hidden)
+      .map((r) => r.dataset.name);
+    expect(visibleNames).toEqual(["alpha ultimate", "alpha champions"]);
+
+    // Original mode
+    document.dispatchEvent(new Event("astro:before-swap"));
+    localStorage.setItem("pref:power-edition", "original");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    visibleNames = Array.from(
+      document.querySelectorAll<HTMLElement>(".browse-row"),
+    )
+      .filter((r) => !r.hidden)
+      .map((r) => r.dataset.name);
+    expect(visibleNames).toEqual(["alpha original", "alpha champions"]);
+  });
+
   it("re-applies active sort order after lazy-loaded tail rows are appended", async () => {
     vi.stubGlobal(
       "fetch",

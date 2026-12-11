@@ -44,6 +44,7 @@ let browseManifest: SearchResult[] = [];
 let allData: SearchResult[] = [];
 let resultHandles: PagefindResultHandle[] = [];
 let resultCursor = 0;
+let pagefindFilteredAny = false;
 let resultsSerial: number | null = null;
 let loadingPageSerial: number | null = null;
 let displayCount = PAGE_SIZE;
@@ -189,11 +190,10 @@ function renderResults(appendFrom = 0) {
   const hasMore = browseAll
     ? results.length > displayCount
     : resultCursor < resultHandles.length;
-  const prefsRestricted = hasActivePreferenceExclusions(activePrefs);
+  const prefsRestricted =
+    hasActivePreferenceExclusions(activePrefs) || pagefindFilteredAny;
   const total = browseAll
-    ? prefsRestricted
-      ? allData.filter(isAllowedByPrefs).length
-      : allData.length
+    ? allData.filter(isAllowedByPrefs).length
     : prefsRestricted
       ? allData.length
       : resultHandles.length;
@@ -390,26 +390,39 @@ function showSearchError(): void {
 async function fetchQueryBatch(
   serial: number,
   signal: AbortSignal,
-  prefsRestricted: boolean,
 ): Promise<boolean> {
   const page = resultHandles.slice(resultCursor, resultCursor + PAGE_SIZE);
   if (page.length === 0) return false;
   const data = await Promise.all(page.map((result) => result.data()));
   if (!isCurrentSearch(serial, signal)) return false;
   resultCursor += page.length;
-  allData.push(...(prefsRestricted ? data.filter(isAllowedByPrefs) : data));
+  const allowed = data.filter(isAllowedByPrefs);
+  if (allowed.length < data.length) pagefindFilteredAny = true;
+  allData.push(...allowed);
   return true;
 }
 
-function needsMoreQueryMatches(
-  prefsRestricted: boolean,
-  targetCount: number,
-): boolean {
+function isPagefindFilterActive(): boolean {
+  return hasActivePreferenceExclusions(activePrefs) || pagefindFilteredAny;
+}
+
+function needsMoreQueryMatches(targetCount: number): boolean {
   return (
-    prefsRestricted &&
+    isPagefindFilterActive() &&
     allData.length < targetCount &&
     resultCursor < resultHandles.length
   );
+}
+
+async function loadQueryUntilTarget(
+  serial: number,
+  signal: AbortSignal,
+  targetCount: number,
+): Promise<void> {
+  let loaded = await fetchQueryBatch(serial, signal);
+  while (loaded && needsMoreQueryMatches(targetCount)) {
+    loaded = await fetchQueryBatch(serial, signal);
+  }
 }
 
 async function appendQueryPage(
@@ -419,15 +432,8 @@ async function appendQueryPage(
   if (!isCurrentSearch(serial, signal) || loadingPageSerial === serial) return;
   loadingPageSerial = serial;
   const renderedCount = allData.length;
-  const prefsRestricted = hasActivePreferenceExclusions(activePrefs);
   try {
-    let loaded = await fetchQueryBatch(serial, signal, prefsRestricted);
-    while (
-      loaded &&
-      needsMoreQueryMatches(prefsRestricted, renderedCount + PAGE_SIZE)
-    ) {
-      loaded = await fetchQueryBatch(serial, signal, prefsRestricted);
-    }
+    await loadQueryUntilTarget(serial, signal, renderedCount + PAGE_SIZE);
     if (isCurrentSearch(serial, signal)) renderResults(renderedCount);
   } catch {
     if (isCurrentSearch(serial, signal)) showSearchError();
@@ -491,6 +497,7 @@ async function search(query: string | null, signal: AbortSignal) {
     if (!isCurrentSearch(requestSerial, signal)) return;
     resultHandles = result.results;
     resultCursor = 0;
+    pagefindFilteredAny = false;
     allData = [];
     resultsSerial = requestSerial;
     await appendQueryPage(requestSerial, signal);
@@ -544,6 +551,7 @@ document.addEventListener("astro:page-load", () => {
   allData = [];
   resultHandles = [];
   resultCursor = 0;
+  pagefindFilteredAny = false;
   browseAll = false;
 
   // Read static build-time data

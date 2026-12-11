@@ -143,6 +143,59 @@ describe("buildResolvedMaps", () => {
     );
   });
 
+  it("applies errata patches strictly in chronological publishedDate order even across editions (SPEC V21)", () => {
+    const olderOriginalPatch = {
+      slug: "errata-original-2016",
+      publishedDate: "2016-01-01",
+      edition: "original" as const,
+      entries: [
+        {
+          type: "talent" as const,
+          id: "alter-shape",
+          sphere: "alteration",
+          system: "power",
+          tier: "basic" as const,
+          name: "Alter Shape (2016 Original Errata)",
+          sourceBook: "errata-original-2016",
+          tags: [],
+          modifies: "alter-shape",
+        },
+      ],
+    };
+    const newerUltimatePatch = {
+      slug: "errata-ultimate-2020",
+      publishedDate: "2020-01-01",
+      edition: "ultimate" as const,
+      entries: [
+        {
+          type: "talent" as const,
+          id: "alter-shape",
+          sphere: "alteration",
+          system: "power",
+          tier: "basic" as const,
+          name: "Alter Shape (2020 Ultimate Errata)",
+          sourceBook: "errata-ultimate-2020",
+          tags: [],
+          modifies: "alter-shape",
+        },
+      ],
+    };
+
+    const maps = buildResolvedMaps([
+      newerUltimatePatch,
+      baseBook,
+      olderOriginalPatch,
+    ]);
+    expect(maps.talentMap.get(systemIdKey("power", "alter-shape"))?.name).toBe(
+      "Alter Shape (2020 Ultimate Errata)",
+    );
+    expect(
+      maps.entryPatchSourceBooks.get(
+        contentEntryKey("talent", "power", "alter-shape"),
+      ),
+    ).toEqual(["errata-original-2016", "errata-ultimate-2020"]);
+  });
+
   it("errata patch does not leak modifies field onto resolved entry", () => {
     const maps = buildResolvedMaps([baseBook, errataBook]);
     const resolved = maps.talentMap.get(systemIdKey("power", "alter-shape"));

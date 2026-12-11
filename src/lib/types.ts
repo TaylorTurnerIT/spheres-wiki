@@ -1,5 +1,7 @@
 // src/lib/types.ts
 
+export type PowerEdition = "ultimate" | "original";
+
 export type BookMeta = {
   slug: string;
   title: string;
@@ -10,7 +12,7 @@ export type BookMeta = {
   buyUrl?: string;
   coverImage?: string;
   staged?: boolean;
-  edition?: "original";
+  edition?: PowerEdition;
 };
 
 export type TalentCategory = {
@@ -109,6 +111,7 @@ export type DrawbackEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   drawbackKind: "general" | "sphere" | "dual-sphere";
@@ -130,6 +133,7 @@ export type BoonEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   boonCost: number;
@@ -146,6 +150,7 @@ export type TraditionEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   traditionKind: "standard" | "custom" | "card" | "variant";
@@ -172,6 +177,7 @@ export type SphereEntry = {
   name: string;
   icon: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   categoryDefinitions?: TalentCategory[];
@@ -187,6 +193,7 @@ export type TalentEntry = {
   tier: "base" | "basic" | "advanced";
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   hasPrerequisites?: boolean;
   modifies?: string;
@@ -211,6 +218,7 @@ export type ClassEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   subtitle?: string;
@@ -239,6 +247,7 @@ export type ClassFeatureEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   className: string;
@@ -252,6 +261,7 @@ export type ClassTraitEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   className: string;
@@ -265,6 +275,7 @@ export type ArticleEntry = {
   system?: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
 };
@@ -275,6 +286,7 @@ export type ArchetypeEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   className: string;
@@ -287,6 +299,7 @@ export type ArchetypeFeatureEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   tags: string[];
   modifies?: string;
   archetypeId: string;
@@ -317,6 +330,7 @@ export type FeatEntry = {
   system: string;
   name: string;
   sourceBook: string;
+  edition?: PowerEdition;
   sphere?: string;
   category?: string;
   dualSphere?: string;

@@ -48,19 +48,27 @@ function publishedDate(meta) {
   return meta.publishedDate ?? "1970-01-01";
 }
 
+function entryEdition(system, frontmatter, meta) {
+  if (system !== "power") return undefined;
+  return frontmatter.edition ?? meta.edition;
+}
+
 function identityRecord(filePath, bookMeta) {
   const source = parseIdentitySource(filePath);
   if (!source) return null;
   const { frontmatter, sourceBook, inferred, type, id } = source;
   const meta = bookMeta.get(sourceBook) ?? {};
+  const system = entrySystem({ frontmatter, inferred }, meta);
   return {
     sourceBook,
     sourceBookTitle: meta.title,
     publishedDate: publishedDate(meta),
+    edition: entryEdition(system, frontmatter, meta),
     entry: {
       type,
       id,
-      system: entrySystem({ frontmatter, inferred }, meta),
+      system,
+      edition: frontmatter.edition,
       modifies: frontmatter.modifies,
     },
   };
