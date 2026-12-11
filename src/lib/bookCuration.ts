@@ -13,6 +13,36 @@ export const CORE_BOOK_SLUGS = [
   "legends-of-the-spheres",
 ];
 
+export const DRIVETHRU_AFFILIATE_ID = "549120";
+
+const DRIVETHRU_HOST_RE = /(^|\.)drivethru(rpg|cards|fiction|comics)\.com$/i;
+
+export function isDriveThruStoreUrl(buyUrl: string): boolean {
+  if (!URL.canParse(buyUrl)) return false;
+  const parsed = new URL(buyUrl);
+  return (
+    (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+    DRIVETHRU_HOST_RE.test(parsed.hostname)
+  );
+}
+
+export function formatStoreBuyUrl(
+  buyUrl: string,
+  affiliateId: string = DRIVETHRU_AFFILIATE_ID,
+): string {
+  const trimmedId = affiliateId.trim();
+  if (!trimmedId || !isDriveThruStoreUrl(buyUrl)) return buyUrl;
+  const parsed = new URL(buyUrl);
+  parsed.searchParams.set("affiliate_id", trimmedId);
+  return parsed.toString();
+}
+
+export function storeHost(buyUrl: string): string {
+  if (!URL.canParse(buyUrl)) return "the publisher store";
+  const host = new URL(buyUrl).hostname.replace(/^www\./, "");
+  return host || "the publisher store";
+}
+
 export function bookPublisher(book: Pick<BookMeta, "publisher">): string {
   return typeof book.publisher === "string" && book.publisher.trim() !== ""
     ? book.publisher
