@@ -9,6 +9,7 @@ import type {
   BookMeta,
   BoonEntry,
   DrawbackEntry,
+  SphereEntry,
   TraditionEntry,
   TraditionPredicate,
 } from "../types";
@@ -113,15 +114,37 @@ function powerEntryProvenance(
   );
 }
 
-function normalizeDrawbackSpheres(entry: DrawbackEntry): {
+type SphereCanonicalLookup = Map<
+  string,
+  Pick<SphereEntry, "id" | "canonicalId">
+>;
+
+function resolveCanonicalSphere(
+  sphereId: string,
+  explicitCanonical: string | undefined,
+  sphereById?: SphereCanonicalLookup,
+): string {
+  const sphere = sphereById?.get(sphereId);
+  return canonicalSphereId(
+    sphere?.id ?? sphereId,
+    explicitCanonical ?? sphere?.canonicalId,
+  );
+}
+
+function normalizeDrawbackSpheres(
+  entry: DrawbackEntry,
+  sphereById?: SphereCanonicalLookup,
+): {
   sphere: string | null;
   spheres: string[] | null;
 } {
   const sphere = entry.sphere
-    ? canonicalSphereId(entry.sphere, entry.canonicalSphere)
+    ? resolveCanonicalSphere(entry.sphere, entry.canonicalSphere, sphereById)
     : null;
   const spheres = entry.spheres
-    ? entry.spheres.map((id) => canonicalSphereId(id))
+    ? entry.spheres.map((id) =>
+        resolveCanonicalSphere(id, undefined, sphereById),
+      )
     : null;
   return { sphere, spheres };
 }
@@ -131,9 +154,10 @@ export function serializeDrawback(
   entry: DrawbackEntry,
   bodyHtml: string,
   bookMetaMap: Map<string, BookMeta>,
+  sphereById?: SphereCanonicalLookup,
 ): ClientDrawback {
   const provenance = powerEntryProvenance(entry, bookMetaMap);
-  const { sphere, spheres } = normalizeDrawbackSpheres(entry);
+  const { sphere, spheres } = normalizeDrawbackSpheres(entry, sphereById);
   return {
     id: entry.id,
     name: entry.name,
@@ -201,17 +225,34 @@ export function serializeTradition(
 
 // ── Filtering ───────────────────────────────────────────────────────────────
 
+function traditionReferencesAvailable(
+  tradition: ClientTradition,
+  drawbackIds: Set<string>,
+  boonIds: Set<string>,
+): boolean {
+  return (
+    tradition.drawbacks.every((ref) => drawbackIds.has(ref.id)) &&
+    tradition.sphereDrawbacks.every((ref) => drawbackIds.has(ref.id)) &&
+    tradition.boons.every((ref) => boonIds.has(ref.id))
+  );
+}
+
 export function filterBuilderStoreForPreferences(
   rawStore: BuilderStore,
   prefs: ContentPreferences,
 ): BuilderStore {
   const isVisible = (entry: { provenance?: string }) =>
     isEntryVisibleForPreferences("power", entry.provenance, prefs);
-  return {
-    drawbacks: rawStore.drawbacks.filter(isVisible),
-    boons: rawStore.boons.filter(isVisible),
-    traditions: rawStore.traditions.filter(isVisible),
-  };
+  const drawbacks = rawStore.drawbacks.filter(isVisible);
+  const boons = rawStore.boons.filter(isVisible);
+  const drawbackIds = new Set(drawbacks.map((d) => d.id));
+  const boonIds = new Set(boons.map((b) => b.id));
+  const traditions = rawStore.traditions.filter(
+    (tradition) =>
+      isVisible(tradition) &&
+      traditionReferencesAvailable(tradition, drawbackIds, boonIds),
+  );
+  return { drawbacks, boons, traditions };
 }
 
 export function pruneSelectionForStore(

@@ -198,13 +198,19 @@ function rewriteRelatedId(
   edition: PowerEdition | undefined,
   byAssignedId: Map<string, AssignedIdentityRecord[]>,
   byOriginalId: Map<string, AssignedIdentityRecord[]>,
+  pinnedSourceBook?: string,
 ): string | undefined {
   if (!id) return id;
 
   const key = scopedIdKey(type, system, id);
   const original = byOriginalId.get(key);
   if (original?.length) {
-    return pickRelatedRecord(original, sourceBook, edition).entry.id;
+    const pinned = pinnedSourceBook
+      ? original.filter((record) => record.sourceBook === pinnedSourceBook)
+      : [];
+    const pool = pinned.length > 0 ? pinned : original;
+    return pickRelatedRecord(pool, pinnedSourceBook ?? sourceBook, edition)
+      .entry.id;
   }
 
   const assigned = byAssignedId.get(key);
@@ -213,7 +219,11 @@ function rewriteRelatedId(
   return id;
 }
 
-type RelatedIdRewriter = (type: string, id: unknown) => unknown;
+type RelatedIdRewriter = (
+  type: string,
+  id: unknown,
+  pinnedSourceBook?: string,
+) => unknown;
 type RelationshipRewriter = (
   entry: Record<string, unknown>,
   rewrite: RelatedIdRewriter,
@@ -254,8 +264,25 @@ function rewriteIncompatibleList(
   }
 }
 
-const PREDICATE_ID_FIELDS = ["drawback", "boon", "sphere"] as const;
+const PREDICATE_ID_FIELDS = ["drawback", "boon"] as const;
 const PREDICATE_LIST_FIELDS = ["all", "any"] as const;
+const REF_KIND_TO_TYPE: Record<string, string> = {
+  drawback: "drawback",
+  "sphere-drawback": "drawback",
+  boon: "boon",
+  feat: "feat",
+  talent: "talent",
+};
+
+function entryRefTargetType(
+  kind: unknown,
+  defaultType: string | undefined,
+): string | undefined {
+  if (typeof kind === "string" && kind in REF_KIND_TO_TYPE) {
+    return REF_KIND_TO_TYPE[kind];
+  }
+  return defaultType;
+}
 
 function rewritePredicateLeaf(
   pred: Record<string, unknown>,
@@ -301,18 +328,93 @@ function rewriteTraditionPredicate(
   return predicate;
 }
 
+function rewriteEntryRef(
+  ref: unknown,
+  defaultType: string | undefined,
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (!ref || typeof ref !== "object") return ref;
+  const item = ref as Record<string, unknown>;
+  if (typeof item.id !== "string") return ref;
+  const targetType = entryRefTargetType(item.kind, defaultType);
+  if (!targetType) return ref;
+  const pinnedBook =
+    typeof item.sourceBook === "string" ? item.sourceBook : undefined;
+  return { ...item, id: rewrite(targetType, item.id, pinnedBook) };
+}
+
 function rewriteEntryRefList(
   refs: unknown,
-  type: "drawback" | "boon",
+  defaultType: string | undefined,
   rewrite: RelatedIdRewriter,
 ): unknown {
   if (!Array.isArray(refs)) return refs;
-  return refs.map((ref) => {
-    if (!ref || typeof ref !== "object") return ref;
-    const item = ref as Record<string, unknown>;
-    if (typeof item.id !== "string") return ref;
-    return { ...item, id: rewrite(type, item.id) };
+  return refs.map((ref) => rewriteEntryRef(ref, defaultType, rewrite));
+}
+
+function rewriteTraditionRules(
+  rules: unknown,
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (!Array.isArray(rules)) return rules;
+  return rules.map((rule) => {
+    if (!rule || typeof rule !== "object") return rule;
+    const item = rule as Record<string, unknown>;
+    if (item.when === undefined) return rule;
+    return { ...item, when: rewriteTraditionPredicate(item.when, rewrite) };
   });
+}
+
+function rewriteChoiceOption(
+  option: unknown,
+  defaultGrantType: string | undefined,
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (!option || typeof option !== "object") return option;
+  const item = option as Record<string, unknown>;
+  const hasGrants = Array.isArray(item.grants);
+  const hasRequires = item.requires !== undefined;
+  if (!hasGrants && !hasRequires) return option;
+  return {
+    ...item,
+    ...(hasGrants
+      ? { grants: rewriteEntryRefList(item.grants, defaultGrantType, rewrite) }
+      : {}),
+    ...(hasRequires
+      ? { requires: rewriteTraditionPredicate(item.requires, rewrite) }
+      : {}),
+  };
+}
+
+function rewriteTraditionChoices(
+  choices: unknown,
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (!Array.isArray(choices)) return choices;
+  return choices.map((choice) => {
+    if (!choice || typeof choice !== "object") return choice;
+    const item = choice as Record<string, unknown>;
+    if (!Array.isArray(item.options)) return choice;
+    const defaultGrantType = entryRefTargetType(item.selector, undefined);
+    return {
+      ...item,
+      options: item.options.map((opt) =>
+        rewriteChoiceOption(opt, defaultGrantType, rewrite),
+      ),
+    };
+  });
+}
+
+function rewriteTraditionModifiers(
+  entry: Record<string, unknown>,
+  rewrite: RelatedIdRewriter,
+): void {
+  if (Array.isArray(entry.rules)) {
+    entry.rules = rewriteTraditionRules(entry.rules, rewrite);
+  }
+  if (Array.isArray(entry.choices)) {
+    entry.choices = rewriteTraditionChoices(entry.choices, rewrite);
+  }
 }
 
 const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
@@ -346,12 +448,14 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
     if (entry.requires !== undefined) {
       entry.requires = rewriteTraditionPredicate(entry.requires, rewrite);
     }
+    rewriteTraditionModifiers(entry, rewrite);
   },
   boon: (entry, rewrite) => {
     rewriteIncompatibleList(entry, rewrite);
     if (entry.requires !== undefined) {
       entry.requires = rewriteTraditionPredicate(entry.requires, rewrite);
     }
+    rewriteTraditionModifiers(entry, rewrite);
   },
   tradition: (entry, rewrite) => {
     if (Array.isArray(entry.drawbacks)) {
@@ -371,6 +475,7 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
     if (Array.isArray(entry.boons)) {
       entry.boons = rewriteEntryRefList(entry.boons, "boon", rewrite);
     }
+    rewriteTraditionModifiers(entry, rewrite);
   },
 };
 
@@ -383,7 +488,7 @@ function rewriteEntryRelationships<T extends IdentityEntry>(
   const system = entry.system;
   const sourceBook = record.sourceBook;
   const edition = recordEdition(record);
-  const rewrite = (type: string, id: unknown): unknown =>
+  const rewrite: RelatedIdRewriter = (type, id, pinnedSourceBook) =>
     typeof id === "string"
       ? rewriteRelatedId(
           type,
@@ -393,6 +498,7 @@ function rewriteEntryRelationships<T extends IdentityEntry>(
           edition,
           byAssignedId,
           byOriginalId,
+          pinnedSourceBook,
         )
       : id;
 

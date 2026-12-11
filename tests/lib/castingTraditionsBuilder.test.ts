@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { parse as parseYaml } from "yaml";
 import {
   type BuilderStore,
   filterBuilderStoreForPreferences,
@@ -9,13 +12,26 @@ import {
   serializeDrawback,
   serializeTradition,
 } from "../../src/lib/castingTraditions/builderHelpers";
+import { buildCastingTraditionBuilderStoreFromContent } from "../../src/lib/castingTraditions/pageData";
 import { buildDefaultPreferences } from "../../src/lib/contentPreferences";
+import { normalizeEntryData } from "../../src/lib/entryNormalization";
+import * as resolution from "../../src/lib/resolveEntries";
 import type {
+  AnyEntry,
   BookMeta,
   BoonEntry,
   DrawbackEntry,
+  SphereEntry,
   TraditionEntry,
 } from "../../src/lib/types";
+
+vi.mock("astro:content", () => ({
+  render: vi.fn(),
+}));
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 const bookMetaMap = new Map<string, BookMeta>([
   [
@@ -77,7 +93,16 @@ const bookMetaMap = new Map<string, BookMeta>([
 ]);
 
 describe("serializeDrawback / serializeBoon / serializeTradition", () => {
-  it("normalizes Original sphere drawback ids and groups under canonical sphere names", () => {
+  it("normalizes Original and non--sop suffixed sphere ids via sphereById", () => {
+    const sphereById = new Map<string, Pick<SphereEntry, "id" | "canonicalId">>(
+      [
+        ["alteration-sop", { id: "alteration-sop", canonicalId: "alteration" }],
+        [
+          "technomancy-acssoi",
+          { id: "technomancy-acssoi", canonicalId: "technomancy" },
+        ],
+      ],
+    );
     const originalSphereDrawback: DrawbackEntry = {
       type: "drawback",
       id: "lycanthropic-sop",
@@ -92,37 +117,39 @@ describe("serializeDrawback / serializeBoon / serializeTradition", () => {
     };
     const dualSphereDrawback: DrawbackEntry = {
       type: "drawback",
-      id: "dual-sop",
+      id: "dual-tech",
       system: "power",
-      name: "Dual Alteration/War",
+      name: "Dual Alteration/Technomancy",
       sourceBook: "spheres-of-power",
       tags: [],
       drawbackKind: "dual-sphere",
       drawbackValue: 1,
-      spheres: ["alteration-sop", "war-sop"],
+      spheres: ["alteration-sop", "technomancy-acssoi"],
     };
 
     const clientSingle = serializeDrawback(
       originalSphereDrawback,
       "<p>Original body</p>",
       bookMetaMap,
+      sphereById,
     );
     const clientDual = serializeDrawback(
       dualSphereDrawback,
       "<p>Dual body</p>",
       bookMetaMap,
+      sphereById,
     );
 
     expect(clientSingle.sphere).toBe("alteration");
     expect(clientSingle.provenance).toBe(
       "pub:drop-dead-studios edition:original",
     );
-    expect(clientDual.spheres).toEqual(["alteration", "war"]);
+    expect(clientDual.spheres).toEqual(["alteration", "technomancy"]);
 
     const grouped = groupBySphere([clientSingle, clientDual]);
-    expect([...grouped.keys()]).toEqual(["alteration", "alteration/war"]);
-    expect(grouped.get("alteration")?.map((d) => d.id)).toEqual([
-      "lycanthropic-sop",
+    expect([...grouped.keys()]).toEqual([
+      "alteration",
+      "alteration/technomancy",
     ]);
   });
 
@@ -305,10 +332,20 @@ describe("filterBuilderStoreForPreferences & pruneSelectionForStore", () => {
         sphereDrawbacks: [],
         boons: [{ id: "shared-boon" }],
       },
+      {
+        id: "neutral-using-ultimate",
+        name: "Neutral Using Ultimate",
+        traditionKind: "custom",
+        provenance: "pub:drop-dead-studios",
+        cam: { mode: "choose-one", abilities: ["int", "wis"] },
+        drawbacks: [{ id: "draining-casting" }],
+        sphereDrawbacks: [],
+        boons: [{ id: "shared-boon" }],
+      },
     ],
   };
 
-  it("enforces strict Ultimate vs Original mutual exclusion while preserving edition-neutral entries", () => {
+  it("enforces strict Ultimate vs Original mutual exclusion and hides traditions with filtered-out dependencies", () => {
     const ultStore = filterBuilderStoreForPreferences(rawStore, {
       ...buildDefaultPreferences(),
       powerEdition: "ultimate",
@@ -326,6 +363,7 @@ describe("filterBuilderStoreForPreferences & pruneSelectionForStore", () => {
     expect(ultStore.traditions.map((t) => t.id)).toEqual([
       "vancian",
       "neutral-tradition",
+      "neutral-using-ultimate",
     ]);
 
     const origStore = filterBuilderStoreForPreferences(rawStore, {
@@ -342,6 +380,7 @@ describe("filterBuilderStoreForPreferences & pruneSelectionForStore", () => {
       "fortified-casting-sop",
       "shared-boon",
     ]);
+    // neutral-using-ultimate must be hidden in Original mode because draining-casting is Ultimate-only
     expect(origStore.traditions.map((t) => t.id)).toEqual([
       "vancian-sop",
       "neutral-tradition",
@@ -358,16 +397,13 @@ describe("filterBuilderStoreForPreferences & pruneSelectionForStore", () => {
       "draining-casting",
       "shared-drawback",
     ]);
-    expect(filtered.traditions.map((t) => t.id)).toEqual(["vancian"]);
+    expect(filtered.traditions.map((t) => t.id)).toEqual([
+      "vancian",
+      "neutral-using-ultimate",
+    ]);
   });
 
-  it("prunes selections no longer present in the filtered store without mutating input", () => {
-    const selection: SelectedIds = {
-      drawbacks: ["draining-casting", "shared-drawback", "april-drawback"],
-      sphereDrawbacks: ["third-party-sphere"],
-      boons: ["fortified-casting", "shared-boon"],
-    };
-
+  it("prunes preset, saved, and imported selections against the active store without mutating input", () => {
     const origStore = filterBuilderStoreForPreferences(rawStore, {
       ...buildDefaultPreferences(),
       powerEdition: "original",
@@ -375,15 +411,143 @@ describe("filterBuilderStoreForPreferences & pruneSelectionForStore", () => {
       showAprilFools: false,
     });
 
-    const pruned = pruneSelectionForStore(selection, origStore);
-    expect(pruned).toEqual({
+    const presetSelection: SelectedIds = {
+      drawbacks: ["draining-casting", "shared-drawback"],
+      sphereDrawbacks: ["third-party-sphere"],
+      boons: ["fortified-casting", "shared-boon"],
+    };
+    const savedSelection: SelectedIds = {
+      drawbacks: ["draining-casting", "april-drawback", "shared-drawback"],
+      sphereDrawbacks: ["third-party-sphere"],
+      boons: ["fortified-casting"],
+    };
+    const importedSelection: SelectedIds = {
+      drawbacks: ["nonexistent-id", "draining-casting-sop"],
+      sphereDrawbacks: ["missing-sphere"],
+      boons: ["fortified-casting", "fortified-casting-sop"],
+    };
+
+    expect(pruneSelectionForStore(presetSelection, origStore)).toEqual({
       drawbacks: ["shared-drawback"],
       sphereDrawbacks: [],
       boons: ["shared-boon"],
     });
-    // Original selection remains unchanged
-    expect(selection.drawbacks).toHaveLength(3);
-    expect(selection.sphereDrawbacks).toHaveLength(1);
-    expect(selection.boons).toHaveLength(2);
+    expect(pruneSelectionForStore(savedSelection, origStore)).toEqual({
+      drawbacks: ["shared-drawback"],
+      sphereDrawbacks: [],
+      boons: [],
+    });
+    expect(pruneSelectionForStore(importedSelection, origStore)).toEqual({
+      drawbacks: ["draining-casting-sop"],
+      sphereDrawbacks: [],
+      boons: ["fortified-casting-sop"],
+    });
+    expect(presetSelection.drawbacks).toHaveLength(2);
+  });
+});
+
+function collectMarkdownFiles(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...collectMarkdownFiles(full));
+    else if (entry.name.endsWith(".md")) results.push(full);
+  }
+  return results;
+}
+
+function loadRealPowerTraditionBooks() {
+  const contentRoot = path.resolve("src/content");
+  const books: Array<{
+    slug: string;
+    publishedDate: string;
+    sourceBookTitle?: string;
+    edition?: "ultimate" | "original";
+    meta: BookMeta;
+    entries: AnyEntry[];
+  }> = [];
+
+  for (const dir of fs.readdirSync(contentRoot, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const bookRoot = path.join(contentRoot, dir.name);
+    const metaPath = path.join(bookRoot, "_book.yaml");
+    if (!fs.existsSync(metaPath)) continue;
+    const meta = {
+      slug: dir.name,
+      ...(parseYaml(fs.readFileSync(metaPath, "utf8")) as Omit<
+        BookMeta,
+        "slug"
+      >),
+    };
+    const files = [
+      ...collectMarkdownFiles(path.join(bookRoot, "power/casting-traditions")),
+      ...collectMarkdownFiles(path.join(bookRoot, "power/spheres")).filter(
+        (file) => path.dirname(file) === path.join(bookRoot, "power/spheres"),
+      ),
+    ];
+    if (files.length === 0) continue;
+
+    const entries: AnyEntry[] = [];
+    for (const file of files) {
+      const rel = path.relative(bookRoot, file).replace(/\\/g, "/");
+      const raw = fs.readFileSync(file, "utf8");
+      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (!match) continue;
+      const normalized = normalizeEntryData(
+        parseYaml(match[1]) as Record<string, unknown>,
+        rel,
+        meta.system,
+      );
+      entries.push({ ...normalized, sourceBook: dir.name } as AnyEntry);
+    }
+    books.push({
+      slug: dir.name,
+      publishedDate: meta.publishedDate,
+      sourceBookTitle: meta.title,
+      edition: meta.edition,
+      meta,
+      entries,
+    });
+  }
+  return books;
+}
+
+describe("real content builder store filtering", () => {
+  it("ensures zero visible traditions reference missing drawbacks or boons in Ultimate and Original modes", async () => {
+    const books = loadRealPowerTraditionBooks();
+    const maps = resolution.buildResolvedMaps(books);
+    for (const book of books) {
+      maps.bookMetaMap.set(book.slug, book.meta);
+    }
+
+    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+
+    const rawStore = await buildCastingTraditionBuilderStoreFromContent();
+    expect(rawStore.drawbacks.length).toBeGreaterThan(0);
+    expect(rawStore.boons.length).toBeGreaterThan(0);
+    expect(rawStore.traditions.length).toBeGreaterThan(0);
+
+    for (const edition of ["ultimate", "original"] as const) {
+      const filtered = filterBuilderStoreForPreferences(rawStore, {
+        ...buildDefaultPreferences(),
+        powerEdition: edition,
+      });
+      const drawbackIds = new Set(filtered.drawbacks.map((d) => d.id));
+      const boonIds = new Set(filtered.boons.map((b) => b.id));
+
+      for (const tradition of filtered.traditions) {
+        const missingDrawbacks = [
+          ...tradition.drawbacks,
+          ...tradition.sphereDrawbacks,
+        ].filter((ref) => !drawbackIds.has(ref.id));
+        const missingBoons = tradition.boons.filter(
+          (ref) => !boonIds.has(ref.id),
+        );
+        expect(missingDrawbacks).toEqual([]);
+        expect(missingBoons).toEqual([]);
+      }
+    }
   });
 });
