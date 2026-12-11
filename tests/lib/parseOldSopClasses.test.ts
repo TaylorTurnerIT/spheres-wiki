@@ -13,8 +13,10 @@ import {
   OLD_CLASS_CONFIGS,
   parseClassSkillsLine,
   parseOldSopClass,
+  parseOldTechnomancyIncanterOption,
   parseProgressionTable,
   parseTraitHeading,
+  REUSED_EXISTING_CLASSES,
   renderClassFeatureMarkdown,
   renderClassMarkdown,
   renderClassTraitMarkdown,
@@ -744,7 +746,319 @@ describe("parseOldSopClass", () => {
     }
   });
 
-  it("validates all 6 Wave 6A-1 archive sources cleanly when present", () => {
+  it("parses Wave 6A-2 Mageknight Abjurer/CS routing, Shifter reuses, Wraith tables/paths/URLs, and refuses protected books", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-w6a2-"));
+    try {
+      for (const rel of [
+        "champions-of-the-spheres/power/class-traits/shifter/shifter-champion.md",
+        "spheres-apocrypha-apex-shifter/power/class-traits/shifter/shifter-accommodating-form.md",
+      ]) {
+        writeTestFile(
+          path.join(tmpDir, rel),
+          '---\nid: "stub"\nname: "Stub"\ntags: []\nfeatureId: "shifter-bestial-trait"\n---\n\nExisting.\n',
+        );
+      }
+
+      for (const protectedBook of [
+        "spheres-apocrypha-apex-shifter",
+        "spheres-of-origin",
+        "woodfaring-adventures",
+        "arcforge-players-compendium",
+      ]) {
+        expect(() =>
+          writeOutputPlan(
+            [
+              {
+                bookSlug: protectedBook,
+                filePath: path.join(tmpDir, "blocked.md"),
+                content: "---\n---\n",
+              },
+            ],
+            "write",
+          ),
+        ).toThrow(/Refusing to write to protected book/);
+      }
+
+      const mkRaw = [
+        "title:Old Mageknight",
+        "Mageknights mix magic and blade.",
+        "**Alignment:** Any",
+        "**Hit Die:** d10",
+        "**Starting Wealth:** 5d6 x 10 gp.",
+        "**Class Skills:** The mageknight’s class skills are Climb (Str), Spellcraft (Int).",
+        "**Skill Ranks Per Level:** 2 + Int modifier.",
+        "",
+        "+* Class Features",
+        buildTwentyLevelTable({
+          bab: "full",
+          fort: "good",
+          ref: "poor",
+          will: "good",
+          specials: { 1: "Casting", 2: "Mystic combat" },
+        }),
+        "++* Mystic Combat (Su)",
+        "At 2nd level, gain a mystic combat.",
+        "++++* ##000000|Elemental Defense (requires Mystic Defense class feature)##",
+        "Gain elemental resistance. ^^Source: The Abjurer's Handbook^^",
+        "++++* ##00c000|Champion [CS]##",
+        "Gain a Champion feat.",
+        "++++* ##00c000|Combat Talent [CS]##",
+        "Gain a combat talent.",
+      ].join("\n");
+
+      const mkParsed = parseOldSopClass(mkRaw, OLD_CLASS_CONFIGS.mageknight, {
+        contentDir: tmpDir,
+        linkResolver: stubLinkResolver,
+      });
+      expect(mkParsed.errors).toEqual([]);
+      expect(mkParsed.classEntry.willSaveProgression).toBe("good");
+      const elemDef = requireById(
+        mkParsed.traits,
+        "mageknight-elemental-defense",
+      );
+      expect(elemDef.bookSlug).toBe("abjurers-handbook");
+      expect(elemDef.edition).toBe("original");
+      const mkChamp = requireById(mkParsed.traits, "mageknight-champion");
+      expect(mkChamp.bookSlug).toBe("champions-of-the-spheres");
+      expect(mkChamp.edition).toBe("original");
+      const mkCt = requireById(mkParsed.traits, "mageknight-combat-talent");
+      expect(mkCt.bookSlug).toBe("champions-of-the-spheres");
+      expect(mkCt.edition).toBe("original");
+
+      const shifterRaw = [
+        "title:Old Shifter",
+        "Shifters transform.",
+        "**Alignment:** Any non-lawful",
+        "**Hit Die:** d8",
+        "**Starting Wealth:** 3d6 x 10 gp.",
+        "**Class Skills:** The shifter’s class skills are Climb (Str).",
+        "**Skill Ranks Per Level:** 4 + Int modifier.",
+        "",
+        "+* Class Features",
+        buildTwentyLevelTable({
+          bab: "3/4",
+          fort: "good",
+          ref: "good",
+          will: "poor",
+          specials: { 1: "Casting", 2: "Bestial trait" },
+        }),
+        "++* Bestial Trait",
+        "At 2nd level, gain a bestial trait.",
+        "++++* Accommodating Form [Apoc]",
+        "Reuse apex shifter.",
+        "++++* ##00c000|Champion [CS]##",
+        "Reuse champions.",
+        "++++* ##000000|Home in the Underground (Ex) (Requires shifter 6) [Core]##",
+        "You gain a 15 ft burrow speed.",
+      ].join("\n");
+
+      const shParsed = parseOldSopClass(shifterRaw, OLD_CLASS_CONFIGS.shifter, {
+        contentDir: tmpDir,
+        linkResolver: stubLinkResolver,
+      });
+      expect(shParsed.errors).toEqual([]);
+      expect(shParsed.reusedTraits).toEqual([
+        {
+          id: "shifter-accommodating-form",
+          bookSlug: "spheres-apocrypha-apex-shifter",
+        },
+        { id: "shifter-champion", bookSlug: "champions-of-the-spheres" },
+      ]);
+      expect(shParsed.traits.map((t) => t.id)).toEqual([
+        "shifter-home-in-the-underground",
+      ]);
+
+      const wraithRaw = [
+        "title:Old Wraith",
+        "Wraiths fade into ether.",
+        "**Alignment:** Any",
+        "**Hit Die:** d8",
+        "**Starting Wealth:** 3d6 x 10 gp.",
+        "**Class Skills:** Bluff (Cha), Knowledge (arcana) (Int).",
+        "**Skill Ranks Per Level:** 4+Int modifier",
+        "",
+        "+* Class Features",
+        buildTwentyLevelTable({
+          bab: "3/4",
+          fort: "poor",
+          ref: "good",
+          will: "good",
+          specials: {
+            1: "Casting, wraith form, Haunt path",
+            2: "Possession",
+            3: "Wraith haunt",
+          },
+        }).replace("Ref Save", "Reflex Save"),
+        "++* Wraith Form (Su)",
+        "At 1st level, become incorporeal.",
+        "++++* Quick Notes on Incorporeality",
+        "* Gain deflection bonus.",
+        "++* Possession (Su)",
+        "At 2nd level, possess a host.",
+        "||~ Host ||~ Wraith ||",
+        "|| Str || Int ||",
+        "||||= Use both proficiencies ||",
+        "++* Wraith Haunts",
+        "At 3rd level, gain a haunt.",
+        "++++* Object Ride",
+        "Possess an object.",
+        "__Errata:__ Speak normally. ^^[http://www.giantitp.com/forums/showsinglepost.php?p=23492429&postcount=559 Source]^^",
+        "+* Haunt Paths",
+        "+++* Path of the Anima",
+        "Control elements.",
+        "||~ Class Level ||~ Maximum Elemental Size ||",
+        "|| 2nd || Small ||",
+        "|| 20th || Greater ||",
+        "+* Appendix",
+        "++++* Incorporeal",
+        "Ignored SRD appendix.",
+      ].join("\n");
+
+      const wrParsed = parseOldSopClass(wraithRaw, OLD_CLASS_CONFIGS.wraith, {
+        contentDir: tmpDir,
+        linkResolver: stubLinkResolver,
+      });
+      expect(wrParsed.errors).toEqual([]);
+      expect(wrParsed.classEntry.bookSlug).toBe("the-wraith");
+      expect(wrParsed.skippedSections).toEqual(["Appendix"]);
+      const wraithForm = requireById(
+        wrParsed.features,
+        "wraith-wraith-form-su",
+      );
+      expect(wraithForm.isTraitContainer).toBe(false);
+      expect(wraithForm.body).toContain("Quick Notes on Incorporeality");
+      const possession = requireById(wrParsed.features, "wraith-possession-su");
+      expect(possession.body).toContain("|  | Use both proficiencies |");
+      const objRide = requireById(wrParsed.traits, "wraith-object-ride");
+      expect(objRide.body).toContain(
+        "([Source](http://www.giantitp.com/forums/showsinglepost.php?p=23492429&postcount=559))",
+      );
+      const anima = requireById(wrParsed.traits, "wraith-path-of-the-anima");
+      expect(anima.featureId).toBe("wraith-list-of-haunt-paths");
+      expect(anima.body).toContain("| Class Level | Maximum Elemental Size |");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("parses 5-level and 10-level prestige classes with plain numerals, Requirements, extra columns, and Technomancy option", () => {
+    const wakingRaw = [
+      "title:Old Waking Sleeper",
+      "**Alignment:** Rarely neutral.",
+      "**Hit Die:** d10",
+      "**Class Skills:** Acrobatics (Dex), Knowledge (Nobility) (Int)",
+      "**Skill Ranks at Each Level:** 4 + Int modifier",
+      "+* Requirements",
+      "To qualify, fulfill all criteria.",
+      "**Base Attack Bonus:** +3",
+      "+* Class Features",
+      "||~ Level ||~ BAB ||~ Fort Save ||~ Ref Save ||~ Will Save ||~ Special ||",
+      "|| 1 || +1 || +0 || +1 || +1 || Recall ||",
+      "|| 2 || +2 || +1 || +1 || +1 || Catatonia ||",
+      "|| 3 || +3 || +1 || +2 || +2 || Deep conditioning ||",
+      "|| 4 || +4 || +1 || +2 || +2 || Regimented thought ||",
+      "|| 5 || +5 || +2 || +3 || +3 || Perfect clarity ||",
+      "++* Recall (Ex)",
+      "Enter recall.",
+      "++* Perfect Clarity (Ex)",
+      "At level 5, master combat.",
+    ].join("\n");
+
+    const wsParsed = parseOldSopClass(
+      wakingRaw,
+      OLD_CLASS_CONFIGS["waking-sleeper"],
+      { linkResolver: stubLinkResolver },
+    );
+    expect(wsParsed.errors).toEqual([]);
+    expect(wsParsed.classEntry.isPrestige).toBe(true);
+    expect(wsParsed.classEntry.maxLevel).toBe(5);
+    expect(wsParsed.classEntry.tags).toEqual(["prestige"]);
+    expect(wsParsed.classEntry.babProgression).toBe("full");
+    expect(wsParsed.classEntry.fortSaveProgression).toBe("poor");
+    expect(wsParsed.classEntry.refSaveProgression).toBe("good");
+    expect(wsParsed.classEntry.willSaveProgression).toBe("good");
+    expect(wsParsed.classEntry.body).toContain("### Requirements");
+    const wsMd = renderClassMarkdown(wsParsed.classEntry);
+    expect(wsMd).toContain("isPrestige: true");
+    expect(wsMd).toContain("maxLevel: 5");
+    expect(wsMd).not.toContain("startingWealth:");
+
+    const archRaw = [
+      "title:Old Spheres Archwizard",
+      "Mighty arcane masters.",
+      "**Alignment:** Any.",
+      "**Hit Die:** d6.",
+      "**Requirements**",
+      "To qualify, fulfill all criteria.",
+      "* **Skills:** Spellcraft 15 ranks.",
+      "**Becoming An Archwizard:** Complete a quest.",
+      "**Class Skills:** The archwizard’s class skills (and the key ability for each skill) are Knowledge (all) (Int), and Spellcraft (Int).",
+      "**Skill Ranks at Each Level:** 2 + Int modifier.",
+      "+ Class Features",
+      "||~ Level ||~ BAB ||~ Fort Save ||~ Ref Save ||~ Will Save ||~ Special ||~ Magic Talents ||",
+      "|| 1 || +0 || +0 || +0 || +1 || Forgo Materials || +1 level of spherecasting class ||",
+      "|| 2 || +1 || +1 || +1 || +1 || Arcane Servant || +1 level of spherecasting class ||",
+      "|| 3 || +1 || +1 || +1 || +2 || Detect Expertise || +1 level of spherecasting class ||",
+      "|| 4 || +2 || +1 || +1 || +2 || Spell Echo || +1 level of spherecasting class ||",
+      "|| 5 || +2 || +2 || +2 || +3 || Epic Crafter || +1 level of spherecasting class ||",
+      "|| 6 || +3 || +2 || +2 || +3 || Overcome Drawback || +1 level of spherecasting class ||",
+      "|| 7 || +3 || +2 || +2 || +4 || Shaped Area || +1 level of spherecasting class ||",
+      "|| 8 || +4 || +3 || +3 || +4 || Selective Targets || +1 level of spherecasting class ||",
+      "|| 9 || +4 || +3 || +3 || +5 || Bypass Spell Resistance || +1 level of spherecasting class ||",
+      "|| 10 || +5 || +3 || +3 || +5 || Archwizardry || +1 level of spherecasting class ||",
+      "++ Forgo Materials",
+      "No mundane components.",
+      "++ Archwizardry (Ex)",
+      "At 10th level, cast 2 talents.",
+    ].join("\n");
+
+    const archParsed = parseOldSopClass(
+      archRaw,
+      OLD_CLASS_CONFIGS["spheres-archwizard"],
+      { linkResolver: stubLinkResolver },
+    );
+    expect(archParsed.errors).toEqual([]);
+    expect(archParsed.classEntry.bookSlug).toBe("spheres-of-power-wiki");
+    expect(archParsed.classEntry.classTable?.extraHeaders).toEqual([
+      "Magic Talents",
+    ]);
+    expect(archParsed.classEntry.body).toContain("### Requirements");
+    expect(archParsed.classEntry.body).toContain("**Becoming An Archwizard:**");
+
+    expect(REUSED_EXISTING_CLASSES["forest-lord"].bookSlug).toBe(
+      "woodfaring-adventures",
+    );
+    expect(REUSED_EXISTING_CLASSES.tempestarii.bookSlug).toBe(
+      "woodfaring-adventures",
+    );
+
+    const techRaw = [
+      "title:Old Technomancy",
+      "++ Incanter Sphere Specialization",
+      "++++ Technomancy",
+      "**Irrepressible Sprites (Su):** Resist interference.",
+      "**Unified Energy (Su):** At 8th level, spend charges.",
+      "----",
+      "++ Prodigy Imbue Sequence",
+      "++++ Technomancy",
+      "Ignored Champions option.",
+    ].join("\n");
+
+    const techParsed = parseOldTechnomancyIncanterOption(techRaw, {
+      linkResolver: stubLinkResolver,
+    });
+    expect(techParsed.errors).toEqual([]);
+    expect(techParsed.trait?.id).toBe(
+      "incanter-sphere-specialization-technomancy",
+    );
+    expect(techParsed.trait?.bookSlug).toBe(
+      "arcforge-campaign-setting-spheres-of-influence",
+    );
+    expect(techParsed.trait?.body).toContain("**Unified Energy (Su):**");
+    expect(techParsed.trait?.body).not.toContain("Prodigy");
+  });
+
+  it("validates all 17 Wave 6A-1 and Wave 6A-2 archive sources, Woodfaring reuses, and Technomancy cleanly when present", () => {
     const archiveDir = "/tmp/spheresofpower-wikidot-archive/pages";
     const contentDir = path.resolve(process.cwd(), "src/content");
     if (!fs.existsSync(path.join(archiveDir, "old-armorist.txt"))) return;
@@ -766,5 +1080,25 @@ describe("parseOldSopClass", () => {
       expect(parsed.bodyArtifacts).toEqual([]);
       expect(parsed.idCollisions).toEqual([]);
     }
+
+    for (const [id, info] of Object.entries(REUSED_EXISTING_CLASSES)) {
+      expect(
+        fs.existsSync(
+          path.join(contentDir, info.bookSlug, "power", "classes", `${id}.md`),
+        ),
+      ).toBe(true);
+    }
+
+    const techRaw = fs.readFileSync(
+      path.join(archiveDir, "old-technomancy.txt"),
+      "utf8",
+    );
+    const techParsed = parseOldTechnomancyIncanterOption(techRaw, {
+      linkContentDir: contentDir,
+    });
+    expect(techParsed.errors).toEqual([]);
+    expect(techParsed.trait?.id).toBe(
+      "incanter-sphere-specialization-technomancy",
+    );
   });
 });
