@@ -23,8 +23,12 @@ describe("home Quick Reference cards", () => {
   it("emits preference attributes on every sphere and class link", () => {
     expect(refCard).toContain("classifyEntryProvenance(");
     expect(refCard.match(/data-pref-system=\{system\}/g)).toHaveLength(2);
-    expect(refCard).toContain("data-pref-provenance={provenanceOf(s)}");
-    expect(refCard).toContain("data-pref-provenance={provenanceOf(cls)}");
+    expect(refCard).toContain(
+      "data-pref-provenance={provenanceOf(s, supersededSpheres)}",
+    );
+    expect(refCard).toContain(
+      "data-pref-provenance={provenanceOf(cls, supersededClasses)}",
+    );
   });
 
   it("renders spheres as one flat list so CSS balances the two columns", () => {

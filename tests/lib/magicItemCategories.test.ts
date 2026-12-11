@@ -2,6 +2,10 @@ import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  supersededEntryKey,
+  supersededKeysByPolished,
+} from "../../src/lib/editionCounterparts";
+import {
   groupMagicItemsForCatalog,
   MAGIC_ITEM_CATALOG_HEADING,
 } from "../../src/lib/magicItemCatalog";
@@ -9,6 +13,7 @@ import {
   buildArticleMagicItemsIndex,
   buildMagicItemEditionCounterparts,
   buildMagicItemRulesArticleIndex,
+  editionsMatch,
   getCanonicalMagicItemCategory,
   getMagicItemCategoryBrowseUrl,
   getMagicItemCategoryLabel,
@@ -67,6 +72,7 @@ const bookMetaMap = new Map<string, BookMeta>(
     book("ultimate-spheres-of-power", "ultimate"),
     book("ultimate", "ultimate"),
     book("spheres-of-power", "original"),
+    book("diamond-polished-dark", "polished"),
     book("supplement"),
   ].map((meta) => [meta.slug, meta]),
 );
@@ -177,23 +183,25 @@ describe("buildMagicItemEditionCounterparts", () => {
   );
 
   it("pairs the suffixed Original twin with its Ultimate item, both ways", () => {
-    expect(editions.get("power:carpet")).toEqual({
+    expect(editions.get("power:carpet")).toMatchObject({
       currentEdition: "ultimate",
-      counterpart: {
-        edition: "original",
-        label: "Original",
-        href: "/power/magic-items/apparatus/carpet-sop/",
-      },
+      counterparts: [
+        {
+          edition: "original",
+          label: "Original",
+          href: "/power/magic-items/apparatus/carpet-sop/",
+        },
+      ],
     });
-    expect(editions.get("power:carpet-sop")?.counterpart?.href).toBe(
+    expect(editions.get("power:carpet-sop")?.counterparts[0]?.href).toBe(
       "/power/magic-items/apparatus/carpet/",
     );
   });
 
   it("gives no counterpart to a single item and no entry to a shared one", () => {
-    expect(editions.get("power:only-ultimate")).toEqual({
+    expect(editions.get("power:only-ultimate")).toMatchObject({
       currentEdition: "ultimate",
-      counterpart: undefined,
+      counterparts: [],
     });
     expect(editions.has("power:shared-orb")).toBe(false);
   });
@@ -211,7 +219,7 @@ describe("buildMagicItemEditionCounterparts", () => {
     expect(
       buildMagicItemEditionCounterparts(twins, bookMetaMap).get(
         "power:carpet-sop",
-      )?.counterpart?.href,
+      )?.counterparts[0]?.href,
     ).toBe("/power/magic-items/apparatus/carpet/");
   });
 });
@@ -421,5 +429,54 @@ describe("groupMagicItemsForCatalog", () => {
     expect(group.rows[0].summary.length).toBeLessThanOrEqual(110);
     expect(group.rows[0].summary.endsWith("…")).toBe(true);
     expect(MAGIC_ITEM_CATALOG_HEADING.slug).toBe("magic-item-catalog");
+  });
+});
+
+describe("editionsMatch", () => {
+  it("treats Polished and Ultimate as compatible", () => {
+    expect(editionsMatch("polished", "ultimate")).toBe(true);
+    expect(editionsMatch("ultimate", "polished")).toBe(true);
+  });
+
+  it("matches shared entries and identical editions", () => {
+    expect(editionsMatch(undefined, "original")).toBe(true);
+    expect(editionsMatch("polished", undefined)).toBe(true);
+    expect(editionsMatch("original", "original")).toBe(true);
+  });
+
+  it("keeps Original apart from Polished and Ultimate", () => {
+    expect(editionsMatch("original", "polished")).toBe(false);
+    expect(editionsMatch("ultimate", "original")).toBe(false);
+  });
+});
+
+describe("magic items superseded by a Polished rework", () => {
+  const polished = item({
+    id: "shadow-cloak",
+    sourceBook: "diamond-polished-dark",
+  });
+  const ultimate = item({
+    id: "shadow-cloak-usop",
+    canonicalId: "shadow-cloak",
+    sourceBook: "ultimate-spheres-of-power",
+  });
+  const unrelated = item({ id: "plain-ring" });
+  const mightTwin = item({
+    id: "shadow-cloak-usop",
+    system: "might",
+    canonicalId: "shadow-cloak",
+  });
+
+  it("keys the Ultimate item, not the Polished item or an unrelated one", () => {
+    const keys = supersededKeysByPolished(
+      [polished, ultimate, unrelated, mightTwin],
+      bookMetaMap,
+    );
+    expect([...keys]).toEqual([supersededEntryKey(ultimate)]);
+    expect(keys.has(supersededEntryKey(mightTwin))).toBe(false);
+  });
+
+  it("pairs a Polished item with an Ultimate rules article", () => {
+    expect(editionsMatch("polished", "ultimate")).toBe(true);
   });
 });

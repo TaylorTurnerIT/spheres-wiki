@@ -9,6 +9,13 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import {
+  ARCHETYPE_PAIRING,
+  CLASS_TRAIT_PAIRING,
+  type EditionScope,
+  supersededByPolishedChecker,
+  TALENT_SCOPE,
+} from "@/lib/editionCounterparts";
 import { getFeatUrl } from "@/lib/featCategories";
 import {
   getMagicItemCategoryLabel,
@@ -35,22 +42,36 @@ export type ManifestEntry = {
 
 type ManifestMaps = Awaited<ReturnType<typeof resolveEntries>>;
 
-function add<
-  T extends { sourceBook?: string; edition?: PowerEdition; system?: string },
->(
+type ManifestSource = {
+  id: string;
+  sourceBook: string;
+  canonicalId?: string;
+  edition?: PowerEdition;
+  system?: string;
+};
+
+function add<T extends ManifestSource>(
   manifest: ManifestEntry[],
   entries: Iterable<T>,
   build: (entry: T, maps: ManifestMaps) => ManifestEntry | null,
   maps: ManifestMaps,
+  scopeOf?: EditionScope<T>,
 ): void {
-  for (const entry of entries) {
+  const all = Array.from(entries);
+  const isSuperseded = supersededByPolishedChecker(
+    all,
+    maps.bookMetaMap,
+    scopeOf,
+  );
+  for (const entry of all) {
     const item = build(entry, maps);
     if (!item) continue;
     const provenance = compactProvenance(
       classifyEntryProvenance(
-        entry.sourceBook ? maps.bookMetaMap.get(entry.sourceBook) : undefined,
+        maps.bookMetaMap.get(entry.sourceBook),
         entry.edition,
         entry.system,
+        { supersededByPolished: isSuperseded(entry) },
       ),
     );
     if (provenance) item.provenance = provenance;
@@ -109,6 +130,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
       };
     },
     maps,
+    TALENT_SCOPE,
   );
 
   add(
@@ -179,6 +201,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
       };
     },
     maps,
+    ARCHETYPE_PAIRING.scopeOf,
   );
 
   add(
@@ -211,6 +234,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
       };
     },
     maps,
+    CLASS_TRAIT_PAIRING.scopeOf,
   );
 
   add(

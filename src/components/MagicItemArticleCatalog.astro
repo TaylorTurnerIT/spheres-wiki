@@ -7,6 +7,7 @@ import {
   classifyChildCardProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import { supersededEntryKey } from "@/lib/editionCounterparts";
 import {
   groupMagicItemsForCatalog,
   MAGIC_ITEM_CATALOG_HEADING,
@@ -18,11 +19,14 @@ interface Props {
   items: MagicItemEntry[];
   bookMetaMap: Map<string, BookMeta>;
   articleEdition?: PowerEdition;
+  /** `{system}:{id}` keys of items that a Polished rework replaces */
+  supersededKeys?: ReadonlySet<string>;
   /** Heading ids the article already uses */
   takenIds: string[];
 }
 
-const { items, bookMetaMap, articleEdition, takenIds } = Astro.props;
+const { items, bookMetaMap, articleEdition, supersededKeys, takenIds } =
+  Astro.props;
 const groups = groupMagicItemsForCatalog(items, takenIds);
 const provenanceOf = (item: MagicItemEntry) =>
   compactProvenance(
@@ -31,6 +35,7 @@ const provenanceOf = (item: MagicItemEntry) =>
       item.edition,
       item.system,
       articleEdition,
+      supersededKeys?.has(supersededEntryKey(item)) ?? false,
     ),
   );
 ---

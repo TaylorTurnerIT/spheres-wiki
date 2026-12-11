@@ -14,6 +14,7 @@ import {
   editionCacheKey,
   type EditionInfo,
   getEditionInfo,
+  supersededByPolishedChecker,
 } from '@/lib/editionCounterparts';
 
 interface Props {
@@ -24,6 +25,7 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
+  supersededByPolished: boolean;
 }
 
 export async function getStaticPaths() {
@@ -45,6 +47,12 @@ export async function getStaticPaths() {
     CLASS_TRAIT_PAIRING,
   );
 
+  const isSuperseded = supersededByPolishedChecker(
+    [...classTraitMap.values()],
+    bookMetaMap,
+    CLASS_TRAIT_PAIRING.scopeOf,
+  );
+
   return routable.map(({ trait, cls }) => {
     const collEntry = allCollEntries.get(
       contentEntryKey('class-trait', trait.system, trait.id),
@@ -60,14 +68,15 @@ export async function getStaticPaths() {
         tagMap,
         bookMetaMap,
         edition,
+        supersededByPolished: isSuperseded(trait),
       },
-      ...editionCacheKey(collEntry, edition?.counterpart),
+      ...editionCacheKey(collEntry, edition?.counterparts),
     };
   });
 }
 
 const { system } = Astro.params;
-const { trait, cls, collEntry, sourceBook, tagMap, bookMetaMap, edition } = Astro.props;
+const { trait, cls, collEntry, sourceBook, tagMap, bookMetaMap, edition, supersededByPolished } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
@@ -90,7 +99,8 @@ const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...coll
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
   entryEdition={edition?.currentEdition ?? trait.edition}
-  counterpart={edition?.counterpart}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
   Content={TraitContent}
   prerequisites={trait.requires}
   pagefindFilters={["type:class-trait", searchFilter]}

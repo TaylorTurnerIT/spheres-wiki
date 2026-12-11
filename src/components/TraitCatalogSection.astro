@@ -5,6 +5,7 @@ import {
   classifyChildCardProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import { supersededEntryKey } from "@/lib/editionCounterparts";
 import { url } from "@/lib/url";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type {
@@ -28,6 +29,8 @@ interface Props {
   bookMetaMap: Map<string, BookMeta>;
   /** Effective Power edition of the owning class, if any */
   ownerEdition?: PowerEdition;
+  /** `{system}:{id}` keys of traits that a Polished rework replaces */
+  supersededTraitIds?: ReadonlySet<string>;
 }
 
 const {
@@ -37,6 +40,7 @@ const {
   tagMap,
   bookMetaMap,
   ownerEdition,
+  supersededTraitIds,
 } = Astro.props;
 
 /** Catalogs at least this long get an inline text filter. */
@@ -90,6 +94,7 @@ const filterLabel = `Filter ${featureName} options`;
             trait.edition,
             trait.system,
             ownerEdition,
+            supersededTraitIds?.has(supersededEntryKey(trait)) ?? false,
           ),
         )}
       >

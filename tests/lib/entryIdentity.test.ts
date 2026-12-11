@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   assignSystemUniqueIds,
+  canonicalClassId,
+  canonicalSphereId,
   contentEntryKey,
   sourceBookInitials,
 } from "../../src/lib/entryIdentity";
@@ -1282,5 +1284,240 @@ describe("assignSystemUniqueIds", () => {
     expect(origFeature?.archetypeId).toBe("spheres-wizard-sop");
     expect(origFeature?.replaces).toEqual(["spells", "cantrips"]);
     expect(origFeature?.alters).toEqual(["arcane-school"]);
+  });
+});
+
+describe("Polished identity ranking and relationships", () => {
+  type PolEntry = {
+    type: string;
+    id: string;
+    system?: string;
+    edition?: "polished" | "ultimate" | "original";
+    sphere?: string;
+    dualSphere?: string;
+    className?: string;
+    spheres?: string[];
+    canonicalId?: string;
+  };
+
+  const rec = (
+    sourceBook: string,
+    publishedDate: string,
+    edition: "polished" | "ultimate" | "original" | undefined,
+    entry: PolEntry,
+    sourceIndex = 0,
+  ) => ({
+    sourceBook,
+    sourceBookTitle: sourceBook,
+    publishedDate,
+    sourceIndex,
+    edition,
+    entry: { system: "power", ...entry },
+  });
+
+  const records = () => [
+    // Published later than both, yet Polished must own the bare id.
+    rec("polished-dark", "2024-10-06", "polished", {
+      type: "sphere",
+      id: "dark",
+    }),
+    rec("usop", "2020-01-01", "ultimate", { type: "sphere", id: "dark" }),
+    rec("sop", "2015-01-01", "original", { type: "sphere", id: "dark" }),
+    rec("usop", "2020-01-01", "ultimate", { type: "sphere", id: "light" }, 1),
+    rec("usop", "2020-01-01", "ultimate", { type: "class", id: "incanter" }, 2),
+  ];
+
+  const byBook = (
+    assigned: ReturnType<typeof assignSystemUniqueIds>,
+    book: string,
+    type: string,
+    id: string,
+  ) =>
+    assigned.find(
+      (r) =>
+        r.sourceBook === book && r.entry.type === type && r.originalId === id,
+    )?.entry as PolEntry | undefined;
+
+  it("ranks Polished before Ultimate before Original for the bare id", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>(records());
+    expect(byBook(assigned, "polished-dark", "sphere", "dark")?.id).toBe(
+      "dark",
+    );
+    expect(
+      byBook(assigned, "polished-dark", "sphere", "dark")?.canonicalId,
+    ).toBeUndefined();
+    expect(byBook(assigned, "usop", "sphere", "dark")).toMatchObject({
+      id: "dark-u",
+      canonicalId: "dark",
+    });
+    expect(byBook(assigned, "sop", "sphere", "dark")).toMatchObject({
+      id: "dark-s",
+      canonicalId: "dark",
+    });
+    // The 22 non-reworked Ultimate spheres keep their bare ids.
+    expect(byBook(assigned, "usop", "sphere", "light")?.id).toBe("light");
+  });
+
+  it("binds Polished entries to Polished parents first, then Ultimate", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>([
+      ...records(),
+      rec(
+        "polished-dark",
+        "2024-10-06",
+        "polished",
+        {
+          type: "talent",
+          id: "umbral-step",
+          sphere: "dark",
+          dualSphere: "light",
+        },
+        3,
+      ),
+      rec(
+        "polished-dark",
+        "2024-10-06",
+        "polished",
+        {
+          type: "archetype",
+          id: "ebonmage",
+          className: "incanter",
+          spheres: ["dark"],
+        },
+        4,
+      ),
+    ]);
+    expect(
+      byBook(assigned, "polished-dark", "talent", "umbral-step"),
+    ).toMatchObject({
+      sphere: "dark",
+      dualSphere: "light",
+    });
+    expect(
+      byBook(assigned, "polished-dark", "archetype", "ebonmage"),
+    ).toMatchObject({
+      className: "incanter",
+      spheres: ["dark"],
+    });
+  });
+
+  it("binds Ultimate entries to Ultimate parents, never to Polished", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>([
+      ...records(),
+      rec(
+        "usop",
+        "2020-01-01",
+        "ultimate",
+        {
+          type: "talent",
+          id: "shadow-step",
+          sphere: "dark",
+        },
+        3,
+      ),
+    ]);
+    expect(byBook(assigned, "usop", "talent", "shadow-step")?.sphere).toBe(
+      "dark-u",
+    );
+  });
+
+  it("binds Original entries to Original parents", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>([
+      ...records(),
+      rec(
+        "sop",
+        "2015-01-01",
+        "original",
+        {
+          type: "talent",
+          id: "old-gloom",
+          sphere: "dark",
+        },
+        3,
+      ),
+    ]);
+    expect(byBook(assigned, "sop", "talent", "old-gloom")?.sphere).toBe(
+      "dark-s",
+    );
+  });
+
+  it("falls an Original entry back to the Ultimate parent, not Polished", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>([
+      // Polished is listed first, so a blind first-candidate fallback finds it.
+      rec("polished-fog", "2024-10-06", "polished", {
+        type: "sphere",
+        id: "fog",
+      }),
+      rec("usop", "2020-01-01", "ultimate", { type: "sphere", id: "fog" }, 1),
+      rec(
+        "sop",
+        "2015-01-01",
+        "original",
+        { type: "talent", id: "old-mist", sphere: "fog" },
+        2,
+      ),
+    ]);
+    expect(byBook(assigned, "usop", "sphere", "fog")?.id).toBe("fog-u");
+    expect(byBook(assigned, "sop", "talent", "old-mist")?.sphere).toBe("fog-u");
+  });
+
+  it("keeps edition-neutral third-party entries on the Ultimate parent", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>([
+      ...records(),
+      rec(
+        "apocrypha-dark",
+        "2022-05-01",
+        undefined,
+        {
+          type: "talent",
+          id: "neutral-gloom",
+          sphere: "dark",
+        },
+        3,
+      ),
+    ]);
+    expect(
+      byBook(assigned, "apocrypha-dark", "talent", "neutral-gloom")?.sphere,
+    ).toBe("dark-u");
+  });
+
+  it("prefers the same-book parent for an edition-neutral entry", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>([
+      ...records(),
+      rec(
+        "apocrypha-dark",
+        "2022-05-01",
+        undefined,
+        { type: "sphere", id: "dark" },
+        3,
+      ),
+      rec(
+        "apocrypha-dark",
+        "2022-05-01",
+        undefined,
+        {
+          type: "talent",
+          id: "local-gloom",
+          sphere: "dark",
+        },
+        4,
+      ),
+    ]);
+    const own = byBook(assigned, "apocrypha-dark", "sphere", "dark")?.id;
+    expect(own).toBeDefined();
+    expect(
+      byBook(assigned, "apocrypha-dark", "talent", "local-gloom")?.sphere,
+    ).toBe(own);
+  });
+});
+
+describe("canonical id suffix fallback", () => {
+  it("strips -sop and -usop suffixes, with an optional counter", () => {
+    expect(canonicalSphereId("dark-usop")).toBe("dark");
+    expect(canonicalSphereId("dark-sop")).toBe("dark");
+    expect(canonicalSphereId("dark-usop-2")).toBe("dark");
+    expect(canonicalClassId("incanter-usop")).toBe("incanter");
+    expect(canonicalClassId("incanter-sop-3")).toBe("incanter");
+    expect(canonicalSphereId("dark")).toBe("dark");
+    expect(canonicalSphereId("dark-usop", "darkness")).toBe("darkness");
   });
 });

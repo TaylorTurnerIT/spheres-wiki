@@ -8,20 +8,21 @@ import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
-import type { EditionCounterpart } from "@/lib/editionCounterparts";
+import type { EditionInfo } from "@/lib/editionCounterparts";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
-import type { ArticleEntry, BookMeta, PowerEdition } from "@/lib/types";
+import type { ArticleEntry, BookMeta } from "@/lib/types";
 
 interface Props {
   article: ArticleEntry;
   book?: BookMeta;
-  articleEdition?: PowerEdition;
-  counterpart?: EditionCounterpart;
+  edition?: EditionInfo;
+  /** A Polished rework replaces this article (adds `superseded:polished`) */
+  supersededByPolished?: boolean;
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;
@@ -32,8 +33,8 @@ interface Props {
 const {
   article,
   book,
-  articleEdition,
-  counterpart,
+  edition,
+  supersededByPolished = false,
   description,
   canonicalPath,
   noindex = false,
@@ -46,7 +47,7 @@ const sys = article.system;
 const sysLabel = sys ? SYSTEMS[sys as keyof typeof SYSTEMS]?.label : undefined;
 const displayBook = isDisplayableSourceBook(book) ? book : undefined;
 const provenance = compactProvenance(
-  classifyEntryProvenance(book, article.edition, sys),
+  classifyEntryProvenance(book, article.edition, sys, { supersededByPolished }),
 );
 
 const tocItems = showToc ? buildTocTree(headings) : [];
@@ -78,9 +79,7 @@ const pageDescription =
 
     <h1 class="page-title">{article.name}</h1>
 
-    {articleEdition && counterpart && (
-      <EditionSwitcher current={articleEdition} counterpart={counterpart} label="Article edition" />
-    )}
+    {edition && <EditionSwitcher edition={edition} label="Article edition" />}
   </div>
 
   <PagefindMetadata

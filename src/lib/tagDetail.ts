@@ -3,6 +3,11 @@ import {
   type ContentProvenance,
   classifyEntryProvenance,
 } from "@/lib/contentPreferences";
+import {
+  type EditionScope,
+  supersededByPolishedChecker,
+  TALENT_SCOPE,
+} from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getFeatUrl } from "@/lib/featCategories";
 import {
@@ -60,12 +65,35 @@ const FALLBACK_SPHERE_LABEL: Record<TagDetailRow["entryType"], string> = {
   drawback: "Casting Traditions",
 };
 
+type SupersededCheckers = Record<
+  TagDetailRow["entryType"],
+  (entry: any) => boolean
+>;
+
+/** One Polished-supersession checker per entry type; build once per walk. */
+function buildSupersededCheckers(maps: Maps): SupersededCheckers {
+  const { talentMap, featMap, magicItemMap, sphereMap, classMap, drawbackMap } =
+    maps;
+  const checker = (entries: Map<string, any>, scopeOf?: EditionScope<any>) =>
+    supersededByPolishedChecker(entries.values(), maps.bookMetaMap, scopeOf);
+  return {
+    // Talents pair within their sphere.
+    talent: checker(talentMap, TALENT_SCOPE),
+    feat: checker(featMap),
+    "magic-item": checker(magicItemMap),
+    sphere: checker(sphereMap),
+    class: checker(classMap),
+    drawback: checker(drawbackMap),
+  };
+}
+
 // fallow-ignore-next-line complexity
 function rowsFor(
   tagId: string,
   system: string,
   maps: Maps,
   sphereIndex: Map<string, any>,
+  superseded: SupersededCheckers,
 ): TagDetailRow[] {
   const {
     talentMap,
@@ -131,6 +159,7 @@ function rowsFor(
   ];
 
   for (const { entries, entryType, href, sphereOf, labelOf } of sources) {
+    const isSuperseded = superseded[entryType];
     for (const [, entry] of entries) {
       if (entry.system !== system || !has(entry)) continue;
       const sphereId = sphereOf(entry);
@@ -152,6 +181,7 @@ function rowsFor(
           bookMetaMap.get(entry.sourceBook),
           entry.edition,
           entry.system,
+          { supersededByPolished: isSuperseded(entry) },
         ),
         tags: entry.tags,
         tier: entry.tier,
@@ -181,11 +211,13 @@ export async function buildTagDetails(): Promise<Map<string, TagDetail>> {
     [...maps.tagMap.values()].map((t) => [t.id, t.label || t.id]),
   );
 
+  const superseded = buildSupersededCheckers(maps);
+
   cache = new Map();
   for (const [, tag] of maps.tagMap) {
     const groups: TagDetailGroup[] = [];
     for (const system of Object.keys(SYSTEMS)) {
-      const entries = rowsFor(tag.id, system, maps, sphereIndex);
+      const entries = rowsFor(tag.id, system, maps, sphereIndex, superseded);
       if (entries.length > 0) {
         groups.push({
           systemLabel: resolveSystem(system)?.label ?? system,

@@ -11,8 +11,10 @@ import type { BookMeta, PowerEdition } from "@/lib/types";
  * 2. Otherwise emits whitespace-separated neutral filter tokens:
  *    - `"pub:<publisherSlug>"`
  *    - `"april-fools"` when `/-04-01$/.test(publishedDate)`
- *    - `"edition:ultimate"` or `"edition:original"` when effective edition is set
- *      and `system` is undefined or `"power"`
+ *    - `"edition:polished"`, `"edition:ultimate"` or `"edition:original"` when
+ *      effective edition is set and `system` is undefined or `"power"`
+ *    - `"superseded:polished"` when a Polished rework replaces this Ultimate entry
+ *      (hidden in Polished mode unless the rework's publisher is hidden)
  */
 export type ContentProvenance = string;
 
@@ -38,6 +40,9 @@ export const CONTENT_SCALE_STEPS = [
 
 export const DEFAULT_CONTENT_SCALE = 100;
 
+/** Edition shown when no `pref:power-edition` key is stored. */
+export const DEFAULT_POWER_EDITION: PowerEdition = "polished";
+
 const LEGACY_PREF_KINDS = ["polished", "third-party", "april-fools"] as const;
 const LEGACY_SYSTEM_ENTRIES = Object.keys(SYSTEMS).flatMap((system) =>
   LEGACY_PREF_KINDS.map((kind) => ({
@@ -50,7 +55,9 @@ const LEGACY_POWER_KEYS = [
   `${PREF_STORAGE_PREFIX}power-ultimate`,
 ] as const;
 const LEGACY_PATTERN = /^pref:.*-(polished|third-party|april-fools)$/;
-const LEGACY_DRS_SLUG = "diamond-recreational-studios";
+/** Publisher of the Diamond-Polished reworks; hiding it restores Ultimate entries. */
+export const DRS_PUBLISHER_SLUG = "diamond-recreational-studios";
+const LEGACY_DRS_SLUG = DRS_PUBLISHER_SLUG;
 const LEGACY_THIRD_PARTY_SLUGS = [
   "studio-m",
   "lost-spheres-publishing",
@@ -107,6 +114,9 @@ function isCoreBook(slug: string, publisher: string): boolean {
   );
 }
 
+/** Token for an Ultimate entry that a Polished rework replaces. */
+const SUPERSEDED_POLISHED_TOKEN = "superseded:polished";
+
 /** Resolve an entry's effective Power edition (`undefined` for non-Power systems). */
 export function resolveEffectivePowerEdition(
   book?: Pick<BookMeta, "edition"> | null,
@@ -132,7 +142,7 @@ export function classifyEntryProvenance(
   > | null,
   entryEdition?: PowerEdition,
   system?: string | null,
-  options?: { omitEdition?: boolean },
+  options?: { omitEdition?: boolean; supersededByPolished?: boolean },
 ): ContentProvenance {
   if (!book) return "core";
   const slug = (book.slug ?? "").trim().toLowerCase();
@@ -158,6 +168,7 @@ export function classifyEntryProvenance(
       tokens.push(`edition:${effectiveEdition}`);
     }
   }
+  if (options?.supersededByPolished) tokens.push(SUPERSEDED_POLISHED_TOKEN);
   return tokens.join(" ");
 }
 
@@ -176,6 +187,7 @@ export function classifyChildCardProvenance(
   childEdition: PowerEdition | undefined,
   system: string | null | undefined,
   ownerEdition: PowerEdition | undefined,
+  supersededByPolished = false,
 ): ContentProvenance {
   const effectiveChild = resolveEffectivePowerEdition(
     childBook,
@@ -186,6 +198,7 @@ export function classifyChildCardProvenance(
     effectiveChild !== undefined && effectiveChild === ownerEdition;
   return classifyEntryProvenance(childBook, childEdition, system, {
     omitEdition: sameEdition,
+    supersededByPolished,
   });
 }
 
@@ -199,12 +212,12 @@ export function classifyBookProvenance(
   return classifyEntryProvenance(book);
 }
 
-/** Build the default content preferences (all publishers visible, Ultimate Power, 100% scale). */
+/** Build the default content preferences (all publishers visible, Polished Power, 100% scale). */
 export function buildDefaultPreferences(): ContentPreferences {
   return {
     hiddenPublishers: [],
     showAprilFools: true,
-    powerEdition: "ultimate",
+    powerEdition: DEFAULT_POWER_EDITION,
     contentScale: DEFAULT_CONTENT_SCALE,
   };
 }
@@ -341,8 +354,9 @@ export function readPreferences(
     if (store.getItem(PREF_KEYS.showAprilFools) === "false") {
       prefs.showAprilFools = false;
     }
-    if (store.getItem(PREF_KEYS.powerEdition) === "original") {
-      prefs.powerEdition = "original";
+    const storedEdition = store.getItem(PREF_KEYS.powerEdition);
+    if (storedEdition === "original" || storedEdition === "ultimate") {
+      prefs.powerEdition = storedEdition;
     }
     prefs.contentScale = normalizeContentScale(
       store.getItem(PREF_KEYS.contentScale),
@@ -379,10 +393,10 @@ export function savePreferences(
       store.setItem(PREF_KEYS.showAprilFools, "false");
     }
 
-    if (prefs.powerEdition === "ultimate") {
+    if (prefs.powerEdition === DEFAULT_POWER_EDITION) {
       store.removeItem(PREF_KEYS.powerEdition);
     } else {
-      store.setItem(PREF_KEYS.powerEdition, "original");
+      store.setItem(PREF_KEYS.powerEdition, prefs.powerEdition);
     }
 
     const scale = normalizeContentScale(prefs.contentScale);
@@ -444,7 +458,7 @@ export function hasActivePreferenceExclusions(
   return (
     prefs.hiddenPublishers.length > 0 ||
     !prefs.showAprilFools ||
-    prefs.powerEdition === "original"
+    prefs.powerEdition !== DEFAULT_POWER_EDITION
   );
 }
 
@@ -454,11 +468,25 @@ function isEditionTokenVisible(
   ignoreEdition: boolean,
 ): boolean {
   if (ignoreEdition) return true;
-  if (token === "edition:ultimate") return prefs.powerEdition === "ultimate";
-  if (token === "edition:original" || token === "original") {
-    return prefs.powerEdition === "original";
+  const mode = prefs.powerEdition;
+  switch (token) {
+    case "edition:polished":
+      return mode === "polished";
+    case "edition:ultimate":
+      // Polished mode layers the reworks over the Ultimate corpus.
+      return mode === "polished" || mode === "ultimate";
+    case "edition:original":
+    case "original":
+      return mode === "original";
+    case SUPERSEDED_POLISHED_TOKEN:
+      // Hiding the rework publisher restores the plain Ultimate entry.
+      return !(
+        mode === "polished" &&
+        !prefs.hiddenPublishers.includes(DRS_PUBLISHER_SLUG)
+      );
+    default:
+      return true;
   }
-  return true;
 }
 
 function isTokenVisible(
@@ -467,7 +495,11 @@ function isTokenVisible(
   ignoreEdition = false,
 ): boolean {
   if (token === "april-fools") return prefs.showAprilFools;
-  if (token === "original" || token.startsWith("edition:")) {
+  if (
+    token === "original" ||
+    token === SUPERSEDED_POLISHED_TOKEN ||
+    token.startsWith("edition:")
+  ) {
     return isEditionTokenVisible(token, prefs, ignoreEdition);
   }
   if (token.startsWith("pub:")) {

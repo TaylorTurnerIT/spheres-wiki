@@ -19,6 +19,7 @@ import {
   stripMarkdownInline,
 } from "@/lib/browseRow";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
+import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getCanonicalFeatCategory, getFeatUrl } from "@/lib/featCategories";
 import { systemCssKey, systemIdKey } from "@/lib/systems";
@@ -101,6 +102,7 @@ function featToBrowseRow(
   feat: FeatEntry,
   maps: BrowseMaps,
   collEntriesMap: Map<string, { body?: string }>,
+  supersededByPolished: boolean,
 ): FeatBrowseRow {
   const category = getCanonicalFeatCategory(feat, maps.tagMap);
   const href = url(getFeatUrl(feat, maps.tagMap));
@@ -122,6 +124,7 @@ function featToBrowseRow(
       maps.bookMetaMap.get(feat.sourceBook),
       feat.edition,
       feat.system,
+      { supersededByPolished },
     ),
     tags: buildOrderedTagIds(feat, maps.bookMetaMap, maps.tagMap, {
       showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"),
@@ -139,8 +142,12 @@ export function buildFeatBrowseRows(
   maps: BrowseMaps,
   collEntriesMap: Map<string, { body?: string }>,
 ): FeatBrowseRow[] {
+  const isSuperseded = supersededByPolishedChecker(
+    maps.featMap.values(),
+    maps.bookMetaMap,
+  );
   return browsableFeats(maps).map((feat) =>
-    featToBrowseRow(feat, maps, collEntriesMap),
+    featToBrowseRow(feat, maps, collEntriesMap, isSuperseded(feat)),
   );
 }
 

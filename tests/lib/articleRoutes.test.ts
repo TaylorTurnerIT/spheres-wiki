@@ -128,19 +128,29 @@ describe("buildArticlePaths edition counterparts", () => {
     ]);
 
     expect(props.get("about-advanced-magic")).toMatchObject({
-      articleEdition: "ultimate",
-      counterpart: {
-        edition: "original",
-        label: "Original",
-        href: "/power/articles/about-advanced-magic-sop/",
+      edition: {
+        currentEdition: "ultimate",
+        counterparts: [
+          {
+            edition: "original",
+            label: "Original",
+            href: "/power/articles/about-advanced-magic-sop/",
+          },
+        ],
+        hasPolishedCounterpart: false,
       },
     });
     expect(props.get("about-advanced-magic-sop")).toMatchObject({
-      articleEdition: "original",
-      counterpart: {
-        edition: "ultimate",
-        label: "Ultimate",
-        href: "/power/articles/about-advanced-magic/",
+      edition: {
+        currentEdition: "original",
+        counterparts: [
+          {
+            edition: "ultimate",
+            label: "Ultimate",
+            href: "/power/articles/about-advanced-magic/",
+          },
+        ],
+        hasPolishedCounterpart: false,
       },
     });
   });
@@ -154,10 +164,10 @@ describe("buildArticlePaths edition counterparts", () => {
       }),
     ]);
 
-    expect(props.get("wild-magic")?.counterpart?.href).toBe(
+    expect(props.get("wild-magic")?.edition?.counterparts[0]?.href).toBe(
       "/power/articles/wild-magic-wm/",
     );
-    expect(props.get("wild-magic-wm")?.counterpart?.href).toBe(
+    expect(props.get("wild-magic-wm")?.edition?.counterparts[0]?.href).toBe(
       "/power/articles/wild-magic/",
     );
   });
@@ -168,9 +178,9 @@ describe("buildArticlePaths edition counterparts", () => {
       original("using-spheres-of-power-sop", "using-spheres-of-power"),
     ]);
 
-    expect(props.get("using-spheres-of-power-sop")?.counterpart?.href).toBe(
-      "/power/using-spheres-of-power/",
-    );
+    expect(
+      props.get("using-spheres-of-power-sop")?.edition?.counterparts[0]?.href,
+    ).toBe("/power/using-spheres-of-power/");
   });
 
   it.each(["might", undefined])(
@@ -182,8 +192,7 @@ describe("buildArticlePaths edition counterparts", () => {
       ]);
 
       for (const entry of props.values()) {
-        expect(entry.articleEdition).toBeUndefined();
-        expect(entry.counterpart).toBeUndefined();
+        expect(entry.edition).toBeUndefined();
       }
     },
   );
@@ -194,8 +203,9 @@ describe("buildArticlePaths edition counterparts", () => {
       original("rules-sop", "rules"),
     ]);
 
-    expect(props.get("rules")?.counterpart).toBeUndefined();
-    expect(props.get("rules-sop")?.counterpart).toBeUndefined();
+    expect(props.get("rules")?.edition).toBeUndefined();
+    // A lone Original article has no counterpart, so it needs no edition UI.
+    expect(props.get("rules-sop")?.edition).toBeUndefined();
   });
 
   it("does not pair a Power article that has only one edition", () => {
@@ -209,8 +219,7 @@ describe("buildArticlePaths edition counterparts", () => {
     ]);
 
     for (const entry of props.values()) {
-      expect(entry.articleEdition).toBeUndefined();
-      expect(entry.counterpart).toBeUndefined();
+      expect(entry.edition).toBeUndefined();
     }
   });
 
@@ -253,7 +262,7 @@ describe("buildArticlePaths edition counterparts", () => {
 
     for (const order of [originals, [...originals].reverse()]) {
       const props = pathsFor([ultimateKi, ...order]);
-      expect(props.get("ki-ult")?.counterpart?.href).toBe(
+      expect(props.get("ki-ult")?.edition?.counterparts[0]?.href).toBe(
         `/power/articles/${expected}/`,
       );
     }

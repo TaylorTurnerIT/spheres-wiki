@@ -41,7 +41,12 @@ import {
   CLASS_PAIRING,
   editionCacheKey,
   type EditionInfo,
+  ARCHETYPE_PAIRING,
+  CLASS_TRAIT_PAIRING,
   getEditionInfo,
+  supersededByPolishedChecker,
+  supersededEntryKey,
+  supersededKeysByPolished,
 } from '@/lib/editionCounterparts';
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
 import { resolveClassAttachments } from '@/lib/classAttachments';
@@ -61,6 +66,8 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
+  /** Polished reworks replace the Ultimate class, traits, or archetypes */
+  superseded: { cls: boolean; traits: Set<string>; archetypes: Set<string> };
 }
 
 // fallow-ignore-next-line complexity
@@ -74,6 +81,9 @@ export async function getStaticPaths() {
 
   const paths = [];
   const editions = buildEditionInfo(classMap.values(), bookMetaMap, CLASS_PAIRING);
+  const isClassSuperseded = supersededByPolishedChecker(classMap.values(), bookMetaMap);
+  const supersededTraitIds = supersededKeysByPolished(allClassTraits, bookMetaMap, CLASS_TRAIT_PAIRING.scopeOf);
+  const supersededArchetypeIds = supersededKeysByPolished(allArchetypesList, bookMetaMap, ARCHETYPE_PAIRING.scopeOf);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, cls] of classMap) {
@@ -156,7 +166,7 @@ export async function getStaticPaths() {
       const edition = getEditionInfo(editions, cls);
       const { cacheKey } = editionCacheKey(
         { digest: digests.length > 0 ? digests.join(":") : undefined },
-        edition?.counterpart,
+        edition?.counterparts,
       );
 
       paths.push({
@@ -176,6 +186,11 @@ export async function getStaticPaths() {
           archetypeFeatures: classArchetypeFeatures,
           archetypeFeatureCollEntries,
           edition,
+          superseded: {
+            cls: isClassSuperseded(cls),
+            traits: supersededTraitIds,
+            archetypes: supersededArchetypeIds,
+          },
         },
         ...(cacheKey ? { cacheKey } : {}),
       });
@@ -201,6 +216,7 @@ const {
   archetypeFeatures = [],
   archetypeFeatureCollEntries = new Map(),
   edition,
+  superseded,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
@@ -324,7 +340,9 @@ function getArchetypeDescription(replaces: string | undefined, rawText: string, 
 }
 
 const classProvenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, cls.edition, cls.system),
+  classifyEntryProvenance(sourceBook, cls.edition, cls.system, {
+    supersededByPolished: superseded.cls,
+  }),
 );
 const classEdition = resolveEffectivePowerEdition(
   sourceBook,
@@ -342,6 +360,7 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
       arc.edition,
       arc.system,
       classEdition,
+      superseded.archetypes.has(supersededEntryKey(arc)),
     ),
   );
   const prefSystem = provenance ? arc.system : undefined;
@@ -383,9 +402,7 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
           archetypeFeatureCollEntries={archetypeFeatureCollEntries}
         />
       </div>
-      {edition?.counterpart && (
-        <EditionSwitcher current={edition.currentEdition} counterpart={edition.counterpart} label="Class edition" />
-      )}
+      {edition && <EditionSwitcher edition={edition} label="Class edition" />}
       <hr class="page-title-rule" />
 
       {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}
@@ -410,6 +427,7 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
           tagMap={tagMap}
           bookMetaMap={bookMetaMap}
           ownerEdition={classEdition}
+          supersededTraitIds={superseded.traits}
         />
       ))}
 

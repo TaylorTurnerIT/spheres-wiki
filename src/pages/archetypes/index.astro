@@ -10,6 +10,10 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import {
+  ARCHETYPE_PAIRING,
+  supersededByPolishedChecker,
+} from "@/lib/editionCounterparts";
 import { resolveEntries } from "@/lib/resolveEntries";
 import { SYSTEMS } from "@/config/site";
 import type { ArchetypeEntry, ClassEntry } from "@/lib/types";
@@ -41,6 +45,11 @@ type SystemGroup = {
 
 // Class ids can be reused by different systems, so resolve them with the
 // same system-scoped identity used by the content maps.
+const isArchetypeSuperseded = supersededByPolishedChecker(
+  archetypeMap.values(),
+  bookMetaMap,
+  ARCHETYPE_PAIRING.scopeOf,
+);
 const classIndex = buildSystemIdIndex(classMap.values());
 function classForArchetype(arc: ArchetypeEntry): ClassEntry | undefined {
   return (
@@ -58,7 +67,9 @@ for (const [, arc] of archetypeMap) {
   const bookMeta = bookMetaMap.get(arc.sourceBook);
   const book = bookMeta?.title;
   const provenance = compactProvenance(
-    classifyEntryProvenance(bookMeta, arc.edition, arc.system),
+    classifyEntryProvenance(bookMeta, arc.edition, arc.system, {
+      supersededByPolished: isArchetypeSuperseded(arc),
+    }),
   );
   const prefSystem = provenance ? arc.system : undefined;
 

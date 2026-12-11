@@ -401,3 +401,86 @@ describe("tag pill box model", () => {
     expect(style).not.toMatch(/\.talent-tag(?![\w-])/);
   });
 });
+
+describe("three-edition Power CSS contract", () => {
+  const base = readSrc("src/layouts/Base.astro");
+  // Biome wraps long selectors, so compare with collapsed whitespace.
+  const css = readSrc("src/styles/global.css")
+    .replace(/\s+/g, " ")
+    .replace(/\( /g, "(")
+    .replace(/ \)/g, ")");
+  const headStyle =
+    base.match(/<style is:inline>([\s\S]*?)<\/style>/)?.[1] ?? "";
+  const POLISHED =
+    ':root:not([data-power-edition="ultimate"]):not([data-power-edition="original"])';
+
+  it("sets Polished as the head-script default and mirrors the DRS toggle", () => {
+    expect(base).toContain("var edition = 'polished'");
+    expect(base).toContain("storedEdition === 'ultimate'");
+    expect(base).toContain("root.dataset.powerEdition = edition");
+    expect(base).toContain("root.dataset.drsHidden = 'true'");
+    expect(base).toContain("diamond-recreational-studios");
+    expect(base).toContain("pref:hidden-publishers");
+  });
+
+  it.each(["data-pref-provenance", "data-provenance"])(
+    "hides the right tokens per mode on [%s] before first paint",
+    (attr) => {
+      const token = (t: string) => `[${attr}~="${t}"]`;
+      for (const hidden of ["edition:original", "original"]) {
+        expect(headStyle).toContain(`${POLISHED} ${token(hidden)}`);
+      }
+      expect(headStyle).toContain(
+        `${POLISHED}:not([data-drs-hidden="true"]) ${token("superseded:polished")}`,
+      );
+      for (const hidden of [
+        "edition:polished",
+        "edition:original",
+        "original",
+      ]) {
+        expect(headStyle).toContain(
+          `:root[data-power-edition="ultimate"] ${token(hidden)}`,
+        );
+      }
+      for (const hidden of ["edition:polished", "edition:ultimate"]) {
+        expect(headStyle).toContain(
+          `:root[data-power-edition="original"] ${token(hidden)}`,
+        );
+      }
+      // Ultimate stays visible in Polished mode; Polished stays visible in it.
+      expect(headStyle).not.toContain(
+        `${POLISHED} ${token("edition:ultimate")}`,
+      );
+      expect(headStyle).not.toContain(
+        `${POLISHED} ${token("edition:polished")}`,
+      );
+    },
+  );
+
+  it("collapses empty home class headings in every mode", () => {
+    expect(css).toContain(`${POLISHED} .ref-card--system`);
+    expect(css).toContain('[data-pref-provenance~="superseded:polished"]');
+    expect(css).toContain(
+      ':root[data-power-edition="ultimate"] .ref-card--system',
+    );
+    expect(css).toContain(
+      ':root[data-power-edition="original"] .ref-card--system',
+    );
+    expect(css).toContain(
+      `${POLISHED}:not([data-drs-hidden="true"]) .ref-card--system`,
+    );
+  });
+
+  it("shows exactly one mismatch notice per active reading mode", () => {
+    for (const mode of ["ultimate", "original"]) {
+      expect(css).toContain(
+        `:root[data-power-edition="${mode}"] .article-edition-mismatch[data-pref-edition="${mode}"]`,
+      );
+    }
+    // Hiding DRS also hides the Polished pages this notice would offer.
+    expect(css).toContain(
+      `${POLISHED}:not([data-drs-hidden="true"]) .article-edition-mismatch[data-pref-edition="polished"]`,
+    );
+    expect(css).toContain(".article-edition-polished-badge");
+  });
+});

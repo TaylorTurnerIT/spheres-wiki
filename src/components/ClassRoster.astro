@@ -8,6 +8,7 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import { supersededEntryKey } from "@/lib/editionCounterparts";
 import type { BookMeta, ClassEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
@@ -17,9 +18,11 @@ interface Props {
   bookMetaMap?: Map<string, BookMeta>;
   /** Optional book map used only for preference provenance when source labels are hidden */
   provenanceBooks?: Map<string, BookMeta>;
+  /** `{system}:{id}` keys of Ultimate classes that a Polished rework replaces */
+  supersededIds?: ReadonlySet<string>;
 }
 
-const { system, classes, bookMetaMap, provenanceBooks } = Astro.props;
+const { system, classes, bookMetaMap, provenanceBooks, supersededIds } = Astro.props;
 const effectiveBooks = bookMetaMap ?? provenanceBooks;
 
 function bookTitle(sourceBook: string): string | undefined {
@@ -33,6 +36,7 @@ const items = classes.map((c) => {
       effectiveBooks?.get(c.sourceBook),
       c.edition,
       c.system,
+      { supersededByPolished: supersededIds?.has(supersededEntryKey(c)) ?? false },
     ),
   );
   return {

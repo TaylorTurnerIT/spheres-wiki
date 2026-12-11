@@ -8,6 +8,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import ClassRoster from '@/components/ClassRoster.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { isPrestigeClass } from '@/lib/classProgression';
+import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
 import {
   classifyEntryProvenance,
   compactProvenance,
@@ -20,6 +21,9 @@ interface Props {
   classes: ClassEntry[];
   prestigeClasses: ClassEntry[];
   bookMetaMap: Map<string, BookMeta>;
+  /** Ids of Ultimate spheres and classes that a Polished rework replaces */
+  supersededSphereIds: Set<string>;
+  supersededClassIds: Set<string>;
 }
 
 export async function getStaticPaths() {
@@ -42,7 +46,17 @@ export async function getStaticPaths() {
 
     paths.push({
       params: { system },
-      props: { spheres, classes, prestigeClasses, bookMetaMap },
+      props: {
+        spheres,
+        classes,
+        prestigeClasses,
+        bookMetaMap,
+        supersededSphereIds: supersededKeysByPolished(spheres, bookMetaMap),
+        supersededClassIds: supersededKeysByPolished(
+          [...classes, ...prestigeClasses],
+          bookMetaMap,
+        ),
+      },
     });
   }
 
@@ -50,13 +64,15 @@ export async function getStaticPaths() {
 }
 
 const system = Astro.params.system as 'power' | 'might' | 'guile' | 'champions';
-const { spheres, classes, prestigeClasses, bookMetaMap } = Astro.props;
+const { spheres, classes, prestigeClasses, bookMetaMap, supersededSphereIds, supersededClassIds } = Astro.props;
 const sphereItems = spheres.map((s) => ({
   id: s.id,
   name: s.name,
   icon: s.icon,
   provenance: compactProvenance(
-    classifyEntryProvenance(bookMetaMap.get(s.sourceBook), s.edition, s.system),
+    classifyEntryProvenance(bookMetaMap.get(s.sourceBook), s.edition, s.system, {
+      supersededByPolished: supersededSphereIds.has(supersededEntryKey(s)),
+    }),
   ),
 }));
 
@@ -188,7 +204,7 @@ const systemQuickLinks = quickLinksBySystem[system];
             {powerTierGroups.map(group => (
               <div class="class-tier-group">
                 <div class="class-tier-label">{group.label}</div>
-                <ClassRoster system={system} classes={group.classes} provenanceBooks={bookMetaMap} />
+                <ClassRoster system={system} classes={group.classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
               </div>
             ))}
           </div>
@@ -201,7 +217,7 @@ const systemQuickLinks = quickLinksBySystem[system];
           <div class="class-lists">
             <div class="class-tier-group">
               <div class="class-tier-label">Classes</div>
-              <ClassRoster system={system} classes={classes} provenanceBooks={bookMetaMap} />
+              <ClassRoster system={system} classes={classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
             </div>
           </div>
         </>
@@ -212,7 +228,7 @@ const systemQuickLinks = quickLinksBySystem[system];
           <SectionHeading level="eyebrow" label="Prestige Classes" />
           <div class="class-lists">
             <div class="class-tier-group">
-              <ClassRoster system={system} classes={prestigeClasses} provenanceBooks={bookMetaMap} />
+              <ClassRoster system={system} classes={prestigeClasses} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
             </div>
           </div>
         </div>
