@@ -36,6 +36,7 @@ import {
   parseClassTable,
 } from '@/lib/classProgression';
 import { contentEntryKey } from '@/lib/entryIdentity';
+import { resolveClassAttachments } from '@/lib/classAttachments';
 
 interface Props {
   cls: ClassEntry;
@@ -58,6 +59,10 @@ export async function getStaticPaths() {
   const { classMap, classFeatureMap, classTraitMap, archetypeMap, archetypeFeatureMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
+  const allClassTraits = [...classTraitMap.values()];
+  const allArchetypesList = [...archetypeMap.values()];
+  const allArchetypeFeatures = [...archetypeFeatureMap.values()];
+
   const paths = [];
 
   for (const { params: { system } } of getSystemPaths()) {
@@ -68,9 +73,17 @@ export async function getStaticPaths() {
         .filter(f => f.system === cls.system && f.className === cls.id)
         .sort(compareByLevel);
 
-      const traitEntries = [...classTraitMap.values()]
-        .filter(t => t.system === cls.system && t.className === cls.id)
-        .sort((a, b) => a.name.localeCompare(b.name));
+      const {
+        traits: traitEntries,
+        archetypes: classArchetypes,
+        acfFeatures,
+        archetypeFeatures: classArchetypeFeatures,
+      } = resolveClassAttachments(cls, featureEntries, {
+        classTraits: allClassTraits,
+        archetypes: allArchetypesList,
+        archetypeFeatures: allArchetypeFeatures,
+        bookMetaMap,
+      });
 
       const featureCollEntries = new Map<string, any>();
       for (const f of featureEntries) {
@@ -88,13 +101,8 @@ export async function getStaticPaths() {
         if (entry) traitCollEntries.set(t.id, entry);
       }
 
-      const classArchetypes = [...archetypeMap.values()]
-        .filter(a => a.system === cls.system && a.className === cls.id);
-
       const featureNameById = new Map(featureEntries.map(f => [f.id, f.name]));
 
-      const acfFeatures = [...archetypeFeatureMap.values()]
-        .filter(f => f.system === cls.system && f.isAlternateClassFeature && f.archetypeId === `${cls.id}-alternate-class-features`);
       const acfArchetypes = acfFeatures.map(af => ({
         id: af.id,
         name: `Alternate Class Feature: ${af.name}`,
@@ -108,16 +116,6 @@ export async function getStaticPaths() {
       }));
 
       const allArchetypes = [...classArchetypes, ...acfArchetypes];
-      const classArchetypeIds = new Set(classArchetypes.map((a) => a.id));
-      const acfFeatureIds = new Set(acfFeatures.map((af) => af.id));
-
-      const classArchetypeFeatures = [...archetypeFeatureMap.values()]
-        .filter(
-          (f) =>
-            f.system === cls.system &&
-            (classArchetypeIds.has(f.archetypeId) || acfFeatureIds.has(f.id)),
-        )
-        .sort(compareByLevel);
 
       const archetypeFeatureCollEntries = new Map<string, any>();
       for (const f of classArchetypeFeatures) {
@@ -392,8 +390,6 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
           traits={traits}
           tagMap={tagMap}
           bookMetaMap={bookMetaMap}
-          systemId={system}
-          className={cls.id}
           ownerEdition={classEdition}
         />
       ))}
