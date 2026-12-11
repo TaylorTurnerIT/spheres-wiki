@@ -3,7 +3,7 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
-import { contentEntryKey } from "@/lib/entryIdentity";
+import { canonicalSphereId, contentEntryKey } from "@/lib/entryIdentity";
 import { renderMarkdownFragment } from "@/lib/renderBody";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import type {
@@ -15,16 +15,16 @@ import type {
   TagEntry,
   TraditionEntry,
 } from "@/lib/types";
-import type {
-  BuilderStore,
-  ClientBoon,
-  ClientDrawback,
-  ClientTradition,
+import {
+  type BuilderStore,
+  serializeBoon,
+  serializeDrawback,
+  serializeTradition,
 } from "./builderHelpers";
 
 type BuilderMaps = Pick<
   ResolvedMaps,
-  "drawbackMap" | "boonMap" | "traditionMap" | "bookMetaMap"
+  "drawbackMap" | "boonMap" | "traditionMap" | "sphereMap" | "bookMetaMap"
 >;
 
 type RawCollectionEntry = { body?: string };
@@ -68,17 +68,6 @@ function powerEntries<T extends { system: string }>(entries: Iterable<T>): T[] {
   return [...entries].filter((entry) => entry.system === "power");
 }
 
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .trim();
-}
-
 async function renderBodies(
   entries: Array<DrawbackEntry | BoonEntry>,
   type: "drawback" | "boon",
@@ -97,69 +86,6 @@ async function renderBodies(
         : "";
     }),
   );
-}
-
-// fallow-ignore-next-line complexity
-function serializeDrawback(
-  entry: DrawbackEntry,
-  bodyHtml: string,
-  bookMetaMap: Map<string, BookMeta>,
-): ClientDrawback {
-  return {
-    id: entry.id,
-    name: entry.name,
-    drawbackKind: entry.drawbackKind,
-    drawbackValue: entry.drawbackValue,
-    sphere: entry.sphere ?? null,
-    spheres: entry.spheres ?? null,
-    sourceBookTitle:
-      bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook,
-    tags: entry.tags ?? [],
-    bodyHtml,
-    bodyPlain: stripHtml(bodyHtml),
-    choices: entry.choices ?? null,
-    requires: entry.requires ?? null,
-    incompatible: entry.incompatible ?? null,
-    rules: entry.rules ?? null,
-    buyoff: entry.buyoff ?? null,
-  };
-}
-
-// fallow-ignore-next-line complexity
-function serializeBoon(
-  entry: BoonEntry,
-  bodyHtml: string,
-  bookMetaMap: Map<string, BookMeta>,
-): ClientBoon {
-  return {
-    id: entry.id,
-    name: entry.name,
-    boonCost: entry.boonCost,
-    sourceBookTitle:
-      bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook,
-    tags: entry.tags ?? [],
-    bodyHtml,
-    bodyPlain: stripHtml(bodyHtml),
-    choices: entry.choices ?? null,
-    requires: entry.requires ?? null,
-    incompatible: entry.incompatible ?? null,
-    rules: entry.rules ?? null,
-  };
-}
-
-// fallow-ignore-next-line complexity
-function serializeTradition(entry: TraditionEntry): ClientTradition {
-  return {
-    id: entry.id,
-    name: entry.name,
-    traditionKind: entry.traditionKind,
-    cam: entry.cam,
-    drawbacks: entry.drawbacks ?? [],
-    sphereDrawbacks: entry.sphereDrawbacks ?? [],
-    boons: entry.boons ?? [],
-    choices: entry.choices ?? null,
-    choiceSelections: entry.choiceSelections ?? null,
-  };
 }
 
 function resolveNames(
@@ -275,17 +201,31 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   const boonNameMap = new Map(
     allPowerBoons.map((entry) => [entry.id, entry.name]),
   );
+  const incompatibleNameMap = new Map([...boonNameMap, ...drawbackNameMap]);
+  const powerSpheres = powerEntries(sphereMap.values());
+  const sphereById = new Map(powerSpheres.map((entry) => [entry.id, entry]));
   const sphereNameMap = new Map(
-    [...sphereMap.values()]
-      .filter((entry) => entry.system === "power")
-      .map((entry) => [entry.id, entry.name]),
+    powerSpheres.map((entry) => [entry.id, entry.name]),
   );
+  const resolveSphereName = (
+    sphereId: string | undefined,
+    canonical?: string,
+  ): string => {
+    if (!sphereId) return "Other";
+    const sphere = sphereById.get(sphereId);
+    const normalized = canonicalSphereId(
+      sphere?.id ?? sphereId,
+      canonical ?? sphere?.canonicalId,
+    );
+    return (
+      sphereNameMap.get(sphereId) ?? sphereNameMap.get(normalized) ?? normalized
+    );
+  };
   // fallow-ignore-next-line complexity
   const sphereDrawbackGroups = (() => {
     const groups = new Map<string, typeof sphereDrawbacks>();
     for (const entry of sphereDrawbacks) {
-      const key =
-        sphereNameMap.get(entry.sphere ?? "") ?? entry.sphere ?? "Other";
+      const key = resolveSphereName(entry.sphere, entry.canonicalSphere);
       if (!groups.has(key)) groups.set(key, []);
       const group = groups.get(key);
       if (group) group.push(entry);
@@ -401,7 +341,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       ? [
           {
             label: "Incompatible",
-            items: buildIncompatibles(entry.incompatible, drawbackNameMap),
+            items: buildIncompatibles(entry.incompatible, incompatibleNameMap),
           },
         ]
       : [],
@@ -434,7 +374,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
             items: dualDrawbacks.map((entry) =>
               drawbackCard(entry, "sphere-drawback", {
                 Spheres: (entry.spheres ?? [])
-                  .map((id) => sphereNameMap.get(id) ?? id)
+                  .map((id) => resolveSphereName(id))
                   .join(", "),
               }),
             ),
@@ -478,6 +418,9 @@ async function buildCastingTraditionBuilderStore(
   const drawbacks = powerEntries(maps.drawbackMap.values());
   const boons = powerEntries(maps.boonMap.values());
   const traditions = powerEntries(maps.traditionMap.values());
+  const sphereById = new Map(
+    powerEntries(maps.sphereMap.values()).map((entry) => [entry.id, entry]),
+  );
   const allDrawbacks = drawbacks.filter(
     (entry) =>
       entry.drawbackKind === "general" ||
@@ -491,12 +434,19 @@ async function buildCastingTraditionBuilderStore(
 
   return {
     drawbacks: allDrawbacks.map((entry, index) =>
-      serializeDrawback(entry, drawbackBodies[index] ?? "", maps.bookMetaMap),
+      serializeDrawback(
+        entry,
+        drawbackBodies[index] ?? "",
+        maps.bookMetaMap,
+        sphereById,
+      ),
     ),
     boons: boons.map((entry, index) =>
       serializeBoon(entry, boonBodies[index] ?? "", maps.bookMetaMap),
     ),
-    traditions: traditions.map(serializeTradition),
+    traditions: traditions.map((entry) =>
+      serializeTradition(entry, maps.bookMetaMap),
+    ),
   };
 }
 
