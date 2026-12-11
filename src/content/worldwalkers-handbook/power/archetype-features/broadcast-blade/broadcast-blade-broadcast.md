@@ -1,0 +1,22 @@
+---
+id: "broadcast-blade-broadcast"
+name: "Broadcast"
+archetypeId: "broadcast-blade"
+level: 2
+replaces:
+  - "mageknight-mystic-combat-su"
+  - "mageknight-combat-feat"
+tags: ["supernatural"]
+---
+
+At 2nd level, a broadcast blade can twist space as a standard action to make a single melee weapon attack against an entire area. Choose an area from the list of shapes below. She makes a single attack and rolls only once for attack, damage, and any other variables involved in her attack and applies those results to each creature in the area.
+
+At 11th level, a broadcast blade can use a full-round action to strike every target in the chosen area twice instead of once. She rolls twice, and applies each result to every creature in the area.
+
+The broadcast ability can be used in conjunction with Pouncing Teleport as if it was an attack, or a full attack action if attacking twice.
+
+- **Lance:** At 2nd level the broadcast blade learns the lance shape, allowing her to attack all targets in a line. Her line may be of any length up to a maximum length of 10 ft. plus an additional 5 ft. at 5th level and every 5 levels thereafter (so 15 ft. at 5th, 20 ft. at 10th, 25 ft. at 15th, and 30 ft. at 20th).
+- **Scythe:** At 4th level the broadcast blade learns the scythe shape. She may attack all targets in a number of squares within her reach. She may attack into 5 contiguous squares plus an additional square at 10th level and every 5 levels thereafter (so 6 at 10th, 7 and 15th, and 8 at 20th).
+- **Axe:** At 8th level the broadcast blade learns the axe shape, allowing her to attack all targets in a cone. Her cone may be of any size up to a maximum of 10 ft., increasing by 5 ft. at 20th level and every 10 levels thereafter (so 15 ft. at 20th).
+
+This replaces the mystic combat at 2nd level, and the bonus combat feats at 4th and 8th levels.

@@ -1,6 +1,7 @@
 ---
 id: "technopath-technological-insight"
 name: "Technological Insight"
+edition: "ultimate"
 level: 1
 tags: ["extraordinary"]
 replaces:

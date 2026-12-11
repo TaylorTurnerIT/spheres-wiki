@@ -4,6 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  ALL_OLD_ARCHETYPE_CONFIGS,
+  ALL_REUSED_ARCHETYPES,
   asciiKebab,
   buildArchetypeFeatureFilePath,
   buildArchetypeFilePath,
@@ -17,15 +19,21 @@ import {
   findBodyArtifacts,
   MIXED_EDITION_BOOKS,
   OLD_PF1E_ARCHETYPE_CONFIGS,
+  OLD_SPHERE_ARCHETYPE_CONFIGS,
   parseOldSopArchetype,
   parseWikidotHeading,
   REUSED_EXISTING_ARCHETYPES,
+  REUSED_SPHERE_ARCHETYPES,
   renderArchetypeFeatureMarkdown,
   renderArchetypeMarkdown,
+  scanArchiveClassSummaries,
   scanArchiveSphereSummaries,
+  scanArchiveSummaries,
   scanExistingOriginalArchetypeIds,
+  scanOriginalClassFeatures,
   scanValidClassCarriers,
   validateWikidotTables,
+  verifyReusedArchetypesExist,
   writeOutputPlan,
 } from "../../scripts/parse-old-sop-archetypes.mjs";
 
@@ -768,5 +776,300 @@ describe("parseOldSopArchetype routing, editions, and validation", () => {
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe("Wave 6B-2 Sphere-class archetypes", () => {
+  it("covers exact Wave 6B-2 scope: 96 emitted + 15 reused = 111 Sphere-class archetypes", () => {
+    expect(Object.keys(OLD_SPHERE_ARCHETYPE_CONFIGS)).toHaveLength(96);
+    expect(Object.keys(REUSED_SPHERE_ARCHETYPES)).toHaveLength(15);
+    expect(Object.keys(ALL_OLD_ARCHETYPE_CONFIGS)).toHaveLength(157);
+    expect(Object.keys(ALL_REUSED_ARCHETYPES)).toHaveLength(26);
+
+    for (const reusedId of Object.keys(REUSED_SPHERE_ARCHETYPES)) {
+      expect(OLD_SPHERE_ARCHETYPE_CONFIGS[reusedId]).toBeUndefined();
+    }
+
+    expect(DTRPG_BOOK_MAP[268665]).toBe("fey-binders-handbook");
+    expect(DTRPG_BOOK_MAP[271735]).toBe("worldwalkers-handbook");
+    expect(DTRPG_BOOK_MAP[271823]).toBe(
+      "arcforge-campaign-setting-spheres-of-influence",
+    );
+    expect(DTRPG_BOOK_MAP[276206]).toBe("spheres-apocrypha-apex-shifter");
+    expect(DTRPG_BOOK_MAP[281560]).toBe("generals-handbook");
+
+    for (const mixed of [
+      "wild-magic",
+      "worlds-of-power",
+      "spheres-apocrypha-apex-shifter",
+      "generals-handbook",
+      "champions-of-the-spheres",
+    ]) {
+      expect(MIXED_EDITION_BOOKS.has(mixed)).toBe(true);
+    }
+  });
+
+  it("verifies all 15 reused Sphere-class archetypes exist, remain edition-neutral, and are write-protected", () => {
+    expect(
+      verifyReusedArchetypesExist(REPO_CONTENT_DIR, REUSED_SPHERE_ARCHETYPES),
+    ).toEqual([]);
+
+    for (const [id, book] of Object.entries(REUSED_SPHERE_ARCHETYPES)) {
+      const parsed = parseOldSopArchetype("", { id });
+      expect(parsed.reused).toBe(true);
+      expect(parsed.reusedBook).toBe(book);
+      expect(buildOutputPlan(parsed, "/tmp")).toEqual([]);
+    }
+
+    expect(() =>
+      writeOutputPlan(
+        [
+          {
+            entryType: "archetype",
+            bookSlug: "generals-handbook",
+            archetypeId: "collective",
+            filePath: "/tmp/generals-handbook/power/archetypes/collective.md",
+            content: "x",
+          },
+        ],
+        "write",
+      ),
+    ).toThrow(/protected path/i);
+  });
+
+  it("validates Sphere-class replaces/alters against canonical class-features and rejects dangling targets", () => {
+    const classFeatures = scanOriginalClassFeatures(REPO_CONTENT_DIR);
+    const symbiatFeatures = classFeatures.get("symbiat");
+    expect(symbiatFeatures?.has("symbiat-mental-powers")).toBe(true);
+    expect(symbiatFeatures?.has("symbiat-psionics-su")).toBe(true);
+    expect(symbiatFeatures?.has("symbiat-trapsense-ex")).toBe(true);
+
+    expect(
+      extractReplacesAndAlters(
+        "This ability replaces Trapsense and Pushed Movement.",
+        { className: "symbiat", classFeatures: symbiatFeatures },
+      ),
+    ).toEqual({
+      replaces: ["symbiat-trapsense-ex", "symbiat-pushed-movement-su"],
+      alters: [],
+      unknownTargets: [],
+    });
+
+    // Sub-ability replacement maps to alters on the parent feature
+    expect(
+      extractReplacesAndAlters(
+        "This ability replaces telekinetic manipulation and telekinetic edge.",
+        { className: "symbiat", classFeatures: symbiatFeatures },
+      ),
+    ).toEqual({
+      replaces: [],
+      alters: ["symbiat-psionics-su"],
+      unknownTargets: [],
+    });
+
+    // Unknown target triggers a Phase-1 validation error
+    const carriers = scanValidClassCarriers(REPO_CONTENT_DIR);
+    const badTarget = parseOldSopArchetype(
+      "title:Old Bad Symbiat\n**Weird Power:** At 1st level, gain power. This replaces nonexistent hyperbeam.",
+      {
+        id: "bad-symbiat",
+        name: "Bad Symbiat",
+        className: "symbiat",
+        sourceFile: "old-bad-symbiat.txt",
+        defaultBook: "spheres-of-power-expanded-options",
+        spheres: [],
+      },
+      {
+        contentDir: REPO_CONTENT_DIR,
+        validClassCarriers: carriers,
+        originalClassFeatures: classFeatures,
+        linkResolver: () => null,
+      },
+    );
+    expect(
+      badTarget.errors.some((e) =>
+        e.includes('Unknown replaces/alters target "nonexistent-hyperbeam"'),
+      ),
+    ).toBe(true);
+  });
+
+  it("handles extended Wave 6B-2 level phrasings, mutuallyExclusive, and classOverrides directive stripping", () => {
+    expect(
+      detectFeatureLevel(
+        "When an utterdark champion reaches 4th level, he gains channel energy.",
+      ),
+    ).toBe(4);
+    expect(
+      detectFeatureLevel(
+        "The admixture savant may select a metamagic feat at 2nd level and every 4th level thereafter.",
+      ),
+    ).toBe(2);
+    expect(
+      detectFeatureLevel(
+        "An electrokinetic must select electricity as her favored element at 3rd level.",
+      ),
+    ).toBe(3);
+    expect(
+      detectFeatureLevel(
+        "Whenever a whitesmith of 20th level uses exceptional enhancement, double targets.",
+      ),
+    ).toBe(20);
+    expect(
+      detectFeatureLevel(
+        "The apex shifter gains extended transformation at level 4.",
+      ),
+    ).toBe(4);
+    expect(
+      detectFeatureLevel(
+        "As the totemist gains levels, she learns totems she may use. Beginning at 2nd level the totemist can call upon spirits.",
+      ),
+    ).toBe(2);
+    expect(
+      detectFeatureLevel(
+        "At this point, the base substance has been stripped away.\n\nAt 20th level, her type changes to outsider.",
+      ),
+    ).toBe(20);
+    expect(
+      detectFeatureLevel(
+        "At 20th the dragonblooded's hearitage comes to complete fruition.",
+      ),
+    ).toBe(20);
+    expect(detectFeatureLevel("At 1st glance, this seems ordinary.")).toBe(1);
+    expect(detectFeatureLevel("At 3rd round, the effect ends.")).toBe(1);
+    expect(
+      detectMutuallyExclusive(
+        "This alters greater transformation. Other archetypes can still replace greater transformation.",
+      ),
+    ).toBe(false);
+    expect(
+      extractClassOverrides(
+        "Class Skills",
+        "Adds Bluff. Replaces Handle Animal. This modifies class skills.",
+      ),
+    ).toEqual({ classSkills: "Adds Bluff." });
+  });
+
+  it("extracts class-index summaries and prepends them ahead of Note-only intros", () => {
+    const { root, contentDir, archiveDir } = makeTempWorkspace();
+    try {
+      writeFile(
+        path.join(contentDir, "spheres-of-power/power/classes/mageknight.md"),
+        '---\nid: "mageknight"\nname: "Mageknight"\ntags: []\n---\n',
+      );
+      writeFile(
+        path.join(
+          contentDir,
+          "spheres-of-power/power/class-features/mageknight/mageknight-mystic-combat-su.md",
+        ),
+        '---\nid: "mageknight-mystic-combat-su"\nname: "Mystic Combat (Su)"\nlevel: 2\ntags: []\n---\n',
+      );
+      writeFile(
+        path.join(archiveDir, "old-mageknight.txt"),
+        [
+          "+* Archetypes",
+          "",
+          "++* -[[[Old Broadcast Blade]]]",
+          "Broadcast Blades warp space to strike areas.",
+        ].join("\n"),
+      );
+
+      const clsSums = scanArchiveClassSummaries(archiveDir);
+      expect(clsSums.get("broadcast-blade")).toBe(
+        "Broadcast Blades warp space to strike areas.",
+      );
+      const merged = scanArchiveSummaries(archiveDir);
+      expect(merged.get("broadcast-blade")).toBe(
+        "Broadcast Blades warp space to strike areas.",
+      );
+
+      const parsed = parseOldSopArchetype(
+        [
+          "title:Old Broadcast Blade",
+          "**Author's Note:** Personal Warp is recommended.",
+          "----",
+          "**Broadcast (**Su): At 2nd level, twist space. This replaces mystic combat.",
+        ].join("\n"),
+        {
+          id: "broadcast-blade",
+          name: "Broadcast Blade",
+          className: "mageknight",
+          sourceFile: "old-broadcast-blade.txt",
+          defaultBook: "spheres-of-power",
+          spheres: ["warp"],
+        },
+        { contentDir, archiveSummaries: merged, linkResolver: () => null },
+      );
+
+      expect(parsed.errors).toEqual([]);
+      expect(parsed.archetype?.body).toContain(
+        "Broadcast Blades warp space to strike areas.",
+      );
+      expect(parsed.archetype?.body).toContain(
+        "**Author's Note:** Personal Warp is recommended.",
+      );
+      expect(parsed.features).toHaveLength(1);
+      expect(parsed.features[0].id).toBe("broadcast-blade-broadcast");
+      expect(parsed.features[0].tags).toEqual(["supernatural"]);
+      expect(parsed.features[0].replaces).toEqual([
+        "mageknight-mystic-combat-su",
+      ]);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("verifies technopath split isolation and mixed-book explicit edition: original on repo files", () => {
+    // Ultimate technopath isolated in arcforge-players-compendium
+    const ultFiles = [
+      "arcforge-players-compendium/power/archetypes/technopath.md",
+      "arcforge-players-compendium/power/archetype-features/technopath/technopath-countermeasures.md",
+      "arcforge-players-compendium/power/archetype-features/technopath/technopath-machinists-psionics.md",
+      "arcforge-players-compendium/power/archetype-features/technopath/technopath-technological-insight.md",
+      "arcforge-players-compendium/power/archetype-features/technopath/technopath-technopathy.md",
+    ];
+    for (const rel of ultFiles) {
+      const txt = fs.readFileSync(path.join(REPO_CONTENT_DIR, rel), "utf8");
+      expect(txt).toContain('edition: "ultimate"');
+    }
+
+    // Original technopath inherits edition: original from arcforge-campaign-setting-spheres-of-influence
+    const origArch = fs.readFileSync(
+      path.join(
+        REPO_CONTENT_DIR,
+        "arcforge-campaign-setting-spheres-of-influence/power/archetypes/technopath.md",
+      ),
+      "utf8",
+    );
+    expect(origArch).not.toMatch(/^edition:/m);
+    expect(origArch).toContain('className: "symbiat"');
+
+    // Mixed-book Wave 6B-2 archetypes AND features carry explicit edition: original
+    const mixedChecks = [
+      "wild-magic/power/archetypes/arcanophage.md",
+      "wild-magic/power/archetype-features/arcanophage/arcanophage-bonus-feat.md",
+      "wild-magic/power/archetypes/wild-mage.md",
+      "worlds-of-power/power/archetypes/dendrite.md",
+      "spheres-apocrypha-apex-shifter/power/archetypes/apex-shifter.md",
+      "spheres-apocrypha-apex-shifter/power/archetype-features/apex-shifter/apex-shifter-greater-transformation.md",
+      "generals-handbook/power/archetypes/battlemind.md",
+      "champions-of-the-spheres/power/archetypes/inventioneer.md",
+    ];
+    for (const rel of mixedChecks) {
+      const txt = fs.readFileSync(path.join(REPO_CONTENT_DIR, rel), "utf8");
+      expect(txt).toContain('edition: "original"');
+      expect(txt).not.toMatch(/^system:/m);
+    }
+  });
+
+  it("keeps Wave 6B-1 PF1e archetypes 100% byte-identical (--wave6b1 writes 0 files)", () => {
+    if (!fs.existsSync(path.join(ARCHIVE_DIR, "old-sphere-wizard.txt"))) return;
+    const res = spawnSync(
+      process.execPath,
+      [SCRIPT_PATH, "--wave6b1", "--write"],
+      { encoding: "utf8" },
+    );
+    expect(res.status).toBe(0);
+    expect(res.stdout).toContain("archetypes=61 features=329");
+    expect(res.stdout).toContain("written=0 unchanged=390");
   });
 });

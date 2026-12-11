@@ -1,6 +1,7 @@
 ---
 id: "technopath-countermeasures"
 name: "Countermeasures"
+edition: "ultimate"
 level: 3
 tags: ["extraordinary"]
 replaces:
