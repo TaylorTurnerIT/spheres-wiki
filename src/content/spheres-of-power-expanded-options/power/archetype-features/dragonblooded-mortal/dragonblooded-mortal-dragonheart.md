@@ -2,7 +2,7 @@
 id: "dragonblooded-mortal-dragonheart"
 name: "Dragonheart"
 archetypeId: "dragonblooded-mortal"
-level: 1
+level: 20
 tags: ["extraordinary"]
 ---
 
