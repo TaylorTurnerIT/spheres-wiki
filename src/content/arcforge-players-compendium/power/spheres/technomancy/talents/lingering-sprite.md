@@ -2,6 +2,7 @@
 id: "lingering-sprite"
 name: "Lingering Sprite"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 

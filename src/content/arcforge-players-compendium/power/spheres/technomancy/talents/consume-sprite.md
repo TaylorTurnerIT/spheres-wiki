@@ -2,6 +2,7 @@
 id: "consume-sprite"
 name: "Consume Sprite"
 tier: basic
+edition: "ultimate"
 tags: ["program"]
 ---
 

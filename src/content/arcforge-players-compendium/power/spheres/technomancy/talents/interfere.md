@@ -2,6 +2,7 @@
 id: "interfere"
 name: "Interfere"
 tier: base
+edition: "ultimate"
 tags: ["program"]
 ---
 

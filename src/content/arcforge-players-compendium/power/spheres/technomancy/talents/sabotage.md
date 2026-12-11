@@ -2,6 +2,7 @@
 id: "sabotage"
 name: "Sabotage"
 tier: basic
+edition: "ultimate"
 tags: ["program"]
 ---
 

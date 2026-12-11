@@ -2,6 +2,7 @@
 id: "boost"
 name: "Boost"
 tier: base
+edition: "ultimate"
 tags: ["program"]
 ---
 

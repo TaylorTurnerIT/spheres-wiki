@@ -2,6 +2,7 @@
 id: "reactive-offload"
 name: "Reactive Offload"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 

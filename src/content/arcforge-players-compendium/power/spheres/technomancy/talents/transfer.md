@@ -2,6 +2,7 @@
 id: "transfer"
 name: "Transfer"
 tier: base
+edition: "ultimate"
 tags: ["program"]
 ---
 

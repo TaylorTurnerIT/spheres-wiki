@@ -2,6 +2,7 @@
 id: "sprite-legion"
 name: "Sprite Legion"
 tier: basic
+edition: "ultimate"
 tags: ["mass"]
 ---
 

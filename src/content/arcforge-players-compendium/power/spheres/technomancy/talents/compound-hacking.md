@@ -2,6 +2,7 @@
 id: "compound-hacking"
 name: "Compound Hacking"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 

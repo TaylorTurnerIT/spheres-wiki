@@ -2,6 +2,7 @@
 id: "concealed-sprite"
 name: "Concealed Sprite"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 
