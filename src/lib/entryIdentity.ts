@@ -168,15 +168,24 @@ function pickRelatedRecord(
   sourceBook: string,
   edition: PowerEdition | undefined,
 ): AssignedIdentityRecord {
-  const sameBook = candidates.find(
-    (record) => record.sourceBook === sourceBook,
-  );
-  if (sameBook) return sameBook;
-  if (edition) {
-    const sameEdition = candidates.find(
-      (record) => recordEdition(record) === edition,
-    );
-    if (sameEdition) return sameEdition;
+  const predicates: Array<(record: AssignedIdentityRecord) => boolean> =
+    edition !== undefined
+      ? [
+          (r) => r.sourceBook === sourceBook && recordEdition(r) === edition,
+          (r) => recordEdition(r) === edition,
+          (r) => r.sourceBook === sourceBook && recordEdition(r) === undefined,
+          (r) => recordEdition(r) === undefined,
+          (r) => r.sourceBook === sourceBook,
+        ]
+      : [
+          (r) => r.sourceBook === sourceBook && recordEdition(r) === undefined,
+          (r) => r.sourceBook === sourceBook,
+          (r) => recordEdition(r) === undefined,
+        ];
+
+  for (const matches of predicates) {
+    const match = candidates.find(matches);
+    if (match) return match;
   }
   return candidates[0];
 }
@@ -224,6 +233,88 @@ function rewriteSphereField(
   }
 }
 
+function rewriteIncompatibleId(
+  id: unknown,
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (typeof id !== "string") return id;
+  const asDrawback = rewrite("drawback", id);
+  if (asDrawback !== id) return asDrawback;
+  return rewrite("boon", id);
+}
+
+function rewriteIncompatibleList(
+  entry: Record<string, unknown>,
+  rewrite: RelatedIdRewriter,
+): void {
+  if (Array.isArray(entry.incompatible)) {
+    entry.incompatible = entry.incompatible.map((id) =>
+      rewriteIncompatibleId(id, rewrite),
+    );
+  }
+}
+
+const PREDICATE_ID_FIELDS = ["drawback", "boon", "sphere"] as const;
+const PREDICATE_LIST_FIELDS = ["all", "any"] as const;
+
+function rewritePredicateLeaf(
+  pred: Record<string, unknown>,
+  rewrite: RelatedIdRewriter,
+): Record<string, unknown> | undefined {
+  for (const field of PREDICATE_ID_FIELDS) {
+    if (typeof pred[field] === "string") {
+      return { ...pred, [field]: rewrite(field, pred[field]) };
+    }
+  }
+  return undefined;
+}
+
+function rewritePredicateList(
+  pred: Record<string, unknown>,
+  rewrite: RelatedIdRewriter,
+): Record<string, unknown> | undefined {
+  for (const field of PREDICATE_LIST_FIELDS) {
+    const list = pred[field];
+    if (Array.isArray(list)) {
+      return {
+        ...pred,
+        [field]: list.map((child) => rewriteTraditionPredicate(child, rewrite)),
+      };
+    }
+  }
+  return undefined;
+}
+
+function rewriteTraditionPredicate(
+  predicate: unknown,
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (!predicate || typeof predicate !== "object") return predicate;
+  const pred = predicate as Record<string, unknown>;
+  const leaf = rewritePredicateLeaf(pred, rewrite);
+  if (leaf) return leaf;
+  const list = rewritePredicateList(pred, rewrite);
+  if (list) return list;
+  if (pred.not && typeof pred.not === "object") {
+    return { ...pred, not: rewriteTraditionPredicate(pred.not, rewrite) };
+  }
+  return predicate;
+}
+
+function rewriteEntryRefList(
+  refs: unknown,
+  type: "drawback" | "boon",
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (!Array.isArray(refs)) return refs;
+  return refs.map((ref) => {
+    if (!ref || typeof ref !== "object") return ref;
+    const item = ref as Record<string, unknown>;
+    if (typeof item.id !== "string") return ref;
+    return { ...item, id: rewrite(type, item.id) };
+  });
+}
+
 const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
   talent: (entry, rewrite) => {
     rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
@@ -250,6 +341,35 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
     rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
     if (Array.isArray(entry.spheres)) {
       entry.spheres = entry.spheres.map((sphere) => rewrite("sphere", sphere));
+    }
+    rewriteIncompatibleList(entry, rewrite);
+    if (entry.requires !== undefined) {
+      entry.requires = rewriteTraditionPredicate(entry.requires, rewrite);
+    }
+  },
+  boon: (entry, rewrite) => {
+    rewriteIncompatibleList(entry, rewrite);
+    if (entry.requires !== undefined) {
+      entry.requires = rewriteTraditionPredicate(entry.requires, rewrite);
+    }
+  },
+  tradition: (entry, rewrite) => {
+    if (Array.isArray(entry.drawbacks)) {
+      entry.drawbacks = rewriteEntryRefList(
+        entry.drawbacks,
+        "drawback",
+        rewrite,
+      );
+    }
+    if (Array.isArray(entry.sphereDrawbacks)) {
+      entry.sphereDrawbacks = rewriteEntryRefList(
+        entry.sphereDrawbacks,
+        "drawback",
+        rewrite,
+      );
+    }
+    if (Array.isArray(entry.boons)) {
+      entry.boons = rewriteEntryRefList(entry.boons, "boon", rewrite);
     }
   },
 };
