@@ -5,6 +5,8 @@
  *   - Dual Sphere feats (`old-dual-sphere-feats.txt`, `--dual-sphere`)
  *   - Handbook category feats (`old-<category>-feats.txt`, `--category <key>`)
  *   - Combined Wave 5C-2A batch (`--wave5c2a`)
+ *   - Wave 5C-2B-1 verified feats (`--wave5c2b1`, `--racial`, `--item-creation`,
+ *     `--protokinesis`, `--technomancy-feats`)
  *
  * Enforces a strict two-phase validate-before-write pipeline:
  *   1. Parse and validate all sections, citations, tags, cross-listed
@@ -31,6 +33,10 @@ const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../src/content");
 const DEFAULT_ARCHIVE_DIR = "/tmp/spheresofpower-wikidot-archive/pages";
 const DEFAULT_SOURCE_FILE = "old-sphere-focused-feats.txt";
 const DUAL_SPHERE_SOURCE_FILE = "old-dual-sphere-feats.txt";
+const RACIAL_SOURCE_FILE = "old-racial-feats.txt";
+const ITEM_CREATION_SOURCE_FILE = "old-item-creation-feats.txt";
+const PROTOKINESIS_SOURCE_FILE = "old-protokinesis-feats.txt";
+const TECHNOMANCY_SOURCE_FILE = "old-technomancy.txt";
 
 // Verified primary Original Handbook for each sphere with unmarked feats.
 export const PRIMARY_HANDBOOK_BY_SPHERE = {
@@ -185,7 +191,87 @@ export const DUPLICATE_CANONICAL_SPHERE = {
 
 // Mixed-edition books whose `_book.yaml` omits `edition` and therefore require
 // explicit `edition: "original"` in feat frontmatter.
-const MIXED_EDITION_BOOKS = new Set(["abjurers-handbook", "wild-magic"]);
+const MIXED_EDITION_BOOKS = new Set([
+  "abjurers-handbook",
+  "wild-magic",
+  "players-guide-to-skybourne",
+  "spheres-apocrypha-protokinesis-feats",
+]);
+
+// Verified Wave 5C-2B-1 constants.
+const RACIAL_ALLOWED_RACE_BRACKETS = new Set([
+  "alraun",
+  "cecaelia",
+  "cherufe",
+  "construct",
+  "cuazaj",
+  "draconic",
+  "fenghuang",
+  "fey",
+  "plant",
+  "tatulani",
+]);
+
+const RACIAL_ALLOWED_PAREN_TAGS = new Set(["racial", "combat"]);
+
+const ITEM_CREATION_ALLOWED_PAREN_TAGS = new Set(["item creation"]);
+const ITEM_CREATION_HEADING_LEVELS = new Set([3, 4]);
+const ITEM_CREATION_FOLDER_OVERRIDES = {
+  "wand-charger": "general",
+};
+const ITEM_CREATION_TAG_OVERRIDES = {
+  "versatile-crafter": ["item-creation"],
+  "wand-charger": ["general"],
+  "prepare-consumable": [],
+};
+
+const PROTOKINESIS_ALLOWED_PAREN_TAGS = new Set(["protokinesis", "combat"]);
+const PROTOKINESIS_ALLOWED_SKIP_H2 = new Set(["class features"]);
+const PROTOKINESIS_REUSED_APOC_IDS = new Set([
+  "aggressive-mind-limb",
+  "equal-and-opposite",
+  "kinetic-juggler",
+  "poltergeists-fingers",
+  "remote-jostle",
+  "telekinetic-fist",
+  "telekinetic-trigger",
+]);
+const PROTOKINESIS_NEW_APOC_SPECS = {
+  "improved-force-shield": {
+    bookSlug: "spheres-apocrypha-protokinesis-feats",
+    sphere: "telekinesis",
+  },
+};
+
+const TECHNOMANCY_BOOK_SLUG = "arcforge-campaign-setting-spheres-of-influence";
+const TECHNOMANCY_ALLOWED_PAREN_TAGS = new Set(["dual sphere"]);
+const TECHNOMANCY_OMIT_TAGS = new Set(["dual-sphere"]);
+const TECHNOMANCY_FEAT_SPECS = {
+  "artificers-healing": {
+    id: "artificers-healing",
+    folder: "technomancy",
+    sphere: "technomancy",
+    dualSphere: "life",
+    tags: [],
+  },
+  "harmonic-counter": {
+    id: "harmonic-counter-technomancy",
+    folder: "counterspell",
+    tags: ["counterspell"],
+  },
+  "heavy-wielding": {
+    id: "heavy-wielding",
+    folder: "general",
+    tags: ["general"],
+  },
+  "program-puppeteer": {
+    id: "program-puppeteer",
+    folder: "technomancy",
+    sphere: "technomancy",
+    dualSphere: "mind",
+    tags: [],
+  },
+};
 
 // Protected books that this converter must never write into.
 const PROTECTED_BOOKS = new Set([
@@ -201,6 +287,7 @@ const BODY_ARTIFACT_PATTERNS = [
   { label: "raw Wikidot superscript ^^", re: /\^\^/ },
   { label: "raw Wikidot color code ##...##", re: /##[0-9a-fA-F]{6}\|/ },
   { label: "raw Wikidot table ||~", re: /\|\|~/ },
+  { label: "raw Wikidot table ||", re: /^\|\|/m },
   {
     label: "leaked citation bracket",
     re: /\[(?:Core|Apoc|Abj\.?\s*HB|Fey\s*HB|High\.?\s*HB)\]/i,
@@ -260,15 +347,48 @@ function collectBracketTags(brackets, allowedBracketTags, tags, unknownTags) {
   }
 }
 
-function stripAllowedParenTags(
-  title,
-  allowedParenTags,
-  omitTags,
-  tags,
-  unknownTags,
-) {
+function formatReplacesClause(inner) {
+  const match = inner.match(/^replaces\s+(\S[\s\S]*)$/i);
+  if (!match) return null;
+  const target = match[1].trim().replace(/\.+$/, "");
+  return `Replaces ${target}`;
+}
+
+function parseHeadingBrackets(brackets, options, tags, unknownTags) {
+  if (options.bracketTagsMode) {
+    collectBracketTags(
+      brackets,
+      options.allowedBracketTags ?? new Set(),
+      tags,
+      unknownTags,
+    );
+    return { sourceKey: null, unknownBrackets: [] };
+  }
+  if (options.ignoredBracketTokens) {
+    const unknownBrackets = brackets.filter(
+      (token) => !options.ignoredBracketTokens.has(token.toLowerCase()),
+    );
+    return { sourceKey: null, unknownBrackets };
+  }
+  return {
+    sourceKey: brackets.length === 1 ? brackets[0] : null,
+    unknownBrackets: brackets.length > 1 ? brackets : [],
+  };
+}
+
+function stripAllowedParenTags(title, options, tags, unknownTags, replacesBox) {
+  const allowedParenTags = options.allowedParenTags ?? new Set();
+  const omitTags = options.omitTags ?? new Set();
+  const extractReplaces = Boolean(options.extractReplaces);
   return title
     .replace(/\s*\(([^)]+)\)/g, (full, inner) => {
+      if (extractReplaces && !replacesBox.value) {
+        const replaces = formatReplacesClause(inner.trim());
+        if (replaces) {
+          replacesBox.value = replaces;
+          return "";
+        }
+      }
       const pieces = inner
         .split(",")
         .map((p) => p.trim())
@@ -296,40 +416,34 @@ function stripAllowedParenTags(
 }
 
 export function parseTaggedFeatHeading(rawTitle, options = {}) {
-  const allowedParenTags = options.allowedParenTags ?? new Set();
-  const omitTags = options.omitTags ?? new Set();
-  const bracketTagsMode = Boolean(options.bracketTagsMode);
-  const allowedBracketTags = options.allowedBracketTags ?? new Set();
-
   const cleaned = normalizeQuotes(stripWikidotColor(rawTitle)).trim();
   const brackets = [...cleaned.matchAll(/\[([^\]]+)\]/g)].map((m) =>
     m[1].trim(),
   );
   const tags = new Set();
   const unknownTags = [];
-  let sourceKey = null;
-  let unknownBrackets = [];
-
-  if (bracketTagsMode) {
-    collectBracketTags(brackets, allowedBracketTags, tags, unknownTags);
-  } else {
-    sourceKey = brackets.length === 1 ? brackets[0] : null;
-    unknownBrackets = brackets.length > 1 ? brackets : [];
-  }
-
-  const withoutBrackets = cleaned.replace(/\s*\[[^\]]+\]/g, "").trim();
-  const title = stripAllowedParenTags(
-    withoutBrackets,
-    allowedParenTags,
-    omitTags,
+  const { sourceKey, unknownBrackets } = parseHeadingBrackets(
+    brackets,
+    options,
     tags,
     unknownTags,
+  );
+
+  const withoutBrackets = cleaned.replace(/\s*\[[^\]]+\]/g, "").trim();
+  const replacesBox = { value: null };
+  const title = stripAllowedParenTags(
+    withoutBrackets,
+    options,
+    tags,
+    unknownTags,
+    replacesBox,
   );
 
   return {
     name: title,
     id: kebab(title),
     sourceKey,
+    replaces: replacesBox.value,
     tags: [...tags].sort(),
     unknownTags,
     unknownBrackets,
@@ -535,7 +649,7 @@ function splitSphereSections(preprocessed) {
   return sections;
 }
 
-function splitFeatBlocks(sectionLines) {
+function splitFeatBlocks(sectionLines, allowedLevels = new Set([4])) {
   const preambleLines = [];
   const blocks = [];
   const unexpectedHeadings = [];
@@ -544,7 +658,7 @@ function splitFeatBlocks(sectionLines) {
   for (const line of sectionLines) {
     const heading = parseHeadingLine(line.trim());
     if (heading) {
-      if (heading.level === 4) {
+      if (allowedLevels.has(heading.level)) {
         if (current) blocks.push(current);
         current = { rawTitle: heading.rawTitle, lines: [] };
       } else {
@@ -1134,9 +1248,9 @@ function mergeDiagnosticResults(results, allFeats, batchIdCollisions) {
   return merged;
 }
 
-export function parseOldSopWave5c2a(archiveDir, options = {}) {
+function buildBatchSharedOptions(options) {
   const metaContentDir = options.metaContentDir ?? DEFAULT_CONTENT_DIR;
-  const sharedOpts = {
+  return {
     ...options,
     metaContentDir,
     existingIds:
@@ -1148,6 +1262,30 @@ export function parseOldSopWave5c2a(archiveDir, options = {}) {
       options.linkResolver ??
       buildRepoLinkResolver(options.linkContentDir ?? DEFAULT_CONTENT_DIR),
   };
+}
+
+function collectBatchFeats(results) {
+  const allFeats = [];
+  const seenIds = new Map();
+  const batchIdCollisions = [];
+  for (const res of results) {
+    for (const feat of res.feats) {
+      const prev = seenIds.get(feat.id);
+      if (prev) {
+        batchIdCollisions.push(
+          `Cross-file duplicate feat id "${feat.id}" (${prev.folder} vs ${feat.folder})`,
+        );
+      } else {
+        seenIds.set(feat.id, feat);
+        allFeats.push(feat);
+      }
+    }
+  }
+  return { allFeats, batchIdCollisions };
+}
+
+export function parseOldSopWave5c2a(archiveDir, options = {}) {
+  const sharedOpts = buildBatchSharedOptions(options);
 
   const dualRaw = fs.readFileSync(
     path.join(archiveDir, DUAL_SPHERE_SOURCE_FILE),
@@ -1172,23 +1310,321 @@ export function parseOldSopWave5c2a(archiveDir, options = {}) {
     byCategory[categoryKey] = catResult.feats;
   }
 
-  const allFeats = [];
-  const seenIds = new Map();
-  const batchIdCollisions = [];
-  for (const res of results) {
-    for (const feat of res.feats) {
-      const prev = seenIds.get(feat.id);
-      if (prev) {
-        batchIdCollisions.push(
-          `Cross-file duplicate feat id "${feat.id}" (${prev.folder} vs ${feat.folder})`,
-        );
-      } else {
-        seenIds.set(feat.id, feat);
-        allFeats.push(feat);
-      }
-    }
+  const { allFeats, batchIdCollisions } = collectBatchFeats(results);
+  return {
+    ...mergeDiagnosticResults(results, allFeats, batchIdCollisions),
+    byCategory,
+  };
+}
+
+// ─── Stage 3E: Wave 5C-2B-1 parsers (Racial, Item Creation, Protokinesis, Technomancy) ──
+
+function validateFlatBlocks(blocks, unexpectedHeadings, scopeLabel, ctx) {
+  if (blocks.length === 0) {
+    ctx.unexpectedSections.push(scopeLabel);
+    ctx.flagged.push(`No feat headings found in "${scopeLabel}"`);
+  }
+  if (unexpectedHeadings.length > 0) {
+    ctx.unexpectedSections.push(scopeLabel);
+    ctx.flagged.push(
+      `Unexpected heading(s) in "${scopeLabel}": ${unexpectedHeadings.join(", ")}`,
+    );
+  }
+}
+
+function finalizeFlatFeatSet(ctx, extra) {
+  const feats = [...ctx.featsById.values()];
+  for (const feat of feats) {
+    checkDiskCollision(feat, ctx);
+  }
+  return finalizeParseResult(ctx, feats, extra);
+}
+
+export function parseOldSopRacialFeats(rawText, options = {}) {
+  const ctx = createParseContext(options);
+  const usopMeta =
+    options.usopMeta ??
+    scanUsopFeatMetadata(options.metaContentDir ?? DEFAULT_CONTENT_DIR);
+  const preprocessed = preprocessOldSopSource(rawText);
+  const { blocks, unexpectedHeadings } = splitFeatBlocks(
+    preprocessed.split("\n"),
+  );
+  validateFlatBlocks(blocks, unexpectedHeadings, "racial", ctx);
+
+  for (const block of blocks) {
+    const parsed = parseTaggedFeatHeading(block.rawTitle, {
+      allowedParenTags: RACIAL_ALLOWED_PAREN_TAGS,
+      ignoredBracketTokens: RACIAL_ALLOWED_RACE_BRACKETS,
+    });
+    recordHeadingIssues(parsed, "racial", ctx);
+    const body = cleanFeatBody(block.lines.join("\n"), ctx.cleanCtx);
+    const sphere = usopMeta.get(parsed.id)?.sphere;
+    const tags = [...new Set(["racial", ...parsed.tags])].sort();
+    const feat = {
+      id: parsed.id,
+      name: parsed.name,
+      ...(sphere ? { sphere } : {}),
+      folder: "racial",
+      bookSlug: "players-guide-to-skybourne",
+      tags,
+      tier: "feat",
+      body,
+    };
+    registerCategoryFeat(feat, "racial", ctx);
   }
 
+  return finalizeFlatFeatSet(ctx, { category: "racial" });
+}
+
+function prependReplacesNotice(body, replaces) {
+  if (!replaces) return body;
+  return `*${replaces}.*\n\n${body}`;
+}
+
+export function parseOldSopItemCreationFeats(rawText, options = {}) {
+  const ctx = createParseContext(options);
+  const preprocessed = preprocessOldSopSource(rawText);
+  const { blocks, unexpectedHeadings } = splitFeatBlocks(
+    preprocessed.split("\n"),
+    ITEM_CREATION_HEADING_LEVELS,
+  );
+  validateFlatBlocks(blocks, unexpectedHeadings, "item-creation", ctx);
+
+  for (const block of blocks) {
+    const parsed = parseTaggedFeatHeading(block.rawTitle, {
+      allowedParenTags: ITEM_CREATION_ALLOWED_PAREN_TAGS,
+      extractReplaces: true,
+    });
+    if (parsed.sourceKey) {
+      recordUnknownSource(
+        `Unexpected citation "[${parsed.sourceKey}]" on "${parsed.name}" (item-creation)`,
+        ctx,
+      );
+    }
+    recordHeadingIssues(parsed, "item-creation", ctx);
+    const cleanedBody = cleanFeatBody(block.lines.join("\n"), ctx.cleanCtx);
+    const body = prependReplacesNotice(cleanedBody, parsed.replaces);
+    const folder = ITEM_CREATION_FOLDER_OVERRIDES[parsed.id] ?? "item-creation";
+    const tags = Object.hasOwn(ITEM_CREATION_TAG_OVERRIDES, parsed.id)
+      ? [...ITEM_CREATION_TAG_OVERRIDES[parsed.id]]
+      : parsed.tags;
+    const feat = {
+      id: parsed.id,
+      name: parsed.name,
+      folder,
+      bookSlug: "spheres-of-power",
+      tags,
+      tier: "feat",
+      body,
+    };
+    registerCategoryFeat(feat, "item-creation", ctx);
+  }
+
+  return finalizeFlatFeatSet(ctx, { category: "item-creation" });
+}
+
+function resolveProtokinesisTarget(parsed, usopMeta, ctx) {
+  if (!parsed.sourceKey) {
+    return {
+      skip: false,
+      bookSlug: "telekinetics-handbook",
+      sphere: usopMeta.get(parsed.id)?.sphere,
+    };
+  }
+  if (parsed.sourceKey.toLowerCase() !== "apoc") {
+    recordUnknownSource(
+      `Unexpected citation "[${parsed.sourceKey}]" on "${parsed.name}" (protokinesis)`,
+      ctx,
+    );
+    return { skip: false, bookSlug: "", sphere: undefined };
+  }
+  if (PROTOKINESIS_REUSED_APOC_IDS.has(parsed.id)) {
+    ctx.stats.skippedByCitation += 1;
+    return { skip: true, bookSlug: "", sphere: undefined };
+  }
+  const spec = PROTOKINESIS_NEW_APOC_SPECS[parsed.id];
+  if (spec) {
+    return { skip: false, bookSlug: spec.bookSlug, sphere: spec.sphere };
+  }
+  recordUnknownSource(
+    `Unmapped [Apoc] protokinesis feat "${parsed.name}" (${parsed.id})`,
+    ctx,
+  );
+  return { skip: false, bookSlug: "", sphere: undefined };
+}
+
+function extractProtokinesisBlocks(preprocessed, ctx) {
+  const sections = splitSphereSections(preprocessed);
+  let featBlocks = null;
+
+  for (const section of sections) {
+    const rawName = normalizeQuotes(stripWikidotColor(section.rawTitle)).trim();
+    const key = rawName.toLowerCase();
+    const { blocks, unexpectedHeadings } = splitFeatBlocks(section.lines);
+    if (PROTOKINESIS_ALLOWED_SKIP_H2.has(key)) {
+      if (blocks.length > 0 || unexpectedHeadings.length > 0) {
+        ctx.unexpectedSections.push(rawName);
+        ctx.flagged.push(
+          `Skipped protokinesis section "${rawName}" unexpectedly contained headings`,
+        );
+      }
+      continue;
+    }
+    if (key === "feats") {
+      if (unexpectedHeadings.length > 0) {
+        ctx.unexpectedSections.push(rawName);
+        ctx.flagged.push(
+          `Unexpected heading(s) in protokinesis "${rawName}": ${unexpectedHeadings.join(", ")}`,
+        );
+      }
+      featBlocks = blocks;
+      continue;
+    }
+    ctx.unexpectedSections.push(rawName);
+    ctx.flagged.push(`Unexpected protokinesis H2 section "${rawName}"`);
+  }
+
+  if (!featBlocks || featBlocks.length === 0) {
+    ctx.unexpectedSections.push("Feats");
+    ctx.flagged.push(
+      "No H2 Feats section with H4 entries found in protokinesis",
+    );
+    return [];
+  }
+  return featBlocks;
+}
+
+export function parseOldSopProtokinesisFeats(rawText, options = {}) {
+  const ctx = createParseContext(options);
+  const usopMeta =
+    options.usopMeta ??
+    scanUsopFeatMetadata(options.metaContentDir ?? DEFAULT_CONTENT_DIR);
+  const preprocessed = preprocessOldSopSource(rawText);
+  const blocks = extractProtokinesisBlocks(preprocessed, ctx);
+
+  for (const block of blocks) {
+    const parsed = parseTaggedFeatHeading(block.rawTitle, {
+      allowedParenTags: PROTOKINESIS_ALLOWED_PAREN_TAGS,
+    });
+    recordHeadingIssues(parsed, "protokinesis", ctx);
+    const target = resolveProtokinesisTarget(parsed, usopMeta, ctx);
+    if (target.skip) continue;
+    const body = cleanFeatBody(block.lines.join("\n"), ctx.cleanCtx);
+    const tags = [...new Set(["protokinesis", ...parsed.tags])].sort();
+    const feat = {
+      id: parsed.id,
+      name: parsed.name,
+      ...(target.sphere ? { sphere: target.sphere } : {}),
+      folder: "protokinesis",
+      bookSlug: target.bookSlug,
+      tags,
+      tier: "feat",
+      body,
+    };
+    registerCategoryFeat(feat, "protokinesis", ctx);
+  }
+
+  return finalizeFlatFeatSet(ctx, { category: "protokinesis" });
+}
+
+function extractH1SectionLines(preprocessed, targetHeadingLower) {
+  const lines = preprocessed.split("\n");
+  let active = false;
+  const collected = [];
+  let found = false;
+
+  for (const line of lines) {
+    const heading = parseHeadingLine(line.trim());
+    if (heading?.level === 1) {
+      const key = normalizeQuotes(stripWikidotColor(heading.rawTitle))
+        .trim()
+        .toLowerCase();
+      active = key === targetHeadingLower;
+      if (active) found = true;
+      continue;
+    }
+    if (active) collected.push(line);
+  }
+  return found ? collected : null;
+}
+
+function cleanTechnomancyBody(rawBody, cleanCtx) {
+  const stripped = rawBody
+    .replace(/\^\^SoP\^\^/gi, "")
+    .replace(/([^\n])\n(\*\*Prerequisites?:\*\*)/g, "$1\n\n$2");
+  return cleanFeatBody(stripped, cleanCtx);
+}
+
+export function parseOldSopTechnomancyFeats(rawText, options = {}) {
+  const ctx = createParseContext(options);
+  const preprocessed = preprocessOldSopSource(rawText);
+  const sectionLines = extractH1SectionLines(preprocessed, "feats");
+  if (!sectionLines) {
+    ctx.unexpectedSections.push("Feats");
+    ctx.flagged.push("No H1 Feats section found in technomancy archive");
+    return finalizeFlatFeatSet(ctx, { category: "technomancy-feats" });
+  }
+
+  const { blocks, unexpectedHeadings } = splitFeatBlocks(sectionLines);
+  validateFlatBlocks(blocks, unexpectedHeadings, "technomancy-feats", ctx);
+
+  for (const block of blocks) {
+    const parsed = parseTaggedFeatHeading(block.rawTitle, {
+      allowedParenTags: TECHNOMANCY_ALLOWED_PAREN_TAGS,
+      omitTags: TECHNOMANCY_OMIT_TAGS,
+    });
+    if (parsed.sourceKey) {
+      recordUnknownSource(
+        `Unexpected citation "[${parsed.sourceKey}]" on "${parsed.name}" (technomancy-feats)`,
+        ctx,
+      );
+    }
+    recordHeadingIssues(parsed, "technomancy-feats", ctx);
+    const spec = TECHNOMANCY_FEAT_SPECS[parsed.id];
+    if (!spec) {
+      ctx.unexpectedSections.push(parsed.id);
+      ctx.flagged.push(
+        `Unmapped technomancy feat "${parsed.name}" (${parsed.id})`,
+      );
+      continue;
+    }
+    const body = cleanTechnomancyBody(block.lines.join("\n"), ctx.cleanCtx);
+    const feat = {
+      id: spec.id,
+      name: parsed.name,
+      ...(spec.sphere ? { sphere: spec.sphere } : {}),
+      ...(spec.dualSphere ? { dualSphere: spec.dualSphere } : {}),
+      folder: spec.folder,
+      bookSlug: TECHNOMANCY_BOOK_SLUG,
+      tags: [...spec.tags],
+      tier: "feat",
+      body,
+    };
+    registerCategoryFeat(feat, "technomancy-feats", ctx);
+  }
+
+  return finalizeFlatFeatSet(ctx, { category: "technomancy-feats" });
+}
+
+export function parseOldSopWave5c2b1(archiveDir, options = {}) {
+  const sharedOpts = buildBatchSharedOptions(options);
+  const specs = [
+    ["racial", RACIAL_SOURCE_FILE, parseOldSopRacialFeats],
+    ["item-creation", ITEM_CREATION_SOURCE_FILE, parseOldSopItemCreationFeats],
+    ["protokinesis", PROTOKINESIS_SOURCE_FILE, parseOldSopProtokinesisFeats],
+    ["technomancy-feats", TECHNOMANCY_SOURCE_FILE, parseOldSopTechnomancyFeats],
+  ];
+
+  const results = [];
+  const byCategory = {};
+  for (const [key, sourceFile, parser] of specs) {
+    const raw = fs.readFileSync(path.join(archiveDir, sourceFile), "utf8");
+    const res = parser(raw, sharedOpts);
+    results.push(res);
+    byCategory[key] = res.feats;
+  }
+
+  const { allFeats, batchIdCollisions } = collectBatchFeats(results);
   return {
     ...mergeDiagnosticResults(results, allFeats, batchIdCollisions),
     byCategory,
@@ -1278,6 +1714,11 @@ const KIND_FLAGS = {
   "--sphere-focused": "sphere-focused",
   "--dual-sphere": "dual-sphere",
   "--wave5c2a": "wave5c2a",
+  "--wave5c2b1": "wave5c2b1",
+  "--racial": "racial",
+  "--item-creation": "item-creation",
+  "--protokinesis": "protokinesis",
+  "--technomancy-feats": "technomancy-feats",
 };
 
 const VALUE_FLAGS = {
@@ -1334,6 +1775,39 @@ function logReport(label, parsed, plan, writeResult) {
   for (const note of parsed.flagged) console.warn(`  FLAG: ${note}`);
 }
 
+const SINGLE_FILE_CLI_RUNNERS = {
+  "sphere-focused": {
+    label: "sphere-focused-feats",
+    defaultFile: DEFAULT_SOURCE_FILE,
+    parse: parseOldSopSphereFocusedFeats,
+  },
+  "dual-sphere": {
+    label: "dual-sphere-feats",
+    defaultFile: DUAL_SPHERE_SOURCE_FILE,
+    parse: parseOldSopDualSphereFeats,
+  },
+  racial: {
+    label: "racial-feats",
+    defaultFile: RACIAL_SOURCE_FILE,
+    parse: parseOldSopRacialFeats,
+  },
+  "item-creation": {
+    label: "item-creation-feats",
+    defaultFile: ITEM_CREATION_SOURCE_FILE,
+    parse: parseOldSopItemCreationFeats,
+  },
+  protokinesis: {
+    label: "protokinesis-feats",
+    defaultFile: PROTOKINESIS_SOURCE_FILE,
+    parse: parseOldSopProtokinesisFeats,
+  },
+  "technomancy-feats": {
+    label: "technomancy-feats",
+    defaultFile: TECHNOMANCY_SOURCE_FILE,
+    parse: parseOldSopTechnomancyFeats,
+  },
+};
+
 function runParseForCli(opts) {
   const baseOpts = {
     contentDir: opts.contentDir,
@@ -1346,15 +1820,10 @@ function runParseForCli(opts) {
       parsed: parseOldSopWave5c2a(opts.archiveDir, baseOpts),
     };
   }
-  if (opts.kind === "dual-sphere") {
-    const sourcePath =
-      opts.sourceFile ?? path.join(opts.archiveDir, DUAL_SPHERE_SOURCE_FILE);
+  if (opts.kind === "wave5c2b1") {
     return {
-      label: "dual-sphere-feats",
-      parsed: parseOldSopDualSphereFeats(
-        fs.readFileSync(sourcePath, "utf8"),
-        baseOpts,
-      ),
+      label: "wave5c2b1",
+      parsed: parseOldSopWave5c2b1(opts.archiveDir, baseOpts),
     };
   }
   if (opts.kind === "category") {
@@ -1373,14 +1842,14 @@ function runParseForCli(opts) {
       ),
     };
   }
+  const runner =
+    SINGLE_FILE_CLI_RUNNERS[opts.kind] ??
+    SINGLE_FILE_CLI_RUNNERS["sphere-focused"];
   const sourcePath =
-    opts.sourceFile ?? path.join(opts.archiveDir, DEFAULT_SOURCE_FILE);
+    opts.sourceFile ?? path.join(opts.archiveDir, runner.defaultFile);
   return {
-    label: "sphere-focused-feats",
-    parsed: parseOldSopSphereFocusedFeats(
-      fs.readFileSync(sourcePath, "utf8"),
-      baseOpts,
-    ),
+    label: runner.label,
+    parsed: runner.parse(fs.readFileSync(sourcePath, "utf8"), baseOpts),
   };
 }
 
