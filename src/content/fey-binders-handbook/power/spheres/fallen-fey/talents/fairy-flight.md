@@ -1,0 +1,8 @@
+---
+id: "fairy-flight"
+name: "Fairy Flight"
+tier: basic
+tags: ["fey-blessing"]
+---
+
+You sprout wings (which can appear as insectile, feathered, or made of leaves at the caster's choice); you take no damage when falling and may glide, moving with a speed of 30 ft with maneuverability (poor), but falling 1 ft for every 5 ft. traveled. At 5th caster level, you gain a fly speed of 30 ft with maneuverability (poor). This improves by 5 ft. and one maneuverability category (to a maximum of perfect) for each 5 additional caster levels. This is a polymorph effect.
