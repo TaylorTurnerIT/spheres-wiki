@@ -7,17 +7,20 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
+import type { ArticleEditionCounterpart } from "@/lib/articleRoutes";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
-import type { ArticleEntry, BookMeta } from "@/lib/types";
+import type { ArticleEntry, BookMeta, PowerEdition } from "@/lib/types";
 
 interface Props {
   article: ArticleEntry;
   book?: BookMeta;
+  articleEdition?: PowerEdition;
+  counterpart?: ArticleEditionCounterpart;
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;
@@ -28,6 +31,8 @@ interface Props {
 const {
   article,
   book,
+  articleEdition,
+  counterpart,
   description,
   canonicalPath,
   noindex = false,
@@ -48,6 +53,20 @@ const tocItems = showToc ? buildTocTree(headings) : [];
 const hasToc =
   tocItems.length >= 2 ||
   (tocItems.length === 1 && tocItems[0].children.length > 0);
+// The switcher needs both editions. Pills keep a fixed order on both pages.
+const editionSwitch =
+  articleEdition && counterpart
+    ? {
+        current: articleEdition,
+        currentLabel: articleEdition === "ultimate" ? "Ultimate" : "Original",
+        otherLabel: counterpart.label,
+        otherHref: url(counterpart.href),
+        pills: [
+          { edition: "ultimate", label: "Ultimate" },
+          { edition: "original", label: "Original" },
+        ],
+      }
+    : undefined;
 const pageDescription =
   description ??
   `${article.name}${sysLabel ? ` — ${sysLabel}` : ""} reference article on Spheres Wiki.`;
@@ -71,6 +90,25 @@ const pageDescription =
     />
 
     <h1 class="page-title">{article.name}</h1>
+
+    {editionSwitch && (
+      <div class="article-edition-bar" data-pagefind-ignore>
+        <nav class="article-edition-switcher" aria-label="Article edition">
+          {editionSwitch.pills.map(({ edition, label }) =>
+            edition === editionSwitch.current ? (
+              <span class="article-edition-pill" aria-current="page">{label}</span>
+            ) : (
+              <a class="article-edition-pill" href={editionSwitch.otherHref}>{label}</a>
+            ),
+          )}
+        </nav>
+        {/* CSS shows this only when the reading preference differs. */}
+        <p class="article-edition-mismatch" data-article-edition={editionSwitch.current}>
+          Viewing {editionSwitch.currentLabel} edition while {editionSwitch.otherLabel} mode is active.{" "}
+          <a href={editionSwitch.otherHref}>Switch to {editionSwitch.otherLabel} edition</a>
+        </p>
+      </div>
+    )}
   </div>
 
   <PagefindMetadata
