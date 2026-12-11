@@ -19,6 +19,7 @@ import {
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
+import { classTraitDetailPath } from '@/lib/classAttachments';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
 import type { ClassEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition } from '@/lib/types';
@@ -386,7 +387,7 @@ const archetypeEdition = resolveEffectivePowerEdition(
               <EntryCard
                 id={trait.id}
                 name={trait.name}
-                href={url(`/${system}/classes/${cls.id}/traits/${trait.id}/`)}
+                href={url(classTraitDetailPath(trait))}
                 sourceBookTitle={bookMetaMap.get(trait.sourceBook)?.title}
                 tagIds={buildOrderedTagIds(trait, bookMetaMap, tagMap, {})}
                 Content={TraitContent}
