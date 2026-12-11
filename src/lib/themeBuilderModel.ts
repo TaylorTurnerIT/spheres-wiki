@@ -23,6 +23,10 @@ import {
 export const DEFAULT_THEME_NAME = "My Custom Theme";
 const DEFAULT_CONTRAST = 4.5;
 const MAX_SURFACE_TINT = 0.04;
+// Neutral-text floors, matching auditThemePalette() in themeSynth.
+const TEXT_MIN_WCAG = 10;
+const TEXT_MIN_APCA = 85;
+const MUTED_MIN_WCAG = 5;
 
 export const CANVAS_DEPTH: Record<
   ThemePolarity,
@@ -211,13 +215,38 @@ function contrastRating(ratio: number, target: number): string {
   return ratio >= 7 ? "AAA" : "AA";
 }
 
-function checkCount({
-  passed,
-  total,
-  failing,
-}: ThemeAuditReport["wcagSummary"]) {
-  const count = `${passed}/${total}`;
-  return failing.length ? `${count} · check ${failing.join(", ")}` : count;
+/** Body text has two floors. Report the WCAG one first when both miss. */
+function textMiss({
+  textMinWcag,
+  textMinApca,
+}: ThemeAuditReport["neutrals"]): string {
+  return textMinWcag < TEXT_MIN_WCAG
+    ? `text ${textMinWcag.toFixed(2)} < ${TEXT_MIN_WCAG}`
+    : `text APCA ${textMinApca.toFixed(1)} < ${TEXT_MIN_APCA}`;
+}
+
+/** Each failing check with its measured value and the threshold it misses. */
+function checkMisses(report: ThemeAuditReport): string[] {
+  const { wcagSummary, neutrals, accents, minContrastTarget } = report;
+  const misses = accents
+    .filter((accent) => !accent.passes)
+    .map(
+      ({ name, minWcag }) =>
+        `${name} ${minWcag.toFixed(2)} < ${minContrastTarget.toFixed(1)}`,
+    );
+  if (wcagSummary.failing.includes("text")) misses.push(textMiss(neutrals));
+  if (wcagSummary.failing.includes("muted")) {
+    const floor = Math.max(MUTED_MIN_WCAG, minContrastTarget);
+    misses.push(
+      `muted ${neutrals.mutedMinWcag.toFixed(2)} < ${floor.toFixed(1)}`,
+    );
+  }
+  return misses;
+}
+
+function checkCount(report: ThemeAuditReport): string {
+  const { passed, total } = report.wcagSummary;
+  return [`${passed}/${total}`, ...checkMisses(report)].join(" · ");
 }
 
 export function scoreRows(report: ThemeAuditReport): ScoreRow[] {
@@ -233,7 +262,7 @@ export function scoreRows(report: ThemeAuditReport): ScoreRow[] {
   return [
     {
       id: "wcag",
-      value: checkCount(wcagSummary),
+      value: checkCount(report),
       tone: wcagSummary.allPass ? "pass" : "warn",
     },
     {
