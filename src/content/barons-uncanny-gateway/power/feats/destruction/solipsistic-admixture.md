@@ -2,7 +2,7 @@
 id: "solipsistic-admixture"
 name: "Solipsistic Admixture"
 sphere: destruction
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Have Admixture effects from your destructive blast affect you instead of or in addition to their normal targets."
 ---

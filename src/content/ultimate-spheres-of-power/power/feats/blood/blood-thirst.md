@@ -2,7 +2,7 @@
 id: "blood-thirst"
 name: "Blood Thirst"
 sphere: blood
-tags: ["extraordinary"]
+tags: []
 tier: feat
 summary: "You gain the blood drain universal monster ability with your bite attack and heal hit points when you inflict Constitution damage."
 ---

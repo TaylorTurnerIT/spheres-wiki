@@ -2,7 +2,7 @@
 id: "psychic-backlash"
 name: "Psychic Backlash"
 tier: advanced
-tags: ["supernatural"]
+tags: []
 ---
 **Prerequisites:** Mind sphere (Psychic Vengeance).
 

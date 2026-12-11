@@ -2,7 +2,7 @@
 id: "impact-burst"
 name: "Impact Burst"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Strike, any (blast shape) talent which can target an area)

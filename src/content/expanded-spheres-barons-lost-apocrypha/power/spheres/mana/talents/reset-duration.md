@@ -2,7 +2,7 @@
 id: "reset-duration"
 name: "Reset Duration"
 tier: advanced
-tags: ["manipulate"]
+tags: ["manipulation"]
 ---
 
 **Prerequisites:** Mana Sphere, caster level 5th

@@ -3,7 +3,7 @@ id: "exemplary-transformation"
 name: "Exemplary Transformation"
 sphere: enhancement
 dualSphere: alteration
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Modify select enhancements on targets with Outsider Body traits to stack aligned damage reduction or grant sacred or profane ability bonuses."
 ---

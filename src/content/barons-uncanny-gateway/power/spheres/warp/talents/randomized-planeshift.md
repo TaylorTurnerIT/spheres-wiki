@@ -2,7 +2,7 @@
 id: "randomized-planeshift"
 name: "Randomized Planeshift"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Warp sphere (Unseeing Teleport), caster level 5th.

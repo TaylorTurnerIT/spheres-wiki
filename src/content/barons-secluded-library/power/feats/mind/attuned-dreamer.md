@@ -2,7 +2,7 @@
 id: "attuned-dreamer"
 name: "Attuned Dreamer"
 sphere: mind
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Use character level for dreamwalker path secrets and qualify for Extra Secret selections from that path."
 ---

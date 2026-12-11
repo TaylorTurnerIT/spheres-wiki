@@ -3,7 +3,6 @@ id: persistent-onslaught
 name: Persistent Onslaught
 tags:
   - combat
-  - sm
 tier: feat
 summary: "Ignore penalties from Combat Expertise, Deadly Aim, Piranha Strike, or Power Attack on your second attack each turn."
 ---

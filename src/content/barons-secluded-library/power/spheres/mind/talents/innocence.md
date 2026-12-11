@@ -2,7 +2,7 @@
 id: "innocence"
 name: "Innocence"
 tier: basic
-tags: ["charm", "sm"]
+tags: ["charm"]
 ---
 
 You protect the target's mind from heavier thoughts and connections.

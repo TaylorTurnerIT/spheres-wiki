@@ -3,7 +3,6 @@ id: exposing-critical
 name: Exposing Critical
 tags:
   - combat
-  - sm
 tier: feat
 summary: "Apply a saving throw penalty to targets you critically hit until the end of your next turn."
 ---

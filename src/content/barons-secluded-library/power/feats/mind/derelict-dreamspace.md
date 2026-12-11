@@ -2,7 +2,7 @@
 id: "derelict-dreamspace"
 name: "Derelict Dreamspace"
 sphere: mind
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "Gain a Dreamspace-like dreamspace that cannot transport items and counts as Dreamspace for prerequisites."
 ---

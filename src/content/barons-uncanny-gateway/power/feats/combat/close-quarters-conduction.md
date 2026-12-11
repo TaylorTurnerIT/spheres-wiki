@@ -3,7 +3,6 @@ id: close-quarters-conduction
 name: Close-Quarters Conduction
 tags:
   - combat
-  - sm
 tier: feat
 summary: "Resolve electricity destructive blasts against creatures in your reach with a melee attack roll instead of a Reflex save."
 ---

@@ -3,7 +3,6 @@ id: explosive-chorus
 name: Explosive Chorus
 tags:
   - champion
-  - sm
 tier: feat
 summary: "Apply a blast type talent to Resonating Chorus, changing its damage type and adding blast effects."
 ---

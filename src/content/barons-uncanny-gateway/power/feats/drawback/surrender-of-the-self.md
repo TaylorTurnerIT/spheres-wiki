@@ -3,7 +3,6 @@ id: surrender-of-the-self
 name: Surrender of the Self
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Ignore casting ability score damage, drain, or penalties for magic sphere effects while under non-dormant severance."
 ---

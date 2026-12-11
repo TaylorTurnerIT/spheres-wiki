@@ -2,7 +2,7 @@
 id: "arc-of-change"
 name: "Arc of Change"
 tier: advanced
-tags: ["sm", "utility"]
+tags: ["utility"]
 ---
 
 **Prerequisites:** Divination Sphere, Time Sphere

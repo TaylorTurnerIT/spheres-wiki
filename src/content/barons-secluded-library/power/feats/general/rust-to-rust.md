@@ -3,7 +3,6 @@ id: rust-to-rust
 name: Rust to Rust
 tags:
   - general
-  - sm
 tier: feat
 summary: "Let negative energy damage ignore construct and object immunity."
 ---

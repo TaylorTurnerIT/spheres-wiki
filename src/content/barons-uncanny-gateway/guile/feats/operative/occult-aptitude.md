@@ -3,7 +3,6 @@ id: occult-aptitude
 name: Occult Aptitude
 tags:
   - operative
-  - sm
 sphere: study
 tier: feat
 summary: "Begin occult-focused theories with a notion and gain breakthroughs for reducing mental harm, spellcraft mishaps, and backlash."

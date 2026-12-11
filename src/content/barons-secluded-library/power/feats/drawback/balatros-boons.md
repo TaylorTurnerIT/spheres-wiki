@@ -3,7 +3,6 @@ id: balatros-boons
 name: Balatro's Boons
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Modify selected Huckster's Gamble cards to grant bonuses, damage die increases, or temporary spell points."
 ---
