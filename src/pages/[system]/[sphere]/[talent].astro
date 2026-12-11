@@ -4,7 +4,7 @@ import { url } from "@/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildOrderedTagIds } from '@/lib/tags';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
+import { buildSystemIdIndex, getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
   buildTalentEditionIndex,
@@ -30,6 +30,7 @@ export async function getStaticPaths() {
   const allCollEntries = await getCollEntriesMap();
 
   const spheres = [...sphereMap.values()];
+  const sphereIndex = buildSystemIdIndex(spheres);
   const editionIndex = buildTalentEditionIndex(talentMap.values(), spheres, bookMetaMap);
 
   return getSystemPaths().flatMap(({ params: { system } }) =>
@@ -37,7 +38,7 @@ export async function getStaticPaths() {
       .filter((talent) => talent.system === system)
       .flatMap((talent) => {
         const collEntry = allCollEntries.get(contentEntryKey('talent', talent.system, talent.id));
-        return talentRouteSpheres(talent, spheres).map((sphere) => {
+        return talentRouteSpheres(talent, spheres, sphereIndex).map((sphere) => {
           const edition = talentEditionInfo(talent, sphere, editionIndex);
           return {
             params: { system, sphere: sphere.id, talent: talent.id },

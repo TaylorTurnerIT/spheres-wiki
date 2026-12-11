@@ -12,7 +12,7 @@ Spheres of Power is a completely new magic system that may be used alongside or 
 
 Like spells, the spheres grant a magic user the ability to accomplish great things that would otherwise be impossible. Bending fire, summoning angels, layering enchantments on an unsuspecting creature's mind: all of this and more is possible for a master of the spheres.
 
-Like spells, spheres require levels in a magic-using class. Using a sphere ability provokes an attack of opportunity (unless cast defensively), requires a concentration check in difficult situations, ceases to function in an anti-magic field, and is subject to spell resistance. Unlike spells, however, sphere abilities do not require gestures or magic words, nor are they divided between Arcane and Divine sources (although another part of this wiki details [Casting Traditions](/power/casting-traditions/), a way for players and GMs to re-introduce these particulars and distinctions). Likewise, just as a fighter may take levels in other martial classes without sacrificing his combat ability, a caster may take multiple casting classes without necessarily dividing his power.
+Like spells, spheres require levels in a magic-using class. Using a sphere ability provokes an attack of opportunity (unless cast defensively), requires a concentration check in difficult situations, ceases to function in an anti-magic field, and is subject to spell resistance. Unlike spells, however, sphere abilities do not require gestures or magic words, nor are they divided between Arcane and Divine sources (although another part of this wiki details [Casting Traditions](/power/casting-traditions/)—a way for players and GMs to re-introduce these particulars and distinctions). Likewise, just as a fighter may take levels in other martial classes without sacrificing his combat ability, a caster may take multiple casting classes without necessarily dividing his power.
 
 Where the core Pathfinder magic system grants access to spells and spell levels, magic users using the Spheres of Power system (referred to as 'casters' on this site) use spheres and talents.
 
@@ -73,14 +73,16 @@ Most sphere abilities require a standard action to use, but there are exceptions
 
 **Chart: Casting Times**
 
-1. 1 Hour
-2. 10 Minutes
-3. 1 Minute
-4. 1 Round
-5. Full-Round Action
-6. Standard Action
-7. Move Action
-8. Swift Action
+| Casting Time |
+| --- |
+| 1 Hour |
+| 10 Minutes |
+| 1 Minute |
+| 1 Round |
+| Full-Round Action |
+| Standard Action |
+| Move Action |
+| Swift Action |
 
 ## Distances
 
@@ -106,7 +108,7 @@ A caster's MSD is equal to 11 + his total levels in casting classes.
 
 Sometimes, a power or circumstance will call for a magic skill check. At this point, the caster making the check rolls a d20 and adds her MSB to the roll. If this equals or exceeds the target's MSD, the check succeeds. If not, the check fails.
 
-When a Sphere caster makes a concentration check (as called for by the Pathfinder Core rulebook), instead of rolling a d20 and adding his caster level + his casting ability modifier, he rolls a d20 and adds his MSB + his casting ability modifier to the roll. Treat an effect's caster level/2 as the effective spell level for this purpose. A spellcaster may always choose to manifest a magical effect at a lower caster level than his total in order to make a concentration check easier. Unlike with vancian magic, it is possible to cast a sphere ability while already concentrating on another, so long as the concentration and the casting use different actions.
+When a Sphere caster makes a concentration check (as called for by the Pathfinder Core rulebook), instead of rolling a d20 and adding his caster level + his casting ability modifier, he rolls a d20 and adds his MSB + his casting ability modifier to the roll. Treat an effect's caster level/2 as the effective spell level for this purpose. A spellcaster may always choose to manifest a magical effect at a lower caster level than his total in order to make a concentration check easier. Unlike with vancian magic, it is possible to cast a sphere ability while already concentrating on another, so long as the concentration and the casting use different actions
 
 *Example: When casting defensively, a caster must make a concentration check (1d20 + caster level + Int, Wis, or Cha) against a DC equal to 15 + double the spell level. In SoP, this would instead require a check equal to 1d20 + MSB + casting ability modifier, and would be against a DC equal to 15 + the caster level of the ability.*
 
@@ -140,4 +142,4 @@ When combining SoP with the core Pathfinder magic system, whenever a caster leve
 
 ## Wiki Note: Concentration
 
-You may not resume concentrating on an ability once you stop concentrating on it, even if the effect lingers. (This is per a rules discussion with the writers.)
+You may not resume concentrating on an ability once you stop concentrating on it, even if the effect lingers. (Source: A rules discussion with the writers)

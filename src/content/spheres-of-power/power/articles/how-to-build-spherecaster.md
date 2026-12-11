@@ -16,7 +16,7 @@ Looking for help building your first Spherecaster? You're in the right place. Th
 
 Before you start building a character, it's important to have a clear idea of what kind of character you actually want to make. Spheres of Power is a flexible system and allows for a wide variety of concepts, so focus on what you *want* to play instead of what you think a given class expects. If you're not sure where to begin, tell yourself "It would be cool if I could..." and go from there. You can also look at characters from television shows, in books or movies, in video games, or from any other source that inspires you. As part of this, you may want to review the Character Roles page and pick one or two roles you'd like to fulfill.
 
-If you're familiar with Paizo's classes, archetypes exist to convert almost all of them to the Spherecasting rules, and that may be a good place to begin. If you'd like to build your character with a Spherecasting class instead, here's a brief introduction to the new classes, sorted by their strength as casters (Low Casters first, then Mid Casters, then High Casters).
+If you're familiar with Paizo's classes, archetypes exist to convert almost all of them to the Spherecasting rules, and that may be a good place to begin. If you'd like to build your character with a Spherecasting class instead, here's a brief introduction to the new classes, sorted by their strength as casters.
 
 Note that a character's Base Attack Bonus in Spheres of Power is generally inverse to their Caster Level - Low Casters are High BAB classes, Mid Casters are Mid BAB, and High Casters are Low BAB. This means Mid Casters will generally be more accurate with ranged attacks (like from the [Destruction](@power:sphere:destruction) sphere) than High Casters, but the effects won't be quite as powerful. Exceptions to this setup do exist, but they're fairly rare.
 
@@ -127,8 +127,12 @@ To make things easier, here's a table introducing each of the spheres.
 
 
 ¹ This does not mean that all talents of a given type are from the core book. It only means that the core rulebook has talents of this type.
+
 ² Succor talents are not in the main book. The Abjurer's Handbook errata'd several abilities in the core book to have this descriptor.
+
 ³ These descriptors were not in the main book. The Trickster's Handbook errata'd some core talents to have these descriptors.
+
+If you'd like a guide to which abilities are most useful, check out [The Orrery](https://docs.google.com/document/d/19KpjX40WqPy8cDqKxQuBwk9c73eMiwIXJXsI7IPF3Uk/edit) (this guide is not created or maintained by the Spheres of Power Wiki).
 
 ## Step Four: Select Some Drawbacks (Optional)
 
@@ -149,16 +153,12 @@ If you're willing to accept the limits, you can quite literally double the numbe
 Now that you've selected your options, it's time to actually fill out your sheet and build your character as you normally would. Do it in this order:
 
 * Race
-
 * Ability Scores
-
 * Feats
-
 * Skill Points
-
 * Values (Saving Throws, Attack Modifiers, Number of Spell Points, etc.)
 
-By the time you're done, your sheet should be complete, and you're ready to play.
+By the time you're done, your sheet should look something like this sample character, and you're ready to play. If you're planning to play online (say, on Paizo's official forum), you can use [this profile template](@champions:article:bb-code-profile-template) to easily format your character sheet.
 
 ## What about Equipment?
 
@@ -184,7 +184,7 @@ If you *are* using a mix, remember that creating Sphere-based items should not b
  * Low Casters may want to invest in the "melee" line of abilities (the Destruction Sphere, the Energy Blade talent, and the Improved Energy Blade(SoP), Combat Casting(CRB), and Melee Blaster(SoP) [feats](/feats/)). This will let you add your Destructive Blast's damage to your first *successful* melee attack every round without provoking Attacks of Opportunity (albeit at the cost of your Swift Action). If you add the Focused Blast Type Group(SoP) feat, you can also get a nice improvement to your damage (capping at +2d6 normally, which is the equivalent of an extra +2 special ability on your weapon).
  * Alternatively, the Conductive enchantment offers a way to deliver a Destructive Blast (or many other effects) directly through the weapon each round. This can be quite useful indeed, and potentially more affordable than investing feats, although the practicality depends in part on the character's build. Also, your GM may rule that Sphere powers are effectively spells rather than being spell-like (a narrow but important distinction), which would technically disqualify this combo from working.
 
-* Characters focused on dealing damage should compare their damage output against what is expected at their level. Characters are generally at the ideal strength if they're in the 'green' range - orange is too low, while blue may be too high.
+* All characters focused on dealing damage should consider reading [this guide](https://rpgwillikers.wordpress.com/2015/09/29/bench-pressing-character-creation-by-the-numbers/) - or, if you're more familiar with the subject, check out [the quick-reference table instead](https://docs.google.com/spreadsheets/d/1CCxnAb8apicr3fOrSCEFNRwHlzRieMrXm6ld9-uLAFc/edit#gid=0). This is a good way of measuring how appropriate your character's ability to cause damage is for your level. Characters are generally at the ideal strength if they're in the 'green' range - orange is too low, while blue may be too high.
 
 * Remember that stronger effects tend to require you to spend a spell point, either to maintain them for a long period of time or to use them in the first place. Aim for a good balance between costly powers and those you can use all day. Once you have a few levels under you, it's appropriate to spend approximately 1/5th of your Spell Points per-encounter. This, of course, is assuming a standard four encounters per-day. If you're facing more encounters than that, adjust your use of Spell Points accordingly - and remember that Spheres of Power has many perfectly useful powers that can be used all day long, so you don't *have* to expend resources for easier encounters.
  * The reason for this division (into fifths instead of fourths) is to give you a couple of points to spend for non-combat challenges. Not every challenge involves fighting, so it helps to have a bit of extra power in reserve for those types of situations.
