@@ -59,7 +59,7 @@ export async function getStaticPaths() {
           tagMap,
           bookMetaMap,
         },
-        ...editionCacheKey(collEntry, edition?.counterpart),
+        ...editionCacheKey(collEntry, edition?.counterparts),
       };
     });
 }
@@ -92,7 +92,7 @@ const ItemContent = collEntry ? (await render(collEntry)).Content : null;
   bookMetaMap={bookMetaMap}
   sourceBook={bookMetaMap.get(item.sourceBook)}
   entryEdition={edition?.currentEdition ?? item.edition}
-  counterpart={edition?.counterpart}
+  edition={edition}
   Content={ItemContent}
   pagefindFilters={[getSystemSearchFilter(item.system), "type:magic-item"]}
   pagefindMeta={{

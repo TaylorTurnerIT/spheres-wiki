@@ -1,12 +1,13 @@
 /**
- * Ultimate ↔ Original pairing for Power entries. This is the one home of the
- * pairing logic: articles, magic items, spheres, talents, feats, classes,
- * class traits and archetypes all pair through it.
+ * Polished ↔ Ultimate ↔ Original pairing for Power entries. This is the one
+ * home of the pairing logic: articles, magic items, spheres, talents, feats,
+ * classes, class traits and archetypes all pair through it.
  *
- * Two entries pair when they sit in opposite editions and share a pairing key:
+ * Two entries pair when they sit in different editions and share a pairing key:
  * `canonicalId ?? id`, plus an optional parent scope. The scope keeps an entry
  * in one parent (a sphere or a class) from pairing with a same-name entry in
- * another parent.
+ * another parent. An Ultimate entry that has a Polished counterpart is
+ * "superseded by Polished": Polished mode hides it behind that rework.
  */
 import { resolveEffectivePowerEdition } from "./contentPreferences";
 import { canonicalClassId, canonicalSphereId } from "./entryIdentity";
@@ -39,28 +40,98 @@ export type EditionOption = {
   href?: string;
 };
 
-/** The two-edition pill order, fixed so both pages show the same layout. */
-const SWITCHER_ORDER: PowerEdition[] = ["ultimate", "original"];
+/** The pill order, fixed so every edition page shows the same layout. */
+const SWITCHER_ORDER: readonly PowerEdition[] = [
+  "polished",
+  "ultimate",
+  "original",
+];
 
-/** Ordered switcher pills for a page and its one counterpart. */
+/**
+ * Ordered switcher pills for a page and its counterparts. Only editions that
+ * exist for the entry appear: the current edition plus each counterpart.
+ */
 export function counterpartOptions(
   current: PowerEdition,
-  counterpart: EditionCounterpart,
+  counterparts: readonly EditionCounterpart[],
 ): EditionOption[] {
-  return SWITCHER_ORDER.map((edition) =>
-    edition === current
-      ? { edition, label: EDITIONS[edition].label }
-      : { edition, label: counterpart.label, href: counterpart.href },
+  return SWITCHER_ORDER.flatMap((edition): EditionOption[] => {
+    if (edition === current) {
+      return [{ edition, label: EDITIONS[edition].label }];
+    }
+    const counterpart = counterparts.find((c) => c.edition === edition);
+    return counterpart
+      ? [{ edition, label: counterpart.label, href: counterpart.href }]
+      : [];
+  });
+}
+
+/** The page's own edition, and the other editions' pages that exist. */
+export type EditionInfo = {
+  currentEdition: PowerEdition;
+  /** Other editions of this entry, in `SWITCHER_ORDER`. */
+  counterparts: EditionCounterpart[];
+  /** Pills for the editions that exist, current edition included. */
+  options: EditionOption[];
+  hasPolishedCounterpart: boolean;
+};
+
+/** Build the edition data of one page from its counterparts. */
+export function makeEditionInfo(
+  currentEdition: PowerEdition,
+  counterparts: EditionCounterpart[],
+): EditionInfo {
+  const ordered = SWITCHER_ORDER.flatMap((edition) =>
+    counterparts.filter((c) => c.edition === edition),
+  );
+  return {
+    currentEdition,
+    counterparts: ordered,
+    options: counterpartOptions(currentEdition, ordered),
+    hasPolishedCounterpart: ordered.some((c) => c.edition === "polished"),
+  };
+}
+
+/** A reading-mode notice: viewing one edition while another mode is active. */
+export type EditionMismatchNotice = {
+  /** The reading preference that makes the notice show. */
+  mode: PowerEdition;
+  /** The page to switch to. */
+  target: EditionCounterpart;
+};
+
+/**
+ * The notices an edition page offers, one per reading mode that differs from
+ * the page. A mode offers its own edition when a counterpart exists. Polished
+ * mode on an Original page falls back to Ultimate. Polished mode on an
+ * Ultimate page offers a notice only when a Polished rework exists, so
+ * unchanged Ultimate pages stay quiet in the default mode.
+ */
+export function editionMismatchNotices(
+  info: EditionInfo,
+): EditionMismatchNotice[] {
+  const find = (edition: PowerEdition) =>
+    info.counterparts.find((c) => c.edition === edition);
+  return SWITCHER_ORDER.flatMap((mode) => {
+    if (mode === info.currentEdition) return [];
+    const polishedFromOriginal =
+      mode === "polished" && info.currentEdition === "original";
+    const target = polishedFromOriginal
+      ? (find("polished") ?? find("ultimate"))
+      : find(mode);
+    return target ? [{ mode, target }] : [];
+  });
+}
+
+/** Whether a page needs edition UI: a switcher, or the Polished callout. */
+export function hasEditionUi(info: EditionInfo | undefined): boolean {
+  return (
+    info !== undefined &&
+    (info.counterparts.length > 0 || info.currentEdition === "polished")
   );
 }
 
-/** The page's own edition, and the other edition's page when one exists. */
-export type EditionInfo = {
-  currentEdition: PowerEdition;
-  counterpart?: EditionCounterpart;
-};
-
-/** The entry fields that Ultimate and Original pairing reads. */
+/** The entry fields that Polished, Ultimate and Original pairing reads. */
 export type EditionEntry = {
   id: string;
   canonicalId?: string;
@@ -82,28 +153,37 @@ export type EditionPairing<T> = {
 /** A page cache key changes with its counterpart, because the page shows it. */
 export function editionCacheKey(
   collEntry: { digest?: string } | undefined,
-  counterpart: EditionCounterpart | undefined,
+  counterparts: readonly EditionCounterpart[] | undefined,
 ): { cacheKey?: string } {
   if (!collEntry?.digest) return {};
-  const suffix = counterpart ? `:${counterpart.href}` : "";
+  const suffix = (counterparts ?? []).map((c) => `:${c.href}`).join("");
   return { cacheKey: `${collEntry.digest}${suffix}` };
 }
 
 const EDITIONS: Record<
   PowerEdition,
-  { label: string; other: PowerEdition; coreBook: string }
+  { name: string; label: string; coreBook?: string }
 > = {
+  polished: { name: "Diamond-Polished Spheres", label: "Polished" },
   ultimate: {
+    name: "Ultimate Spheres of Power",
     label: "Ultimate",
-    other: "original",
     coreBook: "ultimate-spheres-of-power",
   },
   original: {
+    name: "Original Spheres of Power",
     label: "Original",
-    other: "ultimate",
     coreBook: "spheres-of-power",
   },
 };
+
+/** Display name and pill label of an edition. */
+export function editionLabels(edition: PowerEdition): {
+  name: string;
+  label: string;
+} {
+  return EDITIONS[edition];
+}
 
 /** The Power edition of an entry; `undefined` for shared and non-Power ones. */
 export function powerEntryEdition(
@@ -118,21 +198,29 @@ export function powerEntryEdition(
   );
 }
 
-function editionKey<T extends EditionEntry>(
-  edition: PowerEdition,
+/** The edition-independent pairing key: parent scope plus canonical id. */
+function pairingKey<T extends EditionEntry>(
   entry: T,
   scopeOf?: EditionScope<T>,
 ): string {
   const scope = scopeOf?.(entry);
   const id = entry.canonicalId ?? entry.id;
-  return scope ? `${edition}:${scope}/${id}` : `${edition}:${id}`;
+  return scope ? `${scope}/${id}` : id;
+}
+
+function editionKey<T extends EditionEntry>(
+  edition: PowerEdition,
+  entry: T,
+  scopeOf?: EditionScope<T>,
+): string {
+  return `${edition}:${pairingKey(entry, scopeOf)}`;
 }
 
 /** Core book first, then the unsuffixed id, then id order. */
 function compareCounterparts(
   a: EditionEntry,
   b: EditionEntry,
-  coreBook: string,
+  coreBook: string | undefined,
 ): number {
   return (
     Number(b.sourceBook === coreBook) - Number(a.sourceBook === coreBook) ||
@@ -173,33 +261,35 @@ export function preferredEditionEntry<T extends EditionEntry>(
     .sort((a, b) => compareCounterparts(a, b, coreBook))[0];
 }
 
-/** The same entry of the other edition, from an `indexPowerEditions` index. */
+/** The same entry of one other edition, from an `indexPowerEditions` index. */
 function findEditionEntry<T extends EditionEntry>(
   entry: T,
-  currentEdition: PowerEdition,
+  edition: PowerEdition,
   editionIndex: Map<string, T>,
   scopeOf?: EditionScope<T>,
-): { edition: PowerEdition; entry: T } | undefined {
-  const edition = EDITIONS[currentEdition].other;
-  const other = editionIndex.get(editionKey(edition, entry, scopeOf));
-  return other ? { edition, entry: other } : undefined;
+): T | undefined {
+  return editionIndex.get(editionKey(edition, entry, scopeOf));
 }
 
-/** The counterpart link of an entry, from an `indexPowerEditions` index. */
-function findEditionCounterpart<T extends EditionEntry>(
+/** Every other edition in switcher order. */
+function otherEditions(current: PowerEdition): PowerEdition[] {
+  return SWITCHER_ORDER.filter((edition) => edition !== current);
+}
+
+/** The counterpart links of an entry, from an `indexPowerEditions` index. */
+function findEditionCounterparts<T extends EditionEntry>(
   entry: T,
   currentEdition: PowerEdition,
   editionIndex: Map<string, T>,
   hrefOf: (other: T) => string,
   scopeOf?: EditionScope<T>,
-): EditionCounterpart | undefined {
-  const found = findEditionEntry(entry, currentEdition, editionIndex, scopeOf);
-  if (!found) return undefined;
-  return {
-    edition: found.edition,
-    label: EDITIONS[found.edition].label,
-    href: hrefOf(found.entry),
-  };
+): EditionCounterpart[] {
+  return otherEditions(currentEdition).flatMap((edition) => {
+    const other = findEditionEntry(entry, edition, editionIndex, scopeOf);
+    return other
+      ? [{ edition, label: EDITIONS[edition].label, href: hrefOf(other) }]
+      : [];
+  });
 }
 
 /**
@@ -217,18 +307,71 @@ export function buildEditionInfo<T extends EditionEntry & { system: string }>(
   for (const entry of all) {
     const currentEdition = powerEntryEdition(entry, bookMetaMap);
     if (!currentEdition) continue;
-    info.set(systemIdKey(entry.system, entry.id), {
-      currentEdition,
-      counterpart: findEditionCounterpart(
-        entry,
+    info.set(
+      systemIdKey(entry.system, entry.id),
+      makeEditionInfo(
         currentEdition,
-        index,
-        hrefOf,
-        scopeOf,
+        findEditionCounterparts(entry, currentEdition, index, hrefOf, scopeOf),
       ),
-    });
+    );
   }
   return info;
+}
+
+/**
+ * Pairing keys of every entry that has a Polished edition. Pass the entries of
+ * one type (and one parent scope policy); the keys are edition-independent.
+ */
+export function buildSupersededByPolishedKeys<T extends EditionEntry>(
+  entries: Iterable<T>,
+  bookMetaMap: Map<string, BookMeta>,
+  scopeOf?: EditionScope<T>,
+): Set<string> {
+  const keys = new Set<string>();
+  for (const entry of entries) {
+    if (powerEntryEdition(entry, bookMetaMap) === "polished") {
+      keys.add(pairingKey(entry, scopeOf));
+    }
+  }
+  return keys;
+}
+
+/** Whether a Polished rework replaces this Ultimate entry. */
+function isSupersededByPolished<T extends EditionEntry>(
+  entry: T,
+  keys: ReadonlySet<string>,
+  bookMetaMap: Map<string, BookMeta>,
+  scopeOf?: EditionScope<T>,
+): boolean {
+  return (
+    keys.size > 0 &&
+    powerEntryEdition(entry, bookMetaMap) === "ultimate" &&
+    keys.has(pairingKey(entry, scopeOf))
+  );
+}
+
+/**
+ * A checker for one entry type: is an Ultimate entry replaced by a Polished
+ * rework? Built once per list or page from every entry of that type.
+ */
+export function supersededByPolishedChecker<T extends EditionEntry>(
+  entries: Iterable<T>,
+  bookMetaMap: Map<string, BookMeta>,
+  scopeOf?: EditionScope<T>,
+): (entry: T) => boolean {
+  const keys = buildSupersededByPolishedKeys(entries, bookMetaMap, scopeOf);
+  return (entry) => isSupersededByPolished(entry, keys, bookMetaMap, scopeOf);
+}
+
+/** Ids of the Ultimate entries that a Polished rework replaces. */
+export function supersededIdsByPolished<T extends EditionEntry>(
+  entries: Iterable<T>,
+  bookMetaMap: Map<string, BookMeta>,
+  scopeOf?: EditionScope<T>,
+): Set<string> {
+  const all = Array.from(entries);
+  const isSuperseded = supersededByPolishedChecker(all, bookMetaMap, scopeOf);
+  return new Set(all.filter(isSuperseded).map((entry) => entry.id));
 }
 
 /** Look up the edition data that `buildEditionInfo` built for one entry. */
@@ -317,7 +460,8 @@ export type TalentEditionIndex = {
   sphereKeys: Set<string>;
 };
 
-const talentScope: EditionScope<TalentEntry> = (talent) =>
+/** A talent pairs within its canonical sphere. */
+export const TALENT_SCOPE: EditionScope<TalentEntry> = (talent) =>
   canonicalSphereId(talent.sphere, talent.canonicalSphere);
 
 /** Build once per `getStaticPaths()`; each talent route then looks itself up. */
@@ -329,7 +473,7 @@ export function buildTalentEditionIndex(
   const sphereList = Array.from(spheres);
   return {
     bookMetaMap,
-    talents: indexPowerEditions(talents, bookMetaMap, talentScope),
+    talents: indexPowerEditions(talents, bookMetaMap, TALENT_SCOPE),
     spheres: indexPowerEditions(sphereList, bookMetaMap),
     sphereKeys: new Set(
       sphereList.map((sphere) => systemIdKey(sphere.system, sphere.id)),
@@ -345,10 +489,10 @@ export function buildTalentEditionIndex(
 function counterpartSphereId(
   other: TalentEntry,
   route: SphereEntry,
-  currentEdition: PowerEdition,
+  edition: PowerEdition,
   index: TalentEditionIndex,
 ): string | undefined {
-  const matched = findEditionEntry(route, currentEdition, index.spheres)?.entry;
+  const matched = findEditionEntry(route, edition, index.spheres);
   const candidates = [matched?.id, other.sphere];
   return candidates.find(
     (sphereId): sphereId is string =>
@@ -366,21 +510,23 @@ export function talentEditionInfo(
 ): EditionInfo | undefined {
   const currentEdition = powerEntryEdition(talent, index.bookMetaMap);
   if (!currentEdition) return undefined;
-  const found = findEditionEntry(
-    talent,
-    currentEdition,
-    index.talents,
-    talentScope,
-  );
-  const sphereId =
-    found && counterpartSphereId(found.entry, route, currentEdition, index);
-  if (!found || !sphereId) return { currentEdition };
-  return {
-    currentEdition,
-    counterpart: {
-      edition: found.edition,
-      label: EDITIONS[found.edition].label,
-      href: talentHref(found.entry, sphereId),
-    },
-  };
+  const counterparts = otherEditions(currentEdition).flatMap((edition) => {
+    const other = findEditionEntry(
+      talent,
+      edition,
+      index.talents,
+      TALENT_SCOPE,
+    );
+    const sphereId = other && counterpartSphereId(other, route, edition, index);
+    return other && sphereId
+      ? [
+          {
+            edition,
+            label: EDITIONS[edition].label,
+            href: talentHref(other, sphereId),
+          },
+        ]
+      : [];
+  });
+  return makeEditionInfo(currentEdition, counterparts);
 }

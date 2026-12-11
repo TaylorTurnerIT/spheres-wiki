@@ -36,7 +36,7 @@ export async function getStaticPaths() {
     }));
 }
 
-const { article, collEntry, book, articleEdition, counterpart, magicItems } =
+const { article, collEntry, book, edition, magicItems } =
   Astro.props as Props;
 const { Content, headings } = await render(collEntry);
 const { bookMetaMap } = await resolveEntries();
@@ -50,8 +50,7 @@ const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
 <ArticlePage
   article={article}
   book={book}
-  articleEdition={articleEdition}
-  counterpart={counterpart}
+  edition={edition}
   headings={tocHeadings}
   canonicalPath={canonicalAlias}
   noindex={Boolean(canonicalAlias)}
@@ -61,7 +60,7 @@ const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
     <MagicItemArticleCatalog
       items={magicItems}
       bookMetaMap={bookMetaMap}
-      articleEdition={articleEdition}
+      articleEdition={edition?.currentEdition}
       takenIds={headings.map((heading) => heading.slug)}
     />
   )}

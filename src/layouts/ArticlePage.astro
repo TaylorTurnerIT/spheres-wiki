@@ -8,20 +8,19 @@ import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
-import type { EditionCounterpart } from "@/lib/editionCounterparts";
+import type { EditionInfo } from "@/lib/editionCounterparts";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
-import type { ArticleEntry, BookMeta, PowerEdition } from "@/lib/types";
+import type { ArticleEntry, BookMeta } from "@/lib/types";
 
 interface Props {
   article: ArticleEntry;
   book?: BookMeta;
-  articleEdition?: PowerEdition;
-  counterpart?: EditionCounterpart;
+  edition?: EditionInfo;
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;
@@ -32,8 +31,7 @@ interface Props {
 const {
   article,
   book,
-  articleEdition,
-  counterpart,
+  edition,
   description,
   canonicalPath,
   noindex = false,
@@ -78,9 +76,7 @@ const pageDescription =
 
     <h1 class="page-title">{article.name}</h1>
 
-    {articleEdition && counterpart && (
-      <EditionSwitcher current={articleEdition} counterpart={counterpart} label="Article edition" />
-    )}
+    {edition && <EditionSwitcher edition={edition} label="Article edition" />}
   </div>
 
   <PagefindMetadata

@@ -17,9 +17,11 @@ interface Props {
   bookMetaMap?: Map<string, BookMeta>;
   /** Optional book map used only for preference provenance when source labels are hidden */
   provenanceBooks?: Map<string, BookMeta>;
+  /** Ids of Ultimate classes that a Polished rework replaces */
+  supersededIds?: ReadonlySet<string>;
 }
 
-const { system, classes, bookMetaMap, provenanceBooks } = Astro.props;
+const { system, classes, bookMetaMap, provenanceBooks, supersededIds } = Astro.props;
 const effectiveBooks = bookMetaMap ?? provenanceBooks;
 
 function bookTitle(sourceBook: string): string | undefined {
@@ -33,6 +35,7 @@ const items = classes.map((c) => {
       effectiveBooks?.get(c.sourceBook),
       c.edition,
       c.system,
+      { supersededByPolished: supersededIds?.has(c.id) ?? false },
     ),
   );
   return {

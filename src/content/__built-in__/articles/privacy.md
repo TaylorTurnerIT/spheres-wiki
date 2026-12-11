@@ -7,7 +7,7 @@ tags: []
 
 <div class="article-content">
 
-Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-12-10.
+Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-12-11.
 
 ### Browser Storage
 
@@ -38,7 +38,7 @@ This site writes small values to your browser's local and session storage to rem
     <tr>
       <td><code>pref:power-edition</code></td>
       <td>localStorage</td>
-      <td>Set to <code>original</code> to show Original Spheres of Power rules and hide Ultimate Power entries (removed for the default mutually exclusive Ultimate mode, which hides Original Power entries)</td>
+      <td>Set to <code>ultimate</code> to show Ultimate Spheres of Power without the Diamond-Polished reworks, or <code>original</code> to show Original Spheres of Power rules and hide Ultimate and Polished Power entries (removed for the default Polished mode, which shows Ultimate plus the Polished reworks and hides Original Power entries)</td>
       <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>

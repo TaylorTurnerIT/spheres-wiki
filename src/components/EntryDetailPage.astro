@@ -12,7 +12,7 @@ import TagBadge from "@/components/TagBadge.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
-import type { EditionCounterpart } from "@/lib/editionCounterparts";
+import type { EditionInfo } from "@/lib/editionCounterparts";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
@@ -36,8 +36,8 @@ interface Props {
   sourceBook?: BookMeta;
   /** Optional per-entry edition override (falls back to sourceBook.edition) */
   entryEdition?: PowerEdition;
-  /** The same entry in the other Power edition; adds the edition switcher */
-  counterpart?: EditionCounterpart;
+  /** Power edition data; adds the edition switcher or Polished callout */
+  edition?: EditionInfo;
   Content?: any;
   /** data-pagefind-filter values, e.g. ["type:talent", "system:Spheres of Power"] */
   pagefindFilters?: string[];
@@ -58,7 +58,7 @@ const {
   bookMetaMap,
   sourceBook,
   entryEdition,
-  counterpart,
+  edition,
   Content,
   pagefindFilters = [],
   pagefindMeta = {},
@@ -94,9 +94,7 @@ const hasSourceBook = isDisplayableSourceBook(sourceBook);
         {tagIds.map(tagId => <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />)}
       </div>
       <slot name="after-meta" />
-      {entryEdition && counterpart && (
-        <EditionSwitcher current={entryEdition} counterpart={counterpart} label="Entry edition" />
-      )}
+      {edition && <EditionSwitcher edition={edition} label="Entry edition" />}
       <hr class="page-title-rule" />
 
       {prerequisites && (

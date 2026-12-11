@@ -63,7 +63,7 @@ export function canonicalSphereId(
   sphereId: string,
   canonical?: string,
 ): string {
-  return canonical || sphereId.replace(/-sop(?:-\d+)?$/, "");
+  return canonical || sphereId.replace(/-(?:sop|usop)(?:-\d+)?$/, "");
 }
 
 /**
@@ -126,7 +126,10 @@ function recordEdition<T extends IdentityEntry>(
 function editionRank<T extends IdentityEntry>(
   record: IdentityRecord<T>,
 ): number {
-  return recordEdition(record) === "original" ? 1 : 0;
+  const edition = recordEdition(record);
+  if (edition === "polished") return 0;
+  if (edition === "original") return 2;
+  return 1;
 }
 
 /** Compare records chronologically by publishedDate, then sourceBook and sourceIndex. */
@@ -172,27 +175,60 @@ function nextAvailableId(
   return candidate;
 }
 
+type RecordPredicate = (record: AssignedIdentityRecord) => boolean;
+
+/**
+ * Candidate predicates by edition, most specific first. A Polished entry
+ * falls back to Ultimate, so rework entries keep binding to unchanged Ultimate
+ * spheres and classes. Ultimate never falls back to Polished. An edition-neutral
+ * entry stays with its own book, then neutral records, then Ultimate, so
+ * third-party supplements keep their USoP-era parents.
+ */
+function relatedPredicates(
+  sourceBook: string,
+  edition: PowerEdition | undefined,
+): RecordPredicate[] {
+  const sameBook: RecordPredicate = (r) => r.sourceBook === sourceBook;
+  const inEdition = (wanted: PowerEdition | undefined): RecordPredicate => {
+    return (r) => recordEdition(r) === wanted;
+  };
+  const sameBookIn = (wanted: PowerEdition | undefined): RecordPredicate => {
+    return (r) => sameBook(r) && recordEdition(r) === wanted;
+  };
+  if (edition === "polished") {
+    return [
+      sameBookIn("polished"),
+      inEdition("polished"),
+      sameBookIn("ultimate"),
+      inEdition("ultimate"),
+      sameBookIn(undefined),
+      inEdition(undefined),
+      sameBook,
+    ];
+  }
+  if (edition === "ultimate" || edition === "original") {
+    return [
+      sameBookIn(edition),
+      inEdition(edition),
+      sameBookIn(undefined),
+      inEdition(undefined),
+      sameBook,
+    ];
+  }
+  return [
+    sameBookIn(undefined),
+    sameBook,
+    inEdition(undefined),
+    inEdition("ultimate"),
+  ];
+}
+
 function pickRelatedRecord(
   candidates: AssignedIdentityRecord[],
   sourceBook: string,
   edition: PowerEdition | undefined,
 ): AssignedIdentityRecord {
-  const predicates: Array<(record: AssignedIdentityRecord) => boolean> =
-    edition !== undefined
-      ? [
-          (r) => r.sourceBook === sourceBook && recordEdition(r) === edition,
-          (r) => recordEdition(r) === edition,
-          (r) => r.sourceBook === sourceBook && recordEdition(r) === undefined,
-          (r) => recordEdition(r) === undefined,
-          (r) => r.sourceBook === sourceBook,
-        ]
-      : [
-          (r) => r.sourceBook === sourceBook && recordEdition(r) === undefined,
-          (r) => r.sourceBook === sourceBook,
-          (r) => recordEdition(r) === undefined,
-        ];
-
-  for (const matches of predicates) {
+  for (const matches of relatedPredicates(sourceBook, edition)) {
     const match = candidates.find(matches);
     if (match) return match;
   }

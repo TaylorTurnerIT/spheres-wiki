@@ -7,17 +7,23 @@ import { buildArticleEditionCounterparts } from "../../src/lib/articleRoutes";
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
+  buildSupersededByPolishedKeys,
   buildTalentEditionIndex,
   CLASS_PAIRING,
   CLASS_TRAIT_PAIRING,
   counterpartOptions,
   editionCacheKey,
+  editionMismatchNotices,
   featPairing,
   getEditionInfo,
   indexPowerEditions,
+  makeEditionInfo,
   powerEntryEdition,
   preferredEditionEntry,
   SPHERE_PAIRING,
+  supersededByPolishedChecker,
+  supersededIdsByPolished,
+  TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
 } from "../../src/lib/editionCounterparts";
@@ -49,6 +55,7 @@ function book(slug: string, edition?: BookMeta["edition"]): BookMeta {
 
 const books = new Map<string, BookMeta>(
   [
+    book("diamond-polished-dark", "polished"),
     book("ultimate-spheres-of-power", "ultimate"),
     book("spheres-of-power", "original"),
     book("supplement"),
@@ -58,6 +65,7 @@ const books = new Map<string, BookMeta>(
 
 const ULT = "ultimate-spheres-of-power";
 const ORIG = "spheres-of-power";
+const POL = "diamond-polished-dark";
 
 const sphere = (id: string, over: Partial<SphereEntry> = {}): SphereEntry =>
   ({
@@ -180,22 +188,20 @@ describe("buildEditionInfo — spheres and classes", () => {
       books,
       SPHERE_PAIRING,
     );
-    expect(info.get("power:fate")).toEqual({
+    expect(info.get("power:fate")).toMatchObject({
       currentEdition: "ultimate",
-      counterpart: {
-        edition: "original",
-        label: "Original",
-        href: "/power/fate-sop/",
-      },
+      counterparts: [
+        { edition: "original", label: "Original", href: "/power/fate-sop/" },
+      ],
+      hasPolishedCounterpart: false,
     });
-    expect(info.get("power:fate-sop")?.counterpart).toEqual({
-      edition: "ultimate",
-      label: "Ultimate",
-      href: "/power/fate/",
-    });
-    expect(info.get("power:lonely")).toEqual({
+    expect(info.get("power:fate-sop")?.counterparts).toEqual([
+      { edition: "ultimate", label: "Ultimate", href: "/power/fate/" },
+    ]);
+    expect(info.get("power:lonely")).toMatchObject({
       currentEdition: "ultimate",
-      counterpart: undefined,
+      counterparts: [],
+      options: [{ edition: "ultimate", label: "Ultimate" }],
     });
   });
 
@@ -231,12 +237,12 @@ describe("buildEditionInfo — spheres and classes", () => {
       CLASS_PAIRING,
     );
     expect(
-      getEditionInfo(info, { system: "power", id: "shifter" })?.counterpart
+      getEditionInfo(info, { system: "power", id: "shifter" })?.counterparts[0]
         ?.href,
     ).toBe("/power/classes/shifter-sop/");
     expect(
-      getEditionInfo(info, { system: "power", id: "shifter-sop" })?.counterpart
-        ?.href,
+      getEditionInfo(info, { system: "power", id: "shifter-sop" })
+        ?.counterparts[0]?.href,
     ).toBe("/power/classes/shifter/");
   });
 });
@@ -278,13 +284,13 @@ describe("buildEditionInfo — scoped by parent", () => {
       books,
       CLASS_TRAIT_PAIRING,
     );
-    expect(info.get("power:rage")?.counterpart?.href).toBe(
+    expect(info.get("power:rage")?.counterparts[0]?.href).toBe(
       "/power/classes/shifter-sop/traits/rage-sop/",
     );
-    expect(info.get("power:rage-sop")?.counterpart?.href).toBe(
+    expect(info.get("power:rage-sop")?.counterparts[0]?.href).toBe(
       "/power/classes/shifter/traits/rage/",
     );
-    expect(info.get("power:rage-sop-2")?.counterpart).toBeUndefined();
+    expect(info.get("power:rage-sop-2")?.counterparts ?? []).toEqual([]);
   });
 
   it("falls back to the -sop suffix when no canonical class name is recorded", () => {
@@ -302,7 +308,7 @@ describe("buildEditionInfo — scoped by parent", () => {
       books,
       CLASS_TRAIT_PAIRING,
     );
-    expect(info.get("power:rage")?.counterpart?.href).toBe(
+    expect(info.get("power:rage")?.counterparts[0]?.href).toBe(
       "/power/classes/shifter-sop/traits/rage-sop/",
     );
   });
@@ -335,10 +341,10 @@ describe("buildEditionInfo — scoped by parent", () => {
       books,
       ARCHETYPE_PAIRING,
     );
-    expect(info.get("power:spheres-fighter")?.counterpart?.href).toBe(
+    expect(info.get("power:spheres-fighter")?.counterparts[0]?.href).toBe(
       "/power/classes/fighter/spheres-fighter-sop/",
     );
-    expect(info.get("power:spheres-rogue")?.counterpart).toBeUndefined();
+    expect(info.get("power:spheres-rogue")?.counterparts ?? []).toEqual([]);
   });
 });
 
@@ -364,10 +370,10 @@ describe("featPairing", () => {
       books,
       featPairing(tagMap),
     );
-    const counterpart = info.get("power:lucky")?.counterpart;
+    const counterpart = info.get("power:lucky")?.counterparts[0];
     expect(counterpart?.edition).toBe("original");
     expect(counterpart?.href).toMatch(/^\/power\/feats\/[^/]+\/lucky-sop\/$/);
-    expect(info.get("power:lucky-sop")?.counterpart?.href).toMatch(
+    expect(info.get("power:lucky-sop")?.counterparts[0]?.href).toMatch(
       /^\/power\/feats\/[^/]+\/lucky\/$/,
     );
   });
@@ -400,24 +406,26 @@ describe("talentEditionInfo", () => {
   };
 
   it("pairs a talent with its other-edition talent on the matching sphere", () => {
-    expect(talentEditionInfo(talents[0], route("fate"), index)).toEqual({
+    expect(talentEditionInfo(talents[0], route("fate"), index)).toMatchObject({
       currentEdition: "ultimate",
-      counterpart: {
-        edition: "original",
-        label: "Original",
-        href: "/power/fate-sop/curse-sop/",
-      },
+      counterparts: [
+        {
+          edition: "original",
+          label: "Original",
+          href: "/power/fate-sop/curse-sop/",
+        },
+      ],
     });
     expect(
-      talentEditionInfo(talents[1], route("fate-sop"), index)?.counterpart
+      talentEditionInfo(talents[1], route("fate-sop"), index)?.counterparts[0]
         ?.href,
     ).toBe("/power/fate/curse/");
   });
 
   it("never pairs across spheres", () => {
     expect(
-      talentEditionInfo(talents[2], route("war"), index)?.counterpart,
-    ).toBeUndefined();
+      talentEditionInfo(talents[2], route("war"), index)?.counterparts,
+    ).toEqual([]);
   });
 
   it("keeps a dual-sphere route on the matching sphere of the counterpart", () => {
@@ -433,12 +441,12 @@ describe("talentEditionInfo", () => {
     ];
     const dualIndex = buildTalentEditionIndex(dualTalents, spheres, books);
     expect(
-      talentEditionInfo(dualTalents[0], route("war"), dualIndex)?.counterpart
-        ?.href,
+      talentEditionInfo(dualTalents[0], route("war"), dualIndex)
+        ?.counterparts[0]?.href,
     ).toBe("/power/war-sop/bridge-sop/");
     expect(
       talentEditionInfo(dualTalents[1], route("war-sop"), dualIndex)
-        ?.counterpart?.href,
+        ?.counterparts[0]?.href,
     ).toBe("/power/war/bridge/");
   });
 
@@ -455,7 +463,7 @@ describe("talentEditionInfo", () => {
     ];
     const anyIndex = buildTalentEditionIndex(anyTalents, spheres, books);
     expect(
-      talentEditionInfo(anyTalents[0], route("war"), anyIndex)?.counterpart
+      talentEditionInfo(anyTalents[0], route("war"), anyIndex)?.counterparts[0]
         ?.href,
     ).toBe("/power/war-sop/echo-sop/");
   });
@@ -472,7 +480,8 @@ describe("talentEditionInfo", () => {
     ];
     const mixedIndex = buildTalentEditionIndex(mixed, spheres, books);
     expect(
-      talentEditionInfo(mixed[0], route("war"), mixedIndex)?.counterpart?.href,
+      talentEditionInfo(mixed[0], route("war"), mixedIndex)?.counterparts[0]
+        ?.href,
     ).toBe("/power/fate-sop/echo-sop/");
   });
 
@@ -487,9 +496,9 @@ describe("talentEditionInfo", () => {
       }),
     ];
     const orphanIndex = buildTalentEditionIndex(orphan, spheres, books);
-    expect(talentEditionInfo(orphan[0], route("fate"), orphanIndex)).toEqual({
-      currentEdition: "ultimate",
-    });
+    expect(
+      talentEditionInfo(orphan[0], route("fate"), orphanIndex),
+    ).toMatchObject({ currentEdition: "ultimate", counterparts: [] });
   });
 
   it("has no info for a talent without a Power edition", () => {
@@ -528,55 +537,77 @@ describe("buildArticleEditionCounterparts", () => {
       ],
       books,
     );
-    expect(info.get("power:using-spheres-of-power")?.counterpart?.href).toBe(
-      "/power/articles/using-spheres-of-power-sop/",
-    );
     expect(
-      info.get("power:using-spheres-of-power-sop")?.counterpart?.href,
+      info.get("power:using-spheres-of-power")?.counterparts[0]?.href,
+    ).toBe("/power/articles/using-spheres-of-power-sop/");
+    expect(
+      info.get("power:using-spheres-of-power-sop")?.counterparts[0]?.href,
     ).toBe("/power/using-spheres-of-power/");
-    expect(info.get("power:how-to-build-spherecaster")?.counterpart?.href).toBe(
-      "/power/articles/how-to-build-spherecaster-sop/",
-    );
     expect(
-      info.get("power:how-to-build-spherecaster-sop")?.counterpart?.href,
+      info.get("power:how-to-build-spherecaster")?.counterparts[0]?.href,
+    ).toBe("/power/articles/how-to-build-spherecaster-sop/");
+    expect(
+      info.get("power:how-to-build-spherecaster-sop")?.counterparts[0]?.href,
     ).toBe("/power/how-to-build-spherecaster/");
     expect(info.size).toBe(4);
   });
 });
 
 describe("counterpartOptions and editionCacheKey", () => {
-  const counterpart = {
+  const original = {
     edition: "original" as const,
     label: "Original",
     href: "/x/",
   };
+  const ultimateCp = {
+    edition: "ultimate" as const,
+    label: "Ultimate",
+    href: "/y/",
+  };
+  const polishedCp = {
+    edition: "polished" as const,
+    label: "Polished",
+    href: "/z/",
+  };
 
-  it("orders pills Ultimate then Original with the current one unlinked", () => {
-    expect(counterpartOptions("ultimate", counterpart)).toEqual([
+  it("orders pills Polished, Ultimate, Original with the current one unlinked", () => {
+    expect(counterpartOptions("ultimate", [original])).toEqual([
       { edition: "ultimate", label: "Ultimate" },
       { edition: "original", label: "Original", href: "/x/" },
     ]);
-    expect(
-      counterpartOptions("original", {
-        edition: "ultimate",
-        label: "Ultimate",
-        href: "/y/",
-      }),
-    ).toEqual([
+    expect(counterpartOptions("original", [ultimateCp])).toEqual([
       { edition: "ultimate", label: "Ultimate", href: "/y/" },
       { edition: "original", label: "Original" },
     ]);
+    expect(counterpartOptions("ultimate", [original, polishedCp])).toEqual([
+      { edition: "polished", label: "Polished", href: "/z/" },
+      { edition: "ultimate", label: "Ultimate" },
+      { edition: "original", label: "Original", href: "/x/" },
+    ]);
   });
 
-  it("adds the counterpart route to the cache key", () => {
-    expect(editionCacheKey({ digest: "d" }, counterpart)).toEqual({
+  it("lists only the editions that exist", () => {
+    expect(counterpartOptions("polished", [ultimateCp])).toEqual([
+      { edition: "polished", label: "Polished" },
+      { edition: "ultimate", label: "Ultimate", href: "/y/" },
+    ]);
+    expect(counterpartOptions("polished", [])).toEqual([
+      { edition: "polished", label: "Polished" },
+    ]);
+  });
+
+  it("adds every counterpart route to the cache key", () => {
+    expect(editionCacheKey({ digest: "d" }, [original])).toEqual({
       cacheKey: "d:/x/",
+    });
+    expect(editionCacheKey({ digest: "d" }, [polishedCp, original])).toEqual({
+      cacheKey: "d:/z/:/x/",
     });
     expect(editionCacheKey({ digest: "d" }, undefined)).toEqual({
       cacheKey: "d",
     });
-    expect(editionCacheKey(undefined, counterpart)).toEqual({});
-    expect(editionCacheKey({}, counterpart)).toEqual({});
+    expect(editionCacheKey(undefined, [original])).toEqual({});
+    expect(editionCacheKey({}, [original])).toEqual({});
   });
 });
 
@@ -602,14 +633,21 @@ describe("editionLinks", () => {
 });
 
 describe("EditionSwitcher contract", () => {
-  it("accepts a two-edition counterpart or an ordered options list", () => {
-    const source = readFileSync(
-      path.resolve(process.cwd(), "src/components/EditionSwitcher.astro"),
-      "utf8",
-    );
-    expect(source).toContain("counterpart?: EditionCounterpart");
-    expect(source).toContain("options?: EditionOption[]");
-    expect(source).toContain("options ??");
+  const source = readFileSync(
+    path.resolve(process.cwd(), "src/components/EditionSwitcher.astro"),
+    "utf8",
+  );
+
+  it("takes one EditionInfo and renders pills from its options", () => {
+    expect(source).toContain("edition: EditionInfo");
+    expect(source).toContain("edition.options");
+    expect(source).toContain("pills.length > 1");
+  });
+
+  it("shows the Polished callout even without a counterpart", () => {
+    expect(source).toContain('current === "polished"');
+    expect(source).toContain("/power/articles/using-polished-spheres/");
+    expect(source).toContain("article-edition-polished");
   });
 });
 
@@ -757,21 +795,176 @@ describe("V67 — canonicalClassName from real resolved content", () => {
 
   it("pairs the real traits across editions in both directions", () => {
     const { original, ultimate, info } = resolveShifterTraits();
-    expect(info.get(`power:${ultimate.id}`)?.counterpart?.href).toContain(
+    expect(info.get(`power:${ultimate.id}`)?.counterparts[0]?.href).toContain(
       `/traits/${original.id}/`,
     );
-    expect(info.get(`power:${original.id}`)?.counterpart?.href).toContain(
+    expect(info.get(`power:${original.id}`)?.counterparts[0]?.href).toContain(
       `/traits/${ultimate.id}/`,
     );
   });
 
   it("pairs the real Shifter classes across editions in both directions", () => {
     const { classInfo } = resolveShifterTraits();
-    expect(classInfo.get("power:shifter")?.counterpart?.href).toBe(
+    expect(classInfo.get("power:shifter")?.counterparts[0]?.href).toBe(
       "/power/classes/shifter-sop/",
     );
-    expect(classInfo.get("power:shifter-sop")?.counterpart?.href).toBe(
+    expect(classInfo.get("power:shifter-sop")?.counterparts[0]?.href).toBe(
       "/power/classes/shifter/",
     );
+  });
+});
+
+describe("Polished edition pairing", () => {
+  const polishedDark = sphere("dark", { sourceBook: POL });
+  const ultimateDark = sphere("dark-usop", {
+    canonicalId: "dark",
+    sourceBook: ULT,
+  });
+  const originalDark = sphere("dark-sop", {
+    canonicalId: "dark",
+    sourceBook: ORIG,
+  });
+  const light = sphere("light");
+  const all = [polishedDark, ultimateDark, originalDark, light];
+
+  it("pairs one sphere across all three editions in switcher order", () => {
+    const info = buildEditionInfo(all, books, SPHERE_PAIRING);
+    expect(info.get("power:dark")).toMatchObject({
+      currentEdition: "polished",
+      hasPolishedCounterpart: false,
+      counterparts: [
+        { edition: "ultimate", href: "/power/dark-usop/" },
+        { edition: "original", href: "/power/dark-sop/" },
+      ],
+      options: [
+        { edition: "polished", label: "Polished" },
+        { edition: "ultimate", label: "Ultimate", href: "/power/dark-usop/" },
+        { edition: "original", label: "Original", href: "/power/dark-sop/" },
+      ],
+    });
+    expect(info.get("power:dark-usop")).toMatchObject({
+      currentEdition: "ultimate",
+      hasPolishedCounterpart: true,
+      counterparts: [
+        { edition: "polished", href: "/power/dark/" },
+        { edition: "original", href: "/power/dark-sop/" },
+      ],
+    });
+    expect(
+      info.get("power:dark-sop")?.counterparts.map((c) => c.edition),
+    ).toEqual(["polished", "ultimate"]);
+  });
+
+  it("leaves an unreworked Ultimate sphere with its old pair only", () => {
+    const info = buildEditionInfo(all, books, SPHERE_PAIRING);
+    expect(info.get("power:light")).toMatchObject({
+      currentEdition: "ultimate",
+      hasPolishedCounterpart: false,
+      counterparts: [],
+    });
+  });
+
+  it("marks only Ultimate entries that have a Polished rework as superseded", () => {
+    const isSuperseded = supersededByPolishedChecker(all, books);
+    expect(isSuperseded(ultimateDark)).toBe(true);
+    expect(isSuperseded(light)).toBe(false);
+    expect(isSuperseded(polishedDark)).toBe(false);
+    expect(isSuperseded(originalDark)).toBe(false);
+    expect([...supersededIdsByPolished(all, books)]).toEqual(["dark-usop"]);
+  });
+
+  it("indexes Polished pairing keys by parent scope and canonical id", () => {
+    const keys = buildSupersededByPolishedKeys(all, books);
+    expect([...keys]).toEqual(["dark"]);
+    const scoped = buildSupersededByPolishedKeys(
+      [talent("shadow-step", { sphere: "dark", sourceBook: POL })],
+      books,
+      TALENT_SCOPE,
+    );
+    expect([...scoped]).toEqual(["dark/shadow-step"]);
+  });
+
+  it("keeps superseded checks inside the parent scope", () => {
+    const polishedTalent = talent("shadow-step", {
+      sphere: "dark",
+      sourceBook: POL,
+    });
+    const ultimateTalent = talent("shadow-step-usop", {
+      sphere: "dark-usop",
+      canonicalSphere: "dark",
+      canonicalId: "shadow-step",
+      sourceBook: ULT,
+    });
+    const otherSphere = talent("shadow-step-light", {
+      sphere: "light",
+      canonicalId: "shadow-step",
+      sourceBook: ULT,
+    });
+    const isSuperseded = supersededByPolishedChecker(
+      [polishedTalent, ultimateTalent, otherSphere],
+      books,
+      TALENT_SCOPE,
+    );
+    expect(isSuperseded(ultimateTalent)).toBe(true);
+    expect(isSuperseded(otherSphere)).toBe(false);
+  });
+
+  it("is never superseded without a Polished entry", () => {
+    expect(
+      supersededIdsByPolished([ultimateDark, originalDark], books).size,
+    ).toBe(0);
+  });
+});
+
+describe("editionMismatchNotices", () => {
+  const cp = (edition: "polished" | "ultimate" | "original") => ({
+    edition,
+    label: edition,
+    href: `/${edition}/`,
+  });
+  const info = (
+    current: "polished" | "ultimate" | "original",
+    others: Array<"polished" | "ultimate" | "original">,
+  ) =>
+    makeEditionInfo(
+      current,
+      others.map((e) => cp(e)),
+    );
+  const summary = (i: ReturnType<typeof info>) =>
+    editionMismatchNotices(i).map((n) => `${n.mode}->${n.target.edition}`);
+
+  it("offers every other edition from a Polished page that has all three", () => {
+    expect(summary(info("polished", ["ultimate", "original"]))).toEqual([
+      "ultimate->ultimate",
+      "original->original",
+    ]);
+  });
+
+  it("omits a mode whose edition does not exist", () => {
+    expect(summary(info("polished", ["ultimate"]))).toEqual([
+      "ultimate->ultimate",
+    ]);
+    expect(summary(info("polished", []))).toEqual([]);
+  });
+
+  it("offers Original from an Ultimate page, and Polished only when it exists", () => {
+    expect(summary(info("ultimate", ["original"]))).toEqual([
+      "original->original",
+    ]);
+    expect(summary(info("ultimate", ["polished", "original"]))).toEqual([
+      "polished->polished",
+      "original->original",
+    ]);
+  });
+
+  it("falls back to Ultimate for Polished mode on an Original page", () => {
+    expect(summary(info("original", ["ultimate"]))).toEqual([
+      "polished->ultimate",
+      "ultimate->ultimate",
+    ]);
+    expect(summary(info("original", ["polished", "ultimate"]))).toEqual([
+      "polished->polished",
+      "ultimate->ultimate",
+    ]);
   });
 });

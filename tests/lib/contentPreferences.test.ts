@@ -10,6 +10,8 @@ import {
   classifyChildCardProvenance,
   classifyEntryProvenance,
   compactProvenance,
+  DEFAULT_POWER_EDITION,
+  DRS_PUBLISHER_SLUG,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
   normalizeContentScale,
@@ -667,5 +669,164 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(privacy).not.toContain("pref:*-third-party");
     expect(privacy).not.toContain("pref:*-polished");
     expect(privacy).not.toContain("pref:power-original");
+  });
+});
+
+describe("Polished default Power edition", () => {
+  afterEach(() => {
+    localStorage.clear();
+    document.body.innerHTML = "";
+  });
+
+  const prefs = (
+    powerEdition: PowerEdition,
+    hiddenPublishers: string[] = [],
+  ) => ({ ...buildDefaultPreferences(), powerEdition, hiddenPublishers });
+
+  const visible = (token: string, p: ReturnType<typeof prefs>) =>
+    isEntryVisibleForPreferences("power", token, p);
+
+  it("defaults to Polished without active exclusions", () => {
+    expect(DEFAULT_POWER_EDITION).toBe("polished");
+    expect(buildDefaultPreferences().powerEdition).toBe("polished");
+    expect(hasActivePreferenceExclusions(buildDefaultPreferences())).toBe(
+      false,
+    );
+    expect(hasActivePreferenceExclusions(prefs("ultimate"))).toBe(true);
+    expect(hasActivePreferenceExclusions(prefs("original"))).toBe(true);
+  });
+
+  it.each([
+    ["polished", "edition:polished", true],
+    ["polished", "edition:ultimate", true],
+    ["polished", "edition:original", false],
+    ["polished", "original", false],
+    ["ultimate", "edition:polished", false],
+    ["ultimate", "edition:ultimate", true],
+    ["ultimate", "edition:original", false],
+    ["original", "edition:polished", false],
+    ["original", "edition:ultimate", false],
+    ["original", "edition:original", true],
+    ["original", "original", true],
+  ] as const)("%s mode: %s visible = %s", (mode, token, expected) => {
+    expect(visible(`pub:drop-dead-studios ${token}`, prefs(mode))).toBe(
+      expected,
+    );
+  });
+
+  it("hides superseded Ultimate entries only in Polished mode", () => {
+    const token = "pub:drop-dead-studios edition:ultimate superseded:polished";
+    expect(visible(token, prefs("polished"))).toBe(false);
+    expect(visible(token, prefs("ultimate"))).toBe(true);
+    // Original mode hides the Ultimate edition token itself.
+    expect(visible(token, prefs("original"))).toBe(false);
+  });
+
+  it("restores plain Ultimate entries when the Polished publisher is hidden", () => {
+    const hidden = prefs("polished", [DRS_PUBLISHER_SLUG]);
+    expect(
+      visible(
+        "pub:drop-dead-studios edition:ultimate superseded:polished",
+        hidden,
+      ),
+    ).toBe(true);
+    expect(visible(`pub:${DRS_PUBLISHER_SLUG} edition:polished`, hidden)).toBe(
+      false,
+    );
+  });
+
+  it("ignores edition tokens for non-Power systems", () => {
+    for (const mode of ["polished", "ultimate", "original"] as const) {
+      expect(
+        isEntryVisibleForPreferences(
+          "might",
+          "pub:x edition:polished superseded:polished edition:original",
+          prefs(mode),
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it("emits superseded:polished only when requested", () => {
+    const book = {
+      slug: "ultimate-spheres-of-power",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2019-01-01",
+      edition: "ultimate" as const,
+    };
+    expect(classifyEntryProvenance(book, undefined, "power")).toBe(
+      "pub:drop-dead-studios edition:ultimate",
+    );
+    expect(
+      classifyEntryProvenance(book, undefined, "power", {
+        supersededByPolished: true,
+      }),
+    ).toBe("pub:drop-dead-studios edition:ultimate superseded:polished");
+    expect(
+      classifyChildCardProvenance(book, undefined, "power", "ultimate", true),
+    ).toBe("pub:drop-dead-studios superseded:polished");
+  });
+
+  it("saves non-default editions, removes the key for Polished, and round-trips", () => {
+    savePreferences(prefs("ultimate"), localStorage);
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBe("ultimate");
+    expect(readPreferences(localStorage).powerEdition).toBe("ultimate");
+
+    savePreferences(prefs("original"), localStorage);
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBe("original");
+    expect(readPreferences(localStorage).powerEdition).toBe("original");
+
+    savePreferences(prefs("polished"), localStorage);
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
+    expect(readPreferences(localStorage).powerEdition).toBe("polished");
+  });
+
+  it("ignores an unknown stored edition and keeps the legacy Original migration", () => {
+    localStorage.setItem(PREF_KEYS.powerEdition, "bogus");
+    expect(readPreferences(localStorage).powerEdition).toBe("polished");
+    localStorage.clear();
+    localStorage.setItem("pref:power-original", "true");
+    expect(readPreferences(localStorage).powerEdition).toBe("original");
+  });
+
+  it("hides cards by edition and superseded tokens in DOM lists across all three modes", () => {
+    document.body.innerHTML = `
+      <div class="section-block">
+        <div class="entry-card-block" id="pol" data-pref-system="power" data-pref-provenance="pub:diamond-recreational-studios edition:polished"></div>
+        <div class="entry-card-block" id="ult" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate"></div>
+        <div class="entry-card-block" id="sup" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate superseded:polished"></div>
+        <div class="entry-card-block" id="orig" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original"></div>
+      </div>
+    `;
+    const hidden = () =>
+      ["pol", "ult", "sup", "orig"].filter(
+        (id) => document.getElementById(id)?.hidden,
+      );
+
+    // Default Polished mode runs the pass because tokens are present.
+    applyDomPreferenceFilters(buildDefaultPreferences());
+    expect(hidden()).toEqual(["sup", "orig"]);
+
+    applyDomPreferenceFilters(prefs("ultimate"));
+    expect(hidden()).toEqual(["pol", "orig"]);
+
+    applyDomPreferenceFilters(prefs("original"));
+    expect(hidden()).toEqual(["pol", "ult", "sup"]);
+
+    // Hiding the rework publisher in Polished mode restores the Ultimate entry.
+    applyDomPreferenceFilters(prefs("polished", [DRS_PUBLISHER_SLUG]));
+    expect(hidden()).toEqual(["pol", "orig"]);
+  });
+
+  it("documents the Polished default and removal of the key in privacy.md", () => {
+    const privacy = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "src/content/__built-in__/articles/privacy.md",
+      ),
+      "utf8",
+    );
+    expect(privacy).toMatch(/pref:power-edition[\s\S]*ultimate[\s\S]*original/);
+    expect(privacy).toContain("default Polished mode");
   });
 });

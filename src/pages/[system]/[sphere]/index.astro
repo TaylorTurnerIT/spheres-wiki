@@ -49,6 +49,7 @@ import type {
   FeatEntry,
   DrawbackEntry,
   BookMeta,
+  PowerEdition,
   TagEntry,
 } from '@/lib/types';
 
@@ -87,7 +88,7 @@ export async function getStaticPaths() {
         sphere.edition,
         sphere.system,
       );
-      const matchesEdition = (entry: { sourceBook: string; edition?: 'ultimate' | 'original'; system: string }) =>
+      const matchesEdition = (entry: { sourceBook: string; edition?: PowerEdition; system: string }) =>
         isCompatiblePowerEdition(
           resolveEffectivePowerEdition(
             bookMetaMap.get(entry.sourceBook),
@@ -106,7 +107,7 @@ export async function getStaticPaths() {
         sphere?: string;
         dualSphere?: string;
         sourceBook: string;
-        edition?: 'ultimate' | 'original';
+        edition?: PowerEdition;
         system: string;
       }) =>
         entry.system === system &&
@@ -149,7 +150,7 @@ export async function getStaticPaths() {
       const edition = getEditionInfo(editions, sphere);
       const { cacheKey } = editionCacheKey(
         { digest: digests.length > 0 ? digests.join(":") : undefined },
-        edition?.counterpart,
+        edition?.counterparts,
       );
 
       paths.push({
@@ -409,9 +410,7 @@ const showGroupEyebrows = groups.length > 1;
             icon={sphere.icon}
             provenance={sphereProvenance}
           />
-          {edition?.counterpart && (
-            <EditionSwitcher current={edition.currentEdition} counterpart={edition.counterpart} label="Sphere edition" />
-          )}
+          {edition && <EditionSwitcher edition={edition} label="Sphere edition" />}
           {rawDescription && (
             <p class="sphere-description">{rawDescription}</p>
           )}

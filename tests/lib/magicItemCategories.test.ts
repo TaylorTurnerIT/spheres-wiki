@@ -177,23 +177,25 @@ describe("buildMagicItemEditionCounterparts", () => {
   );
 
   it("pairs the suffixed Original twin with its Ultimate item, both ways", () => {
-    expect(editions.get("power:carpet")).toEqual({
+    expect(editions.get("power:carpet")).toMatchObject({
       currentEdition: "ultimate",
-      counterpart: {
-        edition: "original",
-        label: "Original",
-        href: "/power/magic-items/apparatus/carpet-sop/",
-      },
+      counterparts: [
+        {
+          edition: "original",
+          label: "Original",
+          href: "/power/magic-items/apparatus/carpet-sop/",
+        },
+      ],
     });
-    expect(editions.get("power:carpet-sop")?.counterpart?.href).toBe(
+    expect(editions.get("power:carpet-sop")?.counterparts[0]?.href).toBe(
       "/power/magic-items/apparatus/carpet/",
     );
   });
 
   it("gives no counterpart to a single item and no entry to a shared one", () => {
-    expect(editions.get("power:only-ultimate")).toEqual({
+    expect(editions.get("power:only-ultimate")).toMatchObject({
       currentEdition: "ultimate",
-      counterpart: undefined,
+      counterparts: [],
     });
     expect(editions.has("power:shared-orb")).toBe(false);
   });
@@ -211,7 +213,7 @@ describe("buildMagicItemEditionCounterparts", () => {
     expect(
       buildMagicItemEditionCounterparts(twins, bookMetaMap).get(
         "power:carpet-sop",
-      )?.counterpart?.href,
+      )?.counterparts[0]?.href,
     ).toBe("/power/magic-items/apparatus/carpet/");
   });
 });
