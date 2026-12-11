@@ -1,3 +1,4 @@
+import { canonicalSphereId } from "./entryIdentity";
 import type { AnyEntry, BookMeta, TagEntry } from "./types";
 
 type SphereTagOptions = {
@@ -71,7 +72,7 @@ function hasDualSphereField(entry: AnyEntry): boolean {
 
 /** Primary sphere tag — shown when explicitly requested or in multi-sphere context. */
 function getPrimarySphereTag(
-  entry: AnyEntry & { sphere?: string },
+  entry: AnyEntry & { sphere?: string; canonicalSphere?: string },
   isDualSphere: boolean,
   userTags: string[],
   options?: SphereTagOptions,
@@ -80,17 +81,19 @@ function getPrimarySphereTag(
   const showHidden = !!(options?.showHidden || options?.includeSphere);
   const isMultiSphere =
     isDualSphere || userTags.some((id) => id.endsWith("-sphere"));
-  return showHidden || isMultiSphere ? `${entry.sphere}-sphere` : undefined;
+  if (!showHidden && !isMultiSphere) return undefined;
+  return `${canonicalSphereId(entry.sphere, entry.canonicalSphere)}-sphere`;
 }
 
 /** Dual sphere identity tag — shown when dualSphere is set to a concrete sphere. */
 function getDualSphereIdentityTag(
-  entry: AnyEntry & { dualSphere?: string },
+  entry: AnyEntry & { dualSphere?: string; canonicalDualSphere?: string },
   isDualSphere: boolean,
 ): string | undefined {
-  return isDualSphere && entry.dualSphere && entry.dualSphere !== "any"
-    ? `${entry.dualSphere}-sphere`
-    : undefined;
+  if (!isDualSphere || !entry.dualSphere || entry.dualSphere === "any") {
+    return undefined;
+  }
+  return `${canonicalSphereId(entry.dualSphere, entry.canonicalDualSphere)}-sphere`;
 }
 
 /** Sphere identity tags ("{sphere}-sphere") for talents/feats, when shown. */

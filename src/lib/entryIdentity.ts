@@ -55,6 +55,18 @@ export function contentEntryKey(
 }
 
 /**
+ * Resolve a sphere's canonical un-suffixed id for shared tags and icons.
+ * Uses an explicit canonical id recorded at identity assignment when present,
+ * and falls back to stripping `-sop` suffixes for direct callers/tests.
+ */
+export function canonicalSphereId(
+  sphereId: string,
+  canonical?: string,
+): string {
+  return canonical || sphereId.replace(/-sop(?:-\d+)?$/, "");
+}
+
+/**
  * Return clean lowercase initials suitable for a kebab-case id suffix.
  * Unicode accents and punctuation are removed; a slug fallback guarantees a
  * usable result for a title containing no ASCII letters or digits.
@@ -198,14 +210,28 @@ type RelationshipRewriter = (
   rewrite: RelatedIdRewriter,
 ) => void;
 
+function rewriteSphereField(
+  entry: Record<string, unknown>,
+  field: "sphere" | "dualSphere",
+  canonicalField: "canonicalSphere" | "canonicalDualSphere",
+  rewrite: RelatedIdRewriter,
+): void {
+  const original = entry[field];
+  const rewritten = rewrite("sphere", original);
+  entry[field] = rewritten;
+  if (typeof original === "string" && rewritten !== original) {
+    entry[canonicalField] = original;
+  }
+}
+
 const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
   talent: (entry, rewrite) => {
-    entry.sphere = rewrite("sphere", entry.sphere);
-    entry.dualSphere = rewrite("sphere", entry.dualSphere);
+    rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
+    rewriteSphereField(entry, "dualSphere", "canonicalDualSphere", rewrite);
   },
   feat: (entry, rewrite) => {
-    entry.sphere = rewrite("sphere", entry.sphere);
-    entry.dualSphere = rewrite("sphere", entry.dualSphere);
+    rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
+    rewriteSphereField(entry, "dualSphere", "canonicalDualSphere", rewrite);
   },
   "class-feature": (entry, rewrite) => {
     entry.className = rewrite("class", entry.className);
@@ -221,7 +247,7 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
     entry.archetypeId = rewrite("archetype", entry.archetypeId);
   },
   drawback: (entry, rewrite) => {
-    entry.sphere = rewrite("sphere", entry.sphere);
+    rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
     if (Array.isArray(entry.spheres)) {
       entry.spheres = entry.spheres.map((sphere) => rewrite("sphere", sphere));
     }
@@ -261,67 +287,52 @@ function rewriteEntryRelationships<T extends IdentityEntry>(
   return { ...record, entry: rewritten as T };
 }
 
-/**
- * Assign deterministic, system-scoped ids without dropping any entry.
- * Explicit ids are reserved before generated suffixes are chosen, so a
- * generated id can never steal an id already present in the content corpus.
- */
-export function assignSystemUniqueIds<T extends IdentityEntry>(
-  records: IdentityRecord<T>[],
-): AssignedIdentityRecord<T>[] {
-  const ordered = [...records].sort(compareRecords);
-  const used = new Set<string>();
-  const claims = new Map<string, string>();
+function assignSingleRecord<T extends IdentityEntry>(
+  record: IdentityRecord<T>,
+  claims: Map<string, string>,
+  used: Set<string>,
+): AssignedIdentityRecord<T> {
+  const originalId = record.entry.id;
+  if (record.entry.modifies) return { ...record, originalId };
 
-  // Reserve explicit ids first. This preserves an id that a later source has
-  // already deliberately chosen, even if it resembles a generated suffix.
-  for (const record of ordered) {
-    if (record.entry.modifies) continue;
-    used.add(
-      scopedIdKey(record.entry.type, record.entry.system, record.entry.id),
+  const claimKey = scopedIdKey(
+    record.entry.type,
+    record.entry.system,
+    originalId,
+  );
+  let assignedId = claims.get(claimKey);
+  if (!assignedId) {
+    assignedId = originalId;
+    claims.set(claimKey, assignedId);
+  } else {
+    const suffix = sourceBookInitials(
+      record.sourceBookTitle,
+      record.sourceBook,
     );
-  }
-
-  const assigned: AssignedIdentityRecord<T>[] = [];
-  for (const record of ordered) {
-    const originalId = record.entry.id;
-    if (record.entry.modifies) {
-      assigned.push({ ...record, originalId });
-      continue;
-    }
-
-    const claimKey = scopedIdKey(
+    assignedId = nextAvailableId(
       record.entry.type,
-      record.entry.system,
       originalId,
+      suffix,
+      systemScope(record.entry.system),
+      used,
     );
-    let assignedId = claims.get(claimKey);
-
-    if (!assignedId) {
-      assignedId = originalId;
-      claims.set(claimKey, assignedId);
-    } else {
-      const suffix = sourceBookInitials(
-        record.sourceBookTitle,
-        record.sourceBook,
-      );
-      assignedId = nextAvailableId(
-        record.entry.type,
-        originalId,
-        suffix,
-        systemScope(record.entry.system),
-        used,
-      );
-    }
-
-    used.add(scopedIdKey(record.entry.type, record.entry.system, assignedId));
-    assigned.push({
-      ...record,
-      originalId,
-      entry: { ...record.entry, id: assignedId },
-    });
   }
 
+  used.add(scopedIdKey(record.entry.type, record.entry.system, assignedId));
+  const canonicalField =
+    record.entry.type === "sphere" && assignedId !== originalId
+      ? { canonicalId: originalId }
+      : {};
+  return {
+    ...record,
+    originalId,
+    entry: { ...record.entry, id: assignedId, ...canonicalField },
+  };
+}
+
+function indexAssignedRecords<T extends IdentityEntry>(
+  assigned: AssignedIdentityRecord<T>[],
+) {
   const byAssignedId = new Map<string, AssignedIdentityRecord[]>();
   const byOriginalId = new Map<string, AssignedIdentityRecord[]>();
   for (const record of assigned) {
@@ -343,6 +354,34 @@ export function assignSystemUniqueIds<T extends IdentityEntry>(
     originalList.push(record);
     byOriginalId.set(originalKey, originalList);
   }
+  return { byAssignedId, byOriginalId };
+}
+
+/**
+ * Assign deterministic, system-scoped ids without dropping any entry.
+ * Explicit ids are reserved before generated suffixes are chosen, so a
+ * generated id can never steal an id already present in the content corpus.
+ */
+export function assignSystemUniqueIds<T extends IdentityEntry>(
+  records: IdentityRecord<T>[],
+): AssignedIdentityRecord<T>[] {
+  const ordered = [...records].sort(compareRecords);
+  const used = new Set<string>();
+  const claims = new Map<string, string>();
+
+  // Reserve explicit ids first. This preserves an id that a later source has
+  // already deliberately chosen, even if it resembles a generated suffix.
+  for (const record of ordered) {
+    if (record.entry.modifies) continue;
+    used.add(
+      scopedIdKey(record.entry.type, record.entry.system, record.entry.id),
+    );
+  }
+
+  const assigned = ordered.map((record) =>
+    assignSingleRecord(record, claims, used),
+  );
+  const { byAssignedId, byOriginalId } = indexAssignedRecords(assigned);
 
   return assigned.map((record) =>
     rewriteEntryRelationships(record, byAssignedId, byOriginalId),

@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
 import {
+  loadBookMetaMap,
   loadFeatCategoryTagMeta,
   loadFeatEntries,
 } from "./lib/feat-category-sources.mjs";
@@ -17,9 +18,21 @@ const expectedMembership = JSON.parse(
   fs.readFileSync(expectedFilePath, "utf8"),
 );
 
+function resolveFeatEdition(feat, books) {
+  return feat.frontmatter?.edition ?? books.get(feat.bookSlug)?.edition;
+}
+
+function isOriginalPowerFeat(feat, books) {
+  return (
+    feat.system === "power" && resolveFeatEdition(feat, books) === "original"
+  );
+}
+
+const bookMetaMap = loadBookMetaMap();
 const tagMeta = loadFeatCategoryTagMeta();
 const feats = loadFeatEntries().filter(
-  (feat) => !STAGED_SYSTEMS.has(feat.system),
+  (feat) =>
+    !STAGED_SYSTEMS.has(feat.system) && !isOriginalPowerFeat(feat, bookMetaMap),
 );
 
 let hasError = false;

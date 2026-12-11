@@ -6,11 +6,13 @@ import { parse as parseYaml } from "yaml";
 import { getCanonicalArticleHref } from "./articleRoutes";
 import {
   assignSystemUniqueIds,
+  canonicalSphereId,
   contentEntryKey,
   type IdentityRecord,
 } from "./entryIdentity";
 import { normalizeEntryData } from "./entryNormalization";
 import { getPathDerivedFeatUrl } from "./featCategories";
+import type { PowerEdition } from "./types";
 
 // Prefer the source tree so bundled Astro prerender chunks can resolve content.
 const _moduleDir = path.dirname(fileURLToPath(import.meta.url));
@@ -27,20 +29,37 @@ const ENTRY_FRONTMATTER_KEYS = new Set([
   "dualSphere",
   "system",
   "type",
+  "edition",
   "modifies",
 ]);
 
-let dbCache: Map<string, any> | null = null;
-let nameIndex: Map<string, any> | null = null;
-const unscopedIdIndex = new Map<string, any[]>();
+interface EditionBucket {
+  original?: any;
+  shared?: any;
+  ultimate?: any;
+  first?: any;
+}
+
+let dbCache: Map<string, EditionBucket> | null = null;
+let unscopedIdIndex: Map<string, EditionBucket> | null = null;
+let nameIndex: Map<string, EditionBucket> | null = null;
+let sphereCanonicalIndex: Map<string, string> | null = null;
+const fileEditionCache = new Map<string, PowerEdition | undefined>();
 const bookYamlCache = new Map<
   string,
-  { system?: string; title?: string; publishedDate?: string }
+  {
+    system?: string;
+    title?: string;
+    publishedDate?: string;
+    edition?: PowerEdition;
+  }
 >();
 
 interface EntryCache {
-  entries: Map<string, any>;
-  names: Map<string, any>;
+  entries: Map<string, EditionBucket>;
+  unscopedIds: Map<string, EditionBucket>;
+  names: Map<string, EditionBucket>;
+  sphereCanonical: Map<string, string>;
 }
 
 function getFilesRecursively(dir: string): string[] {
@@ -183,7 +202,9 @@ function getBookMeta(contentDir: string, bookSlug: string) {
 function createCache(contentDir: string): EntryCache {
   const cache: EntryCache = {
     entries: new Map(),
+    unscopedIds: new Map(),
     names: new Map(),
+    sphereCanonical: new Map(),
   };
 
   if (!fs.existsSync(contentDir)) return cache;
@@ -198,10 +219,22 @@ function createCache(contentDir: string): EntryCache {
   }
 
   for (const record of assignSystemUniqueIds(records)) {
-    if (!record.entry.modifies) addEntryToCache(cache, record.entry);
+    if (!record.entry.modifies) {
+      addEntryToCache(cache, record.entry, record.edition, record.originalId);
+    }
   }
 
   return cache;
+}
+
+function resolveEntryEdition(
+  normalized: Record<string, unknown>,
+  bookMeta: { edition?: PowerEdition },
+): PowerEdition | undefined {
+  if (normalized.system !== "power") return undefined;
+  const raw = normalized.edition;
+  if (raw === "ultimate" || raw === "original") return raw;
+  return bookMeta.edition;
 }
 
 function readEntry(
@@ -229,6 +262,7 @@ function readEntry(
     sourceBookTitle: bookMeta.title,
     publishedDate: bookMeta.publishedDate ?? "1970-01-01",
     sourceIndex: 0,
+    edition: resolveEntryEdition(normalized, bookMeta),
     entry: {
       ...normalized,
       type: entryType,
@@ -237,34 +271,164 @@ function readEntry(
   };
 }
 
-function addEntryToCache(cache: EntryCache, entry: any): void {
-  cache.entries.set(contentEntryKey(entry.type, entry.system, entry.id), entry);
-  const unscopedKey = `${entry.type}:${entry.id}`;
-  const unscoped = unscopedIdIndex.get(unscopedKey) ?? [];
-  unscoped.push(entry);
-  unscopedIdIndex.set(unscopedKey, unscoped);
-  if (!entry.name) return;
+function addToEditionBucket(
+  map: Map<string, EditionBucket>,
+  key: string,
+  entry: any,
+  edition: PowerEdition | undefined,
+): void {
+  let bucket = map.get(key);
+  if (!bucket) {
+    bucket = {};
+    map.set(key, bucket);
+  }
+  if (!bucket.first) bucket.first = entry;
+  if (edition === "original") {
+    if (!bucket.original) bucket.original = entry;
+  } else if (edition === "ultimate") {
+    if (!bucket.ultimate) bucket.ultimate = entry;
+  } else if (!bucket.shared) {
+    bucket.shared = entry;
+  }
+}
 
+const EDITION_FALLBACK_ORDER: Record<
+  PowerEdition,
+  ReadonlyArray<keyof EditionBucket>
+> = {
+  original: ["original", "shared", "ultimate", "first"],
+  ultimate: ["ultimate", "shared", "original", "first"],
+};
+
+function pickFromBucket(
+  bucket: EditionBucket | undefined,
+  edition?: PowerEdition,
+): any {
+  if (!bucket) return undefined;
+  if (!edition) return bucket.first;
+  for (const slot of EDITION_FALLBACK_ORDER[edition]) {
+    if (bucket[slot]) return bucket[slot];
+  }
+  return undefined;
+}
+
+function effectiveEditionForSystem(
+  system: string | undefined,
+  edition?: PowerEdition,
+): PowerEdition | undefined {
+  return !system || system === "power" ? edition : undefined;
+}
+
+function collectSphereNameKeys(entry: any, scope: string, name: string) {
+  const spheres = new Set<string>(
+    [
+      entry.sphere,
+      entry.canonicalSphere,
+      entry.dualSphere,
+      entry.canonicalDualSphere,
+    ].filter(Boolean),
+  );
+  return [...spheres].map((sphere) => `${scope}:${sphere}:${name}`);
+}
+
+function indexEntryIds(
+  cache: EntryCache,
+  entry: any,
+  edition: PowerEdition | undefined,
+  originalId?: string,
+): void {
+  const ids =
+    originalId && originalId !== entry.id ? [entry.id, originalId] : [entry.id];
+  for (const id of ids) {
+    addToEditionBucket(
+      cache.entries,
+      contentEntryKey(entry.type, entry.system, id),
+      entry,
+      edition,
+    );
+    addToEditionBucket(
+      cache.unscopedIds,
+      `${entry.type}:${id}`,
+      entry,
+      edition,
+    );
+  }
+}
+
+function indexEntryNames(
+  cache: EntryCache,
+  entry: any,
+  edition: PowerEdition | undefined,
+): void {
+  if (!entry.name) return;
   const name = entry.name.toLowerCase();
   const scope = `${entry.type}:${entry.system ?? "_"}`;
   const nameKeys = [
     `${scope}:${name}`,
     `${entry.type}:${name}`,
-    ...[entry.sphere, entry.dualSphere]
-      .filter(Boolean)
-      .map((sphere) => `${scope}:${sphere}:${name}`),
+    ...collectSphereNameKeys(entry, scope, name),
   ];
-  // First entry wins (errata handled elsewhere)
   for (const key of nameKeys) {
-    if (!cache.names.has(key)) cache.names.set(key, entry);
+    addToEditionBucket(cache.names, key, entry, edition);
   }
+}
+
+function addEntryToCache(
+  cache: EntryCache,
+  entry: any,
+  edition: PowerEdition | undefined,
+  originalId?: string,
+): void {
+  indexEntryIds(cache, entry, edition, originalId);
+  if (entry.type === "sphere" && entry.canonicalId) {
+    cache.sphereCanonical.set(
+      `${entry.system ?? "_"}:${entry.id}`,
+      entry.canonicalId,
+    );
+  }
+  indexEntryNames(cache, entry, edition);
 }
 
 function ensureCache() {
   if (dbCache) return;
   const cache = createCache(DEFAULT_CONTENT_DIR);
   dbCache = cache.entries;
+  unscopedIdIndex = cache.unscopedIds;
   nameIndex = cache.names;
+  sphereCanonicalIndex = cache.sphereCanonical;
+}
+
+export function resolveEditionForFile(
+  filePath?: string,
+): PowerEdition | undefined {
+  if (!filePath) return undefined;
+  const resolved = path.resolve(filePath);
+  if (fileEditionCache.has(resolved)) return fileEditionCache.get(resolved);
+
+  const relPath = path.relative(DEFAULT_CONTENT_DIR, resolved);
+  if (!relPath || relPath.startsWith("..") || path.isAbsolute(relPath)) {
+    fileEditionCache.set(resolved, undefined);
+    return undefined;
+  }
+
+  const parts = relPath.split(path.sep);
+  const bookSlug = parts[0];
+  const entryPath = parts.slice(1).join("/");
+  if (!bookSlug || !entryPath) {
+    fileEditionCache.set(resolved, undefined);
+    return undefined;
+  }
+
+  const bookMeta = getBookMeta(DEFAULT_CONTENT_DIR, bookSlug);
+  const frontmatter = fs.existsSync(resolved) ? readFrontmatter(resolved) : {};
+  const normalized = normalizeEntryData(
+    frontmatter,
+    entryPath,
+    bookMeta.system,
+  );
+  const edition = resolveEntryEdition(normalized, bookMeta);
+  fileEditionCache.set(resolved, edition);
+  return edition;
 }
 
 export function getEntryUrl(
@@ -272,13 +436,47 @@ export function getEntryUrl(
   id: string,
   base: string = "/",
   system?: string,
+  edition?: PowerEdition,
 ): string | null {
   ensureCache();
-  const entry = system
+  const effectiveEdition = effectiveEditionForSystem(system, edition);
+  const bucket = system
     ? dbCache?.get(contentEntryKey(type, system, id))
-    : unscopedIdIndex.get(`${type}:${id}`)?.[0];
+    : unscopedIdIndex?.get(`${type}:${id}`);
+  const entry = pickFromBucket(bucket, effectiveEdition);
   if (!entry) return null;
   return buildEntryUrl(entry, base);
+}
+
+function lookupSphereQualifiedName(
+  type: string,
+  lowerName: string,
+  system: string | undefined,
+  sphere: string,
+  effectiveEdition: PowerEdition | undefined,
+): any {
+  const scope = `${type}:${system ?? "_"}`;
+  const direct = pickFromBucket(
+    nameIndex?.get(`${scope}:${sphere}:${lowerName}`),
+    effectiveEdition,
+  );
+  if (direct) return direct;
+
+  const canonical =
+    sphereCanonicalIndex?.get(`${system ?? "_"}:${sphere}`) ??
+    canonicalSphereId(sphere);
+  if (canonical !== sphere) {
+    const viaCanonical = pickFromBucket(
+      nameIndex?.get(`${scope}:${canonical}:${lowerName}`),
+      effectiveEdition,
+    );
+    if (viaCanonical) return viaCanonical;
+  }
+
+  return pickFromBucket(
+    nameIndex?.get(`${scope}:any:${lowerName}`),
+    effectiveEdition,
+  );
 }
 
 export function getEntryUrlByName(
@@ -287,21 +485,27 @@ export function getEntryUrlByName(
   base: string = "/",
   system?: string,
   sphere?: string,
+  edition?: PowerEdition,
 ): string | null {
   ensureCache();
+  const effectiveEdition = effectiveEditionForSystem(system, edition);
+  const lowerName = name.toLowerCase();
   // An explicit sphere is authoritative: a missing local match must not fall
   // back to an unrelated same-name talent elsewhere in the system.
   if (sphere) {
-    const entry =
-      nameIndex?.get(
-        `${type}:${system ?? "_"}:${sphere}:${name.toLowerCase()}`,
-      ) ?? nameIndex?.get(`${type}:${system ?? "_"}:any:${name.toLowerCase()}`);
+    const entry = lookupSphereQualifiedName(
+      type,
+      lowerName,
+      system,
+      sphere,
+      effectiveEdition,
+    );
     return entry ? buildEntryUrl(entry, base) : null;
   }
+  const scopedKey = `${type}:${system ?? ""}${system ? ":" : ""}${lowerName}`;
   const entry =
-    nameIndex?.get(
-      `${type}:${system ?? ""}${system ? ":" : ""}${name.toLowerCase()}`,
-    ) ?? nameIndex?.get(`${type}:${name.toLowerCase()}`);
+    pickFromBucket(nameIndex?.get(scopedKey), effectiveEdition) ??
+    pickFromBucket(nameIndex?.get(`${type}:${lowerName}`), effectiveEdition);
   if (!entry) return null;
   return buildEntryUrl(entry, base);
 }

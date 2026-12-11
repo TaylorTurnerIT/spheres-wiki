@@ -207,6 +207,20 @@ describe("renderMarkdownFragment", () => {
     const result = await renderMarkdownFragment("Use `const x = 1` here.");
     expect(result).toContain("<code>const x = 1</code>");
   });
+
+  it("passes edition context into remarkEntryLinks for Original vs Ultimate fragments", async () => {
+    const md =
+      "See [Alteration](@power:sphere:alteration).\n\n**Prerequisites:** Blood sphere (Blood Control).";
+    const origHtml = await renderMarkdownFragment(md, { edition: "original" });
+    const ultHtml = await renderMarkdownFragment(md, { edition: "ultimate" });
+
+    expect(origHtml).toContain("/power/alteration-sop/");
+    expect(origHtml).toContain("/power/blood-tssh/");
+    expect(origHtml).toContain("/power/blood-tssh/blood-control-tssh/");
+    expect(ultHtml).toContain("/power/alteration/");
+    expect(ultHtml).toContain("/power/blood/");
+    expect(ultHtml).toContain("/power/blood/blood-control/");
+  });
 });
 
 describe("stripBodySource", () => {

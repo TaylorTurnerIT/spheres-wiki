@@ -3,6 +3,7 @@
 import {
   type AssignedIdentityRecord,
   assignSystemUniqueIds,
+  canonicalSphereId,
   compareRecordsByPublishedDate,
   contentEntryKey,
   type IdentityRecord,
@@ -509,6 +510,22 @@ function buildResolvedMapsFromAssigned(
   };
 }
 
+function resolveCanonicalSphereId(
+  sphere: SphereEntry,
+  allSpheres: SphereEntry[],
+): string {
+  if (sphere.canonicalId) return sphere.canonicalId;
+  const lowerName = sphere.name.toLowerCase();
+  const baseSphere = allSpheres.find(
+    (other) =>
+      other !== sphere &&
+      other.system === sphere.system &&
+      other.name.toLowerCase() === lowerName &&
+      sphere.id.startsWith(`${other.id}-`),
+  );
+  return baseSphere ? baseSphere.id : canonicalSphereId(sphere.id);
+}
+
 export function injectSphereTags(
   sphereMap: Map<EntryKey, SphereEntry>,
   tagMap: Map<string, TagEntry>,
@@ -516,8 +533,9 @@ export function injectSphereTags(
   const existingLabels = new Set(
     [...tagMap.values()].map((tag) => tag.label.toLowerCase()),
   );
-  for (const [, sphere] of sphereMap) {
-    const sphereTagId = `${sphere.id}-sphere`;
+  const allSpheres = [...sphereMap.values()];
+  for (const sphere of allSpheres) {
+    const sphereTagId = `${resolveCanonicalSphereId(sphere, allSpheres)}-sphere`;
     if (!tagMap.has(sphereTagId)) {
       const collides = existingLabels.has(sphere.name.toLowerCase());
       tagMap.set(sphereTagId, {

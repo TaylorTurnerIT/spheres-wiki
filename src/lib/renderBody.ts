@@ -6,6 +6,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import rehypeTableScroll from "./rehypeTableScroll";
 import remarkEntryLinks from "./remarkEntryLinks";
+import type { PowerEdition } from "./types";
 
 export type BodySegment =
   | { type: "markdown"; text: string }
@@ -66,18 +67,21 @@ export function splitBodyOnMarkers(body: string | undefined): BodySegment[] {
   return segments;
 }
 
-const processor = (base: string) =>
+const processor = (base: string, edition?: PowerEdition) =>
   unified()
     .use(remarkParse)
-    .use(remarkEntryLinks, { base })
+    .use(remarkEntryLinks, { base, edition })
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeTableScroll)
     .use(rehypeStringify, { allowDangerousHtml: true });
 
-export async function renderMarkdownFragment(md: string): Promise<string> {
+export async function renderMarkdownFragment(
+  md: string,
+  options?: { edition?: PowerEdition },
+): Promise<string> {
   const base = import.meta.env.BASE_URL;
-  const file = await processor(base).process(md);
+  const file = await processor(base, options?.edition).process(md);
   return String(file);
 }

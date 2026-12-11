@@ -1,8 +1,14 @@
 import { visit } from "unist-util-visit";
-import { getEntryUrl, getEntryUrlByName } from "./entryDatabase.js";
+import {
+  getEntryUrl,
+  getEntryUrlByName,
+  resolveEditionForFile,
+} from "./entryDatabase.js";
+import type { PowerEdition } from "./types.js";
 
 interface Options {
   base?: string;
+  edition?: PowerEdition;
 }
 
 const ENTRY_TYPES =
@@ -14,21 +20,29 @@ function prefixInternalPath(value: string, base: string): string {
   return `${basePath}${value}`;
 }
 
-function resolveExplicitEntryLink(value: string, base: string): string | null {
+function resolveExplicitEntryLink(
+  value: string,
+  base: string,
+  edition?: PowerEdition,
+): string | null {
   const match = value.match(new RegExp(`^@(?:(\\w+):)?(${ENTRY_TYPES}):(.+)$`));
   if (!match) return null;
 
   const [, system, rawType, rawId] = match;
   const type = rawType === "ability" ? "talent" : rawType;
   const [id, fragment] = rawId.split("#", 2);
-  const resolved = getEntryUrl(type, id, base, system);
+  const resolved = getEntryUrl(type, id, base, system, edition);
   return resolved && fragment ? `${resolved}#${fragment}` : resolved;
 }
 
-function replaceEntryAndInternalLinks(value: string, base: string): string {
+function replaceEntryAndInternalLinks(
+  value: string,
+  base: string,
+  edition?: PowerEdition,
+): string {
   return value.replace(/href=(["'])([^"']*)\1/g, (_attribute, quote, href) => {
     if (href.startsWith("@")) {
-      const resolved = resolveExplicitEntryLink(href, base);
+      const resolved = resolveExplicitEntryLink(href, base, edition);
       if (!resolved) {
         throw new Error(`[remarkEntryLinks] Unresolved entry link: ${href}`);
       }
@@ -49,25 +63,38 @@ export interface EntryResolvers {
   resolveFeat: (name: string, base: string) => string | null;
 }
 
-const defaultResolvers: EntryResolvers = {
-  resolveSphere: (name, base) => getEntryUrlByName("sphere", name, base),
-  resolveTalent: (name, base, sphereUrl) => {
-    const [system, sphere] =
-      sphereUrl?.split("/").filter(Boolean).slice(-2) ?? [];
-    return getEntryUrlByName("talent", name, base, system, sphere);
-  },
-  resolveFeat: (name, base) => getEntryUrlByName("feat", name, base),
-};
+function createDefaultResolvers(edition?: PowerEdition): EntryResolvers {
+  return {
+    resolveSphere: (name, base) =>
+      getEntryUrlByName("sphere", name, base, undefined, undefined, edition),
+    resolveTalent: (name, base, sphereUrl) => {
+      const [system, sphere] =
+        sphereUrl?.split("/").filter(Boolean).slice(-2) ?? [];
+      return getEntryUrlByName("talent", name, base, system, sphere, edition);
+    },
+    resolveFeat: (name, base) =>
+      getEntryUrlByName("feat", name, base, undefined, undefined, edition),
+  };
+}
+
+const defaultResolvers: EntryResolvers = createDefaultResolvers();
 
 export default function remarkEntryLinks(options: Options = {}) {
   const base = options.base || "/";
 
-  return (tree: any) => {
+  return (tree: any, file?: { path?: string; history?: string[] }) => {
+    const edition =
+      options.edition ??
+      resolveEditionForFile(file?.path ?? file?.history?.[0]);
+    const resolvers = edition
+      ? createDefaultResolvers(edition)
+      : defaultResolvers;
+
     // Pass 1: resolve explicit @type:id links
     visit(tree, "link", (node: any) => {
       if (node.url?.startsWith("@")) {
         const original = node.url;
-        const resolved = resolveExplicitEntryLink(original, base);
+        const resolved = resolveExplicitEntryLink(original, base, edition);
         if (resolved) {
           node.url = resolved;
         } else if (
@@ -87,7 +114,7 @@ export default function remarkEntryLinks(options: Options = {}) {
     // inside imported HTML anchors need the same conversion here.
     visit(tree, "html", (node: any) => {
       if (typeof node.value === "string") {
-        node.value = replaceEntryAndInternalLinks(node.value, base);
+        node.value = replaceEntryAndInternalLinks(node.value, base, edition);
       }
     });
 
@@ -107,7 +134,7 @@ export default function remarkEntryLinks(options: Options = {}) {
     });
 
     for (const paraNode of prereqParagraphs) {
-      autoLinkPrerequisites(paraNode, base, defaultResolvers);
+      autoLinkPrerequisites(paraNode, base, resolvers);
     }
   };
 }

@@ -1,0 +1,8 @@
+---
+id: "link"
+name: "Link"
+tier: basic
+tags: []
+---
+
+You gain a telepathic link to each of your companions. So long as you are on the same plane as one of your companions, you may communicate with that creature over any distance.

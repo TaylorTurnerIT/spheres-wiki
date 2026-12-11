@@ -384,6 +384,236 @@ describe("spherePage data helpers", () => {
     );
   });
 
+  it("isolates collectDualSpheres and collectSphereDrawbacks by Power edition", () => {
+    const editionBooks = new Map<string, BookMeta>([
+      [
+        "ultimate-spheres-of-power",
+        {
+          slug: "ultimate-spheres-of-power",
+          title: "Ultimate Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2020-01-01",
+          edition: "ultimate",
+        },
+      ],
+      [
+        "spheres-of-power",
+        {
+          slug: "spheres-of-power",
+          title: "Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2014-09-01",
+          edition: "original",
+        },
+      ],
+      [
+        "shared-3pp",
+        {
+          slug: "shared-3pp",
+          title: "Shared 3PP Supplement",
+          publisher: "Third Party",
+          publishedDate: "2019-01-01",
+        },
+      ],
+    ]);
+
+    const origAlteration: SphereEntry = {
+      type: "sphere",
+      id: "alteration-sop",
+      canonicalId: "alteration",
+      system: "power",
+      name: "Alteration",
+      icon: "alteration",
+      sourceBook: "spheres-of-power",
+      tags: [],
+    };
+    const origDeath: SphereEntry = {
+      type: "sphere",
+      id: "death-sop",
+      canonicalId: "death",
+      system: "power",
+      name: "Death",
+      icon: "death",
+      sourceBook: "spheres-of-power",
+      tags: [],
+    };
+    const sphereMap = new Map<string, SphereEntry>([
+      ["power:alteration", alterationSphere],
+      ["power:destruction", destructionSphere],
+      ["power:alteration-sop", origAlteration],
+      ["power:death-sop", origDeath],
+    ]);
+
+    const feats: FeatEntry[] = [
+      {
+        type: "feat",
+        id: "orig-grave-shift",
+        system: "power",
+        sphere: "alteration-sop",
+        dualSphere: "death-sop",
+        name: "Grave Shift",
+        sourceBook: "spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "orig-unported-partner",
+        system: "power",
+        sphere: "alteration-sop",
+        dualSphere: "destruction",
+        name: "Blast Shift (Old)",
+        sourceBook: "spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "ult-blast-shift",
+        system: "power",
+        sphere: "alteration",
+        dualSphere: "destruction",
+        name: "Blast Shift",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "ult-cross-leak",
+        system: "power",
+        sphere: "alteration-sop",
+        dualSphere: "death-sop",
+        name: "Ultimate Leak",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+    ];
+
+    expect(
+      collectDualSpheres([], feats, sphereMap, origAlteration, editionBooks),
+    ).toEqual([
+      {
+        id: "death-sop",
+        name: "Death",
+        icon: "death",
+        entries: [
+          {
+            id: "orig-grave-shift",
+            name: "Grave Shift",
+            href: "#orig-grave-shift",
+          },
+        ],
+      },
+    ]);
+
+    expect(
+      collectDualSpheres([], feats, sphereMap, alterationSphere, editionBooks),
+    ).toEqual([
+      {
+        id: "destruction",
+        name: "Destruction",
+        icon: "destruction",
+        entries: [
+          {
+            id: "ult-blast-shift",
+            name: "Blast Shift",
+            href: "#ult-blast-shift",
+          },
+        ],
+      },
+    ]);
+
+    const drawbacks = new Map<string, DrawbackEntry>([
+      [
+        "power:lycanthropic-ult",
+        {
+          type: "drawback",
+          id: "lycanthropic-ult",
+          system: "power",
+          name: "Lycanthropic (Ultimate)",
+          sourceBook: "ultimate-spheres-of-power",
+          tags: [],
+          drawbackKind: "sphere",
+          drawbackValue: 1,
+          sphere: "alteration-sop",
+        },
+      ],
+      [
+        "power:lycanthropic-orig",
+        {
+          type: "drawback",
+          id: "lycanthropic-orig",
+          system: "power",
+          name: "Lycanthropic (Original)",
+          sourceBook: "spheres-of-power",
+          tags: [],
+          drawbackKind: "sphere",
+          drawbackValue: 1,
+          sphere: "alteration-sop",
+        },
+      ],
+      [
+        "power:shared-drawback",
+        {
+          type: "drawback",
+          id: "shared-drawback",
+          system: "power",
+          name: "Shared Drawback",
+          sourceBook: "shared-3pp",
+          tags: [],
+          drawbackKind: "sphere",
+          drawbackValue: 1,
+          sphere: "alteration-sop",
+        },
+      ],
+    ]);
+
+    expect(
+      collectSphereDrawbacks(
+        drawbacks,
+        "power",
+        "alteration-sop",
+        "original",
+        editionBooks,
+      ).map((d) => d.id),
+    ).toEqual(["lycanthropic-orig", "shared-drawback"]);
+
+    expect(
+      collectSphereDrawbacks(
+        drawbacks,
+        "power",
+        "alteration-sop",
+        "ultimate",
+        editionBooks,
+      ).map((d) => d.id),
+    ).toEqual(["lycanthropic-ult", "shared-drawback"]);
+
+    const { facets } = buildSphereFilterFacets(
+      "power",
+      origAlteration,
+      [
+        {
+          type: "talent",
+          id: "size-change-sop",
+          sphere: "alteration-sop",
+          canonicalSphere: "alteration",
+          system: "power",
+          tier: "basic",
+          name: "Size Change",
+          sourceBook: "spheres-of-power",
+          tags: ["transformation"],
+        },
+      ],
+      [],
+      tags,
+      editionBooks,
+    );
+    expect(facets.tagOptions.map((o) => o.value)).not.toContain(
+      "alteration-sphere",
+    );
+    expect(facets.tagOptions.map((o) => o.value)).not.toContain(
+      "alteration-sop-sphere",
+    );
+  });
+
   it("builds rendered sphere section card view models cleanly", () => {
     const talent: TalentEntry = {
       type: "talent",
