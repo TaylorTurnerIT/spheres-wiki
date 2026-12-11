@@ -277,6 +277,13 @@ document.addEventListener('astro:page-load', () => {
     border-bottom: none;
   }
 
+  /* Preference filters set [hidden]; author display rules must not beat it */
+  .arc-system-block[hidden],
+  .arc-class-group[hidden],
+  .arc-entry[hidden] {
+    display: none;
+  }
+
   /* System class on the element sets --clr-ns (global.css) */
   .arc-name {
     font-size: var(--fs-sm);
