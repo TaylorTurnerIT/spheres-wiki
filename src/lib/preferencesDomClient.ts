@@ -96,6 +96,8 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".section-block");
   syncEmptyContainers(".section-group");
   syncEmptyContainers(".arc-class-group", ".arc-entry");
+  // Reads the class groups' hidden state, so it must run after the line above.
+  syncEmptyContainers(".arc-system-block", ".arc-class-group");
 }
 
 function needsPreferencePass(prefs: ContentPreferences): boolean {

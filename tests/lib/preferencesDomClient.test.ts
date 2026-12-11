@@ -31,6 +31,35 @@ const ARCHETYPE_GROUPS_HTML = `
   </div>
 `;
 
+const ARCHETYPE_SYSTEMS_HTML = `
+  <div class="arc-system-block" id="system-power">
+    <div class="arc-class-group" id="class-incanter">
+      <div class="arc-list">
+        <div class="arc-entry" id="incanter-dds" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate"></div>
+        <div class="arc-entry" id="incanter-studio-m" data-pref-system="power" data-pref-provenance="pub:studio-m edition:ultimate"></div>
+      </div>
+    </div>
+    <div class="arc-class-group" id="class-mageknight">
+      <div class="arc-list">
+        <div class="arc-entry" id="mageknight-legendary" data-pref-system="power" data-pref-provenance="pub:legendary-games edition:ultimate"></div>
+      </div>
+    </div>
+  </div>
+  <div class="arc-system-block" id="system-might">
+    <div class="arc-class-group" id="class-commander">
+      <div class="arc-list">
+        <div class="arc-entry" id="commander-dds" data-pref-system="might" data-pref-provenance="pub:drop-dead-studios"></div>
+      </div>
+    </div>
+  </div>
+`;
+
+function hiddenIds(): string[] {
+  return Array.from(document.querySelectorAll<HTMLElement>("[id]"))
+    .filter((element) => element.hidden)
+    .map((element) => element.id);
+}
+
 function groupHiddenState() {
   return {
     ultOnly: document.getElementById("group-ult-only")?.hidden,
@@ -85,6 +114,44 @@ describe("preferencesDomClient", () => {
       origOnly: true,
       mixed: false,
       thirdParty: true,
+    });
+  });
+
+  describe("/archetypes/ system blocks", () => {
+    beforeEach(() => {
+      document.body.innerHTML = ARCHETYPE_SYSTEMS_HTML;
+    });
+
+    it("keeps the class group and system block when only some entries are hidden", () => {
+      applyDomPreferenceFilters({
+        ...buildDefaultPreferences(),
+        hiddenPublishers: ["studio-m"],
+      });
+      expect(hiddenIds()).toEqual(["incanter-studio-m"]);
+    });
+
+    it("keeps the system block when one of its class groups is entirely hidden", () => {
+      applyDomPreferenceFilters({
+        ...buildDefaultPreferences(),
+        hiddenPublishers: ["legendary-games"],
+      });
+      expect(hiddenIds()).toEqual(["class-mageknight", "mageknight-legendary"]);
+    });
+
+    it("hides a system block with no visible class group and restores it on switching back", () => {
+      const ultimatePrefs = buildDefaultPreferences();
+      applyDomPreferenceFilters({ ...ultimatePrefs, powerEdition: "original" });
+      expect(hiddenIds()).toEqual([
+        "system-power",
+        "class-incanter",
+        "incanter-dds",
+        "incanter-studio-m",
+        "class-mageknight",
+        "mageknight-legendary",
+      ]);
+
+      applyDomPreferenceFilters(ultimatePrefs);
+      expect(hiddenIds()).toEqual([]);
     });
   });
 
