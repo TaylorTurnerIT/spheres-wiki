@@ -7,6 +7,9 @@
  *   - Combined Wave 5C-2A batch (`--wave5c2a`)
  *   - Wave 5C-2B-1 verified feats (`--wave5c2b1`, `--racial`, `--item-creation`,
  *     `--protokinesis`, `--technomancy-feats`)
+ *   - Wave 5C-2B-2 final 10 Original feat pages (`--wave5c2b2`, `--aristeia`,
+ *     `--theurge`, `--combat`, `--counterspell`, `--drawback`, `--extra`,
+ *     `--general`, `--metamagic`, `--ritual`, `--teamwork`)
  *
  * Enforces a strict two-phase validate-before-write pipeline:
  *   1. Parse and validate all sections, citations, tags, cross-listed
@@ -193,6 +196,7 @@ export const DUPLICATE_CANONICAL_SPHERE = {
 // explicit `edition: "original"` in feat frontmatter.
 const MIXED_EDITION_BOOKS = new Set([
   "abjurers-handbook",
+  "champions-of-the-spheres-study-and-practice",
   "wild-magic",
   "players-guide-to-skybourne",
   "spheres-apocrypha-protokinesis-feats",
@@ -290,7 +294,7 @@ const BODY_ARTIFACT_PATTERNS = [
   { label: "raw Wikidot table ||", re: /^\|\|/m },
   {
     label: "leaked citation bracket",
-    re: /\[(?:Core|Apoc|Abj\.?\s*HB|Fey\s*HB|High\.?\s*HB)\]/i,
+    re: /\[(?:Core|Apoc|Abj\.?\s*HB|Fey\s*HB|High\.?\s*HB|S&P|3PP)\]/i,
   },
   { label: "leaked *Source:* line", re: /^\*Source:/im },
   { label: "raw HTML tag", re: /<\/?[a-zA-Z][^>]*>/ },
@@ -483,6 +487,31 @@ function readYamlField(filePath, fieldName) {
   return raw.match(re)?.[1] ?? "";
 }
 
+function parseYamlTags(fmText) {
+  const inline = fmText.match(/^tags:\s*\[([^\]]*)\]/m);
+  if (inline) {
+    return inline[1]
+      .split(",")
+      .map((s) => s.trim().replace(/^["']|["']$/g, ""))
+      .filter(Boolean)
+      .sort();
+  }
+  const block = fmText.match(
+    /^tags:\s*\r?\n((?:[ \t]+-[ \t]+[^\r\n]+\r?\n?)*)/m,
+  );
+  if (!block) return [];
+  return block[1]
+    .split(/\r?\n/)
+    .map((line) =>
+      line
+        .replace(/^[ \t]+-[ \t]+/, "")
+        .trim()
+        .replace(/^["']|["']$/g, ""),
+    )
+    .filter(Boolean)
+    .sort();
+}
+
 function readFeatFrontmatterMeta(filePath) {
   const head = fs.readFileSync(filePath, "utf8").slice(0, 1024);
   const fm = head.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -491,17 +520,15 @@ function readFeatFrontmatterMeta(filePath) {
       edition: "",
       sphere: undefined,
       dualSphere: undefined,
+      tags: [],
       isMythic: false,
     };
   const edition = fm[1].match(/^edition:\s*["']?([^"'\s#]+)["']?/m)?.[1] ?? "";
   const sphere = fm[1].match(/^sphere:\s*["']?([^"'\s#]+)["']?/m)?.[1];
   const dualSphere = fm[1].match(/^dualSphere:\s*["']?([^"'\s#]+)["']?/m)?.[1];
-  const isMythic =
-    /\btags:\s*\[[^\]]*["']?mythic["']?[^\]]*\]/.test(fm[1]) ||
-    /^tags:\s*\r?\n(?:[ \t]+-[ \t]+[^\r\n]+\r?\n)*[ \t]+-[ \t]+["']?mythic["']?\s*$/m.test(
-      fm[1],
-    );
-  return { edition, sphere, dualSphere, isMythic };
+  const tags = parseYamlTags(fm[1]);
+  const isMythic = tags.includes("mythic");
+  return { edition, sphere, dualSphere, tags, isMythic };
 }
 
 function collectPowerFeatFiles(dir, out) {
@@ -565,9 +592,9 @@ export function scanUsopFeatMetadata(contentDir) {
   collectPowerFeatFiles(usopFeatsDir, files);
   for (const filePath of files) {
     const id = path.basename(filePath, ".md");
-    const { sphere, dualSphere } = readFeatFrontmatterMeta(filePath);
+    const { sphere, dualSphere, tags } = readFeatFrontmatterMeta(filePath);
     const category = path.basename(path.dirname(filePath));
-    metaMap.set(id, { sphere, dualSphere, category });
+    metaMap.set(id, { sphere, dualSphere, category, tags });
   }
   return metaMap;
 }
@@ -649,7 +676,11 @@ function splitSphereSections(preprocessed) {
   return sections;
 }
 
-function splitFeatBlocks(sectionLines, allowedLevels = new Set([4])) {
+function splitFeatBlocks(
+  sectionLines,
+  allowedLevels = new Set([4]),
+  bodyHeadingLevels = new Set(),
+) {
   const preambleLines = [];
   const blocks = [];
   const unexpectedHeadings = [];
@@ -657,17 +688,18 @@ function splitFeatBlocks(sectionLines, allowedLevels = new Set([4])) {
 
   for (const line of sectionLines) {
     const heading = parseHeadingLine(line.trim());
-    if (heading) {
-      if (allowedLevels.has(heading.level)) {
-        if (current) blocks.push(current);
-        current = { rawTitle: heading.rawTitle, lines: [] };
-      } else {
-        unexpectedHeadings.push(line.trim());
-      }
+    if (!heading) {
+      (current ? current.lines : preambleLines).push(line);
       continue;
     }
-    if (current) current.lines.push(line);
-    else preambleLines.push(line);
+    if (allowedLevels.has(heading.level)) {
+      if (current) blocks.push(current);
+      current = { rawTitle: heading.rawTitle, lines: [] };
+    } else if (current && bodyHeadingLevels.has(heading.level)) {
+      current.lines.push(line);
+    } else {
+      unexpectedHeadings.push(line.trim());
+    }
   }
   if (current) blocks.push(current);
   return { preambleLines, blocks, unexpectedHeadings };
@@ -1631,6 +1663,439 @@ export function parseOldSopWave5c2b1(archiveDir, options = {}) {
   };
 }
 
+// ─── Stage 3F: Wave 5C-2B-2 final 10 Original feat pages ─────────────────────
+
+const WAVE5C2B2_DEFAULT_BOOK = "spheres-of-power-expanded-options";
+
+const WAVE5C2B2_APOC_BOOKS = {
+  "terrain-defiler": "spheres-apocrypha-nature-talents-spirit",
+  "terrain-focus": "spheres-apocrypha-nature-talents-spirit",
+};
+
+const WAVE5C2B2_3PP_BOOKS = {
+  "trinity-warrior": "city-of-seven-seraphs",
+};
+
+const WAVE5C2B2_CITATION_BOOKS = {
+  core: "spheres-of-power",
+  "abj. hb": "abjurers-handbook",
+  "s&p": "champions-of-the-spheres-study-and-practice",
+};
+
+// Unmarked feats whose prerequisites depend on a single converted Original
+// sphere handbook's talents or archetype features (beyond direct USoP sphere).
+const WAVE5C2B2_UNMARKED_BOOKS = {
+  "counterspelling-strike": "abjurers-handbook",
+  "web-mastery-combat": "shapeshifters-handbook",
+  "cooperative-mind": "shapeshifters-handbook",
+  "extra-breadth-of-form": "shapeshifters-handbook",
+  "extra-electrokinetic-stunt": "telekinetics-handbook",
+  "extra-unseen-augmentation": "telekinetics-handbook",
+  "extra-iatrogen": "vivomancers-handbook",
+  "extra-swarm-powers": "necromancers-handbook",
+  spellthief: "enhancers-handbook",
+  "contingency-tampering": "enhancers-handbook",
+  "cumulative-nimbus": "tempestarians-handbook",
+  "channel-destruction-greater": "destroyers-handbook",
+  "psychosomatic-suffering": "tricksters-handbook",
+  "master-of-blood": "sanguinists-handbook",
+};
+
+// Spelling or naming aliases from Original SoP slugs to USoP feat slugs.
+const WAVE5C2B2_USOP_ALIASES = {
+  "precognicient-protection": "precogniscent-protection",
+  "precognicient-resistance": "precogniscent-resistance",
+  "precognicient-smite": "precogniscent-smite",
+  "enhanced-contingency": "contingency-enhanced",
+};
+
+// Explicit folder/sphere/tags overrides where Original SoP differs from USoP
+// or lacks a direct USoP counterpart.
+const WAVE5C2B2_METADATA_OVERRIDES = {
+  "web-mastery-combat": {
+    folder: "combat",
+    sphere: "alteration",
+    tags: ["combat"],
+  },
+  "counterspelling-strike": {
+    folder: "combat",
+    tags: ["combat", "counterspell"],
+  },
+  "channel-destruction-greater": {
+    folder: "channeling",
+    sphere: "destruction",
+    tags: ["channeling"],
+  },
+  "psychosomatic-suffering": {
+    sphere: "illusion",
+  },
+  "master-of-blood": {
+    sphere: "blood",
+  },
+};
+
+// Relative paths under src/content/ for the 3 full-body PR #150 duplicates.
+const WAVE5C2B2_PR150_PATHS = {
+  "shadowstuff-armament":
+    "tricksters-handbook/power/feats/surreal/shadowstuff-armament.md",
+  "venomous-spit": "conjurers-handbook/power/feats/companion/venomous-spit.md",
+  "web-mastery": "conjurers-handbook/power/feats/companion/web-mastery.md",
+};
+
+export const WAVE5C2B2_PAGE_CONFIGS = {
+  aristeia: {
+    sourceFile: "old-aristeia-feats.txt",
+    defaultFolder: "aristeia",
+    baseTags: ["aristeia"],
+    allowedParenTags: new Set(["aristeia", "luck"]),
+  },
+  theurge: {
+    sourceFile: "old-theurge-feats.txt",
+    defaultFolder: "theurge",
+    baseTags: ["theurge"],
+    allowedParenTags: new Set(["theurge"]),
+  },
+  combat: {
+    sourceFile: "old-combat-feats.txt",
+    defaultFolder: "combat",
+    baseTags: ["combat"],
+    allowedParenTags: new Set(["combat", "style", "surreal", "companion"]),
+    omitTags: new Set(["style"]),
+    reuseIds: new Set(["warrior-disciple"]),
+    skipPr150Ids: new Set(["shadowstuff-armament", "venomous-spit"]),
+  },
+  counterspell: {
+    sourceFile: "old-counterspell-feats.txt",
+    defaultFolder: "counterspell",
+    baseTags: ["counterspell"],
+    allowedParenTags: new Set(["combat"]),
+    reuseIds: new Set(["harmonic-counter"]),
+    skipProxyStubIds: new Set(["proxy-counterspell"]),
+    crossFileDupIds: new Set(["counterspelling-strike"]),
+  },
+  drawback: {
+    sourceFile: "old-drawback-feats.txt",
+    defaultFolder: "drawback",
+    baseTags: ["drawback"],
+    allowedParenTags: new Set(["drawback", "metamagic", "proxy", "champion"]),
+    reuseIds: new Set([
+      "bottled-spells",
+      "magic-runes",
+      "power-of-friendship",
+      "burst-of-concentration",
+      "combatant-caster",
+      "curse-mastery",
+      "fast-focus",
+      "habit-forming",
+      "instinctual-skittishness",
+      "powerful-focus",
+      "prepared-diagram",
+      "resistant-veins",
+      "unified-focus",
+      "witchwarped",
+      "insidious-magic",
+    ]),
+    skipProxyStubIds: new Set(["mystic-choreography", "suffer-by-proxy"]),
+  },
+  extra: {
+    sourceFile: "old-extra-feats.txt",
+    defaultFolder: "extra",
+    baseTags: ["extra"],
+    allowedParenTags: new Set(),
+    reuseIds: new Set([
+      "extra-arsenal-trick",
+      "extra-bestial-trait",
+      "extra-emotion",
+      "extra-invocations",
+      "extra-magic-talent",
+      "extra-mystic-combat",
+      "extra-nexus-powers",
+      "extra-psionics",
+      "extra-secret",
+      "extra-shadowstuff",
+      "extra-spell-points",
+    ]),
+  },
+  general: {
+    sourceFile: "old-general-feats.txt",
+    defaultFolder: "general",
+    baseTags: ["general"],
+    allowedParenTags: new Set(),
+    reuseIds: new Set(["harmonic-resilience"]),
+  },
+  metamagic: {
+    sourceFile: "old-metamagic-feats.txt",
+    defaultFolder: "metamagic",
+    baseTags: ["metamagic"],
+    allowedParenTags: new Set(["metamagic"]),
+    bodyHeadingLevels: new Set([5]),
+  },
+  ritual: {
+    sourceFile: "old-ritual-feats.txt",
+    defaultFolder: "ritual",
+    baseTags: ["ritual"],
+    allowedParenTags: new Set(),
+    reuseIds: new Set(["ritual-caster", "ritual-master"]),
+  },
+  teamwork: {
+    sourceFile: "old-teamwork-feats.txt",
+    defaultFolder: "teamwork",
+    baseTags: ["teamwork"],
+    allowedParenTags: new Set(["teamwork"]),
+  },
+};
+
+function stripNonMechanicalDupLines(text) {
+  return normalizeQuotes(text)
+    .replace(/^\(See Also:[^\n]*\)\s*$/gim, "")
+    .replace(/^\*\*Errata:\*\*[^\n]*$/gim, "")
+    .replace(/^\^\^?\*\*Wiki Note:\*\*[^\n]*$/gim, "")
+    .replace(/^\^\^Wiki Note:[^\n]*$/gim, "")
+    .replace(/^\*\*Wiki Note:\*\*[^\n]*$/gim, "");
+}
+
+function readDiskBodyAfterFrontmatter(filePath) {
+  const raw = fs.readFileSync(filePath, "utf8");
+  const match = raw.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/);
+  return match ? raw.slice(match[0].length) : raw;
+}
+
+function verifyPr150DuplicateParity(id, rawBody, pageKey, metaContentDir, ctx) {
+  const relPath = WAVE5C2B2_PR150_PATHS[id];
+  if (!relPath || !metaContentDir) return;
+  const diskPath = path.join(metaContentDir, relPath);
+  if (!fs.existsSync(diskPath)) return;
+  const incomingNorm = normalizeMechanicalBody(
+    stripNonMechanicalDupLines(rawBody),
+  );
+  const diskNorm = normalizeMechanicalBody(
+    stripNonMechanicalDupLines(readDiskBodyAfterFrontmatter(diskPath)),
+  );
+  if (incomingNorm !== diskNorm) {
+    const msg = `PR #150 duplicate "${id}" in "${pageKey}" differs mechanically from ${relPath}`;
+    ctx.duplicateMismatches.push(msg);
+    ctx.flagged.push(msg);
+  }
+}
+
+function verifyProxyStubBody(id, rawBody, pageKey, ctx) {
+  const trimmed = rawBody.trim();
+  if (
+    !/^See the \[\[\[proxy-feats\s*\|\s*Proxy\]\]\] section\.$/i.test(trimmed)
+  ) {
+    const msg = `Expected proxy cross-reference stub for "${id}" in "${pageKey}", got "${trimmed.slice(0, 80)}"`;
+    ctx.duplicateMismatches.push(msg);
+    ctx.flagged.push(msg);
+  }
+}
+
+const WAVE5C2B2_SCOPED_CITATION_MAPS = {
+  apoc: WAVE5C2B2_APOC_BOOKS,
+  "3pp": WAVE5C2B2_3PP_BOOKS,
+};
+
+function resolveWave5c2b2CitedBook(emitId, name, sourceKey, pageKey, ctx) {
+  const lower = sourceKey.toLowerCase();
+  const scopedMap = WAVE5C2B2_SCOPED_CITATION_MAPS[lower];
+  if (scopedMap) {
+    return (
+      scopedMap[emitId] ??
+      recordUnknownSource(
+        `Unmapped [${sourceKey}] feat "${name}" (${pageKey}/${emitId})`,
+        ctx,
+      )
+    );
+  }
+  return (
+    WAVE5C2B2_CITATION_BOOKS[lower] ??
+    recordUnknownSource(
+      `Unknown citation "[${sourceKey}]" on "${name}" (${pageKey})`,
+      ctx,
+    )
+  );
+}
+
+function resolveWave5c2b2Book(emitId, name, sourceKey, sphere, pageKey, ctx) {
+  if (sourceKey) {
+    return resolveWave5c2b2CitedBook(emitId, name, sourceKey, pageKey, ctx);
+  }
+  const byId = WAVE5C2B2_UNMARKED_BOOKS[emitId];
+  if (byId) return byId;
+  return PRIMARY_HANDBOOK_BY_SPHERE[sphere] ?? WAVE5C2B2_DEFAULT_BOOK;
+}
+
+function resolveWave5c2b2Sphere(override, usopEntry) {
+  if (override && Object.hasOwn(override, "sphere")) return override.sphere;
+  return usopEntry?.sphere;
+}
+
+function resolveWave5c2b2Tags(override, usopEntry, config, parsedTags) {
+  if (override?.tags) return [...override.tags].sort();
+  if (usopEntry?.tags !== undefined) return [...usopEntry.tags].sort();
+  return [...new Set([...config.baseTags, ...parsedTags])].sort();
+}
+
+function resolveWave5c2b2Metadata(emitId, parsedTags, config, usopMeta) {
+  const override = WAVE5C2B2_METADATA_OVERRIDES[emitId];
+  const usopKey = WAVE5C2B2_USOP_ALIASES[emitId] ?? emitId;
+  const usopEntry = usopMeta.get(usopKey);
+  const folder =
+    override?.folder ?? usopEntry?.category ?? config.defaultFolder;
+  const sphere = resolveWave5c2b2Sphere(override, usopEntry);
+  const tags = resolveWave5c2b2Tags(override, usopEntry, config, parsedTags);
+  return { folder, sphere, tags };
+}
+
+function shouldSkipWave5c2b2Block(
+  parsed,
+  rawBody,
+  pageKey,
+  config,
+  options,
+  ctx,
+) {
+  if (config.reuseIds?.has(parsed.id)) {
+    ctx.stats.skippedByCitation += 1;
+    return true;
+  }
+  const isCompanionWebMastery =
+    pageKey === "combat" &&
+    parsed.id === "web-mastery" &&
+    parsed.tags.includes("companion");
+  if (config.skipPr150Ids?.has(parsed.id) || isCompanionWebMastery) {
+    verifyPr150DuplicateParity(
+      parsed.id,
+      rawBody,
+      pageKey,
+      options.metaContentDir,
+      ctx,
+    );
+    ctx.stats.deduplicated += 1;
+    return true;
+  }
+  if (config.skipProxyStubIds?.has(parsed.id)) {
+    verifyProxyStubBody(parsed.id, rawBody, pageKey, ctx);
+    ctx.stats.deduplicated += 1;
+    return true;
+  }
+  return false;
+}
+
+function processWave5c2b2Block(block, pageKey, config, usopMeta, options, ctx) {
+  const parsed = parseTaggedFeatHeading(block.rawTitle, {
+    allowedParenTags: config.allowedParenTags ?? new Set(),
+    omitTags: config.omitTags ?? new Set(),
+  });
+  recordHeadingIssues(parsed, pageKey, ctx);
+
+  const rawBody = block.lines.join("\n");
+  if (
+    shouldSkipWave5c2b2Block(parsed, rawBody, pageKey, config, options, ctx)
+  ) {
+    return;
+  }
+
+  const body = cleanFeatBody(rawBody, ctx.cleanCtx);
+  if (
+    config.crossFileDupIds?.has(parsed.id) &&
+    options.crossListedFeatsById?.has(parsed.id)
+  ) {
+    checkCrossListedParity(
+      parsed.id,
+      body,
+      pageKey,
+      options.crossListedFeatsById,
+      ctx,
+    );
+    ctx.stats.deduplicated += 1;
+    return;
+  }
+
+  const emitId =
+    pageKey === "combat" && parsed.id === "web-mastery"
+      ? "web-mastery-combat"
+      : parsed.id;
+  const { folder, sphere, tags } = resolveWave5c2b2Metadata(
+    emitId,
+    parsed.tags,
+    config,
+    usopMeta,
+  );
+  const bookSlug = resolveWave5c2b2Book(
+    emitId,
+    parsed.name,
+    parsed.sourceKey,
+    sphere,
+    pageKey,
+    ctx,
+  );
+
+  const feat = {
+    id: emitId,
+    name: parsed.name,
+    ...(sphere ? { sphere } : {}),
+    folder,
+    bookSlug,
+    tags,
+    tier: "feat",
+    body,
+  };
+  registerCategoryFeat(feat, pageKey, ctx);
+}
+
+export function parseOldSopWave5c2b2Page(rawText, pageKey, options = {}) {
+  const config = WAVE5C2B2_PAGE_CONFIGS[pageKey];
+  if (!config) {
+    throw new Error(`Unknown Wave 5C-2B-2 feat page: "${pageKey}"`);
+  }
+  const ctx = createParseContext(options);
+  const metaContentDir = options.metaContentDir ?? DEFAULT_CONTENT_DIR;
+  const usopMeta = options.usopMeta ?? scanUsopFeatMetadata(metaContentDir);
+  const preprocessed = preprocessOldSopSource(rawText);
+  const { blocks, unexpectedHeadings } = splitFeatBlocks(
+    preprocessed.split("\n"),
+    new Set([4]),
+    config.bodyHeadingLevels ?? new Set(),
+  );
+  validateFlatBlocks(blocks, unexpectedHeadings, pageKey, ctx);
+
+  const pageOpts = { ...options, metaContentDir };
+  for (const block of blocks) {
+    processWave5c2b2Block(block, pageKey, config, usopMeta, pageOpts, ctx);
+  }
+
+  return finalizeFlatFeatSet(ctx, { category: pageKey });
+}
+
+export function parseOldSopWave5c2b2(archiveDir, options = {}) {
+  const sharedOpts = buildBatchSharedOptions(options);
+  const results = [];
+  const byCategory = {};
+  const seenById = new Map();
+
+  for (const [pageKey, config] of Object.entries(WAVE5C2B2_PAGE_CONFIGS)) {
+    const raw = fs.readFileSync(
+      path.join(archiveDir, config.sourceFile),
+      "utf8",
+    );
+    const res = parseOldSopWave5c2b2Page(raw, pageKey, {
+      ...sharedOpts,
+      crossListedFeatsById: seenById,
+    });
+    results.push(res);
+    byCategory[pageKey] = res.feats;
+    for (const feat of res.feats) {
+      if (!seenById.has(feat.id)) seenById.set(feat.id, feat);
+    }
+  }
+
+  const { allFeats, batchIdCollisions } = collectBatchFeats(results);
+  return {
+    ...mergeDiagnosticResults(results, allFeats, batchIdCollisions),
+    byCategory,
+  };
+}
+
 // ─── Stage 4: Rendering & two-phase safe writer ──────────────────────────────
 
 function yamlQuote(value) {
@@ -1715,10 +2180,21 @@ const KIND_FLAGS = {
   "--dual-sphere": "dual-sphere",
   "--wave5c2a": "wave5c2a",
   "--wave5c2b1": "wave5c2b1",
+  "--wave5c2b2": "wave5c2b2",
   "--racial": "racial",
   "--item-creation": "item-creation",
   "--protokinesis": "protokinesis",
   "--technomancy-feats": "technomancy-feats",
+  "--aristeia": "aristeia",
+  "--theurge": "theurge",
+  "--combat": "combat",
+  "--counterspell": "counterspell",
+  "--drawback": "drawback",
+  "--extra": "extra",
+  "--general": "general",
+  "--metamagic": "metamagic",
+  "--ritual": "ritual",
+  "--teamwork": "teamwork",
 };
 
 const VALUE_FLAGS = {
@@ -1808,39 +2284,59 @@ const SINGLE_FILE_CLI_RUNNERS = {
   },
 };
 
+const BATCH_CLI_RUNNERS = {
+  wave5c2a: parseOldSopWave5c2a,
+  wave5c2b1: parseOldSopWave5c2b1,
+  wave5c2b2: parseOldSopWave5c2b2,
+};
+
+function runCategoryCli(opts, baseOpts) {
+  const config = CATEGORY_FEAT_CONFIGS[opts.category];
+  if (!config) {
+    throw new Error(`Unknown --category "${opts.category}"`);
+  }
+  const sourcePath =
+    opts.sourceFile ?? path.join(opts.archiveDir, config.sourceFile);
+  return {
+    label: `category-${opts.category}`,
+    parsed: parseOldSopCategoryFeats(
+      fs.readFileSync(sourcePath, "utf8"),
+      opts.category,
+      baseOpts,
+    ),
+  };
+}
+
+function runWave5c2b2PageCli(opts, baseOpts) {
+  const config = WAVE5C2B2_PAGE_CONFIGS[opts.kind];
+  const sourcePath =
+    opts.sourceFile ?? path.join(opts.archiveDir, config.sourceFile);
+  return {
+    label: `${opts.kind}-feats`,
+    parsed: parseOldSopWave5c2b2Page(
+      fs.readFileSync(sourcePath, "utf8"),
+      opts.kind,
+      baseOpts,
+    ),
+  };
+}
+
 function runParseForCli(opts) {
   const baseOpts = {
     contentDir: opts.contentDir,
     linkContentDir: DEFAULT_CONTENT_DIR,
     metaContentDir: DEFAULT_CONTENT_DIR,
   };
-  if (opts.kind === "wave5c2a") {
+  const batchRunner = BATCH_CLI_RUNNERS[opts.kind];
+  if (batchRunner) {
     return {
-      label: "wave5c2a",
-      parsed: parseOldSopWave5c2a(opts.archiveDir, baseOpts),
+      label: opts.kind,
+      parsed: batchRunner(opts.archiveDir, baseOpts),
     };
   }
-  if (opts.kind === "wave5c2b1") {
-    return {
-      label: "wave5c2b1",
-      parsed: parseOldSopWave5c2b1(opts.archiveDir, baseOpts),
-    };
-  }
-  if (opts.kind === "category") {
-    const config = CATEGORY_FEAT_CONFIGS[opts.category];
-    if (!config) {
-      throw new Error(`Unknown --category "${opts.category}"`);
-    }
-    const sourcePath =
-      opts.sourceFile ?? path.join(opts.archiveDir, config.sourceFile);
-    return {
-      label: `category-${opts.category}`,
-      parsed: parseOldSopCategoryFeats(
-        fs.readFileSync(sourcePath, "utf8"),
-        opts.category,
-        baseOpts,
-      ),
-    };
+  if (opts.kind === "category") return runCategoryCli(opts, baseOpts);
+  if (Object.hasOwn(WAVE5C2B2_PAGE_CONFIGS, opts.kind)) {
+    return runWave5c2b2PageCli(opts, baseOpts);
   }
   const runner =
     SINGLE_FILE_CLI_RUNNERS[opts.kind] ??

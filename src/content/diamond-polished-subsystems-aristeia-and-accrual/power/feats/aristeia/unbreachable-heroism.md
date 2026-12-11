@@ -1,6 +1,7 @@
 ---
 id: unbreachable-heroism
 name: "Unbreachable Heroism"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Gain temporary hit points when regaining martial focus and a larger replenishable pool while in Aristeia."

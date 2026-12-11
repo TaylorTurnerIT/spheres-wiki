@@ -1,6 +1,7 @@
 ---
 id: terrain-defiler
 name: Terrain Defiler
+edition: "ultimate"
 tags:
   - defiler
   - drawback

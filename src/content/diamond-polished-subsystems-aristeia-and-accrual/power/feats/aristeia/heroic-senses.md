@@ -1,6 +1,7 @@
 ---
 id: heroic-senses
 name: "Heroic Senses"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Gain a bonus to Perception checks and acquire all-around vision, blindsense, blindsight, and True Perception in Aristeia."
