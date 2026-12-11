@@ -40,6 +40,11 @@ export const DTRPG_BOOK_MAP = {
   253494: "archetypes-of-power",
   260006: "necromancers-handbook",
   265379: "tempestarians-handbook",
+  268665: "fey-binders-handbook",
+  271735: "worldwalkers-handbook",
+  271823: "arcforge-campaign-setting-spheres-of-influence",
+  276206: "spheres-apocrypha-apex-shifter",
+  281560: "generals-handbook",
 };
 
 const INLINE_CITATION_BOOK_MAP = {
@@ -78,6 +83,9 @@ export const MIXED_EDITION_BOOKS = new Set([
   "champions-of-the-spheres",
   "the-bear-sphere",
   "wild-magic",
+  "worlds-of-power",
+  "spheres-apocrypha-apex-shifter",
+  "generals-handbook",
 ]);
 
 const PROTECTED_BOOKS = new Set(["ultimate-spheres-of-power"]);
@@ -95,6 +103,30 @@ export const REUSED_EXISTING_ARCHETYPES = {
   psychomancer: "archetypes-of-power",
   "soul-with-many-faces": "archetypes-of-power",
   "withering-witch": "archetypes-of-power",
+};
+
+// 15 verified editionless Sphere-class archetypes reused in place (never touched).
+export const REUSED_SPHERE_ARCHETYPES = {
+  collective: "generals-handbook",
+  draugr: "champions-of-the-spheres",
+  "empathic-duelist": "champions-of-the-spheres",
+  "martial-armorist": "champions-of-the-spheres",
+  "martial-hedgewitch": "champions-of-the-spheres",
+  "martial-mageknight": "champions-of-the-spheres",
+  "martial-shifter": "champions-of-the-spheres",
+  "spirit-blade": "champions-of-the-spheres",
+  vector: "champions-of-the-spheres",
+  "living-weapon": "abjurers-handbook",
+  "marshal-controller": "abjurers-handbook",
+  mage: "worlds-of-power",
+  shaman: "worlds-of-power",
+  wunderkind: "worlds-of-power",
+  savant: "spheres-of-might",
+};
+
+export const ALL_REUSED_ARCHETYPES = {
+  ...REUSED_EXISTING_ARCHETYPES,
+  ...REUSED_SPHERE_ARCHETYPES,
 };
 
 function cfg(id, name, className, defaultBook, spheres = []) {
@@ -403,6 +435,483 @@ export const OLD_PF1E_ARCHETYPE_CONFIGS = Object.fromEntries(
   ].map((entry) => [entry.id, entry]),
 );
 
+// 96 Original Spheres of Power Sphere-class archetypes (Wave 6B-2).
+export const OLD_SPHERE_ARCHETYPE_CONFIGS = Object.fromEntries(
+  [
+    // Split Ultimate Isolation — DTRPG 271823 Arcforge Campaign Setting: Spheres of Influence
+    cfg(
+      "technopath",
+      "Technopath",
+      "symbiat",
+      "arcforge-campaign-setting-spheres-of-influence",
+      ["mind"],
+    ),
+
+    // DTRPG 151284 — Spheres of Power: Expanded Options (27)
+    cfg(
+      "beastmind",
+      "Beastmind",
+      "shifter",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "devourer",
+      "Devourer",
+      "thaumaturge",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "divine-lariat",
+      "Divine Lariat",
+      "mageknight",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "dragonblooded-mortal",
+      "Dragonblooded Mortal",
+      "hedgewitch",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "dragoon",
+      "Dragoon",
+      "mageknight",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "dual-channeler",
+      "Dual Channeler",
+      "soul-weaver",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "earth-warrior",
+      "Earth Warrior",
+      "elementalist",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "flame-warrior",
+      "Flame Warrior",
+      "elementalist",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "geomancer",
+      "Geomancer",
+      "elementalist",
+      "spheres-of-power-expanded-options",
+      ["nature"],
+    ),
+    cfg(
+      "hypnotist",
+      "Hypnotist",
+      "eliciter",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg("id", "Id", "eliciter", "spheres-of-power-expanded-options"),
+    cfg(
+      "lichling",
+      "Lichling",
+      "soul-weaver",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "pack-master",
+      "Pack Master",
+      "shifter",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "pactmage",
+      "Pactmage",
+      "thaumaturge",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "reincarnated-master",
+      "Reincarnated Master",
+      "incanter",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "seelie-disciple",
+      "Seelie Disciple",
+      "fey-adept",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "symbiotic-knight",
+      "Symbiotic Knight",
+      "armorist",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg("synapse", "Synapse", "symbiat", "spheres-of-power-expanded-options"),
+    cfg(
+      "telekinetic-warrior",
+      "Telekinetic Warrior",
+      "symbiat",
+      "spheres-of-power-expanded-options",
+      ["telekinesis"],
+    ),
+    cfg(
+      "triple-goddess",
+      "Triple Goddess",
+      "hedgewitch",
+      "spheres-of-power-expanded-options",
+      ["death", "fate", "life"],
+    ),
+    cfg(
+      "unseelie-disciple",
+      "Unseelie Disciple",
+      "fey-adept",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "utterdark-champion",
+      "Utterdark Champion",
+      "mageknight",
+      "spheres-of-power-expanded-options",
+      ["dark"],
+    ),
+    cfg(
+      "warleader",
+      "Warleader",
+      "armorist",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg("warlock", "Warlock", "incanter", "spheres-of-power-expanded-options"),
+    cfg(
+      "warrior-of-holy-light",
+      "Warrior of Holy Light",
+      "mageknight",
+      "spheres-of-power-expanded-options",
+      ["light"],
+    ),
+    cfg(
+      "water-warrior",
+      "Water Warrior",
+      "elementalist",
+      "spheres-of-power-expanded-options",
+    ),
+    cfg(
+      "wind-warrior",
+      "Wind Warrior",
+      "elementalist",
+      "spheres-of-power-expanded-options",
+    ),
+
+    // DTRPG 260006 — The Necromancer's Handbook (5)
+    cfg("bonewright", "Bonewright", "armorist", "necromancers-handbook", [
+      "death",
+    ]),
+    cfg(
+      "dread-crusader",
+      "Dread Crusader",
+      "mageknight",
+      "necromancers-handbook",
+      ["death"],
+    ),
+    cfg("famine-spirit", "Famine Spirit", "shifter", "necromancers-handbook", [
+      "death",
+    ]),
+    cfg("gravecrawler", "Gravecrawler", "symbiat", "necromancers-handbook", [
+      "death",
+    ]),
+    cfg("soul-adept", "Soul Adept", "elementalist", "necromancers-handbook", [
+      "death",
+    ]),
+
+    // DTRPG 196160 — The Shapeshifter's Handbook (4)
+    cfg(
+      "experimentalist",
+      "Experimentalist",
+      "thaumaturge",
+      "shapeshifters-handbook",
+      ["alteration"],
+    ),
+    cfg("protean", "Protean", "shifter", "shapeshifters-handbook", [
+      "alteration",
+    ]),
+    cfg("resizer", "Resizer", "mageknight", "shapeshifters-handbook", [
+      "alteration",
+    ]),
+    cfg("warshifter", "Warshifter", "shifter", "shapeshifters-handbook", [
+      "alteration",
+    ]),
+
+    // DTRPG 268665 — The Fey Binder's Handbook (1 + 1 unmatched)
+    cfg("sidhe-invoker", "Sidhe Invoker", "fey-adept", "fey-binders-handbook", [
+      "fallen-fey",
+    ]),
+    cfg("fey-incarnate", "Fey Incarnate", "shifter", "fey-binders-handbook", [
+      "alteration",
+      "fallen-fey",
+    ]),
+
+    // DTRPG 265379 — The Tempestarian's Handbook (1)
+    cfg("vajrahasta", "Vajrahasta", "armorist", "tempestarians-handbook", [
+      "weather",
+    ]),
+
+    // Sphere handbooks without explicit DTRPG links (51)
+    // Destroyer's Handbook (7)
+    cfg(
+      "admixture-savant",
+      "Admixture Savant",
+      "elementalist",
+      "destroyers-handbook",
+      ["destruction"],
+    ),
+    cfg("blaster", "Blaster", "armorist", "destroyers-handbook", [
+      "destruction",
+    ]),
+    cfg("doomblade", "Doomblade", "mageknight", "destroyers-handbook", [
+      "destruction",
+    ]),
+    cfg(
+      "elemental-scion",
+      "Elemental Scion",
+      "shifter",
+      "destroyers-handbook",
+      ["alteration", "destruction"],
+    ),
+    cfg("entropic-sage", "Entropic Sage", "hedgewitch", "destroyers-handbook", [
+      "destruction",
+    ]),
+    cfg(
+      "kinetic-scourge",
+      "Kinetic Scourge",
+      "mageknight",
+      "destroyers-handbook",
+      ["destruction"],
+    ),
+    cfg(
+      "soulfire-master",
+      "Soulfire Master",
+      "thaumaturge",
+      "destroyers-handbook",
+      ["destruction"],
+    ),
+
+    // Wild Magic (2, mixed book -> explicit edition: "original")
+    cfg("arcanophage", "Arcanophage", "elementalist", "wild-magic"),
+    cfg("wild-mage", "Wild Mage", "thaumaturge", "wild-magic"),
+
+    // Mentalist's Handbook (3)
+    cfg("beastlord", "Beastlord", "shifter", "mentalists-handbook", ["mind"]),
+    cfg("egregore", "Egregore", "symbiat", "mentalists-handbook", ["mind"]),
+    cfg("fright-wright", "Fright Wright", "eliciter", "mentalists-handbook", [
+      "mind",
+    ]),
+
+    // Sanguinist's Handbook (1)
+    cfg("bloodscarred", "Bloodscarred", "symbiat", "sanguinists-handbook", [
+      "blood",
+    ]),
+
+    // Chronomancer's Handbook (1)
+    cfg("chronomancer", "Chronomancer", "symbiat", "chronomancers-handbook", [
+      "time",
+    ]),
+
+    // Battlemage's Handbook (5)
+    cfg("dark-presence", "Dark Presence", "eliciter", "battlemages-handbook", [
+      "war",
+    ]),
+    cfg(
+      "ghost-sovereign",
+      "Ghost Sovereign",
+      "soul-weaver",
+      "battlemages-handbook",
+      ["war"],
+    ),
+    cfg("iron-mage", "Iron Mage", "hedgewitch", "battlemages-handbook", [
+      "war",
+    ]),
+    cfg("wardmage", "Wardmage", "mageknight", "battlemages-handbook", ["war"]),
+    cfg("warmonger", "Warmonger", "symbiat", "battlemages-handbook", ["war"]),
+
+    // Nyctomancer's Handbook (5)
+    cfg("darkshaper", "Darkshaper", "armorist", "nyctomancers-handbook", [
+      "dark",
+    ]),
+    cfg("invidian", "Invidian", "symbiat", "nyctomancers-handbook", ["dark"]),
+    cfg(
+      "nocturnal-predator",
+      "Nocturnal Predator",
+      "shifter",
+      "nyctomancers-handbook",
+      ["dark"],
+    ),
+    cfg("skulk", "Skulk", "fey-adept", "nyctomancers-handbook", ["dark"]),
+    cfg("void-gazer", "Void Gazer", "thaumaturge", "nyctomancers-handbook", [
+      "dark",
+    ]),
+
+    // Creator's Handbook (4)
+    cfg("dustbringer", "Dustbringer", "mageknight", "creators-handbook", [
+      "creation",
+    ]),
+    cfg(
+      "knight-of-willpower",
+      "Knight of Willpower",
+      "thaumaturge",
+      "creators-handbook",
+      ["creation"],
+    ),
+    cfg("lingchi-warrior", "Lingchi Warrior", "armorist", "creators-handbook", [
+      "creation",
+    ]),
+    cfg("word-witch", "Word Witch", "fey-adept", "creators-handbook", [
+      "creation",
+    ]),
+
+    // Diviner's Handbook (1)
+    cfg(
+      "eldritch-cultist",
+      "Eldritch Cultist",
+      "thaumaturge",
+      "diviners-handbook",
+      ["divination"],
+    ),
+
+    // Telekinetic's Handbook (4)
+    cfg(
+      "electrokinetic",
+      "Electrokinetic",
+      "elementalist",
+      "telekinetics-handbook",
+      ["telekinesis"],
+    ),
+    cfg(
+      "hekatonkheires",
+      "Hekatonkheires",
+      "symbiat",
+      "telekinetics-handbook",
+      ["telekinesis"],
+    ),
+    cfg("soaring-blade", "Soaring Blade", "armorist", "telekinetics-handbook", [
+      "telekinesis",
+    ]),
+    cfg(
+      "unseen-horror",
+      "Unseen Horror",
+      "thaumaturge",
+      "telekinetics-handbook",
+      ["telekinesis"],
+    ),
+
+    // Auspician's Handbook (1)
+    cfg("grim-disciple", "Grim Disciple", "mageknight", "auspicians-handbook", [
+      "fate",
+    ]),
+
+    // Enhancer's Handbook (2)
+    cfg(
+      "herculean-scion",
+      "Herculean Scion",
+      "mageknight",
+      "enhancers-handbook",
+      ["enhancement"],
+    ),
+    cfg("whitesmith", "Whitesmith", "armorist", "enhancers-handbook", [
+      "enhancement",
+    ]),
+
+    // Conjurer's Handbook (4)
+    cfg(
+      "knight-summoner",
+      "Knight-Summoner",
+      "mageknight",
+      "conjurers-handbook",
+      ["conjuration"],
+    ),
+    cfg("pact-master", "Pact Master", "thaumaturge", "conjurers-handbook", [
+      "conjuration",
+    ]),
+    cfg(
+      "twinsoul-elementalist",
+      "Twinsoul Elementalist",
+      "elementalist",
+      "conjurers-handbook",
+      ["conjuration"],
+    ),
+    cfg("void-wielder", "Void Wielder", "armorist", "conjurers-handbook", [
+      "conjuration",
+    ]),
+
+    // Trickster's Handbook (2)
+    cfg("operative", "Operative", "symbiat", "tricksters-handbook", [
+      "illusion",
+    ]),
+    cfg("solipsist", "Solipsist", "fey-adept", "tricksters-handbook", [
+      "illusion",
+    ]),
+
+    // Vivomancer's Handbook (1)
+    cfg("pharmakon", "Pharmakon", "soul-weaver", "vivomancers-handbook", [
+      "life",
+    ]),
+
+    // Illuminator's Handbook (2)
+    cfg(
+      "radiant-protean",
+      "Radiant Protean",
+      "shifter",
+      "illuminators-handbook",
+      ["light"],
+    ),
+    cfg("sun-warrior", "Sun Warrior", "mageknight", "illuminators-handbook", [
+      "light",
+    ]),
+
+    // Geomancer's Handbook (2)
+    cfg("totemist", "Totemist", "soul-weaver", "geomancers-handbook", [
+      "nature",
+    ]),
+    cfg("warden", "Warden", "armorist", "geomancers-handbook", ["nature"]),
+
+    // Worlds of Power (1, mixed book -> explicit edition: "original")
+    cfg("dendrite", "Dendrite", "hedgewitch", "worlds-of-power"),
+
+    // The Wraith (3, inherits edition: "original")
+    cfg("mistshade", "Mistshade", "wraith", "the-wraith"),
+    cfg("swarmheart", "Swarmheart", "wraith", "the-wraith"),
+    cfg("unbodied", "Unbodied", "wraith", "the-wraith"),
+
+    // Unmatched Sphere-class archetypes (5 more; fey-incarnate listed under fey-binders-handbook above)
+    cfg(
+      "apex-shifter",
+      "Apex Shifter",
+      "shifter",
+      "spheres-apocrypha-apex-shifter",
+      ["alteration"],
+    ),
+    cfg("battlemind", "Battlemind", "symbiat", "generals-handbook"),
+    cfg(
+      "broadcast-blade",
+      "Broadcast Blade",
+      "mageknight",
+      "worldwalkers-handbook",
+      ["warp"],
+    ),
+    cfg(
+      "dimension-shifter",
+      "Dimension Shifter",
+      "shifter",
+      "worldwalkers-handbook",
+      ["warp"],
+    ),
+    cfg("inventioneer", "Inventioneer", "armorist", "champions-of-the-spheres"),
+  ].map((entry) => [entry.id, entry]),
+);
+
+export const ALL_OLD_ARCHETYPE_CONFIGS = {
+  ...OLD_PF1E_ARCHETYPE_CONFIGS,
+  ...OLD_SPHERE_ARCHETYPE_CONFIGS,
+};
+
 const ABILITY_TYPE_MAP = {
   ex: "extraordinary",
   su: "supernatural",
@@ -437,14 +946,36 @@ const KNOWN_ORIGINAL_SPHERES = new Set([
 // Standalone bold lines (no body on same line) that start a real feature.
 const SOLO_BOLD_FEATURE_NAMES = new Set(["alchemical discoveries"]);
 
+// Colonless inline bold lines (`**Name** body...`) that start a real feature.
+const COLONLESS_BOLD_FEATURE_NAMES = new Set(["arsenal trick", "iatrogen"]);
+
+// Wikidot heading sections that hold sub-options (`**Sub-item:**` stays inside).
+const OPTION_LIST_HEADING_NAMES = new Set([
+  "pactmage patrons",
+  "mystic combat",
+  "pact invocations",
+  "arsenal tricks",
+  "swarmheart haunts",
+]);
+
 const NON_FEATURE_BOLD_PREFIXES = [
   "table:",
   "note:",
   "wiki note:",
+  "author's note:",
   "example:",
   "examples:",
   "special:",
 ];
+
+const NON_FEATURE_BOLD_NAMES = new Set([
+  "note",
+  "wiki note",
+  "author's note",
+  "example",
+  "examples",
+  "special",
+]);
 
 const ORDINAL_WORDS = {
   first: 1,
@@ -651,27 +1182,38 @@ function rewriteInternalWikidotLinks(text) {
   );
 }
 
+function normalizeBrokenBoldAbilityTags(text) {
+  return text.replace(
+    /^\*\*([^*\n]+?)\s+\(\*\*(Ex|Su|Sp)\):/gim,
+    "**$1 ($2):**",
+  );
+}
+
 function preprocessArchetypeSource(rawText) {
   const base = preprocessOldSopSource(rawText);
-  return rewriteInternalWikidotLinks(convertBlockTables(base));
+  return normalizeBrokenBoldAbilityTags(
+    rewriteInternalWikidotLinks(convertBlockTables(base)),
+  );
 }
 
 // ─── Stage 2: Feature splitting & metadata extraction ────────────────────────
 
-function parseBoldFeatureStart(trimmedLine) {
-  // Match `**Feature Name:** rest` or `**Feature Name (Su):** rest`
+function matchColonBoldStart(trimmedLine) {
   const colonMatch = trimmedLine.match(/^\*\*([^*\n]+?):\*\*(?:\s+(.*))?$/);
-  if (colonMatch) {
-    const rawName = normalizeQuotes(colonMatch[1]).trim();
-    const rest = (colonMatch[2] ?? "").trim();
-    const lower = rawName.toLowerCase();
-    if (NON_FEATURE_BOLD_PREFIXES.some((p) => lower.startsWith(p))) {
-      return null;
-    }
-    return { rawName, rest, isSolo: rest.length === 0 };
+  if (!colonMatch) return null;
+  const rawName = normalizeQuotes(colonMatch[1]).trim();
+  const rest = (colonMatch[2] ?? "").trim();
+  const lower = rawName.toLowerCase();
+  if (
+    NON_FEATURE_BOLD_NAMES.has(lower) ||
+    NON_FEATURE_BOLD_PREFIXES.some((p) => lower.startsWith(p))
+  ) {
+    return null;
   }
+  return { rawName, rest, isSolo: rest.length === 0 };
+}
 
-  // Match `**Feature Name (Ex|Su|Sp)** rest` (missing colon, e.g. worldsoul-incarnate)
+function matchSpecialBoldStart(trimmedLine) {
   const abilityMatch = trimmedLine.match(
     /^\*\*([^*\n]+?\((?:Ex|Su|Sp)\))\*\*(?:\s+(.*))?$/i,
   );
@@ -682,8 +1224,13 @@ function parseBoldFeatureStart(trimmedLine) {
       isSolo: false,
     };
   }
-
-  // Match approved standalone bold feature headings (e.g. `**Alchemical Discoveries**`)
+  const colonlessMatch = trimmedLine.match(/^\*\*([^*\n]+?)\*\*\s+(.+)$/);
+  if (colonlessMatch) {
+    const rawName = normalizeQuotes(colonlessMatch[1]).trim();
+    if (COLONLESS_BOLD_FEATURE_NAMES.has(rawName.toLowerCase())) {
+      return { rawName, rest: colonlessMatch[2].trim(), isSolo: false };
+    }
+  }
   const soloMatch = trimmedLine.match(/^\*\*([^*\n]+?)\*\*\s*$/);
   if (soloMatch) {
     const rawName = normalizeQuotes(soloMatch[1]).trim();
@@ -692,6 +1239,10 @@ function parseBoldFeatureStart(trimmedLine) {
     }
   }
   return null;
+}
+
+function parseBoldFeatureStart(trimmedLine) {
+  return matchColonBoldStart(trimmedLine) ?? matchSpecialBoldStart(trimmedLine);
 }
 
 function extractFeatureNameAndTags(rawName) {
@@ -714,10 +1265,14 @@ function flushCurrentBlock(state) {
   state.current = null;
 }
 
-function startFeatureBlock(rawName, firstLine, state) {
+function startFeatureBlock(rawName, firstLine, state, isOptionList = false) {
   state.inRecommended = false;
   flushCurrentBlock(state);
-  state.current = { rawName, lines: firstLine ? [firstLine] : [] };
+  state.current = {
+    rawName,
+    lines: firstLine ? [firstLine] : [],
+    isOptionList,
+  };
 }
 
 function appendArchetypeBodyLine(rawLine, trimmed, state) {
@@ -727,6 +1282,22 @@ function appendArchetypeBodyLine(rawLine, trimmed, state) {
   }
   const dest = state.current ? state.current.lines : state.introLines;
   dest.push(rawLine);
+}
+
+function isOptionListHeading(rawTitle) {
+  const { name } = extractFeatureNameAndTags(rawTitle);
+  return OPTION_LIST_HEADING_NAMES.has(name.toLowerCase());
+}
+
+function tryStartHeadingBlock(trimmed, state) {
+  const heading = parseWikidotHeading(trimmed);
+  if (!heading) return false;
+  const optionList = isOptionListHeading(heading.rawTitle);
+  if (heading.level <= 3 || (heading.level === 4 && optionList)) {
+    startFeatureBlock(heading.rawTitle, "", state, optionList);
+    return true;
+  }
+  return false;
 }
 
 function handleArchetypeLine(rawLine, state) {
@@ -740,15 +1311,11 @@ function handleArchetypeLine(rawLine, state) {
     );
     return;
   }
-  if (boldStart) {
+  if (boldStart && !state.current?.isOptionList) {
     startFeatureBlock(boldStart.rawName, boldStart.rest, state);
     return;
   }
-  const heading = parseWikidotHeading(trimmed);
-  if (heading && heading.level <= 3) {
-    startFeatureBlock(heading.rawTitle, "", state);
-    return;
-  }
+  if (tryStartHeadingBlock(trimmed, state)) return;
   appendArchetypeBodyLine(rawLine, trimmed, state);
 }
 
@@ -787,6 +1354,8 @@ function matchOpeningLevelPhrase(sentence) {
     /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+level\s+(\d+)\b/i,
     /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+([a-z]+)\s+level(?:\s+on)?\b/i,
     /^(\d+)(?:st|nd|rd|th)\s+level\s*,/i,
+    /^When\s+[^,]+?\s+reaches\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
+    /^Whenever\s+[^,]+?\s+of\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
     /\bwho\s+reach\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
     /\bof\s+at\s+least\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
   ];
@@ -803,41 +1372,59 @@ function matchGainAtLevel(sentence) {
   // Conditional "If ... chooses to gain ... at 5th..." (e.g. Nature Bond)
   // applies at level 1 when the choice is made, not level 5.
   if (/^if\b/i.test(sentence)) return null;
-  if (!/\bgains?\b/i.test(sentence)) return null;
+  if (!/\b(?:gains?|must\s+select|may\s+select)\b/i.test(sentence)) return null;
   const m = sentence.match(
-    /\bat\s+(?:(\d+)(?:st|nd|rd|th)|([a-z]+))(?:\s+level\b|,)/i,
+    /\bat\s+(?:level\s+(\d+)\b|(?:(\d+)(?:st|nd|rd|th)|([a-z]+))(?:\s+level\b|,))/i,
   );
   if (!m) return null;
-  return parseOrdinalOrDigit(m[1] ?? m[2]);
+  return parseOrdinalOrDigit(m[1] ?? m[2] ?? m[3]);
 }
 
 function isLevel1MechanicalGrant(sentence) {
-  return /\b(?:gains?|may\s+(?:spend|use|recharge|cast|select|choose|imbue|make))\b/i.test(
+  if (/^As\s+[^,]+?\s+gains?\s+levels\b/i.test(sentence)) return false;
+  return /\b(?:gains?(?!\s+levels\b)|may\s+(?:spend|use|recharge|cast|select|choose|imbue|make))\b/i.test(
     sentence,
   );
 }
 
-export function detectFeatureLevel(bodyText, replaces = [], alters = []) {
-  const firstPara = (bodyText.split(/\n{2,}/)[0] ?? "").trim();
-  const sentences = firstPara.split(/(?<=[.!?])\s+/);
-  const firstSent = sentences[0] ?? "";
-  const secondSent = sentences[1] ?? "";
-
-  const fromFirst =
-    matchOpeningLevelPhrase(firstSent) ?? matchGainAtLevel(firstSent);
-  if (fromFirst !== null) return fromFirst;
-
-  if (secondSent && !isLevel1MechanicalGrant(firstSent)) {
-    const fromSecond = matchOpeningLevelPhrase(secondSent);
+function detectFlavorFollowupLevel(paras, sentences, firstSent) {
+  if (isLevel1MechanicalGrant(firstSent)) return null;
+  if (sentences[1]) {
+    const fromSecond = matchOpeningLevelPhrase(sentences[1]);
     if (fromSecond !== null) return fromSecond;
   }
+  if (paras.length > 1 && sentences.length === 1) {
+    const secondParaFirst = (paras[1].split(/(?<=[.!?])\s+/)[0] ?? "").trim();
+    return matchOpeningLevelPhrase(secondParaFirst);
+  }
+  return null;
+}
 
+function detectBaseTargetLevel(replaces, alters) {
   for (const target of [...replaces, ...alters]) {
     if (Object.hasOwn(BASE_FEATURE_LEVEL_MAP, target)) {
       return BASE_FEATURE_LEVEL_MAP[target];
     }
   }
-  return 1;
+  return null;
+}
+
+export function detectFeatureLevel(bodyText, replaces = [], alters = []) {
+  const paras = bodyText
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const firstPara = paras[0] ?? "";
+  const sentences = firstPara.split(/(?<=[.!?])\s+/);
+  const firstSent = sentences[0] ?? "";
+
+  return (
+    matchOpeningLevelPhrase(firstSent) ??
+    matchGainAtLevel(firstSent) ??
+    detectFlavorFollowupLevel(paras, sentences, firstSent) ??
+    detectBaseTargetLevel(replaces, alters) ??
+    1
+  );
 }
 
 const COMPOUND_FEATURE_PHRASES = [
@@ -925,7 +1512,299 @@ function parseFeatureTargetList(clauseText) {
   return ids;
 }
 
-export function extractReplacesAndAlters(bodyText) {
+const SPHERE_NON_FEATURE_SLUGS = new Set([
+  "skill-list",
+  "class-skills",
+  "saving-throws",
+  "hit-die",
+  "base-attack-bonus",
+  "alignment",
+  "previous-use",
+  "existing-invocation",
+  "existing",
+]);
+
+const SPHERE_FEATURE_ALIASES = {
+  armorist: {
+    proficiencies: "armorist-weapon-and-armor-proficiency",
+    "weapon-and-armor-proficiencies": "armorist-weapon-and-armor-proficiency",
+    "summoned-equipment": "armorist-summon-equipment-su",
+    "arsenal-tricks": "armorist-arsenal-trick",
+  },
+  elementalist: {
+    "bonus-combat-feat": "elementalist-combat-feat",
+    "bonus-combat-feats": "elementalist-combat-feat",
+    "bonus-feat": "elementalist-combat-feat",
+    "bonus-feats": "elementalist-combat-feat",
+    "weapon-and-armor-proficiencies":
+      "elementalist-weapon-and-armor-proficiency",
+  },
+  eliciter: {
+    emotion: "eliciter-emotions",
+    "weapon-and-armor-proficiencies": "eliciter-weapon-and-armor-proficiency",
+  },
+  "fey-adept": {
+    "weapon-and-armor-proficiencies": "fey-adept-weapon-and-armor-proficiency",
+  },
+  hedgewitch: {
+    "weapon-and-armor-proficiency": "hedgewitch-weapon-and-armor-training",
+    "weapon-and-armor-proficiencies": "hedgewitch-weapon-and-armor-training",
+    secrets: "hedgewitch-secret",
+  },
+  incanter: {
+    "bonus-feats": "incanter-bonus-feat",
+    "usual-magic-talents": "incanter-magic-talents",
+    "magic-talent": "incanter-magic-talents",
+    "weapon-and-armor-proficiencies": "incanter-weapon-and-armor-proficiency",
+  },
+  mageknight: {
+    "weapon-and-armor-proficiencies": "mageknight-weapon-and-armor-proficiency",
+    "weapon-proficiencies": "mageknight-weapon-and-armor-proficiency",
+    "magic-talent": "mageknight-magic-talents",
+    talent: "mageknight-magic-talents",
+    "bonus-talent": "mageknight-magic-talents",
+    "all-magic-talents": "mageknight-magic-talents",
+    "bonus-combat-feat": "mageknight-combat-feat",
+    "bonus-combat-feats": "mageknight-combat-feat",
+    "combat-feats": "mageknight-combat-feat",
+  },
+  shifter: {
+    "bestial-traits": "shifter-bestial-trait",
+    "all-bestial-traits": "shifter-bestial-trait",
+    "steal-languages": "shifter-steal-language-su",
+    "weapon-and-armor-proficiencies": "shifter-weapon-and-armor-proficiency",
+  },
+  "soul-weaver": {
+    "blessing-blight": "soul-weaver-blessingblight",
+    "blessings-and-blights": "soul-weaver-blessingblight",
+    blessings: "soul-weaver-blessingblight",
+    blights: "soul-weaver-blessingblight",
+    "weapon-and-armor-proficiencies":
+      "soul-weaver-weapon-and-armor-proficiency",
+  },
+  symbiat: {
+    "weapon-and-armor-proficiencies": "symbiat-weapon-and-armor-proficiency",
+    "trap-sense": "symbiat-trapsense-ex",
+    "magic-talent": "symbiat-magic-talents",
+  },
+  thaumaturge: {
+    "bonus-feat": "thaumaturge-bonus-feats",
+    "normal-invocation-options": "thaumaturge-invocations",
+    invocation: "thaumaturge-invocations",
+    "weapon-and-armor-proficiency": "thaumaturge-weapon-and-armor-training",
+    "weapon-and-armor-proficiencies": "thaumaturge-weapon-and-armor-training",
+  },
+  wraith: {
+    "weapon-and-armor-proficiency": "wraith-weapon-and-armor-proficiencies",
+    "weapon-and-armor-proficiencies": "wraith-weapon-and-armor-proficiencies",
+    "magic-talent": "wraith-magic-talents",
+    "wraith-haunt": "wraith-wraith-haunts",
+  },
+};
+
+const SPHERE_FEATURE_SUBABILITIES = {
+  armorist: {
+    "summon-armor": "armorist-summon-equipment-su",
+    "bind-staff": "armorist-bound-equipment-su",
+  },
+  eliciter: {
+    fascinate: "eliciter-hypnotism-su",
+    liberate: "eliciter-hypnotism-su",
+    terrorize: "eliciter-hypnotism-su",
+    "inspire-greatness": "eliciter-hypnotism-su",
+    insanity: "eliciter-hypnotism-su",
+    "inspire-heroics": "eliciter-hypnotism-su",
+    "inspire-heroism": "eliciter-hypnotism-su",
+    reverence: "eliciter-hypnotism-su",
+  },
+  "fey-adept": {
+    shadowmark: "fey-adept-shadowstuff",
+    "create-reality": "fey-adept-shadowstuff",
+    "improved-create-reality": "fey-adept-shadowstuff",
+    "greater-create-reality": "fey-adept-shadowstuff",
+  },
+  "soul-weaver": {
+    "summon-spirit": "soul-weaver-bound-nexus",
+    "summon-spirit-i": "soul-weaver-bound-nexus",
+    "blessed-soul": "soul-weaver-bound-nexus",
+    ii: "soul-weaver-bound-nexus",
+    iii: "soul-weaver-bound-nexus",
+    iv: "soul-weaver-bound-nexus",
+    v: "soul-weaver-bound-nexus",
+  },
+  symbiat: {
+    "telekinetic-manipulation": "symbiat-psionics-su",
+    "telekinetic-edge": "symbiat-psionics-su",
+    "psionic-fortress": "symbiat-psionics-su",
+    "telekinetic-colossus": "symbiat-psionics-su",
+    "battlefield-relay": "symbiat-psionics-su",
+  },
+  thaumaturge: {
+    "lingering-blessing": "thaumaturge-invocations",
+    "lingering-pain": "thaumaturge-invocations",
+    meditation: "thaumaturge-invocations",
+    "empowered-defense": "thaumaturge-invocations",
+    soulfire: "thaumaturge-invocations",
+  },
+};
+
+function cleanSphereTargetToken(rawToken) {
+  const token = normalizeQuotes(rawToken)
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/,\s*including\b.*$/i, "")
+    .replace(/\s+-\s+.*$/, "")
+    .trim()
+    .replace(
+      /^(?:and|or|as well as|including|normally|standard|normal)\s+/i,
+      "",
+    )
+    .trim()
+    .replace(/^(?:the|a|an|all|any|her|his|their|its|usual)\s+/i, "")
+    .trim()
+    .replace(/^(?:standard|normal)\s+(?!invocation\s+options\b)/i, "")
+    .replace(/^(?:[a-z-]+(?:\s+[a-z-]+)?'s)\s+/i, "")
+    .replace(
+      /^(?:armorist|elementalist|eliciter|fey-adept|fey\s+adept|hedgewitch|incanter|mageknight|shifter|soul-weaver|soul\s+weaver|symbiat|thaumaturge|solipsist)\s+/i,
+      "",
+    )
+    .replace(/^wraith\s+(?!(?:form|haunt)\b)/i, "")
+    .replace(/\s+(?:option|aspect)\s+of\s+the\s+hypnotism\b.*$/i, "")
+    .replace(
+      /\s+(?:class\s+features?|class\s+abilit(?:y|ies)|abilit(?:y|ies))\b.*$/i,
+      "",
+    )
+    .replace(/(?<!\bnormal)\s+invocations?(?!\s+options\b)\b.*$/i, "")
+    .replace(
+      /\s+(?:normally\s+)?(?:gained|granted|chosen|acquired)(?:\s+.*)?$/i,
+      "",
+    )
+    .replace(/\s+a\s+thaumaturge\s+normally\s+gains\b.*$/i, "")
+    .replace(
+      /\s+at\s+(?:level\s+\d+|\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth).*$/i,
+      "",
+    )
+    .replace(/[.;:]+$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const slug = asciiKebab(token);
+  if (!slug || slug.length > 48) return null;
+  if (
+    /^(?:this|that|it|them|which|who|what|ability|feature|class)$/.test(slug)
+  ) {
+    return null;
+  }
+  return slug;
+}
+
+function findDirectSphereFeature(slug, className, classFeatures) {
+  const aliased = SPHERE_FEATURE_ALIASES[className]?.[slug];
+  if (aliased && classFeatures.has(aliased)) return aliased;
+  for (const suffix of ["", "-ex", "-su", "-sp"]) {
+    const candidate = `${className}-${slug}${suffix}`;
+    if (classFeatures.has(candidate)) return candidate;
+  }
+  return null;
+}
+
+function resolveSphereTargetSlug(slug, className, classFeatures) {
+  if (SPHERE_NON_FEATURE_SLUGS.has(slug)) return { kind: "ignore" };
+  const subParent = SPHERE_FEATURE_SUBABILITIES[className]?.[slug];
+  if (subParent && classFeatures.has(subParent)) {
+    return { kind: "alter", id: subParent };
+  }
+  const direct = findDirectSphereFeature(slug, className, classFeatures);
+  return direct ? { kind: "direct", id: direct } : { kind: "unknown", slug };
+}
+
+function normalizeSphereClause(clauseText) {
+  let normalized = normalizeQuotes(clauseText)
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/^(?:replaces|alters|modifies)\s+/i, "")
+    .replace(/^and\s+counts\s+as\s+/i, "")
+    .replace(/^but\s+otherwise\s+counts\s+as\s+/i, "")
+    .replace(/,?\s*but\s+counts\s+as\b.*$/i, "")
+    .replace(/,?\s*but\s+any\s+feat\b.*$/i, "")
+    .replace(/,?\s*including\b.*$/i, "")
+    .replace(/\s+-\s+the\b.*$/i, "")
+    .replace(
+      /\s+at\s+\d+(?:st|nd|rd|th)(?:,\s*\d+(?:st|nd|rd|th))*(?:,?\s*and\s+\d+(?:st|nd|rd|th))?\s+levels?\b/gi,
+      "",
+    )
+    .replace(
+      /\s+(?:normally\s+)?(?:gained|granted)\s+at\s+\d+(?:st|nd|rd|th)(?:,\s*\d+(?:st|nd|rd|th))*(?:,?\s*and\s+\d+(?:st|nd|rd|th))?\s+levels?\b/gi,
+      "",
+    )
+    .replace(/\s+a\s+thaumaturge\s+normally\s+gains\b.*$/i, "");
+  for (const [re, replacement] of COMPOUND_FEATURE_PHRASES) {
+    normalized = normalized.replace(re, replacement);
+  }
+  return normalized
+    .replace(/blessing\/blight/gi, "blessing-blight")
+    .replace(/,\s*as well as\s+/gi, ", ")
+    .replace(/\s+as well as\s+/gi, ", ")
+    .replace(/,\s*and\s+/gi, ", ")
+    .replace(/\s+and\s+/gi, ", ");
+}
+
+function recordSphereTarget(part, verb, className, classFeatures, out) {
+  const slug = cleanSphereTargetToken(part);
+  if (!slug) return;
+  const resolved = resolveSphereTargetSlug(slug, className, classFeatures);
+  if (resolved.kind === "ignore") return;
+  if (resolved.kind === "unknown") {
+    out.unknownTargets.push(slug);
+    return;
+  }
+  const dest =
+    verb === "replaces" && resolved.kind === "direct"
+      ? out.replaces
+      : out.alters;
+  if (!dest.includes(resolved.id)) dest.push(resolved.id);
+}
+
+function applySphereClause(cm, className, classFeatures, out) {
+  const verb = cm[1].toLowerCase();
+  for (const part of normalizeSphereClause(cm[2]).split(",")) {
+    recordSphereTarget(part, verb, className, classFeatures, out);
+  }
+}
+
+function collectSphereDirectiveMatches(
+  bodyText,
+  className,
+  classFeatures,
+  out,
+) {
+  const sentenceRe =
+    /(?:^|[.!?)\n]\s*)(?:This(?:\s+(?:ability|feature|invocation))?|These(?:\s+abilities)?|The\s+(?:ability|[a-z-]+\s+[a-z-]+)|(?:One|A\s+second)\s+specialization\s+point|For\s+[^,.\n]+,\s*this)\s+[^.!?\n]*\b(?:replaces|alters|modifies)\b[^.!?\n]*/gi;
+  const clauseRe =
+    /\b(replaces|alters|modifies)\s+(.+?)(?=(?:,?\s+and\s+(?:replaces|alters|modifies)\b|\s+but\s+not\b|[.!?]|$))/gi;
+
+  for (const match of bodyText.matchAll(sentenceRe)) {
+    for (const cm of match[0].trim().matchAll(clauseRe)) {
+      applySphereClause(cm, className, classFeatures, out);
+    }
+  }
+  out.alters = out.alters.filter((id) => !out.replaces.includes(id));
+}
+
+/**
+ * @param {string} bodyText
+ * @param {{ className?: string, classFeatures?: Set<string> | null }} [options]
+ */
+export function extractReplacesAndAlters(bodyText, options = {}) {
+  if (options?.className && options?.classFeatures) {
+    const out = { replaces: [], alters: [], unknownTargets: [] };
+    collectSphereDirectiveMatches(
+      bodyText,
+      options.className,
+      options.classFeatures,
+      out,
+    );
+    return out;
+  }
+
   const replaces = [];
   const alters = [];
 
@@ -951,7 +1830,7 @@ export function extractReplacesAndAlters(bodyText) {
 
 export function detectMutuallyExclusive(bodyText) {
   if (
-    /\b(?:may still take other archetypes|archetypes that (?:alter|modify) [^.]+ may be combined)\b/i.test(
+    /\b(?:may still take other archetypes|archetypes that (?:alter|modify) [^.]+ may be combined|other archetypes can still (?:replace|alter|modify))\b/i.test(
       bodyText,
     )
   ) {
@@ -963,9 +1842,10 @@ export function detectMutuallyExclusive(bodyText) {
 function stripOverrideDirectives(text) {
   return text
     .replace(
-      /\s*(?:This(?:\s+ability)?|These(?:\s+abilities)?)\s+[^.]*\b(?:modifies|alters|replaces)\b[^.]*\.?/gi,
+      /\s*(?:This(?:\s+(?:ability|feature))?|These(?:\s+abilities)?)\s+[^.]*\b(?:modifies|alters|replaces)\b[^.]*\.?/gi,
       "",
     )
+    .replace(/(?:^|\s+)(?:Replaces|Alters|Modifies)\s+[^.]*\.?/gi, "")
     .trim();
 }
 
@@ -1048,6 +1928,27 @@ function listBookDirs(contentDir) {
     .readdirSync(contentDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => path.join(contentDir, entry.name));
+}
+
+const ORIGINAL_SPHERE_CLASS_BOOKS = ["spheres-of-power", "the-wraith"];
+
+export function scanOriginalClassFeatures(contentDir) {
+  const byClass = new Map();
+  if (!contentDir || !fs.existsSync(contentDir)) return byClass;
+  for (const book of ORIGINAL_SPHERE_CLASS_BOOKS) {
+    const cfDir = path.join(contentDir, book, "power", "class-features");
+    for (const fp of listMarkdownFiles(cfDir)) {
+      const className = path.basename(path.dirname(fp));
+      const id = path.basename(fp, ".md");
+      let set = byClass.get(className);
+      if (!set) {
+        set = new Set();
+        byClass.set(className, set);
+      }
+      set.add(id);
+    }
+  }
+  return byClass;
 }
 
 export function scanValidClassCarriers(contentDir) {
@@ -1229,6 +2130,21 @@ const ARCHIVE_SPHERE_INDEX_FILES = [...KNOWN_ORIGINAL_SPHERES].map(
   (sphere) => `old-${sphere}.txt`,
 );
 
+const ARCHIVE_CLASS_INDEX_FILES = [
+  "armorist",
+  "elementalist",
+  "eliciter",
+  "fey-adept",
+  "hedgewitch",
+  "incanter",
+  "mageknight",
+  "shifter",
+  "soul-weaver",
+  "symbiat",
+  "thaumaturge",
+  "wraith",
+].map((cls) => `old-${cls}.txt`);
+
 function extractSummaryLinesAfterHeading(lines, startIdx) {
   const parts = [];
   for (let j = startIdx + 1; j < lines.length; j += 1) {
@@ -1260,16 +2176,55 @@ function scanSingleSphereIndexSummaries(filePath, summaries) {
   }
 }
 
-export function scanArchiveSphereSummaries(archiveDir = DEFAULT_ARCHIVE_DIR) {
-  const summaries = new Map();
-  if (!archiveDir || !fs.existsSync(archiveDir)) return summaries;
-  for (const fileName of ARCHIVE_SPHERE_INDEX_FILES) {
+function scanIndexFiles(archiveDir, fileNames, summaries) {
+  if (!archiveDir || !fs.existsSync(archiveDir)) return;
+  for (const fileName of fileNames) {
     const filePath = path.join(archiveDir, fileName);
     if (fs.existsSync(filePath)) {
       scanSingleSphereIndexSummaries(filePath, summaries);
     }
   }
+}
+
+export function scanArchiveSphereSummaries(archiveDir = DEFAULT_ARCHIVE_DIR) {
+  const summaries = new Map();
+  scanIndexFiles(archiveDir, ARCHIVE_SPHERE_INDEX_FILES, summaries);
   return summaries;
+}
+
+export function scanArchiveClassSummaries(archiveDir = DEFAULT_ARCHIVE_DIR) {
+  const summaries = new Map();
+  scanIndexFiles(archiveDir, ARCHIVE_CLASS_INDEX_FILES, summaries);
+  return summaries;
+}
+
+export function scanArchiveSummaries(archiveDir = DEFAULT_ARCHIVE_DIR) {
+  const summaries = scanArchiveSphereSummaries(archiveDir);
+  scanIndexFiles(archiveDir, ARCHIVE_CLASS_INDEX_FILES, summaries);
+  return summaries;
+}
+
+function isNoteOnlyIntro(introText) {
+  if (!introText) return false;
+  const paras = introText
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter((p) => p && !/^-{3,}$/.test(p));
+  return (
+    paras.length > 0 &&
+    paras.every((p) => /^\*\*(?:Wiki\s+|Author['’]s\s+)?Note:\*\*/i.test(p))
+  );
+}
+
+function resolveIntroLead(config, intro, summaryFromIndex, noteOnly) {
+  if (intro && noteOnly && summaryFromIndex) {
+    return `${summaryFromIndex}\n\n${intro}`;
+  }
+  return (
+    intro ||
+    summaryFromIndex ||
+    `The ${config.name} is a Spheres of Power archetype for the ${formatClassLabel(config.className)} class.`
+  );
 }
 
 function buildArchetypeIntroBody(
@@ -1280,34 +2235,80 @@ function buildArchetypeIntroBody(
   archiveSummary,
 ) {
   const intro = cleanOldSopBody(introLines.join("\n"), cleanCtx);
+  const noteOnly = isNoteOnlyIntro(intro);
   const summaryFromIndex =
-    !intro && archiveSummary
+    (!intro || noteOnly) && archiveSummary
       ? cleanOldSopBody(stripWikidotColor(archiveSummary), cleanCtx)
       : "";
   const recommended = cleanOldSopBody(recommendedLines.join("\n"), cleanCtx);
-  const lead =
-    intro ||
-    summaryFromIndex ||
-    `The ${config.name} is a Spheres of Power archetype for the ${formatClassLabel(config.className)} class.`;
+  const lead = resolveIntroLead(config, intro, summaryFromIndex, noteOnly);
   return recommended ? `${lead}\n\n${recommended}` : lead;
 }
+
+function validateSphereFeatureTargets(
+  featureId,
+  className,
+  extracted,
+  classFeatures,
+  errors,
+) {
+  for (const raw of extracted.unknownTargets ?? []) {
+    errors.push(
+      `Unknown replaces/alters target "${raw}" for ${className} in feature "${featureId}"`,
+    );
+  }
+  for (const id of [...extracted.replaces, ...extracted.alters]) {
+    if (!classFeatures.has(id)) {
+      errors.push(
+        `Invalid canonical feature target "${id}" for ${className} in feature "${featureId}"`,
+      );
+    }
+  }
+}
+
+// Archive-verified duplicate feature headings within a single archetype page
+// (e.g. `old-famine-spirit.txt` titles both its 1st- and 3rd-level features
+// `Fearsome Bite (Ex)`). Disambiguated deterministically with `-2`.
+const ALLOWED_DUPLICATE_FEATURE_IDS = new Set(["famine-spirit-fearsome-bite"]);
 
 function buildFeatureEntry(block, archetypeMeta, cleanCtx, seenIds, ctx) {
   const { name, tags } = extractFeatureNameAndTags(block.rawName);
   const featureSlug = asciiKebab(name);
-  const featureId = `${archetypeMeta.id}-${featureSlug}`;
+  let featureId = `${archetypeMeta.id}-${featureSlug}`;
   const rawBody = block.lines.join("\n");
   const body = cleanOldSopBody(rawBody, cleanCtx);
 
   if (seenIds.has(featureId)) {
-    const msg = `Duplicate feature id "${featureId}" in archetype "${archetypeMeta.id}"`;
-    ctx.idCollisions.push(msg);
-    ctx.errors.push(msg);
-    return null;
+    if (ALLOWED_DUPLICATE_FEATURE_IDS.has(featureId)) {
+      let n = 2;
+      while (seenIds.has(`${featureId}-${n}`)) n += 1;
+      featureId = `${featureId}-${n}`;
+    } else {
+      const msg = `Duplicate feature id "${featureId}" in archetype "${archetypeMeta.id}"`;
+      ctx.idCollisions.push(msg);
+      ctx.errors.push(msg);
+      return null;
+    }
   }
   seenIds.add(featureId);
 
-  const { replaces, alters } = extractReplacesAndAlters(body);
+  const classFeatures = ctx.classFeatures ?? null;
+  const extracted = classFeatures
+    ? extractReplacesAndAlters(body, {
+        className: archetypeMeta.className,
+        classFeatures,
+      })
+    : extractReplacesAndAlters(body);
+  if (classFeatures) {
+    validateSphereFeatureTargets(
+      featureId,
+      archetypeMeta.className,
+      extracted,
+      classFeatures,
+      ctx.errors,
+    );
+  }
+  const { replaces, alters } = extracted;
   const level = detectFeatureLevel(body, replaces, alters);
   const mutuallyExclusive = detectMutuallyExclusive(body);
   const classOverrides = extractClassOverrides(name, body);
@@ -1425,10 +2426,10 @@ export function parseOldSopArchetype(rawText, config, options = {}) {
   const idCollisions = [];
   const unmappedLinks = new Set();
 
-  if (Object.hasOwn(REUSED_EXISTING_ARCHETYPES, config.id)) {
+  if (Object.hasOwn(ALL_REUSED_ARCHETYPES, config.id)) {
     return {
       reused: true,
-      reusedBook: REUSED_EXISTING_ARCHETYPES[config.id],
+      reusedBook: ALL_REUSED_ARCHETYPES[config.id],
       archetype: null,
       features: [],
       bodyArtifacts,
@@ -1451,6 +2452,11 @@ export function parseOldSopArchetype(rawText, config, options = {}) {
   checkUnknownInlineCitations(preprocessed, config.id, errors);
   validateWikidotTables(preprocessed, config.id, errors);
 
+  const originalClassFeatures =
+    options.originalClassFeatures ??
+    (contentDir ? scanOriginalClassFeatures(contentDir) : null);
+  const classFeatures = originalClassFeatures?.get(config.className) ?? null;
+
   const cleanCtx = {
     linkResolver:
       options.linkResolver ??
@@ -1461,6 +2467,7 @@ export function parseOldSopArchetype(rawText, config, options = {}) {
   };
   const ctx = {
     contentDir,
+    classFeatures,
     existingIds:
       options.existingIds ?? scanExistingOriginalArchetypeIds(contentDir),
     archiveSummary:
@@ -1473,7 +2480,7 @@ export function parseOldSopArchetype(rawText, config, options = {}) {
   const { archetype, features } = buildValidatedArchetypeAndFeatures(
     config,
     preprocessed,
-    { id: config.id, bookSlug, edition },
+    { id: config.id, className: config.className, bookSlug, edition },
     cleanCtx,
     ctx,
   );
@@ -1592,7 +2599,7 @@ export function buildOutputPlan(parsed, contentDir) {
 }
 
 function isProtectedReusePath(item) {
-  const reusedBook = REUSED_EXISTING_ARCHETYPES[item.archetypeId];
+  const reusedBook = ALL_REUSED_ARCHETYPES[item.archetypeId];
   return Boolean(reusedBook && reusedBook === item.bookSlug);
 }
 
@@ -1625,9 +2632,16 @@ export function writeOutputPlan(plan, mode) {
   return counts;
 }
 
-export function verifyReusedArchetypesExist(contentDir) {
-  const missing = [];
-  for (const [id, bookSlug] of Object.entries(REUSED_EXISTING_ARCHETYPES)) {
+/**
+ * @param {string} contentDir
+ * @param {Record<string, string>} [reusedMap]
+ */
+export function verifyReusedArchetypesExist(
+  contentDir,
+  reusedMap = REUSED_EXISTING_ARCHETYPES,
+) {
+  const errors = [];
+  for (const [id, bookSlug] of Object.entries(reusedMap)) {
     const filePath = path.join(
       contentDir,
       bookSlug,
@@ -1636,10 +2650,21 @@ export function verifyReusedArchetypesExist(contentDir) {
       `${id}.md`,
     );
     if (!fs.existsSync(filePath)) {
-      missing.push(`Missing reused editionless archetype: ${filePath}`);
+      errors.push(`Missing reused editionless archetype: ${filePath}`);
+      continue;
+    }
+    const fmEdition = readFrontmatterField(filePath, "edition");
+    const bookEdition = readYamlField(
+      path.join(contentDir, bookSlug, "_book.yaml"),
+      "edition",
+    );
+    if (fmEdition || bookEdition) {
+      errors.push(
+        `Reused archetype "${id}" in "${bookSlug}" must be edition-neutral (got edition="${fmEdition || bookEdition}")`,
+      );
     }
   }
-  return missing;
+  return errors;
 }
 
 // ─── Stage 6: CLI runner ─────────────────────────────────────────────────────
@@ -1666,6 +2691,10 @@ function applyCliArg(arg, nextVal, opts) {
     opts.mode = arg.slice(2);
     return 0;
   }
+  if (arg === "--wave6b1" || arg === "--wave6b2") {
+    opts.wave = arg.slice(2);
+    return 0;
+  }
   const handler = CLI_VALUE_HANDLERS[arg];
   if (handler && nextVal) {
     handler(opts, nextVal);
@@ -1678,6 +2707,7 @@ function applyCliArg(arg, nextVal, opts) {
 function parseCliArgs(argv) {
   const opts = {
     mode: "dry-run",
+    wave: "all",
     archetypes: [],
     archiveDir: DEFAULT_ARCHIVE_DIR,
     contentDir: DEFAULT_CONTENT_DIR,
@@ -1686,9 +2716,38 @@ function parseCliArgs(argv) {
     i += applyCliArg(argv[i], argv[i + 1], opts);
   }
   if (opts.archetypes.length === 0) {
-    opts.archetypes = Object.keys(OLD_PF1E_ARCHETYPE_CONFIGS);
+    if (opts.wave === "wave6b1") {
+      opts.archetypes = Object.keys(OLD_PF1E_ARCHETYPE_CONFIGS);
+    } else if (opts.wave === "wave6b2") {
+      opts.archetypes = Object.keys(OLD_SPHERE_ARCHETYPE_CONFIGS);
+    } else {
+      opts.archetypes = Object.keys(ALL_OLD_ARCHETYPE_CONFIGS);
+    }
   }
   return opts;
+}
+
+function resolveReusedMapForWave(opts) {
+  if (opts.wave === "wave6b1") return REUSED_EXISTING_ARCHETYPES;
+  if (opts.wave === "wave6b2") return REUSED_SPHERE_ARCHETYPES;
+  return ALL_REUSED_ARCHETYPES;
+}
+
+function shouldVerifyReused(opts) {
+  if (opts.wave === "wave6b1") {
+    return (
+      opts.archetypes.length === Object.keys(OLD_PF1E_ARCHETYPE_CONFIGS).length
+    );
+  }
+  if (opts.wave === "wave6b2") {
+    return (
+      opts.archetypes.length ===
+      Object.keys(OLD_SPHERE_ARCHETYPE_CONFIGS).length
+    );
+  }
+  return (
+    opts.archetypes.length === Object.keys(ALL_OLD_ARCHETYPE_CONFIGS).length
+  );
 }
 
 function detectBatchCollisions(runs) {
@@ -1738,7 +2797,7 @@ function logRunSummary(runs, mode) {
 }
 
 function runSingleArchetype(id, opts, shared) {
-  if (Object.hasOwn(REUSED_EXISTING_ARCHETYPES, id)) {
+  if (Object.hasOwn(ALL_REUSED_ARCHETYPES, id)) {
     const parsed = parseOldSopArchetype(
       "",
       { id },
@@ -1746,9 +2805,9 @@ function runSingleArchetype(id, opts, shared) {
     );
     return { id, parsed, plan: [] };
   }
-  const config = OLD_PF1E_ARCHETYPE_CONFIGS[id];
+  const config = ALL_OLD_ARCHETYPE_CONFIGS[id];
   if (!config) {
-    console.error(`Unknown Original SoP PF1e archetype: "${id}"`);
+    console.error(`Unknown Original SoP archetype: "${id}"`);
     process.exit(1);
   }
   const sourcePath = path.join(opts.archiveDir, config.sourceFile);
@@ -1761,6 +2820,7 @@ function runSingleArchetype(id, opts, shared) {
     contentDir: opts.contentDir,
     existingIds: shared.existingIds,
     validClassCarriers: shared.validClassCarriers,
+    originalClassFeatures: shared.originalClassFeatures,
     linkResolver: shared.linkResolver,
     archiveSummaries: shared.archiveSummaries,
   });
@@ -1772,17 +2832,20 @@ function main() {
   const shared = {
     existingIds: scanExistingOriginalArchetypeIds(opts.contentDir),
     validClassCarriers: scanValidClassCarriers(opts.contentDir),
+    originalClassFeatures: scanOriginalClassFeatures(opts.contentDir),
     linkResolver: buildOriginalSafeLinkResolver(opts.contentDir),
-    archiveSummaries: scanArchiveSphereSummaries(opts.archiveDir),
+    archiveSummaries: scanArchiveSummaries(opts.archiveDir),
   };
 
   const runs = opts.archetypes.map((id) =>
     runSingleArchetype(id, opts, shared),
   );
-  const reuseErrors =
-    opts.archetypes.length === Object.keys(OLD_PF1E_ARCHETYPE_CONFIGS).length
-      ? verifyReusedArchetypesExist(opts.contentDir)
-      : [];
+  const reuseErrors = shouldVerifyReused(opts)
+    ? verifyReusedArchetypesExist(
+        opts.contentDir,
+        resolveReusedMapForWave(opts),
+      )
+    : [];
   const batchErrors = detectBatchCollisions(runs);
   const allErrors = [
     ...reuseErrors,
