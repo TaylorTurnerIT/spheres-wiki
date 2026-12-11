@@ -30,6 +30,7 @@
     "scripts/purge-tag-colors.mjs",
     "scripts/validate-v2.mjs",
     "scripts/convert-archive-page.mjs",
+    "scripts/migrate-magic-items.mjs",
     "scripts/fuzz-ux.mjs",
     "scripts/palette-tool.mjs"
   ],
