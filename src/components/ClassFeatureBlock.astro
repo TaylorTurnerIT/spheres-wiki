@@ -1,8 +1,18 @@
 ---
 import EntryCard from "@/components/EntryCard.astro";
 import TraitCatalogSection from "@/components/TraitCatalogSection.astro";
+import {
+  classifyChildCardProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { ClassFeatureEntry, ClassTraitEntry, TagEntry, BookMeta } from "@/lib/types";
+import type {
+  BookMeta,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  PowerEdition,
+  TagEntry,
+} from "@/lib/types";
 import { levelLabel } from '@/lib/levelLabel';
 
 interface RenderedTrait {
@@ -24,9 +34,21 @@ interface Props {
   systemId: string;
   /** Class id (e.g. "shifter") — passed through to TraitCatalogSection */
   className: string;
+  /** Effective Power edition of the owning class, if any */
+  ownerEdition?: PowerEdition;
 }
 
-const { feature, Content, sourceBookTitle, traits, tagMap, bookMetaMap, systemId, className } = Astro.props;
+const {
+  feature,
+  Content,
+  sourceBookTitle,
+  traits,
+  tagMap,
+  bookMetaMap,
+  systemId,
+  className,
+  ownerEdition,
+} = Astro.props;
 
 
 ---
@@ -55,6 +77,7 @@ const { feature, Content, sourceBookTitle, traits, tagMap, bookMetaMap, systemId
       className={className}
       tagMap={tagMap}
       bookMetaMap={bookMetaMap}
+      ownerEdition={ownerEdition}
     />
   ) : (
     traits.map(({ trait, Content: TraitContent, sourceBookTitle: traitSourceTitle }) => (
@@ -67,6 +90,15 @@ const { feature, Content, sourceBookTitle, traits, tagMap, bookMetaMap, systemId
         metadata={trait.requires ? { Prerequisites: trait.requires } : undefined}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
+        system={trait.system}
+        provenance={compactProvenance(
+          classifyChildCardProvenance(
+            bookMetaMap.get(trait.sourceBook),
+            trait.edition,
+            trait.system,
+            ownerEdition,
+          ),
+        )}
       />
     ))
   )}

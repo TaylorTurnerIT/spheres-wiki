@@ -281,6 +281,25 @@ describe("complete bounded search V90", () => {
             type: "sphere",
             sphere: "",
             tags: "",
+            provenance: "pub:drop-dead-studios edition:ultimate",
+          },
+          {
+            url: "/spheres-wiki/power/alteration-sop/",
+            title: "Legacy Alteration",
+            system: "Spheres of Power",
+            type: "sphere",
+            sphere: "",
+            tags: "",
+            provenance: "pub:drop-dead-studios edition:original",
+          },
+          {
+            url: "/spheres-wiki/champions/classes/sage/",
+            title: "Sage",
+            system: "Champions of the Spheres",
+            type: "class",
+            sphere: "",
+            tags: "",
+            provenance: "pub:drop-dead-studios",
           },
         ],
       });
@@ -364,6 +383,82 @@ describe("complete bounded search V90", () => {
     expect(text).not.toContain("Baron Talent");
     expect(text).not.toContain("Diamond Guile Talent");
     expect(text).not.toContain("Catgirl Pounce");
+    expect(document.querySelector("#sp-status")?.textContent).toBe("2 results");
+  });
+
+  it("enforces mutually exclusive Power editions across Pagefind queries and counts", async () => {
+    const editionResults = {
+      results: [
+        {
+          data: async () =>
+            result("Ultimate Blast", {
+              system: "Spheres of Power",
+              provenance: "pub:drop-dead-studios edition:ultimate",
+            }),
+        },
+        {
+          data: async () =>
+            result("Original Blast", {
+              system: "Spheres of Power",
+              provenance: "pub:drop-dead-studios edition:original",
+            }),
+        },
+        {
+          data: async () =>
+            result("Champions Strike", {
+              system: "Champions of the Spheres",
+              provenance: "pub:drop-dead-studios",
+            }),
+        },
+      ],
+    };
+    nativeSearch.mockResolvedValue(editionResults);
+
+    // Default Ultimate mode hides edition:original and reports exact count
+    history.replaceState({}, "", "?q=blast");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    let text = document.querySelector("#sp-results")?.textContent ?? "";
+    expect(text).toContain("Ultimate Blast");
+    expect(text).toContain("Champions Strike");
+    expect(text).not.toContain("Original Blast");
+    expect(document.querySelector("#sp-status")?.textContent).toBe("2 results");
+
+    // Original mode hides edition:ultimate, reveals edition:original, keeps Champions visible
+    localStorage.setItem("pref:power-edition", "original");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    text = document.querySelector("#sp-results")?.textContent ?? "";
+    expect(text).toContain("Original Blast");
+    expect(text).toContain("Champions Strike");
+    expect(text).not.toContain("Ultimate Blast");
+    expect(document.querySelector("#sp-status")?.textContent).toBe("2 results");
+  });
+
+  it("enforces mutually exclusive Power editions across browse-all results and counts", async () => {
+    const renderedTitles = () =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>("#sp-results .talent-name"),
+      ).map((el) => el.textContent);
+
+    // Default Ultimate mode hides edition:original and excludes it from total count
+    history.replaceState({}, "", "/spheres-wiki/search/");
+    document.dispatchEvent(new Event("astro:page-load"));
+    idle({ didTimeout: false, timeRemaining: () => 50 });
+    await flush();
+
+    expect(renderedTitles()).toEqual(["Alteration", "Sage"]);
+    expect(document.querySelector("#sp-status")?.textContent).toBe("2 results");
+
+    // Original mode hides edition:ultimate, shows edition:original, keeps Champions visible
+    localStorage.setItem("pref:power-edition", "original");
+    document.dispatchEvent(new Event("astro:page-load"));
+    idle({ didTimeout: false, timeRemaining: () => 50 });
+    await flush();
+
+    expect(renderedTitles()).toEqual(["Legacy Alteration", "Sage"]);
     expect(document.querySelector("#sp-status")?.textContent).toBe("2 results");
   });
 });

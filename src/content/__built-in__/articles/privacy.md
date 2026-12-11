@@ -38,7 +38,7 @@ This site writes small values to your browser's local and session storage to rem
     <tr>
       <td><code>pref:power-edition</code></td>
       <td>localStorage</td>
-      <td>Set to <code>original</code> when original-edition Spheres of Power rules are enabled (removed for Ultimate)</td>
+      <td>Set to <code>original</code> to show Original Spheres of Power rules and hide Ultimate Power entries (removed for the default mutually exclusive Ultimate mode, which hides Original Power entries)</td>
       <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>

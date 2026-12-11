@@ -121,6 +121,70 @@ const BODY_MARKUP_RULES = [
   },
 ];
 
+const VALID_POWER_EDITIONS = new Set(["ultimate", "original"]);
+
+function validateEditionField(edition, relPath) {
+  if (edition === undefined) return false;
+  if (typeof edition === "string" && VALID_POWER_EDITIONS.has(edition)) {
+    return false;
+  }
+  console.error(
+    `Invalid edition "${String(edition)}" in ${relPath} — expected "ultimate" or "original".`,
+  );
+  return true;
+}
+
+function validateEntryEditionSystem(edition, effectiveSystem, relPath) {
+  if (effectiveSystem === "power") return false;
+  console.error(
+    `Invalid edition "${edition}" in ${relPath} — entry-level edition is only allowed for system "power" (got "${effectiveSystem ?? "none"}").`,
+  );
+  return true;
+}
+
+function validateEntryEdition(edition, effectiveSystem, relPath) {
+  if (edition === undefined) return false;
+  return (
+    validateEditionField(edition, relPath) ||
+    validateEntryEditionSystem(edition, effectiveSystem, relPath)
+  );
+}
+
+function recordBookSystem(bookMeta, bookName, bookSystems) {
+  if (bookMeta && typeof bookMeta.system === "string") {
+    bookSystems.set(bookName, bookMeta.system);
+  }
+}
+
+function validateBookYamlFile(dir, bookName, bookSystems) {
+  const bookPath = path.join(dir, bookName, "_book.yaml");
+  if (!fs.existsSync(bookPath)) return false;
+  try {
+    const bookMeta = parseYaml(fs.readFileSync(bookPath, "utf8"));
+    recordBookSystem(bookMeta, bookName, bookSystems);
+    return validateEditionField(
+      bookMeta?.edition,
+      path.relative(dir, bookPath),
+    );
+  } catch (e) {
+    console.error(`Error parsing YAML in ${bookPath}: ${e.message}`);
+    return true;
+  }
+}
+
+function validateBookYamls(dir) {
+  const bookSystems = new Map();
+  const bookDirs = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  const failed = bookDirs.reduce(
+    (acc, name) => validateBookYamlFile(dir, name, bookSystems) || acc,
+    false,
+  );
+  return { failed, bookSystems };
+}
+
 function validateBodyMarkup(bodyText, relPath) {
   let failed = false;
   for (const rule of BODY_MARKUP_RULES) {
@@ -142,7 +206,8 @@ const allFiles = getMarkdownFilesRecursively(contentDir, {
 const definedTags = new Set();
 const referencedTags = new Map(); // tagId -> [filePaths]
 const idMap = new Map(); // id -> [filePaths]
-let hasError = false;
+const { failed: bookYamlFailed, bookSystems } = validateBookYamls(contentDir);
+let hasError = bookYamlFailed;
 
 for (const filePath of allFiles) {
   const content = fs.readFileSync(filePath, "utf8");
@@ -172,6 +237,12 @@ for (const filePath of allFiles) {
   const inferred = inferFromPath(relPathFromBook);
   const entryType = frontmatter.type ?? inferred.type;
   const entryId = frontmatter.id ?? inferred.id;
+  const effectiveSystem =
+    inferred.system ?? frontmatter.system ?? bookSystems.get(bookSlug);
+
+  if (validateEntryEdition(frontmatter.edition, effectiveSystem, relPath)) {
+    hasError = true;
+  }
 
   // v2 check: resolved id must match filename
   const fileSlug = path.basename(filePath, ".md");

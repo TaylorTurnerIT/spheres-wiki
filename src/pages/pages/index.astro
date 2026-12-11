@@ -153,6 +153,8 @@ const description =
                     class="pages-row"
                     data-pages-row
                     data-system={entry.system}
+                    data-pref-system={entry.provenance ? entry.system : undefined}
+                    data-pref-provenance={entry.provenance}
                     data-section={section.id}
                     data-topic={entry.topicId}
                     data-search={entry.searchText}

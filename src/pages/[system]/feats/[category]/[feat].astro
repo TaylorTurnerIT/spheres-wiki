@@ -82,6 +82,7 @@ const FeatContent = collEntry ? (await render(collEntry)).Content : null;
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
+  entryEdition={feat.edition}
   Content={FeatContent}
   pagefindFilters={[searchFilter, "type:feat"]}
   pagefindMeta={{

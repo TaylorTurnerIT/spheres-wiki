@@ -103,6 +103,7 @@ function matchesRow(
   state: PagesIndexState,
   query: string,
 ): boolean {
+  if (row.dataset.prefHidden === "true") return false;
   return (
     matchesSystem(row, state.activeSystem) &&
     matchesTopic(row, state.activeTopic) &&
@@ -144,18 +145,29 @@ function syncSectionsVisibility(dom: PagesIndexDom): void {
   }
 }
 
+function applyRowFilter(
+  row: HTMLElement,
+  state: PagesIndexState,
+  query: string,
+): { eligible: boolean; visible: boolean } {
+  const prefHidden = row.dataset.prefHidden === "true";
+  const visible = matchesRow(row, state, query);
+  const filterHidden = !prefHidden && !visible;
+  row.dataset.filterHidden = String(filterHidden);
+  row.hidden = prefHidden || filterHidden;
+  return { eligible: !prefHidden, visible };
+}
+
 function filterRows(
   rows: HTMLElement[],
   state: PagesIndexState,
   query: string,
-): number {
-  let visibleCount = 0;
-  for (const row of rows) {
-    const visible = matchesRow(row, state, query);
-    row.hidden = !visible;
-    if (visible) visibleCount += 1;
-  }
-  return visibleCount;
+): { visibleCount: number; eligibleCount: number } {
+  const results = rows.map((row) => applyRowFilter(row, state, query));
+  return {
+    visibleCount: results.filter((item) => item.visible).length,
+    eligibleCount: results.filter((item) => item.eligible).length,
+  };
 }
 
 function formatFilterAnnouncement(visibleCount: number, total: number): string {
@@ -166,12 +178,13 @@ function formatFilterAnnouncement(visibleCount: number, total: number): string {
 function updateStatus(
   dom: PagesIndexDom,
   visibleCount: number,
+  eligibleCount: number,
   hasActiveFilter: boolean,
 ): void {
   if (dom.emptyEl) dom.emptyEl.hidden = visibleCount > 0;
   if (!dom.statusEl) return;
   dom.statusEl.textContent = hasActiveFilter
-    ? formatFilterAnnouncement(visibleCount, dom.rows.length)
+    ? formatFilterAnnouncement(visibleCount, eligibleCount)
     : "";
 }
 
@@ -181,10 +194,10 @@ function applyPagesFilters(dom: PagesIndexDom, state: PagesIndexState): void {
     state.activeSystem !== "all" ||
     state.activeTopic !== "all" ||
     query.length > 0;
-  const visibleCount = filterRows(dom.rows, state, query);
+  const { visibleCount, eligibleCount } = filterRows(dom.rows, state, query);
   syncTopicGroupsVisibility(dom, hasActiveFilter);
   syncSectionsVisibility(dom);
-  updateStatus(dom, visibleCount, hasActiveFilter);
+  updateStatus(dom, visibleCount, eligibleCount, hasActiveFilter);
 }
 
 function isToggleNeeded(btn: HTMLButtonElement, expand: boolean): boolean {
@@ -287,6 +300,11 @@ function initPagesIndex(): void {
     },
     signal,
   );
+
+  document.addEventListener("spheres:preferences-applied", update, { signal });
+  if (dom.rows.some((row) => row.dataset.prefHidden === "true")) {
+    update();
+  }
 
   cleanupPagesIndex = () => controller.abort();
 }

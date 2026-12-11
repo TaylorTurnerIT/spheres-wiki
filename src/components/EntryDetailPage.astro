@@ -12,11 +12,11 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
-  classifyBookProvenance,
+  classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
 import { resolveSystem } from "@/lib/systems";
-import type { BookMeta, TagEntry } from "@/lib/types";
+import type { BookMeta, PowerEdition, TagEntry } from "@/lib/types";
 
 interface Props {
   system: string;
@@ -31,6 +31,8 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   sourceBook?: BookMeta;
+  /** Optional per-entry edition override (falls back to sourceBook.edition) */
+  entryEdition?: PowerEdition;
   Content?: any;
   /** data-pagefind-filter values, e.g. ["type:talent", "system:Spheres of Power"] */
   pagefindFilters?: string[];
@@ -50,6 +52,7 @@ const {
   tagMap,
   bookMetaMap,
   sourceBook,
+  entryEdition,
   Content,
   pagefindFilters = [],
   pagefindMeta = {},
@@ -57,7 +60,9 @@ const {
 } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
-const provenance = compactProvenance(classifyBookProvenance(sourceBook));
+const provenance = compactProvenance(
+  classifyEntryProvenance(sourceBook, entryEdition, system),
+);
 const resolvedPagefindMeta = provenance
   ? { ...pagefindMeta, provenance }
   : pagefindMeta;

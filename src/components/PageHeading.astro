@@ -22,9 +22,20 @@ interface Props {
   weight?: string;
   /** Class or page subtitle for search metadata */
   subtitle?: string;
+  /** Neutral preference provenance tokens for Pagefind metadata */
+  provenance?: string;
 }
 
-const { name, system, type, searchFilter, icon, weight = "10", subtitle } = Astro.props;
+const {
+  name,
+  system,
+  type,
+  searchFilter,
+  icon,
+  weight = "10",
+  subtitle,
+  provenance,
+} = Astro.props;
 const sysConfig = resolveSystem(system)!;
 const meta = {
   title: name,
@@ -32,6 +43,7 @@ const meta = {
   ...(searchFilter ? { system: searchFilter.replace(/^system:/, '') } : {}),
   ...(icon ? { icon } : {}),
   ...(subtitle ? { subtitle } : {}),
+  ...(provenance ? { provenance } : {}),
 };
 ---
 <PagefindMetadata meta={meta} />

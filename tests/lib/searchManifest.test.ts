@@ -74,4 +74,81 @@ describe("buildSearchManifest article URLs", () => {
       "/spheres-wiki/articles/glossary/",
     );
   });
+
+  it("emits edition provenance only for Power entries and not Champions entries from the same book", async () => {
+    vi.stubEnv("BASE_URL", "/spheres-wiki/");
+
+    const usopBook: BookMeta = {
+      ...powerBook,
+      edition: "ultimate",
+    };
+    const origBook: BookMeta = {
+      slug: "spheres-of-power",
+      title: "Spheres of Power",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2014-09-01",
+      edition: "original",
+    };
+
+    const maps = resolution.buildResolvedMaps([
+      {
+        slug: usopBook.slug,
+        publishedDate: usopBook.publishedDate,
+        sourceBookTitle: usopBook.title,
+        edition: usopBook.edition,
+        entries: [
+          {
+            type: "feat",
+            id: "power-ult-feat",
+            name: "Power Ultimate Feat",
+            system: "power",
+            sourceBook: usopBook.slug,
+            tags: [],
+          },
+          {
+            type: "feat",
+            id: "champ-usop-feat",
+            name: "Champions USoP Feat",
+            system: "champions",
+            sourceBook: usopBook.slug,
+            tags: [],
+          },
+        ],
+      },
+      {
+        slug: origBook.slug,
+        publishedDate: origBook.publishedDate,
+        sourceBookTitle: origBook.title,
+        edition: origBook.edition,
+        entries: [
+          {
+            type: "feat",
+            id: "power-orig-feat",
+            name: "Power Original Feat",
+            system: "power",
+            sourceBook: origBook.slug,
+            tags: [],
+          },
+        ],
+      },
+    ]);
+    maps.bookMetaMap.set(usopBook.slug, usopBook);
+    maps.bookMetaMap.set(origBook.slug, origBook);
+    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+
+    const manifest = await buildSearchManifest();
+    const provByTitle = new Map(
+      manifest.map((entry) => [entry.title, entry.provenance]),
+    );
+
+    expect(provByTitle.get("Power Ultimate Feat")).toBe(
+      "pub:drop-dead-studios edition:ultimate",
+    );
+    expect(provByTitle.get("Power Original Feat")).toBe(
+      "pub:drop-dead-studios edition:original",
+    );
+    expect(provByTitle.get("Champions USoP Feat")).toBe(
+      "pub:drop-dead-studios",
+    );
+  });
 });

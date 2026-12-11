@@ -98,8 +98,9 @@ function needsPreferencePass(prefs: ContentPreferences): boolean {
   if (hasActivePreferenceExclusions(prefs)) return true;
   if (document.querySelector('[data-pref-hidden="true"]') !== null) return true;
   return (
-    prefs.powerEdition !== "original" &&
-    document.querySelector('[data-pref-provenance~="original"]') !== null
+    document.querySelector(
+      '[data-pref-provenance~="edition:original"], [data-pref-provenance~="original"]',
+    ) !== null
   );
 }
 
