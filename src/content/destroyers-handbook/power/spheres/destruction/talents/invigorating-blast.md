@@ -1,0 +1,8 @@
+---
+id: "invigorating-blast"
+name: "Invigorating Blast"
+tier: basic
+tags: ["blast-type"]
+---
+
+You may spend a spell point to have your destructive blast deal positive energy damage to non-living creatures using d4 dice instead of d6. Living creatures instead of taking damage gain an equal number of temporary hit points (which cannot exceed their maximum hit points) which last for 1 hour, but also must make a Fortitude save or become dazed for 1 round.
