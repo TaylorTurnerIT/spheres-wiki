@@ -19,8 +19,11 @@ import {
   parseOldSopTechnomancyFeats,
   parseOldSopWave5c2a,
   parseOldSopWave5c2b1,
+  parseOldSopWave5c2b2,
+  parseOldSopWave5c2b2Page,
   parseTaggedFeatHeading,
   renderFeatMarkdown,
+  WAVE5C2B2_PAGE_CONFIGS,
 } from "../../scripts/parse-old-sop-feats.mjs";
 
 const SCRIPT_PATH = path.resolve(
@@ -31,9 +34,13 @@ const SCRIPT_PATH = path.resolve(
 function stubLinkResolver(target: string): string | null {
   const map: Record<string, string> = {
     alteration: "@power:sphere:alteration",
+    fate: "@power:sphere:fate",
+    mind: "@power:sphere:mind",
     protection: "@power:sphere:protection",
     rituals: "@power:article:rituals",
     "sphere bestiary": "@power:article:sphere-bestiary",
+    spellcrafting: "@power:article:spellcrafting",
+    war: "@power:sphere:war",
   };
   return map[target.trim().toLowerCase()] ?? null;
 }
@@ -1204,6 +1211,616 @@ describe("parse-old-sop-feats Wave 5C-2B-1 (racial, item creation, protokinesis,
             id: "improved-force-shield",
             folder: "protokinesis",
             bookSlug: "spheres-apocrypha-protokinesis-feats",
+          }),
+        ),
+      ).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+const WAVE5C2B2_FIXTURES: Record<keyof typeof WAVE5C2B2_PAGE_CONFIGS, string> =
+  {
+    aristeia: [
+      "title:Old Aristeia Feats",
+      "----",
+      "++++* Dimensional Pursuit (Aristeia)",
+      "**Benefit:** Follow teleporting foes.",
+      "++++* Surging Triumph (Aristeia, Luck)",
+      "**Benefit:** Gain a hero point.",
+    ].join("\n"),
+    theurge: [
+      "title:Old Theurge Feats",
+      "----",
+      "++++* Arcane Combo (Theurge)",
+      "**Prerequisite:** Caster level 1st with two casting traditions.",
+      "**Benefits:** Gain +1 caster level.",
+    ].join("\n"),
+    combat: [
+      "title:Old Combat Feats",
+      "----",
+      "++++* Counterspelling Strike (Combat) [Abj. HB]",
+      "**Prerequisites:** Counterspell.",
+      "**Benefit:** Dispel on weapon hit.",
+      "++++* Gritting Teeth (Combat) [Abj. HB]",
+      "**Benefit:** Spend stamina for resistance.",
+      "++++* Precognicient Protection (Combat)",
+      "**Prerequisite:** Divination sphere, one or more (sense) talents.",
+      "**Benefit:** Insight bonus to AC.",
+      "++++* Shadowstuff Armament (Combat) (Surreal)",
+      "**Benefit:** You may, as a free action, spend a shadow point to create and instantaneously equip any weapon, piece of ammunition, light armor, or light shield you are proficient with out of stable shadowstuff. This object dissipates one round after you are no longer in contact with it or if you use this feat a second time. You may spend a move action in place of a shadow point to activate this feat. Creating ammunition using this feat may be done as part of the same action required to load a weapon instead of a move action without having to spend a shadow point.",
+      "**Special:** You may create an additional simultaneous object with a single use of this feat per 5 character levels.",
+      "(See Also: [[[Surreal Feats]]])",
+      "++++* Tentacle Novice (Combat, Style)",
+      "**Benefit:** Tentacle unarmed strikes.",
+      "++++* Venomous Spit (Combat, Companion)",
+      "**Prerequisites:** Conjuration sphere, Monstrous Attacks with poison option.",
+      "**Benefit:** Your companion may spit its poison as a ranged touch attack with a range of 20 feet. Treat the poison as a contact poison for this feat.",
+      "++++* Warrior-Disciple (Combat) [S&P]",
+      "**Benefit:** Reused S&P combat feat.",
+      "++++* Web Mastery (Combat)",
+      "**Prerequisites:** Alteration sphere, Vermin Transformation.",
+      "**Benefit:** Render webbed foes helpless.",
+      "++++* Web Mastery (Combat, Companion)",
+      "**Prerequisites:** Conjuration sphere, Web Spinner.",
+      "**Benefit:** Your companion may use its web ability a number of times per minute equal to its Constitution modifier.",
+      "Additionally, as a full-round action, your companion may render a creature that is entangled by its web and within its reach helpless. Such a creature counts as being tied up, increasing the DC to escape to 20 + 1/2 of the companion’s Hit Dice + Constitution modifier. The helpless creature may still attempt Strength and Escape Artist checks to free themselves as normal.",
+      "^^Wiki Note: Yes, they have the same name in the books. We encourage errata'ing that sometime.^^",
+    ].join("\n"),
+    counterspell: [
+      "title:Old Counterspell Feats",
+      "----",
+      "++++* Counterspell [Core]",
+      "**Benefit:** Spend a spell point to dispel.",
+      "++++* Counterspelling Strike (Combat)",
+      "**Prerequisites:** Counterspell.",
+      "**Benefit:** Dispel on weapon hit.",
+      "++++* Harmonic Counter [S&P]",
+      "**Benefit:** Reused S&P counterspell feat.",
+      "++++* Proxy Counterspell",
+      "See the [[[proxy-feats | Proxy]]] section.",
+      "++++* Spellthief",
+      "**Prerequisites:** Access to the Enhancement sphere, Counterspell.",
+      "**Benefit:** Reassign countered targets.",
+    ].join("\n"),
+    drawback: [
+      "title:Old Drawback Feats",
+      "----",
+      "++++* Battlecry (Drawback)",
+      "**Benefit:** Intimidate when casting.",
+      "++++* Bottled Spells (Drawback) [Apoc]",
+      "**Benefit:** Reused CT1.",
+      "++++* Burst of Concentration (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Combatant Caster (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Curse Mastery (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Fast Focus (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Habit Forming (Drawback, Metamagic) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Insidious Magic (Drawback) [S&P]",
+      "**Benefit:** Reused S&P.",
+      "++++* Instinctual Skittishness (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Magic Runes (Drawback) [Apoc]",
+      "**Benefit:** Reused CT1.",
+      "++++* Mystic Choreography (Drawback, Proxy)",
+      "See the [[[proxy-feats | Proxy]]] section.",
+      "++++* Power of Friendship (Drawback) [Apoc]",
+      "**Benefit:** Reused CT1.",
+      "++++* Powerful Focus (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Prepared Diagram (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Resistant Veins (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Suffer by Proxy (Drawback)",
+      "See the [[[proxy-feats | Proxy]]] section.",
+      "++++* Terrain Defiler (Drawback) [Apoc]",
+      "**Benefit:** Expand terrain corruption.",
+      "++++* Terrain Focus (Drawback) [Apoc]",
+      "**Benefit:** Bonus CL in chosen terrain.",
+      "++++* Unified Focus (Champion, Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+      "++++* Witchwarped (Drawback) [Apoc]",
+      "**Benefit:** Reused CT2.",
+    ].join("\n"),
+    extra: [
+      "title:Old Extra Feats",
+      "----",
+      "++++* Extra Arsenal Trick [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Bestial Trait [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Breadth of Form",
+      "**Benefit:** Two more daily uses.",
+      "++++* Extra Divine Works [Abj. HB]",
+      "**Benefit:** Extra divine work.",
+      "++++* Extra Emotion [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Invocations [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Magic Talent [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Mystic Combat [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Nexus Powers [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Psionics [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Secret [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Shadowstuff [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Spell Points [Core]",
+      "**Benefit:** Reused.",
+      "++++* Extra Unseen Augmentation",
+      "**Benefit:** Gain unseen augmentation.",
+    ].join("\n"),
+    general: [
+      "title:Old General Feats",
+      "----",
+      "++++* Armored Casting",
+      "**Benefit:** Add armor bonus to concentration.",
+      "++++* Channel Destruction",
+      "**Benefit:** Channel blast type.",
+      "++++* Channel Destruction, Greater",
+      "**Benefit:** Boost channel destruction dice.",
+      "++++* Harmonic Resilience [S&P]",
+      "**Benefit:** Reused S&P general feat.",
+      "++++* Master of Small Magics",
+      "**Benefit:** Enhance cantrips.",
+      "++++* Otherworldly Mind",
+      "**Benefit:** Guard your Dreamscape.",
+      "**Wiki Note:** See the [[[Mind]]] sphere.",
+      "++++* Spellcrafting [Core]",
+      "**Benefit:** See the [[[Spellcrafting]]] page.",
+      "++++* Trinity Warrior [3PP]",
+      "^^Source: City of 7 Seraphs^^",
+      "**Benefit:** Substitute BAB for CL.",
+      "++++* Versed Student [S&P]",
+      "**Prerequisite:** Character level 5th.",
+      "**Benefit:** Treat character level as class level for talents.",
+    ].join("\n"),
+    metamagic: [
+      "title:Old Metamagic Feats",
+      "----",
+      "++++* Align Spell (Metamagic)",
+      "**Benefit:** Choose weal or woe.",
+      "+++++* Playing With Alignment Descriptors",
+      "See the [[[Fate]]] page.",
+      "++++* Delayed Magic (Metamagic) [Core]",
+      "**Benefit:** Delay sphere ability.",
+      "++++* Suppressed Spell (Metamagic)",
+      "**Benefit:** Hide spell manifestation.",
+    ].join("\n"),
+    ritual: [
+      "title:Old Ritual Feats",
+      "----",
+      "++++* Ritual Caster [Core]",
+      "**Benefit:** Reused.",
+      "++++* Ritual Expert",
+      "**Benefit:** Cast any tradition ritual.",
+      "++++* Ritual Master [Core]",
+      "**Benefit:** Reused.",
+      "++++* Spell Dabbler",
+      "**Benefit:** Prepare one ritual.",
+      "^^**Wiki Note:** Material costs match price by level.^^",
+    ].join("\n"),
+    teamwork: [
+      "title:Old Teamwork Feats",
+      "----",
+      "++++* Cooperative Mind (Teamwork)",
+      "**Benefit:** Act together under Fusion.",
+      "++++* Cooperative Reanimate (Teamwork)",
+      "**Benefit:** Command ally undead.",
+      "++++* Cumulative Nimbus (teamwork)",
+      "**Benefit:** Use highest shroud DC.",
+      "++++* Twilight Adept (Teamwork)",
+      "**Benefit:** Overlap Light and Dark.",
+    ].join("\n"),
+  };
+
+const WAVE5C2B2_USOP_META = new Map([
+  [
+    "counterspelling-strike",
+    {
+      category: "combat",
+      sphere: undefined,
+      tags: ["combat", "counterspell"],
+    },
+  ],
+  [
+    "precogniscent-protection",
+    { category: "combat", sphere: "divination", tags: ["combat"] },
+  ],
+  [
+    "armored-casting",
+    { category: "combat", sphere: undefined, tags: ["combat"] },
+  ],
+  [
+    "channel-destruction",
+    { category: "channeling", sphere: "destruction", tags: ["channeling"] },
+  ],
+  [
+    "master-of-small-magics",
+    { category: "enhancement", sphere: "enhancement", tags: [] },
+  ],
+  [
+    "suppressed-spell",
+    { category: "metamagic", sphere: "illusion", tags: ["metamagic"] },
+  ],
+  [
+    "terrain-focus",
+    { category: "drawback", sphere: "nature", tags: ["drawback"] },
+  ],
+  [
+    "cooperative-reanimate",
+    { category: "teamwork", sphere: "death", tags: ["teamwork"] },
+  ],
+]);
+
+function writeWave5c2b2Archive(archiveDir: string) {
+  fs.mkdirSync(archiveDir, { recursive: true });
+  for (const [key, config] of Object.entries(WAVE5C2B2_PAGE_CONFIGS) as Array<
+    [
+      keyof typeof WAVE5C2B2_PAGE_CONFIGS,
+      (typeof WAVE5C2B2_PAGE_CONFIGS)[keyof typeof WAVE5C2B2_PAGE_CONFIGS],
+    ]
+  >) {
+    fs.writeFileSync(
+      path.join(archiveDir, config.sourceFile),
+      WAVE5C2B2_FIXTURES[key],
+    );
+  }
+}
+
+describe("parse-old-sop-feats Wave 5C-2B-2 (final 10 Original feat pages)", () => {
+  it("handles all 10 pages, 31 reuse skips, 7 duplicate skips, web-mastery-combat disambiguation, and versed-student emission", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-wave5c2b2-"));
+    try {
+      const archiveDir = path.join(tmpDir, "archive");
+      const metaDir = path.join(tmpDir, "meta");
+      writeWave5c2b2Archive(archiveDir);
+
+      // Seed the 3 PR #150 full-body files to test parity verification.
+      writeTestFile(
+        path.join(
+          metaDir,
+          "tricksters-handbook/power/feats/surreal/shadowstuff-armament.md",
+        ),
+        '---\nid: "shadowstuff-armament"\n---\n\n**Benefit:** You may, as a free action, spend a shadow point to create and instantaneously equip any weapon, piece of ammunition, light armor, or light shield you are proficient with out of stable shadowstuff. This object dissipates one round after you are no longer in contact with it or if you use this feat a second time. You may spend a move action in place of a shadow point to activate this feat. Creating ammunition using this feat may be done as part of the same action required to load a weapon instead of a move action without having to spend a shadow point.\n\n**Special:** You may create an additional simultaneous object with a single use of this feat per 5 character levels.\n\n**Errata:** This feat only allows for the creation of non-magical equipment.\n',
+      );
+      writeTestFile(
+        path.join(
+          metaDir,
+          "conjurers-handbook/power/feats/companion/venomous-spit.md",
+        ),
+        '---\nid: "venomous-spit"\n---\n\n**Prerequisites:** Conjuration sphere, Monstrous Attacks with poison option.\n\n**Benefit:** Your companion may spit its poison as a ranged touch attack with a range of 20 feet. Treat the poison as a contact poison for this feat.\n',
+      );
+      writeTestFile(
+        path.join(
+          metaDir,
+          "conjurers-handbook/power/feats/companion/web-mastery.md",
+        ),
+        '---\nid: "web-mastery"\n---\n\n**Prerequisites:** Conjuration sphere, Web Spinner.\n\n**Benefit:** Your companion may use its web ability a number of times per minute equal to its Constitution modifier.\n\nAdditionally, as a full-round action, your companion may render a creature that is entangled by its web and within its reach helpless. Such a creature counts as being tied up, increasing the DC to escape to 20 + 1/2 of the companion\'s Hit Dice + Constitution modifier. The helpless creature may still attempt Strength and Escape Artist checks to free themselves as normal.\n',
+      );
+
+      const batch = parseOldSopWave5c2b2(archiveDir, {
+        linkResolver: stubLinkResolver,
+        usopMeta: WAVE5C2B2_USOP_META,
+        metaContentDir: metaDir,
+      });
+      expect(hasBlockingIssues(batch)).toBe(false);
+      expect(batch.skippedByCitation).toBe(31);
+      expect(batch.deduplicated).toBe(7);
+      expect(batch.unmappedLinks).toEqual([]);
+
+      const byId = featMapById(batch.feats);
+
+      // Verify none of the reused or PR #150 skipped IDs are emitted.
+      for (const skippedId of [
+        "warrior-disciple",
+        "harmonic-counter",
+        "insidious-magic",
+        "harmonic-resilience",
+        "extra-magic-talent",
+        "ritual-caster",
+        "unified-focus",
+        "bottled-spells",
+        "shadowstuff-armament",
+        "venomous-spit",
+        "web-mastery",
+        "proxy-counterspell",
+        "mystic-choreography",
+        "suffer-by-proxy",
+      ]) {
+        expect(byId.has(skippedId)).toBe(false);
+      }
+
+      // Disambiguated Alteration Combat Web Mastery.
+      expect(getFeat(byId, "web-mastery-combat")).toMatchObject({
+        id: "web-mastery-combat",
+        name: "Web Mastery",
+        sphere: "alteration",
+        folder: "combat",
+        bookSlug: "shapeshifters-handbook",
+        tags: ["combat"],
+      });
+
+      // Deduplicated Counterspelling Strike with explicit edition on Abj. HB.
+      const csStrike = getFeat(byId, "counterspelling-strike");
+      expect(csStrike).toMatchObject({
+        bookSlug: "abjurers-handbook",
+        folder: "combat",
+        tags: ["combat", "counterspell"],
+      });
+      expect(renderFeatMarkdown(csStrike)).toContain('edition: "original"');
+
+      // Versed Student [S&P] emitted (not reused) with explicit edition.
+      const versed = getFeat(byId, "versed-student");
+      expect(versed).toMatchObject({
+        bookSlug: "champions-of-the-spheres-study-and-practice",
+        folder: "general",
+        tags: ["general"],
+      });
+      const versedMd = renderFeatMarkdown(versed);
+      expect(versedMd).toContain('edition: "original"');
+      expect(versedMd).not.toContain("system:");
+
+      // Trinity Warrior [3PP] strips ^^Source:^^ and inherits original edition.
+      const trinity = getFeat(byId, "trinity-warrior");
+      expect(trinity).toMatchObject({
+        bookSlug: "city-of-seven-seraphs",
+        folder: "general",
+        tags: ["general"],
+      });
+      expect(trinity.body).not.toContain("Source:");
+      expect(renderFeatMarkdown(trinity)).not.toContain("edition:");
+
+      // Terrain Defiler / Focus [Apoc] -> spheres-apocrypha-nature-talents-spirit.
+      expect(getFeat(byId, "terrain-defiler")).toMatchObject({
+        bookSlug: "spheres-apocrypha-nature-talents-spirit",
+        folder: "drawback",
+        tags: ["drawback"],
+      });
+      expect(getFeat(byId, "terrain-focus")).toMatchObject({
+        bookSlug: "spheres-apocrypha-nature-talents-spirit",
+        sphere: "nature",
+        folder: "drawback",
+        tags: ["drawback"],
+      });
+
+      // Precognicient spelling preserved + USoP alias metadata matched.
+      expect(getFeat(byId, "precognicient-protection")).toMatchObject({
+        name: "Precognicient Protection",
+        sphere: "divination",
+        folder: "combat",
+        bookSlug: "diviners-handbook",
+        tags: ["combat"],
+      });
+
+      // Tentacle Novice omits nonexistent "style" tag.
+      expect(getFeat(byId, "tentacle-novice").tags).toEqual(["combat"]);
+
+      // USoP category/tag alignment on general feats + handbook routing.
+      expect(getFeat(byId, "armored-casting")).toMatchObject({
+        folder: "combat",
+        tags: ["combat"],
+        bookSlug: "spheres-of-power-expanded-options",
+      });
+      expect(getFeat(byId, "channel-destruction")).toMatchObject({
+        folder: "channeling",
+        sphere: "destruction",
+        tags: ["channeling"],
+        bookSlug: "destroyers-handbook",
+      });
+      expect(getFeat(byId, "channel-destruction-greater")).toMatchObject({
+        folder: "channeling",
+        sphere: "destruction",
+        tags: ["channeling"],
+        bookSlug: "destroyers-handbook",
+      });
+      expect(getFeat(byId, "master-of-small-magics")).toMatchObject({
+        folder: "enhancement",
+        sphere: "enhancement",
+        tags: [],
+        bookSlug: "enhancers-handbook",
+      });
+
+      // Aristeia, Theurge, Extra, Metamagic H5 + link, Ritual Wiki Note, Teamwork.
+      expect(getFeat(byId, "surging-triumph")).toMatchObject({
+        folder: "aristeia",
+        tags: ["aristeia", "luck"],
+        bookSlug: "spheres-of-power-expanded-options",
+      });
+      expect(getFeat(byId, "arcane-combo")).toMatchObject({
+        folder: "theurge",
+        tags: ["theurge"],
+        bookSlug: "spheres-of-power-expanded-options",
+      });
+      expect(getFeat(byId, "extra-breadth-of-form").bookSlug).toBe(
+        "shapeshifters-handbook",
+      );
+      expect(getFeat(byId, "extra-unseen-augmentation").bookSlug).toBe(
+        "telekinetics-handbook",
+      );
+      expect(getFeat(byId, "extra-divine-works").bookSlug).toBe(
+        "abjurers-handbook",
+      );
+
+      const alignSpell = getFeat(byId, "align-spell");
+      expect(alignSpell.body).toContain(
+        "#### Playing With Alignment Descriptors",
+      );
+      expect(alignSpell.body).toContain("[Fate](@power:sphere:fate)");
+      expect(getFeat(byId, "delayed-magic").bookSlug).toBe("spheres-of-power");
+      expect(getFeat(byId, "suppressed-spell")).toMatchObject({
+        sphere: "illusion",
+        bookSlug: "tricksters-handbook",
+      });
+
+      const dabbler = getFeat(byId, "spell-dabbler");
+      expect(dabbler.body).toContain(
+        "**Wiki Note:** Material costs match price by level.",
+      );
+      expect(dabbler.body).not.toContain("^^");
+
+      expect(getFeat(byId, "cooperative-mind").bookSlug).toBe(
+        "shapeshifters-handbook",
+      );
+      expect(getFeat(byId, "cooperative-reanimate").bookSlug).toBe(
+        "necromancers-handbook",
+      );
+      expect(getFeat(byId, "cumulative-nimbus").bookSlug).toBe(
+        "tempestarians-handbook",
+      );
+      expect(getFeat(byId, "twilight-adept").bookSlug).toBe(
+        "spheres-of-power-expanded-options",
+      );
+      expect(getFeat(byId, "otherworldly-mind").body).toContain(
+        "[Mind](@power:sphere:mind)",
+      );
+      expect(getFeat(byId, "spellcrafting").body).toContain(
+        "[Spellcrafting](@power:article:spellcrafting)",
+      );
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("blocks on duplicate mismatches, invalid proxy stubs, unknown citations, and enforces two-phase Wave 5C-2B-2 CLI safety", () => {
+    const tmpDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "old-sop-wave5c2b2-cli-"),
+    );
+    try {
+      const archiveDir = path.join(tmpDir, "archive");
+      const outDir = path.join(tmpDir, "content");
+      writeWave5c2b2Archive(archiveDir);
+
+      // Non-stub body on proxy-counterspell blocks.
+      const badProxy = parseOldSopWave5c2b2Page(
+        "++++* Proxy Counterspell\n**Benefit:** Real altered text.",
+        "counterspell",
+        { linkResolver: stubLinkResolver, usopMeta: new Map() },
+      );
+      expect(hasBlockingIssues(badProxy)).toBe(true);
+      expect(badProxy.duplicateMismatches).toHaveLength(1);
+
+      // Mismatched PR #150 duplicate body blocks.
+      const badPr150 = parseOldSopWave5c2b2Page(
+        "++++* Venomous Spit (Combat, Companion)\n**Benefit:** Altered poison text.",
+        "combat",
+        { linkResolver: stubLinkResolver, usopMeta: new Map() },
+      );
+      expect(hasBlockingIssues(badPr150)).toBe(true);
+      expect(badPr150.duplicateMismatches).toHaveLength(1);
+
+      // Unknown [3PP] feat blocks.
+      const bad3pp = parseOldSopWave5c2b2Page(
+        "++++* Mystery Third Party [3PP]\n**Benefit:** Nope.",
+        "general",
+        { linkResolver: stubLinkResolver, usopMeta: new Map() },
+      );
+      expect(hasBlockingIssues(bad3pp)).toBe(true);
+      expect(bad3pp.unknownSourceKeys).toHaveLength(1);
+
+      // Corrupt cross-file Counterspelling Strike -> CLI must abort with 0 files written.
+      fs.writeFileSync(
+        path.join(archiveDir, "old-counterspell-feats.txt"),
+        WAVE5C2B2_FIXTURES.counterspell.replace(
+          "Dispel on weapon hit.",
+          "Completely different counterspell text.",
+        ),
+      );
+      const failed = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--wave5c2b2",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+          "--write",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(failed.status).not.toBe(0);
+      expect(fs.existsSync(outDir)).toBe(false);
+
+      // Restore valid archive -> CLI writes expected files cleanly.
+      fs.writeFileSync(
+        path.join(archiveDir, "old-counterspell-feats.txt"),
+        WAVE5C2B2_FIXTURES.counterspell,
+      );
+      const passed = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--wave5c2b2",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+          "--write",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(passed.status).toBe(0);
+      expect(
+        fs.existsSync(
+          buildFeatFilePath(outDir, {
+            id: "web-mastery-combat",
+            folder: "combat",
+            bookSlug: "shapeshifters-handbook",
+          }),
+        ),
+      ).toBe(true);
+      expect(
+        fs.existsSync(
+          buildFeatFilePath(outDir, {
+            id: "versed-student",
+            folder: "general",
+            bookSlug: "champions-of-the-spheres-study-and-practice",
+          }),
+        ),
+      ).toBe(true);
+      expect(
+        fs.existsSync(
+          buildFeatFilePath(outDir, {
+            id: "counterspelling-strike",
+            folder: "combat",
+            bookSlug: "abjurers-handbook",
+          }),
+        ),
+      ).toBe(true);
+
+      // Individual page flag (--metamagic) works standalone too.
+      const singleOut = path.join(tmpDir, "single");
+      const singlePass = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--metamagic",
+          "--archive",
+          archiveDir,
+          "--out",
+          singleOut,
+          "--write",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(singlePass.status).toBe(0);
+      expect(
+        fs.existsSync(
+          buildFeatFilePath(singleOut, {
+            id: "align-spell",
+            folder: "metamagic",
+            bookSlug: "spheres-of-power-expanded-options",
           }),
         ),
       ).toBe(true);

@@ -1,6 +1,7 @@
 ---
 id: mages-triumph
 name: "Mage's Triumph"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Gain +1 to magic save DCs when able to enter Aristeia, plus bonus caster level, temporary spell points, and free spells in Aristeia."

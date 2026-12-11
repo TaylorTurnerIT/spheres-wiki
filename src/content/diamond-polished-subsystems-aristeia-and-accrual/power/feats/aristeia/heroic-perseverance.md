@@ -1,6 +1,7 @@
 ---
 id: heroic-perseverance
 name: "Heroic Perseverance"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Increase daily uses of limited combat feats and spend hero points to reduce Aristeia ability burn."

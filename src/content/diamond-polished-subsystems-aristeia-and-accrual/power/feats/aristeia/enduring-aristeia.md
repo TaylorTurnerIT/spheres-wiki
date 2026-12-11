@@ -1,6 +1,7 @@
 ---
 id: enduring-aristeia
 name: "Enduring Aristeia"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Increase your negative hit point threshold and extend Aristeia by accepting ability burn."
