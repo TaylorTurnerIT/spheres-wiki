@@ -1,0 +1,8 @@
+---
+id: "bokor-spherespell-su"
+name: "Spherespell (Su)"
+level: 1
+tags: []
+---
+
+A bokor can use his spell points to replace spells he has previously cast. At 1st level, the bokor can spend a spell point as a free action to recall a spell he had previously cast that day, returning it to memory so that it may be recast. If he has levels in a class that casts spells spontaneously, he may spend a spell point to cast a spell without using one of his spells per day. He may do this with 1st level spells when he gains his first bokor level. At every odd bokor level gained beyond the first, he may use this ability with spells 1 level higher, up to 5th level spells at his 9th bokor level.
