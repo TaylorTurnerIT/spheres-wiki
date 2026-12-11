@@ -2075,22 +2075,15 @@ h6 {
 }
 
 /* ── Sphere cols (centered icon-list in ref cards) ──────── */
+/* One flat list in CSS columns, so the two columns rebalance when the edition
+   or publisher preferences hide entries. fit-content keeps the block centered. */
 .sphere-cols {
-  display: flex;
-  justify-content: center;
-}
-.sphere-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 0 8px;
-}
-.ref-card.guile .sphere-col {
-  padding-left: 0;
-  padding-right: 0;
-}
-.sphere-col + .sphere-col {
-  border-left: 0.5px solid var(--clr-border);
+  columns: 2;
+  column-gap: 8px;
+  column-rule: 0.5px solid var(--clr-border);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 /* ── Sphere list (plain list — classes subsection) ──────── */
@@ -2103,7 +2096,7 @@ h6 {
   columns: 1;
 }
 .sphere-list a,
-.sphere-col a {
+.sphere-cols a {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2111,35 +2104,111 @@ h6 {
   font-family: var(--font-body);
   font-weight: 600;
   line-height: 1;
+  margin-bottom: 1px;
   padding: 2px 6px;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
   border-radius: 4px;
   transition:
     background 0.12s ease,
     transform 0.1s ease;
   text-decoration: none;
 }
-.sphere-list a {
-  margin-bottom: 1px;
-  break-inside: avoid;
+.sphere-cols a {
+  padding-inline: 4px;
+}
+/* The display rule above beats the UA [hidden] style. Publisher preferences
+   hide links with that attribute. */
+.sphere-list a[hidden],
+.sphere-cols a[hidden] {
+  display: none;
+}
+/* Drop the class heading when preferences hide every class under it. */
+:root[data-power-edition="ultimate"]
+  .ref-card--system
+  .ref-subsection:not(
+    :has(
+      .sphere-list a:not([hidden], [data-pref-provenance~="edition:original"])
+    )
+  )
+  > :is(.ref-subsection-label, .sphere-list),
+:root[data-power-edition="original"]
+  .ref-card--system
+  .ref-subsection:not(
+    :has(
+      .sphere-list a:not([hidden], [data-pref-provenance~="edition:ultimate"])
+    )
+  )
+  > :is(.ref-subsection-label, .sphere-list) {
+  display: none;
 }
 .sphere-list a,
-.sphere-col a {
+.sphere-cols a {
   color: var(--clr-ns, inherit);
 }
 .sphere-list a:hover,
-.sphere-col a:hover {
+.sphere-cols a:hover {
   text-decoration: none;
   transform: translateX(2px);
 }
 .sphere-list a:hover .si,
-.sphere-col a:hover .si {
+.sphere-cols a:hover .si {
   transform: scale(1.12);
   transition: transform 0.1s ease;
 }
 .sphere-list a:active,
-.sphere-col a:active {
+.sphere-cols a:active {
   transform: translateX(2px) scale(0.96);
+}
+
+/* ── Narrow system cards ────────────────────────────────── */
+/* Both columns must hold the longest sphere name ("Communication") without
+   overflow, so icon, type, and padding step down with the card width. */
+.ref-card--system {
+  container: ref-card / inline-size;
+}
+@container ref-card (max-width: 311px) {
+  .ref-card--system .ref-card-body {
+    padding-inline: 8px;
+  }
+  .sphere-cols a {
+    gap: 4px;
+    padding-inline: 2px;
+    font-size: var(--fs-sm);
+  }
+  .sphere-cols .si {
+    width: 24px;
+    height: 24px;
+  }
+  .sphere-list {
+    column-gap: 8px;
+  }
+}
+@container ref-card (max-width: 261px) {
+  .ref-card--system .ref-card-body {
+    padding-inline: 6px;
+  }
+  .sphere-cols {
+    column-gap: 6px;
+  }
+  .sphere-cols a {
+    padding-inline: 1px;
+    font-size: var(--fs-xs);
+  }
+  .sphere-cols .si {
+    width: 20px;
+    height: 20px;
+  }
+  .sphere-list a {
+    padding-inline: 4px;
+  }
+}
+/* Four across leaves under 230px per card here, too narrow for two columns. */
+@media (min-width: 1025px) and (max-width: 1259px) {
+  .ref-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .power-list a:hover {
   background: color-mix(in srgb, var(--clr-power) 8%, transparent);
