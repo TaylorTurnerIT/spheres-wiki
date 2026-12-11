@@ -10,6 +10,7 @@ import {
   sortOptionsByPriority,
 } from "@/lib/browseRow";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
+import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import {
   getCanonicalMagicItemCategory,
@@ -88,6 +89,7 @@ function searchExtras(item: MagicItemEntry): string {
 function toBrowseRow(
   item: MagicItemEntry,
   maps: MagicItemBrowseMaps,
+  supersededByPolished: boolean,
 ): BrowseRow {
   const category = getCanonicalMagicItemCategory(item);
   const href = url(getMagicItemUrl(item));
@@ -102,7 +104,9 @@ function toBrowseRow(
     categoryLabel: getMagicItemCategoryLabel(category, true),
     sourceBook: item.sourceBook,
     sourceBookTitle: book?.title ?? item.sourceBook,
-    provenance: classifyEntryProvenance(book, item.edition, item.system),
+    provenance: classifyEntryProvenance(book, item.edition, item.system, {
+      supersededByPolished,
+    }),
     tags: buildOrderedTagIds(item, maps.bookMetaMap, maps.tagMap),
     metaBadges: metaBadgesFor(item, category),
     detail: formatPriceAndCl(item),
@@ -117,7 +121,13 @@ function toBrowseRow(
 export function buildMagicItemBrowseRows(
   maps: MagicItemBrowseMaps,
 ): BrowseRow[] {
-  return browsableMagicItems(maps).map((item) => toBrowseRow(item, maps));
+  const isSuperseded = supersededByPolishedChecker(
+    maps.magicItemMap.values(),
+    maps.bookMetaMap,
+  );
+  return browsableMagicItems(maps).map((item) =>
+    toBrowseRow(item, maps, isSuperseded(item)),
+  );
 }
 
 /** href → lowercase plain body, fetched only for description search. */

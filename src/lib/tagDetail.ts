@@ -3,6 +3,11 @@ import {
   type ContentProvenance,
   classifyEntryProvenance,
 } from "@/lib/contentPreferences";
+import {
+  type EditionScope,
+  supersededByPolishedChecker,
+  TALENT_SCOPE,
+} from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getFeatUrl } from "@/lib/featCategories";
 import {
@@ -90,9 +95,12 @@ function rowsFor(
     sphereOf: (entry: any) => string | undefined;
     /** Replaces the fallback label of entries that have no sphere. */
     labelOf?: (entry: any) => string;
+    /** Parent scope for Polished pairing (talents pair within a sphere). */
+    scopeOf?: EditionScope<any>;
   }[] = [
     {
       entries: talentMap,
+      scopeOf: TALENT_SCOPE,
       entryType: "talent",
       href: (t) => `/${system}/${t.sphere}/${t.id}/`,
       sphereOf: (t) => t.sphere,
@@ -130,8 +138,17 @@ function rowsFor(
     },
   ];
 
-  for (const { entries, entryType, href, sphereOf, labelOf } of sources) {
-    for (const [, entry] of entries) {
+  for (const {
+    entries,
+    entryType,
+    href,
+    sphereOf,
+    labelOf,
+    scopeOf,
+  } of sources) {
+    const all = Array.from(entries, ([, entry]) => entry);
+    const isSuperseded = supersededByPolishedChecker(all, bookMetaMap, scopeOf);
+    for (const entry of all) {
       if (entry.system !== system || !has(entry)) continue;
       const sphereId = sphereOf(entry);
       const sphere = sphereIndex.get(systemIdKey(system, sphereId ?? ""));
@@ -152,6 +169,7 @@ function rowsFor(
           bookMetaMap.get(entry.sourceBook),
           entry.edition,
           entry.system,
+          { supersededByPolished: isSuperseded(entry) },
         ),
         tags: entry.tags,
         tier: entry.tier,

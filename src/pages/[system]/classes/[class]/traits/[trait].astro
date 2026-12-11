@@ -61,7 +61,7 @@ export async function getStaticPaths() {
         bookMetaMap,
         edition,
       },
-      ...editionCacheKey(collEntry, edition?.counterpart),
+      ...editionCacheKey(collEntry, edition?.counterparts),
     };
   });
 }
@@ -90,7 +90,7 @@ const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...coll
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
   entryEdition={edition?.currentEdition ?? trait.edition}
-  counterpart={edition?.counterpart}
+  edition={edition}
   Content={TraitContent}
   prerequisites={trait.requires}
   pagefindFilters={["type:class-trait", searchFilter]}

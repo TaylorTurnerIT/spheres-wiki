@@ -1,12 +1,12 @@
 import {
   buildEditionInfo,
-  type EditionCounterpart,
   type EditionInfo,
   editionCacheKey,
+  hasEditionUi,
 } from "./editionCounterparts";
 import { contentEntryKey } from "./entryIdentity";
 import { systemIdKey } from "./systems";
-import type { ArticleEntry, BookMeta, PowerEdition } from "./types";
+import type { ArticleEntry, BookMeta } from "./types";
 
 export const CANONICAL_ARTICLE_ROUTES: Record<string, string> = {
   "power/using-spheres-of-power": "/power/using-spheres-of-power/",
@@ -22,9 +22,9 @@ export function getCanonicalArticleHref(
   return CANONICAL_ARTICLE_ROUTES[`${system}/${id}`];
 }
 
+/** Edition data of an article page that needs a switcher or Polished callout. */
 type ArticleEditionProps = {
-  articleEdition?: PowerEdition;
-  counterpart?: EditionCounterpart;
+  edition?: EditionInfo;
 };
 
 export type ArticlePath = {
@@ -95,9 +95,7 @@ function articleEditionProps(
   const info = article.system
     ? editions.get(systemIdKey(article.system, article.id))
     : undefined;
-  return info?.counterpart
-    ? { articleEdition: info.currentEdition, counterpart: info.counterpart }
-    : {};
+  return info && hasEditionUi(info) ? { edition: info } : {};
 }
 
 function buildArticlePath(
@@ -116,7 +114,7 @@ function buildArticlePath(
       book: bookMetaMap.get(article.sourceBook),
       ...editionProps,
     },
-    ...editionCacheKey(collEntry, editionProps.counterpart),
+    ...editionCacheKey(collEntry, editionProps.edition?.counterparts),
   };
 }
 

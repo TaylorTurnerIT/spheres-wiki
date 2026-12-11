@@ -69,11 +69,24 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
     <ClientRouter />
     <style is:inline>
       .scroll-restoring { opacity: 0; }
+      /* Edition tokens: polished (default) ⊃ ultimate; original is isolated.
+         superseded:polished hides an Ultimate entry once its Polished rework
+         shows, unless the rework publisher is hidden (data-drs-hidden). */
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="edition:original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="edition:original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-pref-provenance~="superseded:polished"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-provenance~="superseded:polished"],
+      :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:polished"],
+      :root[data-power-edition="ultimate"] [data-provenance~="edition:polished"],
       :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:original"],
-      :root[data-power-edition="ultimate"] [data-pref-provenance~="original"],
-      :root[data-power-edition="original"] [data-pref-provenance~="edition:ultimate"],
       :root[data-power-edition="ultimate"] [data-provenance~="edition:original"],
+      :root[data-power-edition="ultimate"] [data-pref-provenance~="original"],
       :root[data-power-edition="ultimate"] [data-provenance~="original"],
+      :root[data-power-edition="original"] [data-pref-provenance~="edition:polished"],
+      :root[data-power-edition="original"] [data-provenance~="edition:polished"],
+      :root[data-power-edition="original"] [data-pref-provenance~="edition:ultimate"],
       :root[data-power-edition="original"] [data-provenance~="edition:ultimate"] {
         display: none !important;
       }
@@ -190,19 +203,41 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
         window.__spheresContentScaleRuntime = true;
         document.addEventListener('astro:after-swap', applyStoredContentScale);
       }
+      function readsDrsHidden() {
+        try {
+          var raw = localStorage.getItem('pref:hidden-publishers');
+          if (raw !== null) {
+            var list = JSON.parse(raw);
+            return Array.isArray(list) && list.indexOf('diamond-recreational-studios') !== -1;
+          }
+          // Legacy per-system keys until the preferences client migrates them.
+          for (var i = 0; i < localStorage.length; i++) {
+            var key = localStorage.key(i);
+            if (key && /^pref:.*-polished$/.test(key) && localStorage.getItem(key) === 'false') {
+              return true;
+            }
+          }
+        } catch {}
+        return false;
+      }
       function applyStoredPowerEdition() {
+        var root = document.documentElement;
+        var edition = 'polished';
         try {
           var storedEdition = localStorage.getItem('pref:power-edition');
-          var isOriginal =
+          if (
             storedEdition === 'original' ||
             (storedEdition === null &&
-              localStorage.getItem('pref:power-original') === 'true');
-          document.documentElement.dataset.powerEdition = isOriginal
-            ? 'original'
-            : 'ultimate';
-        } catch {
-          document.documentElement.dataset.powerEdition = 'ultimate';
-        }
+              localStorage.getItem('pref:power-original') === 'true')
+          ) {
+            edition = 'original';
+          } else if (storedEdition === 'ultimate') {
+            edition = 'ultimate';
+          }
+        } catch {}
+        root.dataset.powerEdition = edition;
+        if (readsDrsHidden()) root.dataset.drsHidden = 'true';
+        else delete root.dataset.drsHidden;
       }
       applyStoredPowerEdition();
       if (!window.__spheresPowerEditionRuntime) {

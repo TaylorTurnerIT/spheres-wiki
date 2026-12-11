@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import { buildArticleEditionCounterparts } from "@/lib/articleRoutes";
 import { resolveEntries } from "@/lib/resolveEntries";
-import { getEditionInfo } from "@/lib/editionCounterparts";
+import { getEditionInfo, hasEditionUi } from "@/lib/editionCounterparts";
 import { systemIdKey } from "@/lib/systems";
 import type { ArticleEntry } from "@/lib/types";
 
@@ -48,8 +48,7 @@ const edition = resolvedArticle?.system
   book={book}
   description={description}
   headings={headings}
-  articleEdition={edition?.counterpart ? edition.currentEdition : undefined}
-  counterpart={edition?.counterpart}
+  edition={hasEditionUi(edition) ? edition : undefined}
 >
   <Content />
 </ArticlePage>

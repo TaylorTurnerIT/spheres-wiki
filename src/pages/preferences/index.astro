@@ -123,11 +123,15 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
         <div class="pref-row">
           <div class="pref-row-copy">
             <span class="pref-label">Spheres of Power Edition</span>
-            <p class="pref-desc">Choose between Ultimate and Original Spheres of Power. Editions are mutually exclusive: Ultimate hides Original Power content, and Original hides Ultimate Power content while keeping other systems visible.</p>
+            <p class="pref-desc">Choose which Spheres of Power rules to read. Polished shows Ultimate Spheres of Power plus the Diamond-Polished Spheres reworks, such as the Dark Sphere, in place of the entries they replace. Ultimate shows Ultimate Spheres of Power without the reworks. Original shows Original Spheres of Power and the pre-Ultimate handbooks. Other systems stay visible in every mode. Hide Diamond Recreational Studios under Publishers to restore plain Ultimate entries while in Polished mode.</p>
           </div>
           <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Spheres of Power Edition">
             <label class="sphere-seg-option">
-              <input type="radio" name="pref-power-edition" value="ultimate" checked />
+              <input type="radio" name="pref-power-edition" value="polished" checked />
+              <span>Polished</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-power-edition" value="ultimate" />
               <span>Ultimate</span>
             </label>
             <label class="sphere-seg-option">

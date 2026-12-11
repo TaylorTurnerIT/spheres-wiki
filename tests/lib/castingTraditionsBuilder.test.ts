@@ -21,6 +21,7 @@ import type {
   BookMeta,
   BoonEntry,
   DrawbackEntry,
+  PowerEdition,
   SphereEntry,
   TraditionEntry,
 } from "../../src/lib/types";
@@ -522,7 +523,7 @@ function loadRealPowerTraditionBooks() {
     slug: string;
     publishedDate: string;
     sourceBookTitle?: string;
-    edition?: "ultimate" | "original";
+    edition?: PowerEdition;
     meta: BookMeta;
     entries: AnyEntry[];
   }> = [];

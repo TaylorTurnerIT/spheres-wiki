@@ -1,59 +1,67 @@
 ---
 /**
- * Edition switcher for a page that exists in more than one edition. Pass the
- * single `counterpart` of a two-edition (Ultimate ↔ Original) page, or an
- * ordered `options` list for any number of editions. Styles live in global.css.
+ * Edition switcher for a page that exists in more than one Power edition, and
+ * the Polished callout for any Diamond-Polished page. Pass the page's
+ * `EditionInfo`; pills show only the editions that exist for the entry. Styles
+ * live in global.css; the head script in Base.astro decides which mismatch
+ * notice shows.
  */
 import {
-  counterpartOptions,
-  type EditionCounterpart,
-  type EditionOption,
+  type EditionInfo,
+  editionLabels,
+  editionMismatchNotices,
 } from "@/lib/editionCounterparts";
 import { url } from "@/lib/url";
 
 interface Props {
-  /** Edition id of the page being viewed */
-  current: string;
-  /** The other edition of a two-edition page */
-  counterpart?: EditionCounterpart;
-  /** Ordered pills, current edition included; wins over `counterpart` */
-  options?: EditionOption[];
+  edition: EditionInfo;
   /** Accessible name of the pill navigation */
   label: string;
 }
 
-const { current, counterpart, options, label } = Astro.props;
-const pills =
-  options ??
-  (counterpart && (current === "ultimate" || current === "original")
-    ? counterpartOptions(current, counterpart)
-    : []);
-const currentLabel = pills.find((pill) => pill.edition === current)?.label;
-// The reading preference chooses between Ultimate and Original, so the
-// mismatch notice offers the opposite one of that pair.
-const preferredEdition = current === "ultimate" ? "original" : "ultimate";
-const preferred = pills.find(
-  (pill) => pill.edition === preferredEdition && pill.href,
-);
+const POLISHED_GUIDE = "/power/articles/using-polished-spheres/";
+
+const { edition, label } = Astro.props;
+const current = edition.currentEdition;
+const pills = edition.options;
+const currentLabel = editionLabels(current).label;
+const notices = pills.length > 1 ? editionMismatchNotices(edition) : [];
+const isPolished = current === "polished";
 ---
 
-{pills.length > 1 && (
+{(pills.length > 1 || isPolished) && (
   <div class="article-edition-bar" data-pagefind-ignore>
-    <nav class="article-edition-switcher" aria-label={label}>
-      {pills.map((pill) =>
-        pill.href ? (
-          <a class="article-edition-pill" href={url(pill.href)}>{pill.label}</a>
-        ) : (
-          <span class="article-edition-pill" aria-current="page">{pill.label}</span>
-        ),
-      )}
-    </nav>
-    {/* CSS shows this only when the reading preference differs. */}
-    {preferred?.href && currentLabel && (
-      <p class="article-edition-mismatch" data-article-edition={current}>
-        Viewing {currentLabel} edition while {preferred.label} mode is active.{" "}
-        <a href={url(preferred.href)}>Switch to {preferred.label} edition</a>
+    {isPolished && (
+      <p class="article-edition-polished">
+        <span class="article-edition-polished-badge">Polished</span>
+        <span>
+          This is a {editionLabels("polished").name} rework.{" "}
+          <a href={url(POLISHED_GUIDE)}>How Polished Spheres works</a>
+        </span>
       </p>
     )}
+    {pills.length > 1 && (
+      <nav class="article-edition-switcher" aria-label={label}>
+        {pills.map((pill) =>
+          pill.href ? (
+            <a class="article-edition-pill" href={url(pill.href)}>{pill.label}</a>
+          ) : (
+            <span class="article-edition-pill" aria-current="page">{pill.label}</span>
+          ),
+        )}
+      </nav>
+    )}
+    {/* CSS shows the one notice whose reading mode is active. */}
+    {notices.map(({ mode, target }) => (
+      <p
+        class="article-edition-mismatch"
+        data-article-edition={current}
+        data-pref-edition={mode}
+        data-target-edition={target.edition}
+      >
+        Viewing {currentLabel} edition while {editionLabels(mode).label} mode is active.{" "}
+        <a href={url(target.href)}>Switch to {target.label} edition</a>
+      </p>
+    ))}
   </div>
 )}

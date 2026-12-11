@@ -194,7 +194,7 @@ export async function getStaticPaths() {
       const edition = getEditionInfo(editions, archetype);
       const { cacheKey } = editionCacheKey(
         { digest: digests.length > 0 ? digests.join(":") : undefined },
-        edition?.counterpart,
+        edition?.counterparts,
       );
 
       paths.push({
@@ -376,9 +376,7 @@ const archetypeEdition = resolveEffectivePowerEdition(
         searchFilter={searchFilter}
         provenance={archetypeProvenance}
       />
-      {edition?.counterpart && (
-        <EditionSwitcher current={edition.currentEdition} counterpart={edition.counterpart} label="Archetype edition" />
-      )}
+      {edition && <EditionSwitcher edition={edition} label="Archetype edition" />}
       <hr class="page-title-rule" />
 
       {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}

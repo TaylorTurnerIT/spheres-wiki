@@ -138,8 +138,10 @@ function compareBookOptions(
 
 /**
  * Whether an entry's effective Power edition may appear on a sphere page of
- * `sphereEdition`. Enforces mutually exclusive `ultimate` vs `original` Power
- * editions while allowing edition-neutral entries (`undefined`) on both.
+ * `sphereEdition`. Original is isolated from Polished and Ultimate. A Polished
+ * entry may also appear on an Ultimate sphere page, because a Polished rework
+ * can name an unchanged Ultimate sphere as its dual sphere. Edition-neutral
+ * entries (`undefined`) appear on every sphere page.
  */
 export function isCompatiblePowerEdition(
   entryEdition: PowerEdition | undefined,
@@ -148,7 +150,8 @@ export function isCompatiblePowerEdition(
   return (
     sphereEdition === undefined ||
     entryEdition === undefined ||
-    entryEdition === sphereEdition
+    entryEdition === sphereEdition ||
+    (entryEdition === "polished" && sphereEdition === "ultimate")
   );
 }
 

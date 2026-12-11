@@ -2,6 +2,7 @@ import {
   CONTENT_SCALE_STEPS,
   type ContentPreferences,
   DEFAULT_CONTENT_SCALE,
+  DRS_PUBLISHER_SLUG,
   normalizeContentScale,
   readPreferences,
   resetAllPreferences,
@@ -16,6 +17,7 @@ import {
   systemThemeLabel,
   themeChoice,
 } from "@/lib/themeSwitch";
+import type { PowerEdition } from "@/lib/types";
 
 interface PageContext {
   root: HTMLElement;
@@ -142,6 +144,20 @@ const bindScale: Binder = (page) => {
   return sync;
 };
 
+/**
+ * Mirror the edition and rework-publisher preferences onto the root element so
+ * the head CSS in `Base.astro` filters provenance tokens without a reload.
+ */
+function syncEditionAttributes(prefs: ContentPreferences): void {
+  const root = document.documentElement;
+  root.dataset.powerEdition = prefs.powerEdition;
+  if (prefs.hiddenPublishers.includes(DRS_PUBLISHER_SLUG)) {
+    root.dataset.drsHidden = "true";
+  } else {
+    delete root.dataset.drsHidden;
+  }
+}
+
 function publisherSlugOf(checkbox: HTMLInputElement): string {
   return checkbox.dataset.prefPublisher ?? checkbox.value;
 }
@@ -156,6 +172,7 @@ const bindPublishers: Binder = (page) => {
     for (const cb of checkboxes) {
       cb.checked = !hidden.has(publisherSlugOf(cb));
     }
+    syncEditionAttributes(page.prefs);
   };
   const setHidden = (hidden: HTMLInputElement[]) => {
     page.prefs.hiddenPublishers = hidden.map(publisherSlugOf).filter(Boolean);
@@ -177,13 +194,18 @@ const bindPublishers: Binder = (page) => {
   return sync;
 };
 
+function toPowerEdition(value: string): PowerEdition {
+  if (value === "original" || value === "ultimate") return value;
+  return "polished";
+}
+
 const bindEdition: Binder = (page) => {
   const radios = findAll<HTMLInputElement>(
     page,
     'input[name="pref-power-edition"]',
   );
   const sync = () => {
-    document.documentElement.dataset.powerEdition = page.prefs.powerEdition;
+    syncEditionAttributes(page.prefs);
     for (const radio of radios) {
       radio.checked = radio.value === page.prefs.powerEdition;
     }
@@ -191,8 +213,7 @@ const bindEdition: Binder = (page) => {
   for (const radio of radios) {
     onEvent(page, radio, "change", () => {
       if (!radio.checked) return;
-      page.prefs.powerEdition =
-        radio.value === "original" ? "original" : "ultimate";
+      page.prefs.powerEdition = toPowerEdition(radio.value);
       savePreferences(page.prefs);
       sync();
     });

@@ -12,6 +12,7 @@ import {
   buildSphereMetaDescription,
   collectDualSpheres,
   collectSphereDrawbacks,
+  isCompatiblePowerEdition,
 } from "../../src/lib/spherePage";
 import {
   extractCardCopyText,
@@ -1336,5 +1337,27 @@ describe("spherePageClient interactions", () => {
       "utf8",
     );
     expect(globalCssSrc).not.toMatch(/max-width:\s*\d+ch\b/);
+  });
+});
+
+describe("isCompatiblePowerEdition", () => {
+  type E = "polished" | "ultimate" | "original" | undefined;
+  it.each<[E, E, boolean]>([
+    ["polished", "polished", true],
+    ["polished", "ultimate", true],
+    ["polished", "original", false],
+    ["ultimate", "polished", false],
+    ["ultimate", "ultimate", true],
+    ["ultimate", "original", false],
+    ["original", "polished", false],
+    ["original", "ultimate", false],
+    ["original", "original", true],
+    [undefined, "polished", true],
+    [undefined, "ultimate", true],
+    [undefined, "original", true],
+    ["polished", undefined, true],
+    ["original", undefined, true],
+  ])("entry %s on a %s sphere page: %s", (entry, sphere, expected) => {
+    expect(isCompatiblePowerEdition(entry, sphere)).toBe(expected);
   });
 });
