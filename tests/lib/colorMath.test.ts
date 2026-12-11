@@ -310,8 +310,24 @@ describe("themeSynth.ts", () => {
     }
   });
 
-  it("synthesizes all 8 built-in starter theme recipes passing 100% WCAG, separation, and registry parity", () => {
-    expect(BUILT_IN_THEME_RECIPES).toHaveLength(8);
+  it("synthesizes every built-in starter theme recipe passing 100% WCAG, separation, and registry parity", () => {
+    expect(BUILT_IN_THEME_RECIPES.map((r) => r.id)).toEqual([
+      "light-vellum",
+      "light-sage",
+      "light-slate",
+      "light-linen",
+      "light-lavender",
+      "light-moss",
+      "light-rose",
+      "light-high-contrast",
+      "light-aon",
+      "dark-obsidian",
+      "dark-forest",
+      "dark-plum",
+      "dark-high-contrast",
+      "dark-aon",
+      "dark-orc",
+    ]);
     const themes = BUILT_IN_THEME_RECIPES.map((recipe) =>
       synthesizeTheme(recipe, tierMixes),
     );
@@ -347,11 +363,12 @@ describe("themeSynth.ts", () => {
       expect(css).toContain(`--clr-power: ${tokens["--clr-power"]};`);
     }
 
-    const highContrast = themes.find((t) => t.id === "dark-high-contrast");
-    expect(highContrast).toBeDefined();
-    expect(
-      highContrast?.audit.wcagSummary.accentMinWcag,
-    ).toBeGreaterThanOrEqual(7.0);
+    for (const id of ["light-high-contrast", "dark-high-contrast"]) {
+      const highContrast = themes.find((t) => t.id === id);
+      expect(
+        highContrast?.audit.wcagSummary.accentMinWcag,
+      ).toBeGreaterThanOrEqual(7.0);
+    }
 
     const aon = themes.find((t) => t.id === "dark-aon");
     expect(aon).toBeDefined();

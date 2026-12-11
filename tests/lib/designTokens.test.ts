@@ -14,6 +14,7 @@ import {
   parseThemePalettes,
   worstPillContrast,
 } from "@/lib/colorPareto";
+import { auditThemePalette } from "@/lib/themeSynth";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
@@ -26,13 +27,27 @@ const parsed = parseThemePalettes(rawGlobalCss);
 const cssThemes = parsed.themes;
 const cssThemeIds = Object.keys(cssThemes);
 const ACCENTS = ["brand", "power", "might", "guile", "champ"] as const;
+const AAA_THEMES = new Set(["light-high-contrast", "dark-high-contrast"]);
+const minContrastFor = (id: string) => (AAA_THEMES.has(id) ? 7.0 : 4.5);
 
 describe("design tokens and theme contrast", () => {
-  it("matches all 16 built-in themes 1:1 between src/styles/global.css and src/config/themes.ts", () => {
-    expect(THEMES).toHaveLength(16);
-    expect(LIGHT_THEMES).toHaveLength(3);
+  it("matches every built-in theme 1:1 between src/styles/global.css and src/config/themes.ts", () => {
+    expect(LIGHT_THEMES.map((t) => t.id)).toEqual([
+      "light",
+      "light-vellum",
+      "light-sage",
+      "light-slate",
+      "light-linen",
+      "light-lavender",
+      "light-moss",
+      "light-rose",
+      "light-high-contrast",
+      "light-aon",
+    ]);
+    expect(THEME_BY_ID.light.isDefault).toBe(true);
+    expect(LIGHT_THEMES.every((t) => t.heroVariant === "light")).toBe(true);
     expect(DARK_THEMES).toHaveLength(13);
-    expect(cssThemeIds).toHaveLength(16);
+    expect(cssThemeIds).toHaveLength(THEMES.length);
     expect([...cssThemeIds].sort()).toEqual(THEMES.map((t) => t.id).sort());
     expect(parsed.tierMixes).toEqual(DEFAULT_TIER_MIXES);
 
@@ -70,7 +85,7 @@ describe("design tokens and theme contrast", () => {
     "keeps solid accent buttons readable in the %s theme",
     (name) => {
       const tokens = cssThemes[name];
-      const minRatio = name === "dark-high-contrast" ? 7.0 : 4.5;
+      const minRatio = minContrastFor(name);
       for (const fill of ["--clr-champ", "--clr-brand"]) {
         expect(
           wcagContrast(parseHex(tokens["--clr-bg"]), parseHex(tokens[fill])),
@@ -85,7 +100,7 @@ describe("design tokens and theme contrast", () => {
       expect(parsed.tierMixes).toHaveLength(4);
       const tokens = cssThemes[name];
       const isDark = parsed.isDark[name];
-      const minRatio = name === "dark-high-contrast" ? 7.0 : 4.5;
+      const minRatio = minContrastFor(name);
       const rulesRgb = parseHex(tokens["--clr-tag-rules"]);
       expect(worstPillContrast(tokens, rulesRgb)).toBeGreaterThanOrEqual(
         minRatio,
@@ -100,6 +115,23 @@ describe("design tokens and theme contrast", () => {
         }
       }
       expect(THEME_BY_ID[name]).toBeDefined();
+    },
+  );
+
+  // The hand-tuned default `light` theme predates the synthesizer and misses
+  // the audit's stricter APCA text target, so only synthesized presets gate.
+  it.each(LIGHT_THEMES.map((t) => t.id).filter((id) => id !== "light"))(
+    "passes all 8 palette audit checks in the %s theme",
+    (id) => {
+      const { wcagSummary } = auditThemePalette(
+        cssThemes[id],
+        false,
+        parsed.tierMixes,
+        minContrastFor(id),
+      );
+      expect(wcagSummary.failing).toEqual([]);
+      expect(wcagSummary.passed).toBe(8);
+      expect(wcagSummary.total).toBe(8);
     },
   );
 

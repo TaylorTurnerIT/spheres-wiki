@@ -196,7 +196,7 @@ const CSS_TOKEN_ORDER: readonly (keyof ThemeTokens)[] = [
 ];
 
 /**
- * Eight starter theme recipes expressed solely as mood/constraint parameters.
+ * Starter theme recipes expressed solely as mood/constraint parameters.
  * Hex tokens are solved mathematically by synthesizeTheme().
  */
 export const BUILT_IN_THEME_RECIPES: readonly ThemeRecipe[] = [
@@ -221,6 +221,115 @@ export const BUILT_IN_THEME_RECIPES: readonly ThemeRecipe[] = [
     bgLightness: 0.895,
     brandHue: 200,
     minContrast: 4.5,
+  },
+  {
+    id: "light-slate",
+    name: "Glacier Ledger",
+    description:
+      "Cool blue-slate archival paper with deep sapphire-indigo brand.",
+    polarity: "light",
+    surfaceHue: 245,
+    surfaceChroma: 0.016,
+    bgLightness: 0.915,
+    brandHue: 268,
+    minContrast: 4.5,
+    roleHueOverrides: {
+      power: { min: 220, max: 240, target: 230 },
+      guile: { min: 308, max: 328, target: 318 },
+    },
+  },
+  {
+    id: "light-linen",
+    name: "Warm Linen",
+    description: "Sun-bleached linen-sandstone paper with burnt-sienna brand.",
+    polarity: "light",
+    surfaceHue: 68,
+    surfaceChroma: 0.022,
+    bgLightness: 0.915,
+    brandHue: 38,
+    minContrast: 4.5,
+    roleHueOverrides: {
+      might: { min: 66, max: 84, target: 74 },
+      "tag-rules": { min: 4, max: 18, target: 10 },
+    },
+  },
+  {
+    id: "light-lavender",
+    name: "Arcane Folio",
+    description: "Soft lavender-stone paper with rich imperial plum brand.",
+    polarity: "light",
+    surfaceHue: 300,
+    surfaceChroma: 0.016,
+    bgLightness: 0.918,
+    brandHue: 332,
+    minContrast: 4.5,
+    roleHueOverrides: {
+      power: { min: 240, max: 256, target: 248 },
+      might: { min: 50, max: 66, target: 58 },
+      guile: { min: 284, max: 298, target: 292 },
+    },
+  },
+  {
+    id: "light-moss",
+    name: "Herbarium",
+    description:
+      "Warm sage-parchment daylight paper with deep emerald-forest brand.",
+    polarity: "light",
+    surfaceHue: 112,
+    surfaceChroma: 0.022,
+    bgLightness: 0.915,
+    brandHue: 164,
+    minContrast: 4.5,
+    roleHueOverrides: {
+      might: { min: 50, max: 66, target: 58 },
+      champ: { min: 116, max: 132, target: 124 },
+    },
+  },
+  {
+    id: "light-rose",
+    name: "Wax & Vellum",
+    description: "Dusty-rose parchment with deep burgundy-mulberry brand.",
+    polarity: "light",
+    surfaceHue: 18,
+    surfaceChroma: 0.018,
+    bgLightness: 0.915,
+    brandHue: 356,
+    minContrast: 4.5,
+    roleHueOverrides: {
+      might: { min: 52, max: 68, target: 60 },
+      "tag-rules": { min: 20, max: 34, target: 28 },
+    },
+  },
+  {
+    id: "light-high-contrast",
+    name: "High-Contrast Parchment",
+    description:
+      "Crisp off-white paper with ultramarine ink targeting WCAG AAA (>= 7.0:1).",
+    polarity: "light",
+    surfaceHue: 85,
+    surfaceChroma: 0.008,
+    bgLightness: 0.935,
+    brandHue: 270,
+    minContrast: 7.0,
+    roleHueOverrides: {
+      power: { min: 218, max: 238, target: 228 },
+      guile: { min: 316, max: 332, target: 324 },
+    },
+  },
+  {
+    id: "light-aon",
+    name: "Classic Reference",
+    description:
+      "Neutral alabaster reference sheet with classic ruby-crimson brand.",
+    polarity: "light",
+    surfaceHue: 250,
+    surfaceChroma: 0.002,
+    bgLightness: 0.93,
+    brandHue: 20,
+    minContrast: 4.5,
+    roleHueOverrides: {
+      might: { min: 56, max: 72, target: 62 },
+    },
   },
   {
     id: "dark-obsidian",
