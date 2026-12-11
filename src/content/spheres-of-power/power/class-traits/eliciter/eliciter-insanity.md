@@ -1,0 +1,17 @@
+---
+id: "eliciter-insanity"
+name: "Insanity"
+tags: []
+featureId: "eliciter-hypnotism-su"
+---
+
+At 13th level, the eliciter may plant compulsions into the target's mind to distract them. For a number of rounds equal to the eliciter's Charisma modifier, the target must pass a Will save each round or suffer one of the following effects:
+
+1—take no action but to babble incoherently,
+2—run away from the eliciter at top speed,
+3—fall prone,
+4—drop all held items and be unable to pick them back up,
+5—deal 1d8 + Str modifier damage to self with whatever is in hand as a standard action,
+6—attack nearest creature.
+
+Each effect lasts 1 round.

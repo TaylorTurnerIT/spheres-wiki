@@ -1,0 +1,620 @@
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildClassFilePath,
+  buildFeatureFilePath,
+  buildOutputPlan,
+  buildTraitFilePath,
+  convertWikidotBlockTables,
+  findBodyArtifacts,
+  OLD_CLASS_CONFIGS,
+  parseClassSkillsLine,
+  parseOldSopClass,
+  parseProgressionTable,
+  parseTraitHeading,
+  renderClassFeatureMarkdown,
+  renderClassMarkdown,
+  renderClassTraitMarkdown,
+  scanExistingOriginalClassIds,
+  writeOutputPlan,
+} from "../../scripts/parse-old-sop-classes.mjs";
+
+const SCRIPT_PATH = path.resolve(
+  process.cwd(),
+  "scripts/parse-old-sop-classes.mjs",
+);
+
+function stubLinkResolver(target: string): string | null {
+  const map: Record<string, string> = {
+    armor: "@power:article:armor",
+    weapons: "@power:article:weapons",
+    dark: "@power:sphere:dark",
+    destruction: "@power:sphere:destruction",
+    creation: "@power:sphere:creation",
+    "sphere-bestiary": "@power:article:sphere-bestiary",
+    "sphere bestiary": "@power:article:sphere-bestiary",
+    feats: "/feats/",
+  };
+  return map[target.trim().toLowerCase()] ?? null;
+}
+
+const BAB_MULTIPLIER: Record<"full" | "3/4" | "half", number> = {
+  full: 1,
+  "3/4": 0.75,
+  half: 0.5,
+};
+
+function formatLevelOrdinal(lvl: number): string {
+  const special: Record<number, string> = { 1: "1st", 2: "2nd", 3: "3rd" };
+  return special[lvl] ?? `${lvl}th`;
+}
+
+function computeSaveVal(lvl: number, mode: "good" | "poor"): number {
+  return mode === "good" ? 2 + Math.floor(lvl / 2) : Math.floor(lvl / 3);
+}
+
+const DEFAULT_SPECIALS: Record<number, string> = {
+  1: "Casting, spell pool, summon equipment",
+  2: "Arsenal trick",
+  3: "Armor training",
+};
+
+function buildTwentyLevelTable({
+  bab = "full",
+  fort = "good",
+  ref = "poor",
+  will = "poor",
+  extraHeader = "",
+  casterHeader = "Caster Level",
+  talentsHeader = "Magic Talents",
+  specials = DEFAULT_SPECIALS,
+}: {
+  bab?: "full" | "3/4" | "half";
+  fort?: "good" | "poor";
+  ref?: "good" | "poor";
+  will?: "good" | "poor";
+  extraHeader?: string;
+  casterHeader?: string;
+  talentsHeader?: string;
+  specials?: Record<number, string>;
+} = {}): string {
+  const babMult = BAB_MULTIPLIER[bab];
+  const extraCol = extraHeader ? ` ||~ ${extraHeader}` : "";
+  const header = `||~ Level ||~ Base Attack Bonus ||~ Fort Save ||~ Ref Save ||~ Will Save ||~ Special${extraCol} ||~ ${casterHeader} ||~ ${talentsHeader} ||`;
+
+  const rows = [header];
+  for (let lvl = 1; lvl <= 20; lvl += 1) {
+    const extraVal = extraHeader ? ` || +${Math.ceil(lvl / 4)}` : "";
+    const spec = specials[lvl] ?? "";
+    rows.push(
+      `|| ${formatLevelOrdinal(lvl)} || +${Math.floor(lvl * babMult)} || +${computeSaveVal(lvl, fort)} || +${computeSaveVal(lvl, ref)} || +${computeSaveVal(lvl, will)} || ${spec} ${extraVal} || +${Math.floor(lvl / 2)} || ${Math.floor(lvl / 2)} ||`,
+    );
+  }
+  return rows.join("\n");
+}
+
+function writeTestFile(filePath: string, content: string) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, content, "utf8");
+}
+
+describe("parse-old-sop-classes helpers", () => {
+  it("parses class skill lines and strips ability scores cleanly", () => {
+    const skills = parseClassSkillsLine(
+      "The armorist’s class skills are Climb (Str), Knowledge (Arcana; Int), Knowledge (Nobility; Int), Ride (Dex), and Use Magic Device (Cha).",
+    );
+    expect(skills).toEqual([
+      "Climb",
+      "Knowledge (arcana)",
+      "Knowledge (nobility)",
+      "Ride",
+      "Use Magic Device",
+    ]);
+  });
+
+  it("converts Wikidot [[table]]/[[row]]/[[hcell]]/[[cell]] blocks into pipe tables", () => {
+    const raw = [
+      "[[table]]",
+      "[[row]][[hcell]]Level[[/hcell]][[hcell]]Bonus[[/hcell]][[/row]]",
+      "[[row]][[cell]]1st[[/cell]][[cell]]+1[[/cell]][[/row]]",
+      "[[/table]]",
+    ].join("\n");
+    expect(convertWikidotBlockTables(raw)).toBe(
+      "|| ~ Level || ~ Bonus ||\n|| 1st || +1 ||",
+    );
+  });
+
+  it("parses trait headings with color tags, ability types, requires, and citations", () => {
+    const parsed = parseTraitHeading(
+      "##000000|Ethereal Equipment (Su) (Requires Armorist 8) [Core]##",
+    );
+    expect(parsed).toEqual({
+      name: "Ethereal Equipment",
+      slug: "ethereal-equipment",
+      sourceKey: "Core",
+      unknownBrackets: [],
+      requires: "Armorist 8",
+      tags: ["supernatural"],
+    });
+  });
+
+  it("detects malformed progression tables", () => {
+    const errors: string[] = [];
+    const tableLines = [
+      "||~ Level ||~ Base Attack Bonus ||~ Fort Save ||~ Ref Save ||~ Will Save ||~ Special ||",
+      "|| 1st || +1 || +2 || +0 || +0 || Casting ||",
+    ];
+    parseProgressionTable(tableLines, errors);
+    expect(errors.some((e) => e.includes("missing level 2 row"))).toBe(true);
+  });
+
+  it("flags leaked artifacts while allowing valid game descriptor brackets", () => {
+    expect(
+      findBodyArtifacts(
+        "Immune to enchantment [charm] and enchantment [compulsion] effects.",
+      ),
+    ).toEqual([]);
+    expect(findBodyArtifacts("See [[[Dark]]] and [Core]")).toEqual([
+      "raw Wikidot link [[[...]]]",
+      "leaked citation bracket",
+    ]);
+    expect(
+      findBodyArtifacts("See http://spheresofpower.wikidot.com/armor"),
+    ).toContain("wikidot.com link");
+  });
+});
+
+function assertArmoristMarkdownAndPaths(
+  tmpDir: string,
+  parsed: ReturnType<typeof parseOldSopClass>,
+  trickFeat: Record<string, any>,
+  abjurist: Record<string, any>,
+) {
+  const abjuristMd = renderClassTraitMarkdown(abjurist);
+  expect(abjuristMd).toContain('edition: "original"');
+  expect(abjuristMd).not.toContain("system:");
+
+  const classMd = renderClassMarkdown(parsed.classEntry);
+  expect(classMd).not.toContain("system:");
+  expect(classMd).toContain('babProgression: "full"');
+
+  const featMd = renderClassFeatureMarkdown(trickFeat);
+  expect(featMd).toContain("isTraitContainer: true");
+  expect(featMd).not.toContain("system:");
+
+  expect(buildClassFilePath(tmpDir, parsed.classEntry)).toContain(
+    path.join("spheres-of-power", "power", "classes", "armorist.md"),
+  );
+  expect(buildFeatureFilePath(tmpDir, trickFeat)).toContain(
+    path.join(
+      "spheres-of-power",
+      "power",
+      "class-features",
+      "armorist",
+      "armorist-arsenal-trick.md",
+    ),
+  );
+  expect(buildTraitFilePath(tmpDir, abjurist)).toContain(
+    path.join(
+      "abjurers-handbook",
+      "power",
+      "class-traits",
+      "armorist",
+      "armorist-abjurist.md",
+    ),
+  );
+}
+
+function requireById(
+  items: Array<Record<string, any>>,
+  id: string,
+): Record<string, any> {
+  const found = items.find((item) => item.id === id);
+  expect(found, `missing item ${id}`).toBeDefined();
+  return found as Record<string, any>;
+}
+
+function assertArmoristFeaturesAndTraits(
+  tmpDir: string,
+  parsed: ReturnType<typeof parseOldSopClass>,
+) {
+  const features = parsed.features as Array<Record<string, any>>;
+  const summonFeat = requireById(features, "armorist-summon-equipment-su");
+  expect(summonFeat.level).toBe(1);
+  const trickFeat = requireById(features, "armorist-arsenal-trick");
+  expect(trickFeat.level).toBe(2);
+  expect(trickFeat.isTraitContainer).toBe(true);
+
+  expect(parsed.reusedCsTraits).toEqual(["armorist-champion"]);
+  expect(parsed.traits.map((t) => t.id)).toEqual([
+    "armorist-abjurist",
+    "armorist-wild",
+  ]);
+
+  const abjurist = requireById(parsed.traits, "armorist-abjurist");
+  expect(abjurist.bookSlug).toBe("abjurers-handbook");
+  expect(abjurist.edition).toBe("original");
+  expect(abjurist.body).toBe("Add abjuring properties.");
+
+  const wild = requireById(parsed.traits, "armorist-wild");
+  expect(wild.bookSlug).toBe("spheres-of-power");
+  expect(wild.edition).toBeUndefined();
+  expect(wild.body).toBe(
+    "Add [wild](@power:article:armor) and enchantment [charm] effects.",
+  );
+
+  assertArmoristMarkdownAndPaths(tmpDir, parsed, trickFeat, abjurist);
+}
+
+describe("parseOldSopClass", () => {
+  it("parses starred and standard headings, extra table columns, book routing, [CS] reuse, and omits appendix sections", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-cls-"));
+    try {
+      writeTestFile(
+        path.join(
+          tmpDir,
+          "champions-of-the-spheres/power/class-traits/armorist/armorist-champion.md",
+        ),
+        '---\nid: "armorist-champion"\nname: "Champion"\ntags: []\nfeatureId: "armorist-arsenal-trick"\n---\n\nExisting.\n',
+      );
+
+      const raw = [
+        "title:Old Armorist",
+        '[[div class="noselect" style="float:right"]]**Spheres of Power**[[/div]]Armorists conjure magical arms.',
+        "",
+        "**Alignment:** Any",
+        "**Hit Die:** d10",
+        "**Starting Wealth:** 5d6 x 10 gp (average 175 gp).",
+        "**Class Skills:** The armorist’s class skills are Climb (Str), Knowledge (Arcana; Int), and Swim (Str).",
+        "**Skill Ranks Per Level:** 2 + Int modifier.",
+        "",
+        "+ Class Features",
+        buildTwentyLevelTable({
+          bab: "full",
+          fort: "good",
+          ref: "poor",
+          will: "poor",
+          extraHeader: "Max Bonus",
+        }),
+        "",
+        "++ Weapon and Armor Proficiency",
+        "Proficient with simple weapons.",
+        "",
+        "++* Summon Equipment (Su)",
+        "Conjure a weapon as a move action.",
+        "",
+        "At 5th level, conjure armor too.",
+        "",
+        "++* Arsenal Trick",
+        "At second level, gain an arsenal trick.",
+        "",
+        "++++ Abjurist",
+        "Add abjuring properties. ^^Source: The Abjurer's Handbook^^",
+        "",
+        "++++* ##000000|Wild [Core]##",
+        "Add [http://spheresofpower.wikidot.com/armor wild] and enchantment [charm] effects.",
+        "",
+        "++++* ##00c000|Champion## [CS]",
+        "Gain a Champion feat.",
+        "",
+        "++ Armor Training (Ex)",
+        "Starting at 3rd level, reduce armor check penalty.",
+        "",
+        "----",
+        "+* Feats",
+        "++++* Scathing Shadow Mark (Surreal)",
+        "**Benefit:** Ignored feat section.",
+        "",
+        "+* Favored Class Bonuses",
+        "++++* Aasimar",
+        "Ignored FCB section.",
+        "",
+        "+* Archetypes",
+        "++* -[[[Old Blaster]]]",
+        "Ignored archetype section.",
+      ].join("\n");
+
+      const parsed = parseOldSopClass(raw, OLD_CLASS_CONFIGS.armorist, {
+        contentDir: tmpDir,
+        linkResolver: stubLinkResolver,
+      });
+
+      expect(parsed.errors).toEqual([]);
+      expect(parsed.classEntry.babProgression).toBe("full");
+      expect(parsed.classEntry.fortSaveProgression).toBe("good");
+      expect(parsed.classEntry.refSaveProgression).toBe("poor");
+      expect(parsed.classEntry.willSaveProgression).toBe("poor");
+      const classTable = parsed.classEntry.classTable as unknown as {
+        extraHeaders: string[];
+        extraRowData: Record<number, string[]>;
+      };
+      expect(classTable.extraHeaders).toEqual(["Max Bonus"]);
+      expect(classTable.extraRowData[1]).toEqual(["+1"]);
+      expect(parsed.skippedSections).toEqual([
+        "Feats",
+        "Favored Class Bonuses",
+        "Archetypes",
+      ]);
+
+      assertArmoristFeaturesAndTraits(tmpDir, parsed);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("routes Worldwalker, Fey Binder, and Abjurer sources accurately across Hedgewitch and Incanter", () => {
+    const incanterRaw = [
+      "title:Old Incanter",
+      "The Incanter is a pure caster.",
+      "**Alignment:** Any",
+      "**Hit Die:** d6",
+      "**Starting Wealth:** 3d6 x 10 gp.",
+      "**Class Skills:** The incanter’s class skills are Craft (Int), Knowledge (all; Int), and Spellcraft (Int).",
+      "**Skill Ranks Per Level:** 2 + Int modifier.",
+      "",
+      "+* Class Features",
+      buildTwentyLevelTable({
+        bab: "half",
+        fort: "poor",
+        ref: "poor",
+        will: "good",
+        casterHeader: "Base Caster Level",
+        specials: { 1: "Casting, specializations, spell pool" },
+      }),
+      "",
+      "++* Incanter Specializations",
+      "At 1st level, choose specializations.",
+      "",
+      "**Fey Servant (2 Specialization Points) [Fey HB]**",
+      "Gain a fey familiar.",
+      "",
+      "**Master of Mysteries (2 Specialization Points)**",
+      "^^Source: The Abjurer's Handbook^^",
+      "Tune to the environment.",
+      "",
+      "++++* [[[Fallen Fey]]] [Fey HB]",
+      "**Fey Skin (Ex):** Gain DR/cold iron.",
+      "",
+      "++++* [[[Protection]]] [Core]",
+      "**Resistance (Ex):** Gain resistance 5.",
+      "",
+      "+++++* Protection Sub-Specialization: Lattice Weaver",
+      "^^Source: The Abjurer's Handbook^^",
+      "Form a force crystal lattice.",
+    ].join("\n");
+
+    const parsed = parseOldSopClass(incanterRaw, OLD_CLASS_CONFIGS.incanter, {
+      linkResolver: stubLinkResolver,
+    });
+
+    expect(parsed.errors).toEqual([]);
+    const byId = new Map(parsed.traits.map((t) => [t.id, t]));
+    expect(
+      byId.get("incanter-fey-servant-2-specialization-points")?.bookSlug,
+    ).toBe("fey-binders-handbook");
+    expect(
+      byId.get("incanter-fey-servant-2-specialization-points")?.edition,
+    ).toBeUndefined();
+    expect(
+      byId.get("incanter-master-of-mysteries-2-specialization-points")
+        ?.bookSlug,
+    ).toBe("abjurers-handbook");
+    expect(
+      byId.get("incanter-master-of-mysteries-2-specialization-points")?.edition,
+    ).toBe("original");
+    expect(
+      byId.get("incanter-sphere-specialization-fallen-fey")?.bookSlug,
+    ).toBe("fey-binders-handbook");
+    expect(
+      byId.get("incanter-protection-sub-specialization-lattice-weaver")
+        ?.bookSlug,
+    ).toBe("abjurers-handbook");
+    expect(
+      byId.get("incanter-protection-sub-specialization-lattice-weaver")
+        ?.edition,
+    ).toBe("original");
+    expect(
+      byId.get("incanter-protection-sub-specialization-lattice-weaver")
+        ?.featureId,
+    ).toBe("incanter-list-of-sphere-specializations");
+  });
+
+  it("fails validation on unexpected sections, unknown citations, unexpected [CS] traits, and same-edition collisions", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-fail-"));
+    try {
+      writeTestFile(
+        path.join(tmpDir, "other-original-book/_book.yaml"),
+        'title: "Other Original"\nedition: "original"\n',
+      );
+      writeTestFile(
+        path.join(
+          tmpDir,
+          "other-original-book/power/class-traits/armorist/armorist-dup-trick.md",
+        ),
+        '---\nid: "armorist-dup-trick"\nname: "Dup Trick"\ntags: []\nfeatureId: "armorist-arsenal-trick"\n---\n\nExisting.\n',
+      );
+
+      const existingIds = scanExistingOriginalClassIds(tmpDir);
+      expect(existingIds.has("class-trait:armorist-dup-trick")).toBe(true);
+
+      const badRaw = [
+        "title:Old Armorist",
+        "Intro.",
+        "**Alignment:** Any",
+        "**Hit Die:** d10",
+        "**Starting Wealth:** 5d6 x 10 gp.",
+        "**Class Skills:** The armorist’s class skills are Climb (Str).",
+        "**Skill Ranks Per Level:** 2 + Int modifier.",
+        "",
+        "+* Class Features",
+        buildTwentyLevelTable({}),
+        "++* Arsenal Trick",
+        "At 2nd level, choose tricks.",
+        "++++* Mystery Trick [UnknownBook]",
+        "Unknown citation.",
+        "++++* Unexpected CS Trick [CS]",
+        "Not in allowlist.",
+        "++++* Dup Trick",
+        "Collides with existing Original trait.",
+        "",
+        "+* Weird Mystery Appendix",
+        "Should fail validation.",
+      ].join("\n");
+
+      const parsed = parseOldSopClass(badRaw, OLD_CLASS_CONFIGS.armorist, {
+        contentDir: tmpDir,
+        existingIds,
+        linkResolver: stubLinkResolver,
+      });
+
+      expect(parsed.unexpectedSections).toEqual(["Weird Mystery Appendix"]);
+      expect(parsed.unknownCitations.length).toBeGreaterThanOrEqual(2);
+      expect(parsed.idCollisions.length).toBe(1);
+      expect(parsed.errors.length).toBeGreaterThanOrEqual(4);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses to write into protected books and supports idempotent dry-run/write CLI runs", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-cli-"));
+    try {
+      expect(() =>
+        writeOutputPlan(
+          [
+            {
+              bookSlug: "champions-of-the-spheres",
+              filePath: path.join(tmpRoot, "bad.md"),
+              content: "---\n---\n",
+            },
+          ],
+          "write",
+        ),
+      ).toThrow(/Refusing to write to protected book/);
+
+      const archiveDir = path.join(tmpRoot, "archive");
+      const outDir = path.join(tmpRoot, "content");
+      fs.mkdirSync(archiveDir, { recursive: true });
+      fs.mkdirSync(outDir, { recursive: true });
+
+      const elemRaw = [
+        "title:Old Elementalist",
+        "Elementalists command elemental magic.",
+        "**Alignment:** Any",
+        "**Hit Die:** d8",
+        "**Starting Wealth:** 3d6 x 10 gp.",
+        "**Class Skills:** The elementalist’s class skills are Fly (Dex), Spellcraft (Int).",
+        "**Skill Ranks Per Level:** 4 + Int modifier.",
+        "",
+        "+* Class Features",
+        buildTwentyLevelTable({
+          bab: "3/4",
+          fort: "good",
+          ref: "good",
+          will: "good",
+          casterHeader: "Base Caster Level",
+          specials: { 1: "Casting, spell pool" },
+        }),
+        "",
+        "++* Casting",
+        "Combine spheres and talents.",
+      ].join("\n");
+
+      writeTestFile(path.join(archiveDir, "old-elementalist.txt"), elemRaw);
+
+      // Dry-run writes zero files
+      const dryRun = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--dry-run",
+          "--classes",
+          "elementalist",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+        ],
+        { encoding: "utf8" },
+      );
+      expect(dryRun.status).toBe(0);
+      expect(fs.readdirSync(outDir)).toEqual([]);
+
+      // First write creates files
+      const firstWrite = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--write",
+          "--classes",
+          "elementalist",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+        ],
+        { encoding: "utf8" },
+      );
+      expect(firstWrite.status).toBe(0);
+      expect(firstWrite.stdout).toContain("written=2 unchanged=0");
+
+      // Second write is idempotent
+      const secondWrite = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--write",
+          "--classes",
+          "elementalist",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+        ],
+        { encoding: "utf8" },
+      );
+      expect(secondWrite.status).toBe(0);
+      expect(secondWrite.stdout).toContain("written=0 unchanged=2");
+
+      // Direct writeOutputPlan check
+      const parsed = parseOldSopClass(elemRaw, OLD_CLASS_CONFIGS.elementalist, {
+        contentDir: outDir,
+        linkResolver: stubLinkResolver,
+      });
+      const plan = buildOutputPlan(parsed, outDir);
+      expect(writeOutputPlan(plan, "dry-run")).toEqual({
+        written: 2,
+        unchanged: 0,
+      });
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("validates all 6 Wave 6A-1 archive sources cleanly when present", () => {
+    const archiveDir = "/tmp/spheresofpower-wikidot-archive/pages";
+    const contentDir = path.resolve(process.cwd(), "src/content");
+    if (!fs.existsSync(path.join(archiveDir, "old-armorist.txt"))) return;
+
+    const existingIds = scanExistingOriginalClassIds(contentDir);
+    for (const config of Object.values(OLD_CLASS_CONFIGS)) {
+      const raw = fs.readFileSync(
+        path.join(archiveDir, config.sourceFile),
+        "utf8",
+      );
+      const parsed = parseOldSopClass(raw, config, {
+        contentDir,
+        existingIds,
+      });
+      expect(parsed.errors, `${config.id} errors`).toEqual([]);
+      expect(parsed.unexpectedSections).toEqual([]);
+      expect(parsed.unknownCitations).toEqual([]);
+      expect(parsed.unmappedFeatureIds).toEqual([]);
+      expect(parsed.bodyArtifacts).toEqual([]);
+      expect(parsed.idCollisions).toEqual([]);
+    }
+  });
+});
