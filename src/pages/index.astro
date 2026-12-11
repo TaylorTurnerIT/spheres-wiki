@@ -1,6 +1,5 @@
 ---
 import WikiPage from '@/layouts/WikiPage.astro';
-import IntroCard from '@/components/IntroCard.astro';
 import StoreBar from '@/components/StoreBar.astro';
 import RefCard from '@/components/RefCard.astro';
 import HomeIndexBox from '@/components/HomeIndexBox.astro';
@@ -107,11 +106,6 @@ const wikiSubtitle = latestChange
       </div>
       <div id="hero-search-results" class="search-results-dropdown hero-results-dropdown" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
     </div>
-  </div>
-
-  <SectionHeading label="New to Spheres? Choose a system to start" />
-  <div class="intro-cards">
-    {systemData.map(({ id }) => <IntroCard system={id} />)}
   </div>
 
   <SectionHeading label="Quick Reference — All Spheres" />
@@ -225,8 +219,8 @@ const wikiSubtitle = latestChange
       radial-gradient(ellipse 60% 85% at 50% 0%, color-mix(in srgb, var(--clr-brand) 11%, transparent), transparent 72%),
       radial-gradient(ellipse 75% 90% at 50% 50%, var(--clr-surface), transparent 75%);
   }
-  /* Painted art for the three themes it was drawn for. Same 1672×624
-     geometry + cover, so no layout shift when the theme (or image load
+  /* Painted art for the themes it was drawn for, plus the Dark Night accent
+     variants, which share its canvas. Same 1672×624 geometry + cover, so no layout shift when the theme (or image load
      state) changes. URLs come from inline --hero-* vars. */
   :global(:root:not([data-theme])) .hero-section,
   :global(:root[data-theme="light"]) .hero-section,
@@ -234,7 +228,9 @@ const wikiSubtitle = latestChange
     background-color: #f5f1e4;
     background-image: var(--hero-light), var(--hero-light-lqip);
   }
-  :global(:root[data-theme="dark-night"]) .hero-section {
+  :global(:root[data-theme="dark-night"]) .hero-section,
+  :global(:root[data-theme="dark-night-glacier"]) .hero-section,
+  :global(:root[data-theme="dark-night-d"]) .hero-section {
     background-image: var(--hero-night), var(--hero-night-lqip);
   }
 

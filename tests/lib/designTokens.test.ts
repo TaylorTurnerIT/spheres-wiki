@@ -28,11 +28,11 @@ const cssThemeIds = Object.keys(cssThemes);
 const ACCENTS = ["brand", "power", "might", "guile", "champ"] as const;
 
 describe("design tokens and theme contrast", () => {
-  it("matches all 14 built-in themes 1:1 between src/styles/global.css and src/config/themes.ts", () => {
-    expect(THEMES).toHaveLength(14);
+  it("matches all 16 built-in themes 1:1 between src/styles/global.css and src/config/themes.ts", () => {
+    expect(THEMES).toHaveLength(16);
     expect(LIGHT_THEMES).toHaveLength(3);
-    expect(DARK_THEMES).toHaveLength(11);
-    expect(cssThemeIds).toHaveLength(14);
+    expect(DARK_THEMES).toHaveLength(13);
+    expect(cssThemeIds).toHaveLength(16);
     expect([...cssThemeIds].sort()).toEqual(THEMES.map((t) => t.id).sort());
     expect(parsed.tierMixes).toEqual(DEFAULT_TIER_MIXES);
 
@@ -45,6 +45,16 @@ describe("design tokens and theme contrast", () => {
         expect(cssTokens[key]).toBe(theme.tokens[key]);
       }
     }
+  });
+
+  it.each([
+    ["dark-night-glacier", "#62c9e8"],
+    ["dark-night-d", "#19dae3"],
+  ])("changes only the Power accent of Dark Night in %s", (id, power) => {
+    expect(THEME_BY_ID[id].tokens).toEqual({
+      ...THEME_BY_ID["dark-night"].tokens,
+      "--clr-power": power,
+    });
   });
 
   it("keeps DEFAULT_TIER_MIXES identical to the tag-tier mixes in global.css", () => {

@@ -172,7 +172,7 @@ const scores = [
       </div>
 
       <div class="tb-output">
-        <div class="theme-preview" data-polarity="light" data-tb-preview aria-label="Theme preview">
+        <div class="theme-preview" role="group" data-polarity="light" data-tb-preview aria-label="Theme preview">
           <div class="tb-sample">
             <p class="tb-sample-title">Sample Talent</p>
             <p>
@@ -551,6 +551,13 @@ const scores = [
     .tb-slider input,
     summary.tb-title {
       min-height: 44px;
+    }
+  }
+
+  /* Each system name takes its own line, so the four pills stay in one row. */
+  @media (max-width: 640px) {
+    .tb-system-name {
+      flex: 1 0 100%;
     }
   }
 </style>
