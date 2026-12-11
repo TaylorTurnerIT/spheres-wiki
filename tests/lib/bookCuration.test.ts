@@ -4,11 +4,15 @@ import {
   byNewestFirst,
   CORE_BOOK_SLUGS,
   coreBooksOf,
+  DRIVETHRU_AFFILIATE_ID,
+  formatStoreBuyUrl,
   groupByPublisher,
   isDisplayableSourceBook,
+  isDriveThruStoreUrl,
   isVisiblePublisherBook,
   latestReleases,
   publisherSlug,
+  storeHost,
 } from "@/lib/bookCuration";
 import type { BookMeta } from "@/lib/types";
 
@@ -161,5 +165,128 @@ describe("bookCuration", () => {
     expect(CORE_BOOK_SLUGS).toHaveLength(6);
     expect(CORE_BOOK_SLUGS).toContain("spheres-of-origin");
     expect(CORE_BOOK_SLUGS).toContain("legends-of-the-spheres");
+  });
+
+  it("matches valid DriveThru store hosts and rejects non-DriveThru or spoofed URLs", () => {
+    expect(DRIVETHRU_AFFILIATE_ID).toBe("549120");
+    expect(
+      isDriveThruStoreUrl(
+        "https://www.drivethrurpg.com/en/product/307962/arcforge-campaign-setting-spheres-left-behind",
+      ),
+    ).toBe(true);
+    expect(
+      isDriveThruStoreUrl(
+        "https://www.drivethrurpg.com/product/196160/The-Shapeshifters-Handbook",
+      ),
+    ).toBe(true);
+    expect(
+      isDriveThruStoreUrl("https://legacy.drivethrurpg.com/product/303193"),
+    ).toBe(true);
+    expect(isDriveThruStoreUrl("https://drivethrurpg.com/product/129448")).toBe(
+      true,
+    );
+    expect(
+      isDriveThruStoreUrl("https://www.drivethrucards.com/product/12345"),
+    ).toBe(true);
+    expect(
+      isDriveThruStoreUrl("https://drivethrufiction.com/product/67890"),
+    ).toBe(true);
+    expect(
+      isDriveThruStoreUrl("https://www.drivethrucomics.com/product/24680"),
+    ).toBe(true);
+    expect(isDriveThruStoreUrl("http://DRIVETHRURPG.COM/product/129448")).toBe(
+      true,
+    );
+
+    expect(isDriveThruStoreUrl("https://paizo.com/products/btpy88yj")).toBe(
+      false,
+    );
+    expect(
+      isDriveThruStoreUrl("https://notdrivethrurpg.com/product/12345"),
+    ).toBe(false);
+    expect(
+      isDriveThruStoreUrl("https://drivethrurpg.com.example.com/product/12345"),
+    ).toBe(false);
+    expect(isDriveThruStoreUrl("javascript:alert(1)")).toBe(false);
+    expect(isDriveThruStoreUrl("ftp://www.drivethrurpg.com/product/1")).toBe(
+      false,
+    );
+    expect(isDriveThruStoreUrl("not a url")).toBe(false);
+    expect(isDriveThruStoreUrl("")).toBe(false);
+  });
+
+  it("appends or replaces affiliate_id on DriveThru store URLs while preserving query and fragment", () => {
+    expect(
+      formatStoreBuyUrl(
+        "https://www.drivethrurpg.com/en/product/431419/spheres-of-guile",
+      ),
+    ).toBe(
+      "https://www.drivethrurpg.com/en/product/431419/spheres-of-guile?affiliate_id=549120",
+    );
+    expect(
+      formatStoreBuyUrl(
+        "https://www.drivethrurpg.com/product/129448/Spheres-of-Power",
+      ),
+    ).toBe(
+      "https://www.drivethrurpg.com/product/129448/Spheres-of-Power?affiliate_id=549120",
+    );
+    expect(
+      formatStoreBuyUrl("https://legacy.drivethrurpg.com/product/303193"),
+    ).toBe(
+      "https://legacy.drivethrurpg.com/product/303193?affiliate_id=549120",
+    );
+    expect(formatStoreBuyUrl("https://drivethrurpg.com/product/129448")).toBe(
+      "https://drivethrurpg.com/product/129448?affiliate_id=549120",
+    );
+    expect(
+      formatStoreBuyUrl("https://www.drivethrucards.com/product/12345"),
+    ).toBe("https://www.drivethrucards.com/product/12345?affiliate_id=549120");
+    expect(
+      formatStoreBuyUrl("https://drivethrufiction.com/product/67890"),
+    ).toBe("https://drivethrufiction.com/product/67890?affiliate_id=549120");
+    expect(
+      formatStoreBuyUrl(
+        "https://www.drivethrurpg.com/product/129448/Spheres-of-Power?src=featured#reviews",
+      ),
+    ).toBe(
+      "https://www.drivethrurpg.com/product/129448/Spheres-of-Power?src=featured&affiliate_id=549120#reviews",
+    );
+    expect(
+      formatStoreBuyUrl(
+        "https://www.drivethrurpg.com/product/129448/Spheres-of-Power?affiliate_id=111111&src=featured#top",
+      ),
+    ).toBe(
+      "https://www.drivethrurpg.com/product/129448/Spheres-of-Power?affiliate_id=549120&src=featured#top",
+    );
+    expect(
+      formatStoreBuyUrl(
+        "https://www.drivethrurpg.com/product/129448/Spheres-of-Power",
+        "",
+      ),
+    ).toBe("https://www.drivethrurpg.com/product/129448/Spheres-of-Power");
+  });
+
+  it("leaves non-DriveThru, spoofed, and invalid store URLs unchanged", () => {
+    for (const url of [
+      "https://paizo.com/products/btpy88yj",
+      "https://notdrivethrurpg.com/product/12345",
+      "javascript:alert(1)",
+      "not a url",
+      "",
+    ]) {
+      expect(formatStoreBuyUrl(url)).toBe(url);
+    }
+  });
+
+  it("formats store hostnames without www prefix and falls back when invalid", () => {
+    expect(
+      storeHost("https://www.drivethrurpg.com/product/129448/Spheres-of-Power"),
+    ).toBe("drivethrurpg.com");
+    expect(storeHost("https://legacy.drivethrurpg.com/product/303193")).toBe(
+      "legacy.drivethrurpg.com",
+    );
+    expect(storeHost("https://paizo.com/products/btpy88yj")).toBe("paizo.com");
+    expect(storeHost("not a url")).toBe("the publisher store");
+    expect(storeHost("javascript:alert(1)")).toBe("the publisher store");
   });
 });
