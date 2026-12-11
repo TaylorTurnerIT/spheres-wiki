@@ -2,6 +2,7 @@
 id: "versatile-feeding"
 name: "Versatile Feeding"
 sphere: death
+edition: "ultimate"
 tags: []
 tier: feat
 summary: "You can use your Necrotic Feeding ghost strike to consume a controlled mindless undead or grant its bonuses to an undead you control."
