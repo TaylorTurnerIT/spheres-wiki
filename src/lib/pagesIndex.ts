@@ -1,5 +1,6 @@
 import { SYSTEMS } from "@/config/site";
 import { getCanonicalArticleHref } from "@/lib/articleRoutes";
+import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import { isPrestigeClass } from "@/lib/classProgression";
 import { systemCssKey } from "@/lib/systems";
 import type {
@@ -148,7 +149,10 @@ function resolveBookTitle(
   sourceBook: string,
   bookMetaMap: Map<string, BookMeta>,
 ): string {
-  return bookMetaMap.get(sourceBook)?.title ?? sourceBook;
+  if (sourceBook.startsWith("__")) return "";
+  const book = bookMetaMap.get(sourceBook);
+  if (book && !isDisplayableSourceBook(book)) return "";
+  return book?.title ?? sourceBook;
 }
 
 function buildSearchText(

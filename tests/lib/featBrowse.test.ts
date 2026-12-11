@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SYSTEMS } from "../../src/config/site";
 import { contentEntryKey } from "../../src/lib/entryIdentity";
 import {
   BROWSE_SSR_CAP,
@@ -11,12 +12,14 @@ import {
   featTagOptions,
   stripMarkdownInline,
 } from "../../src/lib/featBrowse";
+import * as resolution from "../../src/lib/resolveEntries";
 import type {
   BookMeta,
   FeatEntry,
   SphereEntry,
   TagEntry,
 } from "../../src/lib/types";
+import { GET } from "../../src/pages/feats/data.json";
 
 function feat(
   partial: Partial<FeatEntry> & Pick<FeatEntry, "id" | "name" | "system">,
@@ -264,5 +267,109 @@ describe("option builders", () => {
     const opts = featTagOptions(rows, tagMap);
     expect(opts.map((o) => o.value)).toContain("counterspell");
     expect(opts.map((o) => o.value)).toContain("feat");
+  });
+});
+
+describe("feats/data.json GET endpoint", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("emits short system labels and a compact tag label map for tail rows", async () => {
+    const headFeats = Array.from({ length: BROWSE_SSR_CAP }, (_, i) =>
+      feat({
+        id: `head-${i}`,
+        name: `A ${String(i).padStart(3, "0")}`,
+        system: "power",
+        category: "counterspell",
+      }),
+    );
+    const tailFeats = [
+      feat({
+        id: "z-power",
+        name: "Z Power Feat",
+        system: "power",
+        tags: ["has-prerequisites", "counterspell", "raw-tag"],
+      }),
+      feat({
+        id: "z-might",
+        name: "Z Might Feat",
+        system: "might",
+        tags: ["has-prerequisites"],
+      }),
+      feat({
+        id: "z-guile",
+        name: "Z Guile Feat",
+        system: "guile",
+        tags: ["has-prerequisites"],
+      }),
+      feat({
+        id: "z-champions",
+        name: "Z Champions Feat",
+        system: "champions",
+        tags: ["has-prerequisites"],
+      }),
+    ];
+
+    const endpointTags: TagEntry[] = [
+      ...tagMap.values(),
+      {
+        type: "tag",
+        id: "has-prerequisites",
+        label: "Has Prerequisites",
+        priority: 5,
+        description: "",
+        sourceBook: "__built-in__",
+      },
+      {
+        type: "tag",
+        id: "raw-tag",
+        label: "raw-tag",
+        priority: 20,
+        description: "",
+        sourceBook: "__built-in__",
+      },
+    ];
+
+    const maps = resolution.buildResolvedMaps([
+      {
+        slug: "spheres-of-power-core",
+        publishedDate: "2017-01-01",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        entries: [...headFeats, ...tailFeats],
+      },
+    ]);
+    for (const tag of endpointTags) {
+      maps.tagMap.set(tag.id, tag);
+    }
+    const coreBook = bookMetaMap.get("spheres-of-power-core");
+    if (coreBook) maps.bookMetaMap.set("spheres-of-power-core", coreBook);
+
+    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+
+    const res = await GET();
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      cap: number;
+      total: number;
+      labels: Record<string, string>;
+      tail: Array<{ sys: string; sl: string; t: string[] }>;
+    };
+
+    expect(data.cap).toBe(BROWSE_SSR_CAP);
+    expect(data.total).toBe(BROWSE_SSR_CAP + tailFeats.length);
+    expect(data.tail).toHaveLength(tailFeats.length);
+
+    const fullLabels = new Set(Object.values(SYSTEMS).map((sys) => sys.label));
+    for (const row of data.tail) {
+      expect(row.sl).toBe(SYSTEMS[row.sys].shortLabel);
+      expect(fullLabels.has(row.sl)).toBe(false);
+    }
+
+    expect(data.labels["has-prerequisites"]).toBe("Has Prerequisites");
+    expect(data.labels.counterspell).toBe("Counterspell");
+    expect(data.labels.feat).toBe("Feat");
+    expect("raw-tag" in data.labels).toBe(false);
   });
 });

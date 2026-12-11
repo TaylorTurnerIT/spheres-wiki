@@ -19,6 +19,14 @@ export function bookPublisher(book: Pick<BookMeta, "publisher">): string {
     : "Unknown";
 }
 
+/** Displayable source-book callout: excludes internal books (`__built-in__`, `__system__`). */
+export function isDisplayableSourceBook(
+  book: Pick<BookMeta, "slug" | "publisher"> | undefined,
+): book is BookMeta {
+  if (!book) return false;
+  return !book.slug.startsWith("__") && !bookPublisher(book).startsWith("__");
+}
+
 /** Visible publisher books: named, not Paizo base rules, not internal slugs. */
 export function isVisiblePublisherBook(
   book: Pick<BookMeta, "publisher">,

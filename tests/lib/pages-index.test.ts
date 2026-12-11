@@ -225,4 +225,58 @@ describe("buildPagesIndex", () => {
     const names = result.entries.map((entry) => entry.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   });
+
+  it("omits source-book titles for internal __built-in__ and __system__ books", () => {
+    const bookMetaMap = new Map<string, BookMeta>([
+      [
+        "__built-in__",
+        {
+          slug: "__built-in__",
+          title: "Built-in System Tags",
+          publisher: "__system__",
+          publishedDate: "2000-01-01",
+        },
+      ],
+      [
+        "internal-guide",
+        {
+          slug: "internal-guide",
+          title: "Internal Guide",
+          publisher: "__system__",
+          publishedDate: "2000-01-01",
+        },
+      ],
+    ]);
+
+    const articleMap = new Map<string, ArticleEntry>([
+      [
+        "power:built-in-article",
+        makeArticle(
+          "built-in-article",
+          "power",
+          "Built-in Article",
+          "__built-in__",
+        ),
+      ],
+      [
+        "power:system-article",
+        makeArticle(
+          "system-article",
+          "power",
+          "System Article",
+          "internal-guide",
+        ),
+      ],
+    ]);
+
+    const result = buildPagesIndex({
+      articleMap,
+      classMap: new Map(),
+      bookMetaMap,
+    });
+
+    for (const entry of result.entries) {
+      expect(entry.bookTitle).toBe("");
+    }
+  });
 });

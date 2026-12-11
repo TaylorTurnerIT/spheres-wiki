@@ -10,6 +10,7 @@ import SourceBookCallout from "@/components/SourceBookCallout.astro";
 import TagBadge from "@/components/TagBadge.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
+import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyBookProvenance,
   compactProvenance,
@@ -94,9 +95,11 @@ const resolvedPagefindMeta = provenance
       }
     </div>
 
-    <aside class="right-rail" aria-label="Page contents">
-      <SourceBookCallout book={sourceBook} />
-    </aside>
+    {isDisplayableSourceBook(sourceBook) && (
+      <aside class="right-rail" aria-label="Page contents">
+        <SourceBookCallout book={sourceBook} />
+      </aside>
+    )}
   </div>
 
 </WikiPage>

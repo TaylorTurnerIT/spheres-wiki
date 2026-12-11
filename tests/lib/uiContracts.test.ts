@@ -331,6 +331,34 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(prefsPage).not.toContain("pref-toggle-thumb");
     expect(prefsPage).not.toContain("InfoTooltip");
   });
+
+  it("hides internal source-book cards across ArticlePage, SourceBookCallout, and EntryDetailPage", () => {
+    const articlePage = readSrc("src/layouts/ArticlePage.astro");
+    const callout = readSrc("src/components/SourceBookCallout.astro");
+    const entryDetail = readSrc("src/components/EntryDetailPage.astro");
+
+    expect(articlePage).toContain("isDisplayableSourceBook");
+    expect(articlePage).toContain(
+      "const displayBook = isDisplayableSourceBook(book) ? book : undefined;",
+    );
+    expect(articlePage).toContain(
+      "{(displayBook || Astro.slots.has('sidebar') || hasToc) && (",
+    );
+    expect(articlePage).toContain(
+      "{displayBook && <BookCard book={displayBook} />}",
+    );
+
+    expect(callout).toContain("isDisplayableSourceBook");
+    expect(callout).toContain(
+      "const displayBook = isDisplayableSourceBook(book) ? book : undefined;",
+    );
+    expect(callout).toContain("<BookCard book={displayBook} />");
+
+    expect(entryDetail).toContain("isDisplayableSourceBook");
+    expect(entryDetail).toMatch(
+      /\{isDisplayableSourceBook\(sourceBook\) && \(\s*<aside class="right-rail"/,
+    );
+  });
 });
 
 describe("tag pill box model", () => {

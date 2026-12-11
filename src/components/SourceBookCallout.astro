@@ -1,4 +1,5 @@
 ---
+import { isDisplayableSourceBook } from '@/lib/bookCuration';
 import type { BookMeta } from '@/lib/types';
 import BookCard from './BookCard.astro';
 
@@ -7,10 +8,11 @@ interface Props {
 }
 
 const { book } = Astro.props;
+const displayBook = isDisplayableSourceBook(book) ? book : undefined;
 ---
-{book && (
+{displayBook && (
   <div class="source-callout-wrapper" style="display: flex; flex-direction: column; gap: 8px;">
     <span class="source-callout-label">Source</span>
-    <BookCard book={book} />
+    <BookCard book={displayBook} />
   </div>
 )}
