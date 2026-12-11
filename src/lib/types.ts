@@ -262,6 +262,7 @@ export type ClassFeatureEntry = {
 export type ClassTraitEntry = {
   type: "class-trait";
   id: string;
+  canonicalId?: string;
   system: string;
   name: string;
   sourceBook: string;
@@ -276,6 +277,7 @@ export type ClassTraitEntry = {
 export type ArticleEntry = {
   type: "article";
   id: string;
+  canonicalId?: string;
   system?: string;
   name: string;
   sourceBook: string;
@@ -287,6 +289,7 @@ export type ArticleEntry = {
 export type ArchetypeEntry = {
   type: "archetype";
   id: string;
+  canonicalId?: string;
   system: string;
   name: string;
   sourceBook: string;
@@ -300,6 +303,7 @@ export type ArchetypeEntry = {
 export type ArchetypeFeatureEntry = {
   type: "archetype-feature";
   id: string;
+  canonicalId?: string;
   system: string;
   name: string;
   sourceBook: string;
@@ -331,6 +335,7 @@ export type TagEntry = {
 export type FeatEntry = {
   type: "feat";
   id: string;
+  canonicalId?: string;
   system: string;
   name: string;
   sourceBook: string;

@@ -64,11 +64,11 @@ export async function getStaticPaths() {
       if (cls.system !== system) continue;
 
       const featureEntries = [...classFeatureMap.values()]
-        .filter(f => f.className === cls.id)
+        .filter(f => f.system === cls.system && f.className === cls.id)
         .sort(compareByLevel);
 
       const traitEntries = [...classTraitMap.values()]
-        .filter(t => t.className === cls.id)
+        .filter(t => t.system === cls.system && t.className === cls.id)
         .sort((a, b) => a.name.localeCompare(b.name));
 
       const featureCollEntries = new Map<string, any>();
@@ -99,16 +99,23 @@ export async function getStaticPaths() {
         name: `Alternate Class Feature: ${af.name}`,
         className: cls.id,
         system: cls.system,
-        sourceBook: cls.sourceBook,
+        sourceBook: af.sourceBook,
+        ...(af.edition ? { edition: af.edition } : {}),
         tags: [],
         type: "archetype" as const,
         _acfReplacesDesc: (af.replaces || []).map(id => featureNameById.get(id) || id.replace(/-/g, ' ')).join(', '),
       }));
 
       const allArchetypes = [...classArchetypes, ...acfArchetypes];
+      const classArchetypeIds = new Set(classArchetypes.map((a) => a.id));
+      const acfFeatureIds = new Set(acfFeatures.map((af) => af.id));
 
       const classArchetypeFeatures = [...archetypeFeatureMap.values()]
-        .filter(f => f.system === cls.system && (allArchetypes.some(a => a.id === f.archetypeId) || f.isAlternateClassFeature))
+        .filter(
+          (f) =>
+            f.system === cls.system &&
+            (classArchetypeIds.has(f.archetypeId) || acfFeatureIds.has(f.id)),
+        )
         .sort(compareByLevel);
 
       const archetypeFeatureCollEntries = new Map<string, any>();
@@ -305,7 +312,21 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
   const collEntry = archetypeCollEntries.get(arc.id);
   const rawText = collEntry?.body || '';
   const acfReplacesDesc = (arc as any)._acfReplacesDesc as string | undefined;
-  return { id: arc.id, name: arc.name, desc: getArchetypeDescription(acfReplacesDesc, rawText, arc.name) };
+  const provenance = compactProvenance(
+    classifyEntryProvenance(
+      bookMetaMap.get(arc.sourceBook),
+      arc.edition,
+      arc.system,
+    ),
+  );
+  const prefSystem = provenance ? arc.system : undefined;
+  return {
+    id: arc.id,
+    name: arc.name,
+    desc: getArchetypeDescription(acfReplacesDesc, rawText, arc.name),
+    prefSystem,
+    provenance,
+  };
 }
 
 // Pre-compute archetype selector options for ArchetypeSwapper

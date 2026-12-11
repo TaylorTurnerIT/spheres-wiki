@@ -417,6 +417,26 @@ function rewriteTraditionModifiers(
   }
 }
 
+const ACF_ARCHETYPE_SUFFIX = "-alternate-class-features";
+
+function rewriteArchetypeFeatureTarget(
+  entry: Record<string, unknown>,
+  rewrite: RelatedIdRewriter,
+): unknown {
+  if (
+    entry.isAlternateClassFeature === true &&
+    typeof entry.archetypeId === "string" &&
+    entry.archetypeId.endsWith(ACF_ARCHETYPE_SUFFIX)
+  ) {
+    const baseClassId = entry.archetypeId.slice(
+      0,
+      -ACF_ARCHETYPE_SUFFIX.length,
+    );
+    return `${rewrite("class", baseClassId)}${ACF_ARCHETYPE_SUFFIX}`;
+  }
+  return rewrite("archetype", entry.archetypeId);
+}
+
 const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
   talent: (entry, rewrite) => {
     rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
@@ -435,9 +455,18 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
   },
   archetype: (entry, rewrite) => {
     entry.className = rewrite("class", entry.className);
+    if (Array.isArray(entry.spheres)) {
+      entry.spheres = entry.spheres.map((sphere) => rewrite("sphere", sphere));
+    }
   },
   "archetype-feature": (entry, rewrite) => {
-    entry.archetypeId = rewrite("archetype", entry.archetypeId);
+    entry.archetypeId = rewriteArchetypeFeatureTarget(entry, rewrite);
+    if (Array.isArray(entry.replaces)) {
+      entry.replaces = entry.replaces.map((id) => rewrite("class-feature", id));
+    }
+    if (Array.isArray(entry.alters)) {
+      entry.alters = entry.alters.map((id) => rewrite("class-feature", id));
+    }
   },
   drawback: (entry, rewrite) => {
     rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
@@ -546,9 +575,7 @@ function assignSingleRecord<T extends IdentityEntry>(
 
   used.add(scopedIdKey(record.entry.type, record.entry.system, assignedId));
   const canonicalField =
-    record.entry.type === "sphere" && assignedId !== originalId
-      ? { canonicalId: originalId }
-      : {};
+    assignedId !== originalId ? { canonicalId: originalId } : {};
   return {
     ...record,
     originalId,

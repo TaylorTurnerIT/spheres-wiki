@@ -21,7 +21,7 @@ import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
-import type { ClassEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta } from '@/lib/types';
+import type { ClassEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition } from '@/lib/types';
 import { compareByLevel, levelLabel, ordinal } from '@/lib/levelLabel';
 
 interface Props {
@@ -41,6 +41,49 @@ interface Props {
 
 // fallow-ignore-next-line complexity
 export async function getStaticPaths() {
+  const APEX_SHIFTER_TRAIT_IDS = new Set([
+    'shifter-accommodating-form',
+    'shifter-defensive-shift',
+    'shifter-feinting-shift',
+    'shifter-resistant-shift',
+    'shifter-shifting-style',
+  ]);
+  const PROTEAN_FEAT_IDS = new Set(['extra-breadth-of-form']);
+
+  function matchesAssociatedEdition(
+    entryEdition: PowerEdition | undefined,
+    archetypeEdition: PowerEdition | undefined,
+  ): boolean {
+    return (
+      entryEdition === archetypeEdition ||
+      entryEdition === undefined ||
+      archetypeEdition === undefined
+    );
+  }
+
+  function matchesAssociatedEntry(
+    entry: {
+      id: string;
+      canonicalId?: string;
+      system: string;
+      sourceBook: string;
+      edition?: PowerEdition;
+    },
+    allowedIds: Set<string>,
+    system: string,
+    archetypeEdition: PowerEdition | undefined,
+    bookMetaMap: Map<string, BookMeta>,
+  ): boolean {
+    const canonicalId = entry.canonicalId ?? entry.id;
+    if (entry.system !== system || !allowedIds.has(canonicalId)) return false;
+    const entryEdition = resolveEffectivePowerEdition(
+      bookMetaMap.get(entry.sourceBook),
+      entry.edition,
+      entry.system,
+    );
+    return matchesAssociatedEdition(entryEdition, archetypeEdition);
+  }
+
   const { classMap, archetypeMap, archetypeFeatureMap, classTraitMap, featMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
   const classIndex = buildSystemIdIndex(classMap.values());
@@ -68,20 +111,27 @@ export async function getStaticPaths() {
         if (entry) featureCollEntries.set(f.id, entry);
       }
 
-      const associatedTraits = [...classTraitMap.values()]
-        .filter(t => {
-          if (archetype.id === 'apex-shifter') {
-            return [
-              'shifter-accommodating-form',
-              'shifter-defensive-shift',
-              'shifter-feinting-shift',
-              'shifter-resistant-shift',
-              'shifter-shifting-style'
-            ].includes(t.id);
-          }
-          return false;
-        })
-        .sort((a, b) => a.name.localeCompare(b.name));
+      const canonicalArchetypeId = archetype.canonicalId ?? archetype.id;
+      const archetypeEdition = resolveEffectivePowerEdition(
+        bookMetaMap.get(archetype.sourceBook),
+        archetype.edition,
+        archetype.system,
+      );
+
+      const associatedTraits =
+        canonicalArchetypeId === 'apex-shifter'
+          ? [...classTraitMap.values()]
+              .filter((t) =>
+                matchesAssociatedEntry(
+                  t,
+                  APEX_SHIFTER_TRAIT_IDS,
+                  system,
+                  archetypeEdition,
+                  bookMetaMap,
+                ),
+              )
+              .sort((a, b) => a.name.localeCompare(b.name))
+          : [];
 
       const associatedTraitsColl = new Map<string, any>();
       for (const t of associatedTraits) {
@@ -91,14 +141,20 @@ export async function getStaticPaths() {
         if (entry) associatedTraitsColl.set(t.id, entry);
       }
 
-      const associatedFeats = [...featMap.values()]
-        .filter(f => {
-          if (archetype.id === 'protean') {
-            return f.id === 'extra-breadth-of-form';
-          }
-          return false;
-        })
-        .sort((a, b) => a.name.localeCompare(b.name));
+      const associatedFeats =
+        canonicalArchetypeId === 'protean'
+          ? [...featMap.values()]
+              .filter((f) =>
+                matchesAssociatedEntry(
+                  f,
+                  PROTEAN_FEAT_IDS,
+                  system,
+                  archetypeEdition,
+                  bookMetaMap,
+                ),
+              )
+              .sort((a, b) => a.name.localeCompare(b.name))
+          : [];
 
       const associatedFeatsColl = new Map<string, any>();
       for (const f of associatedFeats) {
