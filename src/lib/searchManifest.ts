@@ -10,6 +10,10 @@ import {
   compactProvenance,
 } from "@/lib/contentPreferences";
 import { getFeatUrl } from "@/lib/featCategories";
+import {
+  getMagicItemCategoryLabel,
+  getMagicItemUrl,
+} from "@/lib/magicItemCategories";
 import { resolveEntries } from "@/lib/resolveEntries";
 import { systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
@@ -121,6 +125,23 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         type: "feat",
         sphere: sph?.name ?? f.sphere,
         tags: tags(f),
+      };
+    },
+    maps,
+  );
+
+  add(
+    manifest,
+    maps.magicItemMap.values(),
+    (item) => {
+      if (!SYSTEMS[item.system]) return null;
+      return {
+        url: url(getMagicItemUrl(item)),
+        title: item.name,
+        system: SYSTEMS[item.system].label,
+        type: "magic-item",
+        subtitle: getMagicItemCategoryLabel(item.category),
+        tags: tags(item),
       };
     },
     maps,

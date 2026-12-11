@@ -22,6 +22,7 @@ const CATEGORY_CONFIG: Array<{ key: string; label: string; max: number }> = [
   { key: "sphere", label: "SPHERES", max: 2 },
   { key: "talent", label: "TALENTS", max: 2 },
   { key: "feat", label: "FEATS", max: 2 },
+  { key: "magic-item", label: "MAGIC ITEMS", max: 2 },
   { key: "class", label: "CLASSES", max: 2 },
   { key: "archetype", label: "ARCHETYPES", max: 2 },
   { key: "class-trait", label: "TRAITS", max: 2 },
@@ -85,6 +86,7 @@ export function detectEntryType(rawType?: string, itemUrl?: string): string {
     .toLowerCase();
   if (type) return type;
   const targetUrl = itemUrl || "";
+  if (targetUrl.includes("/magic-items/")) return "magic-item";
   if (targetUrl.includes("/classes/") && targetUrl.includes("/traits/"))
     return "class-trait";
   const parts = relativeUrlSegments(targetUrl);
@@ -95,6 +97,14 @@ export function detectEntryType(rawType?: string, itemUrl?: string): string {
   if (parts.length === 2 && isKnownSystem(parts[0])) return "sphere";
   if (parts.length === 3 && isKnownSystem(parts[0])) return "talent";
   return "other";
+}
+
+function formatMagicItemSubtitle({
+  subtitle,
+  system,
+}: HeaderSearchItem): string {
+  if (subtitle) return [subtitle, system].filter(Boolean).join(" · ");
+  return system ? `${system} · Magic Item` : "Magic Item";
 }
 
 // fallow-ignore-next-line complexity
@@ -127,6 +137,8 @@ export function formatSubtitle(item: HeaderSearchItem): string {
   if (type === "article") {
     return system ? `Article · ${system}` : "Article";
   }
+
+  if (type === "magic-item") return formatMagicItemSubtitle(item);
 
   return system ? `${system} · ${type}` : type;
 }
@@ -226,7 +238,9 @@ function extractSphereSlug(itemUrl: string, itemSphere?: string): string {
   if (
     relParts.length >= 3 &&
     isKnownSystem(relParts[0]) &&
-    !["classes", "feats", "articles", "tags"].includes(relParts[1])
+    !["classes", "feats", "magic-items", "articles", "tags"].includes(
+      relParts[1],
+    )
   ) {
     return relParts[1]
       .toLowerCase()

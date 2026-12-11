@@ -81,6 +81,7 @@ src/content/<book-slug>/
                     # system? is a legacy field (pre-T54/T55 migration); do NOT add to new books
   spheres/<id>.md
   feats/<id>.md
+  magic-items/<category>/<id>.md
   classes/<id>.md
   class-features/<id>.md
   class-traits/<class>/<id>.md
@@ -91,7 +92,7 @@ src/content/<book-slug>/
   ...                 # entry type is inferred from the path by lib/inferFromPath.ts
 ```
 
-Entry types (discriminated union on `type` in `entrySchema`): `sphere`, `talent`, `feat`, `class`, `class-feature`, `class-trait`, `article`, `archetype`, `archetype-feature`, `tag`. `entrySchema` uses direct `zod` import, not deprecated `astro:content` `z`.
+Entry types (discriminated union on `type` in `entrySchema`): `sphere`, `talent`, `feat`, `class`, `class-feature`, `class-trait`, `article`, `archetype`, `archetype-feature`, `tag`, `magic-item`. `entrySchema` uses direct `zod` import, not deprecated `astro:content` `z`.
 
 Frontmatter intentionally minimal — `inferFromPath` fills `type`/`sphere`/`system` from file location. **Do not add `system:` to entry frontmatter** — derived from `{book}/{system}/` directory prefix (SPEC V26, C11). Example talent at `src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/*.md`:
 
@@ -139,7 +140,9 @@ Adding content:
 | `src/lib/resolveEntries.ts` | builds `ResolvedMaps`, applies errata patches, links entries; keeps `_book.yaml` metadata for all books; fetches only real Astro collections; exports `getCollEntriesMap()` for cached raw entries |
 | `src/lib/entryIdentity.ts` | deterministic type/system identity assignment, source-book suffixes, and collision reports |
 | `src/lib/entryNormalization.ts` | one path-derived frontmatter normalization policy shared by Astro loading, resolution, and audits |
-| `src/lib/articleRoutes.ts` | generic system-scoped/systemless article route policy |
+| `src/lib/articleRoutes.ts` | generic system-scoped/systemless article route policy and Ultimate/Original pairing |
+| `src/lib/magicItemCategories.ts` | magic item category registry, routes, edition counterparts, and item ↔ rules article matching |
+| `src/lib/browseRow.ts` | row contract, search text, filter options, and tail payload shared by `/feats/` and `/magic-items/` |
 | `src/lib/classProgression.ts` | shared class BAB/save/caster/talent progression calculations |
 | `src/lib/categorize.ts` | groups sphere's talents/feats into display sections (+ "Other") |
 | `src/lib/url.ts` | base-path-aware link helper — **use `url()` for every internal link** (SPEC C2) |

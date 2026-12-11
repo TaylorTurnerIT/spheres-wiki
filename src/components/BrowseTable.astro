@@ -16,25 +16,32 @@
  *
  * The client module (`browseFilterClient.ts`) filters by toggling the `hidden`
  * attribute on rows and letter groups — no scoped-CSS class is injected by JS,
- * so no `:global()` gymnastics are needed (V50). Columns are fixed for feats
- * (Name / Tags / Prerequisites / Summary); the row contract is generic so other
- * entry types can feed it the same shape.
+ * so no `:global()` gymnastics are needed (V50). Every catalog has four
+ * columns; the last three take their headings from props (defaults are the
+ * feat headings). A price sort moves the rows into one flat `<tbody>`.
  */
 import TagBadge from "@/components/TagBadge.astro";
 import { SYSTEMS } from "@/config/site";
 import { compareLetters, letterOf } from "@/lib/browseFilter";
+import {
+  type BrowseTableRow,
+  browseRowDetail,
+  browseSearchText,
+} from "@/lib/browseRow";
 import { compactProvenance } from "@/lib/contentPreferences";
-import { browseSearchText, type FeatBrowseRow } from "@/lib/featBrowse";
 import type { BookMeta, TagEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
 interface Props {
-  rows: FeatBrowseRow[];
+  rows: BrowseTableRow[];
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   idPrefix?: string;
   /** Names of the full catalog, so the jump strip covers rows loaded later */
   allNames?: string[];
+  secondColumnLabel?: string;
+  thirdColumnLabel?: string;
+  fourthColumnLabel?: string;
 }
 
 const {
@@ -43,12 +50,15 @@ const {
   bookMetaMap,
   idPrefix = "browse",
   allNames = rows.map((row) => row.name),
+  secondColumnLabel = "Tags",
+  thirdColumnLabel = "Prerequisites",
+  fourthColumnLabel = "Summary",
 } = Astro.props;
 
 const EM_DASH = "—";
 
 // Group rows by first letter; `rows` arrives pre-sorted by name (deterministic).
-const groups = new Map<string, FeatBrowseRow[]>();
+const groups = new Map<string, BrowseTableRow[]>();
 for (const row of rows) {
   const letter = letterOf(row.name);
   (groups.get(letter) ?? groups.set(letter, []).get(letter)!).push(row);
@@ -80,14 +90,21 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   <button type="button" class="btn" id={`${idPrefix}-active-reset`}>Reset filters</button>
 </div>
 
-<div class="browse-table-wrap" id={`${idPrefix}-table`} data-pagefind-ignore>
+<div
+  class="browse-table-wrap"
+  id={`${idPrefix}-table`}
+  data-col2-label={secondColumnLabel}
+  data-col3-label={thirdColumnLabel}
+  data-col4-label={fourthColumnLabel}
+  data-pagefind-ignore
+>
   <table class="browse-table">
     <thead>
       <tr>
         <th scope="col" class="browse-cell-name">Name</th>
-        <th scope="col" class="browse-cell-tags">Tags</th>
-        <th scope="col" class="browse-cell-prereq">Prerequisites</th>
-        <th scope="col" class="browse-cell-summary">Summary</th>
+        <th scope="col" class="browse-cell-tags">{secondColumnLabel}</th>
+        <th scope="col" class="browse-cell-prereq">{thirdColumnLabel}</th>
+        <th scope="col" class="browse-cell-summary">{fourthColumnLabel}</th>
       </tr>
     </thead>
 
@@ -103,17 +120,21 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
             data-category={row.category}
             data-tags={row.tags.join(" ")}
             data-href={row.href}
+            data-price={row.priceValue !== undefined ? String(row.priceValue) : undefined}
           >
             <td class="browse-cell browse-cell-name">
               <span class="browse-cell-label">Name</span>
               <a href={row.href} class="browse-name-link">{row.name}</a>
             </td>
             <td class="browse-cell browse-cell-tags">
-              <span class="browse-cell-label">Tags</span>
+              <span class="browse-cell-label">{secondColumnLabel}</span>
               <span class="browse-tag-list">
                 <a href={url(SYSTEMS[row.system]?.route || "/")} class="tag-wrapper talent-tag">
                   {SYSTEMS[row.system]?.shortLabel ?? row.system}
                 </a>
+                {row.metaBadges?.map((badge) => (
+                  <span class="browse-meta-badge">{badge}</span>
+                ))}
                 {row.tags.map((tagId) => (
                   <TagBadge
                     tagId={tagId}
@@ -126,17 +147,18 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
               </span>
             </td>
             <td class="browse-cell browse-cell-prereq">
-              <span class="browse-cell-label">Prerequisites</span>
-              {row.prerequisites || <span class="browse-blank">{EM_DASH}</span>}
+              <span class="browse-cell-label">{thirdColumnLabel}</span>
+              {browseRowDetail(row) || <span class="browse-blank">{EM_DASH}</span>}
             </td>
             <td class="browse-cell browse-cell-summary">
-              <span class="browse-cell-label">Summary</span>
+              <span class="browse-cell-label">{fourthColumnLabel}</span>
               {row.summary || <span class="browse-blank">{EM_DASH}</span>}
             </td>
           </tr>
         ))}
       </tbody>
     ))}
+    <tbody class="browse-flat-group" hidden></tbody>
   </table>
 
   <div class="browse-empty" id={`${idPrefix}-empty`} hidden>
@@ -265,6 +287,16 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     flex-wrap: wrap;
     align-items: center;
     gap: 4px;
+  }
+  .browse-meta-badge {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 600;
+    color: var(--clr-muted);
+    background: var(--clr-surface);
+    border: 1px dashed var(--clr-border);
+    border-radius: 3px;
+    padding: 0 5px;
   }
   .browse-blank {
     color: var(--clr-muted);

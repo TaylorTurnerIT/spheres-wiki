@@ -12,6 +12,8 @@
  * selects without JS; the shared client module (`browseFilterClient.ts`)
  * enhances them via `createTomSelect()` on `astro:page-load` (SPEC §5, V25).
  */
+import { url } from "@/lib/url";
+
 type Option = { value: string; text: string };
 
 interface Props {
@@ -25,6 +27,11 @@ interface Props {
   tagOptions: Option[];
   /** Shared id prefix; ties the controls to the table + client module. */
   idPrefix?: string;
+  /** Root-relative JSON of the rows past the server-rendered cap. */
+  tailUrl?: string;
+  /** Root-relative JSON of the description search text. */
+  searchTextUrl?: string;
+  sortOptions?: Option[];
 }
 
 const {
@@ -35,6 +42,12 @@ const {
   categoryOptions,
   tagOptions,
   idPrefix = "browse",
+  tailUrl,
+  searchTextUrl,
+  sortOptions = [
+    { value: "asc", text: "Name A–Z" },
+    { value: "desc", text: "Name Z–A" },
+  ],
 } = Astro.props;
 const Heading = headingTag;
 
@@ -53,7 +66,12 @@ const activeTags = tagsParam
   : [];
 ---
 
-<div class="browse-controls" data-browse-root={idPrefix}>
+<div
+  class="browse-controls"
+  data-browse-root={idPrefix}
+  data-tail-url={tailUrl ? url(tailUrl) : undefined}
+  data-search-text-url={searchTextUrl ? url(searchTextUrl) : undefined}
+>
   <Heading
     class="browse-heading"
     id={`${idPrefix}-heading`}
@@ -126,8 +144,7 @@ const activeTags = tagsParam
     <div class="browse-filter-group">
       <label for={`${idPrefix}-sort`} class="browse-filter-label">Sort</label>
       <select id={`${idPrefix}-sort`} class="browse-sort" autocomplete="off">
-        <option value="asc">Name A–Z</option>
-        <option value="desc">Name Z–A</option>
+        {sortOptions.map((o) => <option value={o.value}>{o.text}</option>)}
       </select>
     </div>
   </div>
@@ -210,9 +227,10 @@ const activeTags = tagsParam
     background-position: right 8px center;
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-    padding: 4px 28px 4px 8px;
+    padding: 4px 24px 4px 8px;
     cursor: pointer;
-    width: 115px;
+    min-width: 115px;
+    width: auto;
     height: 27px;
     box-sizing: border-box;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;

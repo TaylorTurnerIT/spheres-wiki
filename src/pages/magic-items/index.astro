@@ -1,0 +1,82 @@
+---
+import BrowseControls from "@/components/BrowseControls.astro";
+import BrowseTable from "@/components/BrowseTable.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import WikiPage from "@/layouts/WikiPage.astro";
+import { BROWSE_SSR_CAP } from "@/lib/browseRow";
+import {
+  buildMagicItemBrowseRows,
+  magicItemCategoryOptions,
+  magicItemSystemOptions,
+  magicItemTagOptions,
+} from "@/lib/magicItemBrowse";
+import { resolveEntries } from "@/lib/resolveEntries";
+import { url } from "@/lib/url";
+
+const description =
+  "Search and browse magic items on the Spheres Wiki — filter by system, category, or tag, and sort by name or price.";
+
+const maps = await resolveEntries();
+const allRows = buildMagicItemBrowseRows(maps);
+// Server-render the first rows; the tail comes from magic-items/data.json.
+const rows = allRows.slice(0, BROWSE_SSR_CAP);
+const tailCount = allRows.length - rows.length;
+const sortOptions = [
+  { value: "asc", text: "Name A–Z" },
+  { value: "desc", text: "Name Z–A" },
+  { value: "price-asc", text: "Price: Low–High" },
+  { value: "price-desc", text: "Price: High–Low" },
+];
+---
+
+<WikiPage title="Magic Items Index — Spheres Wiki" description={description}>
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Magic Items" }]} />
+
+  {
+    allRows.length === 0 ? (
+      <>
+        <h1 class="page-title">Magic Items</h1>
+        <p class="section-empty">
+          No magic items are in this catalog yet. Use <a href={url("/pages/")}>All Pages</a> to
+          find the magic item rules articles.
+        </p>
+      </>
+    ) : (
+      <>
+        <BrowseControls
+          noun="Magic Items"
+          headingTag="h1"
+          idPrefix="magic-items"
+          searchPlaceholder="Search magic items, slots, tags, or text…"
+          systemOptions={magicItemSystemOptions(allRows)}
+          categoryOptions={magicItemCategoryOptions(allRows)}
+          tagOptions={magicItemTagOptions(allRows, maps.tagMap)}
+          tailUrl="/magic-items/data.json"
+          searchTextUrl="/magic-items/search-text.json"
+          sortOptions={sortOptions}
+        />
+
+        <BrowseTable
+          rows={rows}
+          tagMap={maps.tagMap}
+          bookMetaMap={maps.bookMetaMap}
+          idPrefix="magic-items"
+          allNames={allRows.map((row) => row.name)}
+          secondColumnLabel="Category & Tags"
+          thirdColumnLabel="Price & CL"
+          fourthColumnLabel="Summary"
+        />
+
+        {tailCount > 0 && (
+          <p class="feats-tail-status section-empty" data-browse-tail-status>
+            Loading remaining magic items…
+          </p>
+        )}
+      </>
+    )
+  }
+</WikiPage>
+
+<script>
+  import "@/lib/browseFilterClient";
+</script>

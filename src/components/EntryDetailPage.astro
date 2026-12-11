@@ -1,15 +1,18 @@
 ---
 /**
  * Canonical entry detail page shell — breadcrumb, Pagefind meta/filter spans,
- * system-colored page title, tag row, optional prerequisites line, rendered
- * body, and the source-book right rail. Talent, feat, and class-trait detail
- * routes were three near-identical copies of this layout (SPEC V48/V49).
+ * system-colored page title, tag row, optional edition switcher and
+ * prerequisites line, rendered body, and the right rail. Talent, feat,
+ * class-trait, and magic item detail routes share it (SPEC V48/V49).
+ * Slots: `after-meta` (below the tags), `rail-top` (above the source book).
  */
 import WikiPage from "@/layouts/WikiPage.astro";
 import SourceBookCallout from "@/components/SourceBookCallout.astro";
 import TagBadge from "@/components/TagBadge.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
+import type { ArticleEditionCounterpart } from "@/lib/articleRoutes";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
@@ -33,6 +36,8 @@ interface Props {
   sourceBook?: BookMeta;
   /** Optional per-entry edition override (falls back to sourceBook.edition) */
   entryEdition?: PowerEdition;
+  /** The same entry in the other Power edition; adds the edition switcher */
+  counterpart?: ArticleEditionCounterpart;
   Content?: any;
   /** data-pagefind-filter values, e.g. ["type:talent", "system:Spheres of Power"] */
   pagefindFilters?: string[];
@@ -53,6 +58,7 @@ const {
   bookMetaMap,
   sourceBook,
   entryEdition,
+  counterpart,
   Content,
   pagefindFilters = [],
   pagefindMeta = {},
@@ -66,6 +72,7 @@ const provenance = compactProvenance(
 const resolvedPagefindMeta = provenance
   ? { ...pagefindMeta, provenance }
   : pagefindMeta;
+const hasSourceBook = isDisplayableSourceBook(sourceBook);
 ---
 
 <WikiPage title={title} activeNamespace={system}>
@@ -86,6 +93,10 @@ const resolvedPagefindMeta = provenance
       <div class="talent-page-meta">
         {tagIds.map(tagId => <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />)}
       </div>
+      <slot name="after-meta" />
+      {entryEdition && counterpart && (
+        <EditionSwitcher current={entryEdition} counterpart={counterpart} label="Entry edition" />
+      )}
       <hr class="page-title-rule" />
 
       {prerequisites && (
@@ -100,8 +111,9 @@ const resolvedPagefindMeta = provenance
       }
     </div>
 
-    {isDisplayableSourceBook(sourceBook) && (
+    {(hasSourceBook || Astro.slots.has("rail-top")) && (
       <aside class="right-rail" aria-label="Page contents">
+        <slot name="rail-top" />
         <SourceBookCallout book={sourceBook} />
       </aside>
     )}

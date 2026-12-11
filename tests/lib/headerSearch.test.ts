@@ -269,3 +269,40 @@ describe("Header Search Client", () => {
     expect(html).toContain("/ to focus");
   });
 });
+
+describe("Header Search Client: magic items", () => {
+  const coin: HeaderSearchItem = {
+    url: "/power/magic-items/charm/lucky-coin/",
+    title: "Lucky Coin",
+    type: "magic-item",
+    system: "Spheres of Power",
+    subtitle: "Charm",
+  };
+
+  it("detects the type from a magic item URL", () => {
+    expect(detectEntryType(undefined, coin.url)).toBe("magic-item");
+  });
+
+  it("shows the category and system as the subtitle", () => {
+    expect(formatSubtitle(coin)).toBe("Charm · Spheres of Power");
+    expect(formatSubtitle({ ...coin, system: undefined })).toBe("Charm");
+    expect(formatSubtitle({ ...coin, subtitle: undefined })).toBe(
+      "Spheres of Power · Magic Item",
+    );
+    expect(
+      formatSubtitle({ ...coin, subtitle: undefined, system: undefined }),
+    ).toBe("Magic Item");
+  });
+
+  it("groups under MAGIC ITEMS and never reads the route as a sphere", () => {
+    const { html } = renderResultsPanel(
+      groupSearchResults([coin]),
+      {},
+      "coin",
+      1,
+      { "magic-items": '<img data-sphere-image alt="not-a-sphere">' },
+    );
+    expect(html).toContain("MAGIC ITEMS");
+    expect(html).not.toContain("not-a-sphere");
+  });
+});

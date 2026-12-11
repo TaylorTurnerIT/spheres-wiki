@@ -5,6 +5,10 @@ import {
 } from "@/lib/contentPreferences";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getFeatUrl } from "@/lib/featCategories";
+import {
+  getMagicItemCategoryLabel,
+  getMagicItemUrl,
+} from "@/lib/magicItemCategories";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { buildSystemIdIndex, resolveSystem, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
@@ -16,7 +20,7 @@ export type TagDetailRow = {
   system: string;
   href: string;
   sphereId?: string;
-  entryType: "talent" | "feat" | "sphere" | "class" | "drawback";
+  entryType: "talent" | "feat" | "magic-item" | "sphere" | "class" | "drawback";
   sphereName: string;
   sourceBook: string;
   provenance: ContentProvenance;
@@ -50,6 +54,7 @@ type Maps = Awaited<ReturnType<typeof resolveEntries>>;
 const FALLBACK_SPHERE_LABEL: Record<TagDetailRow["entryType"], string> = {
   talent: "talent",
   feat: "General",
+  "magic-item": "Magic Item",
   sphere: "sphere",
   class: "Class",
   drawback: "Casting Traditions",
@@ -65,6 +70,7 @@ function rowsFor(
   const {
     talentMap,
     featMap,
+    magicItemMap,
     sphereMap,
     classMap,
     drawbackMap,
@@ -82,6 +88,8 @@ function rowsFor(
     entryType: TagDetailRow["entryType"];
     href: (entry: any) => string;
     sphereOf: (entry: any) => string | undefined;
+    /** Replaces the fallback label of entries that have no sphere. */
+    labelOf?: (entry: any) => string;
   }[] = [
     {
       entries: talentMap,
@@ -94,6 +102,13 @@ function rowsFor(
       entryType: "feat",
       href: (f) => getFeatUrl(f, tagMap),
       sphereOf: (f) => f.sphere,
+    },
+    {
+      entries: magicItemMap,
+      entryType: "magic-item",
+      href: (m) => getMagicItemUrl(m),
+      sphereOf: () => undefined,
+      labelOf: (m) => getMagicItemCategoryLabel(m.category),
     },
     {
       entries: sphereMap,
@@ -115,7 +130,7 @@ function rowsFor(
     },
   ];
 
-  for (const { entries, entryType, href, sphereOf } of sources) {
+  for (const { entries, entryType, href, sphereOf, labelOf } of sources) {
     for (const [, entry] of entries) {
       if (entry.system !== system || !has(entry)) continue;
       const sphereId = sphereOf(entry);
@@ -128,7 +143,10 @@ function rowsFor(
         sphereId,
         entryType,
         sphereName:
-          sphere?.name ?? sphereId ?? FALLBACK_SPHERE_LABEL[entryType],
+          sphere?.name ??
+          sphereId ??
+          labelOf?.(entry) ??
+          FALLBACK_SPHERE_LABEL[entryType],
         sourceBook: entry.sourceBook,
         provenance: classifyEntryProvenance(
           bookMetaMap.get(entry.sourceBook),

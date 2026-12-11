@@ -153,3 +153,22 @@ export function compareNames(
   const cmp = a.localeCompare(b);
   return direction === "desc" ? -cmp : cmp;
 }
+
+/**
+ * Price comparator for row sorting. A row without a numeric price sorts after
+ * every priced row in both directions. Equal prices sort by name, A to Z.
+ */
+export function compareRowsByPrice(
+  aPrice: number | null,
+  bPrice: number | null,
+  aName: string,
+  bName: string,
+  direction: "asc" | "desc",
+): number {
+  if (aPrice === null || bPrice === null) {
+    const unpricedLast = Number(aPrice === null) - Number(bPrice === null);
+    return unpricedLast || aName.localeCompare(bName);
+  }
+  const difference = direction === "desc" ? bPrice - aPrice : aPrice - bPrice;
+  return difference || aName.localeCompare(bName);
+}
