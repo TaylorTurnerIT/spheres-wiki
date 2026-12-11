@@ -1,10 +1,14 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import {
   archetypeDetailPath,
   type ClassAttachmentSources,
   classTraitDetailPath,
   resolveClassAttachments,
 } from "../../src/lib/classAttachments";
+import { normalizeEntryData } from "../../src/lib/entryNormalization";
 import { buildResolvedMaps } from "../../src/lib/resolveEntries";
 import type {
   AnyEntry,
@@ -190,7 +194,7 @@ describe("resolveClassAttachments", () => {
     const usop = makeBookMeta(
       "ultimate-spheres-of-power",
       "Ultimate Spheres of Power",
-      "2020-02-01",
+      "2019-12-12",
       "ultimate",
     );
     const sop = makeBookMeta(
@@ -563,7 +567,7 @@ describe("resolveClassAttachments", () => {
     const usop = makeBookMeta(
       "ultimate-spheres-of-power",
       "Ultimate Spheres of Power",
-      "2020-02-01",
+      "2019-12-12",
       "ultimate",
     );
     const sop = makeBookMeta(
@@ -861,13 +865,13 @@ describe("resolveClassAttachments", () => {
     const usop = makeBookMeta(
       "ultimate-spheres-of-power",
       "Ultimate Spheres of Power",
-      "2020-02-01",
+      "2019-12-12",
       "ultimate",
     );
     const tw = makeBookMeta(
       "the-wraith",
       "The Wraith",
-      "2016-09-01",
+      "2018-10-02",
       "original",
     );
     const cots = makeBookMeta(
@@ -1006,7 +1010,7 @@ describe("resolveClassAttachments", () => {
     const usop = makeBookMeta(
       "ultimate-spheres-of-power",
       "Ultimate Spheres of Power",
-      "2020-02-01",
+      "2019-12-12",
       "ultimate",
     );
     const sop = makeBookMeta(
@@ -1103,5 +1107,731 @@ describe("resolveClassAttachments", () => {
       sources,
     );
     expect(mightResult.archetypes).toEqual([]);
+  });
+
+  it("remaps -(ex|su|sp) suffixed targets unambiguously in both directions while keeping exact matches first", () => {
+    const usop = makeBookMeta(
+      "ultimate-spheres-of-power",
+      "Ultimate Spheres of Power",
+      "2019-12-12",
+      "ultimate",
+    );
+    const sop = makeBookMeta(
+      "spheres-of-power",
+      "Spheres of Power",
+      "2014-09-01",
+      "original",
+    );
+    const handbook = makeBookMeta(
+      "diabolists-handbook",
+      "Diabolist's Handbook",
+      "2018-01-01",
+    );
+
+    const { maps, sources } = buildTestCorpus([
+      {
+        meta: usop,
+        entries: [
+          makeClass("fey-adept", "Fey Adept", usop.slug),
+          makeClassFeature(
+            "fey-adept-hide-in-plain-sight-su",
+            "Hide in Plain Sight (Su)",
+            "fey-adept",
+            10,
+            usop.slug,
+          ),
+          makeClassFeature(
+            "fey-adept-truesight-sp",
+            "Truesight (Sp)",
+            "fey-adept",
+            4,
+            usop.slug,
+          ),
+          makeClassFeature(
+            "fey-adept-master-illusionist-ex",
+            "Master Illusionist (Ex)",
+            "fey-adept",
+            1,
+            usop.slug,
+          ),
+          makeClassFeature(
+            "fey-adept-shadow-veil-su",
+            "Shadow Veil (Su)",
+            "fey-adept",
+            6,
+            usop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: sop,
+        entries: [
+          makeClass("fey-adept", "Fey Adept", sop.slug),
+          makeClassFeature(
+            "fey-adept-hide-in-plain-sight",
+            "Hide in Plain Sight",
+            "fey-adept",
+            10,
+            sop.slug,
+          ),
+          makeClassFeature(
+            "fey-adept-truesight",
+            "Truesight",
+            "fey-adept",
+            4,
+            sop.slug,
+          ),
+          makeClassFeature(
+            "fey-adept-master-illusionist",
+            "Master Illusionist",
+            "fey-adept",
+            1,
+            sop.slug,
+          ),
+          makeClassFeature(
+            "fey-adept-shadow-veil-su",
+            "Shadow Veil (Su)",
+            "fey-adept",
+            6,
+            sop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: handbook,
+        entries: [
+          makeArchetype(
+            "dreamtwister",
+            "Dreamtwister",
+            "fey-adept",
+            handbook.slug,
+          ),
+          makeArchetypeFeature(
+            "dreamtwister-delusionist",
+            "Delusionist",
+            "dreamtwister",
+            1,
+            handbook.slug,
+            {
+              replaces: [
+                "fey-adept-master-illusionist-ex",
+                "fey-adept-truesight-sp",
+                "fey-adept-hide-in-plain-sight-su",
+              ],
+              alters: ["fey-adept-shadow-veil"],
+            },
+          ),
+          makeArchetypeFeature(
+            "dreamtwister-alt-suffix",
+            "Alternate Suffix",
+            "dreamtwister",
+            6,
+            handbook.slug,
+            { alters: ["fey-adept-shadow-veil-ex"] },
+          ),
+          makeTrait(
+            "fey-adept-unsuffixed-target-trait",
+            "Unsuffixed Target Trait",
+            "fey-adept",
+            "fey-adept-shadow-veil",
+            handbook.slug,
+          ),
+        ],
+      },
+    ]);
+
+    const feyAdeptSop = requireDefined(
+      maps.classMap.get("power:fey-adept-sop"),
+      "fey-adept-sop",
+    );
+    const result = resolveClassAttachments(
+      feyAdeptSop,
+      featuresForClass(maps.classFeatureMap, feyAdeptSop),
+      sources,
+    );
+
+    const delusionist = requireDefined(
+      result.archetypeFeatures.find((f) => f.id === "dreamtwister-delusionist"),
+      "dreamtwister-delusionist",
+    );
+    expect(delusionist.replaces).toEqual([
+      "fey-adept-master-illusionist",
+      "fey-adept-truesight",
+      "fey-adept-hide-in-plain-sight",
+    ]);
+    expect(delusionist.alters).toEqual(["fey-adept-shadow-veil-su-sop"]);
+
+    const altSuffix = requireDefined(
+      result.archetypeFeatures.find((f) => f.id === "dreamtwister-alt-suffix"),
+      "dreamtwister-alt-suffix",
+    );
+    expect(altSuffix.alters).toEqual(["fey-adept-shadow-veil-su-sop"]);
+
+    const trait = requireDefined(
+      result.traits.find((t) => t.id === "fey-adept-unsuffixed-target-trait"),
+      "fey-adept-unsuffixed-target-trait",
+    );
+    expect(trait.featureId).toBe("fey-adept-shadow-veil-su-sop");
+  });
+
+  it("leaves ambiguous and non-matching stripped keys unmapped rather than guessing", () => {
+    const usop = makeBookMeta(
+      "ultimate-spheres-of-power",
+      "Ultimate Spheres of Power",
+      "2019-12-12",
+      "ultimate",
+    );
+    const sop = makeBookMeta(
+      "spheres-of-power",
+      "Spheres of Power",
+      "2014-09-01",
+      "original",
+    );
+    const handbook = makeBookMeta(
+      "test-handbook",
+      "Test Handbook",
+      "2018-01-01",
+    );
+
+    const { maps, sources } = buildTestCorpus([
+      {
+        meta: usop,
+        entries: [
+          makeClass("incanter", "Incanter", usop.slug),
+          makeClassFeature(
+            "incanter-channel-ex",
+            "Channel (Ex)",
+            "incanter",
+            1,
+            usop.slug,
+            true,
+          ),
+          makeClassFeature(
+            "incanter-channel-su",
+            "Channel (Su)",
+            "incanter",
+            2,
+            usop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: sop,
+        entries: [
+          makeClass("incanter", "Incanter", sop.slug),
+          makeClassFeature(
+            "incanter-channel-ex",
+            "Channel (Ex)",
+            "incanter",
+            1,
+            sop.slug,
+            true,
+          ),
+          makeClassFeature(
+            "incanter-channel-su",
+            "Channel (Su)",
+            "incanter",
+            2,
+            sop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: handbook,
+        entries: [
+          makeArchetype("channeler", "Channeler", "incanter", handbook.slug),
+          makeArchetypeFeature(
+            "channeler-exact-and-ambiguous",
+            "Exact and Ambiguous",
+            "channeler",
+            1,
+            handbook.slug,
+            {
+              replaces: [
+                "incanter-channel-ex",
+                "incanter-channel-su",
+                "incanter-channel",
+                "incanter-channel-sp",
+                "incanter-missing-su",
+              ],
+            },
+          ),
+          makeTrait(
+            "incanter-ambiguous-trait",
+            "Ambiguous Trait",
+            "incanter",
+            "incanter-channel",
+            handbook.slug,
+          ),
+          makeTrait(
+            "incanter-mismatched-suffix-trait",
+            "Mismatched Suffix Trait",
+            "incanter",
+            "incanter-channel-sp",
+            handbook.slug,
+          ),
+          makeTrait(
+            "incanter-exact-trait",
+            "Exact Trait",
+            "incanter",
+            "incanter-channel-su",
+            handbook.slug,
+          ),
+        ],
+      },
+    ]);
+
+    const incanterSop = requireDefined(
+      maps.classMap.get("power:incanter-sop"),
+      "incanter-sop",
+    );
+    const result = resolveClassAttachments(
+      incanterSop,
+      featuresForClass(maps.classFeatureMap, incanterSop),
+      sources,
+    );
+
+    const af = requireDefined(
+      result.archetypeFeatures.find(
+        (f) => f.id === "channeler-exact-and-ambiguous",
+      ),
+      "channeler-exact-and-ambiguous",
+    );
+    expect(af.replaces).toEqual([
+      "incanter-channel-ex-sop",
+      "incanter-channel-su-sop",
+      "incanter-channel",
+      "incanter-channel-sp",
+      "incanter-missing-su",
+    ]);
+
+    expect(result.traits.map((t) => t.id)).toEqual(["incanter-exact-trait"]);
+    expect(result.traits[0].featureId).toBe("incanter-channel-su-sop");
+  });
+
+  it("resolves editionless entries targeting a suffixed class feature by its own feature.id", () => {
+    const usop = makeBookMeta(
+      "ultimate-spheres-of-power",
+      "Ultimate Spheres of Power",
+      "2019-12-12",
+      "ultimate",
+    );
+    const sop = makeBookMeta(
+      "spheres-of-power",
+      "Spheres of Power",
+      "2014-09-01",
+      "original",
+    );
+    const handbook = makeBookMeta(
+      "test-handbook",
+      "Test Handbook",
+      "2018-01-01",
+    );
+
+    const { maps, sources } = buildTestCorpus([
+      {
+        meta: usop,
+        entries: [
+          makeClass("armorist", "Armorist", usop.slug),
+          makeClassFeature(
+            "armorist-arsenal-trick",
+            "Arsenal Trick",
+            "armorist",
+            2,
+            usop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: sop,
+        entries: [
+          makeClass("armorist", "Armorist", sop.slug),
+          makeClassFeature(
+            "armorist-arsenal-trick",
+            "Arsenal Trick",
+            "armorist",
+            2,
+            sop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: handbook,
+        entries: [
+          makeTrait(
+            "armorist-self-id-trait",
+            "Self ID Trait",
+            "armorist",
+            "armorist-arsenal-trick-sop",
+            handbook.slug,
+          ),
+          makeArchetype(
+            "self-id-arc",
+            "Self ID Arc",
+            "armorist",
+            handbook.slug,
+          ),
+          makeArchetypeFeature(
+            "self-id-arc-feature",
+            "Self ID Feature",
+            "self-id-arc",
+            2,
+            handbook.slug,
+            { replaces: ["armorist-arsenal-trick-sop"] },
+          ),
+        ],
+      },
+    ]);
+
+    const armoristSop = requireDefined(
+      maps.classMap.get("power:armorist-sop"),
+      "armorist-sop",
+    );
+    const result = resolveClassAttachments(
+      armoristSop,
+      featuresForClass(maps.classFeatureMap, armoristSop),
+      sources,
+    );
+
+    expect(result.traits.map((t) => [t.id, t.featureId])).toEqual([
+      ["armorist-self-id-trait", "armorist-arsenal-trick-sop"],
+    ]);
+    expect(
+      result.archetypeFeatures.find((f) => f.id === "self-id-arc-feature")
+        ?.replaces,
+    ).toEqual(["armorist-arsenal-trick-sop"]);
+  });
+
+  it("guards shared attachment so colliding editionless Power classes never inherit editionless entries", () => {
+    const bookA = makeBookMeta(
+      "editionless-book-a",
+      "Editionless Book A",
+      "2017-01-01",
+    );
+    const bookB = makeBookMeta(
+      "editionless-book-b",
+      "Editionless Book B",
+      "2018-01-01",
+    );
+    const bookC = makeBookMeta(
+      "editionless-book-c",
+      "Editionless Book C",
+      "2019-01-01",
+    );
+
+    const { maps, sources } = buildTestCorpus([
+      {
+        meta: bookA,
+        entries: [
+          makeClass("mystic", "Mystic", bookA.slug),
+          makeClassFeature(
+            "mystic-gift",
+            "Gift",
+            "mystic",
+            1,
+            bookA.slug,
+            true,
+          ),
+          makeTrait(
+            "mystic-gift-a",
+            "Gift A",
+            "mystic",
+            "mystic-gift",
+            bookA.slug,
+          ),
+          makeArchetype("mystic-arc", "Mystic Arc", "mystic", bookA.slug),
+          makeArchetypeFeature(
+            "mystic-acf",
+            "Mystic ACF",
+            "mystic-alternate-class-features",
+            1,
+            bookA.slug,
+            { replaces: ["mystic-gift"], isAlternateClassFeature: true },
+          ),
+        ],
+      },
+      {
+        meta: bookB,
+        entries: [
+          makeClass("mystic", "Mystic", bookB.slug),
+          makeClassFeature(
+            "mystic-gift",
+            "Gift",
+            "mystic",
+            1,
+            bookB.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: bookC,
+        entries: [
+          makeClass("mystic", "Mystic", bookC.slug, "power", "original"),
+          makeClassFeature(
+            "mystic-gift",
+            "Gift",
+            "mystic",
+            1,
+            bookC.slug,
+            true,
+          ),
+        ],
+      },
+    ]);
+
+    const editionlessSuffixed = [...maps.classMap.values()].find(
+      (c) => c.sourceBook === bookB.slug,
+    );
+    const editionedSuffixed = [...maps.classMap.values()].find(
+      (c) => c.sourceBook === bookC.slug,
+    );
+    const clsB = requireDefined(
+      editionlessSuffixed,
+      "editionless suffixed class",
+    );
+    const clsC = requireDefined(editionedSuffixed, "editioned suffixed class");
+
+    expect(clsB.canonicalId).toBe("mystic");
+    expect(clsC.canonicalId).toBe("mystic");
+
+    const resB = resolveClassAttachments(
+      clsB,
+      featuresForClass(maps.classFeatureMap, clsB),
+      sources,
+    );
+    expect(resB.traits).toEqual([]);
+    expect(resB.archetypes).toEqual([]);
+    expect(resB.acfFeatures).toEqual([]);
+    expect(resB.archetypeFeatures).toEqual([]);
+
+    const resC = resolveClassAttachments(
+      clsC,
+      featuresForClass(maps.classFeatureMap, clsC),
+      sources,
+    );
+    expect(resC.traits.map((t) => t.id)).toEqual(["mystic-gift-a"]);
+    expect(resC.archetypes.map((a) => a.id)).toEqual(["mystic-arc"]);
+    expect(resC.acfFeatures.map((a) => a.id)).toEqual(["mystic-acf"]);
+  });
+});
+
+const REAL_CONTENT_ROOT = path.resolve(__dirname, "../../src/content");
+const POWER_CLASS_SUBDIRS = [
+  "classes",
+  "class-features",
+  "class-traits",
+  "archetypes",
+  "archetype-features",
+] as const;
+
+function collectMarkdownFiles(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectMarkdownFiles(fullPath));
+    } else if (entry.name.endsWith(".md")) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+function loadRealPowerClassCorpus() {
+  const books: Array<{
+    slug: string;
+    publishedDate: string;
+    sourceBookTitle: string;
+    edition?: PowerEdition;
+    entries: AnyEntry[];
+  }> = [];
+  const bookMetaMap = new Map<string, BookMeta>();
+
+  for (const dir of fs.readdirSync(REAL_CONTENT_ROOT, {
+    withFileTypes: true,
+  })) {
+    if (!dir.isDirectory()) continue;
+    const bookRoot = path.join(REAL_CONTENT_ROOT, dir.name);
+    const metaPath = path.join(bookRoot, "_book.yaml");
+    if (!fs.existsSync(metaPath)) continue;
+    const meta: BookMeta = {
+      slug: dir.name,
+      ...(parseYaml(fs.readFileSync(metaPath, "utf8")) as Omit<
+        BookMeta,
+        "slug"
+      >),
+    };
+    bookMetaMap.set(dir.name, meta);
+
+    const files = POWER_CLASS_SUBDIRS.flatMap((subdir) =>
+      collectMarkdownFiles(path.join(bookRoot, "power", subdir)),
+    );
+    if (files.length === 0) continue;
+
+    const entries: AnyEntry[] = [];
+    for (const file of files) {
+      const rel = path.relative(bookRoot, file).replace(/\\/g, "/");
+      const raw = fs.readFileSync(file, "utf8");
+      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (!match) continue;
+      const normalized = normalizeEntryData(
+        parseYaml(match[1]) as Record<string, unknown>,
+        rel,
+        meta.system,
+      );
+      entries.push({ ...normalized, sourceBook: dir.name } as AnyEntry);
+    }
+    books.push({
+      slug: dir.name,
+      publishedDate: meta.publishedDate,
+      sourceBookTitle: meta.title,
+      edition: meta.edition,
+      entries,
+    });
+  }
+
+  const maps = buildResolvedMaps(books);
+  for (const [slug, meta] of bookMetaMap) {
+    maps.bookMetaMap.set(slug, meta);
+  }
+  const sources: ClassAttachmentSources = {
+    classTraits: [...maps.classTraitMap.values()],
+    archetypes: [...maps.archetypeMap.values()],
+    archetypeFeatures: [...maps.archetypeFeatureMap.values()],
+    bookMetaMap: maps.bookMetaMap,
+  };
+  return { maps, sources };
+}
+
+describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
+  const { maps, sources } = loadRealPowerClassCorpus();
+
+  it("resolves all shifter-sop traits, ACFs, and archetype targets against real content", () => {
+    const shifterSop = requireDefined(
+      maps.classMap.get("power:shifter-sop"),
+      "shifter-sop",
+    );
+    const features = featuresForClass(maps.classFeatureMap, shifterSop);
+    const featureIds = new Set(features.map((f) => f.id));
+    const result = resolveClassAttachments(shifterSop, features, sources);
+
+    expect(result.traits.length).toBeGreaterThan(0);
+    for (const trait of result.traits) {
+      expect(featureIds.has(trait.featureId)).toBe(true);
+    }
+    expect(result.traits.map((t) => t.id)).toContain("shifter-defensive-shift");
+    expect(result.traits.map((t) => t.id)).toContain("shifter-poison-sop");
+    expect(result.traits.map((t) => t.id)).not.toContain("shifter-poison");
+
+    const enhancedDefense = requireDefined(
+      result.acfFeatures.find((f) => f.id === "shifter-enhanced-defense"),
+      "shifter-enhanced-defense",
+    );
+    expect(enhancedDefense.replaces).toEqual([
+      "shifter-enhanced-attacks-su-sop",
+    ]);
+
+    for (const af of result.archetypeFeatures) {
+      for (const target of [...(af.replaces ?? []), ...(af.alters ?? [])]) {
+        expect(featureIds.has(target)).toBe(true);
+      }
+    }
+  });
+
+  it("remaps all 9 suffixed replaces/alters targets for dreamtwister, immersed, and inspired-inventor onto fey-adept-sop features", () => {
+    const feyAdeptSop = requireDefined(
+      maps.classMap.get("power:fey-adept-sop"),
+      "fey-adept-sop",
+    );
+    const features = featuresForClass(maps.classFeatureMap, feyAdeptSop);
+    const featureIds = new Set(features.map((f) => f.id));
+    const result = resolveClassAttachments(feyAdeptSop, features, sources);
+
+    expect(result.archetypes.map((a) => a.id)).toEqual(
+      expect.arrayContaining(["dreamtwister", "immersed", "inspired-inventor"]),
+    );
+
+    const targetArchetypes = new Set([
+      "dreamtwister",
+      "immersed",
+      "inspired-inventor",
+    ]);
+    const relevantFeatures = result.archetypeFeatures.filter((af) =>
+      targetArchetypes.has(af.archetypeId),
+    );
+    const byId = new Map(relevantFeatures.map((af) => [af.id, af]));
+
+    const expectedTargets: Array<{
+      id: string;
+      replaces?: string[];
+      alters?: string[];
+    }> = [
+      {
+        id: "dreamtwister-cosmic-dreamkeeper",
+        replaces: ["fey-adept-hide-in-plain-sight"],
+      },
+      {
+        id: "dreamtwister-delusionist",
+        replaces: ["fey-adept-master-illusionist", "fey-adept-fey-magic-sop"],
+      },
+      {
+        id: "dreamtwister-freudian-slip",
+        replaces: ["fey-adept-truesight"],
+      },
+      {
+        id: "dreamtwister-being-of-dreams",
+        replaces: ["fey-adept-feytouched-sop"],
+      },
+      {
+        id: "dreamtwister-unrelenting-nightmare",
+        replaces: ["fey-adept-permanent-illusion-sop"],
+      },
+      {
+        id: "immersed-extended-illusions",
+        replaces: ["fey-adept-hide-in-plain-sight"],
+        alters: ["fey-adept-permanent-illusion-sop"],
+      },
+      {
+        id: "immersed-illusion-specialty",
+        replaces: ["fey-adept-truesight"],
+      },
+      {
+        id: "inspired-inventor-blended-training",
+        replaces: [
+          "fey-adept-master-illusionist",
+          "fey-adept-truesight",
+          "fey-adept-hide-in-plain-sight",
+          "fey-adept-see-in-darkness",
+          "fey-adept-feytouched-sop",
+        ],
+      },
+    ];
+
+    for (const expected of expectedTargets) {
+      const feature = requireDefined(byId.get(expected.id), expected.id);
+      if (expected.replaces) {
+        expect(feature.replaces).toEqual(expected.replaces);
+      }
+      if (expected.alters) {
+        expect(feature.alters).toEqual(expected.alters);
+      }
+    }
+
+    const resolvedTargets = relevantFeatures.flatMap((af) => [
+      ...(af.replaces ?? []),
+      ...(af.alters ?? []),
+    ]);
+    expect(resolvedTargets.length).toBeGreaterThanOrEqual(9);
+    for (const target of resolvedTargets) {
+      expect(featureIds.has(target)).toBe(true);
+    }
   });
 });
