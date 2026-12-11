@@ -1,0 +1,12 @@
+---
+id: "exceptional-ally"
+name: "Exceptional Ally"
+sphere: enhancement
+dualSphere: conjuration
+tags: []
+tier: feat
+---
+
+**Prerequisites:** Access to the Conjuration sphere, at least one (enhance) talent.
+
+**Benefit:** Whenever you summon a companion, you may spend one spell point to enhance them as part of the same standard action. If you do so, the enhancement lasts for the full duration of the summoning effect.
