@@ -67,6 +67,15 @@ export function canonicalSphereId(
 }
 
 /**
+ * Resolve a class's canonical un-suffixed id for pairing across editions.
+ * Same policy as `canonicalSphereId`: explicit canonical id first, then the
+ * `-sop` suffix fallback for direct callers/tests.
+ */
+export function canonicalClassId(classId: string, canonical?: string): string {
+  return canonicalSphereId(classId, canonical);
+}
+
+/**
  * Return clean lowercase initials suitable for a kebab-case id suffix.
  * Unicode accents and punctuation are removed; a slug fallback guarantees a
  * usable result for a title containing no ASCII letters or digits.
@@ -417,6 +426,18 @@ function rewriteTraditionModifiers(
   }
 }
 
+function rewriteClassField(
+  entry: Record<string, unknown>,
+  rewrite: RelatedIdRewriter,
+): void {
+  const original = entry.className;
+  const rewritten = rewrite("class", original);
+  entry.className = rewritten;
+  if (typeof original === "string" && rewritten !== original) {
+    entry.canonicalClassName = original;
+  }
+}
+
 const ACF_ARCHETYPE_SUFFIX = "-alternate-class-features";
 
 function rewriteArchetypeFeatureTarget(
@@ -450,11 +471,11 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
     entry.className = rewrite("class", entry.className);
   },
   "class-trait": (entry, rewrite) => {
-    entry.className = rewrite("class", entry.className);
+    rewriteClassField(entry, rewrite);
     entry.featureId = rewrite("class-feature", entry.featureId);
   },
   archetype: (entry, rewrite) => {
-    entry.className = rewrite("class", entry.className);
+    rewriteClassField(entry, rewrite);
     if (Array.isArray(entry.spheres)) {
       entry.spheres = entry.spheres.map((sphere) => rewrite("sphere", sphere));
     }

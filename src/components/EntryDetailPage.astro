@@ -12,7 +12,7 @@ import TagBadge from "@/components/TagBadge.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
-import type { ArticleEditionCounterpart } from "@/lib/articleRoutes";
+import type { EditionCounterpart } from "@/lib/editionCounterparts";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
@@ -37,7 +37,7 @@ interface Props {
   /** Optional per-entry edition override (falls back to sourceBook.edition) */
   entryEdition?: PowerEdition;
   /** The same entry in the other Power edition; adds the edition switcher */
-  counterpart?: ArticleEditionCounterpart;
+  counterpart?: EditionCounterpart;
   Content?: any;
   /** data-pagefind-filter values, e.g. ["type:talent", "system:Spheres of Power"] */
   pagefindFilters?: string[];

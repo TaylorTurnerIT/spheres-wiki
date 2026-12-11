@@ -172,6 +172,8 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       }
     }
     expect(systemIndex).toContain("sysConfig.guides");
+    expect(systemIndex).toContain("editionLinks(card)");
+    expect(sidebar).toContain("editionLinks(guide)");
     expect(systemIndex).not.toContain("card1Href");
     expect(sidebar).toContain("Object.values(SYSTEMS)");
     expect(sidebar).toContain("sys.guides");

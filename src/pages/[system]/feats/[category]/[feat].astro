@@ -7,6 +7,13 @@ import { buildOrderedTagIds } from '@/lib/tags';
 import { getCanonicalFeatCategory } from '@/lib/featCategories';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
+import {
+  buildEditionInfo,
+  editionCacheKey,
+  type EditionInfo,
+  featPairing,
+  getEditionInfo,
+} from '@/lib/editionCounterparts';
 import type { FeatEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
 
 interface Props {
@@ -16,6 +23,7 @@ interface Props {
   sourceBook: BookMeta | undefined;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
 }
 
 // fallow-ignore-next-line complexity
@@ -24,6 +32,7 @@ export async function getStaticPaths() {
   const allCollEntries = await getCollEntriesMap();
 
   const paths = [];
+  const editions = buildEditionInfo(featMap.values(), bookMetaMap, featPairing(tagMap));
   const sphereIndex = buildSystemIdIndex(sphereMap.values());
 
   for (const { params: { system } } of getSystemPaths()) {
@@ -38,7 +47,7 @@ export async function getStaticPaths() {
       const collEntry = allCollEntries.get(
         contentEntryKey('feat', feat.system, feat.id),
       );
-      const cacheKey = collEntry?.digest as string | undefined;
+      const edition = getEditionInfo(editions, feat);
 
       paths.push({
         params: { system, category, feat: feat.id },
@@ -49,8 +58,9 @@ export async function getStaticPaths() {
           sourceBook: bookMetaMap.get(feat.sourceBook),
           tagMap,
           bookMetaMap,
+          edition,
         },
-        ...(cacheKey ? { cacheKey } : {}),
+        ...editionCacheKey(collEntry, edition?.counterpart),
       });
     }
   }
@@ -59,7 +69,7 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { feat, sphere, collEntry, sourceBook, tagMap, bookMetaMap } = Astro.props;
+const { feat, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
 const searchFilter = getSystemSearchFilter(system!);
@@ -82,7 +92,8 @@ const FeatContent = collEntry ? (await render(collEntry)).Content : null;
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
-  entryEdition={feat.edition}
+  entryEdition={edition?.currentEdition ?? feat.edition}
+  counterpart={edition?.counterpart}
   Content={FeatContent}
   pagefindFilters={[searchFilter, "type:feat"]}
   pagefindMeta={{

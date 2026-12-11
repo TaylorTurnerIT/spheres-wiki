@@ -36,6 +36,14 @@ import {
   parseClassTable,
 } from '@/lib/classProgression';
 import { contentEntryKey } from '@/lib/entryIdentity';
+import {
+  buildEditionInfo,
+  CLASS_PAIRING,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+} from '@/lib/editionCounterparts';
+import EditionSwitcher from '@/components/EditionSwitcher.astro';
 import { resolveClassAttachments } from '@/lib/classAttachments';
 
 interface Props {
@@ -52,6 +60,7 @@ interface Props {
   archetypeCollEntries: Map<string, any>;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
 }
 
 // fallow-ignore-next-line complexity
@@ -64,6 +73,7 @@ export async function getStaticPaths() {
   const allArchetypeFeatures = [...archetypeFeatureMap.values()];
 
   const paths = [];
+  const editions = buildEditionInfo(classMap.values(), bookMetaMap, CLASS_PAIRING);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, cls] of classMap) {
@@ -143,7 +153,11 @@ export async function getStaticPaths() {
         ...classArchetypes.map(a => archetypeCollEntries.get(a.id)?.digest),
         ...classArchetypeFeatures.map(f => archetypeFeatureCollEntries.get(f.id)?.digest),
       ].filter(Boolean);
-      const cacheKey = digests.length > 0 ? digests.join(":") : undefined;
+      const edition = getEditionInfo(editions, cls);
+      const { cacheKey } = editionCacheKey(
+        { digest: digests.length > 0 ? digests.join(":") : undefined },
+        edition?.counterpart,
+      );
 
       paths.push({
         params: { system, class: cls.id },
@@ -161,6 +175,7 @@ export async function getStaticPaths() {
           archetypeCollEntries,
           archetypeFeatures: classArchetypeFeatures,
           archetypeFeatureCollEntries,
+          edition,
         },
         ...(cacheKey ? { cacheKey } : {}),
       });
@@ -185,6 +200,7 @@ const {
   archetypeCollEntries = new Map(),
   archetypeFeatures = [],
   archetypeFeatureCollEntries = new Map(),
+  edition,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
@@ -367,6 +383,9 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
           archetypeFeatureCollEntries={archetypeFeatureCollEntries}
         />
       </div>
+      {edition?.counterpart && (
+        <EditionSwitcher current={edition.currentEdition} counterpart={edition.counterpart} label="Class edition" />
+      )}
       <hr class="page-title-rule" />
 
       {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}

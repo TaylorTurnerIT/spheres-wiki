@@ -1,43 +1,59 @@
 ---
 /**
- * Ultimate ↔ Original switcher for a page that exists in both Power editions
- * (rules articles and magic items). Styles live in global.css.
+ * Edition switcher for a page that exists in more than one edition. Pass the
+ * single `counterpart` of a two-edition (Ultimate ↔ Original) page, or an
+ * ordered `options` list for any number of editions. Styles live in global.css.
  */
-import type { ArticleEditionCounterpart } from "@/lib/articleRoutes";
-import type { PowerEdition } from "@/lib/types";
+import {
+  counterpartOptions,
+  type EditionCounterpart,
+  type EditionOption,
+} from "@/lib/editionCounterparts";
 import { url } from "@/lib/url";
 
 interface Props {
-  /** Edition of the page being viewed */
-  current: PowerEdition;
-  counterpart: ArticleEditionCounterpart;
+  /** Edition id of the page being viewed */
+  current: string;
+  /** The other edition of a two-edition page */
+  counterpart?: EditionCounterpart;
+  /** Ordered pills, current edition included; wins over `counterpart` */
+  options?: EditionOption[];
   /** Accessible name of the pill navigation */
   label: string;
 }
 
-const { current, counterpart, label } = Astro.props;
-const currentLabel = current === "ultimate" ? "Ultimate" : "Original";
-const otherHref = url(counterpart.href);
-// Pills keep a fixed order on both pages.
-const pills = [
-  { edition: "ultimate", label: "Ultimate" },
-  { edition: "original", label: "Original" },
-];
+const { current, counterpart, options, label } = Astro.props;
+const pills =
+  options ??
+  (counterpart && (current === "ultimate" || current === "original")
+    ? counterpartOptions(current, counterpart)
+    : []);
+const currentLabel = pills.find((pill) => pill.edition === current)?.label;
+// The reading preference chooses between Ultimate and Original, so the
+// mismatch notice offers the opposite one of that pair.
+const preferredEdition = current === "ultimate" ? "original" : "ultimate";
+const preferred = pills.find(
+  (pill) => pill.edition === preferredEdition && pill.href,
+);
 ---
 
-<div class="article-edition-bar" data-pagefind-ignore>
-  <nav class="article-edition-switcher" aria-label={label}>
-    {pills.map((pill) =>
-      pill.edition === current ? (
-        <span class="article-edition-pill" aria-current="page">{pill.label}</span>
-      ) : (
-        <a class="article-edition-pill" href={otherHref}>{pill.label}</a>
-      ),
+{pills.length > 1 && (
+  <div class="article-edition-bar" data-pagefind-ignore>
+    <nav class="article-edition-switcher" aria-label={label}>
+      {pills.map((pill) =>
+        pill.href ? (
+          <a class="article-edition-pill" href={url(pill.href)}>{pill.label}</a>
+        ) : (
+          <span class="article-edition-pill" aria-current="page">{pill.label}</span>
+        ),
+      )}
+    </nav>
+    {/* CSS shows this only when the reading preference differs. */}
+    {preferred?.href && currentLabel && (
+      <p class="article-edition-mismatch" data-article-edition={current}>
+        Viewing {currentLabel} edition while {preferred.label} mode is active.{" "}
+        <a href={url(preferred.href)}>Switch to {preferred.label} edition</a>
+      </p>
     )}
-  </nav>
-  {/* CSS shows this only when the reading preference differs. */}
-  <p class="article-edition-mismatch" data-article-edition={current}>
-    Viewing {currentLabel} edition while {counterpart.label} mode is active.{" "}
-    <a href={otherHref}>Switch to {counterpart.label} edition</a>
-  </p>
-</div>
+  </div>
+)}

@@ -1,7 +1,10 @@
 ---
 import { getCollection, render } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
+import { buildArticleEditionCounterparts } from "@/lib/articleRoutes";
 import { resolveEntries } from "@/lib/resolveEntries";
+import { getEditionInfo } from "@/lib/editionCounterparts";
+import { systemIdKey } from "@/lib/systems";
 import type { ArticleEntry } from "@/lib/types";
 
 type BuiltInArticleCollection = "__built-in__" | "ultimate-spheres-of-power";
@@ -26,10 +29,27 @@ if (!entry) {
 const { Content, headings } = await render(entry);
 const article = entry.data as ArticleEntry;
 
-const { bookMetaMap } = await resolveEntries();
+const { bookMetaMap, articleMap } = await resolveEntries();
 const book = bookMetaMap.get(collection);
+
+// Built-in guides pair with their other-edition article like generic articles.
+const articleSystem = article.system;
+const resolvedArticle = articleSystem
+  ? articleMap.get(systemIdKey(articleSystem, id))
+  : undefined;
+const editions = buildArticleEditionCounterparts(articleMap.values(), bookMetaMap);
+const edition = resolvedArticle?.system
+  ? getEditionInfo(editions, { system: resolvedArticle.system, id: resolvedArticle.id })
+  : undefined;
 ---
 
-<ArticlePage article={article} book={book} description={description} headings={headings}>
+<ArticlePage
+  article={article}
+  book={book}
+  description={description}
+  headings={headings}
+  articleEdition={edition?.counterpart ? edition.currentEdition : undefined}
+  counterpart={edition?.counterpart}
+>
   <Content />
 </ArticlePage>

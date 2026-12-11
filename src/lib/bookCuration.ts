@@ -69,6 +69,20 @@ export function isVisiblePublisherBook(
   );
 }
 
+/**
+ * A book the store can sell: a visible publisher book that lists a price or a
+ * buy link. Non-commercial community books stay out of the store, the home
+ * StoreBar, and New Arrivals, but remain visible publishers in preferences.
+ */
+export function isStoreBook(
+  book: Pick<BookMeta, "publisher" | "buyUrl" | "price">,
+): boolean {
+  return (
+    isVisiblePublisherBook(book) &&
+    Boolean(book.buyUrl?.trim() || book.price?.trim())
+  );
+}
+
 /** Deterministic kebab-case slug for a publisher name (strips em-dashes/punctuation). */
 export function publisherSlug(name: string): string {
   return name
@@ -88,16 +102,14 @@ export function byNewestFirst(
   );
 }
 
-/** Newest visible books not in `excludeSlugs`, sorted newest-first and sliced to `count`. */
+/** Newest store books not in `excludeSlugs`, sorted newest-first and sliced to `count`. */
 export function latestReleases(
   books: BookMeta[],
   count: number,
   excludeSlugs?: Set<string>,
 ): BookMeta[] {
   return books
-    .filter(
-      (book) => isVisiblePublisherBook(book) && !excludeSlugs?.has(book.slug),
-    )
+    .filter((book) => isStoreBook(book) && !excludeSlugs?.has(book.slug))
     .sort(byNewestFirst)
     .slice(0, count);
 }
