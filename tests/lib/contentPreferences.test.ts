@@ -7,6 +7,7 @@ import { parse as parseYaml } from "yaml";
 import {
   buildDefaultPreferences,
   classifyBookProvenance,
+  classifyChildCardProvenance,
   classifyEntryProvenance,
   compactProvenance,
   hasActivePreferenceExclusions,
@@ -15,6 +16,7 @@ import {
   PREF_KEYS,
   readPreferences,
   resetAllPreferences,
+  resolveEffectivePowerEdition,
   savePreferences,
 } from "../../src/lib/contentPreferences";
 import { applyDomPreferenceFilters } from "../../src/lib/preferencesDomClient";
@@ -137,6 +139,71 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(compactProvenance("pub:drop-dead-studios april-fools")).toBe(
       "pub:drop-dead-studios april-fools",
     );
+  });
+
+  it("omits edition tokens on same-edition intrinsic child cards while keeping publisher filters and cross-edition filtering", () => {
+    const usop = loadBook("ultimate-spheres-of-power");
+    const origBook = {
+      slug: "spheres-of-power",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2014-09-01",
+      edition: "original" as const,
+    };
+    const aprilUltBook = {
+      slug: "usop-april-fools",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2020-04-01",
+      edition: "ultimate" as const,
+    };
+
+    // Effective Power edition resolves for Power and returns undefined for non-Power
+    expect(resolveEffectivePowerEdition(usop, undefined, "power")).toBe(
+      "ultimate",
+    );
+    expect(
+      resolveEffectivePowerEdition(usop, undefined, "champions"),
+    ).toBeUndefined();
+
+    // Same-edition intrinsic child omits edition:* but preserves pub:* (and april-fools)
+    const ultOnUlt = classifyChildCardProvenance(
+      usop,
+      undefined,
+      "power",
+      "ultimate",
+    );
+    expect(ultOnUlt).toBe("pub:drop-dead-studios");
+    expect(
+      classifyChildCardProvenance(origBook, undefined, "power", "original"),
+    ).toBe("pub:drop-dead-studios");
+    expect(
+      classifyChildCardProvenance(aprilUltBook, undefined, "power", "ultimate"),
+    ).toBe("pub:drop-dead-studios april-fools");
+
+    // Direct-linked Ultimate page stays visible in Original mode, yet publisher hide still works
+    const originalMode = {
+      ...buildDefaultPreferences(),
+      powerEdition: "original" as const,
+    };
+    expect(isEntryVisibleForPreferences("power", ultOnUlt, originalMode)).toBe(
+      true,
+    );
+    expect(
+      isEntryVisibleForPreferences("power", ultOnUlt, {
+        ...originalMode,
+        hiddenPublishers: ["drop-dead-studios"],
+      }),
+    ).toBe(false);
+
+    // Cross-edition child cards still emit edition:* tokens
+    expect(
+      classifyChildCardProvenance(origBook, undefined, "power", "ultimate"),
+    ).toBe("pub:drop-dead-studios edition:original");
+    expect(
+      classifyChildCardProvenance(usop, undefined, "power", "original"),
+    ).toBe("pub:drop-dead-studios edition:ultimate");
+    expect(
+      classifyChildCardProvenance(usop, undefined, "power", undefined),
+    ).toBe("pub:drop-dead-studios edition:ultimate");
   });
 
   it("enforces publisher, april-fools, and edition preferences while keeping core entries visible", () => {

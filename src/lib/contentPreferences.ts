@@ -107,6 +107,19 @@ function isCoreBook(slug: string, publisher: string): boolean {
   );
 }
 
+/** Resolve an entry's effective Power edition (`undefined` for non-Power systems). */
+export function resolveEffectivePowerEdition(
+  book?: Pick<BookMeta, "edition"> | null,
+  entryEdition?: PowerEdition,
+  system?: string | null,
+): PowerEdition | undefined {
+  const normalizedSystem = normalizeSystemId(system);
+  if (normalizedSystem !== undefined && normalizedSystem !== "power") {
+    return undefined;
+  }
+  return entryEdition ?? book?.edition;
+}
+
 /**
  * Classify an entry's book, optional per-entry edition override, and system into
  * `"core"` or space-separated neutral filter tokens.
@@ -119,6 +132,7 @@ export function classifyEntryProvenance(
   > | null,
   entryEdition?: PowerEdition,
   system?: string | null,
+  options?: { omitEdition?: boolean },
 ): ContentProvenance {
   if (!book) return "core";
   const slug = (book.slug ?? "").trim().toLowerCase();
@@ -134,15 +148,45 @@ export function classifyEntryProvenance(
   if (/-04-01$/.test(publishedDate)) {
     tokens.push("april-fools");
   }
-  const normalizedSystem = normalizeSystemId(system);
-  const effectiveEdition = entryEdition ?? book.edition;
-  if (
-    effectiveEdition &&
-    (normalizedSystem === undefined || normalizedSystem === "power")
-  ) {
-    tokens.push(`edition:${effectiveEdition}`);
+  if (!options?.omitEdition) {
+    const effectiveEdition = resolveEffectivePowerEdition(
+      book,
+      entryEdition,
+      system,
+    );
+    if (effectiveEdition) {
+      tokens.push(`edition:${effectiveEdition}`);
+    }
   }
   return tokens.join(" ");
+}
+
+/**
+ * Classify provenance for an intrinsic child card (sphere base ability, class
+ * trait, or archetype trait) rendered on an owning page. Omits `edition:*` when
+ * the child belongs to the same effective Power edition as its owner so direct-
+ * linked pages stay coherent in the opposite edition while preserving publisher
+ * and April Fools filters. Cross-edition children retain their `edition:*` token.
+ */
+export function classifyChildCardProvenance(
+  childBook:
+    | Pick<BookMeta, "slug" | "publisher" | "publishedDate" | "edition">
+    | null
+    | undefined,
+  childEdition: PowerEdition | undefined,
+  system: string | null | undefined,
+  ownerEdition: PowerEdition | undefined,
+): ContentProvenance {
+  const effectiveChild = resolveEffectivePowerEdition(
+    childBook,
+    childEdition,
+    system,
+  );
+  const sameEdition =
+    effectiveChild !== undefined && effectiveChild === ownerEdition;
+  return classifyEntryProvenance(childBook, childEdition, system, {
+    omitEdition: sameEdition,
+  });
 }
 
 /** Classify a book's metadata into `"core"` or space-separated neutral filter tokens. */

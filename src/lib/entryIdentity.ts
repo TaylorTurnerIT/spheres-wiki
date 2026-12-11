@@ -108,13 +108,11 @@ function editionRank<T extends IdentityEntry>(
   return recordEdition(record) === "original" ? 1 : 0;
 }
 
-function compareRecords<T extends IdentityEntry>(
-  a: IdentityRecord<T>,
-  b: IdentityRecord<T>,
+/** Compare records chronologically by publishedDate, then sourceBook and sourceIndex. */
+export function compareRecordsByPublishedDate(
+  a: Pick<IdentityRecord, "publishedDate" | "sourceBook" | "sourceIndex">,
+  b: Pick<IdentityRecord, "publishedDate" | "sourceBook" | "sourceIndex">,
 ): number {
-  const aEdition = editionRank(a);
-  const bEdition = editionRank(b);
-  if (aEdition !== bEdition) return aEdition - bEdition;
   const aTime = Date.parse(a.publishedDate);
   const bTime = Date.parse(b.publishedDate);
   const aDate = Number.isNaN(aTime) ? 0 : aTime;
@@ -124,6 +122,16 @@ function compareRecords<T extends IdentityEntry>(
     a.sourceBook.localeCompare(b.sourceBook) ||
     a.sourceIndex - b.sourceIndex
   );
+}
+
+function compareRecords<T extends IdentityEntry>(
+  a: IdentityRecord<T>,
+  b: IdentityRecord<T>,
+): number {
+  const aEdition = editionRank(a);
+  const bEdition = editionRank(b);
+  if (aEdition !== bEdition) return aEdition - bEdition;
+  return compareRecordsByPublishedDate(a, b);
 }
 
 function nextAvailableId(
