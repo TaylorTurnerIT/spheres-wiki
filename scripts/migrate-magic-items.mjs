@@ -53,20 +53,34 @@ const SPECIAL_ABILITY_CATEGORIES = new Set([
 
 /**
  * Citation key routing for `[Key]` suffixes on item headings.
- * Mixed-edition books require explicit `edition: "ultimate"`; USoP inherits
+ * Mixed-edition books inherit `citationEdition` from the source article config
+ * (`"ultimate"` for Wave 2A, `"original"` for Wave 2B); USoP inherits
  * `edition: "ultimate"` from its `_book.yaml`.
  */
 export const CITATION_BOOK_MAP = {
-  BaP: { bookSlug: "blood-and-portents", edition: "ultimate" },
-  "Conq. HB": { bookSlug: "conquerors-handbook", edition: "ultimate" },
-  "High. HB": { bookSlug: "highlanders-handbook", edition: "ultimate" },
-  "Youxia HB": { bookSlug: "youxia-handbook", edition: "ultimate" },
-  WM: { bookSlug: "wild-magic", edition: "ultimate" },
-  "Mana HB": { bookSlug: "initiates-handbook", edition: "ultimate" },
+  BaP: { bookSlug: "blood-and-portents", edition: "inherit" },
+  "Conq. HB": { bookSlug: "conquerors-handbook", edition: "inherit" },
+  "High. HB": { bookSlug: "highlanders-handbook", edition: "inherit" },
+  "Abj. HB": { bookSlug: "abjurers-handbook", edition: "inherit" },
+  "Youxia HB": { bookSlug: "youxia-handbook", edition: "inherit" },
+  WM: { bookSlug: "wild-magic", edition: "inherit" },
+  "Mana HB": { bookSlug: "initiates-handbook", edition: "inherit" },
   CoP: { bookSlug: "ultimate-spheres-of-power", edition: undefined },
   TS: { bookSlug: "ultimate-spheres-of-power", edition: undefined },
   MCS: { bookSlug: "ultimate-spheres-of-power", edition: undefined },
 };
+
+/**
+ * Supplement items that appear verbatim-identically in both Ultimate and
+ * Original rules articles and therefore remain edition-neutral (matching their
+ * supplement's `_book.yaml`). Keyed by `${bookSlug}|${category}|${id}`.
+ */
+export const SHARED_EDITION_ITEMS = new Set([
+  "highlanders-handbook|weapon|eternal-blade",
+  "highlanders-handbook|weapon|gae-bulg",
+  "highlanders-handbook|weapon-special-ability|bloodsong",
+  "highlanders-handbook|weapon-special-ability|heartseeker",
+]);
 
 /**
  * Deterministic intra-edition disambiguation for duplicate slugs across
@@ -274,7 +288,6 @@ export const WAVE2A_ARTICLES = [
     defaultCategory: "card-sleeve",
     itemDepth: 4,
     defaultTags: ["special-ability"],
-    dropSectionsWhenExtracted: [/^Card Sleeve Special Abilities$/i],
   },
   {
     relPath: "spheres-of-might/might/articles/practitioner-magic-items.md",
@@ -297,18 +310,160 @@ export const WAVE2A_ARTICLES = [
   },
 ];
 
-// Wave 2B (Original Spheres of Power & remaining articles) is intentionally a stub
-// until Wave 2B begins.
-export const WAVE2B_ARTICLES = [];
+export const WAVE2B_ARTICLES = [
+  {
+    relPath: "spheres-of-power/power/articles/apparatuses.md",
+    sourceArticle: "apparatuses",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "apparatus",
+    itemDepth: 5,
+    sectionTags: [{ pattern: /^Wiki Apparatuses$/i, tags: ["wiki-item"] }],
+  },
+  {
+    relPath: "spheres-of-power/power/articles/armor.md",
+    sourceArticle: "armor",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "armor",
+    itemDepth: 5,
+    sectionCategories: [
+      {
+        pattern: /Armor and Shield Properties/i,
+        category: "armor-special-ability",
+        tags: ["special-ability"],
+      },
+    ],
+    keepSubheadings: [/^Dancing Scarves$/i],
+  },
+  {
+    relPath: "spheres-of-power/power/articles/charms.md",
+    sourceArticle: "charms",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "charm",
+    itemDepth: 5,
+    sectionTags: [{ pattern: /^Wiki Items$/i, tags: ["wiki-item"] }],
+  },
+  {
+    relPath: "spheres-of-power/power/articles/compounds.md",
+    sourceArticle: "compounds",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "compound",
+    itemDepth: 4,
+    sectionTags: [{ pattern: /^Wiki Items$/i, tags: ["wiki-item"] }],
+  },
+  {
+    relPath: "spheres-of-power/power/articles/implements.md",
+    sourceArticle: "implements",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "implement",
+    itemDepth: 4,
+    sectionCategories: [
+      {
+        pattern: /Special Abilities/i,
+        category: "implement-special-ability",
+        tags: ["special-ability"],
+        itemDepth: 5,
+      },
+    ],
+  },
+  {
+    relPath: "spheres-of-power/power/articles/marvelous-items.md",
+    sourceArticle: "marvelous-items",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "marvelous-item",
+    itemDepth: 5,
+    inferSlotFromSection: true,
+    sectionTags: [{ pattern: /^Wiki Items$/i, tags: ["wiki-item"] }],
+  },
+  {
+    relPath: "spheres-of-power/power/articles/scrolls.md",
+    sourceArticle: "scrolls",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "scroll",
+    itemDepth: 4,
+    sectionTags: [{ pattern: /^Wiki Items$/i, tags: ["wiki-item"] }],
+  },
+  {
+    relPath: "spheres-of-power/power/articles/weapons.md",
+    sourceArticle: "weapons",
+    defaultBook: "spheres-of-power",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "weapon",
+    itemDepth: 4,
+    keepItems: [
+      "Energy Sword",
+      "Arrow, Vial",
+      "Bolt, Vial",
+      "Injector Shot",
+      "Shatter Shot",
+      "Splatter Shot",
+    ],
+    reuseExistingItems: [
+      "eternal-blade",
+      "gae-bulg",
+      "bloodsong",
+      "heartseeker",
+    ],
+    sectionCategories: [
+      {
+        pattern: /^Ammunition$/i,
+        category: "weapon",
+        itemDepth: 5,
+      },
+      {
+        pattern: /Weapon Properties/i,
+        category: "weapon-special-ability",
+        tags: ["special-ability"],
+        itemDepth: 5,
+      },
+      {
+        pattern: /^Wiki Weapons$/i,
+        category: "weapon",
+        tags: ["wiki-item"],
+        itemDepth: 5,
+      },
+    ],
+  },
+  {
+    relPath: "spheres-of-power-wiki/power/articles/spell-engines.md",
+    sourceArticle: "spell-engines",
+    defaultBook: "spheres-of-power-wiki",
+    system: "power",
+    citationEdition: "original",
+    defaultCategory: "spell-engine",
+    itemDepth: 4,
+    sectionTags: [{ pattern: /^Wiki Items$/i, tags: ["wiki-item"] }],
+  },
+];
 
 // ─── Slug, Name & Citation Normalization ─────────────────────────────────────
 
 const CITATION_RE = /\s*\[([^\]]+)\]\s*$/;
 const ARTIFACT_MINOR_RE = /\s*\(Minor Artifact\)/i;
 const ARTIFACT_MAJOR_RE = /\s*\(Major Artifact\)/i;
+const HEADING_PRICE_RE = /\(([\d,]+\s*gp)\)/i;
 const PAREN_PRICE_RE = /\s*\([\d,]+\s*gp\)/gi;
 const SLUG_STRIP_PARENS_RE =
   /\s*\((?:armor only|shield only|minor artifact|major artifact|deck item|[\d,]+\s*gp)\)/gi;
+
+export function extractHeadingPrice(rawTitle) {
+  const match = rawTitle.match(HEADING_PRICE_RE);
+  return match ? match[1].trim() : undefined;
+}
 
 export function extractCitationKey(rawTitle) {
   const match = rawTitle.match(CITATION_RE);
@@ -350,28 +505,48 @@ export function normalizeItemName(rawTitle) {
     .trim();
 }
 
-export function resolveCitationTarget(citationKey, defaultBook) {
+export function resolveCitationTarget(
+  citationKey,
+  defaultBook,
+  citationEdition = "ultimate",
+) {
   if (!citationKey) return { bookSlug: defaultBook, edition: undefined };
   const mapped = CITATION_BOOK_MAP[citationKey];
   if (!mapped) return { error: `Unknown citation key [${citationKey}]` };
-  return mapped;
+  const edition =
+    mapped.edition === "inherit" ? citationEdition : mapped.edition;
+  return { bookSlug: mapped.bookSlug, edition };
 }
 
-export function resolveItemIdentity(rawTitle, category, defaultBook) {
+export function resolveItemIdentity(
+  rawTitle,
+  category,
+  defaultBook,
+  citationEdition = "ultimate",
+) {
   const { citationKey } = extractCitationKey(rawTitle);
-  const target = resolveCitationTarget(citationKey, defaultBook);
+  const target = resolveCitationTarget(
+    citationKey,
+    defaultBook,
+    citationEdition,
+  );
   if (target.error) return { error: target.error };
 
   const baseId = slugifyItemName(rawTitle);
   const baseName = normalizeItemName(rawTitle);
   const disambig = DISAMBIGUATION_MAP[`${baseId}|${category}`];
+  const id = disambig?.id ?? baseId;
+  const sharedKey = `${target.bookSlug}|${category}|${id}`;
+  const edition = SHARED_EDITION_ITEMS.has(sharedKey)
+    ? undefined
+    : target.edition;
 
   return {
-    id: disambig?.id ?? baseId,
+    id,
     baseId,
     name: disambig?.name ?? baseName,
     bookSlug: target.bookSlug,
-    edition: target.edition,
+    edition,
     citationKey,
   };
 }
@@ -397,11 +572,12 @@ const STAT_FIELD_KEYS = {
 };
 
 const HEADER_STAT_LINE_RE =
-  /^\s*(?:\*{2,4})?(?:Aura|Slot|Price|Weight|CL\/ML|CL or ML|Caster Level|CL|Total Bonus|Damage|Range|Spell Points|SP)(?::?\*{2,4}:?|:?)\s/i;
+  /^\s*(?:\*{2,4})?(?:Aura|Slot|Price|Weight|Scaling|CL\/ML|CL or ML|Caster Level|CL|Total Bonus|Damage|Range|Spell Points|SP)(?::?\*{2,4}:?|:?)\s/i;
 
 function cleanFieldValue(raw) {
   return raw
     .replace(CRAFT_CLAUSE_RE, "")
+    .replace(/\*{2,4}/g, "")
     .replace(/^[:;\s]+/, "")
     .replace(/[;,.\s—–]+$/, "")
     .replace(/\s+/g, " ")
@@ -416,6 +592,9 @@ function isStatLabelMatch(line, match) {
   if (match.index === 0) return true;
   const prefix = line.slice(0, match.index);
   if (/[;—–]\s*$/.test(prefix)) return true;
+  if (label === "cl" && (/,\s*$/.test(prefix) || /^CL:/i.test(match[0]))) {
+    return true;
+  }
   return label === "cl/ml" || label === "cl or ml";
 }
 
@@ -458,12 +637,33 @@ function tokenizeStatLine(line) {
   return fields;
 }
 
+const IMPLICIT_AURA_RE =
+  /^((?:Weak|Faint|Moderate|Strong|Overwhelming)\b[^;]*?)(?:\s*(?:;|,\s*(?=CL\b)|\s+(?=CL:?\s)))/i;
+
+const SPECIAL_ABILITY_BOTTOM_LINE_RE =
+  /^(?:\*{2,4})?(?:Aura|Weak|Faint|Moderate|Strong|Overwhelming|Construction Requirements|Craft|Smith|Forge|Distill|Scribe|Cost|Price)\b/i;
+
+const STANDALONE_BOLD_COST_RE = /^\*{2,4}Cost(?::?\*{2,4}:?|:?)\s/i;
+
 function isConstructionHeader(trimmed) {
   return /^\*\*Construction Requirements\*\*/i.test(trimmed);
 }
 
 function isSpecialAbilityBottomStatLine(trimmed) {
-  return /^\*\*Aura\*\*/i.test(trimmed) || /^Aura\s/i.test(trimmed);
+  return SPECIAL_ABILITY_BOTTOM_LINE_RE.test(trimmed);
+}
+
+function parseImplicitAura(trimmed) {
+  const match = trimmed.match(IMPLICIT_AURA_RE);
+  if (!match) return {};
+  const aura = cleanFieldValue(match[1]);
+  return aura ? { aura } : {};
+}
+
+function isStandaloneBoldCost(trimmed, inConstruction) {
+  if (inConstruction) return false;
+  if (!STANDALONE_BOLD_COST_RE.test(trimmed)) return false;
+  return !/^\*{2,4}Cost:?\s+(?:of|is|varies)\b/i.test(trimmed);
 }
 
 function mergeStatFields(target, source, allowCostAsPrice) {
@@ -491,18 +691,38 @@ function isTopStatLine(trimmed, inConstruction) {
 
 const HEADER_ANCHOR_KEYS = ["slot", "weight", "aura", "casterLevel"];
 
-function applyStatLine(trimmed, state, result, isSpecialAbility) {
-  if (isTopStatLine(trimmed, state.inConstruction)) {
-    const parsed = tokenizeStatLine(trimmed);
-    const hasHeaderAnchor = HEADER_ANCHOR_KEYS.some((k) => Boolean(parsed[k]));
-    const allowCost = isSpecialAbility || (hasHeaderAnchor && !parsed.price);
-    mergeStatFields(result, parsed, allowCost);
+function applyTopStatLine(trimmed, result, isSpecialAbility) {
+  const parsed = tokenizeStatLine(trimmed);
+  const hasHeaderAnchor = HEADER_ANCHOR_KEYS.some((k) => Boolean(parsed[k]));
+  const allowCost = isSpecialAbility || (hasHeaderAnchor && !parsed.price);
+  mergeStatFields(result, parsed, allowCost);
+}
+
+function applySecondaryStatLine(trimmed, state, result, isSpecialAbility) {
+  if (!isSpecialAbility) {
+    if (state.inConstruction && !result.price) {
+      mergeStatFields(result, tokenizeStatLine(trimmed), false);
+    }
     return;
   }
-  if (!isSpecialAbility) return;
-  if (state.inConstruction || isSpecialAbilityBottomStatLine(trimmed)) {
-    mergeStatFields(result, tokenizeStatLine(trimmed), true);
+  if (!state.inConstruction && !isSpecialAbilityBottomStatLine(trimmed)) return;
+  const parsed = {
+    ...parseImplicitAura(trimmed),
+    ...tokenizeStatLine(trimmed),
+  };
+  mergeStatFields(result, parsed, true);
+}
+
+function applyStatLine(trimmed, state, result, isSpecialAbility) {
+  if (isTopStatLine(trimmed, state.inConstruction)) {
+    applyTopStatLine(trimmed, result, isSpecialAbility);
+    return;
   }
+  if (isStandaloneBoldCost(trimmed, state.inConstruction)) {
+    mergeStatFields(result, tokenizeStatLine(trimmed), true);
+    return;
+  }
+  applySecondaryStatLine(trimmed, state, result, isSpecialAbility);
 }
 
 export function extractStatblock(body, { isSpecialAbility = false } = {}) {
@@ -598,6 +818,29 @@ export function extractMagicItemSummary(body) {
   );
 }
 
+function inferArtifactTags(rawTitle, body, sectionTitle, tags) {
+  if (ARTIFACT_MINOR_RE.test(rawTitle)) {
+    tags.add("artifact");
+    tags.add("minor-artifact");
+    return;
+  }
+  if (ARTIFACT_MAJOR_RE.test(rawTitle)) {
+    tags.add("artifact");
+    tags.add("major-artifact");
+    return;
+  }
+  if (/^\*\*Construction Requirements\*\*/im.test(body)) return;
+  if (/\bMinor Artifacts?\b/i.test(sectionTitle)) {
+    tags.add("artifact");
+    tags.add("minor-artifact");
+  } else if (/\bMajor Artifacts?\b/i.test(sectionTitle)) {
+    tags.add("artifact");
+    tags.add("major-artifact");
+  } else if (/\bArtifacts?\b/i.test(sectionTitle)) {
+    tags.add("artifact");
+  }
+}
+
 export function inferItemTags({
   rawTitle,
   body,
@@ -613,19 +856,17 @@ export function inferItemTags({
   if (/\bMythic\b/i.test(sectionTitle) || /\bMythic Crafter\b/i.test(body)) {
     tags.add("mythic");
   }
-  if (ARTIFACT_MINOR_RE.test(rawTitle)) {
-    tags.add("artifact");
-    tags.add("minor-artifact");
-  } else if (ARTIFACT_MAJOR_RE.test(rawTitle)) {
-    tags.add("artifact");
-    tags.add("major-artifact");
-  } else if (/\bArtifact\b/i.test(sectionTitle)) {
-    tags.add("artifact");
-  }
+  inferArtifactTags(rawTitle, body, sectionTitle, tags);
   if (statblock.scaling) tags.add("scaling");
   tags.delete("magic-item");
 
   return [...tags].sort();
+}
+
+export function inferSectionSlot(sectionTitle) {
+  if (/^Slotless$/i.test(sectionTitle)) return "none";
+  const match = sectionTitle.match(/^([A-Za-z]+)\s+Slot$/i);
+  return match ? match[1].toLowerCase() : undefined;
 }
 
 // ─── Article Splitting & Heading Classification ──────────────────────────────
@@ -643,25 +884,41 @@ function splitFrontmatter(markdown) {
   };
 }
 
-function resolveSectionMeta(sectionTitle, config) {
-  let category = config.defaultCategory;
-  const tags = [];
-  for (const rule of config.sectionCategories ?? []) {
-    if (rule.pattern.test(sectionTitle)) {
-      category = rule.category;
-      tags.push(...(rule.tags ?? []));
-    }
+function addRuleTags(tagSet, tags) {
+  for (const tag of tags ?? []) tagSet.add(tag);
+}
+
+function applySectionCategories(sectionTitle, rules, meta, tagSet) {
+  for (const rule of rules ?? []) {
+    if (!rule.pattern.test(sectionTitle)) continue;
+    meta.category = rule.category;
+    if (rule.itemDepth !== undefined) meta.itemDepth = rule.itemDepth;
+    addRuleTags(tagSet, rule.tags);
   }
-  for (const rule of config.sectionTags ?? []) {
-    if (rule.pattern.test(sectionTitle)) tags.push(...(rule.tags ?? []));
+}
+
+function applySectionTags(sectionTitle, rules, tagSet) {
+  for (const rule of rules ?? []) {
+    if (rule.pattern.test(sectionTitle)) addRuleTags(tagSet, rule.tags);
   }
-  return { category, tags };
+}
+
+function resolveSectionMeta(sectionTitle, config, parentMeta = null) {
+  const meta = {
+    category: parentMeta?.category ?? config.defaultCategory,
+    itemDepth: parentMeta?.itemDepth ?? config.itemDepth,
+  };
+  const tagSet = new Set(parentMeta?.tags ?? []);
+  applySectionCategories(sectionTitle, config.sectionCategories, meta, tagSet);
+  applySectionTags(sectionTitle, config.sectionTags, tagSet);
+  return { ...meta, tags: [...tagSet] };
 }
 
 export function classifyHeading(depth, title, state, config) {
-  if (depth < config.itemDepth) return "section";
+  const itemDepth = state.sectionMeta?.itemDepth ?? config.itemDepth;
+  if (depth < itemDepth) return "section";
   if (state.keepWholeSection) return "keep";
-  if (depth === config.itemDepth) {
+  if (depth === itemDepth) {
     const keepSet = new Set(
       (config.keepItems ?? []).map((t) => t.toLowerCase()),
     );
@@ -758,6 +1015,21 @@ function resolveItemCategory(rawTitle, sectionMeta, config) {
   return override ?? sectionMeta.category;
 }
 
+function enrichStatblockFallbacks(statblock, rawItem, config) {
+  if (!statblock.price) {
+    const headingPrice = extractHeadingPrice(rawItem.rawTitle);
+    if (headingPrice) {
+      statblock.price = headingPrice;
+      const pv = parsePriceValue(headingPrice);
+      if (pv !== undefined) statblock.priceValue = pv;
+    }
+  }
+  if (config.inferSlotFromSection && !statblock.slot) {
+    const sectionSlot = inferSectionSlot(rawItem.sectionTitle);
+    if (sectionSlot) statblock.slot = sectionSlot;
+  }
+}
+
 function finalizeExtractedItem(rawItem, config) {
   const body = trimItemBody(rawItem.lines);
   const category = resolveItemCategory(
@@ -769,6 +1041,7 @@ function finalizeExtractedItem(rawItem, config) {
     rawItem.rawTitle,
     category,
     config.defaultBook,
+    config.citationEdition ?? "ultimate",
   );
   if (identity.error) {
     return {
@@ -777,6 +1050,7 @@ function finalizeExtractedItem(rawItem, config) {
   }
   const isSpecialAbility = SPECIAL_ABILITY_CATEGORIES.has(category);
   const statblock = extractStatblock(body, { isSpecialAbility });
+  enrichStatblockFallbacks(statblock, rawItem, config);
   const summary = extractMagicItemSummary(body);
   const tags = inferItemTags({
     rawTitle: rawItem.rawTitle,
@@ -787,6 +1061,7 @@ function finalizeExtractedItem(rawItem, config) {
     config,
     sectionTags: rawItem.sectionMeta.tags,
   });
+  const reuseExisting = (config.reuseExistingItems ?? []).includes(identity.id);
 
   return {
     ...identity,
@@ -798,7 +1073,32 @@ function finalizeExtractedItem(rawItem, config) {
     statblock,
     summary,
     tags,
+    reuseExisting,
     body,
+  };
+}
+
+function enterSection(depth, title, line, ctx, config) {
+  ctx.state.activeItem = null;
+  flushSectionChunk(ctx.currentChunk, ctx.keptLines, config);
+  const stack = ctx.state.sectionStack;
+  while (stack.length > 0 && stack[stack.length - 1].depth >= depth) {
+    stack.pop();
+  }
+  const parent = stack.length > 0 ? stack[stack.length - 1] : null;
+  const meta = resolveSectionMeta(title, config, parent?.meta ?? null);
+  const keepWholeSection =
+    Boolean(parent?.keepWholeSection) ||
+    matchesAny(title, config.keepWholeSections);
+  stack.push({ depth, title, meta, keepWholeSection });
+  ctx.state.sectionTitle = title;
+  ctx.state.sectionMeta = meta;
+  ctx.state.keepWholeSection = keepWholeSection;
+  ctx.currentChunk = {
+    title,
+    headingLine: line,
+    lines: [],
+    extractedCount: 0,
   };
 }
 
@@ -808,17 +1108,7 @@ function applyHeadingLine(line, match, lineNumber, ctx, config) {
   const kind = classifyHeading(depth, title, ctx.state, config);
 
   if (kind === "section") {
-    ctx.state.activeItem = null;
-    flushSectionChunk(ctx.currentChunk, ctx.keptLines, config);
-    ctx.state.sectionTitle = title;
-    ctx.state.sectionMeta = resolveSectionMeta(title, config);
-    ctx.state.keepWholeSection = matchesAny(title, config.keepWholeSections);
-    ctx.currentChunk = {
-      title,
-      headingLine: line,
-      lines: [],
-      extractedCount: 0,
-    };
+    enterSection(depth, title, line, ctx, config);
     return;
   }
   if (kind === "extract") {
@@ -861,6 +1151,7 @@ export function parseArticleMarkdown(markdown, config) {
     state: {
       sectionTitle: "",
       sectionMeta: resolveSectionMeta("", config),
+      sectionStack: [],
       keepWholeSection: false,
       activeItem: null,
     },
@@ -991,6 +1282,24 @@ function validateSingleItem(item, { bookMeta, definedTags }) {
 
 function planSingleItem(item, ctx) {
   ctx.errors.push(...validateSingleItem(item, ctx));
+  const outRelPath = path.join(
+    item.bookSlug,
+    item.system,
+    "magic-items",
+    item.category,
+    `${item.id}.md`,
+  );
+  const outAbsPath = path.join(ctx.contentDir, outRelPath);
+
+  if (item.reuseExisting) {
+    if (!ctx.plannedPaths.has(outRelPath) && !fs.existsSync(outAbsPath)) {
+      ctx.errors.push(
+        `${item.sourcePath}:L${item.lineNumber} (${item.id}): reused item missing at ${outRelPath}`,
+      );
+    }
+    return;
+  }
+
   const edition = effectiveEdition(item, ctx.bookMeta) ?? "shared";
   const scopeKey = `${item.system}:${edition}:${item.id}`;
   if (ctx.seenScopedIds.has(scopeKey)) {
@@ -1001,19 +1310,12 @@ function planSingleItem(item, ctx) {
     ctx.seenScopedIds.set(scopeKey, `${item.sourcePath}:L${item.lineNumber}`);
   }
 
-  const outRelPath = path.join(
-    item.bookSlug,
-    item.system,
-    "magic-items",
-    item.category,
-    `${item.id}.md`,
-  );
-  const outAbsPath = path.join(ctx.contentDir, outRelPath);
   const rendered = renderMagicItemMarkdown(item);
   const existingContent = fs.existsSync(outAbsPath)
     ? fs.readFileSync(outAbsPath, "utf8")
     : null;
 
+  ctx.plannedPaths.add(outRelPath);
   ctx.plannedItems.push({
     item,
     outRelPath,
@@ -1037,6 +1339,7 @@ export function buildMigrationPlan(
     plannedItems: [],
     /** @type {any[]} */
     plannedArticles: [],
+    plannedPaths: new Set(),
     seenScopedIds: new Map(),
   };
 
