@@ -1,5 +1,6 @@
 ---
 import EntryCard from "@/components/EntryCard.astro";
+import { classTraitDetailPath } from "@/lib/classAttachments";
 import {
   classifyChildCardProvenance,
   compactProvenance,
@@ -23,10 +24,6 @@ interface Props {
   featureId: string;
   featureName: string;
   entries: CatalogEntry[];
-  /** System id (e.g. "power") — used to build trait detail links */
-  systemId: string;
-  /** Class id (e.g. "shifter") — used to build trait detail links */
-  className: string;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   /** Effective Power edition of the owning class, if any */
@@ -37,8 +34,6 @@ const {
   featureId,
   featureName,
   entries,
-  systemId,
-  className,
   tagMap,
   bookMetaMap,
   ownerEdition,
@@ -82,7 +77,7 @@ const filterLabel = `Filter ${featureName} options`;
         id={trait.id}
         anchorOn="block"
         name={trait.name}
-        href={url(`/${systemId}/classes/${className}/traits/${trait.id}/`)}
+        href={url(classTraitDetailPath(trait))}
         sourceBookTitle={sourceBookTitle}
         tagIds={buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {})}
         Content={TraitContent}

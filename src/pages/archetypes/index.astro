@@ -1,5 +1,6 @@
 ---
 import { url } from "@/lib/url";
+import { archetypeDetailPath } from "@/lib/classAttachments";
 import WikiPage from "@/layouts/WikiPage.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
@@ -63,9 +64,7 @@ for (const [, arc] of archetypeMap) {
 
   if (cls && SPHERE_SYSTEMS.has(cls.system)) {
     // Sphere class archetype
-    const href = SYSTEMS[arc.system]
-      ? url(`/${arc.system}/classes/${arc.className}/${arc.id}/`)
-      : null;
+    const href = SYSTEMS[arc.system] ? url(archetypeDetailPath(arc)) : null;
     const row: ArcRow = { arc, book, href, prefSystem, provenance };
 
     if (!sphereBySystem.has(cls.system)) sphereBySystem.set(cls.system, new Map());
@@ -75,9 +74,7 @@ for (const [, arc] of archetypeMap) {
 
   } else if (cls?.system === "pf1e" || !cls) {
     // PF1e base class archetype (or unknown class — treat as pf1e)
-    const href = SYSTEMS[arc.system]
-      ? url(`/${arc.system}/classes/${arc.className}/${arc.id}/`)
-      : null;
+    const href = SYSTEMS[arc.system] ? url(archetypeDetailPath(arc)) : null;
     const row: ArcRow = { arc, book, href, prefSystem, provenance };
     const key = arc.className;
     if (!pf1eByClass.has(key)) pf1eByClass.set(key, []);

@@ -30,10 +30,6 @@ interface Props {
   traits: RenderedTrait[];
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
-  /** System id (e.g. "power") — passed through to TraitCatalogSection for link generation */
-  systemId: string;
-  /** Class id (e.g. "shifter") — passed through to TraitCatalogSection */
-  className: string;
   /** Effective Power edition of the owning class, if any */
   ownerEdition?: PowerEdition;
 }
@@ -45,8 +41,6 @@ const {
   traits,
   tagMap,
   bookMetaMap,
-  systemId,
-  className,
   ownerEdition,
 } = Astro.props;
 
@@ -73,8 +67,6 @@ const {
       featureId={feature.id}
       featureName={feature.name}
       entries={traits.map(t => ({ trait: t.trait, Content: t.Content, sourceBookTitle: t.sourceBookTitle }))}
-      systemId={systemId}
-      className={className}
       tagMap={tagMap}
       bookMetaMap={bookMetaMap}
       ownerEdition={ownerEdition}
