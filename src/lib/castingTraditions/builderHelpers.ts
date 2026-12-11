@@ -1,4 +1,18 @@
-import type { TraditionPredicate } from "../types";
+import {
+  type ContentPreferences,
+  classifyEntryProvenance,
+  compactProvenance,
+  isEntryVisibleForPreferences,
+} from "../contentPreferences";
+import { canonicalSphereId } from "../entryIdentity";
+import type {
+  BookMeta,
+  BoonEntry,
+  DrawbackEntry,
+  SphereEntry,
+  TraditionEntry,
+  TraditionPredicate,
+} from "../types";
 import {
   buildTraditionState,
   calculateAvailableBoonSlots,
@@ -20,6 +34,7 @@ export type ClientDrawback = {
   sphere?: string | null;
   spheres?: string[] | null;
   sourceBookTitle: string;
+  provenance?: string;
   tags: string[];
   bodyHtml: string;
   bodyPlain: string;
@@ -35,6 +50,7 @@ export type ClientBoon = {
   name: string;
   boonCost: number;
   sourceBookTitle: string;
+  provenance?: string;
   tags: string[];
   bodyHtml: string;
   bodyPlain: string;
@@ -48,6 +64,7 @@ export type ClientTradition = {
   id: string;
   name: string;
   traditionKind: string;
+  provenance?: string;
   cam: { mode: string; abilities: string[] };
   drawbacks: { id: string; count?: number }[];
   sphereDrawbacks: { id: string }[];
@@ -68,7 +85,213 @@ export type SelectedIds = {
   boons: string[];
 };
 
+// ── Serialization ───────────────────────────────────────────────────────────
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+}
+
+function powerEntryProvenance(
+  entry: Pick<
+    DrawbackEntry | BoonEntry | TraditionEntry,
+    "sourceBook" | "edition"
+  >,
+  bookMetaMap: Map<string, BookMeta>,
+): string | undefined {
+  return compactProvenance(
+    classifyEntryProvenance(
+      bookMetaMap.get(entry.sourceBook),
+      entry.edition,
+      "power",
+    ),
+  );
+}
+
+type SphereCanonicalLookup = Map<
+  string,
+  Pick<SphereEntry, "id" | "canonicalId">
+>;
+
+function resolveCanonicalSphere(
+  sphereId: string,
+  explicitCanonical: string | undefined,
+  sphereById?: SphereCanonicalLookup,
+): string {
+  const sphere = sphereById?.get(sphereId);
+  return canonicalSphereId(
+    sphere?.id ?? sphereId,
+    explicitCanonical ?? sphere?.canonicalId,
+  );
+}
+
+function normalizeDrawbackSpheres(
+  entry: DrawbackEntry,
+  sphereById?: SphereCanonicalLookup,
+): {
+  sphere: string | null;
+  spheres: string[] | null;
+} {
+  const sphere = entry.sphere
+    ? resolveCanonicalSphere(entry.sphere, entry.canonicalSphere, sphereById)
+    : null;
+  const spheres = entry.spheres
+    ? entry.spheres.map((id) =>
+        resolveCanonicalSphere(id, undefined, sphereById),
+      )
+    : null;
+  return { sphere, spheres };
+}
+
+// fallow-ignore-next-line complexity
+export function serializeDrawback(
+  entry: DrawbackEntry,
+  bodyHtml: string,
+  bookMetaMap: Map<string, BookMeta>,
+  sphereById?: SphereCanonicalLookup,
+): ClientDrawback {
+  const provenance = powerEntryProvenance(entry, bookMetaMap);
+  const { sphere, spheres } = normalizeDrawbackSpheres(entry, sphereById);
+  return {
+    id: entry.id,
+    name: entry.name,
+    drawbackKind: entry.drawbackKind,
+    drawbackValue: entry.drawbackValue,
+    sphere,
+    spheres,
+    sourceBookTitle:
+      bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook,
+    ...(provenance ? { provenance } : {}),
+    tags: entry.tags ?? [],
+    bodyHtml,
+    bodyPlain: stripHtml(bodyHtml),
+    choices: entry.choices ?? null,
+    requires: entry.requires ?? null,
+    incompatible: entry.incompatible ?? null,
+    rules: entry.rules ?? null,
+    buyoff: entry.buyoff ?? null,
+  };
+}
+
+// fallow-ignore-next-line complexity
+export function serializeBoon(
+  entry: BoonEntry,
+  bodyHtml: string,
+  bookMetaMap: Map<string, BookMeta>,
+): ClientBoon {
+  const provenance = powerEntryProvenance(entry, bookMetaMap);
+  return {
+    id: entry.id,
+    name: entry.name,
+    boonCost: entry.boonCost,
+    sourceBookTitle:
+      bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook,
+    ...(provenance ? { provenance } : {}),
+    tags: entry.tags ?? [],
+    bodyHtml,
+    bodyPlain: stripHtml(bodyHtml),
+    choices: entry.choices ?? null,
+    requires: entry.requires ?? null,
+    incompatible: entry.incompatible ?? null,
+    rules: entry.rules ?? null,
+  };
+}
+
+// fallow-ignore-next-line complexity
+export function serializeTradition(
+  entry: TraditionEntry,
+  bookMetaMap: Map<string, BookMeta>,
+): ClientTradition {
+  const provenance = powerEntryProvenance(entry, bookMetaMap);
+  return {
+    id: entry.id,
+    name: entry.name,
+    traditionKind: entry.traditionKind,
+    ...(provenance ? { provenance } : {}),
+    cam: entry.cam,
+    drawbacks: entry.drawbacks ?? [],
+    sphereDrawbacks: entry.sphereDrawbacks ?? [],
+    boons: entry.boons ?? [],
+    choices: entry.choices ?? null,
+    choiceSelections: entry.choiceSelections ?? null,
+  };
+}
+
 // ── Filtering ───────────────────────────────────────────────────────────────
+
+type FilterIdSets = {
+  rawDrawbackIds: Set<string>;
+  rawBoonIds: Set<string>;
+  visibleDrawbackIds: Set<string>;
+  visibleBoonIds: Set<string>;
+};
+
+function isRefAllowed(
+  id: string,
+  rawIds: Set<string>,
+  visibleIds: Set<string>,
+): boolean {
+  return !rawIds.has(id) || visibleIds.has(id);
+}
+
+function traditionHasNoHiddenReferences(
+  tradition: ClientTradition,
+  ids: FilterIdSets,
+): boolean {
+  return (
+    tradition.drawbacks.every((ref) =>
+      isRefAllowed(ref.id, ids.rawDrawbackIds, ids.visibleDrawbackIds),
+    ) &&
+    tradition.sphereDrawbacks.every((ref) =>
+      isRefAllowed(ref.id, ids.rawDrawbackIds, ids.visibleDrawbackIds),
+    ) &&
+    tradition.boons.every((ref) =>
+      isRefAllowed(ref.id, ids.rawBoonIds, ids.visibleBoonIds),
+    )
+  );
+}
+
+export function filterBuilderStoreForPreferences(
+  rawStore: BuilderStore,
+  prefs: ContentPreferences,
+): BuilderStore {
+  const isVisible = (entry: { provenance?: string }) =>
+    isEntryVisibleForPreferences("power", entry.provenance, prefs);
+  const drawbacks = rawStore.drawbacks.filter(isVisible);
+  const boons = rawStore.boons.filter(isVisible);
+  const idSets: FilterIdSets = {
+    rawDrawbackIds: new Set(rawStore.drawbacks.map((d) => d.id)),
+    rawBoonIds: new Set(rawStore.boons.map((b) => b.id)),
+    visibleDrawbackIds: new Set(drawbacks.map((d) => d.id)),
+    visibleBoonIds: new Set(boons.map((b) => b.id)),
+  };
+  const traditions = rawStore.traditions.filter(
+    (tradition) =>
+      isVisible(tradition) && traditionHasNoHiddenReferences(tradition, idSets),
+  );
+  return { drawbacks, boons, traditions };
+}
+
+export function pruneSelectionForStore(
+  selection: SelectedIds,
+  store: BuilderStore,
+): SelectedIds {
+  const drawbackIds = new Set(store.drawbacks.map((d) => d.id));
+  const boonIds = new Set(store.boons.map((b) => b.id));
+  return {
+    drawbacks: selection.drawbacks.filter((id) => drawbackIds.has(id)),
+    sphereDrawbacks: selection.sphereDrawbacks.filter((id) =>
+      drawbackIds.has(id),
+    ),
+    boons: selection.boons.filter((id) => boonIds.has(id)),
+  };
+}
 
 export function filterByText<T extends { name: string }>(
   items: T[],

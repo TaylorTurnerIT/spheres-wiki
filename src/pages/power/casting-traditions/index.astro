@@ -348,10 +348,16 @@ const deferredAnchorTabs = {
     exportTraditionJson,
   } from "@/lib/castingTraditions/export";
   import {
+    type ContentPreferences,
+    readPreferences,
+  } from "@/lib/contentPreferences";
+  import {
+    filterBuilderStoreForPreferences,
     filterByText,
     groupBySphere,
     formatIncompatibleName,
     prerequisiteExcerpt,
+    pruneSelectionForStore,
     isSafeFix,
     type BuilderStore,
     type ClientDrawback,
@@ -391,8 +397,16 @@ const deferredAnchorTabs = {
       pendingTimers.clear();
     };
 
+    function prefsSignature(prefs: ContentPreferences): string {
+      return JSON.stringify([
+        prefs.powerEdition,
+        prefs.showAprilFools,
+        [...prefs.hiddenPublishers].sort(),
+      ]);
+    }
+
     const dataUrl = root.dataset.builderDataSrc;
-    const store: BuilderStore = dataUrl
+    const rawStore: BuilderStore = dataUrl
       ? await fetch(dataUrl).then(async (response) => {
           if (!response.ok) {
             throw new Error(`Builder data request failed: ${response.status}`);
@@ -400,6 +414,14 @@ const deferredAnchorTabs = {
           return (await response.json()) as BuilderStore;
         })
       : { drawbacks: [], boons: [], traditions: [] };
+    if (signal.aborted) return;
+
+    let currentPrefs = readPreferences();
+    let currentPrefsSig = prefsSignature(currentPrefs);
+    let store: BuilderStore = filterBuilderStoreForPreferences(
+      rawStore,
+      currentPrefs,
+    );
 
     // ── State ──────────────────────────────────────────────────
     let selDrawbacks: string[] = [];
@@ -685,11 +707,13 @@ const deferredAnchorTabs = {
     function populateSphereFilter() {
       const sel = document.getElementById("tb-sphere-filter") as HTMLSelectElement;
       if (!sel) return;
+      const previous = sel.value;
       const sphereNames = new Set(store.drawbacks
         .filter((d) => d.drawbackKind === "sphere" || d.drawbackKind === "dual-sphere")
         .flatMap((d) => d.sphere ? [d.sphere] : (d.spheres ?? [])));
       sel.innerHTML = '<option value="">All Spheres</option>' +
         [...sphereNames].sort().map((s) => `<option value="${s}">${s}</option>`).join("");
+      sel.value = sphereNames.has(previous) ? previous : "";
     }
 
     function renderBoons() {
@@ -723,38 +747,65 @@ const deferredAnchorTabs = {
     function populateTraditionDropdown() {
       const sel = document.getElementById("tb-load-tradition") as HTMLSelectElement;
       if (!sel) return;
+      const previous = sel.value;
       sel.innerHTML =
         '<option value="">None</option>' +
         store.traditions
           .map((t) => `<option value="${t.id}">${t.name}</option>`)
           .join("");
-      sel.addEventListener("change", () => {
-        const tid = sel.value;
-        if (!tid) return;
-        const t = store.traditions.find((t) => t.id === tid);
-        if (!t) return;
-        const synthEntry = {
-          ...t,
-          type: "tradition" as const,
-          sourceBook: "",
-          tags: [],
-          traditionKind: t.traditionKind as any,
-          cam: t.cam as any,
-        };
-        const loaded = selectionFromTradition(synthEntry as any, getTraditionData() as any);
-        selDrawbacks = loaded.drawbacks.map((r: any) => r.id);
-        selSphereDrawbacks = (loaded.sphereDrawbacks ?? []).map((r: any) => r.id);
-        selBoons = loaded.boons.map((r: any) => r.id);
-        selCam = loaded.cam;
-        camOverride = false;
-        manualGDV = 0;
-        manualBoonSlots = 0;
-        if (loaded.name) {
-          const nameInput = document.getElementById("tb-name") as HTMLInputElement;
-          if (nameInput) nameInput.value = loaded.name;
-        }
-        onUpdate(true);
-      }, { signal });
+      sel.value = store.traditions.some((t) => t.id === previous) ? previous : "";
+    }
+
+    function applySelectedTradition(tid: string) {
+      if (!tid) return;
+      const t = store.traditions.find((item) => item.id === tid);
+      if (!t) return;
+      const synthEntry = {
+        ...t,
+        type: "tradition" as const,
+        sourceBook: "",
+        tags: [],
+        traditionKind: t.traditionKind as any,
+        cam: t.cam as any,
+      };
+      const loaded = selectionFromTradition(synthEntry as any, getTraditionData() as any);
+      const pruned = pruneSelectionForStore(
+        {
+          drawbacks: loaded.drawbacks.map((r: any) => r.id),
+          sphereDrawbacks: (loaded.sphereDrawbacks ?? []).map((r: any) => r.id),
+          boons: loaded.boons.map((r: any) => r.id),
+        },
+        store,
+      );
+      selDrawbacks = pruned.drawbacks;
+      selSphereDrawbacks = pruned.sphereDrawbacks;
+      selBoons = pruned.boons;
+      selCam = loaded.cam;
+      camOverride = false;
+      manualGDV = 0;
+      manualBoonSlots = 0;
+      if (loaded.name) {
+        const nameInput = document.getElementById("tb-name") as HTMLInputElement;
+        if (nameInput) nameInput.value = loaded.name;
+      }
+      onUpdate(true);
+    }
+
+    function applyPreferencesChange() {
+      const nextPrefs = readPreferences();
+      const nextSig = prefsSignature(nextPrefs);
+      if (nextSig === currentPrefsSig) return;
+      currentPrefs = nextPrefs;
+      currentPrefsSig = nextSig;
+      store = filterBuilderStoreForPreferences(rawStore, currentPrefs);
+      const pruned = pruneSelectionForStore(getSelectedIds(), store);
+      selDrawbacks = pruned.drawbacks;
+      selSphereDrawbacks = pruned.sphereDrawbacks;
+      selBoons = pruned.boons;
+      populateTraditionDropdown();
+      populateSphereFilter();
+      const isBuilderActive = !root.closest<HTMLElement>(".tab-panel")?.hidden;
+      onUpdate(true, isBuilderActive);
     }
 
     function syncCamRadio() {
@@ -830,9 +881,19 @@ const deferredAnchorTabs = {
       const saved = loadSavedTraditions();
       const record = saved.find((s: any) => s.id === id);
       if (!record) return;
-      selDrawbacks = record.drawbacks ?? [];
-      selSphereDrawbacks = record.sphereDrawbacks ?? [];
-      selBoons = record.boons ?? [];
+      const pruned = pruneSelectionForStore(
+        {
+          drawbacks: Array.isArray(record.drawbacks) ? record.drawbacks : [],
+          sphereDrawbacks: Array.isArray(record.sphereDrawbacks)
+            ? record.sphereDrawbacks
+            : [],
+          boons: Array.isArray(record.boons) ? record.boons : [],
+        },
+        store,
+      );
+      selDrawbacks = pruned.drawbacks;
+      selSphereDrawbacks = pruned.sphereDrawbacks;
+      selBoons = pruned.boons;
       selCam = record.cam;
       camOverride = record.camOverride ?? false;
       manualGDV = record.manualGDV ?? 0;
@@ -898,7 +959,22 @@ const deferredAnchorTabs = {
                 existingIds.delete(trad.id);
               }
             }
-            existing.push(trad);
+            const pruned = pruneSelectionForStore(
+              {
+                drawbacks: Array.isArray(trad.drawbacks) ? trad.drawbacks : [],
+                sphereDrawbacks: Array.isArray(trad.sphereDrawbacks)
+                  ? trad.sphereDrawbacks
+                  : [],
+                boons: Array.isArray(trad.boons) ? trad.boons : [],
+              },
+              store,
+            );
+            existing.push({
+              ...trad,
+              drawbacks: pruned.drawbacks,
+              sphereDrawbacks: pruned.sphereDrawbacks,
+              boons: pruned.boons,
+            });
           }
           try { localStorage.setItem(SAVED_KEY, JSON.stringify(existing)); saveStatus = "Imported"; } catch { saveStatus = "Import failed"; }
           updateSaveStatus();
@@ -943,6 +1019,10 @@ const deferredAnchorTabs = {
     }, { signal });
 
     document.getElementById("tb-name")?.addEventListener("input", () => onUpdate(), { signal });
+
+    document.getElementById("tb-load-tradition")?.addEventListener("change", (event) => {
+      applySelectedTradition((event.target as HTMLSelectElement).value);
+    }, { signal });
 
     document.getElementById("tb-drawback-search")?.addEventListener("input", () => renderGeneralDrawbacks(), { signal });
     document.getElementById("tb-boon-search")?.addEventListener("input", () => renderBoons(), { signal });
@@ -1058,6 +1138,7 @@ const deferredAnchorTabs = {
       if (selBoons.length) params.set("b", selBoons.join(","));
       if (selCam) params.set("cam", selCam);
       const url = new URL(window.location.href);
+      for (const key of ["d", "sd", "b", "cam"]) url.searchParams.delete(key);
       for (const [k, v] of params) url.searchParams.set(k, v);
       url.hash = "builder";
       window.history.replaceState(window.history.state, "", url);
@@ -1078,15 +1159,45 @@ const deferredAnchorTabs = {
       return true;
     }
 
+    document.addEventListener(
+      "spheres:preferences-applied",
+      applyPreferencesChange,
+      { signal },
+    );
+    window.addEventListener(
+      "storage",
+      (event) => {
+        if (!event.key || event.key.startsWith("pref:")) {
+          applyPreferencesChange();
+        }
+      },
+      { signal },
+    );
+    const editionObserver = new MutationObserver(applyPreferencesChange);
+    editionObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-power-edition"],
+    });
+    signal.addEventListener("abort", () => editionObserver.disconnect(), {
+      once: true,
+    });
+
     // ── Init ──────────────────────────────────────────────
     loadFromUrl();
+    const initialRaw = getSelectedIds();
+    const initialPruned = pruneSelectionForStore(initialRaw, store);
+    const prunedOnInit =
+      initialPruned.drawbacks.length !== initialRaw.drawbacks.length ||
+      initialPruned.sphereDrawbacks.length !== initialRaw.sphereDrawbacks.length ||
+      initialPruned.boons.length !== initialRaw.boons.length;
+    selDrawbacks = initialPruned.drawbacks;
+    selSphereDrawbacks = initialPruned.sphereDrawbacks;
+    selBoons = initialPruned.boons;
 
     populateTraditionDropdown();
     populateSphereFilter();
     populateSavedDropdown();
-    renderGeneralDrawbacks();
-    renderSphereDrawbacks();
-    onUpdate(true, false);
+    onUpdate(true, prunedOnInit);
   }
 
   function initializeBuilderPage() {
