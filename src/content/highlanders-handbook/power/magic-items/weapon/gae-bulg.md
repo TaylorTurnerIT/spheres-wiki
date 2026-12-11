@@ -2,7 +2,6 @@
 id: "gae-bulg"
 name: "Gáe Bulg"
 category: "weapon"
-edition: "ultimate"
 slot: "none"
 price: "2360 gp"
 priceValue: 2360
