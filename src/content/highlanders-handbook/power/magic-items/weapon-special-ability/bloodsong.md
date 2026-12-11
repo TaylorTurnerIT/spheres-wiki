@@ -2,7 +2,6 @@
 id: "bloodsong"
 name: "Bloodsong"
 category: "weapon-special-ability"
-edition: "ultimate"
 price: "+1 bonus"
 casterLevel: "6th"
 aura: "moderate Mind"

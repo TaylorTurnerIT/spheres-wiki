@@ -8,8 +8,10 @@ import {
   classifyHeading,
   executeMigrationPlan,
   extractCitationKey,
+  extractHeadingPrice,
   extractMagicItemSummary,
   extractStatblock,
+  inferSectionSlot,
   normalizeItemName,
   parseArticleMarkdown,
   parsePriceValue,
@@ -18,6 +20,7 @@ import {
   slugifyItemName,
   VALID_CATEGORIES,
   WAVE2A_ARTICLES,
+  WAVE2B_ARTICLES,
 } from "../../scripts/migrate-magic-items.mjs";
 
 const tempDirs: string[] = [];
@@ -34,8 +37,9 @@ describe("migrate-magic-items registry alignment", () => {
     expect(VALID_CATEGORIES).toEqual(registrySlugs);
   });
 
-  it("declares exactly the 15 Wave 2A source articles", () => {
+  it("declares exactly the 15 Wave 2A and 9 Wave 2B source articles", () => {
     expect(WAVE2A_ARTICLES).toHaveLength(15);
+    expect(WAVE2B_ARTICLES).toHaveLength(9);
   });
 });
 
@@ -234,12 +238,13 @@ describe("slug/name normalization, citation routing, and disambiguation", () => 
     );
   });
 
-  it("routes mixed-edition [Key] citations with explicit ultimate edition and keeps CoP/TS/MCS in USoP", () => {
+  it("routes mixed-edition [Key] citations per edition, keeps shared High. HB items editionless, and keeps CoP/TS/MCS in USoP", () => {
     expect(extractCitationKey("Bloodsong [High. HB]")).toEqual({
       citationKey: "High. HB",
       titleWithoutCitation: "Bloodsong",
     });
 
+    // Shared verbatim-identical Highlanders items remain edition-neutral.
     expect(
       resolveItemIdentity(
         "Bloodsong [High. HB]",
@@ -250,7 +255,36 @@ describe("slug/name normalization, citation routing, and disambiguation", () => 
       id: "bloodsong",
       name: "Bloodsong",
       bookSlug: "highlanders-handbook",
-      edition: "ultimate",
+      edition: undefined,
+    });
+
+    // Edition-specific Highlanders and Abjurers citations inherit original in Wave 2B.
+    expect(
+      resolveItemIdentity(
+        "Sporran of Rations [High. HB]",
+        "marvelous-item",
+        "spheres-of-power",
+        "original",
+      ),
+    ).toMatchObject({
+      id: "sporran-of-rations",
+      name: "Sporran of Rations",
+      bookSlug: "highlanders-handbook",
+      edition: "original",
+    });
+
+    expect(
+      resolveItemIdentity(
+        "Saving Stone [Abj. HB]",
+        "compound",
+        "spheres-of-power",
+        "original",
+      ),
+    ).toMatchObject({
+      id: "saving-stone",
+      name: "Saving Stone",
+      bookSlug: "abjurers-handbook",
+      edition: "original",
     });
 
     expect(
@@ -521,5 +555,347 @@ describe("nested subsection retention, summary extraction, and idempotent trimmi
       articlesChanged: 0,
       errors: [],
     });
+  });
+});
+
+describe("Wave 2B Original Power statblocks, mixed depths, reuse, and intro preservation", () => {
+  it("parses Original special-ability bottom lines, standalone bold Cost, Scaling lines, and heading prices", () => {
+    expect(
+      extractStatblock(
+        "This armor resists projectiles.\n\nCraft Magic Arms and Armor, Protection sphere; Price +1 bonus",
+        { isSpecialAbility: true },
+      ),
+    ).toEqual({ price: "+1 bonus" });
+
+    expect(
+      extractStatblock(
+        "Wild magic buffer.\n\nFaint protection; CL 5th; Craft Magic Arms and Armor, Protection sphere; Cost +1,000 gp",
+        { isSpecialAbility: true },
+      ),
+    ).toEqual({
+      aura: "Faint protection",
+      casterLevel: "5th",
+      price: "+1,000 gp",
+      priceValue: 1000,
+    });
+
+    expect(
+      extractStatblock(
+        "Crackling storm blade.\n\nConstruction Requirements: Craft Magic Arms and Armor, Weather sphere, Lightning Lord; Cost +2,500 gp, CL: 5th",
+        { isSpecialAbility: true },
+      ),
+    ).toEqual({
+      price: "+2,500 gp",
+      priceValue: 2500,
+      casterLevel: "5th",
+    });
+
+    expect(
+      extractStatblock(
+        "Shadow attacks.\n\nModerate Illusion or Moderate Dark CL: 8th; Price: +2 bonus (melee weapon) or +3 bonus (ranged weapon or ammunition)",
+        { isSpecialAbility: true },
+      ),
+    ).toEqual({
+      aura: "Moderate Illusion or Moderate Dark",
+      casterLevel: "8th",
+      price:
+        "+2 bonus (melee weapon) or +3 bonus (ranged weapon or ammunition)",
+    });
+
+    expect(
+      extractStatblock(
+        "A dwarven warhammer.\n\n**Cost: 48,512 GP**\n\n**Construction Requirements**\nCraft Arms and Armor; **Cost** 24,256 GP",
+      ),
+    ).toEqual({
+      price: "48,512 GP",
+      priceValue: 48512,
+    });
+
+    expect(
+      extractStatblock(
+        "**Aura** faint Warp; **CL** 3rd;\n**Slot** Wrists; **Weight** 1 lbs.;\n**Scaling** Wonder; **Price** 3,600 gp",
+      ),
+    ).toEqual({
+      aura: "faint Warp",
+      casterLevel: "3rd",
+      slot: "Wrists",
+      weight: "1 lbs",
+      scaling: "Wonder",
+      price: "3,600 gp",
+      priceValue: 3600,
+    });
+
+    expect(extractHeadingPrice("Shaded (7,500 gp)")).toBe("7,500 gp");
+    expect(inferSectionSlot("Slotless")).toBe("none");
+    expect(inferSectionSlot("Neck Slot")).toBe("neck");
+    expect(inferSectionSlot("Major Artifacts")).toBeUndefined();
+  });
+
+  it("handles mixed heading depths, section tag inheritance, kept mundane armor, and heading prices", () => {
+    const md = [
+      "---",
+      'id: "apparatuses"',
+      'name: "Apparatuses"',
+      "tags: []",
+      "---",
+      "",
+      "General apparatus rules.",
+      "",
+      "##### Arcane Orrery",
+      "",
+      "**Aura** moderate Illusion; **CL** 10",
+      "**Slot** none; **Price** 10,000 gp; **Weight** 5",
+      "A small leather case.",
+      "",
+      "### Wiki Apparatuses",
+      "",
+      "Community apparatuses.",
+      "",
+      "##### Bangle of the Lamia",
+      "",
+      "**Price** 8,000 gp; **Slot** wrists; **CL** 2nd; **Aura** faint Alteration",
+      "A cursed bangle.",
+      "",
+      "#### Metamagic Apparatuses",
+      "",
+      "Metamagic apparatuses grant 3/day metamagic.",
+      "",
+      "##### Aligned Metamagic Apparatus",
+      "",
+      "**Slot** none; **Price** 10,000 gp (lesser), 20,000 gp (normal); **Weight** 5 lbs.",
+      "Choose an alignment component.",
+    ].join("\n");
+
+    const cfg = WAVE2B_ARTICLES.find((a) => a.sourceArticle === "apparatuses");
+    const parsed = parseArticleMarkdown(md, cfg);
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.items).toHaveLength(3);
+    expect(parsed.items[0]).toMatchObject({ id: "arcane-orrery", tags: [] });
+    expect(parsed.items[1]).toMatchObject({
+      id: "bangle-of-the-lamia",
+      tags: ["wiki-item"],
+    });
+    expect(parsed.items[2]).toMatchObject({
+      id: "aligned-metamagic-apparatus",
+      tags: ["wiki-item"],
+    });
+    expect(parsed.trimmedArticle).toContain("### Wiki Apparatuses");
+    expect(parsed.trimmedArticle).toContain("#### Metamagic Apparatuses");
+    expect(parsed.trimmedArticle).toContain(
+      "Metamagic apparatuses grant 3/day metamagic.",
+    );
+    expect(parsed.trimmedArticle).not.toContain("Aligned Metamagic Apparatus");
+  });
+
+  it("extracts Shaded (7,500 gp) price, keeps Dancing Scarves, and infers Major Artifact tags + slots", () => {
+    const armorMd = [
+      "---",
+      'id: "armor"',
+      'name: "Armor"',
+      "tags: []",
+      "---",
+      "",
+      "## New Armor",
+      "",
+      "##### Friendly Scarves",
+      "",
+      "**Aura** moderate enhancement; **CL** 6th; **Slot** armor; **Price** 18,300 gp",
+      "Animated scarves.",
+      "",
+      "###### Dancing Scarves",
+      "",
+      "Light Armor",
+      "**Cost** 150 GP; **Weight** 8 lbs.",
+      "Colorful scarves.",
+      "",
+      "## New Armor and Shield Properties",
+      "",
+      "##### Shaded (7,500 gp)",
+      "",
+      "A set of shaded armor lines the wearer in gloom.",
+    ].join("\n");
+
+    const armorCfg = WAVE2B_ARTICLES.find((a) => a.sourceArticle === "armor");
+    const armorParsed = parseArticleMarkdown(armorMd, armorCfg);
+    expect(armorParsed.errors).toEqual([]);
+    expect(armorParsed.items).toHaveLength(2);
+    expect(armorParsed.items[0].body).not.toContain("Dancing Scarves");
+    expect(armorParsed.items[1]).toMatchObject({
+      id: "shaded",
+      name: "Shaded",
+      category: "armor-special-ability",
+      tags: ["special-ability"],
+      statblock: { price: "7,500 gp", priceValue: 7500 },
+    });
+    expect(armorParsed.trimmedArticle).toContain("###### Dancing Scarves");
+
+    const marvelMd = [
+      "---",
+      'id: "marvelous-items"',
+      'name: "Marvelous Items"',
+      "tags: []",
+      "---",
+      "",
+      "## Slotless",
+      "",
+      "##### Menhir",
+      "",
+      "Standing stones.",
+      "",
+      "## Major Artifacts",
+      "",
+      "##### Divine Notebook",
+      "",
+      "**Aura** overwhelming Creation; **CL** 22",
+      "**Slot** none; **Weight** 8 lbs.",
+      "An artist's sketchbook.",
+    ].join("\n");
+
+    const marvelCfg = WAVE2B_ARTICLES.find(
+      (a) => a.sourceArticle === "marvelous-items",
+    );
+    const marvelParsed = parseArticleMarkdown(marvelMd, marvelCfg);
+    expect(marvelParsed.errors).toEqual([]);
+    expect(marvelParsed.items[0]).toMatchObject({
+      id: "menhir",
+      statblock: { slot: "none" },
+      tags: [],
+    });
+    expect(marvelParsed.items[1]).toMatchObject({
+      id: "divine-notebook",
+      tags: ["artifact", "major-artifact"],
+    });
+  });
+
+  it("preserves Card Sleeve Special Abilities intro and reuses shared Highlanders weapons across editions", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "magic-items-2b-"));
+    tempDirs.push(tmpRoot);
+
+    for (const [book, yaml] of [
+      ["card-casting-3-volatile-variance", 'title: "CC3"\n'],
+      ["ultimate-spheres-of-power", 'title: "USoP"\nedition: "ultimate"\n'],
+      ["spheres-of-power", 'title: "SoP"\nedition: "original"\n'],
+      ["highlanders-handbook", 'title: "Highlanders"\n'],
+    ]) {
+      fs.mkdirSync(path.join(tmpRoot, book, "power/articles"), {
+        recursive: true,
+      });
+      fs.writeFileSync(path.join(tmpRoot, book, "_book.yaml"), yaml);
+    }
+    fs.mkdirSync(path.join(tmpRoot, "__built-in__/tags"), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpRoot, "__built-in__/_book.yaml"),
+      'title: "Built-in"\n',
+    );
+    for (const tag of ["special-ability", "scaling", "wiki-item"]) {
+      fs.writeFileSync(
+        path.join(tmpRoot, `__built-in__/tags/${tag}.md`),
+        `---\nid: "${tag}"\nlabel: "${tag}"\npriority: 5\ndescription: "${tag}"\n---\n`,
+      );
+    }
+
+    fs.writeFileSync(
+      path.join(
+        tmpRoot,
+        "card-casting-3-volatile-variance/power/articles/card-sleeves.md",
+      ),
+      [
+        "---",
+        'id: "card-sleeves"',
+        'name: "Card Sleeves"',
+        "tags: []",
+        "---",
+        "",
+        "### Card Sleeve Special Abilities",
+        "",
+        "The following abilities may only be applied to card sleeves",
+        "",
+        "#### Cycling",
+        "",
+        "Play a sleeved card.",
+        "**Aura** moderate Mana; **CL** 6th; **Cost** +1 Bonus",
+      ].join("\n"),
+    );
+
+    fs.writeFileSync(
+      path.join(tmpRoot, "ultimate-spheres-of-power/power/articles/weapons.md"),
+      [
+        "---",
+        'id: "weapons"',
+        'name: "Weapons"',
+        "tags: []",
+        "---",
+        "",
+        "#### Eternal Blade [High. HB]",
+        "",
+        "**Price** 450 gp; **Slot** none; **CL** 3rd; **Aura** moderate Creation; **Scaling** prize",
+        "The life of a highlander’s sword.",
+      ].join("\n"),
+    );
+
+    fs.writeFileSync(
+      path.join(tmpRoot, "spheres-of-power/power/articles/weapons.md"),
+      [
+        "---",
+        'id: "weapons"',
+        'name: "Weapons"',
+        "tags: []",
+        "---",
+        "",
+        "## Weapons",
+        "",
+        "#### Eternal Blade [High. HB]",
+        "",
+        "**Price** 450 gp; **Slot** none; **CL** 3rd; **Aura** moderate Creation; **Scaling** prize",
+        "The life of a highlander's sword.",
+        "",
+        "## New Weapon Properties",
+        "",
+        "##### Arcing",
+        "",
+        "Bend ranged shots.",
+        "Faint transmutation; CL: 5th; Craft Magical Arms and Armor; Price: +1 Bonus",
+      ].join("\n"),
+    );
+
+    const configs = [
+      WAVE2A_ARTICLES.find((a) => a.sourceArticle === "card-sleeves"),
+      WAVE2A_ARTICLES.find((a) => a.sourceArticle === "weapons"),
+      WAVE2B_ARTICLES.find((a) => a.sourceArticle === "weapons"),
+    ];
+
+    const plan = buildMigrationPlan(configs, tmpRoot);
+    expect(plan.errors).toEqual([]);
+    const res = executeMigrationPlan(plan, { write: true });
+    expect(res.ok).toBe(true);
+
+    // Card sleeves intro is preserved.
+    const trimmedCardSleeves = fs.readFileSync(
+      path.join(
+        tmpRoot,
+        "card-casting-3-volatile-variance/power/articles/card-sleeves.md",
+      ),
+      "utf8",
+    );
+    expect(trimmedCardSleeves).toContain("### Card Sleeve Special Abilities");
+    expect(trimmedCardSleeves).toContain(
+      "The following abilities may only be applied to card sleeves",
+    );
+
+    // Eternal Blade is written once as edition-neutral and trimmed from Original weapons.md.
+    const eternalBlade = fs.readFileSync(
+      path.join(
+        tmpRoot,
+        "highlanders-handbook/power/magic-items/weapon/eternal-blade.md",
+      ),
+      "utf8",
+    );
+    expect(eternalBlade).not.toMatch(/^edition:/m);
+    const trimmedOrigWeapons = fs.readFileSync(
+      path.join(tmpRoot, "spheres-of-power/power/articles/weapons.md"),
+      "utf8",
+    );
+    expect(trimmedOrigWeapons).not.toContain("Eternal Blade");
+    expect(trimmedOrigWeapons).not.toContain("Arcing");
   });
 });

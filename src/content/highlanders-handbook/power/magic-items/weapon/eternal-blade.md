@@ -2,7 +2,6 @@
 id: "eternal-blade"
 name: "Eternal Blade"
 category: "weapon"
-edition: "ultimate"
 slot: "none"
 price: "450 gp"
 priceValue: 450

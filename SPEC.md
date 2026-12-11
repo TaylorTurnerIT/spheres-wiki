@@ -503,7 +503,7 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T131 | x | Apply native search facets before bounded result paging; expose complete counts and all matches (#38) | V90,V88,I.pagefind |
 | T132 | x | Fix raw Wikidot tables (#40), split GFM tables (#21), leftover Wikidot markup (`//`, `^^`, `__`, `[[[`), and enforce body-markup guardrails in `scripts/validate.mjs` | V34,I.build |
 | T133 | x | Fix deferred tab race (#42), bounded tag-detail chunking (#18), non-2xx lazy-fetch handling/retry (#23), mobile source-title wrapping (#43), Might banner glow (#19), store eyebrow headings (#20), base-path 404 page (#48), Astro concurrency/incrementalBuild conflict (#54), and doc reconciliation (#50) | V25,V77,V81,I.pages,I.build |
-| T134 | ~ | Magic item entry type, `/magic-items/` catalog, detail pages, rules-article item lists, and search/tag wiring. Code and fixture tests are complete; no magic item content exists yet | V65,V69,V74,V89,I.content,I.pages |
+| T134 | x | Magic item entry type, `/magic-items/` catalog, detail pages, rules-article item lists, search/tag wiring, and 1,116 live magic items migrated across Ultimate, Original, Might, and shared supplements (Wave 1, Wave 2A, Wave 2B) | V65,V69,V74,V89,I.content,I.pages |
 
 **Recommended build order:**
 Audit remediation batch: T113→T114→T115→T116→T117→T118→T119→T120→T121→T122→T123→T124. The legacy content-parity backlog below remains independent and is not silently marked complete by this audit batch.
