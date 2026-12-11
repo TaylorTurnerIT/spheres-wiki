@@ -24,7 +24,7 @@ import {
 
 type BuilderMaps = Pick<
   ResolvedMaps,
-  "drawbackMap" | "boonMap" | "traditionMap" | "bookMetaMap"
+  "drawbackMap" | "boonMap" | "traditionMap" | "sphereMap" | "bookMetaMap"
 >;
 
 type RawCollectionEntry = { body?: string };
@@ -202,17 +202,21 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
     allPowerBoons.map((entry) => [entry.id, entry.name]),
   );
   const incompatibleNameMap = new Map([...boonNameMap, ...drawbackNameMap]);
+  const powerSpheres = powerEntries(sphereMap.values());
+  const sphereById = new Map(powerSpheres.map((entry) => [entry.id, entry]));
   const sphereNameMap = new Map(
-    [...sphereMap.values()]
-      .filter((entry) => entry.system === "power")
-      .map((entry) => [entry.id, entry.name]),
+    powerSpheres.map((entry) => [entry.id, entry.name]),
   );
   const resolveSphereName = (
     sphereId: string | undefined,
     canonical?: string,
   ): string => {
     if (!sphereId) return "Other";
-    const normalized = canonicalSphereId(sphereId, canonical);
+    const sphere = sphereById.get(sphereId);
+    const normalized = canonicalSphereId(
+      sphere?.id ?? sphereId,
+      canonical ?? sphere?.canonicalId,
+    );
     return (
       sphereNameMap.get(sphereId) ?? sphereNameMap.get(normalized) ?? normalized
     );
@@ -414,6 +418,9 @@ async function buildCastingTraditionBuilderStore(
   const drawbacks = powerEntries(maps.drawbackMap.values());
   const boons = powerEntries(maps.boonMap.values());
   const traditions = powerEntries(maps.traditionMap.values());
+  const sphereById = new Map(
+    powerEntries(maps.sphereMap.values()).map((entry) => [entry.id, entry]),
+  );
   const allDrawbacks = drawbacks.filter(
     (entry) =>
       entry.drawbackKind === "general" ||
@@ -427,7 +434,12 @@ async function buildCastingTraditionBuilderStore(
 
   return {
     drawbacks: allDrawbacks.map((entry, index) =>
-      serializeDrawback(entry, drawbackBodies[index] ?? "", maps.bookMetaMap),
+      serializeDrawback(
+        entry,
+        drawbackBodies[index] ?? "",
+        maps.bookMetaMap,
+        sphereById,
+      ),
     ),
     boons: boons.map((entry, index) =>
       serializeBoon(entry, boonBodies[index] ?? "", maps.bookMetaMap),

@@ -642,4 +642,222 @@ describe("assignSystemUniqueIds", () => {
     ]);
     expect(ultTradition.boons).toEqual([{ id: "overcharge" }]);
   });
+
+  it("rewrites rules[].when, choices[].options[].{grants,requires}, and ref.sourceBook hints immutably", () => {
+    type RichEntry = {
+      type: string;
+      id: string;
+      system?: string;
+      edition?: "ultimate" | "original";
+      drawbacks?: Array<{ id: string; sourceBook?: string }>;
+      rules?: Array<{ op: string; value?: number; when?: unknown }>;
+      choices?: Array<{
+        id: string;
+        label: string;
+        selector?: string;
+        options: Array<{
+          id: string;
+          label: string;
+          grants?: Array<{ id: string; kind?: string; sourceBook?: string }>;
+          requires?: unknown;
+        }>;
+      }>;
+    };
+
+    const originalRules = [
+      {
+        op: "add-drawback-value",
+        value: 1,
+        when: {
+          all: [{ drawback: "draining-casting" }, { choice: "keep-leaf" }],
+        },
+      },
+      { op: "export-note" },
+    ];
+    const originalChoices = [
+      {
+        id: "boon-pick",
+        label: "Pick a boon",
+        selector: "boon",
+        options: [
+          {
+            id: "opt-overcharge",
+            label: "Overcharge",
+            grants: [{ id: "overcharge", kind: "boon" }],
+            requires: { drawback: "draining-casting" },
+          },
+          { id: "opt-plain", label: "Plain" },
+        ],
+      },
+    ];
+
+    const assigned = assignSystemUniqueIds<RichEntry>([
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 0,
+        edition: "ultimate",
+        entry: { type: "drawback", id: "draining-casting", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-akasha",
+        sourceBookTitle: "Spheres of Akasha",
+        publishedDate: "2020-01-01",
+        sourceIndex: 0,
+        entry: { type: "drawback", id: "draining-casting", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 0,
+        edition: "original",
+        entry: {
+          type: "drawback",
+          id: "draining-casting",
+          system: "power",
+          rules: originalRules,
+          choices: originalChoices,
+        },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 1,
+        edition: "ultimate",
+        entry: { type: "boon", id: "overcharge", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 1,
+        edition: "original",
+        entry: {
+          type: "boon",
+          id: "overcharge",
+          system: "power",
+          rules: [
+            {
+              op: "export-note",
+              when: { boon: "overcharge" },
+            },
+          ],
+          choices: [
+            {
+              id: "drawback-grant",
+              label: "Grant drawback",
+              options: [
+                {
+                  id: "opt-akasha",
+                  label: "Akasha Draining",
+                  grants: [
+                    {
+                      id: "draining-casting",
+                      kind: "drawback",
+                      sourceBook: "spheres-of-akasha",
+                    },
+                  ],
+                  requires: { boon: "overcharge" },
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 2,
+        edition: "ultimate",
+        entry: {
+          type: "tradition",
+          id: "akasha-caster",
+          system: "power",
+          drawbacks: [
+            { id: "draining-casting", sourceBook: "spheres-of-akasha" },
+          ],
+        },
+      },
+    ]);
+
+    const findEntry = (book: string, type: string, originalId: string) => {
+      const found = assigned.find(
+        (r) =>
+          r.sourceBook === book &&
+          r.entry.type === type &&
+          r.originalId === originalId,
+      );
+      if (!found) throw new Error(`Missing ${book}:${type}:${originalId}`);
+      return found.entry;
+    };
+
+    const origDrawback = findEntry(
+      "spheres-of-power",
+      "drawback",
+      "draining-casting",
+    );
+    expect(origDrawback.rules).toEqual([
+      {
+        op: "add-drawback-value",
+        value: 1,
+        when: {
+          all: [{ drawback: "draining-casting-sop" }, { choice: "keep-leaf" }],
+        },
+      },
+      { op: "export-note" },
+    ]);
+    expect(origDrawback.choices).toEqual([
+      {
+        id: "boon-pick",
+        label: "Pick a boon",
+        selector: "boon",
+        options: [
+          {
+            id: "opt-overcharge",
+            label: "Overcharge",
+            grants: [{ id: "overcharge-sop", kind: "boon" }],
+            requires: { drawback: "draining-casting-sop" },
+          },
+          { id: "opt-plain", label: "Plain" },
+        ],
+      },
+    ]);
+    // Input objects remain unmutated
+    expect(originalRules[0].when).toEqual({
+      all: [{ drawback: "draining-casting" }, { choice: "keep-leaf" }],
+    });
+    expect(originalChoices[0].options[0].grants).toEqual([
+      { id: "overcharge", kind: "boon" },
+    ]);
+
+    const origBoon = findEntry("spheres-of-power", "boon", "overcharge");
+    expect(origBoon.rules).toEqual([
+      { op: "export-note", when: { boon: "overcharge-sop" } },
+    ]);
+    expect(origBoon.choices?.[0].options[0]).toEqual({
+      id: "opt-akasha",
+      label: "Akasha Draining",
+      grants: [
+        {
+          id: "draining-casting-soa",
+          kind: "drawback",
+          sourceBook: "spheres-of-akasha",
+        },
+      ],
+      requires: { boon: "overcharge-sop" },
+    });
+
+    const akashaTradition = findEntry(
+      "ultimate-spheres-of-power",
+      "tradition",
+      "akasha-caster",
+    );
+    expect(akashaTradition.drawbacks).toEqual([
+      { id: "draining-casting-soa", sourceBook: "spheres-of-akasha" },
+    ]);
+  });
 });

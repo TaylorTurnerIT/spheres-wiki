@@ -769,9 +769,17 @@ const deferredAnchorTabs = {
         cam: t.cam as any,
       };
       const loaded = selectionFromTradition(synthEntry as any, getTraditionData() as any);
-      selDrawbacks = loaded.drawbacks.map((r: any) => r.id);
-      selSphereDrawbacks = (loaded.sphereDrawbacks ?? []).map((r: any) => r.id);
-      selBoons = loaded.boons.map((r: any) => r.id);
+      const pruned = pruneSelectionForStore(
+        {
+          drawbacks: loaded.drawbacks.map((r: any) => r.id),
+          sphereDrawbacks: (loaded.sphereDrawbacks ?? []).map((r: any) => r.id),
+          boons: loaded.boons.map((r: any) => r.id),
+        },
+        store,
+      );
+      selDrawbacks = pruned.drawbacks;
+      selSphereDrawbacks = pruned.sphereDrawbacks;
+      selBoons = pruned.boons;
       selCam = loaded.cam;
       camOverride = false;
       manualGDV = 0;
@@ -873,9 +881,19 @@ const deferredAnchorTabs = {
       const saved = loadSavedTraditions();
       const record = saved.find((s: any) => s.id === id);
       if (!record) return;
-      selDrawbacks = record.drawbacks ?? [];
-      selSphereDrawbacks = record.sphereDrawbacks ?? [];
-      selBoons = record.boons ?? [];
+      const pruned = pruneSelectionForStore(
+        {
+          drawbacks: Array.isArray(record.drawbacks) ? record.drawbacks : [],
+          sphereDrawbacks: Array.isArray(record.sphereDrawbacks)
+            ? record.sphereDrawbacks
+            : [],
+          boons: Array.isArray(record.boons) ? record.boons : [],
+        },
+        store,
+      );
+      selDrawbacks = pruned.drawbacks;
+      selSphereDrawbacks = pruned.sphereDrawbacks;
+      selBoons = pruned.boons;
       selCam = record.cam;
       camOverride = record.camOverride ?? false;
       manualGDV = record.manualGDV ?? 0;
@@ -941,7 +959,22 @@ const deferredAnchorTabs = {
                 existingIds.delete(trad.id);
               }
             }
-            existing.push(trad);
+            const pruned = pruneSelectionForStore(
+              {
+                drawbacks: Array.isArray(trad.drawbacks) ? trad.drawbacks : [],
+                sphereDrawbacks: Array.isArray(trad.sphereDrawbacks)
+                  ? trad.sphereDrawbacks
+                  : [],
+                boons: Array.isArray(trad.boons) ? trad.boons : [],
+              },
+              store,
+            );
+            existing.push({
+              ...trad,
+              drawbacks: pruned.drawbacks,
+              sphereDrawbacks: pruned.sphereDrawbacks,
+              boons: pruned.boons,
+            });
           }
           try { localStorage.setItem(SAVED_KEY, JSON.stringify(existing)); saveStatus = "Imported"; } catch { saveStatus = "Import failed"; }
           updateSaveStatus();
@@ -1151,7 +1184,12 @@ const deferredAnchorTabs = {
 
     // ── Init ──────────────────────────────────────────────
     loadFromUrl();
-    const initialPruned = pruneSelectionForStore(getSelectedIds(), store);
+    const initialRaw = getSelectedIds();
+    const initialPruned = pruneSelectionForStore(initialRaw, store);
+    const prunedOnInit =
+      initialPruned.drawbacks.length !== initialRaw.drawbacks.length ||
+      initialPruned.sphereDrawbacks.length !== initialRaw.sphereDrawbacks.length ||
+      initialPruned.boons.length !== initialRaw.boons.length;
     selDrawbacks = initialPruned.drawbacks;
     selSphereDrawbacks = initialPruned.sphereDrawbacks;
     selBoons = initialPruned.boons;
@@ -1159,7 +1197,7 @@ const deferredAnchorTabs = {
     populateTraditionDropdown();
     populateSphereFilter();
     populateSavedDropdown();
-    onUpdate(true, false);
+    onUpdate(true, prunedOnInit);
   }
 
   function initializeBuilderPage() {
