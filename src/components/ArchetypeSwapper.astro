@@ -26,7 +26,7 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
     <label for="archetype-select" class="archetypes-selector-label">Archetypes:</label>
     <select id="archetype-select" class="ts-hidden-select" multiple autocomplete="off">
       {options.map(opt => (
-        <option value={opt.id} data-name={opt.name} data-desc={opt.desc} data-pref-system={opt.prefSystem} data-pref-provenance={opt.provenance}>{opt.name}</option>
+        <option value={opt.id} data-name={opt.name} data-desc={opt.desc} data-opt-pref-system={opt.prefSystem} data-opt-pref-provenance={opt.provenance}>{opt.name}</option>
       ))}
     </select>
   </div>
@@ -85,8 +85,8 @@ function snapshotSelectOptions(
     text: opt.textContent ?? opt.dataset.name ?? opt.value,
     name: opt.dataset.name ?? opt.textContent ?? opt.value,
     desc: opt.dataset.desc ?? '',
-    prefSystem: opt.dataset.prefSystem,
-    prefProvenance: opt.dataset.prefProvenance,
+    prefSystem: opt.dataset.optPrefSystem,
+    prefProvenance: opt.dataset.optPrefProvenance,
     order: idx + 1,
   }));
 }
@@ -696,16 +696,18 @@ document.addEventListener('astro:page-load', () => {
       syncVisibleOptions(readPreferences());
     };
     document.addEventListener('spheres:preferences-applied', onPreferencesChanged, { signal });
-    document.addEventListener('content-preferences-changed', onPreferencesChanged, { signal });
 
     const urlParams = new URLSearchParams(window.location.search);
     const initialArchetypes = urlParams.get('archetypes');
     if (initialArchetypes && activeTomSelect) {
-      const activeIds = initialArchetypes
-        .split(',')
-        .filter((id) => id && Object.prototype.hasOwnProperty.call(activeTomSelect.options, id));
+      const requestedIds = initialArchetypes.split(',').filter(Boolean);
+      const activeIds = requestedIds.filter((id) =>
+        Object.prototype.hasOwnProperty.call(activeTomSelect.options, id),
+      );
       if (activeIds.length > 0) {
         activeTomSelect.setValue(activeIds);
+      } else if (requestedIds.length > 0) {
+        syncArchetypeUrlParam([], true);
       }
     }
   }

@@ -87,4 +87,20 @@ describe("preferencesDomClient", () => {
       thirdParty: true,
     });
   });
+
+  it("ignores native select options that use data-opt-pref-* attributes", () => {
+    document.body.innerHTML = `
+      <select id="archetype-select" multiple>
+        <option value="orig-arc" data-opt-pref-system="power" data-opt-pref-provenance="pub:drop-dead-studios edition:original">Original</option>
+        <option value="ult-arc" data-opt-pref-system="power" data-opt-pref-provenance="pub:drop-dead-studios edition:ultimate">Ultimate</option>
+      </select>
+    `;
+    const hideDds: ContentPreferences = {
+      ...buildDefaultPreferences(),
+      hiddenPublishers: ["drop-dead-studios"],
+    };
+    expect(applyDomPreferenceFilters(hideDds)).toBe(0);
+    const options = Array.from(document.querySelectorAll("option"));
+    expect(options.every((opt) => !opt.hidden)).toBe(true);
+  });
 });

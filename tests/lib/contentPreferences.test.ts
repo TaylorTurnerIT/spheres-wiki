@@ -206,6 +206,76 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     ).toBe("pub:drop-dead-studios edition:ultimate");
   });
 
+  it("keeps same-edition class archetype options visible in the opposite edition while filtering cross-edition and editionless-owner options", () => {
+    const usop = {
+      slug: "ultimate-spheres-of-power",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2019-12-12",
+      edition: "ultimate" as const,
+    };
+    const origSop = {
+      slug: "spheres-of-power",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2014-09-01",
+      edition: "original" as const,
+    };
+    const ultimateMode = buildDefaultPreferences();
+    const originalMode = { ...ultimateMode, powerEdition: "original" as const };
+
+    // Same-edition archetype/ACF on a direct-linked Original class stays visible in Ultimate mode
+    const origOnOrig = classifyChildCardProvenance(
+      origSop,
+      undefined,
+      "power",
+      "original",
+    );
+    expect(origOnOrig).toBe("pub:drop-dead-studios");
+    expect(
+      isEntryVisibleForPreferences("power", origOnOrig, ultimateMode),
+    ).toBe(true);
+
+    // Cross-edition archetype on an Ultimate class keeps its edition token and filters out in Ultimate mode
+    const origOnUlt = classifyChildCardProvenance(
+      origSop,
+      undefined,
+      "power",
+      "ultimate",
+    );
+    expect(origOnUlt).toBe("pub:drop-dead-studios edition:original");
+    expect(isEntryVisibleForPreferences("power", origOnUlt, ultimateMode)).toBe(
+      false,
+    );
+    expect(isEntryVisibleForPreferences("power", origOnUlt, originalMode)).toBe(
+      true,
+    );
+
+    // Editionless owner (e.g. PF1e base class) keeps edition tokens on both Ultimate and Original options
+    const ultOnNeutral = classifyChildCardProvenance(
+      usop,
+      undefined,
+      "power",
+      undefined,
+    );
+    const origOnNeutral = classifyChildCardProvenance(
+      origSop,
+      undefined,
+      "power",
+      undefined,
+    );
+    expect(
+      isEntryVisibleForPreferences("power", ultOnNeutral, ultimateMode),
+    ).toBe(true);
+    expect(
+      isEntryVisibleForPreferences("power", ultOnNeutral, originalMode),
+    ).toBe(false);
+    expect(
+      isEntryVisibleForPreferences("power", origOnNeutral, ultimateMode),
+    ).toBe(false);
+    expect(
+      isEntryVisibleForPreferences("power", origOnNeutral, originalMode),
+    ).toBe(true);
+  });
+
   it("enforces publisher, april-fools, and edition preferences while keeping core entries visible", () => {
     const defaults = buildDefaultPreferences();
     expect(hasActivePreferenceExclusions(defaults)).toBe(false);
