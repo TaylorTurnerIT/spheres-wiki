@@ -225,15 +225,35 @@ export function serializeTradition(
 
 // ── Filtering ───────────────────────────────────────────────────────────────
 
-function traditionReferencesAvailable(
+type FilterIdSets = {
+  rawDrawbackIds: Set<string>;
+  rawBoonIds: Set<string>;
+  visibleDrawbackIds: Set<string>;
+  visibleBoonIds: Set<string>;
+};
+
+function isRefAllowed(
+  id: string,
+  rawIds: Set<string>,
+  visibleIds: Set<string>,
+): boolean {
+  return !rawIds.has(id) || visibleIds.has(id);
+}
+
+function traditionHasNoHiddenReferences(
   tradition: ClientTradition,
-  drawbackIds: Set<string>,
-  boonIds: Set<string>,
+  ids: FilterIdSets,
 ): boolean {
   return (
-    tradition.drawbacks.every((ref) => drawbackIds.has(ref.id)) &&
-    tradition.sphereDrawbacks.every((ref) => drawbackIds.has(ref.id)) &&
-    tradition.boons.every((ref) => boonIds.has(ref.id))
+    tradition.drawbacks.every((ref) =>
+      isRefAllowed(ref.id, ids.rawDrawbackIds, ids.visibleDrawbackIds),
+    ) &&
+    tradition.sphereDrawbacks.every((ref) =>
+      isRefAllowed(ref.id, ids.rawDrawbackIds, ids.visibleDrawbackIds),
+    ) &&
+    tradition.boons.every((ref) =>
+      isRefAllowed(ref.id, ids.rawBoonIds, ids.visibleBoonIds),
+    )
   );
 }
 
@@ -245,12 +265,15 @@ export function filterBuilderStoreForPreferences(
     isEntryVisibleForPreferences("power", entry.provenance, prefs);
   const drawbacks = rawStore.drawbacks.filter(isVisible);
   const boons = rawStore.boons.filter(isVisible);
-  const drawbackIds = new Set(drawbacks.map((d) => d.id));
-  const boonIds = new Set(boons.map((b) => b.id));
+  const idSets: FilterIdSets = {
+    rawDrawbackIds: new Set(rawStore.drawbacks.map((d) => d.id)),
+    rawBoonIds: new Set(rawStore.boons.map((b) => b.id)),
+    visibleDrawbackIds: new Set(drawbacks.map((d) => d.id)),
+    visibleBoonIds: new Set(boons.map((b) => b.id)),
+  };
   const traditions = rawStore.traditions.filter(
     (tradition) =>
-      isVisible(tradition) &&
-      traditionReferencesAvailable(tradition, drawbackIds, boonIds),
+      isVisible(tradition) && traditionHasNoHiddenReferences(tradition, idSets),
   );
   return { drawbacks, boons, traditions };
 }
