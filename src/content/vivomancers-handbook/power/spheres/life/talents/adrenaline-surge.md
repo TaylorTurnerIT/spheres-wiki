@@ -1,0 +1,16 @@
+---
+id: "adrenaline-surge"
+name: "Adrenaline Surge"
+tier: basic
+tags: []
+---
+
+When you use a Life sphere talent or ability on an ally other than yourself, you may spend one spell point to also give them an adrenaline surge. The ally may do one of the following as an immediate action:
+
+- make an attack at their highest base attack bonus
+- move their speed, drawing attacks of opportunity normally
+- make an Escape Artist check with a bonus equal to your caster level
+- draw, pick up, or ready a weapon or shield
+- stand up from prone
+
+You may use this ability to surge multiple allies (other than yourself) at a time when you perform a Life sphere ability that affects multiple allies by spending a second spell point. Surges are resolved in initiative order.
