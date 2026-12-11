@@ -1,0 +1,8 @@
+---
+id: "water-warrior"
+name: "Water Warrior"
+className: "elementalist"
+tags: []
+---
+
+The Water Warrior loses some of the Elementalist's versatility to focus on the use of Frost Blasts from the [Destruction](@power:sphere:destruction) sphere and the Water package from the [Nature](@power:sphere:nature) sphere.

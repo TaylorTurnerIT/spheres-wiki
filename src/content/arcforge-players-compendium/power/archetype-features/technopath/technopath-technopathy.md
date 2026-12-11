@@ -1,6 +1,7 @@
 ---
 id: "technopath-technopathy"
 name: "Technopathy"
+edition: "ultimate"
 level: 1
 tags: ["supernatural"]
 replaces:
