@@ -860,4 +860,427 @@ describe("assignSystemUniqueIds", () => {
       { id: "draining-casting-soa", sourceBook: "spheres-of-akasha" },
     ]);
   });
+
+  it("rewrites class, class-feature, class-trait, archetype, and archetype-feature relationships by edition immutably", () => {
+    type ClassArchEntry = {
+      type: string;
+      id: string;
+      canonicalId?: string;
+      system?: string;
+      edition?: "ultimate" | "original";
+      className?: string;
+      featureId?: string;
+      spheres?: string[];
+      archetypeId?: string;
+      replaces?: string[];
+      alters?: string[];
+      isAlternateClassFeature?: boolean;
+    };
+
+    const origArchSpheres = ["alteration", "nature"];
+    const origReplaces = ["shifter-bestial-trait"];
+    const origAlters = ["shifter-shapeshift"];
+    const origAcfReplaces = ["shifter-bestial-trait"];
+
+    const assigned = assignSystemUniqueIds<ClassArchEntry>([
+      // Spheres (both editions + edition-neutral)
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 0,
+        edition: "ultimate",
+        entry: { type: "sphere", id: "alteration", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 0,
+        edition: "original",
+        entry: { type: "sphere", id: "alteration", system: "power" },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 1,
+        edition: "ultimate",
+        entry: { type: "sphere", id: "nature", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 1,
+        edition: "original",
+        entry: { type: "sphere", id: "nature", system: "power" },
+      },
+      // Classes
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 2,
+        edition: "ultimate",
+        entry: { type: "class", id: "shifter", system: "power" },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 2,
+        edition: "original",
+        entry: { type: "class", id: "shifter", system: "power" },
+      },
+      // Class features
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 3,
+        edition: "ultimate",
+        entry: {
+          type: "class-feature",
+          id: "shifter-bestial-trait",
+          system: "power",
+          className: "shifter",
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 3,
+        edition: "original",
+        entry: {
+          type: "class-feature",
+          id: "shifter-bestial-trait",
+          system: "power",
+          className: "shifter",
+        },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 4,
+        edition: "ultimate",
+        entry: {
+          type: "class-feature",
+          id: "shifter-shapeshift",
+          system: "power",
+          className: "shifter",
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 4,
+        edition: "original",
+        entry: {
+          type: "class-feature",
+          id: "shifter-shapeshift",
+          system: "power",
+          className: "shifter",
+        },
+      },
+      // Class traits
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 5,
+        edition: "ultimate",
+        entry: {
+          type: "class-trait",
+          id: "shifter-accommodating-form",
+          system: "power",
+          className: "shifter",
+          featureId: "shifter-bestial-trait",
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 5,
+        edition: "original",
+        entry: {
+          type: "class-trait",
+          id: "shifter-accommodating-form",
+          system: "power",
+          className: "shifter",
+          featureId: "shifter-bestial-trait",
+        },
+      },
+      // Archetypes
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 6,
+        edition: "ultimate",
+        entry: {
+          type: "archetype",
+          id: "protean",
+          system: "power",
+          className: "shifter",
+          spheres: ["alteration", "nature"],
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 6,
+        edition: "original",
+        entry: {
+          type: "archetype",
+          id: "protean",
+          system: "power",
+          className: "shifter",
+          spheres: origArchSpheres,
+        },
+      },
+      // Archetype features
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 7,
+        edition: "ultimate",
+        entry: {
+          type: "archetype-feature",
+          id: "protean-breadth-of-form",
+          system: "power",
+          archetypeId: "protean",
+          replaces: ["shifter-bestial-trait"],
+          alters: ["shifter-shapeshift"],
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 7,
+        edition: "original",
+        entry: {
+          type: "archetype-feature",
+          id: "protean-breadth-of-form",
+          system: "power",
+          archetypeId: "protean",
+          replaces: origReplaces,
+          alters: origAlters,
+        },
+      },
+      // Alternate Class Features (virtual <class>-alternate-class-features archetypeId)
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 8,
+        edition: "ultimate",
+        entry: {
+          type: "archetype-feature",
+          id: "shifter-feral-shift",
+          system: "power",
+          archetypeId: "shifter-alternate-class-features",
+          isAlternateClassFeature: true,
+          replaces: ["shifter-bestial-trait"],
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 8,
+        edition: "original",
+        entry: {
+          type: "archetype-feature",
+          id: "shifter-feral-shift",
+          system: "power",
+          archetypeId: "shifter-alternate-class-features",
+          isAlternateClassFeature: true,
+          replaces: origAcfReplaces,
+        },
+      },
+    ]);
+
+    const findEntry = (book: string, type: string, originalId: string) => {
+      const found = assigned.find(
+        (r) =>
+          r.sourceBook === book &&
+          r.entry.type === type &&
+          r.originalId === originalId,
+      );
+      if (!found) throw new Error(`Missing ${book}:${type}:${originalId}`);
+      return found.entry;
+    };
+
+    const ultFeature = findEntry(
+      "ultimate-spheres-of-power",
+      "class-feature",
+      "shifter-bestial-trait",
+    );
+    expect(ultFeature.id).toBe("shifter-bestial-trait");
+    expect(ultFeature.className).toBe("shifter");
+
+    const origFeature = findEntry(
+      "spheres-of-power",
+      "class-feature",
+      "shifter-bestial-trait",
+    );
+    expect(origFeature.id).toBe("shifter-bestial-trait-sop");
+    expect(origFeature.className).toBe("shifter-sop");
+
+    const origTrait = findEntry(
+      "spheres-of-power",
+      "class-trait",
+      "shifter-accommodating-form",
+    );
+    expect(origTrait.id).toBe("shifter-accommodating-form-sop");
+    expect(origTrait.canonicalId).toBe("shifter-accommodating-form");
+    expect(origTrait.className).toBe("shifter-sop");
+    expect(origTrait.featureId).toBe("shifter-bestial-trait-sop");
+
+    const ultArch = findEntry(
+      "ultimate-spheres-of-power",
+      "archetype",
+      "protean",
+    );
+    expect(ultArch.id).toBe("protean");
+    expect(ultArch.canonicalId).toBeUndefined();
+    expect(ultArch.className).toBe("shifter");
+    expect(ultArch.spheres).toEqual(["alteration", "nature"]);
+
+    const origArch = findEntry("spheres-of-power", "archetype", "protean");
+    expect(origArch.id).toBe("protean-sop");
+    expect(origArch.canonicalId).toBe("protean");
+    expect(origArch.className).toBe("shifter-sop");
+    expect(origArch.spheres).toEqual(["alteration-sop", "nature-sop"]);
+
+    const ultArchFeature = findEntry(
+      "ultimate-spheres-of-power",
+      "archetype-feature",
+      "protean-breadth-of-form",
+    );
+    expect(ultArchFeature.archetypeId).toBe("protean");
+    expect(ultArchFeature.replaces).toEqual(["shifter-bestial-trait"]);
+    expect(ultArchFeature.alters).toEqual(["shifter-shapeshift"]);
+
+    const origArchFeature = findEntry(
+      "spheres-of-power",
+      "archetype-feature",
+      "protean-breadth-of-form",
+    );
+    expect(origArchFeature.id).toBe("protean-breadth-of-form-sop");
+    expect(origArchFeature.archetypeId).toBe("protean-sop");
+    expect(origArchFeature.replaces).toEqual(["shifter-bestial-trait-sop"]);
+    expect(origArchFeature.alters).toEqual(["shifter-shapeshift-sop"]);
+
+    const ultAcf = findEntry(
+      "ultimate-spheres-of-power",
+      "archetype-feature",
+      "shifter-feral-shift",
+    );
+    expect(ultAcf.archetypeId).toBe("shifter-alternate-class-features");
+    expect(ultAcf.replaces).toEqual(["shifter-bestial-trait"]);
+
+    const origAcf = findEntry(
+      "spheres-of-power",
+      "archetype-feature",
+      "shifter-feral-shift",
+    );
+    expect(origAcf.id).toBe("shifter-feral-shift-sop");
+    expect(origAcf.archetypeId).toBe("shifter-sop-alternate-class-features");
+    expect(origAcf.replaces).toEqual(["shifter-bestial-trait-sop"]);
+
+    // Input arrays remain unmutated
+    expect(origArchSpheres).toEqual(["alteration", "nature"]);
+    expect(origReplaces).toEqual(["shifter-bestial-trait"]);
+    expect(origAlters).toEqual(["shifter-shapeshift"]);
+    expect(origAcfReplaces).toEqual(["shifter-bestial-trait"]);
+  });
+
+  it("preserves PF1e base-class archetype replaces/alters unchanged when targets are not power class-features", () => {
+    type Pf1eArchEntry = {
+      type: string;
+      id: string;
+      system?: string;
+      edition?: "ultimate" | "original";
+      className?: string;
+      archetypeId?: string;
+      replaces?: string[];
+      alters?: string[];
+    };
+
+    const assigned = assignSystemUniqueIds<Pf1eArchEntry>([
+      {
+        sourceBook: "pf1e-core",
+        sourceBookTitle: "PF1e Core",
+        publishedDate: "2009-08-01",
+        sourceIndex: 0,
+        entry: { type: "class", id: "wizard", system: "pf1e" },
+      },
+      {
+        sourceBook: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2019-12-12",
+        sourceIndex: 0,
+        edition: "ultimate",
+        entry: {
+          type: "archetype",
+          id: "spheres-wizard",
+          system: "power",
+          className: "wizard",
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 0,
+        edition: "original",
+        entry: {
+          type: "archetype",
+          id: "spheres-wizard",
+          system: "power",
+          className: "wizard",
+        },
+      },
+      {
+        sourceBook: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        sourceIndex: 1,
+        edition: "original",
+        entry: {
+          type: "archetype-feature",
+          id: "spheres-wizard-casting",
+          system: "power",
+          archetypeId: "spheres-wizard",
+          replaces: ["spells", "cantrips"],
+          alters: ["arcane-school"],
+        },
+      },
+    ]);
+
+    const origArch = assigned.find(
+      (r) =>
+        r.sourceBook === "spheres-of-power" && r.entry.type === "archetype",
+    )?.entry;
+    expect(origArch?.id).toBe("spheres-wizard-sop");
+    expect(origArch?.className).toBe("wizard");
+
+    const origFeature = assigned.find(
+      (r) =>
+        r.sourceBook === "spheres-of-power" &&
+        r.entry.type === "archetype-feature",
+    )?.entry;
+    expect(origFeature?.archetypeId).toBe("spheres-wizard-sop");
+    expect(origFeature?.replaces).toEqual(["spells", "cantrips"]);
+    expect(origFeature?.alters).toEqual(["arcane-school"]);
+  });
 });
