@@ -1,0 +1,43 @@
+---
+/**
+ * Ultimate ↔ Original switcher for a page that exists in both Power editions
+ * (rules articles and magic items). Styles live in global.css.
+ */
+import type { ArticleEditionCounterpart } from "@/lib/articleRoutes";
+import type { PowerEdition } from "@/lib/types";
+import { url } from "@/lib/url";
+
+interface Props {
+  /** Edition of the page being viewed */
+  current: PowerEdition;
+  counterpart: ArticleEditionCounterpart;
+  /** Accessible name of the pill navigation */
+  label: string;
+}
+
+const { current, counterpart, label } = Astro.props;
+const currentLabel = current === "ultimate" ? "Ultimate" : "Original";
+const otherHref = url(counterpart.href);
+// Pills keep a fixed order on both pages.
+const pills = [
+  { edition: "ultimate", label: "Ultimate" },
+  { edition: "original", label: "Original" },
+];
+---
+
+<div class="article-edition-bar" data-pagefind-ignore>
+  <nav class="article-edition-switcher" aria-label={label}>
+    {pills.map((pill) =>
+      pill.edition === current ? (
+        <span class="article-edition-pill" aria-current="page">{pill.label}</span>
+      ) : (
+        <a class="article-edition-pill" href={otherHref}>{pill.label}</a>
+      ),
+    )}
+  </nav>
+  {/* CSS shows this only when the reading preference differs. */}
+  <p class="article-edition-mismatch" data-article-edition={current}>
+    Viewing {currentLabel} edition while {counterpart.label} mode is active.{" "}
+    <a href={otherHref}>Switch to {counterpart.label} edition</a>
+  </p>
+</div>

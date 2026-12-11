@@ -726,3 +726,26 @@ describe("buildOrderedTagIds — edge cases", () => {
     expect(featTags).not.toContain("death-sop-sphere");
   });
 });
+
+describe("magic item tags", () => {
+  it("adds the magic-item tag and never turns the category into a tag", () => {
+    const ids = buildOrderedTagIds(
+      {
+        type: "magic-item",
+        id: "lucky-coin",
+        name: "Lucky Coin",
+        system: "power",
+        category: "charm",
+        sourceBook: "drop-dead",
+        tags: [],
+      },
+      bookMetaMap,
+      new Map([
+        ["magic-item", makeTag("magic-item", -10)],
+        ["charm", makeTag("charm", 0)],
+      ]),
+    );
+    expect(ids).toContain("magic-item");
+    expect(ids).not.toContain("charm");
+  });
+});

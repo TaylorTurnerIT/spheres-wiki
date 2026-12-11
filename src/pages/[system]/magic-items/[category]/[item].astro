@@ -1,0 +1,111 @@
+---
+import { render } from "astro:content";
+import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import { SYSTEMS } from "@/config/site";
+import { contentEntryKey } from "@/lib/entryIdentity";
+import {
+  buildMagicItemEditionCounterparts,
+  getCanonicalMagicItemCategory,
+  getMagicItemCategoryBrowseUrl,
+  getMagicItemCategoryLabel,
+  getMagicItemRulesArticleHref,
+  type MagicItemEdition,
+} from "@/lib/magicItemCategories";
+import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@/lib/systems";
+import { buildOrderedTagIds } from "@/lib/tags";
+import type { BookMeta, MagicItemEntry, TagEntry } from "@/lib/types";
+import { url } from "@/lib/url";
+
+interface Props {
+  item: MagicItemEntry;
+  edition?: MagicItemEdition;
+  rulesHref?: string;
+  collEntry: any;
+  tagMap: Map<string, TagEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+}
+
+export async function getStaticPaths() {
+  const { magicItemMap, articleMap, bookMetaMap, tagMap } = await resolveEntries();
+  const allCollEntries = await getCollEntriesMap();
+  const items = Array.from(magicItemMap.values());
+  const editions = buildMagicItemEditionCounterparts(items, bookMetaMap);
+
+  return items
+    .filter((item) => item.system in SYSTEMS)
+    .map((item) => ({
+      params: {
+        system: item.system,
+        category: getCanonicalMagicItemCategory(item),
+        item: item.id,
+      },
+      props: {
+        item,
+        edition: editions.get(systemIdKey(item.system, item.id)),
+        rulesHref: getMagicItemRulesArticleHref(item, articleMap, bookMetaMap),
+        collEntry: allCollEntries.get(
+          contentEntryKey("magic-item", item.system, item.id),
+        ),
+        tagMap,
+        bookMetaMap,
+      },
+    }));
+}
+
+const { item, edition, rulesHref, collEntry, tagMap, bookMetaMap } = Astro.props;
+
+const sysConfig = resolveSystem(item.system)!;
+const category = getCanonicalMagicItemCategory(item);
+const categoryLabel = getMagicItemCategoryLabel(category);
+const categoryPlural = getMagicItemCategoryLabel(category, true);
+const categoryHref = url(getMagicItemCategoryBrowseUrl(category));
+
+// The statblock lives in the Markdown body, so the page does not repeat it.
+const ItemContent = collEntry ? (await render(collEntry)).Content : null;
+---
+
+<EntryDetailPage
+  system={item.system}
+  title={`${item.name} — ${categoryLabel} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Magic Items", href: url("/magic-items/") },
+    { label: categoryPlural, href: categoryHref },
+    { label: item.name },
+  ]}
+  name={item.name}
+  transitionName={`entry-title-${item.id}`}
+  tagIds={buildOrderedTagIds(item, bookMetaMap, tagMap)}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={bookMetaMap.get(item.sourceBook)}
+  entryEdition={edition?.currentEdition ?? item.edition}
+  counterpart={edition?.counterpart}
+  Content={ItemContent}
+  pagefindFilters={[getSystemSearchFilter(item.system), "type:magic-item"]}
+  pagefindMeta={{
+    title: item.name,
+    subtitle: categoryLabel,
+    tags: item.tags.join(", "),
+    type: "magic-item",
+    system: sysConfig.label,
+  }}
+>
+  <nav slot="rail-top" class="magic-item-links" aria-label="Related pages">
+    {rulesHref && <a href={url(rulesHref)}>{categoryPlural} rules</a>}
+    <a href={categoryHref}>Browse all {categoryPlural.toLowerCase()}</a>
+  </nav>
+</EntryDetailPage>
+
+<style>
+  .magic-item-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+  .magic-item-links a {
+    color: var(--clr-active);
+  }
+</style>

@@ -108,6 +108,10 @@ function routeFeat(entry, tagMap) {
   return `/${entry.system}/feats/${category}/${entry.id}/`;
 }
 
+function routeMagicItem(entry) {
+  return `/${entry.system}/magic-items/${entry.category ?? "general"}/${entry.id}/`;
+}
+
 function routeClass(entry) {
   return `/${entry.system}/classes/${entry.id}/`;
 }
@@ -141,6 +145,7 @@ const ROUTE_BUILDERS = new Map([
   ["sphere", systemRoute(routeSphere)],
   ["talent", systemRoute(routeTalent)],
   ["feat", systemRoute(routeFeat)],
+  ["magic-item", systemRoute(routeMagicItem)],
   ["class", systemRoute(routeClass)],
   ["class-trait", systemRoute(routeClassTrait)],
   ["archetype", systemRoute(routeArchetype)],

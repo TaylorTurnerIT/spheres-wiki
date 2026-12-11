@@ -670,3 +670,142 @@ describe("browseFilterClient mobile A–Z scrubbing", () => {
     expect(scrolled).toEqual([]);
   });
 });
+
+describe("browseFilterClient catalog endpoints and price sort", () => {
+  const tailRow = (name: string, price?: number) => ({
+    n: name,
+    u: `/power/magic-items/charm/${name.toLowerCase()}/`,
+    sys: "power",
+    k: "power",
+    sl: "Power",
+    cat: "charm",
+    cl: "Charms",
+    t: [],
+    p: price === undefined ? "Artifact" : `${price} gp`,
+    m: "",
+    q: name.toLowerCase(),
+    mb: ["Charm", "<b>"],
+    ...(price === undefined ? {} : { pv: price }),
+  });
+
+  let fetchMock = vi.fn();
+
+  beforeEach(async () => {
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.setAttribute("data-tail-url", "/items/data.json");
+    root?.setAttribute("data-search-text-url", "/items/search-text.json");
+    const heading = document.getElementById("feats-heading");
+    heading?.setAttribute("data-browse-noun", "Magic Items");
+    document
+      .getElementById("feats-table")
+      ?.setAttribute("data-col3-label", "Price & CL");
+    document.querySelector(".browse-row")?.setAttribute("data-price", "500");
+    document
+      .getElementById("feats-sort")
+      ?.insertAdjacentHTML(
+        "beforeend",
+        '<option value="price-asc">Low</option><option value="price-desc">High</option>',
+      );
+    document
+      .getElementById("feats-table")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<nav id="feats-jump"><button type="button" data-letter-jump="A">A</button></nav>',
+      );
+    fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        cap: 1,
+        total: 4,
+        labels: {},
+        tail: [tailRow("Bauble", 900), tailRow("Crown"), tailRow("Dice", 100)],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+  });
+
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+  const names = () =>
+    Array.from(
+      document.querySelectorAll<HTMLElement>(".browse-row"),
+      (row) => row.dataset.name,
+    );
+
+  async function sortBy(value: string): Promise<void> {
+    const sort = document.getElementById("feats-sort") as HTMLSelectElement;
+    sort.value = value;
+    sort.dispatchEvent(new Event("change"));
+    await settle();
+  }
+
+  it("loads the whole tail from the catalog's URL before a price sort", async () => {
+    await sortBy("price-asc");
+
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/items/data.json");
+    expect(names()).toEqual(["dice", "alpha", "bauble", "crown"]);
+    expect(
+      document.querySelectorAll(".browse-flat-group .browse-row"),
+    ).toHaveLength(4);
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(".browse-letter-group"),
+        (group) => group.hidden,
+      ).every(Boolean),
+    ).toBe(true);
+    expect(
+      document.querySelector<HTMLButtonElement>("[data-letter-jump]")?.disabled,
+    ).toBe(true);
+
+    await sortBy("price-desc");
+    expect(names()).toEqual(["bauble", "alpha", "dice", "crown"]);
+  });
+
+  it("filters the price order and restores the letter groups afterwards", async () => {
+    await sortBy("price-asc");
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "dice";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    const flat = document.querySelector<HTMLElement>(".browse-flat-group");
+    expect(flat?.hidden).toBe(false);
+    expect(flat?.querySelectorAll(".browse-row:not([hidden])")).toHaveLength(1);
+
+    search.value = "";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    await sortBy("asc");
+
+    expect(flat?.hidden).toBe(true);
+    expect(flat?.children).toHaveLength(0);
+    expect(names()).toEqual(["alpha", "bauble", "crown", "dice"]);
+    expect(
+      document.querySelector<HTMLButtonElement>("[data-letter-jump]")?.disabled,
+    ).toBe(false);
+  });
+
+  it("renders tail rows with the catalog's labels and escaped badges", async () => {
+    await sortBy("price-asc");
+    const row = document.querySelector<HTMLElement>('[data-name="dice"]');
+    expect(row?.dataset.price).toBe("100");
+    expect(row?.textContent).toContain("Price & CL");
+    expect(
+      Array.from(
+        row?.querySelectorAll(".browse-meta-badge") ?? [],
+        (badge) => badge.textContent,
+      ),
+    ).toEqual(["Charm", "<b>"]);
+    expect(
+      document.querySelector<HTMLElement>('[data-name="crown"]')?.dataset.price,
+    ).toBeUndefined();
+  });
+
+  it("fetches description text from the catalog's URL", async () => {
+    const desc = document.getElementById("feats-desc") as HTMLInputElement;
+    desc.checked = true;
+    desc.dispatchEvent(new Event("change"));
+    await settle();
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/items/search-text.json");
+  });
+});
