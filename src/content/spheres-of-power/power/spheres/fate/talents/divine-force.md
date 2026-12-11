@@ -1,0 +1,17 @@
+---
+id: "divine-force"
+name: "Divine Force"
+tier: basic
+tags: ["consecration"]
+---
+
+You may fill an area with the influence of an alignment type you are connected to (good, evil, lawful, or chaotic). You must possess this alignment type. Creatures of that alignment's opposite (good for evil, lawful for chaotic, etc.) within this area suffer one of the following detriments, chosen at random (Fortitude negates):
+
+1. blind 1 round
+2. deaf 2d4 rounds
+3. staggered 1d4 round
+4. sickened 1d4 round
+5. dazed 1 round
+6. shaken 1d4 round
+
+As this power is cosmic in origin, it can affect undead, even though undead are usually immune to some of these conditions. If you are True Neutral, you may choose neutrality with this consecration, in which case all creatures at the extremes of the alignment spectrum (Lawful Good, Lawful Evil, Chaotic Good, and Chaotic Evil) suffer the ill effects. This is an instantaneous effect.

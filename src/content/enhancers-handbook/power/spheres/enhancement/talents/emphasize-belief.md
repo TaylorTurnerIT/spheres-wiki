@@ -1,0 +1,8 @@
+---
+id: "emphasize-belief"
+name: "Emphasize Belief"
+tier: basic
+tags: ["enhance"]
+---
+
+You may enhance creatures, granting them alignment subtypes corresponding to the non-Neutral components of their alignment. While under the effects of this enhancement, that creature gains DR equal to one-third of your caster level (minimum 1), bypassed by attacks made with weapons aligned to the alignment opposed to their new subtype. This damage reduction stacks with any other source of damage reduction they might have.

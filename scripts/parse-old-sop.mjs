@@ -31,7 +31,7 @@ const BRACKET_ABILITY_TAGS = new Set([
   "transformation",
 ]);
 
-// Parenthetical markers mapped to canonical tag ids.
+// Parenthetical markers mapped to canonical tag ids (string or string[]).
 const PAREN_TAG_MAP = {
   transformation: "transformation",
   quicken: "quicken",
@@ -45,6 +45,54 @@ const PAREN_TAG_MAP = {
   shadow: "shadow",
   "ghost strike": "ghost-strike",
   curse: "curse",
+  "blast shape": "blast-shape",
+  "blast type": "blast-type",
+  divine: "divine",
+  sense: "sense",
+  enhance: "enhance",
+  "fey-blessing": "fey-blessing",
+  "fey blessing": "fey-blessing",
+  consecration: "consecration",
+  motif: "motif",
+  word: "word",
+  figment: "figment",
+  glamer: "glamer",
+  suppression: "suppression",
+  sensory: "sensory",
+  "sensory: sight": ["sensory", "sight"],
+  "sensory: sound": ["sensory", "sound"],
+  "sensory: touch": ["sensory", "touch"],
+  "sensory: magic": ["magic", "sensory"],
+  "sensory: taste & smell": ["sensory", "taste-smell"],
+};
+
+function buildFeatSection(sphereName, extraCategories = []) {
+  const excludeTags = [
+    ...extraCategories.flatMap((c) => c.tags ?? []),
+    "dual-sphere",
+  ];
+  return {
+    label: "Feats",
+    categories: [
+      {
+        label: `${sphereName} Feats`,
+        tiers: ["feat"],
+        excludeTags,
+      },
+      ...extraCategories,
+      {
+        label: "Dual Sphere Feats",
+        tiers: ["feat"],
+        tags: ["dual-sphere"],
+      },
+    ],
+  };
+}
+
+const COMBAT_FEAT_CATEGORY = {
+  label: "Combat Feats",
+  tiers: ["feat"],
+  tags: ["combat"],
 };
 
 // Mixed-edition books whose `_book.yaml` omits `edition` because they also
@@ -94,22 +142,7 @@ export const OLD_SPHERE_CONFIGS = {
           { label: "Advanced Alteration Talents", tiers: ["advanced"] },
         ],
       },
-      {
-        label: "Feats",
-        categories: [
-          {
-            label: "Alteration Feats",
-            tiers: ["feat"],
-            excludeTags: ["combat", "dual-sphere"],
-          },
-          { label: "Combat Feats", tiers: ["feat"], tags: ["combat"] },
-          {
-            label: "Dual Sphere Feats",
-            tiers: ["feat"],
-            tags: ["dual-sphere"],
-          },
-        ],
-      },
+      buildFeatSection("Alteration", [COMBAT_FEAT_CATEGORY]),
     ],
   },
   blood: {
@@ -147,21 +180,7 @@ export const OLD_SPHERE_CONFIGS = {
           { label: "Advanced Blood Talents", tiers: ["advanced"] },
         ],
       },
-      {
-        label: "Feats",
-        categories: [
-          {
-            label: "Blood Feats",
-            tiers: ["feat"],
-            excludeTags: ["dual-sphere"],
-          },
-          {
-            label: "Dual Sphere Feats",
-            tiers: ["feat"],
-            tags: ["dual-sphere"],
-          },
-        ],
-      },
+      buildFeatSection("Blood"),
     ],
   },
   conjuration: {
@@ -203,22 +222,7 @@ export const OLD_SPHERE_CONFIGS = {
           { label: "Advanced Conjuration Talents", tiers: ["advanced"] },
         ],
       },
-      {
-        label: "Feats",
-        categories: [
-          {
-            label: "Conjuration Feats",
-            tiers: ["feat"],
-            excludeTags: ["combat", "dual-sphere"],
-          },
-          { label: "Combat Feats", tiers: ["feat"], tags: ["combat"] },
-          {
-            label: "Dual Sphere Feats",
-            tiers: ["feat"],
-            tags: ["dual-sphere"],
-          },
-        ],
-      },
+      buildFeatSection("Conjuration", [COMBAT_FEAT_CATEGORY]),
     ],
   },
   creation: {
@@ -250,22 +254,7 @@ export const OLD_SPHERE_CONFIGS = {
           { label: "Advanced Creation Talents", tiers: ["advanced"] },
         ],
       },
-      {
-        label: "Feats",
-        categories: [
-          {
-            label: "Creation Feats",
-            tiers: ["feat"],
-            excludeTags: ["combat", "dual-sphere"],
-          },
-          { label: "Combat Feats", tiers: ["feat"], tags: ["combat"] },
-          {
-            label: "Dual Sphere Feats",
-            tiers: ["feat"],
-            tags: ["dual-sphere"],
-          },
-        ],
-      },
+      buildFeatSection("Creation", [COMBAT_FEAT_CATEGORY]),
     ],
   },
   dark: {
@@ -306,21 +295,7 @@ export const OLD_SPHERE_CONFIGS = {
           { label: "Advanced Dark Talents", tiers: ["advanced"] },
         ],
       },
-      {
-        label: "Feats",
-        categories: [
-          {
-            label: "Dark Feats",
-            tiers: ["feat"],
-            excludeTags: ["dual-sphere"],
-          },
-          {
-            label: "Dual Sphere Feats",
-            tiers: ["feat"],
-            tags: ["dual-sphere"],
-          },
-        ],
-      },
+      buildFeatSection("Dark"),
     ],
   },
   death: {
@@ -356,22 +331,277 @@ export const OLD_SPHERE_CONFIGS = {
           { label: "Advanced Death Talents", tiers: ["advanced"] },
         ],
       },
+      buildFeatSection("Death", [COMBAT_FEAT_CATEGORY]),
+    ],
+  },
+  destruction: {
+    sourceFile: "old-destruction.txt",
+    sphere: "destruction",
+    name: "Destruction",
+    icon: "destruction",
+    coreBook: "spheres-of-power",
+    handbookBook: "destroyers-handbook",
+    apocBook: "spheres-apocrypha-destruction-talents",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Destructive Blast"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Destruction Talents": [],
+      "Blast Shape Talents": ["blast-shape"],
+      "Blast Type Talents": ["blast-type"],
+    },
+    overviewSections: ["Blast Type Groups", "Descriptors", "Adaptation"],
+    sectionDefinitions: [
       {
-        label: "Feats",
+        label: "Talents",
         categories: [
           {
-            label: "Death Feats",
-            tiers: ["feat"],
-            excludeTags: ["combat", "dual-sphere"],
+            label: "Blast Shape Talents",
+            tiers: ["basic"],
+            tags: ["blast-shape"],
           },
-          { label: "Combat Feats", tiers: ["feat"], tags: ["combat"] },
           {
-            label: "Dual Sphere Feats",
-            tiers: ["feat"],
-            tags: ["dual-sphere"],
+            label: "Blast Type Talents",
+            tiers: ["basic"],
+            tags: ["blast-type"],
           },
+          {
+            label: "Destruction Talents",
+            tiers: ["basic"],
+            excludeTags: ["blast-shape", "blast-type"],
+          },
+          { label: "Advanced Destruction Talents", tiers: ["advanced"] },
         ],
       },
+      buildFeatSection("Destruction", [
+        COMBAT_FEAT_CATEGORY,
+        { label: "Admixture Feats", tiers: ["feat"], tags: ["admixture"] },
+      ]),
+    ],
+  },
+  divination: {
+    sourceFile: "old-divination.txt",
+    sphere: "divination",
+    name: "Divination",
+    icon: "divination",
+    coreBook: "spheres-of-power",
+    handbookBook: "diviners-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Divine", "Sense"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Divination Talents": [],
+      "Divine Talents": ["divine"],
+      "Sense Talents": ["sense"],
+    },
+    overviewSections: [],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Divine Talents", tiers: ["basic"], tags: ["divine"] },
+          { label: "Sense Talents", tiers: ["basic"], tags: ["sense"] },
+          {
+            label: "Divination Talents",
+            tiers: ["basic"],
+            excludeTags: ["divine", "sense"],
+          },
+          { label: "Advanced Divination Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Divination", [COMBAT_FEAT_CATEGORY]),
+    ],
+  },
+  enhancement: {
+    sourceFile: "old-enhancement.txt",
+    sphere: "enhancement",
+    name: "Enhancement",
+    icon: "enhancement",
+    coreBook: "spheres-of-power",
+    handbookBook: "enhancers-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Enhance"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Enhancement Talents": [],
+      "Enhance Talents": ["enhance"],
+    },
+    overviewSections: [],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Enhance Talents", tiers: ["basic"], tags: ["enhance"] },
+          {
+            label: "Enhancement Talents",
+            tiers: ["basic"],
+            excludeTags: ["enhance"],
+          },
+          { label: "Advanced Enhancement Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Enhancement", [
+        COMBAT_FEAT_CATEGORY,
+        { label: "Proxy Feats", tiers: ["feat"], tags: ["proxy"] },
+      ]),
+    ],
+  },
+  "fallen-fey": {
+    sourceFile: "old-fallen-fey.txt",
+    sphere: "fallen-fey",
+    name: "Fallen Fey",
+    icon: "fallen-fey",
+    introMode: "overview",
+    coreBook: "fey-binders-handbook",
+    handbookBook: "fey-binders-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Fey-Link"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Fallen Fey Talents": [],
+      "Fey-blessing Talents": ["fey-blessing"],
+    },
+    advancedTalentSections: {
+      "Fallen Fey Advanced Talents": [],
+    },
+    skipPreambleSections: ["Fallen Fey Advanced Talents"],
+    overviewSections: ["Traveling through Faerie", "Setting Application"],
+    allowedSkippedSections: ["Fallen Fey Feats"],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          {
+            label: "Fey Blessing Talents",
+            tiers: ["basic"],
+            tags: ["fey-blessing"],
+          },
+          {
+            label: "Fallen Fey Talents",
+            tiers: ["basic"],
+            excludeTags: ["fey-blessing"],
+          },
+          { label: "Advanced Fallen Fey Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Fallen Fey"),
+    ],
+  },
+  fate: {
+    sourceFile: "old-fate.txt",
+    sphere: "fate",
+    name: "Fate",
+    icon: "fate",
+    coreBook: "spheres-of-power",
+    handbookBook: "auspicians-handbook",
+    apocBookByTalentId: {},
+    idOverrides: {
+      curse: "curse-fate",
+    },
+    sectionIdOverrides: {
+      "Motif Talents": {
+        judgment: "judgment-motif",
+      },
+    },
+    baseHeadingNames: ["Word", "Consecration"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    baseOverviewH2Headings: ["Motifs"],
+    talentSections: {
+      "Fate Talents": [],
+      "Consecration Talents": ["consecration"],
+      "Motif Talents": ["motif"],
+      "Word Talents": ["word"],
+    },
+    overviewSections: ["GM Advice"],
+    allowedSkippedSections: [
+      "Fate Feats",
+      "Advanced Fate Talents",
+      "Fate Drawbacks",
+    ],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          {
+            label: "Consecration Talents",
+            tiers: ["basic"],
+            tags: ["consecration"],
+          },
+          { label: "Motif Talents", tiers: ["basic"], tags: ["motif"] },
+          { label: "Word Talents", tiers: ["basic"], tags: ["word"] },
+          {
+            label: "Fate Talents",
+            tiers: ["basic"],
+            excludeTags: ["consecration", "motif", "word"],
+          },
+          { label: "Advanced Fate Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Fate"),
+    ],
+  },
+  illusion: {
+    sourceFile: "old-illusion.txt",
+    sphere: "illusion",
+    name: "Illusion",
+    icon: "illusion",
+    introMode: "first-sentence",
+    coreBook: "spheres-of-power",
+    handbookBook: "tricksters-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Trick", "Illusion"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Illusion Talents": [],
+      "Figment Talents": ["figment"],
+      "Glamer Talents": ["glamer"],
+      "Sensory Talents": ["sensory"],
+      "Shadow Talents": ["shadow"],
+      "Suppression Talents": ["suppression"],
+    },
+    overviewSections: [
+      "Illusion Talent Types",
+      "Illusionist's Guide",
+      "Clarifications",
+    ],
+    allowedSkippedSections: ["Archetypes"],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Sensory Talents", tiers: ["basic"], tags: ["sensory"] },
+          { label: "Shadow Talents", tiers: ["basic"], tags: ["shadow"] },
+          {
+            label: "Suppression Talents",
+            tiers: ["basic"],
+            tags: ["suppression"],
+          },
+          { label: "Figment Talents", tiers: ["basic"], tags: ["figment"] },
+          { label: "Glamer Talents", tiers: ["basic"], tags: ["glamer"] },
+          {
+            label: "Illusion Talents",
+            tiers: ["basic"],
+            excludeTags: [
+              "sensory",
+              "shadow",
+              "suppression",
+              "figment",
+              "glamer",
+            ],
+          },
+          { label: "Advanced Illusion Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Illusion", [
+        COMBAT_FEAT_CATEGORY,
+        { label: "Surreal Feats", tiers: ["feat"], tags: ["surreal"] },
+      ]),
     ],
   },
 };
@@ -419,13 +649,20 @@ function parseHeadingLine(line) {
   };
 }
 
+function appendMappedTags(tags, rawPiece) {
+  const mapped = PAREN_TAG_MAP[rawPiece.trim().toLowerCase()];
+  if (!mapped) return;
+  const list = Array.isArray(mapped) ? mapped : [mapped];
+  for (const tag of list) {
+    if (!tags.includes(tag)) tags.push(tag);
+  }
+}
+
 function parseParenTags(rawParens) {
   const tags = [];
   for (const group of rawParens) {
     for (const piece of group.split(/[,/]/)) {
-      const key = piece.trim().toLowerCase();
-      const mapped = PAREN_TAG_MAP[key];
-      if (mapped && !tags.includes(mapped)) tags.push(mapped);
+      appendMappedTags(tags, piece);
     }
   }
   return tags;
@@ -487,18 +724,25 @@ const STATIC_WIKIDOT_ROUTES = {
   "champion feats": "/feats/",
   "sphere feats": "/feats/",
   "combat feats": "/feats/",
+  "anathema feats": "/tags/anathema/",
   feats: "/feats/",
   "casting traditions": "/power/casting-traditions/",
 };
 
+const LIVE_SYSTEMS = ["power", "might", "guile", "champions"];
 const linkResolverCache = new Map();
 
-function registerSphereRef(map, system, sphereId) {
-  const ref = `@${system}:sphere:${sphereId}`;
-  const slugKey = sphereId.toLowerCase();
+function registerEntryRef(map, ref, entryId) {
+  const slugKey = entryId.toLowerCase();
   const spaceKey = slugKey.replace(/-/g, " ");
   if (!map.has(slugKey)) map.set(slugKey, ref);
   if (!map.has(spaceKey)) map.set(spaceKey, ref);
+}
+
+function hasModifiesFrontmatter(filePath) {
+  const head = fs.readFileSync(filePath, "utf8").slice(0, 1024);
+  const fm = head.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  return Boolean(fm && /^modifies\s*:/m.test(fm[1]));
 }
 
 function scanSystemSpheres(bookDir, system, map) {
@@ -506,24 +750,66 @@ function scanSystemSpheres(bookDir, system, map) {
   if (!fs.existsSync(spheresDir)) return;
   for (const entry of fs.readdirSync(spheresDir, { withFileTypes: true })) {
     if (entry.isFile() && entry.name.endsWith(".md")) {
-      registerSphereRef(map, system, entry.name.slice(0, -3));
+      const id = entry.name.slice(0, -3);
+      registerEntryRef(map, `@${system}:sphere:${id}`, id);
     } else if (entry.isDirectory()) {
       const nested = path.join(spheresDir, entry.name, `${entry.name}.md`);
-      if (fs.existsSync(nested)) registerSphereRef(map, system, entry.name);
+      if (fs.existsSync(nested)) {
+        registerEntryRef(map, `@${system}:sphere:${entry.name}`, entry.name);
+      }
     }
   }
 }
 
-function scanSphereLinks(contentDir) {
-  const map = new Map();
-  if (!fs.existsSync(contentDir)) return map;
-  for (const book of fs.readdirSync(contentDir, { withFileTypes: true })) {
-    if (!book.isDirectory()) continue;
-    const bookDir = path.join(contentDir, book.name);
-    for (const sys of ["power", "might", "guile", "champions"]) {
-      scanSystemSpheres(bookDir, sys, map);
+function scanFlatDirEntries(dirPath, refPrefix, map) {
+  if (!fs.existsSync(dirPath)) return;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+    const filePath = path.join(dirPath, entry.name);
+    if (hasModifiesFrontmatter(filePath)) continue;
+    const id = entry.name.slice(0, -3);
+    registerEntryRef(map, `${refPrefix}${id}`, id);
+  }
+}
+
+function scanRepoEntriesByType(contentDir, dirName, entryType, map) {
+  const books = fs
+    .readdirSync(contentDir, { withFileTypes: true })
+    .filter((b) => b.isDirectory())
+    .map((b) => b.name)
+    .sort();
+  for (const sys of LIVE_SYSTEMS) {
+    for (const bookName of books) {
+      const bookDir = path.join(contentDir, bookName);
+      if (entryType === "sphere") {
+        scanSystemSpheres(bookDir, sys, map);
+      } else {
+        scanFlatDirEntries(
+          path.join(bookDir, sys, dirName),
+          `@${sys}:${entryType}:`,
+          map,
+        );
+      }
     }
   }
+  if (entryType === "article") {
+    for (const bookName of books) {
+      scanFlatDirEntries(
+        path.join(contentDir, bookName, dirName),
+        "@article:",
+        map,
+      );
+    }
+  }
+}
+
+function scanRepoLinks(contentDir) {
+  const map = new Map();
+  if (!fs.existsSync(contentDir)) return map;
+  scanRepoEntriesByType(contentDir, "spheres", "sphere", map);
+  scanRepoEntriesByType(contentDir, "classes", "class", map);
+  scanRepoEntriesByType(contentDir, "archetypes", "archetype", map);
+  scanRepoEntriesByType(contentDir, "articles", "article", map);
   return map;
 }
 
@@ -532,7 +818,7 @@ export function buildRepoLinkResolver(contentDir = DEFAULT_CONTENT_DIR) {
   if (linkResolverCache.has(resolvedDir)) {
     return linkResolverCache.get(resolvedDir);
   }
-  const sphereLinks = scanSphereLinks(resolvedDir);
+  const repoLinks = scanRepoLinks(resolvedDir);
   const resolver = (rawTarget) => {
     const normalized = rawTarget
       .trim()
@@ -544,7 +830,7 @@ export function buildRepoLinkResolver(contentDir = DEFAULT_CONTENT_DIR) {
       return STATIC_WIKIDOT_ROUTES[normalized];
     }
     return (
-      sphereLinks.get(normalized) ?? sphereLinks.get(kebab(normalized)) ?? null
+      repoLinks.get(normalized) ?? repoLinks.get(kebab(normalized)) ?? null
     );
   };
   linkResolverCache.set(resolvedDir, resolver);
@@ -614,30 +900,65 @@ function cleanInlineMarkup(line, cleanCtx) {
   out = convertInlineLinks(out, cleanCtx);
   out = convertInlineSuperscripts(out);
   out = convertInlineItalics(out);
+  out = out.replace(
+    /(^|[^a-zA-Z0-9_])__([^_\n]+?)__(?![a-zA-Z0-9_])/g,
+    "$1**$2**",
+  );
   out = stripRawHtml(out);
   out = out.replace(/(\*\*[^*\n]+:\*\*)([A-Za-z])/g, "$1 $2");
   out = out.replace(/[ \t]+_[ \t]*$/, "");
   return out.trimEnd();
 }
 
+function splitRawTableCells(rawLine) {
+  const rawCells = rawLine.trim().split("||").slice(1);
+  if (rawCells.length > 0 && rawCells[rawCells.length - 1].trim() === "") {
+    rawCells.pop();
+  }
+  return rawCells;
+}
+
+function isRowHeaderOnlyTable(parsedRows) {
+  if (parsedRows.length < 2) return false;
+  return parsedRows.every(
+    (cells) =>
+      cells.length >= 2 &&
+      cells[0].trimStart().startsWith("~") &&
+      cells.slice(1).every((cell) => !cell.trimStart().startsWith("~")),
+  );
+}
+
+function cleanTableCell(cell, cleanCtx) {
+  return cleanInlineMarkup(
+    cell
+      .replace(/^~?[\s\u00a0]*/, "")
+      .replace(/[\s\u00a0]+/g, " ")
+      .trim(),
+    cleanCtx,
+  );
+}
+
 function convertTableBlock(tableLines, cleanCtx) {
+  const parsedRows = tableLines.map(splitRawTableCells);
   const out = [];
-  let hasSeparator = false;
-  for (const rawLine of tableLines) {
-    const isHeader = rawLine.includes("||~");
-    const rawCells = rawLine.trim().split("||").slice(1);
-    if (rawCells.length > 0 && rawCells[rawCells.length - 1].trim() === "") {
-      rawCells.pop();
+  if (isRowHeaderOnlyTable(parsedRows)) {
+    const colCount = parsedRows[0].length;
+    out.push(`| ${Array(colCount).fill("").join(" | ")} |`);
+    out.push(`| ${Array(colCount).fill("---").join(" | ")} |`);
+    for (const rawCells of parsedRows) {
+      const cells = rawCells.map((cell, idx) => {
+        const cleaned = cleanTableCell(cell, cleanCtx);
+        return idx === 0 && cleaned ? `**${cleaned}**` : cleaned;
+      });
+      out.push(`| ${cells.join(" | ")} |`);
     }
-    const cells = rawCells.map((cell) =>
-      cleanInlineMarkup(
-        cell
-          .replace(/^~?[\s\u00a0]*/, "")
-          .replace(/[\s\u00a0]+/g, " ")
-          .trim(),
-        cleanCtx,
-      ),
-    );
+    return out;
+  }
+
+  let hasSeparator = false;
+  for (let i = 0; i < tableLines.length; i += 1) {
+    const isHeader = tableLines[i].includes("||~");
+    const cells = parsedRows[i].map((cell) => cleanTableCell(cell, cleanCtx));
     out.push(`| ${cells.join(" | ")} |`);
     if (!hasSeparator && (isHeader || out.length === 1)) {
       out.push(`| ${cells.map(() => "---").join(" | ")} |`);
@@ -663,8 +984,11 @@ function convertFullLineSuperscript(trimmed, cleanCtx) {
   return cleanInlineMarkup(inner, cleanCtx);
 }
 
-function headingDepthForBody(wikidotLevel, hasIntermediateHeadings) {
-  if (hasIntermediateHeadings) {
+function headingDepthForBody(wikidotLevel, headingFlags) {
+  if (headingFlags.hasLevel2 && headingFlags.hasLevel3) {
+    return Math.min(6, wikidotLevel + 1);
+  }
+  if (headingFlags.hasLevel2 || headingFlags.hasLevel3) {
     if (wikidotLevel <= 3) return 3;
     return Math.min(6, wikidotLevel);
   }
@@ -680,6 +1004,9 @@ function pushWithLeadingBlank(out, line) {
 
 function flushTable(tableBuffer, out, cleanCtx) {
   if (tableBuffer.length === 0) return;
+  while (out.length > 0 && out[out.length - 1].trim() === ">") {
+    out.pop();
+  }
   if (out.length > 0 && out[out.length - 1].trim() !== "") out.push("");
   out.push(...convertTableBlock(tableBuffer, cleanCtx));
   out.push("");
@@ -688,7 +1015,7 @@ function flushTable(tableBuffer, out, cleanCtx) {
 
 function isStructuralSkipLine(trimmed) {
   return (
-    /^\[\[(?:=|\/=|image\b|include\b|toc\b|\/toc|tabview|\/tabview|tab\s|\/tab)/i.test(
+    /^\[\[(?:=|\/=|#[^\]]*\]\]$|image\b|include\b|toc\b|\/toc|tabview|\/tabview|tab\s|\/tab)/i.test(
       trimmed,
     ) ||
     /^-{4,}$/.test(trimmed) ||
@@ -698,14 +1025,12 @@ function isStructuralSkipLine(trimmed) {
   );
 }
 
-function handleHeadingLine(heading, out, hasIntermediateHeadings, cleanCtx) {
+function handleHeadingLine(heading, out, headingFlags, cleanCtx) {
   const cleanTitle = cleanInlineMarkup(heading.rawTitle, cleanCtx).replace(
     /\s*\[Core\]/gi,
     "",
   );
-  const hashes = "#".repeat(
-    headingDepthForBody(heading.level, hasIntermediateHeadings),
-  );
+  const hashes = "#".repeat(headingDepthForBody(heading.level, headingFlags));
   pushWithLeadingBlank(out, `${hashes} ${cleanTitle}`);
   out.push("");
 }
@@ -718,7 +1043,30 @@ function appendGroupedBlockLine(out, line, isSameGroup) {
   out.push(line);
 }
 
+function handleBlockquoteLine(rawLine, out, cleanCtx) {
+  const match = rawLine.match(/^(\s*>+)\s*(.*)$/);
+  if (!match) return;
+  const prefix = match[1].trimStart();
+  const inner = match[2].trim();
+  const prev = out[out.length - 1] ?? "";
+  if (inner === "") {
+    if (prev.trim().startsWith(">") && prev.trim() !== ">") {
+      out.push(prefix);
+    }
+    return;
+  }
+  const heading = parseHeadingLine(inner);
+  const rendered = heading
+    ? `${prefix} ${"#".repeat(Math.min(6, Math.max(3, heading.level)))} ${cleanInlineMarkup(heading.rawTitle, cleanCtx).replace(/\s*\[Core\]/gi, "")}`
+    : `${prefix} ${cleanInlineMarkup(inner, cleanCtx)}`;
+  appendGroupedBlockLine(out, rendered, (line) => line.trim().startsWith(">"));
+}
+
 function handleTextLine(rawLine, out, cleanCtx) {
+  const prev = out[out.length - 1] ?? "";
+  if (/^\s*(?:-|\d+\.)\s+/.test(prev)) {
+    out.push("");
+  }
   const cleaned = cleanInlineMarkup(rawLine, cleanCtx);
   out.push(cleaned);
   if (/^\*[^*\n]+\*$/.test(cleaned.trim())) {
@@ -726,42 +1074,83 @@ function handleTextLine(rawLine, out, cleanCtx) {
   }
 }
 
-function processNonTableLine(
-  rawLine,
-  trimmed,
-  out,
-  hasIntermediateHeadings,
-  cleanCtx,
-) {
-  if (trimmed === "") {
-    if (out.length > 0 && out[out.length - 1] !== "") out.push("");
-    return;
+function handleOrderedListLine(rawLine, state) {
+  state.orderedIndex += 1;
+  const indent = rawLine.match(/^(\s*)/)?.[1] ?? "";
+  const content = cleanInlineMarkup(
+    rawLine.replace(/^\s*#\s+/, ""),
+    state.cleanCtx,
+  );
+  appendGroupedBlockLine(
+    state.out,
+    `${indent}${state.orderedIndex}. ${content}`,
+    (prev) => /^\s*\d+\.\s+/.test(prev),
+  );
+}
+
+function handleBulletListLine(rawLine, out, cleanCtx) {
+  const cleaned = cleanInlineMarkup(
+    rawLine.replace(/^(\s*)\*\s+/, "$1- "),
+    cleanCtx,
+  );
+  appendGroupedBlockLine(out, cleaned, (prev) => /^\s*-\s+/.test(prev));
+}
+
+function isHorizontalRuleLine(trimmed) {
+  return /^-{4,}$/.test(trimmed) || /^~{4,}$/.test(trimmed);
+}
+
+function handleStructuralSkip(trimmed, out) {
+  if (
+    isHorizontalRuleLine(trimmed) &&
+    out.length > 0 &&
+    out[out.length - 1] !== ""
+  ) {
+    out.push("");
   }
-  if (isStructuralSkipLine(trimmed)) return;
+}
+
+function processContentLine(rawLine, trimmed, state) {
+  const { out, headingFlags, cleanCtx } = state;
   if (/^\^\^.+\^\^$/.test(trimmed)) {
     pushWithLeadingBlank(out, convertFullLineSuperscript(trimmed, cleanCtx));
     return;
   }
   const heading = parseHeadingLine(trimmed);
   if (heading) {
-    handleHeadingLine(heading, out, hasIntermediateHeadings, cleanCtx);
+    handleHeadingLine(heading, out, headingFlags, cleanCtx);
     return;
   }
   if (/^\s*\*\s+\S/.test(rawLine)) {
-    const cleaned = cleanInlineMarkup(
-      rawLine.replace(/^(\s*)\*\s+/, "$1- "),
-      cleanCtx,
-    );
-    appendGroupedBlockLine(out, cleaned, (prev) => /^\s*-\s+/.test(prev));
+    handleBulletListLine(rawLine, out, cleanCtx);
     return;
   }
   if (trimmed.startsWith(">")) {
-    appendGroupedBlockLine(out, cleanInlineMarkup(rawLine, cleanCtx), (prev) =>
-      prev.trim().startsWith(">"),
-    );
+    handleBlockquoteLine(rawLine, out, cleanCtx);
     return;
   }
   handleTextLine(rawLine, out, cleanCtx);
+}
+
+function processNonTableLine(rawLine, trimmed, state) {
+  if (trimmed === "") {
+    state.orderedIndex = 0;
+    if (state.out.length > 0 && state.out[state.out.length - 1] !== "") {
+      state.out.push("");
+    }
+    return;
+  }
+  if (isStructuralSkipLine(trimmed)) {
+    state.orderedIndex = 0;
+    handleStructuralSkip(trimmed, state.out);
+    return;
+  }
+  if (/^\s*#\s+\S/.test(rawLine)) {
+    handleOrderedListLine(rawLine, state);
+    return;
+  }
+  state.orderedIndex = 0;
+  processContentLine(rawLine, trimmed, state);
 }
 
 function extractTableRow(trimmed) {
@@ -770,45 +1159,46 @@ function extractTableRow(trimmed) {
   return quoted ? quoted[1] : null;
 }
 
-function processBodyLine(
-  rawLine,
-  out,
-  tableBuffer,
-  hasIntermediateHeadings,
-  cleanCtx,
-) {
+function processBodyLine(rawLine, state) {
   const trimmed = rawLine.trim();
   const tableRow = extractTableRow(trimmed);
   if (tableRow) {
-    tableBuffer.push(tableRow);
+    state.orderedIndex = 0;
+    state.tableBuffer.push(tableRow);
     return;
   }
-  flushTable(tableBuffer, out, cleanCtx);
-  processNonTableLine(rawLine, trimmed, out, hasIntermediateHeadings, cleanCtx);
+  flushTable(state.tableBuffer, state.out, state.cleanCtx);
+  processNonTableLine(rawLine, trimmed, state);
 }
 
 export function cleanOldSopBody(rawBody, cleanCtx) {
   const lines = rawBody.split("\n");
-  const hasIntermediateHeadings = lines.some((l) =>
-    /^\+{2,3}\*?\s+\S/.test(l.trim()),
-  );
-  const out = [];
-  const tableBuffer = [];
+  const headingFlags = {
+    hasLevel2: lines.some((l) => /^\+{2}\*?\s+\S/.test(l.trim())),
+    hasLevel3: lines.some((l) => /^\+{3}\*?\s+\S/.test(l.trim())),
+  };
+  const state = {
+    out: [],
+    tableBuffer: [],
+    headingFlags,
+    cleanCtx,
+    orderedIndex: 0,
+  };
 
   for (const rawLine of lines) {
-    processBodyLine(
-      rawLine,
-      out,
-      tableBuffer,
-      hasIntermediateHeadings,
-      cleanCtx,
-    );
+    processBodyLine(rawLine, state);
   }
-  flushTable(tableBuffer, out, cleanCtx);
+  flushTable(state.tableBuffer, state.out, cleanCtx);
 
-  while (out.length > 0 && out[0].trim() === "") out.shift();
-  while (out.length > 0 && out[out.length - 1].trim() === "") out.pop();
-  return out.join("\n").replace(/\n{3,}/g, "\n\n");
+  while (state.out.length > 0 && state.out[0].trim() === "") state.out.shift();
+  while (
+    state.out.length > 0 &&
+    (state.out[state.out.length - 1].trim() === "" ||
+      state.out[state.out.length - 1].trim() === ">")
+  ) {
+    state.out.pop();
+  }
+  return state.out.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
 // ─── Stage 4: Section splitting & entry extraction ───────────────────────────
@@ -869,6 +1259,30 @@ function resolveBookSlug(parsedHeading, config, flagged) {
   return config.handbookBook;
 }
 
+function splitBaseOverviewH2(lines, overviewH2Names) {
+  if (overviewH2Names.size === 0) {
+    return { keptLines: lines, overviewSections: [] };
+  }
+  const keptLines = [];
+  const overviewSections = [];
+  let activeOverview = null;
+  for (const line of lines) {
+    const heading = parseHeadingLine(line.trim());
+    if (heading && heading.level === 2) {
+      const parsed = parseOldSopHeading(heading.rawTitle);
+      if (overviewH2Names.has(parsed.name.toLowerCase())) {
+        activeOverview = { rawTitle: heading.rawTitle, lines: [] };
+        overviewSections.push(activeOverview);
+        continue;
+      }
+      activeOverview = null;
+    }
+    if (activeOverview) activeOverview.lines.push(line);
+    else keptLines.push(line);
+  }
+  return { keptLines, overviewSections };
+}
+
 function parseBaseSection(section, config, flagged, cleanCtx) {
   const baseHeading = parseOldSopHeading(section.rawTitle);
   const baseSubNames = new Set(
@@ -877,6 +1291,17 @@ function parseBaseSection(section, config, flagged, cleanCtx) {
   const baseProseNames = new Set(
     (config.baseProseSubHeadings ?? []).map((n) => n.toLowerCase()),
   );
+  const overviewH2Names = new Set(
+    (config.baseOverviewH2Headings ?? []).map((n) => n.toLowerCase()),
+  );
+  const { keptLines, overviewSections } = splitBaseOverviewH2(
+    section.lines,
+    overviewH2Names,
+  );
+  const trailingOverviewBlocks = overviewSections.map((sec) => ({
+    kind: "markdown",
+    text: renderOverviewSection(sec, cleanCtx),
+  }));
 
   if (baseSubNames.size === 0 && baseProseNames.size === 0) {
     return {
@@ -888,14 +1313,17 @@ function parseBaseSection(section, config, flagged, cleanCtx) {
           sphere: config.sphere,
           bookSlug: resolveBookSlug(baseHeading, config, flagged),
           tags: baseHeading.tags,
-          body: cleanOldSopBody(section.lines.join("\n"), cleanCtx),
+          body: cleanOldSopBody(keptLines.join("\n"), cleanCtx),
         },
       ],
-      overviewBlocks: [{ kind: "marker", name: baseHeading.name }],
+      overviewBlocks: [
+        { kind: "marker", name: baseHeading.name },
+        ...trailingOverviewBlocks,
+      ],
     };
   }
 
-  const { preambleLines, blocks } = splitH4SubBlocks(section.lines);
+  const { preambleLines, blocks } = splitH4SubBlocks(keptLines);
   const mainBodyLines = [...preambleLines];
   const baseTalents = [];
   const overviewBlocks = [{ kind: "marker", name: baseHeading.name }];
@@ -934,6 +1362,7 @@ function parseBaseSection(section, config, flagged, cleanCtx) {
     body: cleanOldSopBody(mainBodyLines.join("\n"), cleanCtx),
   });
 
+  overviewBlocks.push(...trailingOverviewBlocks);
   return { baseTalents, overviewBlocks };
 }
 
@@ -963,11 +1392,21 @@ function mergeTalentDuplicate(existing, incoming, ctx) {
   }
 }
 
-function parseTalentSection(section, sectionTags, ctx) {
+function resolveTalentId(parsedId, sectionTitle, config) {
+  return (
+    config.sectionIdOverrides?.[sectionTitle]?.[parsedId] ??
+    config.idOverrides?.[parsedId] ??
+    parsedId
+  );
+}
+
+function parseTalentSection(section, sectionTitle, sectionTags, ctx, tier) {
   const { preambleLines, blocks } = splitH4SubBlocks(section.lines);
+  const targetMap =
+    tier === "advanced" ? ctx.advancedTalentsById : ctx.talentsById;
   for (const block of blocks) {
     const parsed = parseOldSopHeading(block.rawTitle);
-    const id = ctx.config.idOverrides?.[parsed.id] ?? parsed.id;
+    const id = resolveTalentId(parsed.id, sectionTitle, ctx.config);
     const body = cleanOldSopBody(block.lines.join("\n"), ctx.cleanCtx);
     const tags = [...new Set([...parsed.tags, ...sectionTags])].sort();
     const bookSlug = resolveBookSlug(
@@ -978,19 +1417,19 @@ function parseTalentSection(section, sectionTags, ctx) {
     const candidate = {
       id,
       name: parsed.name,
-      tier: "basic",
+      tier,
       sphere: ctx.config.sphere,
       bookSlug,
       hasExplicitCitation: Boolean(parsed.sourceKey),
       tags,
       body,
     };
-    const existing = ctx.talentsById.get(candidate.id);
+    const existing = targetMap.get(candidate.id);
     if (existing) {
       ctx.stats.deduplicated += 1;
       mergeTalentDuplicate(existing, candidate, ctx);
     } else {
-      ctx.talentsById.set(candidate.id, candidate);
+      targetMap.set(candidate.id, candidate);
     }
   }
   return cleanOldSopBody(preambleLines.join("\n"), ctx.cleanCtx);
@@ -1015,9 +1454,9 @@ function appendBaseSection(section, ctx) {
   }
 }
 
-function appendTalentSection(section, title, sectionTags, ctx) {
-  const preamble = parseTalentSection(section, sectionTags, ctx);
-  if (preamble) {
+function appendTalentSection(section, title, sectionTags, ctx, tier = "basic") {
+  const preamble = parseTalentSection(section, title, sectionTags, ctx, tier);
+  if (preamble && !ctx.skipPreambleNames.has(title.toLowerCase())) {
     ctx.overviewParts.push(`### ${title}\n\n${preamble}`);
   }
 }
@@ -1032,7 +1471,18 @@ function processSphereSection(section, ctx) {
   }
   const sectionTags = ctx.config.talentSections[parsedTitle.name];
   if (sectionTags !== undefined) {
-    appendTalentSection(section, parsedTitle.name, sectionTags, ctx);
+    appendTalentSection(section, parsedTitle.name, sectionTags, ctx, "basic");
+    return;
+  }
+  const advSectionTags = ctx.config.advancedTalentSections?.[parsedTitle.name];
+  if (advSectionTags !== undefined) {
+    appendTalentSection(
+      section,
+      parsedTitle.name,
+      advSectionTags,
+      ctx,
+      "advanced",
+    );
     return;
   }
   if (ctx.overviewNames.has(lowerName)) {
@@ -1051,11 +1501,33 @@ function processSphereSection(section, ctx) {
   }
 }
 
+function resolveIntroAndDescription(introText, config) {
+  if (config.introMode === "overview") {
+    return {
+      description: config.defaultDescription || "",
+      leadingOverview: introText || "",
+    };
+  }
+  if (config.introMode === "first-sentence" && introText) {
+    const match = introText.match(/^([^.!?]+[.!?])\s+([\s\S]+)$/);
+    if (match) {
+      return {
+        description: match[1].trim(),
+        leadingOverview: match[2].trim(),
+      };
+    }
+  }
+  return {
+    description: introText || config.defaultDescription || "",
+    leadingOverview: "",
+  };
+}
+
 /**
  * @typedef {object} ParsedOldSopTalent
  * @property {string} id
  * @property {string} name
- * @property {"base" | "basic"} tier
+ * @property {"base" | "basic" | "advanced"} tier
  * @property {string} sphere
  * @property {string} bookSlug
  * @property {boolean} [hasExplicitCitation]
@@ -1074,7 +1546,10 @@ export function parseOldSopSphere(rawText, config, options = {}) {
   const preprocessed = preprocessOldSopSource(rawText);
   const { introLines, sections } = splitTopLevelSections(preprocessed);
   const introText = cleanOldSopBody(introLines.join("\n"), cleanCtx);
-  const description = introText || config.defaultDescription || "";
+  const { description, leadingOverview } = resolveIntroAndDescription(
+    introText,
+    config,
+  );
 
   const ctx = {
     config,
@@ -1083,9 +1558,17 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     overviewNames: new Set(
       (config.overviewSections ?? []).map((n) => n.toLowerCase()),
     ),
+    skipPreambleNames: new Set(
+      (config.skipPreambleSections ?? []).map((n) => n.toLowerCase()),
+    ),
     baseTalents: /** @type {ParsedOldSopTalent[]} */ ([]),
     talentsById: /** @type {Map<string, ParsedOldSopTalent>} */ (new Map()),
-    overviewParts: /** @type {string[]} */ ([]),
+    advancedTalentsById: /** @type {Map<string, ParsedOldSopTalent>} */ (
+      new Map()
+    ),
+    overviewParts: /** @type {string[]} */ (
+      leadingOverview ? [leadingOverview] : []
+    ),
     skippedSections: /** @type {string[]} */ ([]),
     unexpectedSections: /** @type {string[]} */ ([]),
     citationConflicts: /** @type {string[]} */ ([]),
@@ -1109,6 +1592,7 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     },
     baseTalents: ctx.baseTalents,
     basicTalents: [...ctx.talentsById.values()],
+    advancedTalents: [...ctx.advancedTalentsById.values()],
     skippedSections: ctx.skippedSections,
     unexpectedSections: ctx.unexpectedSections,
     citationConflicts: ctx.citationConflicts,
@@ -1147,17 +1631,19 @@ function renderSectionDefinitionsYaml(sectionDefinitions) {
 }
 
 export function renderSphereMarkdown(sphereEntry) {
-  const fm = [
+  const fmLines = [
     "---",
     `id: ${yamlQuote(sphereEntry.id)}`,
     `name: ${yamlQuote(sphereEntry.name)}`,
     `icon: ${sphereEntry.icon}`,
-    `description: ${yamlQuote(sphereEntry.description)}`,
-    "tags: []",
-    renderSectionDefinitionsYaml(sphereEntry.sectionDefinitions),
-    "---",
-  ].join("\n");
-  return `${fm}\n\n${sphereEntry.body}\n`;
+  ];
+  if (sphereEntry.description) {
+    fmLines.push(`description: ${yamlQuote(sphereEntry.description)}`);
+  }
+  fmLines.push("tags: []");
+  fmLines.push(renderSectionDefinitionsYaml(sphereEntry.sectionDefinitions));
+  fmLines.push("---");
+  return `${fmLines.join("\n")}\n\n${sphereEntry.body}\n`;
 }
 
 export function renderTalentMarkdown(talent) {
@@ -1193,7 +1679,11 @@ function buildOutputPlan(parsed, contentDir) {
     content: renderSphereMarkdown(sphere),
   });
 
-  for (const talent of [...parsed.baseTalents, ...parsed.basicTalents]) {
+  for (const talent of [
+    ...parsed.baseTalents,
+    ...parsed.basicTalents,
+    ...(parsed.advancedTalents ?? []),
+  ]) {
     plan.push({
       bookSlug: talent.bookSlug,
       filePath: path.join(
@@ -1283,8 +1773,9 @@ function logSphereReport(sphereId, parsed, plan, writeResult) {
   for (const item of plan) {
     byBook[item.bookSlug] = (byBook[item.bookSlug] ?? 0) + 1;
   }
+  const advCount = parsed.advancedTalents?.length ?? 0;
   console.log(
-    `[${sphereId}] base=${parsed.baseTalents.length} basic=${parsed.basicTalents.length} dedup=${parsed.deduplicated} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped} books=${JSON.stringify(byBook)}`,
+    `[${sphereId}] base=${parsed.baseTalents.length} basic=${parsed.basicTalents.length} advanced=${advCount} dedup=${parsed.deduplicated} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped} books=${JSON.stringify(byBook)}`,
   );
   if (parsed.skippedSections.length > 0) {
     console.log(`  SKIPPED SECTIONS: ${parsed.skippedSections.join(" | ")}`);
