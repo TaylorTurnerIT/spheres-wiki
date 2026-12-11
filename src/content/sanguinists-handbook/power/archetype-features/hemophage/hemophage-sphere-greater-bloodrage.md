@@ -2,7 +2,7 @@
 id: "hemophage-sphere-greater-bloodrage"
 name: "Sphere Greater Bloodrage"
 archetypeId: "hemophage"
-level: 1
+level: 11
 alters:
   - "pf1e-greater-bloodrage"
 tags: []

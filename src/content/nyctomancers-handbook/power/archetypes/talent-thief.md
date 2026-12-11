@@ -6,4 +6,4 @@ spheres: ["dark"]
 tags: []
 ---
 
-The Talent Thief is a Spheres of Power archetype for the Unchained Rogue class.
+The Talent Thief is an archetype for the Unchained Rogue that allows them to steal shadows (and powers) from their targets.

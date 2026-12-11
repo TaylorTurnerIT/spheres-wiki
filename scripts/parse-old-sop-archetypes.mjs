@@ -248,7 +248,9 @@ export const OLD_PF1E_ARCHETYPE_CONFIGS = Object.fromEntries(
       ["conjuration"],
     ),
 
-    // Verified Blood handbook (`old-blood.txt`)
+    // Verified Blood handbook (`old-blood.txt`): the Blood sphere debuted in
+    // 2019 *The Sanguinist's Handbook*; `[CS]` on `old-blood.txt:253` denotes
+    // Champions blended-training rules, not the 2017 *Champions of the Spheres* book.
     cfg("hemophage", "Hemophage", "bloodrager", "sanguinists-handbook", [
       "blood",
     ]),
@@ -260,7 +262,8 @@ export const OLD_PF1E_ARCHETYPE_CONFIGS = Object.fromEntries(
       ["blood"],
     ),
 
-    // Verified sphere-handbook-indexed PF1e archetypes (`old-<sphere>.txt`)
+    // Verified sphere-handbook-indexed PF1e archetypes (`old-<sphere>.txt`):
+    // `alter-ego` is indexed under Conjuration-Focused Archetypes in `old-conjuration.txt`.
     cfg("alter-ego", "Alter-Ego", "vigilante", "conjurers-handbook", [
       "conjuration",
     ]),
@@ -395,8 +398,8 @@ export const OLD_PF1E_ARCHETYPE_CONFIGS = Object.fromEntries(
       "nature",
     ]),
 
-    // Unmarked PF1e archetype (The Wraith book not on main -> spheres-of-power)
-    cfg("ghost-stepper", "Ghost Stepper", "rogue", "spheres-of-power"),
+    // Verified *The Wraith* (DTRPG 253910, merged in PR #157; inherits edition: "original")
+    cfg("ghost-stepper", "Ghost Stepper", "rogue", "the-wraith"),
   ].map((entry) => [entry.id, entry]),
 );
 
@@ -768,27 +771,71 @@ function splitArchetypeBlocks(preprocessed) {
   };
 }
 
-export function detectFeatureLevel(bodyText) {
-  const firstPara = bodyText.split(/\n{2,}/)[0] ?? "";
-  const firstSent = firstPara.split(/(?<=[.!?])\s+/)[0] ?? firstPara;
-  const searchText = `${firstSent}\n${firstPara}`;
+const BASE_FEATURE_LEVEL_MAP = {
+  "pf1e-greater-bloodrage": 11,
+  "pf1e-mighty-bloodrage": 20,
+};
 
-  const numMatch = searchText.match(
-    /(?:^|\.\s+)(?:At|Starting at|Beginning at|Upon reaching)\s+(\d+)(?:st|nd|rd|th)\s+level\b/im,
-  );
-  if (numMatch) return Number.parseInt(numMatch[1], 10);
+function parseOrdinalOrDigit(raw) {
+  if (/^\d+$/.test(raw)) return Number.parseInt(raw, 10);
+  return ORDINAL_WORDS[raw.toLowerCase()] ?? null;
+}
 
-  const lvlMatch = searchText.match(
-    /(?:^|\.\s+)(?:At|Starting at|Beginning at)\s+level\s+(\d+)\b/im,
-  );
-  if (lvlMatch) return Number.parseInt(lvlMatch[1], 10);
+function matchOpeningLevelPhrase(sentence) {
+  const patterns = [
+    /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+(\d+)(?:st|nd|rd|th)\s+level(?:\s+on)?\b/i,
+    /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+level\s+(\d+)\b/i,
+    /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+([a-z]+)\s+level(?:\s+on)?\b/i,
+    /^(\d+)(?:st|nd|rd|th)\s+level\s*,/i,
+    /\bwho\s+reach\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
+    /\bof\s+at\s+least\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
+  ];
+  for (const re of patterns) {
+    const m = sentence.match(re);
+    if (!m) continue;
+    const parsed = parseOrdinalOrDigit(m[1]);
+    if (parsed !== null) return parsed;
+  }
+  return null;
+}
 
-  const wordMatch = searchText.match(
-    /(?:^|\.\s+)(?:At|Starting at|Beginning at)\s+([a-z]+)\s+level\b/im,
+function matchGainAtLevel(sentence) {
+  // Conditional "If ... chooses to gain ... at 5th..." (e.g. Nature Bond)
+  // applies at level 1 when the choice is made, not level 5.
+  if (/^if\b/i.test(sentence)) return null;
+  if (!/\bgains?\b/i.test(sentence)) return null;
+  const m = sentence.match(
+    /\bat\s+(?:(\d+)(?:st|nd|rd|th)|([a-z]+))(?:\s+level\b|,)/i,
   );
-  if (wordMatch) {
-    const mapped = ORDINAL_WORDS[wordMatch[1].toLowerCase()];
-    if (mapped) return mapped;
+  if (!m) return null;
+  return parseOrdinalOrDigit(m[1] ?? m[2]);
+}
+
+function isLevel1MechanicalGrant(sentence) {
+  return /\b(?:gains?|may\s+(?:spend|use|recharge|cast|select|choose|imbue|make))\b/i.test(
+    sentence,
+  );
+}
+
+export function detectFeatureLevel(bodyText, replaces = [], alters = []) {
+  const firstPara = (bodyText.split(/\n{2,}/)[0] ?? "").trim();
+  const sentences = firstPara.split(/(?<=[.!?])\s+/);
+  const firstSent = sentences[0] ?? "";
+  const secondSent = sentences[1] ?? "";
+
+  const fromFirst =
+    matchOpeningLevelPhrase(firstSent) ?? matchGainAtLevel(firstSent);
+  if (fromFirst !== null) return fromFirst;
+
+  if (secondSent && !isLevel1MechanicalGrant(firstSent)) {
+    const fromSecond = matchOpeningLevelPhrase(secondSent);
+    if (fromSecond !== null) return fromSecond;
+  }
+
+  for (const target of [...replaces, ...alters]) {
+    if (Object.hasOwn(BASE_FEATURE_LEVEL_MAP, target)) {
+      return BASE_FEATURE_LEVEL_MAP[target];
+    }
   }
   return 1;
 }
@@ -913,9 +960,20 @@ export function detectMutuallyExclusive(bodyText) {
   return true;
 }
 
+function stripOverrideDirectives(text) {
+  return text
+    .replace(
+      /\s*(?:This(?:\s+ability)?|These(?:\s+abilities)?)\s+[^.]*\b(?:modifies|alters|replaces)\b[^.]*\.?/gi,
+      "",
+    )
+    .trim();
+}
+
 export function extractClassOverrides(featureName, bodyText) {
   const lower = featureName.toLowerCase();
-  const firstPara = (bodyText.split(/\n{2,}/)[0] ?? "").trim();
+  const firstPara = stripOverrideDirectives(
+    (bodyText.split(/\n{2,}/)[0] ?? "").trim(),
+  );
   if (!firstPara) return undefined;
 
   if (lower === "alignment") {
@@ -1167,16 +1225,69 @@ function formatClassLabel(classSlug) {
     .join(" ");
 }
 
+const ARCHIVE_SPHERE_INDEX_FILES = [...KNOWN_ORIGINAL_SPHERES].map(
+  (sphere) => `old-${sphere}.txt`,
+);
+
+function extractSummaryLinesAfterHeading(lines, startIdx) {
+  const parts = [];
+  for (let j = startIdx + 1; j < lines.length; j += 1) {
+    const trimmed = lines[j].trim();
+    if (!trimmed) {
+      if (parts.length > 0) break;
+      continue;
+    }
+    if (/^(?:\+|\[\[\/div|----)/i.test(trimmed)) break;
+    parts.push(trimmed);
+  }
+  return parts.join(" ").trim();
+}
+
+function scanSingleSphereIndexSummaries(filePath, summaries) {
+  const lines = fs
+    .readFileSync(filePath, "utf8")
+    .replace(/\r\n/g, "\n")
+    .split("\n");
+  const headRe =
+    /^\+\+\*\s+-?(?:##[0-9a-fA-F]+\|)?\[\[\[(?:Old\s+)?([^\]|]+)(?:\|[^\]]+)?\]\]\]/i;
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].trim().match(headRe);
+    if (!match) continue;
+    const slug = asciiKebab(match[1].trim());
+    if (!slug || summaries.has(slug)) continue;
+    const desc = extractSummaryLinesAfterHeading(lines, i);
+    if (desc) summaries.set(slug, desc);
+  }
+}
+
+export function scanArchiveSphereSummaries(archiveDir = DEFAULT_ARCHIVE_DIR) {
+  const summaries = new Map();
+  if (!archiveDir || !fs.existsSync(archiveDir)) return summaries;
+  for (const fileName of ARCHIVE_SPHERE_INDEX_FILES) {
+    const filePath = path.join(archiveDir, fileName);
+    if (fs.existsSync(filePath)) {
+      scanSingleSphereIndexSummaries(filePath, summaries);
+    }
+  }
+  return summaries;
+}
+
 function buildArchetypeIntroBody(
   config,
   introLines,
   recommendedLines,
   cleanCtx,
+  archiveSummary,
 ) {
   const intro = cleanOldSopBody(introLines.join("\n"), cleanCtx);
+  const summaryFromIndex =
+    !intro && archiveSummary
+      ? cleanOldSopBody(stripWikidotColor(archiveSummary), cleanCtx)
+      : "";
   const recommended = cleanOldSopBody(recommendedLines.join("\n"), cleanCtx);
   const lead =
     intro ||
+    summaryFromIndex ||
     `The ${config.name} is a Spheres of Power archetype for the ${formatClassLabel(config.className)} class.`;
   return recommended ? `${lead}\n\n${recommended}` : lead;
 }
@@ -1196,8 +1307,8 @@ function buildFeatureEntry(block, archetypeMeta, cleanCtx, seenIds, ctx) {
   }
   seenIds.add(featureId);
 
-  const level = detectFeatureLevel(body);
   const { replaces, alters } = extractReplacesAndAlters(body);
+  const level = detectFeatureLevel(body, replaces, alters);
   const mutuallyExclusive = detectMutuallyExclusive(body);
   const classOverrides = extractClassOverrides(name, body);
 
@@ -1265,6 +1376,7 @@ function buildValidatedArchetypeAndFeatures(
     introLines,
     recommendedLines,
     cleanCtx,
+    ctx.archiveSummary,
   );
 
   const seenFeatureIds = new Set();
@@ -1351,6 +1463,8 @@ export function parseOldSopArchetype(rawText, config, options = {}) {
     contentDir,
     existingIds:
       options.existingIds ?? scanExistingOriginalArchetypeIds(contentDir),
+    archiveSummary:
+      options.archiveSummary ?? options.archiveSummaries?.get(config.id) ?? "",
     bodyArtifacts,
     idCollisions,
     errors,
@@ -1648,6 +1762,7 @@ function runSingleArchetype(id, opts, shared) {
     existingIds: shared.existingIds,
     validClassCarriers: shared.validClassCarriers,
     linkResolver: shared.linkResolver,
+    archiveSummaries: shared.archiveSummaries,
   });
   return { id, parsed, plan: buildOutputPlan(parsed, opts.contentDir) };
 }
@@ -1658,6 +1773,7 @@ function main() {
     existingIds: scanExistingOriginalArchetypeIds(opts.contentDir),
     validClassCarriers: scanValidClassCarriers(opts.contentDir),
     linkResolver: buildOriginalSafeLinkResolver(opts.contentDir),
+    archiveSummaries: scanArchiveSphereSummaries(opts.archiveDir),
   };
 
   const runs = opts.archetypes.map((id) =>

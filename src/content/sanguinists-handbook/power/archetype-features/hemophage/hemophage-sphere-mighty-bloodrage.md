@@ -2,7 +2,7 @@
 id: "hemophage-sphere-mighty-bloodrage"
 name: "Sphere Mighty Bloodrage"
 archetypeId: "hemophage"
-level: 1
+level: 20
 alters:
   - "pf1e-mighty-bloodrage"
 tags: []

@@ -2,7 +2,7 @@
 id: "geosurveyor-magic-talents"
 name: "Magic Talents"
 archetypeId: "geosurveyor"
-level: 1
+level: 2
 tags: []
 ---
 

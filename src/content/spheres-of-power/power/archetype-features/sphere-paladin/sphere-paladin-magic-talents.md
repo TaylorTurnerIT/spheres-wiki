@@ -2,7 +2,7 @@
 id: "sphere-paladin-magic-talents"
 name: "Magic Talents"
 archetypeId: "sphere-paladin"
-level: 1
+level: 5
 tags: []
 ---
 

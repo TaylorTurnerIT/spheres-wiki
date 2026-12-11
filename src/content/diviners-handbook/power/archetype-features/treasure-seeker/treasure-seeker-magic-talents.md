@@ -2,7 +2,7 @@
 id: "treasure-seeker-magic-talents"
 name: "Magic Talents"
 archetypeId: "treasure-seeker"
-level: 1
+level: 5
 replaces:
   - "pf1e-rogues-edge"
 tags: []

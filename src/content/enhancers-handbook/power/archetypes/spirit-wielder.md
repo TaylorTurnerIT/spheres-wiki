@@ -6,4 +6,4 @@ spheres: ["enhancement"]
 tags: []
 ---
 
-The Spirit-Wielder is a Spheres of Power archetype for the Fighter class.
+The Spirit-Wielder is a Fighter that can coax out the spirits of their weapons to provide added benefits in combat.

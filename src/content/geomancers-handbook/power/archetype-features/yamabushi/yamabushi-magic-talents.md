@@ -2,7 +2,7 @@
 id: "yamabushi-magic-talents"
 name: "Magic Talents"
 archetypeId: "yamabushi"
-level: 1
+level: 4
 tags: []
 ---
 

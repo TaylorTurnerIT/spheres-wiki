@@ -2,7 +2,7 @@
 id: "psychic-medium-magic-talents"
 name: "Magic Talents"
 archetypeId: "psychic-medium"
-level: 1
+level: 2
 tags: []
 ---
 

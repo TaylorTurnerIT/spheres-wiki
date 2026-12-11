@@ -6,4 +6,4 @@ spheres: ["war"]
 tags: []
 ---
 
-The War Hero is a Spheres of Power archetype for the Fighter class.
+The War Hero is an archetype for the Fighter that allows them to call forth beneficial auras when they ascend to greatness.

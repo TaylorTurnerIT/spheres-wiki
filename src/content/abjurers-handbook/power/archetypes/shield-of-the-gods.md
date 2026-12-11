@@ -7,4 +7,4 @@ spheres: ["protection"]
 tags: []
 ---
 
-The Shield of the Gods is a Spheres of Power archetype for the Inquisitor class.
+The Shield of the Gods is an Inquisitor who is especially good at using the Protection sphere to shield themselves from harm.

@@ -2,7 +2,7 @@
 id: "jikininki-magic-talents"
 name: "Magic Talents"
 archetypeId: "jikininki"
-level: 1
+level: 5
 tags: []
 ---
 

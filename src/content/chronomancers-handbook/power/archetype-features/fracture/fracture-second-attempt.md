@@ -2,7 +2,7 @@
 id: "fracture-second-attempt"
 name: "Second Attempt"
 archetypeId: "fracture"
-level: 1
+level: 10
 replaces:
   - "pf1e-bonus-feat-normally"
 tags: ["supernatural"]

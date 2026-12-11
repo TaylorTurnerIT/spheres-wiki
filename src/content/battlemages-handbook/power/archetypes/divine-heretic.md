@@ -6,4 +6,4 @@ spheres: ["war"]
 tags: []
 ---
 
-The Divine Heretic is a Spheres of Power archetype for the Warpriest class.
+The Divine Heretic is an archetype for the Warpriest that takes them away from their deity and focuses more on war as a whole.

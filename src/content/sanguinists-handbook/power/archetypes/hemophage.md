@@ -6,4 +6,4 @@ spheres: ["blood"]
 tags: []
 ---
 
-The Hemophage is a Spheres of Power archetype for the Bloodrager class.
+The Hemophage is an archetype for the Bloodrager that can gain bloodline powers by consuming them from enemies.

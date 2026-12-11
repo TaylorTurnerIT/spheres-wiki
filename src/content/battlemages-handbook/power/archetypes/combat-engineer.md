@@ -6,4 +6,4 @@ spheres: ["war"]
 tags: []
 ---
 
-The Combat Engineer is a Spheres of Power archetype for the Alchemist class.
+The Combat Engineer is an archetype for the Alchemist that focuses on creating Devices that enhance their abilities with the War sphere.

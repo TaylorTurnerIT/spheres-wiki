@@ -2,7 +2,7 @@
 id: "time-thief-steal-time"
 name: "Steal Time"
 archetypeId: "time-thief"
-level: 1
+level: 10
 replaces:
   - "pf1e-rogue-talent-normally"
 tags: ["supernatural"]

@@ -6,4 +6,4 @@ spheres: ["life"]
 tags: []
 ---
 
-The Worldsoul Incarnate is a Spheres of Power archetype for the Barbarian class.
+Worldsoul Incarnates are Barbarians and Unchained Barbarians who have learned to embrace the euphoric rapture of nature's power and channel it for a variety of effects.

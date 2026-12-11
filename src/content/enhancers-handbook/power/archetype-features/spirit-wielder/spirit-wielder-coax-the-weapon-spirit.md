@@ -2,7 +2,7 @@
 id: "spirit-wielder-coax-the-weapon-spirit"
 name: "Coax The Weapon-Spirit"
 archetypeId: "spirit-wielder"
-level: 6
+level: 2
 replaces:
   - "pf1e-bravery"
 tags: ["supernatural"]
