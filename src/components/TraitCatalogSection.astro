@@ -1,12 +1,17 @@
 ---
 import EntryCard from "@/components/EntryCard.astro";
 import {
-  classifyEntryProvenance,
+  classifyChildCardProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
 import { url } from "@/lib/url";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { ClassTraitEntry, TagEntry, BookMeta } from "@/lib/types";
+import type {
+  BookMeta,
+  ClassTraitEntry,
+  PowerEdition,
+  TagEntry,
+} from "@/lib/types";
 
 interface CatalogEntry {
   trait: ClassTraitEntry;
@@ -24,9 +29,20 @@ interface Props {
   className: string;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
+  /** Effective Power edition of the owning class, if any */
+  ownerEdition?: PowerEdition;
 }
 
-const { featureId, featureName, entries, systemId, className, tagMap, bookMetaMap } = Astro.props;
+const {
+  featureId,
+  featureName,
+  entries,
+  systemId,
+  className,
+  tagMap,
+  bookMetaMap,
+  ownerEdition,
+} = Astro.props;
 
 /** Catalogs at least this long get an inline text filter. */
 const FILTER_THRESHOLD = 12;
@@ -74,10 +90,11 @@ const filterLabel = `Filter ${featureName} options`;
         bookMetaMap={bookMetaMap}
         system={trait.system}
         provenance={compactProvenance(
-          classifyEntryProvenance(
+          classifyChildCardProvenance(
             bookMetaMap.get(trait.sourceBook),
             trait.edition,
             trait.system,
+            ownerEdition,
           ),
         )}
       >

@@ -11,8 +11,10 @@ import EntryCard from '@/components/EntryCard.astro';
 import MobileToc from '@/components/MobileToc.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import {
+  classifyChildCardProvenance,
   classifyEntryProvenance,
   compactProvenance,
+  resolveEffectivePowerEdition,
 } from '@/lib/contentPreferences';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
@@ -267,6 +269,11 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
 const archetypeProvenance = compactProvenance(
   classifyEntryProvenance(sourceBook, archetype.edition, archetype.system),
 );
+const archetypeEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  archetype.edition,
+  archetype.system,
+);
 ---
 <WikiPage title={`${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`} activeNamespace={system}>
 
@@ -332,10 +339,11 @@ const archetypeProvenance = compactProvenance(
                 bookMetaMap={bookMetaMap}
                 system={trait.system}
                 provenance={compactProvenance(
-                  classifyEntryProvenance(
+                  classifyChildCardProvenance(
                     bookMetaMap.get(trait.sourceBook),
                     trait.edition,
                     trait.system,
+                    archetypeEdition,
                   ),
                 )}
               />

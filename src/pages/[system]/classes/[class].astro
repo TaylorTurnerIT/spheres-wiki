@@ -16,6 +16,7 @@ import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import {
   classifyEntryProvenance,
   compactProvenance,
+  resolveEffectivePowerEdition,
 } from '@/lib/contentPreferences';
 import { stripBodySource } from '@/lib/renderBody';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
@@ -312,6 +313,11 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
 const classProvenance = compactProvenance(
   classifyEntryProvenance(sourceBook, cls.edition, cls.system),
 );
+const classEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  cls.edition,
+  cls.system,
+);
 ---
 <WikiPage title={`${cls.name} — ${sysConfig.label} Wiki`} activeNamespace={system}>
 
@@ -364,6 +370,7 @@ const classProvenance = compactProvenance(
           bookMetaMap={bookMetaMap}
           systemId={system}
           className={cls.id}
+          ownerEdition={classEdition}
         />
       ))}
 

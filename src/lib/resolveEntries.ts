@@ -3,6 +3,7 @@
 import {
   type AssignedIdentityRecord,
   assignSystemUniqueIds,
+  compareRecordsByPublishedDate,
   contentEntryKey,
   type IdentityRecord,
 } from "./entryIdentity";
@@ -485,9 +486,9 @@ function buildResolvedMapsFromAssigned(
     );
   }
 
-  // Apply patches only after every base entry is present. This keeps equal-date
-  // tie-breaking deterministic without allowing a patch to run before its
-  // target merely because its slug sorts first.
+  // Apply patches only after every base entry is present, sorted strictly in
+  // chronological publishedDate order (SPEC V21) regardless of edition priority.
+  patches.sort(compareRecordsByPublishedDate);
   for (const { entry } of patches) {
     const targetId = entry.modifies;
     if (!targetId) continue;
