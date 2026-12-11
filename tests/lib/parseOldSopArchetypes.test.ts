@@ -930,6 +930,13 @@ describe("Wave 6B-2 Sphere-class archetypes", () => {
       ),
     ).toBe(20);
     expect(
+      detectFeatureLevel(
+        "At 20th the dragonblooded's hearitage comes to complete fruition.",
+      ),
+    ).toBe(20);
+    expect(detectFeatureLevel("At 1st glance, this seems ordinary.")).toBe(1);
+    expect(detectFeatureLevel("At 3rd round, the effect ends.")).toBe(1);
+    expect(
       detectMutuallyExclusive(
         "This alters greater transformation. Other archetypes can still replace greater transformation.",
       ),

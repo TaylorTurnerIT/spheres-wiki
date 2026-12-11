@@ -1353,6 +1353,7 @@ function matchOpeningLevelPhrase(sentence) {
     /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+(\d+)(?:st|nd|rd|th)\s+level(?:\s+on)?\b/i,
     /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+level\s+(\d+)\b/i,
     /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+([a-z]+)\s+level(?:\s+on)?\b/i,
+    /^(?:At|Starting at|Beginning at|Upon reaching|From)\s+(1\d|20|[1-9])(?:st|nd|rd|th)(?:,|\s+(?:the|a|an|you|her|his|their)\b)/i,
     /^(\d+)(?:st|nd|rd|th)\s+level\s*,/i,
     /^When\s+[^,]+?\s+reaches\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
     /^Whenever\s+[^,]+?\s+of\s+(\d+)(?:st|nd|rd|th)\s+level\b/i,
