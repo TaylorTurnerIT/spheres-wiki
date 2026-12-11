@@ -1,0 +1,28 @@
+---
+id: "worldsoul-incarnate-primal-channeling"
+name: "Primal Channeling"
+archetypeId: "worldsoul-incarnate"
+level: 1
+replaces:
+  - "pf1e-fast-movement"
+  - "pf1e-greater-rage"
+  - "pf1e-indomitable-will"
+  - "pf1e-tireless-rage"
+  - "pf1e-mighty-rage"
+tags: ["supernatural"]
+---
+
+While enraptured, the worldsoul incarnate may channel primal energy to create powerful supernatural effects. Whenever she spends a free action to enter or maintain rapture, she gains a number of vitality points equal to her class level. She may spend vitality points to achieve different effects. At the end of her turn, she loses all unspent vitality points.
+
+- **Fight or Flight:** As a free action, the worldsoul incarnate may spend a vitality point to gain a +4 dodge bonus until the beginning of her next turn against an enemy of her choice that she can see. She may acquire this bonus against multiple targets in a single round, but not multiple times against the same target in the same round.
+- **Hurricane Strike:** As a full-round action, the worldsoul incarnate may spend 14 vitality points to summon forth ghostly spirits that echo her physical form, each of which makes a single attack before disappearing. The worldsoul incarnate may make a single melee attack against every enemy within 20 ft she can see. These attacks are at her full BAB.
+- **Life Force:** The worldsoul incarnate may spend any number of vitality points as a free action to gain an equal number of temporary hit points. This ability can only be used if she is injured, and cannot raise her current hit points plus her temporary hit points to be higher than her maximum hit points. The temporary hit points last until the end of rapture, and stack with themselves and with temporary hit points from other sources.
+- **Mighty Blow:** The worldsoul incarnate may spend 1 vitality point as a free action to add a +2 circumstance bonus to any attack roll (including attack rolls to confirm critical hits) or damage roll made with a melee or thrown weapon, or to add a +2 circumstance bonus to any skill or attribute check that uses her Strength, Dexterity or Constitution, or to add +2 to a CMB roll. The decision to use this ability is made after dice are rolled, but before the results are announced. Although this ability can be used multiple times per turn, it can only be used once per die roll.
+- **Primal Ascension:** The worldsoul incarnate may spend 20 vitality points as a standard action to benefit from the restore ability of the Life sphere, using her class level as her caster level. This removes all conditions, all attribute damage and drain, and removes all temporary negative levels.
+- **Restoring Force:** The worldsoul incarnate may spend 11 vitality points as a swift action to benefit from the restore ability of the Life sphere, using her class level as her caster level.
+- **Sunder Magic:** As a swift action, the worldsoul incarnate may spend 17 vitality points to dispel any number of magical effects that currently afflict them.
+- **Surge of Movement:** The worldsoul incarnate may spend a 2 vitality points as a free action to move 5 feet. This movement draws attacks of opportunity normally and ignores difficult terrain. She may do this multiple times in a turn.
+- **Vicious Cycle:** The worldsoul incarnate may spend 8 vitality points as a free action to make an attack at her full BAB against a target she has already successfully hit with an attack this turn.
+- **Vital Force:** The worldsoul incarnate may spend 5 vitality points as a free action to regain 1 hit point.
+
+This replaces fast movement, greater rage, indomitable will, tireless rage, and mighty rage.
