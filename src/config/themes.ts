@@ -34,6 +34,8 @@ export type BuiltInThemeId =
   | "light-vellum"
   | "light-sage"
   | "dark-night"
+  | "dark-night-glacier"
+  | "dark-night-d"
   | "dark-parchment"
   | "dark-smoked-umber"
   | "dark-mahogany"
@@ -138,6 +140,52 @@ export const THEMES: readonly ThemeDefinition[] = [
       "--clr-muted": "#aebbd8",
       "--clr-brand": "#8fb0ff",
       "--clr-power": "#7fb0f0",
+      "--clr-might": "#f0934e",
+      "--clr-guile": "#c09bf5",
+      "--clr-champ": "#6fd27d",
+      "--clr-active": "#8fb0ff",
+      "--clr-cta": "#6fd27d",
+      "--clr-tag-rules": "#f08ba0",
+    },
+  },
+  {
+    id: "dark-night-glacier",
+    label: "Dark Night (Glacier)",
+    description:
+      "Dark Night navy with Glacier Cerulean (#62c9e8) Power accent.",
+    polarity: "dark",
+    heroVariant: "night",
+    tokens: {
+      "--clr-bg": "#131a2b",
+      "--clr-surface": "#1e2942",
+      "--clr-border": "#3a4a6e",
+      "--clr-text": "#e6ecf8",
+      "--clr-muted": "#aebbd8",
+      "--clr-brand": "#8fb0ff",
+      "--clr-power": "#62c9e8",
+      "--clr-might": "#f0934e",
+      "--clr-guile": "#c09bf5",
+      "--clr-champ": "#6fd27d",
+      "--clr-active": "#8fb0ff",
+      "--clr-cta": "#6fd27d",
+      "--clr-tag-rules": "#f08ba0",
+    },
+  },
+  {
+    id: "dark-night-d",
+    label: "Dark Night (Cyan D)",
+    description:
+      "Dark Night navy with high-separation Cyan D (#19dae3) Power accent.",
+    polarity: "dark",
+    heroVariant: "night",
+    tokens: {
+      "--clr-bg": "#131a2b",
+      "--clr-surface": "#1e2942",
+      "--clr-border": "#3a4a6e",
+      "--clr-text": "#e6ecf8",
+      "--clr-muted": "#aebbd8",
+      "--clr-brand": "#8fb0ff",
+      "--clr-power": "#19dae3",
       "--clr-might": "#f0934e",
       "--clr-guile": "#c09bf5",
       "--clr-champ": "#6fd27d",
