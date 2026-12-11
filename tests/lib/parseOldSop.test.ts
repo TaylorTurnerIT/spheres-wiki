@@ -758,4 +758,53 @@ describe("parse-old-sop converter", () => {
       'edition: "original"',
     );
   });
+
+  it("extracts leading (requires ...) prefixes from talent bodies into *Requires ...* paragraphs", () => {
+    const rawNature = [
+      "title:Old Nature",
+      "You command the terrain.",
+      "",
+      "+* Geomancing [Core]",
+      "Base geomancing.",
+      "",
+      "+* Air Talents",
+      "++++* ##000000|Wind Blades (air, geomancing) [Apoc]##",
+      "(requires air) As a concentration effect, you may create harsh winds.",
+    ].join("\n");
+
+    const parsed = parseOldSopSphere(rawNature, OLD_SPHERE_CONFIGS.nature);
+    const windBlades = parsed.basicTalents.find((t) => t.id === "wind-blades");
+    expect(windBlades?.bookSlug).toBe("spheres-apocrypha-nature-package-air");
+    expect(windBlades?.body).toBe(
+      "*Requires air.*\n\nAs a concentration effect, you may create harsh winds.",
+    );
+  });
+
+  it("preserves non-boilerplate Wiki Notes from configured skipped sections like Advanced Life Talents", () => {
+    const rawLife = [
+      "title:Old Life",
+      "You wield the powers of life.",
+      "",
+      "+* Invigorate [Core]",
+      "Base invigorate.",
+      "",
+      "+* Cure [Core]",
+      "Base cure.",
+      "",
+      "+* Restore [Core]",
+      "Base restore.",
+      "",
+      "+* [*http://spheresofpower.wikidot.com/advanced-talents#advanced-life-talents Advanced Life Talents]",
+      "Click the header above to visit the Advanced Talents page.",
+      "",
+      "The Spheres of Power Wiki recommends allowing the Advanced Life Talents even if no other Advanced Talents are permitted.",
+    ].join("\n");
+
+    const parsed = parseOldSopSphere(rawLife, OLD_SPHERE_CONFIGS.life);
+    expect(parsed.unexpectedSections).toEqual([]);
+    expect(parsed.sphereEntry.body).toContain(
+      "**Wiki Note:** The Spheres of Power Wiki recommends allowing the Advanced Life Talents even if no other Advanced Talents are permitted.",
+    );
+    expect(parsed.sphereEntry.body).not.toContain("Click the header above");
+  });
 });
