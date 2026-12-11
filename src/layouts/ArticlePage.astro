@@ -8,6 +8,7 @@ import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
+import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import type { ArticleEntry, BookMeta } from "@/lib/types";
 
 interface Props {
@@ -33,6 +34,7 @@ const {
 // Articles outside a system should remain top-level pages.
 const sys = article.system;
 const sysLabel = sys ? SYSTEMS[sys as keyof typeof SYSTEMS]?.label : undefined;
+const displayBook = isDisplayableSourceBook(book) ? book : undefined;
 
 const tocItems = showToc ? buildTocTree(headings) : [];
 // A lone H2 still earns an outline when it has subsections.
@@ -84,11 +86,11 @@ const pageDescription =
         <slot />
       </div>
 
-      {(book || Astro.slots.has('sidebar') || hasToc) && (
+      {(displayBook || Astro.slots.has('sidebar') || hasToc) && (
         <aside class="article-sidebar" id="article-sidebar">
           {hasToc && <ArticleTOC items={tocItems} system={sys} />}
           <slot name="sidebar" />
-          {book && <BookCard book={book} />}
+          {displayBook && <BookCard book={displayBook} />}
         </aside>
       )}
     </div>
