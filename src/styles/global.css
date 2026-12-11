@@ -830,7 +830,7 @@ a:hover {
   .main > .tab-nav > .tab:focus-visible {
     outline-offset: -2px;
   }
-  /* NOTE: .header-nav/grid/.home-store-divider overrides live at the end of
+  /* NOTE: .header-nav/grid overrides live at the end of
      this file — same-specificity base rules below would otherwise beat them. */
   .page-title-rule {
     width: 100%;
@@ -1878,11 +1878,22 @@ h6 {
   color: var(--clr-brand);
 }
 
-/* ── Home store section ──────────────────────────────────── */
+/* ── Home store section (StoreBar.astro: Home + Store) ───── */
 .home-store {
   margin-top: 24px;
   border-top: 1.5px solid var(--clr-border);
   padding-top: 16px;
+  container-type: inline-size;
+}
+/* Store page: the page title rule already separates the showcase. */
+.home-store--bare {
+  margin: var(--sp-2) 0 var(--sp-4);
+  border-top: none;
+  padding-top: 0;
+}
+/* The item's flex gap already spaces a slotted heading from its cards. */
+.home-store .section-heading {
+  margin-bottom: var(--sp-1);
 }
 .home-store-header {
   display: flex;
@@ -1909,62 +1920,55 @@ h6 {
   text-decoration: underline;
 }
 .home-store-body {
+  --home-store-cols: 2;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 16px;
+  flex-direction: column;
+  gap: var(--sp-4);
 }
 .home-store-item {
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
-  max-width: 100%;
-}
-.home-store-item--core {
-  flex: 1 1 500px;
 }
 .home-store-divider {
-  width: 0;
-  border-left: 0.5px solid var(--clr-border);
-  align-self: stretch;
-  flex-shrink: 0;
-  margin: 0 4px;
+  border-top: 0.5px solid var(--clr-border);
 }
 .home-store-row,
 .home-store-core-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(var(--home-store-cols), minmax(0, 180px));
+  gap: var(--sp-2);
 }
-@media (max-width: 1200px) {
+/* Six core books split evenly into 2, 3 or 6 columns: no short last row. */
+@container (min-width: 440px) {
   .home-store-body {
-    flex-direction: column;
-    gap: 16px;
+    --home-store-cols: 3;
+  }
+}
+@container (min-width: 720px) {
+  .home-store-body {
+    --home-store-cols: 6;
+  }
+}
+/* Room for all eight cards in one row: latest releases beside core books. */
+@container (min-width: 1080px) {
+  .home-store-body {
+    flex-direction: row;
+  }
+  /* Grow 2:6 from each side's inner gaps, so all eight cards match. */
+  .home-store-item--latest {
+    flex: 2 1 var(--sp-2);
   }
   .home-store-item--core {
-    flex: none;
-    width: 100%;
+    flex: 6 1 calc(5 * var(--sp-2));
+  }
+  .home-store-row {
+    --home-store-cols: 2;
   }
   .home-store-divider {
-    width: 100%;
-    height: 0;
-    border-left: none;
-    border-top: 0.5px solid var(--clr-border);
-    margin: 0;
-    align-self: auto;
-  }
-}
-@media (max-width: 768px) {
-  .home-store-item {
-    width: 100%;
-    padding: 0;
-  }
-  .home-store-row,
-  .home-store-core-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-    gap: 8px;
+    border-top: none;
+    border-left: 0.5px solid var(--clr-border);
   }
 }
 .home-store-group-label {
@@ -2799,15 +2803,25 @@ a.talent-tag:hover {
   text-decoration: none;
   color: inherit;
 }
+/* The showcase grid sets the card width. */
 .home-store .store-card {
-  flex: none;
-  max-width: 160px;
-  width: 160px;
+  width: auto;
+  max-width: none;
+  container: showcase-card / inline-size;
 }
-@media (max-width: 768px) {
-  .home-store .store-card {
-    width: 100%;
-    max-width: none;
+/* Cards under about 140px wide: give titles a third line, and keep only the
+   title on a fallback cover (the publisher is printed below it anyway). */
+@container showcase-card (max-width: 124px) {
+  .home-store .store-title {
+    -webkit-line-clamp: 3;
+    height: 3.6em;
+  }
+  .home-store .store-card-cover-placeholder {
+    padding: var(--sp-2);
+  }
+  .home-store .store-cover-rule,
+  .home-store .store-cover-publisher {
+    display: none;
   }
 }
 .store-card.is-link {
@@ -4582,14 +4596,6 @@ select.ts-hidden-select {
   }
   .ref-grid {
     grid-template-columns: 1fr;
-  }
-  .home-store-divider {
-    width: 100%;
-    height: 0;
-    border-left: none;
-    border-top: 0.5px solid var(--clr-border);
-    margin: 0;
-    align-self: auto;
   }
   .layout--mobile-flush {
     padding: 0 0 var(--sp-5);
