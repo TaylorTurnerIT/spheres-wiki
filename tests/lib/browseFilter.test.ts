@@ -4,6 +4,7 @@ import {
   type BrowseState,
   compareLetters,
   compareNames,
+  compareRowsByPrice,
   EMPTY_STATE,
   hasActiveBrowseFilters,
   letterOf,
@@ -167,5 +168,44 @@ describe("pickScrubLetter", () => {
         { letter: "C", top: 140, bottom: 160, disabled: true },
       ]),
     ).toBeNull();
+  });
+});
+
+describe("compareRowsByPrice", () => {
+  const rows = [
+    { name: "artifact", price: null },
+    { name: "costly", price: 9000 },
+    { name: "cheap b", price: 100 },
+    { name: "cheap a", price: 100 },
+    { name: "free", price: 0 },
+    { name: "bonus", price: null },
+  ];
+  const order = (direction: "asc" | "desc") =>
+    [...rows]
+      .sort((a, b) =>
+        compareRowsByPrice(a.price, b.price, a.name, b.name, direction),
+      )
+      .map((row) => row.name);
+
+  it("sorts low to high, ties by name, unpriced last", () => {
+    expect(order("asc")).toEqual([
+      "free",
+      "cheap a",
+      "cheap b",
+      "costly",
+      "artifact",
+      "bonus",
+    ]);
+  });
+
+  it("sorts high to low and still keeps unpriced last", () => {
+    expect(order("desc")).toEqual([
+      "costly",
+      "cheap a",
+      "cheap b",
+      "free",
+      "artifact",
+      "bonus",
+    ]);
   });
 });

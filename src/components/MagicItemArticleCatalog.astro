@@ -1,0 +1,75 @@
+---
+/**
+ * Compact list of the magic items that belong to a rules article. Global
+ * styles keep each row small: long articles list hundreds of items.
+ */
+import {
+  classifyChildCardProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
+import {
+  groupMagicItemsForCatalog,
+  MAGIC_ITEM_CATALOG_HEADING,
+} from "@/lib/magicItemCatalog";
+import type { BookMeta, MagicItemEntry, PowerEdition } from "@/lib/types";
+import { url } from "@/lib/url";
+
+interface Props {
+  items: MagicItemEntry[];
+  bookMetaMap: Map<string, BookMeta>;
+  articleEdition?: PowerEdition;
+  /** Heading ids the article already uses */
+  takenIds: string[];
+}
+
+const { items, bookMetaMap, articleEdition, takenIds } = Astro.props;
+const groups = groupMagicItemsForCatalog(items, takenIds);
+const provenanceOf = (item: MagicItemEntry) =>
+  compactProvenance(
+    classifyChildCardProvenance(
+      bookMetaMap.get(item.sourceBook),
+      item.edition,
+      item.system,
+      articleEdition,
+    ),
+  );
+---
+
+<section class="magic-item-catalog" data-pagefind-ignore>
+  <h2 id={MAGIC_ITEM_CATALOG_HEADING.slug}>{MAGIC_ITEM_CATALOG_HEADING.text}</h2>
+  {groups.map((group) => (
+    <Fragment>
+      <p class="mic-group">
+        <strong>{group.label}</strong> · <a href={url(group.browseHref)}>Browse and filter</a>
+      </p>
+      <ul>
+        {group.rows.map(({ item, anchor, href, meta, summary }) => (
+          <li id={anchor} data-pref-system={item.system} data-pref-provenance={provenanceOf(item)}>
+            <a href={url(href)}>{item.name}</a>
+            {meta && <small> · {meta}</small>}
+            {summary && <div>{summary}</div>}
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ))}
+</section>
+
+<style is:global>
+  .magic-item-catalog ul {
+    list-style: none;
+    margin: 0 0 var(--sp-4);
+    padding: 0;
+  }
+  .magic-item-catalog li {
+    padding: var(--sp-1) 0;
+    border-bottom: 1px solid var(--clr-border);
+    scroll-margin-top: calc(var(--header-h) + 8px);
+  }
+  .magic-item-catalog li small {
+    color: var(--clr-muted);
+  }
+  .magic-item-catalog li div {
+    font-size: var(--fs-sm);
+  }
+</style>

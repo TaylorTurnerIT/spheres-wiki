@@ -283,6 +283,24 @@ export type FeatEntry = BaseEntry & {
   hasPrerequisites?: boolean;
 };
 
+export type MagicItemEntry = BaseEntry & {
+  type: "magic-item";
+  system: string;
+  category: string;
+  slot?: string;
+  /** Display text, e.g. "4,000 gp", "+2 bonus", or "Artifact". */
+  price?: string;
+  /** Price in gp for sorting. Absent when the price is not one number. */
+  priceValue?: number;
+  casterLevel?: string;
+  aura?: string;
+  weight?: string;
+  scaling?: string;
+  summary?: string;
+  /** Id of the rules article that lists this item. */
+  sourceArticle?: string;
+};
+
 export type AnyEntry =
   | SphereEntry
   | TalentEntry
@@ -295,7 +313,8 @@ export type AnyEntry =
   | ArchetypeFeatureEntry
   | DrawbackEntry
   | BoonEntry
-  | TraditionEntry;
+  | TraditionEntry
+  | MagicItemEntry;
 
 /** Key used by a typed map: "system:id" (the map supplies the type). */
 export type EntryKey = string;
@@ -313,6 +332,7 @@ export type ResolvedMaps = {
   drawbackMap: Map<EntryKey, DrawbackEntry>;
   boonMap: Map<EntryKey, BoonEntry>;
   traditionMap: Map<EntryKey, TraditionEntry>;
+  magicItemMap: Map<EntryKey, MagicItemEntry>;
   /** Keyed by "type:system:id" so source provenance cannot collide. */
   entrySourceBook: Map<string, string>;
   /** Patch books are retained separately from the resolved entry's source. */

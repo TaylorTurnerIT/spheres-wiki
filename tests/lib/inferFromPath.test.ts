@@ -5,6 +5,7 @@ import {
   resolveArchetypeEntry,
   resolveCastingTraditionEntry,
   resolveClassEntry,
+  resolveMagicItemEntry,
   resolveSphereEntry,
 } from "../../src/lib/inferFromPath";
 
@@ -587,6 +588,37 @@ describe("resolveArchetypeEntry", () => {
   it("returns undefined for a path it does not own", () => {
     expect(
       resolveArchetypeEntry(["talents", "bluff"], identity),
+    ).toBeUndefined();
+  });
+});
+
+describe("magic item paths", () => {
+  it("{system}/magic-items/{category}/{id}.md → magic item with category", () => {
+    expect(inferFromPath("power/magic-items/charm/lucky-coin.md")).toEqual({
+      type: "magic-item",
+      category: "charm",
+      id: "lucky-coin",
+      system: "power",
+    });
+  });
+
+  it("magic-items/{id}.md → magic item without category", () => {
+    expect(inferFromPath("magic-items/lucky-coin.md")).toEqual({
+      type: "magic-item",
+      id: "lucky-coin",
+    });
+  });
+
+  it("never reads a category folder as another entry type", () => {
+    expect(
+      inferFromPath("might/magic-items/weapon-special-ability/keen.md").type,
+    ).toBe("magic-item");
+  });
+
+  it("ignores other paths", () => {
+    expect(resolveMagicItemEntry(["feats", "x"], identity)).toBeUndefined();
+    expect(
+      resolveMagicItemEntry(["magic-items", "a", "b", "c"], identity),
     ).toBeUndefined();
   });
 });

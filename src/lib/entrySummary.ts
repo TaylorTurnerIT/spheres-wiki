@@ -29,7 +29,7 @@ const LEADING_LABEL_RE =
 const LIST_MARKER_RE = /^(?:[-*+]|\d+\.)\s+/;
 
 const REF_TOKEN_RE =
-  /@(?:[a-z0-9-]+:)?(?:talent|feat|sphere|class|ability|article|archetype|class-trait|tag):([a-z0-9-]+)(?:#[a-z0-9-]+)?/gi;
+  /@(?:[a-z0-9-]+:)?(?:talent|feat|sphere|class|ability|article|archetype|class-trait|tag|magic-item):([a-z0-9-]+)(?:#[a-z0-9-]+)?/gi;
 
 const ABBREVIATIONS = new Set([
   "ft",
@@ -207,7 +207,7 @@ function extractFirstSentence(text: string): string {
   return text;
 }
 
-function truncateAtWordBoundary(text: string, maxLen: number): string {
+export function truncateAtWordBoundary(text: string, maxLen: number): string {
   if (text.length <= maxLen) return text;
   const limit = maxLen - 1;
   const slice = text.slice(0, limit);

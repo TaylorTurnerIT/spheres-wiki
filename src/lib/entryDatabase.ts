@@ -12,6 +12,7 @@ import {
 } from "./entryIdentity";
 import { normalizeEntryData } from "./entryNormalization";
 import { getPathDerivedFeatUrl } from "./featCategories";
+import { getMagicItemUrl } from "./magicItemCategories";
 import type { PowerEdition } from "./types";
 
 // Prefer the source tree so bundled Astro prerender chunks can resolve content.
@@ -31,6 +32,7 @@ const ENTRY_FRONTMATTER_KEYS = new Set([
   "type",
   "edition",
   "modifies",
+  "category",
 ]);
 
 interface EditionBucket {
@@ -528,6 +530,7 @@ const ENTRY_URL_BUILDERS: Record<
   archetype: buildArchetypeUrl,
   "class-trait": buildClassTraitUrl,
   tag: buildTagUrl,
+  "magic-item": buildMagicItemUrl,
 };
 
 function hasFields(entry: any, fields: string[]): boolean {
@@ -542,6 +545,11 @@ function buildTalentUrl(entry: any, basePath: string): string | null {
 function buildFeatUrl(entry: any, basePath: string): string | null {
   if (!hasFields(entry, ["system", "id"])) return null;
   return `${basePath}${getPathDerivedFeatUrl(entry)}`;
+}
+
+function buildMagicItemUrl(entry: any, basePath: string): string | null {
+  if (!hasFields(entry, ["system", "id"])) return null;
+  return `${basePath}${getMagicItemUrl(entry)}`;
 }
 
 function buildSphereUrl(entry: any, basePath: string): string | null {

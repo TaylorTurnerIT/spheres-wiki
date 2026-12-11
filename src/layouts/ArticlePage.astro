@@ -4,6 +4,7 @@ import WikiPage from "@/layouts/WikiPage.astro";
 import BookCard from "@/components/BookCard.astro";
 import ArticleTOC from "@/components/ArticleTOC.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
@@ -53,20 +54,6 @@ const tocItems = showToc ? buildTocTree(headings) : [];
 const hasToc =
   tocItems.length >= 2 ||
   (tocItems.length === 1 && tocItems[0].children.length > 0);
-// The switcher needs both editions. Pills keep a fixed order on both pages.
-const editionSwitch =
-  articleEdition && counterpart
-    ? {
-        current: articleEdition,
-        currentLabel: articleEdition === "ultimate" ? "Ultimate" : "Original",
-        otherLabel: counterpart.label,
-        otherHref: url(counterpart.href),
-        pills: [
-          { edition: "ultimate", label: "Ultimate" },
-          { edition: "original", label: "Original" },
-        ],
-      }
-    : undefined;
 const pageDescription =
   description ??
   `${article.name}${sysLabel ? ` — ${sysLabel}` : ""} reference article on Spheres Wiki.`;
@@ -91,23 +78,8 @@ const pageDescription =
 
     <h1 class="page-title">{article.name}</h1>
 
-    {editionSwitch && (
-      <div class="article-edition-bar" data-pagefind-ignore>
-        <nav class="article-edition-switcher" aria-label="Article edition">
-          {editionSwitch.pills.map(({ edition, label }) =>
-            edition === editionSwitch.current ? (
-              <span class="article-edition-pill" aria-current="page">{label}</span>
-            ) : (
-              <a class="article-edition-pill" href={editionSwitch.otherHref}>{label}</a>
-            ),
-          )}
-        </nav>
-        {/* CSS shows this only when the reading preference differs. */}
-        <p class="article-edition-mismatch" data-article-edition={editionSwitch.current}>
-          Viewing {editionSwitch.currentLabel} edition while {editionSwitch.otherLabel} mode is active.{" "}
-          <a href={editionSwitch.otherHref}>Switch to {editionSwitch.otherLabel} edition</a>
-        </p>
-      </div>
+    {articleEdition && counterpart && (
+      <EditionSwitcher current={articleEdition} counterpart={counterpart} label="Article edition" />
     )}
   </div>
 

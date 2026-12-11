@@ -10,6 +10,7 @@ Lighthouse concerns.
 | --- | ---: |
 | Search | 2,500 KiB |
 | Feat catalog | 3,000 KiB |
+| Magic item catalog | 781.25 KiB |
 | Tag catalog and tag pages | 6,500 KiB |
 | Casting-tradition builder | 1,500 KiB |
 | Article pages | 400 KiB |

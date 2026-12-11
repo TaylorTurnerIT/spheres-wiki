@@ -15,6 +15,8 @@ const ENTRY_TYPE_AUTO_TAGS: Partial<Record<AnyEntry["type"], string>> = {
   feat: "feat",
   sphere: "sphere",
   "class-trait": "class-trait",
+  // The category is not a tag: "charm" is also a Mind sphere tag.
+  "magic-item": "magic-item",
 };
 
 const TALENT_TIER_TAGS = new Set(["base", "basic", "advanced"]);

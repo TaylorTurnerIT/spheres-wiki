@@ -332,6 +332,20 @@ export const entrySchema = z.discriminatedUnion("type", [
     notes: z.array(z.string()).optional(),
     rules: z.array(ruleSchema).optional(),
   }),
+  z.object({
+    type: z.literal("magic-item"),
+    ...baseFields,
+    category: z.string().min(1),
+    slot: z.string().optional(),
+    price: z.string().optional(),
+    priceValue: z.number().nonnegative().optional(),
+    casterLevel: z.string().optional(),
+    aura: z.string().optional(),
+    weight: z.string().optional(),
+    scaling: z.string().optional(),
+    summary: z.string().optional(),
+    sourceArticle: z.string().optional(),
+  }),
 ]);
 
 // Auto-discover every book that has both a _book.yaml AND at least one .md entry.

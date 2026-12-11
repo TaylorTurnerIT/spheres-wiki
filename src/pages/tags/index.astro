@@ -8,7 +8,7 @@ import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { SYSTEMS } from "@/config/site";
 import { resolveEntries } from "@/lib/resolveEntries";
 
-const { tagMap, bookMetaMap, talentMap, featMap, sphereMap, classMap } = await resolveEntries();
+const { tagMap, bookMetaMap, talentMap, featMap, magicItemMap, sphereMap, classMap } = await resolveEntries();
 const sphereIndex = buildSystemIdIndex(sphereMap.values());
 
 // Track which systems use each tag
@@ -25,6 +25,7 @@ function recordTagSystems(tags: string[], system: string) {
 
 for (const t of talentMap.values())  recordTagSystems(t.tags, t.system);
 for (const f of featMap.values())    recordTagSystems(f.tags, f.system);
+for (const m of magicItemMap.values()) recordTagSystems(m.tags, m.system);
 for (const s of sphereMap.values())  recordTagSystems(s.tags, s.system);
 for (const c of classMap.values())   recordTagSystems(c.tags, c.system);
 
@@ -86,7 +87,7 @@ const sphereGroups = [...sphereGroupMap.values()]
   <hr class="page-title-rule" />
 
   <p class="tags-intro">
-    Tags appear as colored badges on every entry — talents, feats, spheres, and classes.
+    Tags appear as colored badges on every entry — talents, feats, magic items, spheres, and classes.
     Hover any badge for a description. Click it to browse every entry that carries that tag.
   </p>
 
