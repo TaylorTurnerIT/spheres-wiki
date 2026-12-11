@@ -3,25 +3,38 @@ import type { BookMeta } from '@/lib/types';
 import BookCard from './BookCard.astro';
 import { url } from '@/lib/url';
 
+/**
+ * The book showcase shared by Home and the Store page: two recent books beside
+ * (or above) every core book. Slots `latest-heading` and `core-heading` replace
+ * the compact group labels. Layout lives in global.css (`.home-store*`).
+ */
+type ShelfBook = BookMeta & { isComingSoon?: boolean };
+
 interface Props {
-  latestBooks: BookMeta[];
-  coreBooks: BookMeta[];
+  latestBooks: ShelfBook[];
+  coreBooks: ShelfBook[];
+  /** "Shop the Spheres" row and top rule; off where the page has its own title. */
+  showHeader?: boolean;
 }
 
-const { latestBooks, coreBooks } = Astro.props;
+const { latestBooks, coreBooks, showHeader = true } = Astro.props;
 ---
-<div class="home-store">
-  <div class="home-store-header">
-    <span class="home-store-title">Shop the Spheres</span>
-    <a class="home-store-browse" href={url('/store/')}>Browse all →</a>
-  </div>
+<div class:list={["home-store", !showHeader && "home-store--bare"]}>
+  {showHeader && (
+    <div class="home-store-header">
+      <span class="home-store-title">Shop the Spheres</span>
+      <a class="home-store-browse" href={url('/store/')}>Browse all →</a>
+    </div>
+  )}
 
   <div class="home-store-body">
     {latestBooks.length > 0 && (
-      <div class="home-store-item">
-        <div class="home-store-group-label">Latest Releases</div>
+      <div class="home-store-item home-store-item--latest">
+        <slot name="latest-heading">
+          <div class="home-store-group-label">Latest Releases</div>
+        </slot>
         <div class="home-store-row">
-          {latestBooks.map(book => <BookCard book={book} />)}
+          {latestBooks.map(book => <BookCard book={book} comingSoon={book.isComingSoon} />)}
         </div>
       </div>
     )}
@@ -32,9 +45,11 @@ const { latestBooks, coreBooks } = Astro.props;
 
     {coreBooks.length > 0 && (
       <div class="home-store-item home-store-item--core">
-        <div class="home-store-group-label">Core Books</div>
+        <slot name="core-heading">
+          <div class="home-store-group-label">Core Books</div>
+        </slot>
         <div class="home-store-core-row">
-          {coreBooks.map(book => <BookCard book={book} />)}
+          {coreBooks.map(book => <BookCard book={book} comingSoon={book.isComingSoon} />)}
         </div>
       </div>
     )}

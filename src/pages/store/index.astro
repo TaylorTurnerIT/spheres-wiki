@@ -3,6 +3,7 @@ import WikiPage from '@/layouts/WikiPage.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import BookCard from '@/components/BookCard.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import StoreBar from '@/components/StoreBar.astro';
 import StoreCarousel from '@/components/StoreCarousel.astro';
 import { resolveEntries } from '@/lib/resolveEntries';
 import {
@@ -31,7 +32,12 @@ const featuredCoreBooks: FeaturedBook[] = CORE_BOOK_SLUGS.map(slug => {
   };
 });
 
-const latestArrivals = latestReleases(allBooks, 2);
+// Core books have their own shelf, so they never repeat under New Arrivals.
+const latestArrivals = latestReleases(
+  allBooks,
+  2,
+  new Set([...CORE_BOOK_SLUGS, 'unknown-source']),
+);
 const publisherGroups = groupByPublisher(allBooks.filter(isVisiblePublisherBook));
 ---
 <WikiPage
@@ -43,34 +49,10 @@ const publisherGroups = groupByPublisher(allBooks.filter(isVisiblePublisherBook)
   <h1 class="page-title">Store</h1>
   <hr class="page-title-rule" />
 
-  <div class="store-top-row">
-    {/* New Arrivals */}
-    <div class="store-top-col">
-      {latestArrivals.length > 0 && (
-        <>
-          <SectionHeading level="eyebrow" label="New Arrivals" size="md" style="margin-top: 10px;" />
-          <div class="new-arrivals-row">
-            {latestArrivals.map(book => (
-              <div class="new-arrival-item">
-                <BookCard book={book} />
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-
-    {/* Featured Releases */}
-    <div class="store-top-col">
-      <SectionHeading level="eyebrow" label="Featured Core Releases" size="md" style="margin-top: 10px;" />
-
-      <StoreCarousel>
-        {featuredCoreBooks.map(book => (
-          <BookCard book={book} comingSoon={!!book.isComingSoon} />
-        ))}
-      </StoreCarousel>
-    </div>
-  </div>
+  <StoreBar latestBooks={latestArrivals} coreBooks={featuredCoreBooks} showHeader={false}>
+    <SectionHeading slot="latest-heading" level="eyebrow" label="New Arrivals" size="md" />
+    <SectionHeading slot="core-heading" level="eyebrow" label="Core Books" size="md" />
+  </StoreBar>
 
   {publisherGroups.length > 0 && (
     <>
@@ -90,39 +72,6 @@ const publisherGroups = groupByPublisher(allBooks.filter(isVisiblePublisherBook)
 </WikiPage>
 
 <style>
-  .store-top-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 30px;
-    align-items: start;
-    margin-bottom: 25px;
-  }
-  .store-top-col {
-    min-width: 0;
-  }
-  @media (max-width: 1024px) {
-    .store-top-row {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-  }
-
-  .new-arrivals-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 12px 8px 16px 0;
-    margin-top: -12px;
-  }
-
-  .new-arrival-item {
-    flex: 0 0 180px;
-    max-width: 180px;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-  }
-
   .store-publisher-group {
     margin-top: 15px;
   }
