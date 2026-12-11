@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
- * Converter for Original Spheres of Power sphere-focused feats
- * (`old-sphere-focused-feats.txt`).
+ * Converter for Original Spheres of Power feat archive pages:
+ *   - Sphere-focused feats (`old-sphere-focused-feats.txt`, default)
+ *   - Dual Sphere feats (`old-dual-sphere-feats.txt`, `--dual-sphere`)
+ *   - Handbook category feats (`old-<category>-feats.txt`, `--category <key>`)
+ *   - Combined Wave 5C-2A batch (`--wave5c2a`)
  *
  * Enforces a strict two-phase validate-before-write pipeline:
  *   1. Parse and validate all sections, citations, tags, cross-listed
@@ -27,6 +30,7 @@ const __dirname = path.dirname(__filename);
 const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../src/content");
 const DEFAULT_ARCHIVE_DIR = "/tmp/spheresofpower-wikidot-archive/pages";
 const DEFAULT_SOURCE_FILE = "old-sphere-focused-feats.txt";
+const DUAL_SPHERE_SOURCE_FILE = "old-dual-sphere-feats.txt";
 
 // Verified primary Original Handbook for each sphere with unmarked feats.
 export const PRIMARY_HANDBOOK_BY_SPHERE = {
@@ -78,6 +82,100 @@ const APOC_BOOK_BY_SPHERE_ID = {
   },
 };
 
+export const DUAL_SPHERE_APOC_BOOKS = {
+  "spirit-form": "spheres-apocrypha-nature-talents-spirit",
+  "natural-enhancement": "spheres-apocrypha-nature-talents-spirit",
+  "luminous-flame": "spheres-apocrypha-nature-talents-fire",
+  "march-of-the-treants": "spheres-apocrypha-nature-talents-metal-plant-water",
+  "primal-blast": "spheres-apocrypha-nature-talents-metal-plant-water",
+};
+
+const DUAL_SPHERE_ALLOWED_PAREN_TAGS = new Set([
+  "dual sphere",
+  "combat",
+  "admixture",
+]);
+
+const DUAL_SPHERE_OMIT_TAGS = new Set(["dual-sphere"]);
+
+// Verified Handbook category feat definitions for Wave 5C-2A.
+export const CATEGORY_FEAT_CONFIGS = {
+  admixture: {
+    sourceFile: "old-admixture-feats.txt",
+    bookSlug: "destroyers-handbook",
+    folder: "admixture",
+    baseTags: ["admixture"],
+    allowedParenTags: new Set(["admixture", "dual sphere"]),
+    defaultSphere: "destruction",
+    skipIds: new Set(["illusionary-admixture"]),
+  },
+  anathema: {
+    sourceFile: "old-anathema-feats.txt",
+    bookSlug: "auspicians-handbook",
+    folder: "anathema",
+    baseTags: ["anathema"],
+    allowedParenTags: new Set(["anathema"]),
+  },
+  chance: {
+    sourceFile: "old-chance-feats.txt",
+    bookSlug: "auspicians-handbook",
+    folder: "chance",
+    baseTags: ["chance"],
+    allowedParenTags: new Set(["chance", "channeling"]),
+  },
+  companion: {
+    sourceFile: "old-companion-feats.txt",
+    bookSlug: "conjurers-handbook",
+    folder: "companion",
+    baseTags: ["companion"],
+    bracketTagsMode: true,
+    allowedBracketTags: new Set(["companion", "combat"]),
+    defaultSphere: "conjuration",
+    // USoP reworked Web Mastery into an Alteration/Combat feat; Original SoP
+    // requires Conjuration sphere + Web Spinner.
+    sphereOverrides: { "web-mastery": "conjuration" },
+  },
+  necrosis: {
+    sourceFile: "old-necrosis-feats.txt",
+    bookSlug: "necromancers-handbook",
+    folder: "necrosis",
+    baseTags: ["necrosis"],
+    allowedParenTags: new Set(["necrosis"]),
+    defaultSphere: "death",
+  },
+  proxy: {
+    sourceFile: "old-proxy-feats.txt",
+    bookSlug: "diviners-handbook",
+    folder: "proxy",
+    baseTags: ["proxy"],
+    allowedParenTags: new Set(["proxy", "drawback", "counterspell"]),
+    extraTagsById: { "proxy-counterspell": ["counterspell"] },
+  },
+  surreal: {
+    sourceFile: "old-surreal-feats.txt",
+    bookSlug: "tricksters-handbook",
+    folder: "surreal",
+    baseTags: ["surreal"],
+    allowedParenTags: new Set(["surreal", "combat"]),
+  },
+  squadron: {
+    sourceFile: "old-squadron-feats.txt",
+    bookSlug: "battlemages-handbook",
+    folder: "squadron",
+    baseTags: ["squadron"],
+    allowedParenTags: new Set(["squadron"]),
+    defaultSphere: "war",
+    skipCitationKeys: new Set(["high. hb"]),
+  },
+  "wild-magic": {
+    sourceFile: "old-wild-magic-feats.txt",
+    bookSlug: "wild-magic",
+    folder: "wild-magic",
+    baseTags: ["wild-magic"],
+    allowedParenTags: new Set(["wild magic"]),
+  },
+};
+
 // Canonical sphere assignment for the 3 intra-file cross-listed duplicate pairs.
 export const DUPLICATE_CANONICAL_SPHERE = {
   "dark-comedy": "dark",
@@ -87,7 +185,7 @@ export const DUPLICATE_CANONICAL_SPHERE = {
 
 // Mixed-edition books whose `_book.yaml` omits `edition` and therefore require
 // explicit `edition: "original"` in feat frontmatter.
-const MIXED_EDITION_BOOKS = new Set(["abjurers-handbook"]);
+const MIXED_EDITION_BOOKS = new Set(["abjurers-handbook", "wild-magic"]);
 
 // Protected books that this converter must never write into.
 const PROTECTED_BOOKS = new Set([
@@ -105,7 +203,7 @@ const BODY_ARTIFACT_PATTERNS = [
   { label: "raw Wikidot table ||~", re: /\|\|~/ },
   {
     label: "leaked citation bracket",
-    re: /\[(?:Core|Apoc|Abj\.?\s*HB|Fey\s*HB)\]/i,
+    re: /\[(?:Core|Apoc|Abj\.?\s*HB|Fey\s*HB|High\.?\s*HB)\]/i,
   },
   { label: "leaked *Source:* line", re: /^\*Source:/im },
   { label: "raw HTML tag", re: /<\/?[a-zA-Z][^>]*>/ },
@@ -148,6 +246,96 @@ export function parseFeatHeading(rawTitle) {
   };
 }
 
+function collectBracketTags(brackets, allowedBracketTags, tags, unknownTags) {
+  for (const group of brackets) {
+    for (const rawPiece of group.split(",")) {
+      const piece = rawPiece.trim();
+      if (!piece) continue;
+      if (allowedBracketTags.has(piece.toLowerCase())) {
+        tags.add(kebab(piece));
+      } else {
+        unknownTags.push(piece);
+      }
+    }
+  }
+}
+
+function stripAllowedParenTags(
+  title,
+  allowedParenTags,
+  omitTags,
+  tags,
+  unknownTags,
+) {
+  return title
+    .replace(/\s*\(([^)]+)\)/g, (full, inner) => {
+      const pieces = inner
+        .split(",")
+        .map((p) => p.trim())
+        .filter(Boolean);
+      const badPieces = pieces.filter((p) => {
+        const lower = p.toLowerCase();
+        return (
+          !ALLOWED_HEADING_PARENS.has(lower) && !allowedParenTags.has(lower)
+        );
+      });
+      if (badPieces.length > 0) {
+        unknownTags.push(...badPieces);
+        return full;
+      }
+      for (const piece of pieces) {
+        const lower = piece.toLowerCase();
+        if (ALLOWED_HEADING_PARENS.has(lower)) continue;
+        const tagId = kebab(piece);
+        if (!omitTags.has(tagId)) tags.add(tagId);
+      }
+      return "";
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function parseTaggedFeatHeading(rawTitle, options = {}) {
+  const allowedParenTags = options.allowedParenTags ?? new Set();
+  const omitTags = options.omitTags ?? new Set();
+  const bracketTagsMode = Boolean(options.bracketTagsMode);
+  const allowedBracketTags = options.allowedBracketTags ?? new Set();
+
+  const cleaned = normalizeQuotes(stripWikidotColor(rawTitle)).trim();
+  const brackets = [...cleaned.matchAll(/\[([^\]]+)\]/g)].map((m) =>
+    m[1].trim(),
+  );
+  const tags = new Set();
+  const unknownTags = [];
+  let sourceKey = null;
+  let unknownBrackets = [];
+
+  if (bracketTagsMode) {
+    collectBracketTags(brackets, allowedBracketTags, tags, unknownTags);
+  } else {
+    sourceKey = brackets.length === 1 ? brackets[0] : null;
+    unknownBrackets = brackets.length > 1 ? brackets : [];
+  }
+
+  const withoutBrackets = cleaned.replace(/\s*\[[^\]]+\]/g, "").trim();
+  const title = stripAllowedParenTags(
+    withoutBrackets,
+    allowedParenTags,
+    omitTags,
+    tags,
+    unknownTags,
+  );
+
+  return {
+    name: title,
+    id: kebab(title),
+    sourceKey,
+    tags: [...tags].sort(),
+    unknownTags,
+    unknownBrackets,
+  };
+}
+
 export function cleanFeatBody(rawBody, cleanCtx) {
   // Normalize `^^**Wiki Note:**^^ ...` so it renders identically to
   // `^^**Wiki Note:** ...^^`, and bold bare leading `Benefit:`.
@@ -172,25 +360,34 @@ export function normalizeMechanicalBody(body) {
     .trim();
 }
 
-// ─── Stage 2: Disk collision scanning ────────────────────────────────────────
+// ─── Stage 2: Disk metadata & collision scanning ─────────────────────────────
 
-function readYamlEdition(filePath) {
+function readYamlField(filePath, fieldName) {
   if (!fs.existsSync(filePath)) return "";
   const raw = fs.readFileSync(filePath, "utf8");
-  return raw.match(/^edition:\s*["']?([^"'\s#]+)["']?/m)?.[1] ?? "";
+  const re = new RegExp(`^${fieldName}:\\s*["']?([^"'\\s#]+)["']?`, "m");
+  return raw.match(re)?.[1] ?? "";
 }
 
 function readFeatFrontmatterMeta(filePath) {
   const head = fs.readFileSync(filePath, "utf8").slice(0, 1024);
   const fm = head.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!fm) return { edition: "", isMythic: false };
+  if (!fm)
+    return {
+      edition: "",
+      sphere: undefined,
+      dualSphere: undefined,
+      isMythic: false,
+    };
   const edition = fm[1].match(/^edition:\s*["']?([^"'\s#]+)["']?/m)?.[1] ?? "";
+  const sphere = fm[1].match(/^sphere:\s*["']?([^"'\s#]+)["']?/m)?.[1];
+  const dualSphere = fm[1].match(/^dualSphere:\s*["']?([^"'\s#]+)["']?/m)?.[1];
   const isMythic =
     /\btags:\s*\[[^\]]*["']?mythic["']?[^\]]*\]/.test(fm[1]) ||
     /^tags:\s*\r?\n(?:[ \t]+-[ \t]+[^\r\n]+\r?\n)*[ \t]+-[ \t]+["']?mythic["']?\s*$/m.test(
       fm[1],
     );
-  return { edition, isMythic };
+  return { edition, sphere, dualSphere, isMythic };
 }
 
 function collectPowerFeatFiles(dir, out) {
@@ -232,13 +429,93 @@ export function scanExistingPowerFeatIds(contentDir) {
   for (const book of fs.readdirSync(contentDir, { withFileTypes: true })) {
     if (!book.isDirectory()) continue;
     const bookDir = path.join(contentDir, book.name);
-    const bookEdition = readYamlEdition(path.join(bookDir, "_book.yaml"));
+    const bookEdition = readYamlField(
+      path.join(bookDir, "_book.yaml"),
+      "edition",
+    );
     scanBookPowerFeats(bookDir, bookEdition, idMap);
   }
   return idMap;
 }
 
-// ─── Stage 3: Section splitting & feat parsing ───────────────────────────────
+export function scanUsopFeatMetadata(contentDir) {
+  const metaMap = new Map();
+  if (!contentDir) return metaMap;
+  const usopFeatsDir = path.join(
+    contentDir,
+    "ultimate-spheres-of-power",
+    "power",
+    "feats",
+  );
+  const files = [];
+  collectPowerFeatFiles(usopFeatsDir, files);
+  for (const filePath of files) {
+    const id = path.basename(filePath, ".md");
+    const { sphere, dualSphere } = readFeatFrontmatterMeta(filePath);
+    const category = path.basename(path.dirname(filePath));
+    metaMap.set(id, { sphere, dualSphere, category });
+  }
+  return metaMap;
+}
+
+export function scanBookPublishedDates(contentDir) {
+  const dateMap = new Map();
+  if (!contentDir || !fs.existsSync(contentDir)) return dateMap;
+  for (const book of fs.readdirSync(contentDir, { withFileTypes: true })) {
+    if (!book.isDirectory()) continue;
+    const date = readYamlField(
+      path.join(contentDir, book.name, "_book.yaml"),
+      "publishedDate",
+    );
+    if (date) dateMap.set(book.name, date);
+  }
+  return dateMap;
+}
+
+// ─── Stage 3: Shared parsing context & helpers ───────────────────────────────
+
+function createParseContext(options) {
+  const unmappedLinks = new Set();
+  const cleanCtx = {
+    linkResolver:
+      options.linkResolver ??
+      buildRepoLinkResolver(options.linkContentDir ?? DEFAULT_CONTENT_DIR),
+    unmappedLinks,
+  };
+  return {
+    contentDir: options.contentDir ?? null,
+    existingIds:
+      options.existingIds ?? scanExistingPowerFeatIds(options.contentDir),
+    cleanCtx,
+    unmappedLinks,
+    featsById: new Map(),
+    unexpectedSections: [],
+    unknownSourceKeys: [],
+    unknownTags: [],
+    duplicateMismatches: [],
+    idCollisions: [],
+    bodyArtifacts: [],
+    flagged: [],
+    stats: { deduplicated: 0, skippedByCitation: 0 },
+  };
+}
+
+function finalizeParseResult(ctx, feats, extra = {}) {
+  return {
+    feats,
+    deduplicated: ctx.stats.deduplicated,
+    skippedByCitation: ctx.stats.skippedByCitation,
+    unexpectedSections: ctx.unexpectedSections,
+    unknownSourceKeys: ctx.unknownSourceKeys,
+    unknownTags: ctx.unknownTags,
+    duplicateMismatches: ctx.duplicateMismatches,
+    idCollisions: ctx.idCollisions,
+    bodyArtifacts: ctx.bodyArtifacts,
+    unmappedLinks: [...ctx.unmappedLinks].sort(),
+    flagged: ctx.flagged,
+    ...extra,
+  };
+}
 
 function splitSphereSections(preprocessed) {
   const lines = preprocessed.split("\n");
@@ -318,27 +595,28 @@ export function buildFeatFilePath(contentDir, feat) {
     feat.bookSlug,
     "power",
     "feats",
-    feat.sphere,
+    feat.folder ?? feat.sphere,
     `${feat.id}.md`,
   );
 }
 
-function recordHeadingIssues(parsed, sphere, ctx) {
+function recordHeadingIssues(parsed, scopeLabel, ctx) {
   for (const tag of parsed.unknownTags) {
-    const msg = `Unknown heading tag "(${tag})" on "${parsed.name}" (${sphere})`;
+    const msg = `Unknown heading tag "(${tag})" on "${parsed.name}" (${scopeLabel})`;
     ctx.unknownTags.push(msg);
     ctx.flagged.push(msg);
   }
   if (parsed.unknownBrackets.length > 0) {
-    const msg = `Ambiguous citation brackets [${parsed.unknownBrackets.join("][")}] on "${parsed.name}" (${sphere})`;
+    const msg = `Ambiguous citation brackets [${parsed.unknownBrackets.join("][")}] on "${parsed.name}" (${scopeLabel})`;
     ctx.unknownSourceKeys.push(msg);
     ctx.flagged.push(msg);
   }
 }
 
 function recordBodyArtifacts(candidate, ctx) {
+  const scope = candidate.sphere ?? candidate.folder ?? "feat";
   for (const artifact of findBodyArtifacts(candidate.body)) {
-    const msg = `Leaked ${artifact} in "${candidate.name}" (${candidate.sphere}/${candidate.id})`;
+    const msg = `Leaked ${artifact} in "${candidate.name}" (${scope}/${candidate.id})`;
     ctx.bodyArtifacts.push(msg);
     ctx.flagged.push(msg);
   }
@@ -371,13 +649,50 @@ function checkDiskCollision(feat, ctx) {
   const diskPaths = ctx.existingIds.get(feat.id);
   if (!diskPaths) return;
   const targetPath = path.resolve(buildFeatFilePath(ctx.contentDir, feat));
+  const scope = feat.sphere ?? feat.folder ?? "feat";
   for (const diskPath of diskPaths) {
     if (diskPath === targetPath) continue;
-    const msg = `Feat id "${feat.id}" (${feat.sphere}) collides with existing same-edition/shared feat ${diskPath}`;
+    const msg = `Feat id "${feat.id}" (${scope}) collides with existing same-edition/shared feat ${diskPath}`;
     ctx.idCollisions.push(msg);
     ctx.flagged.push(msg);
   }
 }
+
+function hasUnexpectedPreamble(preambleLines) {
+  return preambleLines.some((line) => {
+    const t = line.trim();
+    return t !== "" && !/^-{4,}$/.test(t) && !/^\[\[#[^\]]*\]\]$/.test(t);
+  });
+}
+
+function validateSphereSection(section, ctx) {
+  const rawName = normalizeQuotes(stripWikidotColor(section.rawTitle)).trim();
+  const sphereId = kebab(rawName);
+  const { preambleLines, blocks, unexpectedHeadings } = splitFeatBlocks(
+    section.lines,
+  );
+
+  if (!VALID_SPHERES.has(sphereId) || blocks.length === 0) {
+    ctx.unexpectedSections.push(rawName);
+    ctx.flagged.push(
+      `Unexpected sphere section "${rawName}" (sphere=${sphereId}, entries=${blocks.length})`,
+    );
+    return null;
+  }
+  if (unexpectedHeadings.length > 0) {
+    ctx.unexpectedSections.push(rawName);
+    ctx.flagged.push(
+      `Unexpected heading(s) in "${rawName}": ${unexpectedHeadings.join(", ")}`,
+    );
+  }
+  if (hasUnexpectedPreamble(preambleLines)) {
+    ctx.unexpectedSections.push(rawName);
+    ctx.flagged.push(`Unexpected preamble prose in "${rawName}"`);
+  }
+  return { sphereId, blocks };
+}
+
+// ─── Stage 3A: Sphere-focused feats parser ───────────────────────────────────
 
 function processFeatBlock(block, sphere, ctx) {
   const parsed = parseFeatHeading(block.rawTitle);
@@ -389,6 +704,7 @@ function processFeatBlock(block, sphere, ctx) {
     id: parsed.id,
     name: parsed.name,
     sphere,
+    folder: sphere,
     bookSlug,
     tags: [],
     tier: "feat",
@@ -405,67 +721,10 @@ function processFeatBlock(block, sphere, ctx) {
   }
 }
 
-function hasUnexpectedPreamble(preambleLines) {
-  return preambleLines.some((line) => {
-    const t = line.trim();
-    return t !== "" && !/^-{4,}$/.test(t) && !/^\[\[#[^\]]*\]\]$/.test(t);
-  });
-}
-
-function processSphereSection(section, ctx) {
-  const rawName = normalizeQuotes(stripWikidotColor(section.rawTitle)).trim();
-  const sphereId = kebab(rawName);
-  const { preambleLines, blocks, unexpectedHeadings } = splitFeatBlocks(
-    section.lines,
-  );
-
-  if (!VALID_SPHERES.has(sphereId) || blocks.length === 0) {
-    ctx.unexpectedSections.push(rawName);
-    ctx.flagged.push(
-      `Unexpected sphere section "${rawName}" (sphere=${sphereId}, entries=${blocks.length})`,
-    );
-    return;
-  }
-  if (unexpectedHeadings.length > 0) {
-    ctx.unexpectedSections.push(rawName);
-    ctx.flagged.push(
-      `Unexpected heading(s) in "${rawName}": ${unexpectedHeadings.join(", ")}`,
-    );
-  }
-  if (hasUnexpectedPreamble(preambleLines)) {
-    ctx.unexpectedSections.push(rawName);
-    ctx.flagged.push(`Unexpected preamble prose in "${rawName}"`);
-  }
-
-  for (const block of blocks) {
-    processFeatBlock(block, sphereId, ctx);
-  }
-}
-
 export function parseOldSopSphereFocusedFeats(rawText, options = {}) {
-  const unmappedLinks = new Set();
-  const cleanCtx = {
-    linkResolver:
-      options.linkResolver ??
-      buildRepoLinkResolver(options.linkContentDir ?? DEFAULT_CONTENT_DIR),
-    unmappedLinks,
-  };
+  const ctx = createParseContext(options);
   const preprocessed = preprocessOldSopSource(rawText);
   const sections = splitSphereSections(preprocessed);
-  const ctx = {
-    contentDir: options.contentDir ?? null,
-    existingIds: scanExistingPowerFeatIds(options.contentDir),
-    cleanCtx,
-    featsById: new Map(),
-    unexpectedSections: [],
-    unknownSourceKeys: [],
-    unknownTags: [],
-    duplicateMismatches: [],
-    idCollisions: [],
-    bodyArtifacts: [],
-    flagged: [],
-    stats: { deduplicated: 0 },
-  };
 
   if (sections.length === 0) {
     ctx.unexpectedSections.push("(none)");
@@ -473,7 +732,11 @@ export function parseOldSopSphereFocusedFeats(rawText, options = {}) {
   }
 
   for (const section of sections) {
-    processSphereSection(section, ctx);
+    const validated = validateSphereSection(section, ctx);
+    if (!validated) continue;
+    for (const block of validated.blocks) {
+      processFeatBlock(block, validated.sphereId, ctx);
+    }
   }
 
   const feats = [...ctx.featsById.values()];
@@ -484,18 +747,451 @@ export function parseOldSopSphereFocusedFeats(rawText, options = {}) {
     bySphere[feat.sphere].push(feat);
   }
 
+  return finalizeParseResult(ctx, feats, { bySphere });
+}
+
+// ─── Stage 3B: Dual Sphere feats parser ──────────────────────────────────────
+
+function recordUnknownSource(msg, ctx) {
+  ctx.unknownSourceKeys.push(msg);
+  ctx.flagged.push(msg);
+  return "";
+}
+
+function compareHandbookDates(
+  primaryBook,
+  pairedBook,
+  publishedDates,
+  featName,
+  ctx,
+) {
+  const datePrimary = publishedDates.get(primaryBook);
+  const datePaired = publishedDates.get(pairedBook);
+  if (!datePrimary || !datePaired) {
+    return recordUnknownSource(
+      `Missing publishedDate for handbooks "${primaryBook}" or "${pairedBook}" on "${featName}"`,
+      ctx,
+    );
+  }
+  return datePaired > datePrimary ? pairedBook : primaryBook;
+}
+
+function pickLaterHandbook(
+  primarySphere,
+  pairedSphere,
+  publishedDates,
+  featName,
+  ctx,
+) {
+  const primaryBook = PRIMARY_HANDBOOK_BY_SPHERE[primarySphere];
+  const pairedBook = PRIMARY_HANDBOOK_BY_SPHERE[pairedSphere];
+  if (primaryBook && pairedBook) {
+    return compareHandbookDates(
+      primaryBook,
+      pairedBook,
+      publishedDates,
+      featName,
+      ctx,
+    );
+  }
+  const singleBook = primaryBook ?? pairedBook;
+  if (singleBook) return singleBook;
+  return recordUnknownSource(
+    `Unmarked dual-sphere feat "${featName}" (${primarySphere}/${pairedSphere}) has no primary handbook`,
+    ctx,
+  );
+}
+
+function resolveDualSphereBook(
+  id,
+  name,
+  primarySphere,
+  pairedSphere,
+  sourceKey,
+  publishedDates,
+  ctx,
+) {
+  if (!sourceKey) {
+    return pickLaterHandbook(
+      primarySphere,
+      pairedSphere,
+      publishedDates,
+      name,
+      ctx,
+    );
+  }
+  const lower = sourceKey.toLowerCase();
+  if (lower === "apoc") {
+    const apocBook = DUAL_SPHERE_APOC_BOOKS[id];
+    if (apocBook) return apocBook;
+    const msg = `Unmapped [Apoc] dual-sphere feat "${name}" (${id})`;
+    ctx.unknownSourceKeys.push(msg);
+    ctx.flagged.push(msg);
+    return "";
+  }
+  const mapped = CITATION_BOOK_MAP[lower];
+  if (mapped) return mapped;
+  const msg = `Unknown citation "[${sourceKey}]" on dual-sphere feat "${name}" (${id})`;
+  ctx.unknownSourceKeys.push(msg);
+  ctx.flagged.push(msg);
+  return "";
+}
+
+function pickDualSphereOrder(occA, occB, usopMeta) {
+  const usopSphere = usopMeta.get(occA.id)?.sphere;
+  if (usopSphere === occB.sphere) {
+    return { primary: occB, paired: occA };
+  }
+  return { primary: occA, paired: occB };
+}
+
+function verifyDualSpherePair(occA, occB, ctx) {
+  if (occA.sphere === occB.sphere) {
+    const msg = `Duplicate dual-sphere feat "${occA.id}" listed twice under same sphere (${occA.sphere})`;
+    ctx.idCollisions.push(msg);
+    ctx.flagged.push(msg);
+    return false;
+  }
+  const bodyMatch =
+    normalizeMechanicalBody(occA.body) === normalizeMechanicalBody(occB.body);
+  const citeMatch =
+    (occA.sourceKey ?? "").toLowerCase() ===
+    (occB.sourceKey ?? "").toLowerCase();
+  const tagsMatch = occA.tags.join(",") === occB.tags.join(",");
+  if (!bodyMatch || !citeMatch || !tagsMatch) {
+    const msg = `Mismatched dual-sphere pair for "${occA.id}" (${occA.sphere} vs ${occB.sphere})`;
+    ctx.duplicateMismatches.push(msg);
+    ctx.flagged.push(msg);
+    return false;
+  }
+  return true;
+}
+
+function collectDualSphereOccurrences(sections, ctx) {
+  const byId = new Map();
+  for (const section of sections) {
+    const validated = validateSphereSection(section, ctx);
+    if (!validated) continue;
+    for (const block of validated.blocks) {
+      const parsed = parseTaggedFeatHeading(block.rawTitle, {
+        allowedParenTags: DUAL_SPHERE_ALLOWED_PAREN_TAGS,
+        omitTags: DUAL_SPHERE_OMIT_TAGS,
+      });
+      recordHeadingIssues(parsed, validated.sphereId, ctx);
+      const body = cleanFeatBody(block.lines.join("\n"), ctx.cleanCtx);
+      const occ = {
+        id: parsed.id,
+        name: parsed.name,
+        sphere: validated.sphereId,
+        sourceKey: parsed.sourceKey,
+        tags: parsed.tags,
+        body,
+      };
+      recordBodyArtifacts(occ, ctx);
+      const list = byId.get(occ.id) ?? [];
+      list.push(occ);
+      byId.set(occ.id, list);
+    }
+  }
+  return byId;
+}
+
+export function parseOldSopDualSphereFeats(rawText, options = {}) {
+  const ctx = createParseContext(options);
+  const usopMeta =
+    options.usopMeta ??
+    scanUsopFeatMetadata(options.metaContentDir ?? DEFAULT_CONTENT_DIR);
+  const publishedDates =
+    options.publishedDates ??
+    scanBookPublishedDates(options.metaContentDir ?? DEFAULT_CONTENT_DIR);
+
+  const preprocessed = preprocessOldSopSource(rawText);
+  const sections = splitSphereSections(preprocessed);
+  if (sections.length === 0) {
+    ctx.unexpectedSections.push("(none)");
+    ctx.flagged.push("No H2 sphere sections found in dual-sphere input");
+  }
+
+  const occurrencesById = collectDualSphereOccurrences(sections, ctx);
+  const feats = [];
+  const bySphere = {};
+
+  for (const [id, occs] of occurrencesById) {
+    if (occs.length !== 2) {
+      const spheres = occs.map((o) => o.sphere).join(", ");
+      const msg = `Dual-sphere feat "${id}" has ${occs.length} occurrence(s) (${spheres}); expected 2`;
+      ctx.idCollisions.push(msg);
+      ctx.flagged.push(msg);
+      continue;
+    }
+    if (!verifyDualSpherePair(occs[0], occs[1], ctx)) continue;
+
+    ctx.stats.deduplicated += 1;
+    const { primary, paired } = pickDualSphereOrder(occs[0], occs[1], usopMeta);
+    const bookSlug = resolveDualSphereBook(
+      id,
+      primary.name,
+      primary.sphere,
+      paired.sphere,
+      primary.sourceKey,
+      publishedDates,
+      ctx,
+    );
+    const feat = {
+      id,
+      name: primary.name,
+      sphere: primary.sphere,
+      dualSphere: paired.sphere,
+      folder: primary.sphere,
+      bookSlug,
+      tags: primary.tags,
+      tier: "feat",
+      body: primary.body,
+    };
+    checkDiskCollision(feat, ctx);
+    feats.push(feat);
+    bySphere[feat.sphere] = bySphere[feat.sphere] ?? [];
+    bySphere[feat.sphere].push(feat);
+  }
+
+  return finalizeParseResult(ctx, feats, { bySphere });
+}
+
+// ─── Stage 3C: Handbook Category feats parser ────────────────────────────────
+
+function mergeCategoryTags(config, parsedTags, id) {
+  const merged = new Set([
+    ...(config.baseTags ?? []),
+    ...parsedTags,
+    ...(config.extraTagsById?.[id] ?? []),
+  ]);
+  return [...merged].sort();
+}
+
+function resolveCategorySphere(config, id, usopMeta) {
+  if (config.sphereOverrides && Object.hasOwn(config.sphereOverrides, id)) {
+    return config.sphereOverrides[id];
+  }
+  if (usopMeta.has(id)) {
+    return usopMeta.get(id).sphere;
+  }
+  return config.defaultSphere;
+}
+
+function checkCrossListedParity(
+  id,
+  body,
+  categoryKey,
+  crossListedFeatsById,
+  ctx,
+) {
+  const existing = crossListedFeatsById?.get(id);
+  if (!existing) return;
+  if (
+    normalizeMechanicalBody(body) !== normalizeMechanicalBody(existing.body)
+  ) {
+    const msg = `Cross-listed feat "${id}" in "${categoryKey}" differs mechanically from dual-sphere definition`;
+    ctx.duplicateMismatches.push(msg);
+    ctx.flagged.push(msg);
+  }
+}
+
+function checkCategoryCitation(parsed, categoryKey, config, ctx) {
+  const lowerCite = parsed.sourceKey?.toLowerCase();
+  if (lowerCite && config.skipCitationKeys?.has(lowerCite)) {
+    ctx.stats.skippedByCitation += 1;
+    return true;
+  }
+  if (parsed.sourceKey && !config.bracketTagsMode) {
+    recordUnknownSource(
+      `Unexpected citation "[${parsed.sourceKey}]" on "${parsed.name}" (${categoryKey})`,
+      ctx,
+    );
+  }
+  return false;
+}
+
+function registerCategoryFeat(feat, categoryKey, ctx) {
+  recordBodyArtifacts(feat, ctx);
+  if (ctx.featsById.has(feat.id)) {
+    const msg = `Duplicate feat id "${feat.id}" inside category "${categoryKey}"`;
+    ctx.idCollisions.push(msg);
+    ctx.flagged.push(msg);
+    return;
+  }
+  ctx.featsById.set(feat.id, feat);
+}
+
+function processCategoryBlock(
+  block,
+  categoryKey,
+  config,
+  usopMeta,
+  options,
+  ctx,
+) {
+  const parsed = parseTaggedFeatHeading(block.rawTitle, {
+    allowedParenTags: config.allowedParenTags ?? new Set(),
+    bracketTagsMode: Boolean(config.bracketTagsMode),
+    allowedBracketTags: config.allowedBracketTags ?? new Set(),
+  });
+  if (checkCategoryCitation(parsed, categoryKey, config, ctx)) return;
+  recordHeadingIssues(parsed, categoryKey, ctx);
+
+  const body = cleanFeatBody(block.lines.join("\n"), ctx.cleanCtx);
+  if (config.skipIds?.has(parsed.id)) {
+    checkCrossListedParity(
+      parsed.id,
+      body,
+      categoryKey,
+      options.crossListedFeatsById,
+      ctx,
+    );
+    ctx.stats.deduplicated += 1;
+    return;
+  }
+
+  const sphere = resolveCategorySphere(config, parsed.id, usopMeta);
+  const feat = {
+    id: parsed.id,
+    name: parsed.name,
+    ...(sphere ? { sphere } : {}),
+    folder: config.folder,
+    bookSlug: config.bookSlug,
+    tags: mergeCategoryTags(config, parsed.tags, parsed.id),
+    tier: "feat",
+    body,
+  };
+  registerCategoryFeat(feat, categoryKey, ctx);
+}
+
+export function parseOldSopCategoryFeats(rawText, categoryKey, options = {}) {
+  const config = CATEGORY_FEAT_CONFIGS[categoryKey];
+  if (!config) {
+    throw new Error(`Unknown feat category: "${categoryKey}"`);
+  }
+  const ctx = createParseContext(options);
+  const usopMeta =
+    options.usopMeta ??
+    scanUsopFeatMetadata(options.metaContentDir ?? DEFAULT_CONTENT_DIR);
+  const preprocessed = preprocessOldSopSource(rawText);
+  const { blocks, unexpectedHeadings } = splitFeatBlocks(
+    preprocessed.split("\n"),
+  );
+
+  if (blocks.length === 0) {
+    ctx.unexpectedSections.push(categoryKey);
+    ctx.flagged.push(`No H4 feat headings found in category "${categoryKey}"`);
+  }
+  if (unexpectedHeadings.length > 0) {
+    ctx.unexpectedSections.push(categoryKey);
+    ctx.flagged.push(
+      `Unexpected heading(s) in "${categoryKey}": ${unexpectedHeadings.join(", ")}`,
+    );
+  }
+
+  for (const block of blocks) {
+    processCategoryBlock(block, categoryKey, config, usopMeta, options, ctx);
+  }
+
+  const feats = [...ctx.featsById.values()];
+  for (const feat of feats) {
+    checkDiskCollision(feat, ctx);
+  }
+  return finalizeParseResult(ctx, feats, { category: categoryKey });
+}
+
+// ─── Stage 3D: Combined Wave 5C-2A batch parser ──────────────────────────────
+
+function mergeDiagnosticResults(results, allFeats, batchIdCollisions) {
+  const merged = {
+    feats: allFeats,
+    deduplicated: 0,
+    skippedByCitation: 0,
+    unexpectedSections: [],
+    unknownSourceKeys: [],
+    unknownTags: [],
+    duplicateMismatches: [],
+    idCollisions: [...batchIdCollisions],
+    bodyArtifacts: [],
+    unmappedLinks: [],
+    flagged: [...batchIdCollisions],
+  };
+  const links = new Set();
+  for (const res of results) {
+    merged.deduplicated += res.deduplicated;
+    merged.skippedByCitation += res.skippedByCitation ?? 0;
+    merged.unexpectedSections.push(...res.unexpectedSections);
+    merged.unknownSourceKeys.push(...res.unknownSourceKeys);
+    merged.unknownTags.push(...res.unknownTags);
+    merged.duplicateMismatches.push(...res.duplicateMismatches);
+    merged.idCollisions.push(...res.idCollisions);
+    merged.bodyArtifacts.push(...res.bodyArtifacts);
+    merged.flagged.push(...res.flagged);
+    for (const link of res.unmappedLinks) links.add(link);
+  }
+  merged.unmappedLinks = [...links].sort();
+  return merged;
+}
+
+export function parseOldSopWave5c2a(archiveDir, options = {}) {
+  const metaContentDir = options.metaContentDir ?? DEFAULT_CONTENT_DIR;
+  const sharedOpts = {
+    ...options,
+    metaContentDir,
+    existingIds:
+      options.existingIds ?? scanExistingPowerFeatIds(options.contentDir),
+    usopMeta: options.usopMeta ?? scanUsopFeatMetadata(metaContentDir),
+    publishedDates:
+      options.publishedDates ?? scanBookPublishedDates(metaContentDir),
+    linkResolver:
+      options.linkResolver ??
+      buildRepoLinkResolver(options.linkContentDir ?? DEFAULT_CONTENT_DIR),
+  };
+
+  const dualRaw = fs.readFileSync(
+    path.join(archiveDir, DUAL_SPHERE_SOURCE_FILE),
+    "utf8",
+  );
+  const dualResult = parseOldSopDualSphereFeats(dualRaw, sharedOpts);
+  const dualById = new Map(dualResult.feats.map((f) => [f.id, f]));
+
+  const results = [dualResult];
+  const byCategory = { "dual-sphere": dualResult.feats };
+
+  for (const [categoryKey, config] of Object.entries(CATEGORY_FEAT_CONFIGS)) {
+    const raw = fs.readFileSync(
+      path.join(archiveDir, config.sourceFile),
+      "utf8",
+    );
+    const catResult = parseOldSopCategoryFeats(raw, categoryKey, {
+      ...sharedOpts,
+      crossListedFeatsById: dualById,
+    });
+    results.push(catResult);
+    byCategory[categoryKey] = catResult.feats;
+  }
+
+  const allFeats = [];
+  const seenIds = new Map();
+  const batchIdCollisions = [];
+  for (const res of results) {
+    for (const feat of res.feats) {
+      const prev = seenIds.get(feat.id);
+      if (prev) {
+        batchIdCollisions.push(
+          `Cross-file duplicate feat id "${feat.id}" (${prev.folder} vs ${feat.folder})`,
+        );
+      } else {
+        seenIds.set(feat.id, feat);
+        allFeats.push(feat);
+      }
+    }
+  }
+
   return {
-    feats,
-    bySphere,
-    deduplicated: ctx.stats.deduplicated,
-    unexpectedSections: ctx.unexpectedSections,
-    unknownSourceKeys: ctx.unknownSourceKeys,
-    unknownTags: ctx.unknownTags,
-    duplicateMismatches: ctx.duplicateMismatches,
-    idCollisions: ctx.idCollisions,
-    bodyArtifacts: ctx.bodyArtifacts,
-    unmappedLinks: [...unmappedLinks].sort(),
-    flagged: ctx.flagged,
+    ...mergeDiagnosticResults(results, allFeats, batchIdCollisions),
+    byCategory,
   };
 }
 
@@ -510,8 +1206,13 @@ export function renderFeatMarkdown(feat) {
     "---",
     `id: ${yamlQuote(feat.id)}`,
     `name: ${yamlQuote(feat.name)}`,
-    `sphere: ${feat.sphere}`,
   ];
+  if (feat.sphere) {
+    fmLines.push(`sphere: ${feat.sphere}`);
+  }
+  if (feat.dualSphere) {
+    fmLines.push(`dualSphere: ${feat.dualSphere}`);
+  }
   if (MIXED_EDITION_BOOKS.has(feat.bookSlug)) {
     fmLines.push('edition: "original"');
   }
@@ -535,7 +1236,8 @@ export function hasBlockingIssues(parsed) {
 export function buildFeatOutputPlan(parsed, contentDir) {
   return parsed.feats.map((feat) => ({
     id: feat.id,
-    sphere: feat.sphere,
+    sphere: feat.sphere ?? "",
+    folder: feat.folder ?? feat.sphere ?? "",
     bookSlug: feat.bookSlug,
     filePath: buildFeatFilePath(contentDir, feat),
     content: renderFeatMarkdown(feat),
@@ -572,8 +1274,22 @@ const MODE_FLAGS = {
   "--dry-run": "dry-run",
 };
 
+const KIND_FLAGS = {
+  "--sphere-focused": "sphere-focused",
+  "--dual-sphere": "dual-sphere",
+  "--wave5c2a": "wave5c2a",
+};
+
+const VALUE_FLAGS = {
+  "--source": "sourceFile",
+  "--archive": "archiveDir",
+  "--out": "contentDir",
+};
+
 function parseCliArgs(argv) {
   const opts = {
+    kind: "sphere-focused",
+    category: null,
     sourceFile: null,
     archiveDir: DEFAULT_ARCHIVE_DIR,
     contentDir: DEFAULT_CONTENT_DIR,
@@ -582,9 +1298,12 @@ function parseCliArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (MODE_FLAGS[arg]) opts.mode = MODE_FLAGS[arg];
-    else if (arg === "--source") opts.sourceFile = argv[++i];
-    else if (arg === "--archive") opts.archiveDir = argv[++i];
-    else if (arg === "--out") opts.contentDir = argv[++i];
+    else if (KIND_FLAGS[arg]) opts.kind = KIND_FLAGS[arg];
+    else if (VALUE_FLAGS[arg]) opts[VALUE_FLAGS[arg]] = argv[++i];
+    else if (arg === "--category") {
+      opts.kind = "category";
+      opts.category = argv[++i];
+    }
   }
   return opts;
 }
@@ -592,20 +1311,22 @@ function parseCliArgs(argv) {
 function countByField(items, field) {
   const counts = {};
   for (const item of items) {
-    counts[item[field]] = (counts[item[field]] ?? 0) + 1;
+    const key = item[field] || "(none)";
+    counts[key] = (counts[key] ?? 0) + 1;
   }
   return Object.fromEntries(
     Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)),
   );
 }
 
-function logReport(parsed, plan, writeResult) {
-  const bySphere = countByField(plan, "sphere");
+function logReport(label, parsed, plan, writeResult) {
+  const byFolder = countByField(plan, "folder");
   const byBook = countByField(plan, "bookSlug");
+  const skippedCite = parsed.skippedByCitation ?? 0;
   console.log(
-    `[sphere-focused-feats] feats=${parsed.feats.length} dedup=${parsed.deduplicated} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped}`,
+    `[${label}] feats=${parsed.feats.length} dedup=${parsed.deduplicated} skippedCite=${skippedCite} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped}`,
   );
-  console.log(`  bySphere=${JSON.stringify(bySphere)}`);
+  console.log(`  byFolder=${JSON.stringify(byFolder)}`);
   console.log(`  byBook=${JSON.stringify(byBook)}`);
   if (parsed.unmappedLinks.length > 0) {
     console.log(`  UNMAPPED LINKS: ${parsed.unmappedLinks.join(" | ")}`);
@@ -613,19 +1334,63 @@ function logReport(parsed, plan, writeResult) {
   for (const note of parsed.flagged) console.warn(`  FLAG: ${note}`);
 }
 
-function main() {
-  const opts = parseCliArgs(process.argv.slice(2));
-  const sourcePath =
-    opts.sourceFile ?? path.join(opts.archiveDir, DEFAULT_SOURCE_FILE);
-  const raw = fs.readFileSync(sourcePath, "utf8");
-  const parsed = parseOldSopSphereFocusedFeats(raw, {
+function runParseForCli(opts) {
+  const baseOpts = {
     contentDir: opts.contentDir,
     linkContentDir: DEFAULT_CONTENT_DIR,
-  });
+    metaContentDir: DEFAULT_CONTENT_DIR,
+  };
+  if (opts.kind === "wave5c2a") {
+    return {
+      label: "wave5c2a",
+      parsed: parseOldSopWave5c2a(opts.archiveDir, baseOpts),
+    };
+  }
+  if (opts.kind === "dual-sphere") {
+    const sourcePath =
+      opts.sourceFile ?? path.join(opts.archiveDir, DUAL_SPHERE_SOURCE_FILE);
+    return {
+      label: "dual-sphere-feats",
+      parsed: parseOldSopDualSphereFeats(
+        fs.readFileSync(sourcePath, "utf8"),
+        baseOpts,
+      ),
+    };
+  }
+  if (opts.kind === "category") {
+    const config = CATEGORY_FEAT_CONFIGS[opts.category];
+    if (!config) {
+      throw new Error(`Unknown --category "${opts.category}"`);
+    }
+    const sourcePath =
+      opts.sourceFile ?? path.join(opts.archiveDir, config.sourceFile);
+    return {
+      label: `category-${opts.category}`,
+      parsed: parseOldSopCategoryFeats(
+        fs.readFileSync(sourcePath, "utf8"),
+        opts.category,
+        baseOpts,
+      ),
+    };
+  }
+  const sourcePath =
+    opts.sourceFile ?? path.join(opts.archiveDir, DEFAULT_SOURCE_FILE);
+  return {
+    label: "sphere-focused-feats",
+    parsed: parseOldSopSphereFocusedFeats(
+      fs.readFileSync(sourcePath, "utf8"),
+      baseOpts,
+    ),
+  };
+}
+
+function main() {
+  const opts = parseCliArgs(process.argv.slice(2));
+  const { label, parsed } = runParseForCli(opts);
   const plan = buildFeatOutputPlan(parsed, opts.contentDir);
 
   if (hasBlockingIssues(parsed)) {
-    logReport(parsed, plan, { written: 0, skipped: 0 });
+    logReport(label, parsed, plan, { written: 0, skipped: 0 });
     console.error(
       "Aborting before writing files: blocking validation issue(s) encountered.",
     );
@@ -633,7 +1398,7 @@ function main() {
   }
 
   const writeResult = writeFeatPlan(plan, opts.mode);
-  logReport(parsed, plan, writeResult);
+  logReport(label, parsed, plan, writeResult);
 }
 
 const isMain =

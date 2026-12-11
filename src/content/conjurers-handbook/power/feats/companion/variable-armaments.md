@@ -1,0 +1,11 @@
+---
+id: "variable-armaments"
+name: "Variable Armaments"
+sphere: conjuration
+tags: ["companion"]
+tier: feat
+---
+
+**Prerequisites:** Conjuration sphere, Battle Creature or Shield Bearer, companion with 6 Hit Dice or greater.
+
+**Benefit:** A companion that possesses Battle Creature or Shield Bearer may substitute the enhancement bonus to its weapon and shields granted by those talents for weapon special abilities available per the armorist bound equipment table. The weapon or shield must maintain at least a +1 enhancement bonus. Changing the selected special abilities requires an 8 hour ritual.

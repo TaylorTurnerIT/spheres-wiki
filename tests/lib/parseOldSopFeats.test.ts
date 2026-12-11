@@ -5,10 +5,16 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildFeatFilePath,
+  CATEGORY_FEAT_CONFIGS,
   cleanFeatBody,
+  DUAL_SPHERE_APOC_BOOKS,
   hasBlockingIssues,
   parseFeatHeading,
+  parseOldSopCategoryFeats,
+  parseOldSopDualSphereFeats,
   parseOldSopSphereFocusedFeats,
+  parseOldSopWave5c2a,
+  parseTaggedFeatHeading,
   renderFeatMarkdown,
 } from "../../scripts/parse-old-sop-feats.mjs";
 
@@ -389,6 +395,411 @@ describe("parse-old-sop-feats deduplication and blocking checks", () => {
         bookSlug: "shapeshifters-handbook",
       });
       expect(fs.existsSync(writtenPath)).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+const DUAL_SPHERE_FIXTURE = [
+  "title:Old Dual Sphere Feats",
+  "Intro prose with [[[Admixture feats]]].",
+  "----",
+  "++ Alteration",
+  "++++* Bioluminescent Transformation (Dual Sphere)",
+  "**Benefit:** Glow when transformed.",
+  "++++* Spirit Form (Dual Sphere) [Apoc]",
+  "**Benefit:** Become a nature spirit.",
+  "++ Dark",
+  "++++* Shadow Cage (Dual Sphere) [Abj. HB]",
+  "**Benefit:** Add darkness to a ward.",
+  "++ Destruction",
+  "++++* Illusionary Admixture (Admixture) (Dual Sphere)",
+  "**Benefit:** Nonlethal illusionary blast.",
+  "++++* Primal Blast (Dual Sphere) [Apoc]",
+  "**Benefit:** Match geomancing to blast.",
+  "",
+  "||~ Geomancing Package ||~ Blast Type Category ||",
+  "|| Earth || Crystal, Stone ||",
+  "|| Fire || Fire ||",
+  "^^Other blast types may be used.^^",
+  "++ Illusion",
+  "++++* Illusionary Admixture (Admixture) (Dual Sphere)",
+  "**Benefit:** Nonlethal illusionary blast.",
+  "++ Light",
+  "++++* Bioluminescent Transformation (Dual Sphere)",
+  "**Benefit:** Glow when transformed.",
+  "++++* Combat Dual Test (Combat, Dual Sphere)",
+  "**Benefit:** Strike with light and war.",
+  "++ Nature",
+  "++++* Spirit Form (Dual Sphere) [Apoc]",
+  "**Benefit:** Become a nature spirit.",
+  "++++* Primal Blast (Dual Sphere) [Apoc]",
+  "**Benefit:** Match geomancing to blast.",
+  "",
+  "||~ Geomancing Package ||~ Blast Type Category ||",
+  "|| Earth || Crystal, Stone ||",
+  "|| Fire || Fire ||",
+  "^^Other blast types may be used.^^",
+  "++ Protection",
+  "++++* Defensive Vigilance (Dual Sphere)",
+  "**Benefit:** Ward your allies.",
+  "++++* Shadow Cage (Dual Sphere) [Abj. HB]",
+  "**Benefit:** Add darkness to a ward.",
+  "++ War",
+  "++++* Combat Dual Test (Combat, Dual Sphere)",
+  "**Benefit:** Strike with light and war.",
+  "++++* Defensive Vigilance (Dual Sphere)",
+  "**Benefit:** Ward your allies.",
+].join("\n");
+
+const TEST_PUBLISHED_DATES = new Map([
+  ["shapeshifters-handbook", "2016-10-18"],
+  ["illuminators-handbook", "2017-07-04"],
+  ["destroyers-handbook", "2016-02-02"],
+  ["tricksters-handbook", "2018-10-24"],
+  ["battlemages-handbook", "2017-02-06"],
+]);
+
+const TEST_USOP_META = new Map([
+  [
+    "bioluminescent-transformation",
+    { sphere: "light", dualSphere: "alteration" },
+  ],
+  ["spirit-form", { sphere: "nature", dualSphere: "alteration" }],
+  ["shadow-cage", { sphere: "protection", dualSphere: "dark" }],
+  ["primal-blast", { sphere: "nature", dualSphere: "destruction" }],
+  ["defensive-vigilance", { sphere: "war", dualSphere: "protection" }],
+]);
+
+describe("parse-old-sop-feats dual sphere feats", () => {
+  it("deduplicates paired occurrences, matches USoP primary sphere, routes books, converts tables, and sets explicit edition on Abj. HB", () => {
+    const parsed = parseOldSopDualSphereFeats(DUAL_SPHERE_FIXTURE, {
+      linkResolver: stubLinkResolver,
+      usopMeta: TEST_USOP_META,
+      publishedDates: TEST_PUBLISHED_DATES,
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+    expect(parsed.deduplicated).toBe(7);
+    expect(parsed.feats).toHaveLength(7);
+
+    const byId = featMapById(parsed.feats);
+
+    // USoP primary sphere match + later handbook publishedDate routing.
+    expect(getFeat(byId, "bioluminescent-transformation")).toMatchObject({
+      sphere: "light",
+      dualSphere: "alteration",
+      bookSlug: "illuminators-handbook",
+      tags: [],
+    });
+
+    // Protection is not in PRIMARY_HANDBOOK_BY_SPHERE, so unmarked Protection+War routes to battlemages-handbook.
+    expect(getFeat(byId, "defensive-vigilance")).toMatchObject({
+      sphere: "war",
+      dualSphere: "protection",
+      bookSlug: "battlemages-handbook",
+      tags: [],
+    });
+
+    // [Abj. HB] routes to abjurers-handbook with explicit edition: "original".
+    const shadowCage = getFeat(byId, "shadow-cage");
+    expect(shadowCage).toMatchObject({
+      sphere: "protection",
+      dualSphere: "dark",
+      bookSlug: "abjurers-handbook",
+    });
+    const shadowCageMd = renderFeatMarkdown(shadowCage);
+    expect(shadowCageMd).toContain("sphere: protection");
+    expect(shadowCageMd).toContain("dualSphere: dark");
+    expect(shadowCageMd).toContain('edition: "original"');
+    expect(shadowCageMd).not.toContain("dual-sphere");
+    expect(shadowCageMd).not.toContain("system:");
+
+    // [Apoc] routes to verified Nature Apocrypha books and converts Wikidot tables + superscript notes.
+    expect(DUAL_SPHERE_APOC_BOOKS["spirit-form"]).toBe(
+      "spheres-apocrypha-nature-talents-spirit",
+    );
+    expect(getFeat(byId, "spirit-form")).toMatchObject({
+      sphere: "nature",
+      dualSphere: "alteration",
+      bookSlug: "spheres-apocrypha-nature-talents-spirit",
+    });
+    const primalBlast = getFeat(byId, "primal-blast");
+    expect(primalBlast).toMatchObject({
+      sphere: "nature",
+      dualSphere: "destruction",
+      bookSlug: "spheres-apocrypha-nature-talents-metal-plant-water",
+    });
+    expect(primalBlast.body).toContain(
+      "| Geomancing Package | Blast Type Category |\n| --- | --- |\n| Earth | Crystal, Stone |\n| Fire | Fire |",
+    );
+    expect(primalBlast.body).toContain("Other blast types may be used.");
+    expect(primalBlast.body).not.toContain("^^");
+
+    // Non-USoP feat falls back to archive sphere order and preserves non-Dual Sphere tags.
+    expect(getFeat(byId, "illusionary-admixture")).toMatchObject({
+      sphere: "destruction",
+      dualSphere: "illusion",
+      bookSlug: "tricksters-handbook",
+      tags: ["admixture"],
+    });
+    expect(getFeat(byId, "combat-dual-test")).toMatchObject({
+      sphere: "light",
+      dualSphere: "war",
+      bookSlug: "illuminators-handbook",
+      tags: ["combat"],
+    });
+  });
+
+  it("blocks when paired dual-sphere occurrences disagree mechanically or lack a pair", () => {
+    const mismatched = DUAL_SPHERE_FIXTURE.replace(
+      "Glow when transformed.",
+      "Glow much brighter when transformed.",
+    );
+    const badPair = parseOldSopDualSphereFeats(mismatched, {
+      linkResolver: stubLinkResolver,
+      usopMeta: TEST_USOP_META,
+      publishedDates: TEST_PUBLISHED_DATES,
+    });
+    expect(hasBlockingIssues(badPair)).toBe(true);
+    expect(badPair.duplicateMismatches).toHaveLength(1);
+
+    const unpaired = [
+      "++ Alteration",
+      "++++* Lonely Dual (Dual Sphere)",
+      "**Benefit:** Only listed once.",
+    ].join("\n");
+    const badCount = parseOldSopDualSphereFeats(unpaired, {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map(),
+      publishedDates: TEST_PUBLISHED_DATES,
+    });
+    expect(hasBlockingIssues(badCount)).toBe(true);
+    expect(badCount.idCollisions).toHaveLength(1);
+  });
+});
+
+describe("parse-old-sop-feats handbook category feats", () => {
+  it("parses [Companion] and [Combat, Companion] bracket tokens as tags rather than citations", () => {
+    const raw = [
+      "title:Old Companion Feats",
+      "Intro prose.",
+      "++++* Armory [Companion]",
+      "**Benefit:** Extra weapon.",
+      "++++* Hungry [Combat, Companion]",
+      "**Benefit:** Free swallow whole.",
+      "++++* Web Mastery [Combat, Companion]",
+      "**Prerequisites:** Conjuration sphere, Web Spinner.",
+      "**Benefit:** More webs.",
+    ].join("\n");
+
+    const parsed = parseOldSopCategoryFeats(raw, "companion", {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map([
+        ["armory", { sphere: "conjuration" }],
+        ["hungry", { sphere: undefined }],
+        ["web-mastery", { sphere: "alteration" }],
+      ]),
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+    const byId = featMapById(parsed.feats);
+
+    expect(getFeat(byId, "armory")).toMatchObject({
+      sphere: "conjuration",
+      folder: "companion",
+      bookSlug: "conjurers-handbook",
+      tags: ["companion"],
+    });
+    expect(getFeat(byId, "hungry").sphere).toBeUndefined();
+    expect(getFeat(byId, "hungry").tags).toEqual(["combat", "companion"]);
+    expect(getFeat(byId, "web-mastery")).toMatchObject({
+      sphere: "conjuration",
+      tags: ["combat", "companion"],
+    });
+
+    const badBracket = parseTaggedFeatHeading("Mystery [Unknown Token]", {
+      bracketTagsMode: true,
+      allowedBracketTags: CATEGORY_FEAT_CONFIGS.companion.allowedBracketTags,
+    });
+    expect(badBracket.unknownTags).toEqual(["Unknown Token"]);
+  });
+
+  it("skips [High. HB] squadron feats while preserving unmarked War squadron feats", () => {
+    const raw = [
+      "title:Old Squadron Feats",
+      "----",
+      "++++* Battlefield Tactics (Squadron)",
+      "**Benefit:** Give actions.",
+      "++++* Infantry Formation (Squadron) [High. HB]",
+      "**Benefit:** Shared highlander feat.",
+      "++++* Troop Commander (Squadron) [High. HB]",
+      "**Benefit:** Shared highlander feat.",
+    ].join("\n");
+
+    const parsed = parseOldSopCategoryFeats(raw, "squadron", {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map([["battlefield-tactics", { sphere: "war" }]]),
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+    expect(parsed.skippedByCitation).toBe(2);
+    expect(parsed.feats).toHaveLength(1);
+    expect(parsed.feats[0]).toMatchObject({
+      id: "battlefield-tactics",
+      sphere: "war",
+      folder: "squadron",
+      bookSlug: "battlemages-handbook",
+      tags: ["squadron"],
+    });
+  });
+
+  it("merges multi-tags across proxy, surreal, chance, and emits explicit edition on wild-magic", () => {
+    const proxyRaw = [
+      "++++* Mystic Choreography (Drawback, Proxy)",
+      "**Benefit:** Component by proxy.",
+      "++++* Suffer By Proxy (Drawback)",
+      "**Benefit:** Nonlethal by proxy.",
+      "++++* Proxy Counterspell (Proxy)",
+      "**Benefit:** Counterspell by proxy.",
+      "++++* Maintain Proxy",
+      "**Benefit:** Keep proxy.",
+    ].join("\n");
+    const proxyParsed = parseOldSopCategoryFeats(proxyRaw, "proxy", {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map([
+        ["mystic-choreography", { sphere: "enhancement" }],
+        ["suffer-by-proxy", { sphere: "enhancement" }],
+        ["proxy-counterspell", { sphere: undefined }],
+        ["maintain-proxy", { sphere: undefined }],
+      ]),
+    });
+    expect(hasBlockingIssues(proxyParsed)).toBe(false);
+    const proxyById = featMapById(proxyParsed.feats);
+    expect(getFeat(proxyById, "mystic-choreography")).toMatchObject({
+      sphere: "enhancement",
+      tags: ["drawback", "proxy"],
+    });
+    expect(getFeat(proxyById, "suffer-by-proxy")).toMatchObject({
+      sphere: "enhancement",
+      tags: ["drawback", "proxy"],
+    });
+    expect(getFeat(proxyById, "proxy-counterspell").tags).toEqual([
+      "counterspell",
+      "proxy",
+    ]);
+    expect(getFeat(proxyById, "maintain-proxy").tags).toEqual(["proxy"]);
+
+    const surrealRaw = [
+      "++++* Shadowstuff Armament (Combat) (Surreal)",
+      "**Benefit:** Create shadow gear.",
+    ].join("\n");
+    const surrealParsed = parseOldSopCategoryFeats(surrealRaw, "surreal", {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map(),
+    });
+    expect(hasBlockingIssues(surrealParsed)).toBe(false);
+    expect(surrealParsed.feats[0].tags).toEqual(["combat", "surreal"]);
+
+    const wildRaw = [
+      "++++* Blood Dampening (Wild Magic)",
+      "**Benefit:** Negate wild magic.",
+      "++++* Energy Shift (Wild Magic)",
+      "**Benefit:** Shift blast energy.",
+    ].join("\n");
+    const wildParsed = parseOldSopCategoryFeats(wildRaw, "wild-magic", {
+      linkResolver: stubLinkResolver,
+      usopMeta: new Map([
+        ["blood-dampening", { sphere: undefined }],
+        ["energy-shift", { sphere: "destruction" }],
+      ]),
+    });
+    expect(hasBlockingIssues(wildParsed)).toBe(false);
+    const bloodMd = renderFeatMarkdown(wildParsed.feats[0]);
+    expect(bloodMd).toContain('edition: "original"');
+    expect(bloodMd).not.toContain("sphere:");
+    expect(bloodMd).not.toContain("system:");
+    const energyMd = renderFeatMarkdown(wildParsed.feats[1]);
+    expect(energyMd).toContain('edition: "original"');
+    expect(energyMd).toContain("sphere: destruction");
+  });
+
+  it("verifies cross-listed Illusionary Admixture parity and blocks two-phase Wave 5C-2A CLI writes on mismatch", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-wave5c2a-"));
+    try {
+      const archiveDir = path.join(tmpDir, "archive");
+      const outDir = path.join(tmpDir, "content");
+      fs.mkdirSync(archiveDir, { recursive: true });
+
+      const minimalDual = [
+        "++ Destruction",
+        "++++* Illusionary Admixture (Admixture) (Dual Sphere)",
+        "**Benefit:** Nonlethal illusionary blast.",
+        "++ Illusion",
+        "++++* Illusionary Admixture (Admixture) (Dual Sphere)",
+        "**Benefit:** Nonlethal illusionary blast.",
+      ].join("\n");
+      fs.writeFileSync(
+        path.join(archiveDir, "old-dual-sphere-feats.txt"),
+        minimalDual,
+      );
+
+      type CategoryKey = keyof typeof CATEGORY_FEAT_CONFIGS;
+      const categorySamples: Record<CategoryKey, string> = {
+        admixture: [
+          "++++* Auspicious Admixture (Admixture)",
+          "**Benefit:** Word blast.",
+          "++++* Illusionary Admixture (Admixture) (Dual Sphere)",
+          "**Benefit:** Nonlethal illusionary blast.",
+        ].join("\n"),
+        anathema: "++++* Anathema (Anathema)\n**Benefit:** Blast evil.",
+        chance: "++++* Channel Luck (Chance, Channeling)\n**Benefit:** Luck.",
+        companion: "++++* Armory [Companion]\n**Benefit:** Extra weapon.",
+        necrosis: "++++* Cold Heart (Necrosis)\n**Benefit:** Cold resist.",
+        proxy: "++++* Maintain Proxy\n**Benefit:** Keep proxy.",
+        surreal: "++++* Surreal Strike (Surreal)\n**Benefit:** Shadowmark.",
+        squadron: "++++* Close Formation (Squadron)\n**Benefit:** Aid +2.",
+        "wild-magic": "++++* Careful Caster (Wild Magic)\n**Benefit:** Reduce.",
+      };
+      for (const [key, body] of Object.entries(categorySamples) as Array<
+        [CategoryKey, string]
+      >) {
+        fs.writeFileSync(
+          path.join(archiveDir, CATEGORY_FEAT_CONFIGS[key].sourceFile),
+          body,
+        );
+      }
+
+      const okParsed = parseOldSopWave5c2a(archiveDir, {
+        linkResolver: stubLinkResolver,
+        usopMeta: new Map(),
+        publishedDates: TEST_PUBLISHED_DATES,
+      });
+      expect(hasBlockingIssues(okParsed)).toBe(false);
+      expect(okParsed.feats).toHaveLength(10);
+      expect(okParsed.deduplicated).toBe(2);
+
+      // Corrupt cross-listed Illusionary Admixture in old-admixture-feats.txt -> CLI must abort with 0 files written.
+      fs.writeFileSync(
+        path.join(archiveDir, "old-admixture-feats.txt"),
+        categorySamples.admixture.replace(
+          "Nonlethal illusionary blast.",
+          "Lethal altered blast.",
+        ),
+      );
+      const failed = spawnSync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          "--wave5c2a",
+          "--archive",
+          archiveDir,
+          "--out",
+          outDir,
+          "--write",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(failed.status).not.toBe(0);
+      expect(fs.existsSync(outDir)).toBe(false);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
