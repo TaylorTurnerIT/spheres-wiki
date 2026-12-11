@@ -3,6 +3,10 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import {
+  supersededEntryKey,
+  supersededKeysByPolished,
+} from "@/lib/editionCounterparts";
 import { canonicalSphereId, contentEntryKey } from "@/lib/entryIdentity";
 import { renderMarkdownFragment } from "@/lib/renderBody";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
@@ -273,16 +277,34 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   );
   const sourceTitle = (sourceBook: string) =>
     bookMetaMap.get(sourceBook)?.title ?? sourceBook;
-  const entryProvenance = (entry: {
-    sourceBook: string;
-    edition?: PowerEdition;
-    system: string;
-  }) =>
+  // Unscoped pairing, matching the search manifest: canonical id alone.
+  const supersededDrawbacks = supersededKeysByPolished(
+    drawbackMap.values(),
+    bookMetaMap,
+  );
+  const supersededBoons = supersededKeysByPolished(
+    boonMap.values(),
+    bookMetaMap,
+  );
+  const supersededTraditions = supersededKeysByPolished(
+    traditionMap.values(),
+    bookMetaMap,
+  );
+  const entryProvenance = (
+    entry: {
+      id: string;
+      sourceBook: string;
+      edition?: PowerEdition;
+      system: string;
+    },
+    superseded: ReadonlySet<string>,
+  ) =>
     compactProvenance(
       classifyEntryProvenance(
         bookMetaMap.get(entry.sourceBook),
         entry.edition,
         entry.system,
+        { supersededByPolished: superseded.has(supersededEntryKey(entry)) },
       ),
     );
 
@@ -310,7 +332,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       metadata: traditionCardMeta(tradition, true),
       entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
       system: "power",
-      provenance: entryProvenance(tradition),
+      provenance: entryProvenance(tradition, supersededTraditions),
     }),
   );
   const customTraditionCards: CastingTraditionCard[] = customTraditions.map(
@@ -323,7 +345,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       metadata: traditionCardMeta(tradition),
       entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
       system: "power",
-      provenance: entryProvenance(tradition),
+      provenance: entryProvenance(tradition, supersededTraditions),
     }),
   );
   const drawbackCard = (
@@ -347,7 +369,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       : [],
     builderActions: [{ entryId: entry.id, kind }],
     system: "power",
-    provenance: entryProvenance(entry),
+    provenance: entryProvenance(entry, supersededDrawbacks),
   });
   // fallow-ignore-next-line complexity
   const generalDrawbackCards = generalDrawbacks.map((entry) =>
@@ -393,7 +415,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
     },
     builderActions: [{ entryId: entry.id, kind: "boon" as const }],
     system: "power",
-    provenance: entryProvenance(entry),
+    provenance: entryProvenance(entry, supersededBoons),
   }));
 
   return {

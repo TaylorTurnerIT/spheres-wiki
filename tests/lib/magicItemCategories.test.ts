@@ -2,6 +2,10 @@ import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  supersededEntryKey,
+  supersededKeysByPolished,
+} from "../../src/lib/editionCounterparts";
+import {
   groupMagicItemsForCatalog,
   MAGIC_ITEM_CATALOG_HEADING,
 } from "../../src/lib/magicItemCatalog";
@@ -68,6 +72,7 @@ const bookMetaMap = new Map<string, BookMeta>(
     book("ultimate-spheres-of-power", "ultimate"),
     book("ultimate", "ultimate"),
     book("spheres-of-power", "original"),
+    book("diamond-polished-dark", "polished"),
     book("supplement"),
   ].map((meta) => [meta.slug, meta]),
 );
@@ -442,5 +447,36 @@ describe("editionsMatch", () => {
   it("keeps Original apart from Polished and Ultimate", () => {
     expect(editionsMatch("original", "polished")).toBe(false);
     expect(editionsMatch("ultimate", "original")).toBe(false);
+  });
+});
+
+describe("magic items superseded by a Polished rework", () => {
+  const polished = item({
+    id: "shadow-cloak",
+    sourceBook: "diamond-polished-dark",
+  });
+  const ultimate = item({
+    id: "shadow-cloak-usop",
+    canonicalId: "shadow-cloak",
+    sourceBook: "ultimate-spheres-of-power",
+  });
+  const unrelated = item({ id: "plain-ring" });
+  const mightTwin = item({
+    id: "shadow-cloak-usop",
+    system: "might",
+    canonicalId: "shadow-cloak",
+  });
+
+  it("keys the Ultimate item, not the Polished item or an unrelated one", () => {
+    const keys = supersededKeysByPolished(
+      [polished, ultimate, unrelated, mightTwin],
+      bookMetaMap,
+    );
+    expect([...keys]).toEqual([supersededEntryKey(ultimate)]);
+    expect(keys.has(supersededEntryKey(mightTwin))).toBe(false);
+  });
+
+  it("pairs a Polished item with an Ultimate rules article", () => {
+    expect(editionsMatch("polished", "ultimate")).toBe(true);
   });
 });
