@@ -1,6 +1,7 @@
 ---
 id: akashic-tech
 name: Akashic Tech
+edition: "ultimate"
 magicType: custom
 cam:
   mode: choose-one

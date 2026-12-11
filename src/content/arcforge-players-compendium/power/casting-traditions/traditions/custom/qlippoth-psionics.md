@@ -1,6 +1,7 @@
 ---
 id: qlippoth-psionics
 name: Qlippoth Psionics
+edition: "ultimate"
 magicType: psychic
 cam:
   mode: choose-one
