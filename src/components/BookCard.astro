@@ -1,5 +1,10 @@
 ---
 import { Image } from 'astro:assets';
+import {
+  formatStoreBuyUrl,
+  isDriveThruStoreUrl,
+  storeHost,
+} from '@/lib/bookCuration';
 import type { BookMeta } from '@/lib/types';
 
 interface Props {
@@ -9,15 +14,15 @@ interface Props {
 }
 
 const { book, comingSoon = false } = Astro.props;
-function storeHost(buyUrl: string): string {
-  return URL.canParse(buyUrl)
-    ? new URL(buyUrl).hostname.replace(/^www\./, '')
-    : 'the publisher store';
-}
+const buyHref = book.buyUrl ? formatStoreBuyUrl(book.buyUrl) : undefined;
+const relAttr =
+  book.buyUrl && isDriveThruStoreUrl(book.buyUrl)
+    ? 'noopener noreferrer sponsored'
+    : 'noopener noreferrer';
 
-const CardTag = book.buyUrl && !comingSoon ? 'a' : 'div';
-const cardProps = book.buyUrl && !comingSoon
-  ? { href: book.buyUrl, target: "_blank", rel: "noopener noreferrer", class: "store-card is-link", "aria-label": `${book.title} — buy on ${storeHost(book.buyUrl)} (opens in new tab)` }
+const CardTag = book.buyUrl && buyHref && !comingSoon ? 'a' : 'div';
+const cardProps = book.buyUrl && buyHref && !comingSoon
+  ? { href: buyHref, target: "_blank", rel: relAttr, class: "store-card is-link", "aria-label": `${book.title} — buy on ${storeHost(book.buyUrl)} (opens in new tab)` }
   : { class: `store-card${comingSoon ? ' coming-soon-card' : ''}` };
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/covers/*.{jpeg,jpg,png,gif,webp}');
