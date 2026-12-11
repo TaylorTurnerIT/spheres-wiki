@@ -7,6 +7,7 @@ import {
   buildRepoLinkResolver,
   cleanOldSopBody,
   OLD_SPHERE_CONFIGS,
+  parseOldSopAdvancedTalents,
   parseOldSopHeading,
   parseOldSopSphere,
   preprocessOldSopSource,
@@ -1125,5 +1126,312 @@ describe("parse-old-sop converter", () => {
       "Casting Traditions",
       "Archetypes Specializing In Technomancy",
     ]);
+  });
+
+  it("parses Old Advanced Talents book routing, tags, mixed-edition marking, and ID disambiguation", () => {
+    const rawAdvanced = [
+      "title:Old Advanced Talents",
+      "Intro paragraph ignored.",
+      "",
+      "**Wiki Note:** GM permission note.",
+      "",
+      "----",
+      "[[# advanced-conjuration-talents]]",
+      "+ Advanced Conjuration Talents",
+      "",
+      "++++ ##000000|Greater Earth Creature [Companion]##",
+      "Earth glide body.",
+      "",
+      "++++ ##000000|Greater Healing (form)##",
+      "Fast healing body.",
+      "----",
+      "+ Advanced Creation Talents",
+      "++++ ##000000|Ooze Originator (create)##",
+      "Ooze body.",
+      "----",
+      "+ Advanced Dark Talents",
+      "++++ ##000000|Eternal Darkness [Apoc]##",
+      "Eternal darkness body.",
+      "----",
+      "+ Advanced Fallen Fey Talents",
+      "[http://spheresofpower.wikidot.com/fallen-fey#advanced-fallen-fey-talents Click here]",
+      "----",
+      "+ Advanced Light Talents",
+      "++++ ##000000|Daylight (light)## [Core]",
+      "Bright light body.",
+      "----",
+      "+ Advanced Mind Talents",
+      "++++ ##000000|Insanity (mind)## [Core]",
+      "Instantaneous confusion.",
+      "----",
+      "+ Advanced Nature Talents",
+      "++++ ##000000|Eternal Steel (metal, plantlife, geomancing)##",
+      "Eternal steel body.",
+      "",
+      "++++ ##000000|Phoenix Resurgence (fire, spirit) [Apoc]##",
+      "Phoenix body.",
+      "",
+      "++++ ##000000|Whispering Wind (air, geomancing) [Apoc]##",
+      "**Prerequisite:** Nature sphere, CL 1st or higher. (requires air)",
+      "",
+      "Send a message on the wind.",
+      "",
+      "++++ ##000000|Wildfire (fire) [Apoc]##",
+      "Wildfire body.",
+      "----",
+      "+ Advanced Protection Talents",
+      "++++ ##000000|Subtlety (aegis)## [Abj. HB]",
+      "Subtlety body.",
+    ].join("\n");
+
+    const parsed = parseOldSopAdvancedTalents(rawAdvanced);
+    expect(parsed.unexpectedSections).toEqual([]);
+    expect(parsed.unknownSourceKeys).toEqual([]);
+    expect(parsed.unknownTags).toEqual([]);
+    expect(parsed.idCollisions).toEqual([]);
+    expect(parsed.citationConflicts).toEqual([]);
+    expect(parsed.skippedSections).toEqual(["Advanced Fallen Fey Talents"]);
+    expect(parsed.talents).toHaveLength(11);
+
+    const byId = new Map(parsed.talents.map((t) => [t.id, t]));
+    expect(byId.get("greater-earth-creature")).toMatchObject({
+      name: "Greater Earth Creature",
+      tier: "advanced",
+      sphere: "conjuration",
+      bookSlug: "conjurers-handbook",
+      tags: ["companion"],
+    });
+    expect(byId.get("greater-healing-conjuration")).toMatchObject({
+      name: "Greater Healing",
+      sphere: "conjuration",
+      bookSlug: "conjurers-handbook",
+      tags: ["form"],
+    });
+    expect(byId.get("ooze-originator")).toMatchObject({
+      name: "Ooze Originator",
+      sphere: "creation",
+      bookSlug: "creators-handbook",
+      tags: ["create"],
+    });
+    expect(byId.get("eternal-darkness")).toMatchObject({
+      sphere: "dark",
+      bookSlug: "spheres-apocrypha-dark-talents",
+    });
+    expect(byId.get("daylight-light")).toMatchObject({
+      name: "Daylight",
+      sphere: "light",
+      bookSlug: "spheres-of-power",
+      tags: ["light"],
+    });
+    expect(byId.get("insanity")).toMatchObject({
+      name: "Insanity",
+      sphere: "mind",
+      bookSlug: "spheres-of-power",
+      tags: [],
+    });
+    expect(byId.get("eternal-steel")).toMatchObject({
+      sphere: "nature",
+      bookSlug: "geomancers-handbook",
+      tags: ["geomancing", "metal", "plant"],
+    });
+    expect(byId.get("phoenix-resurgence")).toMatchObject({
+      bookSlug: "spheres-apocrypha-nature-talents-fire",
+    });
+    expect(byId.get("wildfire")).toMatchObject({
+      bookSlug: "spheres-apocrypha-nature-talents-fire",
+    });
+    expect(byId.get("whispering-wind")).toMatchObject({
+      bookSlug: "spheres-apocrypha-nature-package-air",
+      body: "**Prerequisite:** Nature sphere, CL 1st or higher. (requires air)\n\nSend a message on the wind.",
+    });
+
+    const subtlety = byId.get("subtlety-protection");
+    expect(subtlety).toMatchObject({
+      name: "Subtlety",
+      sphere: "protection",
+      bookSlug: "abjurers-handbook",
+      tags: ["aegis"],
+    });
+    expect(renderTalentMarkdown(subtlety)).toContain('edition: "original"');
+    expect(renderTalentMarkdown(byId.get("daylight-light"))).not.toContain(
+      "edition:",
+    );
+  });
+
+  it("preserves Old Advanced Talents mixed table headers, notes, and wiki links cleanly", () => {
+    const rawAdvanced = [
+      "+ Advanced Destruction Talents",
+      "++++ ##000000|Calamity (blast shape)## [Core]",
+      "Blast body.",
+      "",
+      "^^**Errata:** Anyone in the area of effect may make a Reflex save for half damage.^^",
+      "",
+      "++++ ##000000|Penetrating Blast##",
+      "Ignores resistance.",
+      "",
+      "^^**Wiki Note:** Per author, immunity acts as Resistance 40.^^",
+      "----",
+      "+ Advanced Fate Talents",
+      "++++ ##000000|Geas (curse)## [Core]",
+      "Broken by the Break Enchantment [[[Life]]] talent.",
+      "----",
+      "+ Advanced Illusion Talents",
+      "++++ Expand Illusion",
+      "|| CL ||~ Illusion Maximum Size ||~ Maximum Size in cubes || ",
+      "|| 1st || Medium || 5-ft. cube || ",
+      "|| 3rd || Large || 10-ft. cube || ",
+      "----",
+      "+ Advanced Mind Talents",
+      "++++ ##000000|Zeitgeist (cloud)##",
+      "Affect communities.",
+      "",
+      "//Note:// GMs should wait until PCs arrive.",
+    ].join("\n");
+
+    const parsed = parseOldSopAdvancedTalents(rawAdvanced);
+    expect(parsed.unmappedLinks).toEqual([]);
+    const byId = new Map(parsed.talents.map((t) => [t.id, t]));
+
+    expect(byId.get("calamity")).toMatchObject({
+      bookSlug: "spheres-of-power",
+      body: "Blast body.\n\n**Errata:** Anyone in the area of effect may make a Reflex save for half damage.",
+    });
+    expect(byId.get("penetrating-blast")).toMatchObject({
+      bookSlug: "destroyers-handbook",
+      body: "Ignores resistance.\n\n**Wiki Note:** Per author, immunity acts as Resistance 40.",
+    });
+    expect(byId.get("geas")).toMatchObject({
+      bookSlug: "spheres-of-power",
+      body: "Broken by the Break Enchantment [Life](@power:sphere:life) talent.",
+    });
+    expect(byId.get("expand-illusion")).toMatchObject({
+      bookSlug: "tricksters-handbook",
+      body: [
+        "| CL | Illusion Maximum Size | Maximum Size in cubes |",
+        "| --- | --- | --- |",
+        "| 1st | Medium | 5-ft. cube |",
+        "| 3rd | Large | 10-ft. cube |",
+      ].join("\n"),
+    });
+    expect(byId.get("zeitgeist")).toMatchObject({
+      bookSlug: "mentalists-handbook",
+      body: "Affect communities.\n\n*Note:* GMs should wait until PCs arrive.",
+    });
+  });
+
+  it("writes zero files under --advanced --write when validation finds unexpected sections, unknown citations/tags, or ID collisions", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "parse-old-adv-"));
+    const scriptPath = path.resolve("scripts/parse-old-sop.mjs");
+    try {
+      const cases = [
+        {
+          name: "unexpected-section",
+          raw: "+ Advanced Mystery Talents\n++++ Foo\nBody.\n",
+          errMatch: "unexpected section",
+        },
+        {
+          name: "unknown-citation",
+          raw: "+ Advanced Dark Talents\n++++ Shadow Test [UnknownHB]\nBody.\n",
+          errMatch: "unmapped source key",
+        },
+        {
+          name: "unknown-tag",
+          raw: "+ Advanced Dark Talents\n++++ Shadow Test (nonexistent)\nBody.\n",
+          errMatch: "unknown tag",
+        },
+        {
+          name: "internal-collision",
+          raw: [
+            "+ Advanced Dark Talents",
+            "++++ Shared Talent",
+            "Body one.",
+            "+ Advanced Light Talents",
+            "++++ Shared Talent",
+            "Body two.",
+          ].join("\n"),
+          errMatch: "ID collision",
+        },
+      ];
+
+      for (const tc of cases) {
+        const archiveDir = path.join(tmpRoot, `arch-${tc.name}`);
+        const outDir = path.join(tmpRoot, `out-${tc.name}`);
+        fs.mkdirSync(archiveDir, { recursive: true });
+        fs.mkdirSync(outDir, { recursive: true });
+        fs.writeFileSync(
+          path.join(archiveDir, "old-advanced-talents.txt"),
+          tc.raw,
+        );
+        const res = spawnSync(
+          process.execPath,
+          [
+            scriptPath,
+            "--advanced",
+            "--write",
+            "--archive",
+            archiveDir,
+            "--out",
+            outDir,
+          ],
+          { encoding: "utf8" },
+        );
+        expect(res.status, tc.name).not.toBe(0);
+        expect(res.stderr, tc.name).toContain(tc.errMatch);
+        expect(fs.readdirSync(outDir), tc.name).toEqual([]);
+      }
+
+      // Existing non-ultimate disk file collision must also block before writing.
+      const archiveDisk = path.join(tmpRoot, "arch-disk");
+      const outDisk = path.join(tmpRoot, "out-disk");
+      const existingFile = path.join(
+        outDisk,
+        "gravecallers-handbook",
+        "power",
+        "spheres",
+        "death",
+        "talents",
+        "corpse-forge.md",
+      );
+      fs.mkdirSync(archiveDisk, { recursive: true });
+      fs.mkdirSync(path.dirname(existingFile), { recursive: true });
+      fs.writeFileSync(
+        existingFile,
+        '---\nid: "corpse-forge"\nname: "Corpse Forge"\ntier: advanced\ntags: []\n---\n\nExisting.\n',
+      );
+      fs.writeFileSync(
+        path.join(archiveDisk, "old-advanced-talents.txt"),
+        "+ Advanced Death Talents\n++++ Corpse Forge\nOriginal corpse forge.\n",
+      );
+      const diskRes = spawnSync(
+        process.execPath,
+        [
+          scriptPath,
+          "--advanced",
+          "--write",
+          "--archive",
+          archiveDisk,
+          "--out",
+          outDisk,
+        ],
+        { encoding: "utf8" },
+      );
+      expect(diskRes.status).not.toBe(0);
+      expect(diskRes.stderr).toContain("ID collision");
+      expect(
+        fs.existsSync(
+          path.join(
+            outDisk,
+            "necromancers-handbook",
+            "power",
+            "spheres",
+            "death",
+            "talents",
+            "corpse-forge.md",
+          ),
+        ),
+      ).toBe(false);
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 });
