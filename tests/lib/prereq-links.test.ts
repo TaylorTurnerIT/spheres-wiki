@@ -1,9 +1,14 @@
+import path from "node:path";
 import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import { getEntryUrl, getEntryUrlByName } from "../../src/lib/entryDatabase";
+import {
+  getEntryUrl,
+  getEntryUrlByName,
+  resolveEditionForFile,
+} from "../../src/lib/entryDatabase";
 import remarkEntryLinks, {
   autoLinkPrerequisites,
   type EntryResolvers,
@@ -591,5 +596,256 @@ describe("entryDatabase — real content lookup", () => {
       expect(url).toContain("/spheres-wiki/");
     }
     // aligned-liquid may or may not be present; test documents behavior
+  });
+
+  it("disambiguates Original vs Ultimate Power entries in getEntryUrl and getEntryUrlByName", () => {
+    expect(
+      getEntryUrl(
+        "sphere",
+        "alteration",
+        "/spheres-wiki/",
+        "power",
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/alteration-sop/");
+    expect(
+      getEntryUrl(
+        "sphere",
+        "alteration",
+        "/spheres-wiki/",
+        "power",
+        "ultimate",
+      ),
+    ).toBe("/spheres-wiki/power/alteration/");
+    expect(getEntryUrl("sphere", "alteration", "/spheres-wiki/", "power")).toBe(
+      "/spheres-wiki/power/alteration/",
+    );
+    expect(
+      getEntryUrl("sphere", "blood", "/spheres-wiki/", "power", "original"),
+    ).toBe("/spheres-wiki/power/blood-tssh/");
+    expect(
+      getEntryUrl("sphere", "duelist", "/spheres-wiki/", "might", "original"),
+    ).toBe("/spheres-wiki/might/duelist/");
+    // Falls back to Ultimate when no Original equivalent exists yet
+    expect(
+      getEntryUrl("sphere", "fate", "/spheres-wiki/", "power", "original"),
+    ).toBe("/spheres-wiki/power/fate/");
+    // Edition-neutral Power entries resolve cleanly for Original
+    expect(
+      getEntryUrl(
+        "feat",
+        "manabond-versatility",
+        "/spheres-wiki/",
+        "power",
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/feats/mana/manabond-versatility/");
+
+    // Name lookups
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Blood",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/blood-tssh/");
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Blood",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "ultimate",
+      ),
+    ).toBe("/spheres-wiki/power/blood/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Blood Control",
+        "/spheres-wiki/",
+        "power",
+        "blood-tssh",
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/blood-tssh/blood-control-tssh/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Blood Control",
+        "/spheres-wiki/",
+        "power",
+        "blood",
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/blood-tssh/blood-control-tssh/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Blood Control",
+        "/spheres-wiki/",
+        "power",
+        "blood",
+        "ultimate",
+      ),
+    ).toBe("/spheres-wiki/power/blood/blood-control/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Size Change",
+        "/spheres-wiki/",
+        "power",
+        "alteration-sop",
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/alteration-sop/size-change-sop/");
+  });
+
+  it("derives edition from VFile paths and auto-links Original prerequisites cleanly", async () => {
+    const origPath = path.resolve(
+      "src/content/spheres-of-power/power/spheres/alteration/talents/size-change.md",
+    );
+    const mixedOrigPath = path.resolve(
+      "src/content/spheres-apocrypha-apex-shifter/power/spheres/alteration/talents/elemental-transformation-dedicated.md",
+    );
+    const ultPath = path.resolve(
+      "src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/size-change.md",
+    );
+    const mightPath = path.resolve(
+      "src/content/spheres-of-might/might/spheres/alchemy/alchemy.md",
+    );
+
+    expect(resolveEditionForFile(origPath)).toBe("original");
+    expect(resolveEditionForFile(mixedOrigPath)).toBe("original");
+    expect(resolveEditionForFile(ultPath)).toBe("ultimate");
+    expect(resolveEditionForFile(mightPath)).toBeUndefined();
+
+    const processWithFile = async (md: string, filePath: string) =>
+      String(
+        await unified()
+          .use(remarkParse)
+          .use(remarkEntryLinks, { base: "/spheres-wiki/" })
+          .use(remarkRehype)
+          .use(rehypeStringify)
+          .process({ value: md, path: filePath }),
+      );
+
+    const origHtml = await processWithFile(
+      "See [Alteration](@power:sphere:alteration) and [Duelist](@might:sphere:duelist).\n\n**Prerequisites:** Blood sphere (Blood Control), Alteration sphere (Size Change).",
+      origPath,
+    );
+    expect(origHtml).toContain('href="/spheres-wiki/power/alteration-sop/"');
+    expect(origHtml).toContain('href="/spheres-wiki/might/duelist/"');
+    expect(origHtml).toContain('href="/spheres-wiki/power/blood-tssh/"');
+    expect(origHtml).toContain(
+      'href="/spheres-wiki/power/blood-tssh/blood-control-tssh/"',
+    );
+    expect(origHtml).toContain(
+      'href="/spheres-wiki/power/alteration-sop/size-change-sop/"',
+    );
+
+    const ultHtml = await processWithFile(
+      "See [Alteration](@power:sphere:alteration).\n\n**Prerequisites:** Blood sphere (Blood Control), Alteration sphere (Size Change).",
+      ultPath,
+    );
+    expect(ultHtml).toContain('href="/spheres-wiki/power/alteration/"');
+    expect(ultHtml).toContain('href="/spheres-wiki/power/blood/"');
+    expect(ultHtml).toContain(
+      'href="/spheres-wiki/power/blood/blood-control/"',
+    );
+    expect(ultHtml).toContain(
+      'href="/spheres-wiki/power/alteration/size-change/"',
+    );
+  });
+
+  it("handles unscoped same-name lookups with edition context across systems without misrouting shared, Might, or Guile entries", () => {
+    // Bully exists in Original Power, Ultimate Power, and Guile
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Bully",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/alteration-sop/bully-tssh/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Bully",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "ultimate",
+      ),
+    ).toBe("/spheres-wiki/power/alteration/bully/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Bully",
+        "/spheres-wiki/",
+        "guile",
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/guile/bluster/bully/");
+
+    // Unscoped Power sphere prefers Original over Ultimate under edition: "original"
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Alteration",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/alteration-sop/");
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Alteration",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "ultimate",
+      ),
+    ).toBe("/spheres-wiki/power/alteration/");
+
+    // Unscoped Might and Guile entries are unaffected by edition: "original"
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Alchemy",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/might/alchemy/");
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Bluster",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/guile/bluster/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Aligned Liquid",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/might/alchemy/aligned-liquid/");
   });
 });

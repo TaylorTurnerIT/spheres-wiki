@@ -46,12 +46,19 @@ function tagRecord(sourceBook, normalized) {
   };
 }
 
+function resolveRecordEdition(normalized, meta) {
+  if (normalized.system !== "power") return undefined;
+  return normalized.edition ?? meta?.edition;
+}
+
 function contentRecord(sourceBook, normalized, bookMeta) {
+  const meta = bookMeta.get(sourceBook);
   return {
     record: {
       sourceBook,
-      sourceBookTitle: bookMeta.get(sourceBook)?.title,
-      publishedDate: bookMeta.get(sourceBook)?.publishedDate ?? "1970-01-01",
+      sourceBookTitle: meta?.title,
+      publishedDate: meta?.publishedDate ?? "1970-01-01",
+      edition: resolveRecordEdition(normalized, meta),
       entry: normalized,
     },
   };

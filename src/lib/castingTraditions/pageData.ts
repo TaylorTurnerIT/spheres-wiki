@@ -83,13 +83,18 @@ async function renderBodies(
   entries: Array<DrawbackEntry | BoonEntry>,
   type: "drawback" | "boon",
   collEntries: Map<string, RawCollectionEntry>,
+  bookMetaMap: Map<string, BookMeta>,
 ): Promise<string[]> {
   return Promise.all(
     entries.map(async (entry) => {
       const collEntry = collEntries.get(
         contentEntryKey(type, "power", entry.id),
       );
-      return collEntry?.body ? renderMarkdownFragment(collEntry.body) : "";
+      const edition =
+        entry.edition ?? bookMetaMap.get(entry.sourceBook)?.edition;
+      return collEntry?.body
+        ? renderMarkdownFragment(collEntry.body, { edition })
+        : "";
     }),
   );
 }
@@ -480,8 +485,8 @@ async function buildCastingTraditionBuilderStore(
       entry.drawbackKind === "dual-sphere",
   );
   const [drawbackBodies, boonBodies] = await Promise.all([
-    renderBodies(allDrawbacks, "drawback", collEntries),
-    renderBodies(boons, "boon", collEntries),
+    renderBodies(allDrawbacks, "drawback", collEntries, maps.bookMetaMap),
+    renderBodies(boons, "boon", collEntries, maps.bookMetaMap),
   ]);
 
   return {

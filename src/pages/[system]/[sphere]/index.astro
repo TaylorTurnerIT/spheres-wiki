@@ -32,6 +32,7 @@ import {
   buildSphereMetaDescription,
   collectDualSpheres,
   collectSphereDrawbacks,
+  isCompatiblePowerEdition,
   type DualSphereGroup,
 } from '@/lib/spherePage';
 import type {
@@ -71,13 +72,44 @@ export async function getStaticPaths() {
     for (const [, sphere] of sphereMap) {
       if (sphere.system !== system) continue;
 
-      const allTalents = [...talentMap.values()].filter(t => (t.sphere === sphere.id || t.dualSphere === sphere.id || t.dualSphere === "any") && t.system === system);
+      const sphereEdition = resolveEffectivePowerEdition(
+        bookMetaMap.get(sphere.sourceBook),
+        sphere.edition,
+        sphere.system,
+      );
+      const matchesEdition = (entry: { sourceBook: string; edition?: 'ultimate' | 'original'; system: string }) =>
+        isCompatiblePowerEdition(
+          resolveEffectivePowerEdition(
+            bookMetaMap.get(entry.sourceBook),
+            entry.edition,
+            entry.system,
+          ),
+          sphereEdition,
+        );
+
+      const targetsCurrentSphere = (entry: { sphere?: string; dualSphere?: string }) =>
+        entry.sphere === sphere.id ||
+        entry.dualSphere === sphere.id ||
+        entry.dualSphere === 'any';
+
+      const belongsToSphere = (entry: {
+        sphere?: string;
+        dualSphere?: string;
+        sourceBook: string;
+        edition?: 'ultimate' | 'original';
+        system: string;
+      }) =>
+        entry.system === system &&
+        targetsCurrentSphere(entry) &&
+        matchesEdition(entry);
+
+      const allTalents = [...talentMap.values()].filter(belongsToSphere);
       const base       = allTalents.filter(t => t.tier === 'base').sort((a, b) => a.name.localeCompare(b.name));
-      const feats      = [...featMap.values()].filter(f => (f.sphere === sphere.id || f.dualSphere === sphere.id || f.dualSphere === "any") && f.system === system).sort((a, b) => a.name.localeCompare(b.name));
+      const feats      = [...featMap.values()].filter(belongsToSphere).sort((a, b) => a.name.localeCompare(b.name));
 
       const sections = buildSections(sphere, allTalents.filter(t => t.tier !== 'base'), feats);
-      const dualSpheres = collectDualSpheres(allTalents, feats, sphereMap, sphere);
-      const sphereDrawbacks = collectSphereDrawbacks(drawbackMap, system, sphere.id);
+      const dualSpheres = collectDualSpheres(allTalents, feats, sphereMap, sphere, bookMetaMap);
+      const sphereDrawbacks = collectSphereDrawbacks(drawbackMap, system, sphere.id, sphereEdition, bookMetaMap);
 
       const talentCollEntries = new Map<string, any>();
       for (const t of allTalents) {
@@ -170,6 +202,12 @@ type RenderedOverviewItem =
       provenance?: string;
     };
 
+const sphereEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  sphere.edition,
+  sphere.system,
+);
+
 const rawSegments = mainCollEntry ? splitBodyOnMarkers(mainCollEntry.body) : [];
 const [
   markdownHtmlList,
@@ -179,7 +217,9 @@ const [
 ] = await Promise.all([
   Promise.all(
     rawSegments.map(async (seg) =>
-      seg.type === 'markdown' ? await renderMarkdownFragment(seg.text) : '',
+      seg.type === 'markdown'
+        ? await renderMarkdownFragment(seg.text, { edition: sphereEdition })
+        : '',
     ),
   ),
   Promise.all([...talentCollEntries].map(async ([id, entry]) => {
@@ -210,12 +250,6 @@ const drawbackContentMap = new Map(drawbackRenderedList);
 const overviewItems: RenderedOverviewItem[] = [];
 const orderedBase: typeof base = [];
 const baseSet = new Set(base.map(t => t.id));
-
-const sphereEdition = resolveEffectivePowerEdition(
-  sourceBook,
-  sphere.edition,
-  sphere.system,
-);
 
 for (let i = 0; i < rawSegments.length; i += 1) {
   const seg = rawSegments[i];

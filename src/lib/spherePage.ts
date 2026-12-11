@@ -3,7 +3,9 @@ import type { SectionResult } from "@/lib/categorize";
 import {
   classifyEntryProvenance,
   compactProvenance,
+  resolveEffectivePowerEdition,
 } from "@/lib/contentPreferences";
+import { canonicalSphereId } from "@/lib/entryIdentity";
 import { extractEntrySummary } from "@/lib/entrySummary";
 import { getFeatUrl } from "@/lib/featCategories";
 import { buildOrderedTagIds } from "@/lib/tags";
@@ -11,6 +13,7 @@ import type {
   BookMeta,
   DrawbackEntry,
   FeatEntry,
+  PowerEdition,
   SphereEntry,
   TagEntry,
   TalentEntry,
@@ -133,16 +136,52 @@ function compareBookOptions(
   return compareByCountThenLabel(a, b, counts);
 }
 
+/**
+ * Whether an entry's effective Power edition may appear on a sphere page of
+ * `sphereEdition`. Enforces mutually exclusive `ultimate` vs `original` Power
+ * editions while allowing edition-neutral entries (`undefined`) on both.
+ */
+export function isCompatiblePowerEdition(
+  entryEdition: PowerEdition | undefined,
+  sphereEdition: PowerEdition | undefined,
+): boolean {
+  return (
+    sphereEdition === undefined ||
+    entryEdition === undefined ||
+    entryEdition === sphereEdition
+  );
+}
+
+function entryPowerEdition(
+  entry: Pick<
+    SphereEntry | TalentEntry | FeatEntry | DrawbackEntry,
+    "sourceBook" | "edition" | "system"
+  >,
+  bookMetaMap?: Map<string, BookMeta>,
+): PowerEdition | undefined {
+  return resolveEffectivePowerEdition(
+    bookMetaMap?.get(entry.sourceBook),
+    entry.edition,
+    entry.system,
+  );
+}
+
 function collectFilterTagsForEntry(
   entry: TalentEntry | FeatEntry,
   bookMetaMap: Map<string, BookMeta>,
   tagMap: Map<string, TagEntry>,
-  currentSphereId: string,
+  sphere: SphereEntry,
 ): string[] {
-  const currentSphereTag = `${currentSphereId}-sphere`;
+  const currentSphereTag = `${sphere.id}-sphere`;
+  const canonicalTag = `${canonicalSphereId(sphere.id, sphere.canonicalId)}-sphere`;
   return buildOrderedTagIds(entry, bookMetaMap, tagMap, {
-    currentSphereId,
-  }).filter((id) => !EXCLUDED_FILTER_TAGS.has(id) && id !== currentSphereTag);
+    currentSphereId: sphere.id,
+  }).filter(
+    (id) =>
+      !EXCLUDED_FILTER_TAGS.has(id) &&
+      id !== currentSphereTag &&
+      id !== canonicalTag,
+  );
 }
 
 /** Compute tag, book, and tier facets for the sphere catalog workbench. */
@@ -163,12 +202,7 @@ export function buildSphereFilterFacets(
   const entryFilterTags = new Map<string, string[]>();
 
   for (const entry of allEntries) {
-    const tags = collectFilterTagsForEntry(
-      entry,
-      bookMetaMap,
-      tagMap,
-      sphere.id,
-    );
+    const tags = collectFilterTagsForEntry(entry, bookMetaMap, tagMap, sphere);
     entryFilterTags.set(`${entry.type}:${entry.id}`, tags);
     for (const tagId of tags) {
       incrementCount(tagCounts, tagId);
@@ -223,14 +257,33 @@ export function collectDualSpheres(
   feats: FeatEntry[],
   sphereMap: Map<string, SphereEntry>,
   currentSphere: SphereEntry,
+  bookMetaMap?: Map<string, BookMeta>,
 ): DualSphereGroup[] {
+  const currentEdition = entryPowerEdition(currentSphere, bookMetaMap);
   const systemSpheres = new Map<string, SphereEntry>();
   for (const s of sphereMap.values()) {
-    if (s.system === currentSphere.system) systemSpheres.set(s.id, s);
+    if (s.system !== currentSphere.system) continue;
+    if (
+      !isCompatiblePowerEdition(
+        entryPowerEdition(s, bookMetaMap),
+        currentEdition,
+      )
+    ) {
+      continue;
+    }
+    systemSpheres.set(s.id, s);
   }
 
   const grouped = new Map<string, Map<string, DualSphereEntryLink>>();
   for (const entry of [...talents, ...feats]) {
+    if (
+      !isCompatiblePowerEdition(
+        entryPowerEdition(entry, bookMetaMap),
+        currentEdition,
+      )
+    ) {
+      continue;
+    }
     for (const partnerId of collectPartnerIds(
       entry,
       currentSphere.id,
@@ -275,6 +328,8 @@ export function collectSphereDrawbacks(
   drawbackMap: Map<string, DrawbackEntry>,
   system: string,
   sphereId: string,
+  sphereEdition?: PowerEdition,
+  bookMetaMap?: Map<string, BookMeta>,
 ): DrawbackEntry[] {
   if (system !== "power") return [];
   const matches: DrawbackEntry[] = [];
@@ -283,6 +338,14 @@ export function collectSphereDrawbacks(
     if (
       drawback.drawbackKind !== "sphere" &&
       drawback.drawbackKind !== "dual-sphere"
+    ) {
+      continue;
+    }
+    if (
+      !isCompatiblePowerEdition(
+        entryPowerEdition(drawback, bookMetaMap),
+        sphereEdition,
+      )
     ) {
       continue;
     }
