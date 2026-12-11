@@ -210,6 +210,66 @@ describe("serializeDrawback / serializeBoon / serializeTradition", () => {
   });
 });
 
+describe("superseded:polished on serialized builder entries", () => {
+  const base = {
+    system: "power" as const,
+    sourceBook: "ultimate-spheres-of-power",
+    tags: [],
+  };
+  const drawback: DrawbackEntry = {
+    ...base,
+    type: "drawback",
+    id: "frail",
+    name: "Frail",
+    drawbackKind: "general",
+    drawbackValue: 1,
+  };
+  const boon: BoonEntry = {
+    ...base,
+    type: "boon",
+    id: "sturdy",
+    name: "Sturdy",
+    boonCost: 1,
+  };
+  const tradition: TraditionEntry = {
+    ...base,
+    type: "tradition",
+    id: "mystic",
+    name: "Mystic",
+    traditionKind: "standard",
+    cam: { mode: "choose-one", abilities: ["int", "wis", "cha"] },
+    drawbacks: [],
+    sphereDrawbacks: [],
+    boons: [],
+  };
+  const ULTIMATE = "pub:drop-dead-studios edition:ultimate";
+  const SUPERSEDED = `${ULTIMATE} superseded:polished`;
+
+  it("emits the token when a Polished rework replaces the entry", () => {
+    expect(
+      serializeDrawback(drawback, "", bookMetaMap, undefined, true).provenance,
+    ).toBe(SUPERSEDED);
+    expect(serializeBoon(boon, "", bookMetaMap, true).provenance).toBe(
+      SUPERSEDED,
+    );
+    expect(serializeTradition(tradition, bookMetaMap, true).provenance).toBe(
+      SUPERSEDED,
+    );
+  });
+
+  it("omits the token by default or when the flag is false", () => {
+    expect(serializeDrawback(drawback, "", bookMetaMap).provenance).toBe(
+      ULTIMATE,
+    );
+    expect(serializeBoon(boon, "", bookMetaMap, false).provenance).toBe(
+      ULTIMATE,
+    );
+    expect(serializeTradition(tradition, bookMetaMap).provenance).toBe(
+      ULTIMATE,
+    );
+  });
+});
+
 describe("filterBuilderStoreForPreferences & pruneSelectionForStore", () => {
   const rawStore: BuilderStore = {
     drawbacks: [

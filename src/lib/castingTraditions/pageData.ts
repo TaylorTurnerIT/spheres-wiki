@@ -33,6 +33,33 @@ type BuilderMaps = Pick<
 
 type RawCollectionEntry = { body?: string };
 
+/**
+ * `{system}:{id}` keys of the Ultimate drawbacks, boons, and traditions that a
+ * Polished rework replaces. Unscoped pairing (canonical id alone), matching the
+ * search manifest, so static cards and builder entries agree.
+ */
+function buildSupersededSets({
+  drawbackMap,
+  boonMap,
+  traditionMap,
+  bookMetaMap,
+}: Pick<
+  BuilderMaps,
+  "drawbackMap" | "boonMap" | "traditionMap" | "bookMetaMap"
+>) {
+  return {
+    supersededDrawbacks: supersededKeysByPolished(
+      drawbackMap.values(),
+      bookMetaMap,
+    ),
+    supersededBoons: supersededKeysByPolished(boonMap.values(), bookMetaMap),
+    supersededTraditions: supersededKeysByPolished(
+      traditionMap.values(),
+      bookMetaMap,
+    ),
+  };
+}
+
 export type CastingTraditionCard = {
   id: string;
   name: string;
@@ -277,19 +304,8 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   );
   const sourceTitle = (sourceBook: string) =>
     bookMetaMap.get(sourceBook)?.title ?? sourceBook;
-  // Unscoped pairing, matching the search manifest: canonical id alone.
-  const supersededDrawbacks = supersededKeysByPolished(
-    drawbackMap.values(),
-    bookMetaMap,
-  );
-  const supersededBoons = supersededKeysByPolished(
-    boonMap.values(),
-    bookMetaMap,
-  );
-  const supersededTraditions = supersededKeysByPolished(
-    traditionMap.values(),
-    bookMetaMap,
-  );
+  const { supersededDrawbacks, supersededBoons, supersededTraditions } =
+    buildSupersededSets({ drawbackMap, boonMap, traditionMap, bookMetaMap });
   const entryProvenance = (
     entry: {
       id: string;
@@ -449,6 +465,8 @@ async function buildCastingTraditionBuilderStore(
       entry.drawbackKind === "sphere" ||
       entry.drawbackKind === "dual-sphere",
   );
+  const { supersededDrawbacks, supersededBoons, supersededTraditions } =
+    buildSupersededSets(maps);
   const [drawbackBodies, boonBodies] = await Promise.all([
     renderBodies(allDrawbacks, "drawback", collEntries, maps.bookMetaMap),
     renderBodies(boons, "boon", collEntries, maps.bookMetaMap),
@@ -461,13 +479,23 @@ async function buildCastingTraditionBuilderStore(
         drawbackBodies[index] ?? "",
         maps.bookMetaMap,
         sphereById,
+        supersededDrawbacks.has(supersededEntryKey(entry)),
       ),
     ),
     boons: boons.map((entry, index) =>
-      serializeBoon(entry, boonBodies[index] ?? "", maps.bookMetaMap),
+      serializeBoon(
+        entry,
+        boonBodies[index] ?? "",
+        maps.bookMetaMap,
+        supersededBoons.has(supersededEntryKey(entry)),
+      ),
     ),
     traditions: traditions.map((entry) =>
-      serializeTradition(entry, maps.bookMetaMap),
+      serializeTradition(
+        entry,
+        maps.bookMetaMap,
+        supersededTraditions.has(supersededEntryKey(entry)),
+      ),
     ),
   };
 }
