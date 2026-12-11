@@ -24,10 +24,7 @@ import {
   preprocessOldSopSource,
   stripWikidotColor,
 } from "./parse-old-sop.mjs";
-import {
-  convertBlockTables,
-  validateWikidotTables,
-} from "./parse-old-sop-archetypes.mjs";
+import { convertBlockTables } from "./parse-old-sop-archetypes.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,6 +37,8 @@ export const MIXED_EDITION_BOOKS = new Set([
   "abjurers-handbook",
   "archetypes-of-power",
   "champions-of-the-spheres",
+  "inventors-handbook",
+  "mythic-spheres-of-power",
   "players-guide-to-skybourne",
   "wild-magic",
 ]);
@@ -117,12 +116,37 @@ export const OLD_ARTICLE_CONFIGS = Object.fromEntries(
       stripLeadingTitleHeading: true,
       stripGeneratorNotes: true,
     }),
+    // Batch 2: 8 articles -> spheres-of-power (edition: "original" inherited from _book.yaml)
+    cfg("apparatuses", "Apparatuses", "spheres-of-power", { batch: "batch2" }),
+    cfg("charms", "Charms", "spheres-of-power", { batch: "batch2" }),
+    cfg("compounds", "Compounds", "spheres-of-power", { batch: "batch2" }),
+    cfg("incantations", "Incantations", "spheres-of-power", {
+      batch: "batch2",
+    }),
+    cfg("magical-items", "Magical Items", "spheres-of-power", {
+      batch: "batch2",
+    }),
+    cfg("marvelous-items", "Marvelous Items", "spheres-of-power", {
+      batch: "batch2",
+    }),
+    cfg("rituals", "Rituals", "spheres-of-power", { batch: "batch2" }),
+    cfg("sphere-bestiary", "Sphere Bestiary", "spheres-of-power", {
+      batch: "batch2",
+    }),
+    // Batch 2: 2 articles -> mixed/editionless books (explicit edition: "original")
+    cfg("mythic-spheres", "Mythic Spheres", "mythic-spheres-of-power", {
+      batch: "batch2",
+    }),
+    cfg("tech", "Tech", "inventors-handbook", { batch: "batch2" }),
   ].map((entry) => [entry.id, entry]),
 );
 
 const ARTICLE_EXTRA_ROUTES = {
+  "advanced-talents": "@power:article:about-advanced-magic#advanced-talents",
   "chance-feats": "/tags/chance/",
   "chance feats": "/tags/chance/",
+  "ritual feats": "/tags/ritual/",
+  "ritual-feats": "/tags/ritual/",
   staves: "@power:article:implements",
   "wild magic feats": "/tags/wild-magic/",
 };
@@ -173,8 +197,21 @@ function stripWildMagicGeneratorNotes(text) {
     );
 }
 
+function stripPromoFloatDivs(text) {
+  return text.replace(
+    /(^|\n)[ \t]*\[\[div\b([^\]]*)\]\]([\s\S]*?)\[\[\/div\]\][ \t]*/gi,
+    (match, lead, attrs, inner) => {
+      const isPromo =
+        /class="[^"]*noselect/i.test(attrs) ||
+        (/float\s*:\s*right/i.test(attrs) &&
+          /(?:drivethrurpg\.com|\[\[image\b)/i.test(inner));
+      return isPromo ? lead : match;
+    },
+  );
+}
+
 function stripWikidotDivAndPromoBlocks(text) {
-  let out = text;
+  let out = stripPromoFloatDivs(text);
   // Strip float/layout `[[div_ ...]]` and `[[/div_]]` wrappers (including random.org wrapper).
   out = out.replace(/^\s*\[\[div_\b[^\]]*\]\]\s*$/gim, "");
   out = out.replace(/^\s*\[\[\/div_\]\]\s*$/gim, "");
@@ -200,6 +237,96 @@ function stripWikidotDivAndPromoBlocks(text) {
   return out;
 }
 
+function joinMultilineSuperscripts(text) {
+  return text.replace(
+    /^\^\^([^^\n]+(?:\n(?!\s*\n)[^^\n]+)*)\^\^/gm,
+    (_m, inner) => `^^${inner.replace(/\s*\n\s*/g, " ").trim()}^^`,
+  );
+}
+
+function shiftTabHeadingLine(trimmed, state) {
+  const match = trimmed.match(/^(\+{1,6})(\*?)\s+(.+)$/);
+  if (!match) return null;
+  const rawLevel = match[1].length;
+  const star = match[2];
+  const rawTitle = match[3].trim();
+  const cleanTitle = stripWikidotColor(rawTitle).trim().toLowerCase();
+  if (
+    !state.seenContent &&
+    rawLevel === 1 &&
+    cleanTitle === state.tabTitle.toLowerCase()
+  ) {
+    state.seenContent = true;
+    return "";
+  }
+  while (
+    state.stack.length > 1 &&
+    state.stack[state.stack.length - 1].rawLevel >= rawLevel
+  ) {
+    state.stack.pop();
+  }
+  const outLevel = Math.min(
+    5,
+    state.stack[state.stack.length - 1].outLevel + 1,
+  );
+  state.stack.push({ rawLevel, outLevel });
+  state.seenContent = true;
+  return `${"+".repeat(outLevel)}${star} ${rawTitle}`;
+}
+
+function processTabviewLine(rawLine, state, out) {
+  const trimmed = rawLine.trim();
+  if (/^\[\[\/?tabview\]\]$/i.test(trimmed)) return;
+  const tabOpen = trimmed.match(/^\[\[tab\s+([^\]]+)\]\]$/i);
+  if (tabOpen) {
+    state.inTab = true;
+    state.tabTitle = tabOpen[1].trim();
+    state.seenContent = false;
+    state.stack = [{ rawLevel: 0, outLevel: 1 }];
+    out.push(`+ ${state.tabTitle}`);
+    return;
+  }
+  if (/^\[\[\/tab\]\]$/i.test(trimmed)) {
+    state.inTab = false;
+    out.push("");
+    return;
+  }
+  if (!state.inTab) {
+    out.push(rawLine);
+    return;
+  }
+  const shifted = shiftTabHeadingLine(trimmed, state);
+  if (shifted !== null) {
+    if (shifted) out.push(shifted);
+    return;
+  }
+  if (trimmed) state.seenContent = true;
+  out.push(rawLine);
+}
+
+export function flattenTabviewBlocks(text) {
+  if (!/\[\[\/?tab(?:view|\s|\])/i.test(text)) return text;
+  const out = [];
+  const state = { inTab: false, tabTitle: "", seenContent: false, stack: [] };
+  for (const rawLine of text.split("\n")) {
+    processTabviewLine(rawLine, state, out);
+  }
+  return out.join("\n");
+}
+
+function normalizeArticleInlineQuirks(text) {
+  let out = joinMultilineSuperscripts(text);
+  // Ensure `^^*^^Text` has a separating space before inline text.
+  out = out.replace(/^\^\^\*\^\^(?=\S)/gm, "^^*^^ ");
+  // Convert bold-italic spans containing an embedded slash (e.g. `**//Foo (Ex/Su)://**`).
+  out = out.replace(/\*\*\/\/((?:(?!\/\/)[^\n])+?)\/\/\*\*/g, "***$1***");
+  // Display `[[[Old Page]]]` body links without the legacy "Old " prefix.
+  out = out.replace(/\[\[\[Old\s+([^\]|]+)\]\]\]/g, "[[[Old $1|$1]]]");
+  // Normalize stray trailing `~` on Wikidot pipe table headers (e.g. `||~ Col ||~ `).
+  out = out.replace(/\|\|~[ \t]*$/gm, "||");
+  return out;
+}
+
 export function preprocessArticleSource(rawText, config = {}) {
   let text = rawText
     .replace(/\r\n/g, "\n")
@@ -210,7 +337,9 @@ export function preprocessArticleSource(rawText, config = {}) {
   }
   text = stripWikidotDivAndPromoBlocks(text);
   text = preprocessOldSopSource(text);
-  text = convertBlockTables(text).replace(/\|\|\s+~/g, "||~");
+  text = flattenTabviewBlocks(text);
+  text = convertBlockTables(text).replace(/\|\|[ \t]+~/g, "||~");
+  text = normalizeArticleInlineQuirks(text);
   // Strip any remaining inline Wikidot `[[div...]]` or `[[/div...]]` tokens.
   text = text.replace(/\[\[\/?div_?(?:\b[^\]]*)?\]\]/gi, "");
   return text;
@@ -279,6 +408,44 @@ function isRedundantLeadingTitle(heading, cleanTitle, blocks, config) {
   );
 }
 
+function parseTableHeaderCells(line) {
+  return line
+    .trim()
+    .slice(1, -1)
+    .split("|")
+    .map((c) => c.trim());
+}
+
+function resolveAdjacentTables(prevTable, nextTable) {
+  const nextHeaders = parseTableHeaderCells(nextTable[0]);
+  const isContinuation = nextHeaders.some((cell) => /\bcont\./i.test(cell));
+  if (isContinuation && nextTable.length >= 2) {
+    return [...prevTable, ...nextTable.slice(2)];
+  }
+  const caption = nextHeaders.find(Boolean) ?? "Table (continued)";
+  return [...prevTable, "", `**${caption}**`, "", ...nextTable];
+}
+
+function normalizeAdjacentMarkdownTables(body) {
+  if (!/\|\s*\n(?:\s*\n)+\s*\|/.test(body)) return body;
+  const segments = body.split(/\n{2,}/);
+  const out = [];
+  for (const seg of segments) {
+    const isTable = /^\|.*\|$/.test(seg.split("\n")[0]?.trim() ?? "");
+    const prev = out[out.length - 1];
+    const prevIsTable =
+      prev !== undefined &&
+      /^\|.*\|$/.test(prev.split("\n").at(-1)?.trim() ?? "");
+    if (isTable && prevIsTable) {
+      const merged = resolveAdjacentTables(prev.split("\n"), seg.split("\n"));
+      out[out.length - 1] = merged.join("\n");
+    } else {
+      out.push(seg);
+    }
+  }
+  return out.join("\n\n");
+}
+
 function convertArticleBody(preprocessed, config, cleanCtx) {
   const blocks = [];
   const chunkLines = [];
@@ -311,10 +478,12 @@ function convertArticleBody(preprocessed, config, cleanCtx) {
   }
   flushBodyChunk(chunkLines, blocks, cleanCtx);
 
-  return blocks
-    .join("\n\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  return normalizeAdjacentMarkdownTables(
+    blocks
+      .join("\n\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim(),
+  );
 }
 
 // ─── Stage 3: Validation (book/edition, artifacts, reuse, collisions) ────────
@@ -323,12 +492,18 @@ const FORBIDDEN_OUTPUT_PATTERNS = [
   { label: "<iframe", re: /<iframe\b/i },
   { label: "random.org", re: /random\.org/i },
   { label: "drivethrurpg.com", re: /drivethrurpg\.com/i },
+  {
+    label: "remote image URL",
+    re: /https?:\/\/[^\s)"'<>]+(?:\.(?:png|jpe?g|gif|webp|svg)(?:[?#][^\s)"'<>]*)?|\/local--files\/[^\s)"'<>]*)/i,
+  },
   { label: "[[module", re: /\[\[\/?module\b/i },
   { label: "[[html", re: /\[\[\/?html\b/i },
   { label: "[[div", re: /\[\[\/?div_?(?:\b|\]|\s)/i },
   { label: "[[toc", re: /\[\[\/?toc\b/i },
   { label: "[[include", re: /\[\[include\b/i },
   { label: "[[image", re: /\[\[image\b/i },
+  { label: "[[tabview", re: /\[\[\/?tabview\b/i },
+  { label: "[[tab", re: /\[\[\/?tab(?:\s|\])/i },
   { label: "[[table", re: /\[\[\/?table\b/i },
   { label: "[[row", re: /\[\[\/?row\b/i },
   { label: "[[cell", re: /\[\[\/?h?cell\b/i },
@@ -340,6 +515,50 @@ const FORBIDDEN_OUTPUT_PATTERNS = [
   { label: "<style", re: /<style\b/i },
   { label: "trailing *Source:*", re: /^\s*\*Source:[^*\n]+\*\s*$/im },
 ];
+
+function validateArticleTableBlock(block, blockStart, label, errors) {
+  if (block.length === 0) return;
+  const colCounts = block.map((row, idx) => {
+    if (!row.endsWith("||")) {
+      errors.push(
+        `Malformed table row (missing closing "||") in ${label} at line ${blockStart + idx}`,
+      );
+      return -1;
+    }
+    return row.split("||").slice(1, -1).length;
+  });
+  const expected = colCounts[0];
+  if (expected < 1) {
+    errors.push(
+      `Malformed table (fewer than 1 column) in ${label} at line ${blockStart}`,
+    );
+    return;
+  }
+  for (let i = 1; i < colCounts.length; i += 1) {
+    if (colCounts[i] !== -1 && colCounts[i] !== expected) {
+      errors.push(
+        `Malformed table (row ${i + 1} has ${colCounts[i]} cols, expected ${expected}) in ${label} at line ${blockStart + i}`,
+      );
+    }
+  }
+}
+
+export function validateArticleTables(text, label, errors) {
+  const lines = text.split("\n");
+  let currentBlock = [];
+  let blockStart = 0;
+  for (let i = 0; i < lines.length; i += 1) {
+    const trimmed = lines[i].trim();
+    if (trimmed.startsWith("||")) {
+      if (currentBlock.length === 0) blockStart = i + 1;
+      currentBlock.push(trimmed);
+    } else if (currentBlock.length > 0) {
+      validateArticleTableBlock(currentBlock, blockStart, label, errors);
+      currentBlock = [];
+    }
+  }
+  validateArticleTableBlock(currentBlock, blockStart, label, errors);
+}
 
 export function findBodyArtifacts(body) {
   const found = [];
@@ -497,7 +716,7 @@ export function parseOldSopArticle(rawText, config, options = {}) {
   const edition = resolveArticleEdition(config, contentDir, errors);
 
   const preprocessed = preprocessArticleSource(rawText, config);
-  validateWikidotTables(preprocessed, config.id, errors);
+  validateArticleTables(preprocessed, config.id, errors);
 
   const cleanCtx = {
     linkResolver:
@@ -575,6 +794,17 @@ export function writeArticlePlan(plan, mode) {
 
 // ─── Stage 5: CLI ────────────────────────────────────────────────────────────
 
+function resolveRequestedBatch(values) {
+  if (values.all || (values.batch1 && values.batch2)) return "all";
+  if (values.batch1) return "batch1";
+  if (values.batch2) return "batch2";
+  return "all";
+}
+
+function matchesBatch(entryBatch, selectedBatch) {
+  return selectedBatch === "all" || entryBatch === selectedBatch;
+}
+
 export function parseCliArgs(argv) {
   const { values, positionals } = parseArgs({
     args: argv,
@@ -583,13 +813,15 @@ export function parseCliArgs(argv) {
       write: { type: "boolean", default: false },
       "dry-run": { type: "boolean", default: false },
       batch1: { type: "boolean", default: false },
+      batch2: { type: "boolean", default: false },
+      all: { type: "boolean", default: false },
       article: { type: "string", multiple: true },
       archive: { type: "string" },
       out: { type: "string" },
     },
   });
   const mode = values.write && !values["dry-run"] ? "write" : "dry-run";
-  const batch = values.batch1 ? "batch1" : "batch1";
+  const batch = resolveRequestedBatch(values);
   const requested = [
     ...(values.article ?? []).flatMap((v) =>
       v
@@ -603,11 +835,14 @@ export function parseCliArgs(argv) {
     requested.length > 0
       ? requested
       : Object.values(OLD_ARTICLE_CONFIGS)
-          .filter((c) => c.batch === batch)
+          .filter((c) => matchesBatch(c.batch, batch))
           .map((c) => c.id);
   const includeReuse =
-    requested.length === 0 ||
-    articles.some((id) => Object.hasOwn(REUSED_EXISTING_ARTICLES, id));
+    requested.length > 0
+      ? articles.some((id) => Object.hasOwn(REUSED_EXISTING_ARTICLES, id))
+      : Object.values(REUSED_EXISTING_ARTICLES).some((r) =>
+          matchesBatch(r.batch, batch),
+        );
 
   return {
     mode,
@@ -634,7 +869,9 @@ function collectSelectedTargets(opts) {
   }
   if (opts.includeReuse && reusedIds.length === 0) {
     for (const cfgEntry of Object.values(REUSED_EXISTING_ARTICLES)) {
-      if (cfgEntry.batch === opts.batch) reusedIds.push(cfgEntry.id);
+      if (matchesBatch(cfgEntry.batch, opts.batch)) {
+        reusedIds.push(cfgEntry.id);
+      }
     }
   }
   return { reusedIds, emittedIds };
