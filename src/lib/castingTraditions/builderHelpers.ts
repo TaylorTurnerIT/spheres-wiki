@@ -104,12 +104,14 @@ function powerEntryProvenance(
     "sourceBook" | "edition"
   >,
   bookMetaMap: Map<string, BookMeta>,
+  supersededByPolished = false,
 ): string | undefined {
   return compactProvenance(
     classifyEntryProvenance(
       bookMetaMap.get(entry.sourceBook),
       entry.edition,
       "power",
+      { supersededByPolished },
     ),
   );
 }
@@ -155,8 +157,13 @@ export function serializeDrawback(
   bodyHtml: string,
   bookMetaMap: Map<string, BookMeta>,
   sphereById?: SphereCanonicalLookup,
+  supersededByPolished?: boolean,
 ): ClientDrawback {
-  const provenance = powerEntryProvenance(entry, bookMetaMap);
+  const provenance = powerEntryProvenance(
+    entry,
+    bookMetaMap,
+    supersededByPolished,
+  );
   const { sphere, spheres } = normalizeDrawbackSpheres(entry, sphereById);
   return {
     id: entry.id,
@@ -184,8 +191,13 @@ export function serializeBoon(
   entry: BoonEntry,
   bodyHtml: string,
   bookMetaMap: Map<string, BookMeta>,
+  supersededByPolished?: boolean,
 ): ClientBoon {
-  const provenance = powerEntryProvenance(entry, bookMetaMap);
+  const provenance = powerEntryProvenance(
+    entry,
+    bookMetaMap,
+    supersededByPolished,
+  );
   return {
     id: entry.id,
     name: entry.name,
@@ -207,8 +219,13 @@ export function serializeBoon(
 export function serializeTradition(
   entry: TraditionEntry,
   bookMetaMap: Map<string, BookMeta>,
+  supersededByPolished?: boolean,
 ): ClientTradition {
-  const provenance = powerEntryProvenance(entry, bookMetaMap);
+  const provenance = powerEntryProvenance(
+    entry,
+    bookMetaMap,
+    supersededByPolished,
+  );
   return {
     id: entry.id,
     name: entry.name,
