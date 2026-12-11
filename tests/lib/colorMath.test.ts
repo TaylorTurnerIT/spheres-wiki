@@ -121,7 +121,7 @@ describe("colorMath.ts", () => {
 });
 
 describe("colorPareto.ts", () => {
-  it("parses all 14 themes and four tag-tier mixes from src/styles/global.css", () => {
+  it("parses every theme and four tag-tier mixes from src/styles/global.css", () => {
     const { themes, themePolarity, isDark, tierMixes } =
       parseThemePalettes(GLOBAL_CSS);
     expect(Object.keys(themes)).toEqual(THEMES.map((t) => t.id));

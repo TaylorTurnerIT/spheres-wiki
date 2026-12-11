@@ -83,10 +83,53 @@ describe("theme builder model", () => {
     expect(rows[1].value).toMatch(/:1 · AAA?$/);
   });
 
-  it("names the check that misses", () => {
+  it("shows the measured value and threshold of the check that misses", () => {
     // Default Light body text sits just under the APCA Lc 85 threshold.
     const rows = scoreRows(auditDraft(draftFromPreset("light")));
-    expect(rows[0]).toMatchObject({ value: "7/8 · check text", tone: "warn" });
+    expect(rows[0]).toMatchObject({
+      value: "7/8 · text APCA 84.5 < 85",
+      tone: "warn",
+    });
+  });
+
+  it("reports the WCAG floor when body text misses it", () => {
+    const base = draftFromPreset("light");
+    const faint = setDraftToken(base, "--clr-text", "#555555") ?? base;
+    const report = auditDraft(faint);
+    const ratio = report.neutrals.textMinWcag;
+    expect(ratio).toBeLessThan(10);
+    expect(scoreRows(report)[0].value).toBe(
+      `7/8 · text ${ratio.toFixed(2)} < 10`,
+    );
+  });
+
+  it.each([
+    { contrast: 4.5, floor: "5.0" },
+    { contrast: 7, floor: "7.0" },
+  ])(
+    "holds muted text to $floor at a $contrast contrast target",
+    ({ contrast, floor }) => {
+      const base = draftFromPreset("light");
+      const faint = setDraftToken(base, "--clr-muted", "#b0a8a0") ?? base;
+      const report = auditDraft({
+        ...faint,
+        spec: { ...faint.spec, minContrast: contrast },
+      });
+      expect(scoreRows(report)[0].value).toContain(
+        `muted ${report.neutrals.mutedMinWcag.toFixed(2)} < ${floor}`,
+      );
+    },
+  );
+
+  it("lists every failing accent against the contrast target", () => {
+    const base = draftFromPreset("dark-night");
+    const dim = setDraftToken(base, "--clr-power", "#3a4a6e") ?? base;
+    const report = auditDraft(dim);
+    const power = report.accents.find((accent) => accent.name === "power");
+    expect(report.wcagSummary.failing).toEqual(["power"]);
+    expect(scoreRows(report)[0].value).toBe(
+      `7/8 · power ${power?.minWcag.toFixed(2)} < 4.5`,
+    );
   });
 
   it("warns when the minimum ratio misses the contrast target", () => {
@@ -229,7 +272,7 @@ describe("theme builder page client", () => {
       THEME_BY_ID["dark-orc"].tokens["--clr-bg"],
     );
     expect(q('[data-tb-score="wcag"]').textContent).toMatch(
-      /^\d\/8( · check [a-z, -]+)?$/,
+      /^\d\/8( · [a-z-]+( APCA)? [\d.]+ < [\d.]+)*$/,
     );
     expect(action("delete").disabled).toBe(true);
   });

@@ -1,5 +1,5 @@
 // Header theme picker. The static <dialog> is empty; its content renders on
-// first open so the other 8,000 pages pay almost no HTML for it. Do not import
+// first open so every other page pays almost no HTML for it. Do not import
 // the color-math modules here — they belong to /preferences/ only.
 
 import { DARK_THEMES, LIGHT_THEMES } from "@/config/themes";

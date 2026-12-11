@@ -77,15 +77,15 @@ Mixes are `color-mix(in srgb, …)`. `--clr-ns` falls back to `--clr-brand`.
 
 - **Scope:** declare the tier tokens on `.talent-tag`, not `:root`. They derive from the element's own `--clr-ns`, which `:root` cannot resolve.
 - **Dark themes:** accents are pastels, so the tier mixes lighten them instead of adding black. The overrides sit under `@media screen`, so print keeps the light mixes.
-- **Wiring:** `data-tag` on the badge selects the bucket (`base`, `basic`, `advanced`, and `extraordinary` / `supernatural` / `spell-like` for rules). All other tags use `--clr-ns`. Every pill must reach 4.5:1 in all three themes (`tests/lib/designTokens.test.ts`).
+- **Wiring:** `data-tag` on the badge selects the bucket (`base`, `basic`, `advanced`, and `extraordinary` / `supernatural` / `spell-like` for rules). All other tags use `--clr-ns`. Every pill must reach 4.5:1 in every theme (`tests/lib/designTokens.test.ts`).
 
 ### Themes (Light & Dark Modes)
-Fourteen built-in themes ship, plus one user-built `custom` theme. `src/config/themes.ts` is the single registry. Its tokens match the `:root[data-theme="…"]` blocks in `global.css` one to one (`tests/lib/designTokens.test.ts`).
+The built-in themes ship, plus one user-built `custom` theme. `src/config/themes.ts` is the single registry. Its tokens match the `:root[data-theme="…"]` blocks in `global.css` one to one (`tests/lib/designTokens.test.ts`).
 
 | Polarity | Theme id → label |
 |----------|------------------|
 | Light | `light` → Light (default) · `light-vellum` → Ivory Vellum · `light-sage` → Botanical Folio |
-| Dark | `dark-night` → Dark Night (default) · `dark-parchment` → Aged Leather · `dark-smoked-umber` → Smoked Umber · `dark-mahogany` → Mahogany & Wax Seal · `dark-vellum-slate` → Candlelit Vellum-Slate · `dark-obsidian` → Obsidian & Brass · `dark-forest` → Verdant Library · `dark-plum` → Arcane Twilight · `dark-high-contrast` → High-Contrast Ink (AAA) · `dark-aon` → Archives of Nethys · `dark-orc` → Orchives |
+| Dark | `dark-night` → Dark Night (default) · `dark-night-glacier` → Dark Night (Glacier) · `dark-night-d` → Dark Night (Cyan D) · `dark-parchment` → Aged Leather · `dark-smoked-umber` → Smoked Umber · `dark-mahogany` → Mahogany & Wax Seal · `dark-vellum-slate` → Candlelit Vellum-Slate · `dark-obsidian` → Obsidian & Brass · `dark-forest` → Verdant Library · `dark-plum` → Arcane Twilight · `dark-high-contrast` → High-Contrast Ink (AAA) · `dark-aon` → Archives of Nethys · `dark-orc` → Orchives |
 
 - **Attributes:** the root element carries `data-theme` (the id) and `data-polarity` (`light` or `dark`). An inline script in `Base.astro` sets both before first paint.
 - **Polarity:** write dark-mode rules against `:root[data-polarity="dark"]`, never against a list of theme ids. Shadows, image backings, and tag-tier mixes use it, so `custom` themes work too.
@@ -112,7 +112,7 @@ Users can clone a preset, generate a palette from hue, tint, depth, and contrast
 The color-math modules (`colorMath`, `colorPareto`, `themeSynth`) load on `/preferences/` only. Do not import them from header or layout code.
 
 ### Home Hero
-`light` and `light-vellum` use the painted parchment art, and `dark-night` uses the night art. Every other theme, including `custom`, uses a gradient vignette built from its own `--clr-bg`, `--clr-surface`, and `--clr-brand`.
+`light` and `light-vellum` use the painted parchment art. `dark-night`, `dark-night-glacier`, and `dark-night-d` use the night art. Every other theme, including `custom`, uses a gradient vignette built from its own `--clr-bg`, `--clr-surface`, and `--clr-brand`.
 
 ---
 
@@ -175,7 +175,7 @@ Interaction states below are as implemented. Focus is global: `:focus-visible { 
 
 ### Buttons
 **Shop / CTA (`.shop-btn`)** — primary action
-- Background and border `--clr-champ`; text `--clr-bg`; Body 600, `--fs-3xs`. This pair meets AA (≥4.5:1) in all three themes. Do not use `#fff` (1.9:1 on the dark-theme green) or `--clr-cta` with `--clr-bg` (3.4:1 in light).
+- Background and border `--clr-champ`; text `--clr-bg`; Body 600, `--fs-3xs`. This pair meets AA (≥4.5:1) in every theme. Do not use `#fff` (1.9:1 on the dark-theme green) or `--clr-cta` with `--clr-bg` (3.4:1 in light).
 - Padding 3px 8px; radius 12px (store-card context)
 - Hover (from the parent card): `scale(1.05)` + `--shadow-floating`
 - The same rule applies to any solid accent fill: pair it with `--clr-bg` text.
@@ -197,7 +197,6 @@ Interaction states below are as implemented. Focus is global: `:focus-visible { 
 ### Cards (shared idiom)
 Base: background `--clr-bg`, border `0.5px solid --clr-border`, radius `--radius` (4px), accent stripe = top or left border in `--clr-ns`.
 
-- **Intro card** (`.intro-card`): top border `2.5px solid --clr-ns`; hover `box-shadow: 0 3px 12px rgba(0,0,0,.1)` + `translateY(-2px)`.
 - **Ref card** (`.ref-card`): top border `3px`; system-tinted title + outline button.
 - **Entry card** (`.entry-card`): left border `3px solid --clr-ns`, radius 6px; hover bg `color-mix(--clr-ns 4%, --clr-surface)`.
 - **Resource card** (`.resource-card`): flat, radius 4px; hover bg `--clr-surface`, border `--clr-active`, `translateY(-1px)`.
