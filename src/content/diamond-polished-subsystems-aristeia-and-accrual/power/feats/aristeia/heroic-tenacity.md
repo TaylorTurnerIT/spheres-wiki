@@ -1,6 +1,7 @@
 ---
 id: heroic-tenacity
 name: "Heroic Tenacity"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Gain a +1 insight bonus to one d20 roll per round when able to enter Aristeia, and gain temporary feats during Aristeia."

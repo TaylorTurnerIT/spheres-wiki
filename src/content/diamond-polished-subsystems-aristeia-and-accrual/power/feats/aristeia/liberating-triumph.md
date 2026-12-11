@@ -1,6 +1,7 @@
 ---
 id: liberating-triumph
 name: "Liberating Triumph"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Gain a +2 bonus on saves against action-denying effects and suppress an extra condition with a new save upon entering Aristeia."

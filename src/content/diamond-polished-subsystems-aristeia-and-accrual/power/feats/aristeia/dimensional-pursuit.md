@@ -1,6 +1,7 @@
 ---
 id: dimensional-pursuit
 name: "Dimensional Pursuit"
+edition: "ultimate"
 tags:
   - aristeia
 summary: "Increase concentration DCs against nearby teleportation and immediately follow teleporting foes while in Aristeia."
