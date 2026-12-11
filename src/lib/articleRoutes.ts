@@ -3,6 +3,7 @@ import {
   type EditionInfo,
   editionCacheKey,
   hasEditionUi,
+  supersededByPolishedChecker,
 } from "./editionCounterparts";
 import { contentEntryKey } from "./entryIdentity";
 import { systemIdKey } from "./systems";
@@ -25,6 +26,8 @@ export function getCanonicalArticleHref(
 /** Edition data of an article page that needs a switcher or Polished callout. */
 type ArticleEditionProps = {
   edition?: EditionInfo;
+  /** Set when a Polished rework replaces this article. */
+  supersededByPolished?: boolean;
 };
 
 export type ArticlePath = {
@@ -91,11 +94,15 @@ export function buildArticleEditionCounterparts(
 function articleEditionProps(
   article: ArticleEntry,
   editions: Map<string, EditionInfo>,
+  isSuperseded: (article: ArticleEntry) => boolean,
 ): ArticleEditionProps {
   const info = article.system
     ? editions.get(systemIdKey(article.system, article.id))
     : undefined;
-  return info && hasEditionUi(info) ? { edition: info } : {};
+  return {
+    ...(info && hasEditionUi(info) ? { edition: info } : {}),
+    ...(isSuperseded(article) ? { supersededByPolished: true } : {}),
+  };
 }
 
 function buildArticlePath(
@@ -103,9 +110,10 @@ function buildArticlePath(
   collEntries: Map<string, any>,
   bookMetaMap: Map<string, BookMeta>,
   editions: Map<string, EditionInfo>,
+  isSuperseded: (article: ArticleEntry) => boolean,
 ): ArticlePath {
   const collEntry = requireArticleEntry(article, collEntries);
-  const editionProps = articleEditionProps(article, editions);
+  const editionProps = articleEditionProps(article, editions, isSuperseded);
   return {
     params: articleParams(article),
     props: {
@@ -126,7 +134,8 @@ export function buildArticlePaths(
 ): ArticlePath[] {
   const all = Array.from(articles);
   const editions = buildArticleEditionCounterparts(all, bookMetaMap);
+  const isSuperseded = supersededByPolishedChecker(all, bookMetaMap);
   return all.map((article) =>
-    buildArticlePath(article, collEntries, bookMetaMap, editions),
+    buildArticlePath(article, collEntries, bookMetaMap, editions, isSuperseded),
   );
 }

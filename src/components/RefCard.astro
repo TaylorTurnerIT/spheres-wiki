@@ -3,7 +3,7 @@ import SphereIcon from "@/components/SphereIcon.astro";
 import { url } from "@/lib/url";
 import { SYSTEMS, SYSTEM_DEFAULT } from '@/config/site';
 import { classifyEntryProvenance } from '@/lib/contentPreferences';
-import { supersededIdsByPolished } from '@/lib/editionCounterparts';
+import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
 import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
 
 interface Props {
@@ -17,11 +17,11 @@ const { system, spheres, classes, bookMetaMap } = Astro.props;
 
 /* Filter tokens read by the edition CSS in Base.astro and by the saved
    publisher preferences (preferencesDomClient). */
-const supersededSpheres = supersededIdsByPolished(spheres, bookMetaMap);
-const supersededClasses = supersededIdsByPolished(classes, bookMetaMap);
+const supersededSpheres = supersededKeysByPolished(spheres, bookMetaMap);
+const supersededClasses = supersededKeysByPolished(classes, bookMetaMap);
 const provenanceOf = (entry: SphereEntry | ClassEntry, superseded: ReadonlySet<string>) =>
   classifyEntryProvenance(bookMetaMap.get(entry.sourceBook), entry.edition, entry.system, {
-    supersededByPolished: superseded.has(entry.id),
+    supersededByPolished: superseded.has(supersededEntryKey(entry)),
   });
 
 const sys = SYSTEMS[system];

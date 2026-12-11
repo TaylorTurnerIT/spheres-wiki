@@ -5,6 +5,7 @@ import {
   compactProvenance,
   resolveEffectivePowerEdition,
 } from "@/lib/contentPreferences";
+import { supersededEntryKey } from "@/lib/editionCounterparts";
 import { canonicalSphereId } from "@/lib/entryIdentity";
 import { extractEntrySummary } from "@/lib/entrySummary";
 import { getFeatUrl } from "@/lib/featCategories";
@@ -367,6 +368,7 @@ export function buildRenderedSphereDrawbacks(
   bookMetaMap: Map<string, BookMeta>,
   tagMap: Map<string, TagEntry>,
   drawbackBodyMap?: Map<string, string>,
+  supersededDrawbacks?: ReadonlySet<string>,
 ): RenderedSphereDrawback[] {
   return drawbacks.map((d) => {
     const entryBook = bookMetaMap.get(d.sourceBook);
@@ -381,7 +383,10 @@ export function buildRenderedSphereDrawbacks(
       tagIds: buildOrderedTagIds(d, bookMetaMap, tagMap),
       Content: drawbackContentMap.get(d.id),
       provenance: compactProvenance(
-        classifyEntryProvenance(entryBook, d.edition, d.system),
+        classifyEntryProvenance(entryBook, d.edition, d.system, {
+          supersededByPolished:
+            supersededDrawbacks?.has(supersededEntryKey(d)) ?? false,
+        }),
       ),
       ...(summary ? { summary } : {}),
     };
@@ -426,6 +431,9 @@ export interface BuildRenderedSectionsInput {
   entryFilterTags: Map<string, string[]>;
   bookMetaMap: Map<string, BookMeta>;
   tagMap: Map<string, TagEntry>;
+  /** `{system}:{id}` keys of talents and feats that a Polished rework replaces. */
+  supersededTalents?: ReadonlySet<string>;
+  supersededFeats?: ReadonlySet<string>;
 }
 
 function resolveCardTarget(
@@ -480,6 +488,10 @@ function buildRenderedCard(
   const { entry, href, content, body, tier } = resolved;
   const entryBook = input.bookMetaMap.get(entry.sourceBook);
   const summary = resolveCardSummary(entry, body);
+  const superseded =
+    entryRef.type === "talent"
+      ? input.supersededTalents
+      : input.supersededFeats;
 
   return {
     id: entry.id,
@@ -491,7 +503,10 @@ function buildRenderedCard(
     }),
     Content: content,
     provenance: compactProvenance(
-      classifyEntryProvenance(entryBook, entry.edition, entry.system),
+      classifyEntryProvenance(entryBook, entry.edition, entry.system, {
+        supersededByPolished:
+          superseded?.has(supersededEntryKey(entry)) ?? false,
+      }),
     ),
     ...(summary ? { summary } : {}),
     catalogData: {

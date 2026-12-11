@@ -336,16 +336,22 @@ export function buildSupersededByPolishedKeys<T extends EditionEntry>(
   return keys;
 }
 
-/** Whether a Polished rework replaces this Ultimate entry. */
+/**
+ * Whether a Polished rework replaces this entry. Ultimate and edition-neutral
+ * Power entries qualify; a neutral entry with a Polished counterpart in the
+ * same scope would otherwise duplicate it in Polished mode.
+ */
 function isSupersededByPolished<T extends EditionEntry>(
   entry: T,
   keys: ReadonlySet<string>,
   bookMetaMap: Map<string, BookMeta>,
   scopeOf?: EditionScope<T>,
 ): boolean {
+  if (keys.size === 0 || entry.system !== "power") return false;
+  const edition = powerEntryEdition(entry, bookMetaMap);
   return (
-    keys.size > 0 &&
-    powerEntryEdition(entry, bookMetaMap) === "ultimate" &&
+    edition !== "polished" &&
+    edition !== "original" &&
     keys.has(pairingKey(entry, scopeOf))
   );
 }
@@ -363,15 +369,26 @@ export function supersededByPolishedChecker<T extends EditionEntry>(
   return (entry) => isSupersededByPolished(entry, keys, bookMetaMap, scopeOf);
 }
 
-/** Ids of the Ultimate entries that a Polished rework replaces. */
-export function supersededIdsByPolished<T extends EditionEntry>(
+/**
+ * `{system}:{id}` keys of the entries that a Polished rework replaces. Keys
+ * carry the system so a same-id entry in another system is never hidden.
+ */
+export function supersededKeysByPolished<T extends EditionEntry>(
   entries: Iterable<T>,
   bookMetaMap: Map<string, BookMeta>,
   scopeOf?: EditionScope<T>,
 ): Set<string> {
   const all = Array.from(entries);
   const isSuperseded = supersededByPolishedChecker(all, bookMetaMap, scopeOf);
-  return new Set(all.filter(isSuperseded).map((entry) => entry.id));
+  return new Set(all.filter(isSuperseded).map(supersededEntryKey));
+}
+
+/** The key that `supersededKeysByPolished` sets hold for one entry. */
+export function supersededEntryKey(entry: {
+  system?: string;
+  id: string;
+}): string {
+  return systemIdKey(entry.system ?? "", entry.id);
 }
 
 /** Look up the edition data that `buildEditionInfo` built for one entry. */

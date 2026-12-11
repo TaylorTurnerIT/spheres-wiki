@@ -477,8 +477,9 @@ describe("three-edition Power CSS contract", () => {
         `:root[data-power-edition="${mode}"] .article-edition-mismatch[data-pref-edition="${mode}"]`,
       );
     }
+    // Hiding DRS also hides the Polished pages this notice would offer.
     expect(css).toContain(
-      `${POLISHED} .article-edition-mismatch[data-pref-edition="polished"]`,
+      `${POLISHED}:not([data-drs-hidden="true"]) .article-edition-mismatch[data-pref-edition="polished"]`,
     );
     expect(css).toContain(".article-edition-polished-badge");
   });

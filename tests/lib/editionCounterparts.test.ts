@@ -22,7 +22,7 @@ import {
   preferredEditionEntry,
   SPHERE_PAIRING,
   supersededByPolishedChecker,
-  supersededIdsByPolished,
+  supersededKeysByPolished,
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
@@ -870,7 +870,29 @@ describe("Polished edition pairing", () => {
     expect(isSuperseded(light)).toBe(false);
     expect(isSuperseded(polishedDark)).toBe(false);
     expect(isSuperseded(originalDark)).toBe(false);
-    expect([...supersededIdsByPolished(all, books)]).toEqual(["dark-usop"]);
+    expect([...supersededKeysByPolished(all, books)]).toEqual([
+      "power:dark-usop",
+    ]);
+  });
+
+  it("also supersedes an edition-neutral Power entry with a Polished rework", () => {
+    const neutralDark = sphere("dark-supp", {
+      canonicalId: "dark",
+      sourceBook: "supplement",
+    });
+    const isSuperseded = supersededByPolishedChecker(
+      [polishedDark, neutralDark],
+      books,
+    );
+    expect(isSuperseded(neutralDark)).toBe(true);
+    expect(isSuperseded(polishedDark)).toBe(false);
+  });
+
+  it("never supersedes a non-Power entry", () => {
+    const mightDark = { ...ultimateDark, system: "might" };
+    expect(
+      supersededByPolishedChecker([polishedDark, mightDark], books)(mightDark),
+    ).toBe(false);
   });
 
   it("indexes Polished pairing keys by parent scope and canonical id", () => {
@@ -911,7 +933,7 @@ describe("Polished edition pairing", () => {
 
   it("is never superseded without a Polished entry", () => {
     expect(
-      supersededIdsByPolished([ultimateDark, originalDark], books).size,
+      supersededKeysByPolished([ultimateDark, originalDark], books).size,
     ).toBe(0);
   });
 });

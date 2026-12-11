@@ -213,6 +213,8 @@ function relatedPredicates(
       sameBookIn(undefined),
       inEdition(undefined),
       sameBook,
+      // Original never falls back to Polished ahead of Ultimate.
+      inEdition("ultimate"),
     ];
   }
   return [

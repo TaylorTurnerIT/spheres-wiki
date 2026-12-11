@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import ClassRoster from '@/components/ClassRoster.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { isPrestigeClass } from '@/lib/classProgression';
-import { supersededIdsByPolished } from '@/lib/editionCounterparts';
+import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
 import {
   classifyEntryProvenance,
   compactProvenance,
@@ -51,8 +51,8 @@ export async function getStaticPaths() {
         classes,
         prestigeClasses,
         bookMetaMap,
-        supersededSphereIds: supersededIdsByPolished(spheres, bookMetaMap),
-        supersededClassIds: supersededIdsByPolished(
+        supersededSphereIds: supersededKeysByPolished(spheres, bookMetaMap),
+        supersededClassIds: supersededKeysByPolished(
           [...classes, ...prestigeClasses],
           bookMetaMap,
         ),
@@ -71,7 +71,7 @@ const sphereItems = spheres.map((s) => ({
   icon: s.icon,
   provenance: compactProvenance(
     classifyEntryProvenance(bookMetaMap.get(s.sourceBook), s.edition, s.system, {
-      supersededByPolished: supersededSphereIds.has(s.id),
+      supersededByPolished: supersededSphereIds.has(supersededEntryKey(s)),
     }),
   ),
 }));

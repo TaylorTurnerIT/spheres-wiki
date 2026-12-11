@@ -1440,6 +1440,26 @@ describe("Polished identity ranking and relationships", () => {
     );
   });
 
+  it("falls an Original entry back to the Ultimate parent, not Polished", () => {
+    const assigned = assignSystemUniqueIds<PolEntry>([
+      // Polished is listed first, so a blind first-candidate fallback finds it.
+      rec("polished-fog", "2024-10-06", "polished", {
+        type: "sphere",
+        id: "fog",
+      }),
+      rec("usop", "2020-01-01", "ultimate", { type: "sphere", id: "fog" }, 1),
+      rec(
+        "sop",
+        "2015-01-01",
+        "original",
+        { type: "talent", id: "old-mist", sphere: "fog" },
+        2,
+      ),
+    ]);
+    expect(byBook(assigned, "usop", "sphere", "fog")?.id).toBe("fog-u");
+    expect(byBook(assigned, "sop", "talent", "old-mist")?.sphere).toBe("fog-u");
+  });
+
   it("keeps edition-neutral third-party entries on the Ultimate parent", () => {
     const assigned = assignSystemUniqueIds<PolEntry>([
       ...records(),

@@ -2,7 +2,10 @@
 import { render } from "astro:content";
 import EntryDetailPage from "@/components/EntryDetailPage.astro";
 import { SYSTEMS } from "@/config/site";
-import { editionCacheKey } from "@/lib/editionCounterparts";
+import {
+  editionCacheKey,
+  supersededByPolishedChecker,
+} from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import {
   buildMagicItemEditionCounterparts,
@@ -22,6 +25,7 @@ import { url } from "@/lib/url";
 interface Props {
   item: MagicItemEntry;
   edition?: MagicItemEdition;
+  supersededByPolished: boolean;
   rulesHref?: string;
   collEntry: any;
   tagMap: Map<string, TagEntry>;
@@ -33,6 +37,7 @@ export async function getStaticPaths() {
   const allCollEntries = await getCollEntriesMap();
   const items = Array.from(magicItemMap.values());
   const editions = buildMagicItemEditionCounterparts(items, bookMetaMap);
+  const isSuperseded = supersededByPolishedChecker(items, bookMetaMap);
   const rulesArticles = buildMagicItemRulesArticleIndex(
     articleMap.values(),
     bookMetaMap,
@@ -54,6 +59,7 @@ export async function getStaticPaths() {
         props: {
           item,
           edition,
+          supersededByPolished: isSuperseded(item),
           rulesHref: getMagicItemRulesArticleHref(item, rulesArticles),
           collEntry,
           tagMap,
@@ -64,7 +70,7 @@ export async function getStaticPaths() {
     });
 }
 
-const { item, edition, rulesHref, collEntry, tagMap, bookMetaMap } = Astro.props;
+const { item, edition, supersededByPolished, rulesHref, collEntry, tagMap, bookMetaMap } = Astro.props;
 
 const sysConfig = resolveSystem(item.system)!;
 const category = getCanonicalMagicItemCategory(item);
@@ -93,6 +99,7 @@ const ItemContent = collEntry ? (await render(collEntry)).Content : null;
   sourceBook={bookMetaMap.get(item.sourceBook)}
   entryEdition={edition?.currentEdition ?? item.edition}
   edition={edition}
+  supersededByPolished={supersededByPolished}
   Content={ItemContent}
   pagefindFilters={[getSystemSearchFilter(item.system), "type:magic-item"]}
   pagefindMeta={{

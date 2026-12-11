@@ -38,6 +38,8 @@ interface Props {
   entryEdition?: PowerEdition;
   /** Power edition data; adds the edition switcher or Polished callout */
   edition?: EditionInfo;
+  /** A Polished rework replaces this entry (adds `superseded:polished`) */
+  supersededByPolished?: boolean;
   Content?: any;
   /** data-pagefind-filter values, e.g. ["type:talent", "system:Spheres of Power"] */
   pagefindFilters?: string[];
@@ -59,6 +61,7 @@ const {
   sourceBook,
   entryEdition,
   edition,
+  supersededByPolished = false,
   Content,
   pagefindFilters = [],
   pagefindMeta = {},
@@ -67,7 +70,7 @@ const {
 
 const sysConfig = resolveSystem(system)!;
 const provenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, entryEdition, system),
+  classifyEntryProvenance(sourceBook, entryEdition, system, { supersededByPolished }),
 );
 const resolvedPagefindMeta = provenance
   ? { ...pagefindMeta, provenance }

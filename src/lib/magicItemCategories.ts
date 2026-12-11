@@ -143,9 +143,13 @@ function rulesArticleId(item: MagicItemEntry): string | undefined {
   );
 }
 
-/** A shared entry matches both editions. */
-function editionsMatch(a?: PowerEdition, b?: PowerEdition): boolean {
-  return !a || !b || a === b;
+/** A shared entry matches both editions; Polished reworks pair with Ultimate. */
+export function editionsMatch(a?: PowerEdition, b?: PowerEdition): boolean {
+  if (!a || !b || a === b) return true;
+  return (
+    (a === "polished" && b === "ultimate") ||
+    (a === "ultimate" && b === "polished")
+  );
 }
 
 function addToGroup<T>(groups: Map<string, T[]>, key: string, value: T): void {
