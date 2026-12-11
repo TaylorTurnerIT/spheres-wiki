@@ -1,0 +1,15 @@
+---
+id: "greater-created"
+name: "Greater Created"
+edition: "original"
+tags: ["racial"]
+tier: feat
+---
+
+Your creators invested greatly into your creation.
+
+**Prerequisites:** Construct subtype.
+
+**Benefit:** You receive 1 creation point.
+
+**Special:** You may only take this feat at character creation.

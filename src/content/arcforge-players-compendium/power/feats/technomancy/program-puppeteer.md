@@ -1,6 +1,7 @@
 ---
 id: "program-puppeteer"
 name: "Program Puppeteer"
+edition: "ultimate"
 sphere: technomancy
 dualSphere: mind
 tags: []

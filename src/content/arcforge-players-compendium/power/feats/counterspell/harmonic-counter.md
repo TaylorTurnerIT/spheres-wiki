@@ -1,6 +1,7 @@
 ---
 id: harmonic-counter
 name: Harmonic Counter
+edition: "ultimate"
 tags:
   - counterspell
 tier: feat
