@@ -3,14 +3,13 @@ import { render } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import { SYSTEMS } from "@/config/site";
 import { resolveEntries, getCollEntriesMap } from "@/lib/resolveEntries";
-import { buildArticlePaths, getCanonicalArticleHref } from "@/lib/articleRoutes";
-import type { ArticleEntry } from "@/lib/types";
+import {
+  type ArticlePath,
+  buildArticlePaths,
+  getCanonicalArticleHref,
+} from "@/lib/articleRoutes";
 
-interface Props {
-  article: ArticleEntry;
-  collEntry: any;
-  book: any;
-}
+type Props = ArticlePath["props"];
 
 export async function getStaticPaths() {
   const { articleMap, bookMetaMap } = await resolveEntries();
@@ -19,7 +18,8 @@ export async function getStaticPaths() {
     .filter((path) => Boolean(path.params.system && path.params.system in SYSTEMS));
 }
 
-const { article, collEntry, book } = Astro.props as Props;
+const { article, collEntry, book, articleEdition, counterpart } =
+  Astro.props as Props;
 const { Content, headings } = await render(collEntry);
 
 const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
@@ -28,6 +28,8 @@ const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
 <ArticlePage
   article={article}
   book={book}
+  articleEdition={articleEdition}
+  counterpart={counterpart}
   headings={headings}
   canonicalPath={canonicalAlias}
   noindex={Boolean(canonicalAlias)}
