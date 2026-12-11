@@ -403,6 +403,65 @@ describe("filterBuilderStoreForPreferences & pruneSelectionForStore", () => {
     ]);
   });
 
+  it("keeps traditions with dangling refs absent from rawStore while hiding traditions referencing preference-hidden entries", () => {
+    const storeWithDangling: BuilderStore = {
+      ...rawStore,
+      traditions: [
+        ...rawStore.traditions,
+        {
+          id: "dangling-ok",
+          name: "Dangling Ok",
+          traditionKind: "custom",
+          provenance: "pub:drop-dead-studios",
+          cam: { mode: "choose-one", abilities: ["int", "wis"] },
+          drawbacks: [
+            { id: "shared-drawback" },
+            { id: "skilled-casting-craft" },
+          ],
+          sphereDrawbacks: [{ id: "focused-weather" }],
+          boons: [{ id: "shared-boon" }, { id: "forge" }],
+        },
+        {
+          id: "uses-third-party-sphere",
+          name: "Uses Third Party Sphere",
+          traditionKind: "custom",
+          provenance: "pub:drop-dead-studios",
+          cam: { mode: "choose-one", abilities: ["int"] },
+          drawbacks: [{ id: "shared-drawback" }],
+          sphereDrawbacks: [{ id: "third-party-sphere" }],
+          boons: [],
+        },
+      ],
+    };
+
+    const ultStore = filterBuilderStoreForPreferences(storeWithDangling, {
+      ...buildDefaultPreferences(),
+      powerEdition: "ultimate",
+    });
+    expect(ultStore.traditions.map((t) => t.id)).toContain("dangling-ok");
+    expect(ultStore.traditions.map((t) => t.id)).toContain(
+      "uses-third-party-sphere",
+    );
+
+    const origStore = filterBuilderStoreForPreferences(storeWithDangling, {
+      ...buildDefaultPreferences(),
+      powerEdition: "original",
+    });
+    expect(origStore.traditions.map((t) => t.id)).toContain("dangling-ok");
+    expect(origStore.traditions.map((t) => t.id)).not.toContain(
+      "neutral-using-ultimate",
+    );
+
+    const noStudioMStore = filterBuilderStoreForPreferences(storeWithDangling, {
+      ...buildDefaultPreferences(),
+      hiddenPublishers: ["studio-m"],
+    });
+    expect(noStudioMStore.traditions.map((t) => t.id)).toContain("dangling-ok");
+    expect(noStudioMStore.traditions.map((t) => t.id)).not.toContain(
+      "uses-third-party-sphere",
+    );
+  });
+
   it("prunes preset, saved, and imported selections against the active store without mutating input", () => {
     const origStore = filterBuilderStoreForPreferences(rawStore, {
       ...buildDefaultPreferences(),
@@ -514,7 +573,7 @@ function loadRealPowerTraditionBooks() {
 }
 
 describe("real content builder store filtering", () => {
-  it("ensures zero visible traditions reference missing drawbacks or boons in Ultimate and Original modes", async () => {
+  it("preserves all non-Original presets in Ultimate mode and hides traditions with filtered-out refs in Original mode", async () => {
     const books = loadRealPowerTraditionBooks();
     const maps = resolution.buildResolvedMaps(books);
     for (const book of books) {
@@ -529,24 +588,43 @@ describe("real content builder store filtering", () => {
     expect(rawStore.boons.length).toBeGreaterThan(0);
     expect(rawStore.traditions.length).toBeGreaterThan(0);
 
+    const rawDrawbackIds = new Set(rawStore.drawbacks.map((d) => d.id));
+    const rawBoonIds = new Set(rawStore.boons.map((b) => b.id));
+    const expectedUltCount = rawStore.traditions.filter(
+      (t) => !(t.provenance ?? "").split(/\s+/).includes("edition:original"),
+    ).length;
+
+    const ultStore = filterBuilderStoreForPreferences(rawStore, {
+      ...buildDefaultPreferences(),
+      powerEdition: "ultimate",
+    });
+    expect(ultStore.traditions).toHaveLength(expectedUltCount);
+    const ultTraditionIds = new Set(ultStore.traditions.map((t) => t.id));
+    expect(ultTraditionIds.has("gadgeteer")).toBe(true);
+    expect(ultTraditionIds.has("flame-blooded")).toBe(true);
+    expect(ultTraditionIds.has("song-wielder")).toBe(true);
+
     for (const edition of ["ultimate", "original"] as const) {
       const filtered = filterBuilderStoreForPreferences(rawStore, {
         ...buildDefaultPreferences(),
         powerEdition: edition,
       });
-      const drawbackIds = new Set(filtered.drawbacks.map((d) => d.id));
-      const boonIds = new Set(filtered.boons.map((b) => b.id));
+      const visibleDrawbackIds = new Set(filtered.drawbacks.map((d) => d.id));
+      const visibleBoonIds = new Set(filtered.boons.map((b) => b.id));
 
       for (const tradition of filtered.traditions) {
-        const missingDrawbacks = [
+        const hiddenDrawbacks = [
           ...tradition.drawbacks,
           ...tradition.sphereDrawbacks,
-        ].filter((ref) => !drawbackIds.has(ref.id));
-        const missingBoons = tradition.boons.filter(
-          (ref) => !boonIds.has(ref.id),
+        ].filter(
+          (ref) =>
+            rawDrawbackIds.has(ref.id) && !visibleDrawbackIds.has(ref.id),
         );
-        expect(missingDrawbacks).toEqual([]);
-        expect(missingBoons).toEqual([]);
+        const hiddenBoons = tradition.boons.filter(
+          (ref) => rawBoonIds.has(ref.id) && !visibleBoonIds.has(ref.id),
+        );
+        expect(hiddenDrawbacks).toEqual([]);
+        expect(hiddenBoons).toEqual([]);
       }
     }
   });
