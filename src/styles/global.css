@@ -222,7 +222,7 @@ h2[id^="associated-"],
    Light (default) uses :root tokens above.
    Built-in presets match src/config/themes.ts 1:1 (enforced by tests).
    All text pairs target WCAG AA (≥4.5:1 body, ≥3:1 large/border UI;
-   High-Contrast Ink targets WCAG AAA ≥7.0:1). */
+   the High-Contrast presets target WCAG AAA ≥7.0:1). */
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
@@ -258,6 +258,118 @@ h2[id^="associated-"],
   --clr-active: #07494c;
   --clr-cta: #106221;
   --clr-tag-rules: #67212d;
+}
+:root[data-theme="light-slate"] {
+  color-scheme: light;
+  --clr-bg: #dbe4ed;
+  --clr-surface: #e6f0fa;
+  --clr-border: #b7c3cd;
+  --clr-text: #1b2024;
+  --clr-muted: #545c63;
+  --clr-brand: #1a2c95;
+  --clr-power: #085b87;
+  --clr-might: #844007;
+  --clr-guile: #763c74;
+  --clr-champ: #00672d;
+  --clr-active: #1a2c95;
+  --clr-cta: #00672d;
+  --clr-tag-rules: #730927;
+}
+:root[data-theme="light-linen"] {
+  color-scheme: light;
+  --clr-bg: #ede1d4;
+  --clr-surface: #faecdf;
+  --clr-border: #cdbeb0;
+  --clr-text: #231e19;
+  --clr-muted: #645a50;
+  --clr-brand: #6b2005;
+  --clr-power: #08598f;
+  --clr-might: #7a4800;
+  --clr-guile: #6f3f7d;
+  --clr-champ: #046737;
+  --clr-active: #6b2005;
+  --clr-cta: #046737;
+  --clr-tag-rules: #742e3f;
+}
+:root[data-theme="light-lavender"] {
+  color-scheme: light;
+  --clr-bg: #e5e2ed;
+  --clr-surface: #f1edfa;
+  --clr-border: #c1bdcb;
+  --clr-text: #201e24;
+  --clr-muted: #5d5a63;
+  --clr-brand: #671353;
+  --clr-power: #0a5292;
+  --clr-might: #774200;
+  --clr-guile: #53407d;
+  --clr-champ: #04613b;
+  --clr-active: #671353;
+  --clr-cta: #04613b;
+  --clr-tag-rules: #9a1b39;
+}
+:root[data-theme="light-moss"] {
+  color-scheme: light;
+  --clr-bg: #e3e5d4;
+  --clr-surface: #eff1df;
+  --clr-border: #c1c3b0;
+  --clr-text: #1f2019;
+  --clr-muted: #5c5d51;
+  --clr-brand: #056641;
+  --clr-power: #00558a;
+  --clr-might: #803a05;
+  --clr-guile: #6a3a78;
+  --clr-champ: #425607;
+  --clr-active: #056641;
+  --clr-cta: #425607;
+  --clr-tag-rules: #73092c;
+}
+:root[data-theme="light-rose"] {
+  color-scheme: light;
+  --clr-bg: #efdede;
+  --clr-surface: #fbeaea;
+  --clr-border: #cfbcbc;
+  --clr-text: #251d1d;
+  --clr-muted: #645757;
+  --clr-brand: #64223f;
+  --clr-power: #08598f;
+  --clr-might: #844007;
+  --clr-guile: #6b4080;
+  --clr-champ: #046737;
+  --clr-active: #64223f;
+  --clr-cta: #046737;
+  --clr-tag-rules: #740c15;
+}
+:root[data-theme="light-high-contrast"] {
+  color-scheme: light;
+  --clr-bg: #ece9e4;
+  --clr-surface: #f6f3ed;
+  --clr-border: #ada9a3;
+  --clr-text: #161512;
+  --clr-muted: #4c4a46;
+  --clr-brand: #100475;
+  --clr-power: #053c59;
+  --clr-might: #5f2108;
+  --clr-guile: #4f1d4a;
+  --clr-champ: #1a4216;
+  --clr-active: #100475;
+  --clr-cta: #1a4216;
+  --clr-tag-rules: #38010e;
+}
+:root[data-theme="light-aon"] {
+  color-scheme: light;
+  --clr-bg: #e7e8e9;
+  --clr-surface: #f2f3f5;
+  --clr-border: #c2c3c5;
+  --clr-text: #1f1f20;
+  --clr-muted: #5d5e5e;
+  --clr-brand: #7d0515;
+  --clr-power: #08598f;
+  --clr-might: #7b4704;
+  --clr-guile: #6b4080;
+  --clr-champ: #046737;
+  --clr-active: #7d0515;
+  --clr-cta: #046737;
+  --clr-tag-rules: #6e0d42;
 }
 :root[data-theme="dark-night"] {
   color-scheme: dark;
