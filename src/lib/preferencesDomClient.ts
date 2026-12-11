@@ -78,13 +78,16 @@ function syncTocCategoriesAndGroups(): void {
   });
 }
 
-function syncEmptyContainers(selector: string): void {
+function syncEmptyContainers(
+  selector: string,
+  itemSelector = ".entry-card-block",
+): void {
   document.querySelectorAll<HTMLElement>(selector).forEach((container) => {
-    const cards = Array.from(
-      container.querySelectorAll<HTMLElement>(".entry-card-block"),
+    const items = Array.from(
+      container.querySelectorAll<HTMLElement>(itemSelector),
     );
-    if (cards.length === 0) return;
-    container.hidden = !cards.some((card) => !card.hidden);
+    if (items.length === 0) return;
+    container.hidden = !items.some((item) => !item.hidden);
   });
 }
 
@@ -92,6 +95,7 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".collapsible-section");
   syncEmptyContainers(".section-block");
   syncEmptyContainers(".section-group");
+  syncEmptyContainers(".arc-class-group", ".arc-entry");
 }
 
 function needsPreferencePass(prefs: ContentPreferences): boolean {

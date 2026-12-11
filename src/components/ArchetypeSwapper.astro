@@ -6,6 +6,8 @@ interface ArchetypeOption {
   id: string;
   name: string;
   desc: string;
+  prefSystem?: string;
+  provenance?: string;
 }
 
 interface Props {
@@ -24,7 +26,7 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
     <label for="archetype-select" class="archetypes-selector-label">Archetypes:</label>
     <select id="archetype-select" class="ts-hidden-select" multiple autocomplete="off">
       {options.map(opt => (
-        <option value={opt.id} data-name={opt.name} data-desc={opt.desc}>{opt.name}</option>
+        <option value={opt.id} data-name={opt.name} data-desc={opt.desc} data-pref-system={opt.prefSystem} data-pref-provenance={opt.provenance}>{opt.name}</option>
       ))}
     </select>
   </div>
@@ -57,8 +59,107 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
 
 <script>
 import { CLASS_FEATURES_RESET_EVENT } from '@/lib/classPageClient';
+import {
+  type ContentPreferences,
+  isEntryVisibleForPreferences,
+  readPreferences,
+} from '@/lib/contentPreferences';
 import { createTomSelect } from '@/lib/tomSelectInit';
 import { ordinal } from '@/lib/levelLabel';
+
+interface SnapshotArchetypeOption {
+  value: string;
+  text: string;
+  name: string;
+  desc: string;
+  prefSystem?: string;
+  prefProvenance?: string;
+  order: number;
+}
+
+function snapshotSelectOptions(
+  selectEl: HTMLSelectElement,
+): SnapshotArchetypeOption[] {
+  return Array.from(selectEl.options).map((opt, idx) => ({
+    value: opt.value,
+    text: opt.textContent ?? opt.dataset.name ?? opt.value,
+    name: opt.dataset.name ?? opt.textContent ?? opt.value,
+    desc: opt.dataset.desc ?? '',
+    prefSystem: opt.dataset.prefSystem,
+    prefProvenance: opt.dataset.prefProvenance,
+    order: idx + 1,
+  }));
+}
+
+function readSelectedValues(ts: any): string[] {
+  const raw = ts?.getValue?.();
+  if (Array.isArray(raw)) return raw.filter(Boolean);
+  return raw ? [String(raw)] : [];
+}
+
+function syncArchetypeUrlParam(values: string[], replace = false): void {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (values.length > 0) {
+    urlParams.set('archetypes', values.join(','));
+  } else {
+    urlParams.delete('archetypes');
+  }
+  const query = urlParams.toString();
+  const newUrl = window.location.pathname + (query ? '?' + query : '');
+  const state = Object.assign({}, window.history.state, { path: newUrl });
+  if (replace) {
+    window.history.replaceState(state, '', newUrl);
+  } else {
+    window.history.pushState(state, '', newUrl);
+  }
+}
+
+function applyOptionVisibilityToTomSelect(
+  ts: any,
+  allOptions: SnapshotArchetypeOption[],
+  prefs: ContentPreferences,
+): {
+  optionsChanged: boolean;
+  selectionChanged: boolean;
+  keptSelected: string[];
+} {
+  const visibleIds = new Set(
+    allOptions
+      .filter((opt) =>
+        isEntryVisibleForPreferences(opt.prefSystem, opt.prefProvenance, prefs),
+      )
+      .map((opt) => opt.value),
+  );
+  const currentSelected = readSelectedValues(ts);
+  const keptSelected = currentSelected.filter((id) => visibleIds.has(id));
+  const selectionChanged = keptSelected.length !== currentSelected.length;
+  let optionsChanged = false;
+
+  for (const opt of allOptions) {
+    const present = Object.prototype.hasOwnProperty.call(ts.options, opt.value);
+    if (visibleIds.has(opt.value)) {
+      if (!present) {
+        ts.addOption({
+          value: opt.value,
+          text: opt.text,
+          name: opt.name,
+          desc: opt.desc,
+          $order: opt.order,
+        });
+        optionsChanged = true;
+      }
+    } else if (present) {
+      ts.removeOption(opt.value, true);
+      optionsChanged = true;
+    }
+  }
+
+  if (optionsChanged) {
+    ts.refreshOptions(false);
+  }
+
+  return { optionsChanged, selectionChanged, keptSelected };
+}
 
 let activeTomSelect: any = null;
 let cleanupArchetypePage = () => {};
@@ -130,6 +231,8 @@ document.addEventListener('astro:page-load', () => {
   const table = document.querySelector<HTMLElement>('.class-progression-table');
   const tocGroupContainer = document.querySelector<HTMLElement>('.toc-list');
   const selectEl = document.getElementById('archetype-select') as HTMLSelectElement | null;
+  const allOptions = selectEl ? snapshotSelectOptions(selectEl) : [];
+  const optionNameById = new Map(allOptions.map((opt) => [opt.value, opt.name]));
   const mobileOutline = document.querySelector<HTMLElement>('.sphere-mobile-toc-body');
   const originalOutlineHtml = mobileOutline?.innerHTML ?? '';
 
@@ -263,8 +366,7 @@ document.addEventListener('astro:page-load', () => {
     const overridesBy: Record<string, Array<{ af: typeof templates[0], arcName: string }>> = {};
 
     activeFeatures.forEach(af => {
-      const option = selectEl ? Array.from(selectEl.options).find(o => o.value === af.archetypeId) : null;
-      const arcName = option ? option.dataset.name! : af.archetypeId;
+      const arcName = optionNameById.get(af.archetypeId) ?? af.archetypeId;
 
       af.replaces.forEach(baseId => {
         if (!replacedBy[baseId]) replacedBy[baseId] = [];
@@ -339,8 +441,7 @@ document.addEventListener('astro:page-load', () => {
 
     // 10. Apply active features
     activeFeatures.forEach(af => {
-      const option = selectEl ? Array.from(selectEl.options).find(o => o.value === af.archetypeId) : null;
-      const arcName = option ? option.dataset.name! : af.archetypeId;
+      const arcName = optionNameById.get(af.archetypeId) ?? af.archetypeId;
 
       Object.entries(af.classOverrides || {}).forEach(([key, val]) => {
         const el = document.getElementById(`class-val-${key}`);
@@ -472,8 +573,7 @@ document.addEventListener('astro:page-load', () => {
         if (!cell) return;
 
         activeFeatures.forEach(af => {
-          const option = selectEl ? Array.from(selectEl.options).find(o => o.value === af.archetypeId) : null;
-          const arcName = option ? option.dataset.name! : af.archetypeId;
+          const arcName = optionNameById.get(af.archetypeId) ?? af.archetypeId;
 
           af.replaces.forEach(baseId => {
             const baseName = (templates.find(t => t.featureId === baseId) ?? { name: baseId.replace(/^[a-z]+-/, '').replace(/-/g, ' ') }).name;
@@ -535,6 +635,37 @@ document.addEventListener('astro:page-load', () => {
 
   // ── TomSelect initialization (T-005) ──────────────────────────────────────
 
+  function syncOptionCompatibility(currentSelected: string[]): void {
+    if (!activeTomSelect) return;
+    Object.keys(activeTomSelect.options).forEach((optValue) => {
+      const isSelected = currentSelected.includes(optValue);
+      const opt = activeTomSelect.options[optValue];
+      if (!isSelected) {
+        const comp = isCompatible(optValue, currentSelected);
+        if (opt.disabled !== !comp) {
+          opt.disabled = !comp;
+          activeTomSelect.updateOption(optValue, opt);
+        }
+      } else if (opt.disabled) {
+        opt.disabled = false;
+        activeTomSelect.updateOption(optValue, opt);
+      }
+    });
+  }
+
+  function syncVisibleOptions(prefs: ContentPreferences): void {
+    if (!activeTomSelect || signal.aborted) return;
+    const { optionsChanged, selectionChanged, keptSelected } =
+      applyOptionVisibilityToTomSelect(activeTomSelect, allOptions, prefs);
+    if (selectionChanged) {
+      syncArchetypeUrlParam(keptSelected, true);
+      updateArchetypes(keptSelected);
+      syncOptionCompatibility(keptSelected);
+    } else if (optionsChanged && keptSelected.length > 0) {
+      syncOptionCompatibility(keptSelected);
+    }
+  }
+
   if (selectEl) {
     selectEl.classList.remove('ts-hidden-select');
     activeTomSelect = createTomSelect(selectEl, {
@@ -552,42 +683,30 @@ document.addEventListener('astro:page-load', () => {
       },
       onChange: function(values: string[]) {
         if (signal.aborted) return;
-        const urlParams = new URLSearchParams(window.location.search);
-        if (values && values.length > 0) {
-          urlParams.set('archetypes', values.join(','));
-        } else {
-          urlParams.delete('archetypes');
-        }
-        const newUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
-        window.history.pushState(Object.assign({}, window.history.state, { path: newUrl }), '', newUrl);
-
-        updateArchetypes(values || []);
-
         const currentSelected = values || [];
-        Object.keys(activeTomSelect.options).forEach(optValue => {
-          const isSelected = currentSelected.includes(optValue);
-          const opt = activeTomSelect.options[optValue];
-          if (!isSelected) {
-            const comp = isCompatible(optValue, currentSelected);
-            if (opt.disabled !== !comp) {
-              opt.disabled = !comp;
-              activeTomSelect.updateOption(optValue, opt);
-            }
-          } else {
-            if (opt.disabled) {
-              opt.disabled = false;
-              activeTomSelect.updateOption(optValue, opt);
-            }
-          }
-        });
+        syncArchetypeUrlParam(currentSelected, false);
+        updateArchetypes(currentSelected);
+        syncOptionCompatibility(currentSelected);
       }
     });
+
+    syncVisibleOptions(readPreferences());
+
+    const onPreferencesChanged = () => {
+      syncVisibleOptions(readPreferences());
+    };
+    document.addEventListener('spheres:preferences-applied', onPreferencesChanged, { signal });
+    document.addEventListener('content-preferences-changed', onPreferencesChanged, { signal });
 
     const urlParams = new URLSearchParams(window.location.search);
     const initialArchetypes = urlParams.get('archetypes');
     if (initialArchetypes && activeTomSelect) {
-      const activeIds = initialArchetypes.split(',');
-      activeTomSelect.setValue(activeIds);
+      const activeIds = initialArchetypes
+        .split(',')
+        .filter((id) => id && Object.prototype.hasOwnProperty.call(activeTomSelect.options, id));
+      if (activeIds.length > 0) {
+        activeTomSelect.setValue(activeIds);
+      }
     }
   }
 });
