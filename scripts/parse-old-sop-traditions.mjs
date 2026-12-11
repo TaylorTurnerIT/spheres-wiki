@@ -874,6 +874,14 @@ function buildDrawbackMetadata(body, routed) {
   return meta;
 }
 
+function prependDrawbackHeadingRequirement(body, kind, capturedParens) {
+  if (kind !== "sphere-drawback") return body;
+  const requiresReanimate = capturedParens.some((token) =>
+    /^requires\s+reanimate$/i.test(token),
+  );
+  return requiresReanimate ? `*Requires reanimate.*\n\n${body}` : body;
+}
+
 function parseDrawbackBlock(block, kind, sphere, sourceContext, ctx) {
   const allowedParens =
     kind === "sphere-drawback" ? ALLOWED_DRAWBACK_HEADING_PARENS : new Set();
@@ -895,8 +903,13 @@ function parseDrawbackBlock(block, kind, sphere, sourceContext, ctx) {
     return null;
   }
 
-  const body = cleanOldSopBody(block.lines.join("\n"), ctx.cleanCtx);
-  recordBodyArtifacts(body, `drawback "${parsed.name}"`, ctx);
+  const cleanedBody = cleanOldSopBody(block.lines.join("\n"), ctx.cleanCtx);
+  recordBodyArtifacts(cleanedBody, `drawback "${parsed.name}"`, ctx);
+  const body = prependDrawbackHeadingRequirement(
+    cleanedBody,
+    kind,
+    parsed.capturedParens,
+  );
   return {
     type: "drawback",
     id: routed.id,

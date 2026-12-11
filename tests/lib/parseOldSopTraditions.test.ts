@@ -433,6 +433,45 @@ describe("parseOldSopCastingTraditions routing and metadata", () => {
     expect(coreMd).not.toContain("system:");
     expect(coreMd).toContain("drawbackValue: 2");
   });
+
+  it("prepends *Requires reanimate.* on Death reanimate drawbacks without adding a redundant Warp line", () => {
+    const reqSource = [
+      "+* Drawbacks",
+      "++* Sphere-Specific Drawbacks",
+      "+++* Death",
+      "++++* Death to the Living (requires reanimate)",
+      "The only actions undead you reanimate understand are attack, fall, and rise.",
+      "++++* Undead Trainer (requires reanimate)",
+      "Choose a creature type.",
+      "+++* Warp",
+      "++++* Bender [Core]",
+      "You cannot teleport.",
+      "++++* Short Teleport (Requires Warp)",
+      "The range of your teleport is limited. You cannot gain this drawback if you have the Bender drawback.",
+    ].join("\n");
+
+    const parsed = parseOldSopCastingTraditions(reqSource, "", {
+      linkResolver: stubLinkResolver,
+    });
+    expect(hasBlockingIssues(parsed)).toBe(false);
+
+    const deathToLiving = getById(parsed.drawbacks, "death-to-the-living");
+    expect(deathToLiving.body).toMatch(
+      /^\*Requires reanimate\.\*\n\nThe only actions undead/,
+    );
+    expect(renderEntryMarkdown(deathToLiving)).toContain(
+      "\n\n*Requires reanimate.*\n\nThe only actions undead",
+    );
+
+    const undeadTrainer = getById(parsed.drawbacks, "undead-trainer");
+    expect(undeadTrainer.body).toMatch(
+      /^\*Requires reanimate\.\*\n\nChoose a creature type\./,
+    );
+
+    const shortTeleport = getById(parsed.drawbacks, "short-teleport");
+    expect(shortTeleport.body).toMatch(/^The range of your teleport/);
+    expect(shortTeleport.body).not.toMatch(/Requires Warp/i);
+  });
 });
 
 describe("parseOldSopCastingTraditions blocking validation and two-phase writes", () => {
