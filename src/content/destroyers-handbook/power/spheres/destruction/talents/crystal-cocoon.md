@@ -1,0 +1,10 @@
+---
+id: "crystal-cocoon"
+name: "Crystal Cocoon"
+tier: advanced
+tags: []
+---
+
+**Prerequisites:** Destruction sphere, any two blast type talents in the crystal blast type group, CL 10th or higher.
+
+When using the Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. Targets that fail their Reflex saves against your blast are helpless and cannot take physical actions other than to attempt Strength or Escape Artist checks to escape the crystal, but can still breathe and take purely mental actions. The crystal blocks line of sight and line of effect to and from the encased target. Destroying the cocoon frees the victim, the crystal having HP as normal for the Crystal Blast talent.

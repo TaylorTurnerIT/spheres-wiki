@@ -2,6 +2,7 @@
 id: "alternate-divinations-advanced"
 name: "Alternate Divinations, Advanced"
 tier: advanced
+edition: "ultimate"
 tags: ["sense"]
 ---
 

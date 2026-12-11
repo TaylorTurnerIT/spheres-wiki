@@ -1,0 +1,12 @@
+---
+id: "divine-knowledge"
+name: "Divine Knowledge"
+tier: advanced
+tags: ["divine"]
+---
+
+**Prerequisites:** Divination sphere, Read Omens, 10th CL or higher
+
+You may spend 3 spell points to delve the universe for the answer to a specific question. Delving in this manner is not an exact practice, and the only answers you may receive are 'yes', 'no', 'unclear', or 'unknown'. You have a 50% chance +1% per CL of gaining a true answer. A failed roll produces an 'unknown' answer, while a roll of 90% or higher produces a lie. If you use this ability to ask the same question twice, the same answer repeats.
+
+Note: GMs are fully encouraged to use their own numbers and methods for determining when true, untrue, or unknown answers are gained. A caster divining knowledge could be asking friendly gods, bargaining with the Fates, reading the tablets of life, or using any number of alternate methods for gaining knowledge. As such, the specifics of this ability can vary widely between campaigns—friendly gods may always answer truthfully, while Fates may require specific bargains to be made in exchange for knowledge. It is always possible that the source of information being asked simply doesn't know the answers to certain questions.

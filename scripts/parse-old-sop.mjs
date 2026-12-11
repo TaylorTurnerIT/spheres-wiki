@@ -21,6 +21,7 @@ const DEFAULT_ARCHIVE_DIR = "/tmp/spheresofpower-wikidot-archive/pages";
 
 // Ability-type bracket tokens that are tags rather than source keys.
 const BRACKET_ABILITY_TAGS = new Set([
+  "companion",
   "curse",
   "instill",
   "mass",
@@ -39,6 +40,7 @@ const PAREN_TAG_MAP = {
   form: "form",
   type: "type",
   alter: "alter",
+  create: "create",
   blot: "blot",
   darkness: "darkness",
   meld: "meld",
@@ -71,6 +73,8 @@ const PAREN_TAG_MAP = {
   charm: "charm",
   cloud: "cloud",
   cognition: "cognition",
+  // Orphan Wikidot tag on Insanity (mind) [Core]; no `mind` tag exists on the wiki.
+  mind: [],
   spirit: "spirit",
   geomancing: "geomancing",
   air: "air",
@@ -240,6 +244,7 @@ export const OLD_SPHERE_CONFIGS = {
     apocBookByTalentId: {},
     idOverrides: {
       "additional-limbs": "additional-limbs-conjuration",
+      "greater-healing": "greater-healing-conjuration",
     },
     baseHeadingNames: ["Summon"],
     baseSubAbilityHeadings: [],
@@ -700,6 +705,9 @@ export const OLD_SPHERE_CONFIGS = {
     handbookBook: "illuminators-handbook",
     apocBook: "spheres-apocrypha-light-talents",
     apocBookByTalentId: {},
+    idOverrides: {
+      daylight: "daylight-light",
+    },
     baseHeadingNames: ["Glow"],
     baseSubAbilityHeadings: [],
     baseProseSubHeadings: [],
@@ -803,6 +811,7 @@ export const OLD_SPHERE_CONFIGS = {
         "create-air",
         "feather-fall",
         "steal-breath",
+        "whispering-wind",
         "wind-blades",
       ],
       "spheres-apocrypha-nature-talents-earth": [
@@ -815,10 +824,12 @@ export const OLD_SPHERE_CONFIGS = {
       "spheres-apocrypha-nature-talents-fire": [
         "dragonlung",
         "firelord",
+        "phoenix-resurgence",
         "reflash",
         "ride-the-flames",
         "smokewalk",
         "trail-blaze",
+        "wildfire",
         "wreath-of-flames",
       ],
       "spheres-apocrypha-nature-talents-metal-plant-water": [
@@ -883,6 +894,7 @@ export const OLD_SPHERE_CONFIGS = {
     apocBookByTalentId: {},
     idOverrides: {
       resistance: "resistance-protection",
+      subtlety: "subtlety-protection",
     },
     baseHeadingNames: ["Ward", "Aegis"],
     baseSubAbilityHeadings: [],
@@ -2284,6 +2296,240 @@ export function parseOldSopSphere(rawText, config, options = {}) {
   };
 }
 
+// ─── Stage 4b: Standalone Old Advanced Talents page ──────────────────────────
+
+const OLD_ADVANCED_SOURCE_FILE = "old-advanced-talents.txt";
+const ALLOWED_SKIPPED_ADVANCED_SECTIONS = new Set([
+  "advanced fallen fey talents",
+]);
+
+function readEditionFromYaml(filePath) {
+  if (!fs.existsSync(filePath)) return "";
+  const raw = fs.readFileSync(filePath, "utf8");
+  return raw.match(/^edition:\s*["']?([^"'\s#]+)["']?/m)?.[1] ?? "";
+}
+
+function readEditionFromFrontmatter(filePath) {
+  const head = fs.readFileSync(filePath, "utf8").slice(0, 1024);
+  const fm = head.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fm) return "";
+  return fm[1].match(/^edition:\s*["']?([^"'\s#]+)["']?/m)?.[1] ?? "";
+}
+
+function scanSphereTalentFiles(talentsDir, bookEdition, idMap) {
+  if (!fs.existsSync(talentsDir)) return;
+  for (const file of fs.readdirSync(talentsDir, { withFileTypes: true })) {
+    if (!file.isFile() || !file.name.endsWith(".md")) continue;
+    const filePath = path.join(talentsDir, file.name);
+    const effEdition = readEditionFromFrontmatter(filePath) || bookEdition;
+    if (effEdition === "ultimate") continue;
+    const id = file.name.slice(0, -3);
+    const existing = idMap.get(id) ?? new Set();
+    existing.add(path.resolve(filePath));
+    idMap.set(id, existing);
+  }
+}
+
+function scanBookPowerTalents(bookDir, bookEdition, idMap) {
+  const spheresDir = path.join(bookDir, "power", "spheres");
+  if (!fs.existsSync(spheresDir)) return;
+  for (const sphereDir of fs.readdirSync(spheresDir, { withFileTypes: true })) {
+    if (!sphereDir.isDirectory()) continue;
+    scanSphereTalentFiles(
+      path.join(spheresDir, sphereDir.name, "talents"),
+      bookEdition,
+      idMap,
+    );
+  }
+}
+
+function scanExistingPowerTalentIds(contentDir) {
+  const idMap = new Map();
+  if (!contentDir || !fs.existsSync(contentDir)) return idMap;
+  for (const book of fs.readdirSync(contentDir, { withFileTypes: true })) {
+    if (!book.isDirectory()) continue;
+    const bookDir = path.join(contentDir, book.name);
+    const bookEdition = readEditionFromYaml(path.join(bookDir, "_book.yaml"));
+    scanBookPowerTalents(bookDir, bookEdition, idMap);
+  }
+  return idMap;
+}
+
+function collectUnknownPieces(inner, unknown) {
+  if (isRequiresParen(inner)) return;
+  for (const piece of inner.split(/[,/]/)) {
+    const trimmed = piece.trim();
+    const lower = trimmed.toLowerCase();
+    if (lower && !Object.hasOwn(PAREN_TAG_MAP, lower)) {
+      unknown.push(trimmed);
+    }
+  }
+}
+
+function findUnknownHeadingParenTokens(rawTitle) {
+  const stripped = unwrapHeadingExternalLinks(
+    normalizeQuotes(stripWikidotColor(rawTitle)),
+  )
+    .replace(/\s*\[[^\]]+\]/g, "")
+    .trim();
+  const unknown = [];
+  for (const m of stripped.matchAll(/\(([^)]+)\)/g)) {
+    collectUnknownPieces(m[1].trim(), unknown);
+  }
+  return unknown;
+}
+
+function resolveAdvancedSectionSphere(sectionTitle) {
+  const match = sectionTitle.trim().match(/^advanced\s+(.+?)\s+talents$/i);
+  if (!match) return null;
+  const sphereId = kebab(match[1]);
+  return Object.hasOwn(OLD_SPHERE_CONFIGS, sphereId) ? sphereId : null;
+}
+
+function buildTalentFilePath(contentDir, talent) {
+  return path.join(
+    contentDir,
+    talent.bookSlug,
+    "power",
+    "spheres",
+    talent.sphere,
+    "talents",
+    `${talent.id}.md`,
+  );
+}
+
+function checkExistingDiskCollisions(candidate, ctx) {
+  if (!ctx.contentDir) return;
+  const diskPaths = ctx.existingIds.get(candidate.id);
+  if (!diskPaths) return;
+  const targetPath = path.resolve(
+    buildTalentFilePath(ctx.contentDir, candidate),
+  );
+  for (const diskPath of diskPaths) {
+    if (diskPath === targetPath) continue;
+    const msg = `Advanced talent id "${candidate.id}" (${candidate.sphere}) collides with existing file ${diskPath}`;
+    ctx.idCollisions.push(msg);
+    ctx.flagged.push(msg);
+  }
+}
+
+function checkAdvancedIdCollisions(candidate, ctx) {
+  const existing = ctx.talentsById.get(candidate.id);
+  if (existing) {
+    const msg = `Duplicate advanced talent id "${candidate.id}" (${existing.sphere} vs ${candidate.sphere})`;
+    ctx.idCollisions.push(msg);
+    ctx.flagged.push(msg);
+    return;
+  }
+  checkExistingDiskCollisions(candidate, ctx);
+}
+
+function collectAdvancedTalentBlock(block, sectionTitle, config, ctx) {
+  const parsed = parseOldSopHeading(block.rawTitle);
+  for (const token of findUnknownHeadingParenTokens(block.rawTitle)) {
+    const msg = `Unknown tag "(${token})" on "${parsed.name}" (${config.sphere})`;
+    ctx.unknownTags.push(msg);
+    ctx.flagged.push(msg);
+  }
+  const id = resolveTalentId(parsed.id, sectionTitle, config);
+  const bookSlug = resolveBookSlug({ ...parsed, id }, config, ctx);
+  const body = prependHeadingRequires(
+    cleanOldSopBody(block.lines.join("\n"), ctx.cleanCtx),
+    parsed.headingRequires,
+  );
+  const candidate = {
+    id,
+    name: parsed.name,
+    tier: "advanced",
+    sphere: config.sphere,
+    bookSlug,
+    hasExplicitCitation: Boolean(parsed.sourceKey),
+    tags: parsed.tags,
+    body,
+  };
+  checkAdvancedIdCollisions(candidate, ctx);
+  if (!ctx.talentsById.has(candidate.id)) {
+    ctx.talentsById.set(candidate.id, candidate);
+    ctx.bySphere[config.sphere].push(candidate);
+  }
+}
+
+function processAdvancedSection(section, ctx) {
+  const parsedTitle = parseOldSopHeading(section.rawTitle);
+  const sectionTitle = parsedTitle.name || section.rawTitle.trim();
+  const { blocks } = splitH4SubBlocks(section.lines, 4);
+
+  if (ALLOWED_SKIPPED_ADVANCED_SECTIONS.has(sectionTitle.toLowerCase())) {
+    if (blocks.length > 0) {
+      ctx.unexpectedSections.push(sectionTitle);
+      ctx.flagged.push(
+        `Allowed skipped advanced section "${sectionTitle}" unexpectedly contained ${blocks.length} H4 entries`,
+      );
+    } else {
+      ctx.skippedSections.push(sectionTitle);
+    }
+    return;
+  }
+
+  const sphereId = resolveAdvancedSectionSphere(sectionTitle);
+  if (!sphereId || blocks.length === 0) {
+    ctx.unexpectedSections.push(sectionTitle);
+    ctx.flagged.push(
+      `Unexpected advanced talents section "${sectionTitle}" (sphere=${sphereId ?? "unknown"}, entries=${blocks.length})`,
+    );
+    return;
+  }
+
+  const config = OLD_SPHERE_CONFIGS[sphereId];
+  ctx.bySphere[sphereId] = ctx.bySphere[sphereId] ?? [];
+  for (const block of blocks) {
+    collectAdvancedTalentBlock(block, sectionTitle, config, ctx);
+  }
+}
+
+export function parseOldSopAdvancedTalents(rawText, options = {}) {
+  const unmappedLinks = /** @type {Set<string>} */ (new Set());
+  const cleanCtx = {
+    linkResolver:
+      options.linkResolver ??
+      buildRepoLinkResolver(options.linkContentDir ?? DEFAULT_CONTENT_DIR),
+    unmappedLinks,
+  };
+  const preprocessed = preprocessOldSopSource(rawText);
+  const { sections } = splitTopLevelSections(preprocessed, {});
+  const ctx = {
+    contentDir: options.contentDir ?? null,
+    existingIds: scanExistingPowerTalentIds(options.contentDir),
+    cleanCtx,
+    talentsById: /** @type {Map<string, ParsedOldSopTalent>} */ (new Map()),
+    bySphere: /** @type {Record<string, ParsedOldSopTalent[]>} */ ({}),
+    skippedSections: /** @type {string[]} */ ([]),
+    unexpectedSections: /** @type {string[]} */ ([]),
+    citationConflicts: /** @type {string[]} */ ([]),
+    unknownSourceKeys: /** @type {string[]} */ ([]),
+    unknownTags: /** @type {string[]} */ ([]),
+    idCollisions: /** @type {string[]} */ ([]),
+    flagged: /** @type {string[]} */ ([]),
+  };
+
+  for (const section of sections) {
+    processAdvancedSection(section, ctx);
+  }
+
+  return {
+    talents: [...ctx.talentsById.values()],
+    bySphere: ctx.bySphere,
+    skippedSections: ctx.skippedSections,
+    unexpectedSections: ctx.unexpectedSections,
+    citationConflicts: ctx.citationConflicts,
+    unknownSourceKeys: ctx.unknownSourceKeys,
+    unknownTags: ctx.unknownTags,
+    idCollisions: ctx.idCollisions,
+    unmappedLinks: [...unmappedLinks].sort(),
+    flagged: ctx.flagged,
+  };
+}
+
 // ─── Stage 5: Markdown + YAML rendering ──────────────────────────────────────
 
 function yamlQuote(value) {
@@ -2368,19 +2614,20 @@ function buildOutputPlan(parsed, contentDir) {
   ]) {
     plan.push({
       bookSlug: talent.bookSlug,
-      filePath: path.join(
-        contentDir,
-        talent.bookSlug,
-        "power",
-        "spheres",
-        talent.sphere,
-        "talents",
-        `${talent.id}.md`,
-      ),
+      filePath: buildTalentFilePath(contentDir, talent),
       content: renderTalentMarkdown(talent),
     });
   }
   return plan;
+}
+
+function buildAdvancedOutputPlan(parsed, contentDir) {
+  return parsed.talents.map((talent) => ({
+    bookSlug: talent.bookSlug,
+    sphere: talent.sphere,
+    filePath: buildTalentFilePath(contentDir, talent),
+    content: renderTalentMarkdown(talent),
+  }));
 }
 
 function writePlan(plan, mode) {
@@ -2418,6 +2665,10 @@ function applyCliArg(arg, nextVal, opts) {
     opts.mode = MODE_FLAGS[arg];
     return 0;
   }
+  if (arg === "--advanced") {
+    opts.advanced = true;
+    return 0;
+  }
   if (arg === "--archive") {
     opts.archiveDir = nextVal;
     return 1;
@@ -2436,6 +2687,7 @@ function applyCliArg(arg, nextVal, opts) {
 
 function parseCliArgs(argv) {
   const opts = {
+    advanced: false,
     spheres: [],
     archiveDir: DEFAULT_ARCHIVE_DIR,
     contentDir: DEFAULT_CONTENT_DIR,
@@ -2444,21 +2696,24 @@ function parseCliArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     i += applyCliArg(argv[i], argv[i + 1], opts);
   }
-  if (opts.spheres.length === 0 || opts.spheres.includes("all")) {
+  if (
+    !opts.advanced &&
+    (opts.spheres.length === 0 || opts.spheres.includes("all"))
+  ) {
     opts.spheres = Object.keys(OLD_SPHERE_CONFIGS);
   }
   return opts;
 }
 
-function logSphereReport(sphereId, parsed, plan, writeResult) {
-  const byBook = {};
-  for (const item of plan) {
-    byBook[item.bookSlug] = (byBook[item.bookSlug] ?? 0) + 1;
+function countByField(items, field) {
+  const counts = {};
+  for (const item of items) {
+    counts[item[field]] = (counts[item[field]] ?? 0) + 1;
   }
-  const advCount = parsed.advancedTalents?.length ?? 0;
-  console.log(
-    `[${sphereId}] base=${parsed.baseTalents.length} basic=${parsed.basicTalents.length} advanced=${advCount} dedup=${parsed.deduplicated} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped} books=${JSON.stringify(byBook)}`,
-  );
+  return counts;
+}
+
+function logDiagnostics(parsed) {
   if (parsed.skippedSections.length > 0) {
     console.log(`  SKIPPED SECTIONS: ${parsed.skippedSections.join(" | ")}`);
   }
@@ -2468,11 +2723,31 @@ function logSphereReport(sphereId, parsed, plan, writeResult) {
   for (const note of parsed.flagged) console.warn(`  FLAG: ${note}`);
 }
 
+function logSphereReport(sphereId, parsed, plan, writeResult) {
+  const byBook = countByField(plan, "bookSlug");
+  const advCount = parsed.advancedTalents?.length ?? 0;
+  console.log(
+    `[${sphereId}] base=${parsed.baseTalents.length} basic=${parsed.basicTalents.length} advanced=${advCount} dedup=${parsed.deduplicated} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped} books=${JSON.stringify(byBook)}`,
+  );
+  logDiagnostics(parsed);
+}
+
+function logAdvancedReport(parsed, plan, writeResult) {
+  const byBook = countByField(plan, "bookSlug");
+  const bySphere = countByField(plan, "sphere");
+  console.log(
+    `[advanced-talents] talents=${parsed.talents.length} totalFiles=${plan.length} written=${writeResult.written} skipped=${writeResult.skipped} spheres=${JSON.stringify(bySphere)} books=${JSON.stringify(byBook)}`,
+  );
+  logDiagnostics(parsed);
+}
+
 function hasBlockingIssues(parsed) {
   return (
     parsed.unexpectedSections.length > 0 ||
     parsed.citationConflicts.length > 0 ||
-    parsed.unknownSourceKeys.length > 0
+    parsed.unknownSourceKeys.length > 0 ||
+    (parsed.unknownTags?.length ?? 0) > 0 ||
+    (parsed.idCollisions?.length ?? 0) > 0
   );
 }
 
@@ -2498,8 +2773,34 @@ function collectSphereRuns(opts) {
   return runs;
 }
 
+function collectAdvancedRun(opts) {
+  const sourcePath = path.join(opts.archiveDir, OLD_ADVANCED_SOURCE_FILE);
+  const raw = fs.readFileSync(sourcePath, "utf8");
+  const parsed = parseOldSopAdvancedTalents(raw, {
+    contentDir: opts.contentDir,
+  });
+  return { parsed, plan: buildAdvancedOutputPlan(parsed, opts.contentDir) };
+}
+
+function runAdvancedCli(opts) {
+  const { parsed, plan } = collectAdvancedRun(opts);
+  if (hasBlockingIssues(parsed)) {
+    logAdvancedReport(parsed, plan, { written: 0, skipped: 0 });
+    console.error(
+      "Aborting before writing files: unexpected section(s), conflicting citation(s), unmapped source key(s), unknown tag(s), or ID collision(s) encountered.",
+    );
+    process.exit(1);
+  }
+  const writeResult = writePlan(plan, opts.mode);
+  logAdvancedReport(parsed, plan, writeResult);
+}
+
 function main() {
   const opts = parseCliArgs(process.argv.slice(2));
+  if (opts.advanced) {
+    runAdvancedCli(opts);
+    return;
+  }
   const runs = collectSphereRuns(opts);
   const blocked = runs.some((run) => hasBlockingIssues(run.parsed));
 
