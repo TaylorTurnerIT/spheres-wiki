@@ -807,4 +807,323 @@ describe("parse-old-sop converter", () => {
     );
     expect(parsed.sphereEntry.body).not.toContain("Click the header above");
   });
+
+  it("parses Batch 4 Time, War, and Warp tags, base/overview splits, and Player's Guide links cleanly", () => {
+    const rawTime = [
+      "title:Old Time",
+      "You can alter the flow of time itself.",
+      "",
+      "+* Alter Time [Core]",
+      "Base alter time.",
+      "",
+      "++++* Haste [Core]",
+      "Haste body.",
+      "",
+      "++++* Slow [Core]",
+      "Slow body.",
+      "",
+      "+* Time Talents",
+      "++++* ##000000|Age (time) [Core]##",
+      "Age body.",
+      "",
+      "**Table: Age Categories**",
+      "||~ Age Category ||~ Physical Penalties ||",
+      "|| Child || -2 ||",
+    ].join("\n");
+
+    const time = parseOldSopSphere(rawTime, OLD_SPHERE_CONFIGS.time);
+    expect(time.unexpectedSections).toEqual([]);
+    expect(time.baseTalents.map((t) => t.id)).toEqual(["alter-time"]);
+    expect(time.baseTalents[0].body).toContain("### Haste");
+    expect(time.baseTalents[0].body).toContain("### Slow");
+    expect(time.basicTalents[0]).toMatchObject({
+      id: "age",
+      bookSlug: "spheres-of-power",
+      tags: ["time"],
+    });
+    expect(time.basicTalents[0].body).toContain(
+      "**Table: Age Categories**\n\n| Age Category | Physical Penalties |",
+    );
+
+    const rawWar = [
+      "title:Old War",
+      "You can alter a battlefield. The War sphere has four ability types.",
+      "",
+      "**Totems** grant bonuses.",
+      "",
+      "+* Totem [Core]",
+      "Base totem.",
+      "",
+      "+* Mandate",
+      "Some talents are marked (mandate).",
+      "",
+      "+* Momentum",
+      "Some talents are marked (momentum).",
+      "",
+      "+* Rally [Core]",
+      "Base rally.",
+      "",
+      "+* Mandate Talents",
+      "++++* ##000000|Adroitness (mandate)##",
+      "Adroitness body.",
+      "",
+      "+* Momentum Talents",
+      "++++* ##000000|Aggressive Momentum (momentum)##",
+      "Aggressive body.",
+      "",
+      "+* Rally Talents",
+      "++++* ##000000|Absorb (rally) [Core]##",
+      "Absorb body.",
+      "",
+      "++++* ##000000|Revitalize (rally) [Core]##",
+      "Revitalize body.",
+      "",
+      "+* Totem Talents",
+      "++++* ##000000|Blood Totem (totem) [Core]##",
+      "Blood totem body.",
+      "",
+      "+* Player's Guide",
+      "++++* The Channeler",
+      "See [[[soul weaver]]], [[[feats | Channel Resolve]]], and [[[casting traditions | Strenuous drawback]]].",
+    ].join("\n");
+
+    const war = parseOldSopSphere(rawWar, OLD_SPHERE_CONFIGS.war);
+    expect(war.unexpectedSections).toEqual([]);
+    expect(war.unmappedLinks).toEqual([]);
+    expect(war.sphereEntry.description).toBe("You can alter a battlefield.");
+    expect(war.sphereEntry.body).toContain("**Totems** grant bonuses.");
+    expect(war.sphereEntry.body).toContain("## Mandate");
+    expect(war.sphereEntry.body).toContain("## Momentum");
+    expect(war.sphereEntry.body).toContain(
+      "[soul weaver](@power:class:soul-weaver)",
+    );
+    expect(war.sphereEntry.body).toContain("[Channel Resolve](/feats/)");
+    expect(war.sphereEntry.body).toContain(
+      "[Strenuous drawback](/power/casting-traditions/)",
+    );
+    expect(war.baseTalents.map((t) => t.id)).toEqual(["totem", "rally"]);
+    expect(war.basicTalents.map((t) => [t.id, t.tags, t.bookSlug])).toEqual([
+      ["adroitness", ["mandate"], "battlemages-handbook"],
+      ["aggressive-momentum", ["momentum"], "battlemages-handbook"],
+      ["absorb", ["rally"], "spheres-of-power"],
+      ["revitalize-war", ["rally"], "spheres-of-power"],
+      ["blood-totem", ["totem"], "spheres-of-power"],
+    ]);
+
+    const rawWarp = [
+      "title:Old Warp",
+      "You can twist space to your whim.",
+      "",
+      "+* Teleport [Core]",
+      "Base teleport.",
+      "",
+      "+* Bend Space [Core]",
+      "Talents marked (space) bend space.",
+      "",
+      "+* Space Talents",
+      "++++* Blink (space)",
+      "Blink body.",
+      "",
+      "+* [*http://spheresofpower.wikidot.com/sphere-focused-feats#warp-feats Warp Feats]",
+      "Feats link.",
+    ].join("\n");
+
+    const warp = parseOldSopSphere(rawWarp, OLD_SPHERE_CONFIGS.warp);
+    expect(warp.unexpectedSections).toEqual([]);
+    expect(warp.baseTalents.map((t) => t.id)).toEqual(["teleport"]);
+    expect(warp.sphereEntry.body).toContain("## Bend Space");
+    expect(warp.basicTalents[0]).toMatchObject({
+      id: "blink",
+      tags: ["space"],
+      bookSlug: "worldwalkers-handbook",
+    });
+  });
+
+  it("handles Weather multi-tag suffixes, inline [Core] subheadings, footnotes, and H2 overview splits cleanly", () => {
+    const rawWeather = [
+      "title:Old Weather",
+      "You can command the weather to do your bidding.",
+      "",
+      "**Wiki Note:** Expanded by The Tempestarian's Handbook.",
+      "",
+      "+* Control Weather [Core]",
+      "Base weather.",
+      "",
+      "++* Wind [Core]",
+      "**Light Wind**",
+      "A gentle breeze.",
+      "",
+      "||~ Severity Level ||~ Wind Speed ||",
+      "|| 1 || 0-10 mph ||",
+      "^^1^^ Siege footnote.",
+      "^^2^^ Checked footnote.",
+      "",
+      "**Duststorm [Core]**",
+      "Duststorm text.",
+      "",
+      "//Mist [Core]//",
+      "Mist text.",
+      "",
+      "++* Ash",
+      "Ash rules.",
+      "",
+      "++* Additional Talent Types",
+      "+++* Mantle",
+      "Mantle rules.",
+      "+++* Shroud",
+      "Shroud rules.",
+      "++++* Shroud Additional Effects",
+      "* **Aridity:** -4 Con.",
+      "",
+      "+* Mantle Talents",
+      "++++* Barometric Mantle (mantle, all)",
+      "Barometric body.",
+      "++++* Desiccant (mantle, aridity)",
+      "Desiccant body.",
+      "++++* Lightning Rod (mantle, storm)",
+      "Lightning body.",
+      "",
+      "+* Shroud Talents",
+      "++++* Crackling Arc (shroud, precipitation)",
+      "Arc body.",
+      "++++* Intensified Weather (shroud)",
+      "Intensified body.",
+      "",
+      "+* Wild Magic",
+      "Wild table.",
+      "",
+      "+* GM Advice",
+      "Advice prose.",
+    ].join("\n");
+
+    const weather = parseOldSopSphere(rawWeather, OLD_SPHERE_CONFIGS.weather);
+    expect(weather.unexpectedSections).toEqual([]);
+    expect(weather.sphereEntry.description).toBe(
+      "You can command the weather to do your bidding.",
+    );
+    expect(weather.sphereEntry.body).toContain(
+      "**Wiki Note:** Expanded by The Tempestarian's Handbook.",
+    );
+    expect(weather.sphereEntry.body).toContain("## Ash\n\nAsh rules.");
+    expect(weather.sphereEntry.body).toContain(
+      "## Additional Talent Types\n\n### Mantle\n\nMantle rules.\n\n### Shroud\n\nShroud rules.\n\n#### Shroud Additional Effects",
+    );
+    expect(weather.sphereEntry.body).toContain("## GM Advice\n\nAdvice prose.");
+
+    const cw = weather.baseTalents[0].body;
+    expect(cw).toContain("**Light Wind**\n\nA gentle breeze.");
+    expect(cw).toContain("*(1) Siege footnote.*\n\n*(2) Checked footnote.*");
+    expect(cw).toContain("**Duststorm**\n\nDuststorm text.");
+    expect(cw).toContain("*Mist*\n\nMist text.");
+    expect(cw).not.toContain("[Core]");
+    expect(cw).not.toContain("Ash rules.");
+
+    expect(weather.basicTalents.map((t) => [t.id, t.tags])).toEqual([
+      ["barometric-mantle", ["all", "mantle"]],
+      ["desiccant", ["aridity", "mantle"]],
+      ["lightning-rod", ["mantle", "storm"]],
+      ["crackling-arc", ["precipitation", "shroud"]],
+      ["intensified-weather", ["shroud"]],
+    ]);
+  });
+
+  it("parses Old Technomancy leading H2 sections, prose Sprite base header, H3 advanced talent, and skips non-talent sections", () => {
+    const rawTech = [
+      "title:Old Technomancy",
+      "**Wiki Note:** First published in Arcforge Campaign Setting: Spheres of Influence.",
+      "----",
+      "You may create magical programs which can alter the functions of technology.",
+      "",
+      "++ Sprite",
+      "Generate a sprite inside a host.",
+      "",
+      "++++ Drain (program)",
+      "Drain body.",
+      "",
+      "++++ Interfere (program)",
+      "Interfere body.",
+      "",
+      "++++ Power (program)",
+      "Power body.",
+      "",
+      "++++ Transfer (program)",
+      "Transfer body.",
+      "",
+      "++ Technomancy Talents",
+      "++++ Charge Vampirism",
+      "Charge vampirism body.",
+      "",
+      "++ Program Talents",
+      "++++ Boost (program)",
+      "Boost body.",
+      "",
+      "++ Alternate Divination",
+      "++++ Divine Techonology",
+      "Detect technology.",
+      "",
+      "++ Incanter Sphere Specialization",
+      "++++ Technomancy",
+      "Incanter features.",
+      "",
+      "+ Technomancy Advanced Talents",
+      "+++ AI Transformation",
+      "**Prerequisite:** Technomancy sphere, 10th caster level or higher",
+      "AI body.",
+      "",
+      "++++ Autopilot (program)",
+      "Autopilot body.",
+      "",
+      "+ New Martial Talents",
+      "++ Equipment Sphere",
+      "++++ Heavy Weapon Training (Discipline)",
+      "Heavy weapons.",
+      "",
+      "+ Feats",
+      "++++ Artificer’s Healing (Dual Sphere)",
+      "Heal objects.",
+      "",
+      "+ Casting Traditions",
+      "++++ Akashic",
+      "Akashic tradition.",
+      "",
+      "+ Archetypes Specializing In Technomancy",
+      "++ -[[[Technopath]]]",
+      "Technopath blurb.",
+    ].join("\n");
+
+    const tech = parseOldSopSphere(rawTech, OLD_SPHERE_CONFIGS.technomancy);
+    expect(tech.unexpectedSections).toEqual([]);
+    expect(tech.unknownSourceKeys).toEqual([]);
+    expect(tech.sphereEntry.description).toBe(
+      "You may create magical programs which can alter the functions of technology.",
+    );
+    expect(tech.sphereEntry.body).not.toContain("Wiki Note");
+    expect(tech.sphereEntry.body).toContain(
+      "## Sprite\n\nGenerate a sprite inside a host.\n\n[Drain]\n\n[Interfere]\n\n[Power]\n\n[Transfer]",
+    );
+    expect(tech.sphereEntry.body).toContain(
+      "## Alternate Divination\n\n### Divine Techonology\n\nDetect technology.",
+    );
+    expect(tech.baseTalents.map((t) => [t.id, t.tags])).toEqual([
+      ["drain", ["program"]],
+      ["interfere", ["program"]],
+      ["power", ["program"]],
+      ["transfer", ["program"]],
+    ]);
+    expect(tech.basicTalents.map((t) => [t.id, t.tags])).toEqual([
+      ["charge-vampirism", []],
+      ["boost", ["program"]],
+    ]);
+    expect(tech.advancedTalents.map((t) => [t.id, t.tags])).toEqual([
+      ["ai-transformation", []],
+      ["autopilot", ["program"]],
+    ]);
+    expect(tech.skippedSections).toEqual([
+      "Incanter Sphere Specialization",
+      "New Martial Talents",
+      "Feats",
+      "Casting Traditions",
+      "Archetypes Specializing In Technomancy",
+    ]);
+  });
 });

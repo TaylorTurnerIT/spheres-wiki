@@ -2,6 +2,7 @@
 id: "slicers-strike"
 name: "Slicer's Strike"
 tier: basic
+edition: "ultimate"
 tags: ["strike"]
 ---
 

@@ -2,6 +2,7 @@
 id: "charge-vampirism"
 name: "Charge Vampirism"
 tier: advanced
+edition: "ultimate"
 tags: []
 ---
 

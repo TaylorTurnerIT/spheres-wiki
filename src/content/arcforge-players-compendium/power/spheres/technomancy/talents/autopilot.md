@@ -2,6 +2,7 @@
 id: "autopilot"
 name: "Autopilot"
 tier: advanced
+edition: "ultimate"
 tags: ["program"]
 ---
 

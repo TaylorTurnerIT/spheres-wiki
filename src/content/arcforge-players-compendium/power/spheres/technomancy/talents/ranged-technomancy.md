@@ -2,6 +2,7 @@
 id: "ranged-technomancy"
 name: "Ranged Technomancy"
 tier: basic
+edition: "ultimate"
 tags: ["range"]
 ---
 

@@ -2,6 +2,7 @@
 id: "sprite-triangulation"
 name: "Sprite Triangulation"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 

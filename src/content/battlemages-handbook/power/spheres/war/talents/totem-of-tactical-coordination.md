@@ -1,0 +1,8 @@
+---
+id: "totem-of-tactical-coordination"
+name: "Totem of Tactical Coordination"
+tier: basic
+tags: ["totem"]
+---
+
+Allies within this totem do not take hit point damage from attacks, spells, or abilities of other allies within this totem, and may choose to automatically pass any saving throws vs the abilities of allies within the totem.

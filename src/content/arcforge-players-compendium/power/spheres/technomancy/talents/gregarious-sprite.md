@@ -2,6 +2,7 @@
 id: "gregarious-sprite"
 name: "Gregarious Sprite"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 

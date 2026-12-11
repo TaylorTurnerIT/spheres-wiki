@@ -2,6 +2,7 @@
 id: "analyze"
 name: "Analyze"
 tier: basic
+edition: "ultimate"
 tags: ["program"]
 ---
 

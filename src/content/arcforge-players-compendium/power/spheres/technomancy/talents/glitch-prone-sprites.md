@@ -2,6 +2,7 @@
 id: "glitch-prone-sprites"
 name: "Glitch-Prone Sprites"
 tier: advanced
+edition: "ultimate"
 tags: []
 ---
 

@@ -2,6 +2,7 @@
 id: "relic-manipulation"
 name: "Relic Manipulation"
 tier: advanced
+edition: "ultimate"
 tags: []
 ---
 

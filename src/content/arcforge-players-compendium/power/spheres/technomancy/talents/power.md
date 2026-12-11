@@ -2,6 +2,7 @@
 id: "power"
 name: "Power"
 tier: advanced
+edition: "ultimate"
 tags: ["program"]
 ---
 

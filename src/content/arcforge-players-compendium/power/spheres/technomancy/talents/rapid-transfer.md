@@ -2,6 +2,7 @@
 id: "rapid-transfer"
 name: "Rapid Transfer"
 tier: basic
+edition: "ultimate"
 tags: []
 ---
 
