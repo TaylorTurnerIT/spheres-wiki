@@ -6,4 +6,4 @@ spheres: ["light"]
 tags: []
 ---
 
-The Glass Eye Gunmage is a Spheres of Power archetype for the Gunslinger class.
+The Glass-Eye Gunmage is a Gunslinger who knows how to use (lens) talents to improve their aiming abilities.

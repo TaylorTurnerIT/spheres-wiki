@@ -2,7 +2,7 @@
 id: "folk-healer-skilled-healer"
 name: "Skilled Healer"
 archetypeId: "folk-healer"
-level: 3
+level: 1
 replaces:
   - "pf1e-favored-terrain"
 tags: ["extraordinary"]

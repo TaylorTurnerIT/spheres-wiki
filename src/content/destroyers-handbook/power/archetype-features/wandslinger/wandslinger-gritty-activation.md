@@ -2,7 +2,7 @@
 id: "wandslinger-gritty-activation"
 name: "Gritty Activation"
 archetypeId: "wandslinger"
-level: 11
+level: 1
 replaces:
   - "pf1e-quick-clear"
   - "pf1e-expert-loading"

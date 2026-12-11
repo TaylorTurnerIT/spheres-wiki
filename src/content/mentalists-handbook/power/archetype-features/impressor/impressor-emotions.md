@@ -2,7 +2,7 @@
 id: "impressor-emotions"
 name: "Emotions"
 archetypeId: "impressor"
-level: 3
+level: 1
 replaces:
   - "pf1e-armor-training-1"
   - "pf1e-2"

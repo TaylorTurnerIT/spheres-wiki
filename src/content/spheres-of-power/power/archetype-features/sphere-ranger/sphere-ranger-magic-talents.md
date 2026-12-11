@@ -2,7 +2,7 @@
 id: "sphere-ranger-magic-talents"
 name: "Magic Talents"
 archetypeId: "sphere-ranger"
-level: 1
+level: 5
 tags: []
 ---
 

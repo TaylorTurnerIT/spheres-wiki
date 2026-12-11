@@ -2,7 +2,7 @@
 id: "time-thief-stolen-eternity"
 name: "Stolen Eternity"
 archetypeId: "time-thief"
-level: 1
+level: 20
 replaces:
   - "pf1e-master-strike"
 tags: ["extraordinary"]

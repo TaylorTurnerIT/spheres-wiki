@@ -6,4 +6,4 @@ spheres: ["dark"]
 tags: []
 ---
 
-The Shadow Boxer is a Spheres of Power archetype for the Unchained Monk class.
+The Shadow Boxer is an archetype for the Unchained Monk that allows them to use their shadow to strike foes that are further away.

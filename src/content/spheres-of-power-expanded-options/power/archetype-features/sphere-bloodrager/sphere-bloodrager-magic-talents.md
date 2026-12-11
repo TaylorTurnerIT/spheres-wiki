@@ -2,7 +2,7 @@
 id: "sphere-bloodrager-magic-talents"
 name: "Magic Talents"
 archetypeId: "sphere-bloodrager"
-level: 1
+level: 4
 tags: []
 ---
 

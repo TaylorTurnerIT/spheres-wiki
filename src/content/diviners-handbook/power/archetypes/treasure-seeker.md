@@ -6,4 +6,4 @@ spheres: ["divination"]
 tags: []
 ---
 
-The Treasure Seeker is a Spheres of Power archetype for the Unchained Rogue class.
+The Treasure Seeker is an Unchained Rogue who gains access to a small selection of talents.

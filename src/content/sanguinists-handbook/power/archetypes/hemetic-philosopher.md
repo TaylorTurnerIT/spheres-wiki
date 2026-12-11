@@ -6,4 +6,4 @@ spheres: ["blood"]
 tags: []
 ---
 
-The Hemetic Philosopher is a Spheres of Power archetype for the Alchemist class.
+The Hemetic Philosopher is an archetype for the Alchemist that uses blood to create potions.

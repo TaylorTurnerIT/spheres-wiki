@@ -6,4 +6,4 @@ spheres: ["nature"]
 tags: []
 ---
 
-The Yamabushi is a Spheres of Power archetype for the Unchained Monk class.
+The Yamabushi is an Unchained Monk who gains a small number of talents, emphasizing one particular type of connection to nature.

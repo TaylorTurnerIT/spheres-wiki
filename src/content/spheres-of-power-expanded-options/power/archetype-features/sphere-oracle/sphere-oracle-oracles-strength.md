@@ -2,7 +2,7 @@
 id: "sphere-oracle-oracles-strength"
 name: "Oracle's Strength"
 archetypeId: "sphere-oracle"
-level: 1
+level: 2
 replaces:
   - "pf1e-mystery-spells"
 tags: ["supernatural"]

@@ -6,4 +6,4 @@ spheres: ["destruction"]
 tags: []
 ---
 
-The Wandslinger is a Spheres of Power archetype for the Gunslinger class.
+The Wandslinger is a Gunslinger that can create and use wands keyed to the Destruction sphere.

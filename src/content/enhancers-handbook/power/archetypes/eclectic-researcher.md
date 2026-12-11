@@ -6,4 +6,4 @@ spheres: ["enhancement"]
 tags: []
 ---
 
-The Eclectic Researcher is a Spheres of Power archetype for the Wizard class.
+The Eclectic Researcher is a Wizard that specializes in mixing talents to create new spells.

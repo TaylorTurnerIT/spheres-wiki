@@ -6,7 +6,7 @@ level: 1
 alters:
   - "pf1e-class-skills"
 classOverrides:
-  classSkills: "The hemetic philosopher gains all Knowledge skills as class skills. This modifies class skills."
+  classSkills: "The hemetic philosopher gains all Knowledge skills as class skills."
 tags: []
 ---
 

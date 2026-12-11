@@ -6,4 +6,4 @@ spheres: ["mind"]
 tags: []
 ---
 
-The Impressor is a Spheres of Power archetype for the Fighter class.
+The Impressor is a Fighter who has learned how to apply the Emotions of an [Eliciter](@power:class:eliciter) to targets (friends or foes) during combat.

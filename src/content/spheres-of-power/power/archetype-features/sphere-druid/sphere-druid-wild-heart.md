@@ -2,7 +2,7 @@
 id: "sphere-druid-wild-heart"
 name: "Wild Heart"
 archetypeId: "sphere-druid"
-level: 20
+level: 4
 replaces:
   - "pf1e-wild-shape"
 tags: []

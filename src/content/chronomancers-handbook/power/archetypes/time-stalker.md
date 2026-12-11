@@ -6,4 +6,4 @@ spheres: ["time"]
 tags: []
 ---
 
-The Time Stalker is a Spheres of Power archetype for the Slayer class.
+Time Stalkers are Slayers who eventually learn how to negate the negative effects of time magic.

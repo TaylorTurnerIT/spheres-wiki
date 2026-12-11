@@ -22,6 +22,7 @@ import {
   REUSED_EXISTING_ARCHETYPES,
   renderArchetypeFeatureMarkdown,
   renderArchetypeMarkdown,
+  scanArchiveSphereSummaries,
   scanExistingOriginalArchetypeIds,
   scanValidClassCarriers,
   validateWikidotTables,
@@ -507,6 +508,161 @@ describe("parseOldSopArchetype routing, editions, and validation", () => {
     expect(
       findBodyArtifacts(hemo.features.map((f) => f.body).join("\n")),
     ).toEqual([]);
+    const greater = hemo.features.find(
+      (f) => f.id === "hemophage-sphere-greater-bloodrage",
+    );
+    const mighty = hemo.features.find(
+      (f) => f.id === "hemophage-sphere-mighty-bloodrage",
+    );
+    expect(greater?.level).toBe(11);
+    expect(mighty?.level).toBe(20);
+  });
+
+  it("extracts extended level patterns, base-feature levels, and ignores later-sentence scaling upgrades", () => {
+    expect(detectFeatureLevel("From 10th level on, expend an AoO.")).toBe(10);
+    expect(detectFeatureLevel("From 13th level on, become immune.")).toBe(13);
+    expect(
+      detectFeatureLevel("Time thieves who reach 20th level ignore aging."),
+    ).toBe(20);
+    expect(
+      detectFeatureLevel("20th level, the geosurveyor masters all terrains."),
+    ).toBe(20);
+    expect(
+      detectFeatureLevel(
+        "A spirit-wielder of at least 2nd level may awaken a weapon. At 6th level, it improves.",
+      ),
+    ).toBe(2);
+    expect(
+      detectFeatureLevel(
+        "A sphere cleric gains 1 magic talent at 2nd level and every 2 levels thereafter.",
+      ),
+    ).toBe(2);
+    expect(
+      detectFeatureLevel(
+        "The sphere druid gains the Alteration sphere at 4th, 10th, and 16th level. At 20th level, gain a bonus.",
+      ),
+    ).toBe(4);
+    expect(
+      detectFeatureLevel(
+        "A treasure seeker gains a magic talent at fifth level and every five levels thereafter.",
+      ),
+    ).toBe(5);
+    expect(
+      detectFeatureLevel(
+        "The folk healer gains Studied Healing as a bonus feat. At 3rd level, gain +2 to Heal.",
+      ),
+    ).toBe(1);
+    expect(
+      detectFeatureLevel(
+        "A wandslinger may recharge wands. At 11th level, gain an upgrade.",
+      ),
+    ).toBe(1);
+    expect(
+      detectFeatureLevel(
+        "In place of casting a spell, cast a sphere ability.",
+        [],
+        ["pf1e-greater-bloodrage"],
+      ),
+    ).toBe(11);
+    expect(
+      detectFeatureLevel(
+        "Cast two sphere abilities.",
+        [],
+        ["pf1e-mighty-bloodrage"],
+      ),
+    ).toBe(20);
+  });
+
+  it("strips trailing replaces/modifies/alters directives from classOverrides", () => {
+    expect(
+      extractClassOverrides(
+        "Class Skills",
+        "The hemetic philosopher gains all Knowledge skills as class skills. This modifies class skills.",
+      ),
+    ).toEqual({
+      classSkills:
+        "The hemetic philosopher gains all Knowledge skills as class skills.",
+    });
+  });
+
+  it("uses real archive sphere-index summaries when standalone intro is absent while keeping standalone intros intact", () => {
+    const { root, contentDir, archiveDir } = makeTempWorkspace();
+    try {
+      writeFile(
+        path.join(archiveDir, "old-time.txt"),
+        [
+          "+* Archetypes Specializing In Time",
+          "",
+          "++* -[[[Old Time Stalker]]]",
+          "Time Stalkers are Slayers who eventually learn how to negate the negative effects of time magic.",
+          "",
+          "++* -[[[Old Time Thief]]]",
+          "Time Thieves are Rogues who steal time.",
+        ].join("\n"),
+      );
+      const summaries = scanArchiveSphereSummaries(archiveDir);
+      expect(summaries.get("time-stalker")).toBe(
+        "Time Stalkers are Slayers who eventually learn how to negate the negative effects of time magic.",
+      );
+
+      const noIntro = parseOldSopArchetype(
+        "title:Old Time Stalker\n**Time Stalker (Su):** From 13th level on, become immune.",
+        {
+          id: "time-stalker",
+          name: "Time Stalker",
+          className: "druid",
+          sourceFile: "old-time-stalker.txt",
+          defaultBook: "spheres-of-power",
+          spheres: ["time"],
+        },
+        { contentDir, archiveSummaries: summaries, linkResolver: () => null },
+      );
+      expect(noIntro.archetype?.body).toBe(
+        "Time Stalkers are Slayers who eventually learn how to negate the negative effects of time magic.",
+      );
+
+      const hasIntro = parseOldSopArchetype(
+        "title:Old Time Thief\nStandalone intro prose.\n\n**Steal Time (Su):** From 10th level on, steal time.",
+        {
+          id: "time-thief",
+          name: "Time Thief",
+          className: "druid",
+          sourceFile: "old-time-thief.txt",
+          defaultBook: "spheres-of-power",
+          spheres: ["time"],
+        },
+        { contentDir, archiveSummaries: summaries, linkResolver: () => null },
+      );
+      expect(hasIntro.archetype?.body).toBe("Standalone intro prose.");
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("routes ghost-stepper to the-wraith book inheriting edition: original", () => {
+    expect(OLD_PF1E_ARCHETYPE_CONFIGS["ghost-stepper"].defaultBook).toBe(
+      "the-wraith",
+    );
+    expect(OLD_PF1E_ARCHETYPE_CONFIGS.hemophage.defaultBook).toBe(
+      "sanguinists-handbook",
+    );
+    expect(OLD_PF1E_ARCHETYPE_CONFIGS["alter-ego"].defaultBook).toBe(
+      "conjurers-handbook",
+    );
+    const ghostPath = path.join(ARCHIVE_DIR, "old-ghost-stepper.txt");
+    if (!fs.existsSync(ghostPath)) return;
+    const carriers = scanValidClassCarriers(REPO_CONTENT_DIR);
+    const ghost = parseOldSopArchetype(
+      fs.readFileSync(ghostPath, "utf8"),
+      OLD_PF1E_ARCHETYPE_CONFIGS["ghost-stepper"],
+      { contentDir: REPO_CONTENT_DIR, validClassCarriers: carriers },
+    );
+    expect(ghost.errors).toEqual([]);
+    expect(ghost.archetype?.bookSlug).toBe("the-wraith");
+    expect(ghost.archetype?.edition).toBeUndefined();
+    expect(buildArchetypeFilePath(REPO_CONTENT_DIR, ghost.archetype)).toContain(
+      path.join("the-wraith", "power", "archetypes", "ghost-stepper.md"),
+    );
   });
 
   it("enforces CLI two-phase abort, dry-run safety, and idempotent --write", () => {

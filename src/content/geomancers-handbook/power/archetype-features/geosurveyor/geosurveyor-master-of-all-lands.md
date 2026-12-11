@@ -2,7 +2,7 @@
 id: "geosurveyor-master-of-all-lands"
 name: "Master of All Lands"
 archetypeId: "geosurveyor"
-level: 1
+level: 20
 replaces:
   - "pf1e-master-hunter"
 tags: ["supernatural"]
