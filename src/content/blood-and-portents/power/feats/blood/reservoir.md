@@ -2,6 +2,7 @@
 id: "reservoir"
 name: "Reservoir"
 sphere: blood
+edition: "ultimate"
 tags: []
 tier: feat
 summary: "Collect blood points from slain affected creatures to reduce Blood sphere Constitution damage, bleed, or blood loss."
