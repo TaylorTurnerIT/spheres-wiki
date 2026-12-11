@@ -26,6 +26,14 @@ import {
 } from '@/lib/contentPreferences';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
+  buildEditionInfo,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+  SPHERE_PAIRING,
+} from '@/lib/editionCounterparts';
+import EditionSwitcher from '@/components/EditionSwitcher.astro';
+import {
   buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
   buildSphereFilterFacets,
@@ -59,6 +67,7 @@ interface Props {
   sourceBook: BookMeta | undefined;
   bookMetaMap: Map<string, BookMeta>;
   tagMap: Map<string, TagEntry>;
+  edition?: EditionInfo;
 }
 
 // fallow-ignore-next-line complexity
@@ -67,6 +76,7 @@ export async function getStaticPaths() {
   const allCollEntries = await getCollEntriesMap();
 
   const paths = [];
+  const editions = buildEditionInfo(sphereMap.values(), bookMetaMap, SPHERE_PAIRING);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, sphere] of sphereMap) {
@@ -136,7 +146,11 @@ export async function getStaticPaths() {
         ...feats.map(f => featCollEntries.get(f.id)?.digest),
         ...sphereDrawbacks.map(d => drawbackCollEntries.get(d.id)?.digest),
       ].filter(Boolean);
-      const cacheKey = digests.length > 0 ? digests.join(":") : undefined;
+      const edition = getEditionInfo(editions, sphere);
+      const { cacheKey } = editionCacheKey(
+        { digest: digests.length > 0 ? digests.join(":") : undefined },
+        edition?.counterpart,
+      );
 
       paths.push({
         params: { system, sphere: sphere.id },
@@ -155,6 +169,7 @@ export async function getStaticPaths() {
           sourceBook: bookMetaMap.get(sphere.sourceBook),
           bookMetaMap,
           tagMap,
+          edition,
         },
         ...(cacheKey ? { cacheKey } : {}),
       });
@@ -180,6 +195,7 @@ const {
   sourceBook,
   bookMetaMap,
   tagMap,
+  edition,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
@@ -393,6 +409,9 @@ const showGroupEyebrows = groups.length > 1;
             icon={sphere.icon}
             provenance={sphereProvenance}
           />
+          {edition?.counterpart && (
+            <EditionSwitcher current={edition.currentEdition} counterpart={edition.counterpart} label="Sphere edition" />
+          )}
           {rawDescription && (
             <p class="sphere-description">{rawDescription}</p>
           )}

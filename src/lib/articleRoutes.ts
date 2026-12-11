@@ -1,5 +1,11 @@
-import { resolveEffectivePowerEdition } from "./contentPreferences";
+import {
+  buildEditionInfo,
+  type EditionCounterpart,
+  type EditionInfo,
+  editionCacheKey,
+} from "./editionCounterparts";
 import { contentEntryKey } from "./entryIdentity";
+import { systemIdKey } from "./systems";
 import type { ArticleEntry, BookMeta, PowerEdition } from "./types";
 
 export const CANONICAL_ARTICLE_ROUTES: Record<string, string> = {
@@ -16,17 +22,9 @@ export function getCanonicalArticleHref(
   return CANONICAL_ARTICLE_ROUTES[`${system}/${id}`];
 }
 
-/** The same Power article in the other edition. */
-export type ArticleEditionCounterpart = {
-  edition: PowerEdition;
-  label: string;
-  /** Root-relative route; pass through `url()` before rendering. */
-  href: string;
-};
-
 type ArticleEditionProps = {
   articleEdition?: PowerEdition;
-  counterpart?: ArticleEditionCounterpart;
+  counterpart?: EditionCounterpart;
 };
 
 export type ArticlePath = {
@@ -63,112 +61,6 @@ function articleParams(article: ArticleEntry): {
     : { article: article.id };
 }
 
-/** A counterpart changes the rendered page, so it is part of the cache key. */
-export function editionCacheKey(
-  collEntry: any,
-  counterpart: ArticleEditionCounterpart | undefined,
-): { cacheKey?: string } {
-  if (!collEntry?.digest) return {};
-  const suffix = counterpart ? `:${counterpart.href}` : "";
-  return { cacheKey: `${collEntry.digest}${suffix}` };
-}
-
-const EDITIONS: Record<
-  PowerEdition,
-  { label: string; other: PowerEdition; coreBook: string }
-> = {
-  ultimate: {
-    label: "Ultimate",
-    other: "original",
-    coreBook: "ultimate-spheres-of-power",
-  },
-  original: {
-    label: "Original",
-    other: "ultimate",
-    coreBook: "spheres-of-power",
-  },
-};
-
-/** The entry fields that Ultimate and Original pairing reads. */
-type EditionEntry = Pick<
-  ArticleEntry,
-  "id" | "canonicalId" | "sourceBook" | "edition" | "system"
->;
-
-/** The Power edition of an entry; `undefined` for shared and non-Power ones. */
-export function powerEntryEdition(
-  entry: EditionEntry,
-  bookMetaMap: Map<string, BookMeta>,
-): PowerEdition | undefined {
-  if (entry.system !== "power") return undefined;
-  return resolveEffectivePowerEdition(
-    bookMetaMap.get(entry.sourceBook),
-    entry.edition,
-    entry.system,
-  );
-}
-
-function editionKey(edition: PowerEdition, entry: EditionEntry): string {
-  return `${edition}:${entry.canonicalId ?? entry.id}`;
-}
-
-/** Core book first, then the unsuffixed id, then id order. */
-function compareCounterparts(
-  a: EditionEntry,
-  b: EditionEntry,
-  coreBook: string,
-): number {
-  return (
-    Number(b.sourceBook === coreBook) - Number(a.sourceBook === coreBook) ||
-    Number(Boolean(a.canonicalId)) - Number(Boolean(b.canonicalId)) ||
-    a.id.localeCompare(b.id)
-  );
-}
-
-/** Index one preferred Power entry for each (edition, canonical id). */
-export function indexPowerEditions<T extends EditionEntry>(
-  entries: T[],
-  bookMetaMap: Map<string, BookMeta>,
-): Map<string, T> {
-  const index = new Map<string, T>();
-  for (const entry of entries) {
-    const edition = powerEntryEdition(entry, bookMetaMap);
-    if (!edition) continue;
-    const key = editionKey(edition, entry);
-    const current = index.get(key);
-    const { coreBook } = EDITIONS[edition];
-    if (!current || compareCounterparts(entry, current, coreBook) < 0) {
-      index.set(key, entry);
-    }
-  }
-  return index;
-}
-
-/** The preferred candidate of one edition, with the counterpart tie-breaker. */
-export function preferredEditionEntry<T extends EditionEntry>(
-  candidates: T[],
-  edition: PowerEdition,
-  bookMetaMap: Map<string, BookMeta>,
-): T | undefined {
-  const { coreBook } = EDITIONS[edition];
-  return candidates
-    .filter((entry) => powerEntryEdition(entry, bookMetaMap) === edition)
-    .sort((a, b) => compareCounterparts(a, b, coreBook))[0];
-}
-
-/** The same entry in the other edition, from an `indexPowerEditions` index. */
-export function findEditionCounterpart<T extends EditionEntry>(
-  entry: T,
-  currentEdition: PowerEdition,
-  editionIndex: Map<string, T>,
-  hrefOf: (other: T) => string,
-): ArticleEditionCounterpart | undefined {
-  const edition = EDITIONS[currentEdition].other;
-  const other = editionIndex.get(editionKey(edition, entry));
-  if (!other) return undefined;
-  return { edition, label: EDITIONS[edition].label, href: hrefOf(other) };
-}
-
 /** Root-relative route of a system article; pass through `url()`. */
 export function getArticleHref(
   article: Pick<ArticleEntry, "id" | "system">,
@@ -179,30 +71,43 @@ export function getArticleHref(
   );
 }
 
+/**
+ * Edition data for every Power article that has an edition, keyed "system:id".
+ * Articles pair across editions by canonical id.
+ */
+export function buildArticleEditionCounterparts(
+  articles: Iterable<ArticleEntry>,
+  bookMetaMap: Map<string, BookMeta>,
+): Map<string, EditionInfo> {
+  const systemArticles = Array.from(articles).filter(
+    (article): article is ArticleEntry & { system: string } =>
+      article.system !== undefined,
+  );
+  return buildEditionInfo(systemArticles, bookMetaMap, {
+    hrefOf: getArticleHref,
+  });
+}
+
 function articleEditionProps(
   article: ArticleEntry,
-  editionIndex: Map<string, ArticleEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  editions: Map<string, EditionInfo>,
 ): ArticleEditionProps {
-  const articleEdition = powerEntryEdition(article, bookMetaMap);
-  if (!articleEdition) return {};
-  const counterpart = findEditionCounterpart(
-    article,
-    articleEdition,
-    editionIndex,
-    getArticleHref,
-  );
-  return counterpart ? { articleEdition, counterpart } : {};
+  const info = article.system
+    ? editions.get(systemIdKey(article.system, article.id))
+    : undefined;
+  return info?.counterpart
+    ? { articleEdition: info.currentEdition, counterpart: info.counterpart }
+    : {};
 }
 
 function buildArticlePath(
   article: ArticleEntry,
   collEntries: Map<string, any>,
   bookMetaMap: Map<string, BookMeta>,
-  editionIndex: Map<string, ArticleEntry>,
+  editions: Map<string, EditionInfo>,
 ): ArticlePath {
   const collEntry = requireArticleEntry(article, collEntries);
-  const editionProps = articleEditionProps(article, editionIndex, bookMetaMap);
+  const editionProps = articleEditionProps(article, editions);
   return {
     params: articleParams(article),
     props: {
@@ -222,8 +127,8 @@ export function buildArticlePaths(
   bookMetaMap: Map<string, BookMeta>,
 ): ArticlePath[] {
   const all = Array.from(articles);
-  const editionIndex = indexPowerEditions(all, bookMetaMap);
+  const editions = buildArticleEditionCounterparts(all, bookMetaMap);
   return all.map((article) =>
-    buildArticlePath(article, collEntries, bookMetaMap, editionIndex),
+    buildArticlePath(article, collEntries, bookMetaMap, editions),
   );
 }

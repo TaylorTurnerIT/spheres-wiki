@@ -230,6 +230,7 @@ export type ClassTraitEntry = BaseEntry & {
   type: "class-trait";
   system: string;
   className: string;
+  canonicalClassName?: string;
   featureId: string;
   requires?: string;
 };
@@ -243,6 +244,7 @@ export type ArchetypeEntry = BaseEntry & {
   type: "archetype";
   system: string;
   className: string;
+  canonicalClassName?: string;
   spheres?: string[];
 };
 

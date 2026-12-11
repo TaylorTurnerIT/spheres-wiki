@@ -298,6 +298,10 @@ Every archetype has a standalone detail page at `/{system}/classes/{class}/{arch
 - V90. Full-text search applies native system/type/sphere/tag filters before paging; all matching handles remain reachable, totals cover full match set, detail fetch/render batches ≤40. Native facet values ! equal result metadata; ArticlePage uses canonical `article` type.
 - V91. Shared sphere artwork ! use `SphereIcon.astro`: build-optimized assets for 90px badges at 2x, explicit dimensions, native lazy loading except page heading; preserve framing/transparency in all themes. SVG sprite ⊥ raster `<image>`; search templates inert until mounted. Full template inventory ≤80 image URLs, ≤700,000 bytes total, ≤20,000 bytes per image. Build samples home, system indexes + one route per HTML-budget class; rejects missing/nonlocal sources, eager list images, missing dimensions.
 
+- V92. Primary `/search/`, header quick-search, and the main Pagefind index stay strictly Spheres-only. Staged non-Spheres sibling-system partner mini-wikis (parked in #170) use isolated navigation and an isolated search index; their entries ⊥ enter the primary manifest, index, or filters.
+- V93. Edition pairing has one home, `src/lib/editionCounterparts.ts`. A Power entry pairs with the other edition by `canonicalId ?? id`, scoped by its canonical parent (sphere for talents, class for class traits and archetypes) so entries in different parents ⊥ cross-pair. Every Power detail route (article, magic item, sphere, talent, feat, class, class trait, archetype) shows `EditionSwitcher.astro` when a counterpart route exists, and its `cacheKey` includes the counterpart href.
+- V94. A non-commercial community book (no `buyUrl` and no `price`) ! visible in `/preferences/` publishers and source callouts; ⊥ appear on `/store/`, the home StoreBar, or New Arrivals (`isStoreBook`). Such a book has a `(Community)` publisher and may keep the `1970-01-01` placeholder date (§P).
+
 ---
 
 
@@ -504,6 +508,9 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T132 | x | Fix raw Wikidot tables (#40), split GFM tables (#21), leftover Wikidot markup (`//`, `^^`, `__`, `[[[`), and enforce body-markup guardrails in `scripts/validate.mjs` | V34,I.build |
 | T133 | x | Fix deferred tab race (#42), bounded tag-detail chunking (#18), non-2xx lazy-fetch handling/retry (#23), mobile source-title wrapping (#43), Might banner glow (#19), store eyebrow headings (#20), base-path 404 page (#48), Astro concurrency/incrementalBuild conflict (#54), and doc reconciliation (#50) | V25,V77,V81,I.pages,I.build |
 | T134 | x | Magic item entry type, `/magic-items/` catalog, detail pages, rules-article item lists, search/tag wiring, and 1,116 live magic items migrated across Ultimate, Original, Might, and shared supplements (Wave 1, Wave 2A, Wave 2B) | V65,V69,V74,V89,I.content,I.pages |
+| T135 | x | Phase 1 of the Wikidot coverage and multi-edition roadmap: shared `editionCounterparts.ts` pairing; `EditionSwitcher` on sphere, talent, feat, class, class-trait, and archetype routes (2-edition `counterpart` or ordered `options`); Original `using-spheres-of-power` and `how-to-build-spherecaster` guides paired with the Ultimate guides, with edition-aware links on `/power/` and the sidebar; `spheres-of-power-wiki` made a visible community publisher that stays off the store | V93,V94,V85,I.pages |
+| T136 | . | Parked (#169): interactive build browser and user build uploads | I.pages |
+| T137 | . | Parked (#170): partner mini-wikis for staged sibling systems, with Spheres-only primary search (V92) | V92,I.pages |
 
 **Recommended build order:**
 Audit remediation batch: T113→T114→T115→T116→T117→T118→T119→T120→T121→T122→T123→T124. The legacy content-parity backlog below remains independent and is not silently marked complete by this audit batch.

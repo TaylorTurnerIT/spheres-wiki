@@ -1,9 +1,14 @@
 ---
 import { SYSTEMS } from '@/config/site';
+import { editionLinks } from '@/lib/systems';
 import { url } from '@/lib/url';
 import { Image } from 'astro:assets';
 import ddsLogo from '@/assets/publisher-logos/drop-dead-studios.webp';
 import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp';
+
+const spherecasterGuide = SYSTEMS.power.guides.find(
+  (guide) => guide.href === '/power/how-to-build-spherecaster/',
+)!;
 ---
 <aside
   class="sidebar"
@@ -71,11 +76,13 @@ import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp'
             {sys.sidebarLabel ?? sys.label}
           </a>
           <div class="sidebar-links">
-            {sys.guides.map((guide) => (
-              <a href={url(guide.href)} data-astro-prefetch="hover" class={sys.cssKey}>
-                {guide.sidebarLabel ?? guide.title}
-              </a>
-            ))}
+            {sys.guides.flatMap((guide) =>
+              editionLinks(guide).map((link) => (
+                <a href={url(link.href)} data-astro-prefetch="hover" class={sys.cssKey} data-provenance={link.provenance}>
+                  {guide.sidebarLabel ?? guide.title}
+                </a>
+              )),
+            )}
           </div>
         </div>
       </>
@@ -86,7 +93,9 @@ import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp'
     <div class="sidebar-section">
       <div class="sidebar-heading nav">Quick Links</div>
       <div class="sidebar-links">
-        <a href={url("/power/how-to-build-spherecaster/")} data-astro-prefetch="hover">How to Build a Spherecaster</a>
+        {editionLinks(spherecasterGuide).map((link) => (
+          <a href={url(link.href)} data-astro-prefetch="hover" data-provenance={link.provenance}>How to Build a Spherecaster</a>
+        ))}
         <a href={url("/community-resources/")} data-astro-prefetch="hover">Community Resources</a>
       </div>
     </div>

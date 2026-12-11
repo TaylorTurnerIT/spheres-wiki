@@ -8,7 +8,7 @@ import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import MobileToc from "@/components/MobileToc.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
-import type { ArticleEditionCounterpart } from "@/lib/articleRoutes";
+import type { EditionCounterpart } from "@/lib/editionCounterparts";
 import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
@@ -21,7 +21,7 @@ interface Props {
   article: ArticleEntry;
   book?: BookMeta;
   articleEdition?: PowerEdition;
-  counterpart?: ArticleEditionCounterpart;
+  counterpart?: EditionCounterpart;
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;

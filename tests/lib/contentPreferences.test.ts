@@ -39,6 +39,30 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     document.body.innerHTML = "";
   });
 
+  it("classifies the community wiki book as its own original-edition publisher", () => {
+    const wiki = loadBook("spheres-of-power-wiki");
+    expect(wiki.publisher).toBe("Spheres of Power Wiki (Community)");
+    expect(classifyBookProvenance(wiki)).toBe(
+      "pub:spheres-of-power-wiki-community edition:original",
+    );
+    expect(classifyEntryProvenance(wiki, undefined, "power")).toBe(
+      "pub:spheres-of-power-wiki-community edition:original",
+    );
+    expect(classifyEntryProvenance(wiki, undefined, "might")).toBe(
+      "pub:spheres-of-power-wiki-community",
+    );
+    expect(
+      isEntryVisibleForPreferences(
+        "power",
+        "pub:spheres-of-power-wiki-community edition:original",
+        {
+          ...buildDefaultPreferences(),
+          hiddenPublishers: ["spheres-of-power-wiki-community"],
+        },
+      ),
+    ).toBe(false);
+  });
+
   it("classifies real books into neutral pub:<slug>, april-fools, edition:*, and core tokens", () => {
     const usop = loadBook("ultimate-spheres-of-power");
     expect(classifyBookProvenance(usop)).toBe(

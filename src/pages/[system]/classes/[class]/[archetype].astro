@@ -19,6 +19,14 @@ import {
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
+import {
+  ARCHETYPE_PAIRING,
+  buildEditionInfo,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+} from '@/lib/editionCounterparts';
+import EditionSwitcher from '@/components/EditionSwitcher.astro';
 import { classTraitDetailPath } from '@/lib/classAttachments';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
@@ -38,6 +46,7 @@ interface Props {
   sourceBook: BookMeta | undefined;
   tagMap: Map<string, import('@/lib/types').TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
 }
 
 // fallow-ignore-next-line complexity
@@ -90,6 +99,14 @@ export async function getStaticPaths() {
   const classIndex = buildSystemIdIndex(classMap.values());
 
   const paths = [];
+  const hasClass = (archetype: ArchetypeEntry) =>
+    classIndex.has(systemIdKey(archetype.system, archetype.className)) ||
+    classIndex.has(systemIdKey('pf1e', archetype.className));
+  const editions = buildEditionInfo(
+    [...archetypeMap.values()].filter(hasClass),
+    bookMetaMap,
+    ARCHETYPE_PAIRING,
+  );
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, archetype] of archetypeMap) {
@@ -174,7 +191,11 @@ export async function getStaticPaths() {
         ...associatedTraits.map(t => associatedTraitsColl.get(t.id)?.digest),
         ...associatedFeats.map(f => associatedFeatsColl.get(f.id)?.digest),
       ].filter(Boolean);
-      const cacheKey = digests.length > 0 ? digests.join(":") : undefined;
+      const edition = getEditionInfo(editions, archetype);
+      const { cacheKey } = editionCacheKey(
+        { digest: digests.length > 0 ? digests.join(":") : undefined },
+        edition?.counterpart,
+      );
 
       paths.push({
         params: { system, class: cls.id, archetype: archetype.id },
@@ -191,6 +212,7 @@ export async function getStaticPaths() {
           sourceBook: bookMetaMap.get(archetype.sourceBook),
           tagMap,
           bookMetaMap,
+          edition,
         },
         ...(cacheKey ? { cacheKey } : {}),
       });
@@ -214,6 +236,7 @@ const {
   sourceBook,
   tagMap,
   bookMetaMap,
+  edition,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
@@ -353,6 +376,9 @@ const archetypeEdition = resolveEffectivePowerEdition(
         searchFilter={searchFilter}
         provenance={archetypeProvenance}
       />
+      {edition?.counterpart && (
+        <EditionSwitcher current={edition.currentEdition} counterpart={edition.counterpart} label="Archetype edition" />
+      )}
       <hr class="page-title-rule" />
 
       {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}
