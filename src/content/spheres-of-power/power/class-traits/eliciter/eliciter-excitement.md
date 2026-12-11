@@ -1,0 +1,14 @@
+---
+id: "eliciter-excitement"
+name: "Excitement"
+tags: []
+featureId: "eliciter-emotions"
+---
+
+**Minor: Touch of Zeal (Su):** You may touch a willing creature as a standard action, flooding it with a passion for the moment and the world around it. The target gains one 5-ft. increase to its movement speed per 2 eliciter levels (minimum of 5 ft.). In addition, the target gains a dodge bonus to AC and Reflex saves and a competence bonus to Acrobatics and Fly checks equal to 1 + 1 per 4 eliciter levels. These bonuses last for 1 round. You can use this ability a number of times per day equal to 3 + your Charisma modifier.
+
+**Lesser: Vim and Vigor:** The effects of your touch of zeal ability last for 2 rounds instead of 1.
+
+**Greater: Instill Alacrity (Su):** You may target an ally within 30 ft. as a swift action to grant them an immediate attack at their full BAB. You may use this ability once per day at 8th level, plus 1 extra time per day for every 4 eliciter levels you possess beyond 8th.
+
+**Master: Unbridled:** The effects of your touch of zeal ability last for 3 rounds instead of 2.
