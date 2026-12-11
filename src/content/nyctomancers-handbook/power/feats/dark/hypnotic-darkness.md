@@ -1,0 +1,11 @@
+---
+id: "hypnotic-darkness"
+name: "Hypnotic Darkness"
+sphere: dark
+tags: []
+tier: feat
+---
+
+**Prerequisites:** Dark sphere, Mind sphere, Looming Darkness.
+
+**Benefit:** Those within your darkness are particularly vulnerable to your charms and suggestions. Your areas of darkness and blot are always treated as if imbued with Looming Darkness when you use the Confusion, Fascinate, Fear, or Sleep Mind talents.
