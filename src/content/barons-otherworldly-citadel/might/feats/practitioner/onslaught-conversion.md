@@ -4,7 +4,6 @@ name: Onslaught Conversion
 tags:
   - combat
   - practitioner
-  - sm
 tier: feat
 summary: "Spend a move action to make a single attack at a -5 penalty if you miss all attacks made as an attack action."
 ---

@@ -2,7 +2,7 @@
 id: "hold-on-hope"
 name: "Hold on Hope"
 tier: advanced
-tags: ["sm", "word"]
+tags: ["word"]
 ---
 
 **Prerequisites:** Fate sphere

@@ -2,7 +2,7 @@
 id: "manifestation"
 name: "Manifestation"
 tier: advanced
-tags: ["companion"]
+tags: []
 ---
 **Prerequisites:** Mana sphere (Gift Of Knowledge, Limited Manifestation), at least 3 other spheres known, caster level 20th.
 

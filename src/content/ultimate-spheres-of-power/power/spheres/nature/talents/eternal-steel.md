@@ -2,7 +2,7 @@
 id: "eternal-steel"
 name: "Eternal Steel"
 tier: advanced
-tags: ["geomancing", "metal-and-plant"]
+tags: ["geomancing", "metal", "plant"]
 ---
 
 **Prerequisites:** Nature sphere (metal) package, (plant) package, Living Steel (advanced), caster level 8th.

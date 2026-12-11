@@ -3,7 +3,6 @@ id: unnatural-company
 name: Unnatural Company
 tags:
   - drawback
-  - sm
 tier: feat
 summary: "Ignore spellcasters and magically affected creatures as observers for Coy Caster and gain MSB against other spellcasters' sphere abilities while observed."
 ---

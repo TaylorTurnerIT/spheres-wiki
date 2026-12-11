@@ -4,7 +4,6 @@ name: Long-Range Mapping
 tags:
   - champion
   - plan
-  - sm
 tier: feat
 summary: "Reveal a plan to treat yourself as one step more familiar with a target or location when using familiarity-based magic."
 ---

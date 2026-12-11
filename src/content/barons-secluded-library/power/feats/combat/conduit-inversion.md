@@ -3,7 +3,6 @@ id: conduit-inversion
 name: Conduit Inversion
 tags:
   - combat
-  - sm
 tier: feat
 summary: "Redirect non-damaging effects from a magic sphere effect or attack targeting an attended item onto the attending creature."
 ---

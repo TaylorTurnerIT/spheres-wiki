@@ -2,7 +2,7 @@
 id: "stability-bottleneck"
 name: "Stability Bottleneck"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Protection sphere (Spell Selectivity, Spell Ward (aegis, ward)), caster level 10th

@@ -2,7 +2,6 @@
 id: entranced-in-unreality
 name: Entranced in Unreality
 tags:
-  - sm
   - surreal
 tier: feat
 summary: "Gain extra shadow points based on your minor and greater severances."

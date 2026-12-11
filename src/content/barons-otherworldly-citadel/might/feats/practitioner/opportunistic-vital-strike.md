@@ -4,7 +4,6 @@ name: Opportunistic Vital Strike
 tags:
   - combat
   - practitioner
-  - sm
 tier: feat
 summary: "Apply Vital Strike to an attack of opportunity once per round, and attempt a free combat maneuver on a critical hit."
 ---

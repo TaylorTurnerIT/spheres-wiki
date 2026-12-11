@@ -2,7 +2,7 @@
 id: "create-demiplane"
 name: "Create Demiplane"
 tier: advanced
-tags: ["all", "utility"]
+tags: ["utility"]
 ---
 
 **Prerequisites:** Warp sphere (Extradimensional Room (space)), Creation sphere (Expanded Materials (material)), caster level 15th.

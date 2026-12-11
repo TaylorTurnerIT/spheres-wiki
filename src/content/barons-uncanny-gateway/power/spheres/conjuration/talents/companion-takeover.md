@@ -2,7 +2,7 @@
 id: "companion-takeover"
 name: "Companion Takeover"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Conjuration Sphere (Channel Companion (advanced)), Death Sphere (Project Spirit)

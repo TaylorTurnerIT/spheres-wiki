@@ -4,7 +4,6 @@ name: Amplifying Adjustment
 sphere: mana
 tags:
   - champion
-  - sm
 tier: feat
 summary: "Apply an (amp) talent as part of the same action when applying a (hack) talent to a magic effect or item."
 ---

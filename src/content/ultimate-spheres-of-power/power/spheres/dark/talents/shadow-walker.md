@@ -2,7 +2,7 @@
 id: "shadow-walker"
 name: "Shadow Walker"
 tier: advanced
-tags: ["meld", "mythic"]
+tags: ["meld"]
 ---
 
 **Prerequisites:** Dark sphere (Step Through Darkness (meld)), caster level 10th.

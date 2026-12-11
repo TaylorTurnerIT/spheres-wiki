@@ -3,7 +3,6 @@ id: able-aiming
 name: Able Aiming
 tags:
   - combat
-  - sm
 tier: feat
 summary: "Ignore Deadly Aim or Piranha Strike's attack penalty on your first attack each turn."
 ---

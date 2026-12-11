@@ -2,7 +2,7 @@
 id: "hounding-sphere"
 name: "Hounding Sphere"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Sphere), caster level 10th

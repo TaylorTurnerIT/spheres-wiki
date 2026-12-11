@@ -2,7 +2,7 @@
 id: "assurance-of-the-future"
 name: "Assurance of the Future"
 tier: advanced
-tags: ["sm"]
+tags: []
 ---
 
 **Prerequisites:** Divination Sphere (Divine Future)

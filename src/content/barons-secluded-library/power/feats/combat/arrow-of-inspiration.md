@@ -3,7 +3,6 @@ id: arrow-of-inspiration
 name: Arrow of Inspiration
 tags:
   - combat
-  - sm
 tier: feat
 summary: "After hitting a smited creature, project your class-feature auras from that creature's space until your next turn."
 ---

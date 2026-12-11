@@ -3,7 +3,6 @@ id: admixture-efficiency
 name: Admixture Efficiency
 tags:
   - admixture
-  - sm
 tier: feat
 summary: "Remove the extra spell point cost for applying non-Destruction sphere effects through Admixture feats."
 ---

@@ -3,7 +3,7 @@ id: "wise-to-the-fates"
 name: "Wise to the Fates"
 sphere: fate
 dualSphere: divination
-tags: ["sm"]
+tags: []
 tier: feat
 summary: "End a sense talent on yourself instead of a motif when discharging a motif talent."
 ---
