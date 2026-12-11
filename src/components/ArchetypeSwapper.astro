@@ -105,7 +105,10 @@ function syncArchetypeUrlParam(values: string[], replace = false): void {
     urlParams.delete('archetypes');
   }
   const query = urlParams.toString();
-  const newUrl = window.location.pathname + (query ? '?' + query : '');
+  const newUrl =
+    window.location.pathname +
+    (query ? '?' + query : '') +
+    window.location.hash;
   const state = Object.assign({}, window.history.state, { path: newUrl });
   if (replace) {
     window.history.replaceState(state, '', newUrl);
@@ -704,7 +707,12 @@ document.addEventListener('astro:page-load', () => {
       const activeIds = requestedIds.filter((id) =>
         Object.prototype.hasOwnProperty.call(activeTomSelect.options, id),
       );
-      if (activeIds.length > 0) {
+      if (activeIds.length > 0 && activeIds.length < requestedIds.length) {
+        activeTomSelect.setValue(activeIds, true);
+        syncArchetypeUrlParam(activeIds, true);
+        updateArchetypes(activeIds);
+        syncOptionCompatibility(activeIds);
+      } else if (activeIds.length > 0) {
         activeTomSelect.setValue(activeIds);
       } else if (requestedIds.length > 0) {
         syncArchetypeUrlParam([], true);
