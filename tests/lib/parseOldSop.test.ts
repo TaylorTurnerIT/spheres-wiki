@@ -1,3 +1,7 @@
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildRepoLinkResolver,
@@ -306,5 +310,95 @@ describe("parse-old-sop converter", () => {
     expect(body).toContain("and Sphere Bestiary.");
     expect(body).not.toContain("[Sphere Bestiary](");
     expect(parsed.unmappedLinks).toEqual(["Sphere Bestiary"]);
+  });
+
+  it("writes zero files under --write when any sphere has an unexpected skipped section or conflicting explicit citation", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "parse-old-sop-"));
+    try {
+      const archiveDir = path.join(tmpRoot, "archive");
+      const outUnexpected = path.join(tmpRoot, "out-unexpected");
+      const outConflict = path.join(tmpRoot, "out-conflict");
+      fs.mkdirSync(archiveDir, { recursive: true });
+      fs.mkdirSync(outUnexpected, { recursive: true });
+      fs.mkdirSync(outConflict, { recursive: true });
+
+      const validAlteration = [
+        "title:Old Alteration",
+        "Intro.",
+        "",
+        "+* Shapeshift [Core]",
+        "Base shapeshift.",
+      ].join("\n");
+      const badBlood = [
+        "title:Old Blood",
+        "Intro.",
+        "",
+        "+* Blood Control",
+        "Base blood.",
+        "",
+        "+* Unexpected Rules Heading",
+        "Must fail before writing any sphere.",
+      ].join("\n");
+      const conflictDark = [
+        "title:Old Dark",
+        "Intro.",
+        "",
+        "+* Darkness [Core]",
+        "Base darkness.",
+        "",
+        "+* Blot Talents",
+        "++++* Conflict Talent (blot) [Core]",
+        "Body.",
+        "",
+        "+* Shadow Talents",
+        "++++* Conflict Talent (shadow) [Apoc]",
+        "Body.",
+      ].join("\n");
+
+      fs.writeFileSync(
+        path.join(archiveDir, "old-alteration.txt"),
+        validAlteration,
+      );
+      fs.writeFileSync(path.join(archiveDir, "old-blood.txt"), badBlood);
+      fs.writeFileSync(path.join(archiveDir, "old-dark.txt"), conflictDark);
+
+      const scriptPath = path.resolve("scripts/parse-old-sop.mjs");
+
+      const unexpectedRes = spawnSync(
+        process.execPath,
+        [
+          scriptPath,
+          "--write",
+          "--archive",
+          archiveDir,
+          "--out",
+          outUnexpected,
+          "alteration",
+          "blood",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(unexpectedRes.status).not.toBe(0);
+      expect(fs.readdirSync(outUnexpected)).toEqual([]);
+
+      const conflictRes = spawnSync(
+        process.execPath,
+        [
+          scriptPath,
+          "--write",
+          "--archive",
+          archiveDir,
+          "--out",
+          outConflict,
+          "alteration",
+          "dark",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(conflictRes.status).not.toBe(0);
+      expect(fs.readdirSync(outConflict)).toEqual([]);
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 });

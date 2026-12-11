@@ -760,4 +760,92 @@ describe("entryDatabase — real content lookup", () => {
       'href="/spheres-wiki/power/alteration/size-change/"',
     );
   });
+
+  it("handles unscoped same-name lookups with edition context across systems without misrouting shared, Might, or Guile entries", () => {
+    // Bully exists in Original Power, Ultimate Power, and Guile
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Bully",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/alteration-sop/bully-tssh/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Bully",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "ultimate",
+      ),
+    ).toBe("/spheres-wiki/power/alteration/bully/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Bully",
+        "/spheres-wiki/",
+        "guile",
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/guile/bluster/bully/");
+
+    // Unscoped Power sphere prefers Original over Ultimate under edition: "original"
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Alteration",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/power/alteration-sop/");
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Alteration",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "ultimate",
+      ),
+    ).toBe("/spheres-wiki/power/alteration/");
+
+    // Unscoped Might and Guile entries are unaffected by edition: "original"
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Alchemy",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/might/alchemy/");
+    expect(
+      getEntryUrlByName(
+        "sphere",
+        "Bluster",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/guile/bluster/");
+    expect(
+      getEntryUrlByName(
+        "talent",
+        "Aligned Liquid",
+        "/spheres-wiki/",
+        undefined,
+        undefined,
+        "original",
+      ),
+    ).toBe("/spheres-wiki/might/alchemy/aligned-liquid/");
+  });
 });
