@@ -532,8 +532,230 @@ describe("parse-old-sop converter", () => {
       );
       expect(conflictRes.status).not.toBe(0);
       expect(fs.readdirSync(outConflict)).toEqual([]);
+
+      const outUnknownKey = path.join(tmpRoot, "out-unknown-key");
+      fs.mkdirSync(outUnknownKey, { recursive: true });
+      const unknownKeyLight = [
+        "title:Old Light",
+        "Intro.",
+        "",
+        "+* Glow [Core]",
+        "Base glow.",
+        "",
+        "+* Light Sphere Talents",
+        "++++* Mystery Glow [MysteryHB]",
+        "Mystery glow body.",
+      ].join("\n");
+      fs.writeFileSync(path.join(archiveDir, "old-light.txt"), unknownKeyLight);
+
+      const unknownKeyRes = spawnSync(
+        process.execPath,
+        [
+          scriptPath,
+          "--write",
+          "--archive",
+          archiveDir,
+          "--out",
+          outUnknownKey,
+          "alteration",
+          "light",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(unknownKeyRes.status).not.toBe(0);
+      expect(unknownKeyRes.stderr).toContain("unmapped source key");
+      expect(fs.readdirSync(outUnknownKey)).toEqual([]);
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
+  });
+
+  it("extracts (requires ...) heading parens cleanly without corrupting titles or dropping requirement text", () => {
+    expect(
+      parseOldSopHeading(
+        "##000000|Air Ball (air, spirit) (requires air) [Apoc]##",
+      ),
+    ).toEqual({
+      name: "Air Ball",
+      id: "air-ball",
+      sourceKey: "Apoc",
+      tags: ["air", "spirit"],
+      headingRequires: ["requires air"],
+    });
+
+    expect(
+      parseOldSopHeading(
+        "##000000|Foundation (earth, spirit) (requires dirt, sand, or stone) [Apoc]##",
+      ),
+    ).toEqual({
+      name: "Foundation",
+      id: "foundation",
+      sourceKey: "Apoc",
+      tags: ["earth", "spirit"],
+      headingRequires: ["requires dirt, sand, or stone"],
+    });
+
+    const rawNature = [
+      "title:Old Nature",
+      "You command the terrain.",
+      "",
+      "+* Geomancing [Core]",
+      "Base geomancing.",
+      "",
+      "++* Air [Apoc]",
+      "Air package text.",
+      "",
+      "++* Spirit [Core]",
+      "Spirit talent overview.",
+      "",
+      "+* Air Talents",
+      "++++* ##000000|Absorbing Inhalation (air, spirit)##",
+      "Inhale clouds.",
+      "",
+      "++++* ##000000|Air Ball (air, spirit) (requires air) [Apoc]##",
+      "Create a rideable sphere of air.",
+      "",
+      "+* Plantlife Talents",
+      "++++* ##000000|Plantlord (plantlife) [Apoc]##",
+      "Larger branches.",
+      "",
+      "+* Spirit Talents",
+      "++++* ##000000|Absorbing Inhalation (air, spirit) [Apoc]##",
+      "Inhale clouds.",
+    ].join("\n");
+
+    const parsed = parseOldSopSphere(rawNature, OLD_SPHERE_CONFIGS.nature);
+    expect(parsed.unknownSourceKeys).toEqual([]);
+    expect(parsed.flagged).toEqual([]);
+    expect(parsed.baseTalents[0].body).toContain("### Air");
+    expect(parsed.baseTalents[0].body).not.toContain("[Apoc]");
+    expect(parsed.sphereEntry.body).toContain(
+      "## Spirit\n\nSpirit talent overview.",
+    );
+
+    const airBall = parsed.basicTalents.find((t) => t.id === "air-ball");
+    expect(airBall).toMatchObject({
+      name: "Air Ball",
+      bookSlug: "spheres-apocrypha-nature-package-air",
+      tags: ["air", "spirit"],
+    });
+    expect(airBall?.body).toBe(
+      "*Requires air.*\n\nCreate a rideable sphere of air.",
+    );
+
+    const inhaling = parsed.basicTalents.find(
+      (t) => t.id === "absorbing-inhalation",
+    );
+    expect(inhaling?.bookSlug).toBe("spheres-apocrypha-nature-package-air");
+
+    const plantlord = parsed.basicTalents.find((t) => t.id === "plantlord");
+    expect(plantlord?.tags).toEqual(["plant"]);
+    expect(plantlord?.bookSlug).toBe(
+      "spheres-apocrypha-nature-talents-metal-plant-water",
+    );
+  });
+
+  it("routes [Abj. HB], [3PP], and mixed-edition books cleanly and unwraps linked section headings", () => {
+    const rawProtection = [
+      "title:Old Protection",
+      "Preserve allies.",
+      "",
+      "+* Ward [Core]",
+      "Base ward.",
+      "",
+      "+* Aegis [Core]",
+      "Base aegis.",
+      "",
+      "+* Aegis Talents",
+      "++++* ##000000|Ablating (aegis)## [Abj. HB]",
+      "Ablating body.",
+      "",
+      "++++* ##000000|Resistance (aegis) [Core]##",
+      "Resistance body.",
+    ].join("\n");
+
+    const prot = parseOldSopSphere(
+      rawProtection,
+      OLD_SPHERE_CONFIGS.protection,
+    );
+    expect(prot.unknownSourceKeys).toEqual([]);
+    const ablating = prot.basicTalents.find((t) => t.id === "ablating");
+    expect(ablating?.bookSlug).toBe("abjurers-handbook");
+    expect(renderTalentMarkdown(ablating)).toContain('edition: "original"');
+    expect(prot.basicTalents.map((t) => t.id)).toContain(
+      "resistance-protection",
+    );
+
+    const rawTelekinesis = [
+      "title:Old Telekinesis",
+      "Move objects.",
+      "",
+      "+* Telekinesis [Core]",
+      "Base telekinesis.",
+      "",
+      "+* Telekinesis Talents",
+      "++++* Mindtalons [3PP]",
+      "^^Source: [[[City of 7 Seraphs]]]^^",
+      "Generate telekinetic claws.",
+      "",
+      "+* [http://spheresofpower.wikidot.com/old-protokinesis-feats Old Protokinesis Feats]",
+      "Link to protokinesis feats.",
+    ].join("\n");
+
+    const tk = parseOldSopSphere(
+      rawTelekinesis,
+      OLD_SPHERE_CONFIGS.telekinesis,
+    );
+    expect(tk.unknownSourceKeys).toEqual([]);
+    expect(tk.unexpectedSections).toEqual([]);
+    const mindtalons = tk.basicTalents.find((t) => t.id === "mindtalons");
+    expect(mindtalons?.bookSlug).toBe("city-of-seven-seraphs");
+    expect(mindtalons?.body).toBe("Generate telekinetic claws.");
+
+    const rawMind = [
+      "title:Old Mind",
+      "Alter minds. Additional note.",
+      "",
+      "||~ Col A ||~ Col B ||~ Col C ||~ Col D ||~ Col E ||",
+      "|| 1 || 2 || 3 || 4 || 5 ||",
+      "",
+      "+* Charm [Core]",
+      "Base charm.",
+      "",
+      "+* Cognition [Apoc]",
+      "Cognition overview.",
+      "",
+      "+* Mind Talents",
+      "++++* Share Cognition [Apoc]",
+      "Share cognition body.",
+      "",
+      "+* [*http://spheresofpower.wikidot.com/old-advanced-talents#advanced-mind-talents Old Advanced Mind Talents]",
+      "Preamble skipped.",
+      "",
+      "++++* Epiphany (Cognition) [Apoc]",
+      "Epiphany body.",
+    ].join("\n");
+
+    const mind = parseOldSopSphere(rawMind, OLD_SPHERE_CONFIGS.mind);
+    expect(mind.unknownSourceKeys).toEqual([]);
+    expect(mind.unexpectedSections).toEqual([]);
+    expect(mind.sphereEntry.body).toContain(
+      "## Cognition\n\nCognition overview.",
+    );
+    expect(mind.sphereEntry.body).not.toContain("[Apoc]");
+    expect(mind.sphereEntry.body).toContain(
+      "| Col A | Col B | Col C | Col D | Col E |\n| --- | --- | --- | --- | --- |\n| 1 | 2 | 3 | 4 | 5 |",
+    );
+    expect(mind.advancedTalents).toHaveLength(1);
+    expect(mind.advancedTalents[0]).toMatchObject({
+      id: "epiphany-sop",
+      bookSlug: "spheres-apocrypha-cognition-talents",
+    });
+    expect(renderTalentMarkdown(mind.advancedTalents[0])).toContain(
+      'edition: "original"',
+    );
+    expect(renderTalentMarkdown(mind.basicTalents[0])).toContain(
+      'edition: "original"',
+    );
   });
 });
