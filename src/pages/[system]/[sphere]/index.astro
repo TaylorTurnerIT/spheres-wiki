@@ -202,6 +202,12 @@ type RenderedOverviewItem =
       provenance?: string;
     };
 
+const sphereEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  sphere.edition,
+  sphere.system,
+);
+
 const rawSegments = mainCollEntry ? splitBodyOnMarkers(mainCollEntry.body) : [];
 const [
   markdownHtmlList,
@@ -211,7 +217,9 @@ const [
 ] = await Promise.all([
   Promise.all(
     rawSegments.map(async (seg) =>
-      seg.type === 'markdown' ? await renderMarkdownFragment(seg.text) : '',
+      seg.type === 'markdown'
+        ? await renderMarkdownFragment(seg.text, { edition: sphereEdition })
+        : '',
     ),
   ),
   Promise.all([...talentCollEntries].map(async ([id, entry]) => {
@@ -242,12 +250,6 @@ const drawbackContentMap = new Map(drawbackRenderedList);
 const overviewItems: RenderedOverviewItem[] = [];
 const orderedBase: typeof base = [];
 const baseSet = new Set(base.map(t => t.id));
-
-const sphereEdition = resolveEffectivePowerEdition(
-  sourceBook,
-  sphere.edition,
-  sphere.system,
-);
 
 for (let i = 0; i < rawSegments.length; i += 1) {
   const seg = rawSegments[i];
