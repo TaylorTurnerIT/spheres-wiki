@@ -1,6 +1,7 @@
 ---
 id: surging-triumph
 name: "Surging Triumph"
+edition: "ultimate"
 tags:
   - aristeia
   - luck
