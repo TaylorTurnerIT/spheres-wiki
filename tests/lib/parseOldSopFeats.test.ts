@@ -676,17 +676,24 @@ describe("parse-old-sop-feats handbook category feats", () => {
     const proxyById = featMapById(proxyParsed.feats);
     expect(getFeat(proxyById, "mystic-choreography")).toMatchObject({
       sphere: "enhancement",
+      bookSlug: "enhancers-handbook",
+      folder: "proxy",
       tags: ["drawback", "proxy"],
     });
     expect(getFeat(proxyById, "suffer-by-proxy")).toMatchObject({
       sphere: "enhancement",
+      bookSlug: "enhancers-handbook",
+      folder: "proxy",
       tags: ["drawback", "proxy"],
     });
-    expect(getFeat(proxyById, "proxy-counterspell").tags).toEqual([
-      "counterspell",
-      "proxy",
-    ]);
-    expect(getFeat(proxyById, "maintain-proxy").tags).toEqual(["proxy"]);
+    expect(getFeat(proxyById, "proxy-counterspell")).toMatchObject({
+      bookSlug: "enhancers-handbook",
+      tags: ["counterspell", "proxy"],
+    });
+    expect(getFeat(proxyById, "maintain-proxy")).toMatchObject({
+      bookSlug: "enhancers-handbook",
+      tags: ["proxy"],
+    });
 
     const surrealRaw = [
       "++++* Shadowstuff Armament (Combat) (Surreal)",

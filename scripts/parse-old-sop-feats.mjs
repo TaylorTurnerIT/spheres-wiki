@@ -145,7 +145,7 @@ export const CATEGORY_FEAT_CONFIGS = {
   },
   proxy: {
     sourceFile: "old-proxy-feats.txt",
-    bookSlug: "diviners-handbook",
+    bookSlug: "enhancers-handbook",
     folder: "proxy",
     baseTags: ["proxy"],
     allowedParenTags: new Set(["proxy", "drawback", "counterspell"]),
