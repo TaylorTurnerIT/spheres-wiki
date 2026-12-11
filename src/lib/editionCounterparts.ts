@@ -357,8 +357,9 @@ function isSupersededByPolished<T extends EditionEntry>(
 }
 
 /**
- * A checker for one entry type: is an Ultimate entry replaced by a Polished
- * rework? Built once per list or page from every entry of that type.
+ * A checker for one entry type: is an Ultimate or edition-neutral Power entry
+ * replaced by a Polished rework? Built once per list or page from every entry
+ * of that type.
  */
 export function supersededByPolishedChecker<T extends EditionEntry>(
   entries: Iterable<T>,

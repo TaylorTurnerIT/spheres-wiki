@@ -14,14 +14,22 @@ import {
   buildArticleMagicItemsIndex,
   getMagicItemsForArticle,
 } from "@/lib/magicItemCategories";
+import { supersededKeysByPolished } from "@/lib/editionCounterparts";
 import type { MagicItemEntry } from "@/lib/types";
 
-type Props = ArticlePath["props"] & { magicItems: MagicItemEntry[] };
+type Props = ArticlePath["props"] & {
+  magicItems: MagicItemEntry[];
+  supersededMagicItems: Set<string>;
+};
 
 export async function getStaticPaths() {
   const { articleMap, bookMetaMap, magicItemMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
   const magicItemsIndex = buildArticleMagicItemsIndex(
+    magicItemMap.values(),
+    bookMetaMap,
+  );
+  const supersededMagicItems = supersededKeysByPolished(
     magicItemMap.values(),
     bookMetaMap,
   );
@@ -32,11 +40,20 @@ export async function getStaticPaths() {
       props: {
         ...path.props,
         magicItems: getMagicItemsForArticle(path.props.article, magicItemsIndex),
+        supersededMagicItems,
       },
     }));
 }
 
-const { article, collEntry, book, edition, supersededByPolished, magicItems } =
+const {
+  article,
+  collEntry,
+  book,
+  edition,
+  supersededByPolished,
+  magicItems,
+  supersededMagicItems,
+} =
   Astro.props as Props;
 const { Content, headings } = await render(collEntry);
 const { bookMetaMap } = await resolveEntries();
@@ -62,6 +79,7 @@ const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
       items={magicItems}
       bookMetaMap={bookMetaMap}
       articleEdition={edition?.currentEdition}
+      supersededKeys={supersededMagicItems}
       takenIds={headings.map((heading) => heading.slug)}
     />
   )}
