@@ -1,6 +1,7 @@
 ---
 id: "technopath-machinists-psionics"
 name: "Machinist's Psionics"
+edition: "ultimate"
 level: 1
 tags: []
 ---

@@ -2,6 +2,7 @@
 id: "technopath"
 name: "Technopath"
 className: symbiat
+edition: "ultimate"
 tags: []
 ---
 
