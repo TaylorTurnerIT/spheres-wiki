@@ -626,10 +626,13 @@ describe("entryDatabase — real content lookup", () => {
     expect(
       getEntryUrl("sphere", "duelist", "/spheres-wiki/", "might", "original"),
     ).toBe("/spheres-wiki/might/duelist/");
-    // Falls back to Ultimate when no Original equivalent exists yet
     expect(
       getEntryUrl("sphere", "fate", "/spheres-wiki/", "power", "original"),
-    ).toBe("/spheres-wiki/power/fate/");
+    ).toBe("/spheres-wiki/power/fate-sop/");
+    // Falls back to Ultimate when no Original equivalent exists
+    expect(
+      getEntryUrl("sphere", "mana", "/spheres-wiki/", "power", "original"),
+    ).toBe("/spheres-wiki/power/mana/");
     // Edition-neutral Power entries resolve cleanly for Original
     expect(
       getEntryUrl(

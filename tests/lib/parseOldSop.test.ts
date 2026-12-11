@@ -265,51 +265,186 @@ describe("parse-old-sop converter", () => {
     ).toBe(true);
   });
 
-  it("converts blockquoted Wikidot tables (> || ... ||) into valid GFM Markdown tables", () => {
+  it("converts blockquoted Wikidot tables (> || ... ||) and headings (> ++++* ...) cleanly", () => {
     const raw = [
+      "> +++* Expanded Options for Animated Objects",
+      "> ",
+      "> ++++* Objects of Exceptional Size",
       "> This variant expands animated objects:",
       "> ",
       "> ||~ Caster Level ||~ Size ||~ Hit Dice ||~ \u00a0Maximum Construction Points || ",
       "> || 30 || Colossal+ || 16d10+100 || 7 || ",
       "> || 36 || Colossal++ || 19d10+120 || 8 || ",
+      "> || 42 || Colossal+++ || 22d10+150 || 9 || ",
       "> ",
+      "> ++++* Other Materials",
       "> Trailing quote.",
     ].join("\n");
 
     const cleaned = cleanOldSopBody(raw);
+    expect(cleaned).toContain("> ### Expanded Options for Animated Objects");
+    expect(cleaned).toContain("> #### Objects of Exceptional Size");
     expect(cleaned).toContain(
-      "| Caster Level | Size | Hit Dice | Maximum Construction Points |\n| --- | --- | --- | --- |\n| 30 | Colossal+ | 16d10+100 | 7 |\n| 36 | Colossal++ | 19d10+120 | 8 |",
+      "| Caster Level | Size | Hit Dice | Maximum Construction Points |\n| --- | --- | --- | --- |\n| 30 | Colossal+ | 16d10+100 | 7 |\n| 36 | Colossal++ | 19d10+120 | 8 |\n| 42 | Colossal+++ | 22d10+150 | 9 |",
     );
+    expect(cleaned).toContain("> #### Other Materials");
     expect(cleaned).not.toContain("> ||");
+    expect(cleaned).not.toContain("> +++");
   });
 
-  it("resolves verifiable Wikidot [[[...]]] links to repo targets and reports unmapped links without dead links", () => {
+  it("converts Wikidot numbered lists, underline markup, anchor lines, list-to-text breaks, and row-header-only tables", () => {
+    const raw = [
+      "Choose one:",
+      "# blind 1 round",
+      "# deaf 2d4 rounds",
+      "**Harrow Deck Motifs:**",
+      "* __The Chariot:__ The Cricket or the Teamster",
+      "**Destruction**",
+      "* Branding Taboo",
+      "[[# advanced-fallen-fey-talents]]",
+      "||~ Acid || Acid Blast, Adhesive Blast || ",
+      "||~ Air || Air Blast, Gale Blast || ",
+    ].join("\n");
+
+    const cleaned = cleanOldSopBody(raw);
+    expect(cleaned).toContain("1. blind 1 round\n2. deaf 2d4 rounds");
+    expect(cleaned).toContain("- **The Chariot:** The Cricket or the Teamster");
+    expect(cleaned).toContain(
+      "- **The Chariot:** The Cricket or the Teamster\n\n**Destruction**",
+    );
+    expect(cleaned).not.toContain("__The Chariot:__");
+    expect(cleaned).not.toContain("[[#");
+    expect(cleaned).toContain(
+      "|  |  |\n| --- | --- |\n| **Acid** | Acid Blast, Adhesive Blast |\n| **Air** | Air Blast, Gale Blast |",
+    );
+  });
+
+  it("parses sensory multi-tag parens, sectionIdOverrides, baseOverviewH2Headings, and advancedTalentSections", () => {
+    expect(parseOldSopHeading("Illusion (sensory: sight) [Core]")).toEqual({
+      name: "Illusion",
+      id: "illusion",
+      sourceKey: "Core",
+      tags: ["sensory", "sight"],
+    });
+    expect(
+      parseOldSopHeading(
+        "##000000|Illusionary Odor (sensory: taste & smell) [Core]##",
+      ),
+    ).toEqual({
+      name: "Illusionary Odor",
+      id: "illusionary-odor",
+      sourceKey: "Core",
+      tags: ["sensory", "taste-smell"],
+    });
+
+    const rawFate = [
+      "title:Old Fate",
+      "You command cosmic forces.",
+      "",
+      "+* Word [Core]",
+      "Base word.",
+      "",
+      "+* Consecration [Core]",
+      "Base consecration.",
+      "----",
+      "++* Motifs",
+      "Motif rules.",
+      "",
+      "+* Consecration Talents",
+      "++++* ##000000|Judgment (consecration) [Core]##",
+      "Consecration judgment.",
+      "",
+      "+* Motif Talents",
+      "++++* ##000000|Judgment (motif)##",
+      "Motif judgment.",
+      "",
+      "+* Word Talents",
+      "++++* ##000000|Curse (word, curse) [Core]##",
+      "Fate curse.",
+    ].join("\n");
+
+    const fateParsed = parseOldSopSphere(rawFate, OLD_SPHERE_CONFIGS.fate);
+    expect(fateParsed.citationConflicts).toEqual([]);
+    expect(fateParsed.sphereEntry.body).toContain("## Motifs\n\nMotif rules.");
+    expect(
+      fateParsed.baseTalents.find((t) => t.id === "consecration")?.body,
+    ).not.toContain("Motif rules.");
+    expect(
+      fateParsed.basicTalents.map((t) => [t.id, t.bookSlug, t.tags]),
+    ).toEqual([
+      ["judgment", "spheres-of-power", ["consecration"]],
+      ["judgment-motif", "auspicians-handbook", ["motif"]],
+      ["curse-fate", "spheres-of-power", ["curse", "word"]],
+    ]);
+
+    const rawFey = [
+      "title:Old Fallen Fey",
+      "In its original publication in Skybourne, Fallen Fey was limited to elves.",
+      "",
+      "+* Fey-Link",
+      "Base fey-link.",
+      "",
+      "+* Fallen Fey Advanced Talents",
+      "^^**Why aren't these with the other Advanced Talents?** Page is full.^^",
+      "",
+      "++++* Blinding Beauty (fey-blessing)",
+      "**Prerequisites:** 10th caster or higher.",
+      "",
+      "Blinding beauty body.",
+    ].join("\n");
+
+    const feyParsed = parseOldSopSphere(
+      rawFey,
+      OLD_SPHERE_CONFIGS["fallen-fey"],
+    );
+    expect(feyParsed.sphereEntry.description).toBe("");
+    expect(feyParsed.sphereEntry.body).toContain(
+      "In its original publication in Skybourne",
+    );
+    expect(feyParsed.sphereEntry.body).not.toContain("Page is full");
+    expect(feyParsed.advancedTalents).toHaveLength(1);
+    expect(feyParsed.advancedTalents[0]).toMatchObject({
+      id: "blinding-beauty",
+      tier: "advanced",
+      bookSlug: "fey-binders-handbook",
+      tags: ["fey-blessing"],
+    });
+  });
+
+  it("resolves verifiable Wikidot [[[...]]] links to spheres, classes, archetypes, and articles and reports unmapped links without dead links", () => {
     const raw = [
       "title:Old Blood",
       "Intro.",
       "",
       "+* Blood Control",
-      "See the [[[Duelist]]] sphere, [[[Alchemy]]] sphere, [[[Light]]] sphere, [[[Champion Feats]]], [[[Spheres of Might]]], and [[[Sphere Bestiary]]].",
+      "See the [[[Duelist]]] sphere, [[[Alchemy]]] sphere, [[[Light]]] sphere, [[[eliciter]]], [[[Anathema feats]]], [[[Champion Feats]]], [[[Spheres of Might]]], [[[Sphere Bestiary]]], and [[[Nonexistent Wiki Page]]].",
     ].join("\n");
 
     const resolver = buildRepoLinkResolver();
     expect(resolver("Duelist")).toBe("@might:sphere:duelist");
     expect(resolver("Alchemy")).toBe("@might:sphere:alchemy");
     expect(resolver("Light")).toBe("@power:sphere:light");
+    expect(resolver("eliciter")).toBe("@power:class:eliciter");
+    expect(resolver("Spellvampire")).toBe("@power:archetype:spellvampire");
+    expect(resolver("Anathema feats")).toBe("/tags/anathema/");
     expect(resolver("Champion Feats")).toBe("/feats/");
     expect(resolver("Spheres of Might")).toBe("/might/");
-    expect(resolver("Sphere Bestiary")).toBeNull();
+    expect(resolver("Sphere Bestiary")).toBe("@power:article:sphere-bestiary");
+    expect(resolver("Nonexistent Wiki Page")).toBeNull();
 
     const parsed = parseOldSopSphere(raw, OLD_SPHERE_CONFIGS.blood);
     const body = parsed.baseTalents[0].body;
     expect(body).toContain("[Duelist](@might:sphere:duelist)");
     expect(body).toContain("[Alchemy](@might:sphere:alchemy)");
     expect(body).toContain("[Light](@power:sphere:light)");
+    expect(body).toContain("[eliciter](@power:class:eliciter)");
+    expect(body).toContain("[Anathema feats](/tags/anathema/)");
     expect(body).toContain("[Champion Feats](/feats/)");
     expect(body).toContain("[Spheres of Might](/might/)");
-    expect(body).toContain("and Sphere Bestiary.");
-    expect(body).not.toContain("[Sphere Bestiary](");
-    expect(parsed.unmappedLinks).toEqual(["Sphere Bestiary"]);
+    expect(body).toContain("[Sphere Bestiary](@power:article:sphere-bestiary)");
+    expect(body).toContain("and Nonexistent Wiki Page.");
+    expect(body).not.toContain("[Nonexistent Wiki Page](");
+    expect(parsed.unmappedLinks).toEqual(["Nonexistent Wiki Page"]);
   });
 
   it("writes zero files under --write when any sphere has an unexpected skipped section or conflicting explicit citation", () => {
