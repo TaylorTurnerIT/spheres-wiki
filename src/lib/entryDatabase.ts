@@ -37,6 +37,7 @@ const ENTRY_FRONTMATTER_KEYS = new Set([
 
 interface EditionBucket {
   original?: any;
+  polished?: any;
   shared?: any;
   ultimate?: any;
   first?: any;
@@ -235,7 +236,9 @@ function resolveEntryEdition(
 ): PowerEdition | undefined {
   if (normalized.system !== "power") return undefined;
   const raw = normalized.edition;
-  if (raw === "ultimate" || raw === "original") return raw;
+  if (raw === "polished" || raw === "ultimate" || raw === "original") {
+    return raw;
+  }
   return bookMeta.edition;
 }
 
@@ -273,7 +276,7 @@ function readEntry(
   };
 }
 
-function addToEditionBucket(
+export function addToEditionBucket(
   map: Map<string, EditionBucket>,
   key: string,
   entry: any,
@@ -284,31 +287,39 @@ function addToEditionBucket(
     bucket = {};
     map.set(key, bucket);
   }
-  if (!bucket.first) bucket.first = entry;
-  if (edition === "original") {
-    if (!bucket.original) bucket.original = entry;
-  } else if (edition === "ultimate") {
-    if (!bucket.ultimate) bucket.ultimate = entry;
-  } else if (!bucket.shared) {
-    bucket.shared = entry;
-  }
+  bucket.first ??= entry;
+  // Slots are named after the editions; edition-neutral entries share one.
+  const slot: keyof EditionBucket = edition ?? "shared";
+  bucket[slot] ??= entry;
 }
 
 const EDITION_FALLBACK_ORDER: Record<
   PowerEdition,
   ReadonlyArray<keyof EditionBucket>
 > = {
-  original: ["original", "shared", "ultimate", "first"],
-  ultimate: ["ultimate", "shared", "original", "first"],
+  polished: ["polished", "ultimate", "shared", "original", "first"],
+  ultimate: ["ultimate", "shared", "polished", "original", "first"],
+  original: ["original", "shared", "ultimate", "polished", "first"],
 };
 
-function pickFromBucket(
+/** Editionless callers follow `pickRelatedRecord`: shared, then Ultimate. */
+const EDITIONLESS_FALLBACK_ORDER: ReadonlyArray<keyof EditionBucket> = [
+  "shared",
+  "ultimate",
+  "polished",
+  "original",
+  "first",
+];
+
+export function pickFromBucket(
   bucket: EditionBucket | undefined,
   edition?: PowerEdition,
 ): any {
   if (!bucket) return undefined;
-  if (!edition) return bucket.first;
-  for (const slot of EDITION_FALLBACK_ORDER[edition]) {
+  const order = edition
+    ? EDITION_FALLBACK_ORDER[edition]
+    : EDITIONLESS_FALLBACK_ORDER;
+  for (const slot of order) {
     if (bucket[slot]) return bucket[slot];
   }
   return undefined;

@@ -6,6 +6,7 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { systemCssKey } from "@/lib/systems";
 import type {
   ArticleEntry,
@@ -177,6 +178,7 @@ function buildSearchText(
 function toArticleIndexEntry(
   article: ArticleEntry,
   bookMetaMap: Map<string, BookMeta>,
+  supersededByPolished: boolean,
 ): PageIndexEntry {
   const system = article.system as string;
   const topicId = classifyArticleTopic(article.id, article.name);
@@ -190,6 +192,7 @@ function toArticleIndexEntry(
       bookMetaMap.get(article.sourceBook),
       article.edition,
       system,
+      { supersededByPolished },
     ),
   );
 
@@ -218,6 +221,7 @@ function toArticleIndexEntry(
 function toPrestigeIndexEntry(
   cls: ClassEntry,
   bookMetaMap: Map<string, BookMeta>,
+  supersededByPolished: boolean,
 ): PageIndexEntry {
   const topicId: PageTopicId = "prestige-classes";
   const topicLabel = TOPIC_LABELS.get(topicId) ?? "Prestige Classes";
@@ -227,6 +231,7 @@ function toPrestigeIndexEntry(
       bookMetaMap.get(cls.sourceBook),
       cls.edition,
       cls.system,
+      { supersededByPolished },
     ),
   );
 
@@ -312,13 +317,29 @@ function buildPrestigeSection(
 export function buildPagesIndex(
   maps: Pick<ResolvedMaps, "articleMap" | "classMap" | "bookMetaMap">,
 ): PagesIndexResult {
+  const articleSuperseded = supersededByPolishedChecker(
+    maps.articleMap.values(),
+    maps.bookMetaMap,
+  );
+  const classSuperseded = supersededByPolishedChecker(
+    maps.classMap.values(),
+    maps.bookMetaMap,
+  );
   const articleEntries = [...maps.articleMap.values()]
     .filter(isIncludedArticle)
-    .map((article) => toArticleIndexEntry(article, maps.bookMetaMap));
+    .map((article) =>
+      toArticleIndexEntry(
+        article,
+        maps.bookMetaMap,
+        articleSuperseded(article),
+      ),
+    );
 
   const prestigeEntries = [...maps.classMap.values()]
     .filter((cls) => isLiveSystem(cls.system) && isPrestigeClass(cls))
-    .map((cls) => toPrestigeIndexEntry(cls, maps.bookMetaMap));
+    .map((cls) =>
+      toPrestigeIndexEntry(cls, maps.bookMetaMap, classSuperseded(cls)),
+    );
 
   const entries = [...articleEntries, ...prestigeEntries].sort((a, b) =>
     a.name.localeCompare(b.name),

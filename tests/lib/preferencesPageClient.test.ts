@@ -42,7 +42,8 @@ function mountPreferencesDom(): void {
       </div>
 
       <div role="radiogroup" aria-label="Spheres of Power Edition">
-        <input type="radio" name="pref-power-edition" value="ultimate" checked />
+        <input type="radio" name="pref-power-edition" value="polished" checked />
+        <input type="radio" name="pref-power-edition" value="ultimate" />
         <input type="radio" name="pref-power-edition" value="original" />
       </div>
 
@@ -60,6 +61,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     localStorage.clear();
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.powerEdition;
+    delete document.documentElement.dataset.drsHidden;
     document.documentElement.style.removeProperty("--content-scale");
     mountPreferencesDom();
   });
@@ -69,6 +71,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     localStorage.clear();
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.powerEdition;
+    delete document.documentElement.dataset.drsHidden;
     document.documentElement.style.removeProperty("--content-scale");
     document.body.innerHTML = "";
   });
@@ -98,7 +101,7 @@ describe("preferencesPageClient (#90, #109)", () => {
 
   it("toggles Spheres of Power edition and April Fools preference", () => {
     cleanup = initPreferencesPage();
-    expect(document.documentElement.dataset.powerEdition).toBe("ultimate");
+    expect(document.documentElement.dataset.powerEdition).toBe("polished");
 
     const orig = q<HTMLInputElement>(
       'input[name="pref-power-edition"][value="original"]',
@@ -113,8 +116,16 @@ describe("preferencesPageClient (#90, #109)", () => {
     );
     ult.checked = true;
     ult.dispatchEvent(new Event("change"));
-    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBe("ultimate");
     expect(document.documentElement.dataset.powerEdition).toBe("ultimate");
+
+    const polished = q<HTMLInputElement>(
+      'input[name="pref-power-edition"][value="polished"]',
+    );
+    polished.checked = true;
+    polished.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
+    expect(document.documentElement.dataset.powerEdition).toBe("polished");
 
     const april = q<HTMLInputElement>("#pref-show-april-fools");
     april.checked = false;
@@ -278,7 +289,8 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(localStorage.getItem(PREF_KEYS.hiddenPublishers)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
-    expect(document.documentElement.dataset.powerEdition).toBe("ultimate");
+    expect(document.documentElement.dataset.powerEdition).toBe("polished");
+    expect(document.documentElement.dataset.drsHidden).toBeUndefined();
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
     expect(localStorage.getItem("pref:power-third-party")).toBeNull();
     expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-parchment");
@@ -291,8 +303,28 @@ describe("preferencesPageClient (#90, #109)", () => {
     ).toBe(true);
     expect(q<HTMLInputElement>("#pref-show-april-fools").checked).toBe(true);
     expect(
-      q<HTMLInputElement>('input[name="pref-power-edition"][value="ultimate"]')
+      q<HTMLInputElement>('input[name="pref-power-edition"][value="polished"]')
         .checked,
     ).toBe(true);
+  });
+
+  it("mirrors the Diamond Recreational Studios toggle onto data-drs-hidden", () => {
+    cleanup = initPreferencesPage();
+    expect(document.documentElement.dataset.drsHidden).toBeUndefined();
+
+    const drs = q<HTMLInputElement>(
+      'input[data-pref-publisher="diamond-recreational-studios"]',
+    );
+    drs.checked = false;
+    drs.dispatchEvent(new Event("change"));
+    expect(document.documentElement.dataset.drsHidden).toBe("true");
+
+    q<HTMLButtonElement>("#pref-publishers-show-all").click();
+    expect(document.documentElement.dataset.drsHidden).toBeUndefined();
+
+    q<HTMLButtonElement>("#pref-publishers-hide-all").click();
+    expect(document.documentElement.dataset.drsHidden).toBe("true");
+    q<HTMLButtonElement>("#resetPrefsBtn").click();
+    expect(document.documentElement.dataset.drsHidden).toBeUndefined();
   });
 });

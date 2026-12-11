@@ -5,6 +5,7 @@ import {
   compactProvenance,
   resolveEffectivePowerEdition,
 } from "@/lib/contentPreferences";
+import { supersededEntryKey } from "@/lib/editionCounterparts";
 import { canonicalSphereId } from "@/lib/entryIdentity";
 import { extractEntrySummary } from "@/lib/entrySummary";
 import { getFeatUrl } from "@/lib/featCategories";
@@ -138,8 +139,10 @@ function compareBookOptions(
 
 /**
  * Whether an entry's effective Power edition may appear on a sphere page of
- * `sphereEdition`. Enforces mutually exclusive `ultimate` vs `original` Power
- * editions while allowing edition-neutral entries (`undefined`) on both.
+ * `sphereEdition`. Original is isolated from Polished and Ultimate. A Polished
+ * entry may also appear on an Ultimate sphere page, because a Polished rework
+ * can name an unchanged Ultimate sphere as its dual sphere. Edition-neutral
+ * entries (`undefined`) appear on every sphere page.
  */
 export function isCompatiblePowerEdition(
   entryEdition: PowerEdition | undefined,
@@ -148,7 +151,8 @@ export function isCompatiblePowerEdition(
   return (
     sphereEdition === undefined ||
     entryEdition === undefined ||
-    entryEdition === sphereEdition
+    entryEdition === sphereEdition ||
+    (entryEdition === "polished" && sphereEdition === "ultimate")
   );
 }
 
@@ -364,6 +368,7 @@ export function buildRenderedSphereDrawbacks(
   bookMetaMap: Map<string, BookMeta>,
   tagMap: Map<string, TagEntry>,
   drawbackBodyMap?: Map<string, string>,
+  supersededDrawbacks?: ReadonlySet<string>,
 ): RenderedSphereDrawback[] {
   return drawbacks.map((d) => {
     const entryBook = bookMetaMap.get(d.sourceBook);
@@ -378,7 +383,10 @@ export function buildRenderedSphereDrawbacks(
       tagIds: buildOrderedTagIds(d, bookMetaMap, tagMap),
       Content: drawbackContentMap.get(d.id),
       provenance: compactProvenance(
-        classifyEntryProvenance(entryBook, d.edition, d.system),
+        classifyEntryProvenance(entryBook, d.edition, d.system, {
+          supersededByPolished:
+            supersededDrawbacks?.has(supersededEntryKey(d)) ?? false,
+        }),
       ),
       ...(summary ? { summary } : {}),
     };
@@ -423,6 +431,9 @@ export interface BuildRenderedSectionsInput {
   entryFilterTags: Map<string, string[]>;
   bookMetaMap: Map<string, BookMeta>;
   tagMap: Map<string, TagEntry>;
+  /** `{system}:{id}` keys of talents and feats that a Polished rework replaces. */
+  supersededTalents?: ReadonlySet<string>;
+  supersededFeats?: ReadonlySet<string>;
 }
 
 function resolveCardTarget(
@@ -477,6 +488,10 @@ function buildRenderedCard(
   const { entry, href, content, body, tier } = resolved;
   const entryBook = input.bookMetaMap.get(entry.sourceBook);
   const summary = resolveCardSummary(entry, body);
+  const superseded =
+    entryRef.type === "talent"
+      ? input.supersededTalents
+      : input.supersededFeats;
 
   return {
     id: entry.id,
@@ -488,7 +503,10 @@ function buildRenderedCard(
     }),
     Content: content,
     provenance: compactProvenance(
-      classifyEntryProvenance(entryBook, entry.edition, entry.system),
+      classifyEntryProvenance(entryBook, entry.edition, entry.system, {
+        supersededByPolished:
+          superseded?.has(supersededEntryKey(entry)) ?? false,
+      }),
     ),
     ...(summary ? { summary } : {}),
     catalogData: {

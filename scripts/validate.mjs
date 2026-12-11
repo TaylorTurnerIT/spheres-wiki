@@ -126,7 +126,7 @@ const BODY_MARKUP_RULES = [
   },
 ];
 
-const VALID_POWER_EDITIONS = new Set(["ultimate", "original"]);
+const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
 
 function validateEditionField(edition, relPath) {
   if (edition === undefined) return false;
@@ -134,7 +134,7 @@ function validateEditionField(edition, relPath) {
     return false;
   }
   console.error(
-    `Invalid edition "${String(edition)}" in ${relPath} — expected "ultimate" or "original".`,
+    `Invalid edition "${String(edition)}" in ${relPath} — expected "polished", "ultimate" or "original".`,
   );
   return true;
 }

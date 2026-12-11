@@ -1,6 +1,6 @@
 // src/lib/types.ts
 
-export type PowerEdition = "ultimate" | "original";
+export type PowerEdition = "polished" | "ultimate" | "original";
 
 export type BookMeta = {
   slug: string;

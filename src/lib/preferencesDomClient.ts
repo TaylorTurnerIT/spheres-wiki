@@ -100,14 +100,20 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".arc-system-block", ".arc-class-group");
 }
 
+/** Provenance tokens that the default Polished mode can hide or reveal. */
+const EDITION_TOKEN_SELECTOR = [
+  "edition:original",
+  "original",
+  "edition:polished",
+  "superseded:polished",
+]
+  .map((token) => `[data-pref-provenance~="${token}"]`)
+  .join(", ");
+
 function needsPreferencePass(prefs: ContentPreferences): boolean {
   if (hasActivePreferenceExclusions(prefs)) return true;
   if (document.querySelector('[data-pref-hidden="true"]') !== null) return true;
-  return (
-    document.querySelector(
-      '[data-pref-provenance~="edition:original"], [data-pref-provenance~="original"]',
-    ) !== null
-  );
+  return document.querySelector(EDITION_TOKEN_SELECTOR) !== null;
 }
 
 /**

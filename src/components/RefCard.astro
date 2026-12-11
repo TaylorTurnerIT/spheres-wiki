@@ -3,6 +3,7 @@ import SphereIcon from "@/components/SphereIcon.astro";
 import { url } from "@/lib/url";
 import { SYSTEMS, SYSTEM_DEFAULT } from '@/config/site';
 import { classifyEntryProvenance } from '@/lib/contentPreferences';
+import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
 import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
 
 interface Props {
@@ -16,8 +17,12 @@ const { system, spheres, classes, bookMetaMap } = Astro.props;
 
 /* Filter tokens read by the edition CSS in Base.astro and by the saved
    publisher preferences (preferencesDomClient). */
-const provenanceOf = (entry: SphereEntry | ClassEntry) =>
-  classifyEntryProvenance(bookMetaMap.get(entry.sourceBook), entry.edition, entry.system);
+const supersededSpheres = supersededKeysByPolished(spheres, bookMetaMap);
+const supersededClasses = supersededKeysByPolished(classes, bookMetaMap);
+const provenanceOf = (entry: SphereEntry | ClassEntry, superseded: ReadonlySet<string>) =>
+  classifyEntryProvenance(bookMetaMap.get(entry.sourceBook), entry.edition, entry.system, {
+    supersededByPolished: superseded.has(supersededEntryKey(entry)),
+  });
 
 const sys = SYSTEMS[system];
 const nsClass = sys?.cssKey ?? SYSTEM_DEFAULT.cssKey;
@@ -42,7 +47,7 @@ const cfg = sys
               class={nsClass}
               data-astro-prefetch="hover"
               data-pref-system={system}
-              data-pref-provenance={provenanceOf(s)}
+              data-pref-provenance={provenanceOf(s, supersededSpheres)}
             >
               <SphereIcon icon={s.icon} />{s.name}
             </a>
@@ -59,7 +64,7 @@ const cfg = sys
                 class={nsClass}
                 data-astro-prefetch="hover"
                 data-pref-system={system}
-                data-pref-provenance={provenanceOf(cls)}
+                data-pref-provenance={provenanceOf(cls, supersededClasses)}
               >{cls.name}</a>
             ))}
           </div>

@@ -13,6 +13,7 @@ import {
   type EditionInfo,
   featPairing,
   getEditionInfo,
+  supersededByPolishedChecker,
 } from '@/lib/editionCounterparts';
 import type { FeatEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
 
@@ -24,6 +25,7 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
+  supersededByPolished: boolean;
 }
 
 // fallow-ignore-next-line complexity
@@ -34,6 +36,7 @@ export async function getStaticPaths() {
   const paths = [];
   const editions = buildEditionInfo(featMap.values(), bookMetaMap, featPairing(tagMap));
   const sphereIndex = buildSystemIdIndex(sphereMap.values());
+  const isSuperseded = supersededByPolishedChecker(featMap.values(), bookMetaMap);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, feat] of featMap) {
@@ -59,8 +62,9 @@ export async function getStaticPaths() {
           tagMap,
           bookMetaMap,
           edition,
+          supersededByPolished: isSuperseded(feat),
         },
-        ...editionCacheKey(collEntry, edition?.counterpart),
+        ...editionCacheKey(collEntry, edition?.counterparts),
       });
     }
   }
@@ -69,7 +73,7 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { feat, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition } = Astro.props;
+const { feat, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition, supersededByPolished } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
 const searchFilter = getSystemSearchFilter(system!);
@@ -93,7 +97,8 @@ const FeatContent = collEntry ? (await render(collEntry)).Content : null;
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
   entryEdition={edition?.currentEdition ?? feat.edition}
-  counterpart={edition?.counterpart}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
   Content={FeatContent}
   pagefindFilters={[searchFilter, "type:feat"]}
   pagefindMeta={{

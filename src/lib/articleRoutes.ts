@@ -1,12 +1,13 @@
 import {
   buildEditionInfo,
-  type EditionCounterpart,
   type EditionInfo,
   editionCacheKey,
+  hasEditionUi,
+  supersededByPolishedChecker,
 } from "./editionCounterparts";
 import { contentEntryKey } from "./entryIdentity";
 import { systemIdKey } from "./systems";
-import type { ArticleEntry, BookMeta, PowerEdition } from "./types";
+import type { ArticleEntry, BookMeta } from "./types";
 
 export const CANONICAL_ARTICLE_ROUTES: Record<string, string> = {
   "power/using-spheres-of-power": "/power/using-spheres-of-power/",
@@ -22,9 +23,11 @@ export function getCanonicalArticleHref(
   return CANONICAL_ARTICLE_ROUTES[`${system}/${id}`];
 }
 
+/** Edition data of an article page that needs a switcher or Polished callout. */
 type ArticleEditionProps = {
-  articleEdition?: PowerEdition;
-  counterpart?: EditionCounterpart;
+  edition?: EditionInfo;
+  /** Set when a Polished rework replaces this article. */
+  supersededByPolished?: boolean;
 };
 
 export type ArticlePath = {
@@ -91,13 +94,15 @@ export function buildArticleEditionCounterparts(
 function articleEditionProps(
   article: ArticleEntry,
   editions: Map<string, EditionInfo>,
+  isSuperseded: (article: ArticleEntry) => boolean,
 ): ArticleEditionProps {
   const info = article.system
     ? editions.get(systemIdKey(article.system, article.id))
     : undefined;
-  return info?.counterpart
-    ? { articleEdition: info.currentEdition, counterpart: info.counterpart }
-    : {};
+  return {
+    ...(info && hasEditionUi(info) ? { edition: info } : {}),
+    ...(isSuperseded(article) ? { supersededByPolished: true } : {}),
+  };
 }
 
 function buildArticlePath(
@@ -105,9 +110,10 @@ function buildArticlePath(
   collEntries: Map<string, any>,
   bookMetaMap: Map<string, BookMeta>,
   editions: Map<string, EditionInfo>,
+  isSuperseded: (article: ArticleEntry) => boolean,
 ): ArticlePath {
   const collEntry = requireArticleEntry(article, collEntries);
-  const editionProps = articleEditionProps(article, editions);
+  const editionProps = articleEditionProps(article, editions, isSuperseded);
   return {
     params: articleParams(article),
     props: {
@@ -116,7 +122,7 @@ function buildArticlePath(
       book: bookMetaMap.get(article.sourceBook),
       ...editionProps,
     },
-    ...editionCacheKey(collEntry, editionProps.counterpart),
+    ...editionCacheKey(collEntry, editionProps.edition?.counterparts),
   };
 }
 
@@ -128,7 +134,8 @@ export function buildArticlePaths(
 ): ArticlePath[] {
   const all = Array.from(articles);
   const editions = buildArticleEditionCounterparts(all, bookMetaMap);
+  const isSuperseded = supersededByPolishedChecker(all, bookMetaMap);
   return all.map((article) =>
-    buildArticlePath(article, collEntries, bookMetaMap, editions),
+    buildArticlePath(article, collEntries, bookMetaMap, editions, isSuperseded),
   );
 }

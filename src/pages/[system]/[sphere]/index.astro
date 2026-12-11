@@ -31,6 +31,10 @@ import {
   type EditionInfo,
   getEditionInfo,
   SPHERE_PAIRING,
+  supersededKeysByPolished,
+  supersededByPolishedChecker,
+  supersededEntryKey,
+  TALENT_SCOPE,
 } from '@/lib/editionCounterparts';
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
 import {
@@ -49,6 +53,7 @@ import type {
   FeatEntry,
   DrawbackEntry,
   BookMeta,
+  PowerEdition,
   TagEntry,
 } from '@/lib/types';
 
@@ -68,6 +73,13 @@ interface Props {
   bookMetaMap: Map<string, BookMeta>;
   tagMap: Map<string, TagEntry>;
   edition?: EditionInfo;
+  /** Polished reworks replace the Ultimate sphere, talents, feats, or drawbacks */
+  superseded: {
+    sphere: boolean;
+    talents: Set<string>;
+    feats: Set<string>;
+    drawbacks: Set<string>;
+  };
 }
 
 // fallow-ignore-next-line complexity
@@ -77,6 +89,10 @@ export async function getStaticPaths() {
 
   const paths = [];
   const editions = buildEditionInfo(sphereMap.values(), bookMetaMap, SPHERE_PAIRING);
+  const isSphereSuperseded = supersededByPolishedChecker(sphereMap.values(), bookMetaMap);
+  const supersededTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE);
+  const supersededFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap);
+  const supersededDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, sphere] of sphereMap) {
@@ -87,7 +103,7 @@ export async function getStaticPaths() {
         sphere.edition,
         sphere.system,
       );
-      const matchesEdition = (entry: { sourceBook: string; edition?: 'ultimate' | 'original'; system: string }) =>
+      const matchesEdition = (entry: { sourceBook: string; edition?: PowerEdition; system: string }) =>
         isCompatiblePowerEdition(
           resolveEffectivePowerEdition(
             bookMetaMap.get(entry.sourceBook),
@@ -106,7 +122,7 @@ export async function getStaticPaths() {
         sphere?: string;
         dualSphere?: string;
         sourceBook: string;
-        edition?: 'ultimate' | 'original';
+        edition?: PowerEdition;
         system: string;
       }) =>
         entry.system === system &&
@@ -149,7 +165,7 @@ export async function getStaticPaths() {
       const edition = getEditionInfo(editions, sphere);
       const { cacheKey } = editionCacheKey(
         { digest: digests.length > 0 ? digests.join(":") : undefined },
-        edition?.counterpart,
+        edition?.counterparts,
       );
 
       paths.push({
@@ -170,6 +186,12 @@ export async function getStaticPaths() {
           bookMetaMap,
           tagMap,
           edition,
+          superseded: {
+            sphere: isSphereSuperseded(sphere),
+            talents: supersededTalentIds,
+            feats: supersededFeatIds,
+            drawbacks: supersededDrawbackIds,
+          },
         },
         ...(cacheKey ? { cacheKey } : {}),
       });
@@ -196,6 +218,7 @@ const {
   bookMetaMap,
   tagMap,
   edition,
+  superseded,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
@@ -289,7 +312,13 @@ for (let i = 0; i < rawSegments.length; i += 1) {
     tagIds: buildOrderedTagIds(t, bookMetaMap, tagMap, { currentSphereId: sphere.id }),
     Content: talentContentMap.get(t.id),
     provenance: compactProvenance(
-      classifyChildCardProvenance(tBook, t.edition, t.system, sphereEdition),
+      classifyChildCardProvenance(
+        tBook,
+        t.edition,
+        t.system,
+        sphereEdition,
+        superseded.talents.has(supersededEntryKey(t)),
+      ),
     ),
   });
 }
@@ -331,6 +360,8 @@ const renderedSections = buildRenderedSphereSections({
   entryFilterTags,
   bookMetaMap,
   tagMap,
+  supersededTalents: superseded.talents,
+  supersededFeats: superseded.feats,
 });
 
 const renderedDrawbacks = buildRenderedSphereDrawbacks(
@@ -339,6 +370,7 @@ const renderedDrawbacks = buildRenderedSphereDrawbacks(
   bookMetaMap,
   tagMap,
   drawbackBodyMap,
+  superseded.drawbacks,
 );
 
 const overview: TocItem = {
@@ -377,7 +409,9 @@ if (relatedTocCategories.length > 0) {
   groups.push({ label: 'Related', categories: relatedTocCategories });
 }
 const sphereProvenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, sphere.edition, sphere.system),
+  classifyEntryProvenance(sourceBook, sphere.edition, sphere.system, {
+    supersededByPolished: superseded.sphere,
+  }),
 );
 // Eyebrows only help when the reader has more than one group to tell apart.
 const showGroupEyebrows = groups.length > 1;
@@ -409,9 +443,7 @@ const showGroupEyebrows = groups.length > 1;
             icon={sphere.icon}
             provenance={sphereProvenance}
           />
-          {edition?.counterpart && (
-            <EditionSwitcher current={edition.currentEdition} counterpart={edition.counterpart} label="Sphere edition" />
-          )}
+          {edition && <EditionSwitcher edition={edition} label="Sphere edition" />}
           {rawDescription && (
             <p class="sphere-description">{rawDescription}</p>
           )}

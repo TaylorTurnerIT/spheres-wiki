@@ -10,6 +10,8 @@ import {
   buildTalentEditionIndex,
   editionCacheKey,
   type EditionInfo,
+  supersededByPolishedChecker,
+  TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
 } from '@/lib/editionCounterparts';
@@ -23,6 +25,7 @@ interface Props {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
+  supersededByPolished: boolean;
 }
 
 export async function getStaticPaths() {
@@ -32,6 +35,7 @@ export async function getStaticPaths() {
   const spheres = [...sphereMap.values()];
   const sphereIndex = buildSystemIdIndex(spheres);
   const editionIndex = buildTalentEditionIndex(talentMap.values(), spheres, bookMetaMap);
+  const isSuperseded = supersededByPolishedChecker(talentMap.values(), bookMetaMap, TALENT_SCOPE);
 
   return getSystemPaths().flatMap(({ params: { system } }) =>
     [...talentMap.values()]
@@ -42,8 +46,8 @@ export async function getStaticPaths() {
           const edition = talentEditionInfo(talent, sphere, editionIndex);
           return {
             params: { system, sphere: sphere.id, talent: talent.id },
-            props: { talent, sphere, collEntry, sourceBook: bookMetaMap.get(talent.sourceBook), tagMap, bookMetaMap, edition },
-            ...editionCacheKey(collEntry, edition?.counterpart),
+            props: { talent, sphere, collEntry, sourceBook: bookMetaMap.get(talent.sourceBook), tagMap, bookMetaMap, edition, supersededByPolished: isSuperseded(talent) },
+            ...editionCacheKey(collEntry, edition?.counterparts),
           };
         });
       }),
@@ -51,7 +55,7 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { talent, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition } = Astro.props;
+const { talent, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition, supersededByPolished } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
@@ -74,7 +78,8 @@ const TalentContent = collEntry ? (await render(collEntry)).Content : null;
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
   entryEdition={edition?.currentEdition ?? talent.edition}
-  counterpart={edition?.counterpart}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
   Content={TalentContent}
   pagefindFilters={[searchFilter, "type:talent"]}
   pagefindMeta={{
