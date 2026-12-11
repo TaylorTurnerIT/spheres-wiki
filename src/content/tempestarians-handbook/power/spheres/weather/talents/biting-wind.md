@@ -1,0 +1,8 @@
+---
+id: "biting-wind"
+name: "Biting Wind"
+tier: basic
+tags: ["shroud", "wind"]
+---
+
+You place this shroud on a target creature, targeting a biting wind at its eyes. It treats all creatures beyond 30 ft. as having concealment.

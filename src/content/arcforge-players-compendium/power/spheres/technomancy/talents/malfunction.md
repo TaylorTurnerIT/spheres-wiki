@@ -2,6 +2,7 @@
 id: "malfunction"
 name: "Malfunction"
 tier: basic
+edition: "ultimate"
 tags: ["program"]
 ---
 

@@ -3,6 +3,7 @@ id: "technomancy"
 name: "Technomancy"
 icon: technomancy
 description: "You may create magical programs which can alter the functions of technology."
+edition: "ultimate"
 tags: []
 sectionDefinitions:
   - label: "Talents"

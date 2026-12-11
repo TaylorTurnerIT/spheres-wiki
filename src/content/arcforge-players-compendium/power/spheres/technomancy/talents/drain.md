@@ -2,6 +2,7 @@
 id: "drain"
 name: "Drain"
 tier: base
+edition: "ultimate"
 tags: ["program"]
 ---
 

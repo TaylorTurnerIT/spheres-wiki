@@ -2,6 +2,7 @@
 id: "ai-transformation-greater"
 name: "AI Transformation, Greater"
 tier: advanced
+edition: "ultimate"
 tags: []
 ---
 

@@ -2,6 +2,7 @@
 id: "broadcast"
 name: "Broadcast"
 tier: basic
+edition: "ultimate"
 tags: ["program"]
 ---
 

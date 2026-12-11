@@ -2,6 +2,7 @@
 id: "instilled-installation"
 name: "Instilled Installation"
 tier: basic
+edition: "ultimate"
 tags: ["instill"]
 ---
 

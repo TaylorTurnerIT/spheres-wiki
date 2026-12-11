@@ -2,6 +2,7 @@
 id: "eternal-sprite"
 name: "Eternal Sprite"
 tier: advanced
+edition: "ultimate"
 tags: []
 ---
 

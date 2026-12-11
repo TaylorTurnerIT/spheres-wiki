@@ -1,0 +1,10 @@
+---
+id: "wormhole"
+name: "Wormhole"
+tier: basic
+tags: ["space"]
+---
+
+You touch a single 5-ft. square and link it to another 5-ft. square (plus an additional 5-ft. square per 2 caster levels) within close range of it, contracting the space between them. Anyone may choose to use 5 ft. of their movement to travel in a straight line between two linked squares as if they were adjacent (though they are not treated as adjacent for any other purpose). This wormhole lasts as long as you concentrate, but you may spend a spell point to allow it to remain for 1 round per caster level without concentration.
+
+If you possess Ranged Bend more than once, this also increases the maximum distance between the touched squares (allowing you to place squares within medium range of one another if Ranged Bend has been taken twice, or long range if taken three times).

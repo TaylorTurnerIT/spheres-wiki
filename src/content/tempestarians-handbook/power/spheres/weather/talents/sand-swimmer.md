@@ -1,0 +1,8 @@
+---
+id: "sand-swimmer"
+name: "Sand Swimmer"
+tier: basic
+tags: ["aridity", "mantle"]
+---
+
+When a creature bearing your mantle is in an area of Aridity of severity level 2 or higher, they can swim through sand as if it were water at a speed of 30 ft. and gain tremorsense 30 ft. (even if they stand on ground other than sand). They may breathe sand as if it were air. The speed and tremorsense range both increase by 5 ft. per category above severity level 2. Unlike the effects of other (mantle) talents, if a creature bearing your mantle leaves an area of Aridity of severity level 2 or higher they retain the ability to swim through sand for a number of rounds equal to the last aridity severity level they were in, but not the other effects of this talent.
