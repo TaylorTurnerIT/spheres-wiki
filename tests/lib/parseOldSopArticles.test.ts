@@ -8,6 +8,7 @@ import {
   buildArticleLinkResolver,
   cleanArticleHeading,
   findBodyArtifacts,
+  flattenTabviewBlocks,
   MIXED_EDITION_BOOKS,
   normalizeTextForReuseMatch,
   OLD_ARTICLE_CONFIGS,
@@ -16,6 +17,7 @@ import {
   preprocessArticleSource,
   REUSED_EXISTING_ARTICLES,
   renderArticleMarkdown,
+  validateArticleTables,
   verifyReusedArticle,
   writeArticlePlan,
 } from "../../scripts/parse-old-sop-articles.mjs";
@@ -506,6 +508,10 @@ describe("parse-old-sop-articles", () => {
     expect(resolver("Staves")).toBe("@power:article:implements");
     expect(resolver("chance-feats")).toBe("/tags/chance/");
     expect(resolver("Wild Magic Feats")).toBe("/tags/wild-magic/");
+    expect(resolver("advanced-talents")).toBe(
+      "@power:article:about-advanced-magic#advanced-talents",
+    );
+    expect(resolver("Ritual Feats")).toBe("/tags/ritual/");
     expect(resolver("Arcanophage")).toBeNull();
     expect(
       cleanArticleHeading(
@@ -516,5 +522,283 @@ describe("parse-old-sop-articles", () => {
         },
       ),
     ).toBe("Arcanophage");
+  });
+
+  it("registers the exact 10 Batch 2 emitted articles and mixed-edition books", () => {
+    const batch2 = (
+      Object.values(OLD_ARTICLE_CONFIGS) as Array<{
+        id: string;
+        batch: string;
+        bookSlug: string;
+      }>
+    ).filter((c) => c.batch === "batch2");
+    expect(batch2).toHaveLength(10);
+    expect(Object.keys(OLD_ARTICLE_CONFIGS)).toHaveLength(37);
+    expect(MIXED_EDITION_BOOKS.has("mythic-spheres-of-power")).toBe(true);
+    expect(MIXED_EDITION_BOOKS.has("inventors-handbook")).toBe(true);
+
+    const byBook = batch2.reduce<Record<string, number>>((acc, c) => {
+      acc[c.bookSlug] = (acc[c.bookSlug] ?? 0) + 1;
+      return acc;
+    }, {});
+    expect(byBook).toEqual({
+      "spheres-of-power": 8,
+      "mythic-spheres-of-power": 1,
+      "inventors-handbook": 1,
+    });
+  });
+
+  it("flattens [[tabview]] blocks with valid shifted heading depth and strips promo chrome for mythic-spheres", () => {
+    const raw = [
+      "title:Old Mythic Spheres",
+      "[[tabview]]",
+      "[[tab Introduction]]",
+      "[[module CSS]]",
+      ".noselect { user-select: none; }",
+      "[[/module]]",
+      '[[div class="noselect" style="float:right; width: 20%;"]]',
+      "[[=]]",
+      '[[image http://spheresofpower.wikidot.com/local--files/test-page/mythic-spheres-of-power.jpg link="https://www.drivethrurpg.com/product/290309/Mythic-Spheres-of-Power?affiliate_id=549120"]]',
+      "**Mythic Spheres of Power**",
+      "$4.99",
+      "----",
+      "[[/=]]",
+      "[[/div]]Welcome to **Mythic Spheres of Power**!",
+      "[[/tab]]",
+      "[[tab Mythic Traditions]]",
+      "+ Mythic Traditions",
+      "Traditions customize mythic characters.",
+      "++ Mythic Drawbacks",
+      "++++ Burden Of The Master",
+      "Heavy cost.",
+      "+ Sample Mythic Traditions",
+      "++++ A Deal For Power",
+      "Sample text.",
+      "[[/tab]]",
+      "[[tab The Spheremaster Mythic Path]]",
+      "+++ Sphere Mastery",
+      "Gain one mastery.",
+      "++ 1st-Tier Spheremaster Path Abilities",
+      "+++ Abundant Casting (Ex)",
+      "**//Mythic Damage Reduction (Ex/Su)://** Works cleanly.",
+      "+ New Universal Path Abilities",
+      "++ 1st-Tier Universal Path Abilities",
+      "+++ Extra Surge",
+      "Extra surge details.",
+      "[[/tab]]",
+      "[[tab Mythic Feats]]",
+      "+ Mythic Feats",
+      "++++ Basic Magic Training (Mythic)",
+      "Feat details.",
+      "[[/tab]]",
+      "[[/tabview]]",
+    ].join("\n");
+
+    const parsed = parseOldSopArticle(
+      raw,
+      OLD_ARTICLE_CONFIGS["mythic-spheres"],
+      { linkResolver: stubLinkResolver },
+    );
+
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.article.edition).toBe("original");
+    expect(parsed.article.body).not.toContain("[[tab");
+    expect(parsed.article.body).not.toContain("drivethrurpg.com");
+    expect(parsed.article.body).not.toContain("$4.99");
+    expect(parsed.article.body).not.toContain("local--files");
+    expect(parsed.article.body).not.toMatch(/^#\s/m);
+    expect(parsed.article.body).toContain("## Introduction");
+    expect(parsed.article.body).toContain(
+      "Welcome to **Mythic Spheres of Power**!",
+    );
+    expect(parsed.article.body).toContain("## Mythic Traditions");
+    expect(parsed.article.body).not.toContain("### Mythic Traditions");
+    expect(parsed.article.body).toContain("### Mythic Drawbacks");
+    expect(parsed.article.body).toContain("#### Burden Of The Master");
+    expect(parsed.article.body).toContain("### Sample Mythic Traditions");
+    expect(parsed.article.body).toContain("#### A Deal For Power");
+    expect(parsed.article.body).toContain("## The Spheremaster Mythic Path");
+    expect(parsed.article.body).toContain("### Sphere Mastery");
+    expect(parsed.article.body).toContain(
+      "### 1st-Tier Spheremaster Path Abilities",
+    );
+    expect(parsed.article.body).toContain("#### Abundant Casting (Ex)");
+    expect(parsed.article.body).toContain(
+      "***Mythic Damage Reduction (Ex/Su):*** Works cleanly.",
+    );
+    expect(parsed.article.body).toContain("### New Universal Path Abilities");
+    expect(parsed.article.body).toContain(
+      "#### 1st-Tier Universal Path Abilities",
+    );
+    expect(parsed.article.body).toContain("##### Extra Surge");
+    expect(parsed.article.body).toContain("## Mythic Feats");
+    expect(parsed.article.body).toContain("### Basic Magic Training (Mythic)");
+
+    // Verify zero skipped heading levels across the entire flattened document
+    const depths = [...parsed.article.body.matchAll(/^(#{1,6})\s/gm)].map(
+      (m) => m[1].length,
+    );
+    for (let i = 1; i < depths.length; i += 1) {
+      expect(depths[i]).toBeLessThanOrEqual(depths[i - 1] + 1);
+    }
+
+    const md = renderArticleMarkdown(parsed.article);
+    expect(md).toContain('edition: "original"');
+    expect(md).not.toContain("system:");
+    expect(flattenTabviewBlocks("No tabs here.")).toBe("No tabs here.");
+  });
+
+  it("strips tech CSS/div/toc/promo chrome, preserves pipe tables, and emits explicit original edition", () => {
+    const raw = [
+      "title:Old Tech",
+      "[[module CSS]]",
+      ".redtext a { color: #993300; }",
+      "[[/module]]",
+      '[[div class="redtext" class="colored-links"]]',
+      "[[toc]]",
+      '[[div class="noselect" style="float:right; width: 20%;"]]',
+      "[[=]]",
+      '[[image http://spheresofpower.wikidot.com/local--files/test-page/The_Inventor\'s_Handbook.jpg link="https://www.drivethrurpg.com/product/274801/The-Inventors-Handbook?affiliate_id=549120"]]',
+      "**The Inventor's Handbook**",
+      "$4.99",
+      "[[/=]]",
+      "[[/div]]Training in the Tech sphere teaches you how to build gadgets.",
+      "",
+      "++ ##993300|Charge Pool##",
+      "||~ Ranks ||~ Charges ||",
+      "|| 1 || 4 ||",
+      "|| 5 || 6 ||",
+      "",
+      "+ ##993300|Archetypes Specializing In Tech##",
+      "++ -##993300|[[[Machinehead]]]##",
+      "The Machinehead is an Armiger.",
+      "[[/div]]",
+    ].join("\n");
+
+    const parsed = parseOldSopArticle(raw, OLD_ARTICLE_CONFIGS.tech, {
+      linkResolver: stubLinkResolver,
+    });
+
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.article.edition).toBe("original");
+    expect(parsed.article.body).toContain(
+      "Training in the Tech sphere teaches you how to build gadgets.",
+    );
+    expect(parsed.article.body).toContain("### Charge Pool");
+    expect(parsed.article.body).toContain("| Ranks | Charges |");
+    expect(parsed.article.body).toContain("| 1 | 4 |");
+    expect(parsed.article.body).toContain("| 5 | 6 |");
+    expect(parsed.article.body).toContain("### Machinehead");
+    expect(parsed.article.body).not.toContain("[[div");
+    expect(parsed.article.body).not.toContain("[[toc");
+    expect(parsed.article.body).not.toContain("drivethrurpg.com");
+    expect(parsed.article.body).not.toContain("$4.99");
+    expect(parsed.article.body).not.toContain("##993300|");
+
+    const md = renderArticleMarkdown(parsed.article);
+    expect(md).toContain('edition: "original"');
+  });
+
+  it("handles Batch 2 table quirks, multiline footnotes, bare Old body links, and new forbidden artifacts", () => {
+    const raw = [
+      "title:Old Magical Items",
+      "* [[[Old Apparatuses]]]",
+      "",
+      "**Chart: Range**",
+      "||~ Range Increments ||",
+      "|| Personal ||",
+      "|| Touch ||",
+      "",
+      "**Table: Purpose**",
+      "||~ d% ||~ Purpose ||~ Ego ||~ ",
+      "|| 01-20 || Defeat foes || +2 || ",
+      "",
+      '[[div style="float:left; width: 45%;"]]',
+      "||~ Factor ||~ Mod ||",
+      "|| Lesser || -2 || ",
+      "[[/div]]",
+      '[[div style="float:left; width: 45%;"]]',
+      "||~ Factors cont. ||~ Mod ||",
+      "|| Greater || +4 || ",
+      "[[/div]]",
+      "~~~~~",
+      "",
+      "||~ Early Firearms ||~ Dmg ||",
+      "|| Pistol || 1d8 ||",
+      "",
+      "||~ Advanced Firearms ||~ Dmg ||",
+      "|| Rifle || 1d10 ||",
+      "",
+      "^^*^^For details see Steelforge.",
+      "",
+      "^^2: Every +1 added increases",
+      "the DC and cost.^^",
+    ].join("\n");
+
+    const parsed = parseOldSopArticle(
+      raw,
+      OLD_ARTICLE_CONFIGS["magical-items"],
+      {
+        linkResolver: (t: string) =>
+          t.toLowerCase().includes("apparatuses")
+            ? "@power:article:apparatuses"
+            : null,
+      },
+    );
+
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.article.body).toContain(
+      "- [Apparatuses](@power:article:apparatuses)",
+    );
+    expect(parsed.article.body).toContain("| Range Increments |");
+    expect(parsed.article.body).toContain("| Personal |");
+    expect(parsed.article.body).toContain("| d% | Purpose | Ego |");
+    expect(parsed.article.body).toContain("| Lesser | -2 |\n| Greater | +4 |");
+    expect(parsed.article.body).toContain("**Advanced Firearms**");
+    expect(parsed.article.body).not.toMatch(/\|\s*\n(?:\s*\n)+\s*\|/);
+    expect(parsed.article.body).toContain("(*) For details see Steelforge.");
+    expect(parsed.article.body).toContain(
+      "*(2) Every +1 added increases the DC and cost.*",
+    );
+
+    // Table validation rejects mismatched columns and unclosed rows, accepts 1-col tables
+    const tableErrors: string[] = [];
+    validateArticleTables("||~ Only ||\n|| One ||", "one-col", tableErrors);
+    expect(tableErrors).toEqual([]);
+    validateArticleTables("||~ A ||~ B ||\n|| 1 ||", "mismatch", tableErrors);
+    expect(tableErrors).toHaveLength(1);
+
+    // Forbidden artifact checks cover tabview, tab, and remote image URLs
+    for (const sample of [
+      "[[tabview]]",
+      "[[tab Intro]]",
+      "[[/tab]]",
+      "https://example.com/cover.jpg",
+      "http://spheresofpower.wikidot.com/local--files/test-page/img.png",
+    ]) {
+      expect(findBodyArtifacts(sample).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("supports --batch1, --batch2, and default/--all CLI selection cleanly", () => {
+    const b1 = parseCliArgs(["--batch1"]);
+    expect(b1.batch).toBe("batch1");
+    expect(b1.articles).toHaveLength(27);
+    expect(b1.includeReuse).toBe(true);
+
+    const b2 = parseCliArgs(["--batch2"]);
+    expect(b2.batch).toBe("batch2");
+    expect(b2.articles).toHaveLength(10);
+    expect(b2.includeReuse).toBe(false);
+
+    const def = parseCliArgs([]);
+    expect(def.batch).toBe("all");
+    expect(def.articles).toHaveLength(37);
+    expect(def.includeReuse).toBe(true);
+
+    const all = parseCliArgs(["--all"]);
+    expect(all.batch).toBe("all");
+    expect(all.articles).toHaveLength(37);
+    expect(all.includeReuse).toBe(true);
   });
 });
