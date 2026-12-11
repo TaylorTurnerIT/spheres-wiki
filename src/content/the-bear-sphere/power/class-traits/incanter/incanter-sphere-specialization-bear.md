@@ -1,6 +1,7 @@
 ---
 id: "incanter-sphere-specialization-bear"
 name: "Bear Sphere Specialization"
+edition: "original"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
 ---

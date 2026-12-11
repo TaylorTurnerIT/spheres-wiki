@@ -1,6 +1,7 @@
 ---
 id: "armorist-chaotic-armament"
 name: "Chaotic Armament"
+edition: "original"
 tags: []
 featureId: "armorist-arsenal-trick"
 ---
