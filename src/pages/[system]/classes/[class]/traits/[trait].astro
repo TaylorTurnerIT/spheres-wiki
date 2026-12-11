@@ -8,6 +8,13 @@ import { buildOrderedTagIds } from '@/lib/tags';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import type { ClassTraitEntry, ClassEntry, BookMeta, TagEntry } from '@/lib/types';
 import { contentEntryKey } from '@/lib/entryIdentity';
+import {
+  buildEditionInfo,
+  CLASS_TRAIT_PAIRING,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+} from '@/lib/editionCounterparts';
 
 interface Props {
   trait: ClassTraitEntry;
@@ -16,47 +23,51 @@ interface Props {
   sourceBook: BookMeta | undefined;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
 }
 
-// fallow-ignore-next-line complexity
 export async function getStaticPaths() {
   const { classTraitMap, classMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
-  const paths = [];
   const classIndex = buildSystemIdIndex(classMap.values());
-  for (const { params: { system } } of getSystemPaths()) {
-    for (const [, trait] of classTraitMap) {
-      if (trait.system !== system) continue;
+  const routable = getSystemPaths().flatMap(({ params: { system } }) =>
+    [...classTraitMap.values()]
+      .filter((trait) => trait.system === system)
+      .flatMap((trait) => {
+        const cls = classIndex.get(systemIdKey(system, trait.className ?? ""));
+        return cls ? [{ trait, cls }] : [];
+      }),
+  );
+  const editions = buildEditionInfo(
+    routable.map(({ trait }) => trait),
+    bookMetaMap,
+    CLASS_TRAIT_PAIRING,
+  );
 
-      const cls = classIndex.get(systemIdKey(system, trait.className ?? ""));
-      if (!cls) continue;
-
-      const collEntry = allCollEntries.get(
-        contentEntryKey('class-trait', trait.system, trait.id),
-      );
-      const cacheKey = collEntry?.digest as string | undefined;
-
-      paths.push({
-        params: { system, class: cls.id, trait: trait.id },
-        props: {
-          trait,
-          cls,
-          collEntry,
-          sourceBook: bookMetaMap.get(trait.sourceBook),
-          tagMap,
-          bookMetaMap,
-        },
-        ...(cacheKey ? { cacheKey } : {}),
-      });
-    }
-  }
-
-  return paths;
+  return routable.map(({ trait, cls }) => {
+    const collEntry = allCollEntries.get(
+      contentEntryKey('class-trait', trait.system, trait.id),
+    );
+    const edition = getEditionInfo(editions, trait);
+    return {
+      params: { system: trait.system, class: cls.id, trait: trait.id },
+      props: {
+        trait,
+        cls,
+        collEntry,
+        sourceBook: bookMetaMap.get(trait.sourceBook),
+        tagMap,
+        bookMetaMap,
+        edition,
+      },
+      ...editionCacheKey(collEntry, edition?.counterpart),
+    };
+  });
 }
 
 const { system } = Astro.params;
-const { trait, cls, collEntry, sourceBook, tagMap, bookMetaMap } = Astro.props;
+const { trait, cls, collEntry, sourceBook, tagMap, bookMetaMap, edition } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
@@ -78,7 +89,8 @@ const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...coll
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
-  entryEdition={trait.edition}
+  entryEdition={edition?.currentEdition ?? trait.edition}
+  counterpart={edition?.counterpart}
   Content={TraitContent}
   prerequisites={trait.requires}
   pagefindFilters={["type:class-trait", searchFilter]}

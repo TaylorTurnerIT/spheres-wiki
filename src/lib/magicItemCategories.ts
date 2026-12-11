@@ -2,14 +2,13 @@
  * Magic item category registry, routes, and the links between magic items,
  * their rules articles, and their Ultimate or Original counterparts.
  */
+import { getArticleHref } from "./articleRoutes";
 import {
-  type ArticleEditionCounterpart,
-  findEditionCounterpart,
-  getArticleHref,
-  indexPowerEditions,
+  buildEditionInfo,
+  type EditionInfo,
   powerEntryEdition,
   preferredEditionEntry,
-} from "./articleRoutes";
+} from "./editionCounterparts";
 import { systemIdKey } from "./systems";
 import type {
   ArticleEntry,
@@ -122,10 +121,7 @@ export function getMagicItemCategoryBrowseUrl(slug: string): string {
   return `/magic-items/?category=${encodeURIComponent(slug)}`;
 }
 
-export type MagicItemEdition = {
-  currentEdition: PowerEdition;
-  counterpart?: ArticleEditionCounterpart;
-};
+export type MagicItemEdition = EditionInfo;
 
 /**
  * Edition data for every Power item that has an edition, keyed "system:id".
@@ -136,23 +132,7 @@ export function buildMagicItemEditionCounterparts(
   items: Iterable<MagicItemEntry>,
   bookMetaMap: Map<string, BookMeta>,
 ): Map<string, MagicItemEdition> {
-  const all = Array.from(items);
-  const index = indexPowerEditions(all, bookMetaMap);
-  const editions = new Map<string, MagicItemEdition>();
-  for (const item of all) {
-    const currentEdition = powerEntryEdition(item, bookMetaMap);
-    if (!currentEdition) continue;
-    editions.set(systemIdKey(item.system, item.id), {
-      currentEdition,
-      counterpart: findEditionCounterpart(
-        item,
-        currentEdition,
-        index,
-        getMagicItemUrl,
-      ),
-    });
-  }
-  return editions;
+  return buildEditionInfo(items, bookMetaMap, { hrefOf: getMagicItemUrl });
 }
 
 /** The article id that lists this item: explicit first, then by category. */

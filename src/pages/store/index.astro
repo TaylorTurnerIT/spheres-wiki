@@ -9,7 +9,7 @@ import { resolveEntries } from '@/lib/resolveEntries';
 import {
   CORE_BOOK_SLUGS,
   groupByPublisher,
-  isVisiblePublisherBook,
+  isStoreBook,
   latestReleases,
 } from '@/lib/bookCuration';
 import { url } from '@/lib/url';
@@ -38,7 +38,7 @@ const latestArrivals = latestReleases(
   2,
   new Set([...CORE_BOOK_SLUGS, 'unknown-source']),
 );
-const publisherGroups = groupByPublisher(allBooks.filter(isVisiblePublisherBook));
+const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
 ---
 <WikiPage
   title="Store — Spheres Wiki"

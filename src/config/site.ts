@@ -13,6 +13,8 @@ export type SystemGuide = {
   sidebarLabel?: string;
   desc: string;
   href: string;
+  /** Original-edition route of a guide that exists in both Power editions */
+  originalHref?: string;
 };
 
 export type SystemConfig = {
@@ -58,11 +60,13 @@ export const SYSTEMS: Record<string, SystemConfig> = {
         title: "Using Spheres of Power",
         desc: "Fundamental rules for casting, spell points, and caster levels.",
         href: "/power/using-spheres-of-power/",
+        originalHref: "/power/articles/using-spheres-of-power-sop/",
       },
       {
         title: "How to Build a Spherecaster",
         desc: "A step-by-step guide to creating your first magical character.",
         href: "/power/how-to-build-spherecaster/",
+        originalHref: "/power/articles/how-to-build-spherecaster-sop/",
       },
       {
         title: "Casting Traditions",

@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import {
   bookPublisher,
   byNewestFirst,
@@ -9,6 +12,7 @@ import {
   groupByPublisher,
   isDisplayableSourceBook,
   isDriveThruStoreUrl,
+  isStoreBook,
   isVisiblePublisherBook,
   latestReleases,
   publisherSlug,
@@ -21,6 +25,8 @@ const book = (over: Partial<BookMeta>): BookMeta => ({
   title: "B",
   publisher: "Drop Dead Studios",
   publishedDate: "2020-01-01",
+  price: "$9.99",
+  buyUrl: "https://www.drivethrurpg.com/product/1/B",
   ...over,
 });
 
@@ -80,6 +86,36 @@ describe("bookCuration", () => {
     expect(isVisiblePublisherBook(book({ publisher: "" }))).toBe(false);
   });
 
+  it("sells only visible publisher books that list a price or buy link", () => {
+    expect(isStoreBook(book({}))).toBe(true);
+    expect(isStoreBook(book({ buyUrl: undefined }))).toBe(true);
+    expect(isStoreBook(book({ price: undefined }))).toBe(true);
+    expect(isStoreBook(book({ price: "  ", buyUrl: " " }))).toBe(false);
+    expect(isStoreBook(book({ price: undefined, buyUrl: undefined }))).toBe(
+      false,
+    );
+    expect(isStoreBook(book({ publisher: "Paizo" }))).toBe(false);
+    expect(isStoreBook(book({ publisher: "__system__" }))).toBe(false);
+  });
+
+  it("keeps a non-commercial community book visible but off the store shelves", () => {
+    const community = book({
+      slug: "spheres-of-power-wiki",
+      publisher: "Spheres of Power Wiki (Community)",
+      publishedDate: "2030-01-01",
+      price: undefined,
+      buyUrl: undefined,
+    });
+    expect(isVisiblePublisherBook(community)).toBe(true);
+    expect(isStoreBook(community)).toBe(false);
+    expect(
+      latestReleases([community, book({ slug: "real" })], 2).map((b) => b.slug),
+    ).toEqual(["real"]);
+    expect(groupByPublisher([community]).map((group) => group.name)).toEqual([
+      "Spheres of Power Wiki (Community)",
+    ]);
+  });
+
   it("produces deterministic kebab-case publisher slugs", () => {
     expect(publisherSlug("Drop Dead Studios")).toBe("drop-dead-studios");
     expect(publisherSlug("Studio M—")).toBe("studio-m");
@@ -90,6 +126,9 @@ describe("bookCuration", () => {
       "lost-spheres-publishing",
     );
     expect(publisherSlug("Legendary Games")).toBe("legendary-games");
+    expect(publisherSlug("Spheres of Power Wiki (Community)")).toBe(
+      "spheres-of-power-wiki-community",
+    );
   });
 
   it("sorts newest first", () => {
@@ -288,5 +327,33 @@ describe("bookCuration", () => {
     expect(storeHost("https://paizo.com/products/btpy88yj")).toBe("paizo.com");
     expect(storeHost("not a url")).toBe("the publisher store");
     expect(storeHost("javascript:alert(1)")).toBe("the publisher store");
+  });
+
+  it("lists the real community wiki book as a publisher but not a store book", () => {
+    const raw = parseYaml(
+      readFileSync(
+        path.resolve(
+          process.cwd(),
+          "src/content/spheres-of-power-wiki/_book.yaml",
+        ),
+        "utf8",
+      ),
+    ) as Record<string, string | boolean | undefined>;
+    const wiki = book({
+      slug: "spheres-of-power-wiki",
+      title: String(raw.title),
+      publisher: String(raw.publisher),
+      publishedDate: String(raw.publishedDate),
+      price: raw.price as string | undefined,
+      buyUrl: raw.buyUrl as string | undefined,
+    });
+    expect(raw.staged).toBeUndefined();
+    expect(raw.title).toBe("Spheres of Power Wiki");
+    expect(raw.edition).toBe("original");
+    expect(isVisiblePublisherBook(wiki)).toBe(true);
+    expect(isStoreBook(wiki)).toBe(false);
+    expect(groupByPublisher([wiki])[0].name).toBe(
+      "Spheres of Power Wiki (Community)",
+    );
   });
 });

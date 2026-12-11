@@ -140,7 +140,8 @@ Adding content:
 | `src/lib/resolveEntries.ts` | builds `ResolvedMaps`, applies errata patches, links entries; keeps `_book.yaml` metadata for all books; fetches only real Astro collections; exports `getCollEntriesMap()` for cached raw entries |
 | `src/lib/entryIdentity.ts` | deterministic type/system identity assignment, source-book suffixes, and collision reports |
 | `src/lib/entryNormalization.ts` | one path-derived frontmatter normalization policy shared by Astro loading, resolution, and audits |
-| `src/lib/articleRoutes.ts` | generic system-scoped/systemless article route policy and Ultimate/Original pairing |
+| `src/lib/articleRoutes.ts` | generic system-scoped/systemless article route policy; Ultimate/Original pairing lives in `editionCounterparts.ts` |
+| `src/lib/editionCounterparts.ts` | sole Ultimate ↔ Original pairing logic (scoped by canonical sphere/class), `EditionSwitcher` pill options, `editionCacheKey` |
 | `src/lib/magicItemCategories.ts` | magic item category registry, routes, edition counterparts, and item ↔ rules article matching |
 | `src/lib/browseRow.ts` | row contract, search text, filter options, and tail payload shared by `/feats/` and `/magic-items/` |
 | `src/lib/classProgression.ts` | shared class BAB/save/caster/talent progression calculations |
