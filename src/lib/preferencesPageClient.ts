@@ -182,19 +182,22 @@ const bindEdition: Binder = (page) => {
     page,
     'input[name="pref-power-edition"]',
   );
+  const sync = () => {
+    document.documentElement.dataset.powerEdition = page.prefs.powerEdition;
+    for (const radio of radios) {
+      radio.checked = radio.value === page.prefs.powerEdition;
+    }
+  };
   for (const radio of radios) {
     onEvent(page, radio, "change", () => {
       if (!radio.checked) return;
       page.prefs.powerEdition =
         radio.value === "original" ? "original" : "ultimate";
       savePreferences(page.prefs);
+      sync();
     });
   }
-  return () => {
-    for (const radio of radios) {
-      radio.checked = radio.value === page.prefs.powerEdition;
-    }
-  };
+  return sync;
 };
 
 const bindAprilFools: Binder = (page) => {

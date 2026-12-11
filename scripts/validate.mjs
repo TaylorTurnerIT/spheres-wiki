@@ -121,6 +121,45 @@ const BODY_MARKUP_RULES = [
   },
 ];
 
+const VALID_POWER_EDITIONS = new Set(["ultimate", "original"]);
+
+function validateEditionField(edition, relPath) {
+  if (edition === undefined) return false;
+  if (typeof edition === "string" && VALID_POWER_EDITIONS.has(edition)) {
+    return false;
+  }
+  console.error(
+    `Invalid edition "${String(edition)}" in ${relPath} — expected "ultimate" or "original".`,
+  );
+  return true;
+}
+
+function validateBookYamlFile(dir, bookName) {
+  const bookPath = path.join(dir, bookName, "_book.yaml");
+  if (!fs.existsSync(bookPath)) return false;
+  try {
+    const bookMeta = parseYaml(fs.readFileSync(bookPath, "utf8"));
+    return Boolean(
+      bookMeta &&
+        validateEditionField(bookMeta.edition, path.relative(dir, bookPath)),
+    );
+  } catch (e) {
+    console.error(`Error parsing YAML in ${bookPath}: ${e.message}`);
+    return true;
+  }
+}
+
+function validateBookYamls(dir) {
+  const bookDirs = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  return bookDirs.reduce(
+    (failed, name) => validateBookYamlFile(dir, name) || failed,
+    false,
+  );
+}
+
 function validateBodyMarkup(bodyText, relPath) {
   let failed = false;
   for (const rule of BODY_MARKUP_RULES) {
@@ -142,7 +181,7 @@ const allFiles = getMarkdownFilesRecursively(contentDir, {
 const definedTags = new Set();
 const referencedTags = new Map(); // tagId -> [filePaths]
 const idMap = new Map(); // id -> [filePaths]
-let hasError = false;
+let hasError = validateBookYamls(contentDir);
 
 for (const filePath of allFiles) {
   const content = fs.readFileSync(filePath, "utf8");
@@ -172,6 +211,10 @@ for (const filePath of allFiles) {
   const inferred = inferFromPath(relPathFromBook);
   const entryType = frontmatter.type ?? inferred.type;
   const entryId = frontmatter.id ?? inferred.id;
+
+  if (validateEditionField(frontmatter.edition, relPath)) {
+    hasError = true;
+  }
 
   // v2 check: resolved id must match filename
   const fileSlug = path.basename(filePath, ".md");

@@ -4,6 +4,10 @@
  * shared by system index pages and the prestige class index (SPEC V49).
  * Pass `bookMetaMap` to label each class with its source book.
  */
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import type { BookMeta, ClassEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
@@ -11,26 +15,45 @@ interface Props {
   system: string;
   classes: ClassEntry[];
   bookMetaMap?: Map<string, BookMeta>;
+  /** Optional book map used only for preference provenance when source labels are hidden */
+  provenanceBooks?: Map<string, BookMeta>;
 }
 
-const { system, classes, bookMetaMap } = Astro.props;
+const { system, classes, bookMetaMap, provenanceBooks } = Astro.props;
+const effectiveBooks = bookMetaMap ?? provenanceBooks;
 
 function bookTitle(sourceBook: string): string | undefined {
   if (!bookMetaMap) return undefined;
   return bookMetaMap.get(sourceBook)?.title ?? sourceBook;
 }
 
-const items = classes.map((c) => ({
-  href: url(`/${system}/classes/${c.id}/`),
-  name: c.name,
-  desc: c.description ?? c.subtitle,
-  bookTitle: bookTitle(c.sourceBook),
-}));
+const items = classes.map((c) => {
+  const provenance = compactProvenance(
+    classifyEntryProvenance(
+      effectiveBooks?.get(c.sourceBook),
+      c.edition,
+      c.system,
+    ),
+  );
+  return {
+    href: url(`/${system}/classes/${c.id}/`),
+    name: c.name,
+    desc: c.description ?? c.subtitle,
+    bookTitle: bookTitle(c.sourceBook),
+    provenance,
+  };
+});
 ---
 
 <div class="class-roster">
   {items.map((item) => (
-    <a href={item.href} class="class-item" data-astro-prefetch="hover">
+    <a
+      href={item.href}
+      class="class-item"
+      data-astro-prefetch="hover"
+      data-pref-system={item.provenance ? system : undefined}
+      data-pref-provenance={item.provenance}
+    >
       <div class="class-item-header">
         <span class="class-item-name">{item.name}</span>
         {item.bookTitle && <span class="talent-source">{item.bookTitle}</span>}

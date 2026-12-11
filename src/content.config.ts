@@ -63,6 +63,7 @@ const baseFields = {
   name: z.string(),
   system: z.string().optional(),
   sourceBook: z.string().optional(),
+  edition: z.enum(["ultimate", "original"]).optional(),
   tags: z.array(z.string()).default([]),
   modifies: z.string().optional(),
 };

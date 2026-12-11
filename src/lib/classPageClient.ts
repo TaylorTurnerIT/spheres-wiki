@@ -35,6 +35,31 @@ function matchesTrait(card: HTMLElement, query: string): boolean {
   return (card.textContent ?? "").toLowerCase().includes(query);
 }
 
+function applyTraitCardFilter(
+  card: HTMLElement,
+  query: string,
+): { eligible: boolean; visible: boolean } {
+  const prefHidden = card.dataset.prefHidden === "true";
+  const filterHidden = !prefHidden && !matchesTrait(card, query);
+  card.dataset.filterHidden = String(filterHidden);
+  card.hidden = prefHidden || filterHidden;
+  return { eligible: !prefHidden, visible: !card.hidden };
+}
+
+function updateTraitFilterUi(
+  catalog: HTMLElement,
+  query: string,
+  visible: number,
+  eligible: number,
+): void {
+  const empty = catalog.querySelector<HTMLElement>("[data-trait-filter-empty]");
+  if (empty) empty.hidden = visible > 0 || eligible === 0;
+  const status = catalog.querySelector("[data-trait-filter-status]");
+  if (status) {
+    status.textContent = query ? `${visible} of ${eligible} match` : "";
+  }
+}
+
 function applyTraitFilter(input: HTMLInputElement): void {
   const catalog = input.closest<HTMLElement>(".trait-catalog");
   if (!catalog) return;
@@ -42,15 +67,10 @@ function applyTraitFilter(input: HTMLInputElement): void {
   const cards = Array.from(
     catalog.querySelectorAll<HTMLElement>(":scope > .entry-card-block"),
   );
-  for (const card of cards) card.hidden = !matchesTrait(card, query);
-  const visible = cards.filter((card) => !card.hidden).length;
-
-  const empty = catalog.querySelector<HTMLElement>("[data-trait-filter-empty]");
-  if (empty) empty.hidden = visible > 0;
-  const status = catalog.querySelector("[data-trait-filter-status]");
-  if (status) {
-    status.textContent = query ? `${visible} of ${cards.length} match` : "";
-  }
+  const stats = cards.map((card) => applyTraitCardFilter(card, query));
+  const eligible = stats.filter((item) => item.eligible).length;
+  const visible = stats.filter((item) => item.visible).length;
+  updateTraitFilterUi(catalog, query, visible, eligible);
 }
 
 function clearTraitFilter(wrapper: HTMLElement): void {

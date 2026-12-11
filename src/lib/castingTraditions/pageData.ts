@@ -1,4 +1,8 @@
 import { render } from "astro:content";
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { renderMarkdownFragment } from "@/lib/renderBody";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
@@ -6,6 +10,7 @@ import type {
   BookMeta,
   BoonEntry,
   DrawbackEntry,
+  PowerEdition,
   ResolvedMaps,
   TagEntry,
   TraditionEntry,
@@ -36,6 +41,8 @@ export type CastingTraditionCard = {
     entryId: string;
     kind: "drawback" | "sphere-drawback" | "boon";
   }[];
+  system: "power";
+  provenance?: string;
 };
 
 export type CastingTraditionSection = {
@@ -321,6 +328,18 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   );
   const sourceTitle = (sourceBook: string) =>
     bookMetaMap.get(sourceBook)?.title ?? sourceBook;
+  const entryProvenance = (entry: {
+    sourceBook: string;
+    edition?: PowerEdition;
+    system: string;
+  }) =>
+    compactProvenance(
+      classifyEntryProvenance(
+        bookMetaMap.get(entry.sourceBook),
+        entry.edition,
+        entry.system,
+      ),
+    );
 
   const traditionCardMeta = (
     tradition: TraditionEntry,
@@ -336,24 +355,32 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
             .join("/")
         : `Choose: ${tradition.cam.abilities.map((ability) => ability.toUpperCase()).join("/")}`,
   });
-  const standardTraditionCards = standardTraditions.map((tradition) => ({
-    id: tradition.id,
-    name: tradition.name,
-    sourceBookTitle: sourceTitle(tradition.sourceBook),
-    tagIds: tradition.tags ?? [],
-    Content: traditionContentMap.get(tradition.id),
-    metadata: traditionCardMeta(tradition, true),
-    entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
-  }));
-  const customTraditionCards = customTraditions.map((tradition) => ({
-    id: tradition.id,
-    name: tradition.name,
-    sourceBookTitle: sourceTitle(tradition.sourceBook),
-    tagIds: tradition.tags ?? [],
-    Content: traditionContentMap.get(tradition.id),
-    metadata: traditionCardMeta(tradition),
-    entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
-  }));
+  const standardTraditionCards: CastingTraditionCard[] = standardTraditions.map(
+    (tradition) => ({
+      id: tradition.id,
+      name: tradition.name,
+      sourceBookTitle: sourceTitle(tradition.sourceBook),
+      tagIds: tradition.tags ?? [],
+      Content: traditionContentMap.get(tradition.id),
+      metadata: traditionCardMeta(tradition, true),
+      entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
+      system: "power",
+      provenance: entryProvenance(tradition),
+    }),
+  );
+  const customTraditionCards: CastingTraditionCard[] = customTraditions.map(
+    (tradition) => ({
+      id: tradition.id,
+      name: tradition.name,
+      sourceBookTitle: sourceTitle(tradition.sourceBook),
+      tagIds: tradition.tags ?? [],
+      Content: traditionContentMap.get(tradition.id),
+      metadata: traditionCardMeta(tradition),
+      entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
+      system: "power",
+      provenance: entryProvenance(tradition),
+    }),
+  );
   const drawbackCard = (
     entry: DrawbackEntry,
     kind: "drawback" | "sphere-drawback",
@@ -374,6 +401,8 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
         ]
       : [],
     builderActions: [{ entryId: entry.id, kind }],
+    system: "power",
+    provenance: entryProvenance(entry),
   });
   // fallow-ignore-next-line complexity
   const generalDrawbackCards = generalDrawbacks.map((entry) =>
@@ -408,7 +437,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
         ]
       : []),
   ];
-  const boonCards = boons.map((entry) => ({
+  const boonCards: CastingTraditionCard[] = boons.map((entry) => ({
     id: entry.id,
     name: entry.name,
     sourceBookTitle: sourceTitle(entry.sourceBook),
@@ -418,6 +447,8 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       "Boon Cost": `${entry.boonCost} slot${entry.boonCost !== 1 ? "s" : ""}`,
     },
     builderActions: [{ entryId: entry.id, kind: "boon" as const }],
+    system: "power",
+    provenance: entryProvenance(entry),
   }));
 
   return {

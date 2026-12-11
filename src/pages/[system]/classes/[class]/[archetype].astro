@@ -10,6 +10,10 @@ import PageHeading from '@/components/PageHeading.astro';
 import EntryCard from '@/components/EntryCard.astro';
 import MobileToc from '@/components/MobileToc.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from '@/lib/contentPreferences';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
@@ -260,6 +264,9 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
       : {}),
   };
 }
+const archetypeProvenance = compactProvenance(
+  classifyEntryProvenance(sourceBook, archetype.edition, archetype.system),
+);
 ---
 <WikiPage title={`${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`} activeNamespace={system}>
 
@@ -275,7 +282,13 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
   <div class="content-columns">
     <div class="content-main">
 
-      <PageHeading name={archetype.name} system={system} type="type:archetype" searchFilter={searchFilter} />
+      <PageHeading
+        name={archetype.name}
+        system={system}
+        type="type:archetype"
+        searchFilter={searchFilter}
+        provenance={archetypeProvenance}
+      />
       <hr class="page-title-rule" />
 
       {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}
@@ -317,6 +330,14 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
                 metadata={trait.requires ? { Prerequisites: trait.requires } : undefined}
                 tagMap={tagMap}
                 bookMetaMap={bookMetaMap}
+                system={trait.system}
+                provenance={compactProvenance(
+                  classifyEntryProvenance(
+                    bookMetaMap.get(trait.sourceBook),
+                    trait.edition,
+                    trait.system,
+                  ),
+                )}
               />
             ))}
           </div>
@@ -337,6 +358,14 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
                 Content={FeatContent}
                 tagMap={tagMap}
                 bookMetaMap={bookMetaMap}
+                system={feat.system}
+                provenance={compactProvenance(
+                  classifyEntryProvenance(
+                    bookMetaMap.get(feat.sourceBook),
+                    feat.edition,
+                    feat.system,
+                  ),
+                )}
               />
             ))}
           </div>

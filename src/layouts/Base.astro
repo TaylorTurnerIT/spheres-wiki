@@ -69,6 +69,14 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
     <ClientRouter />
     <style is:inline>
       .scroll-restoring { opacity: 0; }
+      :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:original"],
+      :root[data-power-edition="ultimate"] [data-pref-provenance~="original"],
+      :root[data-power-edition="original"] [data-pref-provenance~="edition:ultimate"],
+      :root[data-power-edition="ultimate"] [data-provenance~="edition:original"],
+      :root[data-power-edition="ultimate"] [data-provenance~="original"],
+      :root[data-power-edition="original"] [data-provenance~="edition:ultimate"] {
+        display: none !important;
+      }
     </style>
     <script
       is:inline
@@ -181,6 +189,25 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
       if (!window.__spheresContentScaleRuntime) {
         window.__spheresContentScaleRuntime = true;
         document.addEventListener('astro:after-swap', applyStoredContentScale);
+      }
+      function applyStoredPowerEdition() {
+        try {
+          var storedEdition = localStorage.getItem('pref:power-edition');
+          var isOriginal =
+            storedEdition === 'original' ||
+            (storedEdition === null &&
+              localStorage.getItem('pref:power-original') === 'true');
+          document.documentElement.dataset.powerEdition = isOriginal
+            ? 'original'
+            : 'ultimate';
+        } catch {
+          document.documentElement.dataset.powerEdition = 'ultimate';
+        }
+      }
+      applyStoredPowerEdition();
+      if (!window.__spheresPowerEditionRuntime) {
+        window.__spheresPowerEditionRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredPowerEdition);
       }
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (sessionStorage.getItem('scroll-y')) {

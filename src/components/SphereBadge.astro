@@ -9,12 +9,20 @@ interface Props {
   system: "power" | "might" | "guile" | "champions";
   href?: string;
   badge?: string;
+  provenance?: string;
 }
 
-const { id, name, icon, system, href, badge } = Astro.props;
+const { id, name, icon, system, href, badge, provenance } = Astro.props;
 const linkUrl = href || (id ? url(`/${system}/${id}/`) : "#");
+const prefSystem = provenance ? system : undefined;
 ---
-<a href={linkUrl} class={`sphere-badge ${system}`} data-astro-prefetch="hover">
+<a
+  href={linkUrl}
+  class={`sphere-badge ${system}`}
+  data-astro-prefetch="hover"
+  data-pref-system={prefSystem}
+  data-pref-provenance={provenance}
+>
   {badge && <div class="sphere-badge-tag">{badge}</div>}
   <div class="sphere-badge-icon">
     <SphereIcon icon={icon} />

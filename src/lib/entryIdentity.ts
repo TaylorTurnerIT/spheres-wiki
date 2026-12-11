@@ -7,11 +7,14 @@
  * source-book suffix (for example `ability-sop`).
  */
 
+import type { PowerEdition } from "./types";
+
 export type IdentityEntry = {
   type: string;
   id: string;
   system?: string;
   modifies?: string;
+  edition?: PowerEdition;
 };
 
 export type IdentityRecord<T extends IdentityEntry = IdentityEntry> = {
@@ -19,6 +22,7 @@ export type IdentityRecord<T extends IdentityEntry = IdentityEntry> = {
   sourceBookTitle?: string;
   publishedDate: string;
   sourceIndex: number;
+  edition?: PowerEdition;
   entry: T;
 };
 
@@ -91,10 +95,26 @@ function scopedIdKey(
   return `${type}:${systemScope(system)}:${id}`;
 }
 
+function recordEdition<T extends IdentityEntry>(
+  record: IdentityRecord<T>,
+): PowerEdition | undefined {
+  if (record.entry.system !== "power") return undefined;
+  return record.entry.edition ?? record.edition;
+}
+
+function editionRank<T extends IdentityEntry>(
+  record: IdentityRecord<T>,
+): number {
+  return recordEdition(record) === "original" ? 1 : 0;
+}
+
 function compareRecords<T extends IdentityEntry>(
   a: IdentityRecord<T>,
   b: IdentityRecord<T>,
 ): number {
+  const aEdition = editionRank(a);
+  const bEdition = editionRank(b);
+  if (aEdition !== bEdition) return aEdition - bEdition;
   const aTime = Date.parse(a.publishedDate);
   const bTime = Date.parse(b.publishedDate);
   const aDate = Number.isNaN(aTime) ? 0 : aTime;
@@ -123,26 +143,45 @@ function nextAvailableId(
   return candidate;
 }
 
+function pickRelatedRecord(
+  candidates: AssignedIdentityRecord[],
+  sourceBook: string,
+  edition: PowerEdition | undefined,
+): AssignedIdentityRecord {
+  const sameBook = candidates.find(
+    (record) => record.sourceBook === sourceBook,
+  );
+  if (sameBook) return sameBook;
+  if (edition) {
+    const sameEdition = candidates.find(
+      (record) => recordEdition(record) === edition,
+    );
+    if (sameEdition) return sameEdition;
+  }
+  return candidates[0];
+}
+
 function rewriteRelatedId(
   type: string,
   system: string | undefined,
   id: string | undefined,
   sourceBook: string,
+  edition: PowerEdition | undefined,
   byAssignedId: Map<string, AssignedIdentityRecord[]>,
   byOriginalId: Map<string, AssignedIdentityRecord[]>,
 ): string | undefined {
   if (!id) return id;
 
-  const assigned = byAssignedId.get(scopedIdKey(type, system, id));
+  const key = scopedIdKey(type, system, id);
+  const original = byOriginalId.get(key);
+  if (original?.length) {
+    return pickRelatedRecord(original, sourceBook, edition).entry.id;
+  }
+
+  const assigned = byAssignedId.get(key);
   if (assigned?.length === 1) return assigned[0].entry.id;
 
-  const original = byOriginalId.get(scopedIdKey(type, system, id));
-  if (!original?.length) return id;
-
-  return (
-    original.find((record) => record.sourceBook === sourceBook)?.entry.id ??
-    original[0].entry.id
-  );
+  return id;
 }
 
 type RelatedIdRewriter = (type: string, id: unknown) => unknown;
@@ -189,6 +228,7 @@ function rewriteEntryRelationships<T extends IdentityEntry>(
   const entry = record.entry as IdentityEntry & Record<string, unknown>;
   const system = entry.system;
   const sourceBook = record.sourceBook;
+  const edition = recordEdition(record);
   const rewrite = (type: string, id: unknown): unknown =>
     typeof id === "string"
       ? rewriteRelatedId(
@@ -196,6 +236,7 @@ function rewriteEntryRelationships<T extends IdentityEntry>(
           system,
           id,
           sourceBook,
+          edition,
           byAssignedId,
           byOriginalId,
         )

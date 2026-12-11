@@ -1,5 +1,9 @@
 ---
 import EntryCard from "@/components/EntryCard.astro";
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import { url } from "@/lib/url";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { ClassTraitEntry, TagEntry, BookMeta } from "@/lib/types";
@@ -68,6 +72,14 @@ const filterLabel = `Filter ${featureName} options`;
         Content={TraitContent}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
+        system={trait.system}
+        provenance={compactProvenance(
+          classifyEntryProvenance(
+            bookMetaMap.get(trait.sourceBook),
+            trait.edition,
+            trait.system,
+          ),
+        )}
       >
         {trait.requires && (
           <p class="trait-catalog-requires"><strong>Prerequisites:</strong> {trait.requires}</p>

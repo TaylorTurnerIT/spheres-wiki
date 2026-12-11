@@ -13,6 +13,10 @@ import PageHeading from '@/components/PageHeading.astro';
 import ClassInfoBlock from '@/components/ClassInfoBlock.astro';
 import MobileToc from '@/components/MobileToc.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from '@/lib/contentPreferences';
 import { stripBodySource } from '@/lib/renderBody';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry, ArchetypeEntry, ArchetypeFeatureEntry, BookMeta, TagEntry } from '@/lib/types';
@@ -305,6 +309,9 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
 
 // Pre-compute archetype selector options for ArchetypeSwapper
 const archetypeOptions = archetypes.map(buildArchetypeOption);
+const classProvenance = compactProvenance(
+  classifyEntryProvenance(sourceBook, cls.edition, cls.system),
+);
 ---
 <WikiPage title={`${cls.name} — ${sysConfig.label} Wiki`} activeNamespace={system}>
 
@@ -318,7 +325,14 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
     <div class="content-main">
 
       <div class="class-header-row">
-        <PageHeading name={cls.name} system={system} type="type:class" searchFilter={searchFilter} subtitle={cls.subtitle} />
+        <PageHeading
+          name={cls.name}
+          system={system}
+          type="type:class"
+          searchFilter={searchFilter}
+          subtitle={cls.subtitle}
+          provenance={classProvenance}
+        />
         <ArchetypeSwapper
           options={archetypeOptions}
           archetypeFeatures={archetypeFeatures}

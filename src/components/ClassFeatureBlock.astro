@@ -1,6 +1,10 @@
 ---
 import EntryCard from "@/components/EntryCard.astro";
 import TraitCatalogSection from "@/components/TraitCatalogSection.astro";
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+} from "@/lib/contentPreferences";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { ClassFeatureEntry, ClassTraitEntry, TagEntry, BookMeta } from "@/lib/types";
 import { levelLabel } from '@/lib/levelLabel';
@@ -67,6 +71,14 @@ const { feature, Content, sourceBookTitle, traits, tagMap, bookMetaMap, systemId
         metadata={trait.requires ? { Prerequisites: trait.requires } : undefined}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
+        system={trait.system}
+        provenance={compactProvenance(
+          classifyEntryProvenance(
+            bookMetaMap.get(trait.sourceBook),
+            trait.edition,
+            trait.system,
+          ),
+        )}
       />
     ))
   )}
