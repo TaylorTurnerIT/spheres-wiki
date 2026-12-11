@@ -34,6 +34,7 @@ function stubLinkResolver(target: string): string | null {
     dark: "@power:sphere:dark",
     destruction: "@power:sphere:destruction",
     creation: "@power:sphere:creation",
+    technician: "@might:class:technician",
     "sphere-bestiary": "@power:article:sphere-bestiary",
     "sphere bestiary": "@power:article:sphere-bestiary",
     feats: "/feats/",
@@ -345,7 +346,138 @@ describe("parseOldSopClass", () => {
     }
   });
 
-  it("routes Worldwalker, Fey Binder, and Abjurer sources accurately across Hedgewitch and Incanter", () => {
+  it("routes Bear, Blood, Wild Magic, Worldwalker, EO2/Gen. HB reuse, and [CS] Tinker traits accurately", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "old-sop-attr-"));
+    try {
+      writeTestFile(
+        path.join(
+          tmpDir,
+          "expanded-options-2/power/class-traits/armorist/armorist-customized-bond.md",
+        ),
+        '---\nid: "armorist-customized-bond"\nname: "Customized Bond"\ntags: []\nfeatureId: "armorist-arsenal-trick"\n---\n\nExisting.\n',
+      );
+      writeTestFile(
+        path.join(
+          tmpDir,
+          "generals-handbook/power/class-traits/armorist/armorist-share-armory.md",
+        ),
+        '---\nid: "armorist-share-armory"\nname: "Share Armory"\ntags: []\nfeatureId: "armorist-arsenal-trick"\n---\n\nExisting.\n',
+      );
+      writeTestFile(
+        path.join(
+          tmpDir,
+          "champions-of-the-spheres/power/class-traits/hedgewitch/hedgewitch-champion.md",
+        ),
+        '---\nid: "hedgewitch-champion"\nname: "Champion"\ntags: []\nfeatureId: "hedgewitch-secret"\n---\n\nExisting.\n',
+      );
+
+      const armoristRaw = [
+        "title:Old Armorist",
+        "Intro.",
+        "**Alignment:** Any",
+        "**Hit Die:** d10",
+        "**Starting Wealth:** 5d6 x 10 gp.",
+        "**Class Skills:** The armorist’s class skills are Climb (Str).",
+        "**Skill Ranks Per Level:** 2 + Int modifier.",
+        "",
+        "+* Class Features",
+        buildTwentyLevelTable({}),
+        "++* Arsenal Trick",
+        "At 2nd level, gain an arsenal trick.",
+        "++++* ##000000|Chaotic Armament##",
+        "Add [[[armor | chaos buffer]]] to armor.",
+        "++++* Customized Bond",
+        "Gain Customized Bond.",
+        "++++* Share Armory",
+        "Share equipment with cohort.",
+      ].join("\n");
+
+      const armoristParsed = parseOldSopClass(
+        armoristRaw,
+        OLD_CLASS_CONFIGS.armorist,
+        { contentDir: tmpDir, linkResolver: stubLinkResolver },
+      );
+      expect(armoristParsed.errors).toEqual([]);
+      expect(armoristParsed.reusedTraits).toEqual([
+        { id: "armorist-customized-bond", bookSlug: "expanded-options-2" },
+        { id: "armorist-share-armory", bookSlug: "generals-handbook" },
+      ]);
+      const chaotic = requireById(
+        armoristParsed.traits,
+        "armorist-chaotic-armament",
+      );
+      expect(chaotic.bookSlug).toBe("wild-magic");
+      expect(chaotic.edition).toBe("original");
+      expect(renderClassTraitMarkdown(chaotic)).toContain(
+        'edition: "original"',
+      );
+
+      const hedgewitchRaw = [
+        "title:Old Hedgewitch",
+        "Intro.",
+        "**Alignment:** Any",
+        "**Hit Die:** d8",
+        "**Starting Wealth:** 3d6 x 10 gp.",
+        "**Class Skills:** The hedgewitch’s class skills are Craft (Int).",
+        "**Skill Ranks Per Level:** 6 + Int modifier.",
+        "",
+        "+* Class Features",
+        buildTwentyLevelTable({
+          bab: "3/4",
+          fort: "poor",
+          ref: "poor",
+          will: "good",
+          specials: { 1: "Casting, traditions", 2: "Secret" },
+        }),
+        "++* Traditions",
+        "Choose two traditions.",
+        "++++* ##00c000|Tinker [CS]##",
+        "Gain gadgets as the ##993300|[[[technician]]]##.",
+        "++* Secret",
+        "At 2nd level, gain a secret.",
+        "++++* Amateur Dreamwalker",
+        "Gain dreamwalker benefit.",
+        "++++* ##00c000|Amateur Tinker [CS]##",
+        "Gain tinker benefit.",
+        "++++* ##00c000|Champion [CS]##",
+        "Gain Champion feat.",
+      ].join("\n");
+
+      const hwParsed = parseOldSopClass(
+        hedgewitchRaw,
+        OLD_CLASS_CONFIGS.hedgewitch,
+        { contentDir: tmpDir, linkResolver: stubLinkResolver },
+      );
+      expect(hwParsed.errors).toEqual([]);
+      expect(hwParsed.reusedCsTraits).toEqual(["hedgewitch-champion"]);
+
+      const tinker = requireById(hwParsed.traits, "hedgewitch-tinker");
+      expect(tinker.bookSlug).toBe("champions-of-the-spheres");
+      expect(tinker.edition).toBe("original");
+      expect(tinker.body).toBe(
+        "Gain gadgets as the [technician](@might:class:technician).",
+      );
+      expect(renderClassTraitMarkdown(tinker)).toContain('edition: "original"');
+
+      const amateurTinker = requireById(
+        hwParsed.traits,
+        "hedgewitch-amateur-tinker",
+      );
+      expect(amateurTinker.bookSlug).toBe("champions-of-the-spheres");
+      expect(amateurTinker.edition).toBe("original");
+
+      const amateurDreamwalker = requireById(
+        hwParsed.traits,
+        "hedgewitch-amateur-dreamwalker",
+      );
+      expect(amateurDreamwalker.bookSlug).toBe("worldwalkers-handbook");
+      expect(amateurDreamwalker.edition).toBeUndefined();
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("routes Worldwalker, Fey Binder, Abjurer, Sanguinist, and Bear Sphere sources on Incanter", () => {
     const incanterRaw = [
       "title:Old Incanter",
       "The Incanter is a pure caster.",
@@ -375,6 +507,12 @@ describe("parseOldSopClass", () => {
       "^^Source: The Abjurer's Handbook^^",
       "Tune to the environment.",
       "",
+      "++++* [[[Bear]]]",
+      "**Bear Companion (Su):** Gain a bear companion.",
+      "",
+      "++++* [[[Blood]]]",
+      "**Hemorrhagic Magic (Su):** Add bleed damage.",
+      "",
       "++++* [[[Fallen Fey]]] [Fey HB]",
       "**Fey Skin (Ex):** Gain DR/cold iron.",
       "",
@@ -391,35 +529,47 @@ describe("parseOldSopClass", () => {
     });
 
     expect(parsed.errors).toEqual([]);
-    const byId = new Map(parsed.traits.map((t) => [t.id, t]));
-    expect(
-      byId.get("incanter-fey-servant-2-specialization-points")?.bookSlug,
-    ).toBe("fey-binders-handbook");
-    expect(
-      byId.get("incanter-fey-servant-2-specialization-points")?.edition,
-    ).toBeUndefined();
-    expect(
-      byId.get("incanter-master-of-mysteries-2-specialization-points")
-        ?.bookSlug,
-    ).toBe("abjurers-handbook");
-    expect(
-      byId.get("incanter-master-of-mysteries-2-specialization-points")?.edition,
-    ).toBe("original");
-    expect(
-      byId.get("incanter-sphere-specialization-fallen-fey")?.bookSlug,
-    ).toBe("fey-binders-handbook");
-    expect(
-      byId.get("incanter-protection-sub-specialization-lattice-weaver")
-        ?.bookSlug,
-    ).toBe("abjurers-handbook");
-    expect(
-      byId.get("incanter-protection-sub-specialization-lattice-weaver")
-        ?.edition,
-    ).toBe("original");
-    expect(
-      byId.get("incanter-protection-sub-specialization-lattice-weaver")
-        ?.featureId,
-    ).toBe("incanter-list-of-sphere-specializations");
+    const feyServant = requireById(
+      parsed.traits,
+      "incanter-fey-servant-2-specialization-points",
+    );
+    expect(feyServant.bookSlug).toBe("fey-binders-handbook");
+    expect(feyServant.edition).toBeUndefined();
+
+    const masterMyst = requireById(
+      parsed.traits,
+      "incanter-master-of-mysteries-2-specialization-points",
+    );
+    expect(masterMyst.bookSlug).toBe("abjurers-handbook");
+    expect(masterMyst.edition).toBe("original");
+
+    const bearSpec = requireById(
+      parsed.traits,
+      "incanter-sphere-specialization-bear",
+    );
+    expect(bearSpec.bookSlug).toBe("the-bear-sphere");
+    expect(bearSpec.edition).toBe("original");
+
+    const bloodSpec = requireById(
+      parsed.traits,
+      "incanter-sphere-specialization-blood",
+    );
+    expect(bloodSpec.bookSlug).toBe("sanguinists-handbook");
+    expect(bloodSpec.edition).toBeUndefined();
+
+    const fallenFey = requireById(
+      parsed.traits,
+      "incanter-sphere-specialization-fallen-fey",
+    );
+    expect(fallenFey.bookSlug).toBe("fey-binders-handbook");
+
+    const lattice = requireById(
+      parsed.traits,
+      "incanter-protection-sub-specialization-lattice-weaver",
+    );
+    expect(lattice.bookSlug).toBe("abjurers-handbook");
+    expect(lattice.edition).toBe("original");
+    expect(lattice.featureId).toBe("incanter-list-of-sphere-specializations");
   });
 
   it("fails validation on unexpected sections, unknown citations, unexpected [CS] traits, and same-edition collisions", () => {

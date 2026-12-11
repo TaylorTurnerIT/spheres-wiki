@@ -121,25 +121,60 @@ const BODY_SOURCE_BOOK_MAP = {
 
 // Mixed-edition books whose `_book.yaml` omits `edition` require explicit
 // `edition: "original"` in frontmatter on Original entries.
-const MIXED_EDITION_BOOKS = new Set(["abjurers-handbook"]);
+const MIXED_EDITION_BOOKS = new Set([
+  "abjurers-handbook",
+  "champions-of-the-spheres",
+  "the-bear-sphere",
+  "wild-magic",
+]);
 
 const PROTECTED_BOOKS = new Set([
   "ultimate-spheres-of-power",
-  "champions-of-the-spheres",
+  "expanded-options-2",
+  "generals-handbook",
 ]);
 
-// Existing `[CS]` class-trait files in `champions-of-the-spheres` that must be
-// reused in place without modification.
-const REUSED_CS_TRAIT_IDS = {
-  armorist: new Set(["armorist-champion", "armorist-combat-talent"]),
-  hedgewitch: new Set(["hedgewitch-champion", "hedgewitch-combat-talent"]),
+// Verified book attributions for archive traits lacking an inline citation or
+// body `^^Source: ...^^` line.
+const TRAIT_BOOK_OVERRIDES = {
+  armorist: {
+    "armorist-chaotic-armament": "wild-magic",
+  },
+  hedgewitch: {
+    "hedgewitch-amateur-dreamwalker": "worldwalkers-handbook",
+  },
+  incanter: {
+    "incanter-sphere-specialization-blood": "sanguinists-handbook",
+    "incanter-sphere-specialization-bear": "the-bear-sphere",
+  },
 };
 
-// `[CS]` traits from Champions of the Spheres that do not exist yet under
-// protected `champions-of-the-spheres/` and are deferred out of this wave.
-const DEFERRED_CS_TRAIT_IDS = {
+// Existing editionless class-trait files that must be reused in place without
+// modification.
+const REUSED_EXISTING_TRAITS = {
+  armorist: {
+    "armorist-champion": "champions-of-the-spheres",
+    "armorist-combat-talent": "champions-of-the-spheres",
+    "armorist-customized-bond": "expanded-options-2",
+    "armorist-share-armory": "generals-handbook",
+  },
+  hedgewitch: {
+    "hedgewitch-champion": "champions-of-the-spheres",
+    "hedgewitch-combat-talent": "champions-of-the-spheres",
+  },
+};
+
+// Explicitly approved new `[CS]` traits emitted into `champions-of-the-spheres`
+// with explicit `edition: "original"` frontmatter.
+const EMITTED_CS_TRAIT_IDS = {
   hedgewitch: new Set(["hedgewitch-tinker", "hedgewitch-amateur-tinker"]),
 };
+
+const ALL_EMITTED_CS_BASENAMES = new Set(
+  Object.values(EMITTED_CS_TRAIT_IDS).flatMap((set) =>
+    [...set].map((id) => `${id}.md`),
+  ),
+);
 
 const ABILITY_TYPE_MAP = {
   ex: "extraordinary",
@@ -709,7 +744,18 @@ function lookupBodySourceBook(bodySource, traitName, ctx) {
   );
 }
 
-function resolveTraitBook(parsedHeading, bodySource, primaryBook, ctx) {
+function defaultTraitBook(classId, traitId, primaryBook) {
+  const overrides = TRAIT_BOOK_OVERRIDES[classId];
+  return overrides?.[traitId] ?? primaryBook;
+}
+
+function resolveTraitBook(
+  parsedHeading,
+  bodySource,
+  primaryBook,
+  traitId,
+  ctx,
+) {
   if (parsedHeading.unknownBrackets.length > 0) {
     return recordCitationError(
       `Ambiguous citation brackets [${parsedHeading.unknownBrackets.join("][")}] on "${parsedHeading.name}" (${ctx.classId})`,
@@ -721,16 +767,19 @@ function resolveTraitBook(parsedHeading, bodySource, primaryBook, ctx) {
     parsedHeading.name,
     ctx,
   );
-  if (fromCitation === "") return "";
   const fromBody = lookupBodySourceBook(bodySource, parsedHeading.name, ctx);
-  if (fromBody === "") return "";
+  if (fromCitation === "" || fromBody === "") return "";
   if (fromCitation && fromBody && fromCitation !== fromBody) {
     return recordCitationError(
       `Conflicting sources on "${parsedHeading.name}" (${ctx.classId}): citation=${fromCitation} vs body=${fromBody}`,
       ctx,
     );
   }
-  return fromBody ?? fromCitation ?? primaryBook;
+  return (
+    fromBody ??
+    fromCitation ??
+    defaultTraitBook(ctx.classId, traitId, primaryBook)
+  );
 }
 
 function splitTraitSubBlocks(featureLines) {
@@ -792,37 +841,38 @@ function splitSphereSubSpecializations(block) {
   return { mainLines, subBlocks };
 }
 
-function handleCsTrait(traitId, parsedHeading, ctx) {
-  const reusedSet = REUSED_CS_TRAIT_IDS[ctx.classId];
-  if (reusedSet?.has(traitId)) {
-    const targetPath = ctx.contentDir
-      ? path.join(
-          ctx.contentDir,
-          "champions-of-the-spheres",
-          "power",
-          "class-traits",
-          ctx.classId,
-          `${traitId}.md`,
-        )
-      : null;
-    if (targetPath && !fs.existsSync(targetPath)) {
-      const msg = `Expected existing [CS] trait file missing at ${targetPath}`;
-      ctx.errors.push(msg);
-      return;
+function tryReuseExistingTrait(traitId, ctx) {
+  const reusedBook = REUSED_EXISTING_TRAITS[ctx.classId]?.[traitId];
+  if (!reusedBook) return false;
+  if (ctx.contentDir) {
+    const targetPath = path.join(
+      ctx.contentDir,
+      reusedBook,
+      "power",
+      "class-traits",
+      ctx.classId,
+      `${traitId}.md`,
+    );
+    if (!fs.existsSync(targetPath)) {
+      ctx.errors.push(
+        `Expected existing reused trait missing at ${targetPath}`,
+      );
+      return true;
     }
+  }
+  ctx.reusedTraits.push({ id: traitId, bookSlug: reusedBook });
+  if (reusedBook === "champions-of-the-spheres") {
     ctx.reusedCsTraits.push(traitId);
-    return;
   }
+  return true;
+}
 
-  const deferredSet = DEFERRED_CS_TRAIT_IDS[ctx.classId];
-  if (deferredSet?.has(traitId)) {
-    ctx.deferredCsTraits.push(traitId);
-    return;
-  }
-
+function isAllowedEmittedCsTrait(traitId, parsedHeading, ctx) {
+  if (EMITTED_CS_TRAIT_IDS[ctx.classId]?.has(traitId)) return true;
   const msg = `Unexpected [CS] trait "${parsedHeading.name}" (${traitId}) in ${ctx.classId}`;
   ctx.unknownCitations.push(msg);
   ctx.errors.push(msg);
+  return false;
 }
 
 function buildTraitCandidate(rawTitle, rawLines, featureId, options, ctx) {
@@ -839,11 +889,19 @@ function buildTraitCandidate(rawTitle, rawLines, featureId, options, ctx) {
     ctx.errors,
     `${ctx.classId}/${traitId}`,
   );
-  const bookSlug = resolveTraitBook(parsed, bodySource, ctx.primaryBook, ctx);
+  const bookSlug = resolveTraitBook(
+    parsed,
+    bodySource,
+    ctx.primaryBook,
+    traitId,
+    ctx,
+  );
   if (!bookSlug) return;
-
-  if (bookSlug === "champions-of-the-spheres") {
-    handleCsTrait(traitId, parsed, ctx);
+  if (tryReuseExistingTrait(traitId, ctx)) return;
+  if (
+    bookSlug === "champions-of-the-spheres" &&
+    !isAllowedEmittedCsTrait(traitId, parsed, ctx)
+  ) {
     return;
   }
 
@@ -1163,8 +1221,8 @@ function createClassParseContext(config, options, cleanCtx) {
     unmappedFeatureIds: [],
     bodyArtifacts: [],
     idCollisions: [],
+    reusedTraits: [],
     reusedCsTraits: [],
-    deferredCsTraits: [],
     errors: [],
   };
 }
@@ -1275,8 +1333,8 @@ export function parseOldSopClass(rawText, config, options = {}) {
     unmappedFeatureIds: ctx.unmappedFeatureIds,
     bodyArtifacts: ctx.bodyArtifacts,
     idCollisions: ctx.idCollisions,
+    reusedTraits: ctx.reusedTraits,
     reusedCsTraits: ctx.reusedCsTraits,
-    deferredCsTraits: ctx.deferredCsTraits,
     unmappedLinks: [...unmappedLinks].sort(),
     errors: ctx.errors,
   };
@@ -1408,8 +1466,14 @@ export function buildOutputPlan(parsed, contentDir) {
   return plan;
 }
 
+function isBlockedProtectedWrite(item) {
+  if (PROTECTED_BOOKS.has(item.bookSlug)) return true;
+  if (item.bookSlug !== "champions-of-the-spheres") return false;
+  return !ALL_EMITTED_CS_BASENAMES.has(path.basename(item.filePath));
+}
+
 function writeSingleItem(item, mode) {
-  if (PROTECTED_BOOKS.has(item.bookSlug)) {
+  if (isBlockedProtectedWrite(item)) {
     throw new Error(
       `Refusing to write to protected book "${item.bookSlug}": ${item.filePath}`,
     );
@@ -1491,13 +1555,11 @@ function countByBook(plan) {
 
 function logClassReport(classId, parsed, plan, writeResult) {
   console.log(
-    `[${classId}] features=${parsed.features.length} traits=${parsed.traits.length} reusedCS=${parsed.reusedCsTraits.length} deferredCS=${parsed.deferredCsTraits.length} files=${plan.length} written=${writeResult.written} unchanged=${writeResult.unchanged} books=${JSON.stringify(countByBook(plan))}`,
+    `[${classId}] features=${parsed.features.length} traits=${parsed.traits.length} reused=${parsed.reusedTraits.length} files=${plan.length} written=${writeResult.written} unchanged=${writeResult.unchanged} books=${JSON.stringify(countByBook(plan))}`,
   );
-  if (parsed.reusedCsTraits.length > 0) {
-    console.log(`  REUSED [CS]: ${parsed.reusedCsTraits.join(", ")}`);
-  }
-  if (parsed.deferredCsTraits.length > 0) {
-    console.log(`  DEFERRED [CS]: ${parsed.deferredCsTraits.join(", ")}`);
+  if (parsed.reusedTraits.length > 0) {
+    const labels = parsed.reusedTraits.map((r) => `${r.id} (${r.bookSlug})`);
+    console.log(`  REUSED: ${labels.join(", ")}`);
   }
   if (parsed.unmappedLinks.length > 0) {
     console.log(`  UNMAPPED LINKS: ${parsed.unmappedLinks.join(" | ")}`);
