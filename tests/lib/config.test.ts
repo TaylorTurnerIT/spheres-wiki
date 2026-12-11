@@ -53,6 +53,11 @@ describe("site.ts — SYSTEMS record", () => {
         expect(guide.desc.length).toBeGreaterThan(0);
         expect(guide.href.startsWith("/")).toBe(true);
         expect(guide.href.endsWith("/")).toBe(true);
+        if (guide.originalHref) {
+          expect(guide.originalHref.startsWith("/")).toBe(true);
+          expect(guide.originalHref.endsWith("/")).toBe(true);
+          expect(guide.originalHref).not.toBe(guide.href);
+        }
       }
     }
   });

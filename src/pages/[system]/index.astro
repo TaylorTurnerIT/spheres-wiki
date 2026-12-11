@@ -12,7 +12,7 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from '@/lib/contentPreferences';
-import { getSystemPaths, resolveSystem } from '@/lib/systems';
+import { editionLinks, getSystemPaths, resolveSystem } from '@/lib/systems';
 import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
 
 interface Props {
@@ -141,8 +141,8 @@ const systemQuickLinks = quickLinksBySystem[system];
 
   <hr class="page-title-rule" />
   <div class="gs-grid">
-    {cards.map(card => card.href ? (
-      <a href={url(card.href)} class="gs-card" data-astro-prefetch="hover">
+    {cards.flatMap(card => card.href ? editionLinks(card).map(link => (
+      <a href={url(link.href)} class="gs-card" data-astro-prefetch="hover" data-provenance={link.provenance}>
         <div class="gs-card-icon">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h5a1 1 0 0 1 1 1v9H2V3zM14 3H9a1 1 0 0 0-1 1v9h6V3z"/>
@@ -154,7 +154,7 @@ const systemQuickLinks = quickLinksBySystem[system];
         </div>
         <span class="gs-card-arrow" aria-hidden="true">→</span>
       </a>
-    ) : (
+    )) : [(
       <button type="button" class="gs-card" disabled title="Coming soon">
         <div class="gs-card-icon">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -167,7 +167,7 @@ const systemQuickLinks = quickLinksBySystem[system];
         </div>
         <span class="gs-card-arrow" aria-hidden="true">→</span>
       </button>
-    ))}
+    )])}
   </div>
   <hr class="page-title-rule" />
 
@@ -235,7 +235,8 @@ const systemQuickLinks = quickLinksBySystem[system];
             <div class="quick-links-group">
               <h3 class="quick-links-heading">Equipment</h3>
               <ul class="quick-links-list">
-                <li><a href={url("/power/how-to-build-spherecaster/#what-about-equipment")}>Equipment guidance</a></li>
+                <li data-provenance="edition:ultimate"><a href={url("/power/how-to-build-spherecaster/#what-about-equipment")}>Equipment guidance</a></li>
+                <li data-provenance="edition:original"><a href={url("/power/articles/how-to-build-spherecaster-sop/#what-about-equipment")}>Equipment guidance</a></li>
                 <li><a href={url("/magic-items/")}>Browse all magic items</a></li>
               </ul>
             </div>
@@ -243,7 +244,7 @@ const systemQuickLinks = quickLinksBySystem[system];
               <h3 class="quick-links-heading">Rules</h3>
               <ul class="quick-links-list">
                 <li><a href={url("/power/casting-traditions/")}>Casting Traditions</a></li>
-                <li><a href={url("/power/using-spheres-of-power/#stacking-oaths")}>Stacking Oaths</a></li>
+                <li data-provenance="edition:ultimate"><a href={url("/power/using-spheres-of-power/#stacking-oaths")}>Stacking Oaths</a></li>
                 <li data-pref-provenance="edition:ultimate"><a href={url("/power/articles/about-advanced-magic/#wild-magic")}>Wild Magic</a></li>
                 <li data-pref-provenance="edition:original"><a href={url("/power/articles/about-advanced-magic-sop/#wild-magic")}>Wild Magic</a></li>
                 <li><a href={url("/pages/#power")}>All Spheres of Power pages</a></li>

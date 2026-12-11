@@ -4,8 +4,15 @@ import { url } from "@/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildOrderedTagIds } from '@/lib/tags';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
+import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
+import {
+  buildTalentEditionIndex,
+  editionCacheKey,
+  type EditionInfo,
+  talentEditionInfo,
+  talentRouteSpheres,
+} from '@/lib/editionCounterparts';
 import type { TalentEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
 
 interface Props {
@@ -15,60 +22,35 @@ interface Props {
   sourceBook: BookMeta | undefined;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
 }
 
-// fallow-ignore-next-line complexity
 export async function getStaticPaths() {
   const { talentMap, sphereMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
-  const paths = [];
-  const sphereIndex = buildSystemIdIndex(sphereMap.values());
+  const spheres = [...sphereMap.values()];
+  const editionIndex = buildTalentEditionIndex(talentMap.values(), spheres, bookMetaMap);
 
-  for (const { params: { system } } of getSystemPaths()) {
-    for (const [, talent] of talentMap) {
-      if (talent.system !== system) continue;
-
-      const collEntry = allCollEntries.get(contentEntryKey('talent', talent.system, talent.id));
-      const cacheKey = collEntry?.digest as string | undefined;
-
-      const sphere = sphereIndex.get(systemIdKey(system, talent.sphere ?? ""));
-      if (sphere) {
-        paths.push({
-          params: { system, sphere: sphere.id, talent: talent.id },
-          props: { talent, sphere, collEntry, sourceBook: bookMetaMap.get(talent.sourceBook), tagMap, bookMetaMap },
-          ...(cacheKey ? { cacheKey } : {}),
+  return getSystemPaths().flatMap(({ params: { system } }) =>
+    [...talentMap.values()]
+      .filter((talent) => talent.system === system)
+      .flatMap((talent) => {
+        const collEntry = allCollEntries.get(contentEntryKey('talent', talent.system, talent.id));
+        return talentRouteSpheres(talent, spheres).map((sphere) => {
+          const edition = talentEditionInfo(talent, sphere, editionIndex);
+          return {
+            params: { system, sphere: sphere.id, talent: talent.id },
+            props: { talent, sphere, collEntry, sourceBook: bookMetaMap.get(talent.sourceBook), tagMap, bookMetaMap, edition },
+            ...editionCacheKey(collEntry, edition?.counterpart),
+          };
         });
-      }
-
-      if (talent.dualSphere === "any") {
-        for (const s of sphereMap.values()) {
-          if (s.system === system && s.id !== talent.sphere) {
-            paths.push({
-              params: { system, sphere: s.id, talent: talent.id },
-              props: { talent, sphere: s, collEntry, sourceBook: bookMetaMap.get(talent.sourceBook), tagMap, bookMetaMap },
-              ...(cacheKey ? { cacheKey } : {}),
-            });
-          }
-        }
-      } else if (talent.dualSphere) {
-        const dualSphere = sphereIndex.get(systemIdKey(system, talent.dualSphere));
-        if (dualSphere) {
-          paths.push({
-            params: { system, sphere: dualSphere.id, talent: talent.id },
-            props: { talent, sphere: dualSphere, collEntry, sourceBook: bookMetaMap.get(talent.sourceBook), tagMap, bookMetaMap },
-            ...(cacheKey ? { cacheKey } : {}),
-          });
-        }
-      }
-    }
-  }
-
-  return paths;
+      }),
+  );
 }
 
 const { system } = Astro.params;
-const { talent, sphere, collEntry, sourceBook, tagMap, bookMetaMap } = Astro.props;
+const { talent, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
@@ -90,7 +72,8 @@ const TalentContent = collEntry ? (await render(collEntry)).Content : null;
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
-  entryEdition={talent.edition}
+  entryEdition={edition?.currentEdition ?? talent.edition}
+  counterpart={edition?.counterpart}
   Content={TalentContent}
   pagefindFilters={[searchFilter, "type:talent"]}
   pagefindMeta={{

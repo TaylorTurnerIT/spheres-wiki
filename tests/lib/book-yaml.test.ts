@@ -11,6 +11,8 @@ const REQUIRED_FIELDS = [
   "buyUrl",
 ] as const;
 const STAGED_REQUIRED_FIELDS = ["title", "publisher"] as const;
+// Non-commercial community books have no storefront, price, or release date.
+const COMMUNITY_PUBLISHER_RE = /\(Community\)$/;
 const EPOCH_DATE = "1970-01-01";
 // Price must match $_.__ format (dollar + digits + dot + two digits). PLACEHOLDER is not acceptable.
 const PRICE_RE = /^\$\d+\.\d{2}$/;
@@ -18,6 +20,14 @@ const PRICE_RE = /^\$\d+\.\d{2}$/;
 const contentDir = path.resolve(__dirname, "../../src/content");
 
 const SYSTEM_BOOKS = new Set(["__built-in__"]);
+
+/** Staged and community books have no storefront data to verify. */
+function hasNoStorefront(data: Record<string, unknown>): boolean {
+  return (
+    data.staged === true ||
+    COMMUNITY_PUBLISHER_RE.test(String(data.publisher ?? "").trim())
+  );
+}
 
 function getSourceBookDirs(): string[] {
   if (!fs.existsSync(contentDir)) return [];
@@ -69,8 +79,9 @@ describe("_book.yaml validation", () => {
     for (const book of sourceBooks) {
       const data = loadBookYaml(book);
       if (!data) continue;
-      const fields =
-        data.staged === true ? STAGED_REQUIRED_FIELDS : REQUIRED_FIELDS;
+      const fields = hasNoStorefront(data)
+        ? STAGED_REQUIRED_FIELDS
+        : REQUIRED_FIELDS;
       for (const field of fields) {
         const val = data[field];
         if (val === undefined || String(val).trim() === "") {
@@ -89,7 +100,7 @@ describe("_book.yaml validation", () => {
     const violations: string[] = [];
     for (const book of sourceBooks) {
       const data = loadBookYaml(book);
-      if (!data || data.staged === true) continue;
+      if (!data || hasNoStorefront(data)) continue;
       if (String(data.publishedDate ?? "") === EPOCH_DATE) {
         violations.push(book);
       }
@@ -103,7 +114,7 @@ describe("_book.yaml validation", () => {
     const violations: string[] = [];
     for (const book of sourceBooks) {
       const data = loadBookYaml(book);
-      if (!data || data.staged === true) continue;
+      if (!data || hasNoStorefront(data)) continue;
       const price = String(data.price ?? "");
       if (price === "PLACEHOLDER" || !PRICE_RE.test(price)) {
         violations.push(
