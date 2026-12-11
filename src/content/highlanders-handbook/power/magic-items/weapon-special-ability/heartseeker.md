@@ -2,7 +2,6 @@
 id: "heartseeker"
 name: "Heartseeker"
 category: "weapon-special-ability"
-edition: "ultimate"
 price: "+1 bonus"
 casterLevel: "7th"
 aura: "moderate Death"

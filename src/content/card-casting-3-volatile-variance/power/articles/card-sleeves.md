@@ -31,6 +31,10 @@ Card sleeves are normally made with the Craft Implement Of Power feat, but can a
 | +9 | 40,500 |
 | +10 | 50,000 |
 
+### Card Sleeve Special Abilities
+
+The following abilities may only be applied to card sleeves
+
 ### Card Sleeves and Automatic Bonus Progression/Oath Boons
 
 When a character would gain an enhanced implement from Automatic Bonus Progression or the Enhanced Armaments Oath Boon, they may instead gain four card sleeves with equal enhancement value to the implement or 16 card sleeves with enhancement value 2 lower than the implement (minimum 1).
