@@ -706,6 +706,7 @@ describe("V67 — canonicalClassName from real resolved content", () => {
       slug: book,
       publishedDate: meta.publishedDate,
       sourceBookTitle: meta.title,
+      edition: meta.edition,
       entries: [
         readEntry(book, "power/classes/shifter.md"),
         readEntry(book, "power/class-traits/shifter/shifter-animal-hide.md"),
@@ -736,17 +737,22 @@ describe("V67 — canonicalClassName from real resolved content", () => {
       original: requireTrait(traits, "spheres-of-power"),
       ultimate: requireTrait(traits, "ultimate-spheres-of-power"),
       info: buildEditionInfo(traits, maps.bookMetaMap, CLASS_TRAIT_PAIRING),
+      classInfo: buildEditionInfo(
+        maps.classMap.values(),
+        maps.bookMetaMap,
+        CLASS_PAIRING,
+      ),
     };
   };
 
-  // The older Original book keeps the bare ids; the Ultimate duplicate is
-  // suffixed and must remember the class it was authored under.
-  it("records the authored class name on the suffixed duplicate only", () => {
+  // Edition ranking gives the Ultimate book the bare ids; the Original
+  // duplicate is suffixed and must remember the class it was authored under.
+  it("records the authored class name on the suffixed Original duplicate only", () => {
     const { original, ultimate } = resolveShifterTraits();
-    expect(original.className).toBe("shifter");
-    expect(original.canonicalClassName).toBeUndefined();
-    expect(ultimate.className).not.toBe("shifter");
-    expect(ultimate.canonicalClassName).toBe("shifter");
+    expect(ultimate.className).toBe("shifter");
+    expect(ultimate.canonicalClassName).toBeUndefined();
+    expect(original.className).toBe("shifter-sop");
+    expect(original.canonicalClassName).toBe("shifter");
   });
 
   it("pairs the real traits across editions in both directions", () => {
@@ -756,6 +762,16 @@ describe("V67 — canonicalClassName from real resolved content", () => {
     );
     expect(info.get(`power:${original.id}`)?.counterpart?.href).toContain(
       `/traits/${ultimate.id}/`,
+    );
+  });
+
+  it("pairs the real Shifter classes across editions in both directions", () => {
+    const { classInfo } = resolveShifterTraits();
+    expect(classInfo.get("power:shifter")?.counterpart?.href).toBe(
+      "/power/classes/shifter-sop/",
+    );
+    expect(classInfo.get("power:shifter-sop")?.counterpart?.href).toBe(
+      "/power/classes/shifter/",
     );
   });
 });
