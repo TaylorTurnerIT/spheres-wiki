@@ -268,8 +268,8 @@ for (const filePath of allFiles) {
       hasError = true;
     }
 
-    // Book+type-scoped ID uniqueness: same talent name in different books is valid.
-    const typeIdKey = `${entryType}:${bookSlug}:${entryId}`;
+    // Book+type+system-scoped ID uniqueness: same entry ID in different books or systems is valid.
+    const typeIdKey = `${entryType}:${bookSlug}:${effectiveSystem ?? ""}:${entryId}`;
     if (!idMap.has(typeIdKey)) idMap.set(typeIdKey, []);
     idMap.get(typeIdKey).push(filePath);
   }
