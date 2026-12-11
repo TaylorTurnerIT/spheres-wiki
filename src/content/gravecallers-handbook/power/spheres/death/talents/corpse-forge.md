@@ -2,6 +2,7 @@
 id: "corpse-forge"
 name: "Corpse Forge"
 tier: advanced
+edition: "ultimate"
 tags: ["dominion"]
 ---
 **Prerequisites:** Death sphere (Corpse Manipulation), caster level 3rd.

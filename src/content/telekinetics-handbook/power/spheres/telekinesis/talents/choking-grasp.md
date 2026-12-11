@@ -1,0 +1,10 @@
+---
+id: "choking-grasp"
+name: "Choking Grasp"
+tier: advanced
+tags: []
+---
+
+**Prerequisites:** Telekinesis Sphere, Telekinetic Crush, 15th CL or higher
+
+As either a stand-alone standard action or as part of maintaining a Hostile Lift, you may spend 2 spell points to suffocate a target within your telekinesis range. The target must make a Fortitude save or have its hit points drop to 0 and fall unconscious on its next turn as if it had failed a constitution check against suffocation. In the next round the target must make a second Fortitude save or drop to -1 hit points begin dying. In the round following that they must make another Fortitude save or suffocate and die. Succeeding on any of these saves prevents further saves and stops the effects from worsening, but does not negate the effects of any previously failed saves. This talent only affects living creatures that must breathe.

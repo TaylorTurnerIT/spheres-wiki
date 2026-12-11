@@ -1,0 +1,10 @@
+---
+id: "compel-possessor"
+name: "Compel Possessor"
+tier: advanced
+tags: ["curse"]
+---
+
+**Prerequisites:** Fate sphere, Exorcism, Mark of Judgment, 15th CL or higher.
+
+When you successfully remove an effect or possessor using the Exorcism word, you may spend 3 spell points and one hour to bind the spirit of the target's possessor. The originator of the effect or possession is placed under the effect of your geas or Mark of Judgment (your choice), regardless of its distance from you.
