@@ -2,6 +2,7 @@
 id: channeled-detonation
 name: Channeled Detonation
 sphere: death
+edition: "ultimate"
 tags:
   - channeling
 tier: feat
