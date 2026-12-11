@@ -64,6 +64,25 @@ const PAREN_TAG_MAP = {
   "sensory: touch": ["sensory", "touch"],
   "sensory: magic": ["magic", "sensory"],
   "sensory: taste & smell": ["sensory", "taste-smell"],
+  vitality: "vitality",
+  lens: "lens",
+  light: "light",
+  nimbus: "nimbus",
+  charm: "charm",
+  cloud: "cloud",
+  cognition: "cognition",
+  spirit: "spirit",
+  geomancing: "geomancing",
+  air: "air",
+  earth: "earth",
+  fire: "fire",
+  metal: "metal",
+  plant: "plant",
+  plantlife: "plant",
+  water: "water",
+  aegis: "aegis",
+  ward: "ward",
+  succor: "succor",
 };
 
 function buildFeatSection(sphereName, extraCategories = []) {
@@ -98,7 +117,19 @@ const COMBAT_FEAT_CATEGORY = {
 // Mixed-edition books whose `_book.yaml` omits `edition` because they also
 // carry live shared/Ultimate entries; Original entries placed here must carry
 // explicit `edition: "original"` in frontmatter.
-const MIXED_EDITION_BOOKS = new Set(["spheres-apocrypha-apex-shifter"]);
+const MIXED_EDITION_BOOKS = new Set([
+  "abjurers-handbook",
+  "spheres-apocrypha-apex-shifter",
+  "spheres-apocrypha-cognition-talents",
+]);
+
+function mapTalentBooks(groups) {
+  const out = {};
+  for (const [bookSlug, ids] of Object.entries(groups)) {
+    for (const id of ids) out[id] = bookSlug;
+  }
+  return out;
+}
 
 export const OLD_SPHERE_CONFIGS = {
   alteration: {
@@ -604,6 +635,304 @@ export const OLD_SPHERE_CONFIGS = {
       ]),
     ],
   },
+  life: {
+    sourceFile: "old-life.txt",
+    sphere: "life",
+    name: "Life",
+    icon: "life",
+    introMode: "overview",
+    defaultDescription: "You wield the powers of life.",
+    coreBook: "spheres-of-power",
+    handbookBook: "vivomancers-handbook",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Invigorate", "Cure", "Restore"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Life Talents": [],
+      "Vitality Talents": ["vitality"],
+    },
+    overviewSections: ["Player's Guide"],
+    allowedSkippedSections: [
+      "Life Feats",
+      "Advanced Life Talents",
+      "Life Drawbacks",
+    ],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Vitality Talents", tiers: ["basic"], tags: ["vitality"] },
+          {
+            label: "Life Talents",
+            tiers: ["basic"],
+            excludeTags: ["vitality"],
+          },
+          { label: "Advanced Life Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Life"),
+    ],
+  },
+  light: {
+    sourceFile: "old-light.txt",
+    sphere: "light",
+    name: "Light",
+    icon: "light",
+    coreBook: "spheres-of-power",
+    handbookBook: "illuminators-handbook",
+    apocBook: "spheres-apocrypha-light-talents",
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Glow"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Light Sphere Talents": [],
+      "Lens Talents": ["lens"],
+      "Light Talents": ["light"],
+      "Nimbus Talents": ["nimbus"],
+    },
+    overviewSections: [],
+    allowedSkippedSections: [
+      "Light Feats",
+      "Advanced Light Talents",
+      "Light Drawbacks",
+    ],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Lens Talents", tiers: ["basic"], tags: ["lens"] },
+          { label: "Light Talents", tiers: ["basic"], tags: ["light"] },
+          { label: "Nimbus Talents", tiers: ["basic"], tags: ["nimbus"] },
+          {
+            label: "Light Sphere Talents",
+            tiers: ["basic"],
+            excludeTags: ["lens", "light", "nimbus"],
+          },
+          { label: "Advanced Light Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Light", [COMBAT_FEAT_CATEGORY]),
+    ],
+  },
+  mind: {
+    sourceFile: "old-mind.txt",
+    sphere: "mind",
+    name: "Mind",
+    icon: "mind",
+    introMode: "first-sentence",
+    coreBook: "spheres-of-power",
+    handbookBook: "mentalists-handbook",
+    apocBook: "spheres-apocrypha-cognition-talents",
+    apocBookByTalentId: {},
+    idOverrides: {
+      "arcane-calculation": "arcane-calculation-sop",
+      epiphany: "epiphany-sop",
+      "flawless-precision": "flawless-precision-sop",
+      "intuit-knowledge": "intuit-knowledge-sop",
+      "parallel-cognition": "parallel-cognition-sop",
+      polyglot: "polyglot-sop",
+      "rapid-processing": "rapid-processing-sop",
+    },
+    baseHeadingNames: ["Charm"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Mind Talents": [],
+      "Charm Talents": ["charm"],
+      "Cloud Talents": ["cloud"],
+      "Cognition Talents": ["cognition"],
+    },
+    advancedTalentSections: {
+      "Old Advanced Mind Talents": [],
+    },
+    skipPreambleSections: ["Old Advanced Mind Talents"],
+    overviewSections: ["Cloud", "Cognition", "About Dreamscapes"],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Charm Talents", tiers: ["basic"], tags: ["charm"] },
+          { label: "Cloud Talents", tiers: ["basic"], tags: ["cloud"] },
+          { label: "Cognition Talents", tiers: ["basic"], tags: ["cognition"] },
+          {
+            label: "Mind Talents",
+            tiers: ["basic"],
+            excludeTags: ["charm", "cloud", "cognition"],
+          },
+          { label: "Advanced Mind Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Mind", [COMBAT_FEAT_CATEGORY]),
+    ],
+  },
+  nature: {
+    sourceFile: "old-nature.txt",
+    sphere: "nature",
+    name: "Nature",
+    icon: "nature",
+    coreBook: "spheres-of-power",
+    handbookBook: "geomancers-handbook",
+    apocBookByTalentId: mapTalentBooks({
+      "spheres-apocrypha-nature-package-air": [
+        "absorbing-inhalation",
+        "air-ball",
+        "air-geyser",
+        "air-leap",
+        "air-support",
+        "airlord",
+        "buffeting-winds",
+        "create-air",
+        "feather-fall",
+        "steal-breath",
+        "wind-blades",
+      ],
+      "spheres-apocrypha-nature-talents-earth": [
+        "earthlord",
+        "foundation",
+        "granulation",
+        "sandstone",
+        "unearth",
+      ],
+      "spheres-apocrypha-nature-talents-fire": [
+        "dragonlung",
+        "firelord",
+        "reflash",
+        "ride-the-flames",
+        "smokewalk",
+        "trail-blaze",
+        "wreath-of-flames",
+      ],
+      "spheres-apocrypha-nature-talents-metal-plant-water": [
+        "deep-nature",
+        "metallord",
+        "mass-pummel",
+        "plantlord",
+        "waterlord",
+      ],
+      "spheres-apocrypha-nature-talents-spirit": [
+        "spiritlord",
+        "speak-with-vermin",
+        "vermin-friend",
+      ],
+    }),
+    baseHeadingNames: ["Geomancing"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    baseOverviewH2Headings: ["Spirit"],
+    talentSections: {
+      "Nature Talents": [],
+      "Air Talents": ["air"],
+      "Earth Talents": ["earth"],
+      "Fire Talents": ["fire"],
+      "Metal Talents": ["metal"],
+      "Plantlife Talents": ["plant"],
+      "Spirit Talents": ["spirit"],
+      "Water Talents": ["water"],
+    },
+    overviewSections: [],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          {
+            label: "Geomancing Talents",
+            tiers: ["basic"],
+            tags: ["geomancing"],
+          },
+          { label: "Spirit Talents", tiers: ["basic"], tags: ["spirit"] },
+          {
+            label: "Nature Talents",
+            tiers: ["basic"],
+            excludeTags: ["geomancing", "spirit"],
+          },
+          { label: "Advanced Nature Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Nature"),
+    ],
+  },
+  protection: {
+    sourceFile: "old-protection.txt",
+    sphere: "protection",
+    name: "Protection",
+    icon: "protection",
+    coreBook: "spheres-of-power",
+    handbookBook: "abjurers-handbook",
+    sourceKeyBooks: {
+      "abj. hb": "abjurers-handbook",
+    },
+    apocBookByTalentId: {},
+    idOverrides: {
+      resistance: "resistance-protection",
+    },
+    baseHeadingNames: ["Ward", "Aegis"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Protection Talents": [],
+      "Aegis Talents": ["aegis"],
+      "Succor Talents": ["succor"],
+      "Ward Talents": ["ward"],
+    },
+    overviewSections: ["Succor", "Player's Guide"],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Aegis Talents", tiers: ["basic"], tags: ["aegis"] },
+          { label: "Ward Talents", tiers: ["basic"], tags: ["ward"] },
+          { label: "Succor Talents", tiers: ["basic"], tags: ["succor"] },
+          {
+            label: "Protection Talents",
+            tiers: ["basic"],
+            excludeTags: ["aegis", "ward", "succor"],
+          },
+          { label: "Advanced Protection Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Protection", [COMBAT_FEAT_CATEGORY]),
+    ],
+  },
+  telekinesis: {
+    sourceFile: "old-telekinesis.txt",
+    sphere: "telekinesis",
+    name: "Telekinesis",
+    icon: "telekinesis",
+    coreBook: "spheres-of-power",
+    handbookBook: "telekinetics-handbook",
+    sourceKeyByTalentId: {
+      "3pp": {
+        mindtalons: "city-of-seven-seraphs",
+      },
+    },
+    apocBookByTalentId: {},
+    baseHeadingNames: ["Telekinesis"],
+    baseSubAbilityHeadings: [],
+    baseProseSubHeadings: [],
+    talentSections: {
+      "Telekinesis Talents": [],
+    },
+    overviewSections: ["Gamemastering"],
+    sectionDefinitions: [
+      {
+        label: "Talents",
+        categories: [
+          { label: "Telekinesis Talents", tiers: ["basic"] },
+          { label: "Advanced Telekinesis Talents", tiers: ["advanced"] },
+        ],
+      },
+      buildFeatSection("Telekinesis", [
+        COMBAT_FEAT_CATEGORY,
+        {
+          label: "Protokinesis Feats",
+          tiers: ["feat"],
+          tags: ["protokinesis"],
+        },
+      ]),
+    ],
+  },
 };
 
 // ─── Stage 1: Preprocess raw Wikidot source ──────────────────────────────────
@@ -621,6 +950,10 @@ export function preprocessOldSopSource(raw) {
 
   // Strip store float boxes inline so glued text (`[[/div]]You have...` or
   // `You may [[div...]][[/div]]always dismiss...`) rejoins seamlessly.
+  text = text.replace(
+    /(^|\n)[ \t]*\[\[div\s+class="noselect"[^\]]*\]\][\s\S]*?\[\[\/div\]\][ \t]*/gi,
+    "$1",
+  );
   text = text.replace(
     /\[\[div\s+class="noselect"[^\]]*\]\][\s\S]*?\[\[\/div\]\]/gi,
     "",
@@ -668,11 +1001,16 @@ function parseParenTags(rawParens) {
   return tags;
 }
 
-export function parseOldSopHeading(rawTitle) {
-  let title = normalizeQuotes(stripWikidotColor(rawTitle)).trim();
-  const tags = [];
-  let sourceKey = null;
+function unwrapHeadingExternalLinks(text) {
+  return text.replace(/\[\*?https?:\/\/[^\s\]]+\s+([^\]]+)\]/gi, "$1");
+}
 
+function isRequiresParen(inner) {
+  return /^requires\s+\S/i.test(inner.trim());
+}
+
+function extractBracketTokens(title, tags) {
+  let sourceKey = null;
   for (const m of title.matchAll(/\[([^\]]+)\]/g)) {
     const token = m[1].trim();
     const lower = token.toLowerCase();
@@ -682,27 +1020,47 @@ export function parseOldSopHeading(rawTitle) {
       sourceKey = token;
     }
   }
+  return sourceKey;
+}
+
+function stripRecognizedParens(title, headingRequires) {
+  return title
+    .replace(/\s*\(([^)]+)\)/g, (full, inner) => {
+      if (isRequiresParen(inner)) {
+        headingRequires.push(inner.trim());
+        return "";
+      }
+      const parts = inner.split(/[,/]/).map((p) => p.trim().toLowerCase());
+      return parts.every((p) => Object.hasOwn(PAREN_TAG_MAP, p)) ? "" : full;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function parseOldSopHeading(rawTitle) {
+  let title = unwrapHeadingExternalLinks(
+    normalizeQuotes(stripWikidotColor(rawTitle)),
+  ).trim();
+  const tags = [];
+  const sourceKey = extractBracketTokens(title, tags);
   title = title.replace(/\s*\[[^\]]+\]/g, "").trim();
 
   const rawParens = [...title.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]);
   for (const tag of parseParenTags(rawParens)) {
     if (!tags.includes(tag)) tags.push(tag);
   }
-  // Remove only recognized tag parentheticals so real title parens stay intact.
-  title = title
-    .replace(/\s*\(([^)]+)\)/g, (full, inner) => {
-      const parts = inner.split(/[,/]/).map((p) => p.trim().toLowerCase());
-      return parts.every((p) => Object.hasOwn(PAREN_TAG_MAP, p)) ? "" : full;
-    })
-    .replace(/\s+/g, " ")
-    .trim();
+  const headingRequires = [];
+  // Remove only recognized tag or `(requires ...)` parens so real title parens stay intact.
+  title = stripRecognizedParens(title, headingRequires);
 
-  return {
+  const result = {
     name: title,
     id: kebab(title),
     sourceKey,
     tags: tags.sort(),
   };
+  if (headingRequires.length > 0) result.headingRequires = headingRequires;
+  return result;
 }
 
 // Intentionally skipped Wikidot boilerplate sections (cross-page directories
@@ -725,6 +1083,7 @@ const STATIC_WIKIDOT_ROUTES = {
   "sphere feats": "/feats/",
   "combat feats": "/feats/",
   "anathema feats": "/tags/anathema/",
+  "advanced talents": "@power:article:about-advanced-magic#advanced-talents",
   feats: "/feats/",
   "casting traditions": "/power/casting-traditions/",
 };
@@ -1027,7 +1386,7 @@ function isStructuralSkipLine(trimmed) {
 
 function handleHeadingLine(heading, out, headingFlags, cleanCtx) {
   const cleanTitle = cleanInlineMarkup(heading.rawTitle, cleanCtx).replace(
-    /\s*\[Core\]/gi,
+    /\s*\[(?:Core|Apoc)\]/gi,
     "",
   );
   const hashes = "#".repeat(headingDepthForBody(heading.level, headingFlags));
@@ -1057,7 +1416,7 @@ function handleBlockquoteLine(rawLine, out, cleanCtx) {
   }
   const heading = parseHeadingLine(inner);
   const rendered = heading
-    ? `${prefix} ${"#".repeat(Math.min(6, Math.max(3, heading.level)))} ${cleanInlineMarkup(heading.rawTitle, cleanCtx).replace(/\s*\[Core\]/gi, "")}`
+    ? `${prefix} ${"#".repeat(Math.min(6, Math.max(3, heading.level)))} ${cleanInlineMarkup(heading.rawTitle, cleanCtx).replace(/\s*\[(?:Core|Apoc)\]/gi, "")}`
     : `${prefix} ${cleanInlineMarkup(inner, cleanCtx)}`;
   appendGroupedBlockLine(out, rendered, (line) => line.trim().startsWith(">"));
 }
@@ -1244,19 +1603,49 @@ function splitH4SubBlocks(lines) {
   return { preambleLines, blocks };
 }
 
-function resolveBookSlug(parsedHeading, config, flagged) {
+function lookupApocBook(talentId, config) {
+  return config.apocBookByTalentId?.[talentId] ?? config.apocBook ?? null;
+}
+
+function lookupCustomSourceBook(lowerKey, talentId, config) {
+  const byTalent = config.sourceKeyByTalentId?.[lowerKey]?.[talentId];
+  return byTalent ?? config.sourceKeyBooks?.[lowerKey] ?? null;
+}
+
+function lookupExplicitSourceBook(lowerKey, talentId, config) {
+  if (lowerKey === "core") return config.coreBook;
+  if (lowerKey === "apoc") return lookupApocBook(talentId, config);
+  return lookupCustomSourceBook(lowerKey, talentId, config);
+}
+
+function resolveBookSlug(parsedHeading, config, ctx) {
   const key = parsedHeading.sourceKey;
   if (!key) return config.handbookBook;
-  if (key.toLowerCase() === "core") return config.coreBook;
-  if (key.toLowerCase() === "apoc") {
-    const byId = config.apocBookByTalentId?.[parsedHeading.id];
-    if (byId) return byId;
-    if (config.apocBook) return config.apocBook;
-  }
-  flagged.push(
-    `Unmapped source key [${key}] on "${parsedHeading.name}" (${config.sphere}) — defaulted to ${config.handbookBook}`,
+  const resolved = lookupExplicitSourceBook(
+    key.toLowerCase(),
+    parsedHeading.id,
+    config,
   );
+  if (resolved) return resolved;
+  const msg = `Unmapped source key [${key}] on "${parsedHeading.name}" (${config.sphere}) — defaulted to ${config.handbookBook}`;
+  ctx.unknownSourceKeys.push(msg);
+  ctx.flagged.push(msg);
   return config.handbookBook;
+}
+
+function formatHeadingRequires(headingRequires) {
+  return headingRequires
+    .map((clause) => {
+      const trimmed = clause.trim().replace(/\.+$/, "");
+      return `*${trimmed.charAt(0).toUpperCase()}${trimmed.slice(1)}.*`;
+    })
+    .join(" ");
+}
+
+function prependHeadingRequires(body, headingRequires) {
+  if (!headingRequires?.length) return body;
+  const prefix = formatHeadingRequires(headingRequires);
+  return body ? `${prefix}\n\n${body}` : prefix;
 }
 
 function splitBaseOverviewH2(lines, overviewH2Names) {
@@ -1283,7 +1672,8 @@ function splitBaseOverviewH2(lines, overviewH2Names) {
   return { keptLines, overviewSections };
 }
 
-function parseBaseSection(section, config, flagged, cleanCtx) {
+function parseBaseSection(section, ctx) {
+  const { config, cleanCtx } = ctx;
   const baseHeading = parseOldSopHeading(section.rawTitle);
   const baseSubNames = new Set(
     (config.baseSubAbilityHeadings ?? []).map((n) => n.toLowerCase()),
@@ -1311,7 +1701,7 @@ function parseBaseSection(section, config, flagged, cleanCtx) {
           name: baseHeading.name,
           tier: "base",
           sphere: config.sphere,
-          bookSlug: resolveBookSlug(baseHeading, config, flagged),
+          bookSlug: resolveBookSlug(baseHeading, config, ctx),
           tags: baseHeading.tags,
           body: cleanOldSopBody(keptLines.join("\n"), cleanCtx),
         },
@@ -1337,7 +1727,7 @@ function parseBaseSection(section, config, flagged, cleanCtx) {
         name: parsed.name,
         tier: "base",
         sphere: config.sphere,
-        bookSlug: resolveBookSlug(parsed, config, flagged),
+        bookSlug: resolveBookSlug(parsed, config, ctx),
         tags: parsed.tags,
         body: cleanOldSopBody(block.lines.join("\n"), cleanCtx),
       });
@@ -1357,7 +1747,7 @@ function parseBaseSection(section, config, flagged, cleanCtx) {
     name: baseHeading.name,
     tier: "base",
     sphere: config.sphere,
-    bookSlug: resolveBookSlug(baseHeading, config, flagged),
+    bookSlug: resolveBookSlug(baseHeading, config, ctx),
     tags: baseHeading.tags,
     body: cleanOldSopBody(mainBodyLines.join("\n"), cleanCtx),
   });
@@ -1407,13 +1797,12 @@ function parseTalentSection(section, sectionTitle, sectionTags, ctx, tier) {
   for (const block of blocks) {
     const parsed = parseOldSopHeading(block.rawTitle);
     const id = resolveTalentId(parsed.id, sectionTitle, ctx.config);
-    const body = cleanOldSopBody(block.lines.join("\n"), ctx.cleanCtx);
-    const tags = [...new Set([...parsed.tags, ...sectionTags])].sort();
-    const bookSlug = resolveBookSlug(
-      { ...parsed, id },
-      ctx.config,
-      ctx.flagged,
+    const body = prependHeadingRequires(
+      cleanOldSopBody(block.lines.join("\n"), ctx.cleanCtx),
+      parsed.headingRequires,
     );
+    const tags = [...new Set([...parsed.tags, ...sectionTags])].sort();
+    const bookSlug = resolveBookSlug({ ...parsed, id }, ctx.config, ctx);
     const candidate = {
       id,
       name: parsed.name,
@@ -1436,18 +1825,14 @@ function parseTalentSection(section, sectionTitle, sectionTags, ctx, tier) {
 }
 
 function renderOverviewSection(section, cleanCtx) {
-  const title = cleanInlineMarkup(section.rawTitle, cleanCtx);
+  const parsed = parseOldSopHeading(section.rawTitle);
+  const title = parsed.name || cleanInlineMarkup(section.rawTitle, cleanCtx);
   const body = cleanOldSopBody(section.lines.join("\n"), cleanCtx);
   return `## ${title}\n\n${body}`;
 }
 
 function appendBaseSection(section, ctx) {
-  const parsed = parseBaseSection(
-    section,
-    ctx.config,
-    ctx.flagged,
-    ctx.cleanCtx,
-  );
+  const parsed = parseBaseSection(section, ctx);
   ctx.baseTalents.push(...parsed.baseTalents);
   for (const blk of parsed.overviewBlocks) {
     ctx.overviewParts.push(blk.kind === "marker" ? `[${blk.name}]` : blk.text);
@@ -1486,6 +1871,9 @@ function processSphereSection(section, ctx) {
     return;
   }
   if (ctx.overviewNames.has(lowerName)) {
+    if (parsedTitle.sourceKey) {
+      resolveBookSlug(parsedTitle, ctx.config, ctx);
+    }
     ctx.overviewParts.push(renderOverviewSection(section, ctx.cleanCtx));
     return;
   }
@@ -1572,6 +1960,7 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     skippedSections: /** @type {string[]} */ ([]),
     unexpectedSections: /** @type {string[]} */ ([]),
     citationConflicts: /** @type {string[]} */ ([]),
+    unknownSourceKeys: /** @type {string[]} */ ([]),
     flagged: /** @type {string[]} */ ([]),
     stats: { deduplicated: 0 },
   };
@@ -1596,6 +1985,7 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     skippedSections: ctx.skippedSections,
     unexpectedSections: ctx.unexpectedSections,
     citationConflicts: ctx.citationConflicts,
+    unknownSourceKeys: ctx.unknownSourceKeys,
     unmappedLinks: [...unmappedLinks].sort(),
     flagged: ctx.flagged,
     deduplicated: ctx.stats.deduplicated,
@@ -1788,7 +2178,9 @@ function logSphereReport(sphereId, parsed, plan, writeResult) {
 
 function hasBlockingIssues(parsed) {
   return (
-    parsed.unexpectedSections.length > 0 || parsed.citationConflicts.length > 0
+    parsed.unexpectedSections.length > 0 ||
+    parsed.citationConflicts.length > 0 ||
+    parsed.unknownSourceKeys.length > 0
   );
 }
 
@@ -1827,7 +2219,7 @@ function main() {
       });
     }
     console.error(
-      "Aborting before writing files: unexpected skipped section(s) or conflicting explicit citation(s) encountered.",
+      "Aborting before writing files: unexpected skipped section(s), conflicting explicit citation(s), or unmapped source key(s) encountered.",
     );
     process.exit(1);
   }
