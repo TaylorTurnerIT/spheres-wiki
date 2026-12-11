@@ -31,30 +31,6 @@ Card sleeves are normally made with the Craft Implement Of Power feat, but can a
 | +9 | 40,500 |
 | +10 | 50,000 |
 
-### Card Sleeve Special Abilities
-
-The following abilities may only be applied to card sleeves
-
-#### Cycling
-
-You may play the sleeved card by spending 1 spell point rather than its normal cost. If you do, draw a card rather than using the card’s normal effects
-
-**Aura** moderate Mana; **CL** 6th; Craft Implement of Power, Mana Sphere (gift of knowledge); **Cost** +1 Bonus
-
-#### Pointcycling
-
-You may play the sleeved card by spending 1 spell point rather than its normal cost. If you do, search your deck for a mana point card and put it into your hand rather than using the card’s normal effects. Shuffle your deck afterwards.
-
-**Aura** moderate Divination; **CL** 9th; Craft Implement of Power, Divination Sphere (dowsing); **Cost** +2 Bonus
-
-#### Refilling
-
-When the sleeved card is played while it is the only card in your hand, you may draw cards equal to the card sleeve’s enhancement bonus.
-
-**Aura** moderate Divination; **CL** 6th; Craft Implement of Power, Divination Sphere (divine future) **Cost** +1 Bonus
-
----
-
 ### Card Sleeves and Automatic Bonus Progression/Oath Boons
 
 When a character would gain an enhanced implement from Automatic Bonus Progression or the Enhanced Armaments Oath Boon, they may instead gain four card sleeves with equal enhancement value to the implement or 16 card sleeves with enhancement value 2 lower than the implement (minimum 1).
