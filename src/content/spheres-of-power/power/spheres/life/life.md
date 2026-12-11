@@ -37,6 +37,8 @@ This section also includes **vitality talents**. A caster with one or more vital
 
 [Restore]
 
+**Wiki Note:** The Spheres of Power Wiki recommends allowing the Advanced Life Talents even if no other Advanced Talents are permitted in your game since there are some effects that can only be cured using these powers. They can be made available to players, to NPCs, or through some other method. Alternatively, the game can avoid using any creature with effects that can only be cured by advanced talents. (We will not say how you "should" run your games - that's for you to decide. This is just the Wiki's recommendation.)
+
 ## Player's Guide
 
 For a player that wants to more than just dabble in the Life sphere, there are several viable and interesting character concepts they can pursue.

@@ -658,6 +658,7 @@ export const OLD_SPHERE_CONFIGS = {
       "Advanced Life Talents",
       "Life Drawbacks",
     ],
+    preserveSkippedSectionNotes: ["Advanced Life Talents"],
     sectionDefinitions: [
       {
         label: "Talents",
@@ -1642,10 +1643,21 @@ function formatHeadingRequires(headingRequires) {
     .join(" ");
 }
 
+function extractLeadingBodyRequires(body) {
+  const match = body.match(/^\(requires\s+([^)]+)\)\s+([\s\S]+)$/i);
+  if (!match) return { body, requires: [] };
+  return {
+    body: match[2].trimStart(),
+    requires: [`requires ${match[1].trim()}`],
+  };
+}
+
 function prependHeadingRequires(body, headingRequires) {
-  if (!headingRequires?.length) return body;
-  const prefix = formatHeadingRequires(headingRequires);
-  return body ? `${prefix}\n\n${body}` : prefix;
+  const extracted = extractLeadingBodyRequires(body);
+  const allRequires = [...(headingRequires ?? []), ...extracted.requires];
+  if (allRequires.length === 0) return extracted.body;
+  const prefix = formatHeadingRequires(allRequires);
+  return extracted.body ? `${prefix}\n\n${extracted.body}` : prefix;
 }
 
 function splitBaseOverviewH2(lines, overviewH2Names) {
@@ -1846,6 +1858,33 @@ function appendTalentSection(section, title, sectionTags, ctx, tier = "basic") {
   }
 }
 
+function extractSkippedSectionNote(section, cleanCtx) {
+  const cleaned = cleanOldSopBody(section.lines.join("\n"), cleanCtx);
+  const paragraphs = cleaned
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter((p) => p && !/^click the header above\b/i.test(p));
+  if (paragraphs.length === 0) return null;
+  return `**Wiki Note:** ${paragraphs.join("\n\n")}`;
+}
+
+function handleSkippedSection(section, parsedTitle, ctx) {
+  const skippedName = cleanInlineMarkup(
+    parsedTitle.name || section.rawTitle,
+  ).trim();
+  ctx.skippedSections.push(skippedName);
+  if (ctx.preserveSkippedNoteNames.has(skippedName.toLowerCase())) {
+    const note = extractSkippedSectionNote(section, ctx.cleanCtx);
+    if (note) ctx.overviewParts.push(note);
+  }
+  if (!isAllowedSkippedSection(skippedName, ctx.config)) {
+    ctx.unexpectedSections.push(skippedName);
+    ctx.flagged.push(
+      `Unexpected skipped section "${skippedName}" in ${ctx.config.sphere} — add to base/talent/overview or allowedSkippedSections`,
+    );
+  }
+}
+
 function processSphereSection(section, ctx) {
   const parsedTitle = parseOldSopHeading(section.rawTitle);
   const lowerName = parsedTitle.name.toLowerCase();
@@ -1877,16 +1916,7 @@ function processSphereSection(section, ctx) {
     ctx.overviewParts.push(renderOverviewSection(section, ctx.cleanCtx));
     return;
   }
-  const skippedName = cleanInlineMarkup(
-    parsedTitle.name || section.rawTitle,
-  ).trim();
-  ctx.skippedSections.push(skippedName);
-  if (!isAllowedSkippedSection(skippedName, ctx.config)) {
-    ctx.unexpectedSections.push(skippedName);
-    ctx.flagged.push(
-      `Unexpected skipped section "${skippedName}" in ${ctx.config.sphere} — add to base/talent/overview or allowedSkippedSections`,
-    );
-  }
+  handleSkippedSection(section, parsedTitle, ctx);
 }
 
 function resolveIntroAndDescription(introText, config) {
@@ -1948,6 +1978,9 @@ export function parseOldSopSphere(rawText, config, options = {}) {
     ),
     skipPreambleNames: new Set(
       (config.skipPreambleSections ?? []).map((n) => n.toLowerCase()),
+    ),
+    preserveSkippedNoteNames: new Set(
+      (config.preserveSkippedSectionNotes ?? []).map((n) => n.toLowerCase()),
     ),
     baseTalents: /** @type {ParsedOldSopTalent[]} */ ([]),
     talentsById: /** @type {Map<string, ParsedOldSopTalent>} */ (new Map()),
