@@ -45,7 +45,9 @@ const coreBooks = coreBooksOf(bookMetaMap);
 
 const systemData = Object.keys(SYSTEMS).map(id => ({
   id,
-  spheres: [...sphereMap.values()].filter(s => s.system === id),
+  spheres: [...sphereMap.values()]
+    .filter((s) => s.system === id)
+    .sort((a, b) => a.name.localeCompare(b.name)),
   classes: [...classMap.values()]
     .filter((c) => c.system === id && !isPrestigeClass(c))
     .sort((a, b) => a.name.localeCompare(b.name)),
@@ -112,10 +114,10 @@ const wikiSubtitle = latestChange
 
   <div class="ref-grid home-ref-grid">
     {mainSystems.map(({ id, spheres, classes }) => (
-      <RefCard system={id} spheres={spheres} classes={classes} />
+      <RefCard system={id} spheres={spheres} classes={classes} bookMetaMap={bookMetaMap} />
     ))}
     <div class="home-col-stack">
-      {champions && <RefCard system="champions" spheres={[]} classes={champions.classes} />}
+      {champions && <RefCard system="champions" spheres={[]} classes={champions.classes} bookMetaMap={bookMetaMap} />}
       <HomeIndexBox box={HOME_INDEX_BOX} subtitle="All systems" />
     </div>
   </div>
