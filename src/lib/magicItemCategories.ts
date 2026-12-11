@@ -163,33 +163,69 @@ function rulesArticleId(item: MagicItemEntry): string | undefined {
   );
 }
 
+/** A shared entry matches both editions. */
+function editionsMatch(a?: PowerEdition, b?: PowerEdition): boolean {
+  return !a || !b || a === b;
+}
+
+function addToGroup<T>(groups: Map<string, T[]>, key: string, value: T): void {
+  const group = groups.get(key);
+  if (group) group.push(value);
+  else groups.set(key, [value]);
+}
+
 /**
- * Root-relative route of the item's rules article. Prefers the item's edition,
- * then a shared article, then the article that owns the unsuffixed id.
+ * Index keys for an article: its own id and its canonical id. A systemless
+ * article has none, because every item belongs to a system.
+ */
+function articleKeys({ system, id, canonicalId }: ArticleEntry): string[] {
+  if (!system) return [];
+  return [...new Set([id, canonicalId ?? id])].map((key) =>
+    systemIdKey(system, key),
+  );
+}
+
+export type MagicItemRulesArticleIndex = {
+  /** Keyed "system:id", for every id that an article answers to. */
+  articles: Map<string, ArticleEntry[]>;
+  bookMetaMap: Map<string, BookMeta>;
+};
+
+/** Build once per `getStaticPaths()`; each item then looks up its article. */
+export function buildMagicItemRulesArticleIndex(
+  articles: Iterable<ArticleEntry>,
+  bookMetaMap: Map<string, BookMeta>,
+): MagicItemRulesArticleIndex {
+  const byId = new Map<string, ArticleEntry[]>();
+  for (const article of articles) {
+    for (const key of articleKeys(article)) addToGroup(byId, key, article);
+  }
+  return { articles: byId, bookMetaMap };
+}
+
+/**
+ * Root-relative route of the item's rules article. An item with an edition
+ * links to an article of that edition, then to a shared one, and never to the
+ * other edition. A shared item prefers a shared article, then the article that
+ * owns the unsuffixed id.
  */
 export function getMagicItemRulesArticleHref(
   item: MagicItemEntry,
-  articleMap: Map<string, ArticleEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  { articles, bookMetaMap }: MagicItemRulesArticleIndex,
 ): string | undefined {
   const wanted = rulesArticleId(item);
   if (!wanted) return undefined;
-  const candidates = Array.from(articleMap.values()).filter(
-    (article) =>
-      article.system === item.system &&
-      (article.id === wanted || article.canonicalId === wanted),
-  );
   const edition = powerEntryEdition(item, bookMetaMap);
+  const candidates = (
+    articles.get(systemIdKey(item.system, wanted)) ?? []
+  ).filter((article) =>
+    editionsMatch(edition, powerEntryEdition(article, bookMetaMap)),
+  );
   const match =
     (edition && preferredEditionEntry(candidates, edition, bookMetaMap)) ||
     candidates.find((article) => !powerEntryEdition(article, bookMetaMap)) ||
     candidates.find((article) => article.id === wanted);
   return match ? getArticleHref(match) : undefined;
-}
-
-/** A shared entry matches both editions. */
-function editionsMatch(a?: PowerEdition, b?: PowerEdition): boolean {
-  return !a || !b || a === b;
 }
 
 function compareMagicItems(a: MagicItemEntry, b: MagicItemEntry): number {
@@ -204,26 +240,35 @@ function compareMagicItems(a: MagicItemEntry, b: MagicItemEntry): number {
   );
 }
 
+export type ArticleMagicItemsIndex = {
+  /** Keyed "system:rules article id". */
+  items: Map<string, MagicItemEntry[]>;
+  bookMetaMap: Map<string, BookMeta>;
+};
+
+/** Build once per `getStaticPaths()`; each article then looks up its items. */
+export function buildArticleMagicItemsIndex(
+  magicItems: Iterable<MagicItemEntry>,
+  bookMetaMap: Map<string, BookMeta>,
+): ArticleMagicItemsIndex {
+  const items = new Map<string, MagicItemEntry[]>();
+  for (const item of magicItems) {
+    const wanted = rulesArticleId(item);
+    if (wanted) addToGroup(items, systemIdKey(item.system, wanted), item);
+  }
+  return { items, bookMetaMap };
+}
+
 /** The items that a rules article lists, grouped by category, then by name. */
 export function getMagicItemsForArticle(
   article: ArticleEntry,
-  magicItemMap: Map<string, MagicItemEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  { items, bookMetaMap }: ArticleMagicItemsIndex,
 ): MagicItemEntry[] {
-  const articleIds = new Set<string | undefined>([
-    article.id,
-    article.canonicalId ?? article.id,
-  ]);
   const articleEdition = powerEntryEdition(article, bookMetaMap);
-  return Array.from(magicItemMap.values())
-    .filter((item) => {
-      const wanted = rulesArticleId(item);
-      return (
-        item.system === article.system &&
-        wanted !== undefined &&
-        articleIds.has(wanted) &&
-        editionsMatch(articleEdition, powerEntryEdition(item, bookMetaMap))
-      );
-    })
+  return articleKeys(article)
+    .flatMap((key) => items.get(key) ?? [])
+    .filter((item) =>
+      editionsMatch(articleEdition, powerEntryEdition(item, bookMetaMap)),
+    )
     .sort(compareMagicItems);
 }

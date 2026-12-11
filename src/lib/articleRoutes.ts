@@ -64,11 +64,11 @@ function articleParams(article: ArticleEntry): {
 }
 
 /** A counterpart changes the rendered page, so it is part of the cache key. */
-function articleCacheKey(
+export function editionCacheKey(
   collEntry: any,
   counterpart: ArticleEditionCounterpart | undefined,
 ): { cacheKey?: string } {
-  if (!collEntry.digest) return {};
+  if (!collEntry?.digest) return {};
   const suffix = counterpart ? `:${counterpart.href}` : "";
   return { cacheKey: `${collEntry.digest}${suffix}` };
 }
@@ -211,7 +211,7 @@ function buildArticlePath(
       book: bookMetaMap.get(article.sourceBook),
       ...editionProps,
     },
-    ...articleCacheKey(collEntry, editionProps.counterpart),
+    ...editionCacheKey(collEntry, editionProps.counterpart),
   };
 }
 

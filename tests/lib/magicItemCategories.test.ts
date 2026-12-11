@@ -6,7 +6,9 @@ import {
   MAGIC_ITEM_CATALOG_HEADING,
 } from "../../src/lib/magicItemCatalog";
 import {
+  buildArticleMagicItemsIndex,
   buildMagicItemEditionCounterparts,
+  buildMagicItemRulesArticleIndex,
   getCanonicalMagicItemCategory,
   getMagicItemCategoryBrowseUrl,
   getMagicItemCategoryLabel,
@@ -225,8 +227,9 @@ describe("getMagicItemRulesArticleHref", () => {
     article({ id: "summoning-orbs", sourceBook: "supplement" }),
     article({ id: "marvelous-items-2" }),
   ]);
+  const index = buildMagicItemRulesArticleIndex(articles.values(), bookMetaMap);
   const href = (entry: MagicItemEntry) =>
-    getMagicItemRulesArticleHref(entry, articles, bookMetaMap);
+    getMagicItemRulesArticleHref(entry, index);
 
   it("follows the item's edition", () => {
     expect(href(item({ id: "a" }))).toBe("/power/articles/apparatuses/");
@@ -242,6 +245,34 @@ describe("getMagicItemRulesArticleHref", () => {
     expect(href(item({ id: "a", sourceBook: "supplement" }))).toBe(
       "/power/articles/apparatuses/",
     );
+  });
+
+  it("never links an item to the other edition's article", () => {
+    const wands = buildMagicItemRulesArticleIndex(
+      [article({ id: "wands", sourceBook: "ultimate-spheres-of-power" })],
+      bookMetaMap,
+    );
+    const wand = (sourceBook: string) =>
+      getMagicItemRulesArticleHref(
+        item({ id: "a", category: "wand", sourceBook }),
+        wands,
+      );
+
+    expect(wand("spheres-of-power")).toBeUndefined();
+    expect(wand("ultimate-spheres-of-power")).toBe("/power/articles/wands/");
+    expect(wand("supplement")).toBe("/power/articles/wands/");
+  });
+
+  it("does not cross editions through an explicit sourceArticle", () => {
+    expect(
+      href(
+        item({
+          id: "a",
+          sourceArticle: "apparatuses-sop",
+          sourceBook: "ultimate-spheres-of-power",
+        }),
+      ),
+    ).toBeUndefined();
   });
 
   it("prefers an explicit sourceArticle", () => {
@@ -286,8 +317,9 @@ describe("getMagicItemsForArticle", () => {
       sourceBook: "supplement",
     }),
   ]);
+  const index = buildArticleMagicItemsIndex(items.values(), bookMetaMap);
   const ids = (entry: ArticleEntry) =>
-    getMagicItemsForArticle(entry, items, bookMetaMap).map((m) => m.id);
+    getMagicItemsForArticle(entry, index).map((m) => m.id);
 
   it("splits editions and shows shared items on both", () => {
     expect(
@@ -340,8 +372,7 @@ describe("getMagicItemsForArticle", () => {
     expect(
       getMagicItemsForArticle(
         article({ id: "implements" }),
-        mixed,
-        bookMetaMap,
+        buildArticleMagicItemsIndex(mixed.values(), bookMetaMap),
       ).map((m) => m.id),
     ).toEqual(["a-implement", "b-implement", "z-ability"]);
   });

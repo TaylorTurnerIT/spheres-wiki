@@ -10,22 +10,36 @@ import {
   getCanonicalArticleHref,
 } from "@/lib/articleRoutes";
 import { MAGIC_ITEM_CATALOG_HEADING } from "@/lib/magicItemCatalog";
-import { getMagicItemsForArticle } from "@/lib/magicItemCategories";
+import {
+  buildArticleMagicItemsIndex,
+  getMagicItemsForArticle,
+} from "@/lib/magicItemCategories";
+import type { MagicItemEntry } from "@/lib/types";
 
-type Props = ArticlePath["props"];
+type Props = ArticlePath["props"] & { magicItems: MagicItemEntry[] };
 
 export async function getStaticPaths() {
-  const { articleMap, bookMetaMap } = await resolveEntries();
+  const { articleMap, bookMetaMap, magicItemMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
+  const magicItemsIndex = buildArticleMagicItemsIndex(
+    magicItemMap.values(),
+    bookMetaMap,
+  );
   return buildArticlePaths(articleMap.values(), allCollEntries, bookMetaMap)
-    .filter((path) => Boolean(path.params.system && path.params.system in SYSTEMS));
+    .filter((path) => Boolean(path.params.system && path.params.system in SYSTEMS))
+    .map((path) => ({
+      ...path,
+      props: {
+        ...path.props,
+        magicItems: getMagicItemsForArticle(path.props.article, magicItemsIndex),
+      },
+    }));
 }
 
-const { article, collEntry, book, articleEdition, counterpart } =
+const { article, collEntry, book, articleEdition, counterpart, magicItems } =
   Astro.props as Props;
 const { Content, headings } = await render(collEntry);
-const { magicItemMap, bookMetaMap } = await resolveEntries();
-const magicItems = getMagicItemsForArticle(article, magicItemMap, bookMetaMap);
+const { bookMetaMap } = await resolveEntries();
 const tocHeadings = magicItems.length
   ? [...headings, MAGIC_ITEM_CATALOG_HEADING]
   : headings;

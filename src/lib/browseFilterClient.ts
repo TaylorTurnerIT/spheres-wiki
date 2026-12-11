@@ -274,9 +274,13 @@ function ensureLetterGroup(
   table: HTMLElement,
   letter: string,
 ): HTMLElement {
-  return (
-    letterGroup(ctx, letter) ?? table.appendChild(createLetterGroup(letter))
-  );
+  const existing = letterGroup(ctx, letter);
+  if (existing) return existing;
+  const group = createLetterGroup(letter);
+  // A price order shows only the flat group. Rows that arrive in a new letter
+  // group must not show below it before `applySort` moves them.
+  group.hidden = isPriceSort(ctx.els.sort.value);
+  return table.appendChild(group);
 }
 
 /** The server renders this group; create it for tables that lack one. */

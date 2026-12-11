@@ -12,6 +12,7 @@ import {
 } from "./entryIdentity";
 import { normalizeEntryData } from "./entryNormalization";
 import { getPathDerivedFeatUrl } from "./featCategories";
+import { getMagicItemUrl } from "./magicItemCategories";
 import type { PowerEdition } from "./types";
 
 // Prefer the source tree so bundled Astro prerender chunks can resolve content.
@@ -548,7 +549,7 @@ function buildFeatUrl(entry: any, basePath: string): string | null {
 
 function buildMagicItemUrl(entry: any, basePath: string): string | null {
   if (!hasFields(entry, ["system", "id"])) return null;
-  return `${basePath}/${entry.system}/magic-items/${entry.category ?? "general"}/${entry.id}/`;
+  return `${basePath}${getMagicItemUrl(entry)}`;
 }
 
 function buildSphereUrl(entry: any, basePath: string): string | null {
