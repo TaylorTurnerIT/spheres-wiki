@@ -11,6 +11,12 @@ import type {
 } from "@/lib/types";
 
 const ACF_ARCHETYPE_SUFFIX = "-alternate-class-features";
+const ABILITY_TYPE_SUFFIX_RE = /-(?:ex|su|sp)$/;
+
+interface FeatureIdLookup {
+  exact: Map<string, string>;
+  byStrippedBase: Map<string, string>;
+}
 
 export interface ClassAttachmentSources {
   classTraits: readonly ClassTraitEntry[];
@@ -52,9 +58,18 @@ function acfArchetypeId(classId: string): string {
   return `${classId}${ACF_ARCHETYPE_SUFFIX}`;
 }
 
-function sharedCanonicalClassId(cls: ClassEntry): string | undefined {
+function sharedCanonicalClassId(
+  cls: ClassEntry,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+): string | undefined {
   if (cls.system !== "power") return undefined;
   if (!cls.canonicalId || cls.canonicalId === cls.id) return undefined;
+  const classEdition = resolveEffectivePowerEdition(
+    bookMetaMap.get(cls.sourceBook),
+    cls.edition,
+    cls.system,
+  );
+  if (classEdition === undefined) return undefined;
   return cls.canonicalId;
 }
 
@@ -71,30 +86,73 @@ function isEditionlessPowerEntry(
   );
 }
 
+function stripAbilityTypeSuffix(id: string): string {
+  return id.replace(ABILITY_TYPE_SUFFIX_RE, "");
+}
+
+function recordStrippedFeatureCandidate(
+  stripped: string,
+  featureId: string,
+  byStrippedBase: Map<string, string>,
+  ambiguousBases: Set<string>,
+): void {
+  if (ambiguousBases.has(stripped)) return;
+  const existing = byStrippedBase.get(stripped);
+  if (existing === undefined) {
+    byStrippedBase.set(stripped, featureId);
+  } else if (existing !== featureId) {
+    byStrippedBase.delete(stripped);
+    ambiguousBases.add(stripped);
+  }
+}
+
 function buildFeatureIdByCanonical(
   featureEntries: readonly ClassFeatureEntry[],
-): Map<string, string> {
-  const map = new Map<string, string>();
+): FeatureIdLookup {
+  const exact = new Map<string, string>();
+  const byStrippedBase = new Map<string, string>();
+  const ambiguousBases = new Set<string>();
+
   for (const feature of featureEntries) {
-    map.set(canonicalIdOf(feature), feature.id);
+    const canonicalId = canonicalIdOf(feature);
+    if (!exact.has(canonicalId)) {
+      exact.set(canonicalId, feature.id);
+    }
+    exact.set(feature.id, feature.id);
+    recordStrippedFeatureCandidate(
+      stripAbilityTypeSuffix(canonicalId),
+      feature.id,
+      byStrippedBase,
+      ambiguousBases,
+    );
   }
-  return map;
+
+  return { exact, byStrippedBase };
+}
+
+function resolveFeatureId(
+  targetId: string,
+  lookup: FeatureIdLookup,
+): string | undefined {
+  const exactMatch = lookup.exact.get(targetId);
+  if (exactMatch !== undefined) return exactMatch;
+  return lookup.byStrippedBase.get(stripAbilityTypeSuffix(targetId));
 }
 
 function remapFeatureIds(
   ids: readonly string[] | undefined,
-  featureIdByCanonical: ReadonlyMap<string, string>,
+  featureLookup: FeatureIdLookup,
 ): string[] | undefined {
   if (!ids) return undefined;
-  return ids.map((id) => featureIdByCanonical.get(id) ?? id);
+  return ids.map((id) => resolveFeatureId(id, featureLookup) ?? id);
 }
 
 function remapArchetypeFeature(
   feature: ArchetypeFeatureEntry,
-  featureIdByCanonical: ReadonlyMap<string, string>,
+  featureLookup: FeatureIdLookup,
 ): ArchetypeFeatureEntry {
-  const replaces = remapFeatureIds(feature.replaces, featureIdByCanonical);
-  const alters = remapFeatureIds(feature.alters, featureIdByCanonical);
+  const replaces = remapFeatureIds(feature.replaces, featureLookup);
+  const alters = remapFeatureIds(feature.alters, featureLookup);
   return {
     ...feature,
     ...(replaces !== undefined ? { replaces } : {}),
@@ -105,7 +163,7 @@ function remapArchetypeFeature(
 function collectClassTraits(
   cls: ClassEntry,
   sharedClassId: string | undefined,
-  featureIdByCanonical: ReadonlyMap<string, string>,
+  featureLookup: FeatureIdLookup,
   sources: ClassAttachmentSources,
 ): ClassTraitEntry[] {
   const traits = sources.classTraits;
@@ -124,7 +182,7 @@ function collectClassTraits(
     }
     if (!isEditionlessPowerEntry(trait, sources.bookMetaMap)) continue;
     if (ownCanonicalIds.has(canonicalIdOf(trait))) continue;
-    const targetFeatureId = featureIdByCanonical.get(trait.featureId);
+    const targetFeatureId = resolveFeatureId(trait.featureId, featureLookup);
     if (!targetFeatureId) continue;
     attachedTraits.push({ ...trait, featureId: targetFeatureId });
   }
@@ -174,7 +232,7 @@ function collectClassArchetypes(
 function collectClassAcfFeatures(
   cls: ClassEntry,
   sharedClassId: string | undefined,
-  featureIdByCanonical: ReadonlyMap<string, string>,
+  featureLookup: FeatureIdLookup,
   allArchetypeFeatures: readonly ArchetypeFeatureEntry[],
   bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): ArchetypeFeatureEntry[] {
@@ -200,7 +258,7 @@ function collectClassAcfFeatures(
     }
     if (!isEditionlessPowerEntry(feature, bookMetaMap)) continue;
     if (ownCanonicalIds.has(canonicalIdOf(feature))) continue;
-    attachedAcfs.push(remapArchetypeFeature(feature, featureIdByCanonical));
+    attachedAcfs.push(remapArchetypeFeature(feature, featureLookup));
   }
 
   return [...ownAcfs, ...attachedAcfs];
@@ -211,7 +269,7 @@ function collectArchetypeFeaturesForClass(
   ownArchetypeIds: ReadonlySet<string>,
   attachedArchetypeIds: ReadonlySet<string>,
   acfFeatures: readonly ArchetypeFeatureEntry[],
-  featureIdByCanonical: ReadonlyMap<string, string>,
+  featureLookup: FeatureIdLookup,
   allArchetypeFeatures: readonly ArchetypeFeatureEntry[],
 ): ArchetypeFeatureEntry[] {
   const features: ArchetypeFeatureEntry[] = [...acfFeatures];
@@ -222,7 +280,7 @@ function collectArchetypeFeaturesForClass(
     if (ownArchetypeIds.has(feature.archetypeId)) {
       features.push(feature);
     } else if (attachedArchetypeIds.has(feature.archetypeId)) {
-      features.push(remapArchetypeFeature(feature, featureIdByCanonical));
+      features.push(remapArchetypeFeature(feature, featureLookup));
     }
   }
   return features.sort(compareByLevel);
@@ -230,23 +288,19 @@ function collectArchetypeFeaturesForClass(
 
 /**
  * Resolve all class traits, archetypes, ACFs, and archetype features for a
- * class page. Suffixed Power classes (such as `armorist-sop` or `wraith-tw`)
- * inherit editionless handbook attachments targeting `cls.canonicalId` unless
- * overridden by an edition-specific entry with the same canonical ID.
+ * class page. Editioned suffixed Power classes (such as `armorist-sop` or
+ * `wraith-tw`) inherit editionless handbook attachments targeting
+ * `cls.canonicalId` unless overridden by an edition-specific entry with the
+ * same canonical ID.
  */
 export function resolveClassAttachments(
   cls: ClassEntry,
   featureEntries: readonly ClassFeatureEntry[],
   sources: ClassAttachmentSources,
 ): ResolvedClassAttachments {
-  const sharedClassId = sharedCanonicalClassId(cls);
-  const featureIdByCanonical = buildFeatureIdByCanonical(featureEntries);
-  const traits = collectClassTraits(
-    cls,
-    sharedClassId,
-    featureIdByCanonical,
-    sources,
-  );
+  const sharedClassId = sharedCanonicalClassId(cls, sources.bookMetaMap);
+  const featureLookup = buildFeatureIdByCanonical(featureEntries);
+  const traits = collectClassTraits(cls, sharedClassId, featureLookup, sources);
   const { archetypes, ownIds, attachedIds } = collectClassArchetypes(
     cls,
     sharedClassId,
@@ -256,7 +310,7 @@ export function resolveClassAttachments(
   const acfFeatures = collectClassAcfFeatures(
     cls,
     sharedClassId,
-    featureIdByCanonical,
+    featureLookup,
     allArchetypeFeatures,
     sources.bookMetaMap,
   );
@@ -265,7 +319,7 @@ export function resolveClassAttachments(
     ownIds,
     attachedIds,
     acfFeatures,
-    featureIdByCanonical,
+    featureLookup,
     allArchetypeFeatures,
   );
 
