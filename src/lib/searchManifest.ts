@@ -1,6 +1,10 @@
 import { SYSTEMS } from "@/config/site";
 import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import {
+  archetypeDetailPath,
+  classTraitDetailPath,
+} from "@/lib/classAttachments";
+import {
   type ContentProvenance,
   classifyEntryProvenance,
   compactProvenance,
@@ -146,7 +150,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
     (a) => {
       if (!SYSTEMS[a.system]) return null;
       return {
-        url: url(`/${a.system}/classes/${a.className}/${a.id}/`),
+        url: url(archetypeDetailPath(a)),
         title: a.name,
         system: SYSTEMS[a.system].label,
         type: "archetype",
@@ -178,7 +182,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
     (t) => {
       if (!SYSTEMS[t.system]) return null;
       return {
-        url: url(`/${t.system}/classes/${t.className}/traits/${t.id}/`),
+        url: url(classTraitDetailPath(t)),
         title: t.name,
         system: SYSTEMS[t.system].label,
         type: "class-trait",
