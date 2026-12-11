@@ -707,14 +707,14 @@ document.addEventListener('astro:page-load', () => {
       const activeIds = requestedIds.filter((id) =>
         Object.prototype.hasOwnProperty.call(activeTomSelect.options, id),
       );
-      if (activeIds.length > 0 && activeIds.length < requestedIds.length) {
+      if (activeIds.length > 0) {
         activeTomSelect.setValue(activeIds, true);
-        syncArchetypeUrlParam(activeIds, true);
+        if (activeIds.length < requestedIds.length) {
+          syncArchetypeUrlParam(activeIds, true);
+        }
         updateArchetypes(activeIds);
         syncOptionCompatibility(activeIds);
-      } else if (activeIds.length > 0) {
-        activeTomSelect.setValue(activeIds);
-      } else if (requestedIds.length > 0) {
+      } else {
         syncArchetypeUrlParam([], true);
       }
     }
