@@ -7,15 +7,18 @@
  * table and its client-side filter need. Full body text is served separately
  * and lazily by the `search-text.json` endpoint (see `buildFeatSearchText`).
  *
- * The shape is entry-type-neutral enough to be reused by future browse pages
- * (talents, archetypes) — `BrowseTable.astro` consumes `FeatBrowseRow` through
- * a generic row contract, not feat-specific fields.
+ * The row contract and the helpers that every catalog shares live in
+ * `browseRow.ts`.
  */
 import { SYSTEMS } from "@/config/site";
 import {
-  type ContentProvenance,
-  classifyEntryProvenance,
-} from "@/lib/contentPreferences";
+  type BrowseOption,
+  type BrowseRow,
+  bodyToSearchText,
+  sortOptionsByPriority,
+  stripMarkdownInline,
+} from "@/lib/browseRow";
+import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getCanonicalFeatCategory, getFeatUrl } from "@/lib/featCategories";
 import { systemCssKey, systemIdKey } from "@/lib/systems";
@@ -23,55 +26,19 @@ import { buildOrderedTagIds } from "@/lib/tags";
 import type { BookMeta, FeatEntry, SphereEntry, TagEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
-/** The lowercase haystack behind each row's data-search attribute — shared
-    by the SSR table and the tail endpoint so both filter identically. */
-export function browseSearchText(
-  row: Pick<
-    FeatBrowseRow,
-    | "tags"
-    | "sphereLabel"
-    | "sourceBookTitle"
-    | "system"
-    | "categoryLabel"
-    | "summary"
-  >,
-  tagMap: Map<string, TagEntry>,
-): string {
-  return [
-    row.tags.map((t) => tagMap.get(t)?.label ?? t).join(" "),
-    row.sphereLabel,
-    row.sourceBookTitle,
-    SYSTEMS[row.system]?.label ?? row.system,
-    row.categoryLabel,
-    row.summary,
-  ]
-    .join(" ")
-    .toLowerCase();
-}
+export {
+  BROWSE_SSR_CAP,
+  bodyToSearchText,
+  browseSearchText,
+  browseSystemOptions as featSystemOptions,
+  browseTagOptions as featTagOptions,
+  stripMarkdownInline,
+} from "@/lib/browseRow";
 
-/** Rows rendered into the static HTML; the tail is served by
-    feats/data.json and rendered client-side (lib/browseFilterClient). */
-export const BROWSE_SSR_CAP = 300;
-
-export interface FeatBrowseRow {
-  /** Unique row key — the canonical href, guaranteed distinct per feat. */
-  key: string;
-  id: string;
-  name: string;
-  system: string;
-  /** CSS namespace key (power|might|guile|champ) for `--clr-ns` coloring. */
-  cssKey: string;
-  category: string;
-  categoryLabel: string;
+export interface FeatBrowseRow extends Omit<BrowseRow, "detail"> {
   sphere: string;
   sphereLabel: string;
-  sourceBook: string;
-  sourceBookTitle: string;
-  provenance: ContentProvenance;
-  tags: string[];
   prerequisites: string;
-  summary: string;
-  href: string;
 }
 
 /** Maps this builder reads — a structural subset of `ResolvedMaps`. */
@@ -80,15 +47,6 @@ interface BrowseMaps {
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   sphereMap: Map<string, SphereEntry>;
-}
-
-/** Strip inline markdown (links, emphasis) to plain text for a table cell. */
-export function stripMarkdownInline(text: string): string {
-  return text
-    .replace(/\[([^\]]+)\]\((?:[^()\\]|\\.|\([^()]*\))*\)/g, "$1")
-    .replace(/[*_`]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 /**
@@ -102,12 +60,6 @@ export function extractPrerequisites(body: string | undefined): string {
     /(?:^|\n)\*\*Prerequisites?:\*\*\s*([\s\S]*?)(?=\n\s*\n|\n\*\*[^*\n]+:\*\*|$)/i,
   );
   return match ? stripMarkdownInline(match[1]) : "";
-}
-
-/** Flatten a whole feat body to lowercase plain text for description search. */
-export function bodyToSearchText(body: string | undefined): string {
-  if (!body) return "";
-  return stripMarkdownInline(body.replace(/[#>-]/g, " ")).toLowerCase();
 }
 
 function collEntryFor(
@@ -213,42 +165,13 @@ export function buildFeatSearchText(
 export function featCategoryOptions(
   rows: FeatBrowseRow[],
   tagMap: Map<string, TagEntry>,
-): { value: string; text: string }[] {
+): BrowseOption[] {
   const seen = new Map<string, string>();
   for (const row of rows) {
     if (!seen.has(row.category)) seen.set(row.category, row.categoryLabel);
   }
-  return [...seen.entries()]
-    .map(([value, text]) => ({ value, text }))
-    .sort((a, b) => {
-      const pa = tagMap.get(a.value)?.priority ?? 999;
-      const pb = tagMap.get(b.value)?.priority ?? 999;
-      return pa - pb || a.text.localeCompare(b.text);
-    });
-}
-
-/** Distinct system options in `SYSTEMS` registry order. */
-export function featSystemOptions(
-  rows: FeatBrowseRow[],
-): { value: string; text: string }[] {
-  const present = new Set(rows.map((r) => r.system));
-  return Object.entries(SYSTEMS)
-    .filter(([id]) => present.has(id))
-    .map(([id, sys]) => ({ value: id, text: sys.label }));
-}
-
-/** Distinct tag options carried by the feats, ordered by tag priority. */
-export function featTagOptions(
-  rows: FeatBrowseRow[],
-  tagMap: Map<string, TagEntry>,
-): { value: string; text: string }[] {
-  const seen = new Set<string>();
-  for (const row of rows) for (const tag of row.tags) seen.add(tag);
-  return [...seen]
-    .map((value) => ({ value, text: tagMap.get(value)?.label ?? value }))
-    .sort((a, b) => {
-      const pa = tagMap.get(a.value)?.priority ?? 999;
-      const pb = tagMap.get(b.value)?.priority ?? 999;
-      return pa - pb || a.text.localeCompare(b.text);
-    });
+  return sortOptionsByPriority(
+    [...seen].map(([value, text]) => ({ value, text })),
+    (value) => tagMap.get(value)?.priority ?? 999,
+  );
 }

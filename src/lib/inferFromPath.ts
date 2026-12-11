@@ -15,7 +15,8 @@ export type EntryType =
   | "tag"
   | "drawback"
   | "boon"
-  | "tradition";
+  | "tradition"
+  | "magic-item";
 
 export type InferredFields = {
   type?: EntryType;
@@ -281,6 +282,22 @@ export function resolveClassEntry(
   );
 }
 
+// ─── Magic items ────────────────────────────────────────────────────────────
+
+/** `magic-items/<category>/<id>` and `magic-items/<id>`. */
+export function resolveMagicItemEntry(
+  parts: string[],
+  withSystem: WithSystem,
+): InferredFields | undefined {
+  const [s0, s1, s2] = parts;
+  if (s0 !== "magic-items") return undefined;
+  if (parts.length === 3) {
+    return withSystem({ type: "magic-item", category: s1, id: s2 });
+  }
+  if (parts.length === 2) return withSystem({ type: "magic-item", id: s1 });
+  return undefined;
+}
+
 // ─── Casting traditions ─────────────────────────────────────────────────────
 
 function resolveDrawbackEntry(
@@ -371,10 +388,12 @@ export function resolveCastingTraditionEntry(
  * Returns only the fields that can be inferred. Callers merge this with
  * frontmatter data -- frontmatter always wins, enabling per-file overrides.
  *
- * Delegates to per-entry-family resolvers (sphere/talent/feat, archetype,
- * class) tried in that order -- archetype paths must be checked before the
- * generic class-feature nesting rule, since `classes/[cid]/archetypes/[aid]/
- * features/[id]` would otherwise be misread as a plain class feature.
+ * Delegates to per-entry-family resolvers (magic item, sphere/talent/feat,
+ * archetype, class) tried in that order. Magic item paths go first, so a
+ * category directory is never read as another entry type. Archetype paths
+ * must be checked before the generic class-feature nesting rule, since
+ * `classes/[cid]/archetypes/[aid]/features/[id]` would otherwise be misread
+ * as a plain class feature.
  */
 export function inferFromPath(fileId: string): InferredFields {
   let parts = fileId.replace(/\.mdx?$/, "").split("/");
@@ -399,6 +418,7 @@ export function inferFromPath(fileId: string): InferredFields {
   }
 
   return (
+    resolveMagicItemEntry(parts, withSystem) ??
     resolveSphereEntry(parts, withSystem) ??
     resolveArchetypeEntry(parts, withSystem) ??
     resolveClassEntry(parts, withSystem) ??

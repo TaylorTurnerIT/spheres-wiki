@@ -10,6 +10,7 @@ import { assignSystemUniqueIds } from "../src/lib/entryIdentity.ts";
 import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
 import { getCanonicalFeatCategory } from "../src/lib/featCategories.ts";
 import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
+import { getMagicItemUrl } from "../src/lib/magicItemCategories.ts";
 import { buildTagMap } from "../src/lib/resolveEntries.ts";
 import { loadBookMeta } from "./lib/book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
@@ -141,6 +142,7 @@ const ROUTE_BUILDERS = new Map([
   ["sphere", systemRoute(routeSphere)],
   ["talent", systemRoute(routeTalent)],
   ["feat", systemRoute(routeFeat)],
+  ["magic-item", systemRoute(getMagicItemUrl)],
   ["class", systemRoute(routeClass)],
   ["class-trait", systemRoute(routeClassTrait)],
   ["archetype", systemRoute(routeArchetype)],

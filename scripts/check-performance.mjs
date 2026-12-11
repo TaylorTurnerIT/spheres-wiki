@@ -21,6 +21,11 @@ const budgets = [
     matches: (file) => file === "feats/index.html",
   },
   {
+    label: "magic item catalog",
+    max: 800_000,
+    matches: (file) => file === "magic-items/index.html",
+  },
+  {
     label: "tag catalog",
     max: 800_000,
     matches: (file) => file.startsWith("tags/"),

@@ -37,6 +37,7 @@ src/content/<book-slug>/
     spheres/<sphere>.md   # sphere-type entry (id = sphere slug)
     spheres/<sphere>/talents/<talent>.md  # talent entry
     feats/*.md            # feat entries
+    magic-items/<category>/<item>.md  # magic item entry (category from the subdir)
     classes/<class>.md    # class entry
     class-features/<feature>.md  # class feature entry
     class-traits/<class>/<trait>.md  # class trait entry (per-class subdir)
@@ -45,7 +46,9 @@ src/content/<book-slug>/
     articles/*.md         # article entries
     tags/*.md             # tag entries
 ```
-Entry types: `sphere | talent | feat | class | class-feature | class-trait | article | archetype | archetype-feature | tag`
+Entry types: `sphere | talent | feat | class | class-feature | class-trait | article | archetype | archetype-feature | tag | magic-item`
+
+**Magic item convention:** `category` comes from the folder; `src/lib/magicItemCategories.ts` is the category registry. Optional statblock fields (`slot`, `price`, `priceValue`, `casterLevel`, `aura`, `weight`, `scaling`) drive the catalog; the body statblock stays canonical on the detail page. `priceValue` is the numeric sort key; omit it for a price that is not a number. `sourceArticle` names the rules article that lists the item, and defaults to the category's article. The category is not a tag.
 
 Collection discovery rule: a book folder is an Astro collection iff it contains both `_book.yaml` and at least one `.md` entry. `_book.yaml`-only folders are valid metadata/store placeholders but are not collections and must not be passed to `getCollection()`.
 
@@ -132,6 +135,8 @@ Every archetype has a standalone detail page at `/{system}/classes/{class}/{arch
 /{system}/[sphere]/                 sphere detail
 /{system}/[sphere]/[talent]/        talent detail
 /{system}/feats/[category]/[feat]/ feat detail
+/magic-items/                       magic item catalog (filter, name and price sort)
+/{system}/magic-items/[category]/[item]/ magic item detail
 /{system}/classes/[class]/          class detail + inline archetype selector
 /{system}/classes/[class]/traits/[trait]/ trait detail
 /{system}/classes/[class]/[archetype]/ archetype detail
@@ -498,6 +503,7 @@ spheres-wiki/src/content/<book>/might/spheres/<sphere>/*.md  (output)
 | T131 | x | Apply native search facets before bounded result paging; expose complete counts and all matches (#38) | V90,V88,I.pagefind |
 | T132 | x | Fix raw Wikidot tables (#40), split GFM tables (#21), leftover Wikidot markup (`//`, `^^`, `__`, `[[[`), and enforce body-markup guardrails in `scripts/validate.mjs` | V34,I.build |
 | T133 | x | Fix deferred tab race (#42), bounded tag-detail chunking (#18), non-2xx lazy-fetch handling/retry (#23), mobile source-title wrapping (#43), Might banner glow (#19), store eyebrow headings (#20), base-path 404 page (#48), Astro concurrency/incrementalBuild conflict (#54), and doc reconciliation (#50) | V25,V77,V81,I.pages,I.build |
+| T134 | ~ | Magic item entry type, `/magic-items/` catalog, detail pages, rules-article item lists, and search/tag wiring. Code and fixture tests are complete; no magic item content exists yet | V65,V69,V74,V89,I.content,I.pages |
 
 **Recommended build order:**
 Audit remediation batch: T113→T114→T115→T116→T117→T118→T119→T120→T121→T122→T123→T124. The legacy content-parity backlog below remains independent and is not silently marked complete by this audit batch.

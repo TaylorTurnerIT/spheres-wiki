@@ -1,6 +1,6 @@
 /**
- * Shared browse-filter client for catalog pages (feats now; talent/archetype
- * browse later). Thin DOM adapter over the pure logic in `browseFilter.ts`:
+ * Shared browse-filter client for catalog pages (`/feats/`, `/magic-items/`).
+ * Thin DOM adapter over the pure logic in `browseFilter.ts`:
  * owns TomSelect wiring, the debounced text search, the optional lazy
  * description-match mode, URL-state sync, and the dynamic browse heading —
  * against the generic DOM contract emitted by `BrowseControls.astro` +
@@ -12,7 +12,8 @@
  *    JS-injected scoped class is needed (V50)
  *  - all dropdowns go through `createTomSelect()` (SPEC §5)
  *  - text input debounced at 220ms to match `/search/`
- *  - full state (q, system, category, tags, desc) lives in query params (§10)
+ *  - full state (q, system, category, tags, desc) lives in query params (§10);
+ *    the sort order does not
  */
 
 import { SYSTEMS } from "@/config/site";
@@ -22,6 +23,7 @@ import {
   type BrowseState,
   compareLetters,
   compareNames,
+  compareRowsByPrice,
   hasActiveBrowseFilters,
   letterOf,
   parseBrowseParams,
@@ -47,6 +49,7 @@ type Selectable = {
 };
 
 interface BrowseEls {
+  root: HTMLElement;
   search: HTMLInputElement;
   sort: HTMLSelectElement;
   desc: HTMLInputElement;
@@ -79,6 +82,8 @@ interface Ctx {
   controller: AbortController;
   systemRoutes: Record<string, string>;
   prefs: ContentPreferences;
+  tailUrl: string;
+  searchTextUrl: string;
 }
 
 function trackSelect(instance: Selectable | null): Selectable | null {
@@ -119,6 +124,7 @@ function collectEls(): BrowseEls | null {
     document.getElementById(`${p}-${s}`) as T;
   const empty = id<HTMLElement>("empty");
   const els: BrowseEls = {
+    root,
     search: id<HTMLInputElement>("search"),
     sort: id<HTMLSelectElement>("sort"),
     desc: id<HTMLInputElement>("desc"),
@@ -200,13 +206,20 @@ function letterGroup(ctx: Ctx, letter: string): HTMLElement | null {
   );
 }
 
-/** Disable letters with nothing to show. Unloaded letters stay enabled. */
+/** Price sorts put every row in one flat group instead of letter groups. */
+function isPriceSort(mode: string): boolean {
+  return mode.startsWith("price-");
+}
+
+/** Disable letters with nothing to show. Unloaded letters stay enabled.
+    A price order has no letters, so it disables them all. */
 function syncJumpStrip(ctx: Ctx): void {
+  const byPrice = isPriceSort(ctx.els.sort.value);
   ctx.els.jump
     ?.querySelectorAll<HTMLButtonElement>("[data-letter-jump]")
     .forEach((btn) => {
       const group = letterGroup(ctx, btn.dataset.letterJump ?? "");
-      btn.disabled = group ? group.hidden : ctx.tailLoaded;
+      btn.disabled = byPrice || (group ? group.hidden : ctx.tailLoaded);
     });
 }
 
@@ -221,7 +234,7 @@ function apply(ctx: Ctx): void {
   const state = currentState(ctx.els);
   let visible = 0;
   ctx.els.table
-    .querySelectorAll<HTMLElement>(".browse-letter-group")
+    .querySelectorAll<HTMLElement>(".browse-letter-group, .browse-flat-group")
     .forEach((g) => {
       visible += applyGroup(g, state, ctx.descText.value, ctx.prefs);
     });
@@ -256,25 +269,93 @@ function rowsInOrder(group: HTMLElement, mode: string): HTMLElement[] {
   );
 }
 
-function applySort(els: BrowseEls, mode: string): void {
-  const table = els.table.querySelector("table");
-  if (!table) return;
-  for (const group of orderedGroups(els, mode)) {
+function ensureLetterGroup(
+  ctx: Ctx,
+  table: HTMLElement,
+  letter: string,
+): HTMLElement {
+  const existing = letterGroup(ctx, letter);
+  if (existing) return existing;
+  const group = createLetterGroup(letter);
+  // A price order shows only the flat group. Rows that arrive in a new letter
+  // group must not show below it before `applySort` moves them.
+  group.hidden = isPriceSort(ctx.els.sort.value);
+  return table.appendChild(group);
+}
+
+/** The server renders this group; create it for tables that lack one. */
+function flatGroup(table: HTMLElement): HTMLElement {
+  const existing = table.querySelector<HTMLElement>(".browse-flat-group");
+  if (existing) return existing;
+  const group = document.createElement("tbody");
+  group.className = "browse-flat-group";
+  return table.appendChild(group);
+}
+
+function priceOf(row: HTMLElement): number | null {
+  const raw = row.dataset.price;
+  return raw ? Number(raw) : null;
+}
+
+function sortByPrice(table: HTMLElement, direction: "asc" | "desc"): void {
+  const rows = Array.from(table.querySelectorAll<HTMLElement>(".browse-row"));
+  rows.sort((a, b) =>
+    compareRowsByPrice(
+      priceOf(a),
+      priceOf(b),
+      ds(a, "name"),
+      ds(b, "name"),
+      direction,
+    ),
+  );
+  const flat = flatGroup(table);
+  for (const row of rows) flat.appendChild(row);
+}
+
+function sortByName(ctx: Ctx, table: HTMLElement, mode: string): void {
+  table
+    .querySelectorAll<HTMLElement>(".browse-flat-group .browse-row")
+    .forEach((row) => {
+      ensureLetterGroup(ctx, table, letterOf(ds(row, "name"))).appendChild(row);
+    });
+  for (const group of orderedGroups(ctx.els, mode)) {
     for (const row of rowsInOrder(group, mode)) group.appendChild(row);
     table.appendChild(group);
   }
 }
 
+/** Reorder the rows to match the sort control. */
+function applySort(ctx: Ctx): void {
+  const table = ctx.els.table.querySelector("table");
+  if (!table) return;
+  const mode = ctx.els.sort.value;
+  if (isPriceSort(mode)) {
+    sortByPrice(table, mode === "price-desc" ? "desc" : "asc");
+  } else {
+    sortByName(ctx, table, mode);
+  }
+}
+
+async function changeSort(ctx: Ctx): Promise<void> {
+  clearDebounce(ctx);
+  // A price order must cover the whole catalog, so load the tail first.
+  if (isPriceSort(ctx.els.sort.value)) await loadBrowseTail(ctx);
+  if (ctx.destroyed) return;
+  applySort(ctx);
+  apply(ctx);
+}
+
 async function fetchDescText(
+  endpoint: string,
   signal: AbortSignal,
 ): Promise<Record<string, string>> {
-  const res = await fetch(url("/feats/search-text.json"), { signal });
+  const res = await fetch(endpoint, { signal });
   if (!res.ok) {
-    throw new Error(`Feat descriptions request failed: ${res.status}`);
+    throw new Error(`Descriptions request failed: ${res.status}`);
   }
   const parsed: unknown = await res.json();
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new Error("Invalid feat descriptions payload");
+    throw new Error("Invalid descriptions payload");
   }
   return parsed as Record<string, string>;
 }
@@ -286,7 +367,10 @@ function shouldSkipDescLoad(ctx: Ctx): boolean {
 async function loadDescText(ctx: Ctx): Promise<void> {
   if (shouldSkipDescLoad(ctx)) return;
   try {
-    const descText = await fetchDescText(ctx.controller.signal);
+    const descText = await fetchDescText(
+      ctx.searchTextUrl,
+      ctx.controller.signal,
+    );
     if (ctx.destroyed) return;
     ctx.descText.value = descText;
   } catch {
@@ -422,11 +506,7 @@ function bindEvents(ctx: Ctx): void {
     clearDebounce(ctx);
     ctx.debounce = setTimeout(() => apply(ctx), DEBOUNCE_MS);
   });
-  ctx.els.sort.addEventListener("change", () => {
-    clearDebounce(ctx);
-    applySort(ctx.els, ctx.els.sort.value);
-    apply(ctx);
-  });
+  ctx.els.sort.addEventListener("change", () => void changeSort(ctx));
   ctx.els.desc.addEventListener("change", async () => {
     clearDebounce(ctx);
     if (ctx.els.desc.checked) await loadDescText(ctx);
@@ -451,32 +531,69 @@ function attr(v: string): string {
   return v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
-/** Build one tail row matching the BrowseTable SSR row contract. */
-function tailRowHtml(
+type ColumnLabels = { tags: string; detail: string; summary: string };
+
+/** The headings the server rendered, for the mobile cell labels. */
+function columnLabels(table: HTMLElement): ColumnLabels {
+  const { col2Label, col3Label, col4Label } = table.dataset;
+  return {
+    tags: col2Label || "Tags",
+    detail: col3Label || "Prerequisites",
+    summary: col4Label || "Summary",
+  };
+}
+
+function cellHtml(name: string, label: string, content: string): string {
+  return (
+    `<td class="browse-cell browse-cell-${name}">` +
+    `<span class="browse-cell-label">${attr(label)}</span>${content}</td>`
+  );
+}
+
+function textOrDash(text: string): string {
+  return text ? attr(text) : '<span class="browse-blank">—</span>';
+}
+
+function badgeListHtml(
   row: TailRow,
   labels: Record<string, string>,
   systemRoutes: Record<string, string>,
 ): string {
-  const badges = row.t
+  const system = `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="tag-wrapper talent-tag">${attr(row.sl)}</a>`;
+  const meta = (row.mb ?? [])
+    .map((badge) => `<span class="browse-meta-badge">${attr(badge)}</span>`)
+    .join("");
+  const tags = row.t
     .map(
       (id) =>
         `<a href="${url(`/tags/${id}/`)}" class="tag-wrapper talent-tag" data-tag="${attr(id)}">${attr(labels[id] ?? id)}</a>`,
     )
     .join("");
-  const dash = '<span class="browse-blank">—</span>';
-  const provAttr = row.pr ? ` data-provenance="${attr(row.pr)}"` : "";
+  return `<span class="browse-tag-list">${system}${meta}${tags}</span>`;
+}
+
+function optionalAttrs(row: TailRow): string {
+  const provenance = row.pr ? ` data-provenance="${attr(row.pr)}"` : "";
+  const price = row.pv === undefined ? "" : ` data-price="${Number(row.pv)}"`;
+  return provenance + price;
+}
+
+/** Build one tail row matching the BrowseTable SSR row contract. */
+function tailRowHtml(
+  row: TailRow,
+  badges: string,
+  columns: ColumnLabels,
+): string {
+  const name = `<a href="${url(row.u)}" class="browse-name-link">${attr(row.n)}</a>`;
   return (
     `<tr class="browse-row ${row.k}" data-name="${attr(row.n.toLowerCase())}"` +
-    ` data-search="${attr(row.q)}" data-system="${attr(row.sys)}"${provAttr}` +
+    ` data-search="${attr(row.q)}" data-system="${attr(row.sys)}"` +
     ` data-category="${attr(row.cat)}" data-tags="${attr(row.t.join(" "))}"` +
-    ` data-href="${attr(row.u)}">` +
-    `<td class="browse-cell browse-cell-name"><span class="browse-cell-label">Name</span>` +
-    `<a href="${url(row.u)}" class="browse-name-link">${attr(row.n)}</a></td>` +
-    `<td class="browse-cell browse-cell-tags"><span class="browse-cell-label">Tags</span>` +
-    `<span class="browse-tag-list">` +
-    `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="tag-wrapper talent-tag">${attr(row.sl)}</a>${badges}</span></td>` +
-    `<td class="browse-cell browse-cell-prereq"><span class="browse-cell-label">Prerequisites</span>${row.p ? attr(row.p) : dash}</td>` +
-    `<td class="browse-cell browse-cell-summary"><span class="browse-cell-label">Summary</span>${row.m ? attr(row.m) : dash}</td>` +
+    ` data-href="${attr(row.u)}"${optionalAttrs(row)}>` +
+    cellHtml("name", "Name", name) +
+    cellHtml("tags", columns.tags, badges) +
+    cellHtml("prereq", columns.detail, textOrDash(row.p)) +
+    cellHtml("summary", columns.summary, textOrDash(row.m)) +
     `</tr>`
   );
 }
@@ -490,10 +607,15 @@ type TailRow = {
   cat: string;
   cl: string;
   t: string[];
+  /** Third-column text: prerequisites, or price and caster level. */
   p: string;
   m: string;
   q: string;
   pr?: string;
+  /** Plain-text badges. */
+  mb?: string[];
+  /** Numeric price. */
+  pv?: number;
 };
 
 const yieldToMain = () => new Promise((r) => setTimeout(r, 0));
@@ -525,12 +647,10 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
   if (status) {
     status.hidden = false;
     status.dataset.state = "loading";
-    status.textContent = "Loading remaining feats…";
+    status.textContent = `Loading remaining ${ctx.noun.toLowerCase()}…`;
   }
   try {
-    const res = await fetch(url("/feats/data.json"), {
-      signal: ctx.controller.signal,
-    });
+    const res = await fetch(ctx.tailUrl, { signal: ctx.controller.signal });
     if (!res.ok) {
       throw new Error(`Browse tail request failed: ${res.status}`);
     }
@@ -541,6 +661,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
     const table = ctx.els.table.querySelector("table");
     if (!table) return;
 
+    const columns = columnLabels(ctx.els.table);
     const CHUNK = 300;
     for (let i = 0; i < data.tail.length; i += CHUNK) {
       if (ctx.destroyed) return;
@@ -553,12 +674,11 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
           bucket = [];
           byLetter.set(letter, bucket);
         }
-        bucket.push(tailRowHtml(row, data.labels ?? {}, ctx.systemRoutes));
+        const badges = badgeListHtml(row, data.labels ?? {}, ctx.systemRoutes);
+        bucket.push(tailRowHtml(row, badges, columns));
       }
       for (const [letter, rows] of byLetter) {
-        const group =
-          letterGroup(ctx, letter) ??
-          table.appendChild(createLetterGroup(letter));
+        const group = ensureLetterGroup(ctx, table, letter);
         const tpl = document.createElement("template");
         tpl.innerHTML = rows.join("");
         group.appendChild(tpl.content);
@@ -571,7 +691,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
       status.hidden = true;
       status.dataset.state = "done";
     }
-    applySort(ctx.els, ctx.els.sort.value);
+    applySort(ctx);
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
@@ -614,6 +734,9 @@ function initBrowseFilter(): void {
       Object.entries(SYSTEMS).map(([id, sys]) => [id, sys.route]),
     ),
     prefs: readPreferences(),
+    tailUrl: els.root.dataset.tailUrl || url("/feats/data.json"),
+    searchTextUrl:
+      els.root.dataset.searchTextUrl || url("/feats/search-text.json"),
   };
   activeContexts.add(ctx);
 

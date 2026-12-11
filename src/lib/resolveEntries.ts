@@ -25,6 +25,7 @@ import type {
   DrawbackEntry,
   EntryKey,
   FeatEntry,
+  MagicItemEntry,
   PowerEdition,
   ResolvedMaps,
   SphereEntry,
@@ -65,6 +66,7 @@ type EntryMaps = Pick<
   | "drawbackMap"
   | "boonMap"
   | "traditionMap"
+  | "magicItemMap"
 >;
 
 function discoverBookCollectionSlugs(
@@ -90,6 +92,7 @@ const TYPE_TO_MAP_KEY: Partial<Record<string, keyof EntryMaps>> = {
   drawback: "drawbackMap",
   boon: "boonMap",
   tradition: "traditionMap",
+  "magic-item": "magicItemMap",
 };
 
 function getTypedMap(
@@ -468,6 +471,7 @@ function buildResolvedMapsFromAssigned(
     drawbackMap: new Map<EntryKey, DrawbackEntry>(),
     boonMap: new Map<EntryKey, BoonEntry>(),
     traditionMap: new Map<EntryKey, TraditionEntry>(),
+    magicItemMap: new Map<EntryKey, MagicItemEntry>(),
   };
   const entrySourceBook = new Map<string, string>();
   const entryPatchSourceBooks = new Map<string, string[]>();

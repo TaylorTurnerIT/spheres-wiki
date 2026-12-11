@@ -354,10 +354,15 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     );
     expect(callout).toContain("<BookCard book={displayBook} />");
 
-    expect(entryDetail).toContain("isDisplayableSourceBook");
-    expect(entryDetail).toMatch(
-      /\{isDisplayableSourceBook\(sourceBook\) && \(\s*<aside class="right-rail"/,
+    // The rail needs a displayable book or its own content. The callout
+    // inside it hides internal books by itself.
+    expect(entryDetail).toContain(
+      "const hasSourceBook = isDisplayableSourceBook(sourceBook);",
     );
+    expect(entryDetail).toMatch(
+      /\{\(hasSourceBook \|\| Astro\.slots\.has\("rail-top"\)\) && \(\s*<aside class="right-rail"/,
+    );
+    expect(entryDetail).toContain("<SourceBookCallout book={sourceBook} />");
   });
 });
 
