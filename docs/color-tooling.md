@@ -6,7 +6,7 @@ This repository includes reusable, zero-dependency color-science libraries and a
 
 - `src/lib/colorMath.ts`: Pure browser- and CLI-safe TypeScript color-science primitives (sRGB/linear transfer, CSS `color-mix(in srgb, ...)`, WCAG 2.1 contrast, Björn Ottosson OKLab/OKLCH, CIE L\*a\*b\* + CIEDE2000, APCA 0.0.98G-4g, Machado 2009 severity-1.0 CVD simulation, circular hue distance).
 - `src/lib/colorPareto.ts`: CSS palette parser, 6-angle candidate evaluator, exact sorted-sum Pareto frontier solver, max-min knee and ideal-distance rankers, dominator checks, and configurable OKLCH grid sweeps.
-- `src/lib/themeSynth.ts`: Neutral scale synthesis, whole-theme joint multi-accent optimizer (with optional `roleHueOverrides`), full-theme harmony scorecard, CSS emitter, self-contained HTML comparison renderer, and 8 parameter-driven starter theme recipes (`BUILT_IN_THEME_RECIPES`).
+- `src/lib/themeSynth.ts`: Neutral scale synthesis, whole-theme joint multi-accent optimizer (with optional `roleHueOverrides`), full-theme harmony scorecard, CSS emitter, self-contained HTML comparison renderer, and parameter-driven starter theme recipes (`BUILT_IN_THEME_RECIPES`).
 - `scripts/palette-tool.mjs`: Executable CLI exposed through `bun run palette` (`bun scripts/palette-tool.mjs`), importing the shared `src/lib/` engine.
 
 ## Six Color-Theory Evaluation Angles
@@ -39,7 +39,7 @@ Every candidate accent is evaluated across six independent perceptual and access
 ## CLI Usage Examples
 
 ```bash
-# Audit all live accent tokens in dark-night (or omit --theme for all 14 built-in themes)
+# Audit all live accent tokens in dark-night (or omit --theme for all built-in themes)
 bun run palette audit --theme dark-night
 
 # Evaluate candidate hexes side-by-side against dark-night --clr-power (complement: might)
@@ -55,7 +55,7 @@ bun run palette sweep --theme dark-night --token power --complement might \
 bun run palette synthesize --id dark-slate --name "Slate Study" --polarity dark \
   --surface-hue 230 --surface-chroma 0.018 --brand-hue 86 --css
 
-# Synthesize all 8 built-in starter theme recipes and write a local HTML preview
+# Synthesize all built-in starter theme recipes and write a local HTML preview
 bun run palette presets --html /tmp/spheres-theme-presets.html
 ```
 
@@ -81,6 +81,13 @@ Each recipe in `BUILT_IN_THEME_RECIPES` is solved mathematically by `synthesizeT
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `light-vellum` | Ivory Vellum | light | `#e5dfd6` / `#f1ebe1` | `#7d0419` | `#0c559e` / `#844007` / `#643d7f` / `#04613b` | `#6e0d42` | `8/8` | `4.74` | `67.0` | `16.4` | `6.1` | `0.016 / 0.036` |
 | `light-sage` | Botanical Folio | light | `#d7dfd7` / `#e2ebe2` | `#07494c` | `#0c559e` / `#903208` / `#6d377d` / `#106221` | `#67212d` | `8/8` | `4.62` | `65.3` | `19.5` | `6.8` | `0.016 / 0.012` |
+| `light-slate` | Glacier Ledger | light | `#dbe4ed` / `#e6f0fa` | `#1a2c95` | `#085b87` / `#844007` / `#763c74` / `#00672d` | `#730927` | `8/8` | `4.62` | `67.2` | `17.6` | `5.4` | `0.002 / 0.023` |
+| `light-linen` | Warm Linen | light | `#ede1d4` / `#faecdf` | `#6b2005` | `#08598f` / `#7a4800` / `#6f3f7d` / `#046737` | `#742e3f` | `8/8` | `4.58` | `67.1` | `16.2` | `4.7` | `0.002 / 0.012` |
+| `light-lavender` | Arcane Folio | light | `#e5e2ed` / `#f1edfa` | `#671353` | `#0a5292` / `#774200` / `#53407d` / `#04613b` | `#9a1b39` | `8/8` | `4.96` | `69.5` | `15.5` | `4.1` | `0.014 / 0.024` |
+| `light-moss` | Herbarium | light | `#e3e5d4` / `#eff1df` | `#056641` | `#00558a` / `#803a05` / `#6a3a78` / `#425607` | `#73092c` | `8/8` | `4.64` | `67.6` | `16.2` | `3.1` | `0.014 / 0.012` |
+| `light-rose` | Wax & Vellum | light | `#efdede` / `#fbeaea` | `#64223f` | `#08598f` / `#844007` / `#6b4080` / `#046737` | `#740c15` | `8/8` | `4.54` | `66.5` | `15.9` | `4.2` | `0.002 / 0.001` |
+| `light-high-contrast` | High-Contrast Parchment | light | `#ece9e4` / `#f6f3ed` | `#100475` | `#053c59` / `#5f2108` / `#4f1d4a` / `#1a4216` | `#38010e` | `8/8` | `7.04` | `83.3` | `16.0` | `5.0` | `0.015 / 0.025` |
+| `light-aon` | Classic Reference | light | `#e7e8e9` / `#f2f3f5` | `#7d0515` | `#08598f` / `#7b4704` / `#6b4080` / `#046737` | `#6e0d42` | `8/8` | `4.79` | `70.0` | `16.5` | `4.2` | `0.002 / 0.012` |
 | `dark-obsidian` | Obsidian & Brass | dark | `#13181d` / `#1e2328` | `#e3b835` | `#35c8e4` / `#f79068` / `#b0a7ff` / `#76ca8a` | `#f89fbd` | `8/8` | `5.59` | `54.7` | `23.6` | `5.2` | `0.015 / 0.013` |
 | `dark-forest` | Verdant Library | dark | `#0d1b14` / `#17261f` | `#deac27` | `#35c8e4` / `#fc956d` / `#b0a7ff` / `#76ca8a` | `#f89fbd` | `8/8` | `5.86` | `57.2` | `23.3` | `5.2` | `0.001 / 0.013` |
 | `dark-plum` | Arcane Twilight | dark | `#191526` / `#242133` | `#15d9d1` | `#6dbbfe` / `#eca15c` / `#c5a0f4` / `#8cc778` | `#fe849a` | `8/8` | `5.44` | `53.8` | `23.6` | `2.5` | `0.001 / 0.001` |

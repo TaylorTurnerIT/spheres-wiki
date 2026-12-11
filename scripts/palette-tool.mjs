@@ -47,7 +47,7 @@ Commands:
               --surface-hue <deg> [--surface-chroma <n>] [--bg-l <n>]
               --brand-hue <deg> [--min-contrast <n>] [--css] [--json] [--html <path>]
 
-  presets     Synthesize and display the 8 built-in starter theme recipes
+  presets     Synthesize and display the built-in starter theme recipes
               [--ids <a,b,...>] [--css] [--json] [--html <path>]
 
 Examples:

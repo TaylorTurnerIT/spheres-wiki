@@ -84,7 +84,7 @@ The built-in themes ship, plus one user-built `custom` theme. `src/config/themes
 
 | Polarity | Theme id → label |
 |----------|------------------|
-| Light | `light` → Light (default) · `light-vellum` → Ivory Vellum · `light-sage` → Botanical Folio |
+| Light | `light` → Light (default) · `light-vellum` → Ivory Vellum · `light-sage` → Botanical Folio · `light-slate` → Glacier Ledger · `light-linen` → Warm Linen · `light-lavender` → Arcane Folio · `light-moss` → Herbarium · `light-rose` → Wax & Vellum · `light-high-contrast` → High-Contrast Parchment (AAA) · `light-aon` → Classic Reference |
 | Dark | `dark-night` → Dark Night (default) · `dark-night-glacier` → Dark Night (Glacier) · `dark-night-d` → Dark Night (Cyan D) · `dark-parchment` → Aged Leather · `dark-smoked-umber` → Smoked Umber · `dark-mahogany` → Mahogany & Wax Seal · `dark-vellum-slate` → Candlelit Vellum-Slate · `dark-obsidian` → Obsidian & Brass · `dark-forest` → Verdant Library · `dark-plum` → Arcane Twilight · `dark-high-contrast` → High-Contrast Ink (AAA) · `dark-aon` → Archives of Nethys · `dark-orc` → Orchives |
 
 - **Attributes:** the root element carries `data-theme` (the id) and `data-polarity` (`light` or `dark`). An inline script in `Base.astro` sets both before first paint.
@@ -92,7 +92,7 @@ The built-in themes ship, plus one user-built `custom` theme. `src/config/themes
 - **Storage:** `spheres-wiki-theme` holds a preset id or `custom`. No value means "Match System", which follows `prefers-color-scheme` live. `spheres-wiki-custom-theme` holds the validated custom palette, applied as inline `--clr-*` properties.
 - **Print:** `@media print` forces light tokens, so printed pages do not waste ink.
 
-All text/surface pairs target WCAG AA contrast.
+All text/surface pairs target WCAG AA contrast. `light-high-contrast` and `dark-high-contrast` target AAA (≥7.0:1).
 
 ### Theme Picker Modal
 The round header button opens a native `<dialog class="theme-modal">`.
