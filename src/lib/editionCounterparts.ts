@@ -282,11 +282,25 @@ function talentRoutesTo(talent: TalentEntry, sphereId: string): boolean {
   );
 }
 
-/** Every sphere of the talent's system whose page lists the talent. */
+/**
+ * Every sphere of the talent's system whose page lists the talent. With a
+ * `{system}:{id}` sphere index, only `dualSphere: "any"` talents scan the
+ * full sphere list; other talents resolve their one or two spheres directly.
+ */
 export function talentRouteSpheres(
   talent: TalentEntry,
   spheres: Iterable<SphereEntry>,
+  sphereIndex?: Map<string, SphereEntry>,
 ): SphereEntry[] {
+  if (sphereIndex && talent.dualSphere !== "any") {
+    const named = new Set([talent.sphere, talent.dualSphere]);
+    return [...named].flatMap((id) => {
+      const sphere = id
+        ? sphereIndex.get(systemIdKey(talent.system, id))
+        : undefined;
+      return sphere ? [sphere] : [];
+    });
+  }
   return Array.from(spheres).filter(
     (sphere) =>
       sphere.system === talent.system && talentRoutesTo(talent, sphere.id),

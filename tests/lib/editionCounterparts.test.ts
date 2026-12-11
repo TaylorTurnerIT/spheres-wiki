@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../../src/config/site";
 import { buildArticleEditionCounterparts } from "../../src/lib/articleRoutes";
 import {
@@ -21,7 +22,9 @@ import {
   talentRouteSpheres,
 } from "../../src/lib/editionCounterparts";
 import { canonicalClassId } from "../../src/lib/entryIdentity";
-import { editionLinks } from "../../src/lib/systems";
+import { normalizeEntryData } from "../../src/lib/entryNormalization";
+import { buildResolvedMaps } from "../../src/lib/resolveEntries";
+import { buildSystemIdIndex, editionLinks } from "../../src/lib/systems";
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -649,5 +652,110 @@ describe("talentRouteSpheres", () => {
 
   it("has no route for a missing sphere", () => {
     expect(ids(talent("a", { sphere: "ghost" }))).toEqual([]);
+  });
+});
+
+describe("talentRouteSpheres with a sphere index", () => {
+  const spheres = [sphere("fate"), sphere("war"), sphere("dark")];
+  const index = buildSystemIdIndex(spheres);
+  const ids = (t: TalentEntry) =>
+    talentRouteSpheres(t, spheres, index)
+      .map((s) => s.id)
+      .sort();
+
+  it("matches the unindexed result for plain, dual, and missing spheres", () => {
+    for (const t of [
+      talent("a", { sphere: "fate" }),
+      talent("b", { sphere: "fate", dualSphere: "war" }),
+      talent("c", { sphere: "fate", dualSphere: "fate" }),
+      talent("d", { sphere: "ghost" }),
+      talent("e", { sphere: "fate", dualSphere: "ghost" }),
+    ]) {
+      expect(ids(t)).toEqual(
+        talentRouteSpheres(t, spheres)
+          .map((s) => s.id)
+          .sort(),
+      );
+    }
+  });
+
+  it("still routes dualSphere:any to every sphere of the system", () => {
+    expect(ids(talent("a", { sphere: "fate", dualSphere: "any" }))).toEqual([
+      "dark",
+      "fate",
+      "war",
+    ]);
+  });
+});
+
+describe("V67 — canonicalClassName from real resolved content", () => {
+  const contentRoot = path.resolve("src/content");
+  const readEntry = (book: string, entryPath: string) => {
+    const text = readFileSync(path.join(contentRoot, book, entryPath), "utf8");
+    const [, frontmatter] = text.split(/^---\r?$/m);
+    return {
+      ...normalizeEntryData(parseYaml(frontmatter), entryPath),
+      sourceBook: book,
+    };
+  };
+  const bookEntries = (book: string) => {
+    const meta = parseYaml(
+      readFileSync(path.join(contentRoot, book, "_book.yaml"), "utf8"),
+    );
+    return {
+      slug: book,
+      publishedDate: meta.publishedDate,
+      sourceBookTitle: meta.title,
+      entries: [
+        readEntry(book, "power/classes/shifter.md"),
+        readEntry(book, "power/class-traits/shifter/shifter-animal-hide.md"),
+      ],
+      meta,
+    };
+  };
+
+  const requireTrait = (
+    traits: ClassTraitEntry[],
+    sourceBook: string,
+  ): ClassTraitEntry => {
+    const found = traits.find((t) => t.sourceBook === sourceBook);
+    if (!found) throw new Error(`No resolved trait from ${sourceBook}`);
+    return found;
+  };
+  const resolveShifterTraits = () => {
+    const books = [
+      bookEntries("ultimate-spheres-of-power"),
+      bookEntries("spheres-of-power"),
+    ];
+    const maps = buildResolvedMaps(books as never);
+    for (const book of books) {
+      maps.bookMetaMap.set(book.slug, { ...book.meta, slug: book.slug });
+    }
+    const traits = [...maps.classTraitMap.values()];
+    return {
+      original: requireTrait(traits, "spheres-of-power"),
+      ultimate: requireTrait(traits, "ultimate-spheres-of-power"),
+      info: buildEditionInfo(traits, maps.bookMetaMap, CLASS_TRAIT_PAIRING),
+    };
+  };
+
+  // The older Original book keeps the bare ids; the Ultimate duplicate is
+  // suffixed and must remember the class it was authored under.
+  it("records the authored class name on the suffixed duplicate only", () => {
+    const { original, ultimate } = resolveShifterTraits();
+    expect(original.className).toBe("shifter");
+    expect(original.canonicalClassName).toBeUndefined();
+    expect(ultimate.className).not.toBe("shifter");
+    expect(ultimate.canonicalClassName).toBe("shifter");
+  });
+
+  it("pairs the real traits across editions in both directions", () => {
+    const { original, ultimate, info } = resolveShifterTraits();
+    expect(info.get(`power:${ultimate.id}`)?.counterpart?.href).toContain(
+      `/traits/${original.id}/`,
+    );
+    expect(info.get(`power:${original.id}`)?.counterpart?.href).toContain(
+      `/traits/${ultimate.id}/`,
+    );
   });
 });

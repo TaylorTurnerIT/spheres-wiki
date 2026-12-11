@@ -8,7 +8,8 @@ import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp'
 
 const spherecasterGuide = SYSTEMS.power.guides.find(
   (guide) => guide.href === '/power/how-to-build-spherecaster/',
-)!;
+);
+const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : [];
 ---
 <aside
   class="sidebar"
@@ -93,7 +94,7 @@ const spherecasterGuide = SYSTEMS.power.guides.find(
     <div class="sidebar-section">
       <div class="sidebar-heading nav">Quick Links</div>
       <div class="sidebar-links">
-        {editionLinks(spherecasterGuide).map((link) => (
+        {spherecasterLinks.map((link) => (
           <a href={url(link.href)} data-astro-prefetch="hover" data-provenance={link.provenance}>How to Build a Spherecaster</a>
         ))}
         <a href={url("/community-resources/")} data-astro-prefetch="hover">Community Resources</a>
