@@ -1,6 +1,7 @@
 ---
 id: "incanter-sphere-specialization-technomancy"
 name: "Technomancy Sphere Specialization"
+edition: "ultimate"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
 ---
