@@ -15,6 +15,7 @@
     "scripts/parse-wiki.test.mjs",
     "scripts/parse-old-sop.mjs",
     "scripts/parse-old-sop-archetypes.mjs",
+    "scripts/parse-old-sop-articles.mjs",
     "scripts/parse-old-sop-classes.mjs",
     "scripts/parse-old-sop-feats.mjs",
     "scripts/parse-old-sop-traditions.mjs",
