@@ -236,6 +236,16 @@ function extractSphereSlug(itemUrl: string, itemSphere?: string): string {
   return "";
 }
 
+function lookupSphereTemplate(
+  rawKey: string,
+  templates: Record<string, string>,
+): string | null {
+  if (!rawKey) return null;
+  if (Object.hasOwn(templates, rawKey)) return rawKey;
+  const canonical = rawKey.replace(/-sop(?:-\d+)?$/, "");
+  return Object.hasOwn(templates, canonical) ? canonical : null;
+}
+
 function resolveSphereIcon(
   item: HeaderSearchItem,
   templates: Record<string, string>,
@@ -245,13 +255,11 @@ function resolveSphereIcon(
       .toLowerCase()
       .trim()
       .replace(/[\s_]+/g, "-");
-    if (Object.hasOwn(templates, icon)) return icon;
+    const matched = lookupSphereTemplate(icon, templates);
+    if (matched) return matched;
   }
   const sphereSlug = extractSphereSlug(item.url, item.sphere);
-  if (sphereSlug && Object.hasOwn(templates, sphereSlug)) {
-    return sphereSlug;
-  }
-  return null;
+  return lookupSphereTemplate(sphereSlug, templates);
 }
 
 function resolveSystemId(rawSystem?: string, itemUrl?: string): string {

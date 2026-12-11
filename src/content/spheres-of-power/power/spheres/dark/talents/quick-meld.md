@@ -1,0 +1,8 @@
+---
+id: "quick-meld"
+name: "Quick Meld"
+tier: basic
+tags: []
+---
+
+You may use (meld) talents on yourself as a swift action instead of a standard action.

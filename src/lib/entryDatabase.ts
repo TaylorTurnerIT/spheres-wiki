@@ -11,6 +11,7 @@ import {
 } from "./entryIdentity";
 import { normalizeEntryData } from "./entryNormalization";
 import { getPathDerivedFeatUrl } from "./featCategories";
+import type { PowerEdition } from "./types";
 
 // Prefer the source tree so bundled Astro prerender chunks can resolve content.
 const _moduleDir = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,7 @@ const ENTRY_FRONTMATTER_KEYS = new Set([
   "dualSphere",
   "system",
   "type",
+  "edition",
   "modifies",
 ]);
 
@@ -35,7 +37,12 @@ let nameIndex: Map<string, any> | null = null;
 const unscopedIdIndex = new Map<string, any[]>();
 const bookYamlCache = new Map<
   string,
-  { system?: string; title?: string; publishedDate?: string }
+  {
+    system?: string;
+    title?: string;
+    publishedDate?: string;
+    edition?: PowerEdition;
+  }
 >();
 
 interface EntryCache {
@@ -204,6 +211,16 @@ function createCache(contentDir: string): EntryCache {
   return cache;
 }
 
+function resolveEntryEdition(
+  normalized: Record<string, unknown>,
+  bookMeta: { edition?: PowerEdition },
+): PowerEdition | undefined {
+  if (normalized.system !== "power") return undefined;
+  const raw = normalized.edition;
+  if (raw === "ultimate" || raw === "original") return raw;
+  return bookMeta.edition;
+}
+
 function readEntry(
   contentDir: string,
   filePath: string,
@@ -229,6 +246,7 @@ function readEntry(
     sourceBookTitle: bookMeta.title,
     publishedDate: bookMeta.publishedDate ?? "1970-01-01",
     sourceIndex: 0,
+    edition: resolveEntryEdition(normalized, bookMeta),
     entry: {
       ...normalized,
       type: entryType,

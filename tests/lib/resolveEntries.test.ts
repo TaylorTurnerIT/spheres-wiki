@@ -779,6 +779,105 @@ describe("buildTagMap — negative priorities", () => {
     expect(tagMap.get("alteration-sphere")?.label).toBe("Alteration");
     expect(tagMap.get("light-sphere")?.label).toBe("Light (Sphere)");
   });
+
+  it("maps suffixed Original spheres to canonical sphere tags without creating duplicate -sop-sphere tags", () => {
+    const resolved = buildResolvedMaps([
+      {
+        slug: "spheres-of-power",
+        sourceBookTitle: "Spheres of Power",
+        publishedDate: "2014-09-01",
+        edition: "original",
+        entries: [
+          {
+            type: "sphere",
+            id: "alteration",
+            system: "power",
+            name: "Alteration",
+            icon: "alteration",
+            sourceBook: "spheres-of-power",
+            tags: [],
+          },
+          {
+            type: "talent",
+            id: "size-change",
+            sphere: "alteration",
+            system: "power",
+            tier: "basic",
+            name: "Size Change",
+            sourceBook: "spheres-of-power",
+            tags: [],
+          },
+        ],
+      },
+      {
+        slug: "bloodbinders-handbook",
+        sourceBookTitle: "The Bloodbinder's Handbook",
+        publishedDate: "2017-01-01",
+        edition: "original",
+        entries: [
+          {
+            type: "sphere",
+            id: "blood",
+            system: "power",
+            name: "Blood",
+            icon: "blood",
+            sourceBook: "bloodbinders-handbook",
+            tags: [],
+          },
+        ],
+      },
+      {
+        slug: "ultimate-spheres-of-power",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        publishedDate: "2020-01-01",
+        edition: "ultimate",
+        entries: [
+          {
+            type: "sphere",
+            id: "alteration",
+            system: "power",
+            name: "Alteration",
+            icon: "alteration",
+            sourceBook: "ultimate-spheres-of-power",
+            tags: [],
+          },
+          {
+            type: "sphere",
+            id: "blood",
+            system: "power",
+            name: "Blood",
+            icon: "blood",
+            sourceBook: "ultimate-spheres-of-power",
+            tags: [],
+          },
+        ],
+      },
+    ]);
+
+    const origAlteration = resolved.sphereMap.get(
+      systemIdKey("power", "alteration-sop"),
+    );
+    const origBlood = resolved.sphereMap.get(
+      systemIdKey("power", "blood-tbsh"),
+    );
+    const origTalent = resolved.talentMap.get(
+      systemIdKey("power", "size-change"),
+    );
+
+    expect(origAlteration?.canonicalId).toBe("alteration");
+    expect(origBlood?.canonicalId).toBe("blood");
+    expect(origTalent?.sphere).toBe("alteration-sop");
+    expect(origTalent?.canonicalSphere).toBe("alteration");
+
+    const tagMap = new Map();
+    injectSphereTags(resolved.sphereMap, tagMap);
+    expect([...tagMap.keys()].sort()).toEqual([
+      "alteration-sphere",
+      "blood-sphere",
+    ]);
+    expect(tagMap.has("alteration-sop-sphere")).toBe(false);
+    expect(tagMap.has("blood-tbsh-sphere")).toBe(false);
+  });
 });
 
 describe("fetchBookCollections", () => {

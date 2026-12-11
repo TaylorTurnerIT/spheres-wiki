@@ -117,6 +117,7 @@ export type DrawbackEntry = {
   drawbackKind: "general" | "sphere" | "dual-sphere";
   drawbackValue: number;
   sphere?: string;
+  canonicalSphere?: string;
   spheres?: string[];
   grants?: EntryRef[];
   buyoff?: "talent" | "feat" | "none" | "custom";
@@ -173,6 +174,7 @@ export type TraditionEntry = {
 export type SphereEntry = {
   type: "sphere";
   id: string;
+  canonicalId?: string;
   system: string;
   name: string;
   icon: string;
@@ -188,7 +190,9 @@ export type TalentEntry = {
   type: "talent";
   id: string;
   sphere: string;
+  canonicalSphere?: string;
   dualSphere?: string;
+  canonicalDualSphere?: string;
   system: string;
   tier: "base" | "basic" | "advanced";
   name: string;
@@ -332,8 +336,10 @@ export type FeatEntry = {
   sourceBook: string;
   edition?: PowerEdition;
   sphere?: string;
+  canonicalSphere?: string;
   category?: string;
   dualSphere?: string;
+  canonicalDualSphere?: string;
   summary?: string;
   tags: string[];
   hasPrerequisites?: boolean;
