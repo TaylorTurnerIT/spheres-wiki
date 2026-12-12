@@ -20,7 +20,7 @@ export const ALTERNATE_VERSION_TABS = ["Gleam of Eternity"];
 const TAB_RE = /^\s*\[\[tab\s+([^\]]+)\]\]/i;
 const TAB_END_RE = /^\s*\[\[\/tab\]\]/i;
 
-const CHUNK_WORDS = 8;
+export const CHUNK_WORDS = 8;
 const MIN_EVIDENCE_WORDS = 3;
 const RESTATEMENT_OVERLAP = 0.8;
 const MIN_BARE_WORDS = 6;
@@ -441,6 +441,7 @@ export function findSourceBlocks(parsed, item) {
         // The source may invert a name (`Sentinel, Plutonium`).
         nameKeys: [...new Set([...keys, ...anchor.keys])],
         words: normalizeText(text),
+        title: normalizeText(anchor.title),
         text,
       };
     },
@@ -489,22 +490,37 @@ function blockParagraphs(block) {
   return paragraphs.length ? paragraphs : [block.words];
 }
 
-/** Markdown lays tables out differently, so a row is not a paragraph. */
+/** `See [[[General Feats]]]. (...)` sends the reader to another page. */
+const POINTER_LINE_RE = /^\s*See \[\[\[/;
+/** Prerequisites are often reordered or reworded, or held in frontmatter. */
+const PREREQUISITE_LINE_RE = /^\s*\*\*Prerequisites?\b/i;
+
+/**
+ * The lines that must be in the repo word for word. Markdown lays tables out
+ * differently, so a row is not one of them.
+ */
 function proseParagraphs(block) {
   return paragraphsOf(
-    block.text.split("\n").filter((line) => !TABLE_ROW_RE.test(line)),
+    block.text
+      .split("\n")
+      .filter(
+        (line) =>
+          !TABLE_ROW_RE.test(line) &&
+          !POINTER_LINE_RE.test(line) &&
+          !PREREQUISITE_LINE_RE.test(line),
+      ),
   );
 }
 
 /** A paragraph this long is a rule, not a label or a list stub. */
 const RULE_PARAGRAPH_WORDS = 16;
 
-/** True when none of a rules paragraph is in any file of the page. */
-function dropsParagraph(paragraphs, docs) {
+/** True when a rules paragraph has no chunk that `holds` can find. */
+function dropsParagraph(paragraphs, holds) {
   return paragraphs.some(
     (words) =>
       words.split(" ").length >= RULE_PARAGRAPH_WORDS &&
-      !chunkWords(words).some((chunk) => inDocs(docs, chunk)),
+      !chunkWords(words).some(holds),
   );
 }
 
@@ -591,7 +607,8 @@ function cappedCoverage(coverage, words, paragraphs, docs) {
   if (coverage === 1) return coverage;
   const list = words.split(" ");
   const changed = list.some((_, i) => isChanged(list, i, docs));
-  if (!changed && !dropsParagraph(paragraphs, docs)) return coverage;
+  const holds = (chunk) => inDocs(docs, chunk);
+  if (!changed && !dropsParagraph(paragraphs, holds)) return coverage;
   return Math.min(coverage, PRESENT_COVERAGE - 0.01);
 }
 
@@ -672,6 +689,23 @@ export function weighEvidence(allBlocks, docs) {
   );
   const worst = results.reduce((a, b) => (b.coverage < a.coverage ? b : a));
   return { verdict: verdictFor(worst.coverage), ...worst };
+}
+
+/**
+ * True when a rules paragraph of the item's own source block is in no content
+ * file. `runs` holds every `CHUNK_WORDS` run of all content. A heading with the
+ * item's exact name wins, so `Feat (Revised)` is not proven by `Feat`.
+ */
+export function losesRulesText(allBlocks, name, runs) {
+  const want = normalizeText(name);
+  // The text after a `Table:` heading belongs to the rule around the table.
+  if (want.startsWith("table ")) return false;
+  const exact = allBlocks.filter((block) => block.title === want);
+  const blocks = (exact.length ? exact : allBlocks).filter((b) => b.words);
+  const holds = (chunk) => runs.has(chunk);
+  return groupRestatements(blocks).some((group) =>
+    group.every((block) => dropsParagraph(proseParagraphs(block), holds)),
+  );
 }
 
 /** Share of a long text found in the page files, ignoring item boundaries. */

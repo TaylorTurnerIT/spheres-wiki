@@ -33,20 +33,20 @@ const KIND_RULES = [
   ["archetype-summary", ({ section }) => /archetype/i.test(section)],
 ];
 
-function wordRuns(words) {
+function wordRuns(words, size = GRAM_WORDS) {
   const list = words.split(" ");
   const runs = [];
-  for (let i = 0; i + GRAM_WORDS <= list.length; i++) {
-    runs.push(list.slice(i, i + GRAM_WORDS).join(" "));
+  for (let i = 0; i + size <= list.length; i++) {
+    runs.push(list.slice(i, i + size).join(" "));
   }
   return runs;
 }
 
 /** Every run of words in the given normalized texts. */
-export function buildWordRunSet(texts) {
+export function buildWordRunSet(texts, size) {
   const set = new Set();
   for (const text of texts) {
-    for (const run of wordRuns(text.trim())) set.add(run);
+    for (const run of wordRuns(text.trim(), size)) set.add(run);
   }
   return set;
 }

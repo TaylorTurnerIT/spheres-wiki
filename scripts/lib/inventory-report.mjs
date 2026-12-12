@@ -140,7 +140,7 @@ function excludedSection(pages) {
   return [
     "## Items on Excluded Pages",
     "",
-    "These items are on hub (`meta`) pages, which repeat other pages, or on pages outside Spheres scope. They are not counted as open work. The last column is the status before exclusion.",
+    "These items are on hub (`meta`) pages, which repeat other pages, on pages outside Spheres scope, or only send the reader to another page. They are not counted as open work. The last column is the status before exclusion.",
     "",
     "| Page | Item | Page status | Was |",
     "|---|---|---|---|",
