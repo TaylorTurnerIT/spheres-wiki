@@ -1,0 +1,8 @@
+---
+id: bonus-customization
+name: Bonus Customization
+tier: basic
+tags: []
+---
+
+One of your mechs or companion vehicles gains a bonus customization that it meets the prerequisites for. Though you can select this talent as many times as you wish, a single mech or companion vehicle can only benefit once, plus an additional time for every 5 ranks you possess in any of your Associated Skills. **Associated Feat:** Extra Mech Enhancementᴬᵀᴱ

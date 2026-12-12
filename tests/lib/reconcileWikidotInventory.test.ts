@@ -1,0 +1,1145 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildContentIndex,
+  reconcileInventoryData,
+  renderInventoryMarkdown,
+} from "../../scripts/reconcile-wikidot-inventory.mjs";
+
+function writeTempFiles(dir: string, entries: ReadonlyArray<[string, string]>) {
+  for (const [rel, content] of entries) {
+    const full = path.join(dir, rel);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    fs.writeFileSync(full, content, "utf8");
+  }
+}
+
+function makeTempContentTree() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-test-"));
+  writeTempFiles(dir, [
+    [
+      "spheres-of-power-wiki/power/articles/the-classic-mage.md",
+      "---\nid: the-classic-mage\nname: The Classic Mage\ntags: []\n---\n\nBody.\n",
+    ],
+    [
+      "mythic-rules-archive/mythic/articles/mythic-sample.md",
+      "---\nid: mythic-sample\nname: Mythic Sample\ntags: []\n---\n\nStaged.\n",
+    ],
+    // Same-system ("might") sibling class so Aeronaut Captain tests genuine
+    // parent disambiguation within the same system, not a system difference.
+    [
+      "spheres-of-might/might/classes/conscript.md",
+      "---\nid: conscript\nname: Conscript\ntags: []\n---\n\nConscript class.\n",
+    ],
+    [
+      "spheres-of-might/might/class-features/conscript/weapon-and-armor-proficiency.md",
+      "---\nid: weapon-and-armor-proficiency\nname: Weapon and Armor Proficiency\nclassName: conscript\ntags: []\n---\n\nConscript proficiency.\n",
+    ],
+    [
+      "woodfaring-adventures/might/classes/aeronaut-captain.md",
+      "---\nid: aeronaut-captain\nname: Aeronaut Captain\ntags: []\n---\n\nAeronaut Captain class.\n",
+    ],
+    [
+      "woodfaring-adventures/might/class-features/aeronaut-captain/aeronaut-captain-weapon-and-armor-proficiency.md",
+      "---\nid: aeronaut-captain-weapon-and-armor-proficiency\nname: Weapon and Armor Proficiency\nclassName: aeronaut-captain\ntags: []\n---\n\nAeronaut proficiency.\n",
+    ],
+    [
+      "barons-uncanny-gateway/guile/feats/reliance/arcane-ambition.md",
+      "---\nid: arcane-ambition\nname: Arcane Ambition\ntags: [reliance]\ntier: feat\n---\n\nReliance feat.\n",
+    ],
+    [
+      "ultimate-engineering/might/articles/ai-and-mechanoids.md",
+      "---\nid: ai-and-mechanoids\nname: AI and Mechanoids\ntags: []\n---\n\n## Bestial AI\n\n## Guardian AI\n",
+    ],
+    [
+      "spheres-of-power/power/spheres/conjuration/talents/bestial.md",
+      "---\nid: bestial\nname: Bestial\ntier: basic\ntags: []\n---\n\nPower conjuration talent.\n",
+    ],
+    [
+      "spheres-of-power/power/spheres/protection/talents/guardian-ai.md",
+      "---\nid: guardian-ai\nname: Guardian AI\ntier: basic\ntags: []\n---\n\nUnrelated Power talent.\n",
+    ],
+    // Cross-system owned archetypes: champions -> might (bladewalker), pf1e -> power (fracture).
+    [
+      "champions-of-the-spheres/might/archetypes/bladewalker.md",
+      "---\nid: bladewalker\nname: Bladewalker\nclassName: armiger\ntags: []\n---\n\nBladewalker.\n",
+    ],
+    [
+      "champions-of-the-spheres/might/archetype-features/bladewalker/bladewalker-warp-specialist.md",
+      "---\nid: bladewalker-warp-specialist\nname: Warp Specialist\narchetypeId: bladewalker\ntags: []\n---\n\nWarp Specialist.\n",
+    ],
+    [
+      "chronomancers-handbook/power/archetypes/fracture.md",
+      "---\nid: fracture\nname: Fracture\nclassName: fighter\ntags: []\n---\n\nFracture.\n",
+    ],
+    [
+      "chronomancers-handbook/power/archetype-features/fracture/fracture-time-fracture.md",
+      "---\nid: fracture-time-fracture\nname: Time Fracture\narchetypeId: fracture\ntags: []\n---\n\nTime Fracture.\n",
+    ],
+    // Standalone talent whose slug collides with a template item name ("Chronicler").
+    [
+      "arcforge-players-compendium/guile/spheres/vocation/talents/chronicler.md",
+      "---\nid: chronicler\nname: Chronicler\ntier: basic\ntags: []\n---\n\nVocation talent.\n",
+    ],
+    [
+      "spheres-of-guile/guile/classes/courser.md",
+      "---\nid: courser\nname: Courser\ntags: []\n---\n\nCourser class.\n",
+    ],
+    [
+      "spheres-of-guile/guile/class-features/courser/weapon-and-armor-proficiency.md",
+      "---\nid: weapon-and-armor-proficiency\nname: Weapon and Armor Proficiency\nclassName: courser\ntags: []\n---\n\nCourser proficiency.\n",
+    ],
+  ]);
+  return dir;
+}
+
+function makeBasePages() {
+  return [
+    {
+      slug: "the-classic-mage",
+      title: "The Classic Mage",
+      system: "power",
+      category: "example-build",
+      status: "missing",
+      shard: "10_example_builds",
+      repo_paths: [],
+      items: [],
+    },
+    {
+      slug: "mythic-sample",
+      title: "Mythic Sample",
+      system: "out-of-scope",
+      category: "out-of-scope",
+      status: "out-of-scope",
+      shard: "out_of_scope_prescan",
+      repo_paths: [],
+      items: [],
+    },
+    {
+      slug: "aeronaut-captain",
+      title: "Aeronaut Captain",
+      system: "might",
+      category: "prestige-class",
+      status: "missing",
+      shard: "09_might_guile_champions_classes",
+      repo_paths: [],
+      items: [
+        {
+          id: "aeronaut-captain",
+          name: "Aeronaut Captain",
+          kind: "prestige-class",
+          status: "missing",
+          repo_path: null,
+        },
+        {
+          id: "weapon-and-armor-proficiency",
+          name: "Weapon and Armor Proficiency",
+          kind: "class-feature",
+          status: "missing",
+          repo_path: null,
+        },
+      ],
+    },
+    {
+      slug: "reliance",
+      title: "Reliance",
+      system: "guile",
+      category: "feats",
+      status: "missing",
+      shard: "07_feats_all_systems",
+      repo_paths: [],
+      items: [
+        {
+          id: "assigning-reliance",
+          name: "Assigning Reliance",
+          kind: "other",
+          status: "missing",
+          repo_path: null,
+        },
+        {
+          id: "arcane-ambition-reliance",
+          name: "Arcane Ambition (Reliance)",
+          kind: "other",
+          status: "missing",
+          repo_path: null,
+        },
+      ],
+    },
+    {
+      slug: "ai-and-mechanoids",
+      title: "AI and Mechanoids",
+      system: "might",
+      category: "rules",
+      status: "missing",
+      shard: "15_rules_guides_variants",
+      repo_paths: [],
+      items: [
+        {
+          id: "bestial-ai",
+          name: "Bestial AI",
+          kind: "option",
+          status: "missing",
+          repo_path: null,
+        },
+        {
+          id: "guardian-ai",
+          name: "Guardian AI",
+          kind: "option",
+          status: "missing",
+          repo_path: null,
+        },
+      ],
+    },
+    {
+      slug: "courser",
+      title: "Courser",
+      system: "guile",
+      category: "class",
+      status: "ported",
+      shard: "09_might_guile_champions_classes",
+      repo_paths: ["src/content/spheres-of-guile/guile/classes/courser.md"],
+      items: [
+        {
+          id: "weapon-and-armor-proficiency",
+          name: "Weapon and Armor Proficiency",
+          kind: "class-feature",
+          status: "ported",
+          repo_path:
+            "src/content/spheres-of-guile/guile/class-features/courser/weapon-and-armor-proficiency.md",
+        },
+        {
+          id: "stale-removed-feature",
+          name: "Stale Removed Feature",
+          kind: "class-feature",
+          status: "ported",
+          repo_path:
+            "src/content/spheres-of-guile/guile/class-features/courser/does-not-exist.md",
+        },
+      ],
+    },
+  ];
+}
+
+function makeCrossSystemAndKindPages() {
+  return [
+    {
+      slug: "bladewalker",
+      title: "Bladewalker",
+      system: "champions",
+      category: "archetype",
+      status: "missing",
+      shard: "11_might_guile_champions_archetypes",
+      repo_paths: [],
+      items: [
+        {
+          id: "bladewalker",
+          name: "Bladewalker",
+          kind: "archetype",
+          status: "missing",
+          repo_path: null,
+        },
+        {
+          id: "warp-specialist",
+          name: "Warp Specialist",
+          kind: "archetype-feature",
+          status: "missing",
+          repo_path: null,
+        },
+      ],
+    },
+    {
+      slug: "fracture",
+      title: "Fracture",
+      system: "pf1e",
+      category: "archetype",
+      status: "missing",
+      shard: "12_pf1e_archetypes_power",
+      repo_paths: [],
+      items: [
+        {
+          id: "fracture",
+          name: "Fracture",
+          kind: "archetype",
+          status: "missing",
+          repo_path: null,
+        },
+        {
+          id: "time-fracture",
+          name: "Time Fracture",
+          kind: "archetype-feature",
+          status: "missing",
+          repo_path: null,
+        },
+      ],
+    },
+    {
+      slug: "sphere-templates",
+      title: "Sphere Templates",
+      system: "multi",
+      category: "templates",
+      status: "missing",
+      shard: "15_rules_guides_variants",
+      repo_paths: [],
+      items: [
+        {
+          id: "chronicler-cr-2",
+          name: "Chronicler (CR +2)",
+          kind: "template",
+          status: "missing",
+          repo_path: null,
+        },
+      ],
+    },
+  ];
+}
+
+function buildSampleInventory() {
+  const pages = [...makeBasePages(), ...makeCrossSystemAndKindPages()];
+  return {
+    meta: { archive_pages_total: pages.length, merged_prs_included: [] },
+    summary: {
+      out_of_scope_sibling_systems: {
+        "mythic-rules": { label: "Mythic Rules", pages: 1 },
+      },
+      out_of_scope_discovered_in_audited_shards: [],
+    },
+    actionable_queues: {
+      p1_might_guile_champions_classes_and_traits: [],
+      p1_feats_partial_and_missing: [{ slug: "reliance" }],
+      p2_prestige_classes: [{ slug: "aeronaut-captain" }],
+      p4_example_builds: [{ slug: "the-classic-mage" }],
+    },
+    pages,
+  };
+}
+
+describe("reconcile-wikidot-inventory", () => {
+  it("disambiguates same-system parents, scopes article items, and excludes out_of_scope_prescan", () => {
+    const tempDir = makeTempContentTree();
+    try {
+      const index = buildContentIndex(tempDir);
+      expect(index.totalFiles).toBe(17);
+      expect(index.stagedBySystem).toEqual({ mythic: 1 });
+
+      const reconciled = reconcileInventoryData(
+        buildSampleInventory(),
+        tempDir,
+      );
+      const bySlug = new Map<string, any>(
+        reconciled.pages.map((p: any) => [p.slug, p]),
+      );
+
+      // 8 audited pages out of 9 total (excludes 1 out_of_scope_prescan record).
+      const auditedTotal = Object.values(
+        reconciled.summary.audited_pages_by_status as Record<string, number>,
+      ).reduce((sum: number, n: number) => sum + n, 0);
+      expect(auditedTotal).toBe(8);
+
+      // Same-system ("might") parent disambiguation: Aeronaut Captain picks its own
+      // proficiency rather than Conscript's bare might weapon-and-armor-proficiency.md.
+      const aeronaut = bySlug.get("aeronaut-captain");
+      expect(aeronaut?.status).toBe("ported");
+      expect(aeronaut?.items[1]?.repo_path).toBe(
+        "src/content/woodfaring-adventures/might/class-features/aeronaut-captain/aeronaut-captain-weapon-and-armor-proficiency.md",
+      );
+
+      // Reliance matches its feat while rules remain missing -> partial.
+      const reliance = bySlug.get("reliance");
+      expect(reliance?.status).toBe("partial");
+      expect(reliance?.items[1]?.repo_path).toBe(
+        "src/content/barons-uncanny-gateway/guile/feats/reliance/arcane-ambition.md",
+      );
+      expect(reliance?.items[0]?.status).toBe("missing");
+
+      // Might AI article items map to Might article, never unrelated Power talents.
+      const ai = bySlug.get("ai-and-mechanoids");
+      expect(ai?.status).toBe("ported");
+      expect(ai?.items[0]?.repo_path).toBe(
+        "src/content/ultimate-engineering/might/articles/ai-and-mechanoids.md",
+      );
+      expect(ai?.items[1]?.repo_path).toBe(
+        "src/content/ultimate-engineering/might/articles/ai-and-mechanoids.md",
+      );
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("matches pf1e and cross-system owned archetype entries", () => {
+    const tempDir = makeTempContentTree();
+    try {
+      const reconciled = reconcileInventoryData(
+        buildSampleInventory(),
+        tempDir,
+      );
+      const bySlug = new Map<string, any>(
+        reconciled.pages.map((p: any) => [p.slug, p]),
+      );
+
+      const bladewalker = bySlug.get("bladewalker");
+      expect(bladewalker.status).toBe("ported");
+      expect(bladewalker.items[0].repo_path).toBe(
+        "src/content/champions-of-the-spheres/might/archetypes/bladewalker.md",
+      );
+      expect(bladewalker.items[1].repo_path).toBe(
+        "src/content/champions-of-the-spheres/might/archetype-features/bladewalker/bladewalker-warp-specialist.md",
+      );
+
+      const fracture = bySlug.get("fracture");
+      expect(fracture.status).toBe("ported");
+      expect(fracture.items[0].repo_path).toBe(
+        "src/content/chronomancers-handbook/power/archetypes/fracture.md",
+      );
+      expect(fracture.items[1].repo_path).toBe(
+        "src/content/chronomancers-handbook/power/archetype-features/fracture/fracture-time-fracture.md",
+      );
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses matching kind: template items to standalone talent entries", () => {
+    const tempDir = makeTempContentTree();
+    try {
+      const reconciled = reconcileInventoryData(
+        buildSampleInventory(),
+        tempDir,
+      );
+      const templates = reconciled.pages.find(
+        (p: any) => p.slug === "sphere-templates",
+      );
+      expect(templates.status).toBe("missing");
+      expect(templates.items[0].status).toBe("missing");
+      expect(templates.items[0].repo_path).toBeNull();
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("clears absent inherited repo_paths, queues partial pages, and renders markdown", () => {
+    const tempDir = makeTempContentTree();
+    try {
+      const reconciled = reconcileInventoryData(
+        buildSampleInventory(),
+        tempDir,
+      );
+      const courser = reconciled.pages.find((p: any) => p.slug === "courser");
+
+      expect(courser?.status).toBe("partial");
+      expect(courser?.items[1]?.status).toBe("missing");
+      expect(courser?.items[1]?.repo_path).toBeNull();
+      expect(
+        reconciled.actionable_queues.p1_might_guile_champions_classes_and_traits.some(
+          (row: any) => row.slug === "courser",
+        ),
+      ).toBe(true);
+      expect(reconciled.actionable_queues.p4_example_builds).toEqual([]);
+
+      const md = renderInventoryMarkdown(reconciled);
+      expect(md).toContain("Audited shard pages (8)");
+      expect(md).toContain("#169");
+      expect(md).toContain("#170");
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("matches cross-system feat category ownership for damnation-feats", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix1-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "barons-hallowed-archive/champions/feats/damnation/eldritch-exultation.md",
+          "---\nid: eldritch-exultation\nname: Eldritch Exultation\ntags: [damnation]\ntier: feat\n---\n\nFeat.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: { p1_feats_partial_and_missing: [] },
+        pages: [
+          {
+            slug: "damnation-feats",
+            title: "Damnation Feats",
+            system: "power",
+            category: "feats",
+            status: "missing",
+            shard: "07_feats_all_systems",
+            notes: "2 items: 0 ported, 2 missing.",
+            repo_paths: [],
+            items: [
+              {
+                id: "optional-rules-for-obedience-feats",
+                name: "Optional Rules",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "eldritch-exultation",
+                name: "Eldritch Exultation",
+                kind: "feat",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const page = res.pages[0];
+      expect(page.status).toBe("partial");
+      expect(page.items[1].repo_path).toBe(
+        "src/content/barons-hallowed-archive/champions/feats/damnation/eldritch-exultation.md",
+      );
+      expect(page.notes).toContain("1/2 extracted item(s) ported");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("scopes PF1e class-options archetypes by owner and blocks article-backed fallback", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix2-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "ultimate-spheres-of-power/power/archetypes/sphere-oracle.md",
+          "---\nid: sphere-oracle\nname: Sphere Oracle\nclassName: oracle\ntags: []\n---\n\nOracle.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/archetype-features/sphere-oracle/sphere-oracle-casting.md",
+          "---\nid: sphere-oracle-casting\nname: Casting\narchetypeId: sphere-oracle\ntags: []\n---\n\nOracle casting.\n",
+        ],
+        [
+          "other-book/power/archetype-features/kung-fu-exemplar/casting.md",
+          "---\nid: casting\nname: Casting\narchetypeId: kung-fu-exemplar\ntags: []\n---\n\nOther casting.\n",
+        ],
+        [
+          "barons-hallowed-archive/champions/archetypes/sphere-mystery-cultist.md",
+          "---\nid: sphere-mystery-cultist\nname: Sphere Mystery Cultist\nclassName: mystery-cultist\ntags: []\n---\n\nCultist.\n",
+        ],
+        [
+          "barons-hallowed-archive/champions/archetype-features/sphere-mystery-cultist/sphere-mystery-cultist-blended-talents.md",
+          "---\nid: sphere-mystery-cultist-blended-talents\nname: Blended Talents\narchetypeId: sphere-mystery-cultist\ntags: []\n---\n\nCultist blended.\n",
+        ],
+        [
+          "other-book/champions/archetype-features/sphere-feysworn/blended-talents.md",
+          "---\nid: blended-talents\nname: Blended Talents\narchetypeId: sphere-feysworn\ntags: []\n---\n\nFeysworn blended.\n",
+        ],
+        [
+          "spheres-of-power/power/articles/a-competing-article.md",
+          "---\nid: a-competing-article\nname: Competing Article\ntags: []\n---\n\n##### Adrenal Reaction (Ex)\n",
+        ],
+        [
+          "spheres-of-power/power/articles/slayer-talents.md",
+          "---\nid: slayer-talents\nname: Slayer Talents\ntags: []\n---\n\n##### Adrenal Reaction (Ex)\n",
+        ],
+        [
+          "spheres-of-might/might/spheres/scout/talents/unrelated-talent.md",
+          "---\nid: unrelated-talent\nname: Unrelated Talent\ntier: basic\ntags: []\n---\n\nScout talent.\n",
+        ],
+      ]);
+
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "sphere-oracle",
+            title: "Sphere Oracle",
+            system: "pf1e",
+            category: "class-options",
+            status: "missing",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "casting",
+                name: "Casting",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "sphere-mystery-cultist",
+            title: "Sphere Mystery Cultist",
+            system: "pf1e",
+            category: "class-options",
+            status: "missing",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "blended-talents",
+                name: "Blended Talents",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "slayer-talents",
+            title: "Slayer Talents",
+            system: "pf1e",
+            category: "class-options",
+            status: "missing",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "adrenal-reaction",
+                name: "Adrenal Reaction (Ex)",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "unrelated-talent",
+                name: "Unrelated Talent",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("sphere-oracle").items[0].repo_path).toBe(
+        "src/content/ultimate-spheres-of-power/power/archetype-features/sphere-oracle/sphere-oracle-casting.md",
+      );
+      expect(bySlug.get("sphere-mystery-cultist").items[0].repo_path).toBe(
+        "src/content/barons-hallowed-archive/champions/archetype-features/sphere-mystery-cultist/sphere-mystery-cultist-blended-talents.md",
+      );
+      expect(bySlug.get("slayer-talents").items[0].repo_path).toBe(
+        "src/content/spheres-of-power/power/articles/slayer-talents.md",
+      );
+      expect(bySlug.get("slayer-talents").items[1].repo_path).toBeNull();
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("sorts base rules stem before -part-2 and matches headings across multipart articles", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix3-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules.md",
+          "---\nid: airship-rules\nname: Airship Rules\ntags: []\n---\n\n### The Overland Round\n",
+        ],
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "---\nid: airship-rules-part-2\nname: Airship Rules (Part 2)\ntags: []\n---\n\n### Hiring Crew\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "airship-rules",
+            title: "Airship Rules",
+            system: "power",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "the-overland-round",
+                name: "The Overland Round",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "hiring-crew",
+                name: "Hiring Crew",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const air = res.pages[0];
+      expect(air.repo_paths).toEqual([
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+      ]);
+      expect(air.items[0].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
+      );
+      expect(air.items[1].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects inherited cross-sphere paths, resolves sphere talent headings, and refreshes stale partial notes", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix4-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "ultimate-spheres-of-power/power/spheres/conjuration/conjuration.md",
+          "---\nid: conjuration\nname: Conjuration\nicon: conjuration\ntags: []\n---\n\nConjuration.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/spheres/conjuration/talents/summon.md",
+          "---\nid: summon\nname: Summon\ntier: base\ntags: []\n---\n\n#### Puppet\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+          "---\nid: puppet\nname: Puppet\ntier: basic\ntags: []\n---\n\nTelekinesis puppet.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "conjuration",
+            title: "Conjuration",
+            system: "power",
+            category: "sphere",
+            status: "partial",
+            shard: "01_power_spheres_a_f",
+            notes: "100% ported: Conjuration sphere.",
+            repo_paths: [
+              "src/content/ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+            ],
+            items: [
+              {
+                id: "puppet",
+                name: "Puppet",
+                kind: "rule",
+                source_book: "Ultimate Spheres of Power",
+                status: "ported",
+                repo_path:
+                  "src/content/ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+              },
+              {
+                id: "missing-rule",
+                name: "Missing Rule",
+                kind: "talent",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const conj = res.pages[0];
+      expect(conj.items[0].repo_path).toBe(
+        "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/summon.md",
+      );
+      expect(conj.repo_paths).not.toContain(
+        "src/content/ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+      );
+      expect(conj.status).toBe("partial");
+      expect(conj.notes).toBe(
+        "Reconciled against src/content/: 1/2 extracted item(s) ported (1 missing).",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("routes multipart sections to the matching part and strips [3PP] bracket citations", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-mp-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules.md",
+          "---\nid: airship-rules\nname: Airship Rules\ntags: []\n---\n\n### The Overland Round\n",
+        ],
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "---\nid: airship-rules-part-2\nname: Airship Rules (Part 2)\ntags: []\n---\n\n### Officers\n\n### Hiring Help\n",
+        ],
+        [
+          "spheres-of-origin/champions/articles/origins.md",
+          "---\nid: origins\nname: Origins\ntags: []\n---\n\n## Variations\n\n**Drawbacks:** General.\n",
+        ],
+        [
+          "spheres-of-origin/champions/articles/origins-part-2.md",
+          "---\nid: origins-part-2\nname: Origins (Part 2)\ntags: []\n---\n\n### Mascot Variants\n",
+        ],
+        [
+          "mythic-spheres-of-power/champions/articles/mythic-spheres-2.md",
+          "---\nid: mythic-spheres-2\nname: Mythic Spheres 2\ntags: []\n---\n\n## Mythic Hedgewitch Abilities\n",
+        ],
+        [
+          "mythic-spheres-of-power/champions/articles/mythic-spheres-2-part-2.md",
+          "---\nid: mythic-spheres-2-part-2\nname: Mythic Spheres 2 (Part 2)\ntags: []\n---\n\n## Mythic Hedgewitch Abilities\n\n##### Mythic Fortuneteller Path\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "airship-rules",
+            title: "Airship Rules",
+            system: "power",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "the-overland-round",
+                name: "The Overland Round",
+                section: "Optional Rules",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "officers-hiring-help",
+                name: "Officers & Hiring Help",
+                section: "Officers & Hiring Help",
+                kind: "rule",
+                status: "ported",
+                repo_path:
+                  "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
+              },
+            ],
+          },
+          {
+            slug: "origins",
+            title: "Origins",
+            system: "multi",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "drawbacks",
+                name: "Drawbacks",
+                section: "Mascot Variants",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "mythic-spheres-2",
+            title: "Mythic Spheres 2",
+            system: "multi",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "mythic-fortuneteller-path-3pp",
+                name: "Mythic Fortuneteller Path [3PP]",
+                section: "Mythic Hedgewitch Abilities",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("airship-rules").items[0].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
+      );
+      expect(bySlug.get("airship-rules").items[1].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+      );
+      expect(bySlug.get("origins").items[0].repo_path).toBe(
+        "src/content/spheres-of-origin/champions/articles/origins-part-2.md",
+      );
+      expect(bySlug.get("mythic-spheres-2").items[0].repo_path).toBe(
+        "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-2-part-2.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("normalizes canonical sphere aliases (old-divination) and rejects cross-sphere talents", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-canon-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "spheres-of-power/power/spheres/divination/talents/divine.md",
+          "---\nid: divine\nname: Divine\ntier: base\ntags: []\n---\n\n**Divine Force:** Detect force.\n",
+        ],
+        [
+          "spheres-of-power/power/spheres/fate/talents/divine-force.md",
+          "---\nid: divine-force\nname: Divine Force\ntier: basic\ntags: []\n---\n\nFate talent.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "old-divination",
+            title: "Old Divination",
+            system: "power",
+            category: "sphere",
+            status: "partial",
+            shard: "01_power_spheres_a_f",
+            repo_paths: [
+              "src/content/spheres-of-power/power/spheres/fate/talents/divine-force.md",
+            ],
+            items: [
+              {
+                id: "divine-force",
+                name: "Divine Force",
+                kind: "option",
+                status: "ported",
+                repo_path:
+                  "src/content/spheres-of-power/power/spheres/fate/talents/divine-force.md",
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const oldDiv = res.pages[0];
+      expect(oldDiv.items[0].repo_path).toBe(
+        "src/content/spheres-of-power/power/spheres/divination/talents/divine.md",
+      );
+      expect(oldDiv.repo_paths).not.toContain(
+        "src/content/spheres-of-power/power/spheres/fate/talents/divine-force.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("matches bold lead-in labels and dedicated single-feature article-backed class-options", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-co-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "spheres-of-power/power/articles/shadow-familiar.md",
+          "---\nid: shadow-familiar\nname: Shadow Familiar\ntags: []\n---\n\n**Class Skills:** Stealth.\n\n**Adumbral:** Shadow.\n\n**Shadow Rider:** Merge.\n",
+        ],
+        [
+          "diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md",
+          "---\nid: drs-incanter-class-features\nname: DRS Incanter Class Features\ntags: []\n---\n\n##### Dark\n\nBody.\n",
+        ],
+        [
+          "spheres-of-power/power/articles/empty-class-option.md",
+          "---\nid: empty-class-option\nname: Empty Class Option\ntags: []\n---\n\n## Overview\n\nNo feature headings yet.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "shadow-familiar",
+            title: "Shadow Familiar",
+            system: "power",
+            category: "class-options",
+            status: "partial",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "shadow-familiar",
+                name: "Shadow Familiar",
+                kind: "archetype",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "class-skills",
+                name: "Class Skills",
+                kind: "archetype-feature",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "adumbral",
+                name: "Adumbral",
+                kind: "archetype-feature",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "shadow-rider",
+                name: "Shadow Rider",
+                kind: "archetype-feature",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "drs-incanter-class-features",
+            title: "DRS Incanter Class Features",
+            system: "power",
+            category: "class-options",
+            status: "partial",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "incanter-sphere-specialization-dark-drs",
+                name: "Dark Sphere Specialization (DRS)",
+                kind: "class-trait",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "empty-class-option",
+            title: "Empty Class Option",
+            system: "power",
+            category: "class-options",
+            status: "partial",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "unported-mystery-feature",
+                name: "Unported Mystery Feature",
+                kind: "class-trait",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      const sf = bySlug.get("shadow-familiar");
+      expect(sf.status).toBe("ported");
+      expect(sf.items.every((it: any) => it.status === "ported")).toBe(true);
+      expect(sf.items[0].repo_path).toBe(
+        "src/content/spheres-of-power/power/articles/shadow-familiar.md",
+      );
+
+      const drsInc = bySlug.get("drs-incanter-class-features");
+      expect(drsInc.status).toBe("ported");
+      expect(drsInc.items[0].repo_path).toBe(
+        "src/content/diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md",
+      );
+
+      const emptyOpt = bySlug.get("empty-class-option");
+      expect(emptyOpt.status).toBe("partial");
+      expect(emptyOpt.items[0].status).toBe("missing");
+      expect(emptyOpt.items[0].repo_path).toBeNull();
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("preserves inherited Ultimate repo_path on dual-edition single-stem guides", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-guide-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "spheres-of-power/power/articles/using-spheres-of-power.md",
+          "---\nid: using-spheres-of-power\nname: Using Spheres of Power\ntags: []\n---\n\n## Spell Points\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/articles/using-spheres-of-power.md",
+          "---\nid: using-spheres-of-power\nname: Using Spheres of Power\ntags: []\n---\n\n## Spell Points\n",
+        ],
+      ]);
+      const ultimatePath =
+        "src/content/ultimate-spheres-of-power/power/articles/using-spheres-of-power.md";
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "using-spheres-of-power",
+            title: "Using Spheres of Power",
+            system: "power",
+            category: "guide",
+            status: "ported",
+            shard: "15_rules_guides_variants",
+            repo_paths: [ultimatePath],
+            items: [
+              {
+                id: "spell-points",
+                name: "Spell Points",
+                kind: "rule",
+                status: "ported",
+                repo_path: ultimatePath,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      expect(res.pages[0].items[0].repo_path).toBe(ultimatePath);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

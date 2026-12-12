@@ -17,6 +17,7 @@ vi.mock("astro/loaders", () => ({
 // Now import entrySchema safely
 import { entrySchema } from "../../src/content.config";
 import { inferFromPath } from "../../src/lib/inferFromPath";
+import { classifyArticleTopic } from "../../src/lib/pagesIndex";
 
 function getFilesRecursively(
   dir: string,
@@ -203,35 +204,48 @@ function extractNormalizedBody(filePath: string): string {
   return body.replace(/\s+/g, " ").trim().toLowerCase();
 }
 
+function isArticleOrTalentPath(relativePath: string): boolean {
+  return (
+    relativePath.includes(`${path.sep}articles${path.sep}`) ||
+    relativePath.includes(`${path.sep}talents${path.sep}`)
+  );
+}
+
+function recordAuditedBody(
+  relativePath: string,
+  filePath: string,
+  articlesBySystem: Map<string, string[]>,
+  talents: Array<{ system: string; path: string; body: string }>,
+): void {
+  const inferred = inferFromPath(
+    relativePath.split(path.sep).slice(1).join("/"),
+  );
+  const body = extractNormalizedBody(filePath);
+  if (body.length < 150) return;
+
+  const system = inferred.system ?? "shared";
+  if (inferred.type === "article") {
+    // Community example-build character sheets intentionally reprint
+    // Special Abilities text verbatim for statblock reference.
+    if (classifyArticleTopic(inferred.id ?? "") === "example-builds") return;
+    const list = articlesBySystem.get(system) ?? [];
+    list.push(body);
+    articlesBySystem.set(system, list);
+    return;
+  }
+  if (inferred.type === "talent") {
+    talents.push({ system, path: relativePath, body });
+  }
+}
+
 function collectArticleAndTalentBodies(contentDir: string) {
   const articlesBySystem = new Map<string, string[]>();
   const talents: Array<{ system: string; path: string; body: string }> = [];
 
   for (const filePath of getFilesRecursively(contentDir)) {
     const relativePath = path.relative(contentDir, filePath);
-    if (
-      !relativePath.includes(`${path.sep}articles${path.sep}`) &&
-      !relativePath.includes(`${path.sep}talents${path.sep}`)
-    ) {
-      continue;
-    }
-
-    const inferred = inferFromPath(
-      relativePath.split(path.sep).slice(1).join("/"),
-    );
-    const body = extractNormalizedBody(filePath);
-    if (body.length < 150) continue;
-
-    const system = inferred.system ?? "shared";
-    if (inferred.type === "article") {
-      const list = articlesBySystem.get(system) ?? [];
-      list.push(body);
-      articlesBySystem.set(system, list);
-      continue;
-    }
-    if (inferred.type === "talent") {
-      talents.push({ system, path: relativePath, body });
-    }
+    if (!isArticleOrTalentPath(relativePath)) continue;
+    recordAuditedBody(relativePath, filePath, articlesBySystem, talents);
   }
   return { articlesBySystem, talents };
 }

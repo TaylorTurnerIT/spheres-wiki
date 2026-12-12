@@ -1,0 +1,8 @@
+---
+id: cruise-control-pilot
+name: Cruise Control
+tier: basic
+tags: []
+---
+
+As long as you maintain martial focus, you reduce the action cost required to pilot a vessel by one step (full round > standard > move > swift > free), though you can never reduce the action cost required to utilize an immediate action.
