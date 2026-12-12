@@ -227,6 +227,28 @@ describe("globalTooltipClient", () => {
     expect(isOpen()).toBe(true);
   });
 
+  it("closes an open trigger immediately when moving directly onto a dismissed trigger", () => {
+    const dds = byId("dds-link");
+    const drs = byId("drs-link");
+
+    dds.focus();
+    focusIn(dds);
+    pressEscape();
+    expect(isOpen()).toBe(false);
+
+    mouseOver(drs);
+    expect(isOpen()).toBe(true);
+    expect(tooltipDesc()).toBe("Newer DRS server");
+
+    // Direct pointer transition from B onto dismissed A closes B immediately.
+    mouseOut(drs, dds);
+    mouseOver(dds, drs);
+    expect(isOpen()).toBe(false);
+
+    vi.advanceTimersByTime(100);
+    expect(isOpen()).toBe(false);
+  });
+
   it("keeps standalone .info-tooltip dismissed after focusout and refocus while hovered, and leaves .pref-segmented untouched", () => {
     const info = byId("standalone-info");
     const prefInfo = byId("pref-info");
@@ -301,17 +323,21 @@ describe("globalTooltipClient", () => {
   it("clears timers, animation frames, dynamic aria-describedby, and listeners on astro:before-swap and cleanup", () => {
     const badge = byId("tag-badge");
     const dds = byId("dds-link");
-    const cancelRafSpy = vi.spyOn(globalThis, "cancelAnimationFrame");
+    const rafSpy = vi
+      .spyOn(window, "requestAnimationFrame")
+      .mockReturnValue(4242);
+    const cancelRafSpy = vi.spyOn(window, "cancelAnimationFrame");
 
     try {
       mouseOver(badge);
       expect(badge.getAttribute("aria-describedby")).toBe("global-tag-tooltip");
+      expect(cancelRafSpy).not.toHaveBeenCalledWith(4242);
       mouseOut(badge, document.body);
       expect(vi.getTimerCount()).toBeGreaterThan(0);
 
       document.dispatchEvent(new Event("astro:before-swap"));
       expect(vi.getTimerCount()).toBe(0);
-      expect(cancelRafSpy).toHaveBeenCalled();
+      expect(cancelRafSpy).toHaveBeenCalledWith(4242);
       expect(badge.getAttribute("aria-describedby")).toBeNull();
       expect(isOpen()).toBe(false);
 
@@ -328,6 +354,7 @@ describe("globalTooltipClient", () => {
       mouseOver(dds);
       expect(isOpen()).toBe(false);
     } finally {
+      rafSpy.mockRestore();
       cancelRafSpy.mockRestore();
     }
   });
