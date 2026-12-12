@@ -335,15 +335,30 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       'import InfoTooltip from "@/components/InfoTooltip.astro"',
     );
     expect(prefsPage).toContain("Not sure? Stick with Polished.");
-    for (const [edition, label] of [
-      ["polished", "Polished"],
-      ["ultimate", "Ultimate"],
-      ["original", "Original"],
-    ] as const) {
+    const optionBlocks = [
+      ...prefsPage.matchAll(
+        /<label class="sphere-seg-option">([\s\S]*?)<\/label>/g,
+      ),
+    ].map((match) => match[1]);
+    expect(optionBlocks).toHaveLength(3);
+    for (const [index, [edition, label, align]] of (
+      [
+        ["polished", "Polished", "start"],
+        ["ultimate", "Ultimate", "center"],
+        ["original", "Original", "end"],
+      ] as const
+    ).entries()) {
+      const block = optionBlocks[index];
       const tipId = `pref-edition-tip-${edition}`;
-      expect(prefsPage).toContain(`aria-describedby="${tipId}"`);
-      expect(prefsPage).toMatch(
-        new RegExp(`${label}\\s*<InfoTooltip[\\s\\S]*?id="${tipId}"`),
+      expect(block).toMatch(
+        new RegExp(
+          `<input[^>]*value="${edition}"[^>]*aria-describedby="${tipId}"`,
+        ),
+      );
+      expect(block).toMatch(
+        new RegExp(
+          `${label}\\s*<InfoTooltip[\\s\\S]*?id="${tipId}"[\\s\\S]*?align="${align}"`,
+        ),
       );
     }
   });
