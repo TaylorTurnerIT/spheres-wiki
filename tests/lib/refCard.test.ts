@@ -53,8 +53,12 @@ describe("home Quick Reference cards", () => {
     );
   });
 
-  it("keeps home sphere logos at 32px on 1440px+ desktop and >= 28px at the narrow step", () => {
+  it("keeps home sphere logos at 32px on 1440px+ desktop and 28px at the narrow step", () => {
     expect(css).toContain("container: ref-card / inline-size");
+
+    const baseIconRule = css.match(/\n\.si\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(baseIconRule).toContain("width: 32px;");
+    expect(baseIconRule).toContain("height: 32px;");
 
     const desktopMatch = css.match(
       /@container ref-card \(max-width:\s*311px\)\s*\{([\s\S]*?)\n\}/,
@@ -70,7 +74,7 @@ describe("home Quick Reference cards", () => {
       /\.sphere-cols\s+\.si\s*\{[^}]*width:\s*(\d+)px;\s*height:\s*(\d+)px;/,
     );
     expect(iconMatch).not.toBeNull();
-    expect(Number(iconMatch?.[1])).toBeGreaterThanOrEqual(28);
-    expect(Number(iconMatch?.[2])).toBeGreaterThanOrEqual(28);
+    expect(Number(iconMatch?.[1])).toBe(28);
+    expect(Number(iconMatch?.[2])).toBe(28);
   });
 });

@@ -1,0 +1,306 @@
+// @vitest-environment happy-dom
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { initGlobalTooltipRuntime } from "../../src/lib/globalTooltipClient";
+
+const FIXTURE_HTML = `
+  <div id="unrelated-scroller"><button id="unrelated-btn" type="button">Other</button></div>
+  <div class="publisher-buttons">
+    <a id="dds-link" href="/contact/" class="pub-btn"
+       data-tooltip="Official DDS server"
+       aria-describedby="sidebar-discord-dds-desc">
+      <img id="dds-img" alt="" />
+      <span id="dds-name">Drop Dead Studios</span>
+    </a>
+    <a id="drs-link" href="/contact/" class="pub-btn"
+       data-tooltip="Newer DRS server"
+       aria-describedby="sidebar-discord-drs-desc">
+      <span id="drs-name">Diamond Recreational Studios</span>
+    </a>
+    <span id="sidebar-discord-dds-desc" class="sr-only">Official DDS server</span>
+    <span id="sidebar-discord-drs-desc" class="sr-only">Newer DRS server</span>
+  </div>
+  <div id="table-scroller" class="class-table-wrapper">
+    <span id="cam-tt" class="tt" tabindex="0"
+          data-tooltip="Casting Ability Modifier"
+          aria-describedby="class-table-cam-desc">CAM</span>
+  </div>
+  <span id="class-table-cam-desc" class="sr-only">Casting Ability Modifier</span>
+  <a id="tag-badge" href="/tags/meld/" class="tag-wrapper talent-tag"
+     data-tt-name="Meld"
+     data-tt-desc="Merges entities."
+     data-tt-source="Ultimate Spheres of Power">Meld</a>
+  <span id="standalone-info" class="info-tooltip" tabindex="0" aria-describedby="standalone-tip">
+    <span id="standalone-tip" class="info-tooltip-content" role="tooltip">Backup tip</span>
+  </span>
+  <div class="pref-segmented">
+    <span id="pref-info" class="info-tooltip" tabindex="0">
+      <span class="info-tooltip-content" role="tooltip">Edition tip</span>
+    </span>
+  </div>
+  <div id="global-tag-tooltip" popover="manual" class="tag-tooltip" role="tooltip" aria-hidden="true">
+    <span class="tag-tooltip-name"></span>
+    <span class="tag-tooltip-desc"></span>
+    <span class="tag-tooltip-source"></span>
+  </div>
+`;
+
+let cleanup: (() => void) | null = null;
+
+function byId(id: string): HTMLElement {
+  const el = document.getElementById(id);
+  if (!el) throw new Error(`Missing test element #${id}`);
+  return el;
+}
+
+function isOpen(): boolean {
+  const tt = document.getElementById("global-tag-tooltip");
+  return tt?.classList.contains("is-visible") ?? false;
+}
+
+function tooltipDesc(): string {
+  return (
+    document.querySelector("#global-tag-tooltip .tag-tooltip-desc")
+      ?.textContent ?? ""
+  );
+}
+
+function mouseOver(
+  target: Element,
+  relatedTarget: Element | null = null,
+): void {
+  target.dispatchEvent(
+    new MouseEvent("mouseover", { bubbles: true, relatedTarget }),
+  );
+}
+
+function mouseOut(target: Element, relatedTarget: Element | null = null): void {
+  target.dispatchEvent(
+    new MouseEvent("mouseout", { bubbles: true, relatedTarget }),
+  );
+}
+
+function focusIn(target: Element, relatedTarget: Element | null = null): void {
+  target.dispatchEvent(
+    new FocusEvent("focusin", { bubbles: true, relatedTarget }),
+  );
+}
+
+function focusOut(target: Element, relatedTarget: Element | null = null): void {
+  target.dispatchEvent(
+    new FocusEvent("focusout", { bubbles: true, relatedTarget }),
+  );
+}
+
+function pressEscape(): void {
+  document.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+  );
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  document.body.innerHTML = FIXTURE_HTML;
+  cleanup = initGlobalTooltipRuntime().cleanup;
+});
+
+afterEach(() => {
+  cleanup?.();
+  cleanup = null;
+  document.body.innerHTML = "";
+  vi.useRealTimers();
+});
+
+describe("globalTooltipClient", () => {
+  it("keeps a hovered [data-tooltip] open when focusout fires on unrelated controls", () => {
+    const dds = byId("dds-link");
+    const unrelated = byId("unrelated-btn");
+
+    mouseOver(dds);
+    expect(isOpen()).toBe(true);
+    expect(tooltipDesc()).toBe("Official DDS server");
+
+    focusOut(unrelated, document.body);
+    expect(isOpen()).toBe(true);
+    expect(tooltipDesc()).toBe("Official DDS server");
+  });
+
+  it("restores a focused trigger tooltip after leaving a hovered second trigger", () => {
+    const dds = byId("dds-link");
+    const drs = byId("drs-link");
+
+    dds.focus();
+    focusIn(dds);
+    expect(tooltipDesc()).toBe("Official DDS server");
+
+    mouseOver(drs);
+    expect(tooltipDesc()).toBe("Newer DRS server");
+
+    mouseOut(drs, document.body);
+    vi.advanceTimersByTime(100);
+    expect(isOpen()).toBe(true);
+    expect(tooltipDesc()).toBe("Official DDS server");
+  });
+
+  it("keeps the portal tooltip open when pointer moves onto #global-tag-tooltip within 100ms", () => {
+    const dds = byId("dds-link");
+    const tt = byId("global-tag-tooltip");
+
+    mouseOver(dds);
+    mouseOut(dds, document.body);
+    vi.advanceTimersByTime(50);
+    mouseOver(tt);
+    vi.advanceTimersByTime(100);
+
+    expect(isOpen()).toBe(true);
+    expect(tooltipDesc()).toBe("Official DDS server");
+  });
+
+  it("keeps Escape dismissal sticky across child nodes and clears after leaving trigger", () => {
+    const dds = byId("dds-link");
+    const img = byId("dds-img");
+    const name = byId("dds-name");
+    const tt = byId("global-tag-tooltip");
+
+    mouseOver(img);
+    expect(isOpen()).toBe(true);
+
+    pressEscape();
+    expect(isOpen()).toBe(false);
+
+    mouseOut(img, name);
+    mouseOver(name, img);
+    expect(isOpen()).toBe(false);
+
+    mouseOut(name, document.body);
+    mouseOver(dds, document.body);
+    expect(isOpen()).toBe(true);
+
+    mouseOut(dds, tt);
+    mouseOver(tt, dds);
+    pressEscape();
+    expect(isOpen()).toBe(false);
+    mouseOver(dds, tt);
+    expect(isOpen()).toBe(true);
+  });
+
+  it("keeps standalone .info-tooltip dismissed after focusout while hovered, and leaves .pref-segmented untouched", () => {
+    const info = byId("standalone-info");
+    const prefInfo = byId("pref-info");
+
+    info.focus();
+    focusIn(info);
+    mouseOver(info);
+    pressEscape();
+    expect(info.dataset.tooltipDismissed).toBe("true");
+
+    info.blur();
+    focusOut(info, document.body);
+    expect(info.dataset.tooltipDismissed).toBe("true");
+
+    mouseOut(info, document.body);
+    expect(info.dataset.tooltipDismissed).toBeUndefined();
+
+    prefInfo.focus();
+    focusIn(prefInfo);
+    mouseOver(prefInfo);
+    pressEscape();
+    expect(prefInfo.dataset.tooltipDismissed).toBeUndefined();
+  });
+
+  it("closes on non-bubbling nested container scroll but ignores unrelated element scroll", () => {
+    const cam = byId("cam-tt");
+    const wrapper = byId("table-scroller");
+    const unrelated = byId("unrelated-scroller");
+
+    cam.focus();
+    focusIn(cam);
+    expect(isOpen()).toBe(true);
+
+    unrelated.dispatchEvent(new Event("scroll", { bubbles: false }));
+    expect(isOpen()).toBe(true);
+
+    wrapper.dispatchEvent(new Event("scroll", { bubbles: false }));
+    expect(isOpen()).toBe(false);
+  });
+
+  it("preserves static aria-describedby and dynamically wires TagBadge aria-describedby", () => {
+    const dds = byId("dds-link");
+    const badge = byId("tag-badge");
+
+    mouseOver(dds);
+    expect(dds.getAttribute("aria-describedby")).toBe(
+      "sidebar-discord-dds-desc",
+    );
+    mouseOut(dds, document.body);
+    vi.advanceTimersByTime(100);
+    expect(dds.getAttribute("aria-describedby")).toBe(
+      "sidebar-discord-dds-desc",
+    );
+
+    expect(badge.getAttribute("aria-describedby")).toBeNull();
+    mouseOver(badge);
+    expect(badge.getAttribute("aria-describedby")).toBe("global-tag-tooltip");
+    pressEscape();
+    expect(badge.getAttribute("aria-describedby")).toBeNull();
+  });
+
+  it("clears timers, dynamic aria-describedby, and listeners on astro:before-swap and cleanup", () => {
+    const badge = byId("tag-badge");
+    const dds = byId("dds-link");
+
+    mouseOver(badge);
+    expect(badge.getAttribute("aria-describedby")).toBe("global-tag-tooltip");
+    mouseOut(badge, document.body);
+
+    document.dispatchEvent(new Event("astro:before-swap"));
+    expect(badge.getAttribute("aria-describedby")).toBeNull();
+    expect(isOpen()).toBe(false);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    mouseOver(dds);
+    expect(isOpen()).toBe(true);
+
+    cleanup?.();
+    cleanup = null;
+    expect(isOpen()).toBe(false);
+
+    mouseOver(dds);
+    expect(isOpen()).toBe(false);
+  });
+
+  it("uses the Popover API path when showPopover/hidePopover are supported", () => {
+    cleanup?.();
+    let popoverOpen = false;
+    const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+    const origMatches = Element.prototype.matches;
+    const showSpy = vi.fn(() => {
+      popoverOpen = true;
+    });
+    const hideSpy = vi.fn(() => {
+      popoverOpen = false;
+    });
+    proto.showPopover = showSpy;
+    proto.hidePopover = hideSpy;
+    Element.prototype.matches = function (selector: string) {
+      if (selector === ":popover-open") return popoverOpen;
+      return origMatches.call(this, selector);
+    };
+
+    try {
+      cleanup = initGlobalTooltipRuntime().cleanup;
+      const dds = byId("dds-link");
+      mouseOver(dds);
+      expect(showSpy).toHaveBeenCalledTimes(1);
+      expect(popoverOpen).toBe(true);
+      pressEscape();
+      expect(hideSpy).toHaveBeenCalledTimes(1);
+      expect(popoverOpen).toBe(false);
+    } finally {
+      cleanup?.();
+      cleanup = null;
+      Reflect.deleteProperty(proto, "showPopover");
+      Reflect.deleteProperty(proto, "hidePopover");
+      Element.prototype.matches = origMatches;
+    }
+  });
+});
