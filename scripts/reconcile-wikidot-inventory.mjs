@@ -887,7 +887,8 @@ function isValidInheritedRecord(rec, page, item) {
 function rerouteInheritedMultipartPath(rec, page, item, index) {
   if (rec.type !== "article") return item.repo_path;
   const pagePaths = findPageLevelMatches(page, index);
-  if (pagePaths.length <= 1 || !pagePaths.includes(rec.relRepo)) {
+  const distinctStems = new Set(pagePaths.map((p) => path.basename(p, ".md")));
+  if (distinctStems.size <= 1 || !pagePaths.includes(rec.relRepo)) {
     return item.repo_path;
   }
   return findEmbeddedPageMatch(page, item, index) ?? item.repo_path;

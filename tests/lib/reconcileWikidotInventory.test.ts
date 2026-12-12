@@ -1091,4 +1091,55 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("preserves inherited Ultimate repo_path on dual-edition single-stem guides", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-guide-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "spheres-of-power/power/articles/using-spheres-of-power.md",
+          "---\nid: using-spheres-of-power\nname: Using Spheres of Power\ntags: []\n---\n\n## Spell Points\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/articles/using-spheres-of-power.md",
+          "---\nid: using-spheres-of-power\nname: Using Spheres of Power\ntags: []\n---\n\n## Spell Points\n",
+        ],
+      ]);
+      const ultimatePath =
+        "src/content/ultimate-spheres-of-power/power/articles/using-spheres-of-power.md";
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "using-spheres-of-power",
+            title: "Using Spheres of Power",
+            system: "power",
+            category: "guide",
+            status: "ported",
+            shard: "15_rules_guides_variants",
+            repo_paths: [ultimatePath],
+            items: [
+              {
+                id: "spell-points",
+                name: "Spell Points",
+                kind: "rule",
+                status: "ported",
+                repo_path: ultimatePath,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      expect(res.pages[0].items[0].repo_path).toBe(ultimatePath);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
