@@ -1,6 +1,6 @@
 /**
- * A casting tradition is ported as structured frontmatter, not as prose. The
- * record must still name every part that the source lists.
+ * Rules that the repo holds as structured frontmatter, not as prose: casting
+ * traditions and class statistics. The record must still hold every value.
  */
 import { normalizeText } from "./inventory-evidence.mjs";
 
@@ -33,4 +33,19 @@ export function holdsTradition(blockText, doc) {
     phrases.length > 0 &&
     phrases.every((phrase) => doc.words.includes(` ${phrase} `))
   );
+}
+
+/** Class statistic lines and how frontmatter normalizes each one. */
+const CLASS_STATS = [
+  [/^hit (?:die|dice)\b/i, /\bd\d+\b/, (value) => `hitdie ${value.slice(1)}`],
+  [/^skill (?:ranks|points)\b/i, /\b\d+\b/, (value) => `skillranks ${value}`],
+];
+
+/** True when class frontmatter holds the value of a class statistic item. */
+export function holdsClassStat(name, blockText, doc) {
+  const stat = CLASS_STATS.find(([title]) => title.test(name));
+  if (!stat) return false;
+  const [, valueRe, phrase] = stat;
+  const value = normalizeText(blockText).match(valueRe)?.[0];
+  return Boolean(value) && doc.words.includes(` ${phrase(value)} `);
 }
