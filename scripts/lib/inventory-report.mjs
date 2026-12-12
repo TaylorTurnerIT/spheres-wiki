@@ -105,11 +105,31 @@ function editionGapSection(gaps) {
   ];
 }
 
+function unverifiedSection(pages) {
+  const rows = pages.flatMap((page) =>
+    (page.items ?? [])
+      .filter((item) => item.unverified)
+      .map((item) => `| \`${page.slug}\` | ${item.name} | ${item.status} |`),
+  );
+  if (rows.length === 0) return [];
+  return [
+    "## Items Not Checked Against Text",
+    "",
+    "These items match a whole page, and the archive has no block under their name. They are `partial` when the page has a missing rules paragraph.",
+    "",
+    "| Page | Item | Status |",
+    "|---|---|---|",
+    ...rows,
+    "",
+  ];
+}
+
 export function renderGapSections(inv) {
   return [
     ...openItemSection(inv.pages),
     ...textGapSection(inv.text_gaps),
     ...editionGapSection(inv.edition_gaps),
     ...alternateVersionSection(inv.alternate_versions),
+    ...unverifiedSection(inv.pages),
   ];
 }

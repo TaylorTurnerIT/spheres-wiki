@@ -20,6 +20,7 @@ import {
   weighEvidence,
 } from "./inventory-evidence.mjs";
 import { buildWordRunSet, findTextGaps } from "./inventory-text-gaps.mjs";
+import { holdsTradition } from "./inventory-traditions.mjs";
 
 const TEXT_EVIDENCE = "source-text";
 const TRADITION_EVIDENCE = "structured-tradition";
@@ -204,7 +205,7 @@ function namedRecords(item, context) {
 }
 
 /** A casting tradition is ported as structured frontmatter, not as prose. */
-function structuredTradition(item, docs, context) {
+function structuredTradition(item, blocks, docs, context) {
   if (!/tradition/i.test(item.section ?? "")) return null;
   const books = new Set(
     docs.map((doc) => context.index.byRelRepo.get(doc.relRepo)?.bookSlug),
@@ -214,6 +215,8 @@ function structuredTradition(item, docs, context) {
       candidate.type === "tradition" && books.has(candidate.bookSlug),
   );
   if (!record) return null;
+  const doc = context.readDocument(record.relRepo);
+  if (!blocks.some((block) => holdsTradition(block.text, doc))) return null;
   return {
     verdict: "present",
     relRepo: record.relRepo,
@@ -239,7 +242,7 @@ function weighItem(item, parsed, docs, context) {
   if (elsewhere.verdict === "present") {
     return { ...elsewhere, evidence: TEXT_EVIDENCE };
   }
-  return structuredTradition(item, docs, context) ?? local;
+  return structuredTradition(item, blocks, docs, context) ?? local;
 }
 
 /**
@@ -285,13 +288,23 @@ function wholePageVerdict(page, item, repoPaths, context) {
 
 function applyVerdict(item, result) {
   if (result.verdict === "present") return markPorted(item, result);
-  if (result.verdict === "unlocated") return undefined;
   const partial = result.verdict === "partial";
   item.status = partial ? "partial" : "missing";
   item.repo_path = partial ? result.relRepo : null;
   if (partial) item.evidence = result.evidence;
   else delete item.evidence;
   return undefined;
+}
+
+/**
+ * No source block was found, so a page match proves nothing about the text. It
+ * stands only while the page has no missing rules paragraph.
+ */
+function markUnverified(page, item, context) {
+  if (item.status !== "ported") return;
+  item.unverified = true;
+  const gaps = pageTextGaps(page, context);
+  if (gaps.some((gap) => gap.kind === "rules")) item.status = "partial";
 }
 
 /** Re-decide every open or page-level item of one page from its source text. */
@@ -306,7 +319,8 @@ export function applySourceEvidence(page, repoPaths, context) {
     const result =
       wholePageVerdict(page, item, repoPaths, context) ??
       weighItem(item, parsed, docs, context);
-    applyVerdict(item, result);
+    if (result.verdict === "unlocated") markUnverified(page, item, context);
+    else applyVerdict(item, result);
   }
 }
 

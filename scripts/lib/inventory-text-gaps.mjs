@@ -16,12 +16,17 @@ const MIN_PARAGRAPH_WORDS = 12;
 const ABSENT_SHARE = 0.3;
 const EXCERPT_CHARS = 110;
 
-/** Tables, Wikidot modules, citations, source lines, and wiki widgets. */
+/** Tables, Wikidot modules, citations, source lines, and wiki navigation. */
 const SKIPPED_LINE_RE =
-  /^\s*(?:\|\||\[\[|\^\^|(?:\*\*)?Source\b)|random\.org|^\s*(?:\*\*|\/\/)?Wiki Note/i;
+  /^\s*(?:\|\||\[\[|\^\^|(?:\*\*)?Source\b)|random\.org|click the header|this wiki|^\s*(?:\*\*|\/\/)?Wiki Note/i;
 const HEADING_RE = /^(\++)\*?\s+(.*)$/;
 
+/** A grouping header; each entry below it states its own requirement. */
+const LEVEL_HEADER_RE =
+  /^the following .{0,40} require you to be \d+\w\w level/;
+
 const KIND_RULES = [
+  ["level-header", ({ words }) => LEVEL_HEADER_RE.test(words)],
   ["favored-class", ({ section }) => /favored class/i.test(section)],
   ["role-flavor", ({ words }) => words.startsWith("role ")],
   ["archetype-summary", ({ section }) => /archetype/i.test(section)],
