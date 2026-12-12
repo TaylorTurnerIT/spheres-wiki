@@ -177,6 +177,8 @@ const ENTRY_TYPES_BY_KIND = {
   virtue: ["article"],
   rule: ["article", "sphere"],
   option: [
+    "archetype",
+    "class",
     "class-trait",
     "archetype-feature",
     "class-feature",
@@ -195,6 +197,17 @@ const ENTRY_TYPES_BY_KIND = {
     "article",
   ],
 };
+
+const ARTICLE_ONLY_KINDS = new Set([
+  "template",
+  "creature",
+  "race",
+  "fcb",
+  "oath",
+  "technique",
+  "trait",
+  "virtue",
+]);
 
 const DEFAULT_ENTRY_TYPES = [
   "talent",
@@ -219,6 +232,7 @@ const PARENT_SCOPED_CATEGORIES = new Set([
   "prestige-class",
   "archetype",
   "class-subpage",
+  "class-options",
 ]);
 
 const PARENT_OWNED_TYPES = new Set([
@@ -226,6 +240,8 @@ const PARENT_OWNED_TYPES = new Set([
   "class-trait",
   "archetype-feature",
 ]);
+
+const STALE_PARTIAL_NOTE_RE = /(?:100%\s+ported|None\s+ported|\b0\s+ported\b)/i;
 
 const FIXED_PAGE_NOTES = new Map([
   [
@@ -260,11 +276,19 @@ function addToMultiMap(map, key, value) {
 }
 
 function extractBodyHeadings(body) {
-  const headings = [];
+  const headings = new Set();
   for (const match of body.matchAll(/^#{2,6}\s+(.+)$/gm)) {
-    headings.push(slugifyArchiveId(match[1].replace(/[*_`[\]()]/g, "")));
+    const raw = match[1].trim();
+    const fullSlug = slugifyArchiveId(raw.replace(/[*_`[\]()]/g, ""));
+    if (fullSlug) headings.add(fullSlug);
+    const stripped = raw
+      .replace(/\s*\[[^\]]*\]/g, "")
+      .replace(/(?:\s*\([^)]*\))+$/, "")
+      .replace(/[*_`[\]()]/g, "");
+    const strippedSlug = slugifyArchiveId(stripped);
+    if (strippedSlug) headings.add(strippedSlug);
   }
-  return headings;
+  return [...headings];
 }
 
 function parseYamlSafe(rawYaml) {
@@ -290,13 +314,21 @@ function extractRecordOwnership(fm, inferred) {
   };
 }
 
+function shouldExtractHeadings(type, ownership) {
+  return (
+    type === "article" ||
+    type === "sphere" ||
+    (type === "talent" && Boolean(ownership.sphere))
+  );
+}
+
 function buildContentRecord(relFromContent, fm, body, filePath) {
   const parts = relFromContent.split("/");
   const bookSlug = parts[0];
   const inferred = inferFromPath(parts.slice(1).join("/"));
   const type = fm.type ?? inferred.type ?? "unknown";
   const id = fm.id ?? inferred.id ?? path.basename(filePath, ".md");
-  const hasHeadings = type === "article" || type === "sphere";
+  const ownership = extractRecordOwnership(fm, inferred);
   return {
     relRepo: `src/content/${relFromContent}`,
     bookSlug,
@@ -304,8 +336,10 @@ function buildContentRecord(relFromContent, fm, body, filePath) {
     id,
     nameSlug: fm.name ? slugifyArchiveId(fm.name) : id,
     system: resolveRecordSystem(inferred.system, fm.system, bookSlug),
-    ...extractRecordOwnership(fm, inferred),
-    headings: hasHeadings ? extractBodyHeadings(body) : [],
+    ...ownership,
+    headings: shouldExtractHeadings(type, ownership)
+      ? extractBodyHeadings(body)
+      : [],
   };
 }
 
@@ -326,6 +360,7 @@ function createEmptyIndex(totalFiles) {
     totalFiles,
     liveBySystem: {},
     stagedBySystem: {},
+    byRelRepo: new Map(),
     byTypeId: new Map(),
     byTypeName: new Map(),
     byName: new Map(),
@@ -336,8 +371,15 @@ function createEmptyIndex(totalFiles) {
     archetypesById: new Map(),
     articleHeadings: new Map(),
     sphereHeadings: new Map(),
+    sphereOwnedHeadings: new Map(),
     existingPaths: new Set(),
   };
+}
+
+function registerSphereOwnedHeadings(index, sphereKey, rec) {
+  for (const h of rec.headings) {
+    addToMultiMap(index.sphereOwnedHeadings, `${sphereKey}:${h}`, rec);
+  }
 }
 
 function registerTypedRecord(index, rec) {
@@ -349,6 +391,11 @@ function registerTypedRecord(index, rec) {
   if (rec.type === "sphere") {
     addToMultiMap(index.spheresById, rec.id, rec);
     for (const h of rec.headings) addToMultiMap(index.sphereHeadings, h, rec);
+    registerSphereOwnedHeadings(index, rec.id, rec);
+    return;
+  }
+  if (rec.type === "talent" && rec.sphere) {
+    registerSphereOwnedHeadings(index, rec.sphere, rec);
     return;
   }
   if (rec.type === "class") addToMultiMap(index.classesById, rec.id, rec);
@@ -358,6 +405,7 @@ function registerTypedRecord(index, rec) {
 
 function indexRecord(index, rec) {
   index.existingPaths.add(rec.relRepo);
+  index.byRelRepo.set(rec.relRepo, rec);
   if (STAGED_SYSTEMS.has(rec.system)) {
     index.stagedBySystem[rec.system] =
       (index.stagedBySystem[rec.system] ?? 0) + 1;
@@ -386,9 +434,23 @@ export function buildContentIndex(contentDir = CONTENT_DIR) {
 
 // ─── Context-Aware Matching Helpers ───────────────────────────────────────────
 
+function expectedFeatCategory(page) {
+  return page.category === "feats" ? page.slug.replace(/-feats$/, "") : null;
+}
+
+function matchesFeatCategory(rec, page) {
+  if (page.category !== "feats" || rec.type !== "feat" || !rec.category) {
+    return false;
+  }
+  return (
+    rec.category === page.slug || rec.category === expectedFeatCategory(page)
+  );
+}
+
 function hasExplicitOwnership(rec, page) {
   if (rec.className === page.slug || rec.archetypeId === page.slug) return true;
   if (EXACT_OWNED_TYPES.has(rec.type) && rec.id === page.slug) return true;
+  if (matchesFeatCategory(rec, page)) return true;
   return (
     PARENT_SCOPED_CATEGORIES.has(page.category) &&
     PARENT_OWNED_TYPES.has(rec.type) &&
@@ -428,7 +490,10 @@ function pickBestContextRecord(records, page, preferredBook) {
   const sameSystem = filtered.filter((rec) => rec.system === page.system);
   const pool = sameSystem.length > 0 ? sameSystem : filtered;
   if (page.category === "feats") {
-    const catHit = pool.find((rec) => rec.category === page.slug);
+    const expectedCat = expectedFeatCategory(page);
+    const catHit = pool.find(
+      (rec) => rec.category === page.slug || rec.category === expectedCat,
+    );
     if (catHit) return catHit;
   }
   return pool[0];
@@ -521,40 +586,94 @@ function findWildMagicMatch(page, id, nameSlug, index) {
 }
 
 function findHeadingInPagePaths(candidates, page, pagePaths, index) {
+  const pathSet = new Set(pagePaths);
   for (const cand of candidates) {
-    const hit =
-      pickBestContextRecord(index.articleHeadings.get(cand), page) ??
-      pickBestContextRecord(index.sphereHeadings.get(cand), page);
-    if (hit && pagePaths.includes(hit.relRepo)) return hit.relRepo;
+    const inArticles = (index.articleHeadings.get(cand) ?? []).filter((rec) =>
+      pathSet.has(rec.relRepo),
+    );
+    const artHit = pickBestContextRecord(inArticles, page);
+    if (artHit) return artHit.relRepo;
+
+    const inSpheres = (index.sphereHeadings.get(cand) ?? []).filter((rec) =>
+      pathSet.has(rec.relRepo),
+    );
+    const sphHit = pickBestContextRecord(inSpheres, page);
+    if (sphHit) return sphHit.relRepo;
+  }
+  return null;
+}
+
+function pickSphereOwnedRecord(recs, page, preferredBook) {
+  const bookRecs = preferredBook
+    ? recs.filter((rec) => rec.bookSlug === preferredBook)
+    : [];
+  const pool = bookRecs.length > 0 ? bookRecs : recs;
+  const sphereRecs = pool.filter((rec) => rec.type === "sphere");
+  return (
+    pickBestContextRecord(sphereRecs, page, preferredBook) ??
+    pickBestContextRecord(pool, page, preferredBook)
+  );
+}
+
+function findSphereOwnedHeadingMatch(candidates, page, item, index) {
+  if (page.category !== "sphere") return null;
+  const preferredBook = item.source_book
+    ? slugifyArchiveId(item.source_book)
+    : undefined;
+  for (const cand of candidates) {
+    const recs = index.sphereOwnedHeadings.get(`${page.slug}:${cand}`);
+    if (!recs?.length) continue;
+    const hit = pickSphereOwnedRecord(recs, page, preferredBook);
+    if (hit) return hit.relRepo;
   }
   return null;
 }
 
 function findEmbeddedPageMatch(page, item, index) {
   const pagePaths = findPageLevelMatches(page, index);
-  if (pagePaths.length === 0) return null;
+  const candidates = [
+    ...new Set([item.id, ...buildItemNameCandidates(page, item)]),
+  ];
+  const headingHit =
+    findSphereOwnedHeadingMatch(candidates, page, item, index) ??
+    (pagePaths.length > 0
+      ? findHeadingInPagePaths(candidates, page, pagePaths, index)
+      : null);
+  if (headingHit) return headingHit;
+
   const isArticleOwned =
     page.category === "rules" ||
     page.category === "guide" ||
     page.category === "fcb";
-  if (isArticleOwned) return pagePaths[0];
-  const candidates = [
-    ...new Set([item.id, ...buildItemNameCandidates(page, item)]),
-  ];
-  return findHeadingInPagePaths(candidates, page, pagePaths, index);
+  return isArticleOwned && pagePaths.length > 0 ? pagePaths[0] : null;
+}
+
+function isArticleBackedClassOptions(page, index) {
+  if (page.category !== "class-options") return false;
+  let hasArticle = false;
+  for (const relRepo of findPageLevelMatches(page, index)) {
+    const rec = index.byRelRepo.get(relRepo);
+    if (rec?.type === "class" || rec?.type === "archetype") return false;
+    if (rec?.type === "article") hasArticle = true;
+  }
+  return hasArticle;
 }
 
 function findFallbackItemMatch(page, item, nameSlug, index) {
   const wildMagic = findWildMagicMatch(page, item.id, nameSlug, index);
   if (wildMagic) return wildMagic;
+  const embedded = findEmbeddedPageMatch(page, item, index);
+  if (embedded) return embedded;
   if (item.kind === "rule") {
-    const firstPage = findPageLevelMatches(page, index)[0];
-    if (firstPage) return firstPage;
+    return findPageLevelMatches(page, index)[0] ?? null;
   }
-  return findEmbeddedPageMatch(page, item, index);
+  return null;
 }
 
 function findItemMatchGeneric(page, item, index) {
+  if (isArticleBackedClassOptions(page, index)) {
+    return findEmbeddedPageMatch(page, item, index);
+  }
   if (ARTICLE_FIRST_CATEGORIES.has(page.category)) {
     const embedded = findEmbeddedPageMatch(page, item, index);
     if (embedded) return embedded;
@@ -588,6 +707,14 @@ function collectSlugPaths(slug, page, index, paths) {
   }
 }
 
+function comparePageMatchPaths(a, b, pageSlug) {
+  const stemA = path.basename(a, ".md");
+  const stemB = path.basename(b, ".md");
+  const exactA = stemA === pageSlug ? 0 : 1;
+  const exactB = stemB === pageSlug ? 0 : 1;
+  return exactA - exactB || stemA.localeCompare(stemB) || a.localeCompare(b);
+}
+
 function findPageLevelMatches(page, index) {
   const guidePaths = GUIDE_MULTI_PATHS.get(page.slug);
   if (guidePaths) return guidePaths.filter((p) => index.existingPaths.has(p));
@@ -603,7 +730,19 @@ function findPageLevelMatches(page, index) {
     ...(ARTICLE_SLUG_ALIASES.get(page.slug) ?? []),
   ];
   for (const cand of candidates) collectSlugPaths(cand, page, index, paths);
-  return [...paths].sort();
+  return [...paths].sort((a, b) => comparePageMatchPaths(a, b, page.slug));
+}
+
+function isValidInheritedRecord(rec, page, item) {
+  if (!rec) return false;
+  if (page.category === "sphere" && rec.sphere && rec.sphere !== page.slug) {
+    return false;
+  }
+  if (!matchesParentContext(rec, page)) return false;
+  if (item && ARTICLE_ONLY_KINDS.has(item.kind) && rec.type !== "article") {
+    return false;
+  }
+  return true;
 }
 
 function resolveItemPath(page, item, index) {
@@ -614,12 +753,9 @@ function resolveItemPath(page, item, index) {
     const target = `src/content/spheres-of-power-wiki/${page.system}/articles/${page.slug}.md`;
     return index.existingPaths.has(target) ? target : null;
   }
-  if (
-    item.status === "ported" &&
-    item.repo_path &&
-    index.existingPaths.has(item.repo_path)
-  ) {
-    return item.repo_path;
+  if (item.status === "ported" && item.repo_path) {
+    const rec = index.byRelRepo.get(item.repo_path);
+    if (isValidInheritedRecord(rec, page, item)) return item.repo_path;
   }
   return findItemMatchGeneric(page, item, index);
 }
@@ -633,11 +769,12 @@ function reconcileSingleItem(page, item, index, collectedPaths) {
     collectedPaths.add(hit);
     return;
   }
-  // Never keep a stale inherited repo_path or ported status when the file is absent on disk.
-  const hasMissingInheritedPath = Boolean(
-    item.repo_path && !index.existingPaths.has(item.repo_path),
+  // Never keep a stale or invalid inherited repo_path or ported status.
+  const hasInvalidInheritedPath = Boolean(
+    item.repo_path &&
+      !isValidInheritedRecord(index.byRelRepo.get(item.repo_path), page, item),
   );
-  if (hasMissingInheritedPath || item.status === "ported") {
+  if (hasInvalidInheritedPath || item.status === "ported") {
     item.repo_path = null;
     item.status = "missing";
   }
@@ -645,7 +782,9 @@ function reconcileSingleItem(page, item, index, collectedPaths) {
 
 function reconcilePageItems(page, index) {
   const collectedPaths = new Set(
-    (page.repo_paths ?? []).filter((p) => index.existingPaths.has(p)),
+    (page.repo_paths ?? []).filter((p) =>
+      isValidInheritedRecord(index.byRelRepo.get(p), page, null),
+    ),
   );
   for (const p of findPageLevelMatches(page, index)) collectedPaths.add(p);
 
@@ -653,7 +792,9 @@ function reconcilePageItems(page, index) {
     reconcileSingleItem(page, item, index, collectedPaths);
   }
 
-  return [...collectedPaths].sort();
+  return [...collectedPaths].sort((a, b) =>
+    comparePageMatchPaths(a, b, page.slug),
+  );
 }
 
 function derivePageStatus(page, repoPaths) {
@@ -667,6 +808,25 @@ function derivePageStatus(page, repoPaths) {
     : "missing";
 }
 
+function buildPartialReconciledNote(page) {
+  const items = (page.items ?? []).filter((i) => i.status !== "out-of-scope");
+  const ported = items.filter((i) => i.status === "ported").length;
+  const missing = items.filter((i) => i.status === "missing").length;
+  return `Reconciled against src/content/: ${ported}/${items.length} extracted item(s) ported (${missing} missing).`;
+}
+
+function shouldRewritePartialNote(page, prevStatus, nextStatus) {
+  if (nextStatus !== "partial") return false;
+  return (
+    prevStatus !== "partial" || STALE_PARTIAL_NOTE_RE.test(page.notes ?? "")
+  );
+}
+
+function formatPortedNote(page) {
+  const count = (page.items ?? []).filter((i) => i.status === "ported").length;
+  return `Reconciled against src/content/: all ${count || 1} extracted item(s) ported.`;
+}
+
 function updatePortedPageNotes(page, prevStatus, nextStatus) {
   const fixedNote = FIXED_PAGE_NOTES.get(page.slug);
   if (fixedNote) {
@@ -678,10 +838,11 @@ function updatePortedPageNotes(page, prevStatus, nextStatus) {
     return;
   }
   if (prevStatus !== "ported" && nextStatus === "ported") {
-    const count = (page.items ?? []).filter(
-      (i) => i.status === "ported",
-    ).length;
-    page.notes = `Reconciled against src/content/: all ${count || 1} extracted item(s) ported.`;
+    page.notes = formatPortedNote(page);
+    return;
+  }
+  if (shouldRewritePartialNote(page, prevStatus, nextStatus)) {
+    page.notes = buildPartialReconciledNote(page);
   }
 }
 
@@ -1127,6 +1288,14 @@ export function reconcileInventoryData(
   return inv;
 }
 
+function formatReconcileSummary(next) {
+  const p = next.summary.pages_by_status;
+  const i = next.summary.items_by_status;
+  const pagePart = `ported=${p.ported ?? 0}, partial=${p.partial ?? 0}, missing=${p.missing ?? 0}, meta=${p.meta ?? 0}, out-of-scope=${p["out-of-scope"] ?? 0}`;
+  const itemPart = `ported=${i.ported ?? 0}, partial=${i.partial ?? 0}, missing=${i.missing ?? 0}`;
+  return `Reconciled inventory: pages (${pagePart}); audited=${sumValues(next.summary.audited_pages_by_status)}; items (${itemPart}); content files=${next.meta.repo_content_files_total}.`;
+}
+
 function main() {
   const { values } = parseArgs({
     options: {
@@ -1139,15 +1308,7 @@ function main() {
   const next = reconcileInventoryData(prev, CONTENT_DIR);
   const markdown = renderInventoryMarkdown(next);
 
-  const p = next.summary.pages_by_status;
-  const a = next.summary.audited_pages_by_status;
-  const i = next.summary.items_by_status;
-  console.log(
-    `Reconciled inventory: pages (ported=${p.ported}, partial=${p.partial}, missing=${p.missing}, meta=${p.meta}, out-of-scope=${p["out-of-scope"]}); ` +
-      `audited=${sumValues(a)}; ` +
-      `items (ported=${i.ported}, partial=${i.partial}, missing=${i.missing}); ` +
-      `content files=${next.meta.repo_content_files_total}.`,
-  );
+  console.log(formatReconcileSummary(next));
 
   if (values.write && !values["dry-run"]) {
     fs.writeFileSync(
