@@ -1,0 +1,148 @@
+---
+/**
+ * The Favored Class Bonuses table at the bottom of a class page. Every row
+ * comes from an FCB article (see `lib/favoredClassBonuses`).
+ */
+import { getArticleHref } from '@/lib/articleRoutes';
+import {
+  classifyChildCardProvenance,
+  compactProvenance,
+  resolveEffectivePowerEdition,
+} from '@/lib/contentPreferences';
+import { FCB_SECTION_ID, FCB_SECTION_LABEL, type FcbSource } from '@/lib/favoredClassBonuses';
+import { renderMarkdownFragment } from '@/lib/renderBody';
+import type { BookMeta, ClassEntry } from '@/lib/types';
+import { url } from '@/lib/url';
+
+interface Props {
+  cls: ClassEntry;
+  sources: FcbSource[];
+  bookMetaMap: Map<string, BookMeta>;
+}
+
+const { cls, sources, bookMetaMap } = Astro.props;
+
+const classEdition = resolveEffectivePowerEdition(
+  bookMetaMap.get(cls.sourceBook),
+  cls.edition,
+  cls.system,
+);
+
+// Rows from another book follow the reader's publisher and edition filters.
+function rowProvenance({ article }: FcbSource): string | undefined {
+  if (article.sourceBook === cls.sourceBook) return undefined;
+  return compactProvenance(
+    classifyChildCardProvenance(
+      bookMetaMap.get(article.sourceBook),
+      article.edition,
+      article.system,
+      classEdition,
+    ),
+  );
+}
+
+const groups = await Promise.all(
+  sources.map(async (source) => {
+    const options = { edition: source.article.edition };
+    const rows = await Promise.all(
+      source.rows.map(async (row) => ({
+        race: await renderMarkdownFragment(row.race, options),
+        bonus: await renderMarkdownFragment(row.bonus, options),
+      })),
+    );
+    return {
+      article: source.article,
+      bookTitle: bookMetaMap.get(source.article.sourceBook)?.title,
+      provenance: rowProvenance(source),
+      rows,
+    };
+  }),
+);
+---
+
+<section class="class-fcb" data-pagefind-ignore>
+  <h2 id={FCB_SECTION_ID} class="class-table-heading">{FCB_SECTION_LABEL}</h2>
+  <ul class="class-fcb-sources">
+    {groups.map(({ article, bookTitle, provenance }) => (
+      <li
+        data-pref-system={provenance ? article.system : undefined}
+        data-pref-provenance={provenance}
+      >
+        Source: <a href={url(getArticleHref(article))}>{article.name}</a>
+        {bookTitle && <span class="talent-source">{bookTitle}</span>}
+      </li>
+    ))}
+  </ul>
+  <div class="entry-description">
+    <div class="table-scroll">
+      <table class="class-fcb-table">
+        <thead>
+          <tr>
+            <th scope="col">Race</th>
+            <th scope="col">Favored Class Bonus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {groups.flatMap(({ article, provenance, rows }) =>
+            rows.map((row) => (
+              <tr
+                data-pref-system={provenance ? article.system : undefined}
+                data-pref-provenance={provenance}
+              >
+                <th scope="row" set:html={row.race} />
+                <td set:html={row.bonus} />
+              </tr>
+            )),
+          )}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .class-fcb {
+    margin-top: var(--sp-7);
+  }
+
+  .class-fcb-sources {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+  }
+
+  .class-fcb-sources a {
+    color: var(--clr-active);
+  }
+
+  .class-fcb-sources .talent-source {
+    margin-left: var(--sp-2);
+  }
+
+  /* Row headers read as body text, not as the uppercase column headers. */
+  .class-fcb-table tbody th {
+    font-family: var(--font-body);
+    font-size: inherit;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--clr-text);
+    background: transparent;
+    padding: 5px 10px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+    border-bottom: 0.5px solid var(--clr-border);
+    white-space: nowrap;
+  }
+
+  .class-fcb-table tbody tr:last-child th {
+    border-bottom: none;
+  }
+
+  .class-fcb-table :global(p) {
+    margin: 0;
+  }
+</style>

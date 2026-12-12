@@ -1,0 +1,247 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
+import { normalizeEntryData } from "../../src/lib/entryNormalization";
+import {
+  buildFavoredClassBonusIndex,
+  type FcbArticle,
+  isFcbArticle,
+  parseFcbBody,
+} from "../../src/lib/favoredClassBonuses";
+import { buildResolvedMaps } from "../../src/lib/resolveEntries";
+import type {
+  AnyEntry,
+  ArticleEntry,
+  BookMeta,
+  ClassEntry,
+} from "../../src/lib/types";
+
+const contentRoot = path.resolve("src/content");
+
+/** Every class and article of the real content, with raw article bodies. */
+function loadContent() {
+  const bodies = new Map<string, string>();
+  const bookMetaMap = new Map<string, BookMeta>();
+  const books: Parameters<typeof buildResolvedMaps>[0] = [];
+  for (const slug of fs.readdirSync(contentRoot)) {
+    const bookFile = path.join(contentRoot, slug, "_book.yaml");
+    if (!fs.existsSync(bookFile)) continue;
+    const meta = parseYaml(fs.readFileSync(bookFile, "utf8"));
+    bookMetaMap.set(slug, { slug, ...meta });
+    const files = fs.globSync("*/{classes,articles}/*.md", {
+      cwd: path.join(contentRoot, slug),
+    });
+    const entries = files.sort().map((file) => {
+      const text = fs.readFileSync(path.join(contentRoot, slug, file), "utf8");
+      const [, frontmatter, ...body] = text.split(/^---\r?$/m);
+      const entry = {
+        ...normalizeEntryData(parseYaml(frontmatter), file),
+        sourceBook: slug,
+      } as AnyEntry;
+      bodies.set(`${slug}/${entry.type}/${entry.id}`, body.join("---"));
+      return entry;
+    });
+    books.push({ ...meta, slug, sourceBookTitle: meta.title, entries });
+  }
+  const { classMap, articleMap } = buildResolvedMaps(books);
+  const articles = [...articleMap.values()].filter(isFcbArticle).map(
+    (article): FcbArticle => ({
+      article,
+      body:
+        bodies.get(
+          `${article.sourceBook}/article/${article.canonicalId ?? article.id}`,
+        ) ?? "",
+    }),
+  );
+  return { articles, classes: [...classMap.values()], bookMetaMap };
+}
+
+const content = loadContent();
+const index = buildFavoredClassBonusIndex(
+  content.articles,
+  content.classes,
+  content.bookMetaMap,
+);
+const allRows = [...index.values()].flat();
+
+function rowsOf(classKey: string) {
+  return (index.get(classKey) ?? []).flatMap((source) => source.rows);
+}
+
+/** Body lines that can hold a bonus: no blanks, headings, rules or lead-ins. */
+function contentLines(body: string): string[] {
+  return body
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(
+      (line) =>
+        line !== "" &&
+        !line.startsWith("#") &&
+        line !== "---" &&
+        !line.endsWith("choose the following:") &&
+        !line.endsWith("choose from the following:"),
+    );
+}
+
+describe("favored class bonuses in the real content", () => {
+  it("reads every FCB article", () => {
+    const files = fs.globSync("*/*/articles/*-fcbs.md", { cwd: contentRoot });
+    const site = files.filter((file) => !file.includes("/akashic/"));
+    expect(content.articles).toHaveLength(site.length);
+    expect(content.articles.every((fcb) => fcb.body.trim() !== "")).toBe(true);
+  });
+
+  it("puts every bonus line of every article into a class table", () => {
+    for (const { article, body } of content.articles) {
+      const bonuses = allRows
+        .filter((source) => source.article === article)
+        .flatMap((source) => source.rows.map((row) => row.bonus));
+      const lines = contentLines(body);
+      const unmatched = lines.filter(
+        (line) => !bonuses.some((bonus) => line.endsWith(bonus)),
+      );
+      // Only introductions and notes stay out of the tables.
+      expect(
+        unmatched.filter((line) => /^(\*\*|- )/.test(line)),
+        article.id,
+      ).toEqual([]);
+      expect(bonuses.length, article.id).toBe(lines.length - unmatched.length);
+    }
+  });
+
+  it("splits the many-class articles by class name", () => {
+    for (const [system, id, classIds] of [
+      [
+        "might",
+        "practitioner-fcbs",
+        [
+          "armiger",
+          "blacksmith",
+          "commander",
+          "conscript",
+          "scholar",
+          "sentinel",
+          "striker",
+          "technician",
+        ],
+      ],
+      ["champions", "champion-fcbs", ["prodigy", "sage", "troubadour"]],
+    ] as const) {
+      const fcb = content.articles.find((item) => item.article.id === id);
+      expect(fcb, id).toBeDefined();
+      let total = 0;
+      for (const classId of classIds) {
+        const name = classId[0].toUpperCase() + classId.slice(1);
+        const expected = fcb?.body.match(
+          new RegExp(`\\*\\*${name}:\\*\\*`, "g"),
+        )?.length;
+        const rows = rowsOf(`${system}:${classId}`);
+        expect(rows, classId).toHaveLength(expected ?? -1);
+        total += rows.length;
+      }
+      expect(total, id).toBe(fcb?.body.match(/\*\*[A-Za-z]+:\*\*/g)?.length);
+    }
+  });
+
+  it("keeps the race and the exact bonus text", () => {
+    expect(rowsOf("might:armiger")[0]).toEqual({
+      race: "Dwarf",
+      bonus:
+        "Gain +1/6 of a granted talent for 1 customized weapon. This weapon must be from those listed in the Dwarven Heritage from the Equipment sphere.",
+    });
+    expect(rowsOf("power:mageknight")[1]).toEqual({
+      race: "Dwarf",
+      bonus:
+        "+1/6 bonus to all saving throws vs magic. This stacks with the resist magic class feature.",
+    });
+    expect(rowsOf("guile:agent").map((row) => row.race)).toEqual([
+      ...Array(7).fill("Any race"),
+      "Catfolk",
+      "Tieflings",
+    ]);
+    expect(rowsOf("champions:dragoon")[0].race).toBe("Aasimar<sup>ARG</sup>");
+    expect(rowsOf("champions:raveler").map((row) => row.race)).toEqual(
+      Array(4).fill("All Races"),
+    );
+  });
+
+  it("does not give Ultimate bonuses to an Original class", () => {
+    const original = content.classes.filter(
+      (cls) =>
+        cls.system === "power" &&
+        content.bookMetaMap.get(cls.sourceBook)?.edition === "original",
+    );
+    expect(original.length).toBeGreaterThan(0);
+    for (const cls of original) {
+      expect(rowsOf(`power:${cls.id}`), cls.id).toEqual([]);
+    }
+    expect(rowsOf("power:armorist").length).toBeGreaterThan(0);
+  });
+
+  it("gives a class without FCB data no table", () => {
+    expect(index.has("guile:mastermind")).toBe(false);
+  });
+});
+
+describe("FCB article parsing", () => {
+  const bookMetaMap = new Map<string, BookMeta>();
+  const cls = {
+    type: "class",
+    id: "warden",
+    name: "Warden",
+    system: "might",
+    sourceBook: "book",
+  } as ClassEntry;
+
+  function article(id: string): ArticleEntry {
+    return {
+      type: "article",
+      id,
+      name: id,
+      system: "might",
+      sourceBook: "book",
+      tags: [],
+    } as unknown as ArticleEntry;
+  }
+
+  function build(id: string, body: string) {
+    return buildFavoredClassBonusIndex(
+      [{ article: article(id), body }],
+      [cls],
+      bookMetaMap,
+    );
+  }
+
+  it("accepts a colon after the bold race", () => {
+    expect(parseFcbBody("**All Races**: Gain +1.")).toEqual([
+      { kind: "labelled", name: "All Races", bonus: "Gain +1." },
+    ]);
+  });
+
+  it("adds a new one-class article with no code change", () => {
+    const index = build("warden-fcbs", "Intro.\n\n**Elf:** +1 *foot*.");
+    expect(index.get("might:warden")?.[0].rows).toEqual([
+      { race: "Elf", bonus: "+1 *foot*." },
+    ]);
+  });
+
+  it("adds a new many-class article with no code change", () => {
+    const index = build("expert-fcbs", "### Orc\n\n**Warden:** +1 damage.");
+    expect(index.get("might:warden")?.[0].rows).toEqual([
+      { race: "Orc", bonus: "+1 damage." },
+    ]);
+  });
+
+  it.each([
+    ["an unknown class", "### Orc\n\n**Nobody:** +1.", /no might class/],
+    ["a missing race heading", "**Warden:** +1.", /below a race/],
+    ["joined lines", "**Elf:** +1.\n**Orc:** +2.", /blank line/],
+    ["a list item without a race", "- +1 damage.", /has no race/],
+    ["a table", "| a |\n| - |\n| b |", /Unsupported "table"/],
+    ["a bold name without a colon", "**Elf** +1.", /Add a colon/],
+    ["a quote", "> +1.", /Unsupported "blockquote"/],
+  ])("rejects %s", (_label, body, message) => {
+    expect(() => build("expert-fcbs", body)).toThrow(message);
+  });
+});
