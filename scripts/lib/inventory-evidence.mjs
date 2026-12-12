@@ -1,0 +1,530 @@
+/**
+ * Text evidence for the Wikidot inventory.
+ *
+ * A name match alone can hide a real gap, so these helpers extract an item's own
+ * block from the archive page and check that its words are present in the repo
+ * files of the same page or owner. Pure functions: the caller reads the files.
+ */
+
+/** Share of an item's source chunks that must exist in one repo file. */
+export const PRESENT_COVERAGE = 0.85;
+/** Below `PRESENT_COVERAGE` but at or above this, the port is incomplete. */
+const PARTIAL_COVERAGE = 0.4;
+
+/**
+ * Wikidot tabs that restate the page for a different book. Their text is weighed
+ * separately (`alternateVersionText`), not as part of each item.
+ */
+export const ALTERNATE_VERSION_TABS = ["Gleam of Eternity"];
+
+const TAB_RE = /^\s*\[\[tab\s+([^\]]+)\]\]/i;
+const TAB_END_RE = /^\s*\[\[\/tab\]\]/i;
+
+const CHUNK_WORDS = 8;
+const MIN_EVIDENCE_WORDS = 3;
+const RESTATEMENT_OVERLAP = 0.8;
+const MIN_BARE_WORDS = 6;
+
+const LINK_RULES = [
+  // Links first, so a URL never reaches the word list.
+  [/\[\[\[[^\]|]*\|([^\]]*)\]\]\]/g, "$1"],
+  [/\[\[\[([^\]]*)\]\]\]/g, "$1"],
+  // Source superscripts (`^^ARG^^`) are citations, not rules text.
+  [/\^\^[^^\n]*\^\^|<sup>[^<\n]*<\/sup>/g, ""],
+  [/\[([^[\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, "$1"],
+  // Book codes such as `[SA:MRT]` or `[SM—]`, which ported bodies drop.
+  [/\[(?=[^\]]*[A-Z])[A-Z0-9][A-Za-z0-9:—'’ ]{0,14}\]/g, ""],
+];
+
+const MARKUP_RULES = [
+  ...LINK_RULES,
+  [/\[\*?(?:https?:\/\/|\/)[^\s\]]*\s+([^\]]*)\]/g, "$1"],
+  [/\[\[\/?[^\]]*\]\]/g, " "],
+  [/<[^<>\n]*>/g, " "],
+  [/https?:\/\/\S+/g, " "],
+  [/##[a-z0-9]+\|/gi, " "],
+  [/##|\*\*|\/\/|__|\^\^|@@/g, ""],
+  [/['’‘`*_]/g, ""],
+];
+
+function applyRules(raw, rules) {
+  let text = String(raw);
+  for (const [pattern, replacement] of rules) {
+    text = text.replace(pattern, replacement);
+  }
+  return text;
+}
+
+/** Reduce Wikidot or Markdown text to a space-separated lowercase word list. */
+export function normalizeText(raw) {
+  const words = applyRules(raw, MARKUP_RULES)
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .match(/[a-z0-9]+/g);
+  return words ? words.join(" ") : "";
+}
+
+// ─── Source page anchors ─────────────────────────────────────────────────────
+
+const HEADING_RE = /^(\+{1,6})\*?\s+(.*)$/;
+const COLOR_HEADING_RE = /^##[a-z0-9]+\|(.+?)##\s*$/i;
+const LEAD_RE = /^\s*((?:[*#]+|-)\s+)?(\*\*|__|\/\/)(.+?)\2(.*)$/;
+const BULLET_RE = /^\s*(?:[*#]+|-)\s+(.+)$/;
+const LABEL_RE = /^([A-Z][A-Za-z'’ ]{2,40}: .*)$/;
+const TABLE_ROW_RE = /^\s*\|\|/;
+
+function stripParentheticals(text) {
+  let current = text;
+  let next = current.replace(/\([^()]*\)/g, "");
+  while (next !== current) {
+    current = next;
+    next = current.replace(/\([^()]*\)/g, "");
+  }
+  return current;
+}
+
+function stripQualifiers(title) {
+  const plain = title
+    .replace(/##[a-z0-9]+\|/gi, "")
+    .replace(/##/g, "")
+    .replace(/\[[^\]]*\]/g, "");
+  return stripParentheticals(plain)
+    .replace(/[\s:.*†]+$/g, "")
+    .trim();
+}
+
+function invertCommaName(title) {
+  const match = title.match(/^([^,]+),\s*([^,]+)$/);
+  return match ? `${match[2]} ${match[1]}` : null;
+}
+
+/** `Glorious Evolution package)` lost the start of its `(... package)`. */
+function dropTruncatedQualifier(title) {
+  if (title.includes("(") || !title.endsWith(")")) return null;
+  return title.replace(/\s+\S+\)$/, "");
+}
+
+/** Every normalized form under which a title or item name may be written. */
+export function titleKeys(rawTitle) {
+  const title = applyRules(rawTitle, LINK_RULES);
+  const bare = stripQualifiers(title);
+  const forms = [
+    title,
+    bare,
+    invertCommaName(bare),
+    // `Arcane Tension: text` and truncated `Name (Su) package)` inventory names.
+    stripQualifiers(title.split(/:\s/)[0]),
+    stripQualifiers(title.split("(")[0]),
+    dropTruncatedQualifier(title),
+  ].filter(Boolean);
+  return [...new Set(forms.map(normalizeText).filter(Boolean))];
+}
+
+function tableCells(line) {
+  return line
+    .split("||")
+    .map((cell) => cell.replace(/^[~=<>]+\s*/, "").trim())
+    .filter(Boolean);
+}
+
+/**
+ * A lead-in alone on its line (`**Thunder**`) is a title. It owns the field and
+ * list lead-ins below it (`**Trigger:** …`), which are one level deeper.
+ */
+function leadAnchor([, marker, , title, rest]) {
+  const standalone = !marker && !rest.trim() && !title.trim().endsWith(":");
+  const level = standalone ? 7 : 8;
+  return { kind: "bold", level, listItem: Boolean(marker), title, rest };
+}
+
+function classifyLine(line) {
+  const colored = line.match(COLOR_HEADING_RE);
+  if (colored) return { kind: "heading", level: 6, title: colored[1] };
+  const heading = line.match(HEADING_RE);
+  if (heading) {
+    return { kind: "heading", level: heading[1].length, title: heading[2] };
+  }
+  const lead = line.match(LEAD_RE);
+  if (lead) return leadAnchor(lead);
+  if (TABLE_ROW_RE.test(line)) {
+    const [first] = tableCells(line);
+    if (first) return { kind: "row", level: 9, title: first };
+  }
+  const bullet = line.match(BULLET_RE);
+  if (bullet) return { kind: "bullet", level: 10, title: bullet[1] };
+  // An unmarked `Name: text` paragraph opens with its name, like a bullet.
+  const label = line.match(LABEL_RE);
+  if (label) return { kind: "bullet", level: 10, title: label[1] };
+  return null;
+}
+
+/** The tab that is open after this line. */
+export function trackTab(line, current) {
+  if (TAB_END_RE.test(line)) return null;
+  return line.match(TAB_RE)?.[1].trim() ?? current;
+}
+
+/** `**Master: Elemental Defense**` is also filed under `Elemental Defense`. */
+function anchorKeys({ kind, title }) {
+  const ranked = kind === "bold" ? title.match(/^\w+:\s+(.+)$/)?.[1] : null;
+  const keys = [...titleKeys(title), ...(ranked ? titleKeys(ranked) : [])];
+  return [...new Set(keys)];
+}
+
+function addAnchor(state, found, index) {
+  const { stack } = state;
+  while (stack.length && stack.at(-1).level >= found.level) stack.pop();
+  state.anchors.push({
+    ...found,
+    line: index,
+    alternate: ALTERNATE_VERSION_TABS.includes(state.tab),
+    keys: anchorKeys(found),
+    ancestors: stack.flatMap((parent) => parent.keys),
+  });
+  if (found.kind === "heading") stack.push(state.anchors.at(-1));
+}
+
+/** Index the headings, bold lead-ins, and table rows of one archive page. */
+export function parseSourcePage(text) {
+  const lines = String(text).split(/\r?\n/);
+  const state = { anchors: [], stack: [], tab: null };
+  for (const [index, line] of lines.entries()) {
+    state.tab = trackTab(line, state.tab);
+    const found = classifyLine(line);
+    if (found) addAnchor(state, found, index);
+  }
+  return { lines, anchors: state.anchors };
+}
+
+/** The words of each alternate book version on a page, one entry per tab. */
+export function alternateVersionText(text) {
+  const versions = new Map();
+  let tab = null;
+  for (const line of String(text).split(/\r?\n/)) {
+    tab = trackTab(line, tab);
+    if (!ALTERNATE_VERSION_TABS.includes(tab) || TAB_RE.test(line)) continue;
+    versions.set(tab, `${versions.get(tab) ?? ""}${line}\n`);
+  }
+  return [...versions].map(([name, body]) => ({
+    tab: name,
+    words: normalizeText(body),
+  }));
+}
+
+// ─── Item blocks ─────────────────────────────────────────────────────────────
+
+const ONE_LINE_KINDS = new Set(["row", "bullet"]);
+
+function endsBlock(anchor, next) {
+  return next.level <= anchor.level;
+}
+
+/**
+ * Every block stops at a tab boundary. Plain lead-ins also stop at a rule line,
+ * and list lead-ins at a blank line.
+ */
+function breaksBlock(anchor, line) {
+  if (TAB_RE.test(line) || TAB_END_RE.test(line)) return true;
+  if (anchor.kind !== "bold") return false;
+  return anchor.listItem ? line.trim() === "" : line.startsWith("----");
+}
+
+function blockEnd(parsed, position) {
+  const anchor = parsed.anchors[position];
+  if (ONE_LINE_KINDS.has(anchor.kind)) return anchor.line + 1;
+  const next = parsed.anchors.find(
+    (other, i) => i > position && endsBlock(anchor, other),
+  );
+  const limit = next?.line ?? parsed.lines.length;
+  for (let line = anchor.line + 1; line < limit; line++) {
+    if (breaksBlock(anchor, parsed.lines[line])) return line;
+  }
+  return limit;
+}
+
+const NOISE_LINE_RE =
+  /^\s*(?:\^\^.*\^\^|\[\[.*\]\]|-{4,}|(?:\*\*|__)?Source:.*)\s*$/i;
+
+/** `++++ Arcane Tension: The power princess may…` keeps its text in the title. */
+const INLINE_HEADING_RE = /^[^:]{2,60}:\s+((?:\S+\s+){7,}\S.*)$/;
+
+function openingText({ kind, title, rest }) {
+  if (kind === "bold") return rest ?? "";
+  return title.match(INLINE_HEADING_RE)?.[1] ?? "";
+}
+
+function blockText(parsed, position) {
+  const anchor = parsed.anchors[position];
+  if (ONE_LINE_KINDS.has(anchor.kind)) return parsed.lines[anchor.line];
+  const lead = openingText(anchor);
+  const body = parsed.lines
+    .slice(anchor.line + 1, blockEnd(parsed, position))
+    .filter((line) => !NOISE_LINE_RE.test(line));
+  return [lead, ...body].join("\n");
+}
+
+function singular(key) {
+  return key.replace(/(?:es|s)$/, "");
+}
+
+function underPrefix(anchor, prefix) {
+  const want = singular(prefix);
+  return anchor.ancestors.some((key) => key.includes(want));
+}
+
+function sectionScore(anchor, section) {
+  const parts = String(section ?? "")
+    .split(/[>/]/)
+    .flatMap((part) => titleKeys(part.trim()));
+  return parts.filter((part) => anchor.ancestors.includes(part)).length;
+}
+
+/** `FCB: Orc`, `Sphere Specialization: Open Hand`, and `Font of Cognizance`. */
+function splitPrefixedName(name) {
+  const colon = name.match(/^([^:]{2,40}):\s+(.+)$/);
+  if (colon) return { prefix: colon[1], rest: colon[2] };
+  const of = name.match(/^(\w+) of (?:the )?(.+)$/i);
+  return of ? { prefix: of[1], rest: of[2] } : null;
+}
+
+function prefixKey(prefix) {
+  const key = normalizeText(stripQualifiers(prefix));
+  return key === "fcb" ? "favored class bonus" : key;
+}
+
+function matchesAnyKey(anchor, keys) {
+  return anchor.keys.some((key) => keys.includes(key));
+}
+
+/** `FCB (Any Race): Gain a ...` names the race and the start of its benefit. */
+function benefitHits(positions, name) {
+  const match = name.match(
+    /^(?:FCB|Favored Class Bonus) \(([^)]*)\):\s*(.+)$/i,
+  );
+  if (!match) return null;
+  const keys = titleKeys(match[1]);
+  const benefit = normalizeText(match[2].replace(/\.{3}$|…$/, ""));
+  const hits = positions.filter(
+    ({ anchor }) =>
+      matchesAnyKey(anchor, keys) &&
+      normalizeText(anchor.rest ?? "").startsWith(benefit),
+  );
+  return { hits, keys };
+}
+
+/** A plain bullet is a definition only when it opens with the whole name. */
+function bulletHits(positions, name) {
+  const benefit = name
+    .replace(/^(?:FCB|Favored Class Bonus)(?: \([^)]*\))?:\s*/i, "")
+    .replace(/\.{3}$|…$/, "");
+  const key = normalizeText(benefit);
+  const hits = positions.filter(
+    ({ anchor }) =>
+      anchor.kind === "bullet" && normalizeText(anchor.title).startsWith(key),
+  );
+  return { hits, keys: [key] };
+}
+
+function nestedHits(positions, name) {
+  const split = splitPrefixedName(name);
+  if (!split) return { hits: [], keys: [] };
+  const keys = titleKeys(split.rest);
+  const prefix = prefixKey(split.prefix);
+  const hits = positions.filter(
+    ({ anchor }) => matchesAnyKey(anchor, keys) && underPrefix(anchor, prefix),
+  );
+  return { hits, keys };
+}
+
+function candidateAnchors(parsed, item) {
+  const name = String(item.name ?? item.id);
+  const positions = parsed.anchors.map((anchor, position) => ({
+    anchor,
+    position,
+  }));
+  const fcb = benefitHits(positions, name);
+  if (fcb?.hits.length) return fcb;
+  const keys = titleKeys(name);
+  const hits = positions.filter(
+    ({ anchor }) => anchor.kind !== "bullet" && matchesAnyKey(anchor, keys),
+  );
+  if (hits.length > 0) return { hits, keys };
+  const nested = nestedHits(positions, name);
+  return nested.hits.length > 0 ? nested : bulletHits(positions, name);
+}
+
+/** Prefer the main version of a page over its alternate book version. */
+function mainVersionFirst(hits) {
+  const main = hits.filter(({ anchor }) => !anchor.alternate);
+  return main.length > 0 ? main : hits;
+}
+
+function definitionsFirst(all) {
+  const hits = mainVersionFirst(all);
+  const definitions = hits.filter(({ anchor }) => anchor.kind !== "row");
+  return definitions.length > 0 ? definitions : hits;
+}
+
+function bestSectionHits(hits, section) {
+  const scored = hits.map((hit) => ({
+    ...hit,
+    score: sectionScore(hit.anchor, section),
+  }));
+  const top = Math.max(...scored.map((hit) => hit.score));
+  return scored.filter((hit) => hit.score === top);
+}
+
+/** The names one item may be written under, without any qualifier or prefix. */
+export function itemNameKeys(item) {
+  const name = String(item.name ?? item.id);
+  const rest = splitPrefixedName(name)?.rest;
+  return [...new Set([...titleKeys(name), ...(rest ? titleKeys(rest) : [])])];
+}
+
+/**
+ * The source blocks that define one inventory item. An empty list means the item
+ * could not be located, so no claim about it is possible.
+ */
+export function findSourceBlocks(parsed, item) {
+  const { hits, keys } = candidateAnchors(parsed, item);
+  if (hits.length === 0) return [];
+  return bestSectionHits(definitionsFirst(hits), item.section).map(
+    ({ anchor, position }) => ({
+      // The source may invert a name (`Sentinel, Plutonium`).
+      nameKeys: [...new Set([...keys, ...anchor.keys])],
+      words: normalizeText(blockText(parsed, position)),
+    }),
+  );
+}
+
+// ─── Coverage ────────────────────────────────────────────────────────────────
+
+function chunkWords(words) {
+  const list = words.split(" ");
+  if (list.length <= CHUNK_WORDS) return [words];
+  const chunks = [];
+  for (let i = 0; i + CHUNK_WORDS <= list.length; i += CHUNK_WORDS) {
+    chunks.push(list.slice(i, i + CHUNK_WORDS).join(" "));
+  }
+  if (list.length % CHUNK_WORDS) {
+    chunks.push(list.slice(-CHUNK_WORDS).join(" "));
+  }
+  return chunks;
+}
+
+function hasName(block, docs) {
+  return block.nameKeys.some((key) =>
+    docs.some((doc) => doc.words.includes(` ${key} `)),
+  );
+}
+
+/**
+ * A short block is only evidence together with its name, as one phrase. A table
+ * row already starts with the name.
+ */
+function shortChunks(block) {
+  const named = block.nameKeys.map((key) =>
+    block.words.startsWith(`${key} `)
+      ? block.words
+      : `${key} ${block.words}`.trim(),
+  );
+  // A long enough body is specific without its name: a port may rename it.
+  const long = block.words.split(" ").length >= MIN_BARE_WORDS;
+  return [...named, ...(long ? [block.words] : [])].filter((phrase) =>
+    isSpecific(phrase, block),
+  );
+}
+
+/** A two-word `Sphere: Spellhacking` field is specific: it has name and value. */
+function isSpecific(phrase, block) {
+  const words = phrase.split(" ").length;
+  if (words >= MIN_EVIDENCE_WORDS) return true;
+  return (
+    words === 2 && block.nameKeys.some((key) => phrase.startsWith(`${key} `))
+  );
+}
+
+function bestCount(docs, chunks) {
+  let best = { count: 0, relRepo: null };
+  for (const doc of docs) {
+    const count = chunks.filter((c) => doc.words.includes(` ${c} `)).length;
+    if (count > best.count) best = { count, relRepo: doc.relRepo };
+  }
+  return best;
+}
+
+/**
+ * Share of a block's chunks found anywhere in the page or owner files. One rules
+ * block is often split over several files, so the chunks are counted together.
+ */
+function scoreBlock(block, docs) {
+  if (!hasName(block, docs)) return { coverage: 0, relRepo: null };
+  if (block.words.split(" ").length < CHUNK_WORDS) {
+    const best = bestCount(docs, shortChunks(block));
+    return { coverage: best.count > 0 ? 1 : 0, relRepo: best.relRepo };
+  }
+  const chunks = chunkWords(block.words);
+  const found = chunks.filter((chunk) =>
+    docs.some((doc) => doc.words.includes(` ${chunk} `)),
+  );
+  return {
+    coverage: found.length / chunks.length,
+    relRepo: bestCount(docs, chunks).relRepo,
+  };
+}
+
+function wordOverlap(a, b) {
+  const left = new Set(a.split(" "));
+  const right = new Set(b.split(" "));
+  const shared = [...left].filter((word) => right.has(word)).length;
+  return shared / Math.max(left.size, right.size);
+}
+
+/** Group blocks that restate one rule (a page often repeats it in two tabs). */
+function groupRestatements(blocks) {
+  const groups = [];
+  for (const block of blocks) {
+    const group = groups.find(
+      (g) => wordOverlap(g[0].words, block.words) >= RESTATEMENT_OVERLAP,
+    );
+    if (group) group.push(block);
+    else groups.push([block]);
+  }
+  return groups;
+}
+
+function verdictFor(coverage) {
+  if (coverage >= PRESENT_COVERAGE) return "present";
+  return coverage >= PARTIAL_COVERAGE ? "partial" : "absent";
+}
+
+/** Wrap a repo file's text so that phrase lookups respect word boundaries. */
+export function toEvidenceDocument(relRepo, text) {
+  return { relRepo, words: ` ${normalizeText(text)} ` };
+}
+
+/**
+ * Decide whether the repo already holds an item's source text. Every distinct
+ * rule under the item's name must pass, so an ambiguous name never hides a gap.
+ */
+export function weighEvidence(allBlocks, docs) {
+  const blocks = allBlocks.filter((block) => block.words !== "");
+  if (blocks.length === 0) return { verdict: "unlocated", coverage: 0 };
+  const results = groupRestatements(blocks).map((group) =>
+    group
+      .map((block) => scoreBlock(block, docs))
+      .reduce((a, b) => (b.coverage > a.coverage ? b : a)),
+  );
+  const worst = results.reduce((a, b) => (b.coverage < a.coverage ? b : a));
+  return { verdict: verdictFor(worst.coverage), ...worst };
+}
+
+/** Share of a long text found in the page files, ignoring item boundaries. */
+export function textCoverage(words, docs) {
+  const chunks = chunkWords(words);
+  const found = chunks.filter((chunk) =>
+    docs.some((doc) => doc.words.includes(` ${chunk} `)),
+  );
+  return found.length / chunks.length;
+}

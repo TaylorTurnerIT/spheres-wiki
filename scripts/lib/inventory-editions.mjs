@@ -1,0 +1,82 @@
+/**
+ * A page can show one tab per book. A name that has an entry for one of those
+ * books, but not for the tab's own book, is not ported for that edition.
+ */
+import { normalizeText, trackTab } from "./inventory-evidence.mjs";
+
+/** The bold line under a tab names its book. */
+const BOOK_LINE_RE = /^\s*\*\*(.+?)\*\*\s*$/;
+const DEFINITION_RE = /^\+{3,6}\*?\s+(.*)$/;
+
+/** Compare names without qualifiers, apostrophes, hyphens, or spaces. */
+export function editionKey(name) {
+  const bare = String(name)
+    .replace(/##[a-z0-9]+\|/gi, "")
+    .replace(/\([^()]*\)|\[[^\]]*\]/g, "");
+  return normalizeText(bare).replace(/ /g, "");
+}
+
+/** `Spheres of Influence` is a book tab; `Madness` is only a topic tab. */
+function bookOfLine(line, tab, bookByTitle) {
+  const title = normalizeText(line.match(BOOK_LINE_RE)?.[1] ?? "");
+  return title.includes(normalizeText(tab))
+    ? bookByTitle.get(title)
+    : undefined;
+}
+
+function readTabLine(entry, line, tab, bookByTitle) {
+  entry.book ??= bookOfLine(line, tab, bookByTitle);
+  const title = line.match(DEFINITION_RE)?.[1];
+  if (title) entry.names.set(editionKey(title), title.trim());
+}
+
+/** The tabs of a page that are named after a book, with what each defines. */
+function bookTabs(source, bookByTitle) {
+  const tabs = new Map();
+  let tab = null;
+  for (const line of String(source).split(/\r?\n/)) {
+    tab = trackTab(line, tab);
+    if (!tab) continue;
+    if (!tabs.has(tab)) tabs.set(tab, { tab, names: new Map() });
+    readTabLine(tabs.get(tab), line, tab, bookByTitle);
+  }
+  return [...tabs.values()].filter((entry) => entry.book);
+}
+
+function tabGaps(own, tabs, namesByBook) {
+  const holds = (book, key) => namesByBook.get(book)?.has(key);
+  const rows = [];
+  for (const [key, name] of own.names) {
+    if (!key || holds(own.book, key)) continue;
+    const other = tabs.find(
+      (entry) => entry.book !== own.book && holds(entry.book, key),
+    );
+    if (!other) continue;
+    rows.push({
+      tab: own.tab,
+      book: own.book,
+      key,
+      name,
+      other_book: other.book,
+    });
+  }
+  return rows;
+}
+
+/** Names that another book tab's book holds but the tab's own book does not. */
+export function findEditionGaps(source, bookByTitle, namesByBook) {
+  const tabs = bookTabs(source, bookByTitle);
+  return tabs.flatMap((own) => tabGaps(own, tabs, namesByBook));
+}
+
+/** An item listed under a tab that has no entry in the tab's book. */
+export function markOtherEditions(items, gaps) {
+  const open = new Set(gaps.map((gap) => `${gap.tab}|${gap.key}`));
+  for (const item of items ?? []) {
+    const tab = String(item.section ?? "").split(" / ")[0];
+    if (!open.has(`${tab}|${editionKey(item.name)}`)) continue;
+    if (item.status === "out-of-scope") continue;
+    item.status = item.repo_path ? "partial" : "missing";
+    item.evidence = "other-edition";
+  }
+}

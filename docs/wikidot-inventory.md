@@ -1,6 +1,6 @@
 # Wikidot Archive Master Inventory
 
-This document compares all **1,864** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at Phase 3 reconciliation (**17,197** Markdown files total: **16,108** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
+This document compares all **1,864** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**17,492** Markdown files total: **16,403** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
 
 The full machine-readable inventory with all 1,864 pages and 20,067 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
 
@@ -8,29 +8,27 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|
-| **All archive pages** | 451 | 258 | 0 | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 451 | 258 | 0 | 51 | **760** |
-| **Extracted Spheres items** | 16,656 | 3 | 2,954 | 454 | **20,067** |
+| **All archive pages** | 663 | 46 | 0 | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 663 | 46 | 0 | 51 | **760** |
+| **Extracted Spheres items** | 19,475 | 24 | 114 | 454 | **20,067** |
 
-### Milestones Reflected in This Refresh
+### How an Item Gets Its Status
 
-- **Core Spheres, Archetypes, Feats, Traditions, Rules & Magic Items Waves:** Core Power/Might/Guile/Champions classes, selectable class traits, core and PF1e carrier archetypes, feats, casting/martial/trade traditions, oaths, core rules, Wild Magic tables, Original Spheres of Power classes/spheres/archetypes/feats/articles/magic-items, and 1,116+ live magic items reconciled directly against `src/content/`.
-- **Phase 1 (PR #171):** Multi-edition `editionCounterparts.ts` engine, `EditionSwitcher` on Power routes, Original `using-spheres-of-power` and `how-to-build-spherecaster` guides paired with Ultimate guides, and `spheres-of-power-wiki` promoted to a visible community publisher excluded from `/store/`.
-- **Phase 2A & 2B (PR #172, PR #173):** Polished edition default engine, Polished Dark Sphere (`/power/dark/` + `/power/dark-usop/`), and DRS `Defiant Magic` feat (`drs-feats`, at `feats/general/defiant-magic.md`).
-- **Phase 3 (This Refresh):**
-  - **Pilot Sphere (Deprecated):** Converted `pilot.txt` into `src/content/arcforge-campaign-setting-spheres-left-behind/` with top deprecation callout, 4 base abilities/packages, 27 basic talents (`cruise-control-pilot` and `moving-target-pilot` collision-safe IDs), 5 legendary talents, Conscript & Prodigy class traits, 3 drawbacks, vector `si-pilot` icon, and updated `Supernatural Pilot Bond` feat.
-  - **All 22 Live Example Build Articles:** Converted all 22 community sample characters into `src/content/spheres-of-power-wiki/{system}/articles/`, grouped under `Example Builds` on `/pages/`, and restored the `@power:article:the-classic-mage` link in `how-to-build-spherecaster.md`.
+- An item is `ported` when it has its own entry, or when the words of its source block are in the files of the same page, owner, or sphere. A name match alone does not mark an item `ported` when the match is a whole page.
+- `partial` means that only part of the source block is in the wiki.
+- Items marked `evidence: source-text` or `evidence: structured-tradition` are checked again on each run that has the archive.
+- An item with its own entry is matched by name. Its text is not compared, so see **Missing Source Paragraphs** for dropped text.
 
 ## Rollup by System and Status
 
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
-| Spheres of Power (`power`) | 190 | 114 | 0 | 1 | 0 | **305** |
-| Spheres of Might (`might`) | 97 | 38 | 0 | 1 | 1 | **137** |
-| Spheres of Guile (`guile`) | 41 | 34 | 0 | 0 | 1 | **76** |
-| Champions of the Spheres (`champions`) | 76 | 60 | 0 | 0 | 0 | **136** |
-| PF1e Carrier / Non-Sphere (`pf1e`) | 15 | 3 | 0 | 0 | 0 | **18** |
-| Multi-System Spheres (`multi`) | 32 | 9 | 0 | 0 | 0 | **41** |
+| Spheres of Power (`power`) | 294 | 10 | 0 | 1 | 0 | **305** |
+| Spheres of Might (`might`) | 120 | 15 | 0 | 1 | 1 | **137** |
+| Spheres of Guile (`guile`) | 66 | 9 | 0 | 0 | 1 | **76** |
+| Champions of the Spheres (`champions`) | 127 | 9 | 0 | 0 | 0 | **136** |
+| PF1e Carrier / Non-Sphere (`pf1e`) | 18 | 0 | 0 | 0 | 0 | **18** |
+| Multi-System Spheres (`multi`) | 38 | 3 | 0 | 0 | 0 | **41** |
 | Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
 | Non-Spheres Sibling Systems (`out-of-scope`) | 0 | 0 | 0 | 0 | 1,120 | **1,120** |
 
@@ -38,20 +36,20 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| `sphere` | 64 | 11 | 0 | 0 | 0 | **75** |
-| `class` | 3 | 39 | 0 | 0 | 1 | **43** |
-| `class-subpage` | 0 | 2 | 0 | 0 | 1 | **3** |
-| `archetype` | 222 | 172 | 0 | 0 | 0 | **394** |
-| `prestige-class` | 4 | 11 | 0 | 0 | 1 | **16** |
-| `feats` | 23 | 11 | 0 | 0 | 0 | **34** |
+| `sphere` | 61 | 14 | 0 | 0 | 0 | **75** |
+| `class` | 22 | 20 | 0 | 0 | 1 | **43** |
+| `class-subpage` | 2 | 0 | 0 | 0 | 1 | **3** |
+| `archetype` | 391 | 3 | 0 | 0 | 0 | **394** |
+| `prestige-class` | 12 | 3 | 0 | 0 | 1 | **16** |
+| `feats` | 32 | 2 | 0 | 0 | 0 | **34** |
 | `traditions` | 7 | 0 | 0 | 0 | 0 | **7** |
-| `oaths` | 0 | 1 | 0 | 0 | 0 | **1** |
-| `rules` | 43 | 0 | 0 | 0 | 1 | **44** |
-| `guide` | 13 | 0 | 0 | 0 | 1 | **14** |
+| `oaths` | 1 | 0 | 0 | 0 | 0 | **1** |
+| `rules` | 41 | 2 | 0 | 0 | 1 | **44** |
+| `guide` | 12 | 1 | 0 | 0 | 1 | **14** |
 | `templates` | 1 | 0 | 0 | 0 | 0 | **1** |
-| `items` | 17 | 6 | 0 | 0 | 0 | **23** |
-| `class-options` | 24 | 3 | 0 | 0 | 0 | **27** |
-| `races` | 3 | 1 | 0 | 0 | 0 | **4** |
+| `items` | 23 | 0 | 0 | 0 | 0 | **23** |
+| `class-options` | 27 | 0 | 0 | 0 | 0 | **27** |
+| `races` | 4 | 0 | 0 | 0 | 0 | **4** |
 | `fcb` | 2 | 0 | 0 | 0 | 0 | **2** |
 | `bestiary` | 2 | 1 | 0 | 0 | 0 | **3** |
 | `example-build` | 22 | 0 | 0 | 0 | 0 | **22** |
@@ -64,15 +62,15 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | System Bucket | Markdown Files | Live Search / Routes |
 |---|---:|---|
 | `built-in` | 32 | Live Spheres / carrier content |
-| `champions` | 1,509 | Live Spheres / carrier content |
-| `guile` | 1,908 | Live Spheres / carrier content |
-| `might` | 2,682 | Live Spheres / carrier content |
+| `champions` | 1,613 | Live Spheres / carrier content |
+| `guile` | 1,916 | Live Spheres / carrier content |
+| `might` | 2,803 | Live Spheres / carrier content |
 | `neutral` | 2 | Live Spheres / carrier content |
 | `pf1e` | 69 | Live Spheres / carrier content |
-| `power` | 9,906 | Live Spheres / carrier content |
-| **Live subtotal** | **16,108** | Indexed & routed |
+| `power` | 9,968 | Live Spheres / carrier content |
+| **Live subtotal** | **16,403** | Indexed & routed |
 | **Staged sibling systems (9 archives)** | **1,089** | Staged only — parked under `#170` (SPEC V92/V94) |
-| **Total `src/content/` Markdown files** | **17,197** | Verified by `scripts/validate.mjs` |
+| **Total `src/content/` Markdown files** | **17,492** | Verified by `scripts/validate.mjs` |
 
 ## Sample Character Builds (22 of 22 Ported)
 
@@ -101,26 +99,160 @@ All 22 Wikidot example builds are live in `src/content/spheres-of-power-wiki/{sy
 - `the-wandering-sage` (`champions`) — `src/content/spheres-of-power-wiki/champions/articles/the-wandering-sage.md`
 - `the-waterlord` (`might`) — `src/content/spheres-of-power-wiki/might/articles/the-waterlord.md`
 
+## Open Items by Category
+
+Open means `missing` or `partial`. The favored class bonus column counts items whose name or section names a favored class bonus.
+
+| Category | Open Items | Favored Class Bonuses | Other | Pages | Pages (open items) |
+|---|---:|---:|---:|---:|---|
+| class | 62 | 3 | 59 | 20 | agent (2), armiger (3), blacksmith (3), bravo (1), commander (3), conscript (1), crimson-dancer (18), dissident (1), dragoon-class (4), mastermind (2), prodigy (3), raveler-class (3), reaper (1), scholar (3), sentinel (3), soul-weaver (1), striker (4), technician (4), thaumaturge (1), troubadour (1) |
+| sphere | 40 | 0 | 40 | 14 | alchemy (1), artifice (3), barroom (1), dark (3), death (1), enhancement (10), faction (4), fate (1), herbalism (2), leadership (1), polished-dark (1), technomancy (9), trap (2), vocation (1) |
+| out-of-scope | 11 | 0 | 11 | 3 | aegis-customizations (1), akashic-feats (9), sutra-magic (1) |
+| rules | 6 | 0 | 6 | 2 | divine-talents (5), mythic-spheres-3 (1) |
+| archetype | 5 | 0 | 5 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (3) |
+| meta | 5 | 0 | 5 | 1 | ultimate-engineering (5) |
+| prestige-class | 4 | 0 | 4 | 3 | superintelligence (1), tempestarii (2), waking-sleeper (1) |
+| feats | 3 | 0 | 3 | 2 | metamagic-feats (1), reliance (2) |
+| bestiary | 1 | 0 | 1 | 1 | sphere-bestiary (1) |
+| guide | 1 | 0 | 1 | 1 | using-spheres-of-guile (1) |
+
+## Missing Source Paragraphs
+
+These source paragraphs are in no content file, also where the page or item is `ported`. Tables are not checked. The full list with line numbers is in `text_gaps` in the JSON file.
+
+| Kind | Paragraphs |
+|---|---:|
+| rules | 266 |
+| favored-class | 3 |
+| archetype-summary | 209 |
+| role-flavor | 22 |
+| tradition | 20 |
+
+| Page with missing rules paragraphs | Category | Paragraphs |
+|---|---|---:|
+| `mountebank` | class | 21 |
+| `faction` | sphere | 20 |
+| `divine-talents` | rules | 18 |
+| `kingking` | class | 15 |
+| `divination` | sphere | 14 |
+| `blacksmith` | class | 11 |
+| `envoy` | class | 11 |
+| `dragoon-class` | class | 7 |
+| `advisor` | class | 6 |
+| `commander` | class | 6 |
+| `gizmo-feats` | feats | 6 |
+| `hedgewitch` | class | 6 |
+| `incanter` | class | 5 |
+| `raveler-class` | class | 5 |
+| `artifice` | sphere | 4 |
+| `bravo` | class | 4 |
+| `conduit` | class | 4 |
+| `courser` | class | 4 |
+| `fey-adept` | class | 4 |
+| `leadership` | sphere | 4 |
+| `technician` | class | 4 |
+| `thaumaturge` | class | 4 |
+| `champion-feats` | feats | 3 |
+| `damnation-feats` | feats | 3 |
+| `death` | sphere | 3 |
+| `elementalist` | class | 3 |
+| `fate` | sphere | 3 |
+| `old-divination` | sphere | 3 |
+| `prodigy` | class | 3 |
+| `shifter` | class | 3 |
+| `striker` | class | 3 |
+| `alchemy` | sphere | 2 |
+| `armorist` | class | 2 |
+| `conscript` | class | 2 |
+| `crimson-dancer` | class | 2 |
+| `dissident` | class | 2 |
+| `drawback-feats` | feats | 2 |
+| `eliciter` | class | 2 |
+| `enhancement` | sphere | 2 |
+| `general-feats` | feats | 2 |
+| `herbalism` | sphere | 2 |
+| `metamagic-feats` | feats | 2 |
+| `practitioner-feats` | feats | 2 |
+| `reaper` | class | 2 |
+| `scholar` | class | 2 |
+| `survivalism` | sphere | 2 |
+| `agent` | class | 1 |
+| `alteration` | sphere | 1 |
+| `aristeia-feats` | feats | 1 |
+| `armiger` | class | 1 |
+| `ascendant-vanguard` | prestige-class | 1 |
+| `body-control` | sphere | 1 |
+| `brute` | sphere | 1 |
+| `card-and-deck-feats` | feats | 1 |
+| `creation` | sphere | 1 |
+| `dual-sphere-feats` | feats | 1 |
+| `illusion` | sphere | 1 |
+| `inventioneering` | rules | 1 |
+| `nature` | sphere | 1 |
+| `necros` | class | 1 |
+| `protection` | sphere | 1 |
+| `sentinel` | class | 1 |
+| `soul-weaver` | class | 1 |
+| `spellhacking` | sphere | 1 |
+| `sphere-focused-feats` | feats | 1 |
+| `squadron-feats` | feats | 1 |
+| `subterfuge` | sphere | 1 |
+| `technomancy` | sphere | 1 |
+| `theurge-feats` | feats | 1 |
+| `vocation` | sphere | 1 |
+| `wild-magic` | rules | 1 |
+| `wraith` | class | 1 |
+
+## Editions Without an Entry
+
+A page tab for one book defines these names, but only the other book has an entry. The text can differ between the two books.
+
+| Page | Book without an entry | Name | Entry exists in |
+|---|---|---|---|
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Compound Hacking [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Lingering Sprite [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Slicer’s Strike [strike] [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Sprite Sustenance [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Broadcast (program) [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Glitch Manipulation (program) [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Relic Manipulation [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Machine Gremlin [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Outmoded Encroachment [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Relic Wielder [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Volatile Sprites [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Heavy Weapon Training (Discipline) | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Hard-Wired Sprite (Champion) [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Sacrosanct Firewall (Dual Sphere) [ACS:SLB] | `arcforge-players-compendium` |
+| `technomancy` | `arcforge-campaign-setting-spheres-of-influence` | Sprite Targeting | `arcforge-players-compendium` |
+
+## Alternate Book Versions Not Ported
+
+| Page | Book tab | Share of its text in the wiki |
+|---|---|---:|
+| `bladeshaper` | Gleam of Eternity | 0.8 |
+| `mekanikos` | Gleam of Eternity | 0.85 |
+| `stellar-shadow` | Gleam of Eternity | 0.81 |
+
 ## Remaining Actionable Queues
 
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
-| **P0: Core Sphere Parity Fixes** | 8 | 13 | `artifice`, `herbalism`, `survivalism`, `open-hand`, `scout`, `shield`, +2 more |
-| **P0: Power Class-Feature Collisions & Gaps** | 12 | 206 | `armorist`, `elementalist`, `eliciter`, `fey-adept`, `hedgewitch`, `incanter`, +6 more |
-| **P1: Might, Guile & Champions Classes & Traits** | 29 | 1,088 | `crimson-dancer`, `dissident`, `dragoon-class`, `mountebank`, `necros`, `prodigy`, +23 more |
-| **P1: Partial & Missing Feat Categories** | 11 | 33 | `reliance`, `playpiece-feats`, `chance-feats`, `combat-feats`, `counterspell-feats`, `damnation-feats`, +5 more |
-| **P1: Traditions, Oaths, Traits & Virtues** | 1 | 1 | `oaths` |
-| **P2: Core Rules & Subsystems** | 0 | 0 | Cleared |
-| **P2: Spheres Class Archetypes** | 69 | 386 | `antiquarian`, `awakener`, `back-alley-grifter`, `dreadlord`, `marshal-controller`, `martial-raveler`, +63 more |
-| **P2: PF1e Carrier Archetypes** | 103 | 902 | `arcane-void`, `arcforge-projectionist`, `avowed`, `bioengineer`, `bladeshaper`, `champion-medium`, +97 more |
-| **P2: Prestige Classes** | 11 | 71 | `sphere-sentinel`, `superintelligence`, `waking-sleeper`, `sphere-demoniac`, `sphere-diabolist`, `sphere-feysworn`, +5 more |
-| **P3: Items, Races, FCBs, Class Options & Bestiary** | 11 | 81 | `operative-gear`, `silvermind`, `alchemist-discoveries`, `investigator-talents`, `sphere-bestiary`, `sphere-oracle`, +5 more |
-| **P3: 3PP & Variant Spheres** | 3 | 160 | `tech`, `technomancy`, `veilweaving` |
+| **P0: Core Sphere Parity Fixes** | 13 | 31 | `artifice`, `herbalism`, `alchemy`, `barroom`, `dark`, `death`, +7 more |
+| **P0: Power Class-Feature Collisions & Gaps** | 2 | 2 | `soul-weaver`, `thaumaturge` |
+| **P1: Might, Guile & Champions Classes & Traits** | 18 | 60 | `crimson-dancer`, `dissident`, `dragoon-class`, `prodigy`, `raveler-class`, `reaper`, +12 more |
+| **P1: Partial & Missing Feat Categories** | 2 | 3 | `reliance`, `metamagic-feats` |
+| **P1: Traditions, Oaths, Traits & Virtues** | 0 | 0 | Cleared |
+| **P2: Core Rules & Subsystems** | 3 | 7 | `divine-talents`, `mythic-spheres-3`, `using-spheres-of-guile` |
+| **P2: Spheres Class Archetypes** | 0 | 0 | Cleared |
+| **P2: PF1e Carrier Archetypes** | 3 | 5 | `masterwork-chronicler`, `stellar-echo`, `martial-beast` |
+| **P2: Prestige Classes** | 3 | 4 | `superintelligence`, `waking-sleeper`, `tempestarii` |
+| **P3: Items, Races, FCBs, Class Options & Bestiary** | 1 | 1 | `sphere-bestiary` |
+| **P3: 3PP & Variant Spheres** | 1 | 9 | `technomancy` |
 | **P4: Sample Character Builds** | 0 | 0 | Cleared |
 
 ## Parked Roadmap Items
 
-These two roadmap tracks are intentionally parked outside Phase 3 and tracked in `SPEC.md`:
+These two roadmap tracks are intentionally parked and tracked in `SPEC.md`:
 
 1. **`#169` — Interactive Build Browser & User Build Uploads (`SPEC.md` T136):** Parked. All 22 Wikidot example builds now ship as static community articles in `spheres-of-power-wiki` under the `Example Builds` topic filter on `/pages/` while respecting `pub:spheres-of-power-wiki-community` publisher visibility in `/preferences/`.
 2. **`#170` — Partner Mini-Wikis for Staged Sibling Archives (`SPEC.md` T137, V92/V94):** Parked. All 9 non-Spheres sibling archives are staged under `STAGED_SYSTEMS` in `src/content/` so no archive material is lost, while primary Spheres routes and Pagefind search remain strictly Spheres-only per SPEC V92/V94.
