@@ -73,6 +73,36 @@ describe("classifyArticleTopic", () => {
       ),
     ).toBe("other");
   });
+
+  it("classifies all 22 community example-build articles under example-builds", () => {
+    const exampleBuildIds = [
+      "assassin-sample-character",
+      "the-bear-caller",
+      "the-blaster",
+      "the-classic-mage",
+      "the-culinary-specialist",
+      "the-edgewitch",
+      "the-green-witch",
+      "the-ice-knight",
+      "the-macgyver",
+      "the-master-of-illusions",
+      "the-master-of-many-forms",
+      "the-master-thief",
+      "the-merry-rider",
+      "the-mind-mage",
+      "the-mountain",
+      "the-shy-librarian",
+      "the-sniper",
+      "the-unbreakable",
+      "the-veterinarian",
+      "the-walking-hill",
+      "the-wandering-sage",
+      "the-waterlord",
+    ];
+    for (const id of exampleBuildIds) {
+      expect(classifyArticleTopic(id)).toBe("example-builds");
+    }
+  });
 });
 
 describe("buildPagesIndex", () => {
@@ -277,6 +307,71 @@ describe("buildPagesIndex", () => {
 
     for (const entry of result.entries) {
       expect(entry.bookTitle).toBe("");
+    }
+  });
+
+  it("groups example builds under Example Builds per system with community publisher provenance", () => {
+    const bookMetaMap = new Map<string, BookMeta>([
+      [
+        "spheres-of-power-wiki",
+        {
+          slug: "spheres-of-power-wiki",
+          title: "Spheres of Power Wiki",
+          publisher: "Spheres of Power Wiki (Community)",
+          publishedDate: "1970-01-01",
+          edition: "original",
+        },
+      ],
+    ]);
+
+    const articleMap = new Map<string, ArticleEntry>([
+      [
+        "power:the-classic-mage",
+        makeArticle(
+          "the-classic-mage",
+          "power",
+          "The Classic Mage",
+          "spheres-of-power-wiki",
+        ),
+      ],
+      [
+        "might:the-sniper",
+        makeArticle(
+          "the-sniper",
+          "might",
+          "The Sniper",
+          "spheres-of-power-wiki",
+        ),
+      ],
+      [
+        "champions:assassin-sample-character",
+        makeArticle(
+          "assassin-sample-character",
+          "champions",
+          "The Assassin (Sample Character)",
+          "spheres-of-power-wiki",
+        ),
+      ],
+    ]);
+
+    const result = buildPagesIndex({
+      articleMap,
+      classMap: new Map(),
+      bookMetaMap,
+    });
+
+    expect(result.activeTopics).toEqual([
+      { id: "example-builds", label: "Example Builds" },
+    ]);
+
+    for (const system of ["power", "might", "champions"]) {
+      const section = result.sections.find((s) => s.id === system);
+      const group = section?.topics.find((t) => t.topicId === "example-builds");
+      expect(group?.label).toBe("Example Builds");
+      expect(group?.entries).toHaveLength(1);
+      expect(group?.entries[0]?.provenance).toContain(
+        "pub:spheres-of-power-wiki-community",
+      );
     }
   });
 });
