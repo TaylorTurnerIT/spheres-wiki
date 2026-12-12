@@ -23,14 +23,14 @@
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 44,
-      "ported": 665
+      "partial": 42,
+      "ported": 667
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 44,
-      "ported": 665
+      "partial": 42,
+      "ported": 667
     },
     "pages_by_system": {
       "champions": 136,
@@ -44,13 +44,13 @@
     },
     "pages_by_system_status": {
       "champions": {
-        "partial": 5,
-        "ported": 131
+        "partial": 4,
+        "ported": 132
       },
       "guile": {
         "out-of-scope": 1,
-        "partial": 7,
-        "ported": 68
+        "partial": 6,
+        "ported": 69
       },
       "meta": {
         "meta": 31
@@ -174,8 +174,8 @@
       },
       "class": {
         "out-of-scope": 1,
-        "partial": 11,
-        "ported": 31
+        "partial": 9,
+        "ported": 33
       },
       "class-options": {
         "ported": 27
@@ -240,27 +240,27 @@
     "items_by_status": {
       "missing": 34,
       "out-of-scope": 472,
-      "partial": 58,
-      "ported": 19496,
+      "partial": 53,
+      "ported": 19501,
       "unverified": 7
     },
     "items_by_system_status": {
       "champions": {
         "missing": 1,
-        "partial": 4,
-        "ported": 2396
+        "partial": 3,
+        "ported": 2397
       },
       "guile": {
         "missing": 8,
         "out-of-scope": 39,
-        "partial": 8,
-        "ported": 2743
+        "partial": 7,
+        "ported": 2744
       },
       "might": {
         "missing": 5,
         "out-of-scope": 93,
-        "partial": 11,
-        "ported": 3852,
+        "partial": 10,
+        "ported": 3853,
         "unverified": 4
       },
       "multi": {
@@ -277,8 +277,8 @@
       "power": {
         "missing": 15,
         "out-of-scope": 1,
-        "partial": 35,
-        "ported": 7899,
+        "partial": 33,
+        "ported": 7901,
         "unverified": 2
       }
     },
@@ -305,13 +305,12 @@
       },
       "class-feature": {
         "out-of-scope": 102,
-        "partial": 4,
-        "ported": 772
+        "partial": 2,
+        "ported": 774
       },
       "class-trait": {
         "out-of-scope": 5,
-        "partial": 1,
-        "ported": 2071
+        "ported": 2072
       },
       "creature": {
         "out-of-scope": 1,
@@ -380,8 +379,8 @@
       "talent": {
         "missing": 1,
         "out-of-scope": 1,
-        "partial": 19,
-        "ported": 4047
+        "partial": 17,
+        "ported": 4049
       },
       "technique": {
         "ported": 9
@@ -899,10 +898,10 @@
           "Ultimate Spheres of Power"
         ],
         "items_total": 116,
-        "items_ported": 114,
-        "items_partial": 2,
+        "items_ported": 115,
+        "items_partial": 1,
         "items_missing": 0,
-        "notes": "Reconciled against src/content/: 114/116 extracted item(s) ported (0 missing, 2 partial)."
+        "notes": "Reconciled against src/content/: 115/116 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "protection",
@@ -931,10 +930,10 @@
           "Ultimate Spheres of Power"
         ],
         "items_total": 121,
-        "items_ported": 119,
-        "items_partial": 2,
+        "items_ported": 120,
+        "items_partial": 1,
         "items_missing": 0,
-        "notes": "Reconciled against src/content/: 119/121 extracted item(s) ported (0 missing, 2 partial)."
+        "notes": "Reconciled against src/content/: 120/121 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "trap",
@@ -1100,28 +1099,6 @@
         "notes": "Reconciled against src/content/: 146/147 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
-        "slug": "troubadour",
-        "title": "Troubadour",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Champions of the Spheres",
-          "Legends of the Spheres",
-          "Diamond Spheres: Hustle & Bustle",
-          "Baron's Secluded Library",
-          "Expanded Options 3",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 58,
-        "items_ported": 57,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 57/58 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
         "slug": "advisor",
         "title": "Advisor",
         "system": "guile",
@@ -1138,26 +1115,6 @@
         "items_partial": 1,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 62/63 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "envoy",
-        "title": "Envoy",
-        "system": "guile",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Guile",
-          "Diamond Spheres: Harmony & Discord",
-          "Diamond Spheres: Thaumic Potential",
-          "Diamond Spheres: Hustle & Bustle",
-          "Legends of the Spheres"
-        ],
-        "items_total": 125,
-        "items_ported": 124,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 124/125 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "sentinel",
@@ -1210,10 +1167,10 @@
           "Treasures of the Spheres: Weapons and Tools"
         ],
         "items_total": 188,
-        "items_ported": 186,
-        "items_partial": 1,
+        "items_ported": 187,
+        "items_partial": 0,
         "items_missing": 1,
-        "notes": "Reconciled against src/content/: 186/188 extracted item(s) ported (1 missing, 1 partial)."
+        "notes": "Reconciled against src/content/: 187/188 extracted item(s) ported (1 missing)."
       }
     ],
     "p1_feats_partial_and_missing": [
@@ -78046,7 +78003,7 @@
         "Diamond Spheres: Hustle & Bustle",
         "Legends of the Spheres"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -78127,7 +78084,7 @@
         "src/content/spheres-of-guile/guile/class-features/envoy/envoy-wordless-disparagement.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/archetype-features/envoy-alternate-class-features/inspiriting-words.md"
       ],
-      "notes": "Reconciled against src/content/: 124/125 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 125/125 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Envoy",
@@ -78334,10 +78291,8 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Diamond Spheres: Thaumic Potential",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-guile/guile/class-features/envoy/envoy-envoy-fortes.md",
-          "matched_path": "src/content/spheres-of-guile/guile/class-features/envoy/envoy-envoy-fortes.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/class-features/envoy/envoy-envoy-fortes.md"
         },
         {
           "name": "Forte: Allure",
@@ -117184,7 +117139,7 @@
         "src/content/jesters-handbook/power/spheres/mana/talents/whats-yours-is-ours.md",
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-mana.md"
       ],
-      "notes": "Reconciled against src/content/: 114/116 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 115/116 extracted item(s) ported (0 missing, 1 partial).",
       "items": [
         {
           "name": "Mana",
@@ -117237,10 +117192,8 @@
           "kind": "talent",
           "section": "Manipulation/Amp",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/mana/talents/manipulation.md",
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/mana/talents/manipulation.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/mana/talents/manipulation.md"
         },
         {
           "name": "Shuffle (manipulation)",
@@ -170745,7 +170698,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/war/warning-sign.md",
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-protection.md"
       ],
-      "notes": "Reconciled against src/content/: 119/121 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 120/121 extracted item(s) ported (0 missing, 1 partial).",
       "items": [
         {
           "name": "Protection",
@@ -170780,10 +170733,8 @@
           "kind": "talent",
           "section": "Ward",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/ward.md",
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/ward.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/ward.md"
         },
         {
           "name": "Barrier",
@@ -210787,7 +210738,7 @@
         "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/tinkers-manual.md",
         "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/marvelous-item/trapspotter.md"
       ],
-      "notes": "Reconciled against src/content/: 186/188 extracted item(s) ported (1 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 187/188 extracted item(s) ported (1 missing).",
       "items": [
         {
           "name": "Technician",
@@ -211844,10 +211795,8 @@
           "kind": "class-feature",
           "section": "Inventions",
           "source_book": "Spheres of Might",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-might/might/class-features/technician/technician-improved-goggles.md",
-          "matched_path": "src/content/spheres-of-might/might/class-features/technician/technician-improved-goggles.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/class-features/technician/technician-improved-goggles.md"
         },
         {
           "name": "Microscope Lens",
@@ -225465,7 +225414,7 @@
         "Expanded Spheres: Baron's Lost Apocrypha",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -225528,7 +225477,7 @@
         "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-versatile-performance.md",
         "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-work-the-crowd.md"
       ],
-      "notes": "Reconciled against src/content/: 57/58 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 58/58 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Troubadour",
@@ -226004,10 +225953,8 @@
           "kind": "class-trait",
           "section": "Tropes",
           "source_book": "Champions of the Spheres",
-          "status": "partial",
-          "repo_path": "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-trope-monster.md",
-          "matched_path": "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-trope-monster.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-trope-monster.md"
         },
         {
           "name": "Trope: Mysterious Protector",

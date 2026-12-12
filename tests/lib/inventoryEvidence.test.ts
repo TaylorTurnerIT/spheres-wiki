@@ -519,6 +519,21 @@ describe("reconciliation with the archive", () => {
     expect(lost(changed)).toBe(true);
   });
 
+  it("does not charge a nested entry's text to the entry above it", () => {
+    const nested =
+      "This nested improvement lets the wearer see through one inch of solid material for each level gained.";
+    const parsed = parseSourcePage(
+      `++ Rage\n${RAGE}\n++++ Improvement\n${nested}\n`,
+    );
+    const lost = losesRulesText(
+      findSourceBlocks(parsed, { name: "Rage" }),
+      "Rage",
+      buildWordRunSet([normalizeText(RAGE)], 8),
+    );
+
+    expect(lost).toBe(false);
+  });
+
   it("ends a section block before its talent types heading", () => {
     const parsed = parseSourcePage(
       `++ Rally\n${RAGE}\n+++ War Talent Types\n${CALM}\n`,
