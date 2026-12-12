@@ -10,8 +10,10 @@ import { editionKey, findEditionGaps } from "./inventory-editions.mjs";
 import {
   ALTERNATE_VERSION_TABS,
   alternateVersionText,
+  CHUNK_WORDS,
   findSourceBlocks,
   itemNameKeys,
+  losesRulesText,
   normalizeText,
   PRESENT_COVERAGE,
   parseSourcePage,
@@ -101,11 +103,12 @@ export function pageTextGaps(page, context) {
 }
 
 /** Every word run of every content file, built on first use. */
-function lazyWordRuns(index, readDocument) {
+function lazyWordRuns(index, readDocument, size) {
   let runs = null;
   return () => {
     runs ??= buildWordRunSet(
       [...index.byRelRepo.keys()].map((relRepo) => readDocument(relRepo).words),
+      size,
     );
     return runs;
   };
@@ -165,6 +168,7 @@ export function createEvidenceContext(index, { repoRoot, archiveDir }) {
     readDocument,
     readSource,
     wordRuns: lazyWordRuns(index, readDocument),
+    chunkRuns: lazyWordRuns(index, readDocument, CHUNK_WORDS),
     namesByBook,
     books: bookTitles(namesByBook.keys(), repoRoot),
   };
@@ -391,6 +395,28 @@ export function applySourceEvidence(page, repoPaths, context) {
     if (result.verdict === "unlocated")
       weighUnlocated(page, item, docs, context);
     else applyVerdict(item, result);
+  }
+}
+
+/**
+ * A name match proves that an entry exists, not that its text is complete. It
+ * is `partial` when a rules paragraph of the item is in no content file.
+ * Casting traditions are structured data, so their wording is not judged.
+ */
+export function checkNameMatches(page, context) {
+  if (page.category === "traditions") return;
+  const matched = (page.items ?? []).filter(
+    (item) => item.status === "ported" && !item.evidence && item.repo_path,
+  );
+  if (matched.length === 0) return;
+  const parsed = parseSourcePage(context.readSource(page.file));
+  for (const item of matched) {
+    const blocks = findSourceBlocks(parsed, item);
+    const name = String(item.name ?? item.id);
+    if (!losesRulesText(blocks, name, context.chunkRuns())) continue;
+    keepNameMatch(item);
+    item.status = "partial";
+    item.evidence = TEXT_EVIDENCE;
   }
 }
 

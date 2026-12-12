@@ -9,6 +9,7 @@ import {
 import {
   alternateVersionText,
   findSourceBlocks,
+  losesRulesText,
   normalizeText,
   parseSourcePage,
   titleKeys,
@@ -451,6 +452,53 @@ describe("reconciliation with the archive", () => {
       .pages[0].items;
 
     expect(item.status).toBe("missing");
+  });
+
+  it("reports a name match that lacks a rules paragraph as partial", () => {
+    const talent = "book/power/spheres/fate/talents";
+    writeFiles(root, {
+      [`src/content/${talent}/frenzy.md`]: `---\nid: frenzy\nname: Frenzy\n---\n${RAGE}\n`,
+      "archive/fate.txt": `++++ Frenzy\n${RAGE}\nThe fury also lets you reroll one failed save against fear before the current round comes to an end.\n`,
+    });
+    const inventory = structuredClone(INVENTORY);
+    inventory.pages[0].file = "fate.txt";
+    inventory.pages[0].slug = "fate";
+    inventory.pages[0].system = "power";
+    inventory.pages[0].items = [
+      { name: "Frenzy", id: "frenzy", section: "Talents", status: "ported" },
+    ];
+    const first = reconcileInventoryData(inventory, contentDir, { archiveDir });
+    const [item] = first.pages[0].items;
+
+    expect([item.status, item.repo_path]).toEqual([
+      "partial",
+      `src/content/${talent}/frenzy.md`,
+    ]);
+    expect(
+      reconcileInventoryData(first, contentDir, { archiveDir }).pages,
+    ).toEqual(first.pages);
+  });
+
+  it("does not let another version's text prove a revised entry", () => {
+    const revised =
+      "The revised fury also works against every technological effect that would daze or stun you this round.";
+    const parsed = parseSourcePage(
+      `+++ Rage\n${RAGE}\n+++ Rage (Revised)\n${RAGE}\n${revised}\n`,
+    );
+    const runs = buildWordRunSet([normalizeText(RAGE)], 8);
+    const lost = (name: string) =>
+      losesRulesText(findSourceBlocks(parsed, { name }), name, runs);
+
+    expect([lost("Rage"), lost("Rage (Revised)")]).toEqual([false, true]);
+  });
+
+  it("refuses to reconcile for writing without the archive", () => {
+    expect(() =>
+      reconcileInventoryData(INVENTORY, contentDir, {
+        archiveDir: path.join(root, "no-such-dir"),
+        requireArchive: true,
+      }),
+    ).toThrow(/nothing is written/);
   });
 
   it("skips source evidence when the archive is absent", () => {

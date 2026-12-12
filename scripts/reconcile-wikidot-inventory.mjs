@@ -18,6 +18,7 @@ import { inferFromPath, STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 import {
   applySourceEvidence,
+  checkNameMatches,
   createEvidenceContext,
   missingAlternateVersions,
   ownerSlugs,
@@ -992,6 +993,7 @@ function resetEvidence(page) {
     if (item.matched_path) {
       item.status = "ported";
       item.repo_path = item.matched_path;
+      delete item.excluded_status;
     } else if (item.evidence) {
       item.status = "missing";
       item.repo_path = null;
@@ -1036,6 +1038,7 @@ function reconcilePageItems(page, index, context) {
   }
   if (context) {
     settleEvidence(page, collectedPaths, context);
+    checkNameMatches(page, context);
     markOtherEditions(page.items, pageEditionGaps(page, context));
   }
   addItemPaths(page, collectedPaths);
@@ -1509,8 +1512,13 @@ function buildUpdatedMeta(prevMeta, totalFiles) {
 }
 
 /** Reconcile the inventory JSON object in-memory against `src/content/`. */
-function openEvidenceContext(index, contentDir, archiveDir) {
-  if (!archiveDir || !fs.existsSync(archiveDir)) return null;
+function openEvidenceContext(index, contentDir, archiveDir, required) {
+  if (!archiveDir || !fs.existsSync(archiveDir)) {
+    if (!required) return null;
+    throw new Error(
+      `Archive not found at ${archiveDir}: nothing is written. Pass --archive <pages dir>.`,
+    );
+  }
   const repoRoot = path.resolve(contentDir, "../..");
   return createEvidenceContext(index, { repoRoot, archiveDir });
 }
@@ -1575,21 +1583,33 @@ function collectEditionGaps(pages, context) {
  * A hub page repeats entries of other pages, and an out-of-scope page is not
  * Spheres content. Their items are listed, but they are not open work.
  */
-function closeExcludedItems(page) {
+function closeExcludedItems(page, excluded = () => true) {
   for (const item of page.items ?? []) {
     if (item.status !== "missing" && item.status !== "partial") continue;
+    if (!excluded(item)) continue;
     item.excluded_status = item.status;
     item.status = "out-of-scope";
   }
 }
 
+/** These items only send the reader to another page, so they hold no rules. */
+const POINTER_ITEMS = new Set([
+  "alchemy:note-crafting-alchemical-items",
+  "metamagic-feats:metamagic-apparatuses",
+]);
+
 export function reconcileInventoryData(
   prevInventory,
   contentDir = CONTENT_DIR,
-  { archiveDir } = {},
+  { archiveDir, requireArchive = false } = {},
 ) {
   const index = buildContentIndex(contentDir);
-  const context = openEvidenceContext(index, contentDir, archiveDir);
+  const context = openEvidenceContext(
+    index,
+    contentDir,
+    archiveDir,
+    requireArchive,
+  );
   const inv = structuredClone(prevInventory);
 
   for (const page of inv.pages) {
@@ -1601,6 +1621,9 @@ export function reconcileInventoryData(
     const prevStatus = page.status;
     const repoPaths = reconcilePageItems(page, index, context);
     page.repo_paths = repoPaths;
+    closeExcludedItems(page, (item) =>
+      POINTER_ITEMS.has(`${page.slug}:${item.id}`),
+    );
     page.status = derivePageStatus(page, repoPaths);
     updatePortedPageNotes(page, prevStatus, page.status);
   }
@@ -1636,22 +1659,17 @@ function main() {
       archive: { type: "string", default: DEFAULT_ARCHIVE_DIR },
     },
   });
-  const hasArchive = fs.existsSync(values.archive);
-  if (!hasArchive) {
-    console.warn(
-      `Archive not found at ${values.archive}: source-text evidence skipped and nothing is written. Pass --archive <pages dir>.`,
-    );
-  }
-
+  const write = values.write && !values["dry-run"];
   const prev = JSON.parse(fs.readFileSync(INVENTORY_JSON_PATH, "utf8"));
   const next = reconcileInventoryData(prev, CONTENT_DIR, {
     archiveDir: values.archive,
+    requireArchive: write,
   });
   const markdown = renderInventoryMarkdown(next);
 
   console.log(formatReconcileSummary(next));
 
-  if (values.write && !values["dry-run"] && hasArchive) {
+  if (write) {
     fs.writeFileSync(
       INVENTORY_JSON_PATH,
       `${JSON.stringify(next, null, 2)}\n`,

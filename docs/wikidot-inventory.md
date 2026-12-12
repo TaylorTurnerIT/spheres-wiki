@@ -8,9 +8,9 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|
-| **All archive pages** | 687 | 22 | 0 | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 687 | 22 | 0 | 51 | **760** |
-| **Extracted Spheres items** | 19,533 | 21 | 36 | 470 | **20,067** |
+| **All archive pages** | 677 | 32 | 0 | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 677 | 32 | 0 | 51 | **760** |
+| **Extracted Spheres items** | 19,517 | 37 | 34 | 472 | **20,067** |
 
 ### How an Item Gets Its Status
 
@@ -24,10 +24,10 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
-| Spheres of Power (`power`) | 297 | 7 | 0 | 1 | 0 | **305** |
-| Spheres of Might (`might`) | 128 | 7 | 0 | 1 | 1 | **137** |
-| Spheres of Guile (`guile`) | 71 | 4 | 0 | 0 | 1 | **76** |
-| Champions of the Spheres (`champions`) | 134 | 2 | 0 | 0 | 0 | **136** |
+| Spheres of Power (`power`) | 291 | 13 | 0 | 1 | 0 | **305** |
+| Spheres of Might (`might`) | 127 | 8 | 0 | 1 | 1 | **137** |
+| Spheres of Guile (`guile`) | 69 | 6 | 0 | 0 | 1 | **76** |
+| Champions of the Spheres (`champions`) | 133 | 3 | 0 | 0 | 0 | **136** |
 | PF1e Carrier / Non-Sphere (`pf1e`) | 18 | 0 | 0 | 0 | 0 | **18** |
 | Multi-System Spheres (`multi`) | 39 | 2 | 0 | 0 | 0 | **41** |
 | Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
@@ -37,12 +37,12 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| `sphere` | 63 | 12 | 0 | 0 | 0 | **75** |
-| `class` | 38 | 4 | 0 | 0 | 1 | **43** |
+| `sphere` | 58 | 17 | 0 | 0 | 0 | **75** |
+| `class` | 36 | 6 | 0 | 0 | 1 | **43** |
 | `class-subpage` | 2 | 0 | 0 | 0 | 1 | **3** |
 | `archetype` | 391 | 3 | 0 | 0 | 0 | **394** |
 | `prestige-class` | 15 | 0 | 0 | 0 | 1 | **16** |
-| `feats` | 33 | 1 | 0 | 0 | 0 | **34** |
+| `feats` | 30 | 4 | 0 | 0 | 0 | **34** |
 | `traditions` | 7 | 0 | 0 | 0 | 0 | **7** |
 | `oaths` | 1 | 0 | 0 | 0 | 0 | **1** |
 | `rules` | 41 | 2 | 0 | 0 | 1 | **44** |
@@ -106,11 +106,11 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 
 | Category | Open Items | Favored Class Bonuses | Other | Pages | Pages (open items) |
 |---|---:|---:|---:|---:|---|
-| sphere | 41 | 0 | 41 | 12 | alchemy (1), artifice (3), dark (3), death (1), enhancement (10), faction (4), fate (1), herbalism (3), leadership (2), technomancy (9), trap (2), vocation (2) |
+| sphere | 50 | 0 | 50 | 17 | artifice (3), brute (1), creation (1), dark (3), death (2), divination (1), enhancement (10), faction (5), fate (2), herbalism (3), lancer (1), leadership (2), protection (1), technomancy (11), trap (2), vocation (1), war (1) |
+| class | 6 | 3 | 3 | 6 | advisor (1), envoy (1), sentinel (1), soul-weaver (1), striker (1), technician (1) |
 | rules | 6 | 0 | 6 | 2 | divine-talents (5), mythic-spheres-3 (1) |
 | archetype | 5 | 0 | 5 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (3) |
-| class | 4 | 3 | 1 | 4 | sentinel (1), soul-weaver (1), striker (1), technician (1) |
-| feats | 1 | 0 | 1 | 1 | metamagic-feats (1) |
+| feats | 4 | 0 | 4 | 4 | champion-feats (1), drawback-feats (1), general-feats (1), squadron-feats (1) |
 
 ## Missing Source Paragraphs
 
@@ -118,7 +118,7 @@ These source paragraphs are in no content file, also where the page or item is `
 
 | Kind | Paragraphs |
 |---|---:|
-| rules | 144 |
+| rules | 143 |
 | favored-class | 3 |
 | archetype-summary | 190 |
 | role-flavor | 22 |
@@ -170,7 +170,6 @@ These source paragraphs are in no content file, also where the page or item is `
 | `technomancy` | sphere | 1 |
 | `thaumaturge` | class | 1 |
 | `theurge-feats` | feats | 1 |
-| `vocation` | sphere | 1 |
 
 ## Editions Without an Entry
 
@@ -218,7 +217,7 @@ The archive has no block under the name of each item, and the files of its page 
 
 ## Items on Excluded Pages
 
-These items are on hub (`meta`) pages, which repeat other pages, or on pages outside Spheres scope. They are not counted as open work. The last column is the status before exclusion.
+These items are on hub (`meta`) pages, which repeat other pages, on pages outside Spheres scope, or only send the reader to another page. They are not counted as open work. The last column is the status before exclusion.
 
 | Page | Item | Page status | Was |
 |---|---|---|---|
@@ -232,6 +231,8 @@ These items are on hub (`meta`) pages, which repeat other pages, or on pages out
 | `akashic-feats` | Sphereshaper's Talent | out-of-scope | missing |
 | `akashic-feats` | Veilcaster's Restoration | out-of-scope | missing |
 | `akashic-feats` | Wildform Chakra | out-of-scope | missing |
+| `alchemy` | Note: Crafting Alchemical Items | ported | missing |
+| `metamagic-feats` | Metamagic Apparatuses | ported | missing |
 | `sutra-magic` | House Rules: Converting Sutra Magic to Spheres of Power | out-of-scope | missing |
 | `ultimate-engineering` | Using Spheres of Might | meta | missing |
 | `ultimate-engineering` | Tinker | meta | missing |
@@ -243,17 +244,17 @@ These items are on hub (`meta`) pages, which repeat other pages, or on pages out
 
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
-| **P0: Core Sphere Parity Fixes** | 11 | 32 | `artifice`, `herbalism`, `alchemy`, `dark`, `death`, `enhancement`, +5 more |
+| **P0: Core Sphere Parity Fixes** | 16 | 39 | `artifice`, `herbalism`, `brute`, `creation`, `dark`, `death`, +10 more |
 | **P0: Power Class-Feature Collisions & Gaps** | 1 | 1 | `soul-weaver` |
-| **P1: Might, Guile & Champions Classes & Traits** | 3 | 3 | `sentinel`, `striker`, `technician` |
-| **P1: Partial & Missing Feat Categories** | 1 | 1 | `metamagic-feats` |
+| **P1: Might, Guile & Champions Classes & Traits** | 5 | 5 | `advisor`, `envoy`, `sentinel`, `striker`, `technician` |
+| **P1: Partial & Missing Feat Categories** | 4 | 4 | `general-feats`, `champion-feats`, `drawback-feats`, `squadron-feats` |
 | **P1: Traditions, Oaths, Traits & Virtues** | 0 | 0 | Cleared |
 | **P2: Core Rules & Subsystems** | 2 | 6 | `divine-talents`, `mythic-spheres-3` |
 | **P2: Spheres Class Archetypes** | 0 | 0 | Cleared |
 | **P2: PF1e Carrier Archetypes** | 3 | 5 | `masterwork-chronicler`, `stellar-echo`, `martial-beast` |
 | **P2: Prestige Classes** | 0 | 0 | Cleared |
 | **P3: Items, Races, FCBs, Class Options & Bestiary** | 0 | 0 | Cleared |
-| **P3: 3PP & Variant Spheres** | 1 | 9 | `technomancy` |
+| **P3: 3PP & Variant Spheres** | 1 | 11 | `technomancy` |
 | **P4: Sample Character Builds** | 0 | 0 | Cleared |
 
 ## Parked Roadmap Items
