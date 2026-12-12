@@ -15,6 +15,7 @@ const STAGED_REQUIRED_FIELDS = ["title", "publisher"] as const;
 const COMMUNITY_PUBLISHER_RE = /\(Community\)$/;
 const EPOCH_DATE = "1970-01-01";
 // Price must match $_.__ format (dollar + digits + dot + two digits). PLACEHOLDER is not acceptable.
+const VALID_EDITIONS = new Set(["polished", "ultimate", "original"]);
 const PRICE_RE = /^\$\d+\.\d{2}$/;
 
 const contentDir = path.resolve(__dirname, "../../src/content");
@@ -141,15 +142,11 @@ describe("_book.yaml validation", () => {
     }
   });
 
-  it("optional edition field is either 'ultimate' or 'original'", () => {
+  it("optional edition field is 'polished', 'ultimate' or 'original'", () => {
     const violations: string[] = [];
     for (const book of sourceBooks) {
       const edition = loadBookYaml(book)?.edition;
-      if (
-        edition !== undefined &&
-        edition !== "ultimate" &&
-        edition !== "original"
-      ) {
+      if (edition !== undefined && !VALID_EDITIONS.has(String(edition))) {
         violations.push(`${book}: edition="${String(edition)}"`);
       }
     }

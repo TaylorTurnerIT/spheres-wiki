@@ -829,6 +829,10 @@
     {
       "key": "youxia-handbook:champions:disciplined-casting",
       "sourceDescription": "champion-feats.txt"
+    },
+    {
+      "key": "diamond-polished-spheres-dark-sphere:power:shadow-defender",
+      "sourceDescription": "polished-dark.txt"
     }
   ],
   "combat": [
@@ -1703,6 +1707,14 @@
     {
       "key": "youxia-handbook:might:style-synthesis",
       "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "diamond-polished-spheres-dark-sphere:power:shadow-boxer",
+      "sourceDescription": "polished-dark.txt"
+    },
+    {
+      "key": "diamond-polished-spheres-dark-sphere:power:shadow-defender",
+      "sourceDescription": "polished-dark.txt"
     }
   ],
   "drawback": [
@@ -2305,6 +2317,10 @@
     {
       "key": "ultimate-spheres-of-power:power:wild-casting",
       "sourceDescription": "drawback-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "diamond-polished-spheres-dark-sphere:power:blackened-terrain",
+      "sourceDescription": "polished-dark.txt"
     }
   ],
   "teamwork": [
@@ -2359,6 +2375,10 @@
     {
       "key": "ultimate-spheres-of-power:power:twilight-adept",
       "sourceDescription": "teamwork-feats.txt"
+    },
+    {
+      "key": "diamond-polished-spheres-dark-sphere:power:twilight-adept",
+      "sourceDescription": "polished-dark.txt"
     }
   ],
   "chance": [
