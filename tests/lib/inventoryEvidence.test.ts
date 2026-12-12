@@ -169,6 +169,45 @@ describe("inventory text evidence", () => {
     expect(verdict(source, item, CALM)).toBe("absent");
   });
 
+  it("ignores merged table headers and cover prices", () => {
+    const rows = Array.from({ length: 30 }, (_, i) => `${i + 1} 4 2 7`);
+    const source = [
+      "++++ Rage",
+      "$7.99",
+      RAGE,
+      "||~ Level ||||~ One talent per level for practitioners and casters ||",
+      "||~ ||~ Any ||~ Utility ||~ Total ||",
+      ...rows.map((row) => `|| ${row.split(" ").join(" || ")} ||`),
+    ].join("\n");
+    const table = rows.map((row) => `| ${row.split(" ").join(" | ")} |`);
+    const repo = `## Rage\n${RAGE}\n\n| | Any | Utility | Total |\n${table.join("\n")}`;
+
+    expect(verdict(source, { name: "Rage" }, repo)).toBe("present");
+  });
+
+  it("accepts a collective section that is split into entries", () => {
+    const options = Array.from(
+      { length: 8 },
+      (_, i) =>
+        `Trick ${i} lets you prepare plan number ${i} before the fight begins and reveal it later.`,
+    );
+    const source = [
+      "+++ Master Tricks",
+      "The following tricks require 14th level in the mastermind class.",
+      ...options.flatMap((text, i) => [`++++ Trick ${i} (Sp)`, text]),
+    ].join("\n");
+    const entries = options
+      .toReversed()
+      .map((text, i) => `## Entry ${i}\n\n${text}`);
+
+    expect(
+      verdict(source, { name: "Master Tricks" }, entries.join("\n\n")),
+    ).toBe("present");
+    expect(verdict(source, { name: "Master Tricks" }, entries[0])).not.toBe(
+      "present",
+    );
+  });
+
   it("reads the Gleam of Eternity tab as an alternate version", () => {
     const source = `[[tab Gleam of Eternity]]\n${CALM}\n[[/tab]]\n`;
 
@@ -351,6 +390,20 @@ describe("reconciliation with the archive", () => {
     expect(
       reconcileInventoryData(first, contentDir, { archiveDir }).pages,
     ).toEqual(first.pages);
+  });
+
+  it("counts no open item on a hub or out-of-scope page", () => {
+    const inventory = structuredClone(INVENTORY);
+    inventory.pages[0].status = "meta";
+    const [page] = reconcileInventoryData(inventory, contentDir, {
+      archiveDir,
+    }).pages;
+    const items = page.items as { status: string; excluded_status?: string }[];
+
+    expect(items.map((item) => [item.status, item.excluded_status])).toEqual([
+      ["out-of-scope", "missing"],
+      ["out-of-scope", "missing"],
+    ]);
   });
 
   it("does not accept a casting tradition with another name", () => {

@@ -127,6 +127,28 @@ function unverifiedSection(pages) {
   ];
 }
 
+function excludedSection(pages) {
+  const rows = pages.flatMap((page) =>
+    (page.items ?? [])
+      .filter((item) => item.excluded_status)
+      .map(
+        (item) =>
+          `| \`${page.slug}\` | ${item.name} | ${page.status} | ${item.excluded_status} |`,
+      ),
+  );
+  if (rows.length === 0) return [];
+  return [
+    "## Items on Excluded Pages",
+    "",
+    "These items are on hub (`meta`) pages, which repeat other pages, or on pages outside Spheres scope. They are not counted as open work. The last column is the status before exclusion.",
+    "",
+    "| Page | Item | Page status | Was |",
+    "|---|---|---|---|",
+    ...rows,
+    "",
+  ];
+}
+
 export function renderGapSections(inv) {
   return [
     ...openItemSection(inv.pages),
@@ -134,5 +156,6 @@ export function renderGapSections(inv) {
     ...editionGapSection(inv.edition_gaps),
     ...alternateVersionSection(inv.alternate_versions),
     ...unverifiedSection(inv.pages),
+    ...excludedSection(inv.pages),
   ];
 }
