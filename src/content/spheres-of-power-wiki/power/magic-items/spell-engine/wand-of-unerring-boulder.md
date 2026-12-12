@@ -2,6 +2,7 @@
 id: "wand-of-unerring-boulder"
 name: "Wand of Unerring Boulder"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "9,000 gp"
 priceValue: 9000

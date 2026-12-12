@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard"
 name: "Spheres Archwizard"
+edition: "original"
 subtitle: "High-level arcane spherecaster prestige class"
 tags: ["prestige"]
 isPrestige: true

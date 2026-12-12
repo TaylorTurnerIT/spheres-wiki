@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-archwizardry-ex"
 name: "Archwizardry (Ex)"
+edition: "original"
 level: 10
 tags: []
 ---

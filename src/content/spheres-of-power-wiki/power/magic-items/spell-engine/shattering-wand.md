@@ -2,6 +2,7 @@
 id: "shattering-wand"
 name: "Shattering Wand"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "9,000 gp"
 priceValue: 9000

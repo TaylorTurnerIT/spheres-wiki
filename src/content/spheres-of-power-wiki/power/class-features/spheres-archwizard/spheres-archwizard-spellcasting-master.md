@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-spellcasting-master"
 name: "Spellcasting Master"
+edition: "original"
 level: 2
 tags: []
 ---

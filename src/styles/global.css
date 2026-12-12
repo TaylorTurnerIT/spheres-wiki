@@ -3420,6 +3420,14 @@ a.talent-tag:hover {
   align-self: start;
   min-width: 0;
 }
+/* Preference filters hide flex/grid cards via hidden and data-pref-hidden. */
+[data-pref-hidden="true"],
+.sphere-badge[hidden],
+.class-item[hidden],
+.toc-sub-list a[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: preference filters must override component flex/grid display rules */
+  display: none !important;
+}
 .sphere-badge:hover {
   z-index: 2;
   background: var(--clr-surface);

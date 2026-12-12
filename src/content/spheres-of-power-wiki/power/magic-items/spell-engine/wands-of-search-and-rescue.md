@@ -2,6 +2,7 @@
 id: "wands-of-search-and-rescue"
 name: "Wands of Search and Rescue"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "26,000 gp"
 priceValue: 26000

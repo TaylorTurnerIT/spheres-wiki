@@ -2,6 +2,7 @@
 id: "talisman-of-the-ancestors-will"
 name: "Talisman of the Ancestor's Will"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "16,000 gp"
 priceValue: 16000

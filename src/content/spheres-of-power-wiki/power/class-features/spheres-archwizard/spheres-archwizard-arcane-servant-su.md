@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-arcane-servant-su"
 name: "Arcane Servant (Su)"
+edition: "original"
 level: 2
 tags: []
 ---
