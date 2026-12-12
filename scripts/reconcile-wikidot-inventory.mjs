@@ -2,7 +2,8 @@
 /**
  * Deterministic reconciler for `docs/wikidot-inventory.json` and `docs/wikidot-inventory.md`.
  * Scans `src/content/`, reconciles every in-scope archive page and item against actual
- * Markdown files, recomputes summary rollups and actionable queues, and regenerates
+ * Markdown files with system and parent-owner context checks, validates inherited paths
+ * against disk, recomputes summary rollups and actionable queues, and regenerates
  * `docs/wikidot-inventory.md` with parked roadmap documentation (#169/#170).
  *
  * Usage:
@@ -22,6 +23,8 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const CONTENT_DIR = path.join(REPO_ROOT, "src/content");
 const INVENTORY_JSON_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.json");
 const INVENTORY_MD_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.md");
+
+const OUT_OF_SCOPE_PRESCAN_SHARD = "out_of_scope_prescan";
 
 const ARTICLE_SLUG_ALIASES = new Map([
   ["how-to-build-a-spherecaster", ["how-to-build-spherecaster"]],
@@ -148,6 +151,7 @@ const ENTRY_TYPES_BY_KIND = {
     "talent",
     "drawback",
     "archetype",
+    "archetype-feature",
     "class-trait",
     "magic-item",
     "article",
@@ -163,6 +167,28 @@ const DEFAULT_ENTRY_TYPES = [
   "magic-item",
 ];
 
+const ARTICLE_FIRST_CATEGORIES = new Set([
+  "rules",
+  "guide",
+  "fcb",
+  "bestiary",
+  "templates",
+  "class-options",
+]);
+
+const PARENT_SCOPED_CATEGORIES = new Set([
+  "class",
+  "prestige-class",
+  "archetype",
+  "class-subpage",
+]);
+
+const PARENT_OWNED_TYPES = new Set([
+  "class-feature",
+  "class-trait",
+  "archetype-feature",
+]);
+
 const FIXED_PAGE_NOTES = new Map([
   [
     "pilot",
@@ -174,7 +200,7 @@ const FIXED_PAGE_NOTES = new Map([
   ],
   [
     "drs-feats",
-    "Ported in Phase 2B: Defiant Magic at src/content/diamond-polished-spheres-dark-sphere/power/feats/sphere-focused/defiant-magic.md.",
+    "Ported in Phase 2B: Defiant Magic at src/content/diamond-polished-spheres-dark-sphere/power/feats/general/defiant-magic.md.",
   ],
   [
     "using-spheres-of-power",
@@ -217,6 +243,15 @@ function resolveRecordSystem(inferredSystem, fmSystem, bookSlug) {
   return bookSlug.startsWith("__") ? "built-in" : "neutral";
 }
 
+function extractRecordOwnership(fm, inferred) {
+  return {
+    className: fm.className ?? inferred.className ?? null,
+    archetypeId: fm.archetypeId ?? inferred.archetypeId ?? null,
+    category: fm.category ?? inferred.category ?? null,
+    sphere: fm.sphere ?? inferred.sphere ?? null,
+  };
+}
+
 function buildContentRecord(relFromContent, fm, body, filePath) {
   const parts = relFromContent.split("/");
   const bookSlug = parts[0];
@@ -231,6 +266,7 @@ function buildContentRecord(relFromContent, fm, body, filePath) {
     id,
     nameSlug: fm.name ? slugifyArchiveId(fm.name) : id,
     system: resolveRecordSystem(inferred.system, fm.system, bookSlug),
+    ...extractRecordOwnership(fm, inferred),
     headings: hasHeadings ? extractBodyHeadings(body) : [],
   };
 }
@@ -310,19 +346,40 @@ export function buildContentIndex(contentDir = CONTENT_DIR) {
   return index;
 }
 
-// ─── Matching Helpers ─────────────────────────────────────────────────────────
+// ─── Context-Aware Matching Helpers ───────────────────────────────────────────
 
-function pickBestRecord(records, preferredSystem, preferredBook) {
-  if (!records?.length) return null;
-  const bookHit = preferredBook
-    ? records.find((r) => r.bookSlug === preferredBook)
-    : undefined;
-  if (bookHit) return bookHit;
-  const sysHit =
-    preferredSystem && preferredSystem !== "multi"
-      ? records.find((r) => r.system === preferredSystem)
-      : undefined;
-  return sysHit ?? records[0];
+function matchesSystemContext(rec, pageSystem) {
+  if (!pageSystem || pageSystem === "multi") return true;
+  return rec.system === pageSystem;
+}
+
+function matchesParentContext(rec, page) {
+  if (!PARENT_SCOPED_CATEGORIES.has(page.category)) return true;
+  if (!PARENT_OWNED_TYPES.has(rec.type)) return true;
+  const owner = rec.archetypeId ?? rec.className;
+  if (owner) return owner === page.slug;
+  return rec.id.startsWith(`${page.slug}-`);
+}
+
+function filterContextRecords(records, page, preferredBook) {
+  if (!records?.length) return [];
+  const scoped = records.filter(
+    (rec) =>
+      matchesSystemContext(rec, page.system) && matchesParentContext(rec, page),
+  );
+  if (!preferredBook) return scoped;
+  const bookHits = scoped.filter((rec) => rec.bookSlug === preferredBook);
+  return bookHits.length > 0 ? bookHits : scoped;
+}
+
+function pickBestContextRecord(records, page, preferredBook) {
+  const filtered = filterContextRecords(records, page, preferredBook);
+  if (filtered.length === 0) return null;
+  if (page.category === "feats") {
+    const catHit = filtered.find((rec) => rec.category === page.slug);
+    if (catHit) return catHit;
+  }
+  return filtered[0];
 }
 
 function findItemMatchInPolishedDark(item, index) {
@@ -335,12 +392,10 @@ function findItemMatchInPolishedDark(item, index) {
   if (isSphereOwned) return darkSpherePath;
   const direct = index.byBookId.get(`${book}:${item.id}`);
   if (direct?.length) return direct[0].relRepo;
-  const byName = pickBestRecord(
-    index.byName.get(slugifyArchiveId(item.name ?? item.id)),
-    "power",
-    book,
-  );
-  return byName?.bookSlug === book ? byName.relRepo : darkSpherePath;
+  const byName = (
+    index.byName.get(slugifyArchiveId(item.name ?? item.id)) ?? []
+  ).find((rec) => rec.bookSlug === book);
+  return byName ? byName.relRepo : darkSpherePath;
 }
 
 function findItemMatchInPilot(item, index) {
@@ -354,26 +409,62 @@ function stripAbilityTypeSuffix(slug) {
   return slug.replace(/-(?:ex|su|sp)$/, "");
 }
 
-function findByTypes(types, idCandidates, nameCandidates, sys, index) {
+function buildItemIdCandidates(page, item) {
+  const id = item.id;
+  const baseId = stripAbilityTypeSuffix(id);
+  const list = [];
+  if (PARENT_SCOPED_CATEGORIES.has(page.category)) {
+    list.push(`${page.slug}-${id}`, `${page.slug}-${baseId}`, id, baseId);
+  } else {
+    list.push(id, baseId);
+  }
+  if (page.category === "feats" && id.endsWith(`-${page.slug}`)) {
+    list.push(id.slice(0, -(page.slug.length + 1)));
+  }
+  return [...new Set(list)];
+}
+
+function buildItemNameCandidates(page, item) {
+  const rawName = String(item.name ?? item.id);
+  const nameSlug = slugifyArchiveId(rawName);
+  const strippedParenSlug = slugifyArchiveId(
+    rawName.replace(/(?:\s*\([^)]*\))+$/, ""),
+  );
+  const list = [nameSlug, stripAbilityTypeSuffix(nameSlug), strippedParenSlug];
+  if (page.category === "feats" && nameSlug.endsWith(`-${page.slug}`)) {
+    list.push(nameSlug.slice(0, -(page.slug.length + 1)));
+  }
+  return [...new Set(list.filter(Boolean))];
+}
+
+function findByTypes(types, idCandidates, nameCandidates, page, index) {
   for (const type of types) {
     for (const cand of idCandidates) {
-      const hit = pickBestRecord(index.byTypeId.get(`${type}:${cand}`), sys);
+      const hit = pickBestContextRecord(
+        index.byTypeId.get(`${type}:${cand}`),
+        page,
+      );
       if (hit) return hit.relRepo;
     }
     for (const cand of nameCandidates) {
-      const hit = pickBestRecord(index.byTypeName.get(`${type}:${cand}`), sys);
+      const hit = pickBestContextRecord(
+        index.byTypeName.get(`${type}:${cand}`),
+        page,
+      );
       if (hit) return hit.relRepo;
     }
   }
   return null;
 }
 
-function findWildMagicMatch(pageSlug, id, nameSlug, index) {
+function findWildMagicMatch(page, id, nameSlug, index) {
   if (!id.includes("wild-magic") && !nameSlug.includes("wild-magic"))
     return null;
   const hit =
-    pickBestRecord(index.articlesById.get(`wild-magic-${pageSlug}`), "power") ??
-    pickBestRecord(index.articlesById.get(id), "power");
+    pickBestContextRecord(
+      index.articlesById.get(`wild-magic-${page.slug}`),
+      page,
+    ) ?? pickBestContextRecord(index.articlesById.get(id), page);
   return hit?.relRepo ?? null;
 }
 
@@ -386,36 +477,44 @@ function findEmbeddedPageMatch(page, id, index) {
     page.category === "fcb";
   if (isArticleOwned) return pagePaths[0];
   const heading =
-    pickBestRecord(index.articleHeadings.get(id), page.system) ??
-    pickBestRecord(index.sphereHeadings.get(id), page.system);
+    pickBestContextRecord(index.articleHeadings.get(id), page) ??
+    pickBestContextRecord(index.sphereHeadings.get(id), page);
   return heading && pagePaths.includes(heading.relRepo)
     ? heading.relRepo
     : null;
 }
 
-function findItemMatchGeneric(page, item, index) {
-  const id = item.id;
-  const baseId = stripAbilityTypeSuffix(id);
-  const nameSlug = slugifyArchiveId(item.name ?? id);
-  const idCandidates = [
-    ...new Set([id, baseId, `${page.slug}-${id}`, `${page.slug}-${baseId}`]),
-  ];
-  const nameCandidates = [
-    ...new Set([nameSlug, stripAbilityTypeSuffix(nameSlug)]),
-  ];
-  const types = ENTRY_TYPES_BY_KIND[item.kind] ?? DEFAULT_ENTRY_TYPES;
-
-  return (
-    findByTypes(types, idCandidates, nameCandidates, page.system, index) ??
-    findWildMagicMatch(page.slug, id, nameSlug, index) ??
-    (item.kind === "rule"
-      ? (findPageLevelMatches(page, index)[0] ?? null)
-      : null) ??
-    findEmbeddedPageMatch(page, id, index)
-  );
+function findFallbackItemMatch(page, item, nameSlug, index) {
+  const wildMagic = findWildMagicMatch(page, item.id, nameSlug, index);
+  if (wildMagic) return wildMagic;
+  if (item.kind === "rule") {
+    const firstPage = findPageLevelMatches(page, index)[0];
+    if (firstPage) return firstPage;
+  }
+  return findEmbeddedPageMatch(page, item.id, index);
 }
 
-function collectSlugPaths(slug, index, paths) {
+function findItemMatchGeneric(page, item, index) {
+  if (ARTICLE_FIRST_CATEGORIES.has(page.category)) {
+    const embedded = findEmbeddedPageMatch(page, item.id, index);
+    if (embedded) return embedded;
+  }
+  const idCandidates = buildItemIdCandidates(page, item);
+  const nameCandidates = buildItemNameCandidates(page, item);
+  const types = ENTRY_TYPES_BY_KIND[item.kind] ?? DEFAULT_ENTRY_TYPES;
+  const typedHit = findByTypes(
+    types,
+    idCandidates,
+    nameCandidates,
+    page,
+    index,
+  );
+  if (typedHit) return typedHit;
+  const nameSlug = slugifyArchiveId(item.name ?? item.id);
+  return findFallbackItemMatch(page, item, nameSlug, index);
+}
+
+function collectSlugPaths(slug, page, index, paths) {
   const maps = [
     index.articlesById,
     index.spheresById,
@@ -423,7 +522,9 @@ function collectSlugPaths(slug, index, paths) {
     index.archetypesById,
   ];
   for (const map of maps) {
-    for (const rec of map.get(slug) ?? []) paths.add(rec.relRepo);
+    for (const rec of map.get(slug) ?? []) {
+      if (matchesSystemContext(rec, page.system)) paths.add(rec.relRepo);
+    }
   }
 }
 
@@ -441,7 +542,7 @@ function findPageLevelMatches(page, index) {
     page.slug,
     ...(ARTICLE_SLUG_ALIASES.get(page.slug) ?? []),
   ];
-  for (const cand of candidates) collectSlugPaths(cand, index, paths);
+  for (const cand of candidates) collectSlugPaths(cand, page, index, paths);
   return [...paths].sort();
 }
 
@@ -463,6 +564,25 @@ function resolveItemPath(page, item, index) {
   return findItemMatchGeneric(page, item, index);
 }
 
+function reconcileSingleItem(page, item, index, collectedPaths) {
+  if (item.status === "out-of-scope") return;
+  const hit = resolveItemPath(page, item, index);
+  if (hit) {
+    item.status = "ported";
+    item.repo_path = hit;
+    collectedPaths.add(hit);
+    return;
+  }
+  // Never keep a stale inherited repo_path or ported status when the file is absent on disk.
+  const hasMissingInheritedPath = Boolean(
+    item.repo_path && !index.existingPaths.has(item.repo_path),
+  );
+  if (hasMissingInheritedPath || item.status === "ported") {
+    item.repo_path = null;
+    item.status = "missing";
+  }
+}
+
 function reconcilePageItems(page, index) {
   const collectedPaths = new Set(
     (page.repo_paths ?? []).filter((p) => index.existingPaths.has(p)),
@@ -470,12 +590,7 @@ function reconcilePageItems(page, index) {
   for (const p of findPageLevelMatches(page, index)) collectedPaths.add(p);
 
   for (const item of page.items ?? []) {
-    if (item.status === "out-of-scope") continue;
-    const hit = resolveItemPath(page, item, index);
-    if (!hit) continue;
-    item.status = "ported";
-    item.repo_path = hit;
-    collectedPaths.add(hit);
+    reconcileSingleItem(page, item, index, collectedPaths);
   }
 
   return [...collectedPaths].sort();
@@ -534,7 +649,7 @@ function sortObjectKeys(obj) {
 
 function tallyPage(acc, p) {
   incrementCounter(acc.pagesByStatus, p.status);
-  if (p.shard && p.shard !== "prescan_out_of_scope") {
+  if (p.shard && p.shard !== OUT_OF_SCOPE_PRESCAN_SHARD) {
     incrementCounter(acc.auditedPagesByStatus, p.status);
   }
   incrementCounter(acc.pagesBySystem, p.system);
@@ -606,16 +721,67 @@ function toQueueRow(page) {
   };
 }
 
-function refreshActionableQueues(prevQueues, pageBySlug) {
-  const nextQueues = {};
-  for (const [queueName, rows] of Object.entries(prevQueues)) {
-    nextQueues[queueName] = rows
-      .map((row) => pageBySlug.get(row.slug))
-      .filter(
-        (page) => page?.status === "missing" || page?.status === "partial",
-      )
-      .map(toQueueRow);
+function pickQueueForUncategorizedPage(page) {
+  const byCategory = {
+    sphere: "p0_core_sphere_parity_gaps",
+    feats: "p1_feats_partial_and_missing",
+    traditions: "p1_traditions_drawbacks_oaths_traits_virtues",
+    oaths: "p1_traditions_drawbacks_oaths_traits_virtues",
+    "prestige-class": "p2_prestige_classes",
+    "example-build": "p4_example_builds",
+    rules: "p2_core_rules_and_subsystems",
+    guide: "p2_core_rules_and_subsystems",
+    templates: "p2_core_rules_and_subsystems",
+    archetype:
+      page.system === "pf1e"
+        ? "p2_pf1e_and_other_archetypes"
+        : "p2_spheres_class_archetypes",
+    class:
+      page.system === "power"
+        ? "p0_power_core_classes_and_feature_collisions"
+        : "p1_might_guile_champions_classes_and_traits",
+    "class-subpage": "p1_might_guile_champions_classes_and_traits",
+  };
+  return (
+    byCategory[page.category] ?? "p3_items_races_fcb_class_options_bestiary"
+  );
+}
+
+function isOpenQueuePage(page) {
+  return page?.status === "missing" || page?.status === "partial";
+}
+
+function retainExistingQueueRows(rows, pageBySlug, assigned) {
+  const kept = [];
+  for (const row of rows) {
+    const page = pageBySlug.get(row.slug);
+    if (!isOpenQueuePage(page)) continue;
+    kept.push(toQueueRow(page));
+    assigned.add(page.slug);
   }
+  return kept;
+}
+
+function appendUnassignedQueuePages(nextQueues, pages, assigned) {
+  for (const page of pages) {
+    if (!isOpenQueuePage(page) || assigned.has(page.slug)) continue;
+    const queueName = pickQueueForUncategorizedPage(page);
+    nextQueues[queueName] ??= [];
+    nextQueues[queueName].push(toQueueRow(page));
+    assigned.add(page.slug);
+  }
+}
+
+function refreshActionableQueues(prevQueues, pages) {
+  const pageBySlug = new Map(pages.map((p) => [p.slug, p]));
+  const nextQueues = {};
+  const assigned = new Set();
+
+  for (const [queueName, rows] of Object.entries(prevQueues)) {
+    nextQueues[queueName] = retainExistingQueueRows(rows, pageBySlug, assigned);
+  }
+  appendUnassignedQueuePages(nextQueues, pages, assigned);
+
   return nextQueues;
 }
 
@@ -759,12 +925,14 @@ function sumValues(record) {
 export function renderInventoryMarkdown(inv) {
   const s = inv.summary;
   const p = s.pages_by_status;
+  const a = s.audited_pages_by_status ?? {};
   const i = s.items_by_status;
   const liveTotal = sumValues(s.repo_content_by_system);
   const stagedTotal = sumValues(s.staged_sibling_content_by_system);
+  const auditedTotal = sumValues(a);
   const buildLines = inv.pages
     .filter((pg) => pg.category === "example-build")
-    .sort((a, b) => a.slug.localeCompare(b.slug))
+    .sort((x, y) => x.slug.localeCompare(y.slug))
     .map(
       (b) =>
         `- \`${b.slug}\` (\`${b.system}\`) — \`${b.repo_paths?.[0] ?? ""}\``,
@@ -789,13 +957,14 @@ export function renderInventoryMarkdown(inv) {
     "| Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |",
     "|---|---:|---:|---:|---:|---:|",
     `| **All archive pages** | ${formatNum(p.ported)} | ${formatNum(p.partial)} | ${formatNum(p.missing)} | ${formatNum((p.meta ?? 0) + (p["out-of-scope"] ?? 0))} | **${formatNum(inv.meta.archive_pages_total)}** |`,
+    `| **Audited shard pages (${formatNum(auditedTotal)})** | ${formatNum(a.ported)} | ${formatNum(a.partial)} | ${formatNum(a.missing)} | ${formatNum((a.meta ?? 0) + (a["out-of-scope"] ?? 0))} | **${formatNum(auditedTotal)}** |`,
     `| **Extracted Spheres items** | ${formatNum(i.ported)} | ${formatNum(i.partial)} | ${formatNum(i.missing)} | ${formatNum(i["out-of-scope"])} | **${formatNum(s.items_total)}** |`,
     "",
     "### Milestones Reflected in This Refresh",
     "",
     "- **Core Spheres, Archetypes, Feats, Traditions, Rules & Magic Items Waves:** Core Power/Might/Guile/Champions classes, selectable class traits, core and PF1e carrier archetypes, feats, casting/martial/trade traditions, oaths, core rules, Wild Magic tables, Original Spheres of Power classes/spheres/archetypes/feats/articles/magic-items, and 1,116+ live magic items reconciled directly against `src/content/`.",
     "- **Phase 1 (PR #171):** Multi-edition `editionCounterparts.ts` engine, `EditionSwitcher` on Power routes, Original `using-spheres-of-power` and `how-to-build-spherecaster` guides paired with Ultimate guides, and `spheres-of-power-wiki` promoted to a visible community publisher excluded from `/store/`.",
-    "- **Phase 2A & 2B (PR #172, PR #173):** Polished edition default engine, Polished Dark Sphere (`/power/dark/` + `/power/dark-usop/`), and DRS `Defiant Magic` feat (`drs-feats`).",
+    "- **Phase 2A & 2B (PR #172, PR #173):** Polished edition default engine, Polished Dark Sphere (`/power/dark/` + `/power/dark-usop/`), and DRS `Defiant Magic` feat (`drs-feats`, at `feats/general/defiant-magic.md`).",
     "- **Phase 3 (This Refresh):**",
     "  - **Pilot Sphere (Deprecated):** Converted `pilot.txt` into `src/content/arcforge-campaign-setting-spheres-left-behind/` with top deprecation callout, 4 base abilities/packages, 27 basic talents (`cruise-control-pilot` and `moving-target-pilot` collision-safe IDs), 5 legendary talents, Conscript & Prodigy class traits, 3 drawbacks, vector `si-pilot` icon, and updated `Supernatural Pilot Bond` feat.",
     "  - **All 22 Live Example Build Articles:** Converted all 22 community sample characters into `src/content/spheres-of-power-wiki/{system}/articles/`, grouped under `Example Builds` on `/pages/`, and restored the `@power:article:the-classic-mage` link in `how-to-build-spherecaster.md`.",
@@ -888,11 +1057,10 @@ export function reconcileInventoryData(
     updatePortedPageNotes(page, prevStatus, page.status);
   }
 
-  const pageBySlug = new Map(inv.pages.map((p) => [p.slug, p]));
   inv.summary = computeSummary(inv.pages, index, inv.summary);
   inv.actionable_queues = refreshActionableQueues(
     inv.actionable_queues,
-    pageBySlug,
+    inv.pages,
   );
   inv.meta = buildUpdatedMeta(inv.meta, index.totalFiles);
 
@@ -912,9 +1080,11 @@ function main() {
   const markdown = renderInventoryMarkdown(next);
 
   const p = next.summary.pages_by_status;
+  const a = next.summary.audited_pages_by_status;
   const i = next.summary.items_by_status;
   console.log(
     `Reconciled inventory: pages (ported=${p.ported}, partial=${p.partial}, missing=${p.missing}, meta=${p.meta}, out-of-scope=${p["out-of-scope"]}); ` +
+      `audited=${sumValues(a)}; ` +
       `items (ported=${i.ported}, partial=${i.partial}, missing=${i.missing}); ` +
       `content files=${next.meta.repo_content_files_total}.`,
   );

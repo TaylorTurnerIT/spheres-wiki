@@ -180,6 +180,58 @@ describe("parse-pilot-and-builds helpers", () => {
       ),
     ).toContain("psicrystalᵁᴾ");
   });
+
+  it("rejects repeated Pilot talent headings with a duplicate planned output path error", () => {
+    const duplicateFixture = [
+      "title:Pilot",
+      "[[tabview]]",
+      "[[tab Author's Note]]",
+      "+ Author's Note",
+      "Pilot was revised.",
+      "[[/tab]]",
+      "[[tab Spheres Left Behind]]",
+      "Intro text.",
+      "++ ##993300|Adept Pilot##",
+      "Base ability.",
+      "+ ##993300|Pilot Packages##",
+      "++ ##993300|Naval##",
+      "Naval text.",
+      "+ ##993300|Pilot Talents##",
+      "++ ##993300|Assured Repair##",
+      "First definition.",
+      "++ ##993300|Assured Repair##",
+      "Second colliding definition.",
+      "+ ##993300|Legendary Talents##",
+      "++ ##993300|Autopilot##",
+      "Autopilot text.",
+      "++ ##993300|Conscript Specialization: Pilot##",
+      "Conscript text.",
+      "+ ##993300|Prodigy Integrated Techniques: Pilot##",
+      "Prodigy text.",
+      "+ ##993300|Sphere-Specific Drawbacks##",
+      "++ ##993300|Cyborg Pilot##",
+      "Drawback text.",
+      "+ ##993300|New Feats##",
+      "++++ Supernatural Pilot Bond",
+      "**Benefit:** Share powers of a psicrystalUP.",
+      "[[/tab]]",
+      "[[/tabview]]",
+    ].join("\n");
+
+    const parsed = parsePilotArchive(duplicateFixture);
+    const errors = validatePlannedPlan({
+      files: parsed.files,
+      pilotStats: parsed.stats,
+      buildStats: [],
+    });
+    expect(
+      errors.some((msg) =>
+        msg.includes(
+          "Duplicate planned output path: arcforge-campaign-setting-spheres-left-behind/might/spheres/pilot/talents/assured-repair.md",
+        ),
+      ),
+    ).toBe(true);
+  });
 });
 
 describe.skipIf(!HAS_ARCHIVE)(

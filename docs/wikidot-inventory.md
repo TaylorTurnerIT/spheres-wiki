@@ -8,14 +8,15 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|
-| **All archive pages** | 422 | 286 | 1 | 1,155 | **1,864** |
-| **Extracted Spheres items** | 15,927 | 5 | 3,681 | 454 | **20,067** |
+| **All archive pages** | 396 | 254 | 59 | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 396 | 254 | 59 | 51 | **760** |
+| **Extracted Spheres items** | 15,433 | 5 | 4,175 | 454 | **20,067** |
 
 ### Milestones Reflected in This Refresh
 
 - **Core Spheres, Archetypes, Feats, Traditions, Rules & Magic Items Waves:** Core Power/Might/Guile/Champions classes, selectable class traits, core and PF1e carrier archetypes, feats, casting/martial/trade traditions, oaths, core rules, Wild Magic tables, Original Spheres of Power classes/spheres/archetypes/feats/articles/magic-items, and 1,116+ live magic items reconciled directly against `src/content/`.
 - **Phase 1 (PR #171):** Multi-edition `editionCounterparts.ts` engine, `EditionSwitcher` on Power routes, Original `using-spheres-of-power` and `how-to-build-spherecaster` guides paired with Ultimate guides, and `spheres-of-power-wiki` promoted to a visible community publisher excluded from `/store/`.
-- **Phase 2A & 2B (PR #172, PR #173):** Polished edition default engine, Polished Dark Sphere (`/power/dark/` + `/power/dark-usop/`), and DRS `Defiant Magic` feat (`drs-feats`).
+- **Phase 2A & 2B (PR #172, PR #173):** Polished edition default engine, Polished Dark Sphere (`/power/dark/` + `/power/dark-usop/`), and DRS `Defiant Magic` feat (`drs-feats`, at `feats/general/defiant-magic.md`).
 - **Phase 3 (This Refresh):**
   - **Pilot Sphere (Deprecated):** Converted `pilot.txt` into `src/content/arcforge-campaign-setting-spheres-left-behind/` with top deprecation callout, 4 base abilities/packages, 27 basic talents (`cruise-control-pilot` and `moving-target-pilot` collision-safe IDs), 5 legendary talents, Conscript & Prodigy class traits, 3 drawbacks, vector `si-pilot` icon, and updated `Supernatural Pilot Bond` feat.
   - **All 22 Live Example Build Articles:** Converted all 22 community sample characters into `src/content/spheres-of-power-wiki/{system}/articles/`, grouped under `Example Builds` on `/pages/`, and restored the `@power:article:the-classic-mage` link in `how-to-build-spherecaster.md`.
@@ -24,12 +25,12 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
-| Spheres of Power (`power`) | 183 | 121 | 0 | 1 | 0 | **305** |
-| Spheres of Might (`might`) | 94 | 41 | 0 | 1 | 1 | **137** |
-| Spheres of Guile (`guile`) | 39 | 35 | 1 | 0 | 1 | **76** |
-| Champions of the Spheres (`champions`) | 73 | 63 | 0 | 0 | 0 | **136** |
-| PF1e Carrier / Non-Sphere (`pf1e`) | 5 | 13 | 0 | 0 | 0 | **18** |
-| Multi-System Spheres (`multi`) | 28 | 13 | 0 | 0 | 0 | **41** |
+| Spheres of Power (`power`) | 182 | 119 | 3 | 1 | 0 | **305** |
+| Spheres of Might (`might`) | 91 | 42 | 2 | 1 | 1 | **137** |
+| Spheres of Guile (`guile`) | 36 | 36 | 3 | 0 | 1 | **76** |
+| Champions of the Spheres (`champions`) | 57 | 46 | 33 | 0 | 0 | **136** |
+| PF1e Carrier / Non-Sphere (`pf1e`) | 0 | 0 | 18 | 0 | 0 | **18** |
+| Multi-System Spheres (`multi`) | 30 | 11 | 0 | 0 | 0 | **41** |
 | Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
 | Non-Spheres Sibling Systems (`out-of-scope`) | 0 | 0 | 0 | 0 | 1,120 | **1,120** |
 
@@ -37,19 +38,19 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| `sphere` | 63 | 12 | 0 | 0 | 0 | **75** |
-| `class` | 2 | 40 | 0 | 0 | 1 | **43** |
+| `sphere` | 61 | 14 | 0 | 0 | 0 | **75** |
+| `class` | 2 | 39 | 1 | 0 | 1 | **43** |
 | `class-subpage` | 0 | 2 | 0 | 0 | 1 | **3** |
-| `archetype` | 225 | 169 | 0 | 0 | 0 | **394** |
-| `prestige-class` | 3 | 12 | 0 | 0 | 1 | **16** |
-| `feats` | 24 | 9 | 1 | 0 | 0 | **34** |
+| `archetype` | 197 | 152 | 45 | 0 | 0 | **394** |
+| `prestige-class` | 4 | 10 | 1 | 0 | 1 | **16** |
+| `feats` | 23 | 10 | 1 | 0 | 0 | **34** |
 | `traditions` | 6 | 1 | 0 | 0 | 0 | **7** |
 | `oaths` | 0 | 1 | 0 | 0 | 0 | **1** |
 | `rules` | 43 | 0 | 0 | 0 | 1 | **44** |
 | `guide` | 13 | 0 | 0 | 0 | 1 | **14** |
 | `templates` | 0 | 1 | 0 | 0 | 0 | **1** |
-| `items` | 12 | 11 | 0 | 0 | 0 | **23** |
-| `class-options` | 4 | 23 | 0 | 0 | 0 | **27** |
+| `items` | 14 | 9 | 0 | 0 | 0 | **23** |
+| `class-options` | 6 | 10 | 11 | 0 | 0 | **27** |
 | `races` | 1 | 3 | 0 | 0 | 0 | **4** |
 | `fcb` | 2 | 0 | 0 | 0 | 0 | **2** |
 | `bestiary` | 1 | 2 | 0 | 0 | 0 | **3** |
@@ -104,17 +105,17 @@ All 22 Wikidot example builds are live in `src/content/spheres-of-power-wiki/{sy
 
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
-| **P0: Core Sphere Parity Fixes** | 6 | 13 | `artifice`, `herbalism`, `survivalism`, `open-hand`, `shield`, `nature-2` |
-| **P0: Power Class-Feature Collisions & Gaps** | 12 | 188 | `armorist`, `elementalist`, `eliciter`, `fey-adept`, `hedgewitch`, `incanter`, +6 more |
-| **P1: Might, Guile & Champions Classes & Traits** | 27 | 1,033 | `crimson-dancer`, `dissident`, `dragoon-class`, `mountebank`, `necros`, `prodigy`, +21 more |
-| **P1: Partial & Missing Feat Categories** | 10 | 46 | `reliance`, `playpiece-feats`, `chance-feats`, `combat-feats`, `damnation-feats`, `general-feats`, +4 more |
-| **P1: Traditions, Oaths, Traits & Virtues** | 2 | 57 | `oaths`, `tinker-traditions` |
-| **P2: Core Rules & Subsystems** | 1 | 29 | `sphere-templates` |
-| **P2: Spheres Class Archetypes** | 68 | 368 | `antiquarian`, `awakener`, `back-alley-grifter`, `caller`, `dreadlord`, `marshal-controller`, +62 more |
-| **P2: PF1e Carrier Archetypes** | 101 | 843 | `arcane-void`, `arcforge-projectionist`, `avowed`, `bioengineer`, `bladeshaper`, `champion-medium`, +95 more |
-| **P2: Prestige Classes** | 12 | 68 | `cyborg`, `sphere-sentinel`, `superintelligence`, `waking-sleeper`, `sphere-demoniac`, `sphere-diabolist`, +6 more |
-| **P3: Items, Races, FCBs, Class Options & Bestiary** | 39 | 863 | `drs-prodigy-class-features`, `operative-gear`, `the-eminent`, `tracer`, `adventuring-gear`, `alchemist-alternate-class-features`, +33 more |
-| **P3: 3PP & Variant Spheres** | 6 | 122 | `occultism`, `tech`, `tinker-packages`, `old-divination`, `technomancy`, `veilweaving` |
+| **P0: Core Sphere Parity Fixes** | 8 | 15 | `artifice`, `herbalism`, `survivalism`, `open-hand`, `scout`, `shield`, +2 more |
+| **P0: Power Class-Feature Collisions & Gaps** | 12 | 205 | `armorist`, `elementalist`, `eliciter`, `fey-adept`, `hedgewitch`, `incanter`, +6 more |
+| **P1: Might, Guile & Champions Classes & Traits** | 30 | 1,111 | `crimson-dancer`, `dissident`, `dragoon-class`, `mountebank`, `necros`, `prodigy`, +24 more |
+| **P1: Partial & Missing Feat Categories** | 11 | 37 | `reliance`, `playpiece-feats`, `chance-feats`, `combat-feats`, `counterspell-feats`, `damnation-feats`, +5 more |
+| **P1: Traditions, Oaths, Traits & Virtues** | 2 | 58 | `oaths`, `tinker-traditions` |
+| **P2: Core Rules & Subsystems** | 1 | 28 | `sphere-templates` |
+| **P2: Spheres Class Archetypes** | 81 | 505 | `antiquarian`, `awakener`, `back-alley-grifter`, `bladewalker`, `caller`, `champion-shifter`, +75 more |
+| **P2: PF1e Carrier Archetypes** | 116 | 1,074 | `arcane-void`, `arcforge-projectionist`, `avowed`, `bioengineer`, `bladeshaper`, `champion-medium`, +110 more |
+| **P2: Prestige Classes** | 11 | 81 | `sphere-sentinel`, `superintelligence`, `waking-sleeper`, `sphere-demoniac`, `sphere-diabolist`, `sphere-feysworn`, +5 more |
+| **P3: Items, Races, FCBs, Class Options & Bestiary** | 35 | 881 | `operative-gear`, `the-eminent`, `tracer`, `adventuring-gear`, `alchemist-alternate-class-features`, `practitioner-bestiary`, +29 more |
+| **P3: 3PP & Variant Spheres** | 6 | 169 | `occultism`, `tech`, `tinker-packages`, `old-divination`, `technomancy`, `veilweaving` |
 | **P4: Sample Character Builds** | 0 | 0 | Cleared |
 
 ## Parked Roadmap Items
