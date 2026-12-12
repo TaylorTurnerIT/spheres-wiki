@@ -1,0 +1,12 @@
+---
+id: misfire-manager
+name: Misfire Manager
+tier: basic
+tags:
+  - accessory
+  - gadget
+---
+
+This accessory can only be attached to firearms. Whenever your firearm would misfire, you can spend a charge from the accessory as an immediate action to prevent the misfire from happening (as if your firearm's misfire chance was 0).
+
+At 10 ranks in Craft (mechanical), you can activate the accessory as a free action even outside of your turn.

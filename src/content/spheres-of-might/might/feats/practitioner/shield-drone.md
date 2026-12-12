@@ -1,5 +1,6 @@
 ---
 id: shield-drone
+sphere: tech
 name: Shield Drone
 tags:
   - practitioner

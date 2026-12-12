@@ -2,6 +2,7 @@
 id: technologically-alchemical-ammo
 name: Technologically Alchemical Ammo
 sphere: alchemy
+dualSphere: tech
 tags:
   - dual-sphere
   - practitioner

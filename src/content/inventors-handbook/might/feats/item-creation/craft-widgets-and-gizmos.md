@@ -4,6 +4,7 @@ name: Craft Widgets and Gizmos
 tags:
   - item-creation
 tier: feat
+sphere: tech
 summary: Create expendable technological widgets and gizmos using the Tech sphere.
 ---
 
