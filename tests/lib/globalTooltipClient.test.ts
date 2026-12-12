@@ -331,9 +331,9 @@ describe("globalTooltipClient", () => {
     try {
       mouseOver(badge);
       expect(badge.getAttribute("aria-describedby")).toBe("global-tag-tooltip");
-      expect(cancelRafSpy).not.toHaveBeenCalledWith(4242);
       mouseOut(badge, document.body);
       expect(vi.getTimerCount()).toBeGreaterThan(0);
+      expect(cancelRafSpy).not.toHaveBeenCalledWith(4242);
 
       document.dispatchEvent(new Event("astro:before-swap"));
       expect(vi.getTimerCount()).toBe(0);
