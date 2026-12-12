@@ -3,8 +3,8 @@
  * InfoTooltip — hover and focus info icon with a positioned CSS tooltip bubble.
  *
  * Canonical phrasing-content tooltip safe for inline use inside labels and spans.
- * Colors derive strictly from theme CSS tokens so contrast holds across Dark,
- * Light, and Custom palettes.
+ * Colors and elevation derive strictly from theme CSS tokens so contrast holds
+ * across Dark, Light, and Custom palettes.
  */
 interface Props {
   /** Tooltip body text */
@@ -12,13 +12,20 @@ interface Props {
   /** Optional ID for aria-describedby wiring */
   id?: string;
   /** Horizontal bubble alignment relative to the icon */
-  align?: "center" | "end";
+  align?: "start" | "center" | "end";
   class?: string;
 }
 
 const { text, id, align = "center", class: cls } = Astro.props;
 ---
-<span class:list={["info-tooltip", align === "end" && "info-tooltip--end", cls]}>
+<span
+  class:list={[
+    "info-tooltip",
+    align === "start" && "info-tooltip--start",
+    align === "end" && "info-tooltip--end",
+    cls,
+  ]}
+>
   <svg
     class="info-icon"
     viewBox="0 0 24 24"
@@ -43,6 +50,36 @@ const { text, id, align = "center", class: cls } = Astro.props;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+  }
+
+  /* Invisible hover bridge between the (i) icon and the floating bubble so
+     moving the pointer onto the tooltip preserves :hover (WCAG 1.4.13). */
+  .info-tooltip::after {
+    content: "";
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    bottom: 100%;
+    height: 12px;
+    z-index: 49;
+    pointer-events: none;
+  }
+
+  .info-tooltip--start::after {
+    left: -8px;
+    right: auto;
+    width: 64px;
+  }
+
+  .info-tooltip--end::after {
+    right: -8px;
+    left: auto;
+    width: 64px;
+  }
+
+  .info-tooltip:hover::after,
+  .info-tooltip:focus-within::after {
+    pointer-events: auto;
   }
 
   .info-icon {
@@ -77,7 +114,7 @@ const { text, id, align = "center", class: cls } = Astro.props;
     text-align: left;
     padding: 8px 12px;
     border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--shadow-floating);
     z-index: 50;
     pointer-events: none;
     white-space: normal;
@@ -93,6 +130,7 @@ const { text, id, align = "center", class: cls } = Astro.props;
   .info-tooltip:focus-within .info-tooltip-content {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateX(-50%) translateY(-8px) scale(1);
   }
 
@@ -118,32 +156,44 @@ const { text, id, align = "center", class: cls } = Astro.props;
     z-index: 2;
   }
 
-  .info-tooltip--end .info-tooltip-content {
-    left: auto;
-    right: 0;
+  .info-tooltip--start .info-tooltip-content {
+    left: -8px;
+    right: auto;
     transform: translateY(-4px) scale(0.95);
   }
 
+  .info-tooltip--end .info-tooltip-content {
+    left: auto;
+    right: -8px;
+    transform: translateY(-4px) scale(0.95);
+  }
+
+  .info-tooltip--start:hover .info-tooltip-content,
+  .info-tooltip--start:focus-within .info-tooltip-content,
   .info-tooltip--end:hover .info-tooltip-content,
   .info-tooltip--end:focus-within .info-tooltip-content {
     transform: translateY(-8px) scale(1);
   }
 
-  .info-tooltip--end .info-tooltip-content::before {
-    right: 5px;
-    left: auto;
-    transform: none;
+  /* 8px bubble overhang + 7px half-icon = 15px from outer border edge
+     (14px from the padding box after subtracting the 1px border). */
+  .info-tooltip--start .info-tooltip-content::before,
+  .info-tooltip--start .info-tooltip-content::after {
+    left: 14px;
+    right: auto;
+    transform: translateX(-50%);
   }
 
+  .info-tooltip--end .info-tooltip-content::before,
   .info-tooltip--end .info-tooltip-content::after {
-    right: 6px;
+    right: 14px;
     left: auto;
-    transform: none;
+    transform: translateX(50%);
   }
 
   @media (max-width: 480px) {
     .info-tooltip-content {
-      max-width: min(240px, calc(100vw - 32px));
+      max-width: min(196px, calc(100vw - 32px));
     }
   }
 </style>

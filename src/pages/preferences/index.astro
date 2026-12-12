@@ -139,6 +139,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
                 Polished
                 <InfoTooltip
                   id="pref-edition-tip-polished"
+                  align="start"
                   text="Recommended. Ultimate Spheres of Power with Diamond-Polished Spheres reworks (such as the Dark Sphere) replacing older versions."
                 />
               </span>
@@ -154,6 +155,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
                 Ultimate
                 <InfoTooltip
                   id="pref-edition-tip-ultimate"
+                  align="center"
                   text="Ultimate Spheres of Power rules and supplements without Diamond-Polished reworks."
                 />
               </span>
@@ -424,11 +426,29 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
   .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip-content) {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateX(-50%) translateY(-8px) scale(1);
   }
 
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip::after) {
+    pointer-events: auto;
+  }
+
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip--start .info-tooltip-content),
   .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip--end .info-tooltip-content) {
     transform: translateY(-8px) scale(1);
+  }
+
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option > span :global(.info-tooltip .info-tooltip-content),
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option input:focus-visible + span :global(.info-tooltip .info-tooltip-content) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option > span :global(.info-tooltip::after),
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option input:focus-visible + span :global(.info-tooltip::after) {
+    pointer-events: none;
   }
 
   .pref-footer {
@@ -491,6 +511,30 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
     .pref-actions .btn,
     .pref-footer .btn {
       min-height: 44px;
+    }
+  }
+
+  /* When the 3-option segmented bar wraps 2+1 on very narrow viewports,
+     option 2 sits at the right edge of row 1; align its tooltip to the end
+     so it never overflows the viewport or inflates scrollWidth. */
+  @media (max-width: 370px) {
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip .info-tooltip-content) {
+      left: auto;
+      right: -8px;
+      transform: translateY(-4px) scale(0.95);
+    }
+
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip:hover .info-tooltip-content),
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip:focus-within .info-tooltip-content),
+    .pref-segmented .sphere-seg-option:nth-child(2) input:focus-visible + span :global(.info-tooltip .info-tooltip-content) {
+      transform: translateY(-8px) scale(1);
+    }
+
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip .info-tooltip-content::before),
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip .info-tooltip-content::after) {
+      right: 14px;
+      left: auto;
+      transform: translateX(50%);
     }
   }
 </style>

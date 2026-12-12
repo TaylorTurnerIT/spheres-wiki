@@ -43,7 +43,7 @@ function onEvent(
   page: PageContext,
   target: EventTarget | null,
   type: string,
-  handler: () => void,
+  handler: (event: Event) => void,
 ): void {
   target?.addEventListener(type, handler, { signal: page.signal });
 }
@@ -199,6 +199,60 @@ function toPowerEdition(value: string): PowerEdition {
   return "polished";
 }
 
+function isHovered(el: HTMLElement): boolean {
+  try {
+    return el.matches(":hover");
+  } catch {
+    return false;
+  }
+}
+
+function closestSegOption(target: EventTarget | null): Element | null {
+  return target instanceof Element
+    ? target.closest(".sphere-seg-option")
+    : null;
+}
+
+function bindEditionTooltips(page: PageContext): void {
+  const segmented = find<HTMLElement>(page, ".pref-segmented");
+  if (!segmented) return;
+
+  let hoveredOption: Element | null = null;
+  let dismissedOption: Element | null = null;
+
+  const clearDismissed = () => {
+    delete segmented.dataset.tooltipDismissed;
+    dismissedOption = null;
+  };
+
+  onEvent(page, document, "keydown", (event) => {
+    if ((event as KeyboardEvent).key !== "Escape") return;
+    const hasFocus = segmented.contains(document.activeElement);
+    if (!hasFocus && !isHovered(segmented)) return;
+    dismissedOption = hoveredOption ?? closestSegOption(document.activeElement);
+    segmented.dataset.tooltipDismissed = "true";
+  });
+
+  onEvent(page, segmented, "focusin", clearDismissed);
+  onEvent(page, segmented, "change", clearDismissed);
+  onEvent(page, segmented, "pointerleave", () => {
+    hoveredOption = null;
+    clearDismissed();
+  });
+  onEvent(page, segmented, "pointerover", (event) => {
+    const option = closestSegOption(event.target);
+    hoveredOption = option;
+    if (option && option !== dismissedOption) clearDismissed();
+  });
+
+  for (const option of segmented.querySelectorAll(".sphere-seg-option")) {
+    onEvent(page, option, "pointerleave", () => {
+      if (hoveredOption === option) hoveredOption = null;
+      clearDismissed();
+    });
+  }
+}
+
 const bindEdition: Binder = (page) => {
   const radios = findAll<HTMLInputElement>(
     page,
@@ -218,6 +272,7 @@ const bindEdition: Binder = (page) => {
       sync();
     });
   }
+  bindEditionTooltips(page);
   return sync;
 };
 
