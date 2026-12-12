@@ -236,6 +236,17 @@ describe("FCB article parsing", () => {
     ]);
   });
 
+  it("reads every heading as a race in a one-class article", () => {
+    const index = build(
+      "warden-fcbs",
+      "### Dwarf\n\n+1 damage.\n\n#### Elf\n\n+2 damage.",
+    );
+    expect(index.get("might:warden")?.[0].rows).toEqual([
+      { race: "Dwarf", bonus: "+1 damage." },
+      { race: "Elf", bonus: "+2 damage." },
+    ]);
+  });
+
   it("adds a new many-class article with no code change", () => {
     const index = build("expert-fcbs", "### Orc\n\n**Warden:** +1 damage.");
     expect(index.get("might:warden")?.[0].rows).toEqual([
@@ -248,6 +259,23 @@ describe("FCB article parsing", () => {
     ["a missing race heading", "**Warden:** +1.", /below a race/],
     ["joined lines", "**Elf:** +1.\n**Orc:** +2.", /blank line/],
     ["joined underscore lines", "**Elf:** +1.\n__Orc:__ +2.", /blank line/],
+    [
+      "a line joined below an empty label",
+      "### Orc\n\n**Warden:**\n__Elf:__ +2.",
+      /blank line/,
+    ],
+    ["a label with no bonus", "### Orc\n\n**Warden:**", /no bonus/],
+    [
+      "a bonus joined to the introduction",
+      "Intro.\n**Elf:** +1.",
+      /blank line/,
+    ],
+    [
+      "an unmarked race line above a deeper race",
+      "### Orc\n\nWarden +1.\n\n#### Elf\n\n**Warden:** +2.",
+      /below a race/,
+    ],
+    ["a list line joined to a label", "- +1.\n__Orc:__ +2.", /blank line/],
     ["a joined plain line", "**Elf:** +1.\nOrc +2.", /blank line/],
     [
       "an unmarked line below a race",

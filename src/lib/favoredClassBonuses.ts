@@ -9,8 +9,10 @@
  * - many classes: `{group}-fcbs` (no class has that id) lists `**Class:** bonus`
  *   lines below one heading for each race.
  *
- * Plain text is read as an introduction only above the first bonus line. Later
- * text outside a race heading must start with "Note:" or "Wiki Note:".
+ * In a many-class article, "#" and "##" headings group races and "###" or
+ * deeper headings name a race. Plain text is read as an introduction only above
+ * the first bonus line. Later text outside a race heading must start with
+ * "Note:" or "Wiki Note:".
  */
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
@@ -28,6 +30,9 @@ const LEAD_IN_RE = /can (?:also )?choose (?:from )?the following:$/;
 const ANY_RACE_RE = /\bof any race can\b/;
 const NAMED_RACE_RE = /^(.+?) can also choose/;
 const NOTE_RE = /^(?:Wiki )?Note:/;
+const BOLD_LINE_RE = /\n\s*(?:\*\*|__)/;
+/** Heading levels that group races in a many-class article. */
+const MANY_CLASS_GROUP_DEPTH = 2;
 
 /** A node of the Markdown syntax tree, with the fields this parser reads. */
 interface MdNode {
@@ -46,8 +51,8 @@ export type FcbLine =
 
 interface ParseState {
   source: string;
-  /** Headings such as "Core Races" that only group race headings. */
-  groupHeadings: ReadonlySet<MdNode>;
+  /** Headings down to this level name no race. */
+  groupDepth: number;
   heading?: string;
   /** Race named by the latest "... can choose the following:" sentence. */
   audience?: string;
@@ -89,6 +94,15 @@ function slice(state: ParseState, start: number, end: number): string {
   return state.source.slice(start, end).trim();
 }
 
+/** A second line could be another bonus, so one bonus stays on one line. */
+function assertOneLine(state: ParseState, paragraph: MdNode): void {
+  const { start, end } = offsets(paragraph);
+  const text = slice(state, start, end);
+  if (text.includes("\n")) {
+    throw new Error(`Put a blank line between FCB lines: "${text}"`);
+  }
+}
+
 /** The `**Name:** bonus` or `**Name**: bonus` form of a paragraph. */
 function labelledParts(
   state: ParseState,
@@ -105,11 +119,9 @@ function labelledParts(
     }
     bonusStart = end + 1;
   }
+  assertOneLine(state, paragraph);
   const bonus = slice(state, bonusStart, offsets(paragraph).end);
-  // A second line could be another bonus, so one bonus stays on one line.
-  if (bonus.includes("\n")) {
-    throw new Error(`Put a blank line between FCB lines: "${bonus}"`);
-  }
+  if (!bonus) throw new Error(`FCB line has no bonus: "${inner}"`);
   return { name: inner.replace(/:$/, "").trim(), bonus };
 }
 
@@ -137,6 +149,9 @@ function readParagraph(state: ParseState, node: MdNode): void {
   }
   const { start, end } = offsets(node);
   const bonus = slice(state, start, end);
+  if (BOLD_LINE_RE.test(bonus)) {
+    throw new Error(`Put a blank line between FCB lines: "${bonus}"`);
+  }
   if (!state.heading) assertNotALostBonus(state.lines, bonus);
   state.lines.push({ kind: "prose", heading: state.heading, bonus });
 }
@@ -163,6 +178,7 @@ function readListItem(state: ParseState, item: MdNode): void {
     });
     return;
   }
+  assertOneLine(state, first);
   const { start, end } = offsets(first);
   const bonus = slice(state, start, end);
   if (!state.audience) {
@@ -174,9 +190,8 @@ function readListItem(state: ParseState, item: MdNode): void {
 const BLOCK_READERS: Record<string, (state: ParseState, node: MdNode) => void> =
   {
     heading: (state, node) => {
-      state.heading = state.groupHeadings.has(node)
-        ? undefined
-        : textOf(node).trim();
+      const namesRace = (node.depth ?? 0) > state.groupDepth;
+      state.heading = namesRace ? textOf(node).trim() : undefined;
       state.audience = undefined;
     },
     paragraph: readParagraph,
@@ -186,27 +201,15 @@ const BLOCK_READERS: Record<string, (state: ParseState, node: MdNode) => void> =
     thematicBreak: () => {},
   };
 
-/** A heading whose next heading is deeper groups races and names none. */
-function findGroupHeadings(blocks: MdNode[]): Set<MdNode> {
-  const headings = blocks.filter((block) => block.type === "heading");
-  return new Set(
-    headings.filter(
-      (heading, at) => (headings[at + 1]?.depth ?? 0) > (heading.depth ?? 0),
-    ),
-  );
-}
-
 /** Every line of an FCB article body. Unknown block types throw. */
-export function parseFcbBody(body: string): FcbLine[] {
+export function parseFcbBody(body: string, groupDepth = 0): FcbLine[] {
   const source = body.replace(/\r\n/g, "\n");
   const tree = unified()
     .use(remarkParse)
     .use(remarkGfm)
     .parse(source) as MdNode;
-  const blocks = tree.children ?? [];
-  const groupHeadings = findGroupHeadings(blocks);
-  const state: ParseState = { source, groupHeadings, lines: [] };
-  for (const node of blocks) {
+  const state: ParseState = { source, groupDepth, lines: [] };
+  for (const node of tree.children ?? []) {
     const read = BLOCK_READERS[node.type];
     if (!read) throw new Error(`Unsupported "${node.type}" block in FCB text`);
     read(state, node);
@@ -293,10 +296,9 @@ function articleRows(
     0,
     -ARTICLE_SUFFIX.length,
   );
-  const lines = parseFcbBody(body);
   return classes.has(systemIdKey(article.system ?? "", prefix))
-    ? singleClassRows(prefix, lines)
-    : multiClassRows(lines);
+    ? singleClassRows(prefix, parseFcbBody(body))
+    : multiClassRows(parseFcbBody(body, MANY_CLASS_GROUP_DEPTH));
 }
 
 export function isFcbArticle(article: ArticleEntry): boolean {
