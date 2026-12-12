@@ -25,6 +25,8 @@ const INVENTORY_JSON_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.json");
 const INVENTORY_MD_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.md");
 
 const OUT_OF_SCOPE_PRESCAN_SHARD = "out_of_scope_prescan";
+const LIVE_SYSTEMS = new Set(["power", "might", "guile", "champions", "pf1e"]);
+const EXACT_OWNED_TYPES = new Set(["archetype", "class", "sphere"]);
 
 const ARTICLE_SLUG_ALIASES = new Map([
   ["how-to-build-a-spherecaster", ["how-to-build-spherecaster"]],
@@ -35,10 +37,26 @@ const ARTICLE_SLUG_ALIASES = new Map([
   ["magical-items", ["magical-items", "magic-items"]],
   ["implements", ["implements"]],
   ["spell-engines", ["spell-engines"]],
-  ["weapons", ["weapons", "weapons-part-1"]],
-  ["sphere-templates", ["sphere-templates", "templates-part-1"]],
-  ["origins", ["origins", "origins-part-1"]],
-  ["mythic-spheres", ["mythic-spheres", "mythic-spheres-part-1"]],
+  ["weapons", ["weapons", "weapons-part-1", "weapons-part-2"]],
+  [
+    "sphere-templates",
+    ["sphere-templates", "sphere-templates-part-2", "templates-part-1"],
+  ],
+  ["sphere-bestiary", ["sphere-bestiary", "sphere-bestiary-part-2"]],
+  [
+    "practitioner-bestiary",
+    ["practitioner-bestiary", "practitioner-bestiary-part-2"],
+  ],
+  ["airship-rules", ["airship-rules", "airship-rules-part-2"]],
+  ["origins", ["origins", "origins-part-1", "origins-part-2"]],
+  [
+    "mythic-spheres",
+    ["mythic-spheres", "mythic-spheres-part-1", "mythic-spheres-part-2"],
+  ],
+  [
+    "mythic-spheres-2",
+    ["mythic-spheres-2", "mythic-spheres-2-part-2", "mythic-spheres-2-part-3"],
+  ],
   ["wild-magic", ["wild-magic"]],
   ["using-tinker", ["using-tinker-sphere"]],
   ["tinker-packages", ["tinker-packages"]],
@@ -132,7 +150,10 @@ const GUIDE_MULTI_PATHS = new Map([
 const ENTRY_TYPES_BY_KIND = {
   sphere: ["sphere"],
   variant: ["sphere"],
+  "sphere-package": ["talent", "sphere"],
   talent: ["talent", "drawback", "class-trait"],
+  "advanced-talent": ["talent"],
+  "legendary-talent": ["talent"],
   feat: ["feat"],
   class: ["class"],
   "prestige-class": ["class"],
@@ -145,7 +166,24 @@ const ENTRY_TYPES_BY_KIND = {
   tradition: ["tradition"],
   item: ["magic-item", "article"],
   "magic-item": ["magic-item"],
+  // Article-only kinds must never false-match standalone talents or feats.
+  template: ["article"],
+  creature: ["article"],
+  race: ["article"],
+  fcb: ["article"],
+  oath: ["article"],
+  technique: ["article"],
+  trait: ["article"],
+  virtue: ["article"],
   rule: ["article", "sphere"],
+  option: [
+    "class-trait",
+    "archetype-feature",
+    "class-feature",
+    "feat",
+    "talent",
+    "article",
+  ],
   other: [
     "feat",
     "talent",
@@ -348,9 +386,22 @@ export function buildContentIndex(contentDir = CONTENT_DIR) {
 
 // ─── Context-Aware Matching Helpers ───────────────────────────────────────────
 
-function matchesSystemContext(rec, pageSystem) {
-  if (!pageSystem || pageSystem === "multi") return true;
-  return rec.system === pageSystem;
+function hasExplicitOwnership(rec, page) {
+  if (rec.className === page.slug || rec.archetypeId === page.slug) return true;
+  if (EXACT_OWNED_TYPES.has(rec.type) && rec.id === page.slug) return true;
+  return (
+    PARENT_SCOPED_CATEGORIES.has(page.category) &&
+    PARENT_OWNED_TYPES.has(rec.type) &&
+    rec.id.startsWith(`${page.slug}-`)
+  );
+}
+
+function matchesSystemContext(rec, page) {
+  if (!page.system || page.system === "multi" || page.system === "pf1e") {
+    return LIVE_SYSTEMS.has(rec.system);
+  }
+  if (rec.system === page.system) return true;
+  return LIVE_SYSTEMS.has(rec.system) && hasExplicitOwnership(rec, page);
 }
 
 function matchesParentContext(rec, page) {
@@ -364,8 +415,7 @@ function matchesParentContext(rec, page) {
 function filterContextRecords(records, page, preferredBook) {
   if (!records?.length) return [];
   const scoped = records.filter(
-    (rec) =>
-      matchesSystemContext(rec, page.system) && matchesParentContext(rec, page),
+    (rec) => matchesSystemContext(rec, page) && matchesParentContext(rec, page),
   );
   if (!preferredBook) return scoped;
   const bookHits = scoped.filter((rec) => rec.bookSlug === preferredBook);
@@ -375,11 +425,13 @@ function filterContextRecords(records, page, preferredBook) {
 function pickBestContextRecord(records, page, preferredBook) {
   const filtered = filterContextRecords(records, page, preferredBook);
   if (filtered.length === 0) return null;
+  const sameSystem = filtered.filter((rec) => rec.system === page.system);
+  const pool = sameSystem.length > 0 ? sameSystem : filtered;
   if (page.category === "feats") {
-    const catHit = filtered.find((rec) => rec.category === page.slug);
+    const catHit = pool.find((rec) => rec.category === page.slug);
     if (catHit) return catHit;
   }
-  return filtered[0];
+  return pool[0];
 }
 
 function findItemMatchInPolishedDark(item, index) {
@@ -468,7 +520,17 @@ function findWildMagicMatch(page, id, nameSlug, index) {
   return hit?.relRepo ?? null;
 }
 
-function findEmbeddedPageMatch(page, id, index) {
+function findHeadingInPagePaths(candidates, page, pagePaths, index) {
+  for (const cand of candidates) {
+    const hit =
+      pickBestContextRecord(index.articleHeadings.get(cand), page) ??
+      pickBestContextRecord(index.sphereHeadings.get(cand), page);
+    if (hit && pagePaths.includes(hit.relRepo)) return hit.relRepo;
+  }
+  return null;
+}
+
+function findEmbeddedPageMatch(page, item, index) {
   const pagePaths = findPageLevelMatches(page, index);
   if (pagePaths.length === 0) return null;
   const isArticleOwned =
@@ -476,12 +538,10 @@ function findEmbeddedPageMatch(page, id, index) {
     page.category === "guide" ||
     page.category === "fcb";
   if (isArticleOwned) return pagePaths[0];
-  const heading =
-    pickBestContextRecord(index.articleHeadings.get(id), page) ??
-    pickBestContextRecord(index.sphereHeadings.get(id), page);
-  return heading && pagePaths.includes(heading.relRepo)
-    ? heading.relRepo
-    : null;
+  const candidates = [
+    ...new Set([item.id, ...buildItemNameCandidates(page, item)]),
+  ];
+  return findHeadingInPagePaths(candidates, page, pagePaths, index);
 }
 
 function findFallbackItemMatch(page, item, nameSlug, index) {
@@ -491,12 +551,12 @@ function findFallbackItemMatch(page, item, nameSlug, index) {
     const firstPage = findPageLevelMatches(page, index)[0];
     if (firstPage) return firstPage;
   }
-  return findEmbeddedPageMatch(page, item.id, index);
+  return findEmbeddedPageMatch(page, item, index);
 }
 
 function findItemMatchGeneric(page, item, index) {
   if (ARTICLE_FIRST_CATEGORIES.has(page.category)) {
-    const embedded = findEmbeddedPageMatch(page, item.id, index);
+    const embedded = findEmbeddedPageMatch(page, item, index);
     if (embedded) return embedded;
   }
   const idCandidates = buildItemIdCandidates(page, item);
@@ -523,7 +583,7 @@ function collectSlugPaths(slug, page, index, paths) {
   ];
   for (const map of maps) {
     for (const rec of map.get(slug) ?? []) {
-      if (matchesSystemContext(rec, page.system)) paths.add(rec.relRepo);
+      if (matchesSystemContext(rec, page)) paths.add(rec.relRepo);
     }
   }
 }
