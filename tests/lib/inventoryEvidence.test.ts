@@ -16,10 +16,13 @@ import {
   weighEvidence,
 } from "../../scripts/lib/inventory-evidence.mjs";
 import {
+  holdsClassStat,
+  holdsTradition,
+} from "../../scripts/lib/inventory-structured.mjs";
+import {
   buildWordRunSet,
   findTextGaps,
 } from "../../scripts/lib/inventory-text-gaps.mjs";
-import { holdsTradition } from "../../scripts/lib/inventory-traditions.mjs";
 import { reconcileInventoryData } from "../../scripts/reconcile-wikidot-inventory.mjs";
 
 const RAGE =
@@ -139,6 +142,33 @@ describe("inventory text evidence", () => {
     );
   });
 
+  it("ignores widget code and reads class statistics from frontmatter", () => {
+    const source = `++++ Rage\n${RAGE}\n[[html]]\n<script>var ${CALM}</script>\n[[/html]]\n`;
+
+    expect(verdict(source, { name: "Rage" }, `## Rage\n${RAGE}`)).toBe(
+      "present",
+    );
+    expect(holdsClassStat("Hit Dice", "d6", doc("hitDie: 6"))).toBe(true);
+    expect(holdsClassStat("Hit Dice", "d8", doc("hitDie: 6"))).toBe(false);
+    expect(
+      holdsClassStat(
+        "Skill Ranks at Each Level",
+        "4 + Int modifier.",
+        doc("skillRanks: 4"),
+      ),
+    ).toBe(true);
+  });
+
+  it("finds a sphere's wild magic table under its short heading", () => {
+    const source = `++++ Wild Magic Table\n|| 1 || ${RAGE} ||\n`;
+    const item = { name: "Fate Wild Magic Table" };
+
+    const table = `## Wild Magic Table\n| 1 | ${RAGE} |`;
+
+    expect(verdict(source, item, table)).toBe("present");
+    expect(verdict(source, item, CALM)).toBe("absent");
+  });
+
   it("reads the Gleam of Eternity tab as an alternate version", () => {
     const source = `[[tab Gleam of Eternity]]\n${CALM}\n[[/tab]]\n`;
 
@@ -196,6 +226,8 @@ describe("book editions in tabs", () => {
       "[[tab Old Rules]]",
       "**Old Rules**",
       "++++ Rage [ACS:SLB]",
+      "++++ Calm",
+      "Your mind settles [ACS:SLB]",
       "[[/tab]]",
     ].join("\n");
     const gaps = findEditionGaps(
@@ -204,10 +236,10 @@ describe("book editions in tabs", () => {
         ...books,
         ["arcforge campaign setting spheres left behind", "left-behind"],
       ]),
-      new Map([["new-rules", new Set(["rage"])]]),
+      new Map([["new-rules", new Set(["rage", "calm"])]]),
     );
 
-    expect(gaps.map((gap) => gap.book)).toEqual(["left-behind"]);
+    expect(gaps.map((gap) => gap.book)).toEqual(["left-behind", "left-behind"]);
   });
 
   it("lists a name that only the other book holds, and marks its item", () => {
@@ -300,7 +332,7 @@ describe("reconciliation with the archive", () => {
     expect(again.pages).toEqual(first.pages);
   });
 
-  it("does not keep an unlocated page match on a page with missing rules", () => {
+  it("leaves an unlocated match unverified when its page lacks rules", () => {
     const inventory = structuredClone(INVENTORY);
     inventory.pages[0].items = [
       {
@@ -311,10 +343,39 @@ describe("reconciliation with the archive", () => {
         repo_path: "src/content/book/might/spheres/anger.md" as never,
       },
     ];
+    const first = reconcileInventoryData(inventory, contentDir, { archiveDir });
+    const [item] = first.pages[0].items;
+
+    expect([item.status, item.unmatched_paragraphs]).toEqual(["unverified", 1]);
+    expect(first.pages[0].status).toBe("ported");
+    expect(
+      reconcileInventoryData(first, contentDir, { archiveDir }).pages,
+    ).toEqual(first.pages);
+  });
+
+  it("does not accept a casting tradition with another name", () => {
+    const traditions = "book/power/casting-traditions/traditions/custom";
+    writeFiles(root, {
+      [`src/content/${traditions}/akashic-tech.md`]:
+        "---\nid: akashic-tech\nname: Akashic Tech\n---\n",
+      "archive/traditions.txt":
+        "++ Casting Traditions\n++++ Akashic\n* **Boons:** Techno-Miraculous\n",
+    });
+    const inventory = structuredClone(INVENTORY);
+    inventory.pages[0].file = "traditions.txt";
+    inventory.pages[0].items = [
+      {
+        name: "Akashic",
+        id: "akashic",
+        section: "Casting Traditions",
+        status: "ported",
+        repo_path: `src/content/${traditions}/akashic-tech.md` as never,
+      },
+    ];
     const [item] = reconcileInventoryData(inventory, contentDir, { archiveDir })
       .pages[0].items;
 
-    expect([item.status, item.unverified]).toEqual(["partial", true]);
+    expect(item.status).toBe("missing");
   });
 
   it("skips source evidence when the archive is absent", () => {

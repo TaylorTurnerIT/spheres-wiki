@@ -108,17 +108,20 @@ function editionGapSection(gaps) {
 function unverifiedSection(pages) {
   const rows = pages.flatMap((page) =>
     (page.items ?? [])
-      .filter((item) => item.unverified)
-      .map((item) => `| \`${page.slug}\` | ${item.name} | ${item.status} |`),
+      .filter((item) => item.status === "unverified")
+      .map(
+        (item) =>
+          `| \`${page.slug}\` | ${item.name} | ${item.unmatched_paragraphs} |`,
+      ),
   );
   if (rows.length === 0) return [];
   return [
-    "## Items Not Checked Against Text",
+    "## Unverified Items",
     "",
-    "These items match a whole page, and the archive has no block under their name. They are `partial` when the page has a missing rules paragraph.",
+    "The archive has no block under the name of each item, and the files of its page lack some rules paragraphs of the page. These items are not confirmed as `ported` or as gaps. A person must check them. Page status does not count them.",
     "",
-    "| Page | Item | Status |",
-    "|---|---|---|",
+    "| Page | Item | Page paragraphs not in its own files |",
+    "|---|---|---:|",
     ...rows,
     "",
   ];

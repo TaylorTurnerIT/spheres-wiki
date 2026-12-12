@@ -19,11 +19,13 @@ import {
   toEvidenceDocument,
   weighEvidence,
 } from "./inventory-evidence.mjs";
+import { holdsClassStat, holdsTradition } from "./inventory-structured.mjs";
 import { buildWordRunSet, findTextGaps } from "./inventory-text-gaps.mjs";
-import { holdsTradition } from "./inventory-traditions.mjs";
 
 const TEXT_EVIDENCE = "source-text";
 const TRADITION_EVIDENCE = "structured-tradition";
+const CLASS_STAT_EVIDENCE = "class-frontmatter";
+const PAGE_EVIDENCE = "page-text";
 
 const PARENT_OWNED_TYPES = new Set([
   "class-feature",
@@ -55,17 +57,20 @@ function unsuffixedItemName(record) {
   return record.nameSlug.replace(/-(?:armor|weapon|implement|shield)$/, "");
 }
 
-function indexNames(maps, record) {
-  if (PARENT_OWNED_TYPES.has(record.type)) return;
+/** The names an entry answers to: its own, and its headings. */
+function recordKeys(record) {
   const names = [
     record.nameSlug,
     record.id,
     unsuffixedItemName(record),
     ...record.headings,
   ].filter(Boolean);
-  for (const name of new Set(names.map(compactKey))) {
-    push(maps.named, name, record);
-  }
+  return new Set(names.map(compactKey));
+}
+
+function indexNames(maps, record) {
+  if (PARENT_OWNED_TYPES.has(record.type)) return;
+  for (const name of recordKeys(record)) push(maps.named, name, record);
 }
 
 function indexContextRecords(records) {
@@ -204,6 +209,22 @@ function namedRecords(item, context) {
   );
 }
 
+/** A class statistic is ported as class frontmatter, not as prose. */
+function structuredClassStat(item, blocks, docs, context) {
+  const name = String(item.name ?? item.id);
+  const doc = docs.find(
+    (candidate) =>
+      context.index.byRelRepo.get(candidate.relRepo)?.type === "class" &&
+      blocks.some((block) => holdsClassStat(name, block.text, candidate)),
+  );
+  if (!doc) return null;
+  return {
+    verdict: "present",
+    relRepo: doc.relRepo,
+    evidence: CLASS_STAT_EVIDENCE,
+  };
+}
+
 /** A casting tradition is ported as structured frontmatter, not as prose. */
 function structuredTradition(item, blocks, docs, context) {
   if (!/tradition/i.test(item.section ?? "")) return null;
@@ -242,7 +263,11 @@ function weighItem(item, parsed, docs, context) {
   if (elsewhere.verdict === "present") {
     return { ...elsewhere, evidence: TEXT_EVIDENCE };
   }
-  return structuredTradition(item, blocks, docs, context) ?? local;
+  return (
+    structuredClassStat(item, blocks, docs, context) ??
+    structuredTradition(item, blocks, docs, context) ??
+    local
+  );
 }
 
 /**
@@ -259,9 +284,25 @@ function isPageLevelMatch(page, item, context) {
   );
 }
 
+/**
+ * A casting tradition with another name is another tradition (`Akashic Tech`
+ * is not `Akashic`), so its mechanics must be checked.
+ */
+function isOtherTradition(item, context) {
+  const record = context.index.byRelRepo.get(item.repo_path);
+  if (record?.type !== "tradition") return false;
+  const name = String(item.name ?? item.id);
+  const own = recordKeys(record);
+  return !own.has(compactKey(normalizeText(name)));
+}
+
 function needsEvidence(page, item, context) {
   if (SKIPPED_STATUSES.has(item.status)) return false;
-  return item.status !== "ported" || isPageLevelMatch(page, item, context);
+  return (
+    item.status !== "ported" ||
+    isPageLevelMatch(page, item, context) ||
+    isOtherTradition(item, context)
+  );
 }
 
 function markPorted(item, result) {
@@ -296,15 +337,38 @@ function applyVerdict(item, result) {
   return undefined;
 }
 
+/** Rules paragraphs of the page that its own entry files do not hold. */
+function paragraphsOutsidePage(page, docs, context) {
+  const own = buildWordRunSet(docs.map((doc) => doc.words));
+  return findTextGaps(context.readSource(page.file), own).filter(
+    (gap) => gap.kind === "rules",
+  ).length;
+}
+
 /**
- * No source block was found, so a page match proves nothing about the text. It
- * stands only while the page has no missing rules paragraph.
+ * No source block was found under the item's name, so only the whole page can
+ * prove it. A match that the page text does not prove is `unverified`: it is
+ * neither ported nor a confirmed gap.
  */
-function markUnverified(page, item, context) {
-  if (item.status !== "ported") return;
-  item.unverified = true;
-  const gaps = pageTextGaps(page, context);
-  if (gaps.some((gap) => gap.kind === "rules")) item.status = "partial";
+function weighUnlocated(page, item, docs, context) {
+  // Judged again when evidence adds a file to the page.
+  if (item.status !== "ported" && item.status !== "unverified") return;
+  const outside = paragraphsOutsidePage(page, docs, context);
+  if (outside === 0) {
+    item.status = "ported";
+    item.evidence = PAGE_EVIDENCE;
+    delete item.unmatched_paragraphs;
+    return;
+  }
+  item.status = "unverified";
+  item.unmatched_paragraphs = outside;
+}
+
+/** Keep the name match that a verdict replaces, so a later run can restore it. */
+function keepNameMatch(item) {
+  if (item.status === "ported" && !item.evidence) {
+    item.matched_path ??= item.repo_path;
+  }
 }
 
 /** Re-decide every open or page-level item of one page from its source text. */
@@ -319,7 +383,9 @@ export function applySourceEvidence(page, repoPaths, context) {
     const result =
       wholePageVerdict(page, item, repoPaths, context) ??
       weighItem(item, parsed, docs, context);
-    if (result.verdict === "unlocated") markUnverified(page, item, context);
+    keepNameMatch(item);
+    if (result.verdict === "unlocated")
+      weighUnlocated(page, item, docs, context);
     else applyVerdict(item, result);
   }
 }

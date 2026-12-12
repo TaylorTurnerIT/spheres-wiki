@@ -984,14 +984,22 @@ function reconcileSingleItem(page, item, index) {
   }
 }
 
-/** Forget earlier evidence verdicts so that each run re-reads the source. */
+/**
+ * Forget earlier evidence verdicts so that each run re-reads the source. An
+ * item that evidence took from a name match returns to that match.
+ */
 function resetEvidence(page) {
   for (const item of page.items ?? []) {
-    delete item.unverified;
-    if (!item.evidence) continue;
+    delete item.unmatched_paragraphs;
+    if (item.matched_path) {
+      item.status = "ported";
+      item.repo_path = item.matched_path;
+    } else if (item.evidence) {
+      item.status = "missing";
+      item.repo_path = null;
+    }
+    delete item.matched_path;
     delete item.evidence;
-    item.status = "missing";
-    item.repo_path = null;
   }
 }
 
@@ -1037,8 +1045,13 @@ function reconcilePageItems(page, index, context) {
   );
 }
 
+/** An `unverified` item is not a confirmed gap, so it does not hold a page. */
+const UNCOUNTED_STATUSES = new Set(["out-of-scope", "unverified"]);
+
 function derivePageStatus(page, repoPaths) {
-  const items = (page.items ?? []).filter((i) => i.status !== "out-of-scope");
+  const items = (page.items ?? []).filter(
+    (i) => !UNCOUNTED_STATUSES.has(i.status),
+  );
   if (items.length === 0) return repoPaths.length > 0 ? "ported" : "missing";
   const ported = items.filter((i) => i.status === "ported").length;
   if (ported === items.length) return "ported";
@@ -1423,9 +1436,10 @@ export function renderInventoryMarkdown(inv) {
     "",
     "### How an Item Gets Its Status",
     "",
-    "- An item is `ported` when it has its own entry, or when the words of its source block are in the files of the same page, owner, or sphere. A name match alone does not mark an item `ported` when the match is a whole page.",
+    "- An item is `ported` when it has its own entry, or when the words of its source block are in the files of the same page, owner, or sphere. A name match alone does not mark an item `ported` when the match is a whole page or a casting tradition with another name.",
     "- `partial` means that only part of the source block is in the wiki.",
-    "- Items marked `evidence: source-text` or `evidence: structured-tradition` are checked again on each run that has the archive.",
+    "- `unverified` means that no source block or page text proves the match. It is not a confirmed gap. See **Unverified Items**.",
+    "- Items that have an `evidence` field are checked again on each run that has the archive.",
     "- An item with its own entry is matched by name. Its text is not compared, so see **Missing Source Paragraphs** for dropped text.",
     "",
     "## Rollup by System and Status",

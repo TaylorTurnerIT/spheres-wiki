@@ -193,8 +193,26 @@ function addAnchor(state, found, index) {
 }
 
 /** Index the headings, bold lead-ins, and table rows of one archive page. */
+const MODULE_OPEN_RE = /^\s*\[\[(html|code)\b[^\]]*\]\]/i;
+const MODULE_CLOSE_RE = /\[\[\/(html|code)\]\]/i;
+
+/**
+ * Page lines with the body of each script or code widget blanked, so that line
+ * numbers stay true and widget code is never read as rules.
+ */
+export function sourceLines(text) {
+  let inside = false;
+  return String(text)
+    .split(/\r?\n/)
+    .map((line) => {
+      const hidden = inside || MODULE_OPEN_RE.test(line);
+      inside = hidden && !MODULE_CLOSE_RE.test(line);
+      return hidden ? "[[module]]" : line;
+    });
+}
+
 export function parseSourcePage(text) {
-  const lines = String(text).split(/\r?\n/);
+  const lines = sourceLines(text);
   const state = { anchors: [], stack: [], tab: null };
   for (const [index, line] of lines.entries()) {
     state.tab = trackTab(line, state.tab);
@@ -344,8 +362,14 @@ function nestedHits(positions, name) {
   return { hits, keys };
 }
 
-function candidateAnchors(parsed, item) {
+/** `Fate Wild Magic Table` is the `Wild Magic Table` of the Fate page. */
+function headingName(item) {
   const name = String(item.name ?? item.id);
+  return name.replace(/^.+ (Wild Magic Table)$/i, "$1");
+}
+
+function candidateAnchors(parsed, item) {
+  const name = headingName(item);
   const positions = parsed.anchors.map((anchor, position) => ({
     anchor,
     position,

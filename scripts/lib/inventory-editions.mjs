@@ -34,14 +34,23 @@ function citedBook(title, bookByTitle) {
   return code ? bookByTitle.get(CODE_BOOKS.get(code)) : undefined;
 }
 
+/** A heading may cite its book on the first line of its text instead. */
+function readCitation(entry, line, bookByTitle) {
+  if (!entry.pending || line.trim() === "") return;
+  entry.pending.cited ??= citedBook(line, bookByTitle);
+  entry.pending = null;
+}
+
 function readTabLine(entry, line, tab, bookByTitle) {
   entry.book ??= bookOfLine(line, tab, bookByTitle);
   const title = line.match(DEFINITION_RE)?.[1];
-  if (!title) return;
-  entry.names.set(editionKey(title), {
+  if (!title) return readCitation(entry, line, bookByTitle);
+  entry.pending = {
     name: title.trim(),
     cited: citedBook(title, bookByTitle),
-  });
+  };
+  entry.names.set(editionKey(title), entry.pending);
+  return undefined;
 }
 
 /** The tabs of a page that are named after a book, with what each defines. */
@@ -91,6 +100,9 @@ export function markOtherEditions(items, gaps) {
     const tab = String(item.section ?? "").split(" / ")[0];
     if (!open.has(`${tab}|${editionKey(item.name)}`)) continue;
     if (item.status === "out-of-scope") continue;
+    if (item.status === "ported" && !item.evidence) {
+      item.matched_path ??= item.repo_path;
+    }
     item.status = item.repo_path ? "partial" : "missing";
     item.evidence = "other-edition";
   }

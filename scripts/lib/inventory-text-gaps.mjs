@@ -6,6 +6,7 @@
 import {
   ALTERNATE_VERSION_TABS,
   normalizeText,
+  sourceLines,
   trackTab,
 } from "./inventory-evidence.mjs";
 
@@ -18,7 +19,7 @@ const EXCERPT_CHARS = 110;
 
 /** Tables, Wikidot modules, citations, source lines, and wiki navigation. */
 const SKIPPED_LINE_RE =
-  /^\s*(?:\|\||\[\[|\^\^|(?:\*\*)?Source\b)|random\.org|click the header|this wiki|^\s*(?:\*\*|\/\/)?Wiki Note/i;
+  /^\s*(?:\|\||\[\[|\^\^|(?:\*\*)?Source\b)|random\.org|click the header|this wiki|^\s*\*\*See Also|can be found on the .{0,60}\[\[\[|^\s*(?:\*\*|\/\/)?Wiki Note/i;
 const HEADING_RE = /^(\++)\*?\s+(.*)$/;
 
 /** A grouping header; each entry below it states its own requirement. */
@@ -82,7 +83,7 @@ export function findTextGaps(source, runSet) {
   const headings = [];
   const gaps = [];
   let tab = null;
-  for (const [index, line] of String(source).split(/\r?\n/).entries()) {
+  for (const [index, line] of sourceLines(source).entries()) {
     tab = trackTab(line, tab);
     if (ALTERNATE_VERSION_TABS.includes(tab)) continue;
     if (trackHeading(headings, line)) continue;
