@@ -8,4 +8,5 @@ alters:
 ---
 
 Rather than the normal benefits of this class feature, impulsives gain a +3 bonus to concentration checks. This increases to +6 at 5th level.
+
 This modifies monitor expression
