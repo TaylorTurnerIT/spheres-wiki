@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-overcome-drawback"
 name: "Overcome Drawback"
+edition: "original"
 level: 6
 tags: []
 ---

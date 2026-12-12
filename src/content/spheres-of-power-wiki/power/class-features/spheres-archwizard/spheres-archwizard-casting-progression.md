@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-casting-progression"
 name: "Casting Progression"
+edition: "original"
 level: 1
 tags: []
 ---

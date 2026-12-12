@@ -349,7 +349,7 @@ describe("bookCuration", () => {
     });
     expect(raw.staged).toBeUndefined();
     expect(raw.title).toBe("Spheres of Power Wiki");
-    expect(raw.edition).toBe("original");
+    expect(raw.edition).toBeUndefined();
     expect(isVisiblePublisherBook(wiki)).toBe(true);
     expect(isStoreBook(wiki)).toBe(false);
     expect(groupByPublisher([wiki])[0].name).toBe(

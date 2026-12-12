@@ -313,6 +313,19 @@ describe("slug/name normalization, citation routing, and disambiguation", () => 
 
     expect(
       resolveItemIdentity(
+        "Basic Wand",
+        "spell-engine",
+        "spheres-of-power-wiki",
+        "original",
+      ),
+    ).toMatchObject({
+      id: "basic-wand",
+      bookSlug: "spheres-of-power-wiki",
+      edition: "original",
+    });
+
+    expect(
+      resolveItemIdentity(
         "Mystery Item [UNKNOWN]",
         "marvelous-item",
         "ultimate-spheres-of-power",

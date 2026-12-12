@@ -40,6 +40,7 @@ export const MIXED_EDITION_BOOKS = new Set([
   "inventors-handbook",
   "mythic-spheres-of-power",
   "players-guide-to-skybourne",
+  "spheres-of-power-wiki",
   "wild-magic",
 ]);
 
@@ -106,7 +107,7 @@ export const OLD_ARTICLE_CONFIGS = Object.fromEntries(
     cfg("vigilante-talents", "Vigilante Talents", "spheres-of-power"),
     cfg("weapons", "Weapons", "spheres-of-power"),
     cfg("witch-hexes", "Witch Hexes", "spheres-of-power"),
-    // 1 article -> spheres-of-power-wiki (edition: "original" inherited from _book.yaml)
+    // 1 article -> spheres-of-power-wiki (mixed/editionless book -> explicit edition: "original")
     cfg("spell-engines", "Spell Engines", "spheres-of-power-wiki"),
     // 1 article -> fey-binders-handbook (edition: "original" inherited from _book.yaml)
     cfg("warpriest-blessings", "Warpriest Blessings", "fey-binders-handbook"),

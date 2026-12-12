@@ -1019,6 +1019,23 @@ describe("parseOldSopClass", () => {
     );
     expect(archParsed.errors).toEqual([]);
     expect(archParsed.classEntry.bookSlug).toBe("spheres-of-power-wiki");
+    expect(archParsed.classEntry.edition).toBe("original");
+    expect(renderClassMarkdown(archParsed.classEntry)).toContain(
+      'edition: "original"',
+    );
+    const archFeatures = archParsed.features as Array<{
+      id: string;
+      name: string;
+      edition?: string;
+      level: number | number[];
+      tags?: string[];
+      body?: string;
+    }>;
+    expect(archFeatures.length).toBeGreaterThan(0);
+    expect(archFeatures.every((f) => f.edition === "original")).toBe(true);
+    expect(renderClassFeatureMarkdown(archFeatures[0])).toContain(
+      'edition: "original"',
+    );
     expect(archParsed.classEntry.classTable?.extraHeaders).toEqual([
       "Magic Talents",
     ]);

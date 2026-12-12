@@ -2,6 +2,7 @@
 id: "wand-of-counterspelling"
 name: "Wand of Counterspelling"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "3000 gp"
 priceValue: 3000

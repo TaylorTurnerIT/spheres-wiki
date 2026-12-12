@@ -41,27 +41,69 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     document.body.innerHTML = "";
   });
 
-  it("classifies the community wiki book as its own original-edition publisher", () => {
+  it("classifies the community wiki book as edition-neutral while respecting explicit per-entry editions", () => {
     const wiki = loadBook("spheres-of-power-wiki");
     expect(wiki.publisher).toBe("Spheres of Power Wiki (Community)");
+    expect(wiki.edition).toBeUndefined();
     expect(classifyBookProvenance(wiki)).toBe(
-      "pub:spheres-of-power-wiki-community edition:original",
+      "pub:spheres-of-power-wiki-community",
     );
-    expect(classifyEntryProvenance(wiki, undefined, "power")).toBe(
-      "pub:spheres-of-power-wiki-community edition:original",
-    );
+
+    const exampleBuildProv = classifyEntryProvenance(wiki, undefined, "power");
+    expect(exampleBuildProv).toBe("pub:spheres-of-power-wiki-community");
     expect(classifyEntryProvenance(wiki, undefined, "might")).toBe(
       "pub:spheres-of-power-wiki-community",
+    );
+    expect(classifyEntryProvenance(wiki, undefined, "champions")).toBe(
+      "pub:spheres-of-power-wiki-community",
+    );
+
+    // Edition-neutral wiki entries (such as example builds) stay visible across
+    // Polished, Ultimate, and Original modes unless the publisher is hidden.
+    for (const powerEdition of ["polished", "ultimate", "original"] as const) {
+      expect(
+        isEntryVisibleForPreferences("power", exampleBuildProv, {
+          ...buildDefaultPreferences(),
+          powerEdition,
+        }),
+      ).toBe(true);
+    }
+    expect(
+      isEntryVisibleForPreferences("power", exampleBuildProv, {
+        ...buildDefaultPreferences(),
+        hiddenPublishers: ["spheres-of-power-wiki-community"],
+      }),
+    ).toBe(false);
+
+    // Explicitly tagged Original entries (such as spell-engines) still carry
+    // edition:original alongside the community publisher token.
+    const originalWikiEntryProv = classifyEntryProvenance(
+      wiki,
+      "original",
+      "power",
+    );
+    expect(originalWikiEntryProv).toBe(
+      "pub:spheres-of-power-wiki-community edition:original",
     );
     expect(
       isEntryVisibleForPreferences(
         "power",
-        "pub:spheres-of-power-wiki-community edition:original",
-        {
-          ...buildDefaultPreferences(),
-          hiddenPublishers: ["spheres-of-power-wiki-community"],
-        },
+        originalWikiEntryProv,
+        buildDefaultPreferences(),
       ),
+    ).toBe(false);
+    expect(
+      isEntryVisibleForPreferences("power", originalWikiEntryProv, {
+        ...buildDefaultPreferences(),
+        powerEdition: "original",
+      }),
+    ).toBe(true);
+    expect(
+      isEntryVisibleForPreferences("power", originalWikiEntryProv, {
+        ...buildDefaultPreferences(),
+        powerEdition: "original",
+        hiddenPublishers: ["spheres-of-power-wiki-community"],
+      }),
     ).toBe(false);
   });
 
@@ -828,5 +870,15 @@ describe("Polished default Power edition", () => {
     );
     expect(privacy).toMatch(/pref:power-edition[\s\S]*ultimate[\s\S]*original/);
     expect(privacy).toContain("default Polished mode");
+  });
+
+  it('ensures global.css hides [data-pref-hidden="true"] and .sphere-badge[hidden] cards', () => {
+    const globalCss = readFileSync(
+      path.resolve(process.cwd(), "src/styles/global.css"),
+      "utf8",
+    );
+    expect(globalCss).toMatch(
+      /\[data-pref-hidden="true"\][^{]*\.sphere-badge\[hidden\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
+    );
   });
 });

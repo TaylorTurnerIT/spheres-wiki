@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-detect-expertise"
 name: "Detect Expertise"
+edition: "original"
 level: 3
 tags: []
 ---

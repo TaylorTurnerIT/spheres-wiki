@@ -2,6 +2,7 @@
 id: "dungeoneers-box"
 name: "Dungeoneer's Box"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "16,000 gp"
 priceValue: 16000
