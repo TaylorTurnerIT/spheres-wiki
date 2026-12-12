@@ -13,18 +13,33 @@ interface Props {
   id?: string;
   /** Horizontal bubble alignment relative to the icon */
   align?: "start" | "center" | "end";
+  /** Make the info icon directly keyboard-focusable for standalone use */
+  focusable?: boolean;
+  /** Accessible label when focusable is true */
+  ariaLabel?: string;
   class?: string;
 }
 
-const { text, id, align = "center", class: cls } = Astro.props;
+const {
+  text,
+  id,
+  align = "center",
+  focusable = false,
+  ariaLabel,
+  class: cls,
+} = Astro.props;
 ---
 <span
   class:list={[
     "info-tooltip",
     align === "start" && "info-tooltip--start",
     align === "end" && "info-tooltip--end",
+    focusable && "info-tooltip--focusable",
     cls,
   ]}
+  tabindex={focusable ? 0 : undefined}
+  aria-label={focusable ? (ariaLabel ?? "More information") : undefined}
+  aria-describedby={focusable && id ? id : undefined}
 >
   <svg
     class="info-icon"
@@ -50,6 +65,16 @@ const { text, id, align = "center", class: cls } = Astro.props;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+  }
+
+  .info-tooltip--focusable {
+    cursor: help;
+    border-radius: 50%;
+  }
+
+  .info-tooltip--focusable:focus-visible {
+    outline: 2px solid var(--clr-active);
+    outline-offset: 2px;
   }
 
   /* Invisible hover bridge between the (i) icon and the floating bubble so
@@ -132,6 +157,20 @@ const { text, id, align = "center", class: cls } = Astro.props;
     visibility: visible;
     pointer-events: auto;
     transform: translateX(-50%) translateY(-8px) scale(1);
+  }
+
+  .info-tooltip[data-tooltip-dismissed="true"] .info-tooltip-content,
+  .info-tooltip[data-tooltip-dismissed="true"]:hover .info-tooltip-content,
+  .info-tooltip[data-tooltip-dismissed="true"]:focus-within .info-tooltip-content {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .info-tooltip[data-tooltip-dismissed="true"]::after,
+  .info-tooltip[data-tooltip-dismissed="true"]:hover::after,
+  .info-tooltip[data-tooltip-dismissed="true"]:focus-within::after {
+    pointer-events: none;
   }
 
   .info-tooltip-content::before,

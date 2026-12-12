@@ -315,13 +315,13 @@ for (let lvl = 1; lvl <= maxLevel; lvl++) {
 
   const rawMt = computeMagicTalents(lvl, cls.casterTier!);
   const mtDisplay = lvl === 1
-    ? `${rawMt - 2} <span class="tt" data-tooltip="All characters gain two bonus magic talents the first time they gain a level in a class with the casting class feature, regardless of which class is chosen.">(+2)</span>`
+    ? `${rawMt - 2} <span class="tt" tabindex="0" data-tooltip="All characters gain two bonus magic talents the first time they gain a level in a class with the casting class feature, regardless of which class is chosen.">(+2)</span>`
     : String(rawMt - 2);
 
   const castingCells = hasCasting ? [
     String(computeCasterLevel(lvl, cls.casterTier!)),
     mtDisplay,
-    `${lvl} + <span class="tt" data-tooltip="Casting Ability Modifier">CAM</span>`,
+    `${lvl} + <span class="tt" tabindex="0" data-tooltip="Casting Ability Modifier">CAM</span>`,
   ] : [];
 
   tableRows.push({

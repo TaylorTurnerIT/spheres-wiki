@@ -39,38 +39,23 @@ const { clsName, allHeaders, tableRows } = Astro.props;
 </div>
 
 <style>
-  /* ── Tooltip popup ── */
+  /* ── Tooltip trigger (rendered via global #global-tag-tooltip portal) ── */
   :global(.tt) {
     color: var(--clr-muted);
     text-decoration: none;
     border-bottom: 1px dotted var(--clr-muted);
     cursor: help;
-    position: relative;
   }
-  :global(.tt:hover) { color: var(--clr-active); }
-  :global(.tt::after) {
-    content: attr(data-tooltip);
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--clr-surface);
-    color: var(--clr-text);
-    border: 1px solid var(--clr-border);
-    border-radius: 8px;
-    padding: 0.6rem 0.9rem;
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-    max-width: 360px;
-    width: max-content;
-    white-space: normal;
-    box-shadow: var(--shadow-floating);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s ease;
-    z-index: 100;
+  :global(.tt:hover),
+  :global(.tt:focus-visible) {
+    color: var(--clr-active);
+    border-bottom-color: var(--clr-active);
   }
-  :global(.tt:hover::after) { opacity: 1; }
+  :global(.tt:focus-visible) {
+    outline: 2px solid var(--clr-active);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 
   /* ── Class Progression Table ── */
   .class-table-wrapper {
