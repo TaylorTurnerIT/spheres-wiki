@@ -2,7 +2,7 @@
   "meta": {
     "generated_at": "2026-12-12T00:00:00Z",
     "repo_branch": "parity/inventory-audit",
-    "repo_base_commit": "c0f62da65",
+    "repo_base_commit": "0f494a4bf",
     "repo_base_ref": "origin/main",
     "merged_prs_included": [
       "PR #72 (a37d1565): Might, Guile, and Champions getting-started guides and tradition pages",
@@ -16,21 +16,21 @@
     "archive_pages_total": 1864,
     "audited_pages_total": 760,
     "out_of_scope_sibling_prescan_total": 1104,
-    "repo_content_files_total": 17492,
+    "repo_content_files_total": 17573,
     "audit_method": "Deterministic reconciliation of all 1,864 archived Wikidot pages and 20,067 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then a dropped-paragraph check."
   },
   "summary": {
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 50,
-      "ported": 659
+      "partial": 36,
+      "ported": 673
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 50,
-      "ported": 659
+      "partial": 36,
+      "ported": 673
     },
     "pages_by_system": {
       "champions": 136,
@@ -44,13 +44,13 @@
     },
     "pages_by_system_status": {
       "champions": {
-        "partial": 9,
-        "ported": 127
+        "partial": 2,
+        "ported": 134
       },
       "guile": {
         "out-of-scope": 1,
-        "partial": 9,
-        "ported": 66
+        "partial": 8,
+        "ported": 67
       },
       "meta": {
         "meta": 31
@@ -58,8 +58,8 @@
       "might": {
         "meta": 1,
         "out-of-scope": 1,
-        "partial": 16,
-        "ported": 119
+        "partial": 11,
+        "ported": 124
       },
       "multi": {
         "partial": 2,
@@ -73,8 +73,8 @@
       },
       "power": {
         "meta": 1,
-        "partial": 14,
-        "ported": 290
+        "partial": 13,
+        "ported": 291
       }
     },
     "pages_by_system_category": {
@@ -174,8 +174,8 @@
       },
       "class": {
         "out-of-scope": 1,
-        "partial": 20,
-        "ported": 22
+        "partial": 6,
+        "ported": 36
       },
       "class-options": {
         "ported": 27
@@ -241,28 +241,28 @@
     },
     "items_total": 20067,
     "items_by_status": {
-      "missing": 113,
+      "missing": 59,
       "out-of-scope": 454,
       "partial": 33,
-      "ported": 19467
+      "ported": 19521
     },
     "items_by_system_status": {
       "champions": {
-        "missing": 32,
+        "missing": 1,
         "partial": 3,
-        "ported": 2366
+        "ported": 2397
       },
       "guile": {
-        "missing": 11,
+        "missing": 10,
         "out-of-scope": 39,
         "partial": 7,
-        "ported": 2741
+        "ported": 2742
       },
       "might": {
-        "missing": 34,
+        "missing": 13,
         "out-of-scope": 87,
         "partial": 4,
-        "ported": 3840
+        "ported": 3861
       },
       "multi": {
         "missing": 5,
@@ -277,9 +277,9 @@
         "ported": 246
       },
       "power": {
-        "missing": 20,
+        "missing": 19,
         "partial": 17,
-        "ported": 7915
+        "ported": 7916
       }
     },
     "items_by_kind_status": {
@@ -287,14 +287,13 @@
         "ported": 419
       },
       "archetype": {
-        "missing": 2,
         "out-of-scope": 3,
-        "ported": 398
+        "ported": 400
       },
       "archetype-feature": {
-        "missing": 15,
+        "missing": 1,
         "out-of-scope": 8,
-        "ported": 2651
+        "ported": 2665
       },
       "boon": {
         "ported": 61
@@ -310,9 +309,8 @@
         "ported": 768
       },
       "class-trait": {
-        "missing": 2,
         "out-of-scope": 5,
-        "ported": 2070
+        "ported": 2072
       },
       "creature": {
         "out-of-scope": 1,
@@ -343,16 +341,16 @@
         "ported": 23
       },
       "option": {
-        "missing": 8,
+        "missing": 6,
         "out-of-scope": 95,
         "partial": 5,
-        "ported": 2312
+        "ported": 2314
       },
       "other": {
-        "missing": 42,
+        "missing": 8,
         "out-of-scope": 117,
         "partial": 2,
-        "ported": 1283
+        "ported": 1317
       },
       "prestige-class": {
         "out-of-scope": 1,
@@ -403,12 +401,12 @@
     },
     "repo_content_by_system": {
       "built-in": 32,
-      "champions": 1613,
-      "guile": 1916,
-      "might": 2803,
+      "champions": 1642,
+      "guile": 1917,
+      "might": 2828,
       "neutral": 2,
       "pf1e": 69,
-      "power": 9968
+      "power": 9994
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -872,159 +870,9 @@
         "items_partial": 0,
         "items_missing": 1,
         "notes": "Missing class-feature files (4, mostly due to flat filename collision in USoP class-features/): Weapon and Armor Proficiency, Casting, Spell Pool, Magic Talents. All 12 Favored Class Bonuses are unported. Missing class-page feats (3): Channel Destruction, Greater, Ensouled Totem, Versatile Channeler. Blessing (5 tiers) and Blight (5 tiers) live inside soul-weaver-blessing.md and soul-weaver-blight.md."
-      },
-      {
-        "slug": "thaumaturge",
-        "title": "Thaumaturge",
-        "system": "power",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 58,
-        "items_ported": 57,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Missing class-feature files (3, mostly due to flat filename collision in USoP class-features/): Casting, Spell Pool, Magic Talents. All 21 Favored Class Bonuses are unported. Missing class-page feats (9): Forbidden Totem, Master Artisan, Master Of Cosmos, Master Of Death, Master Of Faerie, Occult Savant, Moderated Invocation, Totem Of The Darkest Aberration, Totem Of The Deepest Curse."
       }
     ],
     "p1_might_guile_champions_classes_and_traits": [
-      {
-        "slug": "crimson-dancer",
-        "title": "Crimson Dancer",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "The Crimson Dancer"
-        ],
-        "items_total": 68,
-        "items_ported": 50,
-        "items_partial": 0,
-        "items_missing": 18,
-        "notes": "Reconciled against src/content/: 36/68 extracted item(s) ported (32 missing)."
-      },
-      {
-        "slug": "dissident",
-        "title": "Dissident",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Legends of the Spheres",
-          "Diamond Spheres: Harmony & Discord",
-          "Arcforge Players Compendium"
-        ],
-        "items_total": 63,
-        "items_ported": 62,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "20-level Champions class (Mid-Caster + Blended Training combat/magic/skill) with 6 Strifes, 34 Nuances, Dichotomous Strife ACF, and Extra Nuance feat. Extra Nuance is ported in legends-of-the-spheres/guile/feats/operative/; the class and traits are missing."
-      },
-      {
-        "slug": "dragoon-class",
-        "title": "Dragoon",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Lost Champions: Dragoon"
-        ],
-        "items_total": 80,
-        "items_ported": 76,
-        "items_partial": 0,
-        "items_missing": 4,
-        "notes": "Reconciled against src/content/: 2/80 extracted item(s) ported (78 missing)."
-      },
-      {
-        "slug": "prodigy",
-        "title": "Prodigy",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Champions of the Spheres",
-          "Youxia Handbook",
-          "Legends of the Spheres",
-          "Diamond Spheres: Erudition & Esoterica",
-          "Archmagi Handbook",
-          "Spheres of Ultimate Engineering",
-          "Spheres Apocrypha",
-          "Card Casting 2",
-          "Arcforge Players Compendium",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 113,
-        "items_ported": 110,
-        "items_partial": 0,
-        "items_missing": 3,
-        "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (24 files: class + 23 class-features). In origin/feat/core-classes-44, 86 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 0 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
-      },
-      {
-        "slug": "raveler-class",
-        "title": "Raveler",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Akashic Spheres: Unwoven Magic",
-          "Baron's Uncanny Gateway"
-        ],
-        "items_total": 56,
-        "items_ported": 53,
-        "items_partial": 0,
-        "items_missing": 3,
-        "notes": "Reconciled against src/content/: 15/56 extracted item(s) ported (41 missing)."
-      },
-      {
-        "slug": "reaper",
-        "title": "Reaper",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Lost Spheres Publishing (3PP)",
-          "Blood and Portents",
-          "Baron's Otherworldly Citadel",
-          "Baron's Uncanny Gateway",
-          "Lost Champions Reaper: Apocrypha"
-        ],
-        "items_total": 147,
-        "items_ported": 146,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Reconciled against src/content/: 58/147 extracted item(s) ported (89 missing)."
-      },
-      {
-        "slug": "troubadour",
-        "title": "Troubadour",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Champions of the Spheres",
-          "Legends of the Spheres",
-          "Diamond Spheres: Hustle & Bustle",
-          "Baron's Secluded Library",
-          "Expanded Options 3",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 58,
-        "items_ported": 57,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (16 files: class + 15 class-features). In origin/feat/core-classes-44, 40 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 2 ACF/feat/equipment items and 0 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
-      },
       {
         "slug": "agent",
         "title": "Agent",
@@ -1042,24 +890,6 @@
         "items_partial": 0,
         "items_missing": 2,
         "notes": "Reconciled against src/content/: 26/50 extracted item(s) ported (24 missing)."
-      },
-      {
-        "slug": "bravo",
-        "title": "Bravo",
-        "system": "guile",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Legends of the Spheres",
-          "Diamond Spheres: Hustle & Bustle",
-          "Baron's Glorious Arena"
-        ],
-        "items_total": 39,
-        "items_ported": 38,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "20-level Guile base class with 12 Whims, Prowess ACF, 2 Bravo Feats, and FCBs. Both Bravo Feats (Awesome Stunt, Cunning Accuracy) are ported in diamond-spheres-hustle-and-bustle; class, features, whims, and ACF are missing."
       },
       {
         "slug": "mastermind",
@@ -1080,120 +910,6 @@
         "notes": "Reconciled against src/content/: 20/122 extracted item(s) ported (102 missing)."
       },
       {
-        "slug": "armiger",
-        "title": "Armiger",
-        "system": "might",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Might",
-          "Champions of the Spheres",
-          "Legends of the Spheres",
-          "Beast Tamer's Handbook",
-          "Conqueror's Handbook",
-          "Diamond Spheres: Expanded Tinker and Silverminds",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 65,
-        "items_ported": 62,
-        "items_partial": 0,
-        "items_missing": 3,
-        "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (11 files: class + 10 class-features). In origin/feat/core-classes-44, 35 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 16 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
-      },
-      {
-        "slug": "blacksmith",
-        "title": "Blacksmith",
-        "system": "might",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Might",
-          "The Highlander's Handbook",
-          "Spheres Apocrypha: Armor Talents 2",
-          "Beast Tamer's Handbook",
-          "Conqueror's Handbook",
-          "Blood and Portents",
-          "Spheres of Ultimate Engineering",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 65,
-        "items_ported": 62,
-        "items_partial": 0,
-        "items_missing": 3,
-        "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (11 files: class + 10 class-features). In origin/feat/core-classes-44, 36 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 4 ACF/feat/equipment items and 14 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
-      },
-      {
-        "slug": "commander",
-        "title": "Commander",
-        "system": "might",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Might",
-          "Arcforge Players Compendium",
-          "Stunts & Ploys",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 56,
-        "items_ported": 53,
-        "items_partial": 0,
-        "items_missing": 3,
-        "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (10 files: class + 9 class-features). In origin/feat/core-classes-44, 31 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 12 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
-      },
-      {
-        "slug": "conscript",
-        "title": "Conscript",
-        "system": "might",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Might",
-          "Conqueror's Handbook",
-          "Crimson Dancer",
-          "Cataclysm Handbook",
-          "Youxia Handbook",
-          "Origin",
-          "Arcforge Players Compendium",
-          "The Highlander's Handbook",
-          "Spheres of Ultimate Engineering",
-          "Expanded Options 3",
-          "Baron's Glorious Arena",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 89,
-        "items_ported": 88,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (6 files: class + 5 class-features). In origin/feat/core-classes-44, 61 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 2 ACF/feat/equipment items and 20 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
-      },
-      {
-        "slug": "scholar",
-        "title": "Scholar",
-        "system": "might",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Might",
-          "Champions of the Spheres",
-          "Archetypes of Power 2",
-          "Blood and Portents",
-          "Legends of the Spheres",
-          "Gravecaller's Handbook",
-          "Alienist's Handbook",
-          "Treasures of the Spheres: Weapons and Tools"
-        ],
-        "items_total": 81,
-        "items_ported": 78,
-        "items_partial": 0,
-        "items_missing": 3,
-        "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (11 files: class + 10 class-features). In origin/feat/core-classes-44, 53 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 14 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
-      },
-      {
         "slug": "sentinel",
         "title": "Sentinel",
         "system": "might",
@@ -1205,9 +921,9 @@
           "Treasures of the Spheres: Weapons and Tools"
         ],
         "items_total": 39,
-        "items_ported": 36,
+        "items_ported": 38,
         "items_partial": 1,
-        "items_missing": 2,
+        "items_missing": 0,
         "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (24 files: class + 23 class-features). In origin/feat/core-classes-44, 0 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 4 ACF/feat/equipment items and 11 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
       },
       {
@@ -1224,9 +940,9 @@
           "Treasures of the Spheres: Weapons and Tools"
         ],
         "items_total": 72,
-        "items_ported": 68,
+        "items_ported": 71,
         "items_partial": 0,
-        "items_missing": 4,
+        "items_missing": 1,
         "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (16 files: class + 15 class-features). In origin/feat/core-classes-44, 42 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 11 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
       },
       {
@@ -1244,9 +960,9 @@
           "Treasures of the Spheres: Weapons and Tools"
         ],
         "items_total": 188,
-        "items_ported": 184,
+        "items_ported": 187,
         "items_partial": 0,
-        "items_missing": 4,
+        "items_missing": 1,
         "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (29 files: class + 28 class-features). In origin/feat/core-classes-44, 141 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 5 ACF/feat/equipment items and 13 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing."
       }
     ],
@@ -19035,7 +18751,7 @@
         "Diamond Spheres: Expanded Tinker and Silverminds",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -19085,9 +18801,12 @@
         "src/content/spheres-of-might/might/class-traits/armiger/armiger-variable-prowess.md",
         "src/content/spheres-of-akasha/might/class-traits/armiger/armiger-veilshifting.md",
         "src/content/spheres-of-might/might/class-traits/armiger/armiger-warhorn.md",
-        "src/content/spheres-of-might/might/articles/practitioner-fcbs.md"
+        "src/content/spheres-of-might/might/articles/practitioner-fcbs.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/ring-of-flexibility.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/shadow-armory.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/marvelous-item/thousand-blades.md"
       ],
-      "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (11 files: class + 10 class-features). In origin/feat/core-classes-44, 35 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 16 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
+      "notes": "Reconciled against src/content/: all 65 extracted item(s) ported.",
       "items": [
         {
           "name": "Armiger",
@@ -19669,8 +19388,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/ring-of-flexibility.md"
         },
         {
           "name": "Shadow Armory",
@@ -19678,8 +19397,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/shadow-armory.md"
         },
         {
           "name": "Thousand Blades",
@@ -19687,8 +19406,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/marvelous-item/thousand-blades.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -29408,7 +29127,7 @@
         "Spheres of Ultimate Engineering",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -29459,10 +29178,13 @@
         "src/content/spheres-of-might/might/class-features/blacksmith/blacksmith-thunderous-blows.md",
         "src/content/spheres-of-might/might/class-traits/blacksmith/blacksmith-toolsmith.md",
         "src/content/blood-and-portents/might/class-traits/blacksmith/blacksmith-toymaker.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/weapon/forging-hammer.md",
         "src/content/spheres-of-might/might/articles/practitioner-fcbs.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/professional-repair-kit.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/resonant-striker.md",
         "src/content/ultimate-engineering/might/archetype-features/blacksmith-alternate-class-features/skilled-tinkerer.md"
       ],
-      "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (11 files: class + 10 class-features). In origin/feat/core-classes-44, 36 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 4 ACF/feat/equipment items and 14 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
+      "notes": "Reconciled against src/content/: all 65 extracted item(s) ported.",
       "items": [
         {
           "name": "Blacksmith",
@@ -30043,8 +29765,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/weapon/forging-hammer.md"
         },
         {
           "name": "Professional Repair Kit",
@@ -30052,8 +29774,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/professional-repair-kit.md"
         },
         {
           "name": "Resonant Striker",
@@ -30061,8 +29783,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/resonant-striker.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -34018,7 +33740,7 @@
         "Diamond Spheres: Hustle & Bustle",
         "Baron's Glorious Arena"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/legends-of-the-spheres/guile/classes/bravo.md",
@@ -34057,9 +33779,10 @@
         "src/content/legends-of-the-spheres/guile/class-features/bravo/bravo-unfettered-alacrity.md",
         "src/content/legends-of-the-spheres/guile/class-features/bravo/bravo-weapon-and-armor-proficiencies.md",
         "src/content/legends-of-the-spheres/guile/class-features/bravo/bravo-whim.md",
-        "src/content/diamond-spheres-hustle-and-bustle/guile/feats/operative/cunning-accuracy.md"
+        "src/content/diamond-spheres-hustle-and-bustle/guile/feats/operative/cunning-accuracy.md",
+        "src/content/diamond-spheres-hustle-and-bustle/guile/archetype-features/bravo-alternate-class-features/prowess.md"
       ],
-      "notes": "20-level Guile base class with 12 Whims, Prowess ACF, 2 Bravo Feats, and FCBs. Both Bravo Feats (Awesome Stunt, Cunning Accuracy) are ported in diamond-spheres-hustle-and-bustle; class, features, whims, and ACF are missing.",
+      "notes": "Reconciled against src/content/: all 39 extracted item(s) ported.",
       "items": [
         {
           "name": "Bravo",
@@ -34392,8 +34115,9 @@
           "kind": "option",
           "section": "Alternate Class Features",
           "source_book": "Diamond Spheres: Hustle & Bustle",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/diamond-spheres-hustle-and-bustle/guile/archetype-features/bravo-alternate-class-features/prowess.md",
+          "evidence": "source-text"
         },
         {
           "name": "Awesome Stunt",
@@ -46683,11 +46407,13 @@
         "Stunts & Ploys",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
         "src/content/spheres-of-might/might/classes/commander.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/all-terrain-armoire.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/amplifying-horn.md",
         "src/content/spheres-of-might/might/class-features/commander/commander-advanced-tactician.md",
         "src/content/spheres-of-might/might/class-features/commander/commander-battlefield-specialist.md",
         "src/content/spheres-of-might/might/class-traits/commander/commander-call-in-a-specialist.md",
@@ -46728,9 +46454,10 @@
         "src/content/spheres-of-might/might/class-traits/commander/commander-terrain-water.md",
         "src/content/spheres-of-might/might/class-traits/commander/commander-troop-upkeep.md",
         "src/content/spheres-of-might/might/class-traits/commander/commander-troop-volley.md",
-        "src/content/spheres-of-might/might/articles/practitioner-fcbs.md"
+        "src/content/spheres-of-might/might/articles/practitioner-fcbs.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/tactics-manual.md"
       ],
-      "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (10 files: class + 9 class-features). In origin/feat/core-classes-44, 31 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 12 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
+      "notes": "Reconciled against src/content/: all 56 extracted item(s) ported.",
       "items": [
         {
           "name": "Commander",
@@ -47227,8 +46954,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/all-terrain-armoire.md"
         },
         {
           "name": "Amplifying Horn",
@@ -47236,8 +46963,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/amplifying-horn.md"
         },
         {
           "name": "Tactics Manual",
@@ -47245,8 +46972,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/tactics-manual.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -52688,7 +52415,7 @@
         "Baron's Glorious Arena",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -52757,10 +52484,11 @@
         "src/content/arcforge-players-compendium/might/class-traits/conscript/conscript-supply-line.md",
         "src/content/conquerors-handbook/might/class-traits/conscript/conscript-swashbuckler-training.md",
         "src/content/cataclysm-handbook/might/class-traits/conscript/conscript-vindictive-smite.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/experts-battle-kit.md",
         "src/content/barons-glorious-arena/might/feats/practitioner/hybridized-specialty.md",
         "src/content/spheres-of-might/might/articles/practitioner-fcbs.md"
       ],
-      "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (6 files: class + 5 class-features). In origin/feat/core-classes-44, 61 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 2 ACF/feat/equipment items and 20 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
+      "notes": "Reconciled against src/content/: all 89 extracted item(s) ported.",
       "items": [
         {
           "name": "Conscript",
@@ -53606,8 +53334,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/experts-battle-kit.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -55960,7 +55688,7 @@
       "source_books": [
         "The Crimson Dancer"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/crimson-dancers-handbook/champions/classes/crimson-dancer.md",
@@ -56012,9 +55740,23 @@
         "src/content/crimson-dancers-handbook/champions/class-traits/crimson-dancer/crimson-dancer-vitality.md",
         "src/content/crimson-dancers-handbook/champions/class-features/crimson-dancer/crimson-dancer-voracity.md",
         "src/content/crimson-dancers-handbook/champions/class-features/crimson-dancer/crimson-dancer-weapon-and-armor-proficiency.md",
-        "src/content/crimson-dancers-handbook/champions/class-traits/crimson-dancer/crimson-dancer-wetted-blade.md"
+        "src/content/crimson-dancers-handbook/champions/class-traits/crimson-dancer/crimson-dancer-wetted-blade.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-airy-vitae.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-beating-winds.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-blade-current.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-bloodied-whirlwind.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-crackling-waves.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-hurricanes-path.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-tempests-gale.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-the-tempests-revelation.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-bared-fangs-empty-soul.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-blood-drain.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-consumption.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-consumptive-vitae.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-gluttony.md",
+        "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-the-forgotten-path.md"
       ],
-      "notes": "Reconciled against src/content/: 36/68 extracted item(s) ported (32 missing).",
+      "notes": "Reconciled against src/content/: all 68 extracted item(s) ported.",
       "items": [
         {
           "name": "Crimson Dancer",
@@ -56486,8 +56228,9 @@
           "kind": "archetype",
           "section": "Crimson Dancer Archetypes",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-the-tempests-revelation.md",
+          "evidence": "source-text"
         },
         {
           "name": "Bloodied Whirlwind",
@@ -56495,8 +56238,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-bloodied-whirlwind.md",
+          "evidence": "source-text"
         },
         {
           "name": "Crackling Waves",
@@ -56504,8 +56248,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-crackling-waves.md",
+          "evidence": "source-text"
         },
         {
           "name": "Beating Winds",
@@ -56513,8 +56258,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-beating-winds.md",
+          "evidence": "source-text"
         },
         {
           "name": "Airy Vitae",
@@ -56522,8 +56268,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-airy-vitae.md",
+          "evidence": "source-text"
         },
         {
           "name": "Blade Current",
@@ -56531,8 +56278,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-blade-current.md",
+          "evidence": "source-text"
         },
         {
           "name": "Hurricane’s Path",
@@ -56540,8 +56288,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-hurricanes-path.md",
+          "evidence": "source-text"
         },
         {
           "name": "Tempest’s Gale",
@@ -56549,8 +56298,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-tempests-gale.md",
+          "evidence": "source-text"
         },
         {
           "name": "The Tempest’s Revelation",
@@ -56558,8 +56308,9 @@
           "kind": "archetype-feature",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-the-tempests-revelation.md",
+          "evidence": "source-text"
         },
         {
           "name": "The Tempest's Song",
@@ -56567,8 +56318,9 @@
           "kind": "class-trait",
           "section": "Crimson Tempest",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/crimson-tempest/crimson-tempest-the-tempests-revelation.md",
+          "evidence": "source-text"
         },
         {
           "name": "Primeval",
@@ -56576,8 +56328,9 @@
           "kind": "archetype",
           "section": "Crimson Dancer Archetypes",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-the-forgotten-path.md",
+          "evidence": "source-text"
         },
         {
           "name": "Bared Fangs, Empty Soul",
@@ -56585,8 +56338,9 @@
           "kind": "archetype-feature",
           "section": "Primeval",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-bared-fangs-empty-soul.md",
+          "evidence": "source-text"
         },
         {
           "name": "Blood Drain",
@@ -56594,8 +56348,9 @@
           "kind": "archetype-feature",
           "section": "Primeval",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-blood-drain.md",
+          "evidence": "source-text"
         },
         {
           "name": "Consumptive Vitae",
@@ -56603,8 +56358,9 @@
           "kind": "archetype-feature",
           "section": "Primeval",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-consumptive-vitae.md",
+          "evidence": "source-text"
         },
         {
           "name": "The Forgotten Path",
@@ -56612,8 +56368,9 @@
           "kind": "archetype-feature",
           "section": "Primeval",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-the-forgotten-path.md",
+          "evidence": "source-text"
         },
         {
           "name": "Gluttony",
@@ -56621,8 +56378,9 @@
           "kind": "archetype-feature",
           "section": "Primeval",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-gluttony.md",
+          "evidence": "source-text"
         },
         {
           "name": "Consumption",
@@ -56630,8 +56388,9 @@
           "kind": "archetype-feature",
           "section": "Primeval",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-consumption.md",
+          "evidence": "source-text"
         },
         {
           "name": "Path of the Lost Ravager",
@@ -56639,8 +56398,9 @@
           "kind": "class-trait",
           "section": "Primeval",
           "source_book": "The Crimson Dancer",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/crimson-dancers-handbook/champions/archetype-features/primeval/primeval-the-forgotten-path.md",
+          "evidence": "source-text"
         }
       ],
       "shard": "17a_remaining_spheres_a_l",
@@ -64778,10 +64538,11 @@
         "Diamond Spheres: Harmony & Discord",
         "Arcforge Players Compendium"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/legends-of-the-spheres/champions/classes/dissident.md",
+        "src/content/diamond-spheres-harmony-and-discord/champions/archetype-features/dissident-alternate-class-features/dichotomous-strife.md",
         "src/content/legends-of-the-spheres/champions/class-traits/dissident/dissident-adaptable-body-adaptable-mind.md",
         "src/content/legends-of-the-spheres/champions/class-traits/dissident/dissident-all-for-one-one-for-all.md",
         "src/content/diamond-spheres-harmony-and-discord/champions/class-traits/dissident/dissident-alternate-form.md",
@@ -64844,7 +64605,7 @@
         "src/content/legends-of-the-spheres/champions/class-features/dissident/dissident-weapon-and-armor-proficiencies.md",
         "src/content/legends-of-the-spheres/guile/feats/operative/extra-nuance.md"
       ],
-      "notes": "20-level Champions class (Mid-Caster + Blended Training combat/magic/skill) with 6 Strifes, 34 Nuances, Dichotomous Strife ACF, and Extra Nuance feat. Extra Nuance is ported in legends-of-the-spheres/guile/feats/operative/; the class and traits are missing.",
+      "notes": "Reconciled against src/content/: all 63 extracted item(s) ported.",
       "items": [
         {
           "name": "Dissident",
@@ -65416,8 +65177,9 @@
           "kind": "option",
           "section": "Alternate Class Features",
           "source_book": "Diamond Spheres: Harmony & Discord",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/champions/archetype-features/dissident-alternate-class-features/dichotomous-strife.md",
+          "evidence": "source-text"
         }
       ],
       "shard": "17a_remaining_spheres_a_l",
@@ -68224,7 +67986,7 @@
       "source_books": [
         "Lost Champions: Dragoon"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/lost-champions-dragoon/champions/classes/dragoon.md",
@@ -68276,9 +68038,13 @@
         "src/content/lost-champions-dragoon/champions/class-traits/dragoon/dragoon-tripping-bite-ex.md",
         "src/content/lost-champions-dragoon/champions/class-traits/dragoon/dragoon-undead-variant.md",
         "src/content/lost-champions-dragoon/champions/class-features/dragoon/dragoon-united-healing.md",
-        "src/content/lost-champions-dragoon/champions/feats/champion/extra-drake-power.md"
+        "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/drake-saddle.md",
+        "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/drakes-heart.md",
+        "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/drakes-regalia.md",
+        "src/content/lost-champions-dragoon/champions/feats/champion/extra-drake-power.md",
+        "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/reduction-harness.md"
       ],
-      "notes": "Reconciled against src/content/: 2/80 extracted item(s) ported (78 missing).",
+      "notes": "Reconciled against src/content/: all 80 extracted item(s) ported.",
       "items": [
         {
           "name": "Dragoon",
@@ -68727,8 +68493,8 @@
           "kind": "other",
           "section": "New Magical Items",
           "source_book": "Lost Champions: Dragoon",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/drakes-heart.md"
         },
         {
           "name": "Drake's Regalia",
@@ -68736,8 +68502,8 @@
           "kind": "other",
           "section": "New Magical Items",
           "source_book": "Lost Champions: Dragoon",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/drakes-regalia.md"
         },
         {
           "name": "Drake Saddle",
@@ -68745,8 +68511,8 @@
           "kind": "other",
           "section": "New Magical Items",
           "source_book": "Lost Champions: Dragoon",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/drake-saddle.md"
         },
         {
           "name": "Reduction Harness",
@@ -68754,8 +68520,8 @@
           "kind": "other",
           "section": "New Magical Items",
           "source_book": "Lost Champions: Dragoon",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/lost-champions-dragoon/champions/magic-items/marvelous-item/reduction-harness.md"
         },
         {
           "name": "Favored Class Bonus: Aasimar",
@@ -164083,11 +163849,14 @@
         "Arcforge Players Compendium",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
         "src/content/champions-of-the-spheres/champions/classes/prodigy.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/apparatus/gloves-of-imbuement.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/apparatus/manual-of-techniques.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/marvelous-item/mirror-of-the-sun-goddess.md",
         "src/content/champions-of-the-spheres/champions/class-features/prodigy/prodigy-adaptation.md",
         "src/content/champions-of-the-spheres/champions/class-features/prodigy/prodigy-blended-training.md",
         "src/content/champions-of-the-spheres/champions/class-features/prodigy/prodigy-casting.md",
@@ -164195,7 +163964,7 @@
         "src/content/champions-of-the-spheres/champions/class-features/prodigy/prodigy-unbroken-sequence.md",
         "src/content/champions-of-the-spheres/champions/class-features/prodigy/prodigy-variable-skill.md"
       ],
-      "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (24 files: class + 23 class-features). In origin/feat/core-classes-44, 86 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 0 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
+      "notes": "Reconciled against src/content/: all 113 extracted item(s) ported.",
       "items": [
         {
           "name": "Prodigy",
@@ -165253,8 +165022,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/apparatus/gloves-of-imbuement.md"
         },
         {
           "name": "Manual Of Techniques",
@@ -165262,8 +165031,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/apparatus/manual-of-techniques.md"
         },
         {
           "name": "Mirror Of The Sun Goddess",
@@ -165271,8 +165040,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/marvelous-item/mirror-of-the-sun-goddess.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -170732,7 +170501,7 @@
         "Akashic Spheres: Unwoven Magic",
         "Baron's Uncanny Gateway"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -170778,6 +170547,9 @@
         "src/content/akashic-spheres-unwoven-magic/champions/class-traits/raveler/raveler-transformative-ties.md",
         "src/content/akashic-spheres-unwoven-magic/champions/class-traits/raveler/raveler-walking-stitch.md",
         "src/content/akashic-spheres-unwoven-magic/champions/class-traits/raveler/raveler-warding-bindings.md",
+        "src/content/akashic-spheres-unwoven-magic/champions/magic-items/marvelous-item/ravelers-boon.md",
+        "src/content/akashic-spheres-unwoven-magic/champions/magic-items/marvelous-item/ravelers-yarn.md",
+        "src/content/akashic-spheres-unwoven-magic/champions/magic-items/marvelous-item/ravelers-yarn-lesser.md",
         "src/content/akashic-spheres-unwoven-magic/champions/feats/ravel/reserve-ravel.md",
         "src/content/akashic-spheres-unwoven-magic/champions/feats/ravel/restorative-raveling.md",
         "src/content/akashic-spheres-unwoven-magic/champions/feats/ravel/shadowwoven-ravel.md",
@@ -170787,7 +170559,7 @@
         "src/content/akashic-spheres-unwoven-magic/champions/feats/ravel/weave-ravel.md",
         "src/content/akashic-spheres-unwoven-magic/champions/feats/ravel/woven-recharge.md"
       ],
-      "notes": "Reconciled against src/content/: 15/56 extracted item(s) ported (41 missing).",
+      "notes": "Reconciled against src/content/: all 56 extracted item(s) ported.",
       "items": [
         {
           "name": "Raveler",
@@ -171382,8 +171154,8 @@
           "kind": "other",
           "section": "Magic Items",
           "source_book": "Akashic Spheres: Unwoven Magic",
-          "status": "missing",
-          "repo_path": null,
+          "status": "ported",
+          "repo_path": "src/content/akashic-spheres-unwoven-magic/champions/magic-items/marvelous-item/ravelers-boon.md",
           "in_flight_branch": null,
           "in_flight_path": null
         },
@@ -171393,8 +171165,8 @@
           "kind": "other",
           "section": "Magic Items",
           "source_book": "Akashic Spheres: Unwoven Magic",
-          "status": "missing",
-          "repo_path": null,
+          "status": "ported",
+          "repo_path": "src/content/akashic-spheres-unwoven-magic/champions/magic-items/marvelous-item/ravelers-yarn.md",
           "in_flight_branch": null,
           "in_flight_path": null
         },
@@ -171404,8 +171176,8 @@
           "kind": "other",
           "section": "Magic Items",
           "source_book": "Akashic Spheres: Unwoven Magic",
-          "status": "missing",
-          "repo_path": null,
+          "status": "ported",
+          "repo_path": "src/content/akashic-spheres-unwoven-magic/champions/magic-items/marvelous-item/ravelers-yarn-lesser.md",
           "in_flight_branch": null,
           "in_flight_path": null
         }
@@ -171733,12 +171505,13 @@
         "Baron's Uncanny Gateway",
         "Lost Champions Reaper: Apocrypha"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
         "src/content/lost-champions-reaper/champions/classes/reaper.md",
         "src/content/lost-champions-reaper/champions/feats/champion/extra-reaper-technique.md",
+        "src/content/lost-champions-reaper/champions/articles/half-aberration.md",
         "src/content/lost-champions-reaper-apocrypha/champions/class-traits/reaper/reaper-accelerated-corruption.md",
         "src/content/lost-champions-reaper/champions/class-traits/reaper/reaper-armored-stride.md",
         "src/content/barons-otherworldly-citadel/champions/class-traits/reaper/reaper-bane-of-the-transformed.md",
@@ -171798,7 +171571,7 @@
         "src/content/lost-champions-reaper/champions/class-features/reaper/reaper-track.md",
         "src/content/lost-champions-reaper/champions/class-traits/reaper/reaper-tricky.md"
       ],
-      "notes": "Reconciled against src/content/: 58/147 extracted item(s) ported (89 missing).",
+      "notes": "Reconciled against src/content/: all 147 extracted item(s) ported.",
       "items": [
         {
           "name": "Reaper",
@@ -173500,10 +173273,11 @@
           "kind": "other",
           "section": "Half-Aberration (Template)",
           "source_book": "Lost Spheres Publishing (3PP)",
-          "status": "missing",
-          "repo_path": null,
+          "status": "ported",
+          "repo_path": "src/content/lost-champions-reaper/champions/articles/half-aberration.md",
           "in_flight_branch": null,
-          "in_flight_path": null
+          "in_flight_path": null,
+          "evidence": "source-text"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -178672,11 +178446,14 @@
         "Alienist's Handbook",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
         "src/content/spheres-of-might/might/classes/scholar.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/advanced-study-guide.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/marvelous-item/explosive-chemicals-kit.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/hazsit-tools.md",
         "src/content/spheres-of-might/might/articles/practitioner-fcbs.md",
         "src/content/spheres-of-might/might/class-traits/scholar/scholar-academic-knowledge.md",
         "src/content/spheres-of-might/might/class-features/scholar/scholar-advanced-medical-training.md",
@@ -178742,7 +178519,7 @@
         "src/content/spheres-of-might/might/class-traits/scholar/scholar-trick-arrows.md",
         "src/content/archetypes-of-power-2/might/class-traits/scholar/scholar-tungsten.md"
       ],
-      "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (11 files: class + 10 class-features). In origin/feat/core-classes-44, 53 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 3 ACF/feat/equipment items and 14 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
+      "notes": "Reconciled against src/content/: all 81 extracted item(s) ported.",
       "items": [
         {
           "name": "Scholar",
@@ -179466,8 +179243,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/advanced-study-guide.md"
         },
         {
           "name": "Explosive Chemicals Kit",
@@ -179475,8 +179252,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/marvelous-item/explosive-chemicals-kit.md"
         },
         {
           "name": "Hazsit Tools",
@@ -179484,8 +179261,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/hazsit-tools.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -180901,8 +180678,10 @@
       "in_flight_paths": [],
       "repo_paths": [
         "src/content/spheres-of-might/might/classes/sentinel.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/bracers-of-vigilance.md",
         "src/content/spheres-of-might/might/articles/practitioner-fcbs.md",
         "src/content/spheres-of-might/might/feats/practitioner/protective-reserve.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/sash-of-everlasting-passion.md",
         "src/content/spheres-of-might/might/class-features/sentinel/sentinel-combat-training.md",
         "src/content/spheres-of-might/might/class-features/sentinel/sentinel-counter-critical.md",
         "src/content/spheres-of-might/might/class-features/sentinel/sentinel-deathless-challenge.md",
@@ -181271,8 +181050,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/bracers-of-vigilance.md"
         },
         {
           "name": "Sash Of Everlasting Passion",
@@ -181280,8 +181059,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/sash-of-everlasting-passion.md"
         },
         {
           "name": "Shield Expander",
@@ -199251,7 +199030,10 @@
       "in_flight_paths": [],
       "repo_paths": [
         "src/content/spheres-of-might/might/classes/striker.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/adamantine-knuckles.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/arts-manual.md",
         "src/content/spheres-of-might/might/articles/practitioner-fcbs.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/risk-and-reward.md",
         "src/content/spheres-of-might/might/class-features/striker/striker-ac-bonus.md",
         "src/content/arcforge-players-compendium/might/class-traits/striker/striker-adrenaline-rush.md",
         "src/content/spheres-of-might/might/class-traits/striker/striker-adrenaline-surge.md",
@@ -199949,8 +199731,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/adamantine-knuckles.md"
         },
         {
           "name": "Arts Manual",
@@ -199958,8 +199740,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/arts-manual.md"
         },
         {
           "name": "Risk And Reward",
@@ -199967,8 +199749,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/risk-and-reward.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -206925,6 +206707,7 @@
       "repo_paths": [
         "src/content/spheres-of-might/might/classes/technician.md",
         "src/content/ultimate-engineering/might/archetype-features/technician-alternate-class-features/battery-gadget.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/gadget-guide.md",
         "src/content/spheres-of-might/might/articles/practitioner-fcbs.md",
         "src/content/spheres-of-might/might/class-traits/technician/technician-aesthetic-insight.md",
         "src/content/spheres-of-might/might/class-traits/technician/technician-always-ready.md",
@@ -207079,7 +206862,9 @@
         "src/content/spheres-of-might/might/class-features/technician/technician-trapfinding.md",
         "src/content/spheres-of-might/might/class-features/technician/technician-trapmaster.md",
         "src/content/spheres-of-might/might/class-features/technician/technician-true-genius.md",
-        "src/content/ultimate-engineering/might/archetype-features/technician-alternate-class-features/tinker-specialist.md"
+        "src/content/ultimate-engineering/might/archetype-features/technician-alternate-class-features/tinker-specialist.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/tinkers-manual.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/marvelous-item/trapspotter.md"
       ],
       "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (29 files: class + 28 class-features). In origin/feat/core-classes-44, 141 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 5 ACF/feat/equipment items and 13 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
       "items": [
@@ -208780,8 +208565,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/gadget-guide.md"
         },
         {
           "name": "Tinker’s Manual",
@@ -208789,8 +208574,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/apparatus/tinkers-manual.md"
         },
         {
           "name": "Trapspotter",
@@ -208798,8 +208583,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/might/magic-items/marvelous-item/trapspotter.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -211711,7 +211496,7 @@
       "source_books": [
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/classes/thaumaturge.md",
@@ -211724,6 +211509,7 @@
         "src/content/spheres-of-power/power/feats/general/master-of-cosmos.md",
         "src/content/spheres-of-power/power/feats/general/master-of-death.md",
         "src/content/fey-binders-handbook/power/feats/fallen-fey/master-of-faerie.md",
+        "src/content/expanded-spheres-barons-lost-apocrypha/power/feats/general/moderated-invocation.md",
         "src/content/barons-uncanny-gateway/guile/feats/operative/occult-aptitude.md",
         "src/content/spheres-of-power/power/feats/general/occult-savant.md",
         "src/content/mythic-spheres-3/power/feats/mythic/sphere-focus.md",
@@ -211753,7 +211539,7 @@
         "src/content/battlemages-handbook/power/feats/war/totem-of-the-darkest-aberration.md",
         "src/content/battlemages-handbook/power/feats/war/totem-of-the-deepest-curse.md"
       ],
-      "notes": "Missing class-feature files (3, mostly due to flat filename collision in USoP class-features/): Casting, Spell Pool, Magic Talents. All 21 Favored Class Bonuses are unported. Missing class-page feats (9): Forbidden Totem, Master Artisan, Master Of Cosmos, Master Of Death, Master Of Faerie, Occult Savant, Moderated Invocation, Totem Of The Darkest Aberration, Totem Of The Deepest Curse.",
+      "notes": "Reconciled against src/content/: all 58 extracted item(s) ported.",
       "items": [
         {
           "name": "Thaumaturge",
@@ -212259,8 +212045,8 @@
           "kind": "other",
           "section": "Thaumaturge Feats",
           "source_book": "Expanded Spheres: Baron's Lost Apocrypha",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/expanded-spheres-barons-lost-apocrypha/power/feats/general/moderated-invocation.md"
         },
         {
           "name": "Sphere Focus",
@@ -221303,11 +221089,12 @@
         "Expanded Spheres: Baron's Lost Apocrypha",
         "Treasures of the Spheres: Weapons and Tools"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
         "src/content/champions-of-the-spheres/champions/classes/troubadour.md",
+        "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/apparatus/actors-practice-guide.md",
         "src/content/expanded-spheres-barons-lost-apocrypha/champions/feats/champion/tactical-change.md",
         "src/content/champions-of-the-spheres/champions/class-features/troubadour/troubadour-actor-training.md",
         "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-any-face.md",
@@ -221365,7 +221152,7 @@
         "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-versatile-performance.md",
         "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-work-the-crowd.md"
       ],
-      "notes": "Missing on origin/main. In-flight on origin/feat/core-classes-44 (16 files: class + 15 class-features). In origin/feat/core-classes-44, 40 selectable class-trait options are inlined inside class-feature bodies rather than extracted as standalone class-trait files (0 class-trait files in branch). Still completely missing even in origin/feat/core-classes-44: 2 ACF/feat/equipment items and 0 Favored Class Bonuses. Class and class-feature files merged to origin/main in PR #74 (1fec6816); standalone class-trait files, FCBs, and ACFs remain missing.",
+      "notes": "Reconciled against src/content/: all 58 extracted item(s) ported.",
       "items": [
         {
           "name": "Troubadour",
@@ -221886,8 +221673,8 @@
           "kind": "other",
           "section": "Class Equipment",
           "source_book": "Treasures of the Spheres: Weapons and Tools",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/treasures-of-the-spheres-weapons-and-tools/champions/magic-items/apparatus/actors-practice-guide.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -243073,9 +242860,9 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 244,
+      "rules": 147,
       "favored-class": 3,
-      "archetype-summary": 209,
+      "archetype-summary": 190,
       "role-flavor": 22,
       "tradition": 20,
       "level-header": 18
@@ -243151,12 +242938,6 @@
         "slug": "agent",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 182,
-            "kind": "rules",
-            "section": "Class Features > Agent Ploys",
-            "excerpt": "An agent can choose one of the following ploys at 1st level. It grants a skill sphere and a special ability. T"
-          },
           {
             "line": 418,
             "kind": "archetype-summary",
@@ -243294,12 +243075,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
             "excerpt": "Taskmasters are cybernetically enhanced master-at-arms, able to learn, adapt, and change their fighting style "
-          },
-          {
-            "line": 352,
-            "kind": "rules",
-            "section": "Class Equipment > Shadow Armory",
-            "excerpt": "This pair of bracelets is dull and unassuming. While worn, they allow the bearer to store their customized wea"
           }
         ]
       },
@@ -243348,18 +243123,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Void wielders summon unique and dangerous blades that trap the souls of enemies."
-          },
-          {
-            "line": 600,
-            "kind": "rules",
-            "section": "Class Equipment > Armorist’s Toolkit",
-            "excerpt": "All items created in this way are standard items of their type; you cannot, for example, create an exceptional"
-          },
-          {
-            "line": 612,
-            "kind": "rules",
-            "section": "Class Equipment > Expanded Arsenal",
-            "excerpt": "Craft Apparatus, War sphere, creator must know the arsenal trick being used; **Cost** 6,250 gp"
           }
         ]
       },
@@ -243516,72 +243279,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
             "excerpt": "Iron Chefs are experts at creating food and providing a variety of effects to those who eat their meals."
-          },
-          {
-            "line": 337,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "The forging hammer is a practical-looking smithing tool that is equally useful on the battlefield. In addition"
-          },
-          {
-            "line": 339,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "**Power Level:** Heirloom, **Focuses:** Powerful (Blacksmith 6), Trained (Profession (blacksmith)) **Shape** L"
-          },
-          {
-            "line": 341,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "**Base Power:** As a standard action, the forging hammer can be used to ignite a Medium-sized fire, suitable f"
-          },
-          {
-            "line": 343,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "**5th Level:** The forging hammer becomes a +1 fire-forged steel light hammer. **Increases** At 6th level, the"
-          },
-          {
-            "line": 345,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "**10th Level:** By spending five minutes concentrating, the wielder of the forging hammer can summon a complet"
-          },
-          {
-            "line": 347,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "The forge vanishes one minute after the summoner leaves it, and any components teleport back inside without fa"
-          },
-          {
-            "line": 349,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "**Destruction:** The forging hammer must be used to destroy every item made within its forge, then the forge i"
-          },
-          {
-            "line": 351,
-            "kind": "rules",
-            "section": "Class Equipment > Forging Hammer",
-            "excerpt": "**Note:** This is a fabled item. For more information on this type of item, see the [[[Fabled Items]]] page."
-          },
-          {
-            "line": 366,
-            "kind": "rules",
-            "section": "Class Equipment > Resonant Striker",
-            "excerpt": "This heavy weight can be attached to a weapon and seems to vibrate at unusual frequencies when the weapon stri"
-          },
-          {
-            "line": 368,
-            "kind": "rules",
-            "section": "Class Equipment > Resonant Striker",
-            "excerpt": "When a creature with the thunderous blows class feature sunders a target’s natural weapon, the attack penalty "
-          },
-          {
-            "line": 371,
-            "kind": "rules",
-            "section": "Class Equipment > Resonant Striker",
-            "excerpt": "Craft Apparatus, Destruction sphere (Reverberating Blast (blast type)), creator must have the thunderous blows"
           }
         ]
       },
@@ -243619,30 +243316,6 @@
         "slug": "bravo",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 567,
-            "kind": "rules",
-            "section": "Alternate Class Features > Prowess",
-            "excerpt": "* **Unfettered Alacrity:** The bravo only loses 1 dodge point for every 2 effects that the bravo ignores per r"
-          },
-          {
-            "line": 571,
-            "kind": "rules",
-            "section": "Alternate Class Features > Prowess",
-            "excerpt": "**Special—Tracer Archetype**: If the bravo takes the tracer archetype, his dodge pool instead has a number of "
-          },
-          {
-            "line": 573,
-            "kind": "rules",
-            "section": "Alternate Class Features > Prowess",
-            "excerpt": "**Special—Dreadnought Archetype**: If the bravo takes the dreadnought archetype, it functions normally except "
-          },
-          {
-            "line": 575,
-            "kind": "rules",
-            "section": "Alternate Class Features > Prowess",
-            "excerpt": "This alters cunning celerity, dynamic dodge, capricious, quicksilver celerity, unfettered alacrity, and skirt "
-          },
           {
             "line": 621,
             "kind": "archetype-summary",
@@ -243872,36 +243545,6 @@
             "excerpt": "The Vanguard leads from the front of a battle rather than the rear and specializes in directly aiding their al"
           },
           {
-            "line": 308,
-            "kind": "rules",
-            "section": "Class Equipment > All-Terrain Armoire",
-            "excerpt": "This heavy, full-size wooden armoire is made of thick, durable wood that seems almost impervious to all temper"
-          },
-          {
-            "line": 319,
-            "kind": "rules",
-            "section": "Class Equipment > Amplifying Horn",
-            "excerpt": "This silvery horn excels at amplifying the user’s voice to let them be heard across the battlefield. When used"
-          },
-          {
-            "line": 322,
-            "kind": "rules",
-            "section": "Class Equipment > Amplifying Horn",
-            "excerpt": "Craft Apparatus, War sphere (Lingering Resentment), creator must have the lingering commands ability; **Cost**"
-          },
-          {
-            "line": 328,
-            "kind": "rules",
-            "section": "Class Equipment > Tactics Manual",
-            "excerpt": "This thick, metal-bound book contains a variety of tactics and strategies covering warfare in countless situat"
-          },
-          {
-            "line": 331,
-            "kind": "rules",
-            "section": "Class Equipment > Tactics Manual",
-            "excerpt": "Craft Apparatus, War sphere (Tactical Momentum (momentum)), creator must know the enhanced tactic added to thi"
-          },
-          {
             "line": 341,
             "kind": "rules",
             "section": "Note: Logistic Specialties",
@@ -244014,18 +243657,6 @@
             "kind": "role-flavor",
             "section": "",
             "excerpt": "**Role:** Conscripts learn all of their combat training on the battlefield, and typically learn to fill whatev"
-          },
-          {
-            "line": 619,
-            "kind": "rules",
-            "section": "Class Equipment > Expert’s Battle Kit",
-            "excerpt": "This collection of straps, hooks, and general tools can help a warrior unleash new techniques in the thick of "
-          },
-          {
-            "line": 622,
-            "kind": "rules",
-            "section": "Class Equipment > Expert’s Battle Kit",
-            "excerpt": "Craft Apparatus, War sphere, creator must know the sphere specialization added to this item; **Cost** 7,500 gp"
           }
         ]
       },
@@ -244112,12 +243743,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 182,
-            "kind": "rules",
-            "section": "Hemolytic Arts",
-            "excerpt": "**Authors Note:** Hemolytic arts that modify the use of the burst feature are not always activated; the crimso"
-          },
-          {
             "line": 308,
             "kind": "rules",
             "section": "Paths of the Crimson Dancer",
@@ -244128,120 +243753,6 @@
             "kind": "favored-class",
             "section": "Favored Class Bonuses",
             "excerpt": "* **Changeling:** Increase the DC of the crimson dancer’s Hemolytic Art class features by 1/4."
-          },
-          {
-            "line": 368,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest",
-            "excerpt": "Nimble as air, crimson tempests use air currents to slash millions of cuts on their foes."
-          },
-          {
-            "line": 376,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest > Crackling Waves",
-            "excerpt": "The crimson tempest weaves their every motion with the wind. At 1st level, the crimson tempest gains the Clear"
-          },
-          {
-            "line": 388,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest > Airy Vitae",
-            "excerpt": "The crimson tempest gains the vitae feature as normal, with different vitae sources and abilities."
-          },
-          {
-            "line": 391,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest > Airy Vitae",
-            "excerpt": "* **Bayed Winds:** When a creature within 60 feet of the crimson tempest misses a ranged attack while sufferin"
-          },
-          {
-            "line": 403,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest > Blade Current",
-            "excerpt": "For each severity level above 2, the wind blades increase their damage dice by 1 step. Wind blades always igno"
-          },
-          {
-            "line": 408,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest > Hurricane’s Path",
-            "excerpt": "The crimson tempest may still attempt the decimate attack action, but they may only attempt it with wind blade"
-          },
-          {
-            "line": 418,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest > The Tempest’s Revelation",
-            "excerpt": "The crimson tempest may either walk the path of the tempest's song rather than other paths. Although a crimson"
-          },
-          {
-            "line": 421,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Crimson Tempest > The Tempest's Song",
-            "excerpt": "**Initiation:** The tempest's song can fuse a single ranged weapon with her body by spending an hour focusing "
-          },
-          {
-            "line": 436,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval",
-            "excerpt": "In the deepest pits of forgotten cemeteries, certain undead return back to the living with an incomprehensible"
-          },
-          {
-            "line": 438,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval",
-            "excerpt": "This archetype is primarily created for creatures with an undead ancestry or nature, but any creature may take"
-          },
-          {
-            "line": 446,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Bared Fangs, Empty Soul",
-            "excerpt": "Additionally, the primeval’s soul becomes permanently aligned with negative energy. The primeval heals from ne"
-          },
-          {
-            "line": 457,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Blood Drain",
-            "excerpt": "This includes abilities that alter the maximum amount of bloodletting bleed damage that can be applied, abilit"
-          },
-          {
-            "line": 464,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Consumptive Vitae",
-            "excerpt": "The primeval gains the vitae feature as normal, but replaces some vitae sources gained."
-          },
-          {
-            "line": 465,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Consumptive Vitae",
-            "excerpt": "* **Consume:** When the primeval applies rot points to at least one creature, she gains 2 points of vitae."
-          },
-          {
-            "line": 469,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Consumptive Vitae",
-            "excerpt": "This alters vitae and replaces the bloodletting, relish and voracity vitae sources."
-          },
-          {
-            "line": 472,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > The Forgotten Path",
-            "excerpt": "The primeval must take the path of the lost ravager, listed at the end of this archetype. This alters crimson "
-          },
-          {
-            "line": 497,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Path of the Lost Ravager",
-            "excerpt": "If the primeval was bloodcrazed when performing this attack, the target must attempt an additional Will save. "
-          },
-          {
-            "line": 499,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Path of the Lost Ravager",
-            "excerpt": "**Secret of Heart:** The void within the primeval coats her body. While in a bloodcraze, the primeval’s body i"
-          },
-          {
-            "line": 505,
-            "kind": "archetype-summary",
-            "section": "Crimson Dancer Archetypes > Primeval > Path of the Lost Ravager",
-            "excerpt": "**Realization:** The primeval’s rot points can no longer be removed with a Heal check, and require ten points "
           }
         ]
       },
@@ -244362,24 +243873,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes Specializing In Death > ]",
             "excerpt": "Stitchers are scholars who know the powers of Death and can heal both the living and the dead."
-          }
-        ]
-      },
-      {
-        "slug": "dissident",
-        "category": "class",
-        "paragraphs": [
-          {
-            "line": 753,
-            "kind": "rules",
-            "section": "Alternate Class Features > Dichotomous Strife",
-            "excerpt": "The dissident’s strife is not like a normal strife; whereas a dissident typically flits between both sides of "
-          },
-          {
-            "line": 759,
-            "kind": "rules",
-            "section": "Alternate Class Features > Dichotomous Strife",
-            "excerpt": "Any unique conflict granted by a strife immediately triggers when it is fulfilled (as a nonaction)–if the diss"
           }
         ]
       },
@@ -244610,46 +244103,10 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 234,
-            "kind": "rules",
-            "section": "Legendary Drake Variants",
-            "excerpt": "Considering the incredible variety among dragons, drakes are also a varied lot, allowing for alterations in dr"
-          },
-          {
             "line": 324,
             "kind": "rules",
             "section": "New Magical Items",
             "excerpt": "The following magic items are intended for drakes or to assist drakes."
-          },
-          {
-            "line": 330,
-            "kind": "rules",
-            "section": "New Magical Items > Drake's Heart",
-            "excerpt": "This fist sized gem shines with a dull spark inside of it, and must be attuned to a drake with a charge over t"
-          },
-          {
-            "line": 339,
-            "kind": "rules",
-            "section": "New Magical Items > Drake's Regalia",
-            "excerpt": "This ornate body covering appears to be blank at first until worn by a drake, taking on a color and theme of i"
-          },
-          {
-            "line": 341,
-            "kind": "rules",
-            "section": "New Magical Items > Drake's Regalia",
-            "excerpt": "The wearer of this regalia gains one drake power decided when this item is created; if a drake wears a regalia"
-          },
-          {
-            "line": 344,
-            "kind": "rules",
-            "section": "New Magical Items > Drake's Regalia",
-            "excerpt": "Craft Wondrous Item, form of the dragon I; Cost 2,000 gp (simple), 8,000 gp (ornate)"
-          },
-          {
-            "line": 350,
-            "kind": "rules",
-            "section": "New Magical Items > Drake Saddle",
-            "excerpt": "This fine leather saddle is adorned with various designs of drakes and dragons along its sides. The wearer of "
           }
         ]
       },
@@ -244728,24 +244185,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Soul adepts focus on etheric energies and manipulate the powers of [[[Death]]]."
-          },
-          {
-            "line": 239,
-            "kind": "rules",
-            "section": "Class Equipment > Elemental-Attuning Pendant",
-            "excerpt": "This golden pendant has four gems on it. When worn by a creature with the elemental defense ability, that crea"
-          },
-          {
-            "line": 248,
-            "kind": "rules",
-            "section": "Class Equipment > Energy-Weaving Gauntlets",
-            "excerpt": "These fine cloth gloves are decorated with runes of power. When a character with the favored element class fea"
-          },
-          {
-            "line": 257,
-            "kind": "rules",
-            "section": "Class Equipment > Nature-Walking Boots",
-            "excerpt": "These boots are rugged and durable, suitable for use in all types of different environments. While wearing the"
           }
         ]
       },
@@ -244764,18 +244203,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Bellwethers are more adept at ordinary means of social communication than most eliciters."
-          },
-          {
-            "line": 402,
-            "kind": "rules",
-            "section": "Class Equipment > Ardent Ring",
-            "excerpt": "These elaborate rings come in a variety of styles, each of which helps the wearer constantly feel a particular"
-          },
-          {
-            "line": 405,
-            "kind": "rules",
-            "section": "Class Equipment > Ardent Ring",
-            "excerpt": "Craft Apparatus, Mind sphere (Expanded Charm, Powerful Charm), creator must have the emotions ability, creator"
           }
         ]
       },
@@ -245136,30 +244563,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "The Wunderkind is essentially a complete change to the Fey Adept's abilities, making it closer to an alternate"
-          },
-          {
-            "line": 519,
-            "kind": "rules",
-            "section": "Class Equipment > Shadowguard",
-            "excerpt": "**Aura** moderate (lesser or regular) or strong (greater) Illusion; **CL** 6th (lesser), 9th (regular), or 15t"
-          },
-          {
-            "line": 520,
-            "kind": "rules",
-            "section": "Class Equipment > Shadowguard",
-            "excerpt": "**Slot** wrists; **Price** 7,750 gp (lesser), 51,000 gp (regular), 133,750 gp (greater); **Weight** 3 lbs."
-          },
-          {
-            "line": 522,
-            "kind": "rules",
-            "section": "Class Equipment > Shadowguard",
-            "excerpt": "The protective items known as shadowguards are intricate, well-made bracers that veil their wearer in an aura "
-          },
-          {
-            "line": 525,
-            "kind": "rules",
-            "section": "Class Equipment > Shadowguard",
-            "excerpt": "Smith Magical Weapons And Armor, Illusion sphere, creator must have the shadowstuff ability; **Cost** 3,875 gp"
           }
         ]
       },
@@ -245256,42 +244659,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Iron Mages are commanders who can use the [[[War]]] sphere and have many strategies to support their allies wi"
-          },
-          {
-            "line": 911,
-            "kind": "rules",
-            "section": "Class Equipment > Amateur’s Reference",
-            "excerpt": "These well-read books come in a variety of shapes and styles, from clay tablets to thin sheets of advanced tec"
-          },
-          {
-            "line": 920,
-            "kind": "rules",
-            "section": "Class Equipment > Battle Censer",
-            "excerpt": "This +1 blast vessel cold iron censer hums with eldritch energies when its glowing head is spun around. Treat "
-          },
-          {
-            "line": 942,
-            "kind": "rules",
-            "section": "Class Equipment > Battle Censer",
-            "excerpt": "If a creature wielding the battle censer has more than one hedgewitch path benefit, they may change which path"
-          },
-          {
-            "line": 945,
-            "kind": "rules",
-            "section": "Class Equipment > Battle Censer",
-            "excerpt": "Smith Magical Weapons And Armor, any three base magical spheres, creator must have the hedgewitch paths abilit"
-          },
-          {
-            "line": 951,
-            "kind": "rules",
-            "section": "Class Equipment > Book Of Secrets",
-            "excerpt": "This thin book contains details of how to manipulate magical energies and mundane substances in useful ways. A"
-          },
-          {
-            "line": 954,
-            "kind": "rules",
-            "section": "Class Equipment > Book Of Secrets",
-            "excerpt": "Craft Apparatus, Mana sphere, creator must know the secret added to this item; **Cost** 7,500 gp"
           }
         ]
       },
@@ -245352,36 +244719,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "This page contains new or alternative class features for incanter published by DRS."
-          },
-          {
-            "line": 606,
-            "kind": "rules",
-            "section": "Class Equipment > Lattice Of Knowledge",
-            "excerpt": "This crystalline lattice hums with elemental energy and has an aura that matches the effect it provides. While"
-          },
-          {
-            "line": 609,
-            "kind": "rules",
-            "section": "Class Equipment > Lattice Of Knowledge",
-            "excerpt": "Craft Apparatus, the sphere associated with the sphere specialization in this item, creator must know the inca"
-          },
-          {
-            "line": 612,
-            "kind": "rules",
-            "section": "Class Equipment > Specialist’s Staff",
-            "excerpt": "**Aura** faint Untyped; **CL** Same as user’s normal CL; 3 if unbonded"
-          },
-          {
-            "line": 615,
-            "kind": "rules",
-            "section": "Class Equipment > Specialist’s Staff",
-            "excerpt": "In the hands of an incanter, this staff grants a specific sphere specialization, chosen when the staff is made"
-          },
-          {
-            "line": 618,
-            "kind": "rules",
-            "section": "Class Equipment > Specialist’s Staff",
-            "excerpt": "Craft Implement Of Power, creator must have a sphere and its corresponding sphere specialization; **Cost** 37,"
           }
         ]
       },
@@ -245419,96 +244756,6 @@
         "slug": "kingking",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 162,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Noble Assents",
-            "excerpt": "The following are the noble assents available to the kingking, representing the circumstances, forces, and sce"
-          },
-          {
-            "line": 164,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Noble Assents",
-            "excerpt": "**Note and Example:** The exact details a noble assent plays into the kingking’s story and right to the throne"
-          },
-          {
-            "line": 166,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Noble Assents",
-            "excerpt": "For example, a kingking with the ancient weapon noble assent may have found the weapon as a youth and been una"
-          },
-          {
-            "line": 463,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Realm Abilities",
-            "excerpt": "The following are the realm abilities available to the kingking representing the gifts of the kingking’s divin"
-          },
-          {
-            "line": 465,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Realm Abilities",
-            "excerpt": "**[Policy] Realm Abilities:** A realm ability with the [policy] tag is the manifested results of the kingking’"
-          },
-          {
-            "line": 467,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Realm Abilities",
-            "excerpt": "//[Policy] Abilities:// A [policy] grants any creature certain benefits and effects while they are within your"
-          },
-          {
-            "line": 469,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Realm Abilities",
-            "excerpt": "The kingking may choose to have their [policy] realm abilities affect, or not affect, individual creatures or "
-          },
-          {
-            "line": 471,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Realm Abilities",
-            "excerpt": "**Example:** A kingking may exclude subjects located in the parts of their realm under the control of a noble "
-          },
-          {
-            "line": 473,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Realm Abilities",
-            "excerpt": "//[https://aonprd.com/Rules.aspx?ID=1489 Policy] Abilities and Kingdom Building-Related Subsystems:// Many [po"
-          },
-          {
-            "line": 756,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Courtiers",
-            "excerpt": "The following are the courtiers available to the kingking, representing the groups and special interests which"
-          },
-          {
-            "line": 758,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Courtiers",
-            "excerpt": "Each selected royal courtier provides benefits to the kingking in the form of new abilities, bonuses, and cont"
-          },
-          {
-            "line": 760,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Courtiers",
-            "excerpt": "**Backgrounds:** Courtiers may provide abilities and other benefits that amplify the kingking’s skills from be"
-          },
-          {
-            "line": 764,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Courtiers",
-            "excerpt": "If the kingking already possesses (or later gains from another non-kingking source) these class features, king"
-          },
-          {
-            "line": 766,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Courtiers",
-            "excerpt": "Subject to GM discretion, this may also grant features which are “improvements” to an existing class feature. "
-          },
-          {
-            "line": 768,
-            "kind": "rules",
-            "section": "Prestige Class: Kingking > List of Courtiers",
-            "excerpt": "Subject to GM discretion, a courtier’s background also stacks with a sufficiently similar feature. For example"
-          },
           {
             "line": 1047,
             "kind": "archetype-summary",
@@ -245928,24 +245175,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "This page contains new or alternative class features for prodigy published by DRS."
-          },
-          {
-            "line": 639,
-            "kind": "rules",
-            "section": "Class Equipment > Gloves Of Imbuement",
-            "excerpt": "Craft Apparatus, the base sphere associated with the imbuement or a wild magic ability, creator must have the "
-          },
-          {
-            "line": 645,
-            "kind": "rules",
-            "section": "Class Equipment > Manual Of Techniques",
-            "excerpt": "This manual contains comprehensive instructions for warriors who are capable of fighting flexibly. A creature "
-          },
-          {
-            "line": 648,
-            "kind": "rules",
-            "section": "Class Equipment > Manual Of Techniques",
-            "excerpt": "Craft Apparatus, War sphere, the combat sphere being referenced, creator must have the integrated techniques c"
           }
         ]
       },
@@ -246024,54 +245253,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Ravelbound draw upon a dissident strife that shifts with the unbinding of their ravels."
-          },
-          {
-            "line": 516,
-            "kind": "rules",
-            "section": "Magic Items > Raveler’s Boon",
-            "excerpt": "**Aura** see text; **CL** 3 (+1), 6 (+2), 9 (+3), 12 (+4), 15 (+5)"
-          },
-          {
-            "line": 521,
-            "kind": "rules",
-            "section": "Magic Items > Raveler’s Boon",
-            "excerpt": "A +1 and +2 raveler’s boon has a faint aura of its associated magic school, a +3 and +4 has a moderate aura, a"
-          },
-          {
-            "line": 532,
-            "kind": "rules",
-            "section": "Magic Items > Raveler’s Yarn",
-            "excerpt": "This skein of magical yarn is associated with a single ravel, chosen upon its creation. This skein of yarn has"
-          },
-          {
-            "line": 534,
-            "kind": "rules",
-            "section": "Magic Items > Raveler’s Yarn",
-            "excerpt": "By spending one hour, a character who can weave ravels can weave this yarn into one of their existing ravels, "
-          },
-          {
-            "line": 543,
-            "kind": "rules",
-            "section": "Magic Items > Raveler’s Yarn, Lesser",
-            "excerpt": "This small ball of yarn functions as per raveler’s yarn, save that when it is woven into a ravel the changes p"
-          }
-        ]
-      },
-      {
-        "slug": "reaper",
-        "category": "class",
-        "paragraphs": [
-          {
-            "line": 536,
-            "kind": "rules",
-            "section": "Half-Aberration (Template)",
-            "excerpt": "When the minds of mortal creatures touch madness, they are never left the same. A select few are able to embra"
-          },
-          {
-            "line": 547,
-            "kind": "rules",
-            "section": "Half-Aberration (Template)",
-            "excerpt": "**Special Qualities and Defenses:** A half-aberration gains darkvision 60 feet; blindsense 30 feet; and fortif"
           }
         ]
       },
@@ -246114,18 +245295,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Harmacists are better at inflicting others with poison and disease than curing it."
-          },
-          {
-            "line": 471,
-            "kind": "rules",
-            "section": "Class Equipment > Explosive Chemicals Kit",
-            "excerpt": "This metal kit contains additional materials that are useful for enhancing certain types of chemical explosive"
-          },
-          {
-            "line": 480,
-            "kind": "rules",
-            "section": "Class Equipment > Hazsit Tools",
-            "excerpt": "This heavy set of medical tools for hazardous situations folds into a relatively small bundle when not in use."
           }
         ]
       },
@@ -246180,12 +245349,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Paragons represent one of the four major universal ideals (good, evil, law, or chaos) and specialize in opposi"
-          },
-          {
-            "line": 221,
-            "kind": "rules",
-            "section": "Class Equipment > Bracers Of Vigilance",
-            "excerpt": "These metal bracers seem to guide the user’s hands. While worn by a creature with the guard wall class feature"
           }
         ]
       },
@@ -246228,24 +245391,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "This page contains new or alternative class features for shifter published by DRS."
-          },
-          {
-            "line": 514,
-            "kind": "rules",
-            "section": "Class Equipment > Parsertongue",
-            "excerpt": "This snakeskin mouthguard is tied around the head by string. When worn by a creature with the steal languages "
-          },
-          {
-            "line": 523,
-            "kind": "rules",
-            "section": "Class Equipment > Shifter’s Shard",
-            "excerpt": "This shard of bone is taken from the corpse of a shapeshifting creature and wrapped in leather string to form "
-          },
-          {
-            "line": 532,
-            "kind": "rules",
-            "section": "Class Equipment > Uptake Gloves",
-            "excerpt": "These wooden wristguards are strangely durable, with vines that clutch a chunk of rare materials. When worn by"
           }
         ]
       },
@@ -246336,24 +245481,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Strong Style Grapplers focus on grappling foes to quickly and effectively bring them down."
-          },
-          {
-            "line": 391,
-            "kind": "rules",
-            "section": "Class Equipment > Adamantine Knuckles",
-            "excerpt": "These creatively-designed adamantine combat knuckles are hard for most warriors to use. However, a creature wi"
-          },
-          {
-            "line": 400,
-            "kind": "rules",
-            "section": "Class Equipment > Arts Manual",
-            "excerpt": "This thick, leather-bound manual is covered from front to back with intricate diagrams showing the method of u"
-          },
-          {
-            "line": 403,
-            "kind": "rules",
-            "section": "Class Equipment > Arts Manual",
-            "excerpt": "Craft Apparatus, War sphere, creator must have the striker art class feature, creator must have the striker ar"
           }
         ]
       },
@@ -246468,30 +245595,6 @@
             "kind": "favored-class",
             "section": "Favored Class Bonuses",
             "excerpt": "**Goblin:** Gain 1/3rd of an additional gadget each day which can only be used as a detonator."
-          },
-          {
-            "line": 1047,
-            "kind": "rules",
-            "section": "Class Equipment > Gadget Guide",
-            "excerpt": "This book contains detailed schematics for creating a specific invention. A creature with the inventions class"
-          },
-          {
-            "line": 1056,
-            "kind": "rules",
-            "section": "Class Equipment > Tinker’s Manual",
-            "excerpt": "This heavy tome is sometimes used as a reference for higher education, particularly in areas with extensive sc"
-          },
-          {
-            "line": 1059,
-            "kind": "rules",
-            "section": "Class Equipment > Tinker’s Manual",
-            "excerpt": "Craft Apparatus, Creation sphere, creator must have the technical insights class feature, creator must know th"
-          },
-          {
-            "line": 1065,
-            "kind": "rules",
-            "section": "Class Equipment > Trapspotter",
-            "excerpt": "This slender monocle hooks over one ear to stay in place without problems. As a standard action, a creature wi"
           }
         ]
       },
@@ -246523,12 +245626,6 @@
         "slug": "thaumaturge",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 253,
-            "kind": "rules",
-            "section": "Thaumaturge Feats > Moderated Invocation",
-            "excerpt": "Whenever you use Forbidden Lore and the sum of your normal caster level (before applying implement bonuses and"
-          },
           {
             "line": 284,
             "kind": "archetype-summary",
@@ -246576,18 +245673,6 @@
             "kind": "rules",
             "section": "Class Equipment",
             "excerpt": "The following magical items are especially appropriate for thaumaturges. The savant archetype is functionally "
-          },
-          {
-            "line": 337,
-            "kind": "rules",
-            "section": "Class Equipment > Invoker’s Crystal",
-            "excerpt": "These crystals come in countless combinations of colors and shapes, but each glows from within with a faint li"
-          },
-          {
-            "line": 346,
-            "kind": "rules",
-            "section": "Class Equipment > Scroll Of Lost Lore",
-            "excerpt": "This tightly-wrapped scroll comes in a case of cold iron decorated with delicate silver filigree. When a creat"
           }
         ]
       },
@@ -246762,12 +245847,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Matagots permanently become small felines, rather than transforming into a ghostly form."
-          },
-          {
-            "line": 623,
-            "kind": "rules",
-            "section": "Class Equipment > Haunting Doll",
-            "excerpt": "Additionally, a haunting doll is difficult to dispose of; unless the owner spends 24 hours performing a ritual"
           }
         ]
       }
