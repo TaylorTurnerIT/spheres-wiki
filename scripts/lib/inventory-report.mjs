@@ -61,7 +61,7 @@ function textGapSection(textGaps) {
   return [
     "## Missing Source Paragraphs",
     "",
-    "These source paragraphs are in no content file, also where the page or item is `ported`. Tables are not checked. The full list with line numbers is in `text_gaps` in the JSON file.",
+    "These source paragraphs are candidate gaps: fewer than 30% of their four-word runs are in any content file. A reworded rule can be listed here, and a paragraph that is only partly lost can be left out. A listed paragraph can belong to a page or item that is `ported`. Check it against the content before you port it. Tables, paragraphs under 12 words, and alternate version tabs are not checked. The full list with line numbers is in `text_gaps` in the JSON file.",
     "",
     "| Kind | Paragraphs |",
     "|---|---:|",
@@ -118,7 +118,7 @@ function unverifiedSection(pages) {
   return [
     "## Unverified Items",
     "",
-    "The archive has no block under the name of each item, and the files of its page lack some rules paragraphs of the page. These items are not confirmed as `ported` or as gaps. A person must check them. Page status does not count them.",
+    "The archive has no block under the name of each item, and the text check does not find some rules paragraphs of the page in its files. These items are not confirmed as `ported` or as gaps. A person must check them. Page status does not count them.",
     "",
     "| Page | Item | Page paragraphs not in its own files |",
     "|---|---|---:|",
