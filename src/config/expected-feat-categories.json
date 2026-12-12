@@ -1718,15 +1718,15 @@
     },
     {
       "key": "arcforge-players-compendium:power:energy-soldier",
-      "sourceDescription": "polished-dark.txt"
+      "sourceDescription": "combat-feats.txt#tab:Ultimate"
     },
     {
       "key": "arcforge-players-compendium:power:mind-rending-fear",
-      "sourceDescription": "polished-dark.txt"
+      "sourceDescription": "combat-feats.txt#tab:Ultimate"
     },
     {
       "key": "barons-imposing-mausoleum:power:chambered-set",
-      "sourceDescription": "polished-dark.txt"
+      "sourceDescription": "combat-feats.txt#tab:Ultimate"
     }
   ],
   "drawback": [
@@ -2336,7 +2336,7 @@
     },
     {
       "key": "barons-imposing-mausoleum:power:war-on-reality",
-      "sourceDescription": "polished-dark.txt"
+      "sourceDescription": "wild-magic-feats.txt"
     }
   ],
   "teamwork": [
