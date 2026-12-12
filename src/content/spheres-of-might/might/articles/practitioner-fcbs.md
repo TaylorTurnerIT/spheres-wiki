@@ -122,6 +122,54 @@ Races that count as multiple other races, such as half elves counting as both el
 
 **Technician:** Increase the benefit of your danger sense class feature by +1/3.
 
+### Alraun
+
+**Commander:** +1/5 racial bonus to the Diplomacy skill.
+
+**Conscript:** +1/6 Sleight of Hand ranks when determining the effects of the Scoundrel sphere.
+
+**Scholar:** Gain 1/6th of an Alchemy sphere talent from the (poison) package.
+
+### Cecaelia
+
+**Armiger:** Gain 1/6th of an Athletics sphere (motion) or (swim) talent.
+
+**Commander:** +1/4 ranks in Diplomacy for determining the range and effects of Warleader sphere abilities while both you and the target are in an aquatic environment.
+
+**Conscript:** +1/5 to save DCs for Athletics sphere effects while using the swim movement mode.
+
+**Scholar:** +1 foot range when using tentacle sense. This option has no effect unless the scholar has selected it five times (or another increment of five).
+
+### Cherufe
+
+**Armiger:** Gain 1/6th of an Athletics sphere (motion) or (leap) talent.
+
+**Blacksmith:** Add +1/2 point of fire damage to thunderous blows.
+
+**Conscript:** +1 fire resistance. This stacks with resistance gained from other sources.
+
+### Created
+
+**Blacksmith:** Gain +1/8 of a creation point.
+
+**Conscript:** Increase the chance to negate critical hits and precision damage by +1%.
+
+**Technician:** Gain +1/8th of a new invention.
+
+### Cuazaj
+
+**Conscript:** +1 acid or electricity resistance. This stacks with resistance gained from other sources.
+
+**Scholar:** +1/2 use of cuazaj lightning per day.
+
+### Fenghuang
+
+**Armiger:** Gain 1/6th of an Athletics sphere (motion) or (fly) talent.
+
+**Conscript:** +1/5 to save DCs for Athletics sphere effects while using the fly movement mode.
+
+**Sentinel:** +1 fire resistance. This stacks with resistance gained from other sources.
+
 ### Goblin
 
 **Armiger:** Gain +1/6 of a granted talent for 1 customized weapon. This talent must be from the Athletics sphere.
@@ -158,6 +206,24 @@ Races that count as multiple other races, such as half elves counting as both el
 
 **Technician:** When you deal fire, cold, electricity, or acid damage with an invention, your invention ignores 1 point of resistance for that particular element.
 
+### Kobold
+
+**Armiger:** Gain +1/2 damage with all Trap sphere traps that deal damage.
+
+**Conscript:** Gain +1/6 Trap sphere save DC.
+
+**Striker:** Gain 1/6th of a Scoundrel sphere talent.
+
+**Technician:** Gain 1/6th of a Trap sphere talent.
+
+### Leshy
+
+**Armiger:** +1/3 damage with clubs, quarter staves, and greatclubs when dealing damage with a customized weapon.
+
+**Blacksmith:** Gain a +1/2 bonus on all Craft or Profession (blacksmith) checks made to craft any weapon or armor made primarily out of wood.
+
+**Scholar:** +1/5 bonus from ancestral memory.
+
 ### Orc
 
 **Armiger:** Gain +1/6 of a granted talent for 1 customized weapon. This weapon must be from those listed in the Orc Heritage talent of the equipment sphere.
@@ -173,6 +239,26 @@ Races that count as multiple other races, such as half elves counting as both el
 **Striker:** Gain +1/3 virtual talent in an unarmed sphere for the purposes of determining the damage of your unarmed strikes.
 
 **Technician:** Gain +1 energy resistance to one kind of energy (+10 maximum per energy type).
+
+### Sidhier
+
+**Conscript:** Gain damage reduction 1/cold iron for every 4 times this option is taken. This stacks with damage reduction gained from other sources.
+
+### Skinwalker
+
+**Conscript:** +1/6 to save DCs for Berserker sphere effects delivered by natural attacks.
+
+### Tatulani
+
+**Armiger:** Gain +1/6 of a granted talent for 1 customized weapon.
+
+**Blacksmith:** Gain +1/8 of a blacksmith insight.
+
+**Conscript:** +1/5 damage with claw attacks.
+
+**Scholar:** Increase bonus from technological by +1/4th.
+
+**Technician:** Gain +1/6th of a technical insight.
 
 ### Tiefling
 
