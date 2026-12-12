@@ -1511,7 +1511,6 @@ function buildUpdatedMeta(prevMeta, totalFiles) {
   };
 }
 
-/** Reconcile the inventory JSON object in-memory against `src/content/`. */
 function openEvidenceContext(index, contentDir, archiveDir, required) {
   if (!archiveDir || !fs.existsSync(archiveDir)) {
     if (!required) return null;
@@ -1598,6 +1597,14 @@ const POINTER_ITEMS = new Set([
   "metamagic-feats:metamagic-apparatuses",
 ]);
 
+/**
+ * Reconcile the inventory JSON object in-memory against `src/content/`.
+ * `requireArchive` makes a missing archive an error instead of skipping evidence.
+ *
+ * @param {any} prevInventory
+ * @param {string} [contentDir]
+ * @param {{ archiveDir?: string, requireArchive?: boolean }} [options]
+ */
 export function reconcileInventoryData(
   prevInventory,
   contentDir = CONTENT_DIR,
