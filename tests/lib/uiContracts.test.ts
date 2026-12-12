@@ -331,7 +331,36 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const prefsPage = readSrc("src/pages/preferences/index.astro");
     expect(prefsPage).not.toContain("pref-toggle-track");
     expect(prefsPage).not.toContain("pref-toggle-thumb");
-    expect(prefsPage).not.toContain("InfoTooltip");
+    expect(prefsPage).toContain(
+      'import InfoTooltip from "@/components/InfoTooltip.astro"',
+    );
+    expect(prefsPage).toContain("Not sure? Stick with Polished.");
+    const optionBlocks = [
+      ...prefsPage.matchAll(
+        /<label class="sphere-seg-option">([\s\S]*?)<\/label>/g,
+      ),
+    ].map((match) => match[1]);
+    expect(optionBlocks).toHaveLength(3);
+    for (const [index, [edition, label, align]] of (
+      [
+        ["polished", "Polished", "start"],
+        ["ultimate", "Ultimate", "center"],
+        ["original", "Original", "end"],
+      ] as const
+    ).entries()) {
+      const block = optionBlocks[index];
+      const tipId = `pref-edition-tip-${edition}`;
+      expect(block).toMatch(
+        new RegExp(
+          `<input[^>]*value="${edition}"[^>]*aria-label="${label}"[^>]*aria-describedby="${tipId}"`,
+        ),
+      );
+      expect(block).toMatch(
+        new RegExp(
+          `${label}\\s*<InfoTooltip[\\s\\S]*?id="${tipId}"[\\s\\S]*?align="${align}"`,
+        ),
+      );
+    }
   });
 
   it("hides internal source-book cards across ArticlePage, SourceBookCallout, and EntryDetailPage", () => {
