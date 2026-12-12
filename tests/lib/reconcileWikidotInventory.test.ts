@@ -445,4 +445,336 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
   });
+
+  it("matches cross-system feat category ownership for damnation-feats", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix1-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "barons-hallowed-archive/champions/feats/damnation/eldritch-exultation.md",
+          "---\nid: eldritch-exultation\nname: Eldritch Exultation\ntags: [damnation]\ntier: feat\n---\n\nFeat.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: { p1_feats_partial_and_missing: [] },
+        pages: [
+          {
+            slug: "damnation-feats",
+            title: "Damnation Feats",
+            system: "power",
+            category: "feats",
+            status: "missing",
+            shard: "07_feats_all_systems",
+            notes: "2 items: 0 ported, 2 missing.",
+            repo_paths: [],
+            items: [
+              {
+                id: "optional-rules-for-obedience-feats",
+                name: "Optional Rules",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "eldritch-exultation",
+                name: "Eldritch Exultation",
+                kind: "feat",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const page = res.pages[0];
+      expect(page.status).toBe("partial");
+      expect(page.items[1].repo_path).toBe(
+        "src/content/barons-hallowed-archive/champions/feats/damnation/eldritch-exultation.md",
+      );
+      expect(page.notes).toContain("1/2 extracted item(s) ported");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("scopes PF1e class-options archetypes by owner and blocks article-backed fallback", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix2-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "ultimate-spheres-of-power/power/archetypes/sphere-oracle.md",
+          "---\nid: sphere-oracle\nname: Sphere Oracle\nclassName: oracle\ntags: []\n---\n\nOracle.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/archetype-features/sphere-oracle/sphere-oracle-casting.md",
+          "---\nid: sphere-oracle-casting\nname: Casting\narchetypeId: sphere-oracle\ntags: []\n---\n\nOracle casting.\n",
+        ],
+        [
+          "other-book/power/archetype-features/kung-fu-exemplar/casting.md",
+          "---\nid: casting\nname: Casting\narchetypeId: kung-fu-exemplar\ntags: []\n---\n\nOther casting.\n",
+        ],
+        [
+          "barons-hallowed-archive/champions/archetypes/sphere-mystery-cultist.md",
+          "---\nid: sphere-mystery-cultist\nname: Sphere Mystery Cultist\nclassName: mystery-cultist\ntags: []\n---\n\nCultist.\n",
+        ],
+        [
+          "barons-hallowed-archive/champions/archetype-features/sphere-mystery-cultist/sphere-mystery-cultist-blended-talents.md",
+          "---\nid: sphere-mystery-cultist-blended-talents\nname: Blended Talents\narchetypeId: sphere-mystery-cultist\ntags: []\n---\n\nCultist blended.\n",
+        ],
+        [
+          "other-book/champions/archetype-features/sphere-feysworn/blended-talents.md",
+          "---\nid: blended-talents\nname: Blended Talents\narchetypeId: sphere-feysworn\ntags: []\n---\n\nFeysworn blended.\n",
+        ],
+        [
+          "spheres-of-power/power/articles/a-competing-article.md",
+          "---\nid: a-competing-article\nname: Competing Article\ntags: []\n---\n\n##### Adrenal Reaction (Ex)\n",
+        ],
+        [
+          "spheres-of-power/power/articles/slayer-talents.md",
+          "---\nid: slayer-talents\nname: Slayer Talents\ntags: []\n---\n\n##### Adrenal Reaction (Ex)\n",
+        ],
+        [
+          "spheres-of-might/might/spheres/scout/talents/unrelated-talent.md",
+          "---\nid: unrelated-talent\nname: Unrelated Talent\ntier: basic\ntags: []\n---\n\nScout talent.\n",
+        ],
+      ]);
+
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "sphere-oracle",
+            title: "Sphere Oracle",
+            system: "pf1e",
+            category: "class-options",
+            status: "missing",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "casting",
+                name: "Casting",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "sphere-mystery-cultist",
+            title: "Sphere Mystery Cultist",
+            system: "pf1e",
+            category: "class-options",
+            status: "missing",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "blended-talents",
+                name: "Blended Talents",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "slayer-talents",
+            title: "Slayer Talents",
+            system: "pf1e",
+            category: "class-options",
+            status: "missing",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "adrenal-reaction",
+                name: "Adrenal Reaction (Ex)",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "unrelated-talent",
+                name: "Unrelated Talent",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("sphere-oracle").items[0].repo_path).toBe(
+        "src/content/ultimate-spheres-of-power/power/archetype-features/sphere-oracle/sphere-oracle-casting.md",
+      );
+      expect(bySlug.get("sphere-mystery-cultist").items[0].repo_path).toBe(
+        "src/content/barons-hallowed-archive/champions/archetype-features/sphere-mystery-cultist/sphere-mystery-cultist-blended-talents.md",
+      );
+      expect(bySlug.get("slayer-talents").items[0].repo_path).toBe(
+        "src/content/spheres-of-power/power/articles/slayer-talents.md",
+      );
+      expect(bySlug.get("slayer-talents").items[1].repo_path).toBeNull();
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("sorts base rules stem before -part-2 and matches headings across multipart articles", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix3-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules.md",
+          "---\nid: airship-rules\nname: Airship Rules\ntags: []\n---\n\n### The Overland Round\n",
+        ],
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "---\nid: airship-rules-part-2\nname: Airship Rules (Part 2)\ntags: []\n---\n\n### Hiring Crew\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "airship-rules",
+            title: "Airship Rules",
+            system: "power",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "the-overland-round",
+                name: "The Overland Round",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "hiring-crew",
+                name: "Hiring Crew",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const air = res.pages[0];
+      expect(air.repo_paths).toEqual([
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+      ]);
+      expect(air.items[0].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
+      );
+      expect(air.items[1].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects inherited cross-sphere paths, resolves sphere talent headings, and refreshes stale partial notes", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-fix4-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "ultimate-spheres-of-power/power/spheres/conjuration/conjuration.md",
+          "---\nid: conjuration\nname: Conjuration\nicon: conjuration\ntags: []\n---\n\nConjuration.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/spheres/conjuration/talents/summon.md",
+          "---\nid: summon\nname: Summon\ntier: base\ntags: []\n---\n\n#### Puppet\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+          "---\nid: puppet\nname: Puppet\ntier: basic\ntags: []\n---\n\nTelekinesis puppet.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "conjuration",
+            title: "Conjuration",
+            system: "power",
+            category: "sphere",
+            status: "partial",
+            shard: "01_power_spheres_a_f",
+            notes: "100% ported: Conjuration sphere.",
+            repo_paths: [
+              "src/content/ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+            ],
+            items: [
+              {
+                id: "puppet",
+                name: "Puppet",
+                kind: "rule",
+                source_book: "Ultimate Spheres of Power",
+                status: "ported",
+                repo_path:
+                  "src/content/ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+              },
+              {
+                id: "missing-rule",
+                name: "Missing Rule",
+                kind: "talent",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const conj = res.pages[0];
+      expect(conj.items[0].repo_path).toBe(
+        "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/summon.md",
+      );
+      expect(conj.repo_paths).not.toContain(
+        "src/content/ultimate-spheres-of-power/power/spheres/telekinesis/talents/puppet.md",
+      );
+      expect(conj.status).toBe("partial");
+      expect(conj.notes).toBe(
+        "Reconciled against src/content/: 1/2 extracted item(s) ported (1 missing).",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
