@@ -1715,6 +1715,18 @@
     {
       "key": "diamond-polished-spheres-dark-sphere:power:shadow-defender",
       "sourceDescription": "polished-dark.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:power:energy-soldier",
+      "sourceDescription": "polished-dark.txt"
+    },
+    {
+      "key": "arcforge-players-compendium:power:mind-rending-fear",
+      "sourceDescription": "polished-dark.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:power:chambered-set",
+      "sourceDescription": "polished-dark.txt"
     }
   ],
   "drawback": [
@@ -2321,6 +2333,10 @@
     {
       "key": "diamond-polished-spheres-dark-sphere:power:blackened-terrain",
       "sourceDescription": "polished-dark.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:power:war-on-reality",
+      "sourceDescription": "polished-dark.txt"
     }
   ],
   "teamwork": [
@@ -2412,6 +2428,14 @@
     },
     {
       "key": "ultimate-spheres-of-power:power:weighted-dice",
+      "sourceDescription": "chance-feats.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:power:roll-redemption",
+      "sourceDescription": "chance-feats.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:power:so-close-yet-so-far",
       "sourceDescription": "chance-feats.txt"
     }
   ],
@@ -2819,6 +2843,18 @@
     {
       "key": "ultimate-spheres-of-power:power:widen-spell",
       "sourceDescription": "metamagic-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:power:energized-spell",
+      "sourceDescription": "metamagic-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:power:irradiating-spell",
+      "sourceDescription": "metamagic-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:power:void-spell",
+      "sourceDescription": "metamagic-feats.txt#tab:Ultimate"
     }
   ],
   "general": [
@@ -3148,6 +3184,22 @@
     },
     {
       "key": "ultimate-spheres-of-power:power:wind-dancer",
+      "sourceDescription": "general-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:power:angels-darling",
+      "sourceDescription": "general-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:power:killing-ravages",
+      "sourceDescription": "general-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:power:focused-beam",
+      "sourceDescription": "general-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "diamond-spheres-erudition-and-esoterica:power:mage-of-spore-and-fungus",
       "sourceDescription": "general-feats.txt#tab:Ultimate"
     }
   ],
@@ -4441,6 +4493,10 @@
     {
       "key": "ultimate-spheres-of-power:power:versatile-crafter",
       "sourceDescription": "item-creation-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:power:craft-stimulant",
+      "sourceDescription": "item-creation-feats.txt#tab:Ultimate"
     }
   ],
   "operative": [
@@ -5016,6 +5072,18 @@
     },
     {
       "key": "ultimate-spheres-of-power:power:shift-effect",
+      "sourceDescription": "wild-magic-feats.txt"
+    },
+    {
+      "key": "archmagis-handbook:power:risk-management",
+      "sourceDescription": "wild-magic-feats.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:power:spectacular-surge",
+      "sourceDescription": "wild-magic-feats.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:power:war-on-reality",
       "sourceDescription": "wild-magic-feats.txt"
     }
   ]
