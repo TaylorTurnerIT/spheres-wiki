@@ -3,7 +3,7 @@ id: reduction-harness
 name: Reduction Harness
 category: marvelous-item
 slot: chest
-price: 6,000
+price: 6,000 gp
 priceValue: 6000
 casterLevel: 5th
 aura: moderate transmutation
