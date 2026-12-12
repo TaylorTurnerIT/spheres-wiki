@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-bypass-spell-resistance-ex"
 name: "Bypass Spell Resistance (Ex)"
+edition: "original"
 level: 9
 tags: []
 ---

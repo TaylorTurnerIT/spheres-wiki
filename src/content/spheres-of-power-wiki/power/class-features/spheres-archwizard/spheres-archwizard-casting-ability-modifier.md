@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-casting-ability-modifier"
 name: "Casting Ability Modifier"
+edition: "original"
 level: 1
 tags: []
 ---

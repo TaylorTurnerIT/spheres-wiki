@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-spell-echo"
 name: "Spell Echo"
+edition: "original"
 level: 4
 tags: []
 ---

@@ -64,6 +64,7 @@ describe("parse-old-sop-articles", () => {
     expect(emitted).toHaveLength(27);
     expect(Object.keys(REUSED_EXISTING_ARTICLES)).toEqual(["summoning-orbs"]);
     expect(MIXED_EDITION_BOOKS.has("wild-magic")).toBe(true);
+    expect(MIXED_EDITION_BOOKS.has("spheres-of-power-wiki")).toBe(true);
 
     const byBook = emitted.reduce<Record<string, number>>((acc, c) => {
       acc[c.bookSlug] = (acc[c.bookSlug] ?? 0) + 1;

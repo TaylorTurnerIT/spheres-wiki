@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-shaped-area-su"
 name: "Shaped Area (Su)"
+edition: "original"
 level: 7
 tags: []
 ---

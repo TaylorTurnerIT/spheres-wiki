@@ -2,6 +2,7 @@
 id: "basic-wand"
 name: "Basic Wand"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "1,000 gp"
 priceValue: 1000

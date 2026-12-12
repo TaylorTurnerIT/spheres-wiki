@@ -319,7 +319,6 @@ describe("buildPagesIndex", () => {
           title: "Spheres of Power Wiki",
           publisher: "Spheres of Power Wiki (Community)",
           publishedDate: "1970-01-01",
-          edition: "original",
         },
       ],
     ]);
@@ -369,7 +368,7 @@ describe("buildPagesIndex", () => {
       const group = section?.topics.find((t) => t.topicId === "example-builds");
       expect(group?.label).toBe("Example Builds");
       expect(group?.entries).toHaveLength(1);
-      expect(group?.entries[0]?.provenance).toContain(
+      expect(group?.entries[0]?.provenance).toBe(
         "pub:spheres-of-power-wiki-community",
       );
     }
