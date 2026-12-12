@@ -247,7 +247,68 @@ type FilterIdSets = {
   rawBoonIds: Set<string>;
   visibleDrawbackIds: Set<string>;
   visibleBoonIds: Set<string>;
+  /** Drawbacks hidden only because a Polished rework supersedes them. */
+  supersededOnlyDrawbackIds: Set<string>;
 };
+
+const SUPERSEDED_TOKEN = "superseded:polished";
+
+function withoutSupersededToken(provenance: string | undefined): string {
+  return (provenance ?? "")
+    .split(/\s+/)
+    .filter((token) => token && token !== SUPERSEDED_TOKEN)
+    .join(" ");
+}
+
+/**
+ * Drawbacks that fail visibility only through `superseded:polished`. Publisher,
+ * April Fools and Original exclusions still hide a drawback outright.
+ */
+function findSupersededOnlyDrawbacks(
+  drawbacks: ClientDrawback[],
+  prefs: ContentPreferences,
+): Set<string> {
+  const ids = new Set<string>();
+  for (const drawback of drawbacks) {
+    const provenance = drawback.provenance ?? "";
+    if (
+      provenance.split(/\s+/).includes(SUPERSEDED_TOKEN) &&
+      !isEntryVisibleForPreferences("power", provenance, prefs) &&
+      isEntryVisibleForPreferences(
+        "power",
+        withoutSupersededToken(provenance),
+        prefs,
+      )
+    ) {
+      ids.add(drawback.id);
+    }
+  }
+  return ids;
+}
+
+/**
+ * Replace each superseded-only sphere drawback of a tradition with its visible
+ * Polished counterpart (same canonical id), or drop it when none exists.
+ */
+function remapSphereDrawbacks(
+  tradition: ClientTradition,
+  visibleDrawbacks: ClientDrawback[],
+  ids: FilterIdSets,
+): ClientTradition {
+  const seen = new Set<string>();
+  const sphereDrawbacks: { id: string }[] = [];
+  for (const ref of tradition.sphereDrawbacks) {
+    const target = ids.supersededOnlyDrawbackIds.has(ref.id)
+      ? visibleDrawbacks.find(
+          (d) => canonicalSphereId(d.id) === canonicalSphereId(ref.id),
+        )?.id
+      : ref.id;
+    if (target === undefined || seen.has(target)) continue;
+    seen.add(target);
+    sphereDrawbacks.push(target === ref.id ? ref : { ...ref, id: target });
+  }
+  return { ...tradition, sphereDrawbacks };
+}
 
 function isRefAllowed(
   id: string,
@@ -265,8 +326,10 @@ function traditionHasNoHiddenReferences(
     tradition.drawbacks.every((ref) =>
       isRefAllowed(ref.id, ids.rawDrawbackIds, ids.visibleDrawbackIds),
     ) &&
-    tradition.sphereDrawbacks.every((ref) =>
-      isRefAllowed(ref.id, ids.rawDrawbackIds, ids.visibleDrawbackIds),
+    tradition.sphereDrawbacks.every(
+      (ref) =>
+        ids.supersededOnlyDrawbackIds.has(ref.id) ||
+        isRefAllowed(ref.id, ids.rawDrawbackIds, ids.visibleDrawbackIds),
     ) &&
     tradition.boons.every((ref) =>
       isRefAllowed(ref.id, ids.rawBoonIds, ids.visibleBoonIds),
@@ -287,11 +350,18 @@ export function filterBuilderStoreForPreferences(
     rawBoonIds: new Set(rawStore.boons.map((b) => b.id)),
     visibleDrawbackIds: new Set(drawbacks.map((d) => d.id)),
     visibleBoonIds: new Set(boons.map((b) => b.id)),
+    supersededOnlyDrawbackIds: findSupersededOnlyDrawbacks(
+      rawStore.drawbacks,
+      prefs,
+    ),
   };
-  const traditions = rawStore.traditions.filter(
-    (tradition) =>
-      isVisible(tradition) && traditionHasNoHiddenReferences(tradition, idSets),
-  );
+  const traditions = rawStore.traditions
+    .filter(
+      (tradition) =>
+        isVisible(tradition) &&
+        traditionHasNoHiddenReferences(tradition, idSets),
+    )
+    .map((tradition) => remapSphereDrawbacks(tradition, drawbacks, idSets));
   return { drawbacks, boons, traditions };
 }
 

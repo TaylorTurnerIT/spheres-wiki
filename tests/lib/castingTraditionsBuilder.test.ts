@@ -602,8 +602,11 @@ function loadRealPowerTraditionBooks() {
     };
     const files = [
       ...collectMarkdownFiles(path.join(bookRoot, "power/casting-traditions")),
+      // Sphere index files: `spheres/<id>.md` or `spheres/<id>/<id>.md`.
       ...collectMarkdownFiles(path.join(bookRoot, "power/spheres")).filter(
-        (file) => path.dirname(file) === path.join(bookRoot, "power/spheres"),
+        (file) =>
+          path.dirname(file) === path.join(bookRoot, "power/spheres") ||
+          path.basename(path.dirname(file)) === path.basename(file, ".md"),
       ),
     ];
     if (files.length === 0) continue;
@@ -688,5 +691,55 @@ describe("real content builder store filtering", () => {
         expect(hiddenBoons).toEqual([]);
       }
     }
+  });
+  const loadRealRawStore = async () => {
+    const books = loadRealPowerTraditionBooks();
+    const maps = resolution.buildResolvedMaps(books);
+    for (const book of books) {
+      maps.bookMetaMap.set(book.slug, book.meta);
+    }
+    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+    return buildCastingTraditionBuilderStoreFromContent();
+  };
+  const sphereRefIds = (store: BuilderStore, id: string): string[] =>
+    store.traditions
+      .find((t) => t.id === id)
+      ?.sphereDrawbacks.map((ref) => ref.id) ?? [];
+
+  it("marks the Ultimate Dark drawbacks of real traditions superseded", async () => {
+    const rawStore = await loadRealRawStore();
+    expect(sphereRefIds(rawStore, "alchemist")).toEqual(
+      expect.arrayContaining(["shadowed-brew-usop", "meld-into-dark"]),
+    );
+    for (const id of ["meld-into-dark", "shadowed-brew-usop"]) {
+      const drawback = rawStore.drawbacks.find((d) => d.id === id);
+      expect(drawback?.provenance, id).toContain("superseded:polished");
+    }
+  });
+
+  it("keeps traditions with superseded Dark sphere drawbacks, remapping them to Polished", async () => {
+    const rawStore = await loadRealRawStore();
+    const polished = filterBuilderStoreForPreferences(rawStore, {
+      ...buildDefaultPreferences(),
+      powerEdition: "polished",
+    });
+    const visibleIds = new Set(polished.drawbacks.map((d) => d.id));
+    for (const id of ["alchemist", "monastic", "chi-tracer"]) {
+      const refs = sphereRefIds(polished, id);
+      expect(
+        polished.traditions.some((t) => t.id === id),
+        id,
+      ).toBe(true);
+      expect(
+        refs.every((ref) => visibleIds.has(ref)),
+        id,
+      ).toBe(true);
+      expect(refs, id).not.toContain("meld-into-dark");
+      expect(new Set(refs).size, id).toBe(refs.length);
+    }
+    const alchemist = sphereRefIds(polished, "alchemist");
+    expect(alchemist).toContain("shadowed-brew");
+    expect(alchemist).not.toContain("shadowed-brew-usop");
   });
 });

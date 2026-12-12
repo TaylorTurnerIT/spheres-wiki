@@ -117,10 +117,7 @@ const SECTION_MODES = new Map([
   ["Dark (Polished) Sphere Feats", { mode: "feat", featKind: "dark" }],
   ["Dual Sphere Feats", { mode: "feat", featKind: "dual" }],
   ["Teamwork Feats", { mode: "feat", featKind: "teamwork" }],
-  [
-    "Archetypes Utilizing the Polished Dark Sphere",
-    { mode: "archetype", archetypeHeading: true },
-  ],
+  ["Archetypes Utilizing the Polished Dark Sphere", { mode: "archetype" }],
 ]);
 const ENTRY_LEVEL = { talent: 3, drawback: 4, feat: 4, archetype: 2 };
 const BASE_ABILITY_TITLES = new Set(["Cloak", "Gloom"]);

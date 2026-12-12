@@ -141,6 +141,10 @@ export type EditionEntry = {
   type?: string;
   /** The parent sphere id of a talent, feat or drawback. */
   sphere?: string;
+  /** The second sphere of a dual-sphere feat. */
+  dualSphere?: string;
+  /** Every sphere of a dual-sphere drawback. */
+  spheres?: string[];
 };
 
 /** The parent scope of an entry: its canonical sphere or class id. */
@@ -360,16 +364,22 @@ export function supersededSphereIdsByPolished(
   return new Set(all.filter(isSuperseded).map((sphere) => sphere.id));
 }
 
+/** Every parent sphere id of an entry: its sphere, dual sphere and spheres. */
+function parentSphereIds(entry: EditionEntry): string[] {
+  return [entry.sphere, entry.dualSphere, ...(entry.spheres ?? [])].filter(
+    (id): id is string => id !== undefined,
+  );
+}
+
 /** Whether the entry is a child of a sphere that a Polished sphere replaces. */
 function hasSupersededParentSphere(
   entry: EditionEntry,
   supersededSphereIds: ReadonlySet<string> | undefined,
 ): boolean {
-  if (!supersededSphereIds || entry.sphere === undefined) return false;
-  return (
-    SPHERE_CHILD_TYPES.has(entry.type ?? "") &&
-    supersededSphereIds.has(entry.sphere)
-  );
+  if (!supersededSphereIds || !SPHERE_CHILD_TYPES.has(entry.type ?? "")) {
+    return false;
+  }
+  return parentSphereIds(entry).some((id) => supersededSphereIds.has(id));
 }
 
 /**
