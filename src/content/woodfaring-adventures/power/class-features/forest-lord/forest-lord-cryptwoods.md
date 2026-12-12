@@ -52,8 +52,9 @@ These templates are gained when the creature enters the cryptwood, and lost if a
 
 **Table: Cryptwood Manifestations**
 
-| 1-8 | fire |
+| d100<sup>1</sup> | Manifestation |
 | --- | --- |
+| 1-8 | fire |
 | 9-16 | ice |
 | 17-24 | acid |
 | 25-32 | electricity |
