@@ -8,17 +8,17 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|
-| **All archive pages** | 665 | 44 | 0 | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 665 | 44 | 0 | 51 | **760** |
-| **Extracted Spheres items** | 19,496 | 58 | 34 | 472 | **20,067** |
+| **All archive pages** | 667 | 42 | 0 | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 667 | 42 | 0 | 51 | **760** |
+| **Extracted Spheres items** | 19,501 | 53 | 34 | 472 | **20,067** |
 
 ### How an Item Gets Its Status
 
 - An item is `ported` when it has its own entry, or when the words of its source block are in the files of the same page, owner, or sphere. A name match alone does not mark an item `ported` when the match is a whole page or a casting tradition with another name.
-- `partial` means that only part of the source block is in the wiki.
+- `partial` means that part of the source block is absent from the wiki or has a changed number or negation, or that the wiki holds only another book edition of the text (see **Edition Gaps**).
 - `unverified` means that no source block or page text proves the match. It is not a confirmed gap. See **Unverified Items**.
 - Items that have an `evidence` field are checked again on each run that has the archive.
-- An item with its own entry is matched by name. It is `partial` when a paragraph of 16 or more words from its source block has no 8-word run in any content file, or when most of such a sentence is absent. A typo-sized difference from the entry is accepted, and a `(Revised)` item is compared with its own entry only. Table rows, prerequisite lines, and casting traditions are not compared this way. A shorter lost sentence, or text that another entry words almost the same, can pass.
+- An item with its own entry is matched by name. It is `partial` when a paragraph of 16 or more words from its source block has no 8-word run in any content file, or when most of such a sentence is absent. A typo-sized difference from the entry is accepted, and a `(Revised)` item is compared with its own entry only. Text under a nested heading belongs to that heading, not to the item above it. Table rows, prerequisite lines, and casting traditions are not compared this way. A shorter lost sentence, or text that another entry words almost the same, can pass.
 
 ## Rollup by System and Status
 
@@ -26,8 +26,8 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 |---|---:|---:|---:|---:|---:|---:|
 | Spheres of Power (`power`) | 285 | 19 | 0 | 1 | 0 | **305** |
 | Spheres of Might (`might`) | 123 | 12 | 0 | 1 | 1 | **137** |
-| Spheres of Guile (`guile`) | 68 | 7 | 0 | 0 | 1 | **76** |
-| Champions of the Spheres (`champions`) | 131 | 5 | 0 | 0 | 0 | **136** |
+| Spheres of Guile (`guile`) | 69 | 6 | 0 | 0 | 1 | **76** |
+| Champions of the Spheres (`champions`) | 132 | 4 | 0 | 0 | 0 | **136** |
 | PF1e Carrier / Non-Sphere (`pf1e`) | 18 | 0 | 0 | 0 | 0 | **18** |
 | Multi-System Spheres (`multi`) | 40 | 1 | 0 | 0 | 0 | **41** |
 | Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
@@ -38,7 +38,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | `sphere` | 52 | 23 | 0 | 0 | 0 | **75** |
-| `class` | 31 | 11 | 0 | 0 | 1 | **43** |
+| `class` | 33 | 9 | 0 | 0 | 1 | **43** |
 | `class-subpage` | 2 | 0 | 0 | 0 | 1 | **3** |
 | `archetype` | 391 | 3 | 0 | 0 | 0 | **394** |
 | `prestige-class` | 15 | 0 | 0 | 0 | 1 | **16** |
@@ -106,8 +106,8 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 
 | Category | Open Items | Favored Class Bonuses | Other | Pages | Pages (open items) |
 |---|---:|---:|---:|---:|---|
-| sphere | 64 | 0 | 64 | 23 | alchemy (2), artifice (3), boxing (1), brute (1), creation (2), dark (3), death (2), divination (2), duelist (1), enhancement (10), faction (6), fate (1), herbalism (3), investigation (1), lancer (1), leadership (2), light (1), mana (2), protection (2), technomancy (14), trap (2), vocation (1), warleader-sphere (1) |
-| class | 13 | 3 | 10 | 11 | advisor (1), eliciter (1), envoy (1), fey-adept (1), reaper (1), sentinel (1), soul-weaver (1), striker (1), symbiat (2), technician (2), troubadour (1) |
+| sphere | 62 | 0 | 62 | 23 | alchemy (2), artifice (3), boxing (1), brute (1), creation (2), dark (3), death (2), divination (2), duelist (1), enhancement (10), faction (6), fate (1), herbalism (3), investigation (1), lancer (1), leadership (2), light (1), mana (1), protection (1), technomancy (14), trap (2), vocation (1), warleader-sphere (1) |
+| class | 10 | 3 | 7 | 9 | advisor (1), eliciter (1), fey-adept (1), reaper (1), sentinel (1), soul-weaver (1), striker (1), symbiat (2), technician (1) |
 | feats | 7 | 0 | 7 | 6 | champion-feats (1), chance-feats (1), channeling-feats (1), drawback-feats (1), general-feats (2), squadron-feats (1) |
 | rules | 5 | 0 | 5 | 1 | divine-talents (5) |
 | archetype | 3 | 0 | 3 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (1) |
@@ -244,9 +244,9 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
-| **P0: Core Sphere Parity Fixes** | 22 | 50 | `artifice`, `herbalism`, `alchemy`, `boxing`, `brute`, `creation`, +16 more |
+| **P0: Core Sphere Parity Fixes** | 22 | 48 | `artifice`, `herbalism`, `alchemy`, `boxing`, `brute`, `creation`, +16 more |
 | **P0: Power Class-Feature Collisions & Gaps** | 4 | 5 | `eliciter`, `fey-adept`, `soul-weaver`, `symbiat` |
-| **P1: Might, Guile & Champions Classes & Traits** | 7 | 8 | `reaper`, `troubadour`, `advisor`, `envoy`, `sentinel`, `striker`, +1 more |
+| **P1: Might, Guile & Champions Classes & Traits** | 5 | 5 | `reaper`, `advisor`, `sentinel`, `striker`, `technician` |
 | **P1: Partial & Missing Feat Categories** | 6 | 7 | `chance-feats`, `general-feats`, `champion-feats`, `channeling-feats`, `drawback-feats`, `squadron-feats` |
 | **P1: Traditions, Oaths, Traits & Virtues** | 0 | 0 | Cleared |
 | **P2: Core Rules & Subsystems** | 1 | 5 | `divine-talents` |

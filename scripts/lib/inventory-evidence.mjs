@@ -734,6 +734,16 @@ export function weighEvidence(allBlocks, docs) {
   return { verdict: verdictFor(worst.coverage), ...worst };
 }
 
+/** A nested `++` to `++++` heading starts another entry; `+++++` does not. */
+const NESTED_ENTRY_RE = /^\s*\+{1,4}\*?\s/;
+
+/** The block without the entries nested under it; they have their own rows. */
+function ownText(block) {
+  const lines = block.text.split("\n");
+  const end = lines.findIndex((line) => NESTED_ENTRY_RE.test(line));
+  return end < 0 ? block : { ...block, text: lines.slice(0, end).join("\n") };
+}
+
 /**
  * True when rules text of the item's own source block is in no content file.
  * `runs` holds the `CHUNK_WORDS` runs of the content to search, and `own` is the
@@ -749,7 +759,7 @@ export function losesRulesText(allBlocks, name, runs, own = { words: "" }) {
   const holds = (chunk) => runs.has(chunk);
   const near = (run) => inDocs([own], run);
   return groupRestatements(blocks).some((group) =>
-    group.every((block) => dropsRuleText(block, holds, near)),
+    group.every((block) => dropsRuleText(ownText(block), holds, near)),
   );
 }
 
