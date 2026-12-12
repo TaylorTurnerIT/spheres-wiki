@@ -264,8 +264,6 @@ const PARENT_OWNED_TYPES = new Set([
   "archetype-feature",
 ]);
 
-const STALE_PARTIAL_NOTE_RE = /(?:100%\s+ported|None\s+ported|\b0\s+ported\b)/i;
-
 const FIXED_PAGE_NOTES = new Map([
   [
     "pilot",
@@ -1063,18 +1061,14 @@ function derivePageStatus(page, repoPaths) {
     : "missing";
 }
 
-function buildPartialReconciledNote(page) {
+/** The counts of the current run; older prose goes stale. */
+function buildReconciledNote(page) {
   const items = (page.items ?? []).filter((i) => i.status !== "out-of-scope");
-  const ported = items.filter((i) => i.status === "ported").length;
-  const missing = items.filter((i) => i.status === "missing").length;
-  return `Reconciled against src/content/: ${ported}/${items.length} extracted item(s) ported (${missing} missing).`;
-}
-
-function shouldRewritePartialNote(page, prevStatus, nextStatus) {
-  if (nextStatus !== "partial") return false;
-  return (
-    prevStatus !== "partial" || STALE_PARTIAL_NOTE_RE.test(page.notes ?? "")
-  );
+  const count = (status) => items.filter((i) => i.status === status).length;
+  const open = ["partial", "unverified"]
+    .filter((status) => count(status) > 0)
+    .map((status) => `, ${count(status)} ${status}`);
+  return `Reconciled against src/content/: ${count("ported")}/${items.length} extracted item(s) ported (${count("missing")} missing${open.join("")}).`;
 }
 
 function formatPortedNote(page) {
@@ -1092,12 +1086,10 @@ function updatePortedPageNotes(page, prevStatus, nextStatus) {
     page.notes = `Ported in Phase 3 as live community example-build article at src/content/spheres-of-power-wiki/${page.system}/articles/${page.slug}.md (grouped under Example Builds on /pages/).`;
     return;
   }
-  if (prevStatus !== "ported" && nextStatus === "ported") {
+  if ((page.items ?? []).some((i) => i.status !== "out-of-scope")) {
+    page.notes = buildReconciledNote(page);
+  } else if (prevStatus !== "ported" && nextStatus === "ported") {
     page.notes = formatPortedNote(page);
-    return;
-  }
-  if (shouldRewritePartialNote(page, prevStatus, nextStatus)) {
-    page.notes = buildPartialReconciledNote(page);
   }
 }
 
@@ -1644,9 +1636,10 @@ function main() {
       archive: { type: "string", default: DEFAULT_ARCHIVE_DIR },
     },
   });
-  if (!fs.existsSync(values.archive)) {
+  const hasArchive = fs.existsSync(values.archive);
+  if (!hasArchive) {
     console.warn(
-      `Archive not found at ${values.archive}: source-text evidence skipped. Pass --archive <pages dir>.`,
+      `Archive not found at ${values.archive}: source-text evidence skipped and nothing is written. Pass --archive <pages dir>.`,
     );
   }
 
@@ -1658,7 +1651,7 @@ function main() {
 
   console.log(formatReconcileSummary(next));
 
-  if (values.write && !values["dry-run"]) {
+  if (values.write && !values["dry-run"] && hasArchive) {
     fs.writeFileSync(
       INVENTORY_JSON_PATH,
       `${JSON.stringify(next, null, 2)}\n`,
