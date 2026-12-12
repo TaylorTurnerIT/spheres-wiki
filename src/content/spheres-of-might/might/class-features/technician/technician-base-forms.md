@@ -99,3 +99,7 @@ If the technician possesses chemical insight, he may give the invention a flamet
 ### Vehicle
 
 The invention is designed to carry creatures and cargo from one space to another. It can carry a total number of creatures equal to twice its size category (4 Medium creatures can fit inside a Large invention, 8 Medium creatures can fit inside a Huge invention, etc.), and is treated as a quadruped when determining its carrying capacity. A technician may choose to make the vehicle land, sea, or air-based: land vehicles begin with a speed of 40 ft., sea vehicles begin with a swim speed of 30 ft. (land base speed of 0 ft.), and air vehicles begin with the flight improvement (no land speed; a technician must possess steampower insight to create an air vehicle).
+
+### Improvements
+
+In addition to choosing a base form, the technician may grant the invention 1 improvement, +1 at 5th level and every four levels thereafter, chosen from the list below. Unless otherwise stated, no improvement can be taken more than once. Some improvements require a specific base form to use.
