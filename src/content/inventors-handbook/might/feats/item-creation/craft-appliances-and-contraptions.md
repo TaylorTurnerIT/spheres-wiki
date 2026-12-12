@@ -4,6 +4,7 @@ name: Craft Appliances and Contraptions
 tags:
   - item-creation
 tier: feat
+sphere: tech
 summary: Craft rechargeable technological appliances and contraptions using the
   Tech sphere.
 ---

@@ -1,5 +1,6 @@
 ---
 id: mobile-drone
+sphere: tech
 name: Mobile Drone
 tags:
   - practitioner

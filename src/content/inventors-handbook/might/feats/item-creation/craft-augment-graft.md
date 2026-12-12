@@ -4,6 +4,7 @@ name: Craft Augment Graft
 tags:
   - item-creation
 tier: feat
+sphere: tech
 summary: Create implantable graft versions of Tech sphere augments with doubled
   charge-spent durations.
 ---
