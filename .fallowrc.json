@@ -32,6 +32,8 @@
     "scripts/convert-archive-page.mjs",
     "scripts/migrate-magic-items.mjs",
     "scripts/parse-polished-dark.mjs",
+    "scripts/parse-pilot-and-builds.mjs",
+    "scripts/reconcile-wikidot-inventory.mjs",
     "scripts/fuzz-ux.mjs",
     "scripts/palette-tool.mjs"
   ],
