@@ -16,10 +16,10 @@ willSaveProgression: good
 classTable: "{\"extraHeaders\":[\"Bonus Tinker Talent\"],\"specialSource\":{\"1\":\"Adaptive Protocols, Accelerated Transfer (full-round), Maintain Integrity\",\"2\":\"Aligned class (+1), Remote Install\",\"3\":\"Aligned class (+2), Uncanny Dodge\",\"4\":\"Accelerated Transfer (standard), Advanced Firewalls, Perfect Understanding\",\"5\":\"Accelerated Transfer (standard), Aligned class (+3)\",\"6\":\"Aligned class (+4), Esoteric Technology (1)\",\"7\":\"Accelerated Transfer (move), Advanced Firewalls (unhackable), Immortal Machine\",\"8\":\"Aligned class (+5), Perfect Understanding, Superior Integrity\",\"9\":\"Aligned class (+6), Esoteric Technology (2)\",\"10\":\"Accelerated Transfer (swift, at-will), Deus Ex Machina\"},\"extraRowData\":{\"1\":[\"—\"],\"2\":[\"Transmission Mastery\"],\"3\":[\"—\"],\"4\":[\"Security Measures\"],\"5\":[\"—\"],\"6\":[\"Redundant Systems\"],\"7\":[\"—\"],\"8\":[\"Multifunctional Gizmos\"],\"9\":[\"—\"],\"10\":[\"Mass Interface\"]},\"customSaveRows\":{\"1\":[\"+0\",\"+0\",\"+1\"],\"2\":[\"+1\",\"+1\",\"+1\"],\"3\":[\"+1\",\"+1\",\"+2\"],\"4\":[\"+1\",\"+1\",\"+2\"],\"5\":[\"+2\",\"+2\",\"+3\"],\"6\":[\"+2\",\"+2\",\"+4\"],\"7\":[\"+2\",\"+2\",\"+4\"],\"8\":[\"+3\",\"+3\",\"+5\"],\"9\":[\"+3\",\"+3\",\"+5\"],\"10\":[\"+3\",\"+3\",\"+6\"]}}"
 ---
 
-*He turned to face the machine. “Is there a God?”*
-*The mighty voice answered without hesitation, without the clicking of a single relay.*
-*“Yes, now there is a God.”*
-*Sudden fear flashed on the face of Dwar Ev. He leaped to grab the switch.*
+*He turned to face the machine. “Is there a God?”*\
+*The mighty voice answered without hesitation, without the clicking of a single relay.*\
+*“Yes, now there is a God.”*\
+*Sudden fear flashed on the face of Dwar Ev. He leaped to grab the switch.*\
 *A bolt of lightning from the cloudless sky struck him down and fused the switch shut.*
 
 - Fredric Brown’s *Answer*
