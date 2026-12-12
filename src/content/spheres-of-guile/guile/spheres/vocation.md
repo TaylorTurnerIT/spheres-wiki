@@ -32,5 +32,5 @@ Some (specialty) talents may also grant a specialty ability depending on your ch
 If a specialty ability has the [utility] tag, the talent can be taken as a [utility] talent, but you can only choose specialty skills that correspond with such specialty abilities (and talents that require it as a prerequisite can only be taken as a [utility] talent, and therefore can only 'unlock' specialty abilities with the [utility] tag).
 
 > **Non-Standard Profession Skills and Specialty Talents** — Due to the free-form nature of the Profession skill, the specialty skills listed within a (specialty) talent are not exhaustive. If you are using a non-standard Profession skill, it can only have one equivalent Profession skill for the purposes of (specialty) talents. Work with your GM to find a suitable equivalent Profession skill.
-> 
+>
 > For example, Profession (mixologist) could be used as an equivalent for Profession (brewer) or (innkeeper), but not both.
