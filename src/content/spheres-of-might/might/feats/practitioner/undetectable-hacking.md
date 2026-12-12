@@ -1,5 +1,6 @@
 ---
 id: undetectable-hacking
+sphere: tech
 name: Undetectable Hacking
 tags:
   - practitioner

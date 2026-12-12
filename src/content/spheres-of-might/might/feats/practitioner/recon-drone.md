@@ -1,5 +1,6 @@
 ---
 id: recon-drone
+sphere: tech
 name: Recon Drone
 tags:
   - practitioner

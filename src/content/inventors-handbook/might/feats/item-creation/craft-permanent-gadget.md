@@ -4,6 +4,7 @@ name: Craft Permanent Gadget
 tags:
   - item-creation
 tier: feat
+sphere: tech
 summary: Create permanent, masterwork versions of Tech sphere gadgets that do
   not count against your gadget limit.
 ---

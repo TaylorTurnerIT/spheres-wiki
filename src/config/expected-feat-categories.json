@@ -4497,6 +4497,10 @@
     {
       "key": "arcforge-players-compendium:power:craft-stimulant",
       "sourceDescription": "item-creation-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "inventors-handbook:might:develop-procedures",
+      "sourceDescription": "tech.txt"
     }
   ],
   "operative": [
@@ -4929,6 +4933,10 @@
     {
       "key": "ultimate-spheres-of-power:power:spell-dabbler",
       "sourceDescription": "ritual-feats.txt"
+    },
+    {
+      "key": "inventors-handbook:might:procedural-scientist",
+      "sourceDescription": "tech.txt"
     }
   ],
   "ante": [
