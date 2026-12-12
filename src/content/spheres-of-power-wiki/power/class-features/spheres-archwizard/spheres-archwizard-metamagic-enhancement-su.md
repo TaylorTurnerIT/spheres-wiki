@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-metamagic-enhancement-su"
 name: "Metamagic Enhancement (Su)"
+edition: "original"
 level: 1
 tags: []
 ---

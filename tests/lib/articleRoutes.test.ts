@@ -95,8 +95,8 @@ function editionBook(
 const editionBooks = new Map<string, BookMeta>([
   editionBook("ultimate-spheres-of-power", "ultimate"),
   editionBook("spheres-of-power", "original"),
-  editionBook("spheres-of-power-wiki", "original"),
-  // Mirrors the real `wild-magic` book: the edition lives on the entry.
+  // Mixed/edition-neutral books: the edition lives on Original-only entries.
+  editionBook("spheres-of-power-wiki"),
   editionBook("wild-magic"),
 ]);
 
@@ -215,6 +215,7 @@ describe("buildArticlePaths edition counterparts", () => {
       // Same canonical id, same edition: still no opposite edition.
       original("scrolls-sopw", "scrolls", {
         sourceBook: "spheres-of-power-wiki",
+        edition: "original",
       }),
     ]);
 
@@ -230,6 +231,7 @@ describe("buildArticlePaths edition counterparts", () => {
         original("ki", "ki", {
           canonicalId: undefined,
           sourceBook: "spheres-of-power-wiki",
+          edition: "original",
         }),
         original("ki-sop", "ki"),
       ],
@@ -245,6 +247,7 @@ describe("buildArticlePaths edition counterparts", () => {
         original("ki", "ki", {
           canonicalId: undefined,
           sourceBook: "spheres-of-power-wiki",
+          edition: "original",
         }),
       ],
       "ki",
@@ -252,8 +255,14 @@ describe("buildArticlePaths edition counterparts", () => {
     [
       "id order when nothing else differs",
       [
-        original("ki-b", "ki", { sourceBook: "spheres-of-power-wiki" }),
-        original("ki-a", "ki", { sourceBook: "spheres-of-power-wiki" }),
+        original("ki-b", "ki", {
+          sourceBook: "spheres-of-power-wiki",
+          edition: "original",
+        }),
+        original("ki-a", "ki", {
+          sourceBook: "spheres-of-power-wiki",
+          edition: "original",
+        }),
       ],
       "ki-a",
     ],

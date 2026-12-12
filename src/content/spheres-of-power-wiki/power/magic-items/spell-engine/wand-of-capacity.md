@@ -2,6 +2,7 @@
 id: "wand-of-capacity"
 name: "Wand of Capacity"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "100 gp"
 priceValue: 100

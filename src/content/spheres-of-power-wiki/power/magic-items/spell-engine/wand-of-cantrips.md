@@ -2,6 +2,7 @@
 id: "wand-of-cantrips"
 name: "Wand of Cantrips"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "500 gp"
 priceValue: 500

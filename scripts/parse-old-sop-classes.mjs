@@ -266,9 +266,14 @@ const BODY_SOURCE_BOOK_MAP = {
 const MIXED_EDITION_BOOKS = new Set([
   "abjurers-handbook",
   "champions-of-the-spheres",
+  "spheres-of-power-wiki",
   "the-bear-sphere",
   "wild-magic",
 ]);
+
+function originalEditionForBook(bookSlug) {
+  return MIXED_EDITION_BOOKS.has(bookSlug) ? "original" : undefined;
+}
 
 const PROTECTED_BOOKS = new Set([
   "ultimate-spheres-of-power",
@@ -1158,7 +1163,7 @@ function buildTraitCandidate(rawTitle, rawLines, featureId, options, ctx) {
     className: ctx.classId,
     featureId,
     bookSlug,
-    edition: MIXED_EDITION_BOOKS.has(bookSlug) ? "original" : undefined,
+    edition: originalEditionForBook(bookSlug),
     requires: parsed.requires,
     tags: parsed.tags,
     body,
@@ -1239,6 +1244,7 @@ function processStandardFeatureBlock(block, specialSource, ctx) {
     level,
     isTraitContainer,
     bookSlug: ctx.primaryBook,
+    edition: originalEditionForBook(ctx.primaryBook),
     tags: [],
     body,
   });
@@ -1263,6 +1269,7 @@ function processExtraTraitSection(section, spec, ctx) {
     level: spec.level ?? 1,
     isTraitContainer: true,
     bookSlug: ctx.primaryBook,
+    edition: originalEditionForBook(ctx.primaryBook),
     tags: [],
     body: spec.intro ?? "",
   });
@@ -1307,6 +1314,7 @@ function processIncanterSpecializationFeature(
     level,
     isTraitContainer: true,
     bookSlug: ctx.primaryBook,
+    edition: originalEditionForBook(ctx.primaryBook),
     tags: [],
     body: introBody,
   });
@@ -1329,6 +1337,7 @@ function processIncanterSpecializationFeature(
     level: sphereFeature.level,
     isTraitContainer: true,
     bookSlug: ctx.primaryBook,
+    edition: originalEditionForBook(ctx.primaryBook),
     tags: [],
     body: "",
   });
@@ -1593,6 +1602,7 @@ function assembleClassEntry(config, statBlock, tableInfo, body) {
     subtitle: config.subtitle,
     description: config.description,
     bookSlug: config.primaryBook,
+    edition: originalEditionForBook(config.primaryBook),
     casterTier: config.casterTier,
     isPrestige: config.isPrestige,
     maxLevel: config.maxLevel,
@@ -1758,6 +1768,7 @@ export function renderClassMarkdown(cls) {
     `id: ${yamlQuote(cls.id)}`,
     `name: ${yamlQuote(cls.name)}`,
   ];
+  if (cls.edition) fm.push(`edition: ${yamlQuote(cls.edition)}`);
   if (cls.subtitle) fm.push(`subtitle: ${yamlQuote(cls.subtitle)}`);
   if (cls.description) fm.push(`description: ${yamlQuote(cls.description)}`);
   fm.push(`tags: ${fmArray(cls.tags ?? [])}`);
@@ -1790,9 +1801,10 @@ export function renderClassFeatureMarkdown(feat) {
     "---",
     `id: ${yamlQuote(feat.id)}`,
     `name: ${yamlQuote(feat.name)}`,
-    `level: ${feat.level}`,
-    `tags: ${fmArray(feat.tags ?? [])}`,
   ];
+  if (feat.edition) fm.push(`edition: ${yamlQuote(feat.edition)}`);
+  fm.push(`level: ${feat.level}`);
+  fm.push(`tags: ${fmArray(feat.tags ?? [])}`);
   if (feat.isTraitContainer) fm.push("isTraitContainer: true");
   fm.push("---");
   return feat.body

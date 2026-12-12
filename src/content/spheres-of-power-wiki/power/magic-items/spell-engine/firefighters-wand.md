@@ -2,6 +2,7 @@
 id: "firefighters-wand"
 name: "Firefighter's Wand"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "4,000 gp"
 priceValue: 4000

@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-selective-targets-su"
 name: "Selective Targets (Su)"
+edition: "original"
 level: 8
 tags: []
 ---

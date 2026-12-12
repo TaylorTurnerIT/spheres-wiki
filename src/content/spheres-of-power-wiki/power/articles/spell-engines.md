@@ -1,6 +1,7 @@
 ---
 id: "spell-engines"
 name: "Spell Engines"
+edition: "original"
 tags: []
 ---
 

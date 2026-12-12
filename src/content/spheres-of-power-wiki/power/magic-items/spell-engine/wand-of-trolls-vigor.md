@@ -2,6 +2,7 @@
 id: "wand-of-trolls-vigor"
 name: "Wand of Troll's Vigor"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "16,000 gp"
 priceValue: 16000

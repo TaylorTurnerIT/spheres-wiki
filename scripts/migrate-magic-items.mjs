@@ -505,12 +505,23 @@ export function normalizeItemName(rawTitle) {
     .trim();
 }
 
+// Mixed/editionless default books whose `_book.yaml` omits `edition` require
+// explicit per-entry `edition` frontmatter on uncited edition-specific items.
+const MIXED_EDITION_DEFAULT_BOOKS = new Set(["spheres-of-power-wiki"]);
+
 export function resolveCitationTarget(
   citationKey,
   defaultBook,
   citationEdition = "ultimate",
 ) {
-  if (!citationKey) return { bookSlug: defaultBook, edition: undefined };
+  if (!citationKey) {
+    return {
+      bookSlug: defaultBook,
+      edition: MIXED_EDITION_DEFAULT_BOOKS.has(defaultBook)
+        ? citationEdition
+        : undefined,
+    };
+  }
   const mapped = CITATION_BOOK_MAP[citationKey];
   if (!mapped) return { error: `Unknown citation key [${citationKey}]` };
   const edition =

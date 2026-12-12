@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-epic-crafter"
 name: "Epic Crafter"
+edition: "original"
 level: 5
 tags: []
 ---

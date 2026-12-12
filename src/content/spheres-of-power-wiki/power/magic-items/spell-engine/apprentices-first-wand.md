@@ -2,6 +2,7 @@
 id: "apprentices-first-wand"
 name: "Apprentice's First Wand"
 category: "spell-engine"
+edition: "original"
 slot: "none"
 price: "1,000 gp"
 priceValue: 1000

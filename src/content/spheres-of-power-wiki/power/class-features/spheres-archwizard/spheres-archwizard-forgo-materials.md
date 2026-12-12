@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-forgo-materials"
 name: "Forgo Materials"
+edition: "original"
 level: 1
 tags: []
 ---

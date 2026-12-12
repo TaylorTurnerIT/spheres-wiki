@@ -1,6 +1,7 @@
 ---
 id: "spheres-archwizard-spell-like-ability-sp"
 name: "Spell-Like Ability (Sp)"
+edition: "original"
 level: 5
 tags: []
 ---
