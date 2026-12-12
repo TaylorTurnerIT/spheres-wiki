@@ -1,0 +1,9 @@
+---
+id: imperator-gleam-of-eternity-might-of-empire
+name: Might of Empire
+level: 1
+tags:
+  - supernatural
+---
+
+At 1st level, the imperator gains the ability to use a single sphere or talent of a member of his collective as if he knew it. The imperator must meet the prerequisites for this sphere or talent and only retains the benefit so long as one of his collective members possesses the talent. The imperator may change what talent he gains as a standard action or as part of an action to add a creature to his collective (including from the Unwilling Participant feat). The imperator is aware of what talents members of his collective possess. At 3rd level and every odd level thereafter, the imperator can gain the benefit of an additional sphere or talent with this ability, to a maximum of 10 at 19th level.
