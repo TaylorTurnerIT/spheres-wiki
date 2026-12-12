@@ -331,7 +331,21 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const prefsPage = readSrc("src/pages/preferences/index.astro");
     expect(prefsPage).not.toContain("pref-toggle-track");
     expect(prefsPage).not.toContain("pref-toggle-thumb");
-    expect(prefsPage).not.toContain("InfoTooltip");
+    expect(prefsPage).toContain(
+      'import InfoTooltip from "@/components/InfoTooltip.astro"',
+    );
+    expect(prefsPage).toContain("Not sure? Stick with Polished.");
+    for (const [edition, label] of [
+      ["polished", "Polished"],
+      ["ultimate", "Ultimate"],
+      ["original", "Original"],
+    ] as const) {
+      const tipId = `pref-edition-tip-${edition}`;
+      expect(prefsPage).toContain(`aria-describedby="${tipId}"`);
+      expect(prefsPage).toMatch(
+        new RegExp(`${label}\\s*<InfoTooltip[\\s\\S]*?id="${tipId}"`),
+      );
+    }
   });
 
   it("hides internal source-book cards across ArticlePage, SourceBookCallout, and EntryDetailPage", () => {

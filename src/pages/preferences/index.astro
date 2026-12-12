@@ -1,6 +1,7 @@
 ---
 import WikiPage from "@/layouts/WikiPage.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import InfoTooltip from "@/components/InfoTooltip.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import ThemeBuilder from "@/components/ThemeBuilder.astro";
 import ThemePresetPicker from "@/components/ThemePresetPicker.astro";
@@ -123,20 +124,55 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
         <div class="pref-row">
           <div class="pref-row-copy">
             <span class="pref-label">Spheres of Power Edition</span>
-            <p class="pref-desc">Choose which Spheres of Power rules to read. Polished shows Ultimate Spheres of Power plus the Diamond-Polished Spheres reworks, such as the Dark Sphere, in place of the entries they replace. Ultimate shows Ultimate Spheres of Power without the reworks. Original shows Original Spheres of Power and the pre-Ultimate handbooks. Other systems stay visible in every mode. Hide Diamond Recreational Studios under Publishers to restore plain Ultimate entries while in Polished mode.</p>
+            <p class="pref-desc">Choose which Spheres of Power edition to read. Not sure? Stick with Polished.</p>
           </div>
           <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Spheres of Power Edition">
             <label class="sphere-seg-option">
-              <input type="radio" name="pref-power-edition" value="polished" checked />
-              <span>Polished</span>
+              <input
+                type="radio"
+                name="pref-power-edition"
+                value="polished"
+                aria-describedby="pref-edition-tip-polished"
+                checked
+              />
+              <span>
+                Polished
+                <InfoTooltip
+                  id="pref-edition-tip-polished"
+                  text="Recommended. Ultimate Spheres of Power with Diamond-Polished Spheres reworks (such as the Dark Sphere) replacing older versions."
+                />
+              </span>
             </label>
             <label class="sphere-seg-option">
-              <input type="radio" name="pref-power-edition" value="ultimate" />
-              <span>Ultimate</span>
+              <input
+                type="radio"
+                name="pref-power-edition"
+                value="ultimate"
+                aria-describedby="pref-edition-tip-ultimate"
+              />
+              <span>
+                Ultimate
+                <InfoTooltip
+                  id="pref-edition-tip-ultimate"
+                  text="Ultimate Spheres of Power rules and supplements without Diamond-Polished reworks."
+                />
+              </span>
             </label>
             <label class="sphere-seg-option">
-              <input type="radio" name="pref-power-edition" value="original" />
-              <span>Original</span>
+              <input
+                type="radio"
+                name="pref-power-edition"
+                value="original"
+                aria-describedby="pref-edition-tip-original"
+              />
+              <span>
+                Original
+                <InfoTooltip
+                  id="pref-edition-tip-original"
+                  align="end"
+                  text="Original Spheres of Power and pre-Ultimate handbooks."
+                />
+              </span>
             </label>
           </div>
         </div>
@@ -362,6 +398,39 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
     gap: 2px;
   }
 
+  .pref-segmented {
+    overflow: visible;
+  }
+
+  .pref-segmented .sphere-seg-option:first-child > span {
+    border-top-left-radius: calc(var(--radius) - 1px);
+    border-bottom-left-radius: calc(var(--radius) - 1px);
+  }
+
+  .pref-segmented .sphere-seg-option:last-child > span {
+    border-top-right-radius: calc(var(--radius) - 1px);
+    border-bottom-right-radius: calc(var(--radius) - 1px);
+  }
+
+  .pref-segmented .sphere-seg-option input:checked + span :global(.info-icon) {
+    opacity: 0.85;
+  }
+
+  .pref-segmented .sphere-seg-option input:checked + span :global(.info-tooltip:hover .info-icon),
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-icon) {
+    opacity: 1;
+  }
+
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip-content) {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-8px) scale(1);
+  }
+
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip--end .info-tooltip-content) {
+    transform: translateY(-8px) scale(1);
+  }
+
   .pref-footer {
     display: flex;
     align-items: center;
@@ -406,6 +475,8 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
       width: 100%;
       min-height: 44px;
       justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
     }
 
     .pref-scale-btn {
