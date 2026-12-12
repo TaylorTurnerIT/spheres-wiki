@@ -37,3 +37,11 @@ At 14th level, when the envoy uses influence agency, he can instead choose to us
 At 18th level, the envoy's strategies are so effortless and straightforward that he does not need to communicate them. The envoy chooses a single (tactic) talent he possesses; all allies within 30 feet of the envoy are affected by the tactic. The talent can be changed by spending 8 hours performing drills and training.
 
 This ability only functions while the envoy is conscious (not if he is unconscious or dead).
+
+#### Forte-Specific Flairs
+
+An envoy who chooses the authority forte adds the following flairs to those he may select:
+
+- Encouraging Conduct (requires luminary 5)
+- Interrupt Opportunity (Ex)
+- Prohibiting Words (Ex) [phrase] (requires envoy 9)

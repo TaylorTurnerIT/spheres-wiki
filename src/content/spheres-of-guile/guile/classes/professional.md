@@ -23,3 +23,5 @@ classTable: "{\"extraHeaders\":[\"Any\",\"Utility\"],\"specialSource\":{\"1\":\"
 ---
 
 Professionals are resourceful experts in their chosen line of work, however unorthodox or specialized that work might be. Whether from training or dogged trial and error, they find whatever combination of methods will keep their work successful and their reputations thriving. Perhaps the most popular career for professional adventurers is simply mercenary or adventurer (earning money from a variety of quests in dangerous circumstances), but a professional can be anything from a brewer to a taxidermist.
+
+**Role:** The multiple methods and many skills that professionals cultivate allow them to contribute in many different circumstances. In combat, they generally define their tactics around their methodical edge. They really thrive in settlements or other areas where they can practice their trade, which they can use to achieve far more than income.

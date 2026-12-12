@@ -25,3 +25,5 @@ classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Bonus feat, bonus t
 ---
 
 The incanter is among the purest forms of a caster, dedicated above all to expanding their knowledge of the magical arts. Their powers are almost entirely determined by their choice of sphere - whether they're dabbling in everything or focusing their knowledge on a few areas, though, they're a force to be reckoned with.
+
+**Role:** An incanter is a master of magical spheres, bending magic to their needs more fully than any other caster.

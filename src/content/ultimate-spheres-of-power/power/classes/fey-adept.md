@@ -35,3 +35,5 @@ classTable: "{\"extraHeaders\":[\"Talents\"],\"specialSource\":{\"1\":\"Casting,
 ---
 
 Fey Adepts specialize in using illusion and the creation of partially-real shadows to get their job done.
+
+**Role:** Fey adepts are versatile casters and experts of trickery.
