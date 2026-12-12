@@ -398,9 +398,26 @@ export function applySourceEvidence(page, repoPaths, context) {
   }
 }
 
+const REVISED_NAME_RE = /\brevised\b/i;
+
+/**
+ * `Feat (Revised)` can match the file of `Feat`. Rules text is often reused, so
+ * only that file can prove the revision; any content file can prove other items.
+ */
+function provingRuns(item, context) {
+  const record = context.index.byRelRepo.get(item.repo_path);
+  const revision =
+    REVISED_NAME_RE.test(item.name ?? item.id) &&
+    record &&
+    !REVISED_NAME_RE.test(record.nameSlug);
+  if (!revision) return context.chunkRuns();
+  const { words } = context.readDocument(item.repo_path);
+  return buildWordRunSet([words], CHUNK_WORDS);
+}
+
 /**
  * A name match proves that an entry exists, not that its text is complete. It
- * is `partial` when a rules paragraph of the item is in no content file.
+ * is `partial` when rules text of the item is in no content file.
  * Casting traditions are structured data, so their wording is not judged.
  */
 export function checkNameMatches(page, context) {
@@ -413,7 +430,9 @@ export function checkNameMatches(page, context) {
   for (const item of matched) {
     const blocks = findSourceBlocks(parsed, item);
     const name = String(item.name ?? item.id);
-    if (!losesRulesText(blocks, name, context.chunkRuns())) continue;
+    const runs = provingRuns(item, context);
+    const own = context.readDocument(item.repo_path);
+    if (!losesRulesText(blocks, name, runs, own)) continue;
     keepNameMatch(item);
     item.status = "partial";
     item.evidence = TEXT_EVIDENCE;

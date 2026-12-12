@@ -1437,7 +1437,7 @@ export function renderInventoryMarkdown(inv) {
     "- `partial` means that only part of the source block is in the wiki.",
     "- `unverified` means that no source block or page text proves the match. It is not a confirmed gap. See **Unverified Items**.",
     "- Items that have an `evidence` field are checked again on each run that has the archive.",
-    "- An item with its own entry is matched by name. Its text is not compared, so see **Missing Source Paragraphs** for dropped text.",
+    "- An item with its own entry is matched by name. It is `partial` when a sentence of 16 or more words from its source block is in no content file. Table rows, prerequisite lines, and casting traditions are not compared this way.",
     "",
     "## Rollup by System and Status",
     "",

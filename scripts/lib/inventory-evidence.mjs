@@ -31,6 +31,8 @@ const LINK_RULES = [
   [/\[\[\[([^\]]*)\]\]\]/g, "$1"],
   // Source superscripts (`^^ARG^^`) are citations, not rules text.
   [/\^\^[^^\n]*\^\^|<sup>[^<\n]*<\/sup>/g, ""],
+  // Some pages glue the book code to the word (`sphereUSoP`).
+  [/(?<=[a-z)])(?:USoP|UP|UE|UM|UC|APG)\b/g, ""],
   [/\[([^[\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, "$1"],
   // Book codes such as `[SA:MRT]` or `[SM—]`, which ported bodies drop.
   [/\[(?=[^\]]*[A-Z])[A-Z0-9][A-Za-z0-9:—'’ ]{0,14}\]/g, ""],
@@ -245,12 +247,16 @@ function endsBlock(anchor, next) {
   return next.level <= anchor.level;
 }
 
+/** `+++ War Talent Types` explains later talents, not the rule above it. */
+const TYPES_HEADING_RE = /^\s*\+{2,4}\*?\s.*Talent Types/i;
+
 /**
- * Every block stops at a tab boundary. Plain lead-ins also stop at a rule line,
+ * Every block stops at a tab boundary and at a talent types heading. Plain lead-ins also stop at a rule line,
  * and list lead-ins at a blank line.
  */
 function breaksBlock(anchor, line) {
   if (TAB_RE.test(line) || TAB_END_RE.test(line)) return true;
+  if (TYPES_HEADING_RE.test(line)) return true;
   if (anchor.kind !== "bold") return false;
   return anchor.listItem ? line.trim() === "" : line.startsWith("----");
 }
@@ -485,6 +491,8 @@ function paragraphsOf(lines) {
     .filter((words) => words.split(" ").length >= MIN_CHUNK_WORDS);
 }
 
+const SENTENCE_END_RE = /(?<=[.!?])\s+(?=[A-Z(*/])/;
+
 function blockParagraphs(block) {
   const paragraphs = paragraphsOf(block.text.split("\n"));
   return paragraphs.length ? paragraphs : [block.words];
@@ -496,31 +504,71 @@ const POINTER_LINE_RE = /^\s*See \[\[\[/;
 const PREREQUISITE_LINE_RE = /^\s*\*\*Prerequisites?\b/i;
 
 /**
- * The lines that must be in the repo word for word. Markdown lays tables out
- * differently, so a row is not one of them.
+ * The lines that the repo must hold. Markdown lays tables out differently, so a
+ * row is not one of them.
  */
-function proseParagraphs(block) {
-  return paragraphsOf(
-    block.text
-      .split("\n")
-      .filter(
-        (line) =>
-          !TABLE_ROW_RE.test(line) &&
-          !POINTER_LINE_RE.test(line) &&
-          !PREREQUISITE_LINE_RE.test(line),
-      ),
-  );
+function ruleLines(block) {
+  return block.text
+    .split("\n")
+    .filter(
+      (line) =>
+        !TABLE_ROW_RE.test(line) &&
+        !POINTER_LINE_RE.test(line) &&
+        !PREREQUISITE_LINE_RE.test(line),
+    );
 }
 
-/** A paragraph this long is a rule, not a label or a list stub. */
-const RULE_PARAGRAPH_WORDS = 16;
+/** A text this long is a rule, not a label or a list stub. */
+const RULE_WORDS = 16;
+/**
+ * A sentence with fewer of its chunks than this is lost. One shared phrase of
+ * another rule must not stand for the whole sentence.
+ */
+const HELD_SENTENCE_SHARE = 0.5;
 
-/** True when a rules paragraph has no chunk that `holds` can find. */
-function dropsParagraph(paragraphs, holds) {
-  return paragraphs.some(
-    (words) =>
-      words.split(" ").length >= RULE_PARAGRAPH_WORDS &&
-      !chunkWords(words).some(holds),
+const SHORT_RUN_WORDS = 4;
+const NEARLY_HELD_SHARE = 0.9;
+
+/**
+ * A one-word fix breaks the long chunks of a short sentence but leaves almost
+ * every word inside a short run that the repo holds. A changed number or
+ * negation is never a typo fix.
+ */
+function nearlyHeld(words, holds) {
+  const list = words.split(" ");
+  const held = list.map(() => false);
+  for (let i = 0; i + SHORT_RUN_WORDS <= list.length; i++) {
+    const run = list.slice(i, i + SHORT_RUN_WORDS).join(" ");
+    if (holds(run)) held.fill(true, i, i + SHORT_RUN_WORDS);
+  }
+  const missed = list.filter((_, i) => !held[i]);
+  const altered = missed.some(
+    (word) => NUMBER_WORD_RE.test(word) || NEGATION_WORD_RE.test(word),
+  );
+  return !altered && missed.length <= list.length * (1 - NEARLY_HELD_SHARE);
+}
+
+/** True when `holds` finds no chunk, or less than `share` of the chunks. */
+function isLost(words, holds, share) {
+  if (words.split(" ").length < RULE_WORDS) return false;
+  const chunks = chunkWords(words);
+  const found = chunks.filter(holds).length;
+  return found === 0 || found < chunks.length * share;
+}
+
+/**
+ * True when a rules paragraph is absent, or when most of one rules sentence is.
+ * A paragraph also covers a run of short sentences. `near` finds short runs.
+ */
+function dropsRuleText(block, holds, near = holds) {
+  const lines = ruleLines(block);
+  const sentences = lines.flatMap((line) => line.split(SENTENCE_END_RE));
+  return (
+    paragraphsOf(lines).some((words) => isLost(words, holds, 0)) ||
+    paragraphsOf(sentences).some(
+      (words) =>
+        isLost(words, holds, HELD_SENTENCE_SHARE) && !nearlyHeld(words, near),
+    )
   );
 }
 
@@ -603,12 +651,12 @@ function isChanged(list, i, docs) {
 }
 
 /** Full coverage needs no second look; otherwise a changed rule caps it. */
-function cappedCoverage(coverage, words, paragraphs, docs) {
+function cappedCoverage(coverage, block, docs) {
   if (coverage === 1) return coverage;
-  const list = words.split(" ");
+  const list = block.words.split(" ");
   const changed = list.some((_, i) => isChanged(list, i, docs));
   const holds = (chunk) => inDocs(docs, chunk);
-  if (!changed && !dropsParagraph(paragraphs, holds)) return coverage;
+  if (!changed && !dropsRuleText(block, holds)) return coverage;
   return Math.min(coverage, PRESENT_COVERAGE - 0.01);
 }
 
@@ -635,12 +683,7 @@ function scoreBlock(block, docs) {
   const chunks = paragraphs.flatMap(chunkWords);
   const found = chunks.filter((chunk) => inDocs(docs, chunk));
   return {
-    coverage: cappedCoverage(
-      found.length / chunks.length,
-      block.words,
-      proseParagraphs(block),
-      docs,
-    ),
+    coverage: cappedCoverage(found.length / chunks.length, block, docs),
     relRepo: bestCount(docs, chunks).relRepo,
   };
 }
@@ -692,19 +735,21 @@ export function weighEvidence(allBlocks, docs) {
 }
 
 /**
- * True when a rules paragraph of the item's own source block is in no content
- * file. `runs` holds every `CHUNK_WORDS` run of all content. A heading with the
- * item's exact name wins, so `Feat (Revised)` is not proven by `Feat`.
+ * True when rules text of the item's own source block is in no content file.
+ * `runs` holds the `CHUNK_WORDS` runs of the content to search, and `own` is the
+ * matched entry. A heading with the item's exact name wins, so `Feat (Revised)`
+ * is not proven by `Feat`.
  */
-export function losesRulesText(allBlocks, name, runs) {
+export function losesRulesText(allBlocks, name, runs, own = { words: "" }) {
   const want = normalizeText(name);
   // The text after a `Table:` heading belongs to the rule around the table.
   if (want.startsWith("table ")) return false;
   const exact = allBlocks.filter((block) => block.title === want);
   const blocks = (exact.length ? exact : allBlocks).filter((b) => b.words);
   const holds = (chunk) => runs.has(chunk);
+  const near = (run) => inDocs([own], run);
   return groupRestatements(blocks).some((group) =>
-    group.every((block) => dropsParagraph(proseParagraphs(block), holds)),
+    group.every((block) => dropsRuleText(block, holds, near)),
   );
 }
 

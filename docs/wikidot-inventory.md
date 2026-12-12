@@ -8,9 +8,9 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|
-| **All archive pages** | 677 | 32 | 0 | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 677 | 32 | 0 | 51 | **760** |
-| **Extracted Spheres items** | 19,517 | 37 | 34 | 472 | **20,067** |
+| **All archive pages** | 665 | 44 | 0 | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 665 | 44 | 0 | 51 | **760** |
+| **Extracted Spheres items** | 19,496 | 58 | 34 | 472 | **20,067** |
 
 ### How an Item Gets Its Status
 
@@ -18,18 +18,18 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 - `partial` means that only part of the source block is in the wiki.
 - `unverified` means that no source block or page text proves the match. It is not a confirmed gap. See **Unverified Items**.
 - Items that have an `evidence` field are checked again on each run that has the archive.
-- An item with its own entry is matched by name. Its text is not compared, so see **Missing Source Paragraphs** for dropped text.
+- An item with its own entry is matched by name. It is `partial` when a sentence of 16 or more words from its source block is in no content file. Table rows, prerequisite lines, and casting traditions are not compared this way.
 
 ## Rollup by System and Status
 
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
-| Spheres of Power (`power`) | 291 | 13 | 0 | 1 | 0 | **305** |
-| Spheres of Might (`might`) | 127 | 8 | 0 | 1 | 1 | **137** |
-| Spheres of Guile (`guile`) | 69 | 6 | 0 | 0 | 1 | **76** |
-| Champions of the Spheres (`champions`) | 133 | 3 | 0 | 0 | 0 | **136** |
+| Spheres of Power (`power`) | 285 | 19 | 0 | 1 | 0 | **305** |
+| Spheres of Might (`might`) | 123 | 12 | 0 | 1 | 1 | **137** |
+| Spheres of Guile (`guile`) | 68 | 7 | 0 | 0 | 1 | **76** |
+| Champions of the Spheres (`champions`) | 131 | 5 | 0 | 0 | 0 | **136** |
 | PF1e Carrier / Non-Sphere (`pf1e`) | 18 | 0 | 0 | 0 | 0 | **18** |
-| Multi-System Spheres (`multi`) | 39 | 2 | 0 | 0 | 0 | **41** |
+| Multi-System Spheres (`multi`) | 40 | 1 | 0 | 0 | 0 | **41** |
 | Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
 | Non-Spheres Sibling Systems (`out-of-scope`) | 0 | 0 | 0 | 0 | 1,120 | **1,120** |
 
@@ -37,15 +37,15 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| `sphere` | 58 | 17 | 0 | 0 | 0 | **75** |
-| `class` | 36 | 6 | 0 | 0 | 1 | **43** |
+| `sphere` | 52 | 23 | 0 | 0 | 0 | **75** |
+| `class` | 31 | 11 | 0 | 0 | 1 | **43** |
 | `class-subpage` | 2 | 0 | 0 | 0 | 1 | **3** |
 | `archetype` | 391 | 3 | 0 | 0 | 0 | **394** |
 | `prestige-class` | 15 | 0 | 0 | 0 | 1 | **16** |
-| `feats` | 30 | 4 | 0 | 0 | 0 | **34** |
+| `feats` | 28 | 6 | 0 | 0 | 0 | **34** |
 | `traditions` | 7 | 0 | 0 | 0 | 0 | **7** |
 | `oaths` | 1 | 0 | 0 | 0 | 0 | **1** |
-| `rules` | 41 | 2 | 0 | 0 | 1 | **44** |
+| `rules` | 42 | 1 | 0 | 0 | 1 | **44** |
 | `guide` | 13 | 0 | 0 | 0 | 1 | **14** |
 | `templates` | 1 | 0 | 0 | 0 | 0 | **1** |
 | `items` | 23 | 0 | 0 | 0 | 0 | **23** |
@@ -106,11 +106,11 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 
 | Category | Open Items | Favored Class Bonuses | Other | Pages | Pages (open items) |
 |---|---:|---:|---:|---:|---|
-| sphere | 50 | 0 | 50 | 17 | artifice (3), brute (1), creation (1), dark (3), death (2), divination (1), enhancement (10), faction (5), fate (2), herbalism (3), lancer (1), leadership (2), protection (1), technomancy (11), trap (2), vocation (1), war (1) |
-| class | 6 | 3 | 3 | 6 | advisor (1), envoy (1), sentinel (1), soul-weaver (1), striker (1), technician (1) |
-| rules | 6 | 0 | 6 | 2 | divine-talents (5), mythic-spheres-3 (1) |
-| archetype | 5 | 0 | 5 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (3) |
-| feats | 4 | 0 | 4 | 4 | champion-feats (1), drawback-feats (1), general-feats (1), squadron-feats (1) |
+| sphere | 64 | 0 | 64 | 23 | alchemy (2), artifice (3), boxing (1), brute (1), creation (2), dark (3), death (2), divination (2), duelist (1), enhancement (10), faction (6), fate (1), herbalism (3), investigation (1), lancer (1), leadership (2), light (1), mana (2), protection (2), technomancy (14), trap (2), vocation (1), warleader-sphere (1) |
+| class | 13 | 3 | 10 | 11 | advisor (1), eliciter (1), envoy (1), fey-adept (1), reaper (1), sentinel (1), soul-weaver (1), striker (1), symbiat (2), technician (2), troubadour (1) |
+| feats | 7 | 0 | 7 | 6 | champion-feats (1), chance-feats (1), channeling-feats (1), drawback-feats (1), general-feats (2), squadron-feats (1) |
+| rules | 5 | 0 | 5 | 1 | divine-talents (5) |
+| archetype | 3 | 0 | 3 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (1) |
 
 ## Missing Source Paragraphs
 
@@ -118,7 +118,7 @@ These source paragraphs are in no content file, also where the page or item is `
 
 | Kind | Paragraphs |
 |---|---:|
-| rules | 143 |
+| rules | 142 |
 | favored-class | 3 |
 | archetype-summary | 190 |
 | role-flavor | 22 |
@@ -139,7 +139,6 @@ These source paragraphs are in no content file, also where the page or item is `
 | `damnation-feats` | feats | 3 |
 | `death` | sphere | 3 |
 | `fate` | sphere | 3 |
-| `alchemy` | sphere | 2 |
 | `drawback-feats` | feats | 2 |
 | `enhancement` | sphere | 2 |
 | `general-feats` | feats | 2 |
@@ -147,6 +146,7 @@ These source paragraphs are in no content file, also where the page or item is `
 | `metamagic-feats` | feats | 2 |
 | `survivalism` | sphere | 2 |
 | `advisor` | class | 1 |
+| `alchemy` | sphere | 1 |
 | `aristeia-feats` | feats | 1 |
 | `ascendant-vanguard` | prestige-class | 1 |
 | `body-control` | sphere | 1 |
@@ -231,7 +231,7 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 | `akashic-feats` | Sphereshaper's Talent | out-of-scope | missing |
 | `akashic-feats` | Veilcaster's Restoration | out-of-scope | missing |
 | `akashic-feats` | Wildform Chakra | out-of-scope | missing |
-| `alchemy` | Note: Crafting Alchemical Items | ported | missing |
+| `alchemy` | Note: Crafting Alchemical Items | partial | missing |
 | `metamagic-feats` | Metamagic Apparatuses | ported | missing |
 | `sutra-magic` | House Rules: Converting Sutra Magic to Spheres of Power | out-of-scope | missing |
 | `ultimate-engineering` | Using Spheres of Might | meta | missing |
@@ -244,17 +244,17 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
-| **P0: Core Sphere Parity Fixes** | 16 | 39 | `artifice`, `herbalism`, `brute`, `creation`, `dark`, `death`, +10 more |
-| **P0: Power Class-Feature Collisions & Gaps** | 1 | 1 | `soul-weaver` |
-| **P1: Might, Guile & Champions Classes & Traits** | 5 | 5 | `advisor`, `envoy`, `sentinel`, `striker`, `technician` |
-| **P1: Partial & Missing Feat Categories** | 4 | 4 | `general-feats`, `champion-feats`, `drawback-feats`, `squadron-feats` |
+| **P0: Core Sphere Parity Fixes** | 22 | 50 | `artifice`, `herbalism`, `alchemy`, `boxing`, `brute`, `creation`, +16 more |
+| **P0: Power Class-Feature Collisions & Gaps** | 4 | 5 | `eliciter`, `fey-adept`, `soul-weaver`, `symbiat` |
+| **P1: Might, Guile & Champions Classes & Traits** | 7 | 8 | `reaper`, `troubadour`, `advisor`, `envoy`, `sentinel`, `striker`, +1 more |
+| **P1: Partial & Missing Feat Categories** | 6 | 7 | `chance-feats`, `general-feats`, `champion-feats`, `channeling-feats`, `drawback-feats`, `squadron-feats` |
 | **P1: Traditions, Oaths, Traits & Virtues** | 0 | 0 | Cleared |
-| **P2: Core Rules & Subsystems** | 2 | 6 | `divine-talents`, `mythic-spheres-3` |
+| **P2: Core Rules & Subsystems** | 1 | 5 | `divine-talents` |
 | **P2: Spheres Class Archetypes** | 0 | 0 | Cleared |
-| **P2: PF1e Carrier Archetypes** | 3 | 5 | `masterwork-chronicler`, `stellar-echo`, `martial-beast` |
+| **P2: PF1e Carrier Archetypes** | 3 | 3 | `masterwork-chronicler`, `stellar-echo`, `martial-beast` |
 | **P2: Prestige Classes** | 0 | 0 | Cleared |
 | **P3: Items, Races, FCBs, Class Options & Bestiary** | 0 | 0 | Cleared |
-| **P3: 3PP & Variant Spheres** | 1 | 11 | `technomancy` |
+| **P3: 3PP & Variant Spheres** | 1 | 14 | `technomancy` |
 | **P4: Sample Character Builds** | 0 | 0 | Cleared |
 
 ## Parked Roadmap Items
