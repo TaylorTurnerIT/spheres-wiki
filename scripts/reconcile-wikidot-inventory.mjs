@@ -275,18 +275,26 @@ function addToMultiMap(map, key, value) {
   else map.set(key, [value]);
 }
 
+function stripBracketsAndParens(text) {
+  return text.replace(/\s*\[[^\]]*\]/g, "").replace(/(?:\s*\([^)]*\))+$/, "");
+}
+
+function addHeadingVariants(headings, rawText) {
+  const raw = rawText.trim();
+  const fullSlug = slugifyArchiveId(raw.replace(/[*_`[\]()]/g, ""));
+  if (fullSlug) headings.add(fullSlug);
+  const stripped = stripBracketsAndParens(raw).replace(/[*_`[\]()]/g, "");
+  const strippedSlug = slugifyArchiveId(stripped);
+  if (strippedSlug) headings.add(strippedSlug);
+}
+
 function extractBodyHeadings(body) {
   const headings = new Set();
   for (const match of body.matchAll(/^#{2,6}\s+(.+)$/gm)) {
-    const raw = match[1].trim();
-    const fullSlug = slugifyArchiveId(raw.replace(/[*_`[\]()]/g, ""));
-    if (fullSlug) headings.add(fullSlug);
-    const stripped = raw
-      .replace(/\s*\[[^\]]*\]/g, "")
-      .replace(/(?:\s*\([^)]*\))+$/, "")
-      .replace(/[*_`[\]()]/g, "");
-    const strippedSlug = slugifyArchiveId(stripped);
-    if (strippedSlug) headings.add(strippedSlug);
+    addHeadingVariants(headings, match[1]);
+  }
+  for (const match of body.matchAll(/^\*\*([^*\n]{2,80}?)(?::\*\*|\*\*:)/gm)) {
+    addHeadingVariants(headings, match[1]);
   }
   return [...headings];
 }
@@ -329,6 +337,9 @@ function buildContentRecord(relFromContent, fm, body, filePath) {
   const type = fm.type ?? inferred.type ?? "unknown";
   const id = fm.id ?? inferred.id ?? path.basename(filePath, ".md");
   const ownership = extractRecordOwnership(fm, inferred);
+  const headings = shouldExtractHeadings(type, ownership)
+    ? extractBodyHeadings(body)
+    : [];
   return {
     relRepo: `src/content/${relFromContent}`,
     bookSlug,
@@ -337,9 +348,8 @@ function buildContentRecord(relFromContent, fm, body, filePath) {
     nameSlug: fm.name ? slugifyArchiveId(fm.name) : id,
     system: resolveRecordSystem(inferred.system, fm.system, bookSlug),
     ...ownership,
-    headings: shouldExtractHeadings(type, ownership)
-      ? extractBodyHeadings(body)
-      : [],
+    headings,
+    headingSet: new Set(headings),
   };
 }
 
@@ -434,6 +444,13 @@ export function buildContentIndex(contentDir = CONTENT_DIR) {
 
 // ─── Context-Aware Matching Helpers ───────────────────────────────────────────
 
+function canonicalSphereSlug(page) {
+  if (page.category !== "sphere") return null;
+  return page.slug
+    .replace(/^(?:old|polished)-/, "")
+    .replace(/(?:-sphere|-legendary-talents|-talents|-packages|-\d+)$/, "");
+}
+
 function expectedFeatCategory(page) {
   return page.category === "feats" ? page.slug.replace(/-feats$/, "") : null;
 }
@@ -466,7 +483,14 @@ function matchesSystemContext(rec, page) {
   return LIVE_SYSTEMS.has(rec.system) && hasExplicitOwnership(rec, page);
 }
 
+function matchesSphereOwnership(rec, page) {
+  const sphereSlug = canonicalSphereSlug(page);
+  if (!sphereSlug || !rec.sphere || rec.type === "feat") return true;
+  return rec.sphere === sphereSlug;
+}
+
 function matchesParentContext(rec, page) {
+  if (!matchesSphereOwnership(rec, page)) return false;
   if (!PARENT_SCOPED_CATEGORIES.has(page.category)) return true;
   if (!PARENT_OWNED_TYPES.has(rec.type)) return true;
   const owner = rec.archetypeId ?? rec.className;
@@ -544,10 +568,14 @@ function buildItemIdCandidates(page, item) {
 function buildItemNameCandidates(page, item) {
   const rawName = String(item.name ?? item.id);
   const nameSlug = slugifyArchiveId(rawName);
-  const strippedParenSlug = slugifyArchiveId(
-    rawName.replace(/(?:\s*\([^)]*\))+$/, ""),
-  );
-  const list = [nameSlug, stripAbilityTypeSuffix(nameSlug), strippedParenSlug];
+  const strippedSlug = slugifyArchiveId(stripBracketsAndParens(rawName));
+  const noBracketSlug = slugifyArchiveId(rawName.replace(/\s*\[[^\]]*\]/g, ""));
+  const list = [
+    nameSlug,
+    stripAbilityTypeSuffix(nameSlug),
+    strippedSlug,
+    noBracketSlug,
+  ];
   if (page.category === "feats" && nameSlug.endsWith(`-${page.slug}`)) {
     list.push(nameSlug.slice(0, -(page.slug.length + 1)));
   }
@@ -615,13 +643,56 @@ function pickSphereOwnedRecord(recs, page, preferredBook) {
   );
 }
 
+function addWeightedSlug(weights, rawText, weight) {
+  const slug = slugifyArchiveId(stripBracketsAndParens(rawText));
+  if (!slug) return;
+  const prev = weights.get(slug) ?? 0;
+  if (weight > prev) weights.set(slug, weight);
+}
+
+function buildSectionHeadingWeights(section) {
+  const weights = new Map();
+  addWeightedSlug(weights, section, 3);
+  for (const seg of section.split("/")) {
+    const trimmed = seg.trim();
+    if (!trimmed) continue;
+    addWeightedSlug(weights, trimmed, 2);
+    const subParts = trimmed.split(/\s*(?:&|\band\b)\s*/i);
+    if (subParts.length > 1) {
+      for (const sub of subParts) addWeightedSlug(weights, sub.trim(), 1);
+    }
+  }
+  return weights;
+}
+
+function scorePathSectionMatch(relRepo, weights, index) {
+  const headingSet = index.byRelRepo.get(relRepo)?.headingSet;
+  if (!headingSet?.size) return 0;
+  let score = 0;
+  for (const [slug, weight] of weights) {
+    if (headingSet.has(slug)) score += weight;
+  }
+  return score;
+}
+
+function narrowPagePathsBySection(pagePaths, item, index) {
+  if (pagePaths.length <= 1 || !item.section) return pagePaths;
+  const weights = buildSectionHeadingWeights(String(item.section));
+  if (weights.size === 0) return pagePaths;
+  const scores = pagePaths.map((p) => scorePathSectionMatch(p, weights, index));
+  const maxScore = Math.max(...scores);
+  if (maxScore <= 0) return pagePaths;
+  return pagePaths.filter((_, i) => scores[i] === maxScore);
+}
+
 function findSphereOwnedHeadingMatch(candidates, page, item, index) {
-  if (page.category !== "sphere") return null;
+  const sphereSlug = canonicalSphereSlug(page);
+  if (!sphereSlug) return null;
   const preferredBook = item.source_book
     ? slugifyArchiveId(item.source_book)
     : undefined;
   for (const cand of candidates) {
-    const recs = index.sphereOwnedHeadings.get(`${page.slug}:${cand}`);
+    const recs = index.sphereOwnedHeadings.get(`${sphereSlug}:${cand}`);
     if (!recs?.length) continue;
     const hit = pickSphereOwnedRecord(recs, page, preferredBook);
     if (hit) return hit.relRepo;
@@ -629,23 +700,67 @@ function findSphereOwnedHeadingMatch(candidates, page, item, index) {
   return null;
 }
 
+function isExactPageArticle(relRepo, pageSlug, index) {
+  const primary = index.byRelRepo.get(relRepo);
+  return primary?.type === "article" && primary.id === pageSlug;
+}
+
+function isSingleActiveItemPage(page) {
+  const items = page.items ?? [];
+  let active = 0;
+  for (const it of items) {
+    if (it.status !== "out-of-scope") active += 1;
+  }
+  return active === 1;
+}
+
+function findDedicatedClassOptionMatch(page, item, searchPaths, index) {
+  if (!isArticleBackedClassOptions(page, index) || searchPaths.length === 0) {
+    return null;
+  }
+  const firstPath = searchPaths[0];
+  if (!isExactPageArticle(firstPath, page.slug, index)) return null;
+  const nameSlug = slugifyArchiveId(item.name ?? item.id);
+  if (item.id === page.slug || nameSlug === page.slug) return firstPath;
+  return isSingleActiveItemPage(page) ? firstPath : null;
+}
+
 function findEmbeddedPageMatch(page, item, index) {
   const pagePaths = findPageLevelMatches(page, index);
   const candidates = [
     ...new Set([item.id, ...buildItemNameCandidates(page, item)]),
   ];
-  const headingHit =
-    findSphereOwnedHeadingMatch(candidates, page, item, index) ??
-    (pagePaths.length > 0
-      ? findHeadingInPagePaths(candidates, page, pagePaths, index)
-      : null);
+  const sphereHit = findSphereOwnedHeadingMatch(candidates, page, item, index);
+  if (sphereHit) return sphereHit;
+  if (pagePaths.length === 0) return null;
+
+  const searchPaths = narrowPagePathsBySection(pagePaths, item, index);
+  const headingHit = findHeadingInPagePaths(
+    candidates,
+    page,
+    searchPaths,
+    index,
+  );
   if (headingHit) return headingHit;
 
   const isArticleOwned =
     page.category === "rules" ||
     page.category === "guide" ||
     page.category === "fcb";
-  return isArticleOwned && pagePaths.length > 0 ? pagePaths[0] : null;
+  if (isArticleOwned) return searchPaths[0];
+
+  const classOptHit = findDedicatedClassOptionMatch(
+    page,
+    item,
+    searchPaths,
+    index,
+  );
+  if (classOptHit) return classOptHit;
+
+  if (searchPaths.length < pagePaths.length) {
+    return findHeadingInPagePaths(candidates, page, pagePaths, index);
+  }
+  return null;
 }
 
 function isArticleBackedClassOptions(page, index) {
@@ -735,9 +850,6 @@ function findPageLevelMatches(page, index) {
 
 function isValidInheritedRecord(rec, page, item) {
   if (!rec) return false;
-  if (page.category === "sphere" && rec.sphere && rec.sphere !== page.slug) {
-    return false;
-  }
   if (!matchesParentContext(rec, page)) return false;
   if (item && ARTICLE_ONLY_KINDS.has(item.kind) && rec.type !== "article") {
     return false;
