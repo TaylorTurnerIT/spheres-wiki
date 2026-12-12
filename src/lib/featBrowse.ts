@@ -19,7 +19,10 @@ import {
   stripMarkdownInline,
 } from "@/lib/browseRow";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
-import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
+import {
+  supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
+} from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { getCanonicalFeatCategory, getFeatUrl } from "@/lib/featCategories";
 import { systemCssKey, systemIdKey } from "@/lib/systems";
@@ -145,6 +148,8 @@ export function buildFeatBrowseRows(
   const isSuperseded = supersededByPolishedChecker(
     maps.featMap.values(),
     maps.bookMetaMap,
+    undefined,
+    supersededSphereIdsByPolished(maps.sphereMap.values(), maps.bookMetaMap),
   );
   return browsableFeats(maps).map((feat) =>
     featToBrowseRow(feat, maps, collEntriesMap, isSuperseded(feat)),

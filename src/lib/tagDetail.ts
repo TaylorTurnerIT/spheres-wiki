@@ -6,6 +6,7 @@ import {
 import {
   type EditionScope,
   supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
   TALENT_SCOPE,
 } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
@@ -74,16 +75,29 @@ type SupersededCheckers = Record<
 function buildSupersededCheckers(maps: Maps): SupersededCheckers {
   const { talentMap, featMap, magicItemMap, sphereMap, classMap, drawbackMap } =
     maps;
-  const checker = (entries: Map<string, any>, scopeOf?: EditionScope<any>) =>
-    supersededByPolishedChecker(entries.values(), maps.bookMetaMap, scopeOf);
+  const sphereIds = supersededSphereIdsByPolished(
+    sphereMap.values(),
+    maps.bookMetaMap,
+  );
+  const checker = (
+    entries: Map<string, any>,
+    scopeOf?: EditionScope<any>,
+    cascade?: ReadonlySet<string>,
+  ) =>
+    supersededByPolishedChecker(
+      entries.values(),
+      maps.bookMetaMap,
+      scopeOf,
+      cascade,
+    );
   return {
     // Talents pair within their sphere.
-    talent: checker(talentMap, TALENT_SCOPE),
-    feat: checker(featMap),
+    talent: checker(talentMap, TALENT_SCOPE, sphereIds),
+    feat: checker(featMap, undefined, sphereIds),
     "magic-item": checker(magicItemMap),
     sphere: checker(sphereMap),
     class: checker(classMap),
-    drawback: checker(drawbackMap),
+    drawback: checker(drawbackMap, undefined, sphereIds),
   };
 }
 

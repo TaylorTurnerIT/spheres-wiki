@@ -14,8 +14,8 @@ const STAGED_REQUIRED_FIELDS = ["title", "publisher"] as const;
 // Non-commercial community books have no storefront, price, or release date.
 const COMMUNITY_PUBLISHER_RE = /\(Community\)$/;
 const EPOCH_DATE = "1970-01-01";
-// Price must match $_.__ format (dollar + digits + dot + two digits). PLACEHOLDER is not acceptable.
 const VALID_EDITIONS = new Set(["polished", "ultimate", "original"]);
+// Price must match $_.__ format (dollar + digits + dot + two digits). PLACEHOLDER is not acceptable.
 const PRICE_RE = /^\$\d+\.\d{2}$/;
 
 const contentDir = path.resolve(__dirname, "../../src/content");

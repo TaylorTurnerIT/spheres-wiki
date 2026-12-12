@@ -6,6 +6,7 @@ import {
 import {
   supersededEntryKey,
   supersededKeysByPolished,
+  supersededSphereIdsByPolished,
 } from "@/lib/editionCounterparts";
 import { canonicalSphereId, contentEntryKey } from "@/lib/entryIdentity";
 import { renderMarkdownFragment } from "@/lib/renderBody";
@@ -42,15 +43,22 @@ function buildSupersededSets({
   drawbackMap,
   boonMap,
   traditionMap,
+  sphereMap,
   bookMetaMap,
 }: Pick<
   BuilderMaps,
-  "drawbackMap" | "boonMap" | "traditionMap" | "bookMetaMap"
+  "drawbackMap" | "boonMap" | "traditionMap" | "sphereMap" | "bookMetaMap"
 >) {
+  const supersededSphereIds = supersededSphereIdsByPolished(
+    sphereMap.values(),
+    bookMetaMap,
+  );
   return {
     supersededDrawbacks: supersededKeysByPolished(
       drawbackMap.values(),
       bookMetaMap,
+      undefined,
+      supersededSphereIds,
     ),
     supersededBoons: supersededKeysByPolished(boonMap.values(), bookMetaMap),
     supersededTraditions: supersededKeysByPolished(
@@ -305,7 +313,13 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   const sourceTitle = (sourceBook: string) =>
     bookMetaMap.get(sourceBook)?.title ?? sourceBook;
   const { supersededDrawbacks, supersededBoons, supersededTraditions } =
-    buildSupersededSets({ drawbackMap, boonMap, traditionMap, bookMetaMap });
+    buildSupersededSets({
+      drawbackMap,
+      boonMap,
+      traditionMap,
+      sphereMap,
+      bookMetaMap,
+    });
   const entryProvenance = (
     entry: {
       id: string;

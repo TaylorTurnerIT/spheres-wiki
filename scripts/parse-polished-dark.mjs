@@ -128,7 +128,7 @@ const BODY_SECTION_TITLES = new Set([
   "Conflicting Effects: Darkness and Light",
   "Dark Sphere-Specific Tags",
 ]);
-const DUAL_RULES_HEADING = "Dual Sphere Feat Rules";
+const DUAL_RULES_HEADING = "Dual Sphere Feats";
 const ARCHETYPE_HEADING = "Archetypes Utilizing the Polished Dark Sphere";
 
 const SPHERE_SECTION_DEFINITIONS = [
@@ -267,7 +267,6 @@ function applySectionMode(blocks, index, state, out) {
   if (config.featKind === "dual") {
     out.dualIntro = trimUnitLines(blocks[index].lines);
   }
-  if (config.archetypeHeading) out.archetypeIntro = blocks[index].lines;
   return index + 1;
 }
 
@@ -342,9 +341,25 @@ function markHardBreaks(lines) {
   );
 }
 
+const SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const FOOTNOTE_LINE_RE = /^\^\^\*\*(\d+):\*\*\s*(.*)\^\^$/;
+const SUPERSCRIPT_RE = /\^\^(\d+)\^\^/g;
+
+/** Render digits as Unicode superscripts so no raw HTML reaches the Markdown. */
+function toSuperscript(digits) {
+  return [...digits].map((digit) => SUPERSCRIPT_DIGITS[Number(digit)]).join("");
+}
+
+/** Turn Wikidot `^^1^^` marks and `^^**1:** note^^` lines into Unicode notation. */
+function convertSuperscripts(line) {
+  const footnote = FOOTNOTE_LINE_RE.exec(line.trim());
+  if (footnote) return `${toSuperscript(footnote[1])} ${footnote[2].trim()}`;
+  return line.replace(SUPERSCRIPT_RE, (_, digits) => toSuperscript(digits));
+}
+
 function prepareLine(line) {
   const heading = isHeadingLine(line) ? line.replace(/\*\*/g, "") : line;
-  return heading
+  return convertSuperscripts(heading)
     .replace(ITALIC_LINK_RE, "[*$2*]($1)")
     .replace(
       "**If Using //Spheres of Guile**//",
@@ -377,7 +392,7 @@ export function tokenize(text) {
     .replace(/\]\((?:https?:\/\/|@)[^)]*\)/g, "]")
     .replace(/\[\[\[[^\]|]*\|/g, "")
     .replace(/##[0-9a-fA-F]{6}\|/g, "")
-    .replace(/<\/?sup>/g, " ");
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => ` ${SUPERSCRIPT_DIGITS.indexOf(c)} `);
   return (plain.match(/[a-z0-9]+/gi) ?? []).map((t) => t.toLowerCase());
 }
 
