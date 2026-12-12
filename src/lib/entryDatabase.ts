@@ -33,6 +33,7 @@ const ENTRY_FRONTMATTER_KEYS = new Set([
   "edition",
   "modifies",
   "category",
+  "className",
 ]);
 
 interface EditionBucket {

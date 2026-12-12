@@ -86,3 +86,14 @@ describe("entry database edition fallback with Polished", () => {
     );
   });
 });
+
+describe("explicit archetype links resolve from real content", () => {
+  it("builds class-scoped URLs for Power and Might archetypes", () => {
+    expect(getEntryUrl("archetype", "ebonmage", "/", "power", "polished")).toBe(
+      "/power/classes/thaumaturge/ebonmage/",
+    );
+    expect(getEntryUrl("archetype", "darkthrone", "/", "might")).toBe(
+      "/might/classes/sentinel/darkthrone/",
+    );
+  });
+});

@@ -1,9 +1,14 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../../src/config/site";
 import { buildArticleEditionCounterparts } from "../../src/lib/articleRoutes";
+import {
+  buildDefaultPreferences,
+  classifyEntryProvenance,
+  isEntryVisibleForPreferences,
+} from "../../src/lib/contentPreferences";
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
@@ -23,6 +28,7 @@ import {
   SPHERE_PAIRING,
   supersededByPolishedChecker,
   supersededKeysByPolished,
+  supersededSphereIdsByPolished,
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
@@ -37,6 +43,7 @@ import type {
   BookMeta,
   ClassEntry,
   ClassTraitEntry,
+  DrawbackEntry,
   FeatEntry,
   SphereEntry,
   TagEntry,
@@ -935,6 +942,258 @@ describe("Polished edition pairing", () => {
     expect(
       supersededKeysByPolished([ultimateDark, originalDark], books).size,
     ).toBe(0);
+  });
+});
+
+describe("Polished parent-sphere cascade", () => {
+  const polishedDark = sphere("dark", { sourceBook: POL });
+  const ultimateDark = sphere("dark-usop", {
+    canonicalId: "dark",
+    sourceBook: ULT,
+  });
+  const originalDark = sphere("dark-sop", {
+    canonicalId: "dark",
+    sourceBook: ORIG,
+  });
+  const light = sphere("light");
+  const spheres = [polishedDark, ultimateDark, originalDark, light];
+  const sphereIds = supersededSphereIdsByPolished(spheres, books);
+
+  // Ultimate Dark children have no Polished entry of the same id.
+  const darkness = talent("darkness", { sphere: "dark-usop" });
+  const polishedTalent = talent("cloak", { sphere: "dark", sourceBook: POL });
+  const originalTalent = talent("darkness-sop", {
+    sphere: "dark-sop",
+    sourceBook: ORIG,
+  });
+  const lightTalent = talent("glow", { sphere: "light" });
+  const darkFeat = {
+    type: "feat",
+    id: "shadow-feat",
+    name: "Shadow Feat",
+    system: "power",
+    sphere: "dark-usop",
+    sourceBook: ULT,
+    tags: [],
+  } as unknown as FeatEntry;
+  const darkDrawback = {
+    type: "drawback",
+    id: "light-sensitive",
+    name: "Light Sensitive",
+    system: "power",
+    sphere: "dark-usop",
+    drawbackKind: "sphere",
+    drawbackValue: 1,
+    sourceBook: ULT,
+    tags: [],
+  } as unknown as DrawbackEntry;
+
+  it("lists only the spheres that a Polished sphere replaces", () => {
+    expect([...sphereIds]).toEqual(["dark-usop"]);
+    expect(
+      supersededSphereIdsByPolished([ultimateDark, light], books).size,
+    ).toBe(0);
+  });
+
+  it("supersedes Ultimate talents of a replaced sphere without a same-id rework", () => {
+    const all = [darkness, polishedTalent, originalTalent, lightTalent];
+    const plain = supersededByPolishedChecker(all, books, TALENT_SCOPE);
+    const cascaded = supersededByPolishedChecker(
+      all,
+      books,
+      TALENT_SCOPE,
+      sphereIds,
+    );
+    expect(plain(darkness)).toBe(false);
+    expect(cascaded(darkness)).toBe(true);
+    expect(cascaded(polishedTalent)).toBe(false);
+    expect(cascaded(originalTalent)).toBe(false);
+    expect(cascaded(lightTalent)).toBe(false);
+  });
+
+  it("supersedes feats and drawbacks of a replaced sphere", () => {
+    expect(
+      supersededByPolishedChecker(
+        [darkFeat],
+        books,
+        undefined,
+        sphereIds,
+      )(darkFeat),
+    ).toBe(true);
+    expect([
+      ...supersededKeysByPolished([darkDrawback], books, undefined, sphereIds),
+    ]).toEqual(["power:light-sensitive"]);
+    expect(supersededKeysByPolished([darkDrawback], books).size).toBe(0);
+  });
+
+  it("never cascades onto non-Power children or non-child types", () => {
+    const mightTalent = { ...darkness, system: "might" };
+    expect(
+      supersededByPolishedChecker(
+        [mightTalent],
+        books,
+        undefined,
+        sphereIds,
+      )(mightTalent),
+    ).toBe(false);
+    const article = {
+      id: "dark-article",
+      sourceBook: ULT,
+      system: "power",
+      type: "article",
+      sphere: "dark-usop",
+    };
+    expect(
+      supersededByPolishedChecker(
+        [article],
+        books,
+        undefined,
+        sphereIds,
+      )(article),
+    ).toBe(false);
+  });
+
+  it("hides cascaded entries in Polished mode, and restores them elsewhere", () => {
+    const provenance = classifyEntryProvenance(
+      books.get(ULT),
+      undefined,
+      "power",
+      { supersededByPolished: true },
+    );
+    const visible = (
+      over: Partial<ReturnType<typeof buildDefaultPreferences>>,
+    ) =>
+      isEntryVisibleForPreferences("power", provenance, {
+        ...buildDefaultPreferences(),
+        ...over,
+      });
+    expect(visible({ powerEdition: "polished" })).toBe(false);
+    expect(visible({ powerEdition: "ultimate" })).toBe(true);
+    expect(
+      visible({
+        powerEdition: "polished",
+        hiddenPublishers: ["diamond-recreational-studios"],
+      }),
+    ).toBe(true);
+  });
+});
+
+describe("V67 — parent-sphere supersession from real resolved content", () => {
+  const contentRoot = path.resolve("src/content");
+  const BOOKS = [
+    "ultimate-spheres-of-power",
+    "spheres-of-power",
+    "diamond-polished-spheres-dark-sphere",
+    "tricksters-handbook",
+    "nyctomancers-handbook",
+  ];
+  const DIRS = [
+    "power/spheres",
+    "power/feats/dark",
+    "power/feats/illusion",
+    "power/casting-traditions/drawbacks/spheres/dark",
+  ];
+
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) return walk(full);
+      return e.name.endsWith(".md") ? [full] : [];
+    });
+
+  const loadBook = (slug: string) => {
+    const root = path.join(contentRoot, slug);
+    const meta = parseYaml(readFileSync(path.join(root, "_book.yaml"), "utf8"));
+    const entries = DIRS.flatMap((dir) =>
+      existsSync(path.join(root, dir)) ? walk(path.join(root, dir)) : [],
+    )
+      // Sphere folders hold only Dark talents here; skip other spheres' talents.
+      .filter((file) => !/spheres\/(?!dark\/)[^/]+\/talents\//.test(file))
+      .flatMap((file) => {
+        const rel = path.relative(root, file).replace(/\\/g, "/");
+        const match = readFileSync(file, "utf8").match(
+          /^---\r?\n([\s\S]*?)\r?\n---/,
+        );
+        if (!match) return [];
+        return [
+          {
+            ...normalizeEntryData(parseYaml(match[1]), rel),
+            sourceBook: slug,
+          },
+        ];
+      });
+    return {
+      slug,
+      publishedDate: meta.publishedDate,
+      sourceBookTitle: meta.title,
+      edition: meta.edition,
+      entries,
+      meta,
+    };
+  };
+
+  const resolveReal = () => {
+    const books = BOOKS.map(loadBook);
+    const maps = buildResolvedMaps(books as never);
+    for (const book of books) {
+      maps.bookMetaMap.set(book.slug, { ...book.meta, slug: book.slug });
+    }
+    return maps;
+  };
+
+  it("marks Ultimate Dark talents, dual-sphere feats and drawbacks superseded", () => {
+    const maps = resolveReal();
+    const sphereIds = supersededSphereIdsByPolished(
+      maps.sphereMap.values(),
+      maps.bookMetaMap,
+    );
+    expect([...sphereIds]).toEqual(["dark-usop"]);
+
+    const talents = supersededByPolishedChecker(
+      maps.talentMap.values(),
+      maps.bookMetaMap,
+      TALENT_SCOPE,
+      sphereIds,
+    );
+    const talentById = (id: string) => {
+      const found = [...maps.talentMap.values()].find(
+        (t) => t.id === id && t.sphere === "dark-usop",
+      );
+      if (!found) throw new Error(`No resolved talent ${id}`);
+      return found;
+    };
+    expect(talents(talentById("darkness"))).toBe(true);
+    expect(talents(talentById("meld"))).toBe(true);
+    // The Original Dark talents and the Polished sphere's own stay visible.
+    expect(
+      [...maps.talentMap.values()]
+        .filter((t) => t.sphere === "dark-sop" || t.sphere === "dark")
+        .some(talents),
+    ).toBe(false);
+
+    const feats = supersededByPolishedChecker(
+      maps.featMap.values(),
+      maps.bookMetaMap,
+      undefined,
+      sphereIds,
+    );
+    const darkFeats = [...maps.featMap.values()].filter(
+      (f) => f.dualSphere === "dark-usop" || f.sphere === "dark-usop",
+    );
+    expect(darkFeats.map((f) => f.id)).toEqual(
+      expect.arrayContaining(["body-double", "shade"]),
+    );
+    expect(darkFeats.every(feats)).toBe(true);
+
+    const drawbacks = supersededKeysByPolished(
+      maps.drawbackMap.values(),
+      maps.bookMetaMap,
+      undefined,
+      sphereIds,
+    );
+    expect(drawbacks.has("power:meld-into-dark")).toBe(true);
+    expect(drawbacks.has("power:shadowed-brew-usop")).toBe(true);
+    expect(drawbacks.has("power:shadowed-brew")).toBe(false);
   });
 });
 
