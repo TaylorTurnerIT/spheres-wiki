@@ -103,6 +103,7 @@ html[data-theme].theme-switching *::after {
 .entry-card-block[id],
 .entry-card-heading[id],
 .class-feature[id],
+.class-table-heading[id],
 h2[id^="associated-"],
 .entry-description :is(h1, h2, h3, h4, h5, h6)[id] {
   scroll-margin-top: calc(
@@ -3245,6 +3246,17 @@ a.talent-tag:hover {
   letter-spacing: 0.06em;
   color: var(--clr-muted);
   font-family: var(--font-display);
+}
+
+/* ── Class page table headings ──────────────────────────── */
+.class-table-heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--clr-active);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--clr-border);
 }
 
 /* ── Markdown prose tables ──────────────────────────────── */
