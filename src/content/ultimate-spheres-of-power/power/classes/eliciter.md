@@ -35,3 +35,5 @@ classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Casting, enchanter,
 ---
 
 Eliciters are masters of emotion, using their control of others' minds to accomplish their goals.
+
+**Role:** Eliciters are masters of mind magic, making them powerful negotiators and boons to their allies

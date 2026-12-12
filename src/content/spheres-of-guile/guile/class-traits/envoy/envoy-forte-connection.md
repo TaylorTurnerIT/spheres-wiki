@@ -37,3 +37,11 @@ At 14th level, the envoy can use his dispiriting words to instill a moment of he
 At 18th level, once per day the envoy can spend 1 minute convincing a creature that their ambitions and dreams can become reality. The envoy chooses a motivation the creature possesses that can be resolved in some way. For example, "yearns to defeat the evil king" is appropriate, whereas a comfort of nature is not. The creature becomes immune to fear and gains a +4 morale bonus to all ability checks, attack rolls, saving throws, and skill checks, as long as such a roll is made to pursue the chosen motivation.
 
 These bonuses last for 1 day or until the motivation is resolved or substantially advanced (such as dethroning the evil king, instead of killing him), whichever comes first.
+
+#### Forte-Specific Flairs
+
+An envoy who chooses the connection forte adds the following flairs to those he may select:
+
+- Empathic Response
+- Support Wellbeing (requires envoy 7)
+- Sympathetic Words (Su) (requires envoy 15)

@@ -38,3 +38,5 @@ classTable: "{\"extraHeaders\":[\"Caster Level\",\"Combat Talents\",\"Personas\"
 "The best way to understand someone is to walk a mile wearing their face."
 
 For some, troubadours are the master actors, spinning epic tales of heroics, love, chivalry, and tragedy to entertain the masses. For others, troubadours are the greatest of spies and con men, adopting whatever name, backstory, and personality is needed to get exactly what they want from whoever might have it. In both cases, the troubadour is a master of performance, creating characters and bringing them to life to such a degree that sometimes not even magic can tell the difference between fact and fiction.
+
+**Role:** The troubadour is a man of many faces and is able to take on nearly any role. Depending on the part he is playing, he can be the warrior in battle, the thief in the shadows, or even the magician working wonders from the sidelines.

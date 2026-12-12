@@ -23,6 +23,7 @@ Retainers must be equipped to requisition them in any combatant role, so combata
 
 | Knowledge (local) Ranks | Retainer Class Level | Primary Skill Modifier | Secondary Skill Modifier | Special | Shared Skill Talents | Shared Utility Talents |
 |---|---|---|---|---|---|---|
+| 1 | 1 | +8 | +5 | Trade tradition | - | - |
 | 2 | 2 | +9 | +6 | - | 1 | - |
 | 3 | 3 | +10 | +9 | - | 1 | 1 |
 | 4 | 3 | +10 | +9 | - | 1 | 1 |

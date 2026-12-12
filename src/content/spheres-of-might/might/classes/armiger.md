@@ -34,3 +34,5 @@ classTable: "{\"extraHeaders\":[\"Combat Talents\",\"Talents Granted per Customi
 "Right tool, right job."
 
 A warrior trained in a variety of weapons, mastering different techniques with each, able to quickly bring the best tool to bear against her foes.
+
+**Role:** The armiger is formidable in both ranged and melee combat, able to master a variety of weapons.

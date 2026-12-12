@@ -41,3 +41,11 @@ Additionally, a creature does not receive a saving throw against an expressive c
 At 18th level, the envoy can expend his influence over a creature, spend 3 uses of skill leverage and 8 hours creating a facsimile of the creature, resembling them almost perfectly, including their mind. This facsimile looks almost exactly like the real creature, requiring a Disguise check when it is created to determine the accuracy of the likeness, and is helpful towards the envoy. The facsimile has only half of the creature's levels or Hit Dice (and the appropriate hit points, feats, skill ranks, etc.), and cannot increase its level or enhance their abilities in any way.
 
 The envoy cannot create a facsimile of a creature whose Hit Dice or levels exceed twice his envoy level. If reduced to 0 hit points or otherwise destroyed, the facsimile is reduced to its base components. A facsimile can be healed by spending 8 hours and 50 gp per hit point healed to repair them. The envoy can only have one facsimile active at one time; creating any others causes the first facsimile to immediately lose all sentience. For all other purposes, a facsimile is considered a construct (gaining no additional hit points due to its size), and gains hardness depending on the material used to create the facsimile.
+
+#### Forte-Specific Flairs
+
+An envoy who chooses the creativity forte adds the following flairs to those he may select:
+
+- Creative Surge (requires envoy 5)
+- Petrifying Words [phrase] (requires envoy 17)
+- Reliable Creative

@@ -23,14 +23,14 @@
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 42,
-      "ported": 667
+      "partial": 40,
+      "ported": 669
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 42,
-      "ported": 667
+      "partial": 40,
+      "ported": 669
     },
     "pages_by_system": {
       "champions": 136,
@@ -58,8 +58,8 @@
       "might": {
         "meta": 1,
         "out-of-scope": 1,
-        "partial": 12,
-        "ported": 123
+        "partial": 11,
+        "ported": 124
       },
       "multi": {
         "partial": 1,
@@ -73,8 +73,8 @@
       },
       "power": {
         "meta": 1,
-        "partial": 19,
-        "ported": 285
+        "partial": 18,
+        "ported": 286
       }
     },
     "pages_by_system_category": {
@@ -226,8 +226,8 @@
         "ported": 42
       },
       "sphere": {
-        "partial": 23,
-        "ported": 52
+        "partial": 21,
+        "ported": 54
       },
       "templates": {
         "ported": 1
@@ -238,11 +238,11 @@
     },
     "items_total": 20067,
     "items_by_status": {
-      "missing": 34,
+      "missing": 30,
       "out-of-scope": 472,
-      "partial": 53,
-      "ported": 19501,
-      "unverified": 7
+      "partial": 47,
+      "ported": 19512,
+      "unverified": 6
     },
     "items_by_system_status": {
       "champions": {
@@ -251,17 +251,17 @@
         "ported": 2397
       },
       "guile": {
-        "missing": 8,
+        "missing": 6,
         "out-of-scope": 39,
-        "partial": 7,
-        "ported": 2744
+        "partial": 4,
+        "ported": 2749
       },
       "might": {
-        "missing": 5,
+        "missing": 3,
         "out-of-scope": 93,
         "partial": 10,
-        "ported": 3853,
-        "unverified": 4
+        "ported": 3856,
+        "unverified": 3
       },
       "multi": {
         "missing": 5,
@@ -277,15 +277,15 @@
       "power": {
         "missing": 15,
         "out-of-scope": 1,
-        "partial": 33,
-        "ported": 7901,
+        "partial": 30,
+        "ported": 7904,
         "unverified": 2
       }
     },
     "items_by_kind_status": {
       "advanced-talent": {
-        "partial": 2,
-        "ported": 417
+        "partial": 1,
+        "ported": 418
       },
       "archetype": {
         "out-of-scope": 3,
@@ -361,11 +361,11 @@
         "ported": 332
       },
       "rule": {
-        "missing": 22,
+        "missing": 18,
         "out-of-scope": 4,
-        "partial": 9,
-        "ported": 689,
-        "unverified": 6
+        "partial": 8,
+        "ported": 695,
+        "unverified": 5
       },
       "sphere": {
         "partial": 2,
@@ -373,14 +373,13 @@
         "unverified": 1
       },
       "sphere-package": {
-        "partial": 2,
-        "ported": 33
+        "ported": 35
       },
       "talent": {
         "missing": 1,
         "out-of-scope": 1,
-        "partial": 17,
-        "ported": 4049
+        "partial": 15,
+        "ported": 4051
       },
       "technique": {
         "ported": 9
@@ -403,12 +402,12 @@
     },
     "repo_content_by_system": {
       "built-in": 32,
-      "champions": 1642,
+      "champions": 1641,
       "guile": 1917,
       "might": 2828,
       "neutral": 2,
       "pf1e": 69,
-      "power": 9994
+      "power": 9995
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -655,10 +654,10 @@
           "Wild Magic"
         ],
         "items_total": 124,
-        "items_ported": 122,
-        "items_partial": 2,
+        "items_ported": 123,
+        "items_partial": 1,
         "items_missing": 0,
-        "notes": "Reconciled against src/content/: 122/124 extracted item(s) ported (0 missing, 2 partial)."
+        "notes": "Reconciled against src/content/: 123/124 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "divination",
@@ -687,10 +686,10 @@
           "Wild Magic"
         ],
         "items_total": 95,
-        "items_ported": 93,
-        "items_partial": 2,
+        "items_ported": 94,
+        "items_partial": 1,
         "items_missing": 0,
-        "notes": "Reconciled against src/content/: 93/95 extracted item(s) ported (0 missing, 2 partial)."
+        "notes": "Reconciled against src/content/: 94/95 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "duelist",
@@ -759,10 +758,10 @@
           "spheres-of-guile"
         ],
         "items_total": 68,
-        "items_ported": 58,
-        "items_partial": 4,
-        "items_missing": 2,
-        "notes": "Reconciled against src/content/: 58/64 extracted item(s) ported (2 missing, 4 partial)."
+        "items_ported": 63,
+        "items_partial": 1,
+        "items_missing": 0,
+        "notes": "Reconciled against src/content/: 63/64 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "fate",
@@ -902,64 +901,6 @@
         "items_partial": 1,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 115/116 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "protection",
-        "title": "Protection",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Arcforge Players Compendium",
-          "Baron's Imposing Mausoleum",
-          "Baron's Secluded Library",
-          "Baron's Uncanny Gateway",
-          "Baron’s Glorious Arena",
-          "Card Casting 2: Counters and Control",
-          "Card Casting 3: Volatile Variance",
-          "Catgirl Handbook",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Jester's Handbook",
-          "Realmwalker's Handbook",
-          "Spheres Apocrypha: Debilitating Talents 2",
-          "The Alienist's Handbook",
-          "The Archmagi's Handbook",
-          "The Diabolist's Handbook",
-          "The Warden",
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 121,
-        "items_ported": 120,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 120/121 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "trap",
-        "title": "Trap",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "catgirl-handbook",
-          "conquerors-handbook",
-          "expanded-options-3",
-          "inventors-handbook",
-          "jesters-handbook",
-          "legends-of-the-spheres",
-          "spheres-apocrypha-debilitating-talents",
-          "spheres-apocrypha-monster-traditions",
-          "spheres-apocrypha-tricks-and-traps",
-          "spheres-of-might",
-          "youxia-handbook"
-        ],
-        "items_total": 60,
-        "items_ported": 57,
-        "items_partial": 0,
-        "items_missing": 2,
-        "notes": "Reconciled against src/content/: 57/60 extracted item(s) ported (2 missing, 1 unverified)."
       },
       {
         "slug": "vocation",
@@ -20151,7 +20092,7 @@
         "src/content/spheres-of-power/power/magic-items/armor/friendly-scarves.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/armor-special-ability/glimmering.md",
         "src/content/spheres-of-power/power/magic-items/armor-special-ability/green-touched.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/implement-special-ability/informing-implement.md",
+        "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
         "src/content/spheres-of-power/power/magic-items/armor-special-ability/intercepting.md",
         "src/content/spheres-of-power/power/magic-items/armor-special-ability/jamais-vu.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/armor/prismatic-armor-enchantment-set.md",
@@ -20476,7 +20417,7 @@
           "section": "New Armor and Shield Special Abilities",
           "source_book": "Diamond Spheres: Invention & Ingenuity",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/implement-special-ability/informing-implement.md",
+          "repo_path": "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
           "evidence": "source-text"
         },
         {
@@ -60392,7 +60333,7 @@
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-death.md",
         "src/content/arcforge-players-compendium/power/spheres/death/talents/written-out-of-history.md"
       ],
-      "notes": "Reconciled against src/content/: 122/124 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 123/124 extracted item(s) ported (0 missing, 1 partial).",
       "items": [
         {
           "name": "Death",
@@ -60690,10 +60631,8 @@
           "kind": "talent",
           "section": "Ghost Strike Talents",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/death/talents/curse-death.md",
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/death/talents/curse-death.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/death/talents/curse-death.md"
         },
         {
           "name": "Drain",
@@ -66170,7 +66109,7 @@
         "src/content/barons-uncanny-gateway/power/feats/fate/wise-to-the-fates.md",
         "src/content/ultimate-spheres-of-power/power/spheres/divination/talents/witness-the-city.md"
       ],
-      "notes": "Reconciled against src/content/: 93/95 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 94/95 extracted item(s) ported (0 missing, 1 partial).",
       "items": [
         {
           "name": "Divination",
@@ -66621,10 +66560,8 @@
           "kind": "advanced-talent",
           "section": "Advanced Divination Talents",
           "source_book": "Realmwalker's Handbook",
-          "status": "partial",
-          "repo_path": "src/content/realmwalkers-handbook/power/spheres/divination/talents/cartographers-divinations.md",
-          "matched_path": "src/content/realmwalkers-handbook/power/spheres/divination/talents/cartographers-divinations.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/realmwalkers-handbook/power/spheres/divination/talents/cartographers-divinations.md"
         },
         {
           "name": "Detect Patronage",
@@ -82910,7 +82847,7 @@
         "src/content/spheres-of-guile/guile/spheres/faction/talents/well-rounded-retainers.md",
         "src/content/spheres-of-guile/guile/spheres/faction/talents/wondrous-item-supply.md"
       ],
-      "notes": "Reconciled against src/content/: 58/64 extracted item(s) ported (2 missing, 4 partial).",
+      "notes": "Reconciled against src/content/: 63/64 extracted item(s) ported (0 missing, 1 partial).",
       "items": [
         {
           "name": "Faction",
@@ -82927,10 +82864,8 @@
           "kind": "rule",
           "section": "Base Abilities",
           "source_book": "spheres-of-guile",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction/talents/requisition.md",
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/faction/talents/requisition.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction/talents/requisition.md"
         },
         {
           "name": "Table: Resource Budgets",
@@ -82980,8 +82915,8 @@
           "kind": "sphere-package",
           "section": "Requisition (Ex)",
           "source_book": "spheres-of-guile",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction/talents/retainer-statistics.md",
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
           "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
           "evidence": "source-text"
         },
@@ -83011,9 +82946,10 @@
           "kind": "rule",
           "section": "Retainer Package",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
+          "evidence": "source-text"
         },
         {
           "name": "Table: Optional Detailed Statistics",
@@ -83021,9 +82957,10 @@
           "kind": "rule",
           "section": "Retainer Package",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction/talents/retainer-statistics.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
+          "evidence": "source-text"
         },
         {
           "name": "Supply Package",
@@ -83031,7 +82968,7 @@
           "kind": "sphere-package",
           "section": "Requisition (Ex)",
           "source_book": "spheres-of-guile",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
           "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
           "evidence": "source-text"
@@ -99973,7 +99910,7 @@
         "src/content/ultimate-spheres-of-power/power/magic-items/implement/grimoire-of-the-tentacult.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/implement/healers-staff.md",
         "src/content/spheres-of-power/power/magic-items/implement/hidden-blade.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/implement-special-ability/informing-implement.md",
+        "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/implement/liquid-courage.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/implement-special-ability/macabre.md",
         "src/content/spheres-of-power/power/magic-items/implement-special-ability/magic-talent.md",
@@ -100500,7 +100437,7 @@
           "section": "Implement Special Abilities",
           "source_book": "Diamond Spheres: Invention & Ingenuity",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/implement-special-ability/informing-implement.md",
+          "repo_path": "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
           "evidence": "source-text"
         },
         {
@@ -170560,7 +170497,7 @@
         "The Warden",
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/protection/protection.md",
@@ -170698,7 +170635,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/war/warning-sign.md",
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-protection.md"
       ],
-      "notes": "Reconciled against src/content/: 120/121 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 121/121 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Protection",
@@ -170742,10 +170679,8 @@
           "kind": "talent",
           "section": "Ward",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/ward.md",
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/ward.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/ward.md"
         },
         {
           "name": "Buttressing",
@@ -224314,7 +224249,7 @@
         "spheres-of-might",
         "youxia-handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-might/might/spheres/trap.md",
@@ -224373,7 +224308,7 @@
         "src/content/spheres-of-might/might/spheres/trap/talents/warning.md",
         "src/content/legends-of-the-spheres/might/spheres/trap/talents/well-planned-surprise.md"
       ],
-      "notes": "Reconciled against src/content/: 57/60 extracted item(s) ported (2 missing, 1 unverified).",
+      "notes": "Reconciled against src/content/: 60/60 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Trap",
@@ -224390,10 +224325,10 @@
           "kind": "rule",
           "section": "Overview",
           "source_book": "spheres-of-might",
-          "status": "unverified",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-might/might/spheres/trap.md",
           "matched_path": "src/content/spheres-of-might/might/spheres/trap.md",
-          "unmatched_paragraphs": 13
+          "evidence": "page-text"
         },
         {
           "name": "Darts",
@@ -224401,9 +224336,10 @@
           "kind": "rule",
           "section": "Darts",
           "source_book": "spheres-of-might",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-might/might/spheres/trap.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/trap.md",
+          "matched_path": "src/content/spheres-of-might/might/spheres/trap.md",
+          "evidence": "source-text"
         },
         {
           "name": "Snares",
@@ -224411,9 +224347,10 @@
           "kind": "rule",
           "section": "Snares",
           "source_book": "spheres-of-might",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-might/might/spheres/trap.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/trap.md",
+          "matched_path": "src/content/spheres-of-might/might/spheres/trap.md",
+          "evidence": "source-text"
         },
         {
           "name": "Tripwire",
@@ -240075,7 +240012,7 @@
         "src/content/ultimate-spheres-of-power/power/magic-items/weapon/hydrargyrum-hammer.md",
         "src/content/spheres-of-power/power/magic-items/weapon-special-ability/hypochondriac.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/weapon/inferno-blade.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/implement-special-ability/informing-implement.md",
+        "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/weapon-special-ability/injecting.md",
         "src/content/spheres-of-power/power/magic-items/weapon-special-ability/invisible.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/weapon/invisible-gun.md",
@@ -241170,7 +241107,7 @@
           "section": "New Weapon Special Abilities",
           "source_book": "Diamond Spheres: Invention & Ingenuity",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/implement-special-ability/informing-implement.md",
+          "repo_path": "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
           "evidence": "source-text"
         },
         {
@@ -247589,10 +247526,10 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 142,
+      "rules": 78,
       "favored-class": 3,
       "archetype-summary": 190,
-      "role-flavor": 22,
+      "role-flavor": 0,
       "tradition": 20,
       "level-header": 18
     },
@@ -247758,12 +247695,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 45,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** The armiger is formidable in both ranged and melee combat, able to master a variety of weapons."
-          },
-          {
             "line": 270,
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
@@ -247799,12 +247730,6 @@
         "slug": "armorist",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 34,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Armorists are masters of combat who use items, rather than simple brute force, to dominate their ene"
-          },
           {
             "line": 542,
             "kind": "archetype-summary",
@@ -247979,12 +247904,6 @@
         "slug": "blacksmith",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 49,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Blacksmiths support their party by crafting and maintaining potent weapons and armor, and wade into "
-          },
           {
             "line": 277,
             "kind": "archetype-summary",
@@ -248226,12 +248145,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 49,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Commanders are leaders who inspire and coordinate their allies, exhorting them to greater achievemen"
-          },
-          {
             "line": 242,
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
@@ -248260,12 +248173,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
             "excerpt": "The Vanguard leads from the front of a battle rather than the rear and specializes in directly aiding their al"
-          },
-          {
-            "line": 341,
-            "kind": "rules",
-            "section": "Note: Logistic Specialties",
-            "excerpt": "You may notice that some of the logistic specialties have very unusual benefits and effects, and will frequent"
           }
         ]
       },
@@ -248366,27 +248273,9 @@
         ]
       },
       {
-        "slug": "conscript",
-        "category": "class",
-        "paragraphs": [
-          {
-            "line": 39,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Conscripts learn all of their combat training on the battlefield, and typically learn to fill whatev"
-          }
-        ]
-      },
-      {
         "slug": "courser",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 44,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Coursers are survivors at their very core—being both vigilant and resourceful, they provide a carefu"
-          },
           {
             "line": 237,
             "kind": "level-header",
@@ -248514,24 +248403,6 @@
         "category": "sphere",
         "paragraphs": [
           {
-            "line": 279,
-            "kind": "rules",
-            "section": "Ghost Strike Talents > Curse (ghost strike)",
-            "excerpt": "* **Phobia:** The target is cursed with a fear of a concept, chosen by the caster (such as crowds, spiders, ra"
-          },
-          {
-            "line": 283,
-            "kind": "rules",
-            "section": "Ghost Strike Talents > Curse (ghost strike)",
-            "excerpt": "**Addendum: [SM—]** When you afflict a target with a curse, you may have the effects of the curse only apply i"
-          },
-          {
-            "line": 286,
-            "kind": "rules",
-            "section": "Ghost Strike Talents > Curse (ghost strike)",
-            "excerpt": "* **Twisted Fortune:** Whenever the target or their immediate allies roll a d% to determine the outcome of an "
-          },
-          {
             "line": 1104,
             "kind": "archetype-summary",
             "section": "Archetypes Specializing In Death > ]",
@@ -248597,90 +248468,6 @@
         "slug": "divination",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 552,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Divine Chart",
-            "excerpt": "You may spend 2 spell points to divine a location within 1 mile per caster level, granting you vision of the s"
-          },
-          {
-            "line": 555,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Divine Chart",
-            "excerpt": "* If you possess the Divine Allegiance alternate divination, obvious war camps and contingents of troops are a"
-          },
-          {
-            "line": 556,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Divine Chart",
-            "excerpt": "* If you possess the Divine Illusions or Divine Force alternate divinations, the locations of invisible or inc"
-          },
-          {
-            "line": 557,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Divine Chart",
-            "excerpt": "* If you possess the Divine Warp alternate divination, the locations of extraplanar gates, teleportation circl"
-          },
-          {
-            "line": 559,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Divine Chart",
-            "excerpt": "This sphere effect is instantaneous and does not adjust for changes that occur after this effect is cast. When"
-          },
-          {
-            "line": 562,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Lay of the Land",
-            "excerpt": "You may spend 2 spell points to divine the surrounding lands within up to 10 miles per caster level, extending"
-          },
-          {
-            "line": 565,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Lay of the Land",
-            "excerpt": "* If you possess the Divine Elements alternate divination, you may learn 1 additional fact about any element y"
-          },
-          {
-            "line": 566,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Lay of the Land",
-            "excerpt": "* If you possess the Divine Warp alternate divination, when you learn a fact about a nearby supernatural pheno"
-          },
-          {
-            "line": 567,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Lay of the Land",
-            "excerpt": "* If you possess the Divine Weather alternate divination, you may learn 1 additional fact about the weather in"
-          },
-          {
-            "line": 569,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Lay of the Land",
-            "excerpt": "This sphere effect provides facts and information which can pertain to any relevant information about the surr"
-          },
-          {
-            "line": 572,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Pathfinder",
-            "excerpt": "You may spend 2 spell points to divine the shortest, most direct physical route to a prominent and specific de"
-          },
-          {
-            "line": 575,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Pathfinder",
-            "excerpt": "* If you possess the Divine Warp alternate divination, you may designate an extraplanar gate, teleportation ci"
-          },
-          {
-            "line": 577,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Pathfinder",
-            "excerpt": "For 1 day per caster level, the caster gains knowledge of the destination’s general location and the destinati"
-          },
-          {
-            "line": 579,
-            "kind": "rules",
-            "section": "Advanced Divination Talents > Cartographer’s Divinations (divine) > Pathfinder",
-            "excerpt": "**Pathfinder Example:** The caster could not specify a specific cabin or home, but could specify the specific "
-          },
           {
             "line": 942,
             "kind": "archetype-summary",
@@ -248862,12 +248649,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 33,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Elementalists are magical warriors, wielding elemental damage with the same skill and tactical preci"
-          },
-          {
             "line": 185,
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
@@ -248910,12 +248691,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 32,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Eliciters are masters of mind magic, making them powerful negotiators and boons to their allies"
-          },
-          {
             "line": 372,
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
@@ -248945,48 +248720,6 @@
         "slug": "envoy",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 48,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Envoys thrive the most in social situations. Using their ability to form bonds with others, they can"
-          },
-          {
-            "line": 257,
-            "kind": "rules",
-            "section": "Class Features > Envoy Fortes > Forte-Specific Flairs",
-            "excerpt": "An envoy who chooses the authority forte adds the following flairs to those he may select:"
-          },
-          {
-            "line": 296,
-            "kind": "rules",
-            "section": "Class Features > Envoy Fortes > Forte-Specific Flairs",
-            "excerpt": "An envoy who chooses the connection forte adds the following flairs to those he may select:"
-          },
-          {
-            "line": 345,
-            "kind": "rules",
-            "section": "Class Features > Envoy Fortes > Forte-Specific Flairs",
-            "excerpt": "An envoy who chooses the creativity forte adds the following flairs to those he may select:"
-          },
-          {
-            "line": 388,
-            "kind": "rules",
-            "section": "Class Features > Envoy Fortes > Forte-Specific Flairs",
-            "excerpt": "An envoy who chooses the discord forte adds the following flairs to those he may select:"
-          },
-          {
-            "line": 432,
-            "kind": "rules",
-            "section": "Class Features > Envoy Fortes > Forte-Specific Flairs",
-            "excerpt": "An envoy who chooses the inquiry forte adds the following flairs to those he may select:"
-          },
-          {
-            "line": 485,
-            "kind": "rules",
-            "section": "Class Features > Envoy Fortes > Forte-Specific Flairs",
-            "excerpt": "An envoy who chooses the spectacle forte adds the following flairs to those he may select:"
-          },
           {
             "line": 539,
             "kind": "level-header",
@@ -249047,138 +248780,6 @@
         "slug": "faction",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 33,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Operatives of the Faction sphere are adept at running and leading organizations, whether ranking leaders who m"
-          },
-          {
-            "line": 35,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Associated Skill:** Appraise, a Knowledge skill, or a Profession skill, determined by the package you choose"
-          },
-          {
-            "line": 39,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Faction Affiliation:** You are affiliated with an organization or group and possess some control over its as"
-          },
-          {
-            "line": 41,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Over the course of a campaign, you may leave, join, or found a faction (or multiple). You may use your sphere "
-          },
-          {
-            "line": 43,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Your faction usually offers other benefits beyond what you have Faction sphere talents for, but the faction ra"
-          },
-          {
-            "line": 45,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Faction Type:** Whatever your faction, it generally falls into one of the following categories. If a faction"
-          },
-          {
-            "line": 46,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "* **Arcane Faction: Equipment:** Spell foci, material components, texts, wizard spellbooks, alchemical tools o"
-          },
-          {
-            "line": 47,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "* **Martial Faction: Equipment:** Weapons and armor, mounts, training texts, magus spellbooks (Pathfinder Role"
-          },
-          {
-            "line": 48,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "* **Religious Faction: Equipment:** Holy or unholy symbols, weapons and armor of traditional styles, texts and"
-          },
-          {
-            "line": 49,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "* **Skilled Faction: Equipment:** Tools used for the faction’s favored skills such as disguise kits for spies "
-          },
-          {
-            "line": 50,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "* **Wilderness Faction:** **Equipment:** Adventuring and travel gear, work animals, alchemical remedies and to"
-          },
-          {
-            "line": 132,
-            "kind": "role-flavor",
-            "section": "Requisition (Ex) > Retainer Package",
-            "excerpt": "**Role 1 Authorization** deliver local messages, make purchases locally, haggle, and know about the local area"
-          },
-          {
-            "line": 137,
-            "kind": "role-flavor",
-            "section": "Requisition (Ex) > Retainer Package",
-            "excerpt": "**Role 1 Authorization** provide a skilled mundane service such as crafting or consultation (noncombatant); **"
-          },
-          {
-            "line": 138,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Retainer Package",
-            "excerpt": "**Trade Tradition** adroit granting one of Artifice, Herbalism, Performance, Study, or Survivalism plus a bonu"
-          },
-          {
-            "line": 145,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Retainer Package",
-            "excerpt": "Some retainers require additional authorizations for more flexible roles; if you pay for a lesser role but sti"
-          },
-          {
-            "line": 153,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Retainer Package",
-            "excerpt": "**Temporary Retainer Talents:** If you gain a (retainer) talent temporarily, any part of the talent that requi"
-          },
-          {
-            "line": 194,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Retainer Package > Optional Detailed Statistics",
-            "excerpt": "You generally will not need a full stat block for a retainer other than one gained with an exceptional talent,"
-          },
-          {
-            "line": 198,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Retainer Package > Optional Detailed Statistics",
-            "excerpt": "As part of the decision to allow or prohibit these exceptional talents, the GM might only make NPCs from certa"
-          },
-          {
-            "line": 200,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Retainer Package > Optional Detailed Statistics",
-            "excerpt": "**Ability Scores:** A retainer has the ability scores listed for their profession. These statistics assume a h"
-          },
-          {
-            "line": 202,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Retainer Package > Optional Detailed Statistics",
-            "excerpt": "**Ability Score Increase:** Retainers increase their ability scores like other characters, which they usually "
-          },
-          {
-            "line": 247,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Supply Package",
-            "excerpt": "The Faction sphere can grant access to spellcasting. In games using Spheres of Power, these services might be "
-          },
-          {
-            "line": 250,
-            "kind": "rules",
-            "section": "Requisition (Ex) > Supply Package",
-            "excerpt": "* **Religious Factions:** Two spheres associated with the religion’s domains, if any. Otherwise, typically Div"
-          },
           {
             "line": 654,
             "kind": "archetype-summary",
@@ -249288,12 +248889,6 @@
         "category": "feats",
         "paragraphs": [
           {
-            "line": 291,
-            "kind": "rules",
-            "section": "Harmonic Resilience (Revised)",
-            "excerpt": "The following version of Harmonic Resilience was adjusted to accommodate the Tinker sphere."
-          },
-          {
             "line": 440,
             "kind": "rules",
             "section": "Oneiric Assault",
@@ -249366,12 +248961,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 32,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Hedgewitches can fill virtually any role, depending on their selection of spheres and paths."
-          },
-          {
             "line": 896,
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
@@ -249419,12 +249008,6 @@
         "slug": "incanter",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 27,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** An incanter is a master of magical spheres, bending magic to their needs more fully than any other c"
-          },
           {
             "line": 588,
             "kind": "archetype-summary",
@@ -249664,120 +249247,6 @@
             "kind": "rules",
             "section": "Related Talents",
             "excerpt": "* **Boxing:** Extra Trigger, Forceful Smash (Counter), Loopy Blow (Counter), Knuckle Crusher (Counter)"
-          },
-          {
-            "line": 181,
-            "kind": "rules",
-            "section": "Skill Unlocks",
-            "excerpt": "Optionally, a character who reaches 5, 10, 15, or 20 ranks in a skill unlocks various bonuses and abilities un"
-          },
-          {
-            "line": 183,
-            "kind": "rules",
-            "section": "Skill Unlocks",
-            "excerpt": "In this system, characters unlock additional abilities when they attain 5, 10, 15, and 20 ranks in a skill. Th"
-          },
-          {
-            "line": 194,
-            "kind": "rules",
-            "section": "Skill Unlocks > Appraise",
-            "excerpt": "* **5 Ranks:** A successful DC 20 Appraise check reveals whether an item is magical, and a second check (DC = "
-          },
-          {
-            "line": 201,
-            "kind": "rules",
-            "section": "Skill Unlocks > Bluff",
-            "excerpt": "* **5 Ranks:** The penalty to Bluff a creature after a failed check is halved unless you failed by 5 or more."
-          },
-          {
-            "line": 215,
-            "kind": "rules",
-            "section": "Skill Unlocks > Craft",
-            "excerpt": "* **5 Ranks:** When determining your weekly progress, double the result of your Craft check before multiplying"
-          },
-          {
-            "line": 216,
-            "kind": "rules",
-            "section": "Skill Unlocks > Craft",
-            "excerpt": "* **10 Ranks:** You do not ruin any of your raw materials unless you fail a check by 10 or more."
-          },
-          {
-            "line": 217,
-            "kind": "rules",
-            "section": "Skill Unlocks > Craft",
-            "excerpt": "* **15 Ranks:** When you determine your progress, the result of your check is how much work you complete each "
-          },
-          {
-            "line": 218,
-            "kind": "rules",
-            "section": "Skill Unlocks > Craft",
-            "excerpt": "* **20 Ranks:** You can craft magic armor, magic weapons, magic rings, and wondrous items that fall under your"
-          },
-          {
-            "line": 224,
-            "kind": "rules",
-            "section": "Skill Unlocks > Diplomacy",
-            "excerpt": "* **15 Ranks:** You can attempt to adjust a creature’s attitude in 1 round with no penalty. If you take 1 minu"
-          },
-          {
-            "line": 225,
-            "kind": "rules",
-            "section": "Skill Unlocks > Diplomacy",
-            "excerpt": "* **20 Ranks:** You can attempt to adjust a creature’s attitude in 1 round with no penalty. If you take 1 minu"
-          },
-          {
-            "line": 230,
-            "kind": "rules",
-            "section": "Skill Unlocks > Disable Device",
-            "excerpt": "* **10 Ranks:** You can disarm magical traps at a –10 penalty even if you lack the trapfinding ability. If you"
-          },
-          {
-            "line": 232,
-            "kind": "rules",
-            "section": "Skill Unlocks > Disable Device",
-            "excerpt": "* **20 Ranks:** You halve the penalties for performing a quick disarm as described in the 5 Ranks entry. If yo"
-          },
-          {
-            "line": 259,
-            "kind": "rules",
-            "section": "Skill Unlocks > Handle Animal",
-            "excerpt": "* **15 Ranks:** You can train an animal to understand your speech (as speak with animals) with 1 week of effor"
-          },
-          {
-            "line": 260,
-            "kind": "rules",
-            "section": "Skill Unlocks > Handle Animal",
-            "excerpt": "* **20 Ranks:** You can make your speech understandable to any animal for 24 hours with a successful DC 30 Han"
-          },
-          {
-            "line": 285,
-            "kind": "rules",
-            "section": "Skill Unlocks > Perception",
-            "excerpt": "* **5 Ranks:** You remain alert to sounds even in your sleep, and the normal DC increase to Perception checks "
-          },
-          {
-            "line": 287,
-            "kind": "rules",
-            "section": "Skill Unlocks > Perception",
-            "excerpt": "* **15 Ranks:** You remain alert to sounds even in your sleep, and the normal DC increase to Perception checks"
-          },
-          {
-            "line": 301,
-            "kind": "rules",
-            "section": "Skill Unlocks > Profession",
-            "excerpt": "* **15 Ranks:** You can attempt checks to earn income once per day instead of once per week."
-          },
-          {
-            "line": 302,
-            "kind": "rules",
-            "section": "Skill Unlocks > Profession",
-            "excerpt": "* **20 Ranks:** When attempting Profession checks, you can choose to roll once instead of twice. If you do and"
-          },
-          {
-            "line": 335,
-            "kind": "rules",
-            "section": "Skill Unlocks > Stealth",
-            "excerpt": "* **10 Ranks:** Stealth check penalties for moving quickly are halved, including the ability unlocked at 5 ran"
           }
         ]
       },
@@ -249878,18 +249347,6 @@
         ]
       },
       {
-        "slug": "professional",
-        "category": "class",
-        "paragraphs": [
-          {
-            "line": 48,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** The multiple methods and many skills that professionals cultivate allow them to contribute in many d"
-          }
-        ]
-      },
-      {
         "slug": "protection",
         "category": "sphere",
         "paragraphs": [
@@ -249956,27 +249413,9 @@
         ]
       },
       {
-        "slug": "sage",
-        "category": "class",
-        "paragraphs": [
-          {
-            "line": 37,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** A sage can use his ki abilities to attack from afar, enhance an ally’s physical abilities, manipulat"
-          }
-        ]
-      },
-      {
         "slug": "scholar",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 53,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Scholars support their allies in combat by targeting enemy weaknesses and using powerful alchemical "
-          },
           {
             "line": 399,
             "kind": "archetype-summary",
@@ -250001,12 +249440,6 @@
         "slug": "sentinel",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 39,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** A sentinel stands in the thick of battle, absorbing punishment and defending those weaker than herse"
-          },
           {
             "line": 159,
             "kind": "archetype-summary",
@@ -250055,12 +249488,6 @@
         "slug": "shifter",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 35,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** Shifters are experts at infiltration and combat, using their powers to assume many shapes to fit wha"
-          },
           {
             "line": 462,
             "kind": "archetype-summary",
@@ -250152,12 +249579,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 49,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** A striker is meant to stay in the front lines, gaining tension to tear through her foes with devasta"
-          },
-          {
             "line": 333,
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
@@ -250236,12 +249657,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 33,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** A symbiat’s abilities make them masters of defence and can push both themselves and their teammates "
-          },
-          {
             "line": 256,
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
@@ -250259,12 +249674,6 @@
         "slug": "technician",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 43,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** The technician is a support class that aids his allies through tricks, traps, and machines. While th"
-          },
           {
             "line": 991,
             "kind": "archetype-summary",
@@ -250439,12 +249848,6 @@
         "slug": "troubadour",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 40,
-            "kind": "role-flavor",
-            "section": "",
-            "excerpt": "**Role:** The troubadour is a man of many faces and is able to take on nearly any role. Depending on the part "
-          },
           {
             "line": 598,
             "kind": "archetype-summary",
