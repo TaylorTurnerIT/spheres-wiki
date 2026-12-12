@@ -264,6 +264,7 @@ describe("FCB article parsing", () => {
       "### Orc\n\n**Warden:**\n__Elf:__ +2.",
       /blank line/,
     ],
+    ["a heading with no space", "### Orc\n\n###Elf", /space after/],
     ["a label with no bonus", "### Orc\n\n**Warden:**", /no bonus/],
     [
       "a bonus joined to the introduction",

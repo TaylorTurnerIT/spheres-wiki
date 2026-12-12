@@ -29,6 +29,8 @@ const ANY_RACE = "Any race";
 const LEAD_IN_RE = /can (?:also )?choose (?:from )?the following:$/;
 const ANY_RACE_RE = /\bof any race can\b/;
 const NAMED_RACE_RE = /^(.+?) can also choose/;
+/** `###Elf` is no heading, so it would join the bonuses of the race above. */
+const UNSPACED_HEADING_RE = /(?:^|\n)\s*#/;
 const NOTE_RE = /^(?:Wiki )?Note:/;
 const BOLD_LINE_RE = /\n\s*(?:\*\*|__)/;
 /** Heading levels that group races in a many-class article. */
@@ -149,6 +151,9 @@ function readParagraph(state: ParseState, node: MdNode): void {
   }
   const { start, end } = offsets(node);
   const bonus = slice(state, start, end);
+  if (UNSPACED_HEADING_RE.test(bonus)) {
+    throw new Error(`Put a space after the "#" of a heading: "${bonus}"`);
+  }
   if (BOLD_LINE_RE.test(bonus)) {
     throw new Error(`Put a blank line between FCB lines: "${bonus}"`);
   }
