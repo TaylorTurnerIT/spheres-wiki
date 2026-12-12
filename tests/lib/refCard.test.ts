@@ -57,8 +57,8 @@ describe("home Quick Reference cards", () => {
     expect(css).toContain("container: ref-card / inline-size");
 
     const baseIconRule = css.match(/\n\.si\s*\{([^}]*)\}/)?.[1] ?? "";
-    expect(baseIconRule).toContain("width: 32px;");
-    expect(baseIconRule).toContain("height: 32px;");
+    expect(baseIconRule).toMatch(/(?<![-\w])width:\s*32px;/);
+    expect(baseIconRule).toMatch(/(?<![-\w])height:\s*32px;/);
 
     const desktopMatch = css.match(
       /@container ref-card \(max-width:\s*311px\)\s*\{([\s\S]*?)\n\}/,
@@ -71,7 +71,7 @@ describe("home Quick Reference cards", () => {
     );
     expect(narrowMatch).not.toBeNull();
     const iconMatch = narrowMatch?.[1].match(
-      /\.sphere-cols\s+\.si\s*\{[^}]*width:\s*(\d+)px;\s*height:\s*(\d+)px;/,
+      /\.sphere-cols\s+\.si\s*\{[^}]*(?<![-\w])width:\s*(\d+)px;\s*(?<![-\w])height:\s*(\d+)px;/,
     );
     expect(iconMatch).not.toBeNull();
     expect(Number(iconMatch?.[1])).toBe(28);

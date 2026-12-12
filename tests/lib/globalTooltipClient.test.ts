@@ -183,7 +183,51 @@ describe("globalTooltipClient", () => {
     expect(isOpen()).toBe(true);
   });
 
-  it("keeps standalone .info-tooltip dismissed after focusout while hovered, and leaves .pref-segmented untouched", () => {
+  it("keeps a dismissed portal trigger suppressed across hovering another trigger or refocusing while hovered", () => {
+    const dds = byId("dds-link");
+    const drs = byId("drs-link");
+
+    // Focus A -> Escape -> hover B -> leave B -> A stays dismissed.
+    dds.focus();
+    focusIn(dds);
+    pressEscape();
+    expect(isOpen()).toBe(false);
+
+    mouseOver(drs);
+    expect(isOpen()).toBe(true);
+    expect(tooltipDesc()).toBe("Newer DRS server");
+
+    mouseOut(drs, document.body);
+    vi.advanceTimersByTime(100);
+    expect(isOpen()).toBe(false);
+
+    // Clear A by blurring, then hover + focus A -> Escape -> blur -> refocus while hovered.
+    dds.blur();
+    focusOut(dds, document.body);
+
+    mouseOver(dds);
+    dds.focus();
+    focusIn(dds);
+    expect(isOpen()).toBe(true);
+
+    pressEscape();
+    expect(isOpen()).toBe(false);
+
+    dds.blur();
+    focusOut(dds, document.body);
+    dds.focus();
+    focusIn(dds);
+    expect(isOpen()).toBe(false);
+
+    // Once both focus and hover leave A, re-entering opens again.
+    dds.blur();
+    focusOut(dds, document.body);
+    mouseOut(dds, document.body);
+    mouseOver(dds);
+    expect(isOpen()).toBe(true);
+  });
+
+  it("keeps standalone .info-tooltip dismissed after focusout and refocus while hovered, and leaves .pref-segmented untouched", () => {
     const info = byId("standalone-info");
     const prefInfo = byId("pref-info");
 
@@ -197,7 +241,17 @@ describe("globalTooltipClient", () => {
     focusOut(info, document.body);
     expect(info.dataset.tooltipDismissed).toBe("true");
 
+    // Tabbing back while pointer still hovers must keep it dismissed.
+    info.focus();
+    focusIn(info);
+    expect(info.dataset.tooltipDismissed).toBe("true");
+
+    // Leaving with pointer while focused keeps it dismissed until focus also leaves.
     mouseOut(info, document.body);
+    expect(info.dataset.tooltipDismissed).toBe("true");
+
+    info.blur();
+    focusOut(info, document.body);
     expect(info.dataset.tooltipDismissed).toBeUndefined();
 
     prefInfo.focus();
@@ -244,28 +298,38 @@ describe("globalTooltipClient", () => {
     expect(badge.getAttribute("aria-describedby")).toBeNull();
   });
 
-  it("clears timers, dynamic aria-describedby, and listeners on astro:before-swap and cleanup", () => {
+  it("clears timers, animation frames, dynamic aria-describedby, and listeners on astro:before-swap and cleanup", () => {
     const badge = byId("tag-badge");
     const dds = byId("dds-link");
+    const cancelRafSpy = vi.spyOn(globalThis, "cancelAnimationFrame");
 
-    mouseOver(badge);
-    expect(badge.getAttribute("aria-describedby")).toBe("global-tag-tooltip");
-    mouseOut(badge, document.body);
+    try {
+      mouseOver(badge);
+      expect(badge.getAttribute("aria-describedby")).toBe("global-tag-tooltip");
+      mouseOut(badge, document.body);
+      expect(vi.getTimerCount()).toBeGreaterThan(0);
 
-    document.dispatchEvent(new Event("astro:before-swap"));
-    expect(badge.getAttribute("aria-describedby")).toBeNull();
-    expect(isOpen()).toBe(false);
+      document.dispatchEvent(new Event("astro:before-swap"));
+      expect(vi.getTimerCount()).toBe(0);
+      expect(cancelRafSpy).toHaveBeenCalled();
+      expect(badge.getAttribute("aria-describedby")).toBeNull();
+      expect(isOpen()).toBe(false);
 
-    document.dispatchEvent(new Event("astro:page-load"));
-    mouseOver(dds);
-    expect(isOpen()).toBe(true);
+      document.dispatchEvent(new Event("astro:page-load"));
+      mouseOver(dds);
+      expect(isOpen()).toBe(true);
 
-    cleanup?.();
-    cleanup = null;
-    expect(isOpen()).toBe(false);
+      cleanup?.();
+      cleanup = null;
+      expect(isOpen()).toBe(false);
 
-    mouseOver(dds);
-    expect(isOpen()).toBe(false);
+      // Re-dispatching astro:page-load after cleanup must not re-attach refs or listeners.
+      document.dispatchEvent(new Event("astro:page-load"));
+      mouseOver(dds);
+      expect(isOpen()).toBe(false);
+    } finally {
+      cancelRafSpy.mockRestore();
+    }
   });
 
   it("uses the Popover API path when showPopover/hidePopover are supported", () => {

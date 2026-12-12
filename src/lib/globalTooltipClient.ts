@@ -26,7 +26,7 @@ interface TooltipState {
   hoveredWrapper: Element | null;
   isPointerOnTooltip: boolean;
   focusedWrapper: Element | null;
-  dismissedWrapper: Element | null;
+  dismissedTriggers: Set<Element>;
   dynamicDescribedWrapper: Element | null;
   hoveredStandaloneInfo: HTMLElement | null;
   positionFrame: number;
@@ -44,7 +44,7 @@ function createState(): TooltipState {
     hoveredWrapper: null,
     isPointerOnTooltip: false,
     focusedWrapper: null,
-    dismissedWrapper: null,
+    dismissedTriggers: new Set(),
     dynamicDescribedWrapper: null,
     hoveredStandaloneInfo: null,
     positionFrame: 0,
@@ -100,7 +100,7 @@ function resetTransientState(state: TooltipState): void {
   state.hoveredWrapper = null;
   state.isPointerOnTooltip = false;
   state.focusedWrapper = null;
-  state.dismissedWrapper = null;
+  state.dismissedTriggers.clear();
   state.hoveredStandaloneInfo = null;
 }
 
@@ -221,7 +221,7 @@ function scheduleClose(state: TooltipState): void {
     state.closeTimer = null;
     if (state.hoveredWrapper || state.isPointerOnTooltip) return;
     const focused = state.focusedWrapper;
-    if (focused?.isConnected && focused !== state.dismissedWrapper) {
+    if (focused?.isConnected && !state.dismissedTriggers.has(focused)) {
       if (state.activeWrapper !== focused) showAt(state, focused);
       return;
     }
@@ -240,8 +240,11 @@ function clearDismissedIfUnfocused(
   state: TooltipState,
   trigger: Element,
 ): void {
-  if (state.dismissedWrapper === trigger && state.focusedWrapper !== trigger) {
-    state.dismissedWrapper = null;
+  if (
+    state.focusedWrapper !== trigger &&
+    !isNodeInside(trigger, document.activeElement)
+  ) {
+    state.dismissedTriggers.delete(trigger);
   }
 }
 
@@ -249,22 +252,15 @@ function clearDismissedIfUnhovered(
   state: TooltipState,
   trigger: Element,
 ): void {
-  if (
-    state.dismissedWrapper === trigger &&
-    state.hoveredWrapper !== trigger &&
-    !isHovered(trigger)
-  ) {
-    state.dismissedWrapper = null;
+  if (state.hoveredWrapper !== trigger && !isHovered(trigger)) {
+    state.dismissedTriggers.delete(trigger);
   }
 }
 
 function enterHoveredTrigger(state: TooltipState, w: Element): void {
   state.isPointerOnTooltip = false;
   state.hoveredWrapper = w;
-  if (state.dismissedWrapper && w !== state.dismissedWrapper) {
-    state.dismissedWrapper = null;
-  }
-  if (w === state.dismissedWrapper) return;
+  if (state.dismissedTriggers.has(w)) return;
   cancelCloseTimer(state);
   if (w !== state.activeWrapper) showAt(state, w);
 }
@@ -400,14 +396,15 @@ function dismissPortalOnEscape(state: TooltipState): void {
   if (!state.activeWrapper && !state.hoveredWrapper && !state.focusedWrapper) {
     return;
   }
-  const activeStillEngaged =
+  if (
     state.activeWrapper &&
     (state.activeWrapper === state.hoveredWrapper ||
       state.activeWrapper === state.focusedWrapper)
-      ? state.activeWrapper
-      : null;
-  state.dismissedWrapper =
-    activeStillEngaged ?? state.hoveredWrapper ?? state.focusedWrapper;
+  ) {
+    state.dismissedTriggers.add(state.activeWrapper);
+  }
+  if (state.hoveredWrapper) state.dismissedTriggers.add(state.hoveredWrapper);
+  if (state.focusedWrapper) state.dismissedTriggers.add(state.focusedWrapper);
   state.isPointerOnTooltip = false;
   closeTooltip(state);
 }
@@ -498,22 +495,14 @@ export function initGlobalTooltipRuntime(): TooltipRuntimeHandle {
   document.addEventListener(
     "focusin",
     (e) => {
-      const info = findStandaloneInfo(e.target);
-      if (info) delete info.dataset.tooltipDismissed;
-      if (e.target instanceof Node && state.tooltip?.contains(e.target)) {
+      if (isNodeInside(state.tooltip, e.target)) {
         cancelCloseTimer(state);
         return;
       }
       const w = findTrigger(e.target);
       if (!w) return;
-      const wasFocused = state.focusedWrapper === w;
       state.focusedWrapper = w;
-      if (
-        state.dismissedWrapper &&
-        (w !== state.dismissedWrapper || !wasFocused)
-      ) {
-        state.dismissedWrapper = null;
-      }
+      if (state.dismissedTriggers.has(w)) return;
       cancelCloseTimer(state);
       showAt(state, w);
     },
