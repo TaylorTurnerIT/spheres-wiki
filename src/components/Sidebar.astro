@@ -10,6 +10,10 @@ const spherecasterGuide = SYSTEMS.power.guides.find(
   (guide) => guide.href === '/power/how-to-build-spherecaster/',
 );
 const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : [];
+const DDS_DISCORD_DESC =
+  "Official DDS server — rules questions, announcements, community discussion";
+const DRS_DISCORD_DESC =
+  "Newer server run by the official successors to Drop Dead Studios — worth joining both";
 ---
 <aside
   class="sidebar"
@@ -26,9 +30,10 @@ const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : 
           href={url("/contact/")}
           class="pub-btn"
           data-astro-prefetch="hover"
-          data-tooltip="Official DDS server — rules questions, announcements, community discussion"
+          data-tooltip={DDS_DISCORD_DESC}
+          aria-describedby="sidebar-discord-dds-desc"
         >
-          <Image src={ddsLogo} alt="Drop Dead Studios" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
+          <Image src={ddsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
           <div class="pub-info">
             <span class="pub-name">Drop Dead Studios</span>
           </div>
@@ -37,13 +42,16 @@ const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : 
           href={url("/contact/")}
           class="pub-btn"
           data-astro-prefetch="hover"
-          data-tooltip="Newer server run by the official successors to Drop Dead Studios — worth joining both"
+          data-tooltip={DRS_DISCORD_DESC}
+          aria-describedby="sidebar-discord-drs-desc"
         >
-          <Image src={drsLogo} alt="Diamond Recreational Studios" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
+          <Image src={drsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
           <div class="pub-info">
             <span class="pub-name">Diamond Recreational Studios</span>
           </div>
         </a>
+        <span id="sidebar-discord-dds-desc" class="sr-only">{DDS_DISCORD_DESC}</span>
+        <span id="sidebar-discord-drs-desc" class="sr-only">{DRS_DISCORD_DESC}</span>
       </div>
     </div>
 

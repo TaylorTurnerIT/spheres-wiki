@@ -2735,7 +2735,13 @@ a.talent-tag:hover {
   transform: translateY(-4px) scale(0.95);
   transform-origin: var(--tt-arrow-x, 50%) 0%;
 }
-#global-tag-tooltip:popover-open,
+#global-tag-tooltip:popover-open {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+/* Fallback for browsers without popover API (kept separate so unknown :popover-open does not invalidate .is-visible) */
 #global-tag-tooltip.is-visible {
   display: flex;
   opacity: 1;

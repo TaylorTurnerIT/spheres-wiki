@@ -295,6 +295,10 @@ const allHeaders: string[] = [
   ...(classTable?.extraHeaders || []),
 ];
 
+const BONUS_TALENTS_DESC =
+  "All characters gain two bonus magic talents the first time they gain a level in a class with the casting class feature, regardless of which class is chosen.";
+const CAM_DESC = "Casting Ability Modifier";
+
 interface TableRow { cells: string[]; level: number; }
 const tableRows: TableRow[] = [];
 for (let lvl = 1; lvl <= maxLevel; lvl++) {
@@ -315,13 +319,13 @@ for (let lvl = 1; lvl <= maxLevel; lvl++) {
 
   const rawMt = computeMagicTalents(lvl, cls.casterTier!);
   const mtDisplay = lvl === 1
-    ? `${rawMt - 2} <span class="tt" tabindex="0" data-tooltip="All characters gain two bonus magic talents the first time they gain a level in a class with the casting class feature, regardless of which class is chosen.">(+2)</span>`
+    ? `${rawMt - 2} <span class="tt" tabindex="0" data-tooltip="${BONUS_TALENTS_DESC}" aria-describedby="class-table-bonus-talents-desc">(+2)</span>`
     : String(rawMt - 2);
 
   const castingCells = hasCasting ? [
     String(computeCasterLevel(lvl, cls.casterTier!)),
     mtDisplay,
-    `${lvl} + <span class="tt" tabindex="0" data-tooltip="Casting Ability Modifier">CAM</span>`,
+    `${lvl} + <span class="tt" tabindex="0" data-tooltip="${CAM_DESC}" aria-describedby="class-table-cam-desc">CAM</span>`,
   ] : [];
 
   tableRows.push({
@@ -415,7 +419,15 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
       <ClassInfoBlock cls={cls} />
 
       {tableRows.length > 0 && (
-        <ClassProgressionTable clsName={cls.name} allHeaders={allHeaders} tableRows={tableRows} />
+        <>
+          <ClassProgressionTable clsName={cls.name} allHeaders={allHeaders} tableRows={tableRows} />
+          {hasCasting && (
+            <>
+              <span id="class-table-bonus-talents-desc" class="sr-only">{BONUS_TALENTS_DESC}</span>
+              <span id="class-table-cam-desc" class="sr-only">{CAM_DESC}</span>
+            </>
+          )}
+        </>
       )}
 
       {featureRendered.map(({ feature, Content, traits, sourceBookTitle }) => (
