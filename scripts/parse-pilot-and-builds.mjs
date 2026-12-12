@@ -857,7 +857,13 @@ function compareExpectedIdSet(label, actualIds, expectedIds, errors) {
 
 function groupIdsByKind(files, errors) {
   const byKind = new Map();
+  const seenOutputPaths = new Set();
   for (const file of files) {
+    if (seenOutputPaths.has(file.relPath)) {
+      errors.push(`Duplicate planned output path: ${file.relPath}`);
+    } else {
+      seenOutputPaths.add(file.relPath);
+    }
     errors.push(...validateSingleFile(file));
     const list = byKind.get(file.kind) ?? [];
     list.push(file.id);
