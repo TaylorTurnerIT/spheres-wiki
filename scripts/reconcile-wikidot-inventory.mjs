@@ -1497,7 +1497,7 @@ function buildUpdatedMeta(prevMeta, totalFiles) {
     ...prevMeta,
     generated_at: "2026-12-12T00:00:00Z",
     repo_branch: "parity/inventory-audit",
-    repo_base_commit: "0f494a4bf",
+    repo_base_commit: "4c23775df",
     repo_base_ref: "origin/main",
     repo_content_files_total: totalFiles,
     merged_prs_included: [
