@@ -1,0 +1,321 @@
+/**
+ * Apply source-text evidence to inventory items. Evidence is only read from the
+ * files of the same page or owner, plus entries that share the item's name.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { parse as parseYaml } from "yaml";
+import { STAGED_SYSTEMS } from "../../src/lib/inferFromPath.ts";
+import { editionKey, findEditionGaps } from "./inventory-editions.mjs";
+import {
+  ALTERNATE_VERSION_TABS,
+  alternateVersionText,
+  findSourceBlocks,
+  itemNameKeys,
+  normalizeText,
+  PRESENT_COVERAGE,
+  parseSourcePage,
+  textCoverage,
+  toEvidenceDocument,
+  weighEvidence,
+} from "./inventory-evidence.mjs";
+import { buildWordRunSet, findTextGaps } from "./inventory-text-gaps.mjs";
+
+const TEXT_EVIDENCE = "source-text";
+const TRADITION_EVIDENCE = "structured-tradition";
+
+const PARENT_OWNED_TYPES = new Set([
+  "class-feature",
+  "class-trait",
+  "archetype-feature",
+]);
+const PAGE_LEVEL_TYPES = new Set(["article", "sphere", "class", "archetype"]);
+const SKIPPED_STATUSES = new Set(["meta", "out-of-scope"]);
+
+function compactSlug(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+/** Compare names without apostrophes, hyphens, or spaces. */
+function compactKey(value) {
+  return String(value).replace(/[^a-z0-9]+/g, "");
+}
+
+function push(map, key, value) {
+  if (!key) return;
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
+}
+
+/** `Attendant (Weapon)` is also the source's `Attendant`. */
+function unsuffixedItemName(record) {
+  if (record.type !== "magic-item") return null;
+  return record.nameSlug.replace(/-(?:armor|weapon|implement|shield)$/, "");
+}
+
+function indexNames(maps, record) {
+  if (PARENT_OWNED_TYPES.has(record.type)) return;
+  const names = [
+    record.nameSlug,
+    record.id,
+    unsuffixedItemName(record),
+    ...record.headings,
+  ].filter(Boolean);
+  for (const name of new Set(names.map(compactKey))) {
+    push(maps.named, name, record);
+  }
+}
+
+function indexContextRecords(records) {
+  const maps = { owned: new Map(), sphere: new Map(), named: new Map() };
+  for (const record of records) {
+    if (STAGED_SYSTEMS.has(record.system)) continue;
+    push(maps.owned, record.className, record.relRepo);
+    push(maps.owned, record.archetypeId, record.relRepo);
+    // `agent-fcbs` holds the favored class bonuses of the `agent` page.
+    if (record.id.endsWith("-fcbs")) {
+      push(maps.owned, record.id.slice(0, -"-fcbs".length), record.relRepo);
+    }
+    push(maps.sphere, record.sphere, record.relRepo);
+    indexNames(maps, record);
+  }
+  return maps;
+}
+
+/** A class page slug may carry a `-class` suffix that its content id lacks. */
+export function ownerSlugs(slug) {
+  const base = slug.replace(/-class$/, "");
+  return [...new Set([slug, base])];
+}
+
+/** Source paragraphs of one page that are in no content file. */
+export function pageTextGaps(page, context) {
+  return findTextGaps(context.readSource(page.file), context.wordRuns());
+}
+
+/** Every word run of every content file, built on first use. */
+function lazyWordRuns(index, readDocument) {
+  let runs = null;
+  return () => {
+    runs ??= buildWordRunSet(
+      [...index.byRelRepo.keys()].map((relRepo) => readDocument(relRepo).words),
+    );
+    return runs;
+  };
+}
+
+/** The names each book has an entry for. */
+function bookNames(records) {
+  const byBook = new Map();
+  for (const record of records) {
+    const names = byBook.get(record.bookSlug) ?? new Set();
+    names.add(editionKey(record.id)).add(editionKey(record.nameSlug));
+    byBook.set(record.bookSlug, names);
+  }
+  return byBook;
+}
+
+function bookTitles(slugs, repoRoot) {
+  const byTitle = new Map();
+  for (const slug of slugs) {
+    const file = path.join(repoRoot, "src/content", slug, "_book.yaml");
+    if (!fs.existsSync(file)) continue;
+    const { title } = parseYaml(fs.readFileSync(file, "utf8")) ?? {};
+    if (title) byTitle.set(normalizeText(title), slug);
+  }
+  return byTitle;
+}
+
+/** Names on one page that only another book edition of the page holds. */
+export function pageEditionGaps(page, context) {
+  return findEditionGaps(
+    context.readSource(page.file),
+    context.bookByTitle,
+    context.namesByBook,
+  );
+}
+
+/** Read archive pages and repo files once, for one reconciliation run. */
+export function createEvidenceContext(index, { repoRoot, archiveDir }) {
+  const documents = new Map();
+  const readDocument = (relRepo) => {
+    if (!documents.has(relRepo)) {
+      const text = fs.readFileSync(path.join(repoRoot, relRepo), "utf8");
+      documents.set(relRepo, toEvidenceDocument(relRepo, text));
+    }
+    return documents.get(relRepo);
+  };
+  const readSource = (file) =>
+    fs.readFileSync(path.join(archiveDir, file), "utf8");
+  const namesByBook = bookNames(index.byRelRepo.values());
+  return {
+    index,
+    maps: indexContextRecords(index.byRelRepo.values()),
+    readDocument,
+    readSource,
+    wordRuns: lazyWordRuns(index, readDocument),
+    namesByBook,
+    bookByTitle: bookTitles(namesByBook.keys(), repoRoot),
+  };
+}
+
+function pageOwners(page, repoPaths, index) {
+  const owners = new Set(ownerSlugs(page.slug));
+  for (const relRepo of repoPaths) {
+    const record = index.byRelRepo.get(relRepo);
+    if (record?.type === "class" || record?.type === "archetype") {
+      owners.add(record.id);
+    }
+  }
+  for (const owner of [...owners]) {
+    owners.add(`${owner}-alternate-class-features`);
+    // A ported alternate version has its own archetype, e.g. `-gleam-of-eternity`.
+    for (const tab of ALTERNATE_VERSION_TABS) {
+      owners.add(`${owner}-${compactSlug(tab)}`);
+    }
+  }
+  return owners;
+}
+
+function pageDocuments(page, repoPaths, context) {
+  const paths = new Set(repoPaths);
+  for (const owner of pageOwners(page, repoPaths, context.index)) {
+    for (const relRepo of context.maps.owned.get(owner) ?? []) {
+      paths.add(relRepo);
+    }
+  }
+  if (page.category === "sphere") {
+    for (const relRepo of context.maps.sphere.get(page.slug) ?? []) {
+      paths.add(relRepo);
+    }
+  }
+  // Sorted, so that a tie between two files resolves the same way on each run.
+  return [...paths]
+    .sort()
+    .filter((relRepo) => context.index.byRelRepo.has(relRepo))
+    .map(context.readDocument);
+}
+
+function namedRecords(item, context) {
+  return itemNameKeys(item).flatMap(
+    (key) => context.maps.named.get(compactKey(key)) ?? [],
+  );
+}
+
+/** A casting tradition is ported as structured frontmatter, not as prose. */
+function structuredTradition(item, docs, context) {
+  if (!/tradition/i.test(item.section ?? "")) return null;
+  const books = new Set(
+    docs.map((doc) => context.index.byRelRepo.get(doc.relRepo)?.bookSlug),
+  );
+  const record = namedRecords(item, context).find(
+    (candidate) =>
+      candidate.type === "tradition" && books.has(candidate.bookSlug),
+  );
+  if (!record) return null;
+  return {
+    verdict: "present",
+    relRepo: record.relRepo,
+    evidence: TRADITION_EVIDENCE,
+  };
+}
+
+function weighItem(item, parsed, docs, context) {
+  const blocks = findSourceBlocks(parsed, item);
+  const local = {
+    ...weighEvidence(blocks, docs),
+    evidence: TEXT_EVIDENCE,
+  };
+  if (local.verdict === "present" || local.verdict === "unlocated") {
+    return local;
+  }
+  const elsewhere = weighEvidence(
+    blocks,
+    namedRecords(item, context).map((record) =>
+      context.readDocument(record.relRepo),
+    ),
+  );
+  if (elsewhere.verdict === "present") {
+    return { ...elsewhere, evidence: TEXT_EVIDENCE };
+  }
+  return structuredTradition(item, docs, context) ?? local;
+}
+
+/**
+ * True when a name match points at a whole page rather than at the item's own
+ * entry. Such a match says nothing about whether the item's text was ported.
+ */
+function isPageLevelMatch(page, item, context) {
+  const record = context.index.byRelRepo.get(item.repo_path);
+  if (!record || !PAGE_LEVEL_TYPES.has(record.type)) return false;
+  const id = compactKey(item.id);
+  return (
+    compactKey(record.id) !== id ||
+    !ownerSlugs(page.slug).some((slug) => compactKey(slug) === id)
+  );
+}
+
+function needsEvidence(page, item, context) {
+  if (SKIPPED_STATUSES.has(item.status)) return false;
+  return item.status !== "ported" || isPageLevelMatch(page, item, context);
+}
+
+function markPorted(item, result) {
+  item.status = "ported";
+  item.repo_path = result.relRepo;
+  item.evidence = result.evidence;
+}
+
+/**
+ * The item that stands for the whole page. It is ported when the page has its
+ * own entry and none of the page's rules paragraphs is missing.
+ */
+function wholePageVerdict(page, item, repoPaths, context) {
+  const slugs = ownerSlugs(page.slug).map(compactKey);
+  if (!slugs.includes(compactKey(item.id))) return null;
+  const entry = repoPaths.find((relRepo) => {
+    const record = context.index.byRelRepo.get(relRepo);
+    return record && slugs.includes(compactKey(record.id));
+  });
+  const gaps = entry ? pageTextGaps(page, context) : [];
+  if (!entry || gaps.some((gap) => gap.kind === "rules")) return null;
+  return { verdict: "present", relRepo: entry, evidence: TEXT_EVIDENCE };
+}
+
+function applyVerdict(item, result) {
+  if (result.verdict === "present") return markPorted(item, result);
+  if (result.verdict === "unlocated") return undefined;
+  const partial = result.verdict === "partial";
+  item.status = partial ? "partial" : "missing";
+  item.repo_path = partial ? result.relRepo : null;
+  if (partial) item.evidence = result.evidence;
+  else delete item.evidence;
+  return undefined;
+}
+
+/** Re-decide every open or page-level item of one page from its source text. */
+export function applySourceEvidence(page, repoPaths, context) {
+  const open = (page.items ?? []).filter((item) =>
+    needsEvidence(page, item, context),
+  );
+  if (open.length === 0) return;
+  const parsed = parseSourcePage(context.readSource(page.file));
+  const docs = pageDocuments(page, repoPaths, context);
+  for (const item of open) {
+    const result =
+      wholePageVerdict(page, item, repoPaths, context) ??
+      weighItem(item, parsed, docs, context);
+    applyVerdict(item, result);
+  }
+}
+
+/** Alternate book versions on a page whose text is not in the page's files. */
+export function missingAlternateVersions(page, repoPaths, context) {
+  const versions = alternateVersionText(context.readSource(page.file));
+  if (versions.length === 0) return [];
+  const docs = pageDocuments(page, repoPaths, context);
+  return versions
+    .map(({ tab, words }) => ({ tab, coverage: textCoverage(words, docs) }))
+    .filter((version) => version.coverage < PRESENT_COVERAGE);
+}

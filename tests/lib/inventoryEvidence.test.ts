@@ -1,0 +1,240 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  findEditionGaps,
+  markOtherEditions,
+} from "../../scripts/lib/inventory-editions.mjs";
+import {
+  alternateVersionText,
+  findSourceBlocks,
+  normalizeText,
+  parseSourcePage,
+  titleKeys,
+  toEvidenceDocument,
+  weighEvidence,
+} from "../../scripts/lib/inventory-evidence.mjs";
+import {
+  buildWordRunSet,
+  findTextGaps,
+} from "../../scripts/lib/inventory-text-gaps.mjs";
+import { reconcileInventoryData } from "../../scripts/reconcile-wikidot-inventory.mjs";
+
+const RAGE =
+  "You gain a surge of fury that grants a bonus to attack rolls for one round per level.";
+const CALM =
+  "You settle your mind and ignore the first fear effect that targets you each day.";
+
+function doc(text: string) {
+  return toEvidenceDocument("src/content/book/a.md", text);
+}
+
+function verdict(
+  source: string,
+  item: { name: string; section?: string },
+  repo: string,
+) {
+  const blocks = findSourceBlocks(parseSourcePage(source), item);
+  return weighEvidence(blocks, [doc(repo)]).verdict;
+}
+
+describe("inventory text evidence", () => {
+  it("normalizes wiki and markdown markup to the same words", () => {
+    expect(normalizeText("The [[[fate|Fate]]] **sphere**^^UE^^ [SM—]")).toBe(
+      normalizeText("The [Fate](/power/fate/) sphere"),
+    );
+  });
+
+  it("adds forms for inverted and truncated names", () => {
+    expect(titleKeys("Sentinel, Plutonium")).toContain("plutonium sentinel");
+    expect(titleKeys("Glorious Evolution package)")).toContain(
+      "glorious evolution",
+    );
+  });
+
+  it("finds an inline subheading that was ported inside a parent entry", () => {
+    const source = `++ Talents\n++++ Rage\n${RAGE}\n++++ Calm\n${CALM}\n`;
+    const repo = `## Parent\n\n**Rage**\n\n${RAGE}\n`;
+
+    expect(verdict(source, { name: "Rage" }, repo)).toBe("present");
+    expect(verdict(source, { name: "Calm" }, repo)).toBe("absent");
+  });
+
+  it("does not accept a name without the item's own text", () => {
+    const source = `++++ Rage\n${RAGE}\n`;
+
+    expect(verdict(source, { name: "Rage" }, "## Rage\n\nSee the list.")).toBe(
+      "absent",
+    );
+  });
+
+  it("reports a partly ported block as partial", () => {
+    const source = `++++ Rage\n${RAGE}\n${CALM}\n`;
+
+    expect(verdict(source, { name: "Rage" }, `## Rage\n${RAGE}`)).toBe(
+      "partial",
+    );
+  });
+
+  it("accepts a two-word field such as a sphere line", () => {
+    const source = "++++ Censor\n**Sphere:** Spellhacking\n";
+
+    expect(
+      verdict(source, { name: "Sphere" }, "**Sphere:** Spellhacking"),
+    ).toBe("present");
+  });
+
+  it("reads the text of a heading that carries its own body", () => {
+    const source = `++++ Rage: ${RAGE}\n`;
+
+    expect(verdict(source, { name: "Rage" }, `#### Rage\n\n${RAGE}`)).toBe(
+      "present",
+    );
+    expect(verdict(source, { name: "Rage" }, "#### Rage")).toBe("absent");
+  });
+
+  it("reads the Gleam of Eternity tab as an alternate version", () => {
+    const source = `[[tab Gleam of Eternity]]\n${CALM}\n[[/tab]]\n`;
+
+    expect(alternateVersionText(source)).toEqual([
+      { tab: "Gleam of Eternity", words: expect.stringContaining("fear") },
+    ]);
+  });
+});
+
+describe("dropped source paragraphs", () => {
+  it("lists only paragraphs that no content file holds, by kind", () => {
+    const source = [
+      "++ Talents",
+      RAGE,
+      CALM,
+      "++ Favored Class Bonuses",
+      "Elf characters gain one extra use of their fury ability for each six levels.",
+      "|| table cells are not checked even when they are long enough to count ||",
+    ].join("\n");
+
+    const gaps = findTextGaps(source, buildWordRunSet([normalizeText(RAGE)]));
+
+    expect(gaps.map((gap) => [gap.line, gap.kind, gap.section])).toEqual([
+      [3, "rules", "Talents"],
+      [5, "favored-class", "Favored Class Bonuses"],
+    ]);
+  });
+});
+
+describe("book editions in tabs", () => {
+  const books = new Map([
+    ["old rules", "old-rules"],
+    ["new rules", "new-rules"],
+  ]);
+  const source = [
+    "[[tab New Rules]]",
+    "**New Rules**",
+    "++++ Rage",
+    "[[/tab]]",
+    "[[tab Old Rules]]",
+    "**Old Rules**",
+    "++++* Rage [OR]",
+    "[[/tab]]",
+  ].join("\n");
+
+  it("lists a name that only the other book holds, and marks its item", () => {
+    const gaps = findEditionGaps(
+      source,
+      books,
+      new Map([["new-rules", new Set(["rage"])]]),
+    );
+    const items = [
+      {
+        name: "Rage [OR]",
+        section: "Old Rules / Talents",
+        status: "ported",
+        repo_path: "src/content/new-rules/rage.md",
+        evidence: undefined as string | undefined,
+      },
+    ];
+    markOtherEditions(items, gaps);
+
+    expect(gaps.map((gap) => [gap.book, gap.other_book])).toEqual([
+      ["old-rules", "new-rules"],
+    ]);
+    expect([items[0].status, items[0].evidence]).toEqual([
+      "partial",
+      "other-edition",
+    ]);
+  });
+});
+
+function writeFiles(root: string, files: Record<string, string>) {
+  for (const [rel, text] of Object.entries(files)) {
+    const full = path.join(root, rel);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    fs.writeFileSync(full, text, "utf8");
+  }
+}
+
+function makeRepo() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-evidence-"));
+  writeFiles(root, {
+    "src/content/book/might/spheres/anger.md": `---\nid: anger\nname: Anger\n---\n\n## Rage\n\n${RAGE}\n`,
+    "archive/anger.txt": `++ Talents\n++++ Rage\n${RAGE}\n++++ Calm\n${CALM}\n`,
+  });
+  return root;
+}
+
+const INVENTORY = {
+  meta: {},
+  pages: [
+    {
+      slug: "anger",
+      file: "anger.txt",
+      category: "sphere",
+      system: "might",
+      status: "missing",
+      items: ["Rage", "Calm"].map((name) => ({
+        name,
+        id: name.toLowerCase(),
+        section: "Talents",
+        status: "missing",
+        repo_path: null,
+      })),
+    },
+  ],
+  summary: {},
+  actionable_queues: {},
+};
+
+describe("reconciliation with the archive", () => {
+  const root = makeRepo();
+  const contentDir = path.join(root, "src/content");
+  const archiveDir = path.join(root, "archive");
+
+  it("ports only the item whose text is present, and stays stable", () => {
+    const first = reconcileInventoryData(INVENTORY, contentDir, { archiveDir });
+    const again = reconcileInventoryData(first, contentDir, { archiveDir });
+
+    expect(
+      first.pages[0].items.map(
+        (item: { status: string; evidence?: string }) => [
+          item.status,
+          item.evidence,
+        ],
+      ),
+    ).toEqual([
+      ["ported", "source-text"],
+      ["missing", undefined],
+    ]);
+    expect(first.text_gaps.by_kind.rules).toBe(1);
+    expect(again.pages).toEqual(first.pages);
+  });
+
+  it("skips source evidence when the archive is absent", () => {
+    const result = reconcileInventoryData(INVENTORY, contentDir, {
+      archiveDir: path.join(root, "no-such-dir"),
+    });
+
+    expect(result.text_gaps).toBeUndefined();
+    expect(result.pages[0].items[0].evidence).toBeUndefined();
+  });
+});
