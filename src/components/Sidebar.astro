@@ -10,6 +10,10 @@ const spherecasterGuide = SYSTEMS.power.guides.find(
   (guide) => guide.href === '/power/how-to-build-spherecaster/',
 );
 const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : [];
+const DDS_DISCORD_DESC =
+  "Official DDS server — rules questions, announcements, community discussion";
+const DRS_DISCORD_DESC =
+  "Newer server run by the official successors to Drop Dead Studios — worth joining both";
 ---
 <aside
   class="sidebar"
@@ -22,20 +26,32 @@ const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : 
     <div class="sidebar-section">
       <h2 class="sidebar-heading nav">Join Discord</h2>
       <div class="publisher-buttons" style="margin-top: 0;">
-        <a href={url("/contact/")} class="pub-btn" data-astro-prefetch="hover">
-          <Image src={ddsLogo} alt="Drop Dead Studios" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
+        <a
+          href={url("/contact/")}
+          class="pub-btn"
+          data-astro-prefetch="hover"
+          data-tooltip={DDS_DISCORD_DESC}
+          aria-describedby="sidebar-discord-dds-desc"
+        >
+          <Image src={ddsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
           <div class="pub-info">
             <span class="pub-name">Drop Dead Studios</span>
           </div>
-          <div class="tooltip-content">Official DDS server — rules questions, announcements, community discussion</div>
         </a>
-        <a href={url("/contact/")} class="pub-btn" data-astro-prefetch="hover">
-          <Image src={drsLogo} alt="Diamond Recreational Studios" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
+        <a
+          href={url("/contact/")}
+          class="pub-btn"
+          data-astro-prefetch="hover"
+          data-tooltip={DRS_DISCORD_DESC}
+          aria-describedby="sidebar-discord-drs-desc"
+        >
+          <Image src={drsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
           <div class="pub-info">
             <span class="pub-name">Diamond Recreational Studios</span>
           </div>
-          <div class="tooltip-content">Newer server run by the official successors to Drop Dead Studios — worth joining both</div>
         </a>
+        <span id="sidebar-discord-dds-desc" class="sr-only">{DDS_DISCORD_DESC}</span>
+        <span id="sidebar-discord-drs-desc" class="sr-only">{DRS_DISCORD_DESC}</span>
       </div>
     </div>
 
@@ -146,63 +162,5 @@ const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : 
     font-size: 0.75rem;
     font-weight: 700;
     white-space: normal;
-  }
-
-
-  /* Tooltip logic */
-  .tooltip-content {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    width: 100%;
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 0.7rem;
-    color: var(--clr-text);
-    line-height: 1.4;
-    text-transform: none;
-    font-weight: 400;
-    letter-spacing: normal;
-    box-shadow: var(--shadow-floating);
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.15s ease,
-      visibility 0.15s ease,
-      transform 0.15s ease;
-    z-index: 100;
-    white-space: normal;
-  }
-
-  .pub-btn:hover .tooltip-content {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-4px);
-  }
-
-  /* Arrow */
-  .tooltip-content::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 20px;
-    border-width: 5px;
-    border-style: solid;
-    border-color: var(--clr-surface) transparent transparent transparent;
-    z-index: 2;
-  }
-  .tooltip-content::before {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 19px;
-    border-width: 6px;
-    border-style: solid;
-    border-color: var(--clr-border) transparent transparent transparent;
-    z-index: 1;
   }
 </style>
