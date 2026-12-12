@@ -11,6 +11,7 @@ import {
   editionCacheKey,
   type EditionInfo,
   supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
@@ -35,7 +36,12 @@ export async function getStaticPaths() {
   const spheres = [...sphereMap.values()];
   const sphereIndex = buildSystemIdIndex(spheres);
   const editionIndex = buildTalentEditionIndex(talentMap.values(), spheres, bookMetaMap);
-  const isSuperseded = supersededByPolishedChecker(talentMap.values(), bookMetaMap, TALENT_SCOPE);
+  const isSuperseded = supersededByPolishedChecker(
+    talentMap.values(),
+    bookMetaMap,
+    TALENT_SCOPE,
+    supersededSphereIdsByPolished(spheres, bookMetaMap),
+  );
 
   return getSystemPaths().flatMap(({ params: { system } }) =>
     [...talentMap.values()]

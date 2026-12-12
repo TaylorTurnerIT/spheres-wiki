@@ -14,6 +14,7 @@ import {
   featPairing,
   getEditionInfo,
   supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
 } from '@/lib/editionCounterparts';
 import type { FeatEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
 
@@ -36,7 +37,12 @@ export async function getStaticPaths() {
   const paths = [];
   const editions = buildEditionInfo(featMap.values(), bookMetaMap, featPairing(tagMap));
   const sphereIndex = buildSystemIdIndex(sphereMap.values());
-  const isSuperseded = supersededByPolishedChecker(featMap.values(), bookMetaMap);
+  const isSuperseded = supersededByPolishedChecker(
+    featMap.values(),
+    bookMetaMap,
+    undefined,
+    supersededSphereIdsByPolished(sphereMap.values(), bookMetaMap),
+  );
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, feat] of featMap) {
