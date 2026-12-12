@@ -1746,7 +1746,7 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
     }
   });
 
-  it("remaps all 9 suffixed replaces/alters targets for dreamtwister, immersed, and inspired-inventor onto fey-adept-sop features", () => {
+  it("remaps suffixed replaces/alters targets for dreamtwister, immersed, and inspired-inventor onto fey-adept-sop features", () => {
     const feyAdeptSop = requireDefined(
       maps.classMap.get("power:fey-adept-sop"),
       "fey-adept-sop",
@@ -1805,13 +1805,38 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
       },
       {
         id: "inspired-inventor-blended-training",
+        replaces: ["fey-adept-magic-talents-sop"],
+      },
+      {
+        id: "inspired-inventor-proficiencies",
+        alters: ["fey-adept-weapon-and-armor-proficiency-sop"],
+      },
+      {
+        id: "inspired-inventor-technical-inspiration",
+        replaces: ["fey-adept-master-illusionist"],
+      },
+      {
+        id: "inspired-inventor-unknown-energetics",
+        alters: ["fey-adept-shadowstuff-sop"],
+      },
+      {
+        id: "inspired-inventor-miraculous-builder",
+        replaces: ["fey-adept-truesight"],
+      },
+      {
+        id: "inspired-inventor-inspired-construction",
+        alters: ["fey-adept-shadowstuff-sop"],
+      },
+      {
+        id: "inspired-inventor-manifold-technologies",
         replaces: [
-          "fey-adept-master-illusionist",
-          "fey-adept-truesight",
           "fey-adept-hide-in-plain-sight",
           "fey-adept-see-in-darkness",
-          "fey-adept-feytouched-sop",
         ],
+      },
+      {
+        id: "inspired-inventor-of-my-own-invention",
+        replaces: ["fey-adept-feytouched-sop"],
       },
     ];
 
