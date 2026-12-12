@@ -86,3 +86,7 @@ The following skills are class skills for a drake: Appraise (Int), Bluff (Cha), 
 **Size** Medium; **Alignment** any; **Speed** 30 ft.; **AC** +2 natural armor; **Attack** bite (1d4), tail* (1d4); **Ability Scores** Str 14, Dex 15, Con 13, Int 7, Wis 11, Cha 9; **Languages** Draconic.
 
 \*This is a secondary natural attack.
+
+#### Legendary Drake Variants
+
+Considering the incredible variety among dragons, drakes are also a varied lot, allowing for alterations in drakes unknown by most charges. A drake can select any number of variants as long as they do not alter the same features:
