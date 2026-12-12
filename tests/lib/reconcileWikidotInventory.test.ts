@@ -777,4 +777,290 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("routes multipart sections to the matching part and strips [3PP] bracket citations", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-mp-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules.md",
+          "---\nid: airship-rules\nname: Airship Rules\ntags: []\n---\n\n### The Overland Round\n",
+        ],
+        [
+          "players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "---\nid: airship-rules-part-2\nname: Airship Rules (Part 2)\ntags: []\n---\n\n### Officers\n\n### Hiring Help\n",
+        ],
+        [
+          "spheres-of-origin/champions/articles/origins.md",
+          "---\nid: origins\nname: Origins\ntags: []\n---\n\n## Variations\n\n**Drawbacks:** General.\n",
+        ],
+        [
+          "spheres-of-origin/champions/articles/origins-part-2.md",
+          "---\nid: origins-part-2\nname: Origins (Part 2)\ntags: []\n---\n\n### Mascot Variants\n",
+        ],
+        [
+          "mythic-spheres-of-power/champions/articles/mythic-spheres-2.md",
+          "---\nid: mythic-spheres-2\nname: Mythic Spheres 2\ntags: []\n---\n\n## Universal Mythic Class Features\n",
+        ],
+        [
+          "mythic-spheres-of-power/champions/articles/mythic-spheres-2-part-2.md",
+          "---\nid: mythic-spheres-2-part-2\nname: Mythic Spheres 2 (Part 2)\ntags: []\n---\n\n## Mythic Hedgewitch Abilities\n\n##### Mythic Fortuneteller Path\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "airship-rules",
+            title: "Airship Rules",
+            system: "power",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "the-overland-round",
+                name: "The Overland Round",
+                section: "Optional Rules",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "officers-hiring-help",
+                name: "Officers & Hiring Help",
+                section: "Officers & Hiring Help",
+                kind: "rule",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "origins",
+            title: "Origins",
+            system: "multi",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "drawbacks",
+                name: "Drawbacks",
+                section: "Mascot Variants",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "mythic-spheres-2",
+            title: "Mythic Spheres 2",
+            system: "multi",
+            category: "rules",
+            status: "missing",
+            shard: "15_rules_guides_variants",
+            repo_paths: [],
+            items: [
+              {
+                id: "mythic-fortuneteller-path-3pp",
+                name: "Mythic Fortuneteller Path [3PP]",
+                section: "Mythic Hedgewitch Abilities",
+                kind: "option",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("airship-rules").items[0].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
+      );
+      expect(bySlug.get("airship-rules").items[1].repo_path).toBe(
+        "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+      );
+      expect(bySlug.get("origins").items[0].repo_path).toBe(
+        "src/content/spheres-of-origin/champions/articles/origins-part-2.md",
+      );
+      expect(bySlug.get("mythic-spheres-2").items[0].repo_path).toBe(
+        "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-2-part-2.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("normalizes canonical sphere aliases (old-divination) and rejects cross-sphere talents", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-canon-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "spheres-of-power/power/spheres/divination/talents/divine.md",
+          "---\nid: divine\nname: Divine\ntier: base\ntags: []\n---\n\n**Divine Force:** Detect force.\n",
+        ],
+        [
+          "spheres-of-power/power/spheres/fate/talents/divine-force.md",
+          "---\nid: divine-force\nname: Divine Force\ntier: basic\ntags: []\n---\n\nFate talent.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "old-divination",
+            title: "Old Divination",
+            system: "power",
+            category: "sphere",
+            status: "partial",
+            shard: "01_power_spheres_a_f",
+            repo_paths: [
+              "src/content/spheres-of-power/power/spheres/fate/talents/divine-force.md",
+            ],
+            items: [
+              {
+                id: "divine-force",
+                name: "Divine Force",
+                kind: "option",
+                status: "ported",
+                repo_path:
+                  "src/content/spheres-of-power/power/spheres/fate/talents/divine-force.md",
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const oldDiv = res.pages[0];
+      expect(oldDiv.items[0].repo_path).toBe(
+        "src/content/spheres-of-power/power/spheres/divination/talents/divine.md",
+      );
+      expect(oldDiv.repo_paths).not.toContain(
+        "src/content/spheres-of-power/power/spheres/fate/talents/divine-force.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("matches bold lead-in labels and dedicated single-feature article-backed class-options", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-co-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "spheres-of-power/power/articles/shadow-familiar.md",
+          "---\nid: shadow-familiar\nname: Shadow Familiar\ntags: []\n---\n\n**Class Skills:** Stealth.\n\n**Adumbral:** Shadow.\n\n**Shadow Rider:** Merge.\n",
+        ],
+        [
+          "diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md",
+          "---\nid: drs-incanter-class-features\nname: DRS Incanter Class Features\ntags: []\n---\n\n##### Dark\n\nBody.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 2, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "shadow-familiar",
+            title: "Shadow Familiar",
+            system: "power",
+            category: "class-options",
+            status: "partial",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "shadow-familiar",
+                name: "Shadow Familiar",
+                kind: "archetype",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "class-skills",
+                name: "Class Skills",
+                kind: "archetype-feature",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "adumbral",
+                name: "Adumbral",
+                kind: "archetype-feature",
+                status: "missing",
+                repo_path: null,
+              },
+              {
+                id: "shadow-rider",
+                name: "Shadow Rider",
+                kind: "archetype-feature",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "drs-incanter-class-features",
+            title: "DRS Incanter Class Features",
+            system: "power",
+            category: "class-options",
+            status: "partial",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "incanter-sphere-specialization-dark-drs",
+                name: "Dark Sphere Specialization (DRS)",
+                kind: "class-trait",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      const sf = bySlug.get("shadow-familiar");
+      expect(sf.status).toBe("ported");
+      expect(sf.items.every((it: any) => it.status === "ported")).toBe(true);
+      expect(sf.items[0].repo_path).toBe(
+        "src/content/spheres-of-power/power/articles/shadow-familiar.md",
+      );
+
+      const drsInc = bySlug.get("drs-incanter-class-features");
+      expect(drsInc.status).toBe("ported");
+      expect(drsInc.items[0].repo_path).toBe(
+        "src/content/diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

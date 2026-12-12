@@ -8,9 +8,9 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|
-| **All archive pages** | 430 | 279 | 0 | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 430 | 279 | 0 | 51 | **760** |
-| **Extracted Spheres items** | 16,350 | 5 | 3,258 | 454 | **20,067** |
+| **All archive pages** | 451 | 258 | 0 | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 451 | 258 | 0 | 51 | **760** |
+| **Extracted Spheres items** | 16,656 | 3 | 2,954 | 454 | **20,067** |
 
 ### Milestones Reflected in This Refresh
 
@@ -25,12 +25,12 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
-| Spheres of Power (`power`) | 181 | 123 | 0 | 1 | 0 | **305** |
-| Spheres of Might (`might`) | 95 | 40 | 0 | 1 | 1 | **137** |
-| Spheres of Guile (`guile`) | 35 | 40 | 0 | 0 | 1 | **76** |
-| Champions of the Spheres (`champions`) | 73 | 63 | 0 | 0 | 0 | **136** |
+| Spheres of Power (`power`) | 190 | 114 | 0 | 1 | 0 | **305** |
+| Spheres of Might (`might`) | 97 | 38 | 0 | 1 | 1 | **137** |
+| Spheres of Guile (`guile`) | 41 | 34 | 0 | 0 | 1 | **76** |
+| Champions of the Spheres (`champions`) | 76 | 60 | 0 | 0 | 0 | **136** |
 | PF1e Carrier / Non-Sphere (`pf1e`) | 15 | 3 | 0 | 0 | 0 | **18** |
-| Multi-System Spheres (`multi`) | 31 | 10 | 0 | 0 | 0 | **41** |
+| Multi-System Spheres (`multi`) | 32 | 9 | 0 | 0 | 0 | **41** |
 | Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
 | Non-Spheres Sibling Systems (`out-of-scope`) | 0 | 0 | 0 | 0 | 1,120 | **1,120** |
 
@@ -38,10 +38,10 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| `sphere` | 57 | 18 | 0 | 0 | 0 | **75** |
+| `sphere` | 64 | 11 | 0 | 0 | 0 | **75** |
 | `class` | 3 | 39 | 0 | 0 | 1 | **43** |
 | `class-subpage` | 0 | 2 | 0 | 0 | 1 | **3** |
-| `archetype` | 221 | 173 | 0 | 0 | 0 | **394** |
+| `archetype` | 222 | 172 | 0 | 0 | 0 | **394** |
 | `prestige-class` | 4 | 11 | 0 | 0 | 1 | **16** |
 | `feats` | 23 | 11 | 0 | 0 | 0 | **34** |
 | `traditions` | 7 | 0 | 0 | 0 | 0 | **7** |
@@ -49,9 +49,9 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | `rules` | 43 | 0 | 0 | 0 | 1 | **44** |
 | `guide` | 13 | 0 | 0 | 0 | 1 | **14** |
 | `templates` | 1 | 0 | 0 | 0 | 0 | **1** |
-| `items` | 16 | 7 | 0 | 0 | 0 | **23** |
-| `class-options` | 14 | 13 | 0 | 0 | 0 | **27** |
-| `races` | 1 | 3 | 0 | 0 | 0 | **4** |
+| `items` | 17 | 6 | 0 | 0 | 0 | **23** |
+| `class-options` | 24 | 3 | 0 | 0 | 0 | **27** |
+| `races` | 3 | 1 | 0 | 0 | 0 | **4** |
 | `fcb` | 2 | 0 | 0 | 0 | 0 | **2** |
 | `bestiary` | 2 | 1 | 0 | 0 | 0 | **3** |
 | `example-build` | 22 | 0 | 0 | 0 | 0 | **22** |
@@ -105,17 +105,17 @@ All 22 Wikidot example builds are live in `src/content/spheres-of-power-wiki/{sy
 
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
-| **P0: Core Sphere Parity Fixes** | 13 | 25 | `artifice`, `bluster`, `herbalism`, `navigation`, `study`, `survivalism`, +7 more |
+| **P0: Core Sphere Parity Fixes** | 8 | 13 | `artifice`, `herbalism`, `survivalism`, `open-hand`, `scout`, `shield`, +2 more |
 | **P0: Power Class-Feature Collisions & Gaps** | 12 | 206 | `armorist`, `elementalist`, `eliciter`, `fey-adept`, `hedgewitch`, `incanter`, +6 more |
-| **P1: Might, Guile & Champions Classes & Traits** | 29 | 1,089 | `crimson-dancer`, `dissident`, `dragoon-class`, `mountebank`, `necros`, `prodigy`, +23 more |
+| **P1: Might, Guile & Champions Classes & Traits** | 29 | 1,088 | `crimson-dancer`, `dissident`, `dragoon-class`, `mountebank`, `necros`, `prodigy`, +23 more |
 | **P1: Partial & Missing Feat Categories** | 11 | 33 | `reliance`, `playpiece-feats`, `chance-feats`, `combat-feats`, `counterspell-feats`, `damnation-feats`, +5 more |
 | **P1: Traditions, Oaths, Traits & Virtues** | 1 | 1 | `oaths` |
 | **P2: Core Rules & Subsystems** | 0 | 0 | Cleared |
 | **P2: Spheres Class Archetypes** | 69 | 386 | `antiquarian`, `awakener`, `back-alley-grifter`, `dreadlord`, `marshal-controller`, `martial-raveler`, +63 more |
-| **P2: PF1e Carrier Archetypes** | 104 | 904 | `arcane-void`, `arcforge-projectionist`, `avowed`, `bioengineer`, `bladeshaper`, `champion-medium`, +98 more |
+| **P2: PF1e Carrier Archetypes** | 103 | 902 | `arcane-void`, `arcforge-projectionist`, `avowed`, `bioengineer`, `bladeshaper`, `champion-medium`, +97 more |
 | **P2: Prestige Classes** | 11 | 71 | `sphere-sentinel`, `superintelligence`, `waking-sleeper`, `sphere-demoniac`, `sphere-diabolist`, `sphere-feysworn`, +5 more |
-| **P3: Items, Races, FCBs, Class Options & Bestiary** | 24 | 346 | `drs-prodigy-class-features`, `martial-companion`, `operative-gear`, `the-eminent`, `alchemist-alternate-class-features`, `practitioner-weapons`, +18 more |
-| **P3: 3PP & Variant Spheres** | 5 | 186 | `occultism`, `tech`, `old-divination`, `technomancy`, `veilweaving` |
+| **P3: Items, Races, FCBs, Class Options & Bestiary** | 11 | 81 | `operative-gear`, `silvermind`, `alchemist-discoveries`, `investigator-talents`, `sphere-bestiary`, `sphere-oracle`, +5 more |
+| **P3: 3PP & Variant Spheres** | 3 | 160 | `tech`, `technomancy`, `veilweaving` |
 | **P4: Sample Character Builds** | 0 | 0 | Cleared |
 
 ## Parked Roadmap Items
