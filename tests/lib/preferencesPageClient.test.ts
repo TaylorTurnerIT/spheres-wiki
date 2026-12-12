@@ -41,10 +41,19 @@ function mountPreferencesDom(): void {
         <label><input type="checkbox" data-pref-publisher="diamond-recreational-studios" value="diamond-recreational-studios" checked /></label>
       </div>
 
-      <div role="radiogroup" aria-label="Spheres of Power Edition">
-        <input type="radio" name="pref-power-edition" value="polished" checked />
-        <input type="radio" name="pref-power-edition" value="ultimate" />
-        <input type="radio" name="pref-power-edition" value="original" />
+      <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Spheres of Power Edition">
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-power-edition" value="polished" checked />
+          <span>Polished</span>
+        </label>
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-power-edition" value="ultimate" />
+          <span>Ultimate</span>
+        </label>
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-power-edition" value="original" />
+          <span>Original</span>
+        </label>
       </div>
 
       <label><input type="checkbox" id="pref-show-april-fools" checked /></label>
@@ -326,5 +335,67 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.drsHidden).toBe("true");
     q<HTMLButtonElement>("#resetPrefsBtn").click();
     expect(document.documentElement.dataset.drsHidden).toBeUndefined();
+  });
+
+  it("dismisses edition tooltips on Escape when focused and clears on focusin, change, or pointerleave", () => {
+    cleanup = initPreferencesPage();
+    const segmented = q<HTMLElement>(".pref-segmented");
+    const polished = q<HTMLInputElement>(
+      'input[name="pref-power-edition"][value="polished"]',
+    );
+    const ultimate = q<HTMLInputElement>(
+      'input[name="pref-power-edition"][value="ultimate"]',
+    );
+    const resetBtn = q<HTMLButtonElement>("#resetPrefsBtn");
+
+    // Pressing Escape when focus is outside .pref-segmented does nothing.
+    resetBtn.focus();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(segmented.dataset.tooltipDismissed).toBeUndefined();
+
+    // Pressing Escape while an edition radio is focused dismisses the tooltip.
+    polished.focus();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(segmented.dataset.tooltipDismissed).toBe("true");
+
+    // Moving focus clears the dismissed state.
+    ultimate.focus();
+    ultimate.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+    expect(segmented.dataset.tooltipDismissed).toBeUndefined();
+
+    // Dismiss again, then verify changing the selected edition clears it.
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(segmented.dataset.tooltipDismissed).toBe("true");
+    ultimate.checked = true;
+    ultimate.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(segmented.dataset.tooltipDismissed).toBeUndefined();
+
+    // Dismiss again, then verify pointerleave keeps dismissal while radio stays focused.
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(segmented.dataset.tooltipDismissed).toBe("true");
+    ultimate
+      .closest(".sphere-seg-option")
+      ?.dispatchEvent(new Event("pointerleave"));
+    expect(segmented.dataset.tooltipDismissed).toBe("true");
+    segmented.dispatchEvent(new Event("pointerleave"));
+    expect(segmented.dataset.tooltipDismissed).toBe("true");
+
+    // Moving focus out of .pref-segmented clears dismissal via focusout.
+    ultimate.dispatchEvent(
+      new FocusEvent("focusout", { bubbles: true, relatedTarget: resetBtn }),
+    );
+    expect(segmented.dataset.tooltipDismissed).toBeUndefined();
+
+    // When focus is outside .pref-segmented, pointerleave clears dismissal.
+    resetBtn.focus();
+    segmented.dataset.tooltipDismissed = "true";
+    segmented.dispatchEvent(new Event("pointerleave"));
+    expect(segmented.dataset.tooltipDismissed).toBeUndefined();
+
+    // Cleanup detaches the global Escape listener.
+    cleanup();
+    polished.focus();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(segmented.dataset.tooltipDismissed).toBeUndefined();
   });
 });
