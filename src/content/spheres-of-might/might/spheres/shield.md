@@ -17,7 +17,9 @@ sectionDefinitions:
 
 ---
 
-Shield practitioners specialize in defensive techniques, using their shields to protect themselves and allies while bashing foes.
+Practitioners of the Shield sphere master shields, bucklers, and tower shields, leveraging more power and utility out of such equipment than most warriors ever dream of. All practitioners of the Shield sphere gain the following ability:
+
+[Active Defense]
 
 ## Note: Shields and Shield Bonuses
 
