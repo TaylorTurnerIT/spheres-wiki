@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ANNOUNCEMENT, SYSTEMS } from "../../src/config/site";
@@ -511,5 +511,58 @@ describe("three-edition Power CSS contract", () => {
       `${POLISHED}:not([data-drs-hidden="true"]) .article-edition-mismatch[data-pref-edition="polished"]`,
     );
     expect(css).toContain(".article-edition-polished-badge");
+  });
+});
+
+function walkSourceFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkSourceFiles(full));
+    } else if (/\.(astro|ts|tsx|css)$/.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+describe("unified tooltip contract", () => {
+  it("forbids content: attr(data-tooltip) pseudo-element tooltips across src/", () => {
+    const srcFiles = walkSourceFiles(path.resolve(process.cwd(), "src"));
+    const offenders = srcFiles.filter((file) =>
+      /content:\s*attr\(data-tooltip\)/.test(readFileSync(file, "utf8")),
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it("migrates Sidebar Discord buttons away from .tooltip-content to data-tooltip", () => {
+    const sidebar = readSrc("src/components/Sidebar.astro");
+    expect(sidebar).not.toContain("tooltip-content");
+    expect(sidebar.match(/data-tooltip="/g)).toHaveLength(2);
+  });
+
+  it("uses InfoTooltip in casting-traditions builder instead of raw title= builder-catalog-info", () => {
+    const page = readSrc("src/pages/power/casting-traditions/index.astro");
+    expect(page).toContain(
+      'import InfoTooltip from "@/components/InfoTooltip.astro"',
+    );
+    expect(page).toContain('id="builder-catalog-backup-tip"');
+    expect(page).not.toContain("builder-catalog-info");
+  });
+
+  it("drives both .tag-wrapper[data-tt-name] and [data-tooltip] through #global-tag-tooltip with unified styling", () => {
+    const base = readSrc("src/layouts/Base.astro");
+    const css = readSrc("src/styles/global.css");
+
+    expect(base).toContain(".tag-wrapper[data-tt-name], [data-tooltip]");
+    expect(base).toContain("descEl.textContent = d.tooltip");
+    expect(base).not.toMatch(/innerHTML\s*=\s*d\.tooltip/);
+
+    const tooltipRule = css.match(/\.tag-tooltip\s*\{[^}]+\}/)?.[0] ?? "";
+    expect(tooltipRule).toContain("border-radius: 10px;");
+    expect(tooltipRule).toContain("box-shadow: var(--shadow-floating);");
+    expect(css).toContain("#global-tag-tooltip::before");
+    expect(css).toContain('#global-tag-tooltip[data-placement="bottom"]');
   });
 });

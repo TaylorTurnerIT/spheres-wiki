@@ -845,7 +845,7 @@ a:hover {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  opacity: 0.95;
+  opacity: 1;
   overflow: visible;
   filter: drop-shadow(0px 1.5px 2px rgba(0, 0, 0, 0.4))
     drop-shadow(0px 0px 2px rgba(255, 255, 255, 0.3));
@@ -2214,35 +2214,36 @@ h6 {
 }
 @container ref-card (max-width: 311px) {
   .ref-card--system .ref-card-body {
-    padding-inline: 8px;
+    padding-inline: 6px;
+  }
+  .sphere-cols {
+    column-gap: 4px;
   }
   .sphere-cols a {
     gap: 4px;
-    padding-inline: 2px;
+    padding: 3px 1px;
     font-size: var(--fs-sm);
-  }
-  .sphere-cols .si {
-    width: 24px;
-    height: 24px;
   }
   .sphere-list {
     column-gap: 8px;
   }
 }
-@container ref-card (max-width: 261px) {
+@container ref-card (max-width: 268px) {
   .ref-card--system .ref-card-body {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
   .sphere-cols {
-    column-gap: 6px;
+    column-gap: 4px;
   }
   .sphere-cols a {
-    padding-inline: 1px;
+    gap: 3px;
+    padding-inline: 0;
     font-size: var(--fs-xs);
+    letter-spacing: -0.015em;
   }
   .sphere-cols .si {
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
   }
   .sphere-list a {
     padding-inline: 4px;
@@ -2692,43 +2693,97 @@ a.talent-tag:hover {
 ) {
   --tag-clr: var(--clr-tag-rules);
 }
-/* Visual base — shared between popover and fallback states */
+/* Visual base — unified with InfoTooltip.astro */
 .tag-tooltip {
-  width: 200px;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 24px));
   background: var(--clr-surface);
-  border: 0.5px solid var(--clr-border);
-  border-radius: var(--radius);
+  border: 1px solid var(--clr-border);
+  border-radius: 10px;
   box-shadow: var(--shadow-floating);
-  padding: 8px 10px;
-  display: flex;
+  padding: 8px 12px;
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
   flex-direction: column;
   gap: 4px;
+  overflow: visible;
 }
 /* Portal tooltip — Popover API places this in the top layer, above all z-index */
 #global-tag-tooltip {
   position: fixed;
   inset: auto; /* override UA popover default (inset: 0) */
   margin: 0; /* override UA popover default (margin: auto) */
+  overflow: visible; /* override UA popover overflow: auto so caret is unclipped */
+  display: none;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 150ms ease;
+  transform: translateY(4px) scale(0.95);
+  transform-origin: var(--tt-arrow-x, 50%) 100%;
+  transition:
+    opacity 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   z-index: 10000; /* fallback for browsers without popover support */
 }
-#global-tag-tooltip:popover-open {
-  opacity: 1;
-  pointer-events: auto;
+#global-tag-tooltip[data-placement="bottom"] {
+  transform: translateY(-4px) scale(0.95);
+  transform-origin: var(--tt-arrow-x, 50%) 0%;
 }
-/* Fade-in from 0 on open (requires @starting-style — Chrome 117+, Firefox 129+, Safari 17.5+) */
-@starting-style {
-  #global-tag-tooltip:popover-open {
-    opacity: 0;
-  }
-}
-/* Fallback for browsers without popover API */
+#global-tag-tooltip:popover-open,
 #global-tag-tooltip.is-visible {
   display: flex;
   opacity: 1;
   pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+/* Spring scale + lift on open (requires @starting-style — Chrome 117+, Firefox 129+, Safari 17.5+) */
+@starting-style {
+  #global-tag-tooltip:popover-open {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  #global-tag-tooltip[data-placement="bottom"]:popover-open {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.95);
+  }
+}
+/* Crisp 7px/6px border+fill caret pointing at the trigger center */
+#global-tag-tooltip::before,
+#global-tag-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--tt-arrow-x, 50%);
+  transform: translateX(-50%);
+  border-style: solid;
+  pointer-events: none;
+}
+#global-tag-tooltip::before {
+  border-width: 7px;
+  border-color: var(--clr-border) transparent transparent transparent;
+  z-index: 1;
+}
+#global-tag-tooltip::after {
+  border-width: 6px;
+  border-color: var(--clr-surface) transparent transparent transparent;
+  z-index: 2;
+}
+#global-tag-tooltip[data-placement="bottom"]::before,
+#global-tag-tooltip[data-placement="bottom"]::after {
+  top: auto;
+  bottom: 100%;
+}
+#global-tag-tooltip[data-placement="bottom"]::before {
+  border-color: transparent transparent var(--clr-border) transparent;
+}
+#global-tag-tooltip[data-placement="bottom"]::after {
+  border-color: transparent transparent var(--clr-surface) transparent;
 }
 .tag-tooltip-name {
   font-size: var(--fs-xs);

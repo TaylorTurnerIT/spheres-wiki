@@ -210,6 +210,7 @@ One idiom = one home. Cohesion remediation (2026-07-06, SPEC B23/V70–V72) remo
 | Level ordinals ("3rd, 5th") | `levelLabel.ts` | inline `ordinal()` copies |
 | Sphere artwork | `SphereIcon.astro` + `sphereIconAssets.ts` | eager raster `<image>` in SVG; direct raster imports in consumers; client-generated icon markup |
 | Tag badge + colors | `TagBadge` + tag entry `color` (SSR templates for client JS) | client-side tag-markup or color tables (V51) |
+| Tooltips | `InfoTooltip.astro` (inline `(i)`) + `#global-tag-tooltip` (`[data-tooltip]` / `TagBadge`) | `content: attr(data-tooltip)` pseudo-elements, per-component `.tooltip-content` bubbles, or raw `title=` info icons |
 | Source-line stripping | `stripBodySource()` in `renderBody.ts` | per-page regex copies |
 
 When extracting the next shared primitive: migrate **all** call sites in the same change (grep for the markup/pattern, not just known pages — that miss caused B23), then add a grep for the old pattern to `scripts/check-idioms.mjs` so it cannot come back. Extend the guard's allowlists deliberately, never to silence a violation.

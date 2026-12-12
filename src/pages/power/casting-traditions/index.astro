@@ -3,6 +3,7 @@ import { getEntry } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import TabbedContent from "@/components/TabbedContent.astro";
 import EntryCardList from "@/components/EntryCardList.astro";
+import InfoTooltip from "@/components/InfoTooltip.astro";
 import { url } from "@/lib/url";
 import { getCastingTraditionPageData } from "@/lib/castingTraditions/pageData";
 import {
@@ -321,9 +322,12 @@ const deferredAnchorTabs = {
               <button id="tb-export-catalog" class="btn">Export Catalog</button>
               <button id="tb-import-catalog" class="btn" type="button">Import Catalog</button>
               <input type="file" id="tb-import-file" accept=".json" hidden />
-              <span class="builder-catalog-info" title="Clearing browser data will remove saved traditions unless you export a backup.">
-                <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1" fill="none"/><path d="M6 5v3M6 3.5v.5" stroke="currentColor" stroke-width="1.2"/></svg>
-              </span>
+              <InfoTooltip
+                id="builder-catalog-backup-tip"
+                text="Clearing browser data will remove saved traditions unless you export a backup."
+                align="end"
+                focusable
+              />
             </div>
           </div>
         </div>
@@ -1708,17 +1712,6 @@ const deferredAnchorTabs = {
     gap: var(--sp-2);
     align-items: center;
     margin-top: var(--sp-2);
-  }
-
-  .builder-catalog-info {
-    color: var(--clr-muted);
-    cursor: help;
-    display: flex;
-    align-items: center;
-  }
-
-  .builder-catalog-info:hover {
-    color: var(--clr-active);
   }
 
   /* ── Entry card actions ────────────────────────────── */
