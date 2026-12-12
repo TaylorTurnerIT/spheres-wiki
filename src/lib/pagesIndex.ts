@@ -25,6 +25,7 @@ export type PageTopicId =
   | "class-options"
   | "bestiary"
   | "prestige-classes"
+  | "example-builds"
   | "other";
 
 export interface PageIndexEntry {
@@ -79,6 +80,7 @@ export const TOPIC_META: ReadonlyArray<{ id: PageTopicId; label: string }> = [
   { id: "class-options", label: "Class Options, Feats & Companions" },
   { id: "bestiary", label: "Bestiary & Templates" },
   { id: "prestige-classes", label: "Prestige Classes" },
+  { id: "example-builds", label: "Example Builds" },
   { id: "other", label: "Other Articles" },
 ];
 
@@ -90,6 +92,12 @@ const TOPIC_RULES: ReadonlyArray<{
   topicId: PageTopicId;
   patterns: RegExp[];
 }> = [
+  {
+    topicId: "example-builds",
+    patterns: [
+      /^(?:assassin-sample-character|the-(?:bear-caller|blaster|classic-mage|culinary-specialist|edgewitch|green-witch|ice-knight|macgyver|master-of-illusions|master-of-many-forms|master-thief|merry-rider|mind-mage|mountain|shy-librarian|sniper|unbreakable|veterinarian|walking-hill|wandering-sage|waterlord))$/,
+    ],
+  },
   {
     topicId: "wild-magic",
     patterns: [/^wild-magic/],
