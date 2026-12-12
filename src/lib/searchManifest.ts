@@ -14,6 +14,7 @@ import {
   CLASS_TRAIT_PAIRING,
   type EditionScope,
   supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
   TALENT_SCOPE,
 } from "@/lib/editionCounterparts";
 import { getFeatUrl } from "@/lib/featCategories";
@@ -56,12 +57,14 @@ function add<T extends ManifestSource>(
   build: (entry: T, maps: ManifestMaps) => ManifestEntry | null,
   maps: ManifestMaps,
   scopeOf?: EditionScope<T>,
+  supersededSphereIds?: ReadonlySet<string>,
 ): void {
   const all = Array.from(entries);
   const isSuperseded = supersededByPolishedChecker(
     all,
     maps.bookMetaMap,
     scopeOf,
+    supersededSphereIds,
   );
   for (const entry of all) {
     const item = build(entry, maps);
@@ -94,6 +97,10 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
   const maps = await resolveEntries();
   const { sphereMap, tagMap, bookMetaMap } = maps;
   const manifest: ManifestEntry[] = [];
+  const supersededSphereIds = supersededSphereIdsByPolished(
+    sphereMap.values(),
+    bookMetaMap,
+  );
   const tags = (entry: any) =>
     buildOrderedTagIds(entry, bookMetaMap, tagMap).join(", ");
 
@@ -131,6 +138,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
     },
     maps,
     TALENT_SCOPE,
+    supersededSphereIds,
   );
 
   add(
@@ -150,6 +158,8 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
       };
     },
     maps,
+    undefined,
+    supersededSphereIds,
   );
 
   add(
@@ -251,6 +261,8 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
       };
     },
     maps,
+    undefined,
+    supersededSphereIds,
   );
 
   add(

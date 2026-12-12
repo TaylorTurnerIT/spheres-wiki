@@ -5,6 +5,11 @@ import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../../src/config/site";
 import { buildArticleEditionCounterparts } from "../../src/lib/articleRoutes";
 import {
+  buildDefaultPreferences,
+  classifyEntryProvenance,
+  isEntryVisibleForPreferences,
+} from "../../src/lib/contentPreferences";
+import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
   buildSupersededByPolishedKeys,
@@ -23,6 +28,7 @@ import {
   SPHERE_PAIRING,
   supersededByPolishedChecker,
   supersededKeysByPolished,
+  supersededSphereIdsByPolished,
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
@@ -37,6 +43,7 @@ import type {
   BookMeta,
   ClassEntry,
   ClassTraitEntry,
+  DrawbackEntry,
   FeatEntry,
   SphereEntry,
   TagEntry,
@@ -935,6 +942,139 @@ describe("Polished edition pairing", () => {
     expect(
       supersededKeysByPolished([ultimateDark, originalDark], books).size,
     ).toBe(0);
+  });
+});
+
+describe("Polished parent-sphere cascade", () => {
+  const polishedDark = sphere("dark", { sourceBook: POL });
+  const ultimateDark = sphere("dark-usop", {
+    canonicalId: "dark",
+    sourceBook: ULT,
+  });
+  const originalDark = sphere("dark-sop", {
+    canonicalId: "dark",
+    sourceBook: ORIG,
+  });
+  const light = sphere("light");
+  const spheres = [polishedDark, ultimateDark, originalDark, light];
+  const sphereIds = supersededSphereIdsByPolished(spheres, books);
+
+  // Ultimate Dark children have no Polished entry of the same id.
+  const darkness = talent("darkness", { sphere: "dark-usop" });
+  const polishedTalent = talent("cloak", { sphere: "dark", sourceBook: POL });
+  const originalTalent = talent("darkness-sop", {
+    sphere: "dark-sop",
+    sourceBook: ORIG,
+  });
+  const lightTalent = talent("glow", { sphere: "light" });
+  const darkFeat = {
+    type: "feat",
+    id: "shadow-feat",
+    name: "Shadow Feat",
+    system: "power",
+    sphere: "dark-usop",
+    sourceBook: ULT,
+    tags: [],
+  } as unknown as FeatEntry;
+  const darkDrawback = {
+    type: "drawback",
+    id: "light-sensitive",
+    name: "Light Sensitive",
+    system: "power",
+    sphere: "dark-usop",
+    drawbackKind: "sphere",
+    drawbackValue: 1,
+    sourceBook: ULT,
+    tags: [],
+  } as unknown as DrawbackEntry;
+
+  it("lists only the spheres that a Polished sphere replaces", () => {
+    expect([...sphereIds]).toEqual(["dark-usop"]);
+    expect(
+      supersededSphereIdsByPolished([ultimateDark, light], books).size,
+    ).toBe(0);
+  });
+
+  it("supersedes Ultimate talents of a replaced sphere without a same-id rework", () => {
+    const all = [darkness, polishedTalent, originalTalent, lightTalent];
+    const plain = supersededByPolishedChecker(all, books, TALENT_SCOPE);
+    const cascaded = supersededByPolishedChecker(
+      all,
+      books,
+      TALENT_SCOPE,
+      sphereIds,
+    );
+    expect(plain(darkness)).toBe(false);
+    expect(cascaded(darkness)).toBe(true);
+    expect(cascaded(polishedTalent)).toBe(false);
+    expect(cascaded(originalTalent)).toBe(false);
+    expect(cascaded(lightTalent)).toBe(false);
+  });
+
+  it("supersedes feats and drawbacks of a replaced sphere", () => {
+    expect(
+      supersededByPolishedChecker(
+        [darkFeat],
+        books,
+        undefined,
+        sphereIds,
+      )(darkFeat),
+    ).toBe(true);
+    expect([
+      ...supersededKeysByPolished([darkDrawback], books, undefined, sphereIds),
+    ]).toEqual(["power:light-sensitive"]);
+    expect(supersededKeysByPolished([darkDrawback], books).size).toBe(0);
+  });
+
+  it("never cascades onto non-Power children or non-child types", () => {
+    const mightTalent = { ...darkness, system: "might" };
+    expect(
+      supersededByPolishedChecker(
+        [mightTalent],
+        books,
+        undefined,
+        sphereIds,
+      )(mightTalent),
+    ).toBe(false);
+    const article = {
+      id: "dark-article",
+      sourceBook: ULT,
+      system: "power",
+      type: "article",
+      sphere: "dark-usop",
+    };
+    expect(
+      supersededByPolishedChecker(
+        [article],
+        books,
+        undefined,
+        sphereIds,
+      )(article),
+    ).toBe(false);
+  });
+
+  it("hides cascaded entries in Polished mode, and restores them elsewhere", () => {
+    const provenance = classifyEntryProvenance(
+      books.get(ULT),
+      undefined,
+      "power",
+      { supersededByPolished: true },
+    );
+    const visible = (
+      over: Partial<ReturnType<typeof buildDefaultPreferences>>,
+    ) =>
+      isEntryVisibleForPreferences("power", provenance, {
+        ...buildDefaultPreferences(),
+        ...over,
+      });
+    expect(visible({ powerEdition: "polished" })).toBe(false);
+    expect(visible({ powerEdition: "ultimate" })).toBe(true);
+    expect(
+      visible({
+        powerEdition: "polished",
+        hiddenPublishers: ["diamond-recreational-studios"],
+      }),
+    ).toBe(true);
   });
 });
 

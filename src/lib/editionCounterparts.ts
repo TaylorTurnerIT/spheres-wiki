@@ -138,6 +138,9 @@ export type EditionEntry = {
   sourceBook: string;
   edition?: PowerEdition;
   system?: string;
+  type?: string;
+  /** The parent sphere id of a talent, feat or drawback. */
+  sphere?: string;
 };
 
 /** The parent scope of an entry: its canonical sphere or class id. */
@@ -336,22 +339,57 @@ export function buildSupersededByPolishedKeys<T extends EditionEntry>(
   return keys;
 }
 
+/** Entry types whose parent sphere can be superseded as a whole. */
+const SPHERE_CHILD_TYPES: ReadonlySet<string> = new Set([
+  "talent",
+  "feat",
+  "drawback",
+]);
+
+/**
+ * The id of every Power sphere that a Polished sphere replaces (such as
+ * `dark-usop`). Pass it to the checkers below so the children of a replaced
+ * sphere are superseded too, even when no Polished entry shares their id.
+ */
+export function supersededSphereIdsByPolished(
+  spheres: Iterable<SphereEntry>,
+  bookMetaMap: Map<string, BookMeta>,
+): Set<string> {
+  const all = Array.from(spheres);
+  const isSuperseded = supersededByPolishedChecker(all, bookMetaMap);
+  return new Set(all.filter(isSuperseded).map((sphere) => sphere.id));
+}
+
+/** Whether the entry is a child of a sphere that a Polished sphere replaces. */
+function hasSupersededParentSphere(
+  entry: EditionEntry,
+  supersededSphereIds: ReadonlySet<string> | undefined,
+): boolean {
+  if (!supersededSphereIds || entry.sphere === undefined) return false;
+  return (
+    SPHERE_CHILD_TYPES.has(entry.type ?? "") &&
+    supersededSphereIds.has(entry.sphere)
+  );
+}
+
 /**
  * Whether a Polished rework replaces this entry. Ultimate and edition-neutral
  * Power entries qualify; a neutral entry with a Polished counterpart in the
- * same scope would otherwise duplicate it in Polished mode.
+ * same scope would otherwise duplicate it in Polished mode. A sphere child
+ * also qualifies when its whole parent sphere is superseded.
  */
 function isSupersededByPolished<T extends EditionEntry>(
   entry: T,
   keys: ReadonlySet<string>,
   bookMetaMap: Map<string, BookMeta>,
   scopeOf?: EditionScope<T>,
+  supersededSphereIds?: ReadonlySet<string>,
 ): boolean {
-  if (keys.size === 0 || entry.system !== "power") return false;
+  if (entry.system !== "power") return false;
   const edition = powerEntryEdition(entry, bookMetaMap);
+  if (edition === "polished" || edition === "original") return false;
   return (
-    edition !== "polished" &&
-    edition !== "original" &&
+    hasSupersededParentSphere(entry, supersededSphereIds) ||
     keys.has(pairingKey(entry, scopeOf))
   );
 }
@@ -359,15 +397,24 @@ function isSupersededByPolished<T extends EditionEntry>(
 /**
  * A checker for one entry type: is an Ultimate or edition-neutral Power entry
  * replaced by a Polished rework? Built once per list or page from every entry
- * of that type.
+ * of that type. `supersededSphereIds` (from `supersededSphereIdsByPolished`)
+ * cascades a replaced parent sphere onto its talents, feats and drawbacks.
  */
 export function supersededByPolishedChecker<T extends EditionEntry>(
   entries: Iterable<T>,
   bookMetaMap: Map<string, BookMeta>,
   scopeOf?: EditionScope<T>,
+  supersededSphereIds?: ReadonlySet<string>,
 ): (entry: T) => boolean {
   const keys = buildSupersededByPolishedKeys(entries, bookMetaMap, scopeOf);
-  return (entry) => isSupersededByPolished(entry, keys, bookMetaMap, scopeOf);
+  return (entry) =>
+    isSupersededByPolished(
+      entry,
+      keys,
+      bookMetaMap,
+      scopeOf,
+      supersededSphereIds,
+    );
 }
 
 /**
@@ -378,9 +425,15 @@ export function supersededKeysByPolished<T extends EditionEntry>(
   entries: Iterable<T>,
   bookMetaMap: Map<string, BookMeta>,
   scopeOf?: EditionScope<T>,
+  supersededSphereIds?: ReadonlySet<string>,
 ): Set<string> {
   const all = Array.from(entries);
-  const isSuperseded = supersededByPolishedChecker(all, bookMetaMap, scopeOf);
+  const isSuperseded = supersededByPolishedChecker(
+    all,
+    bookMetaMap,
+    scopeOf,
+    supersededSphereIds,
+  );
   return new Set(all.filter(isSuperseded).map(supersededEntryKey));
 }
 

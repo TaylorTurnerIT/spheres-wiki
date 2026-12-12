@@ -31,15 +31,15 @@ The following conditions are emotion effects that can be applied with the emotiv
 
 | Initial Emotion | Second Stage | Third Stage | Fourth Stage |
 |---|---|---|---|
-| Fascinated<sup>1</sup> | – | – | – |
-| Shaken<sup>2</sup> | Frightened | Panicked | Cowering |
+| Fascinated¹ | – | – | – |
+| Shaken² | Frightened | Panicked | Cowering |
 | **If Using *Spheres of Guile*** |  |  |  |
 | Angry | Livid | Enraged | Frenzied |
 | Impressed | – | – | – |
 | Uncertain | Shocked | Dumbfounded | – |
 
-<sup>**1:** Once a creature has been fascinated by this effect, if they lose the fascinated condition, they cannot be fascinated again (and consider this *gloom* to be an obvious threat).</sup>  
-<sup>**2:** The sphere effect gains the fear descriptor.</sup>
+¹ Once a creature has been fascinated by this effect, if they lose the fascinated condition, they cannot be fascinated again (and consider this *gloom* to be an obvious threat).  
+² The sphere effect gains the fear descriptor.
 
 ### Lethargic Darkness (blot, darkness)
 

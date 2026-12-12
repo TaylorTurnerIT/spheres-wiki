@@ -34,6 +34,7 @@ import {
   supersededKeysByPolished,
   supersededByPolishedChecker,
   supersededEntryKey,
+  supersededSphereIdsByPolished,
   TALENT_SCOPE,
 } from '@/lib/editionCounterparts';
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
@@ -90,9 +91,15 @@ export async function getStaticPaths() {
   const paths = [];
   const editions = buildEditionInfo(sphereMap.values(), bookMetaMap, SPHERE_PAIRING);
   const isSphereSuperseded = supersededByPolishedChecker(sphereMap.values(), bookMetaMap);
+  // A replaced sphere (dark-usop) supersedes its children everywhere except on
+  // its own page, which must keep showing them (keep per-entry sets there).
+  const supersededSphereIds = supersededSphereIdsByPolished(sphereMap.values(), bookMetaMap);
   const supersededTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE);
   const supersededFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap);
   const supersededDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap);
+  const cascadedTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE, supersededSphereIds);
+  const cascadedFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap, undefined, supersededSphereIds);
+  const cascadedDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap, undefined, supersededSphereIds);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, sphere] of sphereMap) {
@@ -188,9 +195,9 @@ export async function getStaticPaths() {
           edition,
           superseded: {
             sphere: isSphereSuperseded(sphere),
-            talents: supersededTalentIds,
-            feats: supersededFeatIds,
-            drawbacks: supersededDrawbackIds,
+            talents: supersededSphereIds.has(sphere.id) ? supersededTalentIds : cascadedTalentIds,
+            feats: supersededSphereIds.has(sphere.id) ? supersededFeatIds : cascadedFeatIds,
+            drawbacks: supersededSphereIds.has(sphere.id) ? supersededDrawbackIds : cascadedDrawbackIds,
           },
         },
         ...(cacheKey ? { cacheKey } : {}),

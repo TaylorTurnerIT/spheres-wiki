@@ -146,10 +146,13 @@ describe("parse-polished-dark: body conversion", () => {
     const md = convertLines([
       "||~ A ||~ B ||",
       "|| Fascinated^^1^^ || – ||",
+      "^^**2:** The sphere effect gains the fear descriptor.^^",
       "|| **If Using //Spheres of Guile**// ||  ||",
     ]);
     expect(md).toContain("| A | B |");
-    expect(md).toContain("Fascinated<sup>1</sup>");
+    expect(md).toContain("Fascinated¹");
+    expect(md).toContain("² The sphere effect gains the fear descriptor.");
+    expect(md).not.toMatch(/<\/?sup/);
     expect(md).toContain("**If Using *Spheres of Guile***");
   });
 
@@ -169,7 +172,7 @@ describe("parse-polished-dark: word conservation", () => {
     expect(
       tokenize("see [https://x.test/a sleep] then [[[dark | Dark Sphere]]]"),
     ).toEqual(["see", "sleep", "then", "dark", "sphere"]);
-    expect(tokenize("see [*sleep*](https://x.test/a)<sup>1</sup>")).toEqual([
+    expect(tokenize("see [*sleep*](https://x.test/a)¹")).toEqual([
       "see",
       "sleep",
       "1",
@@ -205,6 +208,26 @@ describe("Polished Dark content (real files)", () => {
         expect(fm.edition, `${dir}/${file}`).toBeUndefined();
       }
     }
+  });
+
+  it("emits pure Markdown with no raw HTML tags", () => {
+    const dirs = [
+      "power/spheres/dark",
+      "power/spheres/dark/talents",
+      "power/casting-traditions/drawbacks/spheres/dark",
+      "power/feats/dark",
+      "power/feats/teamwork",
+      "power/feats/general",
+    ];
+    let checked = 0;
+    for (const dir of dirs) {
+      for (const file of mdFiles(dir)) {
+        const { body } = readEntry(path.join(dir, file));
+        expect(body, `${dir}/${file}`).not.toMatch(/<\/?[a-z][^>]*>/i);
+        checked += 1;
+      }
+    }
+    expect(checked).toBe(56);
   });
 
   it("defines the Dark sphere with the base-ability markers", () => {

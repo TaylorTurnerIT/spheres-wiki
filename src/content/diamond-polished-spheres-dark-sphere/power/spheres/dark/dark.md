@@ -73,7 +73,7 @@ The Polished Dark sphere introduces a number of tags unique to this sphere (whic
 
 **Talents with Sphere-Specific Tags:** Polished Dark sphere talents may have the (blot), (darkness), (meld), and (shadow) tags listed in the talent name. These tags are listed for convenience, indicating that the talent grants an option with the relevant tag.
 
-## Dual Sphere Feat Rules
+## Dual Sphere Feats
 
 Feats with the (dual sphere) tag allow you to combine the effects of multiple spheres either by combining the effects of multiple spheres as part of using a single sphere ability, or by granting new sphere abilities which can be used to interact with those spheres.
 
