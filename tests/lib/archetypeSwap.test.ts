@@ -1,0 +1,305 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
+import {
+  describeConflict,
+  findArchetypeConflict,
+  isArchetypeCompatible,
+  pickReplacers,
+  planArchetypeSwap,
+  type SwapFeature,
+} from "../../src/lib/archetypeSwap";
+import { resolveClassAttachments } from "../../src/lib/classAttachments";
+import { normalizeEntryData } from "../../src/lib/entryNormalization";
+import { buildResolvedMaps } from "../../src/lib/resolveEntries";
+import type {
+  AnyEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+} from "../../src/lib/types";
+
+function feature(
+  featureId: string,
+  archetypeId: string,
+  extra: Partial<SwapFeature> = {},
+): SwapFeature {
+  return {
+    featureId,
+    name: featureId,
+    archetypeId,
+    level: 1,
+    replaces: [],
+    alters: [],
+    mutuallyExclusive: true,
+    classOverrides: {},
+    ...extra,
+  };
+}
+
+const upper = (id: string) => id.toUpperCase();
+
+describe("archetype conflicts", () => {
+  it("never conflicts between the features of one archetype", () => {
+    const own = [
+      feature("a", "one", { replaces: ["bond"] }),
+      feature("b", "one", { replaces: ["bond"] }),
+      feature("c", "one", { alters: ["bond"] }),
+      feature("d", "one", { alters: ["bond"] }),
+      feature("e", "one", { classOverrides: { "hit-die": "d8" } }),
+      feature("f", "one", { classOverrides: { "hit-die": "d6" } }),
+    ];
+    expect(findArchetypeConflict(own)).toBeNull();
+  });
+
+  it.each([
+    [
+      { replaces: ["bond"] },
+      { replaces: ["bond"] },
+      "Archetypes ONE and TWO both attempt to replace the same feature (Bond).",
+    ],
+    [
+      { alters: ["bond"] },
+      { replaces: ["bond"] },
+      "Archetype TWO replaces and ONE alters the same feature (Bond).",
+    ],
+    [
+      { alters: ["bond"] },
+      { alters: ["bond"] },
+      "Archetypes ONE and TWO both attempt to alter the same feature (Bond).",
+    ],
+    [
+      { classOverrides: { "hit-die": "d8" } },
+      { classOverrides: { "hit-die": "d6" } },
+      "Archetypes ONE and TWO both attempt to override the same class property (hit-die).",
+    ],
+  ])("describes a conflict between two archetypes (%#)", (a, b, message) => {
+    const conflict = findArchetypeConflict([
+      feature("a", "one", a),
+      feature("b", "two", b),
+    ]);
+    expect(conflict).not.toBeNull();
+    if (!conflict) return;
+    expect(describeConflict(conflict, upper, () => "Bond")).toBe(message);
+  });
+
+  it("lets two non-exclusive features share a base feature", () => {
+    const shared = { replaces: ["bond"], mutuallyExclusive: false };
+    expect(
+      findArchetypeConflict([
+        feature("a", "one", shared),
+        feature("b", "two", shared),
+      ]),
+    ).toBeNull();
+  });
+
+  it("checks a candidate against the selected archetypes only", () => {
+    const features = [
+      feature("a", "one", { replaces: ["bond"] }),
+      feature("b", "one", { replaces: ["bond"] }),
+      feature("c", "two", { alters: ["bond"] }),
+    ];
+    expect(isArchetypeCompatible("one", [], features)).toBe(true);
+    expect(isArchetypeCompatible("one", ["one"], features)).toBe(true);
+    expect(isArchetypeCompatible("two", ["one"], features)).toBe(false);
+  });
+});
+
+describe("planArchetypeSwap", () => {
+  const baseIds = new Set(["bond", "training", "trick"]);
+
+  it("gives every replacement its own card", () => {
+    const plan = planArchetypeSwap(baseIds, [
+      feature("late", "one", { level: 9, replaces: ["bond"] }),
+      feature("early", "one", { level: 1, replaces: ["bond"] }),
+    ]);
+    expect(plan.cards.map((c) => [c.feature.featureId, c.slot])).toEqual([
+      ["early", "bond"],
+      ["late", null],
+    ]);
+    expect(plan.hidden).toEqual([]);
+  });
+
+  it("uses the next free base card and hides the rest", () => {
+    const plan = planArchetypeSwap(baseIds, [
+      feature("impaler", "one", { level: 2, replaces: ["trick"] }),
+      feature("shroud", "one", { level: 3, replaces: ["training", "trick"] }),
+      feature("vajra", "one", { replaces: ["bond", "missing"] }),
+    ]);
+    expect(plan.cards.map((c) => [c.feature.featureId, c.slot])).toEqual([
+      ["vajra", "bond"],
+      ["impaler", "trick"],
+      ["shroud", "training"],
+    ]);
+    expect(plan.hidden).toEqual([]);
+
+    const both = planArchetypeSwap(baseIds, [
+      feature("merge", "one", { replaces: ["bond", "trick"] }),
+    ]);
+    expect(both.hidden).toEqual(["trick"]);
+  });
+
+  it("moves an alteration of a replaced feature to the replacement", () => {
+    const plan = planArchetypeSwap(baseIds, [
+      feature("blade", "one", { replaces: ["bond"], alters: ["training"] }),
+      feature("tweak", "one", { level: 2, alters: ["bond"] }),
+    ]);
+    expect(
+      plan.alterations.map((a) => [
+        a.feature.featureId,
+        a.targetId,
+        a.hostId,
+        a.reference,
+      ]),
+    ).toEqual([
+      ["blade", "training", "training", true],
+      ["tweak", "bond", "blade", false],
+    ]);
+  });
+
+  it("gives a feature its own card when it touches no base card", () => {
+    const plan = planArchetypeSwap(baseIds, [
+      feature("new", "one"),
+      feature("lost", "one", { alters: ["missing"] }),
+    ]);
+    expect(plan.cards.map((c) => c.slot)).toEqual([null, null]);
+    expect(plan.alterations).toEqual([]);
+  });
+});
+
+describe("pickReplacers", () => {
+  const replacers = [
+    feature("second", "one", { level: 2 }),
+    feature("third", "one", { level: 3 }),
+  ];
+  const ids = (level: number) =>
+    pickReplacers(replacers, level).map((f) => f.featureId);
+
+  it("names the replacement gained at or before the level", () => {
+    expect(ids(2)).toEqual(["second"]);
+    expect(ids(4)).toEqual(["third"]);
+    expect(ids(1)).toEqual(["second"]);
+  });
+});
+
+// ── Real content ────────────────────────────────────────────────────────────
+
+const contentRoot = path.resolve("src/content");
+
+function loadClassArchetypes() {
+  const bookMetaMap = new Map<string, BookMeta>();
+  const books: Parameters<typeof buildResolvedMaps>[0] = [];
+  for (const slug of fs.readdirSync(contentRoot)) {
+    const bookFile = path.join(contentRoot, slug, "_book.yaml");
+    if (!fs.existsSync(bookFile)) continue;
+    const meta = parseYaml(fs.readFileSync(bookFile, "utf8"));
+    bookMetaMap.set(slug, { slug, ...meta });
+    const files = fs.globSync(
+      "*/{classes,class-features,archetypes,archetype-features}/**/*.md",
+      { cwd: path.join(contentRoot, slug) },
+    );
+    const entries = files.sort().map((file) => {
+      const text = fs.readFileSync(path.join(contentRoot, slug, file), "utf8");
+      const [, frontmatter] = text.split(/^---\r?$/m);
+      return {
+        ...normalizeEntryData(parseYaml(frontmatter), file),
+        sourceBook: slug,
+      } as AnyEntry;
+    });
+    books.push({ ...meta, slug, sourceBookTitle: meta.title, entries });
+  }
+  const maps = buildResolvedMaps(books);
+  const sources = {
+    classTraits: [],
+    archetypes: [...maps.archetypeMap.values()],
+    archetypeFeatures: [...maps.archetypeFeatureMap.values()],
+    bookMetaMap,
+  };
+  const systems = new Set(["power", "might", "guile", "champions"]);
+  return [...maps.classMap.values()]
+    .filter((cls) => systems.has(cls.system))
+    .flatMap((cls) => {
+      const classFeatures = [...maps.classFeatureMap.values()].filter(
+        (f) => f.system === cls.system && f.className === cls.id,
+      );
+      const attached = resolveClassAttachments(cls, classFeatures, sources);
+      const features = attached.archetypeFeatures.map(toSwapFeature);
+      const baseIds = new Set(classFeatures.map((f) => f.id));
+      return [...Map.groupBy(features, (f) => f.archetypeId)].map(
+        ([archetypeId, own]) => ({
+          key: `${cls.system}/${cls.id}/${archetypeId}`,
+          baseIds,
+          features: own,
+        }),
+      );
+    });
+}
+
+function toSwapFeature(entry: ArchetypeFeatureEntry): SwapFeature {
+  return feature(
+    entry.id,
+    entry.isAlternateClassFeature ? entry.id : entry.archetypeId,
+    {
+      level: entry.level,
+      replaces: entry.replaces ?? [],
+      alters: entry.alters ?? [],
+      mutuallyExclusive: entry.mutuallyExclusive !== false,
+      classOverrides: entry.classOverrides ?? {},
+    },
+  );
+}
+
+describe("archetypes of real class pages", () => {
+  const archetypes = loadClassArchetypes();
+
+  it("has archetypes whose features share a base feature", () => {
+    const sharing = archetypes.filter(({ features }) => {
+      const touched = features.flatMap((f) => [...f.replaces, ...f.alters]);
+      return new Set(touched).size < touched.length;
+    });
+    expect(sharing.map((a) => a.key)).toContain(
+      "champions/dragoon/mech-dragoon",
+    );
+  });
+
+  it("selects every archetype without a conflict", () => {
+    const conflicting = archetypes
+      .filter(({ features }) => findArchetypeConflict(features))
+      .map((a) => a.key);
+    expect(conflicting).toEqual([]);
+  });
+
+  it("shows every feature of every archetype on a card", () => {
+    const missing = archetypes.flatMap(({ key, baseIds, features }) => {
+      const plan = planArchetypeSwap(baseIds, features);
+      const shown = new Set(
+        [...plan.cards, ...plan.alterations].map((c) => c.feature.featureId),
+      );
+      return features
+        .filter((f) => !shown.has(f.featureId))
+        .map((f) => `${key}: ${f.featureId}`);
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it("shows every alteration on the altered card or its replacement", () => {
+    const missing = archetypes.flatMap(({ key, baseIds, features }) => {
+      const plan = planArchetypeSwap(baseIds, features);
+      return features.flatMap((f) => {
+        const hosts = new Set([
+          f.featureId,
+          ...plan.alterations
+            .filter((a) => a.feature === f)
+            .map((a) => a.hostId),
+        ]);
+        return f.alters
+          .filter((id) => baseIds.has(id))
+          .filter(
+            (id) => !hosts.has(plan.replaced.get(id)?.[0].featureId ?? id),
+          )
+          .map((id) => `${key}: ${f.featureId} -> ${id}`);
+      });
+    });
+    expect(missing).toEqual([]);
+  });
+});
