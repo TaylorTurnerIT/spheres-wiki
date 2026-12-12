@@ -13,7 +13,11 @@ sectionDefinitions:
 
 ---
 
-Practitioners of the Open Hand sphere are unarmed fighters who deal additional damage with their unarmed strikes as described in the unarmed strike practitioner table. **Associated Feat:** Improved Unarmed Strike.
+Masters of unarmed combat, Open Hand practitioners are known for their varied styles and unorthodox combat technique. Open Hand practitioners are unarmed fighters who deal additional damage with their unarmed strikes as described in the unarmed strike practitioner table. **Associated Feat:** Improved Unarmed Strike.
+
+In addition, all practitioners of the Open Hand sphere gain the following ability:
+
+[Sweep]
 
 ## Unarmed Combatants
 
