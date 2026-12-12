@@ -465,7 +465,13 @@ describe("reconciliation with the archive", () => {
     inventory.pages[0].slug = "fate";
     inventory.pages[0].system = "power";
     inventory.pages[0].items = [
-      { name: "Frenzy", id: "frenzy", section: "Talents", status: "ported" },
+      {
+        name: "Frenzy",
+        id: "frenzy",
+        section: "Talents",
+        status: "ported",
+        repo_path: null,
+      },
     ];
     const first = reconcileInventoryData(inventory, contentDir, { archiveDir });
     const [item] = first.pages[0].items;
