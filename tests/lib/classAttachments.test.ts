@@ -1824,10 +1824,6 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
         replaces: ["fey-adept-truesight"],
       },
       {
-        id: "inspired-inventor-inspired-construction",
-        alters: ["fey-adept-shadowstuff-sop"],
-      },
-      {
         id: "inspired-inventor-manifold-technologies",
         replaces: [
           "fey-adept-hide-in-plain-sight",
@@ -1849,6 +1845,13 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
         expect(feature.alters).toEqual(expected.alters);
       }
     }
+
+    // The class page swapper reads two exclusive features on one base feature as
+    // a conflict, even inside one archetype.
+    const inventorTargets = relevantFeatures
+      .filter((af) => af.archetypeId === "inspired-inventor")
+      .flatMap((af) => [...(af.replaces ?? []), ...(af.alters ?? [])]);
+    expect(new Set(inventorTargets).size).toBe(inventorTargets.length);
 
     const resolvedTargets = relevantFeatures.flatMap((af) => [
       ...(af.replaces ?? []),
