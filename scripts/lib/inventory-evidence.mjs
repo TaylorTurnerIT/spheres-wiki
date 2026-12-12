@@ -269,7 +269,7 @@ function blockEnd(parsed, position) {
 }
 
 const NOISE_LINE_RE =
-  /^\s*(?:\^\^.*\^\^|\[\[.*\]\]|-{4,}|(?:\*\*|__)?Source:.*)\s*$/i;
+  /^\s*(?:\^\^.*\^\^|\[\[.*\]\]|-{4,}|(?:\*\*|__)?Source:.*|\$\d+(?:\.\d\d)?)\s*$/i;
 
 /** `++++ Arcane Tension: The power princess may…` keeps its text in the title. */
 const INLINE_HEADING_RE = /^[^:]{2,60}:\s+((?:\S+\s+){7,}\S.*)$/;
@@ -279,6 +279,15 @@ function openingText({ kind, title, rest }) {
   return title.match(INLINE_HEADING_RE)?.[1] ?? "";
 }
 
+const HEADER_ROW_RE = /^\s*(?:\|\|+~[^|]*)+\|\|\s*$/;
+const MERGED_CELL_RE = /^\s*\|\|.*\|\|\|\|~/;
+
+/** A header with merged cells is laid out differently in Markdown. */
+function withoutMergedHeaders(lines) {
+  if (!lines.some((line) => MERGED_CELL_RE.test(line))) return lines;
+  return lines.filter((line) => !HEADER_ROW_RE.test(line));
+}
+
 function blockText(parsed, position) {
   const anchor = parsed.anchors[position];
   if (ONE_LINE_KINDS.has(anchor.kind)) return parsed.lines[anchor.line];
@@ -286,7 +295,7 @@ function blockText(parsed, position) {
   const body = parsed.lines
     .slice(anchor.line + 1, blockEnd(parsed, position))
     .filter((line) => !NOISE_LINE_RE.test(line));
-  return [lead, ...body].join("\n");
+  return [lead, ...withoutMergedHeaders(body)].join("\n");
 }
 
 function singular(key) {
@@ -449,7 +458,38 @@ function chunkWords(words) {
   return chunks;
 }
 
+/** Paragraphs shorter than this are labels. */
+const MIN_CHUNK_WORDS = 4;
+
+/**
+ * Chunk each paragraph on its own. A block is often split into several entries,
+ * and a chunk across that boundary would never be found.
+ */
+const TITLE_LINE_RE = /^\s*\++\*?\s/;
+/** `The following tricks require 14th level` is each entry's prerequisite. */
+const LEVEL_HEADER_LINE_RE = /^\s*The following .{0,40}requires? .{0,20}level/i;
+
+function isRulesLine(line) {
+  return !TITLE_LINE_RE.test(line) && !LEVEL_HEADER_LINE_RE.test(line);
+}
+
+function blockChunks(block) {
+  const paragraphs = block.text
+    .split("\n")
+    .filter(isRulesLine)
+    .map(normalizeText)
+    .filter((words) => words.split(" ").length >= MIN_CHUNK_WORDS);
+  return (paragraphs.length ? paragraphs : [block.words]).flatMap(chunkWords);
+}
+
+/**
+ * A short text can match by chance, so it needs its name. A long one is proof
+ * on its own: a collective heading (`Agent Ploys`) is often split into entries.
+ */
+const SELF_EVIDENT_WORDS = 80;
+
 function hasName(block, docs) {
+  if (block.words.split(" ").length >= SELF_EVIDENT_WORDS) return true;
   return block.nameKeys.some((key) =>
     docs.some((doc) => doc.words.includes(` ${key} `)),
   );
@@ -547,7 +587,7 @@ function scoreBlock(block, docs) {
     const best = bestCount(docs, shortChunks(block));
     return { coverage: best.count > 0 ? 1 : 0, relRepo: best.relRepo };
   }
-  const chunks = chunkWords(block.words);
+  const chunks = blockChunks(block);
   const found = chunks.filter((chunk) => inDocs(docs, chunk));
   return {
     coverage: cappedCoverage(found.length / chunks.length, block.words, docs),

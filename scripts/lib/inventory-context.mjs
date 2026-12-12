@@ -122,24 +122,28 @@ function bookNames(records) {
   return byBook;
 }
 
+/** Book slugs by normalized title, and titles by slug. */
 function bookTitles(slugs, repoRoot) {
   const byTitle = new Map();
+  const bySlug = new Map();
   for (const slug of slugs) {
     const file = path.join(repoRoot, "src/content", slug, "_book.yaml");
     if (!fs.existsSync(file)) continue;
     const { title } = parseYaml(fs.readFileSync(file, "utf8")) ?? {};
-    if (title) byTitle.set(normalizeText(title), slug);
+    if (!title) continue;
+    byTitle.set(normalizeText(title), slug);
+    bySlug.set(slug, title);
   }
-  return byTitle;
+  return { byTitle, bySlug };
 }
 
 /** Names on one page that only another book edition of the page holds. */
 export function pageEditionGaps(page, context) {
   return findEditionGaps(
     context.readSource(page.file),
-    context.bookByTitle,
+    context.books.byTitle,
     context.namesByBook,
-  );
+  ).map((gap) => ({ ...gap, book_title: context.books.bySlug.get(gap.book) }));
 }
 
 /** Read archive pages and repo files once, for one reconciliation run. */
@@ -162,7 +166,7 @@ export function createEvidenceContext(index, { repoRoot, archiveDir }) {
     readSource,
     wordRuns: lazyWordRuns(index, readDocument),
     namesByBook,
-    bookByTitle: bookTitles(namesByBook.keys(), repoRoot),
+    books: bookTitles(namesByBook.keys(), repoRoot),
   };
 }
 

@@ -23,14 +23,14 @@
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 27,
-      "ported": 682
+      "partial": 23,
+      "ported": 686
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 27,
-      "ported": 682
+      "partial": 23,
+      "ported": 686
     },
     "pages_by_system": {
       "champions": 136,
@@ -49,8 +49,8 @@
       },
       "guile": {
         "out-of-scope": 1,
-        "partial": 7,
-        "ported": 68
+        "partial": 4,
+        "ported": 71
       },
       "meta": {
         "meta": 31
@@ -73,8 +73,8 @@
       },
       "power": {
         "meta": 1,
-        "partial": 8,
-        "ported": 296
+        "partial": 7,
+        "ported": 297
       }
     },
     "pages_by_system_category": {
@@ -174,8 +174,8 @@
       },
       "class": {
         "out-of-scope": 1,
-        "partial": 6,
-        "ported": 36
+        "partial": 4,
+        "ported": 38
       },
       "class-options": {
         "ported": 27
@@ -196,8 +196,7 @@
       },
       "guide": {
         "out-of-scope": 1,
-        "partial": 1,
-        "ported": 12
+        "ported": 13
       },
       "items": {
         "ported": 23
@@ -227,8 +226,8 @@
         "ported": 41
       },
       "sphere": {
-        "partial": 14,
-        "ported": 61
+        "partial": 13,
+        "ported": 62
       },
       "templates": {
         "ported": 1
@@ -239,10 +238,10 @@
     },
     "items_total": 20067,
     "items_by_status": {
-      "missing": 55,
-      "out-of-scope": 454,
-      "partial": 22,
-      "ported": 19529,
+      "missing": 36,
+      "out-of-scope": 470,
+      "partial": 19,
+      "ported": 19535,
       "unverified": 7
     },
     "items_by_system_status": {
@@ -252,14 +251,14 @@
         "ported": 2397
       },
       "guile": {
-        "missing": 10,
+        "missing": 8,
         "out-of-scope": 39,
-        "partial": 5,
-        "ported": 2744
+        "partial": 2,
+        "ported": 2749
       },
       "might": {
-        "missing": 11,
-        "out-of-scope": 87,
+        "missing": 6,
+        "out-of-scope": 92,
         "partial": 3,
         "ported": 3860,
         "unverified": 4
@@ -271,16 +270,15 @@
         "unverified": 1
       },
       "out-of-scope": {
-        "missing": 11,
-        "out-of-scope": 328
+        "out-of-scope": 339
       },
       "pf1e": {
         "ported": 246
       },
       "power": {
-        "missing": 17,
+        "missing": 16,
         "partial": 10,
-        "ported": 7923,
+        "ported": 7924,
         "unverified": 2
       }
     },
@@ -305,10 +303,8 @@
         "ported": 42
       },
       "class-feature": {
-        "missing": 2,
         "out-of-scope": 102,
-        "partial": 2,
-        "ported": 772
+        "ported": 776
       },
       "class-trait": {
         "out-of-scope": 5,
@@ -329,8 +325,7 @@
         "ported": 549
       },
       "feat": {
-        "missing": 9,
-        "out-of-scope": 94,
+        "out-of-scope": 103,
         "ported": 1417
       },
       "item": {
@@ -343,14 +338,14 @@
         "ported": 23
       },
       "option": {
-        "missing": 6,
-        "out-of-scope": 95,
+        "missing": 5,
+        "out-of-scope": 96,
         "partial": 4,
         "ported": 2315
       },
       "other": {
-        "missing": 8,
-        "out-of-scope": 117,
+        "missing": 3,
+        "out-of-scope": 122,
         "partial": 1,
         "ported": 1318
       },
@@ -363,10 +358,10 @@
         "ported": 332
       },
       "rule": {
-        "missing": 25,
-        "out-of-scope": 1,
-        "partial": 7,
-        "ported": 691,
+        "missing": 24,
+        "out-of-scope": 2,
+        "partial": 6,
+        "ported": 692,
         "unverified": 6
       },
       "sphere": {
@@ -396,8 +391,7 @@
         "ported": 110
       },
       "variant": {
-        "missing": 1,
-        "ported": 1
+        "ported": 2
       },
       "virtue": {
         "ported": 4
@@ -710,22 +704,6 @@
         "notes": "Reconciled against src/content/: 62/63 extracted item(s) ported (0 missing)."
       },
       {
-        "slug": "polished-dark",
-        "title": "Polished Dark",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Diamond Polished Spheres: Dark Sphere"
-        ],
-        "items_total": 60,
-        "items_ported": 59,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Ported in Phase 2B into diamond-polished-spheres-dark-sphere/power/ (Polished Dark sphere at /power/dark/, 2 base abilities, 19 basic talents, 7 advanced talents, 9 sphere drawbacks, 17 feats, and Polished archetypes)."
-      },
-      {
         "slug": "trap",
         "title": "Trap",
         "system": "might",
@@ -791,42 +769,6 @@
       }
     ],
     "p1_might_guile_champions_classes_and_traits": [
-      {
-        "slug": "agent",
-        "title": "Agent",
-        "system": "guile",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Guile",
-          "Arcforge Players Compendium",
-          "Baron's Uncanny Gateway"
-        ],
-        "items_total": 50,
-        "items_ported": 48,
-        "items_partial": 0,
-        "items_missing": 2,
-        "notes": "Reconciled against src/content/: 26/50 extracted item(s) ported (24 missing)."
-      },
-      {
-        "slug": "mastermind",
-        "title": "Mastermind",
-        "system": "guile",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Guile",
-          "Baron's Uncanny Gateway",
-          "Baron’s Uncanny Gateway"
-        ],
-        "items_total": 122,
-        "items_ported": 120,
-        "items_partial": 2,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 20/122 extracted item(s) ported (102 missing)."
-      },
       {
         "slug": "sentinel",
         "title": "Sentinel",
@@ -948,24 +890,6 @@
         "items_partial": 1,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 102/103 extracted item(s) ported (0 missing)."
-      },
-      {
-        "slug": "using-spheres-of-guile",
-        "title": "Using Spheres Of Guile",
-        "system": "guile",
-        "category": "guide",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres of Guile",
-          "Legends of the Spheres",
-          "Spheres of Origin"
-        ],
-        "items_total": 35,
-        "items_ported": 34,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 34/35 extracted item(s) ported (0 missing)."
       }
     ],
     "p2_spheres_class_archetypes": [],
@@ -6182,8 +6106,9 @@
           "kind": "option",
           "section": "1-Point Customizations",
           "source_book": "Arcforge Players Compendium",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Chakra Bind, Lesser",
@@ -6734,7 +6659,7 @@
         "Arcforge Players Compendium",
         "Baron's Uncanny Gateway"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -6775,7 +6700,7 @@
         "src/content/spheres-of-guile/guile/class-features/agent/agent-web-of-secrets.md",
         "src/content/spheres-of-guile/guile/class-features/agent/agent-you-do-not-know-me.md"
       ],
-      "notes": "Reconciled against src/content/: 26/50 extracted item(s) ported (24 missing).",
+      "notes": "Reconciled against src/content/: all 50 extracted item(s) ported.",
       "items": [
         {
           "name": "Agent",
@@ -7040,10 +6965,11 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Arcforge Players Compendium",
-          "status": "missing",
-          "repo_path": null,
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/class-traits/agent/agent-imposture.md",
           "in_flight_branch": null,
-          "in_flight_path": null
+          "in_flight_path": null,
+          "evidence": "source-text"
         },
         {
           "name": "Agility",
@@ -7128,10 +7054,11 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Spheres of Guile",
-          "status": "missing",
-          "repo_path": null,
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/class-traits/agent/agent-revolt-conspiracy.md",
           "in_flight_branch": null,
-          "in_flight_path": null
+          "in_flight_path": null,
+          "evidence": "source-text"
         },
         {
           "name": "Censorship",
@@ -8376,8 +8303,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Spheres of Akasha",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Akashic Augmentation",
@@ -8403,8 +8331,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Baron's Glorious Arena",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Amateur Astrologist",
@@ -8484,8 +8413,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Spheres of Akasha",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Divine Essence",
@@ -8520,8 +8450,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Baron's Glorious Arena",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Essence Expertise",
@@ -8574,8 +8505,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Spheres of Akasha",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Essence of the Immortal",
@@ -8700,8 +8632,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Baron's Uncanny Gateway",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Sand Slide",
@@ -8763,8 +8696,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Spheres of Akasha",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Stellar Strike",
@@ -8844,8 +8778,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Card Casting 2: Counters and Control",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Veil-Touched Nemesis",
@@ -8907,8 +8842,9 @@
           "kind": "feat",
           "section": "Akashic Feats",
           "source_book": "Spheres of Akasha",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Will of the Daeva",
@@ -125054,7 +124990,7 @@
         "Baron's Uncanny Gateway",
         "Baron’s Uncanny Gateway"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-guile/guile/classes/mastermind.md",
@@ -125112,7 +125048,7 @@
         "src/content/spheres-of-guile/guile/class-features/mastermind/mastermind-weapon-and-armor-proficiencies.md",
         "src/content/spheres-of-guile/guile/class-features/mastermind/mastermind-windows-of-the-soul.md"
       ],
-      "notes": "Reconciled against src/content/: 20/122 extracted item(s) ported (102 missing).",
+      "notes": "Reconciled against src/content/: all 122 extracted item(s) ported.",
       "items": [
         {
           "name": "Mastermind",
@@ -126240,7 +126176,7 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Spheres of Guile",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-guile/guile/class-traits/mastermind/mastermind-planned-magical-contingency-sp.md",
           "evidence": "source-text"
         },
@@ -126280,7 +126216,7 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Spheres of Guile",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-guile/guile/class-traits/mastermind/mastermind-fatal-vulnerability-ex.md",
           "evidence": "source-text"
         },
@@ -157028,7 +156964,6 @@
         "src/content/conjurers-handbook/power/archetype-features/pact-master/pact-master-pact-caster.md",
         "src/content/conjurers-handbook/power/archetype-features/pact-master/pact-master-pact-invocations.md",
         "src/content/conjurers-handbook/power/archetype-features/pact-master/pact-master-pact-lore.md",
-        "src/content/ultimate-spheres-of-power/power/archetype-features/pact-master/pact-master-pact-lore.md",
         "src/content/ultimate-spheres-of-power/power/archetype-features/pact-master/pact-master-redirect.md",
         "src/content/ultimate-spheres-of-power/power/archetype-features/pact-master/pact-master-share-form.md"
       ],
@@ -157068,7 +157003,7 @@
           "section": "Archetype Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/pact-master/pact-master-pact-lore.md",
+          "repo_path": "src/content/conjurers-handbook/power/archetype-features/pact-master/pact-master-pact-lore.md",
           "evidence": "source-text"
         },
         {
@@ -161002,7 +160937,7 @@
       "source_books": [
         "Diamond Polished Spheres: Dark Sphere"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/diamond-polished-spheres-dark-sphere/power/spheres/dark/talents/absolute-darkness.md",
@@ -161069,9 +161004,10 @@
           "kind": "variant",
           "section": "Sphere Overview",
           "source_book": "Diamond Polished Spheres: Dark Sphere",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/diamond-polished-spheres-dark-sphere/power/spheres/dark/dark.md"
+          "status": "ported",
+          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/spheres/dark/dark.md",
+          "matched_path": "src/content/diamond-polished-spheres-dark-sphere/power/spheres/dark/dark.md",
+          "evidence": "page-text"
         },
         {
           "name": "Cloak",
@@ -177676,7 +177612,7 @@
           "section": "Ritual Rules",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/rituals.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/rituals.md",
           "matched_path": "src/content/spheres-of-power/power/articles/rituals.md",
           "evidence": "source-text"
         },
@@ -193572,7 +193508,7 @@
           "section": "New Monsters",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
           "matched_path": "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md",
           "evidence": "source-text"
         },
@@ -193726,7 +193662,7 @@
           "section": "New Monsters",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
           "matched_path": "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md",
           "evidence": "source-text"
         },
@@ -206477,8 +206413,9 @@
           "kind": "rule",
           "section": "House Rules",
           "source_book": "Spheres of Power Wiki",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         }
       ],
       "shard": "18_meta_and_unclassified",
@@ -208476,7 +208413,6 @@
         "src/content/inventors-handbook/might/spheres/tech/talents/taser.md",
         "src/content/inventors-handbook/might/articles/tech-expanded-crafting-rules.md",
         "src/content/inventors-handbook/might/spheres/tech/talents/tech-savvy.md",
-        "src/content/inventors-handbook/might/articles/tech-sphere-drones.md",
         "src/content/inventors-handbook/might/articles/tech-technological-options.md",
         "src/content/spheres-of-might/might/class-traits/technician/technician-crossbow-speed-lever.md",
         "src/content/inventors-handbook/might/spheres/tech/talents/tracker-chip.md",
@@ -209588,7 +209524,7 @@
           "section": "Tech Sphere Drones",
           "source_book": "The Inventor's Handbook",
           "status": "ported",
-          "repo_path": "src/content/inventors-handbook/might/articles/tech-sphere-drones.md",
+          "repo_path": "src/content/inventors-handbook/power/articles/tech.md",
           "matched_path": "src/content/inventors-handbook/might/spheres/tech/tech.md",
           "evidence": "source-text"
         },
@@ -209599,7 +209535,7 @@
           "section": "Tech Sphere Drones",
           "source_book": "The Inventor's Handbook",
           "status": "ported",
-          "repo_path": "src/content/inventors-handbook/might/articles/tech-sphere-drones.md",
+          "repo_path": "src/content/inventors-handbook/power/articles/tech.md",
           "matched_path": "src/content/inventors-handbook/might/spheres/tech/tech.md",
           "evidence": "source-text"
         },
@@ -213188,7 +213124,7 @@
           "id": "machine-gremlin",
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
-          "source_book": "Arcforge Players Compendium",
+          "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
           "status": "partial",
           "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/machine-gremlin.md",
           "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/machine-gremlin.md",
@@ -213199,7 +213135,7 @@
           "id": "outmoded-encroachment",
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
-          "source_book": "Arcforge Players Compendium",
+          "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
           "status": "partial",
           "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/outmoded-encroachment.md",
           "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/outmoded-encroachment.md",
@@ -213210,7 +213146,7 @@
           "id": "relic-wielder",
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
-          "source_book": "Arcforge Players Compendium",
+          "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
           "status": "partial",
           "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/relic-wielder.md",
           "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/relic-wielder.md",
@@ -213230,7 +213166,7 @@
           "id": "volatile-sprites",
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
-          "source_book": "Arcforge Players Compendium",
+          "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
           "status": "partial",
           "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/volatile-sprites.md",
           "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/volatile-sprites.md",
@@ -213251,7 +213187,7 @@
           "id": "heavy-weapon-training",
           "kind": "talent",
           "section": "Spheres of Influence / New Martial Talents / Equipment Sphere",
-          "source_book": "Arcforge Players Compendium",
+          "source_book": "Arcforge Campaign Setting: Spheres of Influence",
           "status": "missing",
           "repo_path": null,
           "evidence": "other-edition"
@@ -213298,7 +213234,7 @@
           "id": "sprite-targeting",
           "kind": "other",
           "section": "Spheres of Influence / Feats",
-          "source_book": "Arcforge Campaign Setting: Spheres of Influence",
+          "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
           "status": "partial",
           "repo_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/talents/sprite-targeting.md",
           "matched_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/talents/sprite-targeting.md",
@@ -213313,7 +213249,7 @@
           "status": "ported",
           "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/casting-traditions/traditions/custom/akashic.md",
           "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/traditions/custom/akashic-tech.md",
-          "evidence": "structured-tradition"
+          "evidence": "source-text"
         },
         {
           "name": "Ashfielder",
@@ -213363,7 +213299,7 @@
           "source_book": "Arcforge Campaign Setting: Spheres of Influence",
           "status": "ported",
           "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/casting-traditions/traditions/custom/estarian.md",
-          "evidence": "structured-tradition"
+          "evidence": "source-text"
         },
         {
           "name": "Freemen",
@@ -213373,7 +213309,7 @@
           "source_book": "Arcforge Campaign Setting: Spheres of Influence",
           "status": "ported",
           "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/casting-traditions/traditions/custom/freemen.md",
-          "evidence": "structured-tradition"
+          "evidence": "source-text"
         },
         {
           "name": "Maritoni",
@@ -213402,7 +213338,7 @@
           "source_book": "Arcforge Campaign Setting: Spheres of Influence",
           "status": "ported",
           "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/casting-traditions/traditions/custom/sajac.md",
-          "evidence": "structured-tradition"
+          "evidence": "source-text"
         },
         {
           "name": "Tauruni",
@@ -223029,7 +222965,7 @@
           "section": "Faith",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/traits.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/traits.md",
           "matched_path": "src/content/spheres-of-power/power/articles/traits.md",
           "evidence": "source-text"
         },
@@ -223194,7 +223130,7 @@
           "section": "Magic",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/traits.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/traits.md",
           "matched_path": "src/content/spheres-of-power/power/articles/traits.md",
           "evidence": "source-text"
         },
@@ -223249,7 +223185,7 @@
           "section": "Magic",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/traits.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/traits.md",
           "matched_path": "src/content/spheres-of-power/power/articles/traits.md",
           "evidence": "source-text"
         },
@@ -225824,8 +225760,9 @@
           "kind": "other",
           "section": "Ultimate Engineering Hub Links",
           "source_book": "Ultimate Engineering",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Tinker",
@@ -225833,8 +225770,9 @@
           "kind": "other",
           "section": "Ultimate Engineering Hub Links",
           "source_book": "Ultimate Engineering",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Casting Traditions",
@@ -225842,8 +225780,9 @@
           "kind": "other",
           "section": "Ultimate Engineering Hub Links",
           "source_book": "Ultimate Engineering",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Martial Traditions",
@@ -225851,8 +225790,9 @@
           "kind": "other",
           "section": "Ultimate Engineering Hub Links",
           "source_book": "Ultimate Engineering",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         },
         {
           "name": "Superintelligence",
@@ -225860,8 +225800,9 @@
           "kind": "other",
           "section": "Ultimate Engineering Hub Links",
           "source_book": "Ultimate Engineering",
-          "status": "missing",
-          "repo_path": null
+          "status": "out-of-scope",
+          "repo_path": null,
+          "excluded_status": "missing"
         }
       ],
       "shard": "17b_remaining_spheres_m_z",
@@ -227699,12 +227640,12 @@
         "Legends of the Spheres",
         "Spheres of Origin"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-guile/guile/articles/using-spheres-of-guile.md"
       ],
-      "notes": "Reconciled against src/content/: 34/35 extracted item(s) ported (0 missing).",
+      "notes": "Fully ported in PR #72 as src/content/spheres-of-guile/guile/articles/using-spheres-of-guile.md (all rules, conditions, playing advice, and Spheres Variants including Combatant's Tenacity).",
       "items": [
         {
           "name": "Skill Spheres and Talents",
@@ -228075,7 +228016,7 @@
           "kind": "rule",
           "section": "Using Spheres of Guile",
           "source_book": "Spheres of Guile",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-guile/guile/articles/using-spheres-of-guile.md",
           "matched_path": "src/content/spheres-of-guile/guile/articles/using-spheres-of-guile.md",
           "evidence": "source-text"
@@ -247098,7 +247039,7 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 145,
+      "rules": 144,
       "favored-class": 3,
       "archetype-summary": 190,
       "role-flavor": 22,
@@ -247242,12 +247183,6 @@
         "slug": "alteration",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 1099,
-            "kind": "rules",
-            "section": "Alteration Sphere Feats > Transformation",
-            "excerpt": "See [[[General Feats]]]. (The Transformation feat is not a sphere-focused feat because it does not actually us"
-          },
           {
             "line": 1174,
             "kind": "archetype-summary",
@@ -250078,105 +250013,120 @@
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Compound Hacking [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Lingering Sprite [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Slicer’s Strike [strike] [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Sprite Sustenance [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Broadcast (program) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Glitch Manipulation (program) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Relic Manipulation [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Machine Gremlin [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Outmoded Encroachment [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Relic Wielder [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Volatile Sprites [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-of-influence",
       "name": "Heavy Weapon Training (Discipline)",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres of Influence"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Hard-Wired Sprite (Champion) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Sacrosanct Firewall (Dual Sphere) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
       "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Sprite Targeting",
-      "other_book": "arcforge-players-compendium"
+      "other_book": "arcforge-players-compendium",
+      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
     }
   ]
 }

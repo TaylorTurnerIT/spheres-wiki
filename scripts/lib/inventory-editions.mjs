@@ -95,11 +95,12 @@ export function findEditionGaps(source, bookByTitle, namesByBook) {
 
 /** An item listed under a tab that has no entry in the tab's book. */
 export function markOtherEditions(items, gaps) {
-  const open = new Set(gaps.map((gap) => `${gap.tab}|${gap.key}`));
+  const open = new Map(gaps.map((gap) => [`${gap.tab}|${gap.key}`, gap]));
   for (const item of items ?? []) {
     const tab = String(item.section ?? "").split(" / ")[0];
-    if (!open.has(`${tab}|${editionKey(item.name)}`)) continue;
-    if (item.status === "out-of-scope") continue;
+    const gap = open.get(`${tab}|${editionKey(item.name)}`);
+    if (!gap || item.status === "out-of-scope") continue;
+    item.source_book = gap.book_title ?? item.source_book;
     if (item.status === "ported" && !item.evidence) {
       item.matched_path ??= item.repo_path;
     }

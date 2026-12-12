@@ -1009,15 +1009,17 @@ function addItemPaths(page, paths) {
   }
 }
 
-/** Repeat until evidence adds no new file, so a second run changes nothing. */
+/**
+ * Repeat until evidence adds no new file, so a second run changes nothing. The
+ * set only grows: a match that moves to another file keeps the former one.
+ */
 function settleEvidence(page, pagePaths, context) {
-  let size = 0;
-  let paths = new Set(pagePaths);
+  const paths = new Set(pagePaths);
   addItemPaths(page, paths);
+  let size = -1;
   while (paths.size > size) {
     size = paths.size;
     applySourceEvidence(page, [...paths], context);
-    paths = new Set(pagePaths);
     addItemPaths(page, paths);
   }
 }
@@ -1577,6 +1579,18 @@ function collectEditionGaps(pages, context) {
     );
 }
 
+/**
+ * A hub page repeats entries of other pages, and an out-of-scope page is not
+ * Spheres content. Their items are listed, but they are not open work.
+ */
+function closeExcludedItems(page) {
+  for (const item of page.items ?? []) {
+    if (item.status !== "missing" && item.status !== "partial") continue;
+    item.excluded_status = item.status;
+    item.status = "out-of-scope";
+  }
+}
+
 export function reconcileInventoryData(
   prevInventory,
   contentDir = CONTENT_DIR,
@@ -1588,7 +1602,10 @@ export function reconcileInventoryData(
 
   for (const page of inv.pages) {
     fixSourceTitles(page);
-    if (page.status === "meta" || page.status === "out-of-scope") continue;
+    if (page.status === "meta" || page.status === "out-of-scope") {
+      closeExcludedItems(page);
+      continue;
+    }
     const prevStatus = page.status;
     const repoPaths = reconcilePageItems(page, index, context);
     page.repo_paths = repoPaths;
