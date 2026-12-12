@@ -215,17 +215,47 @@ function showAt(state: TooltipState, wrapper: Element): void {
   });
 }
 
+function isEligibleCandidate(
+  state: TooltipState,
+  el: Element | null,
+): el is Element {
+  return Boolean(el?.isConnected && !state.dismissedTriggers.has(el));
+}
+
+function resolveVisibleCandidate(state: TooltipState): Element | null {
+  if (isEligibleCandidate(state, state.hoveredWrapper)) {
+    return state.hoveredWrapper;
+  }
+  if (
+    state.isPointerOnTooltip &&
+    isEligibleCandidate(state, state.activeWrapper)
+  ) {
+    return state.activeWrapper;
+  }
+  if (isEligibleCandidate(state, state.focusedWrapper)) {
+    return state.focusedWrapper;
+  }
+  return null;
+}
+
+function syncToCandidate(state: TooltipState): void {
+  const next = resolveVisibleCandidate(state);
+  if (!next) {
+    if (state.activeWrapper) closeTooltip(state);
+    return;
+  }
+  if (state.activeWrapper !== next) {
+    showAt(state, next);
+  } else {
+    cancelCloseTimer(state);
+  }
+}
+
 function scheduleClose(state: TooltipState): void {
   cancelCloseTimer(state);
   state.closeTimer = setTimeout(() => {
     state.closeTimer = null;
-    if (state.hoveredWrapper || state.isPointerOnTooltip) return;
-    const focused = state.focusedWrapper;
-    if (focused?.isConnected && !state.dismissedTriggers.has(focused)) {
-      if (state.activeWrapper !== focused) showAt(state, focused);
-      return;
-    }
-    closeTooltip(state);
+    syncToCandidate(state);
   }, CLOSE_GRACE_MS);
 }
 
@@ -260,7 +290,10 @@ function clearDismissedIfUnhovered(
 function enterHoveredTrigger(state: TooltipState, w: Element): void {
   state.isPointerOnTooltip = false;
   state.hoveredWrapper = w;
-  if (state.dismissedTriggers.has(w)) return;
+  if (state.dismissedTriggers.has(w)) {
+    syncToCandidate(state);
+    return;
+  }
   cancelCloseTimer(state);
   if (w !== state.activeWrapper) showAt(state, w);
 }
@@ -502,7 +535,10 @@ export function initGlobalTooltipRuntime(): TooltipRuntimeHandle {
       const w = findTrigger(e.target);
       if (!w) return;
       state.focusedWrapper = w;
-      if (state.dismissedTriggers.has(w)) return;
+      if (state.dismissedTriggers.has(w)) {
+        syncToCandidate(state);
+        return;
+      }
       cancelCloseTimer(state);
       showAt(state, w);
     },
