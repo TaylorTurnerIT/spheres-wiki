@@ -987,6 +987,7 @@ function reconcileSingleItem(page, item, index) {
 /** Forget earlier evidence verdicts so that each run re-reads the source. */
 function resetEvidence(page) {
   for (const item of page.items ?? []) {
+    delete item.unverified;
     if (!item.evidence) continue;
     delete item.evidence;
     item.status = "missing";
@@ -1528,6 +1529,7 @@ const GAP_KINDS = [
   "archetype-summary",
   "role-flavor",
   "tradition",
+  "level-header",
 ];
 
 /** Source paragraphs that no content file holds, grouped by page. */

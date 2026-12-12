@@ -23,14 +23,14 @@
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 46,
-      "ported": 663
+      "partial": 50,
+      "ported": 659
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 46,
-      "ported": 663
+      "partial": 50,
+      "ported": 659
     },
     "pages_by_system": {
       "champions": 136,
@@ -58,12 +58,12 @@
       "might": {
         "meta": 1,
         "out-of-scope": 1,
-        "partial": 15,
-        "ported": 120
+        "partial": 16,
+        "ported": 119
       },
       "multi": {
-        "partial": 3,
-        "ported": 38
+        "partial": 2,
+        "ported": 39
       },
       "out-of-scope": {
         "out-of-scope": 1120
@@ -73,8 +73,8 @@
       },
       "power": {
         "meta": 1,
-        "partial": 10,
-        "ported": 294
+        "partial": 14,
+        "ported": 290
       }
     },
     "pages_by_system_category": {
@@ -170,8 +170,7 @@
         "ported": 391
       },
       "bestiary": {
-        "partial": 1,
-        "ported": 2
+        "ported": 3
       },
       "class": {
         "out-of-scope": 1,
@@ -225,26 +224,27 @@
       },
       "rules": {
         "out-of-scope": 1,
-        "partial": 2,
-        "ported": 41
+        "partial": 3,
+        "ported": 40
       },
       "sphere": {
-        "partial": 14,
-        "ported": 61
+        "partial": 17,
+        "ported": 58
       },
       "templates": {
         "ported": 1
       },
       "traditions": {
-        "ported": 7
+        "partial": 1,
+        "ported": 6
       }
     },
     "items_total": 20067,
     "items_by_status": {
-      "missing": 114,
+      "missing": 113,
       "out-of-scope": 454,
-      "partial": 24,
-      "ported": 19475
+      "partial": 33,
+      "ported": 19467
     },
     "items_by_system_status": {
       "champions": {
@@ -261,12 +261,12 @@
       "might": {
         "missing": 34,
         "out-of-scope": 87,
-        "partial": 3,
-        "ported": 3841
+        "partial": 4,
+        "ported": 3840
       },
       "multi": {
-        "missing": 6,
-        "partial": 1,
+        "missing": 5,
+        "partial": 2,
         "ported": 2359
       },
       "out-of-scope": {
@@ -278,8 +278,8 @@
       },
       "power": {
         "missing": 20,
-        "partial": 10,
-        "ported": 7922
+        "partial": 17,
+        "ported": 7915
       }
     },
     "items_by_kind_status": {
@@ -315,9 +315,8 @@
         "ported": 2070
       },
       "creature": {
-        "missing": 1,
         "out-of-scope": 1,
-        "ported": 88
+        "ported": 89
       },
       "drawback": {
         "partial": 4,
@@ -366,8 +365,8 @@
       "rule": {
         "missing": 25,
         "out-of-scope": 1,
-        "partial": 7,
-        "ported": 697
+        "partial": 16,
+        "ported": 688
       },
       "sphere": {
         "ported": 70
@@ -606,8 +605,8 @@
           "Wild Magic"
         ],
         "items_total": 124,
-        "items_ported": 123,
-        "items_partial": 1,
+        "items_ported": 122,
+        "items_partial": 2,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 123/124 extracted item(s) ported (0 missing)."
       },
@@ -682,8 +681,8 @@
           "Wild Magic"
         ],
         "items_total": 117,
-        "items_ported": 116,
-        "items_partial": 0,
+        "items_ported": 115,
+        "items_partial": 1,
         "items_missing": 1,
         "notes": "Reconciled against src/content/: 116/117 extracted item(s) ported (1 missing)."
       },
@@ -769,6 +768,92 @@
         "items_partial": 0,
         "items_missing": 1,
         "notes": "Reconciled against src/content/: 137/138 extracted item(s) ported (1 missing)."
+      },
+      {
+        "slug": "alteration",
+        "title": "Alteration",
+        "system": "power",
+        "category": "sphere",
+        "base_class": null,
+        "status": "partial",
+        "source_books": [
+          "Arcforge Players Compendium",
+          "Baron's Uncanny Gateway",
+          "Baron’s Glorious Arena",
+          "Catgirl Handbook",
+          "Diamond Spheres: Erudition & Esoterica",
+          "Diamond Spheres: Thaumic Potential",
+          "Expanded Spheres: Baron's Lost Apocrypha",
+          "Jester's Handbook",
+          "Realmwalker's Handbook",
+          "Spheres of Origin",
+          "Spheres of Power: Expanded Options 3",
+          "The Alienist's Handbook",
+          "Ultimate Spheres of Power",
+          "Wild Magic"
+        ],
+        "items_total": 101,
+        "items_ported": 100,
+        "items_partial": 1,
+        "items_missing": 0,
+        "notes": "Reconciled against src/content/: 100/101 extracted item(s) ported (0 missing)."
+      },
+      {
+        "slug": "creation",
+        "title": "Creation",
+        "system": "power",
+        "category": "sphere",
+        "base_class": null,
+        "status": "partial",
+        "source_books": [
+          "Arcforge Players Compendium",
+          "Baron's Uncanny Gateway",
+          "Expanded Spheres: Baron's Lost Apocrypha",
+          "Jester's Handbook",
+          "Spheres Apocrypha: Battlefield Manipulation Talents",
+          "Spheres Apocrypha: Debilitating Talents 2",
+          "The Alienist's Handbook",
+          "The Diabolist's Handbook",
+          "Ultimate Spheres of Power",
+          "Wild Magic"
+        ],
+        "items_total": 81,
+        "items_ported": 80,
+        "items_partial": 1,
+        "items_missing": 0,
+        "notes": "Reconciled against src/content/: 80/81 extracted item(s) ported (0 missing)."
+      },
+      {
+        "slug": "divination",
+        "title": "Divination",
+        "system": "power",
+        "category": "sphere",
+        "base_class": null,
+        "status": "partial",
+        "source_books": [
+          "Arcforge Players Compendium",
+          "Baron's Hallowed Archive",
+          "Baron's Secluded Library",
+          "Baron's Uncanny Gateway",
+          "Baron’s Glorious Arena",
+          "Blood and Portents",
+          "Card Casting 3: Volatile Variance",
+          "Expanded Spheres: Baron's Lost Apocrypha",
+          "Gravecaller's Handbook",
+          "Realmwalker's Handbook",
+          "Spheres of Origin",
+          "Spheres of Power: Expanded Options 3",
+          "The Alienist's Handbook",
+          "The Archmagi's Handbook",
+          "The Diabolist's Handbook",
+          "Ultimate Spheres of Power",
+          "Wild Magic"
+        ],
+        "items_total": 95,
+        "items_ported": 94,
+        "items_partial": 1,
+        "items_missing": 0,
+        "notes": "Reconciled against src/content/: 94/95 extracted item(s) ported (0 missing)."
       }
     ],
     "p0_power_core_classes_and_feature_collisions": [
@@ -1208,7 +1293,49 @@
         "notes": "71 feats + 1 rule callout (Metamagic Apparatuses, unported); 68/71 feats ported, 3 missing (Energized Spell [LG], Irradiating Spell [LG], Void Spell [LG])."
       }
     ],
-    "p1_traditions_drawbacks_oaths_traits_virtues": [],
+    "p1_traditions_drawbacks_oaths_traits_virtues": [
+      {
+        "slug": "casting-traditions",
+        "title": "Casting Traditions",
+        "system": "power",
+        "category": "traditions",
+        "base_class": null,
+        "status": "partial",
+        "source_books": [
+          "Arcforge Players Compendium",
+          "Baron's Imposing Mausoleum",
+          "Baron's Otherworldly Citadel",
+          "Baron's Uncanny Gateway",
+          "Baron’s Glorious Arena",
+          "Baron’s Imposing Mausoleum",
+          "Blood and Portents",
+          "Card Casting 2: Counters and Control",
+          "Card Casting 3: Volatile Variance",
+          "Crimson Dancer's Handbook",
+          "Diamond Spheres: Erudition & Esoterica",
+          "Expanded Spheres: Baron's Lost Apocrypha",
+          "Expanded Spheres: Cardcaster's Gamble",
+          "Spheres Apocrypha: Casting Traditions",
+          "Spheres Apocrypha: Casting Traditions 2",
+          "Spheres Apocrypha: Cognition Talents",
+          "Spheres Apocrypha: Cohorts and Companions",
+          "Spheres of Power: Expanded Options 3",
+          "The Alienist's Handbook",
+          "The Archmagi's Handbook",
+          "The Cataclysm Handbook",
+          "The Diabolist's Handbook",
+          "The Initiate's Handbook",
+          "Ultimate Engineering",
+          "Ultimate Spheres of Power",
+          "Wild Magic"
+        ],
+        "items_total": 274,
+        "items_ported": 273,
+        "items_partial": 1,
+        "items_missing": 0,
+        "notes": "Reconciled against src/content/: 273/274 extracted item(s) ported (0 missing)."
+      }
+    ],
     "p2_core_rules_and_subsystems": [
       {
         "slug": "divine-talents",
@@ -1221,8 +1348,8 @@
           "Unofficial Wiki Homebrew (inspired by Godbound)"
         ],
         "items_total": 6,
-        "items_ported": 1,
-        "items_partial": 0,
+        "items_ported": 0,
+        "items_partial": 1,
         "items_missing": 5,
         "notes": "Reconciled against src/content/: 1/6 extracted item(s) ported (5 missing)."
       },
@@ -1266,6 +1393,23 @@
         "items_partial": 1,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 34/35 extracted item(s) ported (0 missing)."
+      },
+      {
+        "slug": "inventioneering",
+        "title": "Inventioneering",
+        "system": "might",
+        "category": "rules",
+        "base_class": null,
+        "status": "partial",
+        "source_books": [
+          "Ultimate Engineering",
+          "Diamond Spheres: Expanded Tinker and Silverminds"
+        ],
+        "items_total": 22,
+        "items_ported": 21,
+        "items_partial": 1,
+        "items_missing": 0,
+        "notes": "Reconciled against src/content/: 21/22 extracted item(s) ported (0 missing)."
       }
     ],
     "p2_spheres_class_archetypes": [],
@@ -1373,34 +1517,7 @@
         "notes": "Reconciled against src/content/: 12/16 extracted item(s) ported (4 missing)."
       }
     ],
-    "p3_items_races_fcb_class_options_bestiary": [
-      {
-        "slug": "sphere-bestiary",
-        "title": "Sphere Bestiary",
-        "system": "multi",
-        "category": "bestiary",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres Bestiary: Undead and the Immortal Forlorn",
-          "Ultimate Spheres of Power",
-          "The Cataclysm Handbook",
-          "Baron's Imposing Mausoleum",
-          "Arcforge Players Compendium",
-          "Spheres Bestiary: Dragons (Chromatics)",
-          "Spheres Bestiary: Aberrations",
-          "Baron's Uncanny Gateway",
-          "Spheres Bestiary: Fiends of the Cosmos",
-          "Spheres of Origin",
-          "Catgirl Handbook"
-        ],
-        "items_total": 83,
-        "items_ported": 82,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Reconciled against src/content/: 81/83 extracted item(s) ported (2 missing)."
-      }
-    ],
+    "p3_items_races_fcb_class_options_bestiary": [],
     "p3_3pp_and_variant_spheres": [
       {
         "slug": "technomancy",
@@ -1416,8 +1533,8 @@
           "Ultimate Spheres of Power"
         ],
         "items_total": 84,
-        "items_ported": 75,
-        "items_partial": 6,
+        "items_ported": 74,
+        "items_partial": 7,
         "items_missing": 3,
         "notes": "Updated for PR #75 (59b8469c): 44 item(s) ported on origin/main. Remaining missing (28): Variant Rule: Plentiful Charges, Distance Transfer, Persistent Sprite, Reactive Sprites, Tenacious Sprite, Control (program) [ACS:SLB], Digital Perception (program) [ACS:SLB], Disable (program) [ACS:SLB]..."
       }
@@ -1783,7 +1900,8 @@
           "section": "About Legendary Talents",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/articles/using-spheres-of-might.md"
+          "repo_path": "src/content/spheres-of-might/might/articles/using-spheres-of-might.md",
+          "unverified": true
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -5700,16 +5818,21 @@
         "src/content/diamond-spheres-harmony-and-discord/guile/classes/advisor.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-advisor-lessons.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-advisors-edge.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-artifice-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-avoid-crossfire.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-base-of-operations.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-bluster-tailored-advice.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-body-control-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-capitalize.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-collaborative-leverage.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-communication-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-coordinate-synergy.md",
         "src/content/diamond-spheres-hustle-and-bustle/guile/class-traits/advisor/advisor-coordinated-plans.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-empower-casting.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-enhanced-tactics.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-esprit-de-corps.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-extensive-aid.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-faction-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-factotum.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/articles/advisor-fcbs.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-flexible-training.md",
@@ -5718,10 +5841,15 @@
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-grand-lecture.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-great-leverage.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-harmonic-interplay.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-herbalism-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-interwoven-weave-su.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-investigation-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-leader.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-navigation-tailored-advice.md",
+        "src/content/diamond-spheres-erudition-and-esoterica/guile/class-traits/advisor/advisor-occultism-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-peerless-leverage.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-performance-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-precognitive-support.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-prepped-base.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-reliable-synergy.md",
@@ -5732,6 +5860,10 @@
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-shared-experience.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-shared-perception-su.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-skill-expertise.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-spellhacking-tailored-advice.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-study-tailored-advice.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-subterfuge-tailored-advice.md",
+        "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-survivalism-tailored-advice.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-synchronized-tactics.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-synchronized-trigger.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-tailored-advice.md",
@@ -5896,7 +6028,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-artifice-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -5908,7 +6040,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-bluster-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -5920,7 +6052,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-body-control-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -5932,7 +6064,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-communication-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -5944,7 +6076,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-faction-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -5956,7 +6088,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-herbalism-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -5980,7 +6112,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-investigation-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -5992,7 +6124,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-navigation-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -6004,7 +6136,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Erudition & Esoterica",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-erudition-and-esoterica/guile/class-traits/advisor/advisor-occultism-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -6016,7 +6148,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-performance-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -6028,7 +6160,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-spellhacking-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -6040,7 +6172,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-study-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -6052,7 +6184,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-subterfuge-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -6064,7 +6196,7 @@
           "section": "Class Features > Tailored Advice",
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-infiltration-tailored-advice.md",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-survivalism-tailored-advice.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "evidence": "source-text"
@@ -7823,7 +7955,8 @@
           "section": "Artificial Intelligence",
           "source_book": "Ultimate Engineering",
           "status": "ported",
-          "repo_path": "src/content/ultimate-engineering/might/articles/ai-and-mechanoids.md"
+          "repo_path": "src/content/ultimate-engineering/might/articles/ai-and-mechanoids.md",
+          "unverified": true
         },
         {
           "name": "Lesser AI",
@@ -8102,7 +8235,8 @@
           "section": "Mechanoid",
           "source_book": "Ultimate Engineering",
           "status": "ported",
-          "repo_path": "src/content/ultimate-engineering/might/articles/ai-and-mechanoids.md"
+          "repo_path": "src/content/ultimate-engineering/might/articles/ai-and-mechanoids.md",
+          "unverified": true
         },
         {
           "name": "Advanced Innate Gizmos",
@@ -8395,7 +8529,8 @@
           "section": "Crew Overview",
           "source_book": "The Player's Guide to Skybourne",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md"
+          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "unverified": true
         },
         {
           "name": "Officers & Hiring Help (includes Spheres of Power Classes)",
@@ -8404,7 +8539,8 @@
           "section": "Officers & Hiring Help",
           "source_book": "The Player's Guide to Skybourne",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md"
+          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "unverified": true
         },
         {
           "name": "Loyalty & Loyalty Checks",
@@ -8413,7 +8549,8 @@
           "section": "Loyalty",
           "source_book": "The Player's Guide to Skybourne",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md"
+          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "unverified": true
         },
         {
           "name": "Airship Engines (Alchemical, Air Elemental [Conjuration], Enchantment [Telekinesis], Sails, Spell [Enhancement], Steam)",
@@ -8432,7 +8569,8 @@
           "section": "Rooms",
           "source_book": "The Player's Guide to Skybourne",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md"
+          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "unverified": true
         },
         {
           "name": "Airship Siege Engine & Dirigible Equipment",
@@ -8441,7 +8579,8 @@
           "section": "Siege Engines & Dirigibles",
           "source_book": "The Player's Guide to Skybourne",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md"
+          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "unverified": true
         },
         {
           "name": "Sample Airships (Coaster, Skidder, Falcon, Lantern Fly, Steamclad, Arcania, Goliath)",
@@ -8450,7 +8589,8 @@
           "section": "Airships",
           "source_book": "The Player's Guide to Skybourne",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md"
+          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "unverified": true
         },
         {
           "name": "Vehicle-Scale Creatures and Megaforms",
@@ -8469,7 +8609,8 @@
           "section": "Sample Megaform and Vehicle-Scale Creature",
           "source_book": "Spheres Bestiary: Aberrations",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md"
+          "repo_path": "src/content/players-guide-to-skybourne/power/articles/airship-rules-part-2.md",
+          "unverified": true
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -11019,7 +11160,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "ported",
+      "status": "partial",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/alteration/alteration.md",
@@ -11131,7 +11272,7 @@
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-alteration.md",
         "src/content/ultimate-spheres-of-power/power/feats/life/wound-manipulator.md"
       ],
-      "notes": "Reconciled against src/content/: all 101 extracted item(s) ported.",
+      "notes": "Reconciled against src/content/: 100/101 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Alteration",
@@ -12039,8 +12180,9 @@
           "kind": "rule",
           "section": "Wild Magic",
           "source_book": "Wild Magic",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-alteration.md"
+          "status": "partial",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-alteration.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -17627,7 +17769,8 @@
           "section": "Watchful Glare (Su)",
           "source_book": "Baron's Secluded Library",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-guile/guile/archetypes/arbiter.md"
+          "repo_path": "src/content/spheres-of-guile/guile/archetypes/arbiter.md",
+          "unverified": true
         },
         {
           "name": "Divine Envoy (Su)",
@@ -18184,7 +18327,8 @@
           "section": "Archetype",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/champions/archetypes/arcforge-projectionist.md"
+          "repo_path": "src/content/arcforge-players-compendium/champions/archetypes/arcforge-projectionist.md",
+          "unverified": true
         },
         {
           "name": "Trade Tradition",
@@ -18699,7 +18843,8 @@
           "section": "Ultimate",
           "source_book": "Champions of the Spheres: Study and Practice",
           "status": "ported",
-          "repo_path": "src/content/diamond-polished-subsystems-aristeia-and-accrual/champions/articles/aristeia.md"
+          "repo_path": "src/content/diamond-polished-subsystems-aristeia-and-accrual/champions/articles/aristeia.md",
+          "unverified": true
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -27924,7 +28069,8 @@
           "section": "Overview",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/spheres/beastmastery.md"
+          "repo_path": "src/content/spheres-of-might/might/spheres/beastmastery.md",
+          "unverified": true
         }
       ],
       "shard": "03_might_spheres_a_f",
@@ -31173,7 +31319,8 @@
           "section": "Wild Magic",
           "source_book": "Wild Magic",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-blood.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-blood.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -36860,7 +37007,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "ported",
+      "status": "partial",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/articles/casting-traditions.md",
@@ -37141,7 +37288,7 @@
         "src/content/ultimate-spheres-of-power/power/casting-traditions/drawbacks/general/witchmarked.md",
         "src/content/expanded-spheres-barons-lost-apocrypha/power/casting-traditions/drawbacks/dual-spheres/zone-of-security.md"
       ],
-      "notes": "Reconciled against src/content/: all 274 extracted item(s) ported.",
+      "notes": "Reconciled against src/content/: 273/274 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Addictive Casting",
@@ -39588,8 +39735,9 @@
           "kind": "rule",
           "section": "Rules",
           "source_book": "Ultimate Spheres of Power",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/casting-traditions/rules.md"
+          "status": "partial",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/casting-traditions/rules.md",
+          "unverified": true
         },
         {
           "name": "Magic Type: Arcane, Divine, and Psychic Magic",
@@ -52436,7 +52584,8 @@
           "section": "Wild Magic",
           "source_book": "Wild Magic",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-conjuration.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-conjuration.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -54933,7 +55082,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "ported",
+      "status": "partial",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/creation/creation.md",
@@ -55017,7 +55166,7 @@
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-creation.md",
         "src/content/ultimate-spheres-of-power/power/feats/creation/wondrous-wardrobe.md"
       ],
-      "notes": "Reconciled against src/content/: all 81 extracted item(s) ported.",
+      "notes": "Reconciled against src/content/: 80/81 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Creation",
@@ -55751,8 +55900,9 @@
           "kind": "rule",
           "section": "Wild Magic",
           "source_book": "Wild Magic",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-creation.md"
+          "status": "partial",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-creation.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -58817,7 +58967,8 @@
           "section": "Wild Magic",
           "source_book": "Wild Magic",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-dark.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-dark.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -60771,8 +60922,9 @@
           "kind": "rule",
           "section": "Wild Magic",
           "source_book": "Wild Magic",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-death.md"
+          "status": "partial",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-death.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -63309,7 +63461,8 @@
           "section": "Wild Magic",
           "source_book": "Wild Magic",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-destruction.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-destruction.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -65317,7 +65470,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "ported",
+      "status": "partial",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/divination/divination.md",
@@ -65421,7 +65574,7 @@
         "src/content/barons-uncanny-gateway/power/feats/fate/wise-to-the-fates.md",
         "src/content/ultimate-spheres-of-power/power/spheres/divination/talents/witness-the-city.md"
       ],
-      "notes": "Reconciled against src/content/: all 95 extracted item(s) ported.",
+      "notes": "Reconciled against src/content/: 94/95 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Divination",
@@ -66275,8 +66428,9 @@
           "kind": "rule",
           "section": "Wild Magic",
           "source_book": "Wild Magic",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-divination.md"
+          "status": "partial",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-divination.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -66513,8 +66667,9 @@
           "kind": "rule",
           "section": "About",
           "source_book": "Unofficial Wiki Homebrew (inspired by Godbound)",
-          "status": "ported",
-          "repo_path": "src/content/__built-in__/champions/articles/divine-talents.md"
+          "status": "partial",
+          "repo_path": "src/content/__built-in__/champions/articles/divine-talents.md",
+          "unverified": true
         },
         {
           "name": "Single Slot",
@@ -67042,7 +67197,8 @@
           "section": "Acquiring & Using Dominion",
           "source_book": "Spheres of Power: Dominion",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-dominion/power/articles/dominion.md"
+          "repo_path": "src/content/spheres-of-power-dominion/power/articles/dominion.md",
+          "unverified": true
         },
         {
           "name": "Revised Elites Recruitment Options",
@@ -67501,7 +67657,8 @@
           "section": "Other GM Options",
           "source_book": "Spheres of Power: Dominion",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-dominion/power/articles/dominion.md"
+          "repo_path": "src/content/spheres-of-power-dominion/power/articles/dominion.md",
+          "unverified": true
         },
         {
           "name": "Pantheonic Cabal",
@@ -71059,7 +71216,8 @@
           "section": "Incanter Specializations / Sphere Specialization",
           "source_book": "Diamond Polished Spheres: Dark Sphere",
           "status": "ported",
-          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md"
+          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md",
+          "unverified": true
         }
       ],
       "shard": "07_feats_all_systems",
@@ -71092,7 +71250,8 @@
           "section": "Prodigy Imbue Sequence",
           "source_book": "Diamond Polished Spheres: Dark Sphere",
           "status": "ported",
-          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/champions/articles/drs-prodigy-class-features.md"
+          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/champions/articles/drs-prodigy-class-features.md",
+          "unverified": true
         }
       ],
       "shard": "07_feats_all_systems",
@@ -78738,7 +78897,8 @@
           "section": "Base Sphere",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/spheres/equipment.md"
+          "repo_path": "src/content/spheres-of-might/might/spheres/equipment.md",
+          "unverified": true
         },
         {
           "name": "Able Aim",
@@ -83768,7 +83928,8 @@
           "section": "Wild Magic",
           "source_book": "Wild Magic",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-fallen-fey.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-fallen-fey.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -85187,8 +85348,9 @@
           "kind": "rule",
           "section": "Wild Magic",
           "source_book": "Wild Magic",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-fate.md"
+          "status": "partial",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-fate.md",
+          "unverified": true
         }
       ],
       "shard": "01_power_spheres_a_f",
@@ -87145,7 +87307,8 @@
           "section": "Cryptwoods",
           "source_book": "Woodfaring Adventures",
           "status": "ported",
-          "repo_path": "src/content/woodfaring-adventures/power/classes/forest-lord.md"
+          "repo_path": "src/content/woodfaring-adventures/power/classes/forest-lord.md",
+          "unverified": true
         },
         {
           "name": "Fire (Cryptwood Manifestation)",
@@ -97543,7 +97706,8 @@
           "section": "Guide",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/how-to-build-spherecaster.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/how-to-build-spherecaster.md",
+          "unverified": true
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -99887,7 +100051,8 @@
           "section": "Using Incantations",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/articles/incantations.md"
+          "repo_path": "src/content/spheres-of-power/power/articles/incantations.md",
+          "unverified": true
         },
         {
           "name": "Escalating Incantations",
@@ -102208,12 +102373,12 @@
         "Ultimate Engineering",
         "Diamond Spheres: Expanded Tinker and Silverminds"
       ],
-      "status": "ported",
+      "status": "partial",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-engineering/might/articles/inventioneering.md"
       ],
-      "notes": "Reconciled against src/content/: all 22 extracted item(s) ported.",
+      "notes": "Reconciled against src/content/: 21/22 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Inventioneering: Custom Gizmos Rules",
@@ -102231,8 +102396,9 @@
           "kind": "rule",
           "section": "Inventioneering Expanded",
           "source_book": "Diamond Spheres: Expanded Tinker and Silverminds",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-engineering/might/articles/inventioneering.md"
+          "status": "partial",
+          "repo_path": "src/content/ultimate-engineering/might/articles/inventioneering.md",
+          "unverified": true
         },
         {
           "name": "Inventioneering as Talents",
@@ -132038,7 +132204,8 @@
           "section": "Introduction",
           "source_book": "Mythic Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres.md",
+          "unverified": true
         },
         {
           "name": "Burden Of The Master",
@@ -134417,7 +134584,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Universal",
@@ -134426,7 +134594,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Universal (Legendary)",
@@ -134435,7 +134604,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Archmage (Paizo)",
@@ -134444,7 +134614,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Archmage (Legendary)",
@@ -134453,7 +134624,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Champion (Paizo)",
@@ -134462,7 +134634,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Guardian (Paizo)",
@@ -134471,7 +134644,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Hierophant (Paizo)",
@@ -134480,7 +134654,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Marshal (Paizo)",
@@ -134489,7 +134664,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Trickster (Paizo)",
@@ -134498,7 +134674,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Trickster (Legendary)",
@@ -134507,7 +134684,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Bound (Legendary)",
@@ -134516,7 +134694,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Genius (Legendary)",
@@ -134525,7 +134704,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Mystic (Legendary)",
@@ -134534,7 +134714,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Reluctant Hero (Legendary)",
@@ -134543,7 +134724,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Stranger (Legendary)",
@@ -134552,7 +134734,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Path of the Villain (Legendary)",
@@ -134561,7 +134744,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Utility Path Abilities: Class-based Utility Mythic Path Abilities (Legendary)",
@@ -134570,7 +134754,8 @@
           "section": "Utility Mythic Path Abilities",
           "source_book": "Mythic Spheres of Guile: The Eminent",
           "status": "ported",
-          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md"
+          "repo_path": "src/content/mythic-spheres-of-power/champions/articles/mythic-spheres-part-2.md",
+          "unverified": true
         },
         {
           "name": "Gaining Mythic Class Features",
@@ -141958,7 +142143,8 @@
           "section": "Archetype",
           "source_book": "Baron's Otherworldly Citadel",
           "status": "ported",
-          "repo_path": "src/content/barons-otherworldly-citadel/champions/archetypes/mythos-hunter.md"
+          "repo_path": "src/content/barons-otherworldly-citadel/champions/archetypes/mythos-hunter.md",
+          "unverified": true
         },
         {
           "name": "Eye for Stories",
@@ -156794,7 +156980,8 @@
           "section": "Archetype",
           "source_book": "Lost Champions: Mountebank",
           "status": "ported",
-          "repo_path": "src/content/lost-champions-mountebank/champions/archetypes/phantom-thief-archetype.md"
+          "repo_path": "src/content/lost-champions-mountebank/champions/archetypes/phantom-thief-archetype.md",
+          "unverified": true
         },
         {
           "name": "Scoundrel’s Touch",
@@ -173358,7 +173545,8 @@
           "section": "Core Rules",
           "source_book": "Unofficial Wiki Homebrew (adapted from Unearthed Arcana)",
           "status": "ported",
-          "repo_path": "src/content/__built-in__/power/articles/recharge-sphere-magic.md"
+          "repo_path": "src/content/__built-in__/power/articles/recharge-sphere-magic.md",
+          "unverified": true
         },
         {
           "name": "Suggested Recharge Times (18 Magic Spheres)",
@@ -174799,7 +174987,8 @@
           "section": "Ritual Rules",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/articles/rituals.md"
+          "repo_path": "src/content/spheres-of-power/power/articles/rituals.md",
+          "unverified": true
         },
         {
           "name": "Scrolls (Ritual Scrolls)",
@@ -174888,7 +175077,7 @@
           "section": "Optional Pricing",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/rituals.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/rituals.md",
           "evidence": "source-text"
         },
         {
@@ -174898,7 +175087,7 @@
           "section": "Optional Pricing",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/rituals.md",
+          "repo_path": "src/content/spheres-of-power/power/articles/rituals.md",
           "evidence": "source-text"
         },
         {
@@ -175114,7 +175303,8 @@
           "section": "Sample Rituals",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/articles/rituals.md"
+          "repo_path": "src/content/spheres-of-power/power/articles/rituals.md",
+          "unverified": true
         },
         {
           "name": "Dreamquake",
@@ -178364,7 +178554,8 @@
           "section": "Archetype",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/champions/archetypes/schicksalhand.md"
+          "repo_path": "src/content/arcforge-players-compendium/champions/archetypes/schicksalhand.md",
+          "unverified": true
         },
         {
           "name": "Trade Tradition",
@@ -188432,7 +188623,8 @@
           "section": "Spellbooks",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/articles/spellcrafting.md"
+          "repo_path": "src/content/spheres-of-power/power/articles/spellcrafting.md",
+          "unverified": true
         },
         {
           "name": "Armor of Vines",
@@ -189687,7 +189879,8 @@
           "section": "Effects",
           "source_book": "The High Magic Handbook",
           "status": "ported",
-          "repo_path": "src/content/high-magic-handbook/power/articles/spellzones.md"
+          "repo_path": "src/content/high-magic-handbook/power/articles/spellzones.md",
+          "unverified": true
         },
         {
           "name": "Spellzone Weaknesses & Corruptions Table",
@@ -189696,7 +189889,8 @@
           "section": "Spellzone Weaknesses",
           "source_book": "The High Magic Handbook",
           "status": "ported",
-          "repo_path": "src/content/high-magic-handbook/power/articles/spellzones.md"
+          "repo_path": "src/content/high-magic-handbook/power/articles/spellzones.md",
+          "unverified": true
         },
         {
           "name": "Limited Duration (1 round)",
@@ -190042,14 +190236,14 @@
         "Spheres of Origin",
         "Catgirl Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
         "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary.md",
         "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md"
       ],
-      "notes": "Reconciled against src/content/: 81/83 extracted item(s) ported (2 missing).",
+      "notes": "Reconciled against src/content/: all 83 extracted item(s) ported.",
       "items": [
         {
           "name": "Creating Monsters for Spheres of Might and Power",
@@ -190797,8 +190991,9 @@
           "kind": "creature",
           "section": "New Monsters",
           "source_book": "Baron's Uncanny Gateway",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md",
+          "evidence": "source-text"
         },
         {
           "name": "Treant, Wyrgrove (CR 10)",
@@ -197263,7 +197458,8 @@
           "section": "Terminology",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/articles/starfinder-conversion.md"
+          "repo_path": "src/content/spheres-of-might/might/articles/starfinder-conversion.md",
+          "unverified": true
         },
         {
           "name": "Rapid Reflexes (Combat Feat)",
@@ -197272,7 +197468,8 @@
           "section": "Terminology",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/articles/starfinder-conversion.md"
+          "repo_path": "src/content/spheres-of-might/might/articles/starfinder-conversion.md",
+          "unverified": true
         },
         {
           "name": "General Changes",
@@ -208647,7 +208844,8 @@
           "section": "Introduction",
           "source_book": "Champions of the Spheres: Study and Practice",
           "status": "ported",
-          "repo_path": "src/content/champions-of-the-spheres/champions/articles/techniques.md"
+          "repo_path": "src/content/champions-of-the-spheres/champions/articles/techniques.md",
+          "unverified": true
         },
         {
           "name": "Optional Rule: Skill Spheres and Techniques",
@@ -208706,7 +208904,8 @@
           "section": "Learning & Multi-Character",
           "source_book": "Champions of the Spheres: Study and Practice",
           "status": "ported",
-          "repo_path": "src/content/champions-of-the-spheres/champions/articles/techniques.md"
+          "repo_path": "src/content/champions-of-the-spheres/champions/articles/techniques.md",
+          "unverified": true
         },
         {
           "name": "Cursed Techniques",
@@ -208765,7 +208964,8 @@
           "section": "Magic Items and Techniques",
           "source_book": "Baron's Glorious Arena / Baron's Hallowed Archive",
           "status": "ported",
-          "repo_path": "src/content/champions-of-the-spheres/champions/articles/techniques.md"
+          "repo_path": "src/content/champions-of-the-spheres/champions/articles/techniques.md",
+          "unverified": true
         },
         {
           "name": "Agonizing Draw",
@@ -209995,8 +210195,9 @@
           "kind": "rule",
           "section": "Wild Magic",
           "source_book": "Arcforge Players Compendium",
-          "status": "ported",
-          "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/spheres/technomancy/technomancy.md"
+          "status": "partial",
+          "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/spheres/technomancy/technomancy.md",
+          "unverified": true
         }
       ],
       "shard": "02_power_spheres_i_w_3pp",
@@ -220091,7 +220292,8 @@
           "section": "Overview",
           "source_book": "spheres-of-might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/spheres/trap.md"
+          "repo_path": "src/content/spheres-of-might/might/spheres/trap.md",
+          "unverified": true
         },
         {
           "name": "Darts",
@@ -223656,7 +223858,8 @@
           "section": "Additional Polished Sphere Rules",
           "source_book": "Diamond-Polished Spheres: Dark Sphere",
           "status": "ported",
-          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md"
+          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md",
+          "unverified": true
         },
         {
           "name": "Conflicting Effects",
@@ -223705,7 +223908,8 @@
           "section": "Other Polished Sphere Rules",
           "source_book": "Diamond-Polished Spheres: Dark Sphere",
           "status": "ported",
-          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md"
+          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md",
+          "unverified": true
         },
         {
           "name": "(Dual Sphere) Feats Rules",
@@ -223714,7 +223918,8 @@
           "section": "Other Polished Sphere Rules",
           "source_book": "Diamond-Polished Spheres: Dark Sphere",
           "status": "ported",
-          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md"
+          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md",
+          "unverified": true
         },
         {
           "name": "Caster Level from Traits",
@@ -223733,7 +223938,8 @@
           "section": "Spheres of Guile",
           "source_book": "Diamond-Polished Spheres: Dark Sphere",
           "status": "ported",
-          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md"
+          "repo_path": "src/content/diamond-polished-spheres-dark-sphere/power/articles/using-polished-spheres.md",
+          "unverified": true
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -227604,7 +227810,8 @@
           "section": "Rules",
           "source_book": "Spheres Wiki (Homebrew/Optional Rules)",
           "status": "ported",
-          "repo_path": "src/content/__built-in__/champions/articles/virtues.md"
+          "repo_path": "src/content/__built-in__/champions/articles/virtues.md",
+          "unverified": true
         },
         {
           "name": "Optional Rule: Hero Points",
@@ -233123,7 +233330,8 @@
           "section": "Overview",
           "source_book": "spheres-of-might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/spheres/warleader.md"
+          "repo_path": "src/content/spheres-of-might/might/spheres/warleader.md",
+          "unverified": true
         },
         {
           "name": "Tactics",
@@ -238617,7 +238825,8 @@
           "section": "Wild Magic",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/wild-magic.md",
+          "unverified": true
         },
         {
           "name": "Variant Rule: Dangerous Concentration",
@@ -242864,11 +243073,12 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 266,
+      "rules": 244,
       "favored-class": 3,
       "archetype-summary": 209,
       "role-flavor": 22,
-      "tradition": 20
+      "tradition": 20,
+      "level-header": 18
     },
     "pages": [
       {
@@ -242883,31 +243093,31 @@
           },
           {
             "line": 356,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Advisor Lessons > 4th-Level",
             "excerpt": "The following lessons require you to be 4th level in the advisor class."
           },
           {
             "line": 376,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Advisor Lessons > 6th-Level",
             "excerpt": "The following lessons require you to be 6th level in the advisor class."
           },
           {
             "line": 389,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Advisor Lessons > 8th-Level",
             "excerpt": "The following lessons require you to be 8th level in the advisor class."
           },
           {
             "line": 405,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Advisor Lessons > 10th-Level",
             "excerpt": "The following lessons require you to be 10th level in the advisor class."
           },
           {
             "line": 413,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Advisor Lessons > 14th-Level",
             "excerpt": "The following lessons require you to be 14th level in the advisor class."
           },
@@ -243729,25 +243939,25 @@
         "paragraphs": [
           {
             "line": 642,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Conduit Fonts > Conduit Wonders > 4th-Level",
             "excerpt": "The following wonders require you to be 4th level in the conduit class."
           },
           {
             "line": 668,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Conduit Fonts > Conduit Wonders > 6th-Level",
             "excerpt": "The following wonders require you to be 6th level in the conduit class."
           },
           {
             "line": 684,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Conduit Fonts > Conduit Wonders > 8th-Level",
             "excerpt": "The following wonders require you to be 8th level in the conduit class."
           },
           {
             "line": 690,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Conduit Fonts > Conduit Wonders > 12th-Level",
             "excerpt": "The following wonders require you to be 12th level in the conduit class."
           },
@@ -243831,25 +244041,25 @@
           },
           {
             "line": 237,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Courser Ventures > 4th-Level",
             "excerpt": "The following ventures require you to be 4th level in the courser class."
           },
           {
             "line": 265,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Courser Ventures > 6th-Level",
             "excerpt": "The following ventures require you to be 6th level in the courser class."
           },
           {
             "line": 320,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Courser Ventures > 8th-Level",
             "excerpt": "The following ventures require you to be 8th level in the courser class."
           },
           {
             "line": 341,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Courser Ventures > 12th-Level",
             "excerpt": "The following ventures require you to be 12th level in the courser class."
           },
@@ -244635,31 +244845,31 @@
           },
           {
             "line": 539,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Envoy Flairs > 5th-Level",
             "excerpt": "The following flairs require you to be 5th level in the envoy class."
           },
           {
             "line": 565,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Envoy Flairs > 7th-Level",
             "excerpt": "The following flairs require you to be 7th level in the envoy class."
           },
           {
             "line": 585,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Envoy Flairs > 9th-Level",
             "excerpt": "The following flairs require you to be 9th level in the envoy class."
           },
           {
             "line": 607,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Envoy Flairs > 11th-Level",
             "excerpt": "The following flairs require you to be 11th level in the envoy class."
           },
           {
             "line": 622,
-            "kind": "rules",
+            "kind": "level-header",
             "section": "Class Features > Envoy Flairs > 15th-Level",
             "excerpt": "The following flairs require you to be 15th level in the envoy class."
           },
@@ -245644,30 +245854,6 @@
         ]
       },
       {
-        "slug": "old-divination",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 424,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Click the header above to visit the Sphere-Focused Feats page. This section includes feats that directly impro"
-          },
-          {
-            "line": 429,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Click the header above to visit the Advanced Talents page. This page includes talents that are more powerful t"
-          },
-          {
-            "line": 434,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Click the header above to see the Sphere-Specific Drawbacks for this sphere. If you're using the optional Cast"
-          }
-        ]
-      },
-      {
         "slug": "performance",
         "category": "sphere",
         "paragraphs": [
@@ -246556,18 +246742,6 @@
         ]
       },
       {
-        "slug": "wild-magic",
-        "category": "rules",
-        "paragraphs": [
-          {
-            "line": 20,
-            "kind": "rules",
-            "section": "Wild Magic",
-            "excerpt": "For your convenience, this wiki has created random generators for each wild magic table - no need to roll and "
-          }
-        ]
-      },
-      {
         "slug": "wraith",
         "category": "class",
         "paragraphs": [
@@ -246603,77 +246777,77 @@
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Compound Hacking [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Lingering Sprite [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Slicer’s Strike [strike] [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Sprite Sustenance [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Broadcast (program) [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Glitch Manipulation (program) [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Relic Manipulation [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Machine Gremlin [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Outmoded Encroachment [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Relic Wielder [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Volatile Sprites [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
@@ -246687,14 +246861,14 @@
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Hard-Wired Sprite (Champion) [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },
     {
       "slug": "technomancy",
       "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
+      "book": "arcforge-campaign-setting-spheres-left-behind",
       "name": "Sacrosanct Firewall (Dual Sphere) [ACS:SLB]",
       "other_book": "arcforge-players-compendium"
     },

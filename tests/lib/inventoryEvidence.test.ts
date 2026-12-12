@@ -19,6 +19,7 @@ import {
   buildWordRunSet,
   findTextGaps,
 } from "../../scripts/lib/inventory-text-gaps.mjs";
+import { holdsTradition } from "../../scripts/lib/inventory-traditions.mjs";
 import { reconcileInventoryData } from "../../scripts/reconcile-wikidot-inventory.mjs";
 
 const RAGE =
@@ -94,6 +95,50 @@ describe("inventory text evidence", () => {
     expect(verdict(source, { name: "Rage" }, "#### Rage")).toBe("absent");
   });
 
+  it("does not pass a rule whose number or negation changed", () => {
+    const rule = (limit: string, stack: string) =>
+      `${RAGE} ${CALM} You may hold no more than ${limit} charges at one time, and they ${stack} stack with each other.`;
+    const source = `++++ Rage\n${rule("two", "do not")}\n`;
+    const port = (text: string) =>
+      verdict(source, { name: "Rage" }, `## Rage\n${text}`);
+
+    expect(port(rule("two", "do not"))).toBe("present");
+    expect(port(rule("six", "do not"))).toBe("partial");
+    expect(port(rule("two", "do"))).toBe("partial");
+  });
+
+  it("reads the child entry of a prefixed name, not its parent", () => {
+    const source = `++ Talents\n+++ Tailored Advice\n${CALM}\n++++ Bluster\n${RAGE}\n`;
+    const item = { name: "Tailored Advice: Bluster" };
+
+    expect(verdict(source, item, `## Tailored Advice\n${CALM}`)).toBe("absent");
+    expect(verdict(source, item, `## Bluster\n${RAGE}`)).toBe("present");
+  });
+
+  it("reads a stat block past its bold field lines", () => {
+    const source = `**Sentinel, Siccatite (CR 8)**\n**XP 4,800**\n${RAGE}\n`;
+    const repo = `## Siccatite Sentinel\n**XP 4,800**\n${RAGE}`;
+
+    expect(verdict(source, { name: "Siccatite Sentinel" }, repo)).toBe(
+      "present",
+    );
+  });
+
+  it("requires a tradition record to name every listed part", () => {
+    const source = [
+      "* **Drawbacks:** Focus Casting, Somatic Casting x2",
+      "* **Boons:** Essence Pool (2 drawbacks)",
+      "* **Casting Ability Modifier:** Intelligence",
+    ].join("\n");
+
+    expect(
+      holdsTradition(source, doc("focus-casting somatic-casting essence-pool")),
+    ).toBe(true);
+    expect(holdsTradition(source, doc("focus-casting somatic-casting"))).toBe(
+      false,
+    );
+  });
+
   it("reads the Gleam of Eternity tab as an alternate version", () => {
     const source = `[[tab Gleam of Eternity]]\n${CALM}\n[[/tab]]\n`;
 
@@ -112,6 +157,8 @@ describe("dropped source paragraphs", () => {
       "++ Favored Class Bonuses",
       "Elf characters gain one extra use of their fury ability for each six levels.",
       "|| table cells are not checked even when they are long enough to count ||",
+      "Click the header above each table to sort the rows by any of the listed columns.",
+      "The following lessons require you to be 4th level before you can select any of them.",
     ].join("\n");
 
     const gaps = findTextGaps(source, buildWordRunSet([normalizeText(RAGE)]));
@@ -119,6 +166,7 @@ describe("dropped source paragraphs", () => {
     expect(gaps.map((gap) => [gap.line, gap.kind, gap.section])).toEqual([
       [3, "rules", "Talents"],
       [5, "favored-class", "Favored Class Bonuses"],
+      [8, "level-header", "Favored Class Bonuses"],
     ]);
   });
 });
@@ -138,6 +186,29 @@ describe("book editions in tabs", () => {
     "++++* Rage [OR]",
     "[[/tab]]",
   ].join("\n");
+
+  it("names the cited book for a heading with a book code", () => {
+    const tabbed = [
+      "[[tab New Rules]]",
+      "**New Rules**",
+      "++++ Rage",
+      "[[/tab]]",
+      "[[tab Old Rules]]",
+      "**Old Rules**",
+      "++++ Rage [ACS:SLB]",
+      "[[/tab]]",
+    ].join("\n");
+    const gaps = findEditionGaps(
+      tabbed,
+      new Map([
+        ...books,
+        ["arcforge campaign setting spheres left behind", "left-behind"],
+      ]),
+      new Map([["new-rules", new Set(["rage"])]]),
+    );
+
+    expect(gaps.map((gap) => gap.book)).toEqual(["left-behind"]);
+  });
 
   it("lists a name that only the other book holds, and marks its item", () => {
     const gaps = findEditionGaps(
@@ -227,6 +298,23 @@ describe("reconciliation with the archive", () => {
     ]);
     expect(first.text_gaps.by_kind.rules).toBe(1);
     expect(again.pages).toEqual(first.pages);
+  });
+
+  it("does not keep an unlocated page match on a page with missing rules", () => {
+    const inventory = structuredClone(INVENTORY);
+    inventory.pages[0].items = [
+      {
+        name: "Fury Table",
+        id: "fury-table",
+        section: "Talents",
+        status: "ported",
+        repo_path: "src/content/book/might/spheres/anger.md" as never,
+      },
+    ];
+    const [item] = reconcileInventoryData(inventory, contentDir, { archiveDir })
+      .pages[0].items;
+
+    expect([item.status, item.unverified]).toEqual(["partial", true]);
   });
 
   it("skips source evidence when the archive is absent", () => {

@@ -24,10 +24,24 @@ function bookOfLine(line, tab, bookByTitle) {
     : undefined;
 }
 
+/** Books that a heading cites by code, inside another book's tab. */
+const CODE_BOOKS = new Map([
+  ["ACS:SLB", "arcforge campaign setting spheres left behind"],
+]);
+
+function citedBook(title, bookByTitle) {
+  const code = [...CODE_BOOKS.keys()].find((key) => title.includes(`[${key}]`));
+  return code ? bookByTitle.get(CODE_BOOKS.get(code)) : undefined;
+}
+
 function readTabLine(entry, line, tab, bookByTitle) {
   entry.book ??= bookOfLine(line, tab, bookByTitle);
   const title = line.match(DEFINITION_RE)?.[1];
-  if (title) entry.names.set(editionKey(title), title.trim());
+  if (!title) return;
+  entry.names.set(editionKey(title), {
+    name: title.trim(),
+    cited: citedBook(title, bookByTitle),
+  });
 }
 
 /** The tabs of a page that are named after a book, with what each defines. */
@@ -46,15 +60,16 @@ function bookTabs(source, bookByTitle) {
 function tabGaps(own, tabs, namesByBook) {
   const holds = (book, key) => namesByBook.get(book)?.has(key);
   const rows = [];
-  for (const [key, name] of own.names) {
-    if (!key || holds(own.book, key)) continue;
+  for (const [key, { name, cited }] of own.names) {
+    const book = cited ?? own.book;
+    if (!key || holds(book, key)) continue;
     const other = tabs.find(
       (entry) => entry.book !== own.book && holds(entry.book, key),
     );
     if (!other) continue;
     rows.push({
       tab: own.tab,
-      book: own.book,
+      book,
       key,
       name,
       other_book: other.book,

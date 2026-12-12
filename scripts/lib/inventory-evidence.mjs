@@ -132,9 +132,16 @@ function tableCells(line) {
  * A lead-in alone on its line (`**Thunder**`) is a title. It owns the field and
  * list lead-ins below it (`**Trigger:** …`), which are one level deeper.
  */
+/** `**Sentinel, Siccatite (CR 8)**` opens a stat block with bold field lines. */
+const STAT_BLOCK_TITLE_RE = /\(CR [^)]*\)\s*$/;
+
+function leadLevel(marker, title, rest) {
+  if (marker || rest.trim() || title.trim().endsWith(":")) return 8;
+  return STAT_BLOCK_TITLE_RE.test(title) ? 6 : 7;
+}
+
 function leadAnchor([, marker, , title, rest]) {
-  const standalone = !marker && !rest.trim() && !title.trim().endsWith(":");
-  const level = standalone ? 7 : 8;
+  const level = leadLevel(marker, title, rest);
   return { kind: "bold", level, listItem: Boolean(marker), title, rest };
 }
 
@@ -345,13 +352,14 @@ function candidateAnchors(parsed, item) {
   }));
   const fcb = benefitHits(positions, name);
   if (fcb?.hits.length) return fcb;
+  // `Tailored Advice: Bluster` is the child, not the `Tailored Advice` parent.
+  const nested = nestedHits(positions, name);
+  if (nested.hits.length > 0) return nested;
   const keys = titleKeys(name);
   const hits = positions.filter(
     ({ anchor }) => anchor.kind !== "bullet" && matchesAnyKey(anchor, keys),
   );
-  if (hits.length > 0) return { hits, keys };
-  const nested = nestedHits(positions, name);
-  return nested.hits.length > 0 ? nested : bulletHits(positions, name);
+  return hits.length > 0 ? { hits, keys } : bulletHits(positions, name);
 }
 
 /** Prefer the main version of a page over its alternate book version. */
@@ -390,11 +398,15 @@ export function findSourceBlocks(parsed, item) {
   const { hits, keys } = candidateAnchors(parsed, item);
   if (hits.length === 0) return [];
   return bestSectionHits(definitionsFirst(hits), item.section).map(
-    ({ anchor, position }) => ({
-      // The source may invert a name (`Sentinel, Plutonium`).
-      nameKeys: [...new Set([...keys, ...anchor.keys])],
-      words: normalizeText(blockText(parsed, position)),
-    }),
+    ({ anchor, position }) => {
+      const text = blockText(parsed, position);
+      return {
+        // The source may invert a name (`Sentinel, Plutonium`).
+        nameKeys: [...new Set([...keys, ...anchor.keys])],
+        words: normalizeText(text),
+        text,
+      };
+    },
   );
 }
 
@@ -445,6 +457,53 @@ function isSpecific(phrase, block) {
   );
 }
 
+/** Words whose change alters a rule. */
+const NUMBER_WORD_RE =
+  /^(?:\d+(?:d\d+|st|nd|rd|th)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twice|half)$/;
+const NEGATION_WORD_RE = /^(?:not|no|cannot|never)$/;
+const CONTEXT_WORDS = 2;
+
+function inDocs(docs, phrase) {
+  return docs.some((doc) => doc.words.includes(` ${phrase} `));
+}
+
+/** What the repo may hold in place of `word` and still contradict the source. */
+function contradicts(word, substitute) {
+  if (substitute === word) return false;
+  if (NEGATION_WORD_RE.test(word)) return true;
+  return NUMBER_WORD_RE.test(substitute ?? "");
+}
+
+/**
+ * True when the repo has the words around a number or negation, but with
+ * another value between them (or with the negation removed). Table rows have no
+ * ordinary words around a number, so they are not judged.
+ */
+function isChanged(list, i, docs) {
+  const word = list[i];
+  if (!NUMBER_WORD_RE.test(word) && !NEGATION_WORD_RE.test(word)) return false;
+  const left = list.slice(Math.max(0, i - CONTEXT_WORDS), i);
+  const right = list.slice(i + 1, i + 1 + CONTEXT_WORDS);
+  const ordinary = [...left, ...right].filter((w) => !NUMBER_WORD_RE.test(w));
+  if (ordinary.length < CONTEXT_WORDS) return false;
+  if (inDocs(docs, [...left, word, ...right].join(" "))) return false;
+  const gap = new RegExp(
+    ` ${left.join(" ")} (?:([a-z0-9]+) )?${right.join(" ")} `,
+    "g",
+  );
+  return docs.some((doc) =>
+    [...doc.words.matchAll(gap)].some((m) => contradicts(word, m[1])),
+  );
+}
+
+/** Full coverage needs no second look; otherwise a changed rule caps it. */
+function cappedCoverage(coverage, words, docs) {
+  if (coverage === 1) return coverage;
+  const list = words.split(" ");
+  if (!list.some((_, i) => isChanged(list, i, docs))) return coverage;
+  return Math.min(coverage, PRESENT_COVERAGE - 0.01);
+}
+
 function bestCount(docs, chunks) {
   let best = { count: 0, relRepo: null };
   for (const doc of docs) {
@@ -465,11 +524,9 @@ function scoreBlock(block, docs) {
     return { coverage: best.count > 0 ? 1 : 0, relRepo: best.relRepo };
   }
   const chunks = chunkWords(block.words);
-  const found = chunks.filter((chunk) =>
-    docs.some((doc) => doc.words.includes(` ${chunk} `)),
-  );
+  const found = chunks.filter((chunk) => inDocs(docs, chunk));
   return {
-    coverage: found.length / chunks.length,
+    coverage: cappedCoverage(found.length / chunks.length, block.words, docs),
     relRepo: bestCount(docs, chunks).relRepo,
   };
 }
