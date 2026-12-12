@@ -700,9 +700,11 @@ function findSphereOwnedHeadingMatch(candidates, page, item, index) {
   return null;
 }
 
-function isExactPageArticle(relRepo, pageSlug, index) {
+function getExactPageArticle(relRepo, pageSlug, index) {
   const primary = index.byRelRepo.get(relRepo);
-  return primary?.type === "article" && primary.id === pageSlug;
+  return primary?.type === "article" && primary.id === pageSlug
+    ? primary
+    : null;
 }
 
 function isSingleActiveItemPage(page) {
@@ -714,15 +716,40 @@ function isSingleActiveItemPage(page) {
   return active === 1;
 }
 
+function extractMeaningfulItemTokens(item) {
+  const strippedName = slugifyArchiveId(
+    stripBracketsAndParens(String(item.name ?? item.id)),
+  );
+  const tokens = new Set();
+  for (const slug of [item.id, strippedName]) {
+    if (!slug) continue;
+    for (const part of slug.split("-")) {
+      if (part.length >= 3) tokens.add(part);
+    }
+  }
+  return tokens;
+}
+
+function hasItemTokenHeadingMatch(item, primary) {
+  const headingSet = primary.headingSet;
+  if (!headingSet?.size) return false;
+  for (const token of extractMeaningfulItemTokens(item)) {
+    if (headingSet.has(token)) return true;
+  }
+  return false;
+}
+
 function findDedicatedClassOptionMatch(page, item, searchPaths, index) {
   if (!isArticleBackedClassOptions(page, index) || searchPaths.length === 0) {
     return null;
   }
   const firstPath = searchPaths[0];
-  if (!isExactPageArticle(firstPath, page.slug, index)) return null;
+  const primary = getExactPageArticle(firstPath, page.slug, index);
+  if (!primary) return null;
   const nameSlug = slugifyArchiveId(item.name ?? item.id);
   if (item.id === page.slug || nameSlug === page.slug) return firstPath;
-  return isSingleActiveItemPage(page) ? firstPath : null;
+  if (!isSingleActiveItemPage(page)) return null;
+  return hasItemTokenHeadingMatch(item, primary) ? firstPath : null;
 }
 
 function findEmbeddedPageMatch(page, item, index) {
@@ -857,6 +884,15 @@ function isValidInheritedRecord(rec, page, item) {
   return true;
 }
 
+function rerouteInheritedMultipartPath(rec, page, item, index) {
+  if (rec.type !== "article") return item.repo_path;
+  const pagePaths = findPageLevelMatches(page, index);
+  if (pagePaths.length <= 1 || !pagePaths.includes(rec.relRepo)) {
+    return item.repo_path;
+  }
+  return findEmbeddedPageMatch(page, item, index) ?? item.repo_path;
+}
+
 function resolveItemPath(page, item, index) {
   if (page.slug === "polished-dark")
     return findItemMatchInPolishedDark(item, index);
@@ -867,7 +903,9 @@ function resolveItemPath(page, item, index) {
   }
   if (item.status === "ported" && item.repo_path) {
     const rec = index.byRelRepo.get(item.repo_path);
-    if (isValidInheritedRecord(rec, page, item)) return item.repo_path;
+    if (isValidInheritedRecord(rec, page, item)) {
+      return rerouteInheritedMultipartPath(rec, page, item, index);
+    }
   }
   return findItemMatchGeneric(page, item, index);
 }

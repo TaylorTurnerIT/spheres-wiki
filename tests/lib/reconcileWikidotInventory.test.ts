@@ -800,7 +800,7 @@ describe("reconcile-wikidot-inventory", () => {
         ],
         [
           "mythic-spheres-of-power/champions/articles/mythic-spheres-2.md",
-          "---\nid: mythic-spheres-2\nname: Mythic Spheres 2\ntags: []\n---\n\n## Universal Mythic Class Features\n",
+          "---\nid: mythic-spheres-2\nname: Mythic Spheres 2\ntags: []\n---\n\n## Mythic Hedgewitch Abilities\n",
         ],
         [
           "mythic-spheres-of-power/champions/articles/mythic-spheres-2-part-2.md",
@@ -837,8 +837,9 @@ describe("reconcile-wikidot-inventory", () => {
                 name: "Officers & Hiring Help",
                 section: "Officers & Hiring Help",
                 kind: "rule",
-                status: "missing",
-                repo_path: null,
+                status: "ported",
+                repo_path:
+                  "src/content/players-guide-to-skybourne/power/articles/airship-rules.md",
               },
             ],
           },
@@ -974,9 +975,13 @@ describe("reconcile-wikidot-inventory", () => {
           "diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md",
           "---\nid: drs-incanter-class-features\nname: DRS Incanter Class Features\ntags: []\n---\n\n##### Dark\n\nBody.\n",
         ],
+        [
+          "spheres-of-power/power/articles/empty-class-option.md",
+          "---\nid: empty-class-option\nname: Empty Class Option\ntags: []\n---\n\n## Overview\n\nNo feature headings yet.\n",
+        ],
       ]);
       const inv = {
-        meta: { archive_pages_total: 2, merged_prs_included: [] },
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
         summary: {
           out_of_scope_sibling_systems: {},
           out_of_scope_discovered_in_audited_shards: [],
@@ -1040,6 +1045,24 @@ describe("reconcile-wikidot-inventory", () => {
               },
             ],
           },
+          {
+            slug: "empty-class-option",
+            title: "Empty Class Option",
+            system: "power",
+            category: "class-options",
+            status: "partial",
+            shard: "16_items_races_fcb_options",
+            repo_paths: [],
+            items: [
+              {
+                id: "unported-mystery-feature",
+                name: "Unported Mystery Feature",
+                kind: "class-trait",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
         ],
       };
 
@@ -1059,6 +1082,11 @@ describe("reconcile-wikidot-inventory", () => {
       expect(drsInc.items[0].repo_path).toBe(
         "src/content/diamond-polished-spheres-dark-sphere/power/articles/drs-incanter-class-features.md",
       );
+
+      const emptyOpt = bySlug.get("empty-class-option");
+      expect(emptyOpt.status).toBe("partial");
+      expect(emptyOpt.items[0].status).toBe("missing");
+      expect(emptyOpt.items[0].repo_path).toBeNull();
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
