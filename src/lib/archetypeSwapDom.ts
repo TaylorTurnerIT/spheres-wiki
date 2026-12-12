@@ -1,0 +1,434 @@
+/**
+ * DOM side of the archetype swapper: rewrites the class feature cards, the
+ * progression table and both page outlines from a `SwapPlan`, in place (SPEC
+ * V52), and restores the server markup before the next selection.
+ */
+import {
+  minLevel,
+  planArchetypeSwap,
+  type SwapAlteration,
+  type SwapCard,
+  type SwapFeature,
+  type SwapPlan,
+} from "@/lib/archetypeSwap";
+import { applyTableSwap } from "@/lib/archetypeSwapTable";
+import { levelLabel, ordinal } from "@/lib/levelLabel";
+
+export interface RenderedSwapFeature extends SwapFeature {
+  /** Compiled markdown body */
+  html: string;
+}
+
+interface SwapNames {
+  archetype: (id: string) => string;
+  base: (id: string) => string;
+}
+
+type Plan = SwapPlan<RenderedSwapFeature>;
+
+const BASE_CARDS = ".class-feature:not(.dynamic-archetype-feature)";
+
+function queryAll(root: ParentNode, selector: string): HTMLElement[] {
+  return Array.from(root.querySelectorAll<HTMLElement>(selector));
+}
+
+function element(tag: string, className: string, text = ""): HTMLElement {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function featureLink(feature: SwapFeature): HTMLAnchorElement {
+  const link = document.createElement("a");
+  link.href = `#${feature.featureId}`;
+  link.textContent = feature.name;
+  return link;
+}
+
+// ── Snapshot ────────────────────────────────────────────────────────────────
+
+function restorer(node: HTMLElement): () => void {
+  const { className, id } = node;
+  const html = node.innerHTML;
+  const display = node.style.display;
+  return () => {
+    node.innerHTML = html;
+    if (node.className !== className) node.className = className;
+    if (node.id !== id) node.id = id;
+    node.style.display = display;
+  };
+}
+
+/** Remember the server markup; the returned function puts it back. */
+export function snapshotClassPage(root: ParentNode): () => void {
+  const restorers = queryAll(
+    root,
+    `${BASE_CARDS}, [id^="class-val-"], .class-progression-table, .toc-list, .sphere-mobile-toc-body`,
+  ).map(restorer);
+  return () => {
+    for (const card of queryAll(root, ".dynamic-archetype-feature")) {
+      card.remove();
+    }
+    for (const restore of restorers) restore();
+  };
+}
+
+// ── Cards ───────────────────────────────────────────────────────────────────
+
+function annotation(
+  kind: "replaces" | "alters",
+  archetype: string,
+  ...content: Array<Node | string>
+): HTMLElement {
+  const node = element(
+    "p",
+    `archetype-annotation archetype-annotation--${kind}`,
+  );
+  node.append(
+    element("span", "archetype-tag-word", archetype),
+    " ",
+    ...content,
+  );
+  return node;
+}
+
+function description(html: string): HTMLElement {
+  const node = element("div", "entry-description");
+  node.innerHTML = html;
+  return node;
+}
+
+function replacesNote(
+  feature: SwapFeature,
+  names: SwapNames,
+): HTMLElement | null {
+  if (feature.replaces.length === 0) return null;
+  const replaced = feature.replaces.map(names.base).join(", ");
+  return annotation(
+    "replaces",
+    names.archetype(feature.archetypeId),
+    `Replaces: ${replaced}`,
+  );
+}
+
+/** The annotation and body that a feature's own card shows. */
+function cardBody(
+  feature: RenderedSwapFeature,
+  names: SwapNames,
+): HTMLElement[] {
+  const note = replacesNote(feature, names);
+  const body = description(feature.html);
+  return note ? [note, body] : [body];
+}
+
+/** Write a feature's name and level into a class feature heading. */
+function setHeading(heading: HTMLElement, feature: SwapFeature): void {
+  const title = heading.querySelector(":scope > span:not(.talent-source)");
+  const name = Array.from(title?.childNodes ?? []).find(
+    (node) => node.nodeType === Node.TEXT_NODE,
+  );
+  if (name) name.textContent = `${feature.name} `;
+  const level = heading.querySelector(".class-feature-level");
+  if (level) level.textContent = ` ${levelLabel(feature.level)}`;
+}
+
+/** Turn a base feature card into the card of the feature that replaces it. */
+function takeSlot(
+  card: HTMLElement,
+  feature: RenderedSwapFeature,
+  names: SwapNames,
+): void {
+  card.id = feature.featureId;
+  card.className = "class-feature class-feature--archetype";
+  for (const own of queryAll(card, ":scope > .entry-description")) {
+    own.remove();
+  }
+  const heading = card.querySelector<HTMLElement>(".class-feature-heading");
+  if (!heading) return;
+  setHeading(heading, feature);
+  heading.after(...cardBody(feature, names));
+}
+
+/** A new card with the markup (and scoped-style attributes) of a base card. */
+function newCard(
+  model: HTMLElement,
+  feature: RenderedSwapFeature,
+  names: SwapNames,
+): HTMLElement {
+  const card = model.cloneNode(false) as HTMLElement;
+  card.id = feature.featureId;
+  card.className =
+    "class-feature dynamic-archetype-feature class-feature--archetype";
+  card.dataset.level = JSON.stringify(feature.level);
+  card.removeAttribute("data-name");
+  card.removeAttribute("style");
+  const heading = model
+    .querySelector(".class-feature-heading")
+    ?.cloneNode(true) as HTMLElement;
+  setHeading(heading, feature);
+  heading.querySelector(".talent-source")?.remove();
+  heading.append(
+    element(
+      "span",
+      "badge badge--archetype",
+      names.archetype(feature.archetypeId),
+    ),
+  );
+  card.append(heading, ...cardBody(feature, names));
+  return card;
+}
+
+function cardLevel(card: HTMLElement): number {
+  return minLevel(JSON.parse(card.dataset.level || "0"));
+}
+
+/** Insert a card before the first card of a higher level. */
+function insertByLevel(root: ParentNode, card: HTMLElement): void {
+  const cards = queryAll(root, ".class-feature");
+  const level = cardLevel(card);
+  const next = cards.find((other) => cardLevel(other) > level);
+  if (next) next.before(card);
+  else cards[cards.length - 1]?.after(card);
+}
+
+function placeCards(
+  root: ParentNode,
+  cards: SwapCard<RenderedSwapFeature>[],
+  baseCards: Map<string, HTMLElement>,
+  names: SwapNames,
+): void {
+  const [first] = baseCards.values();
+  if (!first) return;
+  const model = first.cloneNode(true) as HTMLElement;
+  for (const { feature, slot } of cards) {
+    const card = slot ? baseCards.get(slot) : undefined;
+    if (card) takeSlot(card, feature, names);
+    else insertByLevel(root, newCard(model, feature, names));
+  }
+}
+
+function alterationBody(
+  alteration: SwapAlteration<RenderedSwapFeature>,
+): HTMLElement {
+  const body = element("div", "archetype-mod-body");
+  if (alteration.reference) {
+    body.append("See ", featureLink(alteration.feature), ".");
+  } else {
+    body.innerHTML = alteration.feature.html;
+  }
+  return body;
+}
+
+/**
+ * Append one alteration to its card. The note under the heading says that the
+ * base rules below are altered; the label on the block marks the new text.
+ */
+function addAlteration(
+  host: HTMLElement,
+  alteration: SwapAlteration<RenderedSwapFeature>,
+  names: SwapNames,
+): void {
+  const { feature, hostId, targetId } = alteration;
+  const archetype = names.archetype(feature.archetypeId);
+  const target = hostId === targetId ? "this feature" : names.base(targetId);
+  const note = annotation(
+    "alters",
+    archetype,
+    `Alters ${target}. See `,
+    featureLink(feature),
+    " below.",
+  );
+  const notes = queryAll(host, ":scope > .archetype-annotation");
+  const anchor =
+    notes[notes.length - 1] ?? host.querySelector(".class-feature-heading");
+  anchor?.after(note);
+
+  const block = element("div", "archetype-modification-block");
+  block.append(
+    annotation("alters", archetype, `Modification: ${feature.name}`),
+    alterationBody(alteration),
+  );
+  host.classList.add("is-altered");
+  host.append(block);
+}
+
+function applyCards(root: ParentNode, plan: Plan, names: SwapNames): void {
+  const baseCards = new Map(
+    queryAll(root, BASE_CARDS).map((card) => [card.id, card]),
+  );
+  placeCards(root, plan.cards, baseCards, names);
+  for (const id of plan.hidden) {
+    const card = baseCards.get(id);
+    if (card) card.style.display = "none";
+  }
+  for (const alteration of plan.alterations) {
+    const host = root.querySelector<HTMLElement>(`#${alteration.hostId}`);
+    if (host) addAlteration(host, alteration, names);
+  }
+}
+
+// ── Page outlines ───────────────────────────────────────────────────────────
+
+interface Outline {
+  item: (id: string) => HTMLElement | null;
+  /** Point an entry at a feature */
+  retarget: (item: HTMLElement, feature: SwapFeature, title: string) => void;
+  markAltered: (item: HTMLElement) => void;
+}
+
+function railOutline(list: HTMLElement): Outline {
+  const label = (item: HTMLElement) =>
+    item.querySelector<HTMLElement>(".toc-cat-link > span");
+  return {
+    item: (id) =>
+      list.querySelector<HTMLElement>(
+        `.toc-category[data-toc-section="${id}"]`,
+      ),
+    retarget: (item, feature, title) => {
+      item.dataset.tocSection = feature.featureId;
+      item
+        .querySelector(".toc-cat-link")
+        ?.setAttribute("href", `#${feature.featureId}`);
+      const text = element("span", "toc-archetype-text", feature.name);
+      text.title = title;
+      label(item)?.replaceChildren(text);
+      const level = item.querySelector(".toc-cat-level");
+      const first = minLevel(feature.level);
+      if (level) level.textContent = `${first}${ordinal(first)}`;
+    },
+    markAltered: (item) => {
+      label(item)?.append(
+        " ",
+        element("span", "toc-altered-badge", "(Altered)"),
+      );
+    },
+  };
+}
+
+function mobileOutline(body: HTMLElement): Outline {
+  return {
+    item: (id) =>
+      body.querySelector(`.sphere-mobile-toc-link[href="#${id}"]`)
+        ?.parentElement ?? null,
+    retarget: (item, feature) => {
+      const link = item.querySelector(".sphere-mobile-toc-link");
+      link?.setAttribute("href", `#${feature.featureId}`);
+      if (link) link.textContent = feature.name;
+    },
+    markAltered: () => {},
+  };
+}
+
+/** An outline entry without sub-entries, copied from an existing one. */
+function blankEntry(model: HTMLElement): HTMLElement {
+  const entry = model.cloneNode(true) as HTMLElement;
+  entry.classList.remove("is-active");
+  entry.querySelector(".toc-sub-list, .sphere-mobile-toc-sub")?.remove();
+  return entry;
+}
+
+/** Add entries for the new cards, in page order. */
+function addOutlineEntries(
+  root: ParentNode,
+  outline: Outline,
+  model: HTMLElement,
+  cards: SwapCard<RenderedSwapFeature>[],
+): void {
+  const added = new Map(
+    cards.map((card) => [card.feature.featureId, card.feature]),
+  );
+  const ids = queryAll(root, ".class-feature").map((card) => card.id);
+  // Last card first, so each one finds the entry that must follow it.
+  for (let index = ids.length - 1; index >= 0; index--) {
+    const feature = added.get(ids[index]);
+    if (!feature || outline.item(feature.featureId)) continue;
+    const entry = blankEntry(model);
+    outline.retarget(entry, feature, "Archetype feature");
+    const next = ids.slice(index + 1).find((id) => outline.item(id));
+    if (next) {
+      outline.item(next)?.before(entry);
+    } else {
+      const previous = ids.slice(0, index).reverse().find(outline.item);
+      if (previous) outline.item(previous)?.after(entry);
+    }
+  }
+}
+
+function applyOutline(
+  root: ParentNode,
+  outline: Outline,
+  plan: Plan,
+  names: SwapNames,
+  baseIds: string[],
+): void {
+  const model = baseIds.map(outline.item).find(Boolean);
+  if (!model) return;
+  const blank = blankEntry(model);
+  for (const { feature, slot } of plan.cards) {
+    const item = slot ? outline.item(slot) : null;
+    if (!item) continue;
+    const replaced = feature.replaces.map(names.base).join(", ");
+    outline.retarget(item, feature, `Replaces ${replaced}`);
+  }
+  for (const id of plan.hidden) outline.item(id)?.remove();
+  addOutlineEntries(root, outline, blank, plan.cards);
+  for (const id of plan.altered.keys()) {
+    const item = plan.replaced.has(id) ? null : outline.item(id);
+    if (item) outline.markAltered(item);
+  }
+}
+
+// ── Whole page ──────────────────────────────────────────────────────────────
+
+function applyClassOverrides(
+  root: ParentNode,
+  features: readonly RenderedSwapFeature[],
+  names: SwapNames,
+): void {
+  for (const feature of features) {
+    for (const [key, value] of Object.entries(feature.classOverrides)) {
+      const target = root.querySelector(`#class-val-${key}`);
+      if (!target) continue;
+      const text = element("span", "override-text");
+      text.style.color = "var(--clr-brand)";
+      text.style.fontWeight = "bold";
+      text.title = `Overridden by ${names.archetype(feature.archetypeId)}`;
+      text.innerHTML = value;
+      target.replaceChildren(text);
+    }
+  }
+}
+
+/**
+ * Apply a conflict-free set of archetype features to a class page that shows
+ * its server markup.
+ */
+export function applyArchetypeSwap(
+  root: ParentNode,
+  features: readonly RenderedSwapFeature[],
+  archetypeName: (id: string) => string,
+): void {
+  const baseCards = queryAll(root, BASE_CARDS);
+  const baseNames = new Map(
+    baseCards.map((card) => [card.id, card.dataset.name ?? card.id]),
+  );
+  const names: SwapNames = {
+    archetype: archetypeName,
+    base: (id) => baseNames.get(id) ?? id,
+  };
+  const plan = planArchetypeSwap(new Set(baseNames.keys()), features);
+  const list = root.querySelector<HTMLElement>(".toc-list");
+  const body = root.querySelector<HTMLElement>(".sphere-mobile-toc-body");
+  const outlines = [
+    list && railOutline(list),
+    body && mobileOutline(body),
+  ].filter((outline): outline is Outline => Boolean(outline));
+
+  applyClassOverrides(root, features, names);
+  applyCards(root, plan, names);
+  applyTableSwap(root, plan, names, baseNames);
+  for (const outline of outlines) {
+    applyOutline(root, outline, plan, names, [...baseNames.keys()]);
+  }
+}

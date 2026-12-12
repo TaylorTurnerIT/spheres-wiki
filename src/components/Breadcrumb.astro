@@ -47,5 +47,5 @@ const serializedJsonLd =
   ))}
 </nav>
 {serializedJsonLd && (
-  <script type="application/ld+json" set:html={serializedJsonLd} />
+  <script is:inline type="application/ld+json" set:html={serializedJsonLd} />
 )}

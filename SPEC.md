@@ -230,7 +230,7 @@ Every archetype has a standalone detail page at `/{system}/classes/{class}/{arch
 
 **Archetype system (V45–V47)**
 
-- V45. Archetype features use `replaces` (string array of base feature IDs) and `alters` (string array) to specify what they modify. `mutuallyExclusive: true` (default) blocks stacking with other features that replace/alter the same base.
+- V45. Archetype features use `replaces` (string array of base feature IDs) and `alters` (string array) to specify what they modify. `mutuallyExclusive: true` (default) blocks stacking with features of *other archetypes* that replace/alter the same base. The features of one archetype (each ACF counts as its own) never conflict, and every one of them ! show: each replacement has its own card, each alteration has its own labelled block below the base rules.
 - V46. Alternate Class Features are `archetype-feature` entries with `isAlternateClassFeature: true`. They belong to a virtual archetype created at build time — no content file for the parent.
 - V47. The archetype selector must persist selections in URL query params (`?archetypes=id1,id2`) and restore them on page load.
 
@@ -585,3 +585,4 @@ Tasks T44–T50 carried from the legacy AGENTS.md spec: all done (T44 FOUC resol
 | B40 | 2026-10-03 | Deferred initial browse ran after user query; debounce delayed request invalidation (#16) | V88 / T129 — cancel and guard idle callbacks; invalidate at intent time |
 | B41 | 2026-10-03 | Feat facets derived from 300-row SSR slice, omitting tail-only values (#17) | V89 / T130 — derive facets from full corpus |
 | B42 | 2026-10-03 | Search capped global handles at 500 before filters; spell+Guile showed 28 of 118 indexed matches (#38) | V90 / T131 — native metadata facets before 40-result detail fetches |
+| B43 | 2026-12-12 | Archetype swapper compared features of one archetype against each other (24 class-page selections showed a conflict and applied nothing); second replacement of a base feature and `alters` beside `replaces` were lost; table labels came from id slugs (stale labels and links); replacing `.toc-list` orphaned the scroll-spy | V45,V47,V52,V57 — rules in `src/lib/archetypeSwap*.ts` with real-content tests; sidebar rebuilds `tocEngine` on `TOC_REFRESH_EVENT` |

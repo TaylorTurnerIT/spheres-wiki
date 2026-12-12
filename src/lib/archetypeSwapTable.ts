@@ -1,0 +1,147 @@
+/**
+ * Progression table side of the archetype swapper. The Special column holds
+ * either feature links or, at levels that no feature entry lists, plain text
+ * such as "Channel energy 2d6".
+ */
+import {
+  pickReplacers,
+  type SwapFeature,
+  type SwapPlan,
+} from "@/lib/archetypeSwap";
+
+interface CellNames {
+  archetype: (id: string) => string;
+  base: (id: string) => string;
+}
+
+interface CellEntry {
+  /** Base feature that the entry names, if any */
+  baseId?: string;
+  node: Node;
+}
+
+const ABILITY_TYPE_RE = /\s*\((?:ex|su|sp)\)$/i;
+
+/** Split a plain cell on the commas that are not inside parentheses. */
+export function splitCellText(text: string): string[] {
+  return text
+    .split(/,(?![^()]*\))/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function startsWithName(text: string, name: string): boolean {
+  if (!text.startsWith(name)) return false;
+  return !/^[a-z]/.test(text.slice(name.length));
+}
+
+/** The base feature that a plain cell entry names; the longest name wins. */
+export function matchBaseFeature(
+  text: string,
+  baseNames: ReadonlyMap<string, string>,
+): string | undefined {
+  const entry = text.toLowerCase();
+  let match: { id: string; length: number } | undefined;
+  for (const [id, baseName] of baseNames) {
+    const name = baseName.replace(ABILITY_TYPE_RE, "").toLowerCase();
+    if (!startsWithName(entry, name)) continue;
+    if (name.length > (match?.length ?? 0)) match = { id, length: name.length };
+  }
+  return match?.id;
+}
+
+function cellEntries(
+  cell: Element,
+  baseNames: ReadonlyMap<string, string>,
+): CellEntry[] {
+  const links = Array.from(cell.querySelectorAll("a.table-feature-link"));
+  if (links.length > 0) {
+    return links.map((link) => ({
+      baseId: link.getAttribute("href")?.slice(1),
+      node: link,
+    }));
+  }
+  if (cell.children.length > 0) return [];
+  return splitCellText(cell.textContent ?? "").map((text) => ({
+    baseId: matchBaseFeature(text, baseNames),
+    node: document.createTextNode(text),
+  }));
+}
+
+function replacementLink(feature: SwapFeature, names: CellNames): Node {
+  const link = document.createElement("a");
+  link.href = `#${feature.featureId}`;
+  link.className = "table-feature-link table-archetype-feature";
+  const replaced = feature.replaces.map(names.base).join(", ");
+  link.title = `${names.archetype(feature.archetypeId)} replaces ${replaced}`;
+  link.textContent = feature.name;
+  return link;
+}
+
+function alteredEntry(
+  entry: Node,
+  alterers: readonly SwapFeature[],
+  names: CellNames,
+): Node {
+  const fragment = document.createDocumentFragment();
+  fragment.append(entry);
+  for (const id of new Set(alterers.map((f) => f.archetypeId))) {
+    const badge = document.createElement("span");
+    badge.className = "table-altered-badge";
+    badge.title = `Altered by ${names.archetype(id)}`;
+    badge.textContent = ` (${names.archetype(id)} Altered)`;
+    fragment.append(badge);
+  }
+  return fragment;
+}
+
+function swapCell<F extends SwapFeature>(
+  cell: Element,
+  level: number,
+  plan: SwapPlan<F>,
+  names: CellNames,
+  baseNames: ReadonlyMap<string, string>,
+): void {
+  const entries = cellEntries(cell, baseNames);
+  const touched = entries.some(
+    ({ baseId = "" }) => plan.replaced.has(baseId) || plan.altered.has(baseId),
+  );
+  if (!touched) return;
+
+  const listed = new Set<string>();
+  const nodes = entries.flatMap(({ baseId = "", node }) => {
+    const replacers = plan.replaced.get(baseId);
+    if (!replacers) {
+      const alterers = plan.altered.get(baseId);
+      return [alterers ? alteredEntry(node, alterers, names) : node];
+    }
+    const fresh = pickReplacers(replacers, level).filter(
+      (f) => !listed.has(f.featureId),
+    );
+    for (const feature of fresh) listed.add(feature.featureId);
+    return fresh.map((feature) => replacementLink(feature, names));
+  });
+  cell.replaceChildren(
+    ...nodes.flatMap((node, index) => (index > 0 ? [", ", node] : [node])),
+  );
+}
+
+/** Rewrite the Special column; row N of the table body is level N. */
+export function applyTableSwap<F extends SwapFeature>(
+  root: ParentNode,
+  plan: SwapPlan<F>,
+  names: CellNames,
+  baseNames: ReadonlyMap<string, string>,
+): void {
+  const table = root.querySelector(".class-progression-table");
+  if (!table) return;
+  const headers = Array.from(table.querySelectorAll("thead th"));
+  const column = headers.findIndex((th) =>
+    /special/i.test(th.textContent ?? ""),
+  );
+  if (column < 0) return;
+  table.querySelectorAll("tbody tr").forEach((row, index) => {
+    const cell = row.children[column];
+    if (cell) swapCell(cell, index + 1, plan, names, baseNames);
+  });
+}
