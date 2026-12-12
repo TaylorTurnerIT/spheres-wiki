@@ -224,6 +224,9 @@ function bindEditionTooltips(page: PageContext): void {
     delete segmented.dataset.tooltipDismissed;
     dismissedOption = null;
   };
+  const clearIfUnfocused = () => {
+    if (!segmented.contains(document.activeElement)) clearDismissed();
+  };
 
   onEvent(page, document, "keydown", (event) => {
     if ((event as KeyboardEvent).key !== "Escape") return;
@@ -234,10 +237,14 @@ function bindEditionTooltips(page: PageContext): void {
   });
 
   onEvent(page, segmented, "focusin", clearDismissed);
+  onEvent(page, segmented, "focusout", (event) => {
+    const next = (event as FocusEvent).relatedTarget as Node | null;
+    if (!segmented.contains(next)) clearDismissed();
+  });
   onEvent(page, segmented, "change", clearDismissed);
   onEvent(page, segmented, "pointerleave", () => {
     hoveredOption = null;
-    clearDismissed();
+    clearIfUnfocused();
   });
   onEvent(page, segmented, "pointerover", (event) => {
     const option = closestSegOption(event.target);
@@ -248,7 +255,7 @@ function bindEditionTooltips(page: PageContext): void {
   for (const option of segmented.querySelectorAll(".sphere-seg-option")) {
     onEvent(page, option, "pointerleave", () => {
       if (hoveredOption === option) hoveredOption = null;
-      clearDismissed();
+      clearIfUnfocused();
     });
   }
 }

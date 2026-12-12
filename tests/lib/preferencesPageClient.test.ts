@@ -370,9 +370,25 @@ describe("preferencesPageClient (#90, #109)", () => {
     ultimate.dispatchEvent(new Event("change", { bubbles: true }));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 
-    // Dismiss again, then verify leaving the segmented control clears it.
+    // Dismiss again, then verify pointerleave keeps dismissal while radio stays focused.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBe("true");
+    ultimate
+      .closest(".sphere-seg-option")
+      ?.dispatchEvent(new Event("pointerleave"));
+    expect(segmented.dataset.tooltipDismissed).toBe("true");
+    segmented.dispatchEvent(new Event("pointerleave"));
+    expect(segmented.dataset.tooltipDismissed).toBe("true");
+
+    // Moving focus out of .pref-segmented clears dismissal via focusout.
+    ultimate.dispatchEvent(
+      new FocusEvent("focusout", { bubbles: true, relatedTarget: resetBtn }),
+    );
+    expect(segmented.dataset.tooltipDismissed).toBeUndefined();
+
+    // When focus is outside .pref-segmented, pointerleave clears dismissal.
+    resetBtn.focus();
+    segmented.dataset.tooltipDismissed = "true";
     segmented.dispatchEvent(new Event("pointerleave"));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 

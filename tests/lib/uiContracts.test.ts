@@ -352,7 +352,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       const tipId = `pref-edition-tip-${edition}`;
       expect(block).toMatch(
         new RegExp(
-          `<input[^>]*value="${edition}"[^>]*aria-describedby="${tipId}"`,
+          `<input[^>]*value="${edition}"[^>]*aria-label="${label}"[^>]*aria-describedby="${tipId}"`,
         ),
       );
       expect(block).toMatch(
