@@ -92,11 +92,9 @@ export async function getStaticPaths() {
   const editions = buildEditionInfo(sphereMap.values(), bookMetaMap, SPHERE_PAIRING);
   const isSphereSuperseded = supersededByPolishedChecker(sphereMap.values(), bookMetaMap);
   // A replaced sphere (dark-usop) supersedes its children everywhere except on
-  // its own page, which must keep showing them (keep per-entry sets there).
+  // its own page, which holds no Polished cards and must show every child.
   const supersededSphereIds = supersededSphereIdsByPolished(sphereMap.values(), bookMetaMap);
-  const supersededTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE);
-  const supersededFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap);
-  const supersededDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap);
+  const noSuperseded = new Set<string>();
   const cascadedTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE, supersededSphereIds);
   const cascadedFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap, undefined, supersededSphereIds);
   const cascadedDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap, undefined, supersededSphereIds);
@@ -104,6 +102,7 @@ export async function getStaticPaths() {
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, sphere] of sphereMap) {
       if (sphere.system !== system) continue;
+      const ownPageOfReplacedSphere = supersededSphereIds.has(sphere.id);
 
       const sphereEdition = resolveEffectivePowerEdition(
         bookMetaMap.get(sphere.sourceBook),
@@ -195,9 +194,9 @@ export async function getStaticPaths() {
           edition,
           superseded: {
             sphere: isSphereSuperseded(sphere),
-            talents: supersededSphereIds.has(sphere.id) ? supersededTalentIds : cascadedTalentIds,
-            feats: supersededSphereIds.has(sphere.id) ? supersededFeatIds : cascadedFeatIds,
-            drawbacks: supersededSphereIds.has(sphere.id) ? supersededDrawbackIds : cascadedDrawbackIds,
+            talents: ownPageOfReplacedSphere ? noSuperseded : cascadedTalentIds,
+            feats: ownPageOfReplacedSphere ? noSuperseded : cascadedFeatIds,
+            drawbacks: ownPageOfReplacedSphere ? noSuperseded : cascadedDrawbackIds,
           },
         },
         ...(cacheKey ? { cacheKey } : {}),
