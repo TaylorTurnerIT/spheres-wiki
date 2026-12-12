@@ -485,6 +485,49 @@ describe("reconciliation with the archive", () => {
     ).toEqual(first.pages);
   });
 
+  it("does not let one shared phrase stand for a whole sentence", () => {
+    const sentence =
+      "Whenever a machine would harm you, its owner must attempt a check against your resistance or the harm does not take effect at all.";
+    const parsed = parseSourcePage(`++++ Rage\n${RAGE} ${sentence}\n`);
+    const shared = "its owner must attempt a check against your resistance";
+    const runs = buildWordRunSet(
+      [normalizeText(RAGE), normalizeText(shared)],
+      8,
+    );
+    const blocks = findSourceBlocks(parsed, { name: "Rage" });
+
+    expect(losesRulesText(blocks, "Rage", runs)).toBe(true);
+  });
+
+  it("accepts a typo fix but not a changed number in the own entry", () => {
+    const source =
+      "The wearer of this lens may look through one inch of of solid material for each level that the maker has reached.";
+    const parsed = parseSourcePage(`++++ Rage\n${source}\n`);
+    const blocks = findSourceBlocks(parsed, { name: "Rage" });
+    const lost = (entry: string) =>
+      losesRulesText(
+        blocks,
+        "Rage",
+        buildWordRunSet([normalizeText(entry)], 8),
+        toEvidenceDocument("a", entry),
+      );
+    const changed = source
+      .replace("one inch", "two inch")
+      .replace("has reached", "has gained");
+
+    expect(lost(source.replace("of of", "of"))).toBe(false);
+    expect(lost(changed)).toBe(true);
+  });
+
+  it("ends a section block before its talent types heading", () => {
+    const parsed = parseSourcePage(
+      `++ Rally\n${RAGE}\n+++ War Talent Types\n${CALM}\n`,
+    );
+    const [block] = findSourceBlocks(parsed, { name: "Rally" });
+
+    expect(block.words).toBe(normalizeText(RAGE));
+  });
+
   it("does not let another version's text prove a revised entry", () => {
     const revised =
       "The revised fury also works against every technological effect that would daze or stun you this round.";
