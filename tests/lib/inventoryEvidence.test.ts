@@ -73,6 +73,28 @@ describe("inventory text evidence", () => {
     );
   });
 
+  it("does not pass a block that lost one rules paragraph", () => {
+    const long = `${RAGE} ${CALM} `.repeat(4);
+    const lost =
+      "A companion always acts on your own turn and follows the orders you give it during combat.";
+    const source = `++++ Rage\n${long}\n${lost}\n`;
+
+    expect(verdict(source, { name: "Rage" }, `## Rage\n${long}`)).toBe(
+      "partial",
+    );
+  });
+
+  it("does not treat a table row as a lost paragraph", () => {
+    const long = `${RAGE} ${CALM} `.repeat(4);
+    const row =
+      "|| Damage is half of the normal dice for one round at this level || 3 or 5 ||";
+    const source = `++++ Rage\n${long}\n${row}\n`;
+
+    expect(verdict(source, { name: "Rage" }, `## Rage\n${long}`)).toBe(
+      "present",
+    );
+  });
+
   it("reports a partly ported block as partial", () => {
     const source = `++++ Rage\n${RAGE}\n${CALM}\n`;
 

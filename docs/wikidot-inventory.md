@@ -8,9 +8,9 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|
-| **All archive pages** | 686 | 23 | 0 | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 686 | 23 | 0 | 51 | **760** |
-| **Extracted Spheres items** | 19,535 | 19 | 36 | 470 | **20,067** |
+| **All archive pages** | 687 | 22 | 0 | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 687 | 22 | 0 | 51 | **760** |
+| **Extracted Spheres items** | 19,533 | 21 | 36 | 470 | **20,067** |
 
 ### How an Item Gets Its Status
 
@@ -25,7 +25,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
 | Spheres of Power (`power`) | 297 | 7 | 0 | 1 | 0 | **305** |
-| Spheres of Might (`might`) | 127 | 8 | 0 | 1 | 1 | **137** |
+| Spheres of Might (`might`) | 128 | 7 | 0 | 1 | 1 | **137** |
 | Spheres of Guile (`guile`) | 71 | 4 | 0 | 0 | 1 | **76** |
 | Champions of the Spheres (`champions`) | 134 | 2 | 0 | 0 | 0 | **136** |
 | PF1e Carrier / Non-Sphere (`pf1e`) | 18 | 0 | 0 | 0 | 0 | **18** |
@@ -37,7 +37,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| `sphere` | 62 | 13 | 0 | 0 | 0 | **75** |
+| `sphere` | 63 | 12 | 0 | 0 | 0 | **75** |
 | `class` | 38 | 4 | 0 | 0 | 1 | **43** |
 | `class-subpage` | 2 | 0 | 0 | 0 | 1 | **3** |
 | `archetype` | 391 | 3 | 0 | 0 | 0 | **394** |
@@ -106,7 +106,7 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 
 | Category | Open Items | Favored Class Bonuses | Other | Pages | Pages (open items) |
 |---|---:|---:|---:|---:|---|
-| sphere | 39 | 0 | 39 | 13 | alchemy (1), artifice (3), barroom (1), dark (3), death (1), enhancement (10), faction (4), fate (1), herbalism (2), leadership (1), technomancy (9), trap (2), vocation (1) |
+| sphere | 41 | 0 | 41 | 12 | alchemy (1), artifice (3), dark (3), death (1), enhancement (10), faction (4), fate (1), herbalism (3), leadership (2), technomancy (9), trap (2), vocation (2) |
 | rules | 6 | 0 | 6 | 2 | divine-talents (5), mythic-spheres-3 (1) |
 | archetype | 5 | 0 | 5 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (3) |
 | class | 4 | 3 | 1 | 4 | sentinel (1), soul-weaver (1), striker (1), technician (1) |
@@ -243,7 +243,7 @@ These items are on hub (`meta`) pages, which repeat other pages, or on pages out
 
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
-| **P0: Core Sphere Parity Fixes** | 12 | 30 | `artifice`, `herbalism`, `alchemy`, `barroom`, `dark`, `death`, +6 more |
+| **P0: Core Sphere Parity Fixes** | 11 | 32 | `artifice`, `herbalism`, `alchemy`, `dark`, `death`, `enhancement`, +5 more |
 | **P0: Power Class-Feature Collisions & Gaps** | 1 | 1 | `soul-weaver` |
 | **P1: Might, Guile & Champions Classes & Traits** | 3 | 3 | `sentinel`, `striker`, `technician` |
 | **P1: Partial & Missing Feat Categories** | 1 | 1 | `metamagic-feats` |

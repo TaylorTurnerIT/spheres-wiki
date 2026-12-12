@@ -288,6 +288,9 @@ function withoutMergedHeaders(lines) {
   return lines.filter((line) => !HEADER_ROW_RE.test(line));
 }
 
+const POINTER_SENTENCE_RE =
+  /\bSee \[\[\[[^\]]*\]\]\] for more information[^.\n]*\./g;
+
 function blockText(parsed, position) {
   const anchor = parsed.anchors[position];
   if (ONE_LINE_KINDS.has(anchor.kind)) return parsed.lines[anchor.line];
@@ -295,7 +298,8 @@ function blockText(parsed, position) {
   const body = parsed.lines
     .slice(anchor.line + 1, blockEnd(parsed, position))
     .filter((line) => !NOISE_LINE_RE.test(line));
-  return [lead, ...withoutMergedHeaders(body)].join("\n");
+  const text = [lead, ...withoutMergedHeaders(body)].join("\n");
+  return text.replace(POINTER_SENTENCE_RE, "");
 }
 
 function singular(key) {
@@ -473,13 +477,35 @@ function isRulesLine(line) {
   return !TITLE_LINE_RE.test(line) && !LEVEL_HEADER_LINE_RE.test(line);
 }
 
-function blockChunks(block) {
-  const paragraphs = block.text
-    .split("\n")
+function paragraphsOf(lines) {
+  return lines
     .filter(isRulesLine)
     .map(normalizeText)
     .filter((words) => words.split(" ").length >= MIN_CHUNK_WORDS);
-  return (paragraphs.length ? paragraphs : [block.words]).flatMap(chunkWords);
+}
+
+function blockParagraphs(block) {
+  const paragraphs = paragraphsOf(block.text.split("\n"));
+  return paragraphs.length ? paragraphs : [block.words];
+}
+
+/** Markdown lays tables out differently, so a row is not a paragraph. */
+function proseParagraphs(block) {
+  return paragraphsOf(
+    block.text.split("\n").filter((line) => !TABLE_ROW_RE.test(line)),
+  );
+}
+
+/** A paragraph this long is a rule, not a label or a list stub. */
+const RULE_PARAGRAPH_WORDS = 16;
+
+/** True when none of a rules paragraph is in any file of the page. */
+function dropsParagraph(paragraphs, docs) {
+  return paragraphs.some(
+    (words) =>
+      words.split(" ").length >= RULE_PARAGRAPH_WORDS &&
+      !chunkWords(words).some((chunk) => inDocs(docs, chunk)),
+  );
 }
 
 /**
@@ -561,10 +587,11 @@ function isChanged(list, i, docs) {
 }
 
 /** Full coverage needs no second look; otherwise a changed rule caps it. */
-function cappedCoverage(coverage, words, docs) {
+function cappedCoverage(coverage, words, paragraphs, docs) {
   if (coverage === 1) return coverage;
   const list = words.split(" ");
-  if (!list.some((_, i) => isChanged(list, i, docs))) return coverage;
+  const changed = list.some((_, i) => isChanged(list, i, docs));
+  if (!changed && !dropsParagraph(paragraphs, docs)) return coverage;
   return Math.min(coverage, PRESENT_COVERAGE - 0.01);
 }
 
@@ -587,10 +614,16 @@ function scoreBlock(block, docs) {
     const best = bestCount(docs, shortChunks(block));
     return { coverage: best.count > 0 ? 1 : 0, relRepo: best.relRepo };
   }
-  const chunks = blockChunks(block);
+  const paragraphs = blockParagraphs(block);
+  const chunks = paragraphs.flatMap(chunkWords);
   const found = chunks.filter((chunk) => inDocs(docs, chunk));
   return {
-    coverage: cappedCoverage(found.length / chunks.length, block.words, docs),
+    coverage: cappedCoverage(
+      found.length / chunks.length,
+      block.words,
+      proseParagraphs(block),
+      docs,
+    ),
     relRepo: bestCount(docs, chunks).relRepo,
   };
 }
