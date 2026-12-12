@@ -8,6 +8,9 @@
  *   paragraphs, `### Race` headings, or "of any race" lists.
  * - many classes: `{group}-fcbs` (no class has that id) lists `**Class:** bonus`
  *   lines below one heading for each race.
+ *
+ * Plain text is read as an introduction only above the first bonus line. Later
+ * text outside a race heading must start with "Note:" or "Wiki Note:".
  */
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
@@ -24,11 +27,13 @@ const ANY_RACE = "Any race";
 const LEAD_IN_RE = /can (?:also )?choose (?:from )?the following:$/;
 const ANY_RACE_RE = /\bof any race can\b/;
 const NAMED_RACE_RE = /^(.+?) can also choose/;
+const NOTE_RE = /^(?:Wiki )?Note:/;
 
 /** A node of the Markdown syntax tree, with the fields this parser reads. */
 interface MdNode {
   type: string;
   value?: string;
+  depth?: number;
   children?: MdNode[];
   position?: { start: { offset?: number }; end: { offset?: number } };
 }
@@ -41,6 +46,8 @@ export type FcbLine =
 
 interface ParseState {
   source: string;
+  /** Headings such as "Core Races" that only group race headings. */
+  groupHeadings: ReadonlySet<MdNode>;
   heading?: string;
   /** Race named by the latest "... can choose the following:" sentence. */
   audience?: string;
@@ -99,7 +106,8 @@ function labelledParts(
     bonusStart = end + 1;
   }
   const bonus = slice(state, bonusStart, offsets(paragraph).end);
-  if (/\n\*\*/.test(bonus)) {
+  // A second line could be another bonus, so one bonus stays on one line.
+  if (bonus.includes("\n")) {
     throw new Error(`Put a blank line between FCB lines: "${bonus}"`);
   }
   return { name: inner.replace(/:$/, "").trim(), bonus };
@@ -128,11 +136,17 @@ function readParagraph(state: ParseState, node: MdNode): void {
     return;
   }
   const { start, end } = offsets(node);
-  state.lines.push({
-    kind: "prose",
-    heading: state.heading,
-    bonus: slice(state, start, end),
-  });
+  const bonus = slice(state, start, end);
+  if (!state.heading) assertNotALostBonus(state.lines, bonus);
+  state.lines.push({ kind: "prose", heading: state.heading, bonus });
+}
+
+/** Text outside a race heading is an introduction or a marked note. */
+function assertNotALostBonus(lines: FcbLine[], text: string): void {
+  if (NOTE_RE.test(text)) return;
+  if (lines.some((line) => line.kind !== "prose")) {
+    throw new Error(`Start this FCB text with "Note:" or fix it: "${text}"`);
+  }
 }
 
 function readListItem(state: ParseState, item: MdNode): void {
@@ -160,7 +174,9 @@ function readListItem(state: ParseState, item: MdNode): void {
 const BLOCK_READERS: Record<string, (state: ParseState, node: MdNode) => void> =
   {
     heading: (state, node) => {
-      state.heading = textOf(node).trim();
+      state.heading = state.groupHeadings.has(node)
+        ? undefined
+        : textOf(node).trim();
       state.audience = undefined;
     },
     paragraph: readParagraph,
@@ -170,6 +186,16 @@ const BLOCK_READERS: Record<string, (state: ParseState, node: MdNode) => void> =
     thematicBreak: () => {},
   };
 
+/** A heading whose next heading is deeper groups races and names none. */
+function findGroupHeadings(blocks: MdNode[]): Set<MdNode> {
+  const headings = blocks.filter((block) => block.type === "heading");
+  return new Set(
+    headings.filter(
+      (heading, at) => (headings[at + 1]?.depth ?? 0) > (heading.depth ?? 0),
+    ),
+  );
+}
+
 /** Every line of an FCB article body. Unknown block types throw. */
 export function parseFcbBody(body: string): FcbLine[] {
   const source = body.replace(/\r\n/g, "\n");
@@ -177,8 +203,10 @@ export function parseFcbBody(body: string): FcbLine[] {
     .use(remarkParse)
     .use(remarkGfm)
     .parse(source) as MdNode;
-  const state: ParseState = { source, lines: [] };
-  for (const node of tree.children ?? []) {
+  const blocks = tree.children ?? [];
+  const groupHeadings = findGroupHeadings(blocks);
+  const state: ParseState = { source, groupHeadings, lines: [] };
+  for (const node of blocks) {
     const read = BLOCK_READERS[node.type];
     if (!read) throw new Error(`Unsupported "${node.type}" block in FCB text`);
     read(state, node);
@@ -244,8 +272,10 @@ function singleClassRows(classKey: string, lines: FcbLine[]): ClassRow[] {
 /** Rows of a many-class article: `**Class:** bonus` below a race heading. */
 function multiClassRows(lines: FcbLine[]): ClassRow[] {
   return lines.flatMap((line) => {
-    if (line.kind === "prose") return [];
-    if (line.kind === "listed" || !line.heading) {
+    if (line.kind === "prose" && (!line.heading || NOTE_RE.test(line.bonus))) {
+      return [];
+    }
+    if (line.kind !== "labelled" || !line.heading) {
       throw new Error(
         `Expected "**Class:** bonus" below a race: ${line.bonus}`,
       );

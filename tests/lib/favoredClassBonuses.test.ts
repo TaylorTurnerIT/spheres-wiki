@@ -226,6 +226,16 @@ describe("FCB article parsing", () => {
     ]);
   });
 
+  it("keeps introductions and notes out of the rows", () => {
+    const index = build(
+      "expert-fcbs",
+      "Intro.\n\n## Core\n\nAbout races.\n\n### Orc\n\n**Warden:** +1.\n\nNote: see the GM.",
+    );
+    expect(index.get("might:warden")?.[0].rows).toEqual([
+      { race: "Orc", bonus: "+1." },
+    ]);
+  });
+
   it("adds a new many-class article with no code change", () => {
     const index = build("expert-fcbs", "### Orc\n\n**Warden:** +1 damage.");
     expect(index.get("might:warden")?.[0].rows).toEqual([
@@ -237,6 +247,18 @@ describe("FCB article parsing", () => {
     ["an unknown class", "### Orc\n\n**Nobody:** +1.", /no might class/],
     ["a missing race heading", "**Warden:** +1.", /below a race/],
     ["joined lines", "**Elf:** +1.\n**Orc:** +2.", /blank line/],
+    ["joined underscore lines", "**Elf:** +1.\n__Orc:__ +2.", /blank line/],
+    ["a joined plain line", "**Elf:** +1.\nOrc +2.", /blank line/],
+    [
+      "an unmarked line below a race",
+      "## Core\n\n### Orc\n\nWarden +1 damage.",
+      /below a race/,
+    ],
+    [
+      "an unmarked line after a bonus",
+      "### Orc\n\n**Warden:** +1.\n\n## Other\n\nWarden +2.\n\n### Elf",
+      /Start this FCB text/,
+    ],
     ["a list item without a race", "- +1 damage.", /has no race/],
     ["a table", "| a |\n| - |\n| b |", /Unsupported "table"/],
     ["a bold name without a colon", "**Elf** +1.", /Add a colon/],
