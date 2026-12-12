@@ -741,7 +741,9 @@ const NESTED_ENTRY_RE = /^\s*\+{1,4}\*?\s/;
 function ownText(block) {
   const lines = block.text.split("\n");
   const end = lines.findIndex((line) => NESTED_ENTRY_RE.test(line));
-  return end < 0 ? block : { ...block, text: lines.slice(0, end).join("\n") };
+  if (end < 0) return block;
+  const text = lines.slice(0, end).join("\n");
+  return { ...block, text, words: normalizeText(text) };
 }
 
 /**
@@ -758,8 +760,9 @@ export function losesRulesText(allBlocks, name, runs, own = { words: "" }) {
   const blocks = (exact.length ? exact : allBlocks).filter((b) => b.words);
   const holds = (chunk) => runs.has(chunk);
   const near = (run) => inDocs([own], run);
-  return groupRestatements(blocks).some((group) =>
-    group.every((block) => dropsRuleText(ownText(block), holds, near)),
+  // Cut first, so that nested text cannot make two rules look alike.
+  return groupRestatements(blocks.map(ownText)).some((group) =>
+    group.every((block) => dropsRuleText(block, holds, near)),
   );
 }
 
