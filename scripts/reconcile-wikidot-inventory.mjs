@@ -16,6 +16,17 @@ import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { inferFromPath, STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
+import {
+  applySourceEvidence,
+  checkNameMatches,
+  createEvidenceContext,
+  missingAlternateVersions,
+  ownerSlugs,
+  pageEditionGaps,
+  pageTextGaps,
+} from "./lib/inventory-context.mjs";
+import { markOtherEditions } from "./lib/inventory-editions.mjs";
+import { renderGapSections } from "./lib/inventory-report.mjs";
 import { slugifyArchiveId } from "./lib/wikidot-archive.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -24,9 +35,22 @@ const CONTENT_DIR = path.join(REPO_ROOT, "src/content");
 const INVENTORY_JSON_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.json");
 const INVENTORY_MD_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.md");
 
+const DEFAULT_ARCHIVE_DIR = path.resolve(
+  REPO_ROOT,
+  "../spheresofpower-wikidot-archive/pages",
+);
 const OUT_OF_SCOPE_PRESCAN_SHARD = "out_of_scope_prescan";
 const LIVE_SYSTEMS = new Set(["power", "might", "guile", "champions", "pf1e"]);
 const EXACT_OWNED_TYPES = new Set(["archetype", "class", "sphere"]);
+
+const CITATION_TITLES = {
+  "TS:WAT": "Treasures of the Spheres: Weapons and Tools",
+  "SB:A": "Spheres Bestiary: Aberrations",
+  "SB:F&F": "Spheres Bestiary: Fey and Feyfolk",
+  "SB:FotC": "Spheres Bestiary: Fiends of the Cosmos",
+  "SB:MBaCE": "Spheres Bestiary: Magical Beasts and Climactic Encounters",
+  "SB:UatIF": "Spheres Bestiary: Undead and the Immortal Forlorn",
+};
 
 const ARTICLE_SLUG_ALIASES = new Map([
   ["how-to-build-a-spherecaster", ["how-to-build-spherecaster"]],
@@ -241,8 +265,6 @@ const PARENT_OWNED_TYPES = new Set([
   "archetype-feature",
 ]);
 
-const STALE_PARTIAL_NOTE_RE = /(?:100%\s+ported|None\s+ported|\b0\s+ported\b)/i;
-
 const FIXED_PAGE_NOTES = new Map([
   [
     "pilot",
@@ -265,6 +287,36 @@ const FIXED_PAGE_NOTES = new Map([
     "Ported in both Ultimate (ultimate-spheres-of-power) and Original (spheres-of-power) editions, paired via editionCounterparts.ts (Phase 1).",
   ],
 ]);
+
+/**
+ * Book titles that the original extraction expanded wrongly from a citation key.
+ * Each right-hand title is the one on the archive's `legal:start` page.
+ */
+const SOURCE_TITLE_FIXES = new Map(
+  [
+    ["The Secret Vault: Weapons and Treasures", "TS:WAT"],
+    ["Treasures of the Spheres: Weapons And Tools", "TS:WAT"],
+    ["Spheres Bestiary: Alienist", "SB:A"],
+    ["Spheres Bestiary: Fey & Fiends", "SB:F&F"],
+    ["Spheres Bestiary: Faces of the Congregation", "SB:FotC"],
+    ["Spheres Bestiary: Masters, Beasts, and Cursed Empires", "SB:MBaCE"],
+    ["Spheres Bestiary: Undeath and the Immortal Flesh", "SB:UatIF"],
+    ["Spheres Bestiary: Under a Tin-Foil Sky / Bloodied", "SB:UatIF"],
+  ].map(([wrong, key]) => [wrong, CITATION_TITLES[key]]),
+);
+
+function fixSourceTitle(title) {
+  return SOURCE_TITLE_FIXES.get(title) ?? title;
+}
+
+function fixSourceTitles(page) {
+  if (page.source_books) {
+    page.source_books = [...new Set(page.source_books.map(fixSourceTitle))];
+  }
+  for (const item of page.items ?? []) {
+    item.source_book = fixSourceTitle(item.source_book);
+  }
+}
 
 // ─── Content Index Builder ────────────────────────────────────────────────────
 
@@ -494,7 +546,7 @@ function matchesParentContext(rec, page) {
   if (!PARENT_SCOPED_CATEGORIES.has(page.category)) return true;
   if (!PARENT_OWNED_TYPES.has(rec.type)) return true;
   const owner = rec.archetypeId ?? rec.className;
-  if (owner) return owner === page.slug;
+  if (owner) return ownerSlugs(page.slug).includes(owner);
   return rec.id.startsWith(`${page.slug}-`);
 }
 
@@ -911,13 +963,13 @@ function resolveItemPath(page, item, index) {
   return findItemMatchGeneric(page, item, index);
 }
 
-function reconcileSingleItem(page, item, index, collectedPaths) {
+function reconcileSingleItem(page, item, index) {
   if (item.status === "out-of-scope") return;
+  if (item.evidence) return;
   const hit = resolveItemPath(page, item, index);
   if (hit) {
     item.status = "ported";
     item.repo_path = hit;
-    collectedPaths.add(hit);
     return;
   }
   // Never keep a stale or invalid inherited repo_path or ported status.
@@ -931,7 +983,49 @@ function reconcileSingleItem(page, item, index, collectedPaths) {
   }
 }
 
-function reconcilePageItems(page, index) {
+/**
+ * Forget earlier evidence verdicts so that each run re-reads the source. An
+ * item that evidence took from a name match returns to that match.
+ */
+function resetEvidence(page) {
+  for (const item of page.items ?? []) {
+    delete item.unmatched_paragraphs;
+    if (item.matched_path) {
+      item.status = "ported";
+      item.repo_path = item.matched_path;
+      delete item.excluded_status;
+    } else if (item.evidence) {
+      item.status = "missing";
+      item.repo_path = null;
+    }
+    delete item.matched_path;
+    delete item.evidence;
+  }
+}
+
+function addItemPaths(page, paths) {
+  for (const item of page.items ?? []) {
+    if (item.repo_path) paths.add(item.repo_path);
+  }
+}
+
+/**
+ * Repeat until evidence adds no new file, so a second run changes nothing. The
+ * set only grows: a match that moves to another file keeps the former one.
+ */
+function settleEvidence(page, pagePaths, context) {
+  const paths = new Set(pagePaths);
+  addItemPaths(page, paths);
+  let size = -1;
+  while (paths.size > size) {
+    size = paths.size;
+    applySourceEvidence(page, [...paths], context);
+    addItemPaths(page, paths);
+  }
+}
+
+function reconcilePageItems(page, index, context) {
+  if (context) resetEvidence(page);
   const collectedPaths = new Set(
     (page.repo_paths ?? []).filter((p) =>
       isValidInheritedRecord(index.byRelRepo.get(p), page, null),
@@ -940,16 +1034,27 @@ function reconcilePageItems(page, index) {
   for (const p of findPageLevelMatches(page, index)) collectedPaths.add(p);
 
   for (const item of page.items ?? []) {
-    reconcileSingleItem(page, item, index, collectedPaths);
+    reconcileSingleItem(page, item, index);
   }
+  if (context) {
+    settleEvidence(page, collectedPaths, context);
+    checkNameMatches(page, context);
+    markOtherEditions(page.items, pageEditionGaps(page, context));
+  }
+  addItemPaths(page, collectedPaths);
 
   return [...collectedPaths].sort((a, b) =>
     comparePageMatchPaths(a, b, page.slug),
   );
 }
 
+/** An `unverified` item is not a confirmed gap, so it does not hold a page. */
+const UNCOUNTED_STATUSES = new Set(["out-of-scope", "unverified"]);
+
 function derivePageStatus(page, repoPaths) {
-  const items = (page.items ?? []).filter((i) => i.status !== "out-of-scope");
+  const items = (page.items ?? []).filter(
+    (i) => !UNCOUNTED_STATUSES.has(i.status),
+  );
   if (items.length === 0) return repoPaths.length > 0 ? "ported" : "missing";
   const ported = items.filter((i) => i.status === "ported").length;
   if (ported === items.length) return "ported";
@@ -959,18 +1064,14 @@ function derivePageStatus(page, repoPaths) {
     : "missing";
 }
 
-function buildPartialReconciledNote(page) {
+/** The counts of the current run; older prose goes stale. */
+function buildReconciledNote(page) {
   const items = (page.items ?? []).filter((i) => i.status !== "out-of-scope");
-  const ported = items.filter((i) => i.status === "ported").length;
-  const missing = items.filter((i) => i.status === "missing").length;
-  return `Reconciled against src/content/: ${ported}/${items.length} extracted item(s) ported (${missing} missing).`;
-}
-
-function shouldRewritePartialNote(page, prevStatus, nextStatus) {
-  if (nextStatus !== "partial") return false;
-  return (
-    prevStatus !== "partial" || STALE_PARTIAL_NOTE_RE.test(page.notes ?? "")
-  );
+  const count = (status) => items.filter((i) => i.status === status).length;
+  const open = ["partial", "unverified"]
+    .filter((status) => count(status) > 0)
+    .map((status) => `, ${count(status)} ${status}`);
+  return `Reconciled against src/content/: ${count("ported")}/${items.length} extracted item(s) ported (${count("missing")} missing${open.join("")}).`;
 }
 
 function formatPortedNote(page) {
@@ -988,12 +1089,10 @@ function updatePortedPageNotes(page, prevStatus, nextStatus) {
     page.notes = `Ported in Phase 3 as live community example-build article at src/content/spheres-of-power-wiki/${page.system}/articles/${page.slug}.md (grouped under Example Builds on /pages/).`;
     return;
   }
-  if (prevStatus !== "ported" && nextStatus === "ported") {
+  if ((page.items ?? []).some((i) => i.status !== "out-of-scope")) {
+    page.notes = buildReconciledNote(page);
+  } else if (prevStatus !== "ported" && nextStatus === "ported") {
     page.notes = formatPortedNote(page);
-    return;
-  }
-  if (shouldRewritePartialNote(page, prevStatus, nextStatus)) {
-    page.notes = buildPartialReconciledNote(page);
   }
 }
 
@@ -1320,26 +1419,25 @@ export function renderInventoryMarkdown(inv) {
   return [
     "# Wikidot Archive Master Inventory",
     "",
-    `This document compares all **${formatNum(inv.meta.archive_pages_total)}** top-level \`.txt\` pages in the Spheres of Power Wikidot archive against \`src/content/\` at Phase 3 reconciliation (**${formatNum(inv.meta.repo_content_files_total)}** Markdown files total: **${formatNum(liveTotal)}** live Spheres & PF1e entries + **${formatNum(stagedTotal)}** staged non-Spheres sibling entries).`,
+    `This document compares all **${formatNum(inv.meta.archive_pages_total)}** top-level \`.txt\` pages in the Spheres of Power Wikidot archive against \`src/content/\` at the last reconciliation (**${formatNum(inv.meta.repo_content_files_total)}** Markdown files total: **${formatNum(liveTotal)}** live Spheres & PF1e entries + **${formatNum(stagedTotal)}** staged non-Spheres sibling entries).`,
     "",
     `The full machine-readable inventory with all ${formatNum(inv.meta.archive_pages_total)} pages and ${formatNum(s.items_total)} extracted items lives in [\`docs/wikidot-inventory.json\`](./wikidot-inventory.json).`,
     "",
     "## Executive Summary",
     "",
-    "| Metric | Ported | Partial | Missing | Meta / Out-of-Scope | Total |",
-    "|---|---:|---:|---:|---:|---:|",
-    `| **All archive pages** | ${formatNum(p.ported)} | ${formatNum(p.partial)} | ${formatNum(p.missing)} | ${formatNum((p.meta ?? 0) + (p["out-of-scope"] ?? 0))} | **${formatNum(inv.meta.archive_pages_total)}** |`,
-    `| **Audited shard pages (${formatNum(auditedTotal)})** | ${formatNum(a.ported)} | ${formatNum(a.partial)} | ${formatNum(a.missing)} | ${formatNum((a.meta ?? 0) + (a["out-of-scope"] ?? 0))} | **${formatNum(auditedTotal)}** |`,
-    `| **Extracted Spheres items** | ${formatNum(i.ported)} | ${formatNum(i.partial)} | ${formatNum(i.missing)} | ${formatNum(i["out-of-scope"])} | **${formatNum(s.items_total)}** |`,
+    "| Metric | Ported | Partial | Missing | Unverified | Meta / Out-of-Scope | Total |",
+    "|---|---:|---:|---:|---:|---:|---:|",
+    `| **All archive pages** | ${formatNum(p.ported)} | ${formatNum(p.partial)} | ${formatNum(p.missing)} | - | ${formatNum((p.meta ?? 0) + (p["out-of-scope"] ?? 0))} | **${formatNum(inv.meta.archive_pages_total)}** |`,
+    `| **Audited shard pages (${formatNum(auditedTotal)})** | ${formatNum(a.ported)} | ${formatNum(a.partial)} | ${formatNum(a.missing)} | - | ${formatNum((a.meta ?? 0) + (a["out-of-scope"] ?? 0))} | **${formatNum(auditedTotal)}** |`,
+    `| **Extracted Spheres items** | ${formatNum(i.ported)} | ${formatNum(i.partial)} | ${formatNum(i.missing)} | ${formatNum(i.unverified ?? 0)} | ${formatNum(i["out-of-scope"])} | **${formatNum(s.items_total)}** |`,
     "",
-    "### Milestones Reflected in This Refresh",
+    "### How an Item Gets Its Status",
     "",
-    "- **Core Spheres, Archetypes, Feats, Traditions, Rules & Magic Items Waves:** Core Power/Might/Guile/Champions classes, selectable class traits, core and PF1e carrier archetypes, feats, casting/martial/trade traditions, oaths, core rules, Wild Magic tables, Original Spheres of Power classes/spheres/archetypes/feats/articles/magic-items, and 1,116+ live magic items reconciled directly against `src/content/`.",
-    "- **Phase 1 (PR #171):** Multi-edition `editionCounterparts.ts` engine, `EditionSwitcher` on Power routes, Original `using-spheres-of-power` and `how-to-build-spherecaster` guides paired with Ultimate guides, and `spheres-of-power-wiki` promoted to a visible community publisher excluded from `/store/`.",
-    "- **Phase 2A & 2B (PR #172, PR #173):** Polished edition default engine, Polished Dark Sphere (`/power/dark/` + `/power/dark-usop/`), and DRS `Defiant Magic` feat (`drs-feats`, at `feats/general/defiant-magic.md`).",
-    "- **Phase 3 (This Refresh):**",
-    "  - **Pilot Sphere (Deprecated):** Converted `pilot.txt` into `src/content/arcforge-campaign-setting-spheres-left-behind/` with top deprecation callout, 4 base abilities/packages, 27 basic talents (`cruise-control-pilot` and `moving-target-pilot` collision-safe IDs), 5 legendary talents, Conscript & Prodigy class traits, 3 drawbacks, vector `si-pilot` icon, and updated `Supernatural Pilot Bond` feat.",
-    "  - **All 22 Live Example Build Articles:** Converted all 22 community sample characters into `src/content/spheres-of-power-wiki/{system}/articles/`, grouped under `Example Builds` on `/pages/`, and restored the `@power:article:the-classic-mage` link in `how-to-build-spherecaster.md`.",
+    "- An item is `ported` when it has its own entry, or when the words of its source block are in the files of the same page, owner, or sphere. A name match alone does not mark an item `ported` when the match is a whole page or a casting tradition with another name.",
+    "- `partial` or `missing` means that a text check or a book edition check did not find all of the item. Confirm the gap against the archive before you port it.",
+    "- `unverified` means that no source block or page text proves the match. It is not a confirmed gap. See **Unverified Items**.",
+    "- Items that have an `evidence` field are checked again on each run that has the archive.",
+    "- These checks are automatic text matches, not a verbatim comparison. A small loss, such as a short sentence, a table row, a prerequisite line, or a changed phrase, can pass. A reworded passage can show as `partial`. The exact rules are in `scripts/lib/inventory-evidence.mjs`.",
     "",
     "## Rollup by System and Status",
     "",
@@ -1368,6 +1466,7 @@ export function renderInventoryMarkdown(inv) {
     "",
     buildLines,
     "",
+    ...renderGapSections(inv),
     "## Remaining Actionable Queues",
     "",
     "| Priority Queue | Open Pages | Open Items | Representative Open Slugs |",
@@ -1376,7 +1475,7 @@ export function renderInventoryMarkdown(inv) {
     "",
     "## Parked Roadmap Items",
     "",
-    "These two roadmap tracks are intentionally parked outside Phase 3 and tracked in `SPEC.md`:",
+    "These two roadmap tracks are intentionally parked and tracked in `SPEC.md`:",
     "",
     "1. **`#169` — Interactive Build Browser & User Build Uploads (`SPEC.md` T136):** Parked. All 22 Wikidot example builds now ship as static community articles in `spheres-of-power-wiki` under the `Example Builds` topic filter on `/pages/` while respecting `pub:spheres-of-power-wiki-community` publisher visibility in `/preferences/`.",
     "2. **`#170` — Partner Mini-Wikis for Staged Sibling Archives (`SPEC.md` T137, V92/V94):** Parked. All 9 non-Spheres sibling archives are staged under `STAGED_SYSTEMS` in `src/content/` so no archive material is lost, while primary Spheres routes and Pagefind search remain strictly Spheres-only per SPEC V92/V94.",
@@ -1393,9 +1492,9 @@ export function renderInventoryMarkdown(inv) {
 function buildUpdatedMeta(prevMeta, totalFiles) {
   return {
     ...prevMeta,
-    generated_at: "2026-12-11T00:00:00Z",
-    repo_branch: "feat/pilot-sphere-example-builds",
-    repo_base_commit: "a130ff134",
+    generated_at: "2026-12-12T00:00:00Z",
+    repo_branch: "parity/inventory-audit",
+    repo_base_commit: "4c23775df",
     repo_base_ref: "origin/main",
     repo_content_files_total: totalFiles,
     merged_prs_included: [
@@ -1408,27 +1507,139 @@ function buildUpdatedMeta(prevMeta, totalFiles) {
       ]),
     ],
     audit_method:
-      "Deterministic live reconciliation of all 1,864 archived Wikidot pages and 20,067 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs.",
+      "Deterministic reconciliation of all 1,864 archived Wikidot pages and 20,067 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then a dropped-paragraph check.",
   };
 }
 
-/** Reconcile the inventory JSON object in-memory against `src/content/`. */
+function openEvidenceContext(index, contentDir, archiveDir, required) {
+  if (!archiveDir || !fs.existsSync(archiveDir)) {
+    if (!required) return null;
+    throw new Error(
+      `Archive not found at ${archiveDir}: nothing is written. Pass --archive <pages dir>.`,
+    );
+  }
+  const repoRoot = path.resolve(contentDir, "../..");
+  return createEvidenceContext(index, { repoRoot, archiveDir });
+}
+
+function collectAlternateVersions(pages, context) {
+  const rows = [];
+  for (const page of pages) {
+    if (page.status === "meta" || page.status === "out-of-scope") continue;
+    const versions = missingAlternateVersions(page, page.repo_paths, context);
+    for (const version of versions) {
+      rows.push({
+        slug: page.slug,
+        version: version.tab,
+        coverage: Number(version.coverage.toFixed(2)),
+      });
+    }
+  }
+  return rows;
+}
+
+const GAP_KINDS = [
+  "rules",
+  "favored-class",
+  "archetype-summary",
+  "role-flavor",
+  "tradition",
+  "level-header",
+];
+
+/** Source paragraphs that no content file holds, grouped by page. */
+function collectTextGaps(pages, context) {
+  const rows = [];
+  const byKind = Object.fromEntries(GAP_KINDS.map((kind) => [kind, 0]));
+  for (const page of pages) {
+    if (page.status === "meta" || page.status === "out-of-scope") continue;
+    const paragraphs = pageTextGaps(page, context).map((paragraph) =>
+      // Traditions are stored as structured data, so their wording can differ.
+      page.category === "traditions"
+        ? { ...paragraph, kind: "tradition" }
+        : paragraph,
+    );
+    if (paragraphs.length === 0) continue;
+    for (const paragraph of paragraphs) byKind[paragraph.kind]++;
+    rows.push({ slug: page.slug, category: page.category, paragraphs });
+  }
+  return { by_kind: byKind, pages: rows };
+}
+
+/** Names that a page's book tab defines but that book has no entry for. */
+function collectEditionGaps(pages, context) {
+  return pages
+    .filter((page) => page.status !== "meta" && page.status !== "out-of-scope")
+    .flatMap((page) =>
+      pageEditionGaps(page, context).map(({ key, ...gap }) => ({
+        slug: page.slug,
+        ...gap,
+      })),
+    );
+}
+
+/**
+ * A hub page repeats entries of other pages, and an out-of-scope page is not
+ * Spheres content. Their items are listed, but they are not open work.
+ */
+function closeExcludedItems(page, excluded = () => true) {
+  for (const item of page.items ?? []) {
+    if (item.status !== "missing" && item.status !== "partial") continue;
+    if (!excluded(item)) continue;
+    item.excluded_status = item.status;
+    item.status = "out-of-scope";
+  }
+}
+
+/** These items only send the reader to another page, so they hold no rules. */
+const POINTER_ITEMS = new Set([
+  "alchemy:note-crafting-alchemical-items",
+  "metamagic-feats:metamagic-apparatuses",
+]);
+
+/**
+ * Reconcile the inventory JSON object in-memory against `src/content/`.
+ * `requireArchive` makes a missing archive an error instead of skipping evidence.
+ *
+ * @param {any} prevInventory
+ * @param {string} [contentDir]
+ * @param {{ archiveDir?: string, requireArchive?: boolean }} [options]
+ */
 export function reconcileInventoryData(
   prevInventory,
   contentDir = CONTENT_DIR,
+  { archiveDir, requireArchive = false } = {},
 ) {
   const index = buildContentIndex(contentDir);
+  const context = openEvidenceContext(
+    index,
+    contentDir,
+    archiveDir,
+    requireArchive,
+  );
   const inv = structuredClone(prevInventory);
 
   for (const page of inv.pages) {
-    if (page.status === "meta" || page.status === "out-of-scope") continue;
+    fixSourceTitles(page);
+    if (page.status === "meta" || page.status === "out-of-scope") {
+      closeExcludedItems(page);
+      continue;
+    }
     const prevStatus = page.status;
-    const repoPaths = reconcilePageItems(page, index);
+    const repoPaths = reconcilePageItems(page, index, context);
     page.repo_paths = repoPaths;
+    closeExcludedItems(page, (item) =>
+      POINTER_ITEMS.has(`${page.slug}:${item.id}`),
+    );
     page.status = derivePageStatus(page, repoPaths);
     updatePortedPageNotes(page, prevStatus, page.status);
   }
 
+  if (context) {
+    inv.alternate_versions = collectAlternateVersions(inv.pages, context);
+    inv.text_gaps = collectTextGaps(inv.pages, context);
+    inv.edition_gaps = collectEditionGaps(inv.pages, context);
+  }
   inv.summary = computeSummary(inv.pages, index, inv.summary);
   inv.actionable_queues = refreshActionableQueues(
     inv.actionable_queues,
@@ -1452,16 +1663,20 @@ function main() {
     options: {
       "dry-run": { type: "boolean", default: false },
       write: { type: "boolean", default: false },
+      archive: { type: "string", default: DEFAULT_ARCHIVE_DIR },
     },
   });
-
+  const write = values.write && !values["dry-run"];
   const prev = JSON.parse(fs.readFileSync(INVENTORY_JSON_PATH, "utf8"));
-  const next = reconcileInventoryData(prev, CONTENT_DIR);
+  const next = reconcileInventoryData(prev, CONTENT_DIR, {
+    archiveDir: values.archive,
+    requireArchive: write,
+  });
   const markdown = renderInventoryMarkdown(next);
 
   console.log(formatReconcileSummary(next));
 
-  if (values.write && !values["dry-run"]) {
+  if (write) {
     fs.writeFileSync(
       INVENTORY_JSON_PATH,
       `${JSON.stringify(next, null, 2)}\n`,
