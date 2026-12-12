@@ -12,6 +12,7 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
 import ClassInfoBlock from '@/components/ClassInfoBlock.astro';
 import MobileToc from '@/components/MobileToc.astro';
+import FavoredClassBonuses from '@/components/FavoredClassBonuses.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import {
   classifyChildCardProvenance,
@@ -50,6 +51,14 @@ import {
 } from '@/lib/editionCounterparts';
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
 import { resolveClassAttachments } from '@/lib/classAttachments';
+import {
+  buildFavoredClassBonusIndex,
+  FCB_SECTION_ID,
+  FCB_SECTION_LABEL,
+  type FcbSource,
+  isFcbArticle,
+} from '@/lib/favoredClassBonuses';
+import { systemIdKey } from '@/lib/systems';
 
 interface Props {
   cls: ClassEntry;
@@ -68,11 +77,12 @@ interface Props {
   edition?: EditionInfo;
   /** Polished reworks replace the Ultimate class, traits, or archetypes */
   superseded: { cls: boolean; traits: Set<string>; archetypes: Set<string> };
+  favoredClassBonuses: FcbSource[];
 }
 
 // fallow-ignore-next-line complexity
 export async function getStaticPaths() {
-  const { classMap, classFeatureMap, classTraitMap, archetypeMap, archetypeFeatureMap, bookMetaMap, tagMap } = await resolveEntries();
+  const { classMap, classFeatureMap, classTraitMap, archetypeMap, archetypeFeatureMap, articleMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
   const allClassTraits = [...classTraitMap.values()];
@@ -84,6 +94,11 @@ export async function getStaticPaths() {
   const isClassSuperseded = supersededByPolishedChecker(classMap.values(), bookMetaMap);
   const supersededTraitIds = supersededKeysByPolished(allClassTraits, bookMetaMap, CLASS_TRAIT_PAIRING.scopeOf);
   const supersededArchetypeIds = supersededKeysByPolished(allArchetypesList, bookMetaMap, ARCHETYPE_PAIRING.scopeOf);
+  const fcbArticles = [...articleMap.values()].filter(isFcbArticle).map((article) => ({
+    article,
+    body: allCollEntries.get(contentEntryKey('article', article.system, article.id))?.body ?? '',
+  }));
+  const fcbIndex = buildFavoredClassBonusIndex(fcbArticles, classMap.values(), bookMetaMap);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, cls] of classMap) {
@@ -156,8 +171,12 @@ export async function getStaticPaths() {
       const classCollEntry = allCollEntries.get(
         contentEntryKey('class', cls.system, cls.id),
       );
+      const favoredClassBonuses = fcbIndex.get(systemIdKey(cls.system, cls.id)) ?? [];
       const digests = [
         classCollEntry?.digest,
+        ...favoredClassBonuses.map(({ article }) =>
+          allCollEntries.get(contentEntryKey('article', article.system, article.id))?.digest,
+        ),
         ...featureEntries.map(f => featureCollEntries.get(f.id)?.digest),
         ...traitEntries.map(t => traitCollEntries.get(t.id)?.digest),
         ...classArchetypes.map(a => archetypeCollEntries.get(a.id)?.digest),
@@ -191,6 +210,7 @@ export async function getStaticPaths() {
             traits: supersededTraitIds,
             archetypes: supersededArchetypeIds,
           },
+          favoredClassBonuses,
         },
         ...(cacheKey ? { cacheKey } : {}),
       });
@@ -217,6 +237,7 @@ const {
   archetypeFeatureCollEntries = new Map(),
   edition,
   superseded,
+  favoredClassBonuses,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
@@ -274,11 +295,15 @@ const tocGroups: TocGroup[] = featureRendered.length > 0 ? [{
   }),
 }] : [];
 
+const hasFcb = favoredClassBonuses.length > 0;
+const fcbTocItem: TocItem = { id: FCB_SECTION_ID, label: FCB_SECTION_LABEL };
+if (hasFcb) tocGroups.push({ label: 'Class Options', categories: [fcbTocItem] });
 
-const hasOutline = featureRendered.length > 0;
+const hasOutline = featureRendered.length > 0 || hasFcb;
 const outlineItems = [
   tocOverview,
   ...featureRendered.map(({ feature }) => ({ id: feature.id, label: feature.name })),
+  ...(hasFcb ? [fcbTocItem] : []),
 ];
 
 const classTable = parseClassTable(cls.classTable as string | undefined);
@@ -442,6 +467,10 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
           supersededTraitIds={superseded.traits}
         />
       ))}
+
+      {hasFcb && (
+        <FavoredClassBonuses cls={cls} sources={favoredClassBonuses} bookMetaMap={bookMetaMap} />
+      )}
 
     </div>
 
