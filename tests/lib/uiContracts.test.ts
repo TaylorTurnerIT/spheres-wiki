@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ANNOUNCEMENT, SYSTEMS } from "../../src/config/site";
@@ -511,5 +511,87 @@ describe("three-edition Power CSS contract", () => {
       `${POLISHED}:not([data-drs-hidden="true"]) .article-edition-mismatch[data-pref-edition="polished"]`,
     );
     expect(css).toContain(".article-edition-polished-badge");
+  });
+});
+
+function walkSourceFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkSourceFiles(full));
+    } else if (/\.(astro|ts|tsx|css)$/.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+describe("unified tooltip contract", () => {
+  it("forbids content: attr(data-tooltip) pseudo-element tooltips across src/", () => {
+    const srcFiles = walkSourceFiles(path.resolve(process.cwd(), "src"));
+    const offenders = srcFiles.filter((file) =>
+      /content:\s*attr\(data-tooltip\)/.test(readFileSync(file, "utf8")),
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it("migrates Sidebar Discord buttons away from .tooltip-content to data-tooltip with sr-only descriptions", () => {
+    const sidebar = readSrc("src/components/Sidebar.astro");
+    expect(sidebar).not.toContain("tooltip-content");
+    expect(sidebar.match(/data-tooltip=/g)).toHaveLength(2);
+    expect(sidebar).toContain('aria-describedby="sidebar-discord-dds-desc"');
+    expect(sidebar).toContain('aria-describedby="sidebar-discord-drs-desc"');
+    expect(sidebar).toContain('id="sidebar-discord-dds-desc" class="sr-only"');
+    expect(sidebar).toContain('id="sidebar-discord-drs-desc" class="sr-only"');
+    expect(sidebar.match(/alt="" class="pub-logo"/g)).toHaveLength(2);
+  });
+
+  it("wires static aria-describedby and sr-only descriptions on class progression table tooltips", () => {
+    const clsPage = readSrc("src/pages/[system]/classes/[class].astro");
+    expect(clsPage).toContain(
+      'aria-describedby="class-table-bonus-talents-desc"',
+    );
+    expect(clsPage).toContain('aria-describedby="class-table-cam-desc"');
+    expect(clsPage).toContain(
+      'id="class-table-bonus-talents-desc" class="sr-only"',
+    );
+    expect(clsPage).toContain('id="class-table-cam-desc" class="sr-only"');
+  });
+
+  it("uses InfoTooltip in casting-traditions builder instead of raw title= builder-catalog-info", () => {
+    const page = readSrc("src/pages/power/casting-traditions/index.astro");
+    expect(page).toContain(
+      'import InfoTooltip from "@/components/InfoTooltip.astro"',
+    );
+    expect(page).toContain('id="builder-catalog-backup-tip"');
+    expect(page).not.toContain("builder-catalog-info");
+  });
+
+  it("drives both .tag-wrapper[data-tt-name] and [data-tooltip] through #global-tag-tooltip with unified styling", () => {
+    const base = readSrc("src/layouts/Base.astro");
+    const client = readSrc("src/lib/globalTooltipClient.ts");
+    const css = readSrc("src/styles/global.css");
+
+    expect(base).toContain(
+      'import { initGlobalTooltipRuntime } from "@/lib/globalTooltipClient"',
+    );
+    expect(base).toContain("initGlobalTooltipRuntime()");
+    expect(client).toContain(".tag-wrapper[data-tt-name], [data-tooltip]");
+    expect(client).toContain("state.descEl.textContent = d.tooltip");
+    expect(client).not.toMatch(/innerHTML\s*=\s*d\.tooltip/);
+
+    const tooltipRule = css.match(/\.tag-tooltip\s*\{[^}]+\}/)?.[0] ?? "";
+    expect(tooltipRule).toContain("border-radius: 10px;");
+    expect(tooltipRule).toContain("box-shadow: var(--shadow-floating);");
+    expect(css).toContain("#global-tag-tooltip::before");
+    expect(css).toContain('#global-tag-tooltip[data-placement="bottom"]');
+    // :popover-open and .is-visible must remain separate rules so browsers without
+    // :popover-open support do not invalidate the .is-visible fallback rule.
+    expect(css).not.toMatch(
+      /#global-tag-tooltip:popover-open\s*,\s*#global-tag-tooltip\.is-visible/,
+    );
+    expect(css).toMatch(/#global-tag-tooltip:popover-open\s*\{/);
+    expect(css).toMatch(/#global-tag-tooltip\.is-visible\s*\{/);
   });
 });
