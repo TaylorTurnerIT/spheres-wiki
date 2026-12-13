@@ -34,6 +34,7 @@
     "scripts/parse-polished-dark.mjs",
     "scripts/parse-pilot-and-builds.mjs",
     "scripts/reconcile-wikidot-inventory.mjs",
+    "scripts/validate-entries.mjs",
     "scripts/fuzz-ux.mjs",
     "scripts/palette-tool.mjs"
   ],
