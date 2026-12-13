@@ -1,17 +1,24 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
+const workflowsDir = fileURLToPath(
+  new URL("../../.github/workflows/", import.meta.url),
+);
+
 const workflow = parse(
-  readFileSync(
-    new URL("../../.github/workflows/deploy.yml", import.meta.url),
-    "utf8",
-  ),
+  readFileSync(path.join(workflowsDir, "deploy.yml"), "utf8"),
 );
 
 describe("CI build contract", () => {
-  it("gives Fallow a fetchable base ref in the release checkout", () => {
-    const job = workflow.jobs.build;
+  it("removes duplicate test.yml workflow in favor of unified deploy.yml", () => {
+    expect(existsSync(path.join(workflowsDir, "test.yml"))).toBe(false);
+  });
+
+  it("V82 gives Fallow a fetchable base ref in the checks checkout", () => {
+    const job = workflow.jobs.checks;
     const steps = job.steps as Array<Record<string, any>>;
     const checkoutIndex = steps.findIndex(
       (step) => step.uses === "actions/checkout@v5",
@@ -20,12 +27,14 @@ describe("CI build contract", () => {
       (step) =>
         typeof step.run === "string" && step.run.includes("FALLOW_AUDIT_BASE"),
     );
-    const buildIndex = steps.findIndex((step) => step.run === "bun run build");
+    const staticIndex = steps.findIndex(
+      (step) => step.run === "bun run check:static",
+    );
 
     expect(checkoutIndex).toBeGreaterThanOrEqual(0);
     expect(steps[checkoutIndex]?.with?.["fetch-depth"]).toBe(0);
     expect(baseIndex).toBeGreaterThan(checkoutIndex);
-    expect(baseIndex).toBeLessThan(buildIndex);
+    expect(baseIndex).toBeLessThan(staticIndex);
     expect(steps[baseIndex]?.run).toContain(
       [
         "FALLOW_AUDIT_BASE=origin/",
@@ -83,15 +92,17 @@ describe("CI build contract", () => {
       workflow_dispatch: null,
     });
     const build = workflow.jobs.build;
-    expect(build.if).toBeUndefined();
+    expect(build.if).toBe(
+      "github.event_name != 'pull_request' || needs.changes.outputs.site == 'true'",
+    );
     expect(build["continue-on-error"]).toBeUndefined();
     const steps = build.steps as Array<Record<string, any>>;
     expect(
       steps.filter((step) => step.uses === "actions/checkout@v5"),
     ).toHaveLength(1);
-    expect(steps.filter((step) => step.run === "bun run build")).toHaveLength(
-      1,
-    );
+    expect(
+      steps.filter((step) => step.run === "bun run build:site"),
+    ).toHaveLength(1);
     const required = ["static-build", "browser-smoke", "lighthouse"];
     let previous = -1;
     for (const id of required) {
@@ -101,7 +112,9 @@ describe("CI build contract", () => {
       expect(steps[index]["continue-on-error"]).toBeUndefined();
       previous = index;
     }
-    expect(steps[previous].run).toBe("bunx lhci autorun");
+    expect(steps[previous].run).toBe(
+      `bunx lhci autorun --collect.numberOfRuns=\${{ needs.changes.outputs.lhci_runs }}`,
+    );
     const uploadIndex = steps.findIndex(
       (step) => step.uses === "actions/upload-pages-artifact@v3",
     );
@@ -126,12 +139,39 @@ describe("CI build contract", () => {
         "steps.browser-smoke.outcome == 'success' && " +
         "steps.lighthouse.outcome == 'success'",
     );
-    expect(workflow.jobs.deploy.needs).toBe("build");
+    expect(workflow.jobs.deploy.needs).toEqual(["checks", "content", "build"]);
     expect(workflow.jobs.deploy.if).toBe(
-      "github.event_name != 'pull_request' && needs.build.result == 'success'",
+      "github.event_name != 'pull_request' && needs.checks.result == 'success' && needs.content.result == 'success' && needs.build.result == 'success'",
     );
     expect(workflow.jobs.deploy.steps).toEqual([
       { id: "deployment", uses: "actions/deploy-pages@v4" },
     ]);
+  });
+
+  it("enforces strict exact-match Astro caching after bun install without restore-keys", () => {
+    for (const [jobName, prefix] of [
+      ["checks", "astro-sync-"],
+      ["build", "astro-build-"],
+    ] as const) {
+      const steps = workflow.jobs[jobName].steps as Array<Record<string, any>>;
+      const installIndex = steps.findIndex(
+        (step) => step.run === "bun install --frozen-lockfile",
+      );
+      const cacheIndex = steps.findIndex(
+        (step) =>
+          step.uses === "actions/cache@v4" &&
+          typeof step.with?.path === "string" &&
+          step.with.path.includes("node_modules/.astro"),
+      );
+      expect(installIndex).toBeGreaterThanOrEqual(0);
+      expect(cacheIndex).toBeGreaterThan(installIndex);
+      const astroCache = steps[cacheIndex];
+      expect(astroCache.with.path).toContain(".astro");
+      expect(astroCache.with.path).toContain("node_modules/.astro");
+      expect(astroCache.with.key).toBe(
+        `${prefix}\${{ runner.os }}-\${{ needs.changes.outputs.astro_cache_key }}`,
+      );
+      expect(astroCache.with["restore-keys"]).toBeUndefined();
+    }
   });
 });
