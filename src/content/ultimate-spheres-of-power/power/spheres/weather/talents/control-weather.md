@@ -35,8 +35,6 @@ The following is a description of all the different effects one can create with 
 | 6 | Hurricane | Arctic | Burning | Flash flood | Sere | Suffocating | Suffocating | Withering |
 | 7 | Tornado | Killing | Boiling | Great flood | Desiccating | Smothering | Smothering | Irradiating |
 
-There are weather categories that are not able to be manipulated by basic wielders of control weather, but can become available through taking certain talents. These weather categories are as follows:
-
 ---
 
 #### Wind
@@ -170,6 +168,8 @@ Even if they are drinking enough water, targets in areas of extreme magically-en
 Characters who have taken nonlethal damage due to desiccation or from a lack of food or water are fatigued. Nonlethal damage from thirst or starvation cannot be recovered until the character gets food or water, as needed, or until they receive magical healing.
 
 ---
+
+There are weather categories that are not able to be manipulated by basic wielders of control weather, but can become available through taking certain talents. These weather categories are as follows:
 
 #### Ash
 

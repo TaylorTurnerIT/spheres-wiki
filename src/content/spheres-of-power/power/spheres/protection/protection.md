@@ -38,6 +38,8 @@ sectionDefinitions:
 
 [Aegis]
 
+Certain protection talents grant you additional wards or aegis, and are marked (ward) or (aegis) respectively.
+
 ## Succor
 
 A (succor) talent allows you to create an effect by sacrificing an aegis you created. This is an immediate action that can be performed using any aegis you created that you have line of effect to. The resulting effect occurs to the creature that bore the aegis. Healing Aegis and Luck from the Protection sphere are considered (succor) talents. These talents require line of sight, but otherwise have unlimited range.
