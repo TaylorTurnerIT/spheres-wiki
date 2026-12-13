@@ -7,7 +7,7 @@ tags: []
 
 <div class="article-content">
 
-Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-12-11.
+Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts. Last updated: 2026-12-13.
 
 ### Browser Storage
 
@@ -45,6 +45,12 @@ This site writes small values to your browser's local and session storage to rem
       <td><code>pref:content-scale</code></td>
       <td>localStorage</td>
       <td>Stores reading text and entry-card size percentage from 85 to 125 (removed at 100%)</td>
+      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
+    </tr>
+    <tr>
+      <td><code>pref:sphere-card-view</code></td>
+      <td>localStorage</td>
+      <td>Set to <code>compact</code> when sphere talent and feat cards default to collapsed summaries (removed for the default expanded full-text view)</td>
       <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>

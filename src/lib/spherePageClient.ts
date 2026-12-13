@@ -2,7 +2,7 @@
  * Client controller for `/{system}/{sphere}/` pages:
  * - Instant client-side filtering (keyword search, tier segment, tag, book)
  * - Native <details> card expand/collapse synced with Summaries/Full text control
- * - URL query synchronization (zero localStorage writes — SPEC V14)
+ * - URL query synchronization (reads saved pref:sphere-card-view default; zero localStorage writes — SPEC V14)
  * - Synchronized category collapse/expand + hash target auto-expand
  * - One-click entry anchor link copy with accessible feedback
  * - Mobile TOC drawer auto-close
@@ -10,13 +10,18 @@
  */
 import { scrollToAnchor } from "@/lib/anchorScroll";
 import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
+import {
+  DEFAULT_SPHERE_CARD_VIEW,
+  readPreferences,
+  type SphereCardView,
+} from "@/lib/contentPreferences";
 
 export interface SphereFilterState {
   q: string;
   tier: string;
   tag: string;
   book: string;
-  view: "full" | "compact";
+  view: SphereCardView;
 }
 
 interface SphereCatalogDom {
@@ -46,7 +51,7 @@ const DEFAULT_STATE: SphereFilterState = {
   tier: "all",
   tag: "all",
   book: "all",
-  view: "compact",
+  view: DEFAULT_SPHERE_CARD_VIEW,
 };
 
 const cardSearchCache = new WeakMap<HTMLElement, string>();
@@ -100,8 +105,13 @@ export function matchesSphereCard(
   return true;
 }
 
-function parseView(raw: string | null | undefined): SphereFilterState["view"] {
-  return raw === "full" ? "full" : "compact";
+function parseView(
+  raw: string | null | undefined,
+  fallback: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
+): SphereCardView {
+  if (raw === "compact") return "compact";
+  if (raw === "full") return "full";
+  return fallback;
 }
 
 export function readStateFromUrl(
@@ -109,13 +119,14 @@ export function readStateFromUrl(
   validTiers: Set<string>,
   validTags: Set<string>,
   validBooks: Set<string>,
+  defaultView: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
 ): SphereFilterState {
   const params = new URLSearchParams(search);
   const q = normalizeQuery(params.get("q") ?? "");
   const tierParam = params.get("tier") ?? "all";
   const tagParam = params.get("tag") ?? "all";
   const bookParam = params.get("book") ?? "all";
-  const viewParam = parseView(params.get("view"));
+  const viewParam = parseView(params.get("view"), defaultView);
 
   return {
     q,
@@ -126,14 +137,17 @@ export function readStateFromUrl(
   };
 }
 
-function syncUrlWithState(state: SphereFilterState): void {
+function syncUrlWithState(
+  state: SphereFilterState,
+  defaultView: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
+): void {
   if (typeof window === "undefined") return;
   const params = new URLSearchParams();
   if (state.q) params.set("q", state.q);
   if (state.tier !== "all") params.set("tier", state.tier);
   if (state.tag !== "all") params.set("tag", state.tag);
   if (state.book !== "all") params.set("book", state.book);
-  if (state.view === "full") params.set("view", "full");
+  if (state.view !== defaultView) params.set("view", state.view);
 
   const query = params.toString();
   const nextUrl = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
@@ -732,6 +746,7 @@ function syncStatusUi(
 function applySphereFilters(
   dom: SphereCatalogDom,
   state: SphereFilterState,
+  defaultView: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
 ): void {
   const filtered = hasActiveFilters(state);
   let eligibleTotal = 0;
@@ -756,7 +771,7 @@ function applySphereFilters(
   syncTocForFilter(tocVisibilityChanged);
   applyControlsFromState(dom, state);
   syncStatusUi(dom, filtered, matchedTotal, eligibleTotal);
-  syncUrlWithState(state);
+  syncUrlWithState(state, defaultView);
 }
 
 export function initializeSpherePage(): void {
@@ -781,14 +796,16 @@ export function initializeSpherePage(): void {
   validTags.add("all");
   validBooks.add("all");
 
+  const defaultView = readPreferences().sphereCardView;
   const state = readStateFromUrl(
     window.location.search,
     validTiers,
     validTags,
     validBooks,
+    defaultView,
   );
 
-  const applyFilters = () => applySphereFilters(dom, state);
+  const applyFilters = () => applySphereFilters(dom, state, defaultView);
 
   const resetFilters = (focusSearch = true) => {
     state.q = DEFAULT_STATE.q;
@@ -818,13 +835,14 @@ export function initializeSpherePage(): void {
   const hasPrefHidden = dom.cards.some(
     (card) => card.dataset.prefHidden === "true",
   );
-  if (state.view === "full") {
-    setAllDetailsCardsOpen(dom, true);
-  }
-  if (hasActiveFilters(state) || state.view === "full" || hasPrefHidden) {
+  setAllDetailsCardsOpen(dom, state.view === "full");
+  if (dom.catalog) dom.catalog.dataset.sphereReady = "true";
+  if (hasActiveFilters(state) || state.view !== "full" || hasPrefHidden) {
     applyFilters();
   } else {
-    syncUrlWithState(state);
+    if (dom.catalog) dom.catalog.dataset.density = state.view;
+    applyControlsFromState(dom, state);
+    syncUrlWithState(state, defaultView);
   }
 
   const initialHash = decodeURIComponent(window.location.hash.slice(1));

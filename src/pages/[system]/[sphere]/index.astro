@@ -496,7 +496,7 @@ const showGroupEyebrows = groups.length > 1;
           />
         )}
 
-        <div class="sphere-catalog" data-sphere-catalog data-density="compact">
+        <div class="sphere-catalog" data-sphere-catalog data-density="full">
           <div id="sphere-filter-empty" class="sphere-empty-state" hidden>
             <p class="sphere-empty-title">No {sphere.name} entries match those filters.</p>
             <p class="sphere-empty-hint">Try broadening the search term, tag, tier, or source book.</p>
@@ -528,7 +528,7 @@ const showGroupEyebrows = groups.length > 1;
                             anchorOn="block"
                             showAnchorLink={true}
                             collapsible={true}
-                            defaultOpen={false}
+                            defaultOpen={true}
                             summary={card.summary}
                             catalogData={card.catalogData}
                             pagefindWeight="0.5"

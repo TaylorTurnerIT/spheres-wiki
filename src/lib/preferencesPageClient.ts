@@ -4,8 +4,10 @@ import {
   DEFAULT_CONTENT_SCALE,
   DRS_PUBLISHER_SLUG,
   normalizeContentScale,
+  normalizeSphereCardView,
   readPreferences,
   resetAllPreferences,
+  type SphereCardView,
   savePreferences,
 } from "@/lib/contentPreferences";
 import { themeSwatchHtml } from "@/lib/themeSwatch";
@@ -144,6 +146,39 @@ const bindScale: Binder = (page) => {
   return sync;
 };
 
+function syncSphereCardViewAttribute(view: SphereCardView): void {
+  const root = document.documentElement;
+  if (view === "compact") {
+    root.dataset.sphereCardView = "compact";
+  } else {
+    delete root.dataset.sphereCardView;
+  }
+}
+
+const bindSphereCardView: Binder = (page) => {
+  const radios = findAll<HTMLInputElement>(
+    page,
+    'input[name="pref-sphere-card-view"]',
+  );
+  const sync = () => {
+    const view = normalizeSphereCardView(page.prefs.sphereCardView);
+    page.prefs.sphereCardView = view;
+    syncSphereCardViewAttribute(view);
+    for (const radio of radios) {
+      radio.checked = radio.value === view;
+    }
+  };
+  for (const radio of radios) {
+    onEvent(page, radio, "change", () => {
+      if (!radio.checked) return;
+      page.prefs.sphereCardView = normalizeSphereCardView(radio.value);
+      savePreferences(page.prefs);
+      sync();
+    });
+  }
+  return sync;
+};
+
 /**
  * Mirror the edition and rework-publisher preferences onto the root element so
  * the head CSS in `Base.astro` filters provenance tokens without a reload.
@@ -213,8 +248,16 @@ function closestSegOption(target: EventTarget | null): Element | null {
     : null;
 }
 
-function bindEditionTooltips(page: PageContext): void {
-  const segmented = find<HTMLElement>(page, ".pref-segmented");
+function bindEditionTooltips(
+  page: PageContext,
+  radios: readonly HTMLInputElement[],
+): void {
+  const segmented =
+    radios[0]?.closest<HTMLElement>(".pref-segmented") ??
+    find<HTMLElement>(
+      page,
+      '.pref-segmented[aria-label="Spheres of Power Edition"]',
+    );
   if (!segmented) return;
 
   let hoveredOption: Element | null = null;
@@ -279,7 +322,7 @@ const bindEdition: Binder = (page) => {
       sync();
     });
   }
-  bindEditionTooltips(page);
+  bindEditionTooltips(page, radios);
   return sync;
 };
 
@@ -298,6 +341,7 @@ const bindAprilFools: Binder = (page) => {
 const BINDERS: readonly Binder[] = [
   bindTheme,
   bindScale,
+  bindSphereCardView,
   bindPublishers,
   bindEdition,
   bindAprilFools,
