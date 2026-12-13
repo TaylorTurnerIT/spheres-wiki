@@ -804,7 +804,33 @@ function notePreservingText(parsedSource, block) {
     .replace(WIKIDOT_POINTER_RE, "");
 }
 
-function expandBlock(block, parsedSource, hasSiblingFiles) {
+function isSeparatePortedSibling(other, currentItem) {
+  if (other === currentItem || other.id === currentItem.id) return false;
+  if (!other.repo_path || other.repo_path === currentItem.repo_path) {
+    return false;
+  }
+  return other.status !== "missing" && other.status !== "out-of-scope";
+}
+
+function separateSiblingKeySet(page, currentItem) {
+  const keys = new Set();
+  for (const other of page?.items ?? []) {
+    if (!isSeparatePortedSibling(other, currentItem)) continue;
+    for (const key of titleKeys(other.name ?? other.id)) keys.add(key);
+  }
+  return keys;
+}
+
+function trimAtSiblingBold(block, siblingKeys) {
+  if (siblingKeys.size === 0) return block;
+  const lines = block.text.split("\n");
+  const end = lines.findIndex((line) => isPreambleStopLine(line, siblingKeys));
+  if (end <= 0) return block;
+  const text = lines.slice(0, end).join("\n");
+  return { ...block, text, words: normalizeText(text) };
+}
+
+function expandBlock(block, parsedSource, hasSiblingFiles, siblingKeys) {
   const out = [];
   if (block.words) out.push(block);
   const withNotes = notePreservingText(parsedSource, block);
@@ -815,6 +841,14 @@ function expandBlock(block, parsedSource, hasSiblingFiles) {
   const trimmed = ownText(block);
   if (trimmed !== block && trimmed.words) {
     out.push({ ...trimmed, line: block.line });
+  }
+  const trimmedBold = trimAtSiblingBold(block, siblingKeys);
+  if (
+    trimmedBold !== block &&
+    trimmedBold.text !== trimmed.text &&
+    trimmedBold.words
+  ) {
+    out.push({ ...trimmedBold, line: block.line });
   }
   return out;
 }
@@ -847,8 +881,11 @@ function collectPageBlocks(
 
 function blockVariants(opts) {
   const { blocks, parsedSource, page, item, hasSiblingFiles } = opts;
+  const siblingKeys = hasSiblingFiles
+    ? separateSiblingKeySet(page, item)
+    : new Set();
   const out = blocks.flatMap((block) =>
-    expandBlock(block, parsedSource, hasSiblingFiles),
+    expandBlock(block, parsedSource, hasSiblingFiles, siblingKeys),
   );
   out.push(
     ...collectPageBlocks(

@@ -1,6 +1,6 @@
 # Wikidot Archive Master Inventory
 
-This document compares all **1,864** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**17,613** Markdown files total: **16,524** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
+This document compares all **1,864** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**17,615** Markdown files total: **16,526** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
 
 The full machine-readable inventory with all 1,864 pages and 20,067 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
 
@@ -10,7 +10,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 |---|---:|---:|---:|---:|---:|---:|
 | **All archive pages** | 687 | 22 | 0 | - | 1,155 | **1,864** |
 | **Audited shard pages (760)** | 687 | 22 | 0 | - | 51 | **760** |
-| **Extracted Spheres items** | 19,551 | 29 | 12 | 4 | 471 | **20,067** |
+| **Extracted Spheres items** | 19,549 | 29 | 12 | 4 | 473 | **20,067** |
 
 ### How an Item Gets Its Status
 
@@ -68,10 +68,10 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | `might` | 2,828 | Live Spheres / carrier content |
 | `neutral` | 2 | Live Spheres / carrier content |
 | `pf1e` | 69 | Live Spheres / carrier content |
-| `power` | 10,035 | Live Spheres / carrier content |
-| **Live subtotal** | **16,524** | Indexed & routed |
+| `power` | 10,037 | Live Spheres / carrier content |
+| **Live subtotal** | **16,526** | Indexed & routed |
 | **Staged sibling systems (9 archives)** | **1,089** | Staged only — parked under `#170` (SPEC V92/V94) |
-| **Total `src/content/` Markdown files** | **17,613** | Verified by `scripts/validate.mjs` |
+| **Total `src/content/` Markdown files** | **17,615** | Verified by `scripts/validate.mjs` |
 
 ## Sample Character Builds (22 of 22 Ported)
 

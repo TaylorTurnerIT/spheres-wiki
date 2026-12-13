@@ -881,4 +881,100 @@ describe("runValidation and renderValidationReport", () => {
     expect(sentinelRow?.verdict).toBe("mismatch");
     expect(sentinelRow?.exactOnPage).toBeUndefined();
   });
+
+  it("trims bold child traits on container features only when ported to separate files", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "++ Hypnotism (Su)",
+        "An eliciter manipulates another with a look and a word.",
+        "",
+        "**Fascinate**",
+        "The target becomes fascinated for 1 round per level.",
+      ].join("\n"),
+    );
+    const introMd = [
+      "---",
+      'id: "eliciter-hypnotism-su"',
+      'name: "Hypnotism (Su)"',
+      "isTraitContainer: true",
+      "---",
+      "",
+      "An eliciter manipulates another with a look and a word.",
+    ].join("\n");
+    const containerItem = {
+      id: "hypnotism-su",
+      name: "Hypnotism (Su)",
+      kind: "class-feature",
+      status: "ported",
+      repo_path:
+        "src/content/usop/power/class-features/eliciter-hypnotism-su.md",
+    };
+
+    const separated = validateInventoryItem({
+      page: makePage({
+        slug: "eliciter",
+        items: [
+          containerItem,
+          {
+            id: "eliciter-hypnotism-fascinate",
+            name: "Fascinate",
+            kind: "class-trait",
+            status: "ported",
+            repo_path:
+              "src/content/usop/power/class-traits/eliciter-fascinate.md",
+          },
+        ],
+      }),
+      item: containerItem,
+      parsedSource,
+      rawMarkdown: introMd,
+      isSharedFile: false,
+      hasSiblingFiles: true,
+    });
+    expect(separated.verdict).toBe("exact");
+
+    const missingChild = validateInventoryItem({
+      page: makePage({
+        slug: "eliciter",
+        items: [
+          containerItem,
+          {
+            id: "eliciter-hypnotism-fascinate",
+            name: "Fascinate",
+            kind: "class-trait",
+            status: "missing",
+            repo_path: null,
+          },
+        ],
+      }),
+      item: containerItem,
+      parsedSource,
+      rawMarkdown: introMd,
+      isSharedFile: false,
+      hasSiblingFiles: true,
+    });
+    expect(missingChild.verdict).toBe("mismatch");
+
+    const sameFileChild = validateInventoryItem({
+      page: makePage({
+        slug: "eliciter",
+        items: [
+          containerItem,
+          {
+            id: "eliciter-hypnotism-fascinate",
+            name: "Fascinate",
+            kind: "class-trait",
+            status: "ported",
+            repo_path: containerItem.repo_path,
+          },
+        ],
+      }),
+      item: containerItem,
+      parsedSource,
+      rawMarkdown: introMd,
+      isSharedFile: false,
+      hasSiblingFiles: true,
+    });
+    expect(sameFileChild.verdict).toBe("mismatch");
+  });
 });
