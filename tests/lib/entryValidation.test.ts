@@ -706,4 +706,89 @@ describe("runValidation and renderValidationReport", () => {
     expect(report).toContain("# Per-Entry Wikidot Archive Validation Report");
     expect(report).toContain("| **exact** | 2 | 100.0% |");
   });
+
+  it("annotates original Wikidot self-conflicts with exactOnPage and separates them in report", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "entry-conflict-"));
+    tempDirs.push(root);
+    const archiveDir = path.join(root, "archive");
+    const talentRel =
+      "src/content/usop/power/spheres/destruction/talents/calamity.md";
+    const talentFull = path.join(root, talentRel);
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.mkdirSync(path.dirname(talentFull), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(archiveDir, "destruction.txt"),
+      "++++ Calamity\nRequires caster level 10th. Deal double blast area.\n",
+    );
+    fs.writeFileSync(
+      path.join(archiveDir, "advanced-talents.txt"),
+      "++++ Calamity\nRequires 15th CL. Deal triple blast area.\n",
+    );
+    fs.writeFileSync(
+      talentFull,
+      "---\nid: calamity\nname: Calamity\n---\n\nRequires caster level 10th. Deal double blast area.\n",
+    );
+
+    const invPath = path.join(root, "inventory.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "destruction",
+            title: "Destruction",
+            file: "destruction.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "calamity",
+                name: "Calamity",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+          {
+            slug: "advanced-talents",
+            title: "Advanced Talents",
+            file: "advanced-talents.txt",
+            system: "power",
+            category: "rules",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "calamity",
+                name: "Calamity",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const run = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: root,
+    });
+    const advRow = run.results.find((r) => r.page === "advanced-talents");
+    expect(advRow?.verdict).toBe("mismatch");
+    expect(advRow?.exactOnPage).toBe("destruction");
+
+    const report = renderValidationReport(run);
+    expect(report).toContain(
+      "Original Wikidot Self-Conflicts (Exact on Canonical Page)",
+    );
+    expect(report).toContain("exact on destruction");
+    expect(report).toContain("**0** `mismatch`");
+  });
 });

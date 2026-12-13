@@ -560,11 +560,48 @@ function filterContextRecords(records, page, preferredBook) {
   return bookHits.length > 0 ? bookHits : scoped;
 }
 
+const EDITION_RANK_OLD = {
+  "spheres-of-power": 0,
+  "ultimate-spheres-of-power": 2,
+};
+const EDITION_RANK_DEFAULT = {
+  "ultimate-spheres-of-power": 0,
+  "spheres-of-power": 2,
+};
+const EDITION_RANK_POLISHED = {
+  "ultimate-spheres-of-power": 1,
+  "spheres-of-power": 3,
+};
+
+function editionRankForSlug(bookSlug, pageSlug) {
+  const isPolished = bookSlug.startsWith("diamond-polished-spheres-");
+  if (pageSlug.startsWith("polished-")) {
+    return isPolished ? 0 : (EDITION_RANK_POLISHED[bookSlug] ?? 2);
+  }
+  if (isPolished) return 3;
+  const table = pageSlug.startsWith("old-")
+    ? EDITION_RANK_OLD
+    : EDITION_RANK_DEFAULT;
+  return table[bookSlug] ?? 1;
+}
+
+function sortPoolByEdition(pool, pageSlug) {
+  if (pool.length <= 1) return pool;
+  return [...pool].sort(
+    (a, b) =>
+      editionRankForSlug(a.bookSlug, pageSlug) -
+      editionRankForSlug(b.bookSlug, pageSlug),
+  );
+}
+
 function pickBestContextRecord(records, page, preferredBook) {
   const filtered = filterContextRecords(records, page, preferredBook);
   if (filtered.length === 0) return null;
   const sameSystem = filtered.filter((rec) => rec.system === page.system);
-  const pool = sameSystem.length > 0 ? sameSystem : filtered;
+  const pool = sortPoolByEdition(
+    sameSystem.length > 0 ? sameSystem : filtered,
+    page.slug,
+  );
   if (page.category === "feats") {
     const expectedCat = expectedFeatCategory(page);
     const catHit = pool.find(
@@ -906,7 +943,14 @@ function comparePageMatchPaths(a, b, pageSlug) {
   const stemB = path.basename(b, ".md");
   const exactA = stemA === pageSlug ? 0 : 1;
   const exactB = stemB === pageSlug ? 0 : 1;
-  return exactA - exactB || stemA.localeCompare(stemB) || a.localeCompare(b);
+  const rankA = editionRankForSlug(a.split("/")[2] ?? "", pageSlug);
+  const rankB = editionRankForSlug(b.split("/")[2] ?? "", pageSlug);
+  return (
+    exactA - exactB ||
+    stemA.localeCompare(stemB) ||
+    rankA - rankB ||
+    a.localeCompare(b)
+  );
 }
 
 function findPageLevelMatches(page, index) {
@@ -946,6 +990,17 @@ function rerouteInheritedMultipartPath(rec, page, item, index) {
   return findEmbeddedPageMatch(page, item, index) ?? item.repo_path;
 }
 
+function rerouteWrongEditionPath(rec, page, item, index) {
+  const currentRank = editionRankForSlug(rec.bookSlug, page.slug);
+  if (currentRank < 2) return null;
+  const candidate = findItemMatchGeneric(page, item, index);
+  const candRec = candidate ? index.byRelRepo.get(candidate) : null;
+  if (!candRec || candRec.type !== rec.type) return null;
+  return editionRankForSlug(candRec.bookSlug, page.slug) < currentRank
+    ? candidate
+    : null;
+}
+
 function resolveItemPath(page, item, index) {
   if (page.slug === "polished-dark")
     return findItemMatchInPolishedDark(item, index);
@@ -957,6 +1012,8 @@ function resolveItemPath(page, item, index) {
   if (item.status === "ported" && item.repo_path) {
     const rec = index.byRelRepo.get(item.repo_path);
     if (isValidInheritedRecord(rec, page, item)) {
+      const upgraded = rerouteWrongEditionPath(rec, page, item, index);
+      if (upgraded) return upgraded;
       return rerouteInheritedMultipartPath(rec, page, item, index);
     }
   }

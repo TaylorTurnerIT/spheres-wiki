@@ -1030,6 +1030,7 @@ function makeEmptyResult(verdict, sourceLine = null) {
  *   leaks?: string[],
  *   missingSamples?: string[],
  *   extraSamples?: string[],
+ *   exactOnPage?: string,
  * }} ValidationRecord
  */
 
