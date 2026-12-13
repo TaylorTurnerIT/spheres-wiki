@@ -132,6 +132,37 @@ function createEntryReader(rootDir) {
   };
 }
 
+function conflictLookupKey(row, sharedFiles) {
+  if (!row.repoPath) return null;
+  return sharedFiles.has(row.repoPath)
+    ? `${row.repoPath}::${bareItemKey(row)}`
+    : row.repoPath;
+}
+
+function buildExactPageIndex(results, sharedFiles) {
+  const exactPages = new Map();
+  for (const row of results) {
+    if (row.verdict !== "exact" && row.verdict !== "equivalent") continue;
+    const key = conflictLookupKey(row, sharedFiles);
+    if (!key) continue;
+    const pages = exactPages.get(key) ?? [];
+    if (!pages.includes(row.page)) pages.push(row.page);
+    exactPages.set(key, pages);
+  }
+  return exactPages;
+}
+
+function annotateSourceWikiConflicts(results, sharedFiles) {
+  const exactPages = buildExactPageIndex(results, sharedFiles);
+  for (const row of results) {
+    if (row.verdict !== "mismatch" && row.verdict !== "minor-drift") continue;
+    const key = conflictLookupKey(row, sharedFiles);
+    const other = key
+      ? exactPages.get(key)?.find((slug) => slug !== row.page)
+      : null;
+    if (other) row.exactOnPage = other;
+  }
+}
 function compareCodePoint(a, b) {
   if (a === b) return 0;
   return a < b ? -1 : 1;
@@ -198,6 +229,7 @@ export function runValidation({
   }
 
   results.sort(compareRecords);
+  annotateSourceWikiConflicts(results, sharedFiles);
   const coverage = countUnreferencedLiveFiles(referencedPaths, repoRoot);
   return {
     results,
@@ -249,7 +281,9 @@ function summarizeResults(results) {
   const byMode = new Map();
   const bySystem = new Map();
   const byCategory = new Map();
-  const byPageMismatch = new Map();
+  const byPageRepoDrift = new Map();
+  const byPageWikiConflict = new Map();
+  const conflicts = { mismatch: 0, minorDrift: 0 };
   const causes = {
     lowRecall: 0,
     lowPrecision: 0,
@@ -263,12 +297,26 @@ function summarizeResults(results) {
     incrementBucket(byMode, row.mode, row.verdict);
     incrementBucket(bySystem, row.system, row.verdict);
     incrementBucket(byCategory, row.category, row.verdict);
+    if (row.verdict === "minor-drift" && row.exactOnPage) {
+      conflicts.minorDrift++;
+    }
     if (row.verdict !== "mismatch") continue;
-    byPageMismatch.set(row.page, (byPageMismatch.get(row.page) ?? 0) + 1);
     recordMismatchCauses(causes, row);
+    const targetMap = row.exactOnPage ? byPageWikiConflict : byPageRepoDrift;
+    targetMap.set(row.page, (targetMap.get(row.page) ?? 0) + 1);
+    if (row.exactOnPage) conflicts.mismatch++;
   }
 
-  return { totals, byMode, bySystem, byCategory, byPageMismatch, causes };
+  return {
+    totals,
+    byMode,
+    bySystem,
+    byCategory,
+    byPageRepoDrift,
+    byPageWikiConflict,
+    conflicts,
+    causes,
+  };
 }
 
 function formatBucketTable(title, map) {
@@ -289,35 +337,43 @@ function formatBucketTable(title, map) {
   return lines.join("\n");
 }
 
-function formatTopMismatches(results, byPageMismatch) {
-  const topPages = [...byPageMismatch.entries()]
+function formatListFlag(prefix, list, limit = list?.length ?? 0) {
+  return list?.length ? `${prefix}:${list.slice(0, limit).join(",")}` : null;
+}
+
+function formatMismatchFlags(row) {
+  const flags = [
+    row.exactOnPage ? `exact on ${row.exactOnPage}` : null,
+    row.recall < RECALL_THRESHOLD ? `recall=${row.recall}` : null,
+    formatListFlag("nums", row.changedNumbers, 2),
+    formatListFlag("neg", row.changedNegations, 2),
+    formatListFlag("leaks", row.leaks),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return `\`${row.id}\`${flags ? ` (${flags})` : ""}`;
+}
+
+function formatMismatchPageTable(title, results, pageCounts, onlyConflicts) {
+  const topPages = [...pageCounts.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 30);
   const lines = [
-    "## Top Pages by Mismatch Count",
+    `## ${title}`,
     "",
     "| Page | Mismatches | Sample Flagged Items |",
     "|---|---:|---|",
   ];
   for (const [page, count] of topPages) {
     const samples = results
-      .filter((r) => r.page === page && r.verdict === "mismatch")
+      .filter(
+        (r) =>
+          r.page === page &&
+          r.verdict === "mismatch" &&
+          Boolean(r.exactOnPage) === onlyConflicts,
+      )
       .slice(0, 3)
-      .map((r) => {
-        const flags = [
-          r.recall < RECALL_THRESHOLD ? `recall=${r.recall}` : null,
-          r.changedNumbers?.length
-            ? `nums:${r.changedNumbers.slice(0, 2).join(",")}`
-            : null,
-          r.changedNegations?.length
-            ? `neg:${r.changedNegations.slice(0, 2).join(",")}`
-            : null,
-          r.leaks?.length ? `leaks:${r.leaks.join(",")}` : null,
-        ]
-          .filter(Boolean)
-          .join(" ");
-        return `\`${r.id}\`${flags ? ` (${flags})` : ""}`;
-      })
+      .map(formatMismatchFlags)
       .join(", ");
     lines.push(`| \`${page}\` | ${count} | ${samples} |`);
   }
@@ -327,10 +383,20 @@ function formatTopMismatches(results, byPageMismatch) {
 
 /** Render the Markdown summary report from validation results. */
 export function renderValidationReport({ results, pagesChecked, coverage }) {
-  const { totals, byMode, bySystem, byCategory, byPageMismatch, causes } =
-    summarizeResults(results);
+  const {
+    totals,
+    byMode,
+    bySystem,
+    byCategory,
+    byPageRepoDrift,
+    byPageWikiConflict,
+    conflicts,
+    causes,
+  } = summarizeResults(results);
   const total = results.length;
   const validated = totals.exact + totals.equivalent + totals["minor-drift"];
+  const repoDriftMismatches = totals.mismatch - conflicts.mismatch;
+  const repoDriftMinor = totals["minor-drift"] - conflicts.minorDrift;
   const pct = (n) =>
     total > 0 ? `${((n / total) * 100).toFixed(1)}%` : "0.0%";
 
@@ -352,7 +418,8 @@ export function renderValidationReport({ results, pagesChecked, coverage }) {
     `| **Total evaluated** | **${total}** | **100.0%** | Across **${pagesChecked}** in-scope Wikidot archive pages |`,
     "",
     `- **Validated without rule-altering defects (\`exact\` + \`equivalent\` + \`minor-drift\`):** **${validated}** of **${total}** (${pct(validated)}).`,
-    `- **Flagged for inspection (\`mismatch\`):** **${totals.mismatch}** (${pct(totals.mismatch)}).`,
+    `- **Original Wikidot self-conflicts (\`exactOnPage\` set):** **${conflicts.mismatch}** \`mismatch\` and **${conflicts.minorDrift}** \`minor-drift\` entries already match another Wikidot archive page \`exact\`/\`equivalent\`. Those entries reflect conflicting text between two pages on the original Wikidot site.`,
+    `- **True repo/converter drift (excluding original-wiki self-conflicts):** **${repoDriftMismatches}** \`mismatch\` (${pct(repoDriftMismatches)}) and **${repoDriftMinor}** \`minor-drift\` (${pct(repoDriftMinor)}).`,
     `- **Coverage boundary:** \`docs/wikidot-inventory.json\` maps **${coverage.liveTotal - coverage.unreferenced}** of **${coverage.liveTotal}** live Markdown files in \`src/content/\`. The remaining **${coverage.unreferenced}** live files (mostly Original Spheres of Power \`old-*.txt\` counterparts, tag definitions, and multi-edition siblings) are not indexed in \`docs/wikidot-inventory.json\` and remain outside this per-item proof file.`,
     "",
     "## Mismatch Breakdown by Cause",
@@ -370,7 +437,18 @@ export function renderValidationReport({ results, pagesChecked, coverage }) {
     formatBucketTable("Breakdown by Comparison Mode", byMode),
     formatBucketTable("Breakdown by System", bySystem),
     formatBucketTable("Breakdown by Category", byCategory),
-    formatTopMismatches(results, byPageMismatch),
+    formatMismatchPageTable(
+      "Top Pages by Repo/Converter Mismatch Count",
+      results,
+      byPageRepoDrift,
+      false,
+    ),
+    formatMismatchPageTable(
+      "Original Wikidot Self-Conflicts (Exact on Canonical Page)",
+      results,
+      byPageWikiConflict,
+      true,
+    ),
   ].join("\n");
 }
 
