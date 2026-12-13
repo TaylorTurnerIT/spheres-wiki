@@ -1,0 +1,213 @@
+#!/usr/bin/env node
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+const CONTENT_PREFIXES = [
+  "src/content/",
+  "src/config/expected-",
+  "src/assets/spheres-icons/",
+  "src/assets/covers/",
+  "scripts/validate",
+  "scripts/check-feat-category-",
+  "scripts/lib/",
+  ".github/workflows/",
+];
+
+const CONTENT_EXACT = new Set([
+  "src/content.config.ts",
+  "src/config/site.ts",
+  "src/lib/inferFromPath.ts",
+  "src/lib/entryIdentity.ts",
+  "src/lib/entryNormalization.ts",
+  "src/lib/featCategories.ts",
+  "src/lib/pagesIndex.ts",
+  "src/components/SVGSprite.astro",
+  "scripts/run-parallel.mjs",
+  "scripts/check-cross-sphere.mjs",
+  "scripts/check-identity-collisions.mjs",
+  "scripts/check-base-abilities.mjs",
+  "tests/lib/content-audit.test.ts",
+  "tests/lib/book-yaml.test.ts",
+  "package.json",
+  "bun.lock",
+]);
+
+const NON_SITE_PREFIXES = ["docs/", "context/"];
+
+const NON_SITE_EXACT = new Set([
+  "README.md",
+  "SPEC.md",
+  "AGENTS.md",
+  "DESIGN.md",
+  "FALLOW_GUIDE.md",
+  "CLAUDE.md",
+  "GEMINI.md",
+  "scripts/reconcile-wikidot-inventory.mjs",
+  "scripts/validate-entries.mjs",
+  "scripts/palette-tool.mjs",
+  "scripts/fuzz-ux.mjs",
+  "tests/lib/selfConflictsReport.test.ts",
+  "tests/lib/reconcileWikidotInventory.test.ts",
+  "tests/lib/entryValidation.test.ts",
+  "tests/lib/inventoryEvidence.test.ts",
+]);
+
+const NON_SITE_PATTERNS = [
+  /^scripts\/parse-[^/]+\.mjs$/,
+  /^scripts\/generate-[^/]+\.mjs$/,
+  /^scripts\/lib\/entry-validation-[^/]+\.mjs$/,
+  /^scripts\/lib\/inventory-[^/]+\.mjs$/,
+  /^tests\/lib\/parseOldSop[^/]*\.test\.ts$/,
+];
+
+const ASTRO_CACHE_INPUTS = [
+  "HEAD:src/content",
+  "HEAD:src/assets",
+  "HEAD:src/content.config.ts",
+  "HEAD:astro.config.mjs",
+  "HEAD:bun.lock",
+  "HEAD:src/config/site.ts",
+  "HEAD:src/lib/entryDatabase.ts",
+  "HEAD:src/lib/entryIdentity.ts",
+  "HEAD:src/lib/entryNormalization.ts",
+  "HEAD:src/lib/inferFromPath.ts",
+  "HEAD:src/lib/featCategories.ts",
+  "HEAD:src/lib/magicItemCategories.ts",
+  "HEAD:src/lib/articleRoutes.ts",
+  "HEAD:src/lib/articleToc.ts",
+  "HEAD:src/lib/remarkEntryLinks.ts",
+  "HEAD:src/lib/remarkStripTocFlags.ts",
+  "HEAD:src/lib/remarkArticleHeadings.ts",
+  "HEAD:src/lib/rehypeScopeSubentryHeadingIds.ts",
+  "HEAD:src/lib/rehypeTableScroll.ts",
+];
+
+function normalizeRepoPath(filePath) {
+  return filePath.replaceAll("\\", "/").replace(/^\.\//, "");
+}
+
+function isContentTrigger(filePath) {
+  if (CONTENT_EXACT.has(filePath)) return true;
+  return CONTENT_PREFIXES.some((prefix) => filePath.startsWith(prefix));
+}
+
+function isNonSiteFile(filePath) {
+  if (NON_SITE_EXACT.has(filePath)) return true;
+  if (NON_SITE_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
+    return true;
+  }
+  return NON_SITE_PATTERNS.some((pattern) => pattern.test(filePath));
+}
+
+/**
+ * Classify changed files into CI job gates and Lighthouse run count.
+ */
+export function classifyChangedFiles(files, eventName) {
+  if (eventName !== "pull_request") {
+    return { content: true, site: true, lhciRuns: 2 };
+  }
+  if (!Array.isArray(files) || files.length === 0) {
+    return { content: true, site: true, lhciRuns: 1 };
+  }
+
+  const normalized = files.map(normalizeRepoPath).filter(Boolean);
+  if (normalized.length === 0) {
+    return { content: true, site: true, lhciRuns: 1 };
+  }
+
+  return {
+    content: normalized.some(isContentTrigger),
+    site: !normalized.every(isNonSiteFile),
+    lhciRuns: 1,
+  };
+}
+
+function defaultGitRevParse(spec) {
+  try {
+    return execFileSync("git", ["rev-parse", spec], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return `missing:${spec}`;
+  }
+}
+
+/**
+ * Compute a deterministic short SHA-256 cache key for Astro's content/pipeline cache.
+ */
+export function computeAstroCacheKey(gitRevParse = defaultGitRevParse) {
+  const hash = createHash("sha256");
+  for (const spec of ASTRO_CACHE_INPUTS) {
+    const sha = String(gitRevParse(spec) ?? "").trim();
+    hash.update(`${spec}=${sha}\n`);
+  }
+  return hash.digest("hex").slice(0, 16);
+}
+
+function parseCliArgs(argv) {
+  const defaultBase = `origin/${process.env.GITHUB_BASE_REF || "main"}`;
+  const { values } = parseArgs({
+    args: argv,
+    options: {
+      event: { type: "string" },
+      base: { type: "string" },
+    },
+    strict: false,
+  });
+  return {
+    eventName:
+      typeof values.event === "string"
+        ? values.event
+        : process.env.GITHUB_EVENT_NAME || "push",
+    baseRef: typeof values.base === "string" ? values.base : defaultBase,
+  };
+}
+
+function getChangedFiles(baseRef) {
+  try {
+    const out = execFileSync(
+      "git",
+      ["diff", "--name-only", `${baseRef}...HEAD`],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    );
+    return out
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function main() {
+  const { eventName, baseRef } = parseCliArgs(process.argv.slice(2));
+  const files = eventName === "pull_request" ? getChangedFiles(baseRef) : [];
+  const decision = classifyChangedFiles(files, eventName);
+  const astroCacheKey = computeAstroCacheKey();
+
+  const lines = [
+    `content=${decision.content}`,
+    `site=${decision.site}`,
+    `lhci_runs=${decision.lhciRuns}`,
+    `astro_cache_key=${astroCacheKey}`,
+  ];
+  const output = `${lines.join("\n")}\n`;
+  process.stdout.write(output);
+
+  if (process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, output);
+  }
+}
+
+const __filename = fileURLToPath(import.meta.url);
+const isMain =
+  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
+
+if (isMain) {
+  main();
+}

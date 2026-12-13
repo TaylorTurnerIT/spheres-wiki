@@ -18,13 +18,16 @@ function findAssetFiles(dir) {
   return files;
 }
 
+const MAX_LFS_POINTER_BYTES = 512;
+
 const files = findAssetFiles(assetsDir);
-const pointers = findLfsPointerAssets(
-  files.map((filePath) => ({
+const candidateAssets = files
+  .filter((filePath) => fs.statSync(filePath).size <= MAX_LFS_POINTER_BYTES)
+  .map((filePath) => ({
     path: path.relative(process.cwd(), filePath),
     contents: fs.readFileSync(filePath, "utf8"),
-  })),
-);
+  }));
+const pointers = findLfsPointerAssets(candidateAssets);
 
 if (pointers.length > 0) {
   console.error(

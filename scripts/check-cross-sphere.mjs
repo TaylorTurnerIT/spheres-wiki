@@ -32,6 +32,15 @@ const allFiles = getMarkdownFilesRecursively(contentDir, {
 let hasError = false;
 
 for (const filePath of allFiles) {
+  const relPath = path.relative(contentDir, filePath);
+  const normalizedRel = relPath.replaceAll(path.sep, "/");
+  if (
+    !normalizedRel.includes("/talents/") &&
+    !normalizedRel.includes("/feats/")
+  ) {
+    continue;
+  }
+
   const content = fs.readFileSync(filePath, "utf8");
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) continue;
@@ -55,7 +64,6 @@ for (const filePath of allFiles) {
   // This entry was tagged (Dual Sphere) on the old wiki — verify it has dualSphere.
   // The dual-sphere tag is now auto-derived from the dualSphere field — never in frontmatter.
   if (!fm.dualSphere) {
-    const relPath = path.relative(contentDir, filePath);
     console.error(
       `Missing dualSphere: "${fm.name}" (${relPath}) — tagged (Dual Sphere) on old wiki but no dualSphere field`,
     );

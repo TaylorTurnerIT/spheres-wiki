@@ -19,33 +19,118 @@ import { entrySchema } from "../../src/content.config";
 import { inferFromPath } from "../../src/lib/inferFromPath";
 import { classifyArticleTopic } from "../../src/lib/pagesIndex";
 
-function getFilesRecursively(
-  dir: string,
-  predicate = (file: string) => file.endsWith(".md"),
-): string[] {
-  const results: string[] = [];
-  const list = fs.readdirSync(dir);
-  for (const file of list) {
-    const filePath = path.join(dir, file);
-    const stat = fs.statSync(filePath);
-    if (stat?.isDirectory()) {
-      results.push(...getFilesRecursively(filePath, predicate));
-    } else if (predicate(file)) {
-      results.push(filePath);
-    }
-  }
-  return results;
+interface AuditedMarkdownFile {
+  filePath: string;
+  relativePath: string;
+  fileSlug: string;
+  bookSlug: string;
+  inferred: ReturnType<typeof inferFromPath>;
+  yamlStr: string | null;
+  body: string;
+  frontmatter: Record<string, any> | null;
+  yamlError: string | null;
 }
 
-describe("Content Audit", () => {
-  const contentDir = path.resolve(__dirname, "../../src/content");
-  const spritePath = path.resolve(
-    __dirname,
-    "../../src/components/SVGSprite.astro",
+interface ContentAuditCache {
+  exists: boolean;
+  unexpectedFiles: string[];
+  markdownFiles: AuditedMarkdownFile[];
+}
+
+const FRONTMATTER_REGEX = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n)?/;
+const MAX_REPORTED_VIOLATIONS = 50;
+
+function walkContentDir(
+  dir: string,
+  contentDir: string,
+  mdPaths: string[],
+  unexpectedFiles: string[],
+): void {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const filePath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkContentDir(filePath, contentDir, mdPaths, unexpectedFiles);
+      continue;
+    }
+    if (entry.name.endsWith(".md")) {
+      mdPaths.push(filePath);
+    } else if (entry.name !== ".DS_Store" && !entry.name.endsWith(".yaml")) {
+      unexpectedFiles.push(path.relative(contentDir, filePath));
+    }
+  }
+}
+
+function parseMarkdownFile(
+  filePath: string,
+  contentDir: string,
+): AuditedMarkdownFile {
+  const relativePath = path.relative(contentDir, filePath);
+  const fileSlug = path.basename(filePath, ".md");
+  const pathParts = relativePath.split(path.sep);
+  const bookSlug = pathParts[0];
+  const inferred = inferFromPath(pathParts.slice(1).join("/"));
+  const content = fs.readFileSync(filePath, "utf8");
+  const match = content.match(FRONTMATTER_REGEX);
+
+  if (!match) {
+    return {
+      filePath,
+      relativePath,
+      fileSlug,
+      bookSlug,
+      inferred,
+      yamlStr: null,
+      body: content,
+      frontmatter: null,
+      yamlError: null,
+    };
+  }
+
+  const yamlStr = match[1];
+  const body = content.slice(match[0].length);
+  try {
+    const parsed = parseYaml(yamlStr);
+    return {
+      filePath,
+      relativePath,
+      fileSlug,
+      bookSlug,
+      inferred,
+      yamlStr,
+      body,
+      frontmatter: parsed ?? null,
+      yamlError: null,
+    };
+  } catch (err) {
+    return {
+      filePath,
+      relativePath,
+      fileSlug,
+      bookSlug,
+      inferred,
+      yamlStr,
+      body,
+      frontmatter: null,
+      yamlError: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
+function loadContentAuditCache(contentDir: string): ContentAuditCache {
+  if (!fs.existsSync(contentDir)) {
+    return { exists: false, unexpectedFiles: [], markdownFiles: [] };
+  }
+  const mdPaths: string[] = [];
+  const unexpectedFiles: string[] = [];
+  walkContentDir(contentDir, contentDir, mdPaths, unexpectedFiles);
+  const markdownFiles = mdPaths.map((filePath) =>
+    parseMarkdownFile(filePath, contentDir),
   );
+  return { exists: true, unexpectedFiles, markdownFiles };
+}
 
+function loadSymbolIds(spritePath: string, iconDirectory: string): Set<string> {
   const symbolIds = new Set<string>();
-
   if (fs.existsSync(spritePath)) {
     const spriteContent = fs.readFileSync(spritePath, "utf8");
     const symbolRegex = /<symbol\s+id="([^"]+)"/g;
@@ -54,120 +139,174 @@ describe("Content Audit", () => {
       symbolIds.add(match[1]);
     }
   }
+  if (fs.existsSync(iconDirectory)) {
+    for (const filename of fs.readdirSync(iconDirectory)) {
+      if (/\.(webp|png)$/.test(filename)) {
+        symbolIds.add(
+          `si-${filename.replace(/\.[^.]+$/, "").replaceAll("_", "-")}`,
+        );
+      }
+    }
+  }
+  return symbolIds;
+}
 
+function expectNoViolations(violations: string[], label: string): void {
+  if (violations.length === 0) return;
+  const preview = violations.slice(0, MAX_REPORTED_VIOLATIONS).join("\n");
+  const remainder = violations.length - MAX_REPORTED_VIOLATIONS;
+  const suffix =
+    remainder > 0
+      ? `\n... and ${remainder} more (${violations.length} total)`
+      : "";
+  expect.fail(
+    `${label} (${violations.length} violation(s)):\n${preview}${suffix}`,
+  );
+}
+
+function collectFrontmatterViolations(files: AuditedMarkdownFile[]): string[] {
+  const violations: string[] = [];
+  for (const file of files) {
+    if (file.yamlStr === null) {
+      violations.push(`${file.relativePath}: missing frontmatter block`);
+    } else if (file.yamlError !== null) {
+      violations.push(`${file.relativePath}: invalid YAML (${file.yamlError})`);
+    }
+  }
+  return violations;
+}
+
+function collectSchemaViolations(files: AuditedMarkdownFile[]): string[] {
+  const violations: string[] = [];
+  for (const file of files) {
+    if (!file.frontmatter) continue;
+    const merged = { ...file.inferred, ...file.frontmatter };
+    const result = entrySchema.safeParse(merged);
+    if (!result.success) {
+      const errors = result.error.issues
+        .map((e) => `${e.path.join(".")}: ${e.message}`)
+        .join(", ");
+      violations.push(`${file.relativePath}: ${errors}`);
+    }
+  }
+  return violations;
+}
+
+function collectIdViolations(files: AuditedMarkdownFile[]): string[] {
+  const violations: string[] = [];
+  for (const file of files) {
+    if (!file.frontmatter) continue;
+    if (file.frontmatter.id !== file.fileSlug) {
+      violations.push(
+        `${file.relativePath}: frontmatter id "${String(file.frontmatter.id)}" does not match filename "${file.fileSlug}"`,
+      );
+    }
+  }
+  return violations;
+}
+
+function collectSourceBookViolations(files: AuditedMarkdownFile[]): string[] {
+  const violations: string[] = [];
+  for (const file of files) {
+    if (!file.frontmatter) continue;
+    if (
+      file.frontmatter.sourceBook !== undefined &&
+      file.frontmatter.sourceBook !== file.bookSlug
+    ) {
+      violations.push(
+        `${file.relativePath}: sourceBook "${String(file.frontmatter.sourceBook)}" does not match "${file.bookSlug}"`,
+      );
+    }
+  }
+  return violations;
+}
+
+function collectSphereIconViolations(
+  files: AuditedMarkdownFile[],
+  symbolIds: Set<string>,
+): string[] {
+  const violations: string[] = [];
+  for (const file of files) {
+    if (file.inferred.type !== "sphere" || file.yamlStr === null) continue;
+    const icon = file.frontmatter?.icon;
+    if (typeof icon !== "string" || icon.length === 0) {
+      violations.push(`${file.relativePath}: sphere is missing icon field`);
+      continue;
+    }
+    const expectedSymbolId = `si-${icon.replaceAll("_", "-")}`;
+    if (!symbolIds.has(expectedSymbolId)) {
+      violations.push(
+        `${file.relativePath}: Sphere icon "${icon}" resolved as "${expectedSymbolId}" has no raster asset or vector symbol`,
+      );
+    }
+  }
+  return violations;
+}
+
+const contentDir = path.resolve(__dirname, "../../src/content");
+const spritePath = path.resolve(
+  __dirname,
+  "../../src/components/SVGSprite.astro",
+);
+const iconDirectory = path.resolve(__dirname, "../../src/assets/spheres-icons");
+const symbolIds = loadSymbolIds(spritePath, iconDirectory);
+const auditCache = loadContentAuditCache(contentDir);
+
+describe("Content Audit", () => {
   it("complies with V8: the vector fallback exists", () => {
     expect(symbolIds.has("si-fallback")).toBe(true);
   });
 
-  const iconDirectory = path.resolve(
-    __dirname,
-    "../../src/assets/spheres-icons",
-  );
-  for (const filename of fs.readdirSync(iconDirectory)) {
-    if (/\.(webp|png)$/.test(filename)) {
-      symbolIds.add(
-        `si-${filename.replace(/\.[^.]+$/, "").replaceAll("_", "-")}`,
-      );
-    }
-  }
-
-  if (!fs.existsSync(contentDir)) {
+  if (!auditCache.exists) {
     it("skips if content dir does not exist", () => {});
     return;
   }
 
-  const mdFiles = getFilesRecursively(contentDir);
-
-  it(`found some markdown files`, () => {
-    expect(mdFiles.length).toBeGreaterThan(0);
+  it("found some markdown files", () => {
+    expect(auditCache.markdownFiles.length).toBeGreaterThan(0);
   });
 
   it("contains only markdown and yaml files inside src/content", () => {
-    const unexpectedFiles = getFilesRecursively(
-      contentDir,
-      (file) => file !== ".DS_Store",
-    )
-      .filter(
-        (filePath) => !filePath.endsWith(".md") && !filePath.endsWith(".yaml"),
-      )
-      .map((filePath) => path.relative(contentDir, filePath));
-    expect(unexpectedFiles).toEqual([]);
+    expectNoViolations(
+      auditCache.unexpectedFiles,
+      "Unexpected non-markdown/yaml files inside src/content",
+    );
   });
 
-  for (const filePath of mdFiles) {
-    const relativePath = path.relative(contentDir, filePath);
-    const fileSlug = path.basename(filePath, ".md");
+  it("every markdown file has a valid frontmatter block and parses as valid YAML", () => {
+    expectNoViolations(
+      collectFrontmatterViolations(auditCache.markdownFiles),
+      "Invalid frontmatter or YAML",
+    );
+  });
 
-    // Path format is: book-slug/type-dir/filename.md
-    const pathParts = relativePath.split(path.sep);
-    const bookSlug = pathParts[0];
+  it("complies with V1: every markdown entry matches entrySchema", () => {
+    expectNoViolations(
+      collectSchemaViolations(auditCache.markdownFiles),
+      "Schema validation failed",
+    );
+  });
 
-    describe(`File: ${relativePath}`, () => {
-      const fileContent = fs.readFileSync(filePath, "utf8");
+  it("complies with V2: every frontmatter ID matches filename", () => {
+    expectNoViolations(
+      collectIdViolations(auditCache.markdownFiles),
+      "Frontmatter ID mismatch",
+    );
+  });
 
-      // Parse YAML frontmatter between --- and ---
-      const frontmatterRegex = /^---\r?\n([\s\S]*?)\r?\n---/;
-      const match = fileContent.match(frontmatterRegex);
+  it("complies with V3: every explicit sourceBook matches the parent book slug", () => {
+    expectNoViolations(
+      collectSourceBookViolations(auditCache.markdownFiles),
+      "sourceBook mismatch",
+    );
+  });
 
-      it("has valid frontmatter block", () => {
-        expect(match).not.toBeNull();
-      });
-
-      if (!match) return;
-
-      const yamlStr = match[1];
-      let frontmatter: any = null;
-
-      it("parses as valid YAML", () => {
-        expect(() => {
-          frontmatter = parseYaml(yamlStr);
-        }).not.toThrow();
-      });
-
-      it("complies with V1: matches entrySchema", () => {
-        if (!frontmatter) return;
-
-        // Extract relative path inside the book directory
-        const fileId = pathParts.slice(1).join("/");
-        const inferred = inferFromPath(fileId);
-        const merged = { ...inferred, ...frontmatter };
-
-        const result = entrySchema.safeParse(merged);
-        if (!result.success) {
-          const errors = result.error.issues
-            .map((e) => `${e.path.join(".")}: ${e.message}`)
-            .join(", ");
-          expect.fail(`Schema validation failed: ${errors}`);
-        }
-      });
-
-      it("complies with V2: frontmatter ID matches filename", () => {
-        if (!frontmatter) return;
-        expect(frontmatter.id).toBe(fileSlug);
-      });
-
-      it("complies with V3: sourceBook matches the parent book slug", () => {
-        if (!frontmatter) return;
-        if (frontmatter.sourceBook !== undefined) {
-          expect(frontmatter.sourceBook).toBe(bookSlug);
-        }
-      });
-
-      const inferred = inferFromPath(pathParts.slice(1).join("/"));
-      if (inferred.type === "sphere") {
-        it("complies with V19: sphere icon has a raster asset or vector symbol", () => {
-          // Parse within this test so filtered runs do not depend on the YAML test.
-          const { icon } = parseYaml(yamlStr);
-          const expectedSymbolId = `si-${icon.replaceAll("_", "-")}`;
-          if (!symbolIds.has(expectedSymbolId)) {
-            expect.fail(
-              `Sphere icon "${icon}" resolved as "${expectedSymbolId}" has no raster asset or vector symbol`,
-            );
-          }
-        });
-      }
-    });
-  }
+  it("complies with V19: every sphere icon has a raster asset or vector symbol", () => {
+    expectNoViolations(
+      collectSphereIconViolations(auditCache.markdownFiles, symbolIds),
+      "Missing sphere icon asset or symbol",
+    );
+  });
 });
 
 describe("Feat entry schema: optional summary field", () => {
@@ -197,13 +336,6 @@ describe("Feat entry schema: optional summary field", () => {
   });
 });
 
-function extractNormalizedBody(filePath: string): string {
-  const content = fs.readFileSync(filePath, "utf8");
-  const match = content.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
-  const body = match ? content.slice(match[0].length) : content;
-  return body.replace(/\s+/g, " ").trim().toLowerCase();
-}
-
 function isArticleOrTalentPath(relativePath: string): boolean {
   return (
     relativePath.includes(`${path.sep}articles${path.sep}`) ||
@@ -212,49 +344,45 @@ function isArticleOrTalentPath(relativePath: string): boolean {
 }
 
 function recordAuditedBody(
-  relativePath: string,
-  filePath: string,
+  file: AuditedMarkdownFile,
   articlesBySystem: Map<string, string[]>,
   talents: Array<{ system: string; path: string; body: string }>,
 ): void {
-  const inferred = inferFromPath(
-    relativePath.split(path.sep).slice(1).join("/"),
-  );
-  const body = extractNormalizedBody(filePath);
+  const body = file.body.replace(/\s+/g, " ").trim().toLowerCase();
   if (body.length < 150) return;
 
-  const system = inferred.system ?? "shared";
-  if (inferred.type === "article") {
+  const system = file.inferred.system ?? "shared";
+  if (file.inferred.type === "article") {
     // Community example-build character sheets intentionally reprint
     // Special Abilities text verbatim for statblock reference.
-    if (classifyArticleTopic(inferred.id ?? "") === "example-builds") return;
+    if (classifyArticleTopic(file.inferred.id ?? "") === "example-builds")
+      return;
     const list = articlesBySystem.get(system) ?? [];
     list.push(body);
     articlesBySystem.set(system, list);
     return;
   }
-  if (inferred.type === "talent") {
-    talents.push({ system, path: relativePath, body });
+  if (file.inferred.type === "talent") {
+    talents.push({ system, path: file.relativePath, body });
   }
 }
 
-function collectArticleAndTalentBodies(contentDir: string) {
+function collectArticleAndTalentBodies(files: AuditedMarkdownFile[]) {
   const articlesBySystem = new Map<string, string[]>();
   const talents: Array<{ system: string; path: string; body: string }> = [];
 
-  for (const filePath of getFilesRecursively(contentDir)) {
-    const relativePath = path.relative(contentDir, filePath);
-    if (!isArticleOrTalentPath(relativePath)) continue;
-    recordAuditedBody(relativePath, filePath, articlesBySystem, talents);
+  for (const file of files) {
+    if (!isArticleOrTalentPath(file.relativePath)) continue;
+    recordAuditedBody(file, articlesBySystem, talents);
   }
   return { articlesBySystem, talents };
 }
 
 describe("Issue #22: no talent body duplicates an article section", () => {
   it("prevents exact normalized body duplication between talent and article entries", () => {
-    const contentDir = path.resolve(__dirname, "../../src/content");
-    const { articlesBySystem, talents } =
-      collectArticleAndTalentBodies(contentDir);
+    const { articlesBySystem, talents } = collectArticleAndTalentBodies(
+      auditCache.markdownFiles,
+    );
 
     const haystacks = new Map(
       [...articlesBySystem.entries()].map(([system, bodies]) => [
@@ -274,8 +402,6 @@ describe("Issue #22: no talent body duplicates an article section", () => {
 });
 
 describe("Issue #41: non-talent rules prose and companion archetypes stay out of talents/", () => {
-  const contentDir = path.resolve(__dirname, "../../src/content");
-
   it("does not expose companion archetypes, advice prose, or morality subsections as talent files", () => {
     const disallowedTalentIds = new Set([
       "distinct-kin",
@@ -298,14 +424,13 @@ describe("Issue #41: non-talent rules prose and companion archetypes stay out of
       "fervent-spell",
     ]);
 
-    const found = getFilesRecursively(contentDir).filter((filePath) => {
-      const rel = path.relative(contentDir, filePath);
-      const inferred = inferFromPath(rel.split(path.sep).slice(1).join("/"));
-      return (
-        inferred.type === "talent" &&
-        disallowedTalentIds.has(path.basename(filePath, ".md"))
-      );
-    });
+    const found = auditCache.markdownFiles
+      .filter(
+        (file) =>
+          file.inferred.type === "talent" &&
+          disallowedTalentIds.has(file.fileSlug),
+      )
+      .map((file) => file.filePath);
 
     expect(found).toEqual([]);
   });

@@ -1,5 +1,12 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
+
+const workflowsDir = fileURLToPath(
+  new URL("../../.github/workflows/", import.meta.url),
+);
 
 const lighthouseConfig = JSON.parse(
   readFileSync(new URL("../../lighthouserc.json", import.meta.url), "utf8"),
@@ -15,14 +22,13 @@ const lighthouseConfig = JSON.parse(
     };
   };
 };
-const testWorkflow = readFileSync(
-  new URL("../../.github/workflows/test.yml", import.meta.url),
-  "utf8",
-);
 const deployWorkflow = readFileSync(
   new URL("../../.github/workflows/deploy.yml", import.meta.url),
   "utf8",
 );
+const deployWorkflowParsed = parse(deployWorkflow) as {
+  jobs: Record<string, { steps?: Array<Record<string, any>> }>;
+};
 const tabbedContent = readFileSync(
   new URL("../../src/components/TabbedContent.astro", import.meta.url),
   "utf8",
@@ -71,14 +77,24 @@ describe("Lighthouse CI deployment-path configuration", () => {
   it("uses the real Preview server without rewriting the build tree", () => {
     expect(deployWorkflow).toContain("bun run preview -- --host 127.0.0.1");
     expect(deployWorkflow).not.toContain("ln -sfn . dist/spheres-wiki");
-    expect(testWorkflow).not.toContain("lhci autorun");
+    expect(existsSync(path.join(workflowsDir, "test.yml"))).toBe(false);
   });
 
   it("makes full CI builds independent of shallow PR checkouts", () => {
-    expect(deployWorkflow).toContain("fetch-depth: 0");
-    expect(deployWorkflow).toContain(
-      `FALLOW_AUDIT_BASE=origin/\${GITHUB_BASE_REF:-main}`,
+    const checkSteps = deployWorkflowParsed.jobs.checks.steps ?? [];
+    const checkout = checkSteps.find(
+      (step) => step.uses === "actions/checkout@v5",
     );
+    expect(checkout?.with?.["fetch-depth"]).toBe(0);
+    expect(
+      checkSteps.some(
+        (step) =>
+          typeof step.run === "string" &&
+          step.run.includes(
+            `FALLOW_AUDIT_BASE=origin/\${GITHUB_BASE_REF:-main}`,
+          ),
+      ),
+    ).toBe(true);
   });
 
   it("keeps large casting-tradition payloads behind base-path routes", () => {
