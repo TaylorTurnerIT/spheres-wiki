@@ -52,7 +52,10 @@ const STAGED_SYSTEMS = new Set([
 ]);
 
 function resolveArchiveDir(explicitDir) {
-  if (explicitDir) return path.resolve(explicitDir);
+  if (explicitDir) {
+    const resolved = path.resolve(explicitDir);
+    return fs.existsSync(resolved) ? resolved : null;
+  }
   for (const candidate of ARCHIVE_CANDIDATES) {
     if (fs.existsSync(candidate)) return candidate;
   }
@@ -129,11 +132,16 @@ function createEntryReader(rootDir) {
   };
 }
 
+function compareCodePoint(a, b) {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
 function compareRecords(a, b) {
   return (
-    a.page.localeCompare(b.page) ||
-    a.id.localeCompare(b.id) ||
-    a.name.localeCompare(b.name)
+    compareCodePoint(a.page, b.page) ||
+    compareCodePoint(a.id, b.id) ||
+    compareCodePoint(a.name, b.name)
   );
 }
 

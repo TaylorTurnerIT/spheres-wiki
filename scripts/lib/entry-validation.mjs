@@ -6,6 +6,8 @@ import { parse as parseYaml } from "yaml";
 import {
   analyzeTokenDiff,
   detectRawMarkupLeaks,
+  NEGATION_TOKEN_RE,
+  NUMBER_TOKEN_RE,
   shortSha256,
   tokenizeRules,
 } from "./entry-validation-diff.mjs";
@@ -516,17 +518,27 @@ function checkMovedMetadata(metaText, fmTokens) {
   const rawTokens = tokenizeRules(metaText);
   const contentTokens = rawTokens.filter((tok) => !META_LABEL_TOKENS.has(tok));
   if (contentTokens.length === 0) {
-    return { ok: true, missingNumbers: [], missingSamples: [] };
+    return {
+      ok: true,
+      exact: true,
+      missingNumbers: [],
+      missingNegations: [],
+      missingSamples: [],
+    };
   }
   const fmSet = new Set(fmTokens);
   const missing = contentTokens.filter((tok) => !fmSet.has(tok));
-  const missingNumbers = missing.filter((tok) =>
-    /^(?:[+-]?\d+(?:d\d+|st|nd|rd|th)?)$/.test(tok),
-  );
+  const missingNumbers = missing.filter((tok) => NUMBER_TOKEN_RE.test(tok));
+  const missingNegations = missing.filter((tok) => NEGATION_TOKEN_RE.test(tok));
   const recall = (contentTokens.length - missing.length) / contentTokens.length;
   return {
-    ok: recall >= RECALL_THRESHOLD && missingNumbers.length === 0,
+    ok:
+      recall >= RECALL_THRESHOLD &&
+      missingNumbers.length === 0 &&
+      missingNegations.length === 0,
+    exact: missing.length === 0,
     missingNumbers: missingNumbers.map((num) => `meta:-${num}`),
+    missingNegations: missingNegations.map((neg) => `meta:-${neg}`),
     missingSamples:
       missing.length > 0 ? [`meta: ${missing.slice(0, 8).join(" ")}`] : [],
   };
@@ -546,6 +558,7 @@ function hasRuleMismatch({
   leaks,
   metaOk,
   changedNumbers,
+  changedNegations,
   diff,
   checkPrecision,
 }) {
@@ -553,7 +566,7 @@ function hasRuleMismatch({
     leaks.length > 0 ||
     !metaOk ||
     changedNumbers.length > 0 ||
-    diff.changedNegations.length > 0 ||
+    changedNegations.length > 0 ||
     diff.recall < RECALL_THRESHOLD ||
     hasBadPrecision(diff, checkPrecision)
   );
@@ -562,6 +575,7 @@ function hasRuleMismatch({
 function resolveVerdict(opts) {
   if (hasRuleMismatch(opts)) return "mismatch";
   const perfect =
+    opts.metaExact &&
     opts.diff.recall === 1 &&
     (!opts.checkPrecision || opts.diff.precision === 1);
   if (!perfect) return "minor-drift";
@@ -583,12 +597,24 @@ function evaluateAgainstSlice(opts) {
   });
   const metaCheck = usedMetadataSplit
     ? checkMovedMetadata(metaText, fmTokens)
-    : { ok: true, missingNumbers: [], missingSamples: [] };
+    : {
+        ok: true,
+        exact: true,
+        missingNumbers: [],
+        missingNegations: [],
+        missingSamples: [],
+      };
   const changedNumbers = [...diff.changedNumbers, ...metaCheck.missingNumbers];
+  const changedNegations = [
+    ...diff.changedNegations,
+    ...metaCheck.missingNegations,
+  ];
   const verdict = resolveVerdict({
     leaks,
     metaOk: metaCheck.ok,
+    metaExact: metaCheck.exact,
     changedNumbers,
+    changedNegations,
     diff,
     checkPrecision,
     usedMetadataSplit,
@@ -606,7 +632,7 @@ function evaluateAgainstSlice(opts) {
     missingWords: diff.missingWords,
     extraWords: checkPrecision ? diff.extraWords : null,
     changedNumbers,
-    changedNegations: diff.changedNegations,
+    changedNegations,
     missingSamples: [...diff.missingSamples, ...metaCheck.missingSamples].slice(
       0,
       3,
@@ -634,6 +660,20 @@ function compareCandidates(a, b) {
 
 // ─── Source page chrome & block expansion ─────────────────────────────────────
 
+function hasMatchingModuleClose(lines, startIndex) {
+  for (let j = startIndex + 1; j < lines.length; j++) {
+    if (/\[\[\/module\]\]/i.test(lines[j])) return true;
+    if (/^\s*\[\[module\b/i.test(lines[j])) return false;
+  }
+  return false;
+}
+
+function isSingleLineModule(line, lines, index) {
+  if (/\[\[\/module\]\]/i.test(line)) return true;
+  if (/^\s*\[\[module(?:\b[^\]]*\/)?\]\]\s*$/i.test(line)) return true;
+  return !hasMatchingModuleClose(lines, index);
+}
+
 function stripModuleLines(lines) {
   const out = [];
   let inModule = false;
@@ -641,7 +681,7 @@ function stripModuleLines(lines) {
     const line = lines[i];
     if (i < 3 && /^(?:title|parent):/i.test(line)) continue;
     if (/^\s*\[\[module\b/i.test(line)) {
-      inModule = !/\[\[\/module\]\]/i.test(line);
+      inModule = !isSingleLineModule(line, lines, i);
       continue;
     }
     if (inModule) {

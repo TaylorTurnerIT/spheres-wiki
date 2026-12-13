@@ -8,9 +8,9 @@ const MAX_MYERS_EDITS = 300;
 const ANCHOR_GRAM = 4;
 const MAX_SAMPLES = 3;
 
-const NUMBER_TOKEN_RE =
-  /^(?:[+-]?\d+(?:d\d+|st|nd|rd|th)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twice|half)$/;
-const NEGATION_TOKEN_RE =
+export const NUMBER_TOKEN_RE =
+  /^(?:[+-]?\d+(?:d\d+|st|nd|rd|th)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|first|second|third|once|twice|thrice|half)$/;
+export const NEGATION_TOKEN_RE =
   /^(?:not|no|cannot|cant|never|without|unless|except|only|instead|neither|nor)$/;
 
 const CLEAN_RULES = [
@@ -223,14 +223,20 @@ function diffTokens(sourceTokens, targetTokens) {
     sourceTokens.length === targetTokens.length &&
     sourceTokens.every((t, i) => t === targetTokens[i])
   ) {
-    return sourceTokens.length > 0
-      ? [{ kind: "equal", tokens: sourceTokens }]
-      : [];
+    return {
+      hunks:
+        sourceTokens.length > 0
+          ? [{ kind: "equal", tokens: sourceTokens }]
+          : [],
+      isFallback: false,
+    };
   }
-  return (
-    myersDiff(sourceTokens, targetTokens) ??
-    fallbackGramDiff(sourceTokens, targetTokens)
-  );
+  const exact = myersDiff(sourceTokens, targetTokens);
+  if (exact) return { hunks: exact, isFallback: false };
+  return {
+    hunks: fallbackGramDiff(sourceTokens, targetTokens),
+    isFallback: true,
+  };
 }
 
 // ─── Diff analysis ────────────────────────────────────────────────────────────
@@ -293,7 +299,7 @@ export function analyzeTokenDiff(
   targetTokens,
   { ignoreEdgeExtra = false } = {},
 ) {
-  const hunks = diffTokens(sourceTokens, targetTokens);
+  const { hunks, isFallback } = diffTokens(sourceTokens, targetTokens);
   const state = {
     matched: 0,
     missingWords: 0,
@@ -320,7 +326,8 @@ export function analyzeTokenDiff(
       i++;
       continue;
     }
-    const isEdge = ignoreEdgeExtra && (i === 0 || i === hunks.length - 1);
+    const isEdge =
+      ignoreEdgeExtra && !isFallback && (i === 0 || i === hunks.length - 1);
     recordHunk(state, hunk, hunk.kind === "ins" && isEdge);
   }
 
@@ -333,7 +340,8 @@ export function analyzeTokenDiff(
     missingWords: state.missingWords,
     extraWords: state.extraWords,
     recall: sourceCount > 0 ? round4(state.matched / sourceCount) : 1,
-    precision: targetCount > 0 ? round4(state.matched / targetCount) : 1,
+    precision:
+      targetCount > 0 ? Math.min(1, round4(state.matched / targetCount)) : 1,
     missingSamples: state.missingSamples,
     extraSamples: state.extraSamples,
     changedNumbers: [...new Set(state.changedNumbers)].slice(0, 8),
