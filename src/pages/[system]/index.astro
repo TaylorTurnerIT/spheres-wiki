@@ -13,8 +13,8 @@ import {
   compactProvenance,
 } from '@/lib/contentPreferences';
 import {
-  countSystemEntriesByBook,
   selectSystemCollageBooks,
+  summarizeSystemEntriesByBook,
 } from '@/lib/systemBookCovers';
 import { editionLinks, getSystemPaths, resolveSystem } from '@/lib/systems';
 import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
@@ -38,8 +38,19 @@ export async function getStaticPaths() {
     talentMap,
     featMap,
     articleMap,
+    magicItemMap,
     bookMetaMap,
   } = await resolveEntries();
+
+  const bookStats = summarizeSystemEntriesByBook({
+    sphereMap,
+    classMap,
+    archetypeMap,
+    talentMap,
+    featMap,
+    articleMap,
+    magicItemMap,
+  });
 
   const paths = [];
 
@@ -57,19 +68,11 @@ export async function getStaticPaths() {
       .filter((c) => c.system === system && isPrestigeClass(c))
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    const systemEntryCounts = countSystemEntriesByBook(system, {
-      sphereMap,
-      classMap,
-      archetypeMap,
-      talentMap,
-      featMap,
-      articleMap,
-    });
     const collageBooks = selectSystemCollageBooks(
       system,
       sysCfg.coreBook,
       bookMetaMap,
-      systemEntryCounts,
+      bookStats,
       10,
     );
 

@@ -121,7 +121,7 @@ const covers = coverResults.filter(
     aspect-ratio: 3 / 3.9;
     object-fit: cover;
     border-radius: 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+    box-shadow: var(--shadow-floating);
     border: 1px solid color-mix(in srgb, var(--clr-text) 14%, transparent);
   }
 
@@ -132,9 +132,9 @@ const covers = coverResults.filter(
       linear-gradient(
         95deg,
         var(--clr-surface) 0%,
-        color-mix(in srgb, var(--clr-surface) 97%, transparent) 43%,
-        color-mix(in srgb, var(--clr-surface) 78%, transparent) 63%,
-        color-mix(in srgb, var(--clr-surface) 22%, transparent) 100%
+        color-mix(in srgb, var(--clr-surface) 98%, transparent) 48%,
+        color-mix(in srgb, var(--clr-surface) 88%, transparent) 62%,
+        color-mix(in srgb, var(--clr-surface) 26%, transparent) 100%
       ),
       linear-gradient(
         180deg,
@@ -187,15 +187,19 @@ const covers = coverResults.filter(
     }
 
     .system-collage-mosaic {
-      inset: -12px -12px -12px 0;
+      inset: -16px -12px -16px 0;
       opacity: 0.42;
+    }
+
+    .system-collage-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .system-collage-scrim {
       background: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--clr-surface) 90%, transparent) 0%,
-        color-mix(in srgb, var(--clr-surface) 82%, transparent) 100%
+        color-mix(in srgb, var(--clr-surface) 92%, transparent) 0%,
+        color-mix(in srgb, var(--clr-surface) 86%, transparent) 100%
       );
     }
   }
