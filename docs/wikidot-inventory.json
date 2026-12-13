@@ -16,21 +16,21 @@
     "archive_pages_total": 1864,
     "audited_pages_total": 760,
     "out_of_scope_sibling_prescan_total": 1104,
-    "repo_content_files_total": 17573,
+    "repo_content_files_total": 17574,
     "audit_method": "Deterministic reconciliation of all 1,864 archived Wikidot pages and 20,067 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then a dropped-paragraph check."
   },
   "summary": {
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 40,
-      "ported": 669
+      "partial": 24,
+      "ported": 685
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 40,
-      "ported": 669
+      "partial": 24,
+      "ported": 685
     },
     "pages_by_system": {
       "champions": 136,
@@ -49,8 +49,8 @@
       },
       "guile": {
         "out-of-scope": 1,
-        "partial": 6,
-        "ported": 69
+        "partial": 2,
+        "ported": 73
       },
       "meta": {
         "meta": 31
@@ -58,8 +58,8 @@
       "might": {
         "meta": 1,
         "out-of-scope": 1,
-        "partial": 11,
-        "ported": 124
+        "partial": 5,
+        "ported": 130
       },
       "multi": {
         "partial": 1,
@@ -73,8 +73,8 @@
       },
       "power": {
         "meta": 1,
-        "partial": 18,
-        "ported": 286
+        "partial": 12,
+        "ported": 292
       }
     },
     "pages_by_system_category": {
@@ -226,8 +226,8 @@
         "ported": 42
       },
       "sphere": {
-        "partial": 21,
-        "ported": 54
+        "partial": 5,
+        "ported": 70
       },
       "templates": {
         "ported": 1
@@ -238,11 +238,11 @@
     },
     "items_total": 20067,
     "items_by_status": {
-      "missing": 30,
-      "out-of-scope": 472,
-      "partial": 46,
-      "ported": 19513,
-      "unverified": 6
+      "missing": 13,
+      "out-of-scope": 471,
+      "partial": 30,
+      "ported": 19549,
+      "unverified": 4
     },
     "items_by_system_status": {
       "champions": {
@@ -251,17 +251,16 @@
         "ported": 2397
       },
       "guile": {
-        "missing": 6,
         "out-of-scope": 39,
-        "partial": 4,
-        "ported": 2749
+        "partial": 2,
+        "ported": 2757
       },
       "might": {
         "missing": 3,
-        "out-of-scope": 93,
-        "partial": 10,
-        "ported": 3856,
-        "unverified": 3
+        "out-of-scope": 92,
+        "partial": 3,
+        "ported": 3866,
+        "unverified": 1
       },
       "multi": {
         "missing": 5,
@@ -275,10 +274,10 @@
         "ported": 246
       },
       "power": {
-        "missing": 15,
+        "missing": 4,
         "out-of-scope": 1,
-        "partial": 29,
-        "ported": 7905,
+        "partial": 22,
+        "ported": 7923,
         "unverified": 2
       }
     },
@@ -361,16 +360,14 @@
         "ported": 332
       },
       "rule": {
-        "missing": 18,
-        "out-of-scope": 4,
-        "partial": 8,
-        "ported": 695,
-        "unverified": 5
+        "missing": 1,
+        "out-of-scope": 3,
+        "ported": 722,
+        "unverified": 4
       },
       "sphere": {
-        "partial": 2,
-        "ported": 67,
-        "unverified": 1
+        "partial": 1,
+        "ported": 69
       },
       "sphere-package": {
         "ported": 35
@@ -378,8 +375,8 @@
       "talent": {
         "missing": 1,
         "out-of-scope": 1,
-        "partial": 15,
-        "ported": 4051
+        "partial": 8,
+        "ported": 4058
       },
       "technique": {
         "ported": 9
@@ -407,7 +404,7 @@
       "might": 2828,
       "neutral": 2,
       "pf1e": 69,
-      "power": 9995
+      "power": 9996
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -463,44 +460,6 @@
   "actionable_queues": {
     "p0_core_sphere_parity_gaps": [
       {
-        "slug": "artifice",
-        "title": "Artifice",
-        "system": "guile",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "arcforge-players-compendium",
-          "barons-secluded-library",
-          "diamond-spheres-invention-and-ingenuity",
-          "legends-of-the-spheres",
-          "spheres-of-guile"
-        ],
-        "items_total": 92,
-        "items_ported": 83,
-        "items_partial": 0,
-        "items_missing": 3,
-        "notes": "Reconciled against src/content/: 83/86 extracted item(s) ported (3 missing)."
-      },
-      {
-        "slug": "herbalism",
-        "title": "Herbalism",
-        "system": "guile",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "diamond-spheres-erudition-and-esoterica",
-          "diamond-spheres-invention-and-ingenuity",
-          "spheres-of-guile"
-        ],
-        "items_total": 67,
-        "items_ported": 62,
-        "items_partial": 1,
-        "items_missing": 2,
-        "notes": "Reconciled against src/content/: 62/65 extracted item(s) ported (2 missing, 1 partial)."
-      },
-      {
         "slug": "alchemy",
         "title": "Alchemy",
         "system": "might",
@@ -527,60 +486,10 @@
           "The Youxia's Handbook"
         ],
         "items_total": 107,
-        "items_ported": 99,
+        "items_ported": 100,
         "items_partial": 2,
         "items_missing": 0,
-        "notes": "Reconciled against src/content/: 99/101 extracted item(s) ported (0 missing, 2 partial)."
-      },
-      {
-        "slug": "boxing",
-        "title": "Boxing",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Catgirl Handbook",
-          "Jester's Handbook",
-          "Lost Champions: Mountebank",
-          "Lost Champions: Necros",
-          "Spheres Apocrypha: Martial Talents: Ranged",
-          "Spheres Apocrypha: Pugilists",
-          "Spheres of Might",
-          "Spheres of Power: Expanded Options 3",
-          "The Youxia's Handbook"
-        ],
-        "items_total": 44,
-        "items_ported": 43,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 43/44 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "brute",
-        "title": "Brute",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Baron's Uncanny Gateway",
-          "Beast Tamer's Handbook",
-          "Diamond Spheres: Invention & Ingenuity",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Expanded Spheres: Weaves of War",
-          "Jester's Handbook",
-          "Spheres Apocrypha: Armor Talents 2",
-          "Spheres Apocrypha: Tandem Talents",
-          "Spheres of Might",
-          "Spheres of Power: Expanded Options 3",
-          "The Youxia's Handbook"
-        ],
-        "items_total": 48,
-        "items_ported": 47,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 47/48 extracted item(s) ported (0 missing, 1 partial)."
+        "notes": "Reconciled against src/content/: 100/102 extracted item(s) ported (0 missing, 2 partial)."
       },
       {
         "slug": "creation",
@@ -602,62 +511,10 @@
           "Wild Magic"
         ],
         "items_total": 81,
-        "items_ported": 79,
-        "items_partial": 2,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 79/81 extracted item(s) ported (0 missing, 2 partial)."
-      },
-      {
-        "slug": "dark",
-        "title": "Dark",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Baron’s Imposing Mausoleum",
-          "Blood and Portents",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Jester's Handbook",
-          "Realmwalker's Handbook",
-          "Ultimate Spheres of Power",
-          "Wild Magic"
-        ],
-        "items_total": 94,
-        "items_ported": 91,
-        "items_partial": 3,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 91/94 extracted item(s) ported (0 missing, 3 partial)."
-      },
-      {
-        "slug": "death",
-        "title": "Death",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Arcforge Players Compendium",
-          "Baron's Secluded Library",
-          "Baron’s Imposing Mausoleum",
-          "Blood and Portents",
-          "Card Casting 2: Counters and Control",
-          "Gravecaller's Handbook",
-          "Jester's Handbook",
-          "Spheres Apocrypha: Debilitating Talents 2",
-          "Spheres of Power: Expanded Options 3",
-          "The Alienist's Handbook",
-          "The Archmagi's Handbook",
-          "The Cataclysm Handbook",
-          "The Diabolist's Handbook",
-          "Ultimate Spheres of Power",
-          "Wild Magic"
-        ],
-        "items_total": 124,
-        "items_ported": 123,
+        "items_ported": 80,
         "items_partial": 1,
         "items_missing": 0,
-        "notes": "Reconciled against src/content/: 123/124 extracted item(s) ported (0 missing, 1 partial)."
+        "notes": "Reconciled against src/content/: 80/81 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "divination",
@@ -692,58 +549,6 @@
         "notes": "Reconciled against src/content/: 94/95 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
-        "slug": "duelist",
-        "title": "Duelist",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Arcforge Players Compendium",
-          "Baron's Otherworldly Citadel",
-          "Baron’s Glorious Arena",
-          "Beast Tamer's Handbook",
-          "Blood and Portents",
-          "Crimson Dancer's Handbook",
-          "Jester's Handbook",
-          "Spheres Apocrypha: Pugilists",
-          "Spheres Apocrypha: Tandem Talents",
-          "Spheres of Might",
-          "The Alienist's Handbook",
-          "The Youxia's Handbook"
-        ],
-        "items_total": 51,
-        "items_ported": 50,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 50/51 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "enhancement",
-        "title": "Enhancement",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Baron's Secluded Library",
-          "Baron's Uncanny Gateway",
-          "Card Casting 3: Volatile Variance",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Gravecaller's Handbook",
-          "Jester's Handbook",
-          "The Alienist's Handbook",
-          "The Archmagi's Handbook",
-          "Ultimate Spheres of Power",
-          "Wild Magic"
-        ],
-        "items_total": 111,
-        "items_ported": 101,
-        "items_partial": 0,
-        "items_missing": 10,
-        "notes": "Reconciled against src/content/: 101/111 extracted item(s) ported (10 missing)."
-      },
-      {
         "slug": "faction",
         "title": "Faction",
         "system": "guile",
@@ -762,192 +567,6 @@
         "items_partial": 1,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 63/64 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "fate",
-        "title": "Fate",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Arcforge Players Compendium",
-          "Baron's Secluded Library",
-          "Baron's Uncanny Gateway",
-          "Blood and Portents",
-          "Card Casting 2: Counters and Control",
-          "Card Casting 3: Volatile Variance",
-          "Catgirl Handbook",
-          "Diamond Spheres: Erudition & Esoterica",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Expanded Spheres: Weaves of War",
-          "Gravecaller's Handbook",
-          "Jester's Handbook",
-          "Spheres Apocrypha: Debilitating Talents 2",
-          "The Diabolist's Handbook",
-          "Ultimate Spheres of Power",
-          "Wild Magic"
-        ],
-        "items_total": 117,
-        "items_ported": 116,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Reconciled against src/content/: 116/117 extracted item(s) ported (1 missing)."
-      },
-      {
-        "slug": "investigation",
-        "title": "Investigation",
-        "system": "guile",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "barons-glorious-arena",
-          "diamond-spheres-erudition-and-esoterica",
-          "legends-of-the-spheres",
-          "spheres-of-guile"
-        ],
-        "items_total": 65,
-        "items_ported": 60,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 60/61 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "lancer",
-        "title": "Lancer",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "alienists-handbook",
-          "expanded-options-3",
-          "jesters-handbook",
-          "spheres-of-might",
-          "youxia-handbook"
-        ],
-        "items_total": 30,
-        "items_ported": 28,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 28/29 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "leadership",
-        "title": "Leadership",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "alienists-handbook",
-          "barons-imposing-mausoleum",
-          "generals-handbook",
-          "jesters-handbook",
-          "spheres-apocrypha-cohorts-and-companions",
-          "youxia-handbook"
-        ],
-        "items_total": 67,
-        "items_ported": 61,
-        "items_partial": 2,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 61/63 extracted item(s) ported (0 missing, 2 partial)."
-      },
-      {
-        "slug": "light",
-        "title": "Light",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Crimson Dancer's Handbook",
-          "Gravecaller's Handbook",
-          "Jester's Handbook",
-          "Realmwalker's Handbook",
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 89,
-        "items_ported": 88,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 88/89 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "mana",
-        "title": "Mana",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Arcforge Players Compendium",
-          "Baron's Imposing Mausoleum",
-          "Baron's Secluded Library",
-          "Card Casting 2: Counters and Control",
-          "Crimson Dancer's Handbook",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Expanded Spheres: Weaves of War",
-          "Jester's Handbook",
-          "The Alienist's Handbook",
-          "The Archmagi's Handbook",
-          "The Diabolist's Handbook",
-          "The Initiate's Handbook",
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 116,
-        "items_ported": 115,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 115/116 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "vocation",
-        "title": "Vocation",
-        "system": "guile",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "arcforge-players-compendium",
-          "barons-imposing-mausoleum",
-          "diamond-spheres-harmony-and-discord",
-          "diamond-spheres-hustle-and-bustle",
-          "spheres-of-guile"
-        ],
-        "items_total": 138,
-        "items_ported": 137,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Reconciled against src/content/: 137/138 extracted item(s) ported (1 missing)."
-      },
-      {
-        "slug": "warleader-sphere",
-        "title": "Warleader",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "arcforge-players-compendium",
-          "barons-imposing-mausoleum",
-          "conquerors-handbook",
-          "highlanders-handbook",
-          "jesters-handbook",
-          "legends-of-the-spheres",
-          "spheres-apocrypha-debilitating-talents",
-          "spheres-apocrypha-debilitating-talents-2",
-          "spheres-apocrypha-racial-martial-talents",
-          "spheres-of-might",
-          "the-warden",
-          "youxia-handbook"
-        ],
-        "items_total": 59,
-        "items_ported": 57,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 57/59 extracted item(s) ported (0 missing, 1 partial, 1 unverified)."
       }
     ],
     "p0_power_core_classes_and_feature_collisions": [
@@ -10055,7 +9674,7 @@
         "src/content/spheres-apocrypha-alchemical-poisons/might/spheres/alchemy/talents/witch-doctor-s-curse.md",
         "src/content/highlanders-handbook/might/spheres/alchemy/talents/witchbane.md"
       ],
-      "notes": "Reconciled against src/content/: 99/101 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 100/102 extracted item(s) ported (0 missing, 2 partial).",
       "items": [
         {
           "name": "Alchemy",
@@ -10978,10 +10597,10 @@
           "kind": "rule",
           "section": "Legendary Talents",
           "source_book": "Inventors Handbook 2",
-          "status": "out-of-scope",
-          "repo_path": null,
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/alchemy.md",
           "matched_path": "src/content/spheres-of-might/might/spheres/alchemy.md",
-          "excluded_status": "missing"
+          "evidence": "source-text"
         },
         {
           "name": "Doctor (Scholar)",
@@ -21619,7 +21238,7 @@
         "legends-of-the-spheres",
         "spheres-of-guile"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-guile/guile/spheres/artifice.md",
@@ -21709,7 +21328,7 @@
         "src/content/spheres-of-guile/guile/spheres/artifice/talents/wondrous-project.md",
         "src/content/diamond-spheres-invention-and-ingenuity/guile/spheres/artifice/talents/writer.md"
       ],
-      "notes": "Reconciled against src/content/: 83/86 extracted item(s) ported (3 missing).",
+      "notes": "Reconciled against src/content/: 86/86 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Artifice",
@@ -21793,9 +21412,10 @@
           "kind": "rule",
           "section": "Artifice Talent Types",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/artifice.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/artifice.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/artifice.md",
+          "evidence": "source-text"
         },
         {
           "name": "Function",
@@ -21803,9 +21423,10 @@
           "kind": "rule",
           "section": "Artifice Talent Types",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/artifice.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/artifice.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/artifice.md",
+          "evidence": "source-text"
         },
         {
           "name": "Gear",
@@ -21813,9 +21434,10 @@
           "kind": "rule",
           "section": "Artifice Talent Types",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/artifice.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/artifice.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/artifice.md",
+          "evidence": "source-text"
         },
         {
           "name": "Artificer's Eye",
@@ -27850,7 +27472,7 @@
         "src/content/spheres-of-might/might/spheres/beastmastery/talents/wild-rider.md",
         "src/content/spheres-of-might/might/spheres/beastmastery/talents/wild-speaker.md"
       ],
-      "notes": "Reconciled against src/content/: 60/61 extracted item(s) ported (0 missing, 1 unverified).",
+      "notes": "Reconciled against src/content/: 61/61 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Beastmastery",
@@ -28466,10 +28088,10 @@
           "kind": "rule",
           "section": "Overview",
           "source_book": "Spheres of Might",
-          "status": "unverified",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-might/might/spheres/beastmastery.md",
           "matched_path": "src/content/spheres-of-might/might/spheres/beastmastery.md",
-          "unmatched_paragraphs": 4
+          "evidence": "page-text"
         }
       ],
       "shard": "03_might_spheres_a_f",
@@ -33922,7 +33544,7 @@
         "Spheres of Power: Expanded Options 3",
         "The Youxia's Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-might/might/spheres/boxing.md",
@@ -33969,7 +33591,7 @@
         "src/content/catgirl-handbook/might/spheres/boxing/talents/wiggling-kitten-lunging-lion.md",
         "src/content/expanded-options-3/might/spheres/boxing/talents/winding-blow.md"
       ],
-      "notes": "Reconciled against src/content/: 43/44 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 44/44 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Boxing",
@@ -33986,10 +33608,8 @@
           "kind": "talent",
           "section": "Overview",
           "source_book": "Spheres of Might",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-might/might/spheres/boxing/talents/counter-punch.md",
-          "matched_path": "src/content/spheres-of-might/might/spheres/boxing/talents/counter-punch.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/boxing/talents/counter-punch.md"
         },
         {
           "name": "Unarmed Combatants",
@@ -35057,7 +34677,7 @@
         "Spheres of Power: Expanded Options 3",
         "The Youxia's Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-might/might/spheres/brute.md",
@@ -35108,7 +34728,7 @@
         "src/content/spheres-of-might/might/spheres/brute/talents/unstoppable.md",
         "src/content/spheres-of-might/might/articles/using-spheres-of-might.md"
       ],
-      "notes": "Reconciled against src/content/: 47/48 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 48/48 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Brute",
@@ -35125,10 +34745,8 @@
           "kind": "talent",
           "section": "Overview",
           "source_book": "Spheres of Might",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-might/might/spheres/brute/talents/shove.md",
-          "matched_path": "src/content/spheres-of-might/might/spheres/brute/talents/shove.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/brute/talents/shove.md"
         },
         {
           "name": "Unarmed Combatants",
@@ -55645,7 +55263,7 @@
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-creation.md",
         "src/content/ultimate-spheres-of-power/power/feats/creation/wondrous-wardrobe.md"
       ],
-      "notes": "Reconciled against src/content/: 79/81 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 80/81 extracted item(s) ported (0 missing, 1 partial).",
       "items": [
         {
           "name": "Creation",
@@ -55671,10 +55289,8 @@
           "kind": "talent",
           "section": "Create",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/creation/talents/create.md",
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/creation/talents/create.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/creation/talents/create.md"
         },
         {
           "name": "Destroy",
@@ -58534,7 +58150,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/diamond-polished-spheres-dark-sphere/power/spheres/dark/dark.md",
@@ -58642,7 +58258,7 @@
         "src/content/ultimate-spheres-of-power/power/spheres/dark/talents/wall-of-darkness.md",
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-dark.md"
       ],
-      "notes": "Reconciled against src/content/: 91/94 extracted item(s) ported (0 missing, 3 partial).",
+      "notes": "Reconciled against src/content/: 94/94 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Dark",
@@ -58677,7 +58293,7 @@
           "kind": "rule",
           "section": "Darkness",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/dark/dark.md",
           "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/dark/dark.md",
           "evidence": "source-text"
@@ -58697,8 +58313,8 @@
           "kind": "rule",
           "section": "Meld > Dark Talent Types",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-power/power/spheres/dark/dark.md",
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/dark/dark.md",
           "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/dark/dark.md",
           "evidence": "source-text"
         },
@@ -58708,7 +58324,7 @@
           "kind": "rule",
           "section": "Meld > Dark Talent Types",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/dark/dark.md",
           "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/dark/dark.md",
           "evidence": "source-text"
@@ -60200,7 +59816,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/death/death.md",
@@ -60333,7 +59949,7 @@
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-death.md",
         "src/content/arcforge-players-compendium/power/spheres/death/talents/written-out-of-history.md"
       ],
-      "notes": "Reconciled against src/content/: 123/124 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 124/124 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Death",
@@ -60377,7 +59993,7 @@
           "kind": "rule",
           "section": "Reanimate > Death Talents Types",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/death/death.md",
           "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/death/death.md",
           "evidence": "source-text"
@@ -73304,7 +72920,7 @@
         "The Alienist's Handbook",
         "The Youxia's Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-might/might/spheres/duelist.md",
@@ -73359,7 +72975,7 @@
         "src/content/spheres-apocrypha-pugilists/might/spheres/duelist/talents/whisking-disarm.md",
         "src/content/barons-otherworldly-citadel/might/spheres/duelist/talents/winding-wounds.md"
       ],
-      "notes": "Reconciled against src/content/: 50/51 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 51/51 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Duelist",
@@ -73376,10 +72992,8 @@
           "kind": "talent",
           "section": "Overview",
           "source_book": "Spheres of Might",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-might/might/spheres/duelist/talents/blooded-strike.md",
-          "matched_path": "src/content/spheres-of-might/might/spheres/duelist/talents/blooded-strike.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/duelist/talents/blooded-strike.md"
         },
         {
           "name": "...And Stay Down! [CrimDan]",
@@ -76591,7 +76205,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
@@ -76700,7 +76314,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/war/tribal-mark.md",
         "src/content/card-casting-3-volatile-variance/power/spheres/enhancement/talents/vicious-accuracy.md"
       ],
-      "notes": "Reconciled against src/content/: 101/111 extracted item(s) ported (10 missing).",
+      "notes": "Reconciled against src/content/: 111/111 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Enhancement",
@@ -77590,9 +77204,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Small Animated Object (CR 2)",
@@ -77600,9 +77215,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Medium Animated Object (CR 3)",
@@ -77610,9 +77226,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Large Animated Object (CR 5)",
@@ -77620,9 +77237,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Huge Animated Object (CR 7)",
@@ -77630,9 +77248,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Gargantuan Animated Object (CR 9)",
@@ -77640,9 +77259,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Colossal Animated Object (CR 11)",
@@ -77650,9 +77270,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Colossal+ Animated Object (CR 12)",
@@ -77660,9 +77281,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Colossal++ Animated Object (CR 14)",
@@ -77670,9 +77292,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Colossal+++ Animated Object (CR 16)",
@@ -77680,9 +77303,10 @@
           "kind": "rule",
           "section": "Animated Objects",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "matched_path": "src/content/spheres-of-power/power/spheres/enhancement/enhancement.md",
+          "evidence": "source-text"
         },
         {
           "name": "Construction Points",
@@ -82958,9 +82582,7 @@
           "section": "Retainer Package",
           "source_book": "spheres-of-guile",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction/talents/retainer-statistics.md",
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction.md"
         },
         {
           "name": "Supply Package",
@@ -84848,7 +84470,7 @@
         "Ultimate Spheres of Power",
         "Wild Magic"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/fate/fate.md",
@@ -84973,7 +84595,7 @@
         "src/content/barons-uncanny-gateway/power/feats/fate/wise-to-the-fates.md",
         "src/content/ultimate-spheres-of-power/power/spheres/fate/talents/word.md"
       ],
-      "notes": "Reconciled against src/content/: 116/117 extracted item(s) ported (1 missing).",
+      "notes": "Reconciled against src/content/: 117/117 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Fate",
@@ -85026,9 +84648,10 @@
           "kind": "rule",
           "section": "Word > Fate Talent Types",
           "source_book": "Blood and Portents",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/fate/fate.md"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/fate/fate.md",
+          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/fate/fate.md",
+          "evidence": "source-text"
         },
         {
           "name": "Motifs",
@@ -97008,7 +96631,7 @@
         "diamond-spheres-invention-and-ingenuity",
         "spheres-of-guile"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-guile/guile/spheres/herbalism.md",
@@ -97076,7 +96699,7 @@
         "src/content/diamond-spheres-invention-and-ingenuity/guile/spheres/herbalism/talents/vaporous-concoctions.md",
         "src/content/spheres-of-guile/guile/spheres/herbalism/talents/vitiating-unguent.md"
       ],
-      "notes": "Reconciled against src/content/: 62/65 extracted item(s) ported (2 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 65/65 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Herbalism",
@@ -97151,7 +96774,7 @@
           "kind": "rule",
           "section": "Herbalism Talent Types",
           "source_book": "spheres-of-guile",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md",
           "matched_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md",
           "evidence": "source-text"
@@ -97162,9 +96785,10 @@
           "kind": "rule",
           "section": "Concoction",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md",
+          "evidence": "source-text"
         },
         {
           "name": "Remedy Talents",
@@ -97172,9 +96796,10 @@
           "kind": "rule",
           "section": "Herbalism Talent Types",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/herbalism.md",
+          "evidence": "source-text"
         },
         {
           "name": "Domestic Botany",
@@ -103401,7 +103026,7 @@
         "legends-of-the-spheres",
         "spheres-of-guile"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-guile/guile/spheres/investigation.md",
@@ -103465,7 +103090,7 @@
         "src/content/spheres-of-guile/guile/spheres/investigation/talents/unorthodox-methods.md",
         "src/content/spheres-of-guile/guile/spheres/investigation/talents/vicious-strike.md"
       ],
-      "notes": "Reconciled against src/content/: 60/61 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 61/61 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Investigation",
@@ -103491,10 +103116,8 @@
           "kind": "rule",
           "section": "Analyze (Ex)",
           "source_book": "spheres-of-guile",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-guile/guile/spheres/investigation/talents/educated-hunch.md",
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/investigation/talents/educated-hunch.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/investigation/talents/educated-hunch.md"
         },
         {
           "name": "Reveal Evidence",
@@ -107430,7 +107053,7 @@
         "spheres-of-might",
         "youxia-handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-might/might/spheres/lancer.md",
@@ -107463,7 +107086,7 @@
         "src/content/spheres-of-might/might/spheres/lancer/talents/unbalancing-twist.md",
         "src/content/spheres-of-might/might/spheres/lancer/talents/whirlwind-knockdown.md"
       ],
-      "notes": "Reconciled against src/content/: 28/29 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 29/29 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Lancer",
@@ -107480,10 +107103,8 @@
           "kind": "talent",
           "section": "Impale",
           "source_book": "spheres-of-might",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-might/might/spheres/lancer/talents/impale.md",
-          "matched_path": "src/content/spheres-of-might/might/spheres/lancer/talents/impale.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/lancer/talents/impale.md"
         },
         {
           "name": "Adamant Stalker",
@@ -107914,7 +107535,7 @@
         "spheres-apocrypha-cohorts-and-companions",
         "youxia-handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/generals-handbook/might/spheres/leadership.md",
@@ -107970,7 +107591,7 @@
         "src/content/generals-handbook/might/spheres/leadership/talents/teleportation.md",
         "src/content/jesters-handbook/might/spheres/leadership/talents/two-day-shipping.md"
       ],
-      "notes": "Reconciled against src/content/: 61/63 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 63/63 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Leadership",
@@ -107987,7 +107608,7 @@
           "kind": "rule",
           "section": "Cohort Package",
           "source_book": "generals-handbook",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/generals-handbook/might/spheres/leadership.md",
           "matched_path": "src/content/generals-handbook/might/spheres/leadership.md",
           "evidence": "source-text"
@@ -107998,7 +107619,7 @@
           "kind": "rule",
           "section": "Follower Package",
           "source_book": "generals-handbook",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/generals-handbook/might/spheres/leadership.md",
           "matched_path": "src/content/generals-handbook/might/spheres/leadership.md",
           "evidence": "source-text"
@@ -109715,7 +109336,7 @@
         "Realmwalker's Handbook",
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/spheres/light/light.md",
@@ -109817,7 +109438,7 @@
         "src/content/ultimate-spheres-of-power/power/spheres/light/talents/weird-radiance.md",
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-light.md"
       ],
-      "notes": "Reconciled against src/content/: 88/89 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 89/89 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Light",
@@ -109825,10 +109446,8 @@
           "kind": "sphere",
           "section": "Sphere Overview",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/light/light.md",
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/light/light.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/light/light.md"
         },
         {
           "name": "Glow",
@@ -116952,7 +116571,7 @@
         "The Initiate's Handbook",
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/spheres/mana/mana.md",
@@ -117075,7 +116694,7 @@
         "src/content/jesters-handbook/power/spheres/mana/talents/whats-yours-is-ours.md",
         "src/content/ultimate-spheres-of-power/power/articles/wild-magic-mana.md"
       ],
-      "notes": "Reconciled against src/content/: 115/116 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 116/116 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Mana",
@@ -117137,10 +116756,8 @@
           "kind": "talent",
           "section": "Manipulation/Amp",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/mana/talents/manipulation.md",
-          "matched_path": "src/content/ultimate-spheres-of-power/power/spheres/mana/talents/manipulation.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/mana/talents/manipulation.md"
         },
         {
           "name": "Defensive Bond",
@@ -232596,7 +232213,7 @@
         "diamond-spheres-hustle-and-bustle",
         "spheres-of-guile"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-guile/guile/spheres/vocation.md",
@@ -232739,7 +232356,7 @@
         "src/content/diamond-spheres-hustle-and-bustle/guile/spheres/vocation/talents/wildsoul.md",
         "src/content/spheres-of-guile/guile/spheres/vocation/talents/working-folk.md"
       ],
-      "notes": "Reconciled against src/content/: 137/138 extracted item(s) ported (1 missing).",
+      "notes": "Reconciled against src/content/: 138/138 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Vocation",
@@ -232767,9 +232384,10 @@
           "kind": "rule",
           "section": "Vocation Talent Types",
           "source_book": "spheres-of-guile",
-          "status": "missing",
-          "repo_path": null,
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/vocation.md"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/vocation.md",
+          "matched_path": "src/content/spheres-of-guile/guile/spheres/vocation.md",
+          "evidence": "source-text"
         },
         {
           "name": "Alternate Methods",
@@ -237664,7 +237282,7 @@
         "the-warden",
         "youxia-handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/conquerors-handbook/might/spheres/warleader/talents/advanced-notice.md",
@@ -237727,7 +237345,7 @@
         "src/content/spheres-of-might/might/spheres/warleader.md",
         "src/content/arcforge-players-compendium/might/spheres/warleader/talents/watch-my-back.md"
       ],
-      "notes": "Reconciled against src/content/: 57/59 extracted item(s) ported (0 missing, 1 partial, 1 unverified).",
+      "notes": "Reconciled against src/content/: 59/59 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Warleader",
@@ -237735,10 +237353,10 @@
           "kind": "sphere",
           "section": "Overview",
           "source_book": "spheres-of-might",
-          "status": "unverified",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-might/might/spheres/warleader.md",
           "matched_path": "src/content/spheres-of-might/might/spheres/warleader.md",
-          "unmatched_paragraphs": 1
+          "evidence": "page-text"
         },
         {
           "name": "Tactics",
@@ -237764,10 +237382,8 @@
           "kind": "talent",
           "section": "Shouts",
           "source_book": "spheres-of-might",
-          "status": "partial",
-          "repo_path": "src/content/spheres-of-might/might/spheres/warleader/talents/shouts.md",
-          "matched_path": "src/content/spheres-of-might/might/spheres/warleader/talents/shouts.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/spheres-of-might/might/spheres/warleader/talents/shouts.md"
         },
         {
           "name": "Fierce Shout",
@@ -247525,7 +247141,7 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 78,
+      "rules": 55,
       "favored-class": 3,
       "archetype-summary": 190,
       "role-flavor": 0,
@@ -247772,24 +247388,6 @@
         "category": "sphere",
         "paragraphs": [
           {
-            "line": 111,
-            "kind": "rules",
-            "section": "Artifice Talent Types > Flourish",
-            "excerpt": "A flourish that can only be added to certain objects (or objects that occupy a certain item slot) will note su"
-          },
-          {
-            "line": 118,
-            "kind": "rules",
-            "section": "Artifice Talent Types > Function",
-            "excerpt": "Some talents are designated (function), granting you new ways of using your trinkets."
-          },
-          {
-            "line": 120,
-            "kind": "rules",
-            "section": "Artifice Talent Types > Function",
-            "excerpt": "You can add a function to a trinket as part of creating it, although a trinket can only have one function (whi"
-          },
-          {
             "line": 989,
             "kind": "archetype-summary",
             "section": "Artifice Sphere Class Options > Archetypes > ] (Alchemist)",
@@ -247934,12 +247532,6 @@
         "category": "sphere",
         "paragraphs": [
           {
-            "line": 37,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Operatives of the Body Control sphere are skilled at meditation and unlocking the limits of their internal phy"
-          },
-          {
             "line": 478,
             "kind": "archetype-summary",
             "section": "Archetypes Specializing in Body Control > ]",
@@ -247956,18 +247548,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Smashers, as the name suggests, excel at turning everyday items into dangerous weaponry."
-          }
-        ]
-      },
-      {
-        "slug": "brute",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 32,
-            "kind": "rules",
-            "section": "Shove",
-            "excerpt": "//Author's Note:// Shove is a unique \"armed attack\" that when augmented with a talent that allows you to \"use "
           }
         ]
       },
@@ -248698,24 +248278,6 @@
         ]
       },
       {
-        "slug": "enhancement",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 730,
-            "kind": "rules",
-            "section": "Animated Objects",
-            "excerpt": "For the most part, a player creating an animated object does not get to choose what construction points and fl"
-          },
-          {
-            "line": 954,
-            "kind": "rules",
-            "section": "Animated Objects > Colossal+++ Animated Object (CR 16)",
-            "excerpt": "**AC** 39, **touch** 0, **flat-footed** 39 (-2 Dex, +39 natural, -8 size)"
-          }
-        ]
-      },
-      {
         "slug": "envoy",
         "category": "class",
         "paragraphs": [
@@ -248833,24 +248395,6 @@
         "slug": "fate",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 53,
-            "kind": "rules",
-            "section": "Word > Fate Talent Types > Arcana",
-            "excerpt": "Where most normal motifs grant a brief glimpse of the target’s fate, and ends with a short lived burst of powe"
-          },
-          {
-            "line": 59,
-            "kind": "rules",
-            "section": "Word > Fate Talent Types > Arcana",
-            "excerpt": "* An (arcana) does not grant bonuses while attached to another motif, and only adds its discharge effect to th"
-          },
-          {
-            "line": 61,
-            "kind": "rules",
-            "section": "Word > Fate Talent Types > Arcana",
-            "excerpt": "* A caster may only attach one (arcana) to another (motif) talent, though feats, items, and other features may"
-          },
           {
             "line": 878,
             "kind": "archetype-summary",
@@ -248972,34 +248516,10 @@
         "category": "sphere",
         "paragraphs": [
           {
-            "line": 36,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Operatives of the Herbalism sphere are able to utilize their knowledge of herbal lore and remedies to bolster "
-          },
-          {
-            "line": 115,
-            "kind": "rules",
-            "section": "Herbalism Talent Types > Concoction > Twists",
-            "excerpt": "Most concoctions list one or more twists. A twist grants additional or altered effects to a concoction, requir"
-          },
-          {
             "line": 728,
             "kind": "archetype-summary",
             "section": "Archetypes Specializing in Herbalism > ]",
             "excerpt": "A toilbrook focuses less on hexes and more on their alchemical brews."
-          }
-        ]
-      },
-      {
-        "slug": "illusion",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 137,
-            "kind": "rules",
-            "section": "Trick > Illusion Talent Types",
-            "excerpt": "Some talents are marked (glamer). These talents grant you additional glamers you can bestow."
           }
         ]
       },
@@ -249067,30 +248587,6 @@
         "slug": "leadership",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 144,
-            "kind": "rules",
-            "section": "Leadership Sphere > Follower Package",
-            "excerpt": "You gain a group of followers. These followers will not accompany you into dangerous locations, but can lend a"
-          },
-          {
-            "line": 146,
-            "kind": "rules",
-            "section": "Leadership Sphere > Follower Package",
-            "excerpt": "If you possess the Alchemists, Craftsmen, Entertainers, Healers, Merchants, Rangers, or Scholars talents, then"
-          },
-          {
-            "line": 148,
-            "kind": "rules",
-            "section": "Leadership Sphere > Follower Package",
-            "excerpt": "Should the number of followers available be reduced for any reason, the effectiveness of (followers) talents i"
-          },
-          {
-            "line": 150,
-            "kind": "rules",
-            "section": "Leadership Sphere > Follower Package",
-            "excerpt": "If using the downtime rules found in Ultimate Campaign, having your followers present in a settlement increase"
-          },
           {
             "line": 656,
             "kind": "archetype-summary",
@@ -249250,18 +248746,6 @@
         ]
       },
       {
-        "slug": "nature",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 203,
-            "kind": "rules",
-            "section": "Nature Talent Types > Spirit",
-            "excerpt": "If a (spirit) talent uses your geomancing range or references a geomancing ability, you may instead use your c"
-          }
-        ]
-      },
-      {
         "slug": "nature-2",
         "category": "sphere",
         "paragraphs": [
@@ -249349,12 +248833,6 @@
         "slug": "protection",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 56,
-            "kind": "rules",
-            "section": "Ward > Protection Talent Types",
-            "excerpt": "Certain protection talents grant you additional aegises or wards, and are marked (aegis) or (ward) respectivel"
-          },
           {
             "line": 825,
             "kind": "archetype-summary",
@@ -249538,18 +249016,6 @@
         ]
       },
       {
-        "slug": "spellhacking",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 45,
-            "kind": "rules",
-            "section": "Rule Note: Your Hacking Instrument",
-            "excerpt": "Using your hack magic ability requires repurposing a magic item, a spell focus, or similar tool. You must eith"
-          }
-        ]
-      },
-      {
         "slug": "sphere-focused-feats",
         "category": "feats",
         "paragraphs": [
@@ -249604,33 +249070,9 @@
         ]
       },
       {
-        "slug": "subterfuge",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 32,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Operatives of the Subterfuge sphere train to avoid scrutiny and act unsuspected. They are unobtrusive when the"
-          }
-        ]
-      },
-      {
         "slug": "survivalism",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 36,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Operatives of the Survivalism sphere are able to use nature itself to their advantage, using parts of a slain "
-          },
-          {
-            "line": 42,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Skill Leverage:** You unlock skill leverage with Survival, in addition to either Knowledge (nature) or one o"
-          },
           {
             "line": 746,
             "kind": "archetype-summary",

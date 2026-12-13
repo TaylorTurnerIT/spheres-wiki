@@ -21,7 +21,7 @@ sectionDefinitions:
         tiers: ["feat"]
 ---
 
-Operatives of the Navigation sphere learn to survive and operate in a wide variety of environments, studying their surroundings in order to best navigate or control them. They are skilled pathfinders and transporters, capable of finding the best route to any location and the best method of getting there.
+Operatives of the Navigation sphere learn to survive and operate in a wide variety of environments, studying their surroundings in order to best navigate or control them. They are skilled pathfinders and transporters, capable of finding the best route to any location and the best method of getting there. On a grand scale, an adventurer skilled in navigation can traverse any territory with ease, while in the heat of the moment their abilities enable impressive tactical maneuvers.
 
 **Associated Skill:** One skill of your choice from your chosen package below.
 
@@ -39,6 +39,10 @@ You also acquire the Acclimate and Pathing abilities.
 
 [Pathing]
 
+[Clear Shot]
+
+## Navigation Sphere Packages
+
 [Aerial]
 
 [Nautical]
@@ -46,8 +50,6 @@ You also acquire the Acclimate and Pathing abilities.
 [Urban]
 
 [Wilderness]
-
-[Clear Shot]
 
 ## Navigation Talent Types
 

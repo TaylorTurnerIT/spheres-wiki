@@ -18,5 +18,3 @@ When using the haste ability, you may choose to grant the target an extra attack
 You cause the target to become staggered, allowing it to only take a single move action or standard action on its turn, but not both (Will negates). You must concentrate to maintain this effect, but may spend a spell point as a free action to increase its duration to 1 round per caster level without concentration. If a slow and haste ability are used on the same creature, the second caster must pass a magic skill check. On a failure the target is unaffected. On a success, the effects counter each other, leaving neither in place.
 
 When using the slow ability, you may choose to prevent the target from making attacks of opportunity for the duration of the effect instead of causing them to be staggered. All other costs and restrictions of the slow ability apply as normal.
-
-Some Time talents are marked (time). These talents grant you additional alter time abilities.

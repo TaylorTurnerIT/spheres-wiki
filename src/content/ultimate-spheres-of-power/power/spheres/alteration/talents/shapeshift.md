@@ -29,9 +29,6 @@ When a caster first gains the Alteration sphere, they may grant creatures the Bl
 
 Additional forms and traits may be gained by taking Alteration talents. Any trait may be granted to any form.
 
-##### Note: Legs
-Creatures without legs are immune to being tripped. Creatures with 4 or more legs gain a +4 bonus to their CMD vs. trip for each pair of legs beyond the first, and are treated as quadrupeds for the purpose of their carrying capacity.
-
 ---
 
 #### Blank Transformation

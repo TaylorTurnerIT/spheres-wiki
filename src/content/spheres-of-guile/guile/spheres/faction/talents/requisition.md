@@ -46,7 +46,7 @@ A temporary resource is one that is normally expended (incrementally or complete
 | 19 | 35,000 gp | 6,500 gp |
 | 20 | 45,000 gp | 8,500 gp |
 
-**Skill Leverage:** When you gain the Faction sphere, you unlock skill leverage with your package's associated skill as well as a background skill relevant to your faction (the background skills are Appraise, Artistry, Craft, Handle Animal, Knowledge (engineering, geography, history, or nobility), Linguistics, Lore, Perform, Profession, or Sleight of Hand). You can change the choice of background skill whenever you gain a level or join a new faction.
+**Skill Leverage:** When you gain the Faction sphere, you unlock skill leverage with your package’s associated skill as well as a background skill relevant to your faction (the background skills are Appraise, Artistry, Craft, Handle Animal, Knowledge (engineering, geography, history, or nobility), Linguistics, Lore, Perform, Profession, or Sleight of Hand). You can change the choice of background skill whenever you gain a level or join a new faction.
 
 **Package:** When you first take the Faction sphere, choose one of the following packages: (supply) or (retainer).
 

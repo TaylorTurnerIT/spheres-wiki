@@ -34,3 +34,7 @@ If a specialty ability has the [utility] tag, the talent can be taken as a [util
 > **Non-Standard Profession Skills and Specialty Talents** — Due to the free-form nature of the Profession skill, the specialty skills listed within a (specialty) talent are not exhaustive. If you are using a non-standard Profession skill, it can only have one equivalent Profession skill for the purposes of (specialty) talents. Work with your GM to find a suitable equivalent Profession skill.
 >
 > For example, Profession (mixologist) could be used as an equivalent for Profession (brewer) or (innkeeper), but not both.
+
+### Trade Talents
+
+Some talents are marked (trade). These talents grant groups of class skills united by the theme of a single profession, lifestyle, or hobby. If a (trade) talent you gain would grant you a class skill which is already a class skill for you, you may replace one or more of the overlapping skills with a different class skill of your choice, to a maximum of one replaced skill for every 2 (trade) talents you possess (for example, a character who takes both the Anthropologist and Archaeologist trade talents could gain one additional class skill of their choice, as gaining Knowledge (history) as a class skill a second time would be redundant). For any overlapping class skill that you do not swap out, the bonus to those skills for being class skills is increased from +3 to +4.
