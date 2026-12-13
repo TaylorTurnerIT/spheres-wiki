@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
@@ -18,6 +18,7 @@ import {
   getMagicItemCategoryBrowseUrl,
   getMagicItemCategoryLabel,
   getMagicItemCategoryPriority,
+  getMagicItemCategoryTagId,
   getMagicItemRulesArticleHref,
   getMagicItemsForArticle,
   getMagicItemUrl,
@@ -128,6 +129,26 @@ describe("magic item category registry", () => {
     expect(getMagicItemCategoryBrowseUrl("wand")).toBe(
       "/magic-items/?category=wand",
     );
+  });
+
+  it("maps each category to a built-in tag id, avoiding the Mind charm collision", () => {
+    expect(getMagicItemCategoryTagId("charm")).toBe("charm-item");
+    for (const entry of MAGIC_ITEM_CATEGORIES) {
+      if (entry.slug !== "charm") {
+        expect(getMagicItemCategoryTagId(entry.slug)).toBe(entry.slug);
+      }
+      const tagPath = fileURLToPath(
+        new URL(
+          `../../src/content/__built-in__/tags/${entry.tagId}.md`,
+          import.meta.url,
+        ),
+      );
+      expect(
+        existsSync(tagPath),
+        `Missing built-in tag ${entry.tagId}.md`,
+      ).toBe(true);
+    }
+    expect(getMagicItemCategoryTagId("odd-new-thing")).toBe("odd-new-thing");
   });
 
   it("points every category at a rules article that exists in content", () => {

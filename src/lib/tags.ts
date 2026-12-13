@@ -1,4 +1,8 @@
 import { canonicalSphereId } from "./entryIdentity";
+import {
+  getCanonicalMagicItemCategory,
+  getMagicItemCategoryTagId,
+} from "./magicItemCategories";
 import type { AnyEntry, BookMeta, TagEntry } from "./types";
 
 type SphereTagOptions = {
@@ -15,7 +19,6 @@ const ENTRY_TYPE_AUTO_TAGS: Partial<Record<AnyEntry["type"], string>> = {
   feat: "feat",
   sphere: "sphere",
   "class-trait": "class-trait",
-  // The category is not a tag: "charm" is also a Mind sphere tag.
   "magic-item": "magic-item",
 };
 
@@ -56,6 +59,9 @@ function getEntryTypeAndTierTags(entry: AnyEntry): string[] {
     (entry.drawbackKind === "sphere" || entry.drawbackKind === "dual-sphere")
   ) {
     tags.push("sphere-specific-drawback");
+  }
+  if (entry.type === "magic-item") {
+    tags.push(getMagicItemCategoryTagId(getCanonicalMagicItemCategory(entry)));
   }
   return tags;
 }

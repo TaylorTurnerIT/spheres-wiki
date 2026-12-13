@@ -151,13 +151,17 @@ function closeTooltip(state: TooltipState): void {
   state.activeWrapper = null;
 }
 
+function setTooltipTitle(nameEl: HTMLElement, title: string | undefined): void {
+  nameEl.textContent = title ?? "";
+  nameEl.style.display = title ? "" : "none";
+}
+
 function populateContent(state: TooltipState, wrapper: Element): boolean {
   const d = (wrapper as HTMLElement).dataset;
   if (!state.nameEl || !state.descEl || !state.sourceEl) return false;
 
   if (d.ttName) {
-    state.nameEl.textContent = d.ttName;
-    state.nameEl.style.display = "";
+    setTooltipTitle(state.nameEl, d.ttName);
     state.descEl.innerHTML = d.ttDesc || "";
     state.sourceEl.textContent = d.ttSource || "";
     state.sourceEl.style.display = d.ttSource ? "" : "none";
@@ -165,8 +169,7 @@ function populateContent(state: TooltipState, wrapper: Element): boolean {
   }
 
   if (d.tooltip) {
-    state.nameEl.textContent = "";
-    state.nameEl.style.display = "none";
+    setTooltipTitle(state.nameEl, d.tooltipTitle);
     state.descEl.textContent = d.tooltip;
     state.sourceEl.textContent = "";
     state.sourceEl.style.display = "none";
