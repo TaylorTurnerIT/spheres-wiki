@@ -179,22 +179,44 @@ function swapCell<F extends RulesFeature>(
   );
 }
 
-/** Rewrite the Special column; row N of the table body is level N. */
+/** The Special cell of each level; row N of the table body is level N. */
+function specialCells(root: ParentNode): { level: number; cell: Element }[] {
+  const table = root.querySelector(".class-progression-table");
+  if (!table) return [];
+  const headers = Array.from(table.querySelectorAll("thead th"));
+  const column = headers.findIndex((th) =>
+    /special/i.test(th.textContent ?? ""),
+  );
+  return Array.from(table.querySelectorAll("tbody tr")).flatMap(
+    (row, index) => {
+      const cell = row.children[column];
+      return cell ? [{ level: index + 1, cell }] : [];
+    },
+  );
+}
+
+/** The levels at which the table lists each base feature. */
+export function tableLevels(
+  root: ParentNode,
+  baseNames: ReadonlyMap<string, string>,
+): Map<string, number[]> {
+  const levels = new Map<string, number[]>();
+  for (const { level, cell } of specialCells(root)) {
+    for (const { baseId = "" } of cellEntries(cell, baseNames)) {
+      levels.set(baseId, [...(levels.get(baseId) ?? []), level]);
+    }
+  }
+  return levels;
+}
+
+/** Rewrite the Special column. */
 export function applyTableSwap<F extends RulesFeature>(
   root: ParentNode,
   plan: SwapPlan<F>,
   names: CellNames,
   baseNames: ReadonlyMap<string, string>,
 ): void {
-  const table = root.querySelector(".class-progression-table");
-  if (!table) return;
-  const headers = Array.from(table.querySelectorAll("thead th"));
-  const column = headers.findIndex((th) =>
-    /special/i.test(th.textContent ?? ""),
-  );
-  if (column < 0) return;
-  table.querySelectorAll("tbody tr").forEach((row, index) => {
-    const cell = row.children[column];
-    if (cell) swapCell(cell, index + 1, plan, names, baseNames);
-  });
+  for (const { level, cell } of specialCells(root)) {
+    swapCell(cell, level, plan, names, baseNames);
+  }
 }

@@ -12,7 +12,7 @@ import {
   type SwapFeature,
   type SwapPlan,
 } from "@/lib/archetypeSwap";
-import { applyTableSwap } from "@/lib/archetypeSwapTable";
+import { applyTableSwap, tableLevels } from "@/lib/archetypeSwapTable";
 import { levelLabel, ordinal } from "@/lib/levelLabel";
 
 export interface RenderedSwapFeature extends SwapFeature {
@@ -432,10 +432,17 @@ export function applyArchetypeSwap(
     archetype: archetypeName,
     base: (id) => baseNames.get(id) ?? id,
   };
+  const listed = tableLevels(root, baseNames);
+  // The card shows only the first level, so it counts if the table has none.
+  const grantLevels = (id: string) =>
+    listed.get(id) ??
+    baseCards
+      .filter((card) => card.id === id)
+      .flatMap((card) => JSON.parse(card.dataset.level || "[]"));
   const plan = planArchetypeSwap(
     new Set(baseNames.keys()),
     features,
-    partlyReplaced(features, baseNames),
+    partlyReplaced(features, baseNames, grantLevels),
   );
   const list = root.querySelector<HTMLElement>(".toc-list");
   const body = root.querySelector<HTMLElement>(".sphere-mobile-toc-body");

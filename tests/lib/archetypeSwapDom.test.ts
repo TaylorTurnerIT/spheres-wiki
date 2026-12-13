@@ -244,6 +244,27 @@ describe("applyArchetypeSwap", () => {
     ]);
   });
 
+  it("replaces a feature whose named levels are all its levels", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("luck", "Luck", {
+          replaces: ["trick"],
+          html: "<p>This replaces trick at 2nd and 4th levels.</p>",
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(visibleCards()).toEqual(["bond-su", "luck", "training"]);
+    expect(special()).toEqual([
+      "Bond (Su)",
+      "Luck",
+      "Training",
+      "Bond +2 (acid, cold), Luck",
+    ]);
+  });
+
   it("hides the other base features that one feature replaces", () => {
     applyArchetypeSwap(
       document,

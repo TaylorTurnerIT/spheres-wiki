@@ -234,15 +234,22 @@ export function boundLevels(html: string, baseName: string): number[] {
     .map(Number);
 }
 
-/** The base features that every replacer takes at named levels only. */
+/**
+ * The base features that stay on the page: every replacer names its levels, and
+ * those levels are not all the levels that grant the base feature.
+ */
 export function partlyReplaced(
   features: readonly (SwapFeature & { html: string })[],
   baseNames: ReadonlyMap<string, string>,
+  grantLevels: (id: string) => readonly number[],
 ): Set<string> {
   const isPartial = ([id, name]: [string, string]) => {
-    const replacers = features.filter((f) => f.replaces.includes(id));
-    if (replacers.length === 0) return false;
-    return replacers.every((f) => boundLevels(f.html, name).length > 0);
+    const bounds = features
+      .filter((f) => f.replaces.includes(id))
+      .map((f) => boundLevels(f.html, name));
+    if (bounds.some((levels) => levels.length === 0)) return false;
+    const taken = new Set(bounds.flat());
+    return taken.size > 0 && grantLevels(id).some((l) => !taken.has(l));
   };
   return new Set([...baseNames].filter(isPartial).map(([id]) => id));
 }
