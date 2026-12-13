@@ -49,7 +49,7 @@ const cfg = sys
               data-pref-system={system}
               data-pref-provenance={provenanceOf(s, supersededSpheres)}
             >
-              <SphereIcon icon={s.icon} /><span class="sphere-col-name">{s.name}</span>
+              <SphereIcon icon={s.icon} system={system} /><span class="sphere-col-name">{s.name}</span>
             </a>
           ))}
         </div>
