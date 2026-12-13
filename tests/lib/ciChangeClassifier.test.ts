@@ -38,6 +38,7 @@ describe("classifyChangedFiles", () => {
     const contentTriggers = [
       "src/content/spheres-of-power/power/spheres/warp/warp.md",
       "src/content.config.ts",
+      "src/config/site.ts",
       "src/lib/inferFromPath.ts",
       "src/lib/entryIdentity.ts",
       "src/lib/entryNormalization.ts",
@@ -47,6 +48,7 @@ describe("classifyChangedFiles", () => {
       "src/components/SVGSprite.astro",
       "src/assets/spheres-icons/warp.webp",
       "src/assets/covers/sop.webp",
+      "scripts/run-parallel.mjs",
       "scripts/validate.mjs",
       "scripts/check-feat-category-tags.mjs",
       "scripts/check-cross-sphere.mjs",
@@ -182,6 +184,10 @@ describe("computeAstroCacheKey", () => {
     shas.set("HEAD:src/content", "updated-content-tree");
     const key3 = computeAstroCacheKey(revParse);
     expect(key3).not.toBe(key1);
+
+    shas.set("HEAD:src/lib/articleToc.ts", "updated-article-toc");
+    const key4 = computeAstroCacheKey(revParse);
+    expect(key4).not.toBe(key3);
   });
 });
 

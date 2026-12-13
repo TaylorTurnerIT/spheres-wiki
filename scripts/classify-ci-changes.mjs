@@ -19,12 +19,14 @@ const CONTENT_PREFIXES = [
 
 const CONTENT_EXACT = new Set([
   "src/content.config.ts",
+  "src/config/site.ts",
   "src/lib/inferFromPath.ts",
   "src/lib/entryIdentity.ts",
   "src/lib/entryNormalization.ts",
   "src/lib/featCategories.ts",
   "src/lib/pagesIndex.ts",
   "src/components/SVGSprite.astro",
+  "scripts/run-parallel.mjs",
   "scripts/check-cross-sphere.mjs",
   "scripts/check-identity-collisions.mjs",
   "scripts/check-base-abilities.mjs",
@@ -76,6 +78,7 @@ const ASTRO_CACHE_INPUTS = [
   "HEAD:src/lib/featCategories.ts",
   "HEAD:src/lib/magicItemCategories.ts",
   "HEAD:src/lib/articleRoutes.ts",
+  "HEAD:src/lib/articleToc.ts",
   "HEAD:src/lib/remarkEntryLinks.ts",
   "HEAD:src/lib/remarkStripTocFlags.ts",
   "HEAD:src/lib/remarkArticleHeadings.ts",
