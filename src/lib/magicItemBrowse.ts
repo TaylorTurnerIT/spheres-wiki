@@ -12,6 +12,7 @@ import {
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
+import { getBonusPricingTooltip } from "@/lib/magicItemBonusPricing";
 import {
   getCanonicalMagicItemCategory,
   getMagicItemCategoryLabel,
@@ -67,10 +68,9 @@ function browsableMagicItems(maps: MagicItemBrowseMaps): MagicItemEntry[] {
     .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 }
 
-function metaBadgesFor(item: MagicItemEntry, category: string): string[] {
+function metaBadgesFor(item: MagicItemEntry): string[] {
   const slot = slotBadge(item.slot);
-  const label = getMagicItemCategoryLabel(category);
-  return slot ? [label, slot] : [label];
+  return slot ? [slot] : [];
 }
 
 function searchExtras(item: MagicItemEntry): string {
@@ -94,6 +94,10 @@ function toBrowseRow(
   const category = getCanonicalMagicItemCategory(item);
   const href = url(getMagicItemUrl(item));
   const book = maps.bookMetaMap.get(item.sourceBook);
+  const detailTooltip = getBonusPricingTooltip({
+    category,
+    price: item.price,
+  });
   return {
     key: href,
     id: item.id,
@@ -108,8 +112,9 @@ function toBrowseRow(
       supersededByPolished,
     }),
     tags: buildOrderedTagIds(item, maps.bookMetaMap, maps.tagMap),
-    metaBadges: metaBadgesFor(item, category),
+    metaBadges: metaBadgesFor(item),
     detail: formatPriceAndCl(item),
+    ...(detailTooltip ? { detailTooltip } : {}),
     summary: item.summary ?? "",
     href,
     priceValue: item.priceValue,

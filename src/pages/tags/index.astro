@@ -7,6 +7,7 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { SYSTEMS } from "@/config/site";
 import { resolveEntries } from "@/lib/resolveEntries";
+import { buildOrderedTagIds } from "@/lib/tags";
 
 const { tagMap, bookMetaMap, talentMap, featMap, magicItemMap, sphereMap, classMap } = await resolveEntries();
 const sphereIndex = buildSystemIdIndex(sphereMap.values());
@@ -23,11 +24,21 @@ function recordTagSystems(tags: string[], system: string) {
   }
 }
 
-for (const t of talentMap.values())  recordTagSystems(t.tags, t.system);
-for (const f of featMap.values())    recordTagSystems(f.tags, f.system);
-for (const m of magicItemMap.values()) recordTagSystems(m.tags, m.system);
-for (const s of sphereMap.values())  recordTagSystems(s.tags, s.system);
-for (const c of classMap.values())   recordTagSystems(c.tags, c.system);
+for (const t of talentMap.values()) {
+  recordTagSystems(buildOrderedTagIds(t, bookMetaMap, tagMap), t.system);
+}
+for (const f of featMap.values()) {
+  recordTagSystems(buildOrderedTagIds(f, bookMetaMap, tagMap), f.system);
+}
+for (const m of magicItemMap.values()) {
+  recordTagSystems(buildOrderedTagIds(m, bookMetaMap, tagMap), m.system);
+}
+for (const s of sphereMap.values()) {
+  recordTagSystems(buildOrderedTagIds(s, bookMetaMap, tagMap), s.system);
+}
+for (const c of classMap.values()) {
+  recordTagSystems(buildOrderedTagIds(c, bookMetaMap, tagMap), c.system);
+}
 
 const SYSTEM_ORDER = Object.keys(SYSTEMS);
 

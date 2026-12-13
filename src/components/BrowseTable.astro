@@ -20,6 +20,7 @@
  * columns; the last three take their headings from props (defaults are the
  * feat headings). A price sort moves the rows into one flat `<tbody>`.
  */
+import DetailTooltipButton from "@/components/DetailTooltipButton.astro";
 import TagBadge from "@/components/TagBadge.astro";
 import { SYSTEMS } from "@/config/site";
 import { compareLetters, letterOf } from "@/lib/browseFilter";
@@ -110,7 +111,9 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
     {letters.map((letter) => (
       <tbody class="browse-letter-group" data-letter={letter}>
-        {groups.get(letter)!.map((row) => (
+        {groups.get(letter)!.map((row) => {
+          const detail = browseRowDetail(row);
+          return (
           <tr
             class:list={["browse-row", row.cssKey]}
             data-name={row.name.toLowerCase()}
@@ -148,14 +151,26 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
             </td>
             <td class="browse-cell browse-cell-prereq">
               <span class="browse-cell-label">{thirdColumnLabel}</span>
-              {browseRowDetail(row) || <span class="browse-blank">{EM_DASH}</span>}
+              {detail ? (
+                row.detailTooltip ? (
+                  <span class="browse-detail-wrap">
+                    <span>{detail}</span>
+                    <DetailTooltipButton tooltip={row.detailTooltip} />
+                  </span>
+                ) : (
+                  detail
+                )
+              ) : (
+                <span class="browse-blank">{EM_DASH}</span>
+              )}
             </td>
             <td class="browse-cell browse-cell-summary">
               <span class="browse-cell-label">{fourthColumnLabel}</span>
               {row.summary || <span class="browse-blank">{EM_DASH}</span>}
             </td>
           </tr>
-        ))}
+          );
+        })}
       </tbody>
     ))}
     <tbody class="browse-flat-group" hidden></tbody>

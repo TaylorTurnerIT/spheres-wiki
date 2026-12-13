@@ -44,6 +44,11 @@ function mapsFor(entries: MagicItemEntry[]) {
   ]);
   for (const entry of [
     tag("magic-item", "Magic Item", -10),
+    tag("charm-item", "Charm", -5),
+    tag("marvelous-item", "Marvelous Item", -5),
+    tag("weapon", "Magic Weapon", -5),
+    tag("weapon-special-ability", "Weapon Special Ability", -5),
+    tag("wand", "Wand", -5),
     tag("scaling", "Scaling", 0),
     tag("wiki-item", "Wiki Item", 5),
   ]) {
@@ -96,7 +101,7 @@ describe("buildMagicItemBrowseRows", () => {
       category: "charm",
       categoryLabel: "Charms",
       cssKey: "power",
-      metaBadges: ["Charm", "Slot: Neck"],
+      metaBadges: ["Slot: Neck"],
       detail: "900 gp · CL 3rd",
       priceValue: 900,
       summary: "A torc.",
@@ -105,17 +110,16 @@ describe("buildMagicItemBrowseRows", () => {
     expect(torc?.key).toBe(torc?.href);
   });
 
-  it("labels slotless items and drops empty slots", () => {
+  it("labels slotless items and drops empty slots without duplicating category", () => {
     expect(rows.map((row) => row.metaBadges)).toEqual([
-      ["Magic Weapon"],
-      ["Marvelous Item", "Slotless"],
-      ["Charm", "Slot: Neck"],
+      [],
+      ["Slotless"],
+      ["Slot: Neck"],
     ]);
   });
 
-  it("adds the magic-item tag but never the category as a tag", () => {
-    expect(torc?.tags).toContain("magic-item");
-    expect(torc?.tags).toContain("scaling");
+  it("adds magic-item and mapped category tags without colliding with Mind charm", () => {
+    expect(torc?.tags).toEqual(["magic-item", "charm-item", "scaling"]);
     expect(torc?.tags).not.toContain("charm");
   });
 
@@ -143,6 +147,9 @@ describe("buildMagicItemBrowseRows", () => {
     ]);
     expect(magicItemTagOptions(rows, maps.tagMap).map((o) => o.value)).toEqual([
       "magic-item",
+      "charm-item",
+      "weapon",
+      "marvelous-item",
       "scaling",
     ]);
   });
@@ -180,6 +187,13 @@ describe("magic-items/data.json GET endpoint", () => {
     const maps = mapsFor([
       ...head,
       item({
+        id: "y-bonus",
+        name: "Y Bonus",
+        category: "weapon-special-ability",
+        price: "+2 bonus",
+        casterLevel: "6th",
+      }),
+      item({
         id: "y-priced",
         name: "Y Priced",
         category: "wand",
@@ -194,19 +208,31 @@ describe("magic-items/data.json GET endpoint", () => {
     const data = await (await GET()).json();
 
     expect(data.cap).toBe(BROWSE_SSR_CAP);
-    expect(data.total).toBe(BROWSE_SSR_CAP + 2);
+    expect(data.total).toBe(BROWSE_SSR_CAP + 3);
     expect(data.labels["wiki-item"]).toBe("Wiki Item");
+    expect(data.tooltips["bonus-weapon"]).toMatchObject({
+      title: "Weapon Bonus Pricing",
+      ariaLabel: "Weapon Bonus Pricing table",
+    });
+    expect(data.tooltips["bonus-weapon"].text).toContain("+2: 8,000 gp");
     expect(data.tail[0]).toMatchObject({
+      n: "Y Bonus",
+      cat: "weapon-special-ability",
+      p: "+2 bonus · CL 6th",
+      dt: "bonus-weapon",
+    });
+    expect(data.tail[1]).toMatchObject({
       n: "Y Priced",
       sys: "power",
       k: "power",
       cat: "wand",
       cl: "Wands",
       p: "750 gp",
-      mb: ["Wand"],
       pv: 750,
     });
-    expect(data.tail[1].p).toBe("Artifact");
-    expect(data.tail[1]).not.toHaveProperty("pv");
+    expect(data.tail[1]).not.toHaveProperty("mb");
+    expect(data.tail[1]).not.toHaveProperty("dt");
+    expect(data.tail[2].p).toBe("Artifact");
+    expect(data.tail[2]).not.toHaveProperty("pv");
   });
 });
