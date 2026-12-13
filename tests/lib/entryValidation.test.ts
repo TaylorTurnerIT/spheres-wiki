@@ -133,6 +133,21 @@ describe("entry-validation-diff", () => {
     expect(injectedDiff.changedNumbers).toContain("++3");
     expect(injectedDiff.changedNegations).toContain("+not");
   });
+
+  it("clamps fallbackGramDiff precision to 1 and keeps fallback special diffs under ignoreEdgeExtra", () => {
+    const repeated = Array.from(
+      { length: 120 },
+      () => "alpha beta gamma delta",
+    );
+    const src = tokenizeRules(repeated.join(" "));
+    const target = tokenizeRules(
+      "alpha beta gamma delta cannot deal 9d6 extra unique words here",
+    );
+    const diff = analyzeTokenDiff(src, target, { ignoreEdgeExtra: true });
+    expect(diff.precision).toBeLessThanOrEqual(1);
+    expect(diff.changedNumbers).toContain("+9d6");
+    expect(diff.changedNegations).toContain("+cannot");
+  });
 });
 
 describe("validateInventoryItem", () => {
@@ -301,6 +316,72 @@ describe("validateInventoryItem", () => {
     });
     expect(bad.verdict).toBe("mismatch");
     expect(bad.changedNumbers).toContain("meta:-5th");
+
+    const wordAndNegSource = parseSourcePage(
+      [
+        "++++ Strict Step",
+        "**Prerequisites:** Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi without twice.",
+        "",
+        "You move swiftly across rough terrain.",
+      ].join("\n"),
+    );
+    const missingNegMd = [
+      "---",
+      "id: strict-step",
+      "name: Strict Step",
+      'requires: "Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi"',
+      "---",
+      "",
+      "You move swiftly across rough terrain.",
+    ].join("\n");
+    const missingNeg = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "strict-step",
+        name: "Strict Step",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/strict-step.md",
+      },
+      parsedSource: wordAndNegSource,
+      rawMarkdown: missingNegMd,
+      isSharedFile: false,
+    });
+    expect(missingNeg.verdict).toBe("mismatch");
+    expect(missingNeg.changedNumbers).toContain("meta:-twice");
+    expect(missingNeg.changedNegations).toContain("meta:-without");
+
+    const partialMetaSource = parseSourcePage(
+      [
+        "++++ Long Prereq",
+        "**Prerequisites:** Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon extra.",
+        "",
+        "You move swiftly across rough terrain.",
+      ].join("\n"),
+    );
+    const partialMetaMd = [
+      "---",
+      "id: long-prereq",
+      "name: Long Prereq",
+      'requires: "Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon"',
+      "---",
+      "",
+      "You move swiftly across rough terrain.",
+    ].join("\n");
+    const partialMeta = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "long-prereq",
+        name: "Long Prereq",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/long-prereq.md",
+      },
+      parsedSource: partialMetaSource,
+      rawMarkdown: partialMetaMd,
+      isSharedFile: false,
+    });
+    expect(partialMeta.verdict).toBe("minor-drift");
   });
 
   it("flags blended extra text and raw markup leaks on standalone files", () => {
@@ -458,6 +539,13 @@ describe("validateInventoryItem", () => {
       [
         "title:The Assassin (Sample Character)",
         "parent:start",
+        "[[html]]",
+        "<div>widget</div>",
+        "[[/html]]",
+        "[[module ListPages category='builds']]",
+        "[[module CSS]]",
+        ".ignored { color: red; }",
+        "[[/module]]",
         "Intro paragraph for the build.",
         "",
         "**The Assassin**",
