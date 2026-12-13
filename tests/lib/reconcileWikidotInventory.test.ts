@@ -1142,4 +1142,136 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("prefers Ultimate over Original on standard pages, Original on old-* pages, and upgrades stale edition paths", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-ed-"));
+    try {
+      writeTempFiles(dir, [
+        [
+          "spheres-of-power/power/magic-items/apparatus/animate-wand-bracers.md",
+          "---\nid: animate-wand-bracers\nname: Animate Wand Bracers\ncategory: apparatus\ntags: []\n---\n\nOriginal text.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/magic-items/apparatus/animate-wand-bracers.md",
+          "---\nid: animate-wand-bracers\nname: Animate Wand Bracers\ncategory: apparatus\ntags: []\n---\n\nUltimate text.\n",
+        ],
+        [
+          "spheres-of-power/power/spheres/divination/talents/blindfolded-oracle.md",
+          "---\nid: blindfolded-oracle\nname: Blindfolded Oracle\ntier: basic\ntags: []\n---\n\nOriginal divination.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/spheres/divination/talents/blindfolded-oracle.md",
+          "---\nid: blindfolded-oracle\nname: Blindfolded Oracle\ntier: basic\ntags: []\n---\n\nUltimate divination.\n",
+        ],
+        [
+          "diamond-polished-spheres-dark-sphere/power/spheres/dark/talents/shadow-cloak.md",
+          "---\nid: shadow-cloak\nname: Shadow Cloak\ntier: basic\ntags: []\n---\n\nPolished dark.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/spheres/dark/talents/shadow-cloak.md",
+          "---\nid: shadow-cloak\nname: Shadow Cloak\ntier: basic\ntags: []\n---\n\nUltimate dark.\n",
+        ],
+        [
+          "spheres-of-power/power/magic-items/apparatus/original-only-rod.md",
+          "---\nid: original-only-rod\nname: Original Only Rod\ncategory: apparatus\ntags: []\n---\n\nOnly in Original.\n",
+        ],
+      ]);
+
+      const origBracers =
+        "src/content/spheres-of-power/power/magic-items/apparatus/animate-wand-bracers.md";
+      const ultBracers =
+        "src/content/ultimate-spheres-of-power/power/magic-items/apparatus/animate-wand-bracers.md";
+      const origOnly =
+        "src/content/spheres-of-power/power/magic-items/apparatus/original-only-rod.md";
+      const origOracle =
+        "src/content/spheres-of-power/power/spheres/divination/talents/blindfolded-oracle.md";
+      const ultOracle =
+        "src/content/ultimate-spheres-of-power/power/spheres/divination/talents/blindfolded-oracle.md";
+      const ultShadow =
+        "src/content/ultimate-spheres-of-power/power/spheres/dark/talents/shadow-cloak.md";
+
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "apparatuses",
+            title: "Apparatuses",
+            system: "power",
+            category: "items",
+            status: "ported",
+            shard: "16_items",
+            repo_paths: [origBracers, origOnly],
+            items: [
+              {
+                id: "animate-wand-bracers",
+                name: "Animate Wand Bracers",
+                kind: "item",
+                status: "ported",
+                repo_path: origBracers,
+              },
+              {
+                id: "original-only-rod",
+                name: "Original Only Rod",
+                kind: "item",
+                status: "ported",
+                repo_path: origOnly,
+              },
+            ],
+          },
+          {
+            slug: "old-divination",
+            title: "Divination (Original)",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            shard: "01_power_spheres",
+            repo_paths: [ultOracle],
+            items: [
+              {
+                id: "blindfolded-oracle",
+                name: "Blindfolded Oracle",
+                kind: "talent",
+                status: "ported",
+                repo_path: ultOracle,
+              },
+            ],
+          },
+          {
+            slug: "dark",
+            title: "Dark",
+            system: "power",
+            category: "sphere",
+            status: "missing",
+            shard: "01_power_spheres",
+            repo_paths: [],
+            items: [
+              {
+                id: "shadow-cloak",
+                name: "Shadow Cloak",
+                kind: "talent",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("apparatuses").items[0].repo_path).toBe(ultBracers);
+      expect(bySlug.get("apparatuses").items[1].repo_path).toBe(origOnly);
+      expect(bySlug.get("old-divination").items[0].repo_path).toBe(origOracle);
+      expect(bySlug.get("dark").items[0].repo_path).toBe(ultShadow);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
