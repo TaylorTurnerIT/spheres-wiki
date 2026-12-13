@@ -1,6 +1,6 @@
 # Wikidot Archive Master Inventory
 
-This document compares all **1,864** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**17,575** Markdown files total: **16,486** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
+This document compares all **1,864** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**17,615** Markdown files total: **16,526** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
 
 The full machine-readable inventory with all 1,864 pages and 20,067 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
 
@@ -8,9 +8,9 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Unverified | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| **All archive pages** | 686 | 23 | 0 | - | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 686 | 23 | 0 | - | 51 | **760** |
-| **Extracted Spheres items** | 19,550 | 30 | 12 | 4 | 471 | **20,067** |
+| **All archive pages** | 687 | 22 | 0 | - | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 687 | 22 | 0 | - | 51 | **760** |
+| **Extracted Spheres items** | 19,549 | 29 | 12 | 4 | 473 | **20,067** |
 
 ### How an Item Gets Its Status
 
@@ -24,7 +24,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
-| Spheres of Power (`power`) | 293 | 11 | 0 | 1 | 0 | **305** |
+| Spheres of Power (`power`) | 294 | 10 | 0 | 1 | 0 | **305** |
 | Spheres of Might (`might`) | 130 | 5 | 0 | 1 | 1 | **137** |
 | Spheres of Guile (`guile`) | 73 | 2 | 0 | 0 | 1 | **76** |
 | Champions of the Spheres (`champions`) | 132 | 4 | 0 | 0 | 0 | **136** |
@@ -38,7 +38,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | `sphere` | 70 | 5 | 0 | 0 | 0 | **75** |
-| `class` | 34 | 8 | 0 | 0 | 1 | **43** |
+| `class` | 35 | 7 | 0 | 0 | 1 | **43** |
 | `class-subpage` | 2 | 0 | 0 | 0 | 1 | **3** |
 | `archetype` | 391 | 3 | 0 | 0 | 0 | **394** |
 | `prestige-class` | 15 | 0 | 0 | 0 | 1 | **16** |
@@ -68,10 +68,10 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | `might` | 2,828 | Live Spheres / carrier content |
 | `neutral` | 2 | Live Spheres / carrier content |
 | `pf1e` | 69 | Live Spheres / carrier content |
-| `power` | 9,997 | Live Spheres / carrier content |
-| **Live subtotal** | **16,486** | Indexed & routed |
+| `power` | 10,037 | Live Spheres / carrier content |
+| **Live subtotal** | **16,526** | Indexed & routed |
 | **Staged sibling systems (9 archives)** | **1,089** | Staged only — parked under `#170` (SPEC V92/V94) |
-| **Total `src/content/` Markdown files** | **17,575** | Verified by `scripts/validate.mjs` |
+| **Total `src/content/` Markdown files** | **17,615** | Verified by `scripts/validate.mjs` |
 
 ## Sample Character Builds (22 of 22 Ported)
 
@@ -107,7 +107,7 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 | Category | Open Items | Favored Class Bonuses | Other | Pages | Pages (open items) |
 |---|---:|---:|---:|---:|---|
 | sphere | 19 | 0 | 19 | 5 | alchemy (2), creation (1), divination (1), faction (1), technomancy (14) |
-| class | 9 | 3 | 6 | 8 | advisor (1), eliciter (1), fey-adept (1), reaper (1), sentinel (1), striker (1), symbiat (2), technician (1) |
+| class | 8 | 3 | 5 | 7 | advisor (1), fey-adept (1), reaper (1), sentinel (1), striker (1), symbiat (2), technician (1) |
 | feats | 6 | 0 | 6 | 6 | champion-feats (1), chance-feats (1), channeling-feats (1), drawback-feats (1), general-feats (1), squadron-feats (1) |
 | rules | 5 | 0 | 5 | 1 | divine-talents (5) |
 | archetype | 3 | 0 | 3 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (1) |
@@ -223,7 +223,7 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 | Priority Queue | Open Pages | Open Items | Representative Open Slugs |
 |---|---:|---:|---|
 | **P0: Core Sphere Parity Fixes** | 4 | 5 | `alchemy`, `creation`, `divination`, `faction` |
-| **P0: Power Class-Feature Collisions & Gaps** | 3 | 4 | `eliciter`, `fey-adept`, `symbiat` |
+| **P0: Power Class-Feature Collisions & Gaps** | 2 | 3 | `fey-adept`, `symbiat` |
 | **P1: Might, Guile & Champions Classes & Traits** | 5 | 5 | `reaper`, `advisor`, `sentinel`, `striker`, `technician` |
 | **P1: Partial & Missing Feat Categories** | 6 | 6 | `chance-feats`, `general-feats`, `champion-feats`, `channeling-feats`, `drawback-feats`, `squadron-feats` |
 | **P1: Traditions, Oaths, Traits & Virtues** | 0 | 0 | Cleared |

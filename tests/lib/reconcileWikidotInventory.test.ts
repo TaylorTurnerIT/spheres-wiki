@@ -1274,4 +1274,64 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("closes empty structural container headings as out-of-scope before matching", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-empty-"));
+    try {
+      const loveRel =
+        "src/content/ultimate-spheres-of-power/power/class-traits/eliciter/eliciter-love.md";
+      writeTempFiles(dir, [
+        [
+          "ultimate-spheres-of-power/power/class-traits/eliciter/eliciter-love.md",
+          "---\nid: eliciter-love\nname: Love\nfeatureId: eliciter-emotions\ntags: []\n---\n\nCharming touch.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "eliciter",
+            title: "Eliciter",
+            system: "power",
+            category: "class",
+            status: "ported",
+            shard: "04_power_classes",
+            repo_paths: [loveRel],
+            items: [
+              {
+                id: "list-of-emotions",
+                name: "List of Emotions",
+                kind: "class-feature",
+                status: "ported",
+                repo_path: loveRel,
+                evidence: "source-text",
+              },
+              {
+                id: "eliciter-emotion-love",
+                name: "Love",
+                kind: "class-trait",
+                status: "ported",
+                repo_path: loveRel,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const eliciter = res.pages[0];
+      expect(eliciter.items[0].status).toBe("out-of-scope");
+      expect(eliciter.items[0].repo_path).toBeNull();
+      expect(eliciter.items[0].evidence).toBeUndefined();
+      expect(eliciter.items[1].status).toBe("ported");
+      expect(eliciter.status).toBe("ported");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

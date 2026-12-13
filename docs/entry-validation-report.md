@@ -6,18 +6,18 @@ Deterministic single-core comparison of every in-scope item in `docs/wikidot-inv
 
 | Verdict | Items | Share | Meaning |
 |---|---:|---:|---|
-| **exact** | 17836 | 91.0% | 100% ordered token match, zero number/negation/markup issues |
+| **exact** | 17886 | 91.3% | 100% ordered token match, zero number/negation/markup issues |
 | **equivalent** | 163 | 0.8% | 100% rules match after moved frontmatter metadata or structured check |
-| **minor-drift** | 433 | 2.2% | >=95% recall (>=90% standalone precision), zero number/negation/markup issues |
-| **mismatch** | 901 | 4.6% | Missing/extra text, changed number/dice/level, changed negation, or raw markup leak |
+| **minor-drift** | 430 | 2.2% | >=95% recall (>=90% standalone precision), zero number/negation/markup issues |
+| **mismatch** | 852 | 4.3% | Missing/extra text, changed number/dice/level, changed negation, or raw markup leak |
 | **missing** | 12 | 0.1% | No matched file on disk |
 | **unlocated** | 251 | 1.3% | Archive source block could not be located cleanly for automated diff |
-| **Total evaluated** | **19596** | **100.0%** | Across **709** in-scope Wikidot archive pages |
+| **Total evaluated** | **19594** | **100.0%** | Across **709** in-scope Wikidot archive pages |
 
-- **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **18432** of **19596** (94.1%).
+- **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **18479** of **19594** (94.3%).
 - **Original Wikidot self-conflicts (`exactOnPage` set):** **268** `mismatch` and **181** `minor-drift` entries already match another Wikidot archive page `exact`/`equivalent`. Those entries reflect conflicting text between two pages on the original Wikidot site.
-- **True repo/converter drift (excluding original-wiki self-conflicts):** **633** `mismatch` (3.2%) and **252** `minor-drift` (1.3%).
-- **Coverage boundary:** `docs/wikidot-inventory.json` maps **12008** of **16486** live Markdown files in `src/content/`. The remaining **4478** live files (mostly Original Spheres of Power `old-*.txt` counterparts, tag definitions, and multi-edition siblings) are not indexed in `docs/wikidot-inventory.json` and remain outside this per-item proof file.
+- **True repo/converter drift (excluding original-wiki self-conflicts):** **584** `mismatch` (3.0%) and **249** `minor-drift` (1.3%).
+- **Coverage boundary:** `docs/wikidot-inventory.json` maps **12010** of **16526** live Markdown files in `src/content/`. The remaining **4516** live files (mostly Original Spheres of Power `old-*.txt` counterparts, tag definitions, and multi-edition siblings) are not indexed in `docs/wikidot-inventory.json` and remain outside this per-item proof file.
 
 ## Mismatch Breakdown by Cause
 
@@ -25,10 +25,10 @@ A single mismatch entry can trigger more than one cause.
 
 | Cause | Entries |
 |---|---:|
-| Recall below 95% (missing source words) | 521 |
-| Standalone/section precision below 90% (>=5 extra words) | 407 |
-| Changed numbers, dice, levels, or signs | 549 |
-| Changed or dropped negation / polarity words | 325 |
+| Recall below 95% (missing source words) | 472 |
+| Standalone/section precision below 90% (>=5 extra words) | 388 |
+| Changed numbers, dice, levels, or signs | 509 |
+| Changed or dropped negation / polarity words | 295 |
 | Raw Wikidot markup or `*Source:*` leaks in body | 0 |
 
 ## Breakdown by Comparison Mode
@@ -36,29 +36,29 @@ A single mismatch entry can trigger more than one cause.
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `none` | 0 | 0 | 0 | 0 | 12 | 251 | **263** |
-| `shared-section` | 6359 | 0 | 71 | 94 | 0 | 0 | **6524** |
-| `shared-window` | 509 | 2 | 12 | 105 | 0 | 0 | **628** |
-| `standalone` | 10968 | 68 | 350 | 702 | 0 | 0 | **12088** |
+| `shared-section` | 6358 | 0 | 70 | 92 | 0 | 0 | **6520** |
+| `shared-window` | 509 | 2 | 13 | 102 | 0 | 0 | **626** |
+| `standalone` | 11019 | 68 | 347 | 658 | 0 | 0 | **12092** |
 | `structured` | 0 | 93 | 0 | 0 | 0 | 0 | **93** |
 
 ## Breakdown by System
 
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `champions` | 2295 | 0 | 23 | 60 | 1 | 22 | **2401** |
-| `guile` | 2619 | 0 | 40 | 94 | 0 | 6 | **2759** |
-| `might` | 3713 | 3 | 39 | 100 | 3 | 15 | **3873** |
+| `champions` | 2300 | 0 | 23 | 55 | 1 | 22 | **2401** |
+| `guile` | 2622 | 0 | 40 | 91 | 0 | 6 | **2759** |
+| `might` | 3716 | 3 | 40 | 96 | 3 | 15 | **3873** |
 | `multi` | 2302 | 1 | 13 | 12 | 5 | 33 | **2366** |
 | `pf1e` | 229 | 0 | 2 | 12 | 0 | 3 | **246** |
-| `power` | 6678 | 159 | 316 | 623 | 3 | 172 | **7951** |
+| `power` | 6717 | 159 | 312 | 586 | 3 | 172 | **7949** |
 
 ## Breakdown by Category
 
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `archetype` | 3335 | 1 | 76 | 205 | 2 | 141 | **3760** |
+| `archetype` | 3346 | 1 | 78 | 192 | 2 | 141 | **3760** |
 | `bestiary` | 171 | 0 | 2 | 3 | 0 | 0 | **176** |
-| `class` | 3010 | 0 | 41 | 195 | 2 | 25 | **3273** |
+| `class` | 3046 | 0 | 36 | 162 | 2 | 25 | **3271** |
 | `class-options` | 360 | 0 | 3 | 3 | 0 | 6 | **372** |
 | `class-subpage` | 36 | 0 | 0 | 0 | 0 | 2 | **38** |
 | `example-build` | 18 | 0 | 0 | 0 | 0 | 0 | **18** |
@@ -71,7 +71,7 @@ A single mismatch entry can trigger more than one cause.
 | `prestige-class` | 144 | 6 | 0 | 8 | 0 | 8 | **166** |
 | `races` | 353 | 0 | 4 | 6 | 0 | 1 | **364** |
 | `rules` | 2438 | 0 | 83 | 132 | 5 | 55 | **2713** |
-| `sphere` | 5142 | 12 | 85 | 141 | 3 | 9 | **5392** |
+| `sphere` | 5145 | 12 | 85 | 138 | 3 | 9 | **5392** |
 | `templates` | 54 | 0 | 0 | 1 | 0 | 0 | **55** |
 | `traditions` | 531 | 144 | 9 | 37 | 0 | 1 | **722** |
 
@@ -80,8 +80,6 @@ A single mismatch entry can trigger more than one cause.
 | Page | Mismatches | Sample Flagged Items |
 |---|---:|---|
 | `casting-traditions` | 22 | `alternate-aegis`, `caller`, `circle-of-symbols` |
-| `hedgewitch` | 19 | `hedgewitch`, `hedgewitch-path-academia` (recall=0.3927 nums:+one,-1), `hedgewitch-path-astrology` (recall=0.7604 nums:-one,+one) |
-| `eliciter` | 16 | `eliciter`, `eliciter-emotion-apathy` (recall=0.8634 nums:+1 neg:+only,+instead), `eliciter-emotion-aversion` (recall=0.92) |
 | `casting-traditions-2` | 15 | `alchemist` (recall=0 nums:-+1), `apothecary` (recall=0.6585 nums:-+1,-six), `bardic-magic` (recall=0.7176 nums:-+1) |
 | `conduit` | 12 | `conduit` (recall=0.8984 nums:-4d6,-10), `conduit-cognizance-evolve-dweomer-augment-comprehension-any-wondrous-item-that-occupies-the-eyes-slot` (recall=0.9286), `conduit-cognizance-protoarcanum-genesis-of-form-mind-or-divination-sphere-or-divination-or-enchantment-spell` (recall=0.8571) |
 | `ravener` | 12 | `aberration` (recall=0.2414 nums:-10th,-+4), `animal` (recall=0.2418 nums:-10th,-two neg:-not), `construct` (recall=0.25 nums:-10th,-2 neg:-cannot,-unless) |
@@ -101,7 +99,6 @@ A single mismatch entry can trigger more than one cause.
 | `creation` | 5 | `corp-criadhach` (recall=0.6903 nums:-1,-20), `create` (neg:+not), `creation` (recall=0) |
 | `dendrite` | 5 | `ancient-echoes`, `dendrite`, `grand-secrets` (nums:+one neg:+instead) |
 | `equipment-sphere` | 5 | `cavalry-ready` (recall=0.7727), `firearm-proficiency`, `goblin-heritage` (recall=0.8667) |
-| `faction` | 5 | `optional-detailed-statistics` (recall=0.6844 nums:-1,-+1), `requisition` (recall=0.4297 nums:-one,-500 neg:-not,-except), `retainer-package` (nums:+one,++2 neg:+not,+only) |
 | `faithful-shepherd` | 5 | `hand-of-the-gods` (nums:+8,+5th), `keep-the-faith` (nums:+3rd), `minister-to-the-faithful` (nums:+9th) |
 | `herbalism` | 5 | `herbal-package` (recall=0.79 nums:-+2,-1 neg:-instead,-never), `horticulturist` (nums:+one neg:+only), `natural-sciences` (nums:+one neg:+only) |
 | `magical-items` | 5 | `forge-charm`, `item-base-power-creation` (recall=0.8367), `item-base-power-divination` (neg:+instead) |
@@ -109,6 +106,9 @@ A single mismatch entry can trigger more than one cause.
 | `sphere-summoner` | 5 | `aspect` (recall=0.7561 neg:-instead), `casting`, `eidolon` (recall=0.3725 nums:-1,-2 neg:-not) |
 | `spirit-mender` | 5 | `bound-spirits` (recall=0.9308 nums:+1,+3 neg:+cannot,-only), `casting` (recall=0.9184), `class-skills` (recall=0.9167) |
 | `ai-and-mechanoids` | 4 | `mechanoid-upgrade-enclosure` (recall=0.1534 nums:-3,-first neg:-not,-only), `mechanoid-upgrade-innate-prosthetic` (recall=0.7039 nums:-first neg:-never,-unless), `mechanoid-upgrade-passenger-seats` (recall=0.4352 nums:-16 neg:-only,-not) |
+| `alternate-racial-traits` | 4 | `catfolk-black-cat`, `kobold-dragons-breath`, `rougarou-spheres-authors-note` (nums:++2) |
+| `blacksmith` | 4 | `blacksmith` (recall=0.7305 nums:-first), `blacksmith-acf-skilled-tinkerer` (nums:+first), `blacksmith-crafting-competence` |
+| `conscript` | 4 | `conscript` (recall=0.731 nums:-first), `conscript-sphere-barroom` (recall=0.6277 nums:-3rd,-1), `conscript-sphere-gladiator` (recall=0.6017 nums:-3rd,-8th) |
 
 ## Original Wikidot Self-Conflicts (Exact on Canonical Page)
 
