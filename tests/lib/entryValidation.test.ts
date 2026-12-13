@@ -1207,5 +1207,20 @@ describe("runValidation and renderValidationReport", () => {
         }),
       ).verdict,
     ).toBe("mismatch");
+
+    const leakedChoiceSelectionsMd = makeMd({
+      includeMatFocusDetails: false,
+    }).replace(
+      "boons: []",
+      [
+        "boons: []",
+        "choiceSelections:",
+        "  other-drawback-option:",
+        "    - creation",
+        "    - chosen-element",
+        '  material-focus-bad: "not-an-array"',
+      ].join("\n"),
+    );
+    expect(runTrad(leakedChoiceSelectionsMd).verdict).toBe("mismatch");
   });
 });

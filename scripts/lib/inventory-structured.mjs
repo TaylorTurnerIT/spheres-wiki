@@ -277,8 +277,8 @@ function collectChoiceSelectionTokens(choiceSelections, idNorm) {
   const prefix = `${idNorm.replace(/\s+/g, "-")}-`;
   const tokens = [];
   for (const [key, list] of Object.entries(choiceSelections)) {
-    if (!key.startsWith(prefix) && !Array.isArray(list)) continue;
-    for (const val of list ?? []) {
+    if (!key.startsWith(prefix) || !Array.isArray(list)) continue;
+    for (const val of list) {
       tokens.push(...normalizeText(val).split(" "));
     }
   }
@@ -327,8 +327,7 @@ function verifyDrawbackItem(item, allRefs, fm, state) {
     (ref) =>
       (ref.count ?? 1) === item.count &&
       (!item.sphere ||
-        !ref.sphere ||
-        normalizeText(ref.sphere) === item.sphere) &&
+        (Boolean(ref.sphere) && normalizeText(ref.sphere) === item.sphere)) &&
       optionTokensMatch(item, ref, fm),
   );
   if (!hit) {
