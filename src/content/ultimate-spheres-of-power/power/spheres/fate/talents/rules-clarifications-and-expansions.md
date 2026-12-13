@@ -31,10 +31,20 @@ If a GM wishes a game in which alignment plays a more key role in magic, they al
 One other concern a GM ought to decide if adding alignment descriptors to Spheres of Power is to determine exactly how severe an evil act it is to use an evil talent and how great a good act it is to use a good talent. Does creating a zombie instantly change your alignment? Does it take a few castings? Or is it readily counteracted by using the zombie to rescue orphans and defeat demons? Different GMs have different opinions on this, and even different source books have offered different answers. Because of this, players may come into a game with very different expectations. It isn't fun for most players to suddenly become evil because of a single act when you weren't expecting it, so, like many rules interpretations, it's usually a good idea to discuss your decision with your players before it comes up.
 
 ### Other rule systems
+
+#### Removing Alignment
 Alignment is a foundational rule of Pathfinder, with many spells and abilities dependent on it. Even Spheres of Power, which makes minimal assumptions about alignment, uses it extensively in the Fate sphere and some feats. Pathfinder Unchained offers options, however, for excising alignment from the game and replacing it with loyalties. In a campaign using these rules, several adjustments to Spheres of Power should be made.
+
+#### Affected classes
 
 **Ordained hunter (inquisitor archetype):** Remove the alignment requirement. Ordained hunters must have a loyalty to an alignment (or radiant or shadow, if using the radiant and shadow variant). The ordained hunter's empyreal tongue deed can be used whenever an ally confirms a critical hit against a creature whose loyalties are directly contrary to the ordained hunter's highest loyalty or reduces such an enemy to 0 hit points or lower. If using the subjective alignment variant, the ordained hunter is not required to have any particular loyalty and her empyreal tongue deed can be used whenever an ally confirms any critical hit or reduces any enemy to 0 hit points or lower.
 
 **Utterdark Champion (mageknight archetype):** Remove the alignment requirement. Utterdark champions must have a loyalty to evil (or shadow, if using the radiant and shadow variant). The utterdark champion's tenebrous smite ability affects creatures whose loyalties are directly contrary to the utterdark champion's highest loyalty. If using the subjective alignment variant, the utterdark champion is not required to have any particular loyalty and his tenebrous smite ability affects any creature caught in his area of darkness. The DR 10/ good granted by the unholy champion ability should be changed to another appropriate type of damage reduction, such as DR 10/radiant, DR 10/cold iron, or DR 10/silver.
 
 **Warrior of Holy Light (mageknight archetype):** Remove the alignment requirement. Warriors of holy light must have a loyalty to good (or radiance, if using the radiant and shadow variant). The warrior of holy light's luminous smite ability affects creatures whose loyalties are directly contrary to the warrior of holy light's highest loyalty. If using the subjective alignment variant, the warrior of holy light is not required to have any particular loyalty and his luminous smite ability affects any creature he attacks with his empowered weapon. The DR 10/evil granted by the warrior of the holy light ability should be changed to another appropriate type of damage reduction, such as DR 10/shadow, DR 10/cold iron, or DR 10/silver.
+
+#### Affected Feats
+
+**Align Spell:** Replace with Fervent Spell, below.
+
+[Anathema feats](/tags/anathema/): The anathema ability affects any living or undead creature with loyalties opposed to your highest loyalty, even if positive energy would not normally damage the target.
