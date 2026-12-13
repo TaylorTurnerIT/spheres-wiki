@@ -149,10 +149,11 @@ describe("generate-self-conflicts-report", () => {
     expect(
       groups.map((g) => `${g.page}->${g.exactOnPage}:${g.items.length}`),
     ).toEqual(["a-page->b-canon:2", "a-page->c-canon:1", "z-page->b-canon:1"]);
-    expect(groups[0].items.map((item) => item.mismatch.id)).toEqual([
-      "first-by-line",
-      "second-by-line",
-    ]);
+    expect(
+      groups[0].items.map(
+        (item: { mismatch: { id: string } }) => item.mismatch.id,
+      ),
+    ).toEqual(["first-by-line", "second-by-line"]);
   });
 
   it("focuses side-by-side excerpts on the first differing sentence and strips Wikidot div chrome", () => {
