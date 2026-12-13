@@ -46,7 +46,7 @@ Some Death talents are designated (ghost strike), which provide you with additio
 
 #### Dominion
 
-New to The Gravecaller's Handbook is an update and errata to a number of talents that previously used or interacted with the Master's Presence talent. This change standardizes the range of these talents to close range and taking the Ranged Death talent can increase this range.
+New to The Gravecaller’s Handbook is an update and errata to a number of talents that previously used or interacted with the Master’s Presence talent, primarily to use its range if you possessed the talent, or a default range otherwise. This change standardizes the range of these talents to close range and taking the Ranged Death talent can increase this range, instead of needing to take Master’s Presence additional times.
 
 This handbook has added the (dominion) descriptor to the following talents and advanced talent in addition to other minor changes:
 
