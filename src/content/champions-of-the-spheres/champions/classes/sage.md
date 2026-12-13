@@ -34,3 +34,5 @@ classTable: "{\"extraHeaders\":[\"AC Bonus\",\"Combat Talents\"],\"specialSource
 "When mind, body, and spirit are in harmony, even the impossible is within reach."
 
 Sages are masters of their internal energy, known as chi or ki, using martial techniques and discipline to foster and grow this energy within themselves. True masters of ki can mold this energy to suit any purpose, firing blasts of destructive energy, creating protective barriers, or boosting physical performance and abilities. Some sages even learn to use ki to stave off or reverse death.
+
+**Role:** A sage can use his ki abilities to attack from afar, enhance an ally's physical abilities, manipulate their opponents, or even heal wounds.

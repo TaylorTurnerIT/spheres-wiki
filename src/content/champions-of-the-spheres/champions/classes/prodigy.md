@@ -34,3 +34,5 @@ classTable: "{\"extraHeaders\":[\"Blended Training Talents\",\"Caster Level\"],\
 "I can do that."
 
 Brilliant warriors capable of combining martial and magic techniques into a seamless flow, bewildering allies and confounding foes with their flashes of inspiration that grant them unforeseen capability.
+
+**Role:** Prodigies are a diverse group, capable of filling many roles.

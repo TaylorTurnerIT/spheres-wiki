@@ -33,3 +33,5 @@ classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Casting, path benef
 ---
 
 The hedgewitch is a student dabbling in whatever arts interest them the most. Versatile and independent, they often have more tricks up their sleeves than opponents expect, and there's few problems they cannot help resolve.
+
+**Role:** Hedgewitches can fill virtually any role, depending on their selection of spheres and paths.

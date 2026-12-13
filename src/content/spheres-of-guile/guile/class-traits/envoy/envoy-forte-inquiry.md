@@ -38,3 +38,11 @@ At 14th level, the envoy can spend 10 minutes, expend his influence over a creat
 At 18th level, while the envoy has influence over a creature, the creature must succeed a Will saving throw whenever they attempt to intentionally tell a lie or be compelled to speak what they believe to be the truth instead, or stay silent. If the creature succeeds against this saving throw three consecutive times, the creature no longer is affected by this ability (but the envoy still has influence over them) for 24 hours.
 
 The envoy can spend 1 round and expend his influence over a creature to convince them to answer a single question as truthfully and forthcoming as they can. A successful Will saving throw negates this effect, and makes them immune against this ability for 24 hours. This is a mind-affecting compulsion effect.
+
+#### Forte-Specific Flairs
+
+An envoy who chooses the inquiry forte adds the following flairs to those he may select:
+
+- Clairvoyant Psychometry (requires envoy 9)
+- Pulse of the City (requires envoy 5)
+- Trace Rumor (requires envoy 11, spread rumor)

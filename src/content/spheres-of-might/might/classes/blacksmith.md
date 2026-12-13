@@ -31,3 +31,5 @@ classTable: "{\"extraHeaders\":[\"Combat Talents\"],\"specialSource\":{\"1\":\"C
 "The only joy greater than winning a prize with your own two hands is forging it."
 
 Blacksmiths are craftsman who forge the tools they need by hand. Blacksmiths are masters of equipment, both in its use on the battlefield as well as destroying the tools of their foes. While not all blacksmiths will go adventuring, those who do find their allies are more than grateful to have someone on board who can help them make the most of the tools of their trade.
+
+**Role:** Blacksmiths support their party by crafting and maintaining potent weapons and armor, and wade into battle leveling powerful blows.

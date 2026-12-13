@@ -34,3 +34,5 @@ classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Casting, spell pool
 ---
 
 Elementalists specialize in the command and control of elemental magic, using it to control the battle area, protect allies, and rain destruction down upon their foes.
+
+**Role:** Elementalists are magical warriors, wielding elemental damage with the same skill and tactical precision a fighter might wield their sword or bow.

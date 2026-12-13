@@ -28,3 +28,5 @@ classTable: "{\"extraHeaders\":[\"Combat Talents\"],\"specialSource\":{\"1\":\"B
 "You know what they say, a spear in the hand is… Well, it's a spear. Figure it out."
 
 Conscripts don't choose a life of battle, they have it thrust upon by them by fate or circumstance. Regardless of how they come to the battlefield, all conscripts who leave it alive do so because of the same two reasons: they have a natural gift for battle, and they figured out how to make do with the tools they had.
+
+**Role:** Conscripts learn all of their combat training on the battlefield, and typically learn to fill whatever role best suits the equipment they have to work with.
