@@ -2507,7 +2507,7 @@ We, the Operators of this Website, provide it as a public service to our users.
 
 ### Icon Attribution
 
-Placeholder sphere icons (Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism) use artwork from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): Icons made by [Delapouite](https://delapouite.com), [Lorc](http://lorcblog.blogspot.com), and Skoll.
+Placeholder sphere icons (Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism) use artwork from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): Icons made by [Delapouite](https://delapouite.com), [Lorc](http://lorcblog.blogspot.com), Skoll, and [Sparker](http://citizenparker.com).
 
 ### Terms of Use
 

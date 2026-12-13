@@ -268,6 +268,60 @@ describe("Header Search Client", () => {
     expect(html).toContain("esc close");
     expect(html).toContain("/ to focus");
   });
+
+  it("renders si-system-* icons at 32x32 without a hardcoded viewBox", () => {
+    const items: HeaderSearchItem[] = [
+      {
+        url: "/power/feats/extra-spell-points/",
+        title: "Extra Spell Points",
+        type: "feat",
+        system: "Spheres of Power",
+      },
+      {
+        url: "/might/magic-items/weapon/striker-blade/",
+        title: "Striker Blade",
+        type: "magic-item",
+        system: "Spheres of Might",
+      },
+      {
+        url: "/guile/classes/envoy/master-spy/",
+        title: "Master Spy",
+        type: "archetype",
+        system: "Spheres of Guile",
+      },
+      {
+        url: "/champions/classes/troubadour/",
+        title: "Troubadour",
+        type: "class",
+        system: "Champions of the Spheres",
+      },
+      {
+        url: "/about/",
+        title: "About Spheres Wiki",
+        type: "article",
+      },
+    ];
+
+    const { html, totalRendered } = renderResultsPanel(
+      groupSearchResults(items),
+      {},
+      "test",
+    );
+
+    expect(totalRendered).toBe(5);
+    expect(html).not.toContain('viewBox="-1 -1 18 18"');
+    for (const logo of [
+      "system-power",
+      "system-might",
+      "system-guile",
+      "system-champions",
+      "system-wiki",
+    ]) {
+      expect(html).toContain(
+        `<svg class="search-panel-sphere-icon" width="32" height="32" aria-hidden="true"><use href="#si-${logo}"/></svg>`,
+      );
+    }
+  });
 });
 
 describe("Header Search Client: magic items", () => {

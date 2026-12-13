@@ -318,7 +318,7 @@ function renderItemIcon(
   }
 
   const systemLogo = resolveSystemLogo(item);
-  return `<span class="search-panel-icon-wrap"><svg class="search-panel-sphere-icon" width="32" height="32" viewBox="-1 -1 18 18" aria-hidden="true"><use href="#si-${escapeHtml(systemLogo)}"/></svg></span>`;
+  return `<span class="search-panel-icon-wrap"><svg class="search-panel-sphere-icon" width="32" height="32" aria-hidden="true"><use href="#si-${escapeHtml(systemLogo)}"/></svg></span>`;
 }
 
 function renderBadges(item: HeaderSearchItem): string {
