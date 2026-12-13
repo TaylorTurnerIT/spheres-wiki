@@ -18,7 +18,11 @@ import {
   titleKeys,
   toEvidenceDocument,
 } from "./inventory-evidence.mjs";
-import { holdsClassStat, holdsTradition } from "./inventory-structured.mjs";
+import {
+  checkStructuredTradition,
+  holdsClassStat,
+  holdsTradition,
+} from "./inventory-structured.mjs";
 
 export const RECALL_THRESHOLD = 0.95;
 export const PRECISION_THRESHOLD = 0.9;
@@ -73,7 +77,7 @@ const CLASS_META_LINE_RE =
 const TRADITION_META_LINE_RE =
   /^\s*(?:\*{1,2}|__)?(?:Associated Spheres?|Feat|Bonus Talents?|Bonus Spell Points?|Incompatible)\s*[:*]/im;
 const NOTE_SUP_LINE_RE =
-  /^\s*\^\^\s*(?:\*{1,2}|__)?(?:Note|Clarification|Author'?s? Note)\b/i;
+  /^\s*\^\^\s*(?:\*{1,2}|__)?(?:(?:Wiki\s+)?Note|Clarification|Author'?s? Note)\b/i;
 const CHROME_NOISE_RE =
   /^\s*(?:\[\[.*\]\]|-{4,}|(?:\*\*|__)?Source:.*|\$\d+(?:\.\d\d)?|\^\^[^^\n]{1,20}\^\^)\s*$/i;
 const WIKIDOT_HEADING_RE = /^\s*(?:\+{1,6}\*?\s|##[a-z0-9]+\|.+##\s*$)/i;
@@ -514,9 +518,20 @@ function splitSourceMetadata(blockText, entryBody, fm) {
   };
 }
 
-function checkMovedMetadata(metaText, fmTokens) {
+function hasSingleSelectChoice(fm) {
+  return (
+    Array.isArray(fm?.choices) &&
+    fm.choices.some((c) => c?.max === 1 && (c.options?.length ?? 0) >= 2)
+  );
+}
+
+function checkMovedMetadata(metaText, fmTokens, fm = {}) {
   const rawTokens = tokenizeRules(metaText);
-  const contentTokens = rawTokens.filter((tok) => !META_LABEL_TOKENS.has(tok));
+  const dropChoiceOr =
+    hasSingleSelectChoice(fm) && /^\s*(?:\*\*|__)?Feat\s*:/im.test(metaText);
+  const contentTokens = rawTokens.filter(
+    (tok) => !META_LABEL_TOKENS.has(tok) && !(dropChoiceOr && tok === "or"),
+  );
   if (contentTokens.length === 0) {
     return {
       ok: true,
@@ -596,7 +611,7 @@ function evaluateAgainstSlice(opts) {
     ignoreEdgeExtra: !checkPrecision,
   });
   const metaCheck = usedMetadataSplit
-    ? checkMovedMetadata(metaText, fmTokens)
+    ? checkMovedMetadata(metaText, fmTokens, fm)
     : {
         ok: true,
         exact: true,
@@ -922,16 +937,100 @@ function makeStructuredResult(block) {
   };
 }
 
-function checkStructuredMatch(item, blocks, parsedEntry, relRepo) {
+function evaluateStructuredTradition(block, parsedEntry, item, leaks) {
+  const sliceText = stripLeadingTitle(
+    parsedEntry.body,
+    item,
+    parsedEntry.frontmatter,
+  );
+  const { proseText, usedStructured, ok, missingNumbers, missingSamples } =
+    checkStructuredTradition(block.text, parsedEntry.frontmatter, sliceText);
+  if (!usedStructured) return null;
+
+  const cleanProse = proseText
+    .split(/\r?\n/)
+    .filter((line) => !SOURCE_LINE_RE.test(line))
+    .join("\n");
+  const srcTokens = tokenizeRules(cleanProse);
+  const entryTokens = tokenizeRules(sliceText);
+  const diff = analyzeTokenDiff(srcTokens, entryTokens);
+  const changedNumbers = [...diff.changedNumbers, ...missingNumbers];
+  const verdict = resolveVerdict({
+    leaks,
+    metaOk: ok,
+    metaExact: ok,
+    changedNumbers,
+    changedNegations: diff.changedNegations,
+    diff,
+    checkPrecision: true,
+    usedMetadataSplit: true,
+  });
+
+  return {
+    verdict,
+    mode: "structured",
+    sourceLine: block.line ?? null,
+    sourceHash: shortSha256(tokenizeRules(block.text).join(" ")),
+    sourceWords: diff.sourceWords,
+    entryWords: diff.entryWords,
+    recall: diff.recall,
+    precision: diff.precision,
+    missingWords: diff.missingWords,
+    extraWords: diff.extraWords,
+    changedNumbers,
+    changedNegations: diff.changedNegations,
+    missingSamples: [...diff.missingSamples, ...missingSamples].slice(0, 3),
+    extraSamples: diff.extraSamples,
+    leaks,
+  };
+}
+
+function bestStructuredTradition(blocks, parsedEntry, item, leaks) {
+  let best = null;
+  for (const block of blocks) {
+    const candidate = evaluateStructuredTradition(
+      block,
+      parsedEntry,
+      item,
+      leaks,
+    );
+    if (candidate && (!best || compareCandidates(candidate, best) < 0)) {
+      best = candidate;
+    }
+  }
+  return best;
+}
+
+function matchesStatOrLegacyTradition(maybeStat, maybeTrad, name, blocks, doc) {
+  if (maybeStat && blocks.some((b) => holdsClassStat(name, b.text, doc))) {
+    return makeStructuredResult(blocks[0]);
+  }
+  if (maybeTrad && blocks.some((b) => holdsTradition(b.text, doc))) {
+    return makeStructuredResult(blocks[0]);
+  }
+  return null;
+}
+
+function isTraditionCandidate(item) {
+  return item.kind === "tradition" || /tradition/i.test(item.section ?? "");
+}
+
+function checkStructuredMatch(item, blocks, parsedEntry, relRepo, leaks = []) {
   const name = String(item.name ?? item.id);
   const maybeStat = STRUCTURED_STAT_NAME_RE.test(name);
-  const maybeTrad = /tradition/i.test(item.section ?? "");
+  const maybeTrad = isTraditionCandidate(item);
   if (!maybeStat && !maybeTrad) return null;
-  const doc = parsedEntry.getEvidenceDoc(relRepo);
-  const matched =
-    (maybeStat && blocks.some((b) => holdsClassStat(name, b.text, doc))) ||
-    (maybeTrad && blocks.some((b) => holdsTradition(b.text, doc)));
-  return matched ? makeStructuredResult(blocks[0]) : null;
+  if (maybeTrad && parsedEntry.frontmatter?.cam) {
+    return bestStructuredTradition(blocks, parsedEntry, item, leaks);
+  }
+  if (leaks.length > 0) return null;
+  return matchesStatOrLegacyTradition(
+    maybeStat,
+    maybeTrad,
+    name,
+    blocks,
+    parsedEntry.getEvidenceDoc(relRepo),
+  );
 }
 
 function tokenOverlapScore(srcTokens, candidateTokens) {
@@ -1110,7 +1209,6 @@ function compactRecord(base, result) {
 
 function evaluateBestCandidate({
   blocks,
-  rawBlocks,
   parsedEntry,
   item,
   page,
@@ -1130,15 +1228,14 @@ function evaluateBestCandidate({
     candidates.push(evaluated);
     if (evaluated.verdict === "exact") return evaluated;
   }
-  if (leaks.length === 0) {
-    const structured = checkStructuredMatch(
-      item,
-      rawBlocks,
-      parsedEntry,
-      item.repo_path,
-    );
-    if (structured) candidates.push(structured);
-  }
+  const structured = checkStructuredMatch(
+    item,
+    blocks,
+    parsedEntry,
+    item.repo_path,
+    leaks,
+  );
+  if (structured) candidates.push(structured);
   candidates.sort(compareCandidates);
   return candidates[0];
 }
@@ -1185,7 +1282,6 @@ export function validateInventoryItem(opts) {
 
   const best = evaluateBestCandidate({
     blocks,
-    rawBlocks,
     parsedEntry,
     item,
     page,
