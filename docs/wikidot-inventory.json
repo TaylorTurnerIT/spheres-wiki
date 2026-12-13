@@ -39818,7 +39818,7 @@
           "status": "unverified",
           "repo_path": "src/content/ultimate-spheres-of-power/power/articles/casting-traditions/rules.md",
           "matched_path": "src/content/ultimate-spheres-of-power/power/articles/casting-traditions/rules.md",
-          "unmatched_paragraphs": 2
+          "unmatched_paragraphs": 1
         },
         {
           "name": "Magic Type: Arcane, Divine, and Psychic Magic",
@@ -39910,9 +39910,11 @@
         "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/custom/flame-blooded.md",
         "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/custom/gadgeteer.md",
         "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/card/hearthmage.md",
+        "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/standard/hunter.md",
         "src/content/players-guide-to-skybourne/power/casting-traditions/traditions/variants/hunter-druidic.md",
         "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/custom/hypnotism.md",
         "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/custom/inherent-divinity.md",
+        "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/standard/inquisitor.md",
         "src/content/players-guide-to-skybourne/power/casting-traditions/traditions/variants/inquisitor-divine-petitioner.md",
         "src/content/cataclysm-handbook/power/casting-traditions/traditions/custom/keeper.md",
         "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/custom/ley-line-tapper.md",
@@ -40023,21 +40025,21 @@
         },
         {
           "name": "Hunter",
-          "id": "hunter-druidic",
+          "id": "hunter",
           "kind": "tradition",
           "section": "Standard Traditions",
-          "source_book": "The Player's Guide to Skybourne",
+          "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/casting-traditions/traditions/variants/hunter-druidic.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/standard/hunter.md"
         },
         {
           "name": "Inquisitor",
-          "id": "inquisitor-divine-petitioner",
+          "id": "inquisitor",
           "kind": "tradition",
           "section": "Standard Traditions",
-          "source_book": "The Player's Guide to Skybourne",
+          "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/players-guide-to-skybourne/power/casting-traditions/traditions/variants/inquisitor-divine-petitioner.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/standard/inquisitor.md"
         },
         {
           "name": "Magus",

@@ -189,7 +189,7 @@ The archive has no block under the name of each item, and the text check does no
 
 | Page | Item | Page paragraphs not in its own files |
 |---|---|---:|
-| `casting-traditions` | Casting Traditions Rules | 2 |
+| `casting-traditions` | Casting Traditions Rules | 1 |
 | `divine-talents` | Deific Talents General Rules | 21 |
 | `inventioneering` | Inventioneering Expanded Rules | 1 |
 | `technomancy` | Wild Magic Table | 15 |
