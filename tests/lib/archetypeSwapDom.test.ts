@@ -8,6 +8,7 @@ import {
 } from "../../src/lib/archetypeSwapDom";
 import {
   matchBaseFeature,
+  sourceSubAbility,
   splitCellText,
 } from "../../src/lib/archetypeSwapTable";
 
@@ -76,6 +77,15 @@ function feature(
 }
 
 const archetypeName = () => "Arc";
+
+/** Replace the last two Special cells with plain text. */
+function renderSpecial(third: string, fourth: string): void {
+  const cells = document.querySelectorAll(
+    ".class-progression-table td:nth-child(2)",
+  );
+  cells[2].textContent = third;
+  cells[3].textContent = fourth;
+}
 
 const texts = (selector: string) =>
   Array.from(document.querySelectorAll(selector), (node) =>
@@ -146,6 +156,11 @@ describe("applyArchetypeSwap", () => {
       "One rules.",
       "Two rules.",
     ]);
+    expect(hrefs("#training .archetype-annotation a")).toEqual([
+      "#one",
+      "#two",
+    ]);
+    expect(texts("#one .archetype-mod-body")).toEqual(["One rules."]);
     expect(special()[2]).toBe("Training (Arc Altered)");
     expect(texts(".toc-altered-badge")).toEqual(["(Altered)"]);
   });
@@ -170,6 +185,41 @@ describe("applyArchetypeSwap", () => {
       "#training",
       "#blade",
     ]);
+  });
+
+  it("gives each block of one altering feature its own anchor", () => {
+    applyArchetypeSwap(
+      document,
+      [feature("tweak", "Tweak", { alters: ["training", "trick"] })],
+      archetypeName,
+    );
+
+    expect(hrefs(".archetype-annotation a")).toEqual([
+      "#tweak--trick",
+      "#tweak",
+    ]);
+    expect(document.querySelectorAll("#tweak, #tweak--trick")).toHaveLength(2);
+  });
+
+  it("names the replacer whose rules name the sub-ability", () => {
+    renderSpecial("Bond (wings)", "Bond (bite), trick (fast)");
+    document
+      .querySelector(".class-progression-table a")
+      ?.setAttribute("data-sub-ability", "Bond (wings)");
+    applyArchetypeSwap(
+      document,
+      [
+        feature("blade", "Blade", {
+          replaces: ["bond-su"],
+          html: "<p>Replaces bond (wings).</p>",
+        }),
+        feature("hide", "Hide", { level: 2, replaces: ["bond-su"] }),
+        feature("ruse", "Ruse", { replaces: ["trick"] }),
+      ],
+      archetypeName,
+    );
+
+    expect(special()).toEqual(["Blade", "Ruse", "Blade", "Hide, Ruse"]);
   });
 
   it("hides the other base features that one feature replaces", () => {
@@ -228,6 +278,16 @@ describe("plain table cells", () => {
       "Bond (+3, 2x)",
       "Trick",
     ]);
+  });
+
+  it("finds the sub-ability that the source table names", () => {
+    const source =
+      "Dragon bond (advanced bite) dragon caller (medium), drake talent";
+    expect(sourceSubAbility(source, "bond", "Dragon Bond (Su)")).toBe(
+      "Dragon bond (advanced bite)",
+    );
+    expect(sourceSubAbility(source, "talent", "Drake Talent")).toBeUndefined();
+    expect(sourceSubAbility(undefined, "bond", "Dragon Bond")).toBeUndefined();
   });
 
   it("matches the longest base feature name as a whole word", () => {

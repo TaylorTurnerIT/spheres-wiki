@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { url } from "@/lib/url";
+import { specialFeatureLink } from "@/lib/specialFeatureLink";
 import WikiPage from '@/layouts/WikiPage.astro';
 import SourceBookCallout from '@/components/SourceBookCallout.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
@@ -336,7 +337,7 @@ for (let lvl = 1; lvl <= maxLevel; lvl++) {
 
   const featsAtLevel = featuresByLevel[lvl] || [];
   const special = featsAtLevel.length > 0
-    ? featsAtLevel.map(f => `<a href="#${f.id}" class="table-feature-link">${f.name}</a>`).join(", ")
+    ? featsAtLevel.map(f => specialFeatureLink(f.id, f.name, classTable?.specialSource?.[lvl])).join(", ")
     : (classTable?.specialSource?.[lvl] || "—");
 
   const extraVals = classTable?.extraRowData?.[lvl] || [];

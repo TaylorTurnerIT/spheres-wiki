@@ -232,11 +232,20 @@ function addAlteration(
   const { feature, hostId, targetId } = alteration;
   const archetype = names.archetype(feature.archetypeId);
   const target = hostId === targetId ? "this feature" : names.base(targetId);
+  const block = element("div", "archetype-modification-block");
+  const link = featureLink(feature);
+  // A feature that only alters has no card, so its block takes the anchor.
+  if (!alteration.reference) {
+    block.id = document.getElementById(feature.featureId)
+      ? `${feature.featureId}--${targetId}`
+      : feature.featureId;
+    link.href = `#${block.id}`;
+  }
   const note = annotation(
     "alters",
     archetype,
     `Alters ${target}. See `,
-    featureLink(feature),
+    link,
     " below.",
   );
   const notes = queryAll(host, ":scope > .archetype-annotation");
@@ -244,7 +253,6 @@ function addAlteration(
     notes[notes.length - 1] ?? host.querySelector(".class-feature-heading");
   anchor?.after(note);
 
-  const block = element("div", "archetype-modification-block");
   block.append(
     annotation("alters", archetype, `Modification: ${feature.name}`),
     alterationBody(alteration),
