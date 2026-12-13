@@ -2509,6 +2509,8 @@ We, the Operators of this Website, provide it as a public service to our users.
 
 Placeholder sphere icons (Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism) use artwork from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): Icons made by [Delapouite](https://delapouite.com), [Lorc](http://lorcblog.blogspot.com), Skoll, and [Sparker](http://citizenparker.com).
 
+The Spheres of Might crossed axes emblem incorporates [Crossed Axes](https://thenounproject.com/icon/crossed-axes-240658/) by Guvnor Co. from [The Noun Project](https://thenounproject.com/), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
 ### Terms of Use
 
 Please carefully review the Terms of Use that govern your use of the Website.  Please note that your use of the Website constitutes your unconditional agreement to follow and be bound by these Terms and Conditions of Use.  If you (the "User") do not agree to them, do not use the Website, provide any materials to the Website or download any materials from them.
