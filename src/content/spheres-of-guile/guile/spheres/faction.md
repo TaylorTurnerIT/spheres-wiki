@@ -61,7 +61,9 @@ The Faction sphere offers a way to effectively turn some non-monetary resources 
 > 
 > Outright betrayal always has severe consequences. Your requisitions are usually limited and you might be expelled. Re-joining such a faction is typically an adventure in itself; the quickest way to regain your Faction sphere abilities is typically to join a faction more in line with your behavior, as described in the New and Old Factions.
 > 
-> **Disguises and Your Faction:** If you have multiple personas, only one of those personas can requisition or gain benefits from being recognized as affiliated with your faction. A creature successfully disguised as you can access your faction talent benefits and spend your authorizations, but only if they are familiar with your faction’s inner workings. Generally, faction contacts see through Disguise check results of up to 26 + your ranks in the associated skill (including the +6 bonus to Perception for being associates). Naturally, actions you take while successfully disguised do not change your faction’s opinion of you.
+> **Disguises and Your Faction:** If you have multiple personas, only one of those personas can requisition or gain benefits from being recognized as affiliated with your faction. A creature successfully disguised as you can access your faction talent benefits and spend your authorizations, but only if they are familiar with your faction’s inner workings.
+> 
+> Generally, faction contacts see through Disguise check results of up to 26 + your ranks in the associated skill (including the +6 bonus to Perception for being associates). Naturally, actions you take while successfully disguised do not change your faction’s opinion of you.
 
 ### Retainer Package
 
@@ -90,7 +92,7 @@ You know how to manage people and spot talent.
 
 **Ability Scores** 15 in one, 10 in each of the rest; **Hit Dice** d8 (5 hp per level); **Base Attack Bonus** medium; **Saves** Fort (poor), Ref (poor), Will (good) **Equipment** Any tools to use their skills worth no more than your temporary resource budget
 
-**Role:** A retainer’s role indicates what they expect to do for you. Retainers generally require a successful Diplomacy check to persuade them to take on risky tasks that are not listed for their role. Dangerous or illegal work punishable by imprisonment has the +15 Diplomacy DC increase for the risk of punishment.
+**Role:** A retainer's role indicates what they expect to do for you. Retainers generally require a successful Diplomacy check to persuade them to take on risky tasks that are not listed for their role. Dangerous or illegal work punishable by imprisonment has the +15 Diplomacy DC increase for the risk of punishment.
 
 You cannot requisition a retainer to face likely death or commit a crime punishable by execution. A newly requisitioned retainer typically has a starting attitude of indifferent toward you, although the GM can decide otherwise when it makes sense.
 
