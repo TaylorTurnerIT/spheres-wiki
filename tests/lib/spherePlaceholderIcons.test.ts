@@ -21,6 +21,28 @@ const PLACEHOLDER_IDS = [
   "occultism",
 ] as const;
 
+const FALLBACK_IDS = [
+  "fallback",
+  "fallback-power",
+  "fallback-might",
+  "fallback-guile",
+  "fallback-champions",
+] as const;
+
+function readComponent(relPath: string): string {
+  return readFileSync(path.join(ROOT, relPath), "utf8");
+}
+
+function extractMedallionFrame(): string {
+  const match = spriteSource.match(
+    /<g\s+id="medallion-frame"[^>]*>[\s\S]*?<\/g>/,
+  );
+  if (!match) {
+    throw new Error('Missing <g id="medallion-frame"> in SVGSprite.astro');
+  }
+  return match[0];
+}
+
 function extractSymbolBlock(id: string): string {
   const match = spriteSource.match(
     new RegExp(`<symbol\\s+id="si-${id}"[^>]*>[\\s\\S]*?</symbol>`),
@@ -38,8 +60,62 @@ describe("Game-icons.net placeholder sphere medallions", () => {
       expect(symbol).toMatch(
         /^<symbol\s+id="si-[^"]+"\s+viewBox="0 0 512 512">/,
       );
+      expect(symbol).toContain('<use href="#medallion-frame" />');
       expect(symbol).toContain("currentColor");
       expect(symbol).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    }
+  });
+
+  it("extracts #medallion-frame with currentColor only and keeps it out of icon discovery", () => {
+    const frame = extractMedallionFrame();
+    expect(frame).toContain("currentColor");
+    expect(frame).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+
+    const discovered = new Set(
+      Array.from(
+        spriteSource.matchAll(/<symbol\s+id="si-([^"]+)"/g),
+        (m) => m[1],
+      ),
+    );
+    expect(discovered.has("medallion-frame")).toBe(false);
+    expect(spriteSource).not.toMatch(/<symbol\s+id="si-medallion-frame"/);
+  });
+
+  it("defines all 5 fallback medallion symbols using #medallion-frame and currentColor only", () => {
+    const discovered = new Set(
+      Array.from(
+        spriteSource.matchAll(/<symbol\s+id="si-([^"]+)"/g),
+        (m) => m[1],
+      ),
+    );
+
+    for (const id of FALLBACK_IDS) {
+      const symbol = extractSymbolBlock(id);
+      expect(symbol).toMatch(
+        /^<symbol\s+id="si-[^"]+"\s+viewBox="0 0 512 512">/,
+      );
+      expect(symbol).toContain('<use href="#medallion-frame" />');
+      expect(symbol).toContain("currentColor");
+      expect(symbol).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+      expect(discovered.has(id)).toBe(true);
+    }
+  });
+
+  it("wires SphereIcon and its sphere-rendering callers to pass system", () => {
+    const sphereIconSource = readComponent("src/components/SphereIcon.astro");
+    expect(sphereIconSource).toContain("system?: string;");
+    expect(sphereIconSource).toMatch(
+      /fallback-\$\{system\.toLowerCase\(\)\.trim\(\)\}/,
+    );
+
+    for (const relPath of [
+      "src/components/RefCard.astro",
+      "src/components/SphereBadge.astro",
+      "src/components/PageHeading.astro",
+      "src/components/SphereRelatedSections.astro",
+    ]) {
+      const source = readComponent(relPath);
+      expect(source).toMatch(/<SphereIcon\b[^>]*\bsystem=\{system\}/);
     }
   });
 
