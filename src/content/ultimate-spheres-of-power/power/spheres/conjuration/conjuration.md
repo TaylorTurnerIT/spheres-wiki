@@ -55,7 +55,7 @@ Some talents are marked (form). Whenever you select a (form) talent, apply its e
 
 ### Type Talents
 
-A (type) talent counts as a (form) talent in all ways, except that an individual companion may only benefit from a single talent with the (type) descriptor. A (type) talent might change the companion's creature type, although it retains the (extraplanar) subtype.
+A (type) talent counts as a (form) talent in all ways, except that an individual companion may only benefit from a single talent with the (type) descriptor (though an individual (type) talent may still be taken multiple times if so noted). A (type) talent might change the companion’s creature type to a creature type stated in the talent, although it retains the (extraplanar) subtype. This does not change Hit Dice, skills, or grant any other benefits associated with the creature type in question, but the companion does count as the new type for all interactions such as what magic can affect it.
 
 ## Companion Rules and Advice
 
