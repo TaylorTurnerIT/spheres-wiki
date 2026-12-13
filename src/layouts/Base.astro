@@ -90,6 +90,9 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
       :root[data-power-edition="original"] [data-provenance~="edition:ultimate"] {
         display: none !important;
       }
+      :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body {
+        display: none;
+      }
     </style>
     <script
       is:inline
@@ -202,6 +205,22 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
       if (!window.__spheresContentScaleRuntime) {
         window.__spheresContentScaleRuntime = true;
         document.addEventListener('astro:after-swap', applyStoredContentScale);
+      }
+      function applyStoredSphereCardView() {
+        try {
+          var root = document.documentElement;
+          var storedView = localStorage.getItem('pref:sphere-card-view');
+          if (storedView && storedView.trim() === 'compact') {
+            root.dataset.sphereCardView = 'compact';
+          } else {
+            delete root.dataset.sphereCardView;
+          }
+        } catch {}
+      }
+      applyStoredSphereCardView();
+      if (!window.__spheresSphereCardViewRuntime) {
+        window.__spheresSphereCardViewRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredSphereCardView);
       }
       function readsDrsHidden() {
         try {

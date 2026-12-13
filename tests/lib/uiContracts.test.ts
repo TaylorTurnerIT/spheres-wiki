@@ -335,12 +335,35 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       'import InfoTooltip from "@/components/InfoTooltip.astro"',
     );
     expect(prefsPage).toContain("Not sure? Stick with Polished.");
+    const editionGroup =
+      prefsPage.match(
+        /aria-label="Spheres of Power Edition">([\s\S]*?)<\/div>/,
+      )?.[1] ?? "";
     const optionBlocks = [
-      ...prefsPage.matchAll(
+      ...editionGroup.matchAll(
         /<label class="sphere-seg-option">([\s\S]*?)<\/label>/g,
       ),
     ].map((match) => match[1]);
     expect(optionBlocks).toHaveLength(3);
+
+    const cardViewGroup =
+      prefsPage.match(
+        /role="radiogroup"\s+aria-label="Sphere Talent Cards">([\s\S]*?)<\/div>/,
+      )?.[1] ?? "";
+    const cardViewOptions = [
+      ...cardViewGroup.matchAll(
+        /<label class="sphere-seg-option">([\s\S]*?)<\/label>/g,
+      ),
+    ].map((match) => match[1]);
+    expect(cardViewOptions).toHaveLength(2);
+    expect(cardViewOptions[0]).toMatch(
+      /<input[^>]*name="pref-sphere-card-view"[^>]*value="full"[^>]*checked/,
+    );
+    expect(cardViewOptions[0]).toContain("<span>Full text</span>");
+    expect(cardViewOptions[1]).toMatch(
+      /<input[^>]*name="pref-sphere-card-view"[^>]*value="compact"/,
+    );
+    expect(cardViewOptions[1]).toContain("<span>Summaries</span>");
     for (const [index, [edition, label, align]] of (
       [
         ["polished", "Polished", "start"],
@@ -450,6 +473,13 @@ describe("three-edition Power CSS contract", () => {
     expect(base).toContain("root.dataset.drsHidden = 'true'");
     expect(base).toContain("diamond-recreational-studios");
     expect(base).toContain("pref:hidden-publishers");
+    expect(base).toContain("applyStoredSphereCardView");
+    expect(base).toContain("pref:sphere-card-view");
+    expect(base).toContain("root.dataset.sphereCardView = 'compact'");
+    expect(base).toContain("delete root.dataset.sphereCardView");
+    expect(headStyle).toContain(
+      ':root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body',
+    );
   });
 
   it.each(["data-pref-provenance", "data-provenance"])(
