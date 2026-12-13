@@ -19,13 +19,17 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-Operatives of the Spellhacking sphere specialize in interfering with and manipulating magical effects, turning enemy magic against them.
+Operatives of the Spellhacking sphere are skilled at getting spells and magic items to do what they want, even far beyond their normal limits.
 
-**Associated Skill:** Spellcraft or Use Magic Device.
+**Associated Skill:** Use Magic Device.
+
+> **Rule Note: Dispel Checks** — Some Spellhacking effects require you to succeed at a dispel check. A dispel check for the Spellhacking sphere is d20 + your ranks in the associated skill + any modifiers that specifically alter dispel checks. (It is not a skill check. Do not add your caster level.) You automatically fail this dispel check when you roll a 1 on the die.
+
+> **Rule Note: Your Hacking Instrument** — Using your hack magic ability requires repurposing a magic item, a spell focus, or similar tool. You must either hold the item in hand or wear it properly. Common choices for low-level operatives are dull gray ioun stones (which count as worn for the purpose of talents while orbiting), holy symbols, and spell component pouches. As with the Use Magic Device skill, your hacking methods can vary significantly depending on what magical effect you are hacking. You might need to experiment with magic words, cross magical runes, or handle an item in a bizarre manner.
 
 You gain the following benefits when you gain the Spellhacking sphere:
 
-You gain 5 ranks in the chosen associated skill, plus 5 ranks per additional talent spent in the Spellhacking sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the associated skill you may immediately retrain them.
+When you gain the Spellhacking sphere, you gain 5 ranks in Use Magic Device, plus 5 ranks per additional talent spent in the Spellhacking sphere (maximum ranks equal to your Hit Dice). If you already have ranks in Use Magic Device, you may immediately retrain them.
 
 **Skill Leverage:** You unlock skill leverage with Spellcraft and Use Magic Device.
 
@@ -34,10 +38,6 @@ You also acquire the Control Mishap and Hack Magic abilities.
 [Control Mishap]
 
 [Hack Magic]
-
-> **Rule Note: Dispel Checks** — When determining the DC for a dispel check to counter or dispel a magical effect, the standard formula is 11 + the effect's caster level.
->
-> **Rule Note: Your Hacking Instrument** — A hacking instrument is an object you use to visualize or manipulate the magical energy you are interacting with. It could be a literal tool (such as a tuning fork or wand), an esoteric focus (such as a crystal or tome), or simply a practiced gesture. Without a hacking instrument, you cannot use your hack magic or hack item abilities.
 ## Spellhacking Talent Types
 
 Some Spellhacking talents have the (hack) or (mishap) tags, unlocking options with the corresponding base sphere ability.

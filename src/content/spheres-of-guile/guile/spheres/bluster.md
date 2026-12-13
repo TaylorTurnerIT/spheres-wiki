@@ -16,15 +16,17 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-Operatives of the Bluster sphere use their words as weapons, wielding threats, intimidation, and psychological warfare to control others without lifting a finger.
+Operatives of the Bluster sphere are skilled at trickery and emotional influence. They know how to make the most of information about enemies’ hopes and fears.
 
-**Associated Skill:** Intimidate.
+**Associated Skill:** Bluff or Intimidate. Choose one to be the associated skill when you gain the sphere.
 
 You gain the following benefits when you gain the Bluster sphere:
 
-You gain 5 ranks in Intimidate, plus 5 ranks per additional talent spent in the Bluster sphere (maximum ranks equal to your Hit Dice). If you already have ranks in Intimidate you may immediately retrain them.
+You gain 5 ranks in the chosen skill, plus 5 ranks per additional talent spent in the Bluster sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the chosen skill, you may immediately retrain them.
 
-**Skill Leverage:** You unlock skill leverage with the Intimidate skill.
+**Skill Leverage:** You unlock skill leverage with the Bluff and Intimidate skills.
+
+**Bonus Talent:** When you gain the Bluster sphere, you gain one (quip) talent of your choice. It cannot be an exceptional talent. If you choose one with the [utility] tag, you can take the Bluster base sphere as a [utility] talent.
 
 You also acquire the Flaunt Secrets and Quip abilities.
 

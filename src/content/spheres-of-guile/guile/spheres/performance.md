@@ -24,7 +24,7 @@ sectionDefinitions:
         tiers: ["feat"]
 ---
 
-Operatives of the Performance sphere are creators of various creative endeavors, be it brilliant ballads, complex choreography, or musical melodies; a performer's ability to draw the eye and instill hope and emotion into those around them is astounding.
+Operatives of the Performance sphere are creators of various creative endeavors, be it brilliant ballads, complex choreography, or musical melodies; a performer’s ability to draw the eye and instill hope and emotion into those around them is astounding.
 
 **Associated Skill:** Perform (depending on your chosen package below).
 
