@@ -977,4 +977,235 @@ describe("runValidation and renderValidationReport", () => {
     });
     expect(sameFileChild.verdict).toBe("mismatch");
   });
+
+  it("preserves Wiki Note superscripts and verifies choice exclusivity for Feat or-lists", () => {
+    const wikiNoteSource = parseSourcePage(
+      [
+        "++++ Limited Nature",
+        "You gain only one geomancing ability.",
+        "^^**Wiki Note:** This means you don't have a base geomancing package.^^",
+      ].join("\n"),
+    );
+    const wikiNoteMd = [
+      "---",
+      "id: limited-nature",
+      "name: Limited Nature",
+      "---",
+      "",
+      "You gain only one geomancing ability.",
+      "",
+      "**Wiki Note:** This means you don't have a base geomancing package.",
+    ].join("\n");
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "casting-traditions",
+          system: "power",
+          category: "traditions",
+        }),
+        item: {
+          id: "limited-nature",
+          name: "Limited Nature",
+          kind: "drawback",
+          status: "ported",
+          repo_path: "src/content/usop/power/drawbacks/limited-nature.md",
+        },
+        parsedSource: wikiNoteSource,
+        rawMarkdown: wikiNoteMd,
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("exact");
+
+    const featOrSource = parseSourcePage(
+      [
+        "++++ Propagandist",
+        "**Associated Sphere:** War",
+        "**Feat:** Asymmetrical Warfare or Enhanced Vigilance",
+        "",
+        "Only affected creatures can be targeted by your Rally ability.",
+      ].join("\n"),
+    );
+    const makeFeatOrMd = (withChoices: boolean) =>
+      [
+        "---",
+        "id: propagandist",
+        "name: Propagandist",
+        "spheres:",
+        "  - war",
+        "grants:",
+        "  - id: asymmetrical-warfare",
+        "    kind: feat",
+        "  - id: enhanced-vigilance",
+        "    kind: feat",
+        ...(withChoices
+          ? [
+              "choices:",
+              "  - id: propagandist-feat",
+              "    label: Propagandist feat",
+              "    selector: feat",
+              "    min: 1",
+              "    max: 1",
+              "    options:",
+              "      - id: asymmetrical-warfare",
+              "        label: Asymmetrical Warfare",
+              "      - id: enhanced-vigilance",
+              "        label: Enhanced Vigilance",
+            ]
+          : []),
+        "---",
+        "",
+        "Only affected creatures can be targeted by your Rally ability.",
+      ].join("\n");
+
+    const page = makePage({
+      slug: "casting-traditions",
+      system: "power",
+      category: "traditions",
+    });
+    const item = {
+      id: "propagandist",
+      name: "Propagandist",
+      kind: "drawback",
+      status: "ported",
+      repo_path: "src/content/book/power/drawbacks/propagandist.md",
+    };
+    expect(
+      validateInventoryItem({
+        page,
+        item,
+        parsedSource: featOrSource,
+        rawMarkdown: makeFeatOrMd(true),
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("equivalent");
+    expect(
+      validateInventoryItem({
+        page,
+        item,
+        parsedSource: featOrSource,
+        rawMarkdown: makeFeatOrMd(false),
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("mismatch");
+  });
+
+  it("validates structured tradition YAML strictly and rejects any wrong field, count, number, or prose", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "++++ Sample Tradition",
+        "Casters of this tradition draw magic from disciplined study.",
+        "",
+        "**Magic Type:** Arcane",
+        "**Casting Ability Modifier:** Wisdom",
+        "**Drawbacks:** Extended Casting x2, Skilled Casting (Perform (any)); Meld Into Dark and Shadowed Brew (Dark), Material Focus (Creation, chosen element)",
+        "**Boons:** Empowered Abilities or Fortified Casting, +1 spell point, +1 per three levels in casting classes.",
+      ].join("\n"),
+    );
+
+    const makeMd = (
+      overrides: {
+        magicType?: string;
+        camAbility?: string;
+        extCount?: number;
+        includeMatFocusDetails?: boolean;
+        includeBothChoices?: boolean;
+        spInterval?: string;
+        body?: string;
+      } = {},
+    ) => {
+      const {
+        magicType = "arcane",
+        camAbility = "wis",
+        extCount = 2,
+        includeMatFocusDetails = true,
+        includeBothChoices = true,
+        spInterval = "3",
+        body = "Casters of this tradition draw magic from disciplined study.",
+      } = overrides;
+      return [
+        "---",
+        "id: sample-tradition",
+        "name: Sample Tradition",
+        `magicType: ${magicType}`,
+        "cam:",
+        "  mode: fixed",
+        `  abilities: [${camAbility}]`,
+        "drawbacks:",
+        "  - id: extended-casting",
+        ...(extCount > 1 ? [`    count: ${extCount}`] : []),
+        "  - id: skilled-casting",
+        "    option: Perform (any)",
+        "sphereDrawbacks:",
+        "  - id: meld-into-dark",
+        "    sphere: dark",
+        "  - id: shadowed-brew",
+        "    sphere: dark",
+        "  - id: material-focus",
+        ...(includeMatFocusDetails
+          ? ["    sphere: creation", "    option: chosen element"]
+          : []),
+        "boons: []",
+        "choices:",
+        "  - id: sample-boon",
+        "    label: Sample boon",
+        "    selector: boon",
+        "    min: 1",
+        "    max: 1",
+        "    options:",
+        "      - id: empowered-abilities",
+        "        label: Empowered Abilities",
+        ...(includeBothChoices
+          ? [
+              "      - id: fortified-casting",
+              "        label: Fortified Casting",
+            ]
+          : []),
+        "notes:",
+        `  - "+1 spell point, +1 per ${spInterval} levels in casting classes."`,
+        "---",
+        "",
+        body,
+      ].join("\n");
+    };
+
+    const runTrad = (rawMarkdown: string) =>
+      validateInventoryItem({
+        page: makePage({
+          slug: "casting-traditions-2",
+          system: "power",
+          category: "traditions",
+        }),
+        item: {
+          id: "sample-tradition",
+          name: "Sample Tradition",
+          kind: "tradition",
+          section: "Custom Traditions",
+          status: "ported",
+          repo_path: "src/content/usop/power/traditions/sample-tradition.md",
+        },
+        parsedSource,
+        rawMarkdown,
+        isSharedFile: false,
+      });
+
+    expect(runTrad(makeMd()).verdict).toBe("equivalent");
+    expect(runTrad(makeMd({ magicType: "divine" })).verdict).toBe("mismatch");
+    expect(runTrad(makeMd({ camAbility: "int" })).verdict).toBe("mismatch");
+    expect(runTrad(makeMd({ extCount: 1 })).verdict).toBe("mismatch");
+    expect(runTrad(makeMd({ includeMatFocusDetails: false })).verdict).toBe(
+      "mismatch",
+    );
+    expect(runTrad(makeMd({ includeBothChoices: false })).verdict).toBe(
+      "mismatch",
+    );
+    expect(runTrad(makeMd({ spInterval: "6" })).verdict).toBe("mismatch");
+    expect(runTrad(makeMd({ body: "" })).verdict).toBe("mismatch");
+    expect(
+      runTrad(
+        makeMd({
+          body: "Casters of this tradition never draw magic from disciplined study.",
+        }),
+      ).verdict,
+    ).toBe("mismatch");
+  });
 });

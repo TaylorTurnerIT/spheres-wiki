@@ -23,7 +23,7 @@ const CLEAN_RULES = [
   // Keep multi-word `^^**Note:** ...^^` / `^^**Clarification:** ...^^` rules prose.
   [/^\s*\^\^\s*(?:\*\*|__)?Source:[^\n]*\^\^\s*$/gim, ""],
   [
-    /\^\^(?!\s*(?:\*\*|__)?(?:Note|Clarification|Author))[^^\n]{1,20}\^\^|<sup>[^<\n]{1,20}<\/sup>/gi,
+    /\^\^(?!\s*(?:\*\*|__)?(?:(?:Wiki\s+)?Note|Clarification|Author))[^^\n]{1,20}\^\^|<sup>[^<\n]{1,20}<\/sup>/gi,
     "",
   ],
   [/[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g, " "],
