@@ -351,13 +351,13 @@ export function parsePrerequisiteText(
   return buildNodes(text, segments);
 }
 
-// Cursor-based split: handles comma, "or", and mixed "A, B or C" correctly.
+// Cursor-based split: handles comma, "or", "A, B or C" and "A, B, or C".
 // Returns offset positions within innerText so callers don't need to re-search.
 function parseTalentListWithOffsets(
   innerText: string,
 ): { name: string; start: number; end: number }[] {
   const results: { name: string; start: number; end: number }[] = [];
-  const separatorRe = /\s*,\s*|\s+or\s+/gi;
+  const separatorRe = /\s*,\s*(?:(?:and|or)\s+)?|\s+or\s+/gi;
 
   let segStart = 0;
   let sep: RegExpExecArray | null;
