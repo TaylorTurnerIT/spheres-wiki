@@ -1230,4 +1230,80 @@ describe("runValidation and renderValidationReport", () => {
     );
     expect(runTrad(nonArrayChoiceSelectionMd).verdict).toBe("equivalent");
   });
+
+  it("preserves numbered rules footnotes in ^^...^^ and stops shared callouts at rule dividers", () => {
+    const footnoteSource = parseSourcePage(
+      [
+        "+++ Path of the Anima",
+        "| Level | Size |",
+        "| 2nd | Small |",
+        "^^**1:** When creating a fire elemental, reduce size by one step.^^",
+      ].join("\n"),
+    );
+    const footnoteMd = [
+      "---",
+      'id: "wraith-path-of-the-anima"',
+      'name: "Path of the Anima"',
+      "---",
+      "",
+      "| Level | Size |",
+      "| 2nd | Small |",
+      "",
+      "<sup>**1:** When creating a fire elemental, reduce size by one step.</sup>",
+    ].join("\n");
+    const footnoteRes = validateInventoryItem({
+      page: makePage({ slug: "wraith", category: "class", system: "power" }),
+      item: {
+        id: "wraith-path-of-the-anima",
+        name: "Path of the Anima",
+        kind: "class-trait",
+        status: "ported",
+        repo_path:
+          "src/content/usop/power/class-traits/wraith/wraith-path-of-the-anima.md",
+      },
+      parsedSource: footnoteSource,
+      rawMarkdown: footnoteMd,
+      isSharedFile: false,
+    });
+    expect(footnoteRes.verdict).toBe("exact");
+
+    const calloutSource = parseSourcePage(
+      [
+        "++++ Gross Abilities and Game Tone",
+        "You can change the theme of game content like this.",
+        "----",
+        "Incredibly spiritual raveners devour parts of creatures.",
+      ].join("\n"),
+    );
+    const calloutMd = [
+      "---",
+      'id: "ravener"',
+      'name: "Ravener"',
+      "---",
+      "",
+      "Incredibly spiritual raveners devour parts of creatures.",
+      "",
+      "#### Gross Abilities and Game Tone",
+      "",
+      "You can change the theme of game content like this.",
+    ].join("\n");
+    const calloutRes = validateInventoryItem({
+      page: makePage({
+        slug: "ravener",
+        category: "archetype",
+        system: "guile",
+      }),
+      item: {
+        id: "gross-abilities-and-game-tone",
+        name: "Gross Abilities and Game Tone",
+        kind: "archetype-feature",
+        status: "ported",
+        repo_path: "src/content/sog/guile/archetypes/ravener.md",
+      },
+      parsedSource: calloutSource,
+      rawMarkdown: calloutMd,
+      isSharedFile: true,
+    });
+    expect(calloutRes.verdict).toBe("exact");
+  });
 });

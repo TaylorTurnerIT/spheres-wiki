@@ -17,7 +17,7 @@ An anima manipulates the very elements around himself.
 - Animated plants require the (plant) package and a plant of at least the given size.
 - Water elementals require the (water) package and a given number of 5-foot cubes of water.
 
-| Class Level | Maximum Elemental Size | Minimum 5-ft. Cubes | Minimum Size |
+| Class Level | Maximum Elemental Size | Minimum 5-ft. Cubes | Minimum Size<sup>1</sup> |
 |---|---|---|---|
 | 2nd | Small (halve hit points, CR 1/2) | 1/4 | Small |
 | 4th | Small | 1/4 | Small |
@@ -25,6 +25,8 @@ An anima manipulates the very elements around himself.
 | 12th | Large | 8 | Large |
 | 16th | Huge | 27 | Huge |
 | 20th | Greater (Huge) Elemental or Gargantuan Animated Plant | 64 | Gargantuan |
+
+<sup>**1:** When creating a fire or water elemental with this ability, the wraith may choose to increase the time taken to reduce the required material volume. For every time step (standard to full-round, full-round to one round), the required size category decreases by one step. Doing so draws either heat (for fire) or moisture (for water) from the surrounding area. Drawing heat decreases the temperature in an area out to medium range by one step (per the Weather sphere) per size reduction for 10 minutes. This ability cannot be used if it would set the temperature beyond category 7 cold. Drawing moisture leaves an area out to medium range (close range in moist, humid environments and long range in more arid environments) unusually dry for 10 minutes.</sup>
 
 **Path Skill:** Knowledge (nature) (Int)
 
