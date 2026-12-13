@@ -44,6 +44,10 @@ You count your combined levels in your casting classes and any veilweaving class
 
 For each (essence) talent you take, you gain a single point of essence in addition to the normal effects of the talent. Most (essence) talents allow you to invest essence in them for a greater effect, in those cases, an (essence) talent has the same essence capacity as a veil you could shape using this sphere.
 
+### Bind Talents
+
+Talents with the (bind) tag grant you access to the ability to bind your veils to chakra slots.
+
 ## Associated Veilweaving Feats
 
 Some talents presented in this sphere overlap the function of existing feats. Such a feat is listed in the talent as an associated feat. Talents with associated feats allow a character to qualify for feats that have the associated feat as a prerequisite, including any prerequisites the associated feat normally requires. Unless noted, talents do not stack with their associated feats. If you have the Veilweaving sphere and would gain an associated veilweaving feat, you may instead choose to gain the talent it is associated with. You must still meet the prerequisites for a talent gained this way.
@@ -52,6 +56,6 @@ Some talents presented in this sphere overlap the function of existing feats. Su
 
 Some basic talents of the Veilweaving sphere possess prerequisites that must be met before they can be selected. These talents are not advanced talents, despite only advanced talents normally having prerequisites. A caster cannot use temporary increases to caster level, such as those provided by an implement, to qualify for basic talents with a caster level prerequisite.
 
-### Tradition Talents
+## Tradition Talents
 
 Some advanced Veilweaving talents are marked with (tradition). A character may only possess a single (tradition) talent from the Veilweaving sphere at any time. If a character would gain a (tradition) talent from a class feature while they already possess a (tradition) they may choose to take a Veilweaving of their choice in its place, or they may immediately retrain their existing (tradition) talent.

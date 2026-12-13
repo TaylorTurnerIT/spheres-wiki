@@ -25,6 +25,8 @@ sectionDefinitions:
         tags: ["dual-sphere"]
 ---
 
+You may create magical programs which can alter the functions of technology.
+
 ## Sprite
 
 As a standard action, you may generate a technomagical entity known as a "sprite" inside a construct or technological item within close range (hereafter referred to as a host). A sprite lasts as long as you concentrate, although you may always spend a spell point to allow a sprite to persist for 1 minute per caster level without concentration. While a sprite exists within a host, you may have it execute one of the following actions (known as programs) once per round

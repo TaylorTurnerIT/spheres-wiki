@@ -19,7 +19,7 @@ sectionDefinitions:
 
 *Training in the Tinker sphere teaches you how to quickly and efficiently use and build gizmos.*
 
-**Author's Note**: Full rules for how the Tinker sphere, gizmos, and the associated effects function can be found on the Ultimate Engineering page.
+**Author’s Note**: Full rules for how the Tinker sphere, gizmos, and the associated effects function can be found on the Ultimate Engineering page.
 
 You gain the following benefits when you gain the Tinker sphere:
 
@@ -27,7 +27,7 @@ You gain the following benefits when you gain the Tinker sphere:
 
 If you possess multiple spheres that grant ranks in the associated skill, you gain a competence bonus on skill checks using that associated skill equal to 1/2 your Hit Dice instead of gaining additional ranks in the associated skill.
 
-If using a Tinker tradition, your associated skill may change (see **Section 4.4: Gamemaster's Toolkit, Tinker Traditions**).
+If using a Tinker tradition, your associated skill may change (see **Section 4.4: Gamemaster’s Toolkit, Tinker Traditions**).
 
 **Technology Literacy**: You are considered to be trained in any skill used against a technology-based subject (such as a technological creature, item, or effect). If the skill in question requires training to use even against non-technological subjects, you must still have ranks in that skill in order to use them against a technology-based subject. **Associated Feat**: Technologist.
 
@@ -51,7 +51,7 @@ You learn how to craft the following *augmentation*:
 
 **Physical Augmentor (gizmo)**: A physical augmentor is assigned to one physical ability score (Strength, Dexterity, or Constitution). The physical augmentor grants the user a +2 competence bonus to ability checks and skill checks based on the assigned ability score (i.e. a Dexterity-based skill or ability check). This bonus increases by +1 every 4 gizmo levels.
 
-- **Battery Use**: Whenever the user attempts a skill check or ability check that receives a bonus from this gizmo, the user can deplete 1 battery as a free action that can be taken even when it is not the user's turn. The user rolls that check twice and takes the highest result. The user must choose to use this battery use ability before the attempt is made.
+- **Battery Use**: Whenever the user attempts a skill check or ability check that receives a bonus from this gizmo, the user can deplete 1 battery as a free action that can be taken even when it is not the user’s turn. The user rolls that check twice and takes the highest result. The user must choose to use this battery use ability before the attempt is made.
 
 #### Prosthetic
 
@@ -65,7 +65,7 @@ You learn how to craft the following *prosthetic* and secondary function:
 
 **Storage Capacity (secondary function; any)**: Your *prosthetics* can store items such as weapons, tools, or other non-augmentation gizmos for quick retrieval. The maximum size of the stored item depends on the *prosthetic* used, assuming the creature is Medium-sized: arm/leg (Small), head/tail (Tiny), other (Diminutive, unless otherwise specified). A storage capacity secondary function can store 1 item, +1 item per 5 gizmo levels. This does not allow larger items to be stored, only additional items of an appropriate or smaller size.
 
-A stored item can be stored or retrieved as a move or immediate action without provoking attacks of opportunity. This is treated as storing or retrieving an item into or from a container respectively; the user cannot retrieve a stored item without using the storage capacity's ability to do so (even if they could normally retrieve an item faster). The user gains a 10 + 1/2 gizmo level circumstance bonus to Sleight of Hand checks to hide objects stored in the *prosthetic*.
+A stored item can be stored or retrieved as a move or immediate action without provoking attacks of opportunity. This is treated as storing or retrieving an item into or from a container respectively; the user cannot retrieve a stored item without using the storage capacity’s ability to do so (even if they could normally retrieve an item faster). The user gains a 10 + 1/2 gizmo level circumstance bonus to Sleight of Hand checks to hide objects stored in the *prosthetic*.
 
 ### Computation
 
@@ -77,9 +77,9 @@ Computation is the creation of software programs and automation *routines* as op
 
 When you gain this package you learn how to craft the following *routine* and apply the following accommodation:
 
-**Storage Routine (gizmo, minor, routine)**: This *routine* stores information. A storage routine can retain a combination of either: 10,000 pages (with an average of 250 words per page) of text, 1,000 images, 100 hours of sound, or 1 hour of video, with each unit being equivalent in storage space. A storage routine's capacity increases by an additional unit (10,000 pages, 1,000 images, etc.) per gizmo level. This information can be a mixture of different media types, previously stored data may be deleted to accommodate new data, and data may be copied, altered, or spliced with a successful Linguistics check (as though creating a virtual forgery). This *routine* does not need to be activated to be used, and cannot be used to store spells (or other forms of magical writing).
+**Storage Routine (gizmo, minor, routine)**: This *routine* stores information. A storage routine can retain a combination of either: 10,000 pages (with an average of 250 words per page) of text, 1,000 images, 100 hours of sound, or 1 hour of video, with each unit being equivalent in storage space. A storage routine’s capacity increases by an additional unit (10,000 pages, 1,000 images, etc.) per gizmo level. This information can be a mixture of different media types, previously stored data may be deleted to accommodate new data, and data may be copied, altered, or spliced with a successful Linguistics check (as though creating a virtual forgery). This *routine* does not need to be activated to be used, and cannot be used to store spells (or other forms of magical writing).
 
-**Display and Input (accommodation)**: As an accommodation, you may craft a gizmo with a display and input mechanisms (such as buttons, a keyboard, dials, voice commands, etc.). A display allows a gizmo's user to view information stored inside it (such as information created by a storage *routine*), as well as perform simple mathematics. An input mechanism generally allows manual data entry of 50 words per minute.
+**Display and Input (accommodation)**: As an accommodation, you may craft a gizmo with a display and input mechanisms (such as buttons, a keyboard, dials, voice commands, etc.). A display allows a gizmo’s user to view information stored inside it (such as information created by a storage *routine*), as well as perform simple mathematics. An input mechanism generally allows manual data entry of 50 words per minute.
 
 #### Artificial Intelligence
 
@@ -103,12 +103,12 @@ When you gain this package you learn how to craft the following three *modificat
 
 **Modified Tool (gizmo)**: This *modification* is attached to a tool. The attached tool is treated as a masterwork tool of its kind. If the tool was already masterwork, the attached tool instead grants an additional +2 bonus on skill checks made with the tool.
 
-- **Battery Use**: The user can deplete 1 battery as part of attempting a skill check with the attached tool to gain a circumstance bonus equal to 1/2 the gizmo's level (minimum 1). This bonus is in addition to the bonus granted by the tool (and the modified tool benefit).
-**Special**: A modified tool gizmo attached to another gizmo (or made as part of a combined gizmo) that allows or prompts the user to perform certain skill checks (such as Infiltration Set's auto-pick for Disable Device or even Knowledge and other checks prompted by a *detector*) treats that gizmo as a masterwork tool for that skill check.
+- **Battery Use**: The user can deplete 1 battery as part of attempting a skill check with the attached tool to gain a circumstance bonus equal to 1/2 the gizmo’s level (minimum 1). This bonus is in addition to the bonus granted by the tool (and the modified tool benefit).
+**Special**: A modified tool gizmo attached to another gizmo (or made as part of a combined gizmo) that allows or prompts the user to perform certain skill checks (such as Infiltration Set’s auto-pick for Disable Device or even Knowledge and other checks prompted by a *detector*) treats that gizmo as a masterwork tool for that skill check.
 
-**Versatile Weapon (gizmo, minor)**: This *modification* is attached to a manufactured weapon. The attached weapon's base damage types are changed to either bludgeoning, piercing, or slashing, which may be changed as a standard action. If the attached weapon is a ranged weapon that uses ammunition (i.e. bow, sling, gun), the attached weapon's damage is changed accordingly (regardless of the ammunition used).
+**Versatile Weapon (gizmo, minor)**: This *modification* is attached to a manufactured weapon. The attached weapon’s base damage types are changed to either bludgeoning, piercing, or slashing, which may be changed as a standard action. If the attached weapon is a ranged weapon that uses ammunition (i.e. bow, sling, gun), the attached weapon’s damage is changed accordingly (regardless of the ammunition used).
 
-- **Battery Use**: The user can deplete 1 battery as a free action to immediately change the weapon's base damage type to bludgeoning, piercing, or slashing.
+- **Battery Use**: The user can deplete 1 battery as a free action to immediately change the weapon’s base damage type to bludgeoning, piercing, or slashing.
 
 ### Transmission
 
@@ -121,7 +121,7 @@ When you gain this package, you learn how to craft *detectors* and *transmitters
 *Detectors* are used to gather information from its surroundings. More information regarding *detectors*, including their basic rules and interactions, are located in **Mastering Gizmos, Detector**.
 You learn how to craft the following *detector*:
 
-- **Mechanical Sensor (gizmo)**: This *detector* senses mechanical items and gives information about their effects. Determine the detected objects's signature strength using **Table: Mechanical Signature Strength** (see **Mastering Gizmos, Detector Reference Tables**). In addition to the signature strength, the user may attempt a Knowledge (engineering) check to identify a detected mechanical object and its properties.
+- **Mechanical Sensor (gizmo)**: This *detector* senses mechanical items and gives information about their effects. Determine the detected objects’s signature strength using **Table: Mechanical Signature Strength** (see **Mastering Gizmos, Detector Reference Tables**). In addition to the signature strength, the user may attempt a Knowledge (engineering) check to identify a detected mechanical object and its properties.
 
 #### Transmitter
 
@@ -139,7 +139,7 @@ When you gain this package, you learn how to craft *mechanoids*.
 
 #### Mechanoid
 
-*Mechanoids* are project gizmos which take the shape of a vehicle, construct, or other technological creature based on the crafter's preferences. Full details for *mechanoids* and how they function are located in **AI and Mechanoids**.
+*Mechanoids* are project gizmos which take the shape of a vehicle, construct, or other technological creature based on the crafter’s preferences. Full details for *mechanoids* and how they function are located in **AI and Mechanoids**.
 
 When you gain this package you learn how to craft the following gizmo:
 **Mechanoid (gizmo, project)**: You craft a *mechanoid*, a project gizmo which can take many different shapes and provide many different functions.
@@ -148,7 +148,7 @@ When you gain this package you learn how to craft the following gizmo:
 
 **Packages**: Some talents are marked (augmentation), (computation), (modification), (transmission) and (transportation). You must possess at least one of the packages noted by the talent to gain that talent (such as possessing the (augmentation) package to take a talent marked with (augmentation)).
 
-Individual abilities may also have a package as a prefix (i.e. Modification: Armor Donner (gizmo)). An ability's prefix indicates that the character must possess that package to use the associated ability - usually because that ability relies on that package's base effects (i.e. being able to build *modifications* to use an ability with Modification as a prefix).
+Individual abilities may also have a package as a prefix (i.e. Modification: Armor Donner (gizmo)). An ability’s prefix indicates that the character must possess that package to use the associated ability - usually because that ability relies on that package’s base effects (i.e. being able to build *modifications* to use an ability with Modification as a prefix).
 
 **Other Talent Tags**:
 
@@ -163,3 +163,13 @@ Individual abilities may also have a package as a prefix (i.e. Modification: Arm
 - **Upgrade**: An ability marked with (upgrade) grants new upgrade options to *mechanoids* from the (transportation) package.
 
 Many talents offer multiple types of gizmos at once. Some of these gizmos have a listed requisite package before it is gained as part of the talent.
+
+## Tinker Sphere Legendary Talents
+
+Legendary talents are presumed to be by GM discretion only. Many effects produced by legendary talents range from having major setting implications (such as creating water from nothing) to simply being powerful (such as additional *mechanoids* or powerful teleportation effects).
+
+Due to the nature of the Tinker sphere offering many abilities as part of individual talents, GMs are encouraged to individually allow and disallow individual abilities from a legendary talent if they would be comfortable with one effect, but not another, granted by a single Tinker legendary talent. If a majority of a Tinker legendary talent would be disallowed, it is recommended to add the allowed portions of that talent to another relevant talent (such as, for example, if everything but the Advanced Computation fractional AI ability were to be disallowed, adding the fractional AI ability to Extra Automatons or another similar legendary talent).
+
+GMs are further encouraged to “remix” and reorganize the abilities granted by both basic and legendary talents, depending on their setting and needs, but should consider the default arrangement of the Tinker sphere to be the presumed and intended strength, breadth, and depth of the talents offered in this book.
+
+**Additional Talent Prerequisites**: Many of the legendary talents included in this section list their initial prerequisites, which allow a character to qualify and select that talent. In addition to any prerequisites required to select a legendary talent, some abilities (new gizmos, improvements to previous gizmos, etc.) may list an additional prerequisite on the ability itself, including requiring certain talents or ranks in the user’s Tinker sphere associated skill. For example, the Advanced Augmentation legendary talent’s legendary load bearer requires the character to have the Pressure Jack talent, which grants the normal load bearer ability.

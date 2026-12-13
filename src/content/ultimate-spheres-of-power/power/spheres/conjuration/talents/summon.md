@@ -96,6 +96,9 @@ Serpentine creatures are snakes, fish, and other elongated creatures. They begin
 **Size** Medium; **Speed** 20 ft., Climb 20 ft.; **AC** +2 natural armor; **Saves** Fort (good), Ref (good), Will (bad); **Attack** bite (1d6); **Str** 12, **Dex** 16, **Con** 13, **Int** 7, **Wis** 10, **Cha** 11
 
 Vermin are usually insects or arachnids, and begin with either 6 or 8 legs and a head and gain a +6 bonus to CMD vs. trip attempts from its additional legs.
+
+### Companion Features
+
 You may choose to make a companion Small-sized instead of Medium-sized. In this case, the companion gains a +2 bonus to Dexterity, a -2 penalty to Strength, as well as the usual changes for being Small (+4 Stealth bonus, +1 AC, +1 to-hit, decreased damage size, etc.).
 
 A companion gains 2 skill points per level (reduced to 1 for low Intelligence) and gains the following class skills: Climb (Str), Fly (Dex), Knowledge (planes) (Int), Stealth (Dex), Swim (Str). They possess a d10 Hit Die and gain 2 good saves and 1 bad save dependent on the creature's form. A companion begins understanding and speaking one language that the caster also speaks.

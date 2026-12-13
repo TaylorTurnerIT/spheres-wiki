@@ -25,7 +25,7 @@ sectionDefinitions:
 ---
 
 ### Note: Flavor and Faerie
-The Fallen Fey sphere is unusual in Spheres of Power because it has a much stronger flavor/theme when compared to other, largely-generic spheres. However, if the fey focus of this sphere does not appeal to you, you can plausibly change it to represent almost any other group by renaming talents and changing the 'image' of each one. -SoP Wiki Admin
+The Fallen Fey sphere is unusual in Spheres of Power because it has a much stronger flavor/theme when compared to other, largely-generic spheres. However, if the fey focus of this sphere does not appeal to you, you can plausibly change it to represent almost any other group by renaming talents and changing the 'image' of each one. For example, you can change Animate Hair to animated light, moving cogs, or fiendish chains while retaining the same mechanical effects. A little creativity goes a long ways. -SoP Wiki Admin
 
 ---
 
@@ -39,9 +39,15 @@ When you gain the Fallen Fey sphere, you gain the following fey-blessing:
 
 ### Fallen Fey Talent Types
 
-Some talents are marked (fey-blessing). These talents grant additional fey-blessed effects.
+Some talents are marked (fey-blessing). These talents grant additional fey-blessings.
 
-## Fairy Rings
+## Traveling through Faerie
+
+The faerie realm (the precise name and nature of this plane will vary depending on setting) offers both potential and risk for travelers. Its chaotic and ever-shifting relation to the material plane allows rapid transit between distant points for those skilled or foolish enough to attempt it.
+
+Entering and exiting faerie is simple enough; one simply performs the appropriate ritual at a fairy ring or fey mound and steps through. Reaching one's intended destination, however, is another matter.
+
+### Fairy Rings
 
 Fairy rings can be found in any wilderness. They are never present in any developed area unless deliberately created. A ring is usually within 1d6 miles of any given wilderness location. If using a 6 mile hex map, each hex that lacks a settlement of city size or larger will have 1d2 natural fairy rings. Hexes with cities or larger settlements will have only 1 natural fairy ring. The fairy ring consists of a circle 5 to 10 ft. in diameter, consisting of coral (salt water oceans only), mushrooms, small stones, or wildflowers. Noticing the formation requires a DC 10 Perception check (modified for distance) and identifying it requires a DC 15 Knowledge (nature) or DC 20 Knowledge (planes) check. If exploring a hex, any fairy rings in that hex can be located with a DC 10 perception or Knowledge (nature) check as part of the normal exploration.
 
@@ -69,7 +75,7 @@ The region of faerie the ring opens into is not apparent before crossing through
 | 86-95 | Swamp |
 | 96-100 | Lake |
 
-## Traveling through Faerie
+### Traveling through Faerie
 
 The land of Faerie is a place where the usual rules of time, space, and location do not apply. Sometimes time moves faster or slower, and yet, a place might have a permanent weather pattern or even time of day, which changes as slowly as the seasons do on the material plane. The denizens of Faerie might populate entire cities, and look upon an intruder from the material plane with as much distrust as a mortal city might look upon a visiting ogre. As such, while the PCs might have incredible adventures in the realm of Faerie as determined by them and the GM, most mortal visitors to the world of Faerie do so only temporarily; using Faerie as a shortcut for their desired travels in the mortal world.
 
@@ -96,3 +102,7 @@ Be aware that time travels differently in Faerie. Consult the following table to
 | 2-5 | Twice as much time passed as you were in Faerie |
 | 6-9 | Half as much time passed as you were in Faerie |
 | 10 | 1 minute passed per hour in Faerie |
+
+### Fairy Mounds
+
+Fairy mounds allow travel without these difficulties. Each side of the portal in a fairy mound remains fixed unless sundered by powerful magic and the difference in time flow is fixed by the mound's creator. As the locations are known and constant, encounters at the mound are not random. However, creatures with the power to create such mounds rarely do so without cause. Mounds will usually be found deep in the desmenes of powerful lords of faerie and watched and guarded appropriately.

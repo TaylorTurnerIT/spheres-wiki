@@ -32,7 +32,7 @@ Practitioners of the Barroom sphere gain the following abilities:
 
 ## Improvised Weapon Damage
 
-Improvised weapons generally follow this chart for determining their damage.
+Improvised weapons generally follow this chart for determining their damage. See [Using Spheres of Might](@might:article:using-spheres-of-might) for more information about them.
 
 | Improvised Weapon Size | Damage Die | Sample Item |
 |---|---|---|
