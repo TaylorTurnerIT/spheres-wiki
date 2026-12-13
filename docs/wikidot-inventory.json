@@ -240,8 +240,8 @@
     "items_by_status": {
       "missing": 30,
       "out-of-scope": 472,
-      "partial": 47,
-      "ported": 19512,
+      "partial": 46,
+      "ported": 19513,
       "unverified": 6
     },
     "items_by_system_status": {
@@ -277,8 +277,8 @@
       "power": {
         "missing": 15,
         "out-of-scope": 1,
-        "partial": 30,
-        "ported": 7904,
+        "partial": 29,
+        "ported": 7905,
         "unverified": 2
       }
     },
@@ -328,8 +328,8 @@
       },
       "feat": {
         "out-of-scope": 103,
-        "partial": 7,
-        "ported": 1410
+        "partial": 6,
+        "ported": 1411
       },
       "item": {
         "ported": 802
@@ -1164,10 +1164,10 @@
           "Legends of the Spheres"
         ],
         "items_total": 88,
-        "items_ported": 86,
-        "items_partial": 2,
+        "items_ported": 87,
+        "items_partial": 1,
         "items_missing": 0,
-        "notes": "Reconciled against src/content/: 86/88 extracted item(s) ported (0 missing, 2 partial)."
+        "notes": "Reconciled against src/content/: 87/88 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
         "slug": "champion-feats",
@@ -20092,6 +20092,7 @@
         "src/content/spheres-of-power/power/magic-items/armor/friendly-scarves.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/armor-special-ability/glimmering.md",
         "src/content/spheres-of-power/power/magic-items/armor-special-ability/green-touched.md",
+        "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/armor-special-ability/informing-armor.md",
         "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
         "src/content/spheres-of-power/power/magic-items/armor-special-ability/intercepting.md",
         "src/content/spheres-of-power/power/magic-items/armor-special-ability/jamais-vu.md",
@@ -20417,8 +20418,7 @@
           "section": "New Armor and Shield Special Abilities",
           "source_book": "Diamond Spheres: Invention & Ingenuity",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/armor-special-ability/informing-armor.md"
         },
         {
           "name": "Intercepting (shield only)",
@@ -89745,6 +89745,7 @@
         "src/content/card-casting-3-volatile-variance/power/feats/general/fortified-conversion.md",
         "src/content/ultimate-spheres-of-power/power/feats/general/grenade-master.md",
         "src/content/champions-of-the-spheres-study-and-practice/power/feats/general/harmonic-resilience.md",
+        "src/content/arcforge-players-compendium/power/feats/general/harmonic-resilience-revised.md",
         "src/content/expanded-spheres-cardcasters-gamble/power/feats/general/harrowed-capability.md",
         "src/content/expanded-spheres-cardcasters-gamble/power/feats/general/harrowed-talents.md",
         "src/content/diabolists-handbook/power/feats/general/hexblade.md",
@@ -89798,7 +89799,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/general/wand-wielder.md",
         "src/content/ultimate-spheres-of-power/power/feats/general/wind-dancer.md"
       ],
-      "notes": "Reconciled against src/content/: 86/88 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 87/88 extracted item(s) ported (0 missing, 1 partial).",
       "items": [
         {
           "name": "Advanced Magic Training",
@@ -90121,10 +90122,8 @@
           "kind": "feat",
           "section": "Ultimate Spheres of Power",
           "source_book": "Arcforge Players Compendium",
-          "status": "partial",
-          "repo_path": "src/content/champions-of-the-spheres-study-and-practice/power/feats/general/harmonic-resilience.md",
-          "matched_path": "src/content/champions-of-the-spheres-study-and-practice/power/feats/general/harmonic-resilience.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/arcforge-players-compendium/power/feats/general/harmonic-resilience-revised.md"
         },
         {
           "name": "Harrowed Capability",
@@ -240013,6 +240012,7 @@
         "src/content/spheres-of-power/power/magic-items/weapon-special-ability/hypochondriac.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/weapon/inferno-blade.md",
         "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
+        "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/weapon-special-ability/informing-weapon.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/weapon-special-ability/injecting.md",
         "src/content/spheres-of-power/power/magic-items/weapon-special-ability/invisible.md",
         "src/content/ultimate-spheres-of-power/power/magic-items/weapon/invisible-gun.md",
@@ -241107,8 +241107,7 @@
           "section": "New Weapon Special Abilities",
           "source_book": "Diamond Spheres: Invention & Ingenuity",
           "status": "ported",
-          "repo_path": "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/implement-special-ability/informing-implement.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/diamond-spheres-invention-and-ingenuity/power/magic-items/weapon-special-ability/informing-weapon.md"
         },
         {
           "name": "Injecting",
