@@ -31,19 +31,25 @@ describe("home Quick Reference cards", () => {
     );
   });
 
-  it("renders spheres as one flat list so CSS balances the two columns", () => {
+  it("renders spheres as one full-width two-column list without fit-content drift", () => {
     expect(refCard).not.toContain(".slice(");
     expect(refCard.match(/spheres\.map\(/g)).toHaveLength(1);
     const rule = css.match(/\n\.sphere-cols\s*\{[^}]+\}/)?.[0] ?? "";
     expect(rule).toContain("columns: 2");
+    expect(rule).toContain("width: 100%");
+    expect(rule).not.toContain("fit-content");
   });
 
-  it("lets long names wrap instead of overflowing a narrow card", () => {
+  it("wraps sphere labels as real flex items so long names never overflow a column", () => {
+    expect(refCard).toContain('<span class="sphere-col-name">{s.name}</span>');
     const linkRule =
       css.match(/\.sphere-list a,\s*\.sphere-cols a\s*\{[^}]+\}/)?.[0] ?? "";
     expect(linkRule).toContain("min-width: 0");
     expect(linkRule).toContain("overflow-wrap: anywhere");
     expect(linkRule).not.toContain("nowrap");
+    const labelRule = css.match(/\n\.sphere-col-name\s*\{[^}]+\}/)?.[0] ?? "";
+    expect(labelRule).toContain("min-width: 0");
+    expect(labelRule).toContain("overflow-wrap: anywhere");
     expect(css).toContain("container: ref-card / inline-size");
   });
 
