@@ -706,4 +706,179 @@ describe("runValidation and renderValidationReport", () => {
     expect(report).toContain("# Per-Entry Wikidot Archive Validation Report");
     expect(report).toContain("| **exact** | 2 | 100.0% |");
   });
+
+  it("annotates original Wikidot self-conflicts with exactOnPage and separates them in report", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "entry-conflict-"));
+    tempDirs.push(root);
+    const archiveDir = path.join(root, "archive");
+    const talentRel =
+      "src/content/usop/power/spheres/destruction/talents/calamity.md";
+    const talentFull = path.join(root, talentRel);
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.mkdirSync(path.dirname(talentFull), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(archiveDir, "destruction.txt"),
+      "++++ Calamity\nRequires caster level 10th. Deal double blast area.\n",
+    );
+    fs.writeFileSync(
+      path.join(archiveDir, "advanced-talents.txt"),
+      "++++ Calamity\nRequires 15th CL. Deal triple blast area.\n",
+    );
+    fs.writeFileSync(
+      talentFull,
+      "---\nid: calamity\nname: Calamity\n---\n\nRequires caster level 10th. Deal double blast area.\n",
+    );
+
+    const invPath = path.join(root, "inventory.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "destruction",
+            title: "Destruction",
+            file: "destruction.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "calamity",
+                name: "Calamity",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+          {
+            slug: "advanced-talents",
+            title: "Advanced Talents",
+            file: "advanced-talents.txt",
+            system: "power",
+            category: "rules",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "calamity",
+                name: "Calamity",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const run = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: root,
+    });
+    const advRow = run.results.find((r) => r.page === "advanced-talents");
+    expect(advRow?.verdict).toBe("mismatch");
+    expect(advRow?.exactOnPage).toBe("destruction");
+
+    const report = renderValidationReport(run);
+    expect(report).toContain(
+      "Original Wikidot Self-Conflicts (Exact on Canonical Page)",
+    );
+    expect(report).toContain("exact on destruction");
+    expect(report).toContain("**0** `mismatch`");
+  });
+
+  it("does not cross-annotate distinct items in a shared file when stripped names collide", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "entry-shared-id-"));
+    tempDirs.push(root);
+    const archiveDir = path.join(root, "archive");
+    const sharedRel = "src/content/som/might/articles/practitioner-fcbs.md";
+    const sharedFull = path.join(root, sharedRel);
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.mkdirSync(path.dirname(sharedFull), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(archiveDir, "armiger.txt"),
+      "++ Favored Class Bonuses\n**Aasimar:** Gain +1/6 of a granted talent.\n",
+    );
+    fs.writeFileSync(
+      path.join(archiveDir, "sentinel.txt"),
+      "++ Favored Class Bonuses\n**Goblin:** Gain +1 bonus to CMD against drag combat maneuvers.\n",
+    );
+    fs.writeFileSync(
+      sharedFull,
+      [
+        "---",
+        "id: practitioner-fcbs",
+        "name: Practitioner FCBs",
+        "---",
+        "",
+        "### Aasimar",
+        "**Armiger:** Gain +1/6 of a granted talent.",
+        "",
+        "### Goblin",
+        "**Sentinel:** Gain +1 bonus to CMD against pull combat maneuvers.",
+      ].join("\n"),
+    );
+
+    const invPath = path.join(root, "inventory.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "armiger",
+            title: "Armiger",
+            file: "armiger.txt",
+            system: "might",
+            category: "class",
+            status: "ported",
+            repo_paths: [sharedRel],
+            items: [
+              {
+                id: "armiger-fcb-aasimar",
+                name: "FCB: Aasimar",
+                kind: "fcb",
+                status: "ported",
+                repo_path: sharedRel,
+              },
+            ],
+          },
+          {
+            slug: "sentinel",
+            title: "Sentinel",
+            file: "sentinel.txt",
+            system: "might",
+            category: "class",
+            status: "ported",
+            repo_paths: [sharedRel],
+            items: [
+              {
+                id: "sentinel-fcb-goblin",
+                name: "FCB: Goblin",
+                kind: "fcb",
+                status: "ported",
+                repo_path: sharedRel,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const run = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: root,
+    });
+    const armigerRow = run.results.find((r) => r.id === "armiger-fcb-aasimar");
+    const sentinelRow = run.results.find((r) => r.id === "sentinel-fcb-goblin");
+    expect(armigerRow?.verdict).toBe("exact");
+    expect(sentinelRow?.verdict).toBe("mismatch");
+    expect(sentinelRow?.exactOnPage).toBeUndefined();
+  });
 });
