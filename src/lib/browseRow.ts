@@ -15,6 +15,13 @@ export const BROWSE_SSR_CAP = 300;
 
 export type BrowseOption = { value: string; text: string };
 
+export type BrowseDetailTooltip = {
+  key: string;
+  title: string;
+  text: string;
+  ariaLabel?: string;
+};
+
 export interface BrowseRow {
   /** Unique row key — the canonical href. */
   key: string;
@@ -35,6 +42,8 @@ export interface BrowseRow {
   metaBadges?: string[];
   /** Third-column text. */
   detail: string;
+  /** Optional portal tooltip attached to the third-column detail text. */
+  detailTooltip?: BrowseDetailTooltip;
   summary: string;
   href: string;
   /** Sort key for price ordering; absent when the price is not a number. */
@@ -137,6 +146,7 @@ function optionalTailFields(row: BrowseTableRow) {
     ...(provenance ? { pr: provenance } : {}),
     ...(row.metaBadges?.length ? { mb: row.metaBadges } : {}),
     ...(row.priceValue !== undefined ? { pv: row.priceValue } : {}),
+    ...(row.detailTooltip ? { dt: row.detailTooltip.key } : {}),
   };
 }
 
@@ -170,6 +180,25 @@ function collectTailLabels(
   return labels;
 }
 
+function collectTailTooltips(
+  tailRows: ReadonlyArray<BrowseTableRow>,
+): Record<string, { title: string; text: string; ariaLabel?: string }> {
+  const tooltips: Record<
+    string,
+    { title: string; text: string; ariaLabel?: string }
+  > = {};
+  for (const row of tailRows) {
+    const tip = row.detailTooltip;
+    if (!tip || tooltips[tip.key]) continue;
+    tooltips[tip.key] = {
+      title: tip.title,
+      text: tip.text,
+      ...(tip.ariaLabel ? { ariaLabel: tip.ariaLabel } : {}),
+    };
+  }
+  return tooltips;
+}
+
 /**
  * The data.json response of a catalog: the rows beyond the server-rendered cap,
  * fetched and appended by lib/browseFilterClient on idle. Keeps the catalog
@@ -179,10 +208,18 @@ export function browseTailResponse(
   rows: ReadonlyArray<BrowseTableRow>,
   tagMap: Map<string, TagEntry>,
 ): Response {
-  const tail = rows.slice(BROWSE_SSR_CAP).map((row) => toTailRow(row, tagMap));
+  const tailRows = rows.slice(BROWSE_SSR_CAP);
+  const tail = tailRows.map((row) => toTailRow(row, tagMap));
   const labels = collectTailLabels(tail, tagMap);
+  const tooltips = collectTailTooltips(tailRows);
   return new Response(
-    JSON.stringify({ cap: BROWSE_SSR_CAP, total: rows.length, labels, tail }),
+    JSON.stringify({
+      cap: BROWSE_SSR_CAP,
+      total: rows.length,
+      labels,
+      ...(Object.keys(tooltips).length > 0 ? { tooltips } : {}),
+      tail,
+    }),
     { headers: { "Content-Type": "application/json; charset=utf-8" } },
   );
 }

@@ -728,7 +728,16 @@ describe("buildOrderedTagIds — edge cases", () => {
 });
 
 describe("magic item tags", () => {
-  it("adds the magic-item tag and never turns the category into a tag", () => {
+  const magicTagMap = new Map([
+    ["magic-item", makeTag("magic-item", -10)],
+    ["charm-item", makeTag("charm-item", -5)],
+    ["charm", makeTag("charm", 5)],
+    ["weapon", makeTag("weapon", -5)],
+    ["marvelous-item", makeTag("marvelous-item", -5)],
+    ["scaling", makeTag("scaling", 0)],
+  ]);
+
+  it('auto-injects "magic-item" and maps "charm" category to "charm-item" before user tags', () => {
     const ids = buildOrderedTagIds(
       {
         type: "magic-item",
@@ -737,15 +746,44 @@ describe("magic item tags", () => {
         system: "power",
         category: "charm",
         sourceBook: "drop-dead",
+        tags: ["scaling"],
+      },
+      bookMetaMap,
+      magicTagMap,
+    );
+    expect(ids).toEqual(["magic-item", "charm-item", "scaling"]);
+    expect(ids).not.toContain("charm");
+  });
+
+  it("auto-injects the category slug for non-charm categories and defaults empty category to marvelous-item", () => {
+    const weaponIds = buildOrderedTagIds(
+      {
+        type: "magic-item",
+        id: "sun-blade",
+        name: "Sun Blade",
+        system: "power",
+        category: "weapon",
+        sourceBook: "drop-dead",
         tags: [],
       },
       bookMetaMap,
-      new Map([
-        ["magic-item", makeTag("magic-item", -10)],
-        ["charm", makeTag("charm", 0)],
-      ]),
+      magicTagMap,
     );
-    expect(ids).toContain("magic-item");
-    expect(ids).not.toContain("charm");
+    expect(weaponIds).toEqual(["magic-item", "weapon"]);
+
+    const fallbackIds = buildOrderedTagIds(
+      {
+        type: "magic-item",
+        id: "odd-relic",
+        name: "Odd Relic",
+        system: "power",
+        category: "",
+        sourceBook: "drop-dead",
+        tags: [],
+      },
+      bookMetaMap,
+      magicTagMap,
+    );
+    expect(fallbackIds).toEqual(["magic-item", "marvelous-item"]);
   });
 });

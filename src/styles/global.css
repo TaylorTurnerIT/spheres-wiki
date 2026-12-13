@@ -2668,7 +2668,7 @@ a.talent-tag:hover {
 /* Visual base — unified with InfoTooltip.astro */
 .tag-tooltip {
   width: max-content;
-  max-width: min(260px, calc(100vw - 24px));
+  max-width: min(300px, calc(100vw - 24px));
   background: var(--clr-surface);
   border: 1px solid var(--clr-border);
   border-radius: 10px;
@@ -2773,6 +2773,8 @@ a.talent-tag:hover {
   font-size: var(--fs-2xs);
   color: var(--clr-text);
   line-height: 1.4;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
   margin: 0;
 }
 .tag-tooltip-source {
@@ -2780,6 +2782,40 @@ a.talent-tag:hover {
   color: var(--clr-muted);
   font-style: italic;
   margin: 0;
+}
+.browse-detail-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.browse-detail-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--clr-muted);
+  cursor: help;
+  border-radius: 50%;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+.browse-detail-tip:hover,
+.browse-detail-tip:focus-visible {
+  color: var(--clr-active);
+}
+.browse-detail-tip:focus-visible {
+  outline: 2px solid var(--clr-active);
+  outline-offset: 2px;
+}
+.browse-detail-tip svg {
+  width: 14px;
+  height: 14px;
+  display: block;
 }
 .talent-body {
   font-size: var(--fs-md);

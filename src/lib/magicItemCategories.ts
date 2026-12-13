@@ -23,6 +23,8 @@ export type MagicItemCategory = {
   plural: string;
   /** Rules article for items that set no `sourceArticle`. */
   defaultArticle: string;
+  /** Built-in tag id (avoids collisions such as `"charm"` on Mind talents). */
+  tagId: string;
 };
 
 function category(
@@ -30,14 +32,15 @@ function category(
   singular: string,
   plural: string,
   defaultArticle: string,
+  tagId = slug,
 ): MagicItemCategory {
-  return { slug, singular, plural, defaultArticle };
+  return { slug, singular, plural, defaultArticle, tagId };
 }
 
 /** Canonical categories in display order. */
 export const MAGIC_ITEM_CATEGORIES: readonly MagicItemCategory[] = [
   category("apparatus", "Apparatus", "Apparatuses", "apparatuses"),
-  category("charm", "Charm", "Charms", "charms"),
+  category("charm", "Charm", "Charms", "charms", "charm-item"),
   category("compound", "Compound", "Compounds", "compounds"),
   category("implement", "Implement", "Implements", "implements"),
   category(
@@ -107,6 +110,10 @@ export function getMagicItemCategoryLabel(
 
 export function getMagicItemCategoryPriority(slug: string): number {
   return CATEGORY_BY_SLUG.get(slug)?.priority ?? 999;
+}
+
+export function getMagicItemCategoryTagId(slug: string): string {
+  return CATEGORY_BY_SLUG.get(slug)?.tagId ?? slug;
 }
 
 /** Root-relative detail route; pass through `url()` before rendering. */
