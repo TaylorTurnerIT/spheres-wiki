@@ -207,6 +207,7 @@ function needsCard(
 }
 
 const ORDINALS = String.raw`\d+(?:st|nd|rd|th)(?:(?:,? (?:and|or)|,) \d+(?:st|nd|rd|th))*`;
+const CARDINALS = String.raw`\d+(?:(?:,? (?:and|or)|,) \d+)*`;
 
 const plainText = (text: string) =>
   text
@@ -216,15 +217,19 @@ const plainText = (text: string) =>
 
 /**
  * The levels of `baseName` that a feature's rules say it replaces, such as
- * "replaces the bonus feat gained at 8th level". Empty means the whole feature.
+ * "replaces the bonus feat gained at 8th level" or "at level 4". Empty means
+ * the whole feature.
  */
 export function boundLevels(html: string, baseName: string): number[] {
   const name = plainText(baseName)
     .replace(/ ?\((?:ex|su|sp)\)$/i, "")
     .replace(/s$/i, "")
     .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const atTarget = `\\breplaces\\b[^.;]*?\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at`;
   const patterns = [
-    `\\breplaces\\b[^.;]*?\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at (${ORDINALS}) levels?`,
+    `${atTarget} (${ORDINALS}) levels?`,
+    `${atTarget} levels (${CARDINALS})\\b`,
+    `${atTarget} level (\\d+)\\b`,
     `\\breplaces\\b[^.;]*?\\b(\\d+(?:st|nd|rd|th))[- ]level ${name}`,
   ];
   const text = plainText(html);
