@@ -11,10 +11,12 @@ import {
   classifyEntryProvenance,
   compactProvenance,
   DEFAULT_POWER_EDITION,
+  DEFAULT_SPHERE_CARD_VIEW,
   DRS_PUBLISHER_SLUG,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
   normalizeContentScale,
+  normalizeSphereCardView,
   PREF_KEYS,
   readPreferences,
   resetAllPreferences,
@@ -446,6 +448,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
         showAprilFools: false,
         powerEdition: "original",
         contentScale: 115,
+        sphereCardView: "full",
       },
       localStorage,
     );
@@ -500,10 +503,37 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     localStorage.setItem(PREF_KEYS.showAprilFools, "false");
     localStorage.setItem(PREF_KEYS.powerEdition, "original");
     localStorage.setItem(PREF_KEYS.contentScale, "120");
+    localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
 
     const reset = resetAllPreferences(localStorage);
     expect(reset).toEqual(buildDefaultPreferences());
     expect(localStorage.length).toBe(0);
+  });
+
+  it("validates sphereCardView, defaults to full without exclusions, and removes default key on save", () => {
+    expect(DEFAULT_SPHERE_CARD_VIEW).toBe("full");
+    expect(buildDefaultPreferences().sphereCardView).toBe("full");
+    expect(normalizeSphereCardView("compact")).toBe("compact");
+    expect(normalizeSphereCardView(" compact ")).toBe("compact");
+    expect(normalizeSphereCardView("full")).toBe("full");
+    expect(normalizeSphereCardView("")).toBe("full");
+    expect(normalizeSphereCardView(null)).toBe("full");
+    expect(normalizeSphereCardView(undefined)).toBe("full");
+    expect(normalizeSphereCardView("bogus")).toBe("full");
+
+    const compactPrefs = {
+      ...buildDefaultPreferences(),
+      sphereCardView: "compact" as const,
+    };
+    expect(hasActivePreferenceExclusions(compactPrefs)).toBe(false);
+
+    savePreferences(compactPrefs, localStorage);
+    expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBe("compact");
+    expect(readPreferences(localStorage).sphereCardView).toBe("compact");
+
+    savePreferences(buildDefaultPreferences(), localStorage);
+    expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
+    expect(readPreferences(localStorage).sphereCardView).toBe("full");
   });
 
   it("migrates legacy per-system and edition keys once and removes them from storage", () => {
@@ -708,6 +738,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(privacy).toContain("pref:show-april-fools");
     expect(privacy).toContain("pref:power-edition");
     expect(privacy).toContain("pref:content-scale");
+    expect(privacy).toContain("pref:sphere-card-view");
     expect(privacy).not.toContain("pref:*-third-party");
     expect(privacy).not.toContain("pref:*-polished");
     expect(privacy).not.toContain("pref:power-original");

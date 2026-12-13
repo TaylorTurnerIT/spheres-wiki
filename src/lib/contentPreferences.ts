@@ -18,11 +18,14 @@ import type { BookMeta, PowerEdition } from "@/lib/types";
  */
 export type ContentProvenance = string;
 
+export type SphereCardView = "full" | "compact";
+
 export interface ContentPreferences {
   hiddenPublishers: string[];
   showAprilFools: boolean;
   powerEdition: PowerEdition;
   contentScale: number;
+  sphereCardView: SphereCardView;
 }
 
 const PREF_STORAGE_PREFIX = "pref:";
@@ -32,6 +35,7 @@ export const PREF_KEYS = {
   showAprilFools: `${PREF_STORAGE_PREFIX}show-april-fools`,
   powerEdition: `${PREF_STORAGE_PREFIX}power-edition`,
   contentScale: `${PREF_STORAGE_PREFIX}content-scale`,
+  sphereCardView: `${PREF_STORAGE_PREFIX}sphere-card-view`,
 } as const;
 
 export const CONTENT_SCALE_STEPS = [
@@ -39,6 +43,9 @@ export const CONTENT_SCALE_STEPS = [
 ] as const;
 
 export const DEFAULT_CONTENT_SCALE = 100;
+
+/** Default initial state for collapsible talent and feat cards on sphere pages. */
+export const DEFAULT_SPHERE_CARD_VIEW: SphereCardView = "full";
 
 /** Edition shown when no `pref:power-edition` key is stored. */
 export const DEFAULT_POWER_EDITION: PowerEdition = "polished";
@@ -83,6 +90,11 @@ export function normalizeContentScale(raw: unknown): number {
   return (CONTENT_SCALE_STEPS as readonly number[]).includes(parsed)
     ? parsed
     : DEFAULT_CONTENT_SCALE;
+}
+
+/** Validate a stored or requested sphere card view (`"compact"` or default `"full"`). */
+export function normalizeSphereCardView(raw: unknown): SphereCardView {
+  return String(raw ?? "").trim() === "compact" ? "compact" : "full";
 }
 
 const SYSTEM_ID_BY_ALIAS = new Map<string, string>(
@@ -212,13 +224,14 @@ export function classifyBookProvenance(
   return classifyEntryProvenance(book);
 }
 
-/** Build the default content preferences (all publishers visible, Polished Power, 100% scale). */
+/** Build the default content preferences (all publishers visible, Polished Power, 100% scale, full sphere cards). */
 export function buildDefaultPreferences(): ContentPreferences {
   return {
     hiddenPublishers: [],
     showAprilFools: true,
     powerEdition: DEFAULT_POWER_EDITION,
     contentScale: DEFAULT_CONTENT_SCALE,
+    sphereCardView: DEFAULT_SPHERE_CARD_VIEW,
   };
 }
 
@@ -361,6 +374,9 @@ export function readPreferences(
     prefs.contentScale = normalizeContentScale(
       store.getItem(PREF_KEYS.contentScale),
     );
+    prefs.sphereCardView = normalizeSphereCardView(
+      store.getItem(PREF_KEYS.sphereCardView),
+    );
     migrateLegacyPreferences(store, prefs);
   } catch {
     // Ignore storage access failures in restricted environments.
@@ -404,6 +420,13 @@ export function savePreferences(
       store.removeItem(PREF_KEYS.contentScale);
     } else {
       store.setItem(PREF_KEYS.contentScale, String(scale));
+    }
+
+    const sphereCardView = normalizeSphereCardView(prefs.sphereCardView);
+    if (sphereCardView === DEFAULT_SPHERE_CARD_VIEW) {
+      store.removeItem(PREF_KEYS.sphereCardView);
+    } else {
+      store.setItem(PREF_KEYS.sphereCardView, sphereCardView);
     }
   } catch {
     // Ignore storage access failures in restricted environments.
