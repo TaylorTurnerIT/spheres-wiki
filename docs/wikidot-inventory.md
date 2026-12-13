@@ -10,7 +10,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 |---|---:|---:|---:|---:|---:|---:|
 | **All archive pages** | 687 | 22 | 0 | - | 1,155 | **1,864** |
 | **Audited shard pages (760)** | 687 | 22 | 0 | - | 51 | **760** |
-| **Extracted Spheres items** | 19,549 | 29 | 12 | 4 | 473 | **20,067** |
+| **Extracted Spheres items** | 19,548 | 29 | 12 | 4 | 474 | **20,067** |
 
 ### How an Item Gets Its Status
 

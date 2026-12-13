@@ -239,9 +239,9 @@
     "items_total": 20067,
     "items_by_status": {
       "missing": 12,
-      "out-of-scope": 473,
+      "out-of-scope": 474,
       "partial": 29,
-      "ported": 19549,
+      "ported": 19548,
       "unverified": 4
     },
     "items_by_system_status": {
@@ -275,9 +275,9 @@
       },
       "power": {
         "missing": 3,
-        "out-of-scope": 3,
+        "out-of-scope": 4,
         "partial": 21,
-        "ported": 7923,
+        "ported": 7922,
         "unverified": 2
       }
     },
@@ -303,9 +303,9 @@
         "ported": 42
       },
       "class-feature": {
-        "out-of-scope": 104,
+        "out-of-scope": 105,
         "partial": 2,
-        "ported": 772
+        "ported": 771
       },
       "class-trait": {
         "out-of-scope": 5,
@@ -129731,6 +129731,7 @@
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/archetypes/mistshade.md",
         "src/content/the-wraith/power/archetypes/mistshade.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/mistshade/mistshade-mist-form.md",
         "src/content/the-wraith/power/archetype-features/mistshade/mistshade-mist-form.md"
       ],
       "notes": "Reconciled against src/content/: 2/2 extracted item(s) ported (0 missing).",
@@ -129742,7 +129743,7 @@
           "section": "Archetype",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/archetypes/mistshade.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/archetypes/mistshade.md"
         },
         {
           "name": "Mist Form (Su)",
@@ -129751,7 +129752,7 @@
           "section": "Archetype Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/archetype-features/mistshade/mistshade-mist-form.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/mistshade/mistshade-mist-form.md"
         }
       ],
       "shard": "10_power_class_archetypes",
@@ -226313,9 +226314,13 @@
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/archetypes/unbodied.md",
         "src/content/the-wraith/power/archetypes/unbodied.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-manifest.md",
         "src/content/the-wraith/power/archetype-features/unbodied/unbodied-manifest.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-permanent-wraith.md",
         "src/content/the-wraith/power/archetype-features/unbodied/unbodied-permanent-wraith.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-restored.md",
         "src/content/the-wraith/power/archetype-features/unbodied/unbodied-restored.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-spirit-rider.md",
         "src/content/the-wraith/power/archetype-features/unbodied/unbodied-spirit-rider.md"
       ],
       "notes": "Reconciled against src/content/: 5/5 extracted item(s) ported (0 missing).",
@@ -226327,7 +226332,7 @@
           "section": "Archetype",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/archetypes/unbodied.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/archetypes/unbodied.md"
         },
         {
           "name": "Permanent Wraith (Su)",
@@ -226336,7 +226341,7 @@
           "section": "Archetype Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/archetype-features/unbodied/unbodied-permanent-wraith.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-permanent-wraith.md"
         },
         {
           "name": "Spirit Rider (Su)",
@@ -226345,7 +226350,7 @@
           "section": "Archetype Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/archetype-features/unbodied/unbodied-spirit-rider.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-spirit-rider.md"
         },
         {
           "name": "Manifest (Su)",
@@ -226354,7 +226359,7 @@
           "section": "Archetype Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/archetype-features/unbodied/unbodied-manifest.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-manifest.md"
         },
         {
           "name": "Restored (Ex)",
@@ -226363,7 +226368,7 @@
           "section": "Archetype Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/archetype-features/unbodied/unbodied-restored.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-restored.md"
         }
       ],
       "shard": "10_power_class_archetypes",
@@ -244979,6 +244984,7 @@
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-active-possession.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-amnesiac-possession.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-benevolent-passenger.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-casting.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-casting.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-consume-host.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-deep-phase.md",
@@ -244994,7 +245000,9 @@
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-ghost-in-the-machine.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-ghostly-fade.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-ghostly-talent.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-greater-possession.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-greater-possession.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-haunt-path.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-haunt-path.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-hidden-possessor.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-hidden-rider.md",
@@ -245002,39 +245010,56 @@
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-lengthened-control.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-lingering-incorporeality.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-list-of-haunt-paths.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-magic-talents.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-magic-talents.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-moan.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-object-ride.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-passive-possession.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-ancestor.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-ancestor.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-anima.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-anima.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-corruptor.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-corruptor.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-cryptid.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-cryptid.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-despoiler.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-despoiler.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-gremlin.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-moroi.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-moroi.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-phantasm.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-phantasm.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-poltergeist.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-poltergeist.md",
         "src/content/diamond-spheres-erudition-and-esoterica/power/class-traits/wraith/wraith-path-of-the-presence.md",
         "src/content/diamond-spheres-erudition-and-esoterica/power/class-traits/wraith/wraith-path-of-the-revenant.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-shadow.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-shadow.md",
         "src/content/diamond-spheres-erudition-and-esoterica/power/class-traits/wraith/wraith-path-of-the-soul.md",
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-spook.md",
         "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-spook.md",
         "src/content/diamond-spheres-erudition-and-esoterica/power/class-traits/wraith/wraith-path-of-the-wisp.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-possess-armaments.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-possession-su.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-possession-su.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-ranged-possession.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-reactive-possession.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-share-wraith-form.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-spell-pool.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-spell-pool.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-steal-thoughts.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-weapon-and-armor-proficiencies.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-weapon-and-armor-proficiencies.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-wraith-form-mastery.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-wraith-form-mastery.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-wraith-form-su.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-wraith-form-su.md",
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-wraith-haunts.md",
         "src/content/the-wraith/power/class-features/wraith/wraith-wraith-haunts.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-wraiths-blade.md"
       ],
-      "notes": "Reconciled against src/content/: 79/79 extracted item(s) ported (0 missing).",
+      "notes": "Reconciled against src/content/: 78/78 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Wraith",
@@ -245052,7 +245077,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-weapon-and-armor-proficiencies.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-weapon-and-armor-proficiencies.md"
         },
         {
           "name": "Casting",
@@ -245061,7 +245086,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-casting.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-casting.md"
         },
         {
           "name": "Spell Pool",
@@ -245070,7 +245095,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-spell-pool.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-spell-pool.md"
         },
         {
           "name": "Magic Talents",
@@ -245079,7 +245104,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-magic-talents.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-magic-talents.md"
         },
         {
           "name": "Haunt Path",
@@ -245088,7 +245113,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-haunt-path.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-haunt-path.md"
         },
         {
           "name": "Wraith Form (Su)",
@@ -245097,7 +245122,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-wraith-form-su.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-wraith-form-su.md"
         },
         {
           "name": "Possession (Su)",
@@ -245106,7 +245131,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-possession-su.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-possession-su.md"
         },
         {
           "name": "Passive Possession",
@@ -245133,7 +245158,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-wraith-haunts.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-wraith-haunts.md"
         },
         {
           "name": "Amnesiac Possession",
@@ -245394,7 +245419,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-greater-possession.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-greater-possession.md"
         },
         {
           "name": "Wraith Form Mastery",
@@ -245403,7 +245428,7 @@
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-wraith-form-mastery.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-wraith-form-mastery.md"
         },
         {
           "name": "List of Haunt Paths",
@@ -245411,8 +245436,8 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
-          "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-features/wraith/wraith-list-of-haunt-paths.md"
+          "status": "out-of-scope",
+          "repo_path": null
         },
         {
           "name": "Path of the Ancestor",
@@ -245421,7 +245446,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-ancestor.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-ancestor.md"
         },
         {
           "name": "Path of the Anima",
@@ -245430,7 +245455,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-anima.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-anima.md"
         },
         {
           "name": "Path of the Corruptor",
@@ -245439,7 +245464,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-corruptor.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-corruptor.md"
         },
         {
           "name": "Path of the Cryptid",
@@ -245448,7 +245473,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-cryptid.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-cryptid.md"
         },
         {
           "name": "Path of the Despoiler",
@@ -245457,7 +245482,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-despoiler.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-despoiler.md"
         },
         {
           "name": "Path of the Gremlin",
@@ -245475,7 +245500,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-moroi.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-moroi.md"
         },
         {
           "name": "Path of the Phantasm",
@@ -245484,7 +245509,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-phantasm.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-phantasm.md"
         },
         {
           "name": "Path of the Poltergeist",
@@ -245493,7 +245518,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-poltergeist.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-poltergeist.md"
         },
         {
           "name": "Path of the Presence",
@@ -245520,7 +245545,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-shadow.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-shadow.md"
         },
         {
           "name": "Path of the Soul",
@@ -245538,7 +245563,7 @@
           "section": "List of Haunt Paths",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/the-wraith/power/class-traits/wraith/wraith-path-of-the-spook.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-spook.md"
         },
         {
           "name": "Path of the Wisp",

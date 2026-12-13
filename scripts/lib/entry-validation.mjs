@@ -77,7 +77,7 @@ const CLASS_META_LINE_RE =
 const TRADITION_META_LINE_RE =
   /^\s*(?:\*{1,2}|__)?(?:Associated Spheres?|Feat|Bonus Talents?|Bonus Spell Points?|Incompatible)\s*[:*]/im;
 const NOTE_SUP_LINE_RE =
-  /^\s*\^\^\s*(?:\*{1,2}|__)?(?:(?:Wiki\s+)?Note|Clarification|Author'?s? Note)\b/i;
+  /^\s*\^\^\s*(?:\*{1,2}|__)?(?:(?:Wiki\s+)?Note|Clarification|Author'?s? Note|\d+:)/i;
 const CHROME_NOISE_RE =
   /^\s*(?:\[\[.*\]\]|-{4,}|(?:\*\*|__)?Source:.*|\$\d+(?:\.\d\d)?|\^\^[^^\n]{1,20}\^\^)\s*$/i;
 const WIKIDOT_HEADING_RE = /^\s*(?:\+{1,6}\*?\s|##[a-z0-9]+\|.+##\s*$)/i;
@@ -806,6 +806,13 @@ function hasRawSlice(parsedSource, block) {
   );
 }
 
+function joinRawSlice(block, keptLines) {
+  const lead = block.anchorKind === "bold" ? (block.anchorRest ?? "") : "";
+  return [lead, ...withoutMergedWikiHeaders(keptLines)]
+    .join("\n")
+    .replace(WIKIDOT_POINTER_RE, "");
+}
+
 function notePreservingText(parsedSource, block) {
   if (!hasRawSlice(parsedSource, block)) return null;
   const rawBody = parsedSource.lines.slice(block.line, block.endLine);
@@ -813,10 +820,7 @@ function notePreservingText(parsedSource, block) {
   const kept = rawBody.filter(
     (line) => NOTE_SUP_LINE_RE.test(line) || !CHROME_NOISE_RE.test(line),
   );
-  const lead = block.anchorKind === "bold" ? (block.anchorRest ?? "") : "";
-  return [lead, ...withoutMergedWikiHeaders(kept)]
-    .join("\n")
-    .replace(WIKIDOT_POINTER_RE, "");
+  return joinRawSlice(block, kept);
 }
 
 function isSeparatePortedSibling(other, currentItem) {
@@ -845,14 +849,24 @@ function trimAtSiblingBold(block, siblingKeys) {
   return { ...block, text, words: normalizeText(text) };
 }
 
-function expandBlock(block, parsedSource, hasSiblingFiles, siblingKeys) {
-  const out = [];
-  if (block.words) out.push(block);
-  const withNotes = notePreservingText(parsedSource, block);
-  if (withNotes) {
-    out.push({ ...block, text: withNotes, words: normalizeText(withNotes) });
-  }
-  if (!hasSiblingFiles) return out;
+function ruleDividerText(parsedSource, block, isSharedFile) {
+  if (!isSharedFile || !hasRawSlice(parsedSource, block)) return null;
+  const rawBody = parsedSource.lines.slice(block.line, block.endLine);
+  const hrIdx = rawBody.findIndex((line) => /^\s*-{4,}\s*$/.test(line));
+  if (hrIdx <= 0) return null;
+  const kept = rawBody
+    .slice(0, hrIdx)
+    .filter((line) => !CHROME_NOISE_RE.test(line));
+  return joinRawSlice(block, kept);
+}
+
+function pushTextVariant(out, block, text) {
+  if (!text) return;
+  const words = normalizeText(text);
+  if (words) out.push({ ...block, text, words });
+}
+
+function pushSiblingVariants(out, block, siblingKeys) {
   const trimmed = ownText(block);
   if (trimmed !== block && trimmed.words) {
     out.push({ ...trimmed, line: block.line });
@@ -865,6 +879,24 @@ function expandBlock(block, parsedSource, hasSiblingFiles, siblingKeys) {
   ) {
     out.push({ ...trimmedBold, line: block.line });
   }
+}
+
+function expandBlock(
+  block,
+  parsedSource,
+  hasSiblingFiles,
+  siblingKeys,
+  isSharedFile,
+) {
+  const out = [];
+  if (block.words) out.push(block);
+  pushTextVariant(out, block, notePreservingText(parsedSource, block));
+  pushTextVariant(
+    out,
+    block,
+    ruleDividerText(parsedSource, block, isSharedFile),
+  );
+  if (hasSiblingFiles) pushSiblingVariants(out, block, siblingKeys);
   return out;
 }
 
@@ -895,12 +927,19 @@ function collectPageBlocks(
 }
 
 function blockVariants(opts) {
-  const { blocks, parsedSource, page, item, hasSiblingFiles } = opts;
+  const { blocks, parsedSource, page, item, hasSiblingFiles, isSharedFile } =
+    opts;
   const siblingKeys = hasSiblingFiles
     ? separateSiblingKeySet(page, item)
     : new Set();
   const out = blocks.flatMap((block) =>
-    expandBlock(block, parsedSource, hasSiblingFiles, siblingKeys),
+    expandBlock(
+      block,
+      parsedSource,
+      hasSiblingFiles,
+      siblingKeys,
+      isSharedFile,
+    ),
   );
   out.push(
     ...collectPageBlocks(

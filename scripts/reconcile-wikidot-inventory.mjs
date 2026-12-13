@@ -562,15 +562,18 @@ function filterContextRecords(records, page, preferredBook) {
 
 const EDITION_RANK_OLD = {
   "spheres-of-power": 0,
+  "the-wraith": 0,
   "ultimate-spheres-of-power": 2,
 };
 const EDITION_RANK_DEFAULT = {
   "ultimate-spheres-of-power": 0,
   "spheres-of-power": 2,
+  "the-wraith": 2,
 };
 const EDITION_RANK_POLISHED = {
   "ultimate-spheres-of-power": 1,
   "spheres-of-power": 3,
+  "the-wraith": 3,
 };
 
 function editionRankForSlug(bookSlug, pageSlug) {
@@ -990,17 +993,25 @@ function rerouteInheritedMultipartPath(rec, page, item, index) {
   return findEmbeddedPageMatch(page, item, index) ?? item.repo_path;
 }
 
-function isEditionSiblingBook(bookSlug) {
-  return (
+function isEditionSiblingBook(bookSlug, page) {
+  if (
     bookSlug === "spheres-of-power" ||
     bookSlug === "ultimate-spheres-of-power" ||
     bookSlug.startsWith("diamond-polished-spheres-")
+  ) {
+    return true;
+  }
+  return (
+    bookSlug === "the-wraith" &&
+    (page?.source_books ?? []).includes("Ultimate Spheres of Power")
   );
 }
 
 function rerouteWrongEditionPath(rec, page, item, index) {
   const currentRank = editionRankForSlug(rec.bookSlug, page.slug);
-  if (!isEditionSiblingBook(rec.bookSlug) || currentRank === 0) return null;
+  if (!isEditionSiblingBook(rec.bookSlug, page) || currentRank === 0) {
+    return null;
+  }
   const candidate = findItemMatchGeneric(page, item, index);
   const candRec = candidate ? index.byRelRepo.get(candidate) : null;
   if (!candRec || candRec.type !== rec.type) return null;
@@ -1681,6 +1692,7 @@ const POINTER_ITEMS = new Set([
 const EMPTY_CONTAINER_ITEMS = new Set([
   "eliciter:list-of-emotions",
   "hedgewitch:list-of-paths",
+  "wraith:list-of-haunt-paths",
 ]);
 
 /**
