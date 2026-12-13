@@ -16,21 +16,21 @@
     "archive_pages_total": 1864,
     "audited_pages_total": 760,
     "out_of_scope_sibling_prescan_total": 1104,
-    "repo_content_files_total": 17574,
+    "repo_content_files_total": 17575,
     "audit_method": "Deterministic reconciliation of all 1,864 archived Wikidot pages and 20,067 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then a dropped-paragraph check."
   },
   "summary": {
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 24,
-      "ported": 685
+      "partial": 23,
+      "ported": 686
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 24,
-      "ported": 685
+      "partial": 23,
+      "ported": 686
     },
     "pages_by_system": {
       "champions": 136,
@@ -73,8 +73,8 @@
       },
       "power": {
         "meta": 1,
-        "partial": 12,
-        "ported": 292
+        "partial": 11,
+        "ported": 293
       }
     },
     "pages_by_system_category": {
@@ -174,8 +174,8 @@
       },
       "class": {
         "out-of-scope": 1,
-        "partial": 9,
-        "ported": 33
+        "partial": 8,
+        "ported": 34
       },
       "class-options": {
         "ported": 27
@@ -238,10 +238,10 @@
     },
     "items_total": 20067,
     "items_by_status": {
-      "missing": 13,
+      "missing": 12,
       "out-of-scope": 471,
       "partial": 30,
-      "ported": 19549,
+      "ported": 19550,
       "unverified": 4
     },
     "items_by_system_status": {
@@ -274,10 +274,10 @@
         "ported": 246
       },
       "power": {
-        "missing": 4,
+        "missing": 3,
         "out-of-scope": 1,
         "partial": 22,
-        "ported": 7923,
+        "ported": 7924,
         "unverified": 2
       }
     },
@@ -346,10 +346,10 @@
         "ported": 2318
       },
       "other": {
-        "missing": 3,
+        "missing": 2,
         "out-of-scope": 122,
         "partial": 6,
-        "ported": 1313
+        "ported": 1314
       },
       "prestige-class": {
         "out-of-scope": 1,
@@ -404,7 +404,7 @@
       "might": 2828,
       "neutral": 2,
       "pf1e": 69,
-      "power": 9996
+      "power": 9997
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -603,22 +603,6 @@
         "items_partial": 1,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 67/68 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "soul-weaver",
-        "title": "Soul Weaver",
-        "system": "power",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 50,
-        "items_ported": 49,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Reconciled against src/content/: 49/50 extracted item(s) ported (1 missing)."
       },
       {
         "slug": "symbiat",
@@ -190187,7 +190171,7 @@
       "source_books": [
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power/power/classes/soul-weaver.md",
@@ -190228,9 +190212,10 @@
         "src/content/ultimate-spheres-of-power/power/class-traits/soul-weaver/soul-weaver-temporary-resurrection.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/soul-weaver/soul-weaver-trap-soul.md",
         "src/content/spheres-of-power/power/class-features/soul-weaver/soul-weaver-weapon-and-armor-proficiency.md",
-        "src/content/ultimate-spheres-of-power/power/feats/channeling/totemic-channeling.md"
+        "src/content/ultimate-spheres-of-power/power/feats/channeling/totemic-channeling.md",
+        "src/content/pathfinder-ultimate-magic/power/feats/channeling/versatile-channeler.md"
       ],
-      "notes": "Reconciled against src/content/: 49/50 extracted item(s) ported (1 missing).",
+      "notes": "Reconciled against src/content/: 50/50 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Soul Weaver",
@@ -190691,8 +190676,8 @@
           "kind": "other",
           "section": "Feats",
           "source_book": "Ultimate Spheres of Power",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/pathfinder-ultimate-magic/power/feats/channeling/versatile-channeler.md"
         }
       ],
       "shard": "08_power_classes",
@@ -247141,7 +247126,7 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 55,
+      "rules": 54,
       "favored-class": 3,
       "archetype-summary": 190,
       "role-flavor": 0,
@@ -249001,12 +248986,6 @@
         "slug": "soul-weaver",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 253,
-            "kind": "rules",
-            "section": "Feats > Versatile Channeler",
-            "excerpt": "**Prerequisites:** Channel energy class feature, necromancer or neutrally aligned cleric (see below)."
-          },
           {
             "line": 322,
             "kind": "archetype-summary",
