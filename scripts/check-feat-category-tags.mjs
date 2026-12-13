@@ -23,14 +23,29 @@ const EXPECTED_SYSTEM_SCOPE = Object.fromEntries(
   ]),
 );
 
-function markdownFiles(dir) {
+function collectTagDirs(dir) {
+  const dirs = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const entryPath = path.join(dir, entry.name);
+    if (entry.name === "tags") dirs.push(entryPath);
+    else dirs.push(...collectTagDirs(entryPath));
+  }
+  return dirs;
+}
+
+function collectMarkdownFiles(dir) {
   const files = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const entryPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...markdownFiles(entryPath));
+    if (entry.isDirectory()) files.push(...collectMarkdownFiles(entryPath));
     else if (entry.name.endsWith(".md")) files.push(entryPath);
   }
   return files;
+}
+
+function tagMarkdownFiles(dir) {
+  return collectTagDirs(dir).flatMap(collectMarkdownFiles);
 }
 
 function readFrontmatter(filePath) {
@@ -62,7 +77,7 @@ function hasSectionBleed(body) {
 let hasError = false;
 let checked = 0;
 
-for (const filePath of markdownFiles(contentDir)) {
+for (const filePath of tagMarkdownFiles(contentDir)) {
   const relativePath = path.relative(contentDir, filePath);
   const systemSegment = relativePath.split(path.sep)[1];
   if (STAGED_SYSTEMS.has(systemSegment)) continue;

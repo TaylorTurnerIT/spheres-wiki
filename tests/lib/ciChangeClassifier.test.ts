@@ -1,0 +1,229 @@
+import { describe, expect, it } from "vitest";
+import {
+  classifyChangedFiles,
+  computeAstroCacheKey,
+} from "../../scripts/classify-ci-changes.mjs";
+import { runCommandsInParallel } from "../../scripts/run-parallel.mjs";
+
+describe("classifyChangedFiles", () => {
+  it("runs all jobs with 2 Lighthouse runs on non-PR events", () => {
+    expect(classifyChangedFiles(["README.md"], "push")).toEqual({
+      content: true,
+      site: true,
+      lhciRuns: 2,
+    });
+    expect(classifyChangedFiles([], "workflow_dispatch")).toEqual({
+      content: true,
+      site: true,
+      lhciRuns: 2,
+    });
+  });
+
+  it("falls back safely to running content and site on empty PR file lists", () => {
+    expect(classifyChangedFiles([], "pull_request")).toEqual({
+      content: true,
+      site: true,
+      lhciRuns: 1,
+    });
+    expect(
+      classifyChangedFiles(null as unknown as string[], "pull_request"),
+    ).toEqual({
+      content: true,
+      site: true,
+      lhciRuns: 1,
+    });
+  });
+
+  it("enables content and site on content, schema, sprite, or workflow changes", () => {
+    const contentTriggers = [
+      "src/content/spheres-of-power/power/spheres/warp/warp.md",
+      "src/content.config.ts",
+      "src/lib/inferFromPath.ts",
+      "src/lib/entryIdentity.ts",
+      "src/lib/entryNormalization.ts",
+      "src/lib/featCategories.ts",
+      "src/lib/pagesIndex.ts",
+      "src/config/expected-dual-spheres.json",
+      "src/components/SVGSprite.astro",
+      "src/assets/spheres-icons/warp.webp",
+      "src/assets/covers/sop.webp",
+      "scripts/validate.mjs",
+      "scripts/check-feat-category-tags.mjs",
+      "scripts/check-cross-sphere.mjs",
+      "scripts/check-identity-collisions.mjs",
+      "scripts/check-base-abilities.mjs",
+      "scripts/lib/tag-validation.mjs",
+      "tests/lib/content-audit.test.ts",
+      "tests/lib/book-yaml.test.ts",
+      "package.json",
+      "bun.lock",
+      ".github/workflows/deploy.yml",
+    ];
+
+    for (const file of contentTriggers) {
+      expect(classifyChangedFiles([file], "pull_request"), file).toEqual({
+        content: true,
+        site: true,
+        lhciRuns: 1,
+      });
+    }
+  });
+
+  it("skips content validation on UI/CSS-only PRs while still building site", () => {
+    expect(
+      classifyChangedFiles(
+        ["src/styles/global.css", "src/pages/index.astro"],
+        "pull_request",
+      ),
+    ).toEqual({
+      content: false,
+      site: true,
+      lhciRuns: 1,
+    });
+  });
+
+  it("skips both content and site on docs-only PRs", () => {
+    expect(
+      classifyChangedFiles(
+        [
+          "docs/notes.md",
+          "context/plan.md",
+          "README.md",
+          "SPEC.md",
+          "AGENTS.md",
+          "DESIGN.md",
+          "FALLOW_GUIDE.md",
+          "CLAUDE.md",
+          "GEMINI.md",
+        ],
+        "pull_request",
+      ),
+    ).toEqual({
+      content: false,
+      site: false,
+      lhciRuns: 1,
+    });
+  });
+
+  it("skips content and site on offline ETL-only script and test PRs", () => {
+    expect(
+      classifyChangedFiles(
+        [
+          "scripts/parse-old-sop.mjs",
+          "scripts/reconcile-wikidot-inventory.mjs",
+          "scripts/generate-bestial-traits.mjs",
+          "scripts/palette-tool.mjs",
+          "scripts/fuzz-ux.mjs",
+          "tests/lib/selfConflictsReport.test.ts",
+          "tests/lib/reconcileWikidotInventory.test.ts",
+          "tests/lib/entryValidation.test.ts",
+          "tests/lib/inventoryEvidence.test.ts",
+          "tests/lib/parseOldSopFeats.test.ts",
+        ],
+        "pull_request",
+      ),
+    ).toEqual({
+      content: false,
+      site: false,
+      lhciRuns: 1,
+    });
+  });
+
+  it("skips site while keeping content on scripts/lib validation or inventory helpers", () => {
+    expect(
+      classifyChangedFiles(
+        [
+          "scripts/lib/entry-validation-rules.mjs",
+          "scripts/lib/inventory-diff.mjs",
+        ],
+        "pull_request",
+      ),
+    ).toEqual({
+      content: true,
+      site: false,
+      lhciRuns: 1,
+    });
+  });
+
+  it("keeps site enabled if any file falls outside the non-site allowlist", () => {
+    expect(
+      classifyChangedFiles(
+        ["README.md", "src/styles/global.css"],
+        "pull_request",
+      ),
+    ).toEqual({
+      content: false,
+      site: true,
+      lhciRuns: 1,
+    });
+  });
+
+  it("runs content without site for validate-entries.mjs-only changes", () => {
+    expect(
+      classifyChangedFiles(["scripts/validate-entries.mjs"], "pull_request"),
+    ).toEqual({
+      content: true,
+      site: false,
+      lhciRuns: 1,
+    });
+  });
+});
+
+describe("computeAstroCacheKey", () => {
+  it("is deterministic and changes when any tracked input SHA changes", () => {
+    const shas = new Map<string, string>();
+    const revParse = (spec: string) => shas.get(spec) ?? `sha-${spec}`;
+
+    const key1 = computeAstroCacheKey(revParse);
+    const key2 = computeAstroCacheKey(revParse);
+    expect(key1).toMatch(/^[0-9a-f]{16}$/);
+    expect(key1).toBe(key2);
+
+    shas.set("HEAD:src/content", "updated-content-tree");
+    const key3 = computeAstroCacheKey(revParse);
+    expect(key3).not.toBe(key1);
+  });
+});
+
+describe("runCommandsInParallel", () => {
+  it("succeeds when all commands exit 0", async () => {
+    const printed: string[] = [];
+    const { ok, results } = await runCommandsInParallel(
+      ["cmd-a", "cmd-b"],
+      async (command) => ({
+        code: 0,
+        stdout: `${command}-ok\n`,
+        stderr: "",
+        durationMs: 5,
+      }),
+      (result) => {
+        printed.push(result.command);
+      },
+    );
+
+    expect(ok).toBe(true);
+    expect(results).toHaveLength(2);
+    expect(printed).toEqual(["cmd-a", "cmd-b"]);
+  });
+
+  it("runs all commands and fails if any command exits non-zero", async () => {
+    const executed: string[] = [];
+    const { ok, results } = await runCommandsInParallel(
+      ["cmd-pass", "cmd-fail", "cmd-after"],
+      async (command) => {
+        executed.push(command);
+        return {
+          code: command === "cmd-fail" ? 2 : 0,
+          stdout: "",
+          stderr: command === "cmd-fail" ? "boom\n" : "",
+          durationMs: 3,
+        };
+      },
+      () => {},
+    );
+
+    expect(ok).toBe(false);
+    expect(executed).toEqual(["cmd-pass", "cmd-fail", "cmd-after"]);
+    expect(results.map((r) => r.code)).toEqual([0, 2, 0]);
+  });
+});

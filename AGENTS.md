@@ -46,7 +46,7 @@ bunx astro check       # Astro/Volar type check; must report 0 errors, 0 warning
 
 `just` wraps common ones: `just run` (default) = `test → validate → build → preview`; also `just test`, `just validate`, `just build`, `just preview`.
 
-CI (`.github/workflows/`): `test.yml` runs Vitest + content validation on push/PR. `deploy.yml` runs the production build, provisions the Chrome revision paired with locked Puppeteer, then runs browser smoke + Lighthouse against that build on push/PR/manual dispatch. Only successful non-PR runs upload that checked `dist` and publish to GitHub Pages. Browser startup logs/reports are retained on failure; both browser checks use the installed `CHROME_PATH`.
+CI (`.github/workflows/`): unified `deploy.yml` runs parallel jobs on push/PR/manual dispatch (`changes` path classifier → `checks` unit/static checks, gated `content` tests/validators, and gated `build` with `build:site`, locked Puppeteer Chrome, browser smoke, and Lighthouse). Only successful non-PR runs upload that checked `dist` and publish to GitHub Pages after `checks`, `content`, and `build` all pass. Browser startup logs/reports are retained on failure; both browser checks use the installed `CHROME_PATH`.
 
 ## Repository layout
 

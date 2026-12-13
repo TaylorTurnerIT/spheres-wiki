@@ -88,40 +88,61 @@ function resolveEffectiveEdition(system, frontmatterEdition, bookEdition) {
   return frontmatterEdition ?? bookEdition ?? "";
 }
 
-function parseEntryFile(filePath, rootDir, bookMeta) {
-  const content = fs.readFileSync(filePath, "utf8");
+function parseFrontmatterAndBody(content) {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return null;
-
-  let frontmatter;
   try {
-    frontmatter = parseYaml(match[1]);
+    const frontmatter = parseYaml(match[1]);
+    if (!frontmatter) return null;
+    return {
+      frontmatter,
+      body: content.substring(match.index + match[0].length),
+    };
   } catch {
     return null;
   }
-  if (!frontmatter) return null;
+}
 
+function readFilteredSphereContent(filePath, normalizedRel) {
+  if (!normalizedRel.includes("/spheres/")) return null;
+  const content = fs.readFileSync(filePath, "utf8");
+  if (normalizedRel.includes("/talents/") && !content.includes("base")) {
+    return null;
+  }
+  return content;
+}
+
+function parseEntryFile(filePath, rootDir, bookMeta) {
   const relPath = path.relative(rootDir, filePath);
+  const content = readFilteredSphereContent(
+    filePath,
+    relPath.replaceAll(path.sep, "/"),
+  );
+  if (!content) return null;
+
+  const parsed = parseFrontmatterAndBody(content);
+  if (!parsed) return null;
+
   const parts = relPath.split(path.sep);
   const bookSlug = parts[0];
   const inferred = inferFromPath(parts.slice(1).join("/"));
   const meta = bookMeta.get(bookSlug) ?? {};
-  const entryType = frontmatter.type ?? inferred.type;
-  const system = inferred.system ?? frontmatter.system ?? meta.system ?? "";
+  const entryType = parsed.frontmatter.type ?? inferred.type;
+  const system =
+    inferred.system ?? parsed.frontmatter.system ?? meta.system ?? "";
   const edition = resolveEffectiveEdition(
     system,
-    frontmatter.edition,
+    parsed.frontmatter.edition,
     meta.edition,
   );
-  const body = content.substring(match.index + match[0].length);
 
   return {
-    frontmatter,
+    frontmatter: parsed.frontmatter,
     inferred,
     entryType,
     system,
     edition,
-    body,
+    body: parsed.body,
     relPath,
     filePath,
   };

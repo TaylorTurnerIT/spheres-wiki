@@ -21,11 +21,14 @@
     "scripts/parse-old-sop-traditions.mjs",
     "scripts/check-idioms.mjs",
     "scripts/check-base-abilities.mjs",
+    "scripts/check-cross-sphere.mjs",
     "scripts/check-assets.mjs",
     "scripts/check-links.mjs",
     "scripts/check-identity-collisions.mjs",
     "scripts/check-content-routes.mjs",
     "scripts/check-performance.mjs",
+    "scripts/run-parallel.mjs",
+    "scripts/classify-ci-changes.mjs",
     "scripts/purge-dead-links.mjs",
     "scripts/purge-tag-colors.mjs",
     "scripts/validate-v2.mjs",
@@ -43,7 +46,8 @@
     "lightningcss",
     "@astrojs/sitemap",
     "@astrojs/compiler-rs",
-    "puppeteer-core"
+    "puppeteer-core",
+    "pagefind"
   ],
   "duplicates": {
     "minOccurrences": 3,
