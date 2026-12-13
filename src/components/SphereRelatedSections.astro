@@ -99,7 +99,7 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
               {dualSpheres.map((partner) => (
                 <div class="dual-sphere-card">
                   <a href={url(`/${system}/${partner.id}/`)} class="dual-sphere-head">
-                    <SphereIcon icon={partner.icon} class="dual-sphere-icon" />
+                    <SphereIcon icon={partner.icon} system={system} class="dual-sphere-icon" />
                     <span class="dual-sphere-name">{partner.name}</span>
                     <span class="dual-sphere-arrow" aria-hidden="true">&rarr;</span>
                   </a>
