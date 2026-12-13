@@ -1,0 +1,96 @@
+/**
+ * Browse manifest builder for the `/pages/` index of live rules articles and
+ * prestige classes, built on top of `buildPagesIndex()`.
+ */
+import {
+  type BrowseOption,
+  type BrowseRow,
+  browseCategoryOptions,
+} from "@/lib/browseRow";
+import { contentEntryKey } from "@/lib/entryIdentity";
+import { extractEntrySummary } from "@/lib/entrySummary";
+import { buildPagesIndex, TOPIC_META } from "@/lib/pagesIndex";
+import { systemIdKey } from "@/lib/systems";
+import type { ResolvedMaps } from "@/lib/types";
+import { url } from "@/lib/url";
+
+export { browseSystemOptions as pagesSystemOptions } from "@/lib/browseRow";
+
+type PagesBrowseMaps = Pick<
+  ResolvedMaps,
+  "articleMap" | "classMap" | "bookMetaMap"
+>;
+
+const TOPIC_PRIORITY = new Map<string, number>(
+  TOPIC_META.map((topic, index) => [topic.id, index]),
+);
+
+function resolvePrestigeSummary(
+  entry: ReturnType<typeof buildPagesIndex>["entries"][number],
+  maps: PagesBrowseMaps,
+  collEntriesMap: Map<string, { body?: string }>,
+): string {
+  const cls = maps.classMap.get(systemIdKey(entry.system, entry.id));
+  if (cls?.description) return cls.description;
+  if (cls?.subtitle) return cls.subtitle;
+  const coll = collEntriesMap.get(
+    contentEntryKey("class", entry.system, entry.id),
+  );
+  return extractEntrySummary(coll?.body) ?? "";
+}
+
+function resolvePageSummary(
+  entry: ReturnType<typeof buildPagesIndex>["entries"][number],
+  maps: PagesBrowseMaps,
+  collEntriesMap: Map<string, { body?: string }>,
+): string {
+  if (entry.kind === "prestige-class") {
+    return resolvePrestigeSummary(entry, maps, collEntriesMap);
+  }
+  const coll = collEntriesMap.get(
+    contentEntryKey("article", entry.system, entry.id),
+  );
+  return extractEntrySummary(coll?.body) ?? "";
+}
+
+/** Build deterministic `BrowseRow[]` for every live article and prestige class. */
+export function buildPagesBrowseRows(
+  maps: PagesBrowseMaps,
+  collEntriesMap: Map<string, { body?: string }>,
+): BrowseRow[] {
+  const { entries } = buildPagesIndex(maps);
+  return entries.map((entry) => {
+    const href = url(entry.href);
+    const metaBadges =
+      entry.kind === "prestige-class" ? ["Prestige Class"] : [entry.topicLabel];
+    return {
+      key: href,
+      id: entry.id,
+      name: entry.name,
+      system: entry.system,
+      cssKey: entry.cssKey,
+      category: entry.topicId,
+      categoryLabel: entry.topicLabel,
+      sourceBook: entry.sourceBook,
+      sourceBookTitle: entry.bookTitle,
+      provenance: entry.provenance ?? "core",
+      tags: [],
+      metaBadges,
+      detail: entry.bookTitle,
+      summary: resolvePageSummary(entry, maps, collEntriesMap),
+      href,
+      extraSearch:
+        entry.kind === "prestige-class" ? "prestige class" : "article",
+    };
+  });
+}
+
+/** Distinct topic options in `TOPIC_META` order. */
+export function pagesTopicOptions(
+  rows: ReadonlyArray<BrowseRow>,
+): BrowseOption[] {
+  return browseCategoryOptions(
+    rows,
+    (value) => TOPIC_PRIORITY.get(value) ?? 999,
+  );
+}

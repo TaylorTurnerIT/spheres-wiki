@@ -23,8 +23,15 @@ interface Props {
   headingTag?: "h1" | "h2";
   searchPlaceholder: string;
   systemOptions: Option[];
+  systemPlaceholder?: string;
   categoryOptions: Option[];
+  categoryLabel?: string;
+  categoryPlaceholder?: string;
   tagOptions: Option[];
+  tagLabel?: string;
+  tagPlaceholder?: string;
+  /** Optional legacy hash parsing mode on `[data-browse-root]` (e.g. `"pages"`). */
+  hashMode?: string;
   /** Shared id prefix; ties the controls to the table + client module. */
   idPrefix?: string;
   /** Root-relative JSON of the rows past the server-rendered cap. */
@@ -39,8 +46,14 @@ const {
   headingTag = "h2",
   searchPlaceholder,
   systemOptions,
+  systemPlaceholder = "Any system…",
   categoryOptions,
+  categoryLabel = "Category",
+  categoryPlaceholder = "All categories…",
   tagOptions,
+  tagLabel = "Tags",
+  tagPlaceholder = "Any tags…",
+  hashMode,
   idPrefix = "browse",
   tailUrl,
   searchTextUrl,
@@ -52,23 +65,59 @@ const {
 const Heading = headingTag;
 
 const system = Astro.url.searchParams.get("system") ?? "";
-const systemText = systemOptions.find((o) => o.value === system)?.text ?? "Any system…";
+const systemText = systemOptions.find((o) => o.value === system)?.text ?? systemPlaceholder;
 
 const category = Astro.url.searchParams.get("category") ?? "";
-const categoryText = categoryOptions.find((o) => o.value === category)?.text ?? "All categories…";
+const categoryText = categoryOptions.find((o) => o.value === category)?.text ?? categoryPlaceholder;
 
 const tagsParam = Astro.url.searchParams.get("tags") ?? "";
-const activeTags = tagsParam
+const activeTagValues = tagsParam
   ? tagsParam
       .split(",")
       .map((t) => t.trim())
       .filter(Boolean)
   : [];
+const activeTagSet = new Set(activeTagValues);
+const activeTagPills = activeTagValues.map((value) => ({
+  value,
+  text: tagOptions.find((o) => o.value === value)?.text ?? value,
+}));
+const tagInputPlaceholder = activeTagPills.length > 0 ? "" : tagPlaceholder;
+
+const singleFilters = [
+  systemOptions.length > 0
+    ? {
+        key: "system",
+        label: "System",
+        groupId: undefined as string | undefined,
+        value: system,
+        displayText: systemText,
+        inputPlaceholder: system ? "" : systemPlaceholder,
+        selectPlaceholder: systemPlaceholder,
+        options: systemOptions,
+      }
+    : null,
+  categoryOptions.length > 0
+    ? {
+        key: "category",
+        label: categoryLabel,
+        groupId: `${idPrefix}-category-group`,
+        value: category,
+        displayText: categoryText,
+        inputPlaceholder: category ? "" : categoryPlaceholder,
+        selectPlaceholder: categoryPlaceholder,
+        options: categoryOptions,
+      }
+    : null,
+].filter((f): f is NonNullable<typeof f> => f !== null);
+const hasTagFilter = tagOptions.length > 0;
+const searchLabel = `Search ${noun.toLowerCase()}`;
 ---
 
 <div
   class="browse-controls"
   data-browse-root={idPrefix}
+  data-hash-mode={hashMode || undefined}
   data-tail-url={tailUrl ? url(tailUrl) : undefined}
   data-search-text-url={searchTextUrl ? url(searchTextUrl) : undefined}
 >
@@ -91,56 +140,45 @@ const activeTags = tagsParam
         class="browse-search-input"
         placeholder={searchPlaceholder}
         autocomplete="off"
-        aria-label={`Search ${noun.toLowerCase()}`}
+        aria-label={searchLabel}
       />
     </div>
   </div>
 
   <div class="browse-filters" id={`${idPrefix}-filters`}>
-    <div class="browse-filter-group">
-      <label for={`${idPrefix}-system`} class="browse-filter-label">System</label>
-      <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id={`${idPrefix}-system-placeholder`}>
-        <div class="ts-control">
-          {system ? <div class="item">{systemText}</div> : null}
-          <input type="text" autocomplete="off" placeholder={system ? "" : "Any system…"} readonly />
+    {singleFilters.map((filter) => (
+      <div class="browse-filter-group" id={filter.groupId}>
+        <label for={`${idPrefix}-${filter.key}`} class="browse-filter-label">{filter.label}</label>
+        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id={`${idPrefix}-${filter.key}-placeholder`}>
+          <div class="ts-control">
+            {filter.value && <div class="item">{filter.displayText}</div>}
+            <input type="text" autocomplete="off" placeholder={filter.inputPlaceholder} readonly />
+          </div>
         </div>
+        <select id={`${idPrefix}-${filter.key}`} class="ts-hidden-select" data-placeholder={filter.selectPlaceholder} autocomplete="off">
+          {filter.options.map((o) => <option value={o.value} selected={o.value === filter.value}>{o.text}</option>)}
+        </select>
       </div>
-      <select id={`${idPrefix}-system`} class="ts-hidden-select" autocomplete="off">
-        {systemOptions.map((o) => <option value={o.value} selected={o.value === system}>{o.text}</option>)}
-      </select>
-    </div>
-    <div class="browse-filter-group" id={`${idPrefix}-category-group`}>
-      <label for={`${idPrefix}-category`} class="browse-filter-label">Category</label>
-      <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id={`${idPrefix}-category-placeholder`}>
-        <div class="ts-control">
-          {category ? <div class="item">{categoryText}</div> : null}
-          <input type="text" autocomplete="off" placeholder={category ? "" : "All categories…"} readonly />
-        </div>
-      </div>
-      <select id={`${idPrefix}-category`} class="ts-hidden-select" autocomplete="off">
-        {categoryOptions.map((o) => <option value={o.value} selected={o.value === category}>{o.text}</option>)}
-      </select>
-    </div>
-    <div class="browse-filter-group browse-filter-group-tags" id={`${idPrefix}-tag-group`}>
-      <label for={`${idPrefix}-tags`} class="browse-filter-label">Tags</label>
-      <div class="ts-wrapper multi plugin-remove_button ts-placeholder-wrapper" id={`${idPrefix}-tags-placeholder`}>
-        <div class="ts-control">
-          {activeTags.map((tagVal) => {
-            const tagText = tagOptions.find((o) => o.value === tagVal)?.text ?? tagVal;
-            return (
-              <div class="item" data-value={tagVal}>
-                {tagText}
-                <a href="javascript:void(0)" class="remove" tabindex="-1" title="Remove this item">×</a>
+    ))}
+    {hasTagFilter && (
+      <div class="browse-filter-group browse-filter-group-tags" id={`${idPrefix}-tag-group`}>
+        <label for={`${idPrefix}-tags`} class="browse-filter-label">{tagLabel}</label>
+        <div class="ts-wrapper multi plugin-remove_button ts-placeholder-wrapper" id={`${idPrefix}-tags-placeholder`}>
+          <div class="ts-control">
+            {activeTagPills.map((pill) => (
+              <div class="item" data-value={pill.value}>
+                {pill.text}
+                <span class="remove" aria-hidden="true">×</span>
               </div>
-            );
-          })}
-          <input type="text" autocomplete="off" placeholder={activeTags.length ? "" : "Any tags…"} readonly />
+            ))}
+            <input type="text" autocomplete="off" placeholder={tagInputPlaceholder} readonly />
+          </div>
         </div>
+        <select id={`${idPrefix}-tags`} class="ts-hidden-select" data-placeholder={tagPlaceholder} multiple autocomplete="off">
+          {tagOptions.map((o) => <option value={o.value} selected={activeTagSet.has(o.value)}>{o.text}</option>)}
+        </select>
       </div>
-      <select id={`${idPrefix}-tags`} class="ts-hidden-select" multiple autocomplete="off">
-        {tagOptions.map((o) => <option value={o.value} selected={activeTags.includes(o.value)}>{o.text}</option>)}
-      </select>
-    </div>
+    )}
     <div class="browse-filter-group">
       <label for={`${idPrefix}-sort`} class="browse-filter-label">Sort</label>
       <select id={`${idPrefix}-sort`} class="browse-sort" autocomplete="off">
@@ -300,8 +338,8 @@ const activeTags = tagsParam
   .browse-filter-group .ts-dropdown {
     border-radius: var(--radius) !important;
     border-color: var(--clr-border) !important;
-    background: var(--clr-bg) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+    background: var(--clr-surface) !important;
+    box-shadow: var(--shadow-floating) !important;
     font-family: var(--font-body) !important;
     font-size: var(--fs-xs) !important;
     color: var(--clr-text) !important;

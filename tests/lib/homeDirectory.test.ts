@@ -71,8 +71,8 @@ describe("buildHomeTopics", () => {
     const rules = topics.find((t) => t.id === "rules");
     expect(rules?.systems.map((s) => s.system)).toEqual(["power", "might"]);
     expect(rules?.systems.map((s) => s.label)).toEqual(["Power", "Might"]);
-    expect(rules?.systems[0].href).toBe("/pages/#pages-power-rules");
-    expect(rules?.href).toBe("/pages/#pages-power-rules");
+    expect(rules?.systems[0].href).toBe("/pages/?system=power&category=rules");
+    expect(rules?.href).toBe("/pages/?system=power&category=rules");
   });
 
   it("omits prestige classes, which the Indexes card links directly", () => {
