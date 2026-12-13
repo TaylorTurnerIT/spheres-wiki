@@ -31,6 +31,12 @@ Hiring NPCs to accompany you on adventures normally costs wealth. Likewise, havi
 
 **Note: General Profits:** Some Leadership talents state that you can make earnings checks, and that these stack with capital gains from other talents. This means that you can make a check for each such talent when calculating earnings.
 
+## Cohort Package
+
+Specialized NPCs called cohorts are willing to follow you on adventures. A cohort always acts on your initiative. You gain the following ability:
+
+[Recruit]
+
 ## Building A Cohort
 
 Cohorts gain abilities based on their Hit Dice and race. The listed statistics are modified by the cohort's race as normal. Cohorts are considered to have a CR equal to their Hit Dice - 2 for purposes that require it. Cohorts have class skills according to their creature type (Climb, Craft, Handle Animal, Heal, Profession, Ride, and Survival for humanoids), plus the ones listed in their profession. Select from the following professions to determine the cohort's base statistics:
@@ -130,6 +136,22 @@ Contacts have lives apart from following you and may on occasion send requests f
 
 Cohorts are generally under the player's control regarding their mechanical actions, especially during adventures, but they are not mindless automatons. Cohorts that are abused or mistreated will abandon the player when able to do so. Normally, the GM will speak for cohorts. Another option is to allow other players to control some cohorts, investing them in the cohort's development and well-being. The other players could be allowed a degree of latitude to portray a unique personality for the cohort, emphasizing that it is a unique person rather than simply a class ability. This should obviously only be done after consulting with the other players and may not work in all groups. Be aware that this invites the others players' input on how the cohort is used, which may be unwelcome to some players.
 
+## Follower Package
+
+You gain a group of followers. These followers will not accompany you into dangerous locations, but can lend assistance in various ways. Followers can supply unskilled labor for simple tasks, such as clearing a road obstructed by falling rocks. Count the followers as supplying a number of Medium-sized unskilled laborers equal to half the number of followers in the settlement (or caravan). While doing so, the followers cannot provide their other benefits. If attacked, followers will attempt to flee to a safe place to the best of their ability. You normally have about 5 followers per rank in Diplomacy. If statistics are needed for a particular follower, treat them as level 1 commoners.
+
+If you possess the Alchemists, Craftsmen, Entertainers, Healers, Merchants, Rangers, or Scholars talents, then there is a 10% chance per talent that a randomly selected follower will be a level 1 expert. When you gain this package, choose a settlement with which you are well acquainted. Your initial followers are drawn from there. When first gaining this package, it is assumed that you have spent time in the past making contacts, deals, and promises and that you are well known enough in the community to attract a group of followers.
+
+Should the number of followers available be reduced for any reason, the effectiveness of (followers) talents is reduced, treating your ranks in Diplomacy as equal to the number of available followers/4. You normally regain 1 follower per rank in Diplomacy each day you spend in a settlement where your followers are dispersed, but you can double this number with 8 hours of active effort each day. If you have lost all of your followers or do not disperse your followers in the settlement, the recruitment rate is halved (minimum 1 follower per day).
+
+If using the downtime rules found in Ultimate Campaign, having your followers present in a settlement increases the effect of Influence or Labor you spend by 50%, to a maximum of 1 additional Influence or Labor for every 2 followers in the settlement where the downtime activity takes place. Any talents that enable followers to make checks to generate capital receive any benefits from rooms and teams you have access to. If a talent allows followers to generate capital, the entire group of followers makes this check collectively. Any results that are not sufficient to generate capital on a given day may be carried over to the next day; this carrying-over may be continued until the result is sufficient to generate capital or your followers leave the settlement.
+
+If using the kingdom building rules found in Ultimate Campaign, possessing this package grants a +1 bonus to all kingdom attributes you affect.
+
+When you first gain the follower package, you gain the following ability:
+
+[Caravan]
+
 ## Dividing Followers
 
 You may divide your followers into multiple groups (minimum size of 5), treating your ranks in Diplomacy as equal to the number of available followers/4 (round down as usual). You may have multiple caravans, but any caravan not accompanied by a PC or cohort is at risk from the various hazards of travel and may not reach its destination, based on the conditions in the region it travels. The GM should roll random encounters, treating combat encounters as dispersing the caravan. Combat encounters with a CR of less than half your ranks in Diplomacy disperse the caravan but cause no permanent losses. Encounters with a CR of at least half your ranks in Diplomacy but not greater than your ranks disperses the caravan and causes 25% losses. A combat encounter with a CR of greater than your ranks in Diplomacy disperses the caravan and causes 50% losses. A caravan reduced below 4 followers is lost entirely.
@@ -171,6 +193,3 @@ A troop is never staggered or reduced to a dying state by damage.
 **Troop Attack:** Creatures with the troop subtype don’t make standard melee attacks. Instead, they deal automatic damage to any creature within reach or whose space they occupy at the end of their move, with no attack roll needed. A troop’s stat block has “troop” in its Melee entry with no attack bonus given. The amount of damage a troop deals is based on its Hit Dice. Unless stated otherwise, a troop’s attacks are non-magical. Damage reduction sufficient to reduce a troop attack’s damage to 0 or other special abilities can give a creature immunity (or at least resistance) to the troop’s attacks. Some troops also have other special attacks in addition to normal damage. Troops threaten all creatures within their reach or within their area, and attempt attacks of opportunity as normal with their troop attack.
 
 **Chaos of Combat:** Because of the chaos of combat, spellcasting or concentrating on spells within the area of a troop or within its reach requires a caster level check (DC 20 + spell level). Using skills that involve patience and concentration requires a successful DC 20 Will save.
-
-[Caravan]
-[Recruit]
