@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -131,7 +131,7 @@ describe("Game-icons.net placeholder sphere medallions", () => {
     }
   });
 
-  it("attributes Game-icons.net CC BY 3.0 authors in legal.md", () => {
+  it("attributes Game-icons.net and Noun Project CC BY 3.0 authors in legal.md", () => {
     expect(legalSource).toContain("### Icon Attribution");
     for (const credit of [
       "Game-icons.net",
@@ -139,8 +139,70 @@ describe("Game-icons.net placeholder sphere medallions", () => {
       "Delapouite",
       "Lorc",
       "Skoll",
+      "Sparker",
+      "Guvnor Co.",
+      "https://thenounproject.com/icon/crossed-axes-240658/",
     ]) {
       expect(legalSource).toContain(credit);
     }
+  });
+
+  it("removes unused orphan symbols si-champ-star and si-info", () => {
+    expect(spriteSource).not.toContain('id="si-champ-star"');
+    expect(spriteSource).not.toContain('id="si-info"');
+  });
+
+  it("upgrades si-system-* symbols without raster images or SVG filters and keeps helpers out of icon discovery", () => {
+    expect(spriteSource).not.toMatch(/<image\b/);
+    expect(spriteSource).not.toMatch(/<filter\b/);
+
+    for (const sysId of [
+      "system-power",
+      "system-might",
+      "system-guile",
+      "system-champions",
+    ]) {
+      const symbol = extractSymbolBlock(sysId);
+      expect(symbol).toMatch(
+        /^<symbol\s+id="si-[^"]+"\s+viewBox="-58 -58 116 116">/,
+      );
+    }
+
+    const wikiSymbol = extractSymbolBlock("system-wiki");
+    expect(wikiSymbol).toMatch(
+      /^<symbol\s+id="si-system-wiki"\s+viewBox="0 0 128 128">/,
+    );
+
+    const discovered = new Set(
+      Array.from(
+        spriteSource.matchAll(/<symbol\s+id="si-([^"]+)"/g),
+        (m) => m[1],
+      ),
+    );
+    expect(discovered.has("medallion-frame")).toBe(false);
+    expect(discovered.has("sys-halo-master")).toBe(false);
+    expect(discovered.has("sys-sphere-master")).toBe(false);
+    for (const id of discovered) {
+      expect(id.startsWith("sys-")).toBe(false);
+    }
+  });
+
+  it("preserves SiteHeader orb animation classes and self-contained favicons", () => {
+    const siteHeaderSource = readComponent("src/components/SiteHeader.astro");
+    for (const cls of [
+      "logo-orb-power",
+      "logo-orb-might",
+      "logo-orb-guile",
+      "logo-orb-champ",
+    ]) {
+      expect(siteHeaderSource).toContain(cls);
+    }
+
+    const faviconSvg = readComponent("public/favicon.svg");
+    expect(faviconSvg).not.toMatch(/<use\b/);
+    expect(faviconSvg).not.toMatch(/<filter\b/);
+
+    const faviconIcoStat = statSync(path.join(ROOT, "public/favicon.ico"));
+    expect(faviconIcoStat.size).toBeGreaterThan(0);
   });
 });
