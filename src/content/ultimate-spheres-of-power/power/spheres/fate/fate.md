@@ -43,9 +43,16 @@ Some talents are marked (consecration). These grant you additional consecrations
 
 #### Arcana
 
-(Arcana) talents are unique (motif) talents which can either be cast normally as a motif or attached to another motif as part of casting it. When casting any motif, the caster may attach one (arcana) to that motif. Attaching an (arcana) to a motif does not cost the caster any additional spell points or increase the casting time of the attached motif.
+Where most normal motifs grant a brief glimpse of the target's fate, and ends with a short lived burst of power, some Fate casters learn to weave additional prophecy into their motifs.
 
-While attached to another motif, an (arcana) shares its duration with the attached motif, does not grant bonuses while attached, and only grants its discharge effect when the attached motif is discharged.
+(Arcana) talents are unique (motif) talents which can either be cast normally as a motif or attached to another motif as part of casting it. When casting any motif, the caster may attach one (arcana) to that motif, which is hereafter referred to as the "attached motif". Attaching an (arcana) to a motif does not cost the caster any additional spell points or increase the casting time of the attached motif.
+
+While attached to another motif, an (arcana) talent functions in the following ways:
+
+* An (arcana) shares its duration with the attached motif, and ends when the attached motif ends.
+* An (arcana) does not grant bonuses while attached to another motif, and only adds its discharge effect to the attached motif's discharge (e.g. the pentacle's bonus to one saving throw would not apply while being attached and only grants the discharge benefit for rerolls on saving throws).
+* An (arcana) cannot be discharged for its additional effect independently, and only grants its discharge effect when the attached motif is discharged.
+* A caster may only attach one (arcana) to another (motif) talent, though feats, items, and other features may affect this. An (arcana) talent can not be attached to the same (arcana) when cast as a motif. For example, you cannot attach Swords to Swords as a motif, but can attach Swords to Cups as a motif.
 
 #### Motifs
 
@@ -84,9 +91,7 @@ If it better suits your game, names of harrow cards can be substituted for the m
 
 [Rules Clarifications and Expansions]
 
-## Variant Rules
-
-### Alignment Effects
+### Alignment effects
 
 While removing alignment-based spells is suggested as an option in Pathfinder Unchained, removing alignment-based talents would make Fate much less attractive than other spheres. Instead, if you decide to remove alignment-based spells you should treat Fate talents as if you were using the subjective morality variant: Fate talents that affect an opposing alignment instead affect anyone with loyalties that directly contradict the caster’s own. The talents Enmity and Metaphysical Cloak, because they interact with the default alignment system, should be removed in such a campaign.
 
