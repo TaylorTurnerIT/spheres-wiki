@@ -16,17 +16,19 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-Operatives of the Body Control sphere master their physical form, learning to push past normal limits of endurance, flexibility, and control.
+Operatives of the Body Control sphere are skilled at meditation and unlocking the limits of their internal physiology. They can make their bodies do extraordinary things otherwise thought possible only with magic.
 
-**Associated Skill:** Acrobatics or Escape Artist.
+**Associated Skill:** Escape Artist.
 
-You gain the following benefits when you gain the Body Control sphere:
+You gain the following benefits when you gain the Body Control sphere.
 
-You gain 5 ranks in the chosen associated skill, plus 5 ranks per additional talent spent in the Body Control sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the associated skill you may immediately retrain them.
+When you gain the Body Control sphere, you gain 5 ranks in Escape Artist, plus 5 ranks per additional talent spent in the Body Control sphere (maximum ranks equal to your Hit Dice). If you already have ranks in Escape Artist, you may immediately retrain them.
 
 **Skill Leverage:** You unlock skill leverage with the Acrobatics and Escape Artist skills.
 
-You also acquire the Meditate and Slip Past abilities.
+**Bonus Talent:** You gain a (control) talent of your choice when you gain the Body Control sphere. It cannot be an exceptional talent. If the (control) talent you choose is a [utility] talent, you can take the base sphere as a [utility] talent.
+
+You also gain the Meditate and Slip Past abilities.
 
 [Meditate]
 
