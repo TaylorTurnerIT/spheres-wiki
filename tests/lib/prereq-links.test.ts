@@ -46,6 +46,20 @@ function filterLinks(nodes: any[] | null): any[] {
   return (nodes ?? []).filter((n: any) => n.type === "link");
 }
 
+describe("V33 — serial comma in a real prerequisite list", () => {
+  it("links Tracker Chip after ', or'", () => {
+    const links = filterLinks(
+      parsePrerequisiteText(
+        "Tech sphere (Commset, Remote Control, or Tracker Chip).",
+        "/spheres-wiki/",
+      ),
+    );
+    expect(links.map((link) => link.url)).toContain(
+      "/spheres-wiki/might/tech/tracker-chip/",
+    );
+  }, 15000);
+});
+
 describe("V85 — distinct same-name talents", () => {
   const pairs = [
     ["Death", "Curse", "curse-death"],
@@ -228,6 +242,24 @@ describe("parsePrerequisiteText — parenthetical talent refs", () => {
     {
       name: "mixed comma+or talent list (A, B or C)",
       text: "Destruction sphere (Aligned Blast, Energy Blast or Blast).",
+      expectedUrls: [
+        "/power/destruction/aligned-blast/",
+        "/power/destruction/energy-blast/",
+        "/power/destruction/blast/",
+      ],
+    },
+    {
+      name: "talent list with a serial comma (A, B, or C)",
+      text: "Destruction sphere (Aligned Blast, Energy Blast, or Blast).",
+      expectedUrls: [
+        "/power/destruction/aligned-blast/",
+        "/power/destruction/energy-blast/",
+        "/power/destruction/blast/",
+      ],
+    },
+    {
+      name: "talent list with a serial comma (A, B, and C)",
+      text: "Destruction sphere (Aligned Blast, Energy Blast, and Blast).",
       expectedUrls: [
         "/power/destruction/aligned-blast/",
         "/power/destruction/energy-blast/",
