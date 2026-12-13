@@ -103,6 +103,7 @@ html[data-theme].theme-switching *::after {
 .entry-card-block[id],
 .entry-card-heading[id],
 .class-feature[id],
+.archetype-modification-block[id],
 .class-table-heading[id],
 h2[id^="associated-"],
 .entry-description :is(h1, h2, h3, h4, h5, h6)[id] {

@@ -21,6 +21,11 @@ interface CellEntry {
 }
 
 const ABILITY_TYPE_RE = /\s*\((?:ex|su|sp)\)$/i;
+/** A sub-ability, such as "Dragon bond (wings)" */
+const QUALIFIED_RE = /^[^()]+\([^()]+\)/;
+
+/** A feature with its compiled rules text */
+type RulesFeature = SwapFeature & { html: string };
 
 /** Split a plain cell on the commas that are not inside parentheses. */
 export function splitCellText(text: string): string[] {
@@ -48,6 +53,36 @@ export function matchBaseFeature(
     if (name.length > (match?.length ?? 0)) match = { id, length: name.length };
   }
   return match?.id;
+}
+
+/**
+ * The source table's name for a feature's sub-ability at one level, such as
+ * "Dragon bond (wings)". A rendered link shows only the feature name.
+ */
+export function sourceSubAbility(
+  sourceText: string | undefined,
+  featureId: string,
+  featureName: string,
+): string | undefined {
+  const names = new Map([[featureId, featureName]]);
+  const entry = splitCellText(sourceText ?? "").find((part) =>
+    matchBaseFeature(part, names),
+  );
+  return QUALIFIED_RE.exec(entry ?? "")?.[0];
+}
+
+/** The replacers whose rules text names the entry's sub-ability, if any do. */
+function namingReplacers<F extends RulesFeature>(
+  replacers: readonly F[],
+  node: Node,
+): readonly F[] {
+  const entry =
+    (node instanceof Element && node.getAttribute("data-sub-ability")) ||
+    (node.textContent ?? "");
+  const name = QUALIFIED_RE.exec(entry)?.[0].toLowerCase();
+  if (!name) return replacers;
+  const named = replacers.filter((f) => f.html.toLowerCase().includes(name));
+  return named.length > 0 ? named : replacers;
 }
 
 function cellEntries(
@@ -95,7 +130,7 @@ function alteredEntry(
   return fragment;
 }
 
-function swapCell<F extends SwapFeature>(
+function swapCell<F extends RulesFeature>(
   cell: Element,
   level: number,
   plan: SwapPlan<F>,
@@ -115,7 +150,8 @@ function swapCell<F extends SwapFeature>(
       const alterers = plan.altered.get(baseId);
       return [alterers ? alteredEntry(node, alterers, names) : node];
     }
-    const fresh = pickReplacers(replacers, level).filter(
+    const named = namingReplacers(replacers, node);
+    const fresh = pickReplacers(named, level).filter(
       (f) => !listed.has(f.featureId),
     );
     for (const feature of fresh) listed.add(feature.featureId);
@@ -127,7 +163,7 @@ function swapCell<F extends SwapFeature>(
 }
 
 /** Rewrite the Special column; row N of the table body is level N. */
-export function applyTableSwap<F extends SwapFeature>(
+export function applyTableSwap<F extends RulesFeature>(
   root: ParentNode,
   plan: SwapPlan<F>,
   names: CellNames,
