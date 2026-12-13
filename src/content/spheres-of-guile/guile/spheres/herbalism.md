@@ -19,25 +19,37 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-Operatives of the Herbalism sphere harness the power of plants, fungi, and natural remedies to heal allies and hinder foes.
+Operatives of the Herbalism sphere are able to utilize their knowledge of herbal lore and remedies to bolster their allies, as well as restore them from many of the afflictions that befall adventurers in the field.
 
-**Associated Skill:** Craft (alchemy) or Profession (herbalist).
+**Associated Skill:** Heal or Profession (herbalist) (depending on your chosen package).
 
-You gain the following benefits when you gain the Herbalism sphere:
+You gain 5 ranks in your package's associated skills, plus 5 ranks per additional talent spent in the Herbalism sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the associated skill you may immediately retrain them.
 
-You gain 5 ranks in the chosen associated skill, plus 5 ranks per additional talent spent in the Herbalism sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the associated skill you may immediately retrain them.
+**Skill Leverage:** You unlock skill leverage with your chosen package’s associated skill and Knowledge (nature).
 
-**Skill Leverage:** You unlock skill leverage with Craft (alchemy) and Heal.
-
-**Package:** When you gain the Herbalism sphere, you gain one of the following packages with its included abilities.
+**Package:** When you gain the Herbalism sphere, choose one of the following packages: (herbal) or (remedy). You can take the Expanded Herbalist talent to gain an additional package.
 
 ### Herbalism Packages
 
-When you gain the Herbalism sphere, you gain one of the following packages:
+#### Herbal Package
 
-**Herbal Package:** You gain the ability to gather herbs and create concoctions. You gain skill leverage with an associated Profession, Craft, or Knowledge skill of your choice. You can identify plants and substances with a successful associated skill check. You can gather potent herbs from natural environments.
+**Associated Skill:** Profession (herbalist).
 
-**Remedy Package:** You gain expanded abilities to treat wounds and conditions with herbal remedies. You gain skill leverage with the Heal skill. You can use your gathered herbs to create poultices, salves, and other remedies that treat injuries and conditions as described in (remedy) talents.
+You gain the herbal lore and naturalist’s eye abilities.
+
+[Herbal Lore]
+
+[Naturalist's Eye]
+
+#### Remedy Package
+
+**Associated Skill:** Heal.
+
+You gain the medical expertise and physician’s efficacy abilities.
+
+[Medical Expertise]
+
+[Physician's Efficacy]
 
 ## Herbalism Talent Types
 
@@ -56,14 +68,21 @@ When creating a concoction, you may choose to create either an aroma, tincture o
 **Tincture:** A tincture usually grants short-term benefits as noted in their description.
 
 **Tonic:** A tonic grants a long-term benefit, lasting for 1 hour per 2 ranks you possess in the associated skill (minimum 1). A creature can only benefit from 1 tonic at one time, plus 1 tonic per 4 Hit Dice they possess.
+
+### Twists
+
+Most concoctions list one or more twists. A twist grants additional or altered effects to a concoction, requiring you to spend the listed additional herbs as part of its creation. A concoction can have multiple different twists but you cannot add a specific twist more than once to a concoction (unless otherwise noted).
+
+## Remedy Talents
+
+You must have the (remedy) package to gain (remedy) talents.
+
+For each non-utility (remedy) talent you possess, you heal an additional amount of hit points when treating deadly wounds equal to your operative modifier (minimum 1).
+
 [Unconventional Practices]
 [Inedible Source]
 [Herbology Expert]
 [Common Uses]
-[Herbal Lore]
-[Physician's Efficacy]
-[Medical Expertise]
-[Naturalist's Eye]
 [Rancher]
 [Disciplined Physician]
 [Torturous Care]

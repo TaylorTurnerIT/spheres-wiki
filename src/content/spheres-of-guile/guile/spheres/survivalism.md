@@ -19,17 +19,15 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-Operatives of the Survivalism sphere are masters of living off the land, finding resources in any environment and turning nature's bounty to their advantage.
+Operatives of the Survivalism sphere are able to use nature itself to their advantage, using parts of a slain beast to their fullest potential, or shifting earth and rock to disrupt those within it. In any case, these operatives hold great power with nature and its inhabitants.
 
-**Associated Skill:** Survival, plus one depending on your chosen package.
+**Associated Skill:** Survival.
 
-You gain the following benefits when you gain the Survivalism sphere:
+When you gain the Survivalism sphere, you gain 5 ranks in Survival, plus 5 ranks per additional talent spent in the Survivalism sphere (maximum ranks equal to your Hit Dice). If you already have ranks in Survival, you may immediately retrain them.
 
-You gain 5 ranks in the chosen associated skill, plus 5 ranks per additional talent spent in the Survivalism sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the associated skill you may immediately retrain them.
+**Skill Leverage:** You unlock skill leverage with Survival, in addition to either Knowledge (nature) or one of the following Craft skills: alchemy, jewelry, leather, taxidermy, or traps.
 
-**Skill Leverage:** You unlock skill leverage with Survival and one additional skill depending on your package.
-
-**Package:** When you gain the Survivalism sphere, you gain one of the following packages with its included abilities.
+**Package:** When you first take the Survivalism sphere, choose one of the following packages: (dredge) or (harvest). You may take the Expanded Survivalism talent to gain an additional package.
 
 You also acquire the Canny Survivor ability.
 
@@ -45,7 +43,7 @@ Alternatively, you may spend a full-round action to instead move up to your base
 
 A dredged area can be noticed with a successful DC 15 Perception check (although a creature that sees you dredging an area automatically succeeds this check).
 
-When you first gain this package, you gain the Disrupt Terrain (ground) talent.
+When you first gain this package, you gain the following (ground) option:
 
 ### Harvest Package
 
