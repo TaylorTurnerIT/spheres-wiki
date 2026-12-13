@@ -1,0 +1,709 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { validateInventoryItem } from "../../scripts/lib/entry-validation.mjs";
+import {
+  analyzeTokenDiff,
+  detectRawMarkupLeaks,
+  shortSha256,
+  tokenizeRules,
+} from "../../scripts/lib/entry-validation-diff.mjs";
+import { parseSourcePage } from "../../scripts/lib/inventory-evidence.mjs";
+import {
+  renderValidationReport,
+  runValidation,
+} from "../../scripts/validate-entries.mjs";
+
+const tempDirs: string[] = [];
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop();
+    if (dir) fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+function makePage(overrides: Record<string, unknown> = {}) {
+  return {
+    slug: "sample-sphere",
+    title: "Sample Sphere",
+    system: "might",
+    category: "sphere",
+    items: [],
+    ...overrides,
+  };
+}
+
+describe("entry-validation-diff", () => {
+  it("normalizes Wikidot and Markdown links, signs, commas, contractions, and notes", () => {
+    const wiki = [
+      "You gain a +2 bonus and suffer −1d6 damage, costing 1,000 gp.",
+      "See [[[Destruction|Destruction sphere]]]^^USoP^^ [Apoc].",
+      "You can't use this if you don't have martial focus.",
+      "^^**Note:** This note stays in rules prose.^^",
+    ].join("\n");
+    const md = [
+      "You gain a +2 bonus and suffer -1d6 damage, costing 1000 gp.",
+      "See [Destruction sphere](@power:sphere:destruction).",
+      "You cannot use this if you do not have martial focus.",
+      "**Note:** This note stays in rules prose.",
+    ].join("\n");
+
+    expect(tokenizeRules(wiki)).toEqual(tokenizeRules(md));
+    expect(tokenizeRules("Grant +2 and -1d8")).toContain("+2");
+    expect(tokenizeRules("Grant +2 and -1d8")).toContain("-1d8");
+    expect(shortSha256("abc")).toBe(shortSha256("abc"));
+    expect(shortSha256("abc")).toHaveLength(16);
+  });
+
+  it("detects raw Wikidot markup and Source lines left in Markdown bodies", () => {
+    expect(
+      detectRawMarkupLeaks(
+        "Clean **Markdown** with [links](@power:sphere:dark).",
+      ),
+    ).toEqual([]);
+    expect(
+      detectRawMarkupLeaks(
+        "See [[[Dark]]] in [[tabview]] ##993300|red##\n||~ Col ||\n*Source: Book*",
+      ),
+    ).toEqual([
+      "wikidot-link",
+      "wikidot-directive",
+      "wikidot-color",
+      "wikidot-table-header",
+      "raw-source-line",
+    ]);
+  });
+
+  it("flags changed dice, signs, ordinals, negations, and short-sentence drops", () => {
+    const src = tokenizeRules(
+      "At 4th level you gain a +2 bonus and deal 1d6 fire damage. You cannot use this while fatigued.",
+    );
+    const altered = tokenizeRules(
+      "At 1st level you gain a -2 bonus and deal 1d8 fire damage. You can use this while fatigued.",
+    );
+    const diff = analyzeTokenDiff(src, altered);
+    expect(diff.changedNumbers).toEqual(
+      expect.arrayContaining(["4th -> 1st", "+2 -> -2", "1d6 -> 1d8"]),
+    );
+    expect(diff.changedNegations).toContain("-cannot");
+
+    const droppedShort = analyzeTokenDiff(
+      tokenizeRules(
+        "Spend one spell point to summon a blade. This lasts one minute.",
+      ),
+      tokenizeRules("Spend one spell point to summon a blade."),
+    );
+    expect(droppedShort.missingWords).toBe(4);
+    expect(droppedShort.changedNumbers).toContain("-one");
+  });
+
+  it("aligns trailing extra words at the end instead of shifting to the start", () => {
+    const src = tokenizeRules(
+      "Alpha beta gamma delta epsilon zeta eta theta iota kappa.",
+    );
+    const target = tokenizeRules(
+      "Alpha beta gamma delta epsilon zeta eta theta iota kappa trailing bonus 3rd clause.",
+    );
+    const diff = analyzeTokenDiff(src, target);
+    expect(diff.recall).toBe(1);
+    expect(diff.extraSamples[0]).toContain("trailing bonus");
+    expect(diff.extraSamples[0]).not.toContain("alpha beta");
+  });
+
+  it("ignores edge padding in shared-window mode while still catching internal insertions", () => {
+    const src = tokenizeRules(
+      "You gain a shield bonus to AC against ranged attacks.",
+    );
+    const padded = tokenizeRules(
+      "sibling 5th not You gain a shield bonus to AC against ranged attacks. next +2 unless",
+    );
+    const paddedDiff = analyzeTokenDiff(src, padded, { ignoreEdgeExtra: true });
+    expect(paddedDiff.recall).toBe(1);
+    expect(paddedDiff.changedNumbers).toEqual([]);
+    expect(paddedDiff.changedNegations).toEqual([]);
+
+    const injected = tokenizeRules(
+      "You do not gain a +3 shield bonus to AC against ranged attacks.",
+    );
+    const injectedDiff = analyzeTokenDiff(src, injected, {
+      ignoreEdgeExtra: true,
+    });
+    expect(injectedDiff.changedNumbers).toContain("++3");
+    expect(injectedDiff.changedNegations).toContain("+not");
+  });
+
+  it("clamps fallbackGramDiff precision to 1 and keeps fallback special diffs under ignoreEdgeExtra", () => {
+    const repeated = Array.from(
+      { length: 120 },
+      () => "alpha beta gamma delta",
+    );
+    const src = tokenizeRules(repeated.join(" "));
+    const target = tokenizeRules(
+      "alpha beta gamma delta cannot deal 9d6 extra unique words here",
+    );
+    const diff = analyzeTokenDiff(src, target, { ignoreEdgeExtra: true });
+    expect(diff.precision).toBeLessThanOrEqual(1);
+    expect(diff.changedNumbers).toContain("+9d6");
+    expect(diff.changedNegations).toContain("+cannot");
+  });
+});
+
+describe("validateInventoryItem", () => {
+  it("marks clean standalone entries exact even with Wikidot source lines and notes", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "++++ Salve (formulae)",
+        "^^**Source:** Spheres of Might^^",
+        "**Craft DC:** 15",
+        "",
+        "You create a poultice that heals 1d8 damage.",
+        "",
+        "^^**Note:** Salves can stop bleeding and can't heal constructs.^^",
+      ].join("\n"),
+    );
+    const rawMarkdown = [
+      "---",
+      'id: "salve"',
+      'name: "Salve"',
+      'tier: "basic"',
+      "---",
+      "",
+      "**Craft DC:** 15",
+      "",
+      "You create a poultice that heals 1d8 damage.",
+      "",
+      "**Note:** Salves can stop bleeding and cannot heal constructs.",
+    ].join("\n");
+
+    const result = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "salve",
+        name: "Salve (formulae)",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/spheres/alchemy/talents/salve.md",
+      },
+      parsedSource,
+      rawMarkdown,
+      isSharedFile: false,
+    });
+
+    expect(result.verdict).toBe("exact");
+    expect(result.recall).toBe(1);
+    expect(result.precision).toBe(1);
+    expect(result.sourceLine).toBe(1);
+  });
+
+  it("keeps body magic-item stats intact after leading blank lines instead of double-stripping", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "+++ Arcane Orrery",
+        "**Aura** moderate Illusion; **CL** 10th",
+        "**Slot** none; **Price** 10,000 gp; **Weight** 5 lbs.",
+        "",
+        "Setting up the arcane orrery is a standard action.",
+      ].join("\n"),
+    );
+    const rawMarkdown = [
+      "---",
+      'id: "arcane-orrery"',
+      'name: "Arcane Orrery"',
+      'aura: "moderate Illusion"',
+      'casterLevel: "10th"',
+      'slot: "none"',
+      'price: "10,000 gp"',
+      'weight: "5 lbs"',
+      "---",
+      "",
+      "**Aura** moderate Illusion; **CL** 10th",
+      "**Slot** none; **Price** 10,000 gp; **Weight** 5 lbs.",
+      "",
+      "Setting up the arcane orrery is a standard action.",
+    ].join("\n");
+
+    const result = validateInventoryItem({
+      page: makePage({ category: "items", system: "power" }),
+      item: {
+        id: "arcane-orrery",
+        name: "Arcane Orrery",
+        kind: "item",
+        status: "ported",
+        repo_path: "src/content/book/power/magic-items/arcane-orrery.md",
+      },
+      parsedSource,
+      rawMarkdown,
+      isSharedFile: false,
+    });
+
+    expect(result.verdict).toBe("exact");
+    expect(result.changedNumbers).toBeUndefined();
+  });
+
+  it("verifies moved frontmatter metadata and flags missing prerequisite numbers", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "++++ Collapse Manipulator",
+        "**Associated Sphere:** Dark",
+        "**Feat:** Event Horizon",
+        "**Incompatible:** Light Bender",
+        "",
+        "When you create darkness, you must apply Gravity Well.",
+      ].join("\n"),
+    );
+    const matchingMd = [
+      "---",
+      "id: collapse-manipulator",
+      "name: Collapse Manipulator",
+      "spheres:",
+      "  - dark",
+      "grants:",
+      "  - label: Event Horizon",
+      "incompatible:",
+      "  - light-bender",
+      "---",
+      "",
+      "When you create darkness, you must apply Gravity Well.",
+    ].join("\n");
+
+    const ok = validateInventoryItem({
+      page: makePage({ category: "traditions", system: "power" }),
+      item: {
+        id: "collapse-manipulator",
+        name: "Collapse Manipulator",
+        kind: "drawback",
+        status: "ported",
+        repo_path: "src/content/book/power/traditions/collapse-manipulator.md",
+      },
+      parsedSource,
+      rawMarkdown: matchingMd,
+      isSharedFile: false,
+    });
+    expect(ok.verdict).toBe("equivalent");
+
+    const prereqSource = parseSourcePage(
+      [
+        "++++ Deep Strike",
+        "**Prerequisites:** Base attack bonus +6, 5th level.",
+        "",
+        "You deal extra precision damage on a critical hit.",
+      ].join("\n"),
+    );
+    const badPrereqMd = [
+      "---",
+      "id: deep-strike",
+      "name: Deep Strike",
+      'requires: "Base attack bonus +6"',
+      "---",
+      "",
+      "You deal extra precision damage on a critical hit.",
+    ].join("\n");
+
+    const bad = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "deep-strike",
+        name: "Deep Strike",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/deep-strike.md",
+      },
+      parsedSource: prereqSource,
+      rawMarkdown: badPrereqMd,
+      isSharedFile: false,
+    });
+    expect(bad.verdict).toBe("mismatch");
+    expect(bad.changedNumbers).toContain("meta:-5th");
+
+    const wordAndNegSource = parseSourcePage(
+      [
+        "++++ Strict Step",
+        "**Prerequisites:** Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi without twice.",
+        "",
+        "You move swiftly across rough terrain.",
+      ].join("\n"),
+    );
+    const missingNegMd = [
+      "---",
+      "id: strict-step",
+      "name: Strict Step",
+      'requires: "Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi"',
+      "---",
+      "",
+      "You move swiftly across rough terrain.",
+    ].join("\n");
+    const missingNeg = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "strict-step",
+        name: "Strict Step",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/strict-step.md",
+      },
+      parsedSource: wordAndNegSource,
+      rawMarkdown: missingNegMd,
+      isSharedFile: false,
+    });
+    expect(missingNeg.verdict).toBe("mismatch");
+    expect(missingNeg.changedNumbers).toContain("meta:-twice");
+    expect(missingNeg.changedNegations).toContain("meta:-without");
+
+    const partialMetaSource = parseSourcePage(
+      [
+        "++++ Long Prereq",
+        "**Prerequisites:** Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon extra.",
+        "",
+        "You move swiftly across rough terrain.",
+      ].join("\n"),
+    );
+    const partialMetaMd = [
+      "---",
+      "id: long-prereq",
+      "name: Long Prereq",
+      'requires: "Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon"',
+      "---",
+      "",
+      "You move swiftly across rough terrain.",
+    ].join("\n");
+    const partialMeta = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "long-prereq",
+        name: "Long Prereq",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/long-prereq.md",
+      },
+      parsedSource: partialMetaSource,
+      rawMarkdown: partialMetaMd,
+      isSharedFile: false,
+    });
+    expect(partialMeta.verdict).toBe("minor-drift");
+  });
+
+  it("flags blended extra text and raw markup leaks on standalone files", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "++++ Quick Step",
+        "You move 10 feet as a swift action without provoking attacks.",
+      ].join("\n"),
+    );
+    const blendedMd = [
+      "---",
+      "id: quick-step",
+      "name: Quick Step",
+      "---",
+      "",
+      "You move 10 feet as a swift action without provoking attacks.",
+      "Unrelated extra paragraph copied from a different talent in error.",
+    ].join("\n");
+
+    const blended = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "quick-step",
+        name: "Quick Step",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/quick-step.md",
+      },
+      parsedSource,
+      rawMarkdown: blendedMd,
+      isSharedFile: false,
+    });
+    expect(blended.verdict).toBe("mismatch");
+    expect(blended.precision).toBeLessThan(0.9);
+
+    const leakedMd = [
+      "---",
+      "id: quick-step",
+      "name: Quick Step",
+      "---",
+      "",
+      "You move 10 feet as a swift action without provoking attacks.",
+      "*Source: Spheres of Might*",
+    ].join("\n");
+    const leaked = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "quick-step",
+        name: "Quick Step",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/quick-step.md",
+      },
+      parsedSource,
+      rawMarkdown: leakedMd,
+      isSharedFile: false,
+    });
+    expect(leaked.verdict).toBe("mismatch");
+    expect(leaked.leaks).toContain("raw-source-line");
+  });
+
+  it("slices class-scoped FCB bullets cleanly inside shared race-grouped files", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "++ Favored Class Bonuses",
+        "**Aasimar:** Gain +1/6 of a granted talent for 1 customized weapon.",
+      ].join("\n"),
+    );
+    const sharedMd = [
+      "---",
+      "id: practitioner-fcbs",
+      "name: Practitioner FCBs",
+      "---",
+      "",
+      "### Aasimar",
+      "",
+      "**Armiger:** Gain +1/6 of a granted talent for 1 customized weapon.",
+      "",
+      "**Blacksmith:** Gain +1/8 of a blacksmith insight.",
+    ].join("\n");
+
+    const result = validateInventoryItem({
+      page: makePage({ slug: "armiger", title: "Armiger", category: "class" }),
+      item: {
+        id: "armiger-fcb-aasimar",
+        name: "FCB: Aasimar",
+        kind: "fcb",
+        status: "ported",
+        repo_path: "src/content/book/might/articles/practitioner-fcbs.md",
+      },
+      parsedSource,
+      rawMarkdown: sharedMd,
+      isSharedFile: true,
+    });
+
+    expect(result.verdict).toBe("exact");
+    expect(result.mode).toBe("shared-section");
+    expect(result.precision).toBe(1);
+  });
+
+  it("extracts archetype preambles past sideboxes and stops at bold sibling features", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "title:Adamant Guardian",
+        "parent:sentinel",
+        '[[div class="noselect" style="float:right; width: 20%"]]',
+        "**Spheres of Might**",
+        "$19.99",
+        "[[/div]]Adamant guardians are stalwart warriors who protect allies.",
+        "",
+        "**Adamant Soul (Ex):** Gain the patrol package instead of challenge.",
+      ].join("\n"),
+    );
+    const rawMarkdown = [
+      "---",
+      "id: adamant-guardian",
+      "name: Adamant Guardian",
+      "---",
+      "",
+      "Adamant guardians are stalwart warriors who protect allies.",
+    ].join("\n");
+
+    const page = makePage({
+      slug: "adamant-guardian",
+      title: "Adamant Guardian",
+      category: "archetype",
+      items: [
+        { id: "adamant-guardian", name: "Adamant Guardian", kind: "archetype" },
+        {
+          id: "adamant-soul",
+          name: "Adamant Soul (Ex)",
+          kind: "archetype-feature",
+        },
+      ],
+    });
+    const result = validateInventoryItem({
+      page,
+      item: {
+        id: "adamant-guardian",
+        name: "Adamant Guardian",
+        kind: "archetype",
+        status: "ported",
+        repo_path: "src/content/book/might/archetypes/adamant-guardian.md",
+      },
+      parsedSource,
+      rawMarkdown,
+      isSharedFile: false,
+    });
+
+    expect(result.verdict).toBe("exact");
+  });
+
+  it("validates single-item full pages and reports missing and unlocated items", () => {
+    const buildSource = parseSourcePage(
+      [
+        "title:The Assassin (Sample Character)",
+        "parent:start",
+        "[[html]]",
+        "<div>widget</div>",
+        "[[/html]]",
+        "[[module ListPages category='builds']]",
+        "[[module CSS]]",
+        ".ignored { color: red; }",
+        "[[/module]]",
+        "Intro paragraph for the build.",
+        "",
+        "**The Assassin**",
+        "Human Troubadour 1",
+        "",
+        "++ Defense",
+        "**AC** 13, **hp** 9",
+      ].join("\n"),
+    );
+    const buildMd = [
+      "---",
+      "id: assassin-sample-character",
+      "name: The Assassin (Sample Character)",
+      "---",
+      "",
+      "Intro paragraph for the build.",
+      "",
+      "**The Assassin**",
+      "Human Troubadour 1",
+      "",
+      "### Defense",
+      "",
+      "**AC** 13, **hp** 9",
+    ].join("\n");
+
+    const buildRes = validateInventoryItem({
+      page: makePage({
+        slug: "assassin-sample-character",
+        title: "The Assassin (Sample Character)",
+        category: "example-build",
+      }),
+      item: {
+        id: "assassin-sample-character",
+        name: "The Assassin (Sample Character)",
+        kind: "other",
+        status: "ported",
+        repo_path:
+          "src/content/book/champions/articles/assassin-sample-character.md",
+      },
+      parsedSource: buildSource,
+      rawMarkdown: buildMd,
+      isSharedFile: false,
+      isSingleItemPage: true,
+    });
+    expect(buildRes.verdict).toBe("exact");
+
+    const missingRes = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "missing-talent",
+        name: "Missing Talent",
+        kind: "talent",
+        status: "missing",
+        repo_path: null,
+      },
+      parsedSource: buildSource,
+      rawMarkdown: null,
+      isSharedFile: false,
+    });
+    expect(missingRes.verdict).toBe("missing");
+
+    const unlocatedRes = validateInventoryItem({
+      page: makePage(),
+      item: {
+        id: "ghost-entry",
+        name: "Ghost Entry",
+        kind: "talent",
+        status: "ported",
+        repo_path: "src/content/book/might/talents/ghost-entry.md",
+      },
+      parsedSource: buildSource,
+      rawMarkdown: "---\nid: ghost-entry\n---\nSome prose.",
+      isSharedFile: false,
+    });
+    expect(unlocatedRes.verdict).toBe("unlocated");
+  });
+});
+
+describe("runValidation and renderValidationReport", () => {
+  it("treats cross-page references to the same standalone talent as standalone and renders report", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "entry-val-"));
+    tempDirs.push(root);
+    const archiveDir = path.join(root, "archive");
+    const talentRel =
+      "src/content/usop/power/spheres/weather/talents/climate.md";
+    const talentFull = path.join(root, talentRel);
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.mkdirSync(path.dirname(talentFull), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(archiveDir, "weather.txt"),
+      "++++ Climate\nWhen controlling weather, spend a spell point for a 2 mile radius.\n",
+    );
+    fs.writeFileSync(
+      path.join(archiveDir, "advanced-talents.txt"),
+      "++++ Climate\nWhen controlling weather, spend a spell point for a 2 mile radius.\n",
+    );
+    fs.writeFileSync(
+      talentFull,
+      "---\nid: climate\nname: Climate\n---\n\nWhen controlling weather, spend a spell point for a 2 mile radius.\n",
+    );
+
+    const invPath = path.join(root, "inventory.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "weather",
+            title: "Weather",
+            file: "weather.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "climate",
+                name: "Climate",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+          {
+            slug: "advanced-talents",
+            title: "Advanced Talents",
+            file: "advanced-talents.txt",
+            system: "power",
+            category: "rules",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "climate",
+                name: "Climate",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const run = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: root,
+    });
+    expect(run.results).toHaveLength(2);
+    expect(run.results.every((r) => r.mode === "standalone")).toBe(true);
+    expect(run.results.every((r) => r.verdict === "exact")).toBe(true);
+
+    const report = renderValidationReport(run);
+    expect(report).toContain("# Per-Entry Wikidot Archive Validation Report");
+    expect(report).toContain("| **exact** | 2 | 100.0% |");
+  });
+});
