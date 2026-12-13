@@ -3575,8 +3575,8 @@ Mismatching archive file: `technomancy.txt` — Canonical archive file: `casting
 ### Qlippoth Psionics (`qlippoth-psionics`)
 
 - **Pages:** `technomancy` (`technomancy.txt`, L966) vs `casting-traditions-2` (`casting-traditions-2.txt`, L451, equivalent)
-- **Token match:** recall `0`, precision `0` (8 vs 32 words)
-- **On mismatching page only (missing from canonical):** `drawbacks magical signs incompatible energies boons techno miraculous`
+- **Token match:** recall `1`, precision `0` (0 vs 32 words)
+- **On mismatching page only (missing from canonical):** `boon:techno miraculous`
 - **On canonical page only (missing from mismatching):** `the psionic power of the qlippoth and their progeny relies ...`
 
 | `technomancy` (L966) | `casting-traditions-2` (L451, equivalent) |

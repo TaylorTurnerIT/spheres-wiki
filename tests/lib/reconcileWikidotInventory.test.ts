@@ -1334,4 +1334,84 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("upgrades inherited the-wraith paths to ultimate-spheres-of-power and closes wraith:list-of-haunt-paths", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-wraith-"));
+    try {
+      const twCasting =
+        "src/content/the-wraith/power/class-features/wraith/wraith-casting.md";
+      const usopCasting =
+        "src/content/ultimate-spheres-of-power/power/class-features/wraith/wraith-casting.md";
+      const usopAncestor =
+        "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-ancestor.md";
+      writeTempFiles(dir, [
+        [
+          "the-wraith/power/class-features/wraith/wraith-casting.md",
+          "---\nid: wraith-casting\nname: Casting\nlevel: 1\ntags: []\n---\n\nOriginal casting.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/class-features/wraith/wraith-casting.md",
+          "---\nid: wraith-casting\nname: Casting\nlevel: 1\ntags: []\n---\n\nUltimate casting.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-ancestor.md",
+          "---\nid: wraith-path-of-the-ancestor\nname: Path of the Ancestor\nfeatureId: wraith-list-of-haunt-paths\ntags: []\n---\n\nAncestor path.\n",
+        ],
+      ]);
+      const inv = {
+        meta: { archive_pages_total: 1, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "wraith",
+            title: "Wraith",
+            system: "power",
+            category: "class",
+            source_books: ["Ultimate Spheres of Power"],
+            status: "ported",
+            shard: "08_power_classes",
+            repo_paths: [twCasting, usopAncestor],
+            items: [
+              {
+                id: "casting",
+                name: "Casting",
+                kind: "class-feature",
+                status: "ported",
+                repo_path: twCasting,
+              },
+              {
+                id: "list-of-haunt-paths",
+                name: "List of Haunt Paths",
+                kind: "class-feature",
+                status: "ported",
+                repo_path: usopAncestor,
+                evidence: "source-text",
+              },
+              {
+                id: "wraith-path-of-the-ancestor",
+                name: "Path of the Ancestor",
+                kind: "class-trait",
+                status: "ported",
+                repo_path: usopAncestor,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const wraith = res.pages[0];
+      expect(wraith.items[0].repo_path).toBe(usopCasting);
+      expect(wraith.items[1].status).toBe("out-of-scope");
+      expect(wraith.items[1].repo_path).toBeNull();
+      expect(wraith.items[2].status).toBe("ported");
+      expect(wraith.items[2].repo_path).toBe(usopAncestor);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
