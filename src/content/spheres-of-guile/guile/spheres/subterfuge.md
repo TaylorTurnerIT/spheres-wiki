@@ -20,7 +20,7 @@ Operatives of the Subterfuge sphere train to avoid scrutiny and act unsuspected.
 
 **Associated Skill:** Disguise.
 
-You gain the following benefits when you gain the Subterfuge sphere:
+You gain the following benefits when you gain the Subterfuge sphere.
 
 When you gain the Subterfuge sphere, you gain 5 ranks in Disguise, plus 5 ranks per additional talent spent in the Subterfuge sphere (maximum ranks equal to your Hit Dice). If you already have ranks in Disguise, you may immediately retrain them.
 
@@ -37,7 +37,6 @@ You also acquire the Baffling Revelation, Confident Subtlety, and Fast Disguise 
 ## Disguise Talent Types
 
 **Disguise:** Some talents have the (disguise) tag. They are used when donning a disguise using the fast disguise ability. You may only apply the effects of a single (disguise) talent when you don a disguise.
-[Morphic Disguise]
 [Fashionista]
 [Deft]
 [Impressionist]

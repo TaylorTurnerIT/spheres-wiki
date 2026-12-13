@@ -39,6 +39,10 @@ You also acquire the Acclimate and Pathing abilities.
 
 [Pathing]
 
+[Clear Shot]
+
+## Navigation Sphere Packages
+
 [Aerial]
 
 [Nautical]
@@ -46,8 +50,6 @@ You also acquire the Acclimate and Pathing abilities.
 [Urban]
 
 [Wilderness]
-
-[Clear Shot]
 
 ## Navigation Talent Types
 

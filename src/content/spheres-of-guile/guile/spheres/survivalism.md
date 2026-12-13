@@ -45,6 +45,8 @@ A dredged area can be noticed with a successful DC 15 Perception check (although
 
 When you first gain this package, you gain the following (ground) option:
 
+[Disrupt Terrain]
+
 ### Harvest Package
 
 You can spend 1 minute to harvest a single component from a Tiny or larger corpse. The component corresponds to one (harvest) talent you have. You cannot harvest a component the corpse does not have or that has already been harvested. Some talents gain benefits depending on the creature type the component was harvested from, known as the component’s ‘associated creature type’. A harvested component lasts indefinitely, but has no market value.
@@ -57,6 +59,8 @@ Some (harvest) talents have a Potency entry. You can increase the refinement DC 
 
 When you first gain this package, you gain the Talisman (harvest) talent.
 
+[Talisman]
+
 ## Survivalism Talent Types
 
 Survivalism talents can have the (ground) or (harvest) tags.
@@ -65,13 +69,9 @@ Survivalism talents can have the (ground) or (harvest) tags.
 
 **Harvest Talents:** Some talents are marked (harvest), granting you new components that you can harvest from a creature. Some (harvest) talents allow you to expend that harvested component to grant the extra effect listed in its Talisman entry to one talisman you refine. A talisman can have no more than one extra component added this way, or two if one of them has the [utility] tag.
 
-[Talisman]
-
 [Resourceful Laborer]
 
 [Slow Dredger]
-
-[Disrupt Terrain]
 
 [Hunter]
 [Iconoclast]

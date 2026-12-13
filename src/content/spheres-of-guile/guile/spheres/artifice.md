@@ -39,33 +39,13 @@ Additionally, you gain the Trinket and Cobbled Creation abilities.
 
 [Cobbled Creation]
 
-### Artifice Sphere Packages
+## Artifice Sphere Packages
 
-#### Artwork Package
+[Artwork Package]
 
-Your creations are mostly for creative expression, outward appearance, and hidden meanings. Your trinkets can replicate the function of objects such as flags, art pieces, statues, clothing, jewelry, items used for Charisma-based skill checks (such as musical instruments), or any other form of artistic expression.
+[Fabrication Package]
 
-**Associated Skill:** Artistry (choreography, literature, musical composition, or playwriting) or Craft (books, calligraphy, carpentry, cloth, clothing, glass, jewelry, musical instruments, paintings, pottery, sculptures, stonemasonry, tattoos, or taxidermy).
-
-#### Fabrication Package
-
-You are versed in the wider scope of creation and construction, creating things that have more generic, domestic uses than other packages. When you gain this package, your trinkets can replicate the function of objects that increase your carrying capacity (such as a basket or backpack), offer a different or enhanced mode of transport (such as a rope, ladder, sledge, etc.), or are tools suitable for skill checks (such as a crowbar or magnifying glass).
-
-**Associated Skill:** Craft (baskets, blacksmithing, carpentry, clockwork, cloth, clothing, glass, leather, locks, mechanical, shoes, or stonemasonry).
-
-#### Gear Package
-
-The things you create have specific, functional uses, and typically need to be held or worn to be of any use. When you gain this package, your trinkets can replicate the function of objects that damage objects or surfaces (such as a saw or drill), are ammo or weapons (or function as improvised weapons), or that can be worn (such as armor, clothing, or manacles). If you replicate a weapon that you are not proficient with, you must be able to examine such a weapon (or talk with a creature who is proficient) while creating the trinket. You can only replicate weapons that you have seen before.
-
-**Associated Skill:** Craft (alchemy, armor, blacksmithing, bows, clothing, firearms, leather, shoes, traps, or weapons).
-
-| Weapon Type | Size Adjustment (From Size of Intended Wielder) |
-|---|---|
-| Shuriken, needles, etc. | Four sizes smaller |
-| Daggers | Three sizes smaller |
-| Light weapons | Two sizes smaller |
-| One-handed weapons | One size smaller |
-| Two-handed weapons | Same size |
+[Gear Package]
 
 ## Artifice Talent Types
 
@@ -91,9 +71,7 @@ A flourish that can only be added to certain objects (or objects that occupy a c
 
 The function of certain flourishes can be improved through particular methods—you can spend 1 minute and 1 use of skill leverage to provide special maintenance to a number of flourishes equal to your operative modifier (minimum 1).
 
-**Function:**
-
-Some talents are designated (function), granting you new ways of using your trinkets.
+**Function:** Some talents are designated (function), granting you new ways of using your trinkets.
 
 You can add a function to a trinket as part of creating it, although a trinket can only have one function (which you can change in 1 minute with an artisan’s kit). A function acts independently from the object it is applied to; a trinket replicating a longsword gains no additional benefits if it has the weapon function.
 
@@ -102,8 +80,5 @@ You can add a function to a trinket as part of creating it, although a trinket c
 [Fixer (Mender)]
 [Expensive Parts]
 [Rapid Crafter]
-[Fabrication Package]
 [Writer]
 [Careful Engineer]
-[Artwork Package]
-[Gear Package]

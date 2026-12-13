@@ -9,7 +9,7 @@ tags:
 **Analyze Skills:** Sense Motive;
 **Analyze DC:** 20
 
-You analyze a 30-foot cube area centered within range, gaining a vague feeling or impression from something within the area. You must dictate the subject of your analysis, but it can be a place, person, group, or situation. The GM is the final arbiter as to what is a suitable target.
+You analyze a 30-foot cube area centered within range, gaining a vague feeling or impression from something within the area. You must dictate the subject of your analysis, but it can be a place, person, object, group, or situation. The GM is the final arbiter as to what is a suitable target.
 
 **Simple:** You gain a hunch about your subject, learning whether something feels off or wrong about them, otherwise functioning as the get a hunch Sense Motive skill use. Generally, something ‘feeling off’ could vary greatly, such as an individual being disguised or having bad intentions, an object of great power (regardless of its functions), or even a close friend who is nervous or keeping a recently told secret. You do not learn why the subject is suspicious—only whether it is or not.
 

@@ -34,6 +34,9 @@ You gain 5 ranks in Sense Motive, plus 5 ranks per additional talent spent in th
 You also acquire the Analyze, Reveal Evidence, and Scrutinize abilities.
 
 [Analyze]
+
+[Educated Hunch]
+
 [Reveal Evidence]
 [Scrutinize]
 
@@ -46,4 +49,3 @@ You also acquire the Analyze, Reveal Evidence, and Scrutinize abilities.
 [Unorthodox Methods]
 [Basic Analysis]
 [Mental Probing]
-[Educated Hunch]
