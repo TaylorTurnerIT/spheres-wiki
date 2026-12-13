@@ -148,17 +148,30 @@ describe("CI build contract", () => {
     ]);
   });
 
-  it("enforces strict exact-match caching for node_modules/.astro without restore-keys", () => {
-    const steps = workflow.jobs.build.steps as Array<Record<string, any>>;
-    const astroCache = steps.find(
-      (step) =>
-        step.uses === "actions/cache@v4" &&
-        step.with?.path === "node_modules/.astro",
-    );
-    expect(astroCache).toBeDefined();
-    expect(astroCache?.with?.key).toBe(
-      `astro-cache-\${{ runner.os }}-\${{ needs.changes.outputs.astro_cache_key }}`,
-    );
-    expect(astroCache?.with?.["restore-keys"]).toBeUndefined();
+  it("enforces strict exact-match Astro caching after bun install without restore-keys", () => {
+    for (const [jobName, prefix] of [
+      ["checks", "astro-sync-"],
+      ["build", "astro-build-"],
+    ] as const) {
+      const steps = workflow.jobs[jobName].steps as Array<Record<string, any>>;
+      const installIndex = steps.findIndex(
+        (step) => step.run === "bun install --frozen-lockfile",
+      );
+      const cacheIndex = steps.findIndex(
+        (step) =>
+          step.uses === "actions/cache@v4" &&
+          typeof step.with?.path === "string" &&
+          step.with.path.includes("node_modules/.astro"),
+      );
+      expect(installIndex).toBeGreaterThanOrEqual(0);
+      expect(cacheIndex).toBeGreaterThan(installIndex);
+      const astroCache = steps[cacheIndex];
+      expect(astroCache.with.path).toContain(".astro");
+      expect(astroCache.with.path).toContain("node_modules/.astro");
+      expect(astroCache.with.key).toBe(
+        `${prefix}\${{ runner.os }}-\${{ needs.changes.outputs.astro_cache_key }}`,
+      );
+      expect(astroCache.with["restore-keys"]).toBeUndefined();
+    }
   });
 });
