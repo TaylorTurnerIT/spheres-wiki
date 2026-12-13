@@ -131,7 +131,7 @@ describe("colorPareto.ts", () => {
     }
     expect(tierMixes).toHaveLength(4);
     expect(themes["dark-night"]["--clr-bg"]).toBe("#131a2b");
-    expect(themes["dark-night"]["--clr-power"]).toBe("#7fb0f0");
+    expect(themes["dark-night"]["--clr-power"]).toBe("#19dae3");
     const tiers = deriveTagTiers(
       parseHex("#6dcbf2"),
       themes["dark-night"],
