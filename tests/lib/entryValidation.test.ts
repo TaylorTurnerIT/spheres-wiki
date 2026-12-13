@@ -791,4 +791,94 @@ describe("runValidation and renderValidationReport", () => {
     expect(report).toContain("exact on destruction");
     expect(report).toContain("**0** `mismatch`");
   });
+
+  it("does not cross-annotate distinct items in a shared file when stripped names collide", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "entry-shared-id-"));
+    tempDirs.push(root);
+    const archiveDir = path.join(root, "archive");
+    const sharedRel = "src/content/som/might/articles/practitioner-fcbs.md";
+    const sharedFull = path.join(root, sharedRel);
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.mkdirSync(path.dirname(sharedFull), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(archiveDir, "armiger.txt"),
+      "++ Favored Class Bonuses\n**Aasimar:** Gain +1/6 of a granted talent.\n",
+    );
+    fs.writeFileSync(
+      path.join(archiveDir, "sentinel.txt"),
+      "++ Favored Class Bonuses\n**Goblin:** Gain +1 bonus to CMD against drag combat maneuvers.\n",
+    );
+    fs.writeFileSync(
+      sharedFull,
+      [
+        "---",
+        "id: practitioner-fcbs",
+        "name: Practitioner FCBs",
+        "---",
+        "",
+        "### Aasimar",
+        "**Armiger:** Gain +1/6 of a granted talent.",
+        "",
+        "### Goblin",
+        "**Sentinel:** Gain +1 bonus to CMD against pull combat maneuvers.",
+      ].join("\n"),
+    );
+
+    const invPath = path.join(root, "inventory.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "armiger",
+            title: "Armiger",
+            file: "armiger.txt",
+            system: "might",
+            category: "class",
+            status: "ported",
+            repo_paths: [sharedRel],
+            items: [
+              {
+                id: "armiger-fcb-aasimar",
+                name: "FCB: Aasimar",
+                kind: "fcb",
+                status: "ported",
+                repo_path: sharedRel,
+              },
+            ],
+          },
+          {
+            slug: "sentinel",
+            title: "Sentinel",
+            file: "sentinel.txt",
+            system: "might",
+            category: "class",
+            status: "ported",
+            repo_paths: [sharedRel],
+            items: [
+              {
+                id: "sentinel-fcb-goblin",
+                name: "FCB: Goblin",
+                kind: "fcb",
+                status: "ported",
+                repo_path: sharedRel,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const run = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: root,
+    });
+    const armigerRow = run.results.find((r) => r.id === "armiger-fcb-aasimar");
+    const sentinelRow = run.results.find((r) => r.id === "sentinel-fcb-goblin");
+    expect(armigerRow?.verdict).toBe("exact");
+    expect(sentinelRow?.verdict).toBe("mismatch");
+    expect(sentinelRow?.exactOnPage).toBeUndefined();
+  });
 });

@@ -15,8 +15,8 @@ Deterministic single-core comparison of every in-scope item in `docs/wikidot-inv
 | **Total evaluated** | **19596** | **100.0%** | Across **709** in-scope Wikidot archive pages |
 
 - **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **18432** of **19596** (94.1%).
-- **Original Wikidot self-conflicts (`exactOnPage` set):** **271** `mismatch` and **181** `minor-drift` entries already match another Wikidot archive page `exact`/`equivalent`. Those entries reflect conflicting text between two pages on the original Wikidot site.
-- **True repo/converter drift (excluding original-wiki self-conflicts):** **630** `mismatch` (3.2%) and **252** `minor-drift` (1.3%).
+- **Original Wikidot self-conflicts (`exactOnPage` set):** **268** `mismatch` and **181** `minor-drift` entries already match another Wikidot archive page `exact`/`equivalent`. Those entries reflect conflicting text between two pages on the original Wikidot site.
+- **True repo/converter drift (excluding original-wiki self-conflicts):** **633** `mismatch` (3.2%) and **252** `minor-drift` (1.3%).
 - **Coverage boundary:** `docs/wikidot-inventory.json` maps **12008** of **16486** live Markdown files in `src/content/`. The remaining **4478** live files (mostly Original Spheres of Power `old-*.txt` counterparts, tag definitions, and multi-edition siblings) are not indexed in `docs/wikidot-inventory.json` and remain outside this per-item proof file.
 
 ## Mismatch Breakdown by Cause
@@ -26,7 +26,7 @@ A single mismatch entry can trigger more than one cause.
 | Cause | Entries |
 |---|---:|
 | Recall below 95% (missing source words) | 521 |
-| Standalone/section precision below 90% (>=5 extra words) | 408 |
+| Standalone/section precision below 90% (>=5 extra words) | 407 |
 | Changed numbers, dice, levels, or signs | 549 |
 | Changed or dropped negation / polarity words | 325 |
 | Raw Wikidot markup or `*Source:*` leaks in body | 0 |
@@ -37,8 +37,8 @@ A single mismatch entry can trigger more than one cause.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `none` | 0 | 0 | 0 | 0 | 12 | 251 | **263** |
 | `shared-section` | 6359 | 0 | 71 | 94 | 0 | 0 | **6524** |
-| `shared-window` | 506 | 2 | 12 | 105 | 0 | 0 | **625** |
-| `standalone` | 10971 | 68 | 350 | 702 | 0 | 0 | **12091** |
+| `shared-window` | 509 | 2 | 12 | 105 | 0 | 0 | **628** |
+| `standalone` | 10968 | 68 | 350 | 702 | 0 | 0 | **12088** |
 | `structured` | 0 | 93 | 0 | 0 | 0 | 0 | **93** |
 
 ## Breakdown by System
@@ -115,8 +115,8 @@ A single mismatch entry can trigger more than one cause.
 | Page | Mismatches | Sample Flagged Items |
 |---|---:|---|
 | `advanced-talents` | 106 | `adaptation` (exact on protection recall=0.3846 nums:+one), `affix` (exact on telekinesis), `alternate-divinations-advanced` (exact on divination recall=0.6222 nums:-1st,-30 neg:-not,+only) |
-| `sphere-focused-feats` | 71 | `alloy-creation` (exact on creation recall=0.5843 nums:+one,-twice neg:-not,+not), `anemic-wounds` (exact on death recall=0.9351), `backdoor-control` (exact on mind) |
-| `dual-sphere-feats` | 19 | `beam-propulsion` (exact on light recall=0.75 nums:-one), `benevolence` (exact on life), `deep-cover` (exact on alteration recall=0.4211 nums:-20 neg:+no) |
+| `sphere-focused-feats` | 74 | `alloy-creation` (exact on creation recall=0.5843 nums:+one,-twice neg:-not,+not), `anemic-wounds` (exact on death recall=0.9351), `backdoor-control` (exact on mind) |
+| `dual-sphere-feats` | 21 | `beam-propulsion` (exact on light recall=0.75 nums:-one), `benevolence` (exact on life), `deep-cover` (exact on alteration recall=0.4211 nums:-20 neg:+no) |
 | `necrosis-feats` | 5 | `cold-heart` (exact on death nums:++1), `deadened-flesh` (exact on death nums:++1), `hemomancy` (exact on death nums:++1) |
 | `combat-feats` | 4 | `energy-snake` (exact on destruction recall=0.9398 nums:-2 neg:-instead), `improved-chain-blast` (exact on destruction recall=0.8816), `perpetual-sphere` (exact on destruction neg:+not) |
 | `technomancy` | 4 | `incompatible-energies` (exact on casting-traditions recall=0.1786 nums:+half,+1 neg:+instead,-not), `machine-gremlin` (exact on casting-traditions recall=0.9412), `qlippoth-psionics` (exact on casting-traditions-2 recall=0) |
@@ -128,7 +128,6 @@ A single mismatch entry can trigger more than one cause.
 | `fey-adept` | 2 | `shrouding-aegis` (exact on sphere-focused-feats recall=0.9442), `sphere-focus` (exact on mythic-spheres-3 recall=0.5957 nums:+once,+first neg:-not) |
 | `general-feats` | 2 | `inspired-learning-improved` (exact on drawback-feats nums:+once), `oneiric-assault` (exact on mythic-spheres-3 recall=0.0116 nums:-10th,two -> 10th neg:neither -> no,-cannot) |
 | `magical-items` | 2 | `area-bound` (exact on casting-traditions recall=0.1297 nums:-1,5 -> 20 neg:-only,-without), `capture-spell` (exact on item-creation-feats recall=0.604 nums:-10) |
-| `nocturnus` | 2 | `whisper-of-night-cripple` (exact on enhancement recall=0.1098 nums:-6th,-one), `whisper-of-night-disorient` (exact on mana recall=0.1667 nums:-2nd,-one) |
 | `proxy-feats` | 2 | `spell-proxy` (exact on enhancement recall=0.9432), `spell-proxy-extended` (exact on enhancement recall=0.931) |
 | `rituals` | 2 | `ritual-master` (exact on ritual-feats recall=0.9048), `spell-dabbler` (exact on ritual-feats recall=0.7373 nums:-10,-1) |
 | `soul-weaver` | 2 | `channel-destruction` (exact on channeling-feats nums:+one), `channel-life` (exact on channeling-feats recall=0.4896 neg:-not) |
@@ -144,3 +143,4 @@ A single mismatch entry can trigger more than one cause.
 | `channeling-feats` | 1 | `channeled-detonation` (exact on death recall=0.7931 nums:-30) |
 | `conjuration` | 1 | `hedgewitch-familiar` (exact on hedgewitch recall=0.0758 nums:-half,-2 neg:-only) |
 | `daredevil` | 1 | `push-through` (exact on body-control recall=0.1563 nums:-1,+one) |
+| `elementalist` | 1 | `sphere-focus` (exact on mythic-spheres-3 recall=0.5957 nums:+once,+first neg:-not) |

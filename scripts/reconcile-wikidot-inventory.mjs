@@ -990,9 +990,17 @@ function rerouteInheritedMultipartPath(rec, page, item, index) {
   return findEmbeddedPageMatch(page, item, index) ?? item.repo_path;
 }
 
+function isEditionSiblingBook(bookSlug) {
+  return (
+    bookSlug === "spheres-of-power" ||
+    bookSlug === "ultimate-spheres-of-power" ||
+    bookSlug.startsWith("diamond-polished-spheres-")
+  );
+}
+
 function rerouteWrongEditionPath(rec, page, item, index) {
   const currentRank = editionRankForSlug(rec.bookSlug, page.slug);
-  if (currentRank < 2) return null;
+  if (!isEditionSiblingBook(rec.bookSlug) || currentRank === 0) return null;
   const candidate = findItemMatchGeneric(page, item, index);
   const candRec = candidate ? index.byRelRepo.get(candidate) : null;
   if (!candRec || candRec.type !== rec.type) return null;
