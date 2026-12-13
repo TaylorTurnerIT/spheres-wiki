@@ -42,7 +42,7 @@ In addition, you gain the following ability:
 
 [Coordinated Movement]
 
-Choose one of the following packages:
+## Athletics Packages
 
 [Climb]
 

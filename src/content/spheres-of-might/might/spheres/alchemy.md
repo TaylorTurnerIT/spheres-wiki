@@ -30,7 +30,7 @@ In addition, choose one of the following packages:
 
 [Poison]
 
-You cannot gain a (formulae) talent unless you possess the Formulae package, nor a (toxin) talent unless you possess the Poison package.
+You cannot gain a (formulae) talent unless you possess the (formulae) package, nor a (toxin) talent unless you possess the (poison) package.
 
 ### Mutagen Talents
 
@@ -39,3 +39,7 @@ The (mutagen) tag denotes a type of toxin that provides a benefit to a creature 
 A mutagen can be delivered as any other toxin, although an inhaled mutagen only fills a 5-foot cube and only retains their effects if administered to one creature—otherwise its effects become too diluted. If a creature is unwilling, they gain a Fortitude save to avoid being subject to the mutagen.
 
 **Toxicity:** Most mutagens have a toxicity effect. After the duration of a mutagen has elapsed, the creature must succeed at a Fortitude save or suffer the listed toxicity effect of the mutagen. This is a poison effect.
+
+## Note: Crafting Alchemical Items
+
+The Inventor's Handbook 2 introduced new feats for crafting alchemical items and formulae. These are not part of the 'core' Spheres of Might rules, but if your table wants to use them, you can find the relevant feats on the [Tech](@might:sphere:tech) page.
