@@ -50,7 +50,7 @@ Each (blast type) talent belongs to a blast type group with others of similar th
 | Air | Air Blast, Gale Blast, Hurricane Blast, Vacuum Blast |
 | Cold | Drowning Blast, Frost Blast, Numbing Blast |
 | Crystal | Crystal Blast, Living Crystal Blast, Razor Blast |
-| Electric | Attracting Blast, Alternating Current, Electric Blast, Shock Blast, Static Blast |
+| Electric | Attracting Blast, Alternyating Current, Electric Blast, Shock Blast, Static Blast |
 | Fire | Blistering Blast, Fire Blast, Searing Blast |
 | Force | Force Blast, Invigorating Blast, Mana Siphon |
 | Holy | Paradigm Blast, Smiting Blast |
@@ -58,6 +58,19 @@ Each (blast type) talent belongs to a blast type group with others of similar th
 | Negative | Gloom Blast, Gore Blast, Nether Blast, Tenebrous Blast |
 | Sonic | Reverberating Blast, Shattering Blast, Thunder Blast |
 | Stone | Battering Blast, Shrapnel Blast, Stone Blast |
+
+## Adaptation
+
+While there are many blast type talents, it is neither possible nor desirable to publish every imaginable combination of damage type, die size, and additional effect. If a combination that has not been published is desired, players and gamemasters are encouraged to invent new abilities appropriate to the needs of the character.
+
+A blast type talent has four components:
+
+- **1. Damage Type:** What form does the damage take? This is key for determining what resistances impact the total damage. DR/slashing is useless against fire, while a fire elemental will take full damage against a shrapnel blast. So far, acid, cold, electric, fire, force, negative energy, nonlethal, physical (blunt/piercing/ slashing), sonic and untyped damages have been used. Types uncommonly resisted are more valuable than commonly resisted types like fire or cold. Sonic and force damage are almost never resisted, making them prime choices from an optimization perspective, a benefit that must be considered when balancing the final talent.
+- **2. Additional Effect:** Not all status effects are created equal. Dazzled is fairly trivial and thus could be applied for multiple rounds without a save, while paralyzed can lead to immediate death by coup de grace. Stone Blast bypasses spell resistance, which, combined with its ability to bypass weapon type-based DR, accounts for its lack of additional effects. The duration of these effects and the presence or absence of a saving throw is critical in balancing your new talent. Permanent effects are solely the province of advanced talents.
+- **3. Die Size:** What dice do you roll to determine the blast’s damage? Largely used as a balancing factor, such as Crystal Blast, which inflicts a fairly long duration of a reasonably powerful condition, entangled, as well as creating difficult terrain, useful for controlling the battlefield, has its damage reduced to d4, yet remains one of the most useful blast types. For contrast, Searing Blast deals a commonly resisted damage type, fire, and has no additional effects, thus has its damage die increased to d8. The average damage is the same as with Acid Blast , but the lack of the delay on part of the damage is desirable, somewhat offsetting the less desirable damage type.
+- **4. Spell Point Cost:** Do you need to pay additional spell points to use it? As force damage is rarely resisted and useful for its ability to damage incorporeal creatures, Force Blast, which also carries the additional effect of knocking foes prone on a failed save, costs an additional spell point to use. A blast that deals bludgeoning damage with the same die size and additional effect would not have to carry this additional SP cost.
+
+For example, a player has a ice themed thaumaturge, taking the destruction sphere, as well as the creation sphere and the nature sphere with water geomancing. Now, after a few levels, the player has decided that the thaumaturge’s battlefield control needs some improvement, since long adventuring days have made the heavy use of creation undesirable, but doesn’t want to break the ice theme. Changing crystal blast to fit with an ice-themed character is simple enough. A single type of physical damage, piercing, is hindered by most types of damage reduction (DR), while cold damage is one of, if not the, most resisted energy damage types, so simply changing the damage type should allow a reasonable power without further adjustment. Alternatives would be reducing the duration to one round and removing the difficult terrain effect, reasonably allowing a return to the default d6 die size. Removing the Reflex save on the entangle effect, however, would require returning the die size to d4 and an additional spell point cost. For increased damage, a similar damage substitution with searing blast could be made, since fire and cold damage suffer from similar frequencies of resistance, or with acid blast, which is less commonly resisted than cold, for lingering damage. The new talents could be described in a reasonably thematic way, such as more intense cold or lingering frostbite respectively.
 
 <details>
 <summary>Creating New Blasts</summary>
@@ -99,6 +112,7 @@ Some effects, especially those that deny standard actions such as nauseated, daz
 | Blind | Y | 1 round | 8 |
 | Combat Maneuver | N/A | N/A | 5 |
 | Concealment for all creatures | Y | 1 round | 5 |
+| Damage weakness = # 1/2 dice (or full dice for 5 points) | N | 1 round | 3 or 5 |
 | Dazed | Y | 1 round | 10 |
 | Dazzle | N | 1 round | 2 |
 | Deafened | Y | 2d4 rounds | 4 |

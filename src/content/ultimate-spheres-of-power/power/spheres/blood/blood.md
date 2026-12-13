@@ -34,7 +34,11 @@ sectionDefinitions:
 
 [Coagulate]
 
-### Blood Arts
+### Blood Talent Types
+
+Some Blood talents are marked (quicken) or (still). These talents grant you additional blood control abilities.
+
+#### Blood Arts
 
 The Blood and Portents handbook introduces a new set of Blood sphere talents marked (blood art). These talents grant a Blood sphere caster the ability to cast blood arts, which briefly manipulate or transfigure blood.
 
@@ -44,7 +48,7 @@ Blood loss is inflicted on the creature whose blood is manipulated by a blood ar
 
 A creature who cannot suffer blood loss cannot be the target of a blood art. Targets that gain immunity to bleed damage from their creature type, subtype, or a template cannot suffer blood loss. Creatures that gain immunity to bleed damage from other sources are susceptible to blood loss, but still benefit from their immunity against bleed damage. Some creatures that are normally immune to bleed damage but that frequently feed on blood may be susceptible to blood loss. Any creature that has used the blood drain universal monster ability in the previous hour or any creature composed largely of blood (such as a blood golem) may suffer blood loss. Other appropriate creatures may also suffer blood loss, at the GM’s discretion.
 
-#### Author's Note: "What Exactly Is Blood Loss"
+##### Author's Note: "What Exactly Is Blood Loss"
 
 Blood loss is an additional "cost" associated with a blood art. It is damage, but it is not the sphere effect's damage. It cannot be modified, increased or interacted with like a sphere effect's regular damage or effects. Metamagic contingent on an effect dealing damage to a target, such as the Dazing Spell metamagic, would not consider or treat the blood loss mechanic as the sphere effect's damage. Suffering blood loss as part of casting a blood art does not force the caster to make a concentration check.
 
