@@ -29,11 +29,6 @@ Creatures or objects made of lighter materials, mostly open space, or reduced to
 Your telekinesis is simple and cannot perform dexterous actions (tying a knot, opening a book, turning a key, etc.). Any object you control with telekinesis has a touch AC of 10 + your casting ability modifier + any size modifier, and a CMD of 10 + your caster level + your casting ability modifier + the object's size modifier. If ever a Strength check is required (such as a creature trying to battle you for control of an item), you may use your casting ability modifier as your Strength modifier for that purpose. If another target attempts to use telekinesis on something you are already affecting with telekinesis, they must overcome your MSD first, or the attempt fails.
 
 The following special rules apply to certain activities you may perform with telekinesis:
-You generally cannot make more than one attack action per round, even when using Telekinesis to manipulate multiple weapons and attacking with them individually.
-
-Maneuvers created by telekinesis talents do not originate from you and do not work with many effects that require that (such as many combat talents) unless you have an additional ability allowing this.
-
----
 
 ---
 
@@ -82,5 +77,3 @@ If a Hostile Lift is sustained with Sustained Force, it only lasts until the tar
 As a free action, you can spend a spell point to no longer need to concentrate to maintain lifting a particular object for up to 1 minute per caster level. You may give a Sustained Force simple orders (float in the air, go north, follow a target) that it obeys to the best of its ability, to a maximum of your telekinesis range. Changing a Sustained Force's orders is a move action.
 
 You cannot sustain combat-related uses of telekinesis (combat maneuvers, Bludgeons, etc.), nor complicated tasks (make a wagon load itself with stones and move them to another location, etc.). You may dismiss a Sustained Force as a standard action.
-
----

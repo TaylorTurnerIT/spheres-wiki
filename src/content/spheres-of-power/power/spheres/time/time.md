@@ -29,3 +29,5 @@ sectionDefinitions:
 ---
 
 [Alter Time]
+
+Some Time talents are marked (time). These talents grant you additional alter time abilities.
