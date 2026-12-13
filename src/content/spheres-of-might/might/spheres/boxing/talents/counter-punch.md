@@ -12,10 +12,10 @@ You can apply a single talent with the (counter) tag to a counter punch.
 
 Whenever you ready a counter punch, you can decide on an additional trigger for your prepared attack from the following list:
 
-* A hostile creature making an attack roll
+* A hostile creature making an attack roll, other than as part of a combat maneuver
 * A hostile creature attempting a combat maneuver
 * A hostile creature moving from their square
-* A hostile creature using a spell or spell-like ability
+* A hostile creature using a spell or a spell-like ability
 * A hostile creature drawing a weapon
 * A hostile creature speaking
 
