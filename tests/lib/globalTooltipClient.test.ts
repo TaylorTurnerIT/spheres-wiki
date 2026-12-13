@@ -359,6 +359,29 @@ describe("globalTooltipClient", () => {
     }
   });
 
+  it("shows optional data-tooltip-title for [data-tooltip] triggers and hides it for plain triggers", () => {
+    const tt = byId("global-tag-tooltip");
+    const nameEl = tt.querySelector<HTMLElement>(".tag-tooltip-name");
+    const cam = byId("cam-tt");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.tooltip = "Line 1\nLine 2";
+    btn.dataset.tooltipTitle = "Weapon Bonus Pricing";
+    document.body.appendChild(btn);
+
+    mouseOver(btn);
+    expect(isOpen()).toBe(true);
+    expect(nameEl?.textContent).toBe("Weapon Bonus Pricing");
+    expect(nameEl?.style.display).toBe("");
+    expect(tooltipDesc()).toBe("Line 1\nLine 2");
+
+    mouseOut(btn, cam);
+    mouseOver(cam, btn);
+    expect(nameEl?.textContent).toBe("");
+    expect(nameEl?.style.display).toBe("none");
+    expect(tooltipDesc()).toBe("Casting Ability Modifier");
+  });
+
   it("uses the Popover API path when showPopover/hidePopover are supported", () => {
     cleanup?.();
     let popoverOpen = false;

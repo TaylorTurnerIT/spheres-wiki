@@ -9,6 +9,11 @@ import {
   it,
   vi,
 } from "vitest";
+import {
+  BROWSE_SSR_CAP,
+  type BrowseRow,
+  browseTailResponse,
+} from "../../src/lib/browseRow";
 
 vi.mock("../../src/lib/tomSelectInit", () => ({
   createTomSelect: () => ({ destroy: vi.fn(), setValue: vi.fn() }),
@@ -839,5 +844,110 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     desc.dispatchEvent(new Event("change"));
     await settle();
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/items/search-text.json");
+  });
+
+  it("renders tail detailTooltip buttons with escaped multiline data-tooltip", async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        cap: 1,
+        total: 3,
+        labels: {},
+        tooltips: {
+          "bonus-weapon": {
+            title: 'Weapon "Bonus" Pricing',
+            text: "Line 1\n+1: 2,000 gp · +6: 72,000 gp",
+            ariaLabel: "Weapon Bonus Pricing table",
+          },
+        },
+        tail: [
+          {
+            ...tailRow("Vorpal"),
+            p: "+3 bonus · CL 18th",
+            dt: "bonus-weapon",
+          },
+          tailRow("Dice", 100),
+        ],
+      }),
+    });
+    document.dispatchEvent(new Event("astro:before-swap"));
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    await sortBy("price-asc");
+    const vorpalTip = document.querySelector<HTMLButtonElement>(
+      '[data-name="vorpal"] .browse-detail-tip',
+    );
+    expect(vorpalTip).not.toBeNull();
+    expect(vorpalTip?.dataset.tooltip).toBe(
+      "Line 1\n+1: 2,000 gp · +6: 72,000 gp",
+    );
+    expect(vorpalTip?.dataset.tooltipTitle).toBe('Weapon "Bonus" Pricing');
+    expect(vorpalTip?.getAttribute("aria-label")).toBe(
+      "Weapon Bonus Pricing table",
+    );
+    expect(vorpalTip?.querySelector("svg.info-icon")).not.toBeNull();
+    expect(
+      document.querySelector('[data-name="dice"] .browse-detail-tip'),
+    ).toBeNull();
+  });
+});
+
+describe("browseTailResponse tooltip deduplication", () => {
+  const row = (
+    id: string,
+    detailTooltip?: BrowseRow["detailTooltip"],
+  ): BrowseRow => ({
+    key: `/power/magic-items/weapon-special-ability/${id}/`,
+    id,
+    name: id,
+    system: "power",
+    cssKey: "power",
+    category: "weapon-special-ability",
+    categoryLabel: "Weapon Special Abilities",
+    sourceBook: "core",
+    sourceBookTitle: "Core",
+    provenance: "core",
+    tags: ["magic-item", "weapon-special-ability"],
+    detail: "+1 bonus",
+    ...(detailTooltip ? { detailTooltip } : {}),
+    summary: "",
+    href: `/power/magic-items/weapon-special-ability/${id}/`,
+  });
+
+  it("omits tooltips when no tail row carries detailTooltip", async () => {
+    const rows = Array.from({ length: BROWSE_SSR_CAP + 1 }, (_, i) =>
+      row(`item-${i}`),
+    );
+    const json = await browseTailResponse(rows, new Map()).json();
+    expect(json).not.toHaveProperty("tooltips");
+    expect(json.tail[0]).not.toHaveProperty("dt");
+  });
+
+  it("deduplicates tooltips by key and emits dt on matching tail rows", async () => {
+    const tip = {
+      key: "bonus-weapon",
+      title: "Weapon Bonus Pricing",
+      text: "Table text",
+      ariaLabel: "Weapon Bonus Pricing table",
+    };
+    const rows = [
+      ...Array.from({ length: BROWSE_SSR_CAP }, (_, i) =>
+        row(`head-${i}`, tip),
+      ),
+      row("tail-a", tip),
+      row("tail-b", tip),
+      row("tail-plain"),
+    ];
+    const json = await browseTailResponse(rows, new Map()).json();
+    expect(Object.keys(json.tooltips)).toEqual(["bonus-weapon"]);
+    expect(json.tooltips["bonus-weapon"]).toEqual({
+      title: "Weapon Bonus Pricing",
+      text: "Table text",
+      ariaLabel: "Weapon Bonus Pricing table",
+    });
+    expect(json.tail[0].dt).toBe("bonus-weapon");
+    expect(json.tail[1].dt).toBe("bonus-weapon");
+    expect(json.tail[2]).not.toHaveProperty("dt");
   });
 });

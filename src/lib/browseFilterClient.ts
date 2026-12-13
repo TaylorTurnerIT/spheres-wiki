@@ -528,8 +528,22 @@ function removePlaceholders(els: BrowseEls): void {
 
 /** Escape a string for safe interpolation into an HTML attribute. */
 function attr(v: string): string {
-  return v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return v
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\r/g, "&#13;")
+    .replace(/\n/g, "&#10;");
 }
+
+const INFO_ICON_SVG =
+  '<svg class="info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<circle cx="12" cy="12" r="10"></circle>' +
+  '<path d="M12 16v-4"></path>' +
+  '<path d="M12 8h.01"></path>' +
+  "</svg>";
 
 type ColumnLabels = { tags: string; detail: string; summary: string };
 
@@ -552,6 +566,23 @@ function cellHtml(name: string, label: string, content: string): string {
 
 function textOrDash(text: string): string {
   return text ? attr(text) : '<span class="browse-blank">—</span>';
+}
+
+function detailHtml(
+  row: TailRow,
+  tooltips: Record<string, TailTooltip>,
+): string {
+  if (!row.p) return '<span class="browse-blank">—</span>';
+  const tip = row.dt ? tooltips[row.dt] : undefined;
+  if (!tip) return attr(row.p);
+  const ariaLabel = tip.ariaLabel ?? `${tip.title} table`;
+  return (
+    `<span class="browse-detail-wrap"><span>${attr(row.p)}</span>` +
+    `<button type="button" class="browse-detail-tip"` +
+    ` data-tooltip="${attr(tip.text)}"` +
+    ` data-tooltip-title="${attr(tip.title)}"` +
+    ` aria-label="${attr(ariaLabel)}">${INFO_ICON_SVG}</button></span>`
+  );
 }
 
 function badgeListHtml(
@@ -583,6 +614,7 @@ function tailRowHtml(
   row: TailRow,
   badges: string,
   columns: ColumnLabels,
+  tooltips: Record<string, TailTooltip>,
 ): string {
   const name = `<a href="${url(row.u)}" class="browse-name-link">${attr(row.n)}</a>`;
   return (
@@ -592,11 +624,17 @@ function tailRowHtml(
     ` data-href="${attr(row.u)}"${optionalAttrs(row)}>` +
     cellHtml("name", "Name", name) +
     cellHtml("tags", columns.tags, badges) +
-    cellHtml("prereq", columns.detail, textOrDash(row.p)) +
+    cellHtml("prereq", columns.detail, detailHtml(row, tooltips)) +
     cellHtml("summary", columns.summary, textOrDash(row.m)) +
     `</tr>`
   );
 }
+
+type TailTooltip = {
+  title: string;
+  text: string;
+  ariaLabel?: string;
+};
 
 type TailRow = {
   n: string;
@@ -616,6 +654,8 @@ type TailRow = {
   mb?: string[];
   /** Numeric price. */
   pv?: number;
+  /** Optional detail tooltip key into `tooltips`. */
+  dt?: string;
 };
 
 const yieldToMain = () => new Promise((r) => setTimeout(r, 0));
@@ -675,7 +715,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
           byLetter.set(letter, bucket);
         }
         const badges = badgeListHtml(row, data.labels ?? {}, ctx.systemRoutes);
-        bucket.push(tailRowHtml(row, badges, columns));
+        bucket.push(tailRowHtml(row, badges, columns, data.tooltips ?? {}));
       }
       for (const [letter, rows] of byLetter) {
         const group = ensureLetterGroup(ctx, table, letter);

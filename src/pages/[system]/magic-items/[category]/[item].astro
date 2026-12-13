@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import DetailTooltipButton from "@/components/DetailTooltipButton.astro";
 import EntryDetailPage from "@/components/EntryDetailPage.astro";
 import { SYSTEMS } from "@/config/site";
 import {
@@ -7,6 +8,7 @@ import {
   supersededByPolishedChecker,
 } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
+import { getBonusPricingTooltip } from "@/lib/magicItemBonusPricing";
 import {
   buildMagicItemEditionCounterparts,
   buildMagicItemRulesArticleIndex,
@@ -77,6 +79,10 @@ const category = getCanonicalMagicItemCategory(item);
 const categoryLabel = getMagicItemCategoryLabel(category);
 const categoryPlural = getMagicItemCategoryLabel(category, true);
 const categoryHref = url(getMagicItemCategoryBrowseUrl(category));
+const bonusPricingTip = getBonusPricingTooltip({
+  category,
+  price: item.price,
+});
 
 // The statblock lives in the Markdown body, so the page does not repeat it.
 const ItemContent = collEntry ? (await render(collEntry)).Content : null;
@@ -114,9 +120,24 @@ const ItemContent = collEntry ? (await render(collEntry)).Content : null;
     {rulesHref && <a href={url(rulesHref)}>{categoryPlural} rules</a>}
     <a href={categoryHref}>Browse all {categoryPlural.toLowerCase()}</a>
   </nav>
+  {bonusPricingTip && (
+    <p slot="after-meta" class="magic-item-price-note browse-detail-wrap">
+      <span><strong>Price:</strong> {item.price}</span>
+      <DetailTooltipButton tooltip={bonusPricingTip} />
+    </p>
+  )}
 </EntryDetailPage>
 
 <style>
+  .magic-item-price-note {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+  }
+  .magic-item-price-note strong {
+    color: var(--clr-text);
+    font-weight: 600;
+  }
   .magic-item-links {
     display: flex;
     flex-direction: column;
