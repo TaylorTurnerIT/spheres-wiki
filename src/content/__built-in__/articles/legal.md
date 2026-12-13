@@ -2505,6 +2505,10 @@ Zombie, Juju from the Tome of Horrors, Revised © 2002, Necromancer Games, Inc.;
 
 We, the Operators of this Website, provide it as a public service to our users.
 
+### Icon Attribution
+
+Placeholder sphere icons (Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism) use artwork from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): Icons made by [Delapouite](https://delapouite.com), [Lorc](http://lorcblog.blogspot.com), and Skoll.
+
 ### Terms of Use
 
 Please carefully review the Terms of Use that govern your use of the Website.  Please note that your use of the Website constitutes your unconditional agreement to follow and be bound by these Terms and Conditions of Use.  If you (the "User") do not agree to them, do not use the Website, provide any materials to the Website or download any materials from them.
