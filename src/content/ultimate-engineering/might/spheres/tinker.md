@@ -163,3 +163,13 @@ Individual abilities may also have a package as a prefix (i.e. Modification: Arm
 - **Upgrade**: An ability marked with (upgrade) grants new upgrade options to *mechanoids* from the (transportation) package.
 
 Many talents offer multiple types of gizmos at once. Some of these gizmos have a listed requisite package before it is gained as part of the talent.
+
+## Tinker Sphere Legendary Talents
+
+Legendary talents are presumed to be by GM discretion only. Many effects produced by legendary talents range from having major setting implications (such as creating water from nothing) to simply being powerful (such as additional *mechanoids* or powerful teleportation effects).
+
+Due to the nature of the Tinker sphere offering many abilities as part of individual talents, GMs are encouraged to individually allow and disallow individual abilities from a legendary talent if they would be comfortable with one effect, but not another, granted by a single Tinker legendary talent. If a majority of a Tinker legendary talent would be disallowed, it is recommended to add the allowed portions of that talent to another relevant talent (such as, for example, if everything but the Advanced Computation fractional AI ability were to be disallowed, adding the fractional AI ability to Extra Automatons or another similar legendary talent).
+
+GMs are further encouraged to “remix” and reorganize the abilities granted by both basic and legendary talents, depending on their setting and needs, but should consider the default arrangement of the Tinker sphere to be the presumed and intended strength, breadth, and depth of the talents offered in this book.
+
+**Additional Talent Prerequisites**: Many of the legendary talents included in this section list their initial prerequisites, which allow a character to qualify and select that talent. In addition to any prerequisites required to select a legendary talent, some abilities (new gizmos, improvements to previous gizmos, etc.) may list an additional prerequisite on the ability itself, including requiring certain talents or ranks in the user’s Tinker sphere associated skill. For example, the Advanced Augmentation legendary talent’s legendary load bearer requires the character to have the Pressure Jack talent, which grants the normal load bearer ability.
