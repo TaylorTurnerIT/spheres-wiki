@@ -33,31 +33,15 @@ sectionDefinitions:
 
 [Summon]
 
-### Companion Features
-
-You may choose to make a companion Small-sized instead of Medium-sized. In this case, the companion gains a +2 bonus to Dexterity, a -2 penalty to Strength, as well as the usual changes for being Small.
-
-A companion gains 2 skill points per level and gains the following class skills: Climb (Str), Fly (Dex), Knowledge (planes) (Int), Stealth (Dex), Swim (Str). They possess a d10 Hit Die and gain 2 good saves and 1 bad save dependent on the creature's form. A companion begins understanding and speaking one language that the caster also speaks.
-
-**Feats:** A companion begins with one feat, and gains another feat at every odd Hit Die. A companion may gain any PC or monster feat for which it qualifies. While a companion may gain casting abilities through feats such as Basic Magic Training or Advanced Magic Training, a companion can never possess the Conjuration sphere.
-
-**Evasion:** At 2 Hit Dice, a companion gains evasion. At 11 Hit Dice, they gain improved evasion.
-
-**Ability Score Increase:** A companion gains a permanent +1 bonus to an ability score of the caster's choice for every 4 Hit Dice possessed.
-
-**Devotion:** At 5 Hit Dice, a companion gains a +4 morale bonus on Will saves against charm and enchantment effects.
-
-**Multiattack:** At 7 Hit Dice, a companion gains Multiattack as a bonus feat if it has 3 or more natural attacks and does not already have that feat.
-
 ### Conjuration Talent Types
 
 Some talents are marked (form). Whenever you select a (form) talent, apply its effects to only a single companion. You may select (form) talents multiple times, but no more than once per companion, unless the talent says otherwise.
 
 ### Type Talents
 
-A (type) talent counts as a (form) talent in all ways, except that an individual companion may only benefit from a single talent with the (type) descriptor. A (type) talent might change the companion's creature type, although it retains the (extraplanar) subtype.
+A (type) talent counts as a (form) talent in all ways, except that an individual companion may only benefit from a single talent with the (type) descriptor (though an individual (type) talent may still be taken multiple times if so noted). A (type) talent might change the companion’s creature type to a creature type stated in the talent, although it retains the (extraplanar) subtype. This does not change Hit Dice, skills, or grant any other benefits associated with the creature type in question, but the creature does count as the new type for all interactions such as what magic can affect it.
 
-## Companion Rules and Advice
+## Gamemastering
 
 ### Companion Details
 
@@ -75,7 +59,7 @@ The Magical Companion (form) talent does not grant the two free bonus talents fo
 
 The base summon ability has the [summoning] descriptor, and as such a Conjuration sphere companion cannot touch creatures warded with the appropriate protection from (alignment) spell, the Hallow word of the Fate sphere, and similar effects. This limitation bars the companion from striking a creature so warded with any weapons that the companion gains from Conjuration sphere talents. A Conjuration sphere companion is sent home by dispel magic, the Counterspell feat, and similar effects, though may be re-summoned as if the duration of the summon had ended, incurring the normal cost and casting time. If the companion is dismissed, dispelled, or slain, any spells or sphere effects it cast expire immediately (per the summoning descriptor). A Conjuration sphere companion winks out if they enter an antimagic field or similar effect. They reappear in the same spot once the field goes away. Time spent winked out counts normally against the duration of the summon.
 
-If an antimagic field spell, Spell Ward from the Protection sphere, or similar effect is cast in an area occupied by a Conjuration sphere companion that has spell resistance, the caster must make a MSB check against the companion’s spell resistance to make it wink out. Natural and weapon attacks originating from Conjuration sphere companions are not normally subject to spell resistance.
+If an antimagic field spell, Spell Ward ward from the Protection sphere, or similar effect is cast in an area occupied by a Conjuration sphere companion that has spell resistance, the caster must make a MSB check against the companion’s spell resistance to make it wink out. Natural and weapon attacks originating from Conjuration sphere companions are not normally subject to spell resistance.
 
 The Summoning advanced talent, despite its name, has the [calling] descriptor. Thus creatures brought with this talent actually die when they are killed; they do not disappear and reform. Additionally, they may attack creatures warded with the appropriate protection from (alignment) spell, the Hallow word of the Fate sphere, and similar effects normally, can enter antimagic fields and similar effects, and can’t be dispelled.
 
