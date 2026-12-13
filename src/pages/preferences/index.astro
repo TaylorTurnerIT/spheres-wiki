@@ -86,6 +86,23 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
             </div>
           </div>
         </div>
+
+        <div class="pref-row">
+          <div class="pref-row-copy">
+            <span class="pref-label">Sphere Talent Cards</span>
+            <p class="pref-desc">Choose whether talent and feat cards on sphere pages open with full text or compact summaries by default.</p>
+          </div>
+          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Sphere Talent Cards">
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-sphere-card-view" value="full" checked />
+              <span>Full text</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-sphere-card-view" value="compact" />
+              <span>Summaries</span>
+            </label>
+          </div>
+        </div>
       </div>
     </section>
 

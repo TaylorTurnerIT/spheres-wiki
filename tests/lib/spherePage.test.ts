@@ -719,8 +719,8 @@ function mountSphereFixture(): void {
       <section class="sphere-workbench" id="sphere-catalog">
         <input id="sphere-filter-search" type="search" />
         <button id="sphere-filter-clear-search" type="button" hidden>×</button>
-        <input type="radio" name="sphere-view" value="compact" checked />
-        <input type="radio" name="sphere-view" value="full" />
+        <input type="radio" name="sphere-view" value="full" checked />
+        <input type="radio" name="sphere-view" value="compact" />
         <input type="radio" name="sphere-tier" value="all" checked />
         <input type="radio" name="sphere-tier" value="basic" />
         <input type="radio" name="sphere-tier" value="advanced" />
@@ -740,7 +740,7 @@ function mountSphereFixture(): void {
           <button id="sphere-filter-reset" type="button">Reset filters</button>
         </div>
       </section>
-      <div class="sphere-catalog" data-sphere-catalog data-density="compact">
+      <div class="sphere-catalog" data-sphere-catalog data-density="full">
         <div id="sphere-filter-empty" hidden>
           <button id="sphere-empty-reset" type="button">Clear filters</button>
         </div>
@@ -750,7 +750,7 @@ function mountSphereFixture(): void {
               <span class="section-heading-text" id="body-talents">Body Talents</span>
             </button>
             <div class="section-entries" id="body-talents-entries" aria-hidden="false">
-              <details class="entry-card-block entry-card--collapsible" id="aberrant-body" data-sphere-catalog-card data-entry-tier="basic" data-entry-tags="body" data-entry-book="ultimate-spheres-of-power">
+              <details class="entry-card-block entry-card--collapsible" id="aberrant-body" open data-sphere-catalog-card data-entry-tier="basic" data-entry-tags="body" data-entry-book="ultimate-spheres-of-power">
                 <summary>
                   <span class="talent-name">Aberrant Body</span>
                   <span class="talent-source">Ultimate Spheres of Power</span>
@@ -761,7 +761,7 @@ function mountSphereFixture(): void {
                   <button type="button" class="entry-copy-btn" data-text-copy="aberrant-body" data-anchor-name="Aberrant Body"><svg><use href="#ui-copy"></use></svg><span class="entry-copy-label">Copy text</span></button>
                 </div>
               </details>
-              <details class="entry-card-block entry-card--collapsible" id="cosmic-body" data-sphere-catalog-card data-entry-tier="advanced" data-entry-tags="body" data-entry-book="alienists-handbook">
+              <details class="entry-card-block entry-card--collapsible" id="cosmic-body" open data-sphere-catalog-card data-entry-tier="advanced" data-entry-tags="body" data-entry-book="alienists-handbook">
                 <summary>Cosmic Body</summary>
                 <div class="entry-card-body">
                   <div class="entry-description">Starlight cosmic resilience.</div>
@@ -776,7 +776,7 @@ function mountSphereFixture(): void {
               <span class="section-heading-text" id="dual-feats">Dual Sphere Feats</span>
             </button>
             <div class="section-entries" id="dual-feats-entries" aria-hidden="false">
-              <details class="entry-card-block entry-card--collapsible" id="explosive-shape" data-sphere-catalog-card data-entry-tier="feat" data-entry-tags="dual-sphere" data-entry-book="alienists-handbook">
+              <details class="entry-card-block entry-card--collapsible" id="explosive-shape" open data-sphere-catalog-card data-entry-tier="feat" data-entry-tags="dual-sphere" data-entry-book="alienists-handbook">
                 <summary>Explosive Shape</summary>
                 <div class="entry-card-body">
                   <div class="entry-description">Explosive shapeshift burst.</div>
@@ -864,12 +864,16 @@ function mountSphereFixture(): void {
 
 describe("spherePageClient interactions", () => {
   beforeEach(() => {
+    localStorage.clear();
+    delete document.documentElement.dataset.sphereCardView;
     window.history.replaceState(null, "", "/spheres-wiki/power/alteration/");
     mountSphereFixture();
   });
 
   afterEach(() => {
     teardownSpherePage();
+    localStorage.clear();
+    delete document.documentElement.dataset.sphereCardView;
     document.body.innerHTML = "";
     vi.restoreAllMocks();
   });
@@ -890,31 +894,103 @@ describe("spherePageClient interactions", () => {
     });
   });
 
-  it("defaults to the collapsed Summaries view unless the URL asks for full text", () => {
+  it("defaults to the expanded Full text view unless the URL or saved preference asks for Summaries", () => {
     const facets = new Set(["all"]);
-    for (const search of ["", "?view=compact", "?view=bogus"]) {
+    for (const search of ["", "?view=full", "?view=bogus"]) {
       expect(readStateFromUrl(search, facets, facets, facets).view).toBe(
-        "compact",
+        "full",
       );
     }
 
     initializeSpherePage();
+    const catalog = document.querySelector<HTMLElement>(
+      "[data-sphere-catalog]",
+    );
+    expect(catalog?.dataset.density).toBe("full");
+    expect(catalog?.dataset.sphereReady).toBe("true");
+    expect(
+      document.querySelector<HTMLInputElement>(
+        'input[name="sphere-view"][value="full"]',
+      )?.checked,
+    ).toBe(true);
+    for (const card of document.querySelectorAll<HTMLDetailsElement>(
+      "[data-sphere-catalog-card]",
+    )) {
+      expect(card.open).toBe(true);
+    }
+    expect(window.location.search).toBe("");
+  });
+
+  it("collapses every card on load for ?view=compact", () => {
+    window.history.replaceState(null, "", "?view=compact");
+    initializeSpherePage();
+
+    const catalog = document.querySelector<HTMLElement>(
+      "[data-sphere-catalog]",
+    );
+    expect(catalog?.dataset.density).toBe("compact");
+    expect(catalog?.dataset.sphereReady).toBe("true");
+    expect(
+      document.querySelector<HTMLInputElement>(
+        'input[name="sphere-view"][value="compact"]',
+      )?.checked,
+    ).toBe(true);
+    for (const card of document.querySelectorAll<HTMLDetailsElement>(
+      "[data-sphere-catalog-card]",
+    )) {
+      expect(card.open).toBe(false);
+    }
+    expect(window.location.search).toBe("?view=compact");
+  });
+
+  it("reads saved pref:sphere-card-view='compact' without writing ?view=compact to the URL and allows ?view=full override", () => {
+    localStorage.setItem("pref:sphere-card-view", "compact");
+    initializeSpherePage();
+
+    const catalog = document.querySelector<HTMLElement>(
+      "[data-sphere-catalog]",
+    );
+    expect(catalog?.dataset.density).toBe("compact");
+    expect(catalog?.dataset.sphereReady).toBe("true");
+    expect(
+      document.querySelector<HTMLInputElement>(
+        'input[name="sphere-view"][value="compact"]',
+      )?.checked,
+    ).toBe(true);
     for (const card of document.querySelectorAll<HTMLDetailsElement>(
       "[data-sphere-catalog-card]",
     )) {
       expect(card.open).toBe(false);
     }
     expect(window.location.search).toBe("");
-  });
 
-  it("opens every card on load for ?view=full", () => {
-    window.history.replaceState(null, "", "?view=full");
+    // Searching preserves the clean URL without injecting ?view=compact
+    const search = document.getElementById(
+      "sphere-filter-search",
+    ) as HTMLInputElement;
+    search.value = "acid";
+    search.dispatchEvent(new Event("input"));
+    expect(window.location.search).toBe("?q=acid");
+
+    // Overriding saved compact preference via ?view=full expands all cards and keeps ?view=full
+    teardownSpherePage();
+    mountSphereFixture();
+    window.history.replaceState(
+      null,
+      "",
+      "/spheres-wiki/power/alteration/?view=full",
+    );
     initializeSpherePage();
-
+    const reloadedCatalog = document.querySelector<HTMLElement>(
+      "[data-sphere-catalog]",
+    );
+    expect(reloadedCatalog?.dataset.density).toBe("full");
+    expect(reloadedCatalog?.dataset.sphereReady).toBe("true");
     expect(
-      document.querySelector<HTMLElement>("[data-sphere-catalog]")?.dataset
-        .density,
-    ).toBe("full");
+      document.querySelector<HTMLInputElement>(
+        'input[name="sphere-view"][value="full"]',
+      )?.checked,
+    ).toBe(true);
     for (const card of document.querySelectorAll<HTMLDetailsElement>(
       "[data-sphere-catalog-card]",
     )) {
@@ -923,10 +999,15 @@ describe("spherePageClient interactions", () => {
     expect(window.location.search).toBe("?view=full");
   });
 
-  it("opens only the deep-linked card when the page loads with a hash", () => {
+  it("opens only the deep-linked card when the page loads with a hash in compact mode", () => {
+    localStorage.setItem("pref:sphere-card-view", "compact");
     window.history.replaceState(null, "", "#cosmic-body");
     initializeSpherePage();
 
+    expect(
+      document.querySelector<HTMLElement>("[data-sphere-catalog]")?.dataset
+        .sphereReady,
+    ).toBe("true");
     expect(
       (document.getElementById("cosmic-body") as HTMLDetailsElement).open,
     ).toBe(true);
@@ -1035,22 +1116,22 @@ describe("spherePageClient interactions", () => {
     );
     const card = document.getElementById("aberrant-body") as HTMLDetailsElement;
 
-    expect(card.open).toBe(false);
-    if (fullRadio) {
-      fullRadio.checked = true;
-      fullRadio.dispatchEvent(new Event("change"));
-    }
-    expect(catalog?.dataset.density).toBe("full");
     expect(card.open).toBe(true);
-    expect(window.location.search).toBe("?view=full");
-
-    // Returning to summaries collapses cards and drops the URL parameter
     if (compactRadio) {
       compactRadio.checked = true;
       compactRadio.dispatchEvent(new Event("change"));
     }
     expect(catalog?.dataset.density).toBe("compact");
     expect(card.open).toBe(false);
+    expect(window.location.search).toBe("?view=compact");
+
+    // Returning to Full text expands cards and drops the URL parameter
+    if (fullRadio) {
+      fullRadio.checked = true;
+      fullRadio.dispatchEvent(new Event("change"));
+    }
+    expect(catalog?.dataset.density).toBe("full");
+    expect(card.open).toBe(true);
     expect(window.location.search).toBe("");
 
     const tierRadio = document.querySelector<HTMLInputElement>(

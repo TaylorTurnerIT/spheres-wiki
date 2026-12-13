@@ -33,6 +33,17 @@ function mountPreferencesDom(): void {
         <button type="button" id="pref-scale-up">+</button>
       </div>
 
+      <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Sphere Talent Cards">
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-sphere-card-view" value="full" checked />
+          <span>Full text</span>
+        </label>
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-sphere-card-view" value="compact" />
+          <span>Summaries</span>
+        </label>
+      </div>
+
       <div>
         <button type="button" id="pref-publishers-show-all">Show all</button>
         <button type="button" id="pref-publishers-hide-all">Hide all</button>
@@ -71,6 +82,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.powerEdition;
     delete document.documentElement.dataset.drsHidden;
+    delete document.documentElement.dataset.sphereCardView;
     document.documentElement.style.removeProperty("--content-scale");
     mountPreferencesDom();
   });
@@ -81,6 +93,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.powerEdition;
     delete document.documentElement.dataset.drsHidden;
+    delete document.documentElement.dataset.sphereCardView;
     document.documentElement.style.removeProperty("--content-scale");
     document.body.innerHTML = "";
   });
@@ -144,6 +157,35 @@ describe("preferencesPageClient (#90, #109)", () => {
     april.checked = true;
     april.dispatchEvent(new Event("change"));
     expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBeNull();
+  });
+
+  it("toggles Sphere Talent Cards default view and mirrors data-sphere-card-view", () => {
+    cleanup = initPreferencesPage();
+    const full = q<HTMLInputElement>(
+      'input[name="pref-sphere-card-view"][value="full"]',
+    );
+    const compact = q<HTMLInputElement>(
+      'input[name="pref-sphere-card-view"][value="compact"]',
+    );
+
+    expect(full.checked).toBe(true);
+    expect(document.documentElement.dataset.sphereCardView).toBeUndefined();
+
+    compact.checked = true;
+    compact.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBe("compact");
+    expect(document.documentElement.dataset.sphereCardView).toBe("compact");
+
+    full.checked = true;
+    full.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
+    expect(document.documentElement.dataset.sphereCardView).toBeUndefined();
+
+    cleanup();
+    localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
+    cleanup = initPreferencesPage();
+    expect(compact.checked).toBe(true);
+    expect(document.documentElement.dataset.sphereCardView).toBe("compact");
   });
 
   it("steps reading scale within 85..125 bounds and updates --content-scale", () => {
@@ -287,11 +329,13 @@ describe("preferencesPageClient (#90, #109)", () => {
     localStorage.setItem(PREF_KEYS.showAprilFools, "false");
     localStorage.setItem(PREF_KEYS.powerEdition, "original");
     localStorage.setItem(PREF_KEYS.contentScale, "120");
+    localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
     localStorage.setItem("pref:power-third-party", "false");
 
     cleanup = initPreferencesPage();
     expect(q<HTMLElement>("#pref-scale-value").textContent).toBe("120%");
     expect(document.documentElement.dataset.powerEdition).toBe("original");
+    expect(document.documentElement.dataset.sphereCardView).toBe("compact");
 
     q<HTMLButtonElement>("#resetPrefsBtn").click();
 
@@ -300,7 +344,9 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(localStorage.getItem(PREF_KEYS.powerEdition)).toBeNull();
     expect(document.documentElement.dataset.powerEdition).toBe("polished");
     expect(document.documentElement.dataset.drsHidden).toBeUndefined();
+    expect(document.documentElement.dataset.sphereCardView).toBeUndefined();
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
     expect(localStorage.getItem("pref:power-third-party")).toBeNull();
     expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-parchment");
     expect(q<HTMLElement>("#pref-scale-value").textContent).toBe("100%");
@@ -313,6 +359,10 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(q<HTMLInputElement>("#pref-show-april-fools").checked).toBe(true);
     expect(
       q<HTMLInputElement>('input[name="pref-power-edition"][value="polished"]')
+        .checked,
+    ).toBe(true);
+    expect(
+      q<HTMLInputElement>('input[name="pref-sphere-card-view"][value="full"]')
         .checked,
     ).toBe(true);
   });
@@ -339,7 +389,12 @@ describe("preferencesPageClient (#90, #109)", () => {
 
   it("dismisses edition tooltips on Escape when focused and clears on focusin, change, or pointerleave", () => {
     cleanup = initPreferencesPage();
-    const segmented = q<HTMLElement>(".pref-segmented");
+    const cardViewSegmented = q<HTMLElement>(
+      '.pref-segmented[aria-label="Sphere Talent Cards"]',
+    );
+    const segmented = q<HTMLElement>(
+      '.pref-segmented[aria-label="Spheres of Power Edition"]',
+    );
     const polished = q<HTMLInputElement>(
       'input[name="pref-power-edition"][value="polished"]',
     );
@@ -352,11 +407,13 @@ describe("preferencesPageClient (#90, #109)", () => {
     resetBtn.focus();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
+    expect(cardViewSegmented.dataset.tooltipDismissed).toBeUndefined();
 
-    // Pressing Escape while an edition radio is focused dismisses the tooltip.
+    // Pressing Escape while an edition radio is focused dismisses the edition tooltip only.
     polished.focus();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBe("true");
+    expect(cardViewSegmented.dataset.tooltipDismissed).toBeUndefined();
 
     // Moving focus clears the dismissed state.
     ultimate.focus();
