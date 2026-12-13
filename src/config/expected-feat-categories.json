@@ -3135,6 +3135,10 @@
       "sourceDescription": "general-feats.txt#tab:Ultimate"
     },
     {
+      "key": "ultimate-spheres-of-power:power:soul-piercing-gaze",
+      "sourceDescription": "eliciter.txt#tab:Ultimate"
+    },
+    {
       "key": "ultimate-spheres-of-power:power:soulfire",
       "sourceDescription": "general-feats.txt#tab:Ultimate"
     },
@@ -3149,6 +3153,10 @@
     {
       "key": "ultimate-spheres-of-power:power:sphere-virtuoso",
       "sourceDescription": "general-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "ultimate-spheres-of-power:power:synchronicity",
+      "sourceDescription": "eliciter.txt#tab:Ultimate"
     },
     {
       "key": "ultimate-spheres-of-power:power:tenacity",

@@ -1089,8 +1089,20 @@ function settleEvidence(page, pagePaths, context) {
   }
 }
 
+function closeEmptyContainerItems(page) {
+  for (const item of page.items ?? []) {
+    if (!EMPTY_CONTAINER_ITEMS.has(`${page.slug}:${item.id}`)) continue;
+    item.status = "out-of-scope";
+    item.repo_path = null;
+    delete item.matched_path;
+    delete item.evidence;
+    delete item.excluded_status;
+  }
+}
+
 function reconcilePageItems(page, index, context) {
   if (context) resetEvidence(page);
+  closeEmptyContainerItems(page);
   const collectedPaths = new Set(
     (page.repo_paths ?? []).filter((p) =>
       isValidInheritedRecord(index.byRelRepo.get(p), page, null),
@@ -1660,6 +1672,15 @@ function closeExcludedItems(page, excluded = () => true) {
 const POINTER_ITEMS = new Set([
   "alchemy:note-crafting-alchemical-items",
   "metamagic-feats:metamagic-apparatuses",
+]);
+
+/**
+ * Empty structural headings whose child traits each have their own rows.
+ * Closed before matching so evidence never attaches them to one child file.
+ */
+const EMPTY_CONTAINER_ITEMS = new Set([
+  "eliciter:list-of-emotions",
+  "hedgewitch:list-of-paths",
 ]);
 
 /**

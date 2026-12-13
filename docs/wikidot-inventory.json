@@ -16,7 +16,7 @@
     "archive_pages_total": 1864,
     "audited_pages_total": 760,
     "out_of_scope_sibling_prescan_total": 1104,
-    "repo_content_files_total": 17613,
+    "repo_content_files_total": 17615,
     "audit_method": "Deterministic reconciliation of all 1,864 archived Wikidot pages and 20,067 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then a dropped-paragraph check."
   },
   "summary": {
@@ -239,9 +239,9 @@
     "items_total": 20067,
     "items_by_status": {
       "missing": 12,
-      "out-of-scope": 471,
+      "out-of-scope": 473,
       "partial": 29,
-      "ported": 19551,
+      "ported": 19549,
       "unverified": 4
     },
     "items_by_system_status": {
@@ -275,9 +275,9 @@
       },
       "power": {
         "missing": 3,
-        "out-of-scope": 1,
+        "out-of-scope": 3,
         "partial": 21,
-        "ported": 7925,
+        "ported": 7923,
         "unverified": 2
       }
     },
@@ -303,9 +303,9 @@
         "ported": 42
       },
       "class-feature": {
-        "out-of-scope": 102,
+        "out-of-scope": 104,
         "partial": 2,
-        "ported": 774
+        "ported": 772
       },
       "class-trait": {
         "out-of-scope": 5,
@@ -404,7 +404,7 @@
       "might": 2828,
       "neutral": 2,
       "pf1e": 69,
-      "power": 10035
+      "power": 10037
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -75465,6 +75465,7 @@
         "src/content/ultimate-spheres-of-power/power/articles/eliciter-fcbs.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/eliciter/eliciter-fear.md",
         "src/content/spheres-of-power/power/class-traits/eliciter/eliciter-fear.md",
+        "src/content/realmwalkers-handbook/power/class-traits/eliciter/eliciter-futility.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/eliciter/eliciter-grief.md",
         "src/content/spheres-of-power/power/class-traits/eliciter/eliciter-grief.md",
         "src/content/ultimate-spheres-of-power/power/class-features/eliciter/eliciter-hypnotism-su.md",
@@ -75481,7 +75482,6 @@
         "src/content/spheres-of-power/power/class-traits/eliciter/eliciter-liberate.md",
         "src/content/ultimate-spheres-of-power/power/class-features/eliciter/eliciter-link-su.md",
         "src/content/spheres-of-power/power/class-features/eliciter/eliciter-link-su.md",
-        "src/content/ultimate-spheres-of-power/power/class-features/eliciter/eliciter-list-of-emotions.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/eliciter/eliciter-love.md",
         "src/content/spheres-of-power/power/class-traits/eliciter/eliciter-love.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/eliciter/eliciter-loyalty.md",
@@ -75517,7 +75517,7 @@
         "src/content/spheres-of-power-expanded-options/power/feats/general/synchronicity.md",
         "src/content/spheres-of-power/power/feats/general/trance.md"
       ],
-      "notes": "Reconciled against src/content/: 62/62 extracted item(s) ported (0 missing).",
+      "notes": "Reconciled against src/content/: 61/61 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Eliciter",
@@ -75642,8 +75642,8 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/eliciter/eliciter-list-of-emotions.md"
+          "status": "out-of-scope",
+          "repo_path": null
         },
         {
           "name": "Apathy",
@@ -75697,8 +75697,7 @@
           "section": "List of Emotions",
           "source_book": "Realmwalker's Handbook",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/eliciter/eliciter-list-of-emotions.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/realmwalkers-handbook/power/class-traits/eliciter/eliciter-futility.md"
         },
         {
           "name": "Grief",
@@ -95629,13 +95628,14 @@
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-fetish.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-font-of-inspiration.md",
         "src/content/spheres-of-power/power/class-traits/hedgewitch/hedgewitch-font-of-inspiration.md",
+        "src/content/expanded-spheres-cardcasters-gamble/power/class-traits/hedgewitch/hedgewitch-fortune.md",
         "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-grand-secrets.md",
         "src/content/spheres-of-power/power/class-features/hedgewitch/hedgewitch-grand-secrets.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-green-magic.md",
         "src/content/spheres-of-power/power/class-traits/hedgewitch/hedgewitch-green-magic.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-herbology.md",
         "src/content/spheres-of-power/power/class-traits/hedgewitch/hedgewitch-herbology.md",
-        "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-list-of-paths.md",
+        "src/content/spheres-apocrypha-banshees-gasp/power/class-traits/hedgewitch/hedgewitch-lamentation.md",
         "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-magic-talents.md",
         "src/content/spheres-of-power/power/class-features/hedgewitch/hedgewitch-magic-talents.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-magical-skill.md",
@@ -95652,6 +95652,7 @@
         "src/content/spheres-of-power/power/class-features/hedgewitch/hedgewitch-spell-pool.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-spiritualism.md",
         "src/content/spheres-of-power/power/class-traits/hedgewitch/hedgewitch-spiritualism.md",
+        "src/content/arcforge-players-compendium/power/class-traits/hedgewitch/hedgewitch-technomancer.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-tempest-tost.md",
         "src/content/spheres-of-power/power/class-traits/hedgewitch/hedgewitch-tempest-tost.md",
         "src/content/ultimate-spheres-of-power/power/class-traits/hedgewitch/hedgewitch-temporal-traveler.md",
@@ -95665,7 +95666,7 @@
         "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-weapon-and-armor-proficiency.md",
         "src/content/mythic-spheres-3/power/feats/mythic/sphere-focus.md"
       ],
-      "notes": "Reconciled against src/content/: 64/64 extracted item(s) ported (0 missing).",
+      "notes": "Reconciled against src/content/: 63/63 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Hedgewitch",
@@ -95862,8 +95863,8 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Ultimate Spheres of Power",
-          "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-list-of-paths.md"
+          "status": "out-of-scope",
+          "repo_path": null
         },
         {
           "name": "Academia",
@@ -95953,8 +95954,7 @@
           "section": "List of Paths",
           "source_book": "Expanded Spheres: Cardcaster's Gamble",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-list-of-paths.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/expanded-spheres-cardcasters-gamble/power/class-traits/hedgewitch/hedgewitch-fortune.md"
         },
         {
           "name": "Green Magic",
@@ -95981,8 +95981,7 @@
           "section": "List of Paths",
           "source_book": "Spheres Apocrypha: Banshee's Gasp",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-list-of-paths.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/spheres-apocrypha-banshees-gasp/power/class-traits/hedgewitch/hedgewitch-lamentation.md"
         },
         {
           "name": "Magonian",
@@ -96009,8 +96008,7 @@
           "section": "List of Paths",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/class-features/hedgewitch/hedgewitch-list-of-paths.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/power/class-traits/hedgewitch/hedgewitch-technomancer.md"
         },
         {
           "name": "Tempest-Tost",
