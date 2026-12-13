@@ -10,7 +10,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 |---|---:|---:|---:|---:|---:|---:|
 | **All archive pages** | 669 | 40 | 0 | - | 1,155 | **1,864** |
 | **Audited shard pages (760)** | 669 | 40 | 0 | - | 51 | **760** |
-| **Extracted Spheres items** | 19,512 | 47 | 30 | 6 | 472 | **20,067** |
+| **Extracted Spheres items** | 19,513 | 46 | 30 | 6 | 472 | **20,067** |
 
 ### How an Item Gets Its Status
 
@@ -108,7 +108,7 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 |---|---:|---:|---:|---:|---|
 | sphere | 52 | 0 | 52 | 21 | alchemy (2), artifice (3), boxing (1), brute (1), creation (2), dark (3), death (1), divination (1), duelist (1), enhancement (10), faction (1), fate (1), herbalism (3), investigation (1), lancer (1), leadership (2), light (1), mana (1), technomancy (14), vocation (1), warleader-sphere (1) |
 | class | 10 | 3 | 7 | 9 | advisor (1), eliciter (1), fey-adept (1), reaper (1), sentinel (1), soul-weaver (1), striker (1), symbiat (2), technician (1) |
-| feats | 7 | 0 | 7 | 6 | champion-feats (1), chance-feats (1), channeling-feats (1), drawback-feats (1), general-feats (2), squadron-feats (1) |
+| feats | 6 | 0 | 6 | 6 | champion-feats (1), chance-feats (1), channeling-feats (1), drawback-feats (1), general-feats (1), squadron-feats (1) |
 | rules | 5 | 0 | 5 | 1 | divine-talents (5) |
 | archetype | 3 | 0 | 3 | 3 | martial-beast (1), masterwork-chronicler (1), stellar-echo (1) |
 
@@ -241,7 +241,7 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 | **P0: Core Sphere Parity Fixes** | 20 | 38 | `artifice`, `herbalism`, `alchemy`, `boxing`, `brute`, `creation`, +14 more |
 | **P0: Power Class-Feature Collisions & Gaps** | 4 | 5 | `eliciter`, `fey-adept`, `soul-weaver`, `symbiat` |
 | **P1: Might, Guile & Champions Classes & Traits** | 5 | 5 | `reaper`, `advisor`, `sentinel`, `striker`, `technician` |
-| **P1: Partial & Missing Feat Categories** | 6 | 7 | `chance-feats`, `general-feats`, `champion-feats`, `channeling-feats`, `drawback-feats`, `squadron-feats` |
+| **P1: Partial & Missing Feat Categories** | 6 | 6 | `chance-feats`, `general-feats`, `champion-feats`, `channeling-feats`, `drawback-feats`, `squadron-feats` |
 | **P1: Traditions, Oaths, Traits & Virtues** | 0 | 0 | Cleared |
 | **P2: Core Rules & Subsystems** | 1 | 5 | `divine-talents` |
 | **P2: Spheres Class Archetypes** | 0 | 0 | Cleared |
