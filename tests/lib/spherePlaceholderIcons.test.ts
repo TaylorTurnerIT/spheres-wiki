@@ -131,7 +131,7 @@ describe("Game-icons.net placeholder sphere medallions", () => {
     }
   });
 
-  it("attributes Game-icons.net CC BY 3.0 authors in legal.md", () => {
+  it("attributes Game-icons.net and Noun Project CC BY 3.0 authors in legal.md", () => {
     expect(legalSource).toContain("### Icon Attribution");
     for (const credit of [
       "Game-icons.net",
@@ -140,6 +140,8 @@ describe("Game-icons.net placeholder sphere medallions", () => {
       "Lorc",
       "Skoll",
       "Sparker",
+      "Guvnor Co.",
+      "https://thenounproject.com/icon/crossed-axes-240658/",
     ]) {
       expect(legalSource).toContain(credit);
     }
