@@ -32,10 +32,16 @@ import {
 } from "@/lib/themeSwitch";
 import type { ThemePolarity } from "@/lib/themeSynth";
 
+const DEBOUNCE_MS = 120;
+const UNSOLVABLE_WARNING =
+  "No accent colors meet the contrast target on these surfaces. Change the surfaces or select AA.";
+
 interface Builder {
   root: HTMLElement;
   draft: BuilderDraft;
   signal: AbortSignal;
+  sliderTimer: ReturnType<typeof setTimeout> | null;
+  scorecardTimer: ReturnType<typeof setTimeout> | null;
 }
 
 const SLIDER_FORMAT: Record<SliderKey, (value: number) => string> = {
@@ -149,7 +155,32 @@ function renderSavedState(builder: Builder): void {
   if (remove) remove.disabled = !readSavedCustomTheme();
 }
 
+function clearTimer(
+  builder: Builder,
+  key: "sliderTimer" | "scorecardTimer",
+): void {
+  const timer = builder[key];
+  if (timer !== null) {
+    clearTimeout(timer);
+    builder[key] = null;
+  }
+}
+
+function clearTimers(builder: Builder): void {
+  clearTimer(builder, "sliderTimer");
+  clearTimer(builder, "scorecardTimer");
+}
+
+function clearWarnStatus(builder: Builder): void {
+  const status = find<HTMLElement>(builder, "[data-tb-status]");
+  if (status?.dataset.tone === "warn") {
+    status.textContent = "";
+    delete status.dataset.tone;
+  }
+}
+
 function loadDraft(builder: Builder, draft: BuilderDraft): void {
+  clearTimers(builder);
   builder.draft = draft;
   renderControls(builder);
   renderPalette(builder);
@@ -160,17 +191,56 @@ function runSolver(
   solve: () => BuilderDraft,
   success: string,
 ): void {
+  clearTimers(builder);
   try {
     loadDraft(builder, solve());
     setStatus(builder, success);
   } catch {
     renderControls(builder);
-    setStatus(
-      builder,
-      "No accent colors meet the contrast target on these surfaces. Change the surfaces or select AA.",
-      "warn",
-    );
+    renderScorecard(builder);
+    setStatus(builder, UNSOLVABLE_WARNING, "warn");
   }
+}
+
+function runLiveSynthesis(builder: Builder): void {
+  clearTimer(builder, "sliderTimer");
+  try {
+    const next = synthesizeDraft(builder.draft);
+    clearTimer(builder, "scorecardTimer");
+    builder.draft = next;
+    renderPalette(builder);
+    clearWarnStatus(builder);
+  } catch {
+    renderScorecard(builder);
+    setStatus(builder, UNSOLVABLE_WARNING, "warn");
+  }
+}
+
+function scheduleSliderSynthesis(builder: Builder): void {
+  clearTimer(builder, "sliderTimer");
+  builder.sliderTimer = setTimeout(() => {
+    builder.sliderTimer = null;
+    runLiveSynthesis(builder);
+  }, DEBOUNCE_MS);
+}
+
+function flushSliderSynthesis(builder: Builder): void {
+  if (builder.sliderTimer === null) return;
+  runLiveSynthesis(builder);
+}
+
+function scheduleScorecard(builder: Builder): void {
+  clearTimer(builder, "scorecardTimer");
+  builder.scorecardTimer = setTimeout(() => {
+    builder.scorecardTimer = null;
+    renderScorecard(builder);
+  }, DEBOUNCE_MS);
+}
+
+function flushScorecard(builder: Builder): void {
+  if (builder.scorecardTimer === null) return;
+  clearTimer(builder, "scorecardTimer");
+  renderScorecard(builder);
 }
 
 function announceSavedChange(builder: Builder): void {
@@ -179,6 +249,7 @@ function announceSavedChange(builder: Builder): void {
 }
 
 function applyDraft(builder: Builder): void {
+  flushSliderSynthesis(builder);
   const record = draftToRecord(builder.draft);
   if (!saveCustomTheme(record)) {
     setStatus(
@@ -202,6 +273,7 @@ function deleteSaved(builder: Builder): void {
 }
 
 async function copyCss(builder: Builder): Promise<void> {
+  flushSliderSynthesis(builder);
   try {
     await navigator.clipboard.writeText(draftCss(builder.draft));
     setStatus(builder, "CSS copied to the clipboard.");
@@ -215,6 +287,7 @@ async function copyCss(builder: Builder): Promise<void> {
 }
 
 function exportJson(builder: Builder): void {
+  flushSliderSynthesis(builder);
   const record = parseCustomTheme(draftToRecord(builder.draft));
   if (!record) return;
   const href = URL.createObjectURL(
@@ -271,6 +344,7 @@ const ACTIONS: Record<string, (builder: Builder) => void> = {
 };
 
 function editColor(builder: Builder, input: HTMLInputElement): void {
+  clearTimer(builder, "sliderTimer");
   const key = (input.dataset.tbColor ?? input.dataset.tbHex) as ThemeTokenKey;
   const next = setDraftToken(builder.draft, key, input.value);
   if (!next) {
@@ -279,13 +353,16 @@ function editColor(builder: Builder, input: HTMLInputElement): void {
   }
   input.removeAttribute("aria-invalid");
   builder.draft = next;
-  renderPalette(builder, input);
+  renderColorFields(builder, input);
+  renderPreview(builder);
+  scheduleScorecard(builder);
 }
 
 function editSlider(builder: Builder, input: HTMLInputElement): void {
   const key = input.dataset.tbSlider as SliderKey;
   builder.draft.spec = { ...builder.draft.spec, [key]: Number(input.value) };
   renderReadout(builder, key);
+  scheduleSliderSynthesis(builder);
 }
 
 function handleInput(builder: Builder, input: HTMLInputElement): void {
@@ -322,15 +399,28 @@ const CHANGE_HANDLERS: readonly [
   [
     'input[name="tb-contrast"]',
     (builder, input) => {
+      const minContrast = Number(input.value);
       builder.draft.spec = {
         ...builder.draft.spec,
-        minContrast: Number(input.value),
+        minContrast,
       };
-      renderScorecard(builder);
+      runSolver(
+        builder,
+        () => harmonizeDraft(builder.draft),
+        `Updated accents for ${minContrast >= 7 ? "AAA 7.0:1" : "AA 4.5:1"} contrast.`,
+      );
     },
   ],
-  // Restore the last valid value when a hex field is left incomplete.
-  ["[data-tb-hex]", (builder) => renderColorFields(builder)],
+  ["[data-tb-slider]", (builder) => flushSliderSynthesis(builder)],
+  ["[data-tb-color]", (builder) => flushScorecard(builder)],
+  // Restore the last valid value when a hex field is left incomplete, and flush scorecard.
+  [
+    "[data-tb-hex]",
+    (builder) => {
+      renderColorFields(builder);
+      flushScorecard(builder);
+    },
+  ],
   ["[data-tb-import]", (builder, input) => void importJson(builder, input)],
 ];
 
@@ -382,6 +472,8 @@ export function initThemeBuilder(): () => void {
     root,
     draft: saved ? draftFromRecord(saved) : draftFromPreset(activeId),
     signal: controller.signal,
+    sliderTimer: null,
+    scorecardTimer: null,
   };
   const preset = find<HTMLSelectElement>(builder, "[data-tb-preset]");
   if (preset) preset.value = saved ? "" : activeId;
@@ -390,7 +482,10 @@ export function initThemeBuilder(): () => void {
   loadDraft(builder, builder.draft);
   renderSavedState(builder);
 
-  cleanupThemeBuilder = () => controller.abort();
+  cleanupThemeBuilder = () => {
+    clearTimers(builder);
+    controller.abort();
+  };
   return cleanupThemeBuilder;
 }
 
