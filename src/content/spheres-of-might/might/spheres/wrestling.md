@@ -17,7 +17,7 @@ sectionDefinitions:
 
 ---
 
-Practitioners of the Wrestling sphere are unarmed fighters who deal additional damage with their unarmed strikes and specialize in grappling and throwing their opponents. **Associated Feat:** Improved Unarmed Strike.
+Training in the Wrestling sphere teaches a practitioner how to quickly drop their opponents to the ground, regardless of their size, twisting foes up and slamming them into the ground with incredible force. Wrestling practitioners are unarmed fighters who deal additional damage with their unarmed strikes as described in the unarmed strike practitioner table. **Associated Feat:** Improved Unarmed Strike.
 
 All practitioners of the Wrestling sphere gain the following ability:
 
@@ -29,7 +29,7 @@ Practitioners who train in certain spheres focused on unarmed combat, such as Bo
 
 ### Practitioner Unarmed Damage
 
-| Level | Damage (Small) | Damage (Medium) | Damage (Large) |
+| Level | Damage (Small Practitioner) | Damage (Medium Practitioner) | Damage (Large Practitioner) |
 |---|---|---|---|
 | 1-3 talents | 1d3 | 1d4 | 1d6 |
 | 4-7 talents | 1d4 | 1d6 | 1d8 |
