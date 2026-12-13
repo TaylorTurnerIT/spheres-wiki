@@ -46,6 +46,6 @@ You gain 5 ranks in the Ride skill, plus 5 ranks per talent spent in the Beastma
 
 Talents with the (ride) tag grant new ways to interact with your mount. Talents with the (ride) tag substitute your ranks in Ride for your base attack bonus when determining the saving throw DC of those talents (10 + 1/2 your ranks in Ride + your practitioner modifier) unless otherwise stated.
 
-When you gain this package, you gain the following ability:
+Additionally, you gain the following ability:
 
 [Defensive Rider]

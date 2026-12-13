@@ -30,7 +30,7 @@ In addition, choose one of the following packages:
 
 [Poison]
 
-You cannot gain a (formulae) talent unless you possess the Formulae package, nor a (toxin) talent unless you possess the Poison package.
+You cannot gain a (formulae) talent unless you possess the (formulae) package, nor a (toxin) talent unless you possess the (poison) package.
 
 ### Mutagen Talents
 
@@ -42,4 +42,4 @@ A mutagen can be delivered as any other toxin, although an inhaled mutagen only 
 
 ## Note: Crafting Alchemical Items
 
-The Inventor's Handbook 2 introduced new feats for crafting alchemical items and formulae. These are not part of the 'core' Spheres of Might rules, but if your table wants to use them, you can find the relevant feats on the [Tech sphere](@might:sphere:tech).
+The Inventor's Handbook 2 introduced new feats for crafting alchemical items and formulae. These are not part of the 'core' Spheres of Might rules, but if your table wants to use them, you can find the relevant feats on the [Tech](@might:sphere:tech) page.
