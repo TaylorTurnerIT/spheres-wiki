@@ -19,6 +19,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-12",
+    title: "Archetype Selector and Prerequisite Link Fixes",
+    summary:
+      'The archetype selector on class pages now applies every feature of an archetype, and keeps a base feature that the archetype replaces at certain levels only. The progression table and page outline now follow each selection (#191). Prerequisite lists written as "A, B, or C" now link every talent.',
+    links: [
+      { label: "Archetypes Index", href: "/archetypes/" },
+      { label: "Tech Sphere", href: "/might/tech/" },
+    ],
+  },
+  {
     date: "2026-12-06",
     title: "Sphere & Index Page Cleanup and Data-Driven Metadata Refactor",
     bannerText:
