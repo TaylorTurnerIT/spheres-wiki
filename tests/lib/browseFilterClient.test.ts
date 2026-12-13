@@ -1107,4 +1107,51 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
         ?.hidden,
     ).toBe(false);
   });
+
+  it("clears the loading empty message when the tail fetch fails instead of staying stuck", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ cap: 1, total: 1, labels: {}, tail: [] }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const status = document.querySelector<HTMLElement>(
+      "[data-browse-tail-status]",
+    ) as HTMLElement;
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "nomatch";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    await flush();
+
+    const empty = document.getElementById("feats-empty") as HTMLElement;
+    const emptyMsg = empty.querySelector(".browse-empty-msg") as HTMLElement;
+    expect(empty.hidden).toBe(false);
+    expect(emptyMsg.textContent).toBe(
+      "No feats match your search and filters.",
+    );
+    expect(status.dataset.state).toBe("error");
+
+    // Subsequent filter edits do not re-stick on loading or spam failed fetches.
+    search.value = "stillnomatch";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(emptyMsg.textContent).toBe(
+      "No feats match your search and filters.",
+    );
+
+    // Clicking the error status retries cleanly.
+    status.click();
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(status.dataset.state).toBe("done");
+  });
 });

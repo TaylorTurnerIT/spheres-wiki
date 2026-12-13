@@ -118,7 +118,8 @@ describe("archetypeBrowse", () => {
     expect(rows[0]).toMatchObject({
       system: "power",
       category: "incanter",
-      categoryLabel: "incanter-sop",
+      categoryLabel: "Incanter",
+      metaBadges: ["Incanter", "Sphere Class"],
       detail: "Core Book",
       summary: "Specializes in arcane magic.",
     });
@@ -142,7 +143,7 @@ describe("archetypeBrowse", () => {
     ]);
     expect(archetypeClassOptions(rows)).toEqual([
       { value: "fighter", text: "Fighter" },
-      { value: "incanter", text: "incanter-sop" },
+      { value: "incanter", text: "Incanter" },
     ]);
 
     const searchText = buildArchetypeSearchText(maps, collEntriesMap);

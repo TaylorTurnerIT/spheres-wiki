@@ -30,6 +30,7 @@ import {
   browseSearchText,
 } from "@/lib/browseRow";
 import { compactProvenance } from "@/lib/contentPreferences";
+import { systemCssKey } from "@/lib/systems";
 import type { BookMeta, TagEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
@@ -65,7 +66,7 @@ const EM_DASH = "—";
 type PreparedRow = {
   row: BrowseTableRow;
   detail: string;
-  systemLinks: Array<{ route: string; label: string }>;
+  systemLinks: Array<{ route: string; label: string; cssKey: string }>;
   metaBadges: string[];
   dataName: string;
   dataSearch: string;
@@ -84,6 +85,7 @@ function prepareRow(row: BrowseTableRow): PreparedRow {
     systemLinks: rowSystems.map((sys) => ({
       route: url(SYSTEMS[sys]?.route || "/"),
       label: SYSTEMS[sys]?.shortLabel ?? sys,
+      cssKey: systemCssKey(sys),
     })),
     metaBadges: row.metaBadges ?? [],
     dataName: row.name.toLowerCase(),
@@ -181,7 +183,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
               <span class="browse-cell-label">{secondColumnLabel}</span>
               <span class="browse-tag-list">
                 {item.systemLinks.map((sys) => (
-                  <a href={sys.route} class="tag-wrapper talent-tag">
+                  <a href={sys.route} class:list={["tag-wrapper", "talent-tag", sys.cssKey]}>
                     {sys.label}
                   </a>
                 ))}
