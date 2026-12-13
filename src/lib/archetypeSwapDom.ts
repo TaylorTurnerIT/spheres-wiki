@@ -5,6 +5,7 @@
  */
 import {
   minLevel,
+  partlyReplaced,
   planArchetypeSwap,
   type SwapAlteration,
   type SwapCard,
@@ -381,8 +382,14 @@ function applyOutline(
   }
   for (const id of plan.hidden) outline.item(id)?.remove();
   addOutlineEntries(root, outline, blank, plan.cards);
+  markAlteredItems(outline, plan);
+}
+
+/** A replaced entry gets no mark. It is still on the page if only some levels are replaced. */
+function markAlteredItems(outline: Outline, plan: Plan): void {
   for (const id of plan.altered.keys()) {
-    const item = plan.replaced.has(id) ? null : outline.item(id);
+    const gone = plan.replaced.has(id) && !plan.kept.has(id);
+    const item = gone ? null : outline.item(id);
     if (item) outline.markAltered(item);
   }
 }
@@ -425,7 +432,11 @@ export function applyArchetypeSwap(
     archetype: archetypeName,
     base: (id) => baseNames.get(id) ?? id,
   };
-  const plan = planArchetypeSwap(new Set(baseNames.keys()), features);
+  const plan = planArchetypeSwap(
+    new Set(baseNames.keys()),
+    features,
+    partlyReplaced(features, baseNames),
+  );
   const list = root.querySelector<HTMLElement>(".toc-list");
   const body = root.querySelector<HTMLElement>(".sphere-mobile-toc-body");
   const outlines = [

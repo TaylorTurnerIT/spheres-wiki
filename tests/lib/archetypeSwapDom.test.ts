@@ -222,6 +222,28 @@ describe("applyArchetypeSwap", () => {
     expect(special()).toEqual(["Blade", "Ruse", "Blade", "Hide, Ruse"]);
   });
 
+  it("keeps a base feature that is replaced at named levels only", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("luck", "Luck", {
+          level: 2,
+          replaces: ["trick"],
+          html: "<p>This replaces the trick gained at 4th level.</p>",
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(visibleCards()).toEqual(["bond-su", "trick", "luck", "training"]);
+    expect(special()).toEqual([
+      "Bond (Su)",
+      "Trick",
+      "Training",
+      "Bond +2 (acid, cold), Luck",
+    ]);
+  });
+
   it("hides the other base features that one feature replaces", () => {
     applyArchetypeSwap(
       document,

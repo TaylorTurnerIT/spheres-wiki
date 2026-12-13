@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import {
+  boundLevels,
   describeConflict,
   findArchetypeConflict,
   isArchetypeCompatible,
@@ -301,5 +302,54 @@ describe("archetypes of real class pages", () => {
       });
     });
     expect(missing).toEqual([]);
+  });
+});
+
+describe("boundLevels", () => {
+  it.each([
+    ["Bonus Feat", "This replaces the bonus feat gained at 8th level.", [8]],
+    [
+      "Bonus Feats",
+      "This replaces the bonus feats gained by the raveler at 5th, 11th, and 17th levels.",
+      [5, 11, 17],
+    ],
+    [
+      "Material Imposition",
+      "This replaces the scholar’s knack gained at 2nd level and the material imposition gained at 3rd level.",
+      [3],
+    ],
+    [
+      "Tension Boost",
+      "This ability replaces the 2nd level tension boost and uncanny dodge.",
+      [2],
+    ],
+    [
+      "Uncanny Dodge (Ex)",
+      "This ability replaces the 2nd level tension boost and uncanny dodge.",
+      [],
+    ],
+    [
+      "Prowess",
+      "This replaces the prowess normally gained at 2nd level; she gains her first prowess at 5th level.",
+      [2],
+    ],
+    [
+      "Mystic Combat (Su)",
+      "This replaces the mystic combat ability gained at 2nd level.",
+      [2],
+    ],
+    [
+      "Combat Feat",
+      "This replaces the mystic combat at 2nd level, and the bonus combat feats at 4th and 8th levels.",
+      [4, 8],
+    ],
+    [
+      "Metaweaving",
+      "This replaces the raveler's metaweaving class feature and their bonus feat gained at 5th level.",
+      [],
+    ],
+    ["Dragon Bond (Su)", "This ability replaces dragon bond.", []],
+  ])("reads the levels of %s", (baseName, rules, levels) => {
+    expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);
   });
 });

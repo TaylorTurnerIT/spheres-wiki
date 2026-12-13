@@ -4,6 +4,7 @@
  * such as "Channel energy 2d6".
  */
 import {
+  boundLevels,
   pickReplacers,
   type SwapFeature,
   type SwapPlan,
@@ -130,6 +131,18 @@ function alteredEntry(
   return fragment;
 }
 
+/** The replacers that take this base feature at this level. */
+function replacersAt<F extends RulesFeature>(
+  replacers: readonly F[],
+  level: number,
+  baseName: string,
+): F[] {
+  return replacers.filter((f) => {
+    const bound = boundLevels(f.html, baseName);
+    return bound.length === 0 || bound.includes(level);
+  });
+}
+
 function swapCell<F extends RulesFeature>(
   cell: Element,
   level: number,
@@ -145,8 +158,12 @@ function swapCell<F extends RulesFeature>(
 
   const listed = new Set<string>();
   const nodes = entries.flatMap(({ baseId = "", node }) => {
-    const replacers = plan.replaced.get(baseId);
-    if (!replacers) {
+    const replacers = replacersAt(
+      plan.replaced.get(baseId) ?? [],
+      level,
+      baseNames.get(baseId) ?? baseId,
+    );
+    if (replacers.length === 0) {
       const alterers = plan.altered.get(baseId);
       return [alterers ? alteredEntry(node, alterers, names) : node];
     }

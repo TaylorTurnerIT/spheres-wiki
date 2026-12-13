@@ -50,6 +50,8 @@ export interface SwapPlan<F extends SwapFeature> {
   /** Replaced base cards that no feature takes over */
   hidden: string[];
   alterations: SwapAlteration<F>[];
+  /** Base feature ids that are replaced at some levels only, so their card stays */
+  kept: ReadonlySet<string>;
 }
 
 type Touch = "replace" | "alter" | "override";
@@ -204,11 +206,53 @@ function needsCard(
   return !feature.alters.some((id) => baseIds.has(id));
 }
 
+const ORDINALS = String.raw`\d+(?:st|nd|rd|th)(?:(?:,? (?:and|or)|,) \d+(?:st|nd|rd|th))*`;
+
+const plainText = (text: string) =>
+  text
+    .replace(/<[^>]*>/g, " ")
+    .replaceAll("’", "'")
+    .replace(/\s+/g, " ");
+
+/**
+ * The levels of `baseName` that a feature's rules say it replaces, such as
+ * "replaces the bonus feat gained at 8th level". Empty means the whole feature.
+ */
+export function boundLevels(html: string, baseName: string): number[] {
+  const name = plainText(baseName)
+    .replace(/ ?\((?:ex|su|sp)\)$/i, "")
+    .replace(/s$/i, "")
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const patterns = [
+    `\\breplaces\\b[^.;]*?\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at (${ORDINALS}) levels?`,
+    `\\breplaces\\b[^.;]*?\\b(\\d+(?:st|nd|rd|th))[- ]level ${name}`,
+  ];
+  const text = plainText(html);
+  return patterns
+    .flatMap((pattern) => Array.from(text.matchAll(new RegExp(pattern, "gi"))))
+    .flatMap((match) => match[1].match(/\d+/g) ?? [])
+    .map(Number);
+}
+
+/** The base features that every replacer takes at named levels only. */
+export function partlyReplaced(
+  features: readonly (SwapFeature & { html: string })[],
+  baseNames: ReadonlyMap<string, string>,
+): Set<string> {
+  const isPartial = ([id, name]: [string, string]) => {
+    const replacers = features.filter((f) => f.replaces.includes(id));
+    if (replacers.length === 0) return false;
+    return replacers.every((f) => boundLevels(f.html, name).length > 0);
+  };
+  return new Set([...baseNames].filter(isPartial).map(([id]) => id));
+}
+
 function planCards<F extends SwapFeature>(
   features: readonly F[],
   baseIds: ReadonlySet<string>,
+  kept: ReadonlySet<string>,
 ): SwapCard<F>[] {
-  const taken = new Set<string>();
+  const taken = new Set<string>(kept);
   return features
     .filter((feature) => needsCard(feature, baseIds))
     .map((feature) => {
@@ -224,11 +268,15 @@ function alterationsOf<F extends SwapFeature>(
   feature: F,
   baseIds: ReadonlySet<string>,
   replaced: Map<string, F[]>,
+  kept: ReadonlySet<string>,
 ): SwapAlteration<F>[] {
   const hosts = new Set<string>([feature.featureId]);
   const alterations: SwapAlteration<F>[] = [];
   for (const targetId of feature.alters.filter((id) => baseIds.has(id))) {
-    const hostId = replaced.get(targetId)?.[0].featureId ?? targetId;
+    const replacer = kept.has(targetId)
+      ? undefined
+      : replaced.get(targetId)?.[0];
+    const hostId = replacer?.featureId ?? targetId;
     if (hosts.has(hostId)) continue;
     hosts.add(hostId);
     alterations.push({
@@ -245,18 +293,24 @@ function alterationsOf<F extends SwapFeature>(
 export function planArchetypeSwap<F extends SwapFeature>(
   baseIds: ReadonlySet<string>,
   features: readonly F[],
+  kept: ReadonlySet<string> = new Set(),
 ): SwapPlan<F> {
   const ordered = [...features].sort(
     (a, b) => minLevel(a.level) - minLevel(b.level),
   );
   const replaced = groupByBase(ordered, baseIds, (f) => f.replaces);
-  const cards = planCards(ordered, baseIds);
+  const cards = planCards(ordered, baseIds, kept);
   const slots = new Set(cards.map((card) => card.slot));
   return {
     replaced,
     altered: groupByBase(ordered, baseIds, (f) => f.alters),
     cards,
-    hidden: [...replaced.keys()].filter((id) => !slots.has(id)),
-    alterations: ordered.flatMap((f) => alterationsOf(f, baseIds, replaced)),
+    hidden: [...replaced.keys()].filter(
+      (id) => !slots.has(id) && !kept.has(id),
+    ),
+    alterations: ordered.flatMap((f) =>
+      alterationsOf(f, baseIds, replaced, kept),
+    ),
+    kept,
   };
 }
