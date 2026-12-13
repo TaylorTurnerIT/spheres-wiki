@@ -58,14 +58,24 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
 })}
 
 <script>
+import {
+  describeConflict,
+  findArchetypeConflict,
+  isArchetypeCompatible,
+} from '@/lib/archetypeSwap';
+import {
+  applyArchetypeSwap,
+  type RenderedSwapFeature,
+  snapshotClassPage,
+} from '@/lib/archetypeSwapDom';
 import { CLASS_FEATURES_RESET_EVENT } from '@/lib/classPageClient';
 import {
   type ContentPreferences,
   isEntryVisibleForPreferences,
   readPreferences,
 } from '@/lib/contentPreferences';
+import { TOC_REFRESH_EVENT } from '@/lib/tocEngine';
 import { createTomSelect } from '@/lib/tomSelectInit';
-import { ordinal } from '@/lib/levelLabel';
 
 interface SnapshotArchetypeOption {
   value: string;
@@ -172,49 +182,78 @@ document.addEventListener('astro:before-swap', () => {
   cleanupArchetypePage = () => {};
 });
 
-function replaceInTextNodes(
-  root: HTMLElement,
-  regex: RegExp,
-  makeNode: (match: string) => Node,
-): void {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-  const nodes: Text[] = [];
-  let n: Node | null;
-  while ((n = walker.nextNode())) nodes.push(n as Text);
-
-  for (const textNode of nodes) {
-    const text = textNode.textContent ?? '';
-    regex.lastIndex = 0;
-    if (!regex.test(text)) continue;
-
-    const frag = document.createDocumentFragment();
-    let last = 0;
-    regex.lastIndex = 0;
-    let m: RegExpExecArray | null;
-    while ((m = regex.exec(text))) {
-      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
-      frag.appendChild(makeNode(m[0]));
-      last = m.index + m[0].length;
-    }
-    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
-    textNode.replaceWith(frag);
-    regex.lastIndex = 0;
-  }
+function readTemplateFeature(t: HTMLTemplateElement): RenderedSwapFeature {
+  const body = t.content.querySelector('.archetype-feature-rendered-content');
+  return {
+    featureId: t.dataset.featureId!,
+    name: t.dataset.name!,
+    archetypeId: t.dataset.archetypeId!,
+    level: JSON.parse(t.dataset.level!),
+    replaces: JSON.parse(t.dataset.replaces!),
+    alters: JSON.parse(t.dataset.alters!),
+    mutuallyExclusive: JSON.parse(t.dataset.mutuallyExclusive!),
+    classOverrides: JSON.parse(t.dataset.classOverrides!),
+    html: body?.innerHTML ?? '',
+  };
 }
 
-/** Point mobile outline links at the features that replaced their targets. */
-function relinkMobileOutline(
-  outline: HTMLElement | null,
-  features: Array<{ featureId: string; name: string; replaces: string[] }>,
-): void {
-  for (const feature of features) {
-    for (const baseId of feature.replaces) {
-      const link = outline?.querySelector<HTMLAnchorElement>(`a[href="#${baseId}"]`);
-      if (!link) continue;
-      link.textContent = feature.name;
-      link.setAttribute('href', `#${feature.featureId}`);
+function showWarning(banner: HTMLElement | null, message: string): void {
+  if (!banner) return;
+  banner.style.display = message ? 'block' : 'none';
+  banner.innerHTML = message
+    ? '<strong class="warning-label">Archetype conflict</strong><span class="warning-text"></span>'
+    : '';
+  const text = banner.querySelector('.warning-text');
+  if (text) text.textContent = message;
+}
+
+/**
+ * Returns the function that shows a selection on the class page: restore the
+ * server markup, then either report a conflict or apply the features.
+ */
+function createSwapper(
+  optionName: (id: string) => string,
+): {
+  features: RenderedSwapFeature[];
+  update: (selectedIds: string[]) => void;
+} {
+  const banner = document.querySelector<HTMLElement>('.archetype-warning-banner');
+  const features = Array.from(
+    document.querySelectorAll<HTMLTemplateElement>('.archetype-feature-template'),
+    readTemplateFeature,
+  );
+  const baseNames = new Map(
+    Array.from(
+      document.querySelectorAll<HTMLElement>('.class-feature'),
+      (card) => [card.id, card.dataset.name ?? card.id],
+    ),
+  );
+  const restore = snapshotClassPage(document);
+
+  function show(selectedIds: string[]): void {
+    restore();
+    // The restore created new trait catalog elements; they need listeners.
+    document.dispatchEvent(new CustomEvent(CLASS_FEATURES_RESET_EVENT));
+    const active = features.filter((f) => selectedIds.includes(f.archetypeId));
+    const conflict = findArchetypeConflict(active);
+    showWarning(
+      banner,
+      conflict
+        ? describeConflict(conflict, optionName, (id) => baseNames.get(id) ?? id)
+        : '',
+    );
+    if (!conflict && active.length > 0) {
+      applyArchetypeSwap(document, active, optionName);
     }
   }
+
+  function update(selectedIds: string[]): void {
+    show(selectedIds);
+    // The outlines have new entries and targets; the scroll-spy rebinds.
+    document.dispatchEvent(new CustomEvent(TOC_REFRESH_EVENT));
+  }
+
+  return { features, update };
 }
 
 document.addEventListener('astro:page-load', () => {
@@ -229,412 +268,12 @@ document.addEventListener('astro:page-load', () => {
     }
   };
 
-  // ──── DYNAMIC ARCHETYPE SWAPPER ─────────────────────────────────────────
-  const warningBanner = document.querySelector<HTMLElement>('.archetype-warning-banner');
-  const table = document.querySelector<HTMLElement>('.class-progression-table');
-  const tocGroupContainer = document.querySelector<HTMLElement>('.toc-list');
   const selectEl = document.getElementById('archetype-select') as HTMLSelectElement | null;
   const allOptions = selectEl ? snapshotSelectOptions(selectEl) : [];
   const optionNameById = new Map(allOptions.map((opt) => [opt.value, opt.name]));
-  const mobileOutline = document.querySelector<HTMLElement>('.sphere-mobile-toc-body');
-  const originalOutlineHtml = mobileOutline?.innerHTML ?? '';
-
-  let specialColIdx = 5;
-  if (table) {
-    const headerCells = table.querySelectorAll('thead th');
-    for (let i = 0; i < headerCells.length; i++) {
-      if (/special/i.test(headerCells[i].textContent || '')) {
-        specialColIdx = i;
-        break;
-      }
-    }
-  }
-
-  const baseCards = Array.from(document.querySelectorAll<HTMLElement>('.class-feature:not(.dynamic-archetype-feature)'));
-  baseCards.forEach(card => {
-    if (!card.dataset.originalHtml) {
-      card.dataset.originalHtml = card.innerHTML;
-      card.dataset.originalDisplay = card.style.display || '';
-      card.dataset.originalId = card.id;
-    }
-  });
-
-  if (table && !table.dataset.originalHtml) {
-    table.dataset.originalHtml = table.innerHTML;
-  }
-
-  if (tocGroupContainer && !tocGroupContainer.dataset.originalHtml) {
-    tocGroupContainer.dataset.originalHtml = tocGroupContainer.innerHTML;
-  }
-
-  const templates = Array.from(document.querySelectorAll<HTMLTemplateElement>('.archetype-feature-template')).map(t => {
-    const contentEl = t.content ? t.content.querySelector('.archetype-feature-rendered-content') : t.querySelector('.archetype-feature-rendered-content');
-    return {
-      featureId: t.dataset.featureId!,
-      name: t.dataset.name!,
-      archetypeId: t.dataset.archetypeId!,
-      level: JSON.parse(t.dataset.level!),
-      replaces: JSON.parse(t.dataset.replaces!) as string[],
-      alters: JSON.parse(t.dataset.alters!) as string[],
-      mutuallyExclusive: JSON.parse(t.dataset.mutuallyExclusive!),
-      classOverrides: JSON.parse(t.dataset.classOverrides || '{}') as Record<string, string>,
-      html: contentEl ? contentEl.innerHTML : t.innerHTML
-    };
-  });
-
-  // ── Compatibility engine (T-006) ─────────────────────────────────────────
-
-  function isCompatible(candidateArcId: string, selectedArcIds: string[]): boolean {
-    if (selectedArcIds.length === 0) return true;
-
-    const candidateFeatures = templates.filter(f => f.archetypeId === candidateArcId);
-
-    for (const selectedArcId of selectedArcIds) {
-      if (selectedArcId === candidateArcId) continue;
-      const selectedFeatures = templates.filter(f => f.archetypeId === selectedArcId);
-
-      for (const cf of candidateFeatures) {
-        for (const sf of selectedFeatures) {
-          const replacedIntersection = cf.replaces.filter(r => sf.replaces.includes(r));
-          if (replacedIntersection.length > 0) {
-            if (cf.mutuallyExclusive || sf.mutuallyExclusive) return false;
-          }
-
-          const alterReplaceIntersection1 = cf.replaces.filter(r => sf.alters.includes(r));
-          if (alterReplaceIntersection1.length > 0) {
-            if (cf.mutuallyExclusive || sf.mutuallyExclusive) return false;
-          }
-
-          const alterReplaceIntersection2 = cf.alters.filter(a => sf.replaces.includes(a));
-          if (alterReplaceIntersection2.length > 0) {
-            if (cf.mutuallyExclusive || sf.mutuallyExclusive) return false;
-          }
-
-          const altersIntersection = cf.alters.filter(a => sf.alters.includes(a));
-          if (altersIntersection.length > 0) {
-            if (cf.mutuallyExclusive || sf.mutuallyExclusive) return false;
-          }
-        }
-      }
-    }
-    return true;
-  }
-
-  // ── Full update flow (T-007) ──────────────────────────────────────────────
-
-  function updateArchetypes(selectedArcIds: string[]) {
-    // 1. Reset all base cards
-    baseCards.forEach(card => {
-      card.innerHTML = card.dataset.originalHtml!;
-      card.style.display = card.dataset.originalDisplay!;
-      card.id = card.dataset.originalId!;
-      card.className = 'class-feature' + (card.dataset.originalHtml!.includes('trait-catalog-toggle') ? ' class-feature--container' : '');
-    });
-    // The reset created new trait catalog elements; they need listeners.
-    document.dispatchEvent(new CustomEvent(CLASS_FEATURES_RESET_EVENT));
-
-    // 2. Reset class-info overrides
-    document.querySelectorAll('[id^="class-val-"]').forEach(el => {
-      const htmlEl = el as HTMLElement;
-      if (htmlEl.dataset.originalHtml === undefined) {
-        htmlEl.dataset.originalHtml = htmlEl.innerHTML;
-      }
-      htmlEl.innerHTML = htmlEl.dataset.originalHtml;
-    });
-
-    // 3. Remove dynamically-inserted archetype features
-    document.querySelectorAll('.dynamic-archetype-feature').forEach(c => c.remove());
-
-    // 4. Reset table
-    if (table) table.innerHTML = table.dataset.originalHtml!;
-
-    // 5. Reset ToC
-    if (tocGroupContainer) tocGroupContainer.innerHTML = tocGroupContainer.dataset.originalHtml!;
-    if (mobileOutline) mobileOutline.innerHTML = originalOutlineHtml;
-
-    // 6. Reset warning banner
-    if (warningBanner) {
-      warningBanner.style.display = 'none';
-      warningBanner.innerHTML = '';
-    }
-
-    if (selectedArcIds.length === 0) return;
-
-    // 7. Filter active features
-    const activeFeatures = templates.filter(f => selectedArcIds.includes(f.archetypeId));
-
-    // 8. Build conflict maps
-    const replacedBy: Record<string, Array<{ af: typeof templates[0], arcName: string }>> = {};
-    const alteredBy: Record<string, Array<{ af: typeof templates[0], arcName: string }>> = {};
-    const overridesBy: Record<string, Array<{ af: typeof templates[0], arcName: string }>> = {};
-
-    activeFeatures.forEach(af => {
-      const arcName = optionNameById.get(af.archetypeId) ?? af.archetypeId;
-
-      af.replaces.forEach(baseId => {
-        if (!replacedBy[baseId]) replacedBy[baseId] = [];
-        replacedBy[baseId].push({ af, arcName });
-      });
-
-      af.alters.forEach(baseId => {
-        if (!alteredBy[baseId]) alteredBy[baseId] = [];
-        alteredBy[baseId].push({ af, arcName });
-      });
-
-      Object.keys(af.classOverrides || {}).forEach(key => {
-        if (!overridesBy[key]) overridesBy[key] = [];
-        overridesBy[key].push({ af, arcName });
-      });
-    });
-
-    // 9. Conflict detection
-    let conflictMsg = '';
-    for (const baseId in replacedBy) {
-      const repls = replacedBy[baseId];
-      if (repls.length > 1) {
-        const isAnyExclusive = repls.some(r => r.af.mutuallyExclusive);
-        if (isAnyExclusive) {
-          conflictMsg = `Archetypes ${repls.map(r => r.arcName).join(' and ')} both attempt to replace the same feature (${baseId.replace(/^[a-z0-9]+-/, '').replace(/-/g, ' ')}).`;
-          break;
-        }
-      }
-      const alts = alteredBy[baseId] || [];
-      if (repls.length > 0 && alts.length > 0) {
-        const isAnyExclusive = repls.some(r => r.af.mutuallyExclusive) || alts.some(a => a.af.mutuallyExclusive);
-        if (isAnyExclusive) {
-          conflictMsg = `Archetype ${repls[0].arcName} replaces and ${alts[0].arcName} alters the same feature (${baseId.replace(/^[a-z0-9]+-/, '').replace(/-/g, ' ')}).`;
-          break;
-        }
-      }
-    }
-
-    if (!conflictMsg) {
-      for (const baseId in alteredBy) {
-        const alts = alteredBy[baseId];
-        if (alts.length > 1) {
-          const isAnyExclusive = alts.some(a => a.af.mutuallyExclusive);
-          if (isAnyExclusive) {
-            conflictMsg = `Archetypes ${alts.map(a => a.arcName).join(' and ')} both attempt to alter the same feature (${baseId.replace(/^[a-z0-9]+-/, '').replace(/-/g, ' ')}).`;
-            break;
-          }
-        }
-      }
-    }
-
-    if (!conflictMsg) {
-      for (const key in overridesBy) {
-        const ovrs = overridesBy[key];
-        if (ovrs.length > 1) {
-          const isAnyExclusive = ovrs.some(o => o.af.mutuallyExclusive);
-          if (isAnyExclusive) {
-            conflictMsg = `Archetypes ${ovrs.map(o => o.arcName).join(' and ')} both attempt to override the same class property (${key}).`;
-            break;
-          }
-        }
-      }
-    }
-
-    if (conflictMsg) {
-      if (warningBanner) {
-        warningBanner.innerHTML = `<strong class="warning-label">Archetype conflict</strong><span class="warning-text">${conflictMsg}</span>`;
-        warningBanner.style.display = 'block';
-      }
-      return;
-    }
-
-    // 10. Apply active features
-    activeFeatures.forEach(af => {
-      const arcName = optionNameById.get(af.archetypeId) ?? af.archetypeId;
-
-      Object.entries(af.classOverrides || {}).forEach(([key, val]) => {
-        const el = document.getElementById(`class-val-${key}`);
-        if (el) {
-          el.innerHTML = `<span class="override-text" style="color: var(--clr-brand); font-weight: bold;" title="Overridden by ${arcName}">${val}</span>`;
-        }
-      });
-
-      if (af.replaces.length > 0) {
-        const primaryBaseId = af.replaces[0];
-        const primaryCard = document.getElementById(primaryBaseId);
-
-        if (primaryCard) {
-          primaryCard.id = af.featureId;
-          primaryCard.className = 'class-feature class-feature--archetype';
-
-          const displayLevel = Array.isArray(af.level)
-            ? af.level.map(l => `${l}${ordinal(l)}`).join(', ')
-            : `${af.level}${ordinal(af.level)}`;
-
-          const replacedName = primaryBaseId.replace(/^[a-z0-9]+-/, '').replace(/-/g, ' ')
-            .split(' ').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-
-          const existingHeading = primaryCard.querySelector<HTMLElement>('.class-feature-heading');
-          if (existingHeading) {
-            const outerSpan = existingHeading.querySelector<HTMLElement>(':scope > span:not(.talent-source)');
-            if (outerSpan) {
-              for (const node of Array.from(outerSpan.childNodes)) {
-                if (node.nodeType === Node.TEXT_NODE) {
-                  node.textContent = af.name + ' ';
-                  break;
-                }
-              }
-              const levelSpan = outerSpan.querySelector<HTMLElement>('.class-feature-level');
-              if (levelSpan) levelSpan.textContent = ` ${displayLevel}`;
-            }
-          }
-
-          primaryCard.querySelectorAll('.archetype-annotation, .archetype-modification-block').forEach(el => el.remove());
-
-          const entryDesc = primaryCard.querySelector<HTMLElement>('.entry-description');
-          const annotation = document.createElement('p');
-          annotation.className = 'archetype-annotation archetype-annotation--replaces';
-          annotation.innerHTML = `<span class="archetype-tag-word">${arcName}</span> Replaces: ${replacedName}`;
-          if (entryDesc) {
-            entryDesc.innerHTML = af.html;
-            primaryCard.insertBefore(annotation, entryDesc);
-          } else {
-            const newDesc = document.createElement('div');
-            newDesc.className = 'entry-description';
-            newDesc.innerHTML = af.html;
-            primaryCard.appendChild(annotation);
-            primaryCard.appendChild(newDesc);
-          }
-        }
-
-        for (let i = 1; i < af.replaces.length; i++) {
-          const extraCard = document.getElementById(af.replaces[i]);
-          if (extraCard) extraCard.style.display = 'none';
-        }
-
-      } else if (af.alters.length > 0) {
-        af.alters.forEach(baseId => {
-          const baseCard = document.getElementById(baseId);
-          if (baseCard) {
-            baseCard.classList.add('is-altered');
-
-            const headingEl = baseCard.querySelector<HTMLElement>('.class-feature-heading');
-            const annotation = document.createElement('p');
-            annotation.className = 'archetype-annotation archetype-annotation--alters';
-            annotation.innerHTML = `<span class="archetype-tag-word">${arcName}</span> Modification:`;
-            if (headingEl) {
-              headingEl.insertAdjacentElement('afterend', annotation);
-            } else {
-              baseCard.prepend(annotation);
-            }
-
-            const modBlock = document.createElement('div');
-            modBlock.className = 'archetype-modification-block';
-            modBlock.innerHTML = `<div class="archetype-mod-body">${af.html}</div>`;
-            baseCard.appendChild(modBlock);
-          }
-        });
-
-      } else {
-        const displayLevel = Array.isArray(af.level)
-          ? af.level.map(l => `${l}${ordinal(l)}`).join(', ')
-          : `${af.level}${ordinal(af.level)}`;
-
-        const newCard = document.createElement('div');
-        newCard.className = 'class-feature dynamic-archetype-feature class-feature--archetype';
-        newCard.id = af.featureId;
-        newCard.innerHTML = `
-          <h2 class="class-feature-heading">
-            ${af.name}
-            <span class="class-feature-level"> (${displayLevel})</span>
-            <span class="badge badge--archetype">${arcName}</span>
-          </h2>
-          <div class="entry-description">${af.html}</div>
-        `;
-
-        const baseFeaturesList = Array.from(document.querySelectorAll<HTMLElement>('.class-feature:not(.dynamic-archetype-feature)'));
-        const afMinLevel = Array.isArray(af.level) ? Math.min(...af.level) : af.level;
-        let inserted = false;
-
-        for (const baseCard of baseFeaturesList) {
-          const baseLevelRaw = JSON.parse(baseCard.dataset.level || '0');
-          const baseMinLevel = Array.isArray(baseLevelRaw) ? Math.min(...baseLevelRaw) : baseLevelRaw;
-          if (baseMinLevel > afMinLevel) {
-            baseCard.parentNode!.insertBefore(newCard, baseCard);
-            inserted = true;
-            break;
-          }
-        }
-        if (!inserted) {
-          const lastCard = baseFeaturesList[baseFeaturesList.length - 1];
-          if (lastCard) lastCard.parentNode!.insertBefore(newCard, lastCard.nextSibling);
-        }
-      }
-    });
-
-    // 11. Update progression table Special column
-    if (table) {
-      const rows = Array.from(table.querySelectorAll('tr'));
-      rows.forEach(row => {
-        const cells = Array.from(row.querySelectorAll('td'));
-        if (cells.length <= specialColIdx) return;
-        const cell = cells[specialColIdx];
-        if (!cell) return;
-
-        activeFeatures.forEach(af => {
-          const arcName = optionNameById.get(af.archetypeId) ?? af.archetypeId;
-
-          af.replaces.forEach(baseId => {
-            const baseName = (templates.find(t => t.featureId === baseId) ?? { name: baseId.replace(/^[a-z]+-/, '').replace(/-/g, ' ') }).name;
-            replaceInTextNodes(cell, new RegExp(`\\b${baseName}\\b`, 'gi'), (match) => {
-              const span = document.createElement('span');
-              span.className = 'table-archetype-feature';
-              span.title = `${arcName} replaces ${match}`;
-              span.textContent = af.name;
-              return span;
-            });
-          });
-
-          af.alters.forEach(baseId => {
-            const baseName = (templates.find(t => t.featureId === baseId) ?? { name: baseId.replace(/^[a-z]+-/, '').replace(/-/g, ' ') }).name;
-            replaceInTextNodes(cell, new RegExp(`\\b${baseName}\\b`, 'gi'), (match) => {
-              const frag = document.createDocumentFragment();
-              frag.appendChild(document.createTextNode(match));
-              const badge = document.createElement('span');
-              badge.className = 'table-altered-badge';
-              badge.title = `Altered by ${arcName}`;
-              badge.textContent = ` (${arcName} Altered)`;
-              frag.appendChild(badge);
-              return frag;
-            });
-          });
-        });
-      });
-    }
-
-    // 12. Update ToC
-    if (tocGroupContainer) {
-      activeFeatures.forEach(af => {
-        af.replaces.forEach(baseId => {
-          const tocItem = tocGroupContainer.querySelector<HTMLElement>(`[data-toc-section="${baseId}"]`);
-          if (tocItem) {
-            const link = tocItem.querySelector<HTMLAnchorElement>('.toc-cat-link')!;
-            const span = link.querySelector<HTMLElement>('span')!;
-            span.innerHTML = `<span class="toc-archetype-text" title="Replaces ${span.textContent}">${af.name}</span>`;
-            link.setAttribute('href', `#${af.featureId}`);
-            tocItem.setAttribute('data-toc-section', af.featureId);
-          }
-        });
-
-        af.alters.forEach(baseId => {
-          const tocItem = tocGroupContainer.querySelector<HTMLElement>(`[data-toc-section="${baseId}"]`);
-          if (tocItem) {
-            const link = tocItem.querySelector<HTMLAnchorElement>('.toc-cat-link')!;
-            const span = link.querySelector<HTMLElement>('span')!;
-            if (!span.innerHTML.includes('toc-altered-badge')) {
-              span.innerHTML = `${span.textContent} <span class="toc-altered-badge">(Altered)</span>`;
-            }
-          }
-        });
-      });
-    }
-
-    relinkMobileOutline(mobileOutline, activeFeatures);
-  }
+  const { features, update } = createSwapper(
+    (id) => optionNameById.get(id) ?? id,
+  );
 
   // ── TomSelect initialization (T-005) ──────────────────────────────────────
 
@@ -644,7 +283,7 @@ document.addEventListener('astro:page-load', () => {
       const isSelected = currentSelected.includes(optValue);
       const opt = activeTomSelect.options[optValue];
       if (!isSelected) {
-        const comp = isCompatible(optValue, currentSelected);
+        const comp = isArchetypeCompatible(optValue, currentSelected, features);
         if (opt.disabled !== !comp) {
           opt.disabled = !comp;
           activeTomSelect.updateOption(optValue, opt);
@@ -662,7 +301,7 @@ document.addEventListener('astro:page-load', () => {
       applyOptionVisibilityToTomSelect(activeTomSelect, allOptions, prefs);
     if (selectionChanged) {
       syncArchetypeUrlParam(keptSelected, true);
-      updateArchetypes(keptSelected);
+      update(keptSelected);
       syncOptionCompatibility(keptSelected);
     } else if (optionsChanged && keptSelected.length > 0) {
       syncOptionCompatibility(keptSelected);
@@ -688,7 +327,7 @@ document.addEventListener('astro:page-load', () => {
         if (signal.aborted) return;
         const currentSelected = values || [];
         syncArchetypeUrlParam(currentSelected, false);
-        updateArchetypes(currentSelected);
+        update(currentSelected);
         syncOptionCompatibility(currentSelected);
       }
     });
@@ -712,7 +351,7 @@ document.addEventListener('astro:page-load', () => {
         if (activeIds.length < requestedIds.length) {
           syncArchetypeUrlParam(activeIds, true);
         }
-        updateArchetypes(activeIds);
+        update(activeIds);
         syncOptionCompatibility(activeIds);
       } else {
         syncArchetypeUrlParam([], true);

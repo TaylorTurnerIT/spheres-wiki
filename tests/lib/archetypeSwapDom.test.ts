@@ -1,0 +1,342 @@
+// @vitest-environment happy-dom
+
+import { beforeEach, describe, expect, it } from "vitest";
+import {
+  applyArchetypeSwap,
+  type RenderedSwapFeature,
+  snapshotClassPage,
+} from "../../src/lib/archetypeSwapDom";
+import {
+  matchBaseFeature,
+  sourceSubAbility,
+  splitCellText,
+} from "../../src/lib/archetypeSwapTable";
+
+const BASE = [
+  { id: "bond-su", name: "Bond (Su)", level: 1 },
+  { id: "training", name: "Training", level: 3 },
+  { id: "trick", name: "Trick", level: 2 },
+];
+
+function card({ id, name, level }: (typeof BASE)[number]): string {
+  return `<div class="class-feature" id="${id}" data-name="${name}" data-level="${level}" data-astro-cid-x>
+    <h2 class="class-feature-heading" data-astro-cid-x><span>${name} <span>|</span><span class="class-feature-level"> ${level}</span></span><span class="talent-source">Core</span></h2>
+    <div class="entry-description"><p>Base ${name} rules.</p></div>
+  </div>`;
+}
+
+const link = (id: string, name: string) =>
+  `<a href="#${id}" class="table-feature-link">${name}</a>`;
+
+function tocEntry(id: string, name: string): string {
+  return `<li class="toc-category" data-toc-section="${id}"><a href="#${id}" class="toc-cat-link"><span>${name}</span><span class="toc-cat-level">1st</span></a></li>`;
+}
+
+function renderPage(): void {
+  const pageOrder = [BASE[0], BASE[2], BASE[1]];
+  document.body.innerHTML = `
+    <span id="class-val-hit-die">d10</span>
+    <nav class="sphere-mobile-toc-body">${pageOrder
+      .map(
+        (f) =>
+          `<div><a href="#${f.id}" class="sphere-mobile-toc-link">${f.name}</a></div>`,
+      )
+      .join("")}</nav>
+    <table class="class-progression-table">
+      <thead><tr><th>Level</th><th>Special</th></tr></thead>
+      <tbody>
+        <tr><td>1st</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
+        <tr><td>2nd</td><td>${link("trick", "Trick")}</td></tr>
+        <tr><td>3rd</td><td>${link("training", "Training")}</td></tr>
+        <tr><td>4th</td><td>Bond +2 (acid, cold), trick</td></tr>
+      </tbody>
+    </table>
+    <main>${pageOrder.map(card).join("")}</main>
+    <ul class="toc-list">${pageOrder
+      .map((f) => tocEntry(f.id, f.name))
+      .join("")}</ul>`;
+}
+
+function feature(
+  featureId: string,
+  name: string,
+  extra: Partial<RenderedSwapFeature> = {},
+): RenderedSwapFeature {
+  return {
+    featureId,
+    name,
+    archetypeId: "arc",
+    level: 1,
+    replaces: [],
+    alters: [],
+    mutuallyExclusive: true,
+    classOverrides: {},
+    html: `<p>${name} rules.</p>`,
+    ...extra,
+  };
+}
+
+const archetypeName = () => "Arc";
+
+/** Replace the last two Special cells with plain text. */
+function renderSpecial(third: string, fourth: string): void {
+  const cells = document.querySelectorAll(
+    ".class-progression-table td:nth-child(2)",
+  );
+  cells[2].textContent = third;
+  cells[3].textContent = fourth;
+}
+
+const texts = (selector: string) =>
+  Array.from(document.querySelectorAll(selector), (node) =>
+    (node.textContent ?? "").replace(/\s+/g, " ").trim(),
+  );
+const hrefs = (selector: string) =>
+  Array.from(document.querySelectorAll(selector), (node) =>
+    node.getAttribute("href"),
+  );
+const visibleCards = () =>
+  Array.from(document.querySelectorAll<HTMLElement>(".class-feature"))
+    .filter((node) => node.style.display !== "none")
+    .map((node) => node.id);
+const special = () => texts(".class-progression-table td:nth-child(2)");
+
+beforeEach(renderPage);
+
+describe("applyArchetypeSwap", () => {
+  it("shows two replacements of one base feature", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("early", "Early", { replaces: ["bond-su"] }),
+        feature("late", "Late", { level: 9, replaces: ["bond-su"] }),
+      ],
+      archetypeName,
+    );
+
+    expect(visibleCards()).toEqual(["early", "trick", "training", "late"]);
+    expect(texts("#early .entry-description")).toEqual(["Early rules."]);
+    expect(texts("#late .entry-description")).toEqual(["Late rules."]);
+    expect(texts("#late .archetype-annotation")).toEqual([
+      "Arc Replaces: Bond (Su)",
+    ]);
+    expect(
+      document.getElementById("late")?.hasAttribute("data-astro-cid-x"),
+    ).toBe(true);
+    expect(special()).toEqual(["Early", "Trick", "Training", "Early, trick"]);
+    expect(hrefs(".toc-list a")).toEqual([
+      "#early",
+      "#trick",
+      "#training",
+      "#late",
+    ]);
+    expect(hrefs(".sphere-mobile-toc-body a")).toEqual(hrefs(".toc-list a"));
+  });
+
+  it("keeps altered rules and labels each modification", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("one", "One", { alters: ["training"] }),
+        feature("two", "Two", { alters: ["training"] }),
+      ],
+      archetypeName,
+    );
+
+    expect(texts("#training .entry-description")).toEqual([
+      "Base Training rules.",
+    ]);
+    expect(texts("#training .archetype-annotation")).toEqual([
+      "Arc Alters this feature. See One below.",
+      "Arc Alters this feature. See Two below.",
+      "Arc Modification: One",
+      "Arc Modification: Two",
+    ]);
+    expect(texts("#training .archetype-mod-body")).toEqual([
+      "One rules.",
+      "Two rules.",
+    ]);
+    expect(hrefs("#training .archetype-annotation a")).toEqual([
+      "#one",
+      "#two",
+    ]);
+    expect(texts("#one .archetype-mod-body")).toEqual(["One rules."]);
+    expect(special()[2]).toBe("Training (Arc Altered)");
+    expect(texts(".toc-altered-badge")).toEqual(["(Altered)"]);
+  });
+
+  it("marks the altered card of a feature that also replaces one", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("blade", "Blade", {
+          replaces: ["bond-su"],
+          alters: ["training"],
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(texts("#training .archetype-mod-body")).toEqual(["See Blade."]);
+    expect(hrefs("#training .archetype-mod-body a")).toEqual(["#blade"]);
+    expect(hrefs(".class-progression-table a")).toEqual([
+      "#blade",
+      "#trick",
+      "#training",
+      "#blade",
+    ]);
+  });
+
+  it("gives each block of one altering feature its own anchor", () => {
+    applyArchetypeSwap(
+      document,
+      [feature("tweak", "Tweak", { alters: ["training", "trick"] })],
+      archetypeName,
+    );
+
+    expect(hrefs(".archetype-annotation a")).toEqual([
+      "#tweak--trick",
+      "#tweak",
+    ]);
+    expect(document.querySelectorAll("#tweak, #tweak--trick")).toHaveLength(2);
+  });
+
+  it("names the replacer whose rules name the sub-ability", () => {
+    renderSpecial("Bond (wings)", "Bond (bite), trick (fast)");
+    document
+      .querySelector(".class-progression-table a")
+      ?.setAttribute("data-sub-ability", "Bond (wings)");
+    applyArchetypeSwap(
+      document,
+      [
+        feature("blade", "Blade", {
+          replaces: ["bond-su"],
+          html: "<p>Replaces bond (wings).</p>",
+        }),
+        feature("hide", "Hide", { level: 2, replaces: ["bond-su"] }),
+        feature("ruse", "Ruse", { replaces: ["trick"] }),
+      ],
+      archetypeName,
+    );
+
+    expect(special()).toEqual(["Blade", "Ruse", "Blade", "Hide, Ruse"]);
+  });
+
+  it("keeps a base feature that is replaced at named levels only", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("luck", "Luck", {
+          level: 2,
+          replaces: ["trick"],
+          html: "<p>This replaces the trick gained at 4th level.</p>",
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(visibleCards()).toEqual(["bond-su", "trick", "luck", "training"]);
+    expect(special()).toEqual([
+      "Bond (Su)",
+      "Trick",
+      "Training",
+      "Bond +2 (acid, cold), Luck",
+    ]);
+  });
+
+  it("replaces a feature whose named levels are all its levels", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("luck", "Luck", {
+          replaces: ["trick"],
+          html: "<p>This replaces trick at 2nd and 4th levels.</p>",
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(visibleCards()).toEqual(["bond-su", "luck", "training"]);
+    expect(special()).toEqual([
+      "Bond (Su)",
+      "Luck",
+      "Training",
+      "Bond +2 (acid, cold), Luck",
+    ]);
+  });
+
+  it("hides the other base features that one feature replaces", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("merge", "Merge", {
+          replaces: ["bond-su", "trick"],
+          classOverrides: { "hit-die": "d8" },
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(visibleCards()).toEqual(["merge", "training"]);
+    expect(special()).toEqual(["Merge", "Merge", "Training", "Merge"]);
+    expect(hrefs(".toc-list a")).toEqual(["#merge", "#training"]);
+    expect(hrefs(".sphere-mobile-toc-body a")).toEqual(["#merge", "#training"]);
+    expect(texts("#class-val-hit-die")).toEqual(["d8"]);
+  });
+
+  it("restores the server markup", () => {
+    const before = document.body.innerHTML;
+    const restore = snapshotClassPage(document);
+    applyArchetypeSwap(
+      document,
+      [
+        feature("early", "Early", { replaces: ["bond-su", "trick"] }),
+        feature("new", "New"),
+        feature("tweak", "Tweak", { alters: ["training"] }),
+      ],
+      archetypeName,
+    );
+    restore();
+
+    expect(visibleCards()).toEqual(["bond-su", "trick", "training"]);
+    expect(special()).toEqual([
+      "Bond (Su)",
+      "Trick",
+      "Training",
+      "Bond +2 (acid, cold), trick",
+    ]);
+    expect(document.querySelectorAll(".archetype-annotation")).toHaveLength(0);
+    expect(document.body.innerHTML.replaceAll(' style=""', "")).toBe(before);
+  });
+});
+
+describe("plain table cells", () => {
+  const names = new Map([
+    ["channel", "Channel"],
+    ["channel-energy", "Channel Energy (Su)"],
+  ]);
+
+  it("splits on commas outside parentheses", () => {
+    expect(splitCellText("Bond (+3, 2x), Trick")).toEqual([
+      "Bond (+3, 2x)",
+      "Trick",
+    ]);
+  });
+
+  it("finds the sub-ability that the source table names", () => {
+    const source =
+      "Dragon bond (advanced bite) dragon caller (medium), drake talent";
+    expect(sourceSubAbility(source, "bond", "Dragon Bond (Su)")).toBe(
+      "Dragon bond (advanced bite)",
+    );
+    expect(sourceSubAbility(source, "talent", "Drake Talent")).toBeUndefined();
+    expect(sourceSubAbility(undefined, "bond", "Dragon Bond")).toBeUndefined();
+  });
+
+  it("matches the longest base feature name as a whole word", () => {
+    expect(matchBaseFeature("Channel energy 2d6", names)).toBe(
+      "channel-energy",
+    );
+    expect(matchBaseFeature("Channeling", names)).toBeUndefined();
+  });
+});
