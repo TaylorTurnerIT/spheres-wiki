@@ -20,11 +20,17 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(systemIndex).toContain("SystemBookCollageBanner");
     expect(systemIndex).not.toContain("SystemArt");
     expect(systemIndex).not.toContain("system-banner");
+    expect(systemIndex).not.toMatch(
+      /<SystemBookCollageBanner[\s\S]*?\/>\s*<hr class="page-title-rule" \/>\s*<div class="gs-grid">/,
+    );
 
     const banner = readSrc("src/components/SystemBookCollageBanner.astro");
     expect(banner).toContain("--clr-ns");
     expect(banner).toContain("--clr-surface");
     expect(banner).toContain("#si-system-");
+    expect(banner).toContain("calc(var(--sp-4) * -1)");
+    expect(banner).toContain("border-bottom:");
+    expect(banner).not.toContain("border-top: 3px solid var(--clr-ns)");
     expect(banner).not.toMatch(/var\(--clr-(power|might|guile|champ)\)/);
     expect(banner).not.toContain("pill");
     expect(banner).not.toContain("data-sphere-image");
