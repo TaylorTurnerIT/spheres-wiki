@@ -1208,19 +1208,26 @@ describe("runValidation and renderValidationReport", () => {
       ).verdict,
     ).toBe("mismatch");
 
-    const leakedChoiceSelectionsMd = makeMd({
-      includeMatFocusDetails: false,
-    }).replace(
-      "boons: []",
-      [
+    const missingSphereOnlyMd = makeMd().replace("    sphere: creation\n", "");
+    expect(runTrad(missingSphereOnlyMd).verdict).toBe("mismatch");
+
+    const leakedChoiceSelectionsMd = makeMd()
+      .replace("    option: chosen element\n", "")
+      .replace(
         "boons: []",
-        "choiceSelections:",
-        "  other-drawback-option:",
-        "    - creation",
-        "    - chosen-element",
-        '  material-focus-bad: "not-an-array"',
-      ].join("\n"),
-    );
+        [
+          "boons: []",
+          "choiceSelections:",
+          "  other-drawback-option:",
+          "    - chosen-element",
+        ].join("\n"),
+      );
     expect(runTrad(leakedChoiceSelectionsMd).verdict).toBe("mismatch");
+
+    const nonArrayChoiceSelectionMd = makeMd().replace(
+      "boons: []",
+      ["boons: []", "choiceSelections:", "  material-focus-bad: 42"].join("\n"),
+    );
+    expect(runTrad(nonArrayChoiceSelectionMd).verdict).toBe("equivalent");
   });
 });
