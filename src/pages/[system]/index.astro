@@ -1,18 +1,21 @@
 ---
 import { url } from "@/lib/url";
 import WikiPage from '@/layouts/WikiPage.astro';
-import SystemArt from '@/components/SystemArt.astro';
+import SystemBookCollageBanner from '@/components/SystemBookCollageBanner.astro';
 import { resolveEntries } from '@/lib/resolveEntries';
 import SphereBadgeGrid from '@/components/SphereBadgeGrid.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import ClassRoster from '@/components/ClassRoster.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import { isPrestigeClass } from '@/lib/classProgression';
 import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
 import {
   classifyEntryProvenance,
   compactProvenance,
 } from '@/lib/contentPreferences';
+import {
+  countSystemEntriesByBook,
+  selectSystemCollageBooks,
+} from '@/lib/systemBookCovers';
 import { editionLinks, getSystemPaths, resolveSystem } from '@/lib/systems';
 import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
 
@@ -21,17 +24,27 @@ interface Props {
   classes: ClassEntry[];
   prestigeClasses: ClassEntry[];
   bookMetaMap: Map<string, BookMeta>;
+  collageBooks: BookMeta[];
   /** Ids of Ultimate spheres and classes that a Polished rework replaces */
   supersededSphereIds: Set<string>;
   supersededClassIds: Set<string>;
 }
 
 export async function getStaticPaths() {
-  const { sphereMap, classMap, bookMetaMap } = await resolveEntries();
+  const {
+    sphereMap,
+    classMap,
+    archetypeMap,
+    talentMap,
+    featMap,
+    articleMap,
+    bookMetaMap,
+  } = await resolveEntries();
 
   const paths = [];
 
   for (const { params: { system } } of getSystemPaths()) {
+    const sysCfg = resolveSystem(system)!;
     const spheres = [...sphereMap.values()]
       .filter(s => s.system === system)
       .sort((a, b) => a.name.localeCompare(b.name));
@@ -44,6 +57,22 @@ export async function getStaticPaths() {
       .filter((c) => c.system === system && isPrestigeClass(c))
       .sort((a, b) => a.name.localeCompare(b.name));
 
+    const systemEntryCounts = countSystemEntriesByBook(system, {
+      sphereMap,
+      classMap,
+      archetypeMap,
+      talentMap,
+      featMap,
+      articleMap,
+    });
+    const collageBooks = selectSystemCollageBooks(
+      system,
+      sysCfg.coreBook,
+      bookMetaMap,
+      systemEntryCounts,
+      10,
+    );
+
     paths.push({
       params: { system },
       props: {
@@ -51,6 +80,7 @@ export async function getStaticPaths() {
         classes,
         prestigeClasses,
         bookMetaMap,
+        collageBooks,
         supersededSphereIds: supersededKeysByPolished(spheres, bookMetaMap),
         supersededClassIds: supersededKeysByPolished(
           [...classes, ...prestigeClasses],
@@ -64,7 +94,15 @@ export async function getStaticPaths() {
 }
 
 const system = Astro.params.system as 'power' | 'might' | 'guile' | 'champions';
-const { spheres, classes, prestigeClasses, bookMetaMap, supersededSphereIds, supersededClassIds } = Astro.props;
+const {
+  spheres,
+  classes,
+  prestigeClasses,
+  bookMetaMap,
+  collageBooks,
+  supersededSphereIds,
+  supersededClassIds,
+} = Astro.props;
 const sphereItems = spheres.map((s) => ({
   id: s.id,
   name: s.name,
@@ -143,17 +181,13 @@ const systemQuickLinks = quickLinksBySystem[system];
 <!-- fallow-ignore-next-line complexity -->
 <WikiPage title={`${sysConfig.label} — Spheres Wiki`} description={sysConfig.description} activeNamespace={system} pagefindIgnore={true}>
 
-<div class="system-banner" aria-hidden="true">
-      <SystemArt system={system} variant="banner" />
-    </div>
-
-  <Breadcrumb crumbs={[
-    { label: "Home", href: url("/") },
-    { label: sysConfig.label },
-  ]} />
-
-  <h1 class={`page-title ${sysConfig.cssKey}`}>{sysConfig.label}</h1>
-  <p>{content.intro}</p>
+  <SystemBookCollageBanner
+    system={system}
+    label={sysConfig.label}
+    cssKey={sysConfig.cssKey}
+    intro={content.intro}
+    books={collageBooks}
+  />
 
   <hr class="page-title-rule" />
   <div class="gs-grid">
