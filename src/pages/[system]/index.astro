@@ -189,7 +189,6 @@ const systemQuickLinks = quickLinksBySystem[system];
     books={collageBooks}
   />
 
-  <hr class="page-title-rule" />
   <div class="gs-grid">
     {cards.flatMap(card => card.href ? editionLinks(card).map(link => (
       <a href={url(link.href)} class="gs-card" data-astro-prefetch="hover" data-provenance={link.provenance}>
