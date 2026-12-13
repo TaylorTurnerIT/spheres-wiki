@@ -1,169 +1,87 @@
 ---
-import { url } from "@/lib/url";
-import WikiPage from "@/layouts/WikiPage.astro";
-import TagRow from "@/components/TagRow.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
-import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
-import { SYSTEMS } from "@/config/site";
+import BrowseControls from "@/components/BrowseControls.astro";
+import BrowseTable from "@/components/BrowseTable.astro";
+import WikiPage from "@/layouts/WikiPage.astro";
 import { resolveEntries } from "@/lib/resolveEntries";
-import { buildOrderedTagIds } from "@/lib/tags";
+import {
+  buildTagBrowseRows,
+  tagCategoryOptions,
+  tagSystemOptions,
+} from "@/lib/tagBrowse";
+import { url } from "@/lib/url";
 
-const { tagMap, bookMetaMap, talentMap, featMap, magicItemMap, sphereMap, classMap } = await resolveEntries();
-const sphereIndex = buildSystemIdIndex(sphereMap.values());
+const maps = await resolveEntries();
+const allRows = buildTagBrowseRows(maps);
+const systemOptions = tagSystemOptions(allRows);
+const groupOptions = tagCategoryOptions(allRows);
 
-// Track which systems use each tag
-const systemsByTag = new Map<string, Set<string>>();
-for (const [id] of tagMap) {
-  systemsByTag.set(id, new Set());
-}
-
-function recordTagSystems(tags: string[], system: string) {
-  for (const t of tags) {
-    systemsByTag.get(t)?.add(system);
-  }
-}
-
-for (const t of talentMap.values()) {
-  recordTagSystems(buildOrderedTagIds(t, bookMetaMap, tagMap), t.system);
-}
-for (const f of featMap.values()) {
-  recordTagSystems(buildOrderedTagIds(f, bookMetaMap, tagMap), f.system);
-}
-for (const m of magicItemMap.values()) {
-  recordTagSystems(buildOrderedTagIds(m, bookMetaMap, tagMap), m.system);
-}
-for (const s of sphereMap.values()) {
-  recordTagSystems(buildOrderedTagIds(s, bookMetaMap, tagMap), s.system);
-}
-for (const c of classMap.values()) {
-  recordTagSystems(buildOrderedTagIds(c, bookMetaMap, tagMap), c.system);
-}
-
-const SYSTEM_ORDER = Object.keys(SYSTEMS);
-
-// Split + sort: system tags by priority, user tags by priority then alpha
-const builtinTags = [...tagMap.values()]
-  .filter(t => t.sourceBook === "__built-in__")
-  .sort((a, b) => a.priority - b.priority || a.label.localeCompare(b.label));
-
-const userTags = [...tagMap.values()]
-  .filter(t => t.sourceBook !== "__built-in__")
-  .sort((a, b) => a.priority - b.priority || a.label.localeCompare(b.label));
-
-// Group content tags by sphere
-type SphereGroup = {
-  sphereId: string;
-  sphereName: string;
-  sphereSystem: string;
-  tags: typeof userTags;
-};
-
-const sphereGroupMap = new Map<string, SphereGroup>();
-const unassignedTags: typeof userTags = [];
-
-for (const tag of userTags) {
-  if (!tag.sphere) { unassignedTags.push(tag); continue; }
-  const sphereEntry = sphereIndex.get(
-    systemIdKey(tag.system ?? "power", tag.sphere),
-  );
-  const sphereSystem = sphereEntry?.system ?? tag.system ?? "power";
-  const sphereGroupKey = sphereSystem + ":" + tag.sphere;
-  if (!sphereGroupMap.has(sphereGroupKey)) {
-    sphereGroupMap.set(sphereGroupKey, {
-      sphereId: tag.sphere,
-      sphereName: sphereEntry?.name ?? tag.sphere,
-      sphereSystem,
-      tags: [],
-    });
-  }
-  sphereGroupMap.get(sphereGroupKey)!.tags.push(tag);
-}
-
-const sphereGroups = [...sphereGroupMap.values()]
-  .sort((a, b) => a.sphereName.localeCompare(b.sphereName));
+const description =
+  "Browse every mechanical and thematic tag used across Spheres of Power, Might, Guile, and Champions.";
 ---
 
-<WikiPage
-  title="Tags — Spheres Wiki"
-  description="Browse every mechanical and thematic tag used across Spheres of Power, Might, Guile, and Champions."
-  pagefindIgnore={true}
->
-  <Breadcrumb crumbs={[
-    { label: "Home", href: url("/") },
-    { label: "Tags" },
-  ]} />
+<WikiPage title="Tags — Spheres Wiki" description={description} pagefindIgnore={true}>
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Tags" }]} />
 
-  <h1 class="page-title" id="overview">Tags</h1>
-  <hr class="page-title-rule" />
-
-  <p class="tags-intro">
-    Tags appear as colored badges on every entry — talents, feats, magic items, spheres, and classes.
-    Hover any badge for a description. Click it to browse every entry that carries that tag.
-  </p>
-
-  <div class="tags-legend">
-    <div class="tags-legend-col">
-      <strong>System Tags</strong> are applied automatically by the wiki based on entry type and tier.
-      They appear in the same order on every entry and cannot be set manually in content files.
-    </div>
-    <div class="tags-legend-col">
-      <strong>Descriptor &amp; Content Tags</strong> come from the source books themselves.
-      They describe game mechanics, damage types, creature keywords, and other rule categories
-      defined by each book's authors.
-    </div>
-  </div>
-
-  {builtinTags.length > 0 && (
-    <div class="section-group" style="margin-top: 16px;">
-      <SectionHeading label="System Tags" />
-      <div class="tag-table">
-        {builtinTags.map(tag => (
-          <TagRow tag={tag} systems={SYSTEM_ORDER.filter(sys => systemsByTag.get(tag.id)?.has(sys))} tagMap={tagMap} bookMetaMap={bookMetaMap} />
-        ))}
+  <BrowseControls
+    noun="Tags"
+    headingTag="h1"
+    idPrefix="tags"
+    searchPlaceholder="Search tags, spheres, books, or descriptions…"
+    systemOptions={systemOptions}
+    categoryLabel="Group"
+    categoryPlaceholder="All groups…"
+    categoryOptions={groupOptions}
+    tagOptions={[]}
+  >
+    <div slot="intro" class="tags-intro-wrap">
+      <p class="tags-intro">
+        Tags appear as colored badges on every entry — talents, feats, magic items, spheres, and classes.
+        Click any tag badge to browse every entry that carries it.
+      </p>
+      <div class="tags-legend">
+        <div class="tags-legend-col">
+          <strong>System Tags</strong> are applied automatically by the wiki based on entry type and tier.
+          They appear in the same order on every entry and cannot be set manually in content files.
+        </div>
+        <div class="tags-legend-col">
+          <strong>Descriptor &amp; Content Tags</strong> come from the source books themselves.
+          They describe game mechanics, damage types, creature keywords, and other rule categories
+          defined by each book's authors.
+        </div>
       </div>
     </div>
-  )}
+  </BrowseControls>
 
-  {userTags.length === 0 ? (
-    <p class="section-empty" style="margin-top: 32px;">No content tags defined yet.</p>
-  ) : (
-    <>
-      {sphereGroups.map(group => (
-        <div class="section-group" data-system={group.sphereSystem} style="margin-top: 24px;">
-          <SectionHeading
-            label={group.sphereName}
-            href={url(`/${group.sphereSystem}/${group.sphereId}/`)}
-            labelClass={`sphere-group-label ${systemCssKey(group.sphereSystem)}`}
-          />
-          <div class="tag-table">
-            {group.tags.map(tag => (
-              <TagRow tag={tag} systems={SYSTEM_ORDER.filter(sys => systemsByTag.get(tag.id)?.has(sys))} tagMap={tagMap} bookMetaMap={bookMetaMap} />
-            ))}
-          </div>
-        </div>
-      ))}
-
-      {unassignedTags.length > 0 && (
-        <div class="section-group" style="margin-top: 24px;">
-          <SectionHeading label="General" />
-          <div class="tag-table">
-            {unassignedTags.map(tag => (
-              <TagRow tag={tag} systems={SYSTEM_ORDER.filter(sys => systemsByTag.get(tag.id)?.has(sys))} tagMap={tagMap} bookMetaMap={bookMetaMap} />
-            ))}
-          </div>
-        </div>
-      )}
-    </>
-  )}
+  <BrowseTable
+    rows={allRows}
+    tagMap={maps.tagMap}
+    bookMetaMap={maps.bookMetaMap}
+    idPrefix="tags"
+    firstColumnLabel="Tag"
+    secondColumnLabel="Systems & Group"
+    thirdColumnLabel="Source Book"
+    fourthColumnLabel="Description"
+    showDescToggle={false}
+  />
 </WikiPage>
 
+<script>
+  import "@/lib/browseFilterClient";
+</script>
+
 <style>
+  .tags-intro-wrap {
+    max-width: 820px;
+    margin: 0 auto var(--sp-3);
+  }
+
   .tags-intro {
     font-size: var(--fs-sm);
-    color: var(--clr-text);
+    color: var(--clr-muted);
     line-height: 1.55;
-    margin-bottom: 16px;
+    text-align: center;
+    margin-bottom: var(--sp-3);
   }
 
   .tags-legend {
@@ -173,8 +91,7 @@ const sphereGroups = [...sphereGroupMap.values()]
     background: var(--clr-surface);
     border: 0.5px solid var(--clr-border);
     border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 16px;
+    padding: 12px 16px;
   }
 
   .tags-legend-col {
@@ -193,21 +110,4 @@ const sphereGroups = [...sphereGroupMap.values()]
       grid-template-columns: 1fr;
     }
   }
-
-  .tag-table {
-    display: flex;
-    flex-direction: column;
-    margin-top: 10px;
-    border: 0.5px solid var(--clr-border);
-    border-radius: var(--radius);
-  }
-
-  :global(a.sphere-group-label) {
-    text-decoration: none;
-    color: var(--clr-ns);
-  }
-  :global(a.sphere-group-label:hover) {
-    text-decoration: underline;
-  }
-
 </style>

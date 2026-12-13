@@ -40,9 +40,11 @@ interface Props {
   idPrefix?: string;
   /** Names of the full catalog, so the jump strip covers rows loaded later */
   allNames?: string[];
+  firstColumnLabel?: string;
   secondColumnLabel?: string;
   thirdColumnLabel?: string;
   fourthColumnLabel?: string;
+  showDescToggle?: boolean;
 }
 
 const {
@@ -51,18 +53,54 @@ const {
   bookMetaMap,
   idPrefix = "browse",
   allNames = rows.map((row) => row.name),
+  firstColumnLabel = "Name",
   secondColumnLabel = "Tags",
   thirdColumnLabel = "Prerequisites",
   fourthColumnLabel = "Summary",
+  showDescToggle = true,
 } = Astro.props;
 
 const EM_DASH = "—";
 
+type PreparedRow = {
+  row: BrowseTableRow;
+  detail: string;
+  systemLinks: Array<{ route: string; label: string }>;
+  metaBadges: string[];
+  dataName: string;
+  dataSearch: string;
+  dataSystem: string;
+  dataProvenance: string | undefined;
+  dataTags: string;
+  dataPrice: string | undefined;
+  hasPlainSummary: boolean;
+};
+
+function prepareRow(row: BrowseTableRow): PreparedRow {
+  const rowSystems = row.systems ?? (row.system ? [row.system] : []);
+  return {
+    row,
+    detail: browseRowDetail(row),
+    systemLinks: rowSystems.map((sys) => ({
+      route: url(SYSTEMS[sys]?.route || "/"),
+      label: SYSTEMS[sys]?.shortLabel ?? sys,
+    })),
+    metaBadges: row.metaBadges ?? [],
+    dataName: row.name.toLowerCase(),
+    dataSearch: browseSearchText(row, tagMap),
+    dataSystem: row.systems ? row.systems.join(" ") : row.system,
+    dataProvenance: compactProvenance(row.provenance),
+    dataTags: row.tags.join(" "),
+    dataPrice: row.priceValue !== undefined ? String(row.priceValue) : undefined,
+    hasPlainSummary: !row.summaryHtml && Boolean(row.summary),
+  };
+}
+
 // Group rows by first letter; `rows` arrives pre-sorted by name (deterministic).
-const groups = new Map<string, BrowseTableRow[]>();
+const groups = new Map<string, PreparedRow[]>();
 for (const row of rows) {
   const letter = letterOf(row.name);
-  (groups.get(letter) ?? groups.set(letter, []).get(letter)!).push(row);
+  (groups.get(letter) ?? groups.set(letter, []).get(letter)!).push(prepareRow(row));
 }
 const letters = [...groups.keys()].sort(compareLetters);
 const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
@@ -79,10 +117,12 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       >{letter}</button>
     ))}
   </nav>
-  <label class="browse-desc-toggle">
-    <input id={`${idPrefix}-desc`} type="checkbox" />
-    <span>Match description text</span>
-  </label>
+  {showDescToggle && (
+    <label class="browse-desc-toggle">
+      <input id={`${idPrefix}-desc`} type="checkbox" />
+      <span>Match description text</span>
+    </label>
+  )}
 </div>
 <div class="browse-jump-loupe" id={`${idPrefix}-jump-loupe`} aria-hidden="true" hidden></div>
 
@@ -102,7 +142,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   <table class="browse-table">
     <thead>
       <tr>
-        <th scope="col" class="browse-cell-name">Name</th>
+        <th scope="col" class="browse-cell-name">{firstColumnLabel}</th>
         <th scope="col" class="browse-cell-tags">{secondColumnLabel}</th>
         <th scope="col" class="browse-cell-prereq">{thirdColumnLabel}</th>
         <th scope="col" class="browse-cell-summary">{fourthColumnLabel}</th>
@@ -111,34 +151,44 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
     {letters.map((letter) => (
       <tbody class="browse-letter-group" data-letter={letter}>
-        {groups.get(letter)!.map((row) => {
-          const detail = browseRowDetail(row);
-          return (
+        {groups.get(letter)!.map((item) => (
           <tr
-            class:list={["browse-row", row.cssKey]}
-            data-name={row.name.toLowerCase()}
-            data-search={browseSearchText(row, tagMap)}
-            data-system={row.system}
-            data-provenance={compactProvenance(row.provenance)}
-            data-category={row.category}
-            data-tags={row.tags.join(" ")}
-            data-href={row.href}
-            data-price={row.priceValue !== undefined ? String(row.priceValue) : undefined}
+            class:list={["browse-row", item.row.cssKey]}
+            data-name={item.dataName}
+            data-search={item.dataSearch}
+            data-system={item.dataSystem}
+            data-provenance={item.dataProvenance}
+            data-category={item.row.category}
+            data-tags={item.dataTags}
+            data-href={item.row.href}
+            data-price={item.dataPrice}
           >
             <td class="browse-cell browse-cell-name">
-              <span class="browse-cell-label">Name</span>
-              <a href={row.href} class="browse-name-link">{row.name}</a>
+              <span class="browse-cell-label">{firstColumnLabel}</span>
+              {item.row.nameTagId ? (
+                <TagBadge
+                  tagId={item.row.nameTagId}
+                  tagMap={tagMap}
+                  bookMetaMap={bookMetaMap}
+                  showTooltip={false}
+                  prefetch={false}
+                />
+              ) : (
+                <a href={item.row.href} class="browse-name-link">{item.row.name}</a>
+              )}
             </td>
             <td class="browse-cell browse-cell-tags">
               <span class="browse-cell-label">{secondColumnLabel}</span>
               <span class="browse-tag-list">
-                <a href={url(SYSTEMS[row.system]?.route || "/")} class="tag-wrapper talent-tag">
-                  {SYSTEMS[row.system]?.shortLabel ?? row.system}
-                </a>
-                {row.metaBadges?.map((badge) => (
+                {item.systemLinks.map((sys) => (
+                  <a href={sys.route} class="tag-wrapper talent-tag">
+                    {sys.label}
+                  </a>
+                ))}
+                {item.metaBadges.map((badge) => (
                   <span class="browse-meta-badge">{badge}</span>
                 ))}
-                {row.tags.map((tagId) => (
+                {item.row.tags.map((tagId) => (
                   <TagBadge
                     tagId={tagId}
                     tagMap={tagMap}
@@ -151,26 +201,25 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
             </td>
             <td class="browse-cell browse-cell-prereq">
               <span class="browse-cell-label">{thirdColumnLabel}</span>
-              {detail ? (
-                row.detailTooltip ? (
-                  <span class="browse-detail-wrap">
-                    <span>{detail}</span>
-                    <DetailTooltipButton tooltip={row.detailTooltip} />
-                  </span>
-                ) : (
-                  detail
-                )
-              ) : (
-                <span class="browse-blank">{EM_DASH}</span>
+              {item.detail && item.row.detailTooltip && (
+                <span class="browse-detail-wrap">
+                  <span>{item.detail}</span>
+                  <DetailTooltipButton tooltip={item.row.detailTooltip} />
+                </span>
               )}
+              {item.detail && !item.row.detailTooltip && item.detail}
+              {!item.detail && <span class="browse-blank">{EM_DASH}</span>}
             </td>
             <td class="browse-cell browse-cell-summary">
               <span class="browse-cell-label">{fourthColumnLabel}</span>
-              {row.summary || <span class="browse-blank">{EM_DASH}</span>}
+              {item.row.summaryHtml && <span set:html={item.row.summaryHtml} />}
+              {item.hasPlainSummary && item.row.summary}
+              {!item.row.summaryHtml && !item.hasPlainSummary && (
+                <span class="browse-blank">{EM_DASH}</span>
+              )}
             </td>
           </tr>
-          );
-        })}
+        ))}
       </tbody>
     ))}
     <tbody class="browse-flat-group" hidden></tbody>
@@ -236,7 +285,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   /* Desktop-specific layout: vertical column borders */
   @media (min-width: 769px) {
     .browse-table thead tr {
-      border-left: 1px solid var(--clr-border);
+      border-left: 3px solid var(--clr-border);
     }
     .browse-table thead th {
       border-right: 1px solid var(--clr-border);
@@ -524,6 +573,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       pointer-events: none;
     }
     .browse-row {
+      background: var(--clr-bg);
       border: 1px solid var(--clr-border);
       border-left: 3px solid var(--clr-ns, var(--clr-border));
       border-radius: var(--radius);

@@ -7,7 +7,7 @@ const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
 describe("Prestige classes browsing (#92)", () => {
-  it("provides a dedicated /prestige-classes/ index using shared primitives without hardcoded IDs or counts", () => {
+  it("provides a dedicated /prestige-classes/ index using shared browse primitives without hardcoded IDs or counts", () => {
     const pagePath = path.resolve(
       process.cwd(),
       "src/pages/prestige-classes/index.astro",
@@ -15,18 +15,16 @@ describe("Prestige classes browsing (#92)", () => {
     expect(existsSync(pagePath)).toBe(true);
 
     const page = readSrc("src/pages/prestige-classes/index.astro");
-    expect(page).toContain("isPrestigeClass");
-    expect(page).toContain("SYSTEMS");
-    expect(page).toContain("SectionHeading");
-    expect(page).toContain("sys-pill");
-    expect(page).toContain("<ClassRoster");
-    expect(page).toContain("bookMetaMap={bookMetaMap}");
-    const roster = readSrc("src/components/ClassRoster.astro");
-    expect(roster).toContain("class-roster");
-    expect(roster).toContain("class-item");
-    expect(roster).toContain("talent-source");
-    expect(page).toMatch(/href=\{`#\$\{group\.system\}`\}/);
-    expect(page).toContain("id={group.system}");
+    const browse = readSrc("src/lib/prestigeBrowse.ts");
+    expect(browse).toContain("isPrestigeClass");
+    expect(browse).toContain("SYSTEMS");
+    expect(page).toContain("BrowseControls");
+    expect(page).toContain("BrowseTable");
+    expect(page).toContain("browseFilterClient");
+    expect(page).toContain("bookMetaMap={maps.bookMetaMap}");
+    expect(page).toContain('idPrefix="prestige"');
+    expect(page).toContain('headingTag="h1"');
+    expect(page).toContain("showDescToggle={false}");
     expect(Object.keys(SYSTEMS)).toEqual([
       "power",
       "might",
@@ -48,6 +46,7 @@ describe("Prestige classes browsing (#92)", () => {
     ];
     for (const id of hardcodedIds) {
       expect(page).not.toContain(id);
+      expect(browse).not.toContain(id);
     }
 
     expect(page).not.toMatch(/\.length\s*\}\s*(?:class|prestige)/i);

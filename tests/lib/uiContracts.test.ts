@@ -246,7 +246,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(table).toContain('class="browse-letter-group" data-letter={letter}');
     // The description toggle shares the A–Z row instead of the filter row.
     expect(table).toMatch(
-      /class="browse-jump-row"[\s\S]*-jump`[\s\S]*<\/nav>\s*<label class="browse-desc-toggle">/,
+      /class="browse-jump-row"[\s\S]*-jump`[\s\S]*<\/nav>[\s\S]*<label class="browse-desc-toggle">/,
     );
     expect(controls).not.toContain("-desc`");
     expect(feats).not.toContain("feats-intro");
@@ -285,7 +285,6 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const spherePage = readSrc("src/lib/spherePage.ts");
     const mobileToc = readSrc("src/components/SphereMobileToc.astro");
     const workbench = readSrc("src/components/SphereWorkbench.astro");
-    const tagRow = readSrc("src/components/TagRow.astro");
     const pagesIndex = readSrc("src/pages/pages/index.astro");
     const archetypesIndex = readSrc("src/pages/archetypes/index.astro");
     const tagsIndex = readSrc("src/pages/tags/index.astro");
@@ -296,7 +295,6 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(mobileToc).not.toContain("sphere-mobile-toc-count");
     expect(workbench).not.toContain("sphere-seg-count");
     expect(workbench).not.toContain("All books ({");
-    expect(tagRow).not.toContain("tag-count");
     expect(pagesIndex).not.toContain("pages indexed");
     expect(archetypesIndex).not.toContain("archetype{");
     expect(archetypesIndex).not.toContain("totalCount");

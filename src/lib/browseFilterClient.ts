@@ -27,6 +27,7 @@ import {
   hasActiveBrowseFilters,
   letterOf,
   parseBrowseParams,
+  parsePagesHash,
   rowMatches,
   serializeBrowseParams,
 } from "@/lib/browseFilter";
@@ -52,10 +53,10 @@ interface BrowseEls {
   root: HTMLElement;
   search: HTMLInputElement;
   sort: HTMLSelectElement;
-  desc: HTMLInputElement;
-  system: HTMLSelectElement;
-  category: HTMLSelectElement;
-  tags: HTMLSelectElement;
+  desc: HTMLInputElement | null;
+  system: HTMLSelectElement | null;
+  category: HTMLSelectElement | null;
+  tags: HTMLSelectElement | null;
   heading: HTMLElement;
   table: HTMLElement;
   empty: HTMLElement;
@@ -134,7 +135,7 @@ function collectEls(): BrowseEls | null {
     heading: id<HTMLElement>("heading"),
     table: id<HTMLElement>("table"),
     empty,
-    emptyMsg: empty.querySelector(".browse-empty-msg") as HTMLElement,
+    emptyMsg: empty?.querySelector(".browse-empty-msg") as HTMLElement,
     reset: id<HTMLButtonElement>("reset"),
     activeBar: id<HTMLElement>("active-bar"),
     activeReset: id<HTMLElement>("active-reset"),
@@ -163,10 +164,12 @@ function readRowData(row: HTMLElement): BrowseRowData {
 function currentState(els: BrowseEls): BrowseState {
   return {
     q: els.search.value.trim(),
-    system: els.system.value,
-    category: els.category.value,
-    tags: Array.from(els.tags.selectedOptions).map((o) => o.value),
-    desc: els.desc.checked,
+    system: els.system?.value ?? "",
+    category: els.category?.value ?? "",
+    tags: els.tags
+      ? Array.from(els.tags.selectedOptions).map((o) => o.value)
+      : [],
+    desc: els.desc?.checked ?? false,
   };
 }
 
@@ -180,11 +183,9 @@ function applyGroup(
   let visible = 0;
   group.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
     const data = readRowData(row);
-    const allowed = isEntryVisibleForPreferences(
-      data.system,
-      data.provenance,
-      prefs,
-    );
+    const allowed =
+      !data.provenance ||
+      isEntryVisibleForPreferences(data.system, data.provenance, prefs);
     const ok = allowed && rowMatches(data, state, descText);
     row.hidden = !ok;
     if (ok) visible += 1;
@@ -193,10 +194,25 @@ function applyGroup(
   return visible;
 }
 
+function formatCategoryHeading(label: string, noun: string): string {
+  const lower = label.toLowerCase();
+  const nounLower = noun.toLowerCase();
+  if (
+    lower.endsWith(nounLower) ||
+    (nounLower === "pages" &&
+      (lower === "prestige classes" ||
+        lower.endsWith("articles") ||
+        lower === "example builds"))
+  ) {
+    return `Browse ${label}`;
+  }
+  return `Browse ${label} ${noun}`;
+}
+
 function updateHeading(ctx: Ctx, category: string): void {
   const label = ctx.categoryLabels.get(category);
   ctx.els.heading.textContent = category
-    ? `Browse ${label ?? category} ${ctx.noun}`
+    ? formatCategoryHeading(label ?? category, ctx.noun)
     : `Browse All ${ctx.noun}`;
 }
 
@@ -223,15 +239,18 @@ function syncJumpStrip(ctx: Ctx): void {
     });
 }
 
-function syncActiveBar(ctx: Ctx, state: BrowseState): void {
+function syncActiveBar(ctx: Ctx, state: BrowseState, visible: number): void {
   if (ctx.els.activeBar) {
-    ctx.els.activeBar.hidden = !hasActiveBrowseFilters(state);
+    ctx.els.activeBar.hidden = visible === 0 || !hasActiveBrowseFilters(state);
   }
 }
 
 function apply(ctx: Ctx): void {
   if (ctx.destroyed) return;
   const state = currentState(ctx.els);
+  if (!ctx.tailLoaded && ctx.tailUrl && hasActiveBrowseFilters(state)) {
+    void loadBrowseTail(ctx);
+  }
   let visible = 0;
   ctx.els.table
     .querySelectorAll<HTMLElement>(".browse-letter-group, .browse-flat-group")
@@ -239,10 +258,13 @@ function apply(ctx: Ctx): void {
       visible += applyGroup(g, state, ctx.descText.value, ctx.prefs);
     });
   updateHeading(ctx, state.category);
-  syncActiveBar(ctx, state);
+  syncActiveBar(ctx, state, visible);
   syncJumpStrip(ctx);
   ctx.els.empty.hidden = visible !== 0;
-  ctx.els.emptyMsg.textContent = `No ${ctx.noun.toLowerCase()} match your search and filters.`;
+  ctx.els.emptyMsg.textContent =
+    !ctx.tailLoaded && ctx.tailUrl
+      ? `Loading remaining ${ctx.noun.toLowerCase()}…`
+      : `No ${ctx.noun.toLowerCase()} match your search and filters.`;
   history.replaceState(history.state, "", queryFor(state));
 }
 
@@ -361,7 +383,7 @@ async function fetchDescText(
 }
 
 function shouldSkipDescLoad(ctx: Ctx): boolean {
-  return ctx.destroyed || Boolean(ctx.descText.value);
+  return !ctx.searchTextUrl || ctx.destroyed || Boolean(ctx.descText.value);
 }
 
 async function loadDescText(ctx: Ctx): Promise<void> {
@@ -389,29 +411,35 @@ function buildFilters(ctx: Ctx): void {
     clearDebounce(ctx);
     apply(ctx);
   };
-  ctx.instances.system = trackSelect(
-    createTomSelect(ctx.els.system, {
-      maxItems: 1,
-      plugins: ["clear_button"],
-      placeholder: "Any system…",
-      onChange,
-    }),
-  );
-  ctx.instances.category = trackSelect(
-    createTomSelect(ctx.els.category, {
-      maxItems: 1,
-      plugins: ["clear_button"],
-      placeholder: "All categories…",
-      onChange,
-    }),
-  );
-  ctx.instances.tags = trackSelect(
-    createTomSelect(ctx.els.tags, {
-      plugins: ["remove_button"],
-      placeholder: "Any tags…",
-      onChange,
-    }),
-  );
+  if (ctx.els.system) {
+    ctx.instances.system = trackSelect(
+      createTomSelect(ctx.els.system, {
+        maxItems: 1,
+        plugins: ["clear_button"],
+        placeholder: ctx.els.system.dataset.placeholder || "Any system…",
+        onChange,
+      }),
+    );
+  }
+  if (ctx.els.category) {
+    ctx.instances.category = trackSelect(
+      createTomSelect(ctx.els.category, {
+        maxItems: 1,
+        plugins: ["clear_button"],
+        placeholder: ctx.els.category.dataset.placeholder || "All categories…",
+        onChange,
+      }),
+    );
+  }
+  if (ctx.els.tags) {
+    ctx.instances.tags = trackSelect(
+      createTomSelect(ctx.els.tags, {
+        plugins: ["remove_button"],
+        placeholder: ctx.els.tags.dataset.placeholder || "Any tags…",
+        onChange,
+      }),
+    );
+  }
 }
 
 function clearSelections(ctx: Ctx): void {
@@ -425,17 +453,17 @@ function setIfPresent(inst: Selectable | null, value: string | string[]): void {
 }
 
 function restoreSelections(ctx: Ctx, state: BrowseState): void {
-  setIfPresent(ctx.instances.system, state.system);
-  setIfPresent(ctx.instances.category, state.category);
-  setIfPresent(ctx.instances.tags, state.tags);
-  ctx.els.desc.checked = state.desc;
+  setIfPresent(ctx.instances.system ?? null, state.system);
+  setIfPresent(ctx.instances.category ?? null, state.category);
+  setIfPresent(ctx.instances.tags ?? null, state.tags);
+  if (ctx.els.desc) ctx.els.desc.checked = state.desc;
   if (state.q) ctx.els.search.value = state.q;
 }
 
 function resetFilters(ctx: Ctx): void {
   clearDebounce(ctx);
   ctx.els.search.value = "";
-  ctx.els.desc.checked = false;
+  if (ctx.els.desc) ctx.els.desc.checked = false;
   clearSelections(ctx);
   apply(ctx);
 }
@@ -456,7 +484,7 @@ async function jumpToLetter(ctx: Ctx, letter: string): Promise<void> {
   if (ctx.destroyed) return;
   // Keyboard users carry on from this row, not from the jump strip.
   scrollToLetter(ctx, letter)
-    ?.querySelector<HTMLElement>(".browse-name-link")
+    ?.querySelector<HTMLElement>(".browse-name-link, .talent-tag")
     ?.focus({ preventScroll: true });
 }
 
@@ -507,9 +535,9 @@ function bindEvents(ctx: Ctx): void {
     ctx.debounce = setTimeout(() => apply(ctx), DEBOUNCE_MS);
   });
   ctx.els.sort.addEventListener("change", () => void changeSort(ctx));
-  ctx.els.desc.addEventListener("change", async () => {
+  ctx.els.desc?.addEventListener("change", async () => {
     clearDebounce(ctx);
-    if (ctx.els.desc.checked) await loadDescText(ctx);
+    if (ctx.els.desc?.checked) await loadDescText(ctx);
     apply(ctx);
   });
   ctx.els.reset.addEventListener("click", () => resetFilters(ctx));
@@ -521,9 +549,9 @@ function bindEvents(ctx: Ctx): void {
 }
 
 function removePlaceholders(els: BrowseEls): void {
-  document.getElementById(`${els.system.id}-placeholder`)?.remove();
-  document.getElementById(`${els.category.id}-placeholder`)?.remove();
-  document.getElementById(`${els.tags.id}-placeholder`)?.remove();
+  for (const el of [els.system, els.category, els.tags]) {
+    if (el) document.getElementById(`${el.id}-placeholder`)?.remove();
+  }
 }
 
 /** Escape a string for safe interpolation into an HTML attribute. */
@@ -670,7 +698,7 @@ function createLetterGroup(letter: string): HTMLElement {
 
 /** Load the tail once; concurrent callers share the in-flight request. */
 function loadBrowseTail(ctx: Ctx): Promise<void> {
-  if (ctx.tailLoaded || ctx.destroyed) return Promise.resolve();
+  if (!ctx.tailUrl || ctx.tailLoaded || ctx.destroyed) return Promise.resolve();
   ctx.tailRequest ??= fetchBrowseTail(ctx).finally(() => {
     ctx.tailRequest = null;
   });
@@ -755,9 +783,13 @@ function initBrowseFilter(): void {
   if (!els) return;
 
   const categoryLabels = new Map<string, string>();
-  for (const opt of Array.from(els.category.options)) {
-    categoryLabels.set(opt.value, opt.text);
+  if (els.category) {
+    for (const opt of Array.from(els.category.options)) {
+      categoryLabels.set(opt.value, opt.text);
+    }
   }
+  const tailUrl = els.root.dataset.tailUrl || "";
+  const searchTextUrl = els.root.dataset.searchTextUrl || "";
   const ctx: Ctx = {
     els,
     noun: els.heading.dataset.browseNoun ?? "Entries",
@@ -766,7 +798,7 @@ function initBrowseFilter(): void {
     descText: { value: null },
     debounce: null,
     destroyed: false,
-    tailLoaded: false,
+    tailLoaded: !tailUrl,
     tailRequest: null,
     pendingScrubLetter: null,
     controller: new AbortController(),
@@ -774,9 +806,8 @@ function initBrowseFilter(): void {
       Object.entries(SYSTEMS).map(([id, sys]) => [id, sys.route]),
     ),
     prefs: readPreferences(),
-    tailUrl: els.root.dataset.tailUrl || url("/feats/data.json"),
-    searchTextUrl:
-      els.root.dataset.searchTextUrl || url("/feats/search-text.json"),
+    tailUrl,
+    searchTextUrl,
   };
   activeContexts.add(ctx);
 
@@ -784,13 +815,17 @@ function initBrowseFilter(): void {
   clearSelections(ctx);
 
   const state = parseBrowseParams(window.location.search);
+  if (!window.location.search && els.root.dataset.hashMode === "pages") {
+    Object.assign(state, parsePagesHash(window.location.hash));
+  }
   restoreSelections(ctx, state);
   removePlaceholders(els);
   bindEvents(ctx);
 
   const start = async () => {
-    if (state.desc) await loadDescText(ctx);
+    if (state.desc && ctx.searchTextUrl) await loadDescText(ctx);
     apply(ctx);
+    if (!ctx.tailUrl) return;
     const idle = (cb: () => void) =>
       "requestIdleCallback" in window
         ? (window as any).requestIdleCallback(cb, { timeout: 2000 })

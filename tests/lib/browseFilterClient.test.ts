@@ -36,7 +36,7 @@ beforeEach(() => {
     return 1;
   });
   document.body.innerHTML = `
-    <div data-browse-root="feats">
+    <div data-browse-root="feats" data-tail-url="/feats/data.json" data-search-text-url="/feats/search-text.json">
       <h1 id="feats-heading" data-browse-noun="Feats">Browse All Feats</h1>
       <input id="feats-search" />
       <select id="feats-sort">
@@ -427,25 +427,35 @@ describe("browseFilterClient continuous table, jump strip, and reset bar", () =>
     vi.restoreAllMocks();
   });
 
-  it("shows the reset bar only while a filter is active", async () => {
+  it("shows the reset bar only while a filter is active and results are non-empty", async () => {
     mountNavigation();
     stubTail();
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
 
     const bar = document.getElementById("feats-active-bar") as HTMLElement;
+    const empty = document.getElementById("feats-empty") as HTMLElement;
     const search = document.getElementById("feats-search") as HTMLInputElement;
     expect(bar.hidden).toBe(true);
+
+    search.value = "alpha";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    expect(bar.hidden).toBe(false);
+    expect(empty.hidden).toBe(true);
+    expect(jumpButton("A").disabled).toBe(false);
 
     search.value = "zzz";
     search.dispatchEvent(new Event("input"));
     await new Promise((resolve) => setTimeout(resolve, 260));
-    expect(bar.hidden).toBe(false);
+    expect(bar.hidden).toBe(true);
+    expect(empty.hidden).toBe(false);
     expect(jumpButton("A").disabled).toBe(true);
 
     document.getElementById("feats-active-reset")?.click();
     expect(search.value).toBe("");
     expect(bar.hidden).toBe(true);
+    expect(empty.hidden).toBe(true);
     expect(jumpButton("A").disabled).toBe(false);
   });
 });
@@ -949,5 +959,152 @@ describe("browseTailResponse tooltip deduplication", () => {
     expect(json.tail[0].dt).toBe("bonus-weapon");
     expect(json.tail[1].dt).toBe("bonus-weapon");
     expect(json.tail[2]).not.toHaveProperty("dt");
+  });
+});
+
+describe("browseFilterClient generalized catalogs (optional controls, hashMode, tail loading)", () => {
+  it("works without system/category/tags/desc controls and makes no tail/desc fetches when URLs are absent", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    document.body.innerHTML = `
+      <div data-browse-root="tags">
+        <h1 id="tags-heading" data-browse-noun="Tags">Browse All Tags</h1>
+        <input id="tags-search" />
+        <select id="tags-sort"><option value="asc">A-Z</option></select>
+        <button id="tags-reset" type="button">Reset</button>
+        <div id="tags-empty" hidden><span class="browse-empty-msg"></span></div>
+        <div id="tags-table">
+          <table>
+            <tbody class="browse-letter-group" data-letter="F">
+              <tr class="browse-row" data-name="fire" data-search="fire power might" data-system="power might" data-category="general" data-tags="" data-href="/tags/fire/">
+                <td>Fire</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    localStorage.setItem("pref:hidden-publishers", '["drop-dead-studios"]');
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await flush();
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    // Provenance-free rows stay visible regardless of publisher filters
+    const row = document.querySelector<HTMLElement>('[data-name="fire"]');
+    expect(row?.hidden).toBe(false);
+  });
+
+  it("parses legacy #pages-power-rules hash when search is empty and formats headings without noun duplication", async () => {
+    history.replaceState({}, "", "/spheres-wiki/pages/#pages-power-rules");
+    document.body.innerHTML = `
+      <div data-browse-root="pages" data-hash-mode="pages">
+        <h1 id="pages-heading" data-browse-noun="Pages">Browse All Pages</h1>
+        <input id="pages-search" />
+        <select id="pages-system"><option value="power">Spheres of Power</option></select>
+        <select id="pages-category">
+          <option value="rules">Rules &amp; Subsystems</option>
+          <option value="prestige-classes">Prestige Classes</option>
+        </select>
+        <select id="pages-sort"><option value="asc">A-Z</option></select>
+        <button id="pages-reset" type="button">Reset</button>
+        <div id="pages-empty" hidden><span class="browse-empty-msg"></span></div>
+        <div id="pages-table">
+          <table>
+            <tbody class="browse-letter-group" data-letter="S">
+              <tr class="browse-row power" data-name="spellcrafting" data-search="spellcrafting" data-system="power" data-category="rules" data-tags="" data-href="/power/articles/spellcrafting/"><td>Spellcrafting</td></tr>
+            </tbody>
+            <tbody class="browse-letter-group" data-letter="B">
+              <tr class="browse-row power" data-name="bokor" data-search="bokor" data-system="power" data-category="prestige-classes" data-tags="" data-href="/power/classes/bokor/"><td>Bokor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    expect(document.getElementById("pages-heading")?.textContent).toBe(
+      "Browse Rules & Subsystems Pages",
+    );
+    expect(
+      document.querySelector<HTMLElement>('[data-name="spellcrafting"]')
+        ?.hidden,
+    ).toBe(false);
+    expect(
+      document.querySelector<HTMLElement>('[data-name="bokor"]')?.hidden,
+    ).toBe(true);
+    expect(window.location.search).toBe("?system=power&category=rules");
+
+    const category = document.getElementById(
+      "pages-category",
+    ) as HTMLSelectElement;
+    category.value = "prestige-classes";
+    category.dispatchEvent(new Event("change"));
+    // Triggering apply via reset/search isn't needed if TomSelect isn't wired; check heading logic directly via search + category value
+    const search = document.getElementById("pages-search") as HTMLInputElement;
+    search.value = "bokor";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    expect(document.getElementById("pages-heading")?.textContent).toBe(
+      "Browse Prestige Classes",
+    );
+  });
+
+  it("shows loading message instead of empty-state flash when searching before tail loads", async () => {
+    let resolveFetch: (v: unknown) => void = () => {};
+    const fetchMock = vi.fn().mockReturnValue(
+      new Promise((resolve) => {
+        resolveFetch = resolve;
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "zephyr";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const empty = document.getElementById("feats-empty") as HTMLElement;
+    const emptyMsg = empty.querySelector(".browse-empty-msg") as HTMLElement;
+    expect(empty.hidden).toBe(false);
+    expect(emptyMsg.textContent).toBe("Loading remaining feats…");
+
+    resolveFetch({
+      ok: true,
+      json: async () => ({
+        cap: 1,
+        total: 2,
+        labels: {},
+        tail: [
+          {
+            n: "Zephyr Strike",
+            u: "/power/feats/general/zephyr-strike/",
+            sys: "power",
+            k: "power",
+            sl: "Spheres of Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            p: "",
+            m: "Summary",
+            q: "zephyr strike",
+          },
+        ],
+      }),
+    });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(empty.hidden).toBe(true);
+    expect(
+      document.querySelector<HTMLElement>('[data-name="zephyr strike"]')
+        ?.hidden,
+    ).toBe(false);
   });
 });

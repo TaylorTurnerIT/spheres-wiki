@@ -9,6 +9,7 @@ import {
   hasActiveBrowseFilters,
   letterOf,
   parseBrowseParams,
+  parsePagesHash,
   pickScrubLetter,
   rowMatches,
   rowPassesFilters,
@@ -63,6 +64,43 @@ describe("rowPassesFilters", () => {
       rowPassesFilters(row, state({ tags: ["counterspell", "feat"] })),
     ).toBe(true);
     expect(rowPassesFilters(row, state({ tags: ["missing"] }))).toBe(false);
+  });
+
+  it("matches multi-system rows when system is space-separated", () => {
+    const multiRow: BrowseRowData = {
+      ...row,
+      system: "power might guile",
+    };
+    expect(rowPassesFilters(multiRow, state({ system: "power" }))).toBe(true);
+    expect(rowPassesFilters(multiRow, state({ system: "might" }))).toBe(true);
+    expect(rowPassesFilters(multiRow, state({ system: "champions" }))).toBe(
+      false,
+    );
+    expect(
+      rowPassesFilters({ ...row, system: "" }, state({ system: "power" })),
+    ).toBe(false);
+  });
+});
+
+describe("parsePagesHash", () => {
+  it("maps legacy system, prestige-classes, and topic hashes to browse state", () => {
+    expect(parsePagesHash("#power")).toEqual({ system: "power" });
+    expect(parsePagesHash("#might")).toEqual({ system: "might" });
+    expect(parsePagesHash("#guile")).toEqual({ system: "guile" });
+    expect(parsePagesHash("#champions")).toEqual({ system: "champions" });
+    expect(parsePagesHash("#prestige-classes")).toEqual({
+      category: "prestige-classes",
+    });
+    expect(parsePagesHash("#pages-power-rules")).toEqual({
+      system: "power",
+      category: "rules",
+    });
+    expect(parsePagesHash("#pages-might-getting-started")).toEqual({
+      system: "might",
+      category: "getting-started",
+    });
+    expect(parsePagesHash("#unknown")).toEqual({});
+    expect(parsePagesHash("")).toEqual({});
   });
 });
 
