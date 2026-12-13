@@ -85,7 +85,7 @@ The built-in themes ship, plus one user-built `custom` theme. `src/config/themes
 | Polarity | Theme id → label |
 |----------|------------------|
 | Light | `light` → Light (default) · `light-vellum` → Ivory Vellum · `light-sage` → Botanical Folio · `light-slate` → Glacier Ledger · `light-linen` → Warm Linen · `light-lavender` → Arcane Folio · `light-moss` → Herbarium · `light-rose` → Wax & Vellum · `light-high-contrast` → High-Contrast Parchment (AAA) · `light-aon` → Classic Reference |
-| Dark | `dark-night` → Dark Night (default) · `dark-night-glacier` → Dark Night (Glacier) · `dark-night-d` → Dark Night (Cyan D) · `dark-parchment` → Aged Leather · `dark-smoked-umber` → Smoked Umber · `dark-mahogany` → Mahogany & Wax Seal · `dark-vellum-slate` → Candlelit Vellum-Slate · `dark-obsidian` → Obsidian & Brass · `dark-forest` → Verdant Library · `dark-plum` → Arcane Twilight · `dark-high-contrast` → High-Contrast Ink (AAA) · `dark-aon` → Archives of Nethys · `dark-orc` → Orchives |
+| Dark | `dark-night` → Dark Night (default) · `dark-parchment` → Aged Leather · `dark-smoked-umber` → Smoked Umber · `dark-mahogany` → Mahogany & Wax Seal · `dark-vellum-slate` → Candlelit Vellum-Slate · `dark-obsidian` → Obsidian & Brass · `dark-forest` → Verdant Library · `dark-plum` → Arcane Twilight · `dark-high-contrast` → High-Contrast Ink (AAA) · `dark-aon` → Archives of Nethys · `dark-orc` → Orchives |
 
 - **Attributes:** the root element carries `data-theme` (the id) and `data-polarity` (`light` or `dark`). An inline script in `Base.astro` sets both before first paint.
 - **Polarity:** write dark-mode rules against `:root[data-polarity="dark"]`, never against a list of theme ids. Shadows, image backings, and tag-tier mixes use it, so `custom` themes work too.
@@ -112,7 +112,7 @@ Users can clone a preset, generate a palette from hue, tint, depth, and contrast
 The color-math modules (`colorMath`, `colorPareto`, `themeSynth`) load on `/preferences/` only. Do not import them from header or layout code.
 
 ### Home Hero
-`light` and `light-vellum` use the painted parchment art. `dark-night`, `dark-night-glacier`, and `dark-night-d` use the night art. Every other theme, including `custom`, uses a gradient vignette built from its own `--clr-bg`, `--clr-surface`, and `--clr-brand`.
+`light` and `light-vellum` use the painted parchment art. `dark-night` uses the night art. Every other theme, including `custom`, uses a gradient vignette built from its own `--clr-bg`, `--clr-surface`, and `--clr-brand`.
 
 ---
 
