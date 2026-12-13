@@ -25,7 +25,7 @@ Practitioners who train in certain spheres focused on unarmed combat, such as Bo
 
 ### Practitioner Unarmed Damage
 
-| Level | Damage (Small) | Damage (Medium) | Damage (Large) |
+| Level | Damage (Small Practitioner) | Damage (Medium Practitioner) | Damage (Large Practitioner) |
 |---|---|---|---|
 | 1-3 talents | 1d3 | 1d4 | 1d6 |
 | 4-7 talents | 1d4 | 1d6 | 1d8 |
