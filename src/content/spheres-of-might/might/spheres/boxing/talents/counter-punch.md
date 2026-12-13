@@ -10,7 +10,7 @@ You may ready an action to make an attack with a light melee weapon against the 
 
 You can apply a single talent with the (counter) tag to a counter punch.
 
-Whenever you ready a counter punch, you can decide on an additional trigger for your prepared attack from the following list:
+Whenever you ready a counter punch, you can decide on an additional trigger for your prepared attack from the following list; if the trigger is met, the readied attack qualifies as a counter punch (if an action would also provoke an attack of opportunity, you may choose in which order you wish to resolve your attacks):
 
 * A hostile creature making an attack roll, other than as part of a combat maneuver
 * A hostile creature attempting a combat maneuver

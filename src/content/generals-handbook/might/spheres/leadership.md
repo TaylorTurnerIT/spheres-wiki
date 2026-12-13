@@ -19,7 +19,7 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-Practitioners of the Leadership sphere learn how to gather, organize, and command others. When you gain the Leadership sphere, you gain 5 ranks in the Diplomacy skill, plus 5 ranks per additional talent spent in the Leadership sphere (maximum ranks equal to your total Hit Dice). If you already have ranks in the Diplomacy skill you may immediately retrain them. Both base packages of the Leadership sphere require significant time investment and thus are unsuitable for being granted as a temporary talent. Likewise, no (followers) talents may be granted as temporary talents. (Cohort) talents that do not affect the type or number of creatures you can recruit may be gained as temporary talents if you have the (cohort) package.
+Practitioners of the Leadership sphere learn how to gather, organize, and command others. When you gain the Leadership sphere, you gain 5 ranks in the Diplomacy skill, plus 5 ranks per additional talent spent in the Leadership sphere (maximum ranks equal to your total Hit Dice). If you already have ranks in the Diplomacy skill you may immediately retrain them. Both base packages of the Leadership sphere require significant time investment and thus are unsuitable for being granted as a temporary talent. Likewise, no (follower) talents may be granted as temporary talents. (Cohort) talents that do not affect the type or number of creatures you can recruit may be gained as temporary talents if you have the (cohort) package.
 
 If you possess multiple spheres that grant ranks in Diplomacy, you gain a competence bonus on Diplomacy checks equal to half your base attack bonus instead of retraining the ranks multiple times. This is only applied once.
 
