@@ -23,3 +23,5 @@ classTable: "{\"extraHeaders\":[\"AC Bonus\",\"Any\",\"Utility\"],\"specialSourc
 ---
 
 Empathic and strong-willed, envoys are adept at conversation in most forms, and often act as bridges and emissaries between people and communities. This inner knack for connection and understanding lend envoys to be rather well-known among those they speak to, and are capable of forming strong bonds with people very quickly.
+
+**Role:** Envoys thrive the most in social situations. Using their ability to form bonds with others, they can use this to gain important information or to hinder those that wish to harm them. In the throes of battle, the envoy tears at the spirit of their enemies while keeping the spirits of their allies high, pushing them to continue fighting no matter what.

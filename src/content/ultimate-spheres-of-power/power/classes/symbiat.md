@@ -30,3 +30,5 @@ classTable: "{\"extraHeaders\":[\"AC Bonus\",\"Pushed Movement\"],\"specialSourc
 ---
 
 Symbiats are fused creatures, where psionic aberrations are pulled in (usually through a horrific process) to inhabit the mind of a caster. Their mastery of mental abilities makes them good leaders, and their psionic powers make them even better at supporting others.
+
+**Role:** A symbiat's abilities make them masters of defence and can push both themselves and their teammates to powerful new heights with the psionics.

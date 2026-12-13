@@ -41,3 +41,11 @@ At 18th level, the envoy's presence in any situation is so emotionally and physi
 These negative levels are cumulative (but cannot kill the creature), and last for as long as they remain within the envoy's presence, plus 1 round after they leave. If these negative levels would reduce the creature to 0 Hit Dice, they do not suffer the negative level that would kill them, and instead take 4 points of Constitution drain (even if they are normally immune to ability drain, minimum 1) and become staggered for as long as they suffer from the negative levels.
 
 This ability only functions while the envoy is conscious, not if he is unconscious or dead.
+
+#### Forte-Specific Flairs
+
+An envoy who chooses the discord forte adds the following flairs to those he may select:
+
+- Antagonizing Words [phrase] (Ex)
+- Slanderous Rumors (requires envoy 9, spread rumor)
+- Vicious Critique (requires envoy 5)

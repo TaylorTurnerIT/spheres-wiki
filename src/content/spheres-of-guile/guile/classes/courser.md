@@ -34,3 +34,5 @@ classTable: "{\"extraHeaders\":[\"Fast Movement\",\"Any\",\"Utility\"],\"special
 ---
 
 Scavengers and gatherers, coursers traverse the wild, using its plentiful bounties to aid themselves and those traveling with them. Others may treat nature as an obstacle or something to fear— the courser instead sees nature as something to thrive within. These coursers make excellent scouts and cooks, and are known to rarely allow their prey to escape.
+
+**Role:** Coursers are survivors at their very core—being both vigilant and resourceful, they provide a careful eye and a full stomach to any group they find themselves in. In combat, the courser is swift and relentless, closing the gap between their enemies, landing decimating blows to those on the brink, and ensuring that any attempts of escape are brief and painful.

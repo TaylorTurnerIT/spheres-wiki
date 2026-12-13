@@ -37,3 +37,10 @@ At 14th level, whenever the envoy uses his trusted words influence use, he can a
 #### Spectacular Presence (Ex)
 
 At 18th level, the envoy's presence is all that is required to inspire and impress those around him. All creatures within 30 feet of the envoy must succeed at a Will saving throw for each minute they spend within this area or become impressed with the envoy for 8 hours. While a creature is impressed with the envoy, he may add his powerful personality bonus as a morale bonus to saving throws attempted against effects that originate from the impressed creature. This ability only functions while the envoy is conscious, not if he is unconscious or dead.
+
+#### Forte-Specific Flairs
+
+An envoy who chooses the spectacle forte adds the following flairs to those he may select:
+
+- Compelling Presence (requires envoy 5)
+- Preferential Treatment (requires envoy 9)
