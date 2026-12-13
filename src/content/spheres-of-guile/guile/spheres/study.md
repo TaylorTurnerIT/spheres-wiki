@@ -23,11 +23,13 @@ Operatives of the Study sphere are able to use their vast knowledge to their adv
 
 **Associated Skill:** A single Knowledge or Lore skill of your choice.
 
-You gain the following benefits when you gain the Study sphere:
+You gain the following benefits when you gain the Study sphere.
 
 When you gain the Study sphere, you gain 5 ranks in the associated skill, plus 5 ranks per additional talent spent in the Study sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the chosen Knowledge or Lore skill you may immediately retrain them.
 
 **Skill Leverage:** You unlock skill leverage with the associated skill, plus one Knowledge or Lore skill of your choice.
+
+**Bonus Talent:** When you first gain the Study sphere, you gain one (theory) talent of your choice. It cannot be an exceptional talent. If you choose one with the [utility] tag, you can take the Study base sphere as a [utility] talent.
 
 You also acquire the Knowledgeable, Prescient Study, and Theorize abilities.
 

@@ -38,6 +38,8 @@ When you gain a package, you choose one of the package's associated skills to de
 
 **Bonus Talent:** You gain a single (act), (dance), (instrumental), or (lyric) talent, depending on the package you chose. It cannot be an exceptional talent. If the bonus talent you choose is a [utility] talent, you can take the base sphere as a [utility] talent.
 
+## Performance Sphere Packages
+
 [Act Package]
 
 [Dance Package]

@@ -20,7 +20,7 @@ Operatives of the Body Control sphere are skilled at meditation and unlocking th
 
 **Associated Skill:** Escape Artist.
 
-You gain the following benefits when you gain the Body Control sphere:
+You gain the following benefits when you gain the Body Control sphere.
 
 When you gain the Body Control sphere, you gain 5 ranks in Escape Artist, plus 5 ranks per additional talent spent in the Body Control sphere (maximum ranks equal to your Hit Dice). If you already have ranks in Escape Artist, you may immediately retrain them.
 
@@ -28,7 +28,7 @@ When you gain the Body Control sphere, you gain 5 ranks in Escape Artist, plus 5
 
 **Bonus Talent:** You gain a (control) talent of your choice when you gain the Body Control sphere. It cannot be an exceptional talent. If the (control) talent you choose is a [utility] talent, you can take the base sphere as a [utility] talent.
 
-You also acquire the Meditate and Slip Past abilities.
+You also gain the Meditate and Slip Past abilities.
 
 [Meditate]
 

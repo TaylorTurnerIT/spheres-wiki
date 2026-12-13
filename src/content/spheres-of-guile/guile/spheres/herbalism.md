@@ -73,7 +73,7 @@ When creating a concoction, you may choose to create either an aroma, tincture o
 
 Most concoctions list one or more twists. A twist grants additional or altered effects to a concoction, requiring you to spend the listed additional herbs as part of its creation. A concoction can have multiple different twists but you cannot add a specific twist more than once to a concoction (unless otherwise noted).
 
-## Remedy Talents
+### Remedy Talents
 
 You must have the (remedy) package to gain (remedy) talents.
 
