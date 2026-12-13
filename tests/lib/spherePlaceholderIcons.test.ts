@@ -133,6 +133,7 @@ describe("Game-icons.net placeholder sphere medallions", () => {
 
   it("attributes Game-icons.net and Noun Project CC BY 3.0 authors in legal.md", () => {
     expect(legalSource).toContain("### Icon Attribution");
+    expect(legalSource).toContain("(with minor modifications)");
     for (const credit of [
       "Game-icons.net",
       "CC BY 3.0",
@@ -144,6 +145,30 @@ describe("Game-icons.net placeholder sphere medallions", () => {
       "https://thenounproject.com/icon/crossed-axes-240658/",
     ]) {
       expect(legalSource).toContain(credit);
+    }
+  });
+
+  it("uses polished processor, magic-swirl, and ringless circumcenter-aligned pentagram paths", () => {
+    const technomancy = extractSymbolBlock("technomancy");
+    expect(technomancy).toContain("M228.844 32.22");
+    expect(technomancy).not.toContain("M413.72 19.395");
+
+    const veilweaving = extractSymbolBlock("veilweaving");
+    expect(veilweaving).toContain("M247.79 18.734");
+    expect(veilweaving).not.toContain("M477.117 18");
+
+    const occultism = extractSymbolBlock("occultism");
+    expect(occultism).toContain(
+      'transform="translate(71.68 55.01) scale(0.72)"',
+    );
+    for (const arcCmd of [
+      "a183.269",
+      "a182.425",
+      "a182.447",
+      "a181.922",
+      "a183.685",
+    ]) {
+      expect(occultism).not.toContain(arcCmd);
     }
   });
 
