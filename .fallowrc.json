@@ -35,6 +35,7 @@
     "scripts/parse-pilot-and-builds.mjs",
     "scripts/reconcile-wikidot-inventory.mjs",
     "scripts/validate-entries.mjs",
+    "scripts/generate-self-conflicts-report.mjs",
     "scripts/fuzz-ux.mjs",
     "scripts/palette-tool.mjs"
   ],
