@@ -2473,6 +2473,10 @@
       "sourceDescription": "channeling-feats.txt#tab:Ultimate"
     },
     {
+      "key": "pathfinder-ultimate-magic:power:versatile-channeler",
+      "sourceDescription": "soul-weaver.txt"
+    },
+    {
       "key": "ultimate-spheres-of-power:power:blessingblight-mastery",
       "sourceDescription": "channeling-feats.txt#tab:Ultimate"
     },
