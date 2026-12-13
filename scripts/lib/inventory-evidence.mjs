@@ -221,7 +221,26 @@ export function parseSourcePage(text) {
     const found = classifyLine(line);
     if (found) addAnchor(state, found, index);
   }
-  return { lines, anchors: state.anchors };
+  const byKey = new Map();
+  const bullets = [];
+  for (let position = 0; position < state.anchors.length; position++) {
+    const anchor = state.anchors[position];
+    const entry = { anchor, position };
+    if (anchor.kind === "bullet") {
+      bullets.push({ ...entry, normTitle: normalizeText(anchor.title) });
+      continue;
+    }
+    for (const key of anchor.keys) {
+      const list = byKey.get(key);
+      if (list) list.push(entry);
+      else byKey.set(key, [entry]);
+    }
+  }
+  return {
+    lines,
+    anchors: state.anchors,
+    _index: { byKey, bullets },
+  };
 }
 
 /** The words of each alternate book version on a page, one entry per tab. */
@@ -337,46 +356,53 @@ function prefixKey(prefix) {
   return key === "fcb" ? "favored class bonus" : key;
 }
 
-function matchesAnyKey(anchor, keys) {
-  return anchor.keys.some((key) => keys.includes(key));
+function lookupByKeys(parsed, keys) {
+  const seen = new Set();
+  const hits = [];
+  for (const key of keys) {
+    for (const entry of parsed._index.byKey.get(key) ?? []) {
+      if (seen.has(entry.position)) continue;
+      seen.add(entry.position);
+      hits.push(entry);
+    }
+  }
+  hits.sort((a, b) => a.position - b.position);
+  return hits;
 }
 
 /** `FCB (Any Race): Gain a ...` names the race and the start of its benefit. */
-function benefitHits(positions, name) {
+function benefitHits(parsed, name) {
   const match = name.match(
     /^(?:FCB|Favored Class Bonus) \(([^)]*)\):\s*(.+)$/i,
   );
   if (!match) return null;
   const keys = titleKeys(match[1]);
   const benefit = normalizeText(match[2].replace(/\.{3}$|…$/, ""));
-  const hits = positions.filter(
-    ({ anchor }) =>
-      matchesAnyKey(anchor, keys) &&
-      normalizeText(anchor.rest ?? "").startsWith(benefit),
+  const hits = lookupByKeys(parsed, keys).filter(({ anchor }) =>
+    normalizeText(anchor.rest ?? "").startsWith(benefit),
   );
   return { hits, keys };
 }
 
 /** A plain bullet is a definition only when it opens with the whole name. */
-function bulletHits(positions, name) {
+function bulletHits(parsed, name) {
   const benefit = name
     .replace(/^(?:FCB|Favored Class Bonus)(?: \([^)]*\))?:\s*/i, "")
     .replace(/\.{3}$|…$/, "");
   const key = normalizeText(benefit);
-  const hits = positions.filter(
-    ({ anchor }) =>
-      anchor.kind === "bullet" && normalizeText(anchor.title).startsWith(key),
+  const hits = parsed._index.bullets.filter(({ normTitle }) =>
+    normTitle.startsWith(key),
   );
   return { hits, keys: [key] };
 }
 
-function nestedHits(positions, name) {
+function nestedHits(parsed, name) {
   const split = splitPrefixedName(name);
   if (!split) return { hits: [], keys: [] };
   const keys = titleKeys(split.rest);
   const prefix = prefixKey(split.prefix);
-  const hits = positions.filter(
-    ({ anchor }) => matchesAnyKey(anchor, keys) && underPrefix(anchor, prefix),
+  const hits = lookupByKeys(parsed, keys).filter(({ anchor }) =>
+    underPrefix(anchor, prefix),
   );
   return { hits, keys };
 }
@@ -389,20 +415,14 @@ function headingName(item) {
 
 function candidateAnchors(parsed, item) {
   const name = headingName(item);
-  const positions = parsed.anchors.map((anchor, position) => ({
-    anchor,
-    position,
-  }));
-  const fcb = benefitHits(positions, name);
+  const fcb = benefitHits(parsed, name);
   if (fcb?.hits.length) return fcb;
   // `Tailored Advice: Bluster` is the child, not the `Tailored Advice` parent.
-  const nested = nestedHits(positions, name);
+  const nested = nestedHits(parsed, name);
   if (nested.hits.length > 0) return nested;
   const keys = titleKeys(name);
-  const hits = positions.filter(
-    ({ anchor }) => anchor.kind !== "bullet" && matchesAnyKey(anchor, keys),
-  );
-  return hits.length > 0 ? { hits, keys } : bulletHits(positions, name);
+  const hits = lookupByKeys(parsed, keys);
+  return hits.length > 0 ? { hits, keys } : bulletHits(parsed, name);
 }
 
 /** Prefer the main version of a page over its alternate book version. */
@@ -443,8 +463,13 @@ export function findSourceBlocks(parsed, item) {
   return bestSectionHits(definitionsFirst(hits), item.section).map(
     ({ anchor, position }) => {
       const text = blockText(parsed, position);
+      const endLine = blockEnd(parsed, position);
       return {
         // The source may invert a name (`Sentinel, Plutonium`).
+        line: anchor.line + 1,
+        endLine,
+        anchorKind: anchor.kind,
+        anchorRest: anchor.rest ?? "",
         nameKeys: [...new Set([...keys, ...anchor.keys])],
         words: normalizeText(text),
         title: normalizeText(anchor.title),
@@ -738,7 +763,7 @@ export function weighEvidence(allBlocks, docs) {
 const NESTED_ENTRY_RE = /^\s*\+{1,4}\*?\s/;
 
 /** The block without the entries nested under it; they have their own rows. */
-function ownText(block) {
+export function ownText(block) {
   const lines = block.text.split("\n");
   const end = lines.findIndex((line) => NESTED_ENTRY_RE.test(line));
   if (end < 0) return block;
