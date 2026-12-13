@@ -14,5 +14,3 @@ You gain the following aegis when you gain the Protection sphere:
 ### Deflection
 
 You grant the target a +1 Deflection bonus to AC, +1 per 5 caster levels.
-
-Certain protection talents grant you additional wards or aegis, and are marked (ward) or (aegis) respectively.
