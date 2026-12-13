@@ -25,7 +25,7 @@ sectionDefinitions:
         tags: ["dual-sphere"]
 ---
 
-You may create magical programs which can alter the functions of technology. Constructs and objects are not immune to the effects of this sphere even if the effects require a Fortitude saving throw.
+You may create magical programs which can alter the functions of technology.
 
 ## Sprite
 

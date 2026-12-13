@@ -82582,9 +82582,7 @@
           "section": "Retainer Package",
           "source_book": "spheres-of-guile",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction/talents/retainer-statistics.md",
-          "matched_path": "src/content/spheres-of-guile/guile/spheres/faction.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/spheres-of-guile/guile/spheres/faction.md"
         },
         {
           "name": "Supply Package",
