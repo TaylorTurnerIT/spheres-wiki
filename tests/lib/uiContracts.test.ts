@@ -11,11 +11,23 @@ const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
 describe("UI and route regressions (#19, #20, #43, #48)", () => {
-  it("renders the shared radial glow overlay for Might banners (#19)", () => {
-    const systemArt = readSrc("src/components/SystemArt.astro");
-    expect(systemArt).toContain("url(#sysglow-");
-    expect(systemArt).toContain("isBanner && <rect");
-    expect(systemArt).not.toContain('system !== "might"');
+  it("replaces SystemArt with SystemBookCollageBanner on system index pages", () => {
+    expect(
+      existsSync(path.resolve(process.cwd(), "src/components/SystemArt.astro")),
+    ).toBe(false);
+
+    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    expect(systemIndex).toContain("SystemBookCollageBanner");
+    expect(systemIndex).not.toContain("SystemArt");
+    expect(systemIndex).not.toContain("system-banner");
+
+    const banner = readSrc("src/components/SystemBookCollageBanner.astro");
+    expect(banner).toContain("--clr-ns");
+    expect(banner).toContain("--clr-surface");
+    expect(banner).toContain("#si-system-");
+    expect(banner).not.toMatch(/var\(--clr-(power|might|guile|champ)\)/);
+    expect(banner).not.toContain("pill");
+    expect(banner).not.toContain("data-sphere-image");
   });
 
   it("renders store md SectionHeading instances with the eyebrow variant (#20)", () => {
