@@ -4,18 +4,22 @@ import { sphereIcons, vectorSphereIcons } from '@/lib/sphereIconAssets';
 
 interface Props {
   icon: string;
+  system?: string;
   class?: string;
   loading?: 'lazy' | 'eager';
 }
-const { icon, class: className, loading = 'lazy' } = Astro.props;
+const { icon, system, class: className, loading = 'lazy' } = Astro.props;
 const key = icon.replaceAll('_', '-');
 const canonicalKey = canonicalSphereId(key);
+const fallbackKey = system ? `fallback-${system.toLowerCase().trim()}` : 'fallback';
 const image = sphereIcons[key] ?? sphereIcons[canonicalKey];
 const vector = vectorSphereIcons.includes(key)
   ? key
   : vectorSphereIcons.includes(canonicalKey)
     ? canonicalKey
-    : 'fallback';
+    : vectorSphereIcons.includes(fallbackKey)
+      ? fallbackKey
+      : 'fallback';
 ---
 {image ? (
   <span class:list={['si', 'sphere-icon', className]} aria-hidden="true" style={`--sphere-image-size: ${image.inset ? '88.8888889%' : '100%'}`}>
