@@ -9,6 +9,12 @@
  * sidebar auto-scroll) is supplied via hooks.
  */
 
+/**
+ * Fire on `document` after page content or TOC entries are replaced, so the
+ * sidebar rebuilds its engine against the new elements.
+ */
+export const TOC_REFRESH_EVENT = "spheres:toc-refresh";
+
 const PRIORITY_CLASSES = [
   "talent-entry",
   "entry-card-block",

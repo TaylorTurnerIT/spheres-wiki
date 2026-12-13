@@ -1,7 +1,7 @@
 ---
 id: "fey-adept-truesight-sp"
 name: "Truesight (Sp)"
-level: 1
+level: 4
 tags: []
 ---
 
