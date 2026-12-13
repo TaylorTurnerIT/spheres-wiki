@@ -48,13 +48,23 @@ function targetCandidates(pathname) {
   ];
 }
 
-function findTarget(pathname) {
+function targetExists(candidate, knownFiles, existsCache) {
+  if (candidate.endsWith(".html")) return knownFiles.has(candidate);
+  if (existsCache.has(candidate)) return existsCache.get(candidate);
+  const exists = fs.existsSync(candidate);
+  existsCache.set(candidate, exists);
+  return exists;
+}
+
+function findTarget(pathname, knownFiles, existsCache) {
   if (!pathname.startsWith(BASE_PATH)) {
     return { error: "missing /spheres-wiki/ base path" };
   }
 
   const candidates = targetCandidates(pathname);
-  const filePath = candidates.find((candidate) => fs.existsSync(candidate));
+  const filePath = candidates.find((candidate) =>
+    targetExists(candidate, knownFiles, existsCache),
+  );
   return filePath ? { filePath } : { error: "no generated target" };
 }
 
@@ -83,29 +93,53 @@ function fragmentIds(html) {
   return ids;
 }
 
-function validateTargetUrl(targetUrl, href, htmlCache) {
-  const target = findTarget(targetUrl.pathname);
+function validateTargetUrl(
+  targetUrl,
+  href,
+  knownFiles,
+  existsCache,
+  fragmentIdCache,
+) {
+  const target = findTarget(targetUrl.pathname, knownFiles, existsCache);
   if (target.error) return `${target.error}: ${href}`;
   if (targetUrl.hash)
-    return validateFragment(target, targetUrl, href, htmlCache);
+    return validateFragment(target, targetUrl, href, fragmentIdCache);
   return null;
 }
 
-function validateFragment(target, targetUrl, href, htmlCache) {
-  const targetHtml =
-    htmlCache.get(target.filePath) ?? fs.readFileSync(target.filePath, "utf8");
-  htmlCache.set(target.filePath, targetHtml);
-  const fragment = decodeURIComponent(targetUrl.hash.slice(1));
-  return fragmentIds(targetHtml).has(fragment)
-    ? null
-    : `missing anchor #${fragment}: ${href}`;
+function getFragmentIds(filePath, fragmentIdCache) {
+  let ids = fragmentIdCache.get(filePath);
+  if (!ids) {
+    const targetHtml = fs.readFileSync(filePath, "utf8");
+    ids = fragmentIds(targetHtml);
+    fragmentIdCache.set(filePath, ids);
+  }
+  return ids;
 }
 
-function validateHref(href, sourceUrl, htmlCache) {
+function validateFragment(target, targetUrl, href, fragmentIdCache) {
+  const ids = getFragmentIds(target.filePath, fragmentIdCache);
+  const fragment = decodeURIComponent(targetUrl.hash.slice(1));
+  return ids.has(fragment) ? null : `missing anchor #${fragment}: ${href}`;
+}
+
+function validateHref(
+  href,
+  sourceUrl,
+  knownFiles,
+  existsCache,
+  fragmentIdCache,
+) {
   const parsed = parseInternalUrl(href, sourceUrl);
   if (!parsed) return null;
   if (parsed.error) return parsed.error;
-  return validateTargetUrl(parsed.targetUrl, href, htmlCache);
+  return validateTargetUrl(
+    parsed.targetUrl,
+    href,
+    knownFiles,
+    existsCache,
+    fragmentIdCache,
+  );
 }
 
 if (!fs.existsSync(distDir)) {
@@ -113,16 +147,25 @@ if (!fs.existsSync(distDir)) {
   process.exit(1);
 }
 
-const htmlCache = new Map();
+const htmlFiles = findHtmlFiles(distDir);
+const knownFiles = new Set(htmlFiles);
+const existsCache = new Map();
+const fragmentIdCache = new Map();
 const errors = [];
 const hrefPattern = /<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/g;
-for (const filePath of findHtmlFiles(distDir)) {
+for (const filePath of htmlFiles) {
   const html = fs.readFileSync(filePath, "utf8");
   const relPath = path.relative(distDir, filePath);
   const sourceUrl = pageUrl(filePath);
   let match;
   while ((match = hrefPattern.exec(html))) {
-    const error = validateHref(match[1], sourceUrl, htmlCache);
+    const error = validateHref(
+      match[1],
+      sourceUrl,
+      knownFiles,
+      existsCache,
+      fragmentIdCache,
+    );
     if (error) errors.push(`${relPath}: ${error}`);
   }
   errors.push(...checkHtmlIntegrity(html, relPath));
@@ -135,6 +178,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(
-  `Route/link audit passed across ${findHtmlFiles(distDir).length} HTML files.`,
-);
+console.log(`Route/link audit passed across ${htmlFiles.length} HTML files.`);

@@ -99,7 +99,7 @@ test → lint → validate.mjs → check-assets.mjs → check-cross-sphere.mjs �
 ```
 The gate must exit 0 and emit no actionable diagnostics: no test failures, lint errors, Astro check errors/warnings/hints, Fallow dead-code/complexity/duplication findings, unresolved remark entry links, missing content routes, broken internal links/anchors, Vite warnings, Pagefind failures, idiom-guard violations (V72), TOC audit failures, or performance-budget violations. `vite.build.chunkSizeWarningLimit` is 200KB by design.
 
-Pages release gate (`deploy.yml`, push/PR/manual): `bun run build` → provision Chrome matching locked Puppeteer → Preview → browser smoke → Lighthouse → upload checked `dist` → deploy. Failed/cancelled/skipped/missing required gate ⊥ publish. PRs run same checks, ⊥ publish. `CHROME_PATH` shared by browser smoke + Lighthouse; startup diagnostics retained even before first assertion.
+Pages release gate (`deploy.yml`, push/PR/manual): `changes` classifies PR paths → parallel `checks` (`test:code` + `check:static`), `content` (`test:content` + `check:content`, PR-gated), and `build` (`build:site` → provision Chrome matching locked Puppeteer → Preview → browser smoke → Lighthouse → upload checked `dist`, PR-gated) → `deploy`. Failed/cancelled/skipped/missing required gate ⊥ publish. PRs run required gates (skipping `content`/`build` only for safe non-matching paths), ⊥ publish. `CHROME_PATH` shared by browser smoke + Lighthouse; startup diagnostics retained even before first assertion.
 
 ### I.layout — page shell
 `WikiPage.astro`: header + sidebar + tab nav + content slot; sets Pagefind indexing scope/weight per page. `Base.astro`: html shell, meta/OG tags, footer, self-hosted fonts + `global.css` load.

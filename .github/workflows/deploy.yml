@@ -18,7 +18,75 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  changes:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    outputs:
+      content: ${{ steps.classify.outputs.content }}
+      site: ${{ steps.classify.outputs.site }}
+      lhci_runs: ${{ steps.classify.outputs.lhci_runs }}
+      astro_cache_key: ${{ steps.classify.outputs.astro_cache_key }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: classify
+        run: node scripts/classify-ci-changes.mjs --event "${{ github.event_name }}" --base "origin/${{ github.base_ref || 'main' }}"
+
+  checks:
+    name: Unit & Static Checks
+    needs: changes
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      - run: bun install --frozen-lockfile
+      - name: Set Fallow base ref
+        run: echo "FALLOW_AUDIT_BASE=origin/${GITHUB_BASE_REF:-main}" >> "$GITHUB_ENV"
+      - run: bun run test:code -- --reporter=default --reporter=junit --outputFile=test-results/vitest.xml
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-results
+          path: test-results/
+      - run: bun run check:static
+
+  content:
+    name: Content Validation
+    needs: changes
+    if: github.event_name != 'pull_request' || needs.changes.outputs.content == 'true'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      - run: bun install --frozen-lockfile
+      - run: bun run test:content
+      - run: bun run check:content
+
   build:
+    name: Build & Browser Checks
+    needs: changes
+    if: github.event_name != 'pull_request' || needs.changes.outputs.site == 'true'
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -26,15 +94,20 @@ jobs:
       - uses: actions/checkout@v5
         with:
           lfs: true
-          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-cache-${{ runner.os }}-${{ needs.changes.outputs.astro_cache_key }}
       - run: bun install --frozen-lockfile
-      - name: Set Fallow base ref
-        run: echo "FALLOW_AUDIT_BASE=origin/${GITHUB_BASE_REF:-main}" >> "$GITHUB_ENV"
       - id: static-build
-        run: bun run build
+        run: bun run build:site
       - name: Resolve compatible Chrome version
         id: chrome-version
         run: node --input-type=module -e 'import { appendFileSync } from "node:fs"; import { PUPPETEER_REVISIONS } from "puppeteer-core"; appendFileSync(process.env.GITHUB_OUTPUT, `version=${PUPPETEER_REVISIONS.chrome}\n`);'
@@ -69,7 +142,7 @@ jobs:
         run: bun run test:browser 2>&1 | tee test-results/view-transition/browser.log
       - name: Lighthouse performance and accessibility checks
         id: lighthouse
-        run: bunx lhci autorun
+        run: bunx lhci autorun --collect.numberOfRuns=${{ needs.changes.outputs.lhci_runs }}
       - name: Upload browser check reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -91,8 +164,8 @@ jobs:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request' && needs.build.result == 'success'
-    needs: build
+    if: github.event_name != 'pull_request' && needs.checks.result == 'success' && needs.content.result == 'success' && needs.build.result == 'success'
+    needs: [checks, content, build]
     permissions:
       pages: write
       id-token: write
