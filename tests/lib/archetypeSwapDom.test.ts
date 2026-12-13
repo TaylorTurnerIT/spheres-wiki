@@ -244,6 +244,28 @@ describe("applyArchetypeSwap", () => {
     ]);
   });
 
+  it("keeps a base feature when replacement uses cardinal 'at level N'", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("lurking", "Lurking Forces", {
+          level: 4,
+          replaces: ["trick"],
+          html: "<p>This ability replaces the thaumaturge trick at level 4.</p>",
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(visibleCards()).toEqual(["bond-su", "trick", "training", "lurking"]);
+    expect(special()).toEqual([
+      "Bond (Su)",
+      "Trick",
+      "Training",
+      "Bond +2 (acid, cold), Lurking Forces",
+    ]);
+  });
+
   it("replaces a feature whose named levels are all its levels", () => {
     applyArchetypeSwap(
       document,

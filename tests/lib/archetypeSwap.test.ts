@@ -348,6 +348,21 @@ describe("boundLevels", () => {
       "This replaces the raveler's metaweaving class feature and their bonus feat gained at 5th level.",
       [],
     ],
+    [
+      "Bonus Feats",
+      "This ability replaces the thaumaturge bonus feat at level 4.",
+      [4],
+    ],
+    [
+      "Bonus Talents",
+      "This replaces the raveler's bonus talents gained at levels 2, 8, 14, and 20.",
+      [2, 8, 14, 20],
+    ],
+    [
+      "Bonus Feats",
+      "This replaces the bonus feat at level 4 and grants 2 bonus skills.",
+      [4],
+    ],
     ["Dragon Bond (Su)", "This ability replaces dragon bond.", []],
   ])("reads the levels of %s", (baseName, rules, levels) => {
     expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);
