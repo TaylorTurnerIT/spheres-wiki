@@ -5,7 +5,7 @@ import BrowseTable from "@/components/BrowseTable.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
 import {
   buildPrestigeBrowseRows,
-  prestigeCasterTierOptions,
+  prestigeBabOptions,
   prestigeSystemOptions,
 } from "@/lib/prestigeBrowse";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
@@ -16,7 +16,7 @@ const collEntriesMap = await getCollEntriesMap();
 
 const allRows = buildPrestigeBrowseRows(maps, collEntriesMap);
 const systemOptions = prestigeSystemOptions(allRows);
-const casterTierOptions = prestigeCasterTierOptions(allRows);
+const babOptions = prestigeBabOptions(allRows);
 
 const description =
   "Browse every live prestige class across Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres.";
@@ -31,9 +31,9 @@ const description =
     idPrefix="prestige"
     searchPlaceholder="Search prestige classes, books, or profiles…"
     systemOptions={systemOptions}
-    categoryLabel="Caster Tier"
-    categoryPlaceholder="All caster tiers…"
-    categoryOptions={casterTierOptions}
+    categoryLabel="BAB"
+    categoryPlaceholder="All BAB progressions…"
+    categoryOptions={babOptions}
     tagOptions={[]}
   >
     <p slot="intro" class="browse-intro">

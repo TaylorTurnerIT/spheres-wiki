@@ -38,9 +38,12 @@ function resolveClassForArchetype(
   arc: ArchetypeEntry,
   classIndex: Map<string, ClassEntry>,
 ): ClassEntry | undefined {
+  const canonical = canonicalClassId(arc.className, arc.canonicalClassName);
   return (
     classIndex.get(systemIdKey(arc.system, arc.className)) ??
-    classIndex.get(systemIdKey("pf1e", arc.className))
+    classIndex.get(systemIdKey(arc.system, canonical)) ??
+    classIndex.get(systemIdKey("pf1e", arc.className)) ??
+    classIndex.get(systemIdKey("pf1e", canonical))
   );
 }
 

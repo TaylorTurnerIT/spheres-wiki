@@ -77,6 +77,7 @@ interface Ctx {
   debounce: ReturnType<typeof setTimeout> | null;
   destroyed: boolean;
   tailLoaded: boolean;
+  tailFailed: boolean;
   tailRequest: Promise<void> | null;
   /** Newest scrubbed letter that still waits for the tail rows. */
   pendingScrubLetter: string | null;
@@ -248,7 +249,12 @@ function syncActiveBar(ctx: Ctx, state: BrowseState, visible: number): void {
 function apply(ctx: Ctx): void {
   if (ctx.destroyed) return;
   const state = currentState(ctx.els);
-  if (!ctx.tailLoaded && ctx.tailUrl && hasActiveBrowseFilters(state)) {
+  if (
+    !ctx.tailLoaded &&
+    !ctx.tailFailed &&
+    ctx.tailUrl &&
+    hasActiveBrowseFilters(state)
+  ) {
     void loadBrowseTail(ctx);
   }
   let visible = 0;
@@ -262,7 +268,7 @@ function apply(ctx: Ctx): void {
   syncJumpStrip(ctx);
   ctx.els.empty.hidden = visible !== 0;
   ctx.els.emptyMsg.textContent =
-    !ctx.tailLoaded && ctx.tailUrl
+    !ctx.tailLoaded && !ctx.tailFailed && ctx.tailUrl
       ? `Loading remaining ${ctx.noun.toLowerCase()}…`
       : `No ${ctx.noun.toLowerCase()} match your search and filters.`;
   history.replaceState(history.state, "", queryFor(state));
@@ -709,6 +715,7 @@ function loadBrowseTail(ctx: Ctx): Promise<void> {
     After appending, re-run the active filters over the full table. */
 // fallow-ignore-next-line complexity
 async function fetchBrowseTail(ctx: Ctx): Promise<void> {
+  ctx.tailFailed = false;
   const status = document.querySelector<HTMLElement>(
     "[data-browse-tail-status]",
   );
@@ -763,6 +770,8 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
+    ctx.tailFailed = true;
+    apply(ctx);
     if (status) {
       status.hidden = false;
       status.dataset.state = "error";
@@ -770,7 +779,11 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
       status.addEventListener(
         "click",
         () => {
-          if (status.dataset.state === "error") void loadBrowseTail(ctx);
+          if (status.dataset.state === "error") {
+            ctx.tailFailed = false;
+            apply(ctx);
+            void loadBrowseTail(ctx);
+          }
         },
         { once: true, signal: ctx.controller.signal },
       );
@@ -799,6 +812,7 @@ function initBrowseFilter(): void {
     debounce: null,
     destroyed: false,
     tailLoaded: !tailUrl,
+    tailFailed: false,
     tailRequest: null,
     pendingScrubLetter: null,
     controller: new AbortController(),

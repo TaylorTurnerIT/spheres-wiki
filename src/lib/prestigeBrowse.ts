@@ -29,32 +29,32 @@ const BAB_LABELS: Record<NonNullable<ClassEntry["babProgression"]>, string> = {
   half: "1/2 BAB",
 };
 
-const CASTER_TIER_LABELS: Record<
-  NonNullable<ClassEntry["casterTier"]>,
-  string
+const BAB_PRIORITY: Record<string, number> = {
+  full: 0,
+  "3/4": 1,
+  half: 2,
+};
+
+const EXPLICIT_CASTER_TIER_LABELS: Partial<
+  Record<NonNullable<ClassEntry["casterTier"]>, string>
 > = {
   high: "High Caster",
   mid: "Mid Caster",
   low: "Low Caster",
-  none: "Non-Caster",
 };
 
-const CASTER_TIER_PRIORITY: Record<string, number> = {
-  high: 0,
-  mid: 1,
-  low: 2,
-  none: 3,
-};
-
-function casterTierLabel(tier: ClassEntry["casterTier"]): string {
-  return CASTER_TIER_LABELS[tier ?? "none"] ?? "Non-Caster";
+function babLabel(bab: ClassEntry["babProgression"]): string {
+  return bab ? BAB_LABELS[bab] : "Varies";
 }
 
 function profileBadges(cls: ClassEntry): string[] {
   const badges: string[] = [];
   if (cls.hitDie) badges.push(`d${cls.hitDie}`);
   if (cls.babProgression) badges.push(BAB_LABELS[cls.babProgression]);
-  badges.push(casterTierLabel(cls.casterTier));
+  const casterLabel = cls.casterTier
+    ? EXPLICIT_CASTER_TIER_LABELS[cls.casterTier]
+    : undefined;
+  if (casterLabel) badges.push(casterLabel);
   return badges;
 }
 
@@ -78,8 +78,7 @@ export function buildPrestigeBrowseRows(
       const collEntry = collEntriesMap.get(
         contentEntryKey("class", cls.system, cls.id),
       );
-      const tierKey = cls.casterTier ?? "none";
-      const tierLabel = casterTierLabel(cls.casterTier);
+      const babKey = cls.babProgression ?? "varies";
 
       return {
         key: href,
@@ -87,8 +86,8 @@ export function buildPrestigeBrowseRows(
         name: cls.name,
         system: cls.system,
         cssKey: systemCssKey(cls.system),
-        category: tierKey,
-        categoryLabel: tierLabel,
+        category: babKey,
+        categoryLabel: babLabel(cls.babProgression),
         sourceBook: cls.sourceBook,
         sourceBookTitle,
         provenance: classifyEntryProvenance(book, cls.edition, cls.system, {
@@ -107,12 +106,9 @@ export function buildPrestigeBrowseRows(
     });
 }
 
-/** Distinct caster tier options in High → Mid → Low → Non-Caster order. */
-export function prestigeCasterTierOptions(
+/** Distinct BAB progression options in Full → 3/4 → 1/2 order. */
+export function prestigeBabOptions(
   rows: ReadonlyArray<BrowseRow>,
 ): BrowseOption[] {
-  return browseCategoryOptions(
-    rows,
-    (value) => CASTER_TIER_PRIORITY[value] ?? 999,
-  );
+  return browseCategoryOptions(rows, (value) => BAB_PRIORITY[value] ?? 999);
 }

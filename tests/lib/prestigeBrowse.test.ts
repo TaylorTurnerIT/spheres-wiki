@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { contentEntryKey } from "../../src/lib/entryIdentity";
 import {
   buildPrestigeBrowseRows,
-  prestigeCasterTierOptions,
+  prestigeBabOptions,
   prestigeSystemOptions,
 } from "../../src/lib/prestigeBrowse";
 import type { BookMeta, ClassEntry } from "../../src/lib/types";
@@ -50,15 +50,31 @@ describe("prestigeBrowse", () => {
       },
     ],
     [
-      "power:spheres-archwizard",
+      "guile:kingking",
       {
         type: "class",
-        id: "spheres-archwizard",
+        id: "kingking",
+        system: "guile",
+        name: "Kingking",
+        subtitle: "Royal court prestige class",
+        hitDie: 8,
+        babProgression: "3/4",
+        casterTier: "none",
+        sourceBook: "core-book",
+        tags: ["prestige"],
+        isPrestige: true,
+      },
+    ],
+    [
+      "power:bokor",
+      {
+        type: "class",
+        id: "bokor",
         system: "power",
-        name: "Spheres Archwizard",
+        name: "Bokor",
         hitDie: 6,
         babProgression: "half",
-        casterTier: "high",
+        casterTier: "none",
         sourceBook: "core-book",
         tags: ["prestige"],
         isPrestige: true,
@@ -68,49 +84,83 @@ describe("prestigeBrowse", () => {
 
   const collEntriesMap = new Map<string, { body?: string }>([
     [
-      contentEntryKey("class", "power", "spheres-archwizard"),
-      { body: "Masters the highest mysteries of sphere magic." },
+      contentEntryKey("class", "power", "bokor"),
+      { body: "Blends vancian spellcasting and sphere magic." },
     ],
   ]);
 
-  it("includes only live prestige classes with profile badges and fallback summaries", () => {
+  it("includes only live prestige classes with BAB/HD badges, never emitting Non-Caster", () => {
     const rows = buildPrestigeBrowseRows(
       { classMap, bookMetaMap: books },
       collEntriesMap,
     );
     expect(rows.map((r) => r.name)).toEqual([
       "Aeronaut Captain",
-      "Spheres Archwizard",
+      "Bokor",
+      "Kingking",
     ]);
     expect(rows[0]).toMatchObject({
       system: "might",
-      category: "none",
-      categoryLabel: "Non-Caster",
-      metaBadges: ["d10", "Full BAB", "Non-Caster"],
+      category: "full",
+      categoryLabel: "Full BAB",
+      metaBadges: ["d10", "Full BAB"],
       detail: "Core Book",
       summary: "Airship crew leadership prestige class",
     });
     expect(rows[1]).toMatchObject({
       system: "power",
-      category: "high",
-      categoryLabel: "High Caster",
-      metaBadges: ["d6", "1/2 BAB", "High Caster"],
-      summary: "Masters the highest mysteries of sphere magic.",
+      category: "half",
+      categoryLabel: "1/2 BAB",
+      metaBadges: ["d6", "1/2 BAB"],
+      summary: "Blends vancian spellcasting and sphere magic.",
+    });
+    expect(rows[2]).toMatchObject({
+      system: "guile",
+      category: "3/4",
+      categoryLabel: "3/4 BAB",
+      metaBadges: ["d8", "3/4 BAB"],
     });
   });
 
-  it("orders caster tier options from High to Non-Caster and collects system options", () => {
+  it("includes an explicit High/Mid/Low Caster badge only when casterTier is not none", () => {
+    const customMap = new Map<string, ClassEntry>([
+      [
+        "power:high-prestige",
+        {
+          type: "class",
+          id: "high-prestige",
+          system: "power",
+          name: "High Prestige",
+          hitDie: 6,
+          babProgression: "half",
+          casterTier: "high",
+          sourceBook: "core-book",
+          tags: ["prestige"],
+          isPrestige: true,
+        },
+      ],
+    ]);
+    const rows = buildPrestigeBrowseRows(
+      { classMap: customMap, bookMetaMap: books },
+      new Map(),
+    );
+    expect(rows[0]?.metaBadges).toEqual(["d6", "1/2 BAB", "High Caster"]);
+  });
+
+  it("orders BAB options from Full to 1/2 and collects system options", () => {
     const rows = buildPrestigeBrowseRows(
       { classMap, bookMetaMap: books },
       collEntriesMap,
     );
-    expect(prestigeCasterTierOptions(rows)).toEqual([
-      { value: "high", text: "High Caster" },
-      { value: "none", text: "Non-Caster" },
+    expect(prestigeBabOptions(rows)).toEqual([
+      { value: "full", text: "Full BAB" },
+      { value: "3/4", text: "3/4 BAB" },
+      { value: "half", text: "1/2 BAB" },
     ]);
     expect(prestigeSystemOptions(rows).map((o) => o.value)).toEqual([
       "power",
       "might",
+      "guile",
     ]);
   });
 });
