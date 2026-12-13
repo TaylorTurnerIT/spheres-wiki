@@ -4,6 +4,7 @@ import {
   CUSTOM_THEME_STORAGE_KEY,
   DEFAULT_DARK_THEME,
   DEFAULT_LIGHT_THEME,
+  LEGACY_THEME_ALIASES,
   THEME_BY_ID,
   THEME_STORAGE_KEY,
   THEME_TOKEN_KEYS,
@@ -198,8 +199,11 @@ export function resolveThemeMode(
       ? { mode: "custom", themeId: "custom", polarity: customRecord.polarity }
       : systemFallback(prefersDark);
   }
-  if (hasOwnThemeId(trimmed)) {
-    const preset = THEME_BY_ID[trimmed];
+  const normalized = Object.hasOwn(LEGACY_THEME_ALIASES, trimmed)
+    ? LEGACY_THEME_ALIASES[trimmed]
+    : trimmed;
+  if (hasOwnThemeId(normalized)) {
+    const preset = THEME_BY_ID[normalized];
     return {
       mode: "preset",
       themeId: preset.id,

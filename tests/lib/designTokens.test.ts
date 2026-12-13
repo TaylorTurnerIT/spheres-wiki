@@ -46,7 +46,7 @@ describe("design tokens and theme contrast", () => {
     ]);
     expect(THEME_BY_ID.light.isDefault).toBe(true);
     expect(LIGHT_THEMES.every((t) => t.heroVariant === "light")).toBe(true);
-    expect(DARK_THEMES).toHaveLength(13);
+    expect(DARK_THEMES).toHaveLength(11);
     expect(cssThemeIds).toHaveLength(THEMES.length);
     expect([...cssThemeIds].sort()).toEqual(THEMES.map((t) => t.id).sort());
     expect(parsed.tierMixes).toEqual(DEFAULT_TIER_MIXES);
@@ -62,14 +62,13 @@ describe("design tokens and theme contrast", () => {
     }
   });
 
-  it.each([
-    ["dark-night-glacier", "#62c9e8"],
-    ["dark-night-d", "#19dae3"],
-  ])("changes only the Power accent of Dark Night in %s", (id, power) => {
-    expect(THEME_BY_ID[id].tokens).toEqual({
-      ...THEME_BY_ID["dark-night"].tokens,
-      "--clr-power": power,
-    });
+  it("uses Cyan D (#19dae3) for Dark Night Power accent and removes temporary test variants", () => {
+    expect(THEME_BY_ID["dark-night"].tokens["--clr-power"]).toBe("#19dae3");
+    expect(cssThemes["dark-night"]["--clr-power"]).toBe("#19dae3");
+    expect(Object.hasOwn(THEME_BY_ID, "dark-night-glacier")).toBe(false);
+    expect(Object.hasOwn(THEME_BY_ID, "dark-night-d")).toBe(false);
+    expect(Object.hasOwn(cssThemes, "dark-night-glacier")).toBe(false);
+    expect(Object.hasOwn(cssThemes, "dark-night-d")).toBe(false);
   });
 
   it("keeps DEFAULT_TIER_MIXES identical to the tag-tier mixes in global.css", () => {

@@ -1,10 +1,15 @@
 // @vitest-environment happy-dom
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   CUSTOM_THEME_STORAGE_KEY,
+  DARK_THEMES,
   DEFAULT_DARK_THEME,
   DEFAULT_LIGHT_THEME,
+  LEGACY_THEME_ALIASES,
+  LIGHT_THEMES,
   THEME_BY_ID,
   THEME_STORAGE_KEY,
   THEME_TOKEN_KEYS,
@@ -169,8 +174,25 @@ describe("themeRuntime", () => {
       polarity: "dark",
     });
 
+    // Legacy removed Dark Night variants migrate cleanly to Dark Night even in light OS mode
+    expect(resolveThemeMode("dark-night-d", false, null)).toEqual({
+      mode: "preset",
+      themeId: "dark-night",
+      polarity: "dark",
+    });
+    expect(resolveThemeMode("dark-night-glacier", false, null)).toEqual({
+      mode: "preset",
+      themeId: "dark-night",
+      polarity: "dark",
+    });
+
     // Unknown and prototype-property strings fall back cleanly
     expect(resolveThemeMode("nonexistent-theme", false, customLight)).toEqual({
+      mode: "system",
+      themeId: DEFAULT_LIGHT_THEME,
+      polarity: "light",
+    });
+    expect(resolveThemeMode("constructor", false, customLight)).toEqual({
       mode: "system",
       themeId: DEFAULT_LIGHT_THEME,
       polarity: "light",
@@ -187,6 +209,71 @@ describe("themeRuntime", () => {
     });
   });
 
+  it("migrates legacy Dark Night variant preferences in Base.astro inline script", () => {
+    const baseAstro = readFileSync(
+      path.resolve(process.cwd(), "src/layouts/Base.astro"),
+      "utf8",
+    );
+    expect(baseAstro).toContain("legacyThemeAliases: LEGACY_THEME_ALIASES");
+    const scriptMatch = baseAstro.match(
+      /<script\s+is:inline[\s\S]*?>([\s\S]*?)<\/script>/,
+    );
+    expect(scriptMatch).not.toBeNull();
+    const inlineScript = scriptMatch?.[1] ?? "";
+    expect(inlineScript).toContain(
+      "Object.prototype.hasOwnProperty.call(\n            legacyThemeAliases,\n            trimmed,\n          )",
+    );
+
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = (() => ({
+      matches: false,
+    })) as unknown as typeof window.matchMedia;
+
+    try {
+      const runApplyStoredTheme = (stored: string) => {
+        localStorage.setItem(THEME_STORAGE_KEY, stored);
+        const fn = new Function(
+          "darkThemeIds",
+          "lightThemeIds",
+          "legacyThemeAliases",
+          "themeStorageKey",
+          "customThemeStorageKey",
+          "defaultLightTheme",
+          "defaultDarkTheme",
+          "themeTokenKeys",
+          inlineScript.slice(
+            0,
+            inlineScript.indexOf("if (!window.__spheresThemeBootstrapRuntime)"),
+          ),
+        );
+        fn(
+          DARK_THEMES.map((t) => t.id),
+          LIGHT_THEMES.map((t) => t.id),
+          LEGACY_THEME_ALIASES,
+          THEME_STORAGE_KEY,
+          CUSTOM_THEME_STORAGE_KEY,
+          DEFAULT_LIGHT_THEME,
+          DEFAULT_DARK_THEME,
+          THEME_TOKEN_KEYS,
+        );
+      };
+
+      runApplyStoredTheme("dark-night-d");
+      expect(document.documentElement.dataset.theme).toBe("dark-night");
+      expect(document.documentElement.dataset.polarity).toBe("dark");
+
+      runApplyStoredTheme("dark-night-glacier");
+      expect(document.documentElement.dataset.theme).toBe("dark-night");
+      expect(document.documentElement.dataset.polarity).toBe("dark");
+
+      runApplyStoredTheme("constructor");
+      expect(document.documentElement.dataset.theme).toBe(DEFAULT_LIGHT_THEME);
+      expect(document.documentElement.dataset.polarity).toBe("light");
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
   it("reads, saves, and clears theme preferences and custom theme records", () => {
     expect(readSavedThemePreference()).toBeNull();
     expect(readSavedCustomTheme()).toBeNull();
@@ -200,8 +287,10 @@ describe("themeRuntime", () => {
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
     expect(readSavedThemePreference()).toBeNull();
 
-    // Unknown values are ignored
+    // Unknown and removed legacy values are ignored
     saveThemePreference("not-a-theme");
+    saveThemePreference("dark-night-d");
+    saveThemePreference("dark-night-glacier");
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
 
     // Valid custom theme persists; invalid custom theme is rejected
