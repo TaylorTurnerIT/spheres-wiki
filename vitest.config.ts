@@ -10,5 +10,8 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     exclude: ["tests/e2e/**"],
+    // Local runs share the machine with other work, and several agents can run
+    // tests at once. CI keeps the default of one worker per core.
+    maxWorkers: process.env.CI ? undefined : 4,
   },
 });
