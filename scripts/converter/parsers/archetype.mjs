@@ -1724,7 +1724,7 @@ function convertSegmentToItems(segment, ctx) {
  *   slug?: string,
  *   rawText?: string,
  *   classification?: { category?: string, system?: string | null, edition?: string | null, defaultBook?: string | null, parentClass?: string },
- *   lexicon?: ReturnType<typeof loadBookLexicon>,
+ *   lexicon?: import("../core/lexicon.mjs").BookLexicon,
  *   contentDir?: string,
  *   linkResolver?: ((rawTarget: string) => string | null) | null,
  * }} [input]
