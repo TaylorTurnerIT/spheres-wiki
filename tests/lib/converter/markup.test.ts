@@ -128,6 +128,10 @@ describe("converter/core/markup — blocks, tabs & trees", () => {
     expect(md).not.toContain("Book Name");
     expect(md).not.toContain("Source:");
     expect(findBodyArtifacts(md)).toEqual([]);
+
+    expect(convertWikidotToMarkdown("--removed-- kept prose.")).toBe(
+      "~~removed~~ kept prose.",
+    );
   });
 
   it("splits edition tabs without merging and builds heading trees", () => {

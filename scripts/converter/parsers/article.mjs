@@ -45,6 +45,8 @@ function matchTabDtrpgBook(tabRawText, lexicon) {
     .find(Boolean);
 }
 
+const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
+
 const EDITION_SWAP_BOOKS = {
   original: {
     replace: "ultimate-spheres-of-power",
@@ -56,9 +58,11 @@ const EDITION_SWAP_BOOKS = {
   },
 };
 
-function resolveTabBook(tabEdition, tabRawText, defaultBook, lexicon) {
-  const matched = matchTabDtrpgBook(tabRawText, lexicon);
-  if (matched) return matched;
+const FIXED_TAB_BOOKS = {
+  "gleam-of-eternity": "arcforge-campaign-setting-gleam-of-eternity",
+};
+
+function resolveSpecialTabBook(tabEdition, defaultBook, lexicon) {
   const swap = EDITION_SWAP_BOOKS[tabEdition];
   if (swap) {
     return !defaultBook || defaultBook === swap.replace
@@ -70,11 +74,20 @@ function resolveTabBook(tabEdition, tabRawText, defaultBook, lexicon) {
       ? defaultBook
       : "diamond-polished-spheres-dark-sphere";
   }
-  return defaultBook ?? "spheres-of-power-wiki";
+  return FIXED_TAB_BOOKS[tabEdition] ?? defaultBook ?? "spheres-of-power-wiki";
+}
+
+function resolveTabBook(tabEdition, tabRawText, defaultBook, lexicon) {
+  return (
+    matchTabDtrpgBook(tabRawText, lexicon) ??
+    resolveSpecialTabBook(tabEdition, defaultBook, lexicon)
+  );
 }
 
 function resolveEditionField(edition, systemDir, bookSlug, lexicon) {
-  if (!edition || systemDir !== "power") return undefined;
+  if (!edition || systemDir !== "power" || !VALID_POWER_EDITIONS.has(edition)) {
+    return undefined;
+  }
   const bookEdition = lexicon.bookMeta.get(bookSlug)?.edition ?? null;
   return bookEdition === edition ? undefined : edition;
 }

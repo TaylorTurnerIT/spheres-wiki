@@ -81,6 +81,41 @@ describe("converter/parsers/article", () => {
     );
   });
 
+  it("routes Gleam of Eternity tabs without leaking invalid edition frontmatter", () => {
+    const rawText = [
+      "title:Arcforge Variant",
+      "[[include sop-template]]",
+      "[[tabview]]",
+      "[[tab Ultimate]]",
+      "Base Ultimate text.",
+      "[[/tab]]",
+      "[[tab Gleam of Eternity]]",
+      "Gleam of Eternity variant text.",
+      "[[/tab]]",
+      "[[/tabview]]",
+    ].join("\n");
+    const parsed = parseArticlePage({
+      slug: "arcforge-variant",
+      rawText,
+      classification: {
+        category: "article",
+        system: "power",
+        edition: "ultimate",
+        defaultBook: "ultimate-spheres-of-power",
+      },
+      lexicon,
+      linkResolver,
+    });
+    const gleam = parsed.items.find((i) =>
+      i.relPath.startsWith("arcforge-campaign-setting-gleam-of-eternity/"),
+    );
+    expect(gleam).toBeDefined();
+    expect(gleam?.frontmatter.edition).toBeUndefined();
+    expect(
+      runConversionPipeline(parsed.items, { write: false }).errors,
+    ).toEqual([]);
+  });
+
   it.skipIf(!hasArchive)(
     "converts golden tricky archive pages with zero leaks and >=99% token recall",
     () => {

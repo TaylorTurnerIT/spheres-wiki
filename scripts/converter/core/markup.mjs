@@ -771,7 +771,7 @@ function normalizeBulletMarker(rawLine) {
   if (/^--[ \t]+/.test(rawLine)) {
     return `  - ${rawLine.replace(/^--[ \t]+/, "")}`;
   }
-  if (/^--[A-Za-z]/.test(rawLine) && !/--\s*$/.test(rawLine)) {
+  if (/^--[A-Za-z]/.test(rawLine) && !/^--[^-\n]+--/.test(rawLine)) {
     return `  - ${rawLine.slice(2)}`;
   }
   return rawLine;
