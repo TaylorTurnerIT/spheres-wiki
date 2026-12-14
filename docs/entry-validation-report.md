@@ -6,18 +6,18 @@ Deterministic single-core comparison of every in-scope item in `docs/wikidot-inv
 
 | Verdict | Items | Share | Meaning |
 |---|---:|---:|---|
-| **exact** | 17957 | 91.7% | 100% ordered token match, zero number/negation/markup issues |
-| **equivalent** | 176 | 0.9% | 100% rules match after moved frontmatter metadata or structured check |
-| **minor-drift** | 425 | 2.2% | >=95% recall (>=90% standalone precision), zero number/negation/markup issues |
-| **mismatch** | 772 | 3.9% | Missing/extra text, changed number/dice/level, changed negation, or raw markup leak |
-| **missing** | 12 | 0.1% | No matched file on disk |
-| **unlocated** | 251 | 1.3% | Archive source block could not be located cleanly for automated diff |
-| **Total evaluated** | **19593** | **100.0%** | Across **709** in-scope Wikidot archive pages |
+| **exact** | 18282 | 93.3% | 100% ordered token match, zero number/negation/markup issues |
+| **equivalent** | 303 | 1.5% | 100% rules match after moved frontmatter metadata or structured check |
+| **minor-drift** | 401 | 2.0% | >=95% recall (>=90% standalone precision), zero number/negation/markup issues |
+| **mismatch** | 590 | 3.0% | Missing/extra text, changed number/dice/level, changed negation, or raw markup leak |
+| **missing** | 11 | 0.1% | No matched file on disk |
+| **unlocated** | 4 | 0.0% | Archive source block could not be located cleanly for automated diff |
+| **Total evaluated** | **19591** | **100.0%** | Across **709** in-scope Wikidot archive pages |
 
-- **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **18558** of **19593** (94.7%).
-- **Original Wikidot self-conflicts (`exactOnPage` set):** **268** `mismatch` and **181** `minor-drift` entries already match another Wikidot archive page `exact`/`equivalent`. Those entries reflect conflicting text between two pages on the original Wikidot site.
-- **True repo/converter drift (excluding original-wiki self-conflicts):** **504** `mismatch` (2.6%) and **244** `minor-drift` (1.2%).
-- **Coverage boundary:** `docs/wikidot-inventory.json` maps **12011** of **16526** live Markdown files in `src/content/`. The remaining **4515** live files (mostly Original Spheres of Power `old-*.txt` counterparts, tag definitions, and multi-edition siblings) are not indexed in `docs/wikidot-inventory.json` and remain outside this per-item proof file.
+- **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **18986** of **19591** (96.9%).
+- **Original Wikidot self-conflicts (`exactOnPage` set):** **235** `mismatch` and **158** `minor-drift` entries already match another Wikidot archive page `exact`/`equivalent`. Those entries reflect conflicting text between two pages on the original Wikidot site.
+- **True repo/converter drift (excluding original-wiki self-conflicts):** **355** `mismatch` (1.8%) and **243** `minor-drift` (1.2%).
+- **Coverage boundary:** `docs/wikidot-inventory.json` maps **12087** of **16200** Wikidot-sourced live Markdown files (**16542** total live files in `src/content/`, including **342** non-Wikidot files: `*/tags/*.md`, `*/pf1e/classes/*.md`, and the 4 site editorial articles). The remaining **4114** unindexed Wikidot-sourced live files (mostly Original Spheres of Power `old-*.txt` counterparts and multi-edition siblings) remain outside this per-item proof file.
 
 ## Mismatch Breakdown by Cause
 
@@ -25,101 +25,102 @@ A single mismatch entry can trigger more than one cause.
 
 | Cause | Entries |
 |---|---:|
-| Recall below 95% (missing source words) | 435 |
-| Standalone/section precision below 90% (>=5 extra words) | 367 |
-| Changed numbers, dice, levels, or signs | 468 |
-| Changed or dropped negation / polarity words | 270 |
+| Recall below 95% (missing source words) | 344 |
+| Standalone/section precision below 90% (>=5 extra words) | 337 |
+| Changed numbers, dice, levels, or signs | 386 |
+| Changed or dropped negation / polarity words | 256 |
 | Raw Wikidot markup or `*Source:*` leaks in body | 0 |
 
 ## Breakdown by Comparison Mode
 
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `none` | 0 | 0 | 0 | 0 | 12 | 251 | **263** |
-| `shared-section` | 6378 | 0 | 70 | 72 | 0 | 0 | **6520** |
-| `shared-window` | 508 | 2 | 13 | 99 | 0 | 0 | **622** |
-| `standalone` | 11071 | 70 | 339 | 600 | 0 | 0 | **12080** |
+| `none` | 0 | 0 | 0 | 0 | 11 | 4 | **15** |
+| `page-root` | 5 | 102 | 0 | 0 | 0 | 0 | **107** |
+| `shared-section` | 6579 | 0 | 55 | 58 | 0 | 0 | **6692** |
+| `shared-window` | 401 | 2 | 13 | 53 | 0 | 0 | **469** |
+| `standalone` | 11297 | 95 | 330 | 478 | 0 | 0 | **12200** |
 | `structured` | 0 | 104 | 3 | 1 | 0 | 0 | **108** |
 
 ## Breakdown by System
 
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `champions` | 2300 | 0 | 23 | 55 | 1 | 22 | **2401** |
-| `guile` | 2634 | 0 | 40 | 79 | 0 | 6 | **2759** |
-| `might` | 3727 | 3 | 40 | 85 | 3 | 15 | **3873** |
-| `multi` | 2305 | 1 | 13 | 9 | 5 | 33 | **2366** |
-| `pf1e` | 229 | 0 | 2 | 12 | 0 | 3 | **246** |
-| `power` | 6762 | 172 | 307 | 532 | 3 | 172 | **7948** |
+| `champions` | 2308 | 19 | 31 | 42 | 0 | 0 | **2400** |
+| `guile` | 2642 | 14 | 34 | 68 | 0 | 1 | **2759** |
+| `might` | 3753 | 6 | 41 | 70 | 2 | 0 | **3872** |
+| `multi` | 2336 | 3 | 13 | 7 | 7 | 0 | **2366** |
+| `pf1e` | 233 | 1 | 2 | 10 | 0 | 0 | **246** |
+| `power` | 7010 | 260 | 280 | 393 | 2 | 3 | **7948** |
 
 ## Breakdown by Category
 
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `archetype` | 3360 | 1 | 78 | 178 | 2 | 141 | **3760** |
-| `bestiary` | 172 | 0 | 2 | 2 | 0 | 0 | **176** |
-| `class` | 3064 | 0 | 28 | 151 | 2 | 25 | **3270** |
-| `class-options` | 360 | 0 | 3 | 3 | 0 | 6 | **372** |
-| `class-subpage` | 36 | 0 | 0 | 0 | 0 | 2 | **38** |
-| `example-build` | 18 | 0 | 0 | 0 | 0 | 0 | **18** |
+| `archetype` | 3501 | 99 | 42 | 115 | 0 | 1 | **3758** |
+| `bestiary` | 172 | 0 | 2 | 1 | 1 | 0 | **176** |
+| `class` | 3097 | 25 | 36 | 110 | 2 | 0 | **3270** |
+| `class-options` | 363 | 1 | 4 | 4 | 0 | 0 | **372** |
+| `class-subpage` | 38 | 0 | 0 | 0 | 0 | 0 | **38** |
+| `example-build` | 15 | 0 | 2 | 1 | 0 | 0 | **18** |
 | `fcb` | 109 | 0 | 0 | 0 | 0 | 0 | **109** |
-| `feats` | 1072 | 0 | 116 | 132 | 0 | 0 | **1320** |
-| `guide` | 91 | 0 | 5 | 8 | 0 | 2 | **106** |
-| `items` | 908 | 0 | 9 | 27 | 0 | 1 | **945** |
+| `feats` | 1074 | 0 | 116 | 130 | 0 | 0 | **1320** |
+| `guide` | 94 | 0 | 5 | 7 | 0 | 0 | **106** |
+| `items` | 923 | 0 | 9 | 13 | 0 | 0 | **945** |
 | `oaths` | 63 | 0 | 0 | 0 | 0 | 0 | **63** |
 | `other` | 4 | 0 | 0 | 0 | 0 | 0 | **4** |
-| `prestige-class` | 144 | 6 | 0 | 8 | 0 | 8 | **166** |
-| `races` | 353 | 0 | 4 | 6 | 0 | 1 | **364** |
-| `rules` | 2442 | 0 | 83 | 128 | 5 | 55 | **2713** |
-| `sphere` | 5154 | 12 | 85 | 129 | 3 | 9 | **5392** |
+| `prestige-class` | 150 | 9 | 1 | 6 | 0 | 0 | **166** |
+| `races` | 350 | 0 | 10 | 4 | 0 | 0 | **364** |
+| `rules` | 2532 | 0 | 71 | 101 | 6 | 3 | **2713** |
+| `sphere` | 5190 | 12 | 90 | 98 | 2 | 0 | **5392** |
 | `templates` | 55 | 0 | 0 | 0 | 0 | 0 | **55** |
-| `traditions` | 552 | 157 | 12 | 0 | 0 | 1 | **722** |
+| `traditions` | 552 | 157 | 13 | 0 | 0 | 0 | **722** |
 
 ## Top Pages by Repo/Converter Mismatch Count
 
 | Page | Mismatches | Sample Flagged Items |
 |---|---:|---|
-| `conduit` | 12 | `conduit` (recall=0.8984 nums:-4d6,-10), `conduit-cognizance-evolve-dweomer-augment-comprehension-any-wondrous-item-that-occupies-the-eyes-slot` (recall=0.9286), `conduit-cognizance-protoarcanum-genesis-of-form-mind-or-divination-sphere-or-divination-or-enchantment-spell` (recall=0.8571) |
-| `wands` | 12 | `apprentices-first-wand` (nums:+1,-1), `basic-wand` (nums:+1,-1), `chewstick` (nums:+1,-1) |
-| `advanced-talents` | 10 | `anti-magic-aura` (recall=0.9437), `cacaphonic-clap` (recall=0.9315), `costly-creation` (recall=0.9215 nums:-15th,+15th) |
-| `mastermind` | 8 | `11th-level` (recall=0.4053 nums:-11th,-two neg:-no), `14th-level` (recall=0.3736 nums:-14th,-one neg:-cannot), `17th-level` (recall=0.4588 nums:-17th,-30 neg:-not) |
-| `dissident` | 7 | `defiance-and-harmony` (nums:+one,+4th neg:+no,+not), `dissident` (recall=0.878 nums:-4d6,-10), `fantasy-and-reality` (nums:+one,+4th neg:+except,+not) |
-| `technician` | 7 | `technician` (recall=0.7892 nums:-first), `technician-improved-backpack-aided-flight` (recall=0 nums:-1 neg:-instead), `technician-improved-backpack-armor-improvements` (recall=0.85) |
-| `agent` | 6 | `agent` (recall=0.8381 nums:-4d6,-10), `agent-agent-conspiracies` (recall=0.3787 nums:-one,-2nd neg:-cannot,-without), `agent-agent-ploys` (recall=0.3681 nums:-one,-1st neg:-cannot,-except) |
+| `advanced-talents` | 12 | `cacaphonic-clap` (recall=0.9315), `costly-creation` (recall=0.9215 nums:-15th,+15th), `daylight` (recall=0.186 nums:-10th,-2) |
+| `conduit` | 11 | `conduit-cognizance-evolve-dweomer-augment-comprehension-any-wondrous-item-that-occupies-the-eyes-slot` (recall=0.9286), `conduit-cognizance-protoarcanum-genesis-of-form-mind-or-divination-sphere-or-divination-or-enchantment-spell` (recall=0.8571), `conduit-concordance-protoarcanum-thaumic-dissolution-mana-nature-or-weather-sphere-a-transmutation-spell-or-possesses-a-universal-aura` (recall=0.9045) |
+| `mastermind` | 7 | `11th-level` (recall=0.4053 nums:-11th,-two neg:-no), `14th-level` (recall=0.3736 nums:-14th,-one neg:-cannot), `17th-level` (recall=0.4588 nums:-17th,-30 neg:-not) |
 | `alchemy` | 6 | `academic-enhancer` (recall=0.6349 nums:+one,+1 neg:+not,+instead), `anesthetic-dosage` (recall=0.5254 nums:+2,twice -> 1 neg:+instead,+cannot), `concentration-aid` (recall=0.5319 nums:+1,-+1 neg:+not,+instead) |
-| `courser` | 6 | `courser` (recall=0.6611 nums:meta:-2,meta:-first neg:-without,-not), `courser-fcb-any-race-gain-1-6-of-a-navigation` (nums:+1,+6), `courser-opportunistic-harry` |
-| `mageknight` | 6 | `mageknight`, `mageknight-elemental-defense` (recall=0.8095), `mageknight-ensorcelled-defenses` (recall=0.9365) |
-| `technomancy` | 6 | `charge-vampirism` (nums:+half,+1 neg:+not), `glitch-manipulation` (recall=0.9464 nums:-one,+2), `harmonic-counter` (recall=0.72 nums:-11 neg:+no) |
+| `courser` | 6 | `courser` (recall=0.6611 nums:meta:-first,meta:-one neg:-without,-not), `courser-fcb-any-race-gain-1-6-of-a-navigation` (nums:+1,+6), `courser-opportunistic-harry` |
+| `dissident` | 6 | `defiance-and-harmony` (recall=0.5262 nums:-9,-+1 neg:-instead,-no), `fantasy-and-reality` (recall=0.758 nums:-9,-+1), `light-and-darkness` (recall=0.573 nums:-9,-+1 neg:-unless,-instead) |
 | `thaumaturge` | 6 | `master-artisan` (recall=0.8667 nums:+1), `master-of-cosmos` (recall=0.9231), `master-of-death` (recall=0.8919) |
 | `using-spheres-of-guile` | 6 | `anger-conditions` (recall=0.2172 nums:--1,--2 neg:-except,-cannot), `disorientation-conditions` (recall=0.1882 nums:-2,--2 neg:-not,-without), `spheres-variants` (nums:+1,+3) |
-| `creation` | 5 | `corp-criadhach` (recall=0.6903 nums:-1,-20), `create` (neg:+not), `creation` (recall=0) |
+| `agent` | 5 | `agent-agent-conspiracies` (recall=0.3787 nums:-one,-2nd neg:-cannot,-without), `agent-agent-ploys` (recall=0.3681 nums:-one,-1st neg:-cannot,-except), `agent-conspiracy` (nums:+one,+2nd neg:+cannot,+without) |
 | `dendrite` | 5 | `ancient-echoes`, `dendrite`, `grand-secrets` (nums:+one neg:+instead) |
-| `faithful-shepherd` | 5 | `hand-of-the-gods` (nums:+8,+5th), `keep-the-faith` (nums:+3rd), `minister-to-the-faithful` (nums:+9th) |
 | `herbalism` | 5 | `herbal-package` (recall=0.79 nums:-+2,-1 neg:-instead,-never), `horticulturist` (nums:+one neg:+only), `natural-sciences` (nums:+one neg:+only) |
-| `magical-items` | 5 | `forge-charm`, `item-base-power-creation` (recall=0.8367), `item-base-power-divination` (neg:+instead) |
-| `soaring-blade` | 5 | `blade-swarm-requires-armorist-4` (nums:+4), `blade-wheel-requires-armorist-4-orbit` (nums:+4), `commander-on-high-requires-armorist-8` (nums:+8) |
-| `sphere-summoner` | 5 | `aspect` (recall=0.7561 neg:-instead), `casting`, `eidolon` (recall=0.3725 nums:-1,-2 neg:-not) |
-| `spirit-mender` | 5 | `bound-spirits` (recall=0.9308 nums:+1,+3 neg:+cannot,-only), `casting` (recall=0.9184), `class-skills` (recall=0.9167) |
-| `ai-and-mechanoids` | 4 | `mechanoid-upgrade-enclosure` (recall=0.1534 nums:-3,-first neg:-not,-only), `mechanoid-upgrade-innate-prosthetic` (recall=0.7039 nums:-first neg:-never,-unless), `mechanoid-upgrade-passenger-seats` (recall=0.4352 nums:-16 neg:-only,-not) |
-| `alternate-racial-traits` | 4 | `catfolk-black-cat`, `kobold-dragons-breath`, `rougarou-spheres-authors-note` (nums:++2) |
+| `technomancy` | 5 | `divine-techonology` (nums:+1,+one neg:+without), `glitch-manipulation` (recall=0.9464 nums:-one,+2), `power` (nums:+5,+20th) |
 | `blacksmith` | 4 | `blacksmith` (recall=0.7305 nums:-first), `blacksmith-acf-skilled-tinkerer` (nums:+first), `blacksmith-crafting-competence` |
-| `conscript` | 4 | `conscript` (recall=0.731 nums:-first), `conscript-sphere-barroom` (recall=0.6277 nums:-3rd,-1), `conscript-sphere-gladiator` (recall=0.6017 nums:-3rd,-8th) |
-| `crimson-dancer` | 4 | `crimson-dancer`, `crimson-tempest` (recall=0.5345 nums:-1st,-5th neg:-only,-without), `hemolytic-arts` (nums:+once,+10 neg:+unless,+only) |
-| `divination` | 4 | `detect-thoughts` (recall=0.5909 nums:-second), `divination` (recall=0.1333 nums:-5 neg:-not), `divination-wild-magic-table` (nums:+1d100) |
 | `equipment-sphere` | 4 | `cavalry-ready` (recall=0.7727), `goblin-heritage` (recall=0.8667), `two-handed-combat` (recall=0.8691 nums:-two,-1) |
-| `famine-spirit` | 4 | `fearsome-bite` (recall=0.35 nums:3rd -> 1st,+one neg:+not), `infectious-maw` (recall=0.9109), `parched-tongue` (recall=0.8808) |
-| `fate` | 4 | `divine-force` (nums:+1,+2), `fate` (recall=0), `fate-wild-magic-table` (nums:+1d100) |
+| `kingking` | 4 | `kingking` (recall=0.06 nums:-1,-+0 neg:+not), `kingking-courtier` (neg:+not,+unless), `kingking-noble-assent` (nums:+first) |
+| `magical-items` | 4 | `item-base-power-creation` (recall=0.8367), `item-base-power-divination` (neg:+instead), `item-base-power-enhancement` (nums:1 -> +1) |
+| `pactmage` | 4 | `celestial-pact` (nums:+2nd,++1), `infernal-pact` (nums:+2nd,+1), `pactmage` |
+| `venator` | 4 | `blended-training` (recall=0.931), `harrying-traps` (recall=0.9286), `tandem-harry` (recall=0.9481) |
+| `armiger` | 3 | `armiger` (recall=0.5465 nums:-first), `armiger-technical-fluidity`, `armiger-technical-variety` |
+| `commander` | 3 | `commander` (recall=0.6855 nums:-first), `commander-advanced-tactician`, `commander-logistic-specialty` (nums:+one neg:+only) |
+| `conscript` | 3 | `conscript` (recall=0.731 nums:-first), `conscript-sphere-barroom` (recall=0.6277 nums:-3rd,-1), `conscript-sphere-gladiator` (recall=0.6017 nums:-3rd,-8th) |
+| `creation` | 3 | `corp-criadhach` (recall=0.6963 nums:-1,-20), `create` (neg:+not), `falling-weapons` (recall=0 neg:-instead,-not) |
+| `crimson-dancer` | 3 | `crimson-tempest` (recall=0.5345 nums:-1st,-5th neg:-only,-without), `hemolytic-arts` (nums:+once,+10 neg:+unless,+only), `primeval` (recall=0.5445 nums:-one,-1st neg:-never,-instead) |
+| `divination` | 3 | `detect-thoughts` (recall=0.5909 nums:-second), `divination` (recall=0.1333 nums:-5 neg:-not), `divine` (nums:+1,+1d6 neg:+not,+cannot) |
+| `faction` | 3 | `retainer-package` (nums:+one,++2 neg:+not,+only), `social-clout` (nums:-2,-200), `the-faction-sphere-and-wealth` (nums:+one,+500 neg:+not,+except) |
+| `fallen-fey` | 3 | `fallen-fey` (nums:+one,+1d6 neg:+never,+unless), `fey-link` (nums:+one,+1 neg:+not,+only), `nature-connection` (recall=0 nums:-+1,-one) |
+| `fey-adept` | 3 | `create-reality` (recall=0.7802 nums:-1,-two neg:-not,-without), `shadowmark` (recall=0.877), `shadowstuff` (recall=0.3606 nums:-1,-5th neg:-except,-only) |
+| `necros` | 3 | `necros-advanced-fleshcraft-ex` (recall=0.1101 nums:-1,-30 neg:-only,-not), `necros-corpse-puppet-ex` (nums:+1st,+2 neg:+not,+cannot), `necros-fleshcraft-ex` (recall=0.3522 nums:-20,-4 neg:-only,-not) |
+| `protection` | 3 | `barrier` (nums:+10,+5 neg:+only,+without), `protection` (recall=0.6667), `resistance` (nums:4 -> 5) |
+| `super-soldier` | 3 | `exploit-opening-ex` (nums:+one), `personal-battery-use-powered-rage-1-battery` (nums:+17th,+2 neg:+instead), `super-soldier` (recall=0.5926) |
 
 ## Original Wikidot Self-Conflicts (Exact on Canonical Page)
 
 | Page | Mismatches | Sample Flagged Items |
 |---|---:|---|
-| `advanced-talents` | 106 | `adaptation` (exact on protection recall=0.3846 nums:+one), `affix` (exact on telekinesis), `alternate-divinations-advanced` (exact on divination recall=0.6222 nums:-1st,-30 neg:-not,+only) |
-| `sphere-focused-feats` | 74 | `alloy-creation` (exact on creation recall=0.5843 nums:+one,-twice neg:-not,+not), `anemic-wounds` (exact on death recall=0.9351), `backdoor-control` (exact on mind) |
+| `advanced-talents` | 77 | `affix` (exact on telekinesis), `alternate-divinations-advanced` (exact on divination recall=0.6222 nums:-1st,-30 neg:-not,+only), `antimagic-aegis` (exact on enhancement nums:+1st) |
+| `sphere-focused-feats` | 73 | `alloy-creation` (exact on creation recall=0.5843 nums:+one,-twice neg:-not,+not), `anemic-wounds` (exact on death recall=0.9351), `backdoor-control` (exact on mind) |
 | `dual-sphere-feats` | 21 | `beam-propulsion` (exact on light recall=0.75 nums:-one), `benevolence` (exact on life), `deep-cover` (exact on alteration recall=0.4211 nums:-20 neg:+no) |
 | `necrosis-feats` | 5 | `cold-heart` (exact on death nums:++1), `deadened-flesh` (exact on death nums:++1), `hemomancy` (exact on death nums:++1) |
-| `combat-feats` | 4 | `energy-snake` (exact on destruction recall=0.9398 nums:-2 neg:-instead), `improved-chain-blast` (exact on destruction recall=0.8816), `perpetual-sphere` (exact on destruction neg:+not) |
-| `technomancy` | 4 | `incompatible-energies` (exact on casting-traditions recall=0.1786 nums:+half,+1 neg:+instead,-not), `machine-gremlin` (exact on casting-traditions recall=0.9412), `qlippoth-psionics` (exact on casting-traditions-2) |
+| `technomancy` | 5 | `hard-wired-sprite` (exact on gizmo-feats recall=0.7416), `heavy-weapon-training` (exact on equipment-sphere recall=0.5714), `machine-gremlin` (exact on casting-traditions recall=0.9412) |
+| `combat-feats` | 4 | `energy-snake` (exact on destruction nums:2 -> 1,-1 neg:-instead), `improved-chain-blast` (exact on destruction recall=0.8816), `perpetual-sphere` (exact on destruction neg:+not) |
 | `companion-feats` | 3 | `armory` (exact on conjuration), `hungry` (exact on conjuration recall=0.9216 nums:-10th,+10th), `web-mastery` (exact on alteration recall=0.8506 nums:+twice) |
 | `mageknight` | 3 | `mystic-assault` (exact on combat-feats recall=0.5347 nums:-first neg:+not,+nor), `mystic-assault-improved` (exact on combat-feats recall=0.9412), `sphere-focus` (exact on mythic-spheres-3 recall=0.5957 nums:+once,+first neg:-not) |
 | `protokinesis-feats` | 3 | `force-shield` (exact on telekinesis recall=0.7123 nums:++1,+5 neg:+except,-not), `kinetic-drift` (exact on telekinesis recall=0.9469 nums:-5th,+5th), `telekinetic-exoskeleton` (exact on telekinesis recall=0.6972 neg:-not) |
@@ -142,5 +143,5 @@ A single mismatch entry can trigger more than one cause.
 | `champion-feats` | 1 | `dimensional-athlete` (exact on warp recall=0.7826 neg:-only,-not) |
 | `channeling-feats` | 1 | `channeled-detonation` (exact on death recall=0.7931 nums:-30) |
 | `conjuration` | 1 | `hedgewitch-familiar` (exact on hedgewitch recall=0.0758 nums:-half,-2 neg:-only) |
-| `daredevil` | 1 | `push-through` (exact on body-control recall=0.1563 nums:-1,+one) |
 | `elementalist` | 1 | `sphere-focus` (exact on mythic-spheres-3 recall=0.5957 nums:+once,+first neg:-not) |
+| `equipment` | 1 | `lightning-rod` (exact on weather recall=0.1158 nums:-50,-2 neg:-not,-instead) |
