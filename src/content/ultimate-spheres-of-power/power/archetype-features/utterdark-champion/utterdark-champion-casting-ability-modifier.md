@@ -1,8 +1,10 @@
 ---
-id: "utterdark-champion-casting-ability-modifier"
-name: "Casting Ability Modifier"
+id: utterdark-champion-casting-ability-modifier
+name: Casting Ability Modifier
 level: 1
 tags: []
+classOverrides:
+  alignment: Any evil
 ---
 
 The utterdark champion uses Charisma as his casting ability modifier.

@@ -1,7 +1,7 @@
 ---
-id: "experimentalist-discoveries"
-name: "Discoveries"
-level: 1
+id: experimentalist-discoveries
+name: Discoveries
+level: 3
 tags: []
 replaces:
   - thaumaturge-invocations

@@ -351,7 +351,7 @@ export function boundLevels(html: string, baseName: string): number[] {
   const name = targetNamePattern(baseName);
   const text = plainText(html);
   const clauses = Array.from(
-    text.matchAll(/\breplaces\b([^.;]*)/gi),
+    text.matchAll(/\breplaces\b((?:(?! - )[^.;—–])*)/gi),
     (match) => match[1],
   );
   const seen = new Set<number>();

@@ -5,6 +5,11 @@ level: 1
 tags: []
 alters:
   - raveler-casting
+classOverrides:
+  hitDie: "6"
+  babProgression: half
+  refSaveProgression: poor
+  classSkills: Removes Acrobatics, Climb, Ride, and Swim from class skills.
 ---
 
 A casting raveler can choose to take the following variant to their archetype, granting them high-casting in exchange for reduced capabilities in other areas.

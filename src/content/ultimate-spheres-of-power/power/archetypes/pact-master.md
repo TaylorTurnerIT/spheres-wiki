@@ -1,8 +1,10 @@
 ---
-id: "pact-master"
-name: "Pact Master"
+id: pact-master
+name: Pact Master
 className: thaumaturge
 tags: []
+spheres:
+  - conjuration
 ---
 
 Most who call on aid from other planes make binding pacts with individual creatures for long-term support. Others dance in and out of contracts, making temporary arrangements, and juggling obligations to various powers to shift their abilities from day to day.

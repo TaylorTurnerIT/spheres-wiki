@@ -1,8 +1,10 @@
 ---
-id: "wild-mage-wild-mage-invocations"
-name: "Wild Mage Invocations"
+id: wild-mage-wild-mage-invocations
+name: Wild Mage Invocations
 level: 1
 tags: []
+replaces:
+  - thaumaturge-invocations
 ---
 
 *Chaos Shield:* At 1st level, the wild mage may spend an invocation to reduce his wild magic chance by 50% for one round.

@@ -488,19 +488,28 @@ describe("plain table cells", () => {
     );
   });
 
-  it("merges recurring specialSource base features into populated table cells", () => {
+  it("merges recurring specialSource base features and unlinked entries without duplicating L1 summaries", () => {
     const baseNames = new Map([
       ["technician-inventions", "Inventions"],
       ["technician-danger-sense", "Danger Sense (Ex)"],
+      ["shifter-spell-pool", "Spell Pool"],
     ]);
-    const cell = buildSpecialCell(
+    const techCell = buildSpecialCell(
       [{ id: "technician-danger-sense", name: "Danger Sense (Ex)" }],
-      "Danger sense +1, invention (2)",
+      "Danger sense +1, invention (2), improvements (3)",
       baseNames,
     );
-    expect(cell).toContain('href="#technician-danger-sense"');
-    expect(cell).toContain('href="#technician-inventions"');
-    expect(cell).toContain(">invention (2)</a>");
+    expect(techCell).toContain('href="#technician-danger-sense"');
+    expect(techCell).toContain('href="#technician-inventions"');
+    expect(techCell).toContain(">invention (2)</a>");
+    expect(techCell).toContain("improvements (3)");
+
+    const shifterCell = buildSpecialCell(
+      [{ id: "shifter-spell-pool", name: "Spell Pool" }],
+      "Spell pool, spell points",
+      baseNames,
+    );
+    expect(shifterCell).not.toContain("spell points");
   });
 
   it("keeps both non-exclusive archetypes when stacking replacements at different levels", () => {

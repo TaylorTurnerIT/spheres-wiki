@@ -1,8 +1,11 @@
 ---
-id: "divine-lariat-magic-lasso"
-name: "Magic Lasso"
+id: divine-lariat-magic-lasso
+name: Magic Lasso
 level: 1
-tags: ["supernatural"]
+tags:
+  - supernatural
+replaces:
+  - mageknight-casting
 ---
 
 Any lasso in the divine lariat's hands becomes magically empowered, gaining a longer reach, becoming more durable, and harder to escape from when used to entangle a foe. These benefits only endure so long as the divine lariat is holding the lasso.

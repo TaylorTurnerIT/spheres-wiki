@@ -1,7 +1,7 @@
 ---
 id: snake-oil-salesman-cabinet-of-miracles
 name: Cabinet of Miracles
-level: 1
+level: 4
 tags:
   - extraordinary
 replaces:

@@ -1,8 +1,11 @@
 ---
-id: "divine-lariat-lasso-tricks"
-name: "Lasso Tricks"
+id: divine-lariat-lasso-tricks
+name: Lasso Tricks
 level: 1
-tags: ["extraordinary"]
+tags:
+  - extraordinary
+replaces:
+  - mageknight-magic-talents
 ---
 
 As a divine lariat grows in power, she gains the ability to use her lasso to accomplish greater feats.

@@ -1,8 +1,9 @@
 ---
-id: "soaring-blade-summon-equipment"
-name: "Summon Equipment"
-level: 5
-tags: ["supernatural"]
+id: soaring-blade-summon-equipment
+name: Summon Equipment
+level: 1
+tags:
+  - supernatural
 alters:
   - armorist-summon-equipment-su
 ---

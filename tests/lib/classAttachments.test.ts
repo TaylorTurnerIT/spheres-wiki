@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { findArchetypeConflict } from "../../src/lib/archetypeSwap";
 import {
   archetypeDetailPath,
   type ClassAttachmentSources,
@@ -1846,12 +1847,20 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
       }
     }
 
-    // The class page swapper reads two exclusive features on one base feature as
-    // a conflict, even inside one archetype.
-    const inventorTargets = relevantFeatures
+    // Multiple features of one archetype may share a base feature without conflict (SPEC V45 / B43).
+    const inventorSwapFeatures = relevantFeatures
       .filter((af) => af.archetypeId === "inspired-inventor")
-      .flatMap((af) => [...(af.replaces ?? []), ...(af.alters ?? [])]);
-    expect(new Set(inventorTargets).size).toBe(inventorTargets.length);
+      .map((af) => ({
+        featureId: af.id,
+        name: af.name,
+        archetypeId: af.archetypeId,
+        level: af.level,
+        replaces: af.replaces ?? [],
+        alters: af.alters ?? [],
+        mutuallyExclusive: af.mutuallyExclusive !== false,
+        classOverrides: af.classOverrides ?? {},
+      }));
+    expect(findArchetypeConflict(inventorSwapFeatures)).toBeNull();
 
     const resolvedTargets = relevantFeatures.flatMap((af) => [
       ...(af.replaces ?? []),

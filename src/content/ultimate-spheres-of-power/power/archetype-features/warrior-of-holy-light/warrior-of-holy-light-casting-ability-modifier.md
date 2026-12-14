@@ -1,8 +1,10 @@
 ---
-id: "warrior-of-holy-light-casting-ability-modifier"
-name: "Casting Ability Modifier"
+id: warrior-of-holy-light-casting-ability-modifier
+name: Casting Ability Modifier
 level: 1
 tags: []
+classOverrides:
+  alignment: Any good
 ---
 
 A warrior of holy light uses Charisma as his casting ability modifier.

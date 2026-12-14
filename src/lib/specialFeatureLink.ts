@@ -21,9 +21,33 @@ function specialFeatureLink(
   return `<a href="#${featureId}" class="table-feature-link"${data}>${displayLabel}</a>`;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function isCoveredByIncluded(
+  part: string,
+  featsAtLevel: ReadonlyArray<{ name: string }>,
+): boolean {
+  const lower = part.replaceAll("’", "'").toLowerCase();
+  if (lower === "spell points") {
+    return featsAtLevel.some((f) => f.name.toLowerCase() === "spell pool");
+  }
+  return featsAtLevel.some((f) => {
+    const base = f.name
+      .replace(/\s*\((?:ex|su|sp)\)$/i, "")
+      .replaceAll("’", "'")
+      .toLowerCase();
+    return base.endsWith(` ${lower}`);
+  });
+}
+
 /**
  * Build the HTML for a Special progression-table cell, merging level-tagged
- * features with recurring base features named in `specialSource`.
+ * features with recurring or unlinked entries named in `specialSource`.
  */
 export function buildSpecialCell(
   featsAtLevel: ReadonlyArray<{ id: string; name: string }>,
@@ -37,7 +61,13 @@ export function buildSpecialCell(
   );
   for (const part of splitCellText(sourceText ?? "")) {
     const matchedId = matchBaseFeature(part, baseNames);
-    if (!matchedId || includedIds.has(matchedId)) continue;
+    if (!matchedId) {
+      if (!isCoveredByIncluded(part, featsAtLevel)) {
+        links.push(escapeHtml(part));
+      }
+      continue;
+    }
+    if (includedIds.has(matchedId)) continue;
     includedIds.add(matchedId);
     const baseName = baseNames.get(matchedId) ?? matchedId;
     links.push(specialFeatureLink(matchedId, baseName, part, part));

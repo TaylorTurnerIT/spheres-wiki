@@ -62,14 +62,22 @@ function syncTocCategoriesAndGroups(): void {
   document
     .querySelectorAll<HTMLElement>(".toc .toc-category")
     .forEach((category) => {
+      const catLink = category.querySelector<HTMLElement>(".toc-cat-link");
       const subLinks = Array.from(
         category.querySelectorAll<HTMLElement>("[data-toc-item]"),
       );
       if (subLinks.length > 0) {
+        // Keep class-feature TOC categories visible when their own section is
+        // still visible on the page, even if all child traits are filtered out.
+        const targetId = category.dataset.tocSection;
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (target?.classList.contains("class-feature") && !target.hidden) {
+          category.hidden = false;
+          return;
+        }
         category.hidden = !subLinks.some((link) => !link.hidden);
         return;
       }
-      const catLink = category.querySelector<HTMLElement>(".toc-cat-link");
       if (catLink?.dataset.prefHidden !== undefined) {
         category.hidden = catLink.hidden;
       }
@@ -101,6 +109,20 @@ function syncEmptyContainers(
   });
 }
 
+function restoreCatalogWrapper(
+  wrapper: HTMLElement,
+  toggle: HTMLElement | null,
+  allPrefHidden: boolean,
+): void {
+  if (allPrefHidden) {
+    wrapper.hidden = true;
+  } else if (toggle?.getAttribute("aria-expanded") === "false") {
+    wrapper.setAttribute("hidden", "until-found");
+  } else {
+    wrapper.hidden = false;
+  }
+}
+
 function syncTraitCatalogVisibility(): void {
   document
     .querySelectorAll<HTMLElement>(".trait-catalog-wrapper")
@@ -116,7 +138,7 @@ function syncTraitCatalogVisibility(): void {
         `.trait-catalog-toggle[aria-controls="${wrapper.id}"]`,
       );
       if (toggle) toggle.hidden = allPrefHidden;
-      if (allPrefHidden) wrapper.hidden = true;
+      restoreCatalogWrapper(wrapper, toggle, allPrefHidden);
     });
 }
 

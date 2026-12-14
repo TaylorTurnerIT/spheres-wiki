@@ -9,6 +9,8 @@ replaces:
 alters:
   - pf1e-dual-identity
   - pf1e-vigilante-talents
+nonExclusiveTargets:
+  - pf1e-vigilante-talents
 ---
 
 At 1st level, the alter-ego does not gain a vigilante identity. Instead, the alter-ego trades places with an extra-planar ally until it is time to resume social activity.

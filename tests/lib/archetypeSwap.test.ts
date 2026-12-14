@@ -457,6 +457,11 @@ describe("boundLevels", () => {
       "This replaces the 4th- and 8th-level bonus feats.",
       [4, 8],
     ],
+    [
+      "Invocations",
+      "This replaces the invocations class feature gained at 1st level - the eldritch cultist gains access to invocations at 3rd level.",
+      [1],
+    ],
   ])("reads the levels of %s", (baseName, rules, levels) => {
     expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);
   });

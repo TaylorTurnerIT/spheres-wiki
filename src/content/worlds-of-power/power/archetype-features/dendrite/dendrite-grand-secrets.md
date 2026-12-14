@@ -1,10 +1,12 @@
 ---
-id: "dendrite-grand-secrets"
-name: "Grand Secrets"
-archetypeId: "dendrite"
-edition: "original"
+id: dendrite-grand-secrets
+name: Grand Secrets
+archetypeId: dendrite
+edition: original
 level: 1
 tags: []
+alters:
+  - hedgewitch-grand-secrets
 ---
 
 The dendrite may select any of the following as grand secrets: Venum Immunity, Wild Vitality, Animal Herald, Instant Poison, Miracle Man. In addition, they may select the following new grand secret:

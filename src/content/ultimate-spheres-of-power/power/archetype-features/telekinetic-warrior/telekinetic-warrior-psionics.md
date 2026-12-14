@@ -1,8 +1,10 @@
 ---
-id: "telekinetic-warrior-psionics"
-name: "Psionics"
-level: 7
+id: telekinetic-warrior-psionics
+name: Psionics
+level: 1
 tags: []
+alters:
+  - symbiat-psionics-su
 ---
 
 A telekinetic warrior gains the following effects he may create with his psionics:

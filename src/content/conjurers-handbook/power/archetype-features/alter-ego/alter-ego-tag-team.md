@@ -1,16 +1,17 @@
 ---
-id: "alter-ego-tag-team"
-name: "Tag Team"
-archetypeId: "alter-ego"
+id: alter-ego-tag-team
+name: Tag Team
+archetypeId: alter-ego
 level: 1
 replaces:
-  - "pf1e-seamless-guise"
-  - "pf1e-specialization"
+  - pf1e-seamless-guise
+  - pf1e-specialization
 alters:
-  - "pf1e-dual-identity"
-  - "pf1e-vigilante-talents"
-mutuallyExclusive: false
+  - pf1e-dual-identity
+  - pf1e-vigilante-talents
 tags: []
+nonExclusiveTargets:
+  - pf1e-vigilante-talents
 ---
 
 At 1st level, the alter-ego does not gain a vigilante identity. Instead, the alter-ego trades places with an extra-planar ally until it is time to resume social activity.

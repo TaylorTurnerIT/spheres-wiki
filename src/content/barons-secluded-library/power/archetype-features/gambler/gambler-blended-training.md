@@ -1,8 +1,11 @@
 ---
-id: "gambler-blended-training"
-name: "Blended Training"
+id: gambler-blended-training
+name: Blended Training
 level: 1
-tags: ["extraordinary"]
+tags:
+  - extraordinary
+alters:
+  - thaumaturge-magic-talents
 ---
 
 Whenever a gambler would gain a magic talent from his class levels (not the 2 bonus talents gained when first gaining the casting class feature), he may instead choose to gain a combat talent. A gambler uses their casting ability modifier as their practitioner modifier.

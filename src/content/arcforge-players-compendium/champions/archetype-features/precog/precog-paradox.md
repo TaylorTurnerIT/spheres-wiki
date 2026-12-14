@@ -8,6 +8,8 @@ replaces:
   - pf1e-spell-combat
 alters:
   - pf1e-arcane-pool
+nonExclusiveTargets:
+  - pf1e-arcane-pool
 ---
 
 A precog cannot use his arcane pool to enhance his weapon. Rather, when the precog regains his spell points, he rolls 1d20 for each point in his arcane pool and records the result. These d20s, known as paradoxes, may not be rerolled using abilities, and any unused paradoxes are lost when the precog regains his spell points.

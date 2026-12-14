@@ -1,9 +1,12 @@
 ---
-id: "sun-warrior-solar-radiance"
-name: "Solar Radiance"
-archetypeId: "sun-warrior"
+id: sun-warrior-solar-radiance
+name: Solar Radiance
+archetypeId: sun-warrior
 level: 1
 tags: []
+alters:
+  - mageknight-mystic-combat-su
+  - mageknight-combat-feat
 ---
 
 Whenever a sun warrior would gain a mystic combat ability or bonus combat feat, she may select one of the following solar radiance abilities instead.

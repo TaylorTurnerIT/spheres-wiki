@@ -6,6 +6,7 @@ tags: []
 alters:
   - pf1e-weapon
   - pf1e-armor-proficiency
+mutuallyExclusive: false
 ---
 
 A storm herald with the somatic casting drawback incurs a chance of spell failure if he uses a shield or wears heavy armor, not when wearing medium or heavy armor.

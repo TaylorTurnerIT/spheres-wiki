@@ -1,7 +1,7 @@
 ---
-id: "dark-presence-ominous"
-name: "Ominous"
-level: 6
+id: dark-presence-ominous
+name: Ominous
+level: 1
 tags: []
 replaces:
   - eliciter-persuasive-su

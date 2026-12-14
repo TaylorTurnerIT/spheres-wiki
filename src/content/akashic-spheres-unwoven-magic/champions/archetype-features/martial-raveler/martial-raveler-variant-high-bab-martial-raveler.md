@@ -6,6 +6,11 @@ tags: []
 replaces:
   - raveler-magicweaving
   - raveler-mightweaving
+classOverrides:
+  hitDie: "10"
+  babProgression: full
+  willSaveProgression: poor
+  classSkills: Removes Knowledge (Nature), Knowledge (Planes), Knowledge (Religion), Spellcraft, and Use Magic Device from class skills.
 ---
 
 A martial raveler can choose to take the following variant to their archetype, granting them greater combat ability in exchange for reduced capabilities in other areas.

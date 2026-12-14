@@ -1,7 +1,7 @@
 ---
-id: "hypnotist-investigator-talents"
-name: "Investigator Talents"
-level: 1
+id: hypnotist-investigator-talents
+name: Investigator Talents
+level: 5
 tags: []
 ---
 

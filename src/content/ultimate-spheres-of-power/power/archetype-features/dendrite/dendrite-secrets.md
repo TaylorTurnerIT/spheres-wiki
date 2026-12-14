@@ -1,8 +1,10 @@
 ---
-id: "dendrite-secrets"
-name: "Secrets"
+id: dendrite-secrets
+name: Secrets
 level: 1
 tags: []
+alters:
+  - hedgewitch-secret
 ---
 
 A dendrite may only take the following secrets: Animal Companion, Animal Friend, Share Health, Share Senses, Alchemy (may only gain the Dilution, Spontaneous Healing, Healing Touch, Enhance Potion, Extend Potion, Eternal Potion, Elixir of Life, or Concentrate Poison discoveries. These discoveries apply to Herbology concoctions as if they were potions), Extra Concoctions, Potent Concoctions, Store Potion, Surgeon, or Swift Poison.

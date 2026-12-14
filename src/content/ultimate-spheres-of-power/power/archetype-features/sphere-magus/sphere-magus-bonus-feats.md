@@ -1,10 +1,10 @@
 ---
-id: "sphere-magus-bonus-feats"
-name: "Bonus Feats"
+id: sphere-magus-bonus-feats
+name: Bonus Feats
 level: 1
 tags: []
 alters:
-  - "pf1e-maguss"
+  - pf1e-bonus-feats
 ---
 
 A sphere magus can select combat feats, item creation feats, magic talents, or metamagic feats for his bonus feats.

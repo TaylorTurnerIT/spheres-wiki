@@ -1,8 +1,10 @@
 ---
-id: "knight-of-willpower-invocations"
-name: "Invocations"
+id: knight-of-willpower-invocations
+name: Invocations
 level: 1
 tags: []
+alters:
+  - thaumaturge-invocations
 ---
 
 The knight of willpower gains the following invocations, each of which replaces an existing invocation.

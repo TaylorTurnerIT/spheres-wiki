@@ -1,8 +1,12 @@
 ---
-id: "collective-hive-mind"
-name: "Hive Mind"
+id: collective-hive-mind
+name: Hive Mind
 level: 1
-tags: ["supernatural"]
+tags:
+  - supernatural
+replaces:
+  - wraith-wraith-form-su
+  - wraith-haunt-path
 ---
 
 The collective does not exist as a single creature, but rather is a consciousness shared by, but not completely subsuming, all its members. At 1st level, the collective gains the Leadership sphere and the Expanded Leadership talent as bonus talents, gaining both the (cohort) and (follower) packages. If either package is already possessed, he instead gains a bonus talent from that package. If he is incapable of selecting them due to a drawback, he uses the bonus talent to buy off the drawback.

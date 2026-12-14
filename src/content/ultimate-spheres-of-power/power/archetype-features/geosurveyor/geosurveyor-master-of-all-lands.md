@@ -1,7 +1,7 @@
 ---
 id: geosurveyor-master-of-all-lands
 name: Master of All Lands
-level: 1
+level: 20
 tags:
   - supernatural
 replaces:

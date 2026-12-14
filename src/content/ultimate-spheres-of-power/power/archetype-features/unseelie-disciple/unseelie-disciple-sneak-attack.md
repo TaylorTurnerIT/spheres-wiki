@@ -1,8 +1,9 @@
 ---
-id: "unseelie-disciple-sneak-attack"
-name: "Sneak Attack"
-level: 3
-tags: ["extraordinary"]
+id: unseelie-disciple-sneak-attack
+name: Sneak Attack
+level: 1
+tags:
+  - extraordinary
 replaces:
   - fey-adept-shadowstuff
 ---

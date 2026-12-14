@@ -1,10 +1,12 @@
 ---
-id: "admixture-savant-admixture-pool"
-name: "Admixture Pool"
+id: admixture-savant-admixture-pool
+name: Admixture Pool
 level: 2
-tags: ["supernatural"]
+tags:
+  - supernatural
 replaces:
   - elementalist-dodge-bonus
+  - elementalist-evasion-ex
 ---
 
 At 2nd level, the admixture savant gains the Admixture talent as a bonus talent. If the admixture savant already possesses the Admixture talent, he may instead select another Destruction talent as a bonus talent.

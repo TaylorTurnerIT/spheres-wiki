@@ -1,8 +1,10 @@
 ---
-id: "dark-presence-hypnotism"
-name: "Hypnotism"
+id: dark-presence-hypnotism
+name: Hypnotism
 level: 1
 tags: []
+alters:
+  - eliciter-hypnotism-su
 ---
 
 The dark presence gains the following hypnotisms:

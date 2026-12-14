@@ -1,8 +1,11 @@
 ---
-id: "wardmage-mystic-warding"
-name: "Mystic Warding"
+id: wardmage-mystic-warding
+name: Mystic Warding
 level: 1
-tags: ["supernatural"]
+tags:
+  - supernatural
+replaces:
+  - mageknight-magic-talents
 ---
 
 The wardmage may create a mystical connection between herself and up two allies called a mystic ward. It takes one minute to create or change this connection, during which the wardmage must touch the target. A mystic ward lasts 24 hours.

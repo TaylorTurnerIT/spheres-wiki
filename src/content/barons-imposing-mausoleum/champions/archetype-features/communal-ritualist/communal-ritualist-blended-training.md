@@ -15,6 +15,7 @@ level:
 tags: []
 replaces:
   - pf1e-magic-talents
+mutuallyExclusive: false
 ---
 
 A communal ritualist gains a combat, magic, or skill talent at 1st level and every odd level thereafter. A communal ritualist's casting ability modifier determines their operative and practitioner modifiers.

@@ -1,7 +1,7 @@
 ---
 id: time-thief-stolen-eternity
 name: Stolen Eternity
-level: 1
+level: 20
 tags:
   - extraordinary
 replaces:

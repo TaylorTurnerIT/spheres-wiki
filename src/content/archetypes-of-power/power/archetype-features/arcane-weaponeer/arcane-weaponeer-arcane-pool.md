@@ -7,6 +7,8 @@ replaces:
   - pf1e-spell-recall
 alters:
   - pf1e-arcane-pool
+nonExclusiveTargets:
+  - pf1e-arcane-pool
 ---
 
 At 4th level, the arcane weaponeer can use his arcane pool to grant an enhancement bonus to his armor or shield equal to the bonus he could grant to a weapon. He must pay the arcane pool cost separately for each, and each enhancement is a separate action.

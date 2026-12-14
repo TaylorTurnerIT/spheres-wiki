@@ -1,8 +1,10 @@
 ---
-id: "admixture-savant-bonus-feat"
-name: "Bonus Feat"
+id: admixture-savant-bonus-feat
+name: Bonus Feat
 level: 2
 tags: []
+replaces:
+  - elementalist-combat-feat
 ---
 
 The admixture savant may select a metamagic feat or any feat with the casting prerequisite for which he qualifies at 2nd level and every 4th levels thereafter.

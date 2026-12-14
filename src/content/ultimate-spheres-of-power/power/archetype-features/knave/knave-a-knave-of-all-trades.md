@@ -1,7 +1,7 @@
 ---
 id: knave-a-knave-of-all-trades
 name: A Knave of All Trades
-level: 1
+level: 2
 tags:
   - extraordinary
 replaces:

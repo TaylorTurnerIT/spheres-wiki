@@ -1,8 +1,10 @@
 ---
-id: "collective-wraith-haunts"
-name: "Wraith Haunts"
+id: collective-wraith-haunts
+name: Wraith Haunts
 level: 1
 tags: []
+alters:
+  - wraith-wraith-haunts
 ---
 
 The collective may select Leadership sphere talents and Champion feats in place of wraith haunts.

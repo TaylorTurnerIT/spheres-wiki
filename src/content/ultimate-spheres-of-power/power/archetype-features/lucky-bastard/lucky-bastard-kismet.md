@@ -1,7 +1,7 @@
 ---
 id: lucky-bastard-kismet
 name: Kismet
-level: 1
+level: 2
 tags:
   - extraordinary
 replaces:

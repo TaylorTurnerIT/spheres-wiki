@@ -3,8 +3,8 @@ id: hemetic-philosopher-class-skills
 name: Class Skills
 level: 1
 tags: []
-alters:
-  - pf1e-class-skills
+classOverrides:
+  classSkills: The hemetic philosopher gains all Knowledge skills as class skills.
 ---
 
 The hemetic philosopher gains Knowledge (all) (Int) as class skills.

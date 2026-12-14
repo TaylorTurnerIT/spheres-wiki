@@ -1,7 +1,7 @@
 ---
-id: "elemental-scion-destructive-gift"
-name: "Destructive Gift"
-level: 5
+id: elemental-scion-destructive-gift
+name: Destructive Gift
+level: 1
 tags: []
 replaces:
   - shifter-boundless-communication-ex

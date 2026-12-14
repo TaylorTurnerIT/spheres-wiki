@@ -1,8 +1,9 @@
 ---
-id: "whitesmith-perfect-concentration"
-name: "Perfect Concentration"
-level: 1
-tags: ["extraordinary"]
+id: whitesmith-perfect-concentration
+name: Perfect Concentration
+level: 19
+tags:
+  - extraordinary
 replaces:
   - armorist-quick-summons
 ---

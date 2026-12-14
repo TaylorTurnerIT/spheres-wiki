@@ -1,8 +1,10 @@
 ---
-id: "entropic-sage-enlightenment-in-oblivion"
-name: "Enlightenment in Oblivion"
+id: entropic-sage-enlightenment-in-oblivion
+name: Enlightenment in Oblivion
 level: 1
 tags: []
+alters:
+  - hedgewitch-secret
 ---
 
 An entropic sage has contemplated the mysteries of the universe, seeing all creation crumbling to dust and drawing strength from this certainty, channeling the forces of destruction for their own ends. Some seek to hasten the end, hoping to reset a great cosmic cycle; some revel in destruction and seek the nothingness of obliteration; others simply find it a useful tool for their temporary gain. At first level, an entropic sage gains the Destruction sphere and Energy Blade talent as bonus talents, as well as the Focused Shape drawback. This drawback does not grant an additional talent and may be bought off as normal. If the entropic sage already possesses the Destruction sphere, then the Energy Blade talent is gained as a bonus talent with no drawback. If both are already possessed, then he may choose any talent from the Destruction sphere as a bonus talent. The entropic sage may always take a talent from this sphere in place of a secret.

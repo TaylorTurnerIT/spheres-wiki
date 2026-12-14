@@ -367,13 +367,20 @@ describe("findBaseAbilityByMarker", () => {
 });
 
 describe("remarkStripBodySource", () => {
-  it("strips trailing italic Source paragraphs while keeping regular body text", async () => {
-    const file = await unified()
+  it("strips trailing italic Source paragraphs and single-newline Source lines", async () => {
+    const processor = unified()
       .use(remarkParse)
       .use(remarkStripBodySource)
       .use(remarkRehype)
-      .use(rehypeStringify)
-      .process("Body rules.\n\n*Source: Ultimate Spheres of Power*");
-    expect(String(file)).toBe("<p>Body rules.</p>");
+      .use(rehypeStringify);
+    const blankLine = await processor.process(
+      "Body rules.\n\n*Source: Ultimate Spheres of Power*",
+    );
+    expect(String(blankLine)).toBe("<p>Body rules.</p>");
+
+    const singleNewline = await processor.process(
+      "Body rules.\n*Source: Ultimate Spheres of Power*",
+    );
+    expect(String(singleNewline)).toBe("<p>Body rules.</p>");
   });
 });

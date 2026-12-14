@@ -1,8 +1,9 @@
 ---
-id: "utterdark-champion-channel-energy"
-name: "Channel Energy"
-level: 1
-tags: ["supernatural"]
+id: utterdark-champion-channel-energy
+name: Channel Energy
+level: 4
+tags:
+  - supernatural
 replaces:
   - mageknight-combat-feat
 ---

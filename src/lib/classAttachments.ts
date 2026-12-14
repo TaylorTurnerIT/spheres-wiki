@@ -16,6 +16,14 @@ const ABILITY_TYPE_SUFFIX_RE = /-(?:ex|su|sp)$/;
 const CROSS_EDITION_FEATURE_ALIASES: Record<string, readonly string[]> = {
   "hedgewitch-paths": ["hedgewitch-traditions"],
   "hedgewitch-traditions": ["hedgewitch-paths"],
+  "hedgewitch-weapon-and-armor-proficiency": [
+    "hedgewitch-weapon-and-armor-training",
+  ],
+  "hedgewitch-weapon-and-armor-training": [
+    "hedgewitch-weapon-and-armor-proficiency",
+  ],
+  "symbiat-danger-sense-ex": ["symbiat-trapsense-ex"],
+  "symbiat-trapsense-ex": ["symbiat-danger-sense-ex"],
 };
 
 interface FeatureIdLookup {

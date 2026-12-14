@@ -1,8 +1,10 @@
 ---
-id: "totemist"
-name: "Totemist"
+id: totemist
+name: Totemist
 className: soul-weaver
 tags: []
+spheres:
+  - nature
 ---
 
 The Totemist is a Soul Weaver who strives towards balance, healing or harming creatures towards a middle ground and marking creatures with symbols that can provide useful boons.

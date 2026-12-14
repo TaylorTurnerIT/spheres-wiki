@@ -1,7 +1,7 @@
 ---
-id: "word-witch-permanent-creation"
-name: "Permanent Creation"
-level: 1
+id: word-witch-permanent-creation
+name: Permanent Creation
+level: 20
 tags: []
 replaces:
   - fey-adept-permanent-illusion

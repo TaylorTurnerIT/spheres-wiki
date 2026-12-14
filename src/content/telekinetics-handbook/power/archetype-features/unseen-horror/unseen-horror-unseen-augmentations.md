@@ -1,9 +1,11 @@
 ---
-id: "unseen-horror-unseen-augmentations"
-name: "Unseen Augmentations"
-archetypeId: "unseen-horror"
+id: unseen-horror-unseen-augmentations
+name: Unseen Augmentations
+archetypeId: unseen-horror
 level: 1
 tags: []
+alters:
+  - thaumaturge-bonus-feats
 ---
 
 When you would gain a thaumaturge bonus feat at levels 8, 12, 16, and 20, you may choose to gain one of the following unseen augmentations instead. You can only select any given unseen augmentation once.

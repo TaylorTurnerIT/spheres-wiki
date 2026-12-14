@@ -1,8 +1,12 @@
 ---
-id: "spirit-blade-blended-training"
-name: "Blended Training"
+id: spirit-blade-blended-training
+name: Blended Training
 level: 1
-tags: ["extraordinary"]
+tags:
+  - extraordinary
+alters:
+  - armorist-magic-talents
+mutuallyExclusive: false
 ---
 
 Whenever a spirit blade would gain a magic talent from her class levels (not the 2 bonus talents gained when first gaining the casting class feature), she may instead choose to gain a combat talent. A spirit blade uses her casting ability modifier as her practitioner modifier.

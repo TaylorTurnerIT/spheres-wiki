@@ -1,7 +1,7 @@
 ---
-id: "warrior-of-holy-light-channel-energy"
-name: "Channel Energy"
-level: 1
+id: warrior-of-holy-light-channel-energy
+name: Channel Energy
+level: 4
 tags: []
 replaces:
   - mageknight-combat-feat

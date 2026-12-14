@@ -1,8 +1,9 @@
 ---
-id: "chromamancer-mystic-adaptation"
-name: "Mystic Adaptation"
+id: chromamancer-mystic-adaptation
+name: Mystic Adaptation
 level: 2
-tags: ["extraordinary"]
+tags:
+  - extraordinary
 alters:
   - prodigy-grandmaster-adaptation
   - prodigy-improved-adaptation
@@ -10,6 +11,7 @@ alters:
   - prodigy-master-adaptation
   - prodigy-share-adaptation
   - prodigy-adaptation
+  - prodigy-perfected-prodigy
 ---
 
 At 2nd level, the chromamancer may gain magic talents from spheres she possesses and metamagic feats for which she qualifies with her adaptation ability. She may not gain combat talents.

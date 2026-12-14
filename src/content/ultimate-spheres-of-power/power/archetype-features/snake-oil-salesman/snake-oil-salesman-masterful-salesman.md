@@ -1,7 +1,7 @@
 ---
 id: snake-oil-salesman-masterful-salesman
 name: Masterful Salesman
-level: 1
+level: 20
 tags:
   - spell-like
 replaces:
