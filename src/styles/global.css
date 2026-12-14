@@ -3470,7 +3470,9 @@ a.talent-tag:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 12px;
-  margin-bottom: 20px;
+  margin: 0 calc(var(--sp-5) * -1) var(--sp-5);
+  padding: 0 var(--sp-5) var(--sp-5);
+  border-bottom: 1px solid var(--clr-border);
 }
 .gs-card {
   display: flex;
