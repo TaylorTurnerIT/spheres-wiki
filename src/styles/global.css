@@ -671,13 +671,18 @@ h2[id^="associated-"],
   .skip-link,
   .browse-controls,
   .sphere-workbench,
-  .right-rail {
+  .right-rail,
+  .article-sidebar,
+  .site-footer {
     display: none !important;
   }
   .layout {
     display: block;
     padding: 0;
     max-width: none;
+  }
+  .sphere-columns {
+    grid-template-columns: 1fr;
   }
   .content-area {
     background: #fff !important;
