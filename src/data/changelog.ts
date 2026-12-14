@@ -19,6 +19,43 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-13",
+    title: "v2 System Landing Pages, Theme-Adaptive Hero & Sphere Medallions",
+    bannerText:
+      "New theme-adaptive homepage hero, angled book-cover system banners, Wild Magic hub, and unified browse tables",
+    summary:
+      "Introduced the theme-adaptive Shaded Sculpted homepage hero banner and upgraded vector system orbs (#208, #226, #228), replaced system banners with full-bleed angled book-cover collages and v2 Indexes and Rules & Subsystems panels (#210, #214, #218, #225), and grouped sphere Wild Magic tables on the Wild Magic hub (#225). Replaced placeholder sphere sprites with Game-Icons medallions and per-system fallback emblems (#205, #207, #211).",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "Spheres of Power", href: "/power/" },
+      { label: "Wild Magic Hub", href: "/power/articles/wild-magic/" },
+      { label: "Legal & OGL", href: "/legal/" },
+    ],
+  },
+  {
+    date: "2026-12-13",
+    title: "Magic Item Statblocks, Unified Browse Tables & Site-Wide UI Polish",
+    summary:
+      "Formatted magic item statblocks with category auto-tags and bonus pricing tooltips (#216, #220), added entry detail summary rails (#220), and unified /pages/, /archetypes/, /prestige-classes/, and /tags/ onto shared filterable browse tables with dedicated catalog columns (#217, #236). Defaulted sphere talent cards to expanded with a persisted view preference (#206), added realtime Theme Builder updates and the Cyan Dark Night Power accent (#212, #215), and shipped UI and font-loading polish passes (#219, #221–#224, #227, #237).",
+    links: [
+      { label: "Magic Items Index", href: "/magic-items/" },
+      { label: "Pages Directory", href: "/pages/" },
+      { label: "Prestige Classes", href: "/prestige-classes/" },
+      { label: "Preferences", href: "/preferences/" },
+    ],
+  },
+  {
+    date: "2026-12-13",
+    title: "99.6% Live Wikidot Parity & USoP Class/Tradition Fixes",
+    summary:
+      "Added missing Ultimate Spheres of Power Eliciter and Hedgewitch class traits and aligned Tinker (#200), resolved Wraith, Ravener, and Casting Traditions validation drift (#203, #204), and expanded automated archive validation to 99.6% live Wikidot-sourced coverage across multi-edition siblings and sub-items (#198, #199, #201, #230, #235).",
+    links: [
+      { label: "Eliciter Class", href: "/power/classes/eliciter/" },
+      { label: "Hedgewitch Class", href: "/power/classes/hedgewitch/" },
+      { label: "Casting Traditions", href: "/power/casting-traditions/" },
+    ],
+  },
+  {
     date: "2026-12-12",
     title: "Archetype Selector and Prerequisite Link Fixes",
     summary:
@@ -26,6 +63,90 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     links: [
       { label: "Archetypes Index", href: "/archetypes/" },
       { label: "Tech Sphere", href: "/might/tech/" },
+    ],
+  },
+  {
+    date: "2026-12-12",
+    title: "Tech Sphere (Might), Gleam of Eternity & Reliance Rules",
+    summary:
+      "Ported the Spheres of Might Tech sphere with 103 talents, 2 feats, 4 rules articles, and 7 descriptor tags (#182), added the 12 Gleam of Eternity archetype variants (#185), and imported the Reliance optional rules, 20 missing feats, and Versatile Channeler (#180, #195). Restored missing Wikidot source wording and parity entries across sphere pages (#184, #192, #193).",
+    links: [
+      { label: "Tech Sphere", href: "/might/tech/" },
+      {
+        label: "Projectionist (Gleam of Eternity)",
+        href: "/champions/classes/voyager/arcforge-projectionist-gleam-of-eternity/",
+      },
+      { label: "Reliance Rules", href: "/guile/articles/reliance/" },
+      {
+        label: "Versatile Channeler",
+        href: "/power/feats/channeling/versatile-channeler/",
+      },
+    ],
+  },
+  {
+    date: "2026-12-12",
+    title: "Favored Class Bonuses, Class Parity Options & Unified Tooltips",
+    summary:
+      "Added Favored Class Bonuses tables to class pages alongside 23 per-class FCO articles and 32 practitioner bonuses (#179, #190), ported missing class equipment, archetypes, alternate class features, and proficiency features (#186, #187, #189), split Inspired Inventor features into separate entries (#181), fixed prestige-class formatting (#178), and parsed cardinal level phrases in class progression (#197). Restored prominent home sphere logos, concise edition descriptions, and unified site tooltips (#176, #177).",
+    links: [
+      { label: "Archetypes Index", href: "/archetypes/" },
+      { label: "Prestige Classes", href: "/prestige-classes/" },
+      { label: "Home", href: "/" },
+      { label: "Preferences", href: "/preferences/" },
+    ],
+  },
+  {
+    date: "2026-12-11",
+    title:
+      "Three-Way Power Editions (Polished, Ultimate, Original) & Full Original Conversion",
+    summary:
+      "Made Polished the default Spheres of Power reading mode with three-way edition switching across Power spheres, classes, archetypes, feats, casting traditions, magic items, and articles (#149, #153, #163, #171, #172). Converted the Polished Dark sphere and DRS Defiant Magic (#173), and completed Waves 3–6 of Original Spheres of Power across spheres, advanced talents, feats, traditions, classes, archetypes, and guides (#144, #146–#148, #150–#152, #154, #156–#162, #164, #171).",
+    links: [
+      { label: "Dark Sphere (Polished)", href: "/power/dark/" },
+      { label: "Dark Sphere (Ultimate)", href: "/power/dark-usop/" },
+      { label: "Dark Sphere (Original)", href: "/power/dark-sop/" },
+      {
+        label: "Using Spheres of Power (Original)",
+        href: "/power/articles/using-spheres-of-power-sop/",
+      },
+      { label: "Preferences", href: "/preferences/" },
+    ],
+  },
+  {
+    date: "2026-12-11",
+    title:
+      "Magic Items Directory (/magic-items/), Pilot Sphere & 22 Example Builds",
+    summary:
+      "Launched magic items as a first-class entry type with the searchable, price-sortable /magic-items/ catalog, item detail pages, and rules-article item lists across 15 rules articles and Original Spheres of Power (#165–#167). Ported the Spheres of Might Pilot sphere (36 talents) and 22 example character builds (#174), and purged 13 invalid Power tags (#168).",
+    links: [
+      { label: "Magic Items Index", href: "/magic-items/" },
+      { label: "Pilot Sphere", href: "/might/pilot/" },
+      { label: "Pages Directory", href: "/pages/" },
+      { label: "Tags Directory", href: "/tags/" },
+    ],
+  },
+  {
+    date: "2026-12-10",
+    title: "21-Theme Picker, Interactive Theme Builder & Original SoP Launch",
+    summary:
+      "Launched the header Theme Picker dialog, expanded the built-in light and dark theme registry to 21 themes, and added the live custom Theme Builder on /preferences/ (#134, #135, #137, #138). Introduced Original Spheres of Power multi-edition support with mutually exclusive Ultimate vs. Original switching, home RefCard edition filtering, and Wave 1–2 spheres (#139–#142).",
+    links: [
+      { label: "Preferences & Theme Builder", href: "/preferences/" },
+      { label: "Home", href: "/" },
+      { label: "Spheres of Power", href: "/power/" },
+    ],
+  },
+  {
+    date: "2026-12-10",
+    title:
+      "Prestige Classes Index, Recent Changes RSS Feed & Navigation Polish",
+    summary:
+      "Added the /prestige-classes/ directory and per-system prestige sections (#124), launched the /rss.xml changelog feed and BreadcrumbList JSON-LD (#123), and redesigned /preferences/ with neutral publisher filtering and text-scale controls (#126). Updated the Store showcase to display all six core books with DriveThruRPG affiliate links (#143, #145), compacted the home Champions and Indexes layout (#130), and added mobile A–Z feat scrubbing, summary-mode sphere cards, and responsive navigation polish (#127–#129, #131, #132).",
+    links: [
+      { label: "Prestige Classes", href: "/prestige-classes/" },
+      { label: "Recent Changes RSS", href: "/rss.xml" },
+      { label: "Sourcebook Store", href: "/store/" },
+      { label: "Feats Directory", href: "/feats/" },
     ],
   },
   {
@@ -193,6 +314,19 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
       { label: "Home", href: "/" },
       { label: "Search", href: "/search/" },
       { label: "Tags Directory", href: "/tags/" },
+    ],
+  },
+  {
+    date: "2026-08-30",
+    title: "Fallen Fey Setting Application & Wild Magic Table Restoration",
+    summary:
+      "Restored the missing Fallen Fey Setting Application chapter and Fallen Fey Wild Magic d100 table, and normalized 132 double-parenthesis package tags across 106 content files.",
+    links: [
+      {
+        label: "Fallen Fey: Setting Application",
+        href: "/power/articles/fallen-fey-setting-application/",
+      },
+      { label: "Fallen Fey Sphere", href: "/power/fallen-fey/" },
     ],
   },
   {
