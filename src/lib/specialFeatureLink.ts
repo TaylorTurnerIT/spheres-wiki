@@ -44,22 +44,14 @@ function isCoveredByIncluded(
   });
 }
 
-/**
- * Build the HTML for a Special progression-table cell, merging level-tagged
- * features with recurring or unlinked entries named in `specialSource`.
- */
-export function buildSpecialCell(
+function appendSourceParts(
+  links: string[],
+  includedIds: Set<string>,
   featsAtLevel: ReadonlyArray<{ id: string; name: string }>,
-  sourceText: string | undefined,
+  sourceText: string,
   baseNames: ReadonlyMap<string, string>,
-): string {
-  if (featsAtLevel.length === 0)
-    return sourceText ? escapeHtml(sourceText) : "—";
-  const includedIds = new Set(featsAtLevel.map((feature) => feature.id));
-  const links = featsAtLevel.map((feature) =>
-    specialFeatureLink(feature.id, feature.name, sourceText),
-  );
-  for (const part of splitCellText(sourceText ?? "")) {
+): void {
+  for (const part of splitCellText(sourceText)) {
     const matchedId = matchBaseFeature(part, baseNames);
     if (!matchedId) {
       if (!isCoveredByIncluded(part, featsAtLevel)) {
@@ -72,5 +64,23 @@ export function buildSpecialCell(
     const baseName = baseNames.get(matchedId) ?? matchedId;
     links.push(specialFeatureLink(matchedId, baseName, part, part));
   }
-  return links.join(", ");
+}
+
+/**
+ * Build the HTML for a Special progression-table cell, merging level-tagged
+ * features with recurring or unlinked entries named in `specialSource`.
+ */
+export function buildSpecialCell(
+  featsAtLevel: ReadonlyArray<{ id: string; name: string }>,
+  sourceText: string | undefined,
+  baseNames: ReadonlyMap<string, string>,
+): string {
+  const includedIds = new Set(featsAtLevel.map((feature) => feature.id));
+  const links = featsAtLevel.map((feature) =>
+    specialFeatureLink(feature.id, feature.name, sourceText),
+  );
+  if (sourceText) {
+    appendSourceParts(links, includedIds, featsAtLevel, sourceText, baseNames);
+  }
+  return links.length > 0 ? links.join(", ") : "—";
 }

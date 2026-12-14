@@ -1,9 +1,9 @@
 ---
-id: "pact-master-redirect"
-name: "Redirect"
+id: pact-master-redirect
+name: Redirect
 level: 1
 tags: []
-replaces:
+alters:
   - thaumaturge-invocations
 ---
 

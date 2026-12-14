@@ -6,6 +6,7 @@
 import {
   boundLevels,
   pickReplacers,
+  SHORT_BASE_ALIASES,
   type SwapFeature,
   type SwapPlan,
 } from "@/lib/archetypeSwap";
@@ -60,6 +61,22 @@ function normalizeFeatureText(text: string): string {
   return text.replaceAll("’", "'").toLowerCase();
 }
 
+function candidateNamesFor(baseName: string): string[] {
+  const stripped = normalizeFeatureText(baseName.replace(ABILITY_TYPE_RE, ""));
+  const singularKey = stripped.endsWith("s") ? stripped.slice(0, -1) : stripped;
+  const aliases = SHORT_BASE_ALIASES[singularKey] ?? [];
+  return [stripped, ...aliases];
+}
+
+function bestCandidateLength(entry: string, baseName: string): number | null {
+  let best: number | null = null;
+  for (const name of candidateNamesFor(baseName)) {
+    const length = matchedNameLength(entry, name);
+    if (length !== null && (best === null || length > best)) best = length;
+  }
+  return best;
+}
+
 /** The base feature that a plain cell entry names; the longest name wins. */
 export function matchBaseFeature(
   text: string,
@@ -68,8 +85,7 @@ export function matchBaseFeature(
   const entry = normalizeFeatureText(text);
   let match: { id: string; length: number } | undefined;
   for (const [id, baseName] of baseNames) {
-    const name = normalizeFeatureText(baseName.replace(ABILITY_TYPE_RE, ""));
-    const length = matchedNameLength(entry, name);
+    const length = bestCandidateLength(entry, baseName);
     if (length === null) continue;
     if (length > (match?.length ?? 0)) match = { id, length };
   }
@@ -167,10 +183,15 @@ function replacersAt<F extends RulesFeature>(
   level: number,
   baseName: string,
 ): F[] {
-  return replacers.filter((f) => {
-    const bound = boundLevels(f.html, baseName);
-    return bound.length === 0 || bound.includes(level);
-  });
+  const tagged = replacers.map((f) => ({
+    feature: f,
+    bound: boundLevels(f.html, baseName),
+  }));
+  const exactBound = tagged.filter(({ bound }) => bound.includes(level));
+  if (exactBound.length > 0) return exactBound.map(({ feature }) => feature);
+  return tagged
+    .filter(({ bound }) => bound.length === 0)
+    .map(({ feature }) => feature);
 }
 
 function pickReplacersByArchetype<F extends RulesFeature>(
@@ -307,6 +328,50 @@ export function applySaveOverride(
   }
 }
 
+function progressionColumnLevels(
+  cells: { level: number; cell: Element }[],
+): number[] {
+  const granted: number[] = [];
+  let prev = 0;
+  for (const { level, cell } of cells) {
+    const text = (cell.textContent ?? "").trim();
+    const match = text.match(/(\d+)/);
+    if (!match) continue;
+    const value = Number(match[1]);
+    if (value > prev || (level === 1 && text.includes("+"))) {
+      granted.push(level);
+    }
+    if (value > prev) prev = value;
+  }
+  return granted;
+}
+
+function addDedicatedColumnLevels(
+  root: ParentNode,
+  baseNames: ReadonlyMap<string, string>,
+  levels: Map<string, number[]>,
+): void {
+  const table = root.querySelector(".class-progression-table");
+  if (!table) return;
+  const headers = Array.from(table.querySelectorAll("thead th")).map((th) =>
+    normalizeFeatureText((th.textContent ?? "").trim()),
+  );
+  for (const [id, baseName] of baseNames) {
+    if ((levels.get(id)?.length ?? 0) > 1) continue;
+    const clean = normalizeFeatureText(baseName.replace(ABILITY_TYPE_RE, ""));
+    const colIndex = headers.indexOf(clean);
+    if (colIndex < 0) continue;
+    const rows = Array.from(table.querySelectorAll("tbody tr")).flatMap(
+      (row, index) => {
+        const cell = row.children[colIndex];
+        return cell ? [{ level: index + 1, cell }] : [];
+      },
+    );
+    const granted = progressionColumnLevels(rows);
+    if (granted.length > 0) levels.set(id, granted);
+  }
+}
+
 /** The levels at which the table lists each base feature. */
 export function tableLevels(
   root: ParentNode,
@@ -318,6 +383,7 @@ export function tableLevels(
       levels.set(baseId, [...(levels.get(baseId) ?? []), level]);
     }
   }
+  addDedicatedColumnLevels(root, baseNames, levels);
   return levels;
 }
 

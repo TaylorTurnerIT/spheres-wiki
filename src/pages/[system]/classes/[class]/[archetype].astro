@@ -43,6 +43,7 @@ interface Props {
   archetypeCollEntry: any;
   cls: ClassEntry;
   baseFeatureNames: Map<string, string>;
+  compatiblePartners: { id: string; name: string; href: string }[];
   features: ArchetypeFeatureEntry[];
   featureCollEntries: Map<string, any>;
   associatedTraits: ClassTraitEntry[];
@@ -105,6 +106,13 @@ export async function getStaticPaths() {
   const { classMap, classFeatureMap, archetypeMap, archetypeFeatureMap, classTraitMap, featMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
   const classIndex = buildSystemIdIndex(classMap.values());
+  const archetypesByClass = new Map<string, ArchetypeEntry[]>();
+  for (const arc of archetypeMap.values()) {
+    const clsKey = systemIdKey(arc.system, arc.canonicalClassName ?? arc.className);
+    const list = archetypesByClass.get(clsKey) ?? [];
+    list.push(arc);
+    archetypesByClass.set(clsKey, list);
+  }
   const classFeatureNamesByClass = new Map<string, Map<string, string>>();
   for (const feature of classFeatureMap.values()) {
     const key = systemIdKey(feature.system, feature.className);
@@ -234,6 +242,28 @@ export async function getStaticPaths() {
         classFeatureNamesByClass.get(systemIdKey(cls.system, cls.id)) ??
         new Map<string, string>();
 
+      const classPeers =
+        archetypesByClass.get(systemIdKey(system, cls.canonicalId ?? cls.id)) ??
+        [];
+      const compatiblePartners = (archetype.compatibleWith ?? [])
+        .map((partnerId) => {
+          const sameClass = classPeers.filter((a) => a.className === cls.id);
+          const match =
+            sameClass.find((a) => a.id === partnerId) ??
+            sameClass.find((a) => (a.canonicalId ?? a.id) === partnerId) ??
+            classPeers.find((a) => (a.canonicalId ?? a.id) === partnerId);
+          return match
+            ? {
+                id: match.id,
+                name: match.name,
+                href: url(`/${system}/classes/${match.className}/${match.id}/`),
+              }
+            : null;
+        })
+        .filter((p): p is { id: string; name: string; href: string } =>
+          Boolean(p),
+        );
+
       paths.push({
         params: { system, class: cls.id, archetype: archetype.id },
         props: {
@@ -241,6 +271,7 @@ export async function getStaticPaths() {
           archetypeCollEntry,
           cls,
           baseFeatureNames,
+          compatiblePartners,
           features,
           featureCollEntries,
           associatedTraits,
@@ -271,6 +302,7 @@ const {
   archetypeCollEntry,
   cls,
   baseFeatureNames,
+  compatiblePartners,
   features,
   featureCollEntries,
   associatedTraits,
@@ -361,7 +393,7 @@ if (featsRendered.length > 0) {
 const associatedSections = [
   {
     id: 'associated-traits',
-    label: 'Associated Traits',
+    label: 'Associated Bestial Traits',
     children: traitsRendered.map(({ trait }) => ({ id: trait.id, label: trait.name })),
   },
   {
@@ -385,13 +417,24 @@ for (const [key, name] of baseFeatureNames) {
   }
 }
 
+const LOWERCASE_WORDS = new Set([
+  'a', 'an', 'and', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with',
+]);
+
 function fallbackBaseFeatureName(id: string): string {
   const classPrefix = `${cls.canonicalId ?? cls.id}-`;
   const withoutPrefix = id.startsWith(classPrefix)
     ? id.slice(classPrefix.length)
     : id.replace(/^pf1e-/, '');
   const clean = withoutPrefix.replace(/-(?:ex|su|sp)$/, '').replace(/-/g, ' ');
-  return clean.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return clean
+    .split(' ')
+    .map((w, idx) =>
+      idx > 0 && LOWERCASE_WORDS.has(w)
+        ? w
+        : w.charAt(0).toUpperCase() + w.slice(1),
+    )
+    .join(' ');
 }
 
 const formatBaseFeatureName = (id: string) =>
@@ -399,16 +442,43 @@ const formatBaseFeatureName = (id: string) =>
   strippedBaseFeatureNames.get(id.replace(/-(?:ex|su|sp)$/, '')) ??
   fallbackBaseFeatureName(id);
 
+const TOKEN_DISPLAY_VALUES: Record<string, string> = {
+  full: 'Full',
+  half: 'Half',
+  good: 'Good',
+  poor: 'Poor',
+};
+
+const OVERRIDE_FORMATTERS: Record<string, (value: string) => string> = {
+  hitDie: (value) => `d${value.replace(/^d/i, '')}`,
+  skillRanks: (value) =>
+    /int/i.test(value) ? value : `${value} + Int modifier`,
+};
+
+function formatOverrideDisplay(key: string, value: string): string {
+  const formatter = OVERRIDE_FORMATTERS[key];
+  return formatter ? formatter(value) : (TOKEN_DISPLAY_VALUES[value] ?? value);
+}
+
+function stackabilityMetadata(feature: ArchetypeFeatureEntry): string | undefined {
+  if (feature.nonExclusiveTargets?.length) {
+    return `Stackable for ${feature.nonExclusiveTargets.map(formatBaseFeatureName).join(', ')}`;
+  }
+  if (feature.mutuallyExclusive === false) {
+    return 'May combine with other archetypes affecting the same feature';
+  }
+  return undefined;
+}
+
 // fallow-ignore-next-line complexity
 function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string> {
-  const overrideEntries = Object.entries(feature.classOverrides ?? {});
-  const overrides = overrideEntries
+  const overrides = Object.entries(feature.classOverrides ?? {})
     .map(([key, value]) => {
       const label = classOverrideLabel(key);
-      const formatted = key === 'hitDie' ? `d${value.replace(/^d/i, '')}` : value;
-      return `${label.charAt(0).toUpperCase() + label.slice(1)}: ${formatted}`;
+      return `${label.charAt(0).toUpperCase() + label.slice(1)}: ${formatOverrideDisplay(key, value)}`;
     })
     .join('; ');
+  const stacking = stackabilityMetadata(feature);
   return {
     Level: levelLabel(feature.level),
     ...(feature.replaces?.length
@@ -418,6 +488,7 @@ function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string>
       ? { Alters: feature.alters.map(formatBaseFeatureName).join(', ') }
       : {}),
     ...(overrides ? { Overrides: overrides } : {}),
+    ...(stacking ? { Stacking: stacking } : {}),
   };
 }
 const archetypeProvenance = compactProvenance(
@@ -475,6 +546,18 @@ const browseClassArchetypesHref =
         : <p class="entry-description"><em>Description coming soon.</em></p>
       }
 
+      {compatiblePartners.length > 0 && (
+        <p class="archetype-compatible-note">
+          <strong>Compatible with:</strong>{' '}
+          {compatiblePartners.map((partner, idx) => (
+            <>
+              {idx > 0 && ', '}
+              <a href={partner.href}>{partner.name}</a>
+            </>
+          ))}
+        </p>
+      )}
+
       {featureRendered.length > 0 && (
         <h2 class="section-title">Archetype Features</h2>
       )}
@@ -493,7 +576,7 @@ const browseClassArchetypesHref =
       ))}
 
       {traitsRendered.length > 0 && (
-        <>
+        <div class="section-group">
           <h2 class="section-title" id="associated-traits">Associated Bestial Traits</h2>
           <div class="associated-section">
             {traitsRendered.map(({ trait, Content: TraitContent }) => (
@@ -520,11 +603,11 @@ const browseClassArchetypesHref =
               />
             ))}
           </div>
-        </>
+        </div>
       )}
 
       {featsRendered.length > 0 && (
-        <>
+        <div class="section-group">
           <h2 class="section-title" id="associated-feats">Associated Feats</h2>
           <div class="associated-section">
             {featsRendered.map(({ feat, Content: FeatContent }) => (
@@ -549,7 +632,7 @@ const browseClassArchetypesHref =
               />
             ))}
           </div>
-        </>
+        </div>
       )}
 
     </div>

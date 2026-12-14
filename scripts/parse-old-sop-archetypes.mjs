@@ -1534,6 +1534,7 @@ function parseFeatureTargetList(clauseText) {
     normalized = normalized.replace(re, replacement);
   }
   normalized = normalized
+    .replace(/\b[a-z-]+'s\s+or\s+[a-z-]+'s\s+/gi, "")
     .replace(/,\s*as well as\s+/gi, ", ")
     .replace(/\s+as well as\s+/gi, ", ")
     .replace(/,\s*and\s+/gi, ", ")
@@ -1882,14 +1883,17 @@ export function detectMutuallyExclusive(bodyText) {
   return !NON_EXCLUSIVE_PATTERNS.some((re) => re.test(bodyText));
 }
 
-function detectNonExclusiveTargets(bodyText, replaces, alters) {
+function detectNonExclusiveTargets(bodyText, replaces, alters, options = {}) {
   const allTargets = [...replaces, ...alters];
   if (allTargets.length < 2) return [];
   const clause = bodyText.match(
-    /\barchetypes that (?:alter|modify|replace) ([^.,;\n]+?) (?:may|can) be combined\b/i,
+    /\barchetypes that (?:alter|modify|replace)(?:\s+or\s+(?:alter|modify|replace))*\s+([^.;\n]+?)\s+(?:may|can) be combined\b/i,
   );
   if (!clause) return [];
-  const mentioned = parseFeatureTargetList(clause[1]);
+  const mentioned =
+    options.className && options.classFeatures
+      ? extractReplacesAndAlters(`This alters ${clause[1]}.`, options).alters
+      : parseFeatureTargetList(clause[1]);
   const matched = allTargets.filter((id) => mentioned.includes(id));
   return matched.length > 0 && matched.length < allTargets.length
     ? matched
@@ -1935,6 +1939,14 @@ function stripOverrideDirectives(text) {
     .trim();
 }
 
+function parseSkillsOverride(text) {
+  const out = {};
+  const rankMatch = text.match(/\b(\d+)\s*\+\s*Int/i);
+  if (rankMatch) out.skillRanks = rankMatch[1];
+  if (/\bclass skills?\b/i.test(text)) out.classSkills = text;
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 export function extractClassOverrides(featureName, bodyText) {
   const lower = featureName.toLowerCase();
   const firstPara = stripOverrideDirectives(
@@ -1947,6 +1959,9 @@ export function extractClassOverrides(featureName, bodyText) {
   }
   if (lower === "class skills") {
     return { classSkills: firstPara };
+  }
+  if (lower === "skills") {
+    return parseSkillsOverride(firstPara);
   }
   if (lower === "trade tradition") {
     return { classSkills: "Replaced by a trade tradition." };
@@ -2408,7 +2423,10 @@ function buildFeatureEntry(block, archetypeMeta, cleanCtx, seenIds, ctx) {
   const rawMutuallyExclusive = detectMutuallyExclusive(body);
   const nonExclusiveTargets = rawMutuallyExclusive
     ? []
-    : detectNonExclusiveTargets(body, replaces, alters);
+    : detectNonExclusiveTargets(body, replaces, alters, {
+        className: archetypeMeta.className,
+        classFeatures,
+      });
   const mutuallyExclusive =
     nonExclusiveTargets.length > 0 ? true : rawMutuallyExclusive;
   const classOverrides = extractClassOverrides(name, body);

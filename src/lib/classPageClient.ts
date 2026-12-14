@@ -81,18 +81,46 @@ function clearTraitFilter(wrapper: HTMLElement): void {
   applyTraitFilter(input);
 }
 
+function scrollWhenExpanded(wrapper: HTMLElement, target: HTMLElement): void {
+  const scroll = () => target.scrollIntoView?.({ block: "start" });
+  const reduced =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    requestAnimationFrame(scroll);
+    return;
+  }
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    wrapper.removeEventListener("transitionend", onEnd);
+    scroll();
+  };
+  const onEnd = (event: TransitionEvent) => {
+    if (event.target === wrapper && event.propertyName === "max-height") {
+      finish();
+    }
+  };
+  wrapper.addEventListener("transitionend", onEnd);
+  setTimeout(finish, 300);
+}
+
 /** Make an anchor target inside a trait catalog visible. */
 function revealTraitAnchor(id: string): void {
   const target = id ? document.getElementById(id) : null;
   const wrapper = target?.closest<HTMLElement>(".trait-catalog-wrapper");
-  if (!target || !wrapper) return;
+  if (!target || !wrapper || target.dataset.prefHidden === "true") return;
   if (target.hidden) clearTraitFilter(wrapper);
   const btn = document.querySelector<HTMLButtonElement>(
     `.trait-catalog-toggle[aria-controls="${wrapper.id}"]`,
   );
-  if (btn?.getAttribute("aria-expanded") !== "false") return;
+  if (!btn || btn.hidden || btn.getAttribute("aria-expanded") !== "false") {
+    return;
+  }
   setCollapsibleState(btn, wrapper, true, btn.dataset.featureId);
-  requestAnimationFrame(() => target.scrollIntoView?.({ block: "start" }));
+  scrollWhenExpanded(wrapper, target);
 }
 
 function revealCurrentHash(): void {
@@ -104,7 +132,12 @@ function handleClick(event: Event): void {
   if (!link) return;
   const outline = link.closest<HTMLDetailsElement>("details.sphere-mobile-toc");
   if (outline) outline.open = false;
-  revealTraitAnchor(link.getAttribute("href")?.slice(1) ?? "");
+  const rawHash = link.getAttribute("href")?.slice(1) ?? "";
+  try {
+    revealTraitAnchor(decodeURIComponent(rawHash));
+  } catch {
+    revealTraitAnchor(rawHash);
+  }
 }
 
 function handleInput(event: Event): void {

@@ -505,10 +505,17 @@ export function applyArchetypeSwap(
     baseCards
       .filter((card) => card.id === id)
       .flatMap((card) => JSON.parse(card.dataset.level || "[]"));
+  const baseLevels = new Map(
+    baseCards.map((card) => {
+      const levels = JSON.parse(card.dataset.level || "[]") as number[];
+      return [card.id, levels.length > 0 ? Math.min(...levels) : 99];
+    }),
+  );
   const plan = planArchetypeSwap(
     new Set(baseNames.keys()),
     features,
     partlyReplaced(features, baseNames, grantLevels),
+    baseLevels,
   );
   const list = root.querySelector<HTMLElement>(".toc-list");
   const body = root.querySelector<HTMLElement>(".sphere-mobile-toc-body");

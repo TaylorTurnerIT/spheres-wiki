@@ -31,7 +31,7 @@ const VALID_BAB = new Set(["full", "3/4", "half"]);
 const VALID_SAVE = new Set(["good", "poor"]);
 
 const MALFORMED_PF1E_SLUG_RE =
-  /^pf1e-(?:(?:\d+(?:st|nd|rd|th)?(?:-levels?)?|second(?:-level)?|i|ii|iii|iv|v|vi|vii|viii|ix|x|and|or|one|both|either|bonus|abilities|weapons|feats)$|.*(?:normally|counts-as|but-otherwise|treated-as|selected-multiple|granted-by|gained-at|selected-for|including-|optionally-|any-one|both-|either-|instances?-|or-\d|sensedanger|sense-danger-sense|maguss|antipaladin-paladins|furry-of-blows|arcane-weaponeers|saturators-|eschew-materials-.*feat|scribe-scroll-bonus-feat|judgement))/;
+  /^pf1e-(?:(?:\d+(?:st|nd|rd|th)?(?:-levels?)?|second(?:-level)?|i|ii|iii|iv|v|vi|vii|viii|ix|x|and|or|one|both|either|bonus|abilities|weapons|feats)$|.*(?:normally|counts-as|but-otherwise|treated-as|selected-multiple|granted-by|granted-at|gained-at|selected-for|including-|optionally-|any-one|both-|either-|instances?-|or-\d|sensedanger|sense-danger-sense|maguss|antipaladin-paladins|furry-of-blows|arcane-weaponeers|saturators-|eschew-materials-.*feat|scribe-scroll-bonus-feat|judgement))/;
 
 function readEntryFrontmatter(filePath, relFile, slug) {
   const text = fs.readFileSync(filePath, "utf8");
@@ -184,6 +184,11 @@ const SUB_ABILITY_REPLACE_RULES = [
     pattern: /\breplaces\b[^.]*\bincredible stunt\b/i,
     reason: "replaces a single incredible stunt; should use alters",
   },
+  {
+    target: "thaumaturge-invocations",
+    pattern: /\breplaces the\s+(?!invocations\b)[^.]+\binvocations\b/i,
+    reason: "replaces specific invocation(s); should use alters",
+  },
 ];
 
 function checkSubAbilityReplaces(label, replaces, body, errors) {
@@ -300,17 +305,41 @@ function checkFeature(af, maps, bodyByKey, errors) {
   }
 }
 
+function canonicalClass(arc) {
+  return arc.canonicalClassName ?? arc.className;
+}
+
+function canonicalId(entry) {
+  return entry.canonicalId ?? entry.id;
+}
+
+function matchesCompatibleCandidate(candidate, arc, partnerId) {
+  if (candidate.system !== arc.system) return false;
+  if (canonicalId(candidate) !== partnerId) return false;
+  return canonicalClass(candidate) === canonicalClass(arc);
+}
+
+function findCompatiblePartner(arc, partnerId, maps) {
+  const direct = maps.archetypeMap.get(`${arc.system}:${partnerId}`);
+  if (direct) return direct;
+  return [...maps.archetypeMap.values()].find((candidate) =>
+    matchesCompatibleCandidate(candidate, arc, partnerId),
+  );
+}
+
 function checkCompatiblePartner(arc, partnerId, maps, errors) {
-  const partner = maps.archetypeMap.get(`${arc.system}:${partnerId}`);
+  const partner = findCompatiblePartner(arc, partnerId, maps);
   if (!partner) {
     errors.push(
       `archetype ${arc.system}:${arc.id}: unknown compatibleWith archetype "${partnerId}"`,
     );
     return;
   }
-  if (partner.className !== arc.className) {
+  const arcClass = canonicalClass(arc);
+  const partnerClass = canonicalClass(partner);
+  if (partnerClass !== arcClass) {
     errors.push(
-      `archetype ${arc.system}:${arc.id}: compatibleWith "${partnerId}" belongs to class "${partner.className}", not "${arc.className}"`,
+      `archetype ${arc.system}:${arc.id}: compatibleWith "${partnerId}" belongs to class "${partnerClass}", not "${arcClass}"`,
     );
   }
 }

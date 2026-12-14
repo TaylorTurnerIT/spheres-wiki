@@ -117,6 +117,9 @@ const searchFilter = getSystemSearchFilter(system);
 const rendered = collEntry ? await render(collEntry) : null;
 const TalentContent = rendered?.Content ?? null;
 const headings = rendered?.headings ?? [];
+const orderedTagIds = buildOrderedTagIds(talent, bookMetaMap, tagMap, {
+  currentSphereId: sphere.id,
+});
 ---
 <EntryDetailPage
   system={system!}
@@ -129,7 +132,7 @@ const headings = rendered?.headings ?? [];
   ]}
   name={talent.name}
   transitionName={`entry-title-${talent.id}`}
-  tagIds={buildOrderedTagIds(talent, bookMetaMap, tagMap, { currentSphereId: sphere.id })}
+  tagIds={orderedTagIds}
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
@@ -145,7 +148,7 @@ const headings = rendered?.headings ?? [];
     title: talent.name,
     sphere: sphere.name,
     tier: talent.tier ?? "",
-    tags: talent.tags.join(", "),
+    tags: orderedTagIds.join(", "),
     type: "talent",
     system: sysConfig.label,
   }}

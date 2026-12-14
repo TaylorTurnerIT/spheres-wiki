@@ -4,6 +4,7 @@ import type { ArchetypeFeatureEntry } from '@/lib/types';
 
 interface ArchetypeOption {
   id: string;
+  canonicalId?: string;
   name: string;
   desc: string;
   prefSystem?: string;
@@ -25,10 +26,18 @@ async function renderFeatureContent(collEntry: any) {
   return collEntry ? (await render(collEntry)).Content : null;
 }
 
+const actualIdByCanonical = new Map(
+  options.map((opt) => [opt.canonicalId ?? opt.id, opt.id]),
+);
 const compatibleByArchetype = new Map(
   options
     .filter((opt) => opt.compatibleWith && opt.compatibleWith.length > 0)
-    .map((opt) => [opt.id, opt.compatibleWith as string[]]),
+    .map((opt) => [
+      opt.id,
+      (opt.compatibleWith as string[]).map(
+        (partner) => actualIdByCanonical.get(partner) ?? partner,
+      ),
+    ]),
 );
 
 function serializeFeature(feature: ArchetypeFeatureEntry) {
@@ -119,6 +128,7 @@ interface SnapshotArchetypeOption {
   prefSystem?: string;
   prefProvenance?: string;
   order: number;
+  optionEl: HTMLOptionElement;
 }
 
 function snapshotSelectOptions(
@@ -132,6 +142,7 @@ function snapshotSelectOptions(
     prefSystem: opt.dataset.optPrefSystem,
     prefProvenance: opt.dataset.optPrefProvenance,
     order: idx + 1,
+    optionEl: opt,
   }));
 }
 
@@ -187,10 +198,12 @@ function applyOptionVisibilityToTomSelect(
           name: opt.name,
           desc: opt.desc,
           $order: opt.order,
+          $option: opt.optionEl,
         });
         optionsChanged = true;
       }
     } else if (present) {
+      opt.optionEl.selected = false;
       ts.removeOption(opt.value, true);
       optionsChanged = true;
     }
@@ -234,14 +247,22 @@ function readTemplateFeature(t: HTMLTemplateElement): RenderedSwapFeature {
   };
 }
 
-function showWarning(banner: HTMLElement | null, message: string): void {
+function showWarning(
+  banner: HTMLElement | null,
+  message: string,
+  label = 'Archetype conflict',
+): void {
   if (!banner) return;
   banner.hidden = !message;
-  banner.innerHTML = message
-    ? '<strong class="warning-label">Archetype conflict</strong><span class="warning-text"></span>'
-    : '';
-  const text = banner.querySelector('.warning-text');
-  if (text) text.textContent = message;
+  banner.innerHTML = '';
+  if (!message) return;
+  const strong = document.createElement('strong');
+  strong.className = 'warning-label';
+  strong.textContent = label;
+  const text = document.createElement('span');
+  text.className = 'warning-text';
+  text.textContent = message;
+  banner.append(strong, text);
 }
 
 /**
@@ -294,6 +315,39 @@ function createSwapper(
   return { features, baseNames, update };
 }
 
+function hydrateArchetypesFromUrl(
+  ts: any,
+  optionNameById: Map<string, string>,
+  onApply: (ids: string[]) => void,
+): void {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (!urlParams.has('archetypes')) return;
+  const rawIds = (urlParams.get('archetypes') ?? '').split(',').filter(Boolean);
+  const requestedIds = Array.from(new Set(rawIds));
+  const activeIds = requestedIds.filter((id) =>
+    Object.prototype.hasOwnProperty.call(ts.options, id),
+  );
+  if (activeIds.length > 0) {
+    ts.setValue(activeIds, true);
+    if (activeIds.length !== rawIds.length) syncArchetypeUrlParam(activeIds);
+    onApply(activeIds);
+  } else {
+    syncArchetypeUrlParam([]);
+  }
+  const hiddenByPrefs = requestedIds
+    .filter((id) => !activeIds.includes(id) && optionNameById.has(id))
+    .map((id) => optionNameById.get(id) ?? id);
+  if (hiddenByPrefs.length === 0) return;
+  const banner = document.querySelector<HTMLElement>('.archetype-warning-banner');
+  if (banner?.hidden) {
+    showWarning(
+      banner,
+      `Hidden by active content preferences: ${hiddenByPrefs.join(', ')}.`,
+      'Archetype hidden',
+    );
+  }
+}
+
 document.addEventListener('astro:page-load', () => {
   cleanupArchetypePage();
   const controller = new AbortController();
@@ -328,7 +382,12 @@ document.addEventListener('astro:page-load', () => {
     activeTomSelect.updateOption(optValue, opt);
     // Keep keyboard navigation from getting stranded on a disabled activeOption.
     if (disabled && wasActive) {
-      activeTomSelect.clearActiveOption();
+      const nextSelectable = activeTomSelect.selectable?.()?.[0];
+      if (nextSelectable) {
+        activeTomSelect.setActiveOption(nextSelectable);
+      } else {
+        activeTomSelect.clearActiveOption();
+      }
     }
   }
 
@@ -395,24 +454,10 @@ document.addEventListener('astro:page-load', () => {
     };
     document.addEventListener('spheres:preferences-applied', onPreferencesChanged, { signal });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialArchetypes = urlParams.get('archetypes');
-    if (initialArchetypes && activeTomSelect) {
-      const requestedIds = initialArchetypes.split(',').filter(Boolean);
-      const activeIds = requestedIds.filter((id) =>
-        Object.prototype.hasOwnProperty.call(activeTomSelect.options, id),
-      );
-      if (activeIds.length > 0) {
-        activeTomSelect.setValue(activeIds, true);
-        if (activeIds.length < requestedIds.length) {
-          syncArchetypeUrlParam(activeIds);
-        }
-        update(activeIds);
-        syncOptionCompatibility(activeIds);
-      } else {
-        syncArchetypeUrlParam([]);
-      }
-    }
+    hydrateArchetypesFromUrl(activeTomSelect, optionNameById, (activeIds) => {
+      update(activeIds);
+      syncOptionCompatibility(activeIds);
+    });
   }
 });
 </script>

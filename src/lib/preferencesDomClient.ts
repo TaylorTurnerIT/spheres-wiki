@@ -18,7 +18,9 @@ function pushMapItem<T>(map: Map<string, T[]>, key: string, item: T): void {
 function indexLegacySidebarLinks(): Map<string, HTMLElement[]> {
   const map = new Map<string, HTMLElement[]>();
   document
-    .querySelectorAll<HTMLAnchorElement>('.toc-sidebar a[href^="#"]')
+    .querySelectorAll<HTMLAnchorElement>(
+      '.toc-sidebar a[href^="#"], .sphere-mobile-toc a[href^="#"]',
+    )
     .forEach((link) => {
       const id = link.getAttribute("href")?.slice(1);
       if (!id) return;

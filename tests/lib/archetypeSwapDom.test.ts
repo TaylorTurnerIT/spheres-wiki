@@ -550,4 +550,74 @@ describe("plain table cells", () => {
 
     expect(special()[3]).toBe("Alpha, Beta, trick");
   });
+
+  it("matches SHORT_BASE_ALIASES in matchBaseFeature and links specialSource when featsAtLevel is empty", () => {
+    const names = new Map([
+      ["reaper-reaper-cult", "Reaper Cult"],
+      ["eliciter-emotions", "Emotions"],
+    ]);
+    expect(matchBaseFeature("Cult (ability)", names)).toBe(
+      "reaper-reaper-cult",
+    );
+    const cell = buildSpecialCell([], "Emotion", names);
+    expect(cell).toContain('href="#eliciter-emotions"');
+    expect(cell).toContain(">Emotion</a>");
+  });
+
+  it("keeps dedicated progression-column features like Magic Talents when only level 1 is replaced", () => {
+    document.body.innerHTML = `
+      <table class="class-progression-table">
+        <thead><tr><th>Level</th><th>Special</th><th>Magic Talents</th></tr></thead>
+        <tbody>
+          <tr><td>1st</td><td class="col-special"><a href="#casting" class="table-feature-link">Casting</a></td><td>0 (+2)</td></tr>
+          <tr><td>2nd</td><td class="col-special">—</td><td>1</td></tr>
+          <tr><td>3rd</td><td class="col-special">—</td><td>1</td></tr>
+          <tr><td>4th</td><td class="col-special">—</td><td>2</td></tr>
+        </tbody>
+      </table>
+      <div class="class-features-section">
+        ${card({ id: "casting", name: "Casting", level: 1 })}
+        ${card({ id: "magic-talents", name: "Magic Talents", level: 1 })}
+      </div>
+    `;
+    applyArchetypeSwap(
+      document,
+      [
+        feature("resizer-size", "Size Focus", {
+          archetypeId: "resizer",
+          level: 1,
+          replaces: ["magic-talents"],
+          html: "<p>This ability replaces the magic talent gained at 1st level.</p>",
+        }),
+      ],
+      (id) => id,
+    );
+    const mtCard = document.getElementById("magic-talents");
+    expect(mtCard?.style.display).not.toBe("none");
+  });
+
+  it("prefers a level-bound replacer over an unbound compatible replacer at that exact level", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("unbound-bf", "Bonus Feats", {
+          archetypeId: "casting-raveler",
+          level: 1,
+          replaces: ["bond-su"],
+          compatibleWith: ["card-caster"],
+          html: "<p>This replaces bond.</p>",
+        }),
+        feature("bound-l4", "Deckmaster", {
+          archetypeId: "card-caster",
+          level: 4,
+          replaces: ["bond-su"],
+          compatibleWith: ["casting-raveler"],
+          html: "<p>This replaces the bond gained at 4th level.</p>",
+        }),
+      ],
+      (id) => id,
+    );
+    expect(special()[0]).toBe("Bonus Feats");
+    expect(special()[3]).toBe("Deckmaster, trick");
+  });
 });

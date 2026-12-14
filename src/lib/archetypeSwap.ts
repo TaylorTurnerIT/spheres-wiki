@@ -302,7 +302,7 @@ const ORDINALS = `${SINGLE_ORDINAL}(?:(?:,? (?:and|or)|,) ${SINGLE_ORDINAL})*`;
 const HYPHEN_ORDINALS = `${SINGLE_ORDINAL}-?(?:(?:,? (?:and|or)|,) ${SINGLE_ORDINAL}-?)*`;
 const CARDINALS = String.raw`\d+(?:(?:,? (?:and|or)|,) \d+)*`;
 
-const SHORT_BASE_ALIASES: Record<string, readonly string[]> = {
+export const SHORT_BASE_ALIASES: Record<string, readonly string[]> = {
   "bestial trait": ["bestial talent"],
   "combat feat": ["bonus feat", "bonus combat feat"],
   "magic talent": ["bonus talent", "talent"],
@@ -395,18 +395,31 @@ export function partlyReplaced(
   return new Set([...baseNames].filter(isPartial).map(([id]) => id));
 }
 
+function pickSlot(
+  replaces: readonly string[],
+  baseIds: ReadonlySet<string>,
+  taken: ReadonlySet<string>,
+  baseLevels?: ReadonlyMap<string, number>,
+): string | null {
+  const candidates = replaces.filter((id) => baseIds.has(id) && !taken.has(id));
+  if (candidates.length === 0) return null;
+  if (!baseLevels) return candidates[0];
+  return [...candidates].sort(
+    (a, b) => (baseLevels.get(a) ?? 99) - (baseLevels.get(b) ?? 99),
+  )[0];
+}
+
 function planCards<F extends SwapFeature>(
   features: readonly F[],
   baseIds: ReadonlySet<string>,
   kept: ReadonlySet<string>,
+  baseLevels?: ReadonlyMap<string, number>,
 ): SwapCard<F>[] {
   const taken = new Set<string>(kept);
   return features
     .filter((feature) => needsCard(feature, baseIds))
     .map((feature) => {
-      const slot =
-        feature.replaces.find((id) => baseIds.has(id) && !taken.has(id)) ??
-        null;
+      const slot = pickSlot(feature.replaces, baseIds, taken, baseLevels);
       if (slot) taken.add(slot);
       return { feature, slot };
     });
@@ -442,12 +455,13 @@ export function planArchetypeSwap<F extends SwapFeature>(
   baseIds: ReadonlySet<string>,
   features: readonly F[],
   kept: ReadonlySet<string> = new Set(),
+  baseLevels?: ReadonlyMap<string, number>,
 ): SwapPlan<F> {
   const ordered = [...features].sort(
     (a, b) => minLevel(a.level) - minLevel(b.level),
   );
   const replaced = groupByBase(ordered, baseIds, (f) => f.replaces);
-  const cards = planCards(ordered, baseIds, kept);
+  const cards = planCards(ordered, baseIds, kept, baseLevels);
   const slots = new Set(cards.map((card) => card.slot));
   return {
     replaced,

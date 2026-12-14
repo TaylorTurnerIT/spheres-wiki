@@ -437,6 +437,7 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
   );
   return {
     id: arc.id,
+    canonicalId: arc.canonicalId,
     name: arc.name,
     desc: optionDescription(arc, collEntry),
     prefSystem: provenance ? arc.system : undefined,

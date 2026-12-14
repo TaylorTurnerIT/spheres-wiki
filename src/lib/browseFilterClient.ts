@@ -408,7 +408,8 @@ function apply(ctx: Ctx): void {
 
 function queryFor(state: BrowseState): string {
   const qs = serializeBrowseParams(state);
-  return qs ? `?${qs}` : window.location.pathname;
+  const base = qs ? `?${qs}` : window.location.pathname;
+  return base + window.location.hash;
 }
 
 function orderedGroups(els: BrowseEls, mode: string): HTMLElement[] {
@@ -1207,8 +1208,11 @@ function initBrowseFilter(): void {
   bindEvents(ctx);
 
   const start = async () => {
-    if (state.desc && ctx.searchTextUrl) await loadDescText(ctx);
     apply(ctx);
+    if (state.desc && ctx.searchTextUrl) {
+      await loadDescText(ctx);
+      if (!ctx.destroyed) apply(ctx);
+    }
     scheduleTailLoad(ctx);
   };
   void start();
