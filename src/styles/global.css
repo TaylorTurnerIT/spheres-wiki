@@ -787,7 +787,7 @@ a:hover {
 .tab-nav {
   display: flex;
   gap: 3px;
-  padding: 10px 0 0;
+  padding: var(--sp-3) 0 0;
   flex-wrap: wrap;
 }
 .tab {
@@ -796,7 +796,7 @@ a:hover {
   font-size: var(--fs-sm);
   padding: 5px 12px;
   border-radius: var(--radius) var(--radius) 0 0;
-  border: 0.5px solid var(--clr-border);
+  border: 1px solid var(--clr-border);
   border-bottom: none;
   cursor: pointer;
   background: var(--clr-bg);
@@ -815,6 +815,8 @@ a:hover {
 }
 /* Keep site tabs on one crisp row across desktop/tablet/mobile without awkward 2-row wrapping. */
 .main > .tab-nav {
+  position: relative;
+  z-index: 1;
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
@@ -842,7 +844,7 @@ a:hover {
 /* ── Content area ───────────────────────────────────────── */
 .content-area {
   background: var(--clr-surface);
-  border: 0.5px solid var(--clr-border);
+  border: 1px solid var(--clr-border);
   border-radius: 0 var(--radius) var(--radius) var(--radius);
   padding: var(--sp-4) var(--sp-5) var(--sp-5);
   flex: 1;
@@ -865,7 +867,7 @@ a:hover {
 .inner-rail {
   width: var(--rail-w);
   flex-shrink: 0;
-  border-left: 0.5px solid var(--clr-border);
+  border-left: 1px solid var(--clr-border);
   padding: var(--sp-4) var(--sp-3) var(--sp-5);
   background: var(--clr-surface);
 }
