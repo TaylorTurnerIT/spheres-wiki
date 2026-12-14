@@ -2055,6 +2055,38 @@ describe("runValidation and renderValidationReport", () => {
       isSharedFile: false,
     });
     expect(["exact", "equivalent", "minor-drift"]).toContain(bRes.verdict);
+
+    const colspanSrc = parseSourcePage(
+      [
+        "+++ Range Scaling",
+        "||~ Level ||||~ Range ||",
+        "||~ ||~ Close ||~ Medium ||",
+        "|| 1st || 25 ft. || 100 ft. ||",
+      ].join("\n"),
+    );
+    const colspanMd = [
+      "---",
+      "id: range-scaling",
+      "name: Range Scaling",
+      "---",
+      "",
+      "| Level | Range (Close) | Range (Medium) |",
+      "| --- | --- | --- |",
+      "| 1st | 25 ft. | 100 ft. |",
+    ].join("\n");
+    const cRes = validateInventoryItem({
+      page: { slug: "test-colspan", system: "power", category: "sphere" },
+      item: {
+        id: "range-scaling",
+        name: "Range Scaling",
+        kind: "talent",
+        repo_path: "cs.md",
+      },
+      parsedSource: colspanSrc,
+      rawMarkdown: colspanMd,
+      isSharedFile: false,
+    });
+    expect(cRes.verdict).toBe("exact");
   });
 
   it("validates classTable JSON and clean replaces/alters, while still catching bad cells and real prose drift", () => {
@@ -2228,5 +2260,108 @@ describe("runValidation and renderValidationReport", () => {
       ].join("\n"),
     });
     expect(truncated.verdict).toBe("mismatch");
+
+    const subheadingSrc = parseSourcePage(
+      [
+        "++++ Blast Rule",
+        "You unleash a beam of energy within close range as a standard action.",
+        "",
+        "**Radiation**",
+        "Targets exposed to this effect take 2d6 points of Constitution drain and must save at DC 18.",
+      ].join("\n"),
+    );
+    const subheadingDriftedMd = [
+      "---",
+      "id: blast-rule",
+      "name: Blast Rule",
+      "---",
+      "",
+      "You unleash a beam of energy within close range as a standard action.",
+      "",
+      "**Radiation**",
+      "Targets exposed to this effect take 5d6 points of Constitution drain and must save at DC 18.",
+    ].join("\n");
+    const subheadingRes = validateInventoryItem({
+      page: { slug: "test-sub", system: "power", category: "sphere" },
+      item: {
+        id: "blast-rule",
+        name: "Blast Rule",
+        kind: "talent",
+        repo_path: "br.md",
+      },
+      parsedSource: subheadingSrc,
+      rawMarkdown: subheadingDriftedMd,
+      isSharedFile: false,
+      hasSiblingFiles: true,
+    });
+    expect(subheadingRes.verdict).toBe("mismatch");
+
+    const nestedTableSrc = parseSourcePage(
+      [
+        "++++ Overwhelming Sensations",
+        "Creatures entering the area must make a Fortitude save or suffer a random effect from the following table.",
+        "",
+        "**Table: Overwhelming Sensations**",
+        "||~ d4 ||~ Effect ||",
+        "|| 1 || Blinded for 1 round. ||",
+        "|| 2 || Deafened for 1 round. ||",
+      ].join("\n"),
+    );
+    const nestedTableDriftedMd = [
+      "---",
+      "id: overwhelming-sensations",
+      "name: Overwhelming Sensations",
+      "---",
+      "",
+      "Creatures entering the area must succeed at a Fortitude save or suffer a random effect on Table: Overwhelming Sensations.",
+      "",
+      "**Table: Overwhelming Sensations**",
+      "",
+      "| d4 | Effect |",
+      "| --- | --- |",
+      "| 1 | Blinded for 1 round. |",
+      "| 2 | Deafened for 1 round. |",
+    ].join("\n");
+    const nestedTableRes = validateInventoryItem({
+      page: { slug: "illusion", system: "power", category: "sphere" },
+      item: {
+        id: "overwhelming-sensations",
+        name: "Overwhelming Sensations",
+        kind: "talent",
+        repo_path: "os.md",
+      },
+      parsedSource: nestedTableSrc,
+      rawMarkdown: nestedTableDriftedMd,
+      isSharedFile: false,
+    });
+    expect(nestedTableRes.verdict).toBe("mismatch");
+
+    const longSrc = parseSourcePage(
+      [
+        "++ Long Ability",
+        "Whenever you activate this ability during combat while standing on solid ground, your allies within close range gain a morale bonus on attack rolls and saving throws against fear effects for the duration of the encounter until your concentration ends.",
+      ].join("\n"),
+    );
+    const fabricatedReplacementMd = [
+      "---",
+      "id: long-ability",
+      "name: Long Ability",
+      "---",
+      "",
+      "Whenever you activate this ability during combat while standing on solid ground, your allies within close range gain a morale bonus on attack rolls and saving throws against completely invented phantom banana waffles for the duration of the encounter until your concentration ends.",
+    ].join("\n");
+    const replacedRes = validateInventoryItem({
+      page: { slug: "test-replace", system: "might", category: "sphere" },
+      item: {
+        id: "long-ability",
+        name: "Long Ability",
+        kind: "talent",
+        repo_path: "la.md",
+      },
+      parsedSource: longSrc,
+      rawMarkdown: fabricatedReplacementMd,
+      isSharedFile: false,
+    });
+    expect(replacedRes.verdict).toBe("mismatch");
   });
 });

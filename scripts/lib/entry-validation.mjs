@@ -795,31 +795,22 @@ function buildMetaCheck(usedMetadataSplit, metaText, fmTokens, fm) {
   };
 }
 
-function canUpgradeToPageBacked({
-  initialVerdict,
-  leaks,
-  metaCheck,
-  tableIssues,
-  diff,
-  changedNumbers,
-  changedNegations,
-  checkPrecision,
-  parsedSource,
-}) {
-  if (
-    initialVerdict !== "mismatch" ||
-    leaks.length > 0 ||
-    !metaCheck.ok ||
-    tableIssues?.length
-  ) {
+function isTruncatedOrNestedBlock(block) {
+  return Boolean(block?.isTruncatedVariant || block?.isNestedSubAnchor);
+}
+
+function canUpgradeToPageBacked(ctx) {
+  if (ctx.initialVerdict !== "mismatch") return false;
+  if (isTruncatedOrNestedBlock(ctx.block)) return false;
+  if (ctx.leaks.length > 0 || !ctx.metaCheck.ok || ctx.tableIssues?.length) {
     return false;
   }
   return hasOnlyPageBackedExtras({
-    diff,
-    changedNumbers,
-    changedNegations,
-    ignoreEdgeExtra: !checkPrecision,
-    parsedSource,
+    diff: ctx.diff,
+    changedNumbers: ctx.changedNumbers,
+    changedNegations: ctx.changedNegations,
+    ignoreEdgeExtra: !ctx.checkPrecision,
+    parsedSource: ctx.parsedSource,
     recallThreshold: RECALL_THRESHOLD,
   });
 }
@@ -893,6 +884,7 @@ function evaluateAgainstSlice(opts) {
     usedMetadataSplit,
   });
   const settled = applyPageBackedResult({
+    block,
     initialVerdict,
     leaks,
     metaCheck,
@@ -1140,7 +1132,7 @@ function pushTextVariant(out, block, text) {
 function pushSiblingVariants(out, block, siblingKeys) {
   const trimmed = ownText(block);
   if (trimmed !== block && trimmed.words) {
-    out.push({ ...trimmed, line: block.line });
+    out.push({ ...trimmed, line: block.line, isTruncatedVariant: true });
   }
   const trimmedBold = trimAtSiblingBold(block, siblingKeys);
   if (
@@ -1148,7 +1140,7 @@ function pushSiblingVariants(out, block, siblingKeys) {
     trimmedBold.text !== trimmed.text &&
     trimmedBold.words
   ) {
-    out.push({ ...trimmedBold, line: block.line });
+    out.push({ ...trimmedBold, line: block.line, isTruncatedVariant: true });
   }
 }
 
@@ -1204,21 +1196,40 @@ function collectPageBlocks(
   return out;
 }
 
+function isStrictlyContainedIn(inner, outer) {
+  if (
+    inner === outer ||
+    inner.line == null ||
+    inner.endLine == null ||
+    outer.line == null ||
+    outer.endLine == null
+  ) {
+    return false;
+  }
+  return (
+    outer.line <= inner.line &&
+    inner.endLine <= outer.endLine &&
+    (outer.line < inner.line || inner.endLine < outer.endLine)
+  );
+}
+
 function blockVariants(opts) {
   const { blocks, parsedSource, page, item, hasSiblingFiles, isSharedFile } =
     opts;
   const siblingKeys = hasSiblingFiles
     ? separateSiblingKeySet(page, item)
     : new Set();
-  const out = blocks.flatMap((block) =>
-    expandBlock(
-      block,
+  const out = blocks.flatMap((block) => {
+    const nested = blocks.some((other) => isStrictlyContainedIn(block, other));
+    const tagged = nested ? { ...block, isNestedSubAnchor: true } : block;
+    return expandBlock(
+      tagged,
       parsedSource,
       hasSiblingFiles,
       siblingKeys,
       isSharedFile,
-    ),
-  );
+    );
+  });
   out.push(
     ...collectPageBlocks(
       parsedSource,

@@ -317,7 +317,7 @@ function recordHunk(state, hunk, ignoreSpecial, prev, next, atEdge) {
   });
 }
 
-function recordReplacedHunk(state, delTokens, insTokens) {
+function recordReplacedHunk(state, delTokens, insTokens, prev, next) {
   state.missingWords += delTokens.length;
   state.extraWords += insTokens.length;
   pushSample(state.missingSamples, delTokens);
@@ -326,6 +326,12 @@ function recordReplacedHunk(state, delTokens, insTokens) {
   if (hasSpecialToken(delTokens) || hasSpecialToken(insTokens)) {
     state.hasDeletedSpecial = true;
   }
+  state.insWindows.push({
+    tokens: insTokens,
+    left: prev?.kind === "equal" ? prev.tokens.slice(-3) : [],
+    right: next?.kind === "equal" ? next.tokens.slice(0, 3) : [],
+    atEdge: false,
+  });
 }
 
 function applyReplacementOrSingleHunk(
@@ -342,7 +348,13 @@ function applyReplacementOrSingleHunk(
   }
   const next = hunks[i + 1];
   if (hunk.kind === "del" && next?.kind === "ins") {
-    recordReplacedHunk(state, hunk.tokens, next.tokens);
+    recordReplacedHunk(
+      state,
+      hunk.tokens,
+      next.tokens,
+      hunks[i - 1],
+      hunks[i + 2],
+    );
     return 1;
   }
   const atEdge = !isFallback && (i === 0 || i === hunks.length - 1);

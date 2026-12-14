@@ -2397,8 +2397,6 @@ const EMPTY_CONTAINER_ITEMS = new Set([
   "old-wild-magic:universal-wild-magic-generator",
   "old-wild-magic:cantrip-wild-magic-generator",
   "old-wild-magic:major-event-generator",
-  "shaman:shaman",
-  "tactician:tactician",
 ]);
 
 /**

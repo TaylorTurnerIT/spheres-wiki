@@ -24,7 +24,6 @@ const REPLACES_ALTERS_PROSE_GUARD_RE =
   /[()]|\b(?:options?|normal|but|counts?|purposes?|for)\b/i;
 const REPLACES_ALTERS_NOISE_RE =
   /\b(?:this(?:\s+ability)?|replaces|alters|modifies|and|the|class\s+features?)\b/gi;
-const COLONLESS_CLASS_SKILLS_RE = /^\s*\*\*Class Skills\*\*\s*$/im;
 const PROFICIENCIES_BLOCK_RE =
   /^\s*\*\*Proficiencies:\*\*[^\n]*(?:\r?\n+(?!\s*(?:\*\*|#{1,6}\s|\|\||----))[^\n]+)*/gim;
 const STARTING_AGE_LINE_RE =

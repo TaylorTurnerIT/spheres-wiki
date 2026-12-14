@@ -210,6 +210,7 @@ function canUseSiblingCandidate({
   claimedByOther,
 }) {
   if (rec.relRepo === item.repo_path) return false;
+  if (rec.system === "pf1e" && page.system !== "pf1e") return false;
   if (claimedByOther.has(rec.relRepo) && rec.id !== item.id) return false;
   if (isDisallowedCrossKindSibling(rec, primaryRec, page)) return false;
   if (

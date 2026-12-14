@@ -2,7 +2,7 @@
 
 This document compares all **2,154** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**17,634** Markdown files total: **16,545** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
 
-The full machine-readable inventory with all 2,154 pages and 28,116 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
+The full machine-readable inventory with all 2,154 pages and 28,114 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
 
 ## Executive Summary
 
@@ -10,7 +10,7 @@ The full machine-readable inventory with all 2,154 pages and 28,116 extracted it
 |---|---:|---:|---:|---:|---:|---:|
 | **All archive pages** | 981 | 17 | 0 | - | 1,156 | **2,154** |
 | **Audited shard pages (1,050)** | 981 | 17 | 0 | - | 52 | **1,050** |
-| **Extracted Spheres items** | 27,568 | 30 | 1 | 1 | 516 | **28,116** |
+| **Extracted Spheres items** | 27,568 | 30 | 1 | 1 | 514 | **28,114** |
 
 ### How an Item Gets Its Status
 
@@ -214,17 +214,17 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 | `akashic-feats` | Sphereshaper's Talent | out-of-scope | missing |
 | `akashic-feats` | Veilcaster's Restoration | out-of-scope | missing |
 | `akashic-feats` | Wildform Chakra | out-of-scope | missing |
-| `alchemy` | Note: Crafting Alchemical Items | ported | out-of-scope |
+| `alchemy` | Note: Crafting Alchemical Items | ported | ported |
 | `metamagic-feats` | Metamagic Apparatuses | ported | out-of-scope |
-| `spellzones` | Develop Spellzone (Prerequisite Feat) | ported | out-of-scope |
+| `spellzones` | Develop Spellzone (Prerequisite Feat) | ported | ported |
 | `sutra-magic` | House Rules: Converting Sutra Magic to Spheres of Power | out-of-scope | missing |
 | `ultimate-engineering` | Using Spheres of Might | meta | missing |
 | `ultimate-engineering` | Tinker | meta | missing |
 | `ultimate-engineering` | Casting Traditions | meta | missing |
 | `ultimate-engineering` | Martial Traditions | meta | missing |
 | `ultimate-engineering` | Superintelligence | meta | missing |
-| `wild-magic` | Wild Surge (Boon) | partial | out-of-scope |
-| `old-fate` | Ordained Hunter | ported | out-of-scope |
+| `wild-magic` | Wild Surge (Boon) | partial | ported |
+| `old-fate` | Ordained Hunter | ported | missing |
 
 ## Remaining Actionable Queues
 

@@ -1,10 +1,10 @@
 # Original Wikidot Self-Conflicts Report
 
-This report lists all **1228** rule-altering `mismatch` self-conflicts across **338** page pairs in `docs/entry-validation-proof.jsonl`.
+This report lists all **1232** rule-altering `mismatch` self-conflicts across **338** page pairs in `docs/entry-validation-proof.jsonl`.
 
 In each entry below, the mismatching Wikidot archive page (`page`) conflicts with another Wikidot archive page (`exactOnPage`) whose text matches our validated repository Markdown (`exact` or `equivalent`). Page pairs are sorted by conflict count descending.
 
-> **Note on `minor-drift`:** An additional **611** `minor-drift` entries across **224** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
+> **Note on `minor-drift`:** An additional **607** `minor-drift` entries across **222** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
 
 ## Page Pair Summary
 
@@ -16,7 +16,7 @@ In each entry below, the mismatching Wikidot archive page (`page`) conflicts wit
 | 4 | [`old-technomancy`](#old-technomancy-vs-technomancy-24) | `technomancy` | 24 | 20 | 9 | `technomancy`, `technomancy`, `technomancy`, … |
 | 5 | [`technomancy`](#technomancy-vs-old-technomancy-21) | `old-technomancy` | 21 | 15 | 7 | `boost`, `drain`, `interfere`, … |
 | 6 | [`dark`](#dark-vs-old-dark-19) | `old-dark` | 19 | 10 | 3 | `clinging-darkness`, `dappled-shadows`, `dual-darkness`, … |
-| 7 | [`illusion`](#illusion-vs-old-illusion-17) | `old-illusion` | 17 | 10 | 10 | `illusionary-disguise`, `blur`, `distracting-phantoms`, … |
+| 7 | [`illusion`](#illusion-vs-old-illusion-18) | `old-illusion` | 18 | 10 | 10 | `illusionary-disguise`, `blur`, `distracting-phantoms`, … |
 | 8 | [`squadron-feats`](#squadron-feats-vs-old-squadron-feats-17) | `old-squadron-feats` | 17 | 5 | 2 | `battlefield-tactics`, `close-formation`, `focused-fire-tactics`, … |
 | 9 | [`war`](#war-vs-old-squadron-feats-17) | `old-squadron-feats` | 17 | 5 | 2 | `battlefield-tactics`, `close-formation`, `focused-fire-tactics`, … |
 | 10 | [`war`](#war-vs-old-war-17) | `old-war` | 17 | 9 | 6 | `call-to-arms`, `combat-inertia`, `redeployment`, … |
@@ -40,13 +40,13 @@ In each entry below, the mismatching Wikidot archive page (`page`) conflicts wit
 | 28 | [`advanced-talents`](#advanced-talents-vs-creation-9) | `creation` | 9 | 3 | 2 | `create-materials`, `dissolution`, `fabricate`, … |
 | 29 | [`divination`](#divination-vs-old-divination-9) | `old-divination` | 9 | 7 | 4 | `detect-spellcaster`, `detect-thoughts`, `sensory-overload`, … |
 | 30 | [`protection`](#protection-vs-old-protection-9) | `old-protection` | 9 | 5 | 5 | `buttressing`, `glyph`, `mass-aegis`, … |
-| 31 | [`advanced-talents`](#advanced-talents-vs-divination-8) | `divination` | 8 | 5 | 3 | `alternate-divinations-advanced`, `discern-location`, `divine-knowledge`, … |
-| 32 | [`illusion`](#illusion-vs-dual-sphere-feats-8) | `dual-sphere-feats` | 8 | 4 | 1 | `aura-engineering`, `blurred-boundary`, `deep-cover`, … |
-| 33 | [`life`](#life-vs-old-life-8) | `old-life` | 8 | 6 | 7 | `affliction`, `clarified-strike`, `empathic-healing`, … |
-| 34 | [`old-death`](#old-death-vs-death-8) | `death` | 8 | 6 | 5 | `dark-sacrifice`, `expanded-necromancy`, `greater-reanimate`, … |
-| 35 | [`time`](#time-vs-old-time-8) | `old-time` | 8 | 6 | 3 | `retroactive-preparation`, `temporal-trap`, `time-strike`, … |
-| 36 | [`advanced-talents`](#advanced-talents-vs-alteration-7) | `alteration` | 7 | 2 | 3 | `diffuse-swarm`, `fusion`, `homogenize`, … |
-| 37 | [`advanced-talents`](#advanced-talents-vs-destruction-7) | `destruction` | 7 | 3 | 1 | `calamity`, `crystal-cocoon`, `disintegrate`, … |
+| 31 | [`advanced-talents`](#advanced-talents-vs-destruction-8) | `destruction` | 8 | 4 | 1 | `calamity`, `crystal-cocoon`, `disintegrate`, … |
+| 32 | [`advanced-talents`](#advanced-talents-vs-divination-8) | `divination` | 8 | 5 | 3 | `alternate-divinations-advanced`, `discern-location`, `divine-knowledge`, … |
+| 33 | [`illusion`](#illusion-vs-dual-sphere-feats-8) | `dual-sphere-feats` | 8 | 4 | 1 | `aura-engineering`, `blurred-boundary`, `deep-cover`, … |
+| 34 | [`life`](#life-vs-old-life-8) | `old-life` | 8 | 6 | 7 | `affliction`, `clarified-strike`, `empathic-healing`, … |
+| 35 | [`old-death`](#old-death-vs-death-8) | `death` | 8 | 6 | 5 | `dark-sacrifice`, `expanded-necromancy`, `greater-reanimate`, … |
+| 36 | [`time`](#time-vs-old-time-8) | `old-time` | 8 | 6 | 3 | `retroactive-preparation`, `temporal-trap`, `time-strike`, … |
+| 37 | [`advanced-talents`](#advanced-talents-vs-alteration-7) | `alteration` | 7 | 2 | 3 | `diffuse-swarm`, `fusion`, `homogenize`, … |
 | 38 | [`creation`](#creation-vs-old-sphere-focused-feats-7) | `old-sphere-focused-feats` | 7 | 4 | 4 | `creation-mastery`, `kinetic-creation`, `master-of-remaking`, … |
 | 39 | [`death`](#death-vs-old-sphere-focused-feats-7) | `old-sphere-focused-feats` | 7 | 3 | 1 | `anemic-wounds`, `channeled-detonation`, `crimson-theurgy`, … |
 | 40 | [`enhancement`](#enhancement-vs-old-enhancement-7) | `old-enhancement` | 7 | 6 | 3 | `dual-enhancement`, `emphasize-belief`, `enhance-focus`, … |
@@ -94,28 +94,28 @@ In each entry below, the mismatching Wikidot archive page (`page`) conflicts wit
 | 82 | [`old-symbiat`](#old-symbiat-vs-symbiat-5) | `symbiat` | 5 | 3 | 1 | `symbiat-fcb-dwarf`, `symbiat-fcb-elf`, `symbiat-fcb-goblin`, … |
 | 83 | [`sphere-focused-feats`](#sphere-focused-feats-vs-enhancement-5) | `enhancement` | 5 | 3 | 1 | `complex-animations`, `enchanted-animation`, `mounted-magician`, … |
 | 84 | [`telekinesis`](#telekinesis-vs-old-sphere-focused-feats-5) | `old-sphere-focused-feats` | 5 | 2 | 1 | `extradimensional-assembly`, `floating-panoply`, `kinetic-creation`, … |
-| 85 | [`tinker-legendary-talents`](#tinker-legendary-talents-vs-tinker-talents-5) | `tinker-talents` | 5 | 5 | 5 | `arsenal-set`, `technological-weapons`, `disruption-set`, … |
-| 86 | [`warp`](#warp-vs-old-sphere-focused-feats-5) | `old-sphere-focused-feats` | 5 | 2 | 1 | `cosmologist`, `extradimensional-assembly`, `extradimensional-shadow`, … |
-| 87 | [`advanced-talents`](#advanced-talents-vs-dark-4) | `dark` | 4 | 1 | 1 | `lightless-penumbra`, `midnight`, `pitch-black`, … |
-| 88 | [`advanced-talents`](#advanced-talents-vs-light-4) | `light` | 4 | 1 | 1 | `daylight`, `prismatic-radiance`, `radiation`, … |
-| 89 | [`advanced-talents`](#advanced-talents-vs-mind-4) | `mind` | 4 | 1 | 1 | `deadly-vision`, `greater-communication`, `insanity`, … |
-| 90 | [`advanced-talents`](#advanced-talents-vs-old-advanced-talents-4) | `old-advanced-talents` | 4 | 1 | 1 | `puppet-master`, `vanishing-companion`, `corpse-forge`, … |
-| 91 | [`alteration`](#alteration-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 2 | 2 | `cursed-form`, `favored-form`, `mutagenic-enhancements`, … |
-| 92 | [`blood`](#blood-vs-old-advanced-talents-4) | `old-advanced-talents` | 4 | 0 | 0 | `drain-lifeblood`, `overclock`, `puppet-master`, … |
-| 93 | [`blood`](#blood-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 2 | 0 | `blood-potion`, `construct-armor`, `crimson-theurgy`, … |
-| 94 | [`creation`](#creation-vs-advanced-talents-4) | `advanced-talents` | 4 | 0 | 0 | `dissolution`, `magma-mastery`, `mythical-material-maker`, … |
-| 95 | [`dark`](#dark-vs-advanced-talents-4) | `advanced-talents` | 4 | 1 | 1 | `lightless-penumbra`, `melt-into-shadow`, `pitch-black`, … |
-| 96 | [`enhancement`](#enhancement-vs-advanced-talents-4) | `advanced-talents` | 4 | 2 | 2 | `antimagic-aegis`, `ascetic-control`, `give-magic-life`, … |
-| 97 | [`general-feats`](#general-feats-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 3 | 2 | `soulfire`, `transformation`, `transformation-hybrid`, … |
-| 98 | [`old-blood`](#old-blood-vs-blood-4) | `blood` | 4 | 2 | 2 | `crimson-vortex`, `exsanguinating-strike`, `inject`, … |
-| 99 | [`old-drawback-feats`](#old-drawback-feats-vs-old-proxy-feats-4) | `old-proxy-feats` | 4 | 0 | 0 | `mystic-choreography`, `mystic-choreography-drawback-proxy`, `suffer-by-proxy`, … |
-| 100 | [`old-eliciter`](#old-eliciter-vs-eliciter-4) | `eliciter` | 4 | 3 | 0 | `eliciter-fcb-elf`, `eliciter-fcb-halfling`, `eliciter-fcb-human`, … |
-| 101 | [`old-tech`](#old-tech-vs-tech-4) | `tech` | 4 | 2 | 1 | `dermal-plating`, `jet-boosters`, `targeting-application`, … |
-| 102 | [`protection`](#protection-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 0 | 1 | `companionship`, `confining-circle`, `energy-reflection`, … |
-| 103 | [`sphere-focused-feats`](#sphere-focused-feats-vs-alteration-4) | `alteration` | 4 | 2 | 1 | `cursed-form`, `favored-form`, `shifting-disguise`, … |
-| 104 | [`sphere-focused-feats`](#sphere-focused-feats-vs-general-feats-4) | `general-feats` | 4 | 3 | 2 | `transformation-hybrid`, `transformation-improved`, `transformation`, … |
-| 105 | [`technomancy`](#technomancy-vs-casting-traditions-4) | `casting-traditions` | 4 | 3 | 3 | `incompatible-energies`, `incompatible-energies`, `machine-gremlin`, … |
-| 106 | [`thaumaturge`](#thaumaturge-vs-old-general-feats-4) | `old-general-feats` | 4 | 2 | 0 | `master-artisan`, `master-of-cosmos`, `master-of-death`, … |
+| 85 | [`warp`](#warp-vs-old-sphere-focused-feats-5) | `old-sphere-focused-feats` | 5 | 2 | 1 | `cosmologist`, `extradimensional-assembly`, `extradimensional-shadow`, … |
+| 86 | [`advanced-talents`](#advanced-talents-vs-dark-4) | `dark` | 4 | 1 | 1 | `lightless-penumbra`, `midnight`, `pitch-black`, … |
+| 87 | [`advanced-talents`](#advanced-talents-vs-light-4) | `light` | 4 | 1 | 1 | `daylight`, `prismatic-radiance`, `radiation`, … |
+| 88 | [`advanced-talents`](#advanced-talents-vs-mind-4) | `mind` | 4 | 1 | 1 | `deadly-vision`, `greater-communication`, `insanity`, … |
+| 89 | [`advanced-talents`](#advanced-talents-vs-old-advanced-talents-4) | `old-advanced-talents` | 4 | 1 | 1 | `puppet-master`, `vanishing-companion`, `corpse-forge`, … |
+| 90 | [`alteration`](#alteration-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 2 | 2 | `cursed-form`, `favored-form`, `mutagenic-enhancements`, … |
+| 91 | [`blood`](#blood-vs-old-advanced-talents-4) | `old-advanced-talents` | 4 | 0 | 0 | `drain-lifeblood`, `overclock`, `puppet-master`, … |
+| 92 | [`blood`](#blood-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 2 | 0 | `blood-potion`, `construct-armor`, `crimson-theurgy`, … |
+| 93 | [`creation`](#creation-vs-advanced-talents-4) | `advanced-talents` | 4 | 0 | 0 | `dissolution`, `magma-mastery`, `mythical-material-maker`, … |
+| 94 | [`dark`](#dark-vs-advanced-talents-4) | `advanced-talents` | 4 | 1 | 1 | `lightless-penumbra`, `melt-into-shadow`, `pitch-black`, … |
+| 95 | [`enhancement`](#enhancement-vs-advanced-talents-4) | `advanced-talents` | 4 | 2 | 2 | `antimagic-aegis`, `ascetic-control`, `give-magic-life`, … |
+| 96 | [`general-feats`](#general-feats-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 3 | 2 | `soulfire`, `transformation`, `transformation-hybrid`, … |
+| 97 | [`old-blood`](#old-blood-vs-blood-4) | `blood` | 4 | 2 | 2 | `crimson-vortex`, `exsanguinating-strike`, `inject`, … |
+| 98 | [`old-drawback-feats`](#old-drawback-feats-vs-old-proxy-feats-4) | `old-proxy-feats` | 4 | 0 | 0 | `mystic-choreography`, `mystic-choreography-drawback-proxy`, `suffer-by-proxy`, … |
+| 99 | [`old-eliciter`](#old-eliciter-vs-eliciter-4) | `eliciter` | 4 | 3 | 0 | `eliciter-fcb-elf`, `eliciter-fcb-halfling`, `eliciter-fcb-human`, … |
+| 100 | [`old-tech`](#old-tech-vs-tech-4) | `tech` | 4 | 2 | 1 | `dermal-plating`, `jet-boosters`, `targeting-application`, … |
+| 101 | [`protection`](#protection-vs-old-sphere-focused-feats-4) | `old-sphere-focused-feats` | 4 | 0 | 1 | `companionship`, `confining-circle`, `energy-reflection`, … |
+| 102 | [`sphere-focused-feats`](#sphere-focused-feats-vs-alteration-4) | `alteration` | 4 | 2 | 1 | `cursed-form`, `favored-form`, `shifting-disguise`, … |
+| 103 | [`sphere-focused-feats`](#sphere-focused-feats-vs-general-feats-4) | `general-feats` | 4 | 3 | 2 | `transformation-hybrid`, `transformation-improved`, `transformation`, … |
+| 104 | [`technomancy`](#technomancy-vs-casting-traditions-4) | `casting-traditions` | 4 | 3 | 3 | `incompatible-energies`, `incompatible-energies`, `machine-gremlin`, … |
+| 105 | [`thaumaturge`](#thaumaturge-vs-old-general-feats-4) | `old-general-feats` | 4 | 2 | 0 | `master-artisan`, `master-of-cosmos`, `master-of-death`, … |
+| 106 | [`tinker-legendary-talents`](#tinker-legendary-talents-vs-tinker-talents-4) | `tinker-talents` | 4 | 4 | 4 | `technological-weapons`, `disruption-set`, `mass-interface`, … |
 | 107 | [`warp`](#warp-vs-old-advanced-talents-4) | `old-advanced-talents` | 4 | 1 | 1 | `mass-teleport`, `enduring-portal`, `teleport-structure`, … |
 | 108 | [`alteration`](#alteration-vs-dual-sphere-feats-3) | `dual-sphere-feats` | 3 | 1 | 1 | `deep-cover`, `twisted-reanimation`, `wound-manipulator` |
 | 109 | [`ascendant-mind`](#ascendant-mind-vs-old-ascendant-mind-3) | `old-ascendant-mind` | 3 | 1 | 0 | `casting`, `magic-talents`, `psychic-ascension` |
@@ -126,98 +126,98 @@ In each entry below, the mismatching Wikidot archive page (`page`) conflicts wit
 | 114 | [`creation`](#creation-vs-dual-sphere-feats-3) | `dual-sphere-feats` | 3 | 0 | 0 | `enhanced-creation`, `floating-creation`, `surreinforcement` |
 | 115 | [`creation`](#creation-vs-old-advanced-talents-3) | `old-advanced-talents` | 3 | 0 | 0 | `costly-creation`, `duplicate`, `material-body` |
 | 116 | [`drawback-feats`](#drawback-feats-vs-old-drawback-feats-3) | `old-drawback-feats` | 3 | 1 | 1 | `addictive-power`, `careful-magic`, `magical-focus` |
-| 117 | [`dual-sphere-feats`](#dual-sphere-feats-vs-creation-3) | `creation` | 3 | 1 | 0 | `enhanced-creation`, `forceful-creation`, `surreinforcement` |
-| 118 | [`enhancement`](#enhancement-vs-dual-sphere-feats-3) | `dual-sphere-feats` | 3 | 0 | 0 | `animate-tornado`, `enhanced-creation`, `floating-creation` |
-| 119 | [`enhancement`](#enhancement-vs-old-drawback-feats-3) | `old-drawback-feats` | 3 | 1 | 1 | `addictive-power`, `careful-magic`, `magical-focus` |
-| 120 | [`fallen-fey`](#fallen-fey-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 0 | `enchanting-performance`, `fairy-alchemy`, `water-manipulator` |
-| 121 | [`fate`](#fate-vs-advanced-talents-3) | `advanced-talents` | 3 | 0 | 0 | `compel-possessor`, `consecrated-ground`, `execration` |
-| 122 | [`illusion`](#illusion-vs-old-fey-adept-3) | `old-fey-adept` | 3 | 2 | 1 | `emulation-expert`, `shadow-magic`, `shadowstuff-armament` |
-| 123 | [`illusion`](#illusion-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 1 | `body-double`, `solid-illusions`, `tactile-illusion` |
-| 124 | [`life`](#life-vs-dual-sphere-feats-3) | `dual-sphere-feats` | 3 | 0 | 0 | `benevolence`, `vampiric-disruption`, `wound-manipulator` |
-| 125 | [`light`](#light-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 2 | 1 | `defiant-radiance`, `lightshow`, `searing-brilliance` |
-| 126 | [`old-creation`](#old-creation-vs-creation-3) | `creation` | 3 | 3 | 3 | `acidic-creation`, `gaseous-generation`, `plasma-production` |
-| 127 | [`old-fate`](#old-fate-vs-advanced-talents-3) | `advanced-talents` | 3 | 3 | 3 | `the-high-priestess`, `geas`, `mark-of-judgment` |
-| 128 | [`old-magical-items`](#old-magical-items-vs-old-item-creation-feats-3) | `old-item-creation-feats` | 3 | 3 | 3 | `craft-rituals`, `versatile-crafter`, `craft-implement-of-power` |
-| 129 | [`protokinesis-feats`](#protokinesis-feats-vs-telekinesis-3) | `telekinesis` | 3 | 2 | 2 | `force-shield`, `kinetic-drift`, `telekinetic-exoskeleton` |
-| 130 | [`sphere-focused-feats`](#sphere-focused-feats-vs-blood-3) | `blood` | 3 | 2 | 0 | `blood-potion`, `construct-armor`, `reservoir` |
-| 131 | [`sphere-focused-feats`](#sphere-focused-feats-vs-light-3) | `light` | 3 | 2 | 1 | `defiant-radiance`, `lightshow`, `searing-brilliance` |
-| 132 | [`surreal-feats`](#surreal-feats-vs-old-fey-adept-3) | `old-fey-adept` | 3 | 2 | 1 | `emulation-expert`, `shadow-magic`, `shadowstuff-armament` |
-| 133 | [`telekinesis`](#telekinesis-vs-old-protokinesis-feats-3) | `old-protokinesis-feats` | 3 | 3 | 1 | `force-shield`, `kinetic-drift`, `telekinetic-exoskeleton` |
-| 134 | [`war`](#war-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 1 | `expanding-presence`, `hail`, `totem-of-undoing` |
-| 135 | [`weather`](#weather-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 0 | `mantled-caster`, `thrum-of-rain`, `tornado-companion` |
-| 136 | [`word-witch`](#word-witch-vs-old-word-witch-3) | `old-word-witch` | 3 | 1 | 2 | `creation-magic`, `creation-mastery`, `words-of-creation-sp` |
-| 137 | [`advanced-talents`](#advanced-talents-vs-life-2) | `life` | 2 | 1 | 0 | `hypervitalize`, `resurrection-greater` |
-| 138 | [`advanced-talents`](#advanced-talents-vs-protection-2) | `protection` | 2 | 1 | 0 | `adaptation`, `complex-glyph` |
-| 139 | [`advanced-talents`](#advanced-talents-vs-time-2) | `time` | 2 | 2 | 1 | `improved-eject`, `past-sight` |
-| 140 | [`advanced-talents`](#advanced-talents-vs-war-2) | `war` | 2 | 0 | 0 | `carry-the-flag`, `commander` |
-| 141 | [`advanced-talents`](#advanced-talents-vs-warp-2) | `warp` | 2 | 1 | 1 | `dimensional-lock`, `portal` |
-| 142 | [`channeling-feats`](#channeling-feats-vs-old-general-feats-2) | `old-general-feats` | 2 | 1 | 1 | `channel-destruction`, `channel-life` |
-| 143 | [`companion-feats`](#companion-feats-vs-conjuration-2) | `conjuration` | 2 | 1 | 0 | `armory`, `hungry` |
-| 144 | [`compounds`](#compounds-vs-old-compounds-2) | `old-compounds` | 2 | 2 | 0 | `light-of-true-magic`, `saving-stone` |
-| 145 | [`conniving-bastard`](#conniving-bastard-vs-old-conniving-bastard-2) | `old-conniving-bastard` | 2 | 0 | 0 | `conniving-bastard`, `mental-advantage` |
-| 146 | [`counterspell-feats`](#counterspell-feats-vs-old-technomancy-2) | `old-technomancy` | 2 | 2 | 2 | `harmonic-counter`, `harmonic-counter` |
-| 147 | [`death`](#death-vs-advanced-talents-2) | `advanced-talents` | 2 | 1 | 1 | `create-haunt`, `mercy-killing` |
-| 148 | [`divine-heretic`](#divine-heretic-vs-old-divine-heretic-2) | `old-divine-heretic` | 2 | 0 | 0 | `divine-heretic`, `domain-mastery` |
-| 149 | [`drawback-feats`](#drawback-feats-vs-old-proxy-feats-2) | `old-proxy-feats` | 2 | 0 | 0 | `mystic-choreography`, `suffer-by-proxy` |
-| 150 | [`dual-sphere-feats`](#dual-sphere-feats-vs-alteration-2) | `alteration` | 2 | 1 | 1 | `deep-cover`, `wound-manipulator` |
-| 151 | [`dual-sphere-feats`](#dual-sphere-feats-vs-conjuration-2) | `conjuration` | 2 | 0 | 0 | `exceptional-ally`, `invisible-friend` |
-| 152 | [`dual-sphere-feats`](#dual-sphere-feats-vs-death-2) | `death` | 2 | 1 | 0 | `sylvan-necromancy`, `vudu` |
-| 153 | [`dual-sphere-feats`](#dual-sphere-feats-vs-destruction-2) | `destruction` | 2 | 2 | 2 | `illusionary-blast`, `primal-blast` |
-| 154 | [`dual-sphere-feats`](#dual-sphere-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 1 | `natures-enhancement`, `tribal-mark` |
-| 155 | [`dual-sphere-feats`](#dual-sphere-feats-vs-illusion-2) | `illusion` | 2 | 2 | 0 | `implausible-deniability`, `superpositioned` |
-| 156 | [`eliciter`](#eliciter-vs-old-eliciter-2) | `old-eliciter` | 2 | 1 | 0 | `eliciter-emotion-aversion`, `dynopathy` |
-| 157 | [`general-feats`](#general-feats-vs-old-general-feats-2) | `old-general-feats` | 2 | 1 | 1 | `contingency-tampering`, `versed-student` |
-| 158 | [`hedgewitch`](#hedgewitch-vs-old-hedgewitch-2) | `old-hedgewitch` | 2 | 2 | 2 | `hedgewitch-path-dreamwalker`, `hedgewitch-path-exorcism` |
-| 159 | [`mageknight`](#mageknight-vs-combat-feats-2) | `combat-feats` | 2 | 1 | 1 | `mystic-assault`, `mystic-assault-improved` |
-| 160 | [`mind`](#mind-vs-advanced-talents-2) | `advanced-talents` | 2 | 0 | 0 | `memetic-link`, `recondite-stimuli` |
-| 161 | [`mind`](#mind-vs-old-combat-feats-2) | `old-combat-feats` | 2 | 1 | 0 | `mind-over-matter`, `pressure-point-pugilist` |
-| 162 | [`mind`](#mind-vs-old-sphere-focused-feats-2) | `old-sphere-focused-feats` | 2 | 0 | 0 | `backdoor-control`, `hypnotic-darkness` |
-| 163 | [`old-conjuration`](#old-conjuration-vs-conjuration-2) | `conjuration` | 2 | 2 | 2 | `beast`, `distinct-kin` |
-| 164 | [`old-counterspell-feats`](#old-counterspell-feats-vs-old-technomancy-2) | `old-technomancy` | 2 | 2 | 2 | `harmonic-counter`, `harmonic-counter` |
-| 165 | [`old-drawback-feats`](#old-drawback-feats-vs-drawback-feats-2) | `drawback-feats` | 2 | 2 | 0 | `terrain-defiler`, `terrain-defiler` |
-| 166 | [`old-elementalist`](#old-elementalist-vs-elementalist-2) | `elementalist` | 2 | 2 | 0 | `elementalist-fcb-gnome`, `elementalist-fcb-human` |
-| 167 | [`old-magical-items`](#old-magical-items-vs-old-implements-2) | `old-implements` | 2 | 1 | 1 | `magic-talent`, `second-sphere` |
-| 168 | [`old-spell-engines`](#old-spell-engines-vs-wands-2) | `wands` | 2 | 2 | 0 | `horn-of-the-fallen-bastion`, `talisman-of-the-ancestors-will` |
-| 169 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-death-2) | `death` | 2 | 1 | 0 | `channeled-detonation`, `versatile-feeding` |
-| 170 | [`old-weather`](#old-weather-vs-old-casting-traditions-2) | `old-casting-traditions` | 2 | 2 | 2 | `focused-weather`, `wild-magic` |
-| 171 | [`protection`](#protection-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 0 | 0 | `benevolence`, `blurred-boundary` |
-| 172 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
-| 173 | [`shield-of-the-gods`](#shield-of-the-gods-vs-old-shield-of-the-gods-2) | `old-shield-of-the-gods` | 2 | 0 | 0 | `shield-of-the-gods`, `covenant-with-the-gods` |
-| 174 | [`skulk`](#skulk-vs-old-skulk-2) | `old-skulk` | 2 | 0 | 0 | `master-nyctomancer`, `consummate-forger-su` |
-| 175 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
-| 176 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
-| 177 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
-| 178 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
-| 179 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
-| 180 | [`symbiat`](#symbiat-vs-old-general-feats-2) | `old-general-feats` | 2 | 2 | 2 | `lingering-link`, `perceptive-psionics` |
-| 181 | [`telekinesis`](#telekinesis-vs-casting-traditions-2) | `casting-traditions` | 2 | 1 | 2 | `flight`, `orbit` |
-| 182 | [`telekinesis`](#telekinesis-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 0 | 0 | `beam-propulsion`, `poltergeists-malice` |
-| 183 | [`thaumaturge`](#thaumaturge-vs-old-sphere-focused-feats-2) | `old-sphere-focused-feats` | 2 | 1 | 0 | `master-of-faerie`, `totem-of-the-deepest-curse` |
-| 184 | [`time`](#time-vs-advanced-talents-2) | `advanced-talents` | 2 | 2 | 1 | `reclamation`, `past-sight` |
-| 185 | [`tinker-talents`](#tinker-talents-vs-tinker-legendary-talents-2) | `tinker-legendary-talents` | 2 | 2 | 1 | `magic-set`, `radiation-set` |
-| 186 | [`wands`](#wands-vs-old-spell-engines-2) | `old-spell-engines` | 2 | 2 | 0 | `horn-of-the-fallen-bastion`, `talisman-of-the-ancestors-will` |
-| 187 | [`war`](#war-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 1 | 0 | `sanctified-vigilance`, `warlord-of-the-damned` |
-| 188 | [`admixture-feats`](#admixture-feats-vs-destruction-1) | `destruction` | 1 | 0 | 0 | `generative-admixture` |
-| 189 | [`advanced-talents`](#advanced-talents-vs-blood-1) | `blood` | 1 | 0 | 0 | `puppet-master` |
-| 190 | [`alteration`](#alteration-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
-| 191 | [`alteration`](#alteration-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `transformation` |
-| 192 | [`bloodscarred`](#bloodscarred-vs-old-bloodscarred-1) | `old-bloodscarred` | 1 | 0 | 0 | `charismatic` |
-| 193 | [`casting-traditions`](#casting-traditions-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `incompatible-energies` |
-| 194 | [`casting-traditions-2`](#casting-traditions-2-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 0 | `qlippoth-psionics` |
-| 195 | [`champion-feats`](#champion-feats-vs-warp-1) | `warp` | 1 | 0 | 1 | `dimensional-athlete` |
-| 196 | [`chance-feats`](#chance-feats-vs-old-chance-feats-1) | `old-chance-feats` | 1 | 1 | 1 | `weighted-dice` |
-| 197 | [`channeling-feats`](#channeling-feats-vs-death-1) | `death` | 1 | 1 | 0 | `channeled-detonation` |
-| 198 | [`channeling-feats`](#channeling-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 0 | `channeled-detonation` |
-| 199 | [`combat-feats`](#combat-feats-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
-| 200 | [`combat-feats`](#combat-feats-vs-illusion-1) | `illusion` | 1 | 0 | 1 | `weird-assault` |
-| 201 | [`combat-feats`](#combat-feats-vs-mageknight-1) | `mageknight` | 1 | 0 | 0 | `reach-blade` |
-| 202 | [`companion-feats`](#companion-feats-vs-alteration-1) | `alteration` | 1 | 1 | 0 | `web-mastery` |
-| 203 | [`conjuration`](#conjuration-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `invisible-friend` |
-| 204 | [`conjuration`](#conjuration-vs-hedgewitch-1) | `hedgewitch` | 1 | 1 | 1 | `hedgewitch-familiar` |
-| 205 | [`conjuration`](#conjuration-vs-old-companion-feats-1) | `old-companion-feats` | 1 | 1 | 0 | `hungry` |
-| 206 | [`conjuration`](#conjuration-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `mind-over-manners` |
-| 207 | [`counterspell-feats`](#counterspell-feats-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 0 | `counterspelling-strike` |
-| 208 | [`counterspell-feats`](#counterspell-feats-vs-old-counterspell-feats-1) | `old-counterspell-feats` | 1 | 0 | 1 | `magicians-trade` |
+| 117 | [`dual-sphere-feats`](#dual-sphere-feats-vs-alteration-3) | `alteration` | 3 | 1 | 1 | `deep-cover`, `spirit-form`, `wound-manipulator` |
+| 118 | [`dual-sphere-feats`](#dual-sphere-feats-vs-creation-3) | `creation` | 3 | 1 | 0 | `enhanced-creation`, `forceful-creation`, `surreinforcement` |
+| 119 | [`enhancement`](#enhancement-vs-dual-sphere-feats-3) | `dual-sphere-feats` | 3 | 0 | 0 | `animate-tornado`, `enhanced-creation`, `floating-creation` |
+| 120 | [`enhancement`](#enhancement-vs-old-drawback-feats-3) | `old-drawback-feats` | 3 | 1 | 1 | `addictive-power`, `careful-magic`, `magical-focus` |
+| 121 | [`fallen-fey`](#fallen-fey-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 0 | `enchanting-performance`, `fairy-alchemy`, `water-manipulator` |
+| 122 | [`fate`](#fate-vs-advanced-talents-3) | `advanced-talents` | 3 | 0 | 0 | `compel-possessor`, `consecrated-ground`, `execration` |
+| 123 | [`illusion`](#illusion-vs-old-fey-adept-3) | `old-fey-adept` | 3 | 2 | 1 | `emulation-expert`, `shadow-magic`, `shadowstuff-armament` |
+| 124 | [`illusion`](#illusion-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 1 | `body-double`, `solid-illusions`, `tactile-illusion` |
+| 125 | [`life`](#life-vs-dual-sphere-feats-3) | `dual-sphere-feats` | 3 | 0 | 0 | `benevolence`, `vampiric-disruption`, `wound-manipulator` |
+| 126 | [`light`](#light-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 2 | 1 | `defiant-radiance`, `lightshow`, `searing-brilliance` |
+| 127 | [`old-creation`](#old-creation-vs-creation-3) | `creation` | 3 | 3 | 3 | `acidic-creation`, `gaseous-generation`, `plasma-production` |
+| 128 | [`old-fate`](#old-fate-vs-advanced-talents-3) | `advanced-talents` | 3 | 3 | 3 | `the-high-priestess`, `geas`, `mark-of-judgment` |
+| 129 | [`old-magical-items`](#old-magical-items-vs-old-item-creation-feats-3) | `old-item-creation-feats` | 3 | 3 | 3 | `craft-rituals`, `versatile-crafter`, `craft-implement-of-power` |
+| 130 | [`protokinesis-feats`](#protokinesis-feats-vs-telekinesis-3) | `telekinesis` | 3 | 2 | 2 | `force-shield`, `kinetic-drift`, `telekinetic-exoskeleton` |
+| 131 | [`sphere-focused-feats`](#sphere-focused-feats-vs-blood-3) | `blood` | 3 | 2 | 0 | `blood-potion`, `construct-armor`, `reservoir` |
+| 132 | [`sphere-focused-feats`](#sphere-focused-feats-vs-light-3) | `light` | 3 | 2 | 1 | `defiant-radiance`, `lightshow`, `searing-brilliance` |
+| 133 | [`surreal-feats`](#surreal-feats-vs-old-fey-adept-3) | `old-fey-adept` | 3 | 2 | 1 | `emulation-expert`, `shadow-magic`, `shadowstuff-armament` |
+| 134 | [`telekinesis`](#telekinesis-vs-dual-sphere-feats-3) | `dual-sphere-feats` | 3 | 1 | 0 | `beam-propulsion`, `forceful-creation`, `poltergeists-malice` |
+| 135 | [`telekinesis`](#telekinesis-vs-old-protokinesis-feats-3) | `old-protokinesis-feats` | 3 | 3 | 1 | `force-shield`, `kinetic-drift`, `telekinetic-exoskeleton` |
+| 136 | [`war`](#war-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 1 | `expanding-presence`, `hail`, `totem-of-undoing` |
+| 137 | [`weather`](#weather-vs-old-sphere-focused-feats-3) | `old-sphere-focused-feats` | 3 | 1 | 0 | `mantled-caster`, `thrum-of-rain`, `tornado-companion` |
+| 138 | [`word-witch`](#word-witch-vs-old-word-witch-3) | `old-word-witch` | 3 | 1 | 2 | `creation-magic`, `creation-mastery`, `words-of-creation-sp` |
+| 139 | [`advanced-talents`](#advanced-talents-vs-life-2) | `life` | 2 | 1 | 0 | `hypervitalize`, `resurrection-greater` |
+| 140 | [`advanced-talents`](#advanced-talents-vs-protection-2) | `protection` | 2 | 1 | 0 | `adaptation`, `complex-glyph` |
+| 141 | [`advanced-talents`](#advanced-talents-vs-time-2) | `time` | 2 | 2 | 1 | `improved-eject`, `past-sight` |
+| 142 | [`advanced-talents`](#advanced-talents-vs-war-2) | `war` | 2 | 0 | 0 | `carry-the-flag`, `commander` |
+| 143 | [`advanced-talents`](#advanced-talents-vs-warp-2) | `warp` | 2 | 1 | 1 | `dimensional-lock`, `portal` |
+| 144 | [`channeling-feats`](#channeling-feats-vs-old-general-feats-2) | `old-general-feats` | 2 | 1 | 1 | `channel-destruction`, `channel-life` |
+| 145 | [`companion-feats`](#companion-feats-vs-conjuration-2) | `conjuration` | 2 | 1 | 0 | `armory`, `hungry` |
+| 146 | [`compounds`](#compounds-vs-old-compounds-2) | `old-compounds` | 2 | 2 | 0 | `light-of-true-magic`, `saving-stone` |
+| 147 | [`conniving-bastard`](#conniving-bastard-vs-old-conniving-bastard-2) | `old-conniving-bastard` | 2 | 0 | 0 | `conniving-bastard`, `mental-advantage` |
+| 148 | [`counterspell-feats`](#counterspell-feats-vs-old-counterspell-feats-2) | `old-counterspell-feats` | 2 | 0 | 1 | `magicians-trade`, `spellthief` |
+| 149 | [`counterspell-feats`](#counterspell-feats-vs-old-technomancy-2) | `old-technomancy` | 2 | 2 | 2 | `harmonic-counter`, `harmonic-counter` |
+| 150 | [`death`](#death-vs-advanced-talents-2) | `advanced-talents` | 2 | 1 | 1 | `create-haunt`, `mercy-killing` |
+| 151 | [`divine-heretic`](#divine-heretic-vs-old-divine-heretic-2) | `old-divine-heretic` | 2 | 0 | 0 | `divine-heretic`, `domain-mastery` |
+| 152 | [`drawback-feats`](#drawback-feats-vs-old-proxy-feats-2) | `old-proxy-feats` | 2 | 0 | 0 | `mystic-choreography`, `suffer-by-proxy` |
+| 153 | [`dual-sphere-feats`](#dual-sphere-feats-vs-conjuration-2) | `conjuration` | 2 | 0 | 0 | `exceptional-ally`, `invisible-friend` |
+| 154 | [`dual-sphere-feats`](#dual-sphere-feats-vs-death-2) | `death` | 2 | 1 | 0 | `sylvan-necromancy`, `vudu` |
+| 155 | [`dual-sphere-feats`](#dual-sphere-feats-vs-destruction-2) | `destruction` | 2 | 2 | 2 | `illusionary-blast`, `primal-blast` |
+| 156 | [`dual-sphere-feats`](#dual-sphere-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 1 | `natures-enhancement`, `tribal-mark` |
+| 157 | [`dual-sphere-feats`](#dual-sphere-feats-vs-illusion-2) | `illusion` | 2 | 2 | 0 | `implausible-deniability`, `superpositioned` |
+| 158 | [`eliciter`](#eliciter-vs-old-eliciter-2) | `old-eliciter` | 2 | 1 | 0 | `eliciter-emotion-aversion`, `dynopathy` |
+| 159 | [`general-feats`](#general-feats-vs-old-general-feats-2) | `old-general-feats` | 2 | 1 | 1 | `contingency-tampering`, `versed-student` |
+| 160 | [`hedgewitch`](#hedgewitch-vs-old-hedgewitch-2) | `old-hedgewitch` | 2 | 2 | 2 | `hedgewitch-path-dreamwalker`, `hedgewitch-path-exorcism` |
+| 161 | [`mageknight`](#mageknight-vs-combat-feats-2) | `combat-feats` | 2 | 1 | 1 | `mystic-assault`, `mystic-assault-improved` |
+| 162 | [`mind`](#mind-vs-advanced-talents-2) | `advanced-talents` | 2 | 0 | 0 | `memetic-link`, `recondite-stimuli` |
+| 163 | [`mind`](#mind-vs-old-combat-feats-2) | `old-combat-feats` | 2 | 1 | 0 | `mind-over-matter`, `pressure-point-pugilist` |
+| 164 | [`mind`](#mind-vs-old-sphere-focused-feats-2) | `old-sphere-focused-feats` | 2 | 0 | 0 | `backdoor-control`, `hypnotic-darkness` |
+| 165 | [`old-conjuration`](#old-conjuration-vs-conjuration-2) | `conjuration` | 2 | 2 | 2 | `beast`, `distinct-kin` |
+| 166 | [`old-counterspell-feats`](#old-counterspell-feats-vs-old-technomancy-2) | `old-technomancy` | 2 | 2 | 2 | `harmonic-counter`, `harmonic-counter` |
+| 167 | [`old-drawback-feats`](#old-drawback-feats-vs-drawback-feats-2) | `drawback-feats` | 2 | 2 | 0 | `terrain-defiler`, `terrain-defiler` |
+| 168 | [`old-elementalist`](#old-elementalist-vs-elementalist-2) | `elementalist` | 2 | 2 | 0 | `elementalist-fcb-gnome`, `elementalist-fcb-human` |
+| 169 | [`old-magical-items`](#old-magical-items-vs-old-implements-2) | `old-implements` | 2 | 1 | 1 | `magic-talent`, `second-sphere` |
+| 170 | [`old-spell-engines`](#old-spell-engines-vs-wands-2) | `wands` | 2 | 2 | 0 | `horn-of-the-fallen-bastion`, `talisman-of-the-ancestors-will` |
+| 171 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-death-2) | `death` | 2 | 1 | 0 | `channeled-detonation`, `versatile-feeding` |
+| 172 | [`old-weather`](#old-weather-vs-old-casting-traditions-2) | `old-casting-traditions` | 2 | 2 | 2 | `focused-weather`, `wild-magic` |
+| 173 | [`protection`](#protection-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 0 | 0 | `benevolence`, `blurred-boundary` |
+| 174 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
+| 175 | [`shield-of-the-gods`](#shield-of-the-gods-vs-old-shield-of-the-gods-2) | `old-shield-of-the-gods` | 2 | 0 | 0 | `shield-of-the-gods`, `covenant-with-the-gods` |
+| 176 | [`skulk`](#skulk-vs-old-skulk-2) | `old-skulk` | 2 | 0 | 0 | `master-nyctomancer`, `consummate-forger-su` |
+| 177 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
+| 178 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
+| 179 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
+| 180 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
+| 181 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
+| 182 | [`symbiat`](#symbiat-vs-old-general-feats-2) | `old-general-feats` | 2 | 2 | 2 | `lingering-link`, `perceptive-psionics` |
+| 183 | [`telekinesis`](#telekinesis-vs-casting-traditions-2) | `casting-traditions` | 2 | 1 | 2 | `flight`, `orbit` |
+| 184 | [`thaumaturge`](#thaumaturge-vs-old-sphere-focused-feats-2) | `old-sphere-focused-feats` | 2 | 1 | 0 | `master-of-faerie`, `totem-of-the-deepest-curse` |
+| 185 | [`time`](#time-vs-advanced-talents-2) | `advanced-talents` | 2 | 2 | 1 | `reclamation`, `past-sight` |
+| 186 | [`tinker-talents`](#tinker-talents-vs-tinker-legendary-talents-2) | `tinker-legendary-talents` | 2 | 2 | 1 | `magic-set`, `radiation-set` |
+| 187 | [`wands`](#wands-vs-old-spell-engines-2) | `old-spell-engines` | 2 | 2 | 0 | `horn-of-the-fallen-bastion`, `talisman-of-the-ancestors-will` |
+| 188 | [`war`](#war-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 1 | 0 | `sanctified-vigilance`, `warlord-of-the-damned` |
+| 189 | [`admixture-feats`](#admixture-feats-vs-destruction-1) | `destruction` | 1 | 0 | 0 | `generative-admixture` |
+| 190 | [`advanced-talents`](#advanced-talents-vs-blood-1) | `blood` | 1 | 0 | 0 | `puppet-master` |
+| 191 | [`alteration`](#alteration-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
+| 192 | [`alteration`](#alteration-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `transformation` |
+| 193 | [`bloodscarred`](#bloodscarred-vs-old-bloodscarred-1) | `old-bloodscarred` | 1 | 0 | 0 | `charismatic` |
+| 194 | [`casting-traditions`](#casting-traditions-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `incompatible-energies` |
+| 195 | [`casting-traditions-2`](#casting-traditions-2-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 0 | `qlippoth-psionics` |
+| 196 | [`champion-feats`](#champion-feats-vs-warp-1) | `warp` | 1 | 0 | 1 | `dimensional-athlete` |
+| 197 | [`chance-feats`](#chance-feats-vs-old-chance-feats-1) | `old-chance-feats` | 1 | 1 | 1 | `weighted-dice` |
+| 198 | [`channeling-feats`](#channeling-feats-vs-death-1) | `death` | 1 | 1 | 0 | `channeled-detonation` |
+| 199 | [`channeling-feats`](#channeling-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 0 | `channeled-detonation` |
+| 200 | [`combat-feats`](#combat-feats-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
+| 201 | [`combat-feats`](#combat-feats-vs-illusion-1) | `illusion` | 1 | 0 | 1 | `weird-assault` |
+| 202 | [`combat-feats`](#combat-feats-vs-mageknight-1) | `mageknight` | 1 | 0 | 0 | `reach-blade` |
+| 203 | [`companion-feats`](#companion-feats-vs-alteration-1) | `alteration` | 1 | 1 | 0 | `web-mastery` |
+| 204 | [`conjuration`](#conjuration-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `invisible-friend` |
+| 205 | [`conjuration`](#conjuration-vs-hedgewitch-1) | `hedgewitch` | 1 | 1 | 1 | `hedgewitch-familiar` |
+| 206 | [`conjuration`](#conjuration-vs-old-companion-feats-1) | `old-companion-feats` | 1 | 1 | 0 | `hungry` |
+| 207 | [`conjuration`](#conjuration-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `mind-over-manners` |
+| 208 | [`counterspell-feats`](#counterspell-feats-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 0 | `counterspelling-strike` |
 | 209 | [`death`](#death-vs-old-advanced-talents-1) | `old-advanced-talents` | 1 | 1 | 1 | `corpse-forge` |
 | 210 | [`death`](#death-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 0 | `rage-of-the-grave` |
 | 211 | [`death`](#death-vs-old-necrosis-feats-1) | `old-necrosis-feats` | 1 | 1 | 0 | `deadened-flesh` |
@@ -2443,7 +2443,7 @@ Mismatching archive file: `dark.txt` — Canonical archive file: `old-dark.txt`
 |---|---|
 | ++++ Stygian Immersion (blot)<br>You may spend a spell point to create a blot that acts as if it were a pool of water.<br>This volume of liquid is an extradimensional space 5 feet deep per caster level, and does not damage the surface the blot has been cast upon. … | ++++* ##000000\|Stygian Immersion (meld)##<br>You may spend a spell point to force a target to treat your blots as if they were a pool of water for 1 round per caster level.<br>Unwilling creatures receive a Will save to negate this effect.<br>This volume of liquid is a extradimensional space 5 ft. deep per caster level, and does not damage the surface the blot has been cast upon. … |
 
-## `illusion` vs `old-illusion` (17)
+## `illusion` vs `old-illusion` (18)
 
 Mismatching archive file: `illusion.txt` — Canonical archive file: `old-illusion.txt`
 
@@ -2574,6 +2574,17 @@ Mismatching archive file: `illusion.txt` — Canonical archive file: `old-illusi
 | `illusion` (L272) | `old-illusion` (L302, exact) |
 |---|---|
 | ++++ Masques (glamer) [utility]<br>You may create glamers that subtly change the way someone is perceived, aiding in their social interactions.<br>Choose two of the following skills: Bluff, Diplomacy, Intimidate, or Perform.<br>You may take this talent a second time to be able to choose all four skills.<br>As a trick, you may aid another on any target within your illusion range with the selected skills. … | ++++* Masques (glamer)<br>Whenever you take this talent select two of the following skills: Bluff, Diplomacy, Intimidate, or Perform.<br>As a trick, you may aid another on any target within your illusion range with the selected skills.<br>As a glamer, you may grant an enhancement bonus to skill checks with the selected skills equal to half your caster level. … |
+
+### Overwhelming Sensations (`overwhelming-sensations`)
+
+- **Pages:** `illusion` (`illusion.txt`, L292) vs `old-illusion` (`old-illusion.txt`, L130, exact)
+- **Token match:** recall `0.9109`, precision `0.9787` (101 vs 94 words)
+- **On mismatching page only (missing from canonical):** `succeed at`, `on table overwhelming sensations`, `table overwhelming sensations`
+- **On canonical page only (missing from mismatching):** `make`, `following`
+
+| `illusion` (L292) | `old-illusion` (L130, exact) |
+|---|---|
+| … As a trick you may force a target to succeed at a Will save or suffer extreme sensation for one round per two caster levels (minimum 1).<br>Select one of the effects on Table: Overwhelming Sensations based on what sensory talents you possess.<br>**Table: Overwhelming Sensations**<br>\|\|~ Sense \|\|~ Effect \|\| … | … As a trick you may force a target to make a Will save or suffer extreme sensation for one round per two caster levels (minimum 1).<br>Select one of the following effects based on what sensory talents you possess.<br>\|\|~ Sense \|\|~ Effect \|\|<br>\|\| Magic \|\| Treat your caster level as 5 higher when creating, but not concealing or modifying, auras using the Manipulate Aura trick. \|\|<br>\|\| Odor \|\| Sickened \|\| … |
 
 ### Programmed Illusion (`programmed-illusion`)
 
@@ -5804,6 +5815,103 @@ Mismatching archive file: `protection.txt` — Canonical archive file: `old-prot
 |---|---|
 | ++++ Reflection (succor)<br>When a creature with an aegis you created becomes the target of a spell or sphere ability that affects only them, you may spend a spell point and sacrifice an aegis they are bearing as an immediate action to attempt to counterspell the ability and redirect the effect. … | ++++* ##000000\|Reflection (succor)## [Abj.<br>HB]<br>When a creature with an aegis you created becomes the target of a spell or sphere ability that affects only them, you may sacrifice an aegis they are bearing as an immediate action to attempt to counterspell the ability and redirect the effect. … |
 
+## `advanced-talents` vs `destruction` (8)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `destruction.txt`
+
+### Calamity (`calamity`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L582) vs `destruction` (`destruction.txt`, L547, exact)
+- **Token match:** recall `0.7458`, precision `0.5116` (59 vs 86 words)
+- **Changed numbers/dice/levels:** `-15th`, `+10th`
+- **On mismatching page only (missing from canonical):** `shape`, `15th cl`, `higher`
+- **On canonical page only (missing from mismatching):** `shape`, `sculpt blast blast shape caster level 10th`, `destructive`
+
+| `advanced-talents` (L582) | `destruction` (L547, exact) |
+|---|---|
+| … **Prerequisites:** Destruction sphere, Explosive Orb, Shape Blast, 15th CL or higher.<br>When creating a destructive blast, you may spend 2 spell points to shape your blast into either a Long-range line, a Medium-range cone, or a Close-radius burst centered within range.<br>^^**Errata:** Anyone in the area of effect may make a Reflex save for half damage.^^ | … **Prerequisites:** Destruction sphere (Explosive Orb (blast shape) or Sculpt Blast (blast shape)), caster level 10th.<br>When creating a destructive blast, you may spend 2 spell points to shape your destructive blast into a vast shape.<br>If you possess Explosive Orb, you may create a close range-radius burst centered within range. … |
+
+### Crystal Cocoon (`crystal-cocoon`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L590) vs `destruction` (`destruction.txt`, L582, exact)
+- **Token match:** recall `0.9643`, precision `0.8372` (112 vs 129 words)
+- **Changed numbers/dice/levels:** `-10th`, `+10th`
+- **On mismatching page only (missing from canonical):** `cl 10th`, `higher`, `hp`
+- **On canonical page only (missing from mismatching):** `including either crystal blast`, `living crystal blast caster level 10th`, `or living crystal blast`
+
+| `advanced-talents` (L590) | `destruction` (L582, exact) |
+|---|---|
+| … **Prerequisites:** Destruction sphere, any two blast type talents in the crystal blast type group, CL 10th or higher.<br>When using the Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … | … **Prerequisites:** Destruction sphere (any two (blast type) talents in the crystal blast type group including either Crystal Blast or Living Crystal Blast), caster level 10th.<br>When using the Crystal Blast or Living Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … |
+
+### Disintegrate (blast type) (`disintegrate`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L596) vs `destruction` (`destruction.txt`, L608, exact)
+- **Token match:** recall `0.9444`, precision `0.951` (144 vs 143 words)
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `make`
+- **On canonical page only (missing from mismatching):** `caster level`, `attempt`, `destructive`
+
+| `advanced-talents` (L596) | `destruction` (L608, exact) |
+|---|---|
+| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … |
+
+### Energy Cloud (blast shape) (`energy-cloud`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L604) vs `destruction` (`destruction.txt`, L618, exact)
+- **Token match:** recall `0.8943`, precision `0.873` (123 vs 126 words)
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
+- **On canonical page only (missing from mismatching):** `caster level`, `foot`, `feet`
+
+| `advanced-talents` (L604) | `destruction` (L618, exact) |
+|---|---|
+| … **Prerequisites:** Destruction sphere, CL 10th or higher.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction.<br>The cloud covers a 10 ft + 5 ft per 5 CLs radius, is 10 ft + 5 ft per 5 CLs tall, and is stationary unless directed by the caster to move as a move action, which it does at a rate of 20 ft + 5 ft per 2 CLs and persists for 1 minute per CL. | … **Prerequisites:** Destruction sphere, caster level 10th.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction. … |
+
+### Extreme Range (`extreme-range`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L610) vs `destruction` (`destruction.txt`, L655, exact)
+- **Token match:** recall `0.8983`, precision `0.8833` (59 vs 60 words)
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
+- **On canonical page only (missing from mismatching):** `range`, `caster level`, `feet`
+
+| `advanced-talents` (L610) | `destruction` (L655, exact) |
+|---|---|
+| ++++ ##000000\|Extreme Range##<br>**Prerequisites:** Destruction sphere, Extended Range x2, CL 5th or higher.<br>Your destructive blast has a range of 1,000 ft + 100 ft per CL. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. | ++++ Extreme Range<br>**Prerequisites:** Destruction sphere (Extended Range [range] x2), caster level 5th.<br>Your destructive blast has a range of 1,000 feet + 100 feet per caster level. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. |
+
+### Greater Admixture (`greater-admixture`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L616) vs `destruction` (`destruction.txt`, L667, exact)
+- **Token match:** recall `0.9478`, precision `0.8258` (115 vs 132 words)
+- **Changed numbers/dice/levels:** `+two`
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cls`
+- **On canonical page only (missing from mismatching):** `caster level`, `caster levels`, `caster level`
+
+| `advanced-talents` (L616) | `destruction` (L667, exact) |
+|---|---|
+| … **Prerequisites:** Destruction sphere, Admixture, CL 5th or higher.<br>When using the admixture talent, you may spend an additional spell point to add a third blast type talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … | … **Prerequisites:** Destruction sphere (Admixture), caster level 5th.<br>When using the Admixture talent, you may spend an additional spell point to add a third (blast type) talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … |
+
+### Penetrating Blast (`penetrating-blast`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L632) vs `destruction` (`destruction.txt`, L715, exact)
+- **Token match:** recall `0.8095`, precision `0.5667` (42 vs 60 words)
+- **Changed negations:** `+instead`
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cl`
+- **On canonical page only (missing from mismatching):** `caster level`, `caster level`, `become`
+
+| `advanced-talents` (L632) | `destruction` (L715, exact) |
+|---|---|
+| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>Your destructive blast ignores energy resistance equal to your CL.<br>You may spend a spell point to increase this effect to twice your CL.<br>Treat Immunity as if it were Resistance 40 for this purpose. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>Your destructive blast ignores energy resistance equal to your caster level.<br>You may spend a spell point to increase this effect to become twice your caster level.<br>If a creature has immunity to your destructive blast’s damage type, treat that immunity as if it were ‘resistance 40’ instead of ‘immunity’ and calculate as normal. |
+
+### Radiation Blast (blast type) (`radiation-blast`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L640) vs `destruction` (`destruction.txt`, L721, exact)
+- **Token match:** recall `0.9431`, precision `0.964` (369 vs 361 words)
+- **Changed numbers/dice/levels:** `-2014`
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `pass`
+- **On canonical page only (missing from mismatching):** `caster level`, `succeed at`, `destructive`
+
+| `advanced-talents` (L640) | `destruction` (L721, exact) |
+|---|---|
+| ++++ ##000000\|Radiation Blast (blast type)##<br>**Prerequisites:** Destruction sphere, any two blast type talents in the fire blast type group, CL 5th or higher.<br>You may spend two additional spell points to have your destructive blast do half fire and half untyped damage.<br>Any creature damaged by the attack must pass a Fortitude save with your blast’s DC or suffer the effects of low radiation. … | ++++ Radiation Blast (blast type, fire, light)<br>**Prerequisites:** Destruction sphere (any two (blast type) talents in the fire blast type group), caster level 5th.<br>You may spend two additional spell points to have your destructive blast do half fire and half untyped damage. … |
+
 ## `advanced-talents` vs `divination` (8)
 
 Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `divination.txt`
@@ -6384,91 +6492,6 @@ Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `al
 | `advanced-talents` (L113) | `alteration` (L912, exact) |
 |---|---|
 | … **Prerequisites:** Alteration sphere, Object Transformation, 1st CL or higher.<br>You may spend a spell point to target objects with your shapeshift.<br>You may not apply Blank Form to an object.<br>Use the base statistics of an animated object of the object’s size to determine the resulting creature’s statistics. … | … **Prerequisites:** Alteration sphere (Object Transformation (transformation)), caster level 1st.<br>You may spend a spell point to target objects with your shapeshift.<br>(Note: Undead and constructs do not qualify as objects for the purpose of this talent.) You may not apply Blank Transformation to an object. … |
-
-## `advanced-talents` vs `destruction` (7)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `destruction.txt`
-
-### Calamity (`calamity`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L582) vs `destruction` (`destruction.txt`, L547, exact)
-- **Token match:** recall `0.7458`, precision `0.5116` (59 vs 86 words)
-- **Changed numbers/dice/levels:** `-15th`, `+10th`
-- **On mismatching page only (missing from canonical):** `shape`, `15th cl`, `higher`
-- **On canonical page only (missing from mismatching):** `shape`, `sculpt blast blast shape caster level 10th`, `destructive`
-
-| `advanced-talents` (L582) | `destruction` (L547, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, Explosive Orb, Shape Blast, 15th CL or higher.<br>When creating a destructive blast, you may spend 2 spell points to shape your blast into either a Long-range line, a Medium-range cone, or a Close-radius burst centered within range.<br>^^**Errata:** Anyone in the area of effect may make a Reflex save for half damage.^^ | … **Prerequisites:** Destruction sphere (Explosive Orb (blast shape) or Sculpt Blast (blast shape)), caster level 10th.<br>When creating a destructive blast, you may spend 2 spell points to shape your destructive blast into a vast shape.<br>If you possess Explosive Orb, you may create a close range-radius burst centered within range. … |
-
-### Crystal Cocoon (`crystal-cocoon`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L590) vs `destruction` (`destruction.txt`, L582, exact)
-- **Token match:** recall `0.9643`, precision `0.8372` (112 vs 129 words)
-- **Changed numbers/dice/levels:** `-10th`, `+10th`
-- **On mismatching page only (missing from canonical):** `cl 10th`, `higher`, `hp`
-- **On canonical page only (missing from mismatching):** `including either crystal blast`, `living crystal blast caster level 10th`, `or living crystal blast`
-
-| `advanced-talents` (L590) | `destruction` (L582, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, any two blast type talents in the crystal blast type group, CL 10th or higher.<br>When using the Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … | … **Prerequisites:** Destruction sphere (any two (blast type) talents in the crystal blast type group including either Crystal Blast or Living Crystal Blast), caster level 10th.<br>When using the Crystal Blast or Living Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … |
-
-### Disintegrate (blast type) (`disintegrate`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L596) vs `destruction` (`destruction.txt`, L608, exact)
-- **Token match:** recall `0.9444`, precision `0.951` (144 vs 143 words)
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `make`
-- **On canonical page only (missing from mismatching):** `caster level`, `attempt`, `destructive`
-
-| `advanced-talents` (L596) | `destruction` (L608, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … |
-
-### Energy Cloud (blast shape) (`energy-cloud`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L604) vs `destruction` (`destruction.txt`, L618, exact)
-- **Token match:** recall `0.8943`, precision `0.873` (123 vs 126 words)
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
-- **On canonical page only (missing from mismatching):** `caster level`, `foot`, `feet`
-
-| `advanced-talents` (L604) | `destruction` (L618, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, CL 10th or higher.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction.<br>The cloud covers a 10 ft + 5 ft per 5 CLs radius, is 10 ft + 5 ft per 5 CLs tall, and is stationary unless directed by the caster to move as a move action, which it does at a rate of 20 ft + 5 ft per 2 CLs and persists for 1 minute per CL. | … **Prerequisites:** Destruction sphere, caster level 10th.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction. … |
-
-### Extreme Range (`extreme-range`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L610) vs `destruction` (`destruction.txt`, L655, exact)
-- **Token match:** recall `0.8983`, precision `0.8833` (59 vs 60 words)
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
-- **On canonical page only (missing from mismatching):** `range`, `caster level`, `feet`
-
-| `advanced-talents` (L610) | `destruction` (L655, exact) |
-|---|---|
-| ++++ ##000000\|Extreme Range##<br>**Prerequisites:** Destruction sphere, Extended Range x2, CL 5th or higher.<br>Your destructive blast has a range of 1,000 ft + 100 ft per CL. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. | ++++ Extreme Range<br>**Prerequisites:** Destruction sphere (Extended Range [range] x2), caster level 5th.<br>Your destructive blast has a range of 1,000 feet + 100 feet per caster level. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. |
-
-### Greater Admixture (`greater-admixture`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L616) vs `destruction` (`destruction.txt`, L667, exact)
-- **Token match:** recall `0.9478`, precision `0.8258` (115 vs 132 words)
-- **Changed numbers/dice/levels:** `+two`
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cls`
-- **On canonical page only (missing from mismatching):** `caster level`, `caster levels`, `caster level`
-
-| `advanced-talents` (L616) | `destruction` (L667, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, Admixture, CL 5th or higher.<br>When using the admixture talent, you may spend an additional spell point to add a third blast type talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … | … **Prerequisites:** Destruction sphere (Admixture), caster level 5th.<br>When using the Admixture talent, you may spend an additional spell point to add a third (blast type) talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … |
-
-### Penetrating Blast (`penetrating-blast`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L632) vs `destruction` (`destruction.txt`, L715, exact)
-- **Token match:** recall `0.8095`, precision `0.5667` (42 vs 60 words)
-- **Changed negations:** `+instead`
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `caster level`, `caster level`, `become`
-
-| `advanced-talents` (L632) | `destruction` (L715, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>Your destructive blast ignores energy resistance equal to your CL.<br>You may spend a spell point to increase this effect to twice your CL.<br>Treat Immunity as if it were Resistance 40 for this purpose. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>Your destructive blast ignores energy resistance equal to your caster level.<br>You may spend a spell point to increase this effect to become twice your caster level.<br>If a creature has immunity to your destructive blast’s damage type, treat that immunity as if it were ‘resistance 40’ instead of ‘immunity’ and calculate as normal. |
 
 ## `creation` vs `old-sphere-focused-feats` (7)
 
@@ -9824,75 +9847,6 @@ Mismatching archive file: `telekinesis.txt` — Canonical archive file: `old-sph
 |---|---|
 | ++++ Tactile Illusion (Dual Sphere)<br>**Prerequisites:** Illusion sphere (Illusionary Touch (sensory, touch) x2), Telekinesis sphere (Finesse).<br>**Benefit:** By weaving your illusions together with a hint of telekinetic force you can allow them to exert force more appropriate to their apparent nature. … | ++++ Tactile Illusion<br>**Prerequisites:** Illusion Sphere, Telekinesis Sphere, Illusionary Touch (twice), Finesse<br>**Benefit:** By weaving your illusions together with a hint of telekinetic force you can allow them to exert force more appropriate to their apparent nature. … |
 
-## `tinker-legendary-talents` vs `tinker-talents` (5)
-
-Mismatching archive file: `tinker-legendary-talents.txt` — Canonical archive file: `tinker-talents.txt`
-
-### Arsenal Set (`arsenal-set`)
-
-- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L36) vs `tinker-talents` (`tinker-talents.txt`, L134, equivalent)
-- **Token match:** recall `0`, precision `0` (22 vs 1630 words)
-- **Changed numbers/dice/levels:** `1 -> 50`, `+10`, `+1`, `+one`, `+2`, `++1` (+2 more)
-- **Changed negations:** `+not`, `+only`, `+cannot`, `+no`, `+unless`, `+without` (+1 more)
-- **On mismatching page only (missing from canonical):** `the elemental infuser may select force negative energy and positive ...`
-- **On canonical page only (missing from mismatching):** `you learn to craft combat ready equipment quickly and easily ...`
-
-| `tinker-legendary-talents` (L36) | `tinker-talents` (L134, equivalent) |
-|---|---|
-| * **Arsenal Set (Elemental Infuser)**: The elemental infuser may select force, negative energy, and positive energy.<br>Activating the elemental infuser’s battery use ability requires 1 additional battery. | ++++ Arsenal Set (gizmo)<br>//You learn to craft combat-ready equipment quickly and easily.//<br>**Arsenal Gizmo (gizmo, minor)**: You can craft a gizmo version of any basic ammunition, armor, shield, or weapon (not including alchemical or technological items, siege weapons, or other equipment outside of the setting’s availability subject to GM discretion). … |
-
-### Technological Weapons (`technological-weapons`)
-
-- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L315) vs `tinker-talents` (`tinker-talents.txt`, L848, exact)
-- **Token match:** recall `0.25`, precision `0.0045` (16 vs 883 words)
-- **Changed numbers/dice/levels:** `+one`, `+1d6`, `++1d6`, `+3`, `+1`, `+2d6` (+2 more)
-- **Changed negations:** `instead -> not`, `+unless`, `+no`, `+instead`, `+only`
-- **On mismatching page only (missing from canonical):** `you may craft a turret with`, `instead of its normal damage type`
-- **On canonical page only (missing from mismatching):** `you learn to craft unique technological weapons blaster gizmo you ...`
-
-| `tinker-legendary-talents` (L315) | `tinker-talents` (L848, exact) |
-|---|---|
-| * **Technological Weapons**: You may craft a turret with a blaster damage type, instead of its normal damage type. | ++++ Technological Weapons (gizmo)<br>//You learn to craft unique technological weapons.//<br>**Blaster (gizmo)**: You learn how to craft a blaster gizmo.<br>A blaster gizmo is a weapon whose effects are determined by selecting one blaster damage type and one blaster shape when crafting a blaster; a blaster’s statistics are not modified by the gizmo’s size (or size changes). … |
-
-### Disruption Set (`disruption-set`)
-
-- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L443) vs `tinker-talents` (`tinker-talents.txt`, L285, exact)
-- **Token match:** recall `0.2178`, precision `0.0198` (101 vs 1109 words)
-- **Changed numbers/dice/levels:** `-once`, `-+2`, `+1`, `+once`, `+one`, `+5` (+2 more)
-- **Changed negations:** `+not`, `+instead`, `+cannot`, `+no`, `+only`
-- **On mismatching page only (missing from canonical):** `a hologram projector may be granted a single disruptor effect ...`, `this may affect a creature with the disruptor once per ...`, `disruptor effect if the disruptor effect would require depleting a ...`
-- **On canonical page only (missing from mismatching):** `you learn to craft gizmos which disrupt and interfere with ...`
-
-| `tinker-legendary-talents` (L443) | `tinker-talents` (L285, exact) |
-|---|---|
-| * **Disruption Set**: A hologram projector may be granted a single disruptor effect (as though crafting a normal disruptor gizmo). … | ++++ Disruption Set (gizmo)<br>//You learn to craft gizmos which disrupt and interfere with their targets.//<br>**Disruptor (gizmo)**: A disruptor gizmo is crafted to inflict various effects and status conditions.<br>A disruptor is used as a standard action, making a melee or ranged touch attack (with a range of close) which inflicts the chosen effects on a successful attack. … |
-
-### Mass Interface (`mass-interface`)
-
-- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L575) vs `tinker-talents` (`tinker-talents.txt`, L29, exact)
-- **Token match:** recall `0`, precision `0` (41 vs 382 words)
-- **Changed numbers/dice/levels:** `1 -> 3`, `1 -> +1d4`, `+1`, `+5`, `+one`, `+50`
-- **Changed negations:** `+not`, `+instead`, `+without`, `+cannot`
-- **On mismatching page only (missing from canonical):** `when using a teleporters battery use ability you may deplete ...`
-- **On canonical page only (missing from mismatching):** `as a full round action you may activate any number ...`
-
-| `tinker-legendary-talents` (L575) | `tinker-talents` (L29, exact) |
-|---|---|
-| * **Mass Interface**: When using a teleporter’s battery use ability, you may deplete 1 additional battery to teleport 1 additional creature or object per gizmo level.<br>Each target must be touching you or someone else in the affected group (unless you possess Transmission Mastery). | ++++ Mass Interface<br>As a full-round action, you may activate any number of gizmos within your natural reach so long as each gizmo activated this way has an activation time of a standard action or less (unless otherwise stated, a gizmo may be activated as a move action).<br>In addition, you gain the following benefits based on the corresponding Tinker package: … |
-
-### Transmission Mastery (`transmission-mastery`)
-
-- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L576) vs `tinker-talents` (`tinker-talents.txt`, L885, exact)
-- **Token match:** recall `0.3125`, precision `0.0046` (16 vs 1086 words)
-- **Changed numbers/dice/levels:** `+5`, `+15`, `+half`, `+2`, `+6`, `+10` (+2 more)
-- **Changed negations:** `+not`, `+no`
-- **On mismatching page only (missing from canonical):** `teleporters may target creatures or objects`, `requiring physical contact or adjacency`
-- **On canonical page only (missing from mismatching):** `you learn how to craft a variety of different transmitters ...`
-
-| `tinker-legendary-talents` (L576) | `tinker-talents` (L885, exact) |
-|---|---|
-| * **Transmission Mastery**: Teleporters may target creatures or objects within signal range (rather than requiring physical contact or adjacency). | ++++ Transmission Mastery (gizmo, transmission) [utility]<br>//You learn how to craft a variety of different transmitters and tools that modify existing detectors, transmitters, and signals.//<br>**Computation & Transmission: Remote Install**: You may transfer //routines// into an eligible gizmo within signal range (rather than a gizmo within your natural reach). … |
-
 ## `warp` vs `old-sphere-focused-feats` (5)
 
 Mismatching archive file: `warp.txt` — Canonical archive file: `old-sphere-focused-feats.txt`
@@ -10955,6 +10909,62 @@ Mismatching archive file: `thaumaturge.txt` — Canonical archive file: `old-gen
 |---|---|
 | ++++ Occult Savant<br>**Prerequisites:** Spellcraft 10 ranks, Use Magic Device 10 ranks or any Knowledge skill 10 ranks; occult knowledge class feature.<br>**Benefit:** You may take 10 with any Knowledge, Spellcraft, or Use Magic Device check, regardless of stress or other situations where taking 10 would otherwise be impossible. | ++++* Occult Savant [Core]<br>**Prerequisites:** Occult Knowledge class feature, Spellcraft, Use Magic Device, or any Knowledge skill 10 ranks.<br>**Benefit:** You may take 10 with any Knowledge, Spellcraft, or Use Magic Device check, regardless of stress or other situations where taking 10 would otherwise be impossible. |
 
+## `tinker-legendary-talents` vs `tinker-talents` (4)
+
+Mismatching archive file: `tinker-legendary-talents.txt` — Canonical archive file: `tinker-talents.txt`
+
+### Technological Weapons (`technological-weapons`)
+
+- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L315) vs `tinker-talents` (`tinker-talents.txt`, L848, exact)
+- **Token match:** recall `0.25`, precision `0.0045` (16 vs 883 words)
+- **Changed numbers/dice/levels:** `+one`, `+1d6`, `++1d6`, `+3`, `+1`, `+2d6` (+2 more)
+- **Changed negations:** `instead -> not`, `+unless`, `+no`, `+instead`, `+only`
+- **On mismatching page only (missing from canonical):** `you may craft a turret with`, `instead of its normal damage type`
+- **On canonical page only (missing from mismatching):** `you learn to craft unique technological weapons blaster gizmo you ...`
+
+| `tinker-legendary-talents` (L315) | `tinker-talents` (L848, exact) |
+|---|---|
+| * **Technological Weapons**: You may craft a turret with a blaster damage type, instead of its normal damage type. | ++++ Technological Weapons (gizmo)<br>//You learn to craft unique technological weapons.//<br>**Blaster (gizmo)**: You learn how to craft a blaster gizmo.<br>A blaster gizmo is a weapon whose effects are determined by selecting one blaster damage type and one blaster shape when crafting a blaster; a blaster’s statistics are not modified by the gizmo’s size (or size changes). … |
+
+### Disruption Set (`disruption-set`)
+
+- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L443) vs `tinker-talents` (`tinker-talents.txt`, L285, exact)
+- **Token match:** recall `0.2178`, precision `0.0198` (101 vs 1109 words)
+- **Changed numbers/dice/levels:** `-once`, `-+2`, `+1`, `+once`, `+one`, `+5` (+2 more)
+- **Changed negations:** `+not`, `+instead`, `+cannot`, `+no`, `+only`
+- **On mismatching page only (missing from canonical):** `a hologram projector may be granted a single disruptor effect ...`, `this may affect a creature with the disruptor once per ...`, `disruptor effect if the disruptor effect would require depleting a ...`
+- **On canonical page only (missing from mismatching):** `you learn to craft gizmos which disrupt and interfere with ...`
+
+| `tinker-legendary-talents` (L443) | `tinker-talents` (L285, exact) |
+|---|---|
+| * **Disruption Set**: A hologram projector may be granted a single disruptor effect (as though crafting a normal disruptor gizmo). … | ++++ Disruption Set (gizmo)<br>//You learn to craft gizmos which disrupt and interfere with their targets.//<br>**Disruptor (gizmo)**: A disruptor gizmo is crafted to inflict various effects and status conditions.<br>A disruptor is used as a standard action, making a melee or ranged touch attack (with a range of close) which inflicts the chosen effects on a successful attack. … |
+
+### Mass Interface (`mass-interface`)
+
+- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L575) vs `tinker-talents` (`tinker-talents.txt`, L29, exact)
+- **Token match:** recall `0`, precision `0` (41 vs 382 words)
+- **Changed numbers/dice/levels:** `1 -> 3`, `1 -> +1d4`, `+1`, `+5`, `+one`, `+50`
+- **Changed negations:** `+not`, `+instead`, `+without`, `+cannot`
+- **On mismatching page only (missing from canonical):** `when using a teleporters battery use ability you may deplete ...`
+- **On canonical page only (missing from mismatching):** `as a full round action you may activate any number ...`
+
+| `tinker-legendary-talents` (L575) | `tinker-talents` (L29, exact) |
+|---|---|
+| * **Mass Interface**: When using a teleporter’s battery use ability, you may deplete 1 additional battery to teleport 1 additional creature or object per gizmo level.<br>Each target must be touching you or someone else in the affected group (unless you possess Transmission Mastery). | ++++ Mass Interface<br>As a full-round action, you may activate any number of gizmos within your natural reach so long as each gizmo activated this way has an activation time of a standard action or less (unless otherwise stated, a gizmo may be activated as a move action).<br>In addition, you gain the following benefits based on the corresponding Tinker package: … |
+
+### Transmission Mastery (`transmission-mastery`)
+
+- **Pages:** `tinker-legendary-talents` (`tinker-legendary-talents.txt`, L576) vs `tinker-talents` (`tinker-talents.txt`, L885, exact)
+- **Token match:** recall `0.3125`, precision `0.0046` (16 vs 1086 words)
+- **Changed numbers/dice/levels:** `+5`, `+15`, `+half`, `+2`, `+6`, `+10` (+2 more)
+- **Changed negations:** `+not`, `+no`
+- **On mismatching page only (missing from canonical):** `teleporters may target creatures or objects`, `requiring physical contact or adjacency`
+- **On canonical page only (missing from mismatching):** `you learn how to craft a variety of different transmitters ...`
+
+| `tinker-legendary-talents` (L576) | `tinker-talents` (L885, exact) |
+|---|---|
+| * **Transmission Mastery**: Teleporters may target creatures or objects within signal range (rather than requiring physical contact or adjacency). | ++++ Transmission Mastery (gizmo, transmission) [utility]<br>//You learn how to craft a variety of different transmitters and tools that modify existing detectors, transmitters, and signals.//<br>**Computation & Transmission: Remote Install**: You may transfer //routines// into an eligible gizmo within signal range (rather than a gizmo within your natural reach). … |
+
 ## `warp` vs `old-advanced-talents` (4)
 
 Mismatching archive file: `warp.txt` — Canonical archive file: `old-advanced-talents.txt`
@@ -11336,6 +11346,45 @@ Mismatching archive file: `drawback-feats.txt` — Canonical archive file: `old-
 | `drawback-feats` (L387) | `old-drawback-feats` (L104, exact) |
 |---|---|
 | … **Prerequisites:** Enhancement sphere; Focus Casting drawback or Galvanized drawback.<br>**Benefit:** Whenever you enhance your focus or a weapon you are wielding with Galvanized Casting, you may choose to have the effect continue without concentration without spending a spell point.<br>This feat only applies to the spell point spent to relinquish concentration. … | … **Prerequisites:** Focus Casting, access to the Enhancement sphere.<br>**Benefits:** Whenever you enhance your focus, you may choose to have the effect continue without concentration without spending a spell point.<br>This feat only applies to the spell point spent to relinquish concentration. … |
+
+## `dual-sphere-feats` vs `alteration` (3)
+
+Mismatching archive file: `dual-sphere-feats.txt` — Canonical archive file: `alteration.txt`
+
+### Deep Cover (`deep-cover`)
+
+- **Pages:** `dual-sphere-feats` (`dual-sphere-feats.txt`, L94) vs `alteration` (`alteration.txt`, L973, exact)
+- **Token match:** recall `0.4211`, precision `0.5063` (95 vs 79 words)
+- **Changed numbers/dice/levels:** `-20`
+- **Changed negations:** `+no`
+- **On mismatching page only (missing from canonical):** `illusionary disguise`, `and become able to assume the guise`, `a specific individual creature your total bonus to disguise checks ...`
+- **On canonical page only (missing from mismatching):** `this use`, `and lasts`, `long as the shapeshift does requiring no additional spell point`
+
+| `dual-sphere-feats` (L94) | `alteration` (L973, exact) |
+|---|---|
+| … **Prerequisites:** Alteration sphere, Illusion sphere, Illusionary Disguise.<br>**Benefit:** In place of an Alteration trait you may apply the effects of your illusionary disguise to your form and become able to assume the guise of a specific individual creature. … | … **Prerequisites:** Alteration sphere, Illusion sphere.<br>**Benefit:** In place of an Alteration trait you may apply the effects of your illusionary disguise to your form.<br>This use of illusionary disguise no longer allows for a Will save to negate upon interaction, and lasts as long as the shapeshift does, requiring no additional spell points or concentration to maintain. … |
+
+### Spirit Form (`spirit-form`)
+
+- **Pages:** `dual-sphere-feats` (`dual-sphere-feats.txt`, L296) vs `alteration` (`alteration.txt`, L1084, exact)
+- **Token match:** recall `0.9792`, precision `0.7015` (48 vs 67 words)
+- **On mismatching page only (missing from canonical):** `talent`
+- **On canonical page only (missing from mismatching):** `any spirit talent`, `non instantaneous`, `ability you must spend spell point as normal if required ...`
+
+| `dual-sphere-feats` (L296) | `alteration` (L1084, exact) |
+|---|---|
+| … **Prerequisites:** Alteration sphere, Nature sphere.<br>**Benefit:** When you use shapeshift on a creature, you may also imbue the target with a (spirit) talent.<br>When you apply a (spirit) talent to a target in this way, it counts against the number of traits you may grant with your shapeshift. | … **Prerequisites:** Alteration sphere, Nature sphere (any (spirit) talent).<br>**Benefit:** When you use shapeshift on a creature, you may also imbue the target with a non-instantaneous spirit ability. … |
+
+### Wound Manipulator (`wound-manipulator`)
+
+- **Pages:** `dual-sphere-feats` (`dual-sphere-feats.txt`, L385) vs `alteration` (`alteration.txt`, L1156, exact)
+- **Token match:** recall `0.8125`, precision `0.9123` (64 vs 57 words)
+- **On mismatching page only (missing from canonical):** `if you possess`, `greater healing talent they regain`, `time you taken that`
+- **On canonical page only (missing from mismatching):** `target regains`, `cure`, `you possess`
+
+| `dual-sphere-feats` (L385) | `alteration` (L1156, exact) |
+|---|---|
+| … If you possess the Greater Healing talent, they regain an additional hit point per Hit Die for each time you taken that talent.<br>This healing is not positive energy.<br>[[include sop-template]] | … The target regains an additional hit point per Hit Die for each (cure) talent you possess.<br>This healing is not positive energy. |
 
 ## `dual-sphere-feats` vs `creation` (3)
 
@@ -11951,6 +12000,41 @@ Mismatching archive file: `surreal-feats.txt` — Canonical archive file: `old-f
 |---|---|
 | +++ Shadowstuff Armament (Surreal)<br>**Benefit:** As a move action or a free action with the expenditure of a shadow point, you may create and instantaneously equip a non-magical version of a weapon, piece of ammunition, light armor, or light shield you are proficient with out of stable shadowstuff. … | ++++* Shadowstuff Armament (Combat) (Surreal)<br>**Benefit:** You may, as a free action, spend a shadow point to create and instantaneously equip any weapon, piece of ammunition, light armor, or light shield you are proficient with out of stable shadowstuff.<br>This object dissipates one round after you are no longer in contact with it or if you use this feat a second time. … |
 
+## `telekinesis` vs `dual-sphere-feats` (3)
+
+Mismatching archive file: `telekinesis.txt` — Canonical archive file: `dual-sphere-feats.txt`
+
+### Beam Propulsion (`beam-propulsion`)
+
+- **Pages:** `telekinesis` (`telekinesis.txt`, L392) vs `dual-sphere-feats` (`dual-sphere-feats.txt`, L51, exact)
+- **Token match:** recall `0.8298`, precision `n/a` (94 vs 85 words)
+- **On mismatching page only (missing from canonical):** `if using area glow`, `can lift multiple objects if you also possess divided mind ...`, `this`
+
+| `telekinesis` (L392) | `dual-sphere-feats` (L51, exact) |
+|---|---|
+| … If using Area Glow, you can lift multiple objects if you also possess Divided Mind.<br>You may concentrate to maintain the bright light of this glow and your telekinesis with a single action. | … You may also concentrate to maintain concentration on the bright light of your glow and your telekinesis with a single action, though this increases the action needed to maintain concentration by one step (usually from a standard action to a full-round action). |
+
+### Forceful Creation (`forceful-creation`)
+
+- **Pages:** `telekinesis` (`telekinesis.txt`, L432) vs `dual-sphere-feats` (`dual-sphere-feats.txt`, L158, exact)
+- **Token match:** recall `0.9605`, precision `n/a` (76 vs 91 words)
+- **Changed numbers/dice/levels:** `+1`
+- **On mismatching page only (missing from canonical):** `spend`, `object`, `a`
+
+| `telekinesis` (L432) | `dual-sphere-feats` (L158, exact) |
+|---|---|
+| … **Benefit:** When you create an object, you may initiate and maintain the Sustained Force or Bludgeon telekinesis abilities as part of creating the object, so long as the object is within the normal limitations of those abilities. … | … **Benefit:** When you create an object, as long as you maintain concentration you may initiate and maintain the sustained force or bludgeon Telekinesis abilities as part of creating the object, so long as the object is within the normal limitations of those abilities. … |
+
+### Poltergeist's Malice (`poltergeists-malice`)
+
+- **Pages:** `telekinesis` (`telekinesis.txt`, L464) vs `dual-sphere-feats` (`dual-sphere-feats.txt`, L258, exact)
+- **Token match:** recall `0.9348`, precision `n/a` (46 vs 44 words)
+- **On mismatching page only (missing from canonical):** `poltergeist ghost strike`
+
+| `telekinesis` (L464) | `dual-sphere-feats` (L258, exact) |
+|---|---|
+| ++++ Poltergeist’s Malice (Dual Sphere)<br>Every mistake your foes make brings them closer to your service.<br>**Prerequisites:** Death sphere (Poltergeist (ghost strike)), Telekinesis sphere (Telekinetic Maneuver).<br>**Benefit:** You gain a bonus on CMB checks equal to your Poltergeist penalty when making Telekinetic Maneuver attempts against creatures suffering from your Poltergeist effect. | ++++ Poltergeist’s Malice (dual sphere)<br>Every mistake your foes make brings them closer to your service.<br>**Prerequisites:** Death sphere, Telekinesis sphere, Poltergeist, Telekinetic Maneuver.<br>**Benefit:** You gain a bonus on CMB checks equal to your Poltergeist penalty when making Telekinetic Maneuver attempts against creatures suffering from your Poltergeist effect. |
+
 ## `telekinesis` vs `old-protokinesis-feats` (3)
 
 Mismatching archive file: `telekinesis.txt` — Canonical archive file: `old-protokinesis-feats.txt`
@@ -12344,6 +12428,33 @@ Mismatching archive file: `conniving-bastard.txt` — Canonical archive file: `o
 |---|---|
 | +++ Mental Advantage<br>At 5th level, whenever an enemy fails a Will save versus one of the conniving bastard’s sphere abilities, it becomes unable to perceive him effectively for a short time. It may still attack, but is unable to defend itself effectively. Until the end of his next turn, that enemy is denied its Dexterity bonus against his attacks.<br>This replaces mental potency. | **Mental Advantage:** At 5th level, whenever an enemy fails a Will save versus one of your sphere abilities, they become unable to perceive you effectively for a short time. They may still attack, but are unable to defend themselves effectively. Until the end of your next turn, that enemy is denied their Dexterity bonus against your attacks.<br>This replaces mental potency. |
 
+## `counterspell-feats` vs `old-counterspell-feats` (2)
+
+Mismatching archive file: `counterspell-feats.txt` — Canonical archive file: `old-counterspell-feats.txt`
+
+### Magician's Trade (`magicians-trade`)
+
+- **Pages:** `counterspell-feats` (`counterspell-feats.txt`, L142) vs `old-counterspell-feats` (`old-counterspell-feats.txt`, L60, exact)
+- **Token match:** recall `0.8923`, precision `0.9355` (65 vs 62 words)
+- **Changed negations:** `-not`
+- **On mismatching page only (missing from canonical):** `counterspell`, `that are not maintained through concentration`
+- **On canonical page only (missing from mismatching):** `counterspell access to the`
+
+| `counterspell-feats` (L142) | `old-counterspell-feats` (L60, exact) |
+|---|---|
+| +++ Magician’s Trade (Counterspell)<br>**Prerequisites:** Enhancement sphere, Counterspell.<br>**Benefit:** Whenever you use Counterspell, you may end an enhancement affecting yourself to increase the number of magical effects you may end with Counterspell by one. … | ++++* Magician’s Trade<br>**Prerequisites:** Counterspell, access to the Enhancement sphere.<br>**Benefit:** Whenever you use Counterspell, you may end an enhancement affecting yourself to increase the number of magical effects you may end with Counterspell by one. … |
+
+### Spellthief (`spellthief`)
+
+- **Pages:** `counterspell-feats` (`counterspell-feats.txt`, L173) vs `old-counterspell-feats` (`old-counterspell-feats.txt`, L69, exact)
+- **Token match:** recall `0.9811`, precision `0.8966` (53 vs 58 words)
+- **On mismatching page only (missing from canonical):** `prerequisite`
+- **On canonical page only (missing from mismatching):** `prerequisites access to the enhancement sphere`
+
+| `counterspell-feats` (L173) | `old-counterspell-feats` (L69, exact) |
+|---|---|
+| +++ Spellthief (Counterspell)<br>**Prerequisite:** Counterspell.<br>**Benefit:** Whenever you successfully counterspell an effect that targets a creature or object, you may instead choose to reassign the effect’s targets. … | ++++* Spellthief<br>**Prerequisites:** Access to the Enhancement sphere, Counterspell.<br>**Benefit:** Whenever you successfully counterspell an effect that targets a creature or object, you may instead choose to reassign the effect’s targets. … |
+
 ## `counterspell-feats` vs `old-technomancy` (2)
 
 Mismatching archive file: `counterspell-feats.txt` — Canonical archive file: `old-technomancy.txt`
@@ -12449,34 +12560,6 @@ Mismatching archive file: `drawback-feats.txt` — Canonical archive file: `old-
 | `drawback-feats` (L695) | `old-proxy-feats` (L80, exact) |
 |---|---|
 | +++ Suffer By Proxy (Drawback, Proxy)<br>**Prerequisites:** Enhancement sphere, Draining Casting drawback, Circle Casting, Spell Proxy.<br>**Benefit:** Whenever you use a sphere ability, you may choose to have a creature under the effects of Create Proxy suffer the nonlethal damage for you.<br>The creature must be within the range of one of your Proxy feats, and must not be immune to nonlethal damage. … | ++++* Suffer By Proxy (Drawback)<br>**Prerequisites:** Draining Casting, Spell Proxy.<br>**Benefit:** Whenever you use a sphere ability, you may choose to have a creature under the effects of Create Proxy suffer the nonlethal damage for you.<br>The creature must be within the range of one of your Proxy feats, and must not be immune to nonlethal damage. … |
-
-## `dual-sphere-feats` vs `alteration` (2)
-
-Mismatching archive file: `dual-sphere-feats.txt` — Canonical archive file: `alteration.txt`
-
-### Deep Cover (`deep-cover`)
-
-- **Pages:** `dual-sphere-feats` (`dual-sphere-feats.txt`, L94) vs `alteration` (`alteration.txt`, L973, exact)
-- **Token match:** recall `0.4211`, precision `0.5063` (95 vs 79 words)
-- **Changed numbers/dice/levels:** `-20`
-- **Changed negations:** `+no`
-- **On mismatching page only (missing from canonical):** `illusionary disguise`, `and become able to assume the guise`, `a specific individual creature your total bonus to disguise checks ...`
-- **On canonical page only (missing from mismatching):** `this use`, `and lasts`, `long as the shapeshift does requiring no additional spell point`
-
-| `dual-sphere-feats` (L94) | `alteration` (L973, exact) |
-|---|---|
-| … **Prerequisites:** Alteration sphere, Illusion sphere, Illusionary Disguise.<br>**Benefit:** In place of an Alteration trait you may apply the effects of your illusionary disguise to your form and become able to assume the guise of a specific individual creature. … | … **Prerequisites:** Alteration sphere, Illusion sphere.<br>**Benefit:** In place of an Alteration trait you may apply the effects of your illusionary disguise to your form.<br>This use of illusionary disguise no longer allows for a Will save to negate upon interaction, and lasts as long as the shapeshift does, requiring no additional spell points or concentration to maintain. … |
-
-### Wound Manipulator (`wound-manipulator`)
-
-- **Pages:** `dual-sphere-feats` (`dual-sphere-feats.txt`, L385) vs `alteration` (`alteration.txt`, L1156, exact)
-- **Token match:** recall `0.8125`, precision `0.9123` (64 vs 57 words)
-- **On mismatching page only (missing from canonical):** `if you possess`, `greater healing talent they regain`, `time you taken that`
-- **On canonical page only (missing from mismatching):** `target regains`, `cure`, `you possess`
-
-| `dual-sphere-feats` (L385) | `alteration` (L1156, exact) |
-|---|---|
-| … If you possess the Greater Healing talent, they regain an additional hit point per Hit Die for each time you taken that talent.<br>This healing is not positive energy.<br>[[include sop-template]] | … The target regains an additional hit point per Hit Die for each (cure) talent you possess.<br>This healing is not positive energy. |
 
 ## `dual-sphere-feats` vs `conjuration` (2)
 
@@ -13325,30 +13408,6 @@ Mismatching archive file: `telekinesis.txt` — Canonical archive file: `casting
 |---|---|
 | … When you lift an object with your telekinesis and move it into your square or drop an item you are holding, you may place it in a passive orbit around you.<br>An object in orbit drifts slowly around you, moving with you when you move as if you carried it, and does not require concentration to remain in orbit, though it does nothing except drift passively. … | … You must choose Orbit as the bonus talent gained from this drawback.<br>You may only use telekinesis to place objects in, remove them from, or use objects contained within your orbit.<br>**Incompatible:** Directional Control, Flight, Gravity, Passive Telekinesis |
 
-## `telekinesis` vs `dual-sphere-feats` (2)
-
-Mismatching archive file: `telekinesis.txt` — Canonical archive file: `dual-sphere-feats.txt`
-
-### Beam Propulsion (`beam-propulsion`)
-
-- **Pages:** `telekinesis` (`telekinesis.txt`, L392) vs `dual-sphere-feats` (`dual-sphere-feats.txt`, L51, exact)
-- **Token match:** recall `0.8298`, precision `n/a` (94 vs 85 words)
-- **On mismatching page only (missing from canonical):** `if using area glow`, `can lift multiple objects if you also possess divided mind ...`, `this`
-
-| `telekinesis` (L392) | `dual-sphere-feats` (L51, exact) |
-|---|---|
-| … If using Area Glow, you can lift multiple objects if you also possess Divided Mind.<br>You may concentrate to maintain the bright light of this glow and your telekinesis with a single action. | … You may also concentrate to maintain concentration on the bright light of your glow and your telekinesis with a single action, though this increases the action needed to maintain concentration by one step (usually from a standard action to a full-round action). |
-
-### Poltergeist's Malice (`poltergeists-malice`)
-
-- **Pages:** `telekinesis` (`telekinesis.txt`, L464) vs `dual-sphere-feats` (`dual-sphere-feats.txt`, L258, exact)
-- **Token match:** recall `0.9348`, precision `n/a` (46 vs 44 words)
-- **On mismatching page only (missing from canonical):** `poltergeist ghost strike`
-
-| `telekinesis` (L464) | `dual-sphere-feats` (L258, exact) |
-|---|---|
-| ++++ Poltergeist’s Malice (Dual Sphere)<br>Every mistake your foes make brings them closer to your service.<br>**Prerequisites:** Death sphere (Poltergeist (ghost strike)), Telekinesis sphere (Telekinetic Maneuver).<br>**Benefit:** You gain a bonus on CMB checks equal to your Poltergeist penalty when making Telekinetic Maneuver attempts against creatures suffering from your Poltergeist effect. | ++++ Poltergeist’s Malice (dual sphere)<br>Every mistake your foes make brings them closer to your service.<br>**Prerequisites:** Death sphere, Telekinesis sphere, Poltergeist, Telekinetic Maneuver.<br>**Benefit:** You gain a bonus on CMB checks equal to your Poltergeist penalty when making Telekinetic Maneuver attempts against creatures suffering from your Poltergeist effect. |
-
 ## `thaumaturge` vs `old-sphere-focused-feats` (2)
 
 Mismatching archive file: `thaumaturge.txt` — Canonical archive file: `old-sphere-focused-feats.txt`
@@ -13797,22 +13856,6 @@ Mismatching archive file: `counterspell-feats.txt` — Canonical archive file: `
 | `counterspell-feats` (L70) | `old-combat-feats` (L45, exact) |
 |---|---|
 | +++ Counterspelling Strike (Combat, Counterspell)<br>**Prerequisites:** Counterspell, casting class feature, magic skill bonus +5. … | ++++* Counterspelling Strike (Combat) [Abj.<br>HB]<br>**Prerequisites:** Counterspell.<br>**Benefit:** Whenever you strike a target with a weapon attack, you may spend a spell point as an immediate action to attempt to dispel an existing magical effect on the target using your Counterspell ability, or multiple effects with your Improved or Greater Counterspell ability. |
-
-## `counterspell-feats` vs `old-counterspell-feats` (1)
-
-Mismatching archive file: `counterspell-feats.txt` — Canonical archive file: `old-counterspell-feats.txt`
-
-### Magician's Trade (`magicians-trade`)
-
-- **Pages:** `counterspell-feats` (`counterspell-feats.txt`, L142) vs `old-counterspell-feats` (`old-counterspell-feats.txt`, L60, exact)
-- **Token match:** recall `0.8923`, precision `0.9355` (65 vs 62 words)
-- **Changed negations:** `-not`
-- **On mismatching page only (missing from canonical):** `counterspell`, `that are not maintained through concentration`
-- **On canonical page only (missing from mismatching):** `counterspell access to the`
-
-| `counterspell-feats` (L142) | `old-counterspell-feats` (L60, exact) |
-|---|---|
-| +++ Magician’s Trade (Counterspell)<br>**Prerequisites:** Enhancement sphere, Counterspell.<br>**Benefit:** Whenever you use Counterspell, you may end an enhancement affecting yourself to increase the number of magical effects you may end with Counterspell by one. … | ++++* Magician’s Trade<br>**Prerequisites:** Counterspell, access to the Enhancement sphere.<br>**Benefit:** Whenever you use Counterspell, you may end an enhancement affecting yourself to increase the number of magical effects you may end with Counterspell by one. … |
 
 ## `death` vs `old-advanced-talents` (1)
 

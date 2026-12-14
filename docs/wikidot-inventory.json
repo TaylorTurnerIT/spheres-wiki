@@ -17,7 +17,7 @@
     "audited_pages_total": 1050,
     "out_of_scope_sibling_prescan_total": 1104,
     "repo_content_files_total": 17634,
-    "audit_method": "Deterministic reconciliation of all 2,154 archived Wikidot pages and 28,116 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check."
+    "audit_method": "Deterministic reconciliation of all 2,154 archived Wikidot pages and 28,114 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check."
   },
   "summary": {
     "pages_by_status": {
@@ -235,10 +235,10 @@
         "ported": 7
       }
     },
-    "items_total": 28116,
+    "items_total": 28114,
     "items_by_status": {
       "missing": 1,
-      "out-of-scope": 516,
+      "out-of-scope": 514,
       "partial": 30,
       "ported": 27568,
       "unverified": 1
@@ -250,7 +250,7 @@
         "ported": 2618
       },
       "guile": {
-        "out-of-scope": 47,
+        "out-of-scope": 46,
         "partial": 2,
         "ported": 2756
       },
@@ -269,7 +269,7 @@
       },
       "power": {
         "missing": 1,
-        "out-of-scope": 33,
+        "out-of-scope": 32,
         "partial": 24,
         "ported": 14469,
         "unverified": 1
@@ -280,7 +280,7 @@
         "ported": 446
       },
       "archetype": {
-        "out-of-scope": 5,
+        "out-of-scope": 3,
         "ported": 587
       },
       "archetype-feature": {
@@ -11587,7 +11587,7 @@
           "source_book": "Inventors Handbook 2",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "out-of-scope"
+          "excluded_status": "ported"
         },
         {
           "name": "Doctor (Scholar)",
@@ -197401,8 +197401,8 @@
           "kind": "archetype",
           "section": "Archetype",
           "source_book": "Worlds of Power",
-          "status": "out-of-scope",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/worlds-of-power/power/archetypes/shaman.md"
         },
         {
           "name": "Casting Ability Modifier",
@@ -197430,15 +197430,6 @@
           "source_book": "Worlds of Power",
           "status": "ported",
           "repo_path": "src/content/worlds-of-power/power/archetype-features/shaman/shaman-summon-spirit.md"
-        },
-        {
-          "id": "shaman",
-          "name": "Shaman",
-          "kind": "archetype",
-          "section": "Discovered",
-          "status": "ported",
-          "repo_path": "src/content/worlds-of-power/power/archetypes/shaman.md",
-          "discovered": true
         }
       ],
       "shard": "10_power_class_archetypes",
@@ -205658,7 +205649,7 @@
           "source_book": "The High Magic Handbook",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "out-of-scope"
+          "excluded_status": "ported"
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -222588,8 +222579,8 @@
           "kind": "archetype",
           "section": "Overview",
           "source_book": "Diamond Spheres: Harmony & Discord",
-          "status": "out-of-scope",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/archetypes/tactician.md"
         },
         {
           "name": "Studious",
@@ -222635,15 +222626,6 @@
           "source_book": "Diamond Spheres: Harmony & Discord",
           "status": "ported",
           "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/archetype-features/tactician/tactician-battlefield-savant.md"
-        },
-        {
-          "id": "tactician",
-          "name": "Tactician",
-          "kind": "archetype",
-          "section": "Discovered",
-          "status": "ported",
-          "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/archetypes/tactician.md",
-          "discovered": true
         }
       ],
       "shard": "14_pf1e_archetypes_guile_champions",
@@ -261549,7 +261531,7 @@
           "source_book": "Wild Magic",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "out-of-scope"
+          "excluded_status": "ported"
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -266006,8 +265988,7 @@
       "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
-        "src/content/spheres-of-power/power/articles/about-advanced-magic.md",
-        "src/content/wild-magic/power/articles/wild-magic.md"
+        "src/content/spheres-of-power/power/articles/about-advanced-magic.md"
       ],
       "notes": "Reconciled against src/content/: 7/7 extracted item(s) ported (0 missing).",
       "items": [
@@ -296223,7 +296204,7 @@
           "section": "Old Fate",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "out-of-scope"
+          "excluded_status": "missing"
         }
       ],
       "in_flight_paths": []
