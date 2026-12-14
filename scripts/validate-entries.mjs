@@ -58,6 +58,26 @@ function resolveArchiveDir(explicitDir) {
   return null;
 }
 
+const NON_WIKIDOT_EDITORIAL_ARTICLES = new Set([
+  "about.md",
+  "legal.md",
+  "privacy.md",
+  "community-resources.md",
+]);
+
+function isMultiEntryRepoPath(repoPath) {
+  if (/\/articles\//.test(repoPath)) return true;
+  if (/\/(?:classes|archetypes)\/[^/]+\.md$/.test(repoPath)) return true;
+  const sphereMatch = repoPath.match(/\/spheres\/([^/]+)\/([^/]+)\.md$/);
+  return Boolean(sphereMatch && sphereMatch[1] === sphereMatch[2]);
+}
+
+function isNonWikidotLiveFile(rel) {
+  if (rel.includes("/tags/") || rel.includes("/pf1e/classes/")) return true;
+  if (!rel.includes("/articles/")) return false;
+  return NON_WIKIDOT_EDITORIAL_ARTICLES.has(path.posix.basename(rel));
+}
+
 function recordPageUsage(page, distinctItems, sharedFiles) {
   const perPageCounts = new Map();
   for (const item of page.items ?? []) {
@@ -84,25 +104,51 @@ function analyzeFileUsage(pages) {
     recordPageUsage(page, distinctItems, sharedFiles);
   }
   for (const [repoPath, names] of distinctItems) {
-    if (names.size > 1) sharedFiles.add(repoPath);
+    if (names.size > 1 && isMultiEntryRepoPath(repoPath)) {
+      sharedFiles.add(repoPath);
+    }
   }
   return { referencedPaths: new Set(distinctItems.keys()), sharedFiles };
 }
 
 function countUnreferencedLiveFiles(referencedPaths, repoRoot = REPO_ROOT) {
   const contentDir = path.join(repoRoot, "src/content");
-  if (!fs.existsSync(contentDir)) return { liveTotal: 0, unreferenced: 0 };
+  if (!fs.existsSync(contentDir)) {
+    return {
+      liveTotal: 0,
+      unreferenced: 0,
+      nonWikidotTotal: 0,
+      wikidotTotal: 0,
+      wikidotUnreferenced: 0,
+    };
+  }
   const allMd = getMarkdownFilesRecursively(contentDir);
   let liveTotal = 0;
   let unreferenced = 0;
+  let nonWikidotTotal = 0;
+  let wikidotTotal = 0;
+  let wikidotUnreferenced = 0;
   for (const fullPath of allMd) {
     const rel = path.relative(repoRoot, fullPath).replaceAll(path.sep, "/");
     const sys = rel.split("/")[3] ?? "";
     if (STAGED_SYSTEMS.has(sys)) continue;
     liveTotal++;
-    if (!referencedPaths.has(rel)) unreferenced++;
+    const isRef = referencedPaths.has(rel);
+    if (!isRef) unreferenced++;
+    if (isNonWikidotLiveFile(rel)) {
+      nonWikidotTotal++;
+    } else {
+      wikidotTotal++;
+      if (!isRef) wikidotUnreferenced++;
+    }
   }
-  return { liveTotal, unreferenced };
+  return {
+    liveTotal,
+    unreferenced,
+    nonWikidotTotal,
+    wikidotTotal,
+    wikidotUnreferenced,
+  };
 }
 
 function createEntryReader(rootDir) {
@@ -406,7 +452,7 @@ export function renderValidationReport({ results, pagesChecked, coverage }) {
     `- **Validated without rule-altering defects (\`exact\` + \`equivalent\` + \`minor-drift\`):** **${validated}** of **${total}** (${pct(validated)}).`,
     `- **Original Wikidot self-conflicts (\`exactOnPage\` set):** **${conflicts.mismatch}** \`mismatch\` and **${conflicts.minorDrift}** \`minor-drift\` entries already match another Wikidot archive page \`exact\`/\`equivalent\`. Those entries reflect conflicting text between two pages on the original Wikidot site.`,
     `- **True repo/converter drift (excluding original-wiki self-conflicts):** **${repoDriftMismatches}** \`mismatch\` (${pct(repoDriftMismatches)}) and **${repoDriftMinor}** \`minor-drift\` (${pct(repoDriftMinor)}).`,
-    `- **Coverage boundary:** \`docs/wikidot-inventory.json\` maps **${coverage.liveTotal - coverage.unreferenced}** of **${coverage.liveTotal}** live Markdown files in \`src/content/\`. The remaining **${coverage.unreferenced}** live files (mostly Original Spheres of Power \`old-*.txt\` counterparts, tag definitions, and multi-edition siblings) are not indexed in \`docs/wikidot-inventory.json\` and remain outside this per-item proof file.`,
+    `- **Coverage boundary:** \`docs/wikidot-inventory.json\` maps **${coverage.wikidotTotal - coverage.wikidotUnreferenced}** of **${coverage.wikidotTotal}** Wikidot-sourced live Markdown files (**${coverage.liveTotal}** total live files in \`src/content/\`, including **${coverage.nonWikidotTotal}** non-Wikidot files: \`*/tags/*.md\`, \`*/pf1e/classes/*.md\`, and the 4 site editorial articles). The remaining **${coverage.wikidotUnreferenced}** unindexed Wikidot-sourced live files (mostly Original Spheres of Power \`old-*.txt\` counterparts and multi-edition siblings) remain outside this per-item proof file.`,
     "",
     "## Mismatch Breakdown by Cause",
     "",
