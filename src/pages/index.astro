@@ -16,23 +16,13 @@ import {
   HOME_WIKI_BOX,
 } from '@/lib/homeDirectory';
 import '@/styles/home-directory.css';
-import { getImage } from 'astro:assets';
-import heroBg from '@/assets/hero-bg.webp';
-import heroBgNight from '@/assets/hero-bg-dark-night.webp';
-
-const HERO_LQIP_NIGHT = "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoYAAkAPxFysFAsJqSisAgBgCIJYwCdAC0HgQgAAP7u2OXsYnwhxkJuq6waeTNJBM3Vbh5QsQKAAA==";
+import HomeHeroArt from '@/components/HomeHeroArt.astro';
+import heroLandscapeMask from '@/assets/hero/hero-landscape-shaded-sculpted.webp';
 import {
   CORE_BOOK_SLUGS,
   coreBooksOf,
   latestReleases,
 } from '@/lib/bookCuration';
-
-// Keep the original artwork and full-resolution framing; compress its transfer.
-const [heroLight, heroNight] = await Promise.all(
-  [heroBg, heroBgNight].map(src =>
-    getImage({ src, width: src.width, format: 'webp', quality: 75 })
-  )
-);
 
 const { sphereMap, classMap, articleMap, bookMetaMap } = await resolveEntries();
 
@@ -69,21 +59,14 @@ const wikiSubtitle = latestChange
   <link
     rel="preload"
     as="image"
-    href={heroLight.src}
+    href={heroLandscapeMask.src}
     type="image/webp"
     fetchpriority="high"
     slot="head"
   />
-  {/* The Dark Night hero loads on demand: preloading both busts the homepage
-      LCP budget (LHCI ≤3000ms). The LQIP underlay + theme-matched
-      background-color cover the fetch gap, then the cache makes
-      theme switches instant. */}
 
-
-  <div
-    class="hero-section"
-    style={`--hero-light: url('${heroLight.src}'); --hero-light-lqip: url('data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASo8ABYAPu1urVCppqQjrBqoATAdiWUAyF2L6yLajDaJqblDdjlNuQYOKASAAP7xzJf/+wb5T+h72E9biHiDKFi4Fu7VO4Q2GTNQGDDP0E6PEuhDlWZo7G0gkni2T44DOHESCi23diWXh7evF6IxVyovB6/FjBCYkE49sFI+GuZ3GzMLEkqQz9z8xUZ7huGvhxbRV5zdrWR4AZqnFOuE13uhlwwAAA=='); --hero-night: url('${heroNight.src}'); --hero-night-lqip: url('${HERO_LQIP_NIGHT}');`}
-  >
+  <div class="hero-section">
+    <HomeHeroArt maskSrc={heroLandscapeMask.src} />
     <h1 class="hero-title">Spheres Wiki</h1>
     <div class="hero-search-wrap" id="hero-search">
       <div class="hero-search-bar" id="hero-search-combobox">
@@ -195,46 +178,20 @@ const wikiSubtitle = latestChange
   .hero-section {
     position: relative;
     z-index: 30;
-    padding: 7.5rem 1rem 4.5rem;
+    padding: clamp(6rem, 11vw, 8.25rem) 1rem clamp(2.75rem, 5vw, 4.5rem);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     margin-bottom: 2rem;
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
+    background-color: var(--clr-bg);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
   }
 
-  /* Default: a vignette built from the theme tokens, so Botanical Folio and
-     light custom palettes blend into their own canvas. */
-  .hero-section {
-    background-color: var(--clr-bg);
-    background-image:
-      radial-gradient(ellipse 70% 100% at 50% 0%, var(--clr-surface), transparent 78%),
-      radial-gradient(ellipse 90% 70% at 50% 115%, color-mix(in srgb, var(--clr-brand) 10%, transparent), transparent 70%);
-  }
-  /* Dark themes: a faint brand-tinted lamp glow over a raised center. */
-  :global(:root[data-polarity="dark"]) .hero-section {
-    background-image:
-      radial-gradient(ellipse 60% 85% at 50% 0%, color-mix(in srgb, var(--clr-brand) 11%, transparent), transparent 72%),
-      radial-gradient(ellipse 75% 90% at 50% 50%, var(--clr-surface), transparent 75%);
-  }
-  /* Painted art for the themes it was drawn for. Same 1672×624 geometry + cover, so no layout shift when the theme (or image load
-     state) changes. URLs come from inline --hero-* vars. */
-  :global(:root:not([data-theme])) .hero-section,
-  :global(:root[data-theme="light"]) .hero-section,
-  :global(:root[data-theme="light-vellum"]) .hero-section {
-    background-color: #f5f1e4;
-    background-image: var(--hero-light), var(--hero-light-lqip);
-  }
-  :global(:root[data-theme="dark-night"]) .hero-section {
-    background-image: var(--hero-night), var(--hero-night-lqip);
-  }
-
   .hero-title {
+    position: relative;
+    z-index: 2;
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 6vw, 3.5rem);
     font-weight: 700;
@@ -242,6 +199,11 @@ const wikiSubtitle = latestChange
     letter-spacing: 0.04em;
     line-height: 1.15;
     margin: 0 0 1.75rem;
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--clr-surface) 82%, transparent);
+  }
+
+  :global(:root[data-polarity="dark"]) .hero-title {
+    text-shadow: 0 1px 14px color-mix(in srgb, var(--clr-bg) 88%, transparent);
   }
 
   .hero-search-wrap {
@@ -331,7 +293,11 @@ const wikiSubtitle = latestChange
 
   @media (max-width: 768px) {
     .hero-section {
-      padding: 5rem 0.5rem 2.5rem;
+      padding: 4.85rem 0.5rem 1.85rem;
+    }
+
+    .hero-title {
+      margin-bottom: 1.15rem;
     }
 
     .hero-search-bar {
