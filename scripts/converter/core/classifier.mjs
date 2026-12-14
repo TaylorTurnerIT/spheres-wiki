@@ -782,15 +782,16 @@ export function classifyArchivePage({
   lexicon,
   contentDir,
 } = {}) {
+  const text = String(rawText ?? "");
   const cleanSlug = String(slug ?? "")
     .replace(/\.txt$/i, "")
     .toLowerCase();
   const activeLexicon = lexicon ?? loadBookLexicon(contentDir);
-  const { title, parent } = parseArchiveHeader(rawText);
+  const { title, parent } = parseArchiveHeader(text);
   const normParent = parent.toLowerCase();
-  const includes = extractIncludes(rawText);
+  const includes = extractIncludes(text);
 
-  if (isMetaPage(cleanSlug, normParent, rawText)) {
+  if (isMetaPage(cleanSlug, normParent, text)) {
     return {
       category: "meta",
       system: null,
@@ -800,9 +801,7 @@ export function classifyArchivePage({
       signals: ["meta-page"],
     };
   }
-  if (
-    isOutOfScopePage(cleanSlug, normParent, rawText, includes, activeLexicon)
-  ) {
+  if (isOutOfScopePage(cleanSlug, normParent, text, includes, activeLexicon)) {
     return {
       category: "out-of-scope",
       system: null,
@@ -816,7 +815,7 @@ export function classifyArchivePage({
     cleanSlug,
     title,
     normParent,
-    rawText,
+    rawText: text,
     includes,
     lexicon: activeLexicon,
   });

@@ -147,6 +147,47 @@ describe("converter/core/pipeline — validation & write gating", () => {
         { write: true, contentDir: tmpDir },
       );
       expect(badId.errors.some((e) => e.includes("V59 violation"))).toBe(true);
+
+      const badEdition = runConversionPipeline(
+        [
+          {
+            relPath: "spheres-of-power/power/articles/test-page.md",
+            frontmatter: {
+              id: "test-page",
+              name: "Test Page",
+              edition: "gleam-of-eternity",
+              tags: [],
+            },
+            body: "Clean prose.",
+          },
+          {
+            relPath: "spheres-of-might/might/articles/test-might.md",
+            frontmatter: {
+              id: "test-might",
+              name: "Test Might",
+              edition: "ultimate",
+              tags: [],
+            },
+            body: "Clean prose.",
+          },
+        ],
+        { write: true, contentDir: tmpDir },
+      );
+      expect(badEdition.ok).toBe(false);
+      expect(
+        badEdition.errors.some((e) =>
+          e.includes("Invalid frontmatter.edition"),
+        ),
+      ).toBe(true);
+      expect(
+        badEdition.errors.some((e) =>
+          e.includes("only valid on power entries"),
+        ),
+      ).toBe(true);
+
+      expect(classifyArchivePage({ slug: "empty-safe" }).category).toBe(
+        "article",
+      );
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

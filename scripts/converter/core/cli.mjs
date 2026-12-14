@@ -63,8 +63,10 @@ function listArchiveSlugs(archiveDir) {
 function parseDiffLine(line) {
   const parts = line.split("\t");
   const status = parts[0] ?? "";
-  const filePath = parts.at(-1) ?? "";
-  if (status.startsWith("D") || !filePath.endsWith(".txt")) return null;
+  const filePath = (parts.at(-1) ?? "").replaceAll("\\", "/");
+  if (status.startsWith("D") || !/^pages\/[^/]+\.txt$/.test(filePath)) {
+    return null;
+  }
   return path.basename(filePath, ".txt");
 }
 

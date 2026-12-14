@@ -119,6 +119,21 @@ function validateEntryId(id, relPath, errors) {
   }
 }
 
+const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
+
+function validateEditionField(edition, relPath, errors) {
+  if (edition === undefined) return;
+  const segments = relPath.split("/");
+  const systemDir = segments.length >= 3 ? segments[1] : null;
+  if (!VALID_POWER_EDITIONS.has(edition)) {
+    errors.push(`[${relPath}] Invalid frontmatter.edition "${edition}"`);
+  } else if (systemDir !== "power") {
+    errors.push(
+      `[${relPath}] frontmatter.edition "${edition}" is only valid on power entries`,
+    );
+  }
+}
+
 function validateFrontmatter(item, errors) {
   const { relPath, frontmatter } = item;
   if (!frontmatter || typeof frontmatter !== "object") {
@@ -131,6 +146,7 @@ function validateFrontmatter(item, errors) {
     );
   }
   validateEntryId(frontmatter.id, relPath, errors);
+  validateEditionField(frontmatter.edition, relPath, errors);
   if (typeof frontmatter.name !== "string" || !frontmatter.name.trim()) {
     errors.push(`[${relPath}] Missing or empty frontmatter.name`);
   }

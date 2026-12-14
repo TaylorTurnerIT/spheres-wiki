@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -89,6 +90,46 @@ describe("converter/core/cli", () => {
       expect(stats?.sysMatch).toBe(1);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("ignores nested pages/pages/*.txt files during --since diff discovery", () => {
+    const tmpRepo = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-since-"));
+    const pagesDir = path.join(tmpRepo, "pages");
+    const nestedDir = path.join(pagesDir, "pages");
+    const git = (args: string[]) =>
+      execFileSync("git", ["-C", tmpRepo, ...args], {
+        encoding: "utf8",
+        stdio: "pipe",
+      });
+    try {
+      fs.mkdirSync(nestedDir, { recursive: true });
+      git(["init"]);
+      git(["config", "user.email", "test@example.com"]);
+      git(["config", "user.name", "Test"]);
+      fs.writeFileSync(
+        path.join(pagesDir, "base.txt"),
+        "title:Base\n+ Intro\nBase.\n[[include sop-template]]\n",
+      );
+      git(["add", "."]);
+      git(["commit", "-m", "initial"]);
+
+      fs.writeFileSync(
+        path.join(pagesDir, "added-rule.txt"),
+        "title:Added Rule\n+ Intro\nTop-level prose.\n[[include sop-template]]\n",
+      );
+      fs.writeFileSync(
+        path.join(nestedDir, "only-nested.txt"),
+        "title:Nested\n+ Intro\nIgnored nested duplicate.\n",
+      );
+      git(["add", "."]);
+      git(["commit", "-m", "add top and nested"]);
+
+      expect(
+        runCli(["--since", "HEAD~1", "--archive-dir", pagesDir, "--dry-run"]),
+      ).toBe(0);
+    } finally {
+      fs.rmSync(tmpRepo, { recursive: true, force: true });
     }
   });
 });
