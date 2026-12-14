@@ -30,7 +30,7 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
-  history.replaceState({}, "", "/spheres-wiki/feats/");
+  history.replaceState({}, "", "/feats/");
   window.requestIdleCallback = vi.fn((cb) => {
     idleCallback = cb;
     return 1;
@@ -1029,7 +1029,7 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
   });
 
   it("parses legacy #pages-power-rules hash when search is empty and formats headings without noun duplication", async () => {
-    history.replaceState({}, "", "/spheres-wiki/pages/#pages-power-rules");
+    history.replaceState({}, "", "/pages/#pages-power-rules");
     document.body.innerHTML = `
       <div data-browse-root="pages" data-hash-mode="pages">
         <h1 id="pages-heading" data-browse-noun="Pages">Browse All Pages</h1>

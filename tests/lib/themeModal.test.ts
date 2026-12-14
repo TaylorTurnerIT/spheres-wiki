@@ -14,7 +14,7 @@ import {
 } from "../../src/lib/themeModalClient";
 import { saveCustomTheme } from "../../src/lib/themeRuntime";
 
-const BUILDER_HREF = "/spheres-wiki/preferences/#theme-builder";
+const BUILDER_HREF = "/preferences/#theme-builder";
 
 let prefersDark = false;
 const schemeListeners: (() => void)[] = [];

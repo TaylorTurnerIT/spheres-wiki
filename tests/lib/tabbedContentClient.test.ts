@@ -23,7 +23,7 @@ function deferred<T>() {
 describe("tabbedContentClient (#42)", () => {
   beforeEach(() => {
     teardownTabbedContent();
-    history.replaceState({}, "", "/spheres-wiki/power/casting-traditions/");
+    history.replaceState({}, "", "/power/casting-traditions/");
     document.body.innerHTML = `
       <aside id="article-sidebar"><nav class="article-toc" data-toc="initial"></nav></aside>
       <div class="article-content">
@@ -41,11 +41,11 @@ describe("tabbedContentClient (#42)", () => {
             <div class="tab-panel" role="tabpanel" hidden data-tab-panel="drawbacks">
               <template data-toc-template="drawbacks"><nav class="article-toc" data-toc="drawbacks"></nav></template>
               <span id="drawback-anchor" data-deferred-anchor-id="drawback-anchor" data-deferred-anchor-tab="drawbacks" hidden></span>
-              <template data-tab-content-src="/spheres-wiki/power/casting-traditions/tabs/drawbacks/"></template>
+              <template data-tab-content-src="/power/casting-traditions/tabs/drawbacks/"></template>
             </div>
             <div class="tab-panel" role="tabpanel" hidden data-tab-panel="boons">
               <template data-toc-template="boons"><nav class="article-toc" data-toc="boons"></nav></template>
-              <template data-tab-content-src="/spheres-wiki/power/casting-traditions/tabs/boons/"></template>
+              <template data-tab-content-src="/power/casting-traditions/tabs/boons/"></template>
             </div>
           </div>
         </div>

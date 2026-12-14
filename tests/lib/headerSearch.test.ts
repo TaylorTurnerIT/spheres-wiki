@@ -94,25 +94,28 @@ describe("Header Search Client", () => {
     );
     expect(getSphereSubtitle("Unknown")).toBe("Sphere");
 
-    vi.stubEnv("BASE_URL", "/spheres-wiki/");
-    expect(detectEntryType(undefined, "/spheres-wiki/might/athletics/")).toBe(
-      "sphere",
-    );
+    vi.stubEnv("BASE_URL", "/");
+    expect(detectEntryType(undefined, "/might/athletics/")).toBe("sphere");
+    expect(detectEntryType(undefined, "/might/athletics/leap/")).toBe("talent");
+    expect(detectEntryType(undefined, "/power/classes/shifter/")).toBe("class");
     expect(
-      detectEntryType(undefined, "/spheres-wiki/might/athletics/leap/"),
-    ).toBe("talent");
-    expect(
-      detectEntryType(undefined, "/spheres-wiki/power/classes/shifter/"),
-    ).toBe("class");
-    expect(
-      detectEntryType(
-        undefined,
-        "/spheres-wiki/power/classes/shifter/apex-shifter/",
-      ),
+      detectEntryType(undefined, "/power/classes/shifter/apex-shifter/"),
     ).toBe("archetype");
     expect(
       formatSubtitle({
-        url: "/spheres-wiki/guile/bluster/quick-quip/",
+        url: "/guile/bluster/quick-quip/",
+        title: "Quick Quip",
+        type: "talent",
+      }),
+    ).toBe("Bluster · talent");
+
+    vi.stubEnv("BASE_URL", "/preview/");
+    expect(detectEntryType(undefined, "/preview/might/athletics/")).toBe(
+      "sphere",
+    );
+    expect(
+      formatSubtitle({
+        url: "/preview/guile/bluster/quick-quip/",
         title: "Quick Quip",
         type: "talent",
       }),
@@ -242,7 +245,7 @@ describe("Header Search Client", () => {
       0,
       {
         alteration:
-          '<img data-sphere-image src="/spheres-wiki/_astro/alteration.webp" width="180" height="180" loading="lazy" alt="">',
+          '<img data-sphere-image src="/_astro/alteration.webp" width="180" height="180" loading="lazy" alt="">',
       },
     );
 
@@ -261,7 +264,7 @@ describe("Header Search Client", () => {
     expect(html).toContain("Shifter");
     expect(html).toContain("Class · Alteration specialist");
     expect(html).toContain('src="/img/shifter.png"');
-    expect(html).toContain('src="/spheres-wiki/_astro/alteration.webp"');
+    expect(html).toContain('src="/_astro/alteration.webp"');
     expect(html).not.toContain("#si-alteration");
     expect(html).toContain("↑ ↓ navigate");
     expect(html).toContain("↵ open");

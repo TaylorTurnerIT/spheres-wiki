@@ -866,7 +866,7 @@ describe("spherePageClient interactions", () => {
   beforeEach(() => {
     localStorage.clear();
     delete document.documentElement.dataset.sphereCardView;
-    window.history.replaceState(null, "", "/spheres-wiki/power/alteration/");
+    window.history.replaceState(null, "", "/power/alteration/");
     mountSphereFixture();
   });
 
@@ -975,11 +975,7 @@ describe("spherePageClient interactions", () => {
     // Overriding saved compact preference via ?view=full expands all cards and keeps ?view=full
     teardownSpherePage();
     mountSphereFixture();
-    window.history.replaceState(
-      null,
-      "",
-      "/spheres-wiki/power/alteration/?view=full",
-    );
+    window.history.replaceState(null, "", "/power/alteration/?view=full");
     initializeSpherePage();
     const reloadedCatalog = document.querySelector<HTMLElement>(
       "[data-sphere-catalog]",
