@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { parseArticlePage } from "../parsers/article.mjs";
+import { parseClassPage } from "../parsers/class.mjs";
 import { parseSpherePage } from "../parsers/sphere.mjs";
 import { classifyArchivePage } from "./classifier.mjs";
 import { loadBookLexicon } from "./lexicon.mjs";
@@ -43,6 +44,8 @@ const INVENTORY_CATEGORY_MAP = new Map([
 
 const CATEGORY_PARSERS = {
   article: parseArticlePage,
+  class: parseClassPage,
+  "prestige-class": parseClassPage,
   sphere: parseSpherePage,
 };
 
@@ -293,7 +296,9 @@ function resolveCategoryParser(slug, cls, state) {
     }
     return null;
   }
-  const parser = CATEGORY_PARSERS[cls.category];
+  const parser = Object.hasOwn(CATEGORY_PARSERS, cls.category)
+    ? CATEGORY_PARSERS[cls.category]
+    : null;
   if (!parser) {
     state.pageStats.pending++;
     if (state.totalSlugs <= 5) {
