@@ -26,7 +26,14 @@ import {
   pageTextGaps,
 } from "./lib/inventory-context.mjs";
 import { markOtherEditions } from "./lib/inventory-editions.mjs";
+import { parseSourcePage } from "./lib/inventory-evidence.mjs";
+import { seedMissingOldPages } from "./lib/inventory-old-pages.mjs";
 import { renderGapSections } from "./lib/inventory-report.mjs";
+import {
+  discoverMissingPageItems,
+  extractTabSlices,
+  populatePageSiblings,
+} from "./lib/inventory-siblings.mjs";
 import { slugifyArchiveId } from "./lib/wikidot-archive.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -397,7 +404,9 @@ function buildContentRecord(relFromContent, fm, body, filePath) {
     bookSlug,
     type,
     id,
+    name: fm.name ? String(fm.name) : id,
     nameSlug: fm.name ? slugifyArchiveId(fm.name) : id,
+    isPrestige: Boolean(fm.isPrestige),
     system: resolveRecordSystem(inferred.system, fm.system, bookSlug),
     ...ownership,
     headings,
@@ -518,14 +527,27 @@ function matchesFeatCategory(rec, page) {
   );
 }
 
+function matchesArchetypeVariant(archetypeId, owners) {
+  if (!archetypeId) return false;
+  return owners.some(
+    (o) =>
+      archetypeId === `${o}-alternate-class-features` ||
+      archetypeId === `${o}-gleam-of-eternity`,
+  );
+}
+
 function hasExplicitOwnership(rec, page) {
-  if (rec.className === page.slug || rec.archetypeId === page.slug) return true;
-  if (EXACT_OWNED_TYPES.has(rec.type) && rec.id === page.slug) return true;
+  const owners = ownerSlugs(page.slug);
+  if (owners.includes(rec.className) || owners.includes(rec.archetypeId)) {
+    return true;
+  }
+  if (matchesArchetypeVariant(rec.archetypeId, owners)) return true;
+  if (EXACT_OWNED_TYPES.has(rec.type) && owners.includes(rec.id)) return true;
   if (matchesFeatCategory(rec, page)) return true;
   return (
     PARENT_SCOPED_CATEGORIES.has(page.category) &&
     PARENT_OWNED_TYPES.has(rec.type) &&
-    rec.id.startsWith(`${page.slug}-`)
+    owners.some((o) => rec.id.startsWith(`${o}-`))
   );
 }
 
@@ -619,8 +641,18 @@ function matchesParentOwnedRecord(rec, page, item) {
     return matchesNonClassParentOwned(rec, page, item);
   }
   const owner = rec.archetypeId ?? rec.className;
-  if (owner) return ownerSlugs(page.slug).includes(owner);
-  return rec.id.startsWith(`${page.slug}-`);
+  const owners = ownerSlugs(page.slug);
+  if (owner) {
+    return (
+      owners.includes(owner) ||
+      owners.some(
+        (o) =>
+          owner === `${o}-alternate-class-features` ||
+          owner === `${o}-gleam-of-eternity`,
+      )
+    );
+  }
+  return owners.some((o) => rec.id.startsWith(`${o}-`));
 }
 
 function matchesParentContext(rec, page, item = null) {
@@ -756,21 +788,31 @@ function buildItemIdCandidates(page, item) {
   const baseId = stripAbilityTypeSuffix(id);
   const noImproved = id.replace(/-improved-/g, "-");
   const baseNoImproved = baseId.replace(/-improved-/g, "-");
+  const baseSlug = page.slug.replace(/^(?:old|polished)-/, "");
   const list = [];
   if (PARENT_SCOPED_CATEGORIES.has(page.category)) {
     list.push(
       `${page.slug}-${id}`,
       `${page.slug}-${baseId}`,
+      `${baseSlug}-${id}`,
+      `${baseSlug}-${baseId}`,
       noImproved,
       baseNoImproved,
       id,
       baseId,
     );
   } else {
-    list.push(`${id}-${page.slug}`, `${baseId}-${page.slug}`, id, baseId);
+    list.push(
+      `${id}-${page.slug}`,
+      `${baseId}-${page.slug}`,
+      `${id}-${baseSlug}`,
+      `${baseId}-${baseSlug}`,
+      id,
+      baseId,
+    );
   }
-  if (page.category === "feats" && id.endsWith(`-${page.slug}`)) {
-    list.push(id.slice(0, -(page.slug.length + 1)));
+  if (page.category === "feats" && id.endsWith(`-${baseSlug}`)) {
+    list.push(id.slice(0, -(baseSlug.length + 1)));
   }
   return [...new Set(list)];
 }
@@ -818,6 +860,49 @@ function collectIdRecords(
     }
   }
   return pool;
+}
+
+function collectAllItemMatches(page, item, index) {
+  const idCandidates = buildItemIdCandidates(page, item);
+  const nameCandidates = buildItemNameCandidates(page, item);
+  const types = resolveSearchTypes(page, item);
+  const matches = [];
+  for (const type of types) {
+    matches.push(
+      ...collectIdRecords(
+        type,
+        idCandidates,
+        nameCandidates,
+        page,
+        index,
+        item,
+      ),
+    );
+    for (const cand of nameCandidates) {
+      matches.push(...(index.byTypeName.get(`${type}:${cand}`) ?? []));
+    }
+  }
+  return matches;
+}
+
+function recordFitScore(rec, page, item) {
+  let score = itemTokenOverlapScore(rec, item);
+  if (page.category === "feats") {
+    const expectedCat = expectedFeatCategory(page);
+    if (rec.category === page.slug || rec.category === expectedCat) score += 10;
+  }
+  return score;
+}
+
+function isRootPageItem(page, item) {
+  const baseSlug = page.slug.replace(/^(?:old|polished)-/, "");
+  if (item.id === page.slug || item.id === baseSlug) return true;
+  if (item.kind === page.category && (page.items ?? [])[0] === item)
+    return true;
+  if (!EXACT_OWNED_TYPES.has(item.kind) && item.kind !== "prestige-class") {
+    return false;
+  }
+  return slugifyArchiveId(item.name ?? item.id) === baseSlug;
 }
 
 function findByTypes(
@@ -1125,8 +1210,10 @@ function collectSlugPaths(slug, page, index, paths) {
     index.classesById,
     index.archetypesById,
   ];
+  const isOld = page.slug.startsWith("old-");
   for (const map of maps) {
     for (const rec of map.get(slug) ?? []) {
+      if (isOld && rec.bookSlug === "ultimate-spheres-of-power") continue;
       if (matchesSystemContext(rec, page)) paths.add(rec.relRepo);
     }
   }
@@ -1157,9 +1244,11 @@ function findPageLevelMatches(page, index) {
   }
 
   const paths = new Set();
+  const baseSlug = page.slug.replace(/^(?:old|polished)-/, "");
   const candidates = [
-    page.slug,
+    ...ownerSlugs(page.slug),
     ...(ARTICLE_SLUG_ALIASES.get(page.slug) ?? []),
+    ...(ARTICLE_SLUG_ALIASES.get(baseSlug) ?? []),
   ];
   for (const cand of candidates) collectSlugPaths(cand, page, index, paths);
   return [...paths].sort((a, b) => comparePageMatchPaths(a, b, page.slug));
@@ -1329,8 +1418,11 @@ function reconcileSingleItem(page, item, index) {
  * item that evidence took from a name match returns to that match.
  */
 function resetEvidence(page) {
-  for (const item of page.items ?? []) {
+  page.items = (page.items ?? []).filter((item) => !item.discovered);
+  for (const item of page.items) {
     delete item.unmatched_paragraphs;
+    delete item.sibling_paths;
+    delete item.tab;
     if (item.matched_path) {
       item.status = "ported";
       item.repo_path = item.matched_path;
@@ -1347,6 +1439,9 @@ function resetEvidence(page) {
 function addItemPaths(page, paths) {
   for (const item of page.items ?? []) {
     if (item.repo_path) paths.add(item.repo_path);
+    for (const sib of item.sibling_paths ?? []) {
+      if (sib.repo_path) paths.add(sib.repo_path);
+    }
   }
 }
 
@@ -1376,8 +1471,77 @@ function closeEmptyContainerItems(page) {
   }
 }
 
-function reconcilePageItems(page, index, context) {
-  if (context) resetEvidence(page);
+function buildSiblingHelpers() {
+  return {
+    collectItemMatches: collectAllItemMatches,
+    findPageMatches: findPageLevelMatches,
+    isRootItem: isRootPageItem,
+    isValidRecord: isValidInheritedRecord,
+    scoreRecord: recordFitScore,
+    canonicalSphereSlug,
+    matchesFeatCategory,
+    editionRank: editionRankForSlug,
+  };
+}
+
+function getCompanionFlags(page, pageSlugs) {
+  const base = page.slug.replace(/^old-/, "");
+  return {
+    hasOldCompanion:
+      !page.slug.startsWith("old-") && pageSlugs.has(`old-${base}`),
+    hasCanonicalCompanion: page.slug.startsWith("old-") && pageSlugs.has(base),
+  };
+}
+
+function readPageSourceForReconcile(page, context) {
+  if (!context || !page.file)
+    return { parsedSource: null, tabSlices: new Map() };
+  try {
+    const raw = context.readSource(page.file);
+    return {
+      parsedSource: parseSourcePage(raw),
+      tabSlices: extractTabSlices(raw),
+    };
+  } catch {
+    return { parsedSource: null, tabSlices: new Map() };
+  }
+}
+
+function resetPageItemsForRun(page, context) {
+  if (context) {
+    resetEvidence(page);
+    return;
+  }
+  for (const item of page.items ?? []) delete item.sibling_paths;
+}
+
+function applySiblingsAndDiscovery(
+  page,
+  index,
+  context,
+  pageSlugs,
+  collectedPaths,
+) {
+  const { parsedSource, tabSlices } = readPageSourceForReconcile(page, context);
+  const companionFlags = getCompanionFlags(page, pageSlugs);
+  const helpers = buildSiblingHelpers();
+  populatePageSiblings(page, index, tabSlices, companionFlags, helpers);
+  if (!parsedSource) return;
+  const discovered = discoverMissingPageItems(
+    { ...page, repo_paths: [...collectedPaths] },
+    index,
+    parsedSource,
+    tabSlices,
+    companionFlags,
+    helpers,
+  );
+  if (discovered.length === 0) return;
+  page.items ??= [];
+  page.items.push(...discovered);
+}
+
+function reconcilePageItems(page, index, context, pageSlugs) {
+  resetPageItemsForRun(page, context);
   closeEmptyContainerItems(page);
   const collectedPaths = new Set(
     (page.repo_paths ?? []).filter((p) =>
@@ -1385,17 +1549,14 @@ function reconcilePageItems(page, index, context) {
     ),
   );
   for (const p of findPageLevelMatches(page, index)) collectedPaths.add(p);
-
-  for (const item of page.items ?? []) {
-    reconcileSingleItem(page, item, index);
-  }
+  for (const item of page.items ?? []) reconcileSingleItem(page, item, index);
   if (context) {
     settleEvidence(page, collectedPaths, context);
     checkNameMatches(page, context);
     markOtherEditions(page.items, pageEditionGaps(page, context));
   }
+  applySiblingsAndDiscovery(page, index, context, pageSlugs, collectedPaths);
   addItemPaths(page, collectedPaths);
-
   return [...collectedPaths].sort((a, b) =>
     comparePageMatchPaths(a, b, page.slug),
   );
@@ -1842,13 +2003,15 @@ export function renderInventoryMarkdown(inv) {
   ].join("\n");
 }
 
-function buildUpdatedMeta(prevMeta, totalFiles) {
+function buildUpdatedMeta(prevMeta, totalFiles, pages, summary) {
   return {
     ...prevMeta,
     generated_at: "2026-12-12T00:00:00Z",
     repo_branch: "parity/inventory-audit",
     repo_base_commit: "4c23775df",
     repo_base_ref: "origin/main",
+    archive_pages_total: pages.length,
+    audited_pages_total: sumValues(summary.audited_pages_by_status),
     repo_content_files_total: totalFiles,
     merged_prs_included: [
       ...new Set([
@@ -1859,8 +2022,7 @@ function buildUpdatedMeta(prevMeta, totalFiles) {
         "Phase 3: Deprecated Pilot Sphere, all 22 live Example Build articles, /pages/ Example Builds grouping, and live src/content/ inventory refresh",
       ]),
     ],
-    audit_method:
-      "Deterministic reconciliation of all 1,864 archived Wikidot pages and 20,067 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then a dropped-paragraph check.",
+    audit_method: `Deterministic reconciliation of all ${formatNum(pages.length)} archived Wikidot pages and ${formatNum(summary.items_total)} extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check.`,
   };
 }
 
@@ -1983,6 +2145,13 @@ export function reconcileInventoryData(
     requireArchive,
   );
   const inv = structuredClone(prevInventory);
+  if (context) {
+    seedMissingOldPages(inv, index, context.archiveDir, {
+      isRootItem: isRootPageItem,
+      resolveCandidate: resolveItemPath,
+    });
+  }
+  const pageSlugs = new Set(inv.pages.map((p) => p.slug));
 
   for (const page of inv.pages) {
     fixSourceTitles(page);
@@ -1991,7 +2160,7 @@ export function reconcileInventoryData(
       continue;
     }
     const prevStatus = page.status;
-    const repoPaths = reconcilePageItems(page, index, context);
+    const repoPaths = reconcilePageItems(page, index, context, pageSlugs);
     page.repo_paths = repoPaths;
     closeExcludedItems(page, (item) =>
       POINTER_ITEMS.has(`${page.slug}:${item.id}`),
@@ -2010,7 +2179,12 @@ export function reconcileInventoryData(
     inv.actionable_queues,
     inv.pages,
   );
-  inv.meta = buildUpdatedMeta(inv.meta, index.totalFiles);
+  inv.meta = buildUpdatedMeta(
+    inv.meta,
+    index.totalFiles,
+    inv.pages,
+    inv.summary,
+  );
 
   return inv;
 }
