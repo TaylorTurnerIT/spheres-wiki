@@ -28,12 +28,34 @@ const ARCHIVE_DIR =
   "/Users/taylor/Projects/spheresofpower-wikidot-archive/pages";
 const hasArchive = fs.existsSync(ARCHIVE_DIR);
 
+type ConverterParserInput = {
+  slug?: string;
+  rawText?: string;
+  classification?: {
+    category?: string;
+    system?: string | null;
+    edition?: string | null;
+    defaultBook?: string | null;
+    parentClass?: string;
+  };
+  lexicon?: ReturnType<typeof loadBookLexicon>;
+  contentDir?: string;
+  linkResolver?: ((target: string) => string | null) | null;
+};
+
 const PARSERS: Record<
   string,
-  (opts: Record<string, unknown>) => {
+  (opts?: ConverterParserInput) => {
     items: Array<{
       relPath: string;
-      frontmatter: { id: string; name: string; [key: string]: unknown };
+      frontmatter: {
+        id: string;
+        name: string;
+        edition?: string;
+        system?: string;
+        tags?: string[];
+        [key: string]: unknown;
+      };
       body: string;
       sourceBlock?: string;
     }>;

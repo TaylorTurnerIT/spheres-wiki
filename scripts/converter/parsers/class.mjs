@@ -2170,7 +2170,7 @@ function parseEditionTabbedClass(tabInfo, baseOpts) {
 /**
  * Parse a Wikidot class or prestige-class page into planned class,
  * class-feature, class-trait, and FCB article Markdown items.
- * @param {{ slug?: string, rawText?: string, classification?: { category?: string, system?: string | null, edition?: string | null, defaultBook?: string | null }, lexicon?: ReturnType<typeof loadBookLexicon>, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
+ * @param {{ slug?: string, rawText?: string, classification?: { category?: string, system?: string | null, edition?: string | null, defaultBook?: string | null }, lexicon?: import("../core/lexicon.mjs").BookLexicon, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
  * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock: string }>, skippedTabs: Array<{ title: string, includeTarget: string | null }>, quarantined: Array<Record<string, unknown>> }}
  */
 export function parseClassPage(input = {}) {
