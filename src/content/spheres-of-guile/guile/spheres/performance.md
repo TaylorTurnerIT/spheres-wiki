@@ -2,6 +2,7 @@
 id: "performance"
 name: "Performance"
 icon: "performance"
+description: "Operatives of the Performance sphere draw the eye and inspire hope and emotion through creative and musical endeavors."
 tags: []
 sectionDefinitions:
   - label: "Talents"

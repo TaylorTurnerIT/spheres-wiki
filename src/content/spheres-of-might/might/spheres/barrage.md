@@ -2,6 +2,7 @@
 id: "barrage"
 name: "Barrage"
 icon: "barrage"
+description: "Barrage practitioners specialize in using ranged weapons to make fast shots, even in the thick of melee."
 tags: []
 sectionDefinitions:
   - label: "Talents"

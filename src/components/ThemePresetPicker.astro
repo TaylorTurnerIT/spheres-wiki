@@ -8,6 +8,7 @@ const columns = [
   { title: "Light", themes: LIGHT_THEMES },
   { title: "Dark", themes: DARK_THEMES },
 ];
+const totalPresets = LIGHT_THEMES.length + DARK_THEMES.length;
 ---
 <div class="theme-picker" role="radiogroup" aria-labelledby="pref-theme-label">
   <label class="theme-card">
@@ -27,26 +28,35 @@ const columns = [
       <span class="theme-card-desc">Your saved Theme Builder palette.</span>
     </span>
   </label>
-  <div class="theme-columns">
-    {columns.map((column) => (
-      <div class="theme-column" data-theme-column={column.title.toLowerCase()}>
-        <h3 class="theme-column-title">{column.title}</h3>
-        {column.themes.map((theme) => (
-          <label class="theme-card">
-            <input type="radio" name="pref-theme" value={theme.id} />
-            <Fragment set:html={themeSwatchHtml(theme.tokens)} />
-            <span class="theme-card-copy">
-              <span class="theme-card-name">
-                {theme.label}
-                {theme.isDefault && <span class="theme-card-badge">Default</span>}
-              </span>
-              <span class="theme-card-desc">{theme.description}</span>
-            </span>
-          </label>
+  <details class="theme-presets-disclosure" data-theme-presets-disclosure>
+    <summary class="theme-presets-summary">
+      <span class="theme-presets-chevron" aria-hidden="true">▸</span>
+      <span class="theme-presets-title">Browse all {totalPresets} color presets</span>
+      <span class="theme-presets-active" data-pref-active-preset></span>
+    </summary>
+    <div class="theme-presets-body">
+      <div class="theme-columns">
+        {columns.map((column) => (
+          <div class="theme-column" data-theme-column={column.title.toLowerCase()}>
+            <h3 class="theme-column-title">{column.title}</h3>
+            {column.themes.map((theme) => (
+              <label class="theme-card">
+                <input type="radio" name="pref-theme" value={theme.id} />
+                <Fragment set:html={themeSwatchHtml(theme.tokens)} />
+                <span class="theme-card-copy">
+                  <span class="theme-card-name">
+                    {theme.label}
+                    {theme.isDefault && <span class="theme-card-badge">Default</span>}
+                  </span>
+                  <span class="theme-card-desc">{theme.description}</span>
+                </span>
+              </label>
+            ))}
+          </div>
         ))}
       </div>
-    ))}
-  </div>
+    </div>
+  </details>
 </div>
 
 <style>
@@ -54,5 +64,83 @@ const columns = [
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
+  }
+
+  .theme-presets-disclosure {
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    background: var(--clr-surface);
+  }
+
+  .theme-presets-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    min-height: 40px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .theme-presets-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .theme-presets-summary:hover .theme-presets-title,
+  .theme-presets-summary:hover .theme-presets-chevron {
+    color: var(--clr-active);
+  }
+
+  .theme-presets-chevron {
+    display: inline-block;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    transition: transform 0.15s ease, color 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .theme-presets-disclosure[open] > .theme-presets-summary .theme-presets-chevron {
+    transform: rotate(90deg);
+  }
+
+  .theme-presets-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--clr-text);
+  }
+
+  .theme-presets-active {
+    margin-left: auto;
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    padding: 2px 8px;
+    border: 1px solid var(--clr-border);
+    border-radius: 999px;
+    background: var(--clr-bg);
+  }
+
+  .theme-presets-active:empty {
+    display: none;
+  }
+
+  .theme-presets-body {
+    padding: var(--sp-3);
+    border-top: 1px solid var(--clr-border);
+    background: var(--clr-bg);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  @media (max-width: 768px) {
+    .theme-presets-summary {
+      min-height: 44px;
+      flex-wrap: wrap;
+    }
   }
 </style>

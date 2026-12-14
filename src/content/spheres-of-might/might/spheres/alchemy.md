@@ -2,6 +2,7 @@
 id: "alchemy"
 name: "Alchemy"
 icon: "alchemy"
+description: "Training in the Alchemy sphere teaches you how to combine volatile chemicals into formulae and poisons."
 tags: []
 sectionDefinitions:
   - label: "Talents"

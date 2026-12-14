@@ -55,3 +55,11 @@ const { latestBooks, coreBooks, showHeader = true } = Astro.props;
     )}
   </div>
 </div>
+
+<style>
+  /* Keep the 2-card Latest Releases row at 2 columns across all container widths
+     so it never stretches across 3- or 6-column tracks below 1080px. */
+  .home-store .home-store-row {
+    --home-store-cols: 2;
+  }
+</style>

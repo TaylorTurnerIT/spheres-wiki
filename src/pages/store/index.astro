@@ -11,6 +11,7 @@ import {
   groupByPublisher,
   isStoreBook,
   latestReleases,
+  publisherSlug,
 } from '@/lib/bookCuration';
 import { url } from '@/lib/url';
 import type { BookMeta } from '@/lib/types';
@@ -47,6 +48,17 @@ const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
   <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Store" }]} />
 
   <h1 class="page-title">Store</h1>
+  <p class="page-subtitle">Official and third-party Spheres sourcebooks referenced across the wiki. DriveThruRPG links include an affiliate code that helps support the site at no extra cost to you.</p>
+  {publisherGroups.length > 0 && (
+    <nav class="store-pub-pills" aria-label="Jump to publisher">
+      {publisherGroups.map(group => (
+        <a class="store-pub-pill" href={`#publisher-${publisherSlug(group.name)}`}>
+          <span>{group.name}</span>
+          <span class="store-pub-count">{group.books.length}</span>
+        </a>
+      ))}
+    </nav>
+  )}
   <hr class="page-title-rule" />
 
   <StoreBar latestBooks={latestArrivals} coreBooks={featuredCoreBooks} showHeader={false}>
@@ -60,7 +72,7 @@ const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
 
       {publisherGroups.map(group => (
         <div class="store-publisher-group">
-          <SectionHeading label={group.name} />
+          <SectionHeading id={`publisher-${publisherSlug(group.name)}`} label={group.name} />
           <StoreCarousel>
             {group.books.map(book => <BookCard book={book} />)}
           </StoreCarousel>
@@ -72,6 +84,52 @@ const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
 </WikiPage>
 
 <style>
+  .page-subtitle {
+    margin-bottom: var(--sp-3);
+  }
+
+  .store-pub-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-4);
+  }
+
+  .store-pub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 12px;
+    border: 1px solid var(--clr-border);
+    border-radius: 999px;
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .store-pub-pill:hover {
+    border-color: var(--clr-brand);
+    color: var(--clr-brand);
+    text-decoration: none;
+  }
+
+  .store-pub-count {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--fs-3xs);
+    color: var(--clr-muted);
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+  }
+
   .store-publisher-group {
     margin-top: 15px;
   }

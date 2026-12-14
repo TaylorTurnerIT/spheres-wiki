@@ -2,6 +2,7 @@
 id: "subterfuge"
 name: "Subterfuge"
 icon: "subterfuge"
+description: "Operatives of the Subterfuge sphere avoid scrutiny and act unnoticed even when plainly seen."
 tags: []
 sectionDefinitions:
   - label: "Talents"

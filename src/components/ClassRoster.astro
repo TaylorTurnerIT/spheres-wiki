@@ -66,3 +66,9 @@ const items = classes.map((c) => {
     </a>
   ))}
 </div>
+
+<style>
+  .class-roster:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+</style>

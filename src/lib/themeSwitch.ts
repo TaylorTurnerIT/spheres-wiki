@@ -68,7 +68,7 @@ export function systemThemeLabel(): string {
   return `System (${THEME_BY_ID[id].label})`;
 }
 
-function themeLabel({ selection, customRecord }: ThemeState): string {
+export function themeLabel({ selection, customRecord }: ThemeState): string {
   if (selection.themeId === "custom") return customRecord?.name ?? "Custom";
   return THEME_BY_ID[selection.themeId]?.label ?? selection.themeId;
 }

@@ -2,6 +2,7 @@
 id: "athletics"
 name: "Athletics"
 icon: "athletics"
+description: "Practitioners of the Athletics sphere master specialized movement modes and coordinated physical mobility."
 tags: []
 sectionDefinitions:
   - label: "Talents"

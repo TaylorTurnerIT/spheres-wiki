@@ -2,6 +2,7 @@
 id: "lancer"
 name: "Lancer"
 icon: "lancer"
+description: "Lancer practitioners specialize in impaling enemies on their weapons to control their movement."
 tags: []
 sectionDefinitions:
   - label: "Talents"

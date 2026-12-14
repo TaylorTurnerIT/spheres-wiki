@@ -2,6 +2,7 @@
 id: "bluster"
 name: "Bluster"
 icon: "bluster"
+description: "Operatives of the Bluster sphere are skilled at trickery, emotional influence, and exploiting enemies' hopes and fears."
 tags: []
 sectionDefinitions:
   - label: "Talents"
