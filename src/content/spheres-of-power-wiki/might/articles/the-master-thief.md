@@ -9,19 +9,25 @@ The Master Thief is a first-level sample character for Spheres of Might, suitabl
 ---
 
 **The Master Thief**
+
 Human [technician](@might:class:technician) 1
+
 N Medium humanoid (human)
+
 **Init** +5; **Senses** Perception +5 (+6 To Locate Traps)
 
 ### Defense
 
 **AC** 16, **touch** 13, **flat-footed** 13 (+3 armor, +3 Dex)
+
 **hp** 9 (1d8+1)
+
 **Fort** +1, **Ref** +5, **Will** +2
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Ranged** hand crossbow +3 (1d4+1d4/19-20)
 
 - barrage +1/+1 (1d4+1d4/1d4+1d4/19-20)
@@ -32,12 +38,19 @@ N Medium humanoid (human)
 ### Statistics
 
 **Str** 10, **Dex** 16, **Con** 12, **Int** 18, **Wis** 10, **Cha** 8
+
 **Base Atk** +0; **CMB** +0 (+3 Dirty Trick/Steal); **CMD** 13
+
 **Feats** Extra Combat Talent (Barrage sphere), Extra Combat Talent (Equipment: Expert Reloading)
+
 **Traits** reactionary, seeker
+
 **Skills** Appraise +8, Bluff +3, Craft (traps) +8, Diplomacy +3, Disable Device +7, Knowledge (dungeoneering) +8, Knowledge (engineering) +8, Knowledge (geography) +8, Knowledge (local) +8, Perception +5 (+6 To Locate Traps), Profession (trapper) +4, Sense Motive +4, Sleight of Hand +6 (+8 to Conceal Weapon On Yourself), Stealth +6, Use Magic Device +3
+
 **Languages** Common, Dwarven, Elven, Gnome, Halfling
+
 **SQ** combat training, equipment: rogue weapon training (discipline), fencing sphere, fencing: fatal thrust (+1d6), gadgets, gadgets: constructed weapon, gadgets: detonator, gadgets: hook and pulley, gadgets: improvised tools, gadgets: launcher, invention: improved crossbow, inventions, martial tradition: thief, scoundrel sphere, scoundrel: cut and run, scoundrel: marked target, scoundrel: swift hands, trap specialist, trap sphere, trap: darts, trap: snares, trap: tripwire (snare), trapfinding
+
 **Other Gear** studded leather, hand crossbow (30 bolts), thieves' tools, trapmaking tools, 12 gp
 
 ### Special Abilities
@@ -88,7 +101,7 @@ This gadget can be used at the same time as another gadget to hurl that first ga
 
 **Invention: Improved Crossbow** **Penalty:** Anyone other than the technician himself suffers a -2 penalty to attack rolls per improvement when using an improved crossbow.
 
-*Improvement: Powerful Load* The crossbow deals an additional +1d4 weapon damage. This improvement may be gaine
+*Improvement: Powerful Load* The crossbow deals an additional +1d4 weapon damage. This improvement may be gained multiple times. Each additional time it is gained, this extra weapon damage die increases by 1 size category.
 
 **Inventions** Every technician knows how to create custom items, called inventions. Inventions could be anything from a simple improved crossbow, to a powerful and complex machine that to the uneducated appears to be magic. Inventions are finicky, improvised things that require constant tinkering and fixing, and there is a limit to how many a technician can maintain at any one time. A technician can have and maintain a maximum of 1 invention at 1st level, plus an additional invention at 3rd level and every 4 levels thereafter. If the technician has already reached this limit and wishes to create a new invention, he must select one of his existing inventions to dismantle. Whenever an invention includes an ability that calls for a saving throw, the DC equals 10 + 1/2 the technician's class level + the technician's Intelligence modifier.
 

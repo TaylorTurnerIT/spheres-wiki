@@ -58,7 +58,6 @@ const boonCards = prefixCardLinks(data.boonCards);
 <!-- fallow-ignore-next-line complexity -->
 {slug === "standard" && (
   <EntryCardList
-    summary="Standard traditions"
     items={standardTraditionCards}
     emptyMessage="No standard traditions defined yet."
     tagMap={data.tagMap}
@@ -67,7 +66,6 @@ const boonCards = prefixCardLinks(data.boonCards);
 )}
 {slug === "custom" && (
   <EntryCardList
-    summary="Custom traditions"
     items={customTraditionCards}
     emptyMessage="No custom traditions defined yet."
     tagMap={data.tagMap}
@@ -76,7 +74,6 @@ const boonCards = prefixCardLinks(data.boonCards);
 )}
 {slug === "general-drawbacks" && (
   <EntryCardList
-    summary="General drawbacks"
     items={generalDrawbackCards}
     tagMap={data.tagMap}
     bookMetaMap={data.bookMetaMap}
@@ -84,7 +81,6 @@ const boonCards = prefixCardLinks(data.boonCards);
 )}
 {slug === "sphere-drawbacks" && (
   <EntryCardList
-    summary="Sphere-Specific drawbacks"
     sections={sphereDrawbackSections}
     tagMap={data.tagMap}
     bookMetaMap={data.bookMetaMap}
@@ -92,7 +88,6 @@ const boonCards = prefixCardLinks(data.boonCards);
 )}
 {slug === "boons" && (
   <EntryCardList
-    summary="Boons"
     items={boonCards}
     tagMap={data.tagMap}
     bookMetaMap={data.bookMetaMap}

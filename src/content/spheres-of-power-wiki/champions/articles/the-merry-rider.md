@@ -9,40 +9,55 @@ The Merry Rider is a first-level sample character for the Mountebank class, suit
 ---
 
 **The Merry Rider (Dionysian Mountebank)**
+
 Half-elf mountebank 1
+
 CG Medium humanoid (elf, human)
+
 **Init** +3; **Senses** low-light vision, **Perception** +2
 
 ## Defense
 
 **AC** 15, **touch** 13, **flat-footed** 12 (+2 armor, +3 Dex)
+
 **hp** 9 (1d8+1)
+
 **Fort** +1, **Ref** +5, **Will** +2. (+2 racial bonus vs. enchantment spells and effects. +2 trait bonus on Fort vs. poison and drugs, and +4 trait bonus on Fort vs. effects of alcohol)
+
 **Immune** sleep
 
 ## Offense
 
 **Speed** 30 ft.
+
 **Melee** rapier +0 (1d6, 18/20)
+
 **Ranged** shortbow +3 (1d6, x3)
+
 **Special Attacks** thief's mark +1 (3/day)
 
 ## Magic
 
 **Caster Level** 1; **MSB** +1, **MSD** 12, **Concentration** +4
+
 **Tradition** Dionysian (Mind sphere; Nature sphere; **Boons:** Virtuoso, Wild Will (forest); **Drawbacks:** Skilled Casting (Perform/String, DC 16), Somatic Casting, Verbal Casting, Variant Wild Magic); **CAM** Cha
+
 **Spell Points** 4; **Boons** Bound Creature; **Drawbacks** Focus Casting (DC 20), Witchmarked
+
 **Conjuration Sphere** - **DC** 13; **Duration** Concentration, 1 min/level; **Range** adjacent; **Talents** Bestial; **Drawbacks** none
 
 - Summon
 - Bestial (form) (claws)
+
 **Illusion Sphere** - **DC** 13; **Duration** Concentration, 1 min/level; **Range** Close (25 ft); **Talents** none; **Drawbacks** none
 
 - Trick (effects, alter)
 - Illusion
+
 **Mind Sphere** - **DC** 13; **Duration** None; **Range** Close (25 ft); **Talents** none; **Drawbacks** Animal Shaman
 
 - Suggestion (Lesser, Greater)
+
 **Nature Sphere** - **DC** 13; **Duration** 1 round, Concentration; **Range** Close (25 ft); **Talents** Animal Friend; Drawbacks Nature Spirit
 
 -  Animal Friend (spirit)
@@ -50,17 +65,21 @@ CG Medium humanoid (elf, human)
 ## Martial
 
 **Tradition** Dionysian (Alchemy sphere (formulae) package, Panacea; Barroom sphere, Charming Drunk; Equipment sphere: Rogue Weapon Training); **PAM** Cha
+
 **Alchemy Sphere** - **DC** 13, **Packages** formulae, **Talents** Panacea, **Drawbacks** none
 
 - formulae (panacea)
+
 **Barroom Sphere** - **DC** 13, **Talents** none, **Drawbacks** none
 
 - brutal breaker (don't suffer penalties w/ improvised weapons)
 - hard drinker (move action, retrieve and drink an elixir, potion, or beverage; if alcoholic gain drunk status for 2 rounds)
 - charming drinker
+
 **Equipment Sphere** - **DC** 13, **Talents** Rogue Weapon Training
 
 - rogue weapon training (discipline) (proficiency with blade boot, butterfly knife, garrote, hand crossbow, kukri, rapier, sap, short sword, shortbow, starknife, switchblade knife, sword cane, war razor, and whip. +2 competence bonus to Sleight of Hand checks made to conceal a weapon on your person)
+
 **Scoundrel sphere** - **DC** 13, **Duration** None, **Talents** none, **Drawbacks** none
 
 - swift hands
@@ -69,12 +88,19 @@ CG Medium humanoid (elf, human)
 ## Statistics
 
 **Str** 10, **Dex** 16, **Con** 12, **Int** 12, **Wis** 11, **Cha** 16
+
 **Base Atk** +0 (+7 with dirty trick or steal); **CMB** +0 (+3 with dirty trick or steal); **CMD** 14
+
 **Traits** Compassion, Iron Liver
+
 **Feats** Brew Potion, Skill Focus (Perform/Strings)
+
 **Skills** Acrobatics +7, Bluff +7, Craft (alchemy) +5, Diplomacy +7, Heal +7, Perform (strings) +10, Sense Motive +4, Sleight of Hand +7/+9, Stealth +7
+
 **Languages** Common, Dwarven, Elven, Sylvan
+
 **SQ** elf blood, fey thoughts (Sleight of Hand, Stealth)
+
 **Gear** alchemist's kit, lute, rapier, shortbow with 20 arrows, rosewood armor, 5 gp.
 
 ## Special Abilities
@@ -82,6 +108,7 @@ CG Medium humanoid (elf, human)
 **Alchemy Sphere** Training in the Alchemy combat sphere teaches you how to quickly and efficiently combine volatile chemicals for new or enhanced effects.
 
 When you gain the Alchemy sphere, you gain 5 ranks in the Craft (alchemy) skill, plus 5 ranks per additional talent spent in the Alchemy sphere (maximum ranks equal to your total Hit Dice). If you already have ranks in the Craft (alchemy) skill you may immediately retrain them, but you do not get to retrain when only temporarily gaining talents, such as through the armiger's customized weapons class feature.
+
 In addition, choose one of the following packages: Formulae or Poison. (Chosen: Formulae)
 
 **Alchemy: Formulae** Some Alchemy talents have the (formulae) descriptor; these are improved or original versions of alchemical items you can only create once you've learned the talent. All formulae have a base crafting DC as noted in their descriptor, and their saving throw DCs, if any, are determined using the normal formula for combat sphere talents, using the practitioner's ranks in Craft (alchemy) in place of their base attack bonus. The necessary ingredients for creating formulae are gathered over the course of a given day; there is no monetary cost to creating a formulae. You may craft any item whose formulae you know in 30 minutes, or 15 minutes if you have access to an alchemist's lab or alchemist's crafting kit, but due to the volatile nature of the enhanced formulae you cannot prepare more formulae at one time than a number equal to 1/2 your ranks in Craft (alchemy) (minimum 1) + the number of formulae talents you possess. For every 4 ranks in Craft (alchemy) you possess, you may craft 1 additional formulae as part of the same 30/15 minute time period.
@@ -111,6 +138,7 @@ Note: Talents which would allow you to add the broken condition or destroy an im
 **Barroom: Charming Drunk** As long as you have the drunk status when you make a Bluff or Diplomacy check, you gain a +1 competence bonus on it. This bonus increases by +1 for every 5 base attack bonus you have. You may also expend your drunk status as a free action to reroll a Bluff or Diplomacy check, but you must take the new result, even if it is worse. If you do so, you take a -5 on Bluff and Diplomacy checks for the next 10 minutes.
 
 **Bound Creature** Your magic is tied to a magical creature, who shares essence and power with you.
+
 You gain the Conjuration sphere (or the Extra Companion talent if you already possess the Conjuration sphere), and a companion who serves as the source of your power. Unlike a normal companion, this companion is not an extraplanar, and you may choose upon gaining the companion what creature type it possesses (although it does not gain the immunities or other qualities of its creature type). Your companion's first (form) talent should reflect its creature type. This bound creature cannot be summoned or dismissed, and costs no spell points to use. You do not suffer a chance of failure from the Focused Casting drawback so long as your bound creature is on the same plane as you and is within Long range (400 ft + 40 ft per caster level). If your bound creature dies, you suffer a chance of spell failure as outlined in the Focused Casting drawback until you gain another bound creature. You cannot bond with a new creature for 30 days or until you gain another level, whichever comes first. The new bound creature must be the same creature type as your previous bound creature.
 
 A caster must possess the focus drawback to select this boon. You may gain a dragon companion as outlined in the Halfling Dragonrider racial archetype (see The Player's Guide to Skybourne, by Drop Dead Studios), but this boon instead costs 4 drawbacks.
@@ -118,6 +146,7 @@ A caster must possess the focus drawback to select this boon. You may gain a dra
 **Conjuration Sphere** You have made contracts with outsiders, calling them to your side when you are in need.
 
 **Conjuration: Summon** As a standard action, you may spend a spell point to summon a creature you have made a contract with (called a companion) causing it to appear in an adjacent square, ready to act on your following turn. You must concentrate to maintain the companion's presence, but may always spend an additional spell point to allow the summoned creature to remain for 1 minute per caster level without concentration.
+
 Companions can take many forms; a caster could contract with sympathetic angels or demons, elemental spirits, or primordial beings only given form after the contract is made. Thus, a companion could have the form of a knight in armor, a demonic dog, a flying anthropomorphic cat, or indeed virtually any other form. You cannot choose a companion with the exact same appearance as another creature.
 
 When you gain the Conjuration sphere, you automatically gain a single companion of your choice. If a companion is conjured multiple times during a day, they do not regain hit points or other resources spent. If a companion is reduced to 0 hp, they instantly disappear and cannot be summoned until the following day.
@@ -157,6 +186,7 @@ Whenever you gain a companion, they immediately gain 1 (form) talent of your cho
 **Illusion: Illusion (sensory: sight)** As a standard action, you may spend a spell point to create a silent visual illusion within range for as long as you concentrate, to a maximum of 1 minute per caster level. You cannot move further away from the illusion than your illusion range while maintaining it through concentration, and the illusion is limited in size according to Table: Illusion Maximum Size. The image may be anything you may clearly imagine, and behaves according to your desires.
 
 Simply perceiving an illusion isn't enough to detect it as fake, but any target who interacts with the illusion or carefully studies the area is allowed a Will save to disbelieve the image, recognizing it for what it is. Anyone who finds obvious evidence of trickery (ex: throws a rock through an illusionary wall) automatically disbelieves the illusion.
+
 You may only create visual illusions although certain talents may be taken to add more senses. The more complex an illusion is, the more talents it requires to be convincing, with the chart below serving as a guideline and the GM serving as the final arbiter for what talents are required to create a specific illusion.
 
 If creating an illusionary creature, your illusion has an attack bonus equal to your caster level + your casting ability modifier, and a touch armor class equal to 10 + its size modifier + 1/2 your caster level + your casting ability modifier. An illusionary creature may provide a flanking bonus against targets who fail to disbelieve it. Any creature who strikes an illusion in combat automatically disbelieves it.
@@ -166,6 +196,7 @@ If creating an illusionary creature, your illusion has an attack bonus equal to 
 **Mind: Animal Shaman** You may affect animals and vermin with your charm effects, but not any other creature type. This does not grant a bonus talent.
 
 **Mind: Charm** You may place charms on creatures. Charms require a standard action to use and have a range of Close. You may only use charms on targets that possess your own creature type (humanoid for humanoids, etc.) although the Expanded Mind talent changes this. Each charm has three strengths; lesser, greater, and powerful. Lesser charms are at-will abilities, but you may not target an individual creature more than once in a day with any individual lesser charm. Greater charms cost a spell point to use and powerful charms cost 2 points to use. You must possess the Powerful Charm talent before you may use any powerful charms.
+
 When you gain the Mind sphere, you gain the following charm:
 
 **Mind: Charm: Suggestion** You may plant thoughts into a target's mind.
@@ -239,19 +270,27 @@ Dionysians are a variant of wild sidhe devoted to the deities of wine and nature
 ## Giant Cat Companion
 
 CG Medium animal
+
 **Init** +2; **Senses** Perception +0
 
 **Defense**
+
 **AC** 14, **touch** 12, **flat-footed** 12 (+2 Dex, +2 natural)
+
 **hp** 6 (1d10+1)
+
 **Fort** +3, **Ref** +4, **Will** +0
 
 **Offense**
+
 **Speed** 40 ft.
+
 **Melee** bite +3 (1d6+2), 2 claws +3 (1d4+2)
 
 **Statistics**
+
 **Str** 14, **Dex** 14, **Con** 13, **Int** 7, **Wis** 10, **Cha** 11
+
 **Base Atk** +1; **CMB** +3; **CMD** 15
 
 **Feats** Weapon Finesse

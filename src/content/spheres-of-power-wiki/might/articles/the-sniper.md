@@ -9,35 +9,50 @@ The Sniper is a first-level sample character for Spheres of Might - created by a
 ---
 
 **The Sniper**
+
 Human [conscript](@might:class:conscript) 1
+
 N Medium humanoid (human)
+
 **Init** +6; **Senses** Perception +6
 
 ### Defense
 
 **AC** 18, **touch** 15, **flat-footed** 13 (+5 Dex, +3 armor)
+
 **hp** 11 (1d10+1)
+
 **Fort** +3, **Ref** +7, **Will** +2
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Melee** dagger +0 (1d4-1/19-20)
+
 **Ranged** deadly shot with heavy crossbow +7 (1d10+1d10/19-20; only first die is multiplied on a critical hit); on a successful deadly shot, also attempt a trip attempt against the target using the result of the attack roll as your combat maneuver check; deadly shot expends martial focus
 
 - heavy crossbow +7 (1d10/19-20)
 - barrage +5/+5 (1d10/19-20 each); barrage expends martial focus
+
 **For All Above:** +1 attack and damage with ranged attacks when within 30 feet, and +1 damage in surprise rounds
 
 ### Statistics
 
 **Str** 8, **Dex** 20, **Con** 12, **Int** 10, **Wis** 14, **Cha** 8
+
 **Base Atk** +1; **CMB** +0; **CMD** 15
+
 **Feats** Crossbow Mastery, Extra Combat Talent, Weapon Focus (heavy crossbow)
+
 **Traits** Ambush Training, Armor Master
+
 **Skills** Climb +3, Disable Device +9, Knowledge (local) +4, Knowledge (nature) +4, Perception +6, Stealth +9, Survival +6 [Disable Device, Knowledge (nature), and Stealth were chosen as additional class skills]
+
 **Languages** Common
+
 **SQ** Barrage Sphere, Barrage (ability), Combat Training, Equipment: Crossbow Mastery, Equipment: Expert Reloading, Equipment: Huntsman Training, Martial Tradition: Canny Hunter, Scout Sphere Specialization, Scout: Unimpeded Positioning, Sniper Sphere, Sniper: Deadly Shot, Sniper: Focusing Reload, Sniper: Trip Shot, Studied Target
+
 **Other Gear** Heavy crossbow, studded leather armor, dagger, 30 bolts, 70 gp
 
 ### Special Abilities
@@ -58,7 +73,7 @@ Some talents are marked (blitz). You may apply a maximum of one (blitz) per extr
 
 **Martial Tradition: Canny Hunter** Canny hunters are skilled marksmen and trackers, capable of spotting a creature's weaknesses and felling them with a single well placed shot. **Bonus Talents:** Huntsman Training (Equipment), Scout Sphere, Sniper Sphere, and one talent from the Equipment or Scout sphere
 
-**Scout Sphere Specializaton** When you gain the Scout sphere, you gain 5 ranks in the Stealth skill, plus 5 ranks per additional talent spent in the Scout sphere (maximum ranks equal to your total Hit Dice).
+**Scout Sphere Specialization** When you gain the Scout sphere, you gain 5 ranks in the Stealth skill, plus 5 ranks per additional talent spent in the Scout sphere (maximum ranks equal to your total Hit Dice).
 
 As a swift action, you may identify a creature's weaknesses (DC 10 + creature's CR) as described under the Knowledge skill, but may substitute a Perception check for the appropriate Knowledge check at a -5 penalty. This only reveals the target's weaknesses, or lack thereof, (such as damage reduction types and vulnerabilities), and does not reveal any additional information about the target. Once you have succeeded at a scout attempt or Knowledge check against a target, any talents or effects that require you to scout a target may be used against the target for the next 24 hours; after this period you must successfully use the scout ability against the target again to continue benefiting from related effects.
 

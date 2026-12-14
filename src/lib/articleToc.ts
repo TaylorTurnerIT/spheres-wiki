@@ -36,9 +36,9 @@ export function buildTocTree(headings: RenderedHeading[]): TocNode[] {
   const stack: TocNode[] = [];
 
   for (const h of filtered) {
-    // Normalize: headings at or shallower than rootThreshold → root (depth 2),
-    // deeper headings → one child level (depth 3).
-    const depth = h.depth <= rootThreshold ? 2 : 3;
+    // Promote headings at or shallower than rootThreshold to root (depth 2),
+    // while preserving deeper heading depths so sub-levels nest cleanly.
+    const depth = h.depth <= rootThreshold ? 2 : h.depth;
 
     const label = h.text.replaceAll(EXCLUDE_SENTINEL, "").trim();
     const node: TocNode = { id: h.slug, label, depth, children: [] };

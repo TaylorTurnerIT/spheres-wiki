@@ -18,7 +18,7 @@ import {
 } from '@/lib/contentPreferences';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
-import { contentEntryKey } from '@/lib/entryIdentity';
+import { canonicalClassId, contentEntryKey } from '@/lib/entryIdentity';
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
@@ -380,6 +380,14 @@ const archetypeEdition = resolveEffectivePowerEdition(
   archetype.edition,
   archetype.system,
 );
+const browseClassArchetypesHref =
+  cls.system === 'pf1e'
+    ? url(
+        `/archetypes/?category=${encodeURIComponent(
+          canonicalClassId(archetype.className, archetype.canonicalClassName),
+        )}`,
+      )
+    : undefined;
 ---
 <WikiPage title={`${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`} activeNamespace={system}>
 
@@ -403,6 +411,11 @@ const archetypeEdition = resolveEffectivePowerEdition(
         provenance={archetypeProvenance}
       />
       {edition && <EditionSwitcher edition={edition} label="Archetype edition" />}
+      {browseClassArchetypesHref && (
+        <p class="archetype-class-browse">
+          <a href={browseClassArchetypesHref}>Browse all {cls.name} archetypes</a>
+        </p>
+      )}
       <hr class="page-title-rule" />
 
       {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}
@@ -519,5 +532,14 @@ const archetypeEdition = resolveEffectivePowerEdition(
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+  }
+
+  .archetype-class-browse {
+    margin: var(--sp-1) 0 var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+
+  .archetype-class-browse a {
+    color: var(--clr-active);
   }
 </style>

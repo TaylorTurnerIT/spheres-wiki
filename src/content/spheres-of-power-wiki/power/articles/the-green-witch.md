@@ -5,15 +5,21 @@ tags: []
 ---
 
 **The Green Witch**
+
 Female human hedgewitch 1
+
 CG Medium humanoid (human)
+
 **Init** +8; **Senses** Perception +5
 
 ### Defense
 
 **AC** 12, **touch** 12, **flat-footed** 10 (+2 Dex)
+
 **hp** 8 (1d8)
+
 **Fort** +0, **Ref** +2, **Will** +6
+
 **Weaknesses** focus casting, magical signs, verbal casting
 
 ### Offense
@@ -23,8 +29,11 @@ CG Medium humanoid (human)
 ### Magic
 
 **Caster Level** 0 (1); **MSB** +1; **MSD** 12; Concentration +5
+
 **Tradition** Focus Casting, Magical Signs, Verbal Casting; **CAM** Wis
+
 **Spell Points** 6
+
 **Nature Sphere** - **DC** 14; **Duration** 1 round, Concentration; **Range** Close (25 ft); **Talents** Grow Plants; **Drawbacks** None
 
 - *Entangle*
@@ -35,12 +44,19 @@ CG Medium humanoid (human)
 ### Statistics
 
 **Str** 11, **Dex** 14, **Con** 10, **Int** 12, **Wis** 18, **Cha** 12
+
 **Base Atk** +0; **CMB** +0; **CMD** 12
+
 **Feats** Cantrips, Improved Initiative
+
 **Traits** reactionary
+
 **Skills** Diplomacy +5, Handle Animal +5, Knowledge (history) +5, Knowledge (local) +5, Knowledge (nature) +5, Linguistics +5, Perception +5, Sense Motive +8, Survival +8
+
 **Languages** Common, Elven, Sylvan
+
 **SQ** casting, entangle (geomancing, plant), geomancing, grow plants (geomancing, plant), growth (geomancing, plant), pummel (geomancing, plant), tradition benefit (green magic), tradition benefit (spiritualism), tradition power (green magic), tradition power (spiritualism), traditions (green magic, spiritualism), wild empathy +2, woodland stride
+
 **Other Gear** 150 gp
 
 ### Special Abilities
@@ -85,7 +101,7 @@ A plantlife-focused Hedgewitch with a strong connection to nature.
 
 ## BUILD RULES
 
--20 pt buy (If lowering, ditch Charisma first. If raising, improve Dexterity.)
+- 20 pt buy (If lowering, ditch Charisma first. If raising, improve Dexterity.)
 
 - Favored Class Bonus: +1 Skill Point
 

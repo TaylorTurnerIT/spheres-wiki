@@ -9,34 +9,49 @@ The Wandering Sage is a first-level sample character for Champions of the Sphere
 ---
 
 **The Wandering Sage**
+
 Male Halfling Sage 1
+
 NG Small Humanoid(Halfling)
+
 **Init** +3; **Senses** Perception +5
 
 ### Defense
 
 **AC** 17, **touch** 17, **flat-footed** 14 [+3 Dex, +3 Wis, +1 Size]
+
 **hp** 8 (1 HD; 1d6+2)
+
 **Fort** +5, **Ref** +6, **Will** +6
 
 ### Offense
 
 **Speed** 20 ft.
+
 **Melee** Unarmed Strike +0 (1d2-1/x2), or
 
 - Quarterstaff +0 (1d4-1/x2)
+
 **Ranged** Sling +4 (1d3-1/x2, 50ft)
+
 **Special Attacks** Chi Gong +0 touch (1d6/x2)
 
 ### Statistics
 
 **Str** 8, **Dex** 16, **Con** 14, **Int** 10, **Wis** 16, **Cha** 12
+
 **Base Atk** +0; **CMB** -2; **CMD** 14
+
 **Feats** Combat Reflexes, Improved Unarmed Strike(b)
+
 **Traits** Affable, Devoted Healer
+
 **Skills** Acrobatics +9, Climb +1, Diplomacy +5, Heal +7, Knowledge(local) +4, Perception +5, Stealth +7
+
 **Languages** Common, Halfling
-**SQ** alchemy sphere(formulae), alchemy: improved sneezing powder (formulae), chi gong (1d6), combat training, equipment: staff mastery, esoteric training (Infuser), ki pool (4 points), martial tradition: daring scholar, meditation (1 die), style talent, scout sphere, scout: identify rhythms,
+
+**SQ** alchemy sphere(formulae), alchemy: improved sneezing powder (formulae), chi gong (1d6), combat training, equipment: staff mastery, esoteric training (Infuser), ki pool (4 points), martial tradition: daring scholar, meditation (1 die), style talent, scout sphere, scout: identify rhythms
+
 **Other Gear** 150gp
 
 ### Special Abilities
@@ -54,6 +69,7 @@ Any creature affected by splash damage from an improved formulae is entitled to 
 Because formulae are more unstable than standard alchemical items, they expire and no longer work after 24 hours; it is relatively easy (DC 10 Appraise) to recognize the unstable and impermanent nature of these items so typically they have no monetary value; a potential buyer who fails their Appraise check assumes they are a standard item of their type (if applicable), or as a mundane item worth no more than 10 gp. In addition, the overly refined and unstable nature of formulae means that they cannot be further refined or enhanced by items such as focusing flasks or hybridization funnels. You cannot fail to craft an alchemical item you know the formulae for; failure to meet the DC instead means you create the item but at its minimum potency, without additional effects or benefits for having additional Craft (alchemy) ranks or having increased the crafting DC. When you first gain this package, you may learn any one (formulae) talent you qualify for.
 
 **Alchemy: Improved Sneezing Powder (Ex)**
+
 Craft DC: 25
 
 You create a single use bag of coarse yellowish-red powder that can be used as a range touch attack with a range increment of 10 ft. Anyone standing in the square of impact or an adjacent squares must make Fortitude saves; creatures within 10 ft. of the point of impact must also make Fortitude saves, but gain a +5 competence bonus on the save. Creatures who fail their initial save are staggered for 1 round as they succumb to uncontrollable sneezing, and must make a Fortitude save each round for 1d4+1 rounds thereafter or continue to be staggered.
@@ -86,7 +102,7 @@ All practitioners of the Scout sphere gain the following ability: Scout
 
 **Scout: Identify Rhythms (Ex)** As long as you have martial focus, whenever you have successfully used the scout ability against a creature, you gain a +1 dodge bonus to AC against all of their attacks. For every 4 ranks in Perception you possess, this dodge bonus increases by +1.
 
-**Scout: Scout** As a swift action, you may identify a creature's weaknesses (DC 10 + creature's CR) as described under the Knowledge skill, but may substitute a Perception check for the appropriate Knowledge check at a -5 penalty. This only reveals the target's weaknesses, or lack thereof, (such as damage reduction types and vulnerabilities), and does not reveal any additional information about the target. Once you have succeeded at a scout attempt or Knowledge check against a target, any talents or effects that require you to scout a target may be 	used against the target for the next 24 hours; after this period you must successfully use the scout ability against the target again to continue benefiting from related effects.
+**Scout: Scout** As a swift action, you may identify a creature's weaknesses (DC 10 + creature's CR) as described under the Knowledge skill, but may substitute a Perception check for the appropriate Knowledge check at a -5 penalty. This only reveals the target's weaknesses, or lack thereof, (such as damage reduction types and vulnerabilities), and does not reveal any additional information about the target. Once you have succeeded at a scout attempt or Knowledge check against a target, any talents or effects that require you to scout a target may be used against the target for the next 24 hours; after this period you must successfully use the scout ability against the target again to continue benefiting from related effects.
 
 **Style Talent** Every sage develops a unique combination of martial and mystical talents that form a unique and recognizable style. At 1st level and every 2 levels thereafter, the sage gains a bonus combat talent or magic talent of his choice. Sages who gain magic talents are treated as High-Casters when determining their caster level, use Wisdom as their casting ability modifier, and treat their ki pool as their spell pool when using magic spheres and talents. This does not grant the sage 2 bonus talents for gaining their first level in a casting class, though the sage may qualify for a casting tradition, applying any appropriate limitations to their ki powers (so a sage with a casting tradition that includes the Verbal Casting drawback would apply that limitation to all of their ki powers, not just those that use magic talents).
 
@@ -94,7 +110,7 @@ All practitioners of the Scout sphere gain the following ability: Scout
 
 ## Build Rules
 
-The Wandering Safe is built using a 20-point buy and average wealth(35gp). If using a higher point buy, raise Dexterity or Wisdom if you want a higher Armor Class and more Ki points, or Strength if you want a little more damage with your unarmed strike, staff, or sling. If using a lower point buy, lower Charisma first, as it is not too important to the build. A Charisma of 10 and a Wisdom of 15 will get you down to a 15 point buy.
+The Wandering Sage is built using a 20-point buy and average wealth(35gp). If using a higher point buy, raise Dexterity or Wisdom if you want a higher Armor Class and more Ki points, or Strength if you want a little more damage with your unarmed strike, staff, or sling. If using a lower point buy, lower Charisma first, as it is not too important to the build. A Charisma of 10 and a Wisdom of 15 will get you down to a 15 point buy.
 
 ### Playing The Wandering Sage
 

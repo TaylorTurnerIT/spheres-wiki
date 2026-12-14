@@ -5,15 +5,21 @@ tags: []
 ---
 
 **The Master of Many Forms**
+
 Male/Female human shifter 1
+
 CG Medium humanoid (human)
+
 **Init** +7; **Senses** Perception +8
 
 ### Defense
 
 **AC** 11, **touch** 11, **flat-footed** 10 (+1 Dex)
+
 **hp** 8 (1d8)
+
 **Fort** +2, **Ref** +3, **Will** +4
+
 **Weaknesses** lycanthropic, magical signs
 
 ### Offense
@@ -23,8 +29,11 @@ CG Medium humanoid (human)
 ### Magic
 
 **Caster Level** 0 (1); **MSB** +1; **MSD** 12; Concentration +5
+
 **Tradition** Lycanthropic, Magical Signs; **CAM** Wis
+
 **Spell Points** 6
+
 **Alteration Sphere** - **DC** 14; **Duration** 1 minute, Concentration; **Range** Self; **Talents** Animalistic Transformation, Bestial Reflexes, Greater Transformation, Size Change; **Drawbacks** Lycanthropic
 
 - *Shapeshift* (Animalistic Transformation, Bestial Reflexes, Blank Form, Size Change) [+1 trait from Greater Transformation]
@@ -32,26 +41,43 @@ CG Medium humanoid (human)
 ### Statistics
 
 **Str** 13, **Dex** 12, **Con** 10, **Int** 10, **Wis** 18, **Cha** 10
+
 **Base Atk** +0; **CMB** +1; **CMD** 12
+
 **Feats** Extra Magic Talent, Improved Initiative
+
 **Traits** reactionary
+
 **Skills** Disguise +4, Fly +5, Perception +8, Sense Motive +8, Stealth +5, Survival +8
+
 **Languages** Common
+
 **SQ** animalistic transformation, bestial reflexes, casting, greater transformation, quick transformation, shapeshifter, shapeshifting, size change, wild empathy +1
+
 **Other Gear** 150 gp
 
 ### Special Abilities
 
 **Alteration: Animalistic Transformation** You can give your shapeshift target the quadruped form
+
 **Alteration: Bestial Reflexes** You can give your shapeshift target several bestial traits
+
 **Alteration: Greater Transformation** You can give your shapeshift target an extra trait
+
 **Alteration: Shapeshifting (2 traits)** You can bestow the Blank Form
+
 **Alteration: Size Change (+/- 1 size cat.)** You can change the size of your shapeshift target
+
 **Casting (CL 1, Wisdom)** You can cast sphere effects.
+
 **Lycanthropic** You can only target yourself with your shapeshift ability
+
 **Magical Signs** Your use of magic is obvious to all observers
+
 **Quick Transformation** Apply and maintain shapeshift on yourself as a move action
+
 **Shapeshifter** Gain Alteration as a bonus sphere, and use your class level as caster level with Destruction
+
 **Wild Empathy +1 (Ex)** Improve the attitude of an animal, as if using Diplomacy.
 
 ---
@@ -62,7 +88,7 @@ An Alteration-specialized Shifter capable of transforming into whatever creature
 
 ## BUILD RULES
 
--15 pt buy (For Higher Point Buy, improve Dexterity or Constitution)
+- 15 pt buy (For Higher Point Buy, improve Dexterity or Constitution)
 
 - Favored Class Bonus: +1 Skill Point
 
@@ -107,5 +133,3 @@ An Alteration-specialized Shifter capable of transforming into whatever creature
 - Greater Transformation allows you to apply an extra trait to your shapeshifted form. Right now, you can apply two traits. Use them wisely.
 
 - Your only starting form is Animalistic. As you gain each type of form, memorize their shapes and what you can add to them. The rest of the table won't want to just sit there bored as you calculate things, so consider making notecards or something with your preferred shapeshifts.
-
--

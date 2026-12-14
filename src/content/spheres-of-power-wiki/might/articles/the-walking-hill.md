@@ -9,35 +9,47 @@ The Walking Hill is a first-level sample character for Spheres of Might, suitabl
 ---
 
 **The Walking Hill (Strong Man Striker)**
+
 Half-orc striker 1
+
 LG Medium humanoid (human, orc)
+
 **Init** +0; **Senses** darkvision 60 ft., Perception +1
 
 ## Defense
 
 **AC** 11, **touch** 11, **flat-footed** 11 (+1 Constitution)
+
 **hp** 12 (1d10+2)
+
 **Fort** +4, **Ref** +2, **Will** +1. +4 on Fort vs. nonlethal damage from hot or cold environments, or damage from suffocation
+
 **Defensive Abilities** orc ferocity
 
 ## Offense
 
 **Speed** 30 ft.
+
 **Melee** unarmed strike +5 (1d4+3, 19-20, +1 damage on a critical hit)
+
 **Ranged** Tiny rocks +1 (1d6+3)
+
 **Special Attacks** orc ferocity, tension techniques
 
 ## Martial
 
 **Tradition** Giant (Equipment: Rock Toss, Critical Genius; Brute sphere: Muscular Surge); **PAM** Con
+
 **Beastmastery sphere** - **DC** 12, **Talents** none, **Drawbacks** none
 
 - handle animal (tame: train an animal to readily obey your commands in and out of combat)
+
 **Brute sphere** - **DC** 12, **Talents** Muscular Surge, Unstoppable, **Drawbacks** none
 
 - shove (inflict the battered condition and bludgeoning damage through impact)
 - muscular surge (bonus +1 to jump and on Strength checks)
 - unstoppable (push your way through obstacles blocking your charging path)
+
 **Equipment sphere** - **DC** 12, **Talents** Rock Toss, Critical Genius
 
 - rock toss (catch and hurl rocks)
@@ -46,12 +58,19 @@ LG Medium humanoid (human, orc)
 ## Statistics
 
 **Str** 17, **Dex** 10, **Con** 14, **Int** 12, **Wis** 13, **Cha** 13
+
 **Base Atk** +1; **CMB** +4; **CMD** 15
+
 **Traits** Iron Control, Steel Body
+
 **Feats** Endurance, Weapon Focus (unarmed strike)
+
 **Skills** Craft (wood) +5, Handle Animal +2, Intimidate +5, Knowledge (nature) +5, Ride +4, Survival +5
+
 **Languages** Common, Orc, Sylvan
+
 **SQ** orc blood, shaman's apprentice, tension (2 points)
+
 **Gear** beast-training kit (15 gp), brawler's kit (9 gp), horse (75 gp), masterwork survival kit (50 gp), 1 gp
 
 ## Special Abilities
@@ -155,8 +174,11 @@ Proud of your origins and tribal traditions, you nevertheless strive for a lasti
 ## Future Abilities
 
 **Martial Talents** Animal Empathy, Beast Tamer, Berserker Sphere, Bronco Buster, Choke Hold, Crushing Thrower, Deathless, Earthquake Stomp, Extra Beastmastery Package, Focusing Connection, Greater Sunder, Inescapable Grasp, Iron Grip, Power Bomb, Smash, Stampede, Throw, Wild Speaker, Wrestling Sphere
-Striker Arts Adrenaline Surge, Critical Tension, Enduring Critical, Iron Body, Piercing Fist, Unarmored Striker, Wild Charge
+
+**Striker Arts** Adrenaline Surge, Critical Tension, Enduring Critical, Iron Body, Piercing Fist, Unarmored Striker, Wild Charge
+
 **Feats** Friend to Animals, Giantslayer, Great Fortitude, Heroic Reserve, Intimidating Prowess, Nature Soul, Power Attack, Titan Breaker, Toughness
+
 **Skills** Handle Animal, Knowledge (nature), Ride, and Survival are the most useful skills for this character. Put some ranks in Intimidate and Craft (wood) too.
 
 ---

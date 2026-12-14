@@ -73,6 +73,7 @@ describe("tabbedContentClient (#42)", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     initializeTabbedContent();
+    await new Promise((resolve) => setTimeout(resolve, 25));
     await flush();
 
     const rulesTab =
@@ -142,6 +143,7 @@ describe("tabbedContentClient (#42)", () => {
     );
 
     initializeTabbedContent();
+    await new Promise((resolve) => setTimeout(resolve, 25));
     await flush();
     document
       .querySelector<HTMLButtonElement>('[data-tab="drawbacks"]')
@@ -173,6 +175,7 @@ describe("tabbedContentClient (#42)", () => {
     );
 
     initializeTabbedContent();
+    await new Promise((resolve) => setTimeout(resolve, 25));
     await flush();
     document
       .querySelector<HTMLButtonElement>('[data-tab="drawbacks"]')
@@ -187,5 +190,86 @@ describe("tabbedContentClient (#42)", () => {
     );
     expect(panel?.querySelector("meta")).toBeNull();
     expect(panel?.querySelector("title")).toBeNull();
+  });
+
+  it("syncs the mobile TOC container when switching tabs and hides it when a tab has no TOC", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => "<div class='loaded-drawbacks'>Loaded</div>",
+      }),
+    );
+
+    const container = document.querySelector<HTMLElement>(".tabbed-content");
+    const panels = document.querySelector<HTMLElement>(".tab-panels");
+    if (!container || !panels) throw new Error("Missing container");
+
+    const mobileToc = document.createElement("details");
+    mobileToc.className = "sphere-mobile-toc tabbed-mobile-toc";
+    mobileToc.innerHTML =
+      '<summary class="sphere-mobile-toc-summary">On this page</summary><nav class="sphere-mobile-toc-body"></nav>';
+    container.insertBefore(mobileToc, panels);
+
+    const rulesPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="rules"]',
+    );
+    const drawbacksPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="drawbacks"]',
+    );
+    const boonsPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="boons"]',
+    );
+    if (!rulesPanel || !drawbacksPanel || !boonsPanel) {
+      throw new Error("Missing panels");
+    }
+
+    rulesPanel.insertAdjacentHTML(
+      "afterbegin",
+      '<template data-mobile-toc-template="rules"><div><a href="#rules-h" class="sphere-mobile-toc-link">Rules</a></div></template>',
+    );
+    drawbacksPanel.insertAdjacentHTML(
+      "afterbegin",
+      '<template data-mobile-toc-template="drawbacks"><div><a href="#drawback-h" class="sphere-mobile-toc-link">Drawback</a></div></template>',
+    );
+    boonsPanel.insertAdjacentHTML(
+      "afterbegin",
+      '<template data-mobile-toc-template="boons"></template>',
+    );
+
+    initializeTabbedContent();
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    await flush();
+
+    expect(mobileToc.hidden).toBe(false);
+    expect(
+      mobileToc.querySelector(".sphere-mobile-toc-link")?.textContent,
+    ).toBe("Rules");
+
+    document
+      .querySelector<HTMLButtonElement>('[data-tab="drawbacks"]')
+      ?.click();
+    await flush();
+
+    expect(mobileToc.hidden).toBe(false);
+    expect(
+      mobileToc.querySelector(".sphere-mobile-toc-link")?.textContent,
+    ).toBe("Drawback");
+
+    // Clicking a link inside the mobile TOC closes it
+    mobileToc.open = true;
+    mobileToc
+      .querySelector<HTMLAnchorElement>(".sphere-mobile-toc-link")
+      ?.click();
+    expect(mobileToc.open).toBe(false);
+
+    // Switching to a tab with an empty mobile TOC template hides the mobile TOC
+    document.querySelector<HTMLButtonElement>('[data-tab="boons"]')?.click();
+    await flush();
+
+    expect(mobileToc.hidden).toBe(true);
+    expect(
+      mobileToc.querySelector(".sphere-mobile-toc-body")?.childElementCount,
+    ).toBe(0);
   });
 });

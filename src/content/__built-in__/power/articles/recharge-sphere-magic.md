@@ -50,13 +50,21 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 
 **Wiki Note:** Talents not listed here are assumed to either not apply (such as permanent passive abilities) or be straightforward (usually either not triggering a cooldown because a spell point isn't spent, or having an obvious cost/cooldown under these rules and not needing any specific cooldown).
 
-#### Show Rules For All Spheres
+### Rules For All Spheres
+
+<details>
+<summary>Rules For All Spheres</summary>
 
 | If The Ability Has No Spell Point Cost And No Specific Cooldown | It does not trigger a cooldown |
 | --- | --- |
 | If The Ability Normally Has No Spell Point Cost, But Can Be Maintained By Spending A Point | It only triggers a cooldown when it would be maintained by spending a spell point |
 
-#### Show Alteration Recharge Times
+</details>
+
+### Alteration
+
+<details>
+<summary>Alteration Recharge Times</summary>
 
 **Normal Talents**
 
@@ -66,7 +74,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 
 *Alteration's normal talents are focused on granting the *Shapeshift* ability new options. While it does not normally have a recharge time, the use of talents that require spending a spell point do trigger a cooldown, preventing Shapeshifts using any talents besides the base ability.
 
-#### Show Conjuration Recharge Times
+</details>
+
+### Conjuration
+
+<details>
+<summary>Conjuration Recharge Times</summary>
 
 **Normal Talents**
 
@@ -74,7 +87,7 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | --- | --- | --- |
 | Summon | Summon Monster I | None (Base) |
 
-<sup>Conjuration's other talents are permanent passive abilities, and are unaffected by the Recharge Sphere Magic rules.</sup>
+*Conjuration's other talents are permanent passive abilities, and are unaffected by the Recharge Sphere Magic rules.*
 
 **Advanced Talents**
 
@@ -82,7 +95,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | --- | --- | --- |
 | Summoning | Planar Binding | 24 Hours |
 
-#### Show Creation Recharge Times
+</details>
+
+### Creation
+
+<details>
+<summary>Creation Recharge Times</summary>
 
 **Normal Talents**
 
@@ -105,7 +123,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Fabricate | Fabricate | 4 Hours |
 | Permanent Change | Permanency | General |
 
-#### Show Dark Recharge Times
+</details>
+
+### Dark
+
+<details>
+<summary>Dark Recharge Times</summary>
 
 **Normal Talents**
 
@@ -133,7 +156,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | --- | --- | --- |
 | Shadow Walker | Teleport | 4 Hours |
 
-#### Show Death Recharge Times
+</details>
+
+### Death
+
+<details>
+<summary>Death Recharge Times</summary>
 
 **Normal Talents**
 
@@ -163,7 +191,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Soul Trap | Trap the Soul | General |
 | Summon Spirit | Speak with Dead | 30 Minutes |
 
-#### Show Destruction Recharge Times
+</details>
+
+### Destruction
+
+<details>
+<summary>Destruction Recharge Times</summary>
 
 **Normal Talents**
 
@@ -178,7 +211,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 
 *Note: It's possible to have a Blast Type and a Blast Shape that both cost SP. In that case, their costs are added together when determining the cooldown time.*
 
-#### Show Divination Recharge Times
+</details>
+
+### Divination
+
+<details>
+<summary>Divination Recharge Times</summary>
 
 **Normal Talents**
 
@@ -211,7 +249,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Read Omens | Divination | 24 Hours |
 | Scrying | Scrying | General |
 
-#### Show Enhancement Recharge Times
+</details>
+
+### Enhancement
+
+<details>
+<summary>Enhancement Recharge Times</summary>
 
 **Normal Talents**
 
@@ -221,7 +264,7 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Animate Object | Animate Objects | General |
 | Bestow Intelligence | Awaken | General |
 
-<sup>Reminder: Many of the abilities not listed here have no cooldown normally, but would trigger one in order to maintain them without concentrating.</sup>
+*Reminder: Many of the abilities not listed here have no cooldown normally, but would trigger one in order to maintain them without concentrating.*
 
 **Advanced Talents**
 
@@ -231,7 +274,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Bestow Life | Unknown | None (24-hour casting time is long enough already) |
 | Reverse Gravity | Reverse Gravity | General |
 
-#### Show Fate Recharge Times
+</details>
+
+### Fate
+
+<details>
+<summary>Fate Recharge Times</summary>
 
 **Normal Talents**
 
@@ -250,7 +298,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Geas | Geas/Quest | General |
 | Mark of Judgment | Mark of Justice | General |
 
-#### Show Illusion Recharge Times
+</details>
+
+### Illusion
+
+<details>
+<summary>Illusion Recharge Times</summary>
 
 **Normal Talents**
 
@@ -261,7 +314,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Illusion | Silent Image | General (Base) |
 | Invisibility | Invisibility | 5 Minutes |
 
-#### Show Life Recharge Times
+</details>
+
+### Life
+
+<details>
+<summary>Life Recharge Times</summary>
 
 **Normal Talents**
 
@@ -271,7 +329,7 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Cure | Cure Light Wounds | General (Base) |
 | Restore | Lesser Restoration | General (Base) |
 
-<sup>The other talents in this sphere generally enhance the existing abilities. Remember that spell point costs add additional cooldowns!</sup>
+*The other talents in this sphere generally enhance the existing abilities. Remember that spell point costs add additional cooldowns!*
 
 **Advanced Talents**
 
@@ -282,7 +340,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Resurrection | Resurrection | General |
 | Resurrection, Greater | Resurrection | General |
 
-#### Show Light Recharge Times
+</details>
+
+### Light
+
+<details>
+<summary>Light Recharge Times</summary>
 
 **Normal Talents**
 
@@ -304,7 +367,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Light Speed | Teleport | 4 Hours |
 | Prismatic Radiance | Prismatic Spray | General |
 
-#### Show Mind Recharge Times
+</details>
+
+### Mind
+
+<details>
+<summary>Mind Recharge Times</summary>
 
 **Normal Talents**
 
@@ -314,7 +382,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Any Greater Charm | Charm Person | General |
 | Any Powerful Charm | Dominate Person | 12 Hours (Each tracked separately) |
 
-#### Show Nature Recharge Times
+</details>
+
+### Nature
+
+<details>
+<summary>Nature Recharge Times</summary>
 
 **Normal Talents**
 
@@ -367,7 +440,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Volcano | Unknown | 6 Hours |
 | Zoetic Geomancy | Elemental Swarm | 1 Hour |
 
-#### Show Protection Recharge Times
+</details>
+
+### Protection
+
+<details>
+<summary>Protection Recharge Times</summary>
 
 **Normal Talents**
 
@@ -384,7 +462,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Anti-Magic Aura | Antimagic Field | General |
 | Unplottable | Mind Blank | 12 Hours |
 
-#### Show Telekinesis Recharge Times
+</details>
+
+### Telekinesis
+
+<details>
+<summary>Telekinesis Recharge Times</summary>
 
 **Normal Talents**
 
@@ -408,7 +491,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Linear Acceleration | Unknown | General |
 | Puppet | Unknown | General |
 
-#### Show Time Recharge Times
+</details>
+
+### Time
+
+<details>
+<summary>Time Recharge Times</summary>
 
 **Normal Talents**
 
@@ -431,7 +519,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | --- | --- | --- |
 | Temporal Stasis | Temporal Stasis | General |
 
-#### Show War Recharge Times
+</details>
+
+### War
+
+<details>
+<summary>War Recharge Times</summary>
 
 **Normal Talents**
 
@@ -451,10 +544,16 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Totem of Liberation | Unknown | 30 Minutes |
 | Totem of Mobility | Unknown | General |
 
-<sup>1: Only when spending a Spell Point to maintain it without concentration, per the general rules for Recharge Sphere Magic.</sup>
-2: All Rally talents have a Specific Recharge Time of General. This means that while they typically have a cooldown of 1d4+1 rounds, it can be reduced by specializing in the War sphere (to a minimum of 1d3 rounds). Since their recharge times are specific, using any Rally talent does not trigger a cooldown for any *other* Rally talent. This unusual designation reflects the fact that Rally talents are meant to be "Immediate" abilities that can be triggered in response to a given situation, and we didn't believe it was appropriate to shut down the rest of the War Sphere - or other Rally talents a character knows - when these were used.
+*1: Only when spending a Spell Point to maintain it without concentration, per the general rules for Recharge Sphere Magic.*
 
-#### Show Warp Recharge Times
+*2: All Rally talents have a Specific Recharge Time of General. This means that while they typically have a cooldown of 1d4+1 rounds, it can be reduced by specializing in the War sphere (to a minimum of 1d3 rounds). Since their recharge times are specific, using any Rally talent does not trigger a cooldown for any other Rally talent. This unusual designation reflects the fact that Rally talents are meant to be "Immediate" abilities that can be triggered in response to a given situation, and we didn't believe it was appropriate to shut down the rest of the War Sphere - or other Rally talents a character knows - when these were used.*
+
+</details>
+
+### Warp
+
+<details>
+<summary>Warp Recharge Times</summary>
 
 **Normal Talents**
 
@@ -477,7 +576,12 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | Portal | Gate | General |
 | True Teleport | Teleport | 4 Hours |
 
-#### Show Weather Recharge Times
+</details>
+
+### Weather
+
+<details>
+<summary>Weather Recharge Times</summary>
 
 **Normal Talents**
 
@@ -485,7 +589,9 @@ If Advanced talents are permitted, their use adds an additional multiplier to th
 | --- | --- | --- |
 | Control Weather | Unknown | None (Base) |
 
-<sup>Note that most of the other effects in this Sphere allow for spending a spell point to trigger stronger effects, which DOES trigger a Cooldown.</sup>
+*Note that most of the other effects in this Sphere allow for spending a spell point to trigger stronger effects, which DOES trigger a Cooldown.*
+
+</details>
 
 ---
 

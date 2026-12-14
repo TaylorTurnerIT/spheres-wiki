@@ -9,6 +9,7 @@ import {
   type SwapFeature,
   type SwapPlan,
 } from "@/lib/archetypeSwap";
+import { computeBAB, formatBAB } from "@/lib/classProgression";
 
 interface CellNames {
   archetype: (id: string) => string;
@@ -209,14 +210,47 @@ export function tableLevels(
   return levels;
 }
 
-/** Rewrite the Special column. */
+function applyBabOverride(
+  root: ParentNode,
+  features: readonly SwapFeature[],
+  names: CellNames,
+): void {
+  const babFeature = features.find((f) =>
+    Boolean(f.classOverrides?.babProgression),
+  );
+  const progression = babFeature?.classOverrides?.babProgression;
+  if (!babFeature || !progression) return;
+
+  const table = root.querySelector(".class-progression-table");
+  if (!table) return;
+  const headers = Array.from(table.querySelectorAll("thead th"));
+  const babColumn = headers.findIndex((th) =>
+    /^(?:base attack bonus|bab)$/i.test((th.textContent ?? "").trim()),
+  );
+  if (babColumn < 0) return;
+
+  const title = `Overridden by ${names.archetype(babFeature.archetypeId)}`;
+  Array.from(table.querySelectorAll("tbody tr")).forEach((row, index) => {
+    const cell = row.children[babColumn];
+    if (!cell) return;
+    const span = document.createElement("span");
+    span.className = "override-text";
+    span.title = title;
+    span.textContent = formatBAB(computeBAB(index + 1, progression));
+    cell.replaceChildren(span);
+  });
+}
+
+/** Rewrite the Special column and any active BAB progression override. */
 export function applyTableSwap<F extends RulesFeature>(
   root: ParentNode,
   plan: SwapPlan<F>,
   names: CellNames,
   baseNames: ReadonlyMap<string, string>,
+  features: readonly SwapFeature[] = [],
 ): void {
   for (const { level, cell } of specialCells(root)) {
     swapCell(cell, level, plan, names, baseNames);
   }
+  applyBabOverride(root, features, names);
 }

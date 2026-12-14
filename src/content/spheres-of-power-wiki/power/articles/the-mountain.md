@@ -9,20 +9,27 @@ The Mountain is a first-level sample character for Spheres of Power, suitable fo
 ---
 
 **The Mountain**
+
 Human armorist 1
+
 N Medium humanoid (human)
+
 **Init** +6; **Senses** Perception +3
 
 ### Defense
 
 **AC** 15, **touch** 10, **flat-footed** 15 (+5 armor)
+
 **hp** 13 (1d10+3)
+
 **Fort** +5, **Ref** +0, **Will** +2
+
 **Weaknesses** magical signs, personal magics
 
 ### Offense
 
 **Speed** 30 ft. (20 ft. in armor)
+
 **Melee** mwk greatsword +5 (2d6+4/19-20); Power Attack: +4 (2d6+7/19-20)
 
 - with +2 Str Enhancement: +6 (2d6+6/19-20); Power Attack: +5 (2d6+9/19-20)
@@ -30,8 +37,11 @@ N Medium humanoid (human)
 ### Magic
 
 **Caster Level** 0 (1); **MSB** +1; **MSD** 12; **Concentration** +3
+
 **Tradition** None (Drawback: Magical Signs); **CAM** Wis
+
 **Spell Points** 4
+
 **Enhancement Sphere** - **DC** 12; **Duration** Concentration or 1 minute; **Range** Self; **Talents** Dual Enhancement, Physical Enhancement +2; **Drawbacks** Personal Magics
 
 - *Enhance* (Dual Enhancement, Enhance Equipment +1, Physical Enhancement +2)
@@ -39,24 +49,39 @@ N Medium humanoid (human)
 ### Statistics
 
 **Str** 16, **Dex** 10, **Con** 16, **Int** 10, **Wis** 14, **Cha** 10
+
 **Base Atk** +1; **CMB** +4; **CMD** 14
+
 **Feats** Improved Initiative, Power Attack
+
 **Traits** reactionary
+
 **Skills** Acrobatics -4 (-8 to jump), Climb +3, Perception +3, Spellcraft +4, Use Magic Device +4
+
 **Languages** Common
+
 **SQ** bound equipment, casting, enhance equipment, physical enhancement, summon equipment
+
 **Other Gear** scale mail, mwk greatsword, 150 gp
 
 ### Special Abilities
 
 **Bound Equipment (masterwork) (Su)** Chosen item can be summoned at no cost and is stronger than other summoned gear (Chosen: Greatsword)
+
 **Casting (CL 1, MSB +1, MSD 12, Concentration +3, DC 12)** You can cast sphere effects.
+
 **Enhancement: Dual Enhancement** Spend 1 SP to simultaneously enhance a second option with the same ability
+
 **Enhancement: Enhance Equipment +1 (DC 12)** You can enhance a weapon or piece of armor
+
 **Enhancement: Physical Enhancement +2 (DC 12)** Give a creature an enhancement bonus to one physical attribute
+
 **Magical Signs** Your use of magic is obvious to all observers
+
 **Personal Magics** You cannot enhance other creatures or their equipment
+
 **Power Attack -1/+2** You can subtract from your attack roll to add to your damage.
+
 **Summon Equipment (masterwork) (Su)** You can conjure a weapon or shield.
 
 ---
