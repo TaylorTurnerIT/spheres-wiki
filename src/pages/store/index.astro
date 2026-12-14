@@ -133,4 +133,15 @@ const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
   .store-publisher-group {
     margin-top: 15px;
   }
+
+  .store-publisher-group :global([id^="publisher-"]) {
+    scroll-margin-top: calc(var(--header-h) + 20px + var(--sticky-outline-h, 0px));
+  }
+
+  @media (max-width: 768px) {
+    .store-pub-pill {
+      min-height: 44px;
+      padding: 6px 12px 6px 14px;
+    }
+  }
 </style>
