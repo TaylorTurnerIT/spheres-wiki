@@ -4,7 +4,7 @@ name: Casting
 level: 1
 tags: []
 replaces:
-  - pf1e-both-favored-enemy
+  - pf1e-favored-enemy
   - pf1e-spells
 ---
 

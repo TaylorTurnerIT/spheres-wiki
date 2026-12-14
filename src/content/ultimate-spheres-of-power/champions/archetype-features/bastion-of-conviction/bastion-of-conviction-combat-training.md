@@ -6,10 +6,6 @@ tags:
   - extraordinary
 replaces:
   - pf1e-bonus-feats
-  - pf1e-6th
-  - pf1e-12th
-  - pf1e-15th
-  - pf1e-18th-levels
 ---
 
 A bastion of conviction is considered a Proficient practitioner, gaining spheres and talents as appropriate. A bastion of conviction uses his casting ability modifier as his practitioner modifier.

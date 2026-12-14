@@ -2,7 +2,7 @@
 id: dendrite-secrets
 name: Secrets
 archetypeId: dendrite
-edition: original
+edition: "original"
 level: 1
 tags: []
 alters:

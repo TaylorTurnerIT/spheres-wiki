@@ -1,8 +1,10 @@
 ---
-id: "techsmith-technical-maintenance"
-name: "Technical Maintenance"
+id: techsmith-technical-maintenance
+name: Technical Maintenance
 level: 5
 tags: []
+alters:
+  - blacksmith-artisan-savant
 ---
 
 At 5th level, the techsmith can perform the following maintenance:

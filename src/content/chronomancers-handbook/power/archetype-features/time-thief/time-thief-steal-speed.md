@@ -4,7 +4,7 @@ name: "Steal Speed"
 archetypeId: "time-thief"
 level: 2
 replaces:
-  - "pf1e-rogue-talent-normally"
+  - "pf1e-rogue-talent"
 tags: ["supernatural"]
 ---
 

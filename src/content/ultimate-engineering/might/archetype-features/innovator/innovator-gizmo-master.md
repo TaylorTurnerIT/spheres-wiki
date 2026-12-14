@@ -1,9 +1,9 @@
 ---
-id: "innovator-gizmo-master"
-name: "Gizmo-master"
+id: innovator-gizmo-master
+name: Gizmo-master
 level: 7
 tags: []
-replaces:
+alters:
   - technician-trapmaster
 ---
 

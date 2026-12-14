@@ -5,6 +5,9 @@ level: 1
 tags: []
 replaces:
   - pf1e-bloodragers-class-skills
+mutuallyExclusive: false
+classOverrides:
+  classSkills: Replaced by a trade tradition.
 ---
 
 If this is this character's first level in any class, the saturator may select a trade tradition of his choice, and have a competent trade rank.

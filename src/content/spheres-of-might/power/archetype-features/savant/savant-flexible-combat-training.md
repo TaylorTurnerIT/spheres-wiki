@@ -3,6 +3,7 @@ id: "savant-flexible-combat-training"
 name: "Flexible Combat Training"
 level: 1
 tags: ["extraordinary"]
+replaces: ["thaumaturge-casting", "thaumaturge-magic-talents", "thaumaturge-spell-pool"]
 ---
 
 A savant may combine combat spheres and talents to create powerful martial techniques.

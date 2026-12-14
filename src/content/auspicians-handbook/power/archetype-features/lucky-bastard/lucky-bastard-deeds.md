@@ -5,9 +5,6 @@ archetypeId: "lucky-bastard"
 level: 1
 replaces:
   - "pf1e-rogue-talents"
-  - "pf1e-4th"
-  - "pf1e-12th"
-  - "pf1e-18th-level"
 tags: []
 ---
 

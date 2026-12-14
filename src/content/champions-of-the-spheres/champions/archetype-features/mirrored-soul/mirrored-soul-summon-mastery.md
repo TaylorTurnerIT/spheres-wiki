@@ -15,13 +15,14 @@ tags:
   - supernatural
 replaces:
   - pf1e-summon-monster-i
-  - pf1e-ii
-  - pf1e-iii
-  - pf1e-iv
-  - pf1e-vi
-  - pf1e-vii
-  - pf1e-viii
-  - pf1e-ix
+  - pf1e-summon-monster-ii
+  - pf1e-summon-monster-iii
+  - pf1e-summon-monster-iv
+  - pf1e-summon-monster-v
+  - pf1e-summon-monster-vi
+  - pf1e-summon-monster-vii
+  - pf1e-summon-monster-viii
+  - pf1e-summon-monster-ix
   - pf1e-gate
 ---
 

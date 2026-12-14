@@ -1,8 +1,15 @@
 ---
-id: "emissary-inspiration"
-name: "Inspiration"
+id: emissary-inspiration
+name: Inspiration
 level: 1
-tags: ["extraordinary"]
+tags:
+  - extraordinary
+replaces:
+  - commander-lingering-commands
+alters:
+  - commander-enhanced-tactics
+nonExclusiveTargets:
+  - commander-enhanced-tactics
 ---
 
 An emissary gains an inspiration pool as the investigator<sup>ACG</sup> class ability. An emissary uses his commander level as his investigator level when determining the effects of this ability. Instead of free uses of inspiration on Knowledge, Linguistics, or Spellcraft skill checks, the emissary can use inspiration on Bluff, Diplomacy, Intimidate, Knowledge (local), Linguistics, Perform, and Sense Motive checks without expending a use of inspiration, provided he is trained in the relevant skill.

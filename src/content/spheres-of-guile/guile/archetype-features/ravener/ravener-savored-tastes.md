@@ -1,8 +1,9 @@
 ---
-id: "ravener-savored-tastes"
-name: "Savored Tastes"
-level: 11
-tags: ["extraordinary"]
+id: ravener-savored-tastes
+name: Savored Tastes
+level: 7
+tags:
+  - extraordinary
 replaces:
   - resourceful-foraging
 ---

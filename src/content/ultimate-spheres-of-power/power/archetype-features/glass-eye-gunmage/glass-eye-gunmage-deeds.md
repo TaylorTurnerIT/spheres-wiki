@@ -4,7 +4,7 @@ name: Deeds
 level: 1
 tags: []
 replaces:
-  - pf1e-any-one-deed
+  - pf1e-deeds
 ---
 
 A glass-eye gunmage swaps a pair of deeds for the following. He may choose to swap out any deed he would normally gain from his class at the same level, as specified in the new deed descriptions.

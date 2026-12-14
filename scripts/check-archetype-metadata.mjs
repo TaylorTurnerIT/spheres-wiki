@@ -30,30 +30,44 @@ const VALID_OVERRIDE_KEYS = new Set([
 const VALID_BAB = new Set(["full", "3/4", "half"]);
 const VALID_SAVE = new Set(["good", "poor"]);
 
+const MALFORMED_PF1E_SLUG_RE =
+  /^pf1e-(?:(?:\d+(?:st|nd|rd|th)?(?:-levels?)?|second(?:-level)?|i|ii|iii|iv|v|vi|vii|viii|ix|x|and|or|one|both|either|bonus|abilities|weapons|feats)$|.*(?:normally|counts-as|but-otherwise|treated-as|selected-multiple|granted-by|gained-at|selected-for|including-|optionally-|any-one|both-|either-|instances?-|or-\d|sensedanger|sense-danger-sense|maguss|antipaladin-paladins|furry-of-blows|arcane-weaponeers|saturators-|eschew-materials-.*feat|scribe-scroll-bonus-feat|judgement))/;
+
 function readEntryFrontmatter(filePath, relFile, slug) {
   const text = fs.readFileSync(filePath, "utf8");
   const parts = text.split(/^---\r?$/m);
   if (parts.length < 3) return null;
-  return {
+  const entry = {
     ...normalizeEntryData(parseYaml(parts[1]) ?? {}, relFile),
     sourceBook: slug,
   };
+  return { entry, body: parts.slice(2).join("---") };
 }
 
-function loadBookEntries(slug) {
+function loadBookEntries(slug, bodyByKey) {
   const bookDir = path.join(contentRoot, slug);
   const files = fs.globSync(
     "*/{classes,class-features,archetypes,archetype-features}/**/*.md",
     { cwd: bookDir },
   );
-  return files
-    .sort()
-    .map((file) => readEntryFrontmatter(path.join(bookDir, file), file, slug))
-    .filter(Boolean);
+  const entries = [];
+  for (const file of files.sort()) {
+    const parsed = readEntryFrontmatter(path.join(bookDir, file), file, slug);
+    if (!parsed) continue;
+    entries.push(parsed.entry);
+    if (parsed.entry.type === "archetype-feature") {
+      bodyByKey.set(
+        `${slug}:${parsed.entry.system}:${parsed.entry.id}`,
+        parsed.body,
+      );
+    }
+  }
+  return entries;
 }
 
 function loadCorpus() {
   const bookMetaMap = new Map();
+  const bodyByKey = new Map();
   const books = [];
   for (const slug of fs.readdirSync(contentRoot).sort()) {
     const bookFile = path.join(contentRoot, slug, "_book.yaml");
@@ -64,10 +78,10 @@ function loadCorpus() {
       ...meta,
       slug,
       sourceBookTitle: meta.title,
-      entries: loadBookEntries(slug),
+      entries: loadBookEntries(slug, bodyByKey),
     });
   }
-  return { bookMetaMap, maps: buildResolvedMaps(books) };
+  return { bookMetaMap, bodyByKey, maps: buildResolvedMaps(books) };
 }
 
 function allTargetsOf(feature) {
@@ -142,6 +156,40 @@ function checkPf1eTargets(label, feature, errors) {
       errors.push(
         `${label}: PF1e feature target "${id}" must start with pf1e-`,
       );
+    } else if (MALFORMED_PF1E_SLUG_RE.test(id)) {
+      errors.push(`${label}: malformed PF1e target slug "${id}"`);
+    }
+  }
+}
+
+const SUB_ABILITY_REPLACE_RULES = [
+  {
+    target: "striker-tension",
+    pattern: /\breplaces\b[^.]*\btension techniques?\b/i,
+    reason:
+      "replaces a tension technique; should alter striker-tension-techniques",
+  },
+  {
+    target: "striker-tension-techniques",
+    pattern: /\breplaces\b[^.]*\btension techniques?\b/i,
+    reason: "replaces specific tension technique(s); should use alters",
+  },
+  {
+    target: "envoy-influence",
+    pattern: /\breplaces\b[^.]*\binfluence use\b/i,
+    reason: "replaces a single influence use; should use alters",
+  },
+  {
+    target: "bravo-incredible-stunt",
+    pattern: /\breplaces\b[^.]*\bincredible stunt\b/i,
+    reason: "replaces a single incredible stunt; should use alters",
+  },
+];
+
+function checkSubAbilityReplaces(label, replaces, body, errors) {
+  for (const rule of SUB_ABILITY_REPLACE_RULES) {
+    if (replaces.includes(rule.target) && rule.pattern.test(body)) {
+      errors.push(`${label}: ${rule.reason} (replaces "${rule.target}")`);
     }
   }
 }
@@ -232,13 +280,19 @@ function checkRegularFeature(af, label, maps, errors) {
   }
 }
 
-function checkFeature(af, maps, errors) {
+function featureBody(af, bodyByKey) {
+  const id = af.canonicalId ?? af.id;
+  return bodyByKey.get(`${af.sourceBook}:${af.system}:${id}`) ?? "";
+}
+
+function checkFeature(af, maps, bodyByKey, errors) {
   const label = `${af.system}:${af.id}`;
   const replaces = af.replaces ?? [];
   const alters = af.alters ?? [];
   checkOverlap(label, replaces, alters, errors);
   checkNonExclusive(label, af, new Set([...replaces, ...alters]), errors);
   checkClassOverrides(label, af.classOverrides, errors);
+  checkSubAbilityReplaces(label, replaces, featureBody(af, bodyByKey), errors);
   if (af.isAlternateClassFeature) {
     checkAcfFeature(af, maps, errors);
   } else {
@@ -246,22 +300,44 @@ function checkFeature(af, maps, errors) {
   }
 }
 
-function checkReferences(maps, errors) {
+function checkCompatiblePartner(arc, partnerId, maps, errors) {
+  const partner = maps.archetypeMap.get(`${arc.system}:${partnerId}`);
+  if (!partner) {
+    errors.push(
+      `archetype ${arc.system}:${arc.id}: unknown compatibleWith archetype "${partnerId}"`,
+    );
+    return;
+  }
+  if (partner.className !== arc.className) {
+    errors.push(
+      `archetype ${arc.system}:${arc.id}: compatibleWith "${partnerId}" belongs to class "${partner.className}", not "${arc.className}"`,
+    );
+  }
+}
+
+function checkCompatibleWith(arc, maps, errors) {
+  for (const partnerId of arc.compatibleWith ?? []) {
+    checkCompatiblePartner(arc, partnerId, maps, errors);
+  }
+}
+
+function checkReferences(maps, bodyByKey, errors) {
   for (const arc of maps.archetypeMap.values()) {
     if (!hasClass(maps, arc.system, arc.className)) {
       errors.push(
         `archetype ${arc.system}:${arc.id}: unknown className "${arc.className}"`,
       );
     }
+    checkCompatibleWith(arc, maps, errors);
   }
   for (const af of maps.archetypeFeatureMap.values()) {
-    checkFeature(af, maps, errors);
+    checkFeature(af, maps, bodyByKey, errors);
   }
 }
 
-const { bookMetaMap, maps } = loadCorpus();
+const { bookMetaMap, bodyByKey, maps } = loadCorpus();
 const errors = [];
-checkReferences(maps, errors);
+checkReferences(maps, bodyByKey, errors);
 checkSphereClassAttachments(maps, bookMetaMap, errors);
 
 if (errors.length > 0) {

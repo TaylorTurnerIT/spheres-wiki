@@ -6,10 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-hero-powers
-  - pf1e-6th
-  - pf1e-10th
-  - pf1e-14th
-  - pf1e-18th-level
+mutuallyExclusive: false
 ---
 
 A mighty morpher is considered an Expert practitioner, gaining spheres and talents as appropriate, and may choose either Charisma, Intelligence, or Wisdom as their practitioner modifier.

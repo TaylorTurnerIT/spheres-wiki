@@ -4,13 +4,7 @@ name: Induced Mutations
 level: 1
 tags: []
 replaces:
-  - pf1e-saturators-4th-level
-  - pf1e-8th-level
-  - pf1e-12th-level
-  - pf1e-or-16th-level-bloodline-power
-  - pf1e-may-be-selected-multiple-times
-  - pf1e-saturators-8th-level
-  - pf1e-or-12th-level-bloodline-power
+  - pf1e-bloodline-power
 ---
 
 The saturator has learned to deliberately configure their surging power in a variety of ways and gains exclusive access to the following bloodline mutations.

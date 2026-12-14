@@ -6,6 +6,7 @@ level: 1
 tags: []
 alters:
   - hedgewitch-traditions
+mutuallyExclusive: false
 ---
 
 Choosing the Triple Goddess archetype replaces one of the character's traditions.

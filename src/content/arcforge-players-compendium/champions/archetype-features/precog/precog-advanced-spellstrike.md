@@ -5,7 +5,7 @@ level: 2
 tags:
   - supernatural
 alters:
-  - pf1e-but-otherwise-counts-as-spellstrike
+  - pf1e-spellstrike
 ---
 
 At 2nd level, whenever a precog uses a standard action to activate any magic sphere ability that requires a touch attack, he can deliver the spell through any weapon he is wielding (including ranged weapons). Instead of making a touch attack to deliver the effect, a precog can make one free attack with his weapon (at his highest base attack bonus) as part of activating this ability; this attack is treated as an attack action.

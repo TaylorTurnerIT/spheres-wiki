@@ -6,6 +6,9 @@ tags:
   - extraordinary
 alters:
   - kingking-nobility
+classOverrides:
+  alignment: Populist
+  classSkills: Knowledge (local) is always a class skill instead of Knowledge (nobility).
 ---
 
 At 1st level, the kingking's alignment becomes populist (see Alignment Axis: Monarchism vs. Populism later in this book).

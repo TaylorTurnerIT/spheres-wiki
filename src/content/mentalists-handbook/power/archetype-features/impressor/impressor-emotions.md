@@ -5,9 +5,6 @@ archetypeId: "impressor"
 level: 1
 replaces:
   - "pf1e-armor-training-1"
-  - "pf1e-2"
-  - "pf1e-3"
-  - "pf1e-4"
 tags: []
 ---
 

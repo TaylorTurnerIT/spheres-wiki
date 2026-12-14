@@ -1,9 +1,10 @@
 ---
-id: "chaos-shifter-drill-claw"
-name: "Drill Claw"
+id: chaos-shifter-drill-claw
+name: Drill Claw
 level: 1
-tags: ["extraordinary"]
-replaces:
+tags:
+  - extraordinary
+alters:
   - striker-tension-techniques
 ---
 

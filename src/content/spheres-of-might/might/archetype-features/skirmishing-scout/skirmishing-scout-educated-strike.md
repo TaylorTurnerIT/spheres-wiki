@@ -1,8 +1,11 @@
 ---
-id: "skirmishing-scout-educated-strike"
-name: "Educated Strike"
+id: skirmishing-scout-educated-strike
+name: Educated Strike
 level: 1
-tags: ["extraordinary"]
+tags:
+  - extraordinary
+alters:
+  - striker-tension-techniques
 ---
 
 At 1st level, a skirmishing scout gains the following tension technique:

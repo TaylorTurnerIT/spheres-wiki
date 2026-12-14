@@ -1,10 +1,10 @@
 ---
-id: "sphere-psion-bonus-feats"
-name: "Bonus Feats"
+id: sphere-psion-bonus-feats
+name: Bonus Feats
 level: 1
 tags: []
 alters:
-  - "pf1e-bonus"
+  - pf1e-bonus-feats
 ---
 
 A sphere psion's bonus feats may be spent to gain an extra magic talent, drawback, proxy, and theurge feats, or any feat which has casting as a prerequisite (item creation feats, metamagic feats, Sphere Focus, Circle Casting, etc.).

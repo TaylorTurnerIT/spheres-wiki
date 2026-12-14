@@ -1,9 +1,10 @@
 ---
-id: "strong-style-grappler-strong-style-technique"
-name: "Strong Style Technique"
+id: strong-style-grappler-strong-style-technique
+name: Strong Style Technique
 level: 1
-tags: ["extraordinary"]
-replaces:
+tags:
+  - extraordinary
+alters:
   - striker-tension-techniques
 ---
 

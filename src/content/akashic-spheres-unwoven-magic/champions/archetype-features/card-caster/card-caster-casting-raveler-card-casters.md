@@ -3,10 +3,6 @@ id: card-caster-casting-raveler-card-casters
 name: Casting Raveler Card Casters
 level: 1
 tags: []
-replaces:
-  - raveler-bonus-feats
-  - raveler-casting
-mutuallyExclusive: false
 ---
 
 This archetype can be combined with the casting raveler archetype, even though they replace or modify the same class features. When combining these archetypes, the casting raveler archetype is applied first, followed by the card casting raveler archetype with the following adjustments:

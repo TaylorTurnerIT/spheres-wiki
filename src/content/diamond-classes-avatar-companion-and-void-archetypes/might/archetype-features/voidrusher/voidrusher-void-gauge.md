@@ -1,9 +1,10 @@
 ---
-id: "voidrusher-void-gauge"
-name: "Void Gauge"
+id: voidrusher-void-gauge
+name: Void Gauge
 level: 1
-tags: ["supernatural"]
-replaces:
+tags:
+  - supernatural
+alters:
   - striker-tension-techniques
 ---
 

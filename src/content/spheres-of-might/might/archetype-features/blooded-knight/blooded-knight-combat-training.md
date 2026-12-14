@@ -8,7 +8,7 @@ replaces:
   - pf1e-tactician
   - pf1e-greater-tactician
   - pf1e-mighty-charge
-  - pf1e-and
+  - pf1e-master-tactician
 ---
 
 A blooded knight is considered an Expert practitioner, gaining spheres and talents as appropriate.

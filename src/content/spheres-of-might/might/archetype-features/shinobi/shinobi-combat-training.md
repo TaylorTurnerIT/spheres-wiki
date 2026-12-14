@@ -6,10 +6,6 @@ tags:
   - extraordinary
 replaces:
   - pf1e-ninja-tricks
-  - pf1e-6th
-  - pf1e-10th
-  - pf1e-14th
-  - pf1e-18th-level
 ---
 
 A shinobi is considered an adept practitioner, gaining spheres and talents as appropriate. Shinobis use Charisma as their practitioner modifier.

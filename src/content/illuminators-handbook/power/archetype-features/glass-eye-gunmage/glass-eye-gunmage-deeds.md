@@ -4,7 +4,7 @@ name: "Deeds"
 archetypeId: "glass-eye-gunmage"
 level: 1
 replaces:
-  - "pf1e-one"
+  - "pf1e-deeds"
 tags: []
 ---
 

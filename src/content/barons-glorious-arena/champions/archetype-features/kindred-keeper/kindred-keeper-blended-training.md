@@ -4,7 +4,8 @@ name: Blended Training
 level: 1
 tags: []
 replaces:
-  - pf1e-either-life-or-protection-sphere
+  - pf1e-magic-talents
+  - pf1e-necromantic-focus
 ---
 
 A kindred keeper gains a magic, combat, or skill talent (some of which are required to be [utility] talents) at the listed levels using the journeyman talent progression.

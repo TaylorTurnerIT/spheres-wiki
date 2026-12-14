@@ -4,6 +4,14 @@ import {
   splitCellText,
 } from "@/lib/archetypeSwapTable";
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
 /**
  * A feature link for the progression table. It keeps the source table's
  * sub-ability name, which the archetype swapper needs to pick a replacement.
@@ -15,17 +23,8 @@ function specialFeatureLink(
   displayLabel = featureName,
 ): string {
   const sub = sourceSubAbility(sourceText, featureId, featureName);
-  const data = sub
-    ? ` data-sub-ability="${sub.replaceAll('"', "&quot;")}"`
-    : "";
-  return `<a href="#${featureId}" class="table-feature-link"${data}>${displayLabel}</a>`;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+  const data = sub ? ` data-sub-ability="${escapeHtml(sub)}"` : "";
+  return `<a href="#${escapeHtml(featureId)}" class="table-feature-link"${data}>${escapeHtml(displayLabel)}</a>`;
 }
 
 function isCoveredByIncluded(
@@ -41,7 +40,7 @@ function isCoveredByIncluded(
       .replace(/\s*\((?:ex|su|sp)\)$/i, "")
       .replaceAll("’", "'")
       .toLowerCase();
-    return base.endsWith(` ${lower}`);
+    return base.endsWith(` ${lower}`) || base.endsWith(` ${lower}s`);
   });
 }
 
@@ -54,7 +53,8 @@ export function buildSpecialCell(
   sourceText: string | undefined,
   baseNames: ReadonlyMap<string, string>,
 ): string {
-  if (featsAtLevel.length === 0) return sourceText || "—";
+  if (featsAtLevel.length === 0)
+    return sourceText ? escapeHtml(sourceText) : "—";
   const includedIds = new Set(featsAtLevel.map((feature) => feature.id));
   const links = featsAtLevel.map((feature) =>
     specialFeatureLink(feature.id, feature.name, sourceText),

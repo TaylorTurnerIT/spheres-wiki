@@ -1,9 +1,10 @@
 ---
-id: "voidrusher-shadow-of-the-void"
-name: "Shadow of the Void"
+id: voidrusher-shadow-of-the-void
+name: Shadow of the Void
 level: 1
-tags: ["supernatural"]
-replaces:
+tags:
+  - supernatural
+alters:
   - striker-tension
 ---
 

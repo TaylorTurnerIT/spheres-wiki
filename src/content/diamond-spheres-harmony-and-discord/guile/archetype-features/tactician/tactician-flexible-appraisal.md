@@ -7,6 +7,8 @@ replaces:
   - pf1e-swift-alchemy
 alters:
   - pf1e-studied-combat
+nonExclusiveTargets:
+  - pf1e-swift-alchemy
 ---
 
 At 4th level, whenever the tactician would expend one use of inspiration to ignore the 24 hour limit when making a creature his studied target, he can instead outwit the creature as a cost or spend 1 notion from his active theory.

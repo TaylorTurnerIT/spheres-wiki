@@ -1,8 +1,9 @@
 ---
-id: "vanguard-sentinel-supersymmetries"
-name: "Supersymmetries"
+id: vanguard-sentinel-supersymmetries
+name: Supersymmetries
 level: 4
-tags: ["supernatural"]
+tags:
+  - supernatural
 replaces:
   - sentinel-sentinels-imposition
   - sentinel-deathless-challenge
@@ -10,6 +11,7 @@ replaces:
   - sentinel-instant-challenge
   - sentinel-sentinels-wrath
   - sentinel-invincible-soul
+  - sentinel-empowering-challenge
 ---
 
 As a vanguard progresses in levels, she discovers new ways to manipulate reality's fundamental forces to fortify herself.

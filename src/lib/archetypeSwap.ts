@@ -12,6 +12,7 @@ export interface SwapFeature {
   alters: string[];
   mutuallyExclusive: boolean;
   nonExclusiveTargets?: string[];
+  compatibleWith?: string[];
   classOverrides: Record<string, string>;
   /** Optional rendered rules HTML used for level-bound conflict checks */
   html?: string;
@@ -112,6 +113,12 @@ function isExclusiveClaim(claim: Claim): boolean {
 /** Only different archetypes conflict, and only when both claims are exclusive. */
 function isExclusivePair(a: Claim, b: Claim): boolean {
   if (a.feature.archetypeId === b.feature.archetypeId) return false;
+  if (
+    a.feature.compatibleWith?.includes(b.feature.archetypeId) ||
+    b.feature.compatibleWith?.includes(a.feature.archetypeId)
+  ) {
+    return false;
+  }
   return isExclusiveClaim(a) && isExclusiveClaim(b);
 }
 
@@ -296,6 +303,7 @@ const HYPHEN_ORDINALS = `${SINGLE_ORDINAL}-?(?:(?:,? (?:and|or)|,) ${SINGLE_ORDI
 const CARDINALS = String.raw`\d+(?:(?:,? (?:and|or)|,) \d+)*`;
 
 const SHORT_BASE_ALIASES: Record<string, readonly string[]> = {
+  "bestial trait": ["bestial talent"],
   "combat feat": ["bonus feat", "bonus combat feat"],
   "magic talent": ["bonus talent", "talent"],
   "reaper cult": ["cult"],

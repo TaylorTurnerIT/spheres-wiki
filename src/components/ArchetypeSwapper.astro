@@ -8,6 +8,7 @@ interface ArchetypeOption {
   desc: string;
   prefSystem?: string;
   provenance?: string;
+  compatibleWith?: string[];
 }
 
 interface Props {
@@ -24,17 +25,27 @@ async function renderFeatureContent(collEntry: any) {
   return collEntry ? (await render(collEntry)).Content : null;
 }
 
+const compatibleByArchetype = new Map(
+  options
+    .filter((opt) => opt.compatibleWith && opt.compatibleWith.length > 0)
+    .map((opt) => [opt.id, opt.compatibleWith as string[]]),
+);
+
 function serializeFeature(feature: ArchetypeFeatureEntry) {
   const toJson = (value: unknown, fallback: unknown) => JSON.stringify(value ?? fallback);
+  const archetypeId = feature.isAlternateClassFeature
+    ? feature.id
+    : feature.archetypeId;
   return {
     id: feature.id,
     name: feature.name,
-    archetypeId: feature.isAlternateClassFeature ? feature.id : feature.archetypeId,
+    archetypeId,
     level: JSON.stringify(feature.level),
     replaces: toJson(feature.replaces, []),
     alters: toJson(feature.alters, []),
     mutuallyExclusive: JSON.stringify(feature.mutuallyExclusive !== false),
     nonExclusiveTargets: toJson(feature.nonExclusiveTargets, []),
+    compatibleWith: toJson(compatibleByArchetype.get(archetypeId), []),
     classOverrides: toJson(feature.classOverrides, {}),
   };
 }
@@ -71,6 +82,7 @@ const renderedFeatures = await Promise.all(
     data-alters={feature.alters}
     data-mutually-exclusive={feature.mutuallyExclusive}
     data-non-exclusive-targets={feature.nonExclusiveTargets}
+    data-compatible-with={feature.compatibleWith}
     data-class-overrides={feature.classOverrides}
   >
     <div class="archetype-feature-rendered-content">
@@ -204,6 +216,9 @@ function readTemplateFeature(t: HTMLTemplateElement): RenderedSwapFeature {
   const nonExclusiveTargets = t.dataset.nonExclusiveTargets
     ? (JSON.parse(t.dataset.nonExclusiveTargets) as string[])
     : [];
+  const compatibleWith = t.dataset.compatibleWith
+    ? (JSON.parse(t.dataset.compatibleWith) as string[])
+    : [];
   return {
     featureId: t.dataset.featureId!,
     name: t.dataset.name!,
@@ -213,6 +228,7 @@ function readTemplateFeature(t: HTMLTemplateElement): RenderedSwapFeature {
     alters: JSON.parse(t.dataset.alters!),
     mutuallyExclusive: JSON.parse(t.dataset.mutuallyExclusive!),
     ...(nonExclusiveTargets.length > 0 ? { nonExclusiveTargets } : {}),
+    ...(compatibleWith.length > 0 ? { compatibleWith } : {}),
     classOverrides: JSON.parse(t.dataset.classOverrides!),
     html: body?.innerHTML ?? '',
   };

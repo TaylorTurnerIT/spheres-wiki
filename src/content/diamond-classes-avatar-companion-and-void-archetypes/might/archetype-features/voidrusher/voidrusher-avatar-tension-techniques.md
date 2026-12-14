@@ -1,10 +1,11 @@
 ---
-id: "voidrusher-avatar-tension-techniques"
-name: "Avatar Tension Techniques"
+id: voidrusher-avatar-tension-techniques
+name: Avatar Tension Techniques
 level: 1
-tags: ["supernatural"]
-replaces:
-  - striker-tension
+tags:
+  - supernatural
+alters:
+  - striker-tension-techniques
 ---
 
 The voidrusher gains the following tension techniques:

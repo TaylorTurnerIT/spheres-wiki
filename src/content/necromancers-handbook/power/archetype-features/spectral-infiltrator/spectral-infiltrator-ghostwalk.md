@@ -4,10 +4,9 @@ name: "Ghostwalk"
 archetypeId: "spectral-infiltrator"
 level: 1
 replaces:
-  - "pf1e-trap-sensedanger-sense"
+  - "pf1e-trap-sense"
+  - "pf1e-danger-sense"
   - "pf1e-rogue-talents"
-  - "pf1e-6th"
-  - "pf1e-14th-level"
 tags: ["supernatural"]
 ---
 

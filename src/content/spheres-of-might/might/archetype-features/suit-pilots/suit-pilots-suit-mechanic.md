@@ -1,7 +1,7 @@
 ---
-id: "suit-pilots-suit-mechanic"
-name: "Suit Mechanic"
-level: 10
+id: suit-pilots-suit-mechanic
+name: Suit Mechanic
+level: 1
 tags: []
 replaces:
   - technician-danger-sense

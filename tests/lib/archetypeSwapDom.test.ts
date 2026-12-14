@@ -510,6 +510,22 @@ describe("plain table cells", () => {
       baseNames,
     );
     expect(shifterCell).not.toContain("spell points");
+
+    const advisorCell = buildSpecialCell(
+      [{ id: "advisor-lessons", name: "Advisor Lessons" }],
+      "Factotum +1, lesson",
+      new Map([["advisor-lessons", "Advisor Lessons"]]),
+    );
+    expect(advisorCell).not.toContain("lesson<");
+    expect(advisorCell).not.toMatch(/,\s*lesson$/);
+    expect(advisorCell).toContain("Factotum +1");
+
+    const escapedCell = buildSpecialCell(
+      [],
+      "<script>alert(1)</script>",
+      new Map(),
+    );
+    expect(escapedCell).toBe("&lt;script&gt;alert(1)&lt;/script&gt;");
   });
 
   it("keeps both non-exclusive archetypes when stacking replacements at different levels", () => {

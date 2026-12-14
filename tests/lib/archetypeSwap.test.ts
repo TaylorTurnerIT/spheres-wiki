@@ -462,7 +462,37 @@ describe("boundLevels", () => {
       "This replaces the invocations class feature gained at 1st level - the eldritch cultist gains access to invocations at 3rd level.",
       [1],
     ],
+    [
+      "Bestial Trait",
+      "This replaces the bestial talent gained at 8th level.",
+      [8],
+    ],
   ])("reads the levels of %s", (baseName, rules, levels) => {
     expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);
+  });
+
+  it("allows explicitly compatible archetype pairs while blocking unrelated conflicts", () => {
+    const features = [
+      feature("card-weaving", "Cardweaving", {
+        archetypeId: "card-caster",
+        alters: ["raveler-magicweaving"],
+        compatibleWith: ["casting-raveler"],
+      }),
+      feature("focused-magicweaving", "Focused Magicweaving", {
+        archetypeId: "casting-raveler",
+        alters: ["raveler-magicweaving"],
+      }),
+      feature("martial-ravels", "Martial Ravels", {
+        archetypeId: "martial-raveler",
+        replaces: ["raveler-magicweaving"],
+      }),
+    ];
+    expect(findArchetypeConflict([features[0], features[1]])).toBeNull();
+    expect(findArchetypeConflict([features[0], features[2]])).toEqual({
+      kind: "replace-alter",
+      target: "raveler-magicweaving",
+      first: "martial-raveler",
+      second: "card-caster",
+    });
   });
 });

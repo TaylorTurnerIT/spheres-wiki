@@ -1,8 +1,9 @@
 ---
-id: "adamantine-scientist-power-fist"
-name: "Power Fist"
-level: 5
-tags: ["extraordinary"]
+id: adamantine-scientist-power-fist
+name: Power Fist
+level: 1
+tags:
+  - extraordinary
 alters:
   - technician-inventions
 ---

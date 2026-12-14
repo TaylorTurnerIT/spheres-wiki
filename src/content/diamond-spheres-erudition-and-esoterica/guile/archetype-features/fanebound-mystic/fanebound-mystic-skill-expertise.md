@@ -6,10 +6,6 @@ tags:
   - extraordinary
 replaces:
   - pf1e-focus-powers
-  - pf1e-5th
-  - pf1e-9th
-  - pf1e-13th
-  - pf1e-17th-level
 ---
 
 The fanebound mystic is a Trained operative, gaining skill spheres and talents as described in Using Spheres of Guile.

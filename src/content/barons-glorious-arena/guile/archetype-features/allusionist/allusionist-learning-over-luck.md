@@ -1,7 +1,7 @@
 ---
 id: allusionist-learning-over-luck
 name: Learning over Luck
-level: 1
+level: 2
 tags:
   - extraordinary
 alters:

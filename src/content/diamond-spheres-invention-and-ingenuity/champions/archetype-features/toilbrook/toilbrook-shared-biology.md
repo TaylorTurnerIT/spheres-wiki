@@ -6,7 +6,7 @@ tags:
   - supernatural
 alters:
   - pf1e-witchs-familiar
-  - pf1e-is-treated-as-removing-share-spells
+  - pf1e-share-spells
   - pf1e-deliver-touch-spells
 ---
 

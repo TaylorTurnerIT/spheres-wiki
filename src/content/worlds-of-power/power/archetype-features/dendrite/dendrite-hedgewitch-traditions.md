@@ -2,7 +2,7 @@
 id: dendrite-hedgewitch-traditions
 name: Hedgewitch Traditions
 archetypeId: dendrite
-edition: original
+edition: "original"
 level: 1
 tags: []
 replaces:

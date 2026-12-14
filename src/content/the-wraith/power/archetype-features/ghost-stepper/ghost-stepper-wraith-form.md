@@ -6,8 +6,6 @@ level: 1
 replaces:
   - "pf1e-rogue-talents"
   - "pf1e-ninja-tricks"
-  - "pf1e-8th"
-  - "pf1e-14th-levels"
   - "pf1e-track"
   - "pf1e-slayer-talents"
 alters:

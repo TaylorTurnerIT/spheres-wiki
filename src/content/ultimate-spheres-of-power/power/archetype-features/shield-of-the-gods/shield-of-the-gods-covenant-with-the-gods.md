@@ -4,7 +4,7 @@ name: Covenant with the Gods
 level: 1
 tags: []
 replaces:
-  - pf1e-judgement
+  - pf1e-judgment
 ---
 
 The shield of the gods can use sphere abilities to protect and enhance herself. As a swift action, she may use any aegis of the Protection sphere, any consecration of the Fate sphere, or any creature-targeting enhancement from the Enhancement sphere that has a duration greater than instantaneous. She can not include other creatures in this casting. She may use a talent she does not possess in this casting, provided she has all the prerequisites and she possesses the base sphere.

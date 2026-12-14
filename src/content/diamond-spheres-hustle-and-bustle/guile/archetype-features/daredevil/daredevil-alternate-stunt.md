@@ -3,7 +3,7 @@ id: daredevil-alternate-stunt
 name: Alternate Stunt
 level: 1
 tags: []
-replaces:
+alters:
   - bravo-incredible-stunt
 ---
 

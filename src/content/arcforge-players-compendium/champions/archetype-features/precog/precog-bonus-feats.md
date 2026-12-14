@@ -4,7 +4,7 @@ name: Bonus Feats
 level: 1
 tags: []
 alters:
-  - pf1e-maguss-bonus-feats
+  - pf1e-bonus-feats
 ---
 
 A precog can select the Extra Magic Talent or Extra Skill Talent feat as a bonus feat in addition to the feats normally available. This alters the magus's bonus feats.

@@ -2,7 +2,7 @@
 id: dendrite-grand-secrets
 name: Grand Secrets
 archetypeId: dendrite
-edition: original
+edition: "original"
 level: 1
 tags: []
 alters:

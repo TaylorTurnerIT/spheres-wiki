@@ -2,6 +2,8 @@
 id: card-caster
 name: Card Caster
 className: raveler
+compatibleWith:
+  - casting-raveler
 tags: []
 ---
 

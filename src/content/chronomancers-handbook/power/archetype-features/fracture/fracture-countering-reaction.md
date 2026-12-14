@@ -4,7 +4,7 @@ name: "Countering Reaction"
 archetypeId: "fracture"
 level: 14
 replaces:
-  - "pf1e-bonus-feat-normally"
+  - "pf1e-bonus-feat"
 tags: ["supernatural"]
 ---
 

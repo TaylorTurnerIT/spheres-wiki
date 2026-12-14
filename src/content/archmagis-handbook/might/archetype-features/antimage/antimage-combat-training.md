@@ -5,7 +5,10 @@ level: 1
 tags: []
 replaces:
   - pf1e-spells
-  - pf1e-optionally-smite-evil-or-smite-good
+  - pf1e-smite-evil-or-smite-good
+  - pf1e-aura-of-justice-or-aura-of-vengeance
+nonExclusiveTargets:
+  - pf1e-smite-evil-or-smite-good
   - pf1e-aura-of-justice-or-aura-of-vengeance
 ---
 

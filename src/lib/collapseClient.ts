@@ -154,7 +154,12 @@ export function bindCollapseToggle(
   const isCollapsed =
     target.getAttribute("aria-hidden") === "true" ||
     target.getAttribute("hidden") === "until-found";
-  setHiddenUntilFound(target, isCollapsed);
+  const prefHidden =
+    btn.hidden ||
+    (target.hidden && target.getAttribute("hidden") !== "until-found");
+  if (!prefHidden) {
+    setHiddenUntilFound(target, isCollapsed);
+  }
   if (isCollapsed) {
     btn.setAttribute("aria-expanded", "false");
     btn.classList.add("is-collapsed");
