@@ -149,8 +149,8 @@ export function buildTagBrowseRows(maps: TagBrowseMaps): BrowseRow[] {
         sphereIndex,
       );
       const bookTitle =
-        tag.sourceBook === "__built-in__"
-          ? "Built-in"
+        !tag.sourceBook || tag.sourceBook.startsWith("__")
+          ? ""
           : (maps.bookMetaMap.get(tag.sourceBook)?.title ?? tag.sourceBook);
 
       return {

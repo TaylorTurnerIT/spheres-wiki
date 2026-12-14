@@ -3,6 +3,7 @@ import { BROWSE_SSR_CAP, browseTailResponse } from "../../src/lib/browseRow";
 import {
   buildTagDetailsFromMaps,
   type TagDetailMaps,
+  tagDetailColumns,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
 } from "../../src/lib/tagDetail";
@@ -80,6 +81,17 @@ function makeFixtureMaps(): TagDetailMaps {
         priority: 20,
         description: "Combat-focused options.",
         sourceBook: "som",
+      },
+    ],
+    [
+      "magic-item",
+      {
+        type: "tag",
+        id: "magic-item",
+        label: "Magic Item",
+        priority: 3,
+        description: "A magic item.",
+        sourceBook: "__built-in__",
       },
     ],
     [
@@ -227,7 +239,7 @@ function seedExtraTalents(maps: TagDetailMaps, count: number): void {
 }
 
 describe("tagDetail browse builder", () => {
-  it("builds BrowseRow[] across all entry types, excludes self tag, and uses capitalized fallbacks", () => {
+  it("builds BrowseRow[] across all entry types with separate sphere and category cells", () => {
     const maps = makeFixtureMaps();
     const details = buildTagDetailsFromMaps(maps, new Map());
 
@@ -250,7 +262,18 @@ describe("tagDetail browse builder", () => {
       categoryLabel: "Sphere",
       cells: {
         type: "Sphere",
+        sphere: "",
+        itemCategory: "",
+        sourceBook: "Ultimate Spheres of Power",
+      },
+    });
+    expect(byId.get("flame-blast")).toMatchObject({
+      category: "talent",
+      categoryLabel: "Talent",
+      cells: {
+        type: "Talent",
         sphere: "Destruction",
+        itemCategory: "",
         sourceBook: "Ultimate Spheres of Power",
       },
     });
@@ -259,7 +282,8 @@ describe("tagDetail browse builder", () => {
       categoryLabel: "Talent",
       cells: {
         type: "Talent",
-        sphere: "Talent",
+        sphere: "",
+        itemCategory: "",
         sourceBook: "Spheres of Might",
       },
     });
@@ -268,7 +292,8 @@ describe("tagDetail browse builder", () => {
       categoryLabel: "Magic Item",
       cells: {
         type: "Magic Item",
-        sphere: "Ring",
+        sphere: "",
+        itemCategory: "Ring",
         sourceBook: "Ultimate Spheres of Power",
       },
     });
@@ -277,7 +302,8 @@ describe("tagDetail browse builder", () => {
       categoryLabel: "Class",
       cells: {
         type: "Class",
-        sphere: "Class",
+        sphere: "",
+        itemCategory: "",
         sourceBook: "Spheres of Might",
       },
     });
@@ -286,10 +312,20 @@ describe("tagDetail browse builder", () => {
       categoryLabel: "Drawback",
       cells: {
         type: "Drawback",
-        sphere: "Casting Traditions",
+        sphere: "",
+        itemCategory: "",
         sourceBook: "Ultimate Spheres of Power",
       },
     });
+
+    expect(tagDetailColumns(combat.rows).map((c) => c.label)).toEqual([
+      "Name",
+      "Type",
+      "Sphere",
+      "Category",
+      "Tags",
+      "Source Book",
+    ]);
 
     expect(tagDetailSystemOptions(combat.rows).map((o) => o.value)).toEqual([
       "power",
@@ -308,6 +344,25 @@ describe("tagDetail browse builder", () => {
     expect(empty?.rows).toEqual([]);
   });
 
+  it("omits redundant Type and Sphere columns on magic-item-only tags and hides category tag pill", () => {
+    const maps = makeFixtureMaps();
+    const magicItem = buildTagDetailsFromMaps(maps, new Map()).get(
+      "magic-item",
+    );
+    if (!magicItem) throw new Error("Missing magic-item detail");
+
+    expect(tagDetailColumns(magicItem.rows).map((c) => c.label)).toEqual([
+      "Name",
+      "Category",
+      "Tags",
+      "Source Book",
+    ]);
+    const ring = magicItem.rows[0];
+    expect(ring?.cells?.itemCategory).toBe("Ring");
+    expect(ring?.displayTags).not.toContain("ring");
+    expect(ring?.displayTags).not.toContain("magic-item");
+  });
+
   it("excludes self and entry-type tags from displayTags while keeping full tags for filtering", () => {
     const maps = makeFixtureMaps();
     const combat = buildTagDetailsFromMaps(maps, new Map()).get("combat");
@@ -323,14 +378,20 @@ describe("tagDetail browse builder", () => {
     }
   });
 
-  it("excludes self tag from displayTags on system-tag detail rows and serves > BROWSE_SSR_CAP tails", async () => {
+  it("omits Built-in source book on system tags and serves > BROWSE_SSR_CAP tails", async () => {
     const maps = makeFixtureMaps();
     seedExtraTalents(maps, BROWSE_SSR_CAP + 5);
 
     const details = buildTagDetailsFromMaps(maps, new Map());
     const talentDetail = details.get("talent");
     if (!talentDetail) throw new Error("Missing talent detail");
-    expect(talentDetail.bookTitle).toBe("Built-in");
+    expect(talentDetail.bookTitle).toBe("");
+    expect(tagDetailColumns(talentDetail.rows).map((c) => c.label)).toEqual([
+      "Name",
+      "Sphere",
+      "Tags",
+      "Source Book",
+    ]);
     expect(talentDetail.rows.length).toBeGreaterThan(BROWSE_SSR_CAP);
     for (const row of talentDetail.rows) {
       expect(row.tags).toContain("talent");

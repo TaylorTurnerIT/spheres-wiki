@@ -283,9 +283,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     // Zebra striping restarts in every letter group, so there is none.
     expect(table).not.toContain("nth-child(even)");
     expect(table).toContain('class="browse-letter-group" data-letter={letter}');
-    // The description toggle shares the A–Z row instead of the filter row.
+    // The description toggle stays out of the filter row and shares the table bar with the count.
     expect(table).toMatch(
-      /class="browse-jump-row"[\s\S]*-jump`[\s\S]*<\/nav>[\s\S]*<label class="browse-desc-toggle">/,
+      /browse-jump-row[\s\S]*-jump`[\s\S]*<\/nav>[\s\S]*class="browse-table-bar"[\s\S]*browse-count-summary[\s\S]*<label class="browse-desc-toggle">/,
     );
     expect(controls).not.toContain("-desc`");
     expect(feats).not.toContain("feats-intro");
