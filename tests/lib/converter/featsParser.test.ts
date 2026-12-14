@@ -1,0 +1,174 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { classifyArchivePage } from "../../../scripts/converter/core/classifier.mjs";
+import { loadBookLexicon } from "../../../scripts/converter/core/lexicon.mjs";
+import { buildRepoLinkResolver } from "../../../scripts/converter/core/markup.mjs";
+import { runConversionPipeline } from "../../../scripts/converter/core/pipeline.mjs";
+import { parseFeatsPage } from "../../../scripts/converter/parsers/feats.mjs";
+
+const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const ARCHIVE_DIR =
+  "/Users/taylor/Projects/spheresofpower-wikidot-archive/pages";
+const hasArchive = fs.existsSync(ARCHIVE_DIR);
+
+describe("converter/parsers/feats", () => {
+  const lexicon = loadBookLexicon(CONTENT_DIR);
+  const linkResolver = buildRepoLinkResolver(CONTENT_DIR);
+
+  it("preserves multi-paragraph benefits, prerequisites, tags, and skips cross-reference stubs", () => {
+    const raw = [
+      "title:Drawback Feats",
+      "[[tabview]]",
+      "[[tab Ultimate]]",
+      "+ Drawback Feats",
+      "+++ Spellbound Rebuke (Drawback) [DRS]",
+      "^^**Source:** [https://www.drivethrurpg.com/en/product/574642/diamond-spheres-erudition-esoterica Diamond Spheres: Erudition & Esoterica]^^",
+      "",
+      "//The material that your magic is composed of is naturally volatile once destroyed.//",
+      "",
+      "**Prerequisites:** Substantial Magic drawback.",
+      "",
+      "**Benefit:** Whenever a magic object you have created is destroyed, it deals 1d6 damage.",
+      "",
+      "If the sphere effect affected an area, this damage is dealt to all creatures within 5 feet.",
+      "",
+      "**Normal:** Destroyed magic objects deal no damage.",
+      "",
+      "**Special:** You may take this feat only once.",
+      "",
+      "+++ Stub Pointer (Drawback)",
+      "See the [[[proxy-feats | Proxy]]] section.",
+      "[[/tab]]",
+      "[[tab Original]]",
+      "[[include old-drawback-feats]]",
+      "[[/tab]]",
+      "[[/tabview]]",
+      "[[include sop-template]]",
+    ].join("\n");
+
+    const cls = classifyArchivePage({
+      slug: "drawback-feats",
+      rawText: raw,
+      lexicon,
+    });
+    const parsed = parseFeatsPage({
+      slug: "drawback-feats",
+      rawText: raw,
+      classification: cls,
+      lexicon,
+      linkResolver,
+    });
+
+    expect(parsed.quarantined).toEqual([]);
+    expect(parsed.items).toHaveLength(1);
+    const feat = parsed.items[0];
+    expect(feat.relPath).toBe(
+      "diamond-spheres-erudition-and-esoterica/power/feats/drawback/spellbound-rebuke.md",
+    );
+    expect(feat.frontmatter.system).toBeUndefined();
+    expect(feat.frontmatter.tags).toEqual(["drawback"]);
+    expect(feat.meta?.prerequisites).toBe("Substantial Magic drawback.");
+    expect(feat.body).toContain(
+      "If the sphere effect affected an area, this damage is dealt to all creatures within 5 feet.",
+    );
+    expect(feat.body).toContain(
+      "**Normal:** Destroyed magic objects deal no damage.",
+    );
+    expect(feat.body).toContain(
+      "**Special:** You may take this feat only once.",
+    );
+
+    const pipe = runConversionPipeline(parsed.items, { write: false });
+    expect(pipe.errors).toEqual([]);
+    expect(pipe.planned[0].artifacts).toEqual([]);
+    expect(pipe.planned[0].diff?.recall).toBe(1);
+  });
+
+  it("extracts dualSphere, sphere tags, bracket ability tags, and Might/Guile/Champions routing", () => {
+    const dualRaw = [
+      "title:Dual Sphere Feats",
+      "[[include sop-template]]",
+      "++++ Animate Tornado (Dual Sphere)",
+      "**Prerequisites:** Enhancement sphere, Weather sphere, Animate Object, Tornado Lord.",
+      "**Benefits:** You may animate a tornado.",
+    ].join("\n");
+
+    const dualRes = parseFeatsPage({
+      slug: "dual-sphere-feats",
+      rawText: dualRaw,
+      classification: classifyArchivePage({
+        slug: "dual-sphere-feats",
+        rawText: dualRaw,
+        lexicon,
+      }),
+      lexicon,
+      linkResolver,
+    });
+    expect(dualRes.items).toHaveLength(1);
+    expect(dualRes.items[0].frontmatter).toMatchObject({
+      id: "animate-tornado",
+      sphere: "enhancement",
+      dualSphere: "weather",
+    });
+
+    const guileRaw = [
+      "title:Operative Feats",
+      "[[include sog-template]]",
+      "+ ##4B0092|Operative Feats##",
+      "++++ Nebulous Preparation [Plan]",
+      "**Prerequisites:** Study sphere.",
+      "**Benefit:** Prepare formulas quickly.",
+    ].join("\n");
+    const guileRes = parseFeatsPage({
+      slug: "operative-feats",
+      rawText: guileRaw,
+      classification: classifyArchivePage({
+        slug: "operative-feats",
+        rawText: guileRaw,
+        lexicon,
+      }),
+      lexicon,
+      linkResolver,
+    });
+    expect(guileRes.items).toHaveLength(1);
+    expect(guileRes.items[0].relPath).toBe(
+      "spheres-of-guile/guile/feats/operative/nebulous-preparation.md",
+    );
+    expect(guileRes.items[0].frontmatter.tags).toEqual(["operative", "plan"]);
+  });
+
+  it.skipIf(!hasArchive)(
+    "converts golden archive feat pages (drawback-feats, chance-feats) with 0 errors and >=99% recall",
+    () => {
+      const items = ["drawback-feats", "chance-feats"].flatMap((slug) => {
+        const rawText = fs.readFileSync(
+          path.join(ARCHIVE_DIR, `${slug}.txt`),
+          "utf8",
+        );
+        const cls = classifyArchivePage({ slug, rawText, lexicon });
+        return parseFeatsPage({
+          slug,
+          rawText,
+          classification: cls,
+          lexicon,
+          linkResolver,
+        }).items;
+      });
+
+      const pipe = runConversionPipeline(items, { write: false });
+      expect(pipe.errors).toEqual([]);
+      const rebuke = pipe.planned.find(
+        (p) => p.frontmatter.id === "spellbound-rebuke",
+      );
+      expect(rebuke).toBeDefined();
+      expect(rebuke?.body).toContain(
+        "If the sphere effect affected an area, this damage is dealt to all creatures within 5 feet",
+      );
+      for (const item of pipe.planned) {
+        expect(item.artifacts).toEqual([]);
+        expect(item.diff?.recall).toBeGreaterThanOrEqual(0.99);
+      }
+    },
+  );
+});

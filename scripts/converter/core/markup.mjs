@@ -410,6 +410,31 @@ function joinMultilineSuperscripts(text) {
   );
 }
 
+function joinMultilinePipeRows(lines) {
+  const out = [];
+  let rowBuffer = null;
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (rowBuffer !== null) {
+      const piece = trimmed.replace(/[ \t]+_[ \t]*$/, "").trim();
+      rowBuffer = piece ? `${rowBuffer} ${piece}` : rowBuffer;
+      if (trimmed.endsWith("||")) {
+        out.push(rowBuffer);
+        rowBuffer = null;
+      }
+      continue;
+    }
+    if (trimmed.startsWith("||") && !trimmed.endsWith("||")) {
+      rowBuffer = trimmed.replace(/[ \t]+_[ \t]*$/, "").trimEnd();
+      continue;
+    }
+    out.push(rawLine);
+  }
+  if (rowBuffer !== null) out.push(rowBuffer);
+  return out;
+}
+
 // ─── Inline markup (URL-safe) ────────────────────────────────────────────────
 
 function maskUrls(text) {
@@ -913,7 +938,7 @@ export function convertWikidotToMarkdown(rawText, options = {}) {
   const stripped = stripDivsAndBoilerplate(rawText);
   const withTables = convertBlockTables(stripped);
   const joined = joinMultilineSuperscripts(withTables);
-  const lines = joined.split("\n");
+  const lines = joinMultilinePipeRows(joined.split("\n"));
   const state = {
     minHeading: findMinHeadingLevel(lines),
     tableBuffer: [],

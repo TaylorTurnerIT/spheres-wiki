@@ -7,6 +7,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { parseArticlePage } from "../parsers/article.mjs";
+import { parseFeatsPage } from "../parsers/feats.mjs";
+import { parseMagicItemsPage } from "../parsers/magicItems.mjs";
+import { parseTraditionsPage } from "../parsers/traditions.mjs";
 import { classifyArchivePage } from "./classifier.mjs";
 import { loadBookLexicon } from "./lexicon.mjs";
 import { buildRepoLinkResolver } from "./markup.mjs";
@@ -41,6 +44,13 @@ const INVENTORY_CATEGORY_MAP = new Map([
 ]);
 
 const SKIPPED_CATEGORIES = new Set(["meta", "out-of-scope"]);
+
+const CATEGORY_PARSERS = new Map([
+  ["article", parseArticlePage],
+  ["feats", parseFeatsPage],
+  ["magic-items", parseMagicItemsPage],
+  ["traditions", parseTraditionsPage],
+]);
 
 function resolveArchiveDir(explicitDir) {
   if (explicitDir) return path.resolve(explicitDir);
@@ -255,7 +265,7 @@ function summarizeBenchmark(pipelineResult, pageStats) {
   ).length;
 
   console.log(
-    `Benchmark summary: pages=${pageStats.parsed} emitted=${pipelineResult.planned.length} pending=${pageStats.pending} skipped=${pageStats.skipped}`,
+    `Benchmark summary: pages=${pageStats.parsed} emitted=${pipelineResult.planned.length} pending=${pageStats.pending} skipped=${pageStats.skipped} quarantined=${pipelineResult.quarantined.length}`,
   );
   console.log(
     `Validation: errors=${pipelineResult.errors.length} warnings=${pipelineResult.warnings.length} markupLeaks=${leaks}`,
@@ -279,14 +289,14 @@ function orderSlugsNonOldFirst(slugs) {
   });
 }
 
-function handleNonArticleCategory(slug, cls, state) {
+function handleNonSupportedCategory(slug, cls, state) {
   if (SKIPPED_CATEGORIES.has(cls.category)) {
     state.pageStats.skipped++;
     if (state.totalSlugs <= 5)
       console.log(`[${slug}] skipped (${cls.category})`);
     return true;
   }
-  if (cls.category !== "article") {
+  if (!CATEGORY_PARSERS.has(cls.category)) {
     state.pageStats.pending++;
     if (state.totalSlugs <= 5) {
       console.log(
@@ -298,9 +308,59 @@ function handleNonArticleCategory(slug, cls, state) {
   return false;
 }
 
+function buildItemCollisionKey(item) {
+  const parts = item.relPath.split("/");
+  const book = parts[0] ?? "";
+  const system = parts[1] ?? "";
+  const edition = item.frontmatter?.edition ?? "";
+  const id = item.frontmatter?.id ?? "";
+  return `${book}:${system}:${edition}:${id}`;
+}
+
+function disambiguateCategoryCollision(prev, item) {
+  const prevCat = prev.frontmatter?.category;
+  const nextCat = item.frontmatter?.category;
+  if (!prevCat || !nextCat || prevCat === nextCat) return false;
+  const suffix = String(nextCat).replace(/-special-ability$/, "");
+  const nextId = `${item.frontmatter.id}-${suffix}`;
+  const dir = item.relPath.slice(0, item.relPath.lastIndexOf("/"));
+  item.frontmatter.id = nextId;
+  item.relPath = `${dir}/${nextId}.md`;
+  return true;
+}
+
+function mergeDuplicateTags(prev, item) {
+  const prevTags = prev.frontmatter?.tags;
+  const nextTags = item.frontmatter?.tags;
+  if (!Array.isArray(prevTags) || !Array.isArray(nextTags)) return;
+  prev.frontmatter.tags = [...new Set([...prevTags, ...nextTags])].sort();
+}
+
+function mergeOrDisambiguateDuplicate(prev, item) {
+  if (disambiguateCategoryCollision(prev, item)) return true;
+  mergeDuplicateTags(prev, item);
+  return false;
+}
+
+function appendParsedItems(parsed, state) {
+  for (const item of parsed.items) {
+    if (state.seenPaths.has(item.relPath)) continue;
+    const key = buildItemCollisionKey(item);
+    const prev = state.seenKeys.get(key);
+    if (prev && !mergeOrDisambiguateDuplicate(prev, item)) continue;
+    const finalKey = buildItemCollisionKey(item);
+    if (state.seenPaths.has(item.relPath) || state.seenKeys.has(finalKey)) {
+      continue;
+    }
+    state.seenPaths.add(item.relPath);
+    state.seenKeys.set(finalKey, item);
+    state.planned.push(item);
+  }
+  state.quarantined.push(...parsed.quarantined);
+}
+
 function processArchiveSlug(slug, state) {
-  const { opts, lexicon, linkResolver, seenPaths, planned, quarantined } =
-    state;
+  const { opts, lexicon, linkResolver } = state;
   const filePath = path.join(opts.archiveDir, `${slug}.txt`);
   if (!fs.existsSync(filePath)) {
     console.error(`Missing archive file: ${filePath}`);
@@ -314,10 +374,11 @@ function processArchiveSlug(slug, state) {
     contentDir: opts.contentDir,
   });
   if (opts.category && cls.category !== opts.category) return true;
-  if (handleNonArticleCategory(slug, cls, state)) return true;
+  if (handleNonSupportedCategory(slug, cls, state)) return true;
 
   state.pageStats.parsed++;
-  const parsed = parseArticlePage({
+  const parser = CATEGORY_PARSERS.get(cls.category);
+  const parsed = parser({
     slug,
     rawText,
     classification: cls,
@@ -325,12 +386,7 @@ function processArchiveSlug(slug, state) {
     contentDir: opts.contentDir,
     linkResolver,
   });
-  for (const item of parsed.items) {
-    if (slug.startsWith("old-") && seenPaths.has(item.relPath)) continue;
-    seenPaths.add(item.relPath);
-    planned.push(item);
-  }
-  quarantined.push(...parsed.quarantined);
+  appendParsedItems(parsed, state);
   return true;
 }
 
@@ -354,6 +410,7 @@ function runConvertMode(slugs, opts, lexicon) {
     lexicon,
     linkResolver: buildRepoLinkResolver(opts.contentDir),
     seenPaths: new Set(),
+    seenKeys: new Map(),
     planned: [],
     quarantined: [],
     pageStats: { parsed: 0, pending: 0, skipped: 0 },
