@@ -20,7 +20,7 @@ import { runConversionPipeline } from "./pipeline.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../../..");
-const DEFAULT_CONTENT_DIR = path.join(REPO_ROOT, "src/content");
+export const DEFAULT_CONTENT_DIR = path.join(REPO_ROOT, "src/content");
 const DEFAULT_INVENTORY_PATH = path.join(
   REPO_ROOT,
   "docs/wikidot-inventory.json",
@@ -66,6 +66,23 @@ function resolveArchiveDir(explicitDir) {
   );
 }
 
+/**
+ * Resolve archive `pages/` directory and parent git repository root.
+ * @param {string} [explicitDir]
+ * @returns {{ archiveDir: string, archiveRepo: string }}
+ */
+export function resolveArchiveLocations(explicitDir) {
+  const resolved = resolveArchiveDir(explicitDir);
+  if (path.basename(resolved) === "pages") {
+    return { archiveDir: resolved, archiveRepo: path.dirname(resolved) };
+  }
+  const nestedPages = path.join(resolved, "pages");
+  if (fs.existsSync(nestedPages) && fs.statSync(nestedPages).isDirectory()) {
+    return { archiveDir: nestedPages, archiveRepo: resolved };
+  }
+  return { archiveDir: resolved, archiveRepo: resolved };
+}
+
 function listArchiveSlugs(archiveDir) {
   if (!fs.existsSync(archiveDir)) {
     throw new Error(`Archive directory not found: ${archiveDir}`);
@@ -87,11 +104,14 @@ function parseDiffLine(line) {
   return path.basename(filePath, ".txt");
 }
 
-function listChangedSlugsSince(archiveDir, gitRef) {
-  const archiveRepo =
-    path.basename(archiveDir) === "pages"
-      ? path.dirname(archiveDir)
-      : archiveDir;
+/**
+ * List sorted changed/added top-level `pages/<slug>.txt` slugs since `gitRef`.
+ * @param {string} archiveDir
+ * @param {string} gitRef
+ * @returns {string[]}
+ */
+export function listChangedSlugsSince(archiveDir, gitRef) {
+  const { archiveRepo } = resolveArchiveLocations(archiveDir);
   const output = execFileSync(
     "git",
     [
@@ -195,7 +215,13 @@ function printAccuracyReport(results) {
   }
 }
 
-function classifySingleSlug(slug, opts, lexicon) {
+/**
+ * Classify a single archive page slug from disk.
+ * @param {string} slug
+ * @param {{ archiveDir: string, contentDir: string }} opts
+ * @param {ReturnType<typeof loadBookLexicon>} [lexicon]
+ */
+export function classifySingleSlug(slug, opts, lexicon) {
   const filePath = path.join(opts.archiveDir, `${slug}.txt`);
   if (!fs.existsSync(filePath)) return null;
   const rawText = fs.readFileSync(filePath, "utf8");
@@ -299,12 +325,16 @@ function orderSlugsNonOldFirst(slugs) {
   });
 }
 
+function logSmallBatchStatus(state, message) {
+  if (!state.opts.quiet && state.totalSlugs <= 5) {
+    console.log(message);
+  }
+}
+
 function resolveCategoryParser(slug, cls, state) {
   if (SKIPPED_CATEGORIES.has(cls.category)) {
     state.pageStats.skipped++;
-    if (state.totalSlugs <= 5) {
-      console.log(`[${slug}] skipped (${cls.category})`);
-    }
+    logSmallBatchStatus(state, `[${slug}] skipped (${cls.category})`);
     return null;
   }
   const parser = Object.hasOwn(CATEGORY_PARSERS, cls.category)
@@ -312,11 +342,10 @@ function resolveCategoryParser(slug, cls, state) {
     : null;
   if (!parser) {
     state.pageStats.pending++;
-    if (state.totalSlugs <= 5) {
-      console.log(
-        `[${slug}] parser-pending (category=${cls.category}, system=${cls.system ?? "none"}, book=${cls.defaultBook ?? "none"})`,
-      );
-    }
+    logSmallBatchStatus(
+      state,
+      `[${slug}] parser-pending (category=${cls.category}, system=${cls.system ?? "none"}, book=${cls.defaultBook ?? "none"})`,
+    );
     return null;
   }
   return parser;
@@ -425,7 +454,8 @@ function processArchiveSlug(slug, state) {
   const { opts, lexicon, linkResolver } = state;
   const filePath = path.join(opts.archiveDir, `${slug}.txt`);
   if (!fs.existsSync(filePath)) {
-    console.error(`Missing archive file: ${filePath}`);
+    state.missingFiles.push(filePath);
+    if (!opts.quiet) console.error(`Missing archive file: ${filePath}`);
     return false;
   }
   const rawText = fs.readFileSync(filePath, "utf8");
@@ -466,7 +496,45 @@ function printShortRunReport(pipelineResult, opts) {
   );
 }
 
-function runConvertMode(slugs, opts, lexicon) {
+function snapshotPlannedContents(planned, contentDir) {
+  const existing = new Map();
+  for (const item of planned) {
+    const targetPath = contentDir
+      ? path.join(contentDir, item.relPath)
+      : path.resolve(item.relPath);
+    existing.set(
+      item.relPath,
+      fs.existsSync(targetPath) ? fs.readFileSync(targetPath, "utf8") : null,
+    );
+  }
+  return existing;
+}
+
+function partitionPlannedChanges(planned, preExisting) {
+  const createdPaths = [];
+  const updatedPaths = [];
+  const unchangedPaths = [];
+  for (const item of planned) {
+    const prev = preExisting.get(item.relPath);
+    if (prev === null) createdPaths.push(item.relPath);
+    else if (prev !== item.content) updatedPaths.push(item.relPath);
+    else unchangedPaths.push(item.relPath);
+  }
+  return { createdPaths, updatedPaths, unchangedPaths };
+}
+
+/**
+ * Execute classification, parsing, collision disambiguation, and pipeline
+ * validation/persistence across a list of archive slugs.
+ * @param {string[]} slugs
+ * @param {{ archiveDir: string, contentDir: string, write?: boolean, category?: string | null, quiet?: boolean }} opts
+ * @param {ReturnType<typeof loadBookLexicon>} [lexicon]
+ */
+export function executeConversionForSlugs(
+  slugs,
+  opts,
+  lexicon = loadBookLexicon(opts.contentDir),
+) {
   const state = {
     opts,
     lexicon,
@@ -476,20 +544,50 @@ function runConvertMode(slugs, opts, lexicon) {
     seenTalentKeys: new Map(),
     planned: [],
     quarantined: [],
+    missingFiles: [],
     pageStats: { parsed: 0, pending: 0, skipped: 0 },
     totalSlugs: slugs.length,
   };
   for (const slug of orderSlugsNonOldFirst(slugs)) {
-    if (!processArchiveSlug(slug, state)) return 1;
+    if (!processArchiveSlug(slug, state)) {
+      return {
+        missingFiles: state.missingFiles,
+        pipelineResult: null,
+        pageStats: state.pageStats,
+        createdPaths: [],
+        updatedPaths: [],
+        unchangedPaths: [],
+      };
+    }
   }
+  const preExisting = snapshotPlannedContents(state.planned, opts.contentDir);
   const pipelineResult = runConversionPipeline(state.planned, {
     write: opts.write,
     contentDir: opts.contentDir,
     quarantined: state.quarantined,
   });
+  const diffSummary = partitionPlannedChanges(
+    pipelineResult.planned,
+    preExisting,
+  );
+  return {
+    missingFiles: [],
+    pipelineResult,
+    pageStats: state.pageStats,
+    ...diffSummary,
+  };
+}
 
-  if (opts.benchmark || opts.verify || state.planned.length > 3) {
-    summarizeBenchmark(pipelineResult, state.pageStats);
+function runConvertMode(slugs, opts, lexicon) {
+  const { missingFiles, pipelineResult, pageStats } = executeConversionForSlugs(
+    slugs,
+    opts,
+    lexicon,
+  );
+  if (missingFiles.length > 0 || !pipelineResult) return 1;
+
+  if (opts.benchmark || opts.verify || pipelineResult.planned.length > 3) {
+    summarizeBenchmark(pipelineResult, pageStats);
   } else {
     printShortRunReport(pipelineResult, opts);
   }
@@ -534,7 +632,7 @@ export function parseCli(argv) {
     since: values.since ?? null,
     classify: values.classify,
     all: values.all,
-    archiveDir: resolveArchiveDir(values["archive-dir"]),
+    archiveDir: resolveArchiveLocations(values["archive-dir"]).archiveDir,
     contentDir: path.resolve(values["content-dir"] ?? DEFAULT_CONTENT_DIR),
     write: values.write && !values["dry-run"],
     verify: values.verify,

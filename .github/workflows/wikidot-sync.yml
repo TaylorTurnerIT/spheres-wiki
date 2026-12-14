@@ -1,0 +1,117 @@
+name: Rolling Wikidot Content Sync
+
+on:
+  repository_dispatch:
+    types: [wikidot-archive-updated]
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      since_sha:
+        description: Optional archive SHA override
+        required: false
+        type: string
+      dry_run:
+        description: Run converter without pushing or opening a PR
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: wikidot-rolling-sync
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  sync:
+    name: Sync Archive Changes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout spheres-wiki
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Checkout spheresofpower-wikidot-archive
+        uses: actions/checkout@v5
+        with:
+          repository: TaylorTurnerIT/spheresofpower-wikidot-archive
+          ref: main
+          fetch-depth: 0
+          path: .wikidot-archive
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+
+      - run: bun install --frozen-lockfile
+
+      - name: Run rolling Wikidot sync
+        env:
+          SINCE_SHA: ${{ inputs.since_sha }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(
+            scripts/sync-wikidot-rolling.mjs
+            --archive-dir .wikidot-archive/pages
+            --summary-out /tmp/wikidot-sync-summary.md
+          )
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          else
+            args+=(--write)
+          fi
+          if [ -n "$SINCE_SHA" ]; then
+            args+=(--since "$SINCE_SHA")
+          fi
+          bun "${args[@]}"
+
+      - name: Append sync summary to job summary
+        if: always()
+        run: |
+          if [ -f /tmp/wikidot-sync-summary.md ]; then
+            cat /tmp/wikidot-sync-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Validate and open or update rolling sync PR
+        if: inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changed=$(git status --porcelain -- src/content/ docs/wikidot-sync-state.json)
+          if [ -z "$changed" ]; then
+            echo "No content or state changes; skipping PR."
+            exit 0
+          fi
+
+          if [ -n "$(git status --porcelain -- src/content/)" ]; then
+            bun run check:content
+          fi
+
+          short_sha=$(git -C .wikidot-archive rev-parse --short HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B bot/wikidot-rolling-sync
+          git add -- src/content/ docs/wikidot-sync-state.json
+          git commit -m "chore(content): rolling Wikidot archive sync (${short_sha})"
+          git push --force origin bot/wikidot-rolling-sync
+
+          pr_title="chore(content): rolling Wikidot archive sync (${short_sha})"
+          existing_pr=$(gh pr list --head bot/wikidot-rolling-sync --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing_pr" ]; then
+            gh pr edit "$existing_pr" --title "$pr_title" --body-file /tmp/wikidot-sync-summary.md
+          else
+            gh pr create --base main --head bot/wikidot-rolling-sync --title "$pr_title" --body-file /tmp/wikidot-sync-summary.md
+          fi
