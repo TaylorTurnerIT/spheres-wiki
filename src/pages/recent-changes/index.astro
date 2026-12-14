@@ -1,7 +1,6 @@
 ---
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
-import { ANNOUNCEMENT } from "@/config/site";
 import { CHANGELOG_ENTRIES } from "@/data/changelog";
 import { changelogEntryId } from "@/lib/rssFeed";
 import { url } from "@/lib/url";
@@ -22,12 +21,6 @@ import { url } from "@/lib/url";
 
   <h1 class="page-title">Recent Changes</h1>
   <hr class="page-title-rule" />
-
-  {ANNOUNCEMENT && (
-    <div class="update-banner">
-      <strong>Latest Update:</strong> {ANNOUNCEMENT}
-    </div>
-  )}
 
   <div class="changelog-intro">
     <p class="entry-description">
@@ -81,8 +74,9 @@ import { url } from "@/lib/url";
     margin-top: var(--sp-5);
   }
   .changelog-entry {
-    background: var(--clr-surface);
+    background: var(--clr-bg);
     border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-brand);
     border-radius: var(--radius);
     padding: var(--sp-4) var(--sp-5);
     scroll-margin-top: calc(var(--header-h) + 20px);
@@ -95,7 +89,8 @@ import { url } from "@/lib/url";
     margin-bottom: var(--sp-2);
   }
   .changelog-date {
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
     font-size: var(--fs-xs);
     color: var(--clr-muted);
     white-space: nowrap;
