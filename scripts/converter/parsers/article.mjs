@@ -8,8 +8,10 @@
 import {
   prepareParserInput,
   resolveEditionField,
+  resolveExistingBookOnWeakFallback,
   resolveTabBook,
 } from "../core/edition.mjs";
+import { extractDtrpgIds } from "../core/lexicon.mjs";
 import {
   convertWikidotToMarkdown,
   extractEditionTabs,
@@ -33,12 +35,25 @@ function cleanArticleTitle(rawTitle, slug) {
   return title || slug;
 }
 
-function resolveArticleSystemDir(classification, defaultBook) {
+function resolveArticleSystemDir(classification, defaultBook, rawText) {
   const sys = classification?.system ?? null;
   if (sys === "pf1e") {
-    return MIGHT_PF1E_BOOKS.has(defaultBook) ? "might" : "power";
+    if (
+      MIGHT_PF1E_BOOKS.has(defaultBook) ||
+      /\[\[include\s+(?:som|tinker)-template\]\]/i.test(rawText ?? "")
+    ) {
+      return "might";
+    }
+    return "power";
   }
   return sys;
+}
+
+function hasExplicitArticleBook(rawText, lexicon) {
+  if (extractDtrpgIds(rawText).some((id) => lexicon.dtrpgIdToBook.has(id))) {
+    return true;
+  }
+  return /^\s*(?:\^\^\s*)?(?:\*{1,2})?Source:\s*\S/im.test(rawText);
 }
 
 function buildArticleItem({
@@ -78,7 +93,15 @@ function buildArticleItem({
 
 function parseTabbedArticle(
   tabInfo,
-  { id, name, defaultBook, systemDir, activeLexicon, activeResolver },
+  {
+    id,
+    name,
+    defaultBook,
+    systemDir,
+    contentDir,
+    activeLexicon,
+    activeResolver,
+  },
 ) {
   const items = [];
   const skippedTabs = [];
@@ -88,12 +111,23 @@ function parseTabbedArticle(
       skippedTabs.push({ title: tab.title, includeTarget: tab.includeTarget });
       continue;
     }
-    const tabBook = resolveTabBook(
+    const rawTabBook = resolveTabBook(
       tab.edition,
       tab.rawText,
       defaultBook,
       activeLexicon,
+      tab.title,
     );
+    const tabBook = resolveExistingBookOnWeakFallback({
+      contentDir,
+      type: "article",
+      systemDir,
+      id,
+      edition: tab.edition,
+      bookSlug: rawTabBook,
+      hasExplicitBook: hasExplicitArticleBook(tab.rawText, activeLexicon),
+      lexicon: activeLexicon,
+    });
     const combinedRaw = [
       tabInfo.sharedPreface,
       tab.rawText,
@@ -125,11 +159,15 @@ function parseTabbedArticle(
 export function parseArticlePage(input = {}) {
   const { cleanSlug, activeLexicon, activeResolver, header } =
     prepareParserInput(input);
-  const { classification } = input;
+  const { classification, contentDir } = input;
   const id = slugifyId(cleanSlug.replace(/^old-/, ""));
   const name = cleanArticleTitle(header.title, cleanSlug);
   const defaultBook = classification?.defaultBook ?? "spheres-of-power-wiki";
-  const systemDir = resolveArticleSystemDir(classification, defaultBook);
+  const systemDir = resolveArticleSystemDir(
+    classification,
+    defaultBook,
+    header.bodyText,
+  );
   const tabInfo =
     systemDir === "power"
       ? extractEditionTabs(header.bodyText)
@@ -141,19 +179,32 @@ export function parseArticlePage(input = {}) {
       name,
       defaultBook,
       systemDir,
+      contentDir,
       activeLexicon,
       activeResolver,
     });
   }
+
+  const edition = classification?.edition ?? null;
+  const bookSlug = resolveExistingBookOnWeakFallback({
+    contentDir,
+    type: "article",
+    systemDir,
+    id,
+    edition,
+    bookSlug: defaultBook,
+    hasExplicitBook: hasExplicitArticleBook(header.bodyText, activeLexicon),
+    lexicon: activeLexicon,
+  });
 
   return {
     items: [
       buildArticleItem({
         id,
         name,
-        bookSlug: defaultBook,
+        bookSlug,
         systemDir,
-        edition: classification?.edition ?? null,
+        edition,
         tags: [],
         rawSegment: header.bodyText,
         lexicon: activeLexicon,

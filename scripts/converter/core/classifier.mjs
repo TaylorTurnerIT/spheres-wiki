@@ -21,13 +21,16 @@ const sphereIndexCache = new Map();
 
 const META_SLUGS = new Set([
   "about",
+  "about-the-ogl-news-and-the-wiki-s-future",
   "akashic-template",
   "at-explanation",
   "character-creation-event",
   "citations-guide",
   "cm-template",
   "contact",
+  "coss",
   "cots",
+  "dds-discord",
   "diamond-recreational-studios",
   "errata-log",
   "feats",
@@ -39,12 +42,15 @@ const META_SLUGS = new Set([
   "nav:side",
   "new-store-announcement",
   "newsletters",
+  "pitching-a-product",
+  "recent-changes",
   "sog-template",
   "som-template",
   "sop-template",
   "spheres-of-guile",
   "spheres-of-might",
   "spheres-of-power",
+  "spheres-of-power-old",
   "start",
   "strange-magic-template",
   "support-the-publishers",
@@ -75,6 +81,7 @@ const OUT_OF_SCOPE_PARENTS = new Set([
   "henshin-hero",
   "herbalist",
   "heroes-of-the-jade-oath",
+  "legendary-worlds",
   "magical-girl",
   "multiple-master",
   "mythic-rules",
@@ -100,37 +107,105 @@ const OUT_OF_SCOPE_PARENTS = new Set([
 ]);
 
 const OUT_OF_SCOPE_SLUGS = new Set([
+  "a-brief-guide-to-ethermagic",
   "additional-non-mythic-feats",
   "aegis-customizations",
+  "agent-of-resolution",
   "akashic-feats",
   "akashic-mysteries",
+  "alien-bestiary",
+  "alien-campaign-traits",
+  "alien-equipment",
+  "alien-templates",
   "alternate-justicar",
+  "apocalypse-shaper",
+  "arcforge",
+  "arcforge-aegis-customizations",
+  "arcforge-alchemist-discoveries",
+  "arcforge-cryptic-insights",
+  "arcforge-equipment",
+  "arcforge-feats",
+  "arcforge-mech-enhancements",
+  "arcforge-occultist-options",
+  "arcforge-racial-options",
+  "arcforge-sorcerer-bloodlines",
+  "arcforge-tactician-strategies",
+  "arcforge-variant-rules",
+  "arcforge-zealot-options",
+  "ascendant",
   "betrayer-creature",
+  "bumbler",
   "cantor-hymns",
+  "cavalier-orders",
+  "children-of-dreams",
+  "city-of-7-seraphs",
+  "coral-knight",
+  "cosmic-prophet",
   "creature-templates",
   "critical-fumble-deck-table",
   "critical-hit-deck-table",
   "cthulhu-mythos",
+  "cynosure",
   "dahren",
   "dark-schools",
   "elemental-scion-kineticist",
+  "elite-commando",
+  "enryolku",
+  "esoteric-machinist",
+  "etherknight",
   "fairy-godmother",
   "freemind",
+  "gearmaster",
   "gonzo",
   "gonzo-feats",
+  "great-mind",
+  "gun-chemist",
   "henshin-hero",
   "heroes-of-the-jade-oath",
   "investitures",
+  "legendary-worlds",
   "magical-girl",
+  "mech-enhancement",
+  "mirrorkin",
+  "monadic-sage",
   "mythic-rules",
+  "mythic-shifter-options",
   "nexus",
   "other-options",
+  "other-veils",
   "pact-magic",
   "radiant",
   "random-motivation-generator",
+  "reputation-and-fame",
+  "running-cataclysmic-games",
+  "seraph-solipsist",
   "sporekeeper",
   "strange-magic",
+  "tranquil-barbarian",
+  "ultimate-battle",
+  "ultimate-war",
   "unchained-empyrean-friar",
+]);
+
+const CROSS_SETTING_BOOKS = new Set([
+  "city-of-seven-seraphs",
+  "mythic-rules-archive",
+  "players-guide-to-skybourne",
+  "spheres-of-akasha",
+]);
+
+const SKYBOURNE_RACE_SLUGS = new Set([
+  "alraun",
+  "cecaelia",
+  "cherufe",
+  "created",
+  "cuazaj",
+  "fenghuang",
+  "leshy",
+  "sidhier",
+  "sphere-races",
+  "standard-races",
+  "tatulani",
 ]);
 
 const SIBLING_TEMPLATES = new Set([
@@ -184,6 +259,7 @@ const PF1E_CLASS_OPTION_SLUGS = new Set([
   "magus-arcana",
   "rogue-talents",
   "slayer-talents",
+  "swashbuckler-deeds",
   "tinker-cleric-domains",
   "vigilante-talents",
   "witch-hexes",
@@ -336,39 +412,79 @@ function loadSphereSystemIndex(contentDir = DEFAULT_CONTENT_DIR) {
   return index;
 }
 
-function hasCoreSpheresMarkers(rawText, includes) {
-  if (
-    includes.some(
-      (t) => SPHERE_TEMPLATE_INCLUDES.has(t) || t.startsWith("old-"),
-    )
-  ) {
+function hasSpheresTemplateInclude(includes) {
+  return includes.some(
+    (t) => SPHERE_TEMPLATE_INCLUDES.has(t) || t.startsWith("old-"),
+  );
+}
+
+function isCrossSettingBook(bookSlug) {
+  return (
+    Boolean(bookSlug) &&
+    (CROSS_SETTING_BOOKS.has(bookSlug) || bookSlug.startsWith("arcforge-"))
+  );
+}
+
+function isSkybourneTabPage(rawText) {
+  return /\[\[tab\s+Player['’]s Guide to Skybourne\]\]/i.test(rawText);
+}
+
+function isSkybourneRacePage(slug, parent, rawText) {
+  if (SKYBOURNE_RACE_SLUGS.has(slug) || parent === "sphere-races") {
     return true;
   }
   return (
-    /##(?:4b0092|993300|00c000)\|/i.test(rawText) ||
+    isSkybourneTabPage(rawText) &&
+    !slug.endsWith("-feats") &&
+    !OUT_OF_SCOPE_SLUGS.has(slug)
+  );
+}
+
+function stripNegatingWikiNotes(rawText) {
+  return String(rawText).replace(
+    /\*\*Wiki Note:\*\*[^\n]*(?:\bnot\s+(?:for\s+)?(?:the\s+)?(?:\[\[\[)?[^\n]*?\bSpheres of Power\b|if you['’]re looking for Spheres of Power\b)[^\n]*/gi,
+    "",
+  );
+}
+
+function hasCoreSpheresMarkers(rawText, includes) {
+  if (hasSpheresTemplateInclude(includes)) return true;
+  const cleaned = stripNegatingWikiNotes(rawText);
+  return (
+    /##(?:4b0092|993300|00c000)\|/i.test(cleaned) ||
     /\b(?:Blended Training|Combat Training|Skill Expertise|Spell Pool|Spherecaster|Martial Tradition|Trade Tradition|Unified Tradition|Casting Tradition|Spheres of Power|Spheres of Might|Spheres of Guile|Champions of the Spheres)\b/i.test(
-      rawText,
+      cleaned,
     )
   );
 }
 
-function hasSpheresMarkers(rawText, includes, lexicon) {
+function hasSpheresMarkers(slug, parent, rawText, includes, lexicon) {
+  if (slug.startsWith("old-")) return true;
   if (hasCoreSpheresMarkers(rawText, includes)) return true;
-  return extractDtrpgIds(rawText).some((id) => lexicon.dtrpgIdToBook.has(id));
+  if (isSkybourneRacePage(slug, parent, rawText)) return true;
+  return extractDtrpgIds(rawText).some((id) => {
+    const book = lexicon.dtrpgIdToBook.get(id);
+    return book && !isCrossSettingBook(book);
+  });
+}
+
+function hasMetaSlugOrPrefix(slug, baseSlug) {
+  return (
+    slug.startsWith("_") ||
+    baseSlug.startsWith("_") ||
+    META_SLUGS.has(slug) ||
+    META_SLUGS.has(baseSlug) ||
+    /^newsletter-\d+$/.test(slug) ||
+    slug.startsWith("nav:") ||
+    slug.startsWith("legal:")
+  );
 }
 
 function isMetaPage(slug, baseSlug, parent, rawText) {
-  if (
-    META_SLUGS.has(slug) ||
-    META_SLUGS.has(baseSlug) ||
-    /^newsletter-\d+$/.test(slug)
-  ) {
-    return true;
-  }
-  if (slug.startsWith("nav:") || slug.startsWith("legal:")) return true;
+  if (hasMetaSlugOrPrefix(slug, baseSlug)) return true;
   if (parent === "templates" || parent === "newsletters") return true;
   return (
-    /\[\[module\s+(?:ListPages|PageTree|Redirect)\b/i.test(rawText) &&
+    /\[\[module\s+(?:ListPages|PageTree|Redirect|Pages)\b/i.test(rawText) &&
     !/\b(?:Hit Die|Talents|Prerequisites|Benefit)\b/i.test(rawText)
   );
 }
@@ -381,18 +497,51 @@ function isOutOfScopeCossPage(title, rawText, includes) {
   );
 }
 
-function isOutOfScopePage(slug, parent, title, rawText, includes, lexicon) {
-  if (OUT_OF_SCOPE_SLUGS.has(slug)) return true;
-  const oosParent =
+function isOutOfScopeArcforgePage(parent, title, rawText, includes) {
+  if (hasSpheresTemplateInclude(includes)) return false;
+  if (parent === "arcforge") return true;
+  if (
+    /\((?:Operative|Soldier|Technomancer|Mechanic|Solarian|Mystic)\s+Archetype\)/i.test(
+      title,
+    )
+  ) {
+    return true;
+  }
+  return (
+    /\(Envoy\s+Archetype\)/i.test(title) &&
+    /\b(?:small arms|longarms|heavy weapons|sniper weapons)\b/i.test(rawText)
+  );
+}
+
+function hasOutOfScopeParent(parent) {
+  return Boolean(
     parent &&
-    (OUT_OF_SCOPE_PARENTS.has(parent) ||
-      /^mythic-creatures-[a-z]$/.test(parent));
-  if (oosParent) return true;
-  if (isOutOfScopeCossPage(title, rawText, includes)) return true;
-  if (hasSpheresMarkers(rawText, includes, lexicon)) return false;
-  if (includes.some((t) => SIBLING_TEMPLATES.has(t))) return true;
-  return /\b(?:Veilweaving|Essence Pool|Pactmaker|Bind Spirit|Akashic|Mythic Tier|Mythic Path)\b/i.test(
-    rawText,
+      (OUT_OF_SCOPE_PARENTS.has(parent) ||
+        /^mythic-creatures-[a-z]$/.test(parent)),
+  );
+}
+
+const OOS_MECHANIC_RE =
+  /\b(?:Veilweaving|Essence Pool|Pactmaker|Bind Spirit|Akashic|Akasha Reshaped|Mythic Tier|Mythic Path|Ether Points?)\b/i;
+
+function isOutOfScopePage(slug, parent, title, rawText, includes, lexicon) {
+  if (
+    OUT_OF_SCOPE_SLUGS.has(slug) ||
+    /^talented-monster-creation(?:-|$)/.test(slug) ||
+    hasOutOfScopeParent(parent)
+  ) {
+    return true;
+  }
+  if (
+    isOutOfScopeArcforgePage(parent, title, rawText, includes) ||
+    isOutOfScopeCossPage(title, rawText, includes)
+  ) {
+    return true;
+  }
+  if (hasSpheresMarkers(slug, parent, rawText, includes, lexicon)) return false;
+  return (
+    includes.some((t) => SIBLING_TEMPLATES.has(t)) ||
+    OOS_MECHANIC_RE.test(rawText)
   );
 }
 
@@ -528,6 +677,9 @@ function detectSystemFromParentOrSlug(slug, parent, rawText, includes) {
   if (includes.some((t) => t.startsWith("old-"))) {
     return { system: "power", signals: ["include:old-*"] };
   }
+  if (isSkybourneRacePage(slug, parent, rawText)) {
+    return { system: "power", signals: ["skybourne-races"] };
+  }
   if (parent === "spheres-of-might" || parent === "ultimate-engineering") {
     return { system: "might", signals: [`parent:${parent}`] };
   }
@@ -640,18 +792,31 @@ const POWER_EDITION_BOOKS = {
   polished: "diamond-polished-spheres-dark-sphere",
 };
 
+const NON_DTRPG_BOOK_RULES = [
+  [
+    (slug, _p, rawText) =>
+      isSkybourneTabPage(rawText) || isSkybourneRacePage(slug, _p, rawText),
+    "players-guide-to-skybourne",
+  ],
+  [
+    (slug, _p, rawText) =>
+      slug.startsWith("drs-") || /\bDiamond-Polished\b/i.test(rawText),
+    "diamond-polished-spheres-dark-sphere",
+  ],
+  [
+    (_s, _p, rawText) =>
+      /\*\*Wiki Note:\*\*|sample character for/i.test(rawText),
+    "spheres-of-power-wiki",
+  ],
+];
+
 function resolveNonDtrpgBook(slug, parent, rawText, system, edition, lexicon) {
   if (parent && lexicon.bookMeta.has(parent)) return parent;
-  if (slug.startsWith("drs-") || /\bDiamond-Polished\b/i.test(rawText)) {
-    return "diamond-polished-spheres-dark-sphere";
+  for (const [matches, book] of NON_DTRPG_BOOK_RULES) {
+    if (matches(slug, parent, rawText)) return book;
   }
-  if (/\*\*Wiki Note:\*\*|sample character for/i.test(rawText)) {
-    return "spheres-of-power-wiki";
-  }
-  if (system === "power" && POWER_EDITION_BOOKS[edition]) {
-    return POWER_EDITION_BOOKS[edition];
-  }
-  return SPHERE_CORE_BOOKS[system] ?? null;
+  const powerBook = system === "power" ? POWER_EDITION_BOOKS[edition] : null;
+  return powerBook ?? SPHERE_CORE_BOOKS[system] ?? null;
 }
 
 function resolveDefaultBook({
@@ -750,10 +915,22 @@ function isPrestigeClassPage(slug, title, rawText, hasHitDie, hasClassTable) {
   return hasRequirements && (hasHitDie || hasClassTable) && !has20Levels;
 }
 
-function isMagicItemCatalog(slug, baseSlug, rawText) {
+function isBestiaryPage(title, rawText) {
+  if (
+    /\bSpheres Bestiary\b/i.test(title) ||
+    /\[\[tab\s+[^\]]*\bSpheres Bestiary\b/i.test(rawText)
+  ) {
+    return true;
+  }
+  const crHeadings = rawText.match(/^\+{1,6}\*?\s+[^\n]*\bCR\s+\d+\b/gim);
+  return (crHeadings?.length ?? 0) >= 2;
+}
+
+function isMagicItemCatalog(slug, baseSlug, title, rawText) {
   if (ITEM_CATALOG_SLUGS.has(slug) || ITEM_CATALOG_SLUGS.has(baseSlug)) {
     return true;
   }
+  if (isBestiaryPage(title, rawText)) return false;
   return (
     /\*\*Aura\b/i.test(rawText) &&
     /\*\*CL\b/i.test(rawText) &&
@@ -792,7 +969,7 @@ function detectClassOrItemCategory(
       confidence: 0.95,
     };
   }
-  if (isMagicItemCatalog(slug, baseSlug, rawText)) {
+  if (isMagicItemCatalog(slug, baseSlug, title, rawText)) {
     return {
       category: "magic-items",
       signals: ["item-catalog"],
@@ -804,6 +981,13 @@ function detectClassOrItemCategory(
 
 function isGuardedArticlePage(slug, baseSlug, title, baseTitle, rawText) {
   if (/^tinker-(?:packages|talents)$/.test(baseSlug)) return false;
+  if (
+    PF1E_CLASS_OPTION_SLUGS.has(slug) ||
+    PF1E_CLASS_OPTION_SLUGS.has(baseSlug) ||
+    /\(Familiar Archetype\)/i.test(title)
+  ) {
+    return true;
+  }
   return (
     ARTICLE_SLUG_GUARD_RE.test(slug) ||
     ARTICLE_SLUG_GUARD_RE.test(baseSlug) ||
@@ -811,6 +995,48 @@ function isGuardedArticlePage(slug, baseSlug, title, baseTitle, rawText) {
     ARTICLE_TITLE_GUARD_RE.test(baseTitle) ||
     /\bsample character\b/i.test(rawText)
   );
+}
+
+function normalizeClassParent(parent) {
+  return parent ? parent.replace(/-class$/, "") : "";
+}
+
+function detectBodyDrivenCategory(
+  slug,
+  baseSlug,
+  title,
+  parent,
+  rawText,
+  includes,
+) {
+  const normClassParent = normalizeClassParent(parent);
+  const isClassParent =
+    KNOWN_CLASS_PARENTS.has(parent) || KNOWN_CLASS_PARENTS.has(normClassParent);
+  const classOrItem = detectClassOrItemCategory(
+    slug,
+    baseSlug,
+    title,
+    rawText,
+    isClassParent,
+  );
+  if (classOrItem) return classOrItem;
+  if (isSpherePage(slug, title, rawText, includes, isClassParent)) {
+    return {
+      category: "sphere",
+      signals: ["sphere-sections"],
+      confidence: 0.92,
+    };
+  }
+  if (isArchetypePage(slug, rawText, isClassParent)) {
+    return {
+      category: "archetype",
+      signals: [
+        isClassParent ? `parent:${normClassParent}` : "replaces-or-alters",
+      ],
+      confidence: 0.92,
+    };
+  }
+  return { category: "article", signals: ["article-default"], confidence: 0.9 };
 }
 
 function detectCategory(
@@ -842,35 +1068,21 @@ function detectCategory(
       confidence: 0.94,
     };
   }
-  const isClassParent = KNOWN_CLASS_PARENTS.has(parent);
-  const classOrItem = detectClassOrItemCategory(
+  return detectBodyDrivenCategory(
     slug,
     baseSlug,
     title,
+    parent,
     rawText,
-    isClassParent,
+    includes,
   );
-  if (classOrItem) return classOrItem;
-  if (isSpherePage(slug, title, rawText, includes, isClassParent)) {
-    return {
-      category: "sphere",
-      signals: ["sphere-sections"],
-      confidence: 0.92,
-    };
-  }
-  if (isArchetypePage(slug, rawText, isClassParent)) {
-    return {
-      category: "archetype",
-      signals: [isClassParent ? `parent:${parent}` : "replaces-or-alters"],
-      confidence: 0.92,
-    };
-  }
-  return { category: "article", signals: ["article-default"], confidence: 0.9 };
 }
 
 function detectParentClass(category, parent, rawText) {
   if (category !== "archetype") return undefined;
-  if (KNOWN_CLASS_PARENTS.has(parent)) return parent;
+  const normClassParent = normalizeClassParent(parent);
+  if (KNOWN_CLASS_PARENTS.has(parent)) return normClassParent;
+  if (KNOWN_CLASS_PARENTS.has(normClassParent)) return normClassParent;
   const match = rawText.match(
     /\bis an archetype for the (\[?\[?\[?[A-Za-z ]+)/i,
   );
