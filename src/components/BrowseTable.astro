@@ -144,10 +144,13 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
         ? `Showing ${rows.length}+ of ${allNames.length} entries`
         : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
     </p>
-    <label class="browse-desc-toggle">
-      <input id={`${idPrefix}-desc`} type="checkbox" />
-      <span>Match description text</span>
-    </label>
+    <div class="browse-desc-wrap">
+      <label class="browse-desc-toggle">
+        <input id={`${idPrefix}-desc`} type="checkbox" />
+        <span>Match description text</span>
+      </label>
+      <p class="browse-desc-status" id={`${idPrefix}-desc-status`} role="status" hidden></p>
+    </div>
   </div>
 )}
 
@@ -210,7 +213,10 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
   <div class="browse-empty" id={`${idPrefix}-empty`} hidden>
     <p class="browse-empty-msg"></p>
-    <button type="button" class="browse-reset btn" id={`${idPrefix}-reset`}>Reset filters</button>
+    <div class="browse-empty-actions">
+      <a class="browse-empty-pref-link btn" id={`${idPrefix}-empty-pref`} href={url("/preferences/")} hidden>Open Content Preferences</a>
+      <button type="button" class="browse-reset btn" id={`${idPrefix}-reset`}>Reset filters</button>
+    </div>
   </div>
 </div>
 
@@ -386,6 +392,20 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     opacity: 0.35;
     cursor: default;
   }
+  .browse-desc-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .browse-desc-status {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+  }
+  .browse-desc-status[hidden] {
+    display: none;
+  }
   .browse-desc-toggle {
     display: inline-flex;
     flex-shrink: 0;
@@ -454,6 +474,15 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     font-style: italic;
     margin-bottom: var(--sp-3);
   }
+  .browse-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-2);
+  }
+  .browse-empty-actions .btn[hidden] {
+    display: none;
+  }
   /* Mobile: collapse the table into stacked cards (§8). */
   @media (max-width: 768px) {
     .browse-table-wrap {
@@ -503,6 +532,9 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
+    }
+    .browse-desc-wrap {
+      align-items: flex-start;
     }
     .browse-desc-toggle {
       align-self: flex-start;

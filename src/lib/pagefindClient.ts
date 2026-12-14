@@ -8,12 +8,12 @@ export interface PagefindResultHandle {
   data(): Promise<SearchResult>;
 }
 
-interface PagefindClient {
+export interface PagefindClient {
   options(options: { excerptLength: number }): Promise<void>;
   init(): Promise<void>;
   search(
     query: string,
-    options: { filters: Record<string, string> },
+    options?: { filters?: Record<string, string> },
   ): Promise<{ results: PagefindResultHandle[] }>;
 }
 

@@ -10,12 +10,15 @@ import {
   DRIVETHRU_AFFILIATE_ID,
   formatStoreBuyUrl,
   groupByPublisher,
+  groupPublishersByTier,
   isDisplayableSourceBook,
   isDriveThruStoreUrl,
   isStoreBook,
   isVisiblePublisherBook,
   latestReleases,
+  PUBLISHER_TIER_LABELS,
   publisherSlug,
+  publisherTier,
   storeHost,
 } from "@/lib/bookCuration";
 import type { BookMeta } from "@/lib/types";
@@ -382,5 +385,30 @@ describe("bookCuration", () => {
     expect(groupByPublisher([wiki])[0].name).toBe(
       "Spheres of Power Wiki (Community)",
     );
+  });
+
+  it("classifies publishers into Official, Third-Party, and Community tiers while omitting empty tiers", () => {
+    expect(publisherTier("Drop Dead Studios")).toBe("official");
+    expect(publisherTier("Studio M—")).toBe("third-party");
+    expect(publisherTier("Spheres of Power Wiki (Community)")).toBe(
+      "community",
+    );
+
+    const tiers = groupPublishersByTier([
+      book({ slug: "dds-1", publisher: "Drop Dead Studios" }),
+      book({ slug: "drs-1", publisher: "Diamond Recreational Studios" }),
+      book({ slug: "sm-1", publisher: "Studio M—" }),
+    ]);
+    expect(tiers.map((t) => [t.tier, t.label])).toEqual([
+      ["official", PUBLISHER_TIER_LABELS.official],
+      ["third-party", PUBLISHER_TIER_LABELS["third-party"]],
+    ]);
+    expect(tiers[0].publishers.map((p) => p.name)).toEqual([
+      "Drop Dead Studios",
+    ]);
+    expect(tiers[1].publishers.map((p) => p.name)).toEqual([
+      "Diamond Recreational Studios",
+      "Studio M—",
+    ]);
   });
 });

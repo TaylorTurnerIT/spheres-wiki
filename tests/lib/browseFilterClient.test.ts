@@ -1370,4 +1370,150 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
       ),
     ).toEqual(["A", "D", "Z", "#"]);
   });
+
+  it("shows and clears inline status when description text fetch fails then recovers", async () => {
+    const descStatusEl = document.createElement("p");
+    descStatusEl.id = "feats-desc-status";
+    descStatusEl.setAttribute("role", "status");
+    descStatusEl.hidden = true;
+    const browseRoot = document.querySelector("[data-browse-root]");
+    if (!browseRoot) throw new Error("Missing browse root");
+    browseRoot.appendChild(descStatusEl);
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          "/power/feats/general/alpha/": "special keyword",
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const desc = document.querySelector<HTMLInputElement>("#feats-desc");
+    if (!desc) throw new Error("Missing desc checkbox");
+    desc.checked = true;
+    desc.dispatchEvent(new Event("change"));
+    await flush();
+    expect(descStatusEl.hidden).toBe(false);
+    expect(descStatusEl.textContent).toContain("Couldn't load descriptions");
+
+    desc.checked = false;
+    desc.dispatchEvent(new Event("change"));
+    await flush();
+    expect(descStatusEl.hidden).toBe(true);
+    expect(descStatusEl.textContent).toBe("");
+
+    desc.checked = true;
+    desc.dispatchEvent(new Event("change"));
+    await flush();
+    expect(descStatusEl.hidden).toBe(true);
+  });
+
+  it("pre-filters tail chunks before appending new letter groups", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        cap: 1,
+        total: 3,
+        labels: {},
+        tail: [
+          {
+            n: "Beta Bolt",
+            u: "/power/feats/general/beta/",
+            sys: "power",
+            k: "power",
+            sl: "Spheres of Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            p: "",
+            m: "Beta",
+            q: "beta bolt",
+          },
+          {
+            n: "Zeta Bolt",
+            u: "/power/feats/general/zeta/",
+            sys: "power",
+            k: "power",
+            sl: "Spheres of Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            p: "",
+            m: "Zeta",
+            q: "zeta bolt",
+          },
+        ],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const added = new Map<string, boolean>();
+    const table = document.querySelector<HTMLElement>("#feats-table table");
+    if (!table) throw new Error("Missing feats table");
+    const append = table.appendChild.bind(table);
+    vi.spyOn(table, "appendChild").mockImplementation(
+      <T extends Node>(node: T): T => {
+        const group = node as unknown as HTMLElement;
+        const letter = group.dataset?.letter;
+        if (letter && !group.isConnected) added.set(letter, group.hidden);
+        return append(node) as T;
+      },
+    );
+
+    const search = document.querySelector<HTMLInputElement>("#feats-search");
+    if (!search) throw new Error("Missing search input");
+    search.value = "zeta";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    await flush();
+
+    expect(added.get("B")).toBe(true);
+    expect(added.get("Z")).toBe(false);
+    expect(
+      document.querySelector<HTMLElement>('.browse-row[data-name="beta bolt"]')
+        ?.hidden,
+    ).toBe(true);
+    expect(
+      document.querySelector<HTMLElement>('.browse-row[data-name="zeta bolt"]')
+        ?.hidden,
+    ).toBe(false);
+  });
+
+  it("shows a preferences empty state with link and hides Reset when preferences hide all rows", async () => {
+    const browseRoot = document.querySelector("[data-browse-root]");
+    if (!browseRoot) throw new Error("Missing browse root");
+    browseRoot.setAttribute("data-tail-url", "");
+    const row = document.querySelector<HTMLElement>(".browse-row");
+    if (!row) throw new Error("Missing browse row");
+    row.dataset.provenance = "pub:diamond-recreational-studios";
+    localStorage.setItem(
+      "pref:hidden-publishers",
+      JSON.stringify(["diamond-recreational-studios"]),
+    );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const empty = document.querySelector<HTMLElement>("#feats-empty");
+    const msg = empty?.querySelector<HTMLElement>(".browse-empty-msg");
+    const reset = document.querySelector<HTMLButtonElement>("#feats-reset");
+    const prefLink = empty?.querySelector<HTMLAnchorElement>(
+      ".browse-empty-pref-link",
+    );
+
+    expect(empty?.hidden).toBe(false);
+    expect(msg?.textContent).toContain("Content Preferences");
+    expect(prefLink?.hidden).toBe(false);
+    expect(prefLink?.getAttribute("href")).toContain("/preferences/");
+    expect(reset?.hidden).toBe(true);
+  });
 });

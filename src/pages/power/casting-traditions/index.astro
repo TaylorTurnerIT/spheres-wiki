@@ -228,12 +228,12 @@ const deferredAnchorTabs = {
 
           <div class="builder-section">
             <div class="builder-subsection-header">
-              <span class="builder-label">Casting Ability Modifier</span>
+              <span class="builder-label" id="tb-cam-label">Casting Ability Modifier</span>
               <button id="tb-cam-lock" class="builder-icon-btn" type="button" title="Locked: only rules-allowed abilities are selectable. Click to unlock (GM override)." aria-label="Toggle CAM restrictions">
-                <svg width="14" height="14" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6" rx="1" fill="currentColor"/><path d="M5 6V4a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="6" width="8" height="6" rx="1" fill="currentColor"/><path d="M5 6V4a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
               </button>
             </div>
-            <div id="tb-cam-options" class="builder-cam-row">
+            <div id="tb-cam-options" class="builder-cam-row" role="group" aria-labelledby="tb-cam-label">
               {["str","dex","con","int","wis","cha"].map((a) => (
                 <label class="cam-option">
                   <input type="radio" name="tb-cam" value={a} /> {a.toUpperCase()}
@@ -244,7 +244,7 @@ const deferredAnchorTabs = {
 
           <div class="builder-section">
             <div class="builder-subsection-header">
-              <span class="builder-label">Start From Tradition</span>
+              <label class="builder-label" for="tb-load-tradition">Start From Tradition</label>
             </div>
             <select id="tb-load-tradition" class="builder-select">
               <option value="">None</option>
@@ -258,13 +258,13 @@ const deferredAnchorTabs = {
                 <span id="tb-gdv-display" class="builder-currency-badge">0 Drawbacks</span>
                 <div class="builder-manual-inline">
                   <span class="builder-manual-label">GM Adj.</span>
-                  <button class="builder-stepper-btn" data-stepper="gdv" data-dir="down" type="button">−</button>
+                  <button class="builder-stepper-btn" data-stepper="gdv" data-dir="down" type="button" aria-label="Decrease GM drawback adjustment">−</button>
                   <span id="tb-manual-gdv" class="builder-manual-value">0</span>
-                  <button class="builder-stepper-btn" data-stepper="gdv" data-dir="up" type="button">+</button>
+                  <button class="builder-stepper-btn" data-stepper="gdv" data-dir="up" type="button" aria-label="Increase GM drawback adjustment">+</button>
                 </div>
               </div>
             </div>
-            <input id="tb-drawback-search" type="search" class="builder-input builder-search" placeholder="Filter drawbacks…" />
+            <input id="tb-drawback-search" type="search" class="builder-input builder-search" placeholder="Filter drawbacks…" aria-label="Filter general drawbacks" />
             <div id="tb-general-drawbacks" class="builder-checklist"></div>
           </div>
 
@@ -275,13 +275,13 @@ const deferredAnchorTabs = {
                 <span id="tb-boon-currency" class="builder-currency-badge">0 / 0 slots</span>
                 <div class="builder-manual-inline">
                   <span class="builder-manual-label">GM Adj.</span>
-                  <button class="builder-stepper-btn" data-stepper="bslots" data-dir="down" type="button">−</button>
+                  <button class="builder-stepper-btn" data-stepper="bslots" data-dir="down" type="button" aria-label="Decrease GM boon slots adjustment">−</button>
                   <span id="tb-manual-bslots" class="builder-manual-value">0</span>
-                  <button class="builder-stepper-btn" data-stepper="bslots" data-dir="up" type="button">+</button>
+                  <button class="builder-stepper-btn" data-stepper="bslots" data-dir="up" type="button" aria-label="Increase GM boon slots adjustment">+</button>
                 </div>
               </div>
             </div>
-            <input id="tb-boon-search" type="search" class="builder-input builder-search" placeholder="Filter boons…" />
+            <input id="tb-boon-search" type="search" class="builder-input builder-search" placeholder="Filter boons…" aria-label="Filter boons" />
             <div id="tb-boons" class="builder-checklist"></div>
           </div>
 
@@ -290,10 +290,10 @@ const deferredAnchorTabs = {
               <span class="builder-label">Sphere-Specific Drawbacks</span>
             </div>
             <div class="builder-filter-row">
-              <select id="tb-sphere-filter" class="builder-select builder-filter-half">
+              <select id="tb-sphere-filter" class="builder-select builder-filter-half" aria-label="Filter sphere drawbacks by sphere">
                 <option value="">All Spheres</option>
               </select>
-              <input id="tb-sphere-drawback-search" type="search" class="builder-input builder-filter-half" placeholder="Filter…" />
+              <input id="tb-sphere-drawback-search" type="search" class="builder-input builder-filter-half" placeholder="Filter…" aria-label="Filter sphere drawbacks" />
             </div>
             <div id="tb-sphere-drawbacks" class="builder-checklist"></div>
           </div>
@@ -306,31 +306,31 @@ const deferredAnchorTabs = {
           <div id="tb-diagnostics" class="builder-diagnostics" hidden></div>
           <div id="tb-summary-content" class="builder-summary-body"></div>
           <div class="builder-export">
-            <div class="builder-export-tabs">
-              <button class="builder-export-tab active" data-export="md">Markdown</button>
-              <button class="builder-export-tab" data-export="json">JSON</button>
+            <div class="builder-export-tabs" role="tablist" aria-label="Export format">
+              <button type="button" role="tab" aria-selected="true" class="builder-export-tab active" data-export="md">Markdown</button>
+              <button type="button" role="tab" aria-selected="false" class="builder-export-tab" data-export="json">JSON</button>
               <label class="builder-export-detailed">
                 <input type="checkbox" id="tb-detailed-export" /> Detailed
               </label>
             </div>
-            <textarea id="tb-export-output" class="builder-export-textarea" readonly rows="10"></textarea>
+            <textarea id="tb-export-output" class="builder-export-textarea" readonly rows="10" aria-label="Exported casting tradition output"></textarea>
           </div>
           <div class="builder-save-area">
             <div class="builder-save-row">
-              <button id="tb-save-btn" class="btn btn--solid">Save</button>
-              <button id="tb-copy-btn" class="btn btn--solid">Copy</button>
-              <button id="tb-reset-btn" class="btn">Reset to Defaults</button>
+              <button id="tb-save-btn" type="button" class="btn btn--solid">Save</button>
+              <button id="tb-copy-btn" type="button" class="btn btn--solid">Copy</button>
+              <button id="tb-reset-btn" type="button" class="btn">Reset to Defaults</button>
             </div>
             <div class="builder-save-row builder-save-row--divider">
-              <select id="tb-saved-traditions" class="builder-select">
+              <select id="tb-saved-traditions" class="builder-select" aria-label="Load saved tradition">
                 <option value="">— Load saved tradition —</option>
               </select>
-              <button id="tb-delete-saved" class="builder-icon-btn builder-delete-btn" type="button" title="Delete selected saved tradition">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <button id="tb-delete-saved" class="builder-icon-btn builder-delete-btn" type="button" title="Delete selected saved tradition" aria-label="Delete selected saved tradition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               </button>
             </div>
             <div class="builder-catalog-row">
-              <button id="tb-export-catalog" class="btn">Export Catalog</button>
+              <button id="tb-export-catalog" type="button" class="btn">Export Catalog</button>
               <button id="tb-import-catalog" class="btn" type="button">Import Catalog</button>
               <input type="file" id="tb-import-file" accept=".json" hidden />
               <InfoTooltip
@@ -367,17 +367,22 @@ const deferredAnchorTabs = {
     readPreferences,
   } from "@/lib/contentPreferences";
   import {
+    addDrawbackIdToSelection,
     filterBuilderStoreForPreferences,
     filterByText,
     groupBySphere,
     formatIncompatibleName,
+    parseValidCam,
     prerequisiteExcerpt,
     pruneSelectionForStore,
+    sanitizeSavedTraditionRecord,
     isSafeFix,
     type BuilderStore,
     type ClientDrawback,
+    type SavedTraditionRecord,
     type SelectedIds,
   } from "@/lib/castingTraditions/builderHelpers";
+  import { escapeHtml } from "@/lib/html";
 
   const SAVED_KEY = "spheres-wiki:saved-casting-traditions";
   const SCHEMA_VERSION = 1;
@@ -444,6 +449,8 @@ const deferredAnchorTabs = {
     );
 
     // ── State ──────────────────────────────────────────────────
+    let selTraditionId: string | undefined;
+    let selChoices: Record<string, string[]> | undefined;
     let selDrawbacks: string[] = [];
     let selSphereDrawbacks: string[] = [];
     let selBoons: string[] = [];
@@ -461,6 +468,7 @@ const deferredAnchorTabs = {
 
     function getSelection() {
       return {
+        traditionId: selTraditionId,
         name: (document.getElementById("tb-name") as HTMLInputElement)?.value || undefined,
         cam: selCam as any,
         camOverride: camOverride || undefined,
@@ -469,6 +477,7 @@ const deferredAnchorTabs = {
         drawbacks: selDrawbacks.map((id) => ({ id })),
         sphereDrawbacks: selSphereDrawbacks.map((id) => ({ id })),
         boons: selBoons.map((id) => ({ id })),
+        choices: selChoices,
       };
     }
 
@@ -561,11 +570,12 @@ const deferredAnchorTabs = {
 
       const body = document.getElementById("tb-summary-content");
       if (body) {
+        const safeCamDisplay = selCam ? escapeHtml(selCam.toUpperCase()) : "—";
         const rows = [
           `<strong>General Drawback Value:</strong> ${gdv}${manualGDV ? ` (base: ${rawGdv} + GM: ${manualGDV})` : ""}`,
           `<strong>Available Boon Slots:</strong> ${slots}${manualBoonSlots ? ` (base: ${rawSlots} + GM: ${manualBoonSlots})` : ""}`,
-          ...(unspent > 0 && spBonus ? [`<strong>Bonus Spell Points:</strong> ${spBonus}`] : []),
-          `<strong>Casting Ability Modifier:</strong> ${selCam?.toUpperCase() ?? "—"}${camOverride ? " (GM Override)" : ""}`,
+          ...(unspent > 0 && spBonus ? [`<strong>Bonus Spell Points:</strong> ${escapeHtml(spBonus)}`] : []),
+          `<strong>Casting Ability Modifier:</strong> ${safeCamDisplay}${camOverride ? " (GM Override)" : ""}`,
         ];
         body.innerHTML = rows.map((r) => `<p class="builder-summary-row">${r}</p>`).join("");
 
@@ -605,8 +615,13 @@ const deferredAnchorTabs = {
                 }
               }
               const safeFix = isSafeFix(d, store, getSelectedIds());
-              const fixBtn = safeFix ? `<button class="builder-diag-fix" data-diag-code="${d.code}" data-diag-source="${d.sourceIds.join(",")}">Fix</button>` : "";
-              return `<div class="builder-diag builder-diag--${d.severity}">${message} ${fixBtn}</div>`;
+              const safeSeverity = escapeHtml(d.severity);
+              const safeCode = escapeHtml(d.code);
+              const safeSource = escapeHtml(d.sourceIds.join(","));
+              const fixBtn = safeFix
+                ? `<button type="button" class="builder-diag-fix" data-diag-code="${safeCode}" data-diag-source="${safeSource}">Fix</button>`
+                : "";
+              return `<div class="builder-diag builder-diag--${safeSeverity}">${escapeHtml(message)} ${fixBtn}</div>`;
             })
             .join("");
           // Wire fix buttons
@@ -615,16 +630,26 @@ const deferredAnchorTabs = {
               const sourceIds = btn.dataset.diagSource?.split(",") ?? [];
               const entry = store.drawbacks.find((d) => d.id === sourceIds[0]) ?? store.boons.find((b) => b.id === sourceIds[0]);
               if (!entry?.requires) return;
-              // Collect required ids and add them
+              // Collect required ids and add them via shared bucket routing
               const requiredIds = collectRequiredIdsForFix(entry.requires as any);
+              const nextIds: SelectedIds = {
+                drawbacks: [...selDrawbacks],
+                sphereDrawbacks: [...selSphereDrawbacks],
+                boons: [...selBoons],
+              };
               for (const id of requiredIds) {
-                if (store.drawbacks.some((d) => d.id === id) && !selDrawbacks.includes(id)) {
-                  selDrawbacks.push(id);
+                const drawback = store.drawbacks.find((d) => d.id === id);
+                if (drawback) {
+                  addDrawbackIdToSelection(nextIds, drawback);
+                  continue;
                 }
-                if (store.boons.some((b) => b.id === id) && !selBoons.includes(id)) {
-                  selBoons.push(id);
+                if (store.boons.some((b) => b.id === id) && !nextIds.boons.includes(id)) {
+                  nextIds.boons.push(id);
                 }
               }
+              selDrawbacks = nextIds.drawbacks;
+              selSphereDrawbacks = nextIds.sphereDrawbacks;
+              selBoons = nextIds.boons;
               onUpdate(true);
             }, { signal });
           });
@@ -658,69 +683,146 @@ const deferredAnchorTabs = {
       }
     }
 
+    function setSelectOptions(
+      sel: HTMLSelectElement | null,
+      emptyLabel: string,
+      options: Array<{ value: string; label: string }>,
+    ) {
+      if (!sel) return;
+      const nodes: HTMLOptionElement[] = [];
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = emptyLabel;
+      nodes.push(defaultOpt);
+      for (const optData of options) {
+        const opt = document.createElement("option");
+        opt.value = optData.value;
+        opt.textContent = optData.label;
+        nodes.push(opt);
+      }
+      sel.replaceChildren(...nodes);
+    }
+
     // ── Render checklists ──────────────────────────────────
+    function cssEscapeSelectorValue(value: string): string {
+      return typeof CSS !== "undefined" && typeof CSS.escape === "function"
+        ? CSS.escape(value)
+        : value.replace(/["\\]/g, "\\$&");
+    }
+
+    function withPreservedFocusAndScroll(container: HTMLElement, renderFn: () => void): void {
+      const scrollTop = container.scrollTop;
+      const active = document.activeElement as HTMLElement | null;
+      let focusSelector: string | null = null;
+      if (active && container.contains(active)) {
+        const checkbox = active.closest<HTMLInputElement>(
+          "input[data-drawback], input[data-sphere-drawback], input[data-boon]",
+        );
+        if (checkbox?.dataset.drawback) {
+          focusSelector = `input[data-drawback="${cssEscapeSelectorValue(checkbox.dataset.drawback)}"]`;
+        } else if (checkbox?.dataset.sphereDrawback) {
+          focusSelector = `input[data-sphere-drawback="${cssEscapeSelectorValue(checkbox.dataset.sphereDrawback)}"]`;
+        } else if (checkbox?.dataset.boon) {
+          focusSelector = `input[data-boon="${cssEscapeSelectorValue(checkbox.dataset.boon)}"]`;
+        } else if (active instanceof HTMLAnchorElement && active.dataset.anchorId) {
+          focusSelector = `a[data-anchor-id="${cssEscapeSelectorValue(active.dataset.anchorId)}"]`;
+        }
+      }
+      renderFn();
+      container.scrollTop = scrollTop;
+      if (focusSelector) {
+        container.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
+      }
+    }
+
+    function syncChecklistSelections(): void {
+      root.querySelectorAll<HTMLInputElement>("input[data-drawback]").forEach((cb) => {
+        cb.checked = selDrawbacks.includes(cb.dataset.drawback ?? "");
+      });
+      root.querySelectorAll<HTMLInputElement>("input[data-sphere-drawback]").forEach((cb) => {
+        cb.checked = selSphereDrawbacks.includes(cb.dataset.sphereDrawback ?? "");
+      });
+      root.querySelectorAll<HTMLInputElement>("input[data-boon]").forEach((cb) => {
+        cb.checked = selBoons.includes(cb.dataset.boon ?? "");
+      });
+    }
+
     function renderGeneralDrawbacks() {
       const container = document.getElementById("tb-general-drawbacks");
       if (!container) return;
-      const search = (document.getElementById("tb-drawback-search") as HTMLInputElement)?.value?.toLowerCase() ?? "";
-      const generals = store.drawbacks.filter((d) => d.drawbackKind === "general");
-      const visible = filterByText(generals, search);
-      container.innerHTML = visible
-        .map((d) => {
-          const checked = selDrawbacks.includes(d.id) ? "checked" : "";
-          return `<label class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
-            <input type="checkbox" data-drawback="${d.id}" ${checked} />
-            <span class="bcl-name">${d.name}<a href="#${d.id}" class="bcl-anchor" data-anchor-tab="general-drawbacks" data-anchor-id="${d.id}" title="View entry details"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg></a></span>
-            <span class="bcl-badge">${d.drawbackValue} Drawbacks</span>
-          </label>`;
-        })
-        .join("");
-      container.querySelectorAll<HTMLInputElement>("input[type=checkbox][data-drawback]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const id = cb.dataset.drawback!;
-          if (cb.checked) {
-            if (!selDrawbacks.includes(id)) selDrawbacks.push(id);
-          } else {
-            selDrawbacks = selDrawbacks.filter((d) => d !== id);
-          }
-          onUpdate();
-        }, { signal });
+      withPreservedFocusAndScroll(container, () => {
+        const search = (document.getElementById("tb-drawback-search") as HTMLInputElement)?.value?.toLowerCase() ?? "";
+        const generals = store.drawbacks.filter((d) => d.drawbackKind === "general");
+        const visible = filterByText(generals, search);
+        container.innerHTML = visible
+          .map((d) => {
+            const checked = selDrawbacks.includes(d.id) ? "checked" : "";
+            const safeId = escapeHtml(d.id);
+            const safeName = escapeHtml(d.name);
+            return `<div class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
+              <label class="builder-check-label">
+                <input type="checkbox" data-drawback="${safeId}" ${checked} />
+                <span class="bcl-name">${safeName}</span>
+              </label>
+              <a href="#${safeId}" class="bcl-anchor" data-anchor-tab="general-drawbacks" data-anchor-id="${safeId}" aria-label="View ${safeName} details" title="View entry details"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg></a>
+              <span class="bcl-badge">${escapeHtml(d.drawbackValue)} Drawbacks</span>
+            </div>`;
+          })
+          .join("");
+        container.querySelectorAll<HTMLInputElement>("input[type=checkbox][data-drawback]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.drawback!;
+            if (cb.checked) {
+              if (!selDrawbacks.includes(id)) selDrawbacks.push(id);
+            } else {
+              selDrawbacks = selDrawbacks.filter((d) => d !== id);
+            }
+            onUpdate();
+          }, { signal });
+        });
       });
     }
 
     function renderSphereDrawbacks() {
       const container = document.getElementById("tb-sphere-drawbacks");
       if (!container) return;
-      const sphereFilter = (document.getElementById("tb-sphere-filter") as HTMLSelectElement)?.value ?? "";
-      const search = (document.getElementById("tb-sphere-drawback-search") as HTMLInputElement)?.value?.toLowerCase() ?? "";
-      const sphere = store.drawbacks.filter((d) => d.drawbackKind === "sphere" || d.drawbackKind === "dual-sphere");
-      let filtered = filterByText(sphere, search);
-      if (sphereFilter) {
-        filtered = filtered.filter((d) => (d.sphere === sphereFilter) || (d.spheres ?? []).includes(sphereFilter));
-      }
-      const grouped = groupBySphere(filtered as ClientDrawback[]);
-      let html = "";
-      for (const [sphereName, items] of grouped) {
-        html += `<div class="bcl-group-header eyebrow">${sphereName}</div>`;
-        for (const d of items) {
-          const checked = selSphereDrawbacks.includes(d.id) ? "checked" : "";
-          html += `<label class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
-            <input type="checkbox" data-sphere-drawback="${d.id}" ${checked} />
-            <span class="bcl-name">${d.name}<a href="#${d.id}" class="bcl-anchor" data-anchor-tab="sphere-drawbacks" data-anchor-id="${d.id}" title="View entry details"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg></a></span>
-          </label>`;
+      withPreservedFocusAndScroll(container, () => {
+        const sphereFilter = (document.getElementById("tb-sphere-filter") as HTMLSelectElement)?.value ?? "";
+        const search = (document.getElementById("tb-sphere-drawback-search") as HTMLInputElement)?.value?.toLowerCase() ?? "";
+        const sphere = store.drawbacks.filter((d) => d.drawbackKind === "sphere" || d.drawbackKind === "dual-sphere");
+        let filtered = filterByText(sphere, search);
+        if (sphereFilter) {
+          filtered = filtered.filter((d) => (d.sphere === sphereFilter) || (d.spheres ?? []).includes(sphereFilter));
         }
-      }
-      container.innerHTML = html;
-      container.querySelectorAll<HTMLInputElement>("input[type=checkbox][data-sphere-drawback]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const id = cb.dataset.sphereDrawback!;
-          if (cb.checked) {
-            if (!selSphereDrawbacks.includes(id)) selSphereDrawbacks.push(id);
-          } else {
-            selSphereDrawbacks = selSphereDrawbacks.filter((d) => d !== id);
+        const grouped = groupBySphere(filtered as ClientDrawback[]);
+        let html = "";
+        for (const [sphereName, items] of grouped) {
+          html += `<div class="bcl-group-header eyebrow">${escapeHtml(sphereName)}</div>`;
+          for (const d of items) {
+            const checked = selSphereDrawbacks.includes(d.id) ? "checked" : "";
+            const safeId = escapeHtml(d.id);
+            const safeName = escapeHtml(d.name);
+            html += `<div class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
+              <label class="builder-check-label">
+                <input type="checkbox" data-sphere-drawback="${safeId}" ${checked} />
+                <span class="bcl-name">${safeName}</span>
+              </label>
+              <a href="#${safeId}" class="bcl-anchor" data-anchor-tab="sphere-drawbacks" data-anchor-id="${safeId}" aria-label="View ${safeName} details" title="View entry details"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg></a>
+            </div>`;
           }
-          onUpdate();
-        }, { signal });
+        }
+        container.innerHTML = html;
+        container.querySelectorAll<HTMLInputElement>("input[type=checkbox][data-sphere-drawback]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.sphereDrawback!;
+            if (cb.checked) {
+              if (!selSphereDrawbacks.includes(id)) selSphereDrawbacks.push(id);
+            } else {
+              selSphereDrawbacks = selSphereDrawbacks.filter((d) => d !== id);
+            }
+            onUpdate();
+          }, { signal });
+        });
       });
     }
 
@@ -731,53 +833,69 @@ const deferredAnchorTabs = {
       const sphereNames = new Set(store.drawbacks
         .filter((d) => d.drawbackKind === "sphere" || d.drawbackKind === "dual-sphere")
         .flatMap((d) => d.sphere ? [d.sphere] : (d.spheres ?? [])));
-      sel.innerHTML = '<option value="">All Spheres</option>' +
-        [...sphereNames].sort().map((s) => `<option value="${s}">${s}</option>`).join("");
+      setSelectOptions(
+        sel,
+        "All Spheres",
+        [...sphereNames].sort().map((s) => ({ value: s, label: s })),
+      );
       sel.value = sphereNames.has(previous) ? previous : "";
     }
 
     function renderBoons() {
       const container = document.getElementById("tb-boons");
       if (!container) return;
-      const search = (document.getElementById("tb-boon-search") as HTMLInputElement)?.value?.toLowerCase() ?? "";
-      const visible = filterByText(store.boons, search);
-      container.innerHTML = visible
-        .map((b) => {
-          const checked = selBoons.includes(b.id) ? "checked" : "";
-          return `<label class="builder-check-item" title="${escapeHtml(b.bodyPlain.slice(0, 200))}">
-            <input type="checkbox" data-boon="${b.id}" ${checked} />
-            <span class="bcl-name">${b.name}<a href="#${b.id}" class="bcl-anchor" data-anchor-tab="boons" data-anchor-id="${b.id}" title="View entry details"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg></a></span>
-            <span class="bcl-badge bcl-boon">${b.boonCost} slot${b.boonCost !== 1 ? "s" : ""}</span>
-          </label>`;
-        })
-        .join("");
-      container.querySelectorAll<HTMLInputElement>("input[type=checkbox][data-boon]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const id = cb.dataset.boon!;
-          if (cb.checked) {
-            if (!selBoons.includes(id)) selBoons.push(id);
-          } else {
-            selBoons = selBoons.filter((d) => d !== id);
-          }
-          onUpdate();
-        }, { signal });
+      withPreservedFocusAndScroll(container, () => {
+        const search = (document.getElementById("tb-boon-search") as HTMLInputElement)?.value?.toLowerCase() ?? "";
+        const visible = filterByText(store.boons, search);
+        container.innerHTML = visible
+          .map((b) => {
+            const checked = selBoons.includes(b.id) ? "checked" : "";
+            const safeId = escapeHtml(b.id);
+            const safeName = escapeHtml(b.name);
+            const slotLabel = `${escapeHtml(b.boonCost)} slot${b.boonCost !== 1 ? "s" : ""}`;
+            return `<div class="builder-check-item" title="${escapeHtml(b.bodyPlain.slice(0, 200))}">
+              <label class="builder-check-label">
+                <input type="checkbox" data-boon="${safeId}" ${checked} />
+                <span class="bcl-name">${safeName}</span>
+              </label>
+              <a href="#${safeId}" class="bcl-anchor" data-anchor-tab="boons" data-anchor-id="${safeId}" aria-label="View ${safeName} details" title="View entry details"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg></a>
+              <span class="bcl-badge bcl-boon">${slotLabel}</span>
+            </div>`;
+          })
+          .join("");
+        container.querySelectorAll<HTMLInputElement>("input[type=checkbox][data-boon]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.boon!;
+            if (cb.checked) {
+              if (!selBoons.includes(id)) selBoons.push(id);
+            } else {
+              selBoons = selBoons.filter((d) => d !== id);
+            }
+            onUpdate();
+          }, { signal });
+        });
       });
     }
 
     function populateTraditionDropdown() {
       const sel = document.getElementById("tb-load-tradition") as HTMLSelectElement;
       if (!sel) return;
-      const previous = sel.value;
-      sel.innerHTML =
-        '<option value="">None</option>' +
-        store.traditions
-          .map((t) => `<option value="${t.id}">${t.name}</option>`)
-          .join("");
+      const previous = selTraditionId ?? sel.value;
+      setSelectOptions(
+        sel,
+        "None",
+        store.traditions.map((t) => ({ value: t.id, label: t.name })),
+      );
       sel.value = store.traditions.some((t) => t.id === previous) ? previous : "";
     }
 
     function applySelectedTradition(tid: string) {
-      if (!tid) return;
+      if (!tid) {
+        selTraditionId = undefined;
+        selChoices = undefined;
+        onUpdate();
+        return;
+      }
       const t = store.traditions.find((item) => item.id === tid);
       if (!t) return;
       const synthEntry = {
@@ -797,6 +915,10 @@ const deferredAnchorTabs = {
         },
         store,
       );
+      selTraditionId = loaded.traditionId;
+      selChoices = loaded.choices
+        ? Object.fromEntries(Object.entries(loaded.choices).map(([k, v]) => [k, [...v]]))
+        : undefined;
       selDrawbacks = pruned.drawbacks;
       selSphereDrawbacks = pruned.sphereDrawbacks;
       selBoons = pruned.boons;
@@ -818,6 +940,9 @@ const deferredAnchorTabs = {
       currentPrefs = nextPrefs;
       currentPrefsSig = nextSig;
       store = filterBuilderStoreForPreferences(rawStore, currentPrefs);
+      if (selTraditionId && !store.traditions.some((t) => t.id === selTraditionId)) {
+        selTraditionId = undefined;
+      }
       const pruned = pruneSelectionForStore(getSelectedIds(), store);
       selDrawbacks = pruned.drawbacks;
       selSphereDrawbacks = pruned.sphereDrawbacks;
@@ -852,7 +977,21 @@ const deferredAnchorTabs = {
         if (update) {
           const idx = saved.findIndex((s: any) => s.id === selectedId);
           if (idx !== -1) {
-            saved[idx] = { ...saved[idx], name, ts: Date.now(), drawbacks: selDrawbacks, sphereDrawbacks: selSphereDrawbacks, boons: selBoons, cam: selCam, camOverride, manualGDV, manualBoonSlots };
+            saved[idx] = {
+              id: saved[idx].id,
+              name,
+              v: SCHEMA_VERSION,
+              ts: Date.now(),
+              ...(selTraditionId ? { traditionId: selTraditionId } : {}),
+              ...(selChoices ? { choices: selChoices } : {}),
+              drawbacks: selDrawbacks,
+              sphereDrawbacks: selSphereDrawbacks,
+              boons: selBoons,
+              cam: selCam,
+              camOverride,
+              manualGDV,
+              manualBoonSlots,
+            };
           }
           try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); saveStatus = "Saved"; } catch { saveStatus = "Save failed"; }
           updateSaveStatus();
@@ -867,6 +1006,8 @@ const deferredAnchorTabs = {
         name,
         v: SCHEMA_VERSION,
         ts: Date.now(),
+        ...(selTraditionId ? { traditionId: selTraditionId } : {}),
+        ...(selChoices ? { choices: selChoices } : {}),
         drawbacks: selDrawbacks,
         sphereDrawbacks: selSphereDrawbacks,
         boons: selBoons,
@@ -881,45 +1022,64 @@ const deferredAnchorTabs = {
       populateSavedDropdown(id);
     }
 
-    function loadSavedTraditions(): any[] {
+    function loadSavedTraditions(): SavedTraditionRecord[] {
       try {
         const raw = localStorage.getItem(SAVED_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch { return []; }
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .map((item) => sanitizeSavedTraditionRecord(item))
+          .filter((item): item is SavedTraditionRecord => item !== null);
+      } catch {
+        return [];
+      }
     }
 
     function populateSavedDropdown(selectId?: string) {
       const sel = document.getElementById("tb-saved-traditions") as HTMLSelectElement;
       if (!sel) return;
       const saved = loadSavedTraditions();
-      sel.innerHTML = '<option value="">— Load saved tradition —</option>' +
-        saved.map((s: any) => `<option value="${s.id}">${s.name} (${new Date(s.ts).toLocaleDateString()})</option>`).join("");
+      setSelectOptions(
+        sel,
+        "— Load saved tradition —",
+        saved.map((s) => ({
+          value: s.id,
+          label: `${s.name} (${new Date(s.ts).toLocaleDateString()})`,
+        })),
+      );
       if (selectId) sel.value = selectId;
     }
 
     function loadSavedTradition(id: string) {
       const saved = loadSavedTraditions();
-      const record = saved.find((s: any) => s.id === id);
+      const record = saved.find((s) => s.id === id);
       if (!record) return;
       const pruned = pruneSelectionForStore(
         {
-          drawbacks: Array.isArray(record.drawbacks) ? record.drawbacks : [],
-          sphereDrawbacks: Array.isArray(record.sphereDrawbacks)
-            ? record.sphereDrawbacks
-            : [],
-          boons: Array.isArray(record.boons) ? record.boons : [],
+          drawbacks: record.drawbacks,
+          sphereDrawbacks: record.sphereDrawbacks,
+          boons: record.boons,
         },
         store,
       );
+      selTraditionId =
+        record.traditionId && store.traditions.some((t) => t.id === record.traditionId)
+          ? record.traditionId
+          : undefined;
+      selChoices = record.choices
+        ? Object.fromEntries(Object.entries(record.choices).map(([k, v]) => [k, [...v]]))
+        : undefined;
       selDrawbacks = pruned.drawbacks;
       selSphereDrawbacks = pruned.sphereDrawbacks;
       selBoons = pruned.boons;
-      selCam = record.cam;
-      camOverride = record.camOverride ?? false;
-      manualGDV = record.manualGDV ?? 0;
-      manualBoonSlots = record.manualBoonSlots ?? 0;
+      selCam = parseValidCam(record.cam);
+      camOverride = record.camOverride;
+      manualGDV = record.manualGDV;
+      manualBoonSlots = record.manualBoonSlots;
+      const loadTradSel = document.getElementById("tb-load-tradition") as HTMLSelectElement | null;
+      if (loadTradSel) loadTradSel.value = selTraditionId ?? "";
       const nameInput = document.getElementById("tb-name") as HTMLInputElement;
-      if (nameInput) nameInput.value = record.name ?? "";
+      if (nameInput) nameInput.value = record.name;
       onUpdate(true);
     }
 
@@ -934,6 +1094,8 @@ const deferredAnchorTabs = {
       if (selDrawbacks.length || selSphereDrawbacks.length || selBoons.length) {
         if (!confirm("Reset the builder to defaults? Your current selections will be lost. (Saved traditions are not affected.)")) return;
       }
+      selTraditionId = undefined;
+      selChoices = undefined;
       selDrawbacks = [];
       selSphereDrawbacks = [];
       selBoons = [];
@@ -942,6 +1104,8 @@ const deferredAnchorTabs = {
       manualGDV = 0;
       manualBoonSlots = 0;
       detailedExport = false;
+      const loadTradSel = document.getElementById("tb-load-tradition") as HTMLSelectElement | null;
+      if (loadTradSel) loadTradSel.value = "";
       const nameInput = document.getElementById("tb-name") as HTMLInputElement;
       if (nameInput) nameInput.value = "";
       const detCheck = document.getElementById("tb-detailed-export") as HTMLInputElement;
@@ -970,31 +1134,21 @@ const deferredAnchorTabs = {
           const data = JSON.parse(reader.result as string);
           if (!data.traditions || !Array.isArray(data.traditions)) throw new Error("Invalid format");
           const mode = confirm("Merge imported traditions with existing saved traditions?\n\nOK = Merge\nCancel = Replace all") ? "merge" : "replace";
-          let existing: any[] = mode === "merge" ? loadSavedTraditions() : [];
-          const existingIds = new Set(existing.map((s: any) => s.id));
-          for (const trad of data.traditions) {
-            if (existingIds.has(trad.id)) {
-              if (confirm(`Saved tradition "${trad.name}" already exists. Overwrite it?`)) {
-                existing = existing.filter((s: any) => s.id !== trad.id);
-                existingIds.delete(trad.id);
+          let existing: SavedTraditionRecord[] = mode === "merge" ? loadSavedTraditions() : [];
+          const existingIds = new Set(existing.map((s) => s.id));
+          for (const rawTrad of data.traditions) {
+            const sanitized = sanitizeSavedTraditionRecord(rawTrad, store);
+            if (!sanitized) continue;
+            if (existingIds.has(sanitized.id)) {
+              if (confirm(`Saved tradition "${sanitized.name}" already exists. Overwrite it?`)) {
+                existing = existing.filter((s) => s.id !== sanitized.id);
+                existingIds.delete(sanitized.id);
+              } else {
+                continue;
               }
             }
-            const pruned = pruneSelectionForStore(
-              {
-                drawbacks: Array.isArray(trad.drawbacks) ? trad.drawbacks : [],
-                sphereDrawbacks: Array.isArray(trad.sphereDrawbacks)
-                  ? trad.sphereDrawbacks
-                  : [],
-                boons: Array.isArray(trad.boons) ? trad.boons : [],
-              },
-              store,
-            );
-            existing.push({
-              ...trad,
-              drawbacks: pruned.drawbacks,
-              sphereDrawbacks: pruned.sphereDrawbacks,
-              boons: pruned.boons,
-            });
+            existing.push(sanitized);
+            existingIds.add(sanitized.id);
           }
           try { localStorage.setItem(SAVED_KEY, JSON.stringify(existing)); saveStatus = "Imported"; } catch { saveStatus = "Import failed"; }
           updateSaveStatus();
@@ -1006,10 +1160,6 @@ const deferredAnchorTabs = {
       reader.readAsText(file);
     }
 
-    function escapeHtml(s: string): string {
-      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-    }
-
     // ── Update cycle ──────────────────────────────────────
     function onUpdate(fullRender = false, syncUrl = true) {
       if (saveStatus === "Saved") { saveStatus = "Unsaved changes"; updateSaveStatus(); }
@@ -1018,8 +1168,10 @@ const deferredAnchorTabs = {
         syncCamRadio();
         renderGeneralDrawbacks();
         renderSphereDrawbacks();
+        renderBoons();
+      } else {
+        syncChecklistSelections();
       }
-      renderBoons();
       renderSummary();
       syncActionButtons();
       if (syncUrl) encodeState();
@@ -1056,8 +1208,12 @@ const deferredAnchorTabs = {
 
     root.querySelectorAll<HTMLButtonElement>(".builder-export-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        root.querySelectorAll(".builder-export-tab").forEach((b) => b.classList.remove("active"));
+        root.querySelectorAll(".builder-export-tab").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         exportMode = (btn.dataset.export as "md" | "json") ?? "md";
         updateExport(getSelection(), getTraditionData());
       }, { signal });
@@ -1106,21 +1262,8 @@ const deferredAnchorTabs = {
       }, { signal });
     });
 
-    // Anchor links on checklist items — switch tab then scroll
-    root.addEventListener("click", (e) => {
-      const anchor = (e.target as HTMLElement).closest?.(".bcl-anchor");
-      if (!anchor) return;
-      e.preventDefault();
-      const tab = (anchor as HTMLElement).dataset.anchorTab;
-      const targetId = (anchor as HTMLElement).dataset.anchorId;
-      if (!tab || !targetId) return;
-      const tabBtn = root.closest(".tabbed-content")?.querySelector(`[data-tab="${tab}"]`) as HTMLButtonElement | null;
-      if (tabBtn) tabBtn.click();
-      schedule(() => {
-        const card = document.getElementById(targetId);
-        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 100);
-    }, { signal });
+    // Anchor links on checklist items are handled cleanly by tabbedContentClient.ts
+    // (`data-anchor-tab` + `data-anchor-id` awaited hydration before scrolling).
 
     function toggleEntry(id: string, kind: string) {
       if (kind === "drawback") {
@@ -1133,7 +1276,7 @@ const deferredAnchorTabs = {
         if (selBoons.includes(id)) selBoons = selBoons.filter((x) => x !== id);
         else selBoons.push(id);
       }
-      onUpdate(kind === "drawback" || kind === "sphere-drawback");
+      onUpdate(false);
     }
 
     function syncActionButtons() {
@@ -1173,7 +1316,7 @@ const deferredAnchorTabs = {
       if (d) selDrawbacks = d.split(",").filter(Boolean);
       if (sd) selSphereDrawbacks = sd.split(",").filter(Boolean);
       if (b) selBoons = b.split(",").filter(Boolean);
-      if (cam) selCam = cam;
+      if (cam) selCam = parseValidCam(cam);
       return true;
     }
 
@@ -1237,10 +1380,43 @@ const deferredAnchorTabs = {
     cleanupBuilderActivation = () => activationController.abort();
     let initPromise: Promise<TraditionBuilderApi | null> | null = null;
 
+    const clearBuilderLoadError = (builder: HTMLElement | null) => {
+      builder?.querySelector(".builder-load-error")?.remove();
+    };
+
+    const showBuilderLoadError = (
+      builder: HTMLElement | null,
+      onRetry: () => void,
+    ) => {
+      if (!builder || signal.aborted) return;
+      clearBuilderLoadError(builder);
+      const banner = document.createElement("div");
+      banner.className = "builder-load-error";
+      banner.setAttribute("role", "alert");
+      const msg = document.createElement("span");
+      msg.textContent = "Unable to load Casting Tradition Builder data.";
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn";
+      retryBtn.textContent = "Retry";
+      retryBtn.addEventListener(
+        "click",
+        () => {
+          banner.remove();
+          onRetry();
+        },
+        { once: true, signal },
+      );
+      banner.append(msg, retryBtn);
+      const layout = builder.querySelector(".builder-layout");
+      builder.insertBefore(banner, layout ?? null);
+    };
+
     const ensureBuilderInitialized = (): Promise<TraditionBuilderApi | null> => {
       if (initPromise) return initPromise;
       const builder = document.querySelector<HTMLElement>(".tradition-builder");
       if (!builder) return Promise.resolve(null);
+      clearBuilderLoadError(builder);
       initPromise = initTraditionBuilder(builder).catch((error) => {
         initPromise = null;
         throw error;
@@ -1248,18 +1424,33 @@ const deferredAnchorTabs = {
       return initPromise;
     };
 
+    const runBuilderInit = (
+      onReady?: (api: TraditionBuilderApi | null) => void,
+    ) => {
+      const builder = document.querySelector<HTMLElement>(".tradition-builder");
+      ensureBuilderInitialized()
+        .then((api) => {
+          if (!signal.aborted && onReady) onReady(api);
+        })
+        .catch(() => {
+          showBuilderLoadError(builder, () => runBuilderInit(onReady));
+        });
+    };
+
     const initializeWhenVisible = () => {
       const builder = document.querySelector<HTMLElement>(".tradition-builder");
       const builderPanel = builder?.closest<HTMLElement>(".tab-panel");
       if (!builder || !builderPanel || builderPanel.hidden) return;
-      void ensureBuilderInitialized();
+      runBuilderInit();
     };
 
     const syncButtonsIfReady = () => {
       if (!initPromise) return;
-      void initPromise.then((api) => {
-        if (!signal.aborted) api?.syncActionButtons();
-      });
+      void initPromise
+        .then((api) => {
+          if (!signal.aborted) api?.syncActionButtons();
+        })
+        .catch(() => undefined);
     };
 
     builderTab.addEventListener("click", () => {
@@ -1276,15 +1467,20 @@ const deferredAnchorTabs = {
       const id = btn.dataset.actionAdd;
       const kind = btn.dataset.actionKind;
       if (!id || !kind) return;
-      const api = await ensureBuilderInitialized();
-      if (signal.aborted || !api) return;
-      api.toggleEntry(id, kind);
+      try {
+        const api = await ensureBuilderInitialized();
+        if (signal.aborted || !api) return;
+        api.toggleEntry(id, kind);
+      } catch {
+        const builder = document.querySelector<HTMLElement>(".tradition-builder");
+        showBuilderLoadError(builder, () =>
+          runBuilderInit((api) => api?.toggleEntry(id, kind)),
+        );
+      }
     }, { signal });
 
     if (hasBuilderUrlState()) {
-      void ensureBuilderInitialized().then((api) => {
-        if (!signal.aborted) api?.syncActionButtons();
-      });
+      runBuilderInit((api) => api?.syncActionButtons());
     } else {
       initializeWhenVisible();
     }
@@ -1450,9 +1646,17 @@ const deferredAnchorTabs = {
     gap: var(--sp-2);
     padding: 4px 6px;
     border-radius: 3px;
-    cursor: pointer;
     font-size: var(--fs-sm);
     transition: background 0.1s;
+  }
+
+  :global(.builder-check-label) {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
   }
 
   :global(.builder-check-item:hover) {
@@ -1467,6 +1671,20 @@ const deferredAnchorTabs = {
   :global(.bcl-name) {
     flex: 1;
     font-family: var(--font-body);
+  }
+
+  :global(.builder-load-error) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    margin-bottom: var(--sp-3);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--clr-brand) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--clr-brand) 35%, transparent);
+    color: var(--clr-brand);
+    font-size: var(--fs-sm);
   }
 
   :global(.bcl-badge) {

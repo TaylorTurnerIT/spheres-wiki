@@ -85,7 +85,9 @@ describe("Lighthouse CI deployment-path configuration", () => {
   it("makes full CI builds independent of shallow PR checkouts", () => {
     const checkSteps = deployWorkflowParsed.jobs.checks.steps ?? [];
     const checkout = checkSteps.find(
-      (step) => step.uses === "actions/checkout@v5",
+      (step) =>
+        typeof step.uses === "string" &&
+        step.uses.startsWith("actions/checkout@"),
     );
     expect(checkout?.with?.["fetch-depth"]).toBe(0);
     expect(

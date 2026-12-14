@@ -117,7 +117,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
 
       <div class="pref-panel">
         <div class="pref-section-bar">
-          <p class="pref-desc">Choose which publishers appear across search, feat catalogs, tag indexes, and sphere listings. Built-in and core Pathfinder rules always remain visible.</p>
+          <p class="pref-desc">Choose which publishers appear across search, feat catalogs, tag indexes, and sphere listings. Built-in and core Pathfinder rules always remain visible. Unchecking <strong>Diamond Recreational Studios</strong> while using Polished automatically restores superseded plain <em>Ultimate Spheres of Power</em> entries.</p>
           <div class="pref-actions">
             <button type="button" id="pref-publishers-show-all" class="btn">Show all</button>
             <button type="button" id="pref-publishers-hide-all" class="btn">Hide all</button>
@@ -164,7 +164,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
                 <InfoTooltip
                   id="pref-edition-tip-polished"
                   align="start"
-                  text="Recommended. Ultimate Spheres of Power with Diamond-Polished Spheres reworks (such as the Dark Sphere) replacing older versions."
+                  text="Recommended. Ultimate Spheres of Power with Diamond-Polished Spheres reworks (such as the Dark Sphere) replacing older versions. Hiding Diamond Recreational Studios under Publishers automatically restores those superseded Ultimate entries."
                 />
               </span>
             </label>

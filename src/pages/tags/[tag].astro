@@ -14,6 +14,7 @@ import { renderMarkdownFragment } from "@/lib/renderBody";
 import { resolveEntries } from "@/lib/resolveEntries";
 import {
   buildTagDetails,
+  type TagSphereLink,
   tagDetailColumns,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
@@ -31,6 +32,7 @@ interface Props {
   typeOptions: BrowseOption[];
   collEntry: any;
   bookTitle: string;
+  sphereLink?: TagSphereLink;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
 }
@@ -50,6 +52,7 @@ export async function getStaticPaths() {
       typeOptions: tagDetailTypeOptions(detail.rows),
       collEntry: detail.collEntry,
       bookTitle: detail.bookTitle,
+      sphereLink: detail.sphereLink,
       tagMap,
       bookMetaMap,
     },
@@ -66,6 +69,7 @@ const {
   typeOptions,
   collEntry,
   bookTitle,
+  sphereLink,
   tagMap,
   bookMetaMap,
 } = Astro.props as Props;
@@ -81,7 +85,7 @@ const descriptionHtml = (await renderMarkdownFragment(tag.description)).replace(
 const headingText = /\btag$/i.test(tag.label) ? tag.label : `${tag.label} Tag`;
 const tailCount = totalRows - rows.length;
 const deferTail = tailCount > 1000;
-const hasIntro = Boolean(descriptionHtml || bookTitle || TagBody);
+const hasIntro = Boolean(descriptionHtml || bookTitle || sphereLink || TagBody);
 const filterTypeOptions = typeOptions.length > 1 ? typeOptions : [];
 const tailUrl = tailCount > 0 ? `/tags/${tag.id}/data.json` : undefined;
 const tailStatusText = deferTail
@@ -106,6 +110,9 @@ const tailStatusText = deferTail
       {hasIntro && (
         <div class="tag-detail-intro">
           {descriptionHtml && <div class="entry-description tag-detail-desc" set:html={descriptionHtml} />}
+          {sphereLink && (
+            <p class="tag-detail-sphere">Sphere: <a href={sphereLink.href}>{sphereLink.name}</a></p>
+          )}
           {bookTitle && <p class="tag-detail-source">Source: {bookTitle}</p>}
           {TagBody && (
             <div class="entry-description tag-detail-body">
@@ -137,6 +144,9 @@ const tailStatusText = deferTail
         {hasIntro && (
           <div slot="intro" class="tag-detail-intro">
             {descriptionHtml && <div class="entry-description tag-detail-desc" set:html={descriptionHtml} />}
+            {sphereLink && (
+              <p class="tag-detail-sphere">Sphere: <a href={sphereLink.href}>{sphereLink.name}</a></p>
+            )}
             {bookTitle && <p class="tag-detail-source">Source: {bookTitle}</p>}
             {TagBody && (
               <div class="entry-description tag-detail-body">
@@ -158,9 +168,9 @@ const tailStatusText = deferTail
       />
 
       {tailCount > 0 && (
-        <p class="feats-tail-status section-empty" data-browse-tail-status>
+        <button type="button" class="feats-tail-status section-empty" data-browse-tail-status>
           {tailStatusText}
-        </p>
+        </button>
       )}
     </>
   )}
@@ -184,6 +194,17 @@ const tailStatusText = deferTail
   }
   .tag-detail-desc :global(p:last-child) {
     margin-bottom: 0;
+  }
+  .tag-detail-sphere {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    margin: 6px 0 0;
+  }
+  .tag-detail-sphere a {
+    color: var(--clr-active);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .tag-detail-source {
     font-size: var(--fs-xs);

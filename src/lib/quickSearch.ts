@@ -13,7 +13,9 @@ import {
   groupSearchResults,
   type HeaderSearchItem,
   renderResultsPanel,
+  renderSearchErrorPanel,
 } from "@/lib/headerSearchClient";
+import { loadPagefind, type PagefindClient } from "@/lib/pagefindClient";
 
 const classImages = import.meta.glob<{ default: { src: string } }>(
   "../assets/class-images/*.png",
@@ -26,10 +28,10 @@ const classImageMap: Record<string, string> = Object.fromEntries(
   ]),
 );
 
-let pagefind: any;
+const QUICK_SEARCH_DEBOUNCE_MS = 180;
 let pagefindReady = false;
 let browseManifest: any[] = [];
-let browseManifestPromise: Promise<void> | null = null;
+let browseManifestPromise: Promise<boolean> | null = null;
 let searchSerial = 0;
 
 function ensureNarrowSearchStyles(): void {
@@ -46,24 +48,22 @@ function ensureNarrowSearchStyles(): void {
   document.head.appendChild(style);
 }
 
-async function getPagefind(): Promise<any> {
-  if (pagefind) return pagefind;
+async function fetchPagefind(): Promise<{
+  client: PagefindClient | null;
+  ok: boolean;
+}> {
   try {
-    pagefind = await import(
-      /* @vite-ignore */ `${import.meta.env.BASE_URL}pagefind/pagefind.js`
-    );
-    await pagefind.options({ excerptLength: 20 });
-    await pagefind.init();
-    return pagefind;
-  } catch {
-    return null;
-  } finally {
+    const client = await loadPagefind();
     pagefindReady = true;
+    return { client, ok: true };
+  } catch {
+    pagefindReady = false;
+    return { client: null, ok: false };
   }
 }
 
-async function loadBrowseManifest(): Promise<void> {
-  if (browseManifest.length > 0) return;
+async function loadBrowseManifest(): Promise<boolean> {
+  if (browseManifest.length > 0) return true;
   if (!browseManifestPromise) {
     browseManifestPromise = fetch(`${import.meta.env.BASE_URL}search/data.json`)
       .then((r) => {
@@ -72,16 +72,19 @@ async function loadBrowseManifest(): Promise<void> {
         }
         return r.json();
       })
-      .then((entries: any[]) => {
-        if (Array.isArray(entries)) {
-          browseManifest = entries;
+      .then((entries: unknown) => {
+        if (!Array.isArray(entries)) {
+          throw new Error("Invalid search manifest payload");
         }
+        browseManifest = entries;
+        return true;
       })
       .catch(() => {
         browseManifestPromise = null;
+        return false;
       });
   }
-  await browseManifestPromise;
+  return browseManifestPromise;
 }
 
 // fallow-ignore-next-line complexity
@@ -213,20 +216,20 @@ async function queryPagefind(
   signal: AbortSignal,
   serial: number,
   prefs: ContentPreferences,
-): Promise<{ items: HeaderSearchItem[]; total: number }> {
-  const pf = await getPagefind();
+): Promise<{ items: HeaderSearchItem[]; total: number; ok: boolean }> {
+  const { client: pf, ok } = await fetchPagefind();
   if (!pf || signal.aborted || serial !== searchSerial) {
-    return { items: [], total: 0 };
+    return { items: [], total: 0, ok };
   }
   try {
     const search = await pf.search(query);
     if (signal.aborted || serial !== searchSerial) {
-      return { items: [], total: 0 };
+      return { items: [], total: 0, ok: true };
     }
     const top = search.results.slice(0, 20);
     const rawData = await Promise.all(top.map((r: any) => r.data()));
     if (signal.aborted || serial !== searchSerial) {
-      return { items: [], total: 0 };
+      return { items: [], total: 0, ok: true };
     }
     const items: HeaderSearchItem[] = [];
     let hiddenByPrefs = 0;
@@ -244,10 +247,49 @@ async function queryPagefind(
     return {
       items,
       total: Math.max(items.length, search.results.length - hiddenByPrefs),
+      ok: true,
     };
   } catch {
-    return { items: [], total: 0 };
+    return { items: [], total: 0, ok: false };
   }
+}
+
+function syncInputActiveDescendant(
+  input: HTMLInputElement,
+  activeItem?: HTMLAnchorElement | null,
+): void {
+  if (activeItem?.id) {
+    input.setAttribute("aria-activedescendant", activeItem.id);
+  } else {
+    input.removeAttribute("aria-activedescendant");
+  }
+}
+
+function clearPanelSelection(
+  input: HTMLInputElement,
+  resultsDiv: HTMLElement,
+): void {
+  resultsDiv
+    .querySelectorAll<HTMLAnchorElement>(".search-panel-item")
+    .forEach((item) => {
+      item.classList.remove("is-selected");
+      item.setAttribute("aria-selected", "false");
+    });
+  syncInputActiveDescendant(input, null);
+}
+
+function isFocusInsideSearch(
+  relatedTarget: EventTarget | null,
+  input: HTMLInputElement,
+  resultsDiv: HTMLElement,
+  iconBtn?: HTMLButtonElement | null,
+): boolean {
+  if (!(relatedTarget instanceof Node)) return false;
+  return (
+    input.contains(relatedTarget) ||
+    resultsDiv.contains(relatedTarget) ||
+    Boolean(iconBtn?.contains(relatedTarget))
+  );
 }
 
 export interface QuickSearchOptions {
@@ -265,6 +307,7 @@ export function attachQuickSearch({
   signal,
 }: QuickSearchOptions): void {
   ensureNarrowSearchStyles();
+  const optionIdPrefix = resultsDiv.id || input.id || "qs";
   const sphereIconTemplates = Object.fromEntries(
     [
       ...document.querySelectorAll<HTMLTemplateElement>(
@@ -277,13 +320,31 @@ export function attachQuickSearch({
   );
   let selectedIndex = -1;
   let totalItems = 0;
+  let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+  let pointerInResults = false;
+
+  const clearDebounce = () => {
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+      debounceTimer = null;
+    }
+  };
+  signal.addEventListener("abort", clearDebounce);
 
   function setExpanded(expanded: boolean) {
     input.setAttribute("aria-expanded", String(expanded));
     if (resultsDiv) resultsDiv.hidden = !expanded;
     if (!expanded) {
       selectedIndex = -1;
+      clearPanelSelection(input, resultsDiv);
+      return;
     }
+    const items = [
+      ...resultsDiv.querySelectorAll<HTMLAnchorElement>(".search-panel-item"),
+    ];
+    totalItems = items.length;
+    const active = selectedIndex >= 0 ? items[selectedIndex] : undefined;
+    syncInputActiveDescendant(input, active);
   }
 
   function updateSelection(idx: number) {
@@ -293,20 +354,65 @@ export function attachQuickSearch({
     totalItems = items.length;
     if (totalItems === 0) {
       selectedIndex = -1;
+      syncInputActiveDescendant(input, null);
       return;
     }
     if (idx < 0) idx = 0;
     if (idx >= totalItems) idx = totalItems - 1;
     selectedIndex = idx;
 
+    let activeItem: HTMLAnchorElement | undefined;
     items.forEach((item, i) => {
       const isSelected = i === selectedIndex;
       item.classList.toggle("is-selected", isSelected);
       item.setAttribute("aria-selected", String(isSelected));
       if (isSelected) {
+        activeItem = item;
         item.scrollIntoView({ block: "nearest" });
       }
     });
+    syncInputActiveDescendant(input, activeItem);
+  }
+
+  function showQuickSearchPanel(html: string, renderedCount: number): void {
+    resultsDiv.innerHTML = html;
+    totalItems = renderedCount;
+    selectedIndex = renderedCount > 0 ? 0 : -1;
+    setExpanded(true);
+  }
+
+  async function runQuickSearch(query: string, serial: number): Promise<void> {
+    const [{ ok: pfInitOk }, manifestOk] = await Promise.all([
+      fetchPagefind(),
+      loadBrowseManifest(),
+    ]);
+    if (signal.aborted || serial !== searchSerial) return;
+
+    const prefs = readPreferences();
+    const seenUrls = new Set<string>();
+    const manifestItems = queryBrowseManifest(query, seenUrls, prefs);
+    const pfResponse = pfInitOk
+      ? await queryPagefind(query, seenUrls, signal, serial, prefs)
+      : { items: [], total: 0, ok: false };
+    if (signal.aborted || serial !== searchSerial) return;
+
+    const searchItems = [...manifestItems, ...pfResponse.items];
+    if (!manifestOk && !pfResponse.ok && searchItems.length === 0) {
+      showQuickSearchPanel(renderSearchErrorPanel(query), 0);
+      return;
+    }
+
+    const groups = groupSearchResults(searchItems, query);
+    const totalCount = Math.max(searchItems.length, pfResponse.total);
+    const { html, totalRendered } = renderResultsPanel(
+      groups,
+      classImageMap,
+      query,
+      totalCount,
+      sphereIconTemplates,
+      optionIdPrefix,
+    );
+    showQuickSearchPanel(html, totalRendered);
   }
 
   iconBtn?.addEventListener(
@@ -324,9 +430,15 @@ export function attachQuickSearch({
   input.addEventListener(
     "focus",
     () => {
-      void getPagefind();
+      void fetchPagefind();
       void loadBrowseManifest();
       if (input.value.trim().length >= 2) {
+        if (
+          selectedIndex < 0 &&
+          resultsDiv.querySelector(".search-panel-item")
+        ) {
+          updateSelection(0);
+        }
         setExpanded(true);
       }
     },
@@ -350,9 +462,10 @@ export function attachQuickSearch({
 
   input.addEventListener(
     "input",
-    async (e) => {
+    (e) => {
       const query = (e.target as HTMLInputElement).value.trim();
       const serial = ++searchSerial;
+      clearDebounce();
       if (query.length < 2) {
         resultsDiv.innerHTML = "";
         totalItems = 0;
@@ -368,39 +481,39 @@ export function attachQuickSearch({
         setExpanded(true);
       }
 
-      await Promise.all([getPagefind(), loadBrowseManifest()]);
-      if (signal.aborted || serial !== searchSerial) return;
-
-      const prefs = readPreferences();
-      const seenUrls = new Set<string>();
-      const manifestItems = queryBrowseManifest(query, seenUrls, prefs);
-      const { items: pfItems, total: totalPfMatches } = await queryPagefind(
-        query,
-        seenUrls,
-        signal,
-        serial,
-        prefs,
-      );
-      if (signal.aborted || serial !== searchSerial) return;
-
-      const searchItems = [...manifestItems, ...pfItems];
-      const groups = groupSearchResults(searchItems, query);
-      const totalCount = Math.max(searchItems.length, totalPfMatches);
-      const { html, totalRendered } = renderResultsPanel(
-        groups,
-        classImageMap,
-        query,
-        totalCount,
-        sphereIconTemplates,
-      );
-
-      resultsDiv.innerHTML = html;
-      totalItems = totalRendered;
-      selectedIndex = totalRendered > 0 ? 0 : -1;
-      setExpanded(true);
+      debounceTimer = setTimeout(() => {
+        debounceTimer = null;
+        if (!signal.aborted && serial === searchSerial) {
+          void runQuickSearch(query, serial);
+        }
+      }, QUICK_SEARCH_DEBOUNCE_MS);
     },
     { signal },
   );
+
+  resultsDiv.addEventListener(
+    "pointerdown",
+    () => {
+      pointerInResults = true;
+    },
+    { signal },
+  );
+  window.addEventListener(
+    "pointerup",
+    () => {
+      pointerInResults = false;
+    },
+    { signal },
+  );
+
+  const handleFocusOut = (e: FocusEvent) => {
+    if (pointerInResults) return;
+    if (!isFocusInsideSearch(e.relatedTarget, input, resultsDiv, iconBtn)) {
+      setExpanded(false);
+    }
+  };
+  input.addEventListener("focusout", handleFocusOut, { signal });
+  resultsDiv.addEventListener("focusout", handleFocusOut, { signal });
 
   resultsDiv.addEventListener(
     "mousemove",

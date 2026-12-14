@@ -6,6 +6,7 @@ import {
   groupSearchResults,
   type HeaderSearchItem,
   renderResultsPanel,
+  renderSearchErrorPanel,
   scoreSearchItem,
 } from "@/lib/headerSearchClient";
 import { getSphereSubtitle } from "@/lib/searchData";
@@ -398,5 +399,50 @@ describe("Header Search Client: magic items", () => {
     expect(html).toContain('<span class="search-badge">Basic</span>');
     expect(html).toContain('<span class="search-badge">Advanced</span>');
     expect(html).toContain("flex-wrap:wrap");
+  });
+
+  it("prefixes the See all results link with BASE_URL and a slash separator", () => {
+    vi.stubEnv("BASE_URL", "/spheres-wiki/");
+    const items: HeaderSearchItem[] = [
+      {
+        url: "/spheres-wiki/power/alteration/",
+        title: "Alteration",
+        type: "sphere",
+      },
+    ];
+
+    const { html } = renderResultsPanel(
+      groupSearchResults(items),
+      {},
+      "alter shape",
+      12,
+    );
+    expect(html).toContain('href="/spheres-wiki/search/?q=alter%20shape"');
+    expect(html).not.toContain("spheres-wikisearch");
+  });
+
+  it("prefixes option IDs uniquely per panel and renders search error panels distinctly", () => {
+    const items: HeaderSearchItem[] = [
+      {
+        url: "/power/alteration/",
+        title: "Alteration",
+        type: "sphere",
+      },
+    ];
+    const { html } = renderResultsPanel(
+      groupSearchResults(items),
+      {},
+      "alter",
+      0,
+      {},
+      "hero-search-results",
+    );
+    expect(html).toContain('id="hero-search-results-option-0"');
+    expect(html).toContain('role="group"');
+
+    const errorHtml = renderSearchErrorPanel("alter <bad>");
+    expect(errorHtml).toContain("Search index unavailable");
+    expect(errorHtml).toContain("alter &lt;bad&gt;");
+    expect(errorHtml).not.toContain("No results found");
   });
 });

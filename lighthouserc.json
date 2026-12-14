@@ -11,6 +11,8 @@
         "http://127.0.0.1:4321/might/",
         "http://127.0.0.1:4321/guile/",
         "http://127.0.0.1:4321/archetypes/",
+        "http://127.0.0.1:4321/magic-items/",
+        "http://127.0.0.1:4321/store/",
         "http://127.0.0.1:4321/tags/talent/"
       ],
       "numberOfRuns": 2,

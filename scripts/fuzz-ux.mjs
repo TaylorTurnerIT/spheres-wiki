@@ -470,13 +470,17 @@ async function checkReducedMotionOnPage(page, route, controls) {
   return findings;
 }
 
+function isAcceptedResponse(res) {
+  if (!res) return false;
+  return res.ok() || res.status() === 304;
+}
+
 async function gotoRoute(page, route, viewportName) {
   const url = `${BASE_URL}${route}`;
   const res = await page.goto(url, { waitUntil: "load" });
-  if (!res?.ok()) {
-    const status = res ? res.status() : "no response";
-    throw new Error(`Failed to load ${url} (${viewportName}): HTTP ${status}`);
-  }
+  if (isAcceptedResponse(res)) return;
+  const status = res?.status() ?? "no response";
+  throw new Error(`Failed to load ${url} (${viewportName}): HTTP ${status}`);
 }
 
 async function runDesktopSweep(page, cdp, route) {

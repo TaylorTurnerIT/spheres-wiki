@@ -3,7 +3,6 @@ import Base from './Base.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Sidebar from '@/components/Sidebar.astro';
 import TabNav from '@/components/TabNav.astro';
-import BetaToast from '@/components/BetaToast.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 
 interface Props {
@@ -30,7 +29,6 @@ const {
   <slot name="head" slot="head" />
   <a href="#main-content" class="skip-link">Skip to content</a>
   <SiteHeader />
-  <BetaToast />
 
   <div class:list={["layout", mobileFlush && "layout--mobile-flush"]}>
     <Sidebar />

@@ -495,11 +495,13 @@ describe("spherePage data helpers", () => {
         id: "death-sop",
         name: "Death",
         icon: "death",
+        provenance: "pub:drop-dead-studios edition:original",
         entries: [
           {
             id: "orig-grave-shift",
             name: "Grave Shift",
             href: "#orig-grave-shift",
+            provenance: "pub:drop-dead-studios edition:original",
           },
         ],
       },
@@ -512,11 +514,115 @@ describe("spherePage data helpers", () => {
         id: "destruction",
         name: "Destruction",
         icon: "destruction",
+        provenance: "pub:drop-dead-studios edition:ultimate",
         entries: [
           {
             id: "ult-blast-shift",
             name: "Blast Shift",
             href: "#ult-blast-shift",
+            provenance: "pub:drop-dead-studios edition:ultimate",
+          },
+        ],
+      },
+    ]);
+
+    // Attaches superseded:polished on replaced partner spheres/entries so Polished hides them cleanly.
+    const darkPolished: SphereEntry = {
+      type: "sphere",
+      id: "dark",
+      system: "power",
+      name: "Dark",
+      icon: "dark",
+      sourceBook: "diamond-polished-spheres-dark-sphere",
+      tags: [],
+    };
+    const darkUsop: SphereEntry = {
+      type: "sphere",
+      id: "dark-usop",
+      canonicalId: "dark",
+      system: "power",
+      name: "Dark",
+      icon: "dark",
+      sourceBook: "ultimate-spheres-of-power",
+      tags: [],
+    };
+    const darkBooks = new Map<string, BookMeta>([
+      ...editionBooks,
+      [
+        "diamond-polished-spheres-dark-sphere",
+        {
+          slug: "diamond-polished-spheres-dark-sphere",
+          title: "Diamond-Polished Spheres: Dark Sphere",
+          publisher: "Diamond Recreational Studios",
+          publishedDate: "2024-01-01",
+          edition: "polished",
+        },
+      ],
+    ]);
+    const dualWithDark = collectDualSpheres(
+      [],
+      [
+        {
+          type: "feat",
+          id: "polished-blast",
+          system: "power",
+          sphere: "destruction",
+          dualSphere: "dark",
+          name: "Polished Blast",
+          sourceBook: "diamond-polished-spheres-dark-sphere",
+          tags: [],
+        },
+        {
+          type: "feat",
+          id: "usop-blast",
+          system: "power",
+          sphere: "destruction",
+          dualSphere: "dark-usop",
+          name: "USoP Blast",
+          sourceBook: "ultimate-spheres-of-power",
+          tags: [],
+        },
+      ],
+      new Map([
+        ...sphereMap,
+        ["power:dark", darkPolished],
+        ["power:dark-usop", darkUsop],
+      ]),
+      sphereMap.get("power:destruction") as SphereEntry,
+      darkBooks,
+      {
+        sphereIds: new Set(["dark-usop"]),
+        featKeys: new Set(["power:usop-blast"]),
+      },
+    );
+    expect(dualWithDark).toEqual([
+      {
+        id: "dark",
+        name: "Dark",
+        icon: "dark",
+        provenance: "pub:diamond-recreational-studios edition:polished",
+        entries: [
+          {
+            id: "polished-blast",
+            name: "Polished Blast",
+            href: "#polished-blast",
+            provenance: "pub:diamond-recreational-studios edition:polished",
+          },
+        ],
+      },
+      {
+        id: "dark-usop",
+        name: "Dark",
+        icon: "dark",
+        provenance:
+          "pub:drop-dead-studios edition:ultimate superseded:polished",
+        entries: [
+          {
+            id: "usop-blast",
+            name: "USoP Blast",
+            href: "#usop-blast",
+            provenance:
+              "pub:drop-dead-studios edition:ultimate superseded:polished",
           },
         ],
       },
@@ -1467,5 +1573,80 @@ describe("isCompatiblePowerEdition", () => {
     ["original", undefined, true],
   ])("entry %s on a %s sphere page: %s", (entry, sphere, expected) => {
     expect(isCompatiblePowerEdition(entry, sphere)).toBe(expected);
+  });
+});
+
+describe("spherePageClient empty state when preferences hide all cards", () => {
+  afterEach(() => {
+    localStorage.clear();
+    document.body.innerHTML = "";
+  });
+
+  it("shows a preference-specific empty state and hides reset when all cards are preference-hidden", async () => {
+    const { initializeSpherePage } = await import(
+      "../../src/lib/spherePageClient"
+    );
+    const { applyDomPreferenceFilters } = await import(
+      "../../src/lib/preferencesDomClient"
+    );
+    document.body.innerHTML = `
+      <div class="sphere-page" data-sphere-page>
+        <div class="sphere-workbench">
+          <input id="sphere-filter-search" value="" />
+          <input type="radio" name="sphere-tier" value="all" checked />
+          <select id="sphere-filter-tag"><option value="all">All</option></select>
+          <select id="sphere-filter-book"><option value="all">All</option></select>
+          <div id="sphere-filter-active-bar" hidden>
+            <span id="sphere-filter-status"></span>
+            <button id="sphere-filter-reset" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="sphere-catalog" data-sphere-catalog data-density="full">
+          <div id="sphere-filter-empty" class="sphere-empty-state" hidden>
+            <p class="sphere-empty-title">No Void entries match those filters.</p>
+            <p class="sphere-empty-hint">Try broadening the search term, tag, tier, or source book.</p>
+            <a id="sphere-empty-prefs" href="/preferences/" class="btn" hidden>Open Content Preferences</a>
+            <button id="sphere-empty-reset" type="button" class="btn">Clear filters</button>
+          </div>
+          <div class="section-group">
+            <div class="section-block">
+              <div class="section-entries">
+                <details class="entry-card-block" open data-sphere-catalog-card data-pref-system="power" data-pref-provenance="pub:diamond-recreational-studios" data-entry-tier="basic" data-entry-tags="" data-entry-book="void-book">
+                  <summary><span class="talent-name">Dark Void</span></summary>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    localStorage.setItem(
+      "pref:hidden-publishers",
+      JSON.stringify(["diamond-recreational-studios"]),
+    );
+    applyDomPreferenceFilters();
+    initializeSpherePage();
+
+    const empty = document.getElementById("sphere-filter-empty");
+    const title = empty?.querySelector<HTMLElement>(".sphere-empty-title");
+    const prefsLink = document.getElementById(
+      "sphere-empty-prefs",
+    ) as HTMLAnchorElement;
+    const resetBtn = document.getElementById(
+      "sphere-empty-reset",
+    ) as HTMLButtonElement;
+
+    expect(empty?.hidden).toBe(false);
+    expect(title?.textContent).toContain("Content Preferences");
+    expect(prefsLink.hidden).toBe(false);
+    expect(resetBtn.hidden).toBe(true);
+
+    localStorage.removeItem("pref:hidden-publishers");
+    applyDomPreferenceFilters();
+    expect(empty?.hidden).toBe(true);
+    expect(title?.textContent).toBe("No Void entries match those filters.");
+    expect(prefsLink.hidden).toBe(true);
+    expect(resetBtn.hidden).toBe(false);
   });
 });

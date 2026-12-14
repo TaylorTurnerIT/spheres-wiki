@@ -145,7 +145,18 @@ export async function getStaticPaths() {
       const feats      = [...featMap.values()].filter(belongsToSphere).sort((a, b) => a.name.localeCompare(b.name));
 
       const sections = buildSections(sphere, allTalents.filter(t => t.tier !== 'base'), feats);
-      const dualSpheres = collectDualSpheres(allTalents, feats, sphereMap, sphere, bookMetaMap);
+      const dualSpheres = collectDualSpheres(
+        allTalents,
+        feats,
+        sphereMap,
+        sphere,
+        bookMetaMap,
+        {
+          sphereIds: supersededSphereIds,
+          talentKeys: ownPageOfReplacedSphere ? noSuperseded : cascadedTalentIds,
+          featKeys: ownPageOfReplacedSphere ? noSuperseded : cascadedFeatIds,
+        },
+      );
       const sphereDrawbacks = collectSphereDrawbacks(drawbackMap, system, sphere.id, sphereEdition, bookMetaMap);
 
       const talentCollEntries = new Map<string, any>();
@@ -550,7 +561,10 @@ const showGroupEyebrows = groups.length > 1;
           <div id="sphere-filter-empty" class="sphere-empty-state" hidden>
             <p class="sphere-empty-title">No {sphere.name} entries match those filters.</p>
             <p class="sphere-empty-hint">Try broadening the search term, tag, tier, or source book.</p>
-            <button id="sphere-empty-reset" type="button" class="btn">Clear filters</button>
+            <div class="sphere-empty-actions">
+              <a id="sphere-empty-prefs" href={url("/preferences/")} class="btn" hidden>Open Content Preferences</a>
+              <button id="sphere-empty-reset" type="button" class="btn">Clear filters</button>
+            </div>
           </div>
 
           {renderedSections.map((sec) => (

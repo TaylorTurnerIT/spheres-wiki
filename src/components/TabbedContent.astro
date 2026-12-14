@@ -51,6 +51,7 @@ interface Props {
   /** Required when any tab provides `items` (rendered via EntryCardList) */
   tagMap?: Map<string, TagEntry>;
   bookMetaMap?: Map<string, BookMeta>;
+  tabListLabel?: string;
 }
 
 const {
@@ -64,6 +65,7 @@ const {
   deferredAnchorTabs,
   tagMap,
   bookMetaMap,
+  tabListLabel = "Content sections",
 } = Astro.props;
 const initialTab = defaultTab || tabs[0].slug;
 
@@ -155,9 +157,10 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
 
 <!-- fallow-ignore-next-line complexity -->
 <div class="tabbed-content" id={id} data-initial-tab={initialTab}>
-  <nav class="tab-nav" role="tablist">
+  <nav class="tab-nav" role="tablist" aria-label={tabListLabel}>
     {tabs.map((tab) => (
       <button
+        type="button"
         class:list={['tab', { active: tab.slug === initialTab, 'tab--builder': tab.builder }]}
         role="tab"
         aria-selected={tab.slug === initialTab}

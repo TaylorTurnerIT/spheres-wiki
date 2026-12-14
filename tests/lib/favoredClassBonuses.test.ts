@@ -166,17 +166,58 @@ describe("favored class bonuses in the real content", () => {
     );
   });
 
-  it("does not give Ultimate bonuses to an Original class", () => {
+  it("keeps Original and Ultimate class bonuses strictly isolated by edition across all 12 Original FCB classes", () => {
     const original = content.classes.filter(
       (cls) =>
         cls.system === "power" &&
         content.bookMetaMap.get(cls.sourceBook)?.edition === "original",
     );
-    expect(original.length).toBeGreaterThan(0);
-    for (const cls of original) {
+    expect(original.length).toBeGreaterThanOrEqual(13);
+
+    const expectedOriginalFcbIds = new Set([
+      "armorist",
+      "elementalist",
+      "eliciter",
+      "fey-adept",
+      "hedgewitch",
+      "incanter",
+      "mageknight",
+      "shifter",
+      "soul-weaver",
+      "symbiat",
+      "thaumaturge",
+      "wraith",
+    ]);
+    const withFcbs = original.filter((cls) =>
+      expectedOriginalFcbIds.has(cls.canonicalId ?? cls.id),
+    );
+    const withoutFcbs = original.filter(
+      (cls) => !expectedOriginalFcbIds.has(cls.canonicalId ?? cls.id),
+    );
+    expect(withFcbs).toHaveLength(12);
+
+    for (const cls of withFcbs) {
+      const sources = index.get(`power:${cls.id}`) ?? [];
+      expect(sources.length, cls.id).toBeGreaterThan(0);
+      for (const src of sources) {
+        expect(
+          content.bookMetaMap.get(src.article.sourceBook)?.edition,
+          `${cls.id} <- ${src.article.id}`,
+        ).toBe("original");
+      }
+      expect(rowsOf(`power:${cls.id}`).length, cls.id).toBeGreaterThan(0);
+    }
+
+    for (const cls of withoutFcbs) {
       expect(rowsOf(`power:${cls.id}`), cls.id).toEqual([]);
     }
-    expect(rowsOf("power:armorist").length).toBeGreaterThan(0);
+    const usopArmorist = index.get("power:armorist") ?? [];
+    expect(usopArmorist.length).toBeGreaterThan(0);
+    for (const src of usopArmorist) {
+      expect(content.bookMetaMap.get(src.article.sourceBook)?.edition).toBe(
+        "ultimate",
+      );
+    }
   });
 
   it("gives a class without FCB data no table", () => {
