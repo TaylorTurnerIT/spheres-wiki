@@ -38,38 +38,11 @@ Spheres Wiki is a static reference wiki for the **Spheres** tabletop RPG system 
 
 <p align="center"><img src="docs/assets/readme/divider.svg" width="100%" alt=""></p>
 
-<h2 align="center">The four systems</h2>
+<h2 align="center">The Four Systems</h2>
 
-<table>
-  <tr>
-    <td align="center" width="25%" valign="top">
-      <a href="https://taylorturnerit.github.io/spheres-wiki/power/"><img src="docs/assets/readme/system-power.svg" width="88" alt="Spheres of Power emblem"></a>
-      <h3>Power</h3>
-      <sub><b>MAGIC SPHERES</b></sub>
-      <p>Build custom spellcasters from magical spheres — flexible talents over spell slots.</p>
-    </td>
-    <td align="center" width="25%" valign="top">
-      <a href="https://taylorturnerit.github.io/spheres-wiki/might/"><img src="docs/assets/readme/system-might.svg" width="88" alt="Spheres of Might emblem"></a>
-      <h3>Might</h3>
-      <sub><b>COMBAT SPHERES</b></sub>
-      <p>Craft fighters, archers, brawlers, and commanders from talents instead of rigid feat trees.</p>
-    </td>
-    <td align="center" width="25%" valign="top">
-      <a href="https://taylorturnerit.github.io/spheres-wiki/guile/"><img src="docs/assets/readme/system-guile.svg" width="88" alt="Spheres of Guile emblem"></a>
-      <h3>Guile</h3>
-      <sub><b>SKILL SPHERES</b></sub>
-      <p>Run organizations, craft masterworks, and infiltrate networks with real mechanical weight.</p>
-    </td>
-    <td align="center" width="25%" valign="top">
-      <a href="https://taylorturnerit.github.io/spheres-wiki/champions/"><img src="docs/assets/readme/system-champions.svg" width="88" alt="Champions of the Spheres emblem"></a>
-      <h3>Champions</h3>
-      <sub><b>MULTI-SYSTEM</b></sub>
-      <p>Blend magic and martial training for characters who fight and cast in equal measure.</p>
-    </td>
-  </tr>
-</table>
-
-<p align="center"><sub>System labels, colors, routes, and guides come from one registry: <a href="./src/config/site.ts"><code>src/config/site.ts</code></a>. Pathfinder 1e base classes exist only to carry sphere archetypes and never appear on system index pages.</sub></p>
+<p align="center">
+  <a href="https://taylorturnerit.github.io/spheres-wiki/power/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-power-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-power-light.svg"><img alt="Spheres of Power — Magic Spheres: Build custom spellcasters from magical spheres — talents over spell slots." src="docs/assets/readme/system-power-light.svg" width="24%"></picture></a><a href="https://taylorturnerit.github.io/spheres-wiki/might/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-might-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-might-light.svg"><img alt="Spheres of Might — Combat Spheres: Craft fighters, archers, and commanders with talents, not rigid feat trees." src="docs/assets/readme/system-might-light.svg" width="24%"></picture></a><a href="https://taylorturnerit.github.io/spheres-wiki/guile/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-guile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-guile-light.svg"><img alt="Spheres of Guile — Skill Spheres: Run organizations, craft masterworks, and infiltrate networks with real weight." src="docs/assets/readme/system-guile-light.svg" width="24%"></picture></a><a href="https://taylorturnerit.github.io/spheres-wiki/champions/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-champions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-champions-light.svg"><img alt="Champions of the Spheres — Multi-System: Blend magic and martial training to fight and cast in equal measure." src="docs/assets/readme/system-champions-light.svg" width="24%"></picture></a>
+</p>
 
 <p align="center"><img src="docs/assets/readme/divider.svg" width="100%" alt=""></p>
 
@@ -302,7 +275,5 @@ Pathfinder is a registered trademark of Paizo Publishing, LLC, used under the Pa
 <div align="center">
 
 <a href="https://taylorturnerit.github.io/spheres-wiki/"><img src="public/favicon.svg" width="56" alt="Spheres Wiki crest"></a>
-
-<sub>Built with Astro · Searched with Pagefind · Hosted on GitHub Pages</sub>
 
 </div>

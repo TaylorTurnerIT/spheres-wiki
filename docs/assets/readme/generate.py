@@ -417,8 +417,103 @@ SYSTEM_TITLES = {
 }
 
 
-def medallion(sid: str) -> str:
-    return svg(116, 116, f"{SYSTEM_TITLES[sid]} emblem", MEDALLION_DEFS + MEDALLIONS[sid], "-58 -58 116 116")
+SYSTEM_CARDS = {
+    "power": (
+        "Power",
+        "MAGIC SPHERES",
+        (
+            "Build custom spellcasters",
+            "from magical spheres —",
+            "talents over spell slots.",
+        ),
+    ),
+    "might": (
+        "Might",
+        "COMBAT SPHERES",
+        (
+            "Craft fighters, archers, and",
+            "commanders with talents,",
+            "not rigid feat trees.",
+        ),
+    ),
+    "guile": (
+        "Guile",
+        "SKILL SPHERES",
+        (
+            "Run organizations, craft",
+            "masterworks, and infiltrate",
+            "networks with real weight.",
+        ),
+    ),
+    "champions": (
+        "Champions",
+        "MULTI-SYSTEM",
+        (
+            "Blend magic and martial",
+            "training to fight and cast",
+            "in equal measure.",
+        ),
+    ),
+}
+
+
+def system_card(sid: str, theme: str) -> str:
+    t = THEMES[theme]
+    name, eyebrow, lines = SYSTEM_CARDS[sid]
+    accent = t["accent"][sid]
+    orb_mid = ORB[sid][1]
+    w, h = 304, 348
+    pad_x, top, cw, ch = 6, 2, 292, 344
+    cx = w / 2
+
+    # Keep all description lines safely inside the card with generous side margins.
+    for line in lines:
+        if CRIMSON.width(line, 20.5) > cw - 34:
+            raise ValueError(f"system_card({sid}) line too wide: {line!r}")
+
+    glow_op = "0.22" if theme == "dark" else "0.14"
+    defs = (
+        "<defs>"
+        f'<linearGradient id="cbg" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{t["bg_center"]}"/>'
+        f'<stop offset="100%" stop-color="{t["card"]}"/></linearGradient>'
+        f'<radialGradient id="sglow" cx="50%" cy="28%" r="48%">'
+        f'<stop offset="0%" stop-color="{orb_mid}" stop-opacity="{glow_op}"/>'
+        f'<stop offset="100%" stop-color="{orb_mid}" stop-opacity="0"/></radialGradient>'
+        f'<clipPath id="cclip"><rect x="{pad_x}" y="{top}" width="{cw}" height="{ch}" rx="16"/></clipPath>'
+        f'<filter id="mshadow" x="-30%" y="-30%" width="160%" height="160%">'
+        '<feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.32"/></filter>'
+        f"{MEDALLION_DEFS.removeprefix('<defs>').removesuffix('</defs>')}"
+        "</defs>"
+    )
+
+    title = CINZEL.path(name.upper(), 25, cx, 180, anchor="middle", spacing=2.2, fill=t["title"])
+    sub = CINZEL.path(eyebrow, 13, cx, 205, anchor="middle", spacing=2.4, fill=accent)
+    rule = (
+        f'<line x1="{num(cx - 46)}" y1="224" x2="{num(cx - 8)}" y2="224" '
+        f'stroke="{t["gold"]}" stroke-opacity="0.55" stroke-width="1"/>'
+        f'<line x1="{num(cx + 8)}" y1="224" x2="{num(cx + 46)}" y2="224" '
+        f'stroke="{t["gold"]}" stroke-opacity="0.55" stroke-width="1"/>'
+        f'<path transform="translate({num(cx)} 224)" d="M0,-3.5 L3.5,0 L0,3.5 L-3.5,0 Z" fill="{accent}"/>'
+    )
+    desc = "".join(
+        CRIMSON.path(line, 20.5, cx, 257 + i * 27, anchor="middle", fill=t["title"], opacity=0.88)
+        for i, line in enumerate(lines)
+    )
+
+    body = (
+        f"{defs}"
+        f'<g clip-path="url(#cclip)">'
+        f'<rect x="{pad_x}" y="{top}" width="{cw}" height="{ch}" fill="url(#cbg)"/>'
+        f'<rect x="{pad_x}" y="{top}" width="{cw}" height="{ch}" fill="url(#sglow)"/>'
+        f'<rect x="{pad_x}" y="{top}" width="{cw}" height="5" fill="{accent}"/>'
+        "</g>"
+        f'<g transform="translate({num(cx)} 88) scale(0.92)" filter="url(#mshadow)">{MEDALLIONS[sid]}</g>'
+        f"{title}{sub}{rule}{desc}"
+        f'<rect x="{pad_x + 0.5}" y="{top + 0.5}" width="{cw - 1}" height="{ch - 1}" rx="16" '
+        f'fill="none" stroke="{t["border"]}" stroke-width="1.2"/>'
+    )
+    return svg(w, h, f"{SYSTEM_TITLES[sid]} — {eyebrow.title()}", body)
 
 
 PIPELINE = (
@@ -476,7 +571,8 @@ def main() -> None:
         "divider.svg": divider(),
     }
     for sid in SYSTEM_IDS:
-        files[f"system-{sid}.svg"] = medallion(sid)
+        files[f"system-{sid}-light.svg"] = system_card(sid, "light")
+        files[f"system-{sid}-dark.svg"] = system_card(sid, "dark")
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
         print(f"wrote {name} ({len(content.encode()) / 1024:.1f} KB)")
