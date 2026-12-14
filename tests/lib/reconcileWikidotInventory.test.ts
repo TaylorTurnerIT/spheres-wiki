@@ -1414,4 +1414,406 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("upgrades Ultimate-tab archetype siblings, blocks wrong cross-class traits, and fixes technician/theorist/container cases", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-pr1a-"));
+    try {
+      const origAspect =
+        "src/content/champions-of-the-spheres/power/archetype-features/sphere-summoner/sphere-summoner-aspect.md";
+      const usopAspect =
+        "src/content/ultimate-spheres-of-power/power/archetype-features/sphere-summoner/sphere-summoner-aspect.md";
+      const techSuitFlight =
+        "src/content/spheres-of-might/might/class-traits/technician/technician-suit-aided-flight.md";
+      const techBackpackFlight =
+        "src/content/spheres-of-might/might/class-traits/technician/technician-backpack-aided-flight.md";
+      const techTransmitter =
+        "src/content/spheres-of-might/might/class-traits/technician/technician-backpack-transmitter.md";
+      const gizmoArticle =
+        "src/content/ultimate-engineering/might/articles/mastering-gizmos.md";
+      const bioModel =
+        "src/content/legends-of-the-spheres/guile/class-traits/theorist/theorist-biological-model.md";
+      const theoryBonusFeat =
+        "src/content/legends-of-the-spheres/guile/class-features/theorist/theorist-theory-bonus.md";
+      const nocturnusWhispers =
+        "src/content/gravecallers-handbook/power/archetype-features/nocturnus/nocturnus-whispers-of-night.md";
+      const unrelatedTalent =
+        "src/content/spheres-of-power/power/spheres/dark/talents/cripple.md";
+
+      writeTempFiles(dir, [
+        [
+          "champions-of-the-spheres/power/archetype-features/sphere-summoner/sphere-summoner-aspect.md",
+          "---\nid: sphere-summoner-aspect\nname: Aspect\narchetypeId: sphere-summoner\ntags: []\n---\n\nOriginal aspect.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/archetype-features/sphere-summoner/sphere-summoner-aspect.md",
+          "---\nid: sphere-summoner-aspect\nname: Aspect\narchetypeId: sphere-summoner\ntags: []\n---\n\nUltimate aspect.\n",
+        ],
+        [
+          "spheres-of-might/might/class-traits/technician/technician-suit-aided-flight.md",
+          "---\nid: technician-suit-aided-flight\nname: Aided Flight\nfeatureId: technician-improved-suit\ntags: []\n---\n\nSuit flight.\n",
+        ],
+        [
+          "spheres-of-might/might/class-traits/technician/technician-backpack-aided-flight.md",
+          "---\nid: technician-backpack-aided-flight\nname: Aided Flight\nfeatureId: technician-improved-backpack\ntags: []\n---\n\nBackpack flight.\n",
+        ],
+        [
+          "spheres-of-might/might/class-traits/technician/technician-backpack-transmitter.md",
+          "---\nid: technician-backpack-transmitter\nname: Transmitter\nfeatureId: technician-improved-backpack\ntags: []\n---\n\nTechnician backpack transmitter.\n",
+        ],
+        [
+          "ultimate-engineering/might/articles/mastering-gizmos.md",
+          "---\nid: mastering-gizmos\nname: Mastering Gizmos\ntags: []\n---\n\n## Transmitter\n\nGizmo transmitter.\n",
+        ],
+        [
+          "legends-of-the-spheres/guile/class-traits/theorist/theorist-biological-model.md",
+          "---\nid: theorist-biological-model\nname: Biological Model\nclassName: theorist\nfeatureId: theorist-theoretical-models\ntags: []\n---\n\n**Theory Bonus:** Fortitude save.\n",
+        ],
+        [
+          "legends-of-the-spheres/guile/class-features/theorist/theorist-theory-bonus.md",
+          "---\nid: theorist-theory-bonus\nname: Theory Bonus\nclassName: theorist\ntags: []\n---\n\nTop-level theory bonus.\n",
+        ],
+        [
+          "gravecallers-handbook/power/archetype-features/nocturnus/nocturnus-whispers-of-night.md",
+          "---\nid: nocturnus-whispers-of-night\nname: Whispers of Night\narchetypeId: nocturnus\ntags: []\n---\n\n### Whisper of Night: Cripple\n\nDebuff target.\n",
+        ],
+        [
+          "spheres-of-power/power/spheres/dark/talents/cripple.md",
+          "---\nid: cripple\nname: Cripple\ntier: basic\ntags: []\n---\n\nUnrelated Dark talent.\n",
+        ],
+      ]);
+
+      const inv = {
+        meta: { archive_pages_total: 6, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "sphere-summoner",
+            title: "Sphere Summoner",
+            system: "power",
+            category: "archetype",
+            source_books: ["Ultimate Spheres of Power"],
+            status: "ported",
+            shard: "06_archetypes",
+            repo_paths: [origAspect],
+            items: [
+              {
+                id: "aspect",
+                name: "Aspect",
+                kind: "archetype-feature",
+                status: "ported",
+                repo_path: origAspect,
+              },
+            ],
+          },
+          {
+            slug: "technician",
+            title: "Technician",
+            system: "might",
+            category: "class",
+            status: "ported",
+            shard: "10_might_classes",
+            repo_paths: [techSuitFlight],
+            items: [
+              {
+                id: "technician-improved-backpack-aided-flight",
+                name: "Aided Flight",
+                section: "Inventions > Improved Backpack > Improvements",
+                kind: "class-trait",
+                status: "ported",
+                repo_path: techSuitFlight,
+              },
+            ],
+          },
+          {
+            slug: "mastering-gizmos",
+            title: "Mastering Gizmos",
+            system: "might",
+            category: "rules",
+            status: "partial",
+            shard: "15_rules_guides_variants",
+            repo_paths: [techTransmitter],
+            items: [
+              {
+                id: "transmitter",
+                name: "Transmitter",
+                kind: "other",
+                status: "ported",
+                repo_path: techTransmitter,
+              },
+            ],
+          },
+          {
+            slug: "theorist",
+            title: "Theorist",
+            system: "guile",
+            category: "class",
+            status: "ported",
+            shard: "12_guile_classes",
+            repo_paths: [theoryBonusFeat, bioModel],
+            items: [
+              {
+                id: "theory-bonus",
+                name: "Theory Bonus",
+                section: "Class Features",
+                kind: "class-feature",
+                status: "ported",
+                repo_path: theoryBonusFeat,
+              },
+              {
+                id: "biological-model",
+                name: "Biological Model",
+                section: "Theoretical Models",
+                kind: "class-trait",
+                status: "ported",
+                repo_path: bioModel,
+              },
+              {
+                id: "theory-bonus-nested",
+                name: "Theory Bonus",
+                section: "Theoretical Models / Biological Model",
+                kind: "class-feature",
+                status: "ported",
+                repo_path: theoryBonusFeat,
+              },
+            ],
+          },
+          {
+            slug: "nocturnus",
+            title: "Nocturnus",
+            system: "power",
+            category: "archetype",
+            status: "ported",
+            shard: "06_archetypes",
+            repo_paths: [unrelatedTalent, nocturnusWhispers],
+            items: [
+              {
+                id: "whispers-of-night",
+                name: "Whispers of Night",
+                kind: "archetype-feature",
+                status: "ported",
+                repo_path: nocturnusWhispers,
+              },
+              {
+                id: "whisper-of-night-cripple",
+                name: "Whisper of Night: Cripple",
+                section: "Whispers of Night",
+                kind: "option",
+                status: "ported",
+                repo_path: unrelatedTalent,
+              },
+            ],
+          },
+          {
+            slug: "martial-beast",
+            title: "Martial Beast",
+            system: "might",
+            category: "archetype",
+            status: "ported",
+            shard: "11_might_archetypes",
+            repo_paths: [],
+            items: [
+              {
+                id: "martial-beast-combat-training",
+                name: "Combat Training",
+                kind: "archetype-feature",
+                status: "ported",
+                repo_path: origAspect,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("sphere-summoner").items[0].repo_path).toBe(usopAspect);
+      expect(bySlug.get("technician").items[0].repo_path).toBe(
+        techBackpackFlight,
+      );
+      expect(bySlug.get("mastering-gizmos").items[0].repo_path).toBe(
+        gizmoArticle,
+      );
+      expect(bySlug.get("theorist").items[2].repo_path).toBeNull();
+      expect(bySlug.get("nocturnus").items[1].repo_path).toBeNull();
+      expect(bySlug.get("martial-beast").items[0].status).toBe("out-of-scope");
+      expect(bySlug.get("martial-beast").items[0].repo_path).toBeNull();
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("preserves Ultimate edition rank over pageScopedId, blocks cross-sphere swaps, and allows source-book cross-system feats", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-rev-"));
+    try {
+      const usopRes =
+        "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/resistance.md";
+      const origRes =
+        "src/content/spheres-of-power/power/spheres/protection/talents/resistance-protection.md";
+      const usopAlterTime =
+        "src/content/ultimate-spheres-of-power/power/spheres/time/talents/alter-time.md";
+      const hbSlowTime =
+        "src/content/chronomancers-handbook/power/spheres/time/talents/slow-time.md";
+      const usopConjHeal =
+        "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/greater-healing.md";
+      const origLifeHeal =
+        "src/content/spheres-of-power/power/spheres/life/talents/greater-healing.md";
+      const originFeat =
+        "src/content/spheres-of-origin/might/feats/practitioner/versed-student.md";
+      const cotsFeat =
+        "src/content/champions-of-the-spheres-study-and-practice/power/feats/general/versed-student.md";
+      writeTempFiles(dir, [
+        [
+          usopRes.slice(12),
+          "---\nid: resistance\nname: Resistance\ntier: basic\ntags: []\n---\n\nUltimate.\n",
+        ],
+        [
+          origRes.slice(12),
+          "---\nid: resistance-protection\nname: Resistance\ntier: basic\ntags: []\n---\n\nOriginal.\n",
+        ],
+        [
+          usopAlterTime.slice(12),
+          "---\nid: alter-time\nname: Alter Time\ntier: base\ntags: []\n---\n\n#### Slow\n\nTarget is slowed.\n",
+        ],
+        [
+          hbSlowTime.slice(12),
+          "---\nid: slow-time\nname: Slow Time\ntier: basic\ntags: []\n---\n\nDecelerate burst.\n",
+        ],
+        [
+          usopConjHeal.slice(12),
+          "---\nid: greater-healing\nname: Greater Healing\ntier: advanced\ntags: []\n---\n\nConjuration.\n",
+        ],
+        [
+          origLifeHeal.slice(12),
+          "---\nid: greater-healing\nname: Greater Healing\ntier: basic\ntags: []\n---\n\nLife.\n",
+        ],
+        [
+          originFeat.slice(12),
+          "---\nid: versed-student\nname: Versed Student\ntags: []\n---\n\nOrigin.\n",
+        ],
+        [
+          cotsFeat.slice(12),
+          "---\nid: versed-student\nname: Versed Student\ntags: []\n---\n\nCotS.\n",
+        ],
+      ]);
+
+      const inv = {
+        meta: { archive_pages_total: 4, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "protection",
+            title: "Protection",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            shard: "02_power_spheres",
+            source_books: ["Ultimate Spheres of Power"],
+            repo_paths: [origRes],
+            items: [
+              {
+                id: "resistance",
+                name: "Resistance",
+                kind: "talent",
+                source_book: "Ultimate Spheres of Power",
+                status: "ported",
+                repo_path: origRes,
+              },
+              {
+                id: "resistance",
+                name: "Resistance",
+                kind: "talent",
+                source_book: "Ultimate Spheres of Power",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "time",
+            title: "Time",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            shard: "02_power_spheres",
+            source_books: ["Ultimate Spheres of Power"],
+            repo_paths: [hbSlowTime],
+            items: [
+              {
+                id: "slow",
+                name: "Slow",
+                section: "Alter Time",
+                kind: "talent",
+                source_book: "Ultimate Spheres of Power",
+                status: "ported",
+                repo_path: hbSlowTime,
+              },
+            ],
+          },
+          {
+            slug: "advanced-talents",
+            title: "Advanced Talents",
+            system: "power",
+            category: "rules",
+            status: "ported",
+            shard: "15_rules",
+            repo_paths: [usopConjHeal],
+            items: [
+              {
+                id: "greater-healing",
+                name: "Greater Healing",
+                section: "Advanced Conjuration Talents",
+                kind: "talent",
+                source_book: "Spheres of Power",
+                status: "ported",
+                repo_path: usopConjHeal,
+              },
+            ],
+          },
+          {
+            slug: "general-feats",
+            title: "General Feats",
+            system: "power",
+            category: "feats",
+            status: "ported",
+            shard: "07_feats",
+            repo_paths: [originFeat],
+            items: [
+              {
+                id: "versed-student",
+                name: "Versed Student",
+                kind: "feat",
+                source_book: "Spheres of Origin",
+                status: "ported",
+                repo_path: originFeat,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("protection").items[0].repo_path).toBe(usopRes);
+      expect(bySlug.get("protection").items[1].repo_path).toBe(usopRes);
+      expect(bySlug.get("time").items[0].repo_path).toBe(usopAlterTime);
+      expect(bySlug.get("advanced-talents").items[0].repo_path).toBe(
+        usopConjHeal,
+      );
+      expect(bySlug.get("general-feats").items[0].repo_path).toBe(originFeat);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
