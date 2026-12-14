@@ -5,6 +5,7 @@ import BrowseTable from "@/components/BrowseTable.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
 import {
   buildPagesBrowseRows,
+  PAGES_BROWSE_COLUMNS,
   pagesSystemOptions,
   pagesTopicOptions,
 } from "@/lib/pagesBrowse";
@@ -61,9 +62,7 @@ const description =
     tagMap={maps.tagMap}
     bookMetaMap={maps.bookMetaMap}
     idPrefix="pages"
-    secondColumnLabel="System & Topic"
-    thirdColumnLabel="Source Book"
-    fourthColumnLabel="Summary"
+    columns={PAGES_BROWSE_COLUMNS}
     showDescToggle={false}
   />
 </WikiPage>

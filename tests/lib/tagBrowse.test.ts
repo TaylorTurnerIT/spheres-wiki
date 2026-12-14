@@ -128,7 +128,7 @@ describe("tagBrowse", () => {
     classMap: new Map<string, ClassEntry>(),
   };
 
-  it("builds multi-system rows with TagBadge ids, HTML descriptions, and group badges", () => {
+  it("builds multi-system rows with TagBadge ids, HTML descriptions, and separate group/book cells", () => {
     const rows = buildTagBrowseRows(maps);
     expect(rows.map((r) => r.name)).toEqual(["Basic", "Fire", "Utility"]);
 
@@ -138,8 +138,10 @@ describe("tagBrowse", () => {
       systems: ["power", "might"],
       category: "system-tags",
       categoryLabel: "System Tags",
-      metaBadges: ["System Tag"],
-      detail: "Built-in",
+      cells: {
+        group: "System Tag",
+        sourceBook: "",
+      },
       provenance: "",
     });
 
@@ -149,8 +151,10 @@ describe("tagBrowse", () => {
       systems: ["power"],
       category: "power:destruction",
       categoryLabel: "Destruction",
-      metaBadges: ["Destruction"],
-      detail: "Ultimate Spheres of Power",
+      cells: {
+        group: "Destruction",
+        sourceBook: "Ultimate Spheres of Power",
+      },
       summary: "See Destruction.",
     });
     expect(fire?.summaryHtml).toContain('<a href="/power/destruction/"');
@@ -160,7 +164,10 @@ describe("tagBrowse", () => {
       systems: ["might"],
       category: "general",
       categoryLabel: "General",
-      metaBadges: ["General"],
+      cells: {
+        group: "General",
+        sourceBook: "Ultimate Spheres of Power",
+      },
     });
   });
 

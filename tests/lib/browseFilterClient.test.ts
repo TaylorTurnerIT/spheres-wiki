@@ -687,6 +687,16 @@ describe("browseFilterClient mobile A–Z scrubbing", () => {
 });
 
 describe("browseFilterClient catalog endpoints and price sort", () => {
+  const columns = [
+    { key: "name", label: "Name", kind: "name" },
+    { key: "category", label: "Category", kind: "text" },
+    { key: "tags", label: "Tags", kind: "tags" },
+    { key: "slot", label: "Slot", kind: "text" },
+    { key: "price", label: "Price", kind: "text" },
+    { key: "cl", label: "CL", kind: "text" },
+    { key: "summary", label: "Summary", kind: "summary" },
+  ];
+
   const tailRow = (name: string, price?: number) => ({
     n: name,
     u: `/power/magic-items/charm/${name.toLowerCase()}/`,
@@ -695,11 +705,17 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     sl: "Power",
     cat: "charm",
     cl: "Charms",
-    t: [],
-    p: price === undefined ? "Artifact" : `${price} gp`,
+    t: ["magic-item", "charm-item", "scaling"],
+    dtg: ["magic-item", "scaling"],
+    c: {
+      category: "Charm",
+      slot: "Neck <tag>",
+      price: price === undefined ? "Artifact" : `${price} gp`,
+      cl: "3rd",
+    },
+    p: "",
     m: "",
     q: name.toLowerCase(),
-    mb: ["Charm", "<b>"],
     ...(price === undefined ? {} : { pv: price }),
   });
 
@@ -713,7 +729,7 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     heading?.setAttribute("data-browse-noun", "Magic Items");
     document
       .getElementById("feats-table")
-      ?.setAttribute("data-col3-label", "Price & CL");
+      ?.setAttribute("data-columns", JSON.stringify(columns));
     document.querySelector(".browse-row")?.setAttribute("data-price", "500");
     document
       .getElementById("feats-sort")
@@ -832,17 +848,28 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     ).toBe(false);
   });
 
-  it("renders tail rows with the catalog's labels and escaped badges", async () => {
+  it("renders tail rows with declarative columns, escaped cells, and zero fake tag pills", async () => {
     await sortBy("price-asc");
     const row = document.querySelector<HTMLElement>('[data-name="dice"]');
     expect(row?.dataset.price).toBe("100");
-    expect(row?.textContent).toContain("Price & CL");
+    expect(row?.dataset.tags).toBe("magic-item charm-item scaling");
+    expect(row?.querySelectorAll("td")).toHaveLength(7);
+    expect(row?.querySelector(".browse-cell-category")?.textContent).toContain(
+      "Charm",
+    );
+    expect(row?.querySelector(".browse-cell-slot")?.textContent).toContain(
+      "Neck <tag>",
+    );
+    expect(row?.querySelector(".browse-cell-price")?.textContent).toContain(
+      "100 gp",
+    );
+    expect(row?.querySelector(".browse-cell-cl")?.textContent).toContain("3rd");
+    expect(row?.querySelectorAll(".browse-meta-badge")).toHaveLength(0);
     expect(
-      Array.from(
-        row?.querySelectorAll(".browse-meta-badge") ?? [],
-        (badge) => badge.textContent,
+      Array.from(row?.querySelectorAll("[data-tag]") ?? [], (el) =>
+        el.getAttribute("data-tag"),
       ),
-    ).toEqual(["Charm", "<b>"]);
+    ).toEqual(["magic-item", "scaling"]);
     expect(
       document.querySelector<HTMLElement>('[data-name="crown"]')?.dataset.price,
     ).toBeUndefined();
@@ -856,7 +883,7 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/items/search-text.json");
   });
 
-  it("renders tail detailTooltip buttons with escaped multiline data-tooltip", async () => {
+  it("renders tail cellTooltips buttons with escaped multiline data-tooltip", async () => {
     fetchMock.mockResolvedValueOnce({
       ok: true,
       json: async () => ({
@@ -873,8 +900,12 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
         tail: [
           {
             ...tailRow("Vorpal"),
-            p: "+3 bonus · CL 18th",
-            dt: "bonus-weapon",
+            c: {
+              category: "Weapon Special Ability",
+              price: "+3 bonus",
+              cl: "18th",
+            },
+            ct: { price: "bonus-weapon" },
           },
           tailRow("Dice", 100),
         ],

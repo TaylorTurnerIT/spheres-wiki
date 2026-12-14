@@ -221,6 +221,17 @@ if (splitTagPills.length > 0) {
   );
 }
 
+const fakeTagBadges = findMatches(
+  srcFiles,
+  /\b(?:browse-meta-badge|metaBadges)\b/,
+);
+if (fakeTagBadges.length > 0) {
+  failures.push(
+    "V49: fake tag pills (`browse-meta-badge` / `metaBadges`) are forbidden — use separate table columns or real <TagBadge> tags:",
+    ...fakeTagBadges,
+  );
+}
+
 if (failures.length > 0) {
   console.error("Idiom guard failed:\n");
   for (const line of failures) console.error(`  ${line}`);

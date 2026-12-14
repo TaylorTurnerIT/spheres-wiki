@@ -32,11 +32,17 @@ import {
   serializeBrowseParams,
 } from "@/lib/browseFilter";
 import {
+  type BrowseColumn,
+  browseColumnClass,
+  DEFAULT_BROWSE_COLUMNS,
+} from "@/lib/browseRow";
+import {
   type ContentPreferences,
   isEntryVisibleForPreferences,
   readPreferences,
 } from "@/lib/contentPreferences";
 import { bindJumpScrubber } from "@/lib/jumpScrubber";
+import { systemCssKey } from "@/lib/systems";
 import { createTomSelect } from "@/lib/tomSelectInit";
 import { url } from "@/lib/url";
 
@@ -628,21 +634,27 @@ const INFO_ICON_SVG =
   '<path d="M12 8h.01"></path>' +
   "</svg>";
 
-type ColumnLabels = { tags: string; detail: string; summary: string };
-
-/** The headings the server rendered, for the mobile cell labels. */
-function columnLabels(table: HTMLElement): ColumnLabels {
-  const { col2Label, col3Label, col4Label } = table.dataset;
-  return {
-    tags: col2Label || "Tags",
-    detail: col3Label || "Prerequisites",
-    summary: col4Label || "Summary",
-  };
+function parseColumns(table: HTMLElement): readonly BrowseColumn[] {
+  const raw = table.dataset.columns;
+  if (!raw) return DEFAULT_BROWSE_COLUMNS;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed as BrowseColumn[];
+    }
+  } catch {
+    // Fall back to default 4-column layout if malformed.
+  }
+  return DEFAULT_BROWSE_COLUMNS;
 }
 
-function cellHtml(name: string, label: string, content: string): string {
+function resolveHref(raw: string): string {
+  return raw.startsWith(import.meta.env.BASE_URL) ? raw : url(raw);
+}
+
+function cellHtml(cls: string, label: string, content: string): string {
   return (
-    `<td class="browse-cell browse-cell-${name}">` +
+    `<td class="browse-cell ${attr(cls)}">` +
     `<span class="browse-cell-label">${attr(label)}</span>${content}</td>`
   );
 }
@@ -651,42 +663,118 @@ function textOrDash(text: string): string {
   return text ? attr(text) : '<span class="browse-blank">—</span>';
 }
 
-function detailHtml(
+function systemLinksHtml(
   row: TailRow,
-  tooltips: Record<string, TailTooltip>,
+  systemRoutes: Record<string, string>,
 ): string {
-  if (!row.p) return '<span class="browse-blank">—</span>';
-  const tip = row.dt ? tooltips[row.dt] : undefined;
-  if (!tip) return attr(row.p);
-  const ariaLabel = tip.ariaLabel ?? `${tip.title} table`;
-  return (
-    `<span class="browse-detail-wrap"><span>${attr(row.p)}</span>` +
-    `<button type="button" class="browse-detail-tip"` +
-    ` data-tooltip="${attr(tip.text)}"` +
-    ` data-tooltip-title="${attr(tip.title)}"` +
-    ` aria-label="${attr(ariaLabel)}">${INFO_ICON_SVG}</button></span>`
-  );
+  const sysList = row.syss?.length ? row.syss : row.sys ? [row.sys] : [];
+  return sysList
+    .map((sys) => {
+      const css = systemCssKey(sys);
+      const cls = css
+        ? `tag-wrapper talent-tag ${attr(css)}`
+        : "tag-wrapper talent-tag";
+      const label =
+        SYSTEMS[sys]?.shortLabel ?? (sys === row.sys ? row.sl : sys);
+      return `<a href="${url(systemRoutes[sys] ?? "/")}" class="${cls}">${attr(label)}</a>`;
+    })
+    .join("");
 }
 
-function badgeListHtml(
+function systemCellHtml(
+  row: TailRow,
+  systemRoutes: Record<string, string>,
+): string {
+  const sys = systemLinksHtml(row, systemRoutes);
+  return sys
+    ? `<span class="browse-tag-list">${sys}</span>`
+    : '<span class="browse-blank">—</span>';
+}
+
+function tagsCellHtml(
   row: TailRow,
   labels: Record<string, string>,
   systemRoutes: Record<string, string>,
 ): string {
-  const systemClass = row.k
-    ? `tag-wrapper talent-tag ${attr(row.k)}`
-    : "tag-wrapper talent-tag";
-  const system = `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="${systemClass}">${attr(row.sl)}</a>`;
-  const meta = (row.mb ?? [])
-    .map((badge) => `<span class="browse-meta-badge">${attr(badge)}</span>`)
-    .join("");
-  const tags = row.t
+  const sys = systemLinksHtml(row, systemRoutes);
+  const tagIds = row.dtg ?? row.t;
+  const tags = tagIds
     .map(
       (id) =>
         `<a href="${url(`/tags/${id}/`)}" class="tag-wrapper talent-tag" data-tag="${attr(id)}">${attr(labels[id] ?? id)}</a>`,
     )
     .join("");
-  return `<span class="browse-tag-list">${system}${meta}${tags}</span>`;
+  if (!sys && !tags) return '<span class="browse-blank">—</span>';
+  return `<span class="browse-tag-list">${sys}${tags}</span>`;
+}
+
+function isFallbackColumn(col: BrowseColumn): boolean {
+  return col.key === "detail" || col.key === "prerequisites";
+}
+
+function resolveCellText(row: TailRow, col: BrowseColumn): string {
+  if (row.c && col.key in row.c) return row.c[col.key] ?? "";
+  return isFallbackColumn(col) ? row.p : "";
+}
+
+function resolveCellTip(
+  row: TailRow,
+  col: BrowseColumn,
+  tooltips: Record<string, TailTooltip>,
+): TailTooltip | undefined {
+  const tipKey = row.ct?.[col.key] ?? (isFallbackColumn(col) ? row.dt : "");
+  return tipKey ? tooltips[tipKey] : undefined;
+}
+
+function cellLinkOrTextHtml(
+  text: string,
+  link: string | undefined,
+  wrapSpan: boolean,
+): string {
+  if (link) {
+    return `<a href="${attr(resolveHref(link))}" class="browse-cell-link">${attr(text)}</a>`;
+  }
+  return wrapSpan ? `<span>${attr(text)}</span>` : attr(text);
+}
+
+function tooltipButtonHtml(tip: TailTooltip): string {
+  const ariaLabel = tip.ariaLabel ?? `${tip.title} table`;
+  return (
+    `<button type="button" class="browse-detail-tip"` +
+    ` data-tooltip="${attr(tip.text)}"` +
+    ` data-tooltip-title="${attr(tip.title)}"` +
+    ` aria-label="${attr(ariaLabel)}">${INFO_ICON_SVG}</button>`
+  );
+}
+
+function textCellHtml(
+  row: TailRow,
+  col: BrowseColumn,
+  tooltips: Record<string, TailTooltip>,
+): string {
+  const text = resolveCellText(row, col);
+  if (!text) return '<span class="browse-blank">—</span>';
+  const link = row.ck?.[col.key];
+  const tip = resolveCellTip(row, col, tooltips);
+  const inner = cellLinkOrTextHtml(text, link, Boolean(tip));
+  if (!tip) return inner;
+  return `<span class="browse-detail-wrap">${inner}${tooltipButtonHtml(tip)}</span>`;
+}
+
+function renderColContent(
+  row: TailRow,
+  col: BrowseColumn,
+  labels: Record<string, string>,
+  systemRoutes: Record<string, string>,
+  tooltips: Record<string, TailTooltip>,
+): string {
+  if (col.kind === "name") {
+    return `<a href="${attr(resolveHref(row.u))}" class="browse-name-link">${attr(row.n)}</a>`;
+  }
+  if (col.kind === "system") return systemCellHtml(row, systemRoutes);
+  if (col.kind === "tags") return tagsCellHtml(row, labels, systemRoutes);
+  if (col.kind === "summary") return textOrDash(row.m);
+  return textCellHtml(row, col, tooltips);
 }
 
 function optionalAttrs(row: TailRow): string {
@@ -698,22 +786,26 @@ function optionalAttrs(row: TailRow): string {
 /** Build one tail row matching the BrowseTable SSR row contract. */
 function tailRowHtml(
   row: TailRow,
-  badges: string,
-  columns: ColumnLabels,
+  columns: readonly BrowseColumn[],
+  labels: Record<string, string>,
+  systemRoutes: Record<string, string>,
   tooltips: Record<string, TailTooltip>,
 ): string {
-  const href = row.u.startsWith(import.meta.env.BASE_URL) ? row.u : url(row.u);
-  const name = `<a href="${attr(href)}" class="browse-name-link">${attr(row.n)}</a>`;
+  const dataSystem = row.syss?.length ? row.syss.join(" ") : row.sys;
+  const cells = columns
+    .map((col) =>
+      cellHtml(
+        browseColumnClass(col),
+        col.label,
+        renderColContent(row, col, labels, systemRoutes, tooltips),
+      ),
+    )
+    .join("");
   return (
-    `<tr class="browse-row ${row.k}" data-name="${attr(row.n.toLowerCase())}"` +
-    ` data-search="${attr(row.q)}" data-system="${attr(row.sys)}"` +
+    `<tr class="browse-row ${attr(row.k)}" data-name="${attr(row.n.toLowerCase())}"` +
+    ` data-search="${attr(row.q)}" data-system="${attr(dataSystem)}"` +
     ` data-category="${attr(row.cat)}" data-tags="${attr(row.t.join(" "))}"` +
-    ` data-href="${attr(row.u)}"${optionalAttrs(row)}>` +
-    cellHtml("name", "Name", name) +
-    cellHtml("tags", columns.tags, badges) +
-    cellHtml("prereq", columns.detail, detailHtml(row, tooltips)) +
-    cellHtml("summary", columns.summary, textOrDash(row.m)) +
-    `</tr>`
+    ` data-href="${attr(row.u)}"${optionalAttrs(row)}>${cells}</tr>`
   );
 }
 
@@ -727,21 +819,28 @@ type TailRow = {
   n: string;
   u: string;
   sys: string;
+  syss?: string[];
   k: string;
   sl: string;
   cat: string;
   cl: string;
   t: string[];
-  /** Third-column text: prerequisites, or price and caster level. */
+  /** Optional display subset of `t` for the Tags column. */
+  dtg?: string[];
+  /** Per-column plain-text values keyed by column key. */
+  c?: Record<string, string>;
+  /** Optional per-column link hrefs keyed by column key. */
+  ck?: Record<string, string>;
+  /** Optional per-column tooltip keys into `tooltips`. */
+  ct?: Record<string, string>;
+  /** Fallback detail text: prerequisites, or price and caster level. */
   p: string;
   m: string;
   q: string;
   pr?: string;
-  /** Plain-text badges. */
-  mb?: string[];
   /** Numeric price. */
   pv?: number;
-  /** Optional detail tooltip key into `tooltips`. */
+  /** Optional fallback detail tooltip key into `tooltips`. */
   dt?: string;
 };
 
@@ -789,7 +888,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
     const table = ctx.els.table.querySelector("table");
     if (!table) return;
 
-    const columns = columnLabels(ctx.els.table);
+    const columns = parseColumns(ctx.els.table);
     const CHUNK = 300;
     for (let i = 0; i < data.tail.length; i += CHUNK) {
       if (ctx.destroyed) return;
@@ -802,8 +901,15 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
           bucket = [];
           byLetter.set(letter, bucket);
         }
-        const badges = badgeListHtml(row, data.labels ?? {}, ctx.systemRoutes);
-        bucket.push(tailRowHtml(row, badges, columns, data.tooltips ?? {}));
+        bucket.push(
+          tailRowHtml(
+            row,
+            columns,
+            data.labels ?? {},
+            ctx.systemRoutes,
+            data.tooltips ?? {},
+          ),
+        );
       }
       for (const [letter, rows] of byLetter) {
         const group = ensureLetterGroup(ctx, table, letter);

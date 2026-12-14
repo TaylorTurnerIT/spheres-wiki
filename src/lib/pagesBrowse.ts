@@ -3,6 +3,7 @@
  * prestige classes, built on top of `buildPagesIndex()`.
  */
 import {
+  type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
@@ -15,6 +16,26 @@ import type { ResolvedMaps } from "@/lib/types";
 import { url } from "@/lib/url";
 
 export { browseSystemOptions as pagesSystemOptions } from "@/lib/browseRow";
+
+export const PAGES_BROWSE_COLUMNS: readonly BrowseColumn[] = [
+  {
+    key: "name",
+    label: "Name",
+    kind: "name",
+    width: "22%",
+    className: "browse-cell-name",
+  },
+  { key: "system", label: "System", kind: "system", width: "11%" },
+  { key: "topic", label: "Topic", kind: "text", width: "14%" },
+  { key: "sourceBook", label: "Source Book", kind: "text", width: "17%" },
+  {
+    key: "summary",
+    label: "Summary",
+    kind: "summary",
+    width: "36%",
+    className: "browse-cell-summary",
+  },
+];
 
 type PagesBrowseMaps = Pick<
   ResolvedMaps,
@@ -61,8 +82,8 @@ export function buildPagesBrowseRows(
   const { entries } = buildPagesIndex(maps);
   return entries.map((entry) => {
     const href = url(entry.href);
-    const metaBadges =
-      entry.kind === "prestige-class" ? ["Prestige Class"] : [entry.topicLabel];
+    const topic =
+      entry.kind === "prestige-class" ? "Prestige Class" : entry.topicLabel;
     return {
       key: href,
       id: entry.id,
@@ -75,8 +96,10 @@ export function buildPagesBrowseRows(
       sourceBookTitle: entry.bookTitle,
       provenance: entry.provenance ?? "core",
       tags: [],
-      metaBadges,
-      detail: entry.bookTitle,
+      cells: {
+        topic,
+        sourceBook: entry.bookTitle,
+      },
       summary: resolvePageSummary(entry, maps, collEntriesMap),
       href,
       extraSearch:
