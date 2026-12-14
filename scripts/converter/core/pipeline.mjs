@@ -1,0 +1,293 @@
+/**
+ * Strict two-phase validate-before-write & prose-conservation engine.
+ *
+ * Phase 1 validates frontmatter (V2/V26/V59), all `scripts/validate.mjs` body
+ * markup rules, batch ID/path collisions, and token conservation (via
+ * `scripts/lib/entry-validation-diff.mjs`) entirely in memory.
+ * Phase 2 writes files to disk only when `write: true` and Phase 1 passes.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { stringify as stringifyYaml } from "yaml";
+import {
+  analyzeTokenDiff,
+  tokenizeRules,
+} from "../../lib/entry-validation-diff.mjs";
+import { isKnownCitationToken } from "./lexicon.mjs";
+import { normalizeQuotes } from "./markup.mjs";
+
+const BODY_ARTIFACT_RULES = [
+  {
+    name: "Body setext heading",
+    re: /^[^\r\n]*\S[^\r\n]*\r?\n[ \t]*(?:---|===)[ \t]*$/m,
+  },
+  { name: "Wikidot table delimiter", re: /\|\|~/ },
+  { name: "Raw Wikidot pipe table", re: /^\s*\|\|/m },
+  {
+    name: "Split GFM table fragment",
+    re: /\|\s*\r?\n(?:\s*\r?\n)+\s*\|/,
+  },
+  {
+    name: "Wikidot italic markup",
+    re: /(?:^|[^:/a-zA-Z0-9])\/\/[^\s/][^/\n]+\/\//,
+  },
+  { name: "Wikidot superscript markup", re: /\^\^[^\s^][^\n^]*\^\^/ },
+  { name: "Wikidot bracket link", re: /\[\[\[[^\]]+\]\]\]/ },
+  { name: "Wikidot underline markup", re: /__[^_\n]{2,80}__/ },
+  { name: "Unparsed Wikidot include tag", re: /<INCLUDED-PAGE\b/i },
+  { name: "Concatenated Markdown heading", re: /[^\n#>\s]#{2,6} [^\s#]/ },
+  { name: "Wikidot tilde horizontal rule", re: /^~{4,}[ \t]*$/m },
+  { name: "Wikidot 4+ dash horizontal rule", re: /^-{4,}[ \t]*$/m },
+  { name: "Wikidot plus heading", re: /^\+{1,6}\*? \S/m },
+  {
+    name: "Raw HTML <sup> note or source",
+    re: /<sup>\s*(?:\*\*)?(?:Wiki Note|Note|Clarification|Source):/i,
+  },
+  {
+    name: "Stray Wikidot citation bracket",
+    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\]/,
+  },
+  {
+    name: "Wikidot block tag",
+    re: /\[\[(?:collapsible|note|div|tabview|toc|table|row|h?cell)\b/i,
+  },
+  { name: "Wikidot hex color prefix", re: /##[0-9a-fA-F]{6}\|/ },
+  { name: "Wikidot trailing line break", re: /[ \t]_[ \t]*$/m },
+  { name: "Glued bold label", re: /\*\*[^*\n]+:\*\*[A-Za-z]/ },
+  {
+    name: "Glued GFM table",
+    re: /^\*\*[^\n]+\*\*\r?\n\|[^\n]+\|\r?\n\|[\s:|-]+\|/m,
+  },
+  { name: "Raw iframe/script/style", re: /<(?:iframe|script|style)\b/i },
+  { name: "Body Source line", re: /^\s*(?:\*{1,2})?Source:\s+\S/im },
+];
+
+const HEX_PREFIX_RE = /^[0-9a-f]{6}$/;
+
+function isHexPrefixId(id) {
+  const prefix = id.slice(0, 6);
+  return (
+    prefix.length === 6 && HEX_PREFIX_RE.test(prefix) && /[0-9]/.test(prefix)
+  );
+}
+
+function stripDiffCitations(text) {
+  return text.replace(/\s*\[([^\]]+)\]/g, (full, inner) => {
+    const parts = inner.split(/[,;]/).map((p) => p.trim());
+    return parts.every((p) => isKnownCitationToken(p)) ? "" : full;
+  });
+}
+
+function stripSourceBoilerplateForDiff(rawSource) {
+  const normalized = normalizeQuotes(String(rawSource ?? ""))
+    .replace(/\r\n?/g, "\n")
+    .replace(/^(?:(?:title|parent|tags):[^\n]*\n)+/i, "")
+    .replace(/\[\[module\b[^\]]*\]\][\s\S]*?\[\[\/module\]\]\n?/gi, "")
+    .replace(/\[\[html\]\][\s\S]*?\[\[\/html\]\]\n?/gi, "")
+    .replace(
+      /\[\[div\s+(?:class\s*=\s*"[^"]*noselect|style\s*=\s*"[^"]*float\s*:\s*right)[^\]]*\]\][\s\S]*?\[\[\/div\]\]/gi,
+      "",
+    )
+    .replace(/^\s*\^\^\s*(?:\*{1,2})?Source:[^^\n]*\^\^\s*$/gim, "")
+    .replace(/\s*\*\*Source:\*\*\s*(?:\[[^\]]+\]|[^\n]+)$/gim, "");
+  return stripDiffCitations(normalized);
+}
+
+function renderMarkdownDocument(frontmatter, body) {
+  const cleanFm = Object.fromEntries(
+    Object.entries(frontmatter).filter(([, value]) => value !== undefined),
+  );
+  const yamlBlock = stringifyYaml(cleanFm).trimEnd();
+  return `---\n${yamlBlock}\n---\n\n${body.trim()}\n`;
+}
+
+function validateEntryId(id, relPath, errors) {
+  if (typeof id !== "string" || !/^[a-z0-9-]+$/.test(id)) {
+    errors.push(
+      `[${relPath}] Invalid id "${String(id)}" (must be lowercase kebab-case)`,
+    );
+    return;
+  }
+  if (isHexPrefixId(id)) {
+    errors.push(`[${relPath}] V59 violation: hex-prefixed id "${id}"`);
+  }
+  const fileSlug = path.basename(relPath, ".md");
+  if (id !== fileSlug) {
+    errors.push(
+      `[${relPath}] V2 violation: id "${id}" does not match filename "${fileSlug}.md"`,
+    );
+  }
+}
+
+const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
+
+function validateEditionField(edition, relPath, errors) {
+  if (edition === undefined) return;
+  const segments = relPath.split("/");
+  const systemDir = segments.length >= 3 ? segments[1] : null;
+  if (!VALID_POWER_EDITIONS.has(edition)) {
+    errors.push(`[${relPath}] Invalid frontmatter.edition "${edition}"`);
+  } else if (systemDir !== "power") {
+    errors.push(
+      `[${relPath}] frontmatter.edition "${edition}" is only valid on power entries`,
+    );
+  }
+}
+
+function validateFrontmatter(item, errors) {
+  const { relPath, frontmatter } = item;
+  if (!frontmatter || typeof frontmatter !== "object") {
+    errors.push(`[${relPath}] Missing frontmatter object`);
+    return;
+  }
+  if (frontmatter.system !== undefined) {
+    errors.push(
+      `[${relPath}] V26 violation: frontmatter must not contain "system" (inferred from path)`,
+    );
+  }
+  validateEntryId(frontmatter.id, relPath, errors);
+  validateEditionField(frontmatter.edition, relPath, errors);
+  if (typeof frontmatter.name !== "string" || !frontmatter.name.trim()) {
+    errors.push(`[${relPath}] Missing or empty frontmatter.name`);
+  }
+}
+
+/** Return list of body artifact rule names violated in `body`. */
+export function findBodyArtifacts(body) {
+  return BODY_ARTIFACT_RULES.filter((rule) => rule.re.test(body)).map(
+    (rule) => rule.name,
+  );
+}
+
+function validateBody(item, errors) {
+  const { relPath, body, allowEmptyBody } = item;
+  if (!allowEmptyBody && !body?.trim()) {
+    errors.push(`[${relPath}] Converted body is empty`);
+    return [];
+  }
+  const artifacts = findBodyArtifacts(body ?? "");
+  for (const name of artifacts) {
+    errors.push(`[${relPath}] Body artifact rule failed: ${name}`);
+  }
+  return artifacts;
+}
+
+function checkTokenConservation(item, minRecall, warnings) {
+  if (!item.sourceBlock) return null;
+  const srcTokens = tokenizeRules(
+    stripSourceBoilerplateForDiff(item.sourceBlock),
+  );
+  const tgtTokens = tokenizeRules(item.body ?? "");
+  const diff = analyzeTokenDiff(srcTokens, tgtTokens);
+  if (diff.recall < minRecall) {
+    warnings.push(
+      `[${item.relPath}] Low token recall ${(diff.recall * 100).toFixed(1)}% (missing=${diff.missingWords}/${diff.sourceWords})`,
+    );
+  }
+  if (diff.changedNumbers.length > 0) {
+    warnings.push(
+      `[${item.relPath}] Number drift: ${diff.changedNumbers.join(", ")}`,
+    );
+  }
+  if (diff.changedNegations.length > 0) {
+    warnings.push(
+      `[${item.relPath}] Negation drift: ${diff.changedNegations.join(", ")}`,
+    );
+  }
+  return diff;
+}
+
+function buildCollisionKey(normPath, item) {
+  const parts = normPath.split("/");
+  const book = parts[0] ?? "";
+  const system = parts[1] ?? "";
+  const edition = item.frontmatter?.edition ?? "";
+  const id = item.frontmatter?.id ?? path.basename(normPath, ".md");
+  return `${book}:${system}:${edition}:${id}`;
+}
+
+function detectBatchCollisions(items, errors) {
+  const seenPaths = new Set();
+  const seenKeys = new Set();
+  for (const item of items) {
+    const normPath = item.relPath.replaceAll(path.sep, "/");
+    if (seenPaths.has(normPath)) {
+      errors.push(`[${normPath}] Duplicate planned output path`);
+    }
+    seenPaths.add(normPath);
+
+    const collisionKey = buildCollisionKey(normPath, item);
+    if (seenKeys.has(collisionKey)) {
+      errors.push(`[${normPath}] Duplicate batch entry key "${collisionKey}"`);
+    }
+    seenKeys.add(collisionKey);
+  }
+}
+
+function persistFiles(renderedItems, outDir) {
+  let written = 0;
+  let unchanged = 0;
+  for (const item of renderedItems) {
+    const targetPath = outDir
+      ? path.join(outDir, item.relPath)
+      : path.resolve(item.relPath);
+    if (
+      fs.existsSync(targetPath) &&
+      fs.readFileSync(targetPath, "utf8") === item.content
+    ) {
+      unchanged++;
+      continue;
+    }
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, item.content, "utf8");
+    written++;
+  }
+  return { written, unchanged };
+}
+
+/**
+ * Validate planned output items in memory, compute prose conservation metrics,
+ * and write to disk only when `write: true` and Phase 1 finds zero errors.
+ */
+/**
+ * Run two-phase validate-before-write conversion pipeline.
+ * @param {Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock?: string, allowEmptyBody?: boolean }>} items
+ * @param {{ write?: boolean, contentDir?: string | null, minRecall?: number, quarantined?: unknown[] }} [options]
+ */
+export function runConversionPipeline(
+  items,
+  { write = false, contentDir = null, minRecall = 0.95, quarantined = [] } = {},
+) {
+  const errors = [];
+  const warnings = [];
+  const renderedItems = [];
+  const metrics = [];
+
+  detectBatchCollisions(items, errors);
+
+  for (const item of items) {
+    validateFrontmatter(item, errors);
+    const artifacts = validateBody(item, errors);
+    const diff = checkTokenConservation(item, minRecall, warnings);
+    const content = renderMarkdownDocument(item.frontmatter, item.body ?? "");
+    renderedItems.push({ ...item, content, artifacts, diff });
+    if (diff) metrics.push({ relPath: item.relPath, ...diff });
+  }
+
+  const ok = errors.length === 0 && quarantined.length === 0;
+  const persisted =
+    write && errors.length === 0
+      ? persistFiles(renderedItems, contentDir)
+      : { written: 0, unchanged: 0 };
+
+  return {
+    ok,
+    errors,
+    warnings,
+    quarantined,
+    planned: renderedItems,
+    written: persisted.written,
+    unchanged: persisted.unchanged,
+    metrics,
+  };
+}
