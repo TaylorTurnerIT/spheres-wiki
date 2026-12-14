@@ -126,7 +126,6 @@ const countLabel = `${totalRows} ${totalRows === 1 ? "entry" : "entries"}`;
           <div class="tag-detail-title-row">
             <h1 class="tag-detail-title" id="tag-detail-heading" data-static-heading="true">{tag.label}</h1>
             <TagBadge tagId={tag.id} tagMap={tagMap} bookMetaMap={bookMetaMap} asSpan={true} showTooltip={false} />
-            <span class="tag-detail-count">{countLabel}</span>
           </div>
         </header>
         {hasIntro && (

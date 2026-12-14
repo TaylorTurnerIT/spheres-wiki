@@ -267,8 +267,11 @@ function rowsForTag(tagId: string, targets: PreparedTagTarget[]): BrowseRow[] {
   return targets
     .map((target) => ({
       ...target.baseRow,
-      // Exclude the browsed tag itself (re-showing it on its own page is noise).
-      tags: target.allBadges.filter((id) => id !== tagId),
+      // Exclude the browsed tag itself and the row's own entry-type tag
+      // (already displayed as a type badge in metaBadges).
+      tags: target.allBadges.filter(
+        (id) => id !== tagId && id !== target.baseRow.category,
+      ),
     }))
     .sort(
       (a, b) =>

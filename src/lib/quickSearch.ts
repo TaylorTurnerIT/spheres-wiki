@@ -354,6 +354,9 @@ export function attachQuickSearch({
       const query = (e.target as HTMLInputElement).value.trim();
       const serial = ++searchSerial;
       if (query.length < 2) {
+        resultsDiv.innerHTML = "";
+        totalItems = 0;
+        selectedIndex = -1;
         setExpanded(false);
         return;
       }
