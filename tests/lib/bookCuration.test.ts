@@ -164,6 +164,33 @@ describe("bookCuration", () => {
     expect(latestReleases([], 2)).toEqual([]);
   });
 
+  it("prefers books with cover images when preferCover is enabled", () => {
+    const books = [
+      book({ slug: "no-cover-1", publishedDate: "2026-07-01" }),
+      book({
+        slug: "cover-1",
+        publishedDate: "2026-03-01",
+        coverImage: "c1.webp",
+      }),
+      book({ slug: "no-cover-2", publishedDate: "2026-02-01" }),
+      book({
+        slug: "cover-2",
+        publishedDate: "2025-11-01",
+        coverImage: "c2.webp",
+      }),
+    ];
+    expect(
+      latestReleases(books, 2, undefined, { preferCover: true }).map(
+        (b) => b.slug,
+      ),
+    ).toEqual(["cover-1", "cover-2"]);
+    expect(
+      latestReleases(books.slice(0, 3), 2, undefined, {
+        preferCover: true,
+      }).map((b) => b.slug),
+    ).toEqual(["cover-1", "no-cover-1"]);
+  });
+
   it("returns core books in canonical order, omitting missing", () => {
     const map = new Map<string, BookMeta>([
       ["legends-of-the-spheres", book({ slug: "legends-of-the-spheres" })],

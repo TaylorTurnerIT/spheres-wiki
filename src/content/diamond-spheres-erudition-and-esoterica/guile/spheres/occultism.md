@@ -17,8 +17,6 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-Operatives of the Occultism sphere possess great insights into the esoteric and unknown.
-
 **Associated Skill:** Knowledge (arcana), Knowledge (nature), Knowledge (religion), or Knowledge (planes), chosen when you gain the sphere.
 
 When you gain the Occultism sphere, you gain 5 ranks in the chosen skill, plus 5 ranks per additional talent spent in the Occultism sphere (maximum ranks equal to your Hit Dice). If you already have ranks in the chosen skill, you may immediately retrain them.

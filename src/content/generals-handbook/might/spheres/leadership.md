@@ -2,6 +2,7 @@
 id: "leadership"
 name: "Leadership"
 icon: "leadership"
+description: "Practitioners of the Leadership sphere learn how to gather, organize, and command others."
 tags: []
 sectionDefinitions:
   - label: "Talents"

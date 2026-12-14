@@ -2,6 +2,7 @@
 id: "berserker"
 name: "Berserker"
 icon: "berserker"
+description: "Berserkers are indomitable warriors with boundless endurance and destructive potential."
 tags: []
 sectionDefinitions:
   - label: "Talents"

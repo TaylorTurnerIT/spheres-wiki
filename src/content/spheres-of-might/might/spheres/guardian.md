@@ -2,6 +2,7 @@
 id: "guardian"
 name: "Guardian"
 icon: "guardian"
+description: "Guardians specialize in protecting allies, absorbing damage with a delayed pool, and drawing enemy fire."
 tags: []
 sectionDefinitions:
   - label: "Talents"

@@ -272,9 +272,11 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
         document.addEventListener('astro:after-swap', applyStoredPowerEdition);
       }
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      if (sessionStorage.getItem('scroll-y')) {
-        document.documentElement.classList.add('scroll-restoring');
-      }
+      try {
+        if (Number(sessionStorage.getItem('scroll-y:' + location.pathname)) > 0) {
+          document.documentElement.classList.add('scroll-restoring');
+        }
+      } catch {}
     </script>
     <slot name="head" />
   </head>
@@ -295,21 +297,30 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
     initGlobalTooltipRuntime();
   </script>
   <script>
+    const scrollKey = () => `scroll-y:${location.pathname}`;
     const scrollRuntimeKey = '__spheresWikiScrollRuntime';
     const windowWithScrollRuntime = window as typeof window & {
       [scrollRuntimeKey]?: { save: () => void };
     };
     if (!windowWithScrollRuntime[scrollRuntimeKey]) {
       const saveScroll = () => {
-        sessionStorage.setItem('scroll-y', String(window.scrollY));
+        try {
+          sessionStorage.setItem(scrollKey(), String(window.scrollY));
+        } catch {}
       };
       window.addEventListener('scroll', saveScroll, { passive: true });
       windowWithScrollRuntime[scrollRuntimeKey] = { save: saveScroll };
     }
 
-    const saved = sessionStorage.getItem('scroll-y');
-    if (saved) {
-      window.scrollTo(0, +saved);
+    try {
+      const saved = sessionStorage.getItem(scrollKey());
+      if (saved !== null) {
+        const y = Number(saved);
+        if (Number.isFinite(y) && y > 0 && !location.hash) {
+          window.scrollTo(0, y);
+        }
+      }
+    } catch {} finally {
       document.documentElement.classList.remove('scroll-restoring');
     }
   </script>

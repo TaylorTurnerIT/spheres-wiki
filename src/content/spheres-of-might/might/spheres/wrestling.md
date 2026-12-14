@@ -2,6 +2,7 @@
 id: "wrestling"
 name: "Wrestling"
 icon: "wrestling"
+description: "Training in the Wrestling sphere teaches grappling techniques to snag, twist, and slam foes to the ground."
 tags: []
 sectionDefinitions:
   - label: "Talents"

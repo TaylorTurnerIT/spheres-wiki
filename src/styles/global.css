@@ -10,6 +10,79 @@ img,
 svg {
   display: block;
 }
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ── Markdown prose base ──────────────────────────────── */
+:is(.entry-description, .talent-body, .article-content) hr {
+  border: 0;
+  border-top: 1px solid var(--clr-border);
+  margin: var(--sp-4) 0;
+}
+:is(.entry-description, .talent-body, .article-content) code {
+  background: color-mix(in srgb, var(--clr-text) 7%, transparent);
+  border: 0.5px solid var(--clr-border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}
+:is(.entry-description, .talent-body, .article-content) pre {
+  background: color-mix(in srgb, var(--clr-text) 7%, transparent);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: var(--sp-3) var(--sp-4);
+  margin: var(--sp-3) 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+:is(.entry-description, .talent-body, .article-content) pre code {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+}
+details.legal-accordion,
+:is(.entry-description, .talent-body, .article-content) details:not([class]) {
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  margin: var(--sp-3) 0;
+  padding: var(--sp-2) var(--sp-3);
+}
+details.legal-accordion > summary,
+:is(.entry-description, .talent-body, .article-content)
+  details:not([class])
+  > summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--clr-text);
+}
+details.legal-accordion[open] > summary,
+:is(.entry-description, .talent-body, .article-content)
+  details:not([class])[open]
+  > summary {
+  margin-bottom: var(--sp-2);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--clr-border);
+}
+:is(.entry-description, .talent-body, .article-content)
+  table
+  tbody
+  tr:nth-child(even) {
+  background: color-mix(in srgb, var(--clr-text) 3%, transparent);
+}
+.article-content .table-footnote {
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+  margin-top: var(--sp-2);
+}
 
 /* ── View Transition compositing ───────────────────────── */
 /*
@@ -559,19 +632,21 @@ h2[id^="associated-"],
   --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.6);
   --shadow-lifted: 0 12px 24px -8px rgba(0, 0, 0, 0.65);
 }
-/* Keep content imagery legible on dark surfaces without restyling art. */
-:root[data-polarity="dark"] img {
+/* Keep opaque content imagery legible on dark surfaces without boxing transparent artwork. */
+:root[data-polarity="dark"] img:not([data-sphere-image], .pub-logo) {
   background: var(--clr-surface);
 }
 
-/* ── Print: always render the light theme ───────────────────
-   Dark surfaces waste ink and wash out; force light tokens (including custom dark inline styles). */
+/* ── Print: always render on clean white paper ───────────────
+   Dark and parchment surfaces waste ink; force clean white paper tokens (including custom dark inline styles). */
 /* biome-ignore-start lint/complexity/noImportantStyles: print must override inline custom dark theme tokens */
 @media print {
-  :root[data-polarity="dark"] {
+  :root,
+  :root[data-polarity="dark"],
+  :root[data-theme="custom"][data-polarity="dark"] {
     color-scheme: light !important;
-    --clr-bg: #e3ddd6 !important;
-    --clr-surface: #ede8df !important;
+    --clr-bg: #fff !important;
+    --clr-surface: #fff !important;
     --clr-border: #c0b9b0 !important;
     --clr-text: #1c1c1c !important;
     --clr-muted: #5c524d !important;
@@ -584,8 +659,37 @@ h2[id^="associated-"],
     --clr-cta: #2c8738 !important;
     --clr-tag-rules: #8c1d40 !important;
   }
-  .theme-cycle-btn {
-    display: none;
+  body {
+    background: #fff !important;
+  }
+  .theme-cycle-btn,
+  .site-header-wrap,
+  .sidebar,
+  .tab-nav,
+  #scroll-to-top,
+  .site-toast,
+  .skip-link,
+  .browse-controls,
+  .sphere-workbench,
+  .right-rail,
+  .article-sidebar,
+  .site-footer {
+    display: none !important;
+  }
+  .layout {
+    display: block !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .sphere-columns {
+    grid-template-columns: 1fr !important;
+  }
+  .content-area {
+    background: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 }
 /* biome-ignore-end lint/complexity/noImportantStyles: print must override inline custom dark theme tokens */
@@ -634,6 +738,7 @@ a:hover {
 .site-header {
   display: flex;
   align-items: center;
+  gap: var(--sp-3);
   padding: 0 var(--sp-6);
   height: var(--header-h);
   max-width: var(--max-w);
@@ -685,7 +790,6 @@ a:hover {
   padding: 10px 0 0;
   flex-wrap: wrap;
 }
-
 .tab {
   font-family: var(--font-body);
   font-weight: 600;
@@ -696,7 +800,7 @@ a:hover {
   border-bottom: none;
   cursor: pointer;
   background: var(--clr-bg);
-  color: var(--clr-text);
+  color: var(--clr-ns, inherit);
   transition: background 0.13s ease;
   text-decoration: none;
 }
@@ -707,10 +811,32 @@ a:hover {
 .tab.active {
   background: var(--clr-surface);
   z-index: 2;
-  margin-bottom: -0.5px;
+  margin-bottom: -1px;
 }
-.tab {
-  color: var(--clr-ns, inherit);
+/* Keep site tabs on one crisp row across desktop/tablet/mobile without awkward 2-row wrapping. */
+.main > .tab-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  /* Room for the active tab's overlap, which overflow-y would clip. */
+  padding-bottom: 1px;
+  margin-bottom: -1px;
+}
+.main > .tab-nav::-webkit-scrollbar {
+  display: none;
+}
+.main > .tab-nav > .tab {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.main > .tab-nav > .tab:focus-visible {
+  outline-offset: -2px;
+}
+@media (min-width: 769px) and (max-width: 1260px) {
+  .main > .tab-nav > .tab {
+    padding: 5px 9px;
+  }
 }
 
 /* ── Content area ───────────────────────────────────────── */
@@ -752,6 +878,7 @@ a:hover {
     inset: 0;
     z-index: 100;
     width: 100%;
+    padding: var(--sp-4);
     background: var(--clr-bg);
     overflow-y: auto;
   }
@@ -776,35 +903,27 @@ a:hover {
   .tab-nav {
     gap: 2px;
   }
-  .tab {
+  .tab-nav > .tab,
+  .main > .tab-nav > .tab {
     font-size: var(--fs-2xs);
     padding: 4px 8px;
   }
-  /* Site tabs scroll sideways in one row instead of wrapping into a pile. */
-  .main > .tab-nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    /* Room for the active tab's overlap, which overflow-y would clip. */
-    padding-bottom: 1px;
-    margin-bottom: -1px;
-  }
-  .main > .tab-nav::-webkit-scrollbar {
-    display: none;
-  }
-  .main > .tab-nav > .tab {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  .main > .tab-nav > .tab:focus-visible {
-    outline-offset: -2px;
+  .main > .tab-nav.has-overflow-right {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
   }
   /* NOTE: .header-nav/grid overrides live at the end of
      this file — same-specificity base rules below would otherwise beat them. */
-  .page-title-rule {
-    width: 100%;
-  }
   .header-search-anchor {
     display: none;
   }
@@ -817,8 +936,7 @@ a:hover {
   flex-shrink: 0;
   opacity: 1;
   overflow: visible;
-  filter: drop-shadow(0px 1.5px 2px rgba(0, 0, 0, 0.4))
-    drop-shadow(0px 0px 2px rgba(255, 255, 255, 0.3));
+  filter: drop-shadow(0px 1.5px 2px rgba(0, 0, 0, 0.35));
 }
 
 /* ── Utility: section heading with rule ─────────────────── */
@@ -942,7 +1060,7 @@ a:hover {
    and friends). Color comes from --clr-ns via the system cssKey class. */
 .sys-pill {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: var(--fs-3xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1025,7 +1143,6 @@ a:hover {
   justify-content: center;
   width: 32px;
   height: 32px;
-  margin-left: 12px;
   flex-shrink: 0;
   background: var(--clr-surface);
   border: 1px solid var(--clr-border);
@@ -1136,6 +1253,8 @@ a:hover {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
   padding: var(--sp-3) var(--sp-4) var(--sp-4);
 }
 .theme-custom-slot:empty {
@@ -1310,7 +1429,6 @@ a:hover {
   align-items: center;
   gap: 10px;
   flex: 0 0 auto;
-  padding-right: 12px;
 }
 .site-title:hover {
   text-decoration: none;
@@ -1367,11 +1485,11 @@ a:hover {
   white-space: nowrap;
 }
 .header-search-anchor {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: clamp(280px, 42vw, 620px);
-  pointer-events: none;
+  flex: 1 1 240px;
+  max-width: 560px;
+  min-width: 0;
+  margin: 0 auto;
+  position: relative;
   transition:
     opacity 0.25s ease,
     visibility 0.25s ease;
@@ -1384,6 +1502,7 @@ a:hover {
 .header-search-anchor.header-search--fade.is-scrolled-in {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 .search-bar {
   display: flex;
@@ -1439,11 +1558,11 @@ a:hover {
   font-style: italic;
 }
 .header-nav {
-  flex: 1;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 24px;
+  gap: 20px;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--fs-base);
@@ -1515,6 +1634,8 @@ a:hover {
   max-height: clamp(320px, 75vh, 540px);
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
   pointer-events: all;
   padding: 6px 0 0 0;
 }
@@ -1652,7 +1773,7 @@ a:hover {
 
 .search-badge {
   font-family: var(--font-display);
-  font-size: 9px;
+  font-size: var(--fs-3xs);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1781,12 +1902,23 @@ a.sidebar-heading:hover {
 }
 .sidebar-close {
   display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   float: right;
-  padding: 4px;
+  margin: -6px -6px 0 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
   color: var(--clr-muted);
+}
+.sidebar-close:hover {
+  color: var(--clr-brand);
+  border-color: var(--clr-border);
 }
 
 /* ── Page title ─────────────────────────────────────────── */
@@ -1824,7 +1956,7 @@ h6 {
   border-top: 1px solid var(--clr-border);
   margin-top: 10px;
   margin-bottom: 14px;
-  width: 360px;
+  width: 100%;
 }
 .talent-page-meta {
   display: flex;
@@ -1983,6 +2115,8 @@ h6 {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
 }
 .ref-card-title {
   font-family: var(--font-display);
@@ -2234,13 +2368,6 @@ h6 {
   background: color-mix(in srgb, var(--clr-might) 8%, transparent);
 }
 
-.ref-card.might .si,
-.ref-card.guile .si {
-  filter: saturate(1.25) contrast(1.15) brightness(1.1)
-    drop-shadow(0px 1.5px 2px rgba(0, 0, 0, 0.4))
-    drop-shadow(0px 0px 2px rgba(255, 255, 255, 0.3));
-}
-
 .guile-list a:hover {
   background: color-mix(in srgb, var(--clr-guile) 8%, transparent);
 }
@@ -2471,22 +2598,6 @@ h6 {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-/* ── Sphere button styling ──────────────────────────────── */
-.sphere-badge-grid {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-@media (max-width: 900px) {
-  .sphere-badge-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-@media (max-width: 600px) {
-  .sphere-badge-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .page-title-icon {
@@ -3041,9 +3152,9 @@ a.talent-tag:hover {
   font-size: var(--fs-3xs);
   font-weight: 600;
   border-radius: 12px;
-  background: var(--clr-champ);
+  background: var(--clr-cta);
   color: var(--clr-bg);
-  border: 0.5px solid var(--clr-champ);
+  border: 0.5px solid var(--clr-cta);
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
@@ -3360,9 +3471,6 @@ a.talent-tag:hover {
 }
 
 /* ── System Index Pages Layout ───────────────────────────── */
-.page-title-rule {
-  width: 100%;
-}
 .page-subtitle {
   font-family: var(--font-body);
   font-size: var(--fs-md);
@@ -3448,12 +3556,9 @@ a.talent-tag:hover {
 }
 .sphere-badge-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--clr-border);
-  border-left: 1px solid var(--clr-border);
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  gap: var(--sp-2);
   margin-bottom: 1rem;
-  background: var(--clr-bg);
 }
 .other-badge-grid {
   margin-top: 6px;
@@ -3464,16 +3569,21 @@ a.talent-tag:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 2px;
-  border-right: 1px solid var(--clr-border);
-  border-bottom: 1px solid var(--clr-border);
+  padding: var(--sp-2) var(--sp-1);
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
   aspect-ratio: 1 / 1.1;
   text-align: center;
   position: relative;
   z-index: 1;
-  align-self: start;
+  align-self: stretch;
   min-width: 0;
 }
 /* Preference filters hide flex/grid cards via hidden and data-pref-hidden. */
@@ -3487,8 +3597,12 @@ a.talent-tag:hover {
 .sphere-badge:hover {
   z-index: 2;
   background: var(--clr-surface);
-  box-shadow: inset 0 0 0 2px var(--clr-ns);
-  transform: scale(1.02);
+  border-color: var(--clr-ns);
+  box-shadow:
+    inset 0 0 0 1px var(--clr-ns),
+    var(--shadow-raised);
+  transform: translateY(-1px);
+  text-decoration: none;
 }
 .sphere-badge-tag {
   position: absolute;
@@ -3496,10 +3610,10 @@ a.talent-tag:hover {
   right: 4px;
   background: var(--clr-brand);
   color: var(--clr-bg);
-  font-size: 8px;
+  font-size: var(--fs-3xs);
   font-family: var(--font-display);
   font-weight: 700;
-  padding: 2px 4px;
+  padding: 2px 5px;
   border-radius: 4px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -3529,10 +3643,10 @@ a.talent-tag:hover {
 }
 .sphere-badge-name {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: var(--fs-3xs);
   font-weight: 700;
   color: var(--clr-ns);
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: 0.01em;
   width: 100%;
   padding: 0 4px;
@@ -3979,7 +4093,10 @@ a.article-edition-pill:hover {
 
 /* ── Note boxes ──────────────────────────────────────────── */
 .article-content blockquote,
-.article-content .wiki-note {
+.entry-description blockquote,
+.talent-body blockquote,
+.article-content .wiki-note,
+.entry-description .wiki-note {
   background: color-mix(in srgb, var(--clr-active) 8%, transparent);
   border-left: 3px solid var(--clr-active);
   border-radius: 0 4px 4px 0;
@@ -3990,20 +4107,32 @@ a.article-edition-pill:hover {
 }
 
 .article-content blockquote > :first-child,
-.article-content .wiki-note > :first-child {
+.entry-description blockquote > :first-child,
+.talent-body blockquote > :first-child,
+.article-content .wiki-note > :first-child,
+.entry-description .wiki-note > :first-child {
   margin-top: 0;
 }
 
 .article-content blockquote > :last-child,
-.article-content .wiki-note p:last-child {
+.entry-description blockquote > :last-child,
+.talent-body blockquote > :last-child,
+.article-content .wiki-note p:last-child,
+.entry-description .wiki-note p:last-child {
   margin-bottom: 0;
 }
 
+.entry-description blockquote :is(h1, h2, h3, h4):not([class]),
+.talent-body blockquote :is(h1, h2, h3, h4):not([class]),
 .article-content .content-body blockquote :is(h1, h2, h3, h4):not([class]) {
   border-bottom: 0;
   padding-bottom: 0;
   margin-top: 0;
 }
+.entry-description
+  blockquote
+  :is(h1, h2, h3, h4):not([class]):not(:first-child),
+.talent-body blockquote :is(h1, h2, h3, h4):not([class]):not(:first-child),
 .article-content
   .content-body
   blockquote
@@ -4031,6 +4160,7 @@ a.article-edition-pill:hover {
 }
 .sphere-right-rail {
   width: 100%;
+  padding-inline-end: var(--sp-1);
   scrollbar-width: thin;
   scrollbar-color: var(--clr-border) transparent;
 }
@@ -4722,9 +4852,13 @@ details.entry-card--collapsible[open] .entry-card-preview {
   }
 }
 
-/* ── FOUC guard for TomSelect enhanced select elements ────── */
+/* ── FOUC guard & scrollbars for TomSelect enhanced select elements ────── */
 select.ts-hidden-select {
   display: none;
+}
+.ts-dropdown-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
 }
 
 /* ── Relocated responsive overrides ───────────────────────── */
@@ -4735,10 +4869,12 @@ select.ts-hidden-select {
   .hamburger {
     display: flex;
     align-items: center;
-    margin-right: var(--sp-3);
+  }
+  .header-nav {
+    display: none;
   }
   .sidebar-close {
-    display: block;
+    display: inline-flex;
   }
   .ref-grid,
   .resources-row {
@@ -4793,9 +4929,6 @@ select.ts-hidden-select {
 @media (max-width: 768px) {
   .site-header {
     padding: 0 var(--sp-3);
-  }
-  .header-nav {
-    display: none;
   }
   .header-search-link {
     display: inline-flex;
@@ -5035,12 +5168,11 @@ select.ts-hidden-select {
 /* The mobile search link leaves too little header room on the narrowest
    phones, so the title gives some back. */
 @media (max-width: 360px) {
-  .hamburger {
-    margin-right: var(--sp-1);
+  .site-header {
+    gap: var(--sp-2);
   }
   .site-title {
     gap: var(--sp-2);
-    padding-right: 0;
   }
   .site-title .name {
     font-size: 1rem;

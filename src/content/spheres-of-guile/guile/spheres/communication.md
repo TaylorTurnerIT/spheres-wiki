@@ -2,6 +2,7 @@
 id: "communication"
 name: "Communication"
 icon: "communication"
+description: "Operatives of the Communication sphere are skilled at clear speech, clever wordplay, persuasive rhetoric, and overcoming language barriers."
 tags: []
 sectionDefinitions:
   - label: "Talents"

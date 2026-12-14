@@ -351,7 +351,8 @@ function ensureLetterGroup(
   // A price order shows only the flat group. Rows that arrive in a new letter
   // group must not show below it before `applySort` moves them.
   group.hidden = isPriceSort(ctx.els.sort.value);
-  return table.appendChild(group);
+  const hash = letter !== "#" ? letterGroup(ctx, "#") : null;
+  return hash ? table.insertBefore(group, hash) : table.appendChild(group);
 }
 
 /** The server renders this group; create it for tables that lack one. */

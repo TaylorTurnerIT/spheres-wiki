@@ -2,6 +2,7 @@
 id: "fencing"
 name: "Fencing"
 icon: "fencing"
+description: "Fencers use nimble footwork and expert feints to open up targets before landing fatal blows."
 tags: []
 sectionDefinitions:
   - label: "Talents"

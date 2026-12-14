@@ -2,6 +2,7 @@
 id: "boxing"
 name: "Boxing"
 icon: "boxing"
+description: "Boxers specialize in unarmed combat with their fists, using punches and counterattacks to batter foes."
 tags: []
 sectionDefinitions:
   - label: "Talents"

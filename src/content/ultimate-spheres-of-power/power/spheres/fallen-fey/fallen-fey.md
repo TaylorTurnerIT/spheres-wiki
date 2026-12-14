@@ -2,6 +2,7 @@
 id: "fallen-fey"
 name: "Fallen Fey"
 icon: fallen-fey
+description: "You link yourself to the fey, shifting your creature type to fey and invoking fey-blessings."
 tags: []
 sectionDefinitions:
   - label: "Talents"

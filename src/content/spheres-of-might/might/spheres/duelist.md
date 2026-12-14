@@ -2,6 +2,7 @@
 id: "duelist"
 name: "Duelist"
 icon: "duelist"
+description: "Training in the Duelist sphere teaches techniques for single combat, disarming foes, and inflicting bleeding wounds."
 tags: []
 sectionDefinitions:
   - label: "Talents"

@@ -39,7 +39,7 @@ const { sphereMap, classMap, articleMap, bookMetaMap } = await resolveEntries();
 const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 const EXCLUDED = new Set([...CORE_BOOK_SLUGS, 'unknown-source']);
 
-const latestBooks = latestReleases(allBooks, 2, EXCLUDED);
+const latestBooks = latestReleases(allBooks, 2, EXCLUDED, { preferCover: true });
 
 const coreBooks = coreBooksOf(bookMetaMap);
 
@@ -104,6 +104,7 @@ const wikiSubtitle = latestChange
           aria-expanded="false"
           aria-haspopup="listbox"
           autocomplete="off"
+          enterkeyhint="search"
         />
       </div>
       <div id="hero-search-results" class="search-results-dropdown hero-results-dropdown" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
@@ -268,10 +269,8 @@ const wikiSubtitle = latestChange
 
   .hero-search-bar:focus-within {
     border-color: var(--clr-brand);
-    box-shadow:
-      0 0 0 2px var(--clr-brand),
-      0 4px 20px rgba(153, 0, 0, 0.12);
-    background: color-mix(in srgb, var(--clr-bg) 90%, #fff);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--clr-brand) 15%, transparent);
+    background: var(--clr-surface);
   }
 
   .hero-search-icon-btn {
@@ -311,6 +310,11 @@ const wikiSubtitle = latestChange
     font-family: var(--font-body);
     font-size: 1.05rem;
     color: var(--clr-text);
+  }
+
+  #hero-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   .hero-search-bar input::placeholder {

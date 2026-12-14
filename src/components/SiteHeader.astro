@@ -159,6 +159,7 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
           aria-haspopup="listbox"
           autocomplete="off"
           spellcheck="false"
+          enterkeyhint="search"
         />
       </div>
       <div id="search-results" class="search-results-dropdown" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
