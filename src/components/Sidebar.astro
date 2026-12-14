@@ -6,10 +6,6 @@ import { Image } from 'astro:assets';
 import ddsLogo from '@/assets/publisher-logos/drop-dead-studios.webp';
 import drsLogo from '@/assets/publisher-logos/diamond-recreational-studios.webp';
 
-const spherecasterGuide = SYSTEMS.power.guides.find(
-  (guide) => guide.href === '/power/how-to-build-spherecaster/',
-);
-const spherecasterLinks = spherecasterGuide ? editionLinks(spherecasterGuide) : [];
 const DDS_DISCORD_DESC =
   "Official DDS server — rules questions, announcements, community discussion";
 const DRS_DISCORD_DESC =
@@ -27,7 +23,7 @@ const DRS_DISCORD_DESC =
       <h2 class="sidebar-heading nav">Join Discord</h2>
       <div class="publisher-buttons" style="margin-top: 0;">
         <a
-          href={url("/contact/")}
+          href={url("/contact/#dds-discord")}
           class="pub-btn"
           data-astro-prefetch="hover"
           data-tooltip={DDS_DISCORD_DESC}
@@ -39,7 +35,7 @@ const DRS_DISCORD_DESC =
           </div>
         </a>
         <a
-          href={url("/contact/")}
+          href={url("/contact/#drs-discord")}
           class="pub-btn"
           data-astro-prefetch="hover"
           data-tooltip={DRS_DISCORD_DESC}
@@ -78,7 +74,9 @@ const DRS_DISCORD_DESC =
         <a href={url("/about/")} data-astro-prefetch="hover" class="nav">About</a>
         <a href={url("/pages/")} data-astro-prefetch="hover" class="nav">All Pages</a>
         <a href={url("/prestige-classes/")} data-astro-prefetch="hover" class="nav">Prestige Classes</a>
+        <a href={url("/community-resources/")} data-astro-prefetch="hover" class="nav">Community Resources</a>
         <a href={url("/legal/")} data-astro-prefetch="hover" class="nav">Legal &amp; OGL</a>
+        <a href={url("/privacy/")} data-astro-prefetch="hover" class="nav">Privacy</a>
         <a href={url("/recent-changes/")} data-astro-prefetch="hover" class="nav">Recent Changes</a>
         <a href={url("/contact/")} data-astro-prefetch="hover" class="nav">Contact</a>
       </div>
@@ -104,18 +102,6 @@ const DRS_DISCORD_DESC =
         </div>
       </>
     ))}
-
-    <hr class="sidebar-divider" />
-
-    <div class="sidebar-section">
-      <div class="sidebar-heading nav">Quick Links</div>
-      <div class="sidebar-links">
-        {spherecasterLinks.map((link) => (
-          <a href={url(link.href)} data-astro-prefetch="hover" data-provenance={link.provenance}>How to Build a Spherecaster</a>
-        ))}
-        <a href={url("/community-resources/")} data-astro-prefetch="hover">Community Resources</a>
-      </div>
-    </div>
   </div>
 </aside>
 

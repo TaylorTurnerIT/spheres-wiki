@@ -1,5 +1,6 @@
 ---
 import SphereIcon from "@/components/SphereIcon.astro";
+import { systemCssKey } from "@/lib/systems";
 import { url } from "@/lib/url";
 
 interface Props {
@@ -18,7 +19,7 @@ const prefSystem = provenance ? system : undefined;
 ---
 <a
   href={linkUrl}
-  class={`sphere-badge ${system}`}
+  class={`sphere-badge ${systemCssKey(system)}`}
   data-astro-prefetch="hover"
   data-pref-system={prefSystem}
   data-pref-provenance={provenance}
