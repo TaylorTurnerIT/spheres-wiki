@@ -5,14 +5,15 @@
  * and example-build pages into `{book}/{system}/articles/{id}.md` entries,
  * splitting mixed-edition tabs cleanly without merging editions.
  */
-import { resolveEditionField, resolveTabBook } from "../core/edition.mjs";
-import { loadBookLexicon } from "../core/lexicon.mjs";
 import {
-  buildRepoLinkResolver,
+  prepareParserInput,
+  resolveEditionField,
+  resolveTabBook,
+} from "../core/edition.mjs";
+import {
   convertWikidotToMarkdown,
   extractEditionTabs,
   normalizeQuotes,
-  parseArchiveHeader,
   slugifyId,
   stripWikidotColor,
 } from "../core/markup.mjs";
@@ -121,22 +122,10 @@ function parseTabbedArticle(
 /**
  * Parse an article-class archive page into one or more planned Markdown files.
  */
-export function parseArticlePage({
-  slug,
-  rawText,
-  classification,
-  lexicon,
-  contentDir,
-  linkResolver,
-} = {}) {
-  const cleanSlug = String(slug ?? "")
-    .replace(/\.txt$/i, "")
-    .toLowerCase();
-  const activeLexicon = lexicon ?? loadBookLexicon(contentDir);
-  const activeResolver =
-    linkResolver ?? (contentDir ? buildRepoLinkResolver(contentDir) : null);
-
-  const header = parseArchiveHeader(rawText);
+export function parseArticlePage(input = {}) {
+  const { cleanSlug, activeLexicon, activeResolver, header } =
+    prepareParserInput(input);
+  const { classification } = input;
   const id = slugifyId(cleanSlug.replace(/^old-/, ""));
   const name = cleanArticleTitle(header.title, cleanSlug);
   const defaultBook = classification?.defaultBook ?? "spheres-of-power-wiki";
