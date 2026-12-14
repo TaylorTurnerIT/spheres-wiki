@@ -1,8 +1,10 @@
 import { SYSTEMS } from "@/config/site";
 import {
-  type ContentProvenance,
-  classifyEntryProvenance,
-} from "@/lib/contentPreferences";
+  type BrowseOption,
+  type BrowseRow,
+  browseCategoryOptions,
+} from "@/lib/browseRow";
+import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import {
   type EditionScope,
   supersededByPolishedChecker,
@@ -16,68 +18,96 @@ import {
   getMagicItemUrl,
 } from "@/lib/magicItemCategories";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
-import { buildSystemIdIndex, resolveSystem, systemIdKey } from "@/lib/systems";
+import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { TagEntry } from "@/lib/types";
+import type { ResolvedMaps, TagEntry } from "@/lib/types";
+import { url } from "@/lib/url";
 
-export type TagDetailRow = {
-  id: string;
-  name: string;
-  system: string;
-  href: string;
-  sphereId?: string;
-  entryType: "talent" | "feat" | "magic-item" | "sphere" | "class" | "drawback";
-  sphereName: string;
-  sourceBook: string;
-  provenance: ContentProvenance;
-  tags: string[];
-  tier?: string;
-  /** Ordered badge ids for the row, excluding the browsed tag itself
-      (re-showing it on its own detail page is pure redundancy). */
-  badges: string[];
-};
+type TagDetailEntryType =
+  | "talent"
+  | "feat"
+  | "magic-item"
+  | "sphere"
+  | "class"
+  | "drawback";
 
-/** Rows rendered into the static HTML; the tail is served by
-    tags/[tag]/data.json and rendered client-side (lib/tagDetailClient). */
-export const TAG_DETAIL_SSR_CAP = 300;
-
-export type TagDetailGroup = {
-  systemLabel: string;
-  entries: TagDetailRow[];
-};
-
-export type TagDetail = {
+export interface TagDetail {
   tag: TagEntry;
-  groups: TagDetailGroup[];
+  rows: BrowseRow[];
   collEntry: any;
   bookTitle: string;
-  /** tag id -> label, for rendering badge rows without the full tagMap */
-  tagLabels: Record<string, string>;
-};
+}
 
-type Maps = Awaited<ReturnType<typeof resolveEntries>>;
+export type TagDetailMaps = Pick<
+  ResolvedMaps,
+  | "talentMap"
+  | "featMap"
+  | "magicItemMap"
+  | "sphereMap"
+  | "classMap"
+  | "drawbackMap"
+  | "bookMetaMap"
+  | "tagMap"
+>;
 
-const FALLBACK_SPHERE_LABEL: Record<TagDetailRow["entryType"], string> = {
-  talent: "talent",
+export { browseSystemOptions as tagDetailSystemOptions } from "@/lib/browseRow";
+
+const FALLBACK_SPHERE_LABEL: Record<TagDetailEntryType, string> = {
+  talent: "Talent",
   feat: "General",
   "magic-item": "Magic Item",
-  sphere: "sphere",
+  sphere: "Sphere",
   class: "Class",
   drawback: "Casting Traditions",
 };
 
-type SupersededCheckers = Record<
-  TagDetailRow["entryType"],
-  (entry: any) => boolean
->;
+const ENTRY_TYPE_LABELS: Record<TagDetailEntryType, string> = {
+  talent: "Talent",
+  feat: "Feat",
+  "magic-item": "Magic Item",
+  sphere: "Sphere",
+  class: "Class",
+  drawback: "Drawback",
+};
+
+const ENTRY_TYPE_PRIORITY: Record<string, number> = {
+  sphere: 0,
+  talent: 1,
+  feat: 2,
+  "magic-item": 3,
+  class: 4,
+  drawback: 5,
+};
+
+type SupersededCheckers = Record<TagDetailEntryType, (entry: any) => boolean>;
+
+interface EntrySourceSpec {
+  entries: Iterable<[string, any]>;
+  entryType: TagDetailEntryType;
+  href: (entry: any) => string;
+  sphereOf: (entry: any) => string | undefined;
+  labelOf?: (entry: any) => string;
+}
+
+interface PreparedTagTarget {
+  baseRow: Omit<BrowseRow, "tags">;
+  allBadges: string[];
+}
 
 /** One Polished-supersession checker per entry type; build once per walk. */
-function buildSupersededCheckers(maps: Maps): SupersededCheckers {
-  const { talentMap, featMap, magicItemMap, sphereMap, classMap, drawbackMap } =
-    maps;
+function buildSupersededCheckers(maps: TagDetailMaps): SupersededCheckers {
+  const {
+    talentMap,
+    featMap,
+    magicItemMap,
+    sphereMap,
+    classMap,
+    drawbackMap,
+    bookMetaMap,
+  } = maps;
   const sphereIds = supersededSphereIdsByPolished(
     sphereMap.values(),
-    maps.bookMetaMap,
+    bookMetaMap,
   );
   const checker = (
     entries: Map<string, any>,
@@ -86,12 +116,11 @@ function buildSupersededCheckers(maps: Maps): SupersededCheckers {
   ) =>
     supersededByPolishedChecker(
       entries.values(),
-      maps.bookMetaMap,
+      bookMetaMap,
       scopeOf,
       cascade,
     );
   return {
-    // Talents pair within their sphere.
     talent: checker(talentMap, TALENT_SCOPE, sphereIds),
     feat: checker(featMap, undefined, sphereIds),
     "magic-item": checker(magicItemMap),
@@ -101,154 +130,193 @@ function buildSupersededCheckers(maps: Maps): SupersededCheckers {
   };
 }
 
-// fallow-ignore-next-line complexity
-function rowsFor(
-  tagId: string,
-  system: string,
-  maps: Maps,
-  sphereIndex: Map<string, any>,
-  superseded: SupersededCheckers,
-): TagDetailRow[] {
-  const {
-    talentMap,
-    featMap,
-    magicItemMap,
-    sphereMap,
-    classMap,
-    drawbackMap,
-    bookMetaMap,
-    tagMap,
-  } = maps;
-  const rows: TagDetailRow[] = [];
-
-  const badges = (entry: any) =>
-    buildOrderedTagIds(entry, bookMetaMap, tagMap, { showHidden: true });
-  const has = (entry: any) => badges(entry).includes(tagId);
-
-  const sources: {
-    entries: Iterable<[string, any]>;
-    entryType: TagDetailRow["entryType"];
-    href: (entry: any) => string;
-    sphereOf: (entry: any) => string | undefined;
-    /** Replaces the fallback label of entries that have no sphere. */
-    labelOf?: (entry: any) => string;
-  }[] = [
+function entrySources(maps: TagDetailMaps): EntrySourceSpec[] {
+  return [
     {
-      entries: talentMap,
+      entries: maps.talentMap,
       entryType: "talent",
-      href: (t) => `/${system}/${t.sphere}/${t.id}/`,
+      href: (t) => `/${t.system}/${t.sphere}/${t.id}/`,
       sphereOf: (t) => t.sphere,
     },
     {
-      entries: featMap,
+      entries: maps.featMap,
       entryType: "feat",
-      href: (f) => getFeatUrl(f, tagMap),
+      href: (f) => getFeatUrl(f, maps.tagMap),
       sphereOf: (f) => f.sphere,
     },
     {
-      entries: magicItemMap,
+      entries: maps.magicItemMap,
       entryType: "magic-item",
       href: (m) => getMagicItemUrl(m),
       sphereOf: () => undefined,
       labelOf: (m) => getMagicItemCategoryLabel(m.category),
     },
     {
-      entries: sphereMap,
+      entries: maps.sphereMap,
       entryType: "sphere",
-      href: (sp) => `/${system}/${sp.id}/`,
+      href: (sp) => `/${sp.system}/${sp.id}/`,
       sphereOf: (sp) => sp.id,
     },
     {
-      entries: classMap,
+      entries: maps.classMap,
       entryType: "class",
-      href: (c) => `/${system}/classes/${c.id}/`,
+      href: (c) => `/${c.system}/classes/${c.id}/`,
       sphereOf: () => undefined,
     },
     {
-      entries: drawbackMap,
+      entries: maps.drawbackMap,
       entryType: "drawback",
-      href: (d) => `/${system}/casting-traditions/#${d.id}`,
+      href: (d) => `/${d.system}/casting-traditions/#${d.id}`,
       sphereOf: (d) => d.sphere ?? d.spheres?.[0],
     },
   ];
-
-  for (const { entries, entryType, href, sphereOf, labelOf } of sources) {
-    const isSuperseded = superseded[entryType];
-    for (const [, entry] of entries) {
-      if (entry.system !== system || !has(entry)) continue;
-      const sphereId = sphereOf(entry);
-      const sphere = sphereIndex.get(systemIdKey(system, sphereId ?? ""));
-      rows.push({
-        id: entry.id,
-        name: entry.name,
-        system,
-        href: href(entry),
-        sphereId,
-        entryType,
-        sphereName:
-          sphere?.name ??
-          sphereId ??
-          labelOf?.(entry) ??
-          FALLBACK_SPHERE_LABEL[entryType],
-        sourceBook: entry.sourceBook,
-        provenance: classifyEntryProvenance(
-          bookMetaMap.get(entry.sourceBook),
-          entry.edition,
-          entry.system,
-          { supersededByPolished: isSuperseded(entry) },
-        ),
-        tags: entry.tags,
-        tier: entry.tier,
-        badges: badges(entry).filter((id) => id !== tagId),
-      });
-    }
-  }
-
-  rows.sort((a, b) => a.name.localeCompare(b.name));
-  return rows;
 }
 
-let cache: Map<string, TagDetail> | null = null;
+function resolveSphereLabel(
+  entry: any,
+  spec: EntrySourceSpec,
+  sphereIndex: Map<string, any>,
+): { sphereId: string | undefined; sphereName: string } {
+  const sphereId = spec.sphereOf(entry) || undefined;
+  const sphere = sphereId
+    ? sphereIndex.get(systemIdKey(entry.system, sphereId))
+    : undefined;
+  const sphereName =
+    sphere?.name ||
+    sphereId ||
+    spec.labelOf?.(entry) ||
+    FALLBACK_SPHERE_LABEL[spec.entryType];
+  return { sphereId, sphereName };
+}
 
-/**
- * Tag → grouped entry rows for the tag detail pages. Shared by the
- * tags/[tag] page (server-rendered head) and the tags/[tag]/data.json
- * endpoint (client-rendered tail). Memoized — the walk is O(tags × entries).
- */
-// fallow-ignore-next-line complexity
-export async function buildTagDetails(): Promise<Map<string, TagDetail>> {
-  if (cache) return cache;
-  const maps = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+function prepareTarget(
+  entry: any,
+  spec: EntrySourceSpec,
+  maps: TagDetailMaps,
+  sphereIndex: Map<string, any>,
+  isSuperseded: (entry: any) => boolean,
+): PreparedTagTarget {
+  const { bookMetaMap, tagMap } = maps;
+  const { sphereId, sphereName } = resolveSphereLabel(entry, spec, sphereIndex);
+  const bookTitle =
+    bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook;
+  const typeLabel = ENTRY_TYPE_LABELS[spec.entryType];
+  const href = url(spec.href(entry));
+  const allBadges = buildOrderedTagIds(entry, bookMetaMap, tagMap, {
+    showHidden: true,
+  });
+
+  return {
+    allBadges,
+    baseRow: {
+      key: href,
+      id: entry.id,
+      name: entry.name,
+      system: entry.system,
+      cssKey: systemCssKey(entry.system),
+      category: spec.entryType,
+      categoryLabel: typeLabel,
+      sphere: sphereId,
+      sphereLabel: sphereName,
+      sourceBook: entry.sourceBook,
+      sourceBookTitle: bookTitle,
+      provenance: classifyEntryProvenance(
+        bookMetaMap.get(entry.sourceBook),
+        entry.edition,
+        entry.system,
+        { supersededByPolished: isSuperseded(entry) },
+      ),
+      metaBadges: [typeLabel],
+      detail: sphereName,
+      summary: bookTitle,
+      href,
+    },
+  };
+}
+
+function indexEntriesByTag(
+  maps: TagDetailMaps,
+): Map<string, PreparedTagTarget[]> {
   const sphereIndex = buildSystemIdIndex(maps.sphereMap.values());
-  const tagLabels = Object.fromEntries(
-    [...maps.tagMap.values()].map((t) => [t.id, t.label || t.id]),
-  );
-
   const superseded = buildSupersededCheckers(maps);
+  const byTag = new Map<string, PreparedTagTarget[]>();
+  for (const [id] of maps.tagMap) {
+    byTag.set(id, []);
+  }
 
-  cache = new Map();
-  for (const [, tag] of maps.tagMap) {
-    const groups: TagDetailGroup[] = [];
-    for (const system of Object.keys(SYSTEMS)) {
-      const entries = rowsFor(tag.id, system, maps, sphereIndex, superseded);
-      if (entries.length > 0) {
-        groups.push({
-          systemLabel: resolveSystem(system)?.label ?? system,
-          entries,
-        });
+  for (const spec of entrySources(maps)) {
+    const isSuperseded = superseded[spec.entryType];
+    for (const [, entry] of spec.entries) {
+      if (!SYSTEMS[entry.system]) continue;
+      const target = prepareTarget(
+        entry,
+        spec,
+        maps,
+        sphereIndex,
+        isSuperseded,
+      );
+      for (const tagId of new Set(target.allBadges)) {
+        byTag.get(tagId)?.push(target);
       }
     }
-    cache.set(tag.id, {
+  }
+  return byTag;
+}
+
+function rowsForTag(tagId: string, targets: PreparedTagTarget[]): BrowseRow[] {
+  return targets
+    .map((target) => ({
+      ...target.baseRow,
+      // Exclude the browsed tag itself (re-showing it on its own page is noise).
+      tags: target.allBadges.filter((id) => id !== tagId),
+    }))
+    .sort(
+      (a, b) =>
+        a.name.localeCompare(b.name) ||
+        a.id.localeCompare(b.id) ||
+        a.system.localeCompare(b.system),
+    );
+}
+
+/** Distinct entry-type options for a tag detail catalog, in canonical order. */
+export function tagDetailTypeOptions(
+  rows: ReadonlyArray<Pick<BrowseRow, "category" | "categoryLabel">>,
+): BrowseOption[] {
+  return browseCategoryOptions(rows, (type) => ENTRY_TYPE_PRIORITY[type] ?? 99);
+}
+
+/** Pure builder for tag detail pages and tests. */
+export function buildTagDetailsFromMaps(
+  maps: TagDetailMaps,
+  allCollEntries: Map<string, any>,
+): Map<string, TagDetail> {
+  const byTag = indexEntriesByTag(maps);
+  const details = new Map<string, TagDetail>();
+  for (const [, tag] of maps.tagMap) {
+    const targets = byTag.get(tag.id) ?? [];
+    details.set(tag.id, {
       tag,
-      groups,
+      rows: rowsForTag(tag.id, targets),
       collEntry: allCollEntries.get(contentEntryKey("tag", undefined, tag.id)),
       bookTitle:
         tag.sourceBook === "__built-in__"
           ? "Built-in"
           : (maps.bookMetaMap.get(tag.sourceBook)?.title ?? tag.sourceBook),
-      tagLabels,
     });
   }
+  return details;
+}
+
+let cache: Map<string, TagDetail> | null = null;
+
+/**
+ * Tag -> unified BrowseRow[] detail pages and tail endpoints. Memoized once per
+ * build so [tag].astro and [tag]/data.json.ts share the single index walk.
+ */
+export async function buildTagDetails(): Promise<Map<string, TagDetail>> {
+  if (cache) return cache;
+  const maps = await resolveEntries();
+  const allCollEntries = await getCollEntriesMap();
+  cache = buildTagDetailsFromMaps(maps, allCollEntries);
   return cache;
 }

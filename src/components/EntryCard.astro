@@ -141,6 +141,18 @@ const preview = collapsible ? summary : undefined;
       {preview && <span class="entry-card-preview" data-pagefind-ignore>{preview}</span>}
     </div>
     {summarySource && <span class="talent-source">{summarySource}</span>}
+    {collapsible && href && (
+      <a
+        href={href}
+        class="entry-header-detail-link"
+        data-astro-prefetch="hover"
+        aria-label={`Open full page for ${name}`}
+        title="Full page"
+      >
+        <span class="entry-header-detail-label">Full page</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    )}
     {collapsible && <span class="entry-chevron" aria-hidden="true"></span>}
   </HeaderTag>
 
@@ -263,6 +275,51 @@ const preview = collapsible ? summary : undefined;
       min-height: 44px;
       padding: 6px 0;
     }
+
+    :global(.entry-card--collapsible > summary.entry-card-summary:has(.entry-header-detail-link)) {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+
+    .entry-header-detail-link {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      min-height: 36px;
+      padding: 6px 8px;
+    }
+
+    :global(.entry-card--collapsible > summary.entry-card-summary:has(.entry-header-detail-link) .entry-chevron) {
+      grid-column: 3;
+    }
+  }
+
+  .entry-header-detail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--clr-muted);
+    text-decoration: none;
+    padding: 3px 7px;
+    border: 1px solid var(--clr-border);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--clr-surface) 75%, transparent);
+    white-space: nowrap;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .entry-header-detail-link:hover,
+  .entry-header-detail-link:focus-visible {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-surface));
+    text-decoration: none;
   }
 
   :global(.entry-action-icon) {

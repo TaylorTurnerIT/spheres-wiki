@@ -735,8 +735,8 @@ function mountSphereFixture(): void {
           <option value="ultimate-spheres-of-power">Ultimate Spheres of Power</option>
           <option value="alienists-handbook">The Alienist's Handbook</option>
         </select>
-        <span id="sphere-filter-status" class="sr-only"></span>
-        <div id="sphere-filter-active-bar" hidden>
+        <div id="sphere-filter-active-bar" class="sphere-wb-status-bar" hidden>
+          <span id="sphere-filter-status" class="sphere-wb-status-text" aria-live="polite"></span>
           <button id="sphere-filter-reset" type="button">Reset filters</button>
         </div>
       </section>
@@ -1418,6 +1418,37 @@ describe("spherePageClient interactions", () => {
       "utf8",
     );
     expect(globalCssSrc).not.toMatch(/max-width:\s*\d+ch\b/);
+  });
+
+  it("renders visible #sphere-filter-status inside #sphere-filter-active-bar and fixes missing-marker base TOC", () => {
+    const workbenchSrc = readFileSync(
+      path.resolve(process.cwd(), "src/components/SphereWorkbench.astro"),
+      "utf8",
+    );
+    expect(workbenchSrc).toMatch(
+      /id="sphere-filter-active-bar"[\s\S]*id="sphere-filter-status"[\s\S]*<\/div>/,
+    );
+    expect(workbenchSrc).not.toContain(
+      'id="sphere-filter-status" class="sr-only"',
+    );
+    expect(workbenchSrc).toContain("justify-content: space-between;");
+
+    const spherePageSrc = readFileSync(
+      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+      "utf8",
+    );
+    expect(spherePageSrc).toContain("Jump to Talents &amp; Feats");
+    expect(spherePageSrc).toContain(
+      "overviewItems.push(buildBaseAbilityItem(t))",
+    );
+    expect(spherePageSrc).toContain("overviewSub");
+
+    const entryCardSrc = readFileSync(
+      path.resolve(process.cwd(), "src/components/EntryCard.astro"),
+      "utf8",
+    );
+    expect(entryCardSrc).toContain("entry-header-detail-link");
+    expect(entryCardSrc).toContain("Full page");
   });
 });
 

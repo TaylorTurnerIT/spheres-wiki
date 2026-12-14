@@ -10,7 +10,12 @@ import type { TocItem, TocGroup } from '@/components/TableOfContents.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildSections } from '@/lib/categorize';
 import type { SectionResult } from '@/lib/categorize';
-import { splitBodyOnMarkers, renderMarkdownFragment, findBaseAbilityByMarker } from '@/lib/renderBody';
+import {
+  splitBodyOnMarkers,
+  renderMarkdownFragment,
+  findBaseAbilityByMarker,
+  type FragmentHeading,
+} from '@/lib/renderBody';
 import { buildOrderedTagIds } from '@/lib/tags';
 import EntryCard from '@/components/EntryCard.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
@@ -254,6 +259,16 @@ const sphereEdition = resolveEffectivePowerEdition(
 );
 
 const rawSegments = mainCollEntry ? splitBodyOnMarkers(mainCollEntry.body) : [];
+const reservedSlugs = new Set<string>([
+  'overview',
+  'sphere-catalog',
+  'sphere-drawbacks',
+  'dual-spheres',
+  ...allTalents.map((t) => t.id),
+  ...feats.map((f) => f.id),
+  ...sections.flatMap((sec) => sec.categories.map((cat) => cat.id)),
+]);
+const segmentHeadings: FragmentHeading[][] = rawSegments.map(() => []);
 const [
   markdownHtmlList,
   talentRenderedList,
@@ -261,9 +276,13 @@ const [
   drawbackRenderedList,
 ] = await Promise.all([
   Promise.all(
-    rawSegments.map(async (seg) =>
+    rawSegments.map(async (seg, index) =>
       seg.type === 'markdown'
-        ? await renderMarkdownFragment(seg.text, { edition: sphereEdition })
+        ? await renderMarkdownFragment(seg.text, {
+            edition: sphereEdition,
+            headings: segmentHeadings[index],
+            usedSlugs: new Set(reservedSlugs),
+          })
         : '',
     ),
   ),
@@ -292,24 +311,9 @@ const talentContentMap = new Map(talentRenderedList);
 const featContentMap = new Map(featRenderedList);
 const drawbackContentMap = new Map(drawbackRenderedList);
 
-const overviewItems: RenderedOverviewItem[] = [];
-const orderedBase: typeof base = [];
-const baseSet = new Set(base.map(t => t.id));
-
-for (let i = 0; i < rawSegments.length; i += 1) {
-  const seg = rawSegments[i];
-  if (seg.type === 'markdown') {
-    overviewItems.push({ kind: 'markdown', html: markdownHtmlList[i] });
-    continue;
-  }
-  const t = findBaseAbilityByMarker(base, seg.id);
-  if (!t) continue;
-  if (baseSet.has(t.id)) {
-    orderedBase.push(t);
-    baseSet.delete(t.id);
-  }
+const buildBaseAbilityItem = (t: TalentEntry): RenderedOverviewItem => {
   const tBook = bookMetaMap.get(t.sourceBook);
-  overviewItems.push({
+  return {
     kind: 'base-ability',
     id: t.id,
     name: t.name,
@@ -326,13 +330,49 @@ for (let i = 0; i < rawSegments.length; i += 1) {
         superseded.talents.has(supersededEntryKey(t)),
       ),
     ),
-  });
+  };
+};
+
+const overviewItems: RenderedOverviewItem[] = [];
+const orderedBase: typeof base = [];
+const overviewSub: Array<{ id: string; label: string }> = [];
+const seenOverviewHeadingIds = new Set(reservedSlugs);
+const baseSet = new Set(base.map(t => t.id));
+
+for (let i = 0; i < rawSegments.length; i += 1) {
+  const seg = rawSegments[i];
+  if (seg.type === 'markdown') {
+    let html = markdownHtmlList[i];
+    for (const h of segmentHeadings[i]) {
+      let headingId = h.id;
+      if (seenOverviewHeadingIds.has(headingId)) {
+        let suffix = 2;
+        while (seenOverviewHeadingIds.has(`${h.id}-${suffix}`)) suffix += 1;
+        headingId = `${h.id}-${suffix}`;
+        html = html.replace(`id="${h.id}"`, `id="${headingId}"`);
+      }
+      seenOverviewHeadingIds.add(headingId);
+      overviewSub.push({ id: headingId, label: h.label });
+    }
+    overviewItems.push({ kind: 'markdown', html });
+    continue;
+  }
+  const t = findBaseAbilityByMarker(base, seg.id);
+  if (!t) continue;
+  if (baseSet.has(t.id)) {
+    orderedBase.push(t);
+    baseSet.delete(t.id);
+  }
+  overviewItems.push(buildBaseAbilityItem(t));
+  overviewSub.push({ id: t.id, label: t.name });
 }
 
 for (const t of base) {
-  if (baseSet.has(t.id)) {
-    orderedBase.push(t);
-  }
+  if (!baseSet.has(t.id)) continue;
+  orderedBase.push(t);
+  baseSet.delete(t.id);
+  overviewItems.push(buildBaseAbilityItem(t));
+  overviewSub.push({ id: t.id, label: t.name });
 }
 
 const rawDescription = mainCollEntry?.data?.description as string | undefined;
@@ -352,6 +392,8 @@ const { facets, entryFilterTags } = buildSphereFilterFacets(
 );
 const totalCatalogEntries = sectionTalents.length + feats.length;
 const showWorkbench = totalCatalogEntries > 0;
+const showOverviewJump =
+  showWorkbench && (mainCollEntry?.body?.length ?? 0) > 1500;
 
 const renderedSections = buildRenderedSphereSections({
   system: system!,
@@ -382,7 +424,7 @@ const renderedDrawbacks = buildRenderedSphereDrawbacks(
 const overview: TocItem = {
   id: 'overview',
   label: 'Overview',
-  sub: orderedBase.length > 0 ? orderedBase.map(t => ({ id: t.id, label: t.name })) : undefined,
+  sub: overviewSub.length > 0 ? overviewSub : undefined,
 };
 
 const groups: TocGroup[] = sections.map(sec => ({
@@ -456,10 +498,18 @@ const showGroupEyebrows = groups.length > 1;
         </header>
 
         <SphereMobileToc
-          orderedBase={orderedBase}
+          orderedBase={overviewSub.map((item) => ({ id: item.id, name: item.label }))}
           groups={groups}
           showWorkbench={showWorkbench}
         />
+
+        {showOverviewJump && (
+          <div class="sphere-overview-jump-wrap">
+            <a href="#sphere-catalog" class="sphere-overview-jump">
+              Jump to Talents &amp; Feats <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        )}
 
         {overviewItems.length > 0 && (
           <section class="sphere-overview" aria-label="Sphere overview">
@@ -580,3 +630,30 @@ const showGroupEyebrows = groups.length > 1;
 <script>
   import '@/lib/spherePageClient';
 </script>
+
+<style>
+  .sphere-overview-jump-wrap {
+    margin: 0 0 var(--sp-3);
+  }
+  .sphere-overview-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--clr-active);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, var(--clr-border));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--clr-active) 6%, var(--clr-surface));
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .sphere-overview-jump:hover,
+  .sphere-overview-jump:focus-visible {
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 12%, var(--clr-surface));
+    text-decoration: none;
+  }
+</style>
