@@ -1860,5 +1860,135 @@ describe("runValidation and renderValidationReport", () => {
         isSharedFile: true,
       }).verdict,
     ).toBe("exact");
+
+    // Multi-edition sibling_paths + tab slicing + old-* page-root matching + page.repo_paths coverage
+    const sibRoot = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-sibval-"));
+    tempDirs.push(sibRoot);
+    const sibArchive = path.join(sibRoot, "archive");
+    const pcPoolRel =
+      "src/content/arcforge-players-compendium/champions/archetype-features/bladeshaper/bladeshaper-spell-pool.md";
+    const gleamPoolRel =
+      "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetype-features/bladeshaper-gleam-of-eternity/bladeshaper-gleam-of-eternity-spell-pool.md";
+    const oldArchRel =
+      "src/content/spheres-of-power/power/archetypes/admixture-savant.md";
+    const buildArtRel =
+      "src/content/spheres-of-power-wiki/power/articles/sample-build.md";
+    for (const [rel, body] of [
+      [
+        pcPoolRel,
+        "---\nid: bladeshaper-spell-pool\nname: Spell Pool\n---\n\nPC pool gains 2 points.\n",
+      ],
+      [
+        gleamPoolRel,
+        "---\nid: bladeshaper-gleam-of-eternity-spell-pool\nname: Spell Pool\n---\n\nGleam pool gains 4 points.\n",
+      ],
+      [
+        oldArchRel,
+        "---\nid: admixture-savant\nname: Admixture Savant\n---\n\nOriginal admixture savant.\n",
+      ],
+      [
+        buildArtRel,
+        "---\nid: sample-build\nname: Sample Build\n---\n\nBuild guide.\n",
+      ],
+    ] as Array<[string, string]>) {
+      const full = path.join(sibRoot, rel);
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, body);
+    }
+    fs.mkdirSync(sibArchive, { recursive: true });
+    fs.writeFileSync(
+      path.join(sibArchive, "bladeshaper.txt"),
+      [
+        "title:Bladeshaper",
+        "[[tabview]]",
+        "[[tab Players Compendium]]",
+        "++ Spell Pool",
+        "PC pool gains 2 points.",
+        "[[/tab]]",
+        "[[tab Gleam of Eternity]]",
+        "++ Spell Pool",
+        "Gleam pool gains 4 points.",
+        "[[/tab]]",
+        "[[/tabview]]",
+      ].join("\n"),
+    );
+    fs.writeFileSync(
+      path.join(sibArchive, "old-admixture-savant.txt"),
+      "title:Old Admixture Savant\nOriginal admixture savant.\n",
+    );
+    fs.writeFileSync(
+      path.join(sibArchive, "sample-build.txt"),
+      "title:Sample Build\nBuild guide.\n",
+    );
+    const sibInvPath = path.join(sibRoot, "inventory.json");
+    fs.writeFileSync(
+      sibInvPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "bladeshaper",
+            title: "Bladeshaper",
+            file: "bladeshaper.txt",
+            system: "champions",
+            category: "archetype",
+            status: "ported",
+            repo_paths: [pcPoolRel, gleamPoolRel],
+            items: [
+              {
+                id: "spell-pool",
+                name: "Spell Pool",
+                kind: "archetype-feature",
+                status: "ported",
+                repo_path: pcPoolRel,
+                sibling_paths: [
+                  { repo_path: gleamPoolRel, tab: "Gleam of Eternity" },
+                ],
+              },
+            ],
+          },
+          {
+            slug: "old-admixture-savant",
+            title: "Old Admixture Savant",
+            file: "old-admixture-savant.txt",
+            system: "power",
+            category: "archetype",
+            status: "ported",
+            repo_paths: [oldArchRel],
+            items: [
+              {
+                id: "admixture-savant",
+                name: "Admixture Savant",
+                kind: "archetype",
+                status: "ported",
+                repo_path: oldArchRel,
+              },
+            ],
+          },
+          {
+            slug: "sample-build",
+            title: "Sample Build",
+            file: "sample-build.txt",
+            system: "power",
+            category: "example-build",
+            status: "ported",
+            repo_paths: [buildArtRel],
+            items: [],
+          },
+        ],
+      }),
+    );
+    const sibRun = runValidation({
+      inventoryPath: sibInvPath,
+      archiveDir: sibArchive,
+      repoRoot: sibRoot,
+    });
+    expect(sibRun.coverage.wikidotTotal).toBe(4);
+    expect(sibRun.coverage.wikidotUnreferenced).toBe(0);
+    expect(sibRun.results).toHaveLength(3);
+    const gleamRes = sibRun.results.find((r) => r.repoPath === gleamPoolRel);
+    expect(gleamRes?.verdict).toBe("exact");
+    expect(gleamRes?.tab).toBe("Gleam of Eternity");
+    const oldArchRes = sibRun.results.find((r) => r.repoPath === oldArchRel);
+    expect(oldArchRes?.verdict).toBe("exact");
   });
 });

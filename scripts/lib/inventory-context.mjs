@@ -91,10 +91,11 @@ function indexContextRecords(records) {
   return maps;
 }
 
-/** A class page slug may carry a `-class` suffix that its content id lacks. */
+/** A class or variant page slug may carry `old-`/`polished-` or a `-class` suffix. */
 export function ownerSlugs(slug) {
-  const base = slug.replace(/-class$/, "");
-  return [...new Set([slug, base])];
+  const dePrefixed = slug.replace(/^(?:old|polished)-/, "");
+  const base = dePrefixed.replace(/-class$/, "");
+  return [...new Set([slug, dePrefixed, base])];
 }
 
 /** Source paragraphs of one page that are in no content file. */
@@ -164,6 +165,7 @@ export function createEvidenceContext(index, { repoRoot, archiveDir }) {
   const namesByBook = bookNames(index.byRelRepo.values());
   return {
     index,
+    archiveDir,
     maps: indexContextRecords(index.byRelRepo.values()),
     readDocument,
     readSource,
@@ -192,6 +194,22 @@ function pageOwners(page, repoPaths, index) {
   return owners;
 }
 
+function canonicalSphereKey(page) {
+  return page.slug
+    .replace(/^(?:old|polished)-/, "")
+    .replace(/(?:-sphere|-legendary-talents|-talents|-packages|-\d+)$/, "");
+}
+
+function bookRankForPage(relRepo, page) {
+  const book = relRepo.split("/")[2] ?? "";
+  if (page.slug.startsWith("old-")) {
+    if (book === "spheres-of-power" || book === "the-wraith") return 0;
+    if (book === "ultimate-spheres-of-power") return 2;
+    return 1;
+  }
+  return book === "ultimate-spheres-of-power" ? 0 : 1;
+}
+
 function pageDocuments(page, repoPaths, context) {
   const paths = new Set(repoPaths);
   for (const owner of pageOwners(page, repoPaths, context.index)) {
@@ -200,14 +218,18 @@ function pageDocuments(page, repoPaths, context) {
     }
   }
   if (page.category === "sphere") {
-    for (const relRepo of context.maps.sphere.get(page.slug) ?? []) {
+    for (const relRepo of context.maps.sphere.get(canonicalSphereKey(page)) ??
+      []) {
       paths.add(relRepo);
     }
   }
-  // Sorted, so that a tie between two files resolves the same way on each run.
   return [...paths]
-    .sort()
     .filter((relRepo) => context.index.byRelRepo.has(relRepo))
+    .sort(
+      (a, b) =>
+        bookRankForPage(a, page) - bookRankForPage(b, page) ||
+        a.localeCompare(b),
+    )
     .map(context.readDocument);
 }
 
@@ -253,7 +275,7 @@ function structuredTradition(item, blocks, docs, context) {
   };
 }
 
-function weighItem(item, parsed, docs, context) {
+function weighItem(page, item, parsed, docs, context) {
   const blocks = findSourceBlocks(parsed, item);
   const local = {
     ...weighEvidence(blocks, docs),
@@ -262,12 +284,13 @@ function weighItem(item, parsed, docs, context) {
   if (local.verdict === "present" || local.verdict === "unlocated") {
     return local;
   }
-  const elsewhere = weighEvidence(
-    blocks,
-    namedRecords(item, context).map((record) =>
-      context.readDocument(record.relRepo),
-    ),
-  );
+  const elsewhereDocs = namedRecords(item, context)
+    .sort(
+      (a, b) =>
+        bookRankForPage(a.relRepo, page) - bookRankForPage(b.relRepo, page),
+    )
+    .map((record) => context.readDocument(record.relRepo));
+  const elsewhere = weighEvidence(blocks, elsewhereDocs);
   if (elsewhere.verdict === "present") {
     return { ...elsewhere, evidence: TEXT_EVIDENCE };
   }
@@ -390,7 +413,7 @@ export function applySourceEvidence(page, repoPaths, context) {
   for (const item of open) {
     const result =
       wholePageVerdict(page, item, repoPaths, context) ??
-      weighItem(item, parsed, docs, context);
+      weighItem(page, item, parsed, docs, context);
     keepNameMatch(item);
     if (result.verdict === "unlocated")
       weighUnlocated(page, item, docs, context);
