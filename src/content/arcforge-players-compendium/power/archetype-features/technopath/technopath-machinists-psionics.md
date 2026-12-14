@@ -1,9 +1,11 @@
 ---
-id: "technopath-machinists-psionics"
-name: "Machinist's Psionics"
+id: technopath-machinists-psionics
+name: Machinist's Psionics
 edition: "ultimate"
 level: 1
 tags: []
+alters:
+  - symbiat-psionics-su
 ---
 
 A technopath gains the following psionics at the listed levels

@@ -4,7 +4,7 @@ name: "Time Stalker"
 archetypeId: "time-stalker"
 level: 13
 replaces:
-  - "pf1e-instance-of-slayers-advance"
+  - "pf1e-slayers-advance"
 tags: ["supernatural"]
 ---
 

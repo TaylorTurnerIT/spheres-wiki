@@ -1,8 +1,10 @@
 ---
-id: "champion-symbiat-blended-training"
-name: "Blended Training"
+id: champion-symbiat-blended-training
+name: Blended Training
 level: 1
 tags: []
+replaces:
+  - symbiat-magic-talents
 ---
 
 A champion symbiat gains a combat or magic talent every time they gain a caster level. Champion symbiats use their casting ability modifier as their practitioner modifier.

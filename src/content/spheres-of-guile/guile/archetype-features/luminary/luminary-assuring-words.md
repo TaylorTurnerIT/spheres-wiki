@@ -1,9 +1,10 @@
 ---
-id: "luminary-assuring-words"
-name: "Assuring Words"
+id: luminary-assuring-words
+name: Assuring Words
 level: 4
-tags: ["extraordinary"]
-replaces:
+tags:
+  - extraordinary
+alters:
   - envoy-dispiriting-words
 ---
 

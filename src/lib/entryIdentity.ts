@@ -478,6 +478,21 @@ function rewriteClassField(
 
 const ACF_ARCHETYPE_SUFFIX = "-alternate-class-features";
 
+function rewriteFeatureIdList(
+  entry: Record<string, unknown>,
+  field: string,
+  canonicalField: string,
+  rewrite: RelatedIdRewriter,
+): void {
+  const original = entry[field];
+  if (!Array.isArray(original)) return;
+  const rewritten = original.map((id) => rewrite("class-feature", id));
+  entry[field] = rewritten;
+  if (rewritten.some((id, index) => id !== original[index])) {
+    entry[canonicalField] = [...original];
+  }
+}
+
 function rewriteArchetypeFeatureTarget(
   entry: Record<string, unknown>,
   rewrite: RelatedIdRewriter,
@@ -491,7 +506,11 @@ function rewriteArchetypeFeatureTarget(
       0,
       -ACF_ARCHETYPE_SUFFIX.length,
     );
-    return `${rewrite("class", baseClassId)}${ACF_ARCHETYPE_SUFFIX}`;
+    const rewritten = `${rewrite("class", baseClassId)}${ACF_ARCHETYPE_SUFFIX}`;
+    if (rewritten !== entry.archetypeId) {
+      entry.canonicalArchetypeId = entry.archetypeId;
+    }
+    return rewritten;
   }
   return rewrite("archetype", entry.archetypeId);
 }
@@ -510,7 +529,15 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
   },
   "class-trait": (entry, rewrite) => {
     rewriteClassField(entry, rewrite);
-    entry.featureId = rewrite("class-feature", entry.featureId);
+    const originalFeatureId = entry.featureId;
+    const rewrittenFeatureId = rewrite("class-feature", originalFeatureId);
+    entry.featureId = rewrittenFeatureId;
+    if (
+      typeof originalFeatureId === "string" &&
+      rewrittenFeatureId !== originalFeatureId
+    ) {
+      entry.canonicalFeatureId = originalFeatureId;
+    }
   },
   archetype: (entry, rewrite) => {
     rewriteClassField(entry, rewrite);
@@ -520,12 +547,14 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
   },
   "archetype-feature": (entry, rewrite) => {
     entry.archetypeId = rewriteArchetypeFeatureTarget(entry, rewrite);
-    if (Array.isArray(entry.replaces)) {
-      entry.replaces = entry.replaces.map((id) => rewrite("class-feature", id));
-    }
-    if (Array.isArray(entry.alters)) {
-      entry.alters = entry.alters.map((id) => rewrite("class-feature", id));
-    }
+    rewriteFeatureIdList(entry, "replaces", "canonicalReplaces", rewrite);
+    rewriteFeatureIdList(entry, "alters", "canonicalAlters", rewrite);
+    rewriteFeatureIdList(
+      entry,
+      "nonExclusiveTargets",
+      "canonicalNonExclusiveTargets",
+      rewrite,
+    );
   },
   drawback: (entry, rewrite) => {
     rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);

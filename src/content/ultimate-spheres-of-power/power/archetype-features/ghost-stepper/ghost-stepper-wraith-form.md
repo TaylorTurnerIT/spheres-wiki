@@ -6,8 +6,6 @@ tags:
   - supernatural
 replaces:
   - pf1e-rogue-talents-or-ninja-tricks
-  - pf1e-8th
-  - pf1e-14th-levels
   - pf1e-track
   - pf1e-slayer-talents
 alters:

@@ -1,7 +1,7 @@
 ---
-id: "darkthrone-monument-of-night"
-name: "Monument of Night"
-level: 1
+id: darkthrone-monument-of-night
+name: Monument of Night
+level: 6
 tags: []
 replaces:
   - sentinel-counter-critical

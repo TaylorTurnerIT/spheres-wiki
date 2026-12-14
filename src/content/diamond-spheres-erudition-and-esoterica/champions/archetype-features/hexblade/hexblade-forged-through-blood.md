@@ -5,6 +5,7 @@ level: 4
 tags: []
 replaces:
   - pf1e-patron-spells
+mutuallyExclusive: false
 ---
 
 *The blade glinted in the moonlight—a cruel, sadistic looking thing—as she lashed out for another strike.*

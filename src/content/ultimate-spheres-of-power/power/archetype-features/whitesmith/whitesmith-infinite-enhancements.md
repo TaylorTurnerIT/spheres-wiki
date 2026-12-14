@@ -1,8 +1,11 @@
 ---
-id: "whitesmith-infinite-enhancements"
-name: "Infinite Enhancements"
-level: 1
-tags: ["supernatural"]
+id: whitesmith-infinite-enhancements
+name: Infinite Enhancements
+level: 20
+tags:
+  - supernatural
+replaces:
+  - armorist-infinite-arsenal-su
 ---
 
 Whenever a whitesmith of 20th level uses exceptional enhancement to enhance additional objects, she may spend 1 spell point to double the number of additional objects she may enhance at once. She may spend any number of spell points on this class feature.

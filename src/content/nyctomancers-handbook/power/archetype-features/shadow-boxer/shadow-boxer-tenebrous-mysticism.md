@@ -5,7 +5,6 @@ archetypeId: "shadow-boxer"
 level: 1
 replaces:
   - "pf1e-bonus-feats"
-  - "pf1e-second-level"
 tags: []
 ---
 

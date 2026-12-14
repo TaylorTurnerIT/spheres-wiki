@@ -1,8 +1,10 @@
 ---
-id: "gambler-invocations"
-name: "Invocations"
+id: gambler-invocations
+name: Invocations
 level: 7
 tags: []
+alters:
+  - thaumaturge-invocations
 ---
 
 A gambler gains the following invocations at the listed levels in place of his normal invocations:

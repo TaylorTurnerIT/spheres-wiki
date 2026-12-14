@@ -5,6 +5,7 @@ level: 2
 tags: []
 alters:
   - raveler-magicweaving
+  - raveler-blended-training
 ---
 
 A scholastic raveler does not gain the magicweaving class feature.

@@ -4,9 +4,6 @@ name: Pooka Prankster
 archetypeId: grinning-brigand
 level: 8
 replaces:
-  - pf1e-stats
-  - pf1e-abilities-except-for-its-mental
-  - pf1e-feats
   - pf1e-improved-uncanny-dodge
 tags: []
 ---

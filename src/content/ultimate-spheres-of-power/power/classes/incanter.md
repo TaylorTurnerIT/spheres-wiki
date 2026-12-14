@@ -17,10 +17,10 @@ classSkills:
   - Linguistics
   - Profession
   - Spellcraft
-babProgression: "full"
+babProgression: "half"
 fortSaveProgression: poor
 refSaveProgression: poor
-willSaveProgression: poor
+willSaveProgression: good
 classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Bonus feat, bonus talent, casting, specializations, spell pool\",\"2\":\"Bonus feat\",\"3\":\"Bonus talent\",\"4\":\"Bonus feat\",\"5\":\"Bonus talent\",\"6\":\"Bonus feat\",\"7\":\"Bonus talent\",\"8\":\"Bonus feat\",\"9\":\"Bonus talent\",\"10\":\"Bonus feat\",\"11\":\"Bonus talent\",\"12\":\"Bonus feat\",\"13\":\"Bonus talent\",\"14\":\"Bonus feat\",\"15\":\"Bonus talent\",\"16\":\"Bonus feat\",\"17\":\"Bonus talent\",\"18\":\"Bonus feat\",\"19\":\"Bonus talent\",\"20\":\"Bonus feat\"},\"extraRowData\":{}}"
 ---
 

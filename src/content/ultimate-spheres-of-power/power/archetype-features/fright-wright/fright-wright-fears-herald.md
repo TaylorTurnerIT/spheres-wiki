@@ -1,8 +1,10 @@
 ---
-id: "fright-wright-fears-herald"
-name: "Fear's Herald"
+id: fright-wright-fears-herald
+name: Fear's Herald
 level: 4
 tags: []
+alters:
+  - eliciter-hypnotism-su
 ---
 
 At 4th level, the fright wright's mastery of panic and terror can begin to erode away even the fiercest resolve. All enemies within 10 ft. of the fright wright take a -4 penalty on saving throws against fear effects. Creatures normally immune to fear lose that immunity while within 10 ft. of the fright wright. A creature maintains their immunity to fear effects if they have 4 more Hit Dice than the fright wright has class levels.

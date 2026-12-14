@@ -1,8 +1,12 @@
 ---
-id: "draugr-blended-training"
-name: "Blended Training"
+id: draugr-blended-training
+name: Blended Training
 level: 1
-tags: ["extraordinary"]
+tags:
+  - extraordinary
+alters:
+  - wraith-magic-talents
+mutuallyExclusive: false
 ---
 
 Whenever a draugr would gain a magic talent from his class levels (not the 2 bonus talents gained when first gaining the casting class feature), he may instead choose to gain a combat talent. A draugr uses his casting ability modifier as his practitioner modifier.

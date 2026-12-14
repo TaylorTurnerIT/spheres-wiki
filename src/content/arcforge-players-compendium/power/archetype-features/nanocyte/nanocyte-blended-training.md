@@ -1,8 +1,11 @@
 ---
-id: "nanocyte-blended-training"
-name: "Blended Training"
+id: nanocyte-blended-training
+name: Blended Training
 level: 1
 tags: []
+replaces:
+  - armorist-magic-talents
+mutuallyExclusive: false
 ---
 
 A nanocyte gains a combat, magic, or skill talent (some of which are required to be utility talents) using the trained talent progression. A nanocyte's casting ability modifier determines her operative and practitioner modifiers. This replaces magic talents. 

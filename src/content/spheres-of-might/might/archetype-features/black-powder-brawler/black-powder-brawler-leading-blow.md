@@ -1,10 +1,11 @@
 ---
-id: "black-powder-brawler-leading-blow"
-name: "Leading Blow"
+id: black-powder-brawler-leading-blow
+name: Leading Blow
 level: 1
-tags: ["extraordinary"]
-replaces:
-  - striker-tension
+tags:
+  - extraordinary
+alters:
+  - striker-tension-techniques
 ---
 
 At 1st level, a black powder brawler gains the following tension technique:

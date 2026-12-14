@@ -18,7 +18,9 @@ function pushMapItem<T>(map: Map<string, T[]>, key: string, item: T): void {
 function indexLegacySidebarLinks(): Map<string, HTMLElement[]> {
   const map = new Map<string, HTMLElement[]>();
   document
-    .querySelectorAll<HTMLAnchorElement>('.toc-sidebar a[href^="#"]')
+    .querySelectorAll<HTMLAnchorElement>(
+      '.toc-sidebar a[href^="#"], .sphere-mobile-toc a[href^="#"]',
+    )
     .forEach((link) => {
       const id = link.getAttribute("href")?.slice(1);
       if (!id) return;
@@ -62,11 +64,25 @@ function syncTocCategoriesAndGroups(): void {
   document
     .querySelectorAll<HTMLElement>(".toc .toc-category")
     .forEach((category) => {
+      const catLink = category.querySelector<HTMLElement>(".toc-cat-link");
       const subLinks = Array.from(
         category.querySelectorAll<HTMLElement>("[data-toc-item]"),
       );
-      if (subLinks.length === 0) return;
-      category.hidden = !subLinks.some((link) => !link.hidden);
+      if (subLinks.length > 0) {
+        // Keep class-feature TOC categories visible when their own section is
+        // still visible on the page, even if all child traits are filtered out.
+        const targetId = category.dataset.tocSection;
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (target?.classList.contains("class-feature") && !target.hidden) {
+          category.hidden = false;
+          return;
+        }
+        category.hidden = !subLinks.some((link) => !link.hidden);
+        return;
+      }
+      if (catLink?.dataset.prefHidden !== undefined) {
+        category.hidden = catLink.hidden;
+      }
     });
 
   document.querySelectorAll<HTMLElement>(".toc .toc-group").forEach((group) => {
@@ -95,6 +111,39 @@ function syncEmptyContainers(
   });
 }
 
+function restoreCatalogWrapper(
+  wrapper: HTMLElement,
+  toggle: HTMLElement | null,
+  allPrefHidden: boolean,
+): void {
+  if (allPrefHidden) {
+    wrapper.hidden = true;
+  } else if (toggle?.getAttribute("aria-expanded") === "false") {
+    wrapper.setAttribute("hidden", "until-found");
+  } else {
+    wrapper.hidden = false;
+  }
+}
+
+function syncTraitCatalogVisibility(): void {
+  document
+    .querySelectorAll<HTMLElement>(".trait-catalog-wrapper")
+    .forEach((wrapper) => {
+      const items = Array.from(
+        wrapper.querySelectorAll<HTMLElement>(".entry-card-block"),
+      );
+      if (items.length === 0) return;
+      const allPrefHidden = items.every(
+        (item) => item.dataset.prefHidden === "true",
+      );
+      const toggle = document.querySelector<HTMLElement>(
+        `.trait-catalog-toggle[aria-controls="${wrapper.id}"]`,
+      );
+      if (toggle) toggle.hidden = allPrefHidden;
+      restoreCatalogWrapper(wrapper, toggle, allPrefHidden);
+    });
+}
+
 function syncCollapsibleSections(): void {
   syncEmptyContainers(".collapsible-section");
   syncEmptyContainers(".dual-sphere-card", ".dual-sphere-entries > li");
@@ -104,6 +153,8 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".arc-class-group", ".arc-entry");
   // Reads the class groups' hidden state, so it must run after the line above.
   syncEmptyContainers(".arc-system-block", ".arc-class-group");
+  syncEmptyContainers(".arc-section", ".arc-class-group");
+  syncTraitCatalogVisibility();
 }
 
 /** Provenance tokens that the default Polished mode can hide or reveal. */
@@ -128,6 +179,7 @@ function needsPreferencePass(prefs: ContentPreferences): boolean {
  */
 export function applyDomPreferenceFilters(
   prefs: ContentPreferences = readPreferences(),
+  options: { notify?: boolean } = {},
 ): number {
   if (!needsPreferencePass(prefs)) return 0;
 
@@ -154,6 +206,8 @@ export function applyDomPreferenceFilters(
 
   syncCollapsibleSections();
   syncTocCategoriesAndGroups();
-  document.dispatchEvent(new CustomEvent("spheres:preferences-applied"));
+  if (options.notify !== false) {
+    document.dispatchEvent(new CustomEvent("spheres:preferences-applied"));
+  }
   return hiddenCount;
 }

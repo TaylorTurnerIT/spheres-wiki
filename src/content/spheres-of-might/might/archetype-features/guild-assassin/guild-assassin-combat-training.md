@@ -5,7 +5,7 @@ level: 1
 tags:
   - extraordinary
 replaces:
-  - pf1e-instance-of-studied-target
+  - pf1e-studied-target
   - pf1e-sneak-attack-upgrades
   - pf1e-slayer-talents
 ---

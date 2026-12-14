@@ -4,7 +4,7 @@ name: "Casting"
 archetypeId: "geosurveyor"
 level: 1
 replaces:
-  - "pf1e-both-the-favored-enemy"
+  - "pf1e-favored-enemy"
   - "pf1e-spells"
 tags: []
 ---

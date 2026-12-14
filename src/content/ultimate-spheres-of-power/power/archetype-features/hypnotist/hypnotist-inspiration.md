@@ -1,8 +1,11 @@
 ---
-id: "hypnotist-inspiration"
-name: "Inspiration"
+id: hypnotist-inspiration
+name: Inspiration
 level: 2
-tags: ["extraordinary"]
+tags:
+  - extraordinary
+replaces:
+  - eliciter-emotions
 ---
 
 At 2nd level, a hypnotist's mental powers of deduction and observation not only allow him to manipulate others, but also to allow himself flashes of insight into his own dealings. A hypnotist gains an inspiration pool as the Investigator class feature, equal to 1/2 his eliciter level + his Intelligence modifier (minimum: 1). However, rather than being able to augment Knowledge, Linguistics, and Spellcraft checks without spending inspiration, the hypnotist may augment Diplomacy, Bluff, Intimidate, and Sense Motive checks without spending inspiration.

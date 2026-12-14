@@ -1434,13 +1434,47 @@ const COMPOUND_FEATURE_PHRASES = [
     "weapon-and-armor-proficiencies",
   ],
   [
-    /second\s+and\s+third\s+weapons?\s+selected\s+for\s+finesse\s+training/gi,
+    /(?:first,?\s+)?(?:second|2nd)\s+(?:and|or)\s+(?:third|3rd)\s+weapons?\s+selected\s+for\s+finesse\s+training/gi,
     "finesse-training",
   ],
+  [/\bany\s+one\s+deed\b/gi, "deeds"],
+  [/\btrap\s+sense\/danger\s+sense\b/gi, "trap-sense, danger-sense"],
   [/ability\s+to\s+spontaneously\s+cast[^.,;]*/gi, "spontaneous-casting"],
   [/furry\s+of\s+blows/gi, "flurry-of-blows"],
   [/rogue's\s+edge/gi, "rogues-edge"],
+  [/slayer's\s+advance/gi, "slayers-advance"],
+  [/brawler's\s+flurry/gi, "brawlers-flurry"],
 ];
+
+const ORDINAL_TOKEN =
+  "(?:\\d+(?:st|nd|rd|th)?|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)";
+
+const MULTI_LEVEL_GAINED_RE = new RegExp(
+  `\\s+(?:normally\\s+)?(?:gained|granted|chosen|acquired|selected)\\s+at\\s+${ORDINAL_TOKEN}(?:(?:\\s*,\\s*|\\s+(?:and|or)\\s+)${ORDINAL_TOKEN})*\\s*levels?\\b`,
+  "gi",
+);
+
+const INVALID_PF1E_SLUG_RE =
+  /^(?:this|that|it|them|which|who|what|ability|abilities|feature|class|monk|and|or|one|both|either|bonus|weapons|feats|\d+|\d+(?:st|nd|rd|th)(?:-levels?)?|second-level|i|ii|iii|iv|v|vi|vii|viii|ix|x)$/;
+
+function expandNumberedSeries(text) {
+  return text
+    .replace(MULTI_LEVEL_GAINED_RE, "")
+    .replace(
+      /\bsummon\s+monster\s+([ivx]+(?:\s*,\s*[ivx]+)*(?:\s*,?\s*and\s+[ivx]+)?)\b/gi,
+      (_, list) =>
+        list
+          .split(/\s*,\s*|\s+and\s+/i)
+          .map((n) => n.trim().toLowerCase())
+          .filter(Boolean)
+          .map((n) => `summon-monster-${n}`)
+          .join(", "),
+    )
+    .replace(
+      /\b(armor|weapon)\s+training\s+(\d+(?:\s*,\s*\d+)*(?:\s*,?\s*and\s+\d+)?)\b/gi,
+      (_, kind) => `${kind.toLowerCase()}-training-1`,
+    );
+}
 
 function cleanTargetToken(rawToken) {
   let token = normalizeQuotes(rawToken)
@@ -1449,9 +1483,10 @@ function cleanTargetToken(rawToken) {
     .trim()
     .replace(/^(?:and|or|as well as|including)\s+/i, "")
     .trim()
-    .replace(/^(?:the|a|an|all|any|her|his|their|its)\s+/i, "")
+    .replace(/^(?:the|a|an|all|any|her|his|their|its|both|optionally)\s+/i, "")
     .trim()
-    .replace(/^(?:[a-z-]+(?:\s+[a-z-]+)?'s)\s+/i, "")
+    .replace(/^(?:the\s+|instances?\s+of\s+|any\s+one\s+)/i, "")
+    .replace(/^(?:antipaladin\/paladin's|[a-z-]+(?:\s+[a-z-]+)*'s)\s+/i, "")
     .replace(
       /^(?:monk|cavalier|rogue|unchained\s+rogue|warpriest|divine\s+heretic|paladin|ranger|cleric|druid|wizard|sorcerer|bard|bloodrager|inquisitor|magus|alchemist|fighter|slayer|gunslinger)\s+(?=(?:order|bonus\s+feats?|class\s+abilit|spells?|bloodline|rage|mount|domains?|blessings?|fervor|favored|trap|evasion|uncanny|sneak|judgment|judgement|smite|lay\s+on|channel|wild|ki\s+|resolve|banner|grit|deeds?|alchemy|mutagen|bombs?|discoveries|exploits?|reservoir|arcane|mysteries|curse|hexes?|patron|spirit|bardic|performance|eidolon|track|studied))/i,
       "",
@@ -1464,7 +1499,11 @@ function cleanTargetToken(rawToken) {
       /(?<!\b(?:bonus|bloodline|combat|style|teamwork))\s+(?:bonus\s+feats?|feats?)\b.*$/i,
       "",
     )
-    .replace(/\s+(?:gained|granted|chosen|acquired)\s+at\b.*$/i, "")
+    .replace(
+      /\s+(?:normally\s+)?(?:gained|granted|chosen|acquired)\s+at\b.*$/i,
+      "",
+    )
+    .replace(/\s+normally\b.*$/i, "")
     .replace(/\s+at\s+\d+(?:st|nd|rd|th)\s+level.*$/i, "")
     .replace(/[.;:]+$/, "")
     .replace(/\s+/g, " ")
@@ -1478,25 +1517,24 @@ function cleanTargetToken(rawToken) {
   if (/^judgement$/i.test(token)) return "judgment";
 
   token = asciiKebab(token);
-  if (!token || token.length > 48) return null;
-  if (
-    /^(?:this|that|it|them|which|who|what|ability|feature|class|monk)$/.test(
-      token,
-    )
-  ) {
+  if (!token || token.length > 48 || INVALID_PF1E_SLUG_RE.test(token)) {
     return null;
   }
   return token;
 }
 
 function parseFeatureTargetList(clauseText) {
-  let normalized = normalizeQuotes(clauseText)
-    .replace(/\([^)]*\)/g, " ")
-    .replace(/,?\s*including\b.*$/i, "");
+  let normalized = expandNumberedSeries(
+    normalizeQuotes(clauseText)
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/^but\s+otherwise\s+counts\s+as\s+/i, "")
+      .replace(/,?\s*including\b.*$/i, ""),
+  );
   for (const [re, replacement] of COMPOUND_FEATURE_PHRASES) {
     normalized = normalized.replace(re, replacement);
   }
   normalized = normalized
+    .replace(/\b[a-z-]+'s\s+or\s+[a-z-]+'s\s+/gi, "")
     .replace(/,\s*as well as\s+/gi, ", ")
     .replace(/\s+as well as\s+/gi, ", ")
     .replace(/,\s*and\s+/gi, ", ")
@@ -1808,14 +1846,15 @@ export function extractReplacesAndAlters(bodyText, options = {}) {
 
   const replaces = [];
   const alters = [];
+  const flatText = bodyText.replace(/([^\n])\n([^\n])/g, "$1 $2");
 
   const sentenceRe =
     /(?:^|[.!?)\n]\s*)(?:This(?:\s+ability)?|These(?:\s+abilities)?|The\s+[a-z-]+\s+[a-z-]+|For\s+[^,.\n]+,\s*this)\s+[^.!?\n]*\b(?:replaces|alters|modifies)\b[^.!?\n]*/gi;
 
-  for (const match of bodyText.matchAll(sentenceRe)) {
+  for (const match of flatText.matchAll(sentenceRe)) {
     const sentence = match[0].trim();
     const clauseRe =
-      /\b(replaces|alters|modifies)\s+(.+?)(?=(?:,?\s+and\s+(?:replaces|alters|modifies)\b|\s+but\s+not\b|[.!?]|$))/gi;
+      /\b(replaces|alters|modifies)\s+(.+?)(?=(?:,?\s+and\s+(?:replaces|alters|modifies)\b|\s+but\s+not\b|,?\s+but\s+(?:otherwise\s+)?counts\s+as\b|,?\s+and\s+is\s+treated\s+as\b|,?\s+and\s+may\s+be\s+selected\b|[.!?;]|$))/gi;
     for (const cm of sentence.matchAll(clauseRe)) {
       const verb = cm[1].toLowerCase();
       const targetIds = parseFeatureTargetList(cm[2]);
@@ -1829,15 +1868,65 @@ export function extractReplacesAndAlters(bodyText, options = {}) {
   return { replaces, alters };
 }
 
+const NON_EXCLUSIVE_PATTERNS = [
+  /\bmay still take other archetypes\b/i,
+  /\barchetypes that [^.\n]+ (?:may|can) be combined\b/i,
+  /\bother archetypes can still (?:replace|alter|modify)\b/i,
+  /\bthis archetype (?:may|can) be combined with\b/i,
+  /\bstill compatible with other\b/i,
+  /\bdoes not make [^.\n]+ incompatible with\b/i,
+  /\b(?:may|can) be (?:altered or )?replaced by (?:other|any) archetypes?\b/i,
+  /\bnot for the purposes? of archetype compatibility\b/i,
+];
+
 export function detectMutuallyExclusive(bodyText) {
+  return !NON_EXCLUSIVE_PATTERNS.some((re) => re.test(bodyText));
+}
+
+function detectNonExclusiveTargets(bodyText, replaces, alters, options = {}) {
+  const allTargets = [...replaces, ...alters];
+  if (allTargets.length < 2) return [];
+  const clause = bodyText.match(
+    /\barchetypes that (?:alter|modify|replace)(?:\s+or\s+(?:alter|modify|replace))*\s+([^.;\n]+?)\s+(?:may|can) be combined\b/i,
+  );
+  if (!clause) return [];
+  const mentioned =
+    options.className && options.classFeatures
+      ? extractReplacesAndAlters(`This alters ${clause[1]}.`, options).alters
+      : parseFeatureTargetList(clause[1]);
+  const matched = allTargets.filter((id) => mentioned.includes(id));
+  return matched.length > 0 && matched.length < allTargets.length
+    ? matched
+    : [];
+}
+
+function parseBabOverride(text) {
   if (
-    /\b(?:may still take other archetypes|archetypes that (?:alter|modify) [^.]+ may be combined|other archetypes can still (?:replace|alter|modify))\b/i.test(
-      bodyText,
+    /\b(?:full|fighter|paladin|ranger|barbarian|cavalier|armorist|sentinel)\b/i.test(
+      text,
+    ) ||
+    /\bequal to (?:her|his|their|[a-z]+ )level\b/i.test(text)
+  ) {
+    return "full";
+  }
+  if (
+    /\b(?:3\/4|¾|three-?quarters|cleric|bard|hedgewitch|commander|magus|alchemist|inquisitor|rogue)\b/i.test(
+      text,
     )
   ) {
-    return false;
+    return "3/4";
   }
-  return true;
+  if (
+    /\b(?:half|1\/2|½|wizard|sorcerer|incanter|witch|scholar)\b/i.test(text)
+  ) {
+    return "half";
+  }
+  return undefined;
+}
+
+function parseHitDieOverride(text) {
+  const match = text.match(/\bd(4|6|8|10|12)\b/i);
+  return match ? match[1] : text;
 }
 
 function stripOverrideDirectives(text) {
@@ -1848,6 +1937,14 @@ function stripOverrideDirectives(text) {
     )
     .replace(/(?:^|\s+)(?:Replaces|Alters|Modifies)\s+[^.]*\.?/gi, "")
     .trim();
+}
+
+function parseSkillsOverride(text) {
+  const out = {};
+  const rankMatch = text.match(/\b(\d+)\s*\+\s*Int/i);
+  if (rankMatch) out.skillRanks = rankMatch[1];
+  if (/\bclass skills?\b/i.test(text)) out.classSkills = text;
+  return Object.keys(out).length > 0 ? out : undefined;
 }
 
 export function extractClassOverrides(featureName, bodyText) {
@@ -1863,14 +1960,26 @@ export function extractClassOverrides(featureName, bodyText) {
   if (lower === "class skills") {
     return { classSkills: firstPara };
   }
-  if (lower === "base attack bonus") {
-    if (/half\s+(?:her|his|their)\s+level/i.test(firstPara)) {
-      return { babProgression: "half" };
-    }
-    return { babProgression: firstPara };
+  if (lower === "skills") {
+    return parseSkillsOverride(firstPara);
   }
-  if (lower === "hit die") {
-    return { hitDie: firstPara };
+  if (lower === "trade tradition") {
+    return { classSkills: "Replaced by a trade tradition." };
+  }
+  if (lower === "base attack bonus") {
+    const bab = parseBabOverride(firstPara);
+    return bab ? { babProgression: bab } : undefined;
+  }
+  if (lower === "hit die" || lower === "hit dice") {
+    return { hitDie: parseHitDieOverride(firstPara) };
+  }
+  if (
+    lower === "skill ranks per level" ||
+    lower === "skill ranks at each level" ||
+    lower === "skill points"
+  ) {
+    const m = firstPara.match(/\b(\d+)\s*\+\s*Int/i);
+    return m ? { skillRanks: m[1] } : undefined;
   }
   return undefined;
 }
@@ -2311,7 +2420,15 @@ function buildFeatureEntry(block, archetypeMeta, cleanCtx, seenIds, ctx) {
   }
   const { replaces, alters } = extracted;
   const level = detectFeatureLevel(body, replaces, alters);
-  const mutuallyExclusive = detectMutuallyExclusive(body);
+  const rawMutuallyExclusive = detectMutuallyExclusive(body);
+  const nonExclusiveTargets = rawMutuallyExclusive
+    ? []
+    : detectNonExclusiveTargets(body, replaces, alters, {
+        className: archetypeMeta.className,
+        classFeatures,
+      });
+  const mutuallyExclusive =
+    nonExclusiveTargets.length > 0 ? true : rawMutuallyExclusive;
   const classOverrides = extractClassOverrides(name, body);
 
   return {
@@ -2325,6 +2442,7 @@ function buildFeatureEntry(block, archetypeMeta, cleanCtx, seenIds, ctx) {
     replaces,
     alters,
     mutuallyExclusive,
+    nonExclusiveTargets,
     classOverrides,
     body,
   };
@@ -2522,6 +2640,19 @@ export function renderArchetypeMarkdown(archetype) {
     : `${fm.join("\n")}\n`;
 }
 
+function pushYamlList(fm, key, items) {
+  if (!items || items.length === 0) return;
+  fm.push(`${key}:`);
+  for (const id of items) fm.push(`  - ${yamlQuote(id)}`);
+}
+
+function pushClassOverrides(fm, overrides) {
+  const entries = Object.entries(overrides ?? {});
+  if (entries.length === 0) return;
+  fm.push("classOverrides:");
+  for (const [k, v] of entries) fm.push(`  ${k}: ${yamlQuote(v)}`);
+}
+
 export function renderArchetypeFeatureMarkdown(feat) {
   const fm = [
     "---",
@@ -2531,23 +2662,11 @@ export function renderArchetypeFeatureMarkdown(feat) {
   ];
   if (feat.edition) fm.push(`edition: ${yamlQuote(feat.edition)}`);
   fm.push(`level: ${feat.level}`);
-  if (feat.replaces?.length > 0) {
-    fm.push("replaces:");
-    for (const id of feat.replaces) fm.push(`  - ${yamlQuote(id)}`);
-  }
-  if (feat.alters?.length > 0) {
-    fm.push("alters:");
-    for (const id of feat.alters) fm.push(`  - ${yamlQuote(id)}`);
-  }
-  if (feat.mutuallyExclusive === false) {
-    fm.push("mutuallyExclusive: false");
-  }
-  if (feat.classOverrides && Object.keys(feat.classOverrides).length > 0) {
-    fm.push("classOverrides:");
-    for (const [k, v] of Object.entries(feat.classOverrides)) {
-      fm.push(`  ${k}: ${yamlQuote(v)}`);
-    }
-  }
+  pushYamlList(fm, "replaces", feat.replaces);
+  pushYamlList(fm, "alters", feat.alters);
+  if (feat.mutuallyExclusive === false) fm.push("mutuallyExclusive: false");
+  pushYamlList(fm, "nonExclusiveTargets", feat.nonExclusiveTargets);
+  pushClassOverrides(fm, feat.classOverrides);
   fm.push(`tags: ${fmArray(feat.tags ?? [])}`);
   fm.push("---");
   return feat.body

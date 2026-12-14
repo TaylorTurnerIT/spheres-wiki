@@ -1,9 +1,9 @@
 ---
-id: "mage-duel-training"
-name: "Duel Training"
+id: mage-duel-training
+name: Duel Training
 level: 1
 tags: []
-alters:
+replaces:
   - incanter-bonus-feat
 ---
 

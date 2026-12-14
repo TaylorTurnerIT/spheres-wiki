@@ -11,18 +11,20 @@ interface Props {
   allHeaders: string[];
   /** Precomputed rows — cells are HTML strings rendered via set:html */
   tableRows: TableRow[];
+  /** Whether the class uses prestige save progression */
+  isPrestige?: boolean;
 }
 
-const { clsName, allHeaders, tableRows } = Astro.props;
+const { clsName, allHeaders, tableRows, isPrestige = false } = Astro.props;
 const specialColIndex = allHeaders.findIndex(
-  (h) => h.trim().toLowerCase() === "special",
+  (header) => header.trim().toLowerCase() === "special",
 );
 ---
 
 <div class="class-table-wrapper">
   <h2 id="class-table" class="class-table-heading">Table: The {clsName}</h2>
   <div class="class-table-outline">
-    <table class="class-progression-table">
+    <table class="class-progression-table" data-is-prestige={isPrestige ? "true" : undefined}>
       <thead>
         <tr>
           {allHeaders.map((h, ci) => (
@@ -147,7 +149,7 @@ const specialColIndex = allHeaders.findIndex(
     color: var(--clr-active);
   }
 
-  /* Special column gets more breathing room */
+  /* Special column gets more breathing room regardless of save-column count */
   .class-progression-table td.col-special {
     white-space: normal;
     min-width: 200px;

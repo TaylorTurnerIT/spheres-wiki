@@ -5,12 +5,8 @@ archetypeId: informant
 level: 1
 replaces:
   - pf1e-unshakable
-  - pf1e-in-addition-to-the-vigilante-talents
-  - pf1e-8th
-  - pf1e-14th-level
+  - pf1e-vigilante-talents
   - pf1e-social-talents
-  - pf1e-11th
-  - pf1e-17th-level
 tags:
   - extraordinary
 ---

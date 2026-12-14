@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { bindCollapseToggle } from "../../src/lib/collapseClient";
 import {
   buildDefaultPreferences,
   type ContentPreferences,
@@ -169,5 +170,35 @@ describe("preferencesDomClient", () => {
     expect(applyDomPreferenceFilters(hideDds)).toBe(0);
     const options = Array.from(document.querySelectorAll("option"));
     expect(options.every((opt) => !opt.hidden)).toBe(true);
+  });
+
+  it("preserves preference-hidden trait catalogs when bindCollapseToggle runs afterwards", () => {
+    document.body.innerHTML = `
+      <div class="trait-catalog">
+        <button class="trait-catalog-toggle" aria-expanded="false" aria-controls="cat-list">Traits</button>
+        <div id="cat-list" class="trait-catalog-wrapper" hidden="until-found" aria-hidden="true">
+          <div class="entry-card-block" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Trait</div>
+        </div>
+      </div>
+    `;
+    const hideOrig: ContentPreferences = {
+      ...buildDefaultPreferences(),
+      powerEdition: "polished",
+    };
+    applyDomPreferenceFilters(hideOrig);
+    const btn = document.querySelector<HTMLButtonElement>(
+      ".trait-catalog-toggle",
+    );
+    const wrapper = document.querySelector<HTMLElement>(
+      ".trait-catalog-wrapper",
+    );
+    expect(btn?.hidden).toBe(true);
+    expect(wrapper?.getAttribute("hidden")).toBe("");
+
+    if (btn && wrapper) {
+      bindCollapseToggle(btn, wrapper);
+    }
+    expect(wrapper?.getAttribute("hidden")).toBe("");
+    expect(wrapper?.hidden).toBe(true);
   });
 });

@@ -1,8 +1,11 @@
 ---
-id: "skulk-siphon-shadow"
-name: "Siphon Shadow"
+id: skulk-siphon-shadow
+name: Siphon Shadow
 level: 6
-tags: ["supernatural"]
+tags:
+  - supernatural
+alters:
+  - fey-adept-shadowstuff
 ---
 
 At 6th level the skulk may spend a shadow point to attempt to siphon away a creature's shadow as a melee touch attack. If this attack is successful, the target must succeed at a Will save equal to 10 + 1/2 the skulk's class level + his casting ability modifier or have its shadow stolen. The skulk gains 1 temporary spell point for every two dice of his shadowmark damage when he successfully steals a shadow. These temporary spell points do not stack with spell points from other targets, other instances of this ability, or any other source and expire after 1 round per caster level. The skulk may not gain more temporary spell points than the target has Hit Dice.

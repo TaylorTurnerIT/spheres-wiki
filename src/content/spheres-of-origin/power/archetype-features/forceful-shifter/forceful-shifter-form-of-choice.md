@@ -1,10 +1,11 @@
 ---
-id: "forceful-shifter-form-of-choice"
-name: "Form of Choice"
+id: forceful-shifter-form-of-choice
+name: Form of Choice
 level: 1
 tags: []
 replaces:
   - shifter-quick-transformation
+mutuallyExclusive: false
 ---
 
 When a forceful shifter would gain the quick transformation class feature, she may instead choose to gain either Eternal Transformation or Transformation as a bonus feat. If she already possesses either of these feats, she must immediately retrain them for no cost. 

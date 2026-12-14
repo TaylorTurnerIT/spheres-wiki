@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { findArchetypeConflict } from "../../src/lib/archetypeSwap";
 import {
   archetypeDetailPath,
   type ClassAttachmentSources,
@@ -1846,12 +1847,20 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
       }
     }
 
-    // The class page swapper reads two exclusive features on one base feature as
-    // a conflict, even inside one archetype.
-    const inventorTargets = relevantFeatures
+    // Multiple features of one archetype may share a base feature without conflict (SPEC V45 / B43).
+    const inventorSwapFeatures = relevantFeatures
       .filter((af) => af.archetypeId === "inspired-inventor")
-      .flatMap((af) => [...(af.replaces ?? []), ...(af.alters ?? [])]);
-    expect(new Set(inventorTargets).size).toBe(inventorTargets.length);
+      .map((af) => ({
+        featureId: af.id,
+        name: af.name,
+        archetypeId: af.archetypeId,
+        level: af.level,
+        replaces: af.replaces ?? [],
+        alters: af.alters ?? [],
+        mutuallyExclusive: af.mutuallyExclusive !== false,
+        classOverrides: af.classOverrides ?? {},
+      }));
+    expect(findArchetypeConflict(inventorSwapFeatures)).toBeNull();
 
     const resolvedTargets = relevantFeatures.flatMap((af) => [
       ...(af.replaces ?? []),
@@ -1861,5 +1870,135 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
     for (const target of resolvedTargets) {
       expect(featureIds.has(target)).toBe(true);
     }
+  });
+
+  it("keeps editionless attachments working on -sop classes even when a Polished rework suffixes Ultimate to -usop", () => {
+    const polished = makeBookMeta(
+      "diamond-polished-shifter",
+      "Diamond Polished Shifter",
+      "2026-01-01",
+      "polished",
+    );
+    const usop = makeBookMeta(
+      "ultimate-spheres-of-power",
+      "Ultimate Spheres of Power",
+      "2019-12-12",
+      "ultimate",
+    );
+    const sop = makeBookMeta(
+      "spheres-of-power",
+      "Spheres of Power",
+      "2014-08-01",
+      "original",
+    );
+    const cots = makeBookMeta(
+      "champions-of-the-spheres",
+      "Champions of the Spheres",
+      "2018-04-01",
+    );
+
+    const { maps, sources } = buildTestCorpus([
+      {
+        meta: polished,
+        entries: [
+          makeClass("shifter", "Shifter", polished.slug),
+          makeClassFeature(
+            "shifter-bestial-trait",
+            "Bestial Trait",
+            "shifter",
+            2,
+            polished.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: usop,
+        entries: [
+          makeClass("shifter", "Shifter", usop.slug),
+          makeClassFeature(
+            "shifter-bestial-trait",
+            "Bestial Trait",
+            "shifter",
+            2,
+            usop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: sop,
+        entries: [
+          makeClass("shifter", "Shifter", sop.slug),
+          makeClassFeature(
+            "shifter-bestial-trait",
+            "Bestial Trait",
+            "shifter",
+            2,
+            sop.slug,
+            true,
+          ),
+        ],
+      },
+      {
+        meta: cots,
+        entries: [
+          makeTrait(
+            "shifter-shared-trait",
+            "Shared Trait",
+            "shifter",
+            "shifter-bestial-trait",
+            cots.slug,
+          ),
+          makeArchetype(
+            "martial-shifter",
+            "Martial Shifter",
+            "shifter",
+            cots.slug,
+          ),
+          makeArchetypeFeature(
+            "martial-shifter-trait-swap",
+            "Trait Swap",
+            "martial-shifter",
+            2,
+            cots.slug,
+            { replaces: ["shifter-bestial-trait"] },
+          ),
+          makeArchetypeFeature(
+            "shifter-shared-acf",
+            "Shared ACF",
+            "shifter-alternate-class-features",
+            2,
+            cots.slug,
+            {
+              replaces: ["shifter-bestial-trait"],
+              isAlternateClassFeature: true,
+            },
+          ),
+        ],
+      },
+    ]);
+
+    const sopShifter = requireDefined(
+      maps.classMap.get("power:shifter-sop"),
+      "power:shifter-sop",
+    );
+    const sopFeatures = featuresForClass(maps.classFeatureMap, sopShifter);
+    const resolved = resolveClassAttachments(sopShifter, sopFeatures, sources);
+
+    expect(resolved.traits.map((t) => [t.id, t.featureId])).toEqual([
+      ["shifter-shared-trait", "shifter-bestial-trait-sop"],
+    ]);
+    expect(resolved.archetypes.map((a) => a.id)).toEqual(["martial-shifter"]);
+    expect(resolved.acfFeatures.map((a) => [a.id, a.replaces])).toEqual([
+      ["shifter-shared-acf", ["shifter-bestial-trait-sop"]],
+    ]);
+    const swapFeature = requireDefined(
+      resolved.archetypeFeatures.find(
+        (f) => f.id === "martial-shifter-trait-swap",
+      ),
+      "martial-shifter-trait-swap",
+    );
+    expect(swapFeature.replaces).toEqual(["shifter-bestial-trait-sop"]);
   });
 });

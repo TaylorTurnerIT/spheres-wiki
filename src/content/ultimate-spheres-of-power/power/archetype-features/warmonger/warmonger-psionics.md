@@ -1,8 +1,10 @@
 ---
-id: "warmonger-psionics"
-name: "Psionics"
+id: warmonger-psionics
+name: Psionics
 level: 1
 tags: []
+alters:
+  - symbiat-psionics-su
 ---
 
 The warmonger gains the following psionic abilities:

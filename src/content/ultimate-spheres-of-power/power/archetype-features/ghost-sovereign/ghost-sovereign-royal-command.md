@@ -1,8 +1,11 @@
 ---
-id: "ghost-sovereign-royal-command"
-name: "Royal Command"
+id: ghost-sovereign-royal-command
+name: Royal Command
 level: 2
-tags: ["supernatural"]
+tags:
+  - supernatural
+replaces:
+  - soul-weaver-blessingblight
 ---
 
 Like any soul weaver, a ghost sovereign can influence the souls of any ensouled creature, causing powerful effects to allies and enemies. At 2nd level, a ghost sovereign may give royal commands to any ensouled creature.

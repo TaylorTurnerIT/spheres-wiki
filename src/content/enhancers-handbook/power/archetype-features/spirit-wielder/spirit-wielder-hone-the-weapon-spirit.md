@@ -5,9 +5,6 @@ archetypeId: "spirit-wielder"
 level: 5
 replaces:
   - "pf1e-weapon-training-1"
-  - "pf1e-2"
-  - "pf1e-3"
-  - "pf1e-4"
 tags: ["supernatural"]
 ---
 

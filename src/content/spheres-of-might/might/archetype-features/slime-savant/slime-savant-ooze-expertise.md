@@ -1,10 +1,11 @@
 ---
-id: "slime-savant-ooze-expertise"
-name: "Ooze Expertise"
+id: slime-savant-ooze-expertise
+name: Ooze Expertise
 level: 2
 tags: []
 replaces:
   - scholar-scholars-knack
+  - scholar-material-imposition
 ---
 
 At 2nd level, a slime savant gains the ooze material imposition.

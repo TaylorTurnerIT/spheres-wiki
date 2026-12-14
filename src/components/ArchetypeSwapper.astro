@@ -4,10 +4,12 @@ import type { ArchetypeFeatureEntry } from '@/lib/types';
 
 interface ArchetypeOption {
   id: string;
+  canonicalId?: string;
   name: string;
   desc: string;
   prefSystem?: string;
   provenance?: string;
+  compatibleWith?: string[];
 }
 
 interface Props {
@@ -19,6 +21,50 @@ interface Props {
 }
 
 const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
+
+async function renderFeatureContent(collEntry: any) {
+  return collEntry ? (await render(collEntry)).Content : null;
+}
+
+const actualIdByCanonical = new Map(
+  options.map((opt) => [opt.canonicalId ?? opt.id, opt.id]),
+);
+const compatibleByArchetype = new Map(
+  options
+    .filter((opt) => opt.compatibleWith && opt.compatibleWith.length > 0)
+    .map((opt) => [
+      opt.id,
+      (opt.compatibleWith as string[]).map(
+        (partner) => actualIdByCanonical.get(partner) ?? partner,
+      ),
+    ]),
+);
+
+function serializeFeature(feature: ArchetypeFeatureEntry) {
+  const toJson = (value: unknown, fallback: unknown) => JSON.stringify(value ?? fallback);
+  const archetypeId = feature.isAlternateClassFeature
+    ? feature.id
+    : feature.archetypeId;
+  return {
+    id: feature.id,
+    name: feature.name,
+    archetypeId,
+    level: JSON.stringify(feature.level),
+    replaces: toJson(feature.replaces, []),
+    alters: toJson(feature.alters, []),
+    mutuallyExclusive: JSON.stringify(feature.mutuallyExclusive !== false),
+    nonExclusiveTargets: toJson(feature.nonExclusiveTargets, []),
+    compatibleWith: toJson(compatibleByArchetype.get(archetypeId), []),
+    classOverrides: toJson(feature.classOverrides, {}),
+  };
+}
+
+const renderedFeatures = await Promise.all(
+  archetypeFeatures.map(async (feature) => ({
+    ...serializeFeature(feature),
+    Content: await renderFeatureContent(archetypeFeatureCollEntries.get(feature.id)),
+  })),
+);
 ---
 
 {options.length > 0 && (
@@ -32,30 +78,27 @@ const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
   </div>
 )}
 
-<div class="archetype-warning-banner" role="alert" style="display: none;"></div>
+<div class="archetype-warning-banner" role="alert" aria-live="assertive" hidden></div>
 
-{archetypeFeatures.map(async (feature) => {
-  const collEntry = archetypeFeatureCollEntries.get(feature.id);
-  const { Content } = collEntry ? await render(collEntry) : { Content: null };
-  const templateArchId = feature.isAlternateClassFeature ? feature.id : feature.archetypeId;
-  return (
-    <template
-      class="archetype-feature-template"
-      data-feature-id={feature.id}
-      data-name={feature.name}
-      data-archetype-id={templateArchId}
-      data-level={JSON.stringify(feature.level)}
-      data-replaces={JSON.stringify(feature.replaces || [])}
-      data-alters={JSON.stringify(feature.alters || [])}
-      data-mutually-exclusive={JSON.stringify(feature.mutuallyExclusive !== false)}
-      data-class-overrides={JSON.stringify(feature.classOverrides || {})}
-    >
-      <div class="archetype-feature-rendered-content">
-        {Content ? <Content /> : null}
-      </div>
-    </template>
-  );
-})}
+{renderedFeatures.map(({ Content, ...feature }) => (
+  <template
+    class="archetype-feature-template"
+    data-feature-id={feature.id}
+    data-name={feature.name}
+    data-archetype-id={feature.archetypeId}
+    data-level={feature.level}
+    data-replaces={feature.replaces}
+    data-alters={feature.alters}
+    data-mutually-exclusive={feature.mutuallyExclusive}
+    data-non-exclusive-targets={feature.nonExclusiveTargets}
+    data-compatible-with={feature.compatibleWith}
+    data-class-overrides={feature.classOverrides}
+  >
+    <div class="archetype-feature-rendered-content">
+      {Content ? <Content /> : null}
+    </div>
+  </template>
+))}
 
 <script>
 import {
@@ -85,6 +128,7 @@ interface SnapshotArchetypeOption {
   prefSystem?: string;
   prefProvenance?: string;
   order: number;
+  optionEl: HTMLOptionElement;
 }
 
 function snapshotSelectOptions(
@@ -98,6 +142,7 @@ function snapshotSelectOptions(
     prefSystem: opt.dataset.optPrefSystem,
     prefProvenance: opt.dataset.optPrefProvenance,
     order: idx + 1,
+    optionEl: opt,
   }));
 }
 
@@ -107,7 +152,7 @@ function readSelectedValues(ts: any): string[] {
   return raw ? [String(raw)] : [];
 }
 
-function syncArchetypeUrlParam(values: string[], replace = false): void {
+function syncArchetypeUrlParam(values: string[]): void {
   const urlParams = new URLSearchParams(window.location.search);
   if (values.length > 0) {
     urlParams.set('archetypes', values.join(','));
@@ -119,12 +164,7 @@ function syncArchetypeUrlParam(values: string[], replace = false): void {
     window.location.pathname +
     (query ? '?' + query : '') +
     window.location.hash;
-  const state = Object.assign({}, window.history.state, { path: newUrl });
-  if (replace) {
-    window.history.replaceState(state, '', newUrl);
-  } else {
-    window.history.pushState(state, '', newUrl);
-  }
+  window.history.replaceState(window.history.state, '', newUrl);
 }
 
 function applyOptionVisibilityToTomSelect(
@@ -158,10 +198,12 @@ function applyOptionVisibilityToTomSelect(
           name: opt.name,
           desc: opt.desc,
           $order: opt.order,
+          $option: opt.optionEl,
         });
         optionsChanged = true;
       }
     } else if (present) {
+      opt.optionEl.selected = false;
       ts.removeOption(opt.value, true);
       optionsChanged = true;
     }
@@ -184,6 +226,12 @@ document.addEventListener('astro:before-swap', () => {
 
 function readTemplateFeature(t: HTMLTemplateElement): RenderedSwapFeature {
   const body = t.content.querySelector('.archetype-feature-rendered-content');
+  const nonExclusiveTargets = t.dataset.nonExclusiveTargets
+    ? (JSON.parse(t.dataset.nonExclusiveTargets) as string[])
+    : [];
+  const compatibleWith = t.dataset.compatibleWith
+    ? (JSON.parse(t.dataset.compatibleWith) as string[])
+    : [];
   return {
     featureId: t.dataset.featureId!,
     name: t.dataset.name!,
@@ -192,19 +240,29 @@ function readTemplateFeature(t: HTMLTemplateElement): RenderedSwapFeature {
     replaces: JSON.parse(t.dataset.replaces!),
     alters: JSON.parse(t.dataset.alters!),
     mutuallyExclusive: JSON.parse(t.dataset.mutuallyExclusive!),
+    ...(nonExclusiveTargets.length > 0 ? { nonExclusiveTargets } : {}),
+    ...(compatibleWith.length > 0 ? { compatibleWith } : {}),
     classOverrides: JSON.parse(t.dataset.classOverrides!),
     html: body?.innerHTML ?? '',
   };
 }
 
-function showWarning(banner: HTMLElement | null, message: string): void {
+function showWarning(
+  banner: HTMLElement | null,
+  message: string,
+  label = 'Archetype conflict',
+): void {
   if (!banner) return;
-  banner.style.display = message ? 'block' : 'none';
-  banner.innerHTML = message
-    ? '<strong class="warning-label">Archetype conflict</strong><span class="warning-text"></span>'
-    : '';
-  const text = banner.querySelector('.warning-text');
-  if (text) text.textContent = message;
+  banner.hidden = !message;
+  banner.innerHTML = '';
+  if (!message) return;
+  const strong = document.createElement('strong');
+  strong.className = 'warning-label';
+  strong.textContent = label;
+  const text = document.createElement('span');
+  text.className = 'warning-text';
+  text.textContent = message;
+  banner.append(strong, text);
 }
 
 /**
@@ -215,6 +273,7 @@ function createSwapper(
   optionName: (id: string) => string,
 ): {
   features: RenderedSwapFeature[];
+  baseNames: Map<string, string>;
   update: (selectedIds: string[]) => void;
 } {
   const banner = document.querySelector<HTMLElement>('.archetype-warning-banner');
@@ -235,7 +294,7 @@ function createSwapper(
     // The restore created new trait catalog elements; they need listeners.
     document.dispatchEvent(new CustomEvent(CLASS_FEATURES_RESET_EVENT));
     const active = features.filter((f) => selectedIds.includes(f.archetypeId));
-    const conflict = findArchetypeConflict(active);
+    const conflict = findArchetypeConflict(active, baseNames);
     showWarning(
       banner,
       conflict
@@ -253,7 +312,40 @@ function createSwapper(
     document.dispatchEvent(new CustomEvent(TOC_REFRESH_EVENT));
   }
 
-  return { features, update };
+  return { features, baseNames, update };
+}
+
+function hydrateArchetypesFromUrl(
+  ts: any,
+  optionNameById: Map<string, string>,
+  onApply: (ids: string[]) => void,
+): void {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (!urlParams.has('archetypes')) return;
+  const rawIds = (urlParams.get('archetypes') ?? '').split(',').filter(Boolean);
+  const requestedIds = Array.from(new Set(rawIds));
+  const activeIds = requestedIds.filter((id) =>
+    Object.prototype.hasOwnProperty.call(ts.options, id),
+  );
+  if (activeIds.length > 0) {
+    ts.setValue(activeIds, true);
+    if (activeIds.length !== rawIds.length) syncArchetypeUrlParam(activeIds);
+    onApply(activeIds);
+  } else {
+    syncArchetypeUrlParam([]);
+  }
+  const hiddenByPrefs = requestedIds
+    .filter((id) => !activeIds.includes(id) && optionNameById.has(id))
+    .map((id) => optionNameById.get(id) ?? id);
+  if (hiddenByPrefs.length === 0) return;
+  const banner = document.querySelector<HTMLElement>('.archetype-warning-banner');
+  if (banner?.hidden) {
+    showWarning(
+      banner,
+      `Hidden by active content preferences: ${hiddenByPrefs.join(', ')}.`,
+      'Archetype hidden',
+    );
+  }
 }
 
 document.addEventListener('astro:page-load', () => {
@@ -271,11 +363,33 @@ document.addEventListener('astro:page-load', () => {
   const selectEl = document.getElementById('archetype-select') as HTMLSelectElement | null;
   const allOptions = selectEl ? snapshotSelectOptions(selectEl) : [];
   const optionNameById = new Map(allOptions.map((opt) => [opt.value, opt.name]));
-  const { features, update } = createSwapper(
+  const { features, baseNames, update } = createSwapper(
     (id) => optionNameById.get(id) ?? id,
   );
 
   // ── TomSelect initialization (T-005) ──────────────────────────────────────
+
+  function updateOptionDisabled(optValue: string, opt: any, disabled: boolean): void {
+    if (opt.disabled === disabled) return;
+    opt.disabled = disabled;
+    // TomSelect leaves detached cached `$div` elements stale when a search
+    // query filtered them out of `dropdown_content`.
+    if (opt.$div && !activeTomSelect.dropdown_content?.contains(opt.$div)) {
+      opt.$div.remove();
+      delete opt.$div;
+    }
+    const wasActive = activeTomSelect.activeOption?.dataset?.value === optValue;
+    activeTomSelect.updateOption(optValue, opt);
+    // Keep keyboard navigation from getting stranded on a disabled activeOption.
+    if (disabled && wasActive) {
+      const nextSelectable = activeTomSelect.selectable?.()?.[0];
+      if (nextSelectable) {
+        activeTomSelect.setActiveOption(nextSelectable);
+      } else {
+        activeTomSelect.clearActiveOption();
+      }
+    }
+  }
 
   function syncOptionCompatibility(currentSelected: string[]): void {
     if (!activeTomSelect) return;
@@ -283,14 +397,15 @@ document.addEventListener('astro:page-load', () => {
       const isSelected = currentSelected.includes(optValue);
       const opt = activeTomSelect.options[optValue];
       if (!isSelected) {
-        const comp = isArchetypeCompatible(optValue, currentSelected, features);
-        if (opt.disabled !== !comp) {
-          opt.disabled = !comp;
-          activeTomSelect.updateOption(optValue, opt);
-        }
+        const comp = isArchetypeCompatible(
+          optValue,
+          currentSelected,
+          features,
+          baseNames,
+        );
+        updateOptionDisabled(optValue, opt, !comp);
       } else if (opt.disabled) {
-        opt.disabled = false;
-        activeTomSelect.updateOption(optValue, opt);
+        updateOptionDisabled(optValue, opt, false);
       }
     });
   }
@@ -300,7 +415,7 @@ document.addEventListener('astro:page-load', () => {
     const { optionsChanged, selectionChanged, keptSelected } =
       applyOptionVisibilityToTomSelect(activeTomSelect, allOptions, prefs);
     if (selectionChanged) {
-      syncArchetypeUrlParam(keptSelected, true);
+      syncArchetypeUrlParam(keptSelected);
       update(keptSelected);
       syncOptionCompatibility(keptSelected);
     } else if (optionsChanged && keptSelected.length > 0) {
@@ -326,7 +441,7 @@ document.addEventListener('astro:page-load', () => {
       onChange: function(values: string[]) {
         if (signal.aborted) return;
         const currentSelected = values || [];
-        syncArchetypeUrlParam(currentSelected, false);
+        syncArchetypeUrlParam(currentSelected);
         update(currentSelected);
         syncOptionCompatibility(currentSelected);
       }
@@ -339,24 +454,10 @@ document.addEventListener('astro:page-load', () => {
     };
     document.addEventListener('spheres:preferences-applied', onPreferencesChanged, { signal });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialArchetypes = urlParams.get('archetypes');
-    if (initialArchetypes && activeTomSelect) {
-      const requestedIds = initialArchetypes.split(',').filter(Boolean);
-      const activeIds = requestedIds.filter((id) =>
-        Object.prototype.hasOwnProperty.call(activeTomSelect.options, id),
-      );
-      if (activeIds.length > 0) {
-        activeTomSelect.setValue(activeIds, true);
-        if (activeIds.length < requestedIds.length) {
-          syncArchetypeUrlParam(activeIds, true);
-        }
-        update(activeIds);
-        syncOptionCompatibility(activeIds);
-      } else {
-        syncArchetypeUrlParam([], true);
-      }
-    }
+    hydrateArchetypesFromUrl(activeTomSelect, optionNameById, (activeIds) => {
+      update(activeIds);
+      syncOptionCompatibility(activeIds);
+    });
   }
 });
 </script>
@@ -455,6 +556,8 @@ document.addEventListener('astro:page-load', () => {
     font-family: var(--font-display) !important;
     font-weight: 600;
     padding: 2px 6px 2px 10px !important;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   :global(.archetypes-selector-group .ts-wrapper.multi .ts-control > div .remove) {
@@ -470,8 +573,8 @@ document.addEventListener('astro:page-load', () => {
 
   /* ── Conflict warning banner ── */
   .archetype-warning-banner {
-    margin-top: 0.5rem;
-    margin-bottom: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
     background: color-mix(in srgb, var(--clr-brand) 8%, var(--clr-bg));
     border: 1px solid var(--clr-border);
     border-left: 3px solid var(--clr-brand);
@@ -479,6 +582,10 @@ document.addEventListener('astro:page-load', () => {
     padding: var(--sp-3) var(--sp-4);
     border-radius: var(--radius);
     font-size: var(--fs-sm);
+  }
+
+  .archetype-warning-banner[hidden] {
+    display: none;
   }
 
   :global(.archetype-warning-banner .warning-label) {

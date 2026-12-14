@@ -9,7 +9,8 @@ replaces:
 alters:
   - "pf1e-dual-identity"
   - "pf1e-vigilante-talents"
-mutuallyExclusive: false
+nonExclusiveTargets:
+  - "pf1e-vigilante-talents"
 tags: []
 ---
 

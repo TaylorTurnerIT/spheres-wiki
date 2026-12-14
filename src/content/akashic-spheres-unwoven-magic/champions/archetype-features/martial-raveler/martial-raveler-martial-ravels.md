@@ -3,6 +3,9 @@ id: martial-raveler-martial-ravels
 name: Martial Ravels
 level: 1
 tags: []
+alters:
+  - raveler-ravels
+mutuallyExclusive: false
 ---
 
 A martial raveler uses their practitioner modifier to determine their ravel modifier.

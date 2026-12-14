@@ -110,6 +110,10 @@ const browseFeatsHref = url(
 const rendered = collEntry ? await render(collEntry) : null;
 const FeatContent = rendered?.Content ?? null;
 const headings = rendered?.headings ?? [];
+const orderedTagIds = buildOrderedTagIds(feat, bookMetaMap, tagMap, {
+  showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"),
+  currentSphereId: sphere?.id,
+});
 ---
 <EntryDetailPage
   system={system!}
@@ -122,7 +126,7 @@ const headings = rendered?.headings ?? [];
   ]}
   name={feat.name}
   transitionName={`entry-title-${feat.id}`}
-  tagIds={buildOrderedTagIds(feat, bookMetaMap, tagMap, { showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"), currentSphereId: sphere?.id })}
+  tagIds={orderedTagIds}
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
@@ -138,7 +142,7 @@ const headings = rendered?.headings ?? [];
   pagefindMeta={{
     title: feat.name,
     ...(sphere ? { sphere: sphere.name } : {}),
-    tags: feat.tags.join(", "),
+    tags: orderedTagIds.join(", "),
     type: "feat",
     system: sysConfig.label,
   }}

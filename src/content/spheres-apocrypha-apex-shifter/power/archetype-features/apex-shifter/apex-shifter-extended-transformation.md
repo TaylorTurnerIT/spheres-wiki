@@ -8,7 +8,8 @@ replaces:
   - shifter-lingering-transformation
 alters:
   - shifter-extended-transformation-sp
-mutuallyExclusive: false
+nonExclusiveTargets:
+  - shifter-extended-transformation-sp
 tags: []
 ---
 

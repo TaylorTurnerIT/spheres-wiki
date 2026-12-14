@@ -1,8 +1,10 @@
 ---
-id: "dreadlord-call-in-a-dark-specialist"
-name: "Call In A Dark Specialist"
+id: dreadlord-call-in-a-dark-specialist
+name: Call In A Dark Specialist
 level: 1
 tags: []
+alters:
+  - commander-logistic-specialty
 ---
 
 The dreadlord's network of contacts is a bit… different from that of a normal commander. The following options replace those granted by the call in a specialist logistics specialty:

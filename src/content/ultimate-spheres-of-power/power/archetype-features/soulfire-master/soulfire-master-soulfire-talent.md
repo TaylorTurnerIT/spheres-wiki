@@ -1,8 +1,10 @@
 ---
-id: "soulfire-master-soulfire-talent"
-name: "Soulfire Talent"
+id: soulfire-master-soulfire-talent
+name: Soulfire Talent
 level: 4
 tags: []
+replaces:
+  - thaumaturge-bonus-feats
 ---
 
 At 4th level, the Soulfire Master gains the Soulfire feat even if he does not meet the prerequisites.

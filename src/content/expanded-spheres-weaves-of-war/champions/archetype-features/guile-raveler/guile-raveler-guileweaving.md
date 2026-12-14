@@ -6,7 +6,6 @@ tags:
   - supernatural
 replaces:
   - raveler-bonus-feats
-  - raveler-casting
 ---
 
 Ravelers can also use the magical powers of their ravels to empower their skill abilities. Whenever the raveler uses an ability of a skill sphere, they can choose to unweave one of their ravels as part of using the effect. They can also unweave one of their ravels as a swift action to enhance the abilities of a continuous effect granted by a skill sphere. Unweaving one of their ravels briefly empowers that ability with their magic, allowing them to treat their skill ranks with that ability as 1 higher when determining the effects of that ability. This bonus further increases by 1 at 5th level, and every 4 levels thereafter.

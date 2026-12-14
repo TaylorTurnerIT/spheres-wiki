@@ -263,6 +263,7 @@ export const entrySchema = z.discriminatedUnion("type", [
     ...baseFields,
     className: z.string(),
     spheres: z.array(z.string()).optional(),
+    compatibleWith: z.array(z.string()).optional(),
   }),
   z.object({
     type: z.literal("archetype-feature"),
@@ -272,6 +273,7 @@ export const entrySchema = z.discriminatedUnion("type", [
     replaces: z.array(z.string()).optional(),
     alters: z.array(z.string()).optional(),
     mutuallyExclusive: z.boolean().default(true),
+    nonExclusiveTargets: z.array(z.string()).optional(),
     classOverrides: z.record(z.string(), z.string()).optional(),
     isAlternateClassFeature: z.boolean().optional(),
   }),

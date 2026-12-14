@@ -1,7 +1,7 @@
 ---
 id: spirit-wielder-coax-the-weapon-spirit
 name: Coax The Weapon-Spirit
-level: 1
+level: 2
 tags:
   - supernatural
 replaces:

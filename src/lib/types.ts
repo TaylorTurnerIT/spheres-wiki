@@ -233,6 +233,7 @@ export type ClassTraitEntry = BaseEntry & {
   className: string;
   canonicalClassName?: string;
   featureId: string;
+  canonicalFeatureId?: string;
   requires?: string;
 };
 
@@ -247,16 +248,22 @@ export type ArchetypeEntry = BaseEntry & {
   className: string;
   canonicalClassName?: string;
   spheres?: string[];
+  compatibleWith?: string[];
 };
 
 export type ArchetypeFeatureEntry = BaseEntry & {
   type: "archetype-feature";
   system: string;
   archetypeId: string;
+  canonicalArchetypeId?: string;
   level: number | number[];
   replaces?: string[];
+  canonicalReplaces?: string[];
   alters?: string[];
+  canonicalAlters?: string[];
   mutuallyExclusive?: boolean;
+  nonExclusiveTargets?: string[];
+  canonicalNonExclusiveTargets?: string[];
   classOverrides?: Record<string, string>;
   isAlternateClassFeature?: boolean;
 };

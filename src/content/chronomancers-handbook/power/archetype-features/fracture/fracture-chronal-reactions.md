@@ -4,7 +4,7 @@ name: "Chronal Reactions"
 archetypeId: "fracture"
 level: 2
 replaces:
-  - "pf1e-bonus-feat-normally"
+  - "pf1e-bonus-feat"
 tags: ["extraordinary"]
 ---
 

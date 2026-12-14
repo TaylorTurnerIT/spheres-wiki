@@ -3,6 +3,9 @@ id: guile-raveler-variant-extemporaneous-guile-raveler
 name: Variant Extemporaneous Guile Raveler
 level: 1
 tags: []
+alters:
+  - raveler-blended-training
+mutuallyExclusive: false
 ---
 
 A guile raveler can choose to take the following variant to their archetype, grantng them greater versatility in exchange for a reduced pool of talents

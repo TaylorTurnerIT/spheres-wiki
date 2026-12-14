@@ -408,7 +408,8 @@ function apply(ctx: Ctx): void {
 
 function queryFor(state: BrowseState): string {
   const qs = serializeBrowseParams(state);
-  return qs ? `?${qs}` : window.location.pathname;
+  const base = qs ? `?${qs}` : window.location.pathname;
+  return base + window.location.hash;
 }
 
 function orderedGroups(els: BrowseEls, mode: string): HTMLElement[] {
@@ -693,25 +694,48 @@ function bindJumpStrip(ctx: Ctx): void {
 }
 
 function bindEvents(ctx: Ctx): void {
-  ctx.els.search.addEventListener("input", () => {
-    clearDebounce(ctx);
-    ctx.debounce = setTimeout(() => apply(ctx), DEBOUNCE_MS);
+  const { signal } = ctx.controller;
+  ctx.els.search.addEventListener(
+    "input",
+    () => {
+      clearDebounce(ctx);
+      ctx.debounce = setTimeout(() => apply(ctx), DEBOUNCE_MS);
+    },
+    { signal },
+  );
+  ctx.els.sort.addEventListener("change", () => void changeSort(ctx), {
+    signal,
   });
-  ctx.els.sort.addEventListener("change", () => void changeSort(ctx));
-  ctx.els.desc?.addEventListener("change", async () => {
-    clearDebounce(ctx);
-    if (ctx.els.desc?.checked) {
-      await loadDescText(ctx);
-    } else {
-      setDescStatus(ctx, null);
-    }
-    apply(ctx);
-  });
-  ctx.els.reset.addEventListener("click", () => resetFilters(ctx));
-  ctx.els.activeReset?.addEventListener("click", () => {
-    resetFilters(ctx);
-    ctx.els.search.focus();
-  });
+  ctx.els.desc?.addEventListener(
+    "change",
+    async () => {
+      clearDebounce(ctx);
+      if (ctx.els.desc?.checked) {
+        await loadDescText(ctx);
+      } else {
+        setDescStatus(ctx, null);
+      }
+      apply(ctx);
+    },
+    { signal },
+  );
+  ctx.els.reset.addEventListener("click", () => resetFilters(ctx), { signal });
+  ctx.els.activeReset?.addEventListener(
+    "click",
+    () => {
+      resetFilters(ctx);
+      ctx.els.search.focus();
+    },
+    { signal },
+  );
+  document.addEventListener(
+    "spheres:preferences-applied",
+    () => {
+      ctx.prefs = readPreferences();
+      apply(ctx);
+    },
+    { signal },
+  );
   bindJumpStrip(ctx);
 }
 
@@ -1164,6 +1188,8 @@ function scheduleTailLoad(ctx: Ctx): void {
 }
 
 function initBrowseFilter(): void {
+  destroyActiveContexts();
+  destroyActiveSelects();
   const els = collectEls();
   if (!els) return;
 
@@ -1182,8 +1208,11 @@ function initBrowseFilter(): void {
   bindEvents(ctx);
 
   const start = async () => {
-    if (state.desc && ctx.searchTextUrl) await loadDescText(ctx);
     apply(ctx);
+    if (state.desc && ctx.searchTextUrl) {
+      await loadDescText(ctx);
+      if (!ctx.destroyed) apply(ctx);
+    }
     scheduleTailLoad(ctx);
   };
   void start();

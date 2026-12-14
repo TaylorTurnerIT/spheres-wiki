@@ -5,6 +5,7 @@ archetypeId: "storm-herald"
 level: 1
 alters:
   - "pf1e-weapon-and-armor-proficiencies"
+mutuallyExclusive: false
 tags: []
 ---
 

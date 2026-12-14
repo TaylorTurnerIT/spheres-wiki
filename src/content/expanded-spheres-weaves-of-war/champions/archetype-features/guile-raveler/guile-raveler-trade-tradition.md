@@ -3,8 +3,8 @@ id: guile-raveler-trade-tradition
 name: Trade Tradition
 level: 1
 tags: []
-replaces:
-  - raveler-casting
+classOverrides:
+  classSkills: Replaced by a trade tradition.
 ---
 
 If this is this character's first level in any class, the guile raveler may select a trade tradition of their choice, and have a competent trade rank.

@@ -1,9 +1,10 @@
 ---
-id: "luminary-empathic-sense"
-name: "Empathic Sense"
+id: luminary-empathic-sense
+name: Empathic Sense
 level: 1
-tags: ["supernatural"]
-replaces:
+tags:
+  - supernatural
+alters:
   - envoy-influence
 ---
 

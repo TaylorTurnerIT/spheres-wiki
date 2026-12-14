@@ -1,8 +1,10 @@
 ---
-id: "egregore-psionics"
-name: "Psionics"
+id: egregore-psionics
+name: Psionics
 level: 1
 tags: []
+alters:
+  - symbiat-psionics-su
 ---
 
 The egregore's psionics work differently, on a more purely mental level.

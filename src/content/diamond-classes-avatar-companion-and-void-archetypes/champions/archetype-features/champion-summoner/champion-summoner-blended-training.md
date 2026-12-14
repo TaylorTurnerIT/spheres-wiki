@@ -4,7 +4,7 @@ name: Blended Training
 level: 1
 tags: []
 replaces:
-  - pf1e-magic-talents-granted-by-sphere-summoner
+  - pf1e-magic-talents
 ---
 
 A champion summoner gains a combat or magic talent every time they gain a caster level. Champion summoners use their casting ability modifier as their practitioner modifier.

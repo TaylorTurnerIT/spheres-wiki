@@ -1,8 +1,10 @@
 ---
-id: "wardmage"
-name: "Wardmage"
+id: wardmage
+name: Wardmage
 className: mageknight
 tags: []
+spheres:
+  - war
 ---
 
 The Wardmage is capable of generating Mystic Wards, special connections that allow them to protect designated allies from the many threats that adventurers face.

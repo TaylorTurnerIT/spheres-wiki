@@ -1,8 +1,12 @@
 ---
-id: "resizer-weapon-and-armor-proficiencies"
-name: "Weapon and Armor Proficiencies"
+id: resizer-weapon-and-armor-proficiencies
+name: Weapon and Armor Proficiencies
 level: 1
 tags: []
+replaces:
+  - mageknight-magic-talents
+alters:
+  - mageknight-weapon-and-armor-proficiency
 ---
 
 The resizer does not gain proficiency in medium armor.

@@ -5,7 +5,7 @@ level: 2
 tags:
   - extraordinary
 replaces:
-  - pf1e-instances-of-brawlers-flurry
+  - pf1e-brawlers-flurry
 ---
 
 From 2nd level on, whenever the brutal pummeler uses the attack action to attack with an unarmed strike, a weapon from the close fighter weapon group, or a weapon with the monk special feature, she may make one additional attack with an unarmed strike, a weapon from the close fighter weapon group, or a weapon with the monk special feature as a free action, but both attacks take a -2 penalty.

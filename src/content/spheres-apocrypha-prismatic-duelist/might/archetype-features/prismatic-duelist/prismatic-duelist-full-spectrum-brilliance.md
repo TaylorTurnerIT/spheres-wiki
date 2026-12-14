@@ -5,7 +5,7 @@ archetypeId: prismatic-duelist
 level: 15
 replaces:
   - pf1e-swashbuckler-weapon-training-3
-  - pf1e-4
+  - pf1e-swashbuckler-weapon-training-4
 tags:
   - supernatural
 ---

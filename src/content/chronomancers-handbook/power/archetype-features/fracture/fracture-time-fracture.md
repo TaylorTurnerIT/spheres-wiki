@@ -4,7 +4,7 @@ name: "Time Fracture"
 archetypeId: "fracture"
 level: 6
 replaces:
-  - "pf1e-bonus-feat-normally"
+  - "pf1e-bonus-feat"
 tags: ["supernatural"]
 ---
 

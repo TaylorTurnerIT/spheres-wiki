@@ -1,9 +1,13 @@
 ---
-id: "iron-mage-saving-throws"
-name: "Saving Throws"
-archetypeId: "iron-mage"
+id: iron-mage-saving-throws
+name: Saving Throws
+archetypeId: iron-mage
 level: 1
 tags: []
+classOverrides:
+  fortSaveProgression: good
+  refSaveProgression: poor
+  willSaveProgression: good
 ---
 
 The iron mage has good Fortitude and Will saves, and poor Reflex saves.

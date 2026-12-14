@@ -5,8 +5,6 @@ archetypeId: "storm-herald"
 level: 1
 replaces:
   - "pf1e-inspired-rage"
-  - "pf1e-feats"
-  - "pf1e-abilities"
   - "pf1e-song-of-strength"
   - "pf1e-song-of-the-fallen"
 tags: ["supernatural"]

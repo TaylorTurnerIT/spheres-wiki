@@ -4,6 +4,9 @@ name: Unweave Reality
 level: 2
 tags:
   - supernatural
+alters:
+  - raveler-blended-training
+mutuallyExclusive: false
 ---
 
 At 2nd level, the reality striker has learned to utilize their ability to weave and unweave magic offensively to unweave the very magic that makes up objects and creatures. The reality striker may use this ability in one of two ways, an unweaving burst or an unweaving strike.

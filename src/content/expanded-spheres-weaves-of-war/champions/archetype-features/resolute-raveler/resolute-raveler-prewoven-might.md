@@ -5,6 +5,7 @@ level: 2
 tags: []
 alters:
   - raveler-mightweaving
+  - raveler-blended-training
 ---
 
 A resolute raveler does not gain the mightweaving class feature.

@@ -10,6 +10,7 @@ import rehypeScopeSubentryHeadingIds from "./src/lib/rehypeScopeSubentryHeadingI
 import rehypeTableScroll from "./src/lib/rehypeTableScroll.ts";
 import remarkArticleHeadings from "./src/lib/remarkArticleHeadings.ts";
 import remarkEntryLinks from "./src/lib/remarkEntryLinks.ts";
+import remarkStripBodySource from "./src/lib/remarkStripBodySource.ts";
 import remarkStripTocFlags from "./src/lib/remarkStripTocFlags.ts";
 
 // Astro/Vite legitimately attach many listeners to one dev FSWatcher in this
@@ -58,6 +59,7 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [
         [remarkEntryLinks, { base: siteBase }],
+        remarkStripBodySource,
         remarkStripTocFlags,
         remarkArticleHeadings,
       ],

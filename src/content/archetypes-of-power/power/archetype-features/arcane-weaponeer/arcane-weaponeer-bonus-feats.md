@@ -4,7 +4,7 @@ name: Bonus Feats
 level: 1
 tags: []
 alters:
-  - pf1e-arcane-weaponeers-bonus-feats
+  - pf1e-bonus-feats
 ---
 
 The arcane weaponeer may select combat feats, item creation feats, magic talents, or metamagic feats for his bonus feats.

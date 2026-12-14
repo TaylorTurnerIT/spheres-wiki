@@ -11,6 +11,7 @@ import {
   sourceSubAbility,
   splitCellText,
 } from "../../src/lib/archetypeSwapTable";
+import { buildSpecialCell } from "../../src/lib/specialFeatureLink";
 
 const BASE = [
   { id: "bond-su", name: "Bond (Su)", level: 1 },
@@ -35,7 +36,8 @@ function tocEntry(id: string, name: string): string {
 function renderPage(): void {
   const pageOrder = [BASE[0], BASE[2], BASE[1]];
   document.body.innerHTML = `
-    <span id="class-val-hit-die">d10</span>
+    <span id="class-val-hitDie">10</span>
+    <span id="class-val-skillRanks">4</span>
     <nav class="sphere-mobile-toc-body">${pageOrder
       .map(
         (f) =>
@@ -43,12 +45,12 @@ function renderPage(): void {
       )
       .join("")}</nav>
     <table class="class-progression-table">
-      <thead><tr><th>Level</th><th>Special</th></tr></thead>
+      <thead><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Special</th></tr></thead>
       <tbody>
-        <tr><td>1st</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
-        <tr><td>2nd</td><td>${link("trick", "Trick")}</td></tr>
-        <tr><td>3rd</td><td>${link("training", "Training")}</td></tr>
-        <tr><td>4th</td><td>Bond +2 (acid, cold), trick</td></tr>
+        <tr><td>1st</td><td>+1</td><td>+0</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
+        <tr><td>2nd</td><td>+2</td><td>+0</td><td>${link("trick", "Trick")}</td></tr>
+        <tr><td>3rd</td><td>+3</td><td>+1</td><td>${link("training", "Training")}</td></tr>
+        <tr><td>4th</td><td>+4</td><td>+1</td><td>Bond +2 (acid, cold), trick</td></tr>
       </tbody>
     </table>
     <main>${pageOrder.map(card).join("")}</main>
@@ -81,7 +83,7 @@ const archetypeName = () => "Arc";
 /** Replace the last two Special cells with plain text. */
 function renderSpecial(third: string, fourth: string): void {
   const cells = document.querySelectorAll(
-    ".class-progression-table td:nth-child(2)",
+    ".class-progression-table td:nth-child(4)",
   );
   cells[2].textContent = third;
   cells[3].textContent = fourth;
@@ -99,7 +101,7 @@ const visibleCards = () =>
   Array.from(document.querySelectorAll<HTMLElement>(".class-feature"))
     .filter((node) => node.style.display !== "none")
     .map((node) => node.id);
-const special = () => texts(".class-progression-table td:nth-child(2)");
+const special = () => texts(".class-progression-table td:nth-child(4)");
 
 beforeEach(renderPage);
 
@@ -293,7 +295,12 @@ describe("applyArchetypeSwap", () => {
       [
         feature("merge", "Merge", {
           replaces: ["bond-su", "trick"],
-          classOverrides: { "hit-die": "d8" },
+          classOverrides: {
+            hitDie: "d8",
+            skillRanks: "6 + Int modifier",
+            babProgression: "half",
+            fortSaveProgression: "good",
+          },
         }),
       ],
       archetypeName,
@@ -303,7 +310,50 @@ describe("applyArchetypeSwap", () => {
     expect(special()).toEqual(["Merge", "Merge", "Training", "Merge"]);
     expect(hrefs(".toc-list a")).toEqual(["#merge", "#training"]);
     expect(hrefs(".sphere-mobile-toc-body a")).toEqual(["#merge", "#training"]);
-    expect(texts("#class-val-hit-die")).toEqual(["d8"]);
+    expect(texts("#class-val-hitDie")).toEqual(["8"]);
+    expect(texts("#class-val-skillRanks")).toEqual(["6"]);
+    expect(texts(".class-progression-table td:nth-child(2)")).toEqual([
+      "+0",
+      "+1",
+      "+1",
+      "+2",
+    ]);
+    expect(texts(".class-progression-table td:nth-child(3)")).toEqual([
+      "+2",
+      "+3",
+      "+3",
+      "+4",
+    ]);
+  });
+
+  it("removes base trait catalogs, base source labels, and TOC sub-links when replacing a slot", () => {
+    const bondCard = document.getElementById("bond-su");
+    bondCard?.insertAdjacentHTML(
+      "beforeend",
+      `<button class="trait-catalog-toggle">Traits</button><div class="trait-catalog-wrapper">Trait list</div>`,
+    );
+    document
+      .querySelector('.toc-category[data-toc-section="bond-su"]')
+      ?.insertAdjacentHTML(
+        "beforeend",
+        `<ul class="toc-sub-list"><li><a href="#t1">Trait 1</a></li></ul>`,
+      );
+
+    applyArchetypeSwap(
+      document,
+      [feature("swap", "Swap", { level: 5, replaces: ["bond-su"] })],
+      archetypeName,
+    );
+
+    const swapped = document.getElementById("swap");
+    expect(swapped?.querySelector(".trait-catalog-toggle")).toBeNull();
+    expect(swapped?.querySelector(".trait-catalog-wrapper")).toBeNull();
+    expect(swapped?.querySelector(".talent-source")).toBeNull();
+    expect(swapped?.querySelector(".badge--archetype")?.textContent).toBe(
+      "Arc",
+    );
+    expect(swapped?.dataset.level).toBe("5");
+    expect(document.querySelector(".toc-sub-list")).toBeNull();
   });
 
   it("recomputes Base Attack Bonus cells when an active feature overrides babProgression", () => {
@@ -423,5 +473,151 @@ describe("plain table cells", () => {
       "channel-energy",
     );
     expect(matchBaseFeature("Channeling", names)).toBeUndefined();
+  });
+
+  it("matches plural base feature names and curly apostrophes against table entries", () => {
+    const pluralNames = new Map([
+      ["bonus-feats", "Bonus Feats"],
+      ["wraith-haunts", "Wraith Haunts"],
+      ["thiefs-mark", "Thief’s Mark (Ex)"],
+    ]);
+    expect(matchBaseFeature("Bonus feat", pluralNames)).toBe("bonus-feats");
+    expect(matchBaseFeature("Wraith haunt", pluralNames)).toBe("wraith-haunts");
+    expect(matchBaseFeature("thief's mark +1", pluralNames)).toBe(
+      "thiefs-mark",
+    );
+  });
+
+  it("merges recurring specialSource base features and unlinked entries without duplicating L1 summaries", () => {
+    const baseNames = new Map([
+      ["technician-inventions", "Inventions"],
+      ["technician-danger-sense", "Danger Sense (Ex)"],
+      ["shifter-spell-pool", "Spell Pool"],
+    ]);
+    const techCell = buildSpecialCell(
+      [{ id: "technician-danger-sense", name: "Danger Sense (Ex)" }],
+      "Danger sense +1, invention (2), improvements (3)",
+      baseNames,
+    );
+    expect(techCell).toContain('href="#technician-danger-sense"');
+    expect(techCell).toContain('href="#technician-inventions"');
+    expect(techCell).toContain(">invention (2)</a>");
+    expect(techCell).toContain("improvements (3)");
+
+    const shifterCell = buildSpecialCell(
+      [{ id: "shifter-spell-pool", name: "Spell Pool" }],
+      "Spell pool, spell points",
+      baseNames,
+    );
+    expect(shifterCell).not.toContain("spell points");
+
+    const advisorCell = buildSpecialCell(
+      [{ id: "advisor-lessons", name: "Advisor Lessons" }],
+      "Factotum +1, lesson",
+      new Map([["advisor-lessons", "Advisor Lessons"]]),
+    );
+    expect(advisorCell).not.toContain("lesson<");
+    expect(advisorCell).not.toMatch(/,\s*lesson$/);
+    expect(advisorCell).toContain("Factotum +1");
+
+    const escapedCell = buildSpecialCell(
+      [],
+      "<script>alert(1)</script>",
+      new Map(),
+    );
+    expect(escapedCell).toBe("&lt;script&gt;alert(1)&lt;/script&gt;");
+  });
+
+  it("keeps both non-exclusive archetypes when stacking replacements at different levels", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("alpha", "Alpha", {
+          archetypeId: "one",
+          level: 1,
+          replaces: ["bond-su"],
+          mutuallyExclusive: false,
+        }),
+        feature("beta", "Beta", {
+          archetypeId: "two",
+          level: 3,
+          replaces: ["bond-su"],
+          mutuallyExclusive: false,
+        }),
+      ],
+      (id) => id.toUpperCase(),
+    );
+
+    expect(special()[3]).toBe("Alpha, Beta, trick");
+  });
+
+  it("matches SHORT_BASE_ALIASES in matchBaseFeature and links specialSource when featsAtLevel is empty", () => {
+    const names = new Map([
+      ["reaper-reaper-cult", "Reaper Cult"],
+      ["eliciter-emotions", "Emotions"],
+    ]);
+    expect(matchBaseFeature("Cult (ability)", names)).toBe(
+      "reaper-reaper-cult",
+    );
+    const cell = buildSpecialCell([], "Emotion", names);
+    expect(cell).toContain('href="#eliciter-emotions"');
+    expect(cell).toContain(">Emotion</a>");
+  });
+
+  it("keeps dedicated progression-column features like Magic Talents when only level 1 is replaced", () => {
+    document.body.innerHTML = `
+      <table class="class-progression-table">
+        <thead><tr><th>Level</th><th>Special</th><th>Magic Talents</th></tr></thead>
+        <tbody>
+          <tr><td>1st</td><td class="col-special"><a href="#casting" class="table-feature-link">Casting</a></td><td>0 (+2)</td></tr>
+          <tr><td>2nd</td><td class="col-special">—</td><td>1</td></tr>
+          <tr><td>3rd</td><td class="col-special">—</td><td>1</td></tr>
+          <tr><td>4th</td><td class="col-special">—</td><td>2</td></tr>
+        </tbody>
+      </table>
+      <div class="class-features-section">
+        ${card({ id: "casting", name: "Casting", level: 1 })}
+        ${card({ id: "magic-talents", name: "Magic Talents", level: 1 })}
+      </div>
+    `;
+    applyArchetypeSwap(
+      document,
+      [
+        feature("resizer-size", "Size Focus", {
+          archetypeId: "resizer",
+          level: 1,
+          replaces: ["magic-talents"],
+          html: "<p>This ability replaces the magic talent gained at 1st level.</p>",
+        }),
+      ],
+      (id) => id,
+    );
+    const mtCard = document.getElementById("magic-talents");
+    expect(mtCard?.style.display).not.toBe("none");
+  });
+
+  it("prefers a level-bound replacer over an unbound compatible replacer at that exact level", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("unbound-bf", "Bonus Feats", {
+          archetypeId: "casting-raveler",
+          level: 1,
+          replaces: ["bond-su"],
+          compatibleWith: ["card-caster"],
+          html: "<p>This replaces bond.</p>",
+        }),
+        feature("bound-l4", "Deckmaster", {
+          archetypeId: "card-caster",
+          level: 4,
+          replaces: ["bond-su"],
+          compatibleWith: ["casting-raveler"],
+          html: "<p>This replaces the bond gained at 4th level.</p>",
+        }),
+      ],
+      (id) => id,
+    );
+    expect(special()[0]).toBe("Bonus Feats");
+    expect(special()[3]).toBe("Deckmaster, trick");
   });
 });

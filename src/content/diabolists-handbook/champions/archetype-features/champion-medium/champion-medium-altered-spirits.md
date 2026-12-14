@@ -19,6 +19,8 @@ alters:
   - pf1e-absorb-blow
   - pf1e-energy-font
   - pf1e-legendary-trickster
+nonExclusiveTargets:
+  - pf1e-spirits
 ---
 
 Due to the champion medium's lack of spellcasting and unique access to various sphere-based abilities, several of their spirits function differently. The champion medium replaces the normal spirit abilities granted by the medium's spirits with the following.

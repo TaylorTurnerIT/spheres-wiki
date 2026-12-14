@@ -1,7 +1,7 @@
 ---
 id: treasure-seeker-magic-talents
 name: Magic Talents
-level: 1
+level: 5
 tags: []
 replaces:
   - pf1e-rogues-edge

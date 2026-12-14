@@ -1,7 +1,7 @@
 ---
 id: snake-oil-salesman-a-simple-demonstration
 name: A Simple Demonstration
-level: 1
+level: 8
 tags:
   - extraordinary
 replaces:

@@ -1,19 +1,20 @@
 ---
-id: "sphere-summoner-summon-mastery"
-name: "Summon Mastery"
+id: sphere-summoner-summon-mastery
+name: Summon Mastery
 level: 1
-tags: ["supernatural"]
+tags:
+  - supernatural
 replaces:
-  - "pf1e-summon-monster-i"
-  - "pf1e-ii"
-  - "pf1e-iii"
-  - "pf1e-iv"
-  - "pf1e-v"
-  - "pf1e-vi"
-  - "pf1e-vii"
-  - "pf1e-viii"
-  - "pf1e-ix"
-  - "pf1e-gate"
+  - pf1e-summon-monster-i
+  - pf1e-summon-monster-ii
+  - pf1e-summon-monster-iii
+  - pf1e-summon-monster-iv
+  - pf1e-summon-monster-v
+  - pf1e-summon-monster-vi
+  - pf1e-summon-monster-vii
+  - pf1e-summon-monster-viii
+  - pf1e-summon-monster-ix
+  - pf1e-gate
 ---
 
 The sphere summoner gains a bonus magic talent drawn from the Conjuration sphere at 1st level and every odd level thereafter.

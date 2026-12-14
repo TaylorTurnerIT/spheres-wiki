@@ -4,7 +4,7 @@ name: Natural Flurry
 level: 1
 tags: []
 alters:
-  - pf1e-furry-of-blows
+  - pf1e-flurry-of-blows
   - pf1e-unarmed-strike
 ---
 

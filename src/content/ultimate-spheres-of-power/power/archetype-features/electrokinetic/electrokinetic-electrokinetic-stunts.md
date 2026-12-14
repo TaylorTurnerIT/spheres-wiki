@@ -1,8 +1,10 @@
 ---
-id: "electrokinetic-electrokinetic-stunts"
-name: "Electrokinetic Stunts"
+id: electrokinetic-electrokinetic-stunts
+name: Electrokinetic Stunts
 level: 1
 tags: []
+alters:
+  - elementalist-combat-feat
 ---
 
 An electrokinetic can select electrokinetic stunts for which she qualifies in place of elementalist bonus feats. All stunts are supernatural abilities. Unless otherwise specified an electrokinetic may only select any given electrokinetic stunt once.

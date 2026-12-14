@@ -1,8 +1,9 @@
 ---
-id: "paragon-judging-challenge"
-name: "Judging Challenge"
-level: 10
-tags: ["supernatural"]
+id: paragon-judging-challenge
+name: Judging Challenge
+level: 1
+tags:
+  - supernatural
 alters:
   - sentinel-guardian-challenge
 ---

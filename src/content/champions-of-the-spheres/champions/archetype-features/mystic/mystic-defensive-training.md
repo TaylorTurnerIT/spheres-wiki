@@ -6,6 +6,7 @@ tags: []
 replaces:
   - pf1e-medium-armor
   - pf1e-heavy-armor
+mutuallyExclusive: false
 ---
 
 At 7th level, the mystic gains a +1 dodge bonus to his AC and CMD. At 13th level, this bonus increases to +3. These bonuses to AC apply even against touch attacks or when the mystic is flat-footed. He loses these bonuses when he is immobilized or helpless, or when he carries a medium or heavy load.

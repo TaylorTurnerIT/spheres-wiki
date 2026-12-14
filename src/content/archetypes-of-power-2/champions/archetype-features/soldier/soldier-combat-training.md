@@ -5,10 +5,6 @@ archetypeId: soldier
 level: 1
 replaces:
   - pf1e-bonus-feats
-  - pf1e-6th
-  - pf1e-10th
-  - pf1e-14th
-  - pf1e-18th-level
 tags:
   - extraordinary
 ---

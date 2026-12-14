@@ -1,11 +1,13 @@
 ---
-id: "vajrahasta-blended-training"
-name: "Blended Training"
-archetypeId: "vajrahasta"
+id: vajrahasta-blended-training
+name: Blended Training
+archetypeId: vajrahasta
 level: 1
 alters:
-  - "armorist-magic-talents"
-tags: ["extraordinary"]
+  - armorist-magic-talents
+tags:
+  - extraordinary
+mutuallyExclusive: false
 ---
 
 Whenever a vajrahasta would gain a magic talent from her class levels (not the 2 bonus talents gained when first gaining the casting class feature), she may instead choose to gain a combat talent. A vajrahasta uses her casting ability modifier as her practitioner modifier.

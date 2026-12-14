@@ -652,24 +652,47 @@ document.addEventListener("astro:page-load", () => {
 
   initTomSelects(staticSpheres, staticTags);
 
-  // Restore from URL params
+  // Restore from URL params, rejecting unknown filter keys so TomSelect and
+  // query state never diverge.
   const { q, system, type, sphere, tag } = getParams();
-  if (system) {
-    activeSystem = system;
-    tsInstances.system?.setValue(system, true);
+  let hadInvalidParam = false;
+  const restoreFilter = (
+    key: "system" | "type" | "sphere" | "tag",
+    val: string,
+  ): string | null => {
+    if (!val) return null;
+    const ts = tsInstances[key];
+    if (ts?.options && !Object.hasOwn(ts.options, val)) {
+      hadInvalidParam = true;
+      return null;
+    }
+    ts?.setValue(val, true);
+    return val;
+  };
+  activeSystem = restoreFilter("system", system);
+  activeType = restoreFilter("type", type);
+  activeSphere = restoreFilter("sphere", sphere);
+  activeTag = restoreFilter("tag", tag);
+  if (hadInvalidParam) {
+    pushParams(
+      q,
+      activeSystem ?? "",
+      activeType ?? "",
+      activeSphere ?? "",
+      activeTag ?? "",
+    );
   }
-  if (type) {
-    activeType = type;
-    tsInstances.type?.setValue(type, true);
-  }
-  if (sphere) {
-    activeSphere = sphere;
-    tsInstances.sphere?.setValue(sphere, true);
-  }
-  if (tag) {
-    activeTag = tag;
-    tsInstances.tag?.setValue(tag, true);
-  }
+
+  document.addEventListener(
+    "spheres:preferences-applied",
+    () => {
+      if (signal.aborted) return;
+      activePrefs = readPreferences();
+      const val = input.value.trim();
+      scheduleSearch(val.length >= 2 ? val : null);
+    },
+    { signal },
+  );
 
   if (q) {
     input.value = q;

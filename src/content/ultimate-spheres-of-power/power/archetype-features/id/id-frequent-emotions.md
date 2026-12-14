@@ -1,7 +1,7 @@
 ---
-id: "id-frequent-emotions"
-name: "Frequent Emotions"
-level: 2
+id: id-frequent-emotions
+name: Frequent Emotions
+level: 1
 tags: []
 replaces:
   - eliciter-hypnotism-su

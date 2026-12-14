@@ -1,10 +1,13 @@
 ---
-id: "synapse-synapse-psionics"
-name: "Synapse Psionics"
+id: synapse-synapse-psionics
+name: Synapse Psionics
 level: 1
-tags: ["supernatural"]
+tags:
+  - supernatural
 replaces:
   - symbiat-pushed-movement-su
+alters:
+  - symbiat-psionics-su
 ---
 
 A synapse gains the following psionic abilities:

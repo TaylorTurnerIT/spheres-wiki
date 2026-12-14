@@ -1,8 +1,9 @@
 ---
-id: "paragon-healing-wind"
-name: "Healing Wind"
-level: 1
-tags: ["supernatural"]
+id: paragon-healing-wind
+name: Healing Wind
+level: 3
+tags:
+  - supernatural
 alters:
   - sentinel-second-wind
 ---

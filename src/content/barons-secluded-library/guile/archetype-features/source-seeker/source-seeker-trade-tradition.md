@@ -5,6 +5,9 @@ level: 1
 tags: []
 replaces:
   - pf1e-wilders-class-skills
+mutuallyExclusive: false
+classOverrides:
+  classSkills: Replaced by a trade tradition.
 ---
 
 If this is this character's first level in any class, the source seeker may select a trade tradition of her choice, and have a competent trade rank.
