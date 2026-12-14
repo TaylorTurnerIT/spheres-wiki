@@ -3,6 +3,7 @@ import path from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
+import { SYSTEMS } from "../config/site";
 import { getCanonicalArticleHref } from "./articleRoutes";
 import {
   assignSystemUniqueIds,
@@ -23,6 +24,7 @@ const DEFAULT_CONTENT_DIR = fs.existsSync(SOURCE_CONTENT_DIR)
   : path.resolve(_moduleDir, "../content");
 const FRONTMATTER_CHUNK_SIZE = 4096;
 const MAX_FRONTMATTER_BYTES = 256 * 1024;
+const ROUTABLE_CLASS_SYSTEMS = new Set(Object.keys(SYSTEMS));
 const ENTRY_FRONTMATTER_KEYS = new Set([
   "id",
   "name",
@@ -375,6 +377,9 @@ function indexEntryNames(
   edition: PowerEdition | undefined,
 ): void {
   if (!entry.name) return;
+  if (entry.type === "class" && !ROUTABLE_CLASS_SYSTEMS.has(entry.system)) {
+    return;
+  }
   const name = entry.name.toLowerCase();
   const scope = `${entry.type}:${entry.system ?? "_"}`;
   const nameKeys = [
@@ -571,6 +576,7 @@ function buildSphereUrl(entry: any, basePath: string): string | null {
 
 function buildClassUrl(entry: any, basePath: string): string | null {
   if (!hasFields(entry, ["system", "id"])) return null;
+  if (!ROUTABLE_CLASS_SYSTEMS.has(entry.system)) return null;
   return `${basePath}/${entry.system}/classes/${entry.id}/`;
 }
 
