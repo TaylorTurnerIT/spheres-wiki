@@ -9,36 +9,48 @@ The Veterinarian is a first-level sample character for Spheres of Might, suitabl
 ---
 
 **The Veterinarian**
+
 Human scholar 1
+
 NG Medium humanoid (human)
+
 **Init** +2; **Perception** +4
 
 ### Defense
 
 **AC** 12, **touch** 12, **flat-footed** 10 (+2 Dex)
+
 **hp** 7 (1d6+1)
+
 **Fort** +1, **Ref** +4, **Will** +2
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Melee** Mancatcher -1 touch (1d2-1/x2, plus grappled)
+
 **Ranged** Net -1 ranged touch (entangled)
+
 **Space** 5 ft.; **Reach** 5 ft. (10 ft. w/ mancatcher)
 
 ### Martial
 
 **Tradition** Animal Trainer (Beastmastery sphere (handle animal) package: Animal Empathy, Greater Trainer; Equipment sphere: Bounty Hunter Tools); **PAM** Int
+
 **Alchemy sphere** - DC 14, **Packages** formulae, **Talents** Panacea, Salve
 
 - formulae (panacea, salve)
+
 **Beastmastery sphere** - DC 14, **Packages** handle animal, **Talents** Animal Empathy, Greater Trainer
 
 - animal empathy (1 minute, improve the attitude of an animal w/ handle animal)
 - tame (2 HD worth of animals)
+
 **Equipment sphere** - DC 14, **Talents** Bounty Hunter Tools
 
 - discipline (proficient w/ bola, garrote, grappling hook, harpoon, kyoketsu shogi, lasso, mancatcher, net, net launcher, sap, and whip)
+
 **Scout sphere** - DC 14
 
 - scout (swift action, identify creature's weaknesses)
@@ -46,9 +58,13 @@ NG Medium humanoid (human)
 ### Statistics
 
 **Str** 8, **Dex** 14, **Con** 12, **Int** 18, **Wis** 10, **Cha** 14
+
 **Base Atk** +0; **CMB** -1; **CMD** 11
+
 **Feats** Extra Combat Talent (2)
+
 **Skills** Appraise +8, Bluff +6, Heal +8, Intimidate +6, Knowledge (geography) +8, Knowledge (nature) +8, Perception +4, Profession (veterinarian) +4, Sense Motive +4, Sleight of Hand +6, Spellcraft +8, Survival +4, Use Magic Device +6; **Associated Skills** Craft (alchemy) +8, Handle Animal +6, Stealth +6
+
 **Gear** mancatcher, net, owl, skunk, and 95 gp worth of other equipment.
 
 ### Special Abilities
@@ -122,27 +138,37 @@ All practitioners of the Scout sphere gain the following ability: Scout.
 ## Skunk
 
 N Tiny animal
+
 **Init** +2; **Senses** low-light vision, Perception +5
 
 ### Defense
 
 **AC** 14, **touch** 14, **flat-footed** 12 (+2 Dex, +2 size)
+
 **hp** 3 (1d8-1)
+
 **Fort** +1, **Ref** +4, **Will** +1
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Melee** bite +4 (1d3-4), 2 claws +4 (1d2-4)
+
 **Ranged** spray +4 ranged touch (musk)
+
 **Space** 2-1/2 ft.; **Reach** 2-1/2 ft.
+
 **Special Attacks** musk
 
 ### Statistics
 
 **Str** 3, **Dex** 15, **Con** 9, **Int** 2, **Wis** 12, **Cha** 6
+
 **Base Atk** +0; **CMB** +0; **CMD** 6
+
 **Feats** Weapon Finesse
+
 **Skills** Perception +5
 
 ### Special Abilities
@@ -152,6 +178,7 @@ N Tiny animal
 ### Ecology
 
 **Environment** temperate forests
+
 **Organization** solitary, pair, or surfeit (3-5)
 
 ---
@@ -159,30 +186,39 @@ N Tiny animal
 ## Owl
 
 N Tiny animal
+
 **Init** +3; **Senses** low-light vision, **Perception** +10
 
 ### Defense
 
 **AC** 15, **touch** 15, **flat-footed** 12 (+3 Dex, +2 size)
+
 **hp** 4 (1d8)
+
 **Fort** +2, **Ref** +5, **Will** +2
 
 ### Offense
 
 **Speed** 10 ft., fly 60 ft. (average)
+
 **Melee** 2 talons +5 (1d4-2)
+
 **Space** 2-1/2 ft.; **Reach** 0 ft.
 
 ### Statistics
 
 **Str** 6, **Dex** 17, **Con** 11, **Int** 2, **Wis** 15, **Cha** 6
+
 **Base Atk** +0; **CMB** +1; **CMD** +9
+
 **Feats** Weapon Finesse
+
 **Skills** Fly +7, Perception +10, Stealth +15, **Racial Modifiers** +4 Perception, +4 Stealth
 
 ### Ecology
 
 **Environment** temperate forests
+
 **Organization** solitary or pair
 
 ---

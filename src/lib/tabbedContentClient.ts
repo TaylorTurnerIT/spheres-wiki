@@ -64,6 +64,27 @@ function createTabHydrator(signal: AbortSignal) {
   };
 }
 
+function updateMobileTocForTab(container: HTMLElement, slug: string): void {
+  const mobileToc =
+    container.querySelector<HTMLDetailsElement>(".tabbed-mobile-toc");
+  if (!mobileToc) return;
+
+  const mobileTemplate = container.querySelector<HTMLTemplateElement>(
+    `template[data-mobile-toc-template="${slug}"]`,
+  );
+  const mobileBody = mobileToc.querySelector<HTMLElement>(
+    ".sphere-mobile-toc-body",
+  );
+  if (mobileTemplate && mobileBody) {
+    mobileBody.replaceChildren(mobileTemplate.content.cloneNode(true));
+    mobileToc.hidden = mobileBody.childElementCount === 0;
+  } else {
+    mobileBody?.replaceChildren();
+    mobileToc.hidden = true;
+  }
+  mobileToc.open = false;
+}
+
 function updateSidebarForTab(
   container: HTMLElement,
   sidebar: HTMLElement | null,
@@ -84,6 +105,8 @@ function updateSidebarForTab(
       document.dispatchEvent(new CustomEvent("article-toc:reinit"));
     }
   }
+
+  updateMobileTocForTab(container, slug);
 
   const activePanel = container.querySelector<HTMLElement>(
     `[data-tab-panel="${slug}"]`,
@@ -261,6 +284,17 @@ function initTabsContainer(
   });
 
   bindSphereFilters(container, signal);
+
+  const mobileToc =
+    container.querySelector<HTMLDetailsElement>(".tabbed-mobile-toc");
+  mobileToc?.addEventListener(
+    "click",
+    (event) => {
+      const link = (event.target as Element).closest?.('a[href^="#"]');
+      if (link) mobileToc.open = false;
+    },
+    { signal },
+  );
 
   let initialTabActivated = false;
   const activateInitialTab = () => {

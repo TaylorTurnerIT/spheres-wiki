@@ -9,31 +9,43 @@ The Ice Knight is a first-level sample character for Spheres of Power, suitable 
 ---
 
 **The Ice Knight (Elemental-Focused Mageknight)**
+
 Elf mageknight 1
+
 CG Medium humanoid (elf)
+
 **Init** +3; **Senses** low-light vision, **Perception** +4
 
 ## Defense
 
 **AC** 14, **touch** 13, **flat-footed** 11 (+1 armor, +3 Dex)
+
 **hp** 10 (1d10)
+
 **Fort** +2, **Ref** +3, **Will** +3; +2 racial bonus vs. enchantment spells and effects, +1 vs. magic, spells, spell-like abilities, and sphere effects.
+
 **Immune** sleep
 
 ## Offense
 
 **Speed** 30 ft.
+
 **Melee** elven curve blade +1 (1d10, 18-20)
+
 **Ranged** shortbow +4 (1d6, x3)
 
 ## Magic
 
 **Caster Level** 1; **MSB** +1, **MSD** 12, **Concentration** +4
+
 **Tradition** Water-Magi (Boons: Easy Focus; Drawbacks: Somatic Casting x2); **CAM** Int
+
 **Spell Points** 4
+
 **Destruction Sphere** - **DC** 13; **Duration** None; **Range** Close (25 ft), Touch; **Talents** Frost Blast, Energy Blade, Energy Sphere; **Drawbacks** Energy Focus (cold)
 
 - Destructive Blast (Frost Blast, Energy Blade, Energy Sphere)
+
 **Nature Sphere** - **DC** 13; **Duration** 1 round, concentration; **Range** Close (25 ft); **Talents** Chill Metal, **Drawbacks** Limited Nature
 
 - freeze
@@ -42,12 +54,19 @@ CG Medium humanoid (elf)
 ## Statistics
 
 **Str** 10, **Dex** 16, **Con** 11, **Int** 16, **Wis** 12, **Cha** 14
+
 **Base Atk** +1; **CMB** +1; **CMD** 14
+
 **Traits** Destructive Reservoir, Inspired
+
 **Feats** Weapon Focus (elven curve blade)
+
 **Skills** Acrobatics +7, Diplomacy +6, Knowledge (arcana) +7, Perception +4, Spellcraft +7/+9
+
 **Languages** Celestial, Common, Draconic, Elven, Sylvan
+
 **SQ** elven magic
+
 **Gear** elven curve blade, haramaki, magus' kit, moonrod, shortbow with 20 arrows, 4 gp.
 
 ## Special Abilities
@@ -77,6 +96,7 @@ As a move action, you may direct this sphere to move to a new location and strik
 **Nature Sphere** You can command the very terrain to do your bidding.
 
 **Nature: Freeze (Instantaneous, requires water)** You may spend a spell point to flash freeze water, turning it into ice. You may freeze a 1 inch thick, 5 ft by 5 ft square of water per caster level. Alternately, you may cover a wet medium-sized creature with 1 inch of ice per caster level. You may increase the size of the frozen area or size/number of the frozen creatures, but every extra medium-sized creature or extra 5 ft square divides the ice's thickness in half.
+
 Creatures smaller than medium count as medium-sized creatures for this effect, with the exception of multiple creatures occupying the same space. Add the sizes of multiple creatures occupying the same space together when determining their size for this purpose. For swarms, count each 5 ft square as being 2 medium-sized creatures occupying the same space. You may affect both squares and creatures, but all affected targets and spaces must be contiguous and must have the same thickness of ice.
 
 **Nature: Waterlord (water)** When using freeze, you may affect twice as many equivalent medium-sized creatures without affecting the thickness of the ice.

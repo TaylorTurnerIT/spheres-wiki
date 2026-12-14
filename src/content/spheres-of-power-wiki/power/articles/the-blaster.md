@@ -9,28 +9,37 @@ The Blaster is a first-level sample character for Spheres of Power, suitable for
 ---
 
 **The Blaster**
+
 Human elementalist 1
+
 N Medium humanoid (human)
+
 **Init** +3; **Senses** Perception +4
 
 ### Defense
 
 **AC** 17, **touch** 13, **flat-footed** 14 (+3 Dex, +4 armor)
+
 **hp** 10 (1d8+2)
+
 **Fort** +3, **Ref** +5, **Will** +2
+
 **Weaknesses** somatic casting, verbal casting
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Melee** adhesive blast +0 touch (1d6+1 acid, DC 15 Reflex save or entangled and unable to move for 1 round)
 
 - destructive blast +0 touch (1d6+1 bludgeoning)
 - spending 1 spell point on either blast increases damage to 2d6+1
+
 **Ranged** adhesive blast +4 touch (1d6+1 acid, DC 15 Reflex save or entangled and unable to move for 1 round)
 
 - destructive blast +4 touch (1d6+1 bludgeoning)
 - spending 1 spell point on either blast increases damage to 2d6+1
+
 **Special** adhesive explosive orb, Close range burst with radius up to 10' (1d6+1 acid, targets are entangled and unable to move for 1 round; DC 15 Reflex save for half damage and no entanglement); costs 1 spell point
 
 - explosive orb, Close range burst with radius up to 10' (1d6+1 bludgeoning; DC 15 Reflex save for half damage); costs 1 spell point
@@ -39,12 +48,17 @@ N Medium humanoid (human)
 ### Magic
 
 **Caster Level** 1; **MSB** +1; **MSD** 12; **Concentration** +5
+
 **Tradition** Warmage (Verbal, Somatic); +1 spell point, +1 per three levels gained in a spellcasting class)
+
 **CAM** Cha
+
 **Spell Points** 5
+
 **Destruction Sphere** - DC 15; **Duration** None; **Range** Close (25 ft), Touch; **Talents** Adhesive Blast, Explosive Orb; **Drawbacks** None
 
 - Destructive Blast (Adhesive Blast, Explosive Orb)
+
 **Protection Sphere** - DC 14; **Duration** Aegis (1 Hour), Ward (Concentration; 1 Round); **Range** Aegis (Touch), Ward (Up to 15 ft); **Talents** None; **Drawbacks** None
 
 - Aegis (Deflection)
@@ -53,12 +67,19 @@ N Medium humanoid (human)
 ### Statistics
 
 **Str** 8, **Dex** 16, **Con** 12, **Int** 10, **Wis** 10, **Cha** 18
+
 **Base Atk** +1; **CMB** +4; **CMD** 16 (20 vs. bull rush or trip)
+
 **Feats** Extra Magical Talent. Sphere Focus (Destruction)
+
 **Traits** Destructive Talent, Practiced Aim
+
 **Skills** Acrobatics +5, Intimidate +8, Knowledge (arcana) +4, Perception +4, Spellcraft +4
+
 **Languages** Common
+
 **SQ** adhesive blast (blast type) barrier (ward), bonus feat, bonus skill points, casting, deflection (aegis), destructive blast, destructive talent, explosive orb (blast shape), practiced aim, weave energy
+
 **Other Gear** chain shirt, dagger, 48 gp
 
 ### Special Abilities

@@ -9,8 +9,11 @@ The Unbreakable is a first-level sample character for Spheres of Might, suitable
 ---
 
 **The Unbreakable**
+
 Human [sentinel](@might:class:sentinel) 1
+
 N Medium humanoid (human)
+
 **Init** +3; **Senses** Perception +6
 
 **Resources:**
@@ -24,13 +27,17 @@ N Medium humanoid (human)
 ### Defense
 
 **AC** 18, **touch** 10, **flat-footed** 18 (+5 armor, +3 shield)
+
 **hp** 17 (1d12+5)
+
 **Fort** +6, **Ref** +1, **Will** +4
+
 **Defensive Abilities** delayed damage pool (3), shield: active defense
 
 ### Offense
 
 **Speed** 30 ft. (20 ft. in armor)
+
 **Melee** heavy shield bash +3 (1d6+3 two-handed, or 1d6+2 one-handed)
 
 - **Special:** +1 Accuracy/Damage versus Challenged targets
@@ -38,12 +45,19 @@ N Medium humanoid (human)
 ### Statistics
 
 **Str** 14, **Dex** 10, **Con** 18, **Int** 10, **Wis** 14, **Cha** 10
+
 **Base Atk** +1; **CMB** +3; **CMD** 13
+
 **Feats** Improved Shield Bash, Muscular Reflexes
+
 **Traits** artisan, reactionary
+
 **Skills** Acrobatics -6 (-10 to jump), Climb +0, Craft (armor) +8, Heal +6, Perception +6, Sense Motive +6
+
 **Languages** Common
+
 **SQ** defender's soul, equipment: armor training, equipment: shield expert, equipment: shield training (discipline), guardian challenge (+1), guardian sphere, guardian: challenge package, martial tradition: armored dreadnought, sentinel's reserve (2/day), shield sphere, versatile shield (equipment), wise reflexes
+
 **Other Gear** scale mail, heavy spiked steel shield, masterwork armorsmithing tools, 40 gp
 
 ### Special Abilities
@@ -61,6 +75,7 @@ N Medium humanoid (human)
 **Guardian Challenge (+1) (Ex)** At 1st level, whenever a sentinel uses the challenge ability of the Guardian sphere, for the duration of the challenge she gains a +1 bonus to attack and damage rolls against a challenged creature. At 5th level and every four levels thereafter, these bonuses increase by +1, to a maximum of +5 at 17th level.
 
 **Guardian Sphere (Ex)** Guardians specialize in protecting their allies and drawing the ire of their enemies.
+
 You gain a Delayed Damage Pool (see above). Should you lose access to the Guardian sphere, any damage (or other effects if you possess certain talents) is incurred at the end of your turn. In addition, choose one of the following packages: Challenge or Patrol. (A Sentinel must choose Challenge.)
 
 **Guardian: Challenge Package (-2 Acc. vs Others, +2 Acc. vs You, 3 rounds) (Ex)** As a move action, you may issue a challenge to a creature you can see. You may expend martial focus to reduce this to a swift action. A creature must be able to perceive your challenge to be affected by it. The creature takes a -2 penalty on attack rolls that do not include you as a target and a +2 bonus on attack rolls targeting only you. Creatures receiving this effect are aware of it, though do not gain insight to its duration. This penalty (but not bonus) increases by 1 for every 4 points of base attack bonus you possess. The challenge lasts for a number of rounds equal to 3 + 1/2 your base attack bonus. When you issue a new challenge, any previous challenge you have active ends. Multiple challenges do not stack; if a creature is affected by challenges from more than one creature, they suffer no penalty against the source of any challenge against them and likewise gain the bonus against the sources of all of the challenges. Creatures with no Intelligence score (Intelligence score of (-)) cannot be targeted by your challenge.

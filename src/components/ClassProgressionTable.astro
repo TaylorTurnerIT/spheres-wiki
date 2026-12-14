@@ -14,6 +14,9 @@ interface Props {
 }
 
 const { clsName, allHeaders, tableRows } = Astro.props;
+const specialColIndex = allHeaders.findIndex(
+  (h) => h.trim().toLowerCase() === "special",
+);
 ---
 
 <div class="class-table-wrapper">
@@ -22,14 +25,20 @@ const { clsName, allHeaders, tableRows } = Astro.props;
     <table class="class-progression-table">
       <thead>
         <tr>
-          {allHeaders.map(h => <th>{h}</th>)}
+          {allHeaders.map((h, ci) => (
+            <th class={ci === specialColIndex ? "col-special" : undefined}>{h}</th>
+          ))}
         </tr>
       </thead>
       <tbody>
         {tableRows.map(row => (
           <tr>
             {row.cells.map((cell, ci) => (
-              <td data-col={ci} set:html={cell} />
+              <td
+                data-col={ci}
+                class={ci === specialColIndex ? "col-special" : undefined}
+                set:html={cell}
+              />
             ))}
           </tr>
         ))}
@@ -60,19 +69,27 @@ const { clsName, allHeaders, tableRows } = Astro.props;
   /* ── Class Progression Table ── */
   .class-table-wrapper {
     margin: 2rem 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
 
-  .class-table-wrapper::-webkit-scrollbar {
+  .class-table-outline {
+    border-radius: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+    border: 1px solid var(--clr-border);
+  }
+
+  .class-table-outline::-webkit-scrollbar {
     height: 6px;
   }
 
-  .class-table-wrapper::-webkit-scrollbar-track {
+  .class-table-outline::-webkit-scrollbar-track {
     background: transparent;
   }
 
-  .class-table-wrapper::-webkit-scrollbar-thumb {
+  .class-table-outline::-webkit-scrollbar-thumb {
     background: var(--clr-border);
     border-radius: 3px;
   }
@@ -83,12 +100,6 @@ const { clsName, allHeaders, tableRows } = Astro.props;
     font-size: var(--fs-sm);
     line-height: 1.5;
     background: var(--clr-surface);
-  }
-
-  .class-table-outline {
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--clr-border);
   }
 
   .class-progression-table thead {
@@ -136,8 +147,8 @@ const { clsName, allHeaders, tableRows } = Astro.props;
     color: var(--clr-active);
   }
 
-  /* Special column (6th) gets more breathing room */
-  .class-progression-table td:nth-child(6) {
+  /* Special column gets more breathing room */
+  .class-progression-table td.col-special {
     white-space: normal;
     min-width: 200px;
     max-width: 400px;
