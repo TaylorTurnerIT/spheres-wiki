@@ -553,4 +553,83 @@ describe("complete bounded search V90", () => {
     expect(activeBar?.hidden).toBe(true);
     expect(resultsEl.textContent).toContain("Alteration");
   });
+
+  it("clears stale results, renders a Retry button on error, and queries browseManifest for drawback/boon/tradition types", async () => {
+    vi.resetModules();
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce({ ok: false, status: 500 })
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => [
+            {
+              url: "/power/casting-traditions/#wild-magic",
+              title: "Wild Magic",
+              system: "Spheres of Power",
+              type: "drawback",
+              sphere: "",
+              tags: "drawback",
+              subtitle: "General Drawback",
+              provenance: "pub:drop-dead-studios",
+            },
+            {
+              url: "/power/casting-traditions/#overcharge",
+              title: "Overcharge",
+              system: "Spheres of Power",
+              type: "boon",
+              sphere: "",
+              tags: "boon",
+              subtitle: "Magic Boon",
+              provenance: "pub:drop-dead-studios",
+            },
+            {
+              url: "/power/casting-traditions/#druidic",
+              title: "Druidic",
+              system: "Spheres of Power",
+              type: "tradition",
+              sphere: "",
+              tags: "tradition",
+              subtitle: "Sample Tradition",
+              provenance: "pub:drop-dead-studios",
+            },
+          ],
+        }),
+    );
+
+    await import("../../src/lib/searchClient");
+
+    const resultsEl = document.querySelector("#sp-results") as HTMLElement;
+    resultsEl.innerHTML = `<a class="sp-result">Stale SSR Card</a>`;
+
+    history.replaceState({}, "", "/search/?q=wild&type=drawback");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    expect(resultsEl.textContent).not.toContain("Stale SSR Card");
+    const retryBtn =
+      resultsEl.querySelector<HTMLButtonElement>("[data-sp-retry]");
+    expect(retryBtn).not.toBeNull();
+
+    retryBtn?.click();
+    await flush();
+
+    expect(nativeSearch).not.toHaveBeenCalled();
+    expect(resultsEl.textContent).toContain("Wild Magic");
+    expect(resultsEl.textContent).not.toContain("Overcharge");
+
+    changeFilter("type", "boon");
+    input("over");
+    await vi.advanceTimersByTimeAsync(220);
+    await flush();
+    expect(resultsEl.textContent).toContain("Overcharge");
+
+    changeFilter("type", "tradition");
+    input("druid");
+    await vi.advanceTimersByTimeAsync(220);
+    await flush();
+    expect(resultsEl.textContent).toContain("Druidic");
+    expect(nativeSearch).not.toHaveBeenCalled();
+  });
 });

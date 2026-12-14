@@ -1,0 +1,16 @@
+---
+interface Props {
+  wrap: boolean;
+  provenance?: string;
+}
+
+const { wrap, provenance } = Astro.props;
+---
+
+{wrap ? (
+  <div class="entry-card-shell" data-provenance={provenance}>
+    <slot />
+  </div>
+) : (
+  <slot />
+)}

@@ -529,4 +529,84 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
       expect(resultsDiv.textContent).toContain("Alteration");
     });
   });
+
+  it("syncs aria-activedescendant, clears selection on close/focusout, and reports unavailable errors", async () => {
+    vi.resetModules();
+    const { attachQuickSearch: attachFreshQuickSearch } = await import(
+      "../../src/lib/quickSearch"
+    );
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: false, status: 503 }),
+    );
+
+    document.body.innerHTML = `
+      <input id="page-search" type="search" />
+      <div id="search-results" role="listbox" hidden></div>
+      <button id="outside-btn" type="button">Outside</button>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+    const outsideBtn = document.getElementById("outside-btn") as HTMLElement;
+
+    attachFreshQuickSearch({ input, resultsDiv, signal: controller.signal });
+
+    input.value = "alter";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await vi.waitFor(() => {
+      expect(resultsDiv.textContent).toContain("Search index unavailable");
+    });
+    expect(resultsDiv.textContent).not.toContain("No results found");
+
+    // Next query recovers with cached manifest data and sets unique option ID + aria-activedescendant
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => [
+          {
+            url: "/power/alteration/",
+            title: "Alteration",
+            system: "Spheres of Power",
+            type: "sphere",
+            tags: "",
+          },
+          {
+            url: "/power/alteration/animal-mind/",
+            title: "Animal Mind (Alteration)",
+            system: "Spheres of Power",
+            type: "talent",
+            sphere: "Alteration",
+            tags: "basic",
+          },
+        ],
+      }),
+    );
+
+    input.value = "al";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await vi.waitFor(() => {
+      expect(resultsDiv.querySelectorAll(".search-panel-item")).toHaveLength(2);
+    });
+    expect(input.getAttribute("aria-activedescendant")).toBe(
+      "search-results-option-0",
+    );
+
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", cancelable: true }),
+    );
+    expect(input.getAttribute("aria-activedescendant")).toBe(
+      "search-results-option-1",
+    );
+
+    input.dispatchEvent(
+      new FocusEvent("focusout", { bubbles: true, relatedTarget: outsideBtn }),
+    );
+    expect(resultsDiv.hidden).toBe(true);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(
+      resultsDiv.querySelector(".search-panel-item.is-selected"),
+    ).toBeNull();
+  });
 });

@@ -8,17 +8,7 @@ This section contains traits printed in DRS content, such as Polished Spheres an
 
 Where applicable, a sphere referenced in this section refers to the Polished version of that sphere.
 
-### Combat
-
-(placeholder)
-
-### Faith
-
-(placeholder)
-
 ### Magic
-
-(placeholder)
 
 ##### Augmentor Specialist
 

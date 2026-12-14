@@ -83,6 +83,10 @@ function syncEmptyContainers(
   itemSelector = ".entry-card-block",
 ): void {
   document.querySelectorAll<HTMLElement>(selector).forEach((container) => {
+    if (container.dataset.prefHidden === "true") {
+      container.hidden = true;
+      return;
+    }
     const items = Array.from(
       container.querySelectorAll<HTMLElement>(itemSelector),
     );
@@ -93,8 +97,10 @@ function syncEmptyContainers(
 
 function syncCollapsibleSections(): void {
   syncEmptyContainers(".collapsible-section");
+  syncEmptyContainers(".dual-sphere-card", ".dual-sphere-entries > li");
   syncEmptyContainers(".section-block");
-  syncEmptyContainers(".section-group");
+  syncEmptyContainers(".section-block", ".dual-sphere-card");
+  syncEmptyContainers(".section-group", ".section-block");
   syncEmptyContainers(".arc-class-group", ".arc-entry");
   // Reads the class groups' hidden state, so it must run after the line above.
   syncEmptyContainers(".arc-system-block", ".arc-class-group");

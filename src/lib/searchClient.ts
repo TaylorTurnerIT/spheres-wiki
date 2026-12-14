@@ -18,6 +18,8 @@ import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from "@/lib/searchData";
 import { createTomSelect } from "@/lib/tomSelectInit";
 
 const PAGE_SIZE = 40;
+const MANIFEST_ONLY_TYPES = new Set(["drawback", "boon", "tradition"]);
+let lastSearchQuery: string | null = null;
 
 function requireSearchElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -83,6 +85,7 @@ async function loadBrowseManifest() {
             type: e.type,
             sphere: e.sphere ?? "",
             tags: e.tags ?? "",
+            subtitle: e.subtitle ?? "",
             provenance: e.provenance ?? "",
           },
           excerpt: "",
@@ -255,9 +258,6 @@ function renderResults(appendFrom = 0) {
   syncActiveFilterBar();
   setLoadMoreBusy(false);
 
-  const input = document.getElementById("sp-input");
-  input?.setAttribute("aria-expanded", String(showing.length > 0));
-
   if (filteredTotal === 0) {
     const resetBtnHtml = hasActiveSearchFilters()
       ? `<button type="button" class="btn sp-empty-reset" data-sp-reset>Reset filters</button>`
@@ -315,7 +315,7 @@ function renderResults(appendFrom = 0) {
           : "";
       const headerTagHtml = `${sphereTagHtml}${tagHtml}`;
 
-      return `<a href="${escapeHtml(r.url)}" class="sp-result accent-card" role="option" style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
+      return `<a href="${escapeHtml(r.url)}" class="sp-result accent-card" style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
       <div class="talent-header">
         <div class="talent-header-top">
           <span class="talent-name">${escapeHtml(title)}</span>
@@ -429,11 +429,24 @@ function nativeFilters(): Record<string, string> {
   return filters;
 }
 
+function matchesManifestQuery(r: SearchResult, qLower: string): boolean {
+  const fields = [
+    r.meta?.title ?? "",
+    r.meta?.sphere ?? "",
+    r.meta?.tags ?? "",
+    r.meta?.subtitle ?? "",
+    r.url,
+  ];
+  return fields.some((field) => field.toLowerCase().includes(qLower));
+}
+
 function showSearchError(): void {
   const status = requireSearchElement<HTMLElement>("sp-status");
+  const results = requireSearchElement<HTMLElement>("sp-results");
   status.className = "sp-status";
   status.textContent =
     "Search could not be loaded. Change the query or filters to retry.";
+  results.innerHTML = `<div class="sp-empty" role="alert"><p>Search could not be loaded.</p><button type="button" class="btn sp-empty-reset" data-sp-retry>Retry</button></div>`;
   setLoadMoreBusy(false);
   requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
 }
@@ -505,40 +518,55 @@ async function loadMore(signal: AbortSignal): Promise<void> {
   }
 }
 
+async function runManifestSearch(
+  query: string | null,
+  requestSerial: number,
+  signal: AbortSignal,
+): Promise<void> {
+  // Keep initial SSR cards visible during query === null so the page does not collapse (measured CLS 0.12).
+  try {
+    await loadBrowseManifest();
+  } catch {
+    if (isCurrentSearch(requestSerial, signal)) showSearchError();
+    return;
+  }
+  if (!isCurrentSearch(requestSerial, signal)) return;
+  if (query === null) {
+    allData = browseManifest;
+  } else {
+    const qLower = query.trim().toLowerCase();
+    allData = browseManifest.filter((r) => matchesManifestQuery(r, qLower));
+  }
+  displayCount = PAGE_SIZE;
+  resultsSerial = requestSerial;
+  renderResults();
+}
+
 // fallow-ignore-next-line complexity
 async function search(query: string | null, signal: AbortSignal) {
   const requestSerial = ++searchSerial;
   if (signal.aborted) return;
+  lastSearchQuery = query;
   const statusEl = requireSearchElement<HTMLElement>("sp-status");
   const resultsEl = requireSearchElement<HTMLElement>("sp-results");
-  browseAll = query === null;
+  const useManifest =
+    query === null ||
+    (activeType !== null && MANIFEST_ONLY_TYPES.has(activeType));
+  browseAll = useManifest;
   resultsSerial = null;
   loadingPageSerial = null;
 
   statusEl.hidden = false;
   statusEl.className = "sp-status loading";
-  statusEl.textContent = browseAll ? "Loading" : "Searching";
+  statusEl.textContent = query === null ? "Loading" : "Searching";
   syncActiveFilterBar();
-  if (!browseAll) {
+  if (query !== null) {
     resultsEl.innerHTML = "";
     requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
   }
 
-  if (query === null) {
-    // Keep the server-rendered first cards visible while the manifest
-    // loads; clearing here would paint a collapsed page and shift the
-    // footer when the full list renders (measured CLS 0.12).
-    try {
-      await loadBrowseManifest();
-    } catch {
-      if (isCurrentSearch(requestSerial, signal)) showSearchError();
-      return;
-    }
-    if (!isCurrentSearch(requestSerial, signal)) return;
-    allData = browseManifest;
-    displayCount = PAGE_SIZE;
-    resultsSerial = requestSerial;
-    renderResults();
+  if (useManifest) {
+    await runManifestSearch(query, requestSerial, signal);
     return;
   }
 
@@ -707,10 +735,14 @@ document.addEventListener("astro:page-load", () => {
   resultsEl.addEventListener(
     "click",
     (e) => {
-      const resetBtn = (e.target as HTMLElement | null)?.closest(
-        "[data-sp-reset]",
-      );
-      if (resetBtn) resetAllFilters();
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("[data-sp-reset]")) {
+        resetAllFilters();
+        return;
+      }
+      if (target?.closest("[data-sp-retry]")) {
+        scheduleSearch(lastSearchQuery);
+      }
     },
     { signal },
   );

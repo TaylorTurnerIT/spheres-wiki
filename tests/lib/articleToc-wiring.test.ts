@@ -62,7 +62,10 @@ describe("ArticleTOC rename", () => {
     expect(content).toContain(
       "const { Content, headings } = await render(entry);",
     );
-    expect(content).toContain("headings={headings}");
+    expect(content).toContain(
+      "const allHeadings = [...headings, ...extraHeadings];",
+    );
+    expect(content).toContain("headings={allHeadings}");
     expect(content).toContain("<ArticlePage");
   });
 

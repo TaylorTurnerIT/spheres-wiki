@@ -6,7 +6,7 @@ tags: []
 
 ## Combat Traits
 
-##### Heavy Machinery (combat) [(https://www.drivethrurpg.com/en/product/556860/diamond-spheres-expanded-tinker-and-silverminds?affiliate_id=549120)]
+##### Heavy Machinery (combat)
 
 Any *mechanoid* you create gets +1 hit point, +1 per 2 gizmo levels.
 
@@ -40,7 +40,7 @@ You are treated as though you possessed 2 additional Boxing, Brute, Open Hand, o
 
 ## Equipment Traits
 
-##### Maintenance Expert (equipment) [(https://www.drivethrurpg.com/en/product/556860/diamond-spheres-expanded-tinker-and-silverminds?affiliate_id=549120)]
+##### Maintenance Expert (equipment)
 
 If you possess the Tinker sphere, you increase your gizmo limit by +1 and increase the number of minor gizmos you can maintain as a single gizmo (as a “set”) by +1.
 
@@ -138,7 +138,7 @@ You were born into a particular highland clan or a sept family that follows a pa
 
 **Normal:** You can only have one war paint color active at a time.
 
-##### Industrial Worker (social) [(https://www.drivethrurpg.com/en/product/556860/diamond-spheres-expanded-tinker-and-silverminds?affiliate_id=549120)]
+##### Industrial Worker (social)
 
 You gain a +5 trait bonus on all checks to gather Tinker sphere project materials and Knowledge (Engineering) is always a class skill for you.
 

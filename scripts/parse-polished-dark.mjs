@@ -605,8 +605,13 @@ function archetypeLines(units, contentDir, errors) {
   return lines;
 }
 
+const SPHERE_DESCRIPTION =
+  "You learn to create, manipulate, and shape darkness.";
+
 function sphereSourceLines(extraction, contentDir, errors) {
-  const lines = prefaceProse(extraction.preface).flatMap((line) => [line, ""]);
+  const lines = prefaceProse(extraction.preface)
+    .filter((line) => line.trim() !== `//${SPHERE_DESCRIPTION}//`)
+    .flatMap((line) => [line, ""]);
   for (const unit of extraction.bases) lines.push(`[${unit.title}]`, "");
   for (const unit of extraction.bodySections) {
     lines.push(`++ ${unit.rawTitle}`, ...unit.lines, "");
@@ -622,7 +627,7 @@ function buildSphere(extraction, contentDir, errors) {
   const sourceLines = sphereSourceLines(extraction, contentDir, errors);
   const extra = {
     icon: "dark",
-    description: "You learn to create, manipulate, and shape darkness.",
+    description: SPHERE_DESCRIPTION,
     tags: [],
     sectionDefinitions: SPHERE_SECTION_DEFINITIONS,
   };

@@ -417,4 +417,21 @@ describe("globalTooltipClient", () => {
       Element.prototype.matches = origMatches;
     }
   });
+
+  it("dismisses portal and focused standalone tooltips when tapping outside on touch/pointerdown", () => {
+    const dds = byId("dds-link");
+    const unrelated = byId("unrelated-btn");
+    const standalone = byId("standalone-info");
+
+    mouseOver(dds);
+    expect(isOpen()).toBe(true);
+
+    unrelated.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    expect(isOpen()).toBe(false);
+
+    standalone.focus();
+    expect(document.activeElement).toBe(standalone);
+    unrelated.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    expect(standalone.dataset.tooltipDismissed).toBe("true");
+  });
 });

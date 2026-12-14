@@ -1104,4 +1104,21 @@ describe("selectionFromTradition no magicType", () => {
     const sel = selectionFromTradition(tradition, { drawbacks: [], boons: [] });
     expect((sel as any).magicType).toBeUndefined();
   });
+
+  it("preserves traditionId and choiceSelections through export", () => {
+    const withChoices: any = {
+      ...tradition,
+      choiceSelections: { "pick-sphere": ["warp"] },
+    };
+    const sel = selectionFromTradition(withChoices, {
+      drawbacks: [],
+      boons: [],
+    });
+    expect(sel.traditionId).toBe("t1");
+    expect(sel.choices).toEqual({ "pick-sphere": ["warp"] });
+    const exported = JSON.parse(
+      exportTraditionJson(sel, { drawbacks: [], boons: [] }),
+    );
+    expect(exported.choices).toEqual({ "pick-sphere": ["warp"] });
+  });
 });

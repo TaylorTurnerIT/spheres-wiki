@@ -47,8 +47,9 @@ function onEvent(
   target: EventTarget | null,
   type: string,
   handler: (event: Event) => void,
+  capture = false,
 ): void {
-  target?.addEventListener(type, handler, { signal: page.signal });
+  target?.addEventListener(type, handler, { signal: page.signal, capture });
 }
 
 function syncCustomOption(page: PageContext): void {
@@ -296,6 +297,21 @@ function bindEditionTooltips(
     if (!segmented.contains(next)) clearDismissed();
   });
   onEvent(page, segmented, "change", clearDismissed);
+  onEvent(
+    page,
+    segmented,
+    "click",
+    (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest(".info-tooltip")
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    },
+    true,
+  );
   onEvent(page, segmented, "pointerleave", () => {
     hoveredOption = null;
     clearIfUnfocused();

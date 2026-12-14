@@ -427,8 +427,12 @@ const archetypeLinks = archetypes
       provenance: opt?.provenance,
     };
   });
+const classRole = isPrestige ? "prestige class" : "class";
+const classSubtitle = cls.subtitle ? ` — ${cls.subtitle}` : "";
+const classSourceNote = sourceBook?.title ? ` Source: ${sourceBook.title}.` : "";
+const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${classRole} guide, progression table, and class features.${classSourceNote}`;
 ---
-<WikiPage title={`${cls.name} — ${sysConfig.label} Wiki`} activeNamespace={system}>
+<WikiPage title={`${cls.name} — ${sysConfig.label} Wiki`} description={classDescription} activeNamespace={system}>
 
   <Breadcrumb crumbs={[
     { label: "Home", href: url("/") },

@@ -13,6 +13,7 @@ import {
 } from "./entryIdentity";
 import { normalizeEntryData } from "./entryNormalization";
 import { getPathDerivedFeatUrl } from "./featCategories";
+import { STAGED_SYSTEMS } from "./inferFromPath";
 import { getMagicItemUrl } from "./magicItemCategories";
 import type { PowerEdition } from "./types";
 
@@ -58,6 +59,7 @@ const bookYamlCache = new Map<
     title?: string;
     publishedDate?: string;
     edition?: PowerEdition;
+    staged?: boolean;
   }
 >();
 
@@ -255,11 +257,18 @@ function readEntry(
   const entryPath = parts.slice(1).join("/");
   const frontmatter = readFrontmatter(filePath);
   const bookMeta = getBookMeta(contentDir, bookSlug);
+  if (bookMeta.staged === true) return null;
   const normalized = normalizeEntryData(
     frontmatter,
     entryPath,
     bookMeta.system,
   );
+  if (
+    typeof normalized.system === "string" &&
+    STAGED_SYSTEMS.has(normalized.system)
+  ) {
+    return null;
+  }
   const entryType =
     typeof normalized.type === "string" ? normalized.type : null;
   const entryId = typeof normalized.id === "string" ? normalized.id : null;
@@ -305,11 +314,11 @@ const EDITION_FALLBACK_ORDER: Record<
   original: ["original", "shared", "ultimate", "polished", "first"],
 };
 
-/** Editionless callers follow `pickRelatedRecord`: shared, then Ultimate. */
+/** Editionless callers default to shared, then Polished, then Ultimate. */
 const EDITIONLESS_FALLBACK_ORDER: ReadonlyArray<keyof EditionBucket> = [
   "shared",
-  "ultimate",
   "polished",
+  "ultimate",
   "original",
   "first",
 ];

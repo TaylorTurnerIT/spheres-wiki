@@ -146,3 +146,43 @@ export function groupByPublisher(
       (a, b) => b.books.length - a.books.length || a.name.localeCompare(b.name),
     );
 }
+
+export type PublisherTier = "official" | "third-party" | "community";
+
+export const PUBLISHER_TIER_LABELS: Record<PublisherTier, string> = {
+  official: "Official Publishers",
+  "third-party": "Third-Party Publishers",
+  community: "Community Publishers",
+};
+
+const OFFICIAL_PUBLISHER_SLUGS = new Set(["drop-dead-studios"]);
+
+export function publisherTier(name: string): PublisherTier {
+  const slug = publisherSlug(name);
+  if (OFFICIAL_PUBLISHER_SLUGS.has(slug)) return "official";
+  if (slug.includes("community")) return "community";
+  return "third-party";
+}
+
+/** Group books into Official, Third-Party, and Community tiers, preserving publisher ordering inside each tier. */
+export function groupPublishersByTier(books: BookMeta[]): {
+  tier: PublisherTier;
+  label: string;
+  publishers: { name: string; books: BookMeta[] }[];
+}[] {
+  const byTier = new Map<PublisherTier, BookMeta[]>();
+  for (const book of books) {
+    const tier = publisherTier(bookPublisher(book));
+    const bucket = byTier.get(tier) ?? [];
+    bucket.push(book);
+    byTier.set(tier, bucket);
+  }
+  const order: PublisherTier[] = ["official", "third-party", "community"];
+  return order
+    .map((tier) => ({
+      tier,
+      label: PUBLISHER_TIER_LABELS[tier],
+      publishers: groupByPublisher(byTier.get(tier) ?? []),
+    }))
+    .filter((group) => group.publishers.length > 0);
+}

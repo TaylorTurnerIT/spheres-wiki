@@ -85,9 +85,30 @@ describe("design tokens and theme contrast", () => {
     (name) => {
       const tokens = cssThemes[name];
       const minRatio = minContrastFor(name);
-      for (const fill of ["--clr-champ", "--clr-brand"]) {
+      for (const fill of ["--clr-champ", "--clr-brand", "--clr-cta"]) {
         expect(
           wcagContrast(parseHex(tokens["--clr-bg"]), parseHex(tokens[fill])),
+        ).toBeGreaterThanOrEqual(minRatio);
+      }
+    },
+  );
+
+  it.each(cssThemeIds)(
+    "keeps subtle CTA pill text readable on 12% tinted backgrounds in the %s theme",
+    (name) => {
+      const tokens = cssThemes[name];
+      const minRatio = minContrastFor(name);
+      const cta = parseHex(tokens["--clr-cta"]);
+      const mix12 = (
+        base: readonly [number, number, number],
+      ): [number, number, number] => [
+        Math.round(base[0] * 0.88 + cta[0] * 0.12),
+        Math.round(base[1] * 0.88 + cta[1] * 0.12),
+        Math.round(base[2] * 0.88 + cta[2] * 0.12),
+      ];
+      for (const surface of ["--clr-bg", "--clr-surface"] as const) {
+        expect(
+          wcagContrast(mix12(parseHex(tokens[surface])), cta),
         ).toBeGreaterThanOrEqual(minRatio);
       }
     },

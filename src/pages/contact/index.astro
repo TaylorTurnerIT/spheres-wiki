@@ -5,7 +5,11 @@ import ScrapeProof from '@/components/ScrapeProof.astro';
 import ContactCard from '@/components/ContactCard.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 ---
-<WikiPage title="Contact — Spheres Wiki" pagefindIgnore={true}>
+<WikiPage
+  title="Contact — Spheres Wiki"
+  description="Contact Spheres Wiki maintainers via email, Discord, or GitHub Issues for legal, privacy, bug, or errata reports."
+  pagefindIgnore={true}
+>
 
   <Breadcrumb crumbs={[
     { label: "Home", href: url("/") },
@@ -16,6 +20,13 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
   <hr class="page-title-rule" />
 
   <div class="contact-blocks">
+
+    <ContactCard id="email" heading="Admin Email" icon="info">
+      <p slot="description">
+        Direct contact for legal notices, OGL/Product Identity inquiries, privacy requests, or site administration.
+      </p>
+      <ScrapeProof slot="action" type="email" value="admin@spheres.wiki" class="contact-discord-link" reveal={true} revealLabel="Show email address" />
+    </ContactCard>
 
     <ContactCard id="dds-discord" heading="Drop Dead Studios Discord" icon="discord">
       <p slot="description">

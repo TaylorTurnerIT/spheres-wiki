@@ -455,4 +455,32 @@ describe("preferencesPageClient (#90, #109)", () => {
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
   });
+
+  it("blocks .info-tooltip clicks inside edition labels from toggling the enclosing radio", () => {
+    cleanup = initPreferencesPage();
+    const polished = q<HTMLInputElement>(
+      'input[name="pref-power-edition"][value="polished"]',
+    );
+    const ultimate = q<HTMLInputElement>(
+      'input[name="pref-power-edition"][value="ultimate"]',
+    );
+    const ultimateLabel = ultimate.closest(".sphere-seg-option");
+    if (!ultimateLabel) throw new Error("Missing .sphere-seg-option label");
+    const tip = document.createElement("span");
+    tip.className = "info-tooltip";
+    tip.textContent = "i";
+    ultimateLabel.appendChild(tip);
+
+    expect(polished.checked).toBe(true);
+    expect(ultimate.checked).toBe(false);
+
+    const clickEvent = new MouseEvent("click", {
+      bubbles: true,
+      cancelable: true,
+    });
+    tip.dispatchEvent(clickEvent);
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(polished.checked).toBe(true);
+    expect(ultimate.checked).toBe(false);
+  });
 });

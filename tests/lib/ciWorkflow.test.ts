@@ -12,16 +12,41 @@ const workflow = parse(
   readFileSync(path.join(workflowsDir, "deploy.yml"), "utf8"),
 );
 
+function usesAction(
+  step: Record<string, any> | undefined,
+  repo: string,
+): boolean {
+  return (
+    typeof step?.uses === "string" &&
+    new RegExp(
+      `^${repo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}@[0-9a-f]{40}$`,
+    ).test(step.uses)
+  );
+}
+
 describe("CI build contract", () => {
   it("removes duplicate test.yml workflow in favor of unified deploy.yml", () => {
     expect(existsSync(path.join(workflowsDir, "test.yml"))).toBe(false);
   });
 
+  it("pins every workflow action reference to an immutable 40-char commit SHA", () => {
+    const jobs = Object.values(workflow.jobs) as Array<Record<string, any>>;
+    let actionStepCount = 0;
+    for (const job of jobs) {
+      for (const step of (job.steps ?? []) as Array<Record<string, any>>) {
+        if (!step.uses) continue;
+        actionStepCount += 1;
+        expect(step.uses).toMatch(/^[^@]+@[0-9a-f]{40}$/);
+      }
+    }
+    expect(actionStepCount).toBeGreaterThan(0);
+  });
+
   it("V82 gives Fallow a fetchable base ref in the checks checkout", () => {
     const job = workflow.jobs.checks;
     const steps = job.steps as Array<Record<string, any>>;
-    const checkoutIndex = steps.findIndex(
-      (step) => step.uses === "actions/checkout@v5",
+    const checkoutIndex = steps.findIndex((step) =>
+      usesAction(step, "actions/checkout"),
     );
     const baseIndex = steps.findIndex(
       (step) =>
@@ -44,7 +69,7 @@ describe("CI build contract", () => {
     );
   });
 
-  it("V86 installs the locked Puppeteer browser and shares its path with both checks", () => {
+  it("V86 installs the locked Puppeteer browser and shares its path with browser checks", () => {
     const steps = workflow.jobs.build.steps as Array<Record<string, any>>;
     const resolveIndex = steps.findIndex(
       (step) => step.id === "chrome-version",
@@ -52,13 +77,16 @@ describe("CI build contract", () => {
     const chromeIndex = steps.findIndex((step) => step.id === "chrome");
     const selectIndex = steps.findIndex((step) => step.env?.INSTALLED_CHROME);
     const smokeIndex = steps.findIndex((step) => step.id === "browser-smoke");
+    const fuzzIndex = steps.findIndex((step) => step.id === "ux-fuzz");
     const lighthouseIndex = steps.findIndex((step) => step.id === "lighthouse");
 
     expect(resolveIndex).toBeGreaterThanOrEqual(0);
     expect(steps[resolveIndex].run).toContain('from "puppeteer-core"');
     expect(steps[resolveIndex].run).toContain("PUPPETEER_REVISIONS.chrome");
     expect(chromeIndex).toBeGreaterThan(resolveIndex);
-    expect(steps[chromeIndex].uses).toBe("browser-actions/setup-chrome@v2");
+    expect(usesAction(steps[chromeIndex], "browser-actions/setup-chrome")).toBe(
+      true,
+    );
     expect(steps[chromeIndex].with).toEqual({
       "chrome-version": `\${{ steps.chrome-version.outputs.version }}`,
       "install-dependencies": true,
@@ -71,16 +99,19 @@ describe("CI build contract", () => {
       'echo "CHROME_PATH=$INSTALLED_CHROME" >> "$GITHUB_ENV"',
     );
     expect(smokeIndex).toBeGreaterThan(selectIndex);
-    expect(lighthouseIndex).toBeGreaterThan(smokeIndex);
+    expect(fuzzIndex).toBeGreaterThan(smokeIndex);
+    expect(lighthouseIndex).toBeGreaterThan(fuzzIndex);
     expect(steps[smokeIndex].shell).toBe("bash");
     expect(steps[smokeIndex].run).toContain(
       "bun run test:browser 2>&1 | tee test-results/view-transition/browser.log",
     );
-    const reports = steps.find(
-      (step) => step.uses === "actions/upload-artifact@v4",
+    expect(steps[fuzzIndex].run).toContain("bun run test:ux-fuzz");
+    const reports = steps.find((step) =>
+      usesAction(step, "actions/upload-artifact"),
     );
     expect(reports?.if).toBe("always()");
     expect(reports?.with.path).toContain("test-results/view-transition/");
+    expect(reports?.with.path).toContain("test-results/ux-fuzz-report.json");
     expect(reports?.with.path).toContain(".lighthouseci/");
     expect(reports?.with["include-hidden-files"]).toBe(true);
   });
@@ -98,12 +129,12 @@ describe("CI build contract", () => {
     expect(build["continue-on-error"]).toBeUndefined();
     const steps = build.steps as Array<Record<string, any>>;
     expect(
-      steps.filter((step) => step.uses === "actions/checkout@v5"),
+      steps.filter((step) => usesAction(step, "actions/checkout")),
     ).toHaveLength(1);
     expect(
       steps.filter((step) => step.run === "bun run build:site"),
     ).toHaveLength(1);
-    const required = ["static-build", "browser-smoke", "lighthouse"];
+    const required = ["static-build", "browser-smoke", "ux-fuzz", "lighthouse"];
     let previous = -1;
     for (const id of required) {
       const index = steps.findIndex((step) => step.id === id);
@@ -115,8 +146,8 @@ describe("CI build contract", () => {
     expect(steps[previous].run).toBe(
       `bunx lhci autorun --collect.numberOfRuns=\${{ needs.changes.outputs.lhci_runs }}`,
     );
-    const uploadIndex = steps.findIndex(
-      (step) => step.uses === "actions/upload-pages-artifact@v3",
+    const uploadIndex = steps.findIndex((step) =>
+      usesAction(step, "actions/upload-pages-artifact"),
     );
     expect(uploadIndex).toBeGreaterThan(previous);
     expect(steps[uploadIndex].with.path).toBe("dist");
@@ -128,8 +159,8 @@ describe("CI build contract", () => {
 
   it("V87 refuses missing, skipped or failed gates before upload and deployment", () => {
     const steps = workflow.jobs.build.steps as Array<Record<string, any>>;
-    const upload = steps.find(
-      (step) => step.uses === "actions/upload-pages-artifact@v3",
+    const upload = steps.find((step) =>
+      usesAction(step, "actions/upload-pages-artifact"),
     );
     // Native GitHub outcome checks require literal success: failure, cancelled,
     // skipped and missing outcomes cannot satisfy any of these comparisons.
@@ -137,15 +168,18 @@ describe("CI build contract", () => {
       "success() && github.event_name != 'pull_request' && " +
         "steps.static-build.outcome == 'success' && " +
         "steps.browser-smoke.outcome == 'success' && " +
+        "steps.ux-fuzz.outcome == 'success' && " +
         "steps.lighthouse.outcome == 'success'",
     );
     expect(workflow.jobs.deploy.needs).toEqual(["checks", "content", "build"]);
     expect(workflow.jobs.deploy.if).toBe(
       "github.event_name != 'pull_request' && needs.checks.result == 'success' && needs.content.result == 'success' && needs.build.result == 'success'",
     );
-    expect(workflow.jobs.deploy.steps).toEqual([
-      { id: "deployment", uses: "actions/deploy-pages@v4" },
-    ]);
+    expect(workflow.jobs.deploy.steps).toHaveLength(1);
+    expect(workflow.jobs.deploy.steps[0].id).toBe("deployment");
+    expect(
+      usesAction(workflow.jobs.deploy.steps[0], "actions/deploy-pages"),
+    ).toBe(true);
   });
 
   it("enforces strict exact-match Astro caching after bun install without restore-keys", () => {
@@ -159,7 +193,7 @@ describe("CI build contract", () => {
       );
       const cacheIndex = steps.findIndex(
         (step) =>
-          step.uses === "actions/cache@v4" &&
+          usesAction(step, "actions/cache") &&
           typeof step.with?.path === "string" &&
           step.with.path.includes("node_modules/.astro"),
       );

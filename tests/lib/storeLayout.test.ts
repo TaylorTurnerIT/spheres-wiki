@@ -31,7 +31,7 @@ describe("Store top showcase", () => {
 
   it("keeps core books out of New Arrivals and leads with illustrated covers in a carousel", () => {
     expect(store).toContain("new Set([...CORE_BOOK_SLUGS, 'unknown-source'])");
-    expect(store).toMatch(/latestReleases\(\s*allBooks,\s*12,/);
+    expect(store).toMatch(/latestReleases\(\s*storeBooks,\s*12,/);
     expect(store).toContain("preferCover: true");
     expect(store).toMatch(/store-arrivals[\s\S]*<StoreCarousel>/);
     expect(home).toMatch(/latestReleases\(\s*allBooks,\s*6,/);
@@ -48,5 +48,11 @@ describe("Store top showcase", () => {
     expect(columnCounts).toEqual([2, 3, 6]);
     for (const count of columnCounts) expect(6 % count).toBe(0);
     expect(storeBar).not.toContain("--home-store-cols");
+  });
+
+  it("uses cover preference for New Arrivals, groups publishers by tier, and hides 0-entry store placeholders", () => {
+    expect(store).toContain("{ preferCover: true }");
+    expect(store).toContain("groupPublishersByTier");
+    expect(store).toContain("activeBookSlugs");
   });
 });

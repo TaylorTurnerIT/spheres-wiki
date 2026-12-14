@@ -69,11 +69,17 @@ type TagDetailEntryType =
   | "class"
   | "drawback";
 
+export interface TagSphereLink {
+  name: string;
+  href: string;
+}
+
 export interface TagDetail {
   tag: TagEntry;
   rows: BrowseRow[];
   collEntry: any;
   bookTitle: string;
+  sphereLink?: TagSphereLink;
 }
 
 export type TagDetailMaps = Pick<
@@ -283,14 +289,41 @@ function prepareTarget(
   };
 }
 
-function indexEntriesByTag(
-  maps: TagDetailMaps,
-): Map<string, PreparedTagTarget[]> {
-  const sphereIndex = buildSystemIdIndex(maps.sphereMap.values());
+function buildSphereLookups(sphereMap: Map<string, any>) {
+  const sphereIndex = buildSystemIdIndex(sphereMap.values());
   const sphereById = new Map<string, any>();
-  for (const sp of maps.sphereMap.values()) {
+  for (const sp of sphereMap.values()) {
     if (!sphereById.has(sp.id)) sphereById.set(sp.id, sp);
   }
+  return { sphereIndex, sphereById };
+}
+
+function resolveTagSphereLink(
+  tag: TagEntry,
+  maps: TagDetailMaps,
+  sphereIndex: Map<string, any>,
+  sphereById: Map<string, any>,
+): TagSphereLink | undefined {
+  if (!tag.sphere) return undefined;
+  const sp =
+    (tag.system
+      ? sphereIndex.get(systemIdKey(tag.system, tag.sphere))
+      : undefined) ?? sphereById.get(tag.sphere);
+  if (
+    !sp ||
+    !SYSTEMS[sp.system] ||
+    maps.bookMetaMap.get(sp.sourceBook)?.staged
+  ) {
+    return undefined;
+  }
+  return { name: sp.name, href: url(`/${sp.system}/${sp.id}/`) };
+}
+
+function indexEntriesByTag(
+  maps: TagDetailMaps,
+  sphereIndex: Map<string, any>,
+  sphereById: Map<string, any>,
+): Map<string, PreparedTagTarget[]> {
   const superseded = buildSupersededCheckers(maps);
   const byTag = new Map<string, PreparedTagTarget[]>();
   for (const [id] of maps.tagMap) {
@@ -351,7 +384,8 @@ export function buildTagDetailsFromMaps(
   maps: TagDetailMaps,
   allCollEntries: Map<string, any>,
 ): Map<string, TagDetail> {
-  const byTag = indexEntriesByTag(maps);
+  const { sphereIndex, sphereById } = buildSphereLookups(maps.sphereMap);
+  const byTag = indexEntriesByTag(maps, sphereIndex, sphereById);
   const details = new Map<string, TagDetail>();
   for (const [, tag] of maps.tagMap) {
     const targets = byTag.get(tag.id) ?? [];
@@ -360,6 +394,7 @@ export function buildTagDetailsFromMaps(
       rows: rowsForTag(tag.id, targets),
       collEntry: allCollEntries.get(contentEntryKey("tag", undefined, tag.id)),
       bookTitle: resolveDisplayBookTitle(tag.sourceBook, maps.bookMetaMap),
+      sphereLink: resolveTagSphereLink(tag, maps, sphereIndex, sphereById),
     });
   }
   return details;

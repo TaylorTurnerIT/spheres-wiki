@@ -3,11 +3,15 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import {
+  addDrawbackIdToSelection,
   type BuilderStore,
   filterBuilderStoreForPreferences,
   groupBySphere,
+  isSafeFix,
+  parseValidCam,
   pruneSelectionForStore,
   type SelectedIds,
+  sanitizeSavedTraditionRecord,
   serializeBoon,
   serializeDrawback,
   serializeTradition,
@@ -741,5 +745,193 @@ describe("real content builder store filtering", () => {
     const alchemist = sphereRefIds(polished, "alchemist");
     expect(alchemist).toContain("shadowed-brew");
     expect(alchemist).not.toContain("shadowed-brew-usop");
+  });
+});
+
+describe("Casting Tradition Builder XSS sanitization & accessibility contracts", () => {
+  it("accepts only canonical 6 ability codes in parseValidCam", () => {
+    for (const cam of ["str", "dex", "con", "int", "wis", "cha"]) {
+      expect(parseValidCam(cam)).toBe(cam);
+      expect(parseValidCam(` ${cam.toUpperCase()} `)).toBe(cam);
+    }
+    expect(parseValidCam("<img src=x onerror=alert(1)>")).toBeUndefined();
+    expect(parseValidCam("&#99;&#111;&#110;")).toBeUndefined();
+    expect(parseValidCam(null)).toBeUndefined();
+  });
+
+  it("sanitizes imported and saved tradition JSON records safely", () => {
+    const store: BuilderStore = {
+      drawbacks: [
+        {
+          id: "verbal-casting",
+          name: "Verbal Casting",
+          drawbackKind: "general",
+          drawbackValue: 1,
+          sourceBookTitle: "USoP",
+          tags: [],
+          bodyHtml: "",
+          bodyPlain: "",
+        },
+      ],
+      boons: [],
+      traditions: [],
+    };
+    expect(sanitizeSavedTraditionRecord(null, store)).toBeNull();
+    expect(sanitizeSavedTraditionRecord({ name: "No ID" }, store)).toBeNull();
+
+    const sanitized = sanitizeSavedTraditionRecord(
+      {
+        id: "id-1",
+        name: "  <script>alert(1)</script>  ",
+        ts: "bad",
+        cam: "<img src=x onerror=alert(1)>",
+        camOverride: "yes",
+        manualGDV: -5,
+        manualBoonSlots: 2.8,
+        drawbacks: ["verbal-casting", 42, "evil-id"],
+        sphereDrawbacks: "bad",
+        boons: [],
+      },
+      store,
+    );
+
+    expect(sanitized).not.toBeNull();
+    expect(sanitized?.cam).toBeUndefined();
+    expect(sanitized?.camOverride).toBe(false);
+    expect(sanitized?.manualGDV).toBe(0);
+    expect(sanitized?.manualBoonSlots).toBe(2);
+    expect(sanitized?.drawbacks).toEqual(["verbal-casting"]);
+    expect(sanitized?.sphereDrawbacks).toEqual([]);
+  });
+
+  it("sanitizes saved traditionId/choices and routes sphere drawbacks in safe fixes", () => {
+    const store: BuilderStore = {
+      drawbacks: [
+        {
+          id: "verbal-casting",
+          name: "Verbal Casting",
+          drawbackKind: "general",
+          drawbackValue: 2,
+          sourceBookTitle: "USoP",
+          tags: [],
+          bodyHtml: "",
+          bodyPlain: "",
+        },
+        {
+          id: "limited-teleport",
+          name: "Limited Teleport",
+          drawbackKind: "sphere",
+          drawbackValue: 0,
+          sphere: "Warp",
+          sourceBookTitle: "USoP",
+          tags: [],
+          bodyHtml: "",
+          bodyPlain: "",
+        },
+      ],
+      boons: [
+        {
+          id: "need-warp-db",
+          name: "Need Warp Drawback",
+          boonCost: 1,
+          sourceBookTitle: "USoP",
+          tags: [],
+          bodyHtml: "",
+          bodyPlain: "",
+          requires: { drawback: "limited-teleport" },
+        },
+      ],
+      traditions: [
+        {
+          id: "valid-tradition",
+          name: "Valid Tradition",
+          traditionKind: "custom",
+          cam: { mode: "fixed", abilities: ["int"] },
+          drawbacks: [],
+          sphereDrawbacks: [],
+          boons: [],
+        },
+      ],
+    };
+
+    const ids: SelectedIds = {
+      drawbacks: [],
+      sphereDrawbacks: [],
+      boons: [],
+    };
+    addDrawbackIdToSelection(ids, store.drawbacks[0]);
+    addDrawbackIdToSelection(ids, store.drawbacks[1]);
+    addDrawbackIdToSelection(ids, store.drawbacks[1]);
+    expect(ids).toEqual({
+      drawbacks: ["verbal-casting"],
+      sphereDrawbacks: ["limited-teleport"],
+      boons: [],
+    });
+    expect(
+      isSafeFix(
+        {
+          severity: "error",
+          code: "missing-prerequisite",
+          message: "Requires Limited Teleport",
+          sourceIds: ["need-warp-db"],
+        },
+        store,
+        {
+          drawbacks: ["verbal-casting"],
+          sphereDrawbacks: [],
+          boons: ["need-warp-db"],
+        },
+      ),
+    ).toBe(true);
+
+    const withValidTradition = sanitizeSavedTraditionRecord(
+      {
+        id: "id-2",
+        name: "Loaded",
+        traditionId: "valid-tradition",
+        choices: { pick: ["one", 42], empty: [] },
+        drawbacks: [],
+        sphereDrawbacks: [],
+        boons: [],
+      },
+      store,
+    );
+    expect(withValidTradition?.traditionId).toBe("valid-tradition");
+    expect(withValidTradition?.choices).toEqual({ pick: ["one"] });
+
+    const withUnknownTradition = sanitizeSavedTraditionRecord(
+      {
+        id: "id-3",
+        name: "Unknown Preset",
+        traditionId: "missing-tradition",
+        drawbacks: [],
+        sphereDrawbacks: [],
+        boons: [],
+      },
+      store,
+    );
+    expect(withUnknownTradition?.traditionId).toBeUndefined();
+  });
+
+  it("keeps Builder dropdowns free of innerHTML and keeps checklist anchors outside labels", () => {
+    const src = fs.readFileSync(
+      path.resolve("src/pages/power/casting-traditions/index.astro"),
+      "utf8",
+    );
+    expect(src).not.toContain("sel.innerHTML =");
+    expect(src).toContain("if (cam) selCam = parseValidCam(cam);");
+    expect(src).toContain("addDrawbackIdToSelection");
+    expect(src).toContain("withPreservedFocusAndScroll");
+    expect(src).toContain("syncChecklistSelections");
+    expect(src).toContain("let selTraditionId: string | undefined;");
+    expect(src).toContain(
+      "let selChoices: Record<string, string[]> | undefined;",
+    );
+    expect(src).toContain('aria-label="Filter general drawbacks"');
+    expect(src).toContain('aria-label="Decrease GM drawback adjustment"');
+    expect(src).toContain('aria-label="Delete selected saved tradition"');
+    expect(src).not.toMatch(
+      /<label class="builder-check-item"[\s\S]*?<a href="#/,
+    );
   });
 });

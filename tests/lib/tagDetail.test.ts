@@ -410,4 +410,75 @@ describe("tagDetail browse builder", () => {
     expect(json.tail[0]?.c?.type).toBe("Talent");
     expect(json.tail[0]?.dtg).not.toContain("talent");
   });
+
+  it("resolves sphereLink for sphere-scoped tags and omits staged or missing spheres (SPEC T43)", () => {
+    const maps = makeFixtureMaps();
+    maps.bookMetaMap.set("staged-book", {
+      slug: "staged-book",
+      title: "Staged Book",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2025-01-01",
+      staged: true,
+    });
+    const destruction: SphereEntry = {
+      type: "sphere",
+      id: "destruction",
+      name: "Destruction",
+      system: "power",
+      icon: "destruction",
+      sourceBook: "usop",
+      tags: [],
+    };
+    const stagedSphere: SphereEntry = {
+      type: "sphere",
+      id: "staged-sphere",
+      name: "Staged Sphere",
+      system: "guile",
+      icon: "guile",
+      sourceBook: "staged-book",
+      tags: [],
+    };
+    maps.sphereMap.set("power:destruction", destruction);
+    maps.sphereMap.set("guile:staged-sphere", stagedSphere);
+
+    maps.tagMap.set("blast-type", {
+      type: "tag",
+      id: "blast-type",
+      label: "Blast Type",
+      priority: 0,
+      description: "Blast type talent.",
+      sourceBook: "usop",
+      system: "power",
+      sphere: "destruction",
+    });
+    maps.tagMap.set("staged-tag", {
+      type: "tag",
+      id: "staged-tag",
+      label: "Staged Tag",
+      priority: 0,
+      description: "Staged sphere tag.",
+      sourceBook: "staged-book",
+      system: "guile",
+      sphere: "staged-sphere",
+    });
+    maps.tagMap.set("missing-sphere-tag", {
+      type: "tag",
+      id: "missing-sphere-tag",
+      label: "Missing Sphere",
+      priority: 0,
+      description: "Points at missing sphere.",
+      sourceBook: "usop",
+      system: "power",
+      sphere: "does-not-exist",
+    });
+
+    const details = buildTagDetailsFromMaps(maps, new Map());
+    expect(details.get("blast-type")?.sphereLink).toEqual({
+      name: "Destruction",
+      href: "/power/destruction/",
+    });
+    expect(details.get("staged-tag")?.sphereLink).toBeUndefined();
+    expect(details.get("missing-sphere-tag")?.sphereLink).toBeUndefined();
+    expect(details.get("combat")?.sphereLink).toBeUndefined();
+  });
 });
