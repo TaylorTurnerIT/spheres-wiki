@@ -411,6 +411,48 @@ function joinMultilineSuperscripts(text) {
   );
 }
 
+function isPipeRowBreak(trimmed) {
+  return !trimmed || /^\+{1,6}\s/.test(trimmed) || trimmed.startsWith("||");
+}
+
+function stripTrailingUnderscore(line) {
+  return line.replace(/[ \t]+_[ \t]*$/, "").trim();
+}
+
+function appendPipeContinuation(rowBuffer, trimmed, out) {
+  const piece = stripTrailingUnderscore(trimmed);
+  const next = piece ? `${rowBuffer} ${piece}` : rowBuffer;
+  if (trimmed.endsWith("||")) {
+    out.push(next);
+    return null;
+  }
+  return next;
+}
+
+function joinMultilinePipeRows(lines) {
+  const out = [];
+  let rowBuffer = null;
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (rowBuffer !== null && isPipeRowBreak(trimmed)) {
+      out.push(rowBuffer);
+      rowBuffer = null;
+    }
+    if (rowBuffer !== null) {
+      rowBuffer = appendPipeContinuation(rowBuffer, trimmed, out);
+      continue;
+    }
+    if (trimmed.startsWith("||") && !trimmed.endsWith("||")) {
+      rowBuffer = stripTrailingUnderscore(trimmed);
+      continue;
+    }
+    out.push(rawLine);
+  }
+  if (rowBuffer !== null) out.push(rowBuffer);
+  return out;
+}
+
 // ─── Inline markup (URL-safe) ────────────────────────────────────────────────
 
 function maskUrls(text) {
@@ -927,7 +969,7 @@ export function preprocessWikidotBlocks(rawText) {
 export function convertWikidotToMarkdown(rawText, options = {}) {
   const withTables = preprocessWikidotBlocks(rawText);
   const joined = joinMultilineSuperscripts(withTables);
-  const lines = joined.split("\n");
+  const lines = joinMultilinePipeRows(joined.split("\n"));
   const state = {
     minHeading: findMinHeadingLevel(lines),
     tableBuffer: [],

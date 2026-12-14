@@ -9,7 +9,10 @@ import { parseArgs } from "node:util";
 import { parseArchetypePage } from "../parsers/archetype.mjs";
 import { parseArticlePage } from "../parsers/article.mjs";
 import { parseClassPage } from "../parsers/class.mjs";
+import { parseFeatsPage } from "../parsers/feats.mjs";
+import { parseMagicItemsPage } from "../parsers/magicItems.mjs";
 import { parseSpherePage } from "../parsers/sphere.mjs";
+import { parseTraditionsPage } from "../parsers/traditions.mjs";
 import { classifyArchivePage } from "./classifier.mjs";
 import { loadBookLexicon } from "./lexicon.mjs";
 import { buildRepoLinkResolver } from "./markup.mjs";
@@ -47,8 +50,11 @@ const CATEGORY_PARSERS = {
   archetype: parseArchetypePage,
   article: parseArticlePage,
   class: parseClassPage,
+  feats: parseFeatsPage,
+  "magic-items": parseMagicItemsPage,
   "prestige-class": parseClassPage,
   sphere: parseSpherePage,
+  traditions: parseTraditionsPage,
 };
 
 const SKIPPED_CATEGORIES = new Set(["meta", "out-of-scope"]);
@@ -316,16 +322,38 @@ function resolveCategoryParser(slug, cls, state) {
   return parser;
 }
 
-function deduplicateBatchFeat(item, keyPrefix, id, state) {
-  const fKey = `${keyPrefix}:${id}`;
-  if (state.seenFeatKeys.has(fKey)) return null;
-  state.seenFeatKeys.add(fKey);
-  state.seenPaths.add(item.relPath);
-  return item;
+function inferBatchCollisionType(parts) {
+  const dirs = [
+    "talents",
+    "feats",
+    "magic-items",
+    "articles",
+    "classes",
+    "class-features",
+    "class-traits",
+    "archetypes",
+    "archetype-features",
+    "casting-traditions",
+    "spheres",
+  ];
+  return dirs.find((dir) => parts.includes(dir)) ?? "entry";
 }
 
-function disambiguateBatchTalent(item, parts, keyPrefix, id, state) {
-  const tKey = `${keyPrefix}:${id}`;
+function buildItemCollisionKey(item) {
+  const parts = item.relPath.split("/");
+  const book = parts[0] ?? "";
+  const system = parts[1] ?? "";
+  const entryType = inferBatchCollisionType(parts);
+  const edition = item.frontmatter?.edition ?? "";
+  const id = item.frontmatter?.id ?? "";
+  return `${book}:${system}:${entryType}:${edition}:${id}`;
+}
+
+function disambiguateBatchTalent(item, parts, state) {
+  const [book = "", sys = ""] = parts;
+  const ed = item.frontmatter?.edition ?? "";
+  const id = item.frontmatter?.id ?? "";
+  const tKey = `${book}:${sys}:${ed}:${id}`;
   const prevSphere = state.seenTalentKeys.get(tKey);
   const sphereIdx = parts.indexOf("spheres");
   const sphereId = sphereIdx >= 0 ? parts[sphereIdx + 1] : "";
@@ -335,7 +363,6 @@ function disambiguateBatchTalent(item, parts, keyPrefix, id, state) {
       `/talents/${id}.md`,
       `/talents/${nextId}.md`,
     );
-    state.seenPaths.add(nextRelPath);
     return {
       ...item,
       relPath: nextRelPath,
@@ -343,33 +370,59 @@ function disambiguateBatchTalent(item, parts, keyPrefix, id, state) {
     };
   }
   state.seenTalentKeys.set(tKey, sphereId);
-  state.seenPaths.add(item.relPath);
   return item;
 }
 
-function buildBatchKeyPrefix(parts, item) {
-  const [book = "", sys = ""] = parts;
-  const ed = item.frontmatter?.edition ?? "";
-  return `${book}:${sys}:${ed}`;
+function disambiguateCategoryCollision(prev, item) {
+  const prevCat = prev.frontmatter?.category;
+  const nextCat = item.frontmatter?.category;
+  if (!prevCat || !nextCat || prevCat === nextCat) return false;
+  const suffix = String(nextCat).replace(/-special-ability$/, "");
+  const nextId = `${item.frontmatter.id}-${suffix}`;
+  const dir = item.relPath.slice(0, item.relPath.lastIndexOf("/"));
+  item.frontmatter.id = nextId;
+  item.relPath = `${dir}/${nextId}.md`;
+  return true;
 }
 
-function acceptBatchItem(slug, item, state) {
-  if (slug.startsWith("old-") && state.seenPaths.has(item.relPath)) return null;
-  const parts = item.relPath.split("/");
-  const keyPrefix = buildBatchKeyPrefix(parts, item);
-  const id = item.frontmatter?.id ?? "";
-  if (parts.includes("feats")) {
-    return deduplicateBatchFeat(item, keyPrefix, id, state);
-  }
-  if (parts.includes("talents")) {
-    return disambiguateBatchTalent(item, parts, keyPrefix, id, state);
-  }
+function mergeDuplicateTags(prev, item) {
+  const prevTags = prev.frontmatter?.tags;
+  const nextTags = item.frontmatter?.tags;
+  if (!Array.isArray(prevTags) || !Array.isArray(nextTags)) return;
+  prev.frontmatter.tags = [...new Set([...prevTags, ...nextTags])].sort();
+}
+
+function mergeOrDisambiguateDuplicate(prev, item) {
+  if (disambiguateCategoryCollision(prev, item)) return true;
+  mergeDuplicateTags(prev, item);
+  return false;
+}
+
+function acceptBatchItem(slug, rawItem, state) {
+  if (slug.startsWith("old-") && state.seenPaths.has(rawItem.relPath)) return;
+  const parts = rawItem.relPath.split("/");
+  const item = parts.includes("talents")
+    ? disambiguateBatchTalent(rawItem, parts, state)
+    : rawItem;
+  if (state.seenPaths.has(item.relPath)) return;
+  const prev = state.seenKeys.get(buildItemCollisionKey(item));
+  if (prev && !mergeOrDisambiguateDuplicate(prev, item)) return;
+  const finalKey = buildItemCollisionKey(item);
+  if (state.seenPaths.has(item.relPath) || state.seenKeys.has(finalKey)) return;
   state.seenPaths.add(item.relPath);
-  return item;
+  state.seenKeys.set(finalKey, item);
+  state.planned.push(item);
+}
+
+function appendParsedItems(slug, parsed, state) {
+  for (const rawItem of parsed.items) {
+    acceptBatchItem(slug, rawItem, state);
+  }
+  state.quarantined.push(...parsed.quarantined);
 }
 
 function processArchiveSlug(slug, state) {
-  const { opts, lexicon, linkResolver, planned, quarantined } = state;
+  const { opts, lexicon, linkResolver } = state;
   const filePath = path.join(opts.archiveDir, `${slug}.txt`);
   if (!fs.existsSync(filePath)) {
     console.error(`Missing archive file: ${filePath}`);
@@ -395,11 +448,7 @@ function processArchiveSlug(slug, state) {
     contentDir: opts.contentDir,
     linkResolver,
   });
-  for (const item of parsed.items) {
-    const accepted = acceptBatchItem(slug, item, state);
-    if (accepted) planned.push(accepted);
-  }
-  quarantined.push(...parsed.quarantined);
+  appendParsedItems(slug, parsed, state);
   return true;
 }
 
@@ -423,7 +472,7 @@ function runConvertMode(slugs, opts, lexicon) {
     lexicon,
     linkResolver: buildRepoLinkResolver(opts.contentDir),
     seenPaths: new Set(),
-    seenFeatKeys: new Set(),
+    seenKeys: new Map(),
     seenTalentKeys: new Map(),
     planned: [],
     quarantined: [],
