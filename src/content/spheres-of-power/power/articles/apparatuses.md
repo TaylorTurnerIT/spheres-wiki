@@ -8,11 +8,7 @@ Apparatuses are talent-based magic items that require no activation except to ho
 
 ---
 
-### Wiki Apparatuses
-
-The following items were created by the Wiki or by members of the community using the item creation guidelines found in Spheres of Power. While not official items, they are intended to serve both as an example of crafting items and as pre-made items that you can use in your game.
-
-#### Metamagic Apparatuses
+## Metamagic Apparatuses
 
 Metamagic Apparatuses grant the ability to use a metamagic effect on a sphere effect three times per day, without needing to know the metamagic feat, increase the time spent casting, or spend additional spell points for the metamagic. This is done as part of casting the sphere effect and requires holding the apparatus in at least one hand (or otherwise wielding it as appropriate for its form). **Normal** Metamagic Apparatuses work on sphere effects up to CL 13. **Lesser** Metamagic Apparatuses work on sphere effects up to CL 7, but cost half as much as a normal Metamagic Apparatus. **Greater** Metamagic Apparatuses work on sphere effects of any CL, but cost twice as much as a normal Metamagic Apparatus. A Metamagic Apparatus normally costs 10,000 gp x Spell Level Adjustment or Maximum Spell Point Cost. Metamagic with an effective adjustment of +0 cost half as much.
 

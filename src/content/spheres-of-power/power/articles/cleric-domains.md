@@ -20,8 +20,6 @@ Powerful lords of Faerie can grant a portion of their power to their followers. 
 
 **Domain Spells:** 1st—silent image, 2nd—hideous laughter, 3rd—fey form I*, 4th—charm monster, 5th—fey form II*, 6th—mass fly, 7th—power word blind, 8th—fey form IV*, 9th—dominate monster.
 
-*Pathfinder Roleplaying Game Ultimate Wilderness © 2017, Paizo Inc
-
 ##### Seelie Subdomain
 
 **Associated Domain:** Fey.
