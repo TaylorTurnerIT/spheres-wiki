@@ -1,0 +1,153 @@
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildRepoLinkResolver,
+  cleanInlineMarkdown,
+  convertWikidotToMarkdown,
+  extractEditionTabs,
+  parseArchiveHeader,
+  splitHeadingTree,
+} from "../../../scripts/converter/core/markup.mjs";
+import { findBodyArtifacts } from "../../../scripts/converter/core/pipeline.mjs";
+
+const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+
+describe("converter/core/markup — headers & inline", () => {
+  it("parses archive header metadata cleanly while preserving body URLs", () => {
+    const parsed = parseArchiveHeader(
+      "title:Deific Talents\nparent:start\ntags:magic, epic\nhttps://example.com\nBody line",
+    );
+    expect(parsed.title).toBe("Deific Talents");
+    expect(parsed.parent).toBe("start");
+    expect(parsed.tags).toEqual(["magic", "epic"]);
+    expect(parsed.bodyText).toBe("https://example.com\nBody line");
+  });
+
+  it("keeps display text in [[[slug|display]]] and resolves unambiguous repo targets", () => {
+    const resolver = buildRepoLinkResolver(CONTENT_DIR);
+    expect(cleanInlineMarkdown("See [[[altered-form | Altered Form]]].")).toBe(
+      "See Altered Form.",
+    );
+    expect(
+      cleanInlineMarkdown("See [[[alteration | Alteration Sphere]]].", {
+        linkResolver: resolver,
+      }),
+    ).toBe("See [Alteration Sphere](@power:sphere:alteration).");
+    expect(
+      cleanInlineMarkdown("See [[[Athletics]]] (Armored Athlete) [High. HB]."),
+    ).toBe("See Athletics (Armored Athlete).");
+  });
+
+  it("protects https:// URLs inside italic //spans// and handles inline styles", () => {
+    const urlInput =
+      "See //[https://www.aonprd.com/SpellDisplay.aspx?ItemName=Memory%20of%20Function memory of function]//, or a //wish//.";
+    const urlOutput = cleanInlineMarkdown(urlInput);
+    expect(urlOutput).toBe(
+      "See *[memory of function](https://www.aonprd.com/SpellDisplay.aspx?ItemName=Memory%20of%20Function)*, or a *wish*.",
+    );
+    expect(findBodyArtifacts(urlOutput)).toEqual([]);
+
+    const styled =
+      "//**Angry bear noises.**// They are __not__ --weak-- ##993300|fighters##[[footnote]]See note[[/footnote]]\u00a0with “quotes”.";
+    expect(cleanInlineMarkdown(styled)).toBe(
+      '***Angry bear noises.*** They are *not* ~~weak~~ fighters (See note) with "quotes".',
+    );
+  });
+});
+
+describe("converter/core/markup — headings & tables", () => {
+  it("preserves exact relative heading depth without flattening +++ and ++++", () => {
+    const raw = [
+      "+ Top",
+      "++* Starred Sub",
+      "+++ Third",
+      "++++ Fourth",
+      "+++++ Fifth",
+    ].join("\n");
+    const md = convertWikidotToMarkdown(raw);
+    expect(md).toContain("## Top");
+    expect(md).toContain("### Starred Sub");
+    expect(md).toContain("#### Third");
+    expect(md).toContain("##### Fourth");
+    expect(md).toContain("###### Fifth");
+  });
+
+  it("converts block tables, pipe tables, |||| colspans, and row-header tables", () => {
+    const blockTable = [
+      "[[table]]",
+      "[[row]][[hcell]]Level[[/hcell]][[hcell]]Effect[[/hcell]][[/row]]",
+      "[[row]][[cell]]1st[[/cell]][[cell]]+1 bonus[[/cell]][[/row]]",
+      "[[/table]]",
+    ].join("\n");
+    expect(convertWikidotToMarkdown(blockTable)).toBe(
+      "| Level | Effect |\n| --- | --- |\n| 1st | +1 bonus |",
+    );
+
+    const colspanTable = [
+      "||~ ||||~ Virtuoso ||||~ Trained ||",
+      "||~ Class Level ||~ Any ||~ Utility ||~ Any ||~ Utility ||",
+      "|| 1st || 1 || 0 || 0 || 1 ||",
+    ].join("\n");
+    expect(convertWikidotToMarkdown(colspanTable)).toBe(
+      "| Class Level | Virtuoso (Any) | Virtuoso (Utility) | Trained (Any) | Trained (Utility) |\n| --- | --- | --- | --- | --- |\n| 1st | 1 | 0 | 0 | 1 |",
+    );
+
+    const rowHeaderTable = [
+      "||~ Name || Alpha ||",
+      "||~ Cost || 10 gp ||",
+    ].join("\n");
+    expect(convertWikidotToMarkdown(rowHeaderTable)).toBe(
+      "|  |  |\n| --- | --- |\n| **Name** | Alpha |\n| **Cost** | 10 gp |",
+    );
+  });
+});
+
+describe("converter/core/markup — blocks, tabs & trees", () => {
+  it("converts lists, collapsibles, notes, sideboxes, and line continuations", () => {
+    const raw = [
+      '[[div class="colored-links"]]',
+      '[[div class="noselect" style="float:right; width: 20%"]]',
+      "**Book Name**\n$9.99",
+      "[[/div]]Glued intro.",
+      "# First\n# Second",
+      "* Bullet A\n-- Nested B",
+      "Line one _",
+      "[[note]]\nInside note\n[[/note]]",
+      '[[collapsible show="+ Show Rules"]]\nHidden rules.\n[[/collapsible]]',
+      "^^**Wiki Note:** Kept note.^^",
+      "^^**Source:** Ultimate Spheres of Power^^",
+      "[[/div]]",
+    ].join("\n");
+    const md = convertWikidotToMarkdown(raw);
+    expect(md).toContain("Glued intro.");
+    expect(md).toContain("1. First\n2. Second");
+    expect(md).toContain("- Bullet A\n  - Nested B");
+    expect(md).toContain("> Inside note");
+    expect(md).toContain("<details>\n<summary>Show Rules</summary>");
+    expect(md).toContain("**Wiki Note:** Kept note.");
+    expect(md).not.toContain("Book Name");
+    expect(md).not.toContain("Source:");
+    expect(findBodyArtifacts(md)).toEqual([]);
+  });
+
+  it("splits edition tabs without merging and builds heading trees", () => {
+    const mixed =
+      "Preface.\n[[tabview]]\n[[tab Ultimate]]\nU\n[[/tab]]\n[[tab Original]]\nO\n[[/tab]]\n[[/tabview]]";
+    const extracted = extractEditionTabs(mixed);
+    expect(extracted.hasEditionTabs).toBe(true);
+    expect(extracted.tabs.map((t) => t.edition)).toEqual([
+      "ultimate",
+      "original",
+    ]);
+
+    const contentOnly =
+      "[[tabview]]\n[[tab Strain]]\nS\n[[/tab]]\n[[tab Madness]]\nM\n[[/tab]]\n[[/tabview]]";
+    expect(extractEditionTabs(contentOnly).hasEditionTabs).toBe(false);
+    expect(convertWikidotToMarkdown(contentOnly)).toContain("## Strain\n\nS");
+
+    const tree = splitHeadingTree(["Intro", "+ First", "++ Sub", "+ Second"]);
+    expect(tree.lines).toEqual(["Intro"]);
+    expect(tree.children).toHaveLength(2);
+    expect(tree.children[0].children[0].title).toBe("Sub");
+  });
+});

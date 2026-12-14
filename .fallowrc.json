@@ -40,7 +40,8 @@
     "scripts/validate-entries.mjs",
     "scripts/generate-self-conflicts-report.mjs",
     "scripts/fuzz-ux.mjs",
-    "scripts/palette-tool.mjs"
+    "scripts/palette-tool.mjs",
+    "scripts/convert-wikidot.mjs"
   ],
   "ignoreDependencies": [
     "lightningcss",
