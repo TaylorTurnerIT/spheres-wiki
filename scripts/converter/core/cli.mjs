@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { parseArchetypePage } from "../parsers/archetype.mjs";
 import { parseArticlePage } from "../parsers/article.mjs";
 import { classifyArchivePage } from "./classifier.mjs";
 import { loadBookLexicon } from "./lexicon.mjs";
@@ -258,7 +259,7 @@ function summarizeBenchmark(pipelineResult, pageStats) {
     `Benchmark summary: pages=${pageStats.parsed} emitted=${pipelineResult.planned.length} pending=${pageStats.pending} skipped=${pageStats.skipped}`,
   );
   console.log(
-    `Validation: errors=${pipelineResult.errors.length} warnings=${pipelineResult.warnings.length} markupLeaks=${leaks}`,
+    `Validation: errors=${pipelineResult.errors.length} warnings=${pipelineResult.warnings.length} markupLeaks=${leaks} quarantined=${pipelineResult.quarantined.length}`,
   );
   console.log(
     `Token conservation: avgRecall=${(avgRecall * 100).toFixed(2)}% minRecall=${(minRecall * 100).toFixed(2)}% numberDrifts=${numDrifts} negationDrifts=${negDrifts}`,
@@ -269,7 +270,15 @@ function summarizeBenchmark(pipelineResult, pageStats) {
   for (const w of pipelineResult.warnings.slice(0, 15)) {
     console.log(`  WARN:  ${w}`);
   }
+  for (const q of pipelineResult.quarantined.slice(0, 15)) {
+    console.log(`  QUARANTINE: ${JSON.stringify(q)}`);
+  }
 }
+
+const CATEGORY_PARSERS = {
+  article: parseArticlePage,
+  archetype: parseArchetypePage,
+};
 
 function orderSlugsNonOldFirst(slugs) {
   return [...slugs].sort((a, b) => {
@@ -279,23 +288,24 @@ function orderSlugsNonOldFirst(slugs) {
   });
 }
 
-function handleNonArticleCategory(slug, cls, state) {
+function resolveCategoryParser(slug, cls, state) {
   if (SKIPPED_CATEGORIES.has(cls.category)) {
     state.pageStats.skipped++;
     if (state.totalSlugs <= 5)
       console.log(`[${slug}] skipped (${cls.category})`);
-    return true;
+    return null;
   }
-  if (cls.category !== "article") {
+  const parser = CATEGORY_PARSERS[cls.category];
+  if (!parser) {
     state.pageStats.pending++;
     if (state.totalSlugs <= 5) {
       console.log(
         `[${slug}] parser-pending (category=${cls.category}, system=${cls.system ?? "none"}, book=${cls.defaultBook ?? "none"})`,
       );
     }
-    return true;
+    return null;
   }
-  return false;
+  return parser;
 }
 
 function processArchiveSlug(slug, state) {
@@ -314,10 +324,11 @@ function processArchiveSlug(slug, state) {
     contentDir: opts.contentDir,
   });
   if (opts.category && cls.category !== opts.category) return true;
-  if (handleNonArticleCategory(slug, cls, state)) return true;
+  const parser = resolveCategoryParser(slug, cls, state);
+  if (!parser) return true;
 
   state.pageStats.parsed++;
-  const parsed = parseArticlePage({
+  const parsed = parser({
     slug,
     rawText,
     classification: cls,

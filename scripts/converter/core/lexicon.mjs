@@ -139,6 +139,20 @@ function indexBookEntry(meta, dtrpgIdToBook, titleToBook) {
 }
 
 /**
+ * List sorted subdirectory names inside `dirPath`.
+ * @param {string} dirPath
+ * @returns {string[]}
+ */
+export function listSubdirectories(dirPath) {
+  if (!dirPath || !fs.existsSync(dirPath)) return [];
+  return fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+}
+
+/**
  * Scan all `src/content/*\/_book.yaml` files and build DTRPG, title, and metadata indices.
  */
 export function loadBookLexicon(contentDir = DEFAULT_CONTENT_DIR) {
@@ -149,19 +163,11 @@ export function loadBookLexicon(contentDir = DEFAULT_CONTENT_DIR) {
   const dtrpgIdToBook = new Map();
   const titleToBook = new Map();
 
-  if (fs.existsSync(resolvedDir)) {
-    const dirs = fs
-      .readdirSync(resolvedDir, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      .map((d) => d.name)
-      .sort();
-
-    for (const slug of dirs) {
-      const meta = readBookMetaEntry(resolvedDir, slug);
-      if (!meta) continue;
-      bookMeta.set(slug, meta);
-      indexBookEntry(meta, dtrpgIdToBook, titleToBook);
-    }
+  for (const slug of listSubdirectories(resolvedDir)) {
+    const meta = readBookMetaEntry(resolvedDir, slug);
+    if (!meta) continue;
+    bookMeta.set(slug, meta);
+    indexBookEntry(meta, dtrpgIdToBook, titleToBook);
   }
 
   const lexicon = { dtrpgIdToBook, titleToBook, bookMeta };
