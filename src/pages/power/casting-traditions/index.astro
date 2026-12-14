@@ -150,7 +150,6 @@ const deferredAnchorTabs = {
     <!-- Standard Traditions -->
     <div slot="standard">
       <EntryCardList
-        summary="Standard traditions"
         items={standardTraditionCards}
         emptyMessage="No standard traditions defined yet."
         tagMap={tagMap}
@@ -161,7 +160,6 @@ const deferredAnchorTabs = {
     <!-- Custom Traditions -->
     <div slot="custom">
       <EntryCardList
-        summary="Custom traditions"
         items={customTraditionCards}
         emptyMessage="No custom traditions defined yet."
         tagMap={tagMap}
@@ -172,7 +170,6 @@ const deferredAnchorTabs = {
     <!-- General Drawbacks -->
     <div slot="general-drawbacks">
       <EntryCardList
-        summary="General drawbacks"
         items={generalDrawbackCards}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
@@ -182,7 +179,6 @@ const deferredAnchorTabs = {
     <!-- Sphere Drawbacks -->
     <div slot="sphere-drawbacks">
       <EntryCardList
-        summary="Sphere-Specific drawbacks"
         sections={sphereDrawbackSections}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
@@ -192,7 +188,6 @@ const deferredAnchorTabs = {
     <!-- Boons -->
     <div slot="boons">
       <EntryCardList
-        summary="Boons"
         items={boonCards}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
@@ -380,7 +375,12 @@ const deferredAnchorTabs = {
     cleanupBuilderActivation = () => {};
   });
 
-  async function initTraditionBuilder(builder: HTMLElement) {
+  interface TraditionBuilderApi {
+    toggleEntry: (id: string, kind: string) => void;
+    syncActionButtons: () => void;
+  }
+
+  async function initTraditionBuilder(builder: HTMLElement): Promise<TraditionBuilderApi | null> {
     cleanupTraditionBuilderPage();
     const root = builder;
     const controller = new AbortController();
@@ -418,7 +418,7 @@ const deferredAnchorTabs = {
           return (await response.json()) as BuilderStore;
         })
       : { drawbacks: [], boons: [], traditions: [] };
-    if (signal.aborted) return;
+    if (signal.aborted) return null;
 
     let currentPrefs = readPreferences();
     let currentPrefsSig = prefsSignature(currentPrefs);
@@ -1106,12 +1106,7 @@ const deferredAnchorTabs = {
       }, 100);
     }, { signal });
 
-    document.addEventListener("click", (e) => {
-      const btn = (e.target as HTMLElement).closest?.("[data-action-add]") as HTMLElement | null;
-      if (!btn) return;
-      e.preventDefault();
-      const id = btn.dataset.actionAdd!;
-      const kind = btn.dataset.actionKind!;
+    function toggleEntry(id: string, kind: string) {
       if (kind === "drawback") {
         if (selDrawbacks.includes(id)) selDrawbacks = selDrawbacks.filter((x) => x !== id);
         else selDrawbacks.push(id);
@@ -1123,7 +1118,7 @@ const deferredAnchorTabs = {
         else selBoons.push(id);
       }
       onUpdate(kind === "drawback" || kind === "sphere-drawback");
-    }, { signal });
+    }
 
     function syncActionButtons() {
       const selected = new Set([...selDrawbacks, ...selSphereDrawbacks, ...selBoons]);
@@ -1144,7 +1139,10 @@ const deferredAnchorTabs = {
       const url = new URL(window.location.href);
       for (const key of ["d", "sd", "b", "cam"]) url.searchParams.delete(key);
       for (const [k, v] of params) url.searchParams.set(k, v);
-      url.hash = "builder";
+      const builderPanel = root.closest<HTMLElement>(".tab-panel");
+      if (builderPanel && !builderPanel.hidden) {
+        url.hash = "builder";
+      }
       window.history.replaceState(window.history.state, "", url);
     }
 
@@ -1202,6 +1200,12 @@ const deferredAnchorTabs = {
     populateSphereFilter();
     populateSavedDropdown();
     onUpdate(true, prunedOnInit);
+    return { toggleEntry, syncActionButtons };
+  }
+
+  function hasBuilderUrlState(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    return ["d", "sd", "b", "cam"].some((key) => Boolean(params.get(key)));
   }
 
   function initializeBuilderPage() {
@@ -1213,23 +1217,61 @@ const deferredAnchorTabs = {
     if (!builderTab) return;
 
     const activationController = new AbortController();
+    const { signal } = activationController;
     cleanupBuilderActivation = () => activationController.abort();
-    let initialized = false;
+    let initPromise: Promise<TraditionBuilderApi | null> | null = null;
+
+    const ensureBuilderInitialized = (): Promise<TraditionBuilderApi | null> => {
+      if (initPromise) return initPromise;
+      const builder = document.querySelector<HTMLElement>(".tradition-builder");
+      if (!builder) return Promise.resolve(null);
+      initPromise = initTraditionBuilder(builder).catch((error) => {
+        initPromise = null;
+        throw error;
+      });
+      return initPromise;
+    };
+
     const initializeWhenVisible = () => {
       const builder = document.querySelector<HTMLElement>(".tradition-builder");
       const builderPanel = builder?.closest<HTMLElement>(".tab-panel");
-      if (initialized || !builder || !builderPanel || builderPanel.hidden) return;
-      initialized = true;
-      void initTraditionBuilder(builder);
+      if (!builder || !builderPanel || builderPanel.hidden) return;
+      void ensureBuilderInitialized();
+    };
+
+    const syncButtonsIfReady = () => {
+      if (!initPromise) return;
+      void initPromise.then((api) => {
+        if (!signal.aborted) api?.syncActionButtons();
+      });
     };
 
     builderTab.addEventListener("click", () => {
       setTimeout(initializeWhenVisible, 0);
-    }, { signal: activationController.signal });
-    document.addEventListener("tab-content:loaded", initializeWhenVisible, {
-      signal: activationController.signal,
-    });
-    initializeWhenVisible();
+    }, { signal });
+    document.addEventListener("tab-content:loaded", () => {
+      initializeWhenVisible();
+      syncButtonsIfReady();
+    }, { signal });
+    document.addEventListener("click", async (e) => {
+      const btn = (e.target as HTMLElement).closest?.("[data-action-add]") as HTMLElement | null;
+      if (!btn) return;
+      e.preventDefault();
+      const id = btn.dataset.actionAdd;
+      const kind = btn.dataset.actionKind;
+      if (!id || !kind) return;
+      const api = await ensureBuilderInitialized();
+      if (signal.aborted || !api) return;
+      api.toggleEntry(id, kind);
+    }, { signal });
+
+    if (hasBuilderUrlState()) {
+      void ensureBuilderInitialized().then((api) => {
+        if (!signal.aborted) api?.syncActionButtons();
+      });
+    } else {
+      initializeWhenVisible();
+    }
   }
 
   document.addEventListener("astro:page-load", initializeBuilderPage);
@@ -1453,7 +1495,7 @@ const deferredAnchorTabs = {
     background: var(--clr-surface);
     border: 0.5px solid var(--clr-border);
     border-radius: var(--radius);
-    padding: 0 var(--sp-4) var(--sp-4);
+    padding: var(--sp-4);
     position: sticky;
     top: calc(var(--header-h) + var(--sp-4));
   }
@@ -1499,15 +1541,15 @@ const deferredAnchorTabs = {
   }
 
   :global(.builder-diag--error) {
-    background: color-mix(in srgb, #cc0000 10%, transparent);
-    color: #cc0000;
-    border: 1px solid color-mix(in srgb, #cc0000 30%, transparent);
+    background: color-mix(in srgb, var(--clr-brand) 10%, transparent);
+    color: var(--clr-brand);
+    border: 1px solid color-mix(in srgb, var(--clr-brand) 30%, transparent);
   }
 
   :global(.builder-diag--warning) {
-    background: color-mix(in srgb, #cc8800 10%, transparent);
-    color: #cc8800;
-    border: 1px solid color-mix(in srgb, #cc8800 30%, transparent);
+    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
+    color: var(--clr-active);
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, transparent);
   }
 
   :global(.builder-diag-fix) {
@@ -1549,7 +1591,7 @@ const deferredAnchorTabs = {
 
   .builder-manual-label {
     font-family: var(--font-body);
-    font-size: 9px;
+    font-size: var(--fs-xs);
     color: var(--clr-muted);
     font-style: italic;
     margin-right: 3px;
@@ -1615,6 +1657,14 @@ const deferredAnchorTabs = {
     background: color-mix(in srgb, var(--clr-brand) 12%, transparent);
     border-color: var(--clr-brand);
     color: var(--clr-brand);
+  }
+
+  @media (pointer: coarse) {
+    .builder-stepper-btn,
+    .builder-icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
   }
 
   .builder-export {
@@ -1698,13 +1748,13 @@ const deferredAnchorTabs = {
   }
 
   .builder-delete-btn {
-    color: #cc0000;
+    color: var(--clr-brand);
   }
 
   .builder-delete-btn:hover {
-    background: color-mix(in srgb, #cc0000 12%, transparent);
-    border-color: #cc0000;
-    color: #cc0000;
+    background: color-mix(in srgb, var(--clr-brand) 12%, transparent);
+    border-color: var(--clr-brand);
+    color: var(--clr-brand);
   }
 
   .builder-catalog-row {
@@ -1760,32 +1810,5 @@ const deferredAnchorTabs = {
     background: var(--clr-muted);
     color: var(--clr-bg);
     border-color: var(--clr-muted);
-  }
-
-  :global(.tradition-builder table),
-  :global(.entry-listing-cards table),
-  :global(.article-tab-content table) {
-    border-collapse: collapse;
-    width: 100%;
-    margin: var(--sp-3) 0;
-    font-size: var(--fs-sm);
-  }
-
-  :global(.tradition-builder table th),
-  :global(.tradition-builder table td),
-  :global(.entry-listing-cards table th),
-  :global(.entry-listing-cards table td),
-  :global(.article-tab-content table th),
-  :global(.article-tab-content table td) {
-    border: 1px solid var(--clr-border);
-    padding: 6px 10px;
-    text-align: left;
-  }
-
-  :global(.tradition-builder table th),
-  :global(.entry-listing-cards table th),
-  :global(.article-tab-content table th) {
-    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
-    font-weight: 600;
   }
 </style>

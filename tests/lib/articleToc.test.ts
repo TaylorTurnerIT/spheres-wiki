@@ -42,12 +42,37 @@ describe("buildTocTree", () => {
         id: "cat",
         label: "Cat",
         depth: 2,
-        children: [{ id: "entry", label: "Entry", depth: 3, children: [] }],
+        children: [{ id: "entry", label: "Entry", depth: 5, children: [] }],
       },
     ]);
   });
 
-  it("flattens all H3+ headings to one child level under the nearest H1/H2", () => {
+  it("preserves relative heading depths so h4 nests under h3 and deeper levels nest under shallower ancestors", () => {
+    const headings = [
+      { depth: 2, slug: "cat", text: "Cat" },
+      { depth: 3, slug: "sub", text: "Sub" },
+      { depth: 4, slug: "leaf", text: "Leaf" },
+      { depth: 3, slug: "sub-2", text: "Sub 2" },
+    ];
+    expect(buildTocTree(headings)).toEqual([
+      {
+        id: "cat",
+        label: "Cat",
+        depth: 2,
+        children: [
+          {
+            id: "sub",
+            label: "Sub",
+            depth: 3,
+            children: [{ id: "leaf", label: "Leaf", depth: 4, children: [] }],
+          },
+          { id: "sub-2", label: "Sub 2", depth: 3, children: [] },
+        ],
+      },
+    ]);
+  });
+
+  it("nests deeper sub-headings (h5 -> h6 -> h5) beneath their nearest shallower parent", () => {
     const headings = [
       { depth: 2, slug: "cat", text: "Cat" },
       { depth: 5, slug: "entry-1", text: "Entry 1" },
@@ -55,15 +80,20 @@ describe("buildTocTree", () => {
       { depth: 5, slug: "entry-2", text: "Entry 2" },
     ];
     const tree = buildTocTree(headings);
-    // All H3+ normalized to depth 3 — siblings, not nested under each other
     expect(tree[0].children).toEqual([
-      { id: "entry-1", label: "Entry 1", depth: 3, children: [] },
-      { id: "entry-1-sub", label: "Entry 1 Sub", depth: 3, children: [] },
-      { id: "entry-2", label: "Entry 2", depth: 3, children: [] },
+      {
+        id: "entry-1",
+        label: "Entry 1",
+        depth: 5,
+        children: [
+          { id: "entry-1-sub", label: "Entry 1 Sub", depth: 6, children: [] },
+        ],
+      },
+      { id: "entry-2", label: "Entry 2", depth: 5, children: [] },
     ]);
   });
 
-  it("treats consecutive H3+ headings as peers, H1/H2 as roots", () => {
+  it("treats leading deeper headings as nested until a shallower H2 root appears", () => {
     const headings = [
       { depth: 3, slug: "top", text: "Top" },
       { depth: 4, slug: "mid", text: "Mid" },
@@ -71,10 +101,22 @@ describe("buildTocTree", () => {
       { depth: 2, slug: "new-root", text: "New Root" },
     ];
     const tree = buildTocTree(headings);
-    // Without an H1/H2 ancestor, H3+ items are all roots (depth 3).
-    // Each subsequent H3+ item replaces the previous as root because
-    // they share the same normalized depth.
-    expect(tree.map((n) => n.id)).toEqual(["top", "mid", "leaf", "new-root"]);
+    expect(tree).toEqual([
+      {
+        id: "top",
+        label: "Top",
+        depth: 3,
+        children: [
+          {
+            id: "mid",
+            label: "Mid",
+            depth: 4,
+            children: [{ id: "leaf", label: "Leaf", depth: 5, children: [] }],
+          },
+        ],
+      },
+      { id: "new-root", label: "New Root", depth: 2, children: [] },
+    ]);
   });
 
   it("skips a heading flagged with the exclude sentinel", () => {
@@ -116,14 +158,15 @@ describe("buildTocTree", () => {
           {
             id: "opposed-checks",
             label: "Opposed Checks",
-            depth: 3,
-            children: [],
-          },
-          {
-            id: "prolonged-checks",
-            label: "Prolonged Checks",
-            depth: 3,
-            children: [],
+            depth: 4,
+            children: [
+              {
+                id: "prolonged-checks",
+                label: "Prolonged Checks",
+                depth: 5,
+                children: [],
+              },
+            ],
           },
         ],
       },
@@ -132,7 +175,7 @@ describe("buildTocTree", () => {
         label: "Skill Uses",
         depth: 2,
         children: [
-          { id: "acrobatics", label: "Acrobatics", depth: 3, children: [] },
+          { id: "acrobatics", label: "Acrobatics", depth: 4, children: [] },
         ],
       },
     ]);
@@ -151,7 +194,7 @@ describe("buildTocTree", () => {
         label: "Stimulant A",
         depth: 2,
         children: [
-          { id: "stimulant-a-note", label: "Note", depth: 3, children: [] },
+          { id: "stimulant-a-note", label: "Note", depth: 5, children: [] },
         ],
       },
       {

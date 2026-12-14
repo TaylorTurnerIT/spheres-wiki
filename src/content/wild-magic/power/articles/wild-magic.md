@@ -9,13 +9,13 @@ Wild Magic represents the unpredictability of magic. It could occur as a result 
 
 The most important thing to know about wild magic is that it's truly random. Its effects can be helpful, harmful, or just plain weird, and while many abilities can affect your overall odds of triggering wild magic, it's much harder to get the exact effect you want.
 
-##### Wild Magic Chance
+## Wild Magic Chance
 
 Wild magic chance is the likelihood of a wild magic event occurring and can be increased or decreased by a variety of sources, such as class abilities, feats, boons, and drawbacks. Wild magic chance changes from different sources always stack unless noted. The result of all bonuses and penalties to an effect's wild magic chance is referred to as its total wild magic chance. A creature is always aware of its wild magic chance unless otherwise noted. Total wild magic chance cannot be reduced below 0%.
 
 Wild magic chance applies to the casting of all spells and sphere abilities. Spell-like abilities and activated items do not normally have a base wild magic chance (unless an item is crafted with one as described in "wild magic and talent-based item crafting"), but effects that would increase wild magic chance - such as the Aura of Chaos mystic combat - apply to any spell-like ability or item that requires activation each time it is used or activated. Extraordinary abilities, supernatural abilities, and items that grant a continuous effect are not subject to wild magic chance.
 
-##### Wild Magic Event
+## Wild Magic Event
 
 Wild magic events vary widely in effect. If an event calls for a save, the save DC is always that of the effect that triggered the event. If the event is triggered by an ability that does not have a defined save DC, such as using the Shift Cost feat on a mageknight's mystic combat ability, the DC is equal to 10 + 1/2 the creature that originated the effect's Hit Dice + the creature's casting ability modifier (or highest mental ability score, if it does not possess the casting class feature).
 
@@ -25,45 +25,45 @@ Events that modify the effect are applied before the triggering effect is resolv
 
 A wild magic event is subject to spell resistance if the triggering effect was subject to spell resistance. A caster's spell resistance never applies to wild magic events triggered by that caster, nor are casters ever immune to the results of their own wild magic events, the chaotic nature of wild magic overcoming even creature type-based immunities. Any saves required by the wild magic result should be rolled before the result is revealed.
 
-##### Making The Rolls
+## Making The Rolls
 
 For a total wild magic chance up to 100%, you risk a single wild magic event. Roll 1d100; If the result is less than or equal to the wild magic chance, then a wild magic result roll must be made. Roll 1d100 on the table corresponding to the effect's base sphere to determine the result of the wild magic event. For wild magic chance of 100% to 200%, one wild magic event is guaranteed and a second is possible. Roll 1d100; if this result is less than or equal to the wild magic chance -100, then roll a d100 twice and apply both results. If rolling above the wild magic chance -100, then roll a single d100 and apply the result.
 
 If not using the major event rules (see Variant Rules), then no effect may have a wild magic chance above 200%. Any effect that would have its wild magic chance increased to above 200% simply fails. The spell points and actions are still spent and the caster takes untyped backlash damage equal to the effect's caster level.
 
-##### Multiple Spheres
+### Multiple Spheres
 
 If more than one sphere is used in the effect, divide the total wild magic chance, up to 200%, by the number of base spheres, rounding up, then roll that wild magic result on the tables for each base sphere. If using the major events rules (see Variant Rules), wild magic chance over 200% is rolled on the major events table as usual, then the remaining 200% chance is divided by the total number of spheres and rolled on the sphere specific result tables.
 
-##### No Base Sphere
+### No Base Sphere
 
 If an effect does not have a base sphere, such as applying a wild magic chance to a mystic combat or other class ability, roll on the universal wild magic table instead.
 
-##### Wrapping Tables
+### Wrapping Tables
 
 Should an effect that modifies a wild magic result roll ever reduce the roll below 1, add 100 to the result to determine the effect. If an effect would cause the wild magic result roll to be above 100, subtract 100 from the result roll.
 
-##### Combat Results
+### Combat Results
 
 Some wild magic results have the (Combat) tag. Such results do not take effect unless the caster is in combat. If the result is rolled while the caster is acting under initiative count while aware of a hostile creature capable of acting against the caster or his allies, the result becomes active immediately. Otherwise, the result is delayed until the next time that the caster rolls initiative while aware of a hostile creature capable of acting against the him or his allies.
 
-##### Wild Magic and Cantrips
+## Wild Magic and Cantrips
 
 If you possess the Cantrips feat and the wild magic drawback, any wild magic feat, or another ability that imposes a wild magic chance on your casting abilities, you may, at will, as a standard action, roll 1d100 on the cantrips wild magic table. You may spend an additional spell point to reduce this to a swift action, to roll twice and take both results, or to instead roll on the general wild magic table. These options may be combined; the costs stack. The save DC for a wild magic cantrip is 10 + 1/2 caster level + casting ability modifier.
 
-##### Wild Magic and Spellcrafting
+## Wild Magic and Spellcrafting
 
 When attempting to cast a spellcrafted spell that you do not know from a spellbook, wild magic may take the place of the risk of mishap. No mishap roll is required; instead, increase the spell's wild magic chance by 20% per missing prerequisite. The spell is cast regardless of the wild magic event being triggered. When crafting a spell, the complexity of the spell may be reduced by 1 for every 50% increase to wild magic chance that is added to the spell. Complexity may likewise be increased to reduce the spell's wild magic chance at a ratio of 1 complexity for every 50% reduction.
 
-##### Wild Magic and Talent-Based Item Crafting
+## Wild Magic and Talent-Based Item Crafting
 
 When crafting a magic item using the talent-based system (scrolls, potions, wondrous items and rods), the complexity of the item may be reduced by 1 for every 50% increase to wild magic chance that is added to the item. This wild magic chance is incurred each time the item is activated, treating the activator as the caster. If the item provides a continuous bonus, the increase to wild magic chance is incurred on all spells and sphere effects cast by the wearer as well as to every skill check, attack action, and full attack (once when the full attack is declared, not on each attack individually). An item's complexity may not be increased to reduce the user's wild magic chance.
 
-##### Wild Magic and Traditional Casting
+## Wild Magic and Traditional Casting
 
 Some feats and abilities in this book may be used with the normal Pathfinder magic system. Any class capable of casting spells counts as having the casting class feature for the purpose of qualifying for feats in this book. See the below table (taken from pg 132, Chapter 4, Advanced Magic in Spheres of Power) for guidelines on mapping sphere to spell schools and sub-schools. The GM has the final say on which sphere or spheres any spell belong in.
 
-###### Table: School/Spheres Conversion
+### Table: School/Spheres Conversion
 
 | School (Subschool) | Sphere |
 | --- | --- |
@@ -83,21 +83,21 @@ Some feats and abilities in this book may be used with the normal Pathfinder mag
 
 *(1) Evocation includes so many different types of spells that a simple conversion isn't possible. (Light) spells would be the Light sphere, (Darkness) spells would be the Dark sphere, but others could be Destruction, Weather, Mind, or even Creation depending on the spell in question. GMs should use their own good judgment to determine which sphere an Evocation spell should use.*
 
-##### Identifying Wild Magic
+## Identifying Wild Magic
 
 A DC15 Knowledge (arcana) check reveals a basic knowledge that wild magic exists and that some practitioners of magic focus on channeling its power to increase the potency of their spells, though no check is required for those that possess the wild magic drawback, a (wild magic) feat, a class feature that gives a wild magic chance, or other means of incurring wild magic chance. A DC20 check reveals that the results are usually divided according to the type of magic that initiates the event and that some practitioners have learned to force wild magic events on others. The nature of a particular wild magic event may be identified as if it were a spell being cast, with the normal DC of 15 + caster level/2.
 
-### Variant Rules
+## Variant Rules
 
-##### Dangerous Concentration
+### Dangerous Concentration
 
 Normally, when failing a concentration check to cast (defensively, when taking damage, during vigorous motion, etc.) you do not roll wild magic chance. As an optional rule, the GM may decide that a wild magic event is rolled for normally or even automatically triggered for any or all of these events.
 
-##### Free Wild Cantrips
+### Free Wild Cantrips
 
 The GM may choose to allow any caster with wild magic related abilities to access the wild cantrips table as described in the "wild magic and cantrips" section.
 
-##### Major Events
+### Major Events
 
 The GM may choose to use the major events table for wild magic chance above 200%. These events are significantly greater in scope, having the possibility of significantly altering the character or gameworld, including making a character unplayable.
 
@@ -107,13 +107,13 @@ Even using the major event rules, no sphere effect may have a wild magic chance 
 
 ---
 
-### Archetypes Specializing In Wild Magic
+## Archetypes Specializing In Wild Magic
 
-#### Arcanophage
+### Arcanophage
 
 The Arcanophage is an archetype for the [Elementalist](@power:class:elementalist) that involves mimicking the sphere abilities they see - but the more knowledge they borrow, the greater the risk of wild magic!
 
-#### Wild Mage
+### Wild Mage
 
 The Wild Mage is an archetype for the [Thaumaturge](@power:class:thaumaturge) and the true master of Wild Magic. Throwing caution to the wind, they tap the power of chaos on a regular basis and can trigger Wild Magic more often - and with more control - than anyone else.
 
@@ -125,7 +125,10 @@ In addition, the [Armorist](@power:class:armorist) (Chaotic Armament Arsenal Tri
 
 Universal wild magic can be triggered by a variety of effects, such as class abilities, when no base sphere is involved. They're also suitable for more generic effects that don't lean towards any particular sphere (such as raw chaos or pure magic going haywire).
 
-#### Universal Wild Magic Table
+### Universal Wild Magic Table
+
+<details>
+<summary>Show Universal Wild Magic Table (100 entries)</summary>
 
 | d100 | Result |
 | --- | --- |
@@ -230,13 +233,18 @@ Universal wild magic can be triggered by a variety of effects, such as class abi
 | 99 | A creature of the caster's choice within long range gains the Extended Casting drawback, but not its benefits, for 1 day. |
 | 100 | (Combat) For 1d6 rounds, the caster leaves behind a shadowy trail of negative energy. Any creature that enters a square that has been occupied by the caster since the beginning of the caster's previous turn takes negative energy damage equal to caster level. This is a negative energy effect. Creatures healed by negative energy are instead healed. A creature may only be affected by this ability once per turn. |
 
+</details>
+
 ---
 
 ## Cantrip Wild Magic
 
 Effects from this table can be triggered as described in the 'Wild Magic and Cantrips' section. These effects are generally milder than the other tables, and are suitable for odd but (usually) harmless results.
 
-#### Cantrip Wild Magic Table
+### Cantrip Wild Magic Table
+
+<details>
+<summary>Show Cantrip Wild Magic Table (100 entries)</summary>
 
 | d100 | Result |
 | --- | --- |
@@ -341,13 +349,18 @@ Effects from this table can be triggered as described in the 'Wild Magic and Can
 | 99 | A random creature within close range becomes hasted for 1 round as the Time sphere ability. |
 | 100 | A hookah with 1d4+1 hookah hoses and a single dose of tobacco already lit spontaneously appear in front of the caster and remains for 24 hours or until the keif is no longer present in the bowl, whichever comes first. |
 
+</details>
+
 ---
 
 ## Major Events
 
 Major Events are optional in games using Wild Magic. This table includes effects that are significantly more powerful than most results from the other tables. Unlike the Universal and Cantrip tables, these are not as suitable to impose as frequent environmental effects (except in extreme regions) because of the frequency of deadly and permanently character-altering effects.
 
-#### Major Event Table
+### Major Event Table
+
+<details>
+<summary>Show Major Event Table (100 entries)</summary>
 
 | d100 | Result |
 | --- | --- |
@@ -451,3 +464,5 @@ Major Events are optional in games using Wild Magic. This table includes effects
 | 98 | All magic items (except artifacts) that grant a continuous effect within long range of the caster have their effects suppressed for 1 minute per caster level. |
 | 99 | The caster's base attack bonus is reduced to 0 for 1 hour per caster level. |
 | 100 | All creatures within 1 mile per caster level of the caster lose all remaining spell points and spell slots. These can be regained later by normal means. |
+
+</details>

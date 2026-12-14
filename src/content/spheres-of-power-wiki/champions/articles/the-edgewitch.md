@@ -11,35 +11,51 @@ Unlike most sample builds, the Edgewitch uses slightly different rules - includi
 ---
 
 **The Edgewitch**
+
 Male Oni-spawn tiefling hedgewitch (martial hedgewitch) 1 (Pathfinder Player Companion: Blood of Fiends 22, Pathfinder RPG Bestiary 264)
+
 CN Medium outsider (native)
+
 **Init** +3; **Senses** darkvision 60 ft.; **Perception** +4
 
 ### Defense
 
 **AC** 14, **touch** 11, **flat-footed** 13 (+3 armor, +1 Dex)
+
 **hp** 11 (1d8+3)
+
 **Fort** +2, **Ref** +1, **Will** +5; +2 trait bonus vs. curses
+
 **Resist** cold 5, electricity 5, fire 5
+
 **Weaknesses** magical signs, mental focus, reclusive (black magic curse), strenuous, verbal casting
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Melee** armor spikes +0 (1d6+4) or
 
 - **katana** 1H: +4 (1d8+4/18-20)| 2H: +4 (1d8+6/18-20)
+
 **Special Attacks** blood: bleed (quicken), blood: blood control, duelist: blooded strike, duelist: debilitating injuries (bleed), duelist: draw cut
 
 ### Statistics
 
 **Str** 18, **Dex** 12, **Con** 14, **Int** 10, **Wis** 16, **Cha** 6
+
 **Base Atk** +0; **CMB** +6 (+2 Racial); **CMD** 15
+
 **Feats** Spell Attack
+
 **Traits** born damned, reactionary
+
 **Skills** Climb +7, Disguise +0, Intimidate +4, Perception +4, Sense Motive +7, Stealth +4, Survival +4; Racial Modifiers +2 Disguise, +2 Intimidate
+
 **Languages** Common, Infernal
+
 **SQ** blood sphere, blood: coagulate (still), blood: exsanguinating strike, casting, class skills, combat training, duelist sphere, equipment: custom training (discipline), equipment: fast draw, proficiencies, secrets, spell attack, tradition (black magic), tradition benefit (black magic), tradition power (black magic)
+
 **Other Gear** armor spikes studded leather, katana[UC], 25 gp
 
 ### Special Abilities
@@ -118,7 +134,9 @@ At 15th level, you gain spell resistance equal to 10 + your oracle level.
 
 **Spell Attack (Ex)** Prerequisites: Casting class feature, and the Energy Blade from the Destruction sphere or Cryptic Strike from the Death sphere or Time Strike from the Time sphere or Exsanguinating Strike from the Blood Sphere.
 
-When using Energy Blade, Cryptic Strike, Time Strike, or Exsanguinating Strike as a standard action, the attack is treated as a special attack action. This attack may benefit from Vital Strike, as well as combat spheres that augment attack actions (but not other special attack actions).Strenuous You can spend only 1 SP per round, and never as part of an immediate action
+When using Energy Blade, Cryptic Strike, Time Strike, or Exsanguinating Strike as a standard action, the attack is treated as a special attack action. This attack may benefit from Vital Strike, as well as combat spheres that augment attack actions (but not other special attack actions).
+
+**Strenuous** You can spend only 1 SP per round, and never as part of an immediate action.
 
 **Tradition Benefit (Black Magic)** Gain an oracle curse and its associated benefits
 

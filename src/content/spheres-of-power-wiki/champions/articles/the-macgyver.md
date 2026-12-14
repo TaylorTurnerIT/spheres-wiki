@@ -11,28 +11,39 @@ The MacGyver is a first-level sample character for Champions of the Spheres, sui
 ---
 
 **The MacGyver**
+
 Human prodigy 1
+
 CG Medium humanoid
+
 **Init** +2; **Perception** +5
 
 ### Defense
 
 **AC** 12, **touch** 12, **flat-footed** 10 (+2 Dex)
+
 **hp** 10 (1d8+2)
+
 **Fort** +2, **Ref** +4, **Will** +3
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Melee** Battle Wrench +1 (1d4+1/x3)
+
 **Space** 5 ft.; **Reach** 5 ft.
+
 **Special Attacks** finishers
 
 ### Magic
 
 **Caster Level** 1; **MSB** +1, **MSD** 12, **Concentration** +4
+
 **Tradition** Artificery (Boons: Easy Focus; Drawbacks: Focus Casting (sul magicas), Wild Magic); **CAM** Int
+
 **Spell Points** 4
+
 **Creation sphere** - DC 13; **Range** touch, **Duration** Concentration or 1 minute w/ 1 sp, **Talents** Expanded Materials
 
 - create 1 small object (1sp)
@@ -42,16 +53,20 @@ CG Medium humanoid
 ### Martial
 
 **Tradition** Tinker (Alchemy sphere (formulae) package: Improved Alchemist's Fire, Improved Fuse Grenade; Barroom sphere; Equipment sphere: Mechanical Training); **PAM** Int
+
 **Alchemy sphere** - DC 13, **Packages** formulae, **Talents** Improved Alchemist's Fire, Improved Fuse Grenade
 
 - formulae (improved alchemists fire, improved fuse grenade)
+
 **Barroom sphere** - DC 13
 
 - brutal breaker (don't suffer penalties w/ improvised weapons)
 - hard drinker (move action, retrieve and drink an elixir, potion, or beverage; if alcoholic gain drunk status for 2 rounds)
+
 **Equipment sphere** - DC 13, **Talents** Mechanical Training
 
 - discipline (proficient w/ battle wrench, and w/ all crossbows, including exotic ones such as the net launcher)
+
 **Trap sphere** - DC 13, **Duration** 3-22 rounds or 30-220 minutes w/ 1 minute action, **Talents** Persistent Trap, Rapid Placement
 
 - dart +7 ranged (1d6 or alchemical item) (standard action or move action w/ martial focus)
@@ -60,10 +75,15 @@ CG Medium humanoid
 ### Statistics
 
 **Str** 13, **Dex** 14, **Con** 14, **Int** 16, **Wis** 12, **Cha** 10
+
 **Base Atk** +0; **CMB** +1; **CMD** 13
+
 **Feats** Extra Combat Talent x2
+
 **Skills** Acrobatics +6, Bluff +4, Intimidate +4, Knowledge (engineering) +7, Perception +5, Sense Motive +5, Spellcraft +7, Use Magic Device +4; **Associated Skills** Craft (alchemy) +7, Craft (traps) +7
+
 **Languages** common, dwarven, gnomish, undercommon
+
 **Gear** battle wrench, trap bag, other equipment worth 55gp
 
 ### Special Abilities
@@ -138,37 +158,37 @@ As you gain caster levels, you also gain the ability to make steadily more mater
 
 **Sequence (Ex)** String together a series of actions in combat, to unlock finishers. Sequences have three parts: openers, link components, and finishers. The prodigy at 1st level has a maximum sequence length of 4 links. Any time that a prodigy begins their turn without adding a link the previous turn, they lose one link in the sequence. A sequence cannot be started before combat, and ends 1 round after there is no apparent or immediate threat.
 
-- Openers
-- Attack: Standard action, Successfully dealing damage to a hostile creature.
-- Critical Hit: Confirm a critical hit against a hostile creature.
-- Defeat: Reduce a hostile creature with a CR equal to or greater than half your level to 0 or fewer hp.
-- Heal: Standard action, Restore hit points of an ally or remove a debilitating condition.
-- Liquid Preparation (Barroom): Standard action, Draw and imbibe an alcoholic drink, elixer, extract, formulae, or potion.
-- Maneuver: Successfully use a combat maneuver against a hostile creature.
-- Magic Save: Standard action, A hostile creatures fails a saving throw against a magic sphere effect.
-- Opening Toss (Alchemy): Standard action, Deal damage with a formulae us.
-- Trapped (Trap): A hostile creature fails a save against or takes damage from a trap the prodigy set.
-- Link Components
-- Abandon Focus: Free action, expend martial focus
-- Close The Gap: Move action, move upto their speed, ending movement with a hostile creature within their threatened area. May sheath one weapon and draw another as a free action as part of this movement.
-- Counting Coup: Swift action, Make a touch attack against a creature using a wielded weapon. If successful, the attack deals no damage, but completes this (link).
-- Disengage: Move action, move upto half their speed. They don't provoke attacks of opportunity for leaving their starting squares. May sheathe one weapon and draw another as a free action as part of this movement.
-- Quaff (Barroom): Move action, Draw and imbibe an alcoholic drink, elixer, extract, formulae, or potion.
-- Poisoner (Alchemy): The prodigy applies a dose of poison to a weapon.
-- Preparation: Attack of Opportunity, choose to expend a triggered attack of opportunity without making an attack to complete this (link).
-- Save: Succeed on a save against a non-harmless effect originating from a hostile creature.
-- Swift Heal: Immediate or Swift action, restore hit points or remove a debilitating effect.
-- Steel Mind: Pass a concentration check to maintain concentration on a sphere effect when taking damage.
-- Stumbling Flow (Barroom): Free action, While (drunk), fall prone.
-- Finishers
-- Adroit Momentum: Any Length, End sequence as part of making a skill check to gain bonus equal to sequence length.
-- Carpet Bombing: Any Length, Standard action, throw one formulae per link in their sequence. An individual creature cannot be affected by more than one formulae per use of this finisher.
-- Certain Strike: 3 Links, Swift action, resolve their next attack as a touch attack.
-- Doombringer: 3 Links, Swift action, make a single attack.
-- Focus: 3 Links, Free action, regain martial focus.
-- Iron Hide: Any Length, Immediate action, end sequence to gain 1 temporary hit point for a number of rounds equal to their sequence length.
-- Penetrating Magic: Any Length, as part of casting a sphere effect gain a bonus to MSB equal to your sequence length for the purpose of overcoming spell resistance.
-- Prodigy Reflexes: 3 Links, Immediate action, make an Acrobatics check in place of AC or a Reflex save.
+- **Openers**
+  - Attack: Standard action, Successfully dealing damage to a hostile creature.
+  - Critical Hit: Confirm a critical hit against a hostile creature.
+  - Defeat: Reduce a hostile creature with a CR equal to or greater than half your level to 0 or fewer hp.
+  - Heal: Standard action, Restore hit points of an ally or remove a debilitating condition.
+  - Liquid Preparation (Barroom): Standard action, Draw and imbibe an alcoholic drink, elixer, extract, formulae, or potion.
+  - Maneuver: Successfully use a combat maneuver against a hostile creature.
+  - Magic Save: Standard action, A hostile creatures fails a saving throw against a magic sphere effect.
+  - Opening Toss (Alchemy): Standard action, Deal damage with a formulae us.
+  - Trapped (Trap): A hostile creature fails a save against or takes damage from a trap the prodigy set.
+- **Link Components**
+  - Abandon Focus: Free action, expend martial focus
+  - Close The Gap: Move action, move upto their speed, ending movement with a hostile creature within their threatened area. May sheath one weapon and draw another as a free action as part of this movement.
+  - Counting Coup: Swift action, Make a touch attack against a creature using a wielded weapon. If successful, the attack deals no damage, but completes this (link).
+  - Disengage: Move action, move upto half their speed. They don't provoke attacks of opportunity for leaving their starting squares. May sheathe one weapon and draw another as a free action as part of this movement.
+  - Quaff (Barroom): Move action, Draw and imbibe an alcoholic drink, elixer, extract, formulae, or potion.
+  - Poisoner (Alchemy): The prodigy applies a dose of poison to a weapon.
+  - Preparation: Attack of Opportunity, choose to expend a triggered attack of opportunity without making an attack to complete this (link).
+  - Save: Succeed on a save against a non-harmless effect originating from a hostile creature.
+  - Swift Heal: Immediate or Swift action, restore hit points or remove a debilitating effect.
+  - Steel Mind: Pass a concentration check to maintain concentration on a sphere effect when taking damage.
+  - Stumbling Flow (Barroom): Free action, While (drunk), fall prone.
+- **Finishers**
+  - Adroit Momentum: Any Length, End sequence as part of making a skill check to gain bonus equal to sequence length.
+  - Carpet Bombing: Any Length, Standard action, throw one formulae per link in their sequence. An individual creature cannot be affected by more than one formulae per use of this finisher.
+  - Certain Strike: 3 Links, Swift action, resolve their next attack as a touch attack.
+  - Doombringer: 3 Links, Swift action, make a single attack.
+  - Focus: 3 Links, Free action, regain martial focus.
+  - Iron Hide: Any Length, Immediate action, end sequence to gain 1 temporary hit point for a number of rounds equal to their sequence length.
+  - Penetrating Magic: Any Length, as part of casting a sphere effect gain a bonus to MSB equal to your sequence length for the purpose of overcoming spell resistance.
+  - Prodigy Reflexes: 3 Links, Immediate action, make an Acrobatics check in place of AC or a Reflex save.
 
 **Trap Sphere** When you gain the Trap sphere, you gain 5 ranks in the Craft (traps) skill, plus 5 ranks per additional talent spent in the Trap sphere (maximum ranks equal to your total Hit Dice). If you already have ranks in the Craft (traps) skill you may immediately retrain them, but you do not get to retrain when only temporarily gaining talents, such as through the armiger's customized weapons class feature.
 

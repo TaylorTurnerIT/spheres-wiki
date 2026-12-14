@@ -1,4 +1,5 @@
 ---
+import { getEntry, render } from "astro:content";
 import CastingTraditionTab from "@/components/CastingTraditionTab.astro";
 import {
   getCastingTraditionPageData,
@@ -14,21 +15,30 @@ type TabSlug =
   | "boons";
 
 export async function getStaticPaths() {
-  const tabSlugs: TabSlug[] = [
-    "standard",
-    "custom",
-    "general-drawbacks",
-    "sphere-drawbacks",
-    "boons",
-  ];
-  const data = await getCastingTraditionPageData();
-  return tabSlugs.map((slug) => ({
+  const articleIdBySlug: Record<TabSlug, string> = {
+    standard: "power/articles/casting-traditions/standard-traditions",
+    custom: "power/articles/casting-traditions/custom-traditions",
+    "general-drawbacks": "power/articles/casting-traditions/general-drawbacks",
+    "sphere-drawbacks": "power/articles/casting-traditions/sphere-drawbacks",
+    boons: "power/articles/casting-traditions/boons",
+  };
+  const tabSlugs = Object.keys(articleIdBySlug) as TabSlug[];
+  const [data, ...articleEntries] = await Promise.all([
+    getCastingTraditionPageData(),
+    ...tabSlugs.map((slug) =>
+      getEntry("ultimate-spheres-of-power", articleIdBySlug[slug]),
+    ),
+  ]);
+  return tabSlugs.map((slug, index) => ({
     params: { slug },
-    props: { data },
+    props: { data, articleEntry: articleEntries[index] ?? null },
   }));
 }
 
-const { data } = Astro.props as { data: CastingTraditionPageData };
+const { data, articleEntry } = Astro.props as {
+  data: CastingTraditionPageData;
+  articleEntry: Awaited<ReturnType<typeof getEntry>> | null;
+};
 const slug = Astro.params.slug as TabSlug;
 if (![
   "standard",
@@ -39,6 +49,9 @@ if (![
 ].includes(slug)) {
   throw new Error(`Unknown casting tradition tab: ${slug}`);
 }
+const { Content: ArticleContent } = articleEntry
+  ? await render(articleEntry)
+  : { Content: null };
 const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
 const canonicalUrl = new URL(
   `${url("/power/casting-traditions/")}#${slug}`,
@@ -55,6 +68,7 @@ const canonicalUrl = new URL(
   </head>
   <body>
     <div data-tab-fragment data-pagefind-ignore>
+      {ArticleContent && <ArticleContent />}
       <CastingTraditionTab
         slug={slug}
         data={data}

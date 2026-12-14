@@ -282,31 +282,6 @@ const featureRendered: RenderedFeature[] = await Promise.all(
   featureEntries.map(renderClassFeature),
 );
 
-const tocOverview: TocItem = { id: 'overview', label: 'Overview' };
-const tocGroups: TocGroup[] = featureRendered.length > 0 ? [{
-  label: 'Class Features',
-  categories: featureRendered.map(({ feature, traits }) => {
-    const minLevel = Array.isArray(feature.level) ? Math.min(...feature.level) : feature.level;
-    return {
-      id: feature.id,
-      label: feature.name,
-      meta: `${minLevel}${ordinal(minLevel)}`,
-      sub: traits.length > 0 ? traits.map(({ trait }) => ({ id: trait.id, label: trait.name })) : undefined,
-    };
-  }),
-}] : [];
-
-const hasFcb = favoredClassBonuses.length > 0;
-const fcbTocItem: TocItem = { id: FCB_SECTION_ID, label: FCB_SECTION_LABEL };
-if (hasFcb) tocGroups.push({ label: 'Class Options', categories: [fcbTocItem] });
-
-const hasOutline = featureRendered.length > 0 || hasFcb;
-const outlineItems = [
-  tocOverview,
-  ...featureRendered.map(({ feature }) => ({ id: feature.id, label: feature.name })),
-  ...(hasFcb ? [fcbTocItem] : []),
-];
-
 const classTable = parseClassTable(cls.classTable as string | undefined);
 const featuresByLevel = buildFeaturesByLevel(featureEntries);
 
@@ -360,6 +335,40 @@ for (let lvl = 1; lvl <= maxLevel; lvl++) {
   });
 }
 
+const hasClassTable = tableRows.length > 0;
+const tocOverview: TocItem = { id: 'overview', label: 'Overview' };
+const tableTocItem: TocItem = { id: 'class-table', label: 'Class Table' };
+const tocGroups: TocGroup[] = [];
+if (hasClassTable) {
+  tocGroups.push({ label: 'Progression', categories: [tableTocItem] });
+}
+if (featureRendered.length > 0) {
+  tocGroups.push({
+    label: 'Class Features',
+    categories: featureRendered.map(({ feature, traits }) => {
+      const minLevel = Array.isArray(feature.level) ? Math.min(...feature.level) : feature.level;
+      return {
+        id: feature.id,
+        label: feature.name,
+        meta: `${minLevel}${ordinal(minLevel)}`,
+        sub: traits.length > 0 ? traits.map(({ trait }) => ({ id: trait.id, label: trait.name })) : undefined,
+      };
+    }),
+  });
+}
+
+const hasFcb = favoredClassBonuses.length > 0;
+const fcbTocItem: TocItem = { id: FCB_SECTION_ID, label: FCB_SECTION_LABEL };
+if (hasFcb) tocGroups.push({ label: 'Class Options', categories: [fcbTocItem] });
+
+const hasOutline = hasClassTable || featureRendered.length > 0 || hasFcb;
+const outlineItems = [
+  tocOverview,
+  ...(hasClassTable ? [tableTocItem] : []),
+  ...featureRendered.map(({ feature }) => ({ id: feature.id, label: feature.name })),
+  ...(hasFcb ? [fcbTocItem] : []),
+];
+
 function cleanArchetypeDescription(rawText: string): string {
   return rawText.trim().split('\n')[0].replace(/<[^>]+>/g, '').substring(0, 150) + (rawText.length > 150 ? '...' : '');
 }
@@ -405,6 +414,19 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
 
 // Pre-compute archetype selector options for ArchetypeSwapper
 const archetypeOptions = archetypes.map(buildArchetypeOption);
+const optionById = new Map(archetypeOptions.map((opt) => [opt.id, opt]));
+const archetypeLinks = archetypes
+  .filter((arc) => !(arc as any)._acfReplacesDesc)
+  .map((arc) => {
+    const opt = optionById.get(arc.id);
+    return {
+      id: arc.id,
+      name: arc.name,
+      href: url(`/${system}/classes/${cls.id}/${arc.id}/`),
+      prefSystem: opt?.prefSystem,
+      provenance: opt?.provenance,
+    };
+  });
 ---
 <WikiPage title={`${cls.name} — ${sysConfig.label} Wiki`} activeNamespace={system}>
 
@@ -443,6 +465,22 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
       }
 
       <ClassInfoBlock cls={cls} />
+
+      {archetypeLinks.length > 0 && (
+        <details class="class-archetypes-links">
+          <summary>Archetypes</summary>
+          <ul class="class-archetypes-list">
+            {archetypeLinks.map((arc) => (
+              <li
+                data-pref-system={arc.prefSystem}
+                data-pref-provenance={arc.provenance}
+              >
+                <a href={arc.href}>{arc.name}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {tableRows.length > 0 && (
         <>
@@ -508,12 +546,47 @@ const archetypeOptions = archetypes.map(buildArchetypeOption);
     order: 3;
   }
 
-  :global(#bound-equipment-su table td:nth-child(2)),
-  :global(#bound-equipment-su table td:nth-child(4)),
-  :global(#bound-equipment-su table td:nth-child(6)),
-  :global(#bound-equipment-su table th:nth-child(2)),
-  :global(#bound-equipment-su table th:nth-child(4)),
-  :global(#bound-equipment-su table th:nth-child(6)) {
-    border-right: 2px solid var(--clr-border);
+  .class-archetypes-links {
+    margin-bottom: 1.5rem;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 8px;
+  }
+
+  .class-archetypes-links summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--clr-active);
+  }
+
+  .class-archetypes-list {
+    list-style: none;
+    margin: var(--sp-3) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+  }
+
+  .class-archetypes-list a {
+    font-size: var(--fs-sm);
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+
+  .class-archetypes-list a:hover {
+    text-decoration: underline;
+  }
+
+  :global(.class-feature .entry-description table) {
+    border: 1px solid var(--clr-border);
+  }
+
+  :global(.class-feature .entry-description table th:not(:last-child)),
+  :global(.class-feature .entry-description table td:not(:last-child)) {
+    border-right: 1px solid color-mix(in srgb, var(--clr-border) 65%, transparent);
   }
 </style>

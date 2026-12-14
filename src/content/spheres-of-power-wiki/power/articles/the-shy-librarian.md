@@ -9,27 +9,37 @@ The Shy Librarian is a first-level sample character for Spheres of Power, suitab
 ---
 
 **The Shy Librarian (Bookworm Thaumaturge)**
+
 Halfling thaumaturge 1
+
 CG Small humanoid (halfling)
+
 **Init** +1; **Senses** Perception +1
 
 ## Defense
 
 **AC** 14, **touch** 12, **flat-footed** 13 (+2 armor, +1 Dex, +1 size)
+
 **hp** 10 (1d8+2)
+
 **Fort** +3, **Ref** +2, **Will** +4; +2 vs. fear (fearless), +4 bonus vs. against written magical effects (careful reader)
 
 ## Offense
 
 **Speed** 20 ft.
+
 **Melee** book +0 (1d4-1)
+
 **Ranged** sling +2 (1d3-1)
 
 ## Magic
 
 **Caster Level** 1; **MSB** +1; **MSD** 12; **Concentration** +4
+
 **Tradition** Librarian Magic (**Boons:** Easy Focus, Virtuoso; **Drawbacks:** Emotional Casting, Focus Casting (book), Mental Focus, Skilled Casting [Profession-Librarian], Verbal Casting); **CAM** Int
+
 **Spell Points** 5
+
 **Divination Sphere** - **DC** 13; **Duration** Divine (Concentration), Sense (1 Hour); **Range** Medium (110 ft); **Talents** Detect Secrets; **Drawbacks** None
 
 - Divine (Divine, Detect Secrets)
@@ -38,12 +48,19 @@ CG Small humanoid (halfling)
 ## Statistics
 
 **Str** 8, **Dex** 12, **Con** 14, **Int** 16, **Wis** 13, **Cha** 14
+
 **Base Atk** +0; **CMB** +0; **CMD** 9
+
 **Traits** Avid Reader (Knowledge - arcana), Librarian
+
 **Feats** Careful Reader
+
 **Skills** Diplomacy +6, Knowledge (arcana) +7, Knowledge (history) +7, Linguistics +10, Perform (oratory) +6, Profession (librarian) +6, Spellcraft +7
+
 **Languages** Abyssal, Aquan, Auran, Celestial, Common, Draconic, Dwarven, Elven, Gnome, Goblin, Halfling, Ignan, Infernal, Sylvan, Terran, Treant
+
 **SQ** forbidden lore (+2), invocations 3/day (DC 13), polyglot, resourceful
+
 **Gear** adventurer's chronicle, invisible ink (good), leather armor, mess kit, pathfinder's kit, scrivener's kit, sling with 20 bullets, soap, tome of epics, 5 sp, 99 cp.
 
 ## Special Abilities
@@ -105,6 +122,7 @@ In addition, if you purchase this boon with either somatic casting or verbal cas
 Similar to bards, librarians draw their power from stories and epics. They need to concentrate on a story they find exalting and read it aloud from a book every time they do magic Often, their magic is much more versatile than that of other traditions, and they can sustain it with their strength of will and body. Librarians gain 1 bonus spell point, +1 for every 6 levels they gain in a casting class.
 
 **Drawbacks:** Emotional Casting, Focus Casting (book), Mental Focus, Skilled Casting (Profession-Librarian), Verbal Casting, Figment Companion (Conjuration), Object Bound (Conjuration), Consciousness Linked (Enhancement), Lost in Translation (Mind), Circle of Symbols (Protection)
+
 **Boons:** Overcharge, Virtuoso
 
 ---

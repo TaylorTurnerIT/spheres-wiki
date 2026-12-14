@@ -396,6 +396,13 @@ function markAlteredItems(outline: Outline, plan: Plan): void {
 
 // ── Whole page ──────────────────────────────────────────────────────────────
 
+function isClassSkillsDelta(value: string): boolean {
+  return (
+    /\b(?:loses|gains|removes|adds|does not gain)\b/i.test(value) ||
+    /\bclass skills?\b/i.test(value)
+  );
+}
+
 function applyClassOverrides(
   root: ParentNode,
   features: readonly RenderedSwapFeature[],
@@ -405,9 +412,14 @@ function applyClassOverrides(
     for (const [key, value] of Object.entries(feature.classOverrides)) {
       const target = root.querySelector(`#class-val-${key}`);
       if (!target) continue;
+      if (key === "classSkills" && isClassSkillsDelta(value)) {
+        const note = element("span", "class-override-note");
+        note.title = `Modified by ${names.archetype(feature.archetypeId)}`;
+        note.textContent = value;
+        target.append(note);
+        continue;
+      }
       const text = element("span", "override-text");
-      text.style.color = "var(--clr-brand)";
-      text.style.fontWeight = "bold";
       text.title = `Overridden by ${names.archetype(feature.archetypeId)}`;
       text.innerHTML = value;
       target.replaceChildren(text);
@@ -453,7 +465,7 @@ export function applyArchetypeSwap(
 
   applyClassOverrides(root, features, names);
   applyCards(root, plan, names);
-  applyTableSwap(root, plan, names, baseNames);
+  applyTableSwap(root, plan, names, baseNames, features);
   for (const outline of outlines) {
     applyOutline(root, outline, plan, names, [...baseNames.keys()]);
   }
