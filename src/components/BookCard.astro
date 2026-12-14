@@ -69,6 +69,12 @@ if (book.coverImage) {
 <style>
   .store-card .store-title {
     height: auto;
+    min-height: 2.4em;
+  }
+  @container showcase-card (max-width: 124px) {
+    .store-card .store-title {
+      min-height: 3.6em;
+    }
   }
   .store-buy .shop-btn {
     margin-left: auto;
