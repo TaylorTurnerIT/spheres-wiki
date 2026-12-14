@@ -792,6 +792,34 @@ function buildItemNameCandidates(page, item) {
   return [...new Set(list.filter(Boolean))];
 }
 
+function matchesSuffixedAlias(rec, cand, page, item, nameSet) {
+  if (!item || PARENT_SCOPED_CATEGORIES.has(page.category)) return true;
+  const scopedA = `${item.id}-${page.slug}`;
+  const scopedB = `${stripAbilityTypeSuffix(item.id)}-${page.slug}`;
+  if (cand !== scopedA && cand !== scopedB) return true;
+  return nameSet.has(rec.nameSlug);
+}
+
+function collectIdRecords(
+  type,
+  idCandidates,
+  nameCandidates,
+  page,
+  index,
+  item,
+) {
+  const nameSet = new Set(nameCandidates);
+  const pool = [];
+  for (const cand of idCandidates) {
+    const recs = index.byTypeId.get(`${type}:${cand}`);
+    if (!recs?.length) continue;
+    for (const rec of recs) {
+      if (matchesSuffixedAlias(rec, cand, page, item, nameSet)) pool.push(rec);
+    }
+  }
+  return pool;
+}
+
 function findByTypes(
   types,
   idCandidates,
@@ -802,24 +830,21 @@ function findByTypes(
 ) {
   const preferredBook = preferredBookForItem(item, index);
   for (const type of types) {
-    for (const cand of idCandidates) {
-      const hit = pickBestContextRecord(
-        index.byTypeId.get(`${type}:${cand}`),
-        page,
-        preferredBook,
-        item,
-      );
-      if (hit) return hit.relRepo;
-    }
-    for (const cand of nameCandidates) {
-      const hit = pickBestContextRecord(
-        index.byTypeName.get(`${type}:${cand}`),
-        page,
-        preferredBook,
-        item,
-      );
-      if (hit) return hit.relRepo;
-    }
+    const idPool = collectIdRecords(
+      type,
+      idCandidates,
+      nameCandidates,
+      page,
+      index,
+      item,
+    );
+    const idHit = pickBestContextRecord(idPool, page, preferredBook, item);
+    if (idHit) return idHit.relRepo;
+    const namePool = nameCandidates.flatMap(
+      (cand) => index.byTypeName.get(`${type}:${cand}`) ?? [],
+    );
+    const nameHit = pickBestContextRecord(namePool, page, preferredBook, item);
+    if (nameHit) return nameHit.relRepo;
   }
   return null;
 }

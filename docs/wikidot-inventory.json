@@ -52442,7 +52442,7 @@
           "section": "Advanced Conjuration Talents",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/conjurers-handbook/power/spheres/conjuration/talents/greater-healing-conjuration.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/greater-healing.md"
         },
         {
           "name": "Incursion Link",
@@ -85426,7 +85426,7 @@
           "section": "Word Talents",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/spheres/fate/talents/curse-fate.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/fate/talents/curse.md"
         },
         {
           "name": "Enmity",
@@ -110333,7 +110333,7 @@
           "section": "Advanced Light Talents",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/spheres/light/talents/daylight-light.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/light/talents/daylight.md"
         },
         {
           "name": "Diffuse Body",
@@ -171279,7 +171279,7 @@
           "section": "Aegis/Ward Talents",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/spheres/protection/talents/resistance-protection.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/resistance.md"
         },
         {
           "name": "Slippery (aegis)",
@@ -213848,7 +213848,7 @@
           "section": "Spheres of Influence / New General Drawbacks",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/casting-traditions/drawbacks/general/incompatible-energies-technomancy.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/casting-traditions/drawbacks/general/incompatible-energies.md"
         },
         {
           "name": "Techno-Miraculous",
@@ -213952,7 +213952,7 @@
           "section": "Spheres of Influence / Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/feats/counterspell/harmonic-counter-technomancy.md"
+          "repo_path": "src/content/arcforge-players-compendium/power/feats/counterspell/harmonic-counter.md"
         },
         {
           "name": "Heavy Wielding",
@@ -219772,7 +219772,7 @@
           "section": "Alter Time",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/chronomancers-handbook/power/spheres/time/talents/slow-time.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/time/talents/alter-time.md"
         },
         {
           "name": "Augment Healing",
