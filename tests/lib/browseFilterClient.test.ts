@@ -1232,4 +1232,52 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     await flush();
     expect(heading.textContent).toBe("Combat");
   });
+
+  it("defers eager idle tail fetch when data-tail-defer is set and loads on demand", async () => {
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.setAttribute("data-tail-defer", "true");
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        cap: 1,
+        total: 2,
+        labels: {},
+        tail: [
+          {
+            n: "Zeta Talent",
+            u: "/power/alteration/zeta/",
+            sys: "power",
+            k: "power",
+            sl: "Spheres of Power",
+            cat: "talent",
+            cl: "Talent",
+            t: [],
+            p: "Alteration",
+            m: "Ultimate Spheres of Power",
+            q: "zeta talent",
+          },
+        ],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await flush();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    const sort = document.getElementById("feats-sort") as HTMLSelectElement;
+    sort.value = "desc";
+    sort.dispatchEvent(new Event("change"));
+    await new Promise((resolve) => setTimeout(resolve, 30));
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(".browse-row"),
+        (r) => r.dataset.name,
+      ),
+    ).toEqual(["zeta talent", "alpha"]);
+  });
 });

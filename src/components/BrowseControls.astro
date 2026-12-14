@@ -36,6 +36,8 @@ interface Props {
   idPrefix?: string;
   /** Root-relative JSON of the rows past the server-rendered cap. */
   tailUrl?: string;
+  /** Defer tail loading until scroll/filter/sort/letter-jump (large catalogs). */
+  deferTail?: boolean;
   /** Root-relative JSON of the description search text. */
   searchTextUrl?: string;
   sortOptions?: Option[];
@@ -56,6 +58,7 @@ const {
   hashMode,
   idPrefix = "browse",
   tailUrl,
+  deferTail = false,
   searchTextUrl,
   sortOptions = [
     { value: "asc", text: "Name A–Z" },
@@ -120,6 +123,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
   data-browse-noun={noun}
   data-hash-mode={hashMode || undefined}
   data-tail-url={tailUrl ? url(tailUrl) : undefined}
+  data-tail-defer={deferTail ? "true" : undefined}
   data-search-text-url={searchTextUrl ? url(searchTextUrl) : undefined}
 >
   <slot name="heading">

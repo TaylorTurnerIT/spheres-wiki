@@ -87,6 +87,7 @@ interface Ctx {
   systemRoutes: Record<string, string>;
   prefs: ContentPreferences;
   tailUrl: string;
+  tailDefer: boolean;
   searchTextUrl: string;
 }
 
@@ -408,8 +409,8 @@ function applySort(ctx: Ctx): void {
 
 async function changeSort(ctx: Ctx): Promise<void> {
   clearDebounce(ctx);
-  // A price order must cover the whole catalog, so load the tail first.
-  if (isPriceSort(ctx.els.sort.value)) await loadBrowseTail(ctx);
+  // Any non-default order must cover the whole catalog, so load the tail first.
+  if (ctx.els.sort.value !== "asc") await loadBrowseTail(ctx);
   if (ctx.destroyed) return;
   applySort(ctx);
   apply(ctx);
@@ -817,7 +818,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
       status.hidden = true;
       status.dataset.state = "done";
     }
-    applySort(ctx);
+    if (ctx.els.sort.value !== "asc") applySort(ctx);
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
@@ -875,8 +876,57 @@ function createBrowseContext(els: BrowseEls): Ctx {
     ),
     prefs: readPreferences(),
     tailUrl,
+    tailDefer: els.root.dataset.tailDefer === "true",
     searchTextUrl: els.root.dataset.searchTextUrl || "",
   };
+}
+
+function observeDeferredTail(ctx: Ctx): void {
+  const status = document.querySelector<HTMLElement>(
+    "[data-browse-tail-status]",
+  );
+  if (!status) return;
+  status.addEventListener(
+    "click",
+    () => {
+      if (
+        status.dataset.state !== "error" &&
+        !ctx.tailLoaded &&
+        !ctx.tailRequest
+      ) {
+        void loadBrowseTail(ctx);
+      }
+    },
+    { once: true, signal: ctx.controller.signal },
+  );
+  if (typeof IntersectionObserver === "undefined") return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      void loadBrowseTail(ctx);
+    },
+    { rootMargin: "400px 0px" },
+  );
+  observer.observe(status);
+  ctx.controller.signal.addEventListener("abort", () => observer.disconnect(), {
+    once: true,
+  });
+}
+
+function scheduleTailLoad(ctx: Ctx): void {
+  if (!ctx.tailUrl) return;
+  if (ctx.tailDefer) {
+    observeDeferredTail(ctx);
+    return;
+  }
+  const idle = (cb: () => void) =>
+    "requestIdleCallback" in window
+      ? (window as any).requestIdleCallback(cb, { timeout: 2000 })
+      : setTimeout(cb, 200);
+  idle(() => {
+    if (!ctx.destroyed) void loadBrowseTail(ctx);
+  });
 }
 
 function initBrowseFilter(): void {
@@ -900,14 +950,7 @@ function initBrowseFilter(): void {
   const start = async () => {
     if (state.desc && ctx.searchTextUrl) await loadDescText(ctx);
     apply(ctx);
-    if (!ctx.tailUrl) return;
-    const idle = (cb: () => void) =>
-      "requestIdleCallback" in window
-        ? (window as any).requestIdleCallback(cb, { timeout: 2000 })
-        : setTimeout(cb, 200);
-    idle(() => {
-      if (!ctx.destroyed) void loadBrowseTail(ctx);
-    });
+    scheduleTailLoad(ctx);
   };
   void start();
 }

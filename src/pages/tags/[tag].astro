@@ -71,6 +71,7 @@ const descriptionHtml = (await renderMarkdownFragment(tag.description)).replace(
 );
 
 const tailCount = totalRows - rows.length;
+const deferTail = tailCount > 1000;
 const hasIntro = Boolean(bookTitle || descriptionHtml || TagBody);
 const countLabel = `${totalRows} ${totalRows === 1 ? "entry" : "entries"}`;
 ---
@@ -121,6 +122,7 @@ const countLabel = `${totalRows} ${totalRows === 1 ? "entry" : "entries"}`;
         categoryOptions={typeOptions}
         tagOptions={[]}
         tailUrl={tailCount > 0 ? `/tags/${tag.id}/data.json` : undefined}
+        deferTail={deferTail}
       >
         <header slot="heading" class="tag-detail-header">
           <div class="tag-detail-title-row">
@@ -156,7 +158,9 @@ const countLabel = `${totalRows} ${totalRows === 1 ? "entry" : "entries"}`;
 
       {tailCount > 0 && (
         <p class="feats-tail-status section-empty" data-browse-tail-status>
-          Loading remaining entries…
+          {deferTail
+            ? "Scroll or filter to load all remaining entries…"
+            : "Loading remaining entries…"}
         </p>
       )}
     </>
