@@ -68,6 +68,12 @@ function mountPreferencesDom(): void {
       </div>
 
       <label><input type="checkbox" id="pref-show-april-fools" checked /></label>
+      <div class="pref-check-row pref-check-row--standalone">
+        <input type="checkbox" id="pref-show-unverified-imports" />
+        <div class="pref-check-content">
+          <label for="pref-show-unverified-imports">Show unverified auto-imports</label>
+        </div>
+      </div>
 
       <button type="button" id="resetPrefsBtn">Restore Defaults</button>
     </div>
@@ -83,6 +89,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     delete document.documentElement.dataset.powerEdition;
     delete document.documentElement.dataset.drsHidden;
     delete document.documentElement.dataset.sphereCardView;
+    delete document.documentElement.dataset.unverifiedImports;
     document.documentElement.style.removeProperty("--content-scale");
     mountPreferencesDom();
   });
@@ -94,6 +101,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     delete document.documentElement.dataset.powerEdition;
     delete document.documentElement.dataset.drsHidden;
     delete document.documentElement.dataset.sphereCardView;
+    delete document.documentElement.dataset.unverifiedImports;
     document.documentElement.style.removeProperty("--content-scale");
     document.body.innerHTML = "";
   });
@@ -330,14 +338,32 @@ describe("preferencesPageClient (#90, #109)", () => {
     localStorage.setItem(PREF_KEYS.powerEdition, "original");
     localStorage.setItem(PREF_KEYS.contentScale, "120");
     localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
+    localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
     localStorage.setItem("pref:power-third-party", "false");
+
+    const queueEvents: boolean[] = [];
+    const onQueueChange = (e: Event) => {
+      queueEvents.push((e as CustomEvent<{ enabled: boolean }>).detail.enabled);
+    };
+    document.addEventListener(
+      "spheres:unverified-imports-changed",
+      onQueueChange,
+    );
 
     cleanup = initPreferencesPage();
     expect(q<HTMLElement>("#pref-scale-value").textContent).toBe("120%");
     expect(document.documentElement.dataset.powerEdition).toBe("original");
     expect(document.documentElement.dataset.sphereCardView).toBe("compact");
+    expect(document.documentElement.dataset.unverifiedImports).toBe("on");
+    expect(q<HTMLInputElement>("#pref-show-unverified-imports").checked).toBe(
+      true,
+    );
 
     q<HTMLButtonElement>("#resetPrefsBtn").click();
+    document.removeEventListener(
+      "spheres:unverified-imports-changed",
+      onQueueChange,
+    );
 
     expect(localStorage.getItem(PREF_KEYS.hiddenPublishers)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.showAprilFools)).toBeNull();
@@ -345,8 +371,11 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.powerEdition).toBe("polished");
     expect(document.documentElement.dataset.drsHidden).toBeUndefined();
     expect(document.documentElement.dataset.sphereCardView).toBeUndefined();
+    expect(document.documentElement.dataset.unverifiedImports).toBeUndefined();
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.showUnverifiedImports)).toBeNull();
+    expect(queueEvents).toEqual([false]);
     expect(localStorage.getItem("pref:power-third-party")).toBeNull();
     expect(localStorage.getItem("spheres-wiki-theme")).toBe("dark-parchment");
     expect(q<HTMLElement>("#pref-scale-value").textContent).toBe("100%");
@@ -365,6 +394,39 @@ describe("preferencesPageClient (#90, #109)", () => {
       q<HTMLInputElement>('input[name="pref-sphere-card-view"][value="full"]')
         .checked,
     ).toBe(true);
+    expect(q<HTMLInputElement>("#pref-show-unverified-imports").checked).toBe(
+      false,
+    );
+  });
+
+  it("toggles Unverified Imports, syncs data-unverified-imports, and dispatches change event", () => {
+    const events: boolean[] = [];
+    const onChanged = (e: Event) => {
+      events.push((e as CustomEvent<{ enabled: boolean }>).detail.enabled);
+    };
+    document.addEventListener("spheres:unverified-imports-changed", onChanged);
+
+    cleanup = initPreferencesPage();
+    const toggle = q<HTMLInputElement>("#pref-show-unverified-imports");
+    expect(toggle.checked).toBe(false);
+    expect(document.documentElement.dataset.unverifiedImports).toBeUndefined();
+
+    toggle.checked = true;
+    toggle.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showUnverifiedImports)).toBe("true");
+    expect(document.documentElement.dataset.unverifiedImports).toBe("on");
+    expect(events).toEqual([true]);
+
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showUnverifiedImports)).toBeNull();
+    expect(document.documentElement.dataset.unverifiedImports).toBeUndefined();
+    expect(events).toEqual([true, false]);
+
+    document.removeEventListener(
+      "spheres:unverified-imports-changed",
+      onChanged,
+    );
   });
 
   it("mirrors the Diamond Recreational Studios toggle onto data-drs-hidden", () => {

@@ -5,7 +5,7 @@ type: article
 tags: []
 ---
 
-*Last updated: 2026-12-13.*
+*Last updated: 2026-12-14.*
 
 Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts.
 
@@ -51,6 +51,12 @@ This site writes small values to your browser's local and session storage to rem
       <td><code>pref:sphere-card-view</code></td>
       <td>localStorage</td>
       <td>Set to <code>compact</code> when sphere talent and feat cards default to collapsed summaries (removed for the default expanded full-text view)</td>
+      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
+    </tr>
+    <tr>
+      <td><code>pref:show-unverified-imports</code></td>
+      <td>localStorage</td>
+      <td>Set to <code>true</code> when the opt-in Unverified Imports queue preview is enabled (removed when disabled)</td>
       <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>

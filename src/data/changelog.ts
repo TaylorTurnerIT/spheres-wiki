@@ -20,6 +20,18 @@ export interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Opt-In Unverified Imports Queue",
+    bannerText:
+      "Added an opt-in Import Queue preview and Preferences toggle for newly synced Wikidot pages",
+    summary:
+      "Added the opt-in Show unverified auto-imports toggle on Preferences and the /import-queue/ preview viewer for newly synced Wikidot pages awaiting LLM verification, along with header and in-page update indicators when enabled. Off by default with zero network requests for default visitors.",
+    links: [
+      { label: "Preferences", href: "/preferences/" },
+      { label: "Unverified Imports", href: "/import-queue/" },
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Wikidot Archive Backfill: 234 Pages, 9 Books & New Classes",
     bannerText:
       "Added 234 Wikidot archive pages across 9 new source books, including Braggart, Savant, Warden, Sphereshaper, and Operative guide updates",
