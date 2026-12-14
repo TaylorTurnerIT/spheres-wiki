@@ -63,6 +63,8 @@ export interface PagesIndexResult {
   activeTopics: Array<{ id: PageTopicId; label: string }>;
 }
 
+const EXCLUDED_ARTICLE_IDS = new Set(["bb-code-profile-template"]);
+
 const EXCLUDED_POWER_ARTICLE_IDS = new Set([
   "rules",
   "standard-traditions",
@@ -105,31 +107,31 @@ const TOPIC_RULES: ReadonlyArray<{
   {
     topicId: "getting-started",
     patterns: [
-      /^(?:using-|how-to-build-|about-|advanced-talents-explanation$|casting-traditions$|.*-traditions$|oaths$|virtues$|techniques$|character-roles$|tricks-and-strategies$)/,
+      /^(?:using-|how-to-build-|about-|advanced-talents-explanation$|casting-traditions$|.*-traditions$|character-roles$|tricks-and-strategies$)/,
     ],
   },
   {
     topicId: "equipment",
     patterns: [
-      /(?:^weapons(?:-part-\d+)?$|^armor$|^equipment$|gear$|items(?:-2)?$|^apparatuses$|^charms$|^compounds$|^implements$|^scrolls$|^wands$|^special-materials$|^stimulants$|^card-sleeves$|^wiki-weapons$|^practitioner-weapons$|^mastering-gizmos$|^summoning-orbs$)/,
+      /(?:^weapons(?:-part-\d+)?$|^armor$|^equipment$|gear$|items(?:-2)?$|^apparatuses$|^charms$|^compounds$|^implements$|^scrolls$|^wands$|^spell-engines$|^special-materials$|^stimulants$|^card-sleeves$|^wiki-weapons$|^practitioner-weapons$|^mastering-gizmos$|^summoning-orbs$)/,
     ],
   },
   {
     topicId: "bestiary",
     patterns: [
-      /(?:bestiary|templates(?:-part-\d+)?$|^ai-and-mechanoids$|^silvermind$)/,
+      /(?:bestiary|templates(?:-part-\d+)?$|^ai-and-mechanoids$|^silvermind$|^half-aberration$)/,
     ],
   },
   {
     topicId: "class-options",
     patterns: [
-      /(?:fcbs$|class-features$|talents$|rage-powers$|^alchemist-|cleric-domains$|^ki-powers$|^magus-arcana$|^witch-hexes$|blade-skills$|masterpieces$|racial|traits$|associated-feats-skills$|stamina-uses-for-feats$|^aquatic$|^bestial$|^beast-of-omen$|^shadow-familiar$|companion|familiars)/,
+      /(?:fcbs$|class-features$|talents$|rage-powers$|^alchemist-|cleric-domains$|^ki-powers$|^magus-arcana$|^witch-hexes$|blade-skills$|masterpieces$|racial|traits$|associated-feats-skills$|stamina-uses-for-feats$|^aquatic$|^bestial$|^beast-of-omen$|^shadow-familiar$|companion|familiars|^warpriest-blessings$|skill-unlocks$)/,
     ],
   },
   {
     topicId: "rules",
     patterns: [
-      /(?:rules|mythic|^the-eminent$|^spellcrafting$|^rituals$|^incantations$|^spellzones$|^inventioneering$|^tinker-packages$|^using-tinker-sphere$|^origins(?:-part-\d+)?$|^dominion$|^organizations$|^accrual$|^aristeia$|^strain$|^damage-types$|^card-casting-variants$|^recharge-sphere-magic$|^starfinder-conversion$|^developing-fantastic-nations$|^fallen-fey-setting-application$|^vehicles-as-mounts$|^beastmastery-and-taming|^martial-sphere-drawbacks$)/,
+      /(?:rules|mythic|^the-eminent$|^spellcrafting$|^rituals$|^incantations$|^spellzones$|^inventioneering$|^tinker-packages$|^using-tinker-sphere$|^origins(?:-part-\d+)?$|^spheres-of-origin(?:-part-\d+)?$|^dominion$|^organizations$|^oaths$|^virtues$|^techniques$|^accrual$|^aristeia$|^strain$|^reliance$|^running-the-tech-sphere$|^tech-sphere-drones$|^tech-technological-options$|^tech$|^damage-types$|^card-casting-variants$|^recharge-sphere-magic$|^starfinder-conversion$|^developing-fantastic-nations$|^fallen-fey-setting-application$|^vehicles-as-mounts$|^beastmastery-and-taming|^martial-sphere-drawbacks$)/,
     ],
   },
 ];
@@ -150,6 +152,7 @@ function isLiveSystem(system: string | undefined): system is string {
 
 function isIncludedArticle(article: ArticleEntry): boolean {
   if (!isLiveSystem(article.system)) return false;
+  if (EXCLUDED_ARTICLE_IDS.has(article.id)) return false;
   if (
     article.system === "power" &&
     EXCLUDED_POWER_ARTICLE_IDS.has(article.id)
