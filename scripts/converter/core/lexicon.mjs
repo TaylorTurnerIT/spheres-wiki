@@ -67,11 +67,21 @@ const SHORT_KEY_ALIASES = {
   "inv hb": "inventors-handbook",
   "sb:de": "spheres-bestiary-desert-encounters",
   pgts: "players-guide-to-skybourne",
+  "jester's handbook": "jesters-handbook",
+  "jesters handbook": "jesters-handbook",
 };
 
-const DELEGATING_CITATION_KEYS = new Set(["apoc", "drs", "sm—", "sm-", "3pp"]);
+const DELEGATING_CITATION_KEYS = new Set([
+  "apoc",
+  "drs",
+  "sm—",
+  "sm-",
+  "3pp",
+  "lsp",
+  "arcforge addendum",
+]);
 
-const ABILITY_BRACKET_TAGS = new Set([
+export const ABILITY_BRACKET_TAGS = new Set([
   "companion",
   "counterspell",
   "curse",
@@ -89,6 +99,18 @@ const ABILITY_BRACKET_TAGS = new Set([
   "dual sphere",
   "combat",
   "support",
+  "approach",
+  "plan",
+  "alternate start",
+  "utility start",
+  "control",
+  "dual",
+  "duration",
+  "gather",
+  "minion",
+  "super",
+  "shout",
+  "stance",
 ]);
 
 const lexiconCache = new Map();
@@ -153,7 +175,27 @@ function indexBookEntry(meta, dtrpgIdToBook, titleToBook) {
 }
 
 /**
+ * List sorted subdirectory names inside `dirPath`.
+ * @param {string} dirPath
+ * @returns {string[]}
+ */
+export function listSubdirectories(dirPath) {
+  if (!dirPath || !fs.existsSync(dirPath)) return [];
+  return fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+}
+
+/**
+ * @typedef {{ dtrpgIdToBook: Map<string, string>, titleToBook: Map<string, string>, bookMeta: Map<string, { slug: string, title: string, publisher: string | null, publishedDate: string | null, edition: string | null, buyUrl: string | null }> }} BookLexicon
+ */
+
+/**
  * Scan all `src/content/*\/_book.yaml` files and build DTRPG, title, and metadata indices.
+ * @param {string} [contentDir]
+ * @returns {BookLexicon}
  */
 export function loadBookLexicon(contentDir = DEFAULT_CONTENT_DIR) {
   const resolvedDir = path.resolve(contentDir);
@@ -163,19 +205,11 @@ export function loadBookLexicon(contentDir = DEFAULT_CONTENT_DIR) {
   const dtrpgIdToBook = new Map();
   const titleToBook = new Map();
 
-  if (fs.existsSync(resolvedDir)) {
-    const dirs = fs
-      .readdirSync(resolvedDir, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      .map((d) => d.name)
-      .sort();
-
-    for (const slug of dirs) {
-      const meta = readBookMetaEntry(resolvedDir, slug);
-      if (!meta) continue;
-      bookMeta.set(slug, meta);
-      indexBookEntry(meta, dtrpgIdToBook, titleToBook);
-    }
+  for (const slug of listSubdirectories(resolvedDir)) {
+    const meta = readBookMetaEntry(resolvedDir, slug);
+    if (!meta) continue;
+    bookMeta.set(slug, meta);
+    indexBookEntry(meta, dtrpgIdToBook, titleToBook);
   }
 
   const lexicon = { dtrpgIdToBook, titleToBook, bookMeta };
@@ -195,7 +229,11 @@ function cleanSourceLineText(sourceLine) {
 }
 
 function isDelegatingKey(normKey) {
-  return DELEGATING_CITATION_KEYS.has(normKey) || normKey.startsWith("sa:");
+  return (
+    DELEGATING_CITATION_KEYS.has(normKey) ||
+    normKey.startsWith("sa:") ||
+    normKey.startsWith("apoc:")
+  );
 }
 
 /** Check whether a bracket token is an inline ability/feat tag (not a book citation).
@@ -288,8 +326,32 @@ function resolveBracketKey(lexicon, key, defaultBook) {
   );
 }
 
+function expandRawBracketKeys(rawKeys) {
+  const input = Array.isArray(rawKeys) ? rawKeys : [rawKeys];
+  const out = [];
+  for (const rawKey of input) {
+    if (!rawKey) continue;
+    const normWhole = toAsciiQuotes(rawKey).trim().toLowerCase();
+    if (
+      normWhole &&
+      (Object.hasOwn(SHORT_KEY_ALIASES, normWhole) ||
+        ABILITY_BRACKET_TAGS.has(normWhole) ||
+        isDelegatingKey(normWhole))
+    ) {
+      out.push(rawKey);
+      continue;
+    }
+    const splitParts = String(rawKey)
+      .split(/[,;/]/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    out.push(...(splitParts.length > 0 ? splitParts : [rawKey]));
+  }
+  return out;
+}
+
 function scanBracketKeys(lexicon, rawKeys, defaultBook) {
-  const keys = Array.isArray(rawKeys) ? rawKeys : [rawKeys];
+  const keys = expandRawBracketKeys(rawKeys);
   let sawDelegating = null;
   let unknownWarning = null;
 

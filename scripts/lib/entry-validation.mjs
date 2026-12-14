@@ -880,22 +880,28 @@ function buildPageBlock(
     : null;
 }
 
-function isPageRootItem(page, item) {
-  if (item.id === page.slug) return true;
-  const sec = String(item.section ?? "")
-    .trim()
-    .toLowerCase();
-  if (ROOT_SECTIONS.has(sec)) return true;
-  if (!PAGE_ROOT_KINDS.has(item.kind) && item.kind !== "rule") return false;
+function itemMatchesPageKeys(page, item, baseSlug) {
   const pageKeys = new Set([
     ...titleKeys(page.title ?? ""),
     ...titleKeys(page.slug ?? ""),
+    ...titleKeys(baseSlug),
   ]);
   const rawName = String(item.name ?? item.id)
     .replace(/\s+(?:Core Rules|Rules|Overview)$/i, "")
     .trim();
   const keys = new Set([...itemNameKeys(item), ...titleKeys(rawName)]);
   return [...keys].some((k) => pageKeys.has(k));
+}
+
+function isPageRootItem(page, item) {
+  const baseSlug = String(page.slug ?? "").replace(/^(?:old|polished)-/, "");
+  if (item.id === page.slug || item.id === baseSlug) return true;
+  const sec = String(item.section ?? "")
+    .trim()
+    .toLowerCase();
+  if (ROOT_SECTIONS.has(sec)) return true;
+  if (!PAGE_ROOT_KINDS.has(item.kind) && item.kind !== "rule") return false;
+  return itemMatchesPageKeys(page, item, baseSlug);
 }
 
 function withoutMergedWikiHeaders(lines) {
@@ -1389,6 +1395,7 @@ function makeEmptyResult(verdict, sourceLine = null) {
  *   missingSamples?: string[],
  *   extraSamples?: string[],
  *   exactOnPage?: string,
+ *   tab?: string,
  * }} ValidationRecord
  */
 

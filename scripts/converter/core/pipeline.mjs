@@ -45,7 +45,7 @@ const BODY_ARTIFACT_RULES = [
   },
   {
     name: "Stray Wikidot citation bracket",
-    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\]/,
+    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\](?!\()/,
   },
   {
     name: "Wikidot block tag",
@@ -73,7 +73,7 @@ function isHexPrefixId(id) {
 
 function stripDiffCitations(text) {
   return text.replace(/\s*\[([^\]]+)\]/g, (full, inner) => {
-    const parts = inner.split(/[,;]/).map((p) => p.trim());
+    const parts = inner.split(/[,;/]/).map((p) => p.trim());
     return parts.every((p) => isKnownCitationToken(p)) ? "" : full;
   });
 }
@@ -197,13 +197,25 @@ function checkTokenConservation(item, minRecall, warnings) {
   return diff;
 }
 
+function inferCollisionType(normPath) {
+  const parts = normPath.split("/");
+  if (parts.includes("talents")) return "talent";
+  if (parts.includes("feats")) return "feat";
+  if (parts.includes("drawbacks")) return "drawback";
+  if (parts.includes("boons")) return "boon";
+  if (parts.includes("spheres")) return "sphere";
+  if (parts.includes("articles")) return "article";
+  return "entry";
+}
+
 function buildCollisionKey(normPath, item) {
   const parts = normPath.split("/");
   const book = parts[0] ?? "";
   const system = parts[1] ?? "";
   const edition = item.frontmatter?.edition ?? "";
+  const type = inferCollisionType(normPath);
   const id = item.frontmatter?.id ?? path.basename(normPath, ".md");
-  return `${book}:${system}:${edition}:${id}`;
+  return `${type}:${book}:${system}:${edition}:${id}`;
 }
 
 function detectBatchCollisions(items, errors) {

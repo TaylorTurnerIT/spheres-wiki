@@ -991,7 +991,7 @@ function parseArticleOrOathsSegment(seg, context) {
  * Parse a Wikidot Traditions or Oaths archive page into validated Markdown
  * entries (casting traditions, drawbacks, boons, oath feats, and/or rules articles).
  * @param {{ slug?: string, rawText?: string, classification?: { system?: string | null, edition?: string | null, defaultBook?: string | null } | null, lexicon?: ReturnType<typeof import("../core/lexicon.mjs").loadBookLexicon>, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
- * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock?: string, allowEmptyBody?: boolean }>, quarantined: Array<{ slug: string, name: string, reason: string }> }}
+ * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock?: string, allowEmptyBody?: boolean }>, quarantined: Array<{ slug: string, name: string, reason: string }> }}
  */
 export function parseTraditionsPage(input = {}) {
   return runSegmentedPageParser(input, (seg, baseContext) =>

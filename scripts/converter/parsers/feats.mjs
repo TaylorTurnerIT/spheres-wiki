@@ -293,7 +293,7 @@ function buildFeatItem(node, headingMeta, bookSlug, context) {
  * Parse a single Wikidot feat heading + lines into a planned entry or
  * quarantine record.
  * @param {{ node: { level: number, rawTitle: string, lines: string[], children: any[] }, slug: string, baseCategory: string, sectionSphere: string | null, sectionCategory: string | null, systemDir: string, edition: string | null, defaultBook: string, lexicon: any, linkResolver: ((target: string) => string | null) | null }} input
- * @returns {{ item: { relPath: string, frontmatter: { id: string, name: string, edition?: string, sphere?: string, dualSphere?: string, tags: string[], [key: string]: unknown }, body: string, sourceBlock: string, meta: { prerequisites: string | null, spheres: string[] } } | null, quarantine: { slug: string, name: string, reason: string } | null }}
+ * @returns {{ item: { relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, sphere?: string, dualSphere?: string, tags: string[], [key: string]: unknown }, body: string, sourceBlock: string, meta: { prerequisites: string | null, spheres: string[] } } | null, quarantine: { slug: string, name: string, reason: string } | null }}
  */
 export function parseFeatBlock(input) {
   const { node, slug, baseCategory, defaultBook, lexicon } = input;
@@ -372,7 +372,7 @@ function collectSegmentFeats(
 /**
  * Parse a Wikidot feat catalog archive page into validated feat entries.
  * @param {{ slug?: string, rawText?: string, classification?: { system?: string | null, edition?: string | null, defaultBook?: string | null } | null, lexicon?: ReturnType<typeof import("../core/lexicon.mjs").loadBookLexicon>, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
- * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, sphere?: string, dualSphere?: string, tags: string[], [key: string]: unknown }, body: string, sourceBlock: string, meta?: { prerequisites: string | null, spheres: string[] } }>, quarantined: Array<{ slug: string, name: string, reason: string }> }}
+ * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, sphere?: string, dualSphere?: string, tags: string[], [key: string]: unknown }, body: string, sourceBlock: string, meta?: { prerequisites: string | null, spheres: string[] } }>, quarantined: Array<{ slug: string, name: string, reason: string }> }}
  */
 export function parseFeatsPage(input = {}) {
   return runSegmentedPageParser(input, (seg, baseContext) => {

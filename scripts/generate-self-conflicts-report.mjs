@@ -17,6 +17,7 @@ import {
   normalizeText,
   parseSourcePage,
 } from "./lib/inventory-evidence.mjs";
+import { extractTabSlices } from "./lib/inventory-siblings.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -246,30 +247,39 @@ function createArchiveReader(inventoryPages, archiveDir) {
       parsedCache.set(slug, {
         page,
         fileName,
+        raw,
         parsed: parseSourcePage(raw),
+        tabSlices: extractTabSlices(raw),
       });
     }
     return parsedCache.get(slug);
   };
 }
 
+function itemMatchesRepoPath(item, repoPath) {
+  if (!repoPath) return true;
+  if (item.repo_path === repoPath) return true;
+  return Boolean(item.sibling_paths?.some((s) => s.repo_path === repoPath));
+}
+
 function locateBlockLines(archiveEntry, record) {
-  const { page, parsed } = archiveEntry;
-  if (!parsed.lines.length) return [];
+  const { page, parsed, tabSlices } = archiveEntry;
+  const tabRaw = record.tab ? tabSlices?.get(record.tab) : null;
+  const targetParsed = tabRaw ? parseSourcePage(tabRaw) : parsed;
+  if (!targetParsed.lines.length) return [];
   const invItem = page?.items?.find(
     (item) =>
-      item.id === record.id &&
-      (!record.repoPath || item.repo_path === record.repoPath),
+      item.id === record.id && itemMatchesRepoPath(item, record.repoPath),
   ) ?? { id: record.id, name: record.name };
-  const blocks = findSourceBlocks(parsed, invItem);
+  const blocks = findSourceBlocks(targetParsed, invItem);
   const matched =
     blocks.find((block) => block.line === record.sourceLine) ?? blocks[0];
   if (matched) {
-    return parsed.lines.slice(matched.line - 1, matched.endLine);
+    return targetParsed.lines.slice(matched.line - 1, matched.endLine);
   }
   if (record.sourceLine != null && record.sourceLine > 0) {
     const start = record.sourceLine - 1;
-    return parsed.lines.slice(start, start + 8);
+    return targetParsed.lines.slice(start, start + 8);
   }
   return [];
 }

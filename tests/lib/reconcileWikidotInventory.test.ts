@@ -1816,4 +1816,254 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("seeds old-*.txt pages, populates multi-edition/Gleam sibling_paths, and discovers missing troubadour/Gleam sub-items", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-pr1b-"));
+    const contentDir = path.join(dir, "src/content");
+    const archiveDir = path.join(dir, "_archive");
+    try {
+      const usopGrow =
+        "src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/grow.md";
+      const origGrow =
+        "src/content/spheres-of-power/power/spheres/alteration/talents/grow.md";
+      const movClass =
+        "src/content/city-of-seven-seraphs/power/classes/master-of-vagueries.md";
+      const movDim =
+        "src/content/city-of-seven-seraphs/power/class-features/master-of-vagueries/master-of-vagueries-diminish-su.md";
+      const bladeArch =
+        "src/content/arcforge-players-compendium/champions/archetypes/bladeshaper.md";
+      const bladeGleam =
+        "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetypes/bladeshaper-gleam-of-eternity.md";
+      const bladePool =
+        "src/content/arcforge-players-compendium/champions/archetype-features/bladeshaper/bladeshaper-spell-pool.md";
+      const bladeGleamPool =
+        "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetype-features/bladeshaper-gleam-of-eternity/bladeshaper-gleam-of-eternity-spell-pool.md";
+      const bladeGleamProf =
+        "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetype-features/bladeshaper-gleam-of-eternity/bladeshaper-gleam-of-eternity-weapon-and-armor-proficiencies.md";
+      const troubClass =
+        "src/content/champions-of-the-spheres/champions/classes/troubadour.md";
+      const troubQuirk =
+        "src/content/champions-of-the-spheres/champions/class-traits/troubadour/troubadour-quirk-group-aid.md";
+
+      writeTempFiles(contentDir, [
+        [
+          usopGrow.slice(12),
+          "---\nid: grow\nname: Grow\ntier: basic\ntags: []\n---\n\nUltimate grow.\n",
+        ],
+        [
+          origGrow.slice(12),
+          "---\nid: grow\nname: Grow\ntier: basic\ntags: []\n---\n\nOriginal grow.\n",
+        ],
+        [
+          movClass.slice(12),
+          "---\nid: master-of-vagueries\nname: Master of Vagueries\nisPrestige: true\ntags: []\n---\n\nPrestige overview.\n",
+        ],
+        [
+          movDim.slice(12),
+          "---\nid: master-of-vagueries-diminish-su\nname: Diminish (Su)\nclassName: master-of-vagueries\ntags: []\n---\n\nDiminish foe.\n",
+        ],
+        [
+          bladeArch.slice(12),
+          "---\nid: bladeshaper\nname: Bladeshaper\ntags: []\n---\n\nPlayers Compendium bladeshaper.\n",
+        ],
+        [
+          bladeGleam.slice(12),
+          "---\nid: bladeshaper-gleam-of-eternity\nname: Bladeshaper (Gleam of Eternity)\ntags: []\n---\n\nGleam bladeshaper.\n",
+        ],
+        [
+          bladePool.slice(12),
+          "---\nid: bladeshaper-spell-pool\nname: Spell Pool\narchetypeId: bladeshaper\ntags: []\n---\n\nPC pool.\n",
+        ],
+        [
+          bladeGleamPool.slice(12),
+          "---\nid: bladeshaper-gleam-of-eternity-spell-pool\nname: Spell Pool\narchetypeId: bladeshaper-gleam-of-eternity\ntags: []\n---\n\nGleam pool.\n",
+        ],
+        [
+          bladeGleamProf.slice(12),
+          "---\nid: bladeshaper-gleam-of-eternity-weapon-and-armor-proficiencies\nname: Weapon and Armor Proficiencies\narchetypeId: bladeshaper-gleam-of-eternity\ntags: []\n---\n\nSimple weapons.\n",
+        ],
+        [
+          troubClass.slice(12),
+          "---\nid: troubadour\nname: Troubadour\ntags: []\n---\n\nTroubadour class.\n",
+        ],
+        [
+          troubQuirk.slice(12),
+          "---\nid: troubadour-quirk-group-aid\nname: Group Aid\nclassName: troubadour\ntags: []\n---\n\nAid allies.\n",
+        ],
+      ]);
+
+      fs.mkdirSync(archiveDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(archiveDir, "alteration.txt"),
+        "title:Alteration\n[[tabview]]\n[[tab Ultimate]]\n++++ Grow\nUltimate grow.\n[[/tab]]\n[[tab Original]]\n[[include old-alteration]]\n[[/tab]]\n[[/tabview]]\n",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-alteration.txt"),
+        "title:Old Alteration\n++++ Grow\nOriginal grow.\n",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-master-of-vagueries.txt"),
+        "title:Old Master of Vagueries\n++ Diminish (Su)\nDiminish foe.\n",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "bladeshaper.txt"),
+        [
+          "title:Bladeshaper",
+          "[[tabview]]",
+          "[[tab Players Compendium]]",
+          "Players Compendium bladeshaper.",
+          "++ Spell Pool",
+          "PC pool.",
+          "++ Blade Skills",
+          "Extra skill.",
+          "[[/tab]]",
+          "[[tab Gleam of Eternity]]",
+          "Gleam bladeshaper.",
+          "++ Proficiencies",
+          "Simple weapons.",
+          "++ Spell Pool",
+          "Gleam pool.",
+          "[[/tab]]",
+          "[[/tabview]]",
+        ].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "troubadour.txt"),
+        "title:Troubadour\n++++ Persona Quirks\n**Group Aid (Ex):** Aid allies.\n",
+      );
+
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "alteration",
+            title: "Alteration",
+            file: "alteration.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            shard: "01_power_spheres",
+            source_books: ["Ultimate Spheres of Power"],
+            repo_paths: [],
+            items: [
+              {
+                id: "grow",
+                name: "Grow",
+                kind: "talent",
+                source_book: "Ultimate Spheres of Power",
+                status: "ported",
+                repo_path: usopGrow,
+              },
+            ],
+          },
+          {
+            slug: "bladeshaper",
+            title: "Bladeshaper",
+            file: "bladeshaper.txt",
+            system: "champions",
+            category: "archetype",
+            status: "ported",
+            shard: "08_archetypes",
+            repo_paths: [],
+            items: [
+              {
+                id: "bladeshaper",
+                name: "Bladeshaper",
+                kind: "archetype",
+                status: "ported",
+                repo_path: bladeArch,
+              },
+              {
+                id: "spell-pool",
+                name: "Spell Pool",
+                kind: "archetype-feature",
+                status: "ported",
+                repo_path: bladePool,
+              },
+              {
+                id: "blade-skills",
+                name: "Blade Skills",
+                kind: "option",
+                status: "ported",
+                repo_path: bladeArch,
+              },
+            ],
+          },
+          {
+            slug: "troubadour",
+            title: "Troubadour",
+            file: "troubadour.txt",
+            system: "champions",
+            category: "class",
+            status: "ported",
+            shard: "09_champions",
+            repo_paths: [],
+            items: [
+              {
+                id: "troubadour",
+                name: "Troubadour",
+                kind: "class",
+                status: "ported",
+                repo_path: troubClass,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, contentDir, {
+        archiveDir,
+        requireArchive: true,
+      });
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+
+      // 1. Seeded canonical-backed old-* page maps to Original book
+      const oldAlt = bySlug.get("old-alteration");
+      expect(oldAlt).toBeDefined();
+      expect(oldAlt.items[0].repo_path).toBe(origGrow);
+      expect(oldAlt.repo_paths).not.toContain(usopGrow);
+
+      // 2. Seeded non-canonical old-* page infers prestige-class and discovers features
+      const oldMov = bySlug.get("old-master-of-vagueries");
+      expect(oldMov).toBeDefined();
+      expect(oldMov.category).toBe("prestige-class");
+      expect(oldMov.repo_paths).toEqual(
+        expect.arrayContaining([movClass, movDim]),
+      );
+
+      // 3. Gleam of Eternity siblings attach only to matching tab items, plus Proficiencies discovery
+      const blade = bySlug.get("bladeshaper");
+      expect(blade.items[0].sibling_paths).toEqual([
+        { repo_path: bladeGleam, tab: "Gleam of Eternity" },
+      ]);
+      expect(blade.items[1].sibling_paths).toEqual([
+        { repo_path: bladeGleamPool, tab: "Gleam of Eternity" },
+      ]);
+      // Non-root Players-Compendium-only option must NOT attach Gleam root archetype
+      expect(blade.items[2].sibling_paths).toBeUndefined();
+      const gleamProfItem = blade.items.find(
+        (i: any) =>
+          i.id ===
+          "bladeshaper-gleam-of-eternity-weapon-and-armor-proficiencies",
+      );
+      expect(gleamProfItem?.repo_path).toBe(bladeGleamProf);
+      expect(gleamProfItem?.tab).toBe("Gleam of Eternity");
+
+      // 4. Troubadour quirk discovered
+      const troub = bySlug.get("troubadour");
+      expect(troub.items.some((i: any) => i.repo_path === troubQuirk)).toBe(
+        true,
+      );
+      expect(troub.repo_paths).toContain(troubQuirk);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

@@ -330,7 +330,11 @@ function resolveSectionCategory(sectionTitle, currentCategory, baseCategory) {
 function isMagicItemNode(node, cleanSlug, sectionTitle) {
   if (PROSE_ONLY_ITEM_SLUGS.has(cleanSlug)) return false;
   if (cleanSlug.endsWith("summoning-orbs")) {
-    return node.level === 2 && /Summoning\s+Orb/i.test(node.title);
+    return (
+      node.level === 2 &&
+      /Summoning\s+Orb/i.test(node.title) &&
+      MAGIC_ITEM_MARKER_RE.test(node.lines.join("\n"))
+    );
   }
   if (node.level < 3) return false;
   const direct = node.lines.join("\n");
@@ -599,7 +603,7 @@ function disambiguateSegmentItems(items, systemDir, edition) {
  * Parse a Wikidot magic item catalog archive page into validated magic item
  * entries and remaining general rules articles.
  * @param {{ slug?: string, rawText?: string, classification?: { system?: string | null, edition?: string | null, defaultBook?: string | null } | null, lexicon?: ReturnType<typeof import("../core/lexicon.mjs").loadBookLexicon>, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
- * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, category?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock: string, meta?: Record<string, unknown> }>, quarantined: Array<{ slug: string, name: string, reason: string }> }}
+ * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, category?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock: string, meta?: Record<string, unknown> }>, quarantined: Array<{ slug: string, name: string, reason: string }> }}
  */
 export function parseMagicItemsPage(input = {}) {
   return runSegmentedPageParser(input, (seg, baseContext) => {
