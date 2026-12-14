@@ -152,6 +152,7 @@ Adding content:
 | `src/lib/tags.ts` | `buildOrderedTagIds()` — auto-injects system tags (talent, feat, sphere, class-trait, tiers), sorts by tag priority |
 | `src/lib/renderBody.ts` | Markdown rendering pipeline (unified) + `splitBodyOnMarkers()` for base-ability extraction + `stripBodySource()` (V42) |
 | `src/config/site.ts` | `SYSTEMS` registry: label, color, route, subtitle, etc. (single source — SPEC V4/V5) |
+| `src/data/changelog.ts` | curated `/recent-changes/` changelog, `/rss.xml` feed source, and `LATEST_ANNOUNCEMENT` banner |
 | `src/lib/systems.ts` | system helpers over `SYSTEMS`: `getSystemPaths()`, `resolveSystem()`, `getSystemSearchFilter()`, `systemCssKey()`, `buildSystemIdIndex()`/`systemIdKey()` |
 | `src/lib/levelLabel.ts` | `ordinal()`/`levelLabel()` — "1st", "3rd, 5th" class-feature level formatting |
 | `src/lib/tocEngine.ts` | shared sidebar TOC scroll-spy engine (`createTocEngine`) — sole scroll-spy implementation |
@@ -190,6 +191,7 @@ Adding content:
   1. Never loop book metadata slugs with sequential `await getCollection()`. Metadata-only `_book.yaml` folders not collections. Use `getCollEntriesMap()` from `resolveEntries.ts` — built in same parallel pass as `resolveEntries()`, shared across page files.
   2. Multiple independent async ops (e.g. `render()` calls for set of entries) → wrap in `Promise.all([...])`, not `await` in loop.
   3. Never look up an entry by `id`+`system` with `[...map.values()].find(...)` inside a loop — O(n²) at build. Build `buildSystemIdIndex(map.values())` once before the loop and use `index.get(systemIdKey(system, id))` (`src/lib/systems.ts`).
+- **Recent Changes changelog**: Whenever user-facing features or content are added, add a concise entry at the top of `src/data/changelog.ts` (powers `/recent-changes/`, `/rss.xml`, and `LATEST_ANNOUNCEMENT` via `CHANGELOG_ENTRIES[0]`). Summarize notable user-facing additions rather than mirroring the full git log, keep `YYYY-MM-DD` dates non-increasing and titles unique, and verify all internal `links` routes.
 - **Visual verification & response reporting**: When making visual UI or styling modifications, verify changes visually using headless browser screenshots (e.g. `chromium --headless ...` or equivalent) and embed the rendered screenshots (`![caption](/absolute/path.png)`) directly in the response to the user so visual changes are immediately inspectable.
 
 ## Shared idioms — reuse, never reimplement
