@@ -86,6 +86,9 @@ const ASTRO_CACHE_INPUTS = [
   "HEAD:src/lib/rehypeTableScroll.ts",
 ];
 
+const DEFAULT_QUEUE_REF = "origin/import-queue";
+const MAX_QUEUE_COMMIT_AGE_SECONDS = 20 * 60;
+
 function normalizeRepoPath(filePath) {
   return filePath.replaceAll("\\", "/").replace(/^\.\//, "");
 }
@@ -149,6 +152,39 @@ export function computeAstroCacheKey(gitRevParse = defaultGitRevParse) {
   return hash.digest("hex").slice(0, 16);
 }
 
+/**
+ * Determine whether a completed `workflow_run` of Rolling Wikidot Content Sync
+ * should trigger a site rebuild & deploy (`queue_changed`).
+ */
+export function shouldDeployWorkflowRun({
+  conclusion,
+  commitEpoch,
+  nowSeconds = Math.floor(Date.now() / 1000),
+  maxAgeSeconds = MAX_QUEUE_COMMIT_AGE_SECONDS,
+}) {
+  if (conclusion !== "success") return false;
+  if (typeof commitEpoch !== "number" || !Number.isFinite(commitEpoch)) {
+    return false;
+  }
+  return (
+    commitEpoch <= nowSeconds + 60 && nowSeconds - commitEpoch <= maxAgeSeconds
+  );
+}
+
+function defaultQueueCommitEpoch(queueRef = DEFAULT_QUEUE_REF) {
+  try {
+    const out = execFileSync("git", ["show", "-s", "--format=%ct", queueRef], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (!out) return null;
+    const epoch = Number(out);
+    return Number.isFinite(epoch) ? epoch : null;
+  } catch {
+    return null;
+  }
+}
+
 function parseCliArgs(argv) {
   const defaultBase = `origin/${process.env.GITHUB_BASE_REF || "main"}`;
   const { values } = parseArgs({
@@ -156,6 +192,7 @@ function parseCliArgs(argv) {
     options: {
       event: { type: "string" },
       base: { type: "string" },
+      "workflow-conclusion": { type: "string" },
     },
     strict: false,
   });
@@ -165,6 +202,10 @@ function parseCliArgs(argv) {
         ? values.event
         : process.env.GITHUB_EVENT_NAME || "push",
     baseRef: typeof values.base === "string" ? values.base : defaultBase,
+    workflowConclusion:
+      typeof values["workflow-conclusion"] === "string"
+        ? values["workflow-conclusion"]
+        : process.env.WORKFLOW_RUN_CONCLUSION || "",
   };
 }
 
@@ -185,16 +226,26 @@ function getChangedFiles(baseRef) {
 }
 
 function main() {
-  const { eventName, baseRef } = parseCliArgs(process.argv.slice(2));
+  const { eventName, baseRef, workflowConclusion } = parseCliArgs(
+    process.argv.slice(2),
+  );
   const files = eventName === "pull_request" ? getChangedFiles(baseRef) : [];
   const decision = classifyChangedFiles(files, eventName);
   const astroCacheKey = computeAstroCacheKey();
+  const queueChanged =
+    eventName === "workflow_run"
+      ? shouldDeployWorkflowRun({
+          conclusion: workflowConclusion,
+          commitEpoch: defaultQueueCommitEpoch(),
+        })
+      : false;
 
   const lines = [
     `content=${decision.content}`,
     `site=${decision.site}`,
     `lhci_runs=${decision.lhciRuns}`,
     `astro_cache_key=${astroCacheKey}`,
+    `queue_changed=${queueChanged}`,
   ];
   const output = `${lines.join("\n")}\n`;
   process.stdout.write(output);

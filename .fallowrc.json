@@ -42,7 +42,9 @@
     "scripts/fuzz-ux.mjs",
     "scripts/palette-tool.mjs",
     "scripts/convert-wikidot.mjs",
-    "scripts/sync-wikidot-rolling.mjs"
+    "scripts/sync-wikidot-rolling.mjs",
+    "scripts/promote-import-queue.mjs",
+    "scripts/build-import-queue-payload.mjs"
   ],
   "ignoreDependencies": [
     "lightningcss",

@@ -401,7 +401,6 @@ describe("scripts/sync-wikidot-rolling", () => {
     expect(parsed.on.workflow_dispatch.inputs.dry_run.default).toBe(false);
     expect(parsed.permissions).toEqual({
       contents: "write",
-      "pull-requests": "write",
     });
     expect(parsed.concurrency).toEqual({
       group: "wikidot-rolling-sync",
@@ -409,10 +408,18 @@ describe("scripts/sync-wikidot-rolling", () => {
     });
 
     const steps = parsed.jobs.sync.steps;
+    for (const step of steps) {
+      if (step.uses) {
+        expect(step.uses).toMatch(/^[^@]+@[0-9a-f]{40}$/);
+      }
+    }
     const runBlocks = steps
       .map((step: { run?: string }) => step.run ?? "")
       .join("\n");
     expect(runBlocks).toContain("scripts/sync-wikidot-rolling.mjs");
+    expect(runBlocks).toContain("--queue-file docs/import-queue.json");
+    expect(runBlocks).toContain("git push origin import-queue");
+    expect(runBlocks).not.toContain("--force");
     expect(runBlocks).not.toMatch(
       /\$\{\{\s*(?:inputs|github\.event\.client_payload)/,
     );

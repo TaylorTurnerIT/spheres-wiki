@@ -445,9 +445,18 @@ function acceptBatchItem(slug, rawItem, state) {
 
 function appendParsedItems(slug, parsed, state) {
   for (const rawItem of parsed.items) {
-    acceptBatchItem(slug, rawItem, state);
+    const itemWithSource = rawItem.sourceSlug
+      ? rawItem
+      : { ...rawItem, sourceSlug: slug };
+    acceptBatchItem(slug, itemWithSource, state);
   }
-  state.quarantined.push(...parsed.quarantined);
+  for (const q of parsed.quarantined) {
+    state.quarantined.push(
+      q && typeof q === "object" && !q.sourceSlug
+        ? { ...q, sourceSlug: slug }
+        : q,
+    );
+  }
 }
 
 function recordBatchClassItem(item, batchClasses) {

@@ -15,6 +15,17 @@ import {
   resolveArchiveLocations,
 } from "./converter/core/cli.mjs";
 import { loadBookLexicon } from "./converter/core/lexicon.mjs";
+import {
+  parseArchiveHeader,
+  stripWikidotColor,
+} from "./converter/core/markup.mjs";
+import {
+  computeLiveHref,
+  DEFAULT_QUEUE_FILE,
+  readImportQueue,
+  upsertQueueEntries,
+  writeImportQueue,
+} from "./lib/import-queue.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -175,6 +186,11 @@ function formatRollingSummary(report) {
     `- **Archive range:** ${range}`,
     `- **Mode:** \`${mode}\``,
     `- **Watermark updated:** ${report.stateUpdated ? "yes" : "no"}`,
+    ...(report.queueEnabled
+      ? [
+          `- **Import queue updated:** ${report.queueUpdated ? `yes (${report.queuedSlugs.length} queued)` : "no"}`,
+        ]
+      : []),
     `- **Changed archive pages:** ${report.changedPages} (${report.inScope.length} in-scope, ${report.skippedOutOfScope.length} out-of-scope, ${report.skippedMeta.length} meta)`,
   ];
 
@@ -196,6 +212,13 @@ function formatRollingSummary(report) {
     ),
   );
 
+  lines.push(
+    ...formatCollapsibleList(
+      "Queued Pages",
+      report.queuedSlugs.map((slug) => `- \`${slug}\``),
+      "pages",
+    ),
+  );
   const skippedLines = [
     ...report.skippedOutOfScope.map((p) => `- \`${p.slug}\` (out-of-scope)`),
     ...report.skippedMeta.map((p) => `- \`${p.slug}\` (meta)`),
@@ -222,6 +245,9 @@ function buildEmptyReport(base) {
     archiveHead: "",
     archiveHeadDate: "",
     stateUpdated: false,
+    queueEnabled: Boolean(base.queueEnabled),
+    queueUpdated: false,
+    queuedSlugs: [],
     changedPages: 0,
     inScope: [],
     skippedMeta: [],
@@ -267,6 +293,164 @@ function applyConversionOutcome(report, conversion, missingErrors) {
   report.errors = [...missingErrors, ...missingFileErrors, ...pipeline.errors];
 }
 
+function toContentRelPath(relPath) {
+  const clean = String(relPath ?? "").replaceAll("\\", "/");
+  return clean.startsWith("src/content/") ? clean : `src/content/${clean}`;
+}
+
+function readArchiveTitle(archiveDir, slug, fallbackName) {
+  const filePath = path.join(archiveDir, `${slug}.txt`);
+  if (!fs.existsSync(filePath)) return fallbackName || slug;
+  const header = parseArchiveHeader(fs.readFileSync(filePath, "utf8"));
+  const cleaned = stripWikidotColor(header.title ?? "").trim();
+  return cleaned || fallbackName || slug;
+}
+
+function extractWarningRelPath(warning) {
+  const match = String(warning ?? "").match(/^\[([^\]]+)\]/);
+  return match ? match[1] : null;
+}
+
+function buildPageMetrics(pageItems, warnings, quarantined, slug) {
+  const diffs = pageItems.map((item) => item.diff).filter(Boolean);
+  const recall =
+    diffs.length > 0 ? Math.min(...diffs.map((diff) => diff.recall)) : 1;
+  const changedNumbers = [
+    ...new Set(diffs.flatMap((diff) => diff.changedNumbers ?? [])),
+  ];
+  const changedNegations = [
+    ...new Set(diffs.flatMap((diff) => diff.changedNegations ?? [])),
+  ];
+  const relSet = new Set(pageItems.map((item) => item.relPath));
+  const pageWarnings = warnings.filter((warning) =>
+    relSet.has(extractWarningRelPath(warning)),
+  );
+  const quarantinedCount = quarantined.filter(
+    (entry) => entry && (entry.sourceSlug === slug || entry.slug === slug),
+  ).length;
+  return {
+    recall,
+    changedNumbers,
+    changedNegations,
+    warnings: pageWarnings,
+    quarantinedCount,
+  };
+}
+
+function groupPlannedBySlug(planned) {
+  const bySlug = new Map();
+  for (const item of planned) {
+    const key = item.sourceSlug;
+    if (!key) continue;
+    const list = bySlug.get(key);
+    if (list) list.push(item);
+    else bySlug.set(key, [item]);
+  }
+  return bySlug;
+}
+
+function resolvePageArchetypeClass(pageItems) {
+  for (const item of pageItems) {
+    const clsName = item.frontmatter?.className;
+    if (clsName) return clsName;
+  }
+  return null;
+}
+
+function resolvePageMetadata(cls, pageItems, files) {
+  const firstFm = pageItems[0]?.frontmatter ?? {};
+  const firstFile = files[0] ?? "";
+  return {
+    bookSlug: cls.defaultBook ?? (firstFile.split("/")[2] || null),
+    edition: cls.edition ?? firstFm.edition ?? null,
+    fallbackName: firstFm.name,
+    className: resolvePageArchetypeClass(pageItems),
+  };
+}
+
+function buildQueueEntryForPage(cls, pageItems, ctx) {
+  const { conversion, archiveDir, archiveHead, archiveHeadDate } = ctx;
+  const changedSet = new Set([
+    ...conversion.createdPaths,
+    ...conversion.updatedPaths,
+  ]);
+  if (!pageItems.some((item) => changedSet.has(item.relPath))) {
+    return null;
+  }
+
+  const existedSet = new Set([
+    ...conversion.updatedPaths,
+    ...conversion.unchangedPaths,
+  ]);
+  const changeType = pageItems.some((item) => existedSet.has(item.relPath))
+    ? "updated"
+    : "new";
+  const files = [
+    ...new Set(pageItems.map((item) => toContentRelPath(item.relPath))),
+  ].sort();
+  const meta = resolvePageMetadata(cls, pageItems, files);
+  const pipeline = conversion.pipelineResult ?? {
+    warnings: [],
+    quarantined: [],
+  };
+
+  return {
+    slug: cls.slug,
+    title: readArchiveTitle(archiveDir, cls.slug, meta.fallbackName),
+    category: cls.category,
+    system: cls.system ?? null,
+    edition: meta.edition,
+    bookSlug: meta.bookSlug,
+    changeType,
+    status: "pending",
+    queuedAt: archiveHeadDate || new Date().toISOString(),
+    archiveSha: archiveHead,
+    wikidotUrl: `https://spheresofpower.wikidot.com/${cls.slug}`,
+    files,
+    liveHref: computeLiveHref({
+      category: cls.category,
+      system: cls.system,
+      slug: cls.slug,
+      files,
+      className: meta.className,
+    }),
+    metrics: buildPageMetrics(
+      pageItems,
+      pipeline.warnings,
+      pipeline.quarantined,
+      cls.slug,
+    ),
+  };
+}
+
+function updateImportQueueIfRequested(ctx, classified, conversion) {
+  const { queueFile, report, archiveDir, archiveHead, archiveHeadDate } = ctx;
+  if (!queueFile) return;
+
+  const bySlug = groupPlannedBySlug(conversion.pipelineResult?.planned ?? []);
+  const entries = [];
+  for (const cls of classified.inScope) {
+    const pageItems = bySlug.get(cls.slug) ?? [];
+    const entry = buildQueueEntryForPage(cls, pageItems, {
+      conversion,
+      archiveDir,
+      archiveHead,
+      archiveHeadDate,
+    });
+    if (entry) entries.push(entry);
+  }
+  if (entries.length === 0) return;
+
+  const currentQueue = readImportQueue(queueFile);
+  const nextQueue = upsertQueueEntries(currentQueue, entries, {
+    archiveHead,
+    updatedAt: archiveHeadDate || new Date().toISOString(),
+  });
+  writeImportQueue(queueFile, nextQueue);
+  report.queueUpdated = true;
+  report.queuedSlugs = entries.map((entry) => entry.slug);
+}
+
 function executeRollingSyncCore(ctx) {
   const { report, archiveDir, archiveRepo, contentDir, stateFile, write } = ctx;
   const { archiveHead, archiveHeadDate } = readArchiveGitState(archiveRepo);
@@ -308,6 +492,11 @@ function executeRollingSyncCore(ctx) {
   applyConversionOutcome(report, conversion, classified.missingErrors);
 
   if (report.errors.length === 0 && write) {
+    updateImportQueueIfRequested(
+      { ...ctx, archiveHead, archiveHeadDate },
+      classified,
+      conversion,
+    );
     writeSyncState(stateFile, {
       archiveRepo: ctx.state?.archiveRepo ?? DEFAULT_ARCHIVE_REPO_NAME,
       lastSyncedSha: archiveHead,
@@ -319,13 +508,18 @@ function executeRollingSyncCore(ctx) {
 
 /**
  * Run incremental Wikidot archive sync and optional state/summary persistence.
- * @param {{ archiveDir?: string, since?: string, stateFile?: string, contentDir?: string, write?: boolean, summaryOut?: string }} [rawOpts]
+ * @param {{ archiveDir?: string, since?: string, stateFile?: string, queueFile?: string, queue?: boolean, contentDir?: string, write?: boolean, summaryOut?: string }} [rawOpts]
  */
 export function runRollingSync(rawOpts = {}) {
   const { archiveDir, archiveRepo } = resolveArchiveLocations(
     rawOpts.archiveDir,
   );
   const stateFile = path.resolve(rawOpts.stateFile ?? DEFAULT_STATE_FILE);
+  const queueFile = rawOpts.queueFile
+    ? path.resolve(rawOpts.queueFile)
+    : rawOpts.queue
+      ? DEFAULT_QUEUE_FILE
+      : null;
   const contentDir = path.resolve(rawOpts.contentDir ?? DEFAULT_CONTENT_DIR);
   const write = Boolean(rawOpts.write);
   const summaryOut = rawOpts.summaryOut
@@ -341,6 +535,7 @@ export function runRollingSync(rawOpts = {}) {
     archiveRepo,
     archiveDir,
     requestedSince,
+    queueEnabled: Boolean(queueFile),
   });
 
   try {
@@ -350,6 +545,7 @@ export function runRollingSync(rawOpts = {}) {
       archiveRepo,
       contentDir,
       stateFile,
+      queueFile,
       state,
       requestedSince,
       write,
@@ -370,6 +566,8 @@ export function parseSyncCli(argv) {
       "archive-dir": { type: "string" },
       since: { type: "string" },
       "state-file": { type: "string" },
+      "queue-file": { type: "string" },
+      queue: { type: "boolean", default: false },
       "content-dir": { type: "string" },
       write: { type: "boolean", default: false },
       "dry-run": { type: "boolean", default: false },
@@ -378,10 +576,14 @@ export function parseSyncCli(argv) {
     },
   });
 
+  const queueFile =
+    values["queue-file"] ?? (values.queue ? DEFAULT_QUEUE_FILE : undefined);
+
   return {
     archiveDir: values["archive-dir"],
     since: values.since?.trim() || undefined,
     stateFile: values["state-file"] ?? DEFAULT_STATE_FILE,
+    queueFile,
     contentDir: values["content-dir"] ?? DEFAULT_CONTENT_DIR,
     write: Boolean(values.write) && !values["dry-run"],
     summaryOut: values["summary-out"],
