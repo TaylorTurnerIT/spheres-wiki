@@ -13,6 +13,7 @@ import {
 } from "./entry-validation-diff.mjs";
 import {
   findSourceBlocks,
+  itemNameKeys,
   normalizeText,
   ownText,
   titleKeys,
@@ -65,19 +66,31 @@ const FM_RULE_FIELDS = [
   "level",
   "tier",
   "tags",
+  "description",
 ];
 
 const SOURCE_LINE_RE =
   /^\s*(?:\*{1,2}|__|\/\/|\^\^)?\s*(?:\*{1,2}|__)?Source\s*:/i;
-const PREREQ_LINE_RE = /^\s*(?:\*{1,2}|__)?Prerequisites?\s*[:*]/im;
+const INLINE_SOURCE_TAIL_RE =
+  /(?:\s*\^\^\s*(?:\*\*|__)?Source\s*:[^^\n]*\^\^|\s*\*\*Source:\*\*[^\n]*|\s*__Source:__[^\n]*)\s*$/i;
+const PREREQ_LINE_RE =
+  /^\s*(?:\*{1,2}|__)?(?:Prerequisites?|Requires)\s*[:*]/im;
 const ITEM_STAT_LINE_RE =
   /^\s*(?:\*{1,2}|__)?(?:Price|Aura|CL|Caster Level|Slot|Weight|Cost|Requirements|Construction Requirements)\b/im;
-const CLASS_META_LINE_RE =
-  /^\s*(?:\*{1,2}|__)?(?:Alignment|Hit Die|Hit Dice|Starting Wealth|Class Skills|Skill Ranks per Level)\s*[:*]/im;
+const CLASS_META_FIELDS = [
+  ["alignment", /^\s*(?:\*{1,2}|__)?Alignment\s*[:*]/im],
+  ["hitDie", /^\s*(?:\*{1,2}|__)?Hit (?:Die|Dice)\s*[:*]/im],
+  ["startingWealth", /^\s*(?:\*{1,2}|__)?Starting Wealth\s*[:*]/im],
+  [
+    "skillRanks",
+    /^\s*(?:\*{1,2}|__)?Skill (?:Ranks|Points) (?:per|at Each) Level\s*[:*]/im,
+  ],
+  ["classSkills", /^\s*(?:\*{1,2}|__)?Class Skills\s*[:*]/im],
+];
 const TRADITION_META_LINE_RE =
   /^\s*(?:\*{1,2}|__)?(?:Associated Spheres?|Feat|Bonus Talents?|Bonus Spell Points?|Incompatible)\s*[:*]/im;
 const NOTE_SUP_LINE_RE =
-  /^\s*\^\^\s*(?:\*{1,2}|__)?(?:(?:Wiki\s+)?Note|Clarification|Author'?s? Note|\d+:)/i;
+  /^\s*\^\^\s*(?:\*{1,2}|__)?(?:(?:Wiki\s+)?Note|Clarification|Author'?s? Note|Errata|\d+:)/i;
 const CHROME_NOISE_RE =
   /^\s*(?:\[\[.*\]\]|-{4,}|(?:\*\*|__)?Source:.*|\$\d+(?:\.\d\d)?|\^\^[^^\n]{1,20}\^\^)\s*$/i;
 const WIKIDOT_HEADING_RE = /^\s*(?:\+{1,6}\*?\s|##[a-z0-9]+\|.+##\s*$)/i;
@@ -92,11 +105,19 @@ const PAGE_ROOT_KINDS = new Set([
   "prestige-class",
   "sphere",
 ]);
+const ROOT_SECTIONS = new Set([
+  "root",
+  "overview",
+  "base sphere",
+  "sphere overview",
+]);
 const STRUCTURED_STAT_NAME_RE =
   /^(?:hit (?:die|dice)|skill (?:ranks|points))\b/i;
 
 const MD_HEADING_RE = /^(#{1,6})\s+(.+)$/;
 const MD_BOLD_LEAD_RE = /^\s*([-*+]\s+)?\*\*([^*\n]{2,90}?)\*\*(.*)$/;
+const MD_ITALIC_LEAD_RE = /^\s*([-*+]\s+)?\*([^*\s][^*\n]{0,88}?:)\*(.*)$/;
+const MD_ITALIC_COLON_RE = /^\s*([-*+]\s+)?\*([^*\s][^*\n]{1,89}?)\*:(.*)$/;
 const MD_ROW_RE = /^\s*\|(.+)\|\s*$/;
 const MD_ROW_SEP_RE = /^\s*\|(?:\s*:?-+:?\s*\|)+\s*$/;
 const MD_BULLET_RE = /^\s*[-*+]\s+(.+)$/;
@@ -104,6 +125,7 @@ const MD_BULLET_RE = /^\s*[-*+]\s+(.+)$/;
 const META_LABEL_TOKENS = new Set([
   "prerequisite",
   "prerequisites",
+  "requires",
   "price",
   "aura",
   "cl",
@@ -124,7 +146,10 @@ const META_LABEL_TOKENS = new Set([
   "skills",
   "skill",
   "ranks",
+  "points",
   "per",
+  "at",
+  "each",
   "associated",
   "sphere",
   "spheres",
@@ -226,11 +251,14 @@ function stripLeadingTitle(body, item, fm) {
 // ─── Shared-file Markdown slicing ─────────────────────────────────────────────
 
 function classifyMdBold(line) {
-  const bold = line.match(MD_BOLD_LEAD_RE);
-  if (!bold) return null;
-  const listItem = Boolean(bold[1]);
-  const title = bold[2];
-  const rest = bold[3] ?? "";
+  const match =
+    line.match(MD_BOLD_LEAD_RE) ??
+    line.match(MD_ITALIC_LEAD_RE) ??
+    line.match(MD_ITALIC_COLON_RE);
+  if (!match) return null;
+  const listItem = Boolean(match[1]);
+  const title = match[2];
+  const rest = match[3] ?? "";
   const isInline =
     listItem || Boolean(rest.trim()) || title.trim().endsWith(":");
   return { kind: "bold", level: isInline ? 8 : 7, listItem, title, rest };
@@ -269,27 +297,52 @@ function parseMarkdownAnchors(body) {
   return { lines, anchors };
 }
 
-function mdBlockEnd(parsed, pos) {
+const CONT_STOP_RE =
+  /^\s*(?:[-*+]\s|#{1,6}\s|----|\||This (?:ability )?(?:alters|modifies|replaces)\b|At (?:\*\*)?\d+(?:st|nd|rd|th) level\b|These abilities\b)/i;
+
+function nextNonBlankLine(lines, start, limit) {
+  for (let i = start; i < limit; i++) {
+    if (lines[i].trim() !== "") return i;
+  }
+  return -1;
+}
+
+function mdAnchorLimit(parsed, pos) {
   const anchor = parsed.anchors[pos];
-  if (anchor.kind === "row" || anchor.kind === "bullet") return anchor.line + 1;
   const next = parsed.anchors.find(
     (other, idx) => idx > pos && other.level <= anchor.level,
   );
-  const limit = next?.line ?? parsed.lines.length;
-  if (anchor.kind === "bold" && anchor.listItem) {
-    for (let i = anchor.line + 1; i < limit; i++) {
-      if (parsed.lines[i].trim() === "") return i;
+  return next?.line ?? parsed.lines.length;
+}
+
+function isContinuationParagraph(nextLine, allowUnindentedCont) {
+  if (/^\s+\S/.test(nextLine)) return true;
+  return allowUnindentedCont && !CONT_STOP_RE.test(nextLine);
+}
+
+function mdBlockEnd(parsed, pos, allowUnindentedCont = false) {
+  const anchor = parsed.anchors[pos];
+  if (anchor.kind === "row" || anchor.kind === "bullet") return anchor.line + 1;
+  const limit = mdAnchorLimit(parsed, pos);
+  if (anchor.kind !== "bold" || !anchor.listItem) return limit;
+  for (let i = anchor.line + 1; i < limit; i++) {
+    if (parsed.lines[i].trim() !== "") continue;
+    const nextIdx = nextNonBlankLine(parsed.lines, i + 1, limit);
+    if (nextIdx < 0) return i;
+    if (!isContinuationParagraph(parsed.lines[nextIdx], allowUnindentedCont)) {
+      return i;
     }
+    i = nextIdx;
   }
   return limit;
 }
 
-function sliceMdAnchor(parsed, pos) {
+function sliceMdAnchor(parsed, pos, allowUnindentedCont = false) {
   const anchor = parsed.anchors[pos];
   if (anchor.kind === "row" || anchor.kind === "bullet") {
     return parsed.lines[anchor.line];
   }
-  const end = mdBlockEnd(parsed, pos);
+  const end = mdBlockEnd(parsed, pos, allowUnindentedCont);
   const lead = anchor.kind === "bold" ? (anchor.rest ?? "") : "";
   const rest = parsed.lines.slice(anchor.line + 1, end);
   return [lead, ...rest].join("\n");
@@ -347,9 +400,14 @@ function fcbPageKeySet(item, page) {
 function sliceAnchorPositions(parsed, positions, pageKeys) {
   const slices = [];
   for (const pos of positions) {
-    slices.push(sliceMdAnchor(parsed, pos));
-    if (!pageKeys) continue;
+    const baseSlice = sliceMdAnchor(parsed, pos, false);
+    slices.push(baseSlice);
     const anchor = parsed.anchors[pos];
+    if (anchor.kind === "bold" && anchor.listItem) {
+      const contSlice = sliceMdAnchor(parsed, pos, true);
+      if (contSlice !== baseSlice) slices.push(contSlice);
+    }
+    if (!pageKeys) continue;
     slices.push(
       ...findChildAnchorsByKeys(
         parsed,
@@ -439,7 +497,7 @@ function extractBestWindow(srcTokens, bodyTokens, gramIndex4 = null) {
     gramSize,
     bodyTokens.length,
   );
-  const pad = Math.min(12, Math.ceil(srcTokens.length * 0.15));
+  const pad = Math.min(3, Math.ceil(srcTokens.length * 0.05));
   return bodyTokens.slice(
     Math.max(0, bestStart - pad),
     Math.min(bodyTokens.length, bestEnd + pad),
@@ -455,16 +513,6 @@ function hasPrereqInFm(fm) {
 function hasItemStatsInFm(fm) {
   return Boolean(
     fm.price || fm.aura || fm.casterLevel || fm.slot || fm.weight || fm.cost,
-  );
-}
-
-function hasClassMetaInFm(fm) {
-  return Boolean(
-    fm.hitDie ||
-      fm.alignment ||
-      fm.startingWealth ||
-      fm.skillRanks ||
-      fm.classSkills,
   );
 }
 
@@ -487,10 +535,10 @@ function activeMetadataPatterns(entryBody, fm) {
       !ITEM_STAT_LINE_RE.test(entryBody) && hasItemStatsInFm(fm),
       ITEM_STAT_LINE_RE,
     ],
-    [
-      !CLASS_META_LINE_RE.test(entryBody) && hasClassMetaInFm(fm),
-      CLASS_META_LINE_RE,
-    ],
+    ...CLASS_META_FIELDS.map(([field, re]) => [
+      !re.test(entryBody) && fm[field] != null && fm[field] !== "",
+      re,
+    ]),
     [
       !TRADITION_META_LINE_RE.test(entryBody) && hasTraditionMetaInFm(fm),
       TRADITION_META_LINE_RE,
@@ -505,11 +553,13 @@ function splitSourceMetadata(blockText, entryBody, fm) {
   const metaLines = [];
   for (const line of String(blockText ?? "").split(/\r?\n/)) {
     if (SOURCE_LINE_RE.test(line)) continue;
-    if (movePatterns.some((re) => re.test(line))) {
-      metaLines.push(line);
+    const cleanLine = line.replace(INLINE_SOURCE_TAIL_RE, "");
+    if (!cleanLine.trim()) continue;
+    if (movePatterns.some((re) => re.test(cleanLine))) {
+      metaLines.push(cleanLine);
       continue;
     }
-    proseLines.push(line);
+    proseLines.push(cleanLine);
   }
   return {
     proseText: proseLines.join("\n"),
@@ -525,8 +575,34 @@ function hasSingleSelectChoice(fm) {
   );
 }
 
+const CLASS_SKILLS_LINE_RE = /^\s*(?:\*{1,2}|__)?Class Skills\s*[:*]/i;
+const SKILL_RANKS_LINE_RE =
+  /^\s*(?:\*{1,2}|__)?Skill (?:Ranks|Points) (?:per|at Each) Level\s*[:*]/i;
+const CLASS_SKILLS_LEAD_RE =
+  /\bThe\s+(?:[A-Za-z'’ -]{1,40}?\s+)?class skills(?:\s*\([^)]*\))?\s+are\b/gi;
+const ABILITY_PARENS_RE =
+  /\s*\((?:str|dex|con|int|wis|cha)\)|;?\s*\b(?:str|dex|con|int|wis|cha)\b(?=\))/gi;
+const SKILL_RANKS_MOD_RE =
+  /(?:\+\s*)?(?:your\s+)?Int(?:elligence)?\s+modifier|\([^)]*background skills[^)]*\)/gi;
+
+function normalizeMetaLine(line) {
+  if (CLASS_SKILLS_LINE_RE.test(line)) {
+    return line
+      .replace(CLASS_SKILLS_LEAD_RE, "")
+      .replace(ABILITY_PARENS_RE, "");
+  }
+  if (SKILL_RANKS_LINE_RE.test(line)) {
+    return line.replace(SKILL_RANKS_MOD_RE, "");
+  }
+  return line;
+}
+
 function checkMovedMetadata(metaText, fmTokens, fm = {}) {
-  const rawTokens = tokenizeRules(metaText);
+  const normalizedMeta = String(metaText ?? "")
+    .split(/\r?\n/)
+    .map(normalizeMetaLine)
+    .join("\n");
+  const rawTokens = tokenizeRules(normalizedMeta);
   const dropChoiceOr =
     hasSingleSelectChoice(fm) && /^\s*(?:\*\*|__)?Feat\s*:/im.test(metaText);
   const contentTokens = rawTokens.filter(
@@ -597,10 +673,36 @@ function resolveVerdict(opts) {
   return opts.usedMetadataSplit ? "equivalent" : "exact";
 }
 
+const WAND_CL_SP_RE =
+  /^(\s*\*\*Aura\*\*[^\n]*?\*\*CL\*\*[^\n]*?);+\s*\*\*SP\*\*\s+([^\n]+)/im;
+const WAND_DAMAGE_SP_RE =
+  /^(\s*\*\*[^\n]*?)\s*\*\*Spell Points\*\*\s+([^\n]+)/im;
+const WAND_DESC_RE = /^(\s*\*\*Description\*\*)/im;
+
+function normalizeWandStatblockSp(raw) {
+  const text = String(raw ?? "");
+  if (!/\*\*Aura\*\*/i.test(text) || !WAND_DESC_RE.test(text)) return text;
+  const clMatch = text.match(WAND_CL_SP_RE);
+  if (clMatch) {
+    return text
+      .replace(WAND_CL_SP_RE, "$1")
+      .replace(WAND_DESC_RE, `**Spell Points** ${clMatch[2].trim()}\n$1`);
+  }
+  const dmgMatch = text.match(WAND_DAMAGE_SP_RE);
+  if (dmgMatch) {
+    return text
+      .replace(WAND_DAMAGE_SP_RE, "$1")
+      .replace(WAND_DESC_RE, `**Spell Points** ${dmgMatch[2].trim()}\n$1`);
+  }
+  return text;
+}
+
 function evaluateAgainstSlice(opts) {
-  const { block, sliceText, mode, fm, fmTokens, leaks } = opts;
+  const { block, mode, fm, fmTokens, leaks } = opts;
+  const blockText = normalizeWandStatblockSp(block.text);
+  const sliceText = normalizeWandStatblockSp(opts.sliceText);
   const { proseText, metaText, usedMetadataSplit } = splitSourceMetadata(
-    block.text,
+    blockText,
     sliceText,
     fm,
   );
@@ -666,9 +768,17 @@ const VERDICT_RANK = {
   missing: 0,
 };
 
+function candidateScore(c) {
+  const r = c.recall ?? 0;
+  const p = c.precision ?? r;
+  return r + p > 0 ? (2 * r * p) / (r + p) : 0;
+}
+
 function compareCandidates(a, b) {
   const rankDiff = VERDICT_RANK[b.verdict] - VERDICT_RANK[a.verdict];
   if (rankDiff !== 0) return rankDiff;
+  const scoreDiff = candidateScore(b) - candidateScore(a);
+  if (Math.abs(scoreDiff) > 1e-9) return scoreDiff;
   if (b.recall !== a.recall) return b.recall - a.recall;
   return (b.precision ?? 0) - (a.precision ?? 0);
 }
@@ -708,29 +818,8 @@ function stripModuleLines(lines) {
   return out;
 }
 
-function stripSideBoxEntries(entries) {
-  const out = [];
-  let inBox = false;
-  for (const { line, num } of entries) {
-    if (/^\s*\[\[div\b[^\]]*(?:noselect|float:\s*right)/i.test(line)) {
-      inBox = true;
-      continue;
-    }
-    if (!inBox) {
-      out.push({ line, num });
-      continue;
-    }
-    const closeIdx = line.search(/\[\[\/div\]\]/i);
-    if (closeIdx < 0) continue;
-    inBox = false;
-    const tail = line.slice(closeIdx + 8);
-    if (tail.trim()) out.push({ line: tail, num });
-  }
-  return out;
-}
-
 function stripWikidotChrome(lines) {
-  const kept = stripSideBoxEntries(stripModuleLines(lines)).filter(
+  const kept = stripModuleLines(lines).filter(
     ({ line }) =>
       !/^\s*\[\[include\b/i.test(line) && !CHROME_NOISE_RE.test(line),
   );
@@ -783,12 +872,21 @@ function buildPageBlock(
 }
 
 function isPageRootItem(page, item) {
-  if (!PAGE_ROOT_KINDS.has(item.kind)) return false;
+  if (item.id === page.slug) return true;
+  const sec = String(item.section ?? "")
+    .trim()
+    .toLowerCase();
+  if (ROOT_SECTIONS.has(sec)) return true;
+  if (!PAGE_ROOT_KINDS.has(item.kind) && item.kind !== "rule") return false;
   const pageKeys = new Set([
     ...titleKeys(page.title ?? ""),
     ...titleKeys(page.slug ?? ""),
   ]);
-  return titleKeys(item.name ?? item.id).some((k) => pageKeys.has(k));
+  const rawName = String(item.name ?? item.id)
+    .replace(/\s+(?:Core Rules|Rules|Overview)$/i, "")
+    .trim();
+  const keys = new Set([...itemNameKeys(item), ...titleKeys(rawName)]);
+  return [...keys].some((k) => pageKeys.has(k));
 }
 
 function withoutMergedWikiHeaders(lines) {
@@ -900,27 +998,34 @@ function expandBlock(
   return out;
 }
 
+function itemPageTitleKeys(page, item) {
+  return [
+    ...new Set([
+      ...titleKeys(item.name || item.id),
+      ...titleKeys(page.title || ""),
+      ...titleKeys(page.slug || ""),
+    ]),
+  ];
+}
+
 function collectPageBlocks(
   parsedSource,
   page,
   item,
   isSingleItemPage,
   isSharedFile,
+  rawBlockCount = 0,
 ) {
   if (!parsedSource?.lines) return [];
   const out = [];
-  const keys = titleKeys(item.name ?? item.id);
-  if (isSingleItemPage && !isSharedFile) {
+  const keys = itemPageTitleKeys(page, item);
+  if (isSingleItemPage && (!isSharedFile || rawBlockCount === 0)) {
     const full = buildPageBlock(parsedSource.lines, keys, false);
     if (full) out.push(full);
   }
   if (isPageRootItem(page, item)) {
-    const preamble = buildPageBlock(
-      parsedSource.lines,
-      keys,
-      true,
-      siblingItemKeySet(page, item),
-    );
+    const siblings = siblingItemKeySet(page, item);
+    const preamble = buildPageBlock(parsedSource.lines, keys, true, siblings);
     if (preamble) out.push(preamble);
   }
   return out;
@@ -948,6 +1053,7 @@ function blockVariants(opts) {
       item,
       opts.isSingleItemPage,
       opts.isSharedFile,
+      blocks.length,
     ),
   );
   return out;
@@ -955,11 +1061,11 @@ function blockVariants(opts) {
 
 // ─── Structured match & candidate evaluation ──────────────────────────────────
 
-function makeStructuredResult(block) {
+function makeStructuredResult(block, mode = "structured") {
   const tokens = tokenizeRules(block.text);
   return {
     verdict: "equivalent",
-    mode: "structured",
+    mode,
     sourceLine: block.line ?? null,
     sourceHash: shortSha256(tokens.join(" ")),
     sourceWords: tokens.length,
@@ -1126,15 +1232,72 @@ function evaluateSharedSections(block, sections, parsedEntry, leaks) {
   return best;
 }
 
+const WILD_MAGIC_INTRO_RE =
+  /^\s*Roll\s+\*\*1d100\*\*\s+on\s+the\s+table\s+below\s+when\s+a\s+wild\s+magic\s+event\s+is\s+triggered\s+by\s+[^\n]+\.\s*(?:See\s+\[Wild Magic\]\([^)]+\)\s+for\s+complete\s+wild\s+magic\s+rules\.)?\s*(?:\r?\n+#{1,6}\s+Wild Magic Table\s*)?$/im;
+const SOURCE_HAS_1D100_RE =
+  /\bRoll\s+\*?\*?1d100\*?\*?\s+on\s+the\s+table\s+below\b/i;
+
+function stripWildMagicBoilerplate(sliceText, block, item) {
+  const isWmt =
+    block.title === "wild magic table" ||
+    String(item.id ?? "").endsWith("wild-magic-table");
+  if (!isWmt || SOURCE_HAS_1D100_RE.test(block.text)) return sliceText;
+  return sliceText.replace(WILD_MAGIC_INTRO_RE, "").trim();
+}
+
+function evaluateSharedRootWithDescription(
+  block,
+  parsedEntry,
+  item,
+  page,
+  leaks,
+) {
+  const desc = parsedEntry.frontmatter?.description;
+  if (!desc || !isPageRootItem(page, item)) return null;
+  const bodyIntro = parsedEntry.body.split(/^#{1,6}\s/m)[0].trim();
+  const candidates = [
+    evaluateAgainstSlice({
+      block,
+      sliceText: desc,
+      mode: "standalone",
+      fm: parsedEntry.frontmatter,
+      fmTokens: parsedEntry.frontmatterTokens,
+      leaks,
+    }),
+  ];
+  const blockTokens = tokenizeRules(block.text);
+  for (const joined of [
+    [desc, parsedEntry.body],
+    [bodyIntro, desc],
+  ]) {
+    const text = joined.filter(Boolean).join("\n");
+    if (!text) continue;
+    const win = extractBestWindow(blockTokens, tokenizeRules(text));
+    candidates.push(
+      evaluateAgainstSlice({
+        block,
+        sliceText: win.join(" "),
+        mode: "shared-window",
+        fm: parsedEntry.frontmatter,
+        fmTokens: parsedEntry.frontmatterTokens,
+        leaks,
+      }),
+    );
+  }
+  candidates.sort(compareCandidates);
+  return candidates[0];
+}
+
 function evaluateBlock(block, parsedEntry, item, page, isSharedFile, leaks) {
   if (!isSharedFile) {
+    const stripped = stripWildMagicBoilerplate(
+      stripLeadingTitle(parsedEntry.body, item, parsedEntry.frontmatter),
+      block,
+      item,
+    );
     return evaluateAgainstSlice({
       block,
-      sliceText: stripLeadingTitle(
-        parsedEntry.body,
-        item,
-        parsedEntry.frontmatter,
-      ),
+      sliceText: stripped,
       mode: "standalone",
       fm: parsedEntry.frontmatter,
       fmTokens: parsedEntry.frontmatterTokens,
@@ -1145,12 +1308,19 @@ function evaluateBlock(block, parsedEntry, item, page, isSharedFile, leaks) {
   if (sections.length > 0) {
     return evaluateSharedSections(block, sections, parsedEntry, leaks);
   }
+  const descCandidate = evaluateSharedRootWithDescription(
+    block,
+    parsedEntry,
+    item,
+    page,
+    leaks,
+  );
   const windowTokens = extractBestWindow(
     tokenizeRules(block.text),
     parsedEntry.getBodyTokens(),
     parsedEntry.getGramIndex4(),
   );
-  return evaluateAgainstSlice({
+  const winCandidate = evaluateAgainstSlice({
     block,
     sliceText: windowTokens.join(" "),
     mode: "shared-window",
@@ -1158,6 +1328,10 @@ function evaluateBlock(block, parsedEntry, item, page, isSharedFile, leaks) {
     fmTokens: parsedEntry.frontmatterTokens,
     leaks,
   });
+  if (descCandidate && compareCandidates(descCandidate, winCandidate) < 0) {
+    return descCandidate;
+  }
+  return winCandidate;
 }
 
 function makeEmptyResult(verdict, sourceLine = null) {
@@ -1279,6 +1453,210 @@ function evaluateBestCandidate({
   return candidates[0];
 }
 
+const MECHANICS_IN_SUMMARY_RE =
+  /\b\d+d\d+\b|\b(?:at \d+(?:st|nd|rd|th) level|dc \d+|spell points?|saving throw)\b/i;
+const REC_TRADITION_SPLIT_RE = /\*\*Recommended Casting Tradition:\*\*/i;
+
+function splitSummaryAndRecTradition(body) {
+  const idx = body.search(REC_TRADITION_SPLIT_RE);
+  if (idx < 0) return { intro: body, recTradition: null };
+  return {
+    intro: body.slice(0, idx).trim(),
+    recTradition: body.slice(idx).trim(),
+  };
+}
+
+const NEEDS_CLASS_CATEGORIES = new Set([
+  "archetype",
+  "prestige-class",
+  "class-subpage",
+  "class-options",
+]);
+const STRUCTURED_BLOCK_SYNTAX_RE = /^#{1,6}\s|^\s*[-*+]\s|^\s*\|/m;
+
+function hasValidSummaryMeta(parsedEntry, page) {
+  if (parsedEntry.leaks.length > 0) return false;
+  const fm = parsedEntry.frontmatter;
+  if (!fm?.name) return false;
+  return !NEEDS_CLASS_CATEGORIES.has(page.category) || Boolean(fm.className);
+}
+
+function isPlainIntroText(intro) {
+  if (!intro) return false;
+  if (STRUCTURED_BLOCK_SYNTAX_RE.test(intro)) return false;
+  if (/\*\*[^*\n]+:\*\*/.test(intro)) return false;
+  if (MECHANICS_IN_SUMMARY_RE.test(intro)) return false;
+  const sentences = intro.split(/(?<=[.!?])\s+(?=[A-Z*[])/);
+  return sentences.length <= 3 && tokenizeRules(intro).length <= 75;
+}
+
+function isPureEditorialSummary(parsedEntry, item, page, allowRecTrad = false) {
+  if (!hasValidSummaryMeta(parsedEntry, page)) return null;
+  const rawBody = stripLeadingTitle(
+    parsedEntry.body,
+    item,
+    parsedEntry.frontmatter,
+  ).trim();
+  const { intro, recTradition } = allowRecTrad
+    ? splitSummaryAndRecTradition(rawBody)
+    : { intro: rawBody, recTradition: null };
+  return isPlainIntroText(intro) ? { intro, recTradition } : null;
+}
+
+function firstEntryAnchorTitle(body) {
+  const first = String(body ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*>\s?/, "").trim())
+    .find(Boolean);
+  if (!first) return null;
+  const heading = first.match(MD_HEADING_RE)?.[2];
+  if (heading) return heading.trim();
+  const bold = first.match(/^\*{2}([^*:\n]+):?\*{2}:?/);
+  return bold ? bold[1].replace(/\s*\([^)]*\)\s*$/, "").trim() : null;
+}
+
+function tryLeadingAnchorRoot({
+  parsedSource,
+  parsedEntry,
+  item,
+  page,
+  isSharedFile,
+  hasSiblingFiles,
+}) {
+  const firstTitle = firstEntryAnchorTitle(parsedEntry.body);
+  if (!firstTitle) return null;
+  const titleBlocks = findSourceBlocks(parsedSource, {
+    id: item.id,
+    name: firstTitle,
+  });
+  if (titleBlocks.length === 0) return null;
+  const variants = blockVariants({
+    blocks: titleBlocks,
+    parsedSource,
+    page,
+    item,
+    hasSiblingFiles,
+    isSingleItemPage: false,
+    isSharedFile,
+  });
+  if (variants.length === 0) return null;
+  return evaluateBestCandidate({
+    blocks: variants,
+    parsedEntry,
+    item,
+    page,
+    isSharedFile,
+  });
+}
+
+function buildPostDividerBlock(lines, startLine, endLine, title) {
+  const slice = lines.slice(startLine, endLine);
+  const hrIdx = slice.findIndex((line) => /^\s*-{4,}\s*$/.test(line));
+  if (hrIdx < 0) return null;
+  const afterHr = slice.slice(hrIdx + 1).join("\n");
+  const words = normalizeText(afterHr);
+  return words
+    ? { line: startLine + hrIdx + 2, text: afterHr, words, title }
+    : null;
+}
+
+function extractPostDividerBlock(parsedSource, anchorIdx) {
+  if (!parsedSource?.anchors || !parsedSource?.lines) return null;
+  const { anchors, lines } = parsedSource;
+  const anchor = anchors[anchorIdx];
+  if (!anchor) return null;
+  const nextLine = anchors[anchorIdx + 1]?.line;
+  return buildPostDividerBlock(
+    lines,
+    anchor.line,
+    nextLine ?? lines.length,
+    anchor.title || "",
+  );
+}
+
+function tryPostDividerRoot({
+  parsedSource,
+  parsedEntry,
+  item,
+  page,
+  isSharedFile,
+}) {
+  const blocks = [0, 1]
+    .map((idx) => extractPostDividerBlock(parsedSource, idx))
+    .filter(Boolean);
+  if (blocks.length === 0) return null;
+  return evaluateBestCandidate({
+    blocks,
+    parsedEntry,
+    item,
+    page,
+    isSharedFile,
+  });
+}
+
+function evaluatePrereqRoot(parsedSource, parsedEntry, page) {
+  const prereqBlocks = findSourceBlocks(parsedSource, {
+    id: "prerequisites",
+    name: "Prerequisites",
+  });
+  if (prereqBlocks.length === 0) return null;
+  const sections = findMatchingMdSections(
+    parsedEntry,
+    { id: "prerequisites", name: "Prerequisites" },
+    prereqBlocks[0],
+    page,
+  );
+  if (sections.length === 0) return null;
+  return evaluateSharedSections(
+    prereqBlocks[0],
+    sections,
+    parsedEntry,
+    parsedEntry.leaks,
+  );
+}
+
+function evaluateRecTraditionRoot(parsedSource, parsedEntry, recTradition) {
+  const blocks = findSourceBlocks(parsedSource, {
+    id: "recommended-casting-tradition",
+    name: "Recommended Casting Tradition",
+  });
+  if (blocks.length === 0) return null;
+  return evaluateAgainstSlice({
+    block: blocks[0],
+    sliceText: recTradition,
+    mode: "page-root",
+    fm: parsedEntry.frontmatter,
+    fmTokens: parsedEntry.frontmatterTokens,
+    leaks: parsedEntry.leaks,
+  });
+}
+
+function tryEmptyPreambleRoot(opts) {
+  const { rawBlocks, parsedSource, parsedEntry, item, page } = opts;
+  if (rawBlocks.length > 0 || !isPageRootItem(page, item)) return null;
+  const prereqResult = evaluatePrereqRoot(parsedSource, parsedEntry, page);
+  if (prereqResult) return prereqResult;
+
+  const summary = isPureEditorialSummary(parsedEntry, item, page, true);
+  if (summary) {
+    if (summary.recTradition) {
+      const recRes = evaluateRecTraditionRoot(
+        parsedSource,
+        parsedEntry,
+        summary.recTradition,
+      );
+      if (recRes) return recRes;
+    } else {
+      return makeStructuredResult(
+        { line: 1, text: summary.intro },
+        "page-root",
+      );
+    }
+  }
+
+  return tryLeadingAnchorRoot(opts) ?? tryPostDividerRoot(opts);
+}
+
 /**
  * Validate a single inventory item against its Wikidot archive page and repo file.
  */
@@ -1313,6 +1691,16 @@ export function validateInventoryItem(opts) {
     isSharedFile,
   });
   if (blocks.length === 0) {
+    const rootFallback = tryEmptyPreambleRoot({
+      rawBlocks,
+      parsedSource,
+      parsedEntry,
+      item,
+      page,
+      isSharedFile,
+      hasSiblingFiles: Boolean(opts.hasSiblingFiles),
+    });
+    if (rootFallback) return compactRecord(base, rootFallback);
     return compactRecord(
       base,
       makeEmptyResult("unlocated", rawBlocks[0]?.line ?? null),

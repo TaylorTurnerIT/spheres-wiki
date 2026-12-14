@@ -1,120 +1,117 @@
 # Original Wikidot Self-Conflicts Report
 
-This report lists all **268** rule-altering `mismatch` self-conflicts across **105** page pairs in `docs/entry-validation-proof.jsonl`.
+This report lists all **235** rule-altering `mismatch` self-conflicts across **102** page pairs in `docs/entry-validation-proof.jsonl`.
 
 In each entry below, the mismatching Wikidot archive page (`page`) conflicts with another Wikidot archive page (`exactOnPage`) whose text matches our validated repository Markdown (`exact` or `equivalent`). Page pairs are sorted by conflict count descending.
 
-> **Note on `minor-drift`:** An additional **181** `minor-drift` entries across **69** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
+> **Note on `minor-drift`:** An additional **158** `minor-drift` entries across **67** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
 
 ## Page Pair Summary
 
 | # | Mismatching Page | Canonical Page | Conflicts | Number Diffs | Negation Diffs | Sample Entries |
 |---:|---|---|---:|---:|---:|---|
 | 1 | [`advanced-talents`](#advanced-talents-vs-weather-11) | `weather` | 11 | 6 | 0 | `boiling-lord`, `cold-lord`, `dehydration-pulse`, … |
-| 2 | [`advanced-talents`](#advanced-talents-vs-creation-9) | `creation` | 9 | 3 | 2 | `create-materials`, `dissolution`, `fabricate`, … |
-| 3 | [`advanced-talents`](#advanced-talents-vs-destruction-8) | `destruction` | 8 | 4 | 2 | `calamity`, `crystal-cocoon`, `disintegrate`, … |
-| 4 | [`advanced-talents`](#advanced-talents-vs-divination-8) | `divination` | 8 | 5 | 3 | `alternate-divinations-advanced`, `discern-location`, `divine-knowledge`, … |
-| 5 | [`sphere-focused-feats`](#sphere-focused-feats-vs-creation-8) | `creation` | 8 | 4 | 4 | `before-creation-comes-destruction`, `creation-mastery`, `master-of-remaking`, … |
-| 6 | [`advanced-talents`](#advanced-talents-vs-alteration-7) | `alteration` | 7 | 2 | 3 | `diffuse-swarm`, `fusion`, `homogenize`, … |
-| 7 | [`sphere-focused-feats`](#sphere-focused-feats-vs-combat-feats-7) | `combat-feats` | 7 | 1 | 3 | `precision-bombardment`, `deadly-targeting`, `improved-energy-leap`, … |
-| 8 | [`sphere-focused-feats`](#sphere-focused-feats-vs-death-7) | `death` | 7 | 3 | 1 | `crimson-theurgy`, `anemic-wounds`, `channeled-detonation`, … |
-| 9 | [`advanced-talents`](#advanced-talents-vs-conjuration-6) | `conjuration` | 6 | 4 | 1 | `diagram`, `greater-altered-size`, `mass-summon`, … |
-| 10 | [`advanced-talents`](#advanced-talents-vs-illusion-6) | `illusion` | 6 | 4 | 2 | `deceive-dweomer`, `distant-deception`, `expand-illusion`, … |
-| 11 | [`advanced-talents`](#advanced-talents-vs-nature-2-6) | `nature-2` | 6 | 4 | 2 | `eternal-steel`, `materials-of-legend`, `phoenix-resurgence`, … |
-| 12 | [`advanced-talents`](#advanced-talents-vs-telekinesis-6) | `telekinesis` | 6 | 1 | 1 | `affix`, `choking-grasp`, `disperse-force`, … |
-| 13 | [`sphere-focused-feats`](#sphere-focused-feats-vs-destruction-6) | `destruction` | 6 | 3 | 2 | `energy-snake`, `fan-the-flame`, `focused-blast-type-group`, … |
-| 14 | [`sphere-focused-feats`](#sphere-focused-feats-vs-life-6) | `life` | 6 | 3 | 1 | `crescendo`, `extended-resuscitate`, `fount-of-mercy`, … |
-| 15 | [`sphere-focused-feats`](#sphere-focused-feats-vs-nature-2-6) | `nature-2` | 6 | 3 | 0 | `coastal-infusion`, `fertilize-nature`, `formulae-geomancing`, … |
-| 16 | [`advanced-talents`](#advanced-talents-vs-death-5) | `death` | 5 | 3 | 2 | `corpse-forge`, `create-haunt`, `permanent-undead`, … |
-| 17 | [`advanced-talents`](#advanced-talents-vs-enhancement-5) | `enhancement` | 5 | 3 | 2 | `antimagic-aegis`, `ascetic-control`, `bestow-life`, … |
-| 18 | [`advanced-talents`](#advanced-talents-vs-fate-5) | `fate` | 5 | 0 | 0 | `compel-possessor`, `consecrated-ground`, `execration`, … |
-| 19 | [`advanced-talents`](#advanced-talents-vs-mind-5) | `mind` | 5 | 2 | 2 | `deadly-vision`, `greater-communication`, `insanity`, … |
-| 20 | [`necrosis-feats`](#necrosis-feats-vs-death-5) | `death` | 5 | 5 | 0 | `cold-heart`, `deadened-flesh`, `hemomancy`, … |
-| 21 | [`sphere-focused-feats`](#sphere-focused-feats-vs-enhancement-5) | `enhancement` | 5 | 3 | 1 | `complex-animations`, `enchanted-animation`, `mounted-magician`, … |
-| 22 | [`advanced-talents`](#advanced-talents-vs-dark-4) | `dark` | 4 | 1 | 1 | `lightless-penumbra`, `midnight`, `pitch-black`, … |
-| 23 | [`advanced-talents`](#advanced-talents-vs-light-4) | `light` | 4 | 1 | 1 | `daylight`, `prismatic-radiance`, `radiation`, … |
-| 24 | [`sphere-focused-feats`](#sphere-focused-feats-vs-alteration-4) | `alteration` | 4 | 2 | 1 | `cursed-form`, `favored-form`, `shifting-disguise`, … |
-| 25 | [`sphere-focused-feats`](#sphere-focused-feats-vs-general-feats-4) | `general-feats` | 4 | 3 | 2 | `transformation-hybrid`, `transformation-improved`, `transformation`, … |
-| 26 | [`combat-feats`](#combat-feats-vs-destruction-3) | `destruction` | 3 | 1 | 2 | `energy-snake`, `improved-chain-blast`, `perpetual-sphere` |
-| 27 | [`dual-sphere-feats`](#dual-sphere-feats-vs-alteration-3) | `alteration` | 3 | 1 | 1 | `deep-cover`, `spirit-form`, `wound-manipulator` |
-| 28 | [`dual-sphere-feats`](#dual-sphere-feats-vs-creation-3) | `creation` | 3 | 1 | 0 | `enhanced-creation`, `forceful-creation`, `surreinforcement` |
-| 29 | [`protokinesis-feats`](#protokinesis-feats-vs-telekinesis-3) | `telekinesis` | 3 | 2 | 2 | `force-shield`, `kinetic-drift`, `telekinetic-exoskeleton` |
-| 30 | [`sphere-focused-feats`](#sphere-focused-feats-vs-blood-3) | `blood` | 3 | 2 | 0 | `blood-potion`, `construct-armor`, `reservoir` |
-| 31 | [`sphere-focused-feats`](#sphere-focused-feats-vs-light-3) | `light` | 3 | 2 | 1 | `defiant-radiance`, `lightshow`, `searing-brilliance` |
-| 32 | [`technomancy`](#technomancy-vs-casting-traditions-3) | `casting-traditions` | 3 | 2 | 2 | `incompatible-energies`, `machine-gremlin`, `volatile-sprites` |
-| 33 | [`advanced-talents`](#advanced-talents-vs-life-2) | `life` | 2 | 1 | 0 | `hypervitalize`, `resurrection-greater` |
-| 34 | [`advanced-talents`](#advanced-talents-vs-protection-2) | `protection` | 2 | 1 | 0 | `adaptation`, `complex-glyph` |
-| 35 | [`advanced-talents`](#advanced-talents-vs-time-2) | `time` | 2 | 2 | 1 | `improved-eject`, `past-sight` |
-| 36 | [`advanced-talents`](#advanced-talents-vs-war-2) | `war` | 2 | 0 | 0 | `carry-the-flag`, `commander` |
-| 37 | [`advanced-talents`](#advanced-talents-vs-warp-2) | `warp` | 2 | 1 | 1 | `dimensional-lock`, `portal` |
-| 38 | [`companion-feats`](#companion-feats-vs-conjuration-2) | `conjuration` | 2 | 1 | 0 | `armory`, `hungry` |
-| 39 | [`dual-sphere-feats`](#dual-sphere-feats-vs-conjuration-2) | `conjuration` | 2 | 0 | 0 | `exceptional-ally`, `invisible-friend` |
-| 40 | [`dual-sphere-feats`](#dual-sphere-feats-vs-death-2) | `death` | 2 | 1 | 0 | `sylvan-necromancy`, `vudu` |
-| 41 | [`dual-sphere-feats`](#dual-sphere-feats-vs-destruction-2) | `destruction` | 2 | 2 | 2 | `illusionary-blast`, `primal-blast` |
-| 42 | [`dual-sphere-feats`](#dual-sphere-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 1 | `natures-enhancement`, `tribal-mark` |
-| 43 | [`dual-sphere-feats`](#dual-sphere-feats-vs-illusion-2) | `illusion` | 2 | 2 | 0 | `implausible-deniability`, `superpositioned` |
-| 44 | [`dual-sphere-feats`](#dual-sphere-feats-vs-life-2) | `life` | 2 | 0 | 0 | `benevolence`, `vampiric-disruption` |
-| 45 | [`mageknight`](#mageknight-vs-combat-feats-2) | `combat-feats` | 2 | 1 | 1 | `mystic-assault`, `mystic-assault-improved` |
-| 46 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
-| 47 | [`rituals`](#rituals-vs-ritual-feats-2) | `ritual-feats` | 2 | 1 | 0 | `ritual-master`, `spell-dabbler` |
-| 48 | [`soul-weaver`](#soul-weaver-vs-channeling-feats-2) | `channeling-feats` | 2 | 1 | 1 | `channel-destruction`, `channel-life` |
-| 49 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
-| 50 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
-| 51 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
-| 52 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
-| 53 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
-| 54 | [`admixture-feats`](#admixture-feats-vs-destruction-1) | `destruction` | 1 | 0 | 0 | `generative-admixture` |
-| 55 | [`advanced-talents`](#advanced-talents-vs-blood-1) | `blood` | 1 | 0 | 0 | `puppet-master` |
-| 56 | [`alteration`](#alteration-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `transformation` |
-| 57 | [`armorist`](#armorist-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 58 | [`boxing`](#boxing-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
-| 59 | [`brute`](#brute-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
-| 60 | [`champion-feats`](#champion-feats-vs-warp-1) | `warp` | 1 | 0 | 1 | `dimensional-athlete` |
-| 61 | [`channeling-feats`](#channeling-feats-vs-death-1) | `death` | 1 | 1 | 0 | `channeled-detonation` |
-| 62 | [`combat-feats`](#combat-feats-vs-illusion-1) | `illusion` | 1 | 0 | 1 | `weird-assault` |
-| 63 | [`companion-feats`](#companion-feats-vs-alteration-1) | `alteration` | 1 | 1 | 0 | `web-mastery` |
-| 64 | [`conjuration`](#conjuration-vs-hedgewitch-1) | `hedgewitch` | 1 | 1 | 1 | `hedgewitch-familiar` |
-| 65 | [`daredevil`](#daredevil-vs-body-control-1) | `body-control` | 1 | 1 | 0 | `push-through` |
-| 66 | [`dual-sphere-feats`](#dual-sphere-feats-vs-fate-1) | `fate` | 1 | 1 | 0 | `sanctified-vigilance` |
-| 67 | [`dual-sphere-feats`](#dual-sphere-feats-vs-light-1) | `light` | 1 | 1 | 0 | `beam-propulsion` |
-| 68 | [`dual-sphere-feats`](#dual-sphere-feats-vs-nature-2-1) | `nature-2` | 1 | 0 | 0 | `luminous-flame` |
-| 69 | [`elementalist`](#elementalist-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 70 | [`eliciter`](#eliciter-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 71 | [`eliciter`](#eliciter-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 1 | 0 | `dynopathy` |
-| 72 | [`equipment`](#equipment-vs-weather-1) | `weather` | 1 | 1 | 1 | `lightning-rod` |
-| 73 | [`fate`](#fate-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `heroic-companion` |
-| 74 | [`fey-adept`](#fey-adept-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 75 | [`fey-adept`](#fey-adept-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 0 | 0 | `shrouding-aegis` |
-| 76 | [`general-feats`](#general-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 1 | 0 | `inspired-learning-improved` |
-| 77 | [`general-feats`](#general-feats-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `oneiric-assault` |
-| 78 | [`hedgewitch`](#hedgewitch-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 79 | [`mageknight`](#mageknight-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 80 | [`magical-items`](#magical-items-vs-casting-traditions-1) | `casting-traditions` | 1 | 1 | 1 | `area-bound` |
-| 81 | [`magical-items`](#magical-items-vs-item-creation-feats-1) | `item-creation-feats` | 1 | 1 | 0 | `capture-spell` |
-| 82 | [`marvelous-items-2`](#marvelous-items-2-vs-compounds-1) | `compounds` | 1 | 1 | 1 | `seed-of-life` |
-| 83 | [`nature-2`](#nature-2-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `mage-of-spore-and-fungus` |
-| 84 | [`old-divination`](#old-divination-vs-divination-1) | `divination` | 1 | 0 | 0 | `logos` |
-| 85 | [`open-hand`](#open-hand-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
-| 86 | [`shifter`](#shifter-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 87 | [`sphere-focused-feats`](#sphere-focused-feats-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `mind-over-manners` |
-| 88 | [`sphere-focused-feats`](#sphere-focused-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 0 | 0 | `wild-casting` |
-| 89 | [`sphere-focused-feats`](#sphere-focused-feats-vs-illusion-1) | `illusion` | 1 | 1 | 0 | `tactile-illusion` |
-| 90 | [`sphere-focused-feats`](#sphere-focused-feats-vs-mind-1) | `mind` | 1 | 0 | 0 | `backdoor-control` |
-| 91 | [`sphere-focused-feats`](#sphere-focused-feats-vs-telekinesis-1) | `telekinesis` | 1 | 0 | 0 | `skillful-force` |
-| 92 | [`squadron-feats`](#squadron-feats-vs-war-1) | `war` | 1 | 0 | 1 | `squad-triangulation` |
-| 93 | [`symbiat`](#symbiat-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 94 | [`symbiat`](#symbiat-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 1 | 0 | `psionic-vitality` |
-| 95 | [`teamwork-feats`](#teamwork-feats-vs-dark-1) | `dark` | 1 | 1 | 0 | `twilight-adept` |
-| 96 | [`teamwork-feats`](#teamwork-feats-vs-death-1) | `death` | 1 | 0 | 1 | `cooperative-reanimate` |
-| 97 | [`teamwork-feats`](#teamwork-feats-vs-weather-1) | `weather` | 1 | 1 | 0 | `cumulative-nimbus` |
-| 98 | [`techniques`](#techniques-vs-combat-feats-1) | `combat-feats` | 1 | 0 | 0 | `technique-crafting` |
-| 99 | [`technomancy`](#technomancy-vs-casting-traditions-2-1) | `casting-traditions-2` | 1 | 0 | 0 | `qlippoth-psionics` |
-| 100 | [`thaumaturge`](#thaumaturge-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 101 | [`thaumaturge`](#thaumaturge-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 1 | 0 | `totem-of-the-deepest-curse` |
-| 102 | [`withering-witch`](#withering-witch-vs-death-1) | `death` | 1 | 1 | 1 | `hunger` |
-| 103 | [`wraith`](#wraith-vs-extra-feats-1) | `extra-feats` | 1 | 0 | 0 | `extra-wraith-haunt` |
-| 104 | [`wraith`](#wraith-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
-| 105 | [`wrestling`](#wrestling-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
+| 2 | [`sphere-focused-feats`](#sphere-focused-feats-vs-creation-8) | `creation` | 8 | 4 | 4 | `before-creation-comes-destruction`, `creation-mastery`, `master-of-remaking`, … |
+| 3 | [`advanced-talents`](#advanced-talents-vs-destruction-7) | `destruction` | 7 | 3 | 1 | `crystal-cocoon`, `disintegrate`, `energy-cloud`, … |
+| 4 | [`sphere-focused-feats`](#sphere-focused-feats-vs-combat-feats-7) | `combat-feats` | 7 | 1 | 3 | `precision-bombardment`, `deadly-targeting`, `improved-energy-leap`, … |
+| 5 | [`sphere-focused-feats`](#sphere-focused-feats-vs-death-7) | `death` | 7 | 3 | 1 | `crimson-theurgy`, `anemic-wounds`, `channeled-detonation`, … |
+| 6 | [`advanced-talents`](#advanced-talents-vs-alteration-6) | `alteration` | 6 | 2 | 3 | `diffuse-swarm`, `fusion`, `homogenize`, … |
+| 7 | [`advanced-talents`](#advanced-talents-vs-divination-6) | `divination` | 6 | 4 | 2 | `alternate-divinations-advanced`, `expansive-vision`, `greater-scrying`, … |
+| 8 | [`sphere-focused-feats`](#sphere-focused-feats-vs-destruction-6) | `destruction` | 6 | 3 | 2 | `energy-snake`, `fan-the-flame`, `focused-blast-type-group`, … |
+| 9 | [`sphere-focused-feats`](#sphere-focused-feats-vs-life-6) | `life` | 6 | 3 | 1 | `crescendo`, `extended-resuscitate`, `fount-of-mercy`, … |
+| 10 | [`sphere-focused-feats`](#sphere-focused-feats-vs-nature-2-6) | `nature-2` | 6 | 3 | 0 | `coastal-infusion`, `fertilize-nature`, `formulae-geomancing`, … |
+| 11 | [`advanced-talents`](#advanced-talents-vs-conjuration-5) | `conjuration` | 5 | 4 | 1 | `greater-altered-size`, `mass-summon`, `swarm-companion`, … |
+| 12 | [`advanced-talents`](#advanced-talents-vs-creation-5) | `creation` | 5 | 1 | 0 | `dissolution`, `material-body`, `magma-mastery`, … |
+| 13 | [`advanced-talents`](#advanced-talents-vs-illusion-5) | `illusion` | 5 | 4 | 2 | `deceive-dweomer`, `distant-deception`, `expand-illusion`, … |
+| 14 | [`advanced-talents`](#advanced-talents-vs-telekinesis-5) | `telekinesis` | 5 | 1 | 1 | `affix`, `choking-grasp`, `disperse-force`, … |
+| 15 | [`necrosis-feats`](#necrosis-feats-vs-death-5) | `death` | 5 | 5 | 0 | `cold-heart`, `deadened-flesh`, `hemomancy`, … |
+| 16 | [`advanced-talents`](#advanced-talents-vs-enhancement-4) | `enhancement` | 4 | 2 | 2 | `antimagic-aegis`, `ascetic-control`, `give-magic-life`, … |
+| 17 | [`advanced-talents`](#advanced-talents-vs-nature-2-4) | `nature-2` | 4 | 2 | 2 | `eternal-steel`, `materials-of-legend`, `phoenix-resurgence`, … |
+| 18 | [`sphere-focused-feats`](#sphere-focused-feats-vs-alteration-4) | `alteration` | 4 | 2 | 1 | `cursed-form`, `favored-form`, `shifting-disguise`, … |
+| 19 | [`sphere-focused-feats`](#sphere-focused-feats-vs-enhancement-4) | `enhancement` | 4 | 3 | 1 | `complex-animations`, `enchanted-animation`, `solid-illusions`, … |
+| 20 | [`sphere-focused-feats`](#sphere-focused-feats-vs-general-feats-4) | `general-feats` | 4 | 3 | 2 | `transformation-hybrid`, `transformation-improved`, `transformation`, … |
+| 21 | [`advanced-talents`](#advanced-talents-vs-dark-3) | `dark` | 3 | 1 | 1 | `lightless-penumbra`, `pitch-black`, `shadow-double` |
+| 22 | [`advanced-talents`](#advanced-talents-vs-death-3) | `death` | 3 | 2 | 2 | `corpse-forge`, `create-haunt`, `soul-drain` |
+| 23 | [`advanced-talents`](#advanced-talents-vs-fate-3) | `fate` | 3 | 0 | 0 | `compel-possessor`, `consecrated-ground`, `execration` |
+| 24 | [`advanced-talents`](#advanced-talents-vs-light-3) | `light` | 3 | 1 | 1 | `prismatic-radiance`, `radiation`, `star-genesis` |
+| 25 | [`combat-feats`](#combat-feats-vs-destruction-3) | `destruction` | 3 | 1 | 2 | `energy-snake`, `improved-chain-blast`, `perpetual-sphere` |
+| 26 | [`dual-sphere-feats`](#dual-sphere-feats-vs-alteration-3) | `alteration` | 3 | 1 | 1 | `deep-cover`, `spirit-form`, `wound-manipulator` |
+| 27 | [`dual-sphere-feats`](#dual-sphere-feats-vs-creation-3) | `creation` | 3 | 1 | 0 | `enhanced-creation`, `forceful-creation`, `surreinforcement` |
+| 28 | [`protokinesis-feats`](#protokinesis-feats-vs-telekinesis-3) | `telekinesis` | 3 | 2 | 2 | `force-shield`, `kinetic-drift`, `telekinetic-exoskeleton` |
+| 29 | [`sphere-focused-feats`](#sphere-focused-feats-vs-blood-3) | `blood` | 3 | 2 | 0 | `blood-potion`, `construct-armor`, `reservoir` |
+| 30 | [`sphere-focused-feats`](#sphere-focused-feats-vs-light-3) | `light` | 3 | 2 | 1 | `defiant-radiance`, `lightshow`, `searing-brilliance` |
+| 31 | [`advanced-talents`](#advanced-talents-vs-time-2) | `time` | 2 | 2 | 1 | `improved-eject`, `past-sight` |
+| 32 | [`companion-feats`](#companion-feats-vs-conjuration-2) | `conjuration` | 2 | 1 | 0 | `armory`, `hungry` |
+| 33 | [`dual-sphere-feats`](#dual-sphere-feats-vs-conjuration-2) | `conjuration` | 2 | 0 | 0 | `exceptional-ally`, `invisible-friend` |
+| 34 | [`dual-sphere-feats`](#dual-sphere-feats-vs-death-2) | `death` | 2 | 1 | 0 | `sylvan-necromancy`, `vudu` |
+| 35 | [`dual-sphere-feats`](#dual-sphere-feats-vs-destruction-2) | `destruction` | 2 | 2 | 2 | `illusionary-blast`, `primal-blast` |
+| 36 | [`dual-sphere-feats`](#dual-sphere-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 1 | `natures-enhancement`, `tribal-mark` |
+| 37 | [`dual-sphere-feats`](#dual-sphere-feats-vs-illusion-2) | `illusion` | 2 | 2 | 0 | `implausible-deniability`, `superpositioned` |
+| 38 | [`dual-sphere-feats`](#dual-sphere-feats-vs-life-2) | `life` | 2 | 0 | 0 | `benevolence`, `vampiric-disruption` |
+| 39 | [`mageknight`](#mageknight-vs-combat-feats-2) | `combat-feats` | 2 | 1 | 1 | `mystic-assault`, `mystic-assault-improved` |
+| 40 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
+| 41 | [`rituals`](#rituals-vs-ritual-feats-2) | `ritual-feats` | 2 | 1 | 0 | `ritual-master`, `spell-dabbler` |
+| 42 | [`soul-weaver`](#soul-weaver-vs-channeling-feats-2) | `channeling-feats` | 2 | 1 | 1 | `channel-destruction`, `channel-life` |
+| 43 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
+| 44 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
+| 45 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
+| 46 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
+| 47 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
+| 48 | [`technomancy`](#technomancy-vs-casting-traditions-2) | `casting-traditions` | 2 | 1 | 1 | `machine-gremlin`, `volatile-sprites` |
+| 49 | [`admixture-feats`](#admixture-feats-vs-destruction-1) | `destruction` | 1 | 0 | 0 | `generative-admixture` |
+| 50 | [`advanced-talents`](#advanced-talents-vs-blood-1) | `blood` | 1 | 0 | 0 | `puppet-master` |
+| 51 | [`advanced-talents`](#advanced-talents-vs-life-1) | `life` | 1 | 0 | 0 | `hypervitalize` |
+| 52 | [`advanced-talents`](#advanced-talents-vs-mind-1) | `mind` | 1 | 0 | 0 | `recondite-stimuli` |
+| 53 | [`advanced-talents`](#advanced-talents-vs-protection-1) | `protection` | 1 | 0 | 0 | `complex-glyph` |
+| 54 | [`advanced-talents`](#advanced-talents-vs-war-1) | `war` | 1 | 0 | 0 | `carry-the-flag` |
+| 55 | [`alteration`](#alteration-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `transformation` |
+| 56 | [`armorist`](#armorist-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 57 | [`boxing`](#boxing-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
+| 58 | [`brute`](#brute-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
+| 59 | [`champion-feats`](#champion-feats-vs-warp-1) | `warp` | 1 | 0 | 1 | `dimensional-athlete` |
+| 60 | [`channeling-feats`](#channeling-feats-vs-death-1) | `death` | 1 | 1 | 0 | `channeled-detonation` |
+| 61 | [`combat-feats`](#combat-feats-vs-illusion-1) | `illusion` | 1 | 0 | 1 | `weird-assault` |
+| 62 | [`companion-feats`](#companion-feats-vs-alteration-1) | `alteration` | 1 | 1 | 0 | `web-mastery` |
+| 63 | [`conjuration`](#conjuration-vs-hedgewitch-1) | `hedgewitch` | 1 | 1 | 1 | `hedgewitch-familiar` |
+| 64 | [`dual-sphere-feats`](#dual-sphere-feats-vs-fate-1) | `fate` | 1 | 1 | 0 | `sanctified-vigilance` |
+| 65 | [`dual-sphere-feats`](#dual-sphere-feats-vs-light-1) | `light` | 1 | 1 | 0 | `beam-propulsion` |
+| 66 | [`dual-sphere-feats`](#dual-sphere-feats-vs-nature-2-1) | `nature-2` | 1 | 0 | 0 | `luminous-flame` |
+| 67 | [`elementalist`](#elementalist-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 68 | [`eliciter`](#eliciter-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 69 | [`eliciter`](#eliciter-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 1 | 0 | `dynopathy` |
+| 70 | [`equipment`](#equipment-vs-weather-1) | `weather` | 1 | 1 | 1 | `lightning-rod` |
+| 71 | [`fate`](#fate-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `heroic-companion` |
+| 72 | [`fey-adept`](#fey-adept-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 73 | [`fey-adept`](#fey-adept-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 0 | 0 | `shrouding-aegis` |
+| 74 | [`general-feats`](#general-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 1 | 0 | `inspired-learning-improved` |
+| 75 | [`general-feats`](#general-feats-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `oneiric-assault` |
+| 76 | [`hedgewitch`](#hedgewitch-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 77 | [`mageknight`](#mageknight-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 78 | [`magical-items`](#magical-items-vs-casting-traditions-1) | `casting-traditions` | 1 | 1 | 1 | `area-bound` |
+| 79 | [`magical-items`](#magical-items-vs-item-creation-feats-1) | `item-creation-feats` | 1 | 1 | 0 | `capture-spell` |
+| 80 | [`marvelous-items-2`](#marvelous-items-2-vs-compounds-1) | `compounds` | 1 | 1 | 1 | `seed-of-life` |
+| 81 | [`nature-2`](#nature-2-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `mage-of-spore-and-fungus` |
+| 82 | [`open-hand`](#open-hand-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
+| 83 | [`shifter`](#shifter-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 84 | [`sphere-focused-feats`](#sphere-focused-feats-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `mind-over-manners` |
+| 85 | [`sphere-focused-feats`](#sphere-focused-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 0 | 0 | `wild-casting` |
+| 86 | [`sphere-focused-feats`](#sphere-focused-feats-vs-illusion-1) | `illusion` | 1 | 1 | 0 | `tactile-illusion` |
+| 87 | [`sphere-focused-feats`](#sphere-focused-feats-vs-mind-1) | `mind` | 1 | 0 | 0 | `backdoor-control` |
+| 88 | [`sphere-focused-feats`](#sphere-focused-feats-vs-telekinesis-1) | `telekinesis` | 1 | 0 | 0 | `skillful-force` |
+| 89 | [`squadron-feats`](#squadron-feats-vs-war-1) | `war` | 1 | 0 | 1 | `squad-triangulation` |
+| 90 | [`symbiat`](#symbiat-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 91 | [`symbiat`](#symbiat-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 1 | 0 | `psionic-vitality` |
+| 92 | [`teamwork-feats`](#teamwork-feats-vs-dark-1) | `dark` | 1 | 1 | 0 | `twilight-adept` |
+| 93 | [`teamwork-feats`](#teamwork-feats-vs-death-1) | `death` | 1 | 0 | 1 | `cooperative-reanimate` |
+| 94 | [`teamwork-feats`](#teamwork-feats-vs-weather-1) | `weather` | 1 | 1 | 0 | `cumulative-nimbus` |
+| 95 | [`technomancy`](#technomancy-vs-casting-traditions-2-1) | `casting-traditions-2` | 1 | 0 | 0 | `qlippoth-psionics` |
+| 96 | [`technomancy`](#technomancy-vs-equipment-sphere-1) | `equipment-sphere` | 1 | 0 | 0 | `heavy-weapon-training` |
+| 97 | [`technomancy`](#technomancy-vs-gizmo-feats-1) | `gizmo-feats` | 1 | 0 | 0 | `hard-wired-sprite` |
+| 98 | [`thaumaturge`](#thaumaturge-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 99 | [`thaumaturge`](#thaumaturge-vs-sphere-focused-feats-1) | `sphere-focused-feats` | 1 | 1 | 0 | `totem-of-the-deepest-curse` |
+| 100 | [`wraith`](#wraith-vs-extra-feats-1) | `extra-feats` | 1 | 0 | 0 | `extra-wraith-haunt` |
+| 101 | [`wraith`](#wraith-vs-mythic-spheres-3-1) | `mythic-spheres-3` | 1 | 1 | 1 | `sphere-focus` |
+| 102 | [`wrestling`](#wrestling-vs-using-spheres-of-might-1) | `using-spheres-of-might` | 1 | 1 | 0 | `unarmed-combatants` |
 
 ## `advanced-talents` vs `weather` (11)
 
@@ -246,312 +243,6 @@ Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `we
 |---|---|
 | … **Prerequisites:** Weather sphere<br>When using control weather to create or alter wind, increase the highest severity level you may create or alter by 1.<br>In addition, when you use your control weather to affect wind, you may also turn that wind up to 90 degrees in any direction. … | … **Prerequisites:** Weather sphere, caster level 1st.<br>When using control weather to create or alter wind, increase the highest severity level you may create or alter by 1.<br>In addition, when you use your control weather to affect wind, you may also turn that wind up to 90 degrees in any direction. … |
 
-## `advanced-talents` vs `creation` (9)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `creation.txt`
-
-### Create Materials (`create-materials`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L264) vs `creation` (`creation.txt`, L392, exact)
-- **Token match:** recall `0.9561`, precision `0.7365` (114 vs 148 words)
-- **Changed numbers/dice/levels:** `+first`
-- **Changed negations:** `+unless`
-- **On mismatching page only (missing from canonical):** `forge`, `cl or higher`, `mithril`
-- **On canonical page only (missing from mismatching):** `caster level`, `if`, `possess the fabricate advanced talent you may permanently create any ...`
-
-| `advanced-talents` (L264) | `creation` (L392, exact) |
-|---|---|
-| … **Prerequisites:** Creation sphere, Forge, Lengthened Creation, 10th CL or higher.<br>You may spend 2 spell points to create raw materials.<br>This is an instantaneous effect; you create the material as self-evident normal material, and thus it cannot be dispelled and has no duration. … | … **Prerequisites:** Creation sphere (Lengthened Creation), caster level 10th.<br>You may spend 2 spell points to create raw materials.<br>This is an instantaneous effect; you create the material as self-evident normal material, and thus it cannot be dispelled and has no duration. … |
-
-### Dissolution (alter) (`dissolution`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L270) vs `creation` (`creation.txt`, L412, exact)
-- **Token match:** recall `0.9416`, precision `0.9416` (137 vs 137 words)
-- **On mismatching page only (missing from canonical):** `greater destroy`, `ft`, `point`
-- **On canonical page only (missing from mismatching):** `foot`, `to`, `points`
-
-| `advanced-talents` (L270) | `creation` (L412, exact) |
-|---|---|
-| … **Prerequisites:** Creation sphere, Greater Destroy, Potent Alteration.<br>You may spend a spell point when using destroy on a non-magical, unattended object.<br>The ability doesn’t deal damage and instead simply disintegrates as much as a 10- ft. cube of nonliving matter. … | … **Prerequisites:** Creation sphere (Potent Alteration).<br>You may spend a spell point when using Destroy on a non-magical, unattended object.<br>The ability does not deal damage and instead simply disintegrates as much as a 10-foot cube of nonliving matter. … |
-
-### Fabricate (`fabricate`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L286) vs `creation` (`creation.txt`, L430, exact)
-- **Token match:** recall `0.9231`, precision `0.9091` (65 vs 66 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `create`, `pass`
-- **On canonical page only (missing from mismatching):** `alter caster level`, `produce`, `succeed at`
-
-| `advanced-talents` (L286) | `creation` (L430, exact) |
-|---|---|
-| ++++ ##000000\|Fabricate## [Core]<br>**Prerequisites:** Creation sphere, Forge, 10th CL or higher.<br>When using your forge talent, you may spend an additional spell point to create items of great detail. You must pass the appropriate skill check to make complex items and work at a rate of 1 round per 10 cubic feet when working in this manner. You can only work with a material which you can create. | ++++ Fabricate<br>**Prerequisites:** Creation sphere (Forge (alter)), caster level 10th.<br>When using your Forge talent, you may spend an additional spell point to produce items of great detail. You must succeed at the appropriate skill check to make complex items and work at a rate of 1 round per 10 cubic feet when working in this manner. You can only work with a material which you can create. |
-
-### Fleshcraft (`fleshcraft`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L292) vs `creation` (`creation.txt`, L436, exact)
-- **Token match:** recall `0.917`, precision `0.861` (277 vs 295 words)
-- **Changed numbers/dice/levels:** `+0`, `+2`, `+5`, `+10`
-- **On mismatching page only (missing from canonical):** `expanded materials`, `cl or higher`, `although it is`
-- **On canonical page only (missing from mismatching):** `any material talent caster level`, `while you may craft from flesh hardness 0 2 hit ...`, `also`
-
-| `advanced-talents` (L292) | `creation` (L436, exact) |
-|---|---|
-| ++++ ##000000\|Fleshcraft## [Core]<br>**Prerequisites:** Creation sphere, Expanded Materials, 10th CL or higher.<br>You may create and alter flesh as you would other materials.<br>This means you can create the body of a creature, although it is not alive, and you must make a Disguise check if attempting to create a copy of a specific individual. … | ++++ Fleshcraft (material)<br>**Prerequisites:** Creation sphere (any (material) talent), caster level 10th.<br>You may create and alter flesh as you would other materials.<br>While you may craft from flesh (hardness 0, 2 hit points per inch) and bone (hardness 5, 10 hit points per inch) as you might any other material, this also means you can create the body of a creature. … |
-
-### Material Body (alter) (`material-body`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L309) vs `creation` (`creation.txt`, L497, exact)
-- **Token match:** recall `0.933`, precision `0.9076` (179 vs 184 words)
-- **Changed numbers/dice/levels:** `-20`, `+20`
-- **On mismatching page only (missing from canonical):** `expanded materials`, `cl or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `any material talent`, `alter caster level`, `caster level`
-
-| `advanced-talents` (L309) | `creation` (L497, exact) |
-|---|---|
-| … **Prerequisites:** Creation sphere, Expanded Materials, Change Material, 5th CL or higher.<br>You may spend a spell point to change a willing, touched creature’s skin into another solid material you can create as long as you maintain concentration to a maximum of 1 minute per CL.<br>You may spend an additional spell point to maintain this effect without concentration. … | … **Prerequisites:** Creation sphere (any (material) talent, Change Material (alter)), caster level 5th.<br>You may spend a spell point to change a willing, touched creature’s skin into another solid material you can create as long as you maintain concentration to a maximum of 1 minute per caster level.<br>You may spend an additional spell point to maintain this effect without concentration. … |
-
-### Magma Mastery (`magma-mastery`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L321) vs `creation` (`creation.txt`, L491, exact)
-- **Token match:** recall `0.6333`, precision `0.5938` (30 vs 32 words)
-- **On mismatching page only (missing from canonical):** `expanded materials`, `nature sphere fire package cl`, `or higher`
-- **On canonical page only (missing from mismatching):** `material caster level`, `feet`, `object lava and magma count as a harmful liquid`
-
-| `advanced-talents` (L321) | `creation` (L491, exact) |
-|---|---|
-| ++++ ##000000\|Magma Mastery##<br>**Prerequisites:** Creation sphere, Expanded Materials: Plasma Production, Nature sphere (Fire package), CL 10th or higher.<br>You may create or alter lava and magma (3 cubic ft. equals a Small creature). | ++++ Magma Mastery (material)<br>**Prerequisites:** Creation sphere (Plasma Production (material)), caster level 10th.<br>You may create or alter lava and magma (3 cubic feet equals a Small object). Lava and magma count as a harmful liquid. |
-
-### Mythical Material Maker (`mythical-material-maker`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L327) vs `creation` (`creation.txt`, L507, exact)
-- **Token match:** recall `0.9542`, precision `0.817` (131 vs 153 words)
-- **On mismatching page only (missing from canonical):** `expanded materials`, `cl or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `any material talent caster level`, `caster level`, `this can be done permanently with costly creation though the ...`
-
-| `advanced-talents` (L327) | `creation` (L507, exact) |
-|---|---|
-| ++++ ##000000\|Mythical Material Maker##<br>**Prerequisites:** Creation sphere, Expanded Materials, 15th CL or higher.<br>Add adamantine and any similarly incredibly rare material that is known to you, subject to GM discretion, to the list of materials you can create.<br>Treat your CL as 1/2 for determining both size and duration for effects involving adamantine and similar extremely rare materials. … | ++++ Mythical Material Maker (material)<br>**Prerequisites:** Creation sphere (any (material) talent), caster level 15th.<br>Add adamantine and any similarly incredibly rare material that is known to you, subject to GM discretion, to the list of materials you can create. … |
-
-### Ooze Originator (create) (`ooze-originator`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L335) vs `creation` (`creation.txt`, L515, exact)
-- **Token match:** recall `0.9298`, precision `0.9298` (171 vs 171 words)
-- **On mismatching page only (missing from canonical):** `expanded materials`, `cl`, `or higher`
-- **On canonical page only (missing from mismatching):** `material caster level`, `an`, `hit dice`
-
-| `advanced-talents` (L335) | `creation` (L515, exact) |
-|---|---|
-| … **Prerequisites:** Creation sphere, Expanded Materials: Acidic Creation, CL 5th or higher.<br>You may create and animate a self-sustaining ooze creature.<br>You must spend an additional spell point for every 4 HD of the desired ooze; you cannot create an ooze with more HD than your CL or that is larger than you can create. … | … **Prerequisites:** Creation sphere (Acidic Creation (material)), caster level 5th.<br>You may create and animate an ooze creature.<br>You must spend an additional spell point for every 4 Hit Dice of the desired ooze; you cannot create an ooze with more Hit Dice than your caster level or that is larger than you can create. … |
-
-### Permanent Change (`permanent-change`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L343) vs `creation` (`creation.txt`, L523, exact)
-- **Token match:** recall `0.9545`, precision `0.8268` (110 vs 127 words)
-- **Changed negations:** `+unless`
-- **On mismatching page only (missing from canonical):** `forge`, `cl or higher`, `mithril`
-- **On canonical page only (missing from mismatching):** `alter`, `material forge alter caster level`, `or the use of the make whole advanced life talent`
-
-| `advanced-talents` (L343) | `creation` (L523, exact) |
-|---|---|
-| … **Prerequisites:** Creation sphere, Change Material, Forge, Expanded Materials, 10th CL or higher.<br>When using your Change Material talent, you may spend an additional spell point to make the change an instantaneous effect; the change is permanent and cannot be dispelled. … | … **Prerequisites:** Creation sphere (Change Material (alter), Expanded Materials (material), Forge (alter)), caster level 10th.<br>When using your Change Material talent, you may spend an additional spell point to make the change an instantaneous effect; the change is permanent and cannot be dispelled. … |
-
-## `advanced-talents` vs `destruction` (8)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `destruction.txt`
-
-### Calamity (blast shape) (`calamity`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L582) vs `destruction` (`destruction.txt`, L547, exact)
-- **Token match:** recall `0.8636`, precision `0.4419` (44 vs 86 words)
-- **Changed numbers/dice/levels:** `-15th`, `+10th`, `+half`
-- **On mismatching page only (missing from canonical):** `shape`, `15th cl`, `higher`
-- **On canonical page only (missing from mismatching):** `shape`, `sculpt blast blast shape caster level 10th`, `destructive`
-
-| `advanced-talents` (L582) | `destruction` (L547, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, Explosive Orb, Shape Blast, 15th CL or higher.<br>When creating a destructive blast, you may spend 2 spell points to shape your blast into either a Long-range line, a Medium-range cone, or a Close-radius burst centered within range.<br>^^**Errata:** Anyone in the area of effect may make a Reflex save for half damage.^^ | … **Prerequisites:** Destruction sphere (Explosive Orb (blast shape) or Sculpt Blast (blast shape)), caster level 10th.<br>When creating a destructive blast, you may spend 2 spell points to shape your destructive blast into a vast shape.<br>If you possess Explosive Orb, you may create a close range-radius burst centered within range. … |
-
-### Crystal Cocoon (`crystal-cocoon`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L590) vs `destruction` (`destruction.txt`, L582, exact)
-- **Token match:** recall `0.9643`, precision `0.8372` (112 vs 129 words)
-- **Changed numbers/dice/levels:** `-10th`, `+10th`
-- **On mismatching page only (missing from canonical):** `cl 10th`, `higher`, `hp`
-- **On canonical page only (missing from mismatching):** `including either crystal blast`, `living crystal blast caster level 10th`, `or living crystal blast`
-
-| `advanced-talents` (L590) | `destruction` (L582, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, any two blast type talents in the crystal blast type group, CL 10th or higher.<br>When using the Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … | … **Prerequisites:** Destruction sphere (any two (blast type) talents in the crystal blast type group including either Crystal Blast or Living Crystal Blast), caster level 10th.<br>When using the Crystal Blast or Living Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … |
-
-### Disintegrate (blast type) (`disintegrate`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L596) vs `destruction` (`destruction.txt`, L608, exact)
-- **Token match:** recall `0.9444`, precision `0.951` (144 vs 143 words)
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `make`
-- **On canonical page only (missing from mismatching):** `caster level`, `attempt`, `destructive`
-
-| `advanced-talents` (L596) | `destruction` (L608, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … |
-
-### Energy Cloud (blast shape) (`energy-cloud`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L604) vs `destruction` (`destruction.txt`, L618, exact)
-- **Token match:** recall `0.8943`, precision `0.873` (123 vs 126 words)
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
-- **On canonical page only (missing from mismatching):** `caster level`, `foot`, `feet`
-
-| `advanced-talents` (L604) | `destruction` (L618, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, CL 10th or higher.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction.<br>The cloud covers a 10 ft + 5 ft per 5 CLs radius, is 10 ft + 5 ft per 5 CLs tall, and is stationary unless directed by the caster to move as a move action, which it does at a rate of 20 ft + 5 ft per 2 CLs and persists for 1 minute per CL. | … **Prerequisites:** Destruction sphere, caster level 10th.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction. … |
-
-### Extreme Range (`extreme-range`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L610) vs `destruction` (`destruction.txt`, L655, exact)
-- **Token match:** recall `0.8983`, precision `0.8833` (59 vs 60 words)
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
-- **On canonical page only (missing from mismatching):** `range`, `caster level`, `feet`
-
-| `advanced-talents` (L610) | `destruction` (L655, exact) |
-|---|---|
-| ++++ ##000000\|Extreme Range##<br>**Prerequisites:** Destruction sphere, Extended Range x2, CL 5th or higher.<br>Your destructive blast has a range of 1,000 ft + 100 ft per CL. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. | ++++ Extreme Range<br>**Prerequisites:** Destruction sphere (Extended Range [range] x2), caster level 5th.<br>Your destructive blast has a range of 1,000 feet + 100 feet per caster level. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. |
-
-### Greater Admixture (`greater-admixture`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L616) vs `destruction` (`destruction.txt`, L667, exact)
-- **Token match:** recall `0.9478`, precision `0.8258` (115 vs 132 words)
-- **Changed numbers/dice/levels:** `+two`
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cls`
-- **On canonical page only (missing from mismatching):** `caster level`, `caster levels`, `caster level`
-
-| `advanced-talents` (L616) | `destruction` (L667, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, Admixture, CL 5th or higher.<br>When using the admixture talent, you may spend an additional spell point to add a third blast type talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … | … **Prerequisites:** Destruction sphere (Admixture), caster level 5th.<br>When using the Admixture talent, you may spend an additional spell point to add a third (blast type) talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … |
-
-### Penetrating Blast (`penetrating-blast`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L632) vs `destruction` (`destruction.txt`, L715, exact)
-- **Token match:** recall `0.8095`, precision `0.5667` (42 vs 60 words)
-- **Changed negations:** `+instead`
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `caster level`, `caster level`, `become`
-
-| `advanced-talents` (L632) | `destruction` (L715, exact) |
-|---|---|
-| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>Your destructive blast ignores energy resistance equal to your CL.<br>You may spend a spell point to increase this effect to twice your CL.<br>Treat Immunity as if it were Resistance 40 for this purpose. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>Your destructive blast ignores energy resistance equal to your caster level.<br>You may spend a spell point to increase this effect to become twice your caster level.<br>If a creature has immunity to your destructive blast’s damage type, treat that immunity as if it were ‘resistance 40’ instead of ‘immunity’ and calculate as normal. |
-
-### Radiation Blast (blast type) (`radiation-blast`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L640) vs `destruction` (`destruction.txt`, L721, exact)
-- **Token match:** recall `0.9533`, precision `0.3961` (150 vs 361 words)
-- **Changed numbers/dice/levels:** `+four`, `+13`, `+1`, `+17`, `+1d4`, `+22` (+2 more)
-- **Changed negations:** `+unless`, `+only`, `+instead`
-- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `pass`
-- **On canonical page only (missing from mismatching):** `caster level`, `succeed at`, `destructive`
-
-| `advanced-talents` (L640) | `destruction` (L721, exact) |
-|---|---|
-| ++++ ##000000\|Radiation Blast (blast type)##<br>**Prerequisites:** Destruction sphere, any two blast type talents in the fire blast type group, CL 5th or higher.<br>You may spend two additional spell points to have your destructive blast do half fire and half untyped damage.<br>Any creature damaged by the attack must pass a Fortitude save with your blast’s DC or suffer the effects of low radiation. … | ++++ Radiation Blast (blast type, fire, light)<br>**Prerequisites:** Destruction sphere (any two (blast type) talents in the fire blast type group), caster level 5th.<br>You may spend two additional spell points to have your destructive blast do half fire and half untyped damage. … |
-
-## `advanced-talents` vs `divination` (8)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `divination.txt`
-
-### Alternate Divinations, Advanced (sense) (`alternate-divinations-advanced`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L673) vs `divination` (`divination.txt`, L502, exact)
-- **Token match:** recall `0.6222`, precision `0.3403` (442 vs 808 words)
-- **Changed numbers/dice/levels:** `-1st`, `-30`, `-60`, `-1`, `+1st`, `+one` (+1 more)
-- **Changed negations:** `-not`, `+only`, `+not`, `+cannot`, `+unless`
-- **On mismatching page only (missing from canonical):** `prerequisites divination sphere 1st cl or higher`, `grant`, `lifesense if you possess the life sphere`
-- **On canonical page only (missing from mismatching):** `prerequisites divination sphere caster level 1st creation material sense material ...`
-
-| `advanced-talents` (L673) | `divination` (L502, exact) |
-|---|---|
-| … **Prerequisites:** Divination sphere, 1st CL or higher.<br>Like alternate divinations, this advanced talent grants additional divinations depending upon what other spheres you know.<br>Unlike alternate divinations however, this advanced talent grant new sense abilities instead of divine abilities.<br>* Lifesense: If you possess the Life sphere, you may spend a spell point to gain the lifesense ability. … | … **Prerequisites:** Divination sphere, caster level 1st.<br>Like alternate divinations, this advanced talent grants additional divinations depending upon what other spheres you know.<br>Unlike alternate divinations, however, this advanced talent grants new sense abilities instead of divine abilities. … |
-
-### Discern Location (divine) (`discern-location`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L685) vs `divination` (`divination.txt`, L593, exact)
-- **Token match:** recall `0.9714`, precision `0.9315` (140 vs 146 words)
-- **Changed negations:** `+no`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `discern`
-- **On canonical page only (missing from mismatching):** `divine`, `range caster level`, `divine`
-
-| `advanced-talents` (L685) | `divination` (L593, exact) |
-|---|---|
-| ++++ ##000000\|Discern Location (divine)## [Core]<br>**Prerequisites:** Divination sphere, Dowsing, Greater Divine, 15th CL or higher.<br>You may spend 3 spell points to discern the location of any one creature or object.<br>To find a creature, you must have seen the creature or have some item that once belonged to it.<br>To find an object, you must have touched it at least once. … | ++++ Discern Location (divine) [utility]<br>**Prerequisites:** Divination sphere (Dowsing (divine), Greater Divine [range]), caster level 15th.<br>You may spend 3 spell points to divine the location of any one creature or object.<br>To find a creature, you must have seen the creature or have some item that once belonged to it.<br>To find an object, you must have touched it at least once. … |
-
-### Divine Knowledge (divine) (`divine-knowledge`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L713) vs `divination` (`divination.txt`, L619, exact)
-- **Token match:** recall `0.9691`, precision `0.9447` (194 vs 199 words)
-- **Changed numbers/dice/levels:** `+1 -> 1`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `delve`, `+1`
-- **On canonical page only (missing from mismatching):** `advanced divine caster level`, `divine for knowledge delving`, `1`
-
-| `advanced-talents` (L713) | `divination` (L619, exact) |
-|---|---|
-| ++++ ##000000\|Divine Knowledge (divine)## [Core]<br>**Prerequisites:** Divination sphere, Read Omens, 10th CL or higher<br>You may spend 3 spell points to delve the universe for the answer to a specific question.<br>Delving in this manner is not an exact practice, and the only answers you may receive are ‘yes’, ‘no’, ‘unclear’, or ‘unknown’.<br>You have a 50% chance +1% per CL of gaining a true answer. … | ++++ Divine Knowledge (divine) [utility]<br>**Prerequisites:** Divination sphere (Read Omens (advanced, divine)), caster level 10th.<br>You may spend 3 spell points to divine for knowledge, delving the universe for the answer to a specific question.<br>Delving in this manner is not an exact practice, and the only answers you may receive are ‘yes’, ‘no’, ‘unclear’, or ‘unknown’. … |
-
-### Expansive Vision (`expansive-vision`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L727) vs `divination` (`divination.txt`, L627, exact)
-- **Token match:** recall `0.6`, precision `0.7059` (60 vs 51 words)
-- **Changed numbers/dice/levels:** `-100`, `-10`, `400 -> two`, `+40 -> one`
-- **Changed negations:** `+instead`
-- **On mismatching page only (missing from canonical):** `widen sight`, `cl or higher`, `your`
-- **On canonical page only (missing from mismatching):** `caster level`, `a`, `or medium range to long range`
-
-| `advanced-talents` (L727) | `divination` (L627, exact) |
-|---|---|
-| ++++ ##000000\|Expansive Vision##<br>**Prerequisites:** Divination sphere, Widen Sight, 10th CL or higher.<br>You may spend an additional spell point to increase the range of your sense abilities from close range to medium range (100 ft + 10 ft per CL). This advanced talent may be taken up-to two times, increasing the range from medium to long range (400 ft +40 ft per CL). | ++++ Expansive Vision<br>**Prerequisites:** Divination sphere, caster level 10th.<br>You may spend an additional spell point to increase the range of a sense from close range to medium range, or medium range to long range. This advanced talent may be taken up-to two times, increasing the range by two steps instead of one. |
-
-### Greater Scrying (divine) (`greater-scrying`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L733) vs `divination` (`divination.txt`, L651, exact)
-- **Token match:** recall `0.942`, precision `0.9155` (69 vs 71 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`
-- **On canonical page only (missing from mismatching):** `range`, `advanced`, `divine caster level`
-
-| `advanced-talents` (L733) | `divination` (L651, exact) |
-|---|---|
-| ++++ ##000000\|Greater Scrying (divine)##<br>**Prerequisites:** Divination sphere, Greater Divine, Scrying, Viewing; 15th CL or higher.<br>When using the scrying advanced talent, you may spend an additional spell point to decrease the action needed to concentrate on the effect by 1 step (normally a full-round action to a standard). … | ++++ Greater Scrying (divine) [utility]<br>**Prerequisites:** Divination sphere (Greater Divine [range], Scrying (advanced), Viewing (divine)), caster level 15th.<br>When using the Scrying advanced talent, you may spend an additional spell point to decrease the action needed to concentrate on the effect by 1 step (normally a full-round action to a standard). … |
-
-### Penetrating Divination (`penetrating-divination`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L739) vs `divination` (`divination.txt`, L679, exact)
-- **Token match:** recall `0.8`, precision `0.7711` (80 vs 83 words)
-- **Changed numbers/dice/levels:** `+15`, `-15`, `+30`, `-30`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `or 15 ft of wood`
-- **On canonical page only (missing from mismatching):** `caster level`, `15 feet of wood or dirt`, `feet`
-
-| `advanced-talents` (L739) | `divination` (L679, exact) |
-|---|---|
-| … **Prerequisites:** Divination sphere, 1st CL or higher.<br>When using Divination sphere talents or abilities, any divine or sense abilities normally blocked by dense substances, can now penetrate 5 ft of stone, 6 inches of common metal, a half inch of lead, or 15 ft of wood. … | … **Prerequisites:** Divination sphere, caster level 1st.<br>When using Divination sphere talents or abilities, any divine or sense abilities normally blocked by dense substances, can now penetrate 15 feet of wood or dirt, 5 feet of stone, 6 inches of common metal, or a half inch of lead. … |
-
-### Trapfinding (sense) (`trapfinding`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L774) vs `divination` (`divination.txt`, L751, exact)
-- **Token match:** recall `0.8704`, precision `0.8868` (54 vs 53 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `skill`
-- **On canonical page only (missing from mismatching):** `sense caster level`, `caster level`, `magic`
-
-| `advanced-talents` (L774) | `divination` (L751, exact) |
-|---|---|
-| ++++ ##000000\|Trapfinding (sense)##<br>**Prerequisites:** Divination sphere, See Hazard, 1st CL or higher.<br>You may spend a spell point to gain a special sense that lets you add 1/2 your CL to Perception skill checks made to locate traps and to Disable Device skill checks (minimum +1). In addition, you may disable magical traps as a rogue. | ++++ Trapfinding (sense)<br>**Prerequisites:** Divination sphere (See Hazard (sense)), caster level 1st.<br>You may spend a spell point to gain a special sense that lets you add 1/2 your caster level to Perception checks made to locate traps and to Disable Device checks (minimum +1). In addition, you may disable magic traps as a rogue. |
-
-### Unobscured Vision (sense) (`unobscured-vision`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L788) vs `divination` (`divination.txt`, L769, exact)
-- **Token match:** recall `0.8734`, precision `0.9324` (79 vs 74 words)
-- **Changed numbers/dice/levels:** `-30`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `your`, `of unobscured vision is 30 feet`
-- **On canonical page only (missing from mismatching):** `sense caster level`, `within close`
-
-| `advanced-talents` (L788) | `divination` (L769, exact) |
-|---|---|
-| … **Prerequisites:** Divination sphere, Ghost Sight, 10th CL or higher.<br>You may spend 3 spell points to gain a special sense that grants the ability to see into and through solid matter.<br>Your range of unobscured vision is 30 feet, with the viewer seeing as if he were looking at something in normal light even if there is no illumination. … | … **Prerequisites:** Divination sphere (Ghost Sight (sense)), caster level 10th.<br>You may spend 3 spell points to gain a special sense that grants the ability to see into and through solid matter within close range, with the viewer seeing as if he were looking at something in normal light even if there is no illumination. … |
-
 ## `sphere-focused-feats` vs `creation` (8)
 
 Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file: `creation.txt`
@@ -652,91 +343,90 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 |---|---|
 | ++++ Kinetic Creation<br>**Prerequisites:** Caster level 7th, Creation Sphere, Telekinesis Sphere<br>**Benefit:** You can create items out of telekinetic force instead of matter.<br>Objects made this way cannot incorporate any other materials and must be simple in construction, lacking intricate details or complex moving parts. … | ++++ Kinetic Creation (Dual Sphere)<br>**Prerequisites:** Creation sphere, Telekinesis sphere, caster level 7th.<br>**Benefit:** You can create items out of telekinetic force instead of matter.<br>Objects made this way cannot incorporate any other materials and must be simple in construction, lacking intricate details or complex moving parts. … |
 
-## `advanced-talents` vs `alteration` (7)
+## `advanced-talents` vs `destruction` (7)
 
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `alteration.txt`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `destruction.txt`
 
-### Diffuse Swarm (`diffuse-swarm`)
+### Crystal Cocoon (`crystal-cocoon`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L13) vs `alteration` (`alteration.txt`, L755, exact)
-- **Token match:** recall `0.8936`, precision `0.84` (47 vs 50 words)
-- **On mismatching page only (missing from canonical):** `transformation`, `cl or higher`, `transformation`
-- **On canonical page only (missing from mismatching):** `shape caster level`, `the`, `trait from swarm shape`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L590) vs `destruction` (`destruction.txt`, L582, exact)
+- **Token match:** recall `0.9643`, precision `0.8372` (112 vs 129 words)
+- **Changed numbers/dice/levels:** `-10th`, `+10th`
+- **On mismatching page only (missing from canonical):** `cl 10th`, `higher`, `hp`
+- **On canonical page only (missing from mismatching):** `including either crystal blast`, `living crystal blast caster level 10th`, `or living crystal blast`
 
-| `advanced-talents` (L13) | `alteration` (L755, exact) |
+| `advanced-talents` (L590) | `destruction` (L582, exact) |
 |---|---|
-| ++++ ##000000\|Diffuse Swarm##<br>**Prerequisites:** Alteration sphere, Swarm Transformation, 10th CL or higher.<br>When using swarm transformation, you may reduce the size of the creatures in the swarm to Diminutive. At 15th level, you may choose to reduce their size to Fine. Diminutive and Fine swarms are immune to weapon damage. | ++++ Diffuse Swarm<br>**Prerequisites:** Alteration sphere (Swarm Shape), caster level 10th.<br>When using the Swarm trait from Swarm Shape, you may reduce the size of the creatures in the swarm to Diminutive.<br>At 15th level, you may choose to reduce their size to Fine. Diminutive and Fine swarms are immune to weapon damage. |
+| … **Prerequisites:** Destruction sphere, any two blast type talents in the crystal blast type group, CL 10th or higher.<br>When using the Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … | … **Prerequisites:** Destruction sphere (any two (blast type) talents in the crystal blast type group including either Crystal Blast or Living Crystal Blast), caster level 10th.<br>When using the Crystal Blast or Living Crystal Blast talent, you may spend an extra spell point to fully encase your targets in a shell of crystal. … |
 
-### Fusion (`fusion`)
+### Disintegrate (blast type) (`disintegrate`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L33) vs `alteration` (`alteration.txt`, L795, exact)
-- **Token match:** recall `0.8061`, precision `0.6896` (722 vs 844 words)
-- **Changed numbers/dice/levels:** `-5th`, `-one`, `-two`, `+5th`, `+one`, `+0` (+1 more)
-- **Changed negations:** `-only`, `+only`, `+not`
-- **On mismatching page only (missing from canonical):** `5th cl or higher`, `the amalgamated body has the`, `of either creature at your choice increasing its`
-- **On canonical page only (missing from mismatching):** `caster level 5th when doing so choose one of the ...`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L596) vs `destruction` (`destruction.txt`, L608, exact)
+- **Token match:** recall `0.9444`, precision `0.951` (144 vs 143 words)
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `make`
+- **On canonical page only (missing from mismatching):** `caster level`, `attempt`, `destructive`
 
-| `advanced-talents` (L33) | `alteration` (L795, exact) |
+| `advanced-talents` (L596) | `destruction` (L608, exact) |
 |---|---|
-| … **Prerequisites:** Alteration sphere, Mass Alteration, 5th CL or higher.<br>You may spend a spell point to target two creatures adjacent to each other with your shapeshift and merge them together into one amalgamated body. … | … **Prerequisites:** Alteration sphere (Mass Alteration), caster level 5th.<br>You may spend a spell point to target two creatures adjacent to each other with your shapeshift and merge them together into one amalgamated body.<br>When doing so, choose one of the creatures to be the primary creature and one to be the secondary creature. … |
+| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>You may spend a spell point to have your destructive blast deal untyped damage.<br>Any creature reduced to 0 or fewer hit points is entirely disintegrated, leaving behind only a trace of fine dust.<br>A disintegrated creature’s equipment is unaffected. … |
 
-### Homogenize (`homogenize`)
+### Energy Cloud (blast shape) (`energy-cloud`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L53) vs `alteration` (`alteration.txt`, L821, exact)
-- **Token match:** recall `0.8704`, precision `0.8545` (54 vs 55 words)
-- **On mismatching page only (missing from canonical):** `transformation`, `cl or higher`, `transformation`
-- **On canonical page only (missing from mismatching):** `shapeshift caster level`, `shapeshift`, `caster level`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L604) vs `destruction` (`destruction.txt`, L618, exact)
+- **Token match:** recall `0.8943`, precision `0.873` (123 vs 126 words)
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
+- **On canonical page only (missing from mismatching):** `caster level`, `foot`, `feet`
 
-| `advanced-talents` (L53) | `alteration` (L821, exact) |
+| `advanced-talents` (L604) | `destruction` (L618, exact) |
 |---|---|
-| ++++ ##000000\|Homogenize##<br>**Prerequisites:** Alteration sphere, Twisted Transformation, 15th CL or higher.<br>You may spend an additional spell point to increase the damage from twisted transformation to 10 damage per CL, with a Fortitude save to negate this increase. A creature reduced to 0 hp or below by this ability becomes a homogenous pool of organic material. | ++++ Homogenize<br>**Prerequisites:** Alteration sphere (Twisted Shapeshift), caster level 15th.<br>You may spend an additional spell point to increase the damage from Twisted Shapeshift to 10 damage per caster level, with a Fortitude save to negate this increase. A creature reduced to 0 hit points or below by this ability becomes a homogenous pool of organic material. |
+| … **Prerequisites:** Destruction sphere, CL 10th or higher.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction.<br>The cloud covers a 10 ft + 5 ft per 5 CLs radius, is 10 ft + 5 ft per 5 CLs tall, and is stationary unless directed by the caster to move as a move action, which it does at a rate of 20 ft + 5 ft per 2 CLs and persists for 1 minute per CL. | … **Prerequisites:** Destruction sphere, caster level 10th.<br>You may spend three spell points to make your destructive blast into a roiling cloud of destruction. … |
 
-### Manipulate Healing (`manipulate-healing`)
+### Extreme Range (`extreme-range`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L59) vs `alteration` (`alteration.txt`, L827, exact)
-- **Token match:** recall `0.725`, precision `0.6591` (120 vs 132 words)
-- **Changed negations:** `+not`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `traits`, `requires fast healing block healing you may remove any fast ...`
-- **On canonical page only (missing from mismatching):** `caster level`, `trait options`, `block healing you may remove any fast healing or regeneration ...`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L610) vs `destruction` (`destruction.txt`, L655, exact)
+- **Token match:** recall `0.8983`, precision `0.8833` (59 vs 60 words)
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `ft`
+- **On canonical page only (missing from mismatching):** `range`, `caster level`, `feet`
 
-| `advanced-talents` (L59) | `alteration` (L827, exact) |
+| `advanced-talents` (L610) | `destruction` (L655, exact) |
 |---|---|
-| … **Prerequisites:** Alteration sphere, Vitality, 10th CL or higher.<br>You may spend an additional spell point to add the following traits to your forms: … | … **Prerequisites:** Alteration sphere (Vitality), caster level 10th.<br>You may spend an additional spell point to add the following trait options to your forms:<br>**Block Healing:** You may remove any fast healing or regeneration the target possesses.<br>Additionally, any attempt to magically heal the target requires a magical skill check against your MSD. … |
+| ++++ ##000000\|Extreme Range##<br>**Prerequisites:** Destruction sphere, Extended Range x2, CL 5th or higher.<br>Your destructive blast has a range of 1,000 ft + 100 ft per CL. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. | ++++ Extreme Range<br>**Prerequisites:** Destruction sphere (Extended Range [range] x2), caster level 5th.<br>Your destructive blast has a range of 1,000 feet + 100 feet per caster level. Destructive blasts outside of your long range but inside this range can only target squares or large objects (ones the occupy more than one square), not individual creatures and take effect one round after being used. |
 
-### Permanent Transformation (`permanent-transformation`)
+### Greater Admixture (`greater-admixture`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L67) vs `alteration` (`alteration.txt`, L854, exact)
-- **Token match:** recall `0.968`, precision `0.8176` (125 vs 148 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `pass`
-- **On canonical page only (missing from mismatching):** `lingering transformation caster level`, `succeed at`, `the make whole advanced life talent as well as polymorph ...`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L616) vs `destruction` (`destruction.txt`, L667, exact)
+- **Token match:** recall `0.9478`, precision `0.8258` (115 vs 132 words)
+- **Changed numbers/dice/levels:** `+two`
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cls`
+- **On canonical page only (missing from mismatching):** `caster level`, `caster levels`, `caster level`
 
-| `advanced-talents` (L67) | `alteration` (L854, exact) |
+| `advanced-talents` (L616) | `destruction` (L667, exact) |
 |---|---|
-| … **Prerequisites:** Alteration sphere, 10th CL or higher.<br>When applying a shapeshift, you may spend 2 spell points to change your shapeshift into an instantaneous effect, permanently changing the creature into the new form.<br>Because this is an instantaneous effect, it cannot be dispelled once placed. … | … **Prerequisites:** Alteration sphere (Lingering Transformation), caster level 10th.<br>When applying a shapeshift, you may spend 2 spell points to change your shapeshift into an instantaneous effect, permanently changing the creature into the new form.<br>Because this is an instantaneous effect, it cannot be dispelled once placed. … |
+| … **Prerequisites:** Destruction sphere, Admixture, CL 5th or higher.<br>When using the admixture talent, you may spend an additional spell point to add a third blast type talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … | … **Prerequisites:** Destruction sphere (Admixture), caster level 5th.<br>When using the Admixture talent, you may spend an additional spell point to add a third (blast type) talent.<br>The damage dealt is split between the three blast types and the additional effects from each blast type apply normally.<br>If different damage die apply to the different types, use the largest. … |
 
-### Size Mastery (`size-mastery`)
+### Penetrating Blast (`penetrating-blast`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L73) vs `alteration` (`alteration.txt`, L882, exact)
-- **Token match:** recall `0.3386`, precision `0.6935` (127 vs 62 words)
-- **Changed numbers/dice/levels:** `20 -> 20th`, `--2`, `-+2`, `-+4`, `--4`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `granted`, `or decrease it to`
-- **On canonical page only (missing from mismatching):** `caster level`, `maximum minimum possible`, `caster level 20th`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L632) vs `destruction` (`destruction.txt`, L715, exact)
+- **Token match:** recall `0.8095`, precision `0.5667` (42 vs 60 words)
+- **Changed negations:** `+instead`
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `cl`
+- **On canonical page only (missing from mismatching):** `caster level`, `caster level`, `become`
 
-| `advanced-talents` (L73) | `alteration` (L882, exact) |
+| `advanced-talents` (L632) | `destruction` (L715, exact) |
 |---|---|
-| … **Prerequisites:** Alteration sphere, Size Change, 15th CL or higher.<br>When using the Size Change talent, you may spend an additional spell point to increase the granted size to Gargantuan or decrease it to Fine.<br>At CL 20, you may instead spend two additional spell points to increase the granted size to Colossal.<br>See **Table: Enlarge** and **Table: Reduce** below for cumulative statistic changes: | … **Prerequisites:** Alteration sphere (Size Change), caster level 15th.<br>When using the Size Change talent, you may spend an additional spell point to increase the maximum/minimum possible size to Gargantuan/Fine.<br>At caster level 20th, you may instead spend two additional spell points to increase the maximum size to Colossal. … |
+| … **Prerequisites:** Destruction sphere, CL 5th or higher.<br>Your destructive blast ignores energy resistance equal to your CL.<br>You may spend a spell point to increase this effect to twice your CL.<br>Treat Immunity as if it were Resistance 40 for this purpose. … | … **Prerequisites:** Destruction sphere, caster level 5th.<br>Your destructive blast ignores energy resistance equal to your caster level.<br>You may spend a spell point to increase this effect to become twice your caster level.<br>If a creature has immunity to your destructive blast’s damage type, treat that immunity as if it were ‘resistance 40’ instead of ‘immunity’ and calculate as normal. |
 
-### Transform Object (`transform-object`)
+### Radiation Blast (blast type) (`radiation-blast`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L113) vs `alteration` (`alteration.txt`, L912, exact)
-- **Token match:** recall `0.9732`, precision `0.8841` (149 vs 164 words)
-- **Changed negations:** `+not`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `form`
-- **On canonical page only (missing from mismatching):** `transformation caster level`, `note undead and constructs do not qualify as objects for ...`, `transformation`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L640) vs `destruction` (`destruction.txt`, L721, exact)
+- **Token match:** recall `0.9431`, precision `0.964` (369 vs 361 words)
+- **Changed numbers/dice/levels:** `-2014`
+- **On mismatching page only (missing from canonical):** `cl`, `or higher`, `pass`
+- **On canonical page only (missing from mismatching):** `caster level`, `succeed at`, `destructive`
 
-| `advanced-talents` (L113) | `alteration` (L912, exact) |
+| `advanced-talents` (L640) | `destruction` (L721, exact) |
 |---|---|
-| … **Prerequisites:** Alteration sphere, Object Transformation, 1st CL or higher.<br>You may spend a spell point to target objects with your shapeshift.<br>You may not apply Blank Form to an object.<br>Use the base statistics of an animated object of the object’s size to determine the resulting creature’s statistics. … | … **Prerequisites:** Alteration sphere (Object Transformation (transformation)), caster level 1st.<br>You may spend a spell point to target objects with your shapeshift.<br>(Note: Undead and constructs do not qualify as objects for the purpose of this talent.) You may not apply Blank Transformation to an object. … |
+| ++++ ##000000\|Radiation Blast (blast type)##<br>**Prerequisites:** Destruction sphere, any two blast type talents in the fire blast type group, CL 5th or higher.<br>You may spend two additional spell points to have your destructive blast do half fire and half untyped damage.<br>Any creature damaged by the attack must pass a Fortitude save with your blast’s DC or suffer the effects of low radiation. … | ++++ Radiation Blast (blast type, fire, light)<br>**Prerequisites:** Destruction sphere (any two (blast type) talents in the fire blast type group), caster level 5th.<br>You may spend two additional spell points to have your destructive blast do half fire and half untyped damage. … |
 
 ## `sphere-focused-feats` vs `combat-feats` (7)
 
@@ -907,304 +597,156 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 |---|---|
 | ++++ Versatile Feeding<br>You have learned the art of funneling necromantic power between yourself and your minions.<br>**Prerequisites:** Death sphere, Necrotic Feeding.<br>**Benefit:** Whenever you use your Necrotic Feeding ghost strike, you may make either or both of the following choices: … | ++++ Versatile Feeding [Gravecaller's HB]<br>You have learned the art of funneling necromantic power between yourself and your minions.<br>**Prerequisites:** Death sphere (Necrotic Feeding (ghost strike)).<br>**Benefit:** Whenever you use your Necrotic Feeding ghost strike, you may make either or both of the following choices: … |
 
-## `advanced-talents` vs `conjuration` (6)
+## `advanced-talents` vs `alteration` (6)
 
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `conjuration.txt`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `alteration.txt`
 
-### Diagram (`diagram`)
+### Diffuse Swarm (`diffuse-swarm`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L158) vs `conjuration` (`conjuration.txt`, L683, exact)
-- **Token match:** recall `0.9345`, precision `0.9075` (168 vs 173 words)
-- **On mismatching page only (missing from canonical):** `summoning`, `cl or higher`, `summoning`
-- **On canonical page only (missing from mismatching):** `call planar creature advanced caster level`, `call planar creature`, `call`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L13) vs `alteration` (`alteration.txt`, L755, exact)
+- **Token match:** recall `0.8936`, precision `0.84` (47 vs 50 words)
+- **On mismatching page only (missing from canonical):** `transformation`, `cl or higher`, `transformation`
+- **On canonical page only (missing from mismatching):** `shape caster level`, `the`, `trait from swarm shape`
 
-| `advanced-talents` (L158) | `conjuration` (L683, exact) |
+| `advanced-talents` (L13) | `alteration` (L755, exact) |
 |---|---|
-| … **Prerequisites:** Conjuration sphere, Summoning, 1st CL or higher.<br>When using the Summoning advanced talent to summon hostile creatures, your traps are even harder to break than usual.<br>If you spend 10 minutes and pass a DC 20 Spellcraft check to prepare a summoning circle before you summon a creature, that creature finds it very difficult to escape. … | … **Prerequisites:** Conjuration sphere (Call Planar Creature (advanced)), caster level 1st.<br>When using the Call Planar Creature advanced talent to call hostile creatures, your traps are even harder to break than usual.<br>If you spend 10 minutes and succeed at a DC 20 Spellcraft check to prepare a summoning circle before you call a creature, that creature finds it very difficult to escape. … |
+| ++++ ##000000\|Diffuse Swarm##<br>**Prerequisites:** Alteration sphere, Swarm Transformation, 10th CL or higher.<br>When using swarm transformation, you may reduce the size of the creatures in the swarm to Diminutive. At 15th level, you may choose to reduce their size to Fine. Diminutive and Fine swarms are immune to weapon damage. | ++++ Diffuse Swarm<br>**Prerequisites:** Alteration sphere (Swarm Shape), caster level 10th.<br>When using the Swarm trait from Swarm Shape, you may reduce the size of the creatures in the swarm to Diminutive.<br>At 15th level, you may choose to reduce their size to Fine. Diminutive and Fine swarms are immune to weapon damage. |
 
-### Greater Altered Size (form) (`greater-altered-size`)
+### Fusion (`fusion`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L166) vs `conjuration` (`conjuration.txt`, L703, exact)
-- **Token match:** recall `0.675`, precision `0.9474` (80 vs 57 words)
-- **Changed numbers/dice/levels:** `-+2`, `-+4`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ability score changes are cumulative original size new size str ...`
-- **On canonical page only (missing from mismatching):** `form caster level`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L33) vs `alteration` (`alteration.txt`, L795, exact)
+- **Token match:** recall `0.8061`, precision `0.6896` (722 vs 844 words)
+- **Changed numbers/dice/levels:** `-5th`, `-one`, `-two`, `+5th`, `+one`, `+0` (+1 more)
+- **Changed negations:** `-only`, `+only`, `+not`
+- **On mismatching page only (missing from canonical):** `5th cl or higher`, `the amalgamated body has the`, `of either creature at your choice increasing its`
+- **On canonical page only (missing from mismatching):** `caster level 5th when doing so choose one of the ...`
 
-| `advanced-talents` (L166) | `conjuration` (L703, exact) |
+| `advanced-talents` (L33) | `alteration` (L795, exact) |
 |---|---|
-| … **Prerequisites:** Conjuration sphere, Altered size, 15th CL or higher.<br>You may increase the size of a Huge companion to Gargantuan or a Gargantuan companion to Colossal.<br>You may decrease the size of a Diminutive companion to Fine.<br>Ability score changes are cumulative:<br>\|\|~ Original Size \|\|~ New Size \|\|~ Str \|\|~ Dex \|\|~ Con \|\|<br>\|\| Diminutive \|\| Fine \|\| - \|\| +2 \|\| - \|\| … | … **Prerequisites:** Conjuration sphere (Altered Size (form)), caster level 15th.<br>You may increase the size of a Huge companion to Gargantuan or a Gargantuan companion to Colossal.<br>You may decrease the size of a Diminutive companion to Fine.<br>This talent may be taken more than once for the same companion to enlarge the companion from Gargantuan to Colossal. |
+| … **Prerequisites:** Alteration sphere, Mass Alteration, 5th CL or higher.<br>You may spend a spell point to target two creatures adjacent to each other with your shapeshift and merge them together into one amalgamated body. … | … **Prerequisites:** Alteration sphere (Mass Alteration), caster level 5th.<br>You may spend a spell point to target two creatures adjacent to each other with your shapeshift and merge them together into one amalgamated body.<br>When doing so, choose one of the creatures to be the primary creature and one to be the secondary creature. … |
 
-### Mass Summon (`mass-summon`)
+### Homogenize (`homogenize`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L189) vs `conjuration` (`conjuration.txt`, L241, exact)
-- **Token match:** recall `0.6452`, precision `0.396` (62 vs 101 words)
-- **Changed numbers/dice/levels:** `+1`, `++1`, `+5`, `-once`
-- **Changed negations:** `+without`
-- **On mismatching page only (missing from canonical):** `prerequisites conjuration sphere extra`, `as part of your summon`, `call`
-- **On canonical page only (missing from mismatching):** `when you summon a`, `summon`, `must`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L53) vs `alteration` (`alteration.txt`, L821, exact)
+- **Token match:** recall `0.8704`, precision `0.8545` (54 vs 55 words)
+- **On mismatching page only (missing from canonical):** `transformation`, `cl or higher`, `transformation`
+- **On canonical page only (missing from mismatching):** `shapeshift caster level`, `shapeshift`, `caster level`
 
-| `advanced-talents` (L189) | `conjuration` (L241, exact) |
+| `advanced-talents` (L53) | `alteration` (L821, exact) |
 |---|---|
-| ++++ ##000000\|Mass Summon##<br>**Prerequisites:** Conjuration sphere, Extra Companion.<br>You may spend an additional spell point as part of your summon to call an additional companion that you possess.<br>You may spend 1 additional spell point per companion to summon additional companions you possess.<br>Additional costs to summon each companion must be paid separately. … | ++++ Mass Summon [mass]<br>When you summon a companion, you may spend an additional spell point to summon an additional companion that you possess.<br>You must spend 1 additional spell point per companion, but may summon up to 1 additional companion, +1 per 5 caster levels you possess as part of the same action. … |
+| ++++ ##000000\|Homogenize##<br>**Prerequisites:** Alteration sphere, Twisted Transformation, 15th CL or higher.<br>You may spend an additional spell point to increase the damage from twisted transformation to 10 damage per CL, with a Fortitude save to negate this increase. A creature reduced to 0 hp or below by this ability becomes a homogenous pool of organic material. | ++++ Homogenize<br>**Prerequisites:** Alteration sphere (Twisted Shapeshift), caster level 15th.<br>You may spend an additional spell point to increase the damage from Twisted Shapeshift to 10 damage per caster level, with a Fortitude save to negate this increase. A creature reduced to 0 hit points or below by this ability becomes a homogenous pool of organic material. |
 
-### Swarm Companion (form) (`swarm-companion`)
+### Manipulate Healing (`manipulate-healing`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L233) vs `conjuration` (`conjuration.txt`, L739, exact)
-- **Token match:** recall `0.9756`, precision `0.9524` (123 vs 126 words)
-- **Changed numbers/dice/levels:** `+1d6 -> 1d6`
-- **On mismatching page only (missing from canonical):** `+1d6`, `cl`, `cl`
-- **On canonical page only (missing from mismatching):** `form`, `1d6`, `caster level`
-
-| `advanced-talents` (L233) | `conjuration` (L739, exact) |
-|---|---|
-| … **Prerequisites:** Conjuration sphere, Altered Size.<br>You may grant your companion the swarm subtype, with constituent members of Tiny size.<br>Your companion’s swarm damage is 1d6 +1d6 per 3 Hit Dice.<br>At CL 10th, you can reduce the swarm to Diminutive and at CL 15th to Fine. … | … **Prerequisites:** Conjuration sphere (Altered Size (form)).<br>You may grant your companion the swarm subtype, with constituent members of Tiny size.<br>Your companion’s swarm damage is 1d6 + 1d6 per 3 Hit Dice.<br>At caster level 10th, you can reduce the swarm to Diminutive and at caster level 15th to Fine. … |
-
-### Troop Companion (form) (`troop-companion`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L240) vs `conjuration` (`conjuration.txt`, L747, exact)
-- **Token match:** recall `0.9806`, precision `0.9806` (155 vs 155 words)
-- **Changed numbers/dice/levels:** `+1d6 -> 1d6`
-- **On mismatching page only (missing from canonical):** `+1d6`, `a`, `companion`
-- **On canonical page only (missing from mismatching):** `1d6`, `an`, `creature`
-
-| `advanced-talents` (L240) | `conjuration` (L747, exact) |
-|---|---|
-| … Your companion’s troop damage is 1d6 +1d6 per 3 Hit Dice with a enhancement bonus, reach, and threatened area per the companion’s attacks (thus a companion with the Battle Companion (form) talent summoned with a reach weapon threatens as a creature of the individual’s size with a reach weapon). … | … Your companion’s troop damage is 1d6 + 1d6 per 3 Hit Dice with an enhancement bonus, reach, and threatened area per the companion’s attacks (thus a companion with the Battle Creature (form) talent summoned with a reach weapon threatens as a creature of the individual’s size with a reach weapon). … |
-
-### Vanishing Companion (form) (`vanishing-companion`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L247) vs `conjuration` (`conjuration.txt`, L755, exact)
-- **Token match:** recall `0.8571`, precision `0.8571` (21 vs 21 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `form caster level`
-
-| `advanced-talents` (L247) | `conjuration` (L755, exact) |
-|---|---|
-| ++++ ##000000\|Vanishing Companion (form)##<br>**Prerequisites:** Conjuration sphere, Camouflaged Companion, 10th CL or higher.<br>Your companion may use the Stealth skill to hide even while observed.<br>[[# advanced-creation-talents]] | ++++ Vanishing Companion (form)<br>**Prerequisites:** Conjuration sphere (Camouflaged Companion (form)), caster level 10th.<br>Your companion may use the Stealth skill to hide even while observed. |
-
-## `advanced-talents` vs `illusion` (6)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `illusion.txt`
-
-### Deceive Dweomer (`deceive-dweomer`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L967) vs `illusion` (`illusion.txt`, L414, exact)
-- **Token match:** recall `0.9481`, precision `0.5328` (77 vs 137 words)
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L59) vs `alteration` (`alteration.txt`, L827, exact)
+- **Token match:** recall `0.725`, precision `0.6591` (120 vs 132 words)
 - **Changed negations:** `+not`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `illusion sphere`, `sensory magic caster level`, `caster level`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `traits`, `requires fast healing block healing you may remove any fast ...`
+- **On canonical page only (missing from mismatching):** `caster level`, `trait options`, `block healing you may remove any fast healing or regeneration ...`
 
-| `advanced-talents` (L967) | `illusion` (L414, exact) |
+| `advanced-talents` (L59) | `alteration` (L827, exact) |
 |---|---|
-| … **Prerequisites:** Manipulate Aura, 1st CL or higher.<br>As a trick, you may add half your CL as an enhancement bonus to Use Magic Device checks to emulate a race, class feature, ability score or alignment.<br>This bonus lasts for 1 minute. … | … **Prerequisites:** Illusion sphere (Manipulate Aura (sensory, magic)), caster level 1st.<br>As a trick, you may add half your caster level as an enhancement bonus to Use Magic Device checks to emulate a race, class feature, ability score or alignment.<br>This bonus lasts for 1 minute. … |
+| … **Prerequisites:** Alteration sphere, Vitality, 10th CL or higher.<br>You may spend an additional spell point to add the following traits to your forms: … | … **Prerequisites:** Alteration sphere (Vitality), caster level 10th.<br>You may spend an additional spell point to add the following trait options to your forms:<br>**Block Healing:** You may remove any fast healing or regeneration the target possesses.<br>Additionally, any attempt to magically heal the target requires a magical skill check against your MSD. … |
 
-### Distant Deception (`distant-deception`)
+### Size Mastery (`size-mastery`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L974) vs `illusion` (`illusion.txt`, L422, exact)
-- **Token match:** recall `0.871`, precision `0.8182` (62 vs 66 words)
-- **Changed numbers/dice/levels:** `+100 -> 100`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ft +100 ft`, `cl`
-- **On canonical page only (missing from mismatching):** `illusion sphere`, `range`, `caster level`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L73) vs `alteration` (`alteration.txt`, L882, exact)
+- **Token match:** recall `0.3386`, precision `0.6935` (127 vs 62 words)
+- **Changed numbers/dice/levels:** `20 -> 20th`, `--2`, `-+2`, `-+4`, `--4`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `granted`, `or decrease it to`
+- **On canonical page only (missing from mismatching):** `caster level`, `maximum minimum possible`, `caster level 20th`
 
-| `advanced-talents` (L974) | `illusion` (L422, exact) |
+| `advanced-talents` (L73) | `alteration` (L882, exact) |
 |---|---|
-| … **Prerequisites:** Ranged Illusion x2, 5th CL or higher.<br>Your illusion range improves to 1,000 ft. +100 ft. per CL.<br>To place glamers on a creature or object beyond long range you must be able to individually identify them.<br>To apply sensory talents to figments at greater than long range you must be able to experience the corresponding sensation created by the figment. | … **Prerequisites:** Illusion sphere (Ranged Illusion [range] x2), caster level 5th.<br>Your illusion range improves to 1,000 feet + 100 feet per caster level.<br>To place glamers on a creature or object beyond long range you must be able to individually identify them. … |
+| … **Prerequisites:** Alteration sphere, Size Change, 15th CL or higher.<br>When using the Size Change talent, you may spend an additional spell point to increase the granted size to Gargantuan or decrease it to Fine.<br>At CL 20, you may instead spend two additional spell points to increase the granted size to Colossal.<br>See **Table: Enlarge** and **Table: Reduce** below for cumulative statistic changes: | … **Prerequisites:** Alteration sphere (Size Change), caster level 15th.<br>When using the Size Change talent, you may spend an additional spell point to increase the maximum/minimum possible size to Gargantuan/Fine.<br>At caster level 20th, you may instead spend two additional spell points to increase the maximum size to Colossal. … |
 
-### Expand Illusion (`expand-illusion`)
+### Transform Object (`transform-object`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L984) vs `illusion` (`illusion.txt`, L428, exact)
-- **Token match:** recall `0.3514`, precision `0.8864` (111 vs 44 words)
-- **Changed numbers/dice/levels:** `-1st`, `-5`, `-3rd`, `-10`, `-5th`, `-15` (+2 more)
-- **On mismatching page only (missing from canonical):** `enlarge`, `cl or higher`, `cl illusion maximum size maximum size in cubes 1st medium ...`
-- **On canonical page only (missing from mismatching):** `sphere enlarged illusion caster level`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L113) vs `alteration` (`alteration.txt`, L912, exact)
+- **Token match:** recall `0.9732`, precision `0.8841` (149 vs 164 words)
+- **Changed negations:** `+not`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `form`
+- **On canonical page only (missing from mismatching):** `transformation caster level`, `note undead and constructs do not qualify as objects for ...`, `transformation`
 
-| `advanced-talents` (L984) | `illusion` (L428, exact) |
+| `advanced-talents` (L113) | `alteration` (L912, exact) |
 |---|---|
-| … **Prerequisites:** Enlarge Illusion, 1st CL or higher.<br>When creating an illusion, you may spend an additional spell point to improve its size by one step.<br>You may spend an additional spell point per 5 levels to improve its size by an additional step.<br>\|\| CL \|\|~ Illusion Maximum Size \|\|~ Maximum Size in cubes \|\|<br>\|\| 1st \|\| Medium \|\| 5-ft. cube \|\|<br>\|\| 3rd \|\| Large \|\| 10-ft. cube \|\| … | … **Prerequisites:** Illusion sphere (Enlarged Illusion), caster level 1st.<br>When creating an illusion, you may spend an additional spell point to improve its size by one step.<br>You may spend an additional spell point per 5 levels to improve its size by an additional step. |
+| … **Prerequisites:** Alteration sphere, Object Transformation, 1st CL or higher.<br>You may spend a spell point to target objects with your shapeshift.<br>You may not apply Blank Form to an object.<br>Use the base statistics of an animated object of the object’s size to determine the resulting creature’s statistics. … | … **Prerequisites:** Alteration sphere (Object Transformation (transformation)), caster level 1st.<br>You may spend a spell point to target objects with your shapeshift.<br>(Note: Undead and constructs do not qualify as objects for the purpose of this talent.) You may not apply Blank Transformation to an object. … |
 
-### Oblivious (suppression) (`oblivious`)
+## `advanced-talents` vs `divination` (6)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1003) vs `illusion` (`illusion.txt`, L288, exact)
-- **Token match:** recall `0.2368`, precision `0.1125` (38 vs 80 words)
-- **Changed numbers/dice/levels:** `-5th`, `+one`
-- **Changed negations:** `+not`, `+cannot`
-- **On mismatching page only (missing from canonical):** `prerequisites silence 5th cl or higher those`, `your silence`, `succeed on`
-- **On canonical page only (missing from mismatching):** `when applying a glamer to a target you may choose ...`, `one if the target fails their saving throw against the ...`, `attempt`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `divination.txt`
 
-| `advanced-talents` (L1003) | `illusion` (L288, exact) |
+### Alternate Divinations, Advanced (sense) (`alternate-divinations-advanced`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L673) vs `divination` (`divination.txt`, L502, exact)
+- **Token match:** recall `0.6222`, precision `0.3403` (442 vs 808 words)
+- **Changed numbers/dice/levels:** `-1st`, `-30`, `-60`, `-1`, `+1st`, `+one` (+1 more)
+- **Changed negations:** `-not`, `+only`, `+not`, `+cannot`, `+unless`
+- **On mismatching page only (missing from canonical):** `prerequisites divination sphere 1st cl or higher`, `grant`, `lifesense if you possess the life sphere`
+- **On canonical page only (missing from mismatching):** `prerequisites divination sphere caster level 1st creation material sense material ...`
+
+| `advanced-talents` (L673) | `divination` (L502, exact) |
 |---|---|
-| ++++ Oblivious (suppression)<br>**Prerequisites:** Silence, 5th CL or higher.<br>Those affected by your silence must succeed on an additional Will save to even be aware that they are under its effects.<br>Failure indicates they behave normally despite a lack of sensation. | ++++ Oblivious<br>When applying a glamer to a target, you may choose to do so subtly, such that they might not even realize they have been affected by one.<br>If the target fails their saving throw against the glamer, they must attempt an additional Will saving throw.<br>On a failure they do not realize they have been glamered. … |
+| … **Prerequisites:** Divination sphere, 1st CL or higher.<br>Like alternate divinations, this advanced talent grants additional divinations depending upon what other spheres you know.<br>Unlike alternate divinations however, this advanced talent grant new sense abilities instead of divine abilities.<br>* Lifesense: If you possess the Life sphere, you may spend a spell point to gain the lifesense ability. … | … **Prerequisites:** Divination sphere, caster level 1st.<br>Like alternate divinations, this advanced talent grants additional divinations depending upon what other spheres you know.<br>Unlike alternate divinations, however, this advanced talent grants new sense abilities instead of divine abilities. … |
 
-### Permanent Image (`permanent-image`)
+### Expansive Vision (`expansive-vision`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1013) vs `illusion` (`illusion.txt`, L446, exact)
-- **Token match:** recall `0.88`, precision `0.9167` (25 vs 24 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `caster level`
-
-| `advanced-talents` (L1013) | `illusion` (L446, exact) |
-|---|---|
-| ++++ ##000000\|Permanent Image## [Core]<br>**Prerequisites:** Illusion sphere, Lingering Illusion, 10th CL or higher.<br>When creating an illusion, you may spend 2 spell points to increase its duration to permanent. | ++++ Permanent Image<br>**Prerequisites:** Illusion sphere (Lingering Illusion), caster level 10th.<br>When creating an illusion, you may spend 2 spell points to increase its duration to permanent. |
-
-### Phantom Pain (`phantom-pain`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1037) vs `illusion` (`illusion.txt`, L471, exact)
-- **Token match:** recall `0.8571`, precision `0.7742` (28 vs 31 words)
-- **Changed numbers/dice/levels:** `-twice`
-- **On mismatching page only (missing from canonical):** `twice`, `cl or higher`
-- **On canonical page only (missing from mismatching):** `illusion sphere`, `sensory touch x2 caster level`
-
-| `advanced-talents` (L1037) | `illusion` (L471, exact) |
-|---|---|
-| ++++ Phantom Pain<br>**Prerequisites:** Illusionary Touch (twice), 5th CL or higher.<br>Improve the damage done by figments by your casting ability modifier (applying your casting ability modifier a total of twice). | ++++ Phantom Pain<br>**Prerequisites** Illusion sphere (Illusionary Touch (sensory, touch) x2), caster level 5th.<br>Improve the damage done by figments by your casting ability modifier (applying your casting ability modifier a total of twice). |
-
-## `advanced-talents` vs `nature-2` (6)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `nature-2.txt`
-
-### Eternal Steel (metal, plantlife, geomancing) (`eternal-steel`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1271) vs `nature-2` (`nature-2.txt`, L33, exact)
-- **Token match:** recall `0.7083`, precision `0.2446` (48 vs 139 words)
-- **Changed numbers/dice/levels:** `+0`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L727) vs `divination` (`divination.txt`, L627, exact)
+- **Token match:** recall `0.6`, precision `0.7059` (60 vs 51 words)
+- **Changed numbers/dice/levels:** `-100`, `-10`, `400 -> two`, `+40 -> one`
 - **Changed negations:** `+instead`
-- **On mismatching page only (missing from canonical):** `prerequisite`, `geomancing plantlife geomancing`, `cl or higher`
-- **On canonical page only (missing from mismatching):** `prerequisites`, `package plant package`, `advanced caster level`
+- **On mismatching page only (missing from canonical):** `widen sight`, `cl or higher`, `your`
+- **On canonical page only (missing from mismatching):** `caster level`, `a`, `or medium range to long range`
 
-| `advanced-talents` (L1271) | `nature-2` (L33, exact) |
+| `advanced-talents` (L727) | `divination` (L627, exact) |
 |---|---|
-| ++++ ##000000\|Eternal Steel (metal, plantlife, geomancing)##<br>**Prerequisite:** Nature Sphere, Metal Geomancing, Plantlife Geomancing, Living Steel, 8th CL or higher.<br>As an instantaneous effect, you may as a standard action spend 3 spell points to grant one metal creature or metal object regeneration 1 (acid).<br>The amount of regeneration increases by +1 per 10 CLs. | ++++ Eternal Steel (metal and plant, geomancing)<br>**Prerequisites:** Nature sphere ((metal) package, (plant) package, Living Steel (advanced)), caster level 8th.<br>As a standard action, you may spend 3 spell points to permanently grant one metal creature or metal object regeneration 1 (acid).<br>The amount of regeneration increases by +1 per 10 caster levels. … |
+| ++++ ##000000\|Expansive Vision##<br>**Prerequisites:** Divination sphere, Widen Sight, 10th CL or higher.<br>You may spend an additional spell point to increase the range of your sense abilities from close range to medium range (100 ft + 10 ft per CL). This advanced talent may be taken up-to two times, increasing the range from medium to long range (400 ft +40 ft per CL). | ++++ Expansive Vision<br>**Prerequisites:** Divination sphere, caster level 10th.<br>You may spend an additional spell point to increase the range of a sense from close range to medium range, or medium range to long range. This advanced talent may be taken up-to two times, increasing the range by two steps instead of one. |
 
-### Materials of Legend (metal) (`materials-of-legend`)
+### Greater Scrying (divine) (`greater-scrying`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1295) vs `nature-2` (`nature-2.txt`, L57, exact)
-- **Token match:** recall `0.8889`, precision `0.8727` (54 vs 55 words)
-- **On mismatching page only (missing from canonical):** `prerequisite`, `expanded ore`, `cl or higher`
-- **On canonical page only (missing from mismatching):** `prerequisites`, `package metal mastery metal`, `caster level`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L733) vs `divination` (`divination.txt`, L651, exact)
+- **Token match:** recall `0.942`, precision `0.9155` (69 vs 71 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`
+- **On canonical page only (missing from mismatching):** `range`, `advanced`, `divine caster level`
 
-| `advanced-talents` (L1295) | `nature-2` (L57, exact) |
+| `advanced-talents` (L733) | `divination` (L651, exact) |
 |---|---|
-| ++++ ##000000\|Materials of Legend (metal)##<br>**Prerequisite:** Nature Sphere, Metal Geomancing, Expanded Ore, 10th CL or higher.<br>You may spend 2 additional spell points when using your recover ore ability, if you do you may treat the ore in the ground so that when it surfaces, you recover your choice of Elysian Bronze, Fire-Forged Steel, or Frost-Forged Steel. | ++++ Materials Of Legend (metal, geomancing)<br>**Prerequisites:** Nature sphere ((metal) package, Metal Mastery (metal, geomancing)), caster level 10th.<br>You may spend 2 additional spell points when using your Recover Ore ability, if you do you may treat the ore in the ground so that when it surfaces, you recover your choice of Elysian bronze, fire-forged steel, or frost-forged steel. |
+| ++++ ##000000\|Greater Scrying (divine)##<br>**Prerequisites:** Divination sphere, Greater Divine, Scrying, Viewing; 15th CL or higher.<br>When using the scrying advanced talent, you may spend an additional spell point to decrease the action needed to concentrate on the effect by 1 step (normally a full-round action to a standard). … | ++++ Greater Scrying (divine) [utility]<br>**Prerequisites:** Divination sphere (Greater Divine [range], Scrying (advanced), Viewing (divine)), caster level 15th.<br>When using the Scrying advanced talent, you may spend an additional spell point to decrease the action needed to concentrate on the effect by 1 step (normally a full-round action to a standard). … |
 
-### Phoenix Resurgence (fire, spirit) (`phoenix-resurgence`)
+### Penetrating Divination (`penetrating-divination`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1313) vs `nature-2` (`nature-2.txt`, L83, exact)
-- **Token match:** recall `0.8495`, precision `0.7524` (93 vs 105 words)
-- **Changed numbers/dice/levels:** `+5 -> 5`, `+once`
-- **Changed negations:** `+only`
-- **On mismatching page only (missing from canonical):** `feed on flames`, `wielder`, `flames`
-- **On canonical page only (missing from mismatching):** `package resist elements spirit`, `elements spirit caster level`, `caster level`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L739) vs `divination` (`divination.txt`, L679, exact)
+- **Token match:** recall `0.8`, precision `0.7711` (80 vs 83 words)
+- **Changed numbers/dice/levels:** `+15`, `-15`, `+30`, `-30`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `or 15 ft of wood`
+- **On canonical page only (missing from mismatching):** `caster level`, `15 feet of wood or dirt`, `feet`
 
-| `advanced-talents` (L1313) | `nature-2` (L83, exact) |
+| `advanced-talents` (L739) | `divination` (L679, exact) |
 |---|---|
-| … **Prerequisites:** Nature Sphere, Feed on Flames, Fire Wielder, Wreath of Flames, 1st CL or higher.<br>In response to gaining the disabled or dying condition, as an instantaneous effect, you may as an immediate action spend 3 spell points to explode into a ball of flame dealing 1d6 fire damage per CL to all creatures within 10 ft. +5 ft. per 5 CLs. … | … **Prerequisites:** Nature sphere ((fire) package, Resist Elements (spirit), Wreath Of Elements (spirit)), caster level 1st.<br>In response to gaining the disabled or dying condition, as an instantaneous effect, you may as an immediate action spend 3 spell points to explode into a ball of flame dealing 1d6 fire damage per caster level to all creatures within 10 feet + 5 feet per 5 caster levels. … |
+| … **Prerequisites:** Divination sphere, 1st CL or higher.<br>When using Divination sphere talents or abilities, any divine or sense abilities normally blocked by dense substances, can now penetrate 5 ft of stone, 6 inches of common metal, a half inch of lead, or 15 ft of wood. … | … **Prerequisites:** Divination sphere, caster level 1st.<br>When using Divination sphere talents or abilities, any divine or sense abilities normally blocked by dense substances, can now penetrate 15 feet of wood or dirt, 5 feet of stone, 6 inches of common metal, or a half inch of lead. … |
 
-### Rapid Growth (plant, geomancing) (`rapid-growth`)
+### Trapfinding (sense) (`trapfinding`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1319) vs `nature-2` (`nature-2.txt`, L89, exact)
-- **Token match:** recall `0.9793`, precision `0.9616` (435 vs 443 words)
-- **Changed numbers/dice/levels:** `+2`
-- **On mismatching page only (missing from canonical):** `grow plants`, `cl or higher`, `its`
-- **On canonical page only (missing from mismatching):** `plant package create nature geomancing caster level`, `2`, `radius`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L774) vs `divination` (`divination.txt`, L751, exact)
+- **Token match:** recall `0.8704`, precision `0.8868` (54 vs 53 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `skill`
+- **On canonical page only (missing from mismatching):** `sense caster level`, `caster level`, `magic`
 
-| `advanced-talents` (L1319) | `nature-2` (L89, exact) |
+| `advanced-talents` (L774) | `divination` (L751, exact) |
 |---|---|
-| … **Prerequisites:** Nature sphere, Grow Plants, 15th CL or higher.<br>You may spend 3 spell points to create a massive growth of plantlife.<br>This affects up to a 1 mile area in one of the following ways:<br>Change Terrain: You may change the terrain in this area to forest or jungle. … | … **Prerequisites:** Nature sphere ((plant) package, Create Nature (geomancing)), caster level 15th.<br>You may spend 3 spell points to create a massive growth of plantlife.<br>This affects up to a 1/2 mile radius area in one of the following ways:<br>**Change Terrain:** You may change the terrain in this area to forest or jungle. … |
+| ++++ ##000000\|Trapfinding (sense)##<br>**Prerequisites:** Divination sphere, See Hazard, 1st CL or higher.<br>You may spend a spell point to gain a special sense that lets you add 1/2 your CL to Perception skill checks made to locate traps and to Disable Device skill checks (minimum +1). In addition, you may disable magical traps as a rogue. | ++++ Trapfinding (sense)<br>**Prerequisites:** Divination sphere (See Hazard (sense)), caster level 1st.<br>You may spend a spell point to gain a special sense that lets you add 1/2 your caster level to Perception checks made to locate traps and to Disable Device checks (minimum +1). In addition, you may disable magic traps as a rogue. |
 
-### Volcano (`volcano`)
+### Unobscured Vision (sense) (`unobscured-vision`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1345) vs `nature-2` (`nature-2.txt`, L117, exact)
-- **Token match:** recall `0.8435`, precision `0.8503` (377 vs 374 words)
-- **Changed numbers/dice/levels:** `+80`, `+8d6`, `-80`, `-8d6`, `+7`
-- **On mismatching page only (missing from canonical):** `move`, `cl or higher`, `ft`
-- **On canonical page only (missing from mismatching):** `package manipulate nature geomancing caster level`, `feet`, `feet`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L788) vs `divination` (`divination.txt`, L769, exact)
+- **Token match:** recall `0.8734`, precision `0.9324` (79 vs 74 words)
+- **Changed numbers/dice/levels:** `-30`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `your`, `of unobscured vision is 30 feet`
+- **On canonical page only (missing from mismatching):** `sense caster level`, `within close`
 
-| `advanced-talents` (L1345) | `nature-2` (L117, exact) |
+| `advanced-talents` (L788) | `divination` (L769, exact) |
 |---|---|
-| ++++ ##000000\|Volcano## [Core]<br>**Prerequisites:** Nature sphere, Move Fire, 15th CL or higher.<br>As a concentration effect, you may spend 2 spell points to call lava up from deep within the earth.<br>This lava bursts from a 10 ft wide hole in the ground centered within range and creates a spout 10 ft high per 2 CLs. … | ++++ Volcano (fire, geomancing)<br>**Prerequisites:** Nature sphere ((fire) package, Manipulate Nature (geomancing)), caster level 15th.<br>As a concentration effect, you may spend 2 spell points to call lava up from deep within the earth.<br>This lava bursts from a 10 feet wide hole in the ground centered within range and creates a spout 10 feet high per 2 caster levels. … |
-
-### Wildfire (fire) (`wildfire`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1366) vs `nature-2` (`nature-2.txt`, L141, exact)
-- **Token match:** recall `0.9048`, precision `0.8736` (84 vs 87 words)
-- **On mismatching page only (missing from canonical):** `requirements`, `greater`, `cl or higher`
-- **On canonical page only (missing from mismatching):** `prerequisites`, `fire package ranged geomancy`, `caster level`
-
-| `advanced-talents` (L1366) | `nature-2` (L141, exact) |
-|---|---|
-| … **Requirements:** Nature Sphere, Greater Range x2, 5th CL or higher.<br>When using affect fire, you may spend 3 spell points to send forth a burst of heat that targets everything within a radius of 1000 ft. + 100 ft. per CL. … | … **Prerequisites:** Nature sphere ((fire) package, Ranged Geomancy [range] x2), caster level 5th.<br>When using affect fire, you may spend 3 spell points to send forth a burst of heat that targets everything within a radius of 1000 feet + 100 feet per caster level. … |
-
-## `advanced-talents` vs `telekinesis` (6)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `telekinesis.txt`
-
-### Affix (`affix`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1463) vs `telekinesis` (`telekinesis.txt`, L303, exact)
-- **Token match:** recall `0.9691`, precision `0.8393` (194 vs 224 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `force`, `make`
-- **On canonical page only (missing from mismatching):** `advanced`, `caster level`, `lift`
-
-| `advanced-talents` (L1463) | `telekinesis` (L303, exact) |
-|---|---|
-| … **Prerequisites:** Telekinesis Sphere, Effortless Telekinesis, Idle Concentration, 10th CL or higher<br>By spending two spell points, you may permanently affix a single object you are lifting with your telekinesis to a specific point in space.<br>This is an instantaneous effect that binds the object to that specific point, preventing it from moving in any direction even due to gravity. … | … **Prerequisites:** Telekinesis sphere (Effortless Telekinesis (advanced), Idle Concentration), caster level 10th<br>By spending two spell points, you may permanently affix a single object you are lifting with your telekinesis to a specific point in space.<br>This is an instantaneous effect that binds the object to that specific point, preventing it from moving in any direction even due to gravity. … |
-
-### Choking Grasp (`choking-grasp`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1481) vs `telekinesis` (`telekinesis.txt`, L329, exact)
-- **Token match:** recall `0.9429`, precision `0.9429` (140 vs 140 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `make`, `in the`
-- **On canonical page only (missing from mismatching):** `caster level`, `succeed at`, `succeed at`
-
-| `advanced-talents` (L1481) | `telekinesis` (L329, exact) |
-|---|---|
-| … **Prerequisites:** Telekinesis Sphere, Telekinetic Crush, 15th CL or higher<br>As either a stand-alone standard action or as part of maintaining a Hostile Lift, you may spend 2 spell points to suffocate a target within your telekinesis range. … | … **Prerequisites:** Telekinesis sphere (Telekinetic Crush), caster level 15th.<br>As either a stand-alone standard action or as part of maintaining a Hostile Lift, you may spend 2 spell points to suffocate a target within your telekinesis range. … |
-
-### Disperse Force (`disperse-force`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1487) vs `telekinesis` (`telekinesis.txt`, L337, exact)
-- **Token match:** recall `0.9457`, precision `0.9457` (92 vs 92 words)
-- **On mismatching page only (missing from canonical):** `deflect`, `catch`, `cl or higher`
-- **On canonical page only (missing from mismatching):** `reactions telekinetic push caster level`
-
-| `advanced-talents` (L1487) | `telekinesis` (L337, exact) |
-|---|---|
-| … **Prerequisites:** Telekinesis Sphere, Deflect, Quick Catch,10th CL or higher<br>You can apply an opposing force at the right times, canceling out offensive forces.<br>As an immediate action whenever you would take damage, you may spend two spell points to negate that damage. … | … **Prerequisites:** Telekinesis sphere (Quick Reactions, Telekinetic Push), caster level 10th.<br>You can apply an opposing force at the right times, canceling out offensive forces.<br>As an immediate action whenever you would take damage, you may spend two spell points to negate that damage. … |
-
-### Effortless Telekinesis (`effortless-telekinesis`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1493) vs `telekinesis` (`telekinesis.txt`, L343, exact)
-- **Token match:** recall `0.8864`, precision `0.8667` (44 vs 45 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `cl`
-- **On canonical page only (missing from mismatching):** `caster level`, `caster level`, `caster level`
-
-| `advanced-talents` (L1493) | `telekinesis` (L343, exact) |
-|---|---|
-| ++++ ##000000\|Effortless Telekinesis## [Core]<br>**Prerequisites:** Telekinesis sphere, 10th CL or higher.<br>When you use your telekinesis to lift creatures or objects and spend a spell point to create a sustained force on them, the sustained force persists for 1 hour per CL instead of 1 minute per CL. | ++++ Effortless Telekinesis<br>**Prerequisites:** Telekinesis sphere, caster level 10th.<br>When you use your telekinesis to lift creatures or objects and spend a spell point to create a Sustained Force on them, the Sustained Force persists for 1 hour per caster level instead of 1 minute per caster level. |
-
-### Gravity Manipulation (`gravity-manipulation`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1507) vs `telekinesis` (`telekinesis.txt`, L357, exact)
-- **Token match:** recall `0.971`, precision `0.8758` (138 vs 153 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `make`
-- **On canonical page only (missing from mismatching):** `caster level`, `if you are already spending a spell point for gravity ...`, `attempt`
-
-| `advanced-talents` (L1507) | `telekinesis` (L357, exact) |
-|---|---|
-| … **Prerequisites:** Telekinesis Sphere, Gravity Shift, 15th CL or higher.<br>When you use Gravity Shift, you may spend two spell points instead of one to have greater control over gravity.<br>You may create or manipulate areas of no gravity or objective gravity, and may apply any gravity trait to any area. … | … **Prerequisites:** Telekinesis sphere (Gravity Shift), caster level 15th.<br>When you use Gravity Shift, you may spend two spell points (instead of one, if you are already spending a spell point for Gravity Shift, otherwise you must spend both) to have greater control over gravity.<br>You may create or manipulate areas of no gravity or objective gravity, and may apply any gravity trait to any area. … |
-
-### Linear Acceleration (`linear-acceleration`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1517) vs `telekinesis` (`telekinesis.txt`, L367, exact)
-- **Token match:** recall `0.9325`, precision `0.6756` (163 vs 225 words)
-- **Changed numbers/dice/levels:** `+5`
-- **Changed negations:** `+cannot`, `+nor`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `any`, `regardless`
-- **On canonical page only (missing from mismatching):** `caster level`, `tying it to a target or location within line of ...`, `that`
-
-| `advanced-talents` (L1517) | `telekinesis` (L367, exact) |
-|---|---|
-| … **Prerequisites:** Telekinesis Sphere, Acceleration, Greater Speed, 10th CL or higher<br>You may spend 2 spell points as a standard action to fling an object you are currently lifting at immense speeds, causing it to immediately pass out of your control as it races towards any target in line of sight, regardless of distance. … | … **Prerequisites:** Telekinesis sphere (Acceleration, Greater Speed), caster level 10th.<br>You may spend 2 spell points as a standard action to fling an object you are currently lifting at immense speeds, tying it to a target or location within line of sight, causing it to immediately pass out of your control as it races towards that target, to a maximum distance of 5 miles. … |
+| … **Prerequisites:** Divination sphere, Ghost Sight, 10th CL or higher.<br>You may spend 3 spell points to gain a special sense that grants the ability to see into and through solid matter.<br>Your range of unobscured vision is 30 feet, with the viewer seeing as if he were looking at something in normal light even if there is no illumination. … | … **Prerequisites:** Divination sphere (Ghost Sight (sense)), caster level 10th.<br>You may spend 3 spell points to gain a special sense that grants the ability to see into and through solid matter within close range, with the viewer seeing as if he were looking at something in normal light even if there is no illumination. … |
 
 ## `sphere-focused-feats` vs `destruction` (6)
 
@@ -1213,11 +755,11 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 ### Energy Snake (`energy-snake`)
 
 - **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L483) vs `destruction` (`destruction.txt`, L869, exact)
-- **Token match:** recall `0.7531`, precision `0.7625` (81 vs 80 words)
-- **Changed numbers/dice/levels:** `-2`
+- **Token match:** recall `0.7654`, precision `0.775` (81 vs 80 words)
+- **Changed numbers/dice/levels:** `2 -> 1`, `-1`
 - **Changed negations:** `-instead`
-- **On mismatching page only (missing from canonical):** `benefits`, `2 spell points instead of`, `consumes`
-- **On canonical page only (missing from mismatching):** `blast shape benefit`, `spell point`, `damages`
+- **On mismatching page only (missing from canonical):** `benefits`, `2`, `instead of 1`
+- **On canonical page only (missing from mismatching):** `blast shape benefit`, `1`, `damages`
 
 | `sphere-focused-feats` (L483) | `destruction` (L869, exact) |
 |---|---|
@@ -1428,255 +970,255 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 |---|---|
 | ++++ Terrain Strider [Apoc]<br>**Prerequisites:** Nature sphere.<br>**Benefit:** You are much less affected by terrain that has been enchanted or magically manipulated to impede you, based upon what geomancing packages you possess. Gain a +4 circumstance bonus to saving throws against any Nature sphere talents or abilities from a geomancing package you possess.<br>[[# protection-feats]] | ++++ Terrain Strider<br>**Prerequisite:** Nature sphere.<br>**Benefit:** You are much less affected by terrain that has been enchanted or magically manipulated to impede you, based upon what packages you possess. Gain a +4 circumstance bonus to saving throws against any Nature sphere talents or abilities from a package you possess. |
 
-## `advanced-talents` vs `death` (5)
+## `advanced-talents` vs `conjuration` (5)
 
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `death.txt`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `conjuration.txt`
 
-### Corpse Forge (`corpse-forge`)
+### Greater Altered Size (form) (`greater-altered-size`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L473) vs `death` (`death.txt`, L380, exact)
-- **Token match:** recall `0.7755`, precision `0.8769` (147 vs 130 words)
-- **Changed numbers/dice/levels:** `-two`
-- **Changed negations:** `-cannot`, `+cannot`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `close range or the range of`, `masters presence whichever is greater`
-- **On canonical page only (missing from mismatching):** `caster level`, `a`, `dominion range`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L166) vs `conjuration` (`conjuration.txt`, L703, exact)
+- **Token match:** recall `0.675`, precision `0.9474` (80 vs 57 words)
+- **Changed numbers/dice/levels:** `-+2`, `-+4`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `ability score changes are cumulative original size new size str ...`
+- **On canonical page only (missing from mismatching):** `form caster level`
 
-| `advanced-talents` (L473) | `death` (L380, exact) |
+| `advanced-talents` (L166) | `conjuration` (L703, exact) |
 |---|---|
-| ++++ Corpse Forge<br>**Prerequisites:** Death sphere, Corpse Manipulation, 3rd CL or higher.<br>As standard action, you can destroy one undead you reanimated and control within close range (or the range of your Master’s Presence, whichever is greater) to add its Hit Dice to another undead you reanimated and control within range. … | ++++ Corpse Forge (dominion) [Gravecaller's HB]<br>**Prerequisites:** Death sphere (Corpse Manipulation), caster level 3rd.<br>As a standard action, you can destroy one undead you reanimated and control within your dominion range to add its Hit Dice to another undead you reanimated and control within range. … |
+| … **Prerequisites:** Conjuration sphere, Altered size, 15th CL or higher.<br>You may increase the size of a Huge companion to Gargantuan or a Gargantuan companion to Colossal.<br>You may decrease the size of a Diminutive companion to Fine.<br>Ability score changes are cumulative:<br>\|\|~ Original Size \|\|~ New Size \|\|~ Str \|\|~ Dex \|\|~ Con \|\|<br>\|\| Diminutive \|\| Fine \|\| - \|\| +2 \|\| - \|\| … | … **Prerequisites:** Conjuration sphere (Altered Size (form)), caster level 15th.<br>You may increase the size of a Huge companion to Gargantuan or a Gargantuan companion to Colossal.<br>You may decrease the size of a Diminutive companion to Fine.<br>This talent may be taken more than once for the same companion to enlarge the companion from Gargantuan to Colossal. |
 
-### Create Haunt (`create-haunt`)
+### Mass Summon (`mass-summon`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L479) vs `death` (`death.txt`, L386, exact)
-- **Token match:** recall `0.2132`, precision `0.4085` (136 vs 71 words)
-- **Changed numbers/dice/levels:** `+1`, `+5`, `-1`, `+2`
-- **Changed negations:** `-not`, `-unless`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `a full round action`, `bind the spiritual forces in`
-- **On canonical page only (missing from mismatching):** `caster level`, `1 minute and 5 spell points`, `create`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L189) vs `conjuration` (`conjuration.txt`, L241, exact)
+- **Token match:** recall `0.6452`, precision `0.396` (62 vs 101 words)
+- **Changed numbers/dice/levels:** `+1`, `++1`, `+5`, `-once`
+- **Changed negations:** `+without`
+- **On mismatching page only (missing from canonical):** `prerequisites conjuration sphere extra`, `as part of your summon`, `call`
+- **On canonical page only (missing from mismatching):** `when you summon a`, `summon`, `must`
 
-| `advanced-talents` (L479) | `death` (L386, exact) |
+| `advanced-talents` (L189) | `conjuration` (L241, exact) |
 |---|---|
-| … **Prerequisites:** Death sphere, Haunting Apparition, 5th CL or higher.<br>You may spend a full-round action to bind the spiritual forces in a location, causing it to function as a haunt.<br>Choose a sphere ability with a casting time of 1 standard action or less; creatures who trigger the haunt are affected by that sphere ability. … | … **Prerequisites:** Death sphere (Haunting Apparition), caster level 5th.<br>You may spend 1 minute and 5 spell points to create a haunt with a CR equal to or less than 1/2 your Death sphere caster level.<br>These haunts share your alignment. … |
+| ++++ ##000000\|Mass Summon##<br>**Prerequisites:** Conjuration sphere, Extra Companion.<br>You may spend an additional spell point as part of your summon to call an additional companion that you possess.<br>You may spend 1 additional spell point per companion to summon additional companions you possess.<br>Additional costs to summon each companion must be paid separately. … | ++++ Mass Summon [mass]<br>When you summon a companion, you may spend an additional spell point to summon an additional companion that you possess.<br>You must spend 1 additional spell point per companion, but may summon up to 1 additional companion, +1 per 5 caster levels you possess as part of the same action. … |
 
-### Permanent Undead (`permanent-undead`)
+### Swarm Companion (form) (`swarm-companion`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L503) vs `death` (`death.txt`, L542, exact)
-- **Token match:** recall `0.9375`, precision `0.9474` (96 vs 95 words)
-- **On mismatching page only (missing from canonical):** `lingering`, `cl or higher`, `corpses`
-- **On canonical page only (missing from mismatching):** `sustained`, `caster level`, `corpse`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L233) vs `conjuration` (`conjuration.txt`, L739, exact)
+- **Token match:** recall `0.9756`, precision `0.9524` (123 vs 126 words)
+- **Changed numbers/dice/levels:** `+1d6 -> 1d6`
+- **On mismatching page only (missing from canonical):** `+1d6`, `cl`, `cl`
+- **On canonical page only (missing from mismatching):** `form`, `1d6`, `caster level`
 
-| `advanced-talents` (L503) | `death` (L542, exact) |
+| `advanced-talents` (L233) | `conjuration` (L739, exact) |
 |---|---|
-| … **Prerequisites:** Death Sphere, Lingering Necromancy, 5th CL or higher.<br>When you reanimate a corpses as a skeleton or zombie, you may spend 2 spell points to make the reanimation an instantaneous effect.<br>The undead creature exists independent of your concentration, has no duration, and cannot be dispelled. … | … **Prerequisites:** Death sphere (Sustained Necromancy), caster level 5th.<br>When you reanimate a corpse as a skeleton or zombie, you may spend 2 spell points to make the reanimation an instantaneous effect.<br>The undead creature exists independent of your concentration, has no duration, and cannot be dispelled. … |
+| … **Prerequisites:** Conjuration sphere, Altered Size.<br>You may grant your companion the swarm subtype, with constituent members of Tiny size.<br>Your companion’s swarm damage is 1d6 +1d6 per 3 Hit Dice.<br>At CL 10th, you can reduce the swarm to Diminutive and at CL 15th to Fine. … | … **Prerequisites:** Conjuration sphere (Altered Size (form)).<br>You may grant your companion the swarm subtype, with constituent members of Tiny size.<br>Your companion’s swarm damage is 1d6 + 1d6 per 3 Hit Dice.<br>At caster level 10th, you can reduce the swarm to Diminutive and at caster level 15th to Fine. … |
 
-### Soul Drain (`soul-drain`)
+### Troop Companion (form) (`troop-companion`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L531) vs `death` (`death.txt`, L576, exact)
-- **Token match:** recall `0.9208`, precision `0.9588` (101 vs 97 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `death sphere talent or ability`
-- **On canonical page only (missing from mismatching):** `caster level`, `ghost strike`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L240) vs `conjuration` (`conjuration.txt`, L747, exact)
+- **Token match:** recall `0.9806`, precision `0.9806` (155 vs 155 words)
+- **Changed numbers/dice/levels:** `+1d6 -> 1d6`
+- **On mismatching page only (missing from canonical):** `+1d6`, `a`, `companion`
+- **On canonical page only (missing from mismatching):** `1d6`, `an`, `creature`
 
-| `advanced-talents` (L531) | `death` (L576, exact) |
+| `advanced-talents` (L240) | `conjuration` (L747, exact) |
 |---|---|
-| … **Prerequisites:** Death sphere, 5th CL or higher.<br>Each time you use a Death sphere talent or ability that does not cause negative levels or immediately kill its target (such as Killing Curse), you can choose for it not to count as a death effect, meaning it can affect creatures normally resistant or immune to death effects, such as outsiders with the daemon subtype. … | … **Prerequisites:** Death sphere, caster level 5th.<br>Each time you use a ghost strike that does not cause negative levels or immediately kill its target (such as Killing Curse), you can choose for it not to count as a death effect, meaning it can affect creatures normally resistant or immune to death effects, such as outsiders with the daemon subtype. … |
+| … Your companion’s troop damage is 1d6 +1d6 per 3 Hit Dice with a enhancement bonus, reach, and threatened area per the companion’s attacks (thus a companion with the Battle Companion (form) talent summoned with a reach weapon threatens as a creature of the individual’s size with a reach weapon). … | … Your companion’s troop damage is 1d6 + 1d6 per 3 Hit Dice with an enhancement bonus, reach, and threatened area per the companion’s attacks (thus a companion with the Battle Creature (form) talent summoned with a reach weapon threatens as a creature of the individual’s size with a reach weapon). … |
 
-### Summon Spirit (`summon-spirit`)
+### Vanishing Companion (form) (`vanishing-companion`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L543) vs `death` (`death.txt`, L590, exact)
-- **Token match:** recall `0.9814`, precision `0.9786` (698 vs 700 words)
-- **Changed numbers/dice/levels:** `-1`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `makes`, `cls`
-- **On canonical page only (missing from mismatching):** `caster level`, `succeeds at`, `a`
-
-| `advanced-talents` (L543) | `death` (L590, exact) |
-|---|---|
-| … **Prerequisites:** Death sphere, 5th CL or higher.<br>You may spend 3 spell points and 1 hour to summon the spirit of a dead creature.<br>You must know the exact creature you are trying to summon and be able to designate them (such as their name or place and time of death, etc.) and the more familiar you are with the spirit and the more recently they died, the more likely they are to appear. … | … **Prerequisites:** Death sphere, caster level 5th.<br>You may spend 3 spell points and 1 hour to summon the spirit of a dead creature.<br>You must know the exact creature you are trying to summon and be able to designate them (such as their name or place and time of death, etc.) and the more familiar you are with the spirit and the more recently they died, the more likely they are to appear. … |
-
-## `advanced-talents` vs `enhancement` (5)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `enhancement.txt`
-
-### Antimagic Aegis (`antimagic-aegis`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L797) vs `enhancement` (`enhancement.txt`, L284, exact)
-- **Token match:** recall `0.9756`, precision `0.9091` (82 vs 88 words)
-- **Changed numbers/dice/levels:** `+1st`
-- **On mismatching page only (missing from canonical):** `protection sphere`
-- **On canonical page only (missing from mismatching):** `enhance protection sphere`, `aegis ward caster level 1st`
-
-| `advanced-talents` (L797) | `enhancement` (L284, exact) |
-|---|---|
-| … **Prerequisites:** Enhancement sphere, Protection sphere, Magic Sink, Spell Ward<br>Whenever you use Magic Sink on a creature benefiting from your Spell Ward, or vice versa, you may spend an additional spell point. … | … **Prerequisites:** Enhancement sphere (Magic Sink (enhance)), Protection sphere (Spell Ward (aegis, ward)), caster level 1st.<br>Whenever you use Magic Sink on a creature benefiting from your Spell Ward, or vice versa, you may spend an additional spell point. … |
-
-### Ascetic Control (`ascetic-control`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L803) vs `enhancement` (`enhancement.txt`, L290, exact)
-- **Token match:** recall `0.8113`, precision `0.86` (53 vs 50 words)
-- **Changed numbers/dice/levels:** `+2`, `one -> 24`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `a`, `point`
-- **On canonical page only (missing from mismatching):** `caster level`, `2`, `points`
-
-| `advanced-talents` (L803) | `enhancement` (L290, exact) |
-|---|---|
-| ++++ ##000000\|Ascetic Control##<br>**Prerequisites:** Enhancement sphere, 5th CL or higher.<br>By spending 10 minutes and a spell point, you may downplay the needs of your body until they vanish entirely. While Ascetic Control is active, you do not bleed, and do not need to eat, drink, breathe, or sleep. Ascetic Control lasts one month per use. | ++++ Ascetic Control<br>**Prerequisites:** Enhancement sphere, caster level 5th.<br>By spending 10 minutes and 2 spell points, you may downplay the needs of your body until they vanish entirely. While Ascetic Control is active, you do not bleed, and do not need to breathe, eat, drink, or sleep. Ascetic Control lasts 24 hours. |
-
-### Bestow Life (`bestow-life`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L809) vs `enhancement` (`enhancement.txt`, L296, exact)
-- **Token match:** recall `0.9538`, precision `0.8362` (455 vs 519 words)
-- **Changed numbers/dice/levels:** `+3d6`, `+2d6`, `+one`
-- **On mismatching page only (missing from canonical):** `bestow intelligence`, `cl or higher`, `creature`
-- **On canonical page only (missing from mismatching):** `enhance bestow intelligence enhance caster level`, `construct`, `beast`
-
-| `advanced-talents` (L809) | `enhancement` (L296, exact) |
-|---|---|
-| … **Prerequisites:** Enhancement sphere, Bestow Intelligence, Animate Object, 10th CL or higher.<br>You may spend 3 spell points and 24 hours to bring a plant, animal, or object to life.<br>This is an instantaneous effect, and as such is a permanent change and cannot be dispelled.<br>This has no effect on a creature with an Intelligence of 3 or higher. … | … **Prerequisites:** Enhancement sphere (Animate Object (enhance), Bestow Intelligence (enhance)), caster level 10th.<br>You may spend 3 spell points and 24 hours to bring a plant, animal, construct, or object to life.<br>This is an instantaneous effect, and as such is a permanent change and cannot be dispelled.<br>This has no effect on a creature with an Intelligence of 3 or higher. … |
-
-### Give Magic Life (`give-magic-life`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L824) vs `enhancement` (`enhancement.txt`, L321, exact)
-- **Token match:** recall `0.967`, precision `0.9072` (91 vs 97 words)
-- **Changed negations:** `+instead`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L247) vs `conjuration` (`conjuration.txt`, L755, exact)
+- **Token match:** recall `0.8571`, precision `0.8571` (21 vs 21 words)
 - **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `enhance caster level`, `instead of bestow lifes normal effects`
+- **On canonical page only (missing from mismatching):** `form caster level`
 
-| `advanced-talents` (L824) | `enhancement` (L321, exact) |
+| `advanced-talents` (L247) | `conjuration` (L755, exact) |
 |---|---|
-| … **Prerequisites:** Enhancement sphere, Bestow Intelligence, 10th CL or higher.<br>Whenever you use a non-instantaneous sphere ability, you may spend 2 spell points to give it the Embodiment of Magic template instead of casting it normally; if you do so, it is initially friendly towards you, and will die at the end of the effect’s duration. … | … **Prerequisites:** Enhancement sphere (Bestow Intelligence (enhance)), caster level 10th.<br>Whenever you use a non-instantaneous sphere ability, you may spend 2 spell points to give it the Embodiment of Magic template instead of casting it normally; if you do so, it is initially friendly towards you, and will die at the end of the effect’s duration. … |
+| ++++ ##000000\|Vanishing Companion (form)##<br>**Prerequisites:** Conjuration sphere, Camouflaged Companion, 10th CL or higher.<br>Your companion may use the Stealth skill to hide even while observed.<br>[[# advanced-creation-talents]] | ++++ Vanishing Companion (form)<br>**Prerequisites:** Conjuration sphere (Camouflaged Companion (form)), caster level 10th.<br>Your companion may use the Stealth skill to hide even while observed. |
 
-### Referential Enhancements (`referential-enhancements`)
+## `advanced-talents` vs `creation` (5)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L832) vs `enhancement` (`enhancement.txt`, L355, exact)
-- **Token match:** recall `0.8174`, precision `0.8868` (115 vs 106 words)
-- **Changed negations:** `-only`, `-not`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `say`
-- **On canonical page only (missing from mismatching):** `mass caster level`, `foot`, `caster`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `creation.txt`
 
-| `advanced-talents` (L832) | `enhancement` (L355, exact) |
+### Dissolution (alter) (`dissolution`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L270) vs `creation` (`creation.txt`, L412, exact)
+- **Token match:** recall `0.9416`, precision `0.9416` (137 vs 137 words)
+- **On mismatching page only (missing from canonical):** `greater destroy`, `ft`, `point`
+- **On canonical page only (missing from mismatching):** `foot`, `to`, `points`
+
+| `advanced-talents` (L270) | `creation` (L412, exact) |
 |---|---|
-| … **Prerequisites:** Enhancement sphere, Deep Enhancement, Mass Enhancement, 15th CL or higher.<br>Whenever you use Mass Enhancement, you may spend 2 additional spell points to have the enhancement affect a 30 ft. burst instead. … | … **Prerequisites:** Enhancement sphere (Deep Enhancement, Mass Enhancement [mass]), caster level 15th.<br>Whenever you use Mass Enhancement, you may spend 2 additional spell points to have the enhancement affect a 30-foot burst instead. … |
+| … **Prerequisites:** Creation sphere, Greater Destroy, Potent Alteration.<br>You may spend a spell point when using destroy on a non-magical, unattended object.<br>The ability doesn’t deal damage and instead simply disintegrates as much as a 10- ft. cube of nonliving matter. … | … **Prerequisites:** Creation sphere (Potent Alteration).<br>You may spend a spell point when using Destroy on a non-magical, unattended object.<br>The ability does not deal damage and instead simply disintegrates as much as a 10-foot cube of nonliving matter. … |
 
-## `advanced-talents` vs `fate` (5)
+### Material Body (alter) (`material-body`)
 
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `fate.txt`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L309) vs `creation` (`creation.txt`, L497, exact)
+- **Token match:** recall `0.933`, precision `0.9076` (179 vs 184 words)
+- **Changed numbers/dice/levels:** `-20`, `+20`
+- **On mismatching page only (missing from canonical):** `expanded materials`, `cl or higher`, `cl`
+- **On canonical page only (missing from mismatching):** `any material talent`, `alter caster level`, `caster level`
 
-### Compel Possessor (`compel-possessor`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L869) vs `fate` (`fate.txt`, L573, exact)
-- **Token match:** recall `0.9552`, precision `0.8649` (67 vs 74 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `word geas advanced word greater geas advanced`, `advanced caster level`
-
-| `advanced-talents` (L869) | `fate` (L573, exact) |
+| `advanced-talents` (L309) | `creation` (L497, exact) |
 |---|---|
-| … **Prerequisites:** Fate sphere, Exorcism, Mark of Judgment, 15th CL or higher.<br>When you successfully remove an effect or possessor using the Exorcism word, you may spend 3 spell points and one hour to bind the spirit of the target’s possessor.<br>The originator of the effect or possession is placed under the effect of your geas or Mark of Judgment (your choice), regardless of its distance from you. | … **Prerequisites:** Fate sphere (Exorcism (word), Geas (advanced, word), Greater Geas (advanced), Mark Of Judgment (advanced)), caster level 15th.<br>When you successfully remove an effect or possessor using the Exorcism word, you may spend 3 spell points and one hour to bind the spirit of the target’s possessor. … |
+| … **Prerequisites:** Creation sphere, Expanded Materials, Change Material, 5th CL or higher.<br>You may spend a spell point to change a willing, touched creature’s skin into another solid material you can create as long as you maintain concentration to a maximum of 1 minute per CL.<br>You may spend an additional spell point to maintain this effect without concentration. … | … **Prerequisites:** Creation sphere (any (material) talent, Change Material (alter)), caster level 5th.<br>You may spend a spell point to change a willing, touched creature’s skin into another solid material you can create as long as you maintain concentration to a maximum of 1 minute per caster level.<br>You may spend an additional spell point to maintain this effect without concentration. … |
 
-### Consecrated Ground (`consecrated-ground`)
+### Magma Mastery (`magma-mastery`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L875) vs `fate` (`fate.txt`, L579, exact)
-- **Token match:** recall `0.9375`, precision `0.9231` (64 vs 65 words)
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L321) vs `creation` (`creation.txt`, L491, exact)
+- **Token match:** recall `0.6333`, precision `0.5938` (30 vs 32 words)
+- **On mismatching page only (missing from canonical):** `expanded materials`, `nature sphere fire package cl`, `or higher`
+- **On canonical page only (missing from mismatching):** `material caster level`, `feet`, `object lava and magma count as a harmful liquid`
+
+| `advanced-talents` (L321) | `creation` (L491, exact) |
+|---|---|
+| ++++ ##000000\|Magma Mastery##<br>**Prerequisites:** Creation sphere, Expanded Materials: Plasma Production, Nature sphere (Fire package), CL 10th or higher.<br>You may create or alter lava and magma (3 cubic ft. equals a Small creature). | ++++ Magma Mastery (material)<br>**Prerequisites:** Creation sphere (Plasma Production (material)), caster level 10th.<br>You may create or alter lava and magma (3 cubic feet equals a Small object). Lava and magma count as a harmful liquid. |
+
+### Mythical Material Maker (`mythical-material-maker`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L327) vs `creation` (`creation.txt`, L507, exact)
+- **Token match:** recall `0.9542`, precision `0.817` (131 vs 153 words)
+- **On mismatching page only (missing from canonical):** `expanded materials`, `cl or higher`, `cl`
+- **On canonical page only (missing from mismatching):** `any material talent caster level`, `caster level`, `this can be done permanently with costly creation though the ...`
+
+| `advanced-talents` (L327) | `creation` (L507, exact) |
+|---|---|
+| ++++ ##000000\|Mythical Material Maker##<br>**Prerequisites:** Creation sphere, Expanded Materials, 15th CL or higher.<br>Add adamantine and any similarly incredibly rare material that is known to you, subject to GM discretion, to the list of materials you can create.<br>Treat your CL as 1/2 for determining both size and duration for effects involving adamantine and similar extremely rare materials. … | ++++ Mythical Material Maker (material)<br>**Prerequisites:** Creation sphere (any (material) talent), caster level 15th.<br>Add adamantine and any similarly incredibly rare material that is known to you, subject to GM discretion, to the list of materials you can create. … |
+
+### Ooze Originator (create) (`ooze-originator`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L335) vs `creation` (`creation.txt`, L515, exact)
+- **Token match:** recall `0.9298`, precision `0.9298` (171 vs 171 words)
+- **On mismatching page only (missing from canonical):** `expanded materials`, `cl`, `or higher`
+- **On canonical page only (missing from mismatching):** `material caster level`, `an`, `hit dice`
+
+| `advanced-talents` (L335) | `creation` (L515, exact) |
+|---|---|
+| … **Prerequisites:** Creation sphere, Expanded Materials: Acidic Creation, CL 5th or higher.<br>You may create and animate a self-sustaining ooze creature.<br>You must spend an additional spell point for every 4 HD of the desired ooze; you cannot create an ooze with more HD than your CL or that is larger than you can create. … | … **Prerequisites:** Creation sphere (Acidic Creation (material)), caster level 5th.<br>You may create and animate an ooze creature.<br>You must spend an additional spell point for every 4 Hit Dice of the desired ooze; you cannot create an ooze with more Hit Dice than your caster level or that is larger than you can create. … |
+
+## `advanced-talents` vs `illusion` (5)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `illusion.txt`
+
+### Deceive Dweomer (`deceive-dweomer`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L967) vs `illusion` (`illusion.txt`, L414, exact)
+- **Token match:** recall `0.9481`, precision `0.5328` (77 vs 137 words)
+- **Changed negations:** `+not`
 - **On mismatching page only (missing from canonical):** `cl or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `caster level`, `caster level`, `caster`
+- **On canonical page only (missing from mismatching):** `illusion sphere`, `sensory magic caster level`, `caster level`
 
-| `advanced-talents` (L875) | `fate` (L579, exact) |
+| `advanced-talents` (L967) | `illusion` (L414, exact) |
 |---|---|
-| … **Prerequisites:** Fate sphere, Bound Consecration, 5th CL or higher.<br>When you use a consecration that remains in place using Bound Consecration, you may spend three spell points to allow the effect to continue for 2 hours per CL without concentration.<br>You may take this talent a second time at 10th level, which allows you to spend three spell points to make the effect permanent. | … **Prerequisites:** Fate sphere (Bound Consecration), caster level 5th.<br>When you use a consecration that remains in place using Bound Consecration, you may spend three spell points to allow the effect to continue for 2 hours per caster level without concentration. … |
+| … **Prerequisites:** Manipulate Aura, 1st CL or higher.<br>As a trick, you may add half your CL as an enhancement bonus to Use Magic Device checks to emulate a race, class feature, ability score or alignment.<br>This bonus lasts for 1 minute. … | … **Prerequisites:** Illusion sphere (Manipulate Aura (sensory, magic)), caster level 1st.<br>As a trick, you may add half your caster level as an enhancement bonus to Use Magic Device checks to emulate a race, class feature, ability score or alignment.<br>This bonus lasts for 1 minute. … |
 
-### Execration (`execration`)
+### Distant Deception (`distant-deception`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L905) vs `fate` (`fate.txt`, L629, exact)
-- **Token match:** recall `0.9126`, precision `0.9216` (103 vs 102 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `curse`, `talent`
-- **On canonical page only (missing from mismatching):** `caster level`, `with the curse descriptor`, `miracle`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L974) vs `illusion` (`illusion.txt`, L422, exact)
+- **Token match:** recall `0.871`, precision `0.8182` (62 vs 66 words)
+- **Changed numbers/dice/levels:** `+100 -> 100`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `ft +100 ft`, `cl`
+- **On canonical page only (missing from mismatching):** `illusion sphere`, `range`, `caster level`
 
-| `advanced-talents` (L905) | `fate` (L629, exact) |
+| `advanced-talents` (L974) | `illusion` (L422, exact) |
 |---|---|
-| … **Prerequisites:** Fate sphere, at least one curse (word) talent, 10th CL or higher.<br>When you spend a spell point to allow a curse (word) talent to continue without concentration, you may spend an additional 2 spell points to increase the duration to permanent. … | … **Prerequisites:** Fate sphere (at least one [curse] (word) talent), caster level 10th.<br>When you spend a spell point to allow a word with the [curse] descriptor to continue without concentration, you may spend an additional 2 spell points to increase the duration to permanent. … |
+| … **Prerequisites:** Ranged Illusion x2, 5th CL or higher.<br>Your illusion range improves to 1,000 ft. +100 ft. per CL.<br>To place glamers on a creature or object beyond long range you must be able to individually identify them.<br>To apply sensory talents to figments at greater than long range you must be able to experience the corresponding sensation created by the figment. | … **Prerequisites:** Illusion sphere (Ranged Illusion [range] x2), caster level 5th.<br>Your illusion range improves to 1,000 feet + 100 feet per caster level.<br>To place glamers on a creature or object beyond long range you must be able to individually identify them. … |
 
-### Greater Geas (`greater-geas`)
+### Expand Illusion (`expand-illusion`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L933) vs `fate` (`fate.txt`, L673, exact)
-- **Token match:** recall `0.9412`, precision `0.9195` (85 vs 87 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `cl`
-- **On canonical page only (missing from mismatching):** `advanced caster level`, `caster level`, `caster level`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L984) vs `illusion` (`illusion.txt`, L428, exact)
+- **Token match:** recall `0.3514`, precision `0.8864` (111 vs 44 words)
+- **Changed numbers/dice/levels:** `-1st`, `-5`, `-3rd`, `-10`, `-5th`, `-15` (+2 more)
+- **On mismatching page only (missing from canonical):** `enlarge`, `cl or higher`, `cl illusion maximum size maximum size in cubes 1st medium ...`
+- **On canonical page only (missing from mismatching):** `sphere enlarged illusion caster level`
 
-| `advanced-talents` (L933) | `fate` (L673, exact) |
+| `advanced-talents` (L984) | `illusion` (L428, exact) |
 |---|---|
-| ++++ ##000000\|Greater Geas## [Core]<br>**Prerequisites:** Fate sphere, Geas, 10th CL or higher<br>Your geas becomes more powerful.<br>Targets of your geas no longer gain a saving throw against the effect, and you may target any creature, not only those with fewer hit dice than your CL. … | ++++ Greater Geas [utility]<br>**Prerequisites:** Fate sphere (Geas (advanced)), caster level 10th.<br>Your geas becomes more powerful.<br>Targets of your geas no longer gain a saving throw against the effect, and you may target any creature, not only those with fewer Hit Dice than your caster level. … |
+| … **Prerequisites:** Enlarge Illusion, 1st CL or higher.<br>When creating an illusion, you may spend an additional spell point to improve its size by one step.<br>You may spend an additional spell point per 5 levels to improve its size by an additional step.<br>\|\| CL \|\|~ Illusion Maximum Size \|\|~ Maximum Size in cubes \|\|<br>\|\| 1st \|\| Medium \|\| 5-ft. cube \|\|<br>\|\| 3rd \|\| Large \|\| 10-ft. cube \|\| … | … **Prerequisites:** Illusion sphere (Enlarged Illusion), caster level 1st.<br>When creating an illusion, you may spend an additional spell point to improve its size by one step.<br>You may spend an additional spell point per 5 levels to improve its size by an additional step. |
 
-### Mark of Judgment (curse) (`mark-of-judgment`)
+### Oblivious (suppression) (`oblivious`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L945) vs `fate` (`fate.txt`, L699, exact)
-- **Token match:** recall `0.96`, precision `0.8889` (75 vs 81 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `advanced word`, `advanced caster level`, `or at your discretion`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1003) vs `illusion` (`illusion.txt`, L288, exact)
+- **Token match:** recall `0.2368`, precision `0.1125` (38 vs 80 words)
+- **Changed numbers/dice/levels:** `-5th`, `+one`
+- **Changed negations:** `+not`, `+cannot`
+- **On mismatching page only (missing from canonical):** `prerequisites silence 5th cl or higher those`, `your silence`, `succeed on`
+- **On canonical page only (missing from mismatching):** `when applying a glamer to a target you may choose ...`, `one if the target fails their saving throw against the ...`, `attempt`
 
-| `advanced-talents` (L945) | `fate` (L699, exact) |
+| `advanced-talents` (L1003) | `illusion` (L288, exact) |
 |---|---|
-| … **Prerequisites:** Fate sphere, Geas, Greater Geas, 10th CL or higher.<br>Your geas gains a permanent duration, as well as a more immediate effect.<br>If the target breaks the geas even once, it immediately suffers a permanent -8 penalty to all ability scores or another punishment of equal strength designated at the time of casting. … | … **Prerequisites:** Fate sphere (Geas (advanced, word), Greater Geas (advanced)), caster level 10th.<br>Your geas gains a permanent duration, as well as a more immediate effect.<br>If the target breaks the geas even once, it immediately suffers a permanent -8 penalty to all ability scores or another punishment of equal strength designated at the time of casting. … |
+| ++++ Oblivious (suppression)<br>**Prerequisites:** Silence, 5th CL or higher.<br>Those affected by your silence must succeed on an additional Will save to even be aware that they are under its effects.<br>Failure indicates they behave normally despite a lack of sensation. | ++++ Oblivious<br>When applying a glamer to a target, you may choose to do so subtly, such that they might not even realize they have been affected by one.<br>If the target fails their saving throw against the glamer, they must attempt an additional Will saving throw.<br>On a failure they do not realize they have been glamered. … |
 
-## `advanced-talents` vs `mind` (5)
+### Phantom Pain (`phantom-pain`)
 
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `mind.txt`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1037) vs `illusion` (`illusion.txt`, L471, exact)
+- **Token match:** recall `0.8571`, precision `0.7742` (28 vs 31 words)
+- **Changed numbers/dice/levels:** `-twice`
+- **On mismatching page only (missing from canonical):** `twice`, `cl or higher`
+- **On canonical page only (missing from mismatching):** `illusion sphere`, `sensory touch x2 caster level`
 
-### Deadly Vision (charm) (`deadly-vision`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1196) vs `mind` (`mind.txt`, L563, exact)
-- **Token match:** recall `0.9674`, precision `0.8812` (92 vs 101 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `charm caster level`, `as a greater charm`, `this is a fear effect`
-
-| `advanced-talents` (L1196) | `mind` (L563, exact) |
+| `advanced-talents` (L1037) | `illusion` (L471, exact) |
 |---|---|
-| … **Prerequisites:** Mind sphere, Vision, 10th CL or higher.<br>You may spend 2 spell points to give the target a vision of the most fearsome creature imaginable, pulling its subconscious fears into a shape before its eyes.<br>Only the target can see this vision, although you may see the vague shape of the creature the target is seeing.<br>The target first gets a Will save to recognize the image as unreal. | … **Prerequisites:** Mind sphere (Vision (charm)), caster level 10th.<br>As a greater charm, you may spend 2 spell points to give the target a vision of the most fearsome creature imaginable, pulling its subconscious fears into a shape before its eyes.<br>Only the target can see this vision, although you may see the vague shape of the creature the target is seeing. … |
+| ++++ Phantom Pain<br>**Prerequisites:** Illusionary Touch (twice), 5th CL or higher.<br>Improve the damage done by figments by your casting ability modifier (applying your casting ability modifier a total of twice). | ++++ Phantom Pain<br>**Prerequisites** Illusion sphere (Illusionary Touch (sensory, touch) x2), caster level 5th.<br>Improve the damage done by figments by your casting ability modifier (applying your casting ability modifier a total of twice). |
 
-### Greater Communication (`greater-communication`)
+## `advanced-talents` vs `telekinesis` (5)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1202) vs `mind` (`mind.txt`, L589, exact)
-- **Token match:** recall `0.82`, precision `0.7455` (100 vs 110 words)
-- **Changed numbers/dice/levels:** `-25`
-- **Changed negations:** `-no`, `+no`
-- **On mismatching page only (missing from canonical):** `read mind`, `cl or higher`, `25 words for the greater charm no word limit for ...`
-- **On canonical page only (missing from mismatching):** `charm caster level`, `you no longer require line of sight or line of ...`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `telekinesis.txt`
 
-| `advanced-talents` (L1202) | `mind` (L589, exact) |
+### Affix (`affix`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1463) vs `telekinesis` (`telekinesis.txt`, L303, exact)
+- **Token match:** recall `0.9691`, precision `0.8393` (194 vs 224 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `force`, `make`
+- **On canonical page only (missing from mismatching):** `advanced`, `caster level`, `lift`
+
+| `advanced-talents` (L1463) | `telekinesis` (L303, exact) |
 |---|---|
-| ++++ ##000000\|Greater Communication## [Core]<br>**Prerequisites:** Mind sphere, Read Mind, Project Thoughts, 10th CL or higher.<br>So long as you are personally familiar with the subject, you may spend an additional spell point to use your Project Thoughts charm across any distance, even across planes (although there is a 5% chance a cross-planar sending simply doesn’t arrive). … | ++++ Greater Communication [utility]<br>**Prerequisites:** Mind sphere (Project Thoughts (charm)), caster level 10th.<br>So long as you are personally familiar with the subject, you may spend an additional spell point to use your Project Thoughts charm across any distance, even across planes (although there is a 5% chance a cross-planar sending simply does not arrive). … |
+| … **Prerequisites:** Telekinesis Sphere, Effortless Telekinesis, Idle Concentration, 10th CL or higher<br>By spending two spell points, you may permanently affix a single object you are lifting with your telekinesis to a specific point in space.<br>This is an instantaneous effect that binds the object to that specific point, preventing it from moving in any direction even due to gravity. … | … **Prerequisites:** Telekinesis sphere (Effortless Telekinesis (advanced), Idle Concentration), caster level 10th<br>By spending two spell points, you may permanently affix a single object you are lifting with your telekinesis to a specific point in space.<br>This is an instantaneous effect that binds the object to that specific point, preventing it from moving in any direction even due to gravity. … |
 
-### Insanity (mind) (`insanity`)
+### Choking Grasp (`choking-grasp`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1208) vs `mind` (`mind.txt`, L597, exact)
-- **Token match:** recall `0.8923`, precision `0.9206` (65 vs 63 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `restore mind and body`
-- **On canonical page only (missing from mismatching):** `charm caster level`, `make whole`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1481) vs `telekinesis` (`telekinesis.txt`, L329, exact)
+- **Token match:** recall `0.9429`, precision `0.9429` (140 vs 140 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `make`, `in the`
+- **On canonical page only (missing from mismatching):** `caster level`, `succeed at`, `succeed at`
 
-| `advanced-talents` (L1208) | `mind` (L597, exact) |
+| `advanced-talents` (L1481) | `telekinesis` (L329, exact) |
 |---|---|
-| ++++ ##000000\|Insanity (mind)## [Core]<br>**Prerequisites:** Mind sphere, Confusion, 10th CL or higher.<br>When applying a confusion charm to a target, you may spend an additional spell point to change this charm into an instantaneous effect.<br>The charm has no duration and cannot be dispelled. … | ++++ Insanity<br>**Prerequisites:** Mind sphere (Confusion (charm)), caster level 10th.<br>When applying a Confusion charm to a target, you may spend an additional spell point to change this charm into an instantaneous effect.<br>The charm has no duration and cannot be dispelled. … |
+| … **Prerequisites:** Telekinesis Sphere, Telekinetic Crush, 15th CL or higher<br>As either a stand-alone standard action or as part of maintaining a Hostile Lift, you may spend 2 spell points to suffocate a target within your telekinesis range. … | … **Prerequisites:** Telekinesis sphere (Telekinetic Crush), caster level 15th.<br>As either a stand-alone standard action or as part of maintaining a Hostile Lift, you may spend 2 spell points to suffocate a target within your telekinesis range. … |
 
-### Recondite Stimuli (`recondite-stimuli`)
+### Disperse Force (`disperse-force`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1232) vs `mind` (`mind.txt`, L661, exact)
-- **Token match:** recall `0.8214`, precision `0.8142` (112 vs 113 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `mindless constructs oozes plants vermin`, `undead are treated`
-- **On canonical page only (missing from mismatching):** `caster level`, `bypassing any type based immunity to mind affecting effects these ...`, `treating mindless creatures`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1487) vs `telekinesis` (`telekinesis.txt`, L337, exact)
+- **Token match:** recall `0.9457`, precision `0.9457` (92 vs 92 words)
+- **On mismatching page only (missing from canonical):** `deflect`, `catch`, `cl or higher`
+- **On canonical page only (missing from mismatching):** `reactions telekinetic push caster level`
 
-| `advanced-talents` (L1232) | `mind` (L661, exact) |
+| `advanced-talents` (L1487) | `telekinesis` (L337, exact) |
 |---|---|
-| … **Prerequisites:** Mind sphere, 1st CL or higher.<br>You can reach the minds of creatures thought, by some, to be untouchable by the mental arts.<br>When you gain this talent, you may choose plants and oozes, or one creature type from the following list: constructs, vermin, or undead.<br>Once selected, you may affect creatures of that creature type with your charms and other mind-affecting effects. … | … **Prerequisites:** Mind sphere, caster level 1st.<br>You can reach the minds of creatures thought, by some, to be untouchable by the mental arts.<br>When you gain this talent, you may choose plants and oozes, or one creature type from the following list: constructs, vermin, or undead. … |
+| … **Prerequisites:** Telekinesis Sphere, Deflect, Quick Catch,10th CL or higher<br>You can apply an opposing force at the right times, canceling out offensive forces.<br>As an immediate action whenever you would take damage, you may spend two spell points to negate that damage. … | … **Prerequisites:** Telekinesis sphere (Quick Reactions, Telekinetic Push), caster level 10th.<br>You can apply an opposing force at the right times, canceling out offensive forces.<br>As an immediate action whenever you would take damage, you may spend two spell points to negate that damage. … |
 
-### Subtlety (aegis) (`subtlety`)
+### Gravity Manipulation (`gravity-manipulation`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1427) vs `mind` (`mind.txt`, L106, exact)
-- **Token match:** recall `0.034`, precision `0.2051` (235 vs 39 words)
-- **Changed numbers/dice/levels:** `-5th`, `+one`, `+second`
-- **Changed negations:** `-not`, `-without`, `-only`
-- **On mismatching page only (missing from canonical):** `prerequisites 5th cl or higher`, `creature with this aegis is surrounded by a field of ...`, `the character properly without assistance from`
-- **On canonical page only (missing from mismatching):** `if`, `succeeds on their save against one of your charms they ...`, `second will save`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1507) vs `telekinesis` (`telekinesis.txt`, L357, exact)
+- **Token match:** recall `0.971`, precision `0.8758` (138 vs 153 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `make`
+- **On canonical page only (missing from mismatching):** `caster level`, `if you are already spending a spell point for gravity ...`, `attempt`
 
-| `advanced-talents` (L1427) | `mind` (L106, exact) |
+| `advanced-talents` (L1507) | `telekinesis` (L357, exact) |
 |---|---|
-| ++++ ##000000\|Subtlety (aegis)## [Abj.<br>HB]<br>**Prerequisites:** 5th CL or higher.<br>A creature with this aegis is surrounded by a field of magical energy that interferes with other forms of magic.<br>Rather than producing an obvious spell resistance effect, however, the creature with the aegis becomes hidden from sphere abilities and supernatural abilities. … | ++++ Subtlety<br>If a target succeeds on their save against one of your charms, they must immediately attempt a second Will save.<br>If they fail this second save, they do not realize they were the subject of an attempted mental assault. |
+| … **Prerequisites:** Telekinesis Sphere, Gravity Shift, 15th CL or higher.<br>When you use Gravity Shift, you may spend two spell points instead of one to have greater control over gravity.<br>You may create or manipulate areas of no gravity or objective gravity, and may apply any gravity trait to any area. … | … **Prerequisites:** Telekinesis sphere (Gravity Shift), caster level 15th.<br>When you use Gravity Shift, you may spend two spell points (instead of one, if you are already spending a spell point for Gravity Shift, otherwise you must spend both) to have greater control over gravity.<br>You may create or manipulate areas of no gravity or objective gravity, and may apply any gravity trait to any area. … |
+
+### Linear Acceleration (`linear-acceleration`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1517) vs `telekinesis` (`telekinesis.txt`, L367, exact)
+- **Token match:** recall `0.9325`, precision `0.6756` (163 vs 225 words)
+- **Changed numbers/dice/levels:** `+5`
+- **Changed negations:** `+cannot`, `+nor`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `any`, `regardless`
+- **On canonical page only (missing from mismatching):** `caster level`, `tying it to a target or location within line of ...`, `that`
+
+| `advanced-talents` (L1517) | `telekinesis` (L367, exact) |
+|---|---|
+| … **Prerequisites:** Telekinesis Sphere, Acceleration, Greater Speed, 10th CL or higher<br>You may spend 2 spell points as a standard action to fling an object you are currently lifting at immense speeds, causing it to immediately pass out of your control as it races towards any target in line of sight, regardless of distance. … | … **Prerequisites:** Telekinesis sphere (Acceleration, Greater Speed), caster level 10th.<br>You may spend 2 spell points as a standard action to fling an object you are currently lifting at immense speeds, tying it to a target or location within line of sight, causing it to immediately pass out of your control as it races towards that target, to a maximum distance of 5 miles. … |
 
 ## `necrosis-feats` vs `death` (5)
 
@@ -1742,168 +1284,109 @@ Mismatching archive file: `necrosis-feats.txt` — Canonical archive file: `deat
 |---|---|
 | … **Prerequisites:** Death sphere.<br>**Benefit:** By spending 8 hours creating an intense mystical connection between you and an object, you can designate it as your phylactery.<br>When you would die/be destroyed from hit point loss, you can spend a spell point as an immediate action to transfer your soul to your phylactery, as long as it is in close range. … | … **Prerequisite:** Death sphere.<br>**Benefit:** You gain +1 spell point.<br>By spending 8 hours creating an intense mystical connection between you and an object, you can designate it as your phylactery.<br>When you would die/ be destroyed from hit point loss, you can spend a spell point as an immediate action to transfer your soul to your phylactery, as long as it is in close range. … |
 
-## `sphere-focused-feats` vs `enhancement` (5)
+## `advanced-talents` vs `enhancement` (4)
 
-Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file: `enhancement.txt`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `enhancement.txt`
 
-### Complex Animations (`complex-animations`)
+### Antimagic Aegis (`antimagic-aegis`)
 
-- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L645) vs `enhancement` (`enhancement.txt`, L435, exact)
-- **Token match:** recall `0.4667`, precision `0.3182` (15 vs 22 words)
-- **Changed numbers/dice/levels:** `++1`
-- **On mismatching page only (missing from canonical):** `an additional creation`, `whenever you use animate object`
-- **On canonical page only (missing from mismatching):** `enhancement sphere`, `enhance`, `when using the animate object enhancement the animated objects`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L797) vs `enhancement` (`enhancement.txt`, L284, exact)
+- **Token match:** recall `0.9756`, precision `0.9091` (82 vs 88 words)
+- **Changed numbers/dice/levels:** `+1st`
+- **On mismatching page only (missing from canonical):** `protection sphere`
+- **On canonical page only (missing from mismatching):** `enhance protection sphere`, `aegis ward caster level 1st`
 
-| `sphere-focused-feats` (L645) | `enhancement` (L435, exact) |
+| `advanced-talents` (L797) | `enhancement` (L284, exact) |
 |---|---|
-| ++++ Complex Animations<br>**Prerequisites:** Animate Object.<br>**Benefit:** You gain an additional creation point whenever you use Animate Object. | ++++ Complex Animations<br>**Prerequisites:** Enhancement sphere (Animate Object (enhance)).<br>**Benefit:** When using the Animate Object enhancement, the animated objects you create gain +1 construction point. |
+| … **Prerequisites:** Enhancement sphere, Protection sphere, Magic Sink, Spell Ward<br>Whenever you use Magic Sink on a creature benefiting from your Spell Ward, or vice versa, you may spend an additional spell point. … | … **Prerequisites:** Enhancement sphere (Magic Sink (enhance)), Protection sphere (Spell Ward (aegis, ward)), caster level 1st.<br>Whenever you use Magic Sink on a creature benefiting from your Spell Ward, or vice versa, you may spend an additional spell point. … |
 
-### Enchanted Animation (`enchanted-animation`)
+### Ascetic Control (`ascetic-control`)
 
-- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L657) vs `enhancement` (`enhancement.txt`, L447, exact)
-- **Token match:** recall `0.8806`, precision `0.9516` (67 vs 62 words)
-- **Changed numbers/dice/levels:** `-one`
-- **On mismatching page only (missing from canonical):** `at least one additional talent from any sphere`
-- **On canonical page only (missing from mismatching):** `enhancement sphere`, `enhance`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L803) vs `enhancement` (`enhancement.txt`, L290, exact)
+- **Token match:** recall `0.8302`, precision `0.88` (53 vs 50 words)
+- **Changed numbers/dice/levels:** `+2`, `one -> 24`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `a`, `breathe`
+- **On canonical page only (missing from mismatching):** `caster level`, `2`, `breathe`
 
-| `sphere-focused-feats` (L657) | `enhancement` (L447, exact) |
+| `advanced-talents` (L803) | `enhancement` (L290, exact) |
 |---|---|
-| … **Prerequisites:** Animate Object, at least one additional talent from any sphere.<br>**Benefit:** Whenever you create an animated object, you may spend a spell point to grant it a single use of one of your sphere abilities; if the sphere ability costs spell points to use, you must pay for that cost when granting it.<br>It may use that sphere ability as if you had cast it yourself. | … **Prerequisites:** Enhancement sphere (Animate Object (enhance)).<br>**Benefit:** Whenever you create an animated object, you may spend a spell point to grant it a single use of one of your sphere abilities; if the sphere ability costs spell points to use, you must pay for that cost when granting it.<br>It may use that sphere ability as if you had cast it yourself. |
+| ++++ ##000000\|Ascetic Control##<br>**Prerequisites:** Enhancement sphere, 5th CL or higher.<br>By spending 10 minutes and a spell point, you may downplay the needs of your body until they vanish entirely. While Ascetic Control is active, you do not bleed, and do not need to eat, drink, breathe, or sleep. Ascetic Control lasts one month per use. | ++++ Ascetic Control<br>**Prerequisites:** Enhancement sphere, caster level 5th.<br>By spending 10 minutes and 2 spell points, you may downplay the needs of your body until they vanish entirely. While Ascetic Control is active, you do not bleed, and do not need to breathe, eat, drink, or sleep. Ascetic Control lasts 24 hours. |
 
-### Mounted Magician (`mounted-magician`)
+### Give Magic Life (`give-magic-life`)
 
-- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L663) vs `enhancement` (`enhancement.txt`, L550, exact)
-- **Token match:** recall `0.9074`, precision `0.9074` (54 vs 54 words)
-- **On mismatching page only (missing from canonical):** `casting class feature enhancement sphere`
-- **On canonical page only (missing from mismatching):** `enhancement sphere casting class feature`
-
-| `sphere-focused-feats` (L663) | `enhancement` (L550, exact) |
-|---|---|
-| ++++ Mounted Magician [Core]<br>**Prerequisites:** Casting class feature, Enhancement sphere, Handle Animal 3 ranks, Ride 3 ranks.<br>**Benefit:** When targeting yourself with an enhancement, your mount also gains the benefits of that enhancement. This lasts as long as you are both enhanced and mounted. If you dismount or are unseated, your mount loses the benefit of your enhancement. | ++++ Mounted Magician<br>**Prerequisites:** Handle Animal 3 ranks, Ride 3 ranks, Enhancement sphere, casting class feature.<br>**Benefit:** When targeting yourself with an enhancement, your mount also gains the benefits of that enhancement. This lasts as long as you are both enhanced and mounted. If you dismount or are unseated, your mount loses the benefit of your enhancement. |
-
-### Solid Illusions (`solid-illusions`)
-
-- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L710) vs `enhancement` (`enhancement.txt`, L600, exact)
-- **Token match:** recall `0.9492`, precision `0.549` (59 vs 102 words)
-- **Changed negations:** `+unless`
-- **On mismatching page only (missing from canonical):** `access to the`
-- **On canonical page only (missing from mismatching):** `illusion sphere`, `sensory touch x2`, `any`
-
-| `sphere-focused-feats` (L710) | `enhancement` (L600, exact) |
-|---|---|
-| ++++ Solid Illusions<br>**Prerequisites:** Access to the Enhancement sphere, Illusionary Touch.<br>**Benefit:** You may enhance illusions you create as if they were actually the creatures and objects they appear to be. … | ++++ Solid Illusions (Dual Sphere)<br>**Prerequisites:** Enhancement sphere, Illusion sphere (Illusionary Touch (sensory, touch) x2).<br>**Benefit:** You may enhance any illusions you create as if they were actually the creatures and objects they appear to be. … |
-
-### Floating Panoply (`floating-panoply`)
-
-- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L1050) vs `enhancement` (`enhancement.txt`, L504, exact)
-- **Token match:** recall `0.8462`, precision `0.7674` (39 vs 43 words)
-- **Changed numbers/dice/levels:** `-7th`, `+7th`
-- **On mismatching page only (missing from canonical):** `caster level 7th enhancing`, `mass enhancement`
-- **On canonical page only (missing from mismatching):** `enhancement sphere mass enhancement`, `sphere`, `enhancing telekinesis caster level 7th`
-
-| `sphere-focused-feats` (L1050) | `enhancement` (L504, exact) |
-|---|---|
-| ++++ Floating Panoply<br>**Prerequisites:** Caster level 7th, Enhancing Telekinesis, Divided Mind, Mass Enhancement<br>**Benefit:** When you use the Enhancing Telekinesis feat, you may spend a spell point to enhance every item you lift with Divided Mind, following the restrictions of Mass Enhancement. | ++++ Floating Panoply<br>**Prerequisites:** Enhancement sphere (Mass Enhancement), Telekinesis sphere (Divided Mind), Enhancing Telekinesis, caster level 7th.<br>**Benefit:** When you use the Enhancing Telekinesis feat, you may spend a spell point to enhance every item you lift with Divided Mind, following the restrictions of Mass Enhancement. |
-
-## `advanced-talents` vs `dark` (4)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `dark.txt`
-
-### Lightless Penumbra (shadow) (`lightless-penumbra`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L392) vs `dark` (`dark.txt`, L374, exact)
-- **Token match:** recall `0.9341`, precision `0.5152` (91 vs 165 words)
-- **Changed negations:** `+not`
-- **On mismatching page only (missing from canonical):** `mein`, `cl or higher`, `mein`
-- **On canonical page only (missing from mismatching):** `mien shadow caster level`, `mien`, `caster level`
-
-| `advanced-talents` (L392) | `dark` (L374, exact) |
-|---|---|
-| … **Prerequisites:** Dark sphere, Shadowed Mein, 1st CL or higher.<br>By spending an additional spell point you may render your Shadowed Mein entirely opaque, protecting the target from harm from daylight, magical or normal, and granting a bonus equal to your CL on saves against light, pattern, and vision-based effects. … | … **Prerequisites:** Dark sphere (Shadowed Mien (shadow)), caster level 1st.<br>By spending an additional spell point you may render your shadowed mien entirely opaque, protecting the target from harm from daylight, magical or normal, and granting a bonus equal to your caster level on saves against light, pattern, and vision-based effects. … |
-
-### Midnight (darkness) (`midnight`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L408) vs `dark` (`dark.txt`, L392, exact)
-- **Token match:** recall `0.8929`, precision `0.9259` (28 vs 27 words)
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L824) vs `enhancement` (`enhancement.txt`, L321, exact)
+- **Token match:** recall `0.967`, precision `0.9072` (91 vs 97 words)
+- **Changed negations:** `+instead`
 - **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `caster level`
+- **On canonical page only (missing from mismatching):** `enhance caster level`, `instead of bestow lifes normal effects`
 
-| `advanced-talents` (L408) | `dark` (L392, exact) |
+| `advanced-talents` (L824) | `enhancement` (L321, exact) |
 |---|---|
-| ++++ ##000000\|Midnight (darkness)## [Core]<br>**Prerequisites:** Dark Sphere, Greater Darkness, 10th CL or higher.<br>You may spend 2 additional spell points to increase the area of your darkness to a 2 mile radius. | ++++ Midnight (darkness)<br>**Prerequisites:** Dark sphere (Greater Darkness), caster level 10th.<br>You may spend 2 additional spell points to increase the area of your darkness to a 2 mile radius. |
+| … **Prerequisites:** Enhancement sphere, Bestow Intelligence, 10th CL or higher.<br>Whenever you use a non-instantaneous sphere ability, you may spend 2 spell points to give it the Embodiment of Magic template instead of casting it normally; if you do so, it is initially friendly towards you, and will die at the end of the effect’s duration. … | … **Prerequisites:** Enhancement sphere (Bestow Intelligence (enhance)), caster level 10th.<br>Whenever you use a non-instantaneous sphere ability, you may spend 2 spell points to give it the Embodiment of Magic template instead of casting it normally; if you do so, it is initially friendly towards you, and will die at the end of the effect’s duration. … |
 
-### Pitch Black (`pitch-black`)
+### Referential Enhancements (`referential-enhancements`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L422) vs `dark` (`dark.txt`, L406, exact)
-- **Token match:** recall `0.9091`, precision `0.9` (99 vs 100 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `and even see in darkness`, `ft`
-- **On canonical page only (missing from mismatching):** `darkness caster level`, `or even see in darkness`, `or`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L832) vs `enhancement` (`enhancement.txt`, L355, exact)
+- **Token match:** recall `0.8174`, precision `0.8868` (115 vs 106 words)
+- **Changed negations:** `-only`, `-not`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `say`
+- **On canonical page only (missing from mismatching):** `mass caster level`, `foot`, `caster`
 
-| `advanced-talents` (L422) | `dark` (L406, exact) |
+| `advanced-talents` (L832) | `enhancement` (L355, exact) |
 |---|---|
-| … **Prerequisites:** Dark sphere, Pure Darkness, 10th CL or higher<br>Pure Darkness no longer counts against the number of (darkness) talents you may apply to an area of darkness.<br>In addition, when you apply the effects of Pure Darkness to your darkness, you may spend an additional spell point to make an even deeper area of shadow. … | … **Prerequisites:** Dark sphere (Pure Darkness (darkness)), caster level 10th.<br>Pure Darkness no longer counts against the number of (darkness) talents you may apply to an area of darkness.<br>In addition, when you apply the effects of Pure Darkness to your darkness, you may spend an additional spell point to make an even deeper area of shadow. … |
+| … **Prerequisites:** Enhancement sphere, Deep Enhancement, Mass Enhancement, 15th CL or higher.<br>Whenever you use Mass Enhancement, you may spend 2 additional spell points to have the enhancement affect a 30 ft. burst instead. … | … **Prerequisites:** Enhancement sphere (Deep Enhancement, Mass Enhancement [mass]), caster level 15th.<br>Whenever you use Mass Enhancement, you may spend 2 additional spell points to have the enhancement affect a 30-foot burst instead. … |
 
-### Shadow Double (shadow) (`shadow-double`)
+## `advanced-talents` vs `nature-2` (4)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L430) vs `dark` (`dark.txt`, L423, exact)
-- **Token match:** recall `0.9811`, precision `0.8725` (265 vs 298 words)
-- **Changed numbers/dice/levels:** `+1`
-- **On mismatching page only (missing from canonical):** `animated`, `cl or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `animated`, `advanced shadow shadow`, `caster level`
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `nature-2.txt`
 
-| `advanced-talents` (L430) | `dark` (L423, exact) |
+### Eternal Steel (metal, plantlife, geomancing) (`eternal-steel`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1271) vs `nature-2` (`nature-2.txt`, L33, exact)
+- **Token match:** recall `0.7083`, precision `0.2446` (48 vs 139 words)
+- **Changed numbers/dice/levels:** `+0`
+- **Changed negations:** `+instead`
+- **On mismatching page only (missing from canonical):** `prerequisite`, `geomancing plantlife geomancing`, `cl or higher`
+- **On canonical page only (missing from mismatching):** `prerequisites`, `package plant package`, `advanced caster level`
+
+| `advanced-talents` (L1271) | `nature-2` (L33, exact) |
 |---|---|
-| … **Prerequisites:** Dark sphere, Shadow Lurk, Animated Shadow, 15th CL or higher.<br>You may spend 3 spell points as a standard action to split off your shadow to act as an independent creature unwaveringly loyal to you for one hour per CL.<br>Your shadow double has the same attributes and statistics as you do, but half as many hit points, and its copies of your equipment are entirely non-magical. … | … **Prerequisites:** Dark sphere (Animated Shadow (advanced, shadow), Shadow Lurk (shadow)), caster level 15th.<br>You may spend 3 spell points as a standard action to split off your shadow to act as an independent creature unwaveringly loyal to you for one hour per caster level. … |
+| ++++ ##000000\|Eternal Steel (metal, plantlife, geomancing)##<br>**Prerequisite:** Nature Sphere, Metal Geomancing, Plantlife Geomancing, Living Steel, 8th CL or higher.<br>As an instantaneous effect, you may as a standard action spend 3 spell points to grant one metal creature or metal object regeneration 1 (acid).<br>The amount of regeneration increases by +1 per 10 CLs. | ++++ Eternal Steel (metal and plant, geomancing)<br>**Prerequisites:** Nature sphere ((metal) package, (plant) package, Living Steel (advanced)), caster level 8th.<br>As a standard action, you may spend 3 spell points to permanently grant one metal creature or metal object regeneration 1 (acid).<br>The amount of regeneration increases by +1 per 10 caster levels. … |
 
-## `advanced-talents` vs `light` (4)
+### Materials of Legend (metal) (`materials-of-legend`)
 
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `light.txt`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1295) vs `nature-2` (`nature-2.txt`, L57, exact)
+- **Token match:** recall `0.8889`, precision `0.8727` (54 vs 55 words)
+- **On mismatching page only (missing from canonical):** `prerequisite`, `expanded ore`, `cl or higher`
+- **On canonical page only (missing from mismatching):** `prerequisites`, `package metal mastery metal`, `caster level`
 
-### Daylight (light) (`daylight`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1125) vs `light` (`light.txt`, L334, exact)
-- **Token match:** recall `0.9302`, precision `0.9524` (43 vs 42 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `caster level`
-
-| `advanced-talents` (L1125) | `light` (L334, exact) |
+| `advanced-talents` (L1295) | `nature-2` (L57, exact) |
 |---|---|
-| ++++ ##000000\|Daylight (light)## [Core]<br>**Prerequisites:** Light sphere, 10th CL or higher.<br>When causing an object to shed bright light, you may spend 2 additional spell points to cause the object to shed bright light for a 2 mile radius and normal light for 5 miles beyond that. | ++++ Daylight (light)<br>**Prerequisites:** Light sphere, caster level 10th.<br>When causing an object to shed bright light, you may spend 2 additional spell points to cause the object to shed bright light for a 2 mile radius and normal light for 5 miles beyond that. |
+| ++++ ##000000\|Materials of Legend (metal)##<br>**Prerequisite:** Nature Sphere, Metal Geomancing, Expanded Ore, 10th CL or higher.<br>You may spend 2 additional spell points when using your recover ore ability, if you do you may treat the ore in the ground so that when it surfaces, you recover your choice of Elysian Bronze, Fire-Forged Steel, or Frost-Forged Steel. | ++++ Materials Of Legend (metal, geomancing)<br>**Prerequisites:** Nature sphere ((metal) package, Metal Mastery (metal, geomancing)), caster level 10th.<br>You may spend 2 additional spell points when using your Recover Ore ability, if you do you may treat the ore in the ground so that when it surfaces, you recover your choice of Elysian bronze, fire-forged steel, or frost-forged steel. |
 
-### Prismatic Radiance (light) (`prismatic-radiance`)
+### Phoenix Resurgence (fire, spirit) (`phoenix-resurgence`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1163) vs `light` (`light.txt`, L372, exact)
-- **Token match:** recall `0.9247`, precision `0.8882` (146 vs 152 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `cl`
-- **On canonical page only (missing from mismatching):** `light`, `caster level`, `table prismatic radiance`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1313) vs `nature-2` (`nature-2.txt`, L83, exact)
+- **Token match:** recall `0.8495`, precision `0.7524` (93 vs 105 words)
+- **Changed numbers/dice/levels:** `+5 -> 5`, `+once`
+- **Changed negations:** `+only`
+- **On mismatching page only (missing from canonical):** `feed on flames`, `wielder`, `flames`
+- **On canonical page only (missing from mismatching):** `package resist elements spirit`, `elements spirit caster level`, `caster level`
 
-| `advanced-talents` (L1163) | `light` (L372, exact) |
+| `advanced-talents` (L1313) | `nature-2` (L83, exact) |
 |---|---|
-| … **Prerequisites:** Light sphere, Searing Light, Style, 15th CL or higher.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … | … **Prerequisites:** Light sphere (Searing Light (light), Style), caster level 15th.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>**Table: Prismatic Radiance**<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … |
+| … **Prerequisites:** Nature Sphere, Feed on Flames, Fire Wielder, Wreath of Flames, 1st CL or higher.<br>In response to gaining the disabled or dying condition, as an instantaneous effect, you may as an immediate action spend 3 spell points to explode into a ball of flame dealing 1d6 fire damage per CL to all creatures within 10 ft. +5 ft. per 5 CLs. … | … **Prerequisites:** Nature sphere ((fire) package, Resist Elements (spirit), Wreath Of Elements (spirit)), caster level 1st.<br>In response to gaining the disabled or dying condition, as an instantaneous effect, you may as an immediate action spend 3 spell points to explode into a ball of flame dealing 1d6 fire damage per caster level to all creatures within 10 feet + 5 feet per 5 caster levels. … |
 
-### Radiation (light) (`radiation`)
+### Wildfire (fire) (`wildfire`)
 
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1179) vs `light` (`light.txt`, L389, exact)
-- **Token match:** recall `0.5051`, precision `0.6494` (99 vs 77 words)
-- **Changed numbers/dice/levels:** `-1d2`, `-1`, `-one`, `-two`
-- **Changed negations:** `no -> cannot`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `sickness which functions`, `a poison that deals 1d2 constitution damage and 1 constitution ...`
-- **On canonical page only (missing from mismatching):** `light caster level`, `low`, `described in the radiation blast advanced destruction talent this cannot ...`
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1366) vs `nature-2` (`nature-2.txt`, L141, exact)
+- **Token match:** recall `0.9048`, precision `0.8736` (84 vs 87 words)
+- **On mismatching page only (missing from canonical):** `requirements`, `greater`, `cl or higher`
+- **On canonical page only (missing from mismatching):** `prerequisites`, `fire package ranged geomancy`, `caster level`
 
-| `advanced-talents` (L1179) | `light` (L389, exact) |
+| `advanced-talents` (L1366) | `nature-2` (L141, exact) |
 |---|---|
-| … **Prerequisites:** Light sphere, Irradiance, 10th CL or higher.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation. … | … **Prerequisites:** Light sphere (Irradiance (light)), caster level 10th.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation.<br>Creatures in the area who fail the Fortitude save against nausea also contract low radiation, as described in the Radiation Blast advanced Destruction talent. … |
-
-### Star Genesis (`star-genesis`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1185) vs `light` (`light.txt`, L395, exact)
-- **Token match:** recall `0.9074`, precision `0.9159` (108 vs 107 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `ft`
-- **On canonical page only (missing from mismatching):** `caster level`, `feet`, `feet`
-
-| `advanced-talents` (L1185) | `light` (L395, exact) |
-|---|---|
-| … **Prerequisites:** Light sphere, Intensity Control, 10th CL or higher.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 ft. + 5 ft. per 2 levels instead of just by 10 ft. … | … **Prerequisites:** Light sphere (Intensity Control), caster level 10th.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 feet + 5 feet per 2 levels instead of just by 10 feet. … |
+| … **Requirements:** Nature Sphere, Greater Range x2, 5th CL or higher.<br>When using affect fire, you may spend 3 spell points to send forth a burst of heat that targets everything within a radius of 1000 ft. + 100 ft. per CL. … | … **Prerequisites:** Nature sphere ((fire) package, Ranged Geomancy [range] x2), caster level 5th.<br>When using affect fire, you may spend 3 spell points to send forth a burst of heat that targets everything within a radius of 1000 feet + 100 feet per caster level. … |
 
 ## `sphere-focused-feats` vs `alteration` (4)
 
@@ -1956,6 +1439,58 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 |---|---|
 | ++++ Mutagenic Enhancements<br>**Prerequisites:** Access to the Alteration sphere, at least one (enhance) talent.<br>**Benefit:** Whenever you enhance a creature, you may also give them a trait of your choice, just as if you had used shapeshift on them.<br>Doing so makes the enhancement into a polymorph effect. … | ++++ Mutagenic Enhancements (Dual Sphere)<br>**Prerequisites:** Alteration sphere, Enhancement sphere (any (enhance) ability).<br>**Benefit:** Whenever you enhance a creature, you may also give them a trait of your choice, just as if you had used shapeshift on them.<br>Doing so makes the enhancement into a polymorph effect, but this can stack with other polymorph effects. … |
 
+## `sphere-focused-feats` vs `enhancement` (4)
+
+Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file: `enhancement.txt`
+
+### Complex Animations (`complex-animations`)
+
+- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L645) vs `enhancement` (`enhancement.txt`, L435, exact)
+- **Token match:** recall `0.4667`, precision `0.3182` (15 vs 22 words)
+- **Changed numbers/dice/levels:** `++1`
+- **On mismatching page only (missing from canonical):** `an additional creation`, `whenever you use animate object`
+- **On canonical page only (missing from mismatching):** `enhancement sphere`, `enhance`, `when using the animate object enhancement the animated objects`
+
+| `sphere-focused-feats` (L645) | `enhancement` (L435, exact) |
+|---|---|
+| ++++ Complex Animations<br>**Prerequisites:** Animate Object.<br>**Benefit:** You gain an additional creation point whenever you use Animate Object. | ++++ Complex Animations<br>**Prerequisites:** Enhancement sphere (Animate Object (enhance)).<br>**Benefit:** When using the Animate Object enhancement, the animated objects you create gain +1 construction point. |
+
+### Enchanted Animation (`enchanted-animation`)
+
+- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L657) vs `enhancement` (`enhancement.txt`, L447, exact)
+- **Token match:** recall `0.8806`, precision `0.9516` (67 vs 62 words)
+- **Changed numbers/dice/levels:** `-one`
+- **On mismatching page only (missing from canonical):** `at least one additional talent from any sphere`
+- **On canonical page only (missing from mismatching):** `enhancement sphere`, `enhance`
+
+| `sphere-focused-feats` (L657) | `enhancement` (L447, exact) |
+|---|---|
+| … **Prerequisites:** Animate Object, at least one additional talent from any sphere.<br>**Benefit:** Whenever you create an animated object, you may spend a spell point to grant it a single use of one of your sphere abilities; if the sphere ability costs spell points to use, you must pay for that cost when granting it.<br>It may use that sphere ability as if you had cast it yourself. | … **Prerequisites:** Enhancement sphere (Animate Object (enhance)).<br>**Benefit:** Whenever you create an animated object, you may spend a spell point to grant it a single use of one of your sphere abilities; if the sphere ability costs spell points to use, you must pay for that cost when granting it.<br>It may use that sphere ability as if you had cast it yourself. |
+
+### Solid Illusions (`solid-illusions`)
+
+- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L710) vs `enhancement` (`enhancement.txt`, L600, exact)
+- **Token match:** recall `0.9492`, precision `0.549` (59 vs 102 words)
+- **Changed negations:** `+unless`
+- **On mismatching page only (missing from canonical):** `access to the`
+- **On canonical page only (missing from mismatching):** `illusion sphere`, `sensory touch x2`, `any`
+
+| `sphere-focused-feats` (L710) | `enhancement` (L600, exact) |
+|---|---|
+| ++++ Solid Illusions<br>**Prerequisites:** Access to the Enhancement sphere, Illusionary Touch.<br>**Benefit:** You may enhance illusions you create as if they were actually the creatures and objects they appear to be. … | ++++ Solid Illusions (Dual Sphere)<br>**Prerequisites:** Enhancement sphere, Illusion sphere (Illusionary Touch (sensory, touch) x2).<br>**Benefit:** You may enhance any illusions you create as if they were actually the creatures and objects they appear to be. … |
+
+### Floating Panoply (`floating-panoply`)
+
+- **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L1050) vs `enhancement` (`enhancement.txt`, L504, exact)
+- **Token match:** recall `0.8462`, precision `0.7674` (39 vs 43 words)
+- **Changed numbers/dice/levels:** `-7th`, `+7th`
+- **On mismatching page only (missing from canonical):** `caster level 7th enhancing`, `mass enhancement`
+- **On canonical page only (missing from mismatching):** `enhancement sphere mass enhancement`, `sphere`, `enhancing telekinesis caster level 7th`
+
+| `sphere-focused-feats` (L1050) | `enhancement` (L504, exact) |
+|---|---|
+| ++++ Floating Panoply<br>**Prerequisites:** Caster level 7th, Enhancing Telekinesis, Divided Mind, Mass Enhancement<br>**Benefit:** When you use the Enhancing Telekinesis feat, you may spend a spell point to enhance every item you lift with Divided Mind, following the restrictions of Mass Enhancement. | ++++ Floating Panoply<br>**Prerequisites:** Enhancement sphere (Mass Enhancement), Telekinesis sphere (Divided Mind), Enhancing Telekinesis, caster level 7th.<br>**Benefit:** When you use the Enhancing Telekinesis feat, you may spend a spell point to enhance every item you lift with Divided Mind, following the restrictions of Mass Enhancement. |
+
 ## `sphere-focused-feats` vs `general-feats` (4)
 
 Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file: `general-feats.txt`
@@ -1975,10 +1510,10 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 ### Improved Transformation (`transformation-improved`)
 
 - **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L44) vs `general-feats` (`general-feats.txt`, L659, exact)
-- **Token match:** recall `0.9365`, precision `0.8806` (189 vs 201 words)
+- **Token match:** recall `0.9421`, precision `0.8905` (190 vs 201 words)
 - **Changed numbers/dice/levels:** `-5th`, `+5th`, `+one`
 - **On mismatching page only (missing from canonical):** `5th`, `or higher`, `form`
-- **On canonical page only (missing from mismatching):** `5th`, `transformation`, `spell point`
+- **On canonical page only (missing from mismatching):** `5th`, `transformation`, `one set of`
 
 | `sphere-focused-feats` (L44) | `general-feats` (L659, exact) |
 |---|---|
@@ -2009,6 +1544,162 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 |---|---|
 | … **Prerequisites:** Destruction sphere, 5th caster level or higher<br>Benefit: You may accept 2 or more points of Constitution burn as a free action.<br>Doing so grants 1 temporary spell point per 2 points of burn that expires at the end of your turn.<br>Half the damage of any destructive blast these temporary spell points are spent on becomes untyped damage and the blast bypasses spell resistance. … | … **Prerequisite:** Caster level 5th.<br>**Benefit:** You may accept 2 or more points of Constitution burn as a free action.<br>Doing so grants 1 temporary spell point per 2 points of burn that expires at the end of your turn.<br>If these temporary spell points are spent on a sphere effect that deals damage, half that damage becomes untyped damage and the effect bypasses spell resistance. … |
 
+## `advanced-talents` vs `dark` (3)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `dark.txt`
+
+### Lightless Penumbra (shadow) (`lightless-penumbra`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L392) vs `dark` (`dark.txt`, L374, exact)
+- **Token match:** recall `0.9341`, precision `0.5152` (91 vs 165 words)
+- **Changed negations:** `+not`
+- **On mismatching page only (missing from canonical):** `mein`, `cl or higher`, `mein`
+- **On canonical page only (missing from mismatching):** `mien shadow caster level`, `mien`, `caster level`
+
+| `advanced-talents` (L392) | `dark` (L374, exact) |
+|---|---|
+| … **Prerequisites:** Dark sphere, Shadowed Mein, 1st CL or higher.<br>By spending an additional spell point you may render your Shadowed Mein entirely opaque, protecting the target from harm from daylight, magical or normal, and granting a bonus equal to your CL on saves against light, pattern, and vision-based effects. … | … **Prerequisites:** Dark sphere (Shadowed Mien (shadow)), caster level 1st.<br>By spending an additional spell point you may render your shadowed mien entirely opaque, protecting the target from harm from daylight, magical or normal, and granting a bonus equal to your caster level on saves against light, pattern, and vision-based effects. … |
+
+### Pitch Black (`pitch-black`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L422) vs `dark` (`dark.txt`, L406, exact)
+- **Token match:** recall `0.9091`, precision `0.9` (99 vs 100 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `and even see in darkness`, `ft`
+- **On canonical page only (missing from mismatching):** `darkness caster level`, `or even see in darkness`, `or`
+
+| `advanced-talents` (L422) | `dark` (L406, exact) |
+|---|---|
+| … **Prerequisites:** Dark sphere, Pure Darkness, 10th CL or higher<br>Pure Darkness no longer counts against the number of (darkness) talents you may apply to an area of darkness.<br>In addition, when you apply the effects of Pure Darkness to your darkness, you may spend an additional spell point to make an even deeper area of shadow. … | … **Prerequisites:** Dark sphere (Pure Darkness (darkness)), caster level 10th.<br>Pure Darkness no longer counts against the number of (darkness) talents you may apply to an area of darkness.<br>In addition, when you apply the effects of Pure Darkness to your darkness, you may spend an additional spell point to make an even deeper area of shadow. … |
+
+### Shadow Double (shadow) (`shadow-double`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L430) vs `dark` (`dark.txt`, L423, exact)
+- **Token match:** recall `0.9811`, precision `0.8725` (265 vs 298 words)
+- **Changed numbers/dice/levels:** `+1`
+- **On mismatching page only (missing from canonical):** `animated`, `cl or higher`, `cl`
+- **On canonical page only (missing from mismatching):** `animated`, `advanced shadow shadow`, `caster level`
+
+| `advanced-talents` (L430) | `dark` (L423, exact) |
+|---|---|
+| … **Prerequisites:** Dark sphere, Shadow Lurk, Animated Shadow, 15th CL or higher.<br>You may spend 3 spell points as a standard action to split off your shadow to act as an independent creature unwaveringly loyal to you for one hour per CL.<br>Your shadow double has the same attributes and statistics as you do, but half as many hit points, and its copies of your equipment are entirely non-magical. … | … **Prerequisites:** Dark sphere (Animated Shadow (advanced, shadow), Shadow Lurk (shadow)), caster level 15th.<br>You may spend 3 spell points as a standard action to split off your shadow to act as an independent creature unwaveringly loyal to you for one hour per caster level. … |
+
+## `advanced-talents` vs `death` (3)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `death.txt`
+
+### Corpse Forge (`corpse-forge`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L473) vs `death` (`death.txt`, L380, exact)
+- **Token match:** recall `0.7755`, precision `0.8769` (147 vs 130 words)
+- **Changed numbers/dice/levels:** `-two`
+- **Changed negations:** `-cannot`, `+cannot`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `close range or the range of`, `masters presence whichever is greater`
+- **On canonical page only (missing from mismatching):** `caster level`, `a`, `dominion range`
+
+| `advanced-talents` (L473) | `death` (L380, exact) |
+|---|---|
+| ++++ Corpse Forge<br>**Prerequisites:** Death sphere, Corpse Manipulation, 3rd CL or higher.<br>As standard action, you can destroy one undead you reanimated and control within close range (or the range of your Master’s Presence, whichever is greater) to add its Hit Dice to another undead you reanimated and control within range. … | ++++ Corpse Forge (dominion) [Gravecaller's HB]<br>**Prerequisites:** Death sphere (Corpse Manipulation), caster level 3rd.<br>As a standard action, you can destroy one undead you reanimated and control within your dominion range to add its Hit Dice to another undead you reanimated and control within range. … |
+
+### Create Haunt (`create-haunt`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L479) vs `death` (`death.txt`, L386, exact)
+- **Token match:** recall `0.2132`, precision `0.4085` (136 vs 71 words)
+- **Changed numbers/dice/levels:** `+1`, `+5`, `-1`, `+2`
+- **Changed negations:** `-not`, `-unless`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `a full round action`, `bind the spiritual forces in`
+- **On canonical page only (missing from mismatching):** `caster level`, `1 minute and 5 spell point`, `create`
+
+| `advanced-talents` (L479) | `death` (L386, exact) |
+|---|---|
+| … **Prerequisites:** Death sphere, Haunting Apparition, 5th CL or higher.<br>You may spend a full-round action to bind the spiritual forces in a location, causing it to function as a haunt.<br>Choose a sphere ability with a casting time of 1 standard action or less; creatures who trigger the haunt are affected by that sphere ability. … | … **Prerequisites:** Death sphere (Haunting Apparition), caster level 5th.<br>You may spend 1 minute and 5 spell points to create a haunt with a CR equal to or less than 1/2 your Death sphere caster level.<br>These haunts share your alignment. … |
+
+### Soul Drain (`soul-drain`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L531) vs `death` (`death.txt`, L576, exact)
+- **Token match:** recall `0.9208`, precision `0.9588` (101 vs 97 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `death sphere talent or ability`
+- **On canonical page only (missing from mismatching):** `caster level`, `ghost strike`
+
+| `advanced-talents` (L531) | `death` (L576, exact) |
+|---|---|
+| … **Prerequisites:** Death sphere, 5th CL or higher.<br>Each time you use a Death sphere talent or ability that does not cause negative levels or immediately kill its target (such as Killing Curse), you can choose for it not to count as a death effect, meaning it can affect creatures normally resistant or immune to death effects, such as outsiders with the daemon subtype. … | … **Prerequisites:** Death sphere, caster level 5th.<br>Each time you use a ghost strike that does not cause negative levels or immediately kill its target (such as Killing Curse), you can choose for it not to count as a death effect, meaning it can affect creatures normally resistant or immune to death effects, such as outsiders with the daemon subtype. … |
+
+## `advanced-talents` vs `fate` (3)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `fate.txt`
+
+### Compel Possessor (`compel-possessor`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L869) vs `fate` (`fate.txt`, L573, exact)
+- **Token match:** recall `0.9552`, precision `0.8649` (67 vs 74 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`
+- **On canonical page only (missing from mismatching):** `word geas advanced word greater geas advanced`, `advanced caster level`
+
+| `advanced-talents` (L869) | `fate` (L573, exact) |
+|---|---|
+| … **Prerequisites:** Fate sphere, Exorcism, Mark of Judgment, 15th CL or higher.<br>When you successfully remove an effect or possessor using the Exorcism word, you may spend 3 spell points and one hour to bind the spirit of the target’s possessor.<br>The originator of the effect or possession is placed under the effect of your geas or Mark of Judgment (your choice), regardless of its distance from you. | … **Prerequisites:** Fate sphere (Exorcism (word), Geas (advanced, word), Greater Geas (advanced), Mark Of Judgment (advanced)), caster level 15th.<br>When you successfully remove an effect or possessor using the Exorcism word, you may spend 3 spell points and one hour to bind the spirit of the target’s possessor. … |
+
+### Consecrated Ground (`consecrated-ground`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L875) vs `fate` (`fate.txt`, L579, exact)
+- **Token match:** recall `0.9375`, precision `0.9231` (64 vs 65 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`
+- **On canonical page only (missing from mismatching):** `caster level`, `caster level`, `caster`
+
+| `advanced-talents` (L875) | `fate` (L579, exact) |
+|---|---|
+| … **Prerequisites:** Fate sphere, Bound Consecration, 5th CL or higher.<br>When you use a consecration that remains in place using Bound Consecration, you may spend three spell points to allow the effect to continue for 2 hours per CL without concentration.<br>You may take this talent a second time at 10th level, which allows you to spend three spell points to make the effect permanent. | … **Prerequisites:** Fate sphere (Bound Consecration), caster level 5th.<br>When you use a consecration that remains in place using Bound Consecration, you may spend three spell points to allow the effect to continue for 2 hours per caster level without concentration. … |
+
+### Execration (`execration`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L905) vs `fate` (`fate.txt`, L629, exact)
+- **Token match:** recall `0.9126`, precision `0.9216` (103 vs 102 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `curse`, `talent`
+- **On canonical page only (missing from mismatching):** `caster level`, `with the curse descriptor`, `miracle`
+
+| `advanced-talents` (L905) | `fate` (L629, exact) |
+|---|---|
+| … **Prerequisites:** Fate sphere, at least one curse (word) talent, 10th CL or higher.<br>When you spend a spell point to allow a curse (word) talent to continue without concentration, you may spend an additional 2 spell points to increase the duration to permanent. … | … **Prerequisites:** Fate sphere (at least one [curse] (word) talent), caster level 10th.<br>When you spend a spell point to allow a word with the [curse] descriptor to continue without concentration, you may spend an additional 2 spell points to increase the duration to permanent. … |
+
+## `advanced-talents` vs `light` (3)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `light.txt`
+
+### Prismatic Radiance (light) (`prismatic-radiance`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1163) vs `light` (`light.txt`, L372, exact)
+- **Token match:** recall `0.9247`, precision `0.8882` (146 vs 152 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `cl`
+- **On canonical page only (missing from mismatching):** `light`, `caster level`, `table prismatic radiance`
+
+| `advanced-talents` (L1163) | `light` (L372, exact) |
+|---|---|
+| … **Prerequisites:** Light sphere, Searing Light, Style, 15th CL or higher.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … | … **Prerequisites:** Light sphere (Searing Light (light), Style), caster level 15th.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>**Table: Prismatic Radiance**<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … |
+
+### Radiation (light) (`radiation`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1179) vs `light` (`light.txt`, L389, exact)
+- **Token match:** recall `0.5051`, precision `0.6494` (99 vs 77 words)
+- **Changed numbers/dice/levels:** `-1d2`, `-1`, `-one`, `-two`
+- **Changed negations:** `no -> cannot`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `sickness which functions`, `a poison that deals 1d2 constitution damage and 1 constitution ...`
+- **On canonical page only (missing from mismatching):** `light caster level`, `low`, `described in the radiation blast advanced destruction talent this cannot ...`
+
+| `advanced-talents` (L1179) | `light` (L389, exact) |
+|---|---|
+| … **Prerequisites:** Light sphere, Irradiance, 10th CL or higher.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation. … | … **Prerequisites:** Light sphere (Irradiance (light)), caster level 10th.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation.<br>Creatures in the area who fail the Fortitude save against nausea also contract low radiation, as described in the Radiation Blast advanced Destruction talent. … |
+
+### Star Genesis (`star-genesis`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1185) vs `light` (`light.txt`, L395, exact)
+- **Token match:** recall `0.9074`, precision `0.9159` (108 vs 107 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `ft`
+- **On canonical page only (missing from mismatching):** `caster level`, `feet`, `feet`
+
+| `advanced-talents` (L1185) | `light` (L395, exact) |
+|---|---|
+| … **Prerequisites:** Light sphere, Intensity Control, 10th CL or higher.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 ft. + 5 ft. per 2 levels instead of just by 10 ft. … | … **Prerequisites:** Light sphere (Intensity Control), caster level 10th.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 feet + 5 feet per 2 levels instead of just by 10 feet. … |
+
 ## `combat-feats` vs `destruction` (3)
 
 Mismatching archive file: `combat-feats.txt` — Canonical archive file: `destruction.txt`
@@ -2016,11 +1707,11 @@ Mismatching archive file: `combat-feats.txt` — Canonical archive file: `destru
 ### Energy Snake (`energy-snake`)
 
 - **Pages:** `combat-feats` (`combat-feats.txt`, L142) vs `destruction` (`destruction.txt`, L869, exact)
-- **Token match:** recall `0.9398`, precision `0.975` (83 vs 80 words)
-- **Changed numbers/dice/levels:** `-2`
+- **Token match:** recall `0.9518`, precision `0.9875` (83 vs 80 words)
+- **Changed numbers/dice/levels:** `2 -> 1`, `-1`
 - **Changed negations:** `-instead`
-- **On mismatching page only (missing from canonical):** `2 spell points instead of`
-- **On canonical page only (missing from mismatching):** `spell point`
+- **On mismatching page only (missing from canonical):** `2`, `instead of 1`
+- **On canonical page only (missing from mismatching):** `1`
 
 | `combat-feats` (L142) | `destruction` (L869, exact) |
 |---|---|
@@ -2058,7 +1749,7 @@ Mismatching archive file: `dual-sphere-feats.txt` — Canonical archive file: `a
 - **Changed numbers/dice/levels:** `-20`
 - **Changed negations:** `+no`
 - **On mismatching page only (missing from canonical):** `illusionary disguise`, `and become able to assume the guise`, `a specific individual creature your total bonus to disguise checks ...`
-- **On canonical page only (missing from mismatching):** `this use`, `and lasts`, `long as the shapeshift does requiring no additional spell points`
+- **On canonical page only (missing from mismatching):** `this use`, `and lasts`, `long as the shapeshift does requiring no additional spell point`
 
 | `dual-sphere-feats` (L94) | `alteration` (L973, exact) |
 |---|---|
@@ -2069,7 +1760,7 @@ Mismatching archive file: `dual-sphere-feats.txt` — Canonical archive file: `a
 - **Pages:** `dual-sphere-feats` (`dual-sphere-feats.txt`, L296) vs `alteration` (`alteration.txt`, L1084, exact)
 - **Token match:** recall `0.9792`, precision `0.7015` (48 vs 67 words)
 - **On mismatching page only (missing from canonical):** `talent`
-- **On canonical page only (missing from mismatching):** `any spirit talent`, `non instantaneous`, `ability you must spend spell points as normal if required ...`
+- **On canonical page only (missing from mismatching):** `any spirit talent`, `non instantaneous`, `ability you must spend spell point as normal if required ...`
 
 | `dual-sphere-feats` (L296) | `alteration` (L1084, exact) |
 |---|---|
@@ -2243,101 +1934,6 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 |---|---|
 | ++++ Searing Brilliance<br>**Prerequisites:** Caster level 5th, Light sphere, Searing Light.<br>**Benefit:** Your Searing Light now deals 1 point of untyped damage per caster level per round in addition to its fire damage. Undead, oozes, and creatures harmed by daylight take 2 additional points of untyped damage per caster level per round instead. | ++++ Searing Brilliance<br>**Prerequisites:** Light sphere (Searing Light (light)), caster level 5th.<br>**Benefit:** Your Searing Light now deals 1 point of untyped damage per caster level per round in addition to its fire damage. Undead, oozes, and creatures harmed by daylight take 2 additional points of untyped damage per caster level per round instead. |
 
-## `technomancy` vs `casting-traditions` (3)
-
-Mismatching archive file: `technomancy.txt` — Canonical archive file: `casting-traditions.txt`
-
-### Incompatible Energies (`incompatible-energies`)
-
-- **Pages:** `technomancy` (`technomancy.txt`, L776) vs `casting-traditions` (`casting-traditions.txt`, L392, exact)
-- **Token match:** recall `0.1786`, precision `0.1389` (56 vs 72 words)
-- **Changed numbers/dice/levels:** `+half`, `+1`
-- **Changed negations:** `+instead`, `-not`, `-unless`, `+not`
-- **On mismatching page only (missing from canonical):** `technology fueled abilities mean that`, `obstruct magic`, `the way most others can`
-- **On canonical page only (missing from mismatching):** `the magic of`, `foes adversely affects yours to an extreme degree when calculating ...`, `use half your casting class levels instead of your full ...`
-
-| `technomancy` (L776) | `casting-traditions` (L392, exact) |
-|---|---|
-| ++++* Incompatible Energies<br>Your technology-fueled abilities mean that you cannot obstruct magic in the way most others can.<br>You automatically fail at attempts made to dispel or counterspell the abilities of casters who do not possess the Techno-Miraculous boon unless you possess the Harmonic Counter feat.<br>You must possess the Techno-Miraculous boon to select this drawback. | ++++ Incompatible Energies [S&P]<br>The magic of your foes adversely affects yours to an extreme degree.<br>When calculating your MSD, you use half your casting class levels instead of your full casting class levels.<br>Whenever a spell you create is successfully dispelled, you cannot spend spell points for 1 round. … |
-
-### Machine Gremlin [ACS:SLB] (`machine-gremlin`)
-
-- **Pages:** `technomancy` (`technomancy.txt`, L787) vs `casting-traditions` (`casting-traditions.txt`, L1187, exact)
-- **Token match:** recall `0.9412`, precision `0.9412` (17 vs 17 words)
-- **On mismatching page only (missing from canonical):** `power`
-- **On canonical page only (missing from mismatching):** `boost`
-
-| `technomancy` (L787) | `casting-traditions` (L1187, exact) |
-|---|---|
-| ++++* Machine Gremlin [ACS:SLB]<br>Your sprites cannot be used to enhance machinery. You cannot use the power program with your sprites. | ++++ Machine Gremlin<br>Your sprites cannot be used to enhance machinery. You cannot use the Boost program with your sprites. |
-
-### Volatile Sprites [ACS:SLB] (`volatile-sprites`)
-
-- **Pages:** `technomancy` (`technomancy.txt`, L803) vs `casting-traditions` (`casting-traditions.txt`, L1196, exact)
-- **Token match:** recall `0.3095`, precision `0.3171` (42 vs 41 words)
-- **Changed numbers/dice/levels:** `-one`
-- **Changed negations:** `+not`
-- **On mismatching page only (missing from canonical):** `whenever someone attempts to use`, `piece`, `equipment that contains one or more of`
-- **On canonical page only (missing from mismatching):** `you gain glitch prone sprites as`, `bonus talent but all`, `sprite hosts are always considered`
-
-| `technomancy` (L803) | `casting-traditions` (L1196, exact) |
-|---|---|
-| ++++* Volatile Sprites [ACS:SLB]<br>Your sprites cause machines to act erratically. Whenever someone attempts to use a piece of equipment that contains one or more of your sprites, the equipment triggers a glitch as if it was timeworn (see the tables below for timeworn technology glitches). | ++++ Volatile Sprites<br>Your sprites cause machines to act erratically. You gain Glitch-Prone Sprites as a bonus talent, but all of your sprite hosts are always considered timeworn for the purpose of triggering glitches. This drawback does not grant any additional bonus talents. |
-
-## `advanced-talents` vs `life` (2)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `life.txt`
-
-### Hypervitalize (`hypervitalize`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1062) vs `life` (`life.txt`, L293, exact)
-- **Token match:** recall `0.9014`, precision `0.9065` (355 vs 353 words)
-- **On mismatching page only (missing from canonical):** `prerequisite`, `revitalize greater`, `cl or higher`
-- **On canonical page only (missing from mismatching):** `prerequisites`, `health cure revitalize caster level`, `or voluntarily gained through helpful effects such as the overclocked ...`
-
-| `advanced-talents` (L1062) | `life` (L293, exact) |
-|---|---|
-| … **Prerequisite:** Life sphere, Revitalize, Greater Restore, 15th CL or higher.<br>When you use the Revitalize talent on a creature, you may spend 2 additional spell points to make the creature exceptionally vital on a cellular level for the duration of the revitalization. … | … **Prerequisites:** Life sphere (Restore Health (cure), Revitalize), caster level 15th.<br>When you use the Revitalize talent on a creature, you may spend 2 additional spell points to make the creature exceptionally vital on a cellular level for the duration of the revitalization. … |
-
-### Resurrection, Greater (`resurrection-greater`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1102) vs `life` (`life.txt`, L366, exact)
-- **Token match:** recall `0.9`, precision `0.7912` (80 vs 91 words)
-- **Changed numbers/dice/levels:** `1 -> 10`
-- **On mismatching page only (missing from canonical):** `resuscitate`, `regeneration`, `cl or higher`
-- **On canonical page only (missing from mismatching):** `break enchantment make whole advanced restore senses cure restore spirit ...`, `advanced resuscitate caster level`, `10 years`
-
-| `advanced-talents` (L1102) | `life` (L366, exact) |
-|---|---|
-| … **Prerequisites:** Life Sphere, Resuscitate, Resurrection, Regeneration, 15th CL or higher. … | … **Prerequisites:** Life sphere (Break Enchantment, Make Whole (advanced), Restore Senses (cure), Restore Spirit (cure), Resurrection (advanced), Resuscitate), caster level 15th. … |
-
-## `advanced-talents` vs `protection` (2)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `protection.txt`
-
-### Adaptation (aegis) (`adaptation`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1393) vs `protection` (`protection.txt`, L426, exact)
-- **Token match:** recall `0.3846`, precision `0.641` (65 vs 39 words)
-- **Changed numbers/dice/levels:** `+one`
-- **On mismatching page only (missing from canonical):** `breathless`, `cl or higher`, `most environmental conditions they become immune to extreme temperatures toxicity ...`
-- **On canonical page only (missing from mismatching):** `aegis ward caster level`, `one damage type of your choice`, `cold electricity`
-
-| `advanced-talents` (L1393) | `protection` (L426, exact) |
-|---|---|
-| … **Prerequisites:** Protection Sphere, Energy Resistance, Breathless, 10th CL or higher.<br>You may spend 2 spell points to grant a target an aegis that makes them immune to most environmental conditions.<br>They become immune to extreme temperatures, toxicity in the air, and can breath underwater or in a vacuum. … | … **Prerequisites:** Protection sphere (Energy Resistance (aegis, ward)), caster level 10th.<br>You may spend 2 spell points to grant a target an aegis that makes them immune to one damage type of your choice (acid, cold, electricity, fire, or sonic). |
-
-### Complex Glyph (`complex-glyph`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1405) vs `protection` (`protection.txt`, L457, exact)
-- **Token match:** recall `0.9731`, precision `0.8972` (260 vs 282 words)
-- **On mismatching page only (missing from canonical):** `prerequisite`, `cl or higher`, `cl`
-- **On canonical page only (missing from mismatching):** `prerequisites protection sphere`, `caster level`, `caster level`
-
-| `advanced-talents` (L1405) | `protection` (L457, exact) |
-|---|---|
-| ++++ ##000000\|Complex Glyph## [Abj.<br>HB]<br>**Prerequisite:** Glyph, 5th CL or higher.<br>When you create a glyph, you may substitute an ability that you possess from another sphere in place of a ward.<br>This ability must either target an area, or must have the ability to attack creatures.<br>When triggered, the glyph activates the ability. … | ++++ Complex Glyph<br>**Prerequisites:** Protection sphere (Glyph), caster level 5th.<br>When you create a glyph, you may substitute an ability that you possess from another sphere in place of a ward.<br>This ability must either target an area, or must have the ability to attack creatures.<br>When triggered, the glyph activates the ability. … |
-
 ## `advanced-talents` vs `time` (2)
 
 Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `time.txt`
@@ -2345,7 +1941,7 @@ Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `ti
 ### Improved Eject (time) (`improved-eject`)
 
 - **Pages:** `advanced-talents` (`advanced-talents.txt`, L1541) vs `time` (`time.txt`, L294, exact)
-- **Token match:** recall `0.9512`, precision `n/a` (123 vs 188 words)
+- **Token match:** recall `0.9512`, precision `n/a` (123 vs 179 words)
 - **Changed numbers/dice/levels:** `-17th`
 - **On mismatching page only (missing from canonical):** `cl 17th and higher`, `wish or`
 
@@ -2365,60 +1961,6 @@ Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `ti
 | `advanced-talents` (L1548) | `time` (L312, exact) |
 |---|---|
 | ++++ Past Sight<br>**Prerequisites:** Time sphere, 5th CL or higher.<br>You peer not only through space, but through time.<br>You may spend one minute and a spell point to view the past of your present location out to close range, viewing the past hour.<br>You gain full sensory information based on the senses you possess. … | ++++ Past Sight [utility]<br>**Prerequisites:** Time sphere, caster level 5th.<br>You peer not only through space, but through time.<br>You may spend one minute and a spell point to view the past of your present location out to close range, viewing the past hour.<br>You gain full sensory information based on the senses you possess. … |
-
-## `advanced-talents` vs `war` (2)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `war.txt`
-
-### Carry the Flag (`carry-the-flag`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1601) vs `war` (`war.txt`, L468, exact)
-- **Token match:** recall `0.931`, precision `0.9474` (58 vs 57 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `for`
-- **On canonical page only (missing from mismatching):** `caster level`, `from`
-
-| `advanced-talents` (L1601) | `war` (L468, exact) |
-|---|---|
-| ++++ ##000000\|Carry the Flag##<br>**Prerequisites:** War sphere, 10th CL or higher.<br>If you are the commander of a ship or similar large vessel weighing at least 2,000 pounds, you may create a totem attached to the vessel itself. The area of the totem includes the entire vessel, and extends outward for it to affect any creature within close range of the vessel. | ++++ Carry The Flag<br>**Prerequisites:** War sphere, caster level 10th.<br>If you are the commander of a ship or similar large vessel weighing at least 2,000 pounds, you may create a totem attached to the vessel itself. The area of the totem includes the entire vessel, and extends outward from it to affect any creature within close range of the vessel. |
-
-### Commander (`commander`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1607) vs `war` (`war.txt`, L474, exact)
-- **Token match:** recall `0.9063`, precision `0.9355` (32 vs 31 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`
-- **On canonical page only (missing from mismatching):** `caster level`
-
-| `advanced-talents` (L1607) | `war` (L474, exact) |
-|---|---|
-| ++++ ##000000\|Commander## [Core]<br>**Prerequisites:** War sphere, 10th CL or higher.<br>If you are the commander of an army, that army gains a +1 bonus to its Offensive Modifier, Defensive Value, and to all morale checks. | ++++ Commander [utility]<br>**Prerequisites:** War sphere, caster level 10th.<br>If you are the commander of an army, that army gains a +1 bonus to its Offensive Modifier, Defensive Value, and to all morale checks. |
-
-## `advanced-talents` vs `warp` (2)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `warp.txt`
-
-### Dimensional Lock (space) (`dimensional-lock`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1660) vs `warp` (`warp.txt`, L301, exact)
-- **Token match:** recall `0.9453`, precision `0.938` (128 vs 129 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `cl`
-- **On canonical page only (missing from mismatching):** `space caster level`, `foot`, `caster level`
-
-| `advanced-talents` (L1660) | `warp` (L301, exact) |
-|---|---|
-| … **Prerequisites:** Warp sphere, Plane Manipulator, 15th CL or higher.<br>You may spend 2 spell points to designate a 20-ft radius area centered within Medium range as being completely immune to extradimensional travel. … | … **Prerequisites:** Warp sphere (Plane Manipulator (space)), caster level 15th.<br>You may spend 2 spell points to designate a 20-foot radius area centered within medium range as being completely immune to extradimensional travel. … |
-
-### Portal (`portal`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1680) vs `warp` (`warp.txt`, L427, exact)
-- **Token match:** recall `0.9184`, precision `0.7627` (98 vs 118 words)
-- **Changed numbers/dice/levels:** `10th -> 5th`
-- **Changed negations:** `+without`
-- **On mismatching page only (missing from canonical):** `unwilling`, `10th cl or higher`, `ft`
-- **On canonical page only (missing from mismatching):** `mass`, `mass wormhole space caster level 5th`, `feet`
-
-| `advanced-talents` (L1680) | `warp` (L427, exact) |
-|---|---|
-| … **Prerequisites:** Warp sphere, Unwilling Teleport, 10th CL or higher.<br>When using your teleport ability, you may spend an additional spell point to open a portal between your location and your destination.<br>This portal has a maximum diameter of 5 ft per CL and opens in the air somewhere adjacent to you.<br>The portal lasts as long as you concentrate to a maximum of 1 round per CL. … | … **Prerequisites:** Warp sphere (Mass Teleport [mass], Wormhole (space)), caster level 5th.<br>When using your teleport ability, you may spend an additional spell point to open a portal between your location and your destination.<br>This portal has a maximum diameter of 5 feet per caster level and opens in the air somewhere adjacent to you. … |
 
 ## `companion-feats` vs `conjuration` (2)
 
@@ -2737,7 +2279,7 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 - **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L342) vs `dark` (`dark.txt`, L558, exact)
 - **Token match:** recall `0.9104`, precision `1` (134 vs 122 words)
 - **Changed negations:** `-only`
-- **On mismatching page only (missing from canonical):** `the`, `these spell points can only be spent on dark sphere ...`
+- **On mismatching page only (missing from canonical):** `the`, `these spell point can only be spent on dark sphere ...`
 
 | `sphere-focused-feats` (L342) | `dark` (L558, exact) |
 |---|---|
@@ -2814,11 +2356,11 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 ### Totem of Undoing (`totem-of-undoing`)
 
 - **Pages:** `sphere-focused-feats` (`sphere-focused-feats.txt`, L1172) vs `war` (`war.txt`, L643, exact)
-- **Token match:** recall `0.4528`, precision `0.5549` (212 vs 173 words)
+- **Token match:** recall `0.4575`, precision `0.5607` (212 vs 173 words)
 - **Changed numbers/dice/levels:** `-10th`, `+10th`, `+2`, `+1`
 - **Changed negations:** `-not`, `-without`, `+no`, `+not`, `-cannot`, `-no`
 - **On mismatching page only (missing from canonical):** `10th`, `or higher`, `a`
-- **On canonical page only (missing from mismatching):** `10th`, `2`, `points`
+- **On canonical page only (missing from mismatching):** `10th`, `2`, `succeed at`
 
 | `sphere-focused-feats` (L1172) | `war` (L643, exact) |
 |---|---|
@@ -2853,6 +2395,34 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 |---|---|
 | … **Prerequisites:** Weather sphere; class feature that functions as the druid animal companion ability (including animal companion, divine bond (mount), hunter’s bond (animal companion), nature’s bond (animal companion), and the mount class feature) with an effective druid level of 7.<br>**Benefit:** You can select a tornado to serve as your companion. … | … **Prerequisites:** Weather sphere; animal companion with an effective druid level of 7.<br>**Benefit:** You can select a tornado to serve as your companion.<br>You acquire and advance this creature in the same way as the companion detailed in the class feature used as a prerequisite for this feat.<br>You can also dismiss the creature as dictated by your class feature.<br>+++++ Tornado (companion) … |
 
+## `technomancy` vs `casting-traditions` (2)
+
+Mismatching archive file: `technomancy.txt` — Canonical archive file: `casting-traditions.txt`
+
+### Machine Gremlin [ACS:SLB] (`machine-gremlin`)
+
+- **Pages:** `technomancy` (`technomancy.txt`, L787) vs `casting-traditions` (`casting-traditions.txt`, L1187, exact)
+- **Token match:** recall `0.9412`, precision `0.9412` (17 vs 17 words)
+- **On mismatching page only (missing from canonical):** `power`
+- **On canonical page only (missing from mismatching):** `boost`
+
+| `technomancy` (L787) | `casting-traditions` (L1187, exact) |
+|---|---|
+| ++++* Machine Gremlin [ACS:SLB]<br>Your sprites cannot be used to enhance machinery. You cannot use the power program with your sprites. | ++++ Machine Gremlin<br>Your sprites cannot be used to enhance machinery. You cannot use the Boost program with your sprites. |
+
+### Volatile Sprites [ACS:SLB] (`volatile-sprites`)
+
+- **Pages:** `technomancy` (`technomancy.txt`, L803) vs `casting-traditions` (`casting-traditions.txt`, L1196, exact)
+- **Token match:** recall `0.3095`, precision `0.3171` (42 vs 41 words)
+- **Changed numbers/dice/levels:** `-one`
+- **Changed negations:** `+not`
+- **On mismatching page only (missing from canonical):** `whenever someone attempts to use`, `piece`, `equipment that contains one or more of`
+- **On canonical page only (missing from mismatching):** `you gain glitch prone sprites as`, `bonus talent but all`, `sprite hosts are always considered`
+
+| `technomancy` (L803) | `casting-traditions` (L1196, exact) |
+|---|---|
+| ++++* Volatile Sprites [ACS:SLB]<br>Your sprites cause machines to act erratically. Whenever someone attempts to use a piece of equipment that contains one or more of your sprites, the equipment triggers a glitch as if it was timeworn (see the tables below for timeworn technology glitches). | ++++ Volatile Sprites<br>Your sprites cause machines to act erratically. You gain Glitch-Prone Sprites as a bonus talent, but all of your sprite hosts are always considered timeworn for the purpose of triggering glitches. This drawback does not grant any additional bonus talents. |
+
 ## `admixture-feats` vs `destruction` (1)
 
 Mismatching archive file: `admixture-feats.txt` — Canonical archive file: `destruction.txt`
@@ -2882,6 +2452,66 @@ Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `bl
 | `advanced-talents` (L145) | `blood` (L448, exact) |
 |---|---|
 | ++++ Puppet Master<br>**Prerequisites:** Blood Puppet, 10th CL or higher.<br>When spending an action to direct your blood puppet, you may have all creatures under your control perform the same action if it is possible for them. | ++++ Puppet Master<br>**Prerequisites:** Blood sphere (Blood Puppet (quicken)), caster level 10th.<br>When spending an action to direct your blood puppet, you may have all creatures under your control perform the same action if it is possible for them. |
+
+## `advanced-talents` vs `life` (1)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `life.txt`
+
+### Hypervitalize (`hypervitalize`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1062) vs `life` (`life.txt`, L293, exact)
+- **Token match:** recall `0.9014`, precision `0.9065` (355 vs 353 words)
+- **On mismatching page only (missing from canonical):** `prerequisite`, `revitalize greater`, `cl or higher`
+- **On canonical page only (missing from mismatching):** `prerequisites`, `health cure revitalize caster level`, `or voluntarily gained through helpful effects such as the overclocked ...`
+
+| `advanced-talents` (L1062) | `life` (L293, exact) |
+|---|---|
+| … **Prerequisite:** Life sphere, Revitalize, Greater Restore, 15th CL or higher.<br>When you use the Revitalize talent on a creature, you may spend 2 additional spell points to make the creature exceptionally vital on a cellular level for the duration of the revitalization. … | … **Prerequisites:** Life sphere (Restore Health (cure), Revitalize), caster level 15th.<br>When you use the Revitalize talent on a creature, you may spend 2 additional spell points to make the creature exceptionally vital on a cellular level for the duration of the revitalization. … |
+
+## `advanced-talents` vs `mind` (1)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `mind.txt`
+
+### Recondite Stimuli (`recondite-stimuli`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1232) vs `mind` (`mind.txt`, L661, exact)
+- **Token match:** recall `0.8214`, precision `0.8142` (112 vs 113 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `mindless constructs oozes plants vermin`, `undead are treated`
+- **On canonical page only (missing from mismatching):** `caster level`, `bypassing any type based immunity to mind affecting effects these ...`, `treating mindless creatures`
+
+| `advanced-talents` (L1232) | `mind` (L661, exact) |
+|---|---|
+| … **Prerequisites:** Mind sphere, 1st CL or higher.<br>You can reach the minds of creatures thought, by some, to be untouchable by the mental arts.<br>When you gain this talent, you may choose plants and oozes, or one creature type from the following list: constructs, vermin, or undead.<br>Once selected, you may affect creatures of that creature type with your charms and other mind-affecting effects. … | … **Prerequisites:** Mind sphere, caster level 1st.<br>You can reach the minds of creatures thought, by some, to be untouchable by the mental arts.<br>When you gain this talent, you may choose plants and oozes, or one creature type from the following list: constructs, vermin, or undead. … |
+
+## `advanced-talents` vs `protection` (1)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `protection.txt`
+
+### Complex Glyph (`complex-glyph`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1405) vs `protection` (`protection.txt`, L457, exact)
+- **Token match:** recall `0.9731`, precision `0.8972` (260 vs 282 words)
+- **On mismatching page only (missing from canonical):** `prerequisite`, `cl or higher`, `cl`
+- **On canonical page only (missing from mismatching):** `prerequisites protection sphere`, `caster level`, `caster level`
+
+| `advanced-talents` (L1405) | `protection` (L457, exact) |
+|---|---|
+| ++++ ##000000\|Complex Glyph## [Abj.<br>HB]<br>**Prerequisite:** Glyph, 5th CL or higher.<br>When you create a glyph, you may substitute an ability that you possess from another sphere in place of a ward.<br>This ability must either target an area, or must have the ability to attack creatures.<br>When triggered, the glyph activates the ability. … | ++++ Complex Glyph<br>**Prerequisites:** Protection sphere (Glyph), caster level 5th.<br>When you create a glyph, you may substitute an ability that you possess from another sphere in place of a ward.<br>This ability must either target an area, or must have the ability to attack creatures.<br>When triggered, the glyph activates the ability. … |
+
+## `advanced-talents` vs `war` (1)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `war.txt`
+
+### Carry the Flag (`carry-the-flag`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1601) vs `war` (`war.txt`, L468, exact)
+- **Token match:** recall `0.931`, precision `0.9474` (58 vs 57 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `for`
+- **On canonical page only (missing from mismatching):** `caster level`, `from`
+
+| `advanced-talents` (L1601) | `war` (L468, exact) |
+|---|---|
+| ++++ ##000000\|Carry the Flag##<br>**Prerequisites:** War sphere, 10th CL or higher.<br>If you are the commander of a ship or similar large vessel weighing at least 2,000 pounds, you may create a totem attached to the vessel itself. The area of the totem includes the entire vessel, and extends outward for it to affect any creature within close range of the vessel. | ++++ Carry The Flag<br>**Prerequisites:** War sphere, caster level 10th.<br>If you are the commander of a ship or similar large vessel weighing at least 2,000 pounds, you may create a totem attached to the vessel itself. The area of the totem includes the entire vessel, and extends outward from it to affect any creature within close range of the vessel. |
 
 ## `alteration` vs `general-feats` (1)
 
@@ -3027,22 +2657,6 @@ Mismatching archive file: `conjuration.txt` — Canonical archive file: `hedgewi
 | `conjuration` (L166) | `hedgewitch` (L97, exact) |
 |---|---|
 | ++++ Familiar<br>Your companion only gains half its normal Hit Dice (rounded down), effectively treating your caster level as half what it is when determining its abilities, but has the spell point cost to summon it reduced by 2 (minimum 0). If the companion would normally only have 1 Hit Die, it still has 1 Hit Die, but receives half its normal hit points (rounded down, minimum 1). | ++++ Familiar<br>The hedgewitch gains a familiar as the wizard class feature, using her hedgewitch level as her wizard level for this purpose. This stacks with all class levels from different classes granting a familiar for the purpose of determining the benefits. |
-
-## `daredevil` vs `body-control` (1)
-
-Mismatching archive file: `daredevil.txt` — Canonical archive file: `body-control.txt`
-
-### Push Through (`push-through`)
-
-- **Pages:** `daredevil` (`daredevil.txt`, L66) vs `body-control` (`body-control.txt`, L151, exact)
-- **Token match:** recall `0.1563`, precision `0.0735` (32 vs 68 words)
-- **Changed numbers/dice/levels:** `-1`, `+one`
-- **On mismatching page only (missing from canonical):** `daredevil`, `enter an adrenaline rush while fatigued`, `exhausted but doing so makes them exhausted if already`
-- **On canonical page only (missing from mismatching):** `whenever you attempt to endure a condition and are still ...`, `condition for as long as you maintain the meditate approach ...`, `still prevent you from taking certain actions`
-
-| `daredevil` (L66) | `body-control` (L151, exact) |
-|---|---|
-| … The daredevil can enter an adrenaline rush while fatigued or exhausted, but doing so makes them exhausted (if already fatigued) or unconscious for 1 minute (if already exhausted) after the adrenaline rush. | … Whenever you attempt to endure a condition and are still affected by it, you can ignore any numerical penalties associated with the condition for as long as you maintain the meditate approach (although they can still prevent you from taking certain actions or activating abilities like fatigued preventing a barbarian's rage). … |
 
 ## `dual-sphere-feats` vs `fate` (1)
 
@@ -3338,20 +2952,6 @@ Mismatching archive file: `nature-2.txt` — Canonical archive file: `general-fe
 |---|---|
 | … See [http://spheresofpower.wikidot.com/general-feats#toc45 General Feats] for the full feat . | … **Prerequisites:** Nature sphere ((plant) package), Plant Mastery.<br>**Benefit:** You can use fungi and dead plant life instead of the normal requirements for your plant package abilities.<br>Additionally, you gain the following additions or improvements to the corresponding Nature sphere abilities and talents. … |
 
-## `old-divination` vs `divination` (1)
-
-Mismatching archive file: `old-divination.txt` — Canonical archive file: `divination.txt`
-
-### Logos (`logos`)
-
-- **Pages:** `old-divination` (`old-divination.txt`, L389) vs `divination` (`divination.txt`, L449, exact)
-- **Token match:** recall `1`, precision `0.514` (55 vs 107 words)
-- **On canonical page only (missing from mismatching):** `while this sense is active you may understand languages even ...`
-
-| `old-divination` (L389) | `divination` (L449, exact) |
-|---|---|
-| … You do not learn the creature’s language, but instead every creature hears you speak in whatever language is most comfortable for it. | … You do not learn the creature’s language, but instead every creature hears you speak in whatever language is most comfortable for it.<br>While this sense is active, you may understand languages even if you lack the senses to normally interpret them. … |
-
 ## `open-hand` vs `using-spheres-of-might` (1)
 
 Mismatching archive file: `open-hand.txt` — Canonical archive file: `using-spheres-of-might.txt`
@@ -3554,20 +3154,6 @@ Mismatching archive file: `teamwork-feats.txt` — Canonical archive file: `weat
 |---|---|
 | … **Prerequisites:** At least one (shroud), magic skill bonus 5 or higher.<br>**Benefit:** When a creature is under the effect of shrouds produced by multiple casters with this feat, any saving throws against one of these shrouds is made against the highest DC of any such shroud.<br>Shrouds produced by casters without this feat are unaffected and other shrouds cannot use their DC. | … **Prerequisites:** Weather sphere (any (shroud) talent), magic skill bonus +5.<br>**Benefit:** When a creature is under the effect of shrouds produced by multiple casters with this feat, any saving throws against one of these shrouds is made against the highest DC of any such shroud.<br>Shrouds produced by casters without this feat are unaffected and other shrouds cannot use their DC. |
 
-## `techniques` vs `combat-feats` (1)
-
-Mismatching archive file: `techniques.txt` — Canonical archive file: `combat-feats.txt`
-
-### Technique Crafting (`technique-crafting`)
-
-- **Pages:** `techniques` (`techniques.txt`, L466) vs `combat-feats` (`combat-feats.txt`, L508, exact)
-- **Token match:** recall `0.6389`, precision `1` (36 vs 23 words)
-- **On mismatching page only (missing from canonical):** `special this feat may be selected in place of an ...`
-
-| `techniques` (L466) | `combat-feats` (L508, exact) |
-|---|---|
-| ++++ Technique Crafting (Combat)<br>You have learned how to create elaborate and unique actions.<br>**Benefit:** You gain the ability to create techniques, as per the technique rules.<br>**Special:** This feat may be selected in place of an item creation feat. | +++ Technique Crafting (Combat) [S&P]<br>You have learned how to create elaborate and unique actions.<br>**Benefit:** You gain the ability to create techniques, as per the technique rules. |
-
 ## `technomancy` vs `casting-traditions-2` (1)
 
 Mismatching archive file: `technomancy.txt` — Canonical archive file: `casting-traditions-2.txt`
@@ -3582,6 +3168,36 @@ Mismatching archive file: `technomancy.txt` — Canonical archive file: `casting
 | `technomancy` (L966) | `casting-traditions-2` (L451, equivalent) |
 |---|---|
 | … * **Drawbacks:** Magical Signs, Incompatible Energies<br>* **Boons:** Techno-Miraculous | … ^^**Source:** Arcforge Players Compendium^^<br>The psionic power of the Qlippoth and their progeny relies heavily upon technological influences that are prone to momentarily distorting the surrounding environment.<br>These powers often demand great concentration to properly enunciate<br>**Casting Ability Modifier:** Charisma, Intelligence, or Wisdom … |
+
+## `technomancy` vs `equipment-sphere` (1)
+
+Mismatching archive file: `technomancy.txt` — Canonical archive file: `equipment-sphere.txt`
+
+### Heavy Weapon Training (Discipline) (`heavy-weapon-training`)
+
+- **Pages:** `technomancy` (`technomancy.txt`, L823) vs `equipment-sphere` (`equipment-sphere.txt`, L472, exact)
+- **Token match:** recall `0.5714`, precision `0.3077` (7 vs 13 words)
+- **On mismatching page only (missing from canonical):** `gain proficiency`, `all`
+- **On canonical page only (missing from mismatching):** `are proficient`, `and siege weapons associated feat siege engineer`
+
+| `technomancy` (L823) | `equipment-sphere` (L472, exact) |
+|---|---|
+| ++++* Heavy Weapon Training (Discipline)<br>You gain proficiency with all heavy weapons. | ++++ Heavy Weapon Training (discipline) [LG]<br>^^**Source:** Arcforge Players Compendium^^<br>You are proficient with heavy weapons and siege weapons. **Associated Feat:** Siege Engineer. |
+
+## `technomancy` vs `gizmo-feats` (1)
+
+Mismatching archive file: `technomancy.txt` — Canonical archive file: `gizmo-feats.txt`
+
+### Hard-Wired Sprite (Champion) [ACS:SLB] (`hard-wired-sprite`)
+
+- **Pages:** `technomancy` (`technomancy.txt`, L836) vs `gizmo-feats` (`gizmo-feats.txt`, L292, exact)
+- **Token match:** recall `0.7416`, precision `0.825` (89 vs 80 words)
+- **On mismatching page only (missing from canonical):** `your gadget possess of a spark of your magical affinity`, `tech sphere`, `gadget`
+- **On canonical page only (missing from mismatching):** `tinker sphere`, `gizmo`, `gizmo`
+
+| `technomancy` (L836) | `gizmo-feats` (L292, exact) |
+|---|---|
+| ++++* Hard-Wired Sprite (Champion) [ACS:SLB]<br>Your gadget possess of a spark of your magical affinity<br>**Prerequisites:** Tech Sphere, Technomancy Sphere, at least one (gadget) talent<br>**Benefit:** One gadget that your create (excluding permanent gadgets and augment grafts) contains a sprite with a permanent duration that cannot be transferred. … | ++++ Hard-Wired Sprite (Champion, Gizmo) [LG]<br>^^**Source:** Arcforge Players Compendium^^<br>**Prerequisites:** Technomancy sphere, Tinker sphere (at least one (gizmo) talent).<br>**Benefit:** One gizmo that you create (excluding permanent gizmos) contains a sprite with a permanent duration that cannot be transferred.<br>This sprite replenishes itself after 1 minute if it is dispelled or destroyed. … |
 
 ## `thaumaturge` vs `mythic-spheres-3` (1)
 
@@ -3607,31 +3223,14 @@ Mismatching archive file: `thaumaturge.txt` — Canonical archive file: `sphere-
 ### Totem Of The Deepest Curse (`totem-of-the-deepest-curse`)
 
 - **Pages:** `thaumaturge` (`thaumaturge.txt`, L271) vs `sphere-focused-feats` (`sphere-focused-feats.txt`, L1166, exact)
-- **Token match:** recall `0.9623`, precision `0.85` (53 vs 60 words)
+- **Token match:** recall `0.9811`, precision `0.8667` (53 vs 60 words)
 - **Changed numbers/dice/levels:** `-2`
-- **On mismatching page only (missing from canonical):** `2`, `points`
-- **On canonical page only (missing from mismatching):** `a`, `point`, `must make a will save or they`
+- **On mismatching page only (missing from canonical):** `2`
+- **On canonical page only (missing from mismatching):** `a`, `must make a will save or they`
 
 | `thaumaturge` (L271) | `sphere-focused-feats` (L1166, exact) |
 |---|---|
 | ++++ Totem Of The Deepest Curse<br>**Prerequisites:** War sphere, forbidden lore class feature.<br>**Benefit:** You must spend 2 spell points to create a totem of the deepest curse. The area of this totem is desecrated with the aberrations you commune with. Enemies within this totem suffer the effects you currently suffer from due to any backlash you have accumulated. | ++++ Totem of the Deepest Curse<br>**Prerequisites:** War sphere, forbidden lore class feature.<br>**Benefit:** You must spend a spell point to create a totem of the deepest curse. The area of this totem is desecrated with the aberrations you commune with. Enemies within this totem must make a Will save or they suffer the effects you currently suffer from due to any backlash you have accumulated. |
-
-## `withering-witch` vs `death` (1)
-
-Mismatching archive file: `withering-witch.txt` — Canonical archive file: `death.txt`
-
-### Hunger (`hunger`)
-
-- **Pages:** `withering-witch` (`withering-witch.txt`, L40) vs `death` (`death.txt`, L301, exact)
-- **Token match:** recall `0.1575`, precision `0.1739` (127 vs 115 words)
-- **Changed numbers/dice/levels:** `half -> 1d8`, `-0`, `-5`, `2 -> first`, `-11th`, `-+1` (+1 more)
-- **Changed negations:** `+cannot`, `+not`, `+no`, `+only`
-- **On mismatching page only (missing from canonical):** `the withering witch`, `corrupt`, `sphere ability or hex`
-- **On canonical page only (missing from mismatching):** `you`, `spend`, `spell point to make a ghost strike`
-
-| `withering-witch` (L40) | `death` (L301, exact) |
-|---|---|
-| * **Hunger:** The withering witch may corrupt a sphere ability or hex that persists over an area, such as a darkness of the Dark sphere or a totem of the War sphere.<br>The result is that the zone has a small amount of intelligence - just enough so that it can feel hunger. … | ++++ Hunger (ghost strike)<br>You may spend a spell point to make a ghost strike that saps a creature of its energy (Will negates).<br>On a failed save, the subject is fatigued and takes nonlethal damage equal to 1d8 per caster level. … |
 
 ## `wraith` vs `extra-feats` (1)
 

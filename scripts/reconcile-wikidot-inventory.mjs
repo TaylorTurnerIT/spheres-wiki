@@ -434,6 +434,7 @@ function createEmptyIndex(totalFiles) {
     articleHeadings: new Map(),
     sphereHeadings: new Map(),
     sphereOwnedHeadings: new Map(),
+    bookSlugs: new Set(),
     existingPaths: new Set(),
   };
 }
@@ -467,6 +468,7 @@ function registerTypedRecord(index, rec) {
 
 function indexRecord(index, rec) {
   index.existingPaths.add(rec.relRepo);
+  index.bookSlugs.add(rec.bookSlug);
   index.byRelRepo.set(rec.relRepo, rec);
   if (STAGED_SYSTEMS.has(rec.system)) {
     index.stagedBySystem[rec.system] =
@@ -527,33 +529,99 @@ function hasExplicitOwnership(rec, page) {
   );
 }
 
-function matchesSystemContext(rec, page) {
+function itemSectionSphere(item) {
+  const sec = String(item?.section ?? "");
+  const match = sec.match(/\b([A-Za-z][A-Za-z -]{2,30})\s+Sphere\b/i);
+  return match ? slugifyArchiveId(match[1]) : null;
+}
+
+function isCrossSystemChampionFeat(rec, item) {
+  if (rec.type !== "feat" || rec.system !== "champions") return false;
+  return (
+    /\bfeats?\b/i.test(item.section ?? "") ||
+    /\(champion\)/i.test(item.name ?? "")
+  );
+}
+
+function isCrossSystemSphereItem(rec, item) {
+  if (!item || !LIVE_SYSTEMS.has(rec.system)) return false;
+  if (isCrossSystemChampionFeat(rec, item)) return true;
+  return (
+    rec.type === "talent" &&
+    Boolean(rec.sphere) &&
+    itemSectionSphere(item) === rec.sphere
+  );
+}
+
+function matchesSystemContext(rec, page, item = null) {
   if (!page.system || page.system === "multi" || page.system === "pf1e") {
     return LIVE_SYSTEMS.has(rec.system);
   }
   if (rec.system === page.system) return true;
+  if (isCrossSystemSphereItem(rec, item)) return true;
   return LIVE_SYSTEMS.has(rec.system) && hasExplicitOwnership(rec, page);
 }
 
-function matchesSphereOwnership(rec, page) {
+function matchesSphereOwnership(rec, page, item = null) {
   const sphereSlug = canonicalSphereSlug(page);
   if (!sphereSlug || !rec.sphere || rec.type === "feat") return true;
+  const secSphere = itemSectionSphere(item);
+  if (secSphere && secSphere === rec.sphere) return true;
   return rec.sphere === sphereSlug;
 }
 
-function matchesParentContext(rec, page) {
-  if (!matchesSphereOwnership(rec, page)) return false;
-  if (!PARENT_SCOPED_CATEGORIES.has(page.category)) return true;
-  if (!PARENT_OWNED_TYPES.has(rec.type)) return true;
+function ownerHaystack(page, item) {
+  return [page.slug, item?.id, item?.name, item?.section]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function matchesNonClassParentOwned(rec, page, item) {
+  const owner = rec.archetypeId ?? rec.className;
+  if (!owner) return true;
+  const haystack = ownerHaystack(page, item);
+  const baseOwner = owner.replace(/-alternate-class-features$/, "");
+  return (
+    haystack.includes(baseOwner) ||
+    haystack.includes(baseOwner.replaceAll("-", " "))
+  );
+}
+
+function isBlockedNestedClassFeature(rec, page, item) {
+  if (page.category !== "class" || rec.type !== "class-feature") return false;
+  if (!String(item?.section ?? "").includes(" / ")) return false;
+  return (page.items ?? []).some(
+    (other) =>
+      other !== item &&
+      !String(other.section ?? "").includes(" / ") &&
+      other.repo_path === rec.relRepo,
+  );
+}
+
+function matchesParentOwnedRecord(rec, page, item) {
+  if (!PARENT_SCOPED_CATEGORIES.has(page.category)) {
+    if (page.category === "class-options" || !item) return true;
+    return matchesNonClassParentOwned(rec, page, item);
+  }
   const owner = rec.archetypeId ?? rec.className;
   if (owner) return ownerSlugs(page.slug).includes(owner);
   return rec.id.startsWith(`${page.slug}-`);
 }
 
-function filterContextRecords(records, page, preferredBook) {
+function matchesParentContext(rec, page, item = null) {
+  if (!matchesSphereOwnership(rec, page, item)) return false;
+  if (isBlockedNestedClassFeature(rec, page, item)) return false;
+  if (!PARENT_OWNED_TYPES.has(rec.type)) return true;
+  return matchesParentOwnedRecord(rec, page, item);
+}
+
+function filterContextRecords(records, page, preferredBook, item = null) {
   if (!records?.length) return [];
   const scoped = records.filter(
-    (rec) => matchesSystemContext(rec, page) && matchesParentContext(rec, page),
+    (rec) =>
+      matchesSystemContext(rec, page, item) &&
+      matchesParentContext(rec, page, item),
   );
   if (!preferredBook) return scoped;
   const bookHits = scoped.filter((rec) => rec.bookSlug === preferredBook);
@@ -597,8 +665,19 @@ function sortPoolByEdition(pool, pageSlug) {
   );
 }
 
-function pickBestContextRecord(records, page, preferredBook) {
-  const filtered = filterContextRecords(records, page, preferredBook);
+function itemTokenOverlapScore(rec, item) {
+  if (!item || !PARENT_OWNED_TYPES.has(rec.type)) return 0;
+  const targetTokens = new Set(
+    `${item.id ?? ""} ${slugifyArchiveId(item.section ?? "")}`
+      .split("-")
+      .filter((t) => t.length >= 3 && t !== "improved"),
+  );
+  const recTokens = rec.id.split("-").filter((t) => t.length >= 3);
+  return recTokens.filter((t) => targetTokens.has(t)).length;
+}
+
+function pickBestContextRecord(records, page, preferredBook, item = null) {
+  const filtered = filterContextRecords(records, page, preferredBook, item);
   if (filtered.length === 0) return null;
   const sameSystem = filtered.filter((rec) => rec.system === page.system);
   const pool = sortPoolByEdition(
@@ -611,6 +690,14 @@ function pickBestContextRecord(records, page, preferredBook) {
       (rec) => rec.category === page.slug || rec.category === expectedCat,
     );
     if (catHit) return catHit;
+  }
+  if (pool.length > 1 && item) {
+    const scored = pool.map((rec) => ({
+      rec,
+      score: itemTokenOverlapScore(rec, item),
+    }));
+    const top = Math.max(...scored.map((s) => s.score));
+    if (top > 0) return scored.find((s) => s.score === top).rec;
   }
   return pool[0];
 }
@@ -642,14 +729,31 @@ function stripAbilityTypeSuffix(slug) {
   return slug.replace(/-(?:ex|su|sp)$/, "");
 }
 
+function preferredBookForItem(item, index) {
+  const rawBook = String(item?.source_book ?? "").trim();
+  if (!rawBook) return undefined;
+  const cleanTitle = rawBook.replace(/^\[https?:\/\/\S+\s+([^\]]+)\]$/, "$1");
+  const slug = slugifyArchiveId(cleanTitle);
+  return index.bookSlugs.has(slug) ? slug : undefined;
+}
+
 function buildItemIdCandidates(page, item) {
   const id = item.id;
   const baseId = stripAbilityTypeSuffix(id);
+  const noImproved = id.replace(/-improved-/g, "-");
+  const baseNoImproved = baseId.replace(/-improved-/g, "-");
   const list = [];
   if (PARENT_SCOPED_CATEGORIES.has(page.category)) {
-    list.push(`${page.slug}-${id}`, `${page.slug}-${baseId}`, id, baseId);
+    list.push(
+      `${page.slug}-${id}`,
+      `${page.slug}-${baseId}`,
+      noImproved,
+      baseNoImproved,
+      id,
+      baseId,
+    );
   } else {
-    list.push(id, baseId);
+    list.push(`${id}-${page.slug}`, `${baseId}-${page.slug}`, id, baseId);
   }
   if (page.category === "feats" && id.endsWith(`-${page.slug}`)) {
     list.push(id.slice(0, -(page.slug.length + 1)));
@@ -674,12 +778,22 @@ function buildItemNameCandidates(page, item) {
   return [...new Set(list.filter(Boolean))];
 }
 
-function findByTypes(types, idCandidates, nameCandidates, page, index) {
+function findByTypes(
+  types,
+  idCandidates,
+  nameCandidates,
+  page,
+  index,
+  item = null,
+) {
+  const preferredBook = preferredBookForItem(item, index);
   for (const type of types) {
     for (const cand of idCandidates) {
       const hit = pickBestContextRecord(
         index.byTypeId.get(`${type}:${cand}`),
         page,
+        preferredBook,
+        item,
       );
       if (hit) return hit.relRepo;
     }
@@ -687,6 +801,8 @@ function findByTypes(types, idCandidates, nameCandidates, page, index) {
       const hit = pickBestContextRecord(
         index.byTypeName.get(`${type}:${cand}`),
         page,
+        preferredBook,
+        item,
       );
       if (hit) return hit.relRepo;
     }
@@ -705,19 +821,35 @@ function findWildMagicMatch(page, id, nameSlug, index) {
   return hit?.relRepo ?? null;
 }
 
-function findHeadingInPagePaths(candidates, page, pagePaths, index) {
+function narrowPathsByPreferredBook(paths, item, index) {
+  const preferred = preferredBookForItem(item, index);
+  if (!preferred || paths.length <= 1) return paths;
+  const hits = paths.filter(
+    (p) => index.byRelRepo.get(p)?.bookSlug === preferred,
+  );
+  return hits.length > 0 ? hits : paths;
+}
+
+function findHeadingInPagePaths(
+  candidates,
+  page,
+  pagePaths,
+  index,
+  item = null,
+) {
   const pathSet = new Set(pagePaths);
+  const preferred = preferredBookForItem(item, index);
   for (const cand of candidates) {
     const inArticles = (index.articleHeadings.get(cand) ?? []).filter((rec) =>
       pathSet.has(rec.relRepo),
     );
-    const artHit = pickBestContextRecord(inArticles, page);
+    const artHit = pickBestContextRecord(inArticles, page, preferred, item);
     if (artHit) return artHit.relRepo;
 
     const inSpheres = (index.sphereHeadings.get(cand) ?? []).filter((rec) =>
       pathSet.has(rec.relRepo),
     );
-    const sphHit = pickBestContextRecord(inSpheres, page);
+    const sphHit = pickBestContextRecord(inSpheres, page, preferred, item);
     if (sphHit) return sphHit.relRepo;
   }
   return null;
@@ -853,12 +985,14 @@ function findEmbeddedPageMatch(page, item, index) {
   if (sphereHit) return sphereHit;
   if (pagePaths.length === 0) return null;
 
-  const searchPaths = narrowPagePathsBySection(pagePaths, item, index);
+  const bookPaths = narrowPathsByPreferredBook(pagePaths, item, index);
+  const searchPaths = narrowPagePathsBySection(bookPaths, item, index);
   const headingHit = findHeadingInPagePaths(
     candidates,
     page,
     searchPaths,
     index,
+    item,
   );
   if (headingHit) return headingHit;
 
@@ -877,7 +1011,7 @@ function findEmbeddedPageMatch(page, item, index) {
   if (classOptHit) return classOptHit;
 
   if (searchPaths.length < pagePaths.length) {
-    return findHeadingInPagePaths(candidates, page, pagePaths, index);
+    return findHeadingInPagePaths(candidates, page, pagePaths, index, item);
   }
   return null;
 }
@@ -899,9 +1033,26 @@ function findFallbackItemMatch(page, item, nameSlug, index) {
   const embedded = findEmbeddedPageMatch(page, item, index);
   if (embedded) return embedded;
   if (item.kind === "rule") {
-    return findPageLevelMatches(page, index)[0] ?? null;
+    const pagePaths = narrowPathsByPreferredBook(
+      findPageLevelMatches(page, index),
+      item,
+      index,
+    );
+    return pagePaths[0] ?? null;
   }
   return null;
+}
+
+function resolveSearchTypes(page, item) {
+  const base = ENTRY_TYPES_BY_KIND[item.kind] ?? DEFAULT_ENTRY_TYPES;
+  if (
+    PARENT_SCOPED_CATEGORIES.has(page.category) &&
+    item.kind === "option" &&
+    !/\b(?:feat|talent)\b/i.test(item.section ?? "")
+  ) {
+    return base.filter((t) => t !== "feat" && t !== "talent");
+  }
+  return base;
 }
 
 function findItemMatchGeneric(page, item, index) {
@@ -914,13 +1065,14 @@ function findItemMatchGeneric(page, item, index) {
   }
   const idCandidates = buildItemIdCandidates(page, item);
   const nameCandidates = buildItemNameCandidates(page, item);
-  const types = ENTRY_TYPES_BY_KIND[item.kind] ?? DEFAULT_ENTRY_TYPES;
+  const types = resolveSearchTypes(page, item);
   const typedHit = findByTypes(
     types,
     idCandidates,
     nameCandidates,
     page,
     index,
+    item,
   );
   if (typedHit) return typedHit;
   const nameSlug = slugifyArchiveId(item.name ?? item.id);
@@ -974,13 +1126,37 @@ function findPageLevelMatches(page, index) {
   return [...paths].sort((a, b) => comparePageMatchPaths(a, b, page.slug));
 }
 
-function isValidInheritedRecord(rec, page, item) {
-  if (!rec) return false;
-  if (!matchesParentContext(rec, page)) return false;
-  if (item && ARTICLE_ONLY_KINDS.has(item.kind) && rec.type !== "article") {
+const STRICT_TYPED_KINDS = new Set([
+  "archetype-feature",
+  "class-feature",
+  "class-trait",
+]);
+
+function isNonClassOptionTalent(rec, page, item) {
+  if (!PARENT_SCOPED_CATEGORIES.has(page.category) || item.kind !== "option") {
     return false;
   }
-  return true;
+  const hasFeatOrTalent = /\b(?:feat|talent)\b/i.test(item.section || "");
+  return !hasFeatOrTalent && (rec.type === "talent" || rec.type === "feat");
+}
+
+function violatesItemKindRestriction(rec, page, item) {
+  if (!item) return false;
+  if (ARTICLE_ONLY_KINDS.has(item.kind) && rec.type !== "article") return true;
+  if (
+    STRICT_TYPED_KINDS.has(item.kind) &&
+    !ENTRY_TYPES_BY_KIND[item.kind].includes(rec.type)
+  ) {
+    return true;
+  }
+  return isNonClassOptionTalent(rec, page, item);
+}
+
+function isValidInheritedRecord(rec, page, item) {
+  if (!rec) return false;
+  if (!matchesSystemContext(rec, page, item)) return false;
+  if (!matchesParentContext(rec, page, item)) return false;
+  return !violatesItemKindRestriction(rec, page, item);
 }
 
 function rerouteInheritedMultipartPath(rec, page, item, index) {
@@ -993,31 +1169,68 @@ function rerouteInheritedMultipartPath(rec, page, item, index) {
   return findEmbeddedPageMatch(page, item, index) ?? item.repo_path;
 }
 
-function isEditionSiblingBook(bookSlug, page) {
-  if (
-    bookSlug === "spheres-of-power" ||
-    bookSlug === "ultimate-spheres-of-power" ||
-    bookSlug.startsWith("diamond-polished-spheres-")
-  ) {
-    return true;
+const CORE_EDITION_BOOKS = new Set([
+  "spheres-of-power",
+  "ultimate-spheres-of-power",
+]);
+
+function isUltimateTabSibling(page, item) {
+  if (page.slug.startsWith("old-") || page.slug.startsWith("polished-")) {
+    return false;
   }
+  const hasUsop = (page?.source_books ?? []).includes(
+    "Ultimate Spheres of Power",
+  );
+  if (!hasUsop) return false;
+  const sb = item?.source_book;
+  return !sb || sb === "Ultimate Spheres of Power";
+}
+
+function isEditionSiblingBook(bookSlug, page, item) {
+  if (CORE_EDITION_BOOKS.has(bookSlug)) return true;
+  if (bookSlug.startsWith("diamond-polished-spheres-")) return true;
+  if (isUltimateTabSibling(page, item)) return true;
   return (
     bookSlug === "the-wraith" &&
     (page?.source_books ?? []).includes("Ultimate Spheres of Power")
   );
 }
 
-function rerouteWrongEditionPath(rec, page, item, index) {
-  const currentRank = editionRankForSlug(rec.bookSlug, page.slug);
-  if (!isEditionSiblingBook(rec.bookSlug, page) || currentRank === 0) {
-    return null;
+function hasBetterBookOrOverlapMatch(rec, candRec, item, index) {
+  if (candRec.type !== rec.type) return false;
+  const preferred = preferredBookForItem(item, index);
+  if (
+    preferred &&
+    rec.bookSlug !== preferred &&
+    candRec.bookSlug === preferred
+  ) {
+    return true;
   }
+  if (candRec.relRepo === rec.relRepo || candRec.bookSlug !== rec.bookSlug) {
+    return false;
+  }
+  return (
+    itemTokenOverlapScore(candRec, item) > itemTokenOverlapScore(rec, item)
+  );
+}
+
+function isHigherEditionRankMatch(rec, candRec, page, item) {
+  if (candRec.type !== rec.type) return false;
+  const currentRank = editionRankForSlug(rec.bookSlug, page.slug);
+  if (currentRank === 0 || !isEditionSiblingBook(rec.bookSlug, page, item)) {
+    return false;
+  }
+  return editionRankForSlug(candRec.bookSlug, page.slug) < currentRank;
+}
+
+function rerouteWrongEditionPath(rec, page, item, index) {
   const candidate = findItemMatchGeneric(page, item, index);
   const candRec = candidate ? index.byRelRepo.get(candidate) : null;
-  if (!candRec || candRec.type !== rec.type) return null;
-  return editionRankForSlug(candRec.bookSlug, page.slug) < currentRank
-    ? candidate
-    : null;
+  if (!candRec) return null;
+  const pageScopedId = `${item.id}-${page.slug}`;
+  if (candRec.id === pageScopedId && rec.id !== pageScopedId) return candidate;
+  if (hasBetterBookOrOverlapMatch(rec, candRec, item, index)) return candidate;
+  return isHigherEditionRankMatch(rec, candRec, page, item) ? candidate : null;
 }
 
 function resolveItemPath(page, item, index) {
@@ -1693,6 +1906,8 @@ const EMPTY_CONTAINER_ITEMS = new Set([
   "eliciter:list-of-emotions",
   "hedgewitch:list-of-paths",
   "wraith:list-of-haunt-paths",
+  "martial-beast:martial-beast-combat-training",
+  "masterwork-chronicler:blended-training-addendum",
 ]);
 
 /**

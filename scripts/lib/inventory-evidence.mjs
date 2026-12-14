@@ -137,13 +137,13 @@ function tableCells(line) {
 /** `**Sentinel, Siccatite (CR 8)**` opens a stat block with bold field lines. */
 const STAT_BLOCK_TITLE_RE = /\(CR [^)]*\)\s*$/;
 
-function leadLevel(marker, title, rest) {
-  if (marker || rest.trim() || title.trim().endsWith(":")) return 8;
-  return STAT_BLOCK_TITLE_RE.test(title) ? 6 : 7;
+function leadLevel(marker, delim, rest) {
+  if (marker || delim === "//" || rest.replace(/[\s\u00a0:]+/g, "")) return 8;
+  return 6;
 }
 
-function leadAnchor([, marker, , title, rest]) {
-  const level = leadLevel(marker, title, rest);
+function leadAnchor([, marker, delim, title, rest]) {
+  const level = leadLevel(marker, delim, rest);
   return { kind: "bold", level, listItem: Boolean(marker), title, rest };
 }
 
@@ -197,19 +197,43 @@ function addAnchor(state, found, index) {
 /** Index the headings, bold lead-ins, and table rows of one archive page. */
 const MODULE_OPEN_RE = /^\s*\[\[(html|code)\b[^\]]*\]\]/i;
 const MODULE_CLOSE_RE = /\[\[\/(html|code)\]\]/i;
+const SIDEBOX_OPEN_RE = /\[\[div\b[^\]]*(?:noselect|float:\s*right)[^\]]*\]\]/i;
+const SIDEBOX_CLOSE_RE = /\[\[\/div\]\]/i;
+
+function stripSideBoxLine(line, state) {
+  if (state.inSideBox) {
+    const closeIdx = line.search(SIDEBOX_CLOSE_RE);
+    if (closeIdx < 0) return "[[module]]";
+    state.inSideBox = false;
+    const tail = line.slice(closeIdx + 8);
+    return tail.trim() ? tail : "[[module]]";
+  }
+  const openMatch = line.match(SIDEBOX_OPEN_RE);
+  if (!openMatch) return line;
+  const before = line.slice(0, openMatch.index);
+  const afterOpen = line.slice(openMatch.index + openMatch[0].length);
+  const closeIdx = afterOpen.search(SIDEBOX_CLOSE_RE);
+  if (closeIdx < 0) {
+    state.inSideBox = true;
+    return before.trim() ? before : "[[module]]";
+  }
+  const joined = `${before}${afterOpen.slice(closeIdx + 8)}`;
+  return joined.trim() ? joined : "[[module]]";
+}
 
 /**
- * Page lines with the body of each script or code widget blanked, so that line
- * numbers stay true and widget code is never read as rules.
+ * Page lines with the body of each script, code widget, or floated sidebox
+ * blanked, so that line numbers stay true and widget/sidebox chrome is never
+ * read as rules.
  */
 export function sourceLines(text) {
-  let inside = false;
+  const state = { inModule: false, inSideBox: false };
   return String(text)
     .split(/\r?\n/)
     .map((line) => {
-      const hidden = inside || MODULE_OPEN_RE.test(line);
-      inside = hidden && !MODULE_CLOSE_RE.test(line);
-      return hidden ? "[[module]]" : line;
+      const hidden = state.inModule || MODULE_OPEN_RE.test(line);
+      state.inModule = hidden && !MODULE_CLOSE_RE.test(line);
+      return hidden ? "[[module]]" : stripSideBoxLine(line, state);
     });
 }
 
@@ -218,6 +242,10 @@ export function parseSourcePage(text) {
   const state = { anchors: [], stack: [], tab: null };
   for (const [index, line] of lines.entries()) {
     state.tab = trackTab(line, state.tab);
+    const tabTitle = line.match(TAB_RE)?.[1].trim();
+    if (tabTitle && !ALTERNATE_VERSION_TABS.includes(tabTitle)) {
+      addAnchor(state, { kind: "heading", level: 2, title: tabTitle }, index);
+    }
     const found = classifyLine(line);
     if (found) addAnchor(state, found, index);
   }
@@ -333,7 +361,12 @@ function singular(key) {
 
 function underPrefix(anchor, prefix) {
   const want = singular(prefix);
-  return anchor.ancestors.some((key) => key.includes(want));
+  if (anchor.ancestors.some((key) => key.includes(want))) return true;
+  const words = prefix.split(" ").map(singular).filter(Boolean);
+  return (
+    words.length >= 2 &&
+    anchor.ancestors.some((key) => words.every((w) => key.includes(w)))
+  );
 }
 
 function sectionScore(anchor, section) {
@@ -347,6 +380,10 @@ function sectionScore(anchor, section) {
 function splitPrefixedName(name) {
   const colon = name.match(/^([^:]{2,40}):\s+(.+)$/);
   if (colon) return { prefix: colon[1], rest: colon[2] };
+  const spec = name.match(/^(.+?)\s+Sphere Specialization$/i);
+  if (spec) {
+    return { prefix: "List of Sphere Specializations", rest: spec[1] };
+  }
   const of = name.match(/^(\w+) of (?:the )?(.+)$/i);
   return of ? { prefix: of[1], rest: of[2] } : null;
 }
@@ -413,6 +450,78 @@ function headingName(item) {
   return name.replace(/^.+ (Wild Magic Table)$/i, "$1");
 }
 
+const TRAILING_TITLE_SUFFIX_RE = /\s+(?:Core Rules|Rules|Overview)$/i;
+const SECTION_FALLBACK_KINDS = new Set(["rule", "option"]);
+
+function strippedSuffixKeys(raw) {
+  const noRule = raw.replace(TRAILING_TITLE_SUFFIX_RE, "").trim();
+  const noSphere = noRule.replace(/\s+Sphere$/i, "").trim();
+  const forms = [noRule, noSphere].filter(
+    (v) => v && v.toLowerCase() !== raw.trim().toLowerCase(),
+  );
+  return [...new Set(forms.flatMap(titleKeys))];
+}
+
+function compositeFallbackKeys(name) {
+  const bare = stripQualifiers(name);
+  const parts = bare
+    .split(/\s+(?:&|\/)\s+|\s*\/\s*/)
+    .map((p) => p.trim())
+    .filter((p) => p.length >= 2);
+  if (parts.length < 2) return [];
+  return [
+    ...new Set(
+      parts.flatMap((part) => [
+        ...titleKeys(part),
+        ...strippedSuffixKeys(part),
+      ]),
+    ),
+  ];
+}
+
+function fallbackTitleKeys(item, name) {
+  const keys = [...strippedSuffixKeys(name), ...compositeFallbackKeys(name)];
+  if (item.kind === "sphere") {
+    keys.push(...titleKeys(`${name} Sphere`));
+  }
+  const specMatch = String(name)
+    .trim()
+    .match(/^(.+?)\s+Sphere\s+Specialization$/i);
+  if (specMatch) {
+    keys.push(...titleKeys(`Incanter Sphere Specialization: ${specMatch[1]}`));
+  }
+  if (
+    normalizeText(name) === "wild magic table" &&
+    normalizeText(item.section ?? "") === "wild magic"
+  ) {
+    keys.unshift(...titleKeys("Wild Magic"));
+  }
+  return [...new Set(keys)];
+}
+
+function sectionFallbackHits(parsed, item) {
+  if (!SECTION_FALLBACK_KINDS.has(item.kind) || !item.section) return null;
+  const rawParts = String(item.section)
+    .split(/[>/]/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .reverse();
+  const subParts = rawParts.flatMap((part) =>
+    part
+      .split(/\s*&\s*/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 2),
+  );
+  const keys = [
+    ...new Set([
+      ...rawParts.flatMap(titleKeys),
+      ...subParts.flatMap(titleKeys),
+    ]),
+  ];
+  const hits = lookupByKeys(parsed, keys);
+  return hits.length > 0 ? { hits, keys } : null;
+}
+
 function candidateAnchors(parsed, item) {
   const name = headingName(item);
   const fcb = benefitHits(parsed, name);
@@ -422,7 +531,13 @@ function candidateAnchors(parsed, item) {
   if (nested.hits.length > 0) return nested;
   const keys = titleKeys(name);
   const hits = lookupByKeys(parsed, keys);
-  return hits.length > 0 ? { hits, keys } : bulletHits(parsed, name);
+  if (hits.length > 0) return { hits, keys };
+  const fbKeys = fallbackTitleKeys(item, name);
+  const fbHits = lookupByKeys(parsed, fbKeys);
+  if (fbHits.length > 0) return { hits: fbHits, keys: fbKeys };
+  const bullets = bulletHits(parsed, name);
+  if (bullets.hits.length > 0) return bullets;
+  return sectionFallbackHits(parsed, item) ?? bullets;
 }
 
 /** Prefer the main version of a page over its alternate book version. */
