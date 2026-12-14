@@ -4,6 +4,7 @@
  */
 import { SYSTEMS } from "@/config/site";
 import {
+  type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
@@ -26,6 +27,27 @@ import type {
 import { url } from "@/lib/url";
 
 export { browseSystemOptions as archetypeSystemOptions } from "@/lib/browseRow";
+
+export const ARCHETYPE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
+  {
+    key: "name",
+    label: "Name",
+    kind: "name",
+    width: "18%",
+    className: "browse-cell-name",
+  },
+  { key: "system", label: "System", kind: "system", width: "10%" },
+  { key: "class", label: "Class", kind: "text", width: "11%" },
+  { key: "origin", label: "Origin", kind: "text", width: "11%" },
+  { key: "sourceBook", label: "Source Book", kind: "text", width: "16%" },
+  {
+    key: "summary",
+    label: "Summary",
+    kind: "summary",
+    width: "34%",
+    className: "browse-cell-summary",
+  },
+];
 
 interface ArchetypeBrowseMaps {
   archetypeMap: Map<string, ArchetypeEntry>;
@@ -90,7 +112,7 @@ function sphereSearchExtras(
 }
 
 function originLabelFor(cls: ClassEntry | undefined): string {
-  return cls && SYSTEMS[cls.system] ? "Sphere Class" : "Pathfinder 1e";
+  return cls && SYSTEMS[cls.system] ? "Spheres Class" : "PF1e Base";
 }
 
 function resolveBookTitle(
@@ -108,9 +130,15 @@ function toBrowseRow(
   supersededByPolished: boolean,
 ): BrowseRow {
   const className = cls?.name ?? arc.className;
+  const origin = originLabelFor(cls);
   const href = url(archetypeDetailPath(arc));
   const sourceBookTitle = resolveBookTitle(arc.sourceBook, maps.bookMetaMap);
-  const extraSearch = sphereSearchExtras(arc, maps.sphereMap);
+  const extraSearch = [
+    sphereSearchExtras(arc, maps.sphereMap),
+    origin === "PF1e Base" ? "Pathfinder 1e" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return {
     key: href,
@@ -129,8 +157,11 @@ function toBrowseRow(
       { supersededByPolished },
     ),
     tags: [],
-    metaBadges: [className, originLabelFor(cls)],
-    detail: sourceBookTitle,
+    cells: {
+      class: className,
+      origin,
+      sourceBook: sourceBookTitle,
+    },
     summary: extractEntrySummary(collEntryFor(arc, collEntriesMap)?.body) ?? "",
     href,
     ...(extraSearch ? { extraSearch } : {}),

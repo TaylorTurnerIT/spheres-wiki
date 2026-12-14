@@ -89,13 +89,18 @@ describe("pagesBrowse", () => {
 
     const bokor = rows[0];
     expect(bokor?.category).toBe("prestige-classes");
-    expect(bokor?.metaBadges).toEqual(["Prestige Class"]);
-    expect(bokor?.detail).toBe("Core Book");
+    expect(bokor?.cells).toEqual({
+      topic: "Prestige Class",
+      sourceBook: "Core Book",
+    });
     expect(bokor?.summary).toBe("Vancian and sphere hybrid.");
 
     const spellcrafting = rows[1];
     expect(spellcrafting?.category).toBe("rules");
-    expect(spellcrafting?.metaBadges).toEqual(["Rules & Subsystems"]);
+    expect(spellcrafting?.cells).toEqual({
+      topic: "Rules & Subsystems",
+      sourceBook: "Core Book",
+    });
     expect(spellcrafting?.summary).toBe("Combine spheres into custom effects.");
   });
 

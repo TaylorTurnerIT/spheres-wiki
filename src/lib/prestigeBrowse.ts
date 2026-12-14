@@ -3,6 +3,7 @@
  */
 import { SYSTEMS } from "@/config/site";
 import {
+  type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
@@ -17,6 +18,28 @@ import type { BookMeta, ClassEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
 export { browseSystemOptions as prestigeSystemOptions } from "@/lib/browseRow";
+
+export const PRESTIGE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
+  {
+    key: "name",
+    label: "Name",
+    kind: "name",
+    width: "16%",
+    className: "browse-cell-name",
+  },
+  { key: "system", label: "System", kind: "system", width: "10%" },
+  { key: "hitDie", label: "Hit Die", kind: "text", width: "7%" },
+  { key: "bab", label: "BAB", kind: "text", width: "9%" },
+  { key: "caster", label: "Caster", kind: "text", width: "10%" },
+  { key: "sourceBook", label: "Source Book", kind: "text", width: "16%" },
+  {
+    key: "summary",
+    label: "Summary",
+    kind: "summary",
+    width: "32%",
+    className: "browse-cell-summary",
+  },
+];
 
 interface PrestigeBrowseMaps {
   classMap: Map<string, ClassEntry>;
@@ -47,15 +70,19 @@ function babLabel(bab: ClassEntry["babProgression"]): string {
   return bab ? BAB_LABELS[bab] : "Varies";
 }
 
-function profileBadges(cls: ClassEntry): string[] {
-  const badges: string[] = [];
-  if (cls.hitDie) badges.push(`d${cls.hitDie}`);
-  if (cls.babProgression) badges.push(BAB_LABELS[cls.babProgression]);
+function profileCells(
+  cls: ClassEntry,
+  sourceBookTitle: string,
+): Record<string, string> {
   const casterLabel = cls.casterTier
-    ? EXPLICIT_CASTER_TIER_LABELS[cls.casterTier]
-    : undefined;
-  if (casterLabel) badges.push(casterLabel);
-  return badges;
+    ? (EXPLICIT_CASTER_TIER_LABELS[cls.casterTier] ?? "")
+    : "";
+  return {
+    hitDie: cls.hitDie ? `d${cls.hitDie}` : "",
+    bab: cls.babProgression ? BAB_LABELS[cls.babProgression] : "",
+    caster: casterLabel,
+    sourceBook: sourceBookTitle,
+  };
 }
 
 /** Build deterministic `BrowseRow[]` for every live prestige class. */
@@ -94,8 +121,7 @@ export function buildPrestigeBrowseRows(
           supersededByPolished: isSuperseded(cls),
         }),
         tags: [],
-        metaBadges: profileBadges(cls),
-        detail: sourceBookTitle,
+        cells: profileCells(cls, sourceBookTitle),
         summary:
           cls.description ||
           cls.subtitle ||

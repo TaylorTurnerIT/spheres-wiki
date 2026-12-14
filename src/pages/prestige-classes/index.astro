@@ -5,6 +5,7 @@ import BrowseTable from "@/components/BrowseTable.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
 import {
   buildPrestigeBrowseRows,
+  PRESTIGE_BROWSE_COLUMNS,
   prestigeBabOptions,
   prestigeSystemOptions,
 } from "@/lib/prestigeBrowse";
@@ -46,9 +47,7 @@ const description =
     tagMap={maps.tagMap}
     bookMetaMap={maps.bookMetaMap}
     idPrefix="prestige"
-    secondColumnLabel="System & Profile"
-    thirdColumnLabel="Source Book"
-    fourthColumnLabel="Summary"
+    columns={PRESTIGE_BROWSE_COLUMNS}
     showDescToggle={false}
   />
 </WikiPage>

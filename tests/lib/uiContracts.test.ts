@@ -283,9 +283,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     // Zebra striping restarts in every letter group, so there is none.
     expect(table).not.toContain("nth-child(even)");
     expect(table).toContain('class="browse-letter-group" data-letter={letter}');
-    // The description toggle shares the A–Z row instead of the filter row.
+    // The description toggle stays out of the filter row and shares the table bar with the count.
     expect(table).toMatch(
-      /class="browse-jump-row"[\s\S]*-jump`[\s\S]*<\/nav>[\s\S]*<label class="browse-desc-toggle">/,
+      /browse-jump-row[\s\S]*-jump`[\s\S]*<\/nav>[\s\S]*class="browse-table-bar"[\s\S]*browse-count-summary[\s\S]*<label class="browse-desc-toggle">/,
     );
     expect(controls).not.toContain("-desc`");
     expect(feats).not.toContain("feats-intro");
@@ -305,6 +305,30 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(card).not.toContain('<p class="entry-card-preview"');
     expect(swapper).not.toMatch(/style="[^"]*z-index/);
     expect(swapper).toContain(":has(.ts-wrapper.dropdown-active)");
+  });
+
+  it("uses separate declarative browse columns with zero fake meta badge pills", () => {
+    const table = readSrc("src/components/BrowseTable.astro");
+    const rowLib = readSrc("src/lib/browseRow.ts");
+    const client = readSrc("src/lib/browseFilterClient.ts");
+    for (const src of [table, rowLib, client]) {
+      expect(src).not.toContain("browse-meta-badge");
+      expect(src).not.toContain("metaBadges");
+    }
+    for (const browsePage of [
+      "src/pages/magic-items/index.astro",
+      "src/pages/feats/index.astro",
+      "src/pages/archetypes/index.astro",
+      "src/pages/prestige-classes/index.astro",
+      "src/pages/pages/index.astro",
+      "src/pages/tags/index.astro",
+      "src/pages/tags/[tag].astro",
+    ]) {
+      const page = readSrc(browsePage);
+      expect(page).not.toContain("secondColumnLabel");
+      expect(page).not.toContain("thirdColumnLabel");
+      expect(page).not.toContain("fourthColumnLabel");
+    }
   });
 
   it("keeps collapsed class traits findable and filterable", () => {

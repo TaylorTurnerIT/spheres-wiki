@@ -5,9 +5,8 @@
  * Renders every row on load (spec §7.1) as one continuous table. Rows sit in
  * invisible per-letter `<tbody>` groups, so sorting, filtering, and the A–Z
  * jump strip stay cheap. The description-match toggle shares the strip's row.
- * Rows are color-coded by system through the `--clr-ns` mechanism (a `.power|.might|.guile|.champ` class per row — never a
- * raw system hex, and never color-only: the Tags column shows the system
- * textually via `TagBadge showSystem`).
+ * Rows are color-coded by system through the `--clr-ns` mechanism (a
+ * `.power|.might|.guile|.champ` class per row — never a raw system hex).
  *
  * Jump controls are buttons, not anchors: letters beyond the server-rendered
  * rows only exist after the tail loads. On mobile the strip becomes a fixed
@@ -16,18 +15,23 @@
  *
  * The client module (`browseFilterClient.ts`) filters by toggling the `hidden`
  * attribute on rows and letter groups — no scoped-CSS class is injected by JS,
- * so no `:global()` gymnastics are needed (V50). Every catalog has four
- * columns; the last three take their headings from props (defaults are the
- * feat headings). A price sort moves the rows into one flat `<tbody>`.
+ * so no `:global()` gymnastics are needed (V50). Callers pass an explicit
+ * `columns` array (defaulting to the 4-column `/feats/` layout); `data-columns`
+ * communicates the exact column contract to `browseFilterClient.ts`. A price
+ * sort moves the rows into one flat `<tbody>`.
  */
-import DetailTooltipButton from "@/components/DetailTooltipButton.astro";
-import TagBadge from "@/components/TagBadge.astro";
+import BrowseCell, { type PreparedTextCell } from "@/components/BrowseCell.astro";
 import { SYSTEMS } from "@/config/site";
 import { compareLetters, letterOf } from "@/lib/browseFilter";
 import {
+  type BrowseColumn,
   type BrowseTableRow,
-  browseRowDetail,
+  browseColumnClass,
   browseSearchText,
+  DEFAULT_BROWSE_COLUMNS,
+  rowCellText,
+  rowCellTooltip,
+  serializeBrowseColumns,
 } from "@/lib/browseRow";
 import { compactProvenance } from "@/lib/contentPreferences";
 import { systemCssKey } from "@/lib/systems";
@@ -41,10 +45,7 @@ interface Props {
   idPrefix?: string;
   /** Names of the full catalog, so the jump strip covers rows loaded later */
   allNames?: string[];
-  firstColumnLabel?: string;
-  secondColumnLabel?: string;
-  thirdColumnLabel?: string;
-  fourthColumnLabel?: string;
+  columns?: readonly BrowseColumn[];
   showDescToggle?: boolean;
 }
 
@@ -54,20 +55,19 @@ const {
   bookMetaMap,
   idPrefix = "browse",
   allNames = rows.map((row) => row.name),
-  firstColumnLabel = "Name",
-  secondColumnLabel = "Tags",
-  thirdColumnLabel = "Prerequisites",
-  fourthColumnLabel = "Summary",
+  columns = DEFAULT_BROWSE_COLUMNS,
   showDescToggle = true,
 } = Astro.props;
 
-const EM_DASH = "—";
+const textColumns = columns.filter((col) => col.kind === "text");
+const serializedColumns = JSON.stringify(serializeBrowseColumns(columns));
+const isDense = columns.length >= 6;
 
 type PreparedRow = {
   row: BrowseTableRow;
-  detail: string;
   systemLinks: Array<{ route: string; label: string; cssKey: string }>;
-  metaBadges: string[];
+  displayTags: string[];
+  textCells: Map<string, PreparedTextCell>;
   dataName: string;
   dataSearch: string;
   dataSystem: string;
@@ -79,15 +79,23 @@ type PreparedRow = {
 
 function prepareRow(row: BrowseTableRow): PreparedRow {
   const rowSystems = row.systems ?? (row.system ? [row.system] : []);
+  const textCells = new Map<string, PreparedTextCell>();
+  for (const col of textColumns) {
+    textCells.set(col.key, {
+      text: rowCellText(row, col.key),
+      link: row.cellLinks?.[col.key],
+      tip: rowCellTooltip(row, col.key),
+    });
+  }
   return {
     row,
-    detail: browseRowDetail(row),
     systemLinks: rowSystems.map((sys) => ({
       route: url(SYSTEMS[sys]?.route || "/"),
       label: SYSTEMS[sys]?.shortLabel ?? sys,
       cssKey: systemCssKey(sys),
     })),
-    metaBadges: row.metaBadges ?? [],
+    displayTags: row.displayTags ?? row.tags,
+    textCells,
     dataName: row.name.toLowerCase(),
     dataSearch: browseSearchText(row, tagMap),
     dataSystem: row.systems ? row.systems.join(" ") : row.system,
@@ -108,7 +116,7 @@ const letters = [...groups.keys()].sort(compareLetters);
 const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 ---
 
-<div class="browse-jump-row" data-pagefind-ignore>
+<div class:list={["browse-jump-row", !showDescToggle && "browse-jump-row--with-count"]} data-pagefind-ignore>
   <nav class="browse-jump" id={`${idPrefix}-jump`} aria-label="Jump to letter">
     {jumpLetters.map((letter) => (
       <button
@@ -119,20 +127,29 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       >{letter}</button>
     ))}
   </nav>
-  {showDescToggle && (
-    <label class="browse-desc-toggle">
-      <input id={`${idPrefix}-desc`} type="checkbox" />
-      <span>Match description text</span>
-    </label>
+  {!showDescToggle && (
+    <p class="browse-count-summary" id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
+      {rows.length < allNames.length
+        ? `Showing ${rows.length}+ of ${allNames.length} entries`
+        : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
+    </p>
   )}
 </div>
 <div class="browse-jump-loupe" id={`${idPrefix}-jump-loupe`} aria-hidden="true" hidden></div>
 
-<p class="browse-count-summary" id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
-  {rows.length < allNames.length
-    ? `Showing ${rows.length}+ of ${allNames.length} entries`
-    : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
-</p>
+{showDescToggle && (
+  <div class="browse-table-bar" data-pagefind-ignore>
+    <p class="browse-count-summary" id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
+      {rows.length < allNames.length
+        ? `Showing ${rows.length}+ of ${allNames.length} entries`
+        : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
+    </p>
+    <label class="browse-desc-toggle">
+      <input id={`${idPrefix}-desc`} type="checkbox" />
+      <span>Match description text</span>
+    </label>
+  </div>
+)}
 
 <div class="browse-active-bar" id={`${idPrefix}-active-bar`} hidden>
   <span class="browse-active-text" id={`${idPrefix}-active-text`}>Filters are narrowing this list.</span>
@@ -142,18 +159,19 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 <div
   class="browse-table-wrap"
   id={`${idPrefix}-table`}
-  data-col2-label={secondColumnLabel}
-  data-col3-label={thirdColumnLabel}
-  data-col4-label={fourthColumnLabel}
+  data-columns={serializedColumns}
   data-pagefind-ignore
 >
-  <table class="browse-table">
+  <table class:list={["browse-table", isDense && "browse-table--dense"]}>
     <thead>
       <tr>
-        <th scope="col" class="browse-cell-name">{firstColumnLabel}</th>
-        <th scope="col" class="browse-cell-tags">{secondColumnLabel}</th>
-        <th scope="col" class="browse-cell-prereq">{thirdColumnLabel}</th>
-        <th scope="col" class="browse-cell-summary">{fourthColumnLabel}</th>
+        {columns.map((col) => (
+          <th
+            scope="col"
+            class={browseColumnClass(col)}
+            style={col.width ? `width:${col.width}` : undefined}
+          >{col.label}</th>
+        ))}
       </tr>
     </thead>
 
@@ -171,61 +189,18 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
             data-href={item.row.href}
             data-price={item.dataPrice}
           >
-            <td class="browse-cell browse-cell-name">
-              <span class="browse-cell-label">{firstColumnLabel}</span>
-              {item.row.nameTagId ? (
-                <TagBadge
-                  tagId={item.row.nameTagId}
-                  tagMap={tagMap}
-                  bookMetaMap={bookMetaMap}
-                  showTooltip={false}
-                  prefetch={false}
-                />
-              ) : (
-                <a href={item.row.href} class="browse-name-link">{item.row.name}</a>
-              )}
-            </td>
-            <td class="browse-cell browse-cell-tags">
-              <span class="browse-cell-label">{secondColumnLabel}</span>
-              <span class="browse-tag-list">
-                {item.systemLinks.map((sys) => (
-                  <a href={sys.route} class:list={["tag-wrapper", "talent-tag", sys.cssKey]}>
-                    {sys.label}
-                  </a>
-                ))}
-                {item.metaBadges.map((badge) => (
-                  <span class="browse-meta-badge">{badge}</span>
-                ))}
-                {item.row.tags.map((tagId) => (
-                  <TagBadge
-                    tagId={tagId}
-                    tagMap={tagMap}
-                    bookMetaMap={bookMetaMap}
-                    showTooltip={false}
-                    prefetch={false}
-                  />
-                ))}
-              </span>
-            </td>
-            <td class="browse-cell browse-cell-prereq">
-              <span class="browse-cell-label">{thirdColumnLabel}</span>
-              {item.detail && item.row.detailTooltip && (
-                <span class="browse-detail-wrap">
-                  <span>{item.detail}</span>
-                  <DetailTooltipButton tooltip={item.row.detailTooltip} />
-                </span>
-              )}
-              {item.detail && !item.row.detailTooltip && item.detail}
-              {!item.detail && <span class="browse-blank">{EM_DASH}</span>}
-            </td>
-            <td class="browse-cell browse-cell-summary">
-              <span class="browse-cell-label">{fourthColumnLabel}</span>
-              {item.row.summaryHtml && <span set:html={item.row.summaryHtml} />}
-              {item.hasPlainSummary && item.row.summary}
-              {!item.row.summaryHtml && !item.hasPlainSummary && (
-                <span class="browse-blank">{EM_DASH}</span>
-              )}
-            </td>
+            {columns.map((col) => (
+              <BrowseCell
+                col={col}
+                row={item.row}
+                systemLinks={item.systemLinks}
+                displayTags={item.displayTags}
+                textCell={item.textCells.get(col.key)}
+                hasPlainSummary={item.hasPlainSummary}
+                tagMap={tagMap}
+                bookMetaMap={bookMetaMap}
+              />
+            ))}
           </tr>
         ))}
       </tbody>
@@ -246,7 +221,8 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   }
   .browse-table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     font-family: var(--font-body);
   }
   .browse-table tr[hidden],
@@ -269,9 +245,10 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     background: var(--clr-bg);
     z-index: 1;
   }
+  .browse-table thead th:first-child {
+    border-left: 3px solid var(--clr-border);
+  }
   .browse-row {
-    border-bottom: 1px solid var(--clr-border);
-    border-left: 3px solid var(--clr-ns, var(--clr-border));
     transition: background-color 0.15s ease;
     /* Keep the complete filterable table in the DOM while deferring layout
        and paint for rows that are far below the viewport. */
@@ -288,6 +265,11 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     color: var(--clr-text);
     vertical-align: top;
     line-height: 1.4;
+    border-bottom: 1px solid var(--clr-border);
+  }
+  .browse-row > .browse-cell:first-child {
+    box-shadow: inset 3px 0 0 var(--clr-ns, var(--clr-border));
+    padding-left: 15px;
   }
 
   /* Desktop & tablet layout: vertical column borders + sticky header below site header */
@@ -295,50 +277,23 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     .browse-table-wrap {
       overflow-x: visible;
     }
-    .browse-table thead tr {
-      border-left: 3px solid var(--clr-border);
-    }
     .browse-table thead th {
       top: var(--header-h);
       border-right: 1px solid var(--clr-border);
-      /* Collapsed borders do not move with a sticky cell, so the shadow
-         draws the line. A visible border would double it at rest. */
-      box-shadow: inset 0 -2px 0 var(--clr-border);
-      border-bottom-color: transparent;
     }
     .browse-cell {
       border-right: 1px solid var(--clr-border);
       overflow-wrap: break-word;
     }
+    .browse-table--dense thead th,
+    .browse-table--dense .browse-cell {
+      padding: 8px 9px;
+    }
+    .browse-table--dense .browse-row > .browse-cell:first-child {
+      padding-left: 12px;
+    }
     .browse-row {
       scroll-margin-top: calc(var(--header-h) + 40px);
-    }
-    /* Column widths on desktop & tablet */
-    .browse-cell-name {
-      width: 20%;
-    }
-    .browse-cell-tags {
-      width: 20%;
-    }
-    .browse-cell-prereq {
-      width: 25%;
-    }
-    .browse-cell-summary {
-      width: 35%;
-    }
-  }
-  @media (min-width: 1180px) {
-    .browse-cell-name {
-      min-width: 150px;
-    }
-    .browse-cell-tags {
-      min-width: 150px;
-    }
-    .browse-cell-prereq {
-      min-width: 180px;
-    }
-    .browse-cell-summary {
-      min-width: 250px;
     }
   }
   .browse-cell-name {
@@ -354,6 +309,14 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   .browse-name-link:hover {
     text-decoration: underline;
   }
+  .browse-cell-link {
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+  .browse-cell-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .browse-cell-prereq,
   .browse-cell-summary {
     font-size: var(--fs-sm);
@@ -364,16 +327,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     flex-wrap: wrap;
     align-items: center;
     gap: 4px;
-  }
-  .browse-meta-badge {
-    font-family: var(--font-display);
-    font-size: var(--fs-3xs);
-    font-weight: 600;
-    color: var(--clr-muted);
-    background: var(--clr-surface);
-    border: 0.5px solid var(--clr-border);
-    border-radius: 3px;
-    padding: 0 var(--sp-1);
   }
   .browse-blank {
     color: var(--clr-muted);
@@ -388,8 +341,19 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--sp-4);
-    margin-bottom: var(--sp-3);
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-2);
+  }
+  .browse-jump-row--with-count {
+    justify-content: space-between;
+  }
+  .browse-table-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-3);
+    margin: 0 0 6px;
   }
   .browse-jump {
     display: flex;
@@ -453,10 +417,10 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   }
 
   .browse-count-summary {
-    margin: 0 0 var(--sp-2);
+    margin: 0;
     font-size: var(--fs-xs);
     color: var(--clr-muted);
-    text-align: center;
+    white-space: nowrap;
   }
   .browse-count-summary[hidden] {
     display: none;
@@ -510,8 +474,12 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     }
     .browse-jump-row {
       flex-direction: column;
-      align-items: stretch;
+      align-items: flex-start;
       gap: 0;
+      margin-bottom: var(--sp-2);
+    }
+    .browse-table-bar {
+      margin-bottom: var(--sp-2);
     }
     /* Fixed vertical index on the right edge. The top offset clears the site
        tabs and the bottom offset clears the scroll-to-top button. */
@@ -607,6 +575,11 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       gap: 8px;
       padding: 4px 12px;
       white-space: normal;
+      border-bottom: none;
+    }
+    .browse-row > .browse-cell:first-child {
+      box-shadow: none;
+      padding-left: 12px;
     }
     .browse-cell-label {
       display: block;

@@ -108,7 +108,7 @@ describe("archetypeBrowse", () => {
 
   const maps = { archetypeMap, classMap, bookMetaMap: books, sphereMap };
 
-  it("builds sorted rows distinguishing Sphere Class vs Pathfinder 1e and deduplicating canonical classes", () => {
+  it("builds sorted rows distinguishing Spheres Class vs PF1e Base and deduplicating canonical classes", () => {
     const rows = buildArchetypeBrowseRows(maps, collEntriesMap);
     expect(rows.map((r) => r.name)).toEqual([
       "Arcane Incanter",
@@ -119,8 +119,11 @@ describe("archetypeBrowse", () => {
       system: "power",
       category: "incanter",
       categoryLabel: "Incanter",
-      metaBadges: ["Incanter", "Sphere Class"],
-      detail: "Core Book",
+      cells: {
+        class: "Incanter",
+        origin: "Spheres Class",
+        sourceBook: "Core Book",
+      },
       summary: "Specializes in arcane magic.",
     });
 
@@ -128,10 +131,13 @@ describe("archetypeBrowse", () => {
       system: "might",
       category: "fighter",
       categoryLabel: "Fighter",
-      metaBadges: ["Fighter", "Pathfinder 1e"],
-      detail: "Core Book",
+      cells: {
+        class: "Fighter",
+        origin: "PF1e Base",
+        sourceBook: "Core Book",
+      },
       summary: "A martial fighter gains combat talents.",
-      extraSearch: "Athletics",
+      extraSearch: "Athletics Pathfinder 1e",
     });
   });
 

@@ -3,6 +3,7 @@ import { BROWSE_SSR_CAP, browseTailResponse } from "../../src/lib/browseRow";
 import {
   buildTagDetailsFromMaps,
   type TagDetailMaps,
+  tagDetailColumns,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
 } from "../../src/lib/tagDetail";
@@ -80,6 +81,17 @@ function makeFixtureMaps(): TagDetailMaps {
         priority: 20,
         description: "Combat-focused options.",
         sourceBook: "som",
+      },
+    ],
+    [
+      "magic-item",
+      {
+        type: "tag",
+        id: "magic-item",
+        label: "Magic Item",
+        priority: 3,
+        description: "A magic item.",
+        sourceBook: "__built-in__",
       },
     ],
     [
@@ -227,7 +239,7 @@ function seedExtraTalents(maps: TagDetailMaps, count: number): void {
 }
 
 describe("tagDetail browse builder", () => {
-  it("builds BrowseRow[] across all entry types, excludes self tag, and uses capitalized fallbacks", () => {
+  it("builds BrowseRow[] across all entry types with separate sphere and category cells", () => {
     const maps = makeFixtureMaps();
     const details = buildTagDetailsFromMaps(maps, new Map());
 
@@ -248,38 +260,72 @@ describe("tagDetail browse builder", () => {
     expect(byId.get("destruction")).toMatchObject({
       category: "sphere",
       categoryLabel: "Sphere",
-      metaBadges: ["Sphere"],
-      detail: "Destruction",
-      summary: "Ultimate Spheres of Power",
+      cells: {
+        type: "Sphere",
+        sphere: "",
+        itemCategory: "",
+        sourceBook: "Ultimate Spheres of Power",
+      },
+    });
+    expect(byId.get("flame-blast")).toMatchObject({
+      category: "talent",
+      categoryLabel: "Talent",
+      cells: {
+        type: "Talent",
+        sphere: "Destruction",
+        itemCategory: "",
+        sourceBook: "Ultimate Spheres of Power",
+      },
     });
     expect(byId.get("orphan-talent")).toMatchObject({
       category: "talent",
       categoryLabel: "Talent",
-      metaBadges: ["Talent"],
-      detail: "Talent",
-      summary: "Spheres of Might",
+      cells: {
+        type: "Talent",
+        sphere: "",
+        itemCategory: "",
+        sourceBook: "Spheres of Might",
+      },
     });
     expect(byId.get("ring-of-fire")).toMatchObject({
       category: "magic-item",
       categoryLabel: "Magic Item",
-      metaBadges: ["Magic Item"],
-      detail: "Ring",
-      summary: "Ultimate Spheres of Power",
+      cells: {
+        type: "Magic Item",
+        sphere: "",
+        itemCategory: "Ring",
+        sourceBook: "Ultimate Spheres of Power",
+      },
     });
     expect(byId.get("striker")).toMatchObject({
       category: "class",
       categoryLabel: "Class",
-      metaBadges: ["Class"],
-      detail: "Class",
-      summary: "Spheres of Might",
+      cells: {
+        type: "Class",
+        sphere: "",
+        itemCategory: "",
+        sourceBook: "Spheres of Might",
+      },
     });
     expect(byId.get("focused-combat")).toMatchObject({
       category: "drawback",
       categoryLabel: "Drawback",
-      metaBadges: ["Drawback"],
-      detail: "Casting Traditions",
-      summary: "Ultimate Spheres of Power",
+      cells: {
+        type: "Drawback",
+        sphere: "",
+        itemCategory: "",
+        sourceBook: "Ultimate Spheres of Power",
+      },
     });
+
+    expect(tagDetailColumns(combat.rows).map((c) => c.label)).toEqual([
+      "Name",
+      "Type",
+      "Sphere",
+      "Category",
+      "Tags",
+      "Source Book",
+    ]);
 
     expect(tagDetailSystemOptions(combat.rows).map((o) => o.value)).toEqual([
       "power",
@@ -298,42 +344,70 @@ describe("tagDetail browse builder", () => {
     expect(empty?.rows).toEqual([]);
   });
 
-  it("excludes self and entry-type tags that duplicate metaBadges on tag detail rows", () => {
+  it("omits redundant Type and Sphere columns on magic-item-only tags and hides category tag pill", () => {
+    const maps = makeFixtureMaps();
+    const magicItem = buildTagDetailsFromMaps(maps, new Map()).get(
+      "magic-item",
+    );
+    if (!magicItem) throw new Error("Missing magic-item detail");
+
+    expect(tagDetailColumns(magicItem.rows).map((c) => c.label)).toEqual([
+      "Name",
+      "Category",
+      "Tags",
+      "Source Book",
+    ]);
+    const ring = magicItem.rows[0];
+    expect(ring?.cells?.itemCategory).toBe("Ring");
+    expect(ring?.displayTags).not.toContain("ring");
+    expect(ring?.displayTags).not.toContain("magic-item");
+  });
+
+  it("excludes self and entry-type tags from displayTags while keeping full tags for filtering", () => {
     const maps = makeFixtureMaps();
     const combat = buildTagDetailsFromMaps(maps, new Map()).get("combat");
     if (!combat) throw new Error("Missing combat detail");
 
     const byId = new Map(combat.rows.map((r) => [r.id, r]));
-    expect(byId.get("extra-combat-talent")?.metaBadges).toEqual(["Feat"]);
+    expect(byId.get("extra-combat-talent")?.cells?.type).toBe("Feat");
 
     for (const row of combat.rows) {
-      expect(row.tags).not.toContain("combat");
-      expect(row.tags).not.toContain(row.category);
+      expect(row.tags).toContain("combat");
+      expect(row.displayTags).not.toContain("combat");
+      expect(row.displayTags).not.toContain(row.category);
     }
   });
 
-  it("excludes self tag from system-tag detail rows and serves > BROWSE_SSR_CAP tails", async () => {
+  it("omits Built-in source book on system tags and serves > BROWSE_SSR_CAP tails", async () => {
     const maps = makeFixtureMaps();
     seedExtraTalents(maps, BROWSE_SSR_CAP + 5);
 
     const details = buildTagDetailsFromMaps(maps, new Map());
     const talentDetail = details.get("talent");
     if (!talentDetail) throw new Error("Missing talent detail");
-    expect(talentDetail.bookTitle).toBe("Built-in");
+    expect(talentDetail.bookTitle).toBe("");
+    expect(tagDetailColumns(talentDetail.rows).map((c) => c.label)).toEqual([
+      "Name",
+      "Sphere",
+      "Tags",
+      "Source Book",
+    ]);
     expect(talentDetail.rows.length).toBeGreaterThan(BROWSE_SSR_CAP);
     for (const row of talentDetail.rows) {
-      expect(row.tags).not.toContain("talent");
+      expect(row.tags).toContain("talent");
+      expect(row.displayTags).not.toContain("talent");
     }
 
     const res = browseTailResponse(talentDetail.rows, maps.tagMap);
     const json = (await res.json()) as {
       cap: number;
       total: number;
-      tail: Array<{ n: string; mb?: string[] }>;
+      tail: Array<{ n: string; c?: Record<string, string>; dtg?: string[] }>;
     };
     expect(json.cap).toBe(BROWSE_SSR_CAP);
     expect(json.total).toBe(talentDetail.rows.length);
     expect(json.tail).toHaveLength(talentDetail.rows.length - BROWSE_SSR_CAP);
-    expect(json.tail[0]?.mb).toEqual(["Talent"]);
+    expect(json.tail[0]?.c?.type).toBe("Talent");
+    expect(json.tail[0]?.dtg).not.toContain("talent");
   });
 });

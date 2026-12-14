@@ -89,7 +89,7 @@ describe("prestigeBrowse", () => {
     ],
   ]);
 
-  it("includes only live prestige classes with BAB/HD badges, never emitting Non-Caster", () => {
+  it("includes only live prestige classes with separate HD/BAB/Caster cells, omitting none", () => {
     const rows = buildPrestigeBrowseRows(
       { classMap, bookMetaMap: books },
       collEntriesMap,
@@ -103,26 +103,40 @@ describe("prestigeBrowse", () => {
       system: "might",
       category: "full",
       categoryLabel: "Full BAB",
-      metaBadges: ["d10", "Full BAB"],
-      detail: "Core Book",
+      cells: {
+        hitDie: "d10",
+        bab: "Full BAB",
+        caster: "",
+        sourceBook: "Core Book",
+      },
       summary: "Airship crew leadership prestige class",
     });
     expect(rows[1]).toMatchObject({
       system: "power",
       category: "half",
       categoryLabel: "1/2 BAB",
-      metaBadges: ["d6", "1/2 BAB"],
+      cells: {
+        hitDie: "d6",
+        bab: "1/2 BAB",
+        caster: "",
+        sourceBook: "Core Book",
+      },
       summary: "Blends vancian spellcasting and sphere magic.",
     });
     expect(rows[2]).toMatchObject({
       system: "guile",
       category: "3/4",
       categoryLabel: "3/4 BAB",
-      metaBadges: ["d8", "3/4 BAB"],
+      cells: {
+        hitDie: "d8",
+        bab: "3/4 BAB",
+        caster: "",
+        sourceBook: "Core Book",
+      },
     });
   });
 
-  it("includes an explicit High/Mid/Low Caster badge only when casterTier is not none", () => {
+  it("includes an explicit High/Mid/Low Caster cell only when casterTier is not none", () => {
     const customMap = new Map<string, ClassEntry>([
       [
         "power:high-prestige",
@@ -144,7 +158,12 @@ describe("prestigeBrowse", () => {
       { classMap: customMap, bookMetaMap: books },
       new Map(),
     );
-    expect(rows[0]?.metaBadges).toEqual(["d6", "1/2 BAB", "High Caster"]);
+    expect(rows[0]?.cells).toEqual({
+      hitDie: "d6",
+      bab: "1/2 BAB",
+      caster: "High Caster",
+      sourceBook: "Core Book",
+    });
   });
 
   it("orders BAB options from Full to 1/2 and collects system options", () => {
