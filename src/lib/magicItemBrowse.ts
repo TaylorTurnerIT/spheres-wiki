@@ -4,6 +4,7 @@
  */
 import { SYSTEMS } from "@/config/site";
 import {
+  type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
@@ -17,6 +18,7 @@ import {
   getCanonicalMagicItemCategory,
   getMagicItemCategoryLabel,
   getMagicItemCategoryPriority,
+  getMagicItemCategoryTagId,
   getMagicItemUrl,
 } from "@/lib/magicItemCategories";
 import { systemCssKey } from "@/lib/systems";
@@ -29,6 +31,34 @@ export {
   browseTagOptions as magicItemTagOptions,
 } from "@/lib/browseRow";
 
+export const MAGIC_ITEM_BROWSE_COLUMNS: readonly BrowseColumn[] = [
+  {
+    key: "name",
+    label: "Name",
+    kind: "name",
+    width: "18%",
+    className: "browse-cell-name",
+  },
+  { key: "category", label: "Category", kind: "text", width: "13%" },
+  {
+    key: "tags",
+    label: "Tags",
+    kind: "tags",
+    width: "15%",
+    className: "browse-cell-tags",
+  },
+  { key: "slot", label: "Slot", kind: "text", width: "8%" },
+  { key: "price", label: "Price", kind: "text", width: "11%" },
+  { key: "cl", label: "CL", kind: "text", width: "6%" },
+  {
+    key: "summary",
+    label: "Summary",
+    kind: "summary",
+    width: "29%",
+    className: "browse-cell-summary",
+  },
+];
+
 /** Maps this builder reads — a structural subset of `ResolvedMaps`. */
 interface MagicItemBrowseMaps {
   magicItemMap: Map<string, MagicItemEntry>;
@@ -36,15 +66,19 @@ interface MagicItemBrowseMaps {
   bookMetaMap: Map<string, BookMeta>;
 }
 
-/** Slot values that mean "no slot worth a badge". */
+/** Slot values that mean "no slot". */
 const NO_SLOT = new Set(["", "none", "—", "-"]);
 
-function slotBadge(slot: string | undefined): string | undefined {
+function slotText(slot: string | undefined): string {
   const value = (slot ?? "").trim();
   const key = value.toLowerCase();
-  if (NO_SLOT.has(key)) return undefined;
-  if (key === "slotless") return "Slotless";
-  return `Slot: ${value.charAt(0).toUpperCase()}${value.slice(1)}`;
+  if (NO_SLOT.has(key)) return "";
+  return `${value.charAt(0).toUpperCase()}${value.slice(1)}`;
+}
+
+function clCellText(casterLevel: string | undefined): string {
+  const value = (casterLevel ?? "").trim();
+  return value ? value.replace(/^cl\s+/i, "") : "";
 }
 
 function casterLevelText(casterLevel: string | undefined): string {
@@ -53,7 +87,7 @@ function casterLevelText(casterLevel: string | undefined): string {
   return value.toUpperCase().startsWith("CL") ? value : `CL ${value}`;
 }
 
-/** The "Price & CL" cell, e.g. "2,000 gp · CL 5th". */
+/** The "Price & CL" summary string used by magic item article tables. */
 export function formatPriceAndCl(
   item: Pick<MagicItemEntry, "price" | "casterLevel">,
 ): string {
@@ -66,11 +100,6 @@ function browsableMagicItems(maps: MagicItemBrowseMaps): MagicItemEntry[] {
   return [...maps.magicItemMap.values()]
     .filter((item) => SYSTEMS[item.system])
     .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-}
-
-function metaBadgesFor(item: MagicItemEntry): string[] {
-  const slot = slotBadge(item.slot);
-  return slot ? [slot] : [];
 }
 
 function searchExtras(item: MagicItemEntry): string {
@@ -92,12 +121,16 @@ function toBrowseRow(
   supersededByPolished: boolean,
 ): BrowseRow {
   const category = getCanonicalMagicItemCategory(item);
+  const categoryTagId = getMagicItemCategoryTagId(category);
   const href = url(getMagicItemUrl(item));
   const book = maps.bookMetaMap.get(item.sourceBook);
+  const price = (item.price ?? "").trim();
   const detailTooltip = getBonusPricingTooltip({
     category,
     price: item.price,
   });
+  const tags = buildOrderedTagIds(item, maps.bookMetaMap, maps.tagMap);
+  const displayTags = tags.filter((id) => id !== categoryTagId);
   return {
     key: href,
     id: item.id,
@@ -111,10 +144,15 @@ function toBrowseRow(
     provenance: classifyEntryProvenance(book, item.edition, item.system, {
       supersededByPolished,
     }),
-    tags: buildOrderedTagIds(item, maps.bookMetaMap, maps.tagMap),
-    metaBadges: metaBadgesFor(item),
-    detail: formatPriceAndCl(item),
-    ...(detailTooltip ? { detailTooltip } : {}),
+    tags,
+    displayTags,
+    cells: {
+      category: getMagicItemCategoryLabel(category),
+      slot: slotText(item.slot),
+      price,
+      cl: clCellText(item.casterLevel),
+    },
+    ...(detailTooltip ? { cellTooltips: { price: detailTooltip } } : {}),
     summary: item.summary ?? "",
     href,
     priceValue: item.priceValue,

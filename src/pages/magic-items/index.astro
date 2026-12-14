@@ -6,6 +6,7 @@ import WikiPage from "@/layouts/WikiPage.astro";
 import { BROWSE_SSR_CAP } from "@/lib/browseRow";
 import {
   buildMagicItemBrowseRows,
+  MAGIC_ITEM_BROWSE_COLUMNS,
   magicItemCategoryOptions,
   magicItemSystemOptions,
   magicItemTagOptions,
@@ -62,9 +63,7 @@ const sortOptions = [
           bookMetaMap={maps.bookMetaMap}
           idPrefix="magic-items"
           allNames={allRows.map((row) => row.name)}
-          secondColumnLabel="Category & Tags"
-          thirdColumnLabel="Price & CL"
-          fourthColumnLabel="Summary"
+          columns={MAGIC_ITEM_BROWSE_COLUMNS}
         />
 
         {tailCount > 0 && (

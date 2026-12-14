@@ -1,5 +1,6 @@
 import { SYSTEMS } from "@/config/site";
 import {
+  type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
@@ -22,6 +23,26 @@ import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { ResolvedMaps, TagEntry } from "@/lib/types";
 import { url } from "@/lib/url";
+
+export const TAG_DETAIL_BROWSE_COLUMNS: readonly BrowseColumn[] = [
+  {
+    key: "name",
+    label: "Name",
+    kind: "name",
+    width: "22%",
+    className: "browse-cell-name",
+  },
+  { key: "type", label: "Type", kind: "text", width: "11%" },
+  {
+    key: "tags",
+    label: "Tags",
+    kind: "tags",
+    width: "25%",
+    className: "browse-cell-tags",
+  },
+  { key: "sphere", label: "Sphere / Category", kind: "text", width: "20%" },
+  { key: "sourceBook", label: "Source Book", kind: "text", width: "22%" },
+];
 
 type TagDetailEntryType =
   | "talent"
@@ -226,9 +247,12 @@ function prepareTarget(
         entry.system,
         { supersededByPolished: isSuperseded(entry) },
       ),
-      metaBadges: [typeLabel],
-      detail: sphereName,
-      summary: bookTitle,
+      cells: {
+        type: typeLabel,
+        sphere: sphereName,
+        sourceBook: bookTitle,
+      },
+      summary: "",
       href,
     },
   };
@@ -267,9 +291,10 @@ function rowsForTag(tagId: string, targets: PreparedTagTarget[]): BrowseRow[] {
   return targets
     .map((target) => ({
       ...target.baseRow,
-      // Exclude the browsed tag itself and the row's own entry-type tag
-      // (already displayed as a type badge in metaBadges).
-      tags: target.allBadges.filter(
+      // Keep full tag list for filtering (`data-tags`), while excluding the
+      // browsed tag itself and the entry-type tag already shown in Type.
+      tags: target.allBadges,
+      displayTags: target.allBadges.filter(
         (id) => id !== tagId && id !== target.baseRow.category,
       ),
     }))

@@ -10,6 +10,7 @@ import { renderMarkdownFragment } from "@/lib/renderBody";
 import { resolveEntries } from "@/lib/resolveEntries";
 import {
   buildTagDetails,
+  TAG_DETAIL_BROWSE_COLUMNS,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
 } from "@/lib/tagDetail";
@@ -149,10 +150,7 @@ const countLabel = `${totalRows} ${totalRows === 1 ? "entry" : "entries"}`;
         bookMetaMap={bookMetaMap}
         idPrefix="tag-detail"
         allNames={allNames}
-        firstColumnLabel="Name"
-        secondColumnLabel="System & Tags"
-        thirdColumnLabel="Sphere / Category"
-        fourthColumnLabel="Source Book"
+        columns={TAG_DETAIL_BROWSE_COLUMNS}
         showDescToggle={false}
       />
 
