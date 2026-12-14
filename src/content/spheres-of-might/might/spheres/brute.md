@@ -2,6 +2,7 @@
 id: "brute"
 name: "Brute"
 icon: "brute"
+description: "Brutes throw their weight around, jostling and battering foes across the battlefield."
 tags: []
 sectionDefinitions:
   - label: "Talents"

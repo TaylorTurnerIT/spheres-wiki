@@ -2,6 +2,7 @@
 id: "navigation"
 name: "Navigation"
 icon: "navigation"
+description: "Operatives of the Navigation sphere study varied environments to traverse territory, find the best routes, and maneuver tactically."
 tags: []
 sectionDefinitions:
   - label: "Talents"

@@ -2,6 +2,7 @@
 id: "shield"
 name: "Shield"
 icon: "shield"
+description: "Practitioners of the Shield sphere master shields, bucklers, and tower shields for active defense and utility."
 tags: []
 sectionDefinitions:
   - label: "Talents"

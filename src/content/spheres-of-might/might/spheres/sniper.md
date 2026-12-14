@@ -2,6 +2,7 @@
 id: "sniper"
 name: "Sniper"
 icon: "sniper"
+description: "Snipers specialize in making single, deadly ranged shots over great distances and into melee."
 tags: []
 sectionDefinitions:
   - label: "Talents"

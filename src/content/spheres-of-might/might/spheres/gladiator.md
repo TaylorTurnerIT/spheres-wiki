@@ -2,6 +2,7 @@
 id: "gladiator"
 name: "Gladiator"
 icon: "gladiator"
+description: "Gladiator practitioners fight with flair and style to manipulate the emotions of enemies, allies, and crowds."
 tags: []
 sectionDefinitions:
   - label: "Talents"

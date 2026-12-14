@@ -107,11 +107,16 @@ export function latestReleases(
   books: BookMeta[],
   count: number,
   excludeSlugs?: Set<string>,
+  options?: { preferCover?: boolean },
 ): BookMeta[] {
-  return books
+  const candidates = books
     .filter((book) => isStoreBook(book) && !excludeSlugs?.has(book.slug))
-    .sort(byNewestFirst)
-    .slice(0, count);
+    .sort(byNewestFirst);
+  if (!options?.preferCover) return candidates.slice(0, count);
+  const covered = candidates.filter((book) => Boolean(book.coverImage?.trim()));
+  if (covered.length >= count) return covered.slice(0, count);
+  const uncovered = candidates.filter((book) => !book.coverImage?.trim());
+  return [...covered, ...uncovered].slice(0, count);
 }
 
 /** Core system books in canonical order (missing slugs omitted). */

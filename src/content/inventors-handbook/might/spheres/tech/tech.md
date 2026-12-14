@@ -36,8 +36,6 @@ sectionDefinitions:
           - feat
 ---
 
-Training in the Tech sphere teaches you how to quickly and efficiently use devices to build drones, gadgets, and grafts.
-
 When you gain the Tech sphere, you gain 5 ranks in the Craft (mechanical) skill, plus 5 ranks per additional talent spent in the Tech sphere (maximum ranks equal to your total Hit Dice). If you already have ranks in the Craft (mechanical) skill you may immediately retrain them, but  you do not get to retrain when only temporarily gaining talents, such as through the armiger's customized weapons class feature. The Tech sphere saving throw DC, if any, is determined using the normal formula for combat sphere talents, using the practitioner's ranks in Craft (mechanical) in place of their base attack bonus. When you first gain the Tech sphere, you may learn any one (gadget) talent you qualify for.
 
 ## Charge Pool

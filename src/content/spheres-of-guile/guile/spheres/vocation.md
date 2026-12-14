@@ -2,6 +2,7 @@
 id: "vocation"
 name: "Vocation"
 icon: "vocation"
+description: "The Vocation sphere represents your background and natural aptitude toward specific trades and skill sets."
 tags: []
 sectionDefinitions:
   - label: "Talents"

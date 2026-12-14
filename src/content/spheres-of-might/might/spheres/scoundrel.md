@@ -2,6 +2,7 @@
 id: "scoundrel"
 name: "Scoundrel"
 icon: "scoundrel"
+description: "Scoundrel practitioners use subtlety and guile to drop opponents' guards and strip them of their gear."
 tags: []
 sectionDefinitions:
   - label: "Talents"

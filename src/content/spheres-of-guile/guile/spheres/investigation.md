@@ -2,6 +2,7 @@
 id: "investigation"
 name: "Investigation"
 icon: "investigation"
+description: "Operatives of the Investigation sphere pick up subtle details and glean information from the tiniest clues."
 tags: []
 sectionDefinitions:
   - label: "Talents"

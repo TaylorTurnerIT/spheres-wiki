@@ -2,6 +2,7 @@
 id: "study"
 name: "Study"
 icon: "study"
+description: "Operatives of the Study sphere apply vast knowledge to great effect in both libraries and the heat of combat."
 tags: []
 sectionDefinitions:
   - label: "Talents"
