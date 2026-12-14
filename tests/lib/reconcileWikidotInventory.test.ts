@@ -1647,4 +1647,130 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("preserves Ultimate edition rank over pageScopedId, blocks cross-sphere swaps, and allows source-book cross-system feats", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-rev-"));
+    try {
+      const usopRes =
+        "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/resistance.md";
+      const origRes =
+        "src/content/spheres-of-power/power/spheres/protection/talents/resistance-protection.md";
+      const usopConjHeal =
+        "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/greater-healing.md";
+      const origLifeHeal =
+        "src/content/spheres-of-power/power/spheres/life/talents/greater-healing.md";
+      const originFeat =
+        "src/content/spheres-of-origin/might/feats/practitioner/versed-student.md";
+      const cotsFeat =
+        "src/content/champions-of-the-spheres-study-and-practice/power/feats/general/versed-student.md";
+      writeTempFiles(dir, [
+        [
+          usopRes.slice(12),
+          "---\nid: resistance\nname: Resistance\ntier: basic\ntags: []\n---\n\nUltimate.\n",
+        ],
+        [
+          origRes.slice(12),
+          "---\nid: resistance-protection\nname: Resistance\ntier: basic\ntags: []\n---\n\nOriginal.\n",
+        ],
+        [
+          usopConjHeal.slice(12),
+          "---\nid: greater-healing\nname: Greater Healing\ntier: advanced\ntags: []\n---\n\nConjuration.\n",
+        ],
+        [
+          origLifeHeal.slice(12),
+          "---\nid: greater-healing\nname: Greater Healing\ntier: basic\ntags: []\n---\n\nLife.\n",
+        ],
+        [
+          originFeat.slice(12),
+          "---\nid: versed-student\nname: Versed Student\ntags: []\n---\n\nOrigin.\n",
+        ],
+        [
+          cotsFeat.slice(12),
+          "---\nid: versed-student\nname: Versed Student\ntags: []\n---\n\nCotS.\n",
+        ],
+      ]);
+
+      const inv = {
+        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "protection",
+            title: "Protection",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            shard: "02_power_spheres",
+            source_books: ["Ultimate Spheres of Power"],
+            repo_paths: [usopRes],
+            items: [
+              {
+                id: "resistance",
+                name: "Resistance",
+                kind: "talent",
+                source_book: "Ultimate Spheres of Power",
+                status: "ported",
+                repo_path: usopRes,
+              },
+            ],
+          },
+          {
+            slug: "advanced-talents",
+            title: "Advanced Talents",
+            system: "power",
+            category: "rules",
+            status: "ported",
+            shard: "15_rules",
+            repo_paths: [usopConjHeal],
+            items: [
+              {
+                id: "greater-healing",
+                name: "Greater Healing",
+                section: "Advanced Conjuration Talents",
+                kind: "talent",
+                source_book: "Spheres of Power",
+                status: "ported",
+                repo_path: usopConjHeal,
+              },
+            ],
+          },
+          {
+            slug: "general-feats",
+            title: "General Feats",
+            system: "power",
+            category: "feats",
+            status: "ported",
+            shard: "07_feats",
+            repo_paths: [originFeat],
+            items: [
+              {
+                id: "versed-student",
+                name: "Versed Student",
+                kind: "feat",
+                source_book: "Spheres of Origin",
+                status: "ported",
+                repo_path: originFeat,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, dir);
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("protection").items[0].repo_path).toBe(usopRes);
+      expect(bySlug.get("advanced-talents").items[0].repo_path).toBe(
+        usopConjHeal,
+      );
+      expect(bySlug.get("general-feats").items[0].repo_path).toBe(originFeat);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

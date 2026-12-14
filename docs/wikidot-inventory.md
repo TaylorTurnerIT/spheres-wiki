@@ -8,9 +8,9 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 
 | Metric | Ported | Partial | Missing | Unverified | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| **All archive pages** | 687 | 22 | 0 | - | 1,155 | **1,864** |
-| **Audited shard pages (760)** | 687 | 22 | 0 | - | 51 | **760** |
-| **Extracted Spheres items** | 19,546 | 33 | 11 | 1 | 476 | **20,067** |
+| **All archive pages** | 688 | 21 | 0 | - | 1,155 | **1,864** |
+| **Audited shard pages (760)** | 688 | 21 | 0 | - | 51 | **760** |
+| **Extracted Spheres items** | 19,547 | 33 | 10 | 1 | 476 | **20,067** |
 
 ### How an Item Gets Its Status
 
@@ -29,7 +29,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | Spheres of Guile (`guile`) | 73 | 2 | 0 | 0 | 1 | **76** |
 | Champions of the Spheres (`champions`) | 133 | 3 | 0 | 0 | 0 | **136** |
 | PF1e Carrier / Non-Sphere (`pf1e`) | 18 | 0 | 0 | 0 | 0 | **18** |
-| Multi-System Spheres (`multi`) | 39 | 2 | 0 | 0 | 0 | **41** |
+| Multi-System Spheres (`multi`) | 40 | 1 | 0 | 0 | 0 | **41** |
 | Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
 | Non-Spheres Sibling Systems (`out-of-scope`) | 0 | 0 | 0 | 0 | 1,120 | **1,120** |
 
@@ -52,7 +52,7 @@ The full machine-readable inventory with all 1,864 pages and 20,067 extracted it
 | `class-options` | 27 | 0 | 0 | 0 | 0 | **27** |
 | `races` | 4 | 0 | 0 | 0 | 0 | **4** |
 | `fcb` | 2 | 0 | 0 | 0 | 0 | **2** |
-| `bestiary` | 2 | 1 | 0 | 0 | 0 | **3** |
+| `bestiary` | 3 | 0 | 0 | 0 | 0 | **3** |
 | `example-build` | 22 | 0 | 0 | 0 | 0 | **22** |
 | `other` | 1 | 0 | 0 | 0 | 0 | **1** |
 | `meta` | 0 | 0 | 0 | 33 | 0 | **33** |
@@ -110,7 +110,6 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 | class | 8 | 3 | 5 | 7 | advisor (1), fey-adept (1), reaper (1), sentinel (1), striker (1), symbiat (2), technician (1) |
 | rules | 8 | 0 | 8 | 2 | divine-talents (6), wild-magic (2) |
 | feats | 6 | 0 | 6 | 6 | champion-feats (1), chance-feats (1), channeling-feats (1), drawback-feats (1), general-feats (1), squadron-feats (1) |
-| bestiary | 1 | 0 | 1 | 1 | sphere-bestiary (1) |
 | archetype | 1 | 0 | 1 | 1 | stellar-echo (1) |
 
 ## Missing Source Paragraphs
@@ -229,7 +228,7 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 | **P2: Spheres Class Archetypes** | 0 | 0 | Cleared |
 | **P2: PF1e Carrier Archetypes** | 1 | 1 | `stellar-echo` |
 | **P2: Prestige Classes** | 0 | 0 | Cleared |
-| **P3: Items, Races, FCBs, Class Options & Bestiary** | 1 | 1 | `sphere-bestiary` |
+| **P3: Items, Races, FCBs, Class Options & Bestiary** | 0 | 0 | Cleared |
 | **P3: 3PP & Variant Spheres** | 1 | 15 | `technomancy` |
 | **P4: Sample Character Builds** | 0 | 0 | Cleared |
 

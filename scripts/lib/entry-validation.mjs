@@ -697,10 +697,19 @@ function normalizeWandStatblockSp(raw) {
   return text;
 }
 
+function stripInlineSourceTails(text) {
+  return String(text ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(INLINE_SOURCE_TAIL_RE, ""))
+    .join("\n");
+}
+
 function evaluateAgainstSlice(opts) {
   const { block, mode, fm, fmTokens, leaks } = opts;
   const blockText = normalizeWandStatblockSp(block.text);
-  const sliceText = normalizeWandStatblockSp(opts.sliceText);
+  const sliceText = stripInlineSourceTails(
+    normalizeWandStatblockSp(opts.sliceText),
+  );
   const { proseText, metaText, usedMetadataSplit } = splitSourceMetadata(
     blockText,
     sliceText,
