@@ -83,15 +83,23 @@ interface ControllerState {
   generation: number;
 }
 
-const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9._-]*$/i;
-const DANGEROUS_TAGS = "script, iframe, object, embed, base, meta";
+const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9._-]*$/;
+const DANGEROUS_TAGS =
+  "script, iframe, object, embed, base, meta, style, link, form, input, textarea, button, select, svg, math, template, noscript";
 const URL_ATTRS = new Set([
   "href",
   "src",
   "xlink:href",
   "action",
   "formaction",
+  "poster",
+  "data",
+  "background",
+  "srcset",
+  "cite",
+  "ping",
 ]);
+const DANGEROUS_STYLE_RE = /(?:url\s*\(|expression\s*\(|@import|behavior\s*:)/i;
 
 /** Validate a queue item slug before constructing a payload fetch path. */
 export function isSafeQueueSlug(
@@ -102,7 +110,7 @@ export function isSafeQueueSlug(
   );
 }
 
-function isDangerousUrl(raw: string): boolean {
+function isDangerousUrlToken(raw: string): boolean {
   let cleaned = "";
   for (let i = 0; i < raw.length; i++) {
     if (raw.charCodeAt(i) > 32) cleaned += raw[i];
@@ -111,8 +119,17 @@ function isDangerousUrl(raw: string): boolean {
   return (
     lower.startsWith("javascript:") ||
     lower.startsWith("vbscript:") ||
-    lower.startsWith("data:text/html")
+    lower.startsWith("data:")
   );
+}
+
+function isDangerousUrlAttr(attrName: string, rawValue: string): boolean {
+  if (attrName === "srcset") {
+    return rawValue
+      .split(",")
+      .some((entry) => isDangerousUrlToken(entry.trim().split(/\s+/)[0] ?? ""));
+  }
+  return isDangerousUrlToken(rawValue);
 }
 
 function sanitizeElementAttributes(el: Element): void {
@@ -120,22 +137,28 @@ function sanitizeElementAttributes(el: Element): void {
     const name = attr.name.toLowerCase();
     if (name.startsWith("on") || name === "srcdoc") {
       el.removeAttribute(attr.name);
-    } else if (URL_ATTRS.has(name) && isDangerousUrl(attr.value)) {
+    } else if (name === "style" && DANGEROUS_STYLE_RE.test(attr.value)) {
+      el.removeAttribute(attr.name);
+    } else if (URL_ATTRS.has(name) && isDangerousUrlAttr(name, attr.value)) {
       el.removeAttribute(attr.name);
     }
   }
+}
+
+function stripAllHtmlFallback(html: string): string {
+  return html
+    .replace(
+      /<\s*(script|style|iframe|object|embed|svg|math|template|noscript)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
+      "",
+    )
+    .replace(/<[^>]*>/g, "");
 }
 
 /** Defensively strip executable tags, event handlers, and scriptable URLs from pre-rendered HTML. */
 export function sanitizeQueueHtml(html: string): string {
   if (!html) return "";
   if (typeof document === "undefined") {
-    return html
-      .replace(
-        /<\s*(script|iframe|object|embed|base|meta)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
-        "",
-      )
-      .replace(/<\s*(script|iframe|object|embed|base|meta)\b[^>]*>/gi, "");
+    return stripAllHtmlFallback(html);
   }
   const template = document.createElement("template");
   template.innerHTML = html;
@@ -244,7 +267,7 @@ function safeExternalUrl(raw: string | null | undefined): string | null {
   if (!raw) return null;
   try {
     const parsed = new URL(raw);
-    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+    if (parsed.protocol === "https:") {
       return parsed.toString();
     }
   } catch {

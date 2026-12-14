@@ -388,19 +388,36 @@ describe("importQueueClient & importQueueNavClient", () => {
 
   it("sanitizes dangerous tags, event handlers, and scriptable URLs in rendered HTML", () => {
     const dirty = [
-      '<p onclick="alert(1)">Safe paragraph</p>',
+      '<p onclick="alert(1)" style="background:url(javascript:alert(9))">Safe paragraph</p>',
+      '<p style="text-align:center">Aligned text</p>',
       "<script>window.__xss = true;</script>",
+      "<style>body { display: none; }</style>",
+      '<link rel="stylesheet" href="https://evil.example/a.css" />',
+      '<form action="https://evil.example"><input name="x" /></form>',
+      '<svg><animate attributeName="href" values="javascript:alert(1)"></animate></svg>',
+      "<math><mtext>mathml</mtext></math>",
+      "<template><script>window.__tpl = true;</script></template>",
       '<iframe src="https://evil.example"></iframe>',
-      '<object data="x"></object><embed src="x">',
+      '<object data="data:text/html,boom"></object><embed src="x">',
       '<a href="javascript:alert(2)" onmouseover="evil()">Bad link</a>',
+      '<a href="data:image/svg+xml,<svg onload=alert(4)>">SVG data link</a>',
       '<a href="https://spheres.wiki/power/alteration/">Good link</a>',
-      '<img src="x" onerror="alert(3)" />',
+      '<img src="x" srcset="https://spheres.wiki/ok.png 1x, data:image/svg+xml,evil 2x" onerror="alert(3)" />',
+      '<video poster="javascript:alert(5)"></video>',
+      '<table background="javascript:alert(6)"><tr><td>Cell</td></tr></table>',
     ].join("");
 
     const clean = sanitizeQueueHtml(dirty);
     expect(clean).toContain("Safe paragraph");
+    expect(clean).toContain('style="text-align:center"');
     expect(clean).toContain('href="https://spheres.wiki/power/alteration/"');
     expect(clean).not.toContain("<script");
+    expect(clean).not.toContain("<style");
+    expect(clean).not.toContain("<link");
+    expect(clean).not.toContain("<form");
+    expect(clean).not.toContain("<svg");
+    expect(clean).not.toContain("<math");
+    expect(clean).not.toContain("<template");
     expect(clean).not.toContain("<iframe");
     expect(clean).not.toContain("<object");
     expect(clean).not.toContain("<embed");
@@ -408,15 +425,49 @@ describe("importQueueClient & importQueueNavClient", () => {
     expect(clean).not.toContain("onmouseover");
     expect(clean).not.toContain("onerror");
     expect(clean).not.toContain("javascript:");
+    expect(clean).not.toContain("data:image/svg+xml");
+    expect(clean).not.toContain("srcset");
+    expect(clean).not.toContain("poster");
+    expect(clean).not.toContain("background=");
   });
 
-  it("validates queue slugs and filters manifest items accurately", () => {
+  it("validates queue slugs, enforces https external links, and filters manifest items accurately", async () => {
     expect(isSafeQueueSlug("braggart")).toBe(true);
     expect(isSafeQueueSlug("dark-sphere.v2_test")).toBe(true);
+    expect(isSafeQueueSlug("Braggart")).toBe(false);
+    expect(isSafeQueueSlug(".")).toBe(false);
+    expect(isSafeQueueSlug("..")).toBe(false);
     expect(isSafeQueueSlug("../etc/passwd")).toBe(false);
     expect(isSafeQueueSlug("power/alteration")).toBe(false);
     expect(isSafeQueueSlug("")).toBe(false);
     expect(isSafeQueueSlug(null)).toBe(false);
+
+    // Non-HTTPS wikidotUrl must be rejected and hidden in preview mode
+    localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () =>
+          makeItemPayload({
+            wikidotUrl: "http://spheresofpower.wikidot.com/braggart",
+          }),
+      }),
+    );
+    mountQueuePageDom();
+    window.history.replaceState(null, "", "/import-queue/?slug=braggart");
+    cleanupPage = initImportQueuePage();
+    await vi.waitFor(() => {
+      expect(q("[data-iq-preview-title]").textContent).toBe("Braggart");
+    });
+    expect(q<HTMLAnchorElement>("[data-iq-wikidot-link]").hidden).toBe(true);
+    expect(
+      q<HTMLAnchorElement>("[data-iq-wikidot-link]").hasAttribute("href"),
+    ).toBe(false);
+    cleanupPage();
+    cleanupPage = () => {};
+    localStorage.clear();
+    vi.unstubAllGlobals();
 
     const items = [
       makeManifestItem({
