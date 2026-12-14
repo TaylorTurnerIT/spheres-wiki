@@ -58,11 +58,23 @@ const SHORT_KEY_ALIASES = {
   "rw hb": "realmwalkers-handbook",
   sue: "ultimate-engineering",
   ts: "diamond-spheres-expanded-tinker-and-silverminds",
+  "inv. hb": "inventors-handbook",
+  "inv hb": "inventors-handbook",
+  "jester's handbook": "jesters-handbook",
+  "jesters handbook": "jesters-handbook",
 };
 
-const DELEGATING_CITATION_KEYS = new Set(["apoc", "drs", "sm—", "sm-", "3pp"]);
+const DELEGATING_CITATION_KEYS = new Set([
+  "apoc",
+  "drs",
+  "sm—",
+  "sm-",
+  "3pp",
+  "lsp",
+  "arcforge addendum",
+]);
 
-const ABILITY_BRACKET_TAGS = new Set([
+export const ABILITY_BRACKET_TAGS = new Set([
   "companion",
   "curse",
   "instill",
@@ -75,6 +87,18 @@ const ABILITY_BRACKET_TAGS = new Set([
   "dual sphere",
   "combat",
   "support",
+  "approach",
+  "plan",
+  "alternate start",
+  "utility start",
+  "control",
+  "dual",
+  "duration",
+  "gather",
+  "minion",
+  "super",
+  "shout",
+  "stance",
 ]);
 
 const lexiconCache = new Map();
@@ -139,7 +163,13 @@ function indexBookEntry(meta, dtrpgIdToBook, titleToBook) {
 }
 
 /**
+ * @typedef {{ dtrpgIdToBook: Map<string, string>, titleToBook: Map<string, string>, bookMeta: Map<string, { slug: string, title: string, publisher: string | null, publishedDate: string | null, edition: string | null, buyUrl: string | null }> }} BookLexicon
+ */
+
+/**
  * Scan all `src/content/*\/_book.yaml` files and build DTRPG, title, and metadata indices.
+ * @param {string} [contentDir]
+ * @returns {BookLexicon}
  */
 export function loadBookLexicon(contentDir = DEFAULT_CONTENT_DIR) {
   const resolvedDir = path.resolve(contentDir);
@@ -181,7 +211,11 @@ function cleanSourceLineText(sourceLine) {
 }
 
 function isDelegatingKey(normKey) {
-  return DELEGATING_CITATION_KEYS.has(normKey) || normKey.startsWith("sa:");
+  return (
+    DELEGATING_CITATION_KEYS.has(normKey) ||
+    normKey.startsWith("sa:") ||
+    normKey.startsWith("apoc:")
+  );
 }
 
 /** Check whether a bracket token is a known citation key (fixed or delegating). */
@@ -262,8 +296,32 @@ function resolveBracketKey(lexicon, key, defaultBook) {
   );
 }
 
+function expandRawBracketKeys(rawKeys) {
+  const input = Array.isArray(rawKeys) ? rawKeys : [rawKeys];
+  const out = [];
+  for (const rawKey of input) {
+    if (!rawKey) continue;
+    const normWhole = toAsciiQuotes(rawKey).trim().toLowerCase();
+    if (
+      normWhole &&
+      (Object.hasOwn(SHORT_KEY_ALIASES, normWhole) ||
+        ABILITY_BRACKET_TAGS.has(normWhole) ||
+        isDelegatingKey(normWhole))
+    ) {
+      out.push(rawKey);
+      continue;
+    }
+    const splitParts = String(rawKey)
+      .split(/[,;/]/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    out.push(...(splitParts.length > 0 ? splitParts : [rawKey]));
+  }
+  return out;
+}
+
 function scanBracketKeys(lexicon, rawKeys, defaultBook) {
-  const keys = Array.isArray(rawKeys) ? rawKeys : [rawKeys];
+  const keys = expandRawBracketKeys(rawKeys);
   let sawDelegating = null;
   let unknownWarning = null;
 
