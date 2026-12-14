@@ -225,8 +225,8 @@ h2[id^="associated-"],
   --clr-champ: #165a1c;
 
   /* Typography */
-  --font-display: "Cinzel", serif;
-  --font-body: "Crimson Text", serif;
+  --font-display: "Cinzel", "Cinzel Fallback", Georgia, serif;
+  --font-body: "Crimson Text", "Crimson Text Fallback", Georgia, serif;
 
   /* Type scale */
   --content-scale: 1;
