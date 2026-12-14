@@ -60,7 +60,7 @@ Races that count as multiple other races, such as half elves counting as both el
 
 **Sentinel:** Add +1 to your CMD when resisting a disarm or sunder maneuver.
 
-**Striker:** Gain +1/6 of a striker talent.
+**Striker:** Gain +1/6 of a striker art.
 
 **Technician:** Gain +1/8th of a new invention.
 
@@ -186,7 +186,7 @@ Races that count as multiple other races, such as half elves counting as both el
 
 **Striker:** Gain +1/5 to your CMB with a combat maneuver of your choice.
 
-**Technician:** You may create an additional +1/3 explosives per day.
+**Technician:** Gain 1/3rd of an additional gadget each day which can only be used as a detonator.
 
 ### Hobgoblin
 
