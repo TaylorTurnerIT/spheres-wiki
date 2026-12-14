@@ -16,6 +16,7 @@ import { contentEntryKey } from "@/lib/entryIdentity";
 import { getFeatUrl } from "@/lib/featCategories";
 import {
   getMagicItemCategoryLabel,
+  getMagicItemCategoryTagId,
   getMagicItemUrl,
 } from "@/lib/magicItemCategories";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
@@ -24,25 +25,41 @@ import { buildOrderedTagIds } from "@/lib/tags";
 import type { ResolvedMaps, TagEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
-export const TAG_DETAIL_BROWSE_COLUMNS: readonly BrowseColumn[] = [
-  {
-    key: "name",
-    label: "Name",
-    kind: "name",
-    width: "22%",
-    className: "browse-cell-name",
-  },
-  { key: "type", label: "Type", kind: "text", width: "11%" },
-  {
-    key: "tags",
-    label: "Tags",
-    kind: "tags",
-    width: "25%",
-    className: "browse-cell-tags",
-  },
-  { key: "sphere", label: "Sphere / Category", kind: "text", width: "20%" },
-  { key: "sourceBook", label: "Source Book", kind: "text", width: "22%" },
-];
+/** Build clean non-redundant columns for one `/tags/[tag]/` table. */
+export function tagDetailColumns(
+  rows: ReadonlyArray<Pick<BrowseRow, "category" | "cells">>,
+): BrowseColumn[] {
+  const hasMultipleTypes = new Set(rows.map((r) => r.category)).size > 1;
+  const hasSphere = rows.some((r) => Boolean(r.cells?.sphere));
+  const hasItemCategory = rows.some((r) => Boolean(r.cells?.itemCategory));
+  const cols: BrowseColumn[] = [
+    {
+      key: "name",
+      label: "Name",
+      kind: "name",
+      className: "browse-cell-name",
+    },
+  ];
+  if (hasMultipleTypes) {
+    cols.push({ key: "type", label: "Type", kind: "text" });
+  }
+  if (hasSphere) {
+    cols.push({ key: "sphere", label: "Sphere", kind: "text" });
+  }
+  if (hasItemCategory) {
+    cols.push({ key: "itemCategory", label: "Category", kind: "text" });
+  }
+  cols.push(
+    {
+      key: "tags",
+      label: "Tags",
+      kind: "tags",
+      className: "browse-cell-tags",
+    },
+    { key: "sourceBook", label: "Source Book", kind: "text" },
+  );
+  return cols;
+}
 
 type TagDetailEntryType =
   | "talent"
@@ -73,15 +90,6 @@ export type TagDetailMaps = Pick<
 
 export { browseSystemOptions as tagDetailSystemOptions } from "@/lib/browseRow";
 
-const FALLBACK_SPHERE_LABEL: Record<TagDetailEntryType, string> = {
-  talent: "Talent",
-  feat: "General",
-  "magic-item": "Magic Item",
-  sphere: "Sphere",
-  class: "Class",
-  drawback: "Casting Traditions",
-};
-
 const ENTRY_TYPE_LABELS: Record<TagDetailEntryType, string> = {
   talent: "Talent",
   feat: "Feat",
@@ -107,12 +115,13 @@ interface EntrySourceSpec {
   entryType: TagDetailEntryType;
   href: (entry: any) => string;
   sphereOf: (entry: any) => string | undefined;
-  labelOf?: (entry: any) => string;
+  itemCategoryOf?: (entry: any) => { label: string; tagId: string };
 }
 
 interface PreparedTagTarget {
   baseRow: Omit<BrowseRow, "tags">;
   allBadges: string[];
+  excludedCategoryTagId: string | undefined;
 }
 
 /** One Polished-supersession checker per entry type; build once per walk. */
@@ -170,13 +179,16 @@ function entrySources(maps: TagDetailMaps): EntrySourceSpec[] {
       entryType: "magic-item",
       href: (m) => getMagicItemUrl(m),
       sphereOf: () => undefined,
-      labelOf: (m) => getMagicItemCategoryLabel(m.category),
+      itemCategoryOf: (m) => ({
+        label: getMagicItemCategoryLabel(m.category),
+        tagId: getMagicItemCategoryTagId(m.category),
+      }),
     },
     {
       entries: maps.sphereMap,
       entryType: "sphere",
       href: (sp) => `/${sp.system}/${sp.id}/`,
-      sphereOf: (sp) => sp.id,
+      sphereOf: () => undefined,
     },
     {
       entries: maps.classMap,
@@ -197,17 +209,22 @@ function resolveSphereLabel(
   entry: any,
   spec: EntrySourceSpec,
   sphereIndex: Map<string, any>,
+  sphereById: Map<string, any>,
 ): { sphereId: string | undefined; sphereName: string } {
   const sphereId = spec.sphereOf(entry) || undefined;
-  const sphere = sphereId
-    ? sphereIndex.get(systemIdKey(entry.system, sphereId))
-    : undefined;
-  const sphereName =
-    sphere?.name ||
-    sphereId ||
-    spec.labelOf?.(entry) ||
-    FALLBACK_SPHERE_LABEL[spec.entryType];
-  return { sphereId, sphereName };
+  if (!sphereId) return { sphereId: undefined, sphereName: "" };
+  const sphere =
+    sphereIndex.get(systemIdKey(entry.system, sphereId)) ??
+    sphereById.get(sphereId);
+  return { sphereId, sphereName: sphere?.name || sphereId };
+}
+
+function resolveDisplayBookTitle(
+  sourceBook: string,
+  bookMetaMap: TagDetailMaps["bookMetaMap"],
+): string {
+  if (!sourceBook || sourceBook.startsWith("__")) return "";
+  return bookMetaMap.get(sourceBook)?.title ?? sourceBook;
 }
 
 function prepareTarget(
@@ -215,12 +232,18 @@ function prepareTarget(
   spec: EntrySourceSpec,
   maps: TagDetailMaps,
   sphereIndex: Map<string, any>,
+  sphereById: Map<string, any>,
   isSuperseded: (entry: any) => boolean,
 ): PreparedTagTarget {
   const { bookMetaMap, tagMap } = maps;
-  const { sphereId, sphereName } = resolveSphereLabel(entry, spec, sphereIndex);
-  const bookTitle =
-    bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook;
+  const { sphereId, sphereName } = resolveSphereLabel(
+    entry,
+    spec,
+    sphereIndex,
+    sphereById,
+  );
+  const itemCategory = spec.itemCategoryOf?.(entry);
+  const bookTitle = resolveDisplayBookTitle(entry.sourceBook, bookMetaMap);
   const typeLabel = ENTRY_TYPE_LABELS[spec.entryType];
   const href = url(spec.href(entry));
   const allBadges = buildOrderedTagIds(entry, bookMetaMap, tagMap, {
@@ -229,6 +252,7 @@ function prepareTarget(
 
   return {
     allBadges,
+    excludedCategoryTagId: itemCategory?.tagId,
     baseRow: {
       key: href,
       id: entry.id,
@@ -238,7 +262,7 @@ function prepareTarget(
       category: spec.entryType,
       categoryLabel: typeLabel,
       sphere: sphereId,
-      sphereLabel: sphereName,
+      sphereLabel: sphereName || undefined,
       sourceBook: entry.sourceBook,
       sourceBookTitle: bookTitle,
       provenance: classifyEntryProvenance(
@@ -250,6 +274,7 @@ function prepareTarget(
       cells: {
         type: typeLabel,
         sphere: sphereName,
+        itemCategory: itemCategory?.label ?? "",
         sourceBook: bookTitle,
       },
       summary: "",
@@ -262,6 +287,10 @@ function indexEntriesByTag(
   maps: TagDetailMaps,
 ): Map<string, PreparedTagTarget[]> {
   const sphereIndex = buildSystemIdIndex(maps.sphereMap.values());
+  const sphereById = new Map<string, any>();
+  for (const sp of maps.sphereMap.values()) {
+    if (!sphereById.has(sp.id)) sphereById.set(sp.id, sp);
+  }
   const superseded = buildSupersededCheckers(maps);
   const byTag = new Map<string, PreparedTagTarget[]>();
   for (const [id] of maps.tagMap) {
@@ -277,6 +306,7 @@ function indexEntriesByTag(
         spec,
         maps,
         sphereIndex,
+        sphereById,
         isSuperseded,
       );
       for (const tagId of new Set(target.allBadges)) {
@@ -292,10 +322,13 @@ function rowsForTag(tagId: string, targets: PreparedTagTarget[]): BrowseRow[] {
     .map((target) => ({
       ...target.baseRow,
       // Keep full tag list for filtering (`data-tags`), while excluding the
-      // browsed tag itself and the entry-type tag already shown in Type.
+      // browsed tag, the entry-type tag, and the magic-item category shown in Category.
       tags: target.allBadges,
       displayTags: target.allBadges.filter(
-        (id) => id !== tagId && id !== target.baseRow.category,
+        (id) =>
+          id !== tagId &&
+          id !== target.baseRow.category &&
+          id !== target.excludedCategoryTagId,
       ),
     }))
     .sort(
@@ -326,10 +359,7 @@ export function buildTagDetailsFromMaps(
       tag,
       rows: rowsForTag(tag.id, targets),
       collEntry: allCollEntries.get(contentEntryKey("tag", undefined, tag.id)),
-      bookTitle:
-        tag.sourceBook === "__built-in__"
-          ? "Built-in"
-          : (maps.bookMetaMap.get(tag.sourceBook)?.title ?? tag.sourceBook),
+      bookTitle: resolveDisplayBookTitle(tag.sourceBook, maps.bookMetaMap),
     });
   }
   return details;

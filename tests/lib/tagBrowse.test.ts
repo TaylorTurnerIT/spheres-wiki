@@ -140,7 +140,7 @@ describe("tagBrowse", () => {
       categoryLabel: "System Tags",
       cells: {
         group: "System Tag",
-        sourceBook: "Built-in",
+        sourceBook: "",
       },
       provenance: "",
     });
