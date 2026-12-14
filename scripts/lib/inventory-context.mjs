@@ -346,7 +346,47 @@ function orderDocsForItem(docs, item, page, context) {
     : eligible;
 }
 
-function weighItem(page, item, parsed, docs, context) {
+function isSphereHostTalentPair(currentRec, localRec, page, item) {
+  if (currentRec?.type !== "sphere" || localRec?.type !== "talent") {
+    return false;
+  }
+  if (
+    page.slug.startsWith("old-") &&
+    currentRec.bookSlug === "ultimate-spheres-of-power"
+  ) {
+    return false;
+  }
+  return Boolean(currentRec.headingSet?.has(item.id));
+}
+
+function preserveHostPageIfClaimed(
+  local,
+  page,
+  item,
+  context,
+  claimedByOther,
+  claimedIds = null,
+) {
+  if (local.verdict !== "present" || !item.repo_path) return local;
+  if (local.relRepo === item.repo_path) return local;
+  const currentRec = context.index.byRelRepo.get(item.repo_path);
+  const localRec = context.index.byRelRepo.get(local.relRepo);
+  if (!isSphereHostTalentPair(currentRec, localRec, page, item)) return local;
+  const ownedByOtherItem =
+    claimedByOther?.has(local.relRepo) ||
+    (localRec.id !== item.id && Boolean(claimedIds?.has(localRec.id)));
+  return ownedByOtherItem ? { ...local, relRepo: item.repo_path } : local;
+}
+
+function weighItem(
+  page,
+  item,
+  parsed,
+  docs,
+  context,
+  claimedByOther = null,
+  claimedIds = null,
+) {
   const fcbMatch = matchOwningFcbDoc(page, item, docs, context);
   if (fcbMatch) return fcbMatch;
   const blocks = findSourceBlocks(parsed, item);
@@ -356,9 +396,23 @@ function weighItem(page, item, parsed, docs, context) {
     evidence: TEXT_EVIDENCE,
   };
   if (local.verdict === "present" || local.verdict === "unlocated") {
-    return local;
+    return preserveHostPageIfClaimed(
+      local,
+      page,
+      item,
+      context,
+      claimedByOther,
+      claimedIds,
+    );
   }
+  const isOldPage = page.slug.startsWith("old-");
   const elsewhereDocs = namedRecords(item, context)
+    .filter(
+      (record) =>
+        !isOldPage ||
+        (record.bookSlug !== "ultimate-spheres-of-power" &&
+          record.bookSlug !== "spheres-of-origin"),
+    )
     .sort(
       (a, b) =>
         bookRankForPage(a.relRepo, page) - bookRankForPage(b.relRepo, page),
@@ -383,6 +437,16 @@ function isPageLevelMatch(page, item, context) {
   const record = context.index.byRelRepo.get(item.repo_path);
   if (!record || !PAGE_LEVEL_TYPES.has(record.type)) return false;
   const id = compactKey(item.id);
+  if (
+    record.type === "archetype" &&
+    item.kind === "archetype" &&
+    (compactKey(record.id) === id ||
+      ownerSlugs(page.slug).some(
+        (slug) => compactKey(slug) === compactKey(record.id),
+      ))
+  ) {
+    return false;
+  }
   return (
     compactKey(record.id) !== id ||
     !ownerSlugs(page.slug).some((slug) => compactKey(slug) === id)
@@ -485,9 +549,14 @@ export function applySourceEvidence(page, repoPaths, context) {
   const parsed = parseSourcePage(context.readSource(page.file));
   const docs = pageDocuments(page, repoPaths, context);
   for (const item of open) {
+    const others = (page.items ?? []).filter((other) => other !== item);
+    const claimedByOther = new Set(
+      others.filter((other) => other.repo_path).map((other) => other.repo_path),
+    );
+    const claimedIds = new Set(others.map((other) => other.id).filter(Boolean));
     const result =
       wholePageVerdict(page, item, repoPaths, context) ??
-      weighItem(page, item, parsed, docs, context);
+      weighItem(page, item, parsed, docs, context, claimedByOther, claimedIds);
     keepNameMatch(item);
     if (result.verdict === "unlocated")
       weighUnlocated(page, item, docs, context);

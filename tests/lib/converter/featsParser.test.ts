@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { classifyArchivePage } from "../../../scripts/converter/core/classifier.mjs";
@@ -219,4 +220,85 @@ describe("converter/parsers/feats", () => {
       }
     },
   );
+
+  it("isolates mythic vs non-mythic categories, disambiguates colliding mythic IDs, and bolds Special/Normal", () => {
+    const tmpDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "spheres-feats-test-"),
+    );
+    try {
+      const write = (rel: string, text: string) => {
+        const fp = path.join(tmpDir, rel);
+        fs.mkdirSync(path.dirname(fp), { recursive: true });
+        fs.writeFileSync(fp, text, "utf8");
+      };
+      write("alienists-handbook/_book.yaml", 'title: "Alienist\'s Handbook"\n');
+      write(
+        "alienists-handbook/power/feats/mythic/dream-strike.md",
+        '---\nid: "dream-strike"\nname: "Dream Strike"\n---\n',
+      );
+      write(
+        "alienists-handbook/power/feats/general/mind-leap.md",
+        '---\nid: "mind-leap"\nname: "Mind Leap"\n---\n',
+      );
+      const tmpLexicon = loadBookLexicon(tmpDir);
+      const tmpResolver = buildRepoLinkResolver(tmpDir);
+
+      const generalRaw = [
+        "title:General Feats",
+        "++++ Dream Strike [Alienist HB]",
+        "**Prerequisites:** Caster level 5th.",
+        "Normal: Takes a standard action.",
+        "Special: Applies only in dreams.",
+        "[[include sop-template]]",
+      ].join("\n");
+      const genRes = parseFeatsPage({
+        slug: "general-feats",
+        rawText: generalRaw,
+        classification: classifyArchivePage({
+          slug: "general-feats",
+          rawText: generalRaw,
+          lexicon: tmpLexicon,
+        }),
+        lexicon: tmpLexicon,
+        contentDir: tmpDir,
+        linkResolver: tmpResolver,
+      });
+      expect(genRes.items).toHaveLength(1);
+      expect(genRes.items[0].relPath).toBe(
+        "alienists-handbook/power/feats/general/dream-strike.md",
+      );
+      expect(genRes.items[0].frontmatter.tags).toEqual(["general"]);
+      expect(genRes.items[0].body).toContain(
+        "**Normal:** Takes a standard action.",
+      );
+      expect(genRes.items[0].body).toContain(
+        "**Special:** Applies only in dreams.",
+      );
+
+      const mythicRes = parseFeatsPage({
+        slug: "mythic-feats",
+        rawText: [
+          "title:Mythic Feats",
+          "++++ Mind Leap (Mythic) [Alienist HB]",
+          "**Benefit:** Teleport twice.",
+        ].join("\n"),
+        classification: {
+          system: "power",
+          edition: "ultimate",
+          defaultBook: "ultimate-spheres-of-power",
+        },
+        lexicon: tmpLexicon,
+        contentDir: tmpDir,
+        linkResolver: tmpResolver,
+      });
+      expect(mythicRes.items).toHaveLength(1);
+      expect(mythicRes.items[0].relPath).toBe(
+        "alienists-handbook/power/feats/mythic/mind-leap-mythic.md",
+      );
+      expect(mythicRes.items[0].frontmatter.id).toBe("mind-leap-mythic");
+      expect(mythicRes.items[0].frontmatter.tags).toEqual(["mythic"]);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

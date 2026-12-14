@@ -126,6 +126,8 @@ const STRUCTURED_STAT_NAME_RE =
   /^(?:hit (?:die|dice)|skill (?:ranks|points))\b/i;
 
 const MD_HEADING_RE = /^(#{1,6})\s+(.+)$/;
+const MD_BOLD_ITALIC_LEAD_RE =
+  /^\s*([-*+]\s+)?\*\*\*([^*\n]{2,90}?)\*\*\*(.*)$/;
 const MD_BOLD_LEAD_RE = /^\s*([-*+]\s+)?\*\*([^*\n]{2,90}?)\*\*(.*)$/;
 const MD_ITALIC_LEAD_RE = /^\s*([-*+]\s+)?\*([^*\s][^*\n]{0,88}?:)\*(.*)$/;
 const MD_ITALIC_COLON_RE = /^\s*([-*+]\s+)?\*([^*\s][^*\n]{1,89}?)\*:(.*)$/;
@@ -262,12 +264,23 @@ function stripLeadingTitle(body, item, fm) {
 // ─── Shared-file Markdown slicing ─────────────────────────────────────────────
 
 const MD_STAT_BLOCK_CR_RE = /\(CR\s+[\d/]+\)\s*$/i;
+const MD_LEAD_PATTERNS = [
+  MD_BOLD_ITALIC_LEAD_RE,
+  MD_BOLD_LEAD_RE,
+  MD_ITALIC_LEAD_RE,
+  MD_ITALIC_COLON_RE,
+];
+
+function matchFirstLeadPattern(line) {
+  for (const re of MD_LEAD_PATTERNS) {
+    const m = line.match(re);
+    if (m) return m;
+  }
+  return null;
+}
 
 function classifyMdBold(line) {
-  const match =
-    line.match(MD_BOLD_LEAD_RE) ??
-    line.match(MD_ITALIC_LEAD_RE) ??
-    line.match(MD_ITALIC_COLON_RE);
+  const match = matchFirstLeadPattern(line);
   if (!match) return null;
   const listItem = Boolean(match[1]);
   const title = match[2];
@@ -323,10 +336,9 @@ function nextNonBlankLine(lines, start, limit) {
   return -1;
 }
 
-function mdAnchorLimit(parsed, pos) {
-  const anchor = parsed.anchors[pos];
+function mdAnchorLimit(parsed, pos, maxLevel = parsed.anchors[pos].level) {
   const next = parsed.anchors.find(
-    (other, idx) => idx > pos && other.level <= anchor.level,
+    (other, idx) => idx > pos && other.level <= maxLevel,
   );
   return next?.line ?? parsed.lines.length;
 }
@@ -384,12 +396,15 @@ function sliceMdAnchor(
   pos,
   allowUnindentedCont = false,
   sourceBlock = null,
+  headingScope = false,
 ) {
   const anchor = parsed.anchors[pos];
   if (anchor.kind === "row" || anchor.kind === "bullet") {
     return parsed.lines[anchor.line];
   }
-  const end = mdBlockEnd(parsed, pos, allowUnindentedCont);
+  const end = headingScope
+    ? mdAnchorLimit(parsed, pos, 6)
+    : mdBlockEnd(parsed, pos, allowUnindentedCont);
   const lead =
     anchor.kind === "bold"
       ? (anchor.rest ?? "")
@@ -438,34 +453,58 @@ function collectAnchorPositions(byKey, wantedKeys) {
   return [...positions];
 }
 
+function fcbClassMatchKeys(item) {
+  if (item.kind !== "fcb") return [];
+  const cls = String(item.name ?? "").match(/^.+?\s*\(([^)]+)\)$/)?.[1];
+  return cls ? titleKeys(cls) : [];
+}
+
 function fcbPageKeySet(item, page) {
   if (item.kind !== "fcb" || !page) return null;
   const keys = new Set([
     ...titleKeys(page.title ?? ""),
     ...titleKeys(page.slug ?? ""),
+    ...fcbClassMatchKeys(item),
   ]);
   return keys.size > 0 ? keys : null;
 }
 
-function sliceAnchorPositions(parsed, positions, pageKeys, sourceBlock) {
+function appendAnchorSlices(parsed, pos, anchor, sourceBlock, slices) {
+  const baseSlice = sliceMdAnchor(parsed, pos, false, sourceBlock);
+  slices.push(baseSlice);
+  const canScopeHeading =
+    sourceBlock?.anchorKind === "heading" &&
+    anchor.kind === "bold" &&
+    !anchor.listItem;
+  if (canScopeHeading) {
+    const headingSlice = sliceMdAnchor(parsed, pos, false, sourceBlock, true);
+    if (headingSlice !== baseSlice) slices.push(headingSlice);
+  }
+  if (anchor.kind === "bold" && anchor.listItem) {
+    const contSlice = sliceMdAnchor(parsed, pos, true, sourceBlock);
+    if (contSlice !== baseSlice) slices.push(contSlice);
+  }
+}
+
+function sliceAnchorPositions(parsed, positions, pageKeys, sourceBlock, item) {
   const slices = [];
+  const fcbChildMode = fcbClassMatchKeys(item).length > 0;
   for (const pos of positions) {
-    const baseSlice = sliceMdAnchor(parsed, pos, false, sourceBlock);
-    slices.push(baseSlice);
     const anchor = parsed.anchors[pos];
-    if (anchor.kind === "bold" && anchor.listItem) {
-      const contSlice = sliceMdAnchor(parsed, pos, true, sourceBlock);
-      if (contSlice !== baseSlice) slices.push(contSlice);
+    const childSlices = pageKeys
+      ? findChildAnchorsByKeys(
+          parsed,
+          anchor.line,
+          mdBlockEnd(parsed, pos),
+          pageKeys,
+        )
+      : [];
+    if (fcbChildMode && childSlices.length > 0) {
+      slices.push(...childSlices);
+      continue;
     }
-    if (!pageKeys) continue;
-    slices.push(
-      ...findChildAnchorsByKeys(
-        parsed,
-        anchor.line,
-        mdBlockEnd(parsed, pos),
-        pageKeys,
-      ),
-    );
+    appendAnchorSlices(parsed, pos, anchor, sourceBlock, slices);
+    slices.push(...childSlices);
   }
   return slices;
 }
@@ -483,6 +522,7 @@ function findMatchingMdSections(parsedEntry, item, sourceBlock, page) {
       positions,
       fcbPageKeySet(item, page),
       sourceBlock,
+      item,
     );
   }
   if (PAGE_ROOT_KINDS.has(item.kind) || isPageRootItem(page, item)) {
@@ -610,7 +650,14 @@ function activeMetadataPatterns(entryBody, fm) {
   return rules.filter(([enabled]) => enabled).map(([, re]) => re);
 }
 
-function splitSourceMetadata(blockText, entryBody, fm, page, item) {
+function splitSourceMetadata(
+  blockText,
+  entryBody,
+  fm,
+  page,
+  item,
+  rawBody = null,
+) {
   const filteredBlock = filterClassRootBoilerplate(
     blockText,
     entryBody,
@@ -623,7 +670,7 @@ function splitSourceMetadata(blockText, entryBody, fm, page, item) {
     fm,
     entryBody,
   );
-  const movePatterns = activeMetadataPatterns(entryBody, fm);
+  const movePatterns = activeMetadataPatterns(rawBody ?? entryBody, fm);
   const proseLines = [];
   const metaLines = [];
   for (const line of String(tableCleanText ?? "").split(/\r?\n/)) {
@@ -677,8 +724,25 @@ function normalizeMetaLine(line) {
   return line;
 }
 
+function normalizeExpectedStartingWealth(metaText, fm) {
+  const diceMatch = String(fm?.startingWealth ?? "").match(
+    /^(\d+)d(\d+)\s*[x×*]\s*(\d+)\s*gp\s*\(average\s+(\d+)\s*gp\)/i,
+  );
+  if (!diceMatch) return metaText;
+  const expectedAvg =
+    Number(diceMatch[1]) *
+    ((Number(diceMatch[2]) + 1) / 2) *
+    Number(diceMatch[3]);
+  if (expectedAvg !== Number(diceMatch[4])) return metaText;
+  const srcPat = new RegExp(
+    `(${diceMatch[1]}d${diceMatch[2]}\\s*[x×*]\\s*${diceMatch[3]}\\s*gp\\s*\\(average\\s+)\\d+(\\s*gp\\))`,
+    "gi",
+  );
+  return String(metaText ?? "").replace(srcPat, `$1${expectedAvg}$2`);
+}
+
 function checkMovedMetadata(metaText, fmTokens, fm = {}) {
-  const normalizedMeta = String(metaText ?? "")
+  const normalizedMeta = normalizeExpectedStartingWealth(metaText, fm)
     .split(/\r?\n/)
     .map(normalizeMetaLine)
     .join("\n");
@@ -795,16 +859,24 @@ function buildMetaCheck(usedMetadataSplit, metaText, fmTokens, fm) {
   };
 }
 
-function isTruncatedOrNestedBlock(block) {
-  return Boolean(block?.isTruncatedVariant || block?.isNestedSubAnchor);
+function isInvalidTruncationRecall(ctx) {
+  const { block, diff } = ctx;
+  if (!block) return false;
+  return (
+    Boolean(block.isNestedSubAnchor) ||
+    (Boolean(block.isTruncatedVariant) && diff.recall < 0.99)
+  );
+}
+
+function hasBlockedPageBackedState(ctx) {
+  if (ctx.initialVerdict !== "mismatch") return true;
+  if (isInvalidTruncationRecall(ctx)) return true;
+  const hasTableIssues = Boolean(ctx.tableIssues && ctx.tableIssues.length > 0);
+  return ctx.leaks.length > 0 || !ctx.metaCheck.ok || hasTableIssues;
 }
 
 function canUpgradeToPageBacked(ctx) {
-  if (ctx.initialVerdict !== "mismatch") return false;
-  if (isTruncatedOrNestedBlock(ctx.block)) return false;
-  if (ctx.leaks.length > 0 || !ctx.metaCheck.ok || ctx.tableIssues?.length) {
-    return false;
-  }
+  if (hasBlockedPageBackedState(ctx)) return false;
   return hasOnlyPageBackedExtras({
     diff: ctx.diff,
     changedNumbers: ctx.changedNumbers,
@@ -854,9 +926,10 @@ function evaluateAgainstSlice(opts) {
     rawSliceText,
     block,
     parsedSource,
+    item,
   );
   const { proseText, metaText, usedMetadataSplit, tableIssues } =
-    splitSourceMetadata(cleanBlock, cleanSlice, fm, page, item);
+    splitSourceMetadata(cleanBlock, cleanSlice, fm, page, item, opts.rawBody);
   const srcTokens = tokenizeRules(proseText);
   const entryTokens = tokenizeRules(cleanSlice);
   const checkPrecision = mode === "standalone" || mode === "shared-section";
@@ -1129,19 +1202,174 @@ function pushTextVariant(out, block, text) {
   if (words) out.push({ ...block, text, words });
 }
 
+const SPHERE_BRIDGE_LINE_RE =
+  /^\s*When you gain the [^\n]+ sphere,\s+you gain the following [^\n:]+:\s*$/gim;
+const SPHERE_OVERVIEW_TRAIL_RE =
+  /^\s*(?:Certain\s+[a-z]+\s+talents\s+grant\s+you\s+additional|Some\s+[a-z]+\s+talents\s+are\s+marked\s+\([^)]+\)\.\s+These\s+talents\s+grant\s+you\s+additional)\b[^\n]+$/gim;
+
+function stripSiblingBridgeLines(text) {
+  return String(text ?? "")
+    .replace(SPHERE_BRIDGE_LINE_RE, "")
+    .replace(SPHERE_OVERVIEW_TRAIL_RE, "")
+    .trim();
+}
+
+function headingLineTitleKeys(line) {
+  const m = line.match(WIKIDOT_HEADING_RE);
+  if (!m) return [];
+  const raw = line.replace(/^\s*\++\*?\s*/, "").replace(/^##[^|]+\||##$/g, "");
+  return titleKeys(raw);
+}
+
+function isNextHeadingSibling(lines, idx, siblingKeys) {
+  for (let j = idx + 1; j < lines.length; j++) {
+    const t = lines[j].trim();
+    if (!t) continue;
+    if (!WIKIDOT_HEADING_RE.test(lines[j])) return false;
+    return headingLineTitleKeys(lines[j]).some((k) => siblingKeys.has(k));
+  }
+  return false;
+}
+
+function trimAtSiblingHeading(block, siblingKeys) {
+  if (siblingKeys.size === 0) return block;
+  const lines = block.text.split("\n");
+  for (let i = 1; i < lines.length; i++) {
+    if (!WIKIDOT_HEADING_RE.test(lines[i])) continue;
+    const hit =
+      headingLineTitleKeys(lines[i]).some((k) => siblingKeys.has(k)) ||
+      isNextHeadingSibling(lines, i, siblingKeys);
+    if (!hit) continue;
+    const text = stripSiblingBridgeLines(lines.slice(0, i).join("\n"));
+    return { ...block, text, words: normalizeText(text) };
+  }
+  return block;
+}
+
+function siblingHeadingLevel(line) {
+  const plus = line.match(/^\s*(\+{1,6})\*?\s/);
+  if (plus) return plus[1].length;
+  return line.match(WIKIDOT_BOLD_TITLE_RE)?.[1] ? 8 : 99;
+}
+
+function isLevel8BlockBoundary(line, startIsBullet, startIndent) {
+  if (WIKIDOT_HEADING_RE.test(line) || /^\s*\|\|/.test(line)) return true;
+  if (line.trim() && !/^\s*\*/.test(line)) return true;
+  if (!startIsBullet || !WIKIDOT_BOLD_TITLE_RE.test(line)) return false;
+  return line.search(/\S/) <= startIndent;
+}
+
+function skipChildBlockEnd(lines, startIdx, level) {
+  const startIndent = lines[startIdx].search(/\S/);
+  const startIsBullet = /^\s*\*/.test(lines[startIdx]);
+  for (let i = startIdx + 1; i < lines.length; i++) {
+    if (level < 8) {
+      if (
+        WIKIDOT_HEADING_RE.test(lines[i]) &&
+        siblingHeadingLevel(lines[i]) <= level
+      ) {
+        return i;
+      }
+      continue;
+    }
+    if (isLevel8BlockBoundary(lines[i], startIsBullet, startIndent)) return i;
+  }
+  return lines.length;
+}
+
+function lineSiblingKeys(line, idx) {
+  if (idx > 0 && WIKIDOT_HEADING_RE.test(line)) {
+    return headingLineTitleKeys(line);
+  }
+  const boldTitle = line.match(WIKIDOT_BOLD_TITLE_RE)?.[1];
+  return boldTitle ? titleKeys(boldTitle) : [];
+}
+
+function exciseSiblingSubblocks(block, siblingKeys) {
+  if (siblingKeys.size === 0) return block;
+  const lines = block.text.split("\n");
+  const kept = [];
+  let changed = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (lineSiblingKeys(lines[i], i).some((k) => siblingKeys.has(k))) {
+      i = skipChildBlockEnd(lines, i, siblingHeadingLevel(lines[i])) - 1;
+      changed = true;
+      continue;
+    }
+    kept.push(lines[i]);
+  }
+  if (!changed) return block;
+  const text = stripSiblingBridgeLines(kept.join("\n"));
+  return { ...block, text, words: normalizeText(text) };
+}
+
+function pushFcbLineVariants(out, block, sliced, offset) {
+  const strippedLead = sliced[0]
+    .replace(WIKIDOT_BOLD_TITLE_RE, "")
+    .replace(/^\s*:\s*/, "")
+    .trim();
+  const strippedText = [strippedLead, ...sliced.slice(1)]
+    .filter(Boolean)
+    .join("\n");
+  for (const text of [strippedText, sliced.join("\n")]) {
+    const words = text ? normalizeText(text) : "";
+    if (words) {
+      out.push({ ...block, line: (block.line ?? 1) + offset, text, words });
+    }
+  }
+}
+
+function extractFcbClassKeys(item) {
+  if (!item || item.kind !== "fcb") return null;
+  const cls = String(item.name ?? "").match(/^.+?\s*\(([^)]+)\)$/)?.[1];
+  return cls ? new Set(titleKeys(cls)) : null;
+}
+
+function pushFcbClassVariant(out, block, item) {
+  const clsKeys = extractFcbClassKeys(item);
+  if (!clsKeys) return;
+  const lines = block.text.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(WIKIDOT_BOLD_TITLE_RE);
+    const bold = m ? m[1] : null;
+    if (!bold || !titleKeys(bold).some((k) => clsKeys.has(k))) continue;
+    const end = skipChildBlockEnd(lines, i, 8);
+    pushFcbLineVariants(out, block, lines.slice(i, end), i);
+  }
+}
+
 function pushSiblingVariants(out, block, siblingKeys) {
+  const seenTexts = new Set(out.map((b) => b.text));
+  const pushUnique = (cand, truncated = true) => {
+    if (!cand?.words || seenTexts.has(cand.text)) return;
+    seenTexts.add(cand.text);
+    out.push({ ...cand, line: block.line, isTruncatedVariant: truncated });
+  };
   const trimmed = ownText(block);
-  if (trimmed !== block && trimmed.words) {
-    out.push({ ...trimmed, line: block.line, isTruncatedVariant: true });
+  if (trimmed !== block) {
+    pushUnique(trimmed);
+    const noBridge = stripSiblingBridgeLines(trimmed.text);
+    if (noBridge !== trimmed.text) {
+      pushUnique({
+        ...trimmed,
+        text: noBridge,
+        words: normalizeText(noBridge),
+      });
+    }
+  }
+  const ownNoBridge = stripSiblingBridgeLines(block.text);
+  if (ownNoBridge !== block.text) {
+    pushUnique(
+      { ...block, text: ownNoBridge, words: normalizeText(ownNoBridge) },
+      true,
+    );
   }
   const trimmedBold = trimAtSiblingBold(block, siblingKeys);
-  if (
-    trimmedBold !== block &&
-    trimmedBold.text !== trimmed.text &&
-    trimmedBold.words
-  ) {
-    out.push({ ...trimmedBold, line: block.line, isTruncatedVariant: true });
-  }
+  if (trimmedBold !== block) pushUnique(trimmedBold);
+  const trimmedHead = trimAtSiblingHeading(block, siblingKeys);
+  if (trimmedHead !== block) pushUnique(trimmedHead);
+  const excised = exciseSiblingSubblocks(block, siblingKeys);
+  if (excised !== block) pushUnique(excised);
 }
 
 function expandBlock(
@@ -1150,9 +1378,11 @@ function expandBlock(
   hasSiblingFiles,
   siblingKeys,
   isSharedFile,
+  item = null,
 ) {
   const out = [];
   if (block.words) out.push(block);
+  pushFcbClassVariant(out, block, item);
   pushTextVariant(out, block, notePreservingText(parsedSource, block));
   pushTextVariant(
     out,
@@ -1228,6 +1458,7 @@ function blockVariants(opts) {
       hasSiblingFiles,
       siblingKeys,
       isSharedFile,
+      item,
     );
   });
   out.push(
@@ -1276,15 +1507,19 @@ function evaluateStructuredTradition(block, parsedEntry, item, leaks) {
     checkStructuredTradition(block.text, parsedEntry.frontmatter, rawSlice);
   if (!usedStructured) return null;
 
-  const cleanProse = proseText
+  const rawClean = proseText
     .split(/\r?\n/)
     .filter((line) => !SOURCE_LINE_RE.test(line))
     .join("\n");
-  const sliceText = stripDrawbackFeatBoonsLine(
-    rawSlice,
-    parsedEntry.frontmatter,
-  );
-  const srcTokens = tokenizeRules(cleanProse);
+  const { cleanBlock: finalProse, cleanSlice: sliceText } =
+    preprocessValidationTexts(
+      rawClean,
+      stripDrawbackFeatBoonsLine(rawSlice, parsedEntry.frontmatter),
+      block,
+      null,
+      item,
+    );
+  const srcTokens = tokenizeRules(finalProse);
   const entryTokens = tokenizeRules(sliceText);
   const diff = analyzeTokenDiff(srcTokens, entryTokens);
   const changedNumbers = [...diff.changedNumbers, ...missingNumbers];
@@ -1552,6 +1787,17 @@ function evaluateSoloBlock(
   return direct;
 }
 
+function isOwnSuffixedEntry(parsedEntry, item) {
+  const fmId = String(parsedEntry.frontmatter?.id ?? "");
+  const fmName = normalizeText(String(parsedEntry.frontmatter?.name ?? ""));
+  const itemName = normalizeText(String(item.name ?? item.id));
+  return (
+    fmId === item.id ||
+    fmId.endsWith(`-${item.id}`) ||
+    (Boolean(fmName) && fmName === itemName)
+  );
+}
+
 function evaluateSharedSectionsOrFull({
   block,
   sections,
@@ -1562,34 +1808,53 @@ function evaluateSharedSectionsOrFull({
   leaks,
   parsedSource,
 }) {
-  const secBest = evaluateSharedSections(
-    block,
-    sections,
-    parsedEntry,
-    leaks,
-    page,
-    item,
-    parsedSource,
-  );
-  const canTryFull =
-    secBest.verdict !== "exact" &&
-    parsedEntry.frontmatter?.id === item.id &&
-    !isPageRootItem(page, item);
-  if (!canTryFull) return secBest;
-  const fullCandidate = evaluateAgainstSlice({
-    block,
-    sliceText: stripped,
-    mode: "standalone",
-    fm: parsedEntry.frontmatter,
-    fmTokens: parsedEntry.frontmatterTokens,
-    leaks,
-    page,
-    item,
-    parsedSource,
-  });
-  return compareCandidates(fullCandidate, secBest) < 0
-    ? fullCandidate
-    : secBest;
+  const candidates = [
+    evaluateSharedSections(
+      block,
+      sections,
+      parsedEntry,
+      leaks,
+      page,
+      item,
+      parsedSource,
+    ),
+  ];
+  if (candidates[0].verdict === "exact" || isPageRootItem(page, item)) {
+    return candidates[0];
+  }
+  const mdPreamble = stripped.split(/^#{1,6}\s/m)[0].trim();
+  if (mdPreamble && mdPreamble !== stripped.trim()) {
+    candidates.push(
+      evaluateAgainstSlice({
+        block,
+        sliceText: mdPreamble,
+        mode: "shared-section",
+        fm: parsedEntry.frontmatter,
+        fmTokens: parsedEntry.frontmatterTokens,
+        leaks,
+        page,
+        item,
+        parsedSource,
+      }),
+    );
+  }
+  if (isOwnSuffixedEntry(parsedEntry, item)) {
+    candidates.push(
+      evaluateAgainstSlice({
+        block,
+        sliceText: stripped,
+        mode: "standalone",
+        fm: parsedEntry.frontmatter,
+        fmTokens: parsedEntry.frontmatterTokens,
+        leaks,
+        page,
+        item,
+        parsedSource,
+      }),
+    );
+  }
+  candidates.sort(compareCandidates);
+  return candidates[0];
 }
 
 function evaluateBlock(
@@ -1641,14 +1906,22 @@ function evaluateBlock(
     leaks,
     parsedSource,
   );
+  const { cleanBlock, cleanSlice } = preprocessValidationTexts(
+    block.text,
+    parsedEntry.body,
+    block,
+    parsedSource,
+    item,
+  );
   const windowTokens = extractBestWindow(
-    tokenizeRules(block.text),
-    parsedEntry.getBodyTokens(),
-    parsedEntry.getGramIndex4(),
+    tokenizeRules(cleanBlock),
+    tokenizeRules(cleanSlice),
+    null,
   );
   const winCandidate = evaluateAgainstSlice({
     block,
     sliceText: windowTokens.join(" "),
+    rawBody: parsedEntry.body,
     mode: "shared-window",
     fm: parsedEntry.frontmatter,
     fmTokens: parsedEntry.frontmatterTokens,
@@ -2002,6 +2275,126 @@ function tryEmptyPreambleRoot(opts) {
   );
 }
 
+const ARCHIVE_NOTE_LINE_RE =
+  /^\s*(?:\*{2}|__)?(?:(?:Wiki\s+)?Note|Author'?s?\s*Note|Clarification)\s*:\s*(?:\*{2}|__)?/i;
+
+function extractNoteOnlyPreambleLines(preambleText) {
+  const noteLines = [];
+  const otherLines = [];
+  for (const line of preambleText.split(/\r?\n/)) {
+    if (!line.trim() || /^\s*-{4,}\s*$/.test(line)) continue;
+    if (ARCHIVE_NOTE_LINE_RE.test(line)) noteLines.push(line);
+    else otherLines.push(line);
+  }
+  if (
+    noteLines.length === 0 ||
+    tokenizeRules(otherLines.join("\n")).length > 0
+  ) {
+    return null;
+  }
+  return noteLines;
+}
+
+function bodyMatchesNoteOnlyPreamble(parsedEntry, item, noteLines) {
+  const rawBody = stripLeadingTitle(
+    parsedEntry.body,
+    item,
+    parsedEntry.frontmatter,
+  ).trim();
+  const keptBodyLines = rawBody
+    .split(/\r?\n/)
+    .filter((line) => !ARCHIVE_NOTE_LINE_RE.test(line))
+    .join("\n")
+    .trim();
+  if (keptBodyLines && !isPlainIntroText(keptBodyLines)) return false;
+  const noteToks = tokenizeRules(noteLines.join("\n"));
+  const bodyToks = new Set(tokenizeRules(rawBody));
+  return noteToks.every((tok) => bodyToks.has(tok));
+}
+
+function tryNoteOnlyPreambleArchetype(parsedSource, parsedEntry, item, page) {
+  if (!parsedSource?.lines || !hasValidSummaryMeta(parsedEntry, page)) {
+    return null;
+  }
+  const keys = itemPageTitleKeys(page, item);
+  const siblings = siblingItemKeySet(page, item);
+  const preamble = buildPageBlock(parsedSource.lines, keys, true, siblings);
+  const noteLines = preamble
+    ? extractNoteOnlyPreambleLines(preamble.text)
+    : null;
+  if (
+    !noteLines ||
+    !bodyMatchesNoteOnlyPreamble(parsedEntry, item, noteLines)
+  ) {
+    return null;
+  }
+  return makeStructuredResult(
+    { line: preamble.line, text: preamble.text },
+    "page-root",
+  );
+}
+
+function hasHomonymousFeatureOnPage(page, item) {
+  const ownKeys = new Set(titleKeys(item.name ?? item.id));
+  return (page.items ?? []).some(
+    (other) =>
+      other !== item &&
+      other.repo_path !== item.repo_path &&
+      other.kind === "archetype-feature" &&
+      titleKeys(other.name ?? other.id).some((k) => ownKeys.has(k)),
+  );
+}
+
+function tryHomonymousFeatureArchetype(parsedSource, parsedEntry, item, page) {
+  if (!hasHomonymousFeatureOnPage(page, item)) return null;
+  const summary = tryEditorialSummaryRoot(
+    parsedSource,
+    parsedEntry,
+    item,
+    page,
+  );
+  if (summary) return summary;
+  const keys = itemPageTitleKeys(page, item);
+  const hits = findSourceBlocks(parsedSource, { id: item.id, name: item.name });
+  const headingHit = hits.find((h) => h.anchorKind === "heading");
+  if (!headingHit) return null;
+  const trimmed = trimAtSiblingHeading(
+    headingHit,
+    separateSiblingKeySet(page, item),
+  );
+  if (trimmed === headingHit || !trimmed.words) return null;
+  return evaluateAgainstSlice({
+    block: { ...trimmed, nameKeys: keys },
+    sliceText: stripLeadingTitle(
+      parsedEntry.body,
+      item,
+      parsedEntry.frontmatter,
+    ),
+    mode: "standalone",
+    fm: parsedEntry.frontmatter,
+    fmTokens: parsedEntry.frontmatterTokens,
+    leaks: parsedEntry.leaks,
+    page,
+    item,
+    parsedSource,
+  });
+}
+
+function tryArchetypeRootFallback(opts) {
+  const { parsedSource, parsedEntry, item, page, best } = opts;
+  if (
+    best.verdict !== "mismatch" ||
+    page.category !== "archetype" ||
+    !isPageRootItem(page, item)
+  ) {
+    return null;
+  }
+  return (
+    tryNoteOnlyPreambleArchetype(parsedSource, parsedEntry, item, page) ??
+    tryHomonymousFeatureArchetype(parsedSource, parsedEntry, item, page)
+  );
+}
+
 /**
  * Validate a single inventory item against its Wikidot archive page and repo file.
  */
@@ -2060,5 +2453,17 @@ export function validateInventoryItem(opts) {
     isSharedFile,
     parsedSource,
   });
-  return compactRecord(base, best);
+  const archetypeFallback = tryArchetypeRootFallback({
+    parsedSource,
+    parsedEntry,
+    item,
+    page,
+    best,
+  });
+  return compactRecord(
+    base,
+    archetypeFallback && compareCandidates(archetypeFallback, best) < 0
+      ? archetypeFallback
+      : best,
+  );
 }

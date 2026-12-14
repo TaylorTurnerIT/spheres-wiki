@@ -14,6 +14,7 @@ You can only maintain your clout in one area. Transferring your clout to a new a
 
 | Associated Skill Ranks | Community | Requisition Area |
 |---|---|---|
+| Up to 2 | Up to 200 (village) | Up to 5-mile radius, 90 square miles, or 1 hex (barony) |
 | 3–4 | 201–2,000 (small town) | 12-mile radius, 400 square miles, or 4 hexes (small county) |
 | 5–6 | 2,001–5,000 (large town) | 25-mile radius, 1,800 square miles, or 19 hexes (large county, small duchy, small march, or small principality) |
 | 7–8 | 5,001–10,000 (small city) | 48-mile radius, 7,200 square miles, or 75 hexes (large march, large duchy, or middling principality) |

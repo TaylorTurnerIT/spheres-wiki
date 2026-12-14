@@ -20,6 +20,26 @@ export interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "Wikidot Parity Burndown: Missing Entries & Rules Fixes",
+    bannerText:
+      "Restored missing Oneiric Assault and Independent Invention entries, Guile class tables, and rules text across Power, Might, and Guile",
+    summary:
+      "Closed all remaining non-self-conflict Wikidot archive validation gaps by adding the missing Oneiric Assault general feat, splitting Technician's Independent Invention feature, restoring missing Guile Skill Leverage tables on Courser, Envoy, and Professional, and correcting rules text and headings across Power, Might, and Guile.",
+    links: [
+      {
+        label: "Oneiric Assault",
+        href: "/power/feats/general/oneiric-assault/",
+      },
+      { label: "Technician Class", href: "/might/classes/technician/" },
+      { label: "Courser Class", href: "/guile/classes/courser/" },
+      {
+        label: "Using Spheres of Guile",
+        href: "/guile/articles/using-spheres-of-guile/",
+      },
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "Opt-In Unverified Imports Queue",
     bannerText:
       "Added an opt-in Import Queue preview and Preferences toggle for newly synced Wikidot pages",

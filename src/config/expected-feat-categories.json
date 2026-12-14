@@ -2868,7 +2868,7 @@
     },
     {
       "key": "alienists-handbook:power:oneiric-assault",
-      "sourceDescription": "general-feats.txt#tab:Ultimate | mythic-spheres-3.txt#tab:Mythic Feats#section:Mythic Feats"
+      "sourceDescription": "general-feats.txt#tab:Ultimate"
     },
     {
       "key": "alienists-handbook:power:transformation-eternal",
@@ -3711,8 +3711,8 @@
   ],
   "mythic": [
     {
-      "key": "alienists-handbook:power:oneiric-assault",
-      "sourceDescription": "general-feats.txt#tab:Ultimate | mythic-spheres-3.txt#tab:Mythic Feats#section:Mythic Feats"
+      "key": "alienists-handbook:power:oneiric-assault-mythic",
+      "sourceDescription": "mythic-spheres-3.txt#tab:Mythic Feats#section:Mythic Feats"
     },
     {
       "key": "high-magic-handbook:power:cautious-incantation",

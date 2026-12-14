@@ -2,7 +2,11 @@
  * Multi-edition / reprint sibling resolution, inline Wikidot tab slicing,
  * and missing sub-item / page-root discovery for inventory reconciliation.
  */
-import { findSourceBlocks, parseSourcePage } from "./inventory-evidence.mjs";
+import {
+  findSourceBlocks,
+  normalizeText,
+  parseSourcePage,
+} from "./inventory-evidence.mjs";
 import { slugifyArchiveId } from "./wikidot-archive.mjs";
 
 const TAB_OPEN_RE = /^\s*\[\[tab\s+([^\]]+)\]\]\s*$/i;
@@ -17,10 +21,11 @@ const ORIGINAL_CORE_BOOKS = new Set([
   "geomancers-handbook",
 ]);
 
-function isOriginalNatureBook(bookSlug) {
+function isOriginalNatureBook(bookSlug, bookEditions) {
   return (
     ORIGINAL_CORE_BOOKS.has(bookSlug) ||
-    bookSlug.startsWith("spheres-apocrypha-nature-")
+    bookSlug.startsWith("spheres-apocrypha-nature-") ||
+    bookEditions?.get(bookSlug) === "original"
   );
 }
 const PAGE_ROOT_TYPES = new Set(["article", "sphere", "class", "archetype"]);
@@ -77,6 +82,7 @@ const BOOK_TO_TAB_ALIASES = new Map([
   [USOP_BOOK, ["Ultimate"]],
   [GLEAM_BOOK, ["Gleam of Eternity"]],
   ["arcforge-players-compendium", ["Players Compendium"]],
+  ["arcforge-campaign-setting-spheres-of-influence", ["Spheres of Influence"]],
   [
     "diamond-polished-spheres-dark-sphere",
     ["Polished Dark", "Diamond-Polished"],
@@ -125,7 +131,22 @@ function tabForBookSlug(bookSlug, availableTabs) {
     : null;
 }
 
-function isCompanionEditionCompatible(bookSlug, page, inlineTabs, ctx) {
+function isOldCompanionBookAllowed(rec, inlineTabs, bookEditions) {
+  const { bookSlug } = rec;
+  if (tabForBookSlug(bookSlug, inlineTabs)) return true;
+  return (
+    rec.edition !== "original" && !isOriginalNatureBook(bookSlug, bookEditions)
+  );
+}
+
+function isCompanionEditionCompatible(
+  rec,
+  page,
+  inlineTabs,
+  ctx,
+  bookEditions,
+) {
+  const { bookSlug } = rec;
   if (bookSlug === GLEAM_BOOK) return inlineTabs.has("Gleam of Eternity");
   if (page.slug.startsWith("old-") && ctx.hasCanonicalCompanion) {
     return bookSlug !== USOP_BOOK && bookSlug !== "spheres-of-origin";
@@ -135,12 +156,13 @@ function isCompanionEditionCompatible(bookSlug, page, inlineTabs, ctx) {
     ctx.hasOldCompanion &&
     !inlineTabs.has("Original")
   ) {
-    return !isOriginalNatureBook(bookSlug);
+    return isOldCompanionBookAllowed(rec, inlineTabs, bookEditions);
   }
   return true;
 }
 
-function isCompatibleSiblingBook(bookSlug, page, inlineTabs, ctx) {
+function isCompatibleSiblingBook(rec, page, inlineTabs, ctx, bookEditions) {
+  const { bookSlug } = rec;
   const tab = tabForBookSlug(bookSlug, inlineTabs);
   if (
     page.slug.startsWith("polished-") ||
@@ -152,7 +174,7 @@ function isCompatibleSiblingBook(bookSlug, page, inlineTabs, ctx) {
       Boolean(tab)
     );
   }
-  return isCompanionEditionCompatible(bookSlug, page, inlineTabs, ctx);
+  return isCompanionEditionCompatible(rec, page, inlineTabs, ctx, bookEditions);
 }
 
 function gleamCandidatesForItem(page, item, index, helpers) {
@@ -186,16 +208,74 @@ function isSameBookArticleUpgrade(rec, primaryRec) {
 }
 
 function isDisallowedCrossKindSibling(rec, primaryRec, page) {
-  if (page.category === "rules" && primaryRec.type === "article") {
-    if (rec.type !== "article") return true;
-    const baseSlug = page.slug.replace(/^(?:old|polished)-/, "");
+  const baseSlug = page.slug.replace(/^(?:old|polished)-/, "");
+  if (primaryRec.type === "article") {
+    if (rec.type !== "article") return page.category === "rules";
     return rec.id !== primaryRec.id && rec.id !== baseSlug;
   }
   return (
-    primaryRec.type === "sphere" &&
+    (primaryRec.type === "sphere" || page.category === "sphere") &&
     rec.type === "article" &&
-    rec.id !== page.slug.replace(/^(?:old|polished)-/, "")
+    rec.id !== baseSlug
   );
+}
+
+function isOriginalPrimaryForItem(primaryRec, item, helpers) {
+  if (helpers.bookEditions?.get(primaryRec.bookSlug) !== "original") {
+    return false;
+  }
+  return (
+    helpers.preferredBook?.(item) === primaryRec.bookSlug ||
+    String(item?.source_book ?? "") === "Spheres of Power"
+  );
+}
+
+function hasCrossCategoryConflict(rec, primaryRec) {
+  return Boolean(
+    primaryRec.category && rec.category && primaryRec.category !== rec.category,
+  );
+}
+
+function isDisallowedFeatSibling(rec, primaryRec, item, helpers, inlineTabs) {
+  if (primaryRec.type !== "feat" || rec.type !== "feat") return false;
+  if (hasCrossCategoryConflict(rec, primaryRec)) return true;
+  if (rec.id === item.id || tabForBookSlug(rec.bookSlug, inlineTabs)) {
+    return false;
+  }
+  const ed = helpers.bookEditions
+    ? helpers.bookEditions.get(rec.bookSlug)
+    : null;
+  const pref = helpers.preferredBook ? helpers.preferredBook(item) : undefined;
+  return ed === "original" && pref === primaryRec.bookSlug;
+}
+
+function isDisallowedUsopSibling(rec, primaryRec, item, helpers, inlineTabs) {
+  if (inlineTabs.has("Ultimate") || rec.bookSlug !== USOP_BOOK) return false;
+  if (isOriginalPrimaryForItem(primaryRec, item, helpers)) return true;
+  return (
+    primaryRec.bookSlug === "spheres-of-power-wiki" &&
+    Boolean(helpers.ultimateOwnedPaths?.has(rec.relRepo))
+  );
+}
+
+function isDisallowedFeatOrEditionSibling(
+  rec,
+  primaryRec,
+  item,
+  helpers,
+  companionFlags,
+  inlineTabs,
+) {
+  if (isDisallowedFeatSibling(rec, primaryRec, item, helpers, inlineTabs)) {
+    return true;
+  }
+  if (
+    companionFlags?.hasCanonicalCompanion &&
+    helpers.canonicalOwnedPaths?.has(rec.relRepo)
+  ) {
+    return true;
+  }
+  return isDisallowedUsopSibling(rec, primaryRec, item, helpers, inlineTabs);
 }
 
 function canUseSiblingCandidate({
@@ -207,12 +287,25 @@ function canUseSiblingCandidate({
   inlineTabs,
   tabSlices,
   tabCache,
+  companionFlags,
   claimedByOther,
 }) {
   if (rec.relRepo === item.repo_path) return false;
   if (rec.system === "pf1e" && page.system !== "pf1e") return false;
-  if (claimedByOther.has(rec.relRepo) && rec.id !== item.id) return false;
+  if (claimedByOther.has(rec.relRepo)) return false;
   if (isDisallowedCrossKindSibling(rec, primaryRec, page)) return false;
+  if (
+    isDisallowedFeatOrEditionSibling(
+      rec,
+      primaryRec,
+      item,
+      helpers,
+      companionFlags,
+      inlineTabs,
+    )
+  ) {
+    return false;
+  }
   if (
     rec.bookSlug === primaryRec.bookSlug &&
     !isSameBookArticleUpgrade(rec, primaryRec)
@@ -231,6 +324,7 @@ function dedupeSiblingsByBook(
   helpers,
   tabSlices,
   tabCache,
+  companionFlags,
   claimedByOther = new Set(),
 ) {
   const inlineTabs = new Set(tabSlices.keys());
@@ -245,6 +339,7 @@ function dedupeSiblingsByBook(
       inlineTabs,
       tabSlices,
       tabCache,
+      companionFlags,
       claimedByOther,
     });
     if (!ok) continue;
@@ -305,7 +400,12 @@ export function populatePageSiblings(
     if (!primaryRec) continue;
     const claimedByOther = new Set(
       (page.items ?? [])
-        .filter((other) => other !== item && other.repo_path)
+        .filter(
+          (other) =>
+            other !== item &&
+            (other.id !== item.id || primaryRec.type === "feat") &&
+            other.repo_path,
+        )
         .map((other) => other.repo_path),
     );
     const rawCandidates = collectCandidateRecordsForItem(
@@ -318,10 +418,11 @@ export function populatePageSiblings(
     const compatible = rawCandidates.filter(
       (rec) =>
         isCompatibleSiblingBook(
-          rec.bookSlug,
+          rec,
           page,
           inlineTabs,
           companionFlags,
+          helpers.bookEditions,
         ) && helpers.isValidRecord(rec, page, item),
     );
     const siblings = dedupeSiblingsByBook(
@@ -332,6 +433,7 @@ export function populatePageSiblings(
       helpers,
       tabSlices,
       tabCache,
+      companionFlags,
       claimedByOther,
     );
     if (siblings.length > 0) item.sibling_paths = siblings;
@@ -383,6 +485,36 @@ function isCompatiblePageRootType(recType, category) {
   return recType === category;
 }
 
+function addNonUsopItemKeys(keys, item, baseSlug) {
+  if (item.id) {
+    keys.add(item.id);
+    keys.add(`${baseSlug}-${item.id}`);
+  }
+  const nameSlug = slugifyArchiveId(item.name ?? "");
+  if (nameSlug) {
+    keys.add(nameSlug);
+    keys.add(`${baseSlug}-${nameSlug}`);
+  }
+}
+
+function buildExistingNonUsopKeys(page) {
+  const baseSlug = String(page.slug ?? "").replace(/^(?:old|polished)-/, "");
+  const usopPrefix = `src/content/${USOP_BOOK}/`;
+  const keys = new Set();
+  for (const item of page.items ?? []) {
+    if (item.status === "out-of-scope" || !item.repo_path) continue;
+    if (!item.repo_path.startsWith(usopPrefix)) {
+      addNonUsopItemKeys(keys, item, baseSlug);
+    }
+  }
+  return keys;
+}
+
+function isDuplicateRejectedUsop(rec, inlineTabs, existingKeys) {
+  if (inlineTabs.has("Ultimate") || rec.bookSlug !== USOP_BOOK) return false;
+  return existingKeys.has(rec.id) || existingKeys.has(rec.nameSlug);
+}
+
 function isDiscoverableRecord(
   rec,
   page,
@@ -390,10 +522,18 @@ function isDiscoverableRecord(
   inlineTabs,
   companionFlags,
   helpers,
+  existingKeys,
 ) {
   if (!rec || rec.system === "pf1e" || covered.has(rec.relRepo)) return false;
+  if (isDuplicateRejectedUsop(rec, inlineTabs, existingKeys)) return false;
   if (
-    !isCompatibleSiblingBook(rec.bookSlug, page, inlineTabs, companionFlags)
+    !isCompatibleSiblingBook(
+      rec,
+      page,
+      inlineTabs,
+      companionFlags,
+      helpers.bookEditions,
+    )
   ) {
     return false;
   }
@@ -409,6 +549,7 @@ function collectUnreferencedOwnedRecords(
   helpers,
 ) {
   const owners = ownerPrefixSet(page, inlineTabs);
+  const existingKeys = buildExistingNonUsopKeys(page);
   const ownedHits = [...index.byRelRepo.values()].filter(
     (rec) =>
       isDiscoverableRecord(
@@ -418,6 +559,7 @@ function collectUnreferencedOwnedRecords(
         inlineTabs,
         companionFlags,
         helpers,
+        existingKeys,
       ) && isOwnedCandidateRecord(rec, page, owners, helpers),
   );
   const pageRootHits = (page.repo_paths ?? [])
@@ -434,6 +576,7 @@ function collectUnreferencedOwnedRecords(
           inlineTabs,
           companionFlags,
           helpers,
+          existingKeys,
         ),
     );
   return [...ownedHits, ...pageRootHits];
@@ -474,15 +617,28 @@ function hasPageRootDiscoveryEvidence(rec, page, parsed) {
   return rec.id === page.slug || rec.id === base || !hasItems;
 }
 
+function blockMatchesDiscoveryName(b, rec, page, suffixNorm) {
+  if (rec.type === "talent" && page.category === "sphere") {
+    if (b.listItem || b.anchorKind === "bullet") return false;
+  }
+  if (!suffixNorm) return true;
+  return b.title.includes(suffixNorm) || b.words.includes(suffixNorm);
+}
+
 function hasSourceEvidenceForRecord(rec, page, parsed) {
   if (rec.type === "article" && rec.hasBody === false) return false;
   const names = [rec.name, rec.name.replace(/\s+Trope$/i, "")].filter(Boolean);
   if (rec.nameSlug === "weapon-and-armor-proficiencies") {
     names.push("Proficiencies");
   }
-  const matchedBlock = names.some(
-    (name) => findSourceBlocks(parsed, { id: rec.id, name }).length > 0,
-  );
+  const matchedBlock = names.some((name) => {
+    const colonSuffix = name.match(/^.+?:\s+(.+)$/)?.[1];
+    const suffixNorm = colonSuffix ? normalizeText(colonSuffix) : null;
+    const blocks = findSourceBlocks(parsed, { id: rec.id, name });
+    return blocks.some((b) =>
+      blockMatchesDiscoveryName(b, rec, page, suffixNorm),
+    );
+  });
   return matchedBlock || hasPageRootDiscoveryEvidence(rec, page, parsed);
 }
 
@@ -495,11 +651,12 @@ function groupDiscoveryKey(rec, page) {
 }
 
 function pickPrimaryDiscovery(group, page, helpers) {
+  const rankFn = helpers.editionRankRecord
+    ? (rec) => helpers.editionRankRecord(rec, page.slug, helpers.bookEditions)
+    : (rec) =>
+        helpers.editionRank(rec.bookSlug, page.slug, helpers.bookEditions);
   const sorted = [...group].sort(
-    (a, b) =>
-      helpers.editionRank(a.bookSlug, page.slug) -
-        helpers.editionRank(b.bookSlug, page.slug) ||
-      a.relRepo.localeCompare(b.relRepo),
+    (a, b) => rankFn(a) - rankFn(b) || a.relRepo.localeCompare(b.relRepo),
   );
   return sorted;
 }

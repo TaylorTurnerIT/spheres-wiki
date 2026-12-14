@@ -228,19 +228,19 @@ Some motivations are worth noting but not as important as major motivations. The
 
 When you know a character's motivation, you can use it to help influence them. The most basic use of a motivation is to lower the DCs of skill checks relevant to the motivation and allow certain skill uses that would not otherwise be possible.
 
-#### Allowing Advanced Skill Uses
+##### Allowing Advanced Skill Uses
 
 When you know a character's motivations, you can attempt to influence them in ways normally not feasible or even possible with a simple skill check. Several new skill uses are available only if you make them relevant to a motivation. For example, convincing an NPC to do a costly favor for you generally requires that you commensurately further one of their motivations either as part of the favor or in exchange for their help. These include things like stopping combat to parlay with Diplomacy, frightening creatures with Intimidate, and rendering creatures dumbfounded with Bluff.
 
-#### Lowering Skill Check DCs
+##### Lowering Skill Check DCs
 
 Attempting any Bluff, Diplomacy, Intimidate, or Perform check relevant to a character's motivation (even if you do not know it is a motivation) modifies the check's DC. Depending on the character's reaction, it might not be clear whether a tested motivation is truly one the target cares about without a successful Sense Motive check to learn the creature's goal. Generally, a tangential connection or a minor motivation reduces the DC by 2. A clear connection to a major motivation reduces the DC by 5. A character does not have to knowingly invoke someone's motivation to benefit from lowered skill check DCs—a guess or even coincidentally relating to the motivation is enough.
 
-#### Furthering and Resolving Motivations
+##### Furthering and Resolving Motivations
 
 When you meaningfully advance a creature's motivation, their attitude toward you typically improves by one step. Depending on their personality, they might give a gift of moderate value to you in thanks. When you help a creature resolve a motivation, such as completing a quest or righting a wrong, you typically improve their attitude toward you by at least one step, and they usually seek to thank you via a significant gesture such as a reward.
 
-#### Special Abilities Using Motivations
+##### Special Abilities Using Motivations
 
 Some class features, talents, and other abilities can rely upon knowing or invoking a character's motivation. Knowing a character's motivation includes making a correct guess as part of taking an action or using an ability. The GM should generally not give feedback on whether a guess is correct beyond the ability's listed effects, and should only allow one guess per use of an ability. Invoking a character's motivation requires clearly connecting your words or actions to the motivation (even as a guess or accidentally).
 
@@ -591,11 +591,11 @@ If the GM wants to run a game that focuses more heavily on skills, consider allo
 
 If using the Expanded Origin Talent Access variant rule, a character may take auxiliary origin talents in place of skill talents gained from talent progression, subject to the same rules as exchanging combat or magic talents for auxiliary origin talents. Similarly, whenever a talent progression would allow a character to select a utility talent, that character may exchange that talent for a utility origin talent.
 
-#### Unlocked Leverage with Combat Spheres
+### Unlocked Leverage with Combat Spheres
 
 If a GM wishes, they may declare that whenever a character takes a combat sphere or talent which would grant skill ranks in a specific skill to also unlock skill leverage with that skill. For example, a character who possesses the Scout sphere would unlock skill leverage with Stealth (as well as Perception if they possess the Great Senses talent). Alternatively, the following talent may be introduced in the Equipment sphere:
 
-#### Combatant's Tenacity
+#### Combatant's Tenacity [utility]
 
 You unlock skill leverage with any skill that this sphere or talents gained from combat spheres grant you ranks in.
 

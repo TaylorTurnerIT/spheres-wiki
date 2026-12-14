@@ -35,4 +35,10 @@ classTable: "{\"extraHeaders\":[\"Fast Movement\",\"Any\",\"Utility\"],\"special
 
 Scavengers and gatherers, coursers traverse the wild, using its plentiful bounties to aid themselves and those traveling with them. Others may treat nature as an obstacle or something to fear— the courser instead sees nature as something to thrive within. These coursers make excellent scouts and cooks, and are known to rarely allow their prey to escape.
 
+**Starting Age:** Self-Taught.
+
 **Role:** Coursers are survivors at their very core—being both vigilant and resourceful, they provide a careful eye and a full stomach to any group they find themselves in. In combat, the courser is swift and relentless, closing the gap between their enemies, landing decimating blows to those on the brink, and ensuring that any attempts of escape are brief and painful.
+
+**Class Skills:** If this is the courser’s first character level, they can choose a trade tradition to gain its class skills as well as Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). Their trade rank for this trade tradition is adroit. If the character multiclassed into courser, they instead choose one (trade) talent from the Vocation sphere as a bonus talent.
+
+**Without a Trade Tradition:** If the courser did not take a trade tradition, they have the following class skills: Acrobatics (Dex), Artistry (Int), Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowledge (geography) (Int), Knowledge (nature) (Int), Lore (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Stealth (Dex), Survival (Wis), and Swim (Str).

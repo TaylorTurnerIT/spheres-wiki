@@ -28,7 +28,7 @@ sectionDefinitions:
         tags: ["dual-sphere"]
 ---
 
-**Polished Spheres:** Polished Dark is a fully rewritten Dark sphere.
+**Polished Spheres:** Polished Dark Sphere is a fully rewritten Dark sphere.
 
 [Darkness]
 

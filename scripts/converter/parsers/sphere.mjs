@@ -10,6 +10,7 @@ import {
   prepareParserInput,
   resolveEditionField,
   resolveTabBook,
+  resolveUniqueExistingBook,
 } from "../core/edition.mjs";
 import {
   ABILITY_BRACKET_TAGS,
@@ -448,7 +449,13 @@ function extractNodeSourceLine(lines) {
   return "";
 }
 
-function resolveNodeBook(parsedHeading, lines, defaultBook, lexicon) {
+function resolveNodeBook(
+  parsedHeading,
+  lines,
+  defaultBook,
+  lexicon,
+  fallback = {},
+) {
   const sourceLine = extractNodeSourceLine(lines);
   if (parsedHeading.bracketCitations.length === 0 && !sourceLine) {
     return { bookSlug: defaultBook, quarantined: null };
@@ -462,6 +469,13 @@ function resolveNodeBook(parsedHeading, lines, defaultBook, lexicon) {
     defaultBook,
   });
   if (res.matchedBy === "quarantine") {
+    if (/^Delegating citation\b/.test(res.warning ?? "")) {
+      const existingBook = resolveUniqueExistingBook(
+        fallback.contentDir,
+        fallback.existingSubpath,
+      );
+      if (existingBook) return { bookSlug: existingBook, quarantined: null };
+    }
     return {
       bookSlug: null,
       quarantined: {
@@ -612,6 +626,10 @@ function emitTalentEntry(node, tier, tabCtx, opts = {}) {
     rawLines,
     tabCtx.tabBook,
     tabCtx.lexicon,
+    {
+      contentDir: tabCtx.contentDir,
+      existingSubpath: `${tabCtx.systemDir}/spheres/${targetSphere}/talents/${parsed.id}.md`,
+    },
   );
   if (resolved.quarantined) {
     tabCtx.quarantined.push({
@@ -1320,6 +1338,7 @@ export function parseSpherePage(input = {}) {
       isMultiAdvanced,
       lexicon: activeLexicon,
       linkResolver: activeResolver,
+      contentDir,
       knownTags,
       itemsByPath,
       quarantined,
