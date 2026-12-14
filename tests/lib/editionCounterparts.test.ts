@@ -3,7 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../../src/config/site";
-import { buildArticleEditionCounterparts } from "../../src/lib/articleRoutes";
+import {
+  buildArticleEditionCounterparts,
+  resolveArticleEditionProps,
+} from "../../src/lib/articleRoutes";
 import {
   buildDefaultPreferences,
   classifyEntryProvenance,
@@ -557,6 +560,48 @@ describe("buildArticleEditionCounterparts", () => {
       info.get("power:how-to-build-spherecaster-sop")?.counterparts[0]?.href,
     ).toBe("/power/how-to-build-spherecaster/");
     expect(info.size).toBe(4);
+  });
+
+  it("resolves standalone guide edition props for casting-traditions", () => {
+    const ultimateGuide: ArticleEntry = {
+      type: "article",
+      id: "casting-traditions",
+      name: "Casting Traditions",
+      system: "power",
+      sourceBook: ULT,
+      tags: [],
+    };
+    const originalGuide: ArticleEntry = {
+      type: "article",
+      id: "casting-traditions-sop",
+      canonicalId: "casting-traditions",
+      name: "Casting Traditions",
+      system: "power",
+      sourceBook: ORIG,
+      tags: [],
+    };
+    const articleMap = new Map<string, ArticleEntry>([
+      ["power:casting-traditions", ultimateGuide],
+      ["power:casting-traditions-sop", originalGuide],
+    ]);
+    const props = resolveArticleEditionProps(
+      articleMap,
+      books,
+      "power",
+      "casting-traditions",
+    );
+    expect(props.edition?.currentEdition).toBe("ultimate");
+    expect(props.edition?.counterparts).toEqual([
+      {
+        edition: "original",
+        label: "Original",
+        href: "/power/articles/casting-traditions-sop/",
+      },
+    ]);
+    expect(props.supersededByPolished).toBeUndefined();
+    expect(
+      resolveArticleEditionProps(articleMap, books, undefined, "about"),
+    ).toEqual({});
   });
 });
 

@@ -107,7 +107,7 @@ const TOPIC_RULES: ReadonlyArray<{
   {
     topicId: "getting-started",
     patterns: [
-      /^(?:using-|how-to-build-|about-|advanced-talents-explanation$|casting-traditions$|.*-traditions$|character-roles$|tricks-and-strategies$)/,
+      /^(?:using-|how-to-build-|about-|advanced-talents-explanation$|casting-traditions(?:-sop)?$|.*-traditions$|character-roles$|tricks-and-strategies$)/,
     ],
   },
   {

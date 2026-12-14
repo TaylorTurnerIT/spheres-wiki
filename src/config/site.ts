@@ -72,6 +72,7 @@ export const SYSTEMS: Record<string, SystemConfig> = {
         title: "Casting Traditions",
         desc: "Rules for defining how your character uses magic.",
         href: "/power/casting-traditions/",
+        originalHref: "/power/articles/casting-traditions-sop/",
       },
     ],
   },
