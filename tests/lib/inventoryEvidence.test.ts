@@ -573,4 +573,63 @@ describe("reconciliation with the archive", () => {
     expect(result.text_gaps).toBeUndefined();
     expect(result.pages[0].items[0].evidence).toBeUndefined();
   });
+
+  it("preserves [[tab]] heading contents, strips [[module]], and matches Proficiencies + Old prefixes", () => {
+    const raw = [
+      "[[module CSS]]",
+      ".foo { color: red; }",
+      "[[/module]]",
+      "[[tab Mythic Feats]]",
+      "++++ Transformation (Mythic)",
+      "You gain a second transformation form.",
+      "[[/tab]]",
+      "++ Weapon and Armor Proficiencies",
+      "Armed with simple weapons and light armor.",
+      "+++ Ordained Hunter",
+      "Regular hunter option.",
+      "+++ Ordained Hunter (Inquisitor Archetype)",
+      "Archetype option text here.",
+    ].join("\n");
+    const parsed = parseSourcePage(raw);
+    expect(
+      findSourceBlocks(parsed, { name: "Transformation (Mythic)" }),
+    ).toHaveLength(1);
+    expect(findSourceBlocks(parsed, { name: "Proficiencies" })).toHaveLength(1);
+    const exactHit = findSourceBlocks(parsed, {
+      id: "ordained-hunter-inquisitor-archetype",
+      name: "Ordained Hunter (Inquisitor Archetype)",
+    });
+    expect(exactHit).toHaveLength(1);
+    expect(exactHit[0].words).toContain("archetype option");
+    const oldHit = findSourceBlocks(parsed, {
+      id: "old-spellcrafting",
+      name: "Old Spellcrafting",
+    });
+    expect(oldHit).toHaveLength(0);
+  });
+
+  it("handles structured tradition Stage 3B rules (colonless headers, -sop, sphere parens, drawback feats)", async () => {
+    const { checkStructuredTradition } = await import(
+      "../../scripts/lib/inventory-structured.mjs"
+    );
+    const blockText = [
+      "**Drawbacks** Forbidden Lore, Restricted Enhancement (requires Enhancement)",
+      "**Boons** Wild Surge, Careful Magic (Drawback)",
+    ].join("\n");
+    const res = checkStructuredTradition(
+      blockText,
+      {
+        cam: { mode: "fixed", abilities: ["int"] },
+        drawbacks: [
+          { id: "forbidden-lore" },
+          { id: "restricted-enhancement-sop", sphere: "enhancement" },
+        ],
+        boons: [{ id: "wild-surge-sop" }],
+        notes: ["Gain Careful Magic as a drawback feat."],
+      },
+      "",
+    );
+    expect(res.usedStructured).toBe(true);
+    expect(res.ok).toBe(true);
+  });
 });

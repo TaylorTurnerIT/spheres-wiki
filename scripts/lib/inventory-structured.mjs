@@ -6,11 +6,13 @@ import { analyzeTokenDiff, tokenizeRules } from "./entry-validation-diff.mjs";
 import { normalizeText } from "./inventory-evidence.mjs";
 
 const LIST_LINE_RE =
-  /^[*\s]*\**\s*(?:sphere )?(?:drawbacks?|boons?)\s*:\**\s*(.+)$/i;
+  /^[*\s]*(?:\*{1,2}|__)?\s*(?:sphere )?(?:drawbacks?|boons?)\s*:\**\s*(.+)$|^[*\s]*\*\*(?:sphere )?(?:drawbacks?|boons?)\*\*\s+(.+)$/i;
 const MAGIC_TYPE_LINE_RE = /^[*\s]*\**\s*magic type\s*:\**\s*(.+)$/i;
 const CAM_LINE_RE = /^[*\s]*\**\s*casting ability modifier\s*:\**\s*(.+)$/i;
-const DRAWBACK_LINE_RE = /^[*\s]*\**\s*(?:sphere )?drawbacks?\s*:\**\s*(.+)$/i;
-const BOON_LINE_RE = /^[*\s]*\**\s*boons?\s*:\**\s*(.+)$/i;
+const DRAWBACK_LINE_RE =
+  /^[*\s]*(?:\*{1,2}|__)?\s*(?:sphere )?drawbacks?\s*:\**\s*(.+)$|^[*\s]*\*\*(?:sphere )?drawbacks?\*\*\s+(.+)$/i;
+const BOON_LINE_RE =
+  /^[*\s]*(?:\*{1,2}|__)?\s*boons?\s*:\**\s*(.+)$|^[*\s]*\*\*boons?\*\*\s+(.+)$/i;
 const NOTE_LINE_RE = /^[*\s]*\**\s*note\s*:\**\s*(.+)$/i;
 const VAR_BOON_LINE_RE = /^[*\s]*\**\s*variable boons?\s*:\**\s*(.+)$/i;
 const STRUCTURED_LINE_RE = /casting ability modifier|magic type/i;
@@ -54,6 +56,7 @@ const SPHERE_NAMES = new Set([
 /** Wikidot `Caffiend` entry wrote `Rigorous Concentrating` for `Rigorous Concentration`. */
 const TRADITION_TYPO_ALIASES = new Map([
   ["rigorous concentrating", "rigorous concentration"],
+  ["delinquent enhancements", "delinquent enhancement"],
 ]);
 
 const WORD_TO_DIGIT = new Map([
@@ -188,7 +191,8 @@ function listedNames(list, docWords = "") {
 /** The phrases of one source line that the record must hold. */
 function requiredPhrases(line, docWords = "") {
   if (STRUCTURED_LINE_RE.test(line)) return [];
-  const list = line.match(LIST_LINE_RE)?.[1];
+  const listMatch = line.match(LIST_LINE_RE);
+  const list = listMatch?.[1] ?? listMatch?.[2];
   if (list) return listedNames(list, docWords);
   return BULLET_LINE_RE.test(line) ? [normalizeText(line)] : [];
 }
@@ -228,41 +232,57 @@ function normalizeSpTokens(text) {
   return tokenizeRules(cleaned).map((tok) => WORD_TO_DIGIT.get(tok) ?? tok);
 }
 
+function parseGroupSegments(grp, state) {
+  const segments = grp
+    .split(/[,;]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  for (const seg of segments) {
+    const reqMatch = seg.match(/^requires\s+(.+)$/i);
+    if (reqMatch) {
+      const reqNorm = normalizeText(reqMatch[1]);
+      if (SPHERE_NAMES.has(reqNorm) && !state.sphere) {
+        state.sphere = reqNorm;
+        continue;
+      }
+    }
+    const segNorm = normalizeText(seg);
+    if (SPHERE_NAMES.has(segNorm) && !state.sphere) {
+      state.sphere = segNorm;
+      continue;
+    }
+    state.optionParts.push(seg);
+  }
+}
+
 function parseEntryItem(rawText) {
   const { base, groups } = extractTrailingParens(rawText);
   const countMatch = base.match(/\bx(\d+)\b/i);
   let count = countMatch ? Number(countMatch[1]) : 1;
   const name = canonicalTraditionName(base.replace(/\bx\d+\b/gi, ""));
-  let sphere = null;
-  const optionParts = [];
+  const state = { sphere: null, optionParts: [] };
   for (const grp of groups) {
     if (/^\d+$/.test(grp.trim())) {
       count = Number(grp.trim());
       continue;
     }
-    const firstPart = grp.split(",")[0].trim();
-    const firstNorm = normalizeText(firstPart);
-    if (SPHERE_NAMES.has(firstNorm) && !sphere) {
-      sphere = firstNorm;
-      const tail = grp.slice(firstPart.length).replace(/^,\s*/, "").trim();
-      if (tail) optionParts.push(tail);
-    } else {
-      optionParts.push(grp);
-    }
+    parseGroupSegments(grp, state);
   }
   return {
     name,
     count,
-    sphere,
-    optionText: optionParts.join(" "),
+    sphere: state.sphere,
+    optionText: state.optionParts.join(" "),
   };
 }
 
 function refMatchesName(ref, expectedName) {
-  const idNorm = normalizeText(ref.id ?? "");
-  const labelNorm = ref.label ? normalizeText(ref.label) : "";
+  const idNorm = canonicalTraditionName(ref.id ?? "");
+  const labelNorm = ref.label ? canonicalTraditionName(ref.label) : "";
   if (idNorm === expectedName || labelNorm === expectedName) return true;
-  if (idNorm === `${expectedName} technomancy`) return true;
+  if (idNorm.replace(/ (?:technomancy|sop)$/, "") === expectedName) {
+    return true;
+  }
   if (
     expectedName === "skilled casting" &&
     idNorm.startsWith("skilled casting ")
@@ -421,6 +441,17 @@ function verifyBonusSpClause(clauses, fm, state) {
   }
 }
 
+function matchesDrawbackFeatBoon(parsed, ctx) {
+  const optNorm = normalizeText(parsed.optionText);
+  if (optNorm !== "drawback" && optNorm !== "drawback feat") return false;
+  if (ctx.notesNorm.includes(parsed.name)) return true;
+  return ctx.boons.some(
+    (ref) =>
+      ref.id === "drawback-feat" &&
+      normalizeText(ref.option ?? "").includes(parsed.name),
+  );
+}
+
 function verifyBoonItem({ text, isChoice }, ctx) {
   const parsed = parseEntryItem(text);
   if (parsed.name === "none") {
@@ -436,6 +467,7 @@ function verifyBoonItem({ text, isChoice }, ctx) {
     if (!ok) ctx.state.errors.push(`boon-choice:${parsed.name}`);
     return;
   }
+  if (matchesDrawbackFeatBoon(parsed, ctx)) return;
   const hit = ctx.boons.find(
     (ref) =>
       refMatchesName(ref, parsed.name) &&
@@ -540,7 +572,7 @@ function classifyTraditionLine(line, fm, flags, state) {
     const match = line.match(re);
     if (!match) continue;
     state.usedStructured = true;
-    handler(match[1], fm, state);
+    handler(match[1] ?? match[2], fm, state);
     return true;
   }
   return false;

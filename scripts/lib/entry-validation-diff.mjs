@@ -292,16 +292,69 @@ function recordSpecialPair(state, delTokens, insTokens) {
   );
 }
 
-function recordHunk(state, hunk, ignoreSpecial) {
+function hasSpecialToken(tokens) {
+  return tokens.some(
+    (tok) => NUMBER_TOKEN_RE.test(tok) || NEGATION_TOKEN_RE.test(tok),
+  );
+}
+
+function recordHunk(state, hunk, ignoreSpecial, prev, next, atEdge) {
   if (hunk.kind === "del") {
     state.missingWords += hunk.tokens.length;
     pushSample(state.missingSamples, hunk.tokens);
     recordSpecialPair(state, hunk.tokens, []);
+    if (hasSpecialToken(hunk.tokens)) state.hasDeletedSpecial = true;
     return;
   }
   state.extraWords += hunk.tokens.length;
   pushSample(state.extraSamples, hunk.tokens);
   if (!ignoreSpecial) recordSpecialPair(state, [], hunk.tokens);
+  state.insWindows.push({
+    tokens: hunk.tokens,
+    left: prev?.kind === "equal" ? prev.tokens.slice(-3) : [],
+    right: next?.kind === "equal" ? next.tokens.slice(0, 3) : [],
+    atEdge,
+  });
+}
+
+function recordReplacedHunk(state, delTokens, insTokens) {
+  state.missingWords += delTokens.length;
+  state.extraWords += insTokens.length;
+  pushSample(state.missingSamples, delTokens);
+  pushSample(state.extraSamples, insTokens);
+  recordSpecialPair(state, delTokens, insTokens);
+  if (hasSpecialToken(delTokens) || hasSpecialToken(insTokens)) {
+    state.hasDeletedSpecial = true;
+  }
+}
+
+function applyReplacementOrSingleHunk(
+  hunks,
+  i,
+  state,
+  ignoreEdgeExtra,
+  isFallback,
+) {
+  const hunk = hunks[i];
+  if (hunk.kind === "equal") {
+    state.matched += hunk.tokens.length;
+    return 0;
+  }
+  const next = hunks[i + 1];
+  if (hunk.kind === "del" && next?.kind === "ins") {
+    recordReplacedHunk(state, hunk.tokens, next.tokens);
+    return 1;
+  }
+  const atEdge = !isFallback && (i === 0 || i === hunks.length - 1);
+  recordHunk(
+    state,
+    hunk,
+    hunk.kind === "ins" && ignoreEdgeExtra && atEdge,
+    hunks[i - 1],
+    next,
+    atEdge,
+  );
+  return 0;
 }
 
 /**
@@ -321,27 +374,18 @@ export function analyzeTokenDiff(
     extraSamples: [],
     changedNumbers: [],
     changedNegations: [],
+    hasDeletedSpecial: false,
+    insWindows: [],
   };
 
   for (let i = 0; i < hunks.length; i++) {
-    const hunk = hunks[i];
-    if (hunk.kind === "equal") {
-      state.matched += hunk.tokens.length;
-      continue;
-    }
-    const next = hunks[i + 1];
-    if (hunk.kind === "del" && next?.kind === "ins") {
-      state.missingWords += hunk.tokens.length;
-      state.extraWords += next.tokens.length;
-      pushSample(state.missingSamples, hunk.tokens);
-      pushSample(state.extraSamples, next.tokens);
-      recordSpecialPair(state, hunk.tokens, next.tokens);
-      i++;
-      continue;
-    }
-    const isEdge =
-      ignoreEdgeExtra && !isFallback && (i === 0 || i === hunks.length - 1);
-    recordHunk(state, hunk, hunk.kind === "ins" && isEdge);
+    i += applyReplacementOrSingleHunk(
+      hunks,
+      i,
+      state,
+      ignoreEdgeExtra,
+      isFallback,
+    );
   }
 
   const sourceCount = sourceTokens.length;
@@ -359,5 +403,7 @@ export function analyzeTokenDiff(
     extraSamples: state.extraSamples,
     changedNumbers: [...new Set(state.changedNumbers)].slice(0, 8),
     changedNegations: [...new Set(state.changedNegations)].slice(0, 8),
+    hasDeletedSpecial: state.hasDeletedSpecial,
+    insWindows: state.insWindows,
   };
 }
