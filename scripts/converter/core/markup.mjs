@@ -438,6 +438,10 @@ function stripDoubleBracketCitation(full, inner) {
 
 function stripCitationBrackets(text) {
   let out = text.replace(
+    /\*\*\[([A-Za-z0-9: '&-]+\s+addition)\]\*\*/gi,
+    "**$1**",
+  );
+  out = out.replace(
     /\s*\[\s*\[\*?https?:\/\/[^\s\]]+\s+([^\]]+)\]\s*\]/g,
     (full, label) => (isKnownCitationToken(label) ? "" : full),
   );
@@ -446,7 +450,7 @@ function stripCitationBrackets(text) {
     stripDoubleBracketCitation,
   );
   return out.replace(/\s*(?<!\[)\[(?!\[)([^[\]]+)\](?!\])/g, (full, inner) => {
-    const parts = inner.split(/[,;]/).map((p) => p.trim());
+    const parts = inner.split(/[,;/]/).map((p) => p.trim());
     return parts.every((p) => isKnownCitationToken(p)) ? "" : full;
   });
 }

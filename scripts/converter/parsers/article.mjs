@@ -5,7 +5,8 @@
  * and example-build pages into `{book}/{system}/articles/{id}.md` entries,
  * splitting mixed-edition tabs cleanly without merging editions.
  */
-import { extractDtrpgIds, loadBookLexicon } from "../core/lexicon.mjs";
+import { resolveEditionField, resolveTabBook } from "../core/edition.mjs";
+import { loadBookLexicon } from "../core/lexicon.mjs";
 import {
   buildRepoLinkResolver,
   convertWikidotToMarkdown,
@@ -37,59 +38,6 @@ function resolveArticleSystemDir(classification, defaultBook) {
     return MIGHT_PF1E_BOOKS.has(defaultBook) ? "might" : "power";
   }
   return sys;
-}
-
-function matchTabDtrpgBook(tabRawText, lexicon) {
-  return extractDtrpgIds(tabRawText)
-    .map((id) => lexicon.dtrpgIdToBook.get(id))
-    .find(Boolean);
-}
-
-const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
-
-const EDITION_SWAP_BOOKS = {
-  original: {
-    replace: "ultimate-spheres-of-power",
-    fallback: "spheres-of-power",
-  },
-  ultimate: {
-    replace: "spheres-of-power",
-    fallback: "ultimate-spheres-of-power",
-  },
-};
-
-const FIXED_TAB_BOOKS = {
-  "gleam-of-eternity": "arcforge-campaign-setting-gleam-of-eternity",
-};
-
-function resolveSpecialTabBook(tabEdition, defaultBook, lexicon) {
-  const swap = EDITION_SWAP_BOOKS[tabEdition];
-  if (swap) {
-    return !defaultBook || defaultBook === swap.replace
-      ? swap.fallback
-      : defaultBook;
-  }
-  if (tabEdition === "polished") {
-    return lexicon.bookMeta.get(defaultBook)?.edition === "polished"
-      ? defaultBook
-      : "diamond-polished-spheres-dark-sphere";
-  }
-  return FIXED_TAB_BOOKS[tabEdition] ?? defaultBook ?? "spheres-of-power-wiki";
-}
-
-function resolveTabBook(tabEdition, tabRawText, defaultBook, lexicon) {
-  return (
-    matchTabDtrpgBook(tabRawText, lexicon) ??
-    resolveSpecialTabBook(tabEdition, defaultBook, lexicon)
-  );
-}
-
-function resolveEditionField(edition, systemDir, bookSlug, lexicon) {
-  if (!edition || systemDir !== "power" || !VALID_POWER_EDITIONS.has(edition)) {
-    return undefined;
-  }
-  const bookEdition = lexicon.bookMeta.get(bookSlug)?.edition ?? null;
-  return bookEdition === edition ? undefined : edition;
 }
 
 function buildArticleItem({

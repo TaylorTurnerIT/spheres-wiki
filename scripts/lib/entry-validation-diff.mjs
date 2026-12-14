@@ -20,16 +20,29 @@ const CLEAN_RULES = [
   [/\[([^[\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, "$1"],
   [/\[\*?(?:https?:\/\/|\/)[^\s\]]*\s+([^\]]*)\]/g, "$1"],
   // Source citation lines wrapped in superscripts, plus short inline citation tags.
-  // Keep multi-word `^^**Note:** ...^^` / `^^**Clarification:** ...^^` rules prose.
-  [/^\s*\^\^\s*(?:\*\*|__)?Source:[^\n]*\^\^\s*$/gim, ""],
+  // Keep multi-word `^^**Note:** ...^^` / `^^**Clarification:** ...^^` / `^^**Errata:** ...^^` rules prose.
   [
-    /\^\^(?!\s*(?:\*\*|__)?(?:(?:Wiki\s+)?Note|Clarification|Author))[^^\n]{1,20}\^\^|<sup>[^<\n]{1,20}<\/sup>/gi,
+    /\^\^\s*(?:\*\*|__)?Source:[^^\n]*\^\^|<sup>\s*(?:\*\*|__)?Source:[^<\n]*<\/sup>/gi,
+    "",
+  ],
+  [/(\^\^|<sup>)\s*(?:\*\*|__)?\d+:(?:\*\*|__)?\s*/gi, "$1"],
+  [
+    /\^\^(?!\s*(?:\*\*|__)?(?:(?:Wiki\s+)?Note|Clarification|Author|Errata))[^^\n]{1,20}\^\^|<sup>[^<\n]{1,20}<\/sup>/gi,
     "",
   ],
   [/[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g, " "],
-  // Glued book codes (`sphereUSoP`) and uppercase bracket book citations (`[SA:MRT]`).
+  // Glued book codes (`sphereUSoP`) and uppercase bracket book citations (`[SA:MRT]`, `[Apoc: Armor Talents 2]`).
   [/(?<=[a-z)])(?:USoP|UP|UE|UM|UC|APG)\b/g, ""],
   [/\[(?=[^\]]*[A-Z])[A-Z0-9][A-Za-z0-9:—'’ ]{0,14}\]/g, ""],
+  [
+    /\[(?:Apoc[:;]|SA:|SM[—-]|DRS\b|(?:\*\*|__)?Source:|Errata|Baron['’]s|Lost Champions|Arcforge Addendum|Spheres of Guile|[^\]]*\bHB(?:\s+addendum)?\b)[^\]]*\]/gi,
+    "",
+  ],
+  // Strip Wikidot `# ` and Markdown `1. `-`9. ` ordered-list markers.
+  [/^\s*(?:[1-9]\.|#)\s+/gm, ""],
+  // Normalize uppercase `SP` abbreviation <-> `spell point(s)` (case-sensitive for `SP`).
+  [/\bSP\b/g, "spell point"],
+  [/\bspell points?\b/gi, "spell point"],
   // Wikidot block directives, HTML tags, URLs, color markers, and formatting punctuation.
   [/\[\[\/?[^\]]*\]\]/g, " "],
   [/<[^<>\n]*>/g, " "],
