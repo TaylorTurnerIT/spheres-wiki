@@ -30,7 +30,7 @@ const { sphereMap, classMap, articleMap, bookMetaMap } = await resolveEntries();
 const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 const EXCLUDED = new Set([...CORE_BOOK_SLUGS, 'unknown-source']);
 
-const latestBooks = latestReleases(allBooks, 2, EXCLUDED, { preferCover: true });
+const latestBooks = latestReleases(allBooks, 6, EXCLUDED, { preferCover: true });
 
 const coreBooks = coreBooksOf(bookMetaMap);
 
