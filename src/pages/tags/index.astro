@@ -6,6 +6,7 @@ import WikiPage from "@/layouts/WikiPage.astro";
 import { resolveEntries } from "@/lib/resolveEntries";
 import {
   buildTagBrowseRows,
+  TAG_BROWSE_COLUMNS,
   tagCategoryOptions,
   tagSystemOptions,
 } from "@/lib/tagBrowse";
@@ -58,10 +59,7 @@ const description =
     tagMap={maps.tagMap}
     bookMetaMap={maps.bookMetaMap}
     idPrefix="tags"
-    firstColumnLabel="Tag"
-    secondColumnLabel="Systems & Group"
-    thirdColumnLabel="Source Book"
-    fourthColumnLabel="Description"
+    columns={TAG_BROWSE_COLUMNS}
     showDescToggle={false}
   />
 </WikiPage>

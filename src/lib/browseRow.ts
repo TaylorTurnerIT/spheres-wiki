@@ -1,6 +1,7 @@
 /**
- * The row contract shared by the browse catalogs (`/feats/`, `/magic-items/`),
- * with the search text, filter options, and tail payload built from it.
+ * The row contract shared by the browse catalogs (`/feats/`, `/magic-items/`,
+ * `/archetypes/`, `/prestige-classes/`, `/pages/`, `/tags/`), with the search
+ * text, filter options, column descriptors, and tail payload built from it.
  */
 import { SYSTEMS } from "@/config/site";
 import {
@@ -22,6 +23,58 @@ export type BrowseDetailTooltip = {
   ariaLabel?: string;
 };
 
+export type BrowseColumnKind = "name" | "tags" | "system" | "text" | "summary";
+
+export interface BrowseColumn {
+  key: string;
+  label: string;
+  kind: BrowseColumnKind;
+  width?: string;
+  className?: string;
+}
+
+export const DEFAULT_BROWSE_COLUMNS: readonly BrowseColumn[] = [
+  {
+    key: "name",
+    label: "Name",
+    kind: "name",
+    width: "20%",
+    className: "browse-cell-name",
+  },
+  {
+    key: "tags",
+    label: "Tags",
+    kind: "tags",
+    width: "20%",
+    className: "browse-cell-tags",
+  },
+  {
+    key: "prerequisites",
+    label: "Prerequisites",
+    kind: "text",
+    width: "25%",
+    className: "browse-cell-prereq",
+  },
+  {
+    key: "summary",
+    label: "Summary",
+    kind: "summary",
+    width: "35%",
+    className: "browse-cell-summary",
+  },
+];
+
+export function browseColumnClass(
+  col: Pick<BrowseColumn, "key" | "kind" | "className">,
+): string {
+  if (col.className) return col.className;
+  if (col.kind === "name") return "browse-cell-name";
+  if (col.kind === "tags") return "browse-cell-tags";
+  if (col.kind === "system") return "browse-cell-system";
+  if (col.kind === "summary") return "browse-cell-summary";
+  return `browse-cell-${col.key}`;
+}
+
 export interface BrowseRow {
   /** Unique row key — the canonical href. */
   key: string;
@@ -41,12 +94,19 @@ export interface BrowseRow {
   sourceBook: string;
   sourceBookTitle: string;
   provenance: ContentProvenance;
+  /** Full tag ids carried for filtering (`data-tags`) and filter option lists. */
   tags: string[];
-  /** Plain-text badges shown before the tag badges. */
-  metaBadges?: string[];
-  /** Third-column text. */
-  detail: string;
-  /** Optional portal tooltip attached to the third-column detail text. */
+  /** Optional subset of `tags` rendered in the Tags column; defaults to `tags`. */
+  displayTags?: string[];
+  /** Per-column plain-text cell values keyed by `BrowseColumn.key`. */
+  cells?: Record<string, string>;
+  /** Optional per-column hrefs keyed by `BrowseColumn.key` (rendered as plain text links). */
+  cellLinks?: Record<string, string>;
+  /** Optional per-column tooltips keyed by `BrowseColumn.key`. */
+  cellTooltips?: Record<string, BrowseDetailTooltip>;
+  /** Fallback detail text for default 4-column tables. */
+  detail?: string;
+  /** Optional portal tooltip attached to the fallback detail text. */
   detailTooltip?: BrowseDetailTooltip;
   summary: string;
   /** Optional trusted HTML summary (rendered via `set:html`, falls back to `summary`). */
@@ -58,12 +118,33 @@ export interface BrowseRow {
   extraSearch?: string;
 }
 
-/** A row that names its third column `detail`, or `prerequisites` (feats). */
-export type BrowseTableRow = Omit<BrowseRow, "detail"> &
-  ({ detail: string } | { prerequisites: string });
+/** A row that names its third column `detail`, `prerequisites` (feats), or uses `cells`. */
+export type BrowseTableRow = BrowseRow & { prerequisites?: string };
 
-export function browseRowDetail(row: BrowseTableRow): string {
-  return "detail" in row ? row.detail : row.prerequisites;
+function browseRowDetail(row: BrowseTableRow): string {
+  return "prerequisites" in row && row.prerequisites !== undefined
+    ? row.prerequisites
+    : (row.detail ?? "");
+}
+
+export function rowCellText(row: BrowseTableRow, colKey: string): string {
+  if (row.cells && colKey in row.cells) return row.cells[colKey] ?? "";
+  if (colKey === "detail" || colKey === "prerequisites") {
+    return browseRowDetail(row);
+  }
+  return "";
+}
+
+export function rowCellTooltip(
+  row: BrowseTableRow,
+  colKey: string,
+): BrowseDetailTooltip | undefined {
+  return (
+    row.cellTooltips?.[colKey] ??
+    (colKey === "detail" || colKey === "prerequisites"
+      ? row.detailTooltip
+      : undefined)
+  );
 }
 
 /** Strip inline markdown (links, emphasis) to plain text for a table cell. */
@@ -81,6 +162,17 @@ export function bodyToSearchText(body: string | undefined): string {
   return stripMarkdownInline(body.replace(/[#>-]/g, " ")).toLowerCase();
 }
 
+export function serializeBrowseColumns(
+  columns: readonly BrowseColumn[],
+): Array<Pick<BrowseColumn, "key" | "label" | "kind" | "className">> {
+  return columns.map(({ key, label, kind, className }) => ({
+    key,
+    label,
+    kind,
+    ...(className ? { className } : {}),
+  }));
+}
+
 /** The lowercase haystack behind each row's data-search attribute — shared
     by the SSR table and the tail endpoint so both filter identically. */
 export function browseSearchText(
@@ -93,7 +185,7 @@ export function browseSearchText(
     | "systems"
     | "categoryLabel"
     | "summary"
-    | "metaBadges"
+    | "cells"
     | "extraSearch"
   >,
   tagMap: Map<string, TagEntry>,
@@ -109,7 +201,10 @@ export function browseSearchText(
     row.categoryLabel,
     row.summary,
   ];
-  if (row.metaBadges?.length) parts.push(row.metaBadges.join(" "));
+  if (row.cells) {
+    const cellText = Object.values(row.cells).filter(Boolean).join(" ");
+    if (cellText) parts.push(cellText);
+  }
   if (row.extraSearch) parts.push(row.extraSearch);
   return parts.join(" ").toLowerCase();
 }
@@ -169,14 +264,44 @@ export function browseTagOptions(
   );
 }
 
-function optionalTailFields(row: BrowseTableRow) {
-  const provenance = compactProvenance(row.provenance);
-  return {
-    ...(provenance ? { pr: provenance } : {}),
-    ...(row.metaBadges?.length ? { mb: row.metaBadges } : {}),
-    ...(row.priceValue !== undefined ? { pv: row.priceValue } : {}),
-    ...(row.detailTooltip ? { dt: row.detailTooltip.key } : {}),
-  };
+function compactRecord(
+  record: Record<string, string> | undefined,
+): Record<string, string> | undefined {
+  if (!record) return undefined;
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (value) out[key] = value;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function compactCellTooltipKeys(
+  cellTooltips: Record<string, BrowseDetailTooltip> | undefined,
+): Record<string, string> | undefined {
+  if (!cellTooltips) return undefined;
+  const out: Record<string, string> = {};
+  for (const [colKey, tip] of Object.entries(cellTooltips)) {
+    out[colKey] = tip.key;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function optionalTailFields(row: BrowseTableRow): Record<string, unknown> {
+  const entries: Array<[string, unknown]> = [
+    ["pr", compactProvenance(row.provenance)],
+    ["c", compactRecord(row.cells)],
+    ["ck", compactRecord(row.cellLinks)],
+    ["ct", compactCellTooltipKeys(row.cellTooltips)],
+    ["dtg", row.displayTags],
+    ["syss", row.systems?.length ? row.systems : undefined],
+    ["pv", row.priceValue],
+    ["dt", row.detailTooltip?.key],
+  ];
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of entries) {
+    if (value !== undefined) out[key] = value;
+  }
+  return out;
 }
 
 function toTailRow(row: BrowseTableRow, tagMap: Map<string, TagEntry>) {
@@ -209,6 +334,18 @@ function collectTailLabels(
   return labels;
 }
 
+function recordTooltip(
+  tooltips: Record<string, { title: string; text: string; ariaLabel?: string }>,
+  tip: BrowseDetailTooltip | undefined,
+): void {
+  if (!tip || tooltips[tip.key]) return;
+  tooltips[tip.key] = {
+    title: tip.title,
+    text: tip.text,
+    ...(tip.ariaLabel ? { ariaLabel: tip.ariaLabel } : {}),
+  };
+}
+
 function collectTailTooltips(
   tailRows: ReadonlyArray<BrowseTableRow>,
 ): Record<string, { title: string; text: string; ariaLabel?: string }> {
@@ -217,13 +354,12 @@ function collectTailTooltips(
     { title: string; text: string; ariaLabel?: string }
   > = {};
   for (const row of tailRows) {
-    const tip = row.detailTooltip;
-    if (!tip || tooltips[tip.key]) continue;
-    tooltips[tip.key] = {
-      title: tip.title,
-      text: tip.text,
-      ...(tip.ariaLabel ? { ariaLabel: tip.ariaLabel } : {}),
-    };
+    recordTooltip(tooltips, row.detailTooltip);
+    if (row.cellTooltips) {
+      for (const tip of Object.values(row.cellTooltips)) {
+        recordTooltip(tooltips, tip);
+      }
+    }
   }
   return tooltips;
 }

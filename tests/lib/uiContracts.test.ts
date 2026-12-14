@@ -307,6 +307,30 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(swapper).toContain(":has(.ts-wrapper.dropdown-active)");
   });
 
+  it("uses separate declarative browse columns with zero fake meta badge pills", () => {
+    const table = readSrc("src/components/BrowseTable.astro");
+    const rowLib = readSrc("src/lib/browseRow.ts");
+    const client = readSrc("src/lib/browseFilterClient.ts");
+    for (const src of [table, rowLib, client]) {
+      expect(src).not.toContain("browse-meta-badge");
+      expect(src).not.toContain("metaBadges");
+    }
+    for (const browsePage of [
+      "src/pages/magic-items/index.astro",
+      "src/pages/feats/index.astro",
+      "src/pages/archetypes/index.astro",
+      "src/pages/prestige-classes/index.astro",
+      "src/pages/pages/index.astro",
+      "src/pages/tags/index.astro",
+      "src/pages/tags/[tag].astro",
+    ]) {
+      const page = readSrc(browsePage);
+      expect(page).not.toContain("secondColumnLabel");
+      expect(page).not.toContain("thirdColumnLabel");
+      expect(page).not.toContain("fourthColumnLabel");
+    }
+  });
+
   it("keeps collapsed class traits findable and filterable", () => {
     const catalog = readSrc("src/components/TraitCatalogSection.astro");
     const swapper = readSrc("src/components/ArchetypeSwapper.astro");

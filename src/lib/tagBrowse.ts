@@ -3,6 +3,7 @@
  */
 import { SYSTEMS } from "@/config/site";
 import {
+  type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   stripMarkdownInline,
@@ -14,6 +15,26 @@ import type { ResolvedMaps, TagEntry } from "@/lib/types";
 import { url } from "@/lib/url";
 
 export { browseSystemOptions as tagSystemOptions } from "@/lib/browseRow";
+
+export const TAG_BROWSE_COLUMNS: readonly BrowseColumn[] = [
+  {
+    key: "name",
+    label: "Tag",
+    kind: "name",
+    width: "16%",
+    className: "browse-cell-name",
+  },
+  { key: "system", label: "Systems", kind: "system", width: "14%" },
+  { key: "group", label: "Group", kind: "text", width: "13%" },
+  { key: "sourceBook", label: "Source Book", kind: "text", width: "17%" },
+  {
+    key: "summary",
+    label: "Description",
+    kind: "summary",
+    width: "40%",
+    className: "browse-cell-summary",
+  },
+];
 
 type TagBrowseMaps = Pick<
   ResolvedMaps,
@@ -147,8 +168,10 @@ export function buildTagBrowseRows(maps: TagBrowseMaps): BrowseRow[] {
         sourceBookTitle: bookTitle,
         provenance: "",
         tags: [],
-        metaBadges: [groupBadge],
-        detail: bookTitle,
+        cells: {
+          group: groupBadge,
+          sourceBook: bookTitle,
+        },
         summary: stripMarkdownInline(tag.description),
         summaryHtml: mdLinksToHtml(tag.description),
         href,

@@ -248,37 +248,47 @@ describe("tagDetail browse builder", () => {
     expect(byId.get("destruction")).toMatchObject({
       category: "sphere",
       categoryLabel: "Sphere",
-      metaBadges: ["Sphere"],
-      detail: "Destruction",
-      summary: "Ultimate Spheres of Power",
+      cells: {
+        type: "Sphere",
+        sphere: "Destruction",
+        sourceBook: "Ultimate Spheres of Power",
+      },
     });
     expect(byId.get("orphan-talent")).toMatchObject({
       category: "talent",
       categoryLabel: "Talent",
-      metaBadges: ["Talent"],
-      detail: "Talent",
-      summary: "Spheres of Might",
+      cells: {
+        type: "Talent",
+        sphere: "Talent",
+        sourceBook: "Spheres of Might",
+      },
     });
     expect(byId.get("ring-of-fire")).toMatchObject({
       category: "magic-item",
       categoryLabel: "Magic Item",
-      metaBadges: ["Magic Item"],
-      detail: "Ring",
-      summary: "Ultimate Spheres of Power",
+      cells: {
+        type: "Magic Item",
+        sphere: "Ring",
+        sourceBook: "Ultimate Spheres of Power",
+      },
     });
     expect(byId.get("striker")).toMatchObject({
       category: "class",
       categoryLabel: "Class",
-      metaBadges: ["Class"],
-      detail: "Class",
-      summary: "Spheres of Might",
+      cells: {
+        type: "Class",
+        sphere: "Class",
+        sourceBook: "Spheres of Might",
+      },
     });
     expect(byId.get("focused-combat")).toMatchObject({
       category: "drawback",
       categoryLabel: "Drawback",
-      metaBadges: ["Drawback"],
-      detail: "Casting Traditions",
-      summary: "Ultimate Spheres of Power",
+      cells: {
+        type: "Drawback",
+        sphere: "Casting Traditions",
+        sourceBook: "Ultimate Spheres of Power",
+      },
     });
 
     expect(tagDetailSystemOptions(combat.rows).map((o) => o.value)).toEqual([
@@ -298,21 +308,22 @@ describe("tagDetail browse builder", () => {
     expect(empty?.rows).toEqual([]);
   });
 
-  it("excludes self and entry-type tags that duplicate metaBadges on tag detail rows", () => {
+  it("excludes self and entry-type tags from displayTags while keeping full tags for filtering", () => {
     const maps = makeFixtureMaps();
     const combat = buildTagDetailsFromMaps(maps, new Map()).get("combat");
     if (!combat) throw new Error("Missing combat detail");
 
     const byId = new Map(combat.rows.map((r) => [r.id, r]));
-    expect(byId.get("extra-combat-talent")?.metaBadges).toEqual(["Feat"]);
+    expect(byId.get("extra-combat-talent")?.cells?.type).toBe("Feat");
 
     for (const row of combat.rows) {
-      expect(row.tags).not.toContain("combat");
-      expect(row.tags).not.toContain(row.category);
+      expect(row.tags).toContain("combat");
+      expect(row.displayTags).not.toContain("combat");
+      expect(row.displayTags).not.toContain(row.category);
     }
   });
 
-  it("excludes self tag from system-tag detail rows and serves > BROWSE_SSR_CAP tails", async () => {
+  it("excludes self tag from displayTags on system-tag detail rows and serves > BROWSE_SSR_CAP tails", async () => {
     const maps = makeFixtureMaps();
     seedExtraTalents(maps, BROWSE_SSR_CAP + 5);
 
@@ -322,18 +333,20 @@ describe("tagDetail browse builder", () => {
     expect(talentDetail.bookTitle).toBe("Built-in");
     expect(talentDetail.rows.length).toBeGreaterThan(BROWSE_SSR_CAP);
     for (const row of talentDetail.rows) {
-      expect(row.tags).not.toContain("talent");
+      expect(row.tags).toContain("talent");
+      expect(row.displayTags).not.toContain("talent");
     }
 
     const res = browseTailResponse(talentDetail.rows, maps.tagMap);
     const json = (await res.json()) as {
       cap: number;
       total: number;
-      tail: Array<{ n: string; mb?: string[] }>;
+      tail: Array<{ n: string; c?: Record<string, string>; dtg?: string[] }>;
     };
     expect(json.cap).toBe(BROWSE_SSR_CAP);
     expect(json.total).toBe(talentDetail.rows.length);
     expect(json.tail).toHaveLength(talentDetail.rows.length - BROWSE_SSR_CAP);
-    expect(json.tail[0]?.mb).toEqual(["Talent"]);
+    expect(json.tail[0]?.c?.type).toBe("Talent");
+    expect(json.tail[0]?.dtg).not.toContain("talent");
   });
 });

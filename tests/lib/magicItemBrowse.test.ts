@@ -96,13 +96,17 @@ describe("buildMagicItemBrowseRows", () => {
     expect(rows.map((row) => row.name)).toEqual(["Axe", "Box", "Torc"]);
   });
 
-  it("describes an item with badges, price, and a canonical link", () => {
+  it("describes an item with separate column cells, price, and a canonical link", () => {
     expect(torc).toMatchObject({
       category: "charm",
       categoryLabel: "Charms",
       cssKey: "power",
-      metaBadges: ["Slot: Neck"],
-      detail: "900 gp · CL 3rd",
+      cells: {
+        category: "Charm",
+        slot: "Neck",
+        price: "900 gp",
+        cl: "3rd",
+      },
       priceValue: 900,
       summary: "A torc.",
     });
@@ -110,24 +114,28 @@ describe("buildMagicItemBrowseRows", () => {
     expect(torc?.key).toBe(torc?.href);
   });
 
-  it("labels slotless items and drops empty slots without duplicating category", () => {
-    expect(rows.map((row) => row.metaBadges)).toEqual([
-      [],
-      ["Slotless"],
-      ["Slot: Neck"],
+  it("labels slotless items and omits empty slots without duplicating category in displayTags", () => {
+    expect(rows.map((row) => row.cells?.slot)).toEqual([
+      "",
+      "Slotless",
+      "Neck",
     ]);
+    expect(torc?.displayTags).toEqual(["magic-item", "scaling"]);
+    expect(torc?.displayTags).not.toContain("charm-item");
   });
 
-  it("adds magic-item and mapped category tags without colliding with Mind charm", () => {
+  it("adds magic-item and mapped category tags to full filter tags without colliding with Mind charm", () => {
     expect(torc?.tags).toEqual(["magic-item", "charm-item", "scaling"]);
     expect(torc?.tags).not.toContain("charm");
   });
 
-  it("lets the search box match badges and statblock fields", () => {
+  it("lets the search box match cell values and statblock fields", () => {
     if (!torc) throw new Error("Missing fixture row");
     const text = browseSearchText(torc, maps.tagMap);
     for (const needle of [
-      "slot: neck",
+      "neck",
+      "charm",
+      "3rd",
       "faint enhancement",
       "900 gp",
       "every 4 levels",
@@ -218,8 +226,12 @@ describe("magic-items/data.json GET endpoint", () => {
     expect(data.tail[0]).toMatchObject({
       n: "Y Bonus",
       cat: "weapon-special-ability",
-      p: "+2 bonus · CL 6th",
-      dt: "bonus-weapon",
+      c: {
+        category: "Weapon Special Ability",
+        price: "+2 bonus",
+        cl: "6th",
+      },
+      ct: { price: "bonus-weapon" },
     });
     expect(data.tail[1]).toMatchObject({
       n: "Y Priced",
@@ -227,12 +239,15 @@ describe("magic-items/data.json GET endpoint", () => {
       k: "power",
       cat: "wand",
       cl: "Wands",
-      p: "750 gp",
+      c: {
+        category: "Wand",
+        price: "750 gp",
+      },
       pv: 750,
     });
     expect(data.tail[1]).not.toHaveProperty("mb");
-    expect(data.tail[1]).not.toHaveProperty("dt");
-    expect(data.tail[2].p).toBe("Artifact");
+    expect(data.tail[1]).not.toHaveProperty("ct");
+    expect(data.tail[2].c).toMatchObject({ price: "Artifact" });
     expect(data.tail[2]).not.toHaveProperty("pv");
   });
 });
