@@ -1,16 +1,16 @@
 ---
 interface Props {
   maskSrc: string;
+  maskSrc2x?: string;
 }
 
-const { maskSrc } = Astro.props;
+const { maskSrc, maskSrc2x } = Astro.props;
+const artStyle = maskSrc2x
+  ? `--hero-mask: url('${maskSrc}'); --hero-mask-2x: url('${maskSrc2x}');`
+  : `--hero-mask: url('${maskSrc}');`;
 ---
 
-<div
-  class="hero-art"
-  aria-hidden="true"
-  style={`--hero-mask: url('${maskSrc}');`}
->
+<div class="hero-art" aria-hidden="true" style={artStyle}>
   <div class="hero-landscape"></div>
   <svg
     class="hero-vector"
@@ -412,6 +412,13 @@ const { maskSrc } = Astro.props;
     mask-position: center top;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
+  }
+
+  @media (min-width: 769px) and (min-resolution: 1.5dppx), (min-width: 1400px) {
+    .hero-landscape {
+      -webkit-mask-image: var(--hero-mask-2x, var(--hero-mask));
+      mask-image: var(--hero-mask-2x, var(--hero-mask));
+    }
   }
 
   .hero-vector {
