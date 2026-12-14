@@ -15,7 +15,7 @@ Fast static wiki for the Spheres tabletop RPG (Power/Might/Guile/Champions) by D
 - C2. GitHub Pages deploy — base path `/spheres-wiki/`, all URLs via `url()` helper
 - C3. Content auto-discovered — new book folder (`_book.yaml` + `.md`) requires zero code registration
 - C4. Search client-side only — Pagefind index built at deploy time
-- C5. OGL compliance — all content under Open Game License; legal page must exist
+- C5. OGL compliance — all content under Open Game License; legal page must exist and cover every live commercial book via Section 15 in `legal.md` or `_book.yaml` `oglNotice`
 - C6. New sphere in existing system must appear site-wide with only content files added (no component edits) — except icon artwork: add a raster file under `src/assets/spheres-icons/` or one vector `<symbol>` in `SVGSprite.astro`
 - C7. New game system requires coordinated changes across config, CSS, nav, pages — this is acceptable but must be documented in §I
 - C8. Toolchain pinned — Astro 7.x SSG + TypeScript, Bun ≥ 1.1.0; compiler and content-loader settings live in `astro.config.mjs` and `content.config.ts`
@@ -62,7 +62,7 @@ Collection discovery rule: a book folder is an Astro collection iff it contains 
 Resolved entry maps and raw-entry caches use `system:id` keys within each entry type. `entrySourceBook` preserves the original source; `entryPatchSourceBooks` records errata provenance separately.
 
 ### I.book-metadata — `_book.yaml` verification contract
-`_book.yaml` is canonical site metadata for a source book: title, publisher, publishedDate, price, buyUrl, and local cover reference. These fields affect store display, source attribution, collection discovery, and errata patch ordering, so real-looking values must be verified before commit.
+`_book.yaml` is canonical site metadata for a source book: title, publisher, publishedDate, price, buyUrl, local cover reference, and optional `oglNotice` (verbatim OGL Section 15 copyright notice rendered automatically on `/legal/` when not already listed in `legal.md`, enforced by `tests/lib/book-yaml.test.ts` and `src/lib/ogl.ts`). These fields affect store display, source attribution, legal compliance, collection discovery, and errata patch ordering, so real-looking values must be verified before commit.
 
 Accepted verification sources:
 - Primary or storefront product pages: DriveThruRPG, OpenGamingStore, Paizo, publisher product pages.

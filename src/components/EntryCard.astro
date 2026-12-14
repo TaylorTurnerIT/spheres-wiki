@@ -1,6 +1,7 @@
 ---
 import TagBadge from "@/components/TagBadge.astro";
 import EntryCardDetails from "@/components/EntryCardDetails.astro";
+import EntryCardShell from "@/components/EntryCardShell.astro";
 import type { TagEntry, BookMeta } from "@/lib/types";
 
 interface Props {
@@ -83,7 +84,9 @@ const showCollapsibleFooter = collapsible && Boolean(href || anchorCopyId);
 const inlineSource = collapsible ? undefined : sourceBookTitle;
 const summarySource = collapsible ? sourceBookTitle : undefined;
 const preview = collapsible ? summary : undefined;
+const useShell = Boolean(collapsible && href);
 ---
+<EntryCardShell wrap={useShell} provenance={provenance}>
 <RootTag
   class={cardClass}
   id={blockId}
@@ -134,25 +137,13 @@ const preview = collapsible ? summary : undefined;
       {tagIds.length > 0 && (
         <div class="talent-header-bottom">
           {tagIds.map((tagId) => (
-            <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} prefetch={false} />
+            <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} prefetch={false} asSpan={collapsible} />
           ))}
         </div>
       )}
       {preview && <span class="entry-card-preview" data-pagefind-ignore>{preview}</span>}
     </div>
     {summarySource && <span class="talent-source">{summarySource}</span>}
-    {collapsible && href && (
-      <a
-        href={href}
-        class="entry-header-detail-link"
-        data-astro-prefetch="hover"
-        aria-label={`Open full page for ${name}`}
-        title="Full page"
-      >
-        <span class="entry-header-detail-label">Full page</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    )}
     {collapsible && <span class="entry-chevron" aria-hidden="true"></span>}
   </HeaderTag>
 
@@ -172,11 +163,26 @@ const preview = collapsible ? summary : undefined;
     </EntryCardDetails>
   </div>
 </RootTag>
+  {useShell && (
+    <a
+      href={href}
+      class="entry-header-detail-link"
+      data-astro-prefetch="hover"
+      aria-label={`Open full page for ${name}`}
+      title="Full page"
+    >
+      <span class="entry-header-detail-label">Full page</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  )}
+</EntryCardShell>
 
 <style>
   /* frame + hover z-index come from the shared .accent-card utility;
      .talent-list spaces cards with its own gap */
-  :global(.talent-list) > .entry-card-block {
+  :global(.talent-list) > .entry-card-block,
+  :global(.talent-list) > :global(.entry-card-shell),
+  :global(.talent-list) > :global(.entry-card-shell) > .entry-card-block {
     margin: 0;
   }
 
@@ -276,23 +282,19 @@ const preview = collapsible ? summary : undefined;
       padding: 6px 0;
     }
 
-    :global(.entry-card--collapsible > summary.entry-card-summary:has(.entry-header-detail-link)) {
-      grid-template-columns: minmax(0, 1fr) auto auto;
-    }
-
     .entry-header-detail-link {
-      grid-column: 2;
-      grid-row: 1 / -1;
+      top: var(--sp-3);
+      right: calc(var(--sp-4) + 20px + var(--sp-3));
       min-height: 36px;
       padding: 6px 8px;
-    }
-
-    :global(.entry-card--collapsible > summary.entry-card-summary:has(.entry-header-detail-link) .entry-chevron) {
-      grid-column: 3;
     }
   }
 
   .entry-header-detail-link {
+    position: absolute;
+    top: calc(var(--sp-3) + 1px);
+    right: calc(var(--sp-4) + 20px + var(--sp-3));
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 3px;

@@ -31,20 +31,23 @@ const serializedJsonLd =
 ---
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
-  {crumbs.map((crumb, i) => (
-    <Fragment>
-      {crumb.href ? (
-        prefetch ? (
-          <a href={crumb.href} data-astro-prefetch="hover">{crumb.label}</a>
+  {crumbs.map((crumb, i) => {
+    const isLast = i === crumbs.length - 1;
+    return (
+      <Fragment>
+        {crumb.href ? (
+          prefetch ? (
+            <a href={crumb.href} data-astro-prefetch="hover" aria-current={isLast ? "page" : undefined}>{crumb.label}</a>
+          ) : (
+            <a href={crumb.href} aria-current={isLast ? "page" : undefined}>{crumb.label}</a>
+          )
         ) : (
-          <a href={crumb.href}>{crumb.label}</a>
-        )
-      ) : (
-        <span class={currentClass}>{crumb.label}</span>
-      )}
-      {i < crumbs.length - 1 && <span class={separatorClass}>{separator}</span>}
-    </Fragment>
-  ))}
+          <span class={currentClass} aria-current={isLast ? "page" : undefined}>{crumb.label}</span>
+        )}
+        {!isLast && <span class={separatorClass} aria-hidden="true">{separator}</span>}
+      </Fragment>
+    );
+  })}
 </nav>
 {serializedJsonLd && (
   <script is:inline type="application/ld+json" set:html={serializedJsonLd} />

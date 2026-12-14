@@ -11,6 +11,8 @@
         "http://127.0.0.1:4321/spheres-wiki/might/",
         "http://127.0.0.1:4321/spheres-wiki/guile/",
         "http://127.0.0.1:4321/spheres-wiki/archetypes/",
+        "http://127.0.0.1:4321/spheres-wiki/magic-items/",
+        "http://127.0.0.1:4321/spheres-wiki/store/",
         "http://127.0.0.1:4321/spheres-wiki/tags/talent/"
       ],
       "numberOfRuns": 2,

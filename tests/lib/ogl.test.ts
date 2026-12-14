@@ -1,0 +1,184 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
+import {
+  buildAutoOglGroups,
+  findMissingOglBooks,
+  isBookCoveredInLegalMd,
+  isCommercialOglBook,
+  normalizeOglTitle,
+} from "@/lib/ogl";
+import type { BookMeta } from "@/lib/types";
+
+const CONTENT_DIR = path.resolve(__dirname, "../../src/content");
+
+function bookHasMarkdown(bookDir: string): boolean {
+  const walk = (dir: string): boolean => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        if (walk(path.join(dir, entry.name))) return true;
+      } else if (entry.name.endsWith(".md")) {
+        return true;
+      }
+    }
+    return false;
+  };
+  return walk(bookDir);
+}
+
+describe("ogl Section 15 automation", () => {
+  it("normalizes punctuation, smart quotes, ampersands, and leading articles", () => {
+    expect(normalizeOglTitle("The Conjurer’s Handbook")).toBe(
+      "conjurer s handbook",
+    );
+    expect(normalizeOglTitle("Diamond Spheres: Erudition & Esoterica")).toBe(
+      "diamond spheres erudition and esoterica",
+    );
+    expect(normalizeOglTitle("Baron’s Imposing Mausoleum")).toBe(
+      "baron s imposing mausoleum",
+    );
+  });
+
+  it("identifies commercial OGL books vs staged, built-in, empty, or community books", () => {
+    const base: BookMeta = {
+      slug: "sample-book",
+      title: "Sample Book",
+      publisher: "Drop Dead Studios",
+      publishedDate: "2020-01-01",
+    };
+    expect(isCommercialOglBook(base, true)).toBe(true);
+    expect(isCommercialOglBook(base, false)).toBe(false);
+    expect(isCommercialOglBook({ ...base, staged: true }, true)).toBe(false);
+    expect(isCommercialOglBook({ ...base, slug: "__built-in__" }, true)).toBe(
+      false,
+    );
+    expect(
+      isCommercialOglBook(
+        { ...base, publisher: "Spheres of Power Wiki (Community)" },
+        true,
+      ),
+    ).toBe(false);
+  });
+
+  it("excludes books already listed in legal.md and groups missing ones by publisher", () => {
+    const legalMd = [
+      "## Section 15: Copyright Notices",
+      "",
+      "### Drop Dead Studios",
+      "",
+      "Spheres of Power © 2014, Drop Dead Studios; Authors: Adam Meyers",
+      "",
+      "## Website Policies & Attribution",
+    ].join("\n");
+
+    const map = new Map<string, BookMeta>([
+      [
+        "spheres-of-power",
+        {
+          slug: "spheres-of-power",
+          title: "Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2014-08-01",
+          oglNotice: "Duplicate notice should not render",
+        },
+      ],
+      [
+        "spheres-of-origin",
+        {
+          slug: "spheres-of-origin",
+          title: "Spheres of Origin",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2022-02-25",
+          oglNotice:
+            "Spheres of Origin, © 2022, Drop Dead Studios; Author: Matt Daley",
+        },
+      ],
+      [
+        "diamond-book",
+        {
+          slug: "diamond-book",
+          title: "Diamond Book",
+          publisher: "Diamond Recreational Studios",
+          publishedDate: "2025-01-01",
+          oglNotice:
+            "Diamond Book, © 2025, Diamond Recreational Studios; Author: Test",
+        },
+      ],
+      [
+        "missing-notice-book",
+        {
+          slug: "missing-notice-book",
+          title: "Missing Notice Book",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2026-01-01",
+        },
+      ],
+    ]);
+
+    const live = new Set(map.keys());
+    const sop = map.get("spheres-of-power");
+    const soo = map.get("spheres-of-origin");
+    if (!sop || !soo) throw new Error("Expected test books in map");
+    expect(isBookCoveredInLegalMd(sop, legalMd)).toBe(true);
+    expect(isBookCoveredInLegalMd(soo, legalMd)).toBe(false);
+
+    const groups = buildAutoOglGroups(map, legalMd, live);
+    expect(groups).toEqual([
+      {
+        publisher: "Drop Dead Studios",
+        slug: "ogl-drop-dead-studios",
+        notices: [
+          {
+            slug: "spheres-of-origin",
+            title: "Spheres of Origin",
+            notice:
+              "Spheres of Origin, © 2022, Drop Dead Studios; Author: Matt Daley",
+          },
+        ],
+      },
+      {
+        publisher: "Diamond Recreational Studios",
+        slug: "ogl-diamond-recreational-studios",
+        notices: [
+          {
+            slug: "diamond-book",
+            title: "Diamond Book",
+            notice:
+              "Diamond Book, © 2025, Diamond Recreational Studios; Author: Test",
+          },
+        ],
+      },
+    ]);
+
+    expect(findMissingOglBooks(map, legalMd, live).map((b) => b.slug)).toEqual([
+      "missing-notice-book",
+    ]);
+  });
+
+  it("includes all 16 auto-generated notices from live _book.yaml files", () => {
+    const legalMd = fs.readFileSync(
+      path.join(CONTENT_DIR, "__built-in__/articles/legal.md"),
+      "utf8",
+    );
+    const map = new Map<string, BookMeta>();
+    const liveSlugs = new Set<string>();
+    for (const slug of fs.readdirSync(CONTENT_DIR)) {
+      const yamlPath = path.join(CONTENT_DIR, slug, "_book.yaml");
+      if (!fs.existsSync(yamlPath)) continue;
+      const parsed = parseYaml(fs.readFileSync(yamlPath, "utf8")) ?? {};
+      map.set(slug, { slug, ...parsed });
+      if (bookHasMarkdown(path.join(CONTENT_DIR, slug))) {
+        liveSlugs.add(slug);
+      }
+    }
+
+    expect(findMissingOglBooks(map, legalMd, liveSlugs)).toEqual([]);
+    const groups = buildAutoOglGroups(map, legalMd, liveSlugs);
+    const totalAutoNotices = groups.reduce(
+      (sum, group) => sum + group.notices.length,
+      0,
+    );
+    expect(totalAutoNotices).toBe(16);
+  });
+});

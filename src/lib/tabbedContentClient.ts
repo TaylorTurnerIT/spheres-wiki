@@ -85,6 +85,55 @@ function updateMobileTocForTab(container: HTMLElement, slug: string): void {
   mobileToc.open = false;
 }
 
+function clearTabLoadError(targetPanel: HTMLElement): void {
+  targetPanel.querySelector(".tab-load-error")?.remove();
+}
+
+function renderTabLoadError(
+  targetPanel: HTMLElement,
+  signal: AbortSignal,
+  onRetry: () => void,
+): void {
+  clearTabLoadError(targetPanel);
+  const banner = document.createElement("div");
+  banner.className = "tab-load-error";
+  banner.setAttribute("role", "alert");
+  const msg = document.createElement("span");
+  msg.textContent = "Unable to load tab content.";
+  const retryBtn = document.createElement("button");
+  retryBtn.type = "button";
+  retryBtn.className = "btn";
+  retryBtn.dataset.tabRetry = "true";
+  retryBtn.textContent = "Retry";
+  retryBtn.addEventListener(
+    "click",
+    () => {
+      banner.remove();
+      onRetry();
+    },
+    { once: true, signal },
+  );
+  banner.append(msg, retryBtn);
+  targetPanel.appendChild(banner);
+}
+
+function syncMobileTocPreferenceVisibility(container: HTMLElement): void {
+  const mobileToc =
+    container.querySelector<HTMLDetailsElement>(".tabbed-mobile-toc");
+  if (!mobileToc) return;
+  mobileToc
+    .querySelectorAll<HTMLAnchorElement>('.sphere-mobile-toc-body a[href^="#"]')
+    .forEach((link) => {
+      const id = link.getAttribute("href")?.slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      const hidden = Boolean(
+        target?.closest<HTMLElement>("[data-pref-hidden='true']"),
+      );
+      link.hidden = hidden;
+    });
+}
+
 function updateSidebarForTab(
   container: HTMLElement,
   sidebar: HTMLElement | null,
@@ -121,6 +170,8 @@ function updateSidebarForTab(
   if (contentArea) {
     contentArea.classList.toggle("builder-active", isBuilder);
   }
+  applyDomPreferenceFilters();
+  syncMobileTocPreferenceVisibility(container);
 }
 
 function bindSphereFilters(container: HTMLElement, signal: AbortSignal): void {
@@ -145,22 +196,39 @@ function bindSphereFilters(container: HTMLElement, signal: AbortSignal): void {
     });
 }
 
+function resolveTargetTabForAnchor(
+  container: HTMLElement,
+  tabs: NodeListOf<HTMLButtonElement>,
+  targetId: string,
+): string | undefined {
+  if (!targetId) return undefined;
+  if (Array.from(tabs).some((tab) => tab.dataset.tab === targetId)) {
+    return targetId;
+  }
+  const deferredTab = Array.from(
+    container.querySelectorAll<HTMLElement>("[data-deferred-anchor-id]"),
+  ).find((anchor) => anchor.dataset.deferredAnchorId === targetId)?.dataset
+    .deferredAnchorTab;
+  if (deferredTab) return deferredTab;
+
+  const escapedId =
+    typeof CSS !== "undefined" && typeof CSS.escape === "function"
+      ? CSS.escape(targetId)
+      : targetId.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+  const targetEl = container.querySelector<HTMLElement>(`#${escapedId}`);
+  const owningPanel = targetEl?.closest<HTMLElement>(".tab-panel");
+  return owningPanel?.dataset.tabPanel;
+}
+
 function resolveInitialTabSlug(
   container: HTMLElement,
   tabs: NodeListOf<HTMLButtonElement>,
   hash: string,
 ): string | undefined {
-  if (hash && Array.from(tabs).some((tab) => tab.dataset.tab === hash)) {
-    return hash;
-  }
-  if (hash) {
-    const anchorTab = Array.from(
-      container.querySelectorAll<HTMLElement>("[data-deferred-anchor-id]"),
-    ).find((anchor) => anchor.dataset.deferredAnchorId === hash)?.dataset
-      .deferredAnchorTab;
-    if (anchorTab) return anchorTab;
-  }
-  return container.dataset.initialTab;
+  return (
+    resolveTargetTabForAnchor(container, tabs, hash) ??
+    container.dataset.initialTab
+  );
 }
 
 function applyTabSelection(
@@ -197,6 +265,51 @@ function syncLocationAfterTabSwitch(
   }
 }
 
+function readAnchorTarget(link: HTMLAnchorElement): string | undefined {
+  if (link.dataset.anchorId) return link.dataset.anchorId;
+  const href = link.getAttribute("href");
+  return href ? href.slice(1) : undefined;
+}
+
+function shouldInterceptTabAnchor(
+  container: HTMLElement,
+  explicitTab: string | undefined,
+  targetSlug: string,
+): boolean {
+  if (explicitTab) return true;
+  const activePanel = container.querySelector<HTMLElement>(".tab-panel.active");
+  if (activePanel?.dataset.tabPanel !== targetSlug) return true;
+  const targetPanel = container.querySelector<HTMLElement>(
+    `[data-tab-panel="${targetSlug}"]`,
+  );
+  if (!targetPanel) return false;
+  return Boolean(
+    targetPanel.querySelector(
+      "template[data-tab-content], template[data-tab-content-src]",
+    ),
+  );
+}
+
+function resolvePendingTabAnchorClick(
+  container: HTMLElement,
+  tabs: NodeListOf<HTMLButtonElement>,
+  event: Event,
+): { targetId: string; targetSlug: string } | undefined {
+  const link = (event.target as Element).closest?.(
+    'a[href^="#"]',
+  ) as HTMLAnchorElement | null;
+  if (!link) return undefined;
+  const targetId = readAnchorTarget(link);
+  if (!targetId) return undefined;
+  const explicitTab = link.dataset.anchorTab;
+  const targetSlug =
+    explicitTab ?? resolveTargetTabForAnchor(container, tabs, targetId);
+  if (!targetSlug) return undefined;
+  return shouldInterceptTabAnchor(container, explicitTab, targetSlug)
+    ? { targetId, targetSlug }
+    : undefined;
+}
+
 // fallow-ignore-next-line complexity
 function initTabsContainer(
   container: HTMLElement,
@@ -211,22 +324,28 @@ function initTabsContainer(
   let hash = window.location.hash.slice(1);
   let selectionSerial = 0;
 
-  async function switchTab(slug: string, updateHash = true): Promise<void> {
+  async function switchTab(slug: string, updateHash = true): Promise<boolean> {
     const currentSerial = ++selectionSerial;
     const targetPanel = container.querySelector<HTMLElement>(
       `[data-tab-panel="${slug}"]`,
     );
     if (targetPanel) {
+      clearTabLoadError(targetPanel);
       try {
         await hydrateTabContent(targetPanel);
       } catch (error) {
-        if (!signal.aborted) {
+        if (!signal.aborted && currentSerial === selectionSerial) {
           console.error(`Unable to load tab content for ${slug}`, error);
+          applyTabSelection(tabs, panels, slug);
+          updateSidebarForTab(container, sidebar, slug);
+          renderTabLoadError(targetPanel, signal, () => {
+            void switchTab(slug, false);
+          });
         }
-        return;
+        return false;
       }
     }
-    if (signal.aborted || currentSerial !== selectionSerial) return;
+    if (signal.aborted || currentSerial !== selectionSerial) return false;
 
     applyTabSelection(tabs, panels, slug);
     updateSidebarForTab(container, sidebar, slug);
@@ -236,7 +355,51 @@ function initTabsContainer(
       );
     }
     syncLocationAfterTabSwitch(slug, hash, updateHash);
+    return true;
   }
+
+  async function navigateToTabAnchor(
+    targetId: string,
+    explicitTab: string | undefined,
+    updateHash: boolean,
+  ): Promise<void> {
+    const targetSlug =
+      explicitTab ?? resolveTargetTabForAnchor(container, tabs, targetId);
+    if (!targetSlug) return;
+    hash = targetId;
+    const switched = await switchTab(targetSlug, false);
+    if (!switched || signal.aborted) return;
+    if (updateHash) {
+      const url = new URL(window.location.href);
+      url.hash = targetId;
+      window.history.replaceState(window.history.state, "", url);
+    }
+    document.getElementById(targetId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
+  container.addEventListener(
+    "click",
+    (event) => {
+      const pending = resolvePendingTabAnchorClick(container, tabs, event);
+      if (!pending) return;
+      event.preventDefault();
+      void navigateToTabAnchor(pending.targetId, pending.targetSlug, true);
+    },
+    { signal },
+  );
+
+  window.addEventListener(
+    "hashchange",
+    () => {
+      const nextHash = window.location.hash.slice(1);
+      if (!nextHash) return;
+      void navigateToTabAnchor(nextHash, undefined, false);
+    },
+    { signal },
+  );
 
   tabs.forEach((tab) => {
     tab.addEventListener(

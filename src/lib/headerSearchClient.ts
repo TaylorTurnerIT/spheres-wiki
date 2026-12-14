@@ -348,6 +348,19 @@ function renderBadges(item: HeaderSearchItem): string {
   return out;
 }
 
+export function renderSearchErrorPanel(query: string): string {
+  return `
+      <div class="search-panel-empty search-panel-error" role="status">Search index unavailable for "${escapeHtml(query)}". Press Enter to try full search.</div>
+      <div class="search-panel-footer" role="presentation" style="flex-wrap:wrap;gap:6px 12px">
+        <span class="search-panel-see-all-spacer"></span>
+        <div class="search-panel-hints" style="flex-wrap:wrap;gap:4px 10px">
+          <span class="search-panel-hint">↵ full search</span>
+          <span class="search-panel-hint">esc close</span>
+        </div>
+      </div>
+    `;
+}
+
 // fallow-ignore-next-line complexity
 export function renderResultsPanel(
   groups: Map<string, HeaderSearchItem[]>,
@@ -355,6 +368,7 @@ export function renderResultsPanel(
   query: string,
   totalResultsCount = 0,
   sphereIconTemplates: Record<string, string> = {},
+  optionIdPrefix = "qs",
 ): { html: string; totalRendered: number } {
   let totalRendered = 0;
   let html = "";
@@ -363,13 +377,15 @@ export function renderResultsPanel(
     const items = groups.get(cfg.key);
     if (!items || items.length === 0) continue;
 
-    html += `<div class="search-panel-group">`;
-    html += `<div class="search-panel-group-header">${escapeHtml(cfg.label)}</div>`;
-    html += `<div class="search-panel-group-items">`;
+    const headingId = `${optionIdPrefix}-group-${cfg.key}`;
+    html += `<div class="search-panel-group" role="group" aria-labelledby="${escapeHtml(headingId)}">`;
+    html += `<div class="search-panel-group-header" id="${escapeHtml(headingId)}" role="presentation">${escapeHtml(cfg.label)}</div>`;
+    html += `<div class="search-panel-group-items" role="presentation">`;
 
     for (const item of items) {
       const idx = totalRendered++;
       const isFirst = idx === 0;
+      const optionId = `${optionIdPrefix}-option-${idx}`;
       const subtitle = formatSubtitle(item);
       const iconHtml = renderItemIcon(item, classImageMap, sphereIconTemplates);
       const sysId = resolveSystemId(item.system, item.url);
@@ -377,7 +393,7 @@ export function renderResultsPanel(
       const badges = renderBadges(item);
 
       html += `
-        <a href="${escapeHtml(item.url)}" class="search-panel-item ${isFirst ? "is-selected" : ""}" role="option" data-idx="${idx}" aria-selected="${isFirst ? "true" : "false"}"${dataSys}>
+        <a id="${escapeHtml(optionId)}" href="${escapeHtml(item.url)}" class="search-panel-item ${isFirst ? "is-selected" : ""}" role="option" data-idx="${idx}" aria-selected="${isFirst ? "true" : "false"}"${dataSys}>
           ${iconHtml}
           <div class="search-panel-item-text">
             <span class="search-panel-item-title">${escapeHtml(item.title)}</span>
@@ -395,8 +411,8 @@ export function renderResultsPanel(
 
   if (totalRendered === 0) {
     html = `
-      <div class="search-panel-empty">No results found for "${escapeHtml(query)}"</div>
-      <div class="search-panel-footer" style="flex-wrap:wrap;gap:6px 12px">
+      <div class="search-panel-empty" role="status">No results found for "${escapeHtml(query)}"</div>
+      <div class="search-panel-footer" role="presentation" style="flex-wrap:wrap;gap:6px 12px">
         <span class="search-panel-see-all-spacer"></span>
         <div class="search-panel-hints" style="flex-wrap:wrap;gap:4px 10px">
           <span class="search-panel-hint">esc close</span>
@@ -409,11 +425,11 @@ export function renderResultsPanel(
 
   const seeAllLink =
     totalResultsCount > totalRendered
-      ? `<a href="${url(`search/?q=${encodeURIComponent(query)}`)}" class="search-panel-see-all">See all ${totalResultsCount} results →</a>`
+      ? `<a href="${url(`/search/?q=${encodeURIComponent(query)}`)}" class="search-panel-see-all">See all ${totalResultsCount} results →</a>`
       : `<span class="search-panel-see-all-spacer"></span>`;
 
   html += `
-    <div class="search-panel-footer" style="flex-wrap:wrap;gap:6px 12px">
+    <div class="search-panel-footer" role="presentation" style="flex-wrap:wrap;gap:6px 12px">
       ${seeAllLink}
       <div class="search-panel-hints" style="flex-wrap:wrap;gap:4px 10px">
         <span class="search-panel-hint">↑ ↓ navigate</span>

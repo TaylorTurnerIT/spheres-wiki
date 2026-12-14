@@ -54,12 +54,6 @@ This site writes small values to your browser's local and session storage to rem
       <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>
-      <td><code>beta-toast-dismissed</code></td>
-      <td>localStorage</td>
-      <td>Hides the beta notice after dismissal</td>
-      <td>Until browser data is cleared</td>
-    </tr>
-    <tr>
       <td><code>spheres-wiki-theme</code></td>
       <td>localStorage</td>
       <td>Remembers the selected color theme preference (any built-in preset or <code>custom</code>; removed when following the OS color-scheme default) so it persists across visits</td>
@@ -78,27 +72,15 @@ This site writes small values to your browser's local and session storage to rem
       <td>Current browser session only</td>
     </tr>
     <tr>
-      <td><code>*-animated</code></td>
-      <td>sessionStorage</td>
-      <td>Prevents toast slide-in animation replaying within a session</td>
-      <td>Current browser session only</td>
-    </tr>
-    <tr>
-      <td><code>spheres-wiki:casting-tradition-builder</code></td>
-      <td>localStorage</td>
-      <td>Autosaves the active Casting Tradition Builder state (selection ids, choices, name, CAM override, manual adjustments, export options) so work in progress is not lost when navigating away</td>
-      <td>Indefinite (cleared by Reset to Defaults, or via browser data clear). Written with 300ms debounce; only compact selection state is stored (no rendered HTML or source-entry catalog)</td>
-    </tr>
-    <tr>
       <td><code>spheres-wiki:saved-casting-traditions</code></td>
       <td>localStorage</td>
       <td>Stores named saved casting traditions created via the Save button in the Casting Tradition Builder. Each record includes a stable id, display name, updated timestamp, schema version, and compact selection state</td>
-      <td>Indefinite until deleted via the Builder's Delete button or browser data clear. Users can export saved traditions as a portable JSON backup via the Export Catalog button, and import them via the Import Catalog button. Reset to Defaults clears the active builder state but does not delete saved traditions</td>
+      <td>Indefinite until deleted via the Builder's Delete button or browser data clear. Users can export saved traditions as a portable JSON backup via the Export Catalog button, and import them via the Import Catalog button. Reset to Defaults clears the active builder state without deleting saved traditions</td>
     </tr>
   </tbody>
 </table>
 
-**Casting Tradition Builder data:** The two builder storage keys above contain only user-created tradition selections. They do not contain rendered HTML, personal information, or analytics data. The Reset to Defaults button in the Builder clears the active draft (<code>spheres-wiki:casting-tradition-builder</code>) without deleting saved traditions. The Delete button in the Builder removes a single saved tradition from <code>spheres-wiki:saved-casting-traditions</code> after confirmation. The Export Catalog button downloads all saved traditions as a portable JSON file; the Import Catalog button accepts a JSON backup and offers merge or replace behavior. When URL parameters are present (shareable links), the URL state takes precedence over stored drafts.
+**Casting Tradition Builder data:** Saved builder storage contains only user-created tradition selections (`spheres-wiki:saved-casting-traditions`). It does not contain rendered HTML, personal information, or analytics data. Active builder selections live in the page URL query string so links remain shareable without writing draft data to browser storage. The Reset to Defaults button in the Builder resets the active form state without deleting saved traditions. The Delete button in the Builder removes a single saved tradition from <code>spheres-wiki:saved-casting-traditions</code> after confirmation. The Export Catalog button downloads all saved traditions as a portable JSON file; the Import Catalog button accepts a JSON backup and offers merge or replace behavior.
 
 You can clear all stored values via your browser's developer tools (Application → Storage → Clear site data) or by clearing browser data for this site.
 
@@ -112,4 +94,4 @@ This site links to external services including GitHub, Discord, Google Docs, Dro
 
 ## Contact
 
-Questions or concerns about data handling: reach out via the [Contact](/contact/) page (Drop Dead Studios Discord, **@Chef**) or open an issue on [GitHub](https://github.com/TaylorTurnerIT/spheres-wiki/issues).
+Questions or concerns about data handling: email **admin@spheres.wiki** (see [Contact](/contact/) for reveal link), reach out on the Drop Dead Studios Discord (**@Chef**), or open an issue on [GitHub](https://github.com/TaylorTurnerIT/spheres-wiki/issues).

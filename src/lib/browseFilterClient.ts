@@ -60,6 +60,7 @@ interface BrowseEls {
   search: HTMLInputElement;
   sort: HTMLSelectElement;
   desc: HTMLInputElement | null;
+  descStatus: HTMLElement | null;
   system: HTMLSelectElement | null;
   category: HTMLSelectElement | null;
   tags: HTMLSelectElement | null;
@@ -67,6 +68,7 @@ interface BrowseEls {
   table: HTMLElement;
   empty: HTMLElement;
   emptyMsg: HTMLElement;
+  emptyPref: HTMLAnchorElement | null;
   reset: HTMLButtonElement;
   activeBar: HTMLElement | null;
   activeText: HTMLElement | null;
@@ -139,6 +141,7 @@ function collectEls(): BrowseEls | null {
     search: id<HTMLInputElement>("search"),
     sort: id<HTMLSelectElement>("sort"),
     desc: id<HTMLInputElement>("desc"),
+    descStatus: id<HTMLElement>("desc-status"),
     system: id<HTMLSelectElement>("system"),
     category: id<HTMLSelectElement>("category"),
     tags: id<HTMLSelectElement>("tags"),
@@ -146,6 +149,9 @@ function collectEls(): BrowseEls | null {
     table: id<HTMLElement>("table"),
     empty,
     emptyMsg: empty?.querySelector(".browse-empty-msg") as HTMLElement,
+    emptyPref:
+      empty?.querySelector<HTMLAnchorElement>(".browse-empty-pref-link") ??
+      null,
     reset: id<HTMLButtonElement>("reset"),
     activeBar: id<HTMLElement>("active-bar"),
     activeText: id<HTMLElement>("active-text"),
@@ -186,26 +192,38 @@ function currentState(els: BrowseEls): BrowseState {
 }
 
 /** Filter one letter group; returns visible and preference-eligible row counts. */
+function applyRowVisibility(
+  row: HTMLElement,
+  state: BrowseState,
+  descText: Record<string, string> | null,
+  prefs: ContentPreferences,
+): { allowed: boolean; visible: boolean } {
+  const data = readRowData(row);
+  const allowed =
+    !data.provenance ||
+    isEntryVisibleForPreferences(data.system, data.provenance, prefs);
+  const visible = allowed && rowMatches(data, state, descText);
+  row.hidden = !visible;
+  return { allowed, visible };
+}
+
 function applyGroup(
   group: HTMLElement,
   state: BrowseState,
   descText: Record<string, string> | null,
   prefs: ContentPreferences,
-): { visible: number; eligible: number } {
+): { visible: number; eligible: number; total: number } {
   let visible = 0;
   let eligible = 0;
+  let total = 0;
   group.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
-    const data = readRowData(row);
-    const allowed =
-      !data.provenance ||
-      isEntryVisibleForPreferences(data.system, data.provenance, prefs);
-    if (allowed) eligible += 1;
-    const ok = allowed && rowMatches(data, state, descText);
-    row.hidden = !ok;
-    if (ok) visible += 1;
+    total += 1;
+    const result = applyRowVisibility(row, state, descText, prefs);
+    if (result.allowed) eligible += 1;
+    if (result.visible) visible += 1;
   });
   group.hidden = visible === 0;
-  return { visible, eligible };
+  return { visible, eligible, total };
 }
 
 function formatCategoryHeading(label: string, noun: string): string {
@@ -292,6 +310,73 @@ function syncActiveBar(
   }
 }
 
+function ensureEmptyPrefLink(ctx: Ctx): HTMLAnchorElement {
+  if (!ctx.els.emptyPref) {
+    const link = document.createElement("a");
+    link.className = "browse-empty-pref-link btn";
+    link.href = url("/preferences/");
+    link.textContent = "Open Content Preferences";
+    link.hidden = true;
+    ctx.els.empty.appendChild(link);
+    ctx.els.emptyPref = link;
+  }
+  return ctx.els.emptyPref;
+}
+
+function setEmptyPrefHidden(ctx: Ctx, hidden: boolean): void {
+  if (ctx.els.emptyPref) ctx.els.emptyPref.hidden = hidden;
+}
+
+function resolveEmptyStateContent(
+  ctx: Ctx,
+  state: BrowseState,
+  eligible: number,
+  total: number,
+): { msg: string; showPref: boolean; hideReset: boolean } {
+  const noun = ctx.noun.toLowerCase();
+  const tailPending =
+    !ctx.tailLoaded && !ctx.tailFailed && Boolean(ctx.tailUrl);
+  if (tailPending) {
+    return {
+      msg: `Loading remaining ${noun}…`,
+      showPref: false,
+      hideReset: !hasActiveBrowseFilters(state),
+    };
+  }
+  if (total > 0 && eligible === 0) {
+    return {
+      msg: `All ${noun} are hidden by your Content Preferences.`,
+      showPref: true,
+      hideReset: !hasActiveBrowseFilters(state),
+    };
+  }
+  return {
+    msg: `No ${noun} match your search and filters.`,
+    showPref: false,
+    hideReset: false,
+  };
+}
+
+function syncEmptyState(
+  ctx: Ctx,
+  state: BrowseState,
+  visible: number,
+  eligible: number,
+  total: number,
+): void {
+  ctx.els.empty.hidden = visible !== 0;
+  if (visible !== 0) {
+    setEmptyPrefHidden(ctx, true);
+    ctx.els.reset.hidden = false;
+    return;
+  }
+  const next = resolveEmptyStateContent(ctx, state, eligible, total);
+  ctx.els.emptyMsg.textContent = next.msg;
+  if (next.showPref) ensureEmptyPrefLink(ctx).hidden = false;
+  else setEmptyPrefHidden(ctx, true);
+  ctx.els.reset.hidden = next.hideReset;
+}
+
 function apply(ctx: Ctx): void {
   if (ctx.destroyed) return;
   const state = currentState(ctx.els);
@@ -305,21 +390,19 @@ function apply(ctx: Ctx): void {
   }
   let visible = 0;
   let eligible = 0;
+  let total = 0;
   ctx.els.table
     .querySelectorAll<HTMLElement>(".browse-letter-group, .browse-flat-group")
     .forEach((g) => {
       const counts = applyGroup(g, state, ctx.descText.value, ctx.prefs);
       visible += counts.visible;
       eligible += counts.eligible;
+      total += counts.total;
     });
   updateHeading(ctx, state.category);
   syncActiveBar(ctx, state, visible, eligible);
   syncJumpStrip(ctx);
-  ctx.els.empty.hidden = visible !== 0;
-  ctx.els.emptyMsg.textContent =
-    !ctx.tailLoaded && !ctx.tailFailed && ctx.tailUrl
-      ? `Loading remaining ${ctx.noun.toLowerCase()}…`
-      : `No ${ctx.noun.toLowerCase()} match your search and filters.`;
+  syncEmptyState(ctx, state, visible, eligible, total);
   history.replaceState(history.state, "", queryFor(state));
 }
 
@@ -350,13 +433,14 @@ function ensureLetterGroup(
   ctx: Ctx,
   table: HTMLElement,
   letter: string,
+  initialHidden = isPriceSort(ctx.els.sort.value),
 ): HTMLElement {
   const existing = letterGroup(ctx, letter);
   if (existing) return existing;
   const group = createLetterGroup(letter);
-  // A price order shows only the flat group. Rows that arrive in a new letter
-  // group must not show below it before `applySort` moves them.
-  group.hidden = isPriceSort(ctx.els.sort.value);
+  // A price order shows only the flat group, and active filters may hide every
+  // row in a newly loaded letter group before `applySort`/`apply` finish.
+  group.hidden = initialHidden;
   const hash = letter !== "#" ? letterGroup(ctx, "#") : null;
   return hash ? table.insertBefore(group, hash) : table.appendChild(group);
 }
@@ -442,8 +526,19 @@ function shouldSkipDescLoad(ctx: Ctx): boolean {
   return !ctx.searchTextUrl || ctx.destroyed || Boolean(ctx.descText.value);
 }
 
+function setDescStatus(ctx: Ctx, message: string | null): void {
+  const el = ctx.els.descStatus;
+  if (!el) return;
+  el.textContent = message ?? "";
+  el.hidden = !message;
+}
+
 async function loadDescText(ctx: Ctx): Promise<void> {
-  if (shouldSkipDescLoad(ctx)) return;
+  if (shouldSkipDescLoad(ctx)) {
+    setDescStatus(ctx, null);
+    return;
+  }
+  setDescStatus(ctx, null);
   try {
     const descText = await fetchDescText(
       ctx.searchTextUrl,
@@ -451,8 +546,14 @@ async function loadDescText(ctx: Ctx): Promise<void> {
     );
     if (ctx.destroyed) return;
     ctx.descText.value = descText;
+    setDescStatus(ctx, null);
   } catch {
+    if (ctx.destroyed) return;
     // Keep descText null so toggling or retrying can fetch again.
+    setDescStatus(
+      ctx,
+      "Couldn't load descriptions. Uncheck and re-check to retry.",
+    );
   }
 }
 
@@ -520,6 +621,7 @@ function resetFilters(ctx: Ctx): void {
   clearDebounce(ctx);
   ctx.els.search.value = "";
   if (ctx.els.desc) ctx.els.desc.checked = false;
+  setDescStatus(ctx, null);
   clearSelections(ctx);
   const defaultSort = ctx.els.sort?.options[0]?.value ?? "asc";
   if (ctx.els.sort && ctx.els.sort.value !== defaultSort) {
@@ -598,7 +700,11 @@ function bindEvents(ctx: Ctx): void {
   ctx.els.sort.addEventListener("change", () => void changeSort(ctx));
   ctx.els.desc?.addEventListener("change", async () => {
     clearDebounce(ctx);
-    if (ctx.els.desc?.checked) await loadDescText(ctx);
+    if (ctx.els.desc?.checked) {
+      await loadDescText(ctx);
+    } else {
+      setDescStatus(ctx, null);
+    }
     apply(ctx);
   });
   ctx.els.reset.addEventListener("click", () => resetFilters(ctx));
@@ -863,6 +969,48 @@ function loadBrowseTail(ctx: Ctx): Promise<void> {
   return ctx.tailRequest;
 }
 
+function appendTailChunk(
+  ctx: Ctx,
+  table: HTMLElement,
+  columns: readonly BrowseColumn[],
+  labels: Record<string, string>,
+  tooltips: Record<string, TailTooltip>,
+  chunk: TailRow[],
+): void {
+  const byLetter = new Map<string, string[]>();
+  for (const row of chunk) {
+    const letter = letterOf(row.n);
+    let bucket = byLetter.get(letter);
+    if (!bucket) {
+      bucket = [];
+      byLetter.set(letter, bucket);
+    }
+    bucket.push(tailRowHtml(row, columns, labels, ctx.systemRoutes, tooltips));
+  }
+  const state = currentState(ctx.els);
+  const priceSorted = isPriceSort(ctx.els.sort.value);
+  for (const [letter, rows] of byLetter) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = rows.join("");
+    let hasVisible = false;
+    tpl.content.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
+      if (
+        applyRowVisibility(row, state, ctx.descText.value, ctx.prefs).visible
+      ) {
+        hasVisible = true;
+      }
+    });
+    const existing = letterGroup(ctx, letter);
+    const group =
+      existing ??
+      ensureLetterGroup(ctx, table, letter, priceSorted || !hasVisible);
+    group.appendChild(tpl.content);
+    if (existing && !priceSorted && hasVisible) {
+      existing.hidden = false;
+    }
+  }
+}
+
 /** Fetch and append the tail rows, chunked to keep main-thread tasks short.
     After appending, re-run the active filters over the full table. */
 // fallow-ignore-next-line complexity
@@ -889,34 +1037,13 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
     if (!table) return;
 
     const columns = parseColumns(ctx.els.table);
+    const labels = data.labels ?? {};
+    const tooltips = data.tooltips ?? {};
     const CHUNK = 300;
     for (let i = 0; i < data.tail.length; i += CHUNK) {
       if (ctx.destroyed) return;
       const chunk = data.tail.slice(i, i + CHUNK);
-      const byLetter = new Map<string, string[]>();
-      for (const row of chunk) {
-        const letter = letterOf(row.n);
-        let bucket = byLetter.get(letter);
-        if (!bucket) {
-          bucket = [];
-          byLetter.set(letter, bucket);
-        }
-        bucket.push(
-          tailRowHtml(
-            row,
-            columns,
-            data.labels ?? {},
-            ctx.systemRoutes,
-            data.tooltips ?? {},
-          ),
-        );
-      }
-      for (const [letter, rows] of byLetter) {
-        const group = ensureLetterGroup(ctx, table, letter);
-        const tpl = document.createElement("template");
-        tpl.innerHTML = rows.join("");
-        group.appendChild(tpl.content);
-      }
+      appendTailChunk(ctx, table, columns, labels, tooltips, chunk);
       await yieldToMain();
     }
     ctx.tailLoaded = true;

@@ -35,4 +35,10 @@ describe("Store top showcase", () => {
     expect(columnCounts.length).toBeGreaterThan(0);
     for (const count of columnCounts) expect(6 % count).toBe(0);
   });
+
+  it("uses cover preference for New Arrivals, groups publishers by tier, and hides 0-entry store placeholders", () => {
+    expect(store).toContain("{ preferCover: true }");
+    expect(store).toContain("groupPublishersByTier");
+    expect(store).toContain("activeBookSlugs");
+  });
 });

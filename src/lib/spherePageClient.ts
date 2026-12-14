@@ -15,6 +15,7 @@ import {
   readPreferences,
   type SphereCardView,
 } from "@/lib/contentPreferences";
+import { url } from "@/lib/url";
 
 export interface SphereFilterState {
   q: string;
@@ -726,6 +727,77 @@ function bindCollapseControls(
   }
 }
 
+function ensureSpherePrefsLink(emptyEl: HTMLElement): HTMLAnchorElement {
+  const existing = emptyEl.querySelector<HTMLAnchorElement>(
+    "#sphere-empty-prefs",
+  );
+  if (existing) return existing;
+  const link = document.createElement("a");
+  link.id = "sphere-empty-prefs";
+  link.className = "btn";
+  link.href = url("/preferences/");
+  link.textContent = "Open Content Preferences";
+  link.hidden = true;
+  emptyEl.appendChild(link);
+  return link;
+}
+
+function setEmptyCopy(
+  emptyEl: HTMLElement,
+  selector: ".sphere-empty-title" | ".sphere-empty-hint",
+  key: "defaultTitle" | "defaultHint",
+  override: string | null,
+): void {
+  const el = emptyEl.querySelector<HTMLElement>(selector);
+  if (!el) return;
+  if (override !== null) {
+    el.dataset[key] ??= el.textContent ?? "";
+    el.textContent = override;
+  } else if (el.dataset[key] !== undefined) {
+    el.textContent = el.dataset[key];
+  }
+}
+
+function syncEmptyPanel(
+  dom: SphereCatalogDom,
+  emptyEl: HTMLElement,
+  filtered: boolean,
+  matchedTotal: number,
+  eligibleTotal: number,
+): void {
+  const hasCards = dom.cards.length > 0;
+  emptyEl.hidden = !hasCards || matchedTotal > 0;
+
+  const hiddenByPrefs = hasCards && eligibleTotal === 0;
+  setEmptyCopy(
+    emptyEl,
+    ".sphere-empty-title",
+    "defaultTitle",
+    hiddenByPrefs
+      ? "All entries on this page are hidden by your Content Preferences."
+      : null,
+  );
+  setEmptyCopy(
+    emptyEl,
+    ".sphere-empty-hint",
+    "defaultHint",
+    hiddenByPrefs
+      ? "Adjust your publisher or edition filters to view them."
+      : null,
+  );
+  if (hiddenByPrefs) {
+    ensureSpherePrefsLink(emptyEl).hidden = false;
+  } else {
+    const prefsLink = emptyEl.querySelector<HTMLAnchorElement>(
+      "#sphere-empty-prefs",
+    );
+    if (prefsLink) prefsLink.hidden = true;
+  }
+  if (dom.emptyResetBtn) {
+    dom.emptyResetBtn.hidden = hiddenByPrefs && !filtered;
+  }
+}
+
 function syncStatusUi(
   dom: SphereCatalogDom,
   filtered: boolean,
@@ -739,7 +811,7 @@ function syncStatusUi(
       : "";
   }
   if (dom.emptyEl) {
-    dom.emptyEl.hidden = matchedTotal > 0 || eligibleTotal === 0;
+    syncEmptyPanel(dom, dom.emptyEl, filtered, matchedTotal, eligibleTotal);
   }
 }
 

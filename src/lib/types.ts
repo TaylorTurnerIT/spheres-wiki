@@ -11,6 +11,7 @@ export type BookMeta = {
   price?: string;
   buyUrl?: string;
   coverImage?: string;
+  oglNotice?: string;
   staged?: boolean;
   edition?: PowerEdition;
 };

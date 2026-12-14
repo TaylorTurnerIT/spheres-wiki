@@ -102,7 +102,7 @@ function renderSsrCard(entry: ManifestEntry): string {
     ? ` data-pref-system="${escapeHtml(entry.system)}" data-pref-provenance="${escapeHtml(entry.provenance)}"`
     : '';
 
-  return `<a href="${entry.url}" class="sp-result accent-card" role="option"${prefAttrs} style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
+  return `<a href="${entry.url}" class="sp-result accent-card"${prefAttrs} style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
     <div class="talent-header">
       <div class="talent-header-top">
         <span class="talent-name">${escapeHtml(title)}</span>
@@ -137,47 +137,42 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
         placeholder="Search spheres, classes, talents, feats…"
         autocomplete="off"
         aria-label="Search"
-        role="combobox"
-        aria-autocomplete="list"
-        aria-controls="sp-results"
-        aria-expanded="false"
-        aria-haspopup="listbox"
       />
     </div>
 
     <div class="search-page-filters" id="sp-filters">
       <div class="sp-filter-group" id="sp-system-group">
         <label for="sp-system-select" class="sp-filter-label eyebrow">System</label>
-        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-system-select-placeholder">
+        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-system-select-placeholder" aria-hidden="true">
           <div class="ts-control">
-            <input type="text" autocomplete="off" placeholder="Any system…" readonly />
+            <input type="text" autocomplete="off" placeholder="Any system…" readonly tabindex="-1" />
           </div>
         </div>
         <select id="sp-system-select" class="ts-hidden-select" autocomplete="off"></select>
       </div>
       <div class="sp-filter-group">
         <label for="sp-type-select" class="sp-filter-label eyebrow">Type</label>
-        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-type-select-placeholder">
+        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-type-select-placeholder" aria-hidden="true">
           <div class="ts-control">
-            <input type="text" autocomplete="off" placeholder="Any type…" readonly />
+            <input type="text" autocomplete="off" placeholder="Any type…" readonly tabindex="-1" />
           </div>
         </div>
         <select id="sp-type-select" class="ts-hidden-select" autocomplete="off"></select>
       </div>
       <div class="sp-filter-group" id="sp-sphere-group">
         <label for="sp-sphere-select" class="sp-filter-label eyebrow">Sphere</label>
-        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-sphere-select-placeholder">
+        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-sphere-select-placeholder" aria-hidden="true">
           <div class="ts-control">
-            <input type="text" autocomplete="off" placeholder="Any sphere…" readonly />
+            <input type="text" autocomplete="off" placeholder="Any sphere…" readonly tabindex="-1" />
           </div>
         </div>
         <select id="sp-sphere-select" class="ts-hidden-select" autocomplete="off"></select>
       </div>
       <div class="sp-filter-group" id="sp-tag-group">
         <label for="sp-tag-select" class="sp-filter-label eyebrow">Tag</label>
-        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-tag-select-placeholder">
+        <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-tag-select-placeholder" aria-hidden="true">
           <div class="ts-control">
-            <input type="text" autocomplete="off" placeholder="Any tag…" readonly />
+            <input type="text" autocomplete="off" placeholder="Any tag…" readonly tabindex="-1" />
           </div>
         </div>
         <select id="sp-tag-select" class="ts-hidden-select" autocomplete="off"></select>
@@ -192,12 +187,12 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
     ></div>
 
     <div class="sp-status-row">
-      <div id="sp-status" class="sp-status">{manifest.length} results</div>
+      <div id="sp-status" class="sp-status" role="status" aria-live="polite">{manifest.length} results</div>
       <div id="sp-active-bar" class="sp-active-bar" hidden>
         <button type="button" id="sp-active-reset" class="btn">Reset filters</button>
       </div>
     </div>
-    <div id="sp-results" class="sp-results" role="listbox" aria-label="Search results" aria-live="polite">
+    <div id="sp-results" class="sp-results" aria-label="Search results">
       <Fragment set:html={initialResultsHtml} />
     </div>
     <div class="sp-load-more-wrap">

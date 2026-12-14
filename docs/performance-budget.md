@@ -8,14 +8,31 @@ Lighthouse concerns.
 
 | Route class | Budget |
 | --- | ---: |
-| Search | 2,500 KiB |
-| Feat catalog | 3,000 KiB |
-| Magic item catalog | 781.25 KiB |
-| Tag catalog and tag pages | 6,500 KiB |
-| Casting-tradition builder | 1,500 KiB |
-| Article pages | 400 KiB |
-| Class pages and class subroutes | 650 KiB |
-| Sphere pages | 1,250 KiB |
+| Search | 390.6 KiB (`400,000` B) |
+| Feat catalog | 781.3 KiB (`800,000` B) |
+| Magic item catalog | 781.3 KiB (`800,000` B) |
+| Tag catalog and tag pages | 781.3 KiB (`800,000` B) |
+| Archetype catalog | 634.8 KiB (`650,000` B) |
+| Pages catalog | 585.9 KiB (`600,000` B) |
+| Prestige classes | 195.3 KiB (`200,000` B) |
+| Casting-tradition builder | 1,464.8 KiB (`1,500,000` B) |
+| Article pages | 390.6 KiB (`400,000` B) |
+| Class pages and class subroutes | 927.7 KiB (`950,000` B) |
+| Sphere pages | 1,220.7 KiB (`1,250,000` B) |
+
+Runtime JSON payload budgets enforced on `dist/`:
+
+| Endpoint | Budget |
+| --- | ---: |
+| `search/data.json` | 3,125.0 KiB (`3,200,000` B) |
+| `feats/data.json` | 1,171.9 KiB (`1,200,000` B) |
+| `feats/search-text.json` | 1,562.5 KiB (`1,600,000` B) |
+| `magic-items/data.json` | 878.9 KiB (`900,000` B) |
+| `magic-items/search-text.json` | 1,367.2 KiB (`1,400,000` B) |
+| `archetypes/data.json` | 293.0 KiB (`300,000` B) |
+| `archetypes/search-text.json` | 293.0 KiB (`300,000` B) |
+| `power/casting-traditions/builder-data.json` | 830.1 KiB (`850,000` B) |
+| `tags/*/data.json` | 2,929.7 KiB (`3,000,000` B) |
 
 Baseline measured from the 2026-08-28 production build:
 

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { findMissingOglBooks } from "@/lib/ogl";
+import type { BookMeta } from "@/lib/types";
 
 const REQUIRED_FIELDS = [
   "title",
@@ -152,6 +154,41 @@ describe("_book.yaml validation", () => {
     }
     if (violations.length > 0) {
       expect.fail(`Invalid edition in:\n  ${violations.join("\n  ")}`);
+    }
+  });
+
+  it("every live commercial book with entries has an OGL Section 15 notice in legal.md or _book.yaml oglNotice", () => {
+    const legalMd = fs.readFileSync(
+      path.join(contentDir, "__built-in__/articles/legal.md"),
+      "utf8",
+    );
+    const bookMetaMap = new Map<string, BookMeta>();
+    const liveSlugs = new Set<string>();
+    const hasMarkdown = (dir: string): boolean => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isDirectory()) {
+          if (hasMarkdown(path.join(dir, entry.name))) return true;
+        } else if (entry.name.endsWith(".md")) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    for (const book of sourceBooks) {
+      const data = loadBookYaml(book);
+      if (!data) continue;
+      bookMetaMap.set(book, { slug: book, ...data } as BookMeta);
+      if (hasMarkdown(path.join(contentDir, book))) {
+        liveSlugs.add(book);
+      }
+    }
+
+    const missing = findMissingOglBooks(bookMetaMap, legalMd, liveSlugs);
+    if (missing.length > 0) {
+      expect.fail(
+        `Live commercial books missing from OGL Section 15 (add oglNotice in _book.yaml or notice in legal.md):\n  ${missing.map((b) => `${b.slug} (${b.title})`).join("\n  ")}`,
+      );
     }
   });
 });

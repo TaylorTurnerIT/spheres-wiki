@@ -19,6 +19,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-14",
+    title: "Pre-Release Hardening: Automated OGL, Tiered Store & Original FCBs",
+    bannerText:
+      "Polished edition by default, tiered Store publishers, Original Power FCB tables, and search/builder accessibility updates",
+    summary:
+      "Automated Open Game License Section 15 notices across commercial books, added Official/Third-Party publisher grouping and missing-cover fallbacks on /store/, and ported all 12 Original Spheres of Power Favored Class Bonus tables. Fixed search type filters, Casting Tradition Builder state/focus handling, touch tooltip dismissal, print layout CSS, and social preview metadata.",
+    links: [
+      { label: "Store", href: "/store/" },
+      { label: "Legal & OGL", href: "/legal/" },
+      { label: "Search", href: "/search/" },
+      { label: "Casting Traditions", href: "/power/casting-traditions/" },
+    ],
+  },
+  {
     date: "2026-12-13",
     title: "v2 System Landing Pages, Theme-Adaptive Hero & Sphere Medallions",
     bannerText:

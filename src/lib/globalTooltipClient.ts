@@ -475,6 +475,49 @@ function shouldCloseOnScroll(
   return target instanceof Node && target.contains(activeWrapper);
 }
 
+function dismissPortalOnPointerDown(
+  state: TooltipState,
+  target: EventTarget | null,
+): void {
+  if (!state.activeWrapper) return;
+  if (
+    isNodeInside(state.tooltip, target) ||
+    isNodeInside(state.activeWrapper, target)
+  ) {
+    return;
+  }
+  state.isPointerOnTooltip = false;
+  if (state.hoveredWrapper === state.activeWrapper) {
+    state.hoveredWrapper = null;
+  }
+  if (state.focusedWrapper === state.activeWrapper) {
+    state.dismissedTriggers.add(state.activeWrapper);
+  }
+  closeTooltip(state);
+}
+
+function dismissStandaloneOnPointerDown(
+  state: TooltipState,
+  target: EventTarget | null,
+): void {
+  if (
+    state.hoveredStandaloneInfo?.isConnected &&
+    !isNodeInside(state.hoveredStandaloneInfo, target) &&
+    !state.hoveredStandaloneInfo.closest(".pref-segmented")
+  ) {
+    state.hoveredStandaloneInfo.dataset.tooltipDismissed = "true";
+    state.hoveredStandaloneInfo = null;
+  }
+  const activeInfo = findStandaloneInfo(document.activeElement);
+  if (
+    activeInfo &&
+    !isNodeInside(activeInfo, target) &&
+    !activeInfo.closest(".pref-segmented")
+  ) {
+    activeInfo.dataset.tooltipDismissed = "true";
+  }
+}
+
 function beforeSwap(state: TooltipState): void {
   closeTooltip(state);
   state.tooltip = null;
@@ -564,6 +607,15 @@ export function initGlobalTooltipRuntime(): TooltipRuntimeHandle {
       if (e.key !== "Escape") return;
       dismissPortalOnEscape(state);
       dismissStandaloneOnEscape(state);
+    },
+    { signal },
+  );
+
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      dismissPortalOnPointerDown(state, e.target);
+      dismissStandaloneOnPointerDown(state, e.target);
     },
     { signal },
   );

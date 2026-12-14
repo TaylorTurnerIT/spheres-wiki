@@ -272,4 +272,111 @@ describe("tabbedContentClient (#42)", () => {
       mobileToc.querySelector(".sphere-mobile-toc-body")?.childElementCount,
     ).toBe(0);
   });
+
+  it("renders a Retry banner inside the target panel when deferred tab fetch fails and retries cleanly", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        text: async () => "",
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        text: async () => "<div class='loaded-drawbacks'>Recovered</div>",
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    initializeTabbedContent();
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    await flush();
+
+    const drawbacksTab = document.querySelector<HTMLButtonElement>(
+      '[data-tab="drawbacks"]',
+    );
+    const drawbacksPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="drawbacks"]',
+    );
+    drawbacksTab?.click();
+    await flush();
+
+    expect(drawbacksPanel?.hidden).toBe(false);
+    const retryBtn =
+      drawbacksPanel?.querySelector<HTMLButtonElement>("[data-tab-retry]");
+    expect(retryBtn).not.toBeNull();
+    expect(
+      drawbacksPanel?.querySelector('[role="alert"]')?.textContent,
+    ).toContain("Unable to load tab content.");
+
+    retryBtn?.click();
+    await flush();
+
+    expect(drawbacksPanel?.querySelector('[role="alert"]')).toBeNull();
+    expect(
+      drawbacksPanel?.querySelector(".loaded-drawbacks")?.textContent,
+    ).toBe("Recovered");
+  });
+
+  it("switches and hydrates deferred tabs on intra-page anchor clicks and hashchange", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation((src: string) => {
+        if (src.includes("/tabs/drawbacks/")) {
+          return Promise.resolve({
+            ok: true,
+            text: async () =>
+              '<div data-tab-fragment><article id="drawback-anchor">Verbal</article></div>',
+          });
+        }
+        return Promise.resolve({
+          ok: true,
+          text: async () =>
+            '<div data-tab-fragment><article id="boon-anchor">Boon</article></div>',
+        });
+      }),
+    );
+
+    const rulesPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="rules"]',
+    );
+    rulesPanel?.insertAdjacentHTML(
+      "beforeend",
+      '<a id="jump-to-drawback" href="#drawback-anchor">Jump</a>',
+    );
+    const boonsPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="boons"]',
+    );
+    boonsPanel?.insertAdjacentHTML(
+      "afterbegin",
+      '<span data-deferred-anchor-id="boon-anchor" data-deferred-anchor-tab="boons" hidden></span>',
+    );
+
+    initializeTabbedContent();
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    await flush();
+
+    document.getElementById("jump-to-drawback")?.click();
+    await flush();
+
+    expect(
+      document
+        .querySelector<HTMLElement>('[data-tab="drawbacks"]')
+        ?.getAttribute("aria-selected"),
+    ).toBe("true");
+    expect(document.getElementById("drawback-anchor")?.textContent).toBe(
+      "Verbal",
+    );
+    expect(location.hash).toBe("#drawback-anchor");
+
+    window.location.hash = "#boon-anchor";
+    window.dispatchEvent(new Event("hashchange"));
+    await flush();
+
+    expect(
+      document
+        .querySelector<HTMLElement>('[data-tab="boons"]')
+        ?.getAttribute("aria-selected"),
+    ).toBe("true");
+    expect(document.getElementById("boon-anchor")?.textContent).toBe("Boon");
+  });
 });

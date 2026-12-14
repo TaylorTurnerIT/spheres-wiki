@@ -193,6 +193,99 @@ function validateTrace(trace, run) {
   validateCompositing(trace, run);
 }
 
+async function waitForSelectorCount(page, selector, minCount = 1) {
+  await page.waitForFunction(
+    (sel, min) => document.querySelectorAll(sel).length >= min,
+    { timeout: 15_000 },
+    selector,
+    minCount,
+  );
+}
+
+async function runRouteSmokeChecks(page) {
+  const checks = [];
+  const runtimeErrors = [];
+  const onPageError = (err) => runtimeErrors.push(`pageerror: ${err.message}`);
+  const onConsole = (msg) => {
+    if (msg.type() === "error") runtimeErrors.push(`console: ${msg.text()}`);
+  };
+  page.on("pageerror", onPageError);
+  page.on("console", onConsole);
+
+  try {
+    await page.goto(`${BASE_URL}/search/`, { waitUntil: "load" });
+    await page.waitForSelector("#sp-input", { timeout: 15_000 });
+    await page.type("#sp-input", "alteration");
+    await waitForSelectorCount(page, "#sp-results a", 1);
+    checks.push("/search/");
+
+    await page.goto(`${BASE_URL}/power/casting-traditions/#builder`, {
+      waitUntil: "load",
+    });
+    await page.waitForSelector("#tb-name", { timeout: 15_000 });
+    await waitForSelectorCount(
+      page,
+      '#tb-general-drawbacks input[type="checkbox"]',
+      1,
+    );
+    const loadErrorCount = await page.$$eval(
+      ".builder-load-error",
+      (els) => els.length,
+    );
+    assert(loadErrorCount === 0, "Builder reported .builder-load-error");
+    checks.push("/power/casting-traditions/#builder");
+
+    await page.goto(`${BASE_URL}/power/dark/`, { waitUntil: "load" });
+    await page.waitForSelector(
+      '.article-edition-switcher a[href*="dark-usop"]',
+      {
+        timeout: 15_000,
+      },
+    );
+    await page.click('.article-edition-switcher a[href*="dark-usop"]');
+    await page.waitForFunction(
+      (suffix) => location.pathname.endsWith(suffix),
+      { timeout: 15_000 },
+      "/power/dark-usop/",
+    );
+    checks.push("/power/dark/ -> /power/dark-usop/");
+
+    await page.goto(`${BASE_URL}/magic-items/`, { waitUntil: "load" });
+    await waitForSelectorCount(page, "#magic-items-table .browse-row", 1);
+    checks.push("/magic-items/");
+
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    await page.goto(`${BASE_URL}/power/`, { waitUntil: "load" });
+    await page.waitForSelector("#sidebar-toggle", { timeout: 15_000 });
+    await page.click("#sidebar-toggle");
+    await page.waitForSelector('#sidebar-toggle[aria-expanded="true"]', {
+      timeout: 10_000,
+    });
+    await page.keyboard.press("Escape");
+    await page.waitForSelector('#sidebar-toggle[aria-expanded="false"]', {
+      timeout: 10_000,
+    });
+    checks.push("/power/ (mobile sidebar)");
+
+    await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
+    await page.goto(`${BASE_URL}/404.html`, { waitUntil: "load" });
+    const hasHeading = await page.evaluate(
+      () => (document.querySelector("h1")?.textContent?.trim().length ?? 0) > 0,
+    );
+    assert(hasHeading, "404 page missing h1 heading");
+    checks.push("/404.html");
+
+    assert(
+      runtimeErrors.length === 0,
+      `Route smoke errors: ${runtimeErrors.join("; ")}`,
+    );
+  } finally {
+    page.off("pageerror", onPageError);
+    page.off("console", onConsole);
+  }
+  return checks;
+}
+
 async function run() {
   await mkdir(ARTIFACT_DIR, { recursive: true });
   const report = {
@@ -378,6 +471,7 @@ async function run() {
         await stopCapture();
       }
     }
+    report.routeChecks = await runRouteSmokeChecks(page);
     report.status = "passed";
   } catch (error) {
     report.status = "failed";

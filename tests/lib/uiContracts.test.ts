@@ -740,3 +740,66 @@ describe("unified tooltip contract", () => {
     expect(css).toMatch(/#global-tag-tooltip\.is-visible\s*\{/);
   });
 });
+
+describe("collapsible EntryCard accessibility contract", () => {
+  it("keeps interactive links out of <HeaderTag> when collapsible", () => {
+    const entryCard = readSrc("src/components/EntryCard.astro");
+    expect(entryCard).toContain(
+      "const showTitleLink = Boolean(href) && !collapsible;",
+    );
+    expect(entryCard).toContain(
+      "const showInlineAnchor = Boolean(anchorCopyId) && !collapsible;",
+    );
+    expect(entryCard).toContain("asSpan={collapsible}");
+    expect(entryCard).toContain("<EntryCardShell");
+    const headerMatch = entryCard.match(
+      /<HeaderTag[^>]*>([\s\S]*?)<\/HeaderTag>/,
+    );
+    expect(headerMatch?.[1]).toBeTruthy();
+    expect(headerMatch?.[1]).not.toContain("entry-header-detail-link");
+  });
+});
+
+describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () => {
+  it("emits og:image, twitter summary_large_image, apple-touch-icon, and Spheres Wiki fallback title", () => {
+    const base = readSrc("src/layouts/Base.astro");
+    expect(base).toContain('title = "Spheres Wiki"');
+    expect(base).toContain('property="og:image"');
+    expect(base).toContain('property="og:image:width" content="1200"');
+    expect(base).toContain('property="og:image:height" content="630"');
+    expect(base).toContain('name="twitter:card" content="summary_large_image"');
+    expect(base).toContain('name="twitter:image"');
+    expect(base).toContain('rel="apple-touch-icon"');
+  });
+
+  it("provides unique descriptions on class routes and Prestige Classes nav link on /pages/", () => {
+    const cls = readSrc("src/pages/[system]/classes/[class].astro");
+    const pages = readSrc("src/pages/pages/index.astro");
+    expect(cls).toContain("description={classDescription}");
+    expect(pages).toContain('href: "/prestige-classes/"');
+    expect(pages).toMatch(/<nav[^>]+class="pages-other-indexes"/);
+  });
+
+  it("sets accessible tablist/button/breadcrumb semantics", () => {
+    const tabs = readSrc("src/components/TabbedContent.astro");
+    const crumb = readSrc("src/components/Breadcrumb.astro");
+    expect(tabs).toContain('role="tablist" aria-label={tabListLabel}');
+    expect(tabs).toContain('type="button"');
+    expect(crumb).toContain('aria-current={isLast ? "page" : undefined}');
+    expect(crumb).toContain('aria-hidden="true"');
+  });
+
+  it("isolates view-transition canvas background and keeps extended @media print at end of global.css", () => {
+    const css = readSrc("src/styles/global.css");
+    expect(css).toContain(
+      "html,\n::view-transition {\n  background-color: var(--clr-bg);",
+    );
+    const lastPrint = css.lastIndexOf("@media print {");
+    const lastMobile = css.lastIndexOf("@media (max-width: 360px)");
+    expect(lastPrint).toBeGreaterThan(lastMobile);
+    expect(css.slice(lastPrint)).toContain(
+      ".entry-card--collapsible > .entry-card-body",
+    );
+    expect(css.slice(lastPrint)).toContain("break-inside: avoid;");
+  });
+});

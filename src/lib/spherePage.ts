@@ -41,12 +41,14 @@ export interface DualSphereEntryLink {
   id: string;
   name: string;
   href: string;
+  provenance?: string;
 }
 
 export interface DualSphereGroup {
   id: string;
   name: string;
   icon: string;
+  provenance?: string;
   entries: DualSphereEntryLink[];
 }
 
@@ -255,6 +257,81 @@ function collectPartnerIds(
   );
 }
 
+function dualEntryProvenance(
+  entry: {
+    sourceBook: string;
+    edition?: PowerEdition;
+    system: string;
+  },
+  bookMetaMap: Map<string, BookMeta> | undefined,
+  supersededByPolished: boolean,
+): string | undefined {
+  if (!bookMetaMap && !entry.edition && !supersededByPolished) {
+    return undefined;
+  }
+  const prov = compactProvenance(
+    classifyEntryProvenance(
+      bookMetaMap?.get(entry.sourceBook),
+      entry.edition,
+      entry.system,
+      { supersededByPolished },
+    ),
+  );
+  return prov || undefined;
+}
+
+function compatibleSystemSpheres(
+  sphereMap: Map<string, SphereEntry>,
+  system: string,
+  currentEdition: PowerEdition | undefined,
+  bookMetaMap?: Map<string, BookMeta>,
+): Map<string, SphereEntry> {
+  const systemSpheres = new Map<string, SphereEntry>();
+  for (const s of sphereMap.values()) {
+    if (s.system !== system) continue;
+    const edition = entryPowerEdition(s, bookMetaMap);
+    if (!isCompatiblePowerEdition(edition, currentEdition)) continue;
+    systemSpheres.set(s.id, s);
+  }
+  return systemSpheres;
+}
+
+type SupersededDualSets = {
+  sphereIds?: ReadonlySet<string>;
+  talentKeys?: ReadonlySet<string>;
+  featKeys?: ReadonlySet<string>;
+};
+
+function dualEntrySuperseded(
+  entry: TalentEntry | FeatEntry,
+  superseded?: SupersededDualSets,
+): boolean {
+  const keys =
+    entry.type === "feat" ? superseded?.featKeys : superseded?.talentKeys;
+  return Boolean(keys?.has(supersededEntryKey(entry)));
+}
+
+function addDualEntryLinks(
+  grouped: Map<string, Map<string, DualSphereEntryLink>>,
+  partnerIds: string[],
+  entry: TalentEntry | FeatEntry,
+  provenance: string | undefined,
+): void {
+  for (const partnerId of partnerIds) {
+    const links =
+      grouped.get(partnerId) ?? new Map<string, DualSphereEntryLink>();
+    if (!links.has(entry.id)) {
+      links.set(entry.id, {
+        id: entry.id,
+        name: entry.name,
+        href: `#${entry.id}`,
+        ...(provenance ? { provenance } : {}),
+      });
+    }
+    grouped.set(partnerId, links);
+  }
+}
+
 /** Collect partner spheres and their linked dual-sphere entries on this sphere. */
 export function collectDualSpheres(
   talents: TalentEntry[],
@@ -262,23 +339,17 @@ export function collectDualSpheres(
   sphereMap: Map<string, SphereEntry>,
   currentSphere: SphereEntry,
   bookMetaMap?: Map<string, BookMeta>,
+  superseded?: SupersededDualSets,
 ): DualSphereGroup[] {
   const currentEdition = entryPowerEdition(currentSphere, bookMetaMap);
-  const systemSpheres = new Map<string, SphereEntry>();
-  for (const s of sphereMap.values()) {
-    if (s.system !== currentSphere.system) continue;
-    if (
-      !isCompatiblePowerEdition(
-        entryPowerEdition(s, bookMetaMap),
-        currentEdition,
-      )
-    ) {
-      continue;
-    }
-    systemSpheres.set(s.id, s);
-  }
-
+  const systemSpheres = compatibleSystemSpheres(
+    sphereMap,
+    currentSphere.system,
+    currentEdition,
+    bookMetaMap,
+  );
   const grouped = new Map<string, Map<string, DualSphereEntryLink>>();
+
   for (const entry of [...talents, ...feats]) {
     if (
       !isCompatiblePowerEdition(
@@ -288,33 +359,30 @@ export function collectDualSpheres(
     ) {
       continue;
     }
-    for (const partnerId of collectPartnerIds(
+    const provenance = dualEntryProvenance(
       entry,
-      currentSphere.id,
-      systemSpheres,
-    )) {
-      const links =
-        grouped.get(partnerId) ?? new Map<string, DualSphereEntryLink>();
-      if (!links.has(entry.id)) {
-        links.set(entry.id, {
-          id: entry.id,
-          name: entry.name,
-          href: `#${entry.id}`,
-        });
-      }
-      grouped.set(partnerId, links);
-    }
+      bookMetaMap,
+      dualEntrySuperseded(entry, superseded),
+    );
+    const partners = collectPartnerIds(entry, currentSphere.id, systemSpheres);
+    addDualEntryLinks(grouped, partners, entry, provenance);
   }
 
   return [...grouped.entries()]
     .flatMap(([id, links]) => {
       const partner = systemSpheres.get(id);
       if (!partner) return [];
+      const provenance = dualEntryProvenance(
+        partner,
+        bookMetaMap,
+        Boolean(superseded?.sphereIds?.has(partner.id)),
+      );
       return [
         {
           id,
           name: partner.name,
           icon: partner.icon,
+          ...(provenance ? { provenance } : {}),
           entries: [...links.values()].sort((a, b) =>
             a.name.localeCompare(b.name),
           ),

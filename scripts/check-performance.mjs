@@ -31,6 +31,21 @@ const budgets = [
     matches: (file) => file.startsWith("tags/"),
   },
   {
+    label: "archetype catalog",
+    max: 650_000,
+    matches: (file) => file === "archetypes/index.html",
+  },
+  {
+    label: "pages catalog",
+    max: 600_000,
+    matches: (file) => file === "pages/index.html",
+  },
+  {
+    label: "prestige classes",
+    max: 200_000,
+    matches: (file) => file === "prestige-classes/index.html",
+  },
+  {
     label: "casting builder",
     max: 1_500_000,
     matches: (file) => file === "power/casting-traditions/index.html",
@@ -66,17 +81,84 @@ const budgets = [
   },
 ];
 
-function collectHtmlFiles(dir, relative = "") {
+const jsonBudgets = [
+  {
+    label: "search data JSON",
+    max: 3_200_000,
+    matches: (file) => file === "search/data.json",
+  },
+  {
+    label: "feats tail JSON",
+    max: 1_200_000,
+    matches: (file) => file === "feats/data.json",
+  },
+  {
+    label: "feats description JSON",
+    max: 1_600_000,
+    matches: (file) => file === "feats/search-text.json",
+  },
+  {
+    label: "magic-items tail JSON",
+    max: 900_000,
+    matches: (file) => file === "magic-items/data.json",
+  },
+  {
+    label: "magic-items description JSON",
+    max: 1_400_000,
+    matches: (file) => file === "magic-items/search-text.json",
+  },
+  {
+    label: "archetypes tail JSON",
+    max: 300_000,
+    matches: (file) => file === "archetypes/data.json",
+  },
+  {
+    label: "archetypes description JSON",
+    max: 300_000,
+    matches: (file) => file === "archetypes/search-text.json",
+  },
+  {
+    label: "casting builder JSON",
+    max: 850_000,
+    matches: (file) => file === "power/casting-traditions/builder-data.json",
+  },
+  {
+    label: "tag tail JSON",
+    max: 3_000_000,
+    matches: (file) => /^tags\/[^/]+\/data\.json$/.test(file),
+  },
+];
+
+function collectFilesByExtension(dir, ext, relative = "") {
   const files = [];
   for (const entry of fs.readdirSync(path.join(dir, relative), {
     withFileTypes: true,
   })) {
     const child = path.join(relative, entry.name);
-    if (entry.isDirectory()) files.push(...collectHtmlFiles(dir, child));
-    else if (entry.name.endsWith(".html"))
+    if (entry.isDirectory()) {
+      files.push(...collectFilesByExtension(dir, ext, child));
+    } else if (entry.name.endsWith(ext)) {
       files.push(child.replaceAll(path.sep, "/"));
+    }
   }
   return files;
+}
+
+function checkFileBudgets(allFiles, budgetList, failures) {
+  let checked = 0;
+  for (const budget of budgetList) {
+    for (const file of allFiles.filter(budget.matches)) {
+      checked += 1;
+      const bytes = fs.statSync(path.join(distDir, file)).size;
+      console.log(
+        `${budget.label}: ${(bytes / 1024).toFixed(1)} KiB / ${(budget.max / 1024).toFixed(1)} KiB — ${file}`,
+      );
+      if (bytes > budget.max) {
+        failures.push(`${file} is ${bytes} bytes; budget is ${budget.max}`);
+      }
+    }
+  }
+  return checked;
 }
 
 if (!fs.existsSync(distDir)) {
@@ -85,22 +167,14 @@ if (!fs.existsSync(distDir)) {
   );
 }
 
-const files = collectHtmlFiles(distDir);
+const files = collectFilesByExtension(distDir, ".html");
+const jsonFiles = collectFilesByExtension(distDir, ".json");
 const failures = [];
-let checked = 0;
-for (const budget of budgets) {
-  for (const file of files.filter(budget.matches)) {
-    checked += 1;
-    const bytes = fs.statSync(path.join(distDir, file)).size;
-    console.log(
-      `${budget.label}: ${(bytes / 1024).toFixed(1)} KiB / ${(budget.max / 1024).toFixed(1)} KiB — ${file}`,
-    );
-    if (bytes > budget.max)
-      failures.push(`${file} is ${bytes} bytes; budget is ${budget.max}`);
-  }
-}
+const checkedHtml = checkFileBudgets(files, budgets, failures);
+const checkedJson = checkFileBudgets(jsonFiles, jsonBudgets, failures);
 
-if (checked === 0) throw new Error("No budgeted HTML routes were found");
+if (checkedHtml === 0) throw new Error("No budgeted HTML routes were found");
+if (checkedJson === 0) throw new Error("No budgeted JSON payloads were found");
 const imageRoutes = new Set([
   "index.html",
   ...[...PLAYER_SYSTEMS].map((system) => `${system}/index.html`),
@@ -130,4 +204,6 @@ for (const file of imageRoutes) {
 if (failures.length > 0) {
   throw new Error(`Performance budgets exceeded:\n${failures.join("\n")}`);
 }
-console.log(`Performance budgets passed across ${checked} HTML routes.`);
+console.log(
+  `Performance budgets passed across ${checkedHtml} HTML routes and ${checkedJson} JSON payloads.`,
+);

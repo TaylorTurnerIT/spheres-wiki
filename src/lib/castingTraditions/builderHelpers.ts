@@ -6,6 +6,7 @@ import {
 } from "../contentPreferences";
 import { canonicalSphereId } from "../entryIdentity";
 import type {
+  AbilityScore,
   BookMeta,
   BoonEntry,
   DrawbackEntry,
@@ -84,6 +85,123 @@ export type SelectedIds = {
   sphereDrawbacks: string[];
   boons: string[];
 };
+
+export type SavedTraditionRecord = {
+  id: string;
+  name: string;
+  v: number;
+  ts: number;
+  traditionId?: string;
+  choices?: Record<string, string[]>;
+  drawbacks: string[];
+  sphereDrawbacks: string[];
+  boons: string[];
+  cam?: AbilityScore;
+  camOverride: boolean;
+  manualGDV: number;
+  manualBoonSlots: number;
+};
+
+const VALID_CAMS = new Set<AbilityScore>([
+  "str",
+  "dex",
+  "con",
+  "int",
+  "wis",
+  "cha",
+]);
+
+export function parseValidCam(raw: unknown): AbilityScore | undefined {
+  if (typeof raw !== "string") return undefined;
+  const normalized = raw.trim().toLowerCase() as AbilityScore;
+  return VALID_CAMS.has(normalized) ? normalized : undefined;
+}
+
+function toStringArray(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+}
+
+function toNonNegativeInt(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.max(0, Math.trunc(value))
+    : 0;
+}
+
+function sanitizeChoices(value: unknown): Record<string, string[]> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return undefined;
+  }
+  const cleaned: Record<string, string[]> = {};
+  for (const [key, rawOptions] of Object.entries(
+    value as Record<string, unknown>,
+  )) {
+    const cleanKey = key.trim();
+    if (!cleanKey) continue;
+    const opts = toStringArray(rawOptions);
+    if (opts.length > 0) cleaned[cleanKey] = opts;
+  }
+  return Object.keys(cleaned).length > 0 ? cleaned : undefined;
+}
+
+function resolveSavedTraditionId(
+  rawTraditionId: unknown,
+  store?: BuilderStore,
+): string | undefined {
+  if (typeof rawTraditionId !== "string") return undefined;
+  const trimmed = rawTraditionId.trim().slice(0, 128);
+  if (!trimmed) return undefined;
+  if (store && !store.traditions.some((t) => t.id === trimmed)) {
+    return undefined;
+  }
+  return trimmed;
+}
+
+function finiteNumberOr(value: unknown, fallback: number): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function sanitizeSavedName(raw: unknown): string {
+  if (typeof raw !== "string") return "Unnamed Tradition";
+  const trimmed = raw.trim();
+  return trimmed ? trimmed.slice(0, 200) : "Unnamed Tradition";
+}
+
+export function sanitizeSavedTraditionRecord(
+  raw: unknown,
+  store?: BuilderStore,
+): SavedTraditionRecord | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const rec = raw as Record<string, unknown>;
+  if (typeof rec.id !== "string" || !rec.id.trim()) return null;
+
+  const rawIds: SelectedIds = {
+    drawbacks: toStringArray(rec.drawbacks),
+    sphereDrawbacks: toStringArray(rec.sphereDrawbacks),
+    boons: toStringArray(rec.boons),
+  };
+  const selected = store ? pruneSelectionForStore(rawIds, store) : rawIds;
+  const cam = parseValidCam(rec.cam);
+  const traditionId = resolveSavedTraditionId(rec.traditionId, store);
+  const choices = sanitizeChoices(rec.choices);
+
+  return {
+    id: rec.id.trim().slice(0, 128),
+    name: sanitizeSavedName(rec.name),
+    v: finiteNumberOr(rec.v, 1),
+    ts: finiteNumberOr(rec.ts, Date.now()),
+    ...(traditionId ? { traditionId } : {}),
+    ...(choices ? { choices } : {}),
+    drawbacks: selected.drawbacks,
+    sphereDrawbacks: selected.sphereDrawbacks,
+    boons: selected.boons,
+    ...(cam ? { cam } : {}),
+    camOverride: rec.camOverride === true,
+    manualGDV: toNonNegativeInt(rec.manualGDV),
+    manualBoonSlots: toNonNegativeInt(rec.manualBoonSlots),
+  };
+}
 
 // ── Serialization ───────────────────────────────────────────────────────────
 
@@ -559,6 +677,15 @@ export function canSelectEntry(
 
 // ── Safe-fix eligibility ────────────────────────────────────────────────────
 
+export function addDrawbackIdToSelection(
+  ids: SelectedIds,
+  drawback: Pick<ClientDrawback, "id" | "drawbackKind">,
+): void {
+  const bucket =
+    drawback.drawbackKind === "general" ? ids.drawbacks : ids.sphereDrawbacks;
+  if (!bucket.includes(drawback.id)) bucket.push(drawback.id);
+}
+
 function addMissingIdsToHypothetical(
   missingIds: string[],
   store: BuilderStore,
@@ -571,9 +698,9 @@ function addMissingIdsToHypothetical(
   };
 
   for (const missingId of missingIds) {
-    const isDrawback = store.drawbacks.some((d) => d.id === missingId);
-    if (isDrawback && !result.drawbacks.includes(missingId)) {
-      result.drawbacks.push(missingId);
+    const drawback = store.drawbacks.find((d) => d.id === missingId);
+    if (drawback) {
+      addDrawbackIdToSelection(result, drawback);
       continue;
     }
     const isBoon = store.boons.some((b) => b.id === missingId);
@@ -590,6 +717,7 @@ function addMissingIdsToHypothetical(
     const state = buildTraditionState(
       {
         drawbacks: result.drawbacks.map((id) => ({ id })),
+        sphereDrawbacks: result.sphereDrawbacks.map((id) => ({ id })),
         boons: result.boons.map((id) => ({ id })),
       },
       data,

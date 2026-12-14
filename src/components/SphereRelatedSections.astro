@@ -97,7 +97,11 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
             </p>
             <div class="dual-sphere-grid">
               {dualSpheres.map((partner) => (
-                <div class="dual-sphere-card">
+                <div
+                  class="dual-sphere-card"
+                  data-pref-system={partner.provenance ? system : undefined}
+                  data-pref-provenance={partner.provenance}
+                >
                   <a href={url(`/${system}/${partner.id}/`)} class="dual-sphere-head">
                     <SphereIcon icon={partner.icon} system={system} class="dual-sphere-icon" />
                     <span class="dual-sphere-name">{partner.name}</span>
@@ -105,7 +109,10 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
                   </a>
                   <ul class="dual-sphere-entries">
                     {partner.entries.map((entry) => (
-                      <li>
+                      <li
+                        data-pref-system={entry.provenance ? system : undefined}
+                        data-pref-provenance={entry.provenance}
+                      >
                         <a href={entry.href}>{entry.name}</a>
                       </li>
                     ))}

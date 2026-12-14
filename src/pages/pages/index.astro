@@ -21,6 +21,7 @@ const topicOptions = pagesTopicOptions(allRows);
 
 const otherIndexes = [
   { label: "Archetypes", href: "/archetypes/" },
+  { label: "Prestige Classes", href: "/prestige-classes/" },
   { label: "Feats", href: "/feats/" },
   { label: "Magic Items", href: "/magic-items/" },
   { label: "Tags", href: "/tags/" },
@@ -47,14 +48,14 @@ const description =
     tagOptions={[]}
     hashMode="pages"
   >
-    <div slot="intro" class="pages-other-indexes" aria-label="Other indexes">
+    <nav slot="intro" class="pages-other-indexes" aria-label="Other indexes">
       <span class="eyebrow">Other Indexes</span>
       <div class="pages-other-links">
         {otherIndexes.map((item) => (
           <a href={url(item.href)} class="btn" data-astro-prefetch="hover">{item.label}</a>
         ))}
       </div>
-    </div>
+    </nav>
   </BrowseControls>
 
   <BrowseTable

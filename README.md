@@ -12,7 +12,7 @@
 
 [![Live site](https://img.shields.io/badge/live_site-open_the_wiki-990000?style=for-the-badge&logo=github&logoColor=white)](https://taylorturnerit.github.io/spheres-wiki/)
 [![Build and Deploy](https://img.shields.io/github/actions/workflow/status/TaylorTurnerIT/spheres-wiki/deploy.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build%20%26%20deploy)](https://github.com/TaylorTurnerIT/spheres-wiki/actions/workflows/deploy.yml)
-[![Status: beta](https://img.shields.io/badge/status-beta-9e8755?style=for-the-badge)](https://github.com/TaylorTurnerIT/spheres-wiki/issues)
+[![Status: pre-release](https://img.shields.io/badge/status-pre--release-174b93?style=for-the-badge)](https://github.com/TaylorTurnerIT/spheres-wiki/issues)
 
 [![Astro 7](https://img.shields.io/badge/Astro-7.x-174B93?style=flat-square&logo=astro&logoColor=white&labelColor=1c1c1c)](https://astro.build/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-174B93?style=flat-square&logo=typescript&logoColor=white&labelColor=1c1c1c)](https://www.typescriptlang.org/)

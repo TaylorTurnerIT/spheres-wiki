@@ -35,13 +35,14 @@ describe("entry database edition fallback with Polished", () => {
     );
   });
 
-  it("picks Ultimate over Polished for an editionless caller", () => {
+  it("picks Polished over Ultimate for an editionless caller", () => {
     const bucket = bucketOf(
       ["polished", "polished"],
       ["ultimate", "ultimate"],
       ["original", "original"],
     );
-    expect(pickFromBucket(bucket)).toBe("ultimate");
+    expect(pickFromBucket(bucket)).toBe("polished");
+    expect(getEntryUrl("sphere", "dark", "/", "power")).toBe("/power/dark/");
   });
 
   it("picks a shared entry over Ultimate for an editionless caller", () => {
@@ -95,5 +96,12 @@ describe("explicit archetype links resolve from real content", () => {
     expect(getEntryUrl("archetype", "darkthrone", "/", "might")).toBe(
       "/might/classes/sentinel/darkthrone/",
     );
+  });
+
+  it("ignores staged systems so other-options never shadows live articles", () => {
+    expect(getEntryUrl("article", "about-skill-challenges", "/")).toBe(
+      "/guile/articles/about-skill-challenges/",
+    );
+    expect(getEntryUrl("article", "legendary-kineticist", "/")).toBeNull();
   });
 });

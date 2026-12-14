@@ -30,7 +30,7 @@ interface Props {
 }
 
 const {
-  title = "Spheres of Power Wiki",
+  title = "Spheres Wiki",
   description = "Fast, searchable reference wiki for Drop Dead Studios' Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres.",
   canonicalPath,
   noindex = false,
@@ -40,6 +40,7 @@ const {
 const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
 const canonicalPathname = canonicalPath ? url(canonicalPath) : Astro.url.pathname;
 const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
+const ogImageUrl = new URL(url("/og-image.png"), siteOrigin).toString();
 const darkThemeIds = DARK_THEMES.map((theme) => theme.id);
 const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
 ---
@@ -50,6 +51,7 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <link rel="shortcut icon" href={url("/favicon.ico")} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url("/apple-touch-icon.png")} />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -58,9 +60,14 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Spheres Wiki" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Spheres Wiki — Reference for Spheres of Power, Might, Guile, and Champions" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />

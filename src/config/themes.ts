@@ -82,7 +82,7 @@ export const THEMES: readonly ThemeDefinition[] = [
       "--clr-guile": "#5a2d96",
       "--clr-champ": "#165a1c",
       "--clr-active": "#990000",
-      "--clr-cta": "#2c8738",
+      "--clr-cta": "#196424",
       "--clr-tag-rules": "#8c1d40",
     },
   },
