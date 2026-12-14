@@ -449,6 +449,27 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(entryDetail).toContain("renderPrerequisitesHtml");
     expect(entryDetail).toContain("extractEntrySummary");
   });
+
+  it("renders dynamic v2 system landing Indexes, Rules & Subsystems, container-queried ClassRoster, and Wild Magic sphere table hub", () => {
+    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    const classRoster = readSrc("src/components/ClassRoster.astro");
+    const articleDetail = readSrc(
+      "src/pages/[system]/articles/[article].astro",
+    );
+
+    expect(systemIndex).toContain("buildSystemIndexLinks");
+    expect(systemIndex).toContain("buildSystemRulesGroups");
+    expect(systemIndex).toContain('label="Indexes"');
+    expect(systemIndex).toContain('label="Rules & Subsystems"');
+    expect(systemIndex).not.toContain("quickLinksBySystem");
+    expect(systemIndex).not.toContain("about-advanced-magic#wild-magic");
+
+    expect(classRoster).toContain("container: roster / inline-size");
+    expect(classRoster).toContain("@container roster (min-width: 430px)");
+
+    expect(articleDetail).toContain("buildWildMagicSphereTables");
+    expect(articleDetail).toContain("wild-magic-tables-by-sphere");
+  });
 });
 
 describe("tag pill box model", () => {
