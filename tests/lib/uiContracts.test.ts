@@ -76,24 +76,63 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(config).not.toMatch(/incrementalBuild\s*:\s*true/);
   });
 
-  it("loads Fontsource without postinstall patching and preloads only critical upright Latin faces (#24)", () => {
+  it("loads Fontsource with font-display: swap, metric-adjusted fallbacks, and critical upright preloads (#24)", () => {
     const pkg = readSrc("package.json");
     const base = readSrc("src/layouts/Base.astro");
     const fonts = readSrc("src/styles/fonts.css");
+    const globalCss = readSrc("src/styles/global.css");
     expect(pkg).not.toContain("patch-fontsource");
     expect(
       existsSync(
         path.resolve(process.cwd(), "scripts", "patch-fontsource.mjs"),
       ),
     ).toBe(false);
-    const preloadMatches = base.match(/rel="preload"[^>]*as="font"/g) ?? [];
+    const preloadMatches =
+      base.match(/<link\s+rel="preload"[^>]*as="font"[^>]*>/g) ?? [];
     expect(preloadMatches).toHaveLength(3);
+    for (const tag of preloadMatches) {
+      expect(tag).toContain('type="font/woff2"');
+      expect(tag).toContain("crossorigin");
+    }
     expect(base).toContain("cinzel-latin-700-normal.woff2?url");
     expect(base).toContain("crimson-text-latin-400-normal.woff2?url");
     expect(base).toContain("crimson-text-latin-600-normal.woff2?url");
     expect(base).not.toContain("italic.woff2?url");
-    expect(fonts).toContain("font-display: optional;");
-    expect(fonts).not.toContain("font-display: block;");
+    expect(fonts).toContain(
+      "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2",
+    );
+    expect(fonts).toContain(
+      "@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2",
+    );
+    expect(fonts).toContain(
+      "@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2",
+    );
+
+    // Ensure every @fontsource face uses font-display: swap (never optional/block,
+    // which can leave cold-cache visits stuck on fallback fonts until refresh).
+    const fontsNoComments = fonts.replace(/\/\*[\s\S]*?\*\//g, "");
+    const fontDisplayMatches =
+      fontsNoComments.match(/font-display:\s*[^;]+;/g) ?? [];
+    expect(fontDisplayMatches).toHaveLength(10);
+    for (const decl of fontDisplayMatches) {
+      expect(decl).toBe("font-display: swap;");
+    }
+    expect(fontsNoComments).not.toContain("font-display: optional;");
+    expect(fontsNoComments).not.toContain("font-display: block;");
+
+    // Metric-adjusted fallback faces keep swap CLS near zero.
+    expect(fonts).toContain('font-family: "Cinzel Fallback";');
+    expect(fonts).toContain('font-family: "Crimson Text Fallback";');
+    expect(fonts).toContain("size-adjust:");
+    expect(fonts).toContain("ascent-override:");
+    expect(fonts).toContain("descent-override:");
+    expect(fonts).toContain("line-gap-override:");
+    expect(globalCss).toContain(
+      '--font-display: "Cinzel", "Cinzel Fallback", Georgia, serif;',
+    );
+    expect(globalCss).toContain(
+      '--font-body: "Crimson Text", "Crimson Text Fallback", Georgia, serif;',
+    );
   });
 
   it("emits canonical, Open Graph, Twitter, and noindex policy metadata (#47)", () => {
