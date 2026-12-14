@@ -14,7 +14,7 @@ import {
   tokenizeRules,
 } from "../../lib/entry-validation-diff.mjs";
 import { isKnownCitationToken } from "./lexicon.mjs";
-import { normalizeQuotes } from "./markup.mjs";
+import { expandPipeSuperHeadersForDiff, normalizeQuotes } from "./markup.mjs";
 
 const BODY_ARTIFACT_RULES = [
   {
@@ -90,7 +90,7 @@ function stripSourceBoilerplateForDiff(rawSource) {
     )
     .replace(/^\s*\^\^\s*(?:\*{1,2})?Source:[^^\n]*\^\^\s*$/gim, "")
     .replace(/\s*\*\*Source:\*\*\s*(?:\[[^\]]+\]|[^\n]+)$/gim, "");
-  return stripDiffCitations(normalized);
+  return stripDiffCitations(expandPipeSuperHeadersForDiff(normalized));
 }
 
 function renderMarkdownDocument(frontmatter, body) {

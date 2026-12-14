@@ -9,20 +9,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
+import { prepareParserInput, resolveEditionField } from "../core/edition.mjs";
 import {
   extractDtrpgIds,
   isKnownCitationToken,
   listSubdirectories,
-  loadBookLexicon,
   resolveBookFromSource,
 } from "../core/lexicon.mjs";
 import {
-  buildRepoLinkResolver,
   convertWikidotToMarkdown,
   extractEditionTabs,
   listSphereIdsInDir,
   normalizeQuotes,
-  parseArchiveHeader,
   preprocessWikidotBlocks,
   slugifyId,
   stripWikidotColor,
@@ -33,8 +31,6 @@ const ABILITY_TYPE_MAP = {
   su: "supernatural",
   sp: "spell-like",
 };
-
-const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
 
 const EDITION_SWAP_BOOKS = {
   original: {
@@ -588,16 +584,22 @@ function resolveBookByEditionSwap(edition, defaultBook, lexicon) {
   return null;
 }
 
+function extractDtrpgBook(text, lexicon) {
+  return (
+    extractDtrpgIds(text ?? "")
+      .map((id) => lexicon.dtrpgIdToBook.get(id))
+      .find(Boolean) ?? null
+  );
+}
+
 function resolveTabBookSlugWithSource(
   tab,
   rawSegment,
   classification,
   lexicon,
 ) {
-  const byDtrpg = extractDtrpgIds(rawSegment)
-    .map((id) => lexicon.dtrpgIdToBook.get(id))
-    .find(Boolean);
-  if (byDtrpg) return { bookSlug: byDtrpg, hasExplicitBook: true };
+  const byTabDtrpg = extractDtrpgBook(tab.rawText, lexicon);
+  if (byTabDtrpg) return { bookSlug: byTabDtrpg, hasExplicitBook: true };
 
   const defaultBook = classification?.defaultBook ?? null;
   const byEdition = resolveBookByEditionSwap(tab.edition, defaultBook, lexicon);
@@ -607,6 +609,10 @@ function resolveTabBookSlugWithSource(
     ? resolveBookFromSource({ lexicon, bracketKeys: [tab.title] }).slug
     : null;
   if (byTitle) return { bookSlug: byTitle, hasExplicitBook: true };
+
+  const bySegmentDtrpg = extractDtrpgBook(rawSegment, lexicon);
+  if (bySegmentDtrpg)
+    return { bookSlug: bySegmentDtrpg, hasExplicitBook: true };
 
   return {
     bookSlug: defaultBook ?? "ultimate-spheres-of-power",
@@ -698,6 +704,7 @@ function extractArchetypeSegments(
   const tabObj = {
     title: singleTab?.tabTitle ?? "",
     edition: classification?.edition ?? null,
+    rawText: rawSegment,
   };
   return {
     segments: [
@@ -710,14 +717,6 @@ function extractArchetypeSegments(
     ],
     skippedTabs: [],
   };
-}
-
-function resolveEditionField(edition, systemDir, bookSlug, lexicon) {
-  if (!edition || systemDir !== "power" || !VALID_POWER_EDITIONS.has(edition)) {
-    return undefined;
-  }
-  const bookEdition = lexicon.bookMeta.get(bookSlug)?.edition ?? null;
-  return bookEdition === edition ? undefined : edition;
 }
 
 // ─── Class Name & System Inference ───────────────────────────────────────────
@@ -1725,7 +1724,7 @@ function convertSegmentToItems(segment, ctx) {
  *   slug?: string,
  *   rawText?: string,
  *   classification?: { category?: string, system?: string | null, edition?: string | null, defaultBook?: string | null, parentClass?: string },
- *   lexicon?: ReturnType<typeof loadBookLexicon>,
+ *   lexicon?: import("../core/lexicon.mjs").BookLexicon,
  *   contentDir?: string,
  *   linkResolver?: ((rawTarget: string) => string | null) | null,
  * }} [input]
@@ -1735,30 +1734,18 @@ function convertSegmentToItems(segment, ctx) {
  *   quarantined: Array<{ slug: string, bookSlug?: string | null, reason: string }>,
  * }}
  */
-export function parseArchetypePage({
-  slug,
-  rawText,
-  classification,
-  lexicon,
-  contentDir,
-  linkResolver,
-} = {}) {
-  const cleanSlug = String(slug ?? "")
-    .replace(/\.txt$/i, "")
-    .toLowerCase();
-  const activeLexicon = lexicon ?? loadBookLexicon(contentDir);
-  const activeResolver =
-    linkResolver ?? (contentDir ? buildRepoLinkResolver(contentDir) : null);
-  const contentIndex = scanArchetypeContentIndex(contentDir);
+export function parseArchetypePage(input = {}) {
+  const { cleanSlug, activeLexicon, activeResolver, header } =
+    prepareParserInput(input);
+  const contentIndex = scanArchetypeContentIndex(input.contentDir);
 
-  const header = parseArchiveHeader(rawText);
   const baseId = slugifyId(cleanSlug.replace(/^old-/, ""));
   const name = cleanArchetypeTitle(header.title, cleanSlug);
 
   const { segments, skippedTabs } = extractArchetypeSegments(header.bodyText, {
     baseId,
     name,
-    classification,
+    classification: input.classification,
     lexicon: activeLexicon,
   });
 
@@ -1768,7 +1755,7 @@ export function parseArchetypePage({
     cleanSlug,
     rawTitle: header.title,
     parent: header.parent.toLowerCase(),
-    classification,
+    classification: input.classification,
     lexicon: activeLexicon,
     contentIndex,
     linkResolver: activeResolver,

@@ -100,7 +100,6 @@ export const ABILITY_BRACKET_TAGS = new Set([
   "combat",
   "support",
   "approach",
-  "plan",
   "alternate start",
   "utility start",
   "control",

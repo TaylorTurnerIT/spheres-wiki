@@ -4,7 +4,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { extractDtrpgIds, normalizeBookTitle } from "./lexicon.mjs";
+import {
+  extractDtrpgIds,
+  loadBookLexicon,
+  normalizeBookTitle,
+} from "./lexicon.mjs";
+import { buildRepoLinkResolver, parseArchiveHeader } from "./markup.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../../../src/content");
@@ -114,4 +119,25 @@ export function resolveEditionField(edition, systemDir, bookSlug, lexicon) {
   }
   const bookEdition = lexicon.bookMeta.get(bookSlug)?.edition ?? null;
   return bookEdition === edition ? undefined : edition;
+}
+
+/**
+ * Normalize common archive parser inputs (slug, lexicon, linkResolver, and header).
+ * @param {{ slug?: string, rawText?: string, lexicon?: ReturnType<typeof loadBookLexicon>, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
+ */
+export function prepareParserInput({
+  slug,
+  rawText,
+  lexicon,
+  contentDir,
+  linkResolver,
+} = {}) {
+  const cleanSlug = String(slug ?? "")
+    .replace(/\.txt$/i, "")
+    .toLowerCase();
+  const activeLexicon = lexicon ?? loadBookLexicon(contentDir);
+  const activeResolver =
+    linkResolver ?? (contentDir ? buildRepoLinkResolver(contentDir) : null);
+  const header = parseArchiveHeader(rawText);
+  return { cleanSlug, activeLexicon, activeResolver, header };
 }

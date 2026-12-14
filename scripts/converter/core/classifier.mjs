@@ -5,8 +5,19 @@
  * DTRPG product links, and structural RPG markers to determine category,
  * system, edition, default book, and optional parent class.
  */
-import { extractDtrpgIds, loadBookLexicon } from "./lexicon.mjs";
-import { parseArchiveHeader } from "./markup.mjs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  extractDtrpgIds,
+  listSubdirectories,
+  loadBookLexicon,
+} from "./lexicon.mjs";
+import { listSphereIdsInDir, parseArchiveHeader } from "./markup.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../../../src/content");
+const LIVE_SYSTEMS = ["power", "might", "guile", "champions"];
+const sphereIndexCache = new Map();
 
 const META_SLUGS = new Set([
   "about",
@@ -125,6 +136,7 @@ const OUT_OF_SCOPE_SLUGS = new Set([
 const SIBLING_TEMPLATES = new Set([
   "akashic-template",
   "cm-template",
+  "coss",
   "gonzo-template",
   "strange-magic-template",
 ]);
@@ -306,15 +318,30 @@ function extractIncludes(rawText) {
   return list;
 }
 
-function hasSpheresMarkers(rawText, includes, lexicon) {
+function loadSphereSystemIndex(contentDir = DEFAULT_CONTENT_DIR) {
+  const resolved = path.resolve(contentDir);
+  if (sphereIndexCache.has(resolved)) return sphereIndexCache.get(resolved);
+  const index = new Map();
+  for (const book of listSubdirectories(resolved)) {
+    for (const sys of LIVE_SYSTEMS) {
+      const spheresDir = path.join(resolved, book, sys, "spheres");
+      for (const sphereId of listSphereIdsInDir(spheresDir)) {
+        const set = index.get(sphereId) ?? new Set();
+        set.add(sys);
+        index.set(sphereId, set);
+      }
+    }
+  }
+  sphereIndexCache.set(resolved, index);
+  return index;
+}
+
+function hasCoreSpheresMarkers(rawText, includes) {
   if (
     includes.some(
       (t) => SPHERE_TEMPLATE_INCLUDES.has(t) || t.startsWith("old-"),
     )
   ) {
-    return true;
-  }
-  if (extractDtrpgIds(rawText).some((id) => lexicon.dtrpgIdToBook.has(id))) {
     return true;
   }
   return (
@@ -325,8 +352,19 @@ function hasSpheresMarkers(rawText, includes, lexicon) {
   );
 }
 
-function isMetaPage(slug, parent, rawText) {
-  if (META_SLUGS.has(slug) || /^newsletter-\d+$/.test(slug)) return true;
+function hasSpheresMarkers(rawText, includes, lexicon) {
+  if (hasCoreSpheresMarkers(rawText, includes)) return true;
+  return extractDtrpgIds(rawText).some((id) => lexicon.dtrpgIdToBook.has(id));
+}
+
+function isMetaPage(slug, baseSlug, parent, rawText) {
+  if (
+    META_SLUGS.has(slug) ||
+    META_SLUGS.has(baseSlug) ||
+    /^newsletter-\d+$/.test(slug)
+  ) {
+    return true;
+  }
   if (slug.startsWith("nav:") || slug.startsWith("legal:")) return true;
   if (parent === "templates" || parent === "newsletters") return true;
   return (
@@ -335,13 +373,22 @@ function isMetaPage(slug, parent, rawText) {
   );
 }
 
-function isOutOfScopePage(slug, parent, rawText, includes, lexicon) {
+function isOutOfScopeCossPage(title, rawText, includes) {
+  if (!includes.includes("coss")) return false;
+  if (hasCoreSpheresMarkers(rawText, includes)) return false;
+  return (
+    !/\bSphere\b/i.test(title) && !/^\+\*?\s+[^\n]*\bSphere\b/im.test(rawText)
+  );
+}
+
+function isOutOfScopePage(slug, parent, title, rawText, includes, lexicon) {
   if (OUT_OF_SCOPE_SLUGS.has(slug)) return true;
   const oosParent =
     parent &&
     (OUT_OF_SCOPE_PARENTS.has(parent) ||
       /^mythic-creatures-[a-z]$/.test(parent));
   if (oosParent) return true;
+  if (isOutOfScopeCossPage(title, rawText, includes)) return true;
   if (hasSpheresMarkers(rawText, includes, lexicon)) return false;
   if (includes.some((t) => SIBLING_TEMPLATES.has(t))) return true;
   return /\b(?:Veilweaving|Essence Pool|Pactmaker|Bind Spirit|Akashic|Mythic Tier|Mythic Path)\b/i.test(
@@ -351,9 +398,9 @@ function isOutOfScopePage(slug, parent, rawText, includes, lexicon) {
 
 function countColorOccurrences(rawText) {
   return {
-    guile: (rawText.match(/#4B0092\|/gi) ?? []).length,
-    might: (rawText.match(/#993300\|/gi) ?? []).length,
-    champions: (rawText.match(/#00c000\|/gi) ?? []).length,
+    guile: (rawText.match(/#4B0092\|(?!\s*\[\[\[)/gi) ?? []).length,
+    might: (rawText.match(/#993300\|(?!\s*\[\[\[)/gi) ?? []).length,
+    champions: (rawText.match(/#00c000\|(?!\s*\[\[\[)/gi) ?? []).length,
   };
 }
 
@@ -429,26 +476,53 @@ function detectSystemFromIncludes(includes, colors, rawText) {
 
 const MECHANIC_SYSTEM_RULES = [
   {
-    re: /\b(?:Blended Training|Unified Traditions?)\b/i,
     system: "champions",
     signal: "mechanic:blended-training",
+    strongRe: /\b(?:Blended Training|Unified Traditions?)\b/gi,
+    weakRe: null,
   },
   {
-    re: /\b(?:Skill Expertise|Skill Talents?|Trade Traditions?|Operative Ability Modifier)\b/i,
     system: "guile",
     signal: "mechanic:skill-expertise",
+    strongRe:
+      /\b(?:Skill Expertise|Trade Traditions?|Operative Ability Modifier|Skill Leverage)\b/gi,
+    weakRe: /\bSkill Talents?\b/gi,
   },
   {
-    re: /\b(?:Combat Training|Martial Traditions?|Combat Talents?)\b/i,
     system: "might",
     signal: "mechanic:combat-training",
+    strongRe: /\b(?:Combat Training|Martial Traditions?|Martial Focus)\b/gi,
+    weakRe: /\bCombat Talents?\b/gi,
   },
   {
-    re: /\b(?:Spell Pool|Casting Traditions?|Magic Talents?|Spherecaster)\b/i,
     system: "power",
     signal: "mechanic:casting",
+    strongRe: /\b(?:Spell Pool|Casting Traditions?|Spherecaster)\b/gi,
+    weakRe: /\b(?:Magic Talents?|Spell Points?|Caster Level)\b/gi,
   },
 ];
+
+function scoreMechanicSystem(rawText) {
+  let best = null;
+  for (const rule of MECHANIC_SYSTEM_RULES) {
+    const strongHits = (rawText.match(rule.strongRe) ?? []).length;
+    const weakHits = rule.weakRe
+      ? (rawText.match(rule.weakRe) ?? []).length
+      : 0;
+    const score = strongHits * 3 + weakHits;
+    if (score > 0 && (!best || score > best.score)) {
+      best = { system: rule.system, signal: rule.signal, score };
+    }
+  }
+  return best;
+}
+
+function detectSphereSystemFromIndex(baseSlug, category, sphereIndex) {
+  if (category !== "sphere" || !sphereIndex) return null;
+  const systems = sphereIndex.get(baseSlug);
+  if (systems?.size !== 1) return null;
+  return [...systems][0];
+}
 
 function detectSystemFromParentOrSlug(slug, parent, rawText, includes) {
   if (includes.some((t) => t.startsWith("old-"))) {
@@ -467,20 +541,49 @@ function detectSystemFromParentOrSlug(slug, parent, rawText, includes) {
   return { system: null, signals: [] };
 }
 
-function detectSystemFromFallbacks(slug, parent, rawText, includes) {
-  if (CLASS_SYSTEM_DEFAULTS.has(parent)) {
+function detectSystemFromFallbacks(
+  slug,
+  baseSlug,
+  parent,
+  category,
+  rawText,
+  includes,
+  sphereIndex,
+) {
+  const classDefault =
+    CLASS_SYSTEM_DEFAULTS.get(slug) ?? CLASS_SYSTEM_DEFAULTS.get(parent);
+  if (classDefault) {
+    return { system: classDefault, signals: [`class-default:${slug}`] };
+  }
+  const indexedSphereSys = detectSphereSystemFromIndex(
+    baseSlug,
+    category,
+    sphereIndex,
+  );
+  if (indexedSphereSys) {
     return {
-      system: CLASS_SYSTEM_DEFAULTS.get(parent),
-      signals: [`parent-class:${parent}`],
+      system: indexedSphereSys,
+      signals: [`sphere-index:${baseSlug}`],
     };
   }
-  const mech = MECHANIC_SYSTEM_RULES.find((r) => r.re.test(rawText));
+  const mech = scoreMechanicSystem(rawText);
   if (mech) return { system: mech.system, signals: [mech.signal] };
   return detectSystemFromParentOrSlug(slug, parent, rawText, includes);
 }
 
-function detectSystem(slug, parent, rawText, includes) {
-  if (PF1E_CLASS_OPTION_SLUGS.has(slug)) {
+function detectSystem(
+  slug,
+  baseSlug,
+  parent,
+  category,
+  rawText,
+  includes,
+  sphereIndex,
+) {
+  if (
+    PF1E_CLASS_OPTION_SLUGS.has(slug) ||
+    PF1E_CLASS_OPTION_SLUGS.has(baseSlug)
+  ) {
     return { system: "pf1e", signals: ["pf1e-class-option-slug"] };
   }
   const colors = countColorOccurrences(rawText);
@@ -490,7 +593,15 @@ function detectSystem(slug, parent, rawText, includes) {
   }
   const byColor = pickDominantColorSystem(colors);
   if (byColor) return { system: byColor.system, signals: [byColor.signal] };
-  return detectSystemFromFallbacks(slug, parent, rawText, includes);
+  return detectSystemFromFallbacks(
+    slug,
+    baseSlug,
+    parent,
+    category,
+    rawText,
+    includes,
+    sphereIndex,
+  );
 }
 
 function detectEditionFromText(slug, title, rawText) {
@@ -569,6 +680,27 @@ function isFeatPage(slug, title, includes) {
   );
 }
 
+function hasSphereSections(rawText) {
+  const hasTalentBlocks =
+    /^\+\*?\s*(?:##[^|]+\|)?[A-Za-z -]+ Talents\b/im.test(rawText) &&
+    /^\+{4}\*?\s+\S/m.test(rawText);
+  if (hasTalentBlocks) return true;
+  if (
+    /\+\*?\s*(?:##[^|]+\|)?(?:Base Abilities|Basic Talents|Advanced Talents|Legendary Talents|Exceptional Talents|Sphere Packages|Sphere-Specific Drawbacks)\b/i.test(
+      rawText,
+    )
+  ) {
+    return true;
+  }
+  const hasGainClause =
+    /\b(?:Base Abilities|Basic Talents|Advanced Talents|Legendary Talents|When (?:you|a (?:caster|character|practitioner|operative)) (?:first )?gains? (?:the [A-Za-z -]+|this) sphere|gains? access to the following)\b/i.test(
+      rawText,
+    );
+  return (
+    hasGainClause && /\+\*?\s*(?:##[^|]+\|)?[A-Za-z -]+ Talents/i.test(rawText)
+  );
+}
+
 function isSpherePage(slug, title, rawText, includes, isClassParent) {
   if (
     isClassParent ||
@@ -577,38 +709,33 @@ function isSpherePage(slug, title, rawText, includes, isClassParent) {
   ) {
     return false;
   }
-  const hasSections =
-    /\+\*?\s*(?:##[^|]+\|)?(?:Base Abilities|Basic Talents|Advanced Talents|Legendary Talents|Exceptional Talents|Sphere Packages|Sphere-Specific Drawbacks)\b/i.test(
-      rawText,
-    ) ||
-    (/\b(?:Base Abilities|Basic Talents|Advanced Talents|Legendary Talents|When (?:you|a (?:caster|character|practitioner|operative)) (?:first )?gains? the [A-Z][a-z]+ sphere|when you gain the [A-Z][a-z]+ sphere|gains? access to the following)\b/i.test(
-      rawText,
-    ) &&
-      /\+\s*(?:##[^|]+\|)?[A-Za-z ]+ Talents/i.test(rawText));
   return (
-    hasSections ||
+    hasSphereSections(rawText) ||
     /\bsphere$/i.test(title) ||
     includes.includes(`${slug}-2`) ||
     /^tinker(?:-(?:packages|talents))?$/.test(slug)
   );
 }
 
-function isArchetypePage(slug, rawText, isClassParent) {
-  const isRacial =
-    slug.includes("racial") ||
-    /^\+{1,6}\*?\s+.*Racial Traits\b/im.test(rawText);
-  if (isRacial) return false;
-  const hasReplaces =
+function hasArchetypeSignals(slug, rawText) {
+  return (
     /\bThis(?: ability)?\s+(?:replaces|alters|modifies)\b|\breplaces the\b|\breplaces one of the character/i.test(
       rawText,
-    );
-  return (
-    isClassParent ||
-    hasReplaces ||
+    ) ||
+    /\*\*Wiki Note:\*\*\s*This archetype\b/i.test(rawText) ||
+    /^\*\*Weapon and Armor Proficienc(?:y|ies):\*\*/im.test(rawText) ||
     slug === "gourmand" ||
     slug === "luminary" ||
     (/^spheres?-[a-z-]+$/.test(slug) && /\bClass Features\b/i.test(rawText))
   );
+}
+
+function isArchetypePage(slug, rawText, isClassParent) {
+  const isRacial =
+    slug.includes("racial") ||
+    /^\+{1,6}\*?\s+.*(?:Racial|Species)\s+Traits\b/im.test(rawText);
+  if (isRacial) return false;
+  return isClassParent || hasArchetypeSignals(slug, rawText);
 }
 
 function isPrestigeClassPage(slug, title, rawText, hasHitDie, hasClassTable) {
@@ -616,15 +743,17 @@ function isPrestigeClassPage(slug, title, rawText, hasHitDie, hasClassTable) {
     return true;
   }
   const hasRequirements =
-    /\*\*Requirements\b|\+\s*Requirements\b|\+{2}\s*(?:##[^|]+\|)?Prerequisites\b/i.test(
+    /\*\*Requirements\b|\+\*?\s*Requirements\b|\+{2}\s*(?:##[^|]+\|)?Prerequisites\b/i.test(
       rawText,
     );
   const has20Levels = /\|\|\s*20(?:th)?\s*\|\|/.test(rawText);
   return hasRequirements && (hasHitDie || hasClassTable) && !has20Levels;
 }
 
-function isMagicItemCatalog(slug, rawText) {
-  if (ITEM_CATALOG_SLUGS.has(slug)) return true;
+function isMagicItemCatalog(slug, baseSlug, rawText) {
+  if (ITEM_CATALOG_SLUGS.has(slug) || ITEM_CATALOG_SLUGS.has(baseSlug)) {
+    return true;
+  }
   return (
     /\*\*Aura\b/i.test(rawText) &&
     /\*\*CL\b/i.test(rawText) &&
@@ -633,7 +762,13 @@ function isMagicItemCatalog(slug, rawText) {
   );
 }
 
-function detectClassOrItemCategory(slug, title, rawText, isClassParent) {
+function detectClassOrItemCategory(
+  slug,
+  baseSlug,
+  title,
+  rawText,
+  isClassParent,
+) {
   const hasHitDie =
     /\*\*Hit Die\b/i.test(rawText) || /\*\*Hit Dice:\*\*\s*d\d+/i.test(rawText);
   const hasClassTable =
@@ -657,7 +792,7 @@ function detectClassOrItemCategory(slug, title, rawText, isClassParent) {
       confidence: 0.95,
     };
   }
-  if (isMagicItemCatalog(slug, rawText)) {
+  if (isMagicItemCatalog(slug, baseSlug, rawText)) {
     return {
       category: "magic-items",
       signals: ["item-catalog"],
@@ -667,15 +802,26 @@ function detectClassOrItemCategory(slug, title, rawText, isClassParent) {
   return null;
 }
 
-function isGuardedArticlePage(slug, title, rawText) {
+function isGuardedArticlePage(slug, baseSlug, title, baseTitle, rawText) {
+  if (/^tinker-(?:packages|talents)$/.test(baseSlug)) return false;
   return (
     ARTICLE_SLUG_GUARD_RE.test(slug) ||
+    ARTICLE_SLUG_GUARD_RE.test(baseSlug) ||
     ARTICLE_TITLE_GUARD_RE.test(title) ||
+    ARTICLE_TITLE_GUARD_RE.test(baseTitle) ||
     /\bsample character\b/i.test(rawText)
   );
 }
 
-function detectCategory(slug, title, parent, rawText, includes) {
+function detectCategory(
+  slug,
+  baseSlug,
+  title,
+  baseTitle,
+  parent,
+  rawText,
+  includes,
+) {
   if (
     /(?:^|-)traditions(?:-\d+)?$/i.test(slug) ||
     /\bTraditions$/i.test(title)
@@ -689,7 +835,7 @@ function detectCategory(slug, title, parent, rawText, includes) {
   if (isFeatPage(slug, title, includes)) {
     return { category: "feats", signals: ["slug:feats"], confidence: 0.95 };
   }
-  if (isGuardedArticlePage(slug, title, rawText)) {
+  if (isGuardedArticlePage(slug, baseSlug, title, baseTitle, rawText)) {
     return {
       category: "article",
       signals: ["article-guard"],
@@ -699,6 +845,7 @@ function detectCategory(slug, title, parent, rawText, includes) {
   const isClassParent = KNOWN_CLASS_PARENTS.has(parent);
   const classOrItem = detectClassOrItemCategory(
     slug,
+    baseSlug,
     title,
     rawText,
     isClassParent,
@@ -737,17 +884,36 @@ function detectParentClass(category, parent, rawText) {
 
 function buildInScopeClassification({
   cleanSlug,
+  baseSlug,
   title,
+  baseTitle,
   normParent,
   rawText,
   includes,
   lexicon,
+  sphereIndex,
 }) {
-  const { system, signals: sysSignals } = detectSystem(
+  const {
+    category,
+    signals: catSignals,
+    confidence,
+  } = detectCategory(
     cleanSlug,
+    baseSlug,
+    title,
+    baseTitle,
     normParent,
     rawText,
     includes,
+  );
+  const { system, signals: sysSignals } = detectSystem(
+    cleanSlug,
+    baseSlug,
+    normParent,
+    category,
+    rawText,
+    includes,
+    sphereIndex,
   );
   const preEdition = detectEdition(cleanSlug, title, rawText, null, lexicon);
   const defaultBook = resolveDefaultBook({
@@ -761,11 +927,6 @@ function buildInScopeClassification({
   const edition =
     preEdition ??
     detectEdition(cleanSlug, title, rawText, defaultBook, lexicon);
-  const {
-    category,
-    signals: catSignals,
-    confidence,
-  } = detectCategory(cleanSlug, title, normParent, rawText, includes);
   const parentClass = detectParentClass(category, normParent, rawText);
   const result = {
     category,
@@ -794,12 +955,15 @@ export function classifyArchivePage({
   const cleanSlug = String(slug ?? "")
     .replace(/\.txt$/i, "")
     .toLowerCase();
+  const baseSlug = cleanSlug.replace(/^old-/, "");
   const activeLexicon = lexicon ?? loadBookLexicon(contentDir);
+  const sphereIndex = loadSphereSystemIndex(contentDir);
   const { title, parent } = parseArchiveHeader(text);
+  const baseTitle = title.replace(/^old\s+/i, "");
   const normParent = parent.toLowerCase();
   const includes = extractIncludes(text);
 
-  if (isMetaPage(cleanSlug, normParent, text)) {
+  if (isMetaPage(cleanSlug, baseSlug, normParent, text)) {
     return {
       category: "meta",
       system: null,
@@ -809,7 +973,16 @@ export function classifyArchivePage({
       signals: ["meta-page"],
     };
   }
-  if (isOutOfScopePage(cleanSlug, normParent, text, includes, activeLexicon)) {
+  if (
+    isOutOfScopePage(
+      cleanSlug,
+      normParent,
+      title,
+      text,
+      includes,
+      activeLexicon,
+    )
+  ) {
     return {
       category: "out-of-scope",
       system: null,
@@ -821,10 +994,13 @@ export function classifyArchivePage({
   }
   return buildInScopeClassification({
     cleanSlug,
+    baseSlug,
     title,
+    baseTitle,
     normParent,
     rawText: text,
     includes,
     lexicon: activeLexicon,
+    sphereIndex,
   });
 }
