@@ -64,24 +64,27 @@ export async function getStaticPaths() {
     CLASS_TRAIT_PAIRING.scopeOf,
   );
 
+  const resolveParentFeature = (
+    trait: ClassTraitEntry,
+    cls: ClassEntry,
+  ): { featureId?: string; featureName?: string } => {
+    const matched = featureIndex.get(
+      systemIdKey(trait.system, trait.featureId),
+    );
+    if (!matched || matched.className !== cls.id) return {};
+    return { featureId: matched.id, featureName: matched.name };
+  };
+
   return routable.map(({ trait, cls }) => {
     const entryKey = contentEntryKey('class-trait', trait.system, trait.id);
     const collEntry = allCollEntries.get(entryKey);
     const edition = getEditionInfo(editions, trait);
-    const matchedFeature = featureIndex.get(
-      systemIdKey(trait.system, trait.featureId),
-    );
-    const feature =
-      matchedFeature && matchedFeature.className === cls.id
-        ? matchedFeature
-        : undefined;
     return {
       params: { system: trait.system, class: cls.id, trait: trait.id },
       props: {
         trait,
         cls,
-        featureId: feature?.id,
-        featureName: feature?.name,
+        ...resolveParentFeature(trait, cls),
         collEntry,
         sourceBook: bookMetaMap.get(trait.sourceBook),
         tagMap,
