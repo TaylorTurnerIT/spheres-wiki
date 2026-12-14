@@ -45,7 +45,7 @@ const BODY_ARTIFACT_RULES = [
   },
   {
     name: "Stray Wikidot citation bracket",
-    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\]/,
+    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\](?!\()/,
   },
   {
     name: "Wikidot block tag",

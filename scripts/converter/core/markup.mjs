@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isKnownCitationToken } from "./lexicon.mjs";
+import { isKnownCitationToken, listSubdirectories } from "./lexicon.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../../../src/content");
@@ -245,22 +245,30 @@ function scanDirectoryEntries(dirPath, refPrefix, buckets) {
   }
 }
 
-function scanSphereEntries(spheresDir, system, buckets) {
-  if (!fs.existsSync(spheresDir)) return;
+/**
+ * List sphere IDs present in a `{book}/{system}/spheres` directory.
+ * @param {string} spheresDir
+ * @returns {string[]}
+ */
+export function listSphereIdsInDir(spheresDir) {
+  if (!fs.existsSync(spheresDir)) return [];
+  const ids = [];
   for (const entry of fs.readdirSync(spheresDir, { withFileTypes: true })) {
     if (entry.isFile() && entry.name.endsWith(".md")) {
-      const id = entry.name.slice(0, -3);
-      registerIdVariants(buckets, id, `@${system}:sphere:${id}`);
-    } else if (entry.isDirectory()) {
-      const indexFile = path.join(spheresDir, entry.name, `${entry.name}.md`);
-      if (fs.existsSync(indexFile)) {
-        registerIdVariants(
-          buckets,
-          entry.name,
-          `@${system}:sphere:${entry.name}`,
-        );
-      }
+      ids.push(entry.name.slice(0, -3));
+    } else if (
+      entry.isDirectory() &&
+      fs.existsSync(path.join(spheresDir, entry.name, `${entry.name}.md`))
+    ) {
+      ids.push(entry.name);
     }
+  }
+  return ids;
+}
+
+function scanSphereEntries(spheresDir, system, buckets) {
+  for (const id of listSphereIdsInDir(spheresDir)) {
+    registerIdVariants(buckets, id, `@${system}:sphere:${id}`);
   }
 }
 
@@ -283,28 +291,21 @@ export function buildRepoLinkResolver(contentDir = DEFAULT_CONTENT_DIR) {
   }
 
   const buckets = new Map();
-  if (fs.existsSync(resolvedDir)) {
-    const books = fs
-      .readdirSync(resolvedDir, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      .map((d) => d.name)
-      .sort();
-
-    for (const sys of LIVE_SYSTEMS) {
-      for (const book of books) {
-        const bookDir = path.join(resolvedDir, book);
-        scanSphereEntries(path.join(bookDir, sys, "spheres"), sys, buckets);
-        scanDirectoryEntries(
-          path.join(bookDir, sys, "classes"),
-          `@${sys}:class:`,
-          buckets,
-        );
-        scanDirectoryEntries(
-          path.join(bookDir, sys, "articles"),
-          `@${sys}:article:`,
-          buckets,
-        );
-      }
+  const books = listSubdirectories(resolvedDir);
+  for (const sys of LIVE_SYSTEMS) {
+    for (const book of books) {
+      const bookDir = path.join(resolvedDir, book);
+      scanSphereEntries(path.join(bookDir, sys, "spheres"), sys, buckets);
+      scanDirectoryEntries(
+        path.join(bookDir, sys, "classes"),
+        `@${sys}:class:`,
+        buckets,
+      );
+      scanDirectoryEntries(
+        path.join(bookDir, sys, "articles"),
+        `@${sys}:article:`,
+        buckets,
+      );
     }
   }
 
@@ -906,12 +907,21 @@ function collapseBlankLines(lines) {
 }
 
 /**
+ * Strip Wikidot directives, promo sideboxes, and convert block tables before
+ * section/feature splitting or Markdown conversion.
+ * @param {string} rawText
+ * @returns {string}
+ */
+export function preprocessWikidotBlocks(rawText) {
+  return convertBlockTables(stripDivsAndBoilerplate(rawText));
+}
+
+/**
  * Convert raw Wikidot page text (without archive headers) into clean,
  * `scripts/validate.mjs`-compliant Markdown.
  */
 export function convertWikidotToMarkdown(rawText, options = {}) {
-  const stripped = stripDivsAndBoilerplate(rawText);
-  const withTables = convertBlockTables(stripped);
+  const withTables = preprocessWikidotBlocks(rawText);
   const joined = joinMultilineSuperscripts(withTables);
   const lines = joined.split("\n");
   const state = {
