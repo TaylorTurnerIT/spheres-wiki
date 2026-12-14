@@ -306,6 +306,69 @@ describe("applyArchetypeSwap", () => {
     expect(texts("#class-val-hit-die")).toEqual(["d8"]);
   });
 
+  it("recomputes Base Attack Bonus cells when an active feature overrides babProgression", () => {
+    document.body.innerHTML = `
+      <table class="class-progression-table">
+        <thead><tr><th>Level</th><th>Base Attack Bonus</th><th>Special</th></tr></thead>
+        <tbody>
+          <tr><td>1st</td><td>+0</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
+          <tr><td>2nd</td><td>+1</td><td>${link("trick", "Trick")}</td></tr>
+          <tr><td>3rd</td><td>+2</td><td>${link("training", "Training")}</td></tr>
+          <tr><td>4th</td><td>+3</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <main>${BASE.map(card).join("")}</main>`;
+
+    applyArchetypeSwap(
+      document,
+      [
+        feature("bab", "Reduced BAB", {
+          classOverrides: { babProgression: "half" },
+        }),
+      ],
+      archetypeName,
+    );
+
+    expect(texts(".class-progression-table td:nth-child(2)")).toEqual([
+      "+0",
+      "+1",
+      "+1",
+      "+2",
+    ]);
+    expect(
+      document.querySelectorAll(".class-progression-table .override-text"),
+    ).toHaveLength(4);
+  });
+
+  it("appends classSkills delta sentences beneath the retained base class skill list without inline crimson styles", () => {
+    document.body.innerHTML = `
+      <p><strong>Class Skills:</strong> <span id="class-val-classSkills">Acrobatics, Bluff, Spellcraft</span></p>
+      <main>${BASE.map(card).join("")}</main>`;
+
+    const delta =
+      "The spirit mender removes Acrobatics from her list of class skills and adds Heal to her list of class skills.";
+    const restore = snapshotClassPage(document);
+    applyArchetypeSwap(
+      document,
+      [
+        feature("skills", "Class Skills", {
+          classOverrides: { classSkills: delta },
+        }),
+      ],
+      archetypeName,
+    );
+
+    const skillsEl = document.getElementById("class-val-classSkills");
+    expect(skillsEl?.textContent).toContain("Acrobatics, Bluff, Spellcraft");
+    const note = skillsEl?.querySelector<HTMLElement>(".class-override-note");
+    expect(note?.textContent).toBe(delta);
+    expect(note?.getAttribute("style")).toBeNull();
+
+    restore();
+    expect(skillsEl?.textContent).toBe("Acrobatics, Bluff, Spellcraft");
+    expect(skillsEl?.querySelector(".class-override-note")).toBeNull();
+  });
+
   it("restores the server markup", () => {
     const before = document.body.innerHTML;
     const restore = snapshotClassPage(document);

@@ -9,35 +9,49 @@ The Master of Illusions is a first-level sample character for Spheres of Power, 
 ---
 
 **The Master of Illusions**
+
 Half-elf fey adept 1
+
 CN Medium humanoid (elf, human)
+
 **Init** +2; **Senses** low-light vision; **Perception** +6
 
 ### Defense
 
 **AC** 13, **touch** 13, **flat-footed** 10 (+2 Dex)
+
 **hp** 9 (1d8+1)
+
 **Fort** +1, **Ref** +3, **Will** +2; +2 vs. enchantments
+
 **Immune** sleep
+
 **Weaknesses** energy focus, focus casting, mental focus
 
 ### Offense
 
 **Speed** 30 ft.
+
 **Melee** destructive blast +0 touch (1d6); optional: tenebrous blast
+
 **Ranged** destructive blast +3 touch (1d6); optional: tenebrous blast
 
 - shadowmark +3 touch (1d6 untyped damage, -1 penalty to Will Saves against user's Sphere talents for 1 minute, no saving throw)
+
 **Special Attacks** shadowmark
 
 ### Magic
 
 **Caster Level** 1; **MSB** +1; **MSD** 12; **Concentration** +5
+
 **Tradition** None (Drawbacks: Focus Casting - Ring (DC 20), Mental Focus (DC 20)); **CAM** Cha
+
 **Spell Points** 6
+
 **Destruction Sphere** - **DC** 14; **Duration** Instantaneous or 1d4 rounds (Tenebrous Blast); **Range** 25 feet; **Talents** Tenebrous Blast; **Drawbacks** Energy Focus (Negative)
 
 - *Destructive Blast* (Tenebrous Blast)
+
 **Illusion Sphere** - **DC** 14; **Duration** Concentration (max 1 minute/CL) or 1 minute/level (Tricks); **Range** 25 feet; **Talents** Complex Illusion, Illusionary Touch; **Drawbacks** None
 
 - *Illusion* (Complex Illusion, Illusionary Touch)
@@ -47,12 +61,19 @@ CN Medium humanoid (elf, human)
 ### Statistics
 
 **Str** 8, **Dex** 16, **Con** 12, **Int** 10, **Wis** 10, **Cha** 18
+
 **Base Atk** +0; **CMB** -1; **CMD** 12
+
 **Feats** Extra Shadowstuff, Skill Focus (Bluff)
+
 **Traits** minor bioluminescence
+
 **Skills** Bluff +11 (+12 when Minor Bioluminescence is on), Perception +6, Sense Motive +4, Stealth +7; **Racial Modifiers** +2 Perception
+
 **Languages** Common, Elven
+
 **SQ** alter, casting, complex illusion, destructive blast, effects, elf blood, fey magic, illusion, illusionary touch, master illusionist, shadowstuff, tenebrous blast
+
 **Other Gear** 150 gp
 
 ### Special Abilities

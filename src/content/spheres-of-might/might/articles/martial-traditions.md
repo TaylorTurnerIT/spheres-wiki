@@ -40,20 +40,22 @@ As always, the above guidelines may be broken with GM permission, and even some 
 
 ## Martial Traditions
 
-#### Ace
+### Ace
 
 An ace is one with his vehicle, controlling it through stunts that should be entirely impossible.
+
 - **Athletics sphere** (Driver drawback) selecting either the (fly), (run), or (swim) package, Ace Pilot, Mobile Striker, Reflexive Twist
 - **Variable:** Individuals trained in the Ace tradition gain one Athletics sphere talent of their choice.
 
-#### All-Thrower
+### All-Thrower
 
 All-throwers are athletic warriors who specialize in sports that involve hurling large and cumbersome objects.
+
 - **Equipment:** Caber Toss, Rock Toss
 - **Berserker sphere**
 - **Variable:** All-throwers gain either Barroom as a bonus sphere or the Barbaric Throw talent from the Berserker sphere as a bonus talent.
 
-#### Animal Trainer
+### Animal Trainer
 
 Animal trainers fight alongside tamed beasts, wielding the tools used for capturing and training their pets in battle.
 
@@ -62,7 +64,7 @@ Animal trainers fight alongside tamed beasts, wielding the tools used for captur
 - **Beastmastery sphere** (handle animal) package
 - **Variable:** Animal trainers may select two additional talents, each chosen from either the Beastmastery sphere or the Equipment sphere.
 
-#### Armored Dreadnought
+### Armored Dreadnought
 
 Armored Dreadnoughts specialize in wielding massive shields and titanic suits of armor that would crush lesser men under their enormous weight.
 
@@ -70,7 +72,7 @@ Armored Dreadnoughts specialize in wielding massive shields and titanic suits of
 - **Equipment:** Armor Training, Shield Training
 - **Variable:** Armored dreadnoughts gains two talents of their choice from the Equipment sphere.
 
-#### Barbarian
+### Barbarian
 
 Barbarians are tribal warriors who cultivate their rage for use in combat. Skilled at both hunting and warfare, Barbarians are deadly, versatile fighters. Depending on the traditions of their tribe, a barbarian might fight alongside war animals or focus on their rage, breaking their weapons as often as their enemies with their mighty blows.
 
@@ -80,7 +82,7 @@ Barbarians are tribal warriors who cultivate their rage for use in combat. Skill
 - **Scout sphere**
 - **Variable:** Barbarians gain either the Barroom sphere or the Beastmastery sphere.
 
-#### Bolt Juggler
+### Bolt Juggler
 
 Bolt jugglers are a sight to behold, awe-inspiring on the training ground and dread-inspiring on the battleground. While some use their crossbows to compliment a melee weapon, others wield two crossbows at once in a dizzying display of coordination.
 
@@ -90,7 +92,7 @@ Bolt jugglers are a sight to behold, awe-inspiring on the training ground and dr
 - **Variable:** Bolt jugglers gain either Expert Reloading or Mechanical Savant from the Equipment sphere.
 - **Variable:** Bolt jugglers gain either Impossible Reload or Mixed Assault from the Dual Wielding sphere.
 
-#### Buccaneer
+### Buccaneer
 
 Most often found as hired company of pirates, buccaneers are fond of flashy and sometimes acrobatic combat, making themselves formidable foes in close quarters and at range.
 
@@ -99,7 +101,7 @@ Most often found as hired company of pirates, buccaneers are fond of flashy and 
 - **Dual Wielding sphere**
 - **Variable:** Buccaneers gain either the Athletics sphere, Fencing sphere, or a Dual Wielding talent of their choice.
 
-#### Bushido Warrior
+### Bushido Warrior
 
 Training in the bushido way includes learning how to wear the ceremonial armor of your station, as well as wield weapons like the katana and longbow. Some bushido warriors also train in horsemanship, while others perfect the art of single combat.
 
@@ -108,7 +110,7 @@ Training in the bushido way includes learning how to wear the ceremonial armor o
 - **Duelist sphere**
 - **Variable:** Followers of the bushido way gain either the Beastmastery base sphere (Ride package), or Draw Cut from the Duelist sphere.
 
-#### Canny Hunter
+### Canny Hunter
 
 Canny hunters are skilled marksmen and trackers, capable of spotting a creature's weaknesses and felling them with a single well placed shot.
 
@@ -118,7 +120,7 @@ Canny hunters are skilled marksmen and trackers, capable of spotting a creature'
 - **Sniper sphere**
 - **Variable:** Canny hunters gain one additional talent of their choice from either the Equipment sphere or Scout sphere.
 
-#### Challenging Knight
+### Challenging Knight
 
 Unlike other knights, challenging knights are far more focused on their own personal glory, keeping combat and every other possible situation focused on themselves.
 
@@ -127,7 +129,7 @@ Unlike other knights, challenging knights are far more focused on their own pers
 - **Gladiator sphere**
 - **Variable:** Individuals trained in the challenging knight gain either the Guardian sphere or a Gladiator talent of their choice.
 
-#### Chemist
+### Chemist
 
 Chemists who go adventuring often find the bottle makes as good of a weapon as what might be inside it.
 
@@ -137,7 +139,7 @@ Chemists who go adventuring often find the bottle makes as good of a weapon as w
 - **Barroom sphere**
 - **Variable:** Chemists gain one additional talent of their choice from either the Barroom sphere or Alchemy sphere.
 
-#### Combat Gunner
+### Combat Gunner
 
 Guns aren't the most friendly of weapons, making the efforts of combat gunners all the more impressive. Willing to duck and weave into melee combat as well as fire from a distance, these masters of close and long range combat lack any fear.
 
@@ -146,17 +148,17 @@ Guns aren't the most friendly of weapons, making the efforts of combat gunners a
 - **Open Hand sphere**
 - **Variable:** Combat gunners gain either Barrage sphere or Sniper sphere.
 
-#### Commando
+### Commando
 
 Specialists that lead small groups in stealthy raids and sabotage.
 
-**Bonus Talents**
+**Bonus Talents:**
 - **Equipment:** Rogue Weapon Training
 - **Leadership sphere** (cohort) package
 - **Scout sphere**
 - **Variable:** Commandos gain a bonus talent from either the Equipment or Scout spheres.
 
-#### Courtesan
+### Courtesan
 
 Courtesans are students of courtly manners and artistic pursuits, and are often experts at painting, dancing, music, and engaging conversation. In a world of magic and court intrigue, courtesans are often also trained as bodyguards and assassins.
 
@@ -165,7 +167,7 @@ Courtesans are students of courtly manners and artistic pursuits, and are often 
 - **Fencing sphere**
 - **Variable:** Courtesans gain either the Dual Wielding sphere or a talent from the Fencing sphere.
 
-#### Cunning Leader
+### Cunning Leader
 
 The battlefield is an ever shifting place, causing chaos and anarchy to reign supreme. Only a cunning leader is able to properly navigate the terrain, commanding their troops while controlling the flow of combat in a way unique to them.
 
@@ -174,7 +176,7 @@ The battlefield is an ever shifting place, causing chaos and anarchy to reign su
 - **Fencing sphere**, **Expert Feint**
 - **Warleader sphere**
 
-#### Crushing Juggernaut
+### Crushing Juggernaut
 
 Crushing juggernauts specialize in using their bulk and the mass of their heavy armor to grind their opponents into dust.
 
@@ -183,7 +185,7 @@ Crushing juggernauts specialize in using their bulk and the mass of their heavy 
 - **Brute sphere**
 - **Variable:** Crushing juggernauts gain a bonus talent of their choice from both the Brute sphere and the Equipment sphere.
 
-#### Daring Scholar
+### Daring Scholar
 
 While many adventurers train with weapons and armor to protect them from the dangers of their chosen lifestyle, others trust in their wits and ingenuity to keep them safe. Daring scholars use a combination of explosive chemical compounds and careful observation to overcome any challenge, considering a spyglass and an alchemist's lab to be a preferable burden to a knight's heavy plate.
 
@@ -193,7 +195,7 @@ While many adventurers train with weapons and armor to protect them from the dan
 - **Scout sphere**
 - **Variable:** Daring scholars gain a talent from either the Alchemy or Scout sphere.
 
-#### Decisive Fist
+### Decisive Fist
 
 Disciples of the decisive fist prefer to end fights with one powerful punch. These inspired combatants coil up like a spring, choosing the perfect moment to disrupt their foes with a brutal blow.
 
@@ -203,7 +205,7 @@ Disciples of the decisive fist prefer to end fights with one powerful punch. The
 - **Open Hand sphere**
 - **Variable:** Decisive fists gain either Finesse Fighting, Unarmed Training, or Unarmored Training from the Equipment sphere.
 
-#### Dedicated Duelist
+### Dedicated Duelist
 
 Dedicated duelists are individuals devoted to the art of the duel. Whether they simply revel in the art of single combat, or if they believe that they can prevent larger battles by risking their life alone, these deadly men and women are focused and skilled in the tools of their chosen trade.
 
@@ -212,7 +214,7 @@ Dedicated duelists are individuals devoted to the art of the duel. Whether they 
 - **Variable:** Dedicated duelists gain either the Duelist sphere or Fencing sphere
 - **Variable:** Dedicated duelists gain either Gauntlet Shield or Unarmored Training from the Equipment sphere.
 
-#### Dedicated Lancer
+### Dedicated Lancer
 
 Completely focused on their aims of goring opponents, dedicated lancers are masters of the spear, focusing on impaling foes and leaving them on the end of their weapon.
 
@@ -221,7 +223,7 @@ Completely focused on their aims of goring opponents, dedicated lancers are mast
 - **Lancer sphere**
 - **Variable:** Individuals trained as Dedicated Lancers gain either the Guardian sphere or a Lancer talent of their choice.
 
-#### Drunken Brawler
+### Drunken Brawler
 
 Only a "tradition" in the vaguest sense of the word, drunken brawlers tend to learn their arts at the hands of other drunken brawlers, usually through an alcohol induced fog while their "teacher" attempts to put them through a bar. Or a wall. Or a ceiling. Occasionally a door.
 
@@ -231,7 +233,7 @@ Only a "tradition" in the vaguest sense of the word, drunken brawlers tend to le
 - **Wrestling sphere**
 - **Variable:** Drunken brawlers gain a talent of their choice from either the Barroom or Wrestling sphere.
 
-#### Dual Blade Beast
+### Dual Blade Beast
 
 Not settling for an ordinary weapon, dual blade beasts focus on a more exotic weapon, using its modular nature in unique and interesting ways.
 
@@ -240,15 +242,15 @@ Not settling for an ordinary weapon, dual blade beasts focus on a more exotic we
 - **Dual Wielding sphere**
 - **Variable:** Individuals trained in the Dual Blade Beast gain either the Duelist sphere or a Dual Wielding talent of their choice.
 
-#### Elven Duelist
+### Elven Duelist
 
 Agile warriors trained in the traditional elven forms of personal combat.
 
-**Bonus Talents**
+**Bonus Talents:**
 - **Equipment:** Elvish Heritage, Finesse Fighting x2
 - **Variable:** Elven Duelists gain either the Duelist sphere or the Fencing Sphere.
 
-#### Fearless Thrower
+### Fearless Thrower
 
 From small blades to large spears, fearless throwers are adept at launching any such items into the air. Able to push the limits of thrown weapons far beyond what others can, they fill the air with a hail of knives, hammers, and spears.
 
@@ -257,17 +259,17 @@ From small blades to large spears, fearless throwers are adept at launching any 
 - **Variable:** Fearless throwers either gain Crushing Thrower or Thrower's Reflexes from the Equipment sphere.
 - **Variable:** Fearless throwers gain either the Barrage sphere or the Berserker sphere.
 
-#### Expedition Spotter
+### Expedition Spotter
 
 Expedition spotters are often hired onto exploratory expeditions into regions famous for their tombs and long-abandoned structures. Sharp-eyed and observant, they make for decent adventurers into areas with lots of traps and fighting in tight spaces.
 
-**Bonus Talents**
+**Bonus Talents:**
 - **Equipment:** Rogue Weapon Training
 - **Trap sphere** (Dismantler drawback)
 - **Variable:** Expedition spotters gain either the Duelist or Fencing sphere.
 - **Variable:** Expedition spotters gain either the Scout sphere or Expert Eye from the Trap sphere.
 
-#### Field Medic
+### Field Medic
 
 While not as often to get the glory of the kill as the soldier, the field medic is as or even more important to the health and safety of his comrades.
 
@@ -279,7 +281,7 @@ While not as often to get the glory of the kill as the soldier, the field medic 
 - **Drawbacks:** Alternative-Brew
 - **Special:** The Field Medic uses the Heal skill as the skill used for Alternative-Brew.
 
-#### Free Runner
+### Free Runner
 
 Free runners treat the world as their gymnasium, practicing wild acrobatics, running on and leaping from surfaces most wouldn't consider even climbing.
 
@@ -288,7 +290,7 @@ Free runners treat the world as their gymnasium, practicing wild acrobatics, run
 - **Athletics sphere** (run) package, **Expanded Training** (leap) and one other package, **Wall Stunt**
 - **Variable:** Free runners gain a talent of their choice from the Athletics sphere.
 
-#### Gearhead
+### Gearhead
 
 Gearheads primarily utilize gadgets, guns, and other technological equipment in combat.
 
@@ -297,7 +299,7 @@ Gearheads primarily utilize gadgets, guns, and other technological equipment in 
 - **Tech sphere**
 - **Variable:** Gearheads gain either Tech Savvy from the Tech sphere, or the Trap sphere as a bonus talent.
 
-#### Giant
+### Giant
 
 Creatures who are larger than their peers often learn to fight in fashions leveraging their enormous size, shoving their enemies around the battlefield and hurling objects far too large for their enemies to handle.
 
@@ -306,7 +308,7 @@ Creatures who are larger than their peers often learn to fight in fashions lever
 - **Brute sphere**
 - **Variable:** Giants gain a talent of their choice from both the Brute sphere and the Equipment sphere.
 
-#### Gladiator
+### Gladiator
 
 Trained in the tradition of pure physical prowess, gladiators are known for their ability to overpower lesser combatants, imposing their will upon lesser warriors. There are many different varieties of gladiator, but all of them specialize in putting on shows worthy of an emperor.
 
@@ -316,7 +318,7 @@ Trained in the tradition of pure physical prowess, gladiators are known for thei
 - **Variable:** Gladiators gain either Armor Training, Shield Training, or Gladiator Training a second time from the Equipment sphere.
 - **Variable:** Gladiators gain a talent of their choice from the Gladiator sphere.
 
-#### Guild Training
+### Guild Training
 
 While many combatants learn their arts in courtyards, dojos, or monasteries, those who learn through criminal guilds tend to have many masters, none more cruel and informative than experience. Whether their skills are assembled through observing more experienced thieves and thugs, or beaten into them by uncaring assassins who care more for their guild's reputation than the well-being of its members, the guild trained who survive their training are invariably deadly, fast, and cunning.
 
@@ -325,7 +327,7 @@ While many combatants learn their arts in courtyards, dojos, or monasteries, tho
 - **Alchemy sphere** (poison) package
 - **Variable:** Individuals trained in the Guild Training tradition gain either the Fencing sphere or the Duelist sphere.
 
-#### Hacker
+### Hacker
 
 The hacker fulfills a very underhanded, but vital role in controlling their enemies' technology.
 
@@ -336,7 +338,7 @@ The hacker fulfills a very underhanded, but vital role in controlling their enem
 - **Variable:** Hackers gain a talent from the Tech sphere, or the Trap sphere as a bonus talent.
 - **Drawbacks:** Unsecured
 
-#### Heavy Armsman
+### Heavy Armsman
 
 A heavy armsman specializes in using hammers, axes, and other large weapons to bring down even larger foes.
 
@@ -345,21 +347,23 @@ A heavy armsman specializes in using hammers, axes, and other large weapons to b
 - **Berserker sphere**
 - **Variable:** Individuals trained in the Heavy Armsman tradition gain one Equipment or Berserker talent of their choice.
 
-#### Highlander
+### Highlander
 
 Highlanders are the inhabitants or soldiers who fight for or on behalf of the highlands, a cold, wet, and mountainous terrain. Well adapted to the climate, they make for decent adventurers, being trained in a variety of weapons, which they often dual wield.
+
 - **Equipment:** Gallowglass Training
 - **Duelist sphere**
 - **Variable:** Dual Wielding or Scout sphere, and one additional talent from the chosen sphere.
 
-#### Imperialist
+### Imperialist
 
 Imperialists are the soldiers who fight for or on behalf of the empire. Well trained, and equipped for the part, they make for decent adventurers, being trained in the tools of war.
+
 - **Equipment:** Firearm Proficiency, Knightly Training
 - **Duelist sphere**
 - **Variable:** Beastmastery (ride) package or Warleader sphere.
 
-#### Iron Breaker Style
+### Iron Breaker Style
 
 Eschewing weapons and armor as impediments on the path to self-perfection, students of the iron breaker style learn techniques to harden their bodies into living weapons.
 
@@ -367,7 +371,7 @@ Eschewing weapons and armor as impediments on the path to self-perfection, stude
 - **Berserker sphere**, Greater Sunder
 - **Variable:** Individuals trained in the Iron Breaker Style tradition gain either the Unarmored Training talent from the Equipment sphere or a talent from either the Berserker or Open Hand sphere as a bonus talent.
 
-#### Janjaweed
+### Janjaweed
 
 A man with a horse and a gun; those who possess this martial tradition generally focus in either mounted combat or with gunmanship.
 
@@ -375,7 +379,7 @@ A man with a horse and a gun; those who possess this martial tradition generally
 - **Equipment sphere** (Firearm Proficiency)
 - **Variable:** Janjaweed gain either the Barrage and Sniper spheres, or two talents of their choice from the Beastmastery sphere.
 
-#### Knightly Arts
+### Knightly Arts
 
 Training in the knightly arts includes learning how to wear and maneuver in chainmail, full plate, and other armor designed for warriors who fight in the vanguard, as well as learning how to wield weapons suitable for such combat. In addition, most knights are trained in horsemanship and the art of leadership.
 
@@ -383,17 +387,17 @@ Training in the knightly arts includes learning how to wear and maneuver in chai
 - **Equipment:** Armor Training, Knightly Training, Shield Training
 - **Variable:** Individuals trained in the Knightly Arts tradition gain either the Beastmastery sphere (ride) package, the Warleader sphere, or the Shield sphere as a bonus sphere.
 
-#### Liturgist
+### Liturgist
 
 Liturgist are usually ceremonial or religious servants trained in performing rites and maintaining the morale of the citizenry through public speaking and worship.
 
-**Bonus Talents**
+**Bonus Talents:**
 - **Equipment:** Custom Training (one of the selected weapons must be a favored weapon of your deity or philosophy)
 - **Leadership Sphere** ((follower) package)
 - **Variable:** Liturgists gain either the Base Of Operations talent from the Leadership sphere, or one additional talent of their choice from the Equipment sphere.
 - **Bonus Feat:** Basic Magical Training (selecting either the Death, Fate, or Life sphere)
 
-#### Mechanic
+### Mechanic
 
 A mechanic is an engineer or craftsman adept at the working of machines and other complex systems. While not all engineers will go adventuring, those who do find their knowledge can be remarkably valuable to their allies.
 
@@ -403,7 +407,7 @@ A mechanic is an engineer or craftsman adept at the working of machines and othe
 - **Variable:** Mechanics gain either Firearm Proficiency or Mechanical Training from the Equipment sphere.
 - **Variable:** Mechanics gain either the Barrage sphere or the Sniper sphere.
 
-#### Militia
+### Militia
 
 Militias often rise in communities without the benefit of a formal military, where peasants of all stripes might one day have to take up arms in defense of their homes. While few militiamen have the benefits of formal war training, many are skilled at hunting, tracking, and handling animals, which can be quite handy in times of war.
 
@@ -413,7 +417,7 @@ Militias often rise in communities without the benefit of a formal military, whe
 - **Scout sphere**
 - **Variable:** Individuals with militia training gain an Equipment talent of their choice.
 
-#### Mixed Duelist
+### Mixed Duelist
 
 A popular tradition among reapers, mixed duelists use elegant melee weapons and pistols simultaneously to threaten their foes regardless of positioning.
 
@@ -421,7 +425,7 @@ A popular tradition among reapers, mixed duelists use elegant melee weapons and 
 - **Equipment:** Duelist Training
 - **Dual Wielding sphere**, Impossible Reload, Mixed Assault
 
-#### Monastic Path
+### Monastic Path
 
 Those who would seek enlightenment through contemplation hone their bodies and minds alike. Followers of the monastic path train with a wide variety of challenging weapons, learning truths in every new combat technique and finding greater mysteries as they stretch their boundaries.
 
@@ -430,7 +434,7 @@ Those who would seek enlightenment through contemplation hone their bodies and m
 - **Open Hand sphere**
 - **Variable:** Individuals trained in the Monastic Path tradition gain either the Athletics sphere or the Dual Wielding sphere.
 
-#### Ninjutsu
+### Ninjutsu
 
 Shadowy warriors learn underhanded combat styles, using everything at their disposal to level the playing field against superior forces. Those trained in ninjutsu combine grace with subterfuge, confident in the knowledge that disrupting their opponents shall defeat them even before blood is shed.
 
@@ -439,16 +443,16 @@ Shadowy warriors learn underhanded combat styles, using everything at their disp
 - **Scoundrel sphere**
 - **Variable:** Individuals trained in the Ninjutsu tradition gain either the Scout sphere or the Trap sphere.
 
-#### Noble
+### Noble
 
 Born to privilege and gifted with the time to pursue the art of personal combat.
 
-**Bonus Talents**
+**Bonus Talents:**
 - **Equipment:** Duelist Training, Finesse Fighting
 - **Leadership sphere** (follower) package
 - **Variable:** Nobles gain a bonus talent from either the Duelist or Leadership spheres.
 
-#### Phalanx Soldier
+### Phalanx Soldier
 
 The phalanx is a group of soldiers who combine spears and shields to create an impenetrable wall of death. Even when not flanked by their brothers-in-arms, a phalanx soldier is still a deadly force on any battlefield.
 
@@ -457,7 +461,7 @@ The phalanx is a group of soldiers who combine spears and shields to create an i
 - **Shield sphere**
 - **Variable:** Phalanx soldiers gain either Finesse Fighting from the Equipment sphere or a talent of their choice from the Shield sphere.
 
-#### Pikeman
+### Pikeman
 
 Pikemen are soldiers who specialize in using polearms to take down enemy cavalry and to keep enemies at a safe distance.
 
@@ -466,7 +470,7 @@ Pikemen are soldiers who specialize in using polearms to take down enemy cavalry
 - **Lancer sphere**
 - **Variable:** Pikemen gain either the Guardian sphere or a talent of their choice from the Lancer sphere.
 
-#### Pit Fighter
+### Pit Fighter
 
 Like the gladiator or professional wrestler, the pit fighter puts on shows for money. However, unlike those other prize fighters, in the pits there are few grand traditions and even fewer rules; whoever's alive at the end of the match is the winner.
 
@@ -476,7 +480,7 @@ Like the gladiator or professional wrestler, the pit fighter puts on shows for m
 - **Gladiator sphere**
 - **Variable:** Pit fighters gain one talent of their choice from either the Boxing sphere or the Gladiator sphere.
 
-#### Pirate
+### Pirate
 
 Pirates learn to fight on the decks of ships, where one must be both fast and light in order to avoid being shot or drowned.
 
@@ -485,7 +489,7 @@ Pirates learn to fight on the decks of ships, where one must be both fast and li
 - **Fencing sphere**
 - **Variable:** Pirates gain either the Duelist sphere or the Athletics sphere.
 
-#### Professional Wrestler
+### Professional Wrestler
 
 Professional wrestlers are equal parts showman and combatant. Whether using pain-wracking joint locks or high-flying aerial maneuvers, these skilled individuals revel in their own physical might, relishing the applause that follows a particularly daring stunt.
 
@@ -495,7 +499,7 @@ Professional wrestlers are equal parts showman and combatant. Whether using pain
 - **Wrestling sphere**
 - **Variable:** Professional wrestlers gain one talent of their choice from either the Wrestling sphere or the Gladiator sphere.
 
-#### Pursuer
+### Pursuer
 
 Bounty hunters, trackers, and ruthless assassins alike, a pursuer is a malicious and cruel combatant, harrying their foes with bleeding cuts and carefully placed strikes.
 
@@ -505,7 +509,7 @@ Bounty hunters, trackers, and ruthless assassins alike, a pursuer is a malicious
 - **Variable:** A pursuer gains one (discipline) talent of their choice from the Equipment sphere.
 - **Variable:** A pursuer gains a talent of their choice from the Duelist or Scout sphere.
 
-#### Retiarius
+### Retiarius
 
 This specialized gladiator style typically combines net in order to disable foes before dispatching them with a single stab. While it was born in the arena, the tradition proves effective on the battlefield.
 
@@ -514,7 +518,7 @@ This specialized gladiator style typically combines net in order to disable foes
 - **Gladiator sphere**
 - **Variable:** Individuals trained in the Retiarius tradition gain either the Duelist sphere or the Lancer sphere.
 
-#### Rogue Gunner
+### Rogue Gunner
 
 Aware of the dangers of living on the streets, rogue gunners travel quick, fire fast, and leave anyone who would challenge them in a pool of blood.
 
@@ -523,7 +527,7 @@ Aware of the dangers of living on the streets, rogue gunners travel quick, fire 
 - **Scoundrel sphere**
 - **Variable:** Individuals trained in the Rogue Gunner gain either the Athletics sphere or a Scoundrel talent of their choice.
 
-#### Ruin Delver
+### Ruin Delver
 
 Ruin delving requires quick wits and even quicker reflexes. With a backpack full of gear and a half-baked plan, ruin delvers live by the seat of their pants as they explore the leavings of past civilizations looking for what knowledge and artifacts they can recover.
 
@@ -532,16 +536,16 @@ Ruin delving requires quick wits and even quicker reflexes. With a backpack full
 - **Athletics sphere** (Climb) package, **Rope Swing**
 - **Variable:** Ruin delvers gain a talent of their choice from the Equipment sphere.
 
-#### Sergeant
+### Sergeant
 
 Trained in leading a group of men into battle, sergeants are adept at commanding their men to act as a unit.
 
-**Bonus Talents**
+**Bonus Talents:**
 - **Leadership sphere** (squad leader drawback), (cohort) package, Squad
 - **Warleader sphere**
 - **Variable:** Sergeants gain two talents from the Equipment sphere.
 
-#### Shield Master
+### Shield Master
 
 Shield masters are expert defenders, relying on their shields to defend both themselves and their allies. While some shield masters couple their shields with traditional weapons, others focus so exclusively on their shields that they become as much a weapon as a tool of defense, instead relying on brute force to knock their enemies around the battlefield and keep their allies out of danger.
 
@@ -551,14 +555,14 @@ Shield masters are expert defenders, relying on their shields to defend both the
 - **Variable:** Shield masters gain either the Brute sphere or a talent of their choice from the Equipment sphere.
 - **Variable:** Shield masters gain a talent of their choice from the Shield sphere.
 
-#### Staff Master
+### Staff Master
 
 Whether they are magicians using magic staves as bludgeons or spearmen of exquisite skill, for some all that's needed is speed and a stick to overcome most foes.
 
 **Bonus Talents:**
 - **Equipment:** Finesse Fighting, Spear Dancer, Staff Mastery, Unarmored Training
 
-#### Steppe Rider
+### Steppe Rider
 
 Training on the harsh steppes breeds talented warriors. Whether fierce raiders or guarded nomads, steppe riders are trained in horseback archery, relying on precision and mobility in place of bulky armor or heavy melee weapons.
 
@@ -567,7 +571,7 @@ Training on the harsh steppes breeds talented warriors. Whether fierce raiders o
 - **Beastmastery sphere** (ride) package
 - **Variable:** Steppe riders gain either the Barrage sphere or the Sniper sphere.
 
-#### Stone Thrower
+### Stone Thrower
 
 Masters of the humble sling learn that versatility is key to survival, and a skilled stone thrower quickly learns to use their slings in almost any situation, making them deadly at any range.
 
@@ -576,7 +580,7 @@ Masters of the humble sling learn that versatility is key to survival, and a ski
 - **Barrage sphere**
 - **Variable:** Stone throwers gain a talent of their choice from the Barrage sphere.
 
-#### Street Fighter
+### Street Fighter
 
 Street fighters learn combat in fights with no rules; where fakeouts and a handful of sand are all that stand between winning and losing.
 
@@ -586,7 +590,7 @@ Street fighters learn combat in fights with no rules; where fakeouts and a handf
 - **Scoundrel sphere**
 - **Variable:** Street fighters gain a talent of their choice from either the Brute sphere or the Scoundrel sphere.
 
-#### Tattooed Warrior
+### Tattooed Warrior
 
 Tattooed warriors turn their bodies into weapons through the use of magic symbols engraved onto their very flesh.
 
@@ -595,7 +599,7 @@ Tattooed warriors turn their bodies into weapons through the use of magic symbol
 - **Bonus Feats:** Dragon's Tattoos, Zodiac Tattoos
 - **Special:** Tattooed warriors gain 1 bonus skill point that must be spent on Craft (tattoos) each time they gain a level in any class.
 
-#### Thief
+### Thief
 
 Thieves avoid fair fights whenever possible. Their favorite tactic is to take their opponents unaware, but barring that, a dirty trick or a well-placed feint will let them end the fight quickly.
 
@@ -605,24 +609,26 @@ Thieves avoid fair fights whenever possible. Their favorite tactic is to take th
 - **Fencing sphere**
 - **Variable:** Thieves gain either an Equipment talent of their choice, or a talent from the Scoundrel or Fencing spheres.
 
-#### Tempest Dancer
+### Tempest Dancer
 
 Wielding double-bladed weapons that others find impossible to master, tempest dancers are known for their ability to carve through enemy ranks, their fluid movements beguiling even the most observant opponents.
+
 **Bonus Talents:**
 - **Equipment:** Double Weapon Training
 - **Dual Wielding sphere**
 - **Variable:** Tempest dancers gain either the Armor Training, Unarmored Training, or Finesse Fighting from the Equipment sphere.
 - **Variable:** Tempest Dancers gain a talent of their choice from the Dual Wielding sphere
 
-#### Wandering Martial Artist
+### Wandering Martial Artist
 
 Wandering martial artists, also known as youxia, are passionate warriors living on the fringes of society. They exhibit masterful control over their bodies, using diverse combat styles to defeat their foes and leave their mark on the world.
-**Bonus Talents**
+
+**Bonus Talents:**
 - **Equipment:** Force Redirection Technique, Unarmored Training
 - **Variable:** Wandering martial artists gain either one (discipline) talent of their choice or the Improved Unarmed Strike feat as a bonus feat.
 - **Variable:** Wandering martial artists gain either the Athletics sphere or the Gladiator sphere.
 
-#### Warden
+### Warden
 
 The path of the warden is one of a stalwart protector, often employed as bodyguards or garrisoned soldiers. These warriors know that defense is the best offense, especially when you have friends to outflank your foes.
 
@@ -631,7 +637,7 @@ The path of the warden is one of a stalwart protector, often employed as bodygua
 - **Guardian sphere**
 - **Shield sphere**
 
-#### Weapon Master
+### Weapon Master
 
 Most warriors learn the art of combat in pursuit of a goal, such as serving in the army or to protect themselves while traveling. For the weapon master, mastery of combat is its own reward, and many will seek out exotic weapons and obscure disciplines simply for the joy of having learned them.
 
@@ -646,7 +652,7 @@ Sphere-specific drawbacks must be chosen when a practitioner first gains the ass
 
 **Wiki Note:** If a Base Sphere grants an additional talent (such as via a package selection or drawback) the additional talents do not count as talents spent for abilities that count the number of talents spent in a sphere. (This most often applies to gaining skill points or improving unarmed damage.)
 
-#### Utility Starts
+### Utility Starts
 
 The [utility start] tag is described in Spheres of Guile. It is only possible to take advantage of a combat sphere as a [utility] talent if your game includes a way to gain combat talents restricted to those with the [utility] tag, such as using one of the variants in Chapter 1.
 
@@ -1012,7 +1018,9 @@ Whenever this sphere uses or grants ranks in Intimidate or calls for an Intimida
 
 #### Focused Menace
 
-You do not gain the Strike Fear demoralization. You gain Duel Of Wills with this drawback. **Incompatible:** Braggart
+You do not gain the Strike Fear demoralization. You gain Duel Of Wills with this drawback.
+
+**Incompatible:** Braggart
 
 #### Huge Personality
 
@@ -1242,7 +1250,9 @@ You do not gain the scout ability and cannot select talents that rely on the sco
 
 #### Veteran Warrior
 
-You do not gain ranks in Stealth from the base sphere and cannot select talents that rely on or improve the Stealth skill. You gain Study Technique with this drawback. **Incompatible:** Hidden Eyes
+You do not gain ranks in Stealth from the base sphere and cannot select talents that rely on or improve the Stealth skill. You gain Study Technique with this drawback.
+
+**Incompatible:** Hidden Eyes
 
 ### Shield
 
@@ -1316,11 +1326,15 @@ On a failure the gadget explodes as if instructed to self destruct. A gadget wil
 
 #### Extended Charge
 
-Adding charges to your charge pool requires 2 hours of work, or 1 hour if you have access to an engineering kit. **Incompatible:** Generated Power
+Adding charges to your charge pool requires 2 hours of work, or 1 hour if you have access to an engineering kit.
+
+**Incompatible:** Generated Power
 
 #### Generated Power
 
-Gain the Generator legendary talent from this drawback. You lose the ability to innately add charges to your charge pool and can only charge gadgets using generators. **Incompatible:** Extended Charge
+Gain the Generator legendary talent from this drawback. You lose the ability to innately add charges to your charge pool and can only charge gadgets using generators.
+
+**Incompatible:** Extended Charge
 
 #### Imbued Gadgets
 
@@ -1364,7 +1378,7 @@ You and gizmos you craft cannot deplete batteries or benefit from battery use ab
 
 You do not gain a Tinker package. You gain any Tinker sphere talent that does not require a package.
 
-**Note**: You may not take the Expanded Tinkering talent while you possess this drawback, you must "buy back" this drawback to gain your first Tinker package.
+**Note:** You may not take the Expanded Tinkering talent while you possess this drawback, you must "buy back" this drawback to gain your first Tinker package.
 
 #### Specific Mechanoids
 
@@ -1372,13 +1386,13 @@ When you first gain the (transportation) Tinker package, choose one of the templ
 
 This drawback does not grant a bonus talent.
 
-**Note**: This Tinker sphere drawback grants the benefits of a legendary talent to enable certain thematic options. GMs should approve this drawback the same as they would individually approve a legendary talent.
+**Note:** This Tinker sphere drawback grants the benefits of a legendary talent to enable certain thematic options. GMs should approve this drawback the same as they would individually approve a legendary talent.
 
 #### Tinker Tradition
 
 You gain a Tinker tradition (see **Section 4.4: Gamemaster's Toolkit, Tinker Traditions** for more).
 
-**Special**: Unlike a normal sphere drawback, gaining a Tinker tradition grants you 1 bonus Tinker talent per 2 Tinker tradition drawbacks your Tinker tradition possesses.
+**Special:** Unlike a normal sphere drawback, gaining a Tinker tradition grants you 1 bonus Tinker talent per 2 Tinker tradition drawbacks your Tinker tradition possesses.
 
 ### Trap
 

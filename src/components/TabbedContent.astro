@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import ArticleTOC from '@/components/ArticleTOC.astro';
 import EntryCardList from '@/components/EntryCardList.astro';
+import MobileToc from '@/components/MobileToc.astro';
 import { buildTocTree, type RenderedHeading } from '@/lib/articleToc';
 import type { TocNode } from '@/lib/articleToc';
 import type { BookMeta, TagEntry } from '@/lib/types';
@@ -95,6 +96,21 @@ function collectTocIds(items: TocNode[]): string[] {
   return items.flatMap((item) => [item.id, ...collectTocIds(item.children)]);
 }
 
+function flattenTocChildren(nodes: TocNode[]): Array<{ id: string; label: string }> {
+  return nodes.flatMap((node) => [
+    { id: node.id, label: node.label },
+    ...flattenTocChildren(node.children),
+  ]);
+}
+
+function toMobileTocItems(items: TocNode[]) {
+  return items.map((item) => ({
+    id: item.id,
+    label: item.label,
+    children: flattenTocChildren(item.children),
+  }));
+}
+
 // Pre-render all tabs: article entries plus optional same-named slots.
 const renderedTabs = await Promise.all(
   // fallow-ignore-next-line complexity
@@ -131,9 +147,10 @@ const renderedTabs = await Promise.all(
     return { slug: tab.slug, Content, tocItems, slotHtml };
   })
 );
-const initialTabTocIds = new Set(
-  collectTocIds(renderedTabs.find((rendered) => rendered.slug === initialTab)?.tocItems ?? []),
-);
+const initialTabTocItems =
+  renderedTabs.find((rendered) => rendered.slug === initialTab)?.tocItems ?? [];
+const initialTabTocIds = new Set(collectTocIds(initialTabTocItems));
+const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
 ---
 
 <!-- fallow-ignore-next-line complexity -->
@@ -155,6 +172,17 @@ const initialTabTocIds = new Set(
       </button>
     ))}
   </nav>
+
+  {hasAnyToc && (
+    <MobileToc
+      items={toMobileTocItems(initialTabTocItems)}
+      class="tabbed-mobile-toc article-mobile-toc"
+      bodyClass="article-mobile-toc-body"
+      pagefindIgnore
+      sticky
+      hidden={initialTabTocItems.length === 0}
+    />
+  )}
 
   <div class="tab-panels">
     {tabs.map((tab) => {
@@ -188,6 +216,22 @@ const initialTabTocIds = new Set(
           <template data-toc-template={tab.slug}>
              {tocItems.length > 0 && <ArticleTOC items={tocItems} system={tab.system ?? system} />}
           </template>
+          {hasAnyToc && (
+            <template data-mobile-toc-template={tab.slug}>
+              {toMobileTocItems(tocItems).map((item) => (
+                <div>
+                  <a href={`#${item.id}`} class="sphere-mobile-toc-link">{item.label}</a>
+                  {item.children.length > 0 && (
+                    <div class="sphere-mobile-toc-sub">
+                      {item.children.map((child) => (
+                        <a href={`#${child.id}`}>{child.label}</a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </template>
+          )}
           {tab.description && <p class="tab-description">{tab.description}</p>}
           {tab.RulesContent && (
             <div class="tab-rules-callout">
@@ -358,6 +402,19 @@ const initialTabTocIds = new Set(
           sidebar.prepend(template.content.cloneNode(true));
         }
       }
+
+      var mobileToc = container.querySelector('.tabbed-mobile-toc');
+      if (mobileToc) {
+        var mobileTemplate = container.querySelector('template[data-mobile-toc-template="' + activeSlug + '"]');
+        var mobileBody = mobileToc.querySelector('.sphere-mobile-toc-body');
+        if (mobileTemplate && mobileBody) {
+          mobileBody.replaceChildren(mobileTemplate.content.cloneNode(true));
+          mobileToc.hidden = mobileBody.childElementCount === 0;
+        } else {
+          mobileToc.hidden = true;
+        }
+        mobileToc.open = false;
+      }
       
       // Update book card visibility if tab is builder
       var targetActivePanel = container.querySelector('.tab-panel[data-tab-panel="' + activeSlug + '"]');
@@ -479,10 +536,30 @@ const initialTabTocIds = new Set(
     margin-top: var(--tab-nav-clearance, 50px);
   }
 
+  .tabbed-mobile-toc {
+    margin: 0 0 var(--sp-4);
+  }
+
+  .sphere-mobile-toc.tabbed-mobile-toc[hidden] {
+    display: none;
+  }
+
   /* The sidebar stacks below the content, so it needs no tab-rail offset. */
   @media (max-width: 1000px) {
     :global(.article-content:has(.tabbed-content) .article-sidebar) {
       margin-top: var(--sp-6);
+    }
+    :global(.article-content:has(.tabbed-mobile-toc:not([hidden])) .article-sidebar .article-toc) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :global(.content-area--mobile-flush) .tab-nav {
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: var(--sp-4);
+      padding-right: var(--sp-4);
     }
   }
 
@@ -493,6 +570,10 @@ const initialTabTocIds = new Set(
       padding-left: var(--sp-4);
       padding-right: var(--sp-4);
       gap: 2px;
+    }
+    :global(.content-area--mobile-flush) .tab-nav {
+      margin-left: 0;
+      margin-right: 0;
     }
     .tab {
       font-size: var(--fs-2xs);
