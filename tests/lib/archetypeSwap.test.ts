@@ -447,6 +447,16 @@ describe("boundLevels", () => {
       "This ability replaces the cult ability gained at 1st level.",
       [1],
     ],
+    [
+      "Bonus Feats",
+      "This replaces the bonus feat gained at 4th level and the bonus feat gained at 8th level.",
+      [4, 8],
+    ],
+    [
+      "Bonus Feats",
+      "This replaces the 4th- and 8th-level bonus feats.",
+      [4, 8],
+    ],
   ])("reads the levels of %s", (baseName, rules, levels) => {
     expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);
   });

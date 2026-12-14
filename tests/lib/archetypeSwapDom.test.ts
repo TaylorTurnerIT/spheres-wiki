@@ -11,6 +11,7 @@ import {
   sourceSubAbility,
   splitCellText,
 } from "../../src/lib/archetypeSwapTable";
+import { buildSpecialCell } from "../../src/lib/specialFeatureLink";
 
 const BASE = [
   { id: "bond-su", name: "Bond (Su)", level: 1 },
@@ -36,6 +37,7 @@ function renderPage(): void {
   const pageOrder = [BASE[0], BASE[2], BASE[1]];
   document.body.innerHTML = `
     <span id="class-val-hitDie">10</span>
+    <span id="class-val-skillRanks">4</span>
     <nav class="sphere-mobile-toc-body">${pageOrder
       .map(
         (f) =>
@@ -43,12 +45,12 @@ function renderPage(): void {
       )
       .join("")}</nav>
     <table class="class-progression-table">
-      <thead><tr><th>Level</th><th>Base Attack Bonus</th><th>Special</th></tr></thead>
+      <thead><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Special</th></tr></thead>
       <tbody>
-        <tr><td>1st</td><td>+1</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
-        <tr><td>2nd</td><td>+2</td><td>${link("trick", "Trick")}</td></tr>
-        <tr><td>3rd</td><td>+3</td><td>${link("training", "Training")}</td></tr>
-        <tr><td>4th</td><td>+4</td><td>Bond +2 (acid, cold), trick</td></tr>
+        <tr><td>1st</td><td>+1</td><td>+0</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
+        <tr><td>2nd</td><td>+2</td><td>+0</td><td>${link("trick", "Trick")}</td></tr>
+        <tr><td>3rd</td><td>+3</td><td>+1</td><td>${link("training", "Training")}</td></tr>
+        <tr><td>4th</td><td>+4</td><td>+1</td><td>Bond +2 (acid, cold), trick</td></tr>
       </tbody>
     </table>
     <main>${pageOrder.map(card).join("")}</main>
@@ -81,7 +83,7 @@ const archetypeName = () => "Arc";
 /** Replace the last two Special cells with plain text. */
 function renderSpecial(third: string, fourth: string): void {
   const cells = document.querySelectorAll(
-    ".class-progression-table td:nth-child(3)",
+    ".class-progression-table td:nth-child(4)",
   );
   cells[2].textContent = third;
   cells[3].textContent = fourth;
@@ -99,7 +101,7 @@ const visibleCards = () =>
   Array.from(document.querySelectorAll<HTMLElement>(".class-feature"))
     .filter((node) => node.style.display !== "none")
     .map((node) => node.id);
-const special = () => texts(".class-progression-table td:nth-child(3)");
+const special = () => texts(".class-progression-table td:nth-child(4)");
 
 beforeEach(renderPage);
 
@@ -293,7 +295,12 @@ describe("applyArchetypeSwap", () => {
       [
         feature("merge", "Merge", {
           replaces: ["bond-su", "trick"],
-          classOverrides: { hitDie: "d8", babProgression: "half" },
+          classOverrides: {
+            hitDie: "d8",
+            skillRanks: "6 + Int modifier",
+            babProgression: "half",
+            fortSaveProgression: "good",
+          },
         }),
       ],
       archetypeName,
@@ -304,11 +311,18 @@ describe("applyArchetypeSwap", () => {
     expect(hrefs(".toc-list a")).toEqual(["#merge", "#training"]);
     expect(hrefs(".sphere-mobile-toc-body a")).toEqual(["#merge", "#training"]);
     expect(texts("#class-val-hitDie")).toEqual(["8"]);
+    expect(texts("#class-val-skillRanks")).toEqual(["6"]);
     expect(texts(".class-progression-table td:nth-child(2)")).toEqual([
       "+0",
       "+1",
       "+1",
       "+2",
+    ]);
+    expect(texts(".class-progression-table td:nth-child(3)")).toEqual([
+      "+2",
+      "+3",
+      "+3",
+      "+4",
     ]);
   });
 
@@ -461,12 +475,54 @@ describe("plain table cells", () => {
     expect(matchBaseFeature("Channeling", names)).toBeUndefined();
   });
 
-  it("matches plural base feature names against singular table entries", () => {
+  it("matches plural base feature names and curly apostrophes against table entries", () => {
     const pluralNames = new Map([
       ["bonus-feats", "Bonus Feats"],
       ["wraith-haunts", "Wraith Haunts"],
+      ["thiefs-mark", "Thief’s Mark (Ex)"],
     ]);
     expect(matchBaseFeature("Bonus feat", pluralNames)).toBe("bonus-feats");
     expect(matchBaseFeature("Wraith haunt", pluralNames)).toBe("wraith-haunts");
+    expect(matchBaseFeature("thief's mark +1", pluralNames)).toBe(
+      "thiefs-mark",
+    );
+  });
+
+  it("merges recurring specialSource base features into populated table cells", () => {
+    const baseNames = new Map([
+      ["technician-inventions", "Inventions"],
+      ["technician-danger-sense", "Danger Sense (Ex)"],
+    ]);
+    const cell = buildSpecialCell(
+      [{ id: "technician-danger-sense", name: "Danger Sense (Ex)" }],
+      "Danger sense +1, invention (2)",
+      baseNames,
+    );
+    expect(cell).toContain('href="#technician-danger-sense"');
+    expect(cell).toContain('href="#technician-inventions"');
+    expect(cell).toContain(">invention (2)</a>");
+  });
+
+  it("keeps both non-exclusive archetypes when stacking replacements at different levels", () => {
+    applyArchetypeSwap(
+      document,
+      [
+        feature("alpha", "Alpha", {
+          archetypeId: "one",
+          level: 1,
+          replaces: ["bond-su"],
+          mutuallyExclusive: false,
+        }),
+        feature("beta", "Beta", {
+          archetypeId: "two",
+          level: 3,
+          replaces: ["bond-su"],
+          mutuallyExclusive: false,
+        }),
+      ],
+      (id) => id.toUpperCase(),
+    );
+
+    expect(special()[3]).toBe("Alpha, Beta, trick");
   });
 });

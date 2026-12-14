@@ -9,7 +9,12 @@ import {
   type SwapFeature,
   type SwapPlan,
 } from "@/lib/archetypeSwap";
-import { computeBAB, formatBAB } from "@/lib/classProgression";
+import {
+  computeBAB,
+  computeSave,
+  formatBAB,
+  formatSave,
+} from "@/lib/classProgression";
 
 interface CellNames {
   archetype: (id: string) => string;
@@ -51,15 +56,19 @@ function matchedNameLength(text: string, name: string): number | null {
   return null;
 }
 
+function normalizeFeatureText(text: string): string {
+  return text.replaceAll("’", "'").toLowerCase();
+}
+
 /** The base feature that a plain cell entry names; the longest name wins. */
 export function matchBaseFeature(
   text: string,
   baseNames: ReadonlyMap<string, string>,
 ): string | undefined {
-  const entry = text.toLowerCase();
+  const entry = normalizeFeatureText(text);
   let match: { id: string; length: number } | undefined;
   for (const [id, baseName] of baseNames) {
-    const name = baseName.replace(ABILITY_TYPE_RE, "").toLowerCase();
+    const name = normalizeFeatureText(baseName.replace(ABILITY_TYPE_RE, ""));
     const length = matchedNameLength(entry, name);
     if (length === null) continue;
     if (length > (match?.length ?? 0)) match = { id, length };
@@ -97,22 +106,32 @@ function namingReplacers<F extends RulesFeature>(
   return named.length > 0 ? named : replacers;
 }
 
+function textNodeEntries(
+  text: string,
+  baseNames: ReadonlyMap<string, string>,
+): CellEntry[] {
+  return splitCellText(text).map((part) => ({
+    baseId: matchBaseFeature(part, baseNames),
+    node: document.createTextNode(part),
+  }));
+}
+
 function cellEntries(
   cell: Element,
   baseNames: ReadonlyMap<string, string>,
 ): CellEntry[] {
-  const links = Array.from(cell.querySelectorAll("a.table-feature-link"));
-  if (links.length > 0) {
-    return links.map((link) => ({
-      baseId: link.getAttribute("href")?.slice(1),
-      node: link,
-    }));
+  const entries: CellEntry[] = [];
+  for (const child of Array.from(cell.childNodes)) {
+    if (child instanceof Element && child.matches("a.table-feature-link")) {
+      entries.push({
+        baseId: child.getAttribute("href")?.slice(1),
+        node: child,
+      });
+    } else if (child.nodeType === Node.TEXT_NODE) {
+      entries.push(...textNodeEntries(child.textContent ?? "", baseNames));
+    }
   }
-  if (cell.children.length > 0) return [];
-  return splitCellText(cell.textContent ?? "").map((text) => ({
-    baseId: matchBaseFeature(text, baseNames),
-    node: document.createTextNode(text),
-  }));
+  return entries;
 }
 
 function replacementLink(feature: SwapFeature, names: CellNames): Node {
@@ -154,6 +173,21 @@ function replacersAt<F extends RulesFeature>(
   });
 }
 
+function pickReplacersByArchetype<F extends RulesFeature>(
+  named: readonly F[],
+  level: number,
+): F[] {
+  const byArchetype = new Map<string, F[]>();
+  for (const feature of named) {
+    const group = byArchetype.get(feature.archetypeId);
+    if (group) group.push(feature);
+    else byArchetype.set(feature.archetypeId, [feature]);
+  }
+  return [...byArchetype.values()].flatMap((group) =>
+    pickReplacers(group, level),
+  );
+}
+
 function swapCell<F extends RulesFeature>(
   cell: Element,
   level: number,
@@ -179,7 +213,7 @@ function swapCell<F extends RulesFeature>(
       return [alterers ? alteredEntry(node, alterers, names) : node];
     }
     const named = namingReplacers(replacers, node);
-    const fresh = pickReplacers(named, level).filter(
+    const fresh = pickReplacersByArchetype(named, level).filter(
       (f) => !listed.has(f.featureId),
     );
     for (const feature of fresh) listed.add(feature.featureId);
@@ -215,6 +249,24 @@ function specialCells(root: ParentNode): { level: number; cell: Element }[] {
 }
 
 const VALID_BAB_PROGRESSIONS = new Set(["full", "3/4", "half"]);
+const VALID_SAVE_PROGRESSIONS = new Set(["good", "poor"]);
+const SAVE_HEADER_PATTERNS: Record<string, RegExp> = {
+  fortSaveProgression: /fort\s*save/i,
+  refSaveProgression: /ref\s*save/i,
+  willSaveProgression: /will\s*save/i,
+};
+
+function setOverrideCellText(
+  cell: Element,
+  value: string,
+  archetypeName: string,
+): void {
+  const text = document.createElement("span");
+  text.className = "override-text";
+  text.title = `Overridden by ${archetypeName}`;
+  text.textContent = value;
+  cell.replaceChildren(text);
+}
 
 /** Rewrite the Base Attack Bonus column when an archetype overrides BAB progression. */
 export function applyBabOverride(
@@ -227,11 +279,31 @@ export function applyBabOverride(
     root,
     /^(?:base attack bonus|bab)$/i,
   )) {
-    const text = document.createElement("span");
-    text.className = "override-text";
-    text.title = `Overridden by ${archetypeName}`;
-    text.textContent = formatBAB(computeBAB(level, progression));
-    cell.replaceChildren(text);
+    setOverrideCellText(
+      cell,
+      formatBAB(computeBAB(level, progression)),
+      archetypeName,
+    );
+  }
+}
+
+/** Rewrite a Fort/Ref/Will save column when an archetype overrides that save progression. */
+export function applySaveOverride(
+  root: ParentNode,
+  overrideKey: string,
+  progression: string,
+  archetypeName: string,
+): void {
+  const headerPattern = SAVE_HEADER_PATTERNS[overrideKey];
+  if (!headerPattern || !VALID_SAVE_PROGRESSIONS.has(progression)) return;
+  const table = root.querySelector<HTMLElement>(".class-progression-table");
+  const isPrestige = table?.dataset.isPrestige === "true";
+  for (const { level, cell } of tableColumnCells(root, headerPattern)) {
+    setOverrideCellText(
+      cell,
+      formatSave(computeSave(level, progression, isPrestige)),
+      archetypeName,
+    );
   }
 }
 

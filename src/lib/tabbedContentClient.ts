@@ -148,9 +148,6 @@ function updateSidebarForTab(
     );
     if (template) {
       sidebar.prepend(template.content.cloneNode(true));
-      if ((window as any).reinitArticleToc) {
-        (window as any).reinitArticleToc();
-      }
       document.dispatchEvent(new CustomEvent("article-toc:reinit"));
     }
   }
@@ -187,8 +184,10 @@ function bindSphereFilters(container: HTMLElement, signal: AbortSignal): void {
       ];
       const applyFilter = () => {
         for (const card of cards) {
-          card.hidden =
+          const filterHidden =
             select.value !== "all" && card.dataset.filterKey !== select.value;
+          card.dataset.filterHidden = String(filterHidden);
+          card.hidden = card.dataset.prefHidden === "true" || filterHidden;
         }
       };
       select.addEventListener("change", applyFilter, { signal });

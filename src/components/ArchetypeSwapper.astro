@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import { stripBodySource } from '@/lib/renderBody';
 import type { ArchetypeFeatureEntry } from '@/lib/types';
 
 interface ArchetypeOption {
@@ -22,11 +21,7 @@ interface Props {
 const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
 
 async function renderFeatureContent(collEntry: any) {
-  if (!collEntry) return null;
-  const rawBody = collEntry.body ?? '';
-  const cleanBody = stripBodySource(rawBody);
-  const target = cleanBody === rawBody ? collEntry : { ...collEntry, body: cleanBody, rendered: undefined };
-  return (await render(target)).Content;
+  return collEntry ? (await render(collEntry)).Content : null;
 }
 
 function serializeFeature(feature: ArchetypeFeatureEntry) {
@@ -313,7 +308,12 @@ document.addEventListener('astro:page-load', () => {
       opt.$div.remove();
       delete opt.$div;
     }
+    const wasActive = activeTomSelect.activeOption?.dataset?.value === optValue;
     activeTomSelect.updateOption(optValue, opt);
+    // Keep keyboard navigation from getting stranded on a disabled activeOption.
+    if (disabled && wasActive) {
+      activeTomSelect.clearActiveOption();
+    }
   }
 
   function syncOptionCompatibility(currentSelected: string[]): void {

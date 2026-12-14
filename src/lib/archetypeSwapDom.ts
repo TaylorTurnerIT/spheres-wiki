@@ -14,6 +14,7 @@ import {
 } from "@/lib/archetypeSwap";
 import {
   applyBabOverride,
+  applySaveOverride,
   applyTableSwap,
   tableLevels,
 } from "@/lib/archetypeSwapTable";
@@ -433,8 +434,17 @@ function isClassSkillsDelta(value: string): boolean {
   );
 }
 
+const SAVE_OVERRIDE_KEYS = new Set([
+  "fortSaveProgression",
+  "refSaveProgression",
+  "willSaveProgression",
+]);
+
 function formatOverrideValue(key: string, value: string): string {
   if (key === "hitDie") return value.replace(/^d/i, "");
+  if (key === "skillRanks") {
+    return value.replace(/\s*\+\s*Int(?:elligence)?\s+modifier$/i, "");
+  }
   return value;
 }
 
@@ -448,6 +458,10 @@ function applyClassOverrides(
     for (const [key, value] of Object.entries(feature.classOverrides)) {
       if (key === "babProgression") {
         applyBabOverride(root, value, archetype);
+        continue;
+      }
+      if (SAVE_OVERRIDE_KEYS.has(key)) {
+        applySaveOverride(root, key, value, archetype);
         continue;
       }
       const target = root.querySelector(`#class-val-${escapeSelectorId(key)}`);

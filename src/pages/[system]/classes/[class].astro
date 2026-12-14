@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { url } from "@/lib/url";
-import { specialFeatureLink } from "@/lib/specialFeatureLink";
+import { buildSpecialCell } from "@/lib/specialFeatureLink";
 import WikiPage from '@/layouts/WikiPage.astro';
 import SourceBookCallout from '@/components/SourceBookCallout.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
@@ -21,7 +21,6 @@ import {
   compactProvenance,
   resolveEffectivePowerEdition,
 } from '@/lib/contentPreferences';
-import { stripBodySource } from '@/lib/renderBody';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry, ArchetypeEntry, ArchetypeFeatureEntry, BookMeta, TagEntry } from '@/lib/types';
 import { compareByLevel, ordinal } from '@/lib/levelLabel';
@@ -266,14 +265,7 @@ type RenderedTrait = { trait: ClassTraitEntry; Content: any; sourceBookTitle: st
 type RenderedFeature = { feature: ClassFeatureEntry; Content: any; traits: RenderedTrait[]; sourceBookTitle: string | null };
 
 async function renderEntryContent(collEntry: any): Promise<any> {
-  if (!collEntry) return null;
-  const rawBody = collEntry.body || '';
-  const cleanBody = stripBodySource(rawBody);
-  const target =
-    cleanBody !== rawBody
-      ? { ...collEntry, body: cleanBody, rendered: undefined }
-      : collEntry;
-  return (await render(target)).Content;
+  return collEntry ? (await render(collEntry)).Content : null;
 }
 
 async function renderClassTrait(trait: ClassTraitEntry): Promise<RenderedTrait> {
@@ -317,6 +309,8 @@ const BONUS_TALENTS_DESC =
   "All characters gain two bonus magic talents the first time they gain a level in a class with the casting class feature, regardless of which class is chosen.";
 const CAM_DESC = "Casting Ability Modifier";
 
+const baseFeatureNameMap = new Map(featureEntries.map((f) => [f.id, f.name]));
+
 interface TableRow { cells: string[]; level: number; }
 const tableRows: TableRow[] = [];
 for (let lvl = 1; lvl <= maxLevel; lvl++) {
@@ -328,9 +322,11 @@ for (let lvl = 1; lvl <= maxLevel; lvl++) {
   ];
 
   const featsAtLevel = featuresByLevel[lvl] || [];
-  const special = featsAtLevel.length > 0
-    ? featsAtLevel.map(f => specialFeatureLink(f.id, f.name, classTable?.specialSource?.[lvl])).join(", ")
-    : (classTable?.specialSource?.[lvl] || "—");
+  const special = buildSpecialCell(
+    featsAtLevel,
+    classTable?.specialSource?.[lvl],
+    baseFeatureNameMap,
+  );
 
   const extraVals = classTable?.extraRowData?.[lvl] || [];
   const paddedExtras = (classTable?.extraHeaders || []).map((_, i) => extraVals[i] || "—");
@@ -524,7 +520,7 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
 
       {tableRows.length > 0 && (
         <>
-          <ClassProgressionTable clsName={cls.name} allHeaders={allHeaders} tableRows={tableRows} />
+          <ClassProgressionTable clsName={cls.name} allHeaders={allHeaders} tableRows={tableRows} isPrestige={isPrestige} />
           {hasCasting && (
             <>
               <span id="class-table-bonus-talents-desc" class="sr-only">{BONUS_TALENTS_DESC}</span>

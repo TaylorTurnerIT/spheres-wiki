@@ -1,4 +1,9 @@
+import rehypeStringify from "rehype-stringify";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
 import { describe, expect, it } from "vitest";
+import remarkStripBodySource from "../../src/lib/remarkStripBodySource";
 import {
   type FragmentHeading,
   findBaseAbilityByMarker,
@@ -358,5 +363,17 @@ describe("findBaseAbilityByMarker", () => {
     expect(findBaseAbilityByMarker(abilities, "transfer")).toEqual(
       abilities[1],
     );
+  });
+});
+
+describe("remarkStripBodySource", () => {
+  it("strips trailing italic Source paragraphs while keeping regular body text", async () => {
+    const file = await unified()
+      .use(remarkParse)
+      .use(remarkStripBodySource)
+      .use(remarkRehype)
+      .use(rehypeStringify)
+      .process("Body rules.\n\n*Source: Ultimate Spheres of Power*");
+    expect(String(file)).toBe("<p>Body rules.</p>");
   });
 });

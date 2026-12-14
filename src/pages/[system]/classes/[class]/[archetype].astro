@@ -33,7 +33,6 @@ import {
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
 import { classOverrideLabel } from '@/lib/archetypeSwap';
 import { classTraitDetailPath } from '@/lib/classAttachments';
-import { stripBodySource } from '@/lib/renderBody';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
 import type { ClassEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition } from '@/lib/types';
@@ -288,24 +287,17 @@ const {
 const sysConfig = resolveSystem(system!)!;
 const searchFilter = getSystemSearchFilter(system!);
 
-async function renderStrippedContent(collEntry: any): Promise<any> {
-  if (!collEntry) return null;
-  const rawBody = collEntry.body || '';
-  const cleanBody = stripBodySource(rawBody);
-  const target =
-    cleanBody !== rawBody
-      ? { ...collEntry, body: cleanBody, rendered: undefined }
-      : collEntry;
-  return (await render(target)).Content;
+async function renderEntryContent(collEntry: any): Promise<any> {
+  return collEntry ? (await render(collEntry)).Content : null;
 }
 
-const ArchetypeContent = await renderStrippedContent(archetypeCollEntry);
+const ArchetypeContent = await renderEntryContent(archetypeCollEntry);
 
 type RenderedFeature = { feature: ArchetypeFeatureEntry; Content: any };
 const featureRendered: RenderedFeature[] = await Promise.all(
   features.map(async (feature) => ({
     feature,
-    Content: await renderStrippedContent(featureCollEntries.get(feature.id)),
+    Content: await renderEntryContent(featureCollEntries.get(feature.id)),
   })),
 );
 

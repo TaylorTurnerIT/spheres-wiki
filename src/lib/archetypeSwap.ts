@@ -24,6 +24,9 @@ const CLASS_OVERRIDE_LABELS: Record<string, string> = {
   classSkills: "class skills",
   skillRanks: "skill ranks",
   babProgression: "base attack bonus",
+  fortSaveProgression: "Fortitude save",
+  refSaveProgression: "Reflex save",
+  willSaveProgression: "Will save",
   savingThrows: "saving throws",
 };
 
@@ -289,6 +292,7 @@ const WORD_ORDINALS: Record<string, number> = {
 const WORD_ORDINAL_PATTERN = Object.keys(WORD_ORDINALS).join("|");
 const SINGLE_ORDINAL = String.raw`(?:\d+(?:st|nd|rd|th)|${WORD_ORDINAL_PATTERN})`;
 const ORDINALS = `${SINGLE_ORDINAL}(?:(?:,? (?:and|or)|,) ${SINGLE_ORDINAL})*`;
+const HYPHEN_ORDINALS = `${SINGLE_ORDINAL}-?(?:(?:,? (?:and|or)|,) ${SINGLE_ORDINAL}-?)*`;
 const CARDINALS = String.raw`\d+(?:(?:,? (?:and|or)|,) \d+)*`;
 
 const SHORT_BASE_ALIASES: Record<string, readonly string[]> = {
@@ -323,24 +327,44 @@ function extractLevelNumbers(segment: string): number[] {
     .filter((value) => Number.isFinite(value));
 }
 
-/**
- * The levels of `baseName` that a feature's rules say it replaces, such as
- * "replaces the bonus feat gained at 8th level", "at first level", or
- * "at level 4". Empty means the whole feature.
- */
-export function boundLevels(html: string, baseName: string): number[] {
-  const name = targetNamePattern(baseName);
-  const atTarget = `\\breplaces\\b[^.;]*?\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at`;
+function extractLevelsFromClause(clause: string, name: string): number[] {
+  const atTarget = `\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at`;
   const patterns = [
     `${atTarget} (${ORDINALS}) levels?`,
     `${atTarget} levels (${CARDINALS})\\b`,
     `${atTarget} level (\\d+)\\b`,
-    `\\breplaces\\b[^.;]*?\\b(${SINGLE_ORDINAL})[- ]level ${name}`,
+    `\\b(${HYPHEN_ORDINALS})[- ]level ${name}`,
   ];
-  const text = plainText(html);
   return patterns
-    .flatMap((pattern) => Array.from(text.matchAll(new RegExp(pattern, "gi"))))
+    .flatMap((pattern) =>
+      Array.from(clause.matchAll(new RegExp(pattern, "gi"))),
+    )
     .flatMap((match) => extractLevelNumbers(match[1]));
+}
+
+/**
+ * The levels of `baseName` that a feature's rules say it replaces, such as
+ * "replaces the bonus feat gained at 8th level", "at first level",
+ * "4th- and 8th-level bonus feats", or "at level 4". Empty means the whole feature.
+ */
+export function boundLevels(html: string, baseName: string): number[] {
+  const name = targetNamePattern(baseName);
+  const text = plainText(html);
+  const clauses = Array.from(
+    text.matchAll(/\breplaces\b([^.;]*)/gi),
+    (match) => match[1],
+  );
+  const seen = new Set<number>();
+  const levels: number[] = [];
+  for (const clause of clauses) {
+    for (const level of extractLevelsFromClause(clause, name)) {
+      if (!seen.has(level)) {
+        seen.add(level);
+        levels.push(level);
+      }
+    }
+  }
+  return levels;
 }
 
 /**

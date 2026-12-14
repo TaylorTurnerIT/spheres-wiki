@@ -65,8 +65,14 @@ function syncTocCategoriesAndGroups(): void {
       const subLinks = Array.from(
         category.querySelectorAll<HTMLElement>("[data-toc-item]"),
       );
-      if (subLinks.length === 0) return;
-      category.hidden = !subLinks.some((link) => !link.hidden);
+      if (subLinks.length > 0) {
+        category.hidden = !subLinks.some((link) => !link.hidden);
+        return;
+      }
+      const catLink = category.querySelector<HTMLElement>(".toc-cat-link");
+      if (catLink?.dataset.prefHidden !== undefined) {
+        category.hidden = catLink.hidden;
+      }
     });
 
   document.querySelectorAll<HTMLElement>(".toc .toc-group").forEach((group) => {
@@ -95,6 +101,25 @@ function syncEmptyContainers(
   });
 }
 
+function syncTraitCatalogVisibility(): void {
+  document
+    .querySelectorAll<HTMLElement>(".trait-catalog-wrapper")
+    .forEach((wrapper) => {
+      const items = Array.from(
+        wrapper.querySelectorAll<HTMLElement>(".entry-card-block"),
+      );
+      if (items.length === 0) return;
+      const allPrefHidden = items.every(
+        (item) => item.dataset.prefHidden === "true",
+      );
+      const toggle = document.querySelector<HTMLElement>(
+        `.trait-catalog-toggle[aria-controls="${wrapper.id}"]`,
+      );
+      if (toggle) toggle.hidden = allPrefHidden;
+      if (allPrefHidden) wrapper.hidden = true;
+    });
+}
+
 function syncCollapsibleSections(): void {
   syncEmptyContainers(".collapsible-section");
   syncEmptyContainers(".dual-sphere-card", ".dual-sphere-entries > li");
@@ -104,6 +129,8 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".arc-class-group", ".arc-entry");
   // Reads the class groups' hidden state, so it must run after the line above.
   syncEmptyContainers(".arc-system-block", ".arc-class-group");
+  syncEmptyContainers(".arc-section", ".arc-class-group");
+  syncTraitCatalogVisibility();
 }
 
 /** Provenance tokens that the default Polished mode can hide or reveal. */
