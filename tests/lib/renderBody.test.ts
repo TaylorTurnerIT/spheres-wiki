@@ -309,11 +309,25 @@ describe("renderPrerequisitesHtml", () => {
   });
 
   it("preserves non-linkable prerequisites cleanly", async () => {
-    const html = await renderPrerequisitesHtml("Kingking 3rd level", {
+    const html = await renderPrerequisitesHtml("or Kingking 3rd level", {
       system: "guile",
     });
     expect(html).toContain("/guile/classes/kingking/");
+    expect(html).toContain("or <a ");
     expect(html).toContain(">Kingking</a> 3rd level");
+  });
+
+  it("does not emit broken /pf1e/classes/ links or strip archetype prefixes", async () => {
+    const html = await renderPrerequisitesHtml(
+      "Paladin 3rd level, monk 3, Animal Companion class feature, Mechanized brawler 20th level, Arcane scholar 5th level",
+      { system: "power" },
+    );
+    expect(html).not.toContain("/pf1e/classes/");
+    expect(html).not.toContain("/classes/scholar/");
+    expect(html).toContain("Paladin 3rd level");
+    expect(html).toContain("monk 3");
+    expect(html).toContain("Mechanized brawler 20th level");
+    expect(html).toContain("Arcane scholar 5th level");
   });
 });
 

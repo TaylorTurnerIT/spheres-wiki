@@ -472,6 +472,20 @@ function claimSegment(
   segments.push({ start, end, type: "talent", url, text });
 }
 
+const CLASS_PREFIX_STOPWORDS = new Set([
+  ...STOPWORDS,
+  "or",
+  "and",
+  "of",
+  "as",
+  "be",
+  "in",
+  "to",
+  "must",
+  "at",
+  "least",
+]);
+
 function matchClassCandidate(
   phrase: string,
   phraseStart: number,
@@ -481,6 +495,9 @@ function matchClassCandidate(
   if (!resolvers.resolveClass) return null;
   const words = phrase.split(/\s+/);
   for (let i = 0; i < words.length; i++) {
+    if (i > 0 && !CLASS_PREFIX_STOPWORDS.has(words[i - 1].toLowerCase())) {
+      break;
+    }
     const candidate = words.slice(i).join(" ");
     if (STOPWORDS.has(candidate.toLowerCase())) continue;
     const url = resolvers.resolveClass(candidate, base);

@@ -67,12 +67,19 @@ export async function getStaticPaths() {
     const entryKey = contentEntryKey('class-trait', trait.system, trait.id);
     const collEntry = allCollEntries.get(entryKey);
     const edition = getEditionInfo(editions, trait);
-    const feature = featureIndex.get(systemIdKey(trait.system, trait.featureId));
+    const matchedFeature = featureIndex.get(
+      systemIdKey(trait.system, trait.featureId),
+    );
+    const feature =
+      matchedFeature && matchedFeature.className === cls.id
+        ? matchedFeature
+        : undefined;
     return {
       params: { system: trait.system, class: cls.id, trait: trait.id },
       props: {
         trait,
         cls,
+        featureId: feature?.id,
         featureName: feature?.name,
         collEntry,
         sourceBook: bookMetaMap.get(trait.sourceBook),
@@ -91,6 +98,7 @@ const { system } = Astro.params;
 const {
   trait,
   cls,
+  featureId,
   featureName,
   collEntry,
   sourceBook,
@@ -154,10 +162,8 @@ const classHref = url(`/${system}/classes/${cls.id}/`);
 >
   <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
     <a href={classHref}>← {cls.name} class</a>
-    {trait.featureId && (
-      <a href={`${classHref}#${trait.featureId}`}>
-        {featureName ? `Class feature: ${featureName}` : "Parent class feature"}
-      </a>
+    {featureId && featureName && (
+      <a href={`${classHref}#${featureId}`}>Class feature: {featureName}</a>
     )}
   </nav>
 </EntryDetailPage>
