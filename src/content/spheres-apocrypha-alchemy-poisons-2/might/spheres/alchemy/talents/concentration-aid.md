@@ -3,7 +3,10 @@ id: "concentration-aid"
 name: "Concentration Aid"
 tier: "basic"
 tags:
- - "toxin"
+  - "mutagen"
+  - "toxin"
 ---
 
-You may choose for your poison to not cause fatigue instantly, but instead to enhance the concentration of those subjected to it (this talent cannot be used with a contact or inhaled poison). Those who are under the effects of this poison gain a +3 alchemical bonus to their concentration checks, but suffer an equivalent penalty to Perception checks for 1 minute. At the end of this talent’s duration, the creature must succeed at a Fortitude save or be fatigued for 10 minutes. If you possess at least 10 ranks in Craft (alchemy), this bonus increases by +2. A creature cannot benefit from a concentration aid more than once per hour.
+A creature subjected to this mutagen gains a +3 alchemical bonus to concentration checks, but suffers an equivalent penalty to Perception checks. This bonus increases by +1 per 5 ranks in Craft (alchemy) you possess.
+
+**Toxicity:** The creature becomes fatigued for 10 minutes on a failed save.

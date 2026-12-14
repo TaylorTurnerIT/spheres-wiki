@@ -415,7 +415,7 @@ Spells and effects that can end a rage also apply to anger conditions.
 
 **Fight or Flight:** The opposing impulses of fear and rage can overwhelm whichever is weaker. A creature that has both a fear condition and an anger condition uses only the effects of strongest between them. Use the following ranking (which includes the updated fear conditions from Pathfinder Roleplaying Game: Horror Adventures), from weakest to strongest: spooked, angry, shaken, livid, scared, enraged, frightened, frenzied, panicked, terrified, horrified. For example, a creature who is both shaken and enraged would ignore the shaken condition until the enraged condition ends.
 
-#### Angry
+##### Angry
 
 An angry creature is too bothered to act with usual care and attention. The creature takes –1 penalty to AC and a –2 penalty to Charisma-, Dexterity-, and Intelligence-based skills (except Acrobatics, Fly, Intimidate, and Ride). They cannot spend skill leverage on skill checks penalized by this condition.
 
@@ -423,19 +423,19 @@ Finally, they get a +1 morale bonus to unarmed and Strength-based weapon damage 
 
 Angry is a mind-affecting emotion effect. It is a less severe state of anger than livid, enraged, or frenzied.
 
-#### Livid
+##### Livid
 
 A livid creature is caught up in their anger. A livid creature takes a –2 penalty to AC and Wisdom-based skill checks (except Perception to locate the focus of their anger). They also take a –4 penalty to Dexterity-, Intelligence-, and Charisma-based skill checks (except Acrobatics, Fly, Intimidate, and Ride) and to concentration checks (except for spells that target or include the focus of their anger). They cannot spend skill leverage on skill checks penalized by this condition. Finally, they get a +2 morale bonus to unarmed and Strength-based weapon damage rolls when attacking the focus of their anger and a +1 morale bonus on Will saving throws against spells and effects from the focus of their anger.
 
 Livid is a mind-affecting emotion effect. It is a more severe state of anger than angry, but less severe than enraged or frenzied.
 
-#### Enraged
+##### Enraged
 
 An enraged creature is consumed by anger and rage. They cannot use any Charisma-, Dexterity-, or Intelligence-based skill checks (except Acrobatics, Fly, Intimidate, and Ride). Additionally, they take a –2 penalty to AC and Wisdom-based skill checks (except Perception to locate the focus of their anger). They take –8 penalty to concentration checks except to target or include the focus of their rage in a spell. If the enraged creature can see the focus of their rage, all other creatures and objects have positional concealment from the enraged creature. Finally, they get a +2 morale bonus to unarmed and Strength-based weapon damage rolls when attacking the focus of their anger and a +2 morale bonus on Will saving throws against spells and effects from the focus of their anger.
 
 Enraged is a mind-affecting emotion effect. It is a more extreme state of anger than angry or livid but less extreme than frenzied. Enraging a creature is a hostile action, and is liable to initiate combat or worsen a creature's attitude toward you.
 
-#### Frenzied
+##### Frenzied
 
 A frenzied creature cannot think of anything but their rage. They cannot delay and the only actions they can take are to approach the focus of their anger and take hostile actions against it. They cannot use any Charisma-, Dexterity-, or Intelligence-based skill checks (except Acrobatics, Fly, Intimidate, and Ride). Additionally, they take a –2 penalty to AC and Wisdom-based skill checks (except Perception to locate the focus of their anger). They cannot cast spells or use skill leverage. If the frenzied creature can see the focus of their anger, all other creatures and objects have positional concealment from the frenzied creature. Finally, they get a +2 morale bonus to unarmed and Strength-based weapon damage rolls when attacking the focus of their anger and a +2 morale bonus on Will saving throws against spells and effects from the focus of their anger.
 
@@ -447,7 +447,7 @@ Disorientation conditions represent a creature's uncertainty, disbelief, confusi
 
 Use the highest level of disorientation, increased by one for every other disorientation condition the creature has. If the condition would worsen beyond dumbfounded, add the effects of stunned to dumbfounded for one step, or add the effects of confused to dumbfounded for two or more steps. A disoriented creature can be outwitted easily, though the surprise jars them back to their senses. This method of outwitting reduces the creature's most severe disorientation condition by one step (from dumbfounded to shocked, shocked to uncertain, or ending the uncertain condition).
 
-#### Uncertain
+##### Uncertain
 
 An uncertain creature is not sure what to make of something that just happened or that they just learned. The DC to affect them with Charisma- and Dexterity-based skill checks and the DC of any Sense Motive check against them is reduced by 2.
 
@@ -459,7 +459,7 @@ Thinking things through this way allows any creatures interacting with the uncer
 
 Uncertain is a mind-affecting emotion effect. It is a less severe state of disorientation than shocked or dumbfounded.
 
-#### Shocked
+##### Shocked
 
 A shocked creature is surprised at a recent revelation or action. The DC to affect a shocked creature with Charisma- and Dexterity-based skill checks and any Sense Motive check against them is reduced by 4. They also take a –4 penalty to Reflex and Will saving throws, initiative checks, opposed skill checks, and other skill checks attempted without using an action (such as identifying a spell as it is cast or recalling relevant information). Additionally, a shocked creature cannot take attacks of opportunity or immediate actions and cannot speak carefully. Other creatures can attempt a Sense Motive check to sense their goal, sense their emotion, or get a hunch as an immediate action each time that they attempt a language-dependent skill check or use a language-dependent skill talent.
 
@@ -467,7 +467,7 @@ The shocked creature can reduce their shocked condition to uncertain by thinking
 
 Shocked is a mind-affecting emotion effect. It is a more severe state of disorientation than uncertain but less severe than dumbfounded.
 
-#### Dumbfounded
+##### Dumbfounded
 
 A dumbfounded creature struggles to make sense of what is going on around them. They have the staggered condition and effectively avert their eyes from all other creatures. They cannot speak, sign, or write beyond short, simple phrases. They cannot use language-dependent effects (including most Bluff, Diplomacy, Intimidate, and verbal Perform uses). The skill check DC to affect a dumbfounded creature with skills is reduced by 4 and they take a –4 penalty to Reflex and Will saving throws, initiative checks, and skill checks. Additionally, a dumbfounded creature cannot take attacks of opportunity or immediate actions.
 
