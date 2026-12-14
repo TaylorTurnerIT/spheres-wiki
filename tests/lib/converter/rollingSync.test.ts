@@ -488,4 +488,49 @@ describe("scripts/sync-wikidot-rolling", () => {
       env.cleanup();
     }
   });
+
+  it("does not register same-batch prestige classes into batchClasses for archetype matching", () => {
+    const env = setupTempSyncEnv();
+    try {
+      fs.writeFileSync(
+        path.join(env.pagesDir, "sphere-amplifier.txt"),
+        [
+          "title:Sphere Amplifier (Prestige Class)",
+          "**Requirements:** Spellcasting.",
+          "**Hit Die:** d8",
+          "**Class Skills:** Spellcraft",
+          "||~ Level ||~ Base Attack Bonus ||~ Fort Save ||~ Ref Save ||~ Will Save ||~ Special ||",
+          "|| 1st || +0 || +0 || +0 || +2 || Essence Pool ||",
+          "++ Essence Pool (Su)",
+          "At 1st level, gain an essence pool.",
+          "[[include sop-template]]",
+        ].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(env.pagesDir, "mystery-archetype.txt"),
+        [
+          "title:Mystery Archetype",
+          "++ Casting",
+          "This replaces essence pool.",
+          "[[include sop-template]]",
+        ].join("\n"),
+      );
+      env.git(["add", "."]);
+      env.git(["commit", "-m", "add prestige class and unmatched archetype"]);
+
+      const result = runRollingSync({
+        archiveDir: env.pagesDir,
+        stateFile: env.stateFile,
+        contentDir: env.contentDir,
+        write: false,
+        summaryOut: env.summaryOut,
+      });
+
+      expect(result.ok).toBe(true);
+      expect(result.quarantined).toHaveLength(1);
+      expect(result.quarantined[0].slug).toBe("mystery-archetype");
+    } finally {
+      env.cleanup();
+    }
+  });
 });

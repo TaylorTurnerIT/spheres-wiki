@@ -491,10 +491,9 @@ function classifyBatchSlug(slug, state) {
 }
 
 function orderBatchEntries(entries) {
-  const isClass = (c) => c === "class" || c === "prestige-class";
   return [...entries].sort((a, b) => {
-    const aCls = isClass(a.cls.category) ? 0 : 1;
-    const bCls = isClass(b.cls.category) ? 0 : 1;
+    const aCls = a.cls.category === "class" ? 0 : 1;
+    const bCls = b.cls.category === "class" ? 0 : 1;
     return aCls - bCls;
   });
 }
@@ -516,7 +515,7 @@ function processPreparedEntry(entry, state) {
     linkResolver,
     extraClasses: state.batchClasses,
   });
-  if (cls.category === "class" || cls.category === "prestige-class") {
+  if (cls.category === "class") {
     collectBatchClassItems(parsed.items, state.batchClasses);
   }
   appendParsedItems(slug, parsed, state);

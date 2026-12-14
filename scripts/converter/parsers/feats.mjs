@@ -293,8 +293,11 @@ function resolveFeatCategory(headingMeta, bookSlug, systemDir, context) {
   );
   if (tagTokens.includes("racial")) return "racial";
   if (context.baseCategory === "skybourne") {
-    const typedCat = tagTokens.find((t) => FEAT_TYPE_PARENS.has(t));
-    if (typedCat) return typedCat;
+    const typedCat = tagTokens.find(
+      (t) =>
+        FEAT_TYPE_PARENS.has(t) || FEAT_TYPE_PARENS.has(t.replace(/-/g, " ")),
+    );
+    if (typedCat) return slugifyId(typedCat);
   }
   return context.sectionCategory || context.baseCategory;
 }

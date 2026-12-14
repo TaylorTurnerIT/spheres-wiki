@@ -654,4 +654,89 @@ describe("converter/parsers/archetype — archive golden benchmark", () => {
       ).toBeUndefined();
     },
   );
+
+  it("quarantines unmatched sphere-<class> slugs (sphere-daevic, sphere-guru, sphere-vizier) instead of misbinding to extraClasses", () => {
+    const extraClasses = {
+      classes: [
+        {
+          id: "sphereshaper",
+          name: "Sphereshaper",
+          system: "power",
+          book: "spheres-of-akasha",
+        },
+      ],
+      features: [
+        {
+          className: "sphereshaper",
+          id: "sphereshaper-essence-pool",
+          name: "Essence Pool",
+        },
+        {
+          className: "sphereshaper",
+          id: "sphereshaper-improved-essence-capacity",
+          name: "Improved Essence Capacity",
+        },
+      ],
+    };
+    for (const [slug, title, baseClass] of [
+      ["sphere-daevic", "Sphere Daevic", "daevic"],
+      ["sphere-guru", "Sphere Guru", "guru"],
+      ["sphere-vizier", "Sphere Vizier", "vizier"],
+    ]) {
+      const raw = [
+        `title:${title}`,
+        "++ Casting",
+        `A ${slug} may combine spheres and talents. This replaces the ${baseClass}’s essence pool and improved essence capacity class features.`,
+        "[[include sop-template]]",
+      ].join("\n");
+      const cls = classifyArchivePage({
+        slug,
+        rawText: raw,
+        lexicon,
+        contentDir: CONTENT_DIR,
+      });
+      const parsed = parseArchetypePage({
+        slug,
+        rawText: raw,
+        classification: cls,
+        lexicon,
+        contentDir: CONTENT_DIR,
+        linkResolver,
+        extraClasses,
+      });
+      expect(parsed.items).toEqual([]);
+      expect(parsed.quarantined).toHaveLength(1);
+    }
+  });
+
+  it("does not lock bold-started features when a bold feature absorbs a nested ++++ subheading", () => {
+    const raw = [
+      "title:Mixed Bold Archetype (Fighter Archetype)",
+      "**First Feature:** At 1st level, gain a stance. This replaces bravery.",
+      "++++ Nested Sub-Option",
+      "Details for the nested sub-option.",
+      "**Second Feature:** At 3rd level, gain a strike. This replaces armor training.",
+      "++ Final Heading Feature",
+      "At 5th level, gain mastery. This replaces weapon training.",
+      "[[include som-template]]",
+    ].join("\n");
+    const cls = classifyArchivePage({
+      slug: "mixed-bold-archetype",
+      rawText: raw,
+      lexicon,
+      contentDir: CONTENT_DIR,
+    });
+    const parsed = parseArchetypePage({
+      slug: "mixed-bold-archetype",
+      rawText: raw,
+      classification: cls,
+      lexicon,
+      contentDir: CONTENT_DIR,
+      linkResolver,
+    });
+    const ids = parsed.items.map((item) => item.frontmatter.id);
+    expect(ids).toContain("mixed-bold-archetype-first-feature");
+    expect(ids).toContain("mixed-bold-archetype-second-feature");
+    expect(ids).toContain("mixed-bold-archetype-final-heading-feature");
+  });
 });

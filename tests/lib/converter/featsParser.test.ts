@@ -150,6 +150,9 @@ describe("converter/parsers/feats", () => {
       "++++ Tentacle Novice (Combat, Style)",
       "**Prerequisites:** Two tentacles.",
       "**Benefit:** Bonus to grapple.",
+      "++++ Skyforge Crafter (Item Creation)",
+      "**Prerequisites:** Caster level 3rd.",
+      "**Benefit:** Craft skybourne items.",
       "[[/tab]]",
       "[[/tabview]]",
     ].join("\n");
@@ -168,7 +171,7 @@ describe("converter/parsers/feats", () => {
       linkResolver,
     });
 
-    expect(parsed.items).toHaveLength(2);
+    expect(parsed.items).toHaveLength(3);
     expect(parsed.items[0].relPath).toBe(
       "players-guide-to-skybourne/power/feats/racial/alraun-nose.md",
     );
@@ -177,6 +180,10 @@ describe("converter/parsers/feats", () => {
       "players-guide-to-skybourne/power/feats/combat/tentacle-novice.md",
     );
     expect(parsed.items[1].frontmatter.tags).toEqual(["combat"]);
+    expect(parsed.items[2].relPath).toBe(
+      "players-guide-to-skybourne/power/feats/item-creation/skyforge-crafter.md",
+    );
+    expect(parsed.items[2].frontmatter.tags).toEqual(["item-creation"]);
   });
 
   it.skipIf(!hasArchive)(

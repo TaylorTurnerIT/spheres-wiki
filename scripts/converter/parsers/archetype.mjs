@@ -870,11 +870,14 @@ function matchClassFromTitleOrParent(
 
 function matchClassFromExplicitProse(cleanSlug, bodyText, contentIndex) {
   const slugMatch = cleanSlug.match(
-    /^(?:old-)?(?:sphere|spheres|champion|guile|martial)-([a-z-]+)$/,
+    /^(?:old-)?(sphere|spheres|champion|guile|martial)-([a-z-]+)$/,
   );
   if (slugMatch) {
-    const hit = matchKnownClassToken(slugMatch[1], contentIndex);
-    if (hit) return hit;
+    const hit = matchKnownClassToken(slugMatch[2], contentIndex);
+    if (hit) return { className: hit, hasUnmatchedExplicitSlug: false };
+    if (slugMatch[1] === "sphere") {
+      return { className: null, hasUnmatchedExplicitSlug: true };
+    }
   }
 
   const reqPatterns = [
@@ -886,9 +889,9 @@ function matchClassFromExplicitProse(cleanSlug, bodyText, contentIndex) {
     const m = bodyText.match(re);
     if (!m) continue;
     const hit = matchKnownClassToken(m[1], contentIndex);
-    if (hit) return hit;
+    if (hit) return { className: hit, hasUnmatchedExplicitSlug: false };
   }
-  return null;
+  return { className: null, hasUnmatchedExplicitSlug: false };
 }
 
 function addClassScore(scores, classId, weight) {
@@ -1034,7 +1037,8 @@ function resolveArchetypeClassName({
     bodyText,
     contentIndex,
   );
-  if (fromProse) return fromProse;
+  if (fromProse.className) return fromProse.className;
+  if (fromProse.hasUnmatchedExplicitSlug) return null;
 
   const scores = new Map();
   scoreReplacesTargets(bodyText, contentIndex, scores);
@@ -1211,15 +1215,19 @@ function startNewFeatureBlock(state, opts) {
   };
 }
 
+function isSubHeadingLine(heading, state) {
+  const curLevel = state.current?.headingLevel ?? 0;
+  if (curLevel > 0 && heading.level > curLevel) return true;
+  return !state.isAcfPage && heading.level >= 4 && !state.allowH4TopLevel;
+}
+
 function appendSubHeadingLine(heading, state) {
-  const isChild =
-    state.current?.headingLevel && heading.level > state.current.headingLevel;
-  const isNestedH4 =
-    !state.isAcfPage && heading.level >= 4 && !state.allowH4TopLevel;
-  if (!isChild && !isNestedH4) return false;
-  const dest = state.current ? state.current.lines : state.introLines;
-  if (state.current) state.current.hasSubHeading = true;
-  dest.push(`${"+".repeat(heading.level)} ${heading.rawTitle}`);
+  if (!isSubHeadingLine(heading, state)) return false;
+  const cur = state.current;
+  if (cur?.headingLevel) cur.hasSubHeading = true;
+  (cur ? cur.lines : state.introLines).push(
+    `${"+".repeat(heading.level)} ${heading.rawTitle}`,
+  );
   return true;
 }
 
