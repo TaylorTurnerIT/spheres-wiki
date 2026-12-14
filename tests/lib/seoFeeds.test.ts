@@ -6,18 +6,18 @@ import {
 } from "../../src/lib/breadcrumbJsonLd";
 import { buildRssXml, changelogEntryId } from "../../src/lib/rssFeed";
 
-const SITE = new URL("https://taylorturnerit.github.io");
+const SITE = new URL("https://spheres.wiki");
 
 describe("buildBreadcrumbJsonLd", () => {
   it("builds a Schema.org BreadcrumbList with 1-based positions and absolute item URLs", () => {
     const schema = buildBreadcrumbJsonLd(
       [
-        { label: "Home", href: "/spheres-wiki/" },
-        { label: "Spheres of Power", href: "/spheres-wiki/power/" },
+        { label: "Home", href: "/" },
+        { label: "Spheres of Power", href: "/power/" },
         { label: "Alteration" },
       ],
       SITE,
-      "/spheres-wiki/power/alteration/",
+      "/power/alteration/",
     );
 
     expect(schema).toEqual({
@@ -28,19 +28,19 @@ describe("buildBreadcrumbJsonLd", () => {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://taylorturnerit.github.io/spheres-wiki/",
+          item: "https://spheres.wiki/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Spheres of Power",
-          item: "https://taylorturnerit.github.io/spheres-wiki/power/",
+          item: "https://spheres.wiki/power/",
         },
         {
           "@type": "ListItem",
           position: 3,
           name: "Alteration",
-          item: "https://taylorturnerit.github.io/spheres-wiki/power/alteration/",
+          item: "https://spheres.wiki/power/alteration/",
         },
       ],
     });
@@ -49,11 +49,11 @@ describe("buildBreadcrumbJsonLd", () => {
   it("escapes < as \\u003c when serializing to prevent script breakout", () => {
     const schema = buildBreadcrumbJsonLd(
       [
-        { label: "Home", href: "/spheres-wiki/" },
+        { label: "Home", href: "/" },
         { label: "</script><script>alert(1)</script>" },
       ],
       SITE,
-      "/spheres-wiki/power/test/",
+      "/power/test/",
     );
 
     const serialized = serializeBreadcrumbJsonLd(schema);
@@ -65,13 +65,13 @@ describe("buildBreadcrumbJsonLd", () => {
   it("omits non-final crumbs without href and keeps 1-based consecutive positions", () => {
     const schema = buildBreadcrumbJsonLd(
       [
-        { label: "Home", href: "/spheres-wiki/" },
+        { label: "Home", href: "/" },
         { label: "PF1e Base Classes" },
         { label: "Fighter" },
         { label: "Spheres Fighter" },
       ],
       SITE,
-      "/spheres-wiki/might/classes/fighter/spheres-fighter/",
+      "/might/classes/fighter/spheres-fighter/",
     );
 
     expect(schema.itemListElement).toEqual([
@@ -79,13 +79,13 @@ describe("buildBreadcrumbJsonLd", () => {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://taylorturnerit.github.io/spheres-wiki/",
+        item: "https://spheres.wiki/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Spheres Fighter",
-        item: "https://taylorturnerit.github.io/spheres-wiki/might/classes/fighter/spheres-fighter/",
+        item: "https://spheres.wiki/might/classes/fighter/spheres-fighter/",
       },
     ]);
   });
@@ -93,12 +93,12 @@ describe("buildBreadcrumbJsonLd", () => {
   it("uses an explicit href on the final crumb when provided", () => {
     const schema = buildBreadcrumbJsonLd(
       [
-        { label: "Home", href: "/spheres-wiki/" },
+        { label: "Home", href: "/" },
         { label: "Group" },
-        { label: "Leaf", href: "/spheres-wiki/custom/leaf/" },
+        { label: "Leaf", href: "/custom/leaf/" },
       ],
       SITE,
-      "/spheres-wiki/ignored/",
+      "/ignored/",
     );
 
     expect(schema.itemListElement).toEqual([
@@ -106,24 +106,24 @@ describe("buildBreadcrumbJsonLd", () => {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://taylorturnerit.github.io/spheres-wiki/",
+        item: "https://spheres.wiki/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Leaf",
-        item: "https://taylorturnerit.github.io/spheres-wiki/custom/leaf/",
+        item: "https://spheres.wiki/custom/leaf/",
       },
     ]);
   });
 });
 
 describe("buildRssXml", () => {
-  it("generates a valid RSS 2.0 feed for all CHANGELOG_ENTRIES with base-path URLs", () => {
+  it("generates a valid RSS 2.0 feed for all CHANGELOG_ENTRIES at root base URL", () => {
     const xml = buildRssXml({
       entries: CHANGELOG_ENTRIES,
       site: SITE,
-      baseUrl: "/spheres-wiki/",
+      baseUrl: "/",
     });
 
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
@@ -131,11 +131,9 @@ describe("buildRssXml", () => {
       '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     );
     expect(xml).toContain("<title>Spheres Wiki — Recent Changes</title>");
+    expect(xml).toContain("<link>https://spheres.wiki/recent-changes/</link>");
     expect(xml).toContain(
-      "<link>https://taylorturnerit.github.io/spheres-wiki/recent-changes/</link>",
-    );
-    expect(xml).toContain(
-      '<atom:link href="https://taylorturnerit.github.io/spheres-wiki/rss.xml" rel="self" type="application/rss+xml" />',
+      '<atom:link href="https://spheres.wiki/rss.xml" rel="self" type="application/rss+xml" />',
     );
     const expectedLastBuild = new Date(
       `${CHANGELOG_ENTRIES[0].date}T00:00:00Z`,
@@ -151,7 +149,7 @@ describe("buildRssXml", () => {
       const id = changelogEntryId(entry);
       expect(xml).toContain(`<guid isPermaLink="false">${id}</guid>`);
       expect(xml).toContain(
-        `<link>https://taylorturnerit.github.io/spheres-wiki/recent-changes/#${id}</link>`,
+        `<link>https://spheres.wiki/recent-changes/#${id}</link>`,
       );
       expect(xml).toContain(
         `<pubDate>${new Date(`${entry.date}T00:00:00Z`).toUTCString()}</pubDate>`,
@@ -159,7 +157,7 @@ describe("buildRssXml", () => {
     }
   });
 
-  it("escapes XML special characters and resolves root base URLs cleanly", () => {
+  it("escapes XML special characters and resolves non-root base URLs cleanly", () => {
     const xml = buildRssXml({
       entries: [
         {
@@ -170,11 +168,11 @@ describe("buildRssXml", () => {
         },
       ],
       site: SITE,
-      baseUrl: "/",
+      baseUrl: "/preview/",
     });
 
     expect(xml).toContain(
-      '<atom:link href="https://taylorturnerit.github.io/rss.xml" rel="self" type="application/rss+xml" />',
+      '<atom:link href="https://spheres.wiki/preview/rss.xml" rel="self" type="application/rss+xml" />',
     );
     expect(xml).toContain(
       "<title>Talents &amp; Feats: &quot;Alpha&quot; &lt;Beta&gt;&apos;s</title>",
@@ -197,7 +195,7 @@ describe("buildRssXml", () => {
           },
         ],
         site: SITE,
-        baseUrl: "/spheres-wiki/",
+        baseUrl: "/",
       }),
     ).toThrow(/Invalid changelog date/);
   });

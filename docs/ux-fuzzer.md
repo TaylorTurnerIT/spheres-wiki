@@ -19,7 +19,7 @@ bun run test:ux-fuzz -- --strict
 
 ## Environment Variables
 
-- `UX_FUZZ_BASE_URL`: Base URL of the running site (default: `http://127.0.0.1:4321/spheres-wiki`).
+- `UX_FUZZ_BASE_URL`: Base URL of the running site (default: `http://127.0.0.1:4321`).
 - `CHROME_PATH`: Explicit path to the Chromium/Chrome executable (required when `CI` is set).
 - `PUPPETEER_EXECUTABLE_PATH`: Fallback executable override when `CHROME_PATH` is unset.
 - `UX_FUZZ_REPORT_PATH`: Output JSON report path (default: `test-results/ux-fuzz-report.json`).

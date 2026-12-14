@@ -24,7 +24,7 @@ Four player-facing systems: **Power**, **Might**, **Guile**, **Champions**. Path
 - **TomSelect** for select/dropdown UI; vanilla CSS (`src/styles/global.css`), no framework
 - Self-hosted fonts via `@fontsource/cinzel` + `@fontsource/crimson-text` — **no external CDN, no analytics** (see SPEC V11/V12)
 - **Bun ≥ 1.1.0**
-- Deployed to **GitHub Pages** at base path `/spheres-wiki/` (`astro.config.mjs`)
+- Deployed to **GitHub Pages** at `https://spheres.wiki/` (root base path `/`, `astro.config.mjs`)
 
 ## Development Isolation
 
@@ -174,7 +174,7 @@ Adding content:
 
 ## Conventions & gotchas
 
-- **Internal links** must go through `url()` — hardcoded `/...` paths break under `/spheres-wiki/` base (SPEC C2). Every nav/sidebar link must resolve to real route; no dead links (SPEC V1/V9).
+- **Internal links** must go through `url()` so paths stay base-path safe (SPEC C2). Every nav/sidebar link must resolve to real route; no dead links (SPEC V1/V9).
 - **Interactive JS** (search init, dropdowns, toasts) must (re)bind on `astro:page-load`, not `DOMContentLoaded` — View Transitions swap DOM, drop listeners (SPEC V25; bug B1).
 - **System theming** comes from `--clr-ns` custom property set by `data-system` attribute — never add per-system accent blocks to `global.css` (SPEC V4/V10).
 - **Placeholders**: stub dates must be `1970-01-01`; stub strings conspicuously fake (`"PLACEHOLDER"`/`"TBD"`) — never plausible-but-wrong (SPEC §P).

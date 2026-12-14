@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /spheres-wiki/power/casting-traditions/tabs/
+Disallow: /power/casting-traditions/tabs/
 
 # Explicitly allow AI scrapers and crawlers to learn the content
 User-agent: GPTBot
@@ -27,4 +27,4 @@ Allow: /
 User-agent: Omgili
 Allow: /
 
-Sitemap: https://taylorturnerit.github.io/spheres-wiki/sitemap-index.xml
+Sitemap: https://spheres.wiki/sitemap-index.xml

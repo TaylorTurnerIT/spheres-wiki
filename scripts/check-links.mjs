@@ -8,8 +8,8 @@ import { checkHtmlIntegrity } from "./lib/html-integrity.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, "../dist");
-const BASE_PATH = "/spheres-wiki/";
-const ORIGIN = "https://spheres-wiki.local";
+const BASE_PATH = "/";
+const ORIGIN = "https://spheres.wiki";
 
 function findHtmlFiles(dir) {
   const files = [];
@@ -58,7 +58,7 @@ function targetExists(candidate, knownFiles, existsCache) {
 
 function findTarget(pathname, knownFiles, existsCache) {
   if (!pathname.startsWith(BASE_PATH)) {
-    return { error: "missing /spheres-wiki/ base path" };
+    return { error: `missing ${BASE_PATH} base path` };
   }
 
   const candidates = targetCandidates(pathname);

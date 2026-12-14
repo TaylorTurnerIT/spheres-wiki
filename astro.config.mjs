@@ -32,7 +32,7 @@ const yamlPlugin = {
   },
 };
 
-const siteBase = "/spheres-wiki/";
+const siteBase = "/";
 
 const SITEMAP_EXCLUDED_PATTERNS = [
   /\/casting-traditions\/tabs\//,
@@ -44,7 +44,7 @@ const SITEMAP_EXCLUDED_PATTERNS = [
 ];
 
 export default defineConfig({
-  site: "https://taylorturnerit.github.io",
+  site: "https://spheres.wiki",
   base: siteBase,
   redirects: {
     "/power/death/curse/": `${siteBase}power/death/curse-death/`,

@@ -1,4 +1,5 @@
 ---
+import { SITE_ORIGIN } from "@/config/site";
 import { url } from "@/lib/url";
 import {
   CUSTOM_THEME_STORAGE_KEY,
@@ -37,7 +38,7 @@ const {
   ogType = "website",
 } = Astro.props;
 
-const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
+const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
 const canonicalPathname = canonicalPath ? url(canonicalPath) : Astro.url.pathname;
 const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
 const darkThemeIds = DARK_THEMES.map((theme) => theme.id);
