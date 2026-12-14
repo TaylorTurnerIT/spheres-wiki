@@ -174,7 +174,13 @@ export function extractEditionTabs(rawText) {
 }
 
 /**
+ * @typedef {{ level: number, title: string, rawTitle: string, lines: string[], children: HeadingTreeNode[] }} HeadingTreeNode
+ */
+
+/**
  * Split raw lines (or text) into a heading-level tree, immune to `[[div]]` nesting.
+ * @param {string | string[]} input
+ * @returns {HeadingTreeNode}
  */
 export function splitHeadingTree(input) {
   const lines = Array.isArray(input)
@@ -182,7 +188,9 @@ export function splitHeadingTree(input) {
     : String(input ?? "")
         .replace(/\r\n?/g, "\n")
         .split("\n");
+  /** @type {HeadingTreeNode} */
   const root = { level: 0, title: "", rawTitle: "", lines: [], children: [] };
+  /** @type {HeadingTreeNode[]} */
   const stack = [root];
 
   for (const line of lines) {
@@ -194,6 +202,7 @@ export function splitHeadingTree(input) {
     const level = match[1].length;
     const rawTitle = match[2].trim();
     const title = normalizeQuotes(stripWikidotColor(rawTitle)).trim();
+    /** @type {HeadingTreeNode} */
     const node = { level, title, rawTitle, lines: [], children: [] };
     while (stack.length > 1 && stack[stack.length - 1].level >= level) {
       stack.pop();
@@ -771,7 +780,7 @@ function normalizeBulletMarker(rawLine) {
   if (/^--[ \t]+/.test(rawLine)) {
     return `  - ${rawLine.replace(/^--[ \t]+/, "")}`;
   }
-  if (/^--[A-Za-z]/.test(rawLine) && !/^--[^-\n]+--/.test(rawLine)) {
+  if (/^--[A-Za-z]/.test(rawLine) && !/^--(?:[^-\n]|-(?!-))+--/.test(rawLine)) {
     return `  - ${rawLine.slice(2)}`;
   }
   return rawLine;

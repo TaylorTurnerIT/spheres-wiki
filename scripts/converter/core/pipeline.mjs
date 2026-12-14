@@ -249,6 +249,11 @@ function persistFiles(renderedItems, outDir) {
  * Validate planned output items in memory, compute prose conservation metrics,
  * and write to disk only when `write: true` and Phase 1 finds zero errors.
  */
+/**
+ * Run two-phase validate-before-write conversion pipeline.
+ * @param {Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock?: string, allowEmptyBody?: boolean }>} items
+ * @param {{ write?: boolean, contentDir?: string | null, minRecall?: number, quarantined?: unknown[] }} [options]
+ */
 export function runConversionPipeline(
   items,
   { write = false, contentDir = null, minRecall = 0.95, quarantined = [] } = {},

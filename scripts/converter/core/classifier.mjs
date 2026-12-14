@@ -775,6 +775,8 @@ function buildInScopeClassification({
 
 /**
  * Auto-classify a Wikidot archive page into category, system, edition, and book.
+ * @param {{ slug?: string, rawText?: string, lexicon?: ReturnType<typeof loadBookLexicon>, contentDir?: string }} [input]
+ * @returns {{ category: string, system: string | null, edition: string | null, defaultBook: string | null, parentClass?: string, confidence: number, signals: string[] }}
  */
 export function classifyArchivePage({
   slug,
