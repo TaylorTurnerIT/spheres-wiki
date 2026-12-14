@@ -4,8 +4,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse as parseYaml } from "yaml";
 import {
   extractDtrpgIds,
+  listSubdirectories,
   loadBookLexicon,
   normalizeBookTitle,
 } from "./lexicon.mjs";
@@ -31,7 +33,14 @@ const FIXED_TAB_BOOKS = {
   "gleam-of-eternity": "arcforge-campaign-setting-gleam-of-eternity",
 };
 
+const WEAK_FALLBACK_BOOKS = new Set([
+  "spheres-of-power",
+  "ultimate-spheres-of-power",
+  "spheres-of-power-wiki",
+]);
+
 const knownTagCache = new Map();
+const existingEntryBookCache = new Map();
 
 /**
  * Scan `src/content` for all defined tag IDs (cached per resolved contentDir).
@@ -140,4 +149,141 @@ export function prepareParserInput({
     linkResolver ?? (contentDir ? buildRepoLinkResolver(contentDir) : null);
   const header = parseArchiveHeader(rawText);
   return { cleanSlug, activeLexicon, activeResolver, header };
+}
+
+function readEntryEditionQuick(filePath, bookEdition) {
+  const head = fs.readFileSync(filePath, "utf8").slice(0, 2048);
+  const fmMatch = head.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fmMatch) return { skip: false, edition: bookEdition };
+  try {
+    const fm = parseYaml(fmMatch[1]) ?? {};
+    if (fm.modifies) return { skip: true, edition: null };
+    const ed = typeof fm.edition === "string" ? fm.edition : bookEdition;
+    return { skip: false, edition: ed ?? null };
+  } catch {
+    return { skip: false, edition: bookEdition };
+  }
+}
+
+function recordExistingEntry(index, key, book, edition) {
+  const list = index.get(key) ?? [];
+  list.push({ book, edition });
+  index.set(key, list);
+}
+
+function scanFlatDirEntries(dirPath, type, book, sys, bookEdition, index) {
+  if (!fs.existsSync(dirPath)) return;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+    const fp = path.join(dirPath, entry.name);
+    const meta = readEntryEditionQuick(
+      fp,
+      sys === "power" ? bookEdition : null,
+    );
+    if (meta.skip) continue;
+    const id = entry.name.slice(0, -3);
+    recordExistingEntry(index, `${type}:${sys}:${id}`, book, meta.edition);
+  }
+}
+
+function scanNestedDirEntries(dirPath, type, book, sys, bookEdition, index) {
+  if (!fs.existsSync(dirPath)) return;
+  for (const sub of listSubdirectories(dirPath)) {
+    scanFlatDirEntries(
+      path.join(dirPath, sub),
+      type,
+      book,
+      sys,
+      bookEdition,
+      index,
+    );
+  }
+}
+
+function scanExistingEntryBooks(contentDir, lexicon) {
+  const resolved = path.resolve(contentDir);
+  if (existingEntryBookCache.has(resolved)) {
+    return existingEntryBookCache.get(resolved);
+  }
+  const index = new Map();
+  for (const book of listSubdirectories(resolved)) {
+    const bookEdition = lexicon?.bookMeta.get(book)?.edition ?? null;
+    const bookDir = path.join(resolved, book);
+    for (const sys of listSubdirectories(bookDir)) {
+      const sysDir = path.join(bookDir, sys);
+      scanFlatDirEntries(
+        path.join(sysDir, "archetypes"),
+        "archetype",
+        book,
+        sys,
+        bookEdition,
+        index,
+      );
+      scanFlatDirEntries(
+        path.join(sysDir, "articles"),
+        "article",
+        book,
+        sys,
+        bookEdition,
+        index,
+      );
+      scanFlatDirEntries(
+        path.join(sysDir, "classes"),
+        "class",
+        book,
+        sys,
+        bookEdition,
+        index,
+      );
+      scanNestedDirEntries(
+        path.join(sysDir, "magic-items"),
+        "magic-item",
+        book,
+        sys,
+        bookEdition,
+        index,
+      );
+    }
+  }
+  existingEntryBookCache.set(resolved, index);
+  return index;
+}
+
+/**
+ * When a page fell back to a generic core/wiki book without an explicit DTRPG
+ * or Source book, reuse an existing more-specific book holding the same
+ * `(type, system, id)` and compatible edition instead of creating duplicates.
+ * @param {{ contentDir?: string | null, type: string, systemDir: string | null | undefined, id: string, edition?: string | null, bookSlug: string, hasExplicitBook?: boolean, lexicon?: import("./lexicon.mjs").BookLexicon }} input
+ * @returns {string}
+ */
+export function resolveExistingBookOnWeakFallback({
+  contentDir,
+  type,
+  systemDir,
+  id,
+  edition,
+  bookSlug,
+  hasExplicitBook = false,
+  lexicon,
+}) {
+  if (
+    hasExplicitBook ||
+    !contentDir ||
+    !systemDir ||
+    !WEAK_FALLBACK_BOOKS.has(bookSlug)
+  ) {
+    return bookSlug;
+  }
+  const index = scanExistingEntryBooks(contentDir, lexicon);
+  const candidates = index.get(`${type}:${systemDir}:${id}`) ?? [];
+  const candidateEd =
+    systemDir === "power"
+      ? (edition ?? lexicon?.bookMeta.get(bookSlug)?.edition ?? null)
+      : null;
+  const match = candidates.find(
+    (c) =>
+      !WEAK_FALLBACK_BOOKS.has(c.book) &&
+      (systemDir !== "power" || c.edition === candidateEd),
+  );
+  return match ? match.book : bookSlug;
 }

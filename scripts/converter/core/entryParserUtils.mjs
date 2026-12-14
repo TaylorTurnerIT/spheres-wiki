@@ -484,7 +484,7 @@ export function buildArticleFromRaw(rawArticle, context) {
  * `traditions`).
  * @template T
  * @param {{ slug?: string, rawText?: string, classification?: { system?: string | null, edition?: string | null, defaultBook?: string | null } | null, lexicon?: ReturnType<typeof loadBookLexicon>, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} input
- * @param {(seg: { edition: string | null, rawText: string, title: string }, baseContext: { slug: string, articleId: string, articleName: string, systemDir: string, edition: string | null, defaultBook: string, lexicon: ReturnType<typeof loadBookLexicon>, linkResolver: ((target: string) => string | null) | null }) => { items: T[], quarantined: Array<{ slug: string, name: string, reason: string }> }} parseSegment
+ * @param {(seg: { edition: string | null, rawText: string, title: string }, baseContext: { slug: string, articleId: string, articleName: string, systemDir: string, edition: string | null, defaultBook: string, contentDir?: string, lexicon: ReturnType<typeof loadBookLexicon>, linkResolver: ((target: string) => string | null) | null }) => { items: T[], quarantined: Array<{ slug: string, name: string, reason: string }> }} parseSegment
  * @returns {{ items: T[], quarantined: Array<{ slug: string, name: string, reason: string }> }}
  */
 export function runSegmentedPageParser(
@@ -531,6 +531,7 @@ export function runSegmentedPageParser(
       systemDir,
       edition: seg.edition,
       defaultBook,
+      contentDir,
       lexicon: activeLexicon,
       linkResolver: activeResolver,
     });

@@ -425,4 +425,67 @@ describe("scripts/sync-wikidot-rolling", () => {
     );
     expect(syncStep.env.DRY_RUN).toMatch(/^\$\{\{\s*inputs\.dry_run\s*\}\}$/);
   });
+
+  it("discovers same-batch classes (warden-class) before archetypes (custodian, keeper) in dry-run", () => {
+    const env = setupTempSyncEnv();
+    try {
+      fs.writeFileSync(
+        path.join(env.pagesDir, "warden-class.txt"),
+        [
+          "title:Warden",
+          "**Hit Die:** d10",
+          "**Class Skills:** Climb",
+          "||~ Level ||~ Base Attack Bonus ||~ Fort Save ||~ Ref Save ||~ Will Save ||~ Special ||",
+          "|| 1st || +1 || +2 || +0 || +2 || Guard ||",
+          "++ Guard (Su)",
+          "At 1st level, guard allies.",
+          "[[include som-template]]",
+        ].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(env.pagesDir, "custodian.txt"),
+        [
+          "title:Custodian",
+          "Dedicated wardens.",
+          "++ Sole Guard (Su)",
+          "Unlike a normal warden, select one charge. This alters guard.",
+          "[[include som-template]]",
+        ].join("\n"),
+      );
+      fs.writeFileSync(
+        path.join(env.pagesDir, "keeper.txt"),
+        [
+          "title:Keeper",
+          "parent:warden-class",
+          "++ Magical Guardian",
+          "This alters guard.",
+          "[[include som-template]]",
+        ].join("\n"),
+      );
+      env.git(["add", "."]);
+      env.git(["commit", "-m", "add warden class and archetypes"]);
+
+      const result = runRollingSync({
+        archiveDir: env.pagesDir,
+        stateFile: env.stateFile,
+        contentDir: env.contentDir,
+        write: false,
+        summaryOut: env.summaryOut,
+      });
+
+      expect(result.ok).toBe(true);
+      expect(result.quarantined).toEqual([]);
+      expect(result.createdPaths).toContain(
+        "spheres-of-might/might/classes/warden.md",
+      );
+      expect(result.createdPaths).toContain(
+        "spheres-of-might/might/archetypes/custodian.md",
+      );
+      expect(result.createdPaths).toContain(
+        "spheres-of-might/might/archetypes/keeper.md",
+      );
+    } finally {
+      env.cleanup();
+    }
+  });
 });

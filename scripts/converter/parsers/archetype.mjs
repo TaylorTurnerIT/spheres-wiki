@@ -9,7 +9,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { prepareParserInput, resolveEditionField } from "../core/edition.mjs";
+import {
+  prepareParserInput,
+  resolveEditionField,
+  resolveExistingBookOnWeakFallback,
+} from "../core/edition.mjs";
 import {
   extractDtrpgIds,
   isKnownCitationToken,
@@ -96,9 +100,12 @@ const NON_FEATURE_BOLD_PREFIXES = [
   "prerequisite:",
   "prerequisites:",
   "benefit:",
+  "benefits:",
   "trigger:",
   "effect:",
   "requirements:",
+  "requires:",
+  "source:",
   "personal battery use",
   "converting to a variant",
 ];
@@ -115,9 +122,12 @@ const NON_FEATURE_BOLD_NAMES = new Set([
   "prerequisite",
   "prerequisites",
   "benefit",
+  "benefits",
   "trigger",
   "effect",
   "requirements",
+  "requires",
+  "source",
   "they go where?",
   "isn't this evil?",
   "battered (condition)",
@@ -131,7 +141,7 @@ const NON_FEATURE_BOLD_NAMES = new Set([
 ]);
 
 const SKIPPED_SECTION_RE =
-  /^(?:feats?|new feats?|associated feats?|sphere feats?|favored class options?|\[?\*?https?:\/\/)/i;
+  /^(?:(?:.*\b)?feats?(?:\s*\[[^\]]+\])?$|favored class options?|\[?\*?https?:\/\/)/i;
 
 const ORDINAL_WORDS = {
   first: 1,
@@ -527,6 +537,52 @@ function scanArchetypeContentIndex(contentDir) {
   return index;
 }
 
+function registerBatchClassEntry(index, cls) {
+  const prev = index.classes.get(cls.id);
+  if (!prev || (prev.system === "pf1e" && cls.system !== "pf1e")) {
+    index.classes.set(cls.id, {
+      id: cls.id,
+      name: cls.name,
+      system: cls.system,
+      book: cls.book,
+    });
+  }
+  index.classNameAliases.set(cls.id, cls.id);
+  index.classNameAliases.set(slugifyId(cls.name), cls.id);
+  index.classNameAliases.set(cls.name.toLowerCase(), cls.id);
+}
+
+function mergeExtraClassesIntoIndex(baseIndex, extraClasses) {
+  const classes = extraClasses?.classes ?? [];
+  const features = extraClasses?.features ?? [];
+  if (classes.length === 0 && features.length === 0) return baseIndex;
+
+  /** @type {ArchetypeContentIndex} */
+  const merged = {
+    classes: new Map(baseIndex.classes),
+    classNameAliases: new Map(baseIndex.classNameAliases),
+    classFeaturesByClass: new Map(
+      [...baseIndex.classFeaturesByClass.entries()].map(([k, v]) => [
+        k,
+        { ids: new Set(v.ids), lookup: new Map(v.lookup) },
+      ]),
+    ),
+    featureStemToClasses: new Map(
+      [...baseIndex.featureStemToClasses.entries()].map(([k, v]) => [
+        k,
+        new Set(v),
+      ]),
+    ),
+    knownSpheres: new Set(baseIndex.knownSpheres),
+  };
+
+  for (const cls of classes) registerBatchClassEntry(merged, cls);
+  for (const feat of features) {
+    registerClassFeature(merged, feat.className, feat.id, feat.name);
+  }
+  return merged;
+}
+
 // ─── Title, Tab, Book & Edition Resolution ───────────────────────────────────
 
 function cleanArchetypeTitle(rawTitle, cleanSlug) {
@@ -592,6 +648,29 @@ function extractDtrpgBook(text, lexicon) {
   );
 }
 
+function resolveEditionSwapTabBook(edition, defaultBook, lexicon) {
+  const byEdition = resolveBookByEditionSwap(edition, defaultBook, lexicon);
+  if (!byEdition) return null;
+  const isExplicit =
+    edition === "gleam-of-eternity" ||
+    edition === "polished" ||
+    (defaultBook !== null &&
+      byEdition === defaultBook &&
+      !isWeakBook(defaultBook));
+  return { bookSlug: byEdition, hasExplicitBook: isExplicit };
+}
+
+function resolveTabBookFromTitleOrSegment(tab, rawSegment, lexicon) {
+  if (tab.title) {
+    const byTitle = resolveBookFromSource({
+      lexicon,
+      bracketKeys: [tab.title],
+    }).slug;
+    if (byTitle) return byTitle;
+  }
+  return extractDtrpgBook(rawSegment, lexicon);
+}
+
 function resolveTabBookSlugWithSource(
   tab,
   rawSegment,
@@ -602,22 +681,34 @@ function resolveTabBookSlugWithSource(
   if (byTabDtrpg) return { bookSlug: byTabDtrpg, hasExplicitBook: true };
 
   const defaultBook = classification?.defaultBook ?? null;
-  const byEdition = resolveBookByEditionSwap(tab.edition, defaultBook, lexicon);
-  if (byEdition) return { bookSlug: byEdition, hasExplicitBook: true };
+  const byEdition = resolveEditionSwapTabBook(
+    tab.edition,
+    defaultBook,
+    lexicon,
+  );
+  if (byEdition) return byEdition;
 
-  const byTitle = tab.title
-    ? resolveBookFromSource({ lexicon, bracketKeys: [tab.title] }).slug
-    : null;
-  if (byTitle) return { bookSlug: byTitle, hasExplicitBook: true };
-
-  const bySegmentDtrpg = extractDtrpgBook(rawSegment, lexicon);
-  if (bySegmentDtrpg)
-    return { bookSlug: bySegmentDtrpg, hasExplicitBook: true };
+  const fallbackExplicit = resolveTabBookFromTitleOrSegment(
+    tab,
+    rawSegment,
+    lexicon,
+  );
+  if (fallbackExplicit) {
+    return { bookSlug: fallbackExplicit, hasExplicitBook: true };
+  }
 
   return {
     bookSlug: defaultBook ?? "ultimate-spheres-of-power",
-    hasExplicitBook: Boolean(defaultBook),
+    hasExplicitBook: Boolean(defaultBook) && !isWeakBook(defaultBook),
   };
+}
+
+function isWeakBook(bookSlug) {
+  return (
+    bookSlug === "spheres-of-power" ||
+    bookSlug === "ultimate-spheres-of-power" ||
+    bookSlug === "spheres-of-power-wiki"
+  );
 }
 
 function buildTabSegmentEntry(
@@ -726,7 +817,7 @@ function matchKnownClassToken(rawToken, contentIndex) {
   const cleaned = normalizeQuotes(stripWikidotColor(rawToken))
     .trim()
     .replace(/^normal\/unchained\s+/i, "")
-    .replace(/^unchained\s+/i, "unchained-")
+    .replace(/^(?:u\.|unchained)\s+/i, "unchained-")
     .replace(/-class$/i, "")
     .trim();
   const slug = slugifyId(cleaned);
@@ -735,6 +826,19 @@ function matchKnownClassToken(rawToken, contentIndex) {
     contentIndex.classNameAliases.get(cleaned.toLowerCase()) ??
     null
   );
+}
+
+function extractExplicitTitleClassCandidates(rawTitle) {
+  const parenMatch = normalizeQuotes(rawTitle).match(
+    /\(([^)]+?)\s*(?:Archetype|Prestige Class)\)/i,
+  );
+  if (!parenMatch) return null;
+  const inner = parenMatch[1].trim();
+  if (/^(?:familiar|champion)$/i.test(inner)) return null;
+  return inner
+    .split(/[/&,]| and /i)
+    .map((part) => part.trim())
+    .filter(Boolean);
 }
 
 function matchClassFromTitleOrParent(
@@ -747,22 +851,21 @@ function matchClassFromTitleOrParent(
     classification?.parentClass,
     contentIndex,
   );
-  if (fromCls) return fromCls;
+  if (fromCls) return { className: fromCls, hasUnmatchedExplicitTitle: false };
 
   const fromParent = matchKnownClassToken(parent, contentIndex);
-  if (fromParent) return fromParent;
+  if (fromParent)
+    return { className: fromParent, hasUnmatchedExplicitTitle: false };
 
-  const parenMatch = normalizeQuotes(rawTitle).match(
-    /\(([^)]+?)\s*(?:Archetype|Prestige Class)\)/i,
-  );
-  if (parenMatch) {
-    const candidates = parenMatch[1].split(/[/&,]| and /i);
-    for (const part of candidates) {
-      const hit = matchKnownClassToken(part, contentIndex);
-      if (hit) return hit;
-    }
+  const candidates = extractExplicitTitleClassCandidates(rawTitle);
+  if (!candidates) {
+    return { className: null, hasUnmatchedExplicitTitle: false };
   }
-  return null;
+  for (const part of candidates) {
+    const hit = matchKnownClassToken(part, contentIndex);
+    if (hit) return { className: hit, hasUnmatchedExplicitTitle: false };
+  }
+  return { className: null, hasUnmatchedExplicitTitle: true };
 }
 
 function matchClassFromExplicitProse(cleanSlug, bodyText, contentIndex) {
@@ -917,14 +1020,21 @@ function resolveArchetypeClassName({
     return null;
   }
 
-  const direct =
-    matchClassFromTitleOrParent(
-      rawTitle,
-      parent,
-      classification,
-      contentIndex,
-    ) ?? matchClassFromExplicitProse(cleanSlug, bodyText, contentIndex);
-  if (direct) return direct;
+  const titleOrParent = matchClassFromTitleOrParent(
+    rawTitle,
+    parent,
+    classification,
+    contentIndex,
+  );
+  if (titleOrParent.className) return titleOrParent.className;
+  if (titleOrParent.hasUnmatchedExplicitTitle) return null;
+
+  const fromProse = matchClassFromExplicitProse(
+    cleanSlug,
+    bodyText,
+    contentIndex,
+  );
+  if (fromProse) return fromProse;
 
   const scores = new Map();
   scoreReplacesTargets(bodyText, contentIndex, scores);
@@ -1096,6 +1206,7 @@ function startNewFeatureBlock(state, opts) {
     rawName: opts.rawName,
     headingLevel: opts.headingLevel ?? null,
     lockBoldChildren: Boolean(opts.lockBoldChildren),
+    hasSubHeading: false,
     lines: opts.firstLine ? [opts.firstLine] : [],
   };
 }
@@ -1107,6 +1218,7 @@ function appendSubHeadingLine(heading, state) {
     !state.isAcfPage && heading.level >= 4 && !state.allowH4TopLevel;
   if (!isChild && !isNestedH4) return false;
   const dest = state.current ? state.current.lines : state.introLines;
+  if (state.current) state.current.hasSubHeading = true;
   dest.push(`${"+".repeat(heading.level)} ${heading.rawTitle}`);
   return true;
 }
@@ -1139,6 +1251,13 @@ function handleHeadingLine(heading, state, pageTitle) {
   return true;
 }
 
+function isDuplicateBoldFeatureName(current, rawName) {
+  if (!current) return false;
+  const curName = extractFeatureNameAndTags(current.rawName).name.toLowerCase();
+  const nextName = extractFeatureNameAndTags(rawName).name.toLowerCase();
+  return Boolean(curName && curName === nextName);
+}
+
 function handleBoldStartLine(boldStart, state) {
   if (state.inSkippedSection) return false;
   if (/^recommended casting tradition$/i.test(boldStart.rawName)) {
@@ -1149,15 +1268,11 @@ function handleBoldStartLine(boldStart, state) {
     );
     return true;
   }
-  if (state.current?.lockBoldChildren) return false;
-  if (state.current) {
-    const curName = extractFeatureNameAndTags(
-      state.current.rawName,
-    ).name.toLowerCase();
-    const nextName = extractFeatureNameAndTags(
-      boldStart.rawName,
-    ).name.toLowerCase();
-    if (curName && curName === nextName) return false;
+  if (state.current?.lockBoldChildren || state.current?.hasSubHeading) {
+    return false;
+  }
+  if (isDuplicateBoldFeatureName(state.current, boldStart.rawName)) {
+    return false;
   }
   startNewFeatureBlock(state, {
     rawName: boldStart.rawName,
@@ -1565,14 +1680,32 @@ function buildFeatureItem({
   return item;
 }
 
-function resolveSegmentBookSlug(segment, classification, classMeta) {
-  if (segment.hasExplicitBook || classification?.defaultBook) {
-    return segment.bookSlug;
+function resolveSegmentBookSlug(
+  segment,
+  classification,
+  classMeta,
+  systemDir,
+  ctx,
+) {
+  let bookSlug = segment.bookSlug;
+  if (
+    !segment.hasExplicitBook &&
+    !classification?.defaultBook &&
+    classMeta?.book &&
+    classMeta.system !== "pf1e"
+  ) {
+    bookSlug = classMeta.book;
   }
-  if (classMeta?.book && classMeta.system !== "pf1e") {
-    return classMeta.book;
-  }
-  return segment.bookSlug;
+  return resolveExistingBookOnWeakFallback({
+    contentDir: ctx.contentDir,
+    type: "archetype",
+    systemDir,
+    id: segment.id,
+    edition: segment.edition,
+    bookSlug,
+    hasExplicitBook: segment.hasExplicitBook,
+    lexicon: ctx.lexicon,
+  });
 }
 
 function detectIsAcfPage(cleanSlug, rawTitle, preprocessed) {
@@ -1585,15 +1718,17 @@ function detectIsAcfPage(cleanSlug, rawTitle, preprocessed) {
 
 function resolveSegmentMeta(segment, preprocessed, className, ctx) {
   const classMeta = ctx.contentIndex.classes.get(className) ?? null;
-  const bookSlug = resolveSegmentBookSlug(
-    segment,
-    ctx.classification,
-    classMeta,
-  );
   const systemDir = resolveArchetypeSystemDir(
     ctx.classification,
     classMeta,
     segment.rawSegment,
+  );
+  const bookSlug = resolveSegmentBookSlug(
+    segment,
+    ctx.classification,
+    classMeta,
+    systemDir,
+    ctx,
   );
   const editionField = resolveEditionField(
     segment.edition,
@@ -1727,6 +1862,7 @@ function convertSegmentToItems(segment, ctx) {
  *   lexicon?: import("../core/lexicon.mjs").BookLexicon,
  *   contentDir?: string,
  *   linkResolver?: ((rawTarget: string) => string | null) | null,
+ *   extraClasses?: { classes?: ClassMeta[], features?: Array<{ className: string, id: string, name: string }> } | null,
  * }} [input]
  * @returns {{
  *   items: PlannedArchetypeItem[],
@@ -1737,7 +1873,10 @@ function convertSegmentToItems(segment, ctx) {
 export function parseArchetypePage(input = {}) {
   const { cleanSlug, activeLexicon, activeResolver, header } =
     prepareParserInput(input);
-  const contentIndex = scanArchetypeContentIndex(input.contentDir);
+  const contentIndex = mergeExtraClassesIntoIndex(
+    scanArchetypeContentIndex(input.contentDir),
+    input.extraClasses,
+  );
 
   const baseId = slugifyId(cleanSlug.replace(/^old-/, ""));
   const name = cleanArchetypeTitle(header.title, cleanSlug);
@@ -1757,6 +1896,7 @@ export function parseArchetypePage(input = {}) {
     parent: header.parent.toLowerCase(),
     classification: input.classification,
     lexicon: activeLexicon,
+    contentDir: input.contentDir,
     contentIndex,
     linkResolver: activeResolver,
     quarantined,

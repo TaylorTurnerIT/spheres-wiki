@@ -2,6 +2,8 @@
  * Unified zero-config Wikidot -> Markdown parser for feat catalog pages across
  * Power, Might, Guile, Champions, and Original (`old-*`).
  */
+import fs from "node:fs";
+import path from "node:path";
 import {
   collectSubtreeLines,
   extractLeadingSourceLine,
@@ -10,6 +12,7 @@ import {
   resolveEntryBook,
   runSegmentedPageParser,
 } from "../core/entryParserUtils.mjs";
+import { listSubdirectories } from "../core/lexicon.mjs";
 import {
   convertWikidotToMarkdown,
   normalizeQuotes,
@@ -35,6 +38,7 @@ const FEAT_TYPE_PARENS = new Set([
   "drawback",
   "dual sphere",
   "extra",
+  "general",
   "gizmo",
   "item creation",
   "metamagic",
@@ -55,6 +59,7 @@ const FEAT_TYPE_PARENS = new Set([
   "rune",
   "saga",
   "squadron",
+  "style",
   "surreal",
   "teamwork",
   "technomancy",
@@ -157,6 +162,41 @@ const NON_CATEGORY_SECTIONS = new Set([
   "legendary-games-gizmo-feats",
 ]);
 
+const NON_TAG_FEAT_PARENS = new Set(["style"]);
+const existingFeatCategoryCache = new Map();
+
+function scanCatFeatFiles(catDir, book, sys, cat, map) {
+  for (const f of fs.readdirSync(catDir, { withFileTypes: true })) {
+    if (f.isFile() && f.name.endsWith(".md")) {
+      map.set(`${book}:${sys}:${f.name.slice(0, -3)}`, cat);
+    }
+  }
+}
+
+function scanBookFeatCategories(resolved, book, map) {
+  const bookDir = path.join(resolved, book);
+  for (const sys of listSubdirectories(bookDir)) {
+    const featsDir = path.join(bookDir, sys, "feats");
+    for (const cat of listSubdirectories(featsDir)) {
+      scanCatFeatFiles(path.join(featsDir, cat), book, sys, cat, map);
+    }
+  }
+}
+
+function scanExistingFeatCategories(contentDir) {
+  if (!contentDir) return new Map();
+  const resolved = path.resolve(contentDir);
+  if (existingFeatCategoryCache.has(resolved)) {
+    return existingFeatCategoryCache.get(resolved);
+  }
+  const map = new Map();
+  for (const book of listSubdirectories(resolved)) {
+    scanBookFeatCategories(resolved, book, map);
+  }
+  existingFeatCategoryCache.set(resolved, map);
+  return map;
+}
+
 function inferBaseFeatCategory(slug) {
   const clean = String(slug ?? "")
     .toLowerCase()
@@ -236,8 +276,33 @@ function normalizeFeatRawLines(rawLines, replaces) {
   return replaces ? `*${replaces}.*\n\n${normalized}` : normalized;
 }
 
+function resolveFeatCategory(headingMeta, bookSlug, systemDir, context) {
+  const existing = context.existingFeatCategories?.get(
+    `${bookSlug}:${systemDir}:${headingMeta.id}`,
+  );
+  if (existing) return existing;
+  if (context.baseCategory === "dual-sphere") return "dual-sphere";
+  if (
+    context.sectionCategory &&
+    context.sectionCategory !== context.baseCategory
+  ) {
+    return context.sectionCategory;
+  }
+  const tagTokens = headingMeta.tagTokens.filter(
+    (t) => !NON_TAG_FEAT_PARENS.has(t),
+  );
+  if (tagTokens.includes("racial")) return "racial";
+  if (context.baseCategory === "skybourne") {
+    const typedCat = tagTokens.find((t) => FEAT_TYPE_PARENS.has(t));
+    if (typedCat) return typedCat;
+  }
+  return context.sectionCategory || context.baseCategory;
+}
+
 function buildFeatTags(headingMeta, category, isRacialPage) {
-  const tags = new Set(headingMeta.tagTokens);
+  const tags = new Set(
+    headingMeta.tagTokens.filter((t) => !NON_TAG_FEAT_PARENS.has(t)),
+  );
   if (isRacialPage) tags.add("racial");
   if (!KNOWN_SPHERES.has(category) && category !== "extra") {
     tags.add(category);
@@ -247,13 +312,14 @@ function buildFeatTags(headingMeta, category, isRacialPage) {
 }
 
 function buildFeatItem(node, headingMeta, bookSlug, context) {
-  const { baseCategory, sectionSphere, sectionCategory, systemDir, edition } =
-    context;
+  const { baseCategory, sectionSphere, systemDir, edition } = context;
   const allLines = collectSubtreeLines(node, false);
-  const category =
-    baseCategory === "dual-sphere"
-      ? "dual-sphere"
-      : sectionCategory || baseCategory;
+  const category = resolveFeatCategory(
+    headingMeta,
+    bookSlug,
+    systemDir,
+    context,
+  );
   const prerequisites = extractPrerequisites(allLines);
   const spheres = extractFeatSpheres(
     prerequisites,
@@ -377,6 +443,9 @@ function collectSegmentFeats(
 export function parseFeatsPage(input = {}) {
   return runSegmentedPageParser(input, (seg, baseContext) => {
     const baseCategory = inferBaseFeatCategory(baseContext.slug);
+    const existingFeatCategories = scanExistingFeatCategories(
+      baseContext.contentDir,
+    );
     const items = [];
     const quarantined = [];
     collectSegmentFeats(
@@ -386,6 +455,7 @@ export function parseFeatsPage(input = {}) {
         baseCategory,
         sectionSphere: null,
         sectionCategory: baseCategory,
+        existingFeatCategories,
       },
       new Map(),
       items,
