@@ -116,21 +116,50 @@ describe("CI build contract", () => {
     expect(reports?.with["include-hidden-files"]).toBe(true);
   });
 
-  it("V87 checks one unchanged build before upload for PR, main and manual runs", () => {
+  it("V87 checks one unchanged build before upload for PR, main, manual, and workflow_run sync runs", () => {
     expect(workflow.on).toEqual({
       push: { branches: ["main"] },
       pull_request: { branches: ["main"] },
       workflow_dispatch: null,
+      workflow_run: {
+        workflows: ["Rolling Wikidot Content Sync"],
+        types: ["completed"],
+      },
     });
+    expect(workflow.jobs.changes.outputs.queue_changed).toBe(
+      `\${{ steps.classify.outputs.queue_changed }}`,
+    );
+    expect(workflow.jobs.checks.if).toBe(
+      "github.event_name != 'workflow_run' || needs.changes.outputs.queue_changed == 'true'",
+    );
+    expect(workflow.jobs.content.if).toBe(
+      "(github.event_name != 'pull_request' || needs.changes.outputs.content == 'true') && (github.event_name != 'workflow_run' || needs.changes.outputs.queue_changed == 'true')",
+    );
     const build = workflow.jobs.build;
     expect(build.if).toBe(
-      "github.event_name != 'pull_request' || needs.changes.outputs.site == 'true'",
+      "(github.event_name != 'pull_request' || needs.changes.outputs.site == 'true') && (github.event_name != 'workflow_run' || needs.changes.outputs.queue_changed == 'true')",
     );
     expect(build["continue-on-error"]).toBeUndefined();
     const steps = build.steps as Array<Record<string, any>>;
     expect(
       steps.filter((step) => usesAction(step, "actions/checkout")),
     ).toHaveLength(1);
+    const checkoutStep = steps.find((step) =>
+      usesAction(step, "actions/checkout"),
+    );
+    expect(checkoutStep?.with?.ref).toBe(
+      `\${{ github.event_name == 'workflow_run' && 'main' || '' }}`,
+    );
+    const fetchQueueIndex = steps.findIndex(
+      (step) =>
+        typeof step.run === "string" &&
+        step.run.includes("refs/heads/import-queue"),
+    );
+    const buildIndex = steps.findIndex(
+      (step) => step.run === "bun run build:site",
+    );
+    expect(fetchQueueIndex).toBeGreaterThanOrEqual(0);
+    expect(fetchQueueIndex).toBeLessThan(buildIndex);
     expect(
       steps.filter((step) => step.run === "bun run build:site"),
     ).toHaveLength(1);

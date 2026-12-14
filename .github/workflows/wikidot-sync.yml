@@ -12,14 +12,13 @@ on:
         required: false
         type: string
       dry_run:
-        description: Run converter without pushing or opening a PR
+        description: Run converter without pushing updates to import-queue
         required: false
         type: boolean
         default: false
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: wikidot-rolling-sync
@@ -34,29 +33,56 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout spheres-wiki
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
           fetch-depth: 0
 
       - name: Checkout spheresofpower-wikidot-archive
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           repository: TaylorTurnerIT/spheresofpower-wikidot-archive
           ref: main
           fetch-depth: 0
           path: .wikidot-archive
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.5
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
 
       - run: bun install --frozen-lockfile
+
+      - name: Prepare import-queue branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin import-queue >/dev/null 2>&1; then
+            git fetch --no-tags origin +refs/heads/import-queue:refs/remotes/origin/import-queue
+            git checkout -B import-queue origin/import-queue
+            if ! git merge --no-edit origin/main; then
+              while IFS= read -r file; do
+                [ -z "$file" ] && continue
+                if [ "$file" = "docs/import-queue.json" ] || [ "$file" = "docs/wikidot-sync-state.json" ]; then
+                  git checkout --ours -- "$file"
+                  git add -- "$file"
+                elif git cat-file -e "MERGE_HEAD:$file" 2>/dev/null; then
+                  git checkout --theirs -- "$file"
+                  git add -- "$file"
+                else
+                  git rm -f --ignore-unmatch -- "$file"
+                fi
+              done < <(git diff --name-only --diff-filter=U)
+              git commit --no-edit
+            fi
+            bun scripts/promote-import-queue.mjs --reconcile-main origin/main --queue-file docs/import-queue.json
+          else
+            git checkout -B import-queue origin/main
+          fi
 
       - name: Run rolling Wikidot sync
         env:
@@ -66,6 +92,7 @@ jobs:
           args=(
             scripts/sync-wikidot-rolling.mjs
             --archive-dir .wikidot-archive/pages
+            --queue-file docs/import-queue.json
             --summary-out /tmp/wikidot-sync-summary.md
           )
           if [ "$DRY_RUN" = "true" ]; then
@@ -85,14 +112,12 @@ jobs:
             cat /tmp/wikidot-sync-summary.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Validate and open or update rolling sync PR
+      - name: Validate and push import-queue updates
         if: inputs.dry_run != true
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          changed=$(git status --porcelain -- src/content/ docs/wikidot-sync-state.json)
+          changed=$(git status --porcelain -- src/content/ docs/wikidot-sync-state.json docs/import-queue.json)
           if [ -z "$changed" ]; then
-            echo "No content or state changes; skipping PR."
+            echo "No content, state, or queue changes; skipping push."
             exit 0
           fi
 
@@ -101,17 +126,6 @@ jobs:
           fi
 
           short_sha=$(git -C .wikidot-archive rev-parse --short HEAD)
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B bot/wikidot-rolling-sync
-          git add -- src/content/ docs/wikidot-sync-state.json
+          git add -- src/content/ docs/wikidot-sync-state.json docs/import-queue.json
           git commit -m "chore(content): rolling Wikidot archive sync (${short_sha})"
-          git push --force origin bot/wikidot-rolling-sync
-
-          pr_title="chore(content): rolling Wikidot archive sync (${short_sha})"
-          existing_pr=$(gh pr list --head bot/wikidot-rolling-sync --state open --json number --jq '.[0].number // empty')
-          if [ -n "$existing_pr" ]; then
-            gh pr edit "$existing_pr" --title "$pr_title" --body-file /tmp/wikidot-sync-summary.md
-          else
-            gh pr create --base main --head bot/wikidot-rolling-sync --title "$pr_title" --body-file /tmp/wikidot-sync-summary.md
-          fi
+          git push origin import-queue

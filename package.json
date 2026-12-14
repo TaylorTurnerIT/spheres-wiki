@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "bun run test && bun run check:static && bun run check:content && bun run build:site",
-    "build:site": "bun scripts/check-assets.mjs && astro build && node scripts/run-parallel.mjs \"pagefind --site dist\" \"bun run check-routes\" \"bun scripts/check-links.mjs\" \"bun scripts/check-toc.mjs\" \"bun run check-performance\"",
+    "build:site": "bun scripts/check-assets.mjs && astro build && bun scripts/build-import-queue-payload.mjs && node scripts/run-parallel.mjs \"pagefind --site dist\" \"bun run check-routes\" \"bun scripts/check-links.mjs\" \"bun scripts/check-toc.mjs\" \"bun run check-performance\"",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",

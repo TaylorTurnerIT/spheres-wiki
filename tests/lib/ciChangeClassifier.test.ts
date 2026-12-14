@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   classifyChangedFiles,
   computeAstroCacheKey,
+  shouldDeployWorkflowRun,
 } from "../../scripts/classify-ci-changes.mjs";
 import { runCommandsInParallel } from "../../scripts/run-parallel.mjs";
 
@@ -168,6 +169,38 @@ describe("classifyChangedFiles", () => {
       site: false,
       lhciRuns: 1,
     });
+  });
+
+  it("gates workflow_run deployments on success and recent import-queue commit", () => {
+    const now = 1_700_000_000;
+    expect(
+      shouldDeployWorkflowRun({
+        conclusion: "success",
+        commitEpoch: now - 120,
+        nowSeconds: now,
+      }),
+    ).toBe(true);
+    expect(
+      shouldDeployWorkflowRun({
+        conclusion: "failure",
+        commitEpoch: now - 120,
+        nowSeconds: now,
+      }),
+    ).toBe(false);
+    expect(
+      shouldDeployWorkflowRun({
+        conclusion: "success",
+        commitEpoch: now - 3600,
+        nowSeconds: now,
+      }),
+    ).toBe(false);
+    expect(
+      shouldDeployWorkflowRun({
+        conclusion: "success",
+        commitEpoch: null,
+        nowSeconds: now,
+      }),
+    ).toBe(false);
   });
 });
 
