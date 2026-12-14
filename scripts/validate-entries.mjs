@@ -21,6 +21,7 @@ import {
   validateInventoryItem,
 } from "./lib/entry-validation.mjs";
 import { parseSourcePage } from "./lib/inventory-evidence.mjs";
+import { extractTabSlices } from "./lib/inventory-siblings.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -78,37 +79,67 @@ function isNonWikidotLiveFile(rel) {
   return NON_WIKIDOT_EDITORIAL_ARTICLES.has(path.posix.basename(rel));
 }
 
-function recordPageUsage(page, distinctItems, sharedFiles) {
+function recordPathUsage(
+  repoPath,
+  itemId,
+  perPageCounts,
+  distinctItems,
+  sharedFiles,
+) {
+  if (!repoPath) return;
+  const count = (perPageCounts.get(repoPath) ?? 0) + 1;
+  perPageCounts.set(repoPath, count);
+  if (count > 1) sharedFiles.add(repoPath);
+  let ids = distinctItems.get(repoPath);
+  if (!ids) {
+    ids = new Set();
+    distinctItems.set(repoPath, ids);
+  }
+  ids.add(String(itemId));
+}
+
+function recordItemAndSiblings(
+  item,
+  perPageCounts,
+  distinctItems,
+  sharedFiles,
+) {
+  const paths = [
+    item.repo_path,
+    ...(item.sibling_paths ?? []).map((sib) => sib.repo_path),
+  ];
+  for (const p of paths) {
+    recordPathUsage(p, item.id, perPageCounts, distinctItems, sharedFiles);
+  }
+}
+
+function recordPageUsage(page, distinctItems, sharedFiles, pageRepoPaths) {
   const perPageCounts = new Map();
   for (const item of page.items ?? []) {
-    if (SKIP_ITEM_STATUS.has(item.status) || !item.repo_path) continue;
-    const repoPath = item.repo_path;
-    const count = (perPageCounts.get(repoPath) ?? 0) + 1;
-    perPageCounts.set(repoPath, count);
-    if (count > 1) sharedFiles.add(repoPath);
-
-    let ids = distinctItems.get(repoPath);
-    if (!ids) {
-      ids = new Set();
-      distinctItems.set(repoPath, ids);
+    if (!SKIP_ITEM_STATUS.has(item.status)) {
+      recordItemAndSiblings(item, perPageCounts, distinctItems, sharedFiles);
     }
-    ids.add(String(item.id));
+  }
+  for (const relPath of page.repo_paths ?? []) {
+    if (relPath && !isNonWikidotLiveFile(relPath)) pageRepoPaths.add(relPath);
   }
 }
 
 function analyzeFileUsage(pages) {
   const distinctItems = new Map();
   const sharedFiles = new Set();
+  const pageRepoPaths = new Set();
   for (const page of pages) {
     if (SKIP_PAGE_STATUS.has(page.status)) continue;
-    recordPageUsage(page, distinctItems, sharedFiles);
+    recordPageUsage(page, distinctItems, sharedFiles, pageRepoPaths);
   }
   for (const [repoPath, names] of distinctItems) {
     if (names.size > 1 && isMultiEntryRepoPath(repoPath)) {
       sharedFiles.add(repoPath);
     }
   }
-  return { referencedPaths: new Set(distinctItems.keys()), sharedFiles };
+  const referencedPaths = new Set([...distinctItems.keys(), ...pageRepoPaths]);
+  return { referencedPaths, sharedFiles };
 }
 
 function countUnreferencedLiveFiles(referencedPaths, repoRoot = REPO_ROOT) {
@@ -204,8 +235,48 @@ function compareRecords(a, b) {
   return (
     compareCodePoint(a.page, b.page) ||
     compareCodePoint(a.id, b.id) ||
-    compareCodePoint(a.name, b.name)
+    compareCodePoint(a.name, b.name) ||
+    compareCodePoint(a.repoPath ?? "", b.repoPath ?? "")
   );
+}
+
+function createTabSourceResolver(sourceRaw, parsedSource) {
+  const tabSlices = extractTabSlices(sourceRaw);
+  const cache = new Map();
+  return (tab) => {
+    if (!tab || !tabSlices.has(tab)) return parsedSource;
+    if (!cache.has(tab)) cache.set(tab, parseSourcePage(tabSlices.get(tab)));
+    return cache.get(tab);
+  };
+}
+
+function validateSiblingEntries({
+  page,
+  item,
+  getSource,
+  readEntry,
+  sharedFiles,
+  hasSiblingFiles,
+  isSingleItemPage,
+}) {
+  const rows = [];
+  for (const sib of item.sibling_paths ?? []) {
+    const parsedEntry = readEntry(sib.repo_path);
+    const sibName = parsedEntry?.frontmatter?.name || item.name;
+    const sibItem = { ...item, name: sibName, repo_path: sib.repo_path };
+    const record = validateInventoryItem({
+      page,
+      item: sibItem,
+      parsedSource: getSource(sib.tab),
+      parsedEntry,
+      isSharedFile: sharedFiles.has(sib.repo_path),
+      hasSiblingFiles,
+      isSingleItemPage,
+    });
+    if (sib.tab) record.tab = sib.tab;
+    rows.push(record);
+  }
+  return rows;
 }
 
 /** Run single-core validation over all matching inventory items. */
@@ -237,6 +308,7 @@ export function runValidation({
       ? fs.readFileSync(archiveFile, "utf8")
       : "";
     const parsedSource = parseSourcePage(sourceRaw);
+    const getSource = createTabSourceResolver(sourceRaw, parsedSource);
     const hasSiblingFiles = (page.repo_paths?.length ?? 0) > 1;
     const activeItems = (page.items ?? []).filter(
       (item) => !SKIP_ITEM_STATUS.has(item.status),
@@ -250,9 +322,18 @@ export function runValidation({
         validateInventoryItem({
           page,
           item,
-          parsedSource,
+          parsedSource: getSource(item.tab),
           parsedEntry,
           isSharedFile,
+          hasSiblingFiles,
+          isSingleItemPage,
+        }),
+        ...validateSiblingEntries({
+          page,
+          item,
+          getSource,
+          readEntry,
+          sharedFiles,
           hasSiblingFiles,
           isSingleItemPage,
         }),
@@ -452,7 +533,7 @@ export function renderValidationReport({ results, pagesChecked, coverage }) {
     `- **Validated without rule-altering defects (\`exact\` + \`equivalent\` + \`minor-drift\`):** **${validated}** of **${total}** (${pct(validated)}).`,
     `- **Original Wikidot self-conflicts (\`exactOnPage\` set):** **${conflicts.mismatch}** \`mismatch\` and **${conflicts.minorDrift}** \`minor-drift\` entries already match another Wikidot archive page \`exact\`/\`equivalent\`. Those entries reflect conflicting text between two pages on the original Wikidot site.`,
     `- **True repo/converter drift (excluding original-wiki self-conflicts):** **${repoDriftMismatches}** \`mismatch\` (${pct(repoDriftMismatches)}) and **${repoDriftMinor}** \`minor-drift\` (${pct(repoDriftMinor)}).`,
-    `- **Coverage boundary:** \`docs/wikidot-inventory.json\` maps **${coverage.wikidotTotal - coverage.wikidotUnreferenced}** of **${coverage.wikidotTotal}** Wikidot-sourced live Markdown files (**${coverage.liveTotal}** total live files in \`src/content/\`, including **${coverage.nonWikidotTotal}** non-Wikidot files: \`*/tags/*.md\`, \`*/pf1e/classes/*.md\`, and the 4 site editorial articles). The remaining **${coverage.wikidotUnreferenced}** unindexed Wikidot-sourced live files (mostly Original Spheres of Power \`old-*.txt\` counterparts and multi-edition siblings) remain outside this per-item proof file.`,
+    `- **Coverage boundary:** \`docs/wikidot-inventory.json\` maps **${coverage.wikidotTotal - coverage.wikidotUnreferenced}** of **${coverage.wikidotTotal}** Wikidot-sourced live Markdown files (**${coverage.liveTotal}** total live files in \`src/content/\`, including **${coverage.nonWikidotTotal}** non-Wikidot files: \`*/tags/*.md\`, \`*/pf1e/classes/*.md\`, and the 4 site editorial articles). The remaining **${coverage.wikidotUnreferenced}** unreferenced Wikidot-sourced live files remain outside this per-item proof file.`,
     "",
     "## Mismatch Breakdown by Cause",
     "",

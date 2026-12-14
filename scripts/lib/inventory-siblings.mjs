@@ -1,0 +1,476 @@
+/**
+ * Multi-edition / reprint sibling resolution, inline Wikidot tab slicing,
+ * and missing sub-item / page-root discovery for inventory reconciliation.
+ */
+import { findSourceBlocks, parseSourcePage } from "./inventory-evidence.mjs";
+import { slugifyArchiveId } from "./wikidot-archive.mjs";
+
+const TAB_OPEN_RE = /^\s*\[\[tab\s+([^\]]+)\]\]\s*$/i;
+const TAB_CLOSE_RE = /^\s*\[\[\/tab\]\]\s*$/i;
+const INCLUDE_ONLY_RE = /^\s*\[\[include\b[^\]]*\]\]\s*$/i;
+const GLEAM_BOOK = "arcforge-campaign-setting-gleam-of-eternity";
+const USOP_BOOK = "ultimate-spheres-of-power";
+const ORIGINAL_CORE_BOOKS = new Set(["spheres-of-power", "the-wraith"]);
+const PAGE_ROOT_TYPES = new Set(["article", "sphere", "class", "archetype"]);
+const PARENT_SCOPED_CATEGORIES = new Set([
+  "class",
+  "prestige-class",
+  "archetype",
+  "class-subpage",
+  "class-options",
+]);
+const PARENT_OWNED_TYPES = new Set([
+  "class-feature",
+  "class-trait",
+  "archetype-feature",
+]);
+
+function hasInlineBody(lines) {
+  return lines.some((line) => {
+    const t = line.trim();
+    return t !== "" && !INCLUDE_ONLY_RE.test(t);
+  });
+}
+
+function flushTabSlice(slices, tab, buf) {
+  if (!tab || !hasInlineBody(buf)) return;
+  const prev = slices.get(tab);
+  slices.set(tab, prev ? `${prev}\n${buf.join("\n")}` : buf.join("\n"));
+}
+
+/** Extract inline `[[tab Name]]...[[/tab]]` bodies, ignoring `[[include]]`-only tabs. */
+export function extractTabSlices(sourceRaw) {
+  const slices = new Map();
+  let currentTab = null;
+  let buf = [];
+  for (const line of String(sourceRaw ?? "").split(/\r?\n/)) {
+    const openMatch = line.match(TAB_OPEN_RE);
+    if (openMatch) {
+      currentTab = openMatch[1].trim();
+      buf = [];
+      continue;
+    }
+    if (!TAB_CLOSE_RE.test(line)) {
+      if (currentTab) buf.push(line);
+      continue;
+    }
+    flushTabSlice(slices, currentTab, buf);
+    currentTab = null;
+    buf = [];
+  }
+  return slices;
+}
+
+const BOOK_TO_TAB_ALIASES = new Map([
+  [USOP_BOOK, ["Ultimate"]],
+  [GLEAM_BOOK, ["Gleam of Eternity"]],
+  ["arcforge-players-compendium", ["Players Compendium"]],
+  [
+    "diamond-polished-spheres-dark-sphere",
+    ["Polished Dark", "Diamond-Polished"],
+  ],
+]);
+
+function isOriginalBook(bookSlug) {
+  return (
+    !bookSlug.startsWith("diamond-polished-") &&
+    bookSlug !== USOP_BOOK &&
+    bookSlug !== GLEAM_BOOK
+  );
+}
+
+function findMatchingBookTab(bookSlug, availableTabs) {
+  const noThe = bookSlug.replace(/^the-/, "");
+  for (const tab of availableTabs) {
+    const slug = slugifyArchiveId(tab);
+    if (slug === bookSlug || slug === noThe) return tab;
+  }
+  return null;
+}
+
+function matchTabAlias(bookSlug, availableTabs) {
+  const aliases = BOOK_TO_TAB_ALIASES.get(bookSlug) ?? [];
+  const direct = aliases.find((a) => availableTabs.has(a));
+  if (direct) return direct;
+  if (
+    bookSlug.startsWith("diamond-polished-") &&
+    availableTabs.has("Diamond-Polished")
+  ) {
+    return "Diamond-Polished";
+  }
+  return null;
+}
+
+/** Match a content `bookSlug` to an inline tab name on the page, if one exists. */
+function tabForBookSlug(bookSlug, availableTabs) {
+  if (!availableTabs?.size) return null;
+  const hit =
+    matchTabAlias(bookSlug, availableTabs) ??
+    findMatchingBookTab(bookSlug, availableTabs);
+  if (hit) return hit;
+  return isOriginalBook(bookSlug) && availableTabs.has("Original")
+    ? "Original"
+    : null;
+}
+
+function isCompatibleSiblingBook(bookSlug, page, inlineTabs, ctx) {
+  const tab = tabForBookSlug(bookSlug, inlineTabs);
+  if (bookSlug.startsWith("diamond-polished-")) {
+    return page.slug.startsWith("polished-") || Boolean(tab);
+  }
+  if (bookSlug === GLEAM_BOOK) return inlineTabs.has("Gleam of Eternity");
+  if (page.slug.startsWith("old-") && ctx.hasCanonicalCompanion) {
+    return bookSlug !== USOP_BOOK;
+  }
+  if (
+    !page.slug.startsWith("old-") &&
+    ctx.hasOldCompanion &&
+    !inlineTabs.has("Original")
+  ) {
+    return !ORIGINAL_CORE_BOOKS.has(bookSlug);
+  }
+  return true;
+}
+
+function gleamCandidatesForItem(page, item, index, helpers) {
+  const base = page.slug.replace(/^(?:old|polished)-/, "");
+  const owner = `${base}-gleam-of-eternity`;
+  const idKeys = [
+    ...(helpers.isRootItem(page, item) ? [owner] : []),
+    `${owner}-${item.id}`,
+    `${item.id}-gleam-of-eternity`,
+  ];
+  const byId = idKeys.flatMap(
+    (cand) => index.byBookId.get(`${GLEAM_BOOK}:${cand}`) ?? [],
+  );
+  const nameKey = slugifyArchiveId(item.name ?? item.id);
+  const byName = [nameKey, `${nameKey}-gleam-of-eternity`].flatMap((cand) =>
+    (index.byName.get(cand) ?? []).filter((rec) => rec.bookSlug === GLEAM_BOOK),
+  );
+  return [...byId, ...byName];
+}
+
+function itemExistsInTab(tab, tabSlices, tabCache, page, item, helpers) {
+  if (!tab || !tabSlices?.has(tab)) return true;
+  if (helpers.isRootItem(page, item)) return true;
+  if (!tabCache.has(tab))
+    tabCache.set(tab, parseSourcePage(tabSlices.get(tab)));
+  return findSourceBlocks(tabCache.get(tab), item).length > 0;
+}
+
+function isSameBookArticleUpgrade(rec, primaryRec) {
+  return primaryRec.type === "article" && rec.type !== "article";
+}
+
+function dedupeSiblingsByBook(
+  candidates,
+  primaryRec,
+  page,
+  item,
+  helpers,
+  tabSlices,
+  tabCache,
+) {
+  const inlineTabs = new Set(tabSlices.keys());
+  const byBucket = new Map();
+  for (const rec of candidates) {
+    if (rec.relRepo === item.repo_path) continue;
+    if (
+      rec.bookSlug === primaryRec.bookSlug &&
+      !isSameBookArticleUpgrade(rec, primaryRec)
+    ) {
+      continue;
+    }
+    const tab = tabForBookSlug(rec.bookSlug, inlineTabs);
+    if (!itemExistsInTab(tab, tabSlices, tabCache, page, item, helpers)) {
+      continue;
+    }
+    const bucket =
+      rec.bookSlug === primaryRec.bookSlug
+        ? `${rec.bookSlug}:${rec.type}`
+        : rec.bookSlug;
+    const prev = byBucket.get(bucket);
+    if (
+      !prev ||
+      helpers.scoreRecord(rec, page, item) >
+        helpers.scoreRecord(prev, page, item)
+    ) {
+      byBucket.set(bucket, rec);
+    }
+  }
+  return [...byBucket.values()]
+    .sort((a, b) => a.relRepo.localeCompare(b.relRepo))
+    .map((rec) => {
+      const tab = tabForBookSlug(rec.bookSlug, inlineTabs);
+      return tab ? { repo_path: rec.relRepo, tab } : { repo_path: rec.relRepo };
+    });
+}
+
+function collectCandidateRecordsForItem(
+  page,
+  item,
+  index,
+  inlineTabs,
+  helpers,
+) {
+  const recs = [...helpers.collectItemMatches(page, item, index)];
+  if (inlineTabs.has("Gleam of Eternity")) {
+    recs.push(...gleamCandidatesForItem(page, item, index, helpers));
+  }
+  if (helpers.isRootItem(page, item)) {
+    for (const relRepo of helpers.findPageMatches(page, index)) {
+      const rec = index.byRelRepo.get(relRepo);
+      if (rec) recs.push(rec);
+    }
+  }
+  return recs;
+}
+
+/** Populate `item.sibling_paths` with valid multi-edition/reprint sibling matches. */
+export function populatePageSiblings(
+  page,
+  index,
+  tabSlices,
+  companionFlags,
+  helpers,
+) {
+  const inlineTabs = new Set(tabSlices.keys());
+  const tabCache = new Map();
+  for (const item of page.items ?? []) {
+    if (item.status === "out-of-scope" || !item.repo_path) continue;
+    const primaryRec = index.byRelRepo.get(item.repo_path);
+    if (!primaryRec) continue;
+    const rawCandidates = collectCandidateRecordsForItem(
+      page,
+      item,
+      index,
+      inlineTabs,
+      helpers,
+    );
+    const compatible = rawCandidates.filter(
+      (rec) =>
+        isCompatibleSiblingBook(
+          rec.bookSlug,
+          page,
+          inlineTabs,
+          companionFlags,
+        ) && helpers.isValidRecord(rec, page, item),
+    );
+    const siblings = dedupeSiblingsByBook(
+      compatible,
+      primaryRec,
+      page,
+      item,
+      helpers,
+      tabSlices,
+      tabCache,
+    );
+    if (siblings.length > 0) item.sibling_paths = siblings;
+  }
+}
+
+function collectCoveredPaths(page) {
+  const covered = new Set();
+  for (const item of page.items ?? []) {
+    if (item.repo_path) covered.add(item.repo_path);
+    for (const sib of item.sibling_paths ?? []) {
+      if (sib.repo_path) covered.add(sib.repo_path);
+    }
+  }
+  return covered;
+}
+
+function ownerPrefixSet(page, inlineTabs) {
+  const base = page.slug
+    .replace(/^(?:old|polished)-/, "")
+    .replace(/-class$/, "");
+  const owners = new Set([page.slug, base, `${base}-alternate-class-features`]);
+  if (inlineTabs.has("Gleam of Eternity"))
+    owners.add(`${base}-gleam-of-eternity`);
+  return owners;
+}
+
+function isOwnedCandidateRecord(rec, page, owners, helpers) {
+  if (PARENT_SCOPED_CATEGORIES.has(page.category)) {
+    if (!PARENT_OWNED_TYPES.has(rec.type)) return false;
+    const owner = rec.archetypeId ?? rec.className;
+    return Boolean(owner && owners.has(owner));
+  }
+  if (page.category === "sphere") {
+    const sphereSlug = helpers.canonicalSphereSlug(page);
+    return (
+      rec.sphere === sphereSlug &&
+      ["talent", "drawback", "boon", "sphere"].includes(rec.type)
+    );
+  }
+  if (page.category === "feats") {
+    return rec.type === "feat" && helpers.matchesFeatCategory(rec, page);
+  }
+  return false;
+}
+
+function isDiscoverableRecord(
+  rec,
+  page,
+  covered,
+  inlineTabs,
+  companionFlags,
+  helpers,
+) {
+  if (!rec || covered.has(rec.relRepo)) return false;
+  if (
+    !isCompatibleSiblingBook(rec.bookSlug, page, inlineTabs, companionFlags)
+  ) {
+    return false;
+  }
+  return helpers.isValidRecord(rec, page, null);
+}
+
+function collectUnreferencedOwnedRecords(
+  page,
+  index,
+  covered,
+  inlineTabs,
+  companionFlags,
+  helpers,
+) {
+  const owners = ownerPrefixSet(page, inlineTabs);
+  const ownedHits = [...index.byRelRepo.values()].filter(
+    (rec) =>
+      isDiscoverableRecord(
+        rec,
+        page,
+        covered,
+        inlineTabs,
+        companionFlags,
+        helpers,
+      ) && isOwnedCandidateRecord(rec, page, owners, helpers),
+  );
+  const pageRootHits = (page.repo_paths ?? [])
+    .map((relRepo) => index.byRelRepo.get(relRepo))
+    .filter(
+      (rec) =>
+        rec &&
+        PAGE_ROOT_TYPES.has(rec.type) &&
+        isDiscoverableRecord(
+          rec,
+          page,
+          covered,
+          inlineTabs,
+          companionFlags,
+          helpers,
+        ),
+    );
+  return [...ownedHits, ...pageRootHits];
+}
+
+function parsedTabForRecord(rec, parsedSource, tabSlices, tabCache) {
+  const tab = tabForBookSlug(rec.bookSlug, new Set(tabSlices.keys()));
+  if (!tab) return { tab: null, parsed: parsedSource };
+  if (!tabCache.has(tab)) {
+    tabCache.set(tab, parseSourcePage(tabSlices.get(tab)));
+  }
+  return { tab, parsed: tabCache.get(tab) };
+}
+
+function hasSourceEvidenceForRecord(rec, page, parsed) {
+  const names = [rec.name, rec.name.replace(/\s+Trope$/i, "")].filter(Boolean);
+  if (rec.nameSlug === "weapon-and-armor-proficiencies")
+    names.push("Proficiencies");
+  for (const name of names) {
+    if (findSourceBlocks(parsed, { id: rec.id, name }).length > 0) return true;
+  }
+  if (PAGE_ROOT_TYPES.has(rec.type)) {
+    const base = page.slug.replace(/^(?:old|polished)-/, "");
+    return (
+      rec.id === page.slug || rec.id === base || (page.items ?? []).length === 0
+    );
+  }
+  return false;
+}
+
+function groupDiscoveryKey(rec, page) {
+  const base = page.slug.replace(/^(?:old|polished)-/, "");
+  const cleanId = rec.id
+    .replace(new RegExp(`^${base}-gleam-of-eternity-`), "")
+    .replace(new RegExp(`^${base}-`), "");
+  return `${rec.type}:${cleanId || rec.nameSlug}`;
+}
+
+function pickPrimaryDiscovery(group, page, helpers) {
+  const sorted = [...group].sort(
+    (a, b) =>
+      helpers.editionRank(a.bookSlug, page.slug) -
+        helpers.editionRank(b.bookSlug, page.slug) ||
+      a.relRepo.localeCompare(b.relRepo),
+  );
+  return sorted;
+}
+
+/**
+ * Discover live `.md` files owned by `page` (e.g. troubadour quirks, missing
+ * class traits, Gleam-only features, page-level articles) that were omitted
+ * from initial item extraction.
+ */
+export function discoverMissingPageItems(
+  page,
+  index,
+  parsedSource,
+  tabSlices,
+  companionFlags,
+  helpers,
+) {
+  const covered = collectCoveredPaths(page);
+  const inlineTabs = new Set(tabSlices.keys());
+  const candidates = collectUnreferencedOwnedRecords(
+    page,
+    index,
+    covered,
+    inlineTabs,
+    companionFlags,
+    helpers,
+  );
+  if (candidates.length === 0) return [];
+
+  const groups = new Map();
+  const tabCache = new Map();
+  for (const rec of candidates) {
+    const { parsed } = parsedTabForRecord(
+      rec,
+      parsedSource,
+      tabSlices,
+      tabCache,
+    );
+    if (!hasSourceEvidenceForRecord(rec, page, parsed)) continue;
+    const key = groupDiscoveryKey(rec, page);
+    const list = groups.get(key) ?? [];
+    list.push(rec);
+    groups.set(key, list);
+  }
+
+  const discovered = [];
+  for (const group of groups.values()) {
+    const ordered = pickPrimaryDiscovery(group, page, helpers);
+    const primary = ordered[0];
+    const primaryTab = tabForBookSlug(primary.bookSlug, inlineTabs);
+    const siblings = ordered
+      .slice(1)
+      .filter((r) => r.bookSlug !== primary.bookSlug)
+      .map((r) => {
+        const t = tabForBookSlug(r.bookSlug, inlineTabs);
+        return t ? { repo_path: r.relRepo, tab: t } : { repo_path: r.relRepo };
+      });
+    discovered.push({
+      id: primary.id,
+      name: primary.name,
+      kind: primary.type,
+      section: "Discovered",
+      status: "ported",
+      repo_path: primary.relRepo,
+      discovered: true,
+      ...(primaryTab ? { tab: primaryTab } : {}),
+      ...(siblings.length > 0 ? { sibling_paths: siblings } : {}),
+    });
+  }
+  return discovered.sort((a, b) => a.id.localeCompare(b.id));
+}
