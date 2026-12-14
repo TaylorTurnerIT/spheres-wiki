@@ -677,12 +677,12 @@ h2[id^="associated-"],
     display: none !important;
   }
   .layout {
-    display: block;
-    padding: 0;
-    max-width: none;
+    display: block !important;
+    padding: 0 !important;
+    max-width: none !important;
   }
   .sphere-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
   .content-area {
     background: #fff !important;
