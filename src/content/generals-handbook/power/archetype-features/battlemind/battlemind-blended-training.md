@@ -2,6 +2,7 @@
 id: battlemind-blended-training
 name: Blended Training
 archetypeId: battlemind
+edition: "original"
 level: 1
 alters:
   - symbiat-magic-talents

@@ -2,6 +2,7 @@
 id: inventioneer-proficiencies
 name: Proficiencies
 archetypeId: inventioneer
+edition: "original"
 level: 1
 tags: []
 ---

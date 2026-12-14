@@ -2,6 +2,7 @@
 id: apex-shifter-rapid-transformation
 name: Rapid Transformation
 archetypeId: apex-shifter
+edition: "original"
 level: 5
 replaces:
   - shifter-steal-language-su

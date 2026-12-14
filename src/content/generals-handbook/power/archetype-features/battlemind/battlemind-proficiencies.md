@@ -2,6 +2,7 @@
 id: battlemind-proficiencies
 name: Proficiencies
 archetypeId: battlemind
+edition: "original"
 level: 1
 alters:
   - symbiat-weapon-and-armor-proficiency

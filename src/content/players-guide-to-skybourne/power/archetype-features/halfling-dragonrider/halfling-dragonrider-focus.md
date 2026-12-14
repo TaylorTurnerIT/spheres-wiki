@@ -1,12 +1,12 @@
 ---
-id: halfling-dragonrider-focus
-name: Focus
-archetypeId: halfling-dragonrider
-edition: original
+id: "halfling-dragonrider-focus"
+name: "Focus"
+archetypeId: "halfling-dragonrider"
+edition: "original"
 level: 1
 replaces:
-  - pf1e-mount
-  - pf1e-order
+  - "pf1e-mount"
+  - "pf1e-order"
 tags: []
 ---
 

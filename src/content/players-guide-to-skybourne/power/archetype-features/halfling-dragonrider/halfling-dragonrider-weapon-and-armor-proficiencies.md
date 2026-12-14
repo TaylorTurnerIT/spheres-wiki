@@ -1,8 +1,8 @@
 ---
-id: halfling-dragonrider-weapon-and-armor-proficiencies
-name: Weapon and Armor Proficiencies
-archetypeId: halfling-dragonrider
-edition: original
+id: "halfling-dragonrider-weapon-and-armor-proficiencies"
+name: "Weapon and Armor Proficiencies"
+archetypeId: "halfling-dragonrider"
+edition: "original"
 level: 1
 tags: []
 ---

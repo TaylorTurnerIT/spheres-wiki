@@ -2,6 +2,7 @@
 id: apex-shifter-ultimate-transformation
 name: Ultimate Transformation
 archetypeId: apex-shifter
+edition: "original"
 level: 20
 replaces:
   - shifter-second-skin-ex

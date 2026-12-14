@@ -2,6 +2,7 @@
 id: apex-shifter-apex-shifter-bestial-traits
 name: Apex Shifter Bestial Traits
 archetypeId: apex-shifter
+edition: "original"
 level: 1
 tags: []
 ---

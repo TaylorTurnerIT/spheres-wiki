@@ -3,7 +3,6 @@ id: plague
 label: Plague
 priority: 30
 description: Feats that utilize diseases a character creates or possesses, blending them into combat or magic.
-system: power
 ---
 Plague feats utilize the diseases a character has and allow characters to blend them into their combat styles, whether magic or martial.
 

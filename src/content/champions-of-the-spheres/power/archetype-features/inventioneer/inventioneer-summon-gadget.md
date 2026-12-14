@@ -2,6 +2,7 @@
 id: inventioneer-summon-gadget
 name: Summon Gadget
 archetypeId: inventioneer
+edition: "original"
 level: 1
 replaces:
   - armorist-summon-equipment-su

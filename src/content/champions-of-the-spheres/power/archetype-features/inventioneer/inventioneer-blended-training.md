@@ -2,6 +2,7 @@
 id: inventioneer-blended-training
 name: Blended Training
 archetypeId: inventioneer
+edition: "original"
 level: 1
 alters:
   - armorist-magic-talents

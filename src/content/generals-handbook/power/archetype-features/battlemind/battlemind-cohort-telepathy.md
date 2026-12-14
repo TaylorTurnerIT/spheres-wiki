@@ -2,6 +2,7 @@
 id: battlemind-cohort-telepathy
 name: Cohort Telepathy
 archetypeId: battlemind
+edition: "original"
 level: 1
 replaces:
   - symbiat-battlefield-sense-ex

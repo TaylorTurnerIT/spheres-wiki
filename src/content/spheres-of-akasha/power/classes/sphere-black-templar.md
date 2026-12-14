@@ -21,6 +21,12 @@ alignment: Sphere black templars are never of good alignment, as the first act
   dark act to create a hungering hollowness in their own being that acts as a
   source of power
 skillRanks: 2
+classSkills:
+  - Heal
+  - Intimidate
+  - Knowledge (arcana)
+  - Knowledge (religion)
+  - Spellcraft
 ---
 
 **Requirements:** To qualify to become a sphere black templar, a character must fulfill all the following criteria.
@@ -28,4 +34,4 @@ skillRanks: 2
 - **Skills:** Knowledge (Arcana) 5 ranks
 - **Magic Talents:** Veilweaving Sphere, Draining Touch
 - **Essence Pool:** Must have an Essence Pool of at least 3.
-- **Special:** The character must participate in the ritual sacrifice of a sentient creature, using the harvested energy and damage to their soul as a gateway to their abilities. Class Skills: The sphere black templar's class skills are Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (religion) (Int), and Spellcraft (Int).
+- **Special:** The character must participate in the ritual sacrifice of a sentient creature, using the harvested energy and damage to their soul as a gateway to their abilities.

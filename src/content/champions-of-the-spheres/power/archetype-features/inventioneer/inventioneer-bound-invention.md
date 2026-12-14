@@ -2,6 +2,7 @@
 id: inventioneer-bound-invention
 name: Bound Invention
 archetypeId: inventioneer
+edition: "original"
 level: 1
 alters:
   - armorist-bound-equipment-su

@@ -2,6 +2,7 @@
 id: apex-shifter-extended-transformation
 name: Extended Transformation
 archetypeId: apex-shifter
+edition: "original"
 level: 4
 replaces:
   - shifter-lingering-transformation

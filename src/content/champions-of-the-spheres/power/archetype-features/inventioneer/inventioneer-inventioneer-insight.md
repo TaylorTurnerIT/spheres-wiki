@@ -2,6 +2,7 @@
 id: inventioneer-inventioneer-insight
 name: Inventioneer Insight
 archetypeId: inventioneer
+edition: "original"
 level: 3
 replaces:
   - armorist-armor-training-ex

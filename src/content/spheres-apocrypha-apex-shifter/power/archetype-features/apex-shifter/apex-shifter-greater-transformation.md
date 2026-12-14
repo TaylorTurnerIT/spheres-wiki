@@ -2,6 +2,7 @@
 id: apex-shifter-greater-transformation
 name: Greater Transformation
 archetypeId: apex-shifter
+edition: "original"
 level: 9
 alters:
   - shifter-greater-transformation-su
