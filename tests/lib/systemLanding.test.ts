@@ -836,6 +836,7 @@ describe("buildSystemIndexLinks", () => {
       "magic-items",
       "all-pages",
     ]);
+    expect(champLinks[2].desc).toBe("Marvelous items");
   });
 });
 
@@ -895,6 +896,25 @@ describe("buildSystemRulesGroups", () => {
     expect(wildMagicRow).toMatchObject({
       href: "/power/articles/wild-magic/",
       gloss: "rules & sphere tables",
+    });
+
+    maps.articleMap.set(
+      "power:wild-magic-wm",
+      makeArticle("wild-magic-wm", "power", "Wild Magic", SOP_BOOK.slug, {
+        edition: "original",
+        canonicalId: "wild-magic",
+      }),
+    );
+    const rulesWithOrig = buildSystemRulesGroups(
+      "power",
+      maps,
+      SYSTEMS.power,
+    ).find((g) => g.id === "rules");
+    expect(
+      rulesWithOrig?.items.find((i) => i.id === "wild-magic-wm"),
+    ).toMatchObject({
+      href: "/power/articles/wild-magic-wm/",
+      gloss: "rules & universal tables",
     });
 
     const bestiary = groups.find((g) => g.id === "bestiary");

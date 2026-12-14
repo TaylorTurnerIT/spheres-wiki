@@ -266,7 +266,11 @@ const useEvenSplit = system === 'champions';
 
         {prestigeClasses.length > 0 && (
           <div class="prestige-classes-section">
-            <SectionHeading level="eyebrow" label="Prestige Classes" />
+            <SectionHeading
+              level="eyebrow"
+              label="Prestige Classes"
+              href={url(`/prestige-classes/?system=${system}`)}
+            />
             <div class="class-lists">
               <div class="class-tier-group">
                 <ClassRoster system={system} classes={prestigeClasses} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
@@ -387,6 +391,9 @@ const useEvenSplit = system === 'champions';
   .ix:hover {
     background: color-mix(in srgb, var(--clr-ns) 8%, var(--clr-bg));
     text-decoration: none;
+  }
+  .ix:focus-visible {
+    outline-offset: -2px;
   }
   .ix:hover::before {
     color: var(--clr-ns);
