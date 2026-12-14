@@ -27,9 +27,24 @@ const classImageMap: Record<string, string> = Object.fromEntries(
 );
 
 let pagefind: any;
+let pagefindReady = false;
 let browseManifest: any[] = [];
 let browseManifestPromise: Promise<void> | null = null;
 let searchSerial = 0;
+
+function ensureNarrowSearchStyles(): void {
+  if (
+    typeof document === "undefined" ||
+    document.getElementById("quick-search-narrow-styles")
+  ) {
+    return;
+  }
+  const style = document.createElement("style");
+  style.id = "quick-search-narrow-styles";
+  style.textContent =
+    "@media (max-width: 420px) { .search-panel-footer { flex-wrap: wrap; gap: 6px 10px; } .search-panel-hints { display: none; } }";
+  document.head.appendChild(style);
+}
 
 async function getPagefind(): Promise<any> {
   if (pagefind) return pagefind;
@@ -42,6 +57,8 @@ async function getPagefind(): Promise<any> {
     return pagefind;
   } catch {
     return null;
+  } finally {
+    pagefindReady = true;
   }
 }
 
@@ -247,6 +264,7 @@ export function attachQuickSearch({
   iconBtn,
   signal,
 }: QuickSearchOptions): void {
+  ensureNarrowSearchStyles();
   const sphereIconTemplates = Object.fromEntries(
     [
       ...document.querySelectorAll<HTMLTemplateElement>(
@@ -336,8 +354,18 @@ export function attachQuickSearch({
       const query = (e.target as HTMLInputElement).value.trim();
       const serial = ++searchSerial;
       if (query.length < 2) {
+        resultsDiv.innerHTML = "";
+        totalItems = 0;
+        selectedIndex = -1;
         setExpanded(false);
         return;
+      }
+
+      if (!pagefindReady || browseManifest.length === 0) {
+        resultsDiv.innerHTML = `<div class="search-panel-empty search-panel-loading" role="status">Searching…</div>`;
+        totalItems = 0;
+        selectedIndex = -1;
+        setExpanded(true);
       }
 
       await Promise.all([getPagefind(), loadBrowseManifest()]);

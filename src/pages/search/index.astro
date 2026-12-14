@@ -3,6 +3,7 @@ import WikiPage from '@/layouts/WikiPage.astro';
 import TagBadge from '@/components/TagBadge.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { url } from '@/lib/url';
+import { escapeHtml } from '@/lib/html';
 import { resolveEntries } from '@/lib/resolveEntries';
 import { SYSTEMS } from '@/config/site';
 import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from '@/lib/searchData';
@@ -37,10 +38,6 @@ const PAGE_SIZE_SSR = 6;
 const SYSTEM_META_BY_LABEL: Record<string, { label: string; cssKey: string }> = Object.fromEntries(
   Object.entries(SYSTEMS).map(([, sys]) => [sys.label, { label: sys.label, cssKey: sys.cssKey }]),
 );
-
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 // Tag badges: the client resolves them from #sp-tag-templates (TagBadge asSpan
 // with tooltip data). Render the identical span server-side.
@@ -135,6 +132,7 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
       <input
         id="sp-input"
         type="search"
+        enterkeyhint="search"
         class="search-page-input"
         placeholder="Search spheres, classes, talents, feats…"
         autocomplete="off"
@@ -193,11 +191,20 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
       hidden
     ></div>
 
-    <div id="sp-status" class="sp-status">{manifest.length} results</div>
+    <div class="sp-status-row">
+      <div id="sp-status" class="sp-status">{manifest.length} results</div>
+      <div id="sp-active-bar" class="sp-active-bar" hidden>
+        <button type="button" id="sp-active-reset" class="btn">Reset filters</button>
+      </div>
+    </div>
     <div id="sp-results" class="sp-results" role="listbox" aria-label="Search results" aria-live="polite">
       <Fragment set:html={initialResultsHtml} />
     </div>
-    <div id="sp-load-more" class="sp-load-more-sentinel" hidden></div>
+    <div class="sp-load-more-wrap">
+      <button id="sp-load-more" type="button" class="btn sp-load-more-btn" hidden>
+        Load more results
+      </button>
+    </div>
 
     <div id="sp-tag-templates" hidden>
       {[...tagMap.values()].map(tag => (
@@ -349,8 +356,8 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
   .sp-filter-group .ts-dropdown {
     border-radius: var(--radius) !important;
     border-color: var(--clr-border) !important;
-    background: var(--clr-bg) !important;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.12) !important;
+    background: var(--clr-surface) !important;
+    box-shadow: var(--shadow-floating) !important;
     font-family: var(--font-body) !important;
     font-size: var(--fs-xs) !important;
     color: var(--clr-text) !important;
@@ -376,10 +383,21 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
   }
 
   /* Status */
+  .sp-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-bottom: 12px;
+  }
   .sp-status {
     font-size: var(--fs-xs);
     color: var(--clr-muted);
-    margin-bottom: 12px;
+    margin: 0;
+  }
+  .sp-active-bar[hidden] {
+    display: none;
   }
   .sp-status.loading::after {
     content: '…';
@@ -401,12 +419,12 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
   }
   .sp-result:hover {
     background: color-mix(in srgb, var(--clr-active) 4%, var(--clr-surface));
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: var(--shadow-raised);
     text-decoration: none;
   }
   .sp-result:focus-visible {
     background: color-mix(in srgb, var(--clr-active) 4%, var(--clr-surface));
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: var(--shadow-raised);
     text-decoration: none;
     outline: 2px solid var(--clr-active);
     outline-offset: 2px;
@@ -430,11 +448,43 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
     padding: 24px 0;
     text-align: center;
   }
+  .sp-empty p {
+    margin: 0 0 var(--sp-3);
+  }
+  .sp-empty-reset {
+    font-style: normal;
+  }
 
-  /* Load more sentinel */
-  .sp-load-more-sentinel {
-    height: 1px;
+  /* Load more */
+  .sp-load-more-wrap {
+    display: flex;
+    justify-content: center;
     margin-top: 16px;
+  }
+  .sp-load-more-btn[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .search-page-filters {
+      justify-content: flex-start;
+    }
+    .sp-filter-group {
+      width: 100%;
+    }
+    .sp-filter-label {
+      min-width: 54px;
+    }
+    .sp-filter-group .ts-wrapper,
+    .sp-filter-group select,
+    #sp-system-group .ts-wrapper,
+    #sp-system-group select,
+    #sp-sphere-group .ts-wrapper,
+    #sp-sphere-group select {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
   }
 </style>
 

@@ -11,6 +11,12 @@ import remarkEntryLinks from "./remarkEntryLinks";
 import remarkStripTocFlags from "./remarkStripTocFlags";
 import type { PowerEdition } from "./types";
 
+export interface FragmentHeading {
+  id: string;
+  label: string;
+  depth: 2 | 3;
+}
+
 export type BodySegment =
   | { type: "markdown"; text: string }
   | { type: "base-ability"; id: string };
@@ -79,10 +85,10 @@ function extractHastText(node: {
   value?: string;
   children?: any[];
 }): string {
-  if (node.type === "text" && typeof node.value === "string") {
+  if (node?.type === "text" && typeof node.value === "string") {
     return node.value;
   }
-  if (!Array.isArray(node.children)) return "";
+  if (!Array.isArray(node?.children)) return "";
   return node.children.map(extractHastText).join("");
 }
 
@@ -96,6 +102,41 @@ function slugifyHeading(text: string): string {
     .replace(/[\s-]+/g, "-")
     .replace(/^-+|-+$/g, "");
   return slug || "section";
+}
+
+function nextHeadingSlug(baseSlug: string, usedSlugs: Set<string>): string {
+  if (!usedSlugs.has(baseSlug)) {
+    usedSlugs.add(baseSlug);
+    return baseSlug;
+  }
+  let suffix = 2;
+  while (usedSlugs.has(`${baseSlug}-${suffix}`)) {
+    suffix += 1;
+  }
+  const unique = `${baseSlug}-${suffix}`;
+  usedSlugs.add(unique);
+  return unique;
+}
+
+function rehypeFragmentHeadings(
+  headings: FragmentHeading[],
+  usedSlugs: Set<string> = new Set(),
+) {
+  return () => (tree: any) => {
+    visit(tree, "element", (node: any) => {
+      const tag = node.tagName?.toLowerCase();
+      if (tag !== "h2" && tag !== "h3") return;
+      const label = extractHastText(node).trim();
+      if (!label) return;
+      const existingId =
+        typeof node.properties?.id === "string" ? node.properties.id : "";
+      const id =
+        existingId || nextHeadingSlug(slugifyHeading(label), usedSlugs);
+      node.properties ??= {};
+      node.properties.id = id;
+      headings.push({ id, label, depth: tag === "h2" ? 2 : 3 });
+    });
+  };
 }
 
 function headingDepth(node: { tagName?: unknown }): number | null {
@@ -139,23 +180,35 @@ function rehypeCollectHeadings(headings: RenderedHeading[]) {
   };
 }
 
-const processor = (
-  base: string,
-  edition?: PowerEdition,
-  system?: string,
-  headings?: RenderedHeading[],
-) => {
+interface ProcessorOptions {
+  edition?: PowerEdition;
+  system?: string;
+  fragmentHeadings?: FragmentHeading[];
+  usedSlugs?: Set<string>;
+  renderedHeadings?: RenderedHeading[];
+}
+
+const processor = (base: string, options: ProcessorOptions = {}) => {
   const chain = unified()
     .use(remarkParse)
-    .use(remarkEntryLinks, { base, edition, system })
+    .use(remarkEntryLinks, {
+      base,
+      edition: options.edition,
+      system: options.system,
+    })
     .use(remarkStripTocFlags)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeRaw)
-    .use(rehypeTableScroll);
+    .use(rehypeRaw);
 
-  if (headings) {
-    chain.use(rehypeCollectHeadings(headings));
+  if (options.fragmentHeadings) {
+    chain.use(
+      rehypeFragmentHeadings(options.fragmentHeadings, options.usedSlugs),
+    );
+  }
+  chain.use(rehypeTableScroll);
+  if (options.renderedHeadings) {
+    chain.use(rehypeCollectHeadings(options.renderedHeadings));
   }
 
   return chain.use(rehypeStringify, { allowDangerousHtml: true });
@@ -163,12 +216,20 @@ const processor = (
 
 export async function renderMarkdownFragment(
   md: string,
-  options?: { edition?: PowerEdition; system?: string },
+  options?: {
+    edition?: PowerEdition;
+    system?: string;
+    headings?: FragmentHeading[];
+    usedSlugs?: Set<string>;
+  },
 ): Promise<string> {
   const base = import.meta.env.BASE_URL;
-  const file = await processor(base, options?.edition, options?.system).process(
-    md,
-  );
+  const file = await processor(base, {
+    edition: options?.edition,
+    system: options?.system,
+    fragmentHeadings: options?.headings,
+    usedSlugs: options?.usedSlugs,
+  }).process(md);
   return String(file);
 }
 
@@ -178,12 +239,11 @@ export async function renderMarkdownWithHeadings(
 ): Promise<{ html: string; headings: RenderedHeading[] }> {
   const base = import.meta.env.BASE_URL;
   const headings: RenderedHeading[] = [];
-  const file = await processor(
-    base,
-    options?.edition,
-    options?.system,
-    headings,
-  ).process(md);
+  const file = await processor(base, {
+    edition: options?.edition,
+    system: options?.system,
+    renderedHeadings: headings,
+  }).process(md);
   return { html: String(file), headings };
 }
 

@@ -1,57 +1,29 @@
-import { compactProvenance } from "@/lib/contentPreferences";
-import { buildTagDetails, TAG_DETAIL_SSR_CAP } from "@/lib/tagDetail";
+import { BROWSE_SSR_CAP, browseTailResponse } from "@/lib/browseRow";
+import { resolveEntries } from "@/lib/resolveEntries";
+import { buildTagDetails, type TagDetail } from "@/lib/tagDetail";
+import type { TagEntry } from "@/lib/types";
 
 /**
- * Tail rows for tag detail pages: entries beyond the server-rendered cap,
- * fetched by lib/tagDetailClient after first paint. Keeping them out of the
- * static HTML bounds the four giant system-tag pages (the "talent" tag
- * alone renders 3,800 rows / 2.8MB of markup).
+ * Tail rows for tag detail pages with > BROWSE_SSR_CAP entries, served via
+ * browseTailResponse() and appended by lib/browseFilterClient on idle so large
+ * system-tag pages (e.g. talent, basic, feat, magic-item) stay within HTML
+ * performance budgets.
  */
 export async function getStaticPaths() {
   const details = await buildTagDetails();
-  return [...details.values()].map((detail) => ({
-    params: { tag: detail.tag.id },
-    props: { detail },
-  }));
+  const { tagMap } = await resolveEntries();
+  return [...details.values()]
+    .filter((detail) => detail.rows.length > BROWSE_SSR_CAP)
+    .map((detail) => ({
+      params: { tag: detail.tag.id },
+      props: { detail, tagMap },
+    }));
 }
 
-export const GET = async ({ props }: { props: { detail: any } }) => {
-  const { detail } = props;
-
-  // Flatten in the same group order the page renders its head rows; the
-  // client skips the first SSR-capped rows and appends the rest.
-  const tail: {
-    g: number;
-    n: string;
-    u: string;
-    s: string;
-    sys: string;
-    b: string[];
-    pr?: string;
-  }[] = [];
-  detail.groups.forEach((group: any, g: number) => {
-    for (const row of group.entries) {
-      const provenance = compactProvenance(row.provenance);
-      tail.push({
-        g,
-        n: row.name,
-        u: row.href,
-        s: row.sphereName,
-        sys: row.system,
-        b: row.badges,
-        ...(provenance ? { pr: provenance } : {}),
-      });
-    }
-  });
-
-  return new Response(
-    JSON.stringify({
-      cap: TAG_DETAIL_SSR_CAP,
-      groups: detail.groups.map((g: any) => g.systemLabel),
-      labels: detail.tagLabels,
-      total: tail.length,
-      tail: tail.slice(TAG_DETAIL_SSR_CAP),
-    }),
-    { headers: { "Content-Type": "application/json; charset=utf-8" } },
-  );
+export const GET = async ({
+  props,
+}: {
+  props: { detail: TagDetail; tagMap: Map<string, TagEntry> };
+}) => {
+  return browseTailResponse(props.detail.rows, props.tagMap);
 };

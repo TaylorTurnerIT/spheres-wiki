@@ -36,6 +36,8 @@ interface Props {
   idPrefix?: string;
   /** Root-relative JSON of the rows past the server-rendered cap. */
   tailUrl?: string;
+  /** Defer tail loading until scroll/filter/sort/letter-jump (large catalogs). */
+  deferTail?: boolean;
   /** Root-relative JSON of the description search text. */
   searchTextUrl?: string;
   sortOptions?: Option[];
@@ -56,6 +58,7 @@ const {
   hashMode,
   idPrefix = "browse",
   tailUrl,
+  deferTail = false,
   searchTextUrl,
   sortOptions = [
     { value: "asc", text: "Name A–Z" },
@@ -117,18 +120,22 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
 <div
   class="browse-controls"
   data-browse-root={idPrefix}
+  data-browse-noun={noun}
   data-hash-mode={hashMode || undefined}
   data-tail-url={tailUrl ? url(tailUrl) : undefined}
+  data-tail-defer={deferTail ? "true" : undefined}
   data-search-text-url={searchTextUrl ? url(searchTextUrl) : undefined}
 >
-  <Heading
-    class="browse-heading"
-    id={`${idPrefix}-heading`}
-    data-browse-noun={noun}
-    aria-live="polite"
-  >
-    Browse All {noun}
-  </Heading>
+  <slot name="heading">
+    <Heading
+      class="browse-heading"
+      id={`${idPrefix}-heading`}
+      data-browse-noun={noun}
+      aria-live="polite"
+    >
+      Browse All {noun}
+    </Heading>
+  </slot>
   <slot name="intro" />
 
   <div class="browse-searchbar">
@@ -181,9 +188,12 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
     )}
     <div class="browse-filter-group">
       <label for={`${idPrefix}-sort`} class="browse-filter-label">Sort</label>
-      <select id={`${idPrefix}-sort`} class="browse-sort" autocomplete="off">
-        {sortOptions.map((o) => <option value={o.value}>{o.text}</option>)}
-      </select>
+      <div class="browse-sort-wrap">
+        <select id={`${idPrefix}-sort`} class="browse-sort" autocomplete="off">
+          {sortOptions.map((o) => <option value={o.value}>{o.text}</option>)}
+        </select>
+        <svg class="browse-sort-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"></path></svg>
+      </div>
     </div>
   </div>
 </div>
@@ -253,29 +263,41 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
     color: var(--clr-muted);
     white-space: nowrap;
   }
+  .browse-sort-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
   .browse-sort {
     appearance: none;
     -webkit-appearance: none;
     font-family: var(--font-body);
     font-size: var(--fs-xs);
+    line-height: 1.4;
     color: var(--clr-text);
     background-color: var(--clr-bg);
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 8px center;
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-    padding: 4px 24px 4px 8px;
+    padding: 4px 26px 4px 8px;
     cursor: pointer;
     min-width: 115px;
     width: auto;
-    height: 27px;
+    height: 28px;
     box-sizing: border-box;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .browse-sort:focus {
+  .browse-sort-caret {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--clr-muted);
+    pointer-events: none;
+  }
+  .browse-sort:focus,
+  .browse-sort:focus-visible {
     border-color: var(--clr-brand);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--clr-brand) 15%, transparent);
+    box-shadow: 0 0 0 1px var(--clr-brand);
     outline: none;
   }
   /* Filter row — mirrors the /search/ TomSelect styling idiom. */
@@ -365,7 +387,13 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
       justify-content: flex-start;
     }
     .browse-filter-group .ts-wrapper,
-    .browse-filter-group-tags .ts-wrapper {
+    .browse-filter-group-tags .ts-wrapper,
+    .browse-sort-wrap {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
+    .browse-sort {
       width: 100%;
     }
     .browse-filter-group {
