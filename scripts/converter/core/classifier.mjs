@@ -570,7 +570,13 @@ function isFeatPage(slug, title, includes) {
 }
 
 function isSpherePage(slug, title, rawText, includes, isClassParent) {
-  if (isClassParent || /^Sphere\s+/i.test(title)) return false;
+  if (
+    isClassParent ||
+    /^Sphere\s+/i.test(title) ||
+    /\bArchetype\b/i.test(title)
+  ) {
+    return false;
+  }
   const hasSections =
     /\+\*?\s*(?:##[^|]+\|)?(?:Base Abilities|Basic Talents|Advanced Talents|Legendary Talents|Exceptional Talents|Sphere Packages|Sphere-Specific Drawbacks)\b/i.test(
       rawText,
