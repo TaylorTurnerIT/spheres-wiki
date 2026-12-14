@@ -1,9 +1,10 @@
 ---
-id: "living-accumulator"
-name: "Living Accumulator"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: living-accumulator
+name: Living Accumulator
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 By focusing and unleashing your innate electrical powers, you can charge the remains of your kin with lightning.

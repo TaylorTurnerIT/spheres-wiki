@@ -1,9 +1,10 @@
 ---
-id: "abundant-adrenaline"
-name: "Abundant Adrenaline"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: abundant-adrenaline
+name: Abundant Adrenaline
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 The designs of your creators left your adrenal glands on overdrive, granting you incredible swiftness for a short period of time.

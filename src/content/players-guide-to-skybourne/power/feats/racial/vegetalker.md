@@ -1,12 +1,13 @@
 ---
-id: "vegetalker"
-name: "Vegetalker"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: vegetalker
+name: Vegetalker
+edition: original
+tags:
+  - general
+  - racial
 ---
 
-The forest speak to you as plainly as any other living creature.
+The forests of Khrone speak to you as plainly as any other living creature.
 
 **Prerequisites:** Plant type or subtype.
 

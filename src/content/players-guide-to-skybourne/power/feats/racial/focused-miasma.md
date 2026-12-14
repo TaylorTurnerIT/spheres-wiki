@@ -1,9 +1,10 @@
 ---
-id: "focused-miasma"
-name: "Focused Miasma"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: focused-miasma
+name: Focused Miasma
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 By focusing your naturally disruptive odor you are able to sap another creature of its willpower.

@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-advanced-formation-ex"
-name: "Advanced Formation (Ex)"
+id: trinity-angel-advanced-formation-ex
+name: Advanced Formation (Ex)
+className: trinity-angel
 level: 6
 tags: []
 ---

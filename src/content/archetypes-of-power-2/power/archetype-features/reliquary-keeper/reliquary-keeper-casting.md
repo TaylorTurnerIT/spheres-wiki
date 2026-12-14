@@ -1,0 +1,9 @@
+---
+id: reliquary-keeper-casting
+name: Casting
+archetypeId: reliquary-keeper
+level: 1
+tags: []
+---
+
+A reliquary keeper may combine sphere and talents to create magical effects. A reliquary keeper is considered a Mid-Caster. (Note: All casters gain 2 bonus talents and a casting tradition the first time they gain the casting class feature.) This replaces spell casting and knacks.

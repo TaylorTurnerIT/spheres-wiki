@@ -1,9 +1,10 @@
 ---
-id: "elemental-rebirth"
-name: "Elemental Rebirth"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: elemental-rebirth
+name: Elemental Rebirth
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Like the phoenixes of legend, you are difficult to keep down.

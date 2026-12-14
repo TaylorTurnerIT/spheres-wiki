@@ -16,7 +16,7 @@
     "archive_pages_total": 2154,
     "audited_pages_total": 1050,
     "out_of_scope_sibling_prescan_total": 1104,
-    "repo_content_files_total": 17634,
+    "repo_content_files_total": 19043,
     "audit_method": "Deterministic reconciliation of all 2,154 archived Wikidot pages and 28,114 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check."
   },
   "summary": {
@@ -390,12 +390,12 @@
     },
     "repo_content_by_system": {
       "built-in": 48,
-      "champions": 1641,
-      "guile": 1917,
-      "might": 2828,
+      "champions": 1916,
+      "guile": 2082,
+      "might": 3203,
       "neutral": 2,
       "pf1e": 69,
-      "power": 10040
+      "power": 10634
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -11587,7 +11587,7 @@
           "source_book": "Inventors Handbook 2",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "ported"
+          "excluded_status": "out-of-scope"
         },
         {
           "name": "Doctor (Scholar)",
@@ -48686,6 +48686,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/combat/augur-of-combat.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/augur-of-combat.md",
         "src/content/ultimate-spheres-of-power/power/feats/combat/calculated-shot.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/calculated-shot.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/calculated-shot.md",
         "src/content/barons-imposing-mausoleum/power/feats/combat/chambered-set.md",
         "src/content/ultimate-spheres-of-power/power/feats/combat/champions-strike.md",
@@ -48903,7 +48904,12 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/combat/calculated-shot.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/combat/calculated-shot.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/calculated-shot.md"
+            }
+          ]
         },
         {
           "name": "Chambered Set",
@@ -189696,11 +189702,15 @@
       "repo_paths": [
         "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-caster.md",
         "src/content/ultimate-spheres-of-power/power/feats/ritual/ritual-expert.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/ritual-expert.md",
         "src/content/spheres-of-power-expanded-options/power/feats/ritual/ritual-expert.md",
         "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-master.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/ritual-master.md",
         "src/content/ultimate-spheres-of-power/power/feats/ritual/spell-adept.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/spell-adept.md",
         "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-adept.md",
         "src/content/ultimate-spheres-of-power/power/feats/ritual/spell-dabbler.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/spell-dabbler.md",
         "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-dabbler.md"
       ],
       "notes": "Reconciled against src/content/: 5/5 extracted item(s) ported (0 missing).",
@@ -189721,7 +189731,12 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/ritual/ritual-expert.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/ritual/ritual-expert.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/ritual-expert.md"
+            }
+          ]
         },
         {
           "name": "Ritual Master",
@@ -189730,7 +189745,12 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-master.md"
+          "repo_path": "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-master.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/ritual-master.md"
+            }
+          ]
         },
         {
           "name": "Spell Adept",
@@ -189739,7 +189759,12 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/ritual/spell-adept.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/ritual/spell-adept.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/spell-adept.md"
+            }
+          ]
         },
         {
           "name": "Spell Dabbler",
@@ -189748,7 +189773,12 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/ritual/spell-dabbler.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/feats/ritual/spell-dabbler.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/spell-dabbler.md"
+            }
+          ]
         }
       ],
       "shard": "07_feats_all_systems",
@@ -193262,6 +193292,7 @@
         "src/content/spheres-of-might/power/archetype-features/savant/savant-flexible-combat-training.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-hit-die.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+        "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-kinesthetic-intuition.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-masterful-insights.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-proficiencies.md",
@@ -193350,7 +193381,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -193370,7 +193401,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -193380,7 +193411,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -193390,7 +193421,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -193400,7 +193431,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -193410,7 +193441,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -193420,7 +193451,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -193430,7 +193461,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -205649,7 +205680,7 @@
           "source_book": "The High Magic Handbook",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "ported"
+          "excluded_status": "out-of-scope"
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -251838,29 +251869,28 @@
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/articles/wands.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/apprentices-first-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/apprentices-first-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/apprentices-first-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/basic-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/basic-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/basic-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/chewstick.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/chewstick.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/firefighters-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/firefighters-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/firefighters-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/horn-of-the-fallen-bastion.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/lightening-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/lightening-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/lightening-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/shattering-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/shattering-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/shattering-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-might.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-will.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/totem-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/totem-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/totem-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/wand-of-truthtelling.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-truthtelling.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-truthtelling.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/wands-of-search-and-rescue.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wands-of-search-and-rescue.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wands-of-search-and-rescue.md"
       ],
       "notes": "Reconciled against src/content/: 12/12 extracted item(s) ported (0 missing).",
@@ -251872,7 +251902,7 @@
           "section": "Wands",
           "source_book": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/horn-of-the-fallen-bastion.md",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md",
           "sibling_paths": [
             {
               "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md"
@@ -251889,7 +251919,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/apprentices-first-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/apprentices-first-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/apprentices-first-wand.md"
             }
           ]
         },
@@ -251903,7 +251933,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/basic-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/basic-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/basic-wand.md"
             }
           ]
         },
@@ -251914,12 +251944,7 @@
           "section": "Wiki Items",
           "source_book": "Spheres of Power Wiki",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/chewstick.md",
-          "sibling_paths": [
-            {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/chewstick.md"
-            }
-          ]
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/chewstick.md"
         },
         {
           "name": "Firefighter's Wand",
@@ -251931,7 +251956,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/firefighters-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/firefighters-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/firefighters-wand.md"
             }
           ]
         },
@@ -251945,7 +251970,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/lightening-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/lightening-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/lightening-wand.md"
             }
           ]
         },
@@ -251959,7 +251984,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/shattering-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/shattering-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/shattering-wand.md"
             }
           ]
         },
@@ -251973,7 +251998,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-might.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md"
             }
           ]
         },
@@ -251987,7 +252012,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-will.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md"
             }
           ]
         },
@@ -252001,7 +252026,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/totem-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/totem-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/totem-wand.md"
             }
           ]
         },
@@ -252015,7 +252040,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-truthtelling.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/wand-of-truthtelling.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-truthtelling.md"
             }
           ]
         },
@@ -252029,7 +252054,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wands-of-search-and-rescue.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/wands-of-search-and-rescue.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wands-of-search-and-rescue.md"
             }
           ]
         }
@@ -261531,7 +261556,7 @@
           "source_book": "Wild Magic",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "ported"
+          "excluded_status": "out-of-scope"
         }
       ],
       "shard": "15_rules_guides_variants",
@@ -270132,7 +270157,10 @@
       "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
-        "src/content/spheres-of-power/power/articles/alternate-racial-traits.md"
+        "src/content/players-guide-to-skybourne/power/articles/alraun.md",
+        "src/content/spheres-of-power/power/articles/alternate-racial-traits.md",
+        "src/content/players-guide-to-skybourne/power/articles/cherufe.md",
+        "src/content/players-guide-to-skybourne/power/articles/fenghuang.md"
       ],
       "notes": "Reconciled against src/content/: 142/142 extracted item(s) ported (0 missing).",
       "items": [
@@ -271091,8 +271119,13 @@
           "section": "Old Alternate Racial Traits",
           "status": "ported",
           "repo_path": "src/content/spheres-of-power/power/articles/alternate-racial-traits.md",
-          "matched_path": "src/content/spheres-of-power/power/articles/alternate-racial-traits.md",
-          "evidence": "source-text"
+          "matched_path": "src/content/players-guide-to-skybourne/power/articles/alraun.md",
+          "evidence": "source-text",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/articles/alraun.md"
+            }
+          ]
         },
         {
           "id": "changeling",
@@ -271111,8 +271144,13 @@
           "section": "Old Alternate Racial Traits",
           "status": "ported",
           "repo_path": "src/content/spheres-of-power/power/articles/alternate-racial-traits.md",
-          "matched_path": "src/content/spheres-of-power/power/articles/alternate-racial-traits.md",
-          "evidence": "source-text"
+          "matched_path": "src/content/players-guide-to-skybourne/power/articles/cherufe.md",
+          "evidence": "source-text",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/articles/cherufe.md"
+            }
+          ]
         },
         {
           "id": "dhampir",
@@ -271171,8 +271209,13 @@
           "section": "Old Alternate Racial Traits",
           "status": "ported",
           "repo_path": "src/content/spheres-of-power/power/articles/alternate-racial-traits.md",
-          "matched_path": "src/content/spheres-of-power/power/articles/alternate-racial-traits.md",
-          "evidence": "source-text"
+          "matched_path": "src/content/players-guide-to-skybourne/power/articles/fenghuang.md",
+          "evidence": "source-text",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/articles/fenghuang.md"
+            }
+          ]
         },
         {
           "id": "fetchling",
@@ -276701,11 +276744,17 @@
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/worldwalkers-handbook/power/archetypes/broadcast-blade.md",
+        "src/content/ultimate-spheres-of-power/power/archetypes/broadcast-blade.md",
         "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-blitzing-blade.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-blitzing-blade.md",
         "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-broadcast.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-broadcast.md",
         "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-mystic-combat.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-mystic-combat.md",
         "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-tactical-teleport.md",
-        "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-warp-warrior.md"
+        "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-tactical-teleport.md",
+        "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-warp-warrior.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-warp-warrior.md"
       ],
       "notes": "Reconciled against src/content/: 6/6 extracted item(s) ported (0 missing).",
       "items": [
@@ -276715,7 +276764,12 @@
           "kind": "archetype",
           "section": "Root",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetypes/broadcast-blade.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetypes/broadcast-blade.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetypes/broadcast-blade.md"
+            }
+          ]
         },
         {
           "id": "warp-warrior",
@@ -276723,7 +276777,12 @@
           "kind": "archetype-feature",
           "section": "Old Broadcast Blade",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-warp-warrior.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-warp-warrior.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-warp-warrior.md"
+            }
+          ]
         },
         {
           "id": "broadcast",
@@ -276731,7 +276790,12 @@
           "kind": "archetype-feature",
           "section": "Old Broadcast Blade",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-broadcast.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-broadcast.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-broadcast.md"
+            }
+          ]
         },
         {
           "id": "tactical-teleport",
@@ -276739,7 +276803,12 @@
           "kind": "archetype-feature",
           "section": "Old Broadcast Blade",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-tactical-teleport.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-tactical-teleport.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-tactical-teleport.md"
+            }
+          ]
         },
         {
           "id": "blitzing-blade",
@@ -276747,7 +276816,12 @@
           "kind": "archetype-feature",
           "section": "Old Broadcast Blade",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-blitzing-blade.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-blitzing-blade.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-blitzing-blade.md"
+            }
+          ]
         },
         {
           "id": "mystic-combat",
@@ -276755,7 +276829,12 @@
           "kind": "archetype-feature",
           "section": "Old Broadcast Blade",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-mystic-combat.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-mystic-combat.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/broadcast-blade/broadcast-blade-mystic-combat.md"
+            }
+          ]
         }
       ],
       "in_flight_paths": []
@@ -280168,13 +280247,16 @@
         "src/content/spheres-of-power-expanded-options/power/feats/combat/aligned-attacks.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/arcane-grip.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/augur-of-combat.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/calculated-shot.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/calculated-shot.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/champions-strike.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/cherufe-sweep.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/cherufe-sweep.md",
         "src/content/abjurers-handbook/power/feats/combat/counterspelling-strike.md",
         "src/content/shapeshifters-handbook/power/feats/combat/devourer.md",
         "src/content/shapeshifters-handbook/power/feats/combat/disarming-transformation.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/dodging-rally.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/flexible-tail.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/flexible-tail.md",
         "src/content/abjurers-handbook/power/feats/combat/gritting-teeth.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/imbued-strike.md",
@@ -280193,6 +280275,7 @@
         "src/content/tricksters-handbook/power/feats/combat/psychosomatic-suffering.md",
         "src/content/necromancers-handbook/power/feats/combat/rage-of-the-grave.md",
         "src/content/tricksters-handbook/power/feats/surreal/shadowstuff-armament.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/siege-engineer.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/siege-engineer.md",
         "src/content/necromancers-handbook/power/feats/combat/skeletal-contortionist.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/staff-technique.md",
@@ -280200,14 +280283,19 @@
         "src/content/shapeshifters-handbook/power/feats/combat/swarm-coordination.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/swarming-strike.md",
         "src/content/chronomancers-handbook/power/feats/combat/swift-warrior.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-adept.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-adept.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-grappler.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-grappler.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-master.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-master.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-novice.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-novice.md",
         "src/content/battlemages-handbook/power/feats/combat/totem-tactics.md",
         "src/content/battlemages-handbook/power/feats/combat/totemic-stamina.md",
         "src/content/shapeshifters-handbook/power/feats/combat/two-headed-adept.md",
         "src/content/shapeshifters-handbook/power/feats/combat/two-headed-sight.md",
+        "src/content/players-guide-to-skybourne/power/feats/combat/unreasonable-coordination.md",
         "src/content/spheres-of-power-expanded-options/power/feats/combat/unreasonable-coordination.md",
         "src/content/shapeshifters-handbook/power/feats/combat/venom-spitter.md",
         "src/content/shapeshifters-handbook/power/feats/combat/venomous-ichor.md",
@@ -280253,7 +280341,12 @@
           "kind": "feat",
           "section": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/calculated-shot.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/calculated-shot.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/calculated-shot.md"
+            }
+          ]
         },
         {
           "name": "Champion's Strike",
@@ -280550,7 +280643,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/calculated-shot.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/calculated-shot.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/calculated-shot.md"
+            }
+          ]
         },
         {
           "id": "champions-strike-combat",
@@ -280566,7 +280664,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/cherufe-sweep.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/cherufe-sweep.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/cherufe-sweep.md"
+            }
+          ]
         },
         {
           "id": "counterspelling-strike-combat",
@@ -280606,7 +280709,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/flexible-tail.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/flexible-tail.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/flexible-tail.md"
+            }
+          ]
         },
         {
           "id": "gritting-teeth-combat",
@@ -280750,7 +280858,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/siege-engineer.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/siege-engineer.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/siege-engineer.md"
+            }
+          ]
         },
         {
           "id": "skeletal-contortionist-combat",
@@ -280806,7 +280919,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-adept.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-adept.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-adept.md"
+            }
+          ]
         },
         {
           "id": "tentacle-grappler-combat",
@@ -280814,7 +280932,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-grappler.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-grappler.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-grappler.md"
+            }
+          ]
         },
         {
           "id": "tentacle-master-combat",
@@ -280822,7 +280945,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-master.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-master.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-master.md"
+            }
+          ]
         },
         {
           "id": "tentacle-novice-combat-style",
@@ -280830,7 +280958,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-novice.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-novice.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-novice.md"
+            }
+          ]
         },
         {
           "id": "totem-tactics-combat",
@@ -280870,7 +281003,12 @@
           "kind": "feat",
           "section": "Old Combat Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/unreasonable-coordination.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/unreasonable-coordination.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/unreasonable-coordination.md"
+            }
+          ]
         },
         {
           "id": "venom-spitter-combat",
@@ -287621,17 +287759,29 @@
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/worldwalkers-handbook/power/archetypes/dimension-shifter.md",
+        "src/content/ultimate-spheres-of-power/power/archetypes/dimension-shifter.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-blink.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-blink.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-class-skills.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-class-skills.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-deep-dive.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-deep-dive.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-dimension-shifting.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-dimension-shifting.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-dive.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-dive.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-effortless-dive.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-effortless-dive.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-claws.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-claws.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-presence.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-presence.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-sight.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-sight.md",
         "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-touch.md",
-        "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-submerge.md"
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-touch.md",
+        "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-submerge.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-submerge.md"
       ],
       "notes": "Reconciled against src/content/: 12/12 extracted item(s) ported (0 missing).",
       "items": [
@@ -287641,7 +287791,12 @@
           "kind": "archetype",
           "section": "Root",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetypes/dimension-shifter.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetypes/dimension-shifter.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetypes/dimension-shifter.md"
+            }
+          ]
         },
         {
           "id": "blink",
@@ -287649,7 +287804,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-blink.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-blink.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-blink.md"
+            }
+          ]
         },
         {
           "id": "dimension-shifting",
@@ -287657,7 +287817,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-dimension-shifting.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-dimension-shifting.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-dimension-shifting.md"
+            }
+          ]
         },
         {
           "id": "ghostly-sight-su",
@@ -287665,7 +287830,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-sight.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-sight.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-sight.md"
+            }
+          ]
         },
         {
           "id": "dive-su",
@@ -287673,7 +287843,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-dive.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-dive.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-dive.md"
+            }
+          ]
         },
         {
           "id": "ghostly-touch-su",
@@ -287681,7 +287856,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-touch.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-touch.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-touch.md"
+            }
+          ]
         },
         {
           "id": "submerge-su",
@@ -287689,7 +287869,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-submerge.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-submerge.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-submerge.md"
+            }
+          ]
         },
         {
           "id": "ghostly-claws-su",
@@ -287697,7 +287882,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-claws.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-claws.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-claws.md"
+            }
+          ]
         },
         {
           "id": "ghostly-presence-su",
@@ -287705,7 +287895,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-presence.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-presence.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-ghostly-presence.md"
+            }
+          ]
         },
         {
           "id": "deep-dive-su",
@@ -287713,7 +287908,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-deep-dive.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-deep-dive.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-deep-dive.md"
+            }
+          ]
         },
         {
           "id": "effortless-dive-su",
@@ -287721,7 +287921,12 @@
           "kind": "archetype-feature",
           "section": "Old Dimension Shifter",
           "status": "ported",
-          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-effortless-dive.md"
+          "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-effortless-dive.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-effortless-dive.md"
+            }
+          ]
         },
         {
           "id": "dimension-shifter-class-skills",
@@ -287730,7 +287935,12 @@
           "section": "Discovered",
           "status": "ported",
           "repo_path": "src/content/worldwalkers-handbook/power/archetype-features/dimension-shifter/dimension-shifter-class-skills.md",
-          "discovered": true
+          "discovered": true,
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/dimension-shifter/dimension-shifter-class-skills.md"
+            }
+          ]
         }
       ],
       "in_flight_paths": []
@@ -296204,7 +296414,7 @@
           "section": "Old Fate",
           "status": "out-of-scope",
           "repo_path": null,
-          "excluded_status": "missing"
+          "excluded_status": "out-of-scope"
         }
       ],
       "in_flight_paths": []
@@ -296749,13 +296959,20 @@
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/fey-binders-handbook/power/archetypes/fey-incarnate.md",
+        "src/content/ultimate-spheres-of-power/power/archetypes/fey-incarnate.md",
         "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-casting-ability-modifier.md",
         "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-class-skills.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-class-skills.md",
         "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-enhanced-presence.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-enhanced-presence.md",
         "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-fair-form.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-fair-form.md",
         "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-fey-apotheosis.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-fey-apotheosis.md",
         "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-of-the-fair-folk.md",
-        "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-sidhe-link.md"
+        "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-of-the-fair-folk.md",
+        "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-sidhe-link.md",
+        "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-sidhe-link.md"
       ],
       "notes": "Reconciled against src/content/: 8/8 extracted item(s) ported (0 missing).",
       "items": [
@@ -296765,7 +296982,12 @@
           "kind": "archetype",
           "section": "Root",
           "status": "ported",
-          "repo_path": "src/content/fey-binders-handbook/power/archetypes/fey-incarnate.md"
+          "repo_path": "src/content/fey-binders-handbook/power/archetypes/fey-incarnate.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetypes/fey-incarnate.md"
+            }
+          ]
         },
         {
           "id": "casting-ability-modifier",
@@ -296781,7 +297003,12 @@
           "kind": "archetype-feature",
           "section": "Old Fey Incarnate",
           "status": "ported",
-          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-of-the-fair-folk.md"
+          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-of-the-fair-folk.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-of-the-fair-folk.md"
+            }
+          ]
         },
         {
           "id": "fair-form",
@@ -296789,7 +297016,12 @@
           "kind": "archetype-feature",
           "section": "Old Fey Incarnate",
           "status": "ported",
-          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-fair-form.md"
+          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-fair-form.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-fair-form.md"
+            }
+          ]
         },
         {
           "id": "sidhe-link",
@@ -296797,7 +297029,12 @@
           "kind": "archetype-feature",
           "section": "Old Fey Incarnate",
           "status": "ported",
-          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-sidhe-link.md"
+          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-sidhe-link.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-sidhe-link.md"
+            }
+          ]
         },
         {
           "id": "enhanced-presence-ex",
@@ -296805,7 +297042,12 @@
           "kind": "archetype-feature",
           "section": "Old Fey Incarnate",
           "status": "ported",
-          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-enhanced-presence.md"
+          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-enhanced-presence.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-enhanced-presence.md"
+            }
+          ]
         },
         {
           "id": "fey-apotheosis-ex",
@@ -296813,7 +297055,12 @@
           "kind": "archetype-feature",
           "section": "Old Fey Incarnate",
           "status": "ported",
-          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-fey-apotheosis.md"
+          "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-fey-apotheosis.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-fey-apotheosis.md"
+            }
+          ]
         },
         {
           "id": "fey-incarnate-class-skills",
@@ -296822,7 +297069,12 @@
           "section": "Discovered",
           "status": "ported",
           "repo_path": "src/content/fey-binders-handbook/power/archetype-features/fey-incarnate/fey-incarnate-class-skills.md",
-          "discovered": true
+          "discovered": true,
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/archetype-features/fey-incarnate/fey-incarnate-class-skills.md"
+            }
+          ]
         }
       ],
       "in_flight_paths": []
@@ -297579,6 +297831,7 @@
         "src/content/vivomancers-handbook/power/feats/channeling/channel-life.md",
         "src/content/spheres-of-power-expanded-options/power/feats/channeling/channel-resolve.md",
         "src/content/spheres-of-power/power/feats/general/circle-casting.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/commanding-presence.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/commanding-presence.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/complex-harmony.md",
         "src/content/spheres-of-power/power/feats/general/contingency.md",
@@ -297586,6 +297839,7 @@
         "src/content/enhancers-handbook/power/feats/general/contingency-tampering.md",
         "src/content/spheres-of-power/power/feats/general/create-spell-book.md",
         "src/content/spheres-of-power/power/feats/combat/elicit-strike.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/emergency-repair.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/emergency-repair.md",
         "src/content/enhancers-handbook/power/feats/general/enhanced-contingency.md",
         "src/content/spheres-of-power/power/feats/general/fool-magic.md",
@@ -297596,12 +297850,14 @@
         "src/content/arcforge-players-compendium/power/feats/general/harmonic-resilience-revised.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/improved-favored-element.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/item-mastery.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/jumbled-organs.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/jumbled-organs.md",
         "src/content/spheres-of-power/power/feats/general/lingering-link.md",
         "src/content/spheres-of-power/power/feats/general/lingering-link-greater.md",
         "src/content/spheres-of-power/power/feats/general/lingering-psionics.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/lurker-in-darkness.md",
         "src/content/spheres-of-power/power/feats/general/master-artisan.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/master-engineer.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/master-engineer.md",
         "src/content/sanguinists-handbook/power/feats/general/master-of-blood.md",
         "src/content/spheres-of-power/power/feats/general/master-of-cosmos.md",
@@ -297623,6 +297879,7 @@
         "src/content/spheres-of-power-expanded-options/power/feats/general/soul-piercing-gaze.md",
         "src/content/spheres-of-power/power/feats/general/spellcrafting.md",
         "src/content/spheres-of-power/power/feats/general/sphere-focus.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/strengthened-arms.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/strengthened-arms.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/strengthened-possession.md",
         "src/content/spheres-of-power-expanded-options/power/feats/general/synchronicity.md",
@@ -297977,7 +298234,12 @@
           "kind": "feat",
           "section": "Old General Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/commanding-presence.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/commanding-presence.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/commanding-presence.md"
+            }
+          ]
         },
         {
           "id": "create-spell-book",
@@ -298001,7 +298263,12 @@
           "kind": "feat",
           "section": "Old General Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/emergency-repair.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/emergency-repair.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/emergency-repair.md"
+            }
+          ]
         },
         {
           "id": "enhanced-contingency",
@@ -298041,7 +298308,12 @@
           "kind": "feat",
           "section": "Old General Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/jumbled-organs.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/jumbled-organs.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/jumbled-organs.md"
+            }
+          ]
         },
         {
           "id": "lingering-link",
@@ -298081,7 +298353,12 @@
           "kind": "feat",
           "section": "Old General Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/master-engineer.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/master-engineer.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/master-engineer.md"
+            }
+          ]
         },
         {
           "id": "master-of-blood",
@@ -298201,7 +298478,12 @@
           "kind": "feat",
           "section": "Old General Feats",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/strengthened-arms.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/general/strengthened-arms.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/strengthened-arms.md"
+            }
+          ]
         },
         {
           "id": "strengthened-possession",
@@ -320139,9 +320421,13 @@
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-caster.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/ritual-expert.md",
         "src/content/spheres-of-power-expanded-options/power/feats/ritual/ritual-expert.md",
         "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-master.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/ritual-master.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/spell-adept.md",
         "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-adept.md",
+        "src/content/players-guide-to-skybourne/power/feats/general/spell-dabbler.md",
         "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-dabbler.md"
       ],
       "notes": "Reconciled against src/content/: 5/5 extracted item(s) ported (0 missing).",
@@ -320161,7 +320447,12 @@
           "kind": "feat",
           "section": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/ritual/ritual-expert.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/ritual/ritual-expert.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/ritual-expert.md"
+            }
+          ]
         },
         {
           "name": "Ritual Master",
@@ -320170,7 +320461,12 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-master.md"
+          "repo_path": "src/content/pathfinder-core-rulebook/power/feats/ritual/ritual-master.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/ritual-master.md"
+            }
+          ]
         },
         {
           "name": "Spell Adept",
@@ -320178,7 +320474,12 @@
           "kind": "feat",
           "section": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-adept.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-adept.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/spell-adept.md"
+            }
+          ]
         },
         {
           "name": "Spell Dabbler",
@@ -320186,7 +320487,12 @@
           "kind": "feat",
           "section": "Ultimate Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-dabbler.md"
+          "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/ritual/spell-dabbler.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/players-guide-to-skybourne/power/feats/general/spell-dabbler.md"
+            }
+          ]
         }
       ],
       "in_flight_paths": []
@@ -321373,6 +321679,7 @@
         "src/content/spheres-of-might/power/archetype-features/savant/savant-flexible-combat-training.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-hit-die.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+        "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-kinesthetic-intuition.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-masterful-insights.md",
         "src/content/spheres-of-might/power/archetype-features/savant/savant-proficiencies.md",
@@ -321461,7 +321768,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -321481,7 +321788,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -321491,7 +321798,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -321501,7 +321808,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -321511,7 +321818,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -321521,7 +321828,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -321531,7 +321838,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -321541,7 +321848,7 @@
           "section": "Features",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/power/archetype-features/savant/savant-insights.md",
+          "repo_path": "src/content/spheres-of-might/might/class-features/savant/savant-insights-ex.md",
           "evidence": "source-text"
         },
         {
@@ -325185,39 +325492,46 @@
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/apprentices-first-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/apprentices-first-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/apprentices-first-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/basic-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/basic-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/basic-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/chewstick.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/chewstick.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/dungeoneers-box.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/dungeoneers-box.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/firefighters-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/firefighters-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/firefighters-wand.md",
         "src/content/highlanders-handbook/power/magic-items/spell-engine/four-winds-bagpipe.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/horn-of-the-fallen-bastion.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/lightening-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/lightening-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/lightening-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/shattering-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/shattering-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/shattering-wand.md",
         "src/content/spheres-of-power-wiki/power/articles/spell-engines.md",
+        "src/content/ultimate-spheres-of-power/power/articles/spell-engines.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-might.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-will.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/the-bomb-box.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/totem-wand.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/totem-wand.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/totem-wand.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-cantrips.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-cantrips.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-capacity.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-capacity.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-counterspelling.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-counterspelling.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-mana-siphoning.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-mana-siphoning.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-trolls-vigor.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-trolls-vigor.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-truthtelling.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/wand-of-truthtelling.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-truthtelling.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-unerring-boulder.md",
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-unerring-boulder.md",
         "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wands-of-search-and-rescue.md",
-        "src/content/ultimate-spheres-of-power/power/magic-items/wand/wands-of-search-and-rescue.md"
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wands-of-search-and-rescue.md"
       ],
       "notes": "Reconciled against src/content/: 22/22 extracted item(s) ported (0 missing).",
       "items": [
@@ -325227,7 +325541,12 @@
           "kind": "rule",
           "section": "Root",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/articles/spell-engines.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/articles/spell-engines.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/articles/spell-engines.md"
+            }
+          ]
         },
         {
           "id": "dungeoneers-box",
@@ -325235,7 +325554,12 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/dungeoneers-box.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/dungeoneers-box.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/dungeoneers-box.md"
+            }
+          ]
         },
         {
           "id": "four-winds-bagpipe",
@@ -325254,7 +325578,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/horn-of-the-fallen-bastion.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/horn-of-the-fallen-bastion.md"
             }
           ]
         },
@@ -325264,7 +325588,12 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-cantrips.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-cantrips.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-cantrips.md"
+            }
+          ]
         },
         {
           "id": "wand-of-capacity",
@@ -325272,7 +325601,12 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-capacity.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-capacity.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-capacity.md"
+            }
+          ]
         },
         {
           "id": "wand-of-counterspelling",
@@ -325280,7 +325614,12 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-counterspelling.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-counterspelling.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-counterspelling.md"
+            }
+          ]
         },
         {
           "id": "wand-of-mana-siphoning",
@@ -325288,7 +325627,12 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-mana-siphoning.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-mana-siphoning.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-mana-siphoning.md"
+            }
+          ]
         },
         {
           "id": "wand-of-trolls-vigor",
@@ -325296,7 +325640,12 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-trolls-vigor.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-trolls-vigor.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-trolls-vigor.md"
+            }
+          ]
         },
         {
           "id": "wand-of-unerring-boulder",
@@ -325304,7 +325653,12 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-unerring-boulder.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-unerring-boulder.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-unerring-boulder.md"
+            }
+          ]
         },
         {
           "id": "wiki-items",
@@ -325323,7 +325677,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/apprentices-first-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/apprentices-first-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/apprentices-first-wand.md"
             }
           ]
         },
@@ -325336,7 +325690,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/basic-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/basic-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/basic-wand.md"
             }
           ]
         },
@@ -325346,12 +325700,7 @@
           "kind": "item",
           "section": "Old Spell Engines",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/chewstick.md",
-          "sibling_paths": [
-            {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/chewstick.md"
-            }
-          ]
+          "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/chewstick.md"
         },
         {
           "id": "firefighters-wand",
@@ -325362,7 +325711,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/firefighters-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/firefighters-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/firefighters-wand.md"
             }
           ]
         },
@@ -325375,7 +325724,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/lightening-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/lightening-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/lightening-wand.md"
             }
           ]
         },
@@ -325388,7 +325737,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/shattering-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/shattering-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/shattering-wand.md"
             }
           ]
         },
@@ -325401,7 +325750,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-might.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-might.md"
             }
           ]
         },
@@ -325414,7 +325763,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/talisman-of-the-ancestors-will.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/talisman-of-the-ancestors-will.md"
             }
           ]
         },
@@ -325435,7 +325784,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/totem-wand.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/totem-wand.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/totem-wand.md"
             }
           ]
         },
@@ -325448,7 +325797,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wand-of-truthtelling.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/wand-of-truthtelling.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wand-of-truthtelling.md"
             }
           ]
         },
@@ -325461,7 +325810,7 @@
           "repo_path": "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/wands-of-search-and-rescue.md",
           "sibling_paths": [
             {
-              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/wand/wands-of-search-and-rescue.md"
+              "repo_path": "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/wands-of-search-and-rescue.md"
             }
           ]
         }
@@ -330232,22 +330581,36 @@
       "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
+        "src/content/mythic-champions-of-the-spheres/power/classes/spheres-archwizard.md",
         "src/content/spheres-of-power-wiki/power/classes/spheres-archwizard.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-arcane-servant-su.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-arcane-servant-su.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-archwizardry-ex.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-archwizardry-ex.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-bypass-spell-resistance-ex.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-bypass-spell-resistance-ex.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-casting-ability-modifier.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-casting-progression.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-casting-progression.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-detect-expertise.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-detect-expertise.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-epic-crafter.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-epic-crafter.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-forgo-materials.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-forgo-materials.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-metamagic-enhancement-su.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-metamagic-enhancement-su.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-overcome-drawback.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-selective-targets-su.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-selective-targets-su.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-shaped-area-su.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-shaped-area-su.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-spell-echo.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-spell-echo.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-spell-like-ability-sp.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-spellcasting-master.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-spellcasting-master.md",
+        "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-weapon-and-armor-proficiency.md",
         "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-weapon-and-armor-proficiency.md"
       ],
       "notes": "Reconciled against src/content/: 17/17 extracted item(s) ported (0 missing).",
@@ -330258,7 +330621,12 @@
           "kind": "prestige-class",
           "section": "Root",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/classes/spheres-archwizard.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/classes/spheres-archwizard.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/classes/spheres-archwizard.md"
+            }
+          ]
         },
         {
           "id": "weapon-and-armor-proficiency",
@@ -330266,7 +330634,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-weapon-and-armor-proficiency.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-weapon-and-armor-proficiency.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-weapon-and-armor-proficiency.md"
+            }
+          ]
         },
         {
           "id": "casting-ability-modifier",
@@ -330282,7 +330655,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-casting-progression.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-casting-progression.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-casting-progression.md"
+            }
+          ]
         },
         {
           "id": "forgo-materials",
@@ -330290,7 +330668,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-forgo-materials.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-forgo-materials.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-forgo-materials.md"
+            }
+          ]
         },
         {
           "id": "metamagic-enhancement-su",
@@ -330298,7 +330681,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-metamagic-enhancement-su.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-metamagic-enhancement-su.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-metamagic-enhancement-su.md"
+            }
+          ]
         },
         {
           "id": "spellcasting-master",
@@ -330306,7 +330694,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-spellcasting-master.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-spellcasting-master.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-spellcasting-master.md"
+            }
+          ]
         },
         {
           "id": "arcane-servant-su",
@@ -330314,7 +330707,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-arcane-servant-su.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-arcane-servant-su.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-arcane-servant-su.md"
+            }
+          ]
         },
         {
           "id": "detect-expertise",
@@ -330322,7 +330720,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-detect-expertise.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-detect-expertise.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-detect-expertise.md"
+            }
+          ]
         },
         {
           "id": "spell-echo",
@@ -330330,7 +330733,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-spell-echo.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-spell-echo.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-spell-echo.md"
+            }
+          ]
         },
         {
           "id": "spell-like-ability-sp",
@@ -330346,7 +330754,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-epic-crafter.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-epic-crafter.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-epic-crafter.md"
+            }
+          ]
         },
         {
           "id": "overcome-drawback",
@@ -330362,7 +330775,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-shaped-area-su.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-shaped-area-su.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-shaped-area-su.md"
+            }
+          ]
         },
         {
           "id": "selective-targets-su",
@@ -330370,7 +330788,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-selective-targets-su.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-selective-targets-su.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-selective-targets-su.md"
+            }
+          ]
         },
         {
           "id": "bypass-spell-resistance-ex",
@@ -330378,7 +330801,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-bypass-spell-resistance-ex.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-bypass-spell-resistance-ex.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-bypass-spell-resistance-ex.md"
+            }
+          ]
         },
         {
           "id": "archwizardry-ex",
@@ -330386,7 +330814,12 @@
           "kind": "class-feature",
           "section": "Old Spheres Archwizard",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-archwizardry-ex.md"
+          "repo_path": "src/content/spheres-of-power-wiki/power/class-features/spheres-archwizard/spheres-archwizard-archwizardry-ex.md",
+          "sibling_paths": [
+            {
+              "repo_path": "src/content/mythic-champions-of-the-spheres/power/class-features/spheres-archwizard/spheres-archwizard-archwizardry-ex.md"
+            }
+          ]
         }
       ],
       "in_flight_paths": []
@@ -346870,9 +347303,9 @@
     "by_kind": {
       "rules": 48,
       "favored-class": 2,
-      "archetype-summary": 277,
+      "archetype-summary": 257,
       "role-flavor": 0,
-      "tradition": 32,
+      "tradition": 31,
       "level-header": 18
     },
     "pages": [
@@ -346963,12 +347396,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Imposters are particularly skilled at taking on fake roles, often to the point that even their allies can't fi"
-          },
-          {
-            "line": 430,
-            "kind": "archetype-summary",
-            "section": "Archetypes > ]",
-            "excerpt": "Superstar spies act out in the open, using their fame itself as a weapon to confuse their targets."
           }
         ]
       },
@@ -346981,12 +347408,6 @@
             "kind": "archetype-summary",
             "section": "Alchemy Sphere Class Options > Archetypes > ] (Scholar)",
             "excerpt": "Doctors are scholars who focus their efforts on medicine, eventually learning to be more effective at healing "
-          },
-          {
-            "line": 800,
-            "kind": "archetype-summary",
-            "section": "Alchemy Sphere Class Options > Archetypes > ] (Scholar)",
-            "excerpt": "Harmacists are better at inflicting others with poison and disease than curing it."
           },
           {
             "line": 809,
@@ -347071,12 +347492,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Collectors specialize in claiming specific gear and using the Warp sphere to store their equipment."
-          },
-          {
-            "line": 548,
-            "kind": "archetype-summary",
-            "section": "Archetypes > ]",
-            "excerpt": "Ferrous emissaries manifest their powers in the form of a sentient weapon."
           },
           {
             "line": 554,
@@ -347191,12 +347606,6 @@
             "kind": "archetype-summary",
             "section": "Beastmastery Sphere Class Options > Archetypes > ] (Hunter)",
             "excerpt": "Beast benders not only shape the minds of their animal companions, but their bodies as well."
-          },
-          {
-            "line": 423,
-            "kind": "archetype-summary",
-            "section": "Beastmastery Sphere Class Options > Archetypes > ] (Bard)",
-            "excerpt": "With gentle and hypnotic melodies, the beast piper gathers the animals both small and mighty from the vast wil"
           }
         ]
       },
@@ -347209,12 +347618,6 @@
             "kind": "archetype-summary",
             "section": "Berserker Sphere Class Options > Archetypes > ] (Sentinel)",
             "excerpt": "Darkness Defenders trade their ability to avoid blows for strength enduring them, eventually learning to get s"
-          },
-          {
-            "line": 324,
-            "kind": "archetype-summary",
-            "section": "Berserker Sphere Class Options > Archetypes > ] (Skald)",
-            "excerpt": "These skalds, known commonly as skaldic poets, make up for their lack of magic with their unrelenting bravery "
           }
         ]
       },
@@ -347233,18 +347636,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
             "excerpt": "Iron Chefs are experts at creating food and providing a variety of effects to those who eat their meals."
-          }
-        ]
-      },
-      {
-        "slug": "bluster",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 382,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Bluster > ]",
-            "excerpt": "Incendiaries excel at stirring up trouble, using well-placed words and mental influence to drum up the emotion"
           }
         ]
       },
@@ -347481,22 +347872,10 @@
         "category": "sphere",
         "paragraphs": [
           {
-            "line": 454,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Communication > ]",
-            "excerpt": "Administrators take an active role in understanding and shaping their situation, viewing conflict as a struggl"
-          },
-          {
             "line": 457,
             "kind": "archetype-summary",
             "section": "Archetypes Specializing in Communication > ]",
             "excerpt": "Bellwethers are more adept at ordinary means of social communication than most eliciters."
-          },
-          {
-            "line": 460,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Communication > ]",
-            "excerpt": "While masterminds typically involve an expansive pool of allies and assets in their plans, squad operators exc"
           }
         ]
       },
@@ -347739,12 +348118,6 @@
             "excerpt": "Jikininki are Rangers who can devour fallen enemies and gain increasingly powerful stealth abilities."
           },
           {
-            "line": 1132,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing In Death > ]",
-            "excerpt": "Shepherds of the lost are Soul Weavers who specialize in dealing with souls."
-          },
-          {
             "line": 1136,
             "kind": "archetype-summary",
             "section": "Archetypes Specializing In Death > ]",
@@ -347839,12 +348212,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "The Arcanopulser is a Champion that can use the [[[Mana]]] sphere to create pulsating shots of power."
-          },
-          {
-            "line": 197,
-            "kind": "archetype-summary",
-            "section": "Archetypes > ]",
-            "excerpt": "Elemontalists are proud warriors of the citric arts, drawing powerful and refreshing might from the most power"
           },
           {
             "line": 209,
@@ -347942,24 +348309,6 @@
         "slug": "faction",
         "category": "sphere",
         "paragraphs": [
-          {
-            "line": 654,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Faction > ]",
-            "excerpt": "Always the talk of the town, idols bring an envoy’s ability to gain influence to a whole new level."
-          },
-          {
-            "line": 657,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Faction > ]",
-            "excerpt": "Imposter agents are experts at insinuating themselves among enemies with no one being the wiser."
-          },
-          {
-            "line": 660,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Faction > ]",
-            "excerpt": "A knight of the order represent their respective orders in a variety of courtly and military matters, harnessi"
-          },
           {
             "line": 663,
             "kind": "archetype-summary",
@@ -348151,24 +348500,6 @@
             "kind": "rules",
             "section": "Inventioneer Samples > Class Feature Inventions",
             "excerpt": "This section contains sample inventions that specifically interact with class features. These can be novel way"
-          }
-        ]
-      },
-      {
-        "slug": "investigation",
-        "category": "sphere",
-        "paragraphs": [
-          {
-            "line": 541,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Investigation > ]",
-            "excerpt": "Already known for their keen eye and wit, an investigator is trained to pick up on details that others may mis"
-          },
-          {
-            "line": 544,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Investigation > ]",
-            "excerpt": "Erudite souls are monks who focus their monastic training on critical thinking. Although more astute and criti"
           }
         ]
       },
@@ -348375,12 +348706,6 @@
         "category": "sphere",
         "paragraphs": [
           {
-            "line": 785,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Performance > ]",
-            "excerpt": "These symbiats rely less on the manipulation of matter and force, and more on melodies and the mind itself."
-          },
-          {
             "line": 791,
             "kind": "archetype-summary",
             "section": "Archetypes Specializing in Performance > ]",
@@ -348505,12 +348830,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Engineers are scholars who develop explosive technologies to harness their scientific prowess. The engineer is"
-          },
-          {
-            "line": 408,
-            "kind": "archetype-summary",
-            "section": "Archetypes > ]",
-            "excerpt": "Harmacists are better at inflicting others with poison and disease than curing it."
           }
         ]
       },
@@ -348645,12 +348964,6 @@
             "excerpt": "Black Powder Brawlers are experts with the use of firearms, and integrate them into their combat style instead"
           },
           {
-            "line": 339,
-            "kind": "archetype-summary",
-            "section": "Archetypes > ]",
-            "excerpt": "Elemental fists can use the powers of nature to augment their blows."
-          },
-          {
             "line": 345,
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
@@ -348673,12 +348986,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes Specializing in Survivalism > ]",
             "excerpt": "The game hunter is more adapted to the wilds than other gunslingers, making them difficult to escape from, and"
-          },
-          {
-            "line": 749,
-            "kind": "archetype-summary",
-            "section": "Archetypes Specializing in Survivalism > ]",
-            "excerpt": "The peltmonger specializes in creating and modifying equipment which was once harvested from creatures."
           },
           {
             "line": 752,
@@ -348951,12 +349258,6 @@
         "category": "class",
         "paragraphs": [
           {
-            "line": 594,
-            "kind": "archetype-summary",
-            "section": "Archetypes > ]",
-            "excerpt": "Baobhan sith are wraiths who seek to emulate the vampiric seducers of the darker fairy courts."
-          },
-          {
             "line": 600,
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
@@ -349063,12 +349364,6 @@
             "kind": "tradition",
             "section": "Sample Casting Traditions > Apothecaries",
             "excerpt": "**Drawbacks:** Material Casting, Special Delivery (requires Enhancement), Skillful Casting (Profession: Apothe"
-          },
-          {
-            "line": 96,
-            "kind": "tradition",
-            "section": "Sample Casting Traditions > Bloodletting",
-            "excerpt": "**Drawbacks:** Draining Casting, Focus Casting (Ritual Knife), Magical Signs, Painful Casting, Somatic Casting"
           },
           {
             "line": 119,

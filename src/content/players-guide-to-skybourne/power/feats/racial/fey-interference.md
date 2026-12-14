@@ -1,9 +1,10 @@
 ---
-id: "fey-interference"
-name: "Fey Interference"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: fey-interference
+name: Fey Interference
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 When you deem it so, you can grace the Material Realm with the briefest touch of the meddling Fey Lords.

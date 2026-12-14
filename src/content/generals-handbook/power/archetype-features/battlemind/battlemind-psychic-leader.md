@@ -1,11 +1,11 @@
 ---
-id: "battlemind-psychic-leader"
-name: "Psychic Leader"
-archetypeId: "battlemind"
+id: battlemind-psychic-leader
+name: Psychic Leader
+archetypeId: battlemind
 edition: "original"
 level: 1
 replaces:
-  - "symbiat-mental-powers"
+  - symbiat-mental-powers
 tags: []
 ---
 

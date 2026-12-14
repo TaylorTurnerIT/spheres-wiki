@@ -1,9 +1,10 @@
 ---
-id: "cuazaj-breath-expanded"
-name: "Cuazaj Breath, Expanded"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: cuazaj-breath-expanded
+name: Cuazaj Breath, Expanded
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 **Prerequisites:** Draconic subtype, cuazaj lightning racial trait, Cuazaj Breath.

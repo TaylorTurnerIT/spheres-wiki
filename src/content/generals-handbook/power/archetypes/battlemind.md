@@ -1,8 +1,10 @@
 ---
-id: "battlemind"
-name: "Battlemind"
-className: "symbiat"
+id: battlemind
+name: Battlemind
+className: symbiat
 edition: "original"
+spheres:
+  - leadership
 tags: []
 ---
 

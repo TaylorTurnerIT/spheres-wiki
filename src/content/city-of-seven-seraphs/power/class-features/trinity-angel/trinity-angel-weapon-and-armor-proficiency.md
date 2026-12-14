@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-weapon-and-armor-proficiency"
-name: "Weapon and Armor Proficiency"
+id: trinity-angel-weapon-and-armor-proficiency
+name: Weapon and Armor Proficiency
+className: trinity-angel
 level: 1
 tags: []
 ---

@@ -1,14 +1,14 @@
 ---
-id: "apex-shifter-reactive-transformation"
-name: "Reactive Transformation"
-archetypeId: "apex-shifter"
+id: apex-shifter-reactive-transformation
+name: Reactive Transformation
+archetypeId: apex-shifter
 edition: "original"
 level: 8
 replaces:
-  - "shifter-immunity-to-poison-ex"
-  - "shifter-boundless-communication-ex"
-  - "shifter-immunity-to-disease-ex"
-  - "shifter-endless-communication-ex"
+  - shifter-immunity-to-poison-ex
+  - shifter-boundless-communication-ex
+  - shifter-immunity-to-disease-ex
+  - shifter-endless-communication-ex
 tags: []
 ---
 

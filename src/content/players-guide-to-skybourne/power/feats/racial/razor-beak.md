@@ -1,9 +1,10 @@
 ---
-id: "razor-beak"
-name: "Razor Beak"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: razor-beak
+name: Razor Beak
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 Your beak isn't just for speaking and grasping, but for defense as well.

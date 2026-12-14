@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-mastered-formation-ex"
-name: "Mastered Formation (Ex)"
+id: trinity-angel-mastered-formation-ex
+name: Mastered Formation (Ex)
+className: trinity-angel
 level: 9
 tags: []
 ---

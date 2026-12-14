@@ -1,9 +1,10 @@
 ---
-id: "practiced-claws"
-name: "Practiced Claws"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: practiced-claws
+name: Practiced Claws
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 Working on your coordination and your martial technique, you are able to use your secondary limbs to strike more rapidly.

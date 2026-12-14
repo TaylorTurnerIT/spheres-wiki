@@ -1,12 +1,13 @@
 ---
-id: "battlemind-blended-training"
-name: "Blended Training"
-archetypeId: "battlemind"
+id: battlemind-blended-training
+name: Blended Training
+archetypeId: battlemind
 edition: "original"
 level: 1
 alters:
-  - "symbiat-magic-talents"
-tags: ["extraordinary"]
+  - symbiat-magic-talents
+tags:
+  - extraordinary
 ---
 
 A battlemind gains a combat or magic talent every time he gains a class level. A battlemind uses his casting ability modifier as his practitioner modifier.

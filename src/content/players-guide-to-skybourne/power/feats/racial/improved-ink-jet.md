@@ -1,9 +1,10 @@
 ---
-id: "improved-ink-jet"
-name: "Improved Ink Jet"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: improved-ink-jet
+name: Improved Ink Jet
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Over time you've carefully tended your ink glands to produce far more than they normally would.

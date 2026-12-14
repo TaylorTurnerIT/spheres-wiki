@@ -1,9 +1,10 @@
 ---
-id: "armored-flight"
-name: "Armored Flight"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: armored-flight
+name: Armored Flight
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 You have long practiced the ability to fly with greater loads.

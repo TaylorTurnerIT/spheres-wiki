@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-aligned-class-ex"
-name: "Aligned Class (Ex)"
+id: trinity-angel-aligned-class-ex
+name: Aligned Class (Ex)
+className: trinity-angel
 level: 1
 tags: []
 ---

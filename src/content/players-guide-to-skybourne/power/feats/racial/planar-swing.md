@@ -1,9 +1,10 @@
 ---
-id: "planar-swing"
-name: "Planar Swing"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: planar-swing
+name: Planar Swing
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Using your miraculous ability to create a static point between dimensions, you can temporarily bend gravity to swing yourself upward.

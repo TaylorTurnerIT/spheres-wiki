@@ -1,7 +1,7 @@
 ---
-id: "inventioneer-arsenal-tricks"
-name: "Arsenal Tricks"
-archetypeId: "inventioneer"
+id: inventioneer-arsenal-tricks
+name: Arsenal Tricks
+archetypeId: inventioneer
 edition: "original"
 level: 1
 tags: []

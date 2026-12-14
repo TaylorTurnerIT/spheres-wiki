@@ -1,9 +1,10 @@
 ---
-id: "airborne-aethermancer"
-name: "Airborne Aethermancer"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: airborne-aethermancer
+name: Airborne Aethermancer
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 You were not just born to be in the air, but to possess a mastery of it that enhances magic you cast while in flight.

@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-tireless-virtue-ex"
-name: "Tireless Virtue (Ex)"
+id: trinity-angel-tireless-virtue-ex
+name: Tireless Virtue (Ex)
+className: trinity-angel
 level: 7
 tags: []
 ---

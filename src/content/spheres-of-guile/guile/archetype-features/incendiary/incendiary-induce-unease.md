@@ -1,0 +1,9 @@
+---
+id: incendiary-induce-unease
+name: Induce Unease
+archetypeId: incendiary
+level: 13
+tags: []
+---
+
+At 13th level, the incendiary may deliver his quips telepathically to any creature affected by his hypnotic stare without speaking. Learning that the incendiary is the source of the quip requires a successful Sense Motive or Spellcraft check opposed by the incendiary's Bluff check.

@@ -1,11 +1,11 @@
 ---
-id: "apex-shifter-knowledge-of-many-shapes"
-name: "Knowledge of Many Shapes"
-archetypeId: "apex-shifter"
+id: apex-shifter-knowledge-of-many-shapes
+name: Knowledge of Many Shapes
+archetypeId: apex-shifter
 edition: "original"
 level: 3
 replaces:
-  - "shifter-endurance-ex"
+  - shifter-endurance-ex
 tags: []
 ---
 
