@@ -18,6 +18,7 @@ import {
 import '@/styles/home-directory.css';
 import HomeHeroArt from '@/components/HomeHeroArt.astro';
 import heroLandscapeMask from '@/assets/hero/hero-landscape-shaded-sculpted.webp';
+import heroLandscapeMask2x from '@/assets/hero/hero-landscape-shaded-sculpted-2x.webp';
 import {
   CORE_BOOK_SLUGS,
   coreBooksOf,
@@ -61,12 +62,25 @@ const wikiSubtitle = latestChange
     as="image"
     href={heroLandscapeMask.src}
     type="image/webp"
+    media="(max-width: 768px), (max-width: 1399px) and (max-resolution: 1.49dppx)"
+    fetchpriority="high"
+    slot="head"
+  />
+  <link
+    rel="preload"
+    as="image"
+    href={heroLandscapeMask2x.src}
+    type="image/webp"
+    media="(min-width: 769px) and (min-resolution: 1.5dppx), (min-width: 1400px)"
     fetchpriority="high"
     slot="head"
   />
 
   <div class="hero-section">
-    <HomeHeroArt maskSrc={heroLandscapeMask.src} />
+    <HomeHeroArt
+      maskSrc={heroLandscapeMask.src}
+      maskSrc2x={heroLandscapeMask2x.src}
+    />
     <h1 class="hero-title">Spheres Wiki</h1>
     <div class="hero-search-wrap" id="hero-search">
       <div class="hero-search-bar" id="hero-search-combobox">
