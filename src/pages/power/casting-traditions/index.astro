@@ -4,6 +4,8 @@ import ArticlePage from "@/layouts/ArticlePage.astro";
 import TabbedContent from "@/components/TabbedContent.astro";
 import EntryCardList from "@/components/EntryCardList.astro";
 import InfoTooltip from "@/components/InfoTooltip.astro";
+import { resolveArticleEditionProps } from "@/lib/articleRoutes";
+import { resolveEntries } from "@/lib/resolveEntries";
 import { url } from "@/lib/url";
 import { getCastingTraditionPageData } from "@/lib/castingTraditions/pageData";
 import {
@@ -40,6 +42,14 @@ const {
   sphereDrawbackSections,
   boonCards,
 } = await getCastingTraditionPageData();
+
+const { articleMap } = await resolveEntries();
+const { edition, supersededByPolished } = resolveArticleEditionProps(
+  articleMap,
+  bookMetaMap,
+  article.system,
+  article.id,
+);
 
 const description =
   "Define how your magic works in Ultimate Spheres of Power with casting traditions, drawbacks, and boons.";
@@ -133,7 +143,13 @@ const deferredAnchorTabs = {
 
 ---
 
-<ArticlePage article={article} book={book} description={description}>
+<ArticlePage
+  article={article}
+  book={book}
+  description={description}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+>
   <TabbedContent
     tabs={tabs}
     deferInactive

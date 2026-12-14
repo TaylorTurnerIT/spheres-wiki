@@ -2,6 +2,7 @@ import { SYSTEMS, type SystemConfig } from "@/config/site";
 import { getArticleHref } from "@/lib/articleRoutes";
 import {
   classifyChildCardProvenance,
+  classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
@@ -812,31 +813,52 @@ export function buildWildMagicSphereTables(
   maps: Pick<SystemLandingMaps, "articleMap" | "bookMetaMap" | "sphereMap">,
   hubEdition?: PowerEdition,
 ): WildMagicSphereTableLink[] {
-  const tables: WildMagicSphereTableLink[] = [];
+  const candidates: ArticleEntry[] = [];
+  const canonicalCounts = new Map<string, number>();
   for (const article of maps.articleMap.values()) {
     if (article.system !== "power") continue;
     const canonical = article.canonicalId ?? article.id;
     if (!article.id.startsWith("wild-magic-") || canonical === "wild-magic") {
       continue;
     }
-    const sphereSlug = article.id.slice("wild-magic-".length);
-    const sphereName =
-      maps.sphereMap.get(systemIdKey("power", sphereSlug))?.name ??
-      article.name.replace(/\s+Wild Magic Table$/i, "").trim();
-    const provenance = compactProvenance(
-      classifyChildCardProvenance(
-        maps.bookMetaMap.get(article.sourceBook),
-        article.edition,
-        article.system,
-        hubEdition,
-      ),
-    );
-    tables.push({
-      id: article.id,
-      sphereName,
-      href: getArticleHref(article),
-      ...(provenance ? { provenance } : {}),
-    });
+    candidates.push(article);
+    canonicalCounts.set(canonical, (canonicalCounts.get(canonical) ?? 0) + 1);
   }
-  return tables.sort((a, b) => a.sphereName.localeCompare(b.sphereName));
+  const isSuperseded = supersededByPolishedChecker(
+    candidates,
+    maps.bookMetaMap,
+  );
+  return candidates
+    .map((article) => {
+      const canonical = article.canonicalId ?? article.id;
+      const sphereSlug = canonical.slice("wild-magic-".length);
+      const sphereName =
+        maps.sphereMap.get(systemIdKey("power", sphereSlug))?.name ??
+        article.name.replace(/\s+Wild Magic Table$/i, "").trim();
+      const book = maps.bookMetaMap.get(article.sourceBook);
+      const supersededByPolished = isSuperseded(article);
+      const rawProvenance =
+        (canonicalCounts.get(canonical) ?? 0) > 1
+          ? classifyEntryProvenance(book, article.edition, article.system, {
+              supersededByPolished,
+            })
+          : classifyChildCardProvenance(
+              book,
+              article.edition,
+              article.system,
+              hubEdition,
+              supersededByPolished,
+            );
+      const provenance = compactProvenance(rawProvenance);
+      return {
+        id: article.id,
+        sphereName,
+        href: getArticleHref(article),
+        ...(provenance ? { provenance } : {}),
+      };
+    })
+    .sort(
+      (a, b) =>
+        a.sphereName.localeCompare(b.sphereName) || a.id.localeCompare(b.id),
+    );
 }

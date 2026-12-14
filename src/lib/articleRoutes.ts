@@ -126,6 +126,26 @@ function buildArticlePath(
   };
 }
 
+/** Resolve edition switcher + Polished suppression props for a standalone article page. */
+export function resolveArticleEditionProps(
+  articleMap: Map<string, ArticleEntry>,
+  bookMetaMap: Map<string, BookMeta>,
+  system: string | undefined,
+  id: string,
+): ArticleEditionProps {
+  const resolved = system ? articleMap.get(systemIdKey(system, id)) : undefined;
+  if (!resolved) return {};
+  const editions = buildArticleEditionCounterparts(
+    articleMap.values(),
+    bookMetaMap,
+  );
+  const isSuperseded = supersededByPolishedChecker(
+    articleMap.values(),
+    bookMetaMap,
+  );
+  return articleEditionProps(resolved, editions, isSuperseded);
+}
+
 /** Build every article detail path from the resolved, collision-safe ids. */
 export function buildArticlePaths(
   articles: Iterable<ArticleEntry>,
