@@ -20,6 +20,7 @@ import type { FeatEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
 
 interface Props {
   feat: FeatEntry;
+  category: string;
   sphere?: SphereEntry;
   collEntry: any;
   sourceBook: BookMeta | undefined;
@@ -27,11 +28,13 @@ interface Props {
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
   supersededByPolished: boolean;
+  patchBooks: string[];
 }
 
 // fallow-ignore-next-line complexity
 export async function getStaticPaths() {
-  const { featMap, sphereMap, bookMetaMap, tagMap } = await resolveEntries();
+  const { featMap, sphereMap, bookMetaMap, tagMap, entryPatchSourceBooks } =
+    await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
   const paths = [];
@@ -57,11 +60,15 @@ export async function getStaticPaths() {
         contentEntryKey('feat', feat.system, feat.id),
       );
       const edition = getEditionInfo(editions, feat);
+      const patchBooks =
+        entryPatchSourceBooks.get(contentEntryKey('feat', feat.system, feat.id)) ??
+        [];
 
       paths.push({
         params: { system, category, feat: feat.id },
         props: {
           feat,
+          category,
           sphere,
           collEntry,
           sourceBook: bookMetaMap.get(feat.sourceBook),
@@ -69,6 +76,7 @@ export async function getStaticPaths() {
           bookMetaMap,
           edition,
           supersededByPolished: isSuperseded(feat),
+          patchBooks,
         },
         ...editionCacheKey(collEntry, edition?.counterparts),
       });
@@ -79,13 +87,29 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { feat, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition, supersededByPolished } = Astro.props;
+const {
+  feat,
+  category,
+  sphere,
+  collEntry,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
 
 const sysConfig = resolveSystem(system!)!;
 const searchFilter = getSystemSearchFilter(system!);
-const categoryLabel = sphere?.name ?? tagMap.get(getCanonicalFeatCategory(feat, tagMap))?.label ?? "General";
+const categoryLabel = sphere?.name ?? tagMap.get(category)?.label ?? "General";
+const browseFeatsHref = url(
+  category ? `/feats/?category=${encodeURIComponent(category)}` : "/feats/",
+);
 
-const FeatContent = collEntry ? (await render(collEntry)).Content : null;
+const rendered = collEntry ? await render(collEntry) : null;
+const FeatContent = rendered?.Content ?? null;
+const headings = rendered?.headings ?? [];
 ---
 <EntryDetailPage
   system={system!}
@@ -106,6 +130,10 @@ const FeatContent = collEntry ? (await render(collEntry)).Content : null;
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={FeatContent}
+  headings={headings}
+  summary={feat.summary}
+  body={collEntry?.body}
+  patchBooks={patchBooks}
   pagefindFilters={[searchFilter, "type:feat"]}
   pagefindMeta={{
     title: feat.name,
@@ -114,4 +142,9 @@ const FeatContent = collEntry ? (await render(collEntry)).Content : null;
     type: "feat",
     system: sysConfig.label,
   }}
-/>
+>
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
+    {sphere && <a href={url(`/${system}/${sphere.id}/`)}>← {sphere.name} sphere</a>}
+    <a href={browseFeatsHref}>Browse all feats</a>
+  </nav>
+</EntryDetailPage>

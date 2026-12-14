@@ -429,10 +429,25 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(entryDetail).toContain(
       "const hasSourceBook = isDisplayableSourceBook(sourceBook);",
     );
-    expect(entryDetail).toMatch(
-      /\{\(hasSourceBook \|\| Astro\.slots\.has\("rail-top"\)\) && \(\s*<aside class="right-rail"/,
+    expect(entryDetail).toContain(
+      "const hasRail = hasSourceBook || hasRailTop || hasDetailToc || hasErrata;",
     );
+    expect(entryDetail).toMatch(/\{hasRail && \(\s*<aside class="right-rail"/);
     expect(entryDetail).toContain("<SourceBookCallout book={sourceBook} />");
+  });
+
+  it("keeps SourceBookCallout free of inline style attributes and wires EntryDetailPage enhancements", () => {
+    const callout = readSrc("src/components/SourceBookCallout.astro");
+    const entryDetail = readSrc("src/components/EntryDetailPage.astro");
+    expect(callout).not.toContain('style="display: flex;');
+    expect(callout).toContain(".source-callout-wrapper {");
+
+    expect(entryDetail).toContain("content-columns--single");
+    expect(entryDetail).toContain("detail-rail-links");
+    expect(entryDetail).toContain("detail-toc");
+    expect(entryDetail).toContain("<ErrataNotice");
+    expect(entryDetail).toContain("renderPrerequisitesHtml");
+    expect(entryDetail).toContain("extractEntrySummary");
   });
 });
 

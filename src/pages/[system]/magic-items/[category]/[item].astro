@@ -1,5 +1,4 @@
 ---
-import { render } from "astro:content";
 import DetailTooltipButton from "@/components/DetailTooltipButton.astro";
 import EntryDetailPage from "@/components/EntryDetailPage.astro";
 import { SYSTEMS } from "@/config/site";
@@ -8,6 +7,7 @@ import {
   supersededByPolishedChecker,
 } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
+import { formatMagicItemBody } from "@/lib/formatMagicItemBody";
 import { getBonusPricingTooltip } from "@/lib/magicItemBonusPricing";
 import {
   buildMagicItemEditionCounterparts,
@@ -18,6 +18,7 @@ import {
   getMagicItemRulesArticleHref,
   type MagicItemEdition,
 } from "@/lib/magicItemCategories";
+import { renderMarkdownWithHeadings } from "@/lib/renderBody";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
@@ -32,10 +33,12 @@ interface Props {
   collEntry: any;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
+  patchBooks: string[];
 }
 
 export async function getStaticPaths() {
-  const { magicItemMap, articleMap, bookMetaMap, tagMap } = await resolveEntries();
+  const { magicItemMap, articleMap, bookMetaMap, tagMap, entryPatchSourceBooks } =
+    await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
   const items = Array.from(magicItemMap.values());
   const editions = buildMagicItemEditionCounterparts(items, bookMetaMap);
@@ -66,13 +69,26 @@ export async function getStaticPaths() {
           collEntry,
           tagMap,
           bookMetaMap,
+          patchBooks:
+            entryPatchSourceBooks.get(
+              contentEntryKey("magic-item", item.system, item.id),
+            ) ?? [],
         },
         ...editionCacheKey(collEntry, edition?.counterparts),
       };
     });
 }
 
-const { item, edition, supersededByPolished, rulesHref, collEntry, tagMap, bookMetaMap } = Astro.props;
+const {
+  item,
+  edition,
+  supersededByPolished,
+  rulesHref,
+  collEntry,
+  tagMap,
+  bookMetaMap,
+  patchBooks,
+} = Astro.props;
 
 const sysConfig = resolveSystem(item.system)!;
 const category = getCanonicalMagicItemCategory(item);
@@ -84,8 +100,15 @@ const bonusPricingTip = getBonusPricingTooltip({
   price: item.price,
 });
 
-// The statblock lives in the Markdown body, so the page does not repeat it.
-const ItemContent = collEntry ? (await render(collEntry)).Content : null;
+// Format collapsed legacy statblocks at render time so all magic items
+// (including spheres-of-power/) render cleanly without touching content files.
+const formattedBody = collEntry?.body ? formatMagicItemBody(collEntry.body) : "";
+const { html: itemHtml, headings: itemHeadings } = formattedBody
+  ? await renderMarkdownWithHeadings(formattedBody, {
+      edition: edition?.currentEdition ?? item.edition,
+      system: item.system,
+    })
+  : { html: "", headings: [] };
 ---
 
 <EntryDetailPage
@@ -106,7 +129,11 @@ const ItemContent = collEntry ? (await render(collEntry)).Content : null;
   entryEdition={edition?.currentEdition ?? item.edition}
   edition={edition}
   supersededByPolished={supersededByPolished}
-  Content={ItemContent}
+  bodyHtml={itemHtml}
+  headings={itemHeadings}
+  summary={item.summary}
+  body={formattedBody}
+  patchBooks={patchBooks}
   pagefindFilters={[getSystemSearchFilter(item.system), "type:magic-item"]}
   pagefindMeta={{
     title: item.name,
@@ -116,7 +143,7 @@ const ItemContent = collEntry ? (await render(collEntry)).Content : null;
     system: sysConfig.label,
   }}
 >
-  <nav slot="rail-top" class="magic-item-links" aria-label="Related pages">
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
     {rulesHref && <a href={url(rulesHref)}>{categoryPlural} rules</a>}
     <a href={categoryHref}>Browse all {categoryPlural.toLowerCase()}</a>
   </nav>
@@ -137,14 +164,5 @@ const ItemContent = collEntry ? (await render(collEntry)).Content : null;
   .magic-item-price-note strong {
     color: var(--clr-text);
     font-weight: 600;
-  }
-  .magic-item-links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-    font-size: var(--fs-sm);
-  }
-  .magic-item-links a {
-    color: var(--clr-active);
   }
 </style>

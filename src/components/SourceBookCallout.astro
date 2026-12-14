@@ -11,8 +11,16 @@ const { book } = Astro.props;
 const displayBook = isDisplayableSourceBook(book) ? book : undefined;
 ---
 {displayBook && (
-  <div class="source-callout-wrapper" style="display: flex; flex-direction: column; gap: 8px;">
+  <div class="source-callout-wrapper">
     <span class="source-callout-label">Source</span>
     <BookCard book={displayBook} />
   </div>
 )}
+
+<style>
+  .source-callout-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+</style>

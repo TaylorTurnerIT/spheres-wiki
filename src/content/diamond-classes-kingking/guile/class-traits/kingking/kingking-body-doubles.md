@@ -3,11 +3,10 @@ id: "kingking-body-doubles"
 name: "Body Doubles"
 featureId: "kingking-courtier"
 tags: []
+requires: "Kingking 3rd level"
 ---
 
 *The best person to surround yourself with is you–not merely a “yes man”, but a “you man”.*
-
-**Prerequisite:** Kingking 3rd level.
 
 The kingking gains Leadership as a bonus feat.
 
