@@ -57,9 +57,16 @@ const SHORT_KEY_ALIASES = {
   aop2: "archetypes-of-power-2",
   "rw hb": "realmwalkers-handbook",
   sue: "ultimate-engineering",
-  ts: "diamond-spheres-expanded-tinker-and-silverminds",
+  ts: "ultimate-spheres-of-power",
+  "ts:wat": "treasures-of-the-spheres-weapons-and-tools",
+  cop: "ultimate-spheres-of-power",
+  mcs: "ultimate-spheres-of-power",
+  wm: "wild-magic",
+  wiki: "spheres-of-power-wiki",
   "inv. hb": "inventors-handbook",
   "inv hb": "inventors-handbook",
+  "sb:de": "spheres-bestiary-desert-encounters",
+  pgts: "players-guide-to-skybourne",
   "jester's handbook": "jesters-handbook",
   "jesters handbook": "jesters-handbook",
 };
@@ -76,9 +83,14 @@ const DELEGATING_CITATION_KEYS = new Set([
 
 export const ABILITY_BRACKET_TAGS = new Set([
   "companion",
+  "counterspell",
   "curse",
+  "deck",
+  "drawback",
   "instill",
   "mass",
+  "metamagic",
+  "plan",
   "utility",
   "range",
   "strike",
@@ -224,7 +236,19 @@ function isDelegatingKey(normKey) {
   );
 }
 
-/** Check whether a bracket token is a known citation key (fixed or delegating). */
+/** Check whether a bracket token is an inline ability/feat tag (not a book citation).
+ * @param {string} rawToken
+ * @returns {boolean}
+ */
+export function isAbilityBracketTag(rawToken) {
+  const norm = toAsciiQuotes(rawToken).trim().toLowerCase();
+  return Boolean(norm && ABILITY_BRACKET_TAGS.has(norm));
+}
+
+/** Check whether a bracket token is a known citation key (fixed or delegating).
+ * @param {string} rawToken
+ * @returns {boolean}
+ */
 export function isKnownCitationToken(rawToken) {
   const norm = toAsciiQuotes(rawToken).trim().toLowerCase();
   if (!norm || ABILITY_BRACKET_TAGS.has(norm)) return false;
