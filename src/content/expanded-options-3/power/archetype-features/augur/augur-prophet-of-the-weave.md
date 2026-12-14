@@ -5,7 +5,6 @@ archetypeId: augur
 level: 17
 replaces:
   - pf1e-revelations
-  - pf1e-11th-levels
 tags: []
 ---
 

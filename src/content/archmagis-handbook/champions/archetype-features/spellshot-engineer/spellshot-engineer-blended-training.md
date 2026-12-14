@@ -5,9 +5,9 @@ archetypeId: spellshot-engineer
 level: 1
 replaces:
   - pf1e-gun-training-1
-  - pf1e-2
-  - pf1e-3
-  - pf1e-4
+  - pf1e-gun-training-2
+  - pf1e-gun-training-3
+  - pf1e-gun-training-4
   - pf1e-bonus-feats
 tags: []
 ---

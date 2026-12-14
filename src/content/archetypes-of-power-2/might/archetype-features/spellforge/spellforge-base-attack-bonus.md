@@ -4,8 +4,7 @@ name: Base Attack Bonus
 archetypeId: spellforge
 level: 1
 classOverrides:
-  babProgression: The spellforge gains base attack bonus equal to a
-    [Commander](@might:class:commander) of his class level.
+  babProgression: "3/4"
 tags: []
 ---
 

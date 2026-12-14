@@ -5,10 +5,6 @@ archetypeId: shrouded-operative
 level: 1
 replaces:
   - pf1e-tricks
-  - pf1e-8th
-  - pf1e-12th
-  - pf1e-16th
-  - pf1e-20th-level
 tags: []
 ---
 

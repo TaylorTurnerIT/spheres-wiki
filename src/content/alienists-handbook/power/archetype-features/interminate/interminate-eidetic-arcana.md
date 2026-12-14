@@ -5,8 +5,6 @@ archetypeId: interminate
 level: 3
 replaces:
   - pf1e-arcanist-exploit
-  - pf1e-9th
-  - pf1e-15th-levels
 tags:
   - supernatural
 ---

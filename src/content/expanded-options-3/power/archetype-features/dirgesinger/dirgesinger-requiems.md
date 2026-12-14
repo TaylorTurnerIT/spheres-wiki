@@ -5,10 +5,7 @@ archetypeId: dirgesinger
 level: 1
 replaces:
   - pf1e-hexes
-  - pf1e-10th
-  - pf1e-18th-level
   - pf1e-wandering-hexes
-  - pf1e-14th-level
 tags:
   - supernatural
 ---

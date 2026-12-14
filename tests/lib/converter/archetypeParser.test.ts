@@ -739,4 +739,124 @@ describe("converter/parsers/archetype — archive golden benchmark", () => {
     expect(ids).toContain("mixed-bold-archetype-second-feature");
     expect(ids).toContain("mixed-bold-archetype-final-heading-feature");
   });
+
+  it("strips multi-level ordinal lists, handles 'in addition to', and expands numbered training series", () => {
+    const tmpDir = makeTempContentDir();
+    try {
+      const gsPath = path.join(
+        tmpDir,
+        "ultimate-spheres-of-power/pf1e/classes/gunslinger.md",
+      );
+      fs.writeFileSync(
+        gsPath,
+        '---\nid: "gunslinger"\nname: "Gunslinger"\n---\n',
+      );
+      const lexicon = loadBookLexicon(tmpDir);
+      const resolver = buildRepoLinkResolver(tmpDir);
+      const raw = [
+        "title:Series Test Archetype (Gunslinger Archetype)",
+        "++ Blended Training",
+        "Gain talents.",
+        "This replaces gun training 1, 2, 3, and 4 and bonus feats.",
+        "++ Vigilante Swap",
+        "Gain talents.",
+        "This replaces unshakable, in addition to the vigilante talents granted at 2nd, 8th, and 14th level, and the social talents granted at 5th, 11th, 17th level.",
+        "[[include sop-template]]",
+      ].join("\n");
+      const cls = classifyArchivePage({
+        slug: "series-test-archetype",
+        rawText: raw,
+        lexicon,
+        contentDir: tmpDir,
+      });
+      const parsed = parseArchetypePage({
+        slug: "series-test-archetype",
+        rawText: raw,
+        classification: cls,
+        lexicon,
+        contentDir: tmpDir,
+        linkResolver: resolver,
+      });
+      const byId = new Map(
+        parsed.items.map((item) => [item.frontmatter.id, item.frontmatter]),
+      );
+      expect(
+        byId.get("series-test-archetype-blended-training")?.replaces,
+      ).toEqual([
+        "pf1e-gun-training-1",
+        "pf1e-gun-training-2",
+        "pf1e-gun-training-3",
+        "pf1e-gun-training-4",
+        "pf1e-bonus-feats",
+      ]);
+      expect(
+        byId.get("series-test-archetype-vigilante-swap")?.replaces,
+      ).toEqual([
+        "pf1e-unshakable",
+        "pf1e-vigilante-talents",
+        "pf1e-social-talents",
+      ]);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("normalizes Base Attack Bonus overrides to tokens and omits unrecognized prose", () => {
+    const tmpDir = makeTempContentDir();
+    try {
+      const lexicon = loadBookLexicon(tmpDir);
+      const resolver = buildRepoLinkResolver(tmpDir);
+
+      const parseBabCase = (heading: string, prose: string) => {
+        const page = [
+          "title:BAB Case (Paladin Archetype)",
+          `++ ${heading}`,
+          prose,
+          "This alters base attack bonus.",
+          "[[include sop-template]]",
+        ].join("\n");
+        const cls = classifyArchivePage({
+          slug: "bab-case",
+          rawText: page,
+          lexicon,
+          contentDir: tmpDir,
+        });
+        return parseArchetypePage({
+          slug: "bab-case",
+          rawText: page,
+          classification: cls,
+          lexicon,
+          contentDir: tmpDir,
+          linkResolver: resolver,
+        }).items.find((item) => item.frontmatter.archetypeId === "bab-case");
+      };
+
+      expect(
+        parseBabCase(
+          "Base Attack Bonus",
+          "A battle-born gains base attack bonus equal to a conscript of her class level.",
+        )?.frontmatter.classOverrides,
+      ).toEqual({ babProgression: "full" });
+      expect(
+        parseBabCase(
+          "Base Attack Bonus",
+          "The spellforge gains base attack bonus equal to a Commander of his class level.",
+        )?.frontmatter.classOverrides,
+      ).toEqual({ babProgression: "3/4" });
+      expect(
+        parseBabCase(
+          "Base Attack Bonus",
+          "A feylord gains base attack bonus equal to an incanter of his class level.",
+        )?.frontmatter.classOverrides,
+      ).toEqual({ babProgression: "half" });
+      expect(
+        parseBabCase(
+          "Base Attack Bonus",
+          "A tester adjusts attack progression in an unusual special way.",
+        )?.frontmatter.classOverrides,
+      ).toBeUndefined();
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

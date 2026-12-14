@@ -185,6 +185,35 @@ const COMPOUND_FEATURE_PHRASES = [
   [/rogue's\s+edge/gi, "rogues-edge"],
 ];
 
+const LEVEL_ORDINAL_SRC =
+  "(?:\\d+(?:st|nd|rd|th)?|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)";
+
+const MULTI_LEVEL_GAINED_RE = new RegExp(
+  `\\s+(?:normally\\s+)?(?:gained|granted|chosen|acquired|selected)\\s+at\\s+${LEVEL_ORDINAL_SRC}(?:(?:\\s*,\\s*(?:(?:and|or)\\s+)?|\\s+(?:and|or)\\s+)${LEVEL_ORDINAL_SRC})*\\s*levels?\\b`,
+  "gi",
+);
+
+const TRAINING_SERIES_RE =
+  /\b((?:gun|armor|weapon|swashbuckler\s+weapon)\s+training)\s+(\+?\d+(?:\s*(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)\+?\d+)+)\b/gi;
+
+const SUMMON_SERIES_RE =
+  /\bsummon\s+monster\s+([ivx]+(?:\s*(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)[ivx]+)+)\b/gi;
+
+const MALFORMED_STEM_RE =
+  /^(?:\d+(?:st|nd|rd|th)?(?:-levels?)?|second(?:-level)?|i|ii|iii|iv|v|vi|vii|viii|ix|x|and|or|one|both|either|bonus|abilities|weapons|feats)$/;
+
+const BAB_PROGRESSION_RULES = [
+  ["half", /\b(?:half|1\/2|½|wizard|sorcerer|incanter|witch|scholar)\b/i],
+  [
+    "3/4",
+    /\b(?:3\/4|¾|three-?quarters|cleric|bard|hedgewitch|commander|magus|alchemist|inquisitor|rogue)\b/i,
+  ],
+  [
+    "full",
+    /\b(?:full|fighter|paladin|ranger|barbarian|cavalier|armorist|sentinel|conscript)\b|\bequal to (?:her|his|their|[a-z]+ )level\b/i,
+  ],
+];
+
 const NON_FEATURE_TARGET_SLUGS = new Set([
   "skill-list",
   "class-skills",
@@ -1425,8 +1454,30 @@ function extractRawOverrideClauses(bodyText) {
   return clauses;
 }
 
+function expandTargetSeries(text) {
+  return text
+    .replace(/,?\s*but\s+otherwise\b.*$/i, "")
+    .replace(/,?\s*in\s+addition\s+to\s+/gi, ", ")
+    .replace(MULTI_LEVEL_GAINED_RE, "")
+    .replace(TRAINING_SERIES_RE, (_, prefix, rawNums) =>
+      rawNums
+        .split(/\s*(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)\s*/i)
+        .map(
+          (n) =>
+            `${prefix.replace(/\s+/g, " ")} ${n.replace(/^\+/, "").trim()}`,
+        )
+        .join(", "),
+    )
+    .replace(SUMMON_SERIES_RE, (_, rawRomans) =>
+      rawRomans
+        .split(/\s*(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)\s*/i)
+        .map((n) => `summon-monster-${n.trim().toLowerCase()}`)
+        .join(", "),
+    );
+}
+
 function splitTargetClause(clauseText) {
-  let normalized = normalizeQuotes(clauseText)
+  let normalized = expandTargetSeries(normalizeQuotes(clauseText))
     .replace(/\([^)]*\)/g, " ")
     .replace(/,?\s*including\b.*$/i, "")
     .replace(/,?\s*but\s+counts\s+as\b.*$/i, "")
@@ -1478,7 +1529,9 @@ function cleanTargetStem(rawToken) {
   if (/^judgement$/i.test(token)) token = "judgment";
   const slug = slugifyId(token);
   if (!slug || slug === "untitled" || slug.length > 48) return null;
-  if (NON_FEATURE_TARGET_SLUGS.has(slug)) return null;
+  if (NON_FEATURE_TARGET_SLUGS.has(slug) || MALFORMED_STEM_RE.test(slug)) {
+    return null;
+  }
   return slug;
 }
 
@@ -1552,8 +1605,36 @@ function detectMutuallyExclusive(bodyText) {
   return true;
 }
 
+function parseBabProgressionToken(text) {
+  for (const [token, re] of BAB_PROGRESSION_RULES) {
+    if (re.test(text)) return token;
+  }
+  return undefined;
+}
+
+function parseHitDieValue(text) {
+  const match = text.match(/\bd(4|6|8|10|12)\b/i);
+  return match ? match[1] : text;
+}
+
+const hitDieExtractor = (firstPara) => ({
+  hitDie: parseHitDieValue(firstPara),
+});
+
+const CLASS_OVERRIDE_EXTRACTORS = {
+  alignment: (firstPara) => ({ alignment: firstPara.replace(/\.$/, "") }),
+  "class skills": (firstPara) => ({ classSkills: firstPara }),
+  "base attack bonus": (firstPara) => {
+    const token = parseBabProgressionToken(firstPara);
+    return token ? { babProgression: token } : undefined;
+  },
+  "hit die": hitDieExtractor,
+  "hit dice": hitDieExtractor,
+};
+
 function extractClassOverrides(featureName, bodyText) {
-  const lower = featureName.toLowerCase();
+  const extractor = CLASS_OVERRIDE_EXTRACTORS[featureName.toLowerCase()];
+  if (!extractor) return undefined;
   const stripped = bodyText
     .replace(
       /\s*(?:This(?:\s+(?:ability|feature))?|These(?:\s+abilities)?)\s+[^.]*\b(?:modifies|alters|replaces)\b[^.]*\.?/gi,
@@ -1561,17 +1642,7 @@ function extractClassOverrides(featureName, bodyText) {
     )
     .trim();
   const firstPara = (stripped.split(/\n{2,}/)[0] ?? "").trim();
-  if (!firstPara) return undefined;
-
-  if (lower === "alignment") return { alignment: firstPara.replace(/\.$/, "") };
-  if (lower === "class skills") return { classSkills: firstPara };
-  if (lower === "base attack bonus") {
-    return /half\s+(?:her|his|their)\s+level/i.test(firstPara)
-      ? { babProgression: "half" }
-      : { babProgression: firstPara };
-  }
-  if (lower === "hit die" || lower === "hit dice") return { hitDie: firstPara };
-  return undefined;
+  return firstPara ? extractor(firstPara) : undefined;
 }
 
 function extractArchetypeSpheres(allText, contentIndex) {

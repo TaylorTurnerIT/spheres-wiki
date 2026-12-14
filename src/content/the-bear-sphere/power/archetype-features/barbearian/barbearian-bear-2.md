@@ -3,10 +3,8 @@ id: barbearian-bear-2
 name: Bear!
 archetypeId: barbearian
 level: 1
-replaces:
-  - pf1e-morale-bonus-to-strength
-  - pf1e-constitution-gained-while-raging
-  - pf1e-but-otherwise-counts-as-rage-for-all-purposes
+alters:
+  - pf1e-rage
 tags:
   - supernatural
 ---

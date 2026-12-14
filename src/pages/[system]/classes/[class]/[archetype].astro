@@ -510,6 +510,31 @@ const browseClassArchetypesHref =
       )
     : undefined;
 const pageDescription = `${archetype.name} — ${cls.name} archetype for ${sysConfig.label}${sourceBook?.title ? ` (${sourceBook.title})` : ''}.`;
+const crumbs = [
+  { label: 'Home', href: url('/') },
+  { label: sysConfig.label, href: url(`/${system}/`) },
+  cls.system === system
+    ? { label: cls.name, href: url(`/${system}/classes/${cls.id}/`) }
+    : { label: cls.name },
+  { label: archetype.name },
+];
+const traitCards = traitsRendered.map(({ trait, Content }) => ({
+  trait,
+  Content,
+  href: url(classTraitDetailPath(trait)),
+  sourceBookTitle: bookMetaMap.get(trait.sourceBook)?.title,
+  tagIds: buildOrderedTagIds(trait, bookMetaMap, tagMap, {}),
+  metadata: trait.requires ? { Prerequisites: trait.requires } : undefined,
+  provenance: compactProvenance(
+    classifyChildCardProvenance(
+      bookMetaMap.get(trait.sourceBook),
+      trait.edition,
+      trait.system,
+      archetypeEdition,
+      superseded.traits.has(supersededEntryKey(trait)),
+    ),
+  ),
+}));
 ---
 <WikiPage
   title={`${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`}
@@ -517,14 +542,7 @@ const pageDescription = `${archetype.name} — ${cls.name} archetype for ${sysCo
   activeNamespace={system}
 >
 
-  <Breadcrumb crumbs={[
-    { label: "Home", href: url("/") },
-    { label: sysConfig.label, href: url(`/${system}/`) },
-    ...(cls.system === system
-      ? [{ label: cls.name, href: url(`/${system}/classes/${cls.id}/`) }]
-      : [{ label: cls.name }]),
-    { label: archetype.name },
-  ]} />
+  <Breadcrumb crumbs={crumbs} />
 
   <div class="content-columns">
     <div class="content-main">
@@ -580,31 +598,23 @@ const pageDescription = `${archetype.name} — ${cls.name} archetype for ${sysCo
         />
       ))}
 
-      {traitsRendered.length > 0 && (
+      {traitCards.length > 0 && (
         <div class="section-group">
           <h2 class="section-title" id="associated-traits">Associated Bestial Traits</h2>
           <div class="associated-section">
-            {traitsRendered.map(({ trait, Content: TraitContent }) => (
+            {traitCards.map((card) => (
               <EntryCard
-                id={trait.id}
-                name={trait.name}
-                href={url(classTraitDetailPath(trait))}
-                sourceBookTitle={bookMetaMap.get(trait.sourceBook)?.title}
-                tagIds={buildOrderedTagIds(trait, bookMetaMap, tagMap, {})}
-                Content={TraitContent}
-                metadata={trait.requires ? { Prerequisites: trait.requires } : undefined}
+                id={card.trait.id}
+                name={card.trait.name}
+                href={card.href}
+                sourceBookTitle={card.sourceBookTitle}
+                tagIds={card.tagIds}
+                Content={card.Content}
+                metadata={card.metadata}
                 tagMap={tagMap}
                 bookMetaMap={bookMetaMap}
-                system={trait.system}
-                provenance={compactProvenance(
-                  classifyChildCardProvenance(
-                    bookMetaMap.get(trait.sourceBook),
-                    trait.edition,
-                    trait.system,
-                    archetypeEdition,
-                    superseded.traits.has(supersededEntryKey(trait)),
-                  ),
-                )}
+                system={card.trait.system}
+                provenance={card.provenance}
               />
             ))}
           </div>

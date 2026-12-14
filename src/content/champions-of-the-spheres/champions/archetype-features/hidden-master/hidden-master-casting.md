@@ -5,10 +5,6 @@ archetypeId: hidden-master
 level: 1
 replaces:
   - pf1e-vigilante-talents
-  - pf1e-8th
-  - pf1e-10th
-  - pf1e-14th
-  - pf1e-18th-level
 tags: []
 ---
 

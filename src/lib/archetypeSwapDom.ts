@@ -448,6 +448,35 @@ function formatOverrideValue(key: string, value: string): string {
   return value;
 }
 
+function applyClassOverrideEntry(
+  root: ParentNode,
+  key: string,
+  value: string,
+  archetype: string,
+): void {
+  if (key === "babProgression") {
+    applyBabOverride(root, value, archetype);
+    return;
+  }
+  if (SAVE_OVERRIDE_KEYS.has(key)) {
+    applySaveOverride(root, key, value, archetype);
+    return;
+  }
+  const target = root.querySelector(`#class-val-${escapeSelectorId(key)}`);
+  if (!target) return;
+  if (key === "classSkills" && isClassSkillsDelta(value)) {
+    const note = element("span", "class-override-note");
+    note.title = `Modified by ${archetype}`;
+    note.textContent = value;
+    target.append(note);
+    return;
+  }
+  const text = element("span", "override-text");
+  text.title = `Overridden by ${archetype}`;
+  text.textContent = formatOverrideValue(key, value);
+  target.replaceChildren(text);
+}
+
 function applyClassOverrides(
   root: ParentNode,
   features: readonly RenderedSwapFeature[],
@@ -456,27 +485,7 @@ function applyClassOverrides(
   for (const feature of features) {
     const archetype = names.archetype(feature.archetypeId);
     for (const [key, value] of Object.entries(feature.classOverrides)) {
-      if (key === "babProgression") {
-        applyBabOverride(root, value, archetype);
-        continue;
-      }
-      if (SAVE_OVERRIDE_KEYS.has(key)) {
-        applySaveOverride(root, key, value, archetype);
-        continue;
-      }
-      const target = root.querySelector(`#class-val-${escapeSelectorId(key)}`);
-      if (!target) continue;
-      if (key === "classSkills" && isClassSkillsDelta(value)) {
-        const note = element("span", "class-override-note");
-        note.title = `Modified by ${archetype}`;
-        note.textContent = value;
-        target.append(note);
-        continue;
-      }
-      const text = element("span", "override-text");
-      text.title = `Overridden by ${archetype}`;
-      text.textContent = formatOverrideValue(key, value);
-      target.replaceChildren(text);
+      applyClassOverrideEntry(root, key, value, archetype);
     }
   }
 }

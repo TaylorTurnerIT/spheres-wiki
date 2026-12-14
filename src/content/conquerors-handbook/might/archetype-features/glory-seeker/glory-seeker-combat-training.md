@@ -5,10 +5,6 @@ archetypeId: glory-seeker
 level: 1
 replaces:
   - pf1e-focus-powers
-  - pf1e-7th
-  - pf1e-11th
-  - pf1e-15th
-  - pf1e-19th-level
 tags:
   - extraordinary
 ---

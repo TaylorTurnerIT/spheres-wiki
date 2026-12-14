@@ -5,11 +5,7 @@ archetypeId: deadly-assassin
 level: 1
 replaces:
   - pf1e-rogue-talents
-  - pf1e-8th
-  - pf1e-12th
-  - pf1e-16th
-  - pf1e-20th-level
-  - pf1e-in-addition-to-the-debilitating-injury
+  - pf1e-debilitating-injury
 tags:
   - extraordinary
 ---

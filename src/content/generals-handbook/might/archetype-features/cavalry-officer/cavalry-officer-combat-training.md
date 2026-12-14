@@ -6,8 +6,6 @@ level: 1
 replaces:
   - pf1e-order
   - pf1e-bonus-feats
-  - pf1e-12th
-  - pf1e-18th-levels
 tags:
   - extraordinary
 ---

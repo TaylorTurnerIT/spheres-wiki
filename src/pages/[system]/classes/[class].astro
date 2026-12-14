@@ -450,7 +450,7 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
 const archetypeOptions = archetypes.map(buildArchetypeOption);
 const optionById = new Map(archetypeOptions.map((opt) => [opt.id, opt]));
 const archetypeLinks = archetypes
-  .filter((arc) => !("_acfReplacesDesc" in arc))
+  .filter((arc) => !("_acfDesc" in arc))
   .map((arc) => {
     const opt = optionById.get(arc.id);
     return {
