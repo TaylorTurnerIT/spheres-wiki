@@ -253,6 +253,7 @@ describe("tagDetail browse builder", () => {
       summary: "Ultimate Spheres of Power",
     });
     expect(destruction?.tags).not.toContain("combat");
+    expect(destruction?.tags).not.toContain("sphere");
 
     const orphan = combat?.rows.find((r) => r.id === "orphan-talent");
     expect(orphan).toMatchObject({
@@ -262,6 +263,11 @@ describe("tagDetail browse builder", () => {
       detail: "Talent",
       summary: "Spheres of Might",
     });
+    expect(orphan?.tags).not.toContain("talent");
+
+    const combatFeat = combat?.rows.find((r) => r.category === "feat");
+    expect(combatFeat?.metaBadges).toEqual(["Feat"]);
+    expect(combatFeat?.tags).not.toContain("feat");
 
     const ring = combat?.rows.find((r) => r.id === "ring-of-fire");
     expect(ring).toMatchObject({
@@ -271,6 +277,7 @@ describe("tagDetail browse builder", () => {
       detail: "Ring",
       summary: "Ultimate Spheres of Power",
     });
+    expect(ring?.tags).not.toContain("magic-item");
 
     const striker = combat?.rows.find((r) => r.id === "striker");
     expect(striker).toMatchObject({

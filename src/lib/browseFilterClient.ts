@@ -671,7 +671,10 @@ function badgeListHtml(
   labels: Record<string, string>,
   systemRoutes: Record<string, string>,
 ): string {
-  const system = `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="tag-wrapper talent-tag">${attr(row.sl)}</a>`;
+  const systemClass = row.k
+    ? `tag-wrapper talent-tag ${attr(row.k)}`
+    : "tag-wrapper talent-tag";
+  const system = `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="${systemClass}">${attr(row.sl)}</a>`;
   const meta = (row.mb ?? [])
     .map((badge) => `<span class="browse-meta-badge">${attr(badge)}</span>`)
     .join("");
