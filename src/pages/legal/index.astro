@@ -5,3 +5,58 @@ const description =
   "Legal information and Open Game License (OGL) for the Spheres Wiki.";
 ---
 <BuiltInArticlePage collection="__built-in__" id="legal" description={description} />
+
+<style>
+  :global(.legal-accordion) {
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 0 var(--sp-4);
+    margin: var(--sp-3) 0 var(--sp-5);
+  }
+
+  :global(.legal-accordion > summary) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--sp-3) 0;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--clr-active);
+    list-style: none;
+    user-select: none;
+  }
+
+  :global(.legal-accordion > summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  :global(.legal-accordion > summary::before) {
+    content: "▸";
+    display: inline-block;
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    transition: transform 0.15s ease;
+  }
+
+  :global(.legal-accordion[open] > summary::before) {
+    transform: rotate(90deg);
+  }
+
+  :global(.legal-accordion[open] > summary) {
+    border-bottom: 1px solid var(--clr-border);
+    margin-bottom: var(--sp-3);
+  }
+
+  :global(.legal-accordion > p) {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    margin-bottom: 0.55em;
+  }
+
+  :global(.legal-accordion > p:last-child) {
+    margin-bottom: var(--sp-4);
+  }
+</style>
