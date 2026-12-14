@@ -53,4 +53,23 @@ describe("revealActiveTab", () => {
     document.dispatchEvent(new Event("astro:page-load"));
     expect(nav.scrollLeft).toBe(252);
   });
+
+  it("toggles has-overflow-right based on remaining horizontal scroll", () => {
+    const nav = mountTabs(40, 100);
+    Object.defineProperty(nav, "clientWidth", {
+      value: 320,
+      configurable: true,
+    });
+    Object.defineProperty(nav, "scrollWidth", {
+      value: 500,
+      configurable: true,
+    });
+    nav.scrollLeft = 0;
+    revealActiveTab();
+    expect(nav.classList.contains("has-overflow-right")).toBe(true);
+
+    nav.scrollLeft = 180;
+    revealActiveTab();
+    expect(nav.classList.contains("has-overflow-right")).toBe(false);
+  });
 });
