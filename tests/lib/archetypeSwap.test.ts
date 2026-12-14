@@ -70,9 +70,14 @@ describe("archetype conflicts", () => {
       "Archetypes ONE and TWO both attempt to alter the same feature (Bond).",
     ],
     [
-      { classOverrides: { "hit-die": "d8" } },
-      { classOverrides: { "hit-die": "d6" } },
-      "Archetypes ONE and TWO both attempt to override the same class property (hit-die).",
+      { classOverrides: { hitDie: "8" } },
+      { classOverrides: { hitDie: "6" } },
+      "Archetypes ONE and TWO both attempt to override the same class property (hit die).",
+    ],
+    [
+      { classOverrides: { classSkills: "Diplomacy" } },
+      { classOverrides: { classSkills: "Stealth" } },
+      "Archetypes ONE and TWO both attempt to override the same class property (class skills).",
     ],
   ])("describes a conflict between two archetypes (%#)", (a, b, message) => {
     const conflict = findArchetypeConflict([
@@ -84,14 +89,61 @@ describe("archetype conflicts", () => {
     expect(describeConflict(conflict, upper, () => "Bond")).toBe(message);
   });
 
-  it("lets two non-exclusive features share a base feature", () => {
-    const shared = { replaces: ["bond"], mutuallyExclusive: false };
+  it("lets a non-exclusive feature stack with a standard exclusive archetype", () => {
     expect(
       findArchetypeConflict([
-        feature("a", "one", shared),
-        feature("b", "two", shared),
+        feature("a", "one", { alters: ["bond"], mutuallyExclusive: false }),
+        feature("b", "two", { replaces: ["bond"], mutuallyExclusive: true }),
       ]),
     ).toBeNull();
+  });
+
+  it("scopes nonExclusiveTargets to listed targets while keeping other targets exclusive", () => {
+    const mixed = feature("a", "apex", {
+      replaces: ["lingering"],
+      alters: ["extended"],
+      mutuallyExclusive: true,
+      nonExclusiveTargets: ["extended"],
+    });
+    expect(
+      findArchetypeConflict([
+        mixed,
+        feature("b", "protean", { replaces: ["extended"] }),
+      ]),
+    ).toBeNull();
+    expect(
+      findArchetypeConflict([
+        mixed,
+        feature("c", "other", { replaces: ["lingering"] }),
+      ]),
+    ).toMatchObject({ kind: "replace", target: "lingering" });
+  });
+
+  it("allows two archetypes replacing disjoint bound levels of one base feature", () => {
+    const baseNames = new Map([["inventions", "Inventions"]]);
+    const a = feature("moldable", "innovator", {
+      level: 1,
+      replaces: ["inventions"],
+      html: "<p>This replaces the invention gained at 1st level.</p>",
+    });
+    const b = feature("experiment", "mythbreaker", {
+      level: 3,
+      replaces: ["inventions"],
+      html: "<p>This replaces the invention gained at 3rd level.</p>",
+    });
+    const overlap = feature("clash", "other", {
+      level: 1,
+      replaces: ["inventions"],
+      html: "<p>This replaces the invention gained at 1st level.</p>",
+    });
+    expect(findArchetypeConflict([a, b], baseNames)).toBeNull();
+    expect(
+      isArchetypeCompatible("mythbreaker", ["innovator"], [a, b], baseNames),
+    ).toBe(true);
+    expect(findArchetypeConflict([a, overlap], baseNames)).toMatchObject({
+      kind: "replace",
+      target: "inventions",
+    });
   });
 
   it("checks a candidate against the selected archetypes only", () => {
@@ -180,6 +232,17 @@ describe("pickReplacers", () => {
     expect(ids(2)).toEqual(["second"]);
     expect(ids(4)).toEqual(["third"]);
     expect(ids(1)).toEqual(["second"]);
+  });
+
+  it("uses the latest array level at or before the target level", () => {
+    const multi = [
+      feature("scaling", "one", { level: [1, 7] }),
+      feature("mid", "one", { level: 3 }),
+    ];
+    expect(pickReplacers(multi, 8).map((f) => f.featureId)).toEqual([
+      "scaling",
+    ]);
+    expect(pickReplacers(multi, 4).map((f) => f.featureId)).toEqual(["mid"]);
   });
 });
 
@@ -364,6 +427,26 @@ describe("boundLevels", () => {
       [4],
     ],
     ["Dragon Bond (Su)", "This ability replaces dragon bond.", []],
+    [
+      "Combat Feat",
+      "This replaces the bonus feat normally gained at 2nd level.",
+      [2],
+    ],
+    [
+      "Magic Talents",
+      "This replaces the talent gained at first level and the mystic combat gained at 2nd level.",
+      [1],
+    ],
+    [
+      "Magic Talents",
+      "This replaces the bonus talent gained at 1st level.",
+      [1],
+    ],
+    [
+      "Reaper Cult",
+      "This ability replaces the cult ability gained at 1st level.",
+      [1],
+    ],
   ])("reads the levels of %s", (baseName, rules, levels) => {
     expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);
   });

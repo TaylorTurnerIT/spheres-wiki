@@ -12,7 +12,11 @@ import {
   type SwapFeature,
   type SwapPlan,
 } from "@/lib/archetypeSwap";
-import { applyTableSwap, tableLevels } from "@/lib/archetypeSwapTable";
+import {
+  applyBabOverride,
+  applyTableSwap,
+  tableLevels,
+} from "@/lib/archetypeSwapTable";
 import { levelLabel, ordinal } from "@/lib/levelLabel";
 
 export interface RenderedSwapFeature extends SwapFeature {
@@ -47,16 +51,27 @@ function featureLink(feature: SwapFeature): HTMLAnchorElement {
   return link;
 }
 
+function escapeSelectorId(id: string): string {
+  if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
+    return CSS.escape(id);
+  }
+  return id.replace(/([ #;?%&,.+*~':"!^$[\]()=>|/@])/g, "\\$1");
+}
+
 // ── Snapshot ────────────────────────────────────────────────────────────────
 
 function restorer(node: HTMLElement): () => void {
-  const { className, id } = node;
+  const { className, id, hidden } = node;
+  const level = node.getAttribute("data-level");
   const html = node.innerHTML;
   const display = node.style.display;
   return () => {
     node.innerHTML = html;
     if (node.className !== className) node.className = className;
     if (node.id !== id) node.id = id;
+    if (level === null) node.removeAttribute("data-level");
+    else node.setAttribute("data-level", level);
+    node.hidden = hidden;
     node.style.display = display;
   };
 }
@@ -142,12 +157,21 @@ function takeSlot(
 ): void {
   card.id = feature.featureId;
   card.className = "class-feature class-feature--archetype";
-  for (const own of queryAll(card, ":scope > .entry-description")) {
+  card.dataset.level = JSON.stringify(feature.level);
+  for (const own of queryAll(card, ":scope > :not(.class-feature-heading)")) {
     own.remove();
   }
   const heading = card.querySelector<HTMLElement>(".class-feature-heading");
   if (!heading) return;
   setHeading(heading, feature);
+  heading.querySelector(".talent-source")?.remove();
+  heading.append(
+    element(
+      "span",
+      "badge badge--archetype",
+      names.archetype(feature.archetypeId),
+    ),
+  );
   heading.after(...cardBody(feature, names));
 }
 
@@ -226,6 +250,7 @@ function alterationBody(
  * base rules below are altered; the label on the block marks the new text.
  */
 function addAlteration(
+  root: ParentNode,
   host: HTMLElement,
   alteration: SwapAlteration<RenderedSwapFeature>,
   names: SwapNames,
@@ -237,7 +262,7 @@ function addAlteration(
   const link = featureLink(feature);
   // A feature that only alters has no card, so its block takes the anchor.
   if (!alteration.reference) {
-    block.id = document.getElementById(feature.featureId)
+    block.id = root.querySelector(`#${escapeSelectorId(feature.featureId)}`)
       ? `${feature.featureId}--${targetId}`
       : feature.featureId;
     link.href = `#${block.id}`;
@@ -272,8 +297,10 @@ function applyCards(root: ParentNode, plan: Plan, names: SwapNames): void {
     if (card) card.style.display = "none";
   }
   for (const alteration of plan.alterations) {
-    const host = root.querySelector<HTMLElement>(`#${alteration.hostId}`);
-    if (host) addAlteration(host, alteration, names);
+    const host = root.querySelector<HTMLElement>(
+      `#${escapeSelectorId(alteration.hostId)}`,
+    );
+    if (host) addAlteration(root, host, alteration, names);
   }
 }
 
@@ -296,6 +323,7 @@ function railOutline(list: HTMLElement): Outline {
       ),
     retarget: (item, feature, title) => {
       item.dataset.tocSection = feature.featureId;
+      item.querySelector(".toc-sub-list")?.remove();
       item
         .querySelector(".toc-cat-link")
         ?.setAttribute("href", `#${feature.featureId}`);
@@ -318,9 +346,11 @@ function railOutline(list: HTMLElement): Outline {
 function mobileOutline(body: HTMLElement): Outline {
   return {
     item: (id) =>
-      body.querySelector(`.sphere-mobile-toc-link[href="#${id}"]`)
-        ?.parentElement ?? null,
+      body.querySelector(
+        `.sphere-mobile-toc-link[href="#${escapeSelectorId(id)}"]`,
+      )?.parentElement ?? null,
     retarget: (item, feature) => {
+      item.querySelector(".sphere-mobile-toc-sub")?.remove();
       const link = item.querySelector(".sphere-mobile-toc-link");
       link?.setAttribute("href", `#${feature.featureId}`);
       if (link) link.textContent = feature.name;
@@ -403,25 +433,35 @@ function isClassSkillsDelta(value: string): boolean {
   );
 }
 
+function formatOverrideValue(key: string, value: string): string {
+  if (key === "hitDie") return value.replace(/^d/i, "");
+  return value;
+}
+
 function applyClassOverrides(
   root: ParentNode,
   features: readonly RenderedSwapFeature[],
   names: SwapNames,
 ): void {
   for (const feature of features) {
+    const archetype = names.archetype(feature.archetypeId);
     for (const [key, value] of Object.entries(feature.classOverrides)) {
-      const target = root.querySelector(`#class-val-${key}`);
+      if (key === "babProgression") {
+        applyBabOverride(root, value, archetype);
+        continue;
+      }
+      const target = root.querySelector(`#class-val-${escapeSelectorId(key)}`);
       if (!target) continue;
       if (key === "classSkills" && isClassSkillsDelta(value)) {
         const note = element("span", "class-override-note");
-        note.title = `Modified by ${names.archetype(feature.archetypeId)}`;
+        note.title = `Modified by ${archetype}`;
         note.textContent = value;
         target.append(note);
         continue;
       }
       const text = element("span", "override-text");
-      text.title = `Overridden by ${names.archetype(feature.archetypeId)}`;
-      text.innerHTML = value;
+      text.title = `Overridden by ${archetype}`;
+      text.textContent = formatOverrideValue(key, value);
       target.replaceChildren(text);
     }
   }
@@ -465,7 +505,7 @@ export function applyArchetypeSwap(
 
   applyClassOverrides(root, features, names);
   applyCards(root, plan, names);
-  applyTableSwap(root, plan, names, baseNames, features);
+  applyTableSwap(root, plan, names, baseNames);
   for (const outline of outlines) {
     applyOutline(root, outline, plan, names, [...baseNames.keys()]);
   }

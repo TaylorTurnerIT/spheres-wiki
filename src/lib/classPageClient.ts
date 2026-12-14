@@ -8,6 +8,7 @@
  * - AbortController teardown on Astro View Transition swap (SPEC V25/V77)
  */
 import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
+import { applyDomPreferenceFilters } from "@/lib/preferencesDomClient";
 
 /** ArchetypeSwapper fires this after it rebuilds the class feature cards. */
 export const CLASS_FEATURES_RESET_EVENT = "spheres:class-features-reset";
@@ -129,7 +130,10 @@ export function initializeClassPage(): void {
   document.addEventListener("input", handleInput, { signal });
   document.addEventListener(
     CLASS_FEATURES_RESET_EVENT,
-    () => bindTraitCatalogs(signal),
+    () => {
+      bindTraitCatalogs(signal);
+      applyDomPreferenceFilters(undefined, { notify: false });
+    },
     { signal },
   );
   window.addEventListener("hashchange", revealCurrentHash, { signal });

@@ -35,7 +35,7 @@ function tocEntry(id: string, name: string): string {
 function renderPage(): void {
   const pageOrder = [BASE[0], BASE[2], BASE[1]];
   document.body.innerHTML = `
-    <span id="class-val-hit-die">d10</span>
+    <span id="class-val-hitDie">10</span>
     <nav class="sphere-mobile-toc-body">${pageOrder
       .map(
         (f) =>
@@ -43,12 +43,12 @@ function renderPage(): void {
       )
       .join("")}</nav>
     <table class="class-progression-table">
-      <thead><tr><th>Level</th><th>Special</th></tr></thead>
+      <thead><tr><th>Level</th><th>Base Attack Bonus</th><th>Special</th></tr></thead>
       <tbody>
-        <tr><td>1st</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
-        <tr><td>2nd</td><td>${link("trick", "Trick")}</td></tr>
-        <tr><td>3rd</td><td>${link("training", "Training")}</td></tr>
-        <tr><td>4th</td><td>Bond +2 (acid, cold), trick</td></tr>
+        <tr><td>1st</td><td>+1</td><td>${link("bond-su", "Bond (Su)")}</td></tr>
+        <tr><td>2nd</td><td>+2</td><td>${link("trick", "Trick")}</td></tr>
+        <tr><td>3rd</td><td>+3</td><td>${link("training", "Training")}</td></tr>
+        <tr><td>4th</td><td>+4</td><td>Bond +2 (acid, cold), trick</td></tr>
       </tbody>
     </table>
     <main>${pageOrder.map(card).join("")}</main>
@@ -81,7 +81,7 @@ const archetypeName = () => "Arc";
 /** Replace the last two Special cells with plain text. */
 function renderSpecial(third: string, fourth: string): void {
   const cells = document.querySelectorAll(
-    ".class-progression-table td:nth-child(2)",
+    ".class-progression-table td:nth-child(3)",
   );
   cells[2].textContent = third;
   cells[3].textContent = fourth;
@@ -99,7 +99,7 @@ const visibleCards = () =>
   Array.from(document.querySelectorAll<HTMLElement>(".class-feature"))
     .filter((node) => node.style.display !== "none")
     .map((node) => node.id);
-const special = () => texts(".class-progression-table td:nth-child(2)");
+const special = () => texts(".class-progression-table td:nth-child(3)");
 
 beforeEach(renderPage);
 
@@ -293,7 +293,7 @@ describe("applyArchetypeSwap", () => {
       [
         feature("merge", "Merge", {
           replaces: ["bond-su", "trick"],
-          classOverrides: { "hit-die": "d8" },
+          classOverrides: { hitDie: "d8", babProgression: "half" },
         }),
       ],
       archetypeName,
@@ -303,7 +303,43 @@ describe("applyArchetypeSwap", () => {
     expect(special()).toEqual(["Merge", "Merge", "Training", "Merge"]);
     expect(hrefs(".toc-list a")).toEqual(["#merge", "#training"]);
     expect(hrefs(".sphere-mobile-toc-body a")).toEqual(["#merge", "#training"]);
-    expect(texts("#class-val-hit-die")).toEqual(["d8"]);
+    expect(texts("#class-val-hitDie")).toEqual(["8"]);
+    expect(texts(".class-progression-table td:nth-child(2)")).toEqual([
+      "+0",
+      "+1",
+      "+1",
+      "+2",
+    ]);
+  });
+
+  it("removes base trait catalogs, base source labels, and TOC sub-links when replacing a slot", () => {
+    const bondCard = document.getElementById("bond-su");
+    bondCard?.insertAdjacentHTML(
+      "beforeend",
+      `<button class="trait-catalog-toggle">Traits</button><div class="trait-catalog-wrapper">Trait list</div>`,
+    );
+    document
+      .querySelector('.toc-category[data-toc-section="bond-su"]')
+      ?.insertAdjacentHTML(
+        "beforeend",
+        `<ul class="toc-sub-list"><li><a href="#t1">Trait 1</a></li></ul>`,
+      );
+
+    applyArchetypeSwap(
+      document,
+      [feature("swap", "Swap", { level: 5, replaces: ["bond-su"] })],
+      archetypeName,
+    );
+
+    const swapped = document.getElementById("swap");
+    expect(swapped?.querySelector(".trait-catalog-toggle")).toBeNull();
+    expect(swapped?.querySelector(".trait-catalog-wrapper")).toBeNull();
+    expect(swapped?.querySelector(".talent-source")).toBeNull();
+    expect(swapped?.querySelector(".badge--archetype")?.textContent).toBe(
+      "Arc",
+    );
+    expect(swapped?.dataset.level).toBe("5");
+    expect(document.querySelector(".toc-sub-list")).toBeNull();
   });
 
   it("recomputes Base Attack Bonus cells when an active feature overrides babProgression", () => {
@@ -423,5 +459,14 @@ describe("plain table cells", () => {
       "channel-energy",
     );
     expect(matchBaseFeature("Channeling", names)).toBeUndefined();
+  });
+
+  it("matches plural base feature names against singular table entries", () => {
+    const pluralNames = new Map([
+      ["bonus-feats", "Bonus Feats"],
+      ["wraith-haunts", "Wraith Haunts"],
+    ]);
+    expect(matchBaseFeature("Bonus feat", pluralNames)).toBe("bonus-feats");
+    expect(matchBaseFeature("Wraith haunt", pluralNames)).toBe("wraith-haunts");
   });
 });

@@ -11,7 +11,25 @@ export interface SwapFeature {
   replaces: string[];
   alters: string[];
   mutuallyExclusive: boolean;
+  nonExclusiveTargets?: string[];
   classOverrides: Record<string, string>;
+  /** Optional rendered rules HTML used for level-bound conflict checks */
+  html?: string;
+}
+
+const CLASS_OVERRIDE_LABELS: Record<string, string> = {
+  alignment: "alignment",
+  hitDie: "hit die",
+  startingWealth: "starting wealth",
+  classSkills: "class skills",
+  skillRanks: "skill ranks",
+  babProgression: "base attack bonus",
+  savingThrows: "saving throws",
+};
+
+/** Human-readable label for a `classOverrides` property key. */
+export function classOverrideLabel(key: string): string {
+  return CLASS_OVERRIDE_LABELS[key] ?? key;
 }
 
 export type ConflictKind = "replace" | "replace-alter" | "alter" | "override";
@@ -80,15 +98,37 @@ function claimsOf(feature: SwapFeature): Claim[] {
   ];
 }
 
-/** Only different archetypes conflict; the features of one stack. */
-function isExclusivePair(a: SwapFeature, b: SwapFeature): boolean {
-  if (a.archetypeId === b.archetypeId) return false;
-  return a.mutuallyExclusive || b.mutuallyExclusive;
+function isExclusiveClaim(claim: Claim): boolean {
+  const { nonExclusiveTargets, mutuallyExclusive } = claim.feature;
+  if (nonExclusiveTargets && nonExclusiveTargets.length > 0) {
+    return !nonExclusiveTargets.includes(claim.target);
+  }
+  return mutuallyExclusive;
+}
+
+/** Only different archetypes conflict, and only when both claims are exclusive. */
+function isExclusivePair(a: Claim, b: Claim): boolean {
+  if (a.feature.archetypeId === b.feature.archetypeId) return false;
+  return isExclusiveClaim(a) && isExclusiveClaim(b);
 }
 
 function sameTarget(a: Claim, b: Claim): boolean {
   if (a.target !== b.target) return false;
   return (a.touch === "override") === (b.touch === "override");
+}
+
+function disjointBoundReplace(
+  a: Claim,
+  b: Claim,
+  baseNames?: ReadonlyMap<string, string>,
+): boolean {
+  if (a.touch !== "replace" || b.touch !== "replace") return false;
+  const baseName = baseNames?.get(a.target);
+  if (!baseName || !a.feature.html || !b.feature.html) return false;
+  const levelsA = boundLevels(a.feature.html, baseName);
+  const levelsB = boundLevels(b.feature.html, baseName);
+  if (levelsA.length === 0 || levelsB.length === 0) return false;
+  return !levelsA.some((level) => levelsB.includes(level));
 }
 
 function conflictKind(a: Touch, b: Touch): ConflictKind {
@@ -109,12 +149,14 @@ function toConflict(a: Claim, b: Claim): ArchetypeConflict {
 function conflictsBetween(
   left: readonly SwapFeature[],
   right: readonly SwapFeature[],
+  baseNames?: ReadonlyMap<string, string>,
 ): ArchetypeConflict[] {
   const theirs = right.flatMap(claimsOf);
   return left.flatMap(claimsOf).flatMap((mine) =>
     theirs
       .filter((other) => sameTarget(mine, other))
-      .filter((other) => isExclusivePair(mine.feature, other.feature))
+      .filter((other) => isExclusivePair(mine, other))
+      .filter((other) => !disjointBoundReplace(mine, other, baseNames))
       .map((other) => toConflict(mine, other)),
   );
 }
@@ -122,8 +164,9 @@ function conflictsBetween(
 /** The most severe conflict among the features of the selected archetypes. */
 export function findArchetypeConflict(
   features: readonly SwapFeature[],
+  baseNames?: ReadonlyMap<string, string>,
 ): ArchetypeConflict | null {
-  const [conflict] = conflictsBetween(features, features).sort(
+  const [conflict] = conflictsBetween(features, features, baseNames).sort(
     (a, b) => CONFLICT_ORDER.indexOf(a.kind) - CONFLICT_ORDER.indexOf(b.kind),
   );
   return conflict ?? null;
@@ -140,7 +183,7 @@ export function describeConflict(
   const second = archetypeName(conflict.second);
   const subject =
     kind === "override"
-      ? `class property (${target})`
+      ? `class property (${classOverrideLabel(target)})`
       : `feature (${baseName(target)})`;
   return kind === "replace-alter"
     ? `Archetype ${first} replaces and ${second} alters the same ${subject}.`
@@ -152,10 +195,11 @@ export function isArchetypeCompatible(
   candidateId: string,
   selectedIds: readonly string[],
   features: readonly SwapFeature[],
+  baseNames?: ReadonlyMap<string, string>,
 ): boolean {
   const mine = features.filter((f) => f.archetypeId === candidateId);
   const theirs = features.filter((f) => selectedIds.includes(f.archetypeId));
-  return conflictsBetween(mine, theirs).length === 0;
+  return conflictsBetween(mine, theirs, baseNames).length === 0;
 }
 
 export function minLevel(level: number | number[]): number {
@@ -164,6 +208,12 @@ export function minLevel(level: number | number[]): number {
 
 function hasLevel(level: number | number[], wanted: number): boolean {
   return Array.isArray(level) ? level.includes(wanted) : level === wanted;
+}
+
+function nearestLevelFor(level: number | number[], wanted: number): number {
+  const levels = Array.isArray(level) ? level : [level];
+  const earlier = levels.filter((value) => value <= wanted);
+  return earlier.length > 0 ? Math.max(...earlier) : Math.min(...levels);
 }
 
 /**
@@ -176,11 +226,18 @@ export function pickReplacers<F extends SwapFeature>(
 ): F[] {
   const exact = replacers.filter((f) => hasLevel(f.level, level));
   if (exact.length > 0) return exact;
-  const levels = replacers.map((f) => minLevel(f.level));
-  const earlier = levels.filter((value) => value <= level);
-  const nearest =
-    earlier.length > 0 ? Math.max(...earlier) : Math.min(...levels);
-  return replacers.filter((f) => minLevel(f.level) === nearest);
+  const anchored = replacers.map((f) => ({
+    feature: f,
+    rank: nearestLevelFor(f.level, level),
+  }));
+  const earlier = anchored.filter((item) => item.rank <= level);
+  const target =
+    earlier.length > 0
+      ? Math.max(...earlier.map((item) => item.rank))
+      : Math.min(...anchored.map((item) => item.rank));
+  return anchored
+    .filter((item) => item.rank === target)
+    .map((item) => item.feature);
 }
 
 function groupByBase<F extends SwapFeature>(
@@ -206,8 +263,39 @@ function needsCard(
   return !feature.alters.some((id) => baseIds.has(id));
 }
 
-const ORDINALS = String.raw`\d+(?:st|nd|rd|th)(?:(?:,? (?:and|or)|,) \d+(?:st|nd|rd|th))*`;
+const WORD_ORDINALS: Record<string, number> = {
+  first: 1,
+  second: 2,
+  third: 3,
+  fourth: 4,
+  fifth: 5,
+  sixth: 6,
+  seventh: 7,
+  eighth: 8,
+  ninth: 9,
+  tenth: 10,
+  eleventh: 11,
+  twelfth: 12,
+  thirteenth: 13,
+  fourteenth: 14,
+  fifteenth: 15,
+  sixteenth: 16,
+  seventeenth: 17,
+  eighteenth: 18,
+  nineteenth: 19,
+  twentieth: 20,
+};
+
+const WORD_ORDINAL_PATTERN = Object.keys(WORD_ORDINALS).join("|");
+const SINGLE_ORDINAL = String.raw`(?:\d+(?:st|nd|rd|th)|${WORD_ORDINAL_PATTERN})`;
+const ORDINALS = `${SINGLE_ORDINAL}(?:(?:,? (?:and|or)|,) ${SINGLE_ORDINAL})*`;
 const CARDINALS = String.raw`\d+(?:(?:,? (?:and|or)|,) \d+)*`;
+
+const SHORT_BASE_ALIASES: Record<string, readonly string[]> = {
+  "combat feat": ["bonus feat", "bonus combat feat"],
+  "magic talent": ["bonus talent", "talent"],
+  "reaper cult": ["cult"],
+};
 
 const plainText = (text: string) =>
   text
@@ -215,28 +303,44 @@ const plainText = (text: string) =>
     .replaceAll("’", "'")
     .replace(/\s+/g, " ");
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function targetNamePattern(baseName: string): string {
+  const stripped = plainText(baseName)
+    .replace(/ ?\((?:ex|su|sp)\)$/i, "")
+    .replace(/s$/i, "");
+  const aliases = SHORT_BASE_ALIASES[stripped.toLowerCase()] ?? [];
+  const variants = [stripped, ...aliases].map(escapeRegex);
+  return variants.length > 1 ? `(?:${variants.join("|")})` : variants[0];
+}
+
+function extractLevelNumbers(segment: string): number[] {
+  const pattern = new RegExp(`\\d+|\\b(?:${WORD_ORDINAL_PATTERN})\\b`, "gi");
+  return (segment.match(pattern) ?? [])
+    .map((token) => WORD_ORDINALS[token.toLowerCase()] ?? Number(token))
+    .filter((value) => Number.isFinite(value));
+}
+
 /**
  * The levels of `baseName` that a feature's rules say it replaces, such as
- * "replaces the bonus feat gained at 8th level" or "at level 4". Empty means
- * the whole feature.
+ * "replaces the bonus feat gained at 8th level", "at first level", or
+ * "at level 4". Empty means the whole feature.
  */
 export function boundLevels(html: string, baseName: string): number[] {
-  const name = plainText(baseName)
-    .replace(/ ?\((?:ex|su|sp)\)$/i, "")
-    .replace(/s$/i, "")
-    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const name = targetNamePattern(baseName);
   const atTarget = `\\breplaces\\b[^.;]*?\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at`;
   const patterns = [
     `${atTarget} (${ORDINALS}) levels?`,
     `${atTarget} levels (${CARDINALS})\\b`,
     `${atTarget} level (\\d+)\\b`,
-    `\\breplaces\\b[^.;]*?\\b(\\d+(?:st|nd|rd|th))[- ]level ${name}`,
+    `\\breplaces\\b[^.;]*?\\b(${SINGLE_ORDINAL})[- ]level ${name}`,
   ];
   const text = plainText(html);
   return patterns
     .flatMap((pattern) => Array.from(text.matchAll(new RegExp(pattern, "gi"))))
-    .flatMap((match) => match[1].match(/\d+/g) ?? [])
-    .map(Number);
+    .flatMap((match) => extractLevelNumbers(match[1]));
 }
 
 /**

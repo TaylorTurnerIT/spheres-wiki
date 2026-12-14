@@ -272,6 +272,7 @@ export const entrySchema = z.discriminatedUnion("type", [
     replaces: z.array(z.string()).optional(),
     alters: z.array(z.string()).optional(),
     mutuallyExclusive: z.boolean().default(true),
+    nonExclusiveTargets: z.array(z.string()).optional(),
     classOverrides: z.record(z.string(), z.string()).optional(),
     isAlternateClassFeature: z.boolean().optional(),
   }),

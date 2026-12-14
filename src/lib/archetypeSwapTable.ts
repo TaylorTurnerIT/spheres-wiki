@@ -42,6 +42,15 @@ function startsWithName(text: string, name: string): boolean {
   return !/^[a-z]/.test(text.slice(name.length));
 }
 
+function matchedNameLength(text: string, name: string): number | null {
+  if (startsWithName(text, name)) return name.length;
+  const singular = name.endsWith("s") ? name.slice(0, -1) : null;
+  if (singular && startsWithName(text, singular)) return singular.length;
+  const plural = `${name}s`;
+  if (startsWithName(text, plural)) return plural.length;
+  return null;
+}
+
 /** The base feature that a plain cell entry names; the longest name wins. */
 export function matchBaseFeature(
   text: string,
@@ -51,8 +60,9 @@ export function matchBaseFeature(
   let match: { id: string; length: number } | undefined;
   for (const [id, baseName] of baseNames) {
     const name = baseName.replace(ABILITY_TYPE_RE, "").toLowerCase();
-    if (!startsWithName(entry, name)) continue;
-    if (name.length > (match?.length ?? 0)) match = { id, length: name.length };
+    const length = matchedNameLength(entry, name);
+    if (length === null) continue;
+    if (length > (match?.length ?? 0)) match = { id, length };
   }
   return match?.id;
 }
@@ -180,20 +190,49 @@ function swapCell<F extends RulesFeature>(
   );
 }
 
-/** The Special cell of each level; row N of the table body is level N. */
-function specialCells(root: ParentNode): { level: number; cell: Element }[] {
+function tableColumnCells(
+  root: ParentNode,
+  headerPattern: RegExp,
+): { level: number; cell: Element }[] {
   const table = root.querySelector(".class-progression-table");
   if (!table) return [];
   const headers = Array.from(table.querySelectorAll("thead th"));
   const column = headers.findIndex((th) =>
-    /special/i.test(th.textContent ?? ""),
+    headerPattern.test(th.textContent ?? ""),
   );
+  if (column < 0) return [];
   return Array.from(table.querySelectorAll("tbody tr")).flatMap(
     (row, index) => {
       const cell = row.children[column];
       return cell ? [{ level: index + 1, cell }] : [];
     },
   );
+}
+
+/** The Special cell of each level; row N of the table body is level N. */
+function specialCells(root: ParentNode): { level: number; cell: Element }[] {
+  return tableColumnCells(root, /special/i);
+}
+
+const VALID_BAB_PROGRESSIONS = new Set(["full", "3/4", "half"]);
+
+/** Rewrite the Base Attack Bonus column when an archetype overrides BAB progression. */
+export function applyBabOverride(
+  root: ParentNode,
+  progression: string,
+  archetypeName: string,
+): void {
+  if (!VALID_BAB_PROGRESSIONS.has(progression)) return;
+  for (const { level, cell } of tableColumnCells(
+    root,
+    /^(?:base attack bonus|bab)$/i,
+  )) {
+    const text = document.createElement("span");
+    text.className = "override-text";
+    text.title = `Overridden by ${archetypeName}`;
+    text.textContent = formatBAB(computeBAB(level, progression));
+    cell.replaceChildren(text);
+  }
 }
 
 /** The levels at which the table lists each base feature. */
@@ -210,47 +249,14 @@ export function tableLevels(
   return levels;
 }
 
-function applyBabOverride(
-  root: ParentNode,
-  features: readonly SwapFeature[],
-  names: CellNames,
-): void {
-  const babFeature = features.find((f) =>
-    Boolean(f.classOverrides?.babProgression),
-  );
-  const progression = babFeature?.classOverrides?.babProgression;
-  if (!babFeature || !progression) return;
-
-  const table = root.querySelector(".class-progression-table");
-  if (!table) return;
-  const headers = Array.from(table.querySelectorAll("thead th"));
-  const babColumn = headers.findIndex((th) =>
-    /^(?:base attack bonus|bab)$/i.test((th.textContent ?? "").trim()),
-  );
-  if (babColumn < 0) return;
-
-  const title = `Overridden by ${names.archetype(babFeature.archetypeId)}`;
-  Array.from(table.querySelectorAll("tbody tr")).forEach((row, index) => {
-    const cell = row.children[babColumn];
-    if (!cell) return;
-    const span = document.createElement("span");
-    span.className = "override-text";
-    span.title = title;
-    span.textContent = formatBAB(computeBAB(index + 1, progression));
-    cell.replaceChildren(span);
-  });
-}
-
-/** Rewrite the Special column and any active BAB progression override. */
+/** Rewrite the Special column. */
 export function applyTableSwap<F extends RulesFeature>(
   root: ParentNode,
   plan: SwapPlan<F>,
   names: CellNames,
   baseNames: ReadonlyMap<string, string>,
-  features: readonly SwapFeature[] = [],
 ): void {
   for (const { level, cell } of specialCells(root)) {
     swapCell(cell, level, plan, names, baseNames);
   }
-  applyBabOverride(root, features, names);
 }

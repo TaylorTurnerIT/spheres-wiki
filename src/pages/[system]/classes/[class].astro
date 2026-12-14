@@ -139,6 +139,17 @@ export async function getStaticPaths() {
 
       const featureNameById = new Map(featureEntries.map(f => [f.id, f.name]));
 
+      const formatTargetList = (ids: string[] | undefined) =>
+        (ids ?? []).map(id => featureNameById.get(id) || id.replace(/-/g, ' ')).join(', ');
+
+      const formatAcfDesc = (af: ArchetypeFeatureEntry) =>
+        [
+          formatTargetList(af.replaces) && `Replaces: ${formatTargetList(af.replaces)}`,
+          formatTargetList(af.alters) && `Alters: ${formatTargetList(af.alters)}`,
+        ]
+          .filter(Boolean)
+          .join('; ');
+
       const acfArchetypes = acfFeatures.map(af => ({
         id: af.id,
         name: `Alternate Class Feature: ${af.name}`,
@@ -148,7 +159,8 @@ export async function getStaticPaths() {
         ...(af.edition ? { edition: af.edition } : {}),
         tags: [],
         type: "archetype" as const,
-        _acfReplacesDesc: (af.replaces || []).map(id => featureNameById.get(id) || id.replace(/-/g, ' ')).join(', '),
+        _acfDesc: formatAcfDesc(af),
+        _acfBody: allCollEntries.get(contentEntryKey('archetype-feature', af.system, af.id))?.body ?? '',
       }));
 
       const allArchetypes = [...classArchetypes, ...acfArchetypes];
@@ -244,7 +256,7 @@ const {
 const sysConfig = resolveSystem(system!)!;
 const searchFilter = getSystemSearchFilter(system!);
 
-const ClassContent = classCollEntry ? (await render(classCollEntry)).Content : null;
+const ClassContent = await renderEntryContent(classCollEntry);
 
 function sourceTitle(sb: string): string | null {
   return bookMetaMap.get(sb)?.title ?? null;
@@ -255,8 +267,13 @@ type RenderedFeature = { feature: ClassFeatureEntry; Content: any; traits: Rende
 
 async function renderEntryContent(collEntry: any): Promise<any> {
   if (!collEntry) return null;
-  const cleanBody = stripBodySource(collEntry.body || '');
-  return (await render({ ...collEntry, body: cleanBody })).Content;
+  const rawBody = collEntry.body || '';
+  const cleanBody = stripBodySource(rawBody);
+  const target =
+    cleanBody !== rawBody
+      ? { ...collEntry, body: cleanBody, rendered: undefined }
+      : collEntry;
+  return (await render(target)).Content;
 }
 
 async function renderClassTrait(trait: ClassTraitEntry): Promise<RenderedTrait> {
@@ -370,11 +387,22 @@ const outlineItems = [
 ];
 
 function cleanArchetypeDescription(rawText: string): string {
-  return rawText.trim().split('\n')[0].replace(/<[^>]+>/g, '').substring(0, 150) + (rawText.length > 150 ? '...' : '');
+  const firstParagraph = rawText
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.length > 0 && !/^#{1,6}\s/.test(line) && !/^\|/.test(line)) ?? '';
+  const cleaned = firstParagraph
+    .replace(/<[^>]+>/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`~]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+  return cleaned.length > 150 ? `${cleaned.slice(0, 150)}...` : cleaned;
 }
 
-function getArchetypeDescription(replaces: string | undefined, rawText: string, fallback: string): string {
-  if (replaces) return `Replaces: ${replaces}`;
+function getArchetypeDescription(acfDesc: string | undefined, rawText: string, fallback: string): string {
+  if (acfDesc) return acfDesc;
   return cleanArchetypeDescription(rawText) || fallback;
 }
 
@@ -389,10 +417,19 @@ const classEdition = resolveEffectivePowerEdition(
   cls.system,
 );
 
+function optionDescription(arc: ArchetypeEntry, collEntry: any): string {
+  const { _acfDesc: acfDesc, _acfBody: acfBody } = arc as ArchetypeEntry & {
+    _acfDesc?: string;
+    _acfBody?: string;
+  };
+  if (acfBody !== undefined) {
+    return getArchetypeDescription(acfDesc, acfBody, 'Alternate Class Feature');
+  }
+  return getArchetypeDescription(acfDesc, collEntry?.body ?? '', arc.name);
+}
+
 function buildArchetypeOption(arc: ArchetypeEntry) {
   const collEntry = archetypeCollEntries.get(arc.id);
-  const rawText = collEntry?.body || '';
-  const acfReplacesDesc = (arc as any)._acfReplacesDesc as string | undefined;
   const provenance = compactProvenance(
     classifyChildCardProvenance(
       bookMetaMap.get(arc.sourceBook),
@@ -402,12 +439,11 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
       superseded.archetypes.has(supersededEntryKey(arc)),
     ),
   );
-  const prefSystem = provenance ? arc.system : undefined;
   return {
     id: arc.id,
     name: arc.name,
-    desc: getArchetypeDescription(acfReplacesDesc, rawText, arc.name),
-    prefSystem,
+    desc: optionDescription(arc, collEntry),
+    prefSystem: provenance ? arc.system : undefined,
     provenance,
   };
 }
@@ -540,7 +576,7 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
     flex-wrap: wrap;
   }
 
-  .class-header-row .page-title {
+  .class-header-row :global(.page-title) {
     margin-bottom: 0;
     flex-shrink: 0;
   }

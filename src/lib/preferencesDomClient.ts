@@ -128,6 +128,7 @@ function needsPreferencePass(prefs: ContentPreferences): boolean {
  */
 export function applyDomPreferenceFilters(
   prefs: ContentPreferences = readPreferences(),
+  options: { notify?: boolean } = {},
 ): number {
   if (!needsPreferencePass(prefs)) return 0;
 
@@ -154,6 +155,8 @@ export function applyDomPreferenceFilters(
 
   syncCollapsibleSections();
   syncTocCategoriesAndGroups();
-  document.dispatchEvent(new CustomEvent("spheres:preferences-applied"));
+  if (options.notify !== false) {
+    document.dispatchEvent(new CustomEvent("spheres:preferences-applied"));
+  }
   return hiddenCount;
 }
