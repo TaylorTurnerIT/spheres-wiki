@@ -27,7 +27,11 @@ export interface BrowseRow {
   key: string;
   id: string;
   name: string;
+  /** Optional tag id when column 1 renders as a TagBadge instead of plain link text. */
+  nameTagId?: string;
   system: string;
+  /** Multi-system entries (e.g. `/tags/`): overrides single `system` badge + filter data. */
+  systems?: string[];
   /** CSS namespace key (power|might|guile|champ) for `--clr-ns` coloring. */
   cssKey: string;
   category: string;
@@ -45,6 +49,8 @@ export interface BrowseRow {
   /** Optional portal tooltip attached to the third-column detail text. */
   detailTooltip?: BrowseDetailTooltip;
   summary: string;
+  /** Optional trusted HTML summary (rendered via `set:html`, falls back to `summary`). */
+  summaryHtml?: string;
   href: string;
   /** Sort key for price ordering; absent when the price is not a number. */
   priceValue?: number;
@@ -84,6 +90,7 @@ export function browseSearchText(
     | "sphereLabel"
     | "sourceBookTitle"
     | "system"
+    | "systems"
     | "categoryLabel"
     | "summary"
     | "metaBadges"
@@ -91,11 +98,14 @@ export function browseSearchText(
   >,
   tagMap: Map<string, TagEntry>,
 ): string {
+  const systemText = row.systems?.length
+    ? row.systems.map((s) => SYSTEMS[s]?.label ?? s).join(" ")
+    : (SYSTEMS[row.system]?.label ?? row.system);
   const parts = [
     row.tags.map((t) => tagMap.get(t)?.label ?? t).join(" "),
     row.sphereLabel ?? "",
     row.sourceBookTitle,
-    SYSTEMS[row.system]?.label ?? row.system,
+    systemText,
     row.categoryLabel,
     row.summary,
   ];
@@ -106,9 +116,16 @@ export function browseSearchText(
 
 /** Distinct system options in `SYSTEMS` registry order. */
 export function browseSystemOptions(
-  rows: ReadonlyArray<{ system: string }>,
+  rows: ReadonlyArray<{ system: string; systems?: string[] }>,
 ): BrowseOption[] {
-  const present = new Set(rows.map((r) => r.system));
+  const present = new Set<string>();
+  for (const r of rows) {
+    if (r.systems) {
+      for (const s of r.systems) present.add(s);
+    } else if (r.system) {
+      present.add(r.system);
+    }
+  }
   return Object.entries(SYSTEMS)
     .filter(([id]) => present.has(id))
     .map(([id, sys]) => ({ value: id, text: sys.label }));
@@ -122,6 +139,18 @@ export function sortOptionsByPriority(
   return options.sort(
     (a, b) =>
       priorityOf(a.value) - priorityOf(b.value) || a.text.localeCompare(b.text),
+  );
+}
+
+/** Distinct category options ordered by priority, then by label. */
+export function browseCategoryOptions(
+  rows: ReadonlyArray<Pick<BrowseRow, "category" | "categoryLabel">>,
+  priorityOf: (value: string) => number,
+): BrowseOption[] {
+  const labels = new Map(rows.map((row) => [row.category, row.categoryLabel]));
+  return sortOptionsByPriority(
+    [...labels].map(([value, text]) => ({ value, text })),
+    priorityOf,
   );
 }
 

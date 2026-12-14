@@ -143,7 +143,7 @@ export function buildHomeTopics(
             system,
             label: SYSTEMS[system].shortLabel,
             cssKey: systemCssKey(system),
-            href: `${HOME_ALL_PAGES_HREF}#pages-${section.id}-${topic.id}`,
+            href: `${HOME_ALL_PAGES_HREF}?system=${encodeURIComponent(system)}&category=${encodeURIComponent(topic.id)}`,
           };
         });
       return {

@@ -2397,14 +2397,14 @@ h6 {
 .entry-description a:not(.talent-tag),
 .talent-body a:not(.talent-tag),
 .tag-tooltip-desc a:not(.talent-tag),
-.tag-row-desc a:not(.talent-tag) {
+.browse-cell-summary a:not(.talent-tag) {
   color: var(--clr-active);
   text-decoration: none;
 }
 .entry-description a:not(.talent-tag):hover,
 .talent-body a:not(.talent-tag):hover,
 .tag-tooltip-desc a:not(.talent-tag):hover,
-.tag-row-desc a:not(.talent-tag):hover {
+.browse-cell-summary a:not(.talent-tag):hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -3079,10 +3079,7 @@ a.talent-tag:hover {
 .article-content .content-body,
 .pref-preview-card,
 .browse-table-wrap,
-.sp-results,
-.arc-section,
-.pages-index,
-.tag-table {
+.sp-results {
   --fs-xl: calc(var(--fs-xl-base) * var(--content-scale));
   --fs-lg: calc(var(--fs-lg-base) * var(--content-scale));
   --fs-body: calc(var(--fs-body-base) * var(--content-scale));
