@@ -34,10 +34,12 @@ const featuredCoreBooks: FeaturedBook[] = CORE_BOOK_SLUGS.map(slug => {
 });
 
 // Core books have their own shelf, so they never repeat under New Arrivals.
+// Prefer illustrated covers so the carousel leads with visual releases.
 const latestArrivals = latestReleases(
   allBooks,
-  2,
+  12,
   new Set([...CORE_BOOK_SLUGS, 'unknown-source']),
+  { preferCover: true },
 );
 const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
 ---
@@ -46,25 +48,20 @@ const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
   description="Browse Spheres sourcebooks by publisher referenced across Spheres Wiki."
 >
   <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Store" }]} />
+  <h1 class="sr-only">Store</h1>
 
-  <h1 class="page-title">Store</h1>
-  <p class="page-subtitle">Official and third-party Spheres sourcebooks referenced across the wiki. DriveThruRPG links include an affiliate code that helps support the site at no extra cost to you.</p>
-  {publisherGroups.length > 0 && (
-    <nav class="store-pub-pills" aria-label="Jump to publisher">
-      {publisherGroups.map(group => (
-        <a class="store-pub-pill" href={`#publisher-${publisherSlug(group.name)}`}>
-          <span>{group.name}</span>
-          <span class="store-pub-count">{group.books.length}</span>
-        </a>
-      ))}
-    </nav>
-  )}
-  <hr class="page-title-rule" />
-
-  <StoreBar latestBooks={latestArrivals} coreBooks={featuredCoreBooks} showHeader={false}>
-    <SectionHeading slot="latest-heading" level="eyebrow" label="New Arrivals" size="md" />
+  <StoreBar coreBooks={featuredCoreBooks} showHeader={false}>
     <SectionHeading slot="core-heading" level="eyebrow" label="Core Books" size="md" />
   </StoreBar>
+
+  {latestArrivals.length > 0 && (
+    <section class="store-arrivals" aria-label="New Arrivals">
+      <SectionHeading level="eyebrow" label="New Arrivals" size="md" />
+      <StoreCarousel>
+        {latestArrivals.map(book => <BookCard book={book} />)}
+      </StoreCarousel>
+    </section>
+  )}
 
   {publisherGroups.length > 0 && (
     <>
@@ -84,50 +81,8 @@ const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
 </WikiPage>
 
 <style>
-  .page-subtitle {
-    margin-bottom: var(--sp-3);
-  }
-
-  .store-pub-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2);
-    margin-bottom: var(--sp-4);
-  }
-
-  .store-pub-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px 4px 12px;
-    border: 1px solid var(--clr-border);
-    border-radius: 999px;
-    background: var(--clr-surface);
-    color: var(--clr-text);
-    font-family: var(--font-display);
-    font-size: var(--fs-2xs);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-decoration: none;
-    transition:
-      border-color 0.15s ease,
-      color 0.15s ease;
-  }
-
-  .store-pub-pill:hover {
-    border-color: var(--clr-brand);
-    color: var(--clr-brand);
-    text-decoration: none;
-  }
-
-  .store-pub-count {
-    font-variant-numeric: tabular-nums;
-    font-size: var(--fs-3xs);
-    color: var(--clr-muted);
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: var(--clr-bg);
-    border: 1px solid var(--clr-border);
+  .store-arrivals {
+    margin-top: var(--sp-5);
   }
 
   .store-publisher-group {
@@ -136,12 +91,5 @@ const publisherGroups = groupByPublisher(allBooks.filter(isStoreBook));
 
   .store-publisher-group :global([id^="publisher-"]) {
     scroll-margin-top: calc(var(--header-h) + 20px + var(--sticky-outline-h, 0px));
-  }
-
-  @media (max-width: 768px) {
-    .store-pub-pill {
-      min-height: 44px;
-      padding: 6px 12px 6px 14px;
-    }
   }
 </style>

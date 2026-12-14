@@ -5,6 +5,7 @@ const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
 const store = readSrc("src/pages/store/index.astro");
+const home = readSrc("src/pages/index.astro");
 const storeBar = readSrc("src/components/StoreBar.astro");
 const css = readSrc("src/styles/global.css");
 
@@ -14,25 +15,38 @@ describe("Store top showcase", () => {
     expect(storeBar).toContain("showHeader = true");
   });
 
+  it("opens directly into the showcase without publisher pills or a visible store header", () => {
+    expect(store).toContain('<h1 class="sr-only">Store</h1>');
+    expect(store).not.toContain('<h1 class="page-title"');
+    expect(store).not.toContain("page-subtitle");
+    expect(store).not.toContain("page-title-rule");
+    expect(store).not.toContain("store-pub-pill");
+  });
+
   it("shows every core book outside a carousel", () => {
     expect(store).toContain("coreBooks={featuredCoreBooks}");
     expect(store).not.toMatch(/featuredCoreBooks\.map\(/);
     expect(storeBar).not.toContain("StoreCarousel");
   });
 
-  it("keeps core books out of New Arrivals", () => {
+  it("keeps core books out of New Arrivals and leads with illustrated covers in a carousel", () => {
     expect(store).toContain("new Set([...CORE_BOOK_SLUGS, 'unknown-source'])");
+    expect(store).toMatch(/latestReleases\(\s*allBooks,\s*12,/);
+    expect(store).toContain("preferCover: true");
+    expect(store).toMatch(/store-arrivals[\s\S]*<StoreCarousel>/);
+    expect(home).toMatch(/latestReleases\(\s*allBooks,\s*6,/);
   });
 
   it("marks missing core books as coming soon", () => {
     expect(storeBar).toContain("comingSoon={book.isComingSoon}");
   });
 
-  it("splits the six core books into even rows", () => {
+  it("splits the six books into full-width even rows without side-by-side shrinking", () => {
     const columnCounts = [...css.matchAll(/--home-store-cols:\s*(\d+)/g)].map(
       (match) => Number(match[1]),
     );
-    expect(columnCounts.length).toBeGreaterThan(0);
+    expect(columnCounts).toEqual([2, 3, 6]);
     for (const count of columnCounts) expect(6 % count).toBe(0);
+    expect(storeBar).not.toContain("--home-store-cols");
   });
 });
