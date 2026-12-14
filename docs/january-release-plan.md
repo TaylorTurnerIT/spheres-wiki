@@ -1,6 +1,6 @@
 # Spheres Wiki — January 2027 Public Release Plan
 
-**Baseline commit:** `89bcb0cc1` (`origin/main`, merged onto `t3/pre-release-audit`, including `#246`, `#247`, `#248`, `#250`)  
+**Baseline commit:** `c262b72eb` (`origin/main`, merged onto `t3/pre-release-audit`, including `#246`–`#251`)  
 **Audit date:** 2026-12-13  
 **Target release:** January 2027 public launch on `https://spheres.wiki`
 
@@ -34,8 +34,8 @@ Items marked `[x]` are targeted for the initial P0 remediation pass on `t3/pre-r
 
 #### Security & Exposed Credentials
 - [x] **[COMPLETED]** Rotate DriveThruRPG password, revoke sessions, and surgically purge `scripts/download_missing_covers.py` history from `origin` (rebased cleanly onto `af74d301e`; any stale local clones must `git fetch && git reset --hard origin/main`).
-- [x] **Remove hardcoded DriveThruRPG `COOKIE` from `scripts/download_missing_covers.py`:** Replace cookie-authenticated HTML scraping with DriveThruRPG's public REST API (`https://api.drivethrurpg.com/api/vBeta/products/{id}`) and CloudFront WebP assets. Downloaded `30` of `72` missing covers cleanly (`check-assets.mjs` passed across `187` files).
-  - [ ] *Follow-up run:* DriveThruRPG returned HTTP 403 rate limiting on book `#31` (`high-magic-handbook`, product ID `352220`). Run `python3 scripts/download_missing_covers.py` later to fetch the remaining `42` missing book covers.
+- [x] **Remove hardcoded DriveThruRPG `COOKIE` from `scripts/download_missing_covers.py`:** Replace cookie-authenticated HTML scraping with DriveThruRPG's public REST API (`https://api.drivethrurpg.com/api/vBeta/products/{id}`) and CloudFront WebP assets (no login cookie required). Downloaded `71` of `72` DriveThruRPG-hosted missing covers across two runs (`30` + `41`; `check-assets.mjs` passed across `228` files).
+  - [ ] *Follow-up check:* DriveThruRPG returned HTTP `403` for `high-magic-handbook` (product ID `352220`). The other `4` non-staged books without `coverImage` do not host DriveThruRPG IDs (`pathfinder-core-rulebook`, `pathfinder-ultimate-magic`, `treasures-of-the-spheres-weapons-and-tools`, and `spheres-of-power-wiki`).
 - [x] **Fix reflected DOM XSS via `?cam=` in Casting Tradition Builder (`src/pages/power/casting-traditions/index.astro`, `src/lib/castingTraditions/builderHelpers.ts`):** Validate `cam` against `str | dex | con | int | wis | cha` via `parseValidCam()` in `loadFromUrl()`, `loadSavedTradition()`, and `importCatalog()`, and escape `selCam` and diagnostic messages before `innerHTML`.
 - [x] **Fix persistent DOM XSS via imported tradition JSON / `localStorage` (`src/pages/power/casting-traditions/index.astro`):** Validate imported tradition schemas and replace `sel.innerHTML` option template interpolation in `populateSavedDropdown()`, `populateSphereFilter()`, and `populateTraditionDropdown()` with `document.createElement("option")` + `.value`/`.textContent`.
 

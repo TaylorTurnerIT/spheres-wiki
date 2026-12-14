@@ -17,7 +17,9 @@ COVERS_DIR = "src/assets/covers"
 API_BASE = "https://api.drivethrurpg.com/api/vBeta/products"
 CDN_BASE = "https://d1vzi28wh99zvq.cloudfront.net/images"
 UA = "Mozilla/5.0 (compatible; SpheresWikiCoverFetcher/1.0)"
-REQUEST_DELAY_SEC = 0.2
+REQUEST_DELAY_SEC = 1.0
+RATE_LIMIT_WAIT_SEC = 5.0
+MAX_CONSECUTIVE_BLOCKS = 3
 
 PRODUCT_ID_RE = re.compile(r"/product/(\d+)")
 
@@ -182,6 +184,17 @@ def fetch_bytes(url: str) -> bytes:
         return resp.read()
 
 
+def fetch_json_with_retry(url: str) -> dict:
+    """Fetch JSON from DriveThruRPG's public API, retrying once after HTTP 429."""
+    try:
+        return fetch_json(url)
+    except urllib.error.HTTPError as err:
+        if err.code != 429:
+            raise
+        time.sleep(RATE_LIMIT_WAIT_SEC)
+        return fetch_json(url)
+
+
 def main() -> int:
     os.makedirs(COVERS_DIR, exist_ok=True)
     targets = find_missing_cover_books()
@@ -190,6 +203,7 @@ def main() -> int:
     downloaded = 0
     skipped = 0
     failed = 0
+    consecutive_blocks = 0
 
     for idx, (slug, yaml_path, product_id) in enumerate(targets):
         if idx > 0:
@@ -197,7 +211,8 @@ def main() -> int:
 
         api_url = f"{API_BASE}/{product_id}"
         try:
-            payload = fetch_json(api_url)
+            payload = fetch_json_with_retry(api_url)
+            consecutive_blocks = 0
             data_obj = payload.get("data")
             attrs = (
                 data_obj.get("attributes", payload)
@@ -229,11 +244,18 @@ def main() -> int:
             print(f"✗ {slug} ({product_id}): HTTP {err.code} from DriveThruRPG API/CDN")
             failed += 1
             if err.code in (403, 429):
-                print("Stopping early due to HTTP 403/429 rate-limit or block.")
-                break
+                consecutive_blocks += 1
+                if consecutive_blocks >= MAX_CONSECUTIVE_BLOCKS:
+                    print(
+                        f"Stopping early after {consecutive_blocks} consecutive HTTP 403/429 responses."
+                    )
+                    break
+            else:
+                consecutive_blocks = 0
         except Exception as err:
             print(f"✗ {slug} ({product_id}): {err}")
             failed += 1
+            consecutive_blocks = 0
 
     print(
         f"\nSummary: downloaded={downloaded}, skipped={skipped}, failed={failed}, total={len(targets)}"
