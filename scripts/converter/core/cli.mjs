@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { parseArchetypePage } from "../parsers/archetype.mjs";
 import { parseArticlePage } from "../parsers/article.mjs";
 import { parseClassPage } from "../parsers/class.mjs";
 import { parseSpherePage } from "../parsers/sphere.mjs";
@@ -43,6 +44,7 @@ const INVENTORY_CATEGORY_MAP = new Map([
 ]);
 
 const CATEGORY_PARSERS = {
+  archetype: parseArchetypePage,
   article: parseArticlePage,
   class: parseClassPage,
   "prestige-class": parseClassPage,
@@ -277,6 +279,9 @@ function summarizeBenchmark(pipelineResult, pageStats) {
   }
   for (const w of pipelineResult.warnings.slice(0, 15)) {
     console.log(`  WARN:  ${w}`);
+  }
+  for (const q of pipelineResult.quarantined.slice(0, 15)) {
+    console.log(`  QUARANTINE: ${JSON.stringify(q)}`);
   }
 }
 
