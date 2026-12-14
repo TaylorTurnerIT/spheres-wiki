@@ -14,32 +14,27 @@ vi.mock("../../src/lib/url", async () => {
 
 describe("url", () => {
   // The implementation: import.meta.env.BASE_URL.slice(0, -1) + path
-  // BASE_URL is '/' in dev, '/spheres-wiki/' in production.
+  // BASE_URL is '/' at the root domain (https://spheres.wiki/), or a subpath like '/preview/'.
 
-  it("strips trailing slash from base URL before concatenating", () => {
-    // In production: '/spheres-wiki/' → '/spheres-wiki' + '/about/' = '/spheres-wiki/about/'
-    expect(`${"/spheres-wiki/".slice(0, -1)}/about/`).toBe(
-      "/spheres-wiki/about/",
-    );
+  it("strips trailing slash from a subpath base URL before concatenating", () => {
+    expect(`${"/preview/".slice(0, -1)}/about/`).toBe("/preview/about/");
   });
 
-  it("handles dev base URL (/) correctly", () => {
+  it("handles root base URL (/) correctly", () => {
     expect(`${"/".slice(0, -1)}/about/`).toBe("/about/");
   });
 
   it("preserves leading slash on path", () => {
-    expect(`${"/spheres-wiki/".slice(0, -1)}/search/`).toBe(
-      "/spheres-wiki/search/",
-    );
+    expect(`${"/preview/".slice(0, -1)}/search/`).toBe("/preview/search/");
   });
 
   it("handles root path", () => {
-    expect(`${"/spheres-wiki/".slice(0, -1)}/`).toBe("/spheres-wiki/");
+    expect(`${"/".slice(0, -1)}/`).toBe("/");
+    expect(`${"/preview/".slice(0, -1)}/`).toBe("/preview/");
   });
 
   it("handles path without trailing slash", () => {
-    expect(`${"/spheres-wiki/".slice(0, -1)}/power`).toBe(
-      "/spheres-wiki/power",
-    );
+    expect(`${"/".slice(0, -1)}/power`).toBe("/power");
+    expect(`${"/preview/".slice(0, -1)}/power`).toBe("/preview/power");
   });
 });

@@ -14,7 +14,7 @@ import process from "node:process";
 import puppeteer from "puppeteer-core";
 
 const BASE_URL = (
-  process.env.VIEW_TRANSITION_BASE_URL ?? "http://127.0.0.1:4321/spheres-wiki"
+  process.env.VIEW_TRANSITION_BASE_URL ?? "http://127.0.0.1:4321"
 ).replace(/\/+$/, "");
 const BASE_PATH = new URL(`${BASE_URL}/`).pathname.replace(/\/+$/, "");
 const FROM_ROUTE = "/feats/";

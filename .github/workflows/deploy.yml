@@ -137,7 +137,7 @@ jobs:
           mkdir -p test-results/view-transition
           bun run preview -- --host 127.0.0.1 > test-results/view-transition/preview.log 2>&1 &
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:4321/spheres-wiki/ > /dev/null; then
+            if curl --fail --silent http://127.0.0.1:4321/ > /dev/null; then
               exit 0
             fi
             sleep 1

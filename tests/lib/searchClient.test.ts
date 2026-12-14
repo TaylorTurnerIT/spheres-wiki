@@ -36,7 +36,7 @@ function result(
   meta: Record<string, string> = {},
 ): SearchResult {
   return {
-    url: `/spheres-wiki/${title}/`,
+    url: `/${title}/`,
     meta: { title, ...meta },
     excerpt: "",
   };
@@ -100,7 +100,7 @@ beforeEach(() => {
     "fetch",
     vi.fn().mockResolvedValue({ ok: true, json: async () => [] }),
   );
-  history.replaceState({}, "", "/spheres-wiki/search/");
+  history.replaceState({}, "", "/search/");
   document.body.innerHTML = `
     <input id="sp-input" />
     <div id="sp-data" data-spheres='["Spellhacking"]' data-tags='[]'></div>
@@ -275,7 +275,7 @@ describe("complete bounded search V90", () => {
         ok: true,
         json: async () => [
           {
-            url: "/spheres-wiki/power/alteration/",
+            url: "/power/alteration/",
             title: "Alteration",
             system: "Spheres of Power",
             type: "sphere",
@@ -284,7 +284,7 @@ describe("complete bounded search V90", () => {
             provenance: "pub:drop-dead-studios edition:ultimate",
           },
           {
-            url: "/spheres-wiki/power/alteration-sop/",
+            url: "/power/alteration-sop/",
             title: "Legacy Alteration",
             system: "Spheres of Power",
             type: "sphere",
@@ -293,7 +293,7 @@ describe("complete bounded search V90", () => {
             provenance: "pub:drop-dead-studios edition:original",
           },
           {
-            url: "/spheres-wiki/champions/classes/sage/",
+            url: "/champions/classes/sage/",
             title: "Sage",
             system: "Champions of the Spheres",
             type: "class",
@@ -444,7 +444,7 @@ describe("complete bounded search V90", () => {
       ).map((el) => el.textContent);
 
     // Default Ultimate mode hides edition:original and excludes it from total count
-    history.replaceState({}, "", "/spheres-wiki/search/");
+    history.replaceState({}, "", "/search/");
     document.dispatchEvent(new Event("astro:page-load"));
     idle({ didTimeout: false, timeRemaining: () => 50 });
     await flush();
@@ -534,7 +534,7 @@ describe("complete bounded search V90", () => {
         ok: true,
         json: async () => [
           {
-            url: "/spheres-wiki/power/alteration/",
+            url: "/power/alteration/",
             title: "Alteration",
             system: "Spheres of Power",
             type: "sphere",
@@ -565,7 +565,7 @@ describe("complete bounded search V90", () => {
           ok: true,
           json: async () => [
             {
-              url: "/spheres-wiki/power/casting-traditions/#wild-magic",
+              url: "/power/casting-traditions/#wild-magic",
               title: "Wild Magic",
               system: "Spheres of Power",
               type: "drawback",
@@ -575,7 +575,7 @@ describe("complete bounded search V90", () => {
               provenance: "pub:drop-dead-studios",
             },
             {
-              url: "/spheres-wiki/power/casting-traditions/#overcharge",
+              url: "/power/casting-traditions/#overcharge",
               title: "Overcharge",
               system: "Spheres of Power",
               type: "boon",
@@ -585,7 +585,7 @@ describe("complete bounded search V90", () => {
               provenance: "pub:drop-dead-studios",
             },
             {
-              url: "/spheres-wiki/power/casting-traditions/#druidic",
+              url: "/power/casting-traditions/#druidic",
               title: "Druidic",
               system: "Spheres of Power",
               type: "tradition",
@@ -603,7 +603,7 @@ describe("complete bounded search V90", () => {
     const resultsEl = document.querySelector("#sp-results") as HTMLElement;
     resultsEl.innerHTML = `<a class="sp-result">Stale SSR Card</a>`;
 
-    history.replaceState({}, "", "/spheres-wiki/search/?q=wild&type=drawback");
+    history.replaceState({}, "", "/search/?q=wild&type=drawback");
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
 

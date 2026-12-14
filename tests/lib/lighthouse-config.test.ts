@@ -55,10 +55,11 @@ describe("Lighthouse CI deployment-path configuration", () => {
     for (const targetUrl of collect.url) {
       const target = new URL(targetUrl);
       expect(target.origin).toBe("http://127.0.0.1:4321");
-      expect(target.pathname.startsWith("/spheres-wiki/")).toBe(true);
+      expect(target.pathname.startsWith("/")).toBe(true);
+      expect(target.pathname.startsWith("/spheres-wiki/")).toBe(false);
     }
 
-    expect(new URL(collect.url[0]).pathname).toBe("/spheres-wiki/");
+    expect(new URL(collect.url[0]).pathname).toBe("/");
     expect(collect.settings.chromeFlags).toBe(
       "--no-sandbox --disable-dev-shm-usage",
     );
@@ -76,6 +77,7 @@ describe("Lighthouse CI deployment-path configuration", () => {
 
   it("uses the real Preview server without rewriting the build tree", () => {
     expect(deployWorkflow).toContain("bun run preview -- --host 127.0.0.1");
+    expect(deployWorkflow).toContain("http://127.0.0.1:4321/");
     expect(deployWorkflow).not.toContain("ln -sfn . dist/spheres-wiki");
     expect(existsSync(path.join(workflowsDir, "test.yml"))).toBe(false);
   });

@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import CastingTraditionTab from "@/components/CastingTraditionTab.astro";
+import { SITE_ORIGIN } from "@/config/site";
 import {
   getCastingTraditionPageData,
   type CastingTraditionPageData,
@@ -52,7 +53,7 @@ if (![
 const { Content: ArticleContent } = articleEntry
   ? await render(articleEntry)
   : { Content: null };
-const siteOrigin = Astro.site ?? new URL("https://taylorturnerit.github.io");
+const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
 const canonicalUrl = new URL(
   `${url("/power/casting-traditions/")}#${slug}`,
   siteOrigin,

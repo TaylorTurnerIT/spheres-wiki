@@ -1,6 +1,7 @@
 import { LATEST_ANNOUNCEMENT } from "../data/changelog";
 
 export const SITE_TITLE = "Spheres Wiki";
+export const SITE_ORIGIN = "https://spheres.wiki";
 
 export const HEADER_NAV = [
   { label: "About", href: "/about/" },

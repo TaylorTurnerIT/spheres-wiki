@@ -51,11 +51,11 @@ describe("V33 — serial comma in a real prerequisite list", () => {
     const links = filterLinks(
       parsePrerequisiteText(
         "Tech sphere (Commset, Remote Control, or Tracker Chip).",
-        "/spheres-wiki/",
+        "/",
       ),
     );
     expect(links.map((link) => link.url)).toContain(
-      "/spheres-wiki/might/tech/tracker-chip/",
+      "/might/tech/tracker-chip/",
     );
   }, 15000);
 });
@@ -71,18 +71,12 @@ describe("V85 — distinct same-name talents", () => {
   it.each(pairs)(
     "resolves %s's %s within its sphere",
     (sphere, name, id) => {
-      const expected = `/spheres-wiki/power/${sphere.toLowerCase()}/${id}/`;
+      const expected = `/power/${sphere.toLowerCase()}/${id}/`;
       expect(
-        getEntryUrlByName(
-          "talent",
-          name,
-          "/spheres-wiki/",
-          "power",
-          sphere.toLowerCase(),
-        ),
+        getEntryUrlByName("talent", name, "/", "power", sphere.toLowerCase()),
       ).toBe(expected);
       const links = filterLinks(
-        parsePrerequisiteText(`${sphere} sphere (${name}).`, "/spheres-wiki/"),
+        parsePrerequisiteText(`${sphere} sphere (${name}).`, "/"),
       );
       expect(links.map((link) => link.url)).toContain(expected);
     },
@@ -91,9 +85,9 @@ describe("V85 — distinct same-name talents", () => {
 
   it("links Greater Curse's nested ghost-strike prerequisite without changing its text", () => {
     const text = "Death sphere (Curse (ghost strike)), caster level 15th.";
-    const nodes = parsePrerequisiteText(text, "/spheres-wiki/");
+    const nodes = parsePrerequisiteText(text, "/");
     expect(filterLinks(nodes).map((link) => link.url)).toContain(
-      "/spheres-wiki/power/death/curse-death/",
+      "/power/death/curse-death/",
     );
     expect(
       nodes
@@ -106,45 +100,27 @@ describe("V85 — distinct same-name talents", () => {
 
   it("does not borrow a same-name talent from a different qualified sphere", () => {
     const links = filterLinks(
-      parsePrerequisiteText("Death sphere (Bulwark).", "/spheres-wiki/"),
+      parsePrerequisiteText("Death sphere (Bulwark).", "/"),
     );
-    expect(links.map((link) => link.url)).toEqual([
-      "/spheres-wiki/power/death/",
-    ]);
+    expect(links.map((link) => link.url)).toEqual(["/power/death/"]);
   });
 
   it("retains legitimate secondary-sphere references", () => {
     const links = filterLinks(
-      parsePrerequisiteText(
-        "Nature sphere (Natural Enhancement).",
-        "/spheres-wiki/",
-      ),
+      parsePrerequisiteText("Nature sphere (Natural Enhancement).", "/"),
     );
     expect(links.map((link) => link.url)).toContain(
-      "/spheres-wiki/power/enhancement/natural-enhancement/",
+      "/power/enhancement/natural-enhancement/",
     );
     expect(
-      getEntryUrlByName(
-        "feat",
-        "Strategic Terrain",
-        "/spheres-wiki/",
-        "champions",
-      ),
-    ).toBe("/spheres-wiki/champions/feats/champion/strategic-terrain/");
+      getEntryUrlByName("feat", "Strategic Terrain", "/", "champions"),
+    ).toBe("/champions/feats/champion/strategic-terrain/");
   });
 
   it("retains declared universal-sphere references", () => {
     expect(
-      getEntryUrlByName(
-        "feat",
-        "Manabond Versatility",
-        "/spheres-wiki/",
-        "power",
-        "death",
-      ),
-    ).toBe(
-      getEntryUrl("feat", "manabond-versatility", "/spheres-wiki/", "power"),
-    );
+      getEntryUrlByName("feat", "Manabond Versatility", "/", "power", "death"),
+    ).toBe(getEntryUrl("feat", "manabond-versatility", "/", "power"));
   });
 
   it("prefers an exact registered name with parentheses to stripping its qualifier", () => {
@@ -166,13 +142,13 @@ describe("V85 — distinct same-name talents", () => {
     const links = filterLinks(
       parsePrerequisiteText(
         "Boxing sphere (Elongated Step (stance)).",
-        "/spheres-wiki/",
+        "/",
         parenthesizedResolvers,
       ),
     );
     expect(links).toContainEqual({
       type: "link",
-      url: "/spheres-wiki/might/boxing/elongated-step/",
+      url: "/might/boxing/elongated-step/",
       children: [{ type: "text", value: "Elongated Step (stance)" }],
     });
   });
@@ -568,7 +544,7 @@ describe("remarkEntryLinks — end-to-end prerequisite paragraph pass", () => {
     String(
       await unified()
         .use(remarkParse)
-        .use(remarkEntryLinks, { base: "/spheres-wiki/" })
+        .use(remarkEntryLinks, { base: "/" })
         .use(remarkRehype)
         .use(rehypeStringify)
         .process(md),
@@ -579,19 +555,17 @@ describe("remarkEntryLinks — end-to-end prerequisite paragraph pass", () => {
       "**Prerequisites**: Alchemy sphere.",
     );
     expect(colonOutsideBoldHtml).toContain(
-      '<strong>Prerequisites</strong>: <a href="/spheres-wiki/might/alchemy/">Alchemy sphere</a>.',
+      '<strong>Prerequisites</strong>: <a href="/might/alchemy/">Alchemy sphere</a>.',
     );
 
     const gluedHtml = await renderMd(
       "**Overturn**\n**Prerequisite:** Alchemy sphere.\nWhen you use Duplicate to create a replica.",
     );
     expect(gluedHtml).toContain(
-      '<a href="/spheres-wiki/might/alchemy/">Alchemy sphere</a>.',
+      '<a href="/might/alchemy/">Alchemy sphere</a>.',
     );
     expect(gluedHtml).toContain("When you use Duplicate to create a replica.");
-    expect(gluedHtml).not.toContain(
-      'href="/spheres-wiki/power/creation/duplicate/"',
-    );
+    expect(gluedHtml).not.toContain('href="/power/creation/duplicate/"');
   });
 });
 
@@ -600,16 +574,17 @@ describe("remarkEntryLinks — end-to-end prerequisite paragraph pass", () => {
 // ---------------------------------------------------------------------------
 
 describe("entryDatabase — real content lookup", () => {
-  it("returns a URL for Alchemy sphere", () => {
-    const url = getEntryUrlByName("sphere", "Alchemy", "/spheres-wiki/");
-    expect(url).not.toBeNull();
-    expect(url).toContain("/spheres-wiki/");
-    expect(url).toContain("alchemy");
+  it("returns a URL for Alchemy sphere at root and custom subpaths", () => {
+    const url = getEntryUrlByName("sphere", "Alchemy", "/");
+    expect(url).toBe("/might/alchemy/");
+    expect(getEntryUrlByName("sphere", "Alchemy", "/preview/")).toBe(
+      "/preview/might/alchemy/",
+    );
   });
 
   it("is case-insensitive", () => {
-    const lower = getEntryUrlByName("sphere", "alchemy", "/spheres-wiki/");
-    const upper = getEntryUrlByName("sphere", "Alchemy", "/spheres-wiki/");
+    const lower = getEntryUrlByName("sphere", "alchemy", "/");
+    const upper = getEntryUrlByName("sphere", "Alchemy", "/");
     expect(lower).not.toBeNull();
     expect(lower).toBe(upper);
   });
@@ -623,120 +598,102 @@ describe("entryDatabase — real content lookup", () => {
   });
 
   it("getEntryUrl works for known talent id", () => {
-    const url = getEntryUrl("talent", "aligned-liquid", "/spheres-wiki/");
+    const url = getEntryUrl("talent", "aligned-liquid", "/");
     if (url !== null) {
-      expect(url).toContain("/spheres-wiki/");
+      expect(url.startsWith("/")).toBe(true);
     }
     // aligned-liquid may or may not be present; test documents behavior
   });
 
   it("disambiguates Original vs Ultimate Power entries in getEntryUrl and getEntryUrlByName", () => {
-    expect(
-      getEntryUrl(
-        "sphere",
-        "alteration",
-        "/spheres-wiki/",
-        "power",
-        "original",
-      ),
-    ).toBe("/spheres-wiki/power/alteration-sop/");
-    expect(
-      getEntryUrl(
-        "sphere",
-        "alteration",
-        "/spheres-wiki/",
-        "power",
-        "ultimate",
-      ),
-    ).toBe("/spheres-wiki/power/alteration/");
-    expect(getEntryUrl("sphere", "alteration", "/spheres-wiki/", "power")).toBe(
-      "/spheres-wiki/power/alteration/",
+    expect(getEntryUrl("sphere", "alteration", "/", "power", "original")).toBe(
+      "/power/alteration-sop/",
     );
-    expect(
-      getEntryUrl("sphere", "blood", "/spheres-wiki/", "power", "original"),
-    ).toBe("/spheres-wiki/power/blood-tssh/");
-    expect(
-      getEntryUrl("sphere", "duelist", "/spheres-wiki/", "might", "original"),
-    ).toBe("/spheres-wiki/might/duelist/");
-    expect(
-      getEntryUrl("sphere", "fate", "/spheres-wiki/", "power", "original"),
-    ).toBe("/spheres-wiki/power/fate-sop/");
+    expect(getEntryUrl("sphere", "alteration", "/", "power", "ultimate")).toBe(
+      "/power/alteration/",
+    );
+    expect(getEntryUrl("sphere", "alteration", "/", "power")).toBe(
+      "/power/alteration/",
+    );
+    expect(getEntryUrl("sphere", "blood", "/", "power", "original")).toBe(
+      "/power/blood-tssh/",
+    );
+    expect(getEntryUrl("sphere", "duelist", "/", "might", "original")).toBe(
+      "/might/duelist/",
+    );
+    expect(getEntryUrl("sphere", "fate", "/", "power", "original")).toBe(
+      "/power/fate-sop/",
+    );
     // Falls back to Ultimate when no Original equivalent exists
-    expect(
-      getEntryUrl("sphere", "mana", "/spheres-wiki/", "power", "original"),
-    ).toBe("/spheres-wiki/power/mana/");
+    expect(getEntryUrl("sphere", "mana", "/", "power", "original")).toBe(
+      "/power/mana/",
+    );
     // Edition-neutral Power entries resolve cleanly for Original
     expect(
-      getEntryUrl(
-        "feat",
-        "manabond-versatility",
-        "/spheres-wiki/",
-        "power",
-        "original",
-      ),
-    ).toBe("/spheres-wiki/power/feats/mana/manabond-versatility/");
+      getEntryUrl("feat", "manabond-versatility", "/", "power", "original"),
+    ).toBe("/power/feats/mana/manabond-versatility/");
 
     // Name lookups
     expect(
       getEntryUrlByName(
         "sphere",
         "Blood",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "original",
       ),
-    ).toBe("/spheres-wiki/power/blood-tssh/");
+    ).toBe("/power/blood-tssh/");
     expect(
       getEntryUrlByName(
         "sphere",
         "Blood",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "ultimate",
       ),
-    ).toBe("/spheres-wiki/power/blood/");
+    ).toBe("/power/blood/");
     expect(
       getEntryUrlByName(
         "talent",
         "Blood Control",
-        "/spheres-wiki/",
+        "/",
         "power",
         "blood-tssh",
         "original",
       ),
-    ).toBe("/spheres-wiki/power/blood-tssh/blood-control-tssh/");
+    ).toBe("/power/blood-tssh/blood-control-tssh/");
     expect(
       getEntryUrlByName(
         "talent",
         "Blood Control",
-        "/spheres-wiki/",
+        "/",
         "power",
         "blood",
         "original",
       ),
-    ).toBe("/spheres-wiki/power/blood-tssh/blood-control-tssh/");
+    ).toBe("/power/blood-tssh/blood-control-tssh/");
     expect(
       getEntryUrlByName(
         "talent",
         "Blood Control",
-        "/spheres-wiki/",
+        "/",
         "power",
         "blood",
         "ultimate",
       ),
-    ).toBe("/spheres-wiki/power/blood/blood-control/");
+    ).toBe("/power/blood/blood-control/");
     expect(
       getEntryUrlByName(
         "talent",
         "Size Change",
-        "/spheres-wiki/",
+        "/",
         "power",
         "alteration-sop",
         "original",
       ),
-    ).toBe("/spheres-wiki/power/alteration-sop/size-change-sop/");
+    ).toBe("/power/alteration-sop/size-change-sop/");
   });
 
   it("derives edition from VFile paths and auto-links Original prerequisites cleanly", async () => {
@@ -762,7 +719,7 @@ describe("entryDatabase — real content lookup", () => {
       String(
         await unified()
           .use(remarkParse)
-          .use(remarkEntryLinks, { base: "/spheres-wiki/" })
+          .use(remarkEntryLinks, { base: "/" })
           .use(remarkRehype)
           .use(rehypeStringify)
           .process({ value: md, path: filePath }),
@@ -772,28 +729,20 @@ describe("entryDatabase — real content lookup", () => {
       "See [Alteration](@power:sphere:alteration) and [Duelist](@might:sphere:duelist).\n\n**Prerequisites:** Blood sphere (Blood Control), Alteration sphere (Size Change).",
       origPath,
     );
-    expect(origHtml).toContain('href="/spheres-wiki/power/alteration-sop/"');
-    expect(origHtml).toContain('href="/spheres-wiki/might/duelist/"');
-    expect(origHtml).toContain('href="/spheres-wiki/power/blood-tssh/"');
-    expect(origHtml).toContain(
-      'href="/spheres-wiki/power/blood-tssh/blood-control-tssh/"',
-    );
-    expect(origHtml).toContain(
-      'href="/spheres-wiki/power/alteration-sop/size-change-sop/"',
-    );
+    expect(origHtml).toContain('href="/power/alteration-sop/"');
+    expect(origHtml).toContain('href="/might/duelist/"');
+    expect(origHtml).toContain('href="/power/blood-tssh/"');
+    expect(origHtml).toContain('href="/power/blood-tssh/blood-control-tssh/"');
+    expect(origHtml).toContain('href="/power/alteration-sop/size-change-sop/"');
 
     const ultHtml = await processWithFile(
       "See [Alteration](@power:sphere:alteration).\n\n**Prerequisites:** Blood sphere (Blood Control), Alteration sphere (Size Change).",
       ultPath,
     );
-    expect(ultHtml).toContain('href="/spheres-wiki/power/alteration/"');
-    expect(ultHtml).toContain('href="/spheres-wiki/power/blood/"');
-    expect(ultHtml).toContain(
-      'href="/spheres-wiki/power/blood/blood-control/"',
-    );
-    expect(ultHtml).toContain(
-      'href="/spheres-wiki/power/alteration/size-change/"',
-    );
+    expect(ultHtml).toContain('href="/power/alteration/"');
+    expect(ultHtml).toContain('href="/power/blood/"');
+    expect(ultHtml).toContain('href="/power/blood/blood-control/"');
+    expect(ultHtml).toContain('href="/power/alteration/size-change/"');
   });
 
   it("handles unscoped same-name lookups with edition context across systems without misrouting shared, Might, or Guile entries", () => {
@@ -802,85 +751,78 @@ describe("entryDatabase — real content lookup", () => {
       getEntryUrlByName(
         "talent",
         "Bully",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "original",
       ),
-    ).toBe("/spheres-wiki/power/alteration-sop/bully-tssh/");
+    ).toBe("/power/alteration-sop/bully-tssh/");
     expect(
       getEntryUrlByName(
         "talent",
         "Bully",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "ultimate",
       ),
-    ).toBe("/spheres-wiki/power/alteration/bully/");
+    ).toBe("/power/alteration/bully/");
     expect(
-      getEntryUrlByName(
-        "talent",
-        "Bully",
-        "/spheres-wiki/",
-        "guile",
-        undefined,
-        "original",
-      ),
-    ).toBe("/spheres-wiki/guile/bluster/bully/");
+      getEntryUrlByName("talent", "Bully", "/", "guile", undefined, "original"),
+    ).toBe("/guile/bluster/bully/");
 
     // Unscoped Power sphere prefers Original over Ultimate under edition: "original"
     expect(
       getEntryUrlByName(
         "sphere",
         "Alteration",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "original",
       ),
-    ).toBe("/spheres-wiki/power/alteration-sop/");
+    ).toBe("/power/alteration-sop/");
     expect(
       getEntryUrlByName(
         "sphere",
         "Alteration",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "ultimate",
       ),
-    ).toBe("/spheres-wiki/power/alteration/");
+    ).toBe("/power/alteration/");
 
     // Unscoped Might and Guile entries are unaffected by edition: "original"
     expect(
       getEntryUrlByName(
         "sphere",
         "Alchemy",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "original",
       ),
-    ).toBe("/spheres-wiki/might/alchemy/");
+    ).toBe("/might/alchemy/");
     expect(
       getEntryUrlByName(
         "sphere",
         "Bluster",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "original",
       ),
-    ).toBe("/spheres-wiki/guile/bluster/");
+    ).toBe("/guile/bluster/");
     expect(
       getEntryUrlByName(
         "talent",
         "Aligned Liquid",
-        "/spheres-wiki/",
+        "/",
         undefined,
         undefined,
         "original",
       ),
-    ).toBe("/spheres-wiki/might/alchemy/aligned-liquid/");
+    ).toBe("/might/alchemy/aligned-liquid/");
   });
 });

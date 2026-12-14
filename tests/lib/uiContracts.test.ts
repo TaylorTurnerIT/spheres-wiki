@@ -148,9 +148,8 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(base).toContain('name="robots" content="noindex, follow"');
     expect(tabFragment).toContain('name="robots" content="noindex, nofollow"');
     expect(tabFragment).toContain("data-tab-fragment");
-    expect(robots).toContain(
-      "Disallow: /spheres-wiki/power/casting-traditions/tabs/",
-    );
+    expect(robots).toContain("Disallow: /power/casting-traditions/tabs/");
+    expect(robots).toContain("Sitemap: https://spheres.wiki/sitemap-index.xml");
   });
 
   it("publishes dated Recent Changes entries shared with the site announcement banner (#49)", () => {

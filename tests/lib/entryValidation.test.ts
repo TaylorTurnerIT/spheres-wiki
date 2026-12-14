@@ -1991,4 +1991,377 @@ describe("runValidation and renderValidationReport", () => {
     const oldArchRes = sibRun.results.find((r) => r.repoPath === oldArchRel);
     expect(oldArchRes?.verdict).toBe("exact");
   });
+
+  it("handles Stage 3B heading subtitles, footnotes, -20 pt bullets, colspan headers, and unconfirmed notes", () => {
+    const conduitSrc = parseSourcePage(
+      [
+        "++++ Evolve Dweomer: Augment Comprehension (eyes slot)",
+        "If the item grants darkvision, range doubles to 60 feet.",
+      ].join("\n"),
+    );
+    const conduitMd = [
+      "---",
+      "id: conduit-font",
+      "name: Font",
+      "---",
+      "",
+      "###### Evolve Dweomer: Augment Comprehension (eyes slot)",
+      "",
+      "If the item grants darkvision, range doubles to 60 feet.",
+    ].join("\n");
+    const conduitRes = validateInventoryItem({
+      page: { slug: "conduit", system: "guile", category: "class" },
+      item: {
+        id: "conduit-augment",
+        name: "Evolve Dweomer: Augment Comprehension",
+        kind: "class-trait",
+        repo_path: "x.md",
+      },
+      parsedSource: conduitSrc,
+      rawMarkdown: conduitMd,
+      isSharedFile: true,
+    });
+    expect(conduitRes.verdict).toBe("exact");
+
+    const bulletAndNoteSrc = parseSourcePage(
+      [
+        "+++ Point Buy Rule",
+        "-20 pt buy grants high-fantasy ability arrays.^^1^^",
+        "",
+        "^^1: Only for campaign start.^^",
+      ].join("\n"),
+    );
+    const bulletAndNoteMd = [
+      "---",
+      "id: point-buy",
+      "name: Point Buy Rule",
+      "---",
+      "",
+      "- 20 pt buy grants high-fantasy ability arrays. (1)",
+      "",
+      "*1: Only for campaign start.*",
+      "*Note: Source attribution for this entry is unconfirmed.*",
+    ].join("\n");
+    const bRes = validateInventoryItem({
+      page: { slug: "green-witch", system: "power", category: "archetype" },
+      item: {
+        id: "point-buy",
+        name: "Point Buy Rule",
+        kind: "archetype-feature",
+        repo_path: "pb.md",
+      },
+      parsedSource: bulletAndNoteSrc,
+      rawMarkdown: bulletAndNoteMd,
+      isSharedFile: false,
+    });
+    expect(["exact", "equivalent", "minor-drift"]).toContain(bRes.verdict);
+
+    const colspanSrc = parseSourcePage(
+      [
+        "+++ Range Scaling",
+        "||~ Level ||||~ Range ||",
+        "||~ ||~ Close ||~ Medium ||",
+        "|| 1st || 25 ft. || 100 ft. ||",
+      ].join("\n"),
+    );
+    const colspanMd = [
+      "---",
+      "id: range-scaling",
+      "name: Range Scaling",
+      "---",
+      "",
+      "| Level | Range (Close) | Range (Medium) |",
+      "| --- | --- | --- |",
+      "| 1st | 25 ft. | 100 ft. |",
+    ].join("\n");
+    const cRes = validateInventoryItem({
+      page: { slug: "test-colspan", system: "power", category: "sphere" },
+      item: {
+        id: "range-scaling",
+        name: "Range Scaling",
+        kind: "talent",
+        repo_path: "cs.md",
+      },
+      parsedSource: colspanSrc,
+      rawMarkdown: colspanMd,
+      isSharedFile: false,
+    });
+    expect(cRes.verdict).toBe("exact");
+  });
+
+  it("validates classTable JSON and clean replaces/alters, while still catching bad cells and real prose drift", () => {
+    const classSrc = parseSourcePage(
+      [
+        "title: Test Prestige",
+        "**Table: Test Prestige**",
+        "|| Class Level || Base Attack Bonus || Fort Save || Reflex Save || Will Save || Special ||",
+        "|| 1 || +1 || +1 || +0 || +1 || Bonus feat ||",
+      ].join("\n"),
+    );
+    const okClassMd = [
+      "---",
+      "id: test-prestige",
+      "name: Test Prestige",
+      "isPrestige: true",
+      "babProgression: full",
+      "fortSaveProgression: good",
+      "refSaveProgression: poor",
+      "willSaveProgression: good",
+      'classTable: "{}"',
+      "---",
+      "",
+      "**Table: Test Prestige**",
+    ].join("\n");
+    const okClassRes = validateInventoryItem({
+      page: {
+        slug: "test-prestige",
+        system: "might",
+        category: "prestige-class",
+      },
+      item: {
+        id: "test-prestige",
+        name: "Test Prestige",
+        kind: "prestige-class",
+        repo_path: "tp.md",
+      },
+      parsedSource: classSrc,
+      rawMarkdown: okClassMd,
+      isSharedFile: false,
+      isSingleItemPage: true,
+    });
+    expect(okClassRes.verdict).not.toBe("mismatch");
+
+    const badSaveSrc = parseSourcePage(
+      [
+        "title: Test Prestige",
+        "**Table: Test Prestige**",
+        "|| Class Level || Base Attack Bonus || Fort Save || Reflex Save || Will Save ||",
+        "|| 1 || +1 || +1 || +5 || +1 ||",
+      ].join("\n"),
+    );
+    const badSaveRes = validateInventoryItem({
+      page: {
+        slug: "test-prestige",
+        system: "might",
+        category: "prestige-class",
+      },
+      item: {
+        id: "test-prestige",
+        name: "Test Prestige",
+        kind: "prestige-class",
+        repo_path: "tp.md",
+      },
+      parsedSource: badSaveSrc,
+      rawMarkdown: okClassMd,
+      isSharedFile: false,
+      isSingleItemPage: true,
+    });
+    expect(badSaveRes.verdict).toBe("mismatch");
+    expect(badSaveRes.changedNumbers).toContain("table:L1-ref");
+
+    const repSrc = parseSourcePage(
+      "++ Trapper\nYou gain the Trap sphere.\n\nThis replaces survivalist.\n",
+    );
+    const repMd = [
+      "---",
+      "id: trapper",
+      "name: Trapper",
+      "replaces:",
+      "  - survivalist",
+      "---",
+      "",
+      "You gain the Trap sphere.",
+    ].join("\n");
+    const repRes = validateInventoryItem({
+      page: { slug: "venator", system: "guile", category: "archetype" },
+      item: {
+        id: "trapper",
+        name: "Trapper",
+        kind: "archetype-feature",
+        repo_path: "tr.md",
+      },
+      parsedSource: repSrc,
+      rawMarkdown: repMd,
+      isSharedFile: false,
+    });
+    expect(repRes.verdict).toBe("equivalent");
+  });
+
+  it("allows verbatim same-page bundled extras but STILL catches number drift, sign flips, negation flips, and truncation", () => {
+    const pageSrc = parseSourcePage(
+      [
+        "++ Parent Rule",
+        "You gain a +2 bonus to Perception checks and can see in dim light.",
+        "++ Child Option",
+        "At 5th level, you cannot be flanked by creatures with fewer Hit Dice than you.",
+      ].join("\n"),
+    );
+    const bundledMd = [
+      "---",
+      "id: parent-rule",
+      "name: Parent Rule",
+      "---",
+      "",
+      "You gain a +2 bonus to Perception checks and can see in dim light.",
+      "",
+      "At 5th level, you cannot be flanked by creatures with fewer Hit Dice than you.",
+    ].join("\n");
+    const baseOpts = {
+      page: { slug: "test-page", system: "might", category: "archetype" },
+      item: {
+        id: "parent-rule",
+        name: "Parent Rule",
+        kind: "archetype-feature",
+        repo_path: "p.md",
+      },
+      parsedSource: pageSrc,
+      isSharedFile: false,
+    };
+
+    const okBundled = validateInventoryItem({
+      ...baseOpts,
+      rawMarkdown: bundledMd,
+    });
+    expect(["exact", "equivalent", "minor-drift"]).toContain(okBundled.verdict);
+
+    const numDrift = validateInventoryItem({
+      ...baseOpts,
+      rawMarkdown: bundledMd.replace("+2 bonus", "+3 bonus"),
+    });
+    expect(numDrift.verdict).toBe("mismatch");
+
+    const signFlip = validateInventoryItem({
+      ...baseOpts,
+      rawMarkdown: bundledMd.replace("+2 bonus", "-2 bonus"),
+    });
+    expect(signFlip.verdict).toBe("mismatch");
+
+    const negFlip = validateInventoryItem({
+      ...baseOpts,
+      rawMarkdown: bundledMd.replace("can see", "cannot see"),
+    });
+    expect(negFlip.verdict).toBe("mismatch");
+
+    const midNeg = validateInventoryItem({
+      ...baseOpts,
+      rawMarkdown: bundledMd.replace("and can see", "and not can see"),
+    });
+    expect(midNeg.verdict).toBe("mismatch");
+
+    const truncated = validateInventoryItem({
+      ...baseOpts,
+      rawMarkdown: [
+        "---",
+        "id: parent-rule",
+        "name: Parent Rule",
+        "---",
+        "",
+        "You gain a +2 bonus.",
+      ].join("\n"),
+    });
+    expect(truncated.verdict).toBe("mismatch");
+
+    const subheadingSrc = parseSourcePage(
+      [
+        "++++ Blast Rule",
+        "You unleash a beam of energy within close range as a standard action.",
+        "",
+        "**Radiation**",
+        "Targets exposed to this effect take 2d6 points of Constitution drain and must save at DC 18.",
+      ].join("\n"),
+    );
+    const subheadingDriftedMd = [
+      "---",
+      "id: blast-rule",
+      "name: Blast Rule",
+      "---",
+      "",
+      "You unleash a beam of energy within close range as a standard action.",
+      "",
+      "**Radiation**",
+      "Targets exposed to this effect take 5d6 points of Constitution drain and must save at DC 18.",
+    ].join("\n");
+    const subheadingRes = validateInventoryItem({
+      page: { slug: "test-sub", system: "power", category: "sphere" },
+      item: {
+        id: "blast-rule",
+        name: "Blast Rule",
+        kind: "talent",
+        repo_path: "br.md",
+      },
+      parsedSource: subheadingSrc,
+      rawMarkdown: subheadingDriftedMd,
+      isSharedFile: false,
+      hasSiblingFiles: true,
+    });
+    expect(subheadingRes.verdict).toBe("mismatch");
+
+    const nestedTableSrc = parseSourcePage(
+      [
+        "++++ Overwhelming Sensations",
+        "Creatures entering the area must make a Fortitude save or suffer a random effect from the following table.",
+        "",
+        "**Table: Overwhelming Sensations**",
+        "||~ d4 ||~ Effect ||",
+        "|| 1 || Blinded for 1 round. ||",
+        "|| 2 || Deafened for 1 round. ||",
+      ].join("\n"),
+    );
+    const nestedTableDriftedMd = [
+      "---",
+      "id: overwhelming-sensations",
+      "name: Overwhelming Sensations",
+      "---",
+      "",
+      "Creatures entering the area must succeed at a Fortitude save or suffer a random effect on Table: Overwhelming Sensations.",
+      "",
+      "**Table: Overwhelming Sensations**",
+      "",
+      "| d4 | Effect |",
+      "| --- | --- |",
+      "| 1 | Blinded for 1 round. |",
+      "| 2 | Deafened for 1 round. |",
+    ].join("\n");
+    const nestedTableRes = validateInventoryItem({
+      page: { slug: "illusion", system: "power", category: "sphere" },
+      item: {
+        id: "overwhelming-sensations",
+        name: "Overwhelming Sensations",
+        kind: "talent",
+        repo_path: "os.md",
+      },
+      parsedSource: nestedTableSrc,
+      rawMarkdown: nestedTableDriftedMd,
+      isSharedFile: false,
+    });
+    expect(nestedTableRes.verdict).toBe("mismatch");
+
+    const longSrc = parseSourcePage(
+      [
+        "++ Long Ability",
+        "Whenever you activate this ability during combat while standing on solid ground, your allies within close range gain a morale bonus on attack rolls and saving throws against fear effects for the duration of the encounter until your concentration ends.",
+      ].join("\n"),
+    );
+    const fabricatedReplacementMd = [
+      "---",
+      "id: long-ability",
+      "name: Long Ability",
+      "---",
+      "",
+      "Whenever you activate this ability during combat while standing on solid ground, your allies within close range gain a morale bonus on attack rolls and saving throws against completely invented phantom banana waffles for the duration of the encounter until your concentration ends.",
+    ].join("\n");
+    const replacedRes = validateInventoryItem({
+      page: { slug: "test-replace", system: "might", category: "sphere" },
+      item: {
+        id: "long-ability",
+        name: "Long Ability",
+        kind: "talent",
+        repo_path: "la.md",
+      },
+      parsedSource: longSrc,
+      rawMarkdown: fabricatedReplacementMd,
+      isSharedFile: false,
+    });
+    expect(replacedRes.verdict).toBe("mismatch");
+  });
 });

@@ -38,10 +38,10 @@ export function measureSphereImages(html, distDir) {
   if (sources.size === 0) throw new Error("Sphere templates contain no images");
 
   const images = [...sources].map((source) => {
-    if (!source?.startsWith("/spheres-wiki/_astro/")) {
+    if (!source?.startsWith("/_astro/")) {
       throw new Error(`Sphere image must use a local built asset: ${source}`);
     }
-    const asset = path.resolve(distDir, source.slice("/spheres-wiki/".length));
+    const asset = path.resolve(distDir, source.slice(1));
     if (!asset.startsWith(`${path.resolve(distDir)}/`)) {
       throw new Error(`Sphere image escapes dist: ${source}`);
     }

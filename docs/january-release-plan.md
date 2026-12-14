@@ -1,6 +1,6 @@
 # Spheres Wiki — January 2027 Public Release Plan
 
-**Baseline commit:** `af74d301e` (`origin/main`, rebased onto `t3/pre-release-audit`)  
+**Baseline commit:** `89bcb0cc1` (`origin/main`, merged onto `t3/pre-release-audit`, including `#246`, `#247`, `#248`, `#250`)  
 **Audit date:** 2026-12-13  
 **Target release:** January 2027 public launch on `https://spheres.wiki`
 
@@ -8,9 +8,9 @@
 
 ## Confirmed Launch Decisions
 
-1. **Launch domain (`https://spheres.wiki`):** The site will launch on the custom root domain `https://spheres.wiki` (`base: "/"`). Keep `astro.config.mjs` at `https://taylorturnerit.github.io` and `/spheres-wiki/` during remediation work, then flip everything atomically using the [Domain Cutover Checklist](#sphereswiki-domain-cutover-checklist) once DNS is ready.
+1. **Launch domain (`https://spheres.wiki` — completed):** The site is migrated to custom root domain `https://spheres.wiki` at root base path `/` via PRs `#247` and `#250` (`SITE_ORIGIN = "https://spheres.wiki"`, `astro.config.mjs` `base: "/"`).
 2. **Wikidot continuity and permissions:** Spheres Wiki is the direct continuation of the legacy Drop Dead Studios Spheres of Power Wikidot site. Existing Product Identity (`Skybourne`, `Faerie`, Lost Spheres proper names) and publisher logo permissions carry over without needing new legal clearances.
-3. **Contact email (`admin@spheres.wiki`):** Use `admin@spheres.wiki` (behind `ScrapeProof.astro`) on `/contact/` and reference it on `/privacy/` for `SPEC V13`.
+3. **Contact email (`admin@spheres.wiki` — forwarding active):** `admin@spheres.wiki` forwarding rule is live, rendered behind `ScrapeProof.astro` on `/contact/`, and referenced on `/privacy/` for `SPEC V13`.
 4. **Automatic OGL Section 15 notices:** Each commercial book stores its verbatim OGL Section 15 copyright notice in `_book.yaml` (`oglNotice`), `/legal/` renders missing notices automatically, and `tests/lib/book-yaml.test.ts` fails if any live commercial book lacks coverage in either `legal.md` or `oglNotice`.
 5. **Credential remediation (completed on `origin`):** `scripts/download_missing_covers.py` previously exposed DriveThruRPG account cookies and a customer JWT in historical git history. The script has been rewritten without cookies, credentials were rotated, and `git filter-repo --path scripts/download_missing_covers.py --invert-paths --force` surgically removed ONLY that file's history from `origin` (preserving all other commit history). Remaining local clones (for example `/Users/taylor/Projects/spheres-wiki`) should sync with `git fetch --all --prune && git reset --hard origin/main`.
 
@@ -56,13 +56,13 @@ Items marked `[x]` are targeted for the initial P0 remediation pass on `t3/pre-r
 - [x] **Fix local `bun run test` failure (`tests/lib/parsePolishedDark.test.ts:386`):** Reconcile `scripts/parse-polished-dark.mjs` with the intentional removal of the duplicate italic tagline in `dark.md` (`35d1bc8ab`) so `bun run test` passes with or without the local Wikidot archive.
 - [x] **Verify `divine-talents.md` (`src/content/__built-in__/champions/articles/divine-talents.md`):** Confirmed commit `#243` (`667e2c531`) restored `Special Thanks`, `About`, general rules, `Giving Deific Talents To Characters`, and character/plot examples from `divine-talents.txt`.
 - [x] **Verify sampled Wikidot truncations and edition splits:** Confirmed `#243` repaired `detect-thoughts.md`, `technomancy.md`, `wild-magic-technomancy.md`, `corp-criadhach.md`, and Equipment talent `Associated Feat:` paragraphs (`two-handed-combat`, `cavalry-ready`, `goblin-heritage`, `two-handed-master`); verified `aggravating-vegetation.md`, `air-ball.md`, `bardic-magic.md`, and `addled.md` accurately match their Original vs Ultimate SoP editions in the Wikidot archive.
-- [ ] **Complete remaining Wikidot mismatch burndown (`docs/entry-validation-report.md`):** Triage the remaining items in the `docs/entry-validation-proof.jsonl` mismatch buckets to eliminate any remaining missing rules paragraphs, dropped negations, or wrong dice/DC values, then re-run `bun run validate-entries`.
+- [ ] **Complete remaining Wikidot mismatch burndown (`docs/entry-validation-report.md`):** PR `#248` (merged from `origin/main`) completed Stage 3B reconciliation, reducing true repo/converter drift (excluding original-wiki self-conflicts) to `177` `mismatch` (`0.6%`), `262` `minor-drift` (`0.9%`), `1` `missing`, and `1` `unlocated` out of `30,356` evaluated items (`0` raw markup leaks). Triage those remaining items and re-run `bun run validate-entries`.
 
 ---
 
 ### P1 — High Priority (Strongly Recommended Before Launch)
 
-1. **`spheres.wiki` custom domain cutover:** Execute the full [Domain Cutover Checklist](#sphereswiki-domain-cutover-checklist) once DNS and hosting are configured.
+1. [x] **`spheres.wiki` custom domain cutover:** Site migrated to `https://spheres.wiki` at root base path `/` via PRs `#247` and `#250`, and `admin@spheres.wiki` email forwarding is active. See [Domain Cutover Status](#sphereswiki-domain-cutover-status).
 2. [x] **Search & Quick Search polish:**
    - [src/lib/searchClient.ts](/Users/taylor/.t3/worktrees/spheres-wiki/t3-86c4caa7-4731dfc5d1839e8d/src/lib/searchClient.ts): Route `drawback`, `boon`, and `tradition` type filters with 2+ char queries through `browseManifest`, clear stale `#sp-results` on error, add a Retry button, and move live announcements cleanly to `#sp-status`.
    - [src/lib/quickSearch.ts](/Users/taylor/.t3/worktrees/spheres-wiki/t3-86c4caa7-4731dfc5d1839e8d/src/lib/quickSearch.ts): Reuse `loadPagefind()`, handle offline fetch errors distinctly from `"No results found"`, debounce `input` (`180ms`), clear `.is-selected` on close, sync `aria-activedescendant`, and dismiss on `focusout`.
@@ -100,22 +100,16 @@ Items marked `[x]` are targeted for the initial P0 remediation pass on `t3/pre-r
 
 ---
 
-## `spheres.wiki` Domain Cutover Checklist
+## `spheres.wiki` Domain Cutover Status
 
-Run this dedicated cutover PR only when DNS (`A` / `AAAA` records for apex `spheres.wiki` and `CNAME` for `www`) and GitHub Pages custom domain verification are ready:
+Domain cutover to `https://spheres.wiki` at root base path `/` was completed across `origin/main` (`#247`, `#250`) and merged into `t3/pre-release-audit`:
 
-| Step | File / Surface | Current Value | Target Value |
-| --- | --- | --- | --- |
-| 1 | `public/CNAME` | *(absent)* | Create containing `spheres.wiki` |
-| 2 | `astro.config.mjs` (`siteBase`, `site`, `redirects`) | `site: "https://taylorturnerit.github.io"`, `siteBase = "/spheres-wiki/"` | `site: "https://spheres.wiki"`, `siteBase = "/"` |
-| 3 | `public/robots.txt` -> `src/pages/robots.txt.ts` | Static `/spheres-wiki/` and `taylorturnerit.github.io` | Dynamic `APIRoute` using `Astro.site` and `url(...)` |
-| 4 | Fallback `siteOrigin` (`Base.astro:40`, `Breadcrumb.astro:24`, `rss.xml.ts:8`, `tabs/[slug].astro:55`) | `https://taylorturnerit.github.io` | Shared `SITE_ORIGIN` constant `https://spheres.wiki` |
-| 5 | `src/lib/url.ts:3-4` | `import.meta.env.BASE_URL.slice(0, -1) + path` | Verify root `/` behavior: `BASE_URL === "/"` yields `"" + "/path"` -> `"/path"`; normalize leading `/` cleanly |
-| 6 | `.github/workflows/deploy.yml:140` | `http://127.0.0.1:4321/spheres-wiki/` | `http://127.0.0.1:4321/` |
-| 7 | `lighthouserc.json:5-14` | `http://127.0.0.1:4321/spheres-wiki/...` | `http://127.0.0.1:4321/...` |
-| 8 | `scripts/check-links.mjs:11-12,61` | `BASE_PATH = "/spheres-wiki/"` | Read `base` from `astro.config.mjs` or update to `"/"` |
-| 9 | `scripts/check-content-routes.mjs:219` | `https://taylorturnerit.github.io/spheres-wiki` | Read `site` + `base` from `astro.config.mjs` (`https://spheres.wiki`) |
-| 10 | `scripts/lib/image-payload.mjs:41,44` | `"/spheres-wiki/_astro/"` | `"/_astro/"` (or derive from `base`) |
-| 11 | `tests/e2e/view-transition-smoke.mjs:17` & `scripts/fuzz-ux.mjs:6,31` | `http://127.0.0.1:4321/spheres-wiki` | `http://127.0.0.1:4321` |
-| 12 | Unit tests (`seoFeeds.test.ts`, `lighthouse-config.test.ts`, `uiContracts.test.ts`, `url.test.ts`, `prereq-links.test.ts`, `searchClient.test.ts`, `browseFilterClient.test.ts`) | `/spheres-wiki/` assertions | Update config-coupled assertions (`lighthouse-config`, `uiContracts`) for `/` |
-| 13 | GitHub Repository Settings | Pages on `github.io/spheres-wiki/` | Configure Custom Domain `spheres.wiki`, Enforce HTTPS, verify live cutover |
+| Item | File / Surface | Cutover State |
+| --- | --- | --- |
+| 1 | `astro.config.mjs` | Updated to `site: "https://spheres.wiki"`, `siteBase = "/"` |
+| 2 | `src/config/site.ts` & fallbacks (`Base.astro`, `Breadcrumb.astro`, `rss.xml.ts`, `tabs/[slug].astro`) | Shared `SITE_ORIGIN = "https://spheres.wiki"` constant in use |
+| 3 | `public/robots.txt` | Updated to `Disallow: /power/casting-traditions/tabs/` and `Sitemap: https://spheres.wiki/sitemap-index.xml` |
+| 4 | `.github/workflows/deploy.yml` & `lighthouserc.json` | Updated Preview health check and Lighthouse URLs to `http://127.0.0.1:4321/...` |
+| 5 | `scripts/` & `tests/e2e/view-transition-smoke.mjs` | Updated `check-links.mjs`, `check-content-routes.mjs`, `image-payload.mjs`, `fuzz-ux.mjs`, and `view-transition-smoke.mjs` to `/` and `https://spheres.wiki` |
+| 6 | Unit test suites (`#250` + P0/P1 tests) | Updated all root fixture assertions to `/` while preserving the explicit subpath regression test in `tests/lib/headerSearch.test.ts` |
+| 7 | Email & DNS cutover | Custom domain migrated to `spheres.wiki` and `admin@spheres.wiki` forwarding rule created |

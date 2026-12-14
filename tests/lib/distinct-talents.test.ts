@@ -117,7 +117,7 @@ describe("V85 — real same-name talent content", () => {
   });
 
   it("exposes both same-name pairs as separate search results", async () => {
-    vi.stubEnv("BASE_URL", "/spheres-wiki/");
+    vi.stubEnv("BASE_URL", "/");
     vi.spyOn(resolution, "resolveEntries").mockResolvedValue(realMaps());
     const manifest = await buildSearchManifest();
     expect(manifest).toHaveLength(4);
@@ -126,7 +126,7 @@ describe("V85 — real same-name talent content", () => {
         expect.objectContaining({
           title: name,
           type: "talent",
-          url: `/spheres-wiki/power/${sphere}/${id}/`,
+          url: `/power/${sphere}/${id}/`,
         }),
       );
     }

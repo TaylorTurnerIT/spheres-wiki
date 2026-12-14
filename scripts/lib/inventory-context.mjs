@@ -204,7 +204,9 @@ function bookRankForPage(relRepo, page) {
   const book = relRepo.split("/")[2] ?? "";
   if (page.slug.startsWith("old-")) {
     if (book === "spheres-of-power" || book === "the-wraith") return 0;
-    if (book === "ultimate-spheres-of-power") return 2;
+    if (book === "ultimate-spheres-of-power" || book === "spheres-of-origin") {
+      return 2;
+    }
     return 1;
   }
   return book === "ultimate-spheres-of-power" ? 0 : 1;
@@ -234,8 +236,12 @@ function pageDocuments(page, repoPaths, context) {
 }
 
 function namedRecords(item, context) {
-  return itemNameKeys(item).flatMap(
+  const recs = itemNameKeys(item).flatMap(
     (key) => context.maps.named.get(compactKey(key)) ?? [],
+  );
+  if (item.kind !== "fcb") return recs;
+  return recs.filter(
+    (rec) => !(rec.type === "article" && rec.id.endsWith("-fcbs")),
   );
 }
 
@@ -275,10 +281,78 @@ function structuredTradition(item, blocks, docs, context) {
   };
 }
 
+function owningFcbIds(page) {
+  const owner = page.slug
+    .replace(/^(?:old|polished)-/, "")
+    .replace(/-class$/, "");
+  return new Set([`${owner}-fcbs`, "practitioner-fcbs", "champion-fcbs"]);
+}
+
+function isForeignFcbDoc(doc, ownedIds, context) {
+  const rec = context.index.byRelRepo.get(doc.relRepo);
+  return (
+    rec?.type === "article" && rec.id.endsWith("-fcbs") && !ownedIds.has(rec.id)
+  );
+}
+
+function collectFcbCandidates(docs, ownedIds, context) {
+  const seen = new Set(docs.map((d) => d.relRepo));
+  const candidates = [...docs];
+  for (const fcbId of ownedIds) {
+    for (const rec of context.index.articlesById?.get(fcbId) ?? []) {
+      if (seen.has(rec.relRepo)) continue;
+      seen.add(rec.relRepo);
+      candidates.push(context.readDocument(rec.relRepo));
+    }
+  }
+  return candidates;
+}
+
+function matchOwningFcbDoc(page, item, docs, context) {
+  const m =
+    item.kind === "fcb"
+      ? String(item.id ?? "").match(/^([a-z-]+)-fcb-([a-z-]+)$/)
+      : null;
+  if (!m) return null;
+  const raceToken = ` ${m[2].replaceAll("-", " ")} `;
+  const ownedIds = owningFcbIds(page);
+  for (const doc of collectFcbCandidates(docs, ownedIds, context)) {
+    const rec = context.index.byRelRepo.get(doc.relRepo);
+    if (
+      rec?.type === "article" &&
+      ownedIds.has(rec.id) &&
+      doc.words.includes(raceToken)
+    ) {
+      return {
+        verdict: "present",
+        relRepo: doc.relRepo,
+        evidence: TEXT_EVIDENCE,
+      };
+    }
+  }
+  return null;
+}
+
+function orderDocsForItem(docs, item, page, context) {
+  const ownedIds = item.kind === "fcb" ? owningFcbIds(page) : null;
+  const eligible = ownedIds
+    ? docs.filter((d) => !isForeignFcbDoc(d, ownedIds, context))
+    : docs;
+  const ownIdx = item.repo_path
+    ? eligible.findIndex((d) => d.relRepo === item.repo_path)
+    : -1;
+  return ownIdx > 0
+    ? [eligible[ownIdx], ...eligible.filter((_, i) => i !== ownIdx)]
+    : eligible;
+}
+
 function weighItem(page, item, parsed, docs, context) {
+  const fcbMatch = matchOwningFcbDoc(page, item, docs, context);
+  if (fcbMatch) return fcbMatch;
   const blocks = findSourceBlocks(parsed, item);
+  const ordered = orderDocsForItem(docs, item, page, context);
   const local = {
-    ...weighEvidence(blocks, docs),
+    ...weighEvidence(blocks, ordered),
     evidence: TEXT_EVIDENCE,
   };
   if (local.verdict === "present" || local.verdict === "unlocated") {

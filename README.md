@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://taylorturnerit.github.io/spheres-wiki/">
+<a href="https://spheres.wiki/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/hero-light.svg">
@@ -10,7 +10,7 @@
 
 <br>
 
-[![Live site](https://img.shields.io/badge/live_site-open_the_wiki-990000?style=for-the-badge&logo=github&logoColor=white)](https://taylorturnerit.github.io/spheres-wiki/)
+[![Live site](https://img.shields.io/badge/live_site-open_the_wiki-990000?style=for-the-badge&logo=github&logoColor=white)](https://spheres.wiki/)
 [![Build and Deploy](https://img.shields.io/github/actions/workflow/status/TaylorTurnerIT/spheres-wiki/deploy.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build%20%26%20deploy)](https://github.com/TaylorTurnerIT/spheres-wiki/actions/workflows/deploy.yml)
 [![Status: pre-release](https://img.shields.io/badge/status-pre--release-174b93?style=for-the-badge)](https://github.com/TaylorTurnerIT/spheres-wiki/issues)
 
@@ -21,10 +21,10 @@
 [![Biome](https://img.shields.io/badge/lint-Biome-5A2D96?style=flat-square&logo=biome&logoColor=white&labelColor=1c1c1c)](https://biomejs.dev/)
 [![Fallow](https://img.shields.io/badge/audit-Fallow-165A1C?style=flat-square&labelColor=1c1c1c)](./FALLOW_GUIDE.md)
 [![Vitest](https://img.shields.io/badge/tests-Vitest-165A1C?style=flat-square&logo=vitest&logoColor=white&labelColor=1c1c1c)](https://vitest.dev/)
-[![No analytics](https://img.shields.io/badge/analytics-none-6b5f58?style=flat-square&labelColor=1c1c1c)](https://taylorturnerit.github.io/spheres-wiki/privacy/)
+[![No analytics](https://img.shields.io/badge/analytics-none-6b5f58?style=flat-square&labelColor=1c1c1c)](https://spheres.wiki/privacy/)
 [![Content: OGL 1.0a](https://img.shields.io/badge/content-OGL_1.0a-6b5f58?style=flat-square&labelColor=1c1c1c)](#legal)
 
-**[Open the wiki](https://taylorturnerit.github.io/spheres-wiki/)** &nbsp;·&nbsp;
+**[Open the wiki](https://spheres.wiki/)** &nbsp;·&nbsp;
 [Quick start](#quick-start) &nbsp;·&nbsp;
 [Add content](#adding-content) &nbsp;·&nbsp;
 [SPEC](./SPEC.md) &nbsp;·&nbsp;
@@ -41,7 +41,7 @@ Spheres Wiki is a static reference wiki for the **Spheres** tabletop RPG system 
 <h2 align="center">The Four Systems</h2>
 
 <p align="center">
-  <a href="https://taylorturnerit.github.io/spheres-wiki/power/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-power-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-power-light.svg"><img alt="Spheres of Power — Magic Spheres: Build custom spellcasters from magical spheres — talents over spell slots." src="docs/assets/readme/system-power-light.svg" width="24%"></picture></a><a href="https://taylorturnerit.github.io/spheres-wiki/might/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-might-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-might-light.svg"><img alt="Spheres of Might — Combat Spheres: Craft fighters, archers, and commanders with talents, not rigid feat trees." src="docs/assets/readme/system-might-light.svg" width="24%"></picture></a><a href="https://taylorturnerit.github.io/spheres-wiki/guile/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-guile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-guile-light.svg"><img alt="Spheres of Guile — Skill Spheres: Run organizations, craft masterworks, and infiltrate networks with real weight." src="docs/assets/readme/system-guile-light.svg" width="24%"></picture></a><a href="https://taylorturnerit.github.io/spheres-wiki/champions/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-champions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-champions-light.svg"><img alt="Champions of the Spheres — Multi-System: Blend magic and martial training to fight and cast in equal measure." src="docs/assets/readme/system-champions-light.svg" width="24%"></picture></a>
+  <a href="https://spheres.wiki/power/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-power-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-power-light.svg"><img alt="Spheres of Power — Magic Spheres: Build custom spellcasters from magical spheres — talents over spell slots." src="docs/assets/readme/system-power-light.svg" width="24%"></picture></a><a href="https://spheres.wiki/might/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-might-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-might-light.svg"><img alt="Spheres of Might — Combat Spheres: Craft fighters, archers, and commanders with talents, not rigid feat trees." src="docs/assets/readme/system-might-light.svg" width="24%"></picture></a><a href="https://spheres.wiki/guile/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-guile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-guile-light.svg"><img alt="Spheres of Guile — Skill Spheres: Run organizations, craft masterworks, and infiltrate networks with real weight." src="docs/assets/readme/system-guile-light.svg" width="24%"></picture></a><a href="https://spheres.wiki/champions/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/system-champions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/system-champions-light.svg"><img alt="Champions of the Spheres — Multi-System: Blend magic and martial training to fight and cast in equal measure." src="docs/assets/readme/system-champions-light.svg" width="24%"></picture></a>
 </p>
 
 <p align="center"><img src="docs/assets/readme/divider.svg" width="100%" alt=""></p>
@@ -66,7 +66,7 @@ Spheres Wiki is a static reference wiki for the **Spheres** tabletop RPG system 
   <tr>
     <td width="33%" valign="top">
       <h4>🛡️ Private by design</h4>
-      Self-hosted Cinzel and Crimson Text fonts. No CDN, no analytics, no tracking. Every <code>localStorage</code> key is documented on <a href="https://taylorturnerit.github.io/spheres-wiki/privacy/">/privacy/</a>.
+      Self-hosted Cinzel and Crimson Text fonts. No CDN, no analytics, no tracking. Every <code>localStorage</code> key is documented on <a href="https://spheres.wiki/privacy/">/privacy/</a>.
     </td>
     <td width="33%" valign="top">
       <h4>🎨 Themeable tome</h4>
@@ -91,7 +91,7 @@ git clone https://github.com/TaylorTurnerIT/spheres-wiki.git
 cd spheres-wiki
 git lfs install && git lfs pull
 bun install
-bun run dev        # → http://localhost:4321/spheres-wiki/
+bun run dev        # → http://localhost:4321/
 ```
 
 > [!TIP]
@@ -255,7 +255,7 @@ docs/                   supporting docs and README artwork (docs/assets/readme/)
 
 <br>
 
-- Route every internal link through `url()` (`src/lib/url.ts`). Hard-coded `/…` paths break under the `/spheres-wiki/` base.
+- Route every internal link through `url()` (`src/lib/url.ts`) so links stay base-path safe.
 - Bind interactive scripts on `astro:page-load`, not `DOMContentLoaded`. View Transitions replace the DOM.
 - Use the shared primitives (`EntryCard`, `EntryDetailPage`, `SectionHeading`, `TabbedContent`, `tocEngine`, `collapseClient`, `systemCssKey()`). `scripts/check-idioms.mjs` blocks known reimplementations.
 - Use per-system color only through `--clr-ns` and `--clr-active`. Never add per-system accent blocks.
@@ -268,12 +268,12 @@ docs/                   supporting docs and README artwork (docs/assets/readme/)
 
 Game rules on this wiki are Open Game Content under the **Open Game License v1.0a**. *Spheres of Power*, *Spheres of Might*, *Spheres of Guile*, and *Champions of the Spheres* are published by **Drop Dead Studios, LLC**. Drop Dead Studios Product Identity is used with permission and is not Open Game Content. Site material that the OGL does not cover is under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
-Pathfinder is a registered trademark of Paizo Publishing, LLC, used under the Pathfinder Roleplaying Game Compatibility License. Paizo does not guarantee compatibility and does not endorse this product. The full notices and OGL text are on the [Legal & OGL page](https://taylorturnerit.github.io/spheres-wiki/legal/) ([source](./src/content/__built-in__/articles/legal.md)).
+Pathfinder is a registered trademark of Paizo Publishing, LLC, used under the Pathfinder Roleplaying Game Compatibility License. Paizo does not guarantee compatibility and does not endorse this product. The full notices and OGL text are on the [Legal & OGL page](https://spheres.wiki/legal/) ([source](./src/content/__built-in__/articles/legal.md)).
 
 <p align="center"><img src="docs/assets/readme/divider.svg" width="100%" alt=""></p>
 
 <div align="center">
 
-<a href="https://taylorturnerit.github.io/spheres-wiki/"><img src="public/favicon.svg" width="56" alt="Spheres Wiki crest"></a>
+<a href="https://spheres.wiki/"><img src="public/favicon.svg" width="56" alt="Spheres Wiki crest"></a>
 
 </div>
