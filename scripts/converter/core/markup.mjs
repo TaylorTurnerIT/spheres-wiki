@@ -412,7 +412,7 @@ function joinMultilineSuperscripts(text) {
 }
 
 function isPipeRowBreak(trimmed) {
-  return !trimmed || /^\+{1,6}\s/.test(trimmed) || trimmed.startsWith("||");
+  return !trimmed || /^\+{1,6}\*?\s/.test(trimmed) || trimmed.startsWith("||");
 }
 
 function stripTrailingUnderscore(line) {
@@ -613,6 +613,11 @@ function rowColCount(row) {
   return row.reduce((sum, c) => sum + c.span, 0);
 }
 
+function formatMergedHeaderCell(superText, subText) {
+  if (superText && subText) return `${superText} (${subText})`;
+  return superText || subText;
+}
+
 function tryMergeSuperHeader(row0, row1, options) {
   const hasSpan = row0.some((c) => c.span > 1);
   if (!hasSpan || !row1.every((c) => c.isHeader)) return null;
@@ -624,11 +629,41 @@ function tryMergeSuperHeader(row0, row1, options) {
     const superText = cleanInlineMarkdown(superCell.text, options);
     for (let k = 0; k < superCell.span; k++) {
       const subText = cleanInlineMarkdown(row1[colIdx]?.text ?? "", options);
-      merged.push(superText ? `${superText} (${subText})` : subText);
+      merged.push(formatMergedHeaderCell(superText, subText));
       colIdx++;
     }
   }
   return merged;
+}
+
+/**
+ * Expand Wikidot `||~ ||||~ ...` colspan super-headers into flat header text
+ * matching `convertPipeTable` so token-conservation diffs don't report false drifts.
+ * @param {string} rawText
+ * @returns {string}
+ */
+export function expandPipeSuperHeadersForDiff(rawText) {
+  const lines = String(rawText ?? "").split("\n");
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const cur = lines[i].trim();
+    const next = lines[i + 1]?.trim() ?? "";
+    if (cur.startsWith("||") && next.startsWith("||")) {
+      const r0 = parsePipeCells(cur);
+      const r1 = parsePipeCells(next);
+      const merged =
+        r0.length > 0 && r0.every((c) => c.isHeader)
+          ? tryMergeSuperHeader(r0, r1, {})
+          : null;
+      if (merged) {
+        out.push(`| ${merged.join(" | ")} |`);
+        i++;
+        continue;
+      }
+    }
+    out.push(lines[i]);
+  }
+  return out.join("\n");
 }
 
 function isRowHeaderOnly(parsedRows) {
@@ -722,7 +757,7 @@ function findMinHeadingLevel(lines) {
   let minLevel = 6;
   let inCode = false;
   for (const line of lines) {
-    const trimmed = line.trim();
+    const trimmed = line.trim().replace(/^>\s*/, "");
     if (/^\[\[code\b/i.test(trimmed)) inCode = true;
     else if (/^\[\[\/code\]\]$/i.test(trimmed)) inCode = false;
     else if (!inCode) {
@@ -737,11 +772,14 @@ function ensureBlankLine(out) {
   if (out.length > 0 && out[out.length - 1].trim() !== "") out.push("");
 }
 
-function flushTable(tableBuffer, out, options) {
+function flushTable(tableBuffer, out, options, state) {
   if (tableBuffer.length === 0) return;
   ensureBlankLine(out);
-  out.push(...convertPipeTable(tableBuffer, options), "");
+  const rows = convertPipeTable(tableBuffer, options);
+  const prefix = state?.tableQuotePrefix ?? "";
+  out.push(...(prefix ? rows.map((r) => `${prefix}${r}`) : rows), "");
   tableBuffer.length = 0;
+  if (state) state.tableQuotePrefix = "";
 }
 
 function pushCodeLine(rawLine, out) {
@@ -865,19 +903,75 @@ function processListOrProseLine(rawLine, state, out, options) {
   out.push(state.inNote && cleaned.trim() ? `> ${cleaned.trim()}` : cleaned);
 }
 
+function formatHeadingLine(headingMatch, state, options, quotePrefix) {
+  const depth = Math.min(
+    6,
+    Math.max(2, headingMatch[1].length - state.minHeading + 2),
+  );
+  const text = cleanInlineMarkdown(headingMatch[2].trim(), options);
+  return `${quotePrefix}${"#".repeat(depth)} ${text}`;
+}
+
+function processQuotedStructuralLine(trimmed, state, out, options) {
+  const qMatch = trimmed.match(/^>\s?(.*)$/);
+  if (!qMatch) return false;
+  const inner = qMatch[1].trim();
+  if (inner.startsWith("||")) {
+    if (state.tableBuffer.length > 0 && state.tableQuotePrefix !== "> ") {
+      flushTable(state.tableBuffer, out, options, state);
+    }
+    state.orderedCount = 0;
+    state.tableQuotePrefix = "> ";
+    state.tableBuffer.push(inner);
+    return true;
+  }
+  const headingMatch = inner.match(/^(\+{1,6})\*?\s+(.+)$/);
+  if (!headingMatch) return false;
+  flushTable(state.tableBuffer, out, options, state);
+  state.orderedCount = 0;
+  out.push(formatHeadingLine(headingMatch, state, options, "> "));
+  return true;
+}
+
+function appendPipeRowToBuffer(trimmed, state, out, options) {
+  if (!trimmed.startsWith("||")) return false;
+  if (state.tableBuffer.length > 0 && state.tableQuotePrefix !== "") {
+    flushTable(state.tableBuffer, out, options, state);
+  }
+  state.orderedCount = 0;
+  state.tableQuotePrefix = "";
+  state.tableBuffer.push(trimmed);
+  return true;
+}
+
+function processRuleOrHeadingLine(trimmed, state, out, options) {
+  if (/^(?:-{4,}|~{4,}|={4,})$/.test(trimmed)) {
+    state.orderedCount = 0;
+    ensureBlankLine(out);
+    if (out.at(-1) !== "---") out.push("---", "");
+    return true;
+  }
+  const headingMatch = trimmed.match(/^(\+{1,6})\*?\s+(.+)$/);
+  if (!headingMatch) return false;
+  state.orderedCount = 0;
+  ensureBlankLine(out);
+  out.push(formatHeadingLine(headingMatch, state, options, ""), "");
+  return true;
+}
+
 function processBodyLine(rawLine, state, out, options) {
   const trimmed = rawLine.trim();
   if (state.inCode && !/^\[\[\/code\]\]$/i.test(trimmed)) {
     pushCodeLine(rawLine, out);
     return;
   }
-  if (trimmed.startsWith("||")) {
-    state.orderedCount = 0;
-    state.tableBuffer.push(trimmed);
+  if (
+    appendPipeRowToBuffer(trimmed, state, out, options) ||
+    processQuotedStructuralLine(trimmed, state, out, options)
+  ) {
     return;
   }
-  flushTable(state.tableBuffer, out, options);
-
+  flushTable(state.tableBuffer, out, options, state);
   if (
     handleDirectiveLine(trimmed, state, out, options) ||
     isSourceOnlyLine(trimmed)
@@ -885,27 +979,9 @@ function processBodyLine(rawLine, state, out, options) {
     state.orderedCount = 0;
     return;
   }
-  if (/^(?:-{4,}|~{4,}|={4,})$/.test(trimmed)) {
-    state.orderedCount = 0;
-    ensureBlankLine(out);
-    if (out.at(-1) !== "---") out.push("---", "");
-    return;
+  if (!processRuleOrHeadingLine(trimmed, state, out, options)) {
+    processListOrProseLine(rawLine, state, out, options);
   }
-  const headingMatch = trimmed.match(/^(\+{1,6})\*?\s+(.+)$/);
-  if (headingMatch) {
-    state.orderedCount = 0;
-    const depth = Math.min(
-      6,
-      Math.max(2, headingMatch[1].length - state.minHeading + 2),
-    );
-    ensureBlankLine(out);
-    out.push(
-      `${"#".repeat(depth)} ${cleanInlineMarkdown(headingMatch[2].trim(), options)}`,
-      "",
-    );
-    return;
-  }
-  processListOrProseLine(rawLine, state, out, options);
 }
 
 function mergeOrSeparateTablePair(result, seg) {
@@ -920,8 +996,7 @@ function mergeOrSeparateTablePair(result, seg) {
     );
     return;
   }
-  const caption = firstCells.find(Boolean) ?? "Table (continued)";
-  result.push(`**${caption}**`, seg);
+  result.push("---", seg);
 }
 
 function normalizeAdjacentTables(text) {
@@ -973,6 +1048,7 @@ export function convertWikidotToMarkdown(rawText, options = {}) {
   const state = {
     minHeading: findMinHeadingLevel(lines),
     tableBuffer: [],
+    tableQuotePrefix: "",
     inNote: false,
     inCode: false,
     orderedCount: 0,
@@ -982,7 +1058,7 @@ export function convertWikidotToMarkdown(rawText, options = {}) {
   for (const line of lines) {
     processBodyLine(line, state, out, options);
   }
-  flushTable(state.tableBuffer, out, options);
+  flushTable(state.tableBuffer, out, options, state);
 
   return normalizeAdjacentTables(collapseBlankLines(out));
 }

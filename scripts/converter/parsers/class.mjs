@@ -8,24 +8,21 @@
  * via `resolveBookFromSource`, and emits FCB articles cleanly under V26 rules.
  */
 import { validateClassTable } from "../../lib/class-table-validation.mjs";
+import { prepareParserInput, resolveEditionField } from "../core/edition.mjs";
 import {
   extractDtrpgIds,
   isKnownCitationToken,
-  loadBookLexicon,
   resolveBookFromSource,
 } from "../core/lexicon.mjs";
 import {
-  buildRepoLinkResolver,
   cleanInlineMarkdown,
   convertWikidotToMarkdown,
   extractEditionTabs,
   normalizeQuotes,
-  parseArchiveHeader,
   slugifyId,
   stripWikidotColor,
 } from "../core/markup.mjs";
 
-const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
 const POWER_CORE_BOOKS = new Set([
   "ultimate-spheres-of-power",
   "spheres-of-power",
@@ -196,14 +193,6 @@ function resolveTabBook(tabEdition, tabRawText, defaultBook, lexicon) {
       : "diamond-polished-spheres-dark-sphere";
   }
   return defaultBook ?? "spheres-of-power-wiki";
-}
-
-function resolveEditionField(edition, systemDir, bookSlug, lexicon) {
-  if (!edition || systemDir !== "power" || !VALID_POWER_EDITIONS.has(edition)) {
-    return undefined;
-  }
-  const bookEdition = lexicon.bookMeta.get(bookSlug)?.edition ?? null;
-  return bookEdition === edition ? undefined : edition;
 }
 
 const SYSTEM_FEATURE_PATTERNS = [
@@ -2005,6 +1994,48 @@ function appendInlineProficiencyFeature(
   });
 }
 
+function checkTableOrArchetypeReject(
+  cleanedText,
+  tableInfo,
+  classId,
+  classDisplayName,
+) {
+  if (isPrestigeArchetypeOnly(cleanedText, tableInfo)) {
+    return {
+      items: [],
+      skippedTabs: [{ title: "prestige-archetype", includeTarget: classId }],
+      quarantined: [],
+    };
+  }
+  if (!tableInfo) {
+    return {
+      items: [],
+      skippedTabs: [],
+      quarantined: [
+        {
+          classId,
+          name: classDisplayName,
+          reason: "Missing progression table",
+        },
+      ],
+    };
+  }
+  if (tableInfo.tableErrors?.length > 0) {
+    return {
+      items: [],
+      skippedTabs: [],
+      quarantined: [
+        {
+          classId,
+          name: classDisplayName,
+          reason: `Invalid progression table: ${tableInfo.tableErrors.join("; ")}`,
+        },
+      ],
+    };
+  }
+  return null;
+}
+
 function parseClassSegment({
   classId,
   classDisplayName,
@@ -2036,26 +2067,13 @@ function parseClassSegment({
     relPath,
   );
 
-  if (isPrestigeArchetypeOnly(cleanedText, tableInfo)) {
-    return {
-      items: [],
-      skippedTabs: [{ title: "prestige-archetype", includeTarget: classId }],
-      quarantined: [],
-    };
-  }
-  if (!tableInfo) {
-    return {
-      items: [],
-      skippedTabs: [],
-      quarantined: [
-        {
-          classId,
-          name: classDisplayName,
-          reason: "Missing progression table",
-        },
-      ],
-    };
-  }
+  const rejected = checkTableOrArchetypeReject(
+    cleanedText,
+    tableInfo,
+    classId,
+    classDisplayName,
+  );
+  if (rejected) return rejected;
 
   const effectiveIdx = classFeaturesIdx >= 0 ? classFeaturesIdx : sourceIdx;
   const classFeaturesSec = effectiveIdx >= 0 ? h1Sections[effectiveIdx] : null;
@@ -2155,34 +2173,22 @@ function parseEditionTabbedClass(tabInfo, baseOpts) {
  * @param {{ slug?: string, rawText?: string, classification?: { category?: string, system?: string | null, edition?: string | null, defaultBook?: string | null }, lexicon?: ReturnType<typeof loadBookLexicon>, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
  * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock: string }>, skippedTabs: Array<{ title: string, includeTarget: string | null }>, quarantined: Array<Record<string, unknown>> }}
  */
-export function parseClassPage({
-  slug,
-  rawText,
-  classification,
-  lexicon,
-  contentDir,
-  linkResolver,
-} = {}) {
-  const cleanSlug = String(slug ?? "")
-    .replace(/\.txt$/i, "")
-    .toLowerCase();
-  const activeLexicon = lexicon ?? loadBookLexicon(contentDir);
-  const activeResolver =
-    linkResolver ?? (contentDir ? buildRepoLinkResolver(contentDir) : null);
-
-  const header = parseArchiveHeader(rawText);
+export function parseClassPage(input = {}) {
+  const { cleanSlug, activeLexicon, activeResolver, header } =
+    prepareParserInput(input);
   const classId = slugifyId(
     cleanSlug.replace(/^old-/, "").replace(/-class$/, ""),
   );
   const classDisplayName = cleanClassName(header.title, cleanSlug);
-  const defaultBook = classification?.defaultBook ?? "spheres-of-power-wiki";
+  const defaultBook =
+    input.classification?.defaultBook ?? "spheres-of-power-wiki";
   const tabInfo = extractEditionTabs(header.bodyText);
 
   if (tabInfo.hasEditionTabs) {
     return parseEditionTabbedClass(tabInfo, {
       classId,
       classDisplayName,
-      classification,
+      classification: input.classification,
       defaultBook,
       lexicon: activeLexicon,
       linkResolver: activeResolver,
@@ -2192,9 +2198,9 @@ export function parseClassPage({
     classId,
     classDisplayName,
     rawSegment: header.bodyText,
-    classification,
+    classification: input.classification,
     defaultBook,
-    edition: classification?.edition ?? null,
+    edition: input.classification?.edition ?? null,
     lexicon: activeLexicon,
     linkResolver: activeResolver,
   });
