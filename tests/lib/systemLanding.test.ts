@@ -862,10 +862,27 @@ describe("buildSystemRulesGroups", () => {
       ),
     );
 
+    maps.articleMap.set(
+      "power:casting-traditions-sop",
+      makeArticle(
+        "casting-traditions-sop",
+        "power",
+        "Casting Traditions",
+        SOP_BOOK.slug,
+        {
+          edition: "original",
+          canonicalId: "casting-traditions",
+        },
+      ),
+    );
+
     const groups = buildSystemRulesGroups("power", maps, SYSTEMS.power);
 
     const allItemHrefs = groups.flatMap((g) => g.items.map((i) => i.href));
     expect(allItemHrefs).not.toContain("/power/using-spheres-of-power/");
+    expect(allItemHrefs).not.toContain(
+      "/power/articles/casting-traditions-sop/",
+    );
     expect(allItemHrefs).not.toContain("/power/articles/wands/");
     expect(allItemHrefs).not.toContain("/power/articles/weapons/");
     expect(allItemHrefs).not.toContain("/power/articles/weapons-part-2/");
@@ -1014,6 +1031,73 @@ describe("buildWildMagicSphereTables", () => {
         sphereName: "Fallen Fey",
         href: "/power/articles/wild-magic-fallen-fey/",
         provenance: "pub:drop-dead-studios",
+      },
+    ]);
+  });
+
+  it("preserves explicit edition provenance when a sphere wild magic table exists in multiple editions", () => {
+    const maps = makeBaseMaps();
+    maps.sphereMap.set("power:life", {
+      type: "sphere",
+      id: "life",
+      system: "power",
+      name: "Life",
+      icon: "life",
+      sourceBook: USOP_BOOK.slug,
+      tags: [],
+    });
+    maps.articleMap.set(
+      "power:wild-magic-life",
+      makeArticle(
+        "wild-magic-life",
+        "power",
+        "Life Wild Magic Table",
+        USOP_BOOK.slug,
+        {
+          edition: "ultimate",
+          canonicalId: "wild-magic-life",
+        },
+      ),
+    );
+    maps.articleMap.set(
+      "power:wild-magic-life-sop",
+      makeArticle(
+        "wild-magic-life-sop",
+        "power",
+        "Life Wild Magic Table",
+        SOP_BOOK.slug,
+        {
+          edition: "original",
+          canonicalId: "wild-magic-life",
+        },
+      ),
+    );
+
+    const tables = buildWildMagicSphereTables(maps, "ultimate");
+    expect(tables).toEqual([
+      {
+        id: "wild-magic-alteration",
+        sphereName: "Alteration",
+        href: "/power/articles/wild-magic-alteration/",
+        provenance: "pub:drop-dead-studios",
+      },
+      {
+        id: "wild-magic-fallen-fey",
+        sphereName: "Fallen Fey",
+        href: "/power/articles/wild-magic-fallen-fey/",
+        provenance: "pub:drop-dead-studios",
+      },
+      {
+        id: "wild-magic-life",
+        sphereName: "Life",
+        href: "/power/articles/wild-magic-life/",
+        provenance: "pub:drop-dead-studios edition:ultimate",
+      },
+      {
+        id: "wild-magic-life-sop",
+        sphereName: "Life",
+        href: "/power/articles/wild-magic-life-sop/",
+        provenance: "pub:drop-dead-studios edition:original",
       },
     ]);
   });

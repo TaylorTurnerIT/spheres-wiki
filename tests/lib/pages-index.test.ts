@@ -54,6 +54,9 @@ describe("classifyArticleTopic", () => {
     expect(classifyArticleTopic("tinker-traditions", "Tinker Traditions")).toBe(
       "getting-started",
     );
+    expect(
+      classifyArticleTopic("casting-traditions-sop", "Casting Traditions"),
+    ).toBe("getting-started");
     expect(classifyArticleTopic("weapons-part-2", "Weapons (Part 2)")).toBe(
       "equipment",
     );
