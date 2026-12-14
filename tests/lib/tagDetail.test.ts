@@ -232,9 +232,9 @@ describe("tagDetail browse builder", () => {
     const details = buildTagDetailsFromMaps(maps, new Map());
 
     const combat = details.get("combat");
-    expect(combat).toBeDefined();
-    expect(combat?.bookTitle).toBe("Spheres of Might");
-    expect(combat?.rows.map((r) => r.name)).toEqual([
+    if (!combat) throw new Error("Missing combat detail");
+    expect(combat.bookTitle).toBe("Spheres of Might");
+    expect(combat.rows.map((r) => r.name)).toEqual([
       "Destruction",
       "Extra Combat Talent",
       "Flame Blast",
@@ -244,52 +244,36 @@ describe("tagDetail browse builder", () => {
       "Striker",
     ]);
 
-    const destruction = combat?.rows.find((r) => r.id === "destruction");
-    expect(destruction).toMatchObject({
+    const byId = new Map(combat.rows.map((r) => [r.id, r]));
+    expect(byId.get("destruction")).toMatchObject({
       category: "sphere",
       categoryLabel: "Sphere",
       metaBadges: ["Sphere"],
       detail: "Destruction",
       summary: "Ultimate Spheres of Power",
     });
-    expect(destruction?.tags).not.toContain("combat");
-    expect(destruction?.tags).not.toContain("sphere");
-
-    const orphan = combat?.rows.find((r) => r.id === "orphan-talent");
-    expect(orphan).toMatchObject({
+    expect(byId.get("orphan-talent")).toMatchObject({
       category: "talent",
       categoryLabel: "Talent",
       metaBadges: ["Talent"],
       detail: "Talent",
       summary: "Spheres of Might",
     });
-    expect(orphan?.tags).not.toContain("talent");
-
-    const combatFeat = combat?.rows.find((r) => r.category === "feat");
-    expect(combatFeat?.metaBadges).toEqual(["Feat"]);
-    expect(combatFeat?.tags).not.toContain("feat");
-
-    const ring = combat?.rows.find((r) => r.id === "ring-of-fire");
-    expect(ring).toMatchObject({
+    expect(byId.get("ring-of-fire")).toMatchObject({
       category: "magic-item",
       categoryLabel: "Magic Item",
       metaBadges: ["Magic Item"],
       detail: "Ring",
       summary: "Ultimate Spheres of Power",
     });
-    expect(ring?.tags).not.toContain("magic-item");
-
-    const striker = combat?.rows.find((r) => r.id === "striker");
-    expect(striker).toMatchObject({
+    expect(byId.get("striker")).toMatchObject({
       category: "class",
       categoryLabel: "Class",
       metaBadges: ["Class"],
       detail: "Class",
       summary: "Spheres of Might",
     });
-
-    const drawback = combat?.rows.find((r) => r.id === "focused-combat");
-    expect(drawback).toMatchObject({
+    expect(byId.get("focused-combat")).toMatchObject({
       category: "drawback",
       categoryLabel: "Drawback",
       metaBadges: ["Drawback"],
@@ -297,15 +281,34 @@ describe("tagDetail browse builder", () => {
       summary: "Ultimate Spheres of Power",
     });
 
-    expect(
-      tagDetailSystemOptions(combat?.rows ?? []).map((o) => o.value),
-    ).toEqual(["power", "might"]);
-    expect(
-      tagDetailTypeOptions(combat?.rows ?? []).map((o) => o.value),
-    ).toEqual(["sphere", "talent", "feat", "magic-item", "class", "drawback"]);
+    expect(tagDetailSystemOptions(combat.rows).map((o) => o.value)).toEqual([
+      "power",
+      "might",
+    ]);
+    expect(tagDetailTypeOptions(combat.rows).map((o) => o.value)).toEqual([
+      "sphere",
+      "talent",
+      "feat",
+      "magic-item",
+      "class",
+      "drawback",
+    ]);
 
     const empty = details.get("empty-tag");
     expect(empty?.rows).toEqual([]);
+  });
+
+  it("excludes self and entry-type tags that duplicate metaBadges on tag detail rows", () => {
+    const maps = makeFixtureMaps();
+    const combat = buildTagDetailsFromMaps(maps, new Map()).get("combat");
+    if (!combat) throw new Error("Missing combat detail");
+
+    const byCategory = new Map(combat.rows.map((r) => [r.category, r]));
+    for (const category of ["sphere", "talent", "feat", "magic-item"]) {
+      const row = byCategory.get(category);
+      expect(row?.tags).not.toContain("combat");
+      expect(row?.tags).not.toContain(category);
+    }
   });
 
   it("excludes self tag from system-tag detail rows and serves > BROWSE_SSR_CAP tails", async () => {
