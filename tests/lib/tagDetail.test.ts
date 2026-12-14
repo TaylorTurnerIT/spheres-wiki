@@ -303,11 +303,12 @@ describe("tagDetail browse builder", () => {
     const combat = buildTagDetailsFromMaps(maps, new Map()).get("combat");
     if (!combat) throw new Error("Missing combat detail");
 
-    const byCategory = new Map(combat.rows.map((r) => [r.category, r]));
-    for (const category of ["sphere", "talent", "feat", "magic-item"]) {
-      const row = byCategory.get(category);
-      expect(row?.tags).not.toContain("combat");
-      expect(row?.tags).not.toContain(category);
+    const byId = new Map(combat.rows.map((r) => [r.id, r]));
+    expect(byId.get("extra-combat-talent")?.metaBadges).toEqual(["Feat"]);
+
+    for (const row of combat.rows) {
+      expect(row.tags).not.toContain("combat");
+      expect(row.tags).not.toContain(row.category);
     }
   });
 
