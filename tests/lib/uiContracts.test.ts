@@ -34,6 +34,11 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(banner).not.toMatch(/var\(--clr-(power|might|guile|champ)\)/);
     expect(banner).not.toContain("pill");
     expect(banner).not.toContain("data-sphere-image");
+
+    const globalCss = readSrc("src/styles/global.css");
+    expect(globalCss).toMatch(
+      /\.gs-grid\s*\{[^}]*margin:\s*0 calc\(var\(--sp-5\) \* -1\) var\(--sp-5\);[^}]*padding:\s*0 var\(--sp-5\) var\(--sp-5\);[^}]*border-bottom:\s*1px solid var\(--clr-border\);/s,
+    );
   });
 
   it("renders store md SectionHeading instances with the eyebrow variant (#20)", () => {
