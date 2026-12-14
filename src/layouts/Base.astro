@@ -273,7 +273,7 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
       }
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       try {
-        if (sessionStorage.getItem('scroll-y:' + location.pathname)) {
+        if (Number(sessionStorage.getItem('scroll-y:' + location.pathname)) > 0) {
           document.documentElement.classList.add('scroll-restoring');
         }
       } catch {}

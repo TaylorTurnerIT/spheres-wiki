@@ -72,7 +72,7 @@ This site writes small values to your browser's local and session storage to rem
       <td>Indefinite until cleared via Reset/Delete in the Theme Builder or browser data clear</td>
     </tr>
     <tr>
-      <td><code>scroll-y</code></td>
+      <td><code>scroll-y:*</code></td>
       <td>sessionStorage</td>
       <td>Restores scroll position on page transitions</td>
       <td>Current browser session only</td>
