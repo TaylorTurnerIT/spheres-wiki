@@ -7,21 +7,19 @@
  */
 import {
   loadKnownTagIds,
+  prepareParserInput,
   resolveEditionField,
   resolveTabBook,
 } from "../core/edition.mjs";
 import {
   ABILITY_BRACKET_TAGS,
   extractDtrpgIds,
-  loadBookLexicon,
   resolveBookFromSource,
 } from "../core/lexicon.mjs";
 import {
-  buildRepoLinkResolver,
   convertWikidotToMarkdown,
   extractEditionTabs,
   normalizeQuotes,
-  parseArchiveHeader,
   slugifyId,
   stripWikidotColor,
 } from "../core/markup.mjs";
@@ -1270,23 +1268,11 @@ function resolveTabsWithBooks(tabInfo, defaultBook, baseEdition, lexicon) {
  * @param {{ slug?: string, rawText?: string, classification?: { category?: string, system?: string | null, edition?: string | null, defaultBook?: string | null }, lexicon?: import("../core/lexicon.mjs").BookLexicon, contentDir?: string, linkResolver?: ((target: string) => string | null) | null }} [input]
  * @returns {{ items: Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock?: string, allowEmptyBody?: boolean }>, skippedTabs: Array<{ title: string, includeTarget: string | null }>, quarantined: Array<{ slug: string, kind: string, id: string, name: string, reason: string }> }}
  */
-export function parseSpherePage({
-  slug,
-  rawText,
-  classification,
-  lexicon,
-  contentDir,
-  linkResolver,
-} = {}) {
-  const cleanSlug = String(slug ?? "")
-    .replace(/\.txt$/i, "")
-    .toLowerCase();
-  const activeLexicon = lexicon ?? loadBookLexicon(contentDir);
-  const activeResolver =
-    linkResolver ?? (contentDir ? buildRepoLinkResolver(contentDir) : null);
+export function parseSpherePage(input = {}) {
+  const { cleanSlug, activeLexicon, activeResolver, header } =
+    prepareParserInput(input);
+  const { classification, contentDir } = input;
   const knownTags = loadKnownTagIds(contentDir);
-
-  const header = parseArchiveHeader(rawText);
   const { sphereId, sphereName, isContinuation, isMultiAdvanced } =
     deriveSphereIdentity(cleanSlug, header.title);
   const defaultBook =
