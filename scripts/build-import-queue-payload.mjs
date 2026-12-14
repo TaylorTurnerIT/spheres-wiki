@@ -143,8 +143,14 @@ function resolveBookTitle(bookSlug, repoDir, queueRef, bookTitleCache) {
   return title;
 }
 
+const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9._-]*$/i;
+
 function assertSafeSlug(slug) {
-  if (!slug || /[\\/]/.test(slug) || slug.includes("..")) {
+  if (
+    typeof slug !== "string" ||
+    !SAFE_SLUG_RE.test(slug) ||
+    slug.includes("..")
+  ) {
     throw new Error(`Unsafe queue item slug "${slug}".`);
   }
 }

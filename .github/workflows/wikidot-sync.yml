@@ -65,17 +65,21 @@ jobs:
             git fetch --no-tags origin +refs/heads/import-queue:refs/remotes/origin/import-queue
             git checkout -B import-queue origin/import-queue
             if ! git merge --no-edit origin/main; then
-              conflicts=$(git diff --name-only --diff-filter=U)
-              for file in $conflicts; do
+              while IFS= read -r file; do
+                [ -z "$file" ] && continue
                 if [ "$file" = "docs/import-queue.json" ] || [ "$file" = "docs/wikidot-sync-state.json" ]; then
                   git checkout --ours -- "$file"
-                else
+                  git add -- "$file"
+                elif git cat-file -e "MERGE_HEAD:$file" 2>/dev/null; then
                   git checkout --theirs -- "$file"
+                  git add -- "$file"
+                else
+                  git rm -f --ignore-unmatch -- "$file"
                 fi
-                git add -- "$file"
-              done
+              done < <(git diff --name-only --diff-filter=U)
               git commit --no-edit
             fi
+            bun scripts/promote-import-queue.mjs --reconcile-main origin/main --queue-file docs/import-queue.json
           else
             git checkout -B import-queue origin/main
           fi

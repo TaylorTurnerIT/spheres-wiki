@@ -656,4 +656,246 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
       fs.rmSync(repoDir, { recursive: true, force: true });
     }
   });
+
+  it("rejects path traversal and unsafe slugs in promote and payload builder", async () => {
+    const repoDir = setupTempGitRepo("spheres-iq-safe-");
+    try {
+      fs.mkdirSync(path.join(repoDir, "src/content"), { recursive: true });
+      fs.mkdirSync(path.join(repoDir, "docs"), { recursive: true });
+      const qFile = path.join(repoDir, "docs/import-queue.json");
+      writeImportQueue(
+        qFile,
+        upsertQueueEntries(
+          createEmptyQueue("arch-1"),
+          [
+            {
+              slug: "escape-entry",
+              title: "Escape Entry",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-1",
+              files: ["../outside.md"],
+            },
+            {
+              slug: "dot-book",
+              title: "Dot Book",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-1",
+              files: ["./book/power/articles/dot-book.md"],
+            },
+            {
+              slug: "abs-entry",
+              title: "Abs Entry",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-1",
+              files: ["/etc/passwd"],
+            },
+            {
+              slug: ".",
+              title: "Single Dot",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-1",
+              files: ["src/content/book/power/articles/dot.md"],
+            },
+          ],
+          { archiveHead: "arch-1", updatedAt: "2026-12-05T00:00:00Z" },
+        ),
+      );
+      git(repoDir, ["add", "."]);
+      git(repoDir, ["commit", "-m", "unsafe queue entries"]);
+      git(repoDir, ["branch", "-M", "import-queue"]);
+
+      for (const badSlug of ["escape-entry", "dot-book", "abs-entry"]) {
+        expect(() =>
+          runPromoteCli(
+            parsePromoteCli([
+              "--promote",
+              badSlug,
+              "--queue-ref",
+              "import-queue",
+              "--repo-dir",
+              repoDir,
+              "--content-dir",
+              path.join(repoDir, "src/content"),
+              "--queue-file",
+              qFile,
+              "--dry-run",
+            ]),
+          ),
+        ).toThrow(/Unsafe/);
+      }
+
+      await expect(
+        buildImportQueuePayload(
+          parseBuildPayloadCli([
+            "--repo-dir",
+            repoDir,
+            "--queue-ref",
+            "import-queue",
+            "--out-dir",
+            path.join(repoDir, "dist/import-queue"),
+          ]),
+        ),
+      ).rejects.toThrow(/Unsafe queue item slug "\."/);
+    } finally {
+      fs.rmSync(repoDir, { recursive: true, force: true });
+    }
+  });
+
+  it("reconciles import-queue against main by pruning already-promoted items only", () => {
+    const repoDir = setupTempGitRepo("spheres-iq-reconcile-");
+    try {
+      const bookDir = path.join(repoDir, "src/content/book/power/articles");
+      fs.mkdirSync(bookDir, { recursive: true });
+      fs.mkdirSync(path.join(repoDir, "docs"), { recursive: true });
+      fs.writeFileSync(
+        path.join(bookDir, "promoted-new.md"),
+        "---\nid: promoted-new\nname: Promoted New\ntags: []\n---\n\nPromoted body.\n",
+      );
+      fs.writeFileSync(
+        path.join(bookDir, "updated-live.md"),
+        "---\nid: updated-live\nname: Updated Live\ntags: []\n---\n\nOld body.\n",
+      );
+      fs.writeFileSync(
+        path.join(bookDir, "promoted-update.md"),
+        "---\nid: promoted-update\nname: Promoted Update\ntags: []\n---\n\nUpdated body.\n",
+      );
+      git(repoDir, ["add", "."]);
+      git(repoDir, ["commit", "-m", "main state"]);
+      git(repoDir, ["branch", "-M", "main"]);
+
+      git(repoDir, ["checkout", "-b", "import-queue"]);
+      // Pending new item (absent from main)
+      fs.writeFileSync(
+        path.join(bookDir, "still-pending.md"),
+        "---\nid: still-pending\nname: Still Pending\ntags: []\n---\n\nPending body.\n",
+      );
+      // Pending update (differs from main)
+      fs.writeFileSync(
+        path.join(bookDir, "updated-live.md"),
+        "---\nid: updated-live\nname: Updated Live\ntags: []\n---\n\nNew unpromoted body.\n",
+      );
+
+      const qFile = path.join(repoDir, "docs/import-queue.json");
+      writeImportQueue(
+        qFile,
+        upsertQueueEntries(
+          createEmptyQueue("arch-2"),
+          [
+            {
+              slug: "promoted-new",
+              title: "Promoted New",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-2",
+              files: ["src/content/book/power/articles/promoted-new.md"],
+            },
+            {
+              slug: "promoted-update",
+              title: "Promoted Update",
+              category: "article",
+              system: "power",
+              changeType: "updated",
+              archiveSha: "arch-2",
+              files: ["src/content/book/power/articles/promoted-update.md"],
+            },
+            {
+              slug: "still-pending",
+              title: "Still Pending",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-2",
+              files: ["src/content/book/power/articles/still-pending.md"],
+            },
+            {
+              slug: "updated-live",
+              title: "Updated Live",
+              category: "article",
+              system: "power",
+              changeType: "updated",
+              archiveSha: "arch-2",
+              files: ["src/content/book/power/articles/updated-live.md"],
+            },
+          ],
+          { archiveHead: "arch-2", updatedAt: "2026-12-06T00:00:00Z" },
+        ),
+      );
+
+      const dryRes = runPromoteCli(
+        parsePromoteCli([
+          "--reconcile-main",
+          "main",
+          "--repo-dir",
+          repoDir,
+          "--content-dir",
+          path.join(repoDir, "src/content"),
+          "--queue-file",
+          qFile,
+          "--dry-run",
+        ]),
+      );
+      if (dryRes.mode !== "reconcile-main") {
+        throw new Error(`Expected reconcile-main mode, got ${dryRes.mode}`);
+      }
+      expect(dryRes.queueUpdated).toBe(false);
+      expect(dryRes.prunedSlugs.sort()).toEqual([
+        "promoted-new",
+        "promoted-update",
+      ]);
+      expect(readImportQueue(qFile).items).toHaveLength(4);
+
+      const res = runPromoteCli(
+        parsePromoteCli([
+          "--reconcile-main",
+          "main",
+          "--repo-dir",
+          repoDir,
+          "--content-dir",
+          path.join(repoDir, "src/content"),
+          "--queue-file",
+          qFile,
+        ]),
+      );
+      if (res.mode !== "reconcile-main") {
+        throw new Error(`Expected reconcile-main mode, got ${res.mode}`);
+      }
+      expect(res.queueUpdated).toBe(true);
+      expect(res.prunedSlugs.sort()).toEqual([
+        "promoted-new",
+        "promoted-update",
+      ]);
+      expect(res.remainingCount).toBe(2);
+      expect(
+        readImportQueue(qFile)
+          .items.map((i) => i.slug)
+          .sort(),
+      ).toEqual(["still-pending", "updated-live"]);
+
+      expect(() =>
+        runPromoteCli(
+          parsePromoteCli([
+            "--reconcile-main",
+            "refs/heads/does-not-exist",
+            "--repo-dir",
+            repoDir,
+            "--content-dir",
+            path.join(repoDir, "src/content"),
+            "--queue-file",
+            qFile,
+          ]),
+        ),
+      ).toThrow(/Invalid git ref/);
+    } finally {
+      fs.rmSync(repoDir, { recursive: true, force: true });
+    }
+  });
 });

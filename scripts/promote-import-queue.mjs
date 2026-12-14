@@ -22,6 +22,50 @@ const DEFAULT_CONTENT_DIR = path.join(REPO_ROOT, "src/content");
 const DEFAULT_STATE_FILE = path.join(REPO_ROOT, "docs/wikidot-sync-state.json");
 const DEFAULT_ARCHIVE_REPO = "TaylorTurnerIT/spheresofpower-wikidot-archive";
 
+function assertGitRef(repoDir, ref) {
+  try {
+    execFileSync(
+      "git",
+      ["-C", repoDir, "rev-parse", "--verify", `${ref}^{commit}`],
+      {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+  } catch {
+    throw new Error(`Invalid git ref "${ref}" in repo "${repoDir}".`);
+  }
+}
+
+const SAFE_BOOK_SLUG_RE = /^[a-z0-9_][a-z0-9_-]*$/;
+
+function assertSafeBookSlug(bookSlug) {
+  if (!bookSlug || !SAFE_BOOK_SLUG_RE.test(bookSlug)) {
+    throw new Error(`Unsafe book slug "${bookSlug}".`);
+  }
+}
+
+function resolveSafeContentDest(contentDir, contentRel, label) {
+  const cleanRel = String(contentRel ?? "").replaceAll("\\", "/");
+  if (
+    !cleanRel ||
+    cleanRel.startsWith("/") ||
+    path.isAbsolute(cleanRel) ||
+    cleanRel.split("/").some((seg) => seg === "" || seg === "." || seg === "..")
+  ) {
+    throw new Error(`Unsafe ${label} path "${contentRel}".`);
+  }
+  const resolvedBase = path.resolve(contentDir);
+  const resolvedTarget = path.resolve(resolvedBase, cleanRel);
+  const rel = path.relative(resolvedBase, resolvedTarget);
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    throw new Error(
+      `Refusing to access ${label} outside content directory: "${contentRel}".`,
+    );
+  }
+  return resolvedTarget;
+}
+
 function gitShow(repoDir, ref, relPath) {
   try {
     return execFileSync("git", ["-C", repoDir, "show", `${ref}:${relPath}`], {
@@ -102,10 +146,15 @@ function maybeCopyBookYaml({
   copiedBookYamls,
   dryRun,
 }) {
-  if (!bookSlug || checkedBooks.has(bookSlug)) return;
+  assertSafeBookSlug(bookSlug);
+  if (checkedBooks.has(bookSlug)) return;
   checkedBooks.add(bookSlug);
 
-  const localPath = path.join(contentDir, bookSlug, "_book.yaml");
+  const localPath = resolveSafeContentDest(
+    contentDir,
+    `${bookSlug}/_book.yaml`,
+    "_book.yaml",
+  );
   if (fs.existsSync(localPath)) return;
 
   const gitBookPath = `src/content/${bookSlug}/_book.yaml`;
@@ -185,6 +234,11 @@ function promoteEntryFiles(entry, ctx) {
 
   for (const rawRel of entry.files ?? []) {
     const { contentRel, gitPath } = toGitAndContentPaths(rawRel);
+    const destPath = resolveSafeContentDest(
+      contentDir,
+      contentRel,
+      "entry file",
+    );
     const bookSlug = contentRel.split("/")[0] ?? "";
     maybeCopyBookYaml({
       repoDir,
@@ -203,7 +257,6 @@ function promoteEntryFiles(entry, ctx) {
       );
     }
     if (!dryRun) {
-      const destPath = path.join(contentDir, contentRel);
       fs.mkdirSync(path.dirname(destPath), { recursive: true });
       fs.writeFileSync(destPath, content, "utf8");
     }
@@ -296,19 +349,70 @@ function handlePromoteMode(opts) {
   };
 }
 
+function isItemSyncedWithRef(item, { repoDir, reconcileRef, contentDir }) {
+  const files = item.files ?? [];
+  if (files.length === 0) return false;
+  let matchedExisting = 0;
+  for (const rawRel of files) {
+    const { contentRel, gitPath } = toGitAndContentPaths(rawRel);
+    const localPath = resolveSafeContentDest(
+      contentDir,
+      contentRel,
+      "entry file",
+    );
+    const localContent = fs.existsSync(localPath)
+      ? fs.readFileSync(localPath, "utf8")
+      : null;
+    const refContent = gitShow(repoDir, reconcileRef, gitPath);
+    if (localContent !== refContent) return false;
+    if (refContent !== null) matchedExisting++;
+  }
+  return matchedExisting > 0;
+}
+
+function handleReconcileMainMode(opts) {
+  assertGitRef(opts.repoDir, opts.reconcileMain);
+  const queue = readImportQueue(opts.queueFile);
+  const prunedSlugs = queue.items
+    .filter((item) =>
+      isItemSyncedWithRef(item, {
+        repoDir: opts.repoDir,
+        reconcileRef: opts.reconcileMain,
+        contentDir: opts.contentDir,
+      }),
+    )
+    .map((item) => item.slug);
+  const nextQueue =
+    prunedSlugs.length > 0 ? removeQueueEntries(queue, prunedSlugs) : queue;
+  const queueUpdated = prunedSlugs.length > 0 && !opts.dryRun;
+  if (queueUpdated) {
+    writeImportQueue(opts.queueFile, nextQueue);
+  }
+  return {
+    mode: "reconcile-main",
+    dryRun: opts.dryRun,
+    reconcileRef: opts.reconcileMain,
+    prunedSlugs,
+    remainingCount: nextQueue.items.length,
+    queueUpdated,
+  };
+}
+
 /**
  * @typedef {{ mode: "list", archiveHead: string | null, updatedAt: string | null, counts: { pending: number, needsReview: number, validated: number, total: number }, items: import("./lib/import-queue.mjs").ImportQueueItem[] }} PromoteListResult
  * @typedef {{ mode: "mark-needs-review" | "mark-validated", dryRun: boolean, updatedSlugs: string[], counts: { pending: number, needsReview: number, validated: number, total: number } }} PromoteMarkResult
  * @typedef {{ mode: "promote", dryRun: boolean, queueRef: string, promotedSlugs: string[], promotedFiles: string[], copiedBookYamls: string[], queuePruned: boolean, stateUpdated: boolean, advancedStateSha: string | null, remainingCount: number }} PromoteRunResult
+ * @typedef {{ mode: "reconcile-main", dryRun: boolean, reconcileRef: string, prunedSlugs: string[], remainingCount: number, queueUpdated: boolean }} PromoteReconcileResult
  */
 
 /**
  * Execute a queue management / promotion action.
  * @param {ReturnType<typeof parsePromoteCli>} opts
- * @returns {PromoteListResult | PromoteMarkResult | PromoteRunResult}
+ * @returns {PromoteListResult | PromoteMarkResult | PromoteRunResult | PromoteReconcileResult}
  */
 export function runPromoteCli(opts) {
   if (opts.list) return handleListMode(opts);
+  if (opts.reconcileMain) return handleReconcileMainMode(opts);
   if (opts.markNeedsReview) {
     if (opts.notes === undefined) {
       throw new Error("--mark-needs-review requires --notes <text>.");
@@ -327,7 +431,7 @@ export function runPromoteCli(opts) {
     return handlePromoteMode(opts);
   }
   throw new Error(
-    "Usage: promote-import-queue.mjs (--list | --mark-needs-review <slug> --notes <text> | --mark-validated <slugs> | --promote <slugs> | --all-validated)",
+    "Usage: promote-import-queue.mjs (--list | --reconcile-main <ref> | --mark-needs-review <slug> --notes <text> | --mark-validated <slugs> | --promote <slugs> | --all-validated)",
   );
 }
 
@@ -338,6 +442,7 @@ export function parsePromoteCli(argv) {
     allowPositionals: false,
     options: {
       list: { type: "boolean", default: false },
+      "reconcile-main": { type: "string" },
       "mark-needs-review": { type: "string" },
       "mark-validated": { type: "string", multiple: true },
       notes: { type: "string" },
@@ -358,6 +463,7 @@ export function parsePromoteCli(argv) {
   const repoDir = path.resolve(values["repo-dir"] ?? REPO_ROOT);
   return {
     list: Boolean(values.list),
+    reconcileMain: values["reconcile-main"]?.trim() || null,
     markNeedsReview: values["mark-needs-review"]?.trim() || null,
     markValidated: splitSlugList(values["mark-validated"]),
     notes: values.notes,
@@ -389,6 +495,9 @@ function formatTextResult(result) {
       );
     }
     return `${lines.join("\n")}\n`;
+  }
+  if (result.mode === "reconcile-main") {
+    return `Reconciled against ${result.reconcileRef}: pruned ${result.prunedSlugs.length} slug(s), ${result.remainingCount} remaining.\n`;
   }
   if (result.mode === "promote") {
     return `Promoted ${result.promotedSlugs.length} slug(s), ${result.promotedFiles.length} file(s), ${result.copiedBookYamls.length} _book.yaml(s).\n`;

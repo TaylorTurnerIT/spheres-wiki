@@ -418,6 +418,11 @@ describe("scripts/sync-wikidot-rolling", () => {
       .join("\n");
     expect(runBlocks).toContain("scripts/sync-wikidot-rolling.mjs");
     expect(runBlocks).toContain("--queue-file docs/import-queue.json");
+    expect(runBlocks).toContain(
+      "scripts/promote-import-queue.mjs --reconcile-main origin/main --queue-file docs/import-queue.json",
+    );
+    expect(runBlocks).toContain('git cat-file -e "MERGE_HEAD:$file"');
+    expect(runBlocks).toContain('git rm -f --ignore-unmatch -- "$file"');
     expect(runBlocks).toContain("git push origin import-queue");
     expect(runBlocks).not.toContain("--force");
     expect(runBlocks).not.toMatch(
