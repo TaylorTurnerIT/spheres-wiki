@@ -1306,4 +1306,559 @@ describe("runValidation and renderValidationReport", () => {
     });
     expect(calloutRes.verdict).toBe("exact");
   });
+
+  it("locates inline post-sidebox text, non-edition tabs, standalone bold over italics, incanter specs, and section fallbacks", () => {
+    const sideboxParsed = parseSourcePage(
+      [
+        '[[div class="noselect" style="float:right; width: 20%"]]',
+        "[[image box.png]]",
+        "**Book**",
+        "[[/div]]**Casting:** Replaces normal spells.",
+      ].join("\n"),
+    );
+    const sideboxMd =
+      "---\nid: test-casting\nname: Casting\n---\n\nReplaces normal spells.";
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "test-arch",
+          category: "archetype",
+          system: "power",
+        }),
+        item: {
+          id: "casting",
+          name: "Casting",
+          kind: "archetype-feature",
+          status: "ported",
+          repo_path:
+            "src/content/b/power/archetype-features/test-arch/casting.md",
+        },
+        parsedSource: sideboxParsed,
+        rawMarkdown: sideboxMd,
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("exact");
+
+    const tabParsed = parseSourcePage(
+      [
+        "[[tabview]]",
+        "[[tab Mythic Archmage]]",
+        "**Mythic Surge:** Spend 1 mythic power.",
+        "[[/tab]]",
+        "[[/tabview]]",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "mythic-spheres",
+          category: "rules",
+          system: "power",
+        }),
+        item: {
+          id: "mythic-archmage-intro",
+          name: "Mythic Archmage Overview",
+          section: "Mythic Archmage",
+          kind: "rule",
+          status: "ported",
+          repo_path: "src/content/b/power/articles/mythic-spheres.md",
+        },
+        parsedSource: tabParsed,
+        rawMarkdown:
+          "---\nid: mythic-spheres\nname: Mythic Spheres\n---\n\n## Mythic Archmage\n\n**Mythic Surge:** Spend 1 mythic power.\n",
+        isSharedFile: true,
+      }).verdict,
+    ).toBe("exact");
+
+    const boldOverItalicParsed = parseSourcePage(
+      [
+        "**Order of Steel**\u00a0",
+        "//Your loyalty is forged in battle.//",
+        "You gain a +1 shield bonus to AC.",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "iron-mage",
+          category: "archetype",
+          system: "power",
+        }),
+        item: {
+          id: "order-of-steel",
+          name: "Order of Steel",
+          kind: "archetype-feature",
+          status: "ported",
+          repo_path:
+            "src/content/b/power/archetype-features/iron-mage/order-of-steel.md",
+        },
+        parsedSource: boldOverItalicParsed,
+        rawMarkdown:
+          "---\nid: order-of-steel\nname: Order of Steel\n---\n\n*Your loyalty is forged in battle.*\n\nYou gain a +1 shield bonus to AC.\n",
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("exact");
+
+    const incanterParsed = parseSourcePage(
+      [
+        "++ Class Features",
+        "+++ List of Sphere Specializations",
+        "++++ Alteration",
+        "You shift form once per day.",
+        "++++ Incanter Sphere Specialization: Technomancy [LG]",
+        "Your sprites last longer.",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "incanter",
+          category: "class",
+          system: "power",
+        }),
+        item: {
+          id: "alteration-spec",
+          name: "Alteration Sphere Specialization",
+          kind: "class-trait",
+          status: "ported",
+          repo_path: "src/content/b/power/class-traits/incanter/alt.md",
+        },
+        parsedSource: incanterParsed,
+        rawMarkdown:
+          "---\nid: alt\nname: Alteration\n---\n\nYou shift form once per day.\n",
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("exact");
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "incanter",
+          category: "class",
+          system: "power",
+        }),
+        item: {
+          id: "tech-spec",
+          name: "Technomancy Sphere Specialization",
+          kind: "class-trait",
+          status: "ported",
+          repo_path: "src/content/b/power/class-traits/incanter/tech.md",
+        },
+        parsedSource: incanterParsed,
+        rawMarkdown:
+          "---\nid: tech\nname: Technomancy\n---\n\nYour sprites last longer.\n",
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("exact");
+  });
+
+  it("handles empty-preamble root items while catching real preambles", () => {
+    const emptyArchSource = parseSourcePage(
+      ["**Casting:** Acts as a mid-caster.", "Replaces spells."].join("\n"),
+    );
+    const rootItem = {
+      id: "sphere-oracle",
+      name: "Sphere Oracle",
+      section: "Root",
+      kind: "option",
+      status: "ported",
+      repo_path: "src/content/b/power/archetypes/sphere-oracle.md",
+    };
+    const rootPage = makePage({
+      slug: "sphere-oracle",
+      title: "Sphere Oracle",
+      category: "class-options",
+      system: "power",
+      items: [
+        rootItem,
+        {
+          id: "casting",
+          name: "Casting",
+          kind: "archetype-feature",
+          status: "ported",
+          repo_path:
+            "src/content/b/power/archetype-features/sphere-oracle/casting.md",
+        },
+      ],
+    });
+    expect(
+      validateInventoryItem({
+        page: rootPage,
+        item: rootItem,
+        parsedSource: emptyArchSource,
+        rawMarkdown:
+          "---\nid: sphere-oracle\nname: Sphere Oracle\nclassName: oracle\n---\n\nThe Sphere Oracle is a Spheres of Power archetype for the Oracle class.\n",
+        isSharedFile: false,
+      }),
+    ).toMatchObject({ verdict: "equivalent", mode: "page-root" });
+
+    const prereqSource = parseSourcePage(
+      [
+        "++ Prerequisites",
+        "Knowledge (planes) 5 ranks.",
+        "++ Class Skills",
+        "Bluff.",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "sphere-diabolist",
+          title: "Sphere Diabolist",
+          category: "prestige-class",
+          system: "power",
+        }),
+        item: {
+          id: "sphere-diabolist",
+          name: "Sphere Diabolist",
+          kind: "prestige-class",
+          status: "ported",
+          repo_path: "src/content/b/power/classes/sphere-diabolist.md",
+        },
+        parsedSource: prereqSource,
+        rawMarkdown:
+          "---\nid: sphere-diabolist\nname: Sphere Diabolist\nclassName: sphere-diabolist\n---\n\n## Prerequisites\n\nKnowledge (planes) 5 ranks.\n",
+        isSharedFile: true,
+      }).verdict,
+    ).toBe("exact");
+
+    const realPreambleSource = parseSourcePage(
+      [
+        "This archetype requires a 1st-level animal companion.",
+        "**Bonus Feature:** Gain Scent.",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "beastlord",
+          title: "Beastlord",
+          category: "archetype",
+          system: "power",
+        }),
+        item: {
+          id: "beastlord",
+          name: "Beastlord",
+          kind: "archetype",
+          status: "ported",
+          repo_path: "src/content/b/power/archetypes/beastlord.md",
+        },
+        parsedSource: realPreambleSource,
+        rawMarkdown:
+          "---\nid: beastlord\nname: Beastlord\nclassName: hunter\n---\n\nThe Beastlord focuses on animal allies.\n",
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("mismatch");
+  });
+
+  it("validates per-field class metadata, italic lead-ins, description roots, wand SP moves, and non-Wikidot coverage", () => {
+    const classSource = parseSourcePage(
+      [
+        "Testers validate mechanics cleanly.",
+        "**Alignment:** Any.",
+        "**Hit Die:** d8.",
+        "**Starting Wealth:** 4d6 x 10 gp.",
+        "**Skill Points at Each Level:** 4 + Int modifier (6 + Int with background skills).",
+        "**Class Skills:** The test class's class skills (and ability) are Climb (Str), Swim (Str).",
+        "^^Source: Test Book^^",
+      ].join("\n"),
+    );
+    const classRes = validateInventoryItem({
+      page: makePage({ slug: "tester", category: "class", system: "power" }),
+      item: {
+        id: "tester",
+        name: "Tester",
+        kind: "class",
+        status: "ported",
+        repo_path: "src/content/b/power/classes/tester.md",
+      },
+      parsedSource: classSource,
+      rawMarkdown: [
+        "---",
+        "id: tester",
+        "name: Tester",
+        "alignment: Any",
+        "hitDie: d8",
+        "startingWealth: 4d6 x 10 gp",
+        "skillRanks: 4",
+        "classSkills:",
+        "  - Climb",
+        "  - Swim",
+        "---",
+        "",
+        "Testers validate mechanics cleanly.",
+      ].join("\n"),
+      isSharedFile: true,
+    });
+    expect(classRes.verdict).toBe("equivalent");
+
+    const droppedAgeSource = parseSourcePage(
+      [
+        "**Alignment:** Any.",
+        "**Starting Age:** Self-taught.",
+        "**Proficiencies:** Simple weapons.",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({ slug: "courser", category: "class", system: "guile" }),
+        item: {
+          id: "courser",
+          name: "Courser",
+          kind: "class",
+          status: "ported",
+          repo_path: "src/content/b/guile/classes/courser.md",
+        },
+        parsedSource: droppedAgeSource,
+        rawMarkdown: "---\nid: courser\nname: Courser\nalignment: Any\n---\n",
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("mismatch");
+
+    const italicParsed = parseSourcePage(
+      ["**Blade Swarm (Requires Armorist 4):** You conjure 3 blades."].join(
+        "\n",
+      ),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "soaring-blade",
+          category: "archetype",
+          system: "might",
+        }),
+        item: {
+          id: "blade-swarm",
+          name: "Blade Swarm",
+          kind: "archetype-feature",
+          status: "ported",
+          repo_path: "src/content/b/might/archetypes/soaring-blade.md",
+        },
+        parsedSource: italicParsed,
+        rawMarkdown:
+          "---\nid: soaring-blade\nname: Soaring Blade\n---\n\n- *Blade Swarm (Requires Armorist 4):* You conjure 3 blades.\n\n**Unrelated:** 99.\n",
+        isSharedFile: true,
+      }).verdict,
+    ).toBe("exact");
+
+    const bearSource = parseSourcePage(
+      [
+        "^^**Wiki Note:** April Fool's product.^^",
+        "",
+        "You channel the frightening power of the bear.",
+        "",
+        "+ Bear Spirit",
+        "Channel bear spirit.",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({ slug: "bear", category: "sphere", system: "power" }),
+        item: {
+          id: "bear",
+          name: "Bear",
+          kind: "sphere",
+          status: "ported",
+          repo_path: "src/content/b/power/spheres/bear/bear.md",
+        },
+        parsedSource: bearSource,
+        rawMarkdown:
+          '---\nid: bear\nname: Bear\ndescription: "You channel the frightening power of the bear."\n---\n\n**Wiki Note:** April Fool\'s product.\n\n## Bear Spirit\n\nChannel bear spirit.\n',
+        isSharedFile: true,
+      }).verdict,
+    ).toBe("exact");
+
+    const wandSource = parseSourcePage(
+      [
+        "++++ Apprentice's First Wand [Wiki]",
+        "**Aura** faint Destruction; **CL** 2nd",
+        "**Damage** 1d6 nonlethal **Spell Points** 1",
+        "**Description**",
+        "Deals nonlethal damage.",
+      ].join("\n"),
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({ slug: "wands", category: "items", system: "power" }),
+        item: {
+          id: "apprentices-first-wand",
+          name: "Apprentice's First Wand",
+          kind: "item",
+          status: "ported",
+          repo_path:
+            "src/content/b/power/magic-items/spell-engine/apprentices-first-wand.md",
+        },
+        parsedSource: wandSource,
+        rawMarkdown: [
+          "---",
+          "id: apprentices-first-wand",
+          "name: Apprentice's First Wand",
+          "---",
+          "",
+          "**Aura** faint Destruction; **CL** 2nd; **SP** 1",
+          "**Damage** 1d6 nonlethal",
+          "**Description**",
+          "Deals nonlethal damage.",
+        ].join("\n"),
+        isSharedFile: false,
+      }).verdict,
+    ).toBe("exact");
+
+    const badWandRes = validateInventoryItem({
+      page: makePage({ slug: "wands", category: "items", system: "power" }),
+      item: {
+        id: "talisman",
+        name: "Talisman",
+        kind: "item",
+        status: "ported",
+        repo_path: "src/content/b/power/magic-items/spell-engine/talisman.md",
+      },
+      parsedSource: parseSourcePage(
+        [
+          "++++ Talisman [Wiki]",
+          "**Aura** moderate Enhancement; **CL** 8th",
+          "**Range** 45 feet **Spell Points** 3",
+          "**Description**",
+          "Boosts Will.",
+        ].join("\n"),
+      ),
+      rawMarkdown: [
+        "---",
+        "id: talisman",
+        "name: Talisman",
+        "---",
+        "",
+        "**Aura** moderate Enhancement; **CL** 8th;; **SP** 1",
+        "**Range** 45 feet",
+        "**Description**",
+        "Boosts Will.",
+      ].join("\n"),
+      isSharedFile: false,
+    });
+    expect(badWandRes.verdict).toBe("mismatch");
+    expect(badWandRes.changedNumbers).toContain("3 -> 1");
+
+    expect(
+      tokenizeRules("1. First item [Apoc: Armor Talents 2] ^^1: Clarify^^"),
+    ).toEqual(tokenizeRules("# First item.\n\n<sup>**1:** Clarify</sup>"));
+
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-nonwiki-"));
+    tempDirs.push(root);
+    const archiveDir = path.join(root, "archive");
+    const talentRel = "src/content/b/power/spheres/fire/talents/spark.md";
+    const files: Array<[string, string]> = [
+      [talentRel, "---\nid: spark\nname: Spark\n---\n\nSpark talent."],
+      [
+        "src/content/b/power/tags/fire.md",
+        "---\nid: fire\nname: Fire\ntype: tag\n---\n",
+      ],
+      [
+        "src/content/b/pf1e/classes/fighter.md",
+        "---\nid: fighter\nname: Fighter\n---\n",
+      ],
+      [
+        "src/content/__built-in__/power/articles/privacy.md",
+        "---\nid: privacy\nname: Privacy\n---\n",
+      ],
+    ];
+    for (const [rel, body] of files) {
+      const full = path.join(root, rel);
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, body);
+    }
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(archiveDir, "page-a.txt"),
+      "++++ Spark\nSpark talent.\n",
+    );
+    fs.writeFileSync(
+      path.join(archiveDir, "page-b.txt"),
+      "++++ Flame\nSpark talent.\n",
+    );
+    const invPath = path.join(root, "inventory.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "page-a",
+            title: "Page A",
+            file: "page-a.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "spark",
+                name: "Spark",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+          {
+            slug: "page-b",
+            title: "Page B",
+            file: "page-b.txt",
+            system: "power",
+            category: "feats",
+            status: "ported",
+            repo_paths: [talentRel],
+            items: [
+              {
+                id: "flame",
+                name: "Flame",
+                kind: "talent",
+                status: "ported",
+                repo_path: talentRel,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    const run = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: root,
+    });
+    expect(run.coverage.liveTotal).toBe(4);
+    expect(run.coverage.nonWikidotTotal).toBe(3);
+    expect(run.coverage.wikidotTotal).toBe(1);
+    expect(run.coverage.wikidotUnreferenced).toBe(0);
+    expect(
+      run.results.every(
+        (r) => r.mode === "standalone" && r.verdict === "exact",
+      ),
+    ).toBe(true);
+    const md = renderValidationReport(run);
+    expect(md).toContain("**1** of **1** Wikidot-sourced live Markdown files");
+    expect(md).toContain("**3** non-Wikidot files");
+
+    const inlineSourceParsed = parseSourcePage(
+      "++++ Blackened Sclera\nYou gain darkvision 60 feet. ^^**Source:** Diamond Polished Spheres^^\n",
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "drs-alternate-racial-traits",
+          category: "races",
+          system: "power",
+        }),
+        item: {
+          id: "tiefling-blackened-sclera",
+          name: "Blackened Sclera",
+          kind: "option",
+          status: "ported",
+          repo_path:
+            "src/content/dps/power/articles/drs-alternate-racial-traits.md",
+        },
+        parsedSource: inlineSourceParsed,
+        rawMarkdown:
+          "---\nid: drs-alternate-racial-traits\nname: DRS Traits\n---\n\n#### Blackened Sclera\n\nYou gain darkvision 60 feet. **Source:** [Diamond Polished Spheres](https://example.com)\n",
+        isSharedFile: true,
+      }).verdict,
+    ).toBe("exact");
+  });
 });
