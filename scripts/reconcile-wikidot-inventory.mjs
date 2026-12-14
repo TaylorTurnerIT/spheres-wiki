@@ -221,6 +221,7 @@ const ENTRY_TYPES_BY_KIND = {
     "feat",
     "talent",
     "drawback",
+    "tradition",
     "archetype",
     "archetype-feature",
     "class-trait",
@@ -352,7 +353,9 @@ function extractBodyHeadings(body) {
   for (const match of body.matchAll(/^#{2,6}\s+(.+)$/gm)) {
     addHeadingVariants(headings, match[1]);
   }
-  for (const match of body.matchAll(/^\*\*([^*\n]{2,80}?)(?::\*\*|\*\*:)/gm)) {
+  for (const match of body.matchAll(
+    /^(?:[-*+]\s+)?\*\*([^*\n]{2,80}?)(?:(?::\*\*|\*\*:)|\*\*\s*\([^)\n]+\)\s*:)/gm,
+  )) {
     addHeadingVariants(headings, match[1]);
   }
   return [...headings];
@@ -409,6 +412,7 @@ function buildContentRecord(relFromContent, fm, body, filePath) {
     isPrestige: Boolean(fm.isPrestige),
     system: resolveRecordSystem(inferred.system, fm.system, bookSlug),
     ...ownership,
+    hasBody: body.trim().length > 0,
     headings,
     headingSet: new Set(headings),
   };
@@ -536,11 +540,22 @@ function matchesArchetypeVariant(archetypeId, owners) {
   );
 }
 
-function hasExplicitOwnership(rec, page) {
-  const owners = ownerSlugs(page.slug);
-  if (owners.includes(rec.className) || owners.includes(rec.archetypeId)) {
+function matchesDirectOwnerByCategory(rec, page, owners) {
+  if (
+    page.category !== "archetype" &&
+    (rec.type === "class-feature" || rec.type === "class-trait") &&
+    owners.includes(rec.className)
+  ) {
     return true;
   }
+  const isClassPage =
+    page.category === "class" || page.category === "prestige-class";
+  return !isClassPage && owners.includes(rec.archetypeId);
+}
+
+function hasExplicitOwnership(rec, page) {
+  const owners = ownerSlugs(page.slug);
+  if (matchesDirectOwnerByCategory(rec, page, owners)) return true;
   if (matchesArchetypeVariant(rec.archetypeId, owners)) return true;
   if (EXACT_OWNED_TYPES.has(rec.type) && owners.includes(rec.id)) return true;
   if (matchesFeatCategory(rec, page)) return true;
@@ -635,31 +650,83 @@ function isBlockedNestedClassFeature(rec, page, item) {
   );
 }
 
-function matchesParentOwnedRecord(rec, page, item) {
+function isClassOwnedArchetypeFeature(rec, page, owners, pageSlugs) {
+  if (!rec.archetypeId) return owners.some((o) => rec.id.startsWith(`${o}-`));
+  if (
+    owners.some(
+      (o) =>
+        rec.archetypeId === `${o}-alternate-class-features` ||
+        rec.archetypeId === `${o}-gleam-of-eternity`,
+    )
+  ) {
+    return true;
+  }
+  if (!owners.includes(rec.archetypeId)) return false;
+  return rec.system === page.system && !pageSlugs?.has(rec.archetypeId);
+}
+
+function matchesOwnerOrVariant(owner, owners) {
+  return (
+    owners.includes(owner) ||
+    owners.some(
+      (o) =>
+        owner === `${o}-alternate-class-features` ||
+        owner === `${o}-gleam-of-eternity`,
+    )
+  );
+}
+
+function matchesArchetypeOwnedRecord(rec, owners) {
+  if (rec.type === "class-feature" || rec.type === "class-trait") {
+    return Boolean(
+      rec.archetypeId && matchesOwnerOrVariant(rec.archetypeId, owners),
+    );
+  }
+  const owner = rec.archetypeId ?? rec.className;
+  return owner
+    ? matchesOwnerOrVariant(owner, owners)
+    : owners.some((o) => rec.id.startsWith(`${o}-`));
+}
+
+function matchesClassOwnedRecord(rec, page, owners, pageSlugs) {
+  if (rec.type === "archetype-feature") {
+    return isClassOwnedArchetypeFeature(rec, page, owners, pageSlugs);
+  }
+  return rec.className
+    ? owners.includes(rec.className)
+    : owners.some((o) => rec.id.startsWith(`${o}-`));
+}
+
+function matchesParentOwnedRecord(rec, page, item, pageSlugs = null) {
   if (!PARENT_SCOPED_CATEGORIES.has(page.category)) {
     if (page.category === "class-options" || !item) return true;
     return matchesNonClassParentOwned(rec, page, item);
   }
-  const owner = rec.archetypeId ?? rec.className;
   const owners = ownerSlugs(page.slug);
-  if (owner) {
-    return (
-      owners.includes(owner) ||
-      owners.some(
-        (o) =>
-          owner === `${o}-alternate-class-features` ||
-          owner === `${o}-gleam-of-eternity`,
-      )
-    );
+  if (page.category === "archetype") {
+    return matchesArchetypeOwnedRecord(rec, owners);
   }
+  if (page.category === "class" || page.category === "prestige-class") {
+    return matchesClassOwnedRecord(rec, page, owners, pageSlugs);
+  }
+  const owner = rec.archetypeId ?? rec.className;
+  if (owner) return matchesOwnerOrVariant(owner, owners);
   return owners.some((o) => rec.id.startsWith(`${o}-`));
 }
 
-function matchesParentContext(rec, page, item = null) {
+function matchesParentContext(rec, page, item = null, pageSlugs = null) {
   if (!matchesSphereOwnership(rec, page, item)) return false;
   if (isBlockedNestedClassFeature(rec, page, item)) return false;
   if (!PARENT_OWNED_TYPES.has(rec.type)) return true;
-  return matchesParentOwnedRecord(rec, page, item);
+  return matchesParentOwnedRecord(rec, page, item, pageSlugs);
+}
+
+function isMythicFeatPathAllowed(rec, page, item) {
+  if (rec.type !== "feat" || !rec.relRepo.includes("/feats/mythic/")) {
+    return true;
+  }
+  const ctx = `${page?.slug ?? ""} ${item?.name ?? ""} ${item?.section ?? ""}`;
+  return /\bmythic\b/i.test(ctx);
 }
 
 function filterContextRecords(records, page, preferredBook, item = null) {
@@ -667,7 +734,8 @@ function filterContextRecords(records, page, preferredBook, item = null) {
   const scoped = records.filter(
     (rec) =>
       matchesSystemContext(rec, page, item) &&
-      matchesParentContext(rec, page, item),
+      matchesParentContext(rec, page, item) &&
+      isMythicFeatPathAllowed(rec, page, item),
   );
   if (!preferredBook) return scoped;
   const bookHits = scoped.filter((rec) => rec.bookSlug === preferredBook);
@@ -678,6 +746,7 @@ const EDITION_RANK_OLD = {
   "spheres-of-power": 0,
   "the-wraith": 0,
   "ultimate-spheres-of-power": 2,
+  "spheres-of-origin": 2,
 };
 const EDITION_RANK_DEFAULT = {
   "ultimate-spheres-of-power": 0,
@@ -691,7 +760,7 @@ const EDITION_RANK_POLISHED = {
 };
 
 function editionRankForSlug(bookSlug, pageSlug) {
-  const isPolished = bookSlug.startsWith("diamond-polished-spheres-");
+  const isPolished = bookSlug.startsWith("diamond-polished-");
   if (pageSlug.startsWith("polished-")) {
     return isPolished ? 0 : (EDITION_RANK_POLISHED[bookSlug] ?? 2);
   }
@@ -712,14 +781,22 @@ function sortPoolByEdition(pool, pageSlug) {
 }
 
 function itemTokenOverlapScore(rec, item) {
-  if (!item || !PARENT_OWNED_TYPES.has(rec.type)) return 0;
+  if (!item) return 0;
+  let score = 0;
+  if (
+    rec.id === item.id ||
+    rec.nameSlug === slugifyArchiveId(item.name ?? item.id)
+  ) {
+    score += 5;
+  }
+  if (!PARENT_OWNED_TYPES.has(rec.type)) return score;
   const targetTokens = new Set(
     `${item.id ?? ""} ${slugifyArchiveId(item.section ?? "")}`
       .split("-")
       .filter((t) => t.length >= 3 && t !== "improved"),
   );
   const recTokens = rec.id.split("-").filter((t) => t.length >= 3);
-  return recTokens.filter((t) => targetTokens.has(t)).length;
+  return score + recTokens.filter((t) => targetTokens.has(t)).length;
 }
 
 function pickBestContextRecord(records, page, preferredBook, item = null) {
@@ -775,11 +852,17 @@ function stripAbilityTypeSuffix(slug) {
   return slug.replace(/-(?:ex|su|sp)$/, "");
 }
 
-function preferredBookForItem(item, index) {
+function preferredBookForItem(item, index, page = null) {
   const rawBook = String(item?.source_book ?? "").trim();
   if (!rawBook) return undefined;
   const cleanTitle = rawBook.replace(/^\[https?:\/\/\S+\s+([^\]]+)\]$/, "$1");
   const slug = slugifyArchiveId(cleanTitle);
+  if (
+    page?.slug?.startsWith("old-") &&
+    (slug === "spheres-of-origin" || slug === "ultimate-spheres-of-power")
+  ) {
+    return undefined;
+  }
   return index.bookSlugs.has(slug) ? slug : undefined;
 }
 
@@ -796,10 +879,10 @@ function buildItemIdCandidates(page, item) {
       `${page.slug}-${baseId}`,
       `${baseSlug}-${id}`,
       `${baseSlug}-${baseId}`,
-      noImproved,
-      baseNoImproved,
       id,
       baseId,
+      noImproved,
+      baseNoImproved,
     );
   } else {
     list.push(
@@ -822,11 +905,13 @@ function buildItemNameCandidates(page, item) {
   const nameSlug = slugifyArchiveId(rawName);
   const strippedSlug = slugifyArchiveId(stripBracketsAndParens(rawName));
   const noBracketSlug = slugifyArchiveId(rawName.replace(/\s*\[[^\]]*\]/g, ""));
+  const noOldSlug = slugifyArchiveId(rawName.replace(/^old\s+/i, ""));
   const list = [
     nameSlug,
     stripAbilityTypeSuffix(nameSlug),
     strippedSlug,
     noBracketSlug,
+    noOldSlug,
   ];
   if (page.category === "feats" && nameSlug.endsWith(`-${page.slug}`)) {
     list.push(nameSlug.slice(0, -(page.slug.length + 1)));
@@ -913,7 +998,7 @@ function findByTypes(
   index,
   item = null,
 ) {
-  const preferredBook = preferredBookForItem(item, index);
+  const preferredBook = preferredBookForItem(item, index, page);
   for (const type of types) {
     const idPool = collectIdRecords(
       type,
@@ -945,8 +1030,8 @@ function findWildMagicMatch(page, id, nameSlug, index) {
   return hit?.relRepo ?? null;
 }
 
-function narrowPathsByPreferredBook(paths, item, index) {
-  const preferred = preferredBookForItem(item, index);
+function narrowPathsByPreferredBook(paths, item, index, page = null) {
+  const preferred = preferredBookForItem(item, index, page);
   if (!preferred || paths.length <= 1) return paths;
   const hits = paths.filter(
     (p) => index.byRelRepo.get(p)?.bookSlug === preferred,
@@ -962,7 +1047,7 @@ function findHeadingInPagePaths(
   item = null,
 ) {
   const pathSet = new Set(pagePaths);
-  const preferred = preferredBookForItem(item, index);
+  const preferred = preferredBookForItem(item, index, page);
   for (const cand of candidates) {
     const inArticles = (index.articleHeadings.get(cand) ?? []).filter((rec) =>
       pathSet.has(rec.relRepo),
@@ -1100,6 +1185,47 @@ function findDedicatedClassOptionMatch(page, item, searchPaths, index) {
   return hasItemTokenHeadingMatch(item, primary) ? firstPath : null;
 }
 
+function findOverviewArticleMatch(pagePaths, page, item, index) {
+  if (
+    (page.category !== "guide" && page.category !== "rules") ||
+    !String(item.id ?? "").endsWith("-overview")
+  ) {
+    return null;
+  }
+  return (
+    pagePaths.find((p) => {
+      const rec = index.byRelRepo.get(p);
+      return rec?.type === "article" && rec.id === page.slug;
+    }) ?? null
+  );
+}
+
+function resolveInPagePaths(
+  candidates,
+  page,
+  pagePaths,
+  searchPaths,
+  index,
+  item,
+) {
+  const isArticleOwned =
+    page.category === "rules" ||
+    page.category === "guide" ||
+    page.category === "fcb";
+  if (isArticleOwned) return searchPaths[0];
+  const classOptHit = findDedicatedClassOptionMatch(
+    page,
+    item,
+    searchPaths,
+    index,
+  );
+  if (classOptHit) return classOptHit;
+  if (searchPaths.length < pagePaths.length) {
+    return findHeadingInPagePaths(candidates, page, pagePaths, index, item);
+  }
+  return null;
+}
+
 function findEmbeddedPageMatch(page, item, index) {
   const pagePaths = findPageLevelMatches(page, index);
   const candidates = [
@@ -1109,35 +1235,13 @@ function findEmbeddedPageMatch(page, item, index) {
   if (sphereHit) return sphereHit;
   if (pagePaths.length === 0) return null;
 
-  const bookPaths = narrowPathsByPreferredBook(pagePaths, item, index);
+  const bookPaths = narrowPathsByPreferredBook(pagePaths, item, index, page);
   const searchPaths = narrowPagePathsBySection(bookPaths, item, index);
-  const headingHit = findHeadingInPagePaths(
-    candidates,
-    page,
-    searchPaths,
-    index,
-    item,
+  return (
+    findOverviewArticleMatch(pagePaths, page, item, index) ??
+    findHeadingInPagePaths(candidates, page, searchPaths, index, item) ??
+    resolveInPagePaths(candidates, page, pagePaths, searchPaths, index, item)
   );
-  if (headingHit) return headingHit;
-
-  const isArticleOwned =
-    page.category === "rules" ||
-    page.category === "guide" ||
-    page.category === "fcb";
-  if (isArticleOwned) return searchPaths[0];
-
-  const classOptHit = findDedicatedClassOptionMatch(
-    page,
-    item,
-    searchPaths,
-    index,
-  );
-  if (classOptHit) return classOptHit;
-
-  if (searchPaths.length < pagePaths.length) {
-    return findHeadingInPagePaths(candidates, page, pagePaths, index, item);
-  }
-  return null;
 }
 
 function isArticleBackedClassOptions(page, index) {
@@ -1161,6 +1265,7 @@ function findFallbackItemMatch(page, item, nameSlug, index) {
       findPageLevelMatches(page, index),
       item,
       index,
+      page,
     );
     return pagePaths[0] ?? null;
   }
@@ -1179,7 +1284,28 @@ function resolveSearchTypes(page, item) {
   return base;
 }
 
+function findFcbMatch(page, index) {
+  const baseSlug = page.slug
+    .replace(/^(?:old|polished)-/, "")
+    .replace(/-class$/, "");
+  const exact = index.articlesById.get(`${baseSlug}-fcbs`) ?? [];
+  if (exact.length > 0) return exact[0].relRepo;
+  if (page.system === "might") {
+    const prac = index.articlesById.get("practitioner-fcbs") ?? [];
+    if (prac.length > 0) return prac[0].relRepo;
+  }
+  if (page.system === "champions") {
+    const champ = index.articlesById.get("champion-fcbs") ?? [];
+    if (champ.length > 0) return champ[0].relRepo;
+  }
+  return null;
+}
+
 function findItemMatchGeneric(page, item, index) {
+  if (item.kind === "fcb") {
+    const fcbHit = findFcbMatch(page, index);
+    if (fcbHit) return fcbHit;
+  }
   if (isArticleBackedClassOptions(page, index)) {
     return findEmbeddedPageMatch(page, item, index);
   }
@@ -1203,15 +1329,27 @@ function findItemMatchGeneric(page, item, index) {
   return findFallbackItemMatch(page, item, nameSlug, index);
 }
 
-function collectSlugPaths(slug, page, index, paths) {
-  const maps = [
+function mapsForPageCategory(page, index) {
+  if (page.category === "archetype") {
+    return [index.articlesById, index.archetypesById];
+  }
+  if (page.category === "class" || page.category === "prestige-class") {
+    return [index.articlesById, index.classesById];
+  }
+  if (page.category === "sphere") {
+    return [index.articlesById, index.spheresById];
+  }
+  return [
     index.articlesById,
     index.spheresById,
     index.classesById,
     index.archetypesById,
   ];
+}
+
+function collectSlugPaths(slug, page, index, paths) {
   const isOld = page.slug.startsWith("old-");
-  for (const map of maps) {
+  for (const map of mapsForPageCategory(page, index)) {
     for (const rec of map.get(slug) ?? []) {
       if (isOld && rec.bookSlug === "ultimate-spheres-of-power") continue;
       if (matchesSystemContext(rec, page)) paths.add(rec.relRepo);
@@ -1255,10 +1393,24 @@ function findPageLevelMatches(page, index) {
 }
 
 const STRICT_TYPED_KINDS = new Set([
+  "archetype",
   "archetype-feature",
+  "class",
   "class-feature",
   "class-trait",
+  "prestige-class",
 ]);
+
+function isValidFcbRecord(rec, page, item) {
+  if (item?.kind !== "fcb" || rec.type !== "article") return true;
+  if (!rec.id.endsWith("-fcbs")) return true;
+  const baseSlug = page.slug
+    .replace(/^(?:old|polished)-/, "")
+    .replace(/-class$/, "");
+  if (rec.id === `${baseSlug}-fcbs`) return true;
+  if (page.system === "might" && rec.id === "practitioner-fcbs") return true;
+  return page.system === "champions" && rec.id === "champion-fcbs";
+}
 
 function isNonClassOptionTalent(rec, page, item) {
   if (!PARENT_SCOPED_CATEGORIES.has(page.category) || item.kind !== "option") {
@@ -1280,10 +1432,12 @@ function violatesItemKindRestriction(rec, page, item) {
   return isNonClassOptionTalent(rec, page, item);
 }
 
-function isValidInheritedRecord(rec, page, item) {
+function isValidInheritedRecord(rec, page, item, pageSlugs = null) {
   if (!rec) return false;
+  if (!isMythicFeatPathAllowed(rec, page, item)) return false;
+  if (!isValidFcbRecord(rec, page, item)) return false;
   if (!matchesSystemContext(rec, page, item)) return false;
-  if (!matchesParentContext(rec, page, item)) return false;
+  if (!matchesParentContext(rec, page, item, pageSlugs)) return false;
   return !violatesItemKindRestriction(rec, page, item);
 }
 
@@ -1316,8 +1470,11 @@ function isUltimateTabSibling(page, item) {
 
 function isEditionSiblingBook(bookSlug, page, item) {
   if (CORE_EDITION_BOOKS.has(bookSlug)) return true;
-  if (bookSlug.startsWith("diamond-polished-spheres-")) return true;
+  if (bookSlug.startsWith("diamond-polished-")) return true;
   if (isUltimateTabSibling(page, item)) return true;
+  if (page.slug.startsWith("old-") && bookSlug === "spheres-of-origin") {
+    return true;
+  }
   return (
     bookSlug === "the-wraith" &&
     (page?.source_books ?? []).includes("Ultimate Spheres of Power")
@@ -1329,9 +1486,9 @@ function sharesRecordScope(rec, candRec) {
   return !rec.sphere || !candRec.sphere || rec.sphere === candRec.sphere;
 }
 
-function hasBetterBookOrOverlapMatch(rec, candRec, item, index) {
+function hasBetterBookOrOverlapMatch(rec, candRec, item, index, page = null) {
   if (!sharesRecordScope(rec, candRec)) return false;
-  const preferred = preferredBookForItem(item, index);
+  const preferred = preferredBookForItem(item, index, page);
   if (
     preferred &&
     rec.bookSlug !== preferred &&
@@ -1365,16 +1522,60 @@ function canPreferPageScoped(rec, candRec, page, item) {
   );
 }
 
+function isDirectNameOrIdMatch(rec, item) {
+  if (!item) return false;
+  const itemNameSlug = slugifyArchiveId(item.name ?? item.id);
+  const bareNameSlug = slugifyArchiveId(
+    stripBracketsAndParens(String(item.name ?? item.id)),
+  );
+  return (
+    rec.id === item.id ||
+    rec.nameSlug === itemNameSlug ||
+    rec.nameSlug === bareNameSlug
+  );
+}
+
+function isOriginalAdvancedTalentOverride(rec, candRec, page, item) {
+  if (page.slug !== "advanced-talents") return false;
+  if (rec.bookSlug !== "ultimate-spheres-of-power") return false;
+  if (candRec.bookSlug === "ultimate-spheres-of-power") return false;
+  const sb = String(item?.source_book ?? "");
+  if (sb !== "Spheres of Power" && !sb.startsWith("Spheres Apocrypha")) {
+    return false;
+  }
+  return !isDirectNameOrIdMatch(rec, item) || item.id === "costly-creation";
+}
+
+function isPreferredArticleUpgrade(rec, candRec, page) {
+  if (candRec.type !== "article") return false;
+  if (candRec.id === page.slug && rec.id !== page.slug) return true;
+  return ARTICLE_FIRST_CATEGORIES.has(page.category) && rec.type !== "article";
+}
+
+function shouldUpgradeToCandidate(rec, candRec, page, item, index) {
+  if (canPreferPageScoped(rec, candRec, page, item)) return true;
+  if (isPreferredArticleUpgrade(rec, candRec, page)) return true;
+  if (
+    !isDirectNameOrIdMatch(rec, item) &&
+    isDirectNameOrIdMatch(candRec, item)
+  ) {
+    return true;
+  }
+  if (isOriginalAdvancedTalentOverride(rec, candRec, page, item)) return true;
+  if (hasBetterBookOrOverlapMatch(rec, candRec, item, index, page)) return true;
+  return isHigherEditionRankMatch(rec, candRec, page, item);
+}
+
 function rerouteWrongEditionPath(rec, page, item, index) {
   const candidate = findItemMatchGeneric(page, item, index);
   const candRec = candidate ? index.byRelRepo.get(candidate) : null;
-  if (!candRec) return null;
-  if (canPreferPageScoped(rec, candRec, page, item)) return candidate;
-  if (hasBetterBookOrOverlapMatch(rec, candRec, item, index)) return candidate;
-  return isHigherEditionRankMatch(rec, candRec, page, item) ? candidate : null;
+  if (!candRec || candRec.relRepo === rec.relRepo) return null;
+  return shouldUpgradeToCandidate(rec, candRec, page, item, index)
+    ? candidate
+    : null;
 }
 
-function resolveItemPath(page, item, index) {
+function resolveItemPath(page, item, index, pageSlugs = null) {
   if (page.slug === "polished-dark")
     return findItemMatchInPolishedDark(item, index);
   if (page.slug === "pilot") return findItemMatchInPilot(item, index);
@@ -1384,7 +1585,7 @@ function resolveItemPath(page, item, index) {
   }
   if (item.status === "ported" && item.repo_path) {
     const rec = index.byRelRepo.get(item.repo_path);
-    if (isValidInheritedRecord(rec, page, item)) {
+    if (isValidInheritedRecord(rec, page, item, pageSlugs)) {
       const upgraded = rerouteWrongEditionPath(rec, page, item, index);
       if (upgraded) return upgraded;
       return rerouteInheritedMultipartPath(rec, page, item, index);
@@ -1393,10 +1594,10 @@ function resolveItemPath(page, item, index) {
   return findItemMatchGeneric(page, item, index);
 }
 
-function reconcileSingleItem(page, item, index) {
+function reconcileSingleItem(page, item, index, pageSlugs = null) {
   if (item.status === "out-of-scope") return;
   if (item.evidence) return;
-  const hit = resolveItemPath(page, item, index);
+  const hit = resolveItemPath(page, item, index, pageSlugs);
   if (hit) {
     item.status = "ported";
     item.repo_path = hit;
@@ -1405,7 +1606,12 @@ function reconcileSingleItem(page, item, index) {
   // Never keep a stale or invalid inherited repo_path or ported status.
   const hasInvalidInheritedPath = Boolean(
     item.repo_path &&
-      !isValidInheritedRecord(index.byRelRepo.get(item.repo_path), page, item),
+      !isValidInheritedRecord(
+        index.byRelRepo.get(item.repo_path),
+        page,
+        item,
+        pageSlugs,
+      ),
   );
   if (hasInvalidInheritedPath || item.status === "ported") {
     item.repo_path = null;
@@ -1471,12 +1677,13 @@ function closeEmptyContainerItems(page) {
   }
 }
 
-function buildSiblingHelpers() {
+function buildSiblingHelpers(pageSlugs = null) {
   return {
     collectItemMatches: collectAllItemMatches,
     findPageMatches: findPageLevelMatches,
     isRootItem: isRootPageItem,
-    isValidRecord: isValidInheritedRecord,
+    isValidRecord: (rec, page, item) =>
+      isValidInheritedRecord(rec, page, item, pageSlugs),
     scoreRecord: recordFitScore,
     canonicalSphereSlug,
     matchesFeatCategory,
@@ -1484,11 +1691,16 @@ function buildSiblingHelpers() {
   };
 }
 
-function getCompanionFlags(page, pageSlugs) {
+function getCompanionFlags(page, pageSlugs, sourceRaw = "") {
   const base = page.slug.replace(/^old-/, "");
+  const includesOldTab =
+    /\[\[tab\s+Original\]\][\s\S]*?\[\[include\s+old-[^\]]+\]\]/i.test(
+      sourceRaw,
+    );
   return {
     hasOldCompanion:
-      !page.slug.startsWith("old-") && pageSlugs.has(`old-${base}`),
+      !page.slug.startsWith("old-") &&
+      (pageSlugs.has(`old-${base}`) || includesOldTab),
     hasCanonicalCompanion: page.slug.startsWith("old-") && pageSlugs.has(base),
   };
 }
@@ -1522,9 +1734,17 @@ function applySiblingsAndDiscovery(
   pageSlugs,
   collectedPaths,
 ) {
+  let sourceRaw = "";
+  if (context && page.file) {
+    try {
+      sourceRaw = context.readSource(page.file);
+    } catch {
+      sourceRaw = "";
+    }
+  }
   const { parsedSource, tabSlices } = readPageSourceForReconcile(page, context);
-  const companionFlags = getCompanionFlags(page, pageSlugs);
-  const helpers = buildSiblingHelpers();
+  const companionFlags = getCompanionFlags(page, pageSlugs, sourceRaw);
+  const helpers = buildSiblingHelpers(pageSlugs);
   populatePageSiblings(page, index, tabSlices, companionFlags, helpers);
   if (!parsedSource) return;
   const discovered = discoverMissingPageItems(
@@ -1545,11 +1765,13 @@ function reconcilePageItems(page, index, context, pageSlugs) {
   closeEmptyContainerItems(page);
   const collectedPaths = new Set(
     (page.repo_paths ?? []).filter((p) =>
-      isValidInheritedRecord(index.byRelRepo.get(p), page, null),
+      isValidInheritedRecord(index.byRelRepo.get(p), page, null, pageSlugs),
     ),
   );
   for (const p of findPageLevelMatches(page, index)) collectedPaths.add(p);
-  for (const item of page.items ?? []) reconcileSingleItem(page, item, index);
+  for (const item of page.items ?? []) {
+    reconcileSingleItem(page, item, index, pageSlugs);
+  }
   if (context) {
     settleEvidence(page, collectedPaths, context);
     checkNameMatches(page, context);
@@ -2097,12 +2319,27 @@ function collectEditionGaps(pages, context) {
  * A hub page repeats entries of other pages, and an out-of-scope page is not
  * Spheres content. Their items are listed, but they are not open work.
  */
-function closeExcludedItems(page, excluded = () => true) {
+function closeExcludedItems(
+  page,
+  excluded = () => true,
+  includePorted = false,
+) {
   for (const item of page.items ?? []) {
-    if (item.status !== "missing" && item.status !== "partial") continue;
+    if (
+      !includePorted &&
+      item.status !== "missing" &&
+      item.status !== "partial"
+    ) {
+      continue;
+    }
     if (!excluded(item)) continue;
     item.excluded_status = item.status;
     item.status = "out-of-scope";
+    if (includePorted) {
+      item.repo_path = null;
+      delete item.matched_path;
+      delete item.evidence;
+    }
   }
 }
 
@@ -2110,10 +2347,14 @@ function closeExcludedItems(page, excluded = () => true) {
 const POINTER_ITEMS = new Set([
   "alchemy:note-crafting-alchemical-items",
   "metamagic-feats:metamagic-apparatuses",
+  "old-fate:ordained-hunter",
+  "spellzones:develop-spellzone",
+  "wild-magic:wild-surge",
 ]);
 
 /**
- * Empty structural headings whose child traits each have their own rows.
+ * Empty structural headings, JS-only generators, PF1e carrier stubs, and
+ * stat-block/sub-label rows whose children or target pages have their own rows.
  * Closed before matching so evidence never attaches them to one child file.
  */
 const EMPTY_CONTAINER_ITEMS = new Set([
@@ -2122,6 +2363,40 @@ const EMPTY_CONTAINER_ITEMS = new Set([
   "wraith:list-of-haunt-paths",
   "martial-beast:martial-beast-combat-training",
   "masterwork-chronicler:blended-training-addendum",
+  "mastermind:5th-level",
+  "mastermind:8th-level",
+  "mastermind:11th-level",
+  "mastermind:14th-level",
+  "mastermind:17th-level",
+  "agent:agent-agent-conspiracies",
+  "agent:agent-agent-ploys",
+  "conscript:conscript-sphere-barroom",
+  "conscript:conscript-sphere-gladiator",
+  "old-alteration:transformations",
+  "old-alteration:limbs",
+  "old-alteration:speech",
+  "old-alteration:speed",
+  "old-alteration:rock-catching",
+  "old-mind:lesser-charm",
+  "old-mind:greater-charm",
+  "old-mind:lesser-cloud",
+  "old-mind:greater-cloud",
+  "old-mind:powerful-cloud",
+  "old-apparatuses:metamagic-apparatuses",
+  "old-apparatuses:wiki-apparatuses",
+  "old-armor:new-armor",
+  "old-charms:radiant-tattoos",
+  "old-charms:wiki-items",
+  "old-compounds:wiki-items",
+  "old-implements:new-implement-special-abilities",
+  "old-marvelous-items:wiki-items",
+  "old-scrolls:wiki-items",
+  "old-spell-engines:wiki-items",
+  "old-summoning-orbs:summoning-orbs-scaling-magic-item",
+  "old-weapons:wiki-weapons",
+  "old-wild-magic:universal-wild-magic-generator",
+  "old-wild-magic:cantrip-wild-magic-generator",
+  "old-wild-magic:major-event-generator",
 ]);
 
 /**
@@ -2162,8 +2437,10 @@ export function reconcileInventoryData(
     const prevStatus = page.status;
     const repoPaths = reconcilePageItems(page, index, context, pageSlugs);
     page.repo_paths = repoPaths;
-    closeExcludedItems(page, (item) =>
-      POINTER_ITEMS.has(`${page.slug}:${item.id}`),
+    closeExcludedItems(
+      page,
+      (item) => POINTER_ITEMS.has(`${page.slug}:${item.id}`),
+      true,
     );
     page.status = derivePageStatus(page, repoPaths);
     updatePortedPageNotes(page, prevStatus, page.status);

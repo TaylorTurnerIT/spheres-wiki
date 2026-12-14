@@ -2066,4 +2066,189 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("enforces Stage 3B mythic-feat isolation, archetype/class isolation, old-shifter priority, and own-class FCB matching", () => {
+    const dir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "reconcile-stage3b-rules-"),
+    );
+    try {
+      const contentDir = path.join(dir, "src/content");
+      const archiveDir = path.join(dir, "archive");
+      fs.mkdirSync(archiveDir, { recursive: true });
+
+      const mythicContingency =
+        "src/content/mythic-spheres-3/power/feats/mythic/contingency.md";
+      const generalContingency =
+        "src/content/spheres-of-power/power/feats/general/contingency.md";
+      const pf1eCarrier =
+        "src/content/ultimate-spheres-of-power/pf1e/classes/shaman.md";
+      const shamanArch =
+        "src/content/worlds-of-power/power/archetypes/shaman.md";
+      const sopTrait =
+        "src/content/spheres-of-power/power/class-traits/shifter/shifter-poison.md";
+      const originTrait =
+        "src/content/spheres-of-origin/power/class-traits/shifter/shifter-poison.md";
+      const mageFcbs =
+        "src/content/ultimate-spheres-of-power/power/articles/mageknight-fcbs.md";
+      const symbiatFcbs =
+        "src/content/ultimate-spheres-of-power/power/articles/symbiat-fcbs.md";
+
+      writeTempFiles(contentDir, [
+        [
+          mythicContingency.slice(12),
+          '---\nid: contingency\nname: Contingency (Mythic)\ntags: ["mythic"]\ntier: feat\n---\n\nSpend mythic power.\n',
+        ],
+        [
+          generalContingency.slice(12),
+          '---\nid: contingency\nname: Contingency\ntags: ["general"]\ntier: feat\n---\n\nSpend 10 minutes.\n',
+        ],
+        [
+          pf1eCarrier.slice(12),
+          "---\nid: shaman\nname: Shaman\n---\n\nCarrier stub.\n",
+        ],
+        [
+          shamanArch.slice(12),
+          "---\nid: shaman\nname: Shaman\nclassName: soul-weaver\n---\n\nShaman archetype intro.\n",
+        ],
+        [
+          sopTrait.slice(12),
+          "---\nid: shifter-poison\nname: Poison\nclassName: shifter\nfeatureId: shifter-bestial-trait\n---\n\nGain poison bite attack.\n",
+        ],
+        [
+          originTrait.slice(12),
+          "---\nid: shifter-poison\nname: Poison\nclassName: shifter\nfeatureId: shifter-bestial-trait\n---\n\nOrigin rewritten poison.\n",
+        ],
+        [
+          mageFcbs.slice(12),
+          "---\nid: mageknight-fcbs\nname: Mageknight FCBs\n---\n\n**Tiefling:** Gain +1/3 bonus on all saving throws.\n",
+        ],
+        [
+          symbiatFcbs.slice(12),
+          "---\nid: symbiat-fcbs\nname: Symbiat FCBs\n---\n\n**Tiefling:** Add +1/3 bonus to telekinesis damage.\n",
+        ],
+      ]);
+
+      fs.writeFileSync(
+        path.join(archiveDir, "general-feats.txt"),
+        "title:General Feats\n+++ Contingency\nSpend 10 minutes.\n",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "shaman.txt"),
+        "title:Shaman\nShaman archetype intro.\n",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-shifter.txt"),
+        "title:Old Shifter\n++++ Poison (Ex)\nGain poison bite attack.\n",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-symbiat.txt"),
+        "title:Old Symbiat\n**Tiefling:** Add +1/3 bonus to telekinesis damage.\n",
+      );
+
+      const inv = {
+        meta: { archive_pages_total: 4, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "general-feats",
+            title: "General Feats",
+            file: "general-feats.txt",
+            system: "power",
+            category: "feats",
+            status: "ported",
+            repo_paths: [mythicContingency],
+            items: [
+              {
+                id: "contingency",
+                name: "Contingency",
+                kind: "feat",
+                status: "ported",
+                repo_path: mythicContingency,
+              },
+            ],
+          },
+          {
+            slug: "shaman",
+            title: "Shaman",
+            file: "shaman.txt",
+            system: "power",
+            category: "archetype",
+            status: "ported",
+            repo_paths: [pf1eCarrier, shamanArch],
+            items: [
+              {
+                id: "shaman",
+                name: "Shaman",
+                kind: "archetype",
+                status: "ported",
+                repo_path: shamanArch,
+              },
+            ],
+          },
+          {
+            slug: "old-shifter",
+            title: "Old Shifter",
+            file: "old-shifter.txt",
+            system: "power",
+            category: "class",
+            status: "ported",
+            repo_paths: [originTrait],
+            items: [
+              {
+                id: "shifter-poison",
+                name: "Poison",
+                kind: "class-trait",
+                source_book: "Spheres of Origin",
+                status: "ported",
+                repo_path: originTrait,
+              },
+            ],
+          },
+          {
+            slug: "old-symbiat",
+            title: "Old Symbiat",
+            file: "old-symbiat.txt",
+            system: "power",
+            category: "class",
+            status: "ported",
+            repo_paths: [mageFcbs],
+            items: [
+              {
+                id: "symbiat-fcb-tiefling",
+                name: "Tiefling",
+                kind: "fcb",
+                status: "ported",
+                repo_path: mageFcbs,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, contentDir, {
+        archiveDir,
+        requireArchive: true,
+      });
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+
+      expect(bySlug.get("general-feats").items[0].repo_path).toBe(
+        generalContingency,
+      );
+      expect(
+        bySlug
+          .get("shaman")
+          .items.some((i: any) => i.repo_path === pf1eCarrier),
+      ).toBe(false);
+      expect(bySlug.get("old-shifter").items[0].repo_path).toBe(sopTrait);
+      expect(bySlug.get("old-symbiat").items[0].repo_path).toBe(symbiatFcbs);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

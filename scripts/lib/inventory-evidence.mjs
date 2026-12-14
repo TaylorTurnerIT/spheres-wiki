@@ -195,8 +195,8 @@ function addAnchor(state, found, index) {
 }
 
 /** Index the headings, bold lead-ins, and table rows of one archive page. */
-const MODULE_OPEN_RE = /^\s*\[\[(html|code)\b[^\]]*\]\]/i;
-const MODULE_CLOSE_RE = /\[\[\/(html|code)\]\]/i;
+const MODULE_OPEN_RE = /^\s*\[\[(html|code|module)\b[^\]]*\]\]/i;
+const MODULE_CLOSE_RE = /\[\[\/(html|code|module)\]\]/i;
 const SIDEBOX_OPEN_RE = /\[\[div\b[^\]]*(?:noselect|float:\s*right)[^\]]*\]\]/i;
 const SIDEBOX_CLOSE_RE = /\[\[\/div\]\]/i;
 
@@ -226,15 +226,30 @@ function stripSideBoxLine(line, state) {
  * blanked, so that line numbers stay true and widget/sidebox chrome is never
  * read as rules.
  */
+function isSingleLineBlock(line, lines, index) {
+  if (MODULE_CLOSE_RE.test(line)) return true;
+  if (/^\s*\[\[module(?:\b[^\]]*\/)?\]\]\s*$/i.test(line)) return true;
+  for (let j = index + 1; j < lines.length; j++) {
+    if (MODULE_CLOSE_RE.test(lines[j])) return false;
+    if (MODULE_OPEN_RE.test(lines[j])) return true;
+  }
+  return true;
+}
+
 export function sourceLines(text) {
   const state = { inModule: false, inSideBox: false };
-  return String(text)
-    .split(/\r?\n/)
-    .map((line) => {
-      const hidden = state.inModule || MODULE_OPEN_RE.test(line);
-      state.inModule = hidden && !MODULE_CLOSE_RE.test(line);
-      return hidden ? "[[module]]" : stripSideBoxLine(line, state);
-    });
+  const rawLines = String(text).split(/\r?\n/);
+  return rawLines.map((line, index) => {
+    if (state.inModule) {
+      if (MODULE_CLOSE_RE.test(line)) state.inModule = false;
+      return "[[module]]";
+    }
+    if (MODULE_OPEN_RE.test(line)) {
+      state.inModule = !isSingleLineBlock(line, rawLines, index);
+      return "[[module]]";
+    }
+    return stripSideBoxLine(line, state);
+  });
 }
 
 export function parseSourcePage(text) {
@@ -244,7 +259,7 @@ export function parseSourcePage(text) {
     state.tab = trackTab(line, state.tab);
     const tabTitle = line.match(TAB_RE)?.[1].trim();
     if (tabTitle && !ALTERNATE_VERSION_TABS.includes(tabTitle)) {
-      addAnchor(state, { kind: "heading", level: 2, title: tabTitle }, index);
+      addAnchor(state, { kind: "heading", level: 0, title: tabTitle }, index);
     }
     const found = classifyLine(line);
     if (found) addAnchor(state, found, index);
@@ -479,14 +494,31 @@ function compositeFallbackKeys(name) {
   ];
 }
 
-function fallbackTitleKeys(item, name) {
-  const keys = [...strippedSuffixKeys(name), ...compositeFallbackKeys(name)];
-  if (item.kind === "sphere") {
-    keys.push(...titleKeys(`${name} Sphere`));
+function proficiencyAliasKeys(bareNorm) {
+  if (
+    bareNorm === "weapon and armor proficiencies" ||
+    bareNorm === "weapon and armor proficiency"
+  ) {
+    return ["proficiencies"];
   }
-  const specMatch = String(name)
-    .trim()
-    .match(/^(.+?)\s+Sphere\s+Specialization$/i);
+  if (bareNorm === "proficiencies") {
+    return ["weapon and armor proficiencies", "weapon and armor proficiency"];
+  }
+  return [];
+}
+
+function fallbackTitleKeys(item, name) {
+  const keys = [
+    ...strippedSuffixKeys(name),
+    ...compositeFallbackKeys(name),
+    ...proficiencyAliasKeys(normalizeText(name)),
+  ];
+  const trimmed = String(name).trim();
+  if (/^old\s+/i.test(trimmed)) {
+    keys.push(...titleKeys(trimmed.replace(/^old\s+/i, "")));
+  }
+  if (item.kind === "sphere") keys.push(...titleKeys(`${name} Sphere`));
+  const specMatch = trimmed.match(/^(.+?)\s+Sphere\s+Specialization$/i);
   if (specMatch) {
     keys.push(...titleKeys(`Incanter Sphere Specialization: ${specMatch[1]}`));
   }
@@ -565,7 +597,24 @@ function bestSectionHits(hits, section) {
 export function itemNameKeys(item) {
   const name = String(item.name ?? item.id);
   const rest = splitPrefixedName(name)?.rest;
-  return [...new Set([...titleKeys(name), ...(rest ? titleKeys(rest) : [])])];
+  const noOld = /^old\s+/i.test(name.trim())
+    ? name.trim().replace(/^old\s+/i, "")
+    : null;
+  return [
+    ...new Set([
+      ...titleKeys(name),
+      ...(rest ? titleKeys(rest) : []),
+      ...(noOld ? titleKeys(noOld) : []),
+    ]),
+  ];
+}
+
+function preferExactNameHits(hits, item) {
+  if (hits.length <= 1) return hits;
+  const fullNorm = normalizeText(String(item.name ?? item.id));
+  if (!fullNorm) return hits;
+  const exact = hits.filter(({ anchor }) => anchor.keys.includes(fullNorm));
+  return exact.length > 0 && exact.length < hits.length ? exact : hits;
 }
 
 /**
@@ -575,7 +624,8 @@ export function itemNameKeys(item) {
 export function findSourceBlocks(parsed, item) {
   const { hits, keys } = candidateAnchors(parsed, item);
   if (hits.length === 0) return [];
-  return bestSectionHits(definitionsFirst(hits), item.section).map(
+  const scopedHits = preferExactNameHits(definitionsFirst(hits), item);
+  return bestSectionHits(scopedHits, item.section).map(
     ({ anchor, position }) => {
       const text = blockText(parsed, position);
       const endLine = blockEnd(parsed, position);
@@ -585,7 +635,9 @@ export function findSourceBlocks(parsed, item) {
         endLine,
         anchorKind: anchor.kind,
         anchorRest: anchor.rest ?? "",
-        nameKeys: [...new Set([...keys, ...anchor.keys])],
+        nameKeys: [
+          ...new Set([...keys, ...itemNameKeys(item), ...anchor.keys]),
+        ],
         words: normalizeText(text),
         title: normalizeText(anchor.title),
         text,
