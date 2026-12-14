@@ -1,16 +1,79 @@
 /* ── Font faces + display policy (sole declaration home) ── */
 /*
- * Self-hosted @fontsource faces with font-display: optional so late-arriving
- * non-preloaded faces (italics, latin-ext) never cause post-paint layout shifts
- * (CLS). Base.astro preloads the three critical upright Latin faces used across
- * the header, sidebar, and body (Cinzel 700, Crimson Text 400, Crimson Text 600)
- * so fast and warm loads paint immediately with the intended typefaces.
+ * Self-hosted @fontsource faces with font-display: swap so Cinzel and Crimson
+ * Text always render once loaded, even on cold caches where woff2 files arrive
+ * after first paint. Metric-adjusted fallback @font-face rules ("Cinzel
+ * Fallback" and "Crimson Text Fallback") match line-box height and glyph
+ * advance widths against local Times New Roman / Liberation Serif so swapping
+ * preserves layout and keeps CLS near zero. Base.astro preloads the three
+ * critical upright Latin faces used across the header, sidebar, and body
+ * (Cinzel 700, Crimson Text 400, Crimson Text 600).
  */
+/* ── Metric-adjusted fallbacks ── */
+@font-face {
+  font-family: "Cinzel Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src:
+    local("Times New Roman Bold"), local("Liberation Serif Bold"),
+    local("Times Bold"), local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 124%;
+  ascent-override: 78.71%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Crimson Text Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 97.2%;
+  ascent-override: 97.65%;
+  descent-override: 36.07%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Crimson Text Fallback";
+  font-style: italic;
+  font-weight: 400;
+  src:
+    local("Times New Roman Italic"), local("Liberation Serif Italic"),
+    local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 87.5%;
+  ascent-override: 108.48%;
+  descent-override: 40.07%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Crimson Text Fallback";
+  font-style: normal;
+  font-weight: 600;
+  src:
+    local("Times New Roman Bold"), local("Liberation Serif Bold"),
+    local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 95.3%;
+  ascent-override: 99.6%;
+  descent-override: 36.79%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Crimson Text Fallback";
+  font-style: italic;
+  font-weight: 600;
+  src:
+    local("Times New Roman Bold Italic"), local("Liberation Serif Bold Italic"),
+    local("Times New Roman Bold"), local("Liberation Serif Bold");
+  size-adjust: 84.5%;
+  ascent-override: 112.33%;
+  descent-override: 41.49%;
+  line-gap-override: 0%;
+}
+
 /* ── Cinzel (display) ── */
 @font-face {
   font-family: "Cinzel";
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 700;
   src: url("@fontsource/cinzel/files/cinzel-latin-700-normal.woff2")
     format("woff2");
@@ -20,7 +83,7 @@
 @font-face {
   font-family: "Cinzel";
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 700;
   src: url("@fontsource/cinzel/files/cinzel-latin-ext-700-normal.woff2")
     format("woff2");
@@ -32,7 +95,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2")
     format("woff2");
@@ -42,7 +105,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-400-normal.woff2")
     format("woff2");
@@ -52,7 +115,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-400-italic.woff2")
     format("woff2");
@@ -62,7 +125,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-400-italic.woff2")
     format("woff2");
@@ -72,7 +135,7 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2")
     format("woff2");
@@ -82,17 +145,17 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-600-normal.woff2")
     format("woff2");
   unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: optional;
+  font-display: swap;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-600-italic.woff2")
     format("woff2");
@@ -102,10 +165,10 @@
 @font-face {
   font-family: "Crimson Text";
   font-style: italic;
-  font-display: optional;
+  font-display: swap;
   font-weight: 600;
   src: url("@fontsource/crimson-text/files/crimson-text-latin-ext-600-italic.woff2")
     format("woff2");
   unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
