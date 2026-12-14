@@ -5,4 +5,4 @@ tier: "basic"
 tags: []
 ---
 
-Whenever you would only be able to benefit from an Alchemy sphere poison once an hour, you can instead benefit once every 10 minutes.
+Your mutagens can be benefitted from once per 10 minutes, instead of once per hour.
