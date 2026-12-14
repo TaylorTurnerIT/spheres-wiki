@@ -197,15 +197,16 @@ function capitalizeFirst(text: string): string {
 function formatCategorySummary(labels: string[], suffix = ""): string {
   if (labels.length === 0) return "";
   const tail = suffix ? ` ${suffix}` : "";
-  if (labels.length === 1) return `${capitalizeFirst(labels[0])}${tail}`;
+  const first = capitalizeFirst(labels[0].toLowerCase());
+  if (labels.length === 1) return `${first}${tail}`;
   if (labels.length === 2) {
-    return `${capitalizeFirst(labels[0])} & ${labels[1].toLowerCase()}${tail}`;
+    return `${first} & ${labels[1].toLowerCase()}${tail}`;
   }
-  const [first, second, third] = labels;
+  const [, second, third] = labels;
   if (labels.length === 3) {
-    return `${capitalizeFirst(first)}, ${second.toLowerCase()} & ${third.toLowerCase()}`;
+    return `${first}, ${second.toLowerCase()} & ${third.toLowerCase()}`;
   }
-  return `${capitalizeFirst(first)}, ${second.toLowerCase()}, ${third.toLowerCase()} & more`;
+  return `${first}, ${second.toLowerCase()}, ${third.toLowerCase()} & more`;
 }
 
 function topLabelsByCount(
@@ -579,7 +580,10 @@ function buildWildMagicHubItems(
     canonicalId: "wild-magic",
     label: hub.name,
     href: hub.href,
-    gloss: "rules & sphere tables",
+    gloss:
+      hub.id === "wild-magic"
+        ? "rules & sphere tables"
+        : "rules & universal tables",
     ...(hub.provenance ? { provenance: hub.provenance } : {}),
   }));
 }
