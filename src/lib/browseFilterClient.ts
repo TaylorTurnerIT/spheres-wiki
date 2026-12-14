@@ -63,7 +63,9 @@ interface BrowseEls {
   emptyMsg: HTMLElement;
   reset: HTMLButtonElement;
   activeBar: HTMLElement | null;
+  activeText: HTMLElement | null;
   activeReset: HTMLElement | null;
+  countEl: HTMLElement | null;
   jump: HTMLElement | null;
   jumpLoupe: HTMLElement | null;
 }
@@ -85,6 +87,7 @@ interface Ctx {
   systemRoutes: Record<string, string>;
   prefs: ContentPreferences;
   tailUrl: string;
+  tailDefer: boolean;
   searchTextUrl: string;
 }
 
@@ -139,7 +142,9 @@ function collectEls(): BrowseEls | null {
     emptyMsg: empty?.querySelector(".browse-empty-msg") as HTMLElement,
     reset: id<HTMLButtonElement>("reset"),
     activeBar: id<HTMLElement>("active-bar"),
+    activeText: id<HTMLElement>("active-text"),
     activeReset: id<HTMLElement>("active-reset"),
+    countEl: id<HTMLElement>("count"),
     jump: id<HTMLElement>("jump"),
     jumpLoupe: id<HTMLElement>("jump-loupe"),
   };
@@ -174,25 +179,27 @@ function currentState(els: BrowseEls): BrowseState {
   };
 }
 
-/** Filter one letter group; returns visible row count. */
+/** Filter one letter group; returns visible and preference-eligible row counts. */
 function applyGroup(
   group: HTMLElement,
   state: BrowseState,
   descText: Record<string, string> | null,
   prefs: ContentPreferences,
-): number {
+): { visible: number; eligible: number } {
   let visible = 0;
+  let eligible = 0;
   group.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
     const data = readRowData(row);
     const allowed =
       !data.provenance ||
       isEntryVisibleForPreferences(data.system, data.provenance, prefs);
+    if (allowed) eligible += 1;
     const ok = allowed && rowMatches(data, state, descText);
     row.hidden = !ok;
     if (ok) visible += 1;
   });
   group.hidden = visible === 0;
-  return visible;
+  return { visible, eligible };
 }
 
 function formatCategoryHeading(label: string, noun: string): string {
@@ -211,6 +218,12 @@ function formatCategoryHeading(label: string, noun: string): string {
 }
 
 function updateHeading(ctx: Ctx, category: string): void {
+  if (
+    !ctx.els.heading.dataset.browseNoun ||
+    ctx.els.heading.dataset.staticHeading === "true"
+  ) {
+    return;
+  }
   const label = ctx.categoryLabels.get(category);
   ctx.els.heading.textContent = category
     ? formatCategoryHeading(label ?? category, ctx.noun)
@@ -240,9 +253,36 @@ function syncJumpStrip(ctx: Ctx): void {
     });
 }
 
-function syncActiveBar(ctx: Ctx, state: BrowseState, visible: number): void {
+// fallow-ignore-next-line complexity
+function syncActiveBar(
+  ctx: Ctx,
+  state: BrowseState,
+  visible: number,
+  eligible: number,
+): void {
+  const active = visible > 0 && hasActiveBrowseFilters(state);
+  const nounLabel = ctx.noun.toLowerCase();
+  const hasPendingTail =
+    !ctx.tailLoaded && !ctx.tailFailed && Boolean(ctx.tailUrl);
+  const totalText = hasPendingTail ? `${eligible}+` : `${eligible}`;
   if (ctx.els.activeBar) {
-    ctx.els.activeBar.hidden = visible === 0 || !hasActiveBrowseFilters(state);
+    ctx.els.activeBar.hidden = !active;
+  }
+  if (ctx.els.activeText) {
+    ctx.els.activeText.textContent = `Showing ${visible} of ${totalText} ${nounLabel}`;
+  }
+  if (ctx.els.countEl) {
+    ctx.els.countEl.hidden = active || visible === 0;
+    if (!active && visible > 0) {
+      if (hasPendingTail) {
+        ctx.els.countEl.textContent = `Showing ${visible} of ${eligible}+ ${nounLabel}…`;
+      } else {
+        ctx.els.countEl.textContent =
+          visible === eligible
+            ? `Showing ${visible} ${nounLabel}`
+            : `Showing ${visible} of ${eligible} ${nounLabel}`;
+      }
+    }
   }
 }
 
@@ -258,13 +298,16 @@ function apply(ctx: Ctx): void {
     void loadBrowseTail(ctx);
   }
   let visible = 0;
+  let eligible = 0;
   ctx.els.table
     .querySelectorAll<HTMLElement>(".browse-letter-group, .browse-flat-group")
     .forEach((g) => {
-      visible += applyGroup(g, state, ctx.descText.value, ctx.prefs);
+      const counts = applyGroup(g, state, ctx.descText.value, ctx.prefs);
+      visible += counts.visible;
+      eligible += counts.eligible;
     });
   updateHeading(ctx, state.category);
-  syncActiveBar(ctx, state, visible);
+  syncActiveBar(ctx, state, visible, eligible);
   syncJumpStrip(ctx);
   ctx.els.empty.hidden = visible !== 0;
   ctx.els.emptyMsg.textContent =
@@ -308,7 +351,8 @@ function ensureLetterGroup(
   // A price order shows only the flat group. Rows that arrive in a new letter
   // group must not show below it before `applySort` moves them.
   group.hidden = isPriceSort(ctx.els.sort.value);
-  return table.appendChild(group);
+  const hash = letter !== "#" ? letterGroup(ctx, "#") : null;
+  return hash ? table.insertBefore(group, hash) : table.appendChild(group);
 }
 
 /** The server renders this group; create it for tables that lack one. */
@@ -366,8 +410,8 @@ function applySort(ctx: Ctx): void {
 
 async function changeSort(ctx: Ctx): Promise<void> {
   clearDebounce(ctx);
-  // A price order must cover the whole catalog, so load the tail first.
-  if (isPriceSort(ctx.els.sort.value)) await loadBrowseTail(ctx);
+  // Any non-default order must cover the whole catalog, so load the tail first.
+  if (ctx.els.sort.value !== "asc") await loadBrowseTail(ctx);
   if (ctx.destroyed) return;
   applySort(ctx);
   apply(ctx);
@@ -471,6 +515,11 @@ function resetFilters(ctx: Ctx): void {
   ctx.els.search.value = "";
   if (ctx.els.desc) ctx.els.desc.checked = false;
   clearSelections(ctx);
+  const defaultSort = ctx.els.sort?.options[0]?.value ?? "asc";
+  if (ctx.els.sort && ctx.els.sort.value !== defaultSort) {
+    ctx.els.sort.value = defaultSort;
+    applySort(ctx);
+  }
   apply(ctx);
 }
 
@@ -624,7 +673,10 @@ function badgeListHtml(
   labels: Record<string, string>,
   systemRoutes: Record<string, string>,
 ): string {
-  const system = `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="tag-wrapper talent-tag">${attr(row.sl)}</a>`;
+  const systemClass = row.k
+    ? `tag-wrapper talent-tag ${attr(row.k)}`
+    : "tag-wrapper talent-tag";
+  const system = `<a href="${url(systemRoutes[row.sys] ?? "/")}" class="${systemClass}">${attr(row.sl)}</a>`;
   const meta = (row.mb ?? [])
     .map((badge) => `<span class="browse-meta-badge">${attr(badge)}</span>`)
     .join("");
@@ -650,7 +702,8 @@ function tailRowHtml(
   columns: ColumnLabels,
   tooltips: Record<string, TailTooltip>,
 ): string {
-  const name = `<a href="${url(row.u)}" class="browse-name-link">${attr(row.n)}</a>`;
+  const href = row.u.startsWith(import.meta.env.BASE_URL) ? row.u : url(row.u);
+  const name = `<a href="${attr(href)}" class="browse-name-link">${attr(row.n)}</a>`;
   return (
     `<tr class="browse-row ${row.k}" data-name="${attr(row.n.toLowerCase())}"` +
     ` data-search="${attr(row.q)}" data-system="${attr(row.sys)}"` +
@@ -766,7 +819,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
       status.hidden = true;
       status.dataset.state = "done";
     }
-    applySort(ctx);
+    if (ctx.els.sort.value !== "asc") applySort(ctx);
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
@@ -791,22 +844,25 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
   }
 }
 
-function initBrowseFilter(): void {
-  const els = collectEls();
-  if (!els) return;
-
-  const categoryLabels = new Map<string, string>();
-  if (els.category) {
-    for (const opt of Array.from(els.category.options)) {
-      categoryLabels.set(opt.value, opt.text);
-    }
+function collectCategoryLabels(
+  select: HTMLSelectElement | null,
+): Map<string, string> {
+  const labels = new Map<string, string>();
+  if (!select) return labels;
+  for (const opt of Array.from(select.options)) {
+    labels.set(opt.value, opt.text);
   }
+  return labels;
+}
+
+function createBrowseContext(els: BrowseEls): Ctx {
   const tailUrl = els.root.dataset.tailUrl || "";
-  const searchTextUrl = els.root.dataset.searchTextUrl || "";
-  const ctx: Ctx = {
+  const noun =
+    els.root.dataset.browseNoun ?? els.heading.dataset.browseNoun ?? "Entries";
+  return {
     els,
-    noun: els.heading.dataset.browseNoun ?? "Entries",
-    categoryLabels,
+    noun,
+    categoryLabels: collectCategoryLabels(els.category),
     instances: {},
     descText: { value: null },
     debounce: null,
@@ -821,8 +877,64 @@ function initBrowseFilter(): void {
     ),
     prefs: readPreferences(),
     tailUrl,
-    searchTextUrl,
+    tailDefer: els.root.dataset.tailDefer === "true",
+    searchTextUrl: els.root.dataset.searchTextUrl || "",
   };
+}
+
+function observeDeferredTail(ctx: Ctx): void {
+  const status = document.querySelector<HTMLElement>(
+    "[data-browse-tail-status]",
+  );
+  if (!status) return;
+  status.addEventListener(
+    "click",
+    () => {
+      if (
+        status.dataset.state !== "error" &&
+        !ctx.tailLoaded &&
+        !ctx.tailRequest
+      ) {
+        void loadBrowseTail(ctx);
+      }
+    },
+    { once: true, signal: ctx.controller.signal },
+  );
+  if (typeof IntersectionObserver === "undefined") return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      void loadBrowseTail(ctx);
+    },
+    { rootMargin: "400px 0px" },
+  );
+  observer.observe(status);
+  ctx.controller.signal.addEventListener("abort", () => observer.disconnect(), {
+    once: true,
+  });
+}
+
+function scheduleTailLoad(ctx: Ctx): void {
+  if (!ctx.tailUrl) return;
+  if (ctx.tailDefer) {
+    observeDeferredTail(ctx);
+    return;
+  }
+  const idle = (cb: () => void) =>
+    "requestIdleCallback" in window
+      ? (window as any).requestIdleCallback(cb, { timeout: 2000 })
+      : setTimeout(cb, 200);
+  idle(() => {
+    if (!ctx.destroyed) void loadBrowseTail(ctx);
+  });
+}
+
+function initBrowseFilter(): void {
+  const els = collectEls();
+  if (!els) return;
+
+  const ctx = createBrowseContext(els);
   activeContexts.add(ctx);
 
   buildFilters(ctx);
@@ -839,14 +951,7 @@ function initBrowseFilter(): void {
   const start = async () => {
     if (state.desc && ctx.searchTextUrl) await loadDescText(ctx);
     apply(ctx);
-    if (!ctx.tailUrl) return;
-    const idle = (cb: () => void) =>
-      "requestIdleCallback" in window
-        ? (window as any).requestIdleCallback(cb, { timeout: 2000 })
-        : setTimeout(cb, 200);
-    idle(() => {
-      if (!ctx.destroyed) void loadBrowseTail(ctx);
-    });
+    scheduleTailLoad(ctx);
   };
   void start();
 }

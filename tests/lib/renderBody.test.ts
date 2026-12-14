@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  type FragmentHeading,
   findBaseAbilityByMarker,
   renderMarkdownFragment,
   renderMarkdownWithHeadings,
@@ -199,10 +200,18 @@ describe("renderMarkdownFragment", () => {
     expect(result === "").toBe(true);
   });
 
-  it("converts headings", async () => {
-    const result = await renderMarkdownFragment("## Section Title\nContent.");
-    expect(result).toContain("<h2");
-    expect(result).toContain("Section Title");
+  it("converts headings and collects h2/h3 slugs when headings option is provided", async () => {
+    const headings: FragmentHeading[] = [];
+    const result = await renderMarkdownFragment(
+      "## Section Title\nContent.\n### Sub Section\n#### Ignored Depth",
+      { headings },
+    );
+    expect(result).toContain('<h2 id="section-title">Section Title</h2>');
+    expect(result).toContain('<h3 id="sub-section">Sub Section</h3>');
+    expect(headings).toEqual([
+      { id: "section-title", label: "Section Title", depth: 2 },
+      { id: "sub-section", label: "Sub Section", depth: 3 },
+    ]);
   });
 
   it("converts inline code", async () => {

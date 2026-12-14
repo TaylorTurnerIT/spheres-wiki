@@ -128,8 +128,14 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 </div>
 <div class="browse-jump-loupe" id={`${idPrefix}-jump-loupe`} aria-hidden="true" hidden></div>
 
+<p class="browse-count-summary" id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
+  {rows.length < allNames.length
+    ? `Showing ${rows.length}+ of ${allNames.length} entries`
+    : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
+</p>
+
 <div class="browse-active-bar" id={`${idPrefix}-active-bar`} hidden>
-  <span>Filters are narrowing this list.</span>
+  <span class="browse-active-text" id={`${idPrefix}-active-text`}>Filters are narrowing this list.</span>
   <button type="button" class="btn" id={`${idPrefix}-active-reset`}>Reset filters</button>
 </div>
 
@@ -284,50 +290,55 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     line-height: 1.4;
   }
 
-  /* Desktop-specific layout: vertical column borders */
+  /* Desktop & tablet layout: vertical column borders + sticky header below site header */
   @media (min-width: 769px) {
+    .browse-table-wrap {
+      overflow-x: visible;
+    }
     .browse-table thead tr {
       border-left: 3px solid var(--clr-border);
     }
     .browse-table thead th {
-      border-right: 1px solid var(--clr-border);
-    }
-    .browse-cell {
-      border-right: 1px solid var(--clr-border);
-    }
-    /* Column widths on desktop */
-    .browse-cell-name {
-      width: 20%;
-      min-width: 150px;
-    }
-    .browse-cell-tags {
-      width: 20%;
-      min-width: 150px;
-    }
-    .browse-cell-prereq {
-      width: 25%;
-      min-width: 180px;
-    }
-    .browse-cell-summary {
-      width: 35%;
-      min-width: 250px;
-    }
-  }
-  /* The table fits without side scroll here. A scrolling wrapper would trap
-     the header row, so let it stick below the site header. */
-  @media (min-width: 1180px) {
-    .browse-table-wrap {
-      overflow-x: visible;
-    }
-    .browse-table thead th {
       top: var(--header-h);
+      border-right: 1px solid var(--clr-border);
       /* Collapsed borders do not move with a sticky cell, so the shadow
          draws the line. A visible border would double it at rest. */
       box-shadow: inset 0 -2px 0 var(--clr-border);
       border-bottom-color: transparent;
     }
+    .browse-cell {
+      border-right: 1px solid var(--clr-border);
+      overflow-wrap: break-word;
+    }
     .browse-row {
       scroll-margin-top: calc(var(--header-h) + 40px);
+    }
+    /* Column widths on desktop & tablet */
+    .browse-cell-name {
+      width: 20%;
+    }
+    .browse-cell-tags {
+      width: 20%;
+    }
+    .browse-cell-prereq {
+      width: 25%;
+    }
+    .browse-cell-summary {
+      width: 35%;
+    }
+  }
+  @media (min-width: 1180px) {
+    .browse-cell-name {
+      min-width: 150px;
+    }
+    .browse-cell-tags {
+      min-width: 150px;
+    }
+    .browse-cell-prereq {
+      min-width: 180px;
+    }
+    .browse-cell-summary {
+      min-width: 250px;
     }
   }
   .browse-cell-name {
@@ -441,6 +452,15 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     }
   }
 
+  .browse-count-summary {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    text-align: center;
+  }
+  .browse-count-summary[hidden] {
+    display: none;
+  }
   .browse-active-bar {
     display: flex;
     flex-wrap: wrap;
@@ -599,7 +619,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       clip: auto;
       white-space: normal;
       border: 0;
-      flex: 0 0 96px;
+      flex: 0 0 110px;
       font-family: var(--font-display);
       font-size: var(--fs-3xs);
       font-weight: 700;

@@ -8,6 +8,7 @@ import {
   isEntryVisibleForPreferences,
   readPreferences,
 } from "@/lib/contentPreferences";
+import { escapeHtml } from "@/lib/html";
 import {
   loadPagefind,
   type PagefindResultHandle,
@@ -180,6 +181,50 @@ function formatResultCount(
   return `${filteredTotal} of ${total} result${total === 1 ? "" : "s"}`;
 }
 
+function hasActiveSearchFilters(): boolean {
+  const input = document.getElementById("sp-input") as HTMLInputElement | null;
+  return Boolean(
+    input?.value.trim() ||
+      activeSystem ||
+      activeType ||
+      activeSphere ||
+      activeTag,
+  );
+}
+
+function syncActiveFilterBar(): void {
+  const activeBar = document.getElementById("sp-active-bar");
+  if (activeBar) {
+    activeBar.hidden = !hasActiveSearchFilters();
+  }
+}
+
+function setLoadMoreBusy(busy: boolean): void {
+  const loadMoreEl = document.getElementById(
+    "sp-load-more",
+  ) as HTMLButtonElement | null;
+  if (!loadMoreEl) return;
+  loadMoreEl.disabled = busy;
+  loadMoreEl.textContent = busy ? "Loading…" : "Load more results";
+}
+
+function resetAllFilters(): void {
+  const input = document.getElementById("sp-input") as HTMLInputElement | null;
+  if (input) input.value = "";
+  activeSystem = null;
+  activeType = null;
+  activeSphere = null;
+  activeTag = null;
+  tsInstances.system?.setValue("", true);
+  tsInstances.type?.setValue("", true);
+  tsInstances.sphere?.setValue("", true);
+  tsInstances.tag?.setValue("", true);
+  displayCount = PAGE_SIZE;
+  pushParams("", "", "", "", "");
+  scheduleSearch(null);
+  input?.focus();
+}
+
 // fallow-ignore-next-line complexity
 function renderResults(appendFrom = 0) {
   const results = browseAll ? filtered() : allData;
@@ -207,12 +252,17 @@ function renderResults(appendFrom = 0) {
     total,
     !browseAll && prefsRestricted && hasMore,
   );
+  syncActiveFilterBar();
+  setLoadMoreBusy(false);
 
   const input = document.getElementById("sp-input");
   input?.setAttribute("aria-expanded", String(showing.length > 0));
 
   if (filteredTotal === 0) {
-    resultsEl.innerHTML = `<div class="sp-empty">No results for this query.</div>`;
+    const resetBtnHtml = hasActiveSearchFilters()
+      ? `<button type="button" class="btn sp-empty-reset" data-sp-reset>Reset filters</button>`
+      : "";
+    resultsEl.innerHTML = `<div class="sp-empty"><p>No results for this query.</p>${resetBtnHtml}</div>`;
     loadMoreEl.hidden = true;
     return;
   }
@@ -256,20 +306,20 @@ function renderResults(appendFrom = 0) {
         .map((t) => {
           const templateHtml = tagTemplates[t];
           if (templateHtml) return templateHtml;
-          return `<span class="tag-wrapper talent-tag" data-tag="${t}">${t}</span>`;
+          return `<span class="tag-wrapper talent-tag" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`;
         })
         .join("");
       const sphereTagHtml =
         sphere && type !== "sphere"
-          ? `<span class="tag-wrapper talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${sphere}</span>`
+          ? `<span class="tag-wrapper talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${escapeHtml(sphere)}</span>`
           : "";
       const headerTagHtml = `${sphereTagHtml}${tagHtml}`;
 
-      return `<a href="${r.url}" class="sp-result accent-card" role="option" style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
+      return `<a href="${escapeHtml(r.url)}" class="sp-result accent-card" role="option" style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
       <div class="talent-header">
         <div class="talent-header-top">
-          <span class="talent-name">${title}</span>
-          ${sourceLabel ? `<span class="talent-source">${sourceLabel}</span>` : ""}
+          <span class="talent-name">${escapeHtml(title)}</span>
+          ${sourceLabel ? `<span class="talent-source">${escapeHtml(sourceLabel)}</span>` : ""}
         </div>
         ${headerTagHtml ? `<div class="talent-header-bottom">${headerTagHtml}</div>` : ""}
       </div>
@@ -384,6 +434,7 @@ function showSearchError(): void {
   status.className = "sp-status";
   status.textContent =
     "Search could not be loaded. Change the query or filters to retry.";
+  setLoadMoreBusy(false);
   requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
 }
 
@@ -444,6 +495,7 @@ async function appendQueryPage(
 
 async function loadMore(signal: AbortSignal): Promise<void> {
   if (signal.aborted || resultsSerial !== searchSerial) return;
+  setLoadMoreBusy(true);
   if (browseAll) {
     const renderedCount = displayCount;
     displayCount += PAGE_SIZE;
@@ -466,6 +518,7 @@ async function search(query: string | null, signal: AbortSignal) {
   statusEl.hidden = false;
   statusEl.className = "sp-status loading";
   statusEl.textContent = browseAll ? "Loading" : "Searching";
+  syncActiveFilterBar();
   if (!browseAll) {
     resultsEl.innerHTML = "";
     requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
@@ -592,8 +645,10 @@ document.addEventListener("astro:page-load", () => {
 
   if (q) {
     input.value = q;
+    syncActiveFilterBar();
     void search(q, signal);
   } else {
+    syncActiveFilterBar();
     // Defer the browse-all render past the load window: the six
     // server-rendered cards hold the page stable, and rendering the full
     // list during load dominated TBT (measured 549ms vs 300 budget).
@@ -648,7 +703,23 @@ document.addEventListener("astro:page-load", () => {
     { signal },
   );
 
-  requireSearchElement<HTMLElement>("sp-results").addEventListener(
+  const resultsEl = requireSearchElement<HTMLElement>("sp-results");
+  resultsEl.addEventListener(
+    "click",
+    (e) => {
+      const resetBtn = (e.target as HTMLElement | null)?.closest(
+        "[data-sp-reset]",
+      );
+      if (resetBtn) resetAllFilters();
+    },
+    { signal },
+  );
+
+  document
+    .getElementById("sp-active-reset")
+    ?.addEventListener("click", () => resetAllFilters(), { signal });
+
+  resultsEl.addEventListener(
     "keydown",
     // fallow-ignore-next-line complexity
     (e) => {
@@ -670,8 +741,19 @@ document.addEventListener("astro:page-load", () => {
     { signal },
   );
 
-  const loadMoreEl = document.getElementById("sp-load-more");
+  const loadMoreEl = document.getElementById(
+    "sp-load-more",
+  ) as HTMLButtonElement | null;
   if (loadMoreEl) {
+    loadMoreEl.addEventListener(
+      "click",
+      () => {
+        if (!loadMoreEl.hidden && !loadMoreEl.disabled) {
+          void loadMore(signal);
+        }
+      },
+      { signal },
+    );
     observer = new IntersectionObserver(
       (entries) => {
         if (signal.aborted) return;
