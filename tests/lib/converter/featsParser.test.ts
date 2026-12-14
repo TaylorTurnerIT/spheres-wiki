@@ -138,6 +138,54 @@ describe("converter/parsers/feats", () => {
     expect(guileRes.items[0].frontmatter.tags).toEqual(["operative", "plan"]);
   });
 
+  it("routes skybourne-feats racial entries to racial/ and strips Style without emitting skybourne/", () => {
+    const raw = [
+      "title:Skybourne Feats",
+      "[[tabview]]",
+      "[[tab Player's Guide to Skybourne]]",
+      "**Source:** [https://www.drivethrurpg.com/en/product/173399/the-player-s-guide-to-skybourne The Player's Guide to Skybourne]",
+      "++++ Alraun Nose (General, Racial)",
+      "**Prerequisites:** Plant subtype.",
+      "**Benefit:** Gain scent.",
+      "++++ Tentacle Novice (Combat, Style)",
+      "**Prerequisites:** Two tentacles.",
+      "**Benefit:** Bonus to grapple.",
+      "++++ Skyforge Crafter (Item Creation)",
+      "**Prerequisites:** Caster level 3rd.",
+      "**Benefit:** Craft skybourne items.",
+      "[[/tab]]",
+      "[[/tabview]]",
+    ].join("\n");
+
+    const parsed = parseFeatsPage({
+      slug: "skybourne-feats",
+      rawText: raw,
+      classification: classifyArchivePage({
+        slug: "skybourne-feats",
+        rawText: raw,
+        lexicon,
+        contentDir: CONTENT_DIR,
+      }),
+      lexicon,
+      contentDir: CONTENT_DIR,
+      linkResolver,
+    });
+
+    expect(parsed.items).toHaveLength(3);
+    expect(parsed.items[0].relPath).toBe(
+      "players-guide-to-skybourne/power/feats/racial/alraun-nose.md",
+    );
+    expect(parsed.items[0].frontmatter.tags).toEqual(["general", "racial"]);
+    expect(parsed.items[1].relPath).toBe(
+      "players-guide-to-skybourne/power/feats/combat/tentacle-novice.md",
+    );
+    expect(parsed.items[1].frontmatter.tags).toEqual(["combat"]);
+    expect(parsed.items[2].relPath).toBe(
+      "players-guide-to-skybourne/power/feats/item-creation/skyforge-crafter.md",
+    );
+    expect(parsed.items[2].frontmatter.tags).toEqual(["item-creation"]);
+  });
+
   it.skipIf(!hasArchive)(
     "converts golden archive feat pages (drawback-feats, chance-feats) with 0 errors and >=99% recall",
     () => {

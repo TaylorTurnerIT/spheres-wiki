@@ -111,6 +111,132 @@ describe("converter/core/classifier — classes, archetypes, feats, meta", () =>
       }).category,
     ).toBe("out-of-scope");
   });
+
+  it("treats _* slugs, meta slugs, and [[module Pages]] as meta", () => {
+    for (const slug of [
+      "_template",
+      "about-the-ogl-news-and-the-wiki-s-future",
+      "coss",
+      "dds-discord",
+      "pitching-a-product",
+      "recent-changes",
+      "spheres-of-power-old",
+    ]) {
+      expect(classifyArchivePage({ slug, lexicon, rawText: "" }).category).toBe(
+        "meta",
+      );
+    }
+    expect(
+      classifyArchivePage({
+        slug: "custom-index",
+        lexicon,
+        rawText: "title:Custom Index\n[[module Pages]]\n",
+      }).category,
+    ).toBe("meta");
+  });
+
+  it("filters out-of-scope sibling/3PP pages with negation-safe Wiki Note and cross-setting DTRPG guards", () => {
+    expect(
+      classifyArchivePage({
+        slug: "apocalypse-shaper",
+        lexicon,
+        rawText:
+          'title:Apocalypse Shaper (Shifter (UW) Archetype)\n[[image x.jpg link="https://www.drivethrurpg.com/product/269801/The-City-of-7-Seraphs"]]\n**Wiki Note:** This archetype is for Ultimate Wilderness, not for the [[[Shifter]]] from Spheres of Power found on this site.\n[[include coss]]',
+      }).category,
+    ).toBe("out-of-scope");
+    expect(
+      classifyArchivePage({
+        slug: "mythic-shifter-options",
+        lexicon,
+        rawText:
+          "title:Mythic Shifter Options\n**Wiki Note:** This content is for Paizo's Shifter, not the Shifter introduced in Spheres of Power.",
+      }).category,
+    ).toBe("out-of-scope");
+    expect(
+      classifyArchivePage({
+        slug: "ether-sample",
+        lexicon,
+        rawText:
+          'title:Ether Sample\n[[image x.jpg link="https://www.drivethrurpg.com/product/173399/The-Players-Guide-to-Skybourne"]]\nUses Ether Points.',
+      }).category,
+    ).toBe("out-of-scope");
+    for (const [slug, rawText] of [
+      ["a-brief-guide-to-ethermagic", "title:Ethermagic\nEther Points."],
+      ["auttaine", "title:Auttaine\nparent:legendary-worlds"],
+      ["talented-monster-creation-2", "title:TMC 2\nSpheres of Power"],
+      [
+        "cynosure",
+        "title:Cynosure (Envoy Archetype)\nparent:arcforge\nCombat Training",
+      ],
+      [
+        "monadic-sage",
+        "title:Monadic Sage (Solarian Archetype)\nparent:arcforge",
+      ],
+      ["mirrorkin", "title:Mirrorkin\nSpheres of Might\n[[include coss]]"],
+      ["enryolku", "title:Enryolku\nAkasha Reshaped: Huay"],
+      ["gun-chemist", "title:Gun Chemist (Alchemist Archetype)\nAlchemist"],
+    ]) {
+      expect(classifyArchivePage({ slug, lexicon, rawText }).category).toBe(
+        "out-of-scope",
+      );
+    }
+  });
+
+  it("keeps genuine CoSS/Arcforge Spheres pages, Skybourne races, and category guards accurate", () => {
+    const trinity = classifyArchivePage({
+      slug: "trinity-angel",
+      lexicon,
+      rawText:
+        'title:Trinity Angel (Prestige Class)\n**Hit Die:** d10\n**Requirements:** BAB +5\nUses Spheres of Power.\n[[image x.jpg link="https://www.drivethrurpg.com/product/269801/The-City-of-7-Seraphs"]]\n[[include coss]]',
+    });
+    expect(trinity.category).toBe("prestige-class");
+
+    const race = classifyArchivePage({
+      slug: "created",
+      lexicon,
+      rawText:
+        "title:Created\n[[tabview]][[tab Player's Guide to Skybourne]]Construct humanoids.[[/tab]][[/tabview]]",
+    });
+    expect(race.category).toBe("article");
+    expect(race.system).toBe("power");
+    expect(race.defaultBook).toBe("players-guide-to-skybourne");
+    expect(race.edition).toBeNull();
+
+    const sphereRaces = classifyArchivePage({
+      slug: "sphere-races",
+      lexicon,
+      rawText: "title:Sphere Races\nSee Skybourne Feats.",
+    });
+    expect(sphereRaces.system).toBe("power");
+    expect(sphereRaces.defaultBook).toBe("players-guide-to-skybourne");
+
+    const deeds = classifyArchivePage({
+      slug: "swashbuckler-deeds",
+      lexicon,
+      rawText:
+        "title:Swashbuckler Deeds\nThis alters deeds.\n[[include som-template]]",
+    });
+    expect(deeds.category).toBe("article");
+    expect(deeds.system).toBe("pf1e");
+
+    expect(
+      classifyArchivePage({
+        slug: "dream-guide",
+        lexicon,
+        rawText:
+          "title:Dream Guide (Familiar Archetype)\nThis replaces share spells.\n[[include sop-template]]",
+      }).category,
+    ).toBe("article");
+
+    expect(
+      classifyArchivePage({
+        slug: "magical-beasts-and-climactic-encounters",
+        lexicon,
+        rawText:
+          "title:Magical Beasts\n[[tab Spheres Bestiary: Magical Beasts]]\n++ Wolf CR 2\n++ Bear CR 4\n**Aura** faint; **CL** 3rd; **Slot** none; **Price** 500 gp\n[[include sop-template]]",
+      }).category,
+    ).toBe("article");
+  });
 });
 
 describe("converter/core/pipeline — validation & write gating", () => {

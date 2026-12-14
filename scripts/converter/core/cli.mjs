@@ -450,13 +450,35 @@ function appendParsedItems(slug, parsed, state) {
   state.quarantined.push(...parsed.quarantined);
 }
 
-function processArchiveSlug(slug, state) {
-  const { opts, lexicon, linkResolver } = state;
+function recordBatchClassItem(item, batchClasses) {
+  const [book = "", sys = "", kind = ""] = item.relPath.split("/");
+  const id = item.frontmatter?.id;
+  if (!id) return;
+  const name = item.frontmatter?.name ?? id;
+  if (kind === "classes") {
+    batchClasses.classes.push({ id, name, system: sys, book });
+  } else if (kind === "class-features" && item.frontmatter?.className) {
+    batchClasses.features.push({
+      className: item.frontmatter.className,
+      id,
+      name,
+    });
+  }
+}
+
+function collectBatchClassItems(parsedItems, batchClasses) {
+  for (const item of parsedItems) {
+    recordBatchClassItem(item, batchClasses);
+  }
+}
+
+function classifyBatchSlug(slug, state) {
+  const { opts, lexicon } = state;
   const filePath = path.join(opts.archiveDir, `${slug}.txt`);
   if (!fs.existsSync(filePath)) {
     state.missingFiles.push(filePath);
     if (!opts.quiet) console.error(`Missing archive file: ${filePath}`);
-    return false;
+    return null;
   }
   const rawText = fs.readFileSync(filePath, "utf8");
   const cls = classifyArchivePage({
@@ -465,9 +487,23 @@ function processArchiveSlug(slug, state) {
     lexicon,
     contentDir: opts.contentDir,
   });
-  if (opts.category && cls.category !== opts.category) return true;
+  return { slug, rawText, cls };
+}
+
+function orderBatchEntries(entries) {
+  return [...entries].sort((a, b) => {
+    const aCls = a.cls.category === "class" ? 0 : 1;
+    const bCls = b.cls.category === "class" ? 0 : 1;
+    return aCls - bCls;
+  });
+}
+
+function processPreparedEntry(entry, state) {
+  const { slug, rawText, cls } = entry;
+  const { opts, lexicon, linkResolver } = state;
+  if (opts.category && cls.category !== opts.category) return;
   const parser = resolveCategoryParser(slug, cls, state);
-  if (!parser) return true;
+  if (!parser) return;
 
   state.pageStats.parsed++;
   const parsed = parser({
@@ -477,9 +513,12 @@ function processArchiveSlug(slug, state) {
     lexicon,
     contentDir: opts.contentDir,
     linkResolver,
+    extraClasses: state.batchClasses,
   });
+  if (cls.category === "class") {
+    collectBatchClassItems(parsed.items, state.batchClasses);
+  }
   appendParsedItems(slug, parsed, state);
-  return true;
 }
 
 function printShortRunReport(pipelineResult, opts) {
@@ -542,14 +581,17 @@ export function executeConversionForSlugs(
     seenPaths: new Set(),
     seenKeys: new Map(),
     seenTalentKeys: new Map(),
+    batchClasses: { classes: [], features: [] },
     planned: [],
     quarantined: [],
     missingFiles: [],
     pageStats: { parsed: 0, pending: 0, skipped: 0 },
     totalSlugs: slugs.length,
   };
+  const prepared = [];
   for (const slug of orderSlugsNonOldFirst(slugs)) {
-    if (!processArchiveSlug(slug, state)) {
+    const entry = classifyBatchSlug(slug, state);
+    if (!entry) {
       return {
         missingFiles: state.missingFiles,
         pipelineResult: null,
@@ -559,6 +601,10 @@ export function executeConversionForSlugs(
         unchangedPaths: [],
       };
     }
+    prepared.push(entry);
+  }
+  for (const entry of orderBatchEntries(prepared)) {
+    processPreparedEntry(entry, state);
   }
   const preExisting = snapshotPlannedContents(state.planned, opts.contentDir);
   const pipelineResult = runConversionPipeline(state.planned, {

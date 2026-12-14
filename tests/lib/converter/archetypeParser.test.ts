@@ -422,6 +422,135 @@ describe("converter/parsers/archetype — inline fixtures", () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it("keeps bold sub-fields inside hasSubHeading blocks, skips H1 feat sections, and guards explicit class titles", () => {
+    const tmpDir = makeTempContentDir();
+    try {
+      const lexicon = loadBookLexicon(tmpDir);
+      const rawText = [
+        "title:Arcanopulser",
+        "parent:shifter",
+        "**Source:** Ultimate Spheres of Power",
+        "",
+        "+ Pathways",
+        "+++ Path of the Arcane",
+        "Deal force damage.",
+        "**Ascension Benefit:** Gain spell resistance.",
+        "**Requires:** 5th level.",
+        "**Code of Conduct:** Protect the balance.",
+        "**Oath Spells:** 1st—shield.",
+        "",
+        "+ Arcanopulser Feats",
+        "++++ Pulsemage's Arsenal",
+        "**Benefits:** Free shield.",
+        "[[include sop-template]]",
+      ].join("\n");
+
+      const parsed = parseArchetypePage({
+        slug: "arcanopulser",
+        rawText,
+        classification: {
+          category: "archetype",
+          system: "power",
+          edition: "ultimate",
+          defaultBook: "ultimate-spheres-of-power",
+          parentClass: "shifter",
+        },
+        lexicon,
+        contentDir: tmpDir,
+      });
+      const ids = parsed.items.map((i) => i.frontmatter.id);
+      expect(ids).toEqual(["arcanopulser", "arcanopulser-pathways"]);
+      expect(parsed.items[1].body).toContain("**Ascension Benefit:**");
+      expect(parsed.items[1].body).toContain("**Code of Conduct:**");
+      expect(parsed.items[1].body).not.toContain("Pulsemage's Arsenal");
+
+      const solarian = parseArchetypePage({
+        slug: "monadic-sage",
+        rawText:
+          "title:Monadic Sage (Solarian Archetype)\nUses sage-like calm and technician gears.\n++ Solar Focus\nAt 1st level.",
+        lexicon,
+        contentDir: tmpDir,
+      });
+      expect(solarian.items).toEqual([]);
+      expect(solarian.quarantined).toHaveLength(1);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("preserves existing specific book on weak fallback without merging distinct editions", () => {
+    const tmpDir = makeTempContentDir();
+    try {
+      const skyDir = path.join(tmpDir, "players-guide-to-skybourne");
+      fs.mkdirSync(path.join(skyDir, "power/archetypes"), { recursive: true });
+      fs.writeFileSync(
+        path.join(skyDir, "_book.yaml"),
+        'title: "Player\'s Guide to Skybourne"\n',
+      );
+      fs.writeFileSync(
+        path.join(skyDir, "power/archetypes/halfling-dragonrider.md"),
+        '---\nid: "halfling-dragonrider"\nname: "Halfling Dragonrider"\nclassName: "paladin"\nedition: "original"\ntags: []\n---\n',
+      );
+      fs.mkdirSync(
+        path.join(tmpDir, "worldwalkers-handbook/power/archetypes"),
+        {
+          recursive: true,
+        },
+      );
+      fs.writeFileSync(
+        path.join(tmpDir, "worldwalkers-handbook/_book.yaml"),
+        'title: "The Worldwalker\'s Handbook"\nedition: "original"\n',
+      );
+      fs.writeFileSync(
+        path.join(
+          tmpDir,
+          "worldwalkers-handbook/power/archetypes/broadcast-blade.md",
+        ),
+        '---\nid: "broadcast-blade"\nname: "Broadcast Blade"\nclassName: "paladin"\ntags: []\n---\n',
+      );
+      const lexicon = loadBookLexicon(tmpDir);
+
+      const dragonrider = parseArchetypePage({
+        slug: "halfling-dragonrider",
+        rawText:
+          "title:Halfling Dragonrider\nparent:spheres-of-power\n**Dragon Companion:** Paladin mount.",
+        classification: {
+          category: "archetype",
+          system: "power",
+          edition: "original",
+          defaultBook: "spheres-of-power",
+          parentClass: "paladin",
+        },
+        lexicon,
+        contentDir: tmpDir,
+      });
+      expect(dragonrider.items[0].relPath).toBe(
+        "players-guide-to-skybourne/power/archetypes/halfling-dragonrider.md",
+      );
+      expect(dragonrider.items[0].frontmatter.edition).toBe("original");
+
+      const broadcast = parseArchetypePage({
+        slug: "broadcast-blade",
+        rawText:
+          "title:Broadcast Blade\n[[tabview]][[tab Ultimate]]\n++ Warp Warrior\nThis replaces smite evil.\n[[/tab]][[/tabview]]\n[[include sop-template]]",
+        classification: {
+          category: "archetype",
+          system: "power",
+          edition: "ultimate",
+          defaultBook: "ultimate-spheres-of-power",
+          parentClass: "paladin",
+        },
+        lexicon,
+        contentDir: tmpDir,
+      });
+      expect(broadcast.items[0].relPath).toBe(
+        "ultimate-spheres-of-power/power/archetypes/broadcast-blade.md",
+      );
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("converter/parsers/archetype — archive golden benchmark", () => {
@@ -505,7 +634,7 @@ describe("converter/parsers/archetype — archive golden benchmark", () => {
       const byPath = new Map(pipe.planned.map((p) => [p.relPath, p]));
       expect(
         byPath.get(
-          "spheres-of-power/power/archetype-features/alter-ego/alter-ego-tag-team.md",
+          "conjurers-handbook/power/archetype-features/alter-ego/alter-ego-tag-team.md",
         )?.body,
       ).toContain("**They go where?**");
       expect(
@@ -525,4 +654,89 @@ describe("converter/parsers/archetype — archive golden benchmark", () => {
       ).toBeUndefined();
     },
   );
+
+  it("quarantines unmatched sphere-<class> slugs (sphere-daevic, sphere-guru, sphere-vizier) instead of misbinding to extraClasses", () => {
+    const extraClasses = {
+      classes: [
+        {
+          id: "sphereshaper",
+          name: "Sphereshaper",
+          system: "power",
+          book: "spheres-of-akasha",
+        },
+      ],
+      features: [
+        {
+          className: "sphereshaper",
+          id: "sphereshaper-essence-pool",
+          name: "Essence Pool",
+        },
+        {
+          className: "sphereshaper",
+          id: "sphereshaper-improved-essence-capacity",
+          name: "Improved Essence Capacity",
+        },
+      ],
+    };
+    for (const [slug, title, baseClass] of [
+      ["sphere-daevic", "Sphere Daevic", "daevic"],
+      ["sphere-guru", "Sphere Guru", "guru"],
+      ["sphere-vizier", "Sphere Vizier", "vizier"],
+    ]) {
+      const raw = [
+        `title:${title}`,
+        "++ Casting",
+        `A ${slug} may combine spheres and talents. This replaces the ${baseClass}’s essence pool and improved essence capacity class features.`,
+        "[[include sop-template]]",
+      ].join("\n");
+      const cls = classifyArchivePage({
+        slug,
+        rawText: raw,
+        lexicon,
+        contentDir: CONTENT_DIR,
+      });
+      const parsed = parseArchetypePage({
+        slug,
+        rawText: raw,
+        classification: cls,
+        lexicon,
+        contentDir: CONTENT_DIR,
+        linkResolver,
+        extraClasses,
+      });
+      expect(parsed.items).toEqual([]);
+      expect(parsed.quarantined).toHaveLength(1);
+    }
+  });
+
+  it("does not lock bold-started features when a bold feature absorbs a nested ++++ subheading", () => {
+    const raw = [
+      "title:Mixed Bold Archetype (Fighter Archetype)",
+      "**First Feature:** At 1st level, gain a stance. This replaces bravery.",
+      "++++ Nested Sub-Option",
+      "Details for the nested sub-option.",
+      "**Second Feature:** At 3rd level, gain a strike. This replaces armor training.",
+      "++ Final Heading Feature",
+      "At 5th level, gain mastery. This replaces weapon training.",
+      "[[include som-template]]",
+    ].join("\n");
+    const cls = classifyArchivePage({
+      slug: "mixed-bold-archetype",
+      rawText: raw,
+      lexicon,
+      contentDir: CONTENT_DIR,
+    });
+    const parsed = parseArchetypePage({
+      slug: "mixed-bold-archetype",
+      rawText: raw,
+      classification: cls,
+      lexicon,
+      contentDir: CONTENT_DIR,
+      linkResolver,
+    });
+    const ids = parsed.items.map((item) => item.frontmatter.id);
+    expect(ids).toContain("mixed-bold-archetype-first-feature");
+    expect(ids).toContain("mixed-bold-archetype-second-feature");
+    expect(ids).toContain("mixed-bold-archetype-final-heading-feature");
+  });
 });
