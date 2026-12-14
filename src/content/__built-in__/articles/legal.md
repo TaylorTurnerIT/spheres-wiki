@@ -5,12 +5,9 @@ type: article
 tags: []
 ---
 
-<div class="article-content">
+## Licensing & Product Identity
 
-Spheres of Power Errata: The wiki should reflect the rules as adjusted by errata (listed on Drop Dead Studio's official site) as they appeared on 9/22/2016.
-
----
-This wiki hosts content that has been released under the Open Game License (Version 1.0a). Every effort has been made to avoid posting any material designated as the Product Identity of any publisher under the terms of this license without permission from its owner, and to reference all sources that may have in any way contributed to this content. Please contact the administrator of this Wiki if you see any material that is in violation of the Open Game License - it will be dealt with as promptly as possible. Any part of this site NOT covered by the Open Game License (Version 1.0a) is covered by the Creative Commons Attribution-ShareAlike 3.0 License (see the bottom of the page).
+This wiki hosts content that has been released under the Open Game License (Version 1.0a). Every effort has been made to avoid posting any material designated as the Product Identity of any publisher under the terms of this license without permission from its owner, and to reference all sources that may have in any way contributed to this content. Please contact the administrator via the [Contact](/contact/) page if you see any material that is in violation of the Open Game License; it will be dealt with as promptly as possible. Any part of this site NOT covered by the Open Game License (Version 1.0a) is covered by the [Creative Commons Attribution-ShareAlike 3.0 License](https://creativecommons.org/licenses/by-sa/3.0/).
 
 Further, most of the content on this wiki has also been published under the terms of the Pathfinder Roleplaying Game Compatibility License.
 
@@ -18,18 +15,17 @@ Compatibility with the Pathfinder Roleplaying Game requires the Pathfinder Rolep
 
 Pathfinder is a registered trademark of Paizo Publishing, LLC. The Pathfinder Roleplaying Game and the Pathfinder Roleplaying Game Compatibility Logo are trademarks of Paizo Publishing, LLC, and are used under the Pathfinder Roleplaying Game Compatibility License. See http://paizo.com/pathfinderRPG/compatibility for more information on the compatibility license.
 
-**Designation of Product Identity:** The following items are hereby identified as Product Identity for the Spheres of Power Wiki, as defined in the Open Game License version 1.0a, Section 1(e), and are not Open Game Content, and are used with permission: All trademarks, registered trademarks, proper names (characters, deities, etc.), dialogue, plots, storylines, locations, characters, artwork, and trade dress, excluding any material that has already been designated as Product Identity. (Elements that have previously been designated as Open Game Content or are in the public domain are not included in this declaration.) As stated above, every effort has been made to avoid posting any material designated Product Identity by anyone other than the Spheres of Power Wiki. Wikidot.com is specifically permitted to use the Product Identity belonging to this site for the purpose of providing this site to you. Characters hosted as samples (such as those under the 'Sample Characters' headings on the main page) are not considered Characters for the purpose of Product Identity.
+**Designation of Product Identity:** The following items are hereby identified as Product Identity for Spheres Wiki, as defined in the Open Game License version 1.0a, Section 1(e), and are not Open Game Content, and are used with permission: All trademarks, registered trademarks, proper names (characters, deities, etc.), dialogue, plots, storylines, locations, characters, artwork, and trade dress, excluding any material that has already been designated as Product Identity. (Elements that have previously been designated as Open Game Content or are in the public domain are not included in this declaration.) As stated above, every effort has been made to avoid posting any material designated Product Identity by anyone other than Spheres Wiki. Characters hosted as samples are not considered Characters for the purpose of Product Identity.
 
 Some parts of this Wiki include material from Drop Dead Studios, LLC., that is their Product Identity. This includes the Skybourne name and setting, the realm of Faerie as it appears in their works, and other material. This Product Identity is used with permission and is not Open Game Content.
 
-Some parts of this site have made minor changes to the original material (applying errata, fixing spelling and punctuation errors, etc.), and these changes are typically not marked. This modified material should not be considered 'new' content, and accordingly, remains under the copyright of its original copyright holder. The Spheres of Power Wiki fully supports the rights (intellectual, legal, and otherwise) of the creators of the content and makes no claims of ownership on any material that exists under their copyright, regardless of changes made on this site.
+Some parts of this site have made minor changes to the original material (applying errata, fixing spelling and punctuation errors, etc.), and these changes are typically not marked. This modified material should not be considered 'new' content, and accordingly, remains under the copyright of its original copyright holder. Spheres Wiki fully supports the rights (intellectual, legal, and otherwise) of the creators of the content and makes no claims of ownership on any material that exists under their copyright, regardless of changes made on this site.
 
 Reference in non-Open Game Content (thus not covered by the Open Game License) in this work to content owned by others is not a challenge to their ownership and is used under Fair Use.
 
 **Declaration of Open Game Content:** All applicable content of this site not designated as Product Identity is declared Open Game Content as described in Section 1(d) of the Open Game License Version 1.0a. This does not apply to any material already designated Open Game Content (since it does not need to be designated as such again).
 
----
-**OPEN GAME LICENSE Version 1.0a**
+## OPEN GAME LICENSE Version 1.0a
 
 The following text is the property of Wizards of the Coast, Inc. and is Copyright 2000 Wizards of the Coast, Inc ("Wizards"). All Rights Reserved.
 
@@ -61,21 +57,22 @@ The following text is the property of Wizards of the Coast, Inc. and is Copyrigh
 
 14. Reformation: If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable.
 
-15. COPYRIGHT NOTICE
+## Section 15: Copyright Notices
 
-**Wiki**
+### Wiki
 
 Spheres of Power Wiki Content © 2016, Spheres of Power Wiki; Author: Rednal
 
----
-**Basic System**
+### Basic System
 
 Open Game License v 1.0 © 2000, Wizards of the Coast, Inc.
 
 System Reference Document. © 2000, Wizards of the Coast, Inc.; Authors: Jonathan Tweet, Monte Cook, Skip Williams, based on material by E. Gary Gygax and Dave Arneson.
 
----
-**Paizo Publishing**
+### Paizo Publishing
+
+<details class="legal-accordion">
+<summary>Show Paizo Publishing copyright notices (195 entries)</summary>
 
 Pathfinder RPG Core Rulebook. © 2009, Paizo Publishing, LLC; Author: Jason Bulmahn, based on material by Jonathan Tweet, Monte Cook, and Skip Williams.
 
@@ -99,11 +96,11 @@ Pathfinder Roleplaying Game Ultimate Magic. © 2011, Paizo Publishing, LLC; Auth
 
 Pathfinder Roleplaying Game Ultimate Wilderness © 2017, Paizo Inc.; Authors: Alexander Augunas, John Bennett, Robert Brookes, John Compton, Dan Dillon, Steven T. Helt, Thurston Hillman, Eric Hindley, Mikko Kallio, Jason Keeley, Isabelle Lee, Jason Nelson, Stephen Radney-MacFarland, Alex Riggs, David N. Ross, David Schwartz, Mark Seifter, Jeffery Swank, and Linda Zayas-Palmer.
 
-Pathfinder Roleplaying Game Villain Codex © 2016, Paizo Inc.; Authors: Alexander Augunas, Logan Bonner, Paris Crenshaw, Dan Dillon, Crystal Frasier, Amanda Hamon Kunz, Eric Hindley, Mikko Kallio, Dale C. McCoy, Jr., Stephen Radney-MacFarland, Thomas M. Reid, Alistair Rigg, Alex Riggs, Mark Seifter, and Linda Zayas-Palmer.?
+Pathfinder Roleplaying Game Villain Codex © 2016, Paizo Inc.; Authors: Alexander Augunas, Logan Bonner, Paris Crenshaw, Dan Dillon, Crystal Frasier, Amanda Hamon Kunz, Eric Hindley, Mikko Kallio, Dale C. McCoy, Jr., Stephen Radney-MacFarland, Thomas M. Reid, Alistair Rigg, Alex Riggs, Mark Seifter, and Linda Zayas-Palmer.
 
 Pathfinder Roleplaying Game Book of the Damned © 2017, Paizo Inc.; Authors: John Compton, Adam Daigle, Amanda Hamon Kunz, James Jacobs, Isabelle Lee, F. Wesley Schneider, Todd Stewart, and Josh Vogt.
 
-Pathfinder Roleplaying Game Horror Adventures © 2016, Paizo Inc.; Authors: John Bennett, Clinton J. Boomer, Logan Bonner, Robert Brookes, Jason Bulmahn, Ross Byers, Jim Groves, Steven Helt, Thurston Hillman, Eric Hindley, Brandon Hodge, Mikko Kallio, Jason Nelson, Tom Phillips, Stephen Radney-MacFarland, Alistair Rigg, Alex Riggs, David N. Ross, F. Wesley Schneider, David Schwartz, Mark Seifter, and Linda Zayas-Palmer. Pathfinder Roleplaying
+Pathfinder Roleplaying Game Horror Adventures © 2016, Paizo Inc.; Authors: John Bennett, Clinton J. Boomer, Logan Bonner, Robert Brookes, Jason Bulmahn, Ross Byers, Jim Groves, Steven Helt, Thurston Hillman, Eric Hindley, Brandon Hodge, Mikko Kallio, Jason Nelson, Tom Phillips, Stephen Radney-MacFarland, Alistair Rigg, Alex Riggs, David N. Ross, F. Wesley Schneider, David Schwartz, Mark Seifter, and Linda Zayas-Palmer.
 
 Pathfinder Roleplaying Game Mythic Adventures © 2013, Paizo Publishing, LLC; Authors: Jason Bulmahn, Stephen Radney-MacFarland, Sean K Reynolds, Dennis Baker, Jesse Benner, Ben Bruck, Jim Groves, Tim Hitchcock, Tracy Hurley, Jonathan Keith, Jason Nelson, Tom Phillips, Ryan Macklin, F. Wesley Schneider, Amber Scott, Tork Shaw, Russ Taylor, and Ray Vallese.
 
@@ -169,7 +166,7 @@ Pathfinder Adventure Path #36: Sound of a Thousand Screams © 2010, Paizo Publis
 
 Pathfinder Adventure Path #38: Racing to Ruin. © 2010, Paizo Publishing, LLC; Author: Tim Hitchcock.
 
-Pathfinder Adventure Path #43: The Haunting of Harrowstone © 2011 Paizo Publishing, LLC.; Author: Michael Kortes
+Pathfinder Adventure Path #43: The Haunting of Harrowstone © 2011 Paizo Publishing, LLC.; Author: Michael Kortes
 
 Pathfinder Adventure Path #44: Trial of the Beast. © 2011, Paizo Publishing, LLC, Author: Richard Pett
 
@@ -226,20 +223,6 @@ Pathfinder Adventure Path #88: Valley of the Brain Collectors, © 2014, Paizo Pu
 Pathfinder Adventure Path #89: Palace of Fallen Stars © 2014, Paizo Publishing, LLC; Author: Tim Hitchcock
 
 Pathfinder Adventure Path #90: The Divinity Drive © 2014, Paizo Inc.; Author: Crystal Frasier
-
-Pathfinder Adventure Path #100: A Song of Silver © 2015, Paizo Inc.; Authors: James Jacobs, with Adam Daigle, Crystal Frasier, Jim Groves, Tim Hitchcock, Brandon Hodge, Nicolas Logue, Stephanie Lorée, Rob McCreary, Erik Mona, Jason Nelson, Richard Pett, Sean K Reynolds, F. Wesley Schneider, Amber E. Scott, Mike Shel, Neil Spicer, and Greg A. Vaughan.
-
-Pathfinder Adventure Path #109: In Search of Sanity, © 2016, Paizo Inc.; Authors: F. Wesley Schneider, with Eric Hindley, James Jacobs, Jenny Jarzabski, and Jason Keeley.
-
-Pathfinder Adventure Path #110: The Thrushmoor Terror, © 2016, Paizo Inc.; Authors: Tito Leati, with James Jacobs, Michelle Jones, and Christopher Rowe.
-
-Pathfinder Adventure Path #111: Dreams of the Yellow King, © 2016, Paizo Inc.; Authors: Ron Lundeen, with Liz Courts, James Jacobs, Todd Stewart, and Wendy N. Wagner.
-
-Pathfinder Adventure Path #112: The Whisper Out of Time, © 2016, Paizo Inc.; Authors: Richard Pett, with Jason Scott Aiken, Paris Crenshaw, Ed Grabianowski, James Jacobs, and Greg A. Vaughan.
-
-Pathfinder Adventure Path #113: What Grows Within, © 2016, Paizo Inc.; Authors: John Compton, with Adam Daigle, Arinn Dembo, and James Jacobs.
-
-Pathfinder Adventure Path #114: Black Stars Beckon, © 2017, Paizo Inc.; Authors: Jim Groves, with Adam Daigle, Benjamin Bruck, and James Jacobs.
 
 Pathfinder Campaign Setting: Artifacts & Legends © 2012, Paizo Publishing, LLC; Author: F. Wesley Schneider.
 
@@ -419,7 +402,7 @@ Pathfinder Player Companion: Legacy of the First World © 2017, Paizo Inc.; Auth
 
 Pathfinder Player Companion: Magic Tactics Toolbox © 2016, Paizo Inc.; Authors: Alexander Augunas, Steven T. Helt, Thurston Hillman, and Ron Lundeen.
 
-Pathfinder Player Companion: Magical Marketplace © 2013, Paizo Publishing, LLC; Authors: John Ling, Ron Lundeen, Patrick Renie, David Schwartz, and Jerome Virnich.
+Pathfinder Player Companion: Magical Marketplace © 2013, Paizo Publishing, LLC; Authors: John Ling, Ron Lundeen, Patrick Renie, David Schwartz, and Jerome Virnich.
 
 Pathfinder Player Companion: Martial Arts Handbook © 2018, Paizo Inc.; Authors: Thurston Hillman, Mikko Kallio, Jacob W. Michaels, Matt Morris, Daniel Reed, Mikhail Rekun, Mark Seifter, and Jeffrey Swank.
 
@@ -481,8 +464,9 @@ Critical Hit Deck © 2007, Paizo Publishing, LLC; Author: Jason Buhlman
 
 Gamemastery Critical Fumble Deck © 2008, Paizo Publishing, LLC; Author: Jason Buhlman
 
----
-**Drop Dead Studios**
+</details>
+
+### Drop Dead Studios
 
 Ultimate Spheres of Power © 2019, Drop Dead Studios; Authors: Adam Meyers, Darren Smith, Amber Underwood, Michael Uhland, Michael Sayre, Andrew Stoeckle, Andrew J Gibson, Derfael Oliveira, John Little, Johannes Luber, Steven Loftus, Jeff Collins
 
@@ -720,7 +704,7 @@ The Crimson Dancer, © 2021, Drop Dead Studios, LLC, Author: Wren Rosario
 
 The Artisan. © 2012, Paizo Publishing, LLC; Author: Adam Meyers
 
-The Player's Guide to Skybourne © 2016, Drop Dead Studios; Authosr: Adam Meyers, Mike Myler, and David Silver
+The Player's Guide to Skybourne © 2016, Drop Dead Studios; Authors: Adam Meyers, Mike Myler, and David Silver
 
 Ships of Skybourne © 2016, Drop Dead Studios LLC, Author: Adam Meyers
 
@@ -734,8 +718,7 @@ Wreckage to Deliverance © 2021 Drop Dead Studios, LLC, Author: Derfael Oliveira
 
 Wreckage to Deliverance Player's Guide © 2021 Drop Dead Studios, LLC, Author: Derfael Oliveira
 
----
-**3PP Spheres Content**
+### 3PP Spheres Content
 
 Akashic Spheres: Unwoven Magic, © 2023 Studio M—, Authors: Hal Kennette
 
@@ -791,8 +774,10 @@ Mythic Spheres of Guile — Features & Feats © 2025, Studio M—, Author: Matt 
 
 Spheres of Power: Dominion © 2022 Studio M—, Authors: Matt Daley
 
----
-**Other Publishers**
+### Other Publishers
+
+<details class="legal-accordion">
+<summary>Show Other Publishers copyright notices (701 entries)</summary>
 
 #1 With a Bullet Point: 7 Magic Missile Feats. © 2012, Super Genius Games. Author: Owen K.C. Stephens
 
@@ -860,11 +845,9 @@ A Necromancer’s Grimoire: The Wonders of Alchemy © 2012 Necromancers of the N
 
 Accidents of Birth: Deformities and Deformity Feats, © 2006, Louis Porter Jr. Design, Inc.
 
-Accidents of Birth: Deformities and Deformity Feats, © 2006, Louis Porter Jr. Design, Inc.
-
 Adepts of the Inward Eye © 2016, Total Party Kill Games; Authors: Matt Daley
 
-Advanced Arcana Volume I © 2010 Necromancers of the Northwest, LLC; Authors: Alex Riggs, Joshya Zaback, Justin Holloway
+Advanced Arcana Volume I © 2010 Necromancers of the Northwest, LLC; Authors: Alex Riggs, Joshua Zaback, Justin Holloway
 
 Advanced Arcana Volume II © 2011 Necromancers of the Northwest, LLC; Authors Alex Riggs, Joshua Zaback
 
@@ -898,7 +881,7 @@ Advanced Races: Centaur. © 2013 Open Design LLC; Authors: Karen McDonald.
 
 Advanced Races: Darakhul. Copyright 2013, Open Design LLC. www.koboldpress.com. Author: Ben McFarland.
 
-Advanced Races: Derro. © 2014, Open Design Authors: Wolfgang Baur dand Nicholas Milasich. © 2014 Kobold Press. KoboldPress.com.
+Advanced Races: Derro. © 2014, Open Design Authors: Wolfgang Baur and Nicholas Milasich. © 2014 Kobold Press. KoboldPress.com.
 
 Advanced Races: Dragonkin. Copyright 2013, Open Design LLC. Author: Amanda Hamon. www.koboldpress.com
 
@@ -944,7 +927,7 @@ Akashic Classes: Transcendent, © 2022, Studio M—; Author: Hal Kennette, Antho
 
 Akashic Classes: Volur, © 2021; Legendary Games; Author: Hal Kennette
 
-Akashic Expanded - Enhanced Veils, @ 2020 Cobalt Sage Creations; Author: Hal Kennette
+Akashic Expanded - Enhanced Veils, © 2020 Cobalt Sage Creations; Author: Hal Kennette
 
 Akashic Mysteries, © 2014 Dreamscarred Press; Author: Michael Sayre
 
@@ -1146,7 +1129,7 @@ Covenant Magic: Further Covenants. © 2015, Purple Duck Games; Author: Julian Ne
 
 Creature Collection © 2000, Clark Peterson.
 
-Creature Collection 2: Dark Menagerie Copyrght 2001, WhenWolf Publishing
+Creature Collection 2: Dark Menagerie Copyright 2001, WhenWolf Publishing
 
 Creature Collection III: Savage Bestiary © 2003, White Wolf Publishing, Inc.
 
@@ -1158,9 +1141,9 @@ Crucible of Freya © 2000 Clark Peterson and Bill Webb, Necromancer Games, Inc.
 
 Cry Havoc, ©2003 Skip Williams. All rights reserved.
 
-Curses! © ©2002 Kosala Ubayasekara. All Rights Reserved. Author Eytan Bernstein
+Curses! © 2002 Kosala Ubayasekara. All Rights Reserved. Author Eytan Bernstein
 
-Cursed Monsters © ©2002 Kosala Ubayasekara. All Rights Reserved.
+Cursed Monsters © 2002 Kosala Ubayasekara. All Rights Reserved.
 
 d20 Freeport Companion, © 2007, Green Ronin Publishing, LLC; Author Robert J. Schwalb
 
@@ -1210,7 +1193,7 @@ Encyclopaedia Arcane: Necromancy . Beyond the Grave © 2001, Mongoose Publishing
 
 Encyclopaedia Divine: Shamans © 2002, Mongoose Publishing.
 
-Ethermagic Expanded ­ The Etherknight, © 2019 Interjection Games, LLC; Authors: Bradley Crouch.
+Ethermagic Expanded ­ The Etherknight, © 2019 Interjection Games, LLC; Authors: Bradley Crouch.
 
 Excalibur, Relics & Rituals: Olympus, and Strange Lands: Lost Tribes of the Scarred Lands all ©2004 White Wolf Inc.
 
@@ -1245,12 +1228,6 @@ Freeport Companion: Pathfinder Roleplaying Game Edition, © 2008, Green Ronin Pu
 Freeport: The City of Adventure, © 2002, Green Ronin Publishing, LLC; Authors Matt Forbeck and Chris Pramas.
 
 Freebooter’s Guide © 2013 Frog God Games, LLC; Authors: Lou Agresta, Tim Hitchcock, Tom Knauss, John Ling, RA McReynolds, and Greg Vaughan.
-
-GameMastery Module E1: Carnival of Tears © 2007 Paizo Publishing, LLC.
-
-GameMastery Module W2: River into Darkness, © 2008, Paizo Publishing, LLC; Author: Greg A. Vaughan.
-
-Games, Inc.; Author: Scott Greene, based on original material by Gary Gygax
 
 Genius Guide to the Dracomancer. © 2014, Rogue Genius Games. Author: Owen K.C. Stephens.
 
@@ -1312,7 +1289,7 @@ Insidious Intentions: The Book of Villainy © 2013 Necromancers of the Northwest
 
 Interludes: Brief Expeditions to Bluffside © 2001, Thunderhead Games, Inc., and Mystic Eye Games, LLC.
 
-Into the Armory: The Complete Guide to Weapons, Armor, and Equipment © 2010, Necromancers of the Northwest, LLC; Authors: Alex Riggs, Joshua Zaback, Justin Holloway  
+Into the Armory: The Complete Guide to Weapons, Armor, and Equipment © 2010, Necromancers of the Northwest, LLC; Authors: Alex Riggs, Joshua Zaback, Justin Holloway
 
 Into the Green © 2003, Bastion Press, Inc.
 
@@ -1465,8 +1442,6 @@ Legendary Races: Harpy © 2012, Purple Duck Games; Authors: Josh McCrowell. Addi
 Legendary Races: Medusa. © 2011, Published by Purple Duck Games; Author: Stefen Styrsky
 
 Legendary Races: Rakshasa © 2011, Published by Purple Duck Games; Authors: Mark Gedak, Stefen Styrsky
-
-Legendary VI: Legendary Armor © 2012, Purple Duck Games; Author: Marc Radle.
 
 Legions of Hell, © 2001, Green Ronin Publishing, LLC; Author Chris Pramas.
 
@@ -1690,8 +1665,6 @@ Player’s Guide to Rangers and Rogues © 2003, White Wolf Publishing
 
 Player’s Guide to Wizards, Bards & Sorcerers © 2003, White Wolf Publishing, Inc.
 
-Player’s Guide to the Crossroads, © 2012, Open Design, LLC; www.koboldpress.com.
-
 Player’s Guide to the Dragon Empire, © 2012, Open Design LLC. Design Adam Roy. All rights reserved.
 
 Player’s Guide to the Seven Cities, Author: Adam Roy. Copyright 2013 Open Design LLC. www.koboldpress.com
@@ -1764,13 +1737,13 @@ Remarkable Races. © 2009, Alluria Publishing; Author: J. Matthew Kubisz
 
 Rise of the Ghouls, © 2005 Adam Windsor.
 
-Runesmith Expanded - The Animator Archetype, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
+Runesmith Expanded - The Animator Archetype, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
 
 Salon du Masque, © 2002, Green Ronin Publishing, LLC; Author Chris Pramas
 
 Sandy Petersen’s Cthulhu Mythos, © 2017, Petersen Games; Authors: Sandy Petersen, Arthur Petersen, Ian Starcher.
 
-Scarred Lands Camapaign Setting: Ghelspad, © 2002, White Wolf Publishing, Inc.
+Scarred Lands Campaign Setting: Ghelspad, © 2002, White Wolf Publishing, Inc.
 
 Scarred Lands Campaign Setting: Termana © 2003, White Wolf Publishing
 
@@ -1844,17 +1817,11 @@ Spellcasting & Metamagic. © 2012, Lost Spheres Publishing. Author: Christen N. 
 
 Spells & Spellcraft © 2002, Fantasy Flight, Inc.
 
-Spheres of Akasha, @ 2021 Lost Spheres Publishing; Authors: Hal Kennette, Christen N. Sowards
+Spheres of Akasha, © 2021 Lost Spheres Publishing; Authors: Hal Kennette, Christen N. Sowards
 
 Spinosaurus from the Book of Monster Templates, © 2010, Steven D. Russell.; Author Ben McFarland
 
 Spycraft © 2002, Alderac Entertainment Group.
-
-Starfinder Alien Archive © 2017, Paizo Inc.; Authors: John Compton, Adam Daigle, Crystal Frasier, Amanda Hamon Kunz, Jason Keeley, Jon Keith, Steve Kenson, Isabelle Lee, Lyz Liddell, Robert G. McCreary, Mark Moreland, Joe Pasini, F. Wesley Schneider, Owen K.C. Stephens, James L. Sutter, and Josh Vogt.
-
-Starfinder Roleplaying Game Core Rulebook. © 2017, Paizo Inc.; Authors: Alexander Augunas, Logan Bonner, Jason Bulmahn, Thurston Hillman, Amanda Hamon Kunz, Jason Keeley, Robert G. McCreary, Stephen Radney-MacFarland, Amber E. Scott, Mark Seifter, Owen K.C. Stephens, and James L. Sutter, based on material by Jonathan Tweet, Monte Cook, and Skip Williams.
-
-Starfinder: First Contact © 2017, Paizo Inc; Authors: John Compton, Jason Keeley, Robert G. McCreary, and James L. Sutter.
 
 Steam & Brass Copyright 2006, Wolfgang Baur, www.wolfgangbaur.com.
 
@@ -1866,15 +1833,15 @@ Stormbound: Renewed Focus, © 2022, Studio M—, Author: Hal Kennette
 
 Strange Lands: Lost Tribes of the Scarred Lands, ©2004 White Wolf, Inc.
 
-Strange Magic © 2015 Interjection Games, LLC; Authors: Bradley Crouch, Thilo Graf, Jason Linker with Add'l materials by Alexander Corrin, Brandon Funderburgh, Sam Manzer.
+Strange Magic © 2015 Interjection Games, LLC; Authors: Bradley Crouch, Thilo Graf, Jason Linker with Add'l materials by Alexander Corrin, Brandon Funderburgh, Sam Manzer.
 
-Strange Magic Items - Composition, © 2016, Interjection Games, LLC; Author: Bradley Crouch
+Strange Magic Items - Composition, © 2016, Interjection Games, LLC; Author: Bradley Crouch
 
-Strange Magic Items - Ethermagic, © 2016, Interjection Games, LLC; Authors: Bradley Crouch, Thilo Graf
+Strange Magic Items - Ethermagic, © 2016, Interjection Games, LLC; Authors: Bradley Crouch, Thilo Graf
 
-Strange Magic Items - Truenaming, © 2015, Interjection Games, LLC; Authors: Bradley Crouch, Thilo Graf
+Strange Magic Items - Truenaming, © 2015, Interjection Games, LLC; Authors: Bradley Crouch, Thilo Graf
 
-Strange Magic Unchained - Variant Multiclassing © 2016, Interjection Games, LLC; Author: Bradley Crouch.
+Strange Magic Unchained - Variant Multiclassing © 2016, Interjection Games, LLC; Author: Bradley Crouch.
 
 Strategists and Tacticians © 2010, 4 Winds Fantasy Gaming; Author Ryan Costello, Jr.
 
@@ -1906,7 +1873,7 @@ Sword of Air, © 2014, Frog God Games, LLC; Authors: Bill Webb, Casey Christoffe
 
 Swords of Our Fathers, ©2003, The Game Mechanics.
 
-Tactical Implant: The Definitive D20 Guide to Cyberpunk Combat Options opyright 2005, Adamant Entertainment.: Author: Malcolm Sheppard
+Tactical Implant: The Definitive D20 Guide to Cyberpunk Combat Options Copyright 2005, Adamant Entertainment.: Author: Malcolm Sheppard
 
 Tales of Freeport, © 2003, Green Ronin Publishing, LLC; Author Graeme Davis.
 
@@ -1930,7 +1897,7 @@ Terror in Freeport Revised, © 2001-2004, Green Ronin Publishing, LLC; Author Ro
 
 Terrors from the Id: The Book of Psionic Horror © 2018, Legendary Games; Author: Matt Daley
 
-The Assassin: A Modular, Momentum Maneuvers Class © 2016, Interjection Games, LLC; Author: Bradley Crouch.
+The Assassin: A Modular, Momentum Maneuvers Class © 2016, Interjection Games, LLC; Author: Bradley Crouch.
 
 The Assassin’s Handbook © 2002 Green Ronin Publishing. All rightsreserved
 
@@ -1961,10 +1928,6 @@ The Book of Roguish Luck © 2005 Wolfgang Baur. All rights reserved.
 The Book of Taverns © 2002, Necromancer Games, Inc; Author Chris Jones.
 
 The Cavalier’s Handbook, © 2004, Green Ronin Publishing; Author Robert J. Schwalb
-
-The Cavalier’s Handbook, © 2004, Green Ronin Publishing; Author Robert J. Schwalb
-
-The Compleat Librum of Gar.Udok.s Necromantic Artes © 2002, Ambient Inc.; Authors M Jason Parent, Denise Robinson, Chester Douglas II
 
 The Compleat Librum of Gar.Udok.s Necromantic Artes © 2002, Ambient Inc.; Authors M Jason Parent, Denise Robinson, Chester Douglas II
 
@@ -2058,13 +2021,13 @@ The Pantheon and Pagan Faiths, ©2004 Mystic Eye Games.
 
 The Penumbral Dragon © 2003, White Wolf Publishing, Inc.
 
-The Primordial Dancer: Creation's Muse, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
+The Primordial Dancer: Creation's Muse, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
 
 The Psychic’s Handbook, © 2004, Green Ronin Publishing, LLC; Author Steve Kenson.
 
 The Quintessential Witch © 2002, Mongoose Publishing.
 
-The Reaper; or How I Learned to Stop Worrying and Just Play Everything: A Modular, All-in-One Build-Your-Own-Binder Chassis for Suffering Altaholics, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
+The Reaper; or How I Learned to Stop Worrying and Just Play Everything: A Modular, All-in-One Build-Your-Own-Binder Chassis for Suffering Altaholics, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
 
 The Secrets of Adventuring © 2013 Steven D. Russell, David Mallon, Jonathan McAnulty, Will McCardell, Benjamin Rombeaut
 
@@ -2106,7 +2069,7 @@ The Tome of Horrors II © 2004, Necromancer Games, Inc.; Author: Scott Greene.
 
 The Tome of Horrors III © 2005, Necromancer Games, Inc; Author: Scott Greene, with Casey Christofferson, Erica Balsley, Kevin Baase, Lance Hawvermale, Travis Hawvermale, Ian S. Johnston, Patrick Lawinger, Nathan Paul, Clark Peterson, Greg Ragland, Robert Schwalb and Bill Webb.
 
-The Triggerman: Momentum-based Gunslinging, © 2018 Interjection Games, LLC; Author: Bradley Crouch.
+The Triggerman: Momentum-based Gunslinging, © 2018 Interjection Games, LLC; Author: Bradley Crouch.
 
 The Unholy Warrior’s Handbook, © 2003, Green Ronin Publishing, LLC; Author Robert J. Schwalb.
 
@@ -2132,7 +2095,9 @@ Tome of Spell and Sword, © 2013, Little Red Goblin Games LLC; Author: Scott Gla
 
 Trailseeker #27, © 2015. Author: Carl Cramer.
 
-Trailseeker #33, © 2015. Author: Carl Cramer. Transcendent 10 – Feats of Offense –
+Trailseeker #33, © 2015. Author: Carl Cramer.
+
+Transcendent 10 – Feats of Offense
 
 Transcendent 10 – Feats of Synergy – Heartbound Heroes. © 2012, Lost Spheres Publishing. Author: Christen N. Sowards
 
@@ -2148,9 +2113,9 @@ Traps and Treachery, © 2001, Fantasy Flight Inc.; Authors Greg Benage, Kurt Bro
 
 Trouble at Durbenford © 2004 Necromancer Games, Inc.; Author: Robert J Schwalb.
 
-Ultimate Antipodism Drawn from Light and Darkness, © 2015, Interjection Games, LLC; Author: Bradley Crouch.
+Ultimate Antipodism Drawn from Light and Darkness, © 2015, Interjection Games, LLC; Author: Bradley Crouch.
 
-Ultimate Cartomancy, © 2017 Interjection Games, LLC; Author: Bradley Crouch.
+Ultimate Cartomancy, © 2017 Interjection Games, LLC; Author: Bradley Crouch.
 
 Ultimate Charisma. © 2015, Everyman Gaming, LLC; Author; Alexander Augunas.
 
@@ -2158,9 +2123,9 @@ Ultimate Combat Playtest. © 2011, Paizo Publishing, LLC; Authors: Jason Bulmahn
 
 Ultimate Covenant Magic is © 2018, Purple Duck Games, Authors: David N. Ross, Julian Neale, Mike Myler
 
-Ultimate Herbalism, © 2017, Interjection Games, LLC; Author: Bradley Crouch.
+Ultimate Herbalism, © 2017, Interjection Games, LLC; Author: Bradley Crouch.
 
-Ultimate Onmyodo, © 2018, Interjection Games, LLC; Author: Bradley Crouch.
+Ultimate Onmyodo, © 2018, Interjection Games, LLC; Author: Bradley Crouch.
 
 Ultimate Options: New Arcane Discoveries. © 2011, Super Genius Games. Author: Owen K.C. Stephens
 
@@ -2168,7 +2133,7 @@ Ultimate Options: Power of the Ninja. © 2011, Super Genius Games, LLC; Author: 
 
 Ultimate Psionics. © 2013, Dreamscarred Press; Authors: Andreas Rönnqvist, Jeremy Smith
 
-Ultimate Runesmithing, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
+Ultimate Runesmithing, © 2016, Interjection Games, LLC; Author: Bradley Crouch.
 
 Ultimate War © 2014, Legendary Games; Author Jason Nelson. System Reference Document. © 2000, Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte Cook, Skip Williams, based on material by E. Gary Gygax and Dave Arneson.
 
@@ -2200,7 +2165,7 @@ Wilderlands of High Fantasy Player’s Guide © 2003, Necromancer Games, Inc. an
 
 Wilderness & Wasteland © 2002, White Wolf Publishing, Inc.
 
-Wild Spellcraft © , 2002 ENWorld.
+Wild Spellcraft © 2002 ENWorld.
 
 Wildwood, © 2004, Bastion Press, Inc.
 
@@ -2216,8 +2181,10 @@ Zobeck Gazetteer Volume 2: Dwarves of the Ironcrags, © 2009, Open Design LLC., 
 
 Zobeck Gazetteer, © 2008, Open Design LLC; Author: Wolfgang Baur
 
----
-**Art**
+</details>
+
+### Art
+
 Agave Icon, CC BY 3.0, Game-icons.net; Artist Delapouite.
 
 Ancient Ruins Icon, CC BY 3.0, Game-icons.net; Artist Delapouite.
@@ -2240,8 +2207,10 @@ Pine Tree Icon, CC BY 3.0, Game-icons.net; Artist Lorc.
 
 Ship Wreck Icon, CC BY 3.0, Game-icons.net; Artist Delapouite.
 
----
-**Creatures**
+### Creatures
+
+<details class="legal-accordion">
+<summary>Show Tome of Horrors creature copyright notices (129 entries)</summary>
 
 Basidirond from the Tome of Horrors, © 2002, Necromancer Games, Inc.; Author Scott Greene, based on original material by Gary Gygax.
 
@@ -2317,7 +2286,7 @@ Demon Lord, Kostchtchie from the Tome of Horrors Complete © 2011, Necromancer G
 
 Demon Lord, Pazuzu from the Tome of Horrors Complete © 2011, Necromancer Games, Inc.; published and distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax.
 
-Elder Gravity Elemental from the Tome of Horrors Complete, © 2011, Necromancer Games, Inc., published and distributed by Frog God Games; Author Erica Balsley.
+Elder Gravity Elemental from the Tome of Horrors Complete, © 2011, Necromancer Games, Inc., published and distributed by Frog God Games; Author Erica Balsley.
 
 Executioner’s Hood from the Tome of Horrors Complete © 2011, Necromancer Games, Inc.; published and distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax.
 
@@ -2501,7 +2470,9 @@ Wolf-In-Sheep’s-Clothing from the Tome of Horrors, Revised © 2002, Necromance
 
 Zombie, Juju from the Tome of Horrors, Revised © 2002, Necromancer Games, Inc.; Author: Scott Greene, based on original material by Gary Gygax.
 
----
+</details>
+
+## Website Policies & Attribution
 
 We, the Operators of this Website, provide it as a public service to our users.
 
@@ -2517,10 +2488,8 @@ Please carefully review the Terms of Use that govern your use of the Website.  P
 
 ### Privacy Policy
 
-The [Privacy Policy](https://taylorturnerit.github.io/spheres-wiki/privacy/) explains what we may do, and will not do, with your personal data that might be collected while you use this site and its services.  Please read this policy and if you do not agree with it, please do not use this site or any of the services on it.
+The [Privacy Policy](/privacy/) explains what we may do, and will not do, with your personal data that might be collected while you use this site and its services.  Please read this policy and if you do not agree with it, please do not use this site or any of the services on it.
 
 ### Further
 
-If you have questions regarding these policies please [contact us](https://taylorturnerit.github.io/spheres-wiki/contact/). 
-
-</div>
+If you have questions regarding these policies please [contact us](/contact/). 

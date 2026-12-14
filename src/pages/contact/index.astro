@@ -17,33 +17,26 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
 
   <div class="contact-blocks">
 
-    <ContactCard heading="Contact the Staff" icon="discord">
+    <ContactCard id="dds-discord" heading="Drop Dead Studios Discord" icon="discord">
       <p slot="description">
-        Join the Drop Dead Studios Discord and reach out to <strong>@Chef</strong> for technical concerns or <strong>@Rednal</strong> for content issues.
+        Official DDS server. Best place for rules questions, announcements, and community discussion. For technical wiki issues reach out to <strong>@Chef</strong>, or <strong>@Rednal</strong> for content issues.
       </p>
       <ScrapeProof slot="action" type="discord" value="EfDKxcH" label="Join DDS Discord →" class="contact-discord-link" reveal={true} revealLabel="Show DDS invite link" />
     </ContactCard>
 
-    <ContactCard heading="Drop Dead Studios Discord" icon="discord">
-      <p slot="description">
-        Official DDS server. Best place for rules questions — community and developers are active.
-      </p>
-      <ScrapeProof slot="action" type="discord" value="EfDKxcH" label="Join DDS Discord →" class="contact-discord-link" reveal={true} revealLabel="Show DDS invite link" />
-    </ContactCard>
-
-    <ContactCard heading="Diamond Recreational Studios Discord" icon="discord">
+    <ContactCard id="drs-discord" heading="Diamond Recreational Studios Discord" icon="discord">
       <p slot="description">
         The newer server run by the official successors to Drop Dead Studios. Still worth joining both — the communities are active on each.
       </p>
       <ScrapeProof slot="action" type="discord" value="Q89NBmmK6a" label="Join DRS Discord →" class="contact-discord-link" reveal={true} revealLabel="Show DRS invite link" />
     </ContactCard>
 
-    <ContactCard heading="Rules Questions?" icon="info">
+    <ContactCard id="wiki-issues" heading="Wiki Bug Reports & Content Errata" icon="info">
       <p slot="description">
-        Please use the public Discord channels for rules questions. The staff tags provided above are for technical wiki issues or content corrections only.
+        Found a broken link, layout bug, or transcription error? Open an issue on GitHub, or ask rules questions in the public Discord channels above.
       </p>
-      <a slot="action" href={url("/community-resources/")} class="contact-community-link" data-astro-prefetch="hover">
-        Find Discord &amp; community links →
+      <a slot="action" href="https://github.com/TaylorTurnerIT/spheres-wiki/issues" class="btn" target="_blank" rel="noopener noreferrer">
+        Report an Issue on GitHub →
       </a>
     </ContactCard>
 
@@ -61,20 +54,9 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
   }
 
   /* :global needed — these classes are applied to <a> tags created by JS at runtime */
-  :global(.contact-email-link) {
-    font-family: var(--font-mono, monospace);
-    font-size: var(--fs-sm);
-    color: var(--clr-brand);
-    text-decoration: none;
-  }
-
-  :global(.contact-email-link:hover) {
-    text-decoration: underline;
-  }
-
   :global(.contact-discord-link) {
     font-size: var(--fs-sm);
-    color: #5865F2;
+    color: var(--clr-active);
     text-decoration: none;
     font-weight: 600;
   }
@@ -83,25 +65,15 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
     text-decoration: underline;
   }
 
-  /* Discord-colored reveal buttons — compose over the shared .btn utility */
+  /* Accent reveal buttons — compose over the shared .btn utility */
   :global(.sp-reveal-btn.contact-discord-link) {
-    color: #5865F2;
-    border-color: color-mix(in srgb, #5865F2 40%, transparent);
+    color: var(--clr-active);
+    border-color: color-mix(in srgb, var(--clr-active) 40%, transparent);
   }
 
   :global(.sp-reveal-btn.contact-discord-link:hover) {
-    background: none;
-    border-color: #5865F2;
-    color: #5865F2;
-  }
-
-  .contact-community-link {
-    font-size: var(--fs-sm);
+    background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
+    border-color: var(--clr-brand);
     color: var(--clr-brand);
-    text-decoration: none;
-  }
-
-  .contact-community-link:hover {
-    text-decoration: underline;
   }
 </style>
