@@ -6,6 +6,8 @@
  * that reads these decisions off the live DOM.
  */
 
+import { SYSTEMS } from "@/config/site";
+
 export interface BrowseState {
   q: string;
   system: string;
@@ -49,6 +51,24 @@ export function parseBrowseParams(search: string): BrowseState {
   };
 }
 
+/** Parse legacy `/pages/` hash deep links (`#power`, `#prestige-classes`, `#pages-power-rules`). */
+export function parsePagesHash(hash: string): Partial<BrowseState> {
+  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
+  if (!raw) return {};
+  if (raw === "prestige-classes") return { category: "prestige-classes" };
+  if (raw in SYSTEMS) return { system: raw };
+  if (raw.startsWith("pages-")) {
+    const rest = raw.slice("pages-".length);
+    for (const sys of Object.keys(SYSTEMS)) {
+      const prefix = `${sys}-`;
+      if (rest.startsWith(prefix) && rest.length > prefix.length) {
+        return { system: sys, category: rest.slice(prefix.length) };
+      }
+    }
+  }
+  return {};
+}
+
 /** Serialize browse state to a query string (without a leading `?`). */
 export function serializeBrowseParams(state: BrowseState): string {
   const p = new URLSearchParams();
@@ -65,7 +85,9 @@ export function rowPassesFilters(
   row: BrowseRowData,
   state: BrowseState,
 ): boolean {
-  if (state.system && row.system !== state.system) return false;
+  if (state.system && !row.system.split(" ").includes(state.system)) {
+    return false;
+  }
   if (state.category && row.category !== state.category) return false;
   return state.tags.every((t) => row.tags.includes(t));
 }

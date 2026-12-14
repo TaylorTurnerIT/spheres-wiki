@@ -13,8 +13,7 @@
 //      CollapsibleSectionHeading (V70–V72).
 //   f) retired per-site button classes — compose the shared .btn utility
 //      (builder save/copy/reset/catalog, toggle-all).
-//   g) inline tag-row markup in pages — use TagRow.astro.
-//   h) per-system decorative art `<svg viewBox="0 0 800 140"` / `0 0 200 80`
+//   g) per-system decorative art `<svg viewBox="0 0 800 140"` / `0 0 200 80`
 //      in pages/components — use SystemArt.astro.
 //   i) mobile outline markup outside MobileToc.astro (V49).
 //   j) class roster markup outside ClassRoster.astro (V49).
@@ -176,19 +175,6 @@ if (retiredBtnClasses.length > 0) {
   failures.push(
     "V72: retired button class — use the shared .btn/.btn--solid utilities (global.css):",
     ...retiredBtnClasses,
-  );
-}
-
-// Inline tag-row markup in pages — use TagRow.astro.
-const inlineTagRow = findMatches(
-  pageAndComponentFiles.filter((f) => !f.endsWith("TagRow.astro")),
-  /class="tag-row"|tag-row-desc/,
-  new Set(["src/components/TagRow.astro"]),
-);
-if (inlineTagRow.length > 0) {
-  failures.push(
-    "tags-index idiom: inline tag-row markup — use TagRow.astro:",
-    ...inlineTagRow,
   );
 }
 

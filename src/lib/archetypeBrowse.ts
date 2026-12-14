@@ -1,0 +1,181 @@
+/**
+ * Archetype browse manifest builder: the rows, filter options, and lazy
+ * description text behind `/archetypes/`.
+ */
+import { SYSTEMS } from "@/config/site";
+import {
+  type BrowseOption,
+  type BrowseRow,
+  bodyToSearchText,
+} from "@/lib/browseRow";
+import { archetypeDetailPath } from "@/lib/classAttachments";
+import { classifyEntryProvenance } from "@/lib/contentPreferences";
+import {
+  ARCHETYPE_PAIRING,
+  supersededByPolishedChecker,
+} from "@/lib/editionCounterparts";
+import { canonicalClassId, contentEntryKey } from "@/lib/entryIdentity";
+import { extractEntrySummary } from "@/lib/entrySummary";
+import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
+import type {
+  ArchetypeEntry,
+  BookMeta,
+  ClassEntry,
+  SphereEntry,
+} from "@/lib/types";
+import { url } from "@/lib/url";
+
+export { browseSystemOptions as archetypeSystemOptions } from "@/lib/browseRow";
+
+interface ArchetypeBrowseMaps {
+  archetypeMap: Map<string, ArchetypeEntry>;
+  classMap: Map<string, ClassEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+  sphereMap: Map<string, SphereEntry>;
+}
+
+function resolveClassForArchetype(
+  arc: ArchetypeEntry,
+  classIndex: Map<string, ClassEntry>,
+): ClassEntry | undefined {
+  const canonical = canonicalClassId(arc.className, arc.canonicalClassName);
+  return (
+    classIndex.get(systemIdKey(arc.system, arc.className)) ??
+    classIndex.get(systemIdKey(arc.system, canonical)) ??
+    classIndex.get(systemIdKey("pf1e", arc.className)) ??
+    classIndex.get(systemIdKey("pf1e", canonical))
+  );
+}
+
+function isBrowsableArchetype(
+  arc: ArchetypeEntry,
+  cls: ClassEntry | undefined,
+): boolean {
+  if (!SYSTEMS[arc.system]) return false;
+  return !cls || Boolean(SYSTEMS[cls.system]) || cls.system === "pf1e";
+}
+
+function browsableArchetypes(
+  maps: ArchetypeBrowseMaps,
+  classIndex: Map<string, ClassEntry>,
+): Array<{ arc: ArchetypeEntry; cls: ClassEntry | undefined }> {
+  return [...maps.archetypeMap.values()]
+    .map((arc) => ({
+      arc,
+      cls: resolveClassForArchetype(arc, classIndex),
+    }))
+    .filter(({ arc, cls }) => isBrowsableArchetype(arc, cls))
+    .sort(
+      (a, b) =>
+        a.arc.name.localeCompare(b.arc.name) ||
+        a.arc.id.localeCompare(b.arc.id),
+    );
+}
+
+function collEntryFor(
+  arc: ArchetypeEntry,
+  collEntriesMap: Map<string, { body?: string }>,
+): { body?: string } | undefined {
+  return collEntriesMap.get(contentEntryKey("archetype", arc.system, arc.id));
+}
+
+function sphereSearchExtras(
+  arc: ArchetypeEntry,
+  sphereMap: Map<string, SphereEntry>,
+): string {
+  if (!arc.spheres?.length) return "";
+  return arc.spheres
+    .map((s) => sphereMap.get(systemIdKey(arc.system, s))?.name ?? s)
+    .join(" ");
+}
+
+function originLabelFor(cls: ClassEntry | undefined): string {
+  return cls && SYSTEMS[cls.system] ? "Sphere Class" : "Pathfinder 1e";
+}
+
+function resolveBookTitle(
+  sourceBook: string,
+  bookMetaMap: Map<string, BookMeta>,
+): string {
+  return bookMetaMap.get(sourceBook)?.title ?? sourceBook;
+}
+
+function toBrowseRow(
+  arc: ArchetypeEntry,
+  cls: ClassEntry | undefined,
+  maps: ArchetypeBrowseMaps,
+  collEntriesMap: Map<string, { body?: string }>,
+  supersededByPolished: boolean,
+): BrowseRow {
+  const className = cls?.name ?? arc.className;
+  const href = url(archetypeDetailPath(arc));
+  const sourceBookTitle = resolveBookTitle(arc.sourceBook, maps.bookMetaMap);
+  const extraSearch = sphereSearchExtras(arc, maps.sphereMap);
+
+  return {
+    key: href,
+    id: arc.id,
+    name: arc.name,
+    system: arc.system,
+    cssKey: systemCssKey(arc.system),
+    category: canonicalClassId(arc.className, arc.canonicalClassName),
+    categoryLabel: className,
+    sourceBook: arc.sourceBook,
+    sourceBookTitle,
+    provenance: classifyEntryProvenance(
+      maps.bookMetaMap.get(arc.sourceBook),
+      arc.edition,
+      arc.system,
+      { supersededByPolished },
+    ),
+    tags: [],
+    metaBadges: [className, originLabelFor(cls)],
+    detail: sourceBookTitle,
+    summary: extractEntrySummary(collEntryFor(arc, collEntriesMap)?.body) ?? "",
+    href,
+    ...(extraSearch ? { extraSearch } : {}),
+  };
+}
+
+/** Build the deterministic, body-free browse manifest for every routed archetype. */
+export function buildArchetypeBrowseRows(
+  maps: ArchetypeBrowseMaps,
+  collEntriesMap: Map<string, { body?: string }>,
+): BrowseRow[] {
+  const isSuperseded = supersededByPolishedChecker(
+    maps.archetypeMap.values(),
+    maps.bookMetaMap,
+    ARCHETYPE_PAIRING.scopeOf,
+  );
+  const classIndex = buildSystemIdIndex(maps.classMap.values());
+  return browsableArchetypes(maps, classIndex).map(({ arc, cls }) =>
+    toBrowseRow(arc, cls, maps, collEntriesMap, isSuperseded(arc)),
+  );
+}
+
+/** href → lowercase plain body, fetched only for description search. */
+export function buildArchetypeSearchText(
+  maps: ArchetypeBrowseMaps,
+  collEntriesMap: Map<string, { body?: string }>,
+): Record<string, string> {
+  const classIndex = buildSystemIdIndex(maps.classMap.values());
+  return Object.fromEntries(
+    browsableArchetypes(maps, classIndex).map(({ arc }) => [
+      url(archetypeDetailPath(arc)),
+      bodyToSearchText(collEntryFor(arc, collEntriesMap)?.body),
+    ]),
+  );
+}
+
+/** Distinct base class options sorted alphabetically by display label. */
+export function archetypeClassOptions(
+  rows: ReadonlyArray<BrowseRow>,
+): BrowseOption[] {
+  const labels = new Map<string, string>();
+  for (const row of rows) {
+    if (!labels.has(row.category)) labels.set(row.category, row.categoryLabel);
+  }
+  return [...labels]
+    .map(([value, text]) => ({ value, text }))
+    .sort((a, b) => a.text.localeCompare(b.text));
+}

@@ -1,31 +1,22 @@
 ---
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import ClassRoster from "@/components/ClassRoster.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
-import { SYSTEMS } from "@/config/site";
+import BrowseControls from "@/components/BrowseControls.astro";
+import BrowseTable from "@/components/BrowseTable.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
-import { isPrestigeClass } from "@/lib/classProgression";
-import { supersededKeysByPolished } from "@/lib/editionCounterparts";
-import { resolveEntries } from "@/lib/resolveEntries";
-import { systemCssKey } from "@/lib/systems";
+import {
+  buildPrestigeBrowseRows,
+  prestigeBabOptions,
+  prestigeSystemOptions,
+} from "@/lib/prestigeBrowse";
+import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { url } from "@/lib/url";
 
-const { classMap, bookMetaMap } = await resolveEntries();
-const supersededClassIds = supersededKeysByPolished(classMap.values(), bookMetaMap);
+const maps = await resolveEntries();
+const collEntriesMap = await getCollEntriesMap();
 
-const systemGroups = Object.entries(SYSTEMS)
-  .map(([system, sys]) => {
-    const classes = [...classMap.values()]
-      .filter((c) => c.system === system && isPrestigeClass(c))
-      .sort((a, b) => a.name.localeCompare(b.name));
-    return {
-      system,
-      label: sys.label,
-      cssKey: systemCssKey(system),
-      classes,
-    };
-  })
-  .filter((group) => group.classes.length > 0);
+const allRows = buildPrestigeBrowseRows(maps, collEntriesMap);
+const systemOptions = prestigeSystemOptions(allRows);
+const babOptions = prestigeBabOptions(allRows);
 
 const description =
   "Browse every live prestige class across Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres.";
@@ -34,82 +25,44 @@ const description =
 <WikiPage title="Prestige Classes — Spheres Wiki" description={description} pagefindIgnore={true}>
   <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Prestige Classes" }]} />
 
-  <h1 class="page-title" id="overview">Prestige Classes</h1>
-  <hr class="page-title-rule" />
-
-  <div class="prestige-index">
-    <p class="prestige-intro">
-      Specialized prestige classes across the Spheres systems, grouped by system.
+  <BrowseControls
+    noun="Prestige Classes"
+    headingTag="h1"
+    idPrefix="prestige"
+    searchPlaceholder="Search prestige classes, books, or profiles…"
+    systemOptions={systemOptions}
+    categoryLabel="BAB"
+    categoryPlaceholder="All BAB progressions…"
+    categoryOptions={babOptions}
+    tagOptions={[]}
+  >
+    <p slot="intro" class="browse-intro">
+      Specialized prestige classes across the Spheres systems.
     </p>
+  </BrowseControls>
 
-    <nav class="prestige-jump" aria-label="Jump to system">
-      {systemGroups.map((group) => (
-        <a href={`#${group.system}`} class:list={["sys-pill", "prestige-jump-pill", group.cssKey]}>
-          {group.label}
-        </a>
-      ))}
-    </nav>
-
-    {systemGroups.map((group) => (
-      <section id={group.system} class:list={["prestige-section", group.cssKey]}>
-        <SectionHeading level="eyebrow" label={group.label} labelClass={group.cssKey} />
-        <div class="class-lists">
-          <div class="class-tier-group">
-            <ClassRoster
-              system={group.system}
-              classes={group.classes}
-              bookMetaMap={bookMetaMap}
-              supersededIds={supersededClassIds}
-            />
-          </div>
-        </div>
-      </section>
-    ))}
-  </div>
+  <BrowseTable
+    rows={allRows}
+    tagMap={maps.tagMap}
+    bookMetaMap={maps.bookMetaMap}
+    idPrefix="prestige"
+    secondColumnLabel="System & Profile"
+    thirdColumnLabel="Source Book"
+    fourthColumnLabel="Summary"
+    showDescToggle={false}
+  />
 </WikiPage>
 
-<style>
-  .prestige-index {
-    max-width: 820px;
-  }
+<script>
+  import "@/lib/browseFilterClient";
+</script>
 
-  .prestige-intro {
+<style>
+  .browse-intro {
+    text-align: center;
     font-size: var(--fs-sm);
     color: var(--clr-muted);
-    margin-bottom: 12px;
-  }
-
-  .prestige-jump {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 20px;
-  }
-
-  .prestige-jump-pill {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: var(--fs-3xs);
-    text-decoration: none;
-    padding: 0 12px;
-    border: 1px solid color-mix(in srgb, var(--clr-ns) 28%, transparent);
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-
-  .prestige-jump-pill:hover {
-    background: color-mix(in srgb, var(--clr-ns) 18%, transparent);
-    border-color: var(--clr-ns);
-  }
-
-  .prestige-section {
-    margin-top: var(--sp-6);
-    scroll-margin-top: calc(var(--header-h) + 20px);
-  }
-
-  .prestige-index :global(.class-item-header) {
-    flex-wrap: wrap;
-    gap: 4px 10px;
+    max-width: 720px;
+    margin: 0 auto var(--sp-3);
   }
 </style>

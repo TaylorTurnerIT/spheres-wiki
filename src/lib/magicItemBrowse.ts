@@ -7,7 +7,7 @@ import {
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
-  sortOptionsByPriority,
+  browseCategoryOptions,
 } from "@/lib/browseRow";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
@@ -153,9 +153,5 @@ export function buildMagicItemSearchText(
 
 /** Distinct category options in registry order, unknown categories last. */
 export function magicItemCategoryOptions(rows: BrowseRow[]): BrowseOption[] {
-  const labels = new Map(rows.map((row) => [row.category, row.categoryLabel]));
-  return sortOptionsByPriority(
-    [...labels].map(([value, text]) => ({ value, text })),
-    getMagicItemCategoryPriority,
-  );
+  return browseCategoryOptions(rows, getMagicItemCategoryPriority);
 }

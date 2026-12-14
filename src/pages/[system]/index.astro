@@ -160,20 +160,20 @@ const cards = sysConfig.guides;
 
 const quickLinksBySystem: Record<string, Array<{ href: string; label: string }>> = {
   might: [
-    { href: "/pages/#might", label: "All Spheres of Might pages" },
+    { href: "/pages/?system=might", label: "All Spheres of Might pages" },
     { href: "/prestige-classes/", label: "Prestige classes" },
     { href: "/feats/", label: "Browse all feats" },
     { href: "/magic-items/", label: "Browse all magic items" },
     { href: "/archetypes/", label: "Browse all archetypes" },
   ],
   guile: [
-    { href: "/pages/#guile", label: "All Spheres of Guile pages" },
+    { href: "/pages/?system=guile", label: "All Spheres of Guile pages" },
     { href: "/prestige-classes/", label: "Prestige classes" },
     { href: "/feats/", label: "Browse all feats" },
     { href: "/archetypes/", label: "Browse all archetypes" },
   ],
   champions: [
-    { href: "/pages/#champions", label: "All Champions pages" },
+    { href: "/pages/?system=champions", label: "All Champions pages" },
     { href: "/prestige-classes/", label: "Prestige classes" },
     { href: "/feats/", label: "Browse all feats" },
     { href: "/archetypes/", label: "Browse all archetypes" },
@@ -299,7 +299,7 @@ const systemQuickLinks = quickLinksBySystem[system];
                 <li data-provenance="edition:ultimate"><a href={url("/power/using-spheres-of-power/#stacking-oaths")}>Stacking Oaths</a></li>
                 <li data-pref-provenance="edition:ultimate"><a href={url("/power/articles/about-advanced-magic/#wild-magic")}>Wild Magic</a></li>
                 <li data-pref-provenance="edition:original"><a href={url("/power/articles/about-advanced-magic-sop/#wild-magic")}>Wild Magic</a></li>
-                <li><a href={url("/pages/#power")}>All Spheres of Power pages</a></li>
+                <li><a href={url("/pages/?system=power")}>All Spheres of Power pages</a></li>
                 <li><a href={url("/prestige-classes/")}>Prestige classes</a></li>
               </ul>
             </div>
