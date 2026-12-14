@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { SYSTEMS } from "../src/config/site.ts";
+import { SITE_ORIGIN, SYSTEMS } from "../src/config/site.ts";
 import { CANONICAL_ARTICLE_ROUTES } from "../src/lib/articleRoutes.ts";
 import { assignSystemUniqueIds } from "../src/lib/entryIdentity.ts";
 import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
@@ -216,12 +216,12 @@ function checkSitemapExclusions(failures) {
 
 function checkSeoAndFragmentOutput() {
   const failures = [];
-  const siteBase = "https://taylorturnerit.github.io/spheres-wiki";
+  const siteBase = SITE_ORIGIN;
   assertHtmlContains(
     "index.html",
     [
       [
-        "canonical URL with base path",
+        "canonical URL at root domain",
         new RegExp(`<link rel="canonical" href="${siteBase}/"`),
       ],
       ["og:url", new RegExp(`<meta property="og:url" content="${siteBase}/"`)],

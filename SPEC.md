@@ -5,14 +5,14 @@
 
 ## §G Goal
 
-Fast static wiki for the Spheres tabletop RPG (Power/Might/Guile/Champions) by Drop Dead Studios — a replacement for the legacy Wikidot site. Content-first: adding a new book/sphere/talent requires only markdown + yaml files, no code changes. Mobile-first UX, ranked client-side search. Deployed to GitHub Pages at `/spheres-wiki/`.
+Fast static wiki for the Spheres tabletop RPG (Power/Might/Guile/Champions) by Drop Dead Studios — a replacement for the legacy Wikidot site. Content-first: adding a new book/sphere/talent requires only markdown + yaml files, no code changes. Mobile-first UX, ranked client-side search. Deployed to GitHub Pages at `https://spheres.wiki/` (root base path `/`).
 
 ---
 
 ## §C Constraints
 
 - C1. Static site only — Astro SSG, no server runtime
-- C2. GitHub Pages deploy — base path `/spheres-wiki/`, all URLs via `url()` helper
+- C2. GitHub Pages deploy — custom domain `https://spheres.wiki/` at root base path `/`, all internal URLs via `url()` helper
 - C3. Content auto-discovered — new book folder (`_book.yaml` + `.md`) requires zero code registration
 - C4. Search client-side only — Pagefind index built at deploy time
 - C5. OGL compliance — all content under Open Game License; legal page must exist

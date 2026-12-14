@@ -2,16 +2,16 @@
   "ci": {
     "collect": {
       "url": [
-        "http://127.0.0.1:4321/spheres-wiki/",
-        "http://127.0.0.1:4321/spheres-wiki/search/",
-        "http://127.0.0.1:4321/spheres-wiki/power/",
-        "http://127.0.0.1:4321/spheres-wiki/power/alteration/",
-        "http://127.0.0.1:4321/spheres-wiki/power/classes/shifter/",
-        "http://127.0.0.1:4321/spheres-wiki/power/casting-traditions/",
-        "http://127.0.0.1:4321/spheres-wiki/might/",
-        "http://127.0.0.1:4321/spheres-wiki/guile/",
-        "http://127.0.0.1:4321/spheres-wiki/archetypes/",
-        "http://127.0.0.1:4321/spheres-wiki/tags/talent/"
+        "http://127.0.0.1:4321/",
+        "http://127.0.0.1:4321/search/",
+        "http://127.0.0.1:4321/power/",
+        "http://127.0.0.1:4321/power/alteration/",
+        "http://127.0.0.1:4321/power/classes/shifter/",
+        "http://127.0.0.1:4321/power/casting-traditions/",
+        "http://127.0.0.1:4321/might/",
+        "http://127.0.0.1:4321/guile/",
+        "http://127.0.0.1:4321/archetypes/",
+        "http://127.0.0.1:4321/tags/talent/"
       ],
       "numberOfRuns": 2,
       "settings": {

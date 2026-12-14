@@ -24,8 +24,8 @@ describe("V91 sphere image payload", () => {
   it("measures emitted files once across inert templates and visible native images", () => {
     const dir = buildFixture();
     const result = measureSphereImages(
-      `<template data-sphere-icon-template="test"><img data-sphere-image src="/spheres-wiki/_astro/icon.webp" width="180" height="180" loading="lazy"></template>
-       <img data-sphere-image src="/spheres-wiki/_astro/icon.webp" width="180" height="180" loading="lazy"><img src="unrelated.webp">`,
+      `<template data-sphere-icon-template="test"><img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="lazy"></template>
+       <img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="lazy"><img src="unrelated.webp">`,
       dir,
     );
     expect(result.count).toBe(1);
@@ -38,8 +38,8 @@ describe("V91 sphere image payload", () => {
     for (const source of [
       "",
       "https://example.com/icon.webp",
-      "/spheres-wiki/_astro/missing.webp",
-      "/spheres-wiki/_astro/../../outside.webp",
+      "/_astro/missing.webp",
+      "/_astro/../../outside.webp",
     ]) {
       expect(() =>
         measureSphereImages(
@@ -54,7 +54,7 @@ describe("V91 sphere image payload", () => {
     const dir = buildFixture();
     expect(() =>
       measureSphereImages(
-        '<svg data-sphere-sprite><image href="/spheres-wiki/_astro/icon.webp" /></svg>',
+        '<svg data-sphere-sprite><image href="/_astro/icon.webp" /></svg>',
         dir,
       ),
     ).toThrow("eager SVG");
@@ -65,14 +65,14 @@ describe("V91 sphere image payload", () => {
     ]) {
       expect(() =>
         measureSphereImages(
-          `<img data-sphere-image src="/spheres-wiki/_astro/icon.webp" ${attributes}>`,
+          `<img data-sphere-image src="/_astro/icon.webp" ${attributes}>`,
           dir,
         ),
       ).toThrow();
     }
     expect(
       measureSphereImages(
-        '<h1><img data-sphere-image src="/spheres-wiki/_astro/icon.webp" width="180" height="180" loading="eager"></h1>',
+        '<h1><img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="eager"></h1>',
         dir,
       ).count,
     ).toBe(1);

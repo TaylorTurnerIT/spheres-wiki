@@ -3,7 +3,7 @@
  * Automated UX & micro-interaction browser fuzzer (Issue #110).
  *
  * Uses puppeteer-core + CDP CSS.forcePseudoState against a built site served at
- * UX_FUZZ_BASE_URL (default http://127.0.0.1:4321/spheres-wiki).
+ * UX_FUZZ_BASE_URL (default http://127.0.0.1:4321).
  *
  * Usage:
  *   node scripts/fuzz-ux.mjs            # baseline/report mode (writes report, exits 0)
@@ -28,7 +28,7 @@ import {
 } from "./lib/ux-fuzzer-checks.mjs";
 
 const BASE_URL = (
-  process.env.UX_FUZZ_BASE_URL ?? "http://127.0.0.1:4321/spheres-wiki"
+  process.env.UX_FUZZ_BASE_URL ?? "http://127.0.0.1:4321"
 ).replace(/\/+$/, "");
 const REPORT_PATH = path.resolve(
   process.env.UX_FUZZ_REPORT_PATH ?? "test-results/ux-fuzz-report.json",
