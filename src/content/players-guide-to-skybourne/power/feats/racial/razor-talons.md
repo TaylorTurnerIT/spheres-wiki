@@ -1,9 +1,10 @@
 ---
-id: "razor-talons"
-name: "Razor Talons"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: razor-talons
+name: Razor Talons
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 Though not built for fine manipulation, your talons can serve well enough as a last line of defense.

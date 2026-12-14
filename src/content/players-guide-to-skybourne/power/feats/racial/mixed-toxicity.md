@@ -1,9 +1,10 @@
 ---
-id: "mixed-toxicity"
-name: "Mixed Toxicity"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: mixed-toxicity
+name: Mixed Toxicity
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 You are not only nourished by drinking poisons other than your own, your venom becomes more potent as well.

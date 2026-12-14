@@ -1,9 +1,10 @@
 ---
-id: "real-flight"
-name: "Real Flight"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: real-flight
+name: Real Flight
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Flying comes as naturally to you as breathing and your airborne talents are often the source of great envy among your peers.

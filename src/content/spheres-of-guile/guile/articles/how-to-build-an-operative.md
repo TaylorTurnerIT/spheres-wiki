@@ -1,66 +1,78 @@
 ---
 id: how-to-build-an-operative
-name: "How to Build an Operative"
+name: How To Build An Operative
 tags: []
 ---
 
-> **Wiki Note:** Unlike Spheres of Power, Spheres of Might, and Champions of the Spheres, *Spheres of Guile* did not ship a separate Wikidot walkthrough page. This guide summarizes the character-creation workflow directly from [Using Spheres of Guile](/guile/articles/using-spheres-of-guile/) and [Trade Traditions](/guile/articles/trade-traditions/).
+## Spheres of Guile
 
-Looking to build your first skill-focused operative using Spheres of Guile? This walkthrough covers the core choices you make at 1st level: understanding Skill Expertise and Utility Talents, selecting a Trade Tradition, choosing Skill Spheres, and filling out your character sheet.
+Looking for help building your first Operative? You're in the right place. This page will walk you through the process of creating an Operative, with an emphasis on when and where you should select each part of your character. Note that this page assumes you know how to build a character in the normal system. If this is the first character you've ever made, ask your GM to guide you through the process.
 
-## Step One: Read Using Spheres of Guile
+## Step One: Read the Using Spheres of Guile and Skill Rules page
 
-Start with [Using Spheres of Guile](/guile/articles/using-spheres-of-guile/). It defines the core mechanical terms shared across every skill sphere:
+The [Using Spheres of Guile](@guile:article:using-spheres-of-guile) page covers the basic rules for using the system, including the guidelines and expectations for the system. In addition, the [Skill Rules](@guile:article:skill-rules) page includes explanations of how to use skills throughout the game, which is especially relevant for Operatives.
 
-- **Skill Talents and Utility Talents:** Your Skill Expertise tier grants two pools of talents: unrestricted **Any** skill talents and **Utility** talents restricted to options with the `[utility]` tag (exploration, social interaction, and out-of-combat problem solving).
-- **Associated Skills:** Gaining a base skill sphere grants 5 free ranks in its associated skill, plus 5 additional ranks per extra talent spent in that sphere (capped at your Hit Dice).
-- **Operative Ability Modifier:** When you first gain access to a skill talent, choose Intelligence, Wisdom, or Charisma as your operative ability modifier. It sets your skill sphere save DCs (`10 + 1/2 your ranks in the sphere's associated skill + your operative ability modifier`).
-- **Skill Leverage and Tension:** Many spheres grant skill leverage (bonus dice or re-rolls on key checks) or interact with tactical positioning and social encounters.
+Finally, game masters should read the Running Guile Games page, which covers the general principles for creating characters in this system.
 
-## Step Two: Pick a Class and Skill Expertise Tier
+## Step Two: Pick a Class and Theme
 
-Any Pathfinder character can dip into Spheres of Guile through a [Trade Tradition](/guile/articles/trade-traditions/), the Extra Skill Talent feat, or trading standard feat slots for Skill Expertise progression.
+Before you start making a character, it's important to have an idea of what kind of class you want to make.
 
-If you want a dedicated operative class, *Spheres of Guile* organizes classes by Skill Expertise tier (determining how rapidly you gain **Any** and **Utility** skill talents):
+Operatives excel in the social and exploration aspects of games, but are not as good in combat as Spherecasters or Practitioners. They can certainly contribute in their own ways, but Operatives are fundamentally better at using their wits and planning ways to overcome situations instead of walking up and slicing something in half. You may wish to review the [Character Roles](@champions:article:character-roles) page, which covers some of the concepts for character creation.
 
-| Tier | Progression | Core Class Roles |
-|---|---|---|
-| **Virtuoso** | Full Any + high Utility progression | Dedicated skill specialists (such as the Envoy and Professional) who rely on skill spheres as their primary toolkit in and out of combat. |
-| **Journeyman** | Mid Any + mid Utility progression | Versatile hybrid operatives (such as the [Courser](/guile/classes/courser/)) who blend strong martial or adventuring chassis features with broad skill sphere utility. |
-| **Trained** | Low Any + steady Utility progression | Characters who trade feats (`1, 5, 9, 13, 17`) or take archetypes to weave focused skill sphere tricks into another class chassis. |
+It's always best to have some kind of theme or concept in mind before you start building your character. You can talk to your GM about what kinds of characters might be appropriate for the game, or look to other sources of media for inspiration. For example, if you want to create a character like super spy James Bond, you're probably going to want to play an Agent. Remember, no character can excel in everything, so having a theme gives you a place to focus your early choices.
 
-## Step Three: Choose a Trade Tradition
+| Class | Description |
+| --- | --- |
+| [Agent](@guile:class:agent) | Agents are saboteurs and spies, specializing in active work as they insert themselves into different situations. They are well-balanced overall, with decent skill in combat and equal access to regular and utility talents. |
+| [Courser](@guile:class:courser) | Coursers are scouts and survivalists, most at home off the path instead of on it. They are good at harrying and disabling their foes, and making it easier for allies to traverse the land. |
+| [Envoy](@guile:class:envoy) | Envoys are diplomats, although how they choose to interact with others defines their abilities. They are highly capable in different skills, but always at their best when they're dealing with someone who can understand them, and prefer words as their weapons of choice. |
+| [Mastermind](@guile:class:mastermind) | Masterminds are plotters, using wealth and their ingenious plans to have the right solution for any problem. Player creativity plays a role in how well this class works out, but the better you get at applying your abilities, the stronger a Mastermind will become. |
+| [Professional](@guile:class:professional) | Professionals are the most capable at using skills. Like the Incanter and the Conscript, Professionals are a build-it-yourself design, offering the most flexibility in learning to do anything. This is the best class to play if you want full control over your character's abilities and theme. |
 
-At 1st level, a character can exchange four class skills (and any qualifying trade rank from their class) for a [Trade Tradition](/guile/articles/trade-traditions/). A trade tradition defines your character's background training and typically grants:
+## Step Three: Decide Which Spheres to Use
 
-- **Skill Sphere Access:** Starting base spheres and talents matching your background (such as an Aerialist, Artist, Buccaneer, or Scholar).
-- **Trade Rank:** **Adroit** (higher skill-point classes, 5 + Int modifier or more) or **Competent** (4 + Int modifier or fewer), which scales how many starting talents and equipment proficiencies the tradition provides.
-- **Custom Traditions:** With GM approval, you can build a custom trade tradition using the guidelines on the [Trade Traditions](/guile/articles/trade-traditions/) page.
+Spheres of Guile features fifteen Spheres that focus on different ways to apply your skills and abilities. Most characters will find it hard to specialize in too many spheres, though you can usually use retraining if you're too unhappy with your build.
 
-## Step Four: Decide Which Skill Spheres to Use
+**Spheres Introductions**
 
-Each of the 15 skill spheres anchors around one or more skills and a clear adventuring niche:
+| Sphere | Description |
+| --- | --- |
+| [Artifice](@guile:sphere:artifice) | The Artifice sphere focuses on creating simple items capable of a range of effects. This sphere rewards planning ahead, allowing you to do things like create alchemical items, deploy durable sources of cover, or falsify the appearance of tools to sneak them into guarded areas. |
+| [Bluster](@guile:sphere:bluster) | The Bluster sphere focuses on fooling and manipulating other creatures. This sphere lets you do things like intimidate foes, trick other creatures into believing in things that didn't happen, or separate a creature from the effects of their allies. |
+| [Body Control](@guile:sphere:body-control) | The Body Control sphere makes you a master of your physical form. With this sphere, you can ignore some forms of fatigue and ability damage, augment your demeanor to make bluffing easier, or provide additional defenses against harmful environments. |
+| [Communication](@guile:sphere:communication) | The Communication sphere lets you specialize in conversing with other creatures. With it, you can do things like form a rapport to pass messages more effectively, distract a target so they don't notice other things, or improve allies' efforts to aid each other. |
+| [Faction](@guile:sphere:faction) | The Faction sphere focuses on your connections with an organization, which could be something like an adventurer's guild, knightly order, religious group, or thieves' guild. This sphere lets you obtain benefits from your organization, from hirelings who can perform jobs to obtaining objects that may be difficult to acquire otherwise. |
+| [Herbalism](@guile:sphere:herbalism) | The Herbalism sphere specializes in creating a range of protective, healing, and buffing tonics that can offer an edge when you need it most. |
+| [Infiltration](@guile:sphere:infiltration) | The Infiltration sphere focuses on damaging devices and letting you avoid notice as you move about an area. A talented user can manipulate magical and mundane traps, damage an opponent's gear to trip them up, and create diversions to distract targets. |
+| [Investigation](@guile:sphere:investigation) | The Investigation sphere makes it much easier to obtain information. With this sphere, you can do things like evaluate the difficulty of certain challenges before attempting them, assess the health and abilities of targets, or evaluate foes to make it easier to land critical hits against them. |
+| [Navigation](@guile:sphere:navigation) | The Navigation sphere makes it easy to traverse different environments, including wilderness and urban areas. This sphere can do things like make it easier for allies to avoid traps on a set path or acclimate to different environments to travel them easier. |
+| [Performance](@guile:sphere:performance) | The Performance sphere allows its users to act, dance, play instruments, or sing for a range of effects. Options include things like turning failed social checks into jokes to avoid penalties and reassuring allies to let them retry certain things. |
+| [Spellhacking](@guile:sphere:spellhacking) | The Spellhacking sphere allows you to gain control of external magics. This can include interfering with opposing casters and manipulating magical items for additional effects. |
+| [Study](@guile:sphere:study) | The Study sphere emphasizes knowledge. With it, you can do things like create plans more effectively or create theories about targets to gain advantages over them |
+| [Subterfuge](@guile:sphere:subterfuge) | The Subterfuge sphere focuses on misleading targets. Emphasizing Disguise and Sleight of Hand, this sphere lets you do things like fool groups into believing you're a member or retry attempts to palm an item from another creature. |
+| [Survivalism](@guile:sphere:survivalism) | The Survivalism sphere makes it easier to find sustenance in the wilderness, including from the corpses of creatures. It also gives you access to the Dredge ability, which you can use to reshape terrain for a variety of effects, such as making difficult terrain. |
+| [Vocation](@guile:sphere:vocation) | The Vocation sphere is a special sphere. Taking talents here allows you to acquire additional class skills as well as gain additional effects for using certain job-oriented skills. Many Operatives will get several talents from the Vocation sphere as part of their [Trade Traditions](@guile:article:trade-traditions). |
 
-| Focus | Skill Spheres |
-|---|---|
-| **Social & Influence** | [Bluster](/guile/bluster/), [Communication](/guile/communication/), [Faction](/guile/faction/), [Performance](/guile/performance/) |
-| **Stealth & Subterfuge** | [Infiltration](/guile/infiltration/), [Subterfuge](/guile/subterfuge/) |
-| **Knowledge & Arcana** | [Investigation](/guile/investigation/), [Spellhacking](/guile/spellhacking/), [Study](/guile/study/) |
-| **Exploration & Craft** | [Artifice](/guile/artifice/), [Body Control](/guile/body-control/), [Herbalism](/guile/herbalism/), [Navigation](/guile/navigation/), [Survivalism](/guile/survivalism/), [Vocation](/guile/vocation/) |
+## Step Four: Select Your Trade Tradition and Drawbacks (Optional)
 
-Because each base sphere supplies 5 ranks in its associated skill (up to your Hit Dice), pick your spheres *before* spending manual skill ranks so you do not duplicate ranks unnecessarily.
+Although [Trade Traditions](@guile:article:trade-traditions) are technically optional for many Operatives, most players will probably want to take this to help set their class skills and unique abilities.
 
-## Step Five: Optional Sphere-Specific Drawbacks
+In addition to the basic trade tradition, Operatives also have the choice to select **Drawbacks** for their Skill Spheres. Drawbacks impose a penalty (usually the loss of a sphere ability) in return for some additional benefit, offering further customization for the use of each sphere. Drawbacks are not necessarily permanent and the negative parts can typically be removed by spending a talent later.
 
-Unlike Spheres of Power and Spheres of Might, Spheres of Guile drawbacks are tied directly to individual spheres rather than traditions. When you first gain a skill sphere, you may select one of its sphere-specific drawbacks (listed on each sphere's page) to gain a bonus talent, swap its associated skill (`[alternate start]`), or purchase the base sphere using a `[utility]` talent slot (`[utility start]`).
+## Step Five: Fill Out Your Character Sheet
 
-## Step Six: Fill Out Your Character Sheet
+Now that you've selected your options, it's time to actually fill out your sheet and build your character as you normally would. Do it in this order:
 
-Complete your operative in this order so free ranks and proficiencies carry forward cleanly:
+- Race
+- Ability Scores
+- Feats
+- Talents
+- Skill Points
+- Values (Saving Throws, Attack Modifiers, etc.)
 
-1. **Race and Ability Scores** (decide your Operative Ability Modifier: Int, Wis, or Cha).
-2. **Class and Trade Tradition** (apply your Trade Rank and starting skill sphere talents).
-3. **Skill Spheres and Talents** (separate your **Any** and **Utility** talent pools, and note any sphere-specific drawbacks).
-4. **Skill Ranks** (apply free ranks from each sphere's associated skill first, then spend remaining class skill ranks).
-5. **Feats and Equipment** (including any operative feats or specialized gear).
-6. **Derived Values** (Sphere DCs, ranges, saving throws, and attack bonuses).
+Many Skill spheres can affect your class skills and the number of points you have to put into skills, so make sure you select your talents before picking your skills to ensure you're not overlooking anything.
+
+## Don't Forget Your Equipment
+
+The Pathfinder Roleplaying Game has a range of equipment and items suitable for Operative characters, including mundane tools that can boost your skill rolls. Operatives who rely on skill checks will do well to look into getting items like this. Some spheres also benefit if you have relevant tools or equipment on-hand. For example, the Herbalism sphere has some options that rely on having a healer's kit.

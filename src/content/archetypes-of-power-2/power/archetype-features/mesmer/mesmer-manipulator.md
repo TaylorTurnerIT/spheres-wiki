@@ -1,0 +1,13 @@
+---
+id: mesmer-manipulator
+name: Manipulator
+archetypeId: mesmer
+level: 1
+replaces:
+  - pf1e-danger-sense
+tags: []
+---
+
+At 1st level, the mesmer treats her class level as her caster level when determining the spell save DC for the Dark, Illusion, and Mind spheres.
+
+This replaces danger sense.

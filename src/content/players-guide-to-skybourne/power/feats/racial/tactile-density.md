@@ -1,9 +1,10 @@
 ---
-id: "tactile-density"
-name: "Tactile Density"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: tactile-density
+name: Tactile Density
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 Like a spirit of the wind, you deftly cut through the air with unmatched grace.

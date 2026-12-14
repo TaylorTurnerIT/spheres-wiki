@@ -1,8 +1,7 @@
 ---
-id: "inventioneer"
-name: "Inventioneer"
-className: "armorist"
-edition: "original"
+id: inventioneer
+name: Inventioneer
+className: armorist
 tags: []
 ---
 

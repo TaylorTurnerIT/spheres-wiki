@@ -1,0 +1,23 @@
+---
+id: master-at-arms-drills
+name: Drills
+archetypeId: master-at-arms
+level: 1
+replaces:
+  - blacksmith-maintenance
+tags:
+  - extraordinary
+---
+
+Starting at 1st level, the master-at-arms learns to perform and instruct his allies through training drills. Whenever the party has at least 8 consecutive hours of rest time (or the equivalent of 8 hour's rest, such as 2 hour's rest with a ring of sustenance or similar ability), the master-at-arms can set aside a small period of time to perform these drills without interfering with his normal rest to give him and a number of allies equal to 1 + his practitioner modifier (minimum 1) one of the following benefits for 24 hours, or until their next 8 hour or longer rest, whichever comes first. The master-at-arms may select a different drill for each ally to be affected.
+
+- **Conditioning:** The master-at-arms runs his students through grueling physical tasks, enhancing their athletic prowess. Each ally trained with this drill selects a single combat maneuver. The creatures gain a +1 bonus on combat maneuver checks with that maneuver, and to their combat maneuver defense when defending against that maneuver. In addition, the creature receives a +1 bonus on all Strength and Dexterity-based skill checks. These bonuses increase by +1 for every 4 class levels the master-at-arms possesses.
+- **Endurance:** To prepare for long marches, the master-at-arms instructs his students in the art of proper weight distribution and marching technique. Each ally trained with this drill increases their maximum Hit Points by an amount equal to the master-at-arms's class level. In addition, each ally trained with this drill gains a bonus equal to 1/2 the master-at-arms's class level on all Constitution checks and Fortitude saving throws made against environmental hazards (such as nonlethal damage from hot or cold environments). The affected creatures also gain DR/- equal to 1/2 the master-at-arms's class level against nonlethal damage. This DR stacks with other damage reduction the creature may possess.
+- **Perseverance:** The master-at-arms pushes his students to their absolute limit, and shows them how to go beyond them. Each ally trained with this drill may, once per day as a free action, reduce the exhausted or nauseated conditions to fatigued or sickened respectively. Alternatively, the trained ally may cure the fatigued or sickened condition by using this ability.This free action may be used even when a creature is normally unable to take free actions, such as when nauseated. A drilled ally may benefit from this drill 1 additional time per day for every 5 class levels the master-at-arms possesses.
+- **Positioning:** The master-at-arms demonstrates the value of always moving, instructing others in proper footwork and movement techniques. Each ally trained with this drill gains a +2 bonus on Acrobatics checks made to tumble and a +5 bonus to their base speed. These benefits increase by +2 and + 5 ft. for every 4 class levels the master-at-arms possesses.
+- **Precision:** By teaching techniques in a controlled environment, the master-at-arms can train a practitioner to compensate for some of the innate riskiness of a technique. Each ally trained with this drill reduces any self inflicted attack roll penalties (such as from the combat expertise feat or the barrage sphere base ability) on the first attack roll they make in a round by 1 + 1 per 3 class levels the master-at-arms possesses.
+- **Reaction:** Through sparring and shadowboxing, the master-at-arms shows his students how to think quicker on their feet. Each ally trained with this drill gains a +2 bonus on initiative checks and may make 1 additional attack of opportunity each round. These benefits increase by +2 and 1 additional attack of opportunity respectively for every 5 class levels the master-at-arms possesses.
+- **Repetition:** Through the repeated reinforcement of a technique, the master-at-arms brings out the best in his students. Each ally trained with this drill selects one combat sphere they possess, treating their base attack bonus as 1 higher for the purposes of its effects, but not for attacks made with talents from that sphere. At 5th level and every 5 levels afterwards, the chosen sphere's base attack bonus is treated as an additional 1 higher, although the sphere's effective base attack bonus cannot be higher than the creature's character level.
+- **Sidestepping:** The master-at-arms knows that footwork is the foundation of any martial art and instructs his students mercilessly in this fact. The affected creatures gain a +1 dodge bonus to AC +1 per 5 class levels the master-at-arms possesses.
+
+This replaces maintenance

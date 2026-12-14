@@ -1,9 +1,10 @@
 ---
-id: "vined-limbs"
-name: "Vined Limbs"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: vined-limbs
+name: Vined Limbs
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 Your control over the woven vines extending from your body is extreme, and when wrapped around your arm can be quite dangerous.

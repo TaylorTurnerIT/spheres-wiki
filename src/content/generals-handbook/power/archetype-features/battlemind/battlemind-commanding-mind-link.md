@@ -1,11 +1,10 @@
 ---
-id: "battlemind-commanding-mind-link"
-name: "Commanding Mind Link"
-archetypeId: "battlemind"
-edition: "original"
+id: battlemind-commanding-mind-link
+name: Commanding Mind Link
+archetypeId: battlemind
 level: 2
 replaces:
-  - "symbiat-esp-ex"
+  - symbiat-esp-ex
 tags: []
 ---
 

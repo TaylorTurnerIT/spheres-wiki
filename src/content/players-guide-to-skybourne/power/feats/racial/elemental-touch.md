@@ -1,9 +1,10 @@
 ---
-id: "elemental-touch"
-name: "Elemental Touch"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: elemental-touch
+name: Elemental Touch
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 The elemental energies within you can escape through your attacks, helping express your fury.

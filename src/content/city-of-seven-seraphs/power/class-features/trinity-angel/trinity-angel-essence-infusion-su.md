@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-essence-infusion-su"
-name: "Essence Infusion (Su)"
+id: trinity-angel-essence-infusion-su
+name: Essence Infusion (Su)
+className: trinity-angel
 level: 5
 tags: []
 ---

@@ -1,9 +1,10 @@
 ---
-id: "greater-created"
-name: "Greater Created"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: greater-created
+name: Greater Created
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Your creators invested greatly into your creation.

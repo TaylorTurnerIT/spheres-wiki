@@ -1,9 +1,10 @@
 ---
-id: "linguistic-mastery"
-name: "Linguistic Mastery"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: linguistic-mastery
+name: Linguistic Mastery
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Some believe that to know your potential foe is to have won before the battle begins.

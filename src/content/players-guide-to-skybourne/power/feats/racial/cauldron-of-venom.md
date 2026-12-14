@@ -1,9 +1,10 @@
 ---
-id: "cauldron-of-venom"
-name: "Cauldron of Venom"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: cauldron-of-venom
+name: Cauldron of Venom
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 You've carefully developed your poison for greater versatility.

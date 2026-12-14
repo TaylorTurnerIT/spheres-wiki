@@ -1,9 +1,10 @@
 ---
-id: "planar-strike"
-name: "Planar Strike"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: planar-strike
+name: Planar Strike
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 You can swing your blade with so murderous an intent that it cleaves between dimensions.

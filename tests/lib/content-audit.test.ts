@@ -353,9 +353,12 @@ function recordAuditedBody(
 
   const system = file.inferred.system ?? "shared";
   if (file.inferred.type === "article") {
-    // Community example-build character sheets intentionally reprint
-    // Special Abilities text verbatim for statblock reference.
-    if (classifyArticleTopic(file.inferred.id ?? "") === "example-builds")
+    // Community example-build character sheets and casting-packages reference
+    // intentionally reprint Special Abilities / talent text verbatim for statblock reference.
+    if (
+      classifyArticleTopic(file.inferred.id ?? "") === "example-builds" ||
+      file.inferred.id === "casting-packages"
+    )
       return;
     const list = articlesBySystem.get(system) ?? [];
     list.push(body);

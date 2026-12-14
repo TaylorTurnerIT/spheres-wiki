@@ -1,10 +1,10 @@
 # Original Wikidot Self-Conflicts Report
 
-This report lists all **1232** rule-altering `mismatch` self-conflicts across **338** page pairs in `docs/entry-validation-proof.jsonl`.
+This report lists all **1230** rule-altering `mismatch` self-conflicts across **336** page pairs in `docs/entry-validation-proof.jsonl`.
 
 In each entry below, the mismatching Wikidot archive page (`page`) conflicts with another Wikidot archive page (`exactOnPage`) whose text matches our validated repository Markdown (`exact` or `equivalent`). Page pairs are sorted by conflict count descending.
 
-> **Note on `minor-drift`:** An additional **607** `minor-drift` entries across **222** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
+> **Note on `minor-drift`:** An additional **608** `minor-drift` entries across **223** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
 
 ## Page Pair Summary
 
@@ -22,7 +22,7 @@ In each entry below, the mismatching Wikidot archive page (`page`) conflicts wit
 | 10 | [`war`](#war-vs-old-war-17) | `old-war` | 17 | 9 | 6 | `call-to-arms`, `combat-inertia`, `redeployment`, … |
 | 11 | [`alteration`](#alteration-vs-old-alteration-16) | `old-alteration` | 16 | 14 | 10 | `bully`, `extreme-adaptation`, `lingering-transformation`, … |
 | 12 | [`light`](#light-vs-old-light-15) | `old-light` | 15 | 11 | 10 | `telescope`, `bend-radiance`, `dual-light`, … |
-| 13 | [`combat-feats`](#combat-feats-vs-old-combat-feats-13) | `old-combat-feats` | 13 | 5 | 1 | `counterspelling-strike`, `devourer`, `militant-animation`, … |
+| 13 | [`combat-feats`](#combat-feats-vs-old-combat-feats-14) | `old-combat-feats` | 14 | 5 | 1 | `calculated-shot`, `counterspelling-strike`, `devourer`, … |
 | 14 | [`destruction`](#destruction-vs-old-sphere-focused-feats-12) | `old-sphere-focused-feats` | 12 | 3 | 3 | `deadly-targeting`, `energy-snake`, `fan-the-flame`, … |
 | 15 | [`telekinesis`](#telekinesis-vs-old-telekinesis-12) | `old-telekinesis` | 12 | 6 | 8 | `acceleration`, `dampening-field`, `floating-shield`, … |
 | 16 | [`weather`](#weather-vs-old-weather-12) | `old-weather` | 12 | 6 | 1 | `head-in-the-clouds`, `barometric-mantle`, `clear-skies`, … |
@@ -179,175 +179,173 @@ In each entry below, the mismatching Wikidot archive page (`page`) conflicts wit
 | 167 | [`old-drawback-feats`](#old-drawback-feats-vs-drawback-feats-2) | `drawback-feats` | 2 | 2 | 0 | `terrain-defiler`, `terrain-defiler` |
 | 168 | [`old-elementalist`](#old-elementalist-vs-elementalist-2) | `elementalist` | 2 | 2 | 0 | `elementalist-fcb-gnome`, `elementalist-fcb-human` |
 | 169 | [`old-magical-items`](#old-magical-items-vs-old-implements-2) | `old-implements` | 2 | 1 | 1 | `magic-talent`, `second-sphere` |
-| 170 | [`old-spell-engines`](#old-spell-engines-vs-wands-2) | `wands` | 2 | 2 | 0 | `horn-of-the-fallen-bastion`, `talisman-of-the-ancestors-will` |
-| 171 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-death-2) | `death` | 2 | 1 | 0 | `channeled-detonation`, `versatile-feeding` |
-| 172 | [`old-weather`](#old-weather-vs-old-casting-traditions-2) | `old-casting-traditions` | 2 | 2 | 2 | `focused-weather`, `wild-magic` |
-| 173 | [`protection`](#protection-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 0 | 0 | `benevolence`, `blurred-boundary` |
-| 174 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
-| 175 | [`shield-of-the-gods`](#shield-of-the-gods-vs-old-shield-of-the-gods-2) | `old-shield-of-the-gods` | 2 | 0 | 0 | `shield-of-the-gods`, `covenant-with-the-gods` |
-| 176 | [`skulk`](#skulk-vs-old-skulk-2) | `old-skulk` | 2 | 0 | 0 | `master-nyctomancer`, `consummate-forger-su` |
-| 177 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
-| 178 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
-| 179 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
-| 180 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
-| 181 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
-| 182 | [`symbiat`](#symbiat-vs-old-general-feats-2) | `old-general-feats` | 2 | 2 | 2 | `lingering-link`, `perceptive-psionics` |
-| 183 | [`telekinesis`](#telekinesis-vs-casting-traditions-2) | `casting-traditions` | 2 | 1 | 2 | `flight`, `orbit` |
-| 184 | [`thaumaturge`](#thaumaturge-vs-old-sphere-focused-feats-2) | `old-sphere-focused-feats` | 2 | 1 | 0 | `master-of-faerie`, `totem-of-the-deepest-curse` |
-| 185 | [`time`](#time-vs-advanced-talents-2) | `advanced-talents` | 2 | 2 | 1 | `reclamation`, `past-sight` |
-| 186 | [`tinker-talents`](#tinker-talents-vs-tinker-legendary-talents-2) | `tinker-legendary-talents` | 2 | 2 | 1 | `magic-set`, `radiation-set` |
-| 187 | [`wands`](#wands-vs-old-spell-engines-2) | `old-spell-engines` | 2 | 2 | 0 | `horn-of-the-fallen-bastion`, `talisman-of-the-ancestors-will` |
-| 188 | [`war`](#war-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 1 | 0 | `sanctified-vigilance`, `warlord-of-the-damned` |
-| 189 | [`admixture-feats`](#admixture-feats-vs-destruction-1) | `destruction` | 1 | 0 | 0 | `generative-admixture` |
-| 190 | [`advanced-talents`](#advanced-talents-vs-blood-1) | `blood` | 1 | 0 | 0 | `puppet-master` |
-| 191 | [`alteration`](#alteration-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
-| 192 | [`alteration`](#alteration-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `transformation` |
-| 193 | [`bloodscarred`](#bloodscarred-vs-old-bloodscarred-1) | `old-bloodscarred` | 1 | 0 | 0 | `charismatic` |
-| 194 | [`casting-traditions`](#casting-traditions-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `incompatible-energies` |
-| 195 | [`casting-traditions-2`](#casting-traditions-2-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 0 | `qlippoth-psionics` |
-| 196 | [`champion-feats`](#champion-feats-vs-warp-1) | `warp` | 1 | 0 | 1 | `dimensional-athlete` |
-| 197 | [`chance-feats`](#chance-feats-vs-old-chance-feats-1) | `old-chance-feats` | 1 | 1 | 1 | `weighted-dice` |
-| 198 | [`channeling-feats`](#channeling-feats-vs-death-1) | `death` | 1 | 1 | 0 | `channeled-detonation` |
-| 199 | [`channeling-feats`](#channeling-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 0 | `channeled-detonation` |
-| 200 | [`combat-feats`](#combat-feats-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
-| 201 | [`combat-feats`](#combat-feats-vs-illusion-1) | `illusion` | 1 | 0 | 1 | `weird-assault` |
-| 202 | [`combat-feats`](#combat-feats-vs-mageknight-1) | `mageknight` | 1 | 0 | 0 | `reach-blade` |
-| 203 | [`companion-feats`](#companion-feats-vs-alteration-1) | `alteration` | 1 | 1 | 0 | `web-mastery` |
-| 204 | [`conjuration`](#conjuration-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `invisible-friend` |
-| 205 | [`conjuration`](#conjuration-vs-hedgewitch-1) | `hedgewitch` | 1 | 1 | 1 | `hedgewitch-familiar` |
-| 206 | [`conjuration`](#conjuration-vs-old-companion-feats-1) | `old-companion-feats` | 1 | 1 | 0 | `hungry` |
-| 207 | [`conjuration`](#conjuration-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `mind-over-manners` |
-| 208 | [`counterspell-feats`](#counterspell-feats-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 0 | `counterspelling-strike` |
-| 209 | [`death`](#death-vs-old-advanced-talents-1) | `old-advanced-talents` | 1 | 1 | 1 | `corpse-forge` |
-| 210 | [`death`](#death-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 0 | `rage-of-the-grave` |
-| 211 | [`death`](#death-vs-old-necrosis-feats-1) | `old-necrosis-feats` | 1 | 1 | 0 | `deadened-flesh` |
-| 212 | [`death`](#death-vs-old-teamwork-feats-1) | `old-teamwork-feats` | 1 | 0 | 0 | `cooperative-reanimate` |
-| 213 | [`destruction`](#destruction-vs-old-general-feats-1) | `old-general-feats` | 1 | 1 | 0 | `channel-destruction` |
-| 214 | [`devoted-disciple`](#devoted-disciple-vs-old-devoted-disciple-1) | `old-devoted-disciple` | 1 | 0 | 0 | `devoted-disciple` |
-| 215 | [`divination`](#divination-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `aura-engineering` |
-| 216 | [`divination`](#divination-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 1 | `tabulated-mind` |
-| 217 | [`drawback-feats`](#drawback-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `wild-casting` |
-| 218 | [`dual-sphere-feats`](#dual-sphere-feats-vs-fate-1) | `fate` | 1 | 1 | 0 | `sanctified-vigilance` |
-| 219 | [`dual-sphere-feats`](#dual-sphere-feats-vs-life-1) | `life` | 1 | 0 | 0 | `vampiric-disruption` |
-| 220 | [`dual-sphere-feats`](#dual-sphere-feats-vs-light-1) | `light` | 1 | 1 | 0 | `beam-propulsion` |
-| 221 | [`dual-sphere-feats`](#dual-sphere-feats-vs-nature-2-1) | `nature-2` | 1 | 0 | 0 | `luminous-flame` |
-| 222 | [`egregore`](#egregore-vs-old-egregore-1) | `old-egregore` | 1 | 1 | 0 | `splintering-strike-su` |
-| 223 | [`elementalist`](#elementalist-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `rebuff-superior` |
-| 224 | [`enhancement`](#enhancement-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 0 | 0 | `militant-animation` |
-| 225 | [`enhancement`](#enhancement-vs-old-counterspell-feats-1) | `old-counterspell-feats` | 1 | 0 | 1 | `magicians-trade` |
-| 226 | [`equipment`](#equipment-vs-old-equipment-1) | `old-equipment` | 1 | 1 | 0 | `skyrider` |
-| 227 | [`equipment`](#equipment-vs-old-weather-1) | `old-weather` | 1 | 1 | 1 | `lightning-rod` |
-| 228 | [`equipment`](#equipment-vs-weather-1) | `weather` | 1 | 1 | 1 | `lightning-rod` |
-| 229 | [`fate`](#fate-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `heroic-companion` |
-| 230 | [`fate`](#fate-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 1 | 0 | `sanctified-vigilance` |
-| 231 | [`fate`](#fate-vs-old-advanced-talents-1) | `old-advanced-talents` | 1 | 1 | 0 | `falsehood` |
-| 232 | [`fey-adept`](#fey-adept-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
-| 233 | [`general-feats`](#general-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 1 | 0 | `inspired-learning-improved` |
-| 234 | [`gizmo-feats`](#gizmo-feats-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `harmonic-counter` |
-| 235 | [`herculean-scion`](#herculean-scion-vs-old-herculean-scion-1) | `old-herculean-scion` | 1 | 0 | 0 | `divine-heritage` |
-| 236 | [`illusion`](#illusion-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 1 | `weird-assault` |
-| 237 | [`illusion`](#illusion-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
-| 238 | [`incanter`](#incanter-vs-old-incanter-1) | `old-incanter` | 1 | 1 | 1 | `incanter-protection-sub-specialization-lattice-weaver` |
-| 239 | [`life`](#life-vs-advanced-talents-1) | `advanced-talents` | 1 | 0 | 0 | `hypervitalize` |
-| 240 | [`life`](#life-vs-old-general-feats-1) | `old-general-feats` | 1 | 0 | 1 | `channel-life` |
-| 241 | [`life`](#life-vs-old-technomancy-1) | `old-technomancy` | 1 | 0 | 1 | `artificers-healing` |
-| 242 | [`light`](#light-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `beam-propulsion` |
-| 243 | [`light`](#light-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 0 | 0 | `sunlight-strike` |
-| 244 | [`magical-items`](#magical-items-vs-casting-traditions-1) | `casting-traditions` | 1 | 1 | 1 | `area-bound` |
-| 245 | [`magical-items`](#magical-items-vs-collective-1) | `collective` | 1 | 1 | 1 | `collective` |
-| 246 | [`magical-items`](#magical-items-vs-item-creation-feats-1) | `item-creation-feats` | 1 | 1 | 0 | `capture-spell` |
-| 247 | [`marvelous-items-2`](#marvelous-items-2-vs-compounds-1) | `compounds` | 1 | 1 | 1 | `seed-of-life` |
-| 248 | [`mastering-gizmos`](#mastering-gizmos-vs-tech-1) | `tech` | 1 | 1 | 1 | `artificial-intelligence` |
-| 249 | [`mind`](#mind-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 1 | 0 | `implausible-deniability` |
-| 250 | [`mind`](#mind-vs-old-technomancy-1) | `old-technomancy` | 1 | 0 | 0 | `program-puppeteer` |
-| 251 | [`nature-2`](#nature-2-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `sylvan-necromancy` |
-| 252 | [`nature-2`](#nature-2-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `mage-of-spore-and-fungus` |
-| 253 | [`old-advanced-talents`](#old-advanced-talents-vs-death-1) | `death` | 1 | 1 | 1 | `corpse-forge` |
-| 254 | [`old-advanced-talents`](#old-advanced-talents-vs-light-1) | `light` | 1 | 0 | 0 | `daylight` |
-| 255 | [`old-alteration`](#old-alteration-vs-alteration-1) | `alteration` | 1 | 1 | 1 | `elemental-transformation` |
-| 256 | [`old-alteration`](#old-alteration-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 257 | [`old-armor`](#old-armor-vs-armor-1) | `armor` | 1 | 1 | 0 | `chaos-buffer` |
-| 258 | [`old-blood`](#old-blood-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 259 | [`old-casting-traditions`](#old-casting-traditions-vs-casting-traditions-1) | `casting-traditions` | 1 | 0 | 0 | `inward-focus` |
-| 260 | [`old-casting-traditions`](#old-casting-traditions-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `incompatible-energies` |
-| 261 | [`old-conjuration`](#old-conjuration-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 262 | [`old-counterspell-feats`](#old-counterspell-feats-vs-old-proxy-feats-1) | `old-proxy-feats` | 1 | 0 | 0 | `proxy-counterspell` |
-| 263 | [`old-creation`](#old-creation-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 264 | [`old-dark`](#old-dark-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 265 | [`old-death`](#old-death-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 266 | [`old-destruction`](#old-destruction-vs-destruction-1) | `destruction` | 1 | 1 | 1 | `energy-satellite` |
-| 267 | [`old-destruction`](#old-destruction-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 268 | [`old-dual-sphere-feats`](#old-dual-sphere-feats-vs-destruction-1) | `destruction` | 1 | 1 | 1 | `illusionary-blast` |
-| 269 | [`old-dual-sphere-feats`](#old-dual-sphere-feats-vs-enhancement-1) | `enhancement` | 1 | 0 | 1 | `natures-enhancement` |
-| 270 | [`old-enhancement`](#old-enhancement-vs-enhancement-1) | `enhancement` | 1 | 1 | 1 | `hardenweaken` |
-| 271 | [`old-enhancement`](#old-enhancement-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 272 | [`old-equipment`](#old-equipment-vs-equipment-sphere-1) | `equipment-sphere` | 1 | 0 | 0 | `equipment` |
-| 273 | [`old-equipment`](#old-equipment-vs-old-weather-1) | `old-weather` | 1 | 1 | 1 | `lightning-rod` |
-| 274 | [`old-fallen-fey`](#old-fallen-fey-vs-fallen-fey-1) | `fallen-fey` | 1 | 1 | 0 | `nature-connection` |
-| 275 | [`old-fallen-fey`](#old-fallen-fey-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 276 | [`old-fate`](#old-fate-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `heroic-companion` |
-| 277 | [`old-fate`](#old-fate-vs-fate-1) | `fate` | 1 | 1 | 0 | `heroism` |
-| 278 | [`old-fate`](#old-fate-vs-old-advanced-talents-1) | `old-advanced-talents` | 1 | 1 | 1 | `death` |
-| 279 | [`old-fate`](#old-fate-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 280 | [`old-fey-adept`](#old-fey-adept-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
-| 281 | [`old-general-feats`](#old-general-feats-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `harmonic-resilience-revised` |
-| 282 | [`old-illusion`](#old-illusion-vs-illusion-1) | `illusion` | 1 | 1 | 1 | `suppression` |
-| 283 | [`old-illusion`](#old-illusion-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 284 | [`old-item-creation-feats`](#old-item-creation-feats-vs-old-magical-items-1) | `old-magical-items` | 1 | 1 | 0 | `forge-charm` |
-| 285 | [`old-life`](#old-life-vs-life-1) | `life` | 1 | 1 | 0 | `greater-restore` |
-| 286 | [`old-life`](#old-life-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 287 | [`old-light`](#old-light-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 288 | [`old-mageknight`](#old-mageknight-vs-mageknight-1) | `mageknight` | 1 | 0 | 0 | `mageknight-champion-cs` |
-| 289 | [`old-magical-items`](#old-magical-items-vs-item-creation-feats-1) | `item-creation-feats` | 1 | 1 | 1 | `eldritch-craft` |
-| 290 | [`old-marshal-controller`](#old-marshal-controller-vs-marshal-controller-1) | `marshal-controller` | 1 | 0 | 0 | `blended-training-ex` |
-| 291 | [`old-marvelous-items`](#old-marvelous-items-vs-marvelous-items-1) | `marvelous-items` | 1 | 1 | 0 | `matrix-of-order` |
-| 292 | [`old-mind`](#old-mind-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 293 | [`old-nature`](#old-nature-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 294 | [`old-protection`](#old-protection-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 295 | [`old-sphere-bestiary`](#old-sphere-bestiary-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 1 | `tornado-companion` |
-| 296 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-blood-1) | `blood` | 1 | 1 | 0 | `reservoir` |
-| 297 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-combat-feats-1) | `combat-feats` | 1 | 0 | 0 | `martial-totem` |
-| 298 | [`old-spirit-blade`](#old-spirit-blade-vs-spirit-blade-1) | `spirit-blade` | 1 | 0 | 0 | `coordinate-opening` |
-| 299 | [`old-technomancy`](#old-technomancy-vs-casting-traditions-1) | `casting-traditions` | 1 | 1 | 1 | `incompatible-energies` |
-| 300 | [`old-technomancy`](#old-technomancy-vs-casting-traditions-2-1) | `casting-traditions-2` | 1 | 0 | 0 | `qlippoth-psionics` |
-| 301 | [`old-technomancy`](#old-technomancy-vs-equipment-sphere-1) | `equipment-sphere` | 1 | 0 | 0 | `heavy-weapon-training` |
-| 302 | [`old-technomancy`](#old-technomancy-vs-life-1) | `life` | 1 | 0 | 1 | `artificers-healing` |
-| 303 | [`old-technomancy`](#old-technomancy-vs-mind-1) | `mind` | 1 | 0 | 0 | `program-puppeteer` |
-| 304 | [`old-telekinesis`](#old-telekinesis-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 305 | [`old-telekinesis`](#old-telekinesis-vs-telekinesis-1) | `telekinesis` | 1 | 1 | 1 | `gravity-wardwell` |
-| 306 | [`old-time`](#old-time-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 307 | [`old-war`](#old-war-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 308 | [`old-war`](#old-war-vs-war-1) | `war` | 1 | 0 | 1 | `hallowedunhallowed-totem` |
-| 309 | [`old-warp`](#old-warp-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
-| 310 | [`old-weapons`](#old-weapons-vs-weapons-1) | `weapons` | 1 | 0 | 0 | `wild-critical` |
-| 311 | [`ordained-hunter`](#ordained-hunter-vs-old-ordained-hunter-1) | `old-ordained-hunter` | 1 | 1 | 0 | `ordained-hunter` |
-| 312 | [`protection`](#protection-vs-advanced-talents-1) | `advanced-talents` | 1 | 0 | 0 | `complex-glyph` |
-| 313 | [`proxy-feats`](#proxy-feats-vs-old-proxy-feats-1) | `old-proxy-feats` | 1 | 0 | 0 | `link-fate` |
-| 314 | [`racial-feats`](#racial-feats-vs-old-racial-feats-1) | `old-racial-feats` | 1 | 0 | 0 | `vegetalker` |
-| 315 | [`sidhe-invoker`](#sidhe-invoker-vs-old-sidhe-invoker-1) | `old-sidhe-invoker` | 1 | 0 | 0 | `fae-power-su` |
-| 316 | [`soul-weaver`](#soul-weaver-vs-channeling-feats-1) | `channeling-feats` | 1 | 0 | 1 | `channel-life` |
-| 317 | [`sphere-arcanist`](#sphere-arcanist-vs-old-sphere-arcanist-1) | `old-sphere-arcanist` | 1 | 0 | 0 | `sphere-arcanist` |
-| 318 | [`sphere-focused-feats`](#sphere-focused-feats-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `mind-over-manners` |
-| 319 | [`sphere-focused-feats`](#sphere-focused-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 0 | 0 | `wild-casting` |
-| 320 | [`sphere-focused-feats`](#sphere-focused-feats-vs-illusion-1) | `illusion` | 1 | 1 | 0 | `tactile-illusion` |
-| 321 | [`sphere-focused-feats`](#sphere-focused-feats-vs-mind-1) | `mind` | 1 | 0 | 0 | `backdoor-control` |
-| 322 | [`sphere-focused-feats`](#sphere-focused-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 1 | `emerge-from-the-darkness` |
-| 323 | [`sphere-focused-feats`](#sphere-focused-feats-vs-telekinesis-1) | `telekinesis` | 1 | 0 | 0 | `skillful-force` |
-| 324 | [`squadron-feats`](#squadron-feats-vs-war-1) | `war` | 1 | 0 | 1 | `squad-triangulation` |
-| 325 | [`surreal-feats`](#surreal-feats-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
-| 326 | [`symbiat`](#symbiat-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 0 | `psionic-vitality` |
-| 327 | [`teamwork-feats`](#teamwork-feats-vs-dark-1) | `dark` | 1 | 1 | 0 | `twilight-adept` |
-| 328 | [`teamwork-feats`](#teamwork-feats-vs-death-1) | `death` | 1 | 0 | 1 | `cooperative-reanimate` |
-| 329 | [`teamwork-feats`](#teamwork-feats-vs-weather-1) | `weather` | 1 | 1 | 0 | `cumulative-nimbus` |
-| 330 | [`technomancy`](#technomancy-vs-casting-traditions-2-1) | `casting-traditions-2` | 1 | 0 | 0 | `qlippoth-psionics` |
-| 331 | [`technomancy`](#technomancy-vs-equipment-sphere-1) | `equipment-sphere` | 1 | 0 | 0 | `heavy-weapon-training` |
-| 332 | [`technomancy`](#technomancy-vs-gizmo-feats-1) | `gizmo-feats` | 1 | 0 | 0 | `hard-wired-sprite` |
-| 333 | [`war`](#war-vs-advanced-talents-1) | `advanced-talents` | 1 | 0 | 0 | `carry-the-flag` |
-| 334 | [`warp`](#warp-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 1 | 0 | `superpositioned` |
-| 335 | [`weather`](#weather-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `animate-tornado` |
-| 336 | [`weather`](#weather-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `focused-weather` |
-| 337 | [`weather`](#weather-vs-old-teamwork-feats-1) | `old-teamwork-feats` | 1 | 1 | 0 | `cumulative-nimbus` |
-| 338 | [`wraith`](#wraith-vs-extra-feats-1) | `extra-feats` | 1 | 0 | 0 | `extra-wraith-haunt` |
+| 170 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-death-2) | `death` | 2 | 1 | 0 | `channeled-detonation`, `versatile-feeding` |
+| 171 | [`old-weather`](#old-weather-vs-old-casting-traditions-2) | `old-casting-traditions` | 2 | 2 | 2 | `focused-weather`, `wild-magic` |
+| 172 | [`protection`](#protection-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 0 | 0 | `benevolence`, `blurred-boundary` |
+| 173 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
+| 174 | [`shield-of-the-gods`](#shield-of-the-gods-vs-old-shield-of-the-gods-2) | `old-shield-of-the-gods` | 2 | 0 | 0 | `shield-of-the-gods`, `covenant-with-the-gods` |
+| 175 | [`skulk`](#skulk-vs-old-skulk-2) | `old-skulk` | 2 | 0 | 0 | `master-nyctomancer`, `consummate-forger-su` |
+| 176 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
+| 177 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
+| 178 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
+| 179 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
+| 180 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
+| 181 | [`symbiat`](#symbiat-vs-old-general-feats-2) | `old-general-feats` | 2 | 2 | 2 | `lingering-link`, `perceptive-psionics` |
+| 182 | [`telekinesis`](#telekinesis-vs-casting-traditions-2) | `casting-traditions` | 2 | 1 | 2 | `flight`, `orbit` |
+| 183 | [`thaumaturge`](#thaumaturge-vs-old-sphere-focused-feats-2) | `old-sphere-focused-feats` | 2 | 1 | 0 | `master-of-faerie`, `totem-of-the-deepest-curse` |
+| 184 | [`time`](#time-vs-advanced-talents-2) | `advanced-talents` | 2 | 2 | 1 | `reclamation`, `past-sight` |
+| 185 | [`tinker-talents`](#tinker-talents-vs-tinker-legendary-talents-2) | `tinker-legendary-talents` | 2 | 2 | 1 | `magic-set`, `radiation-set` |
+| 186 | [`wands`](#wands-vs-old-spell-engines-2) | `old-spell-engines` | 2 | 2 | 0 | `horn-of-the-fallen-bastion`, `talisman-of-the-ancestors-will` |
+| 187 | [`war`](#war-vs-dual-sphere-feats-2) | `dual-sphere-feats` | 2 | 1 | 0 | `sanctified-vigilance`, `warlord-of-the-damned` |
+| 188 | [`admixture-feats`](#admixture-feats-vs-destruction-1) | `destruction` | 1 | 0 | 0 | `generative-admixture` |
+| 189 | [`advanced-talents`](#advanced-talents-vs-blood-1) | `blood` | 1 | 0 | 0 | `puppet-master` |
+| 190 | [`alteration`](#alteration-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
+| 191 | [`alteration`](#alteration-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `transformation` |
+| 192 | [`bloodscarred`](#bloodscarred-vs-old-bloodscarred-1) | `old-bloodscarred` | 1 | 0 | 0 | `charismatic` |
+| 193 | [`casting-traditions`](#casting-traditions-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `incompatible-energies` |
+| 194 | [`casting-traditions-2`](#casting-traditions-2-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 0 | `qlippoth-psionics` |
+| 195 | [`champion-feats`](#champion-feats-vs-warp-1) | `warp` | 1 | 0 | 1 | `dimensional-athlete` |
+| 196 | [`chance-feats`](#chance-feats-vs-old-chance-feats-1) | `old-chance-feats` | 1 | 1 | 1 | `weighted-dice` |
+| 197 | [`channeling-feats`](#channeling-feats-vs-death-1) | `death` | 1 | 1 | 0 | `channeled-detonation` |
+| 198 | [`channeling-feats`](#channeling-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 0 | `channeled-detonation` |
+| 199 | [`combat-feats`](#combat-feats-vs-companion-feats-1) | `companion-feats` | 1 | 1 | 0 | `web-mastery` |
+| 200 | [`combat-feats`](#combat-feats-vs-illusion-1) | `illusion` | 1 | 0 | 1 | `weird-assault` |
+| 201 | [`combat-feats`](#combat-feats-vs-mageknight-1) | `mageknight` | 1 | 0 | 0 | `reach-blade` |
+| 202 | [`companion-feats`](#companion-feats-vs-alteration-1) | `alteration` | 1 | 1 | 0 | `web-mastery` |
+| 203 | [`conjuration`](#conjuration-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `invisible-friend` |
+| 204 | [`conjuration`](#conjuration-vs-hedgewitch-1) | `hedgewitch` | 1 | 1 | 1 | `hedgewitch-familiar` |
+| 205 | [`conjuration`](#conjuration-vs-old-companion-feats-1) | `old-companion-feats` | 1 | 1 | 0 | `hungry` |
+| 206 | [`conjuration`](#conjuration-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `mind-over-manners` |
+| 207 | [`counterspell-feats`](#counterspell-feats-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 0 | `counterspelling-strike` |
+| 208 | [`death`](#death-vs-old-advanced-talents-1) | `old-advanced-talents` | 1 | 1 | 1 | `corpse-forge` |
+| 209 | [`death`](#death-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 0 | `rage-of-the-grave` |
+| 210 | [`death`](#death-vs-old-necrosis-feats-1) | `old-necrosis-feats` | 1 | 1 | 0 | `deadened-flesh` |
+| 211 | [`death`](#death-vs-old-teamwork-feats-1) | `old-teamwork-feats` | 1 | 0 | 0 | `cooperative-reanimate` |
+| 212 | [`destruction`](#destruction-vs-old-general-feats-1) | `old-general-feats` | 1 | 1 | 0 | `channel-destruction` |
+| 213 | [`devoted-disciple`](#devoted-disciple-vs-old-devoted-disciple-1) | `old-devoted-disciple` | 1 | 0 | 0 | `devoted-disciple` |
+| 214 | [`divination`](#divination-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `aura-engineering` |
+| 215 | [`divination`](#divination-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 1 | `tabulated-mind` |
+| 216 | [`drawback-feats`](#drawback-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `wild-casting` |
+| 217 | [`dual-sphere-feats`](#dual-sphere-feats-vs-fate-1) | `fate` | 1 | 1 | 0 | `sanctified-vigilance` |
+| 218 | [`dual-sphere-feats`](#dual-sphere-feats-vs-life-1) | `life` | 1 | 0 | 0 | `vampiric-disruption` |
+| 219 | [`dual-sphere-feats`](#dual-sphere-feats-vs-light-1) | `light` | 1 | 1 | 0 | `beam-propulsion` |
+| 220 | [`dual-sphere-feats`](#dual-sphere-feats-vs-nature-2-1) | `nature-2` | 1 | 0 | 0 | `luminous-flame` |
+| 221 | [`egregore`](#egregore-vs-old-egregore-1) | `old-egregore` | 1 | 1 | 0 | `splintering-strike-su` |
+| 222 | [`elementalist`](#elementalist-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 0 | `rebuff-superior` |
+| 223 | [`enhancement`](#enhancement-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 0 | 0 | `militant-animation` |
+| 224 | [`enhancement`](#enhancement-vs-old-counterspell-feats-1) | `old-counterspell-feats` | 1 | 0 | 1 | `magicians-trade` |
+| 225 | [`equipment`](#equipment-vs-old-equipment-1) | `old-equipment` | 1 | 1 | 0 | `skyrider` |
+| 226 | [`equipment`](#equipment-vs-old-weather-1) | `old-weather` | 1 | 1 | 1 | `lightning-rod` |
+| 227 | [`equipment`](#equipment-vs-weather-1) | `weather` | 1 | 1 | 1 | `lightning-rod` |
+| 228 | [`fate`](#fate-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `heroic-companion` |
+| 229 | [`fate`](#fate-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 1 | 0 | `sanctified-vigilance` |
+| 230 | [`fate`](#fate-vs-old-advanced-talents-1) | `old-advanced-talents` | 1 | 1 | 0 | `falsehood` |
+| 231 | [`fey-adept`](#fey-adept-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
+| 232 | [`general-feats`](#general-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 1 | 0 | `inspired-learning-improved` |
+| 233 | [`gizmo-feats`](#gizmo-feats-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `harmonic-counter` |
+| 234 | [`herculean-scion`](#herculean-scion-vs-old-herculean-scion-1) | `old-herculean-scion` | 1 | 0 | 0 | `divine-heritage` |
+| 235 | [`illusion`](#illusion-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 1 | 1 | `weird-assault` |
+| 236 | [`illusion`](#illusion-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
+| 237 | [`incanter`](#incanter-vs-old-incanter-1) | `old-incanter` | 1 | 1 | 1 | `incanter-protection-sub-specialization-lattice-weaver` |
+| 238 | [`life`](#life-vs-advanced-talents-1) | `advanced-talents` | 1 | 0 | 0 | `hypervitalize` |
+| 239 | [`life`](#life-vs-old-general-feats-1) | `old-general-feats` | 1 | 0 | 1 | `channel-life` |
+| 240 | [`life`](#life-vs-old-technomancy-1) | `old-technomancy` | 1 | 0 | 1 | `artificers-healing` |
+| 241 | [`light`](#light-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `beam-propulsion` |
+| 242 | [`light`](#light-vs-old-combat-feats-1) | `old-combat-feats` | 1 | 0 | 0 | `sunlight-strike` |
+| 243 | [`magical-items`](#magical-items-vs-casting-traditions-1) | `casting-traditions` | 1 | 1 | 1 | `area-bound` |
+| 244 | [`magical-items`](#magical-items-vs-collective-1) | `collective` | 1 | 1 | 1 | `collective` |
+| 245 | [`magical-items`](#magical-items-vs-item-creation-feats-1) | `item-creation-feats` | 1 | 1 | 0 | `capture-spell` |
+| 246 | [`marvelous-items-2`](#marvelous-items-2-vs-compounds-1) | `compounds` | 1 | 1 | 1 | `seed-of-life` |
+| 247 | [`mastering-gizmos`](#mastering-gizmos-vs-tech-1) | `tech` | 1 | 1 | 1 | `artificial-intelligence` |
+| 248 | [`mind`](#mind-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 1 | 0 | `implausible-deniability` |
+| 249 | [`mind`](#mind-vs-old-technomancy-1) | `old-technomancy` | 1 | 0 | 0 | `program-puppeteer` |
+| 250 | [`nature-2`](#nature-2-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `sylvan-necromancy` |
+| 251 | [`nature-2`](#nature-2-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `mage-of-spore-and-fungus` |
+| 252 | [`old-advanced-talents`](#old-advanced-talents-vs-death-1) | `death` | 1 | 1 | 1 | `corpse-forge` |
+| 253 | [`old-advanced-talents`](#old-advanced-talents-vs-light-1) | `light` | 1 | 0 | 0 | `daylight` |
+| 254 | [`old-alteration`](#old-alteration-vs-alteration-1) | `alteration` | 1 | 1 | 1 | `elemental-transformation` |
+| 255 | [`old-alteration`](#old-alteration-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 256 | [`old-armor`](#old-armor-vs-armor-1) | `armor` | 1 | 1 | 0 | `chaos-buffer` |
+| 257 | [`old-blood`](#old-blood-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 258 | [`old-casting-traditions`](#old-casting-traditions-vs-casting-traditions-1) | `casting-traditions` | 1 | 0 | 0 | `inward-focus` |
+| 259 | [`old-casting-traditions`](#old-casting-traditions-vs-old-technomancy-1) | `old-technomancy` | 1 | 1 | 1 | `incompatible-energies` |
+| 260 | [`old-conjuration`](#old-conjuration-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 261 | [`old-counterspell-feats`](#old-counterspell-feats-vs-old-proxy-feats-1) | `old-proxy-feats` | 1 | 0 | 0 | `proxy-counterspell` |
+| 262 | [`old-creation`](#old-creation-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 263 | [`old-dark`](#old-dark-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 264 | [`old-death`](#old-death-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 265 | [`old-destruction`](#old-destruction-vs-destruction-1) | `destruction` | 1 | 1 | 1 | `energy-satellite` |
+| 266 | [`old-destruction`](#old-destruction-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 267 | [`old-dual-sphere-feats`](#old-dual-sphere-feats-vs-destruction-1) | `destruction` | 1 | 1 | 1 | `illusionary-blast` |
+| 268 | [`old-dual-sphere-feats`](#old-dual-sphere-feats-vs-enhancement-1) | `enhancement` | 1 | 0 | 1 | `natures-enhancement` |
+| 269 | [`old-enhancement`](#old-enhancement-vs-enhancement-1) | `enhancement` | 1 | 1 | 1 | `hardenweaken` |
+| 270 | [`old-enhancement`](#old-enhancement-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 271 | [`old-equipment`](#old-equipment-vs-equipment-sphere-1) | `equipment-sphere` | 1 | 0 | 0 | `equipment` |
+| 272 | [`old-equipment`](#old-equipment-vs-old-weather-1) | `old-weather` | 1 | 1 | 1 | `lightning-rod` |
+| 273 | [`old-fallen-fey`](#old-fallen-fey-vs-fallen-fey-1) | `fallen-fey` | 1 | 1 | 0 | `nature-connection` |
+| 274 | [`old-fallen-fey`](#old-fallen-fey-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 275 | [`old-fate`](#old-fate-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `heroic-companion` |
+| 276 | [`old-fate`](#old-fate-vs-fate-1) | `fate` | 1 | 1 | 0 | `heroism` |
+| 277 | [`old-fate`](#old-fate-vs-old-advanced-talents-1) | `old-advanced-talents` | 1 | 1 | 1 | `death` |
+| 278 | [`old-fate`](#old-fate-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 279 | [`old-fey-adept`](#old-fey-adept-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
+| 280 | [`old-general-feats`](#old-general-feats-vs-general-feats-1) | `general-feats` | 1 | 1 | 1 | `harmonic-resilience-revised` |
+| 281 | [`old-illusion`](#old-illusion-vs-illusion-1) | `illusion` | 1 | 1 | 1 | `suppression` |
+| 282 | [`old-illusion`](#old-illusion-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 283 | [`old-item-creation-feats`](#old-item-creation-feats-vs-old-magical-items-1) | `old-magical-items` | 1 | 1 | 0 | `forge-charm` |
+| 284 | [`old-life`](#old-life-vs-life-1) | `life` | 1 | 1 | 0 | `greater-restore` |
+| 285 | [`old-life`](#old-life-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 286 | [`old-light`](#old-light-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 287 | [`old-mageknight`](#old-mageknight-vs-mageknight-1) | `mageknight` | 1 | 0 | 0 | `mageknight-champion-cs` |
+| 288 | [`old-magical-items`](#old-magical-items-vs-item-creation-feats-1) | `item-creation-feats` | 1 | 1 | 1 | `eldritch-craft` |
+| 289 | [`old-marshal-controller`](#old-marshal-controller-vs-marshal-controller-1) | `marshal-controller` | 1 | 0 | 0 | `blended-training-ex` |
+| 290 | [`old-marvelous-items`](#old-marvelous-items-vs-marvelous-items-1) | `marvelous-items` | 1 | 1 | 0 | `matrix-of-order` |
+| 291 | [`old-mind`](#old-mind-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 292 | [`old-nature`](#old-nature-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 293 | [`old-protection`](#old-protection-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 294 | [`old-sphere-bestiary`](#old-sphere-bestiary-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 1 | `tornado-companion` |
+| 295 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-blood-1) | `blood` | 1 | 1 | 0 | `reservoir` |
+| 296 | [`old-sphere-focused-feats`](#old-sphere-focused-feats-vs-combat-feats-1) | `combat-feats` | 1 | 0 | 0 | `martial-totem` |
+| 297 | [`old-spirit-blade`](#old-spirit-blade-vs-spirit-blade-1) | `spirit-blade` | 1 | 0 | 0 | `coordinate-opening` |
+| 298 | [`old-technomancy`](#old-technomancy-vs-casting-traditions-1) | `casting-traditions` | 1 | 1 | 1 | `incompatible-energies` |
+| 299 | [`old-technomancy`](#old-technomancy-vs-casting-traditions-2-1) | `casting-traditions-2` | 1 | 0 | 0 | `qlippoth-psionics` |
+| 300 | [`old-technomancy`](#old-technomancy-vs-equipment-sphere-1) | `equipment-sphere` | 1 | 0 | 0 | `heavy-weapon-training` |
+| 301 | [`old-technomancy`](#old-technomancy-vs-life-1) | `life` | 1 | 0 | 1 | `artificers-healing` |
+| 302 | [`old-technomancy`](#old-technomancy-vs-mind-1) | `mind` | 1 | 0 | 0 | `program-puppeteer` |
+| 303 | [`old-telekinesis`](#old-telekinesis-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 304 | [`old-telekinesis`](#old-telekinesis-vs-telekinesis-1) | `telekinesis` | 1 | 1 | 1 | `gravity-wardwell` |
+| 305 | [`old-time`](#old-time-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 306 | [`old-war`](#old-war-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 307 | [`old-war`](#old-war-vs-war-1) | `war` | 1 | 0 | 1 | `hallowedunhallowed-totem` |
+| 308 | [`old-warp`](#old-warp-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `wild-magic` |
+| 309 | [`old-weapons`](#old-weapons-vs-weapons-1) | `weapons` | 1 | 0 | 0 | `wild-critical` |
+| 310 | [`ordained-hunter`](#ordained-hunter-vs-old-ordained-hunter-1) | `old-ordained-hunter` | 1 | 1 | 0 | `ordained-hunter` |
+| 311 | [`protection`](#protection-vs-advanced-talents-1) | `advanced-talents` | 1 | 0 | 0 | `complex-glyph` |
+| 312 | [`proxy-feats`](#proxy-feats-vs-old-proxy-feats-1) | `old-proxy-feats` | 1 | 0 | 0 | `link-fate` |
+| 313 | [`sidhe-invoker`](#sidhe-invoker-vs-old-sidhe-invoker-1) | `old-sidhe-invoker` | 1 | 0 | 0 | `fae-power-su` |
+| 314 | [`soul-weaver`](#soul-weaver-vs-channeling-feats-1) | `channeling-feats` | 1 | 0 | 1 | `channel-life` |
+| 315 | [`sphere-arcanist`](#sphere-arcanist-vs-old-sphere-arcanist-1) | `old-sphere-arcanist` | 1 | 0 | 0 | `sphere-arcanist` |
+| 316 | [`sphere-focused-feats`](#sphere-focused-feats-vs-conjuration-1) | `conjuration` | 1 | 0 | 0 | `mind-over-manners` |
+| 317 | [`sphere-focused-feats`](#sphere-focused-feats-vs-drawback-feats-1) | `drawback-feats` | 1 | 0 | 0 | `wild-casting` |
+| 318 | [`sphere-focused-feats`](#sphere-focused-feats-vs-illusion-1) | `illusion` | 1 | 1 | 0 | `tactile-illusion` |
+| 319 | [`sphere-focused-feats`](#sphere-focused-feats-vs-mind-1) | `mind` | 1 | 0 | 0 | `backdoor-control` |
+| 320 | [`sphere-focused-feats`](#sphere-focused-feats-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 0 | 1 | `emerge-from-the-darkness` |
+| 321 | [`sphere-focused-feats`](#sphere-focused-feats-vs-telekinesis-1) | `telekinesis` | 1 | 0 | 0 | `skillful-force` |
+| 322 | [`squadron-feats`](#squadron-feats-vs-war-1) | `war` | 1 | 0 | 1 | `squad-triangulation` |
+| 323 | [`surreal-feats`](#surreal-feats-vs-old-surreal-feats-1) | `old-surreal-feats` | 1 | 0 | 0 | `gather-shadowstuff` |
+| 324 | [`symbiat`](#symbiat-vs-old-sphere-focused-feats-1) | `old-sphere-focused-feats` | 1 | 1 | 0 | `psionic-vitality` |
+| 325 | [`teamwork-feats`](#teamwork-feats-vs-dark-1) | `dark` | 1 | 1 | 0 | `twilight-adept` |
+| 326 | [`teamwork-feats`](#teamwork-feats-vs-death-1) | `death` | 1 | 0 | 1 | `cooperative-reanimate` |
+| 327 | [`teamwork-feats`](#teamwork-feats-vs-weather-1) | `weather` | 1 | 1 | 0 | `cumulative-nimbus` |
+| 328 | [`technomancy`](#technomancy-vs-casting-traditions-2-1) | `casting-traditions-2` | 1 | 0 | 0 | `qlippoth-psionics` |
+| 329 | [`technomancy`](#technomancy-vs-equipment-sphere-1) | `equipment-sphere` | 1 | 0 | 0 | `heavy-weapon-training` |
+| 330 | [`technomancy`](#technomancy-vs-gizmo-feats-1) | `gizmo-feats` | 1 | 0 | 0 | `hard-wired-sprite` |
+| 331 | [`war`](#war-vs-advanced-talents-1) | `advanced-talents` | 1 | 0 | 0 | `carry-the-flag` |
+| 332 | [`warp`](#warp-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 1 | 0 | `superpositioned` |
+| 333 | [`weather`](#weather-vs-dual-sphere-feats-1) | `dual-sphere-feats` | 1 | 0 | 0 | `animate-tornado` |
+| 334 | [`weather`](#weather-vs-old-casting-traditions-1) | `old-casting-traditions` | 1 | 1 | 1 | `focused-weather` |
+| 335 | [`weather`](#weather-vs-old-teamwork-feats-1) | `old-teamwork-feats` | 1 | 1 | 0 | `cumulative-nimbus` |
+| 336 | [`wraith`](#wraith-vs-extra-feats-1) | `extra-feats` | 1 | 0 | 0 | `extra-wraith-haunt` |
 
 ## `casting-traditions` vs `old-casting-traditions` (53)
 
@@ -3598,9 +3596,19 @@ Mismatching archive file: `light.txt` — Canonical archive file: `old-light.txt
 |---|---|
 | … When you cause a glow effect to shed normal or bright light, you can focus this light into a cone (doubling the affected distance) or a line (quadrupling the affected distance).<br>This also doubles or quadruples the distance to which light is increased one step to a maximum of normal light. … | … When you cause a glow effect to shed normal or bright light, you can focus this light into a line as a free action, quadrupling the affected distance.<br>For normal light this creates a 10 ft. wide, 80 ft. long line, while bright light creates a 10 ft. wide line with a length of 120 ft. + 10 ft. per caster level. … |
 
-## `combat-feats` vs `old-combat-feats` (13)
+## `combat-feats` vs `old-combat-feats` (14)
 
 Mismatching archive file: `combat-feats.txt` — Canonical archive file: `old-combat-feats.txt`
+
+### Calculated Shot (`calculated-shot`)
+
+- **Pages:** `combat-feats` (`combat-feats.txt`, L65) vs `old-combat-feats` (`old-combat-feats.txt`, L24, exact)
+- **Token match:** recall `0.7091`, precision `n/a` (55 vs 43 words)
+- **On mismatching page only (missing from canonical):** `prerequisites int`, `focused shot`, `if using spheres of might this counts as a special ...`
+
+| `combat-feats` (L65) | `old-combat-feats` (L24, exact) |
+|---|---|
+| +++ Calculated Shot (Combat)<br>Attack smarter, not harder.<br>**Prerequisites:** Int 13, Focused Shot, Point-Blank Shot, Precise Shot.<br>**Benefit:** You may use Focused Shot with any ranged weapon, not just bows or crossbows. You gain a +2 bonus to attack and damage rolls when using Focused Shot. If using Spheres of Might, this counts as a special attack action. | ++++* Calculated Shot (Combat)<br>Attack smarter, not harder.<br>**Prerequisite:** Intelligence 13, Point-Blank Shot, Precise Shot, Focused Shot.<br>**Benefit:** You may use Focused Shot with any ranged weapon, not just bows or crossbows. You gain a +2 bonus to attack and damage rolls when using Focused Shot. |
 
 ### Counterspelling Strike (`counterspelling-strike`)
 
@@ -13028,33 +13036,6 @@ Mismatching archive file: `old-magical-items.txt` — Canonical archive file: `o
 |---|---|
 | * **Second Sphere:** The staff’s granted enhancement bonus applies to the wielder’s caster level with an additional sphere. This benefit can be granted multiple times. The crafter must have access to any sphere to be added in this fashion. **Cost:** +1 | ++++* Second Sphere<br>The staff provides an enhancement bonus to a sphere other than its base sphere, chosen when this special quality is gained. This benefit may be taken up to 5 times. The effects stack.<br>**Cost:** +1 bonus<br>**Prerequisite:** The crafter must have access to the sphere to be enhanced, either on their own or through another caster. |
 
-## `old-spell-engines` vs `wands` (2)
-
-Mismatching archive file: `old-spell-engines.txt` — Canonical archive file: `wands.txt`
-
-### Horn of the Fallen Bastion (`horn-of-the-fallen-bastion`)
-
-- **Pages:** `old-spell-engines` (`old-spell-engines.txt`, L36) vs `wands` (`wands.txt`, L14, exact)
-- **Token match:** recall `0.97`, precision `1` (100 vs 97 words)
-- **Changed numbers/dice/levels:** `-2`
-- **On mismatching page only (missing from canonical):** `spell point 2`
-
-| `old-spell-engines` (L36) | `wands` (L14, exact) |
-|---|---|
-| … **Aura** moderate Destruction; **CL** 8th; **SP** 2<br>**Slot** none; **Price** 16,000 gp **Weight** 5 lb.<br>**Description**<br>A curled ram’s horn fitted with a mouthpiece, inlaid in silver with a scene of a crumbling castle as it is overrun.<br>Sounding the horn creates a wave of destruction, pulverizing anything in its way. … | … **Aura** moderate Destruction; **CL** 8th;<br>**Slot** none; **Price** 16,000 gp **Weight** 5 lb.<br>**Description**<br>A curled ram’s horn fitted with a mouthpiece, inlaid in silver with a scene of a crumbling castle as it is overrun.<br>Sounding the horn creates a wave of destruction, pulverizing anything in its way. … |
-
-### Talisman of the Ancestor's Will (`talisman-of-the-ancestors-will`)
-
-- **Pages:** `old-spell-engines` (`old-spell-engines.txt`, L175) vs `wands` (`wands.txt`, L92, exact)
-- **Token match:** recall `0.9859`, precision `0.9859` (71 vs 71 words)
-- **Changed numbers/dice/levels:** `1 -> 3`
-- **On mismatching page only (missing from canonical):** `1`
-- **On canonical page only (missing from mismatching):** `3`
-
-| `old-spell-engines` (L175) | `wands` (L92, exact) |
-|---|---|
-| … **Aura** moderate Enhancement; **CL** 8th;; **SP** 1<br>**Slot** none; **Price** 16,000 gp **Weight** 2 lbs.<br>**Range** 45 feet<br>**Description**<br>As the Talisman of the Ancestor's Might, but with Mental Enhancement (enhance) instead of Physical Enhancement (enhance).<br>These talismans are usually created by more intellectual and magic-focused tribes.<br>**Construction Requirements** … | … **Aura** moderate Enhancement; **CL** 8th<br>**Slot** none; **Price** 16,000 gp **Weight** 2 lbs.<br>**Range** 45 feet **Spell Points** 3<br>**Description**<br>As the Talisman of the Ancestor's Might, but with Mental Enhancement (enhance) instead of Physical Enhancement (enhance).<br>These talismans are usually created by more intellectual and magic-focused tribes.<br>**Construction Requirements** … |
-
 ## `old-sphere-focused-feats` vs `death` (2)
 
 Mismatching archive file: `old-sphere-focused-feats.txt` — Canonical archive file: `death.txt`
@@ -15517,20 +15498,6 @@ Mismatching archive file: `proxy-feats.txt` — Canonical archive file: `old-pro
 | `proxy-feats` (L14) | `old-proxy-feats` (L12, exact) |
 |---|---|
 | ++++ Link Fate (Proxy)<br>**Prerequisites:** Fate Magnet, Spell Proxy.<br>**Benefit:** You may treat Fate Magnet as if it were Create Proxy for the purposes of your Proxy feats. In addition, whenever you are targeted by a word, you may take an immediate action to have it affect a creature under the effects of Create Proxy instead. Doing so causes Create Proxy to end immediately for that creature. | ++++* Link Fate (Proxy)<br>**Prerequisites:** Spell Proxy.<br>**Benefit:** Whenever you are targeted by a word, you may take an immediate action to have it affect a creature under the effects of Create Proxy instead. Doing so causes Create Proxy to end immediately for that creature. |
-
-## `racial-feats` vs `old-racial-feats` (1)
-
-Mismatching archive file: `racial-feats.txt` — Canonical archive file: `old-racial-feats.txt`
-
-### Vegetalker (`vegetalker`)
-
-- **Pages:** `racial-feats` (`racial-feats.txt`, L276) vs `old-racial-feats` (`old-racial-feats.txt`, L274, exact)
-- **Token match:** recall `0.9434`, precision `n/a` (53 vs 51 words)
-- **On mismatching page only (missing from canonical):** `forests of khrone`
-
-| `racial-feats` (L276) | `old-racial-feats` (L274, exact) |
-|---|---|
-| ++++ Vegetalker (Racial)<br>The forests of Khrone speak to you as plainly as any other living creature.<br>**Prerequisites:** Plant type or subtype.<br>**Benefit:** You may speak with plants, as if constantly under the effects of a speak with plants spell or the Speak with Plants Nature talent, with a caster level equal to your hit dice. | ++++* Vegetalker (Racial) [Plant]<br>The forest speak to you as plainly as any other living creature.<br>**Prerequisites:** Plant type or subtype.<br>**Benefit:** You may speak with plants, as if constantly under the effects of a speak with plants spell or the Speak with Plants Nature talent, with a caster level equal to your hit dice. |
 
 ## `sidhe-invoker` vs `old-sidhe-invoker` (1)
 

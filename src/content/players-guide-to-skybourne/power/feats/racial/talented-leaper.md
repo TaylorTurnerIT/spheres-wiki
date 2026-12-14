@@ -1,9 +1,10 @@
 ---
-id: "talented-leaper"
-name: "Talented Leaper"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: talented-leaper
+name: Talented Leaper
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Your uncannily strong legs can send you soaring through the air.

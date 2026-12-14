@@ -19,6 +19,23 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-14",
+    title: "Wikidot Archive Backfill: 234 Pages, 8 Books & New Classes",
+    bannerText:
+      "Added 234 Wikidot archive pages across 8 new source books, including Braggart, Savant, Warden, Sphereshaper, and Operative guide updates",
+    summary:
+      "Imported 234 missing and updated Spheres pages from the Wikidot archive backfill across 8 newly cataloged source books, adding the Braggart, Savant, Warden, and Sphereshaper classes alongside expanded archetypes, feats, magic items, bestiary rules, and the full How to Build an Operative guide.",
+    links: [
+      { label: "Braggart Class", href: "/might/classes/braggart/" },
+      { label: "Savant Class", href: "/might/classes/savant/" },
+      { label: "Warden Class", href: "/power/classes/warden/" },
+      {
+        label: "How to Build an Operative",
+        href: "/guile/articles/how-to-build-an-operative/",
+      },
+    ],
+  },
+  {
     date: "2026-12-13",
     title: "v2 System Landing Pages, Theme-Adaptive Hero & Sphere Medallions",
     bannerText:

@@ -1,9 +1,10 @@
 ---
-id: "hardened-shell"
-name: "Hardened Shell"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: hardened-shell
+name: Hardened Shell
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 Your carapace has weathered an unfortunate number of blows.

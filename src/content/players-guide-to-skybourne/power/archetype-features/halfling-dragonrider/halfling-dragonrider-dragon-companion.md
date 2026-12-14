@@ -1,8 +1,8 @@
 ---
-id: "halfling-dragonrider-dragon-companion"
-name: "Dragon Companion"
-archetypeId: "halfling-dragonrider"
-edition: "original"
+id: halfling-dragonrider-dragon-companion
+name: Dragon Companion
+archetypeId: halfling-dragonrider
+edition: original
 level: 1
 tags: []
 ---

@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-integrated-formation-su"
-name: "Integrated Formation (Su)"
+id: trinity-angel-integrated-formation-su
+name: Integrated Formation (Su)
+className: trinity-angel
 level: 1
 tags: []
 ---

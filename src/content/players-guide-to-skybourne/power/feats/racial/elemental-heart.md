@@ -1,9 +1,10 @@
 ---
-id: "elemental-heart"
-name: "Elemental Heart"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: elemental-heart
+name: Elemental Heart
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Your attachment to the forces of flame deepens with your power.

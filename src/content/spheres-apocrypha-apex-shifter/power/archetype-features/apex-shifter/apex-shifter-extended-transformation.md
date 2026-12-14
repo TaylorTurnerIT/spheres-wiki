@@ -1,13 +1,12 @@
 ---
-id: "apex-shifter-extended-transformation"
-name: "Extended Transformation"
-archetypeId: "apex-shifter"
-edition: "original"
+id: apex-shifter-extended-transformation
+name: Extended Transformation
+archetypeId: apex-shifter
 level: 4
 replaces:
-  - "shifter-lingering-transformation"
+  - shifter-lingering-transformation
 alters:
-  - "shifter-extended-transformation-sp"
+  - shifter-extended-transformation-sp
 mutuallyExclusive: false
 tags: []
 ---

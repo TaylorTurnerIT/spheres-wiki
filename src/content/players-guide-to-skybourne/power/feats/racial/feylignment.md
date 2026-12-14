@@ -1,9 +1,10 @@
 ---
-id: "feylignment"
-name: "Feylignment"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: feylignment
+name: Feylignment
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Using the gifts of your fey bloodline you can hide the true nature of your soul.

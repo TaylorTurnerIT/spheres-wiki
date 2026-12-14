@@ -1,11 +1,8 @@
 ---
-id: "inventioneer-proficiencies"
-name: "Proficiencies"
-archetypeId: "inventioneer"
-edition: "original"
+id: inventioneer-proficiencies
+name: Proficiencies
+archetypeId: inventioneer
 level: 1
-alters:
-  - "armorist-weapon-and-armor-proficiency"
 tags: []
 ---
 

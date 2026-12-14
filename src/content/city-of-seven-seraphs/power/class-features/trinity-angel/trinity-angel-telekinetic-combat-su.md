@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-telekinetic-combat-su"
-name: "Telekinetic Combat (Su)"
+id: trinity-angel-telekinetic-combat-su
+name: Telekinetic Combat (Su)
+className: trinity-angel
 level: 2
 tags: []
 ---

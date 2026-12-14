@@ -1,9 +1,10 @@
 ---
-id: "halfling-dragonrider"
-name: "Halfling Dragonrider"
-className: "cavalier"
-edition: "original"
-spheres: ["conjuration"]
+id: halfling-dragonrider
+name: Halfling Dragonrider
+className: cavalier
+edition: original
+spheres:
+  - conjuration
 tags: []
 ---
 

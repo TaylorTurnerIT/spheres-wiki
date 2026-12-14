@@ -1,9 +1,9 @@
 ---
-id: "apex-shifter"
-name: "Apex Shifter"
-className: "shifter"
-edition: "original"
-spheres: ["alteration"]
+id: apex-shifter
+name: Apex Shifter
+className: shifter
+spheres:
+  - alteration
 tags: []
 ---
 

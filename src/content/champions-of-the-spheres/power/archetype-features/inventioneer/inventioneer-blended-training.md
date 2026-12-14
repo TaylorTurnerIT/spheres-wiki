@@ -1,12 +1,12 @@
 ---
-id: "inventioneer-blended-training"
-name: "Blended Training"
-archetypeId: "inventioneer"
-edition: "original"
+id: inventioneer-blended-training
+name: Blended Training
+archetypeId: inventioneer
 level: 1
 alters:
-  - "armorist-magic-talents"
-tags: ["extraordinary"]
+  - armorist-magic-talents
+tags:
+  - extraordinary
 ---
 
 Whenever an inventioneer would gain a magic talent from her class levels (not the 2 bonus talents gained when first gaining the casting class feature), she may instead choose to gain a combat talent. Inventioneers use their casting ability modifier as their practitioner modifier.

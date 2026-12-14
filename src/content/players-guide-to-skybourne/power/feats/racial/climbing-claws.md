@@ -1,9 +1,10 @@
 ---
-id: "climbing-claws"
-name: "Climbing Claws"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: climbing-claws
+name: Climbing Claws
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Less rude than shoving them into living things, but still less refined than most would prefer, your sharp claws make fine climbing tools.

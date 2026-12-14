@@ -1,9 +1,10 @@
 ---
-id: "poison-spitter"
-name: "Poison Spitter"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: poison-spitter
+name: Poison Spitter
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 Flexing glands near your jaw, you can spit your poison directly at enemies in a foul corrosive mixture.

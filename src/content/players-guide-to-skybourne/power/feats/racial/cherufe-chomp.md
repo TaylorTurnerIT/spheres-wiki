@@ -1,9 +1,10 @@
 ---
-id: "cherufe-chomp"
-name: "Cherufe Chomp"
-edition: "original"
-tags: ["combat", "racial"]
-tier: feat
+id: cherufe-chomp
+name: Cherufe Chomp
+edition: original
+tags:
+  - combat
+  - racial
 ---
 
 The strength of your jaws is uncanny and once you sink your teeth in you can hold on like a steel vice.

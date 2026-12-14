@@ -1,6 +1,6 @@
 # Wikidot Archive Master Inventory
 
-This document compares all **2,154** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**17,634** Markdown files total: **16,545** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
+This document compares all **2,154** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**19,043** Markdown files total: **17,954** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
 
 The full machine-readable inventory with all 2,154 pages and 28,114 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
 
@@ -63,15 +63,15 @@ The full machine-readable inventory with all 2,154 pages and 28,114 extracted it
 | System Bucket | Markdown Files | Live Search / Routes |
 |---|---:|---|
 | `built-in` | 48 | Live Spheres / carrier content |
-| `champions` | 1,641 | Live Spheres / carrier content |
-| `guile` | 1,917 | Live Spheres / carrier content |
-| `might` | 2,828 | Live Spheres / carrier content |
+| `champions` | 1,916 | Live Spheres / carrier content |
+| `guile` | 2,082 | Live Spheres / carrier content |
+| `might` | 3,203 | Live Spheres / carrier content |
 | `neutral` | 2 | Live Spheres / carrier content |
 | `pf1e` | 69 | Live Spheres / carrier content |
-| `power` | 10,040 | Live Spheres / carrier content |
-| **Live subtotal** | **16,545** | Indexed & routed |
+| `power` | 10,634 | Live Spheres / carrier content |
+| **Live subtotal** | **17,954** | Indexed & routed |
 | **Staged sibling systems (9 archives)** | **1,089** | Staged only — parked under `#170` (SPEC V92/V94) |
-| **Total `src/content/` Markdown files** | **17,634** | Verified by `scripts/validate.mjs` |
+| **Total `src/content/` Markdown files** | **19,043** | Verified by `scripts/validate.mjs` |
 
 ## Sample Character Builds (22 of 22 Ported)
 
@@ -121,9 +121,9 @@ These source paragraphs are candidate gaps: fewer than 30% of their four-word ru
 |---|---:|
 | rules | 48 |
 | favored-class | 2 |
-| archetype-summary | 277 |
+| archetype-summary | 257 |
 | role-flavor | 0 |
-| tradition | 32 |
+| tradition | 31 |
 | level-header | 18 |
 
 | Page with missing rules paragraphs | Category | Paragraphs |
@@ -214,17 +214,17 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 | `akashic-feats` | Sphereshaper's Talent | out-of-scope | missing |
 | `akashic-feats` | Veilcaster's Restoration | out-of-scope | missing |
 | `akashic-feats` | Wildform Chakra | out-of-scope | missing |
-| `alchemy` | Note: Crafting Alchemical Items | ported | ported |
+| `alchemy` | Note: Crafting Alchemical Items | ported | out-of-scope |
 | `metamagic-feats` | Metamagic Apparatuses | ported | out-of-scope |
-| `spellzones` | Develop Spellzone (Prerequisite Feat) | ported | ported |
+| `spellzones` | Develop Spellzone (Prerequisite Feat) | ported | out-of-scope |
 | `sutra-magic` | House Rules: Converting Sutra Magic to Spheres of Power | out-of-scope | missing |
 | `ultimate-engineering` | Using Spheres of Might | meta | missing |
 | `ultimate-engineering` | Tinker | meta | missing |
 | `ultimate-engineering` | Casting Traditions | meta | missing |
 | `ultimate-engineering` | Martial Traditions | meta | missing |
 | `ultimate-engineering` | Superintelligence | meta | missing |
-| `wild-magic` | Wild Surge (Boon) | partial | ported |
-| `old-fate` | Ordained Hunter | ported | missing |
+| `wild-magic` | Wild Surge (Boon) | partial | out-of-scope |
+| `old-fate` | Ordained Hunter | ported | out-of-scope |
 
 ## Remaining Actionable Queues
 

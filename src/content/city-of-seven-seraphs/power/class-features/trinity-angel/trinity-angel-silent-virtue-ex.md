@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-silent-virtue-ex"
-name: "Silent Virtue (Ex)"
+id: trinity-angel-silent-virtue-ex
+name: Silent Virtue (Ex)
+className: trinity-angel
 level: 8
 tags: []
 ---

@@ -1,9 +1,10 @@
 ---
-id: "extra-planar-balancer"
-name: "Extra Planar Balancer"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: extra-planar-balancer
+name: Extra Planar Balancer
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 **Prerequisites:** Fey type or subtype, planar balancer racial trait.

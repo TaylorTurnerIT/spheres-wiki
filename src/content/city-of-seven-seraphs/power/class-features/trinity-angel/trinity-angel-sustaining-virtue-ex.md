@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-sustaining-virtue-ex"
-name: "Sustaining Virtue (Ex)"
+id: trinity-angel-sustaining-virtue-ex
+name: Sustaining Virtue (Ex)
+className: trinity-angel
 level: 4
 tags: []
 ---

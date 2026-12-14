@@ -1,9 +1,10 @@
 ---
-id: "forest-roots"
-name: "Forest Roots"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: forest-roots
+name: Forest Roots
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 Focusing deeply and setting yourself down into the dirt, you can use the woods around you to sense the world at range.

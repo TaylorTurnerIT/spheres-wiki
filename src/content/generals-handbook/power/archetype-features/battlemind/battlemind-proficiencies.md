@@ -1,11 +1,10 @@
 ---
-id: "battlemind-proficiencies"
-name: "Proficiencies"
-archetypeId: "battlemind"
-edition: "original"
+id: battlemind-proficiencies
+name: Proficiencies
+archetypeId: battlemind
 level: 1
 alters:
-  - "symbiat-weapon-and-armor-proficiency"
+  - symbiat-weapon-and-armor-proficiency
 tags: []
 ---
 

@@ -1,11 +1,10 @@
 ---
-id: "apex-shifter-greater-transformation"
-name: "Greater Transformation"
-archetypeId: "apex-shifter"
-edition: "original"
+id: apex-shifter-greater-transformation
+name: Greater Transformation
+archetypeId: apex-shifter
 level: 9
 alters:
-  - "shifter-greater-transformation-su"
+  - shifter-greater-transformation-su
 mutuallyExclusive: false
 tags: []
 ---

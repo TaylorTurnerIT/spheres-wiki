@@ -1,6 +1,7 @@
 ---
-id: "trinity-angel-astral-celerity-su"
-name: "Astral Celerity (Su)"
+id: trinity-angel-astral-celerity-su
+name: Astral Celerity (Su)
+className: trinity-angel
 level: 10
 tags: []
 ---

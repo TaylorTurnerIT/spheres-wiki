@@ -1,9 +1,10 @@
 ---
-id: "extra-venom"
-name: "Extra Venom"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: extra-venom
+name: Extra Venom
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 **Prerequisites:** Poison eater alraun.

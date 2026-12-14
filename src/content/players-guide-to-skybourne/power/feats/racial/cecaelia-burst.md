@@ -1,9 +1,10 @@
 ---
-id: "cecaelia-burst"
-name: "Cecaelia Burst"
-edition: "original"
-tags: ["racial"]
-tier: feat
+id: cecaelia-burst
+name: Cecaelia Burst
+edition: original
+tags:
+  - general
+  - racial
 ---
 
 When the time to withdraw into the depths comes, you are able to retreat with preternatural quickness.
