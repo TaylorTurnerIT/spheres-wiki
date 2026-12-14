@@ -509,8 +509,13 @@ const browseClassArchetypesHref =
         )}`,
       )
     : undefined;
+const pageDescription = `${archetype.name} — ${cls.name} archetype for ${sysConfig.label}${sourceBook?.title ? ` (${sourceBook.title})` : ''}.`;
 ---
-<WikiPage title={`${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`} activeNamespace={system}>
+<WikiPage
+  title={`${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`}
+  description={pageDescription}
+  activeNamespace={system}
+>
 
   <Breadcrumb crumbs={[
     { label: "Home", href: url("/") },

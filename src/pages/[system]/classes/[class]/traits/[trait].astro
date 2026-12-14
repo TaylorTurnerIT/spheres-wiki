@@ -131,6 +131,7 @@ const TraitContent = rendered?.Content ?? null;
 const traitHtml = formatted?.html;
 const headings = rendered?.headings ?? formatted?.headings ?? [];
 const classHref = url(`/${system}/classes/${cls.id}/`);
+const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {});
 ---
 <EntryDetailPage
   system={system!}
@@ -142,7 +143,7 @@ const classHref = url(`/${system}/classes/${cls.id}/`);
     { label: trait.name },
   ]}
   name={trait.name}
-  tagIds={buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {})}
+  tagIds={orderedTagIds}
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={sourceBook}
@@ -159,7 +160,7 @@ const classHref = url(`/${system}/classes/${cls.id}/`);
   pagefindMeta={{
     title: trait.name,
     class: cls.name,
-    tags: trait.tags.join(", "),
+    tags: orderedTagIds.join(", "),
     type: "class-trait",
     system: sysConfig.label,
   }}

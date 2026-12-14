@@ -689,7 +689,7 @@ document.addEventListener("astro:page-load", () => {
       if (signal.aborted) return;
       activePrefs = readPreferences();
       const val = input.value.trim();
-      void search(val.length >= 2 ? val : null, signal);
+      scheduleSearch(val.length >= 2 ? val : null);
     },
     { signal },
   );

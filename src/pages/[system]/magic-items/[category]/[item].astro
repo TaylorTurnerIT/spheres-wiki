@@ -109,6 +109,7 @@ const { html: itemHtml, headings: itemHeadings } = formattedBody
       system: item.system,
     })
   : { html: "", headings: [] };
+const orderedTagIds = buildOrderedTagIds(item, bookMetaMap, tagMap);
 ---
 
 <EntryDetailPage
@@ -122,7 +123,7 @@ const { html: itemHtml, headings: itemHeadings } = formattedBody
   ]}
   name={item.name}
   transitionName={`entry-title-${item.id}`}
-  tagIds={buildOrderedTagIds(item, bookMetaMap, tagMap)}
+  tagIds={orderedTagIds}
   tagMap={tagMap}
   bookMetaMap={bookMetaMap}
   sourceBook={bookMetaMap.get(item.sourceBook)}
@@ -138,7 +139,7 @@ const { html: itemHtml, headings: itemHeadings } = formattedBody
   pagefindMeta={{
     title: item.name,
     subtitle: categoryLabel,
-    tags: item.tags.join(", "),
+    tags: orderedTagIds.join(", "),
     type: "magic-item",
     system: sysConfig.label,
   }}
