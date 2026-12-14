@@ -2,6 +2,7 @@
 id: "faction"
 name: "Faction"
 icon: "faction"
+description: "Operatives of the Faction sphere are adept at running organizations, directing retainers, and allocating faction resources."
 tags: []
 sectionDefinitions:
   - label: "Talents"

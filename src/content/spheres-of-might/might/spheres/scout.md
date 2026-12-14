@@ -2,6 +2,7 @@
 id: "scout"
 name: "Scout"
 icon: "scout"
+description: "Training in the Scout sphere teaches stealth, hazard detection, tracking, and identifying creature weaknesses."
 tags: []
 sectionDefinitions:
   - label: "Talents"

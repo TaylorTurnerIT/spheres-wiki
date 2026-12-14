@@ -48,8 +48,6 @@ sectionDefinitions:
 
 The Polished Dark Sphere is a reworked version of the *Ultimate Spheres of Power* Dark Sphere.
 
-*You learn to create, manipulate, and shape darkness.*
-
 You gain the *gloom* and *cloak* sphere abilities.
 
 [Cloak]

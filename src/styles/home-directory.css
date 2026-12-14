@@ -141,6 +141,28 @@
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 768px) {
+  .home-index-row {
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+  .home-topic-systems {
+    gap: var(--sp-1) var(--sp-2);
+    margin-top: 4px;
+  }
+  .home-topic-system {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    background: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-muted)) 10%,
+      transparent
+    );
+  }
+}
 @media (max-width: 600px) {
   .home-topics {
     grid-template-columns: 1fr;

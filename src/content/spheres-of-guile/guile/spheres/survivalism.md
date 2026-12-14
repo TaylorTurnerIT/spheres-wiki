@@ -2,6 +2,7 @@
 id: "survivalism"
 name: "Survivalism"
 icon: "survivalism"
+description: "Operatives of the Survivalism sphere harness nature, harvesting slain beasts and shifting earth and rock to their advantage."
 tags: []
 sectionDefinitions:
   - label: "Talents"

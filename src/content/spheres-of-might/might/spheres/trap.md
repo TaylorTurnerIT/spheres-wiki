@@ -2,6 +2,7 @@
 id: "trap"
 name: "Trap"
 icon: "trap"
+description: "Practitioners of the Trap sphere rapidly craft and deploy temporary battlefield traps."
 tags: []
 sectionDefinitions:
   - label: "Talents"
