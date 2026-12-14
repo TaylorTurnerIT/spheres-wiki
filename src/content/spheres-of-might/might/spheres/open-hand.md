@@ -2,6 +2,7 @@
 id: "open-hand"
 name: "Open Hand"
 icon: "open-hand"
+description: "Open Hand practitioners are unarmed combat masters known for varied styles and unorthodox techniques."
 tags: []
 sectionDefinitions:
   - label: "Talents"

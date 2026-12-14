@@ -18,6 +18,7 @@ import {
   requestThemeChange,
   systemThemeLabel,
   themeChoice,
+  themeLabel,
 } from "@/lib/themeSwitch";
 import type { PowerEdition } from "@/lib/types";
 
@@ -68,7 +69,17 @@ const bindTheme: Binder = (page) => {
     syncCustomOption(page);
     const label = find(page, "[data-pref-system-label]");
     if (label) label.textContent = systemThemeLabel();
-    const active = themeChoice(readThemeState().selection);
+    const state = readThemeState();
+    const active = themeChoice(state.selection);
+    const activePreset = find(page, "[data-pref-active-preset]");
+    if (activePreset) {
+      activePreset.textContent =
+        state.selection.mode === "preset"
+          ? `Active: ${themeLabel(state)}`
+          : state.selection.mode === "custom"
+            ? "Custom active"
+            : "System active";
+    }
     for (const radio of radios) radio.checked = radio.value === active;
   };
 

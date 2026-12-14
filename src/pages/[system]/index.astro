@@ -176,6 +176,7 @@ const quickLinksBySystem: Record<string, Array<{ href: string; label: string }>>
     { href: "/pages/?system=champions", label: "All Champions pages" },
     { href: "/prestige-classes/", label: "Prestige classes" },
     { href: "/feats/", label: "Browse all feats" },
+    { href: "/magic-items/?system=champions", label: "Browse all magic items" },
     { href: "/archetypes/", label: "Browse all archetypes" },
   ],
 };
@@ -195,29 +196,17 @@ const systemQuickLinks = quickLinksBySystem[system];
   <div class="gs-grid">
     {cards.flatMap(card => card.href ? editionLinks(card).map(link => (
       <a href={url(link.href)} class="gs-card" data-astro-prefetch="hover" data-provenance={link.provenance}>
-        <div class="gs-card-icon">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 3h5a1 1 0 0 1 1 1v9H2V3zM14 3H9a1 1 0 0 0-1 1v9h6V3z"/>
-          </svg>
-        </div>
         <div class="gs-card-body">
           <div class="gs-card-title">{card.title}</div>
           <div class="gs-card-desc">{card.desc}</div>
         </div>
-        <span class="gs-card-arrow" aria-hidden="true">→</span>
       </a>
     )) : [(
       <button type="button" class="gs-card" disabled title="Coming soon">
-        <div class="gs-card-icon">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 3h5a1 1 0 0 1 1 1v9H2V3zM14 3H9a1 1 0 0 0-1 1v9h6V3z"/>
-          </svg>
-        </div>
         <div class="gs-card-body">
           <div class="gs-card-title">{card.title}</div>
           <div class="gs-card-desc">{card.desc}</div>
         </div>
-        <span class="gs-card-arrow" aria-hidden="true">→</span>
       </button>
     )])}
   </div>
@@ -235,7 +224,7 @@ const systemQuickLinks = quickLinksBySystem[system];
 
       {system === 'power' && (
         <>
-          <SectionHeading level="eyebrow" label={sysConfig.classLabel} style="margin-top: 0;" />
+          <SectionHeading level="eyebrow" label={sysConfig.classLabel} />
           <div class="class-lists">
             {powerTierGroups.map(group => (
               <div class="class-tier-group">
@@ -249,10 +238,9 @@ const systemQuickLinks = quickLinksBySystem[system];
 
       {system !== 'power' && classes.length > 0 && (
         <>
-          <SectionHeading level="eyebrow" label={sysConfig.classLabel} style="margin-top: 0;" />
+          <SectionHeading level="eyebrow" label={sysConfig.classLabel} />
           <div class="class-lists">
             <div class="class-tier-group">
-              <div class="class-tier-label">Classes</div>
               <ClassRoster system={system} classes={classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
             </div>
           </div>
@@ -273,7 +261,7 @@ const systemQuickLinks = quickLinksBySystem[system];
     </div>
 
     <div class="quick-links-column">
-      <SectionHeading level="eyebrow" label="Quick Links" style="margin-top: 0;" />
+      <SectionHeading level="eyebrow" label="Quick Links" />
       <div class="quick-links-grid">
 
         {system === 'power' && (
@@ -297,10 +285,11 @@ const systemQuickLinks = quickLinksBySystem[system];
               <ul class="quick-links-list">
                 <li><a href={url("/power/casting-traditions/")}>Casting Traditions</a></li>
                 <li data-provenance="edition:ultimate"><a href={url("/power/using-spheres-of-power/#stacking-oaths")}>Stacking Oaths</a></li>
-                <li data-pref-provenance="edition:ultimate"><a href={url("/power/articles/about-advanced-magic/#wild-magic")}>Wild Magic</a></li>
-                <li data-pref-provenance="edition:original"><a href={url("/power/articles/about-advanced-magic-sop/#wild-magic")}>Wild Magic</a></li>
+                <li data-provenance="edition:ultimate"><a href={url("/power/articles/about-advanced-magic/#wild-magic")}>Wild Magic</a></li>
+                <li data-provenance="edition:original"><a href={url("/power/articles/about-advanced-magic-sop/#wild-magic")}>Wild Magic</a></li>
                 <li><a href={url("/pages/?system=power")}>All Spheres of Power pages</a></li>
                 <li><a href={url("/prestige-classes/")}>Prestige classes</a></li>
+                <li><a href={url("/archetypes/?system=power")}>Browse all archetypes</a></li>
               </ul>
             </div>
           </>

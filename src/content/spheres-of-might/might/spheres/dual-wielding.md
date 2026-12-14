@@ -2,6 +2,7 @@
 id: "dual-wielding"
 name: "Dual Wielding"
 icon: "dual-wielding"
+description: "Dual wielders train in ambidextrous techniques to fight with double weapons or two weapons simultaneously."
 tags: []
 sectionDefinitions:
   - label: "Talents"

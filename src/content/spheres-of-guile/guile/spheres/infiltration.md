@@ -2,6 +2,7 @@
 id: "infiltration"
 name: "Infiltration"
 icon: "infiltration"
+description: "Operatives of the Infiltration sphere train to avoid scrutiny, move stealthily, and outsmart traps."
 tags: []
 sectionDefinitions:
   - label: "Talents"

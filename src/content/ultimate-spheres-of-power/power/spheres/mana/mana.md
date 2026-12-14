@@ -2,6 +2,7 @@
 id: "mana"
 name: "Mana"
 icon: mana
+description: "You manipulate magical energy, expunging power from casters, forming manabonds, and bending the rules of magic."
 tags: []
 sectionDefinitions:
   - label: "Talents"

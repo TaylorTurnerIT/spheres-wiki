@@ -145,7 +145,10 @@ const scores = [
         </div>
 
         <details class="tb-block">
-          <summary class="tb-title">Fine-tune individual colors</summary>
+          <summary class="tb-title">
+            <span class="tb-chevron" aria-hidden="true">▸</span>
+            Fine-tune individual colors
+          </summary>
           <div class="tb-colors">
             {EDITABLE_TOKENS.map((token) => (
               <div class="tb-color-row">
@@ -210,7 +213,7 @@ const scores = [
     </div>
 
     <div class="tb-block">
-      <div class="tb-buttons">
+      <div class="tb-buttons tb-buttons--footer">
         <button type="button" class="btn btn--solid" data-tb-action="apply">
           Apply &amp; Save Custom Theme
         </button>
@@ -282,8 +285,32 @@ const scores = [
   }
 
   summary.tb-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
     cursor: pointer;
     min-height: 28px;
+    list-style: none;
+    user-select: none;
+  }
+
+  summary.tb-title::-webkit-details-marker {
+    display: none;
+  }
+
+  .tb-chevron {
+    display: inline-block;
+    color: var(--clr-muted);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  details[open] > summary.tb-title .tb-chevron {
+    transform: rotate(90deg);
+  }
+
+  summary.tb-title:hover .tb-chevron,
+  summary.tb-title:hover {
+    color: var(--clr-active);
   }
 
   .tb-label {
@@ -386,6 +413,26 @@ const scores = [
     cursor: not-allowed;
   }
 
+  .tb-buttons [data-tb-action="delete"]:not(:disabled):hover {
+    border-color: var(--clr-brand);
+    color: var(--clr-brand);
+  }
+
+  @media (min-width: 641px) {
+    .tb-buttons--footer {
+      gap: 6px;
+    }
+
+    .tb-buttons--footer .btn {
+      padding-inline: 9px;
+      letter-spacing: 0.04em;
+    }
+
+    .tb-buttons [data-tb-action="delete"] {
+      margin-left: auto;
+    }
+  }
+
   .tb-colors {
     display: flex;
     flex-direction: column;
@@ -413,6 +460,7 @@ const scores = [
   .tb-hex {
     width: 100%;
     font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
   }
 
   /* Every color below resolves against the draft tokens set inline. */

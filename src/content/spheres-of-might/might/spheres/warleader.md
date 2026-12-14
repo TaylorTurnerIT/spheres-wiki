@@ -2,6 +2,7 @@
 id: "warleader"
 name: "Warleader"
 icon: "warleader"
+description: "Warleader practitioners organize, rally, and direct allies in battle with tactics and shouts."
 tags: []
 sectionDefinitions:
   - label: "Talents"

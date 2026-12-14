@@ -114,4 +114,13 @@ describe("home directory links", () => {
       }
     }
   });
+
+  it("includes Magic Items in the Indexes card", () => {
+    expect(HOME_INDEX_BOX.links).toContainEqual({
+      label: "Magic Items",
+      description: "Enchanted gear & implements",
+      href: "/magic-items/",
+      icon: "magic-items",
+    });
+  });
 });

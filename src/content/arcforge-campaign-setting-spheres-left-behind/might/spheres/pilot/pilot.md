@@ -25,8 +25,6 @@ sectionDefinitions:
 
 **Wiki Note:** The Pilot Sphere was first published in Arcforge Campaign Setting: Spheres Left Behind by Legendary Games, making it a 3PP sphere. Since it's a full 3PP sphere, all extra material - including legendary talents, feats, and character options relating to this sphere - is kept on this page.
 
-Pilots excel at getting the most out of whatever vehicle they command, be it a motorbike, a flying galleon, or a starfaring dreadnought.
-
 When you gain the Pilot sphere, you gain one of the following packages with its included abilities. You may take the Expanded Piloting talent to gain additional packages.
 
 Each package has an associated movement mode and an associated skill. Some abilities require you to be using an associated movement mode to function. When you gain a package, you gain 5 ranks in its associated skill, plus 5 ranks per additional talent spent in the Pilot sphere (maximum ranks equal to your total Hit Dice). If you already have ranks in the associated skill you may immediately retrain them, but you do not get to retrain when only temporarily gaining talents, such as through the armiger's customized weapons class feature. In addition, you gain the following ability.
