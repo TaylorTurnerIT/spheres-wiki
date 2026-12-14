@@ -47,9 +47,3 @@ A shatter shot is a special type of alchemical cartridge designed to hold a sing
 
 **Price** 25 gp; **Weight** -
 A splatter shot is a special type of alchemical cartridge designed for firearms with the scatter weapon quality. A splatter shot is designed to hold 2 doses of a contact or injury poison; if only loaded with one dose or a dose from 2 different poisons, it is ineffective. When fired, every target damaged by the scatter shot are also affected by the included poison. Filling a splatter shot requires a full-round action.
-
----
-
-### Wiki Weapons
-
-The following weapons were created by the Wiki or by members of the community, using the guidelines presented in Spheres of Power.
