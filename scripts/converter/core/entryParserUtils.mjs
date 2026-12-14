@@ -450,7 +450,7 @@ export function resolveEntryBook({
  * Build a converted Markdown article item from remaining raw Wikidot prose.
  * @param {string} rawArticle
  * @param {{ articleId: string, articleName: string, defaultBook: string, systemDir: string, edition: string | null, lexicon: ReturnType<typeof loadBookLexicon>, linkResolver: ((target: string) => string | null) | null }} context
- * @returns {{ relPath: string, frontmatter: { id: string, name: string, edition?: string, tags: string[], [key: string]: unknown }, body: string, sourceBlock: string } | null}
+ * @returns {{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags: string[], [key: string]: unknown }, body: string, sourceBlock: string } | null}
  */
 export function buildArticleFromRaw(rawArticle, context) {
   const trimmed = String(rawArticle ?? "").trim();

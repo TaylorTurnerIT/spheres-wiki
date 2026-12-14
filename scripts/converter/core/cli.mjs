@@ -6,9 +6,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { parseArchetypePage } from "../parsers/archetype.mjs";
 import { parseArticlePage } from "../parsers/article.mjs";
+import { parseClassPage } from "../parsers/class.mjs";
 import { parseFeatsPage } from "../parsers/feats.mjs";
 import { parseMagicItemsPage } from "../parsers/magicItems.mjs";
+import { parseSpherePage } from "../parsers/sphere.mjs";
 import { parseTraditionsPage } from "../parsers/traditions.mjs";
 import { classifyArchivePage } from "./classifier.mjs";
 import { loadBookLexicon } from "./lexicon.mjs";
@@ -43,14 +46,18 @@ const INVENTORY_CATEGORY_MAP = new Map([
   ["class-subpage", "archetype"],
 ]);
 
-const SKIPPED_CATEGORIES = new Set(["meta", "out-of-scope"]);
+const CATEGORY_PARSERS = {
+  archetype: parseArchetypePage,
+  article: parseArticlePage,
+  class: parseClassPage,
+  feats: parseFeatsPage,
+  "magic-items": parseMagicItemsPage,
+  "prestige-class": parseClassPage,
+  sphere: parseSpherePage,
+  traditions: parseTraditionsPage,
+};
 
-const CATEGORY_PARSERS = new Map([
-  ["article", parseArticlePage],
-  ["feats", parseFeatsPage],
-  ["magic-items", parseMagicItemsPage],
-  ["traditions", parseTraditionsPage],
-]);
+const SKIPPED_CATEGORIES = new Set(["meta", "out-of-scope"]);
 
 function resolveArchiveDir(explicitDir) {
   if (explicitDir) return path.resolve(explicitDir);
@@ -279,6 +286,9 @@ function summarizeBenchmark(pipelineResult, pageStats) {
   for (const w of pipelineResult.warnings.slice(0, 15)) {
     console.log(`  WARN:  ${w}`);
   }
+  for (const q of pipelineResult.quarantined.slice(0, 15)) {
+    console.log(`  QUARANTINE: ${JSON.stringify(q)}`);
+  }
 }
 
 function orderSlugsNonOldFirst(slugs) {
@@ -289,32 +299,78 @@ function orderSlugsNonOldFirst(slugs) {
   });
 }
 
-function handleNonSupportedCategory(slug, cls, state) {
+function resolveCategoryParser(slug, cls, state) {
   if (SKIPPED_CATEGORIES.has(cls.category)) {
     state.pageStats.skipped++;
-    if (state.totalSlugs <= 5)
+    if (state.totalSlugs <= 5) {
       console.log(`[${slug}] skipped (${cls.category})`);
-    return true;
+    }
+    return null;
   }
-  if (!CATEGORY_PARSERS.has(cls.category)) {
+  const parser = Object.hasOwn(CATEGORY_PARSERS, cls.category)
+    ? CATEGORY_PARSERS[cls.category]
+    : null;
+  if (!parser) {
     state.pageStats.pending++;
     if (state.totalSlugs <= 5) {
       console.log(
         `[${slug}] parser-pending (category=${cls.category}, system=${cls.system ?? "none"}, book=${cls.defaultBook ?? "none"})`,
       );
     }
-    return true;
+    return null;
   }
-  return false;
+  return parser;
+}
+
+function inferBatchCollisionType(parts) {
+  const dirs = [
+    "talents",
+    "feats",
+    "magic-items",
+    "articles",
+    "classes",
+    "class-features",
+    "class-traits",
+    "archetypes",
+    "archetype-features",
+    "casting-traditions",
+    "spheres",
+  ];
+  return dirs.find((dir) => parts.includes(dir)) ?? "entry";
 }
 
 function buildItemCollisionKey(item) {
   const parts = item.relPath.split("/");
   const book = parts[0] ?? "";
   const system = parts[1] ?? "";
+  const entryType = inferBatchCollisionType(parts);
   const edition = item.frontmatter?.edition ?? "";
   const id = item.frontmatter?.id ?? "";
-  return `${book}:${system}:${edition}:${id}`;
+  return `${book}:${system}:${entryType}:${edition}:${id}`;
+}
+
+function disambiguateBatchTalent(item, parts, state) {
+  const [book = "", sys = ""] = parts;
+  const ed = item.frontmatter?.edition ?? "";
+  const id = item.frontmatter?.id ?? "";
+  const tKey = `${book}:${sys}:${ed}:${id}`;
+  const prevSphere = state.seenTalentKeys.get(tKey);
+  const sphereIdx = parts.indexOf("spheres");
+  const sphereId = sphereIdx >= 0 ? parts[sphereIdx + 1] : "";
+  if (prevSphere && prevSphere !== sphereId && sphereId) {
+    const nextId = `${id}-${sphereId}`;
+    const nextRelPath = item.relPath.replace(
+      `/talents/${id}.md`,
+      `/talents/${nextId}.md`,
+    );
+    return {
+      ...item,
+      relPath: nextRelPath,
+      frontmatter: { ...item.frontmatter, id: nextId },
+    };
+  }
+  state.seenTalentKeys.set(tKey, sphereId);
+  return item;
 }
 
 function disambiguateCategoryCollision(prev, item) {
@@ -342,19 +398,25 @@ function mergeOrDisambiguateDuplicate(prev, item) {
   return false;
 }
 
-function appendParsedItems(parsed, state) {
-  for (const item of parsed.items) {
-    if (state.seenPaths.has(item.relPath)) continue;
-    const key = buildItemCollisionKey(item);
-    const prev = state.seenKeys.get(key);
-    if (prev && !mergeOrDisambiguateDuplicate(prev, item)) continue;
-    const finalKey = buildItemCollisionKey(item);
-    if (state.seenPaths.has(item.relPath) || state.seenKeys.has(finalKey)) {
-      continue;
-    }
-    state.seenPaths.add(item.relPath);
-    state.seenKeys.set(finalKey, item);
-    state.planned.push(item);
+function acceptBatchItem(slug, rawItem, state) {
+  if (slug.startsWith("old-") && state.seenPaths.has(rawItem.relPath)) return;
+  const parts = rawItem.relPath.split("/");
+  const item = parts.includes("talents")
+    ? disambiguateBatchTalent(rawItem, parts, state)
+    : rawItem;
+  if (state.seenPaths.has(item.relPath)) return;
+  const prev = state.seenKeys.get(buildItemCollisionKey(item));
+  if (prev && !mergeOrDisambiguateDuplicate(prev, item)) return;
+  const finalKey = buildItemCollisionKey(item);
+  if (state.seenPaths.has(item.relPath) || state.seenKeys.has(finalKey)) return;
+  state.seenPaths.add(item.relPath);
+  state.seenKeys.set(finalKey, item);
+  state.planned.push(item);
+}
+
+function appendParsedItems(slug, parsed, state) {
+  for (const rawItem of parsed.items) {
+    acceptBatchItem(slug, rawItem, state);
   }
   state.quarantined.push(...parsed.quarantined);
 }
@@ -374,10 +436,10 @@ function processArchiveSlug(slug, state) {
     contentDir: opts.contentDir,
   });
   if (opts.category && cls.category !== opts.category) return true;
-  if (handleNonSupportedCategory(slug, cls, state)) return true;
+  const parser = resolveCategoryParser(slug, cls, state);
+  if (!parser) return true;
 
   state.pageStats.parsed++;
-  const parser = CATEGORY_PARSERS.get(cls.category);
   const parsed = parser({
     slug,
     rawText,
@@ -386,7 +448,7 @@ function processArchiveSlug(slug, state) {
     contentDir: opts.contentDir,
     linkResolver,
   });
-  appendParsedItems(parsed, state);
+  appendParsedItems(slug, parsed, state);
   return true;
 }
 
@@ -411,6 +473,7 @@ function runConvertMode(slugs, opts, lexicon) {
     linkResolver: buildRepoLinkResolver(opts.contentDir),
     seenPaths: new Set(),
     seenKeys: new Map(),
+    seenTalentKeys: new Map(),
     planned: [],
     quarantined: [],
     pageStats: { parsed: 0, pending: 0, skipped: 0 },
