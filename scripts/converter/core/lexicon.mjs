@@ -282,6 +282,11 @@ function scanBracketKeys(lexicon, rawKeys, defaultBook) {
  * Resolve the canonical book slug and edition from bracket citations, source
  * lines, DTRPG product IDs, or a default fallback book.
  */
+/**
+ * Resolve a book slug and edition from DTRPG IDs, bracket keys, and/or Source line.
+ * @param {{ lexicon?: ReturnType<typeof loadBookLexicon>, bracketKeys?: string[], sourceLine?: string, dtrpgIds?: Array<string | number>, defaultBook?: string | null, contentDir?: string }} [input]
+ * @returns {{ slug: string | null, edition: string | null, matchedBy: string, warning?: string }}
+ */
 export function resolveBookFromSource({
   lexicon,
   bracketKeys = [],
