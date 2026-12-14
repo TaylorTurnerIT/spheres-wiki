@@ -4,9 +4,16 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { visit } from "unist-util-visit";
 import rehypeTableScroll from "./rehypeTableScroll";
 import remarkEntryLinks from "./remarkEntryLinks";
 import type { PowerEdition } from "./types";
+
+export interface FragmentHeading {
+  id: string;
+  label: string;
+  depth: 2 | 3;
+}
 
 export type BodySegment =
   | { type: "markdown"; text: string }
@@ -67,21 +74,92 @@ export function splitBodyOnMarkers(body: string | undefined): BodySegment[] {
   return segments;
 }
 
-const processor = (base: string, edition?: PowerEdition) =>
+function extractHastText(node: any): string {
+  if (node?.type === "text" && typeof node.value === "string") {
+    return node.value;
+  }
+  if (!Array.isArray(node?.children)) return "";
+  return node.children.map(extractHastText).join("");
+}
+
+function slugifyFragmentHeading(text: string): string {
+  const slug = text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/[\s-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || "section";
+}
+
+function nextHeadingSlug(baseSlug: string, usedSlugs: Set<string>): string {
+  if (!usedSlugs.has(baseSlug)) {
+    usedSlugs.add(baseSlug);
+    return baseSlug;
+  }
+  let suffix = 2;
+  while (usedSlugs.has(`${baseSlug}-${suffix}`)) {
+    suffix += 1;
+  }
+  const unique = `${baseSlug}-${suffix}`;
+  usedSlugs.add(unique);
+  return unique;
+}
+
+function rehypeFragmentHeadings(
+  headings?: FragmentHeading[],
+  usedSlugs: Set<string> = new Set(),
+) {
+  return (tree: any) => {
+    if (!headings) return;
+    visit(tree, "element", (node: any) => {
+      const tag = node.tagName?.toLowerCase();
+      if (tag !== "h2" && tag !== "h3") return;
+      const label = extractHastText(node).trim();
+      if (!label) return;
+      const existingId =
+        typeof node.properties?.id === "string" ? node.properties.id : "";
+      const id =
+        existingId || nextHeadingSlug(slugifyFragmentHeading(label), usedSlugs);
+      node.properties ??= {};
+      node.properties.id = id;
+      headings.push({ id, label, depth: tag === "h2" ? 2 : 3 });
+    });
+  };
+}
+
+const processor = (
+  base: string,
+  edition?: PowerEdition,
+  headings?: FragmentHeading[],
+  usedSlugs?: Set<string>,
+) =>
   unified()
     .use(remarkParse)
     .use(remarkEntryLinks, { base, edition })
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
+    .use(rehypeFragmentHeadings, headings, usedSlugs)
     .use(rehypeTableScroll)
     .use(rehypeStringify, { allowDangerousHtml: true });
 
 export async function renderMarkdownFragment(
   md: string,
-  options?: { edition?: PowerEdition },
+  options?: {
+    edition?: PowerEdition;
+    headings?: FragmentHeading[];
+    usedSlugs?: Set<string>;
+  },
 ): Promise<string> {
   const base = import.meta.env.BASE_URL;
-  const file = await processor(base, options?.edition).process(md);
+  const file = await processor(
+    base,
+    options?.edition,
+    options?.headings,
+    options?.usedSlugs,
+  ).process(md);
   return String(file);
 }

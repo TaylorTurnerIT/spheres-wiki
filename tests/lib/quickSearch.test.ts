@@ -479,4 +479,54 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
       false,
     );
   });
+
+  it("shows a Searching… row while the search manifest is still fetching", async () => {
+    vi.resetModules();
+    const { attachQuickSearch: attachFreshQuickSearch } = await import(
+      "../../src/lib/quickSearch"
+    );
+    let resolveManifest: (v: unknown) => void = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockReturnValue(
+        new Promise((resolve) => {
+          resolveManifest = resolve;
+        }),
+      ),
+    );
+
+    document.body.innerHTML = `
+      <input id="page-search" type="search" />
+      <div id="search-results" hidden></div>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+
+    attachFreshQuickSearch({ input, resultsDiv, signal: controller.signal });
+    expect(
+      document.getElementById("quick-search-narrow-styles"),
+    ).not.toBeNull();
+
+    input.value = "al";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+
+    expect(resultsDiv.hidden).toBe(false);
+    expect(resultsDiv.textContent).toContain("Searching…");
+
+    resolveManifest({
+      ok: true,
+      json: async () => [
+        {
+          url: "/spheres-wiki/power/alteration/",
+          title: "Alteration",
+          system: "Spheres of Power",
+          type: "sphere",
+          tags: "",
+        },
+      ],
+    });
+    await vi.waitFor(() => {
+      expect(resultsDiv.textContent).toContain("Alteration");
+    });
+  });
 });

@@ -461,4 +461,96 @@ describe("complete bounded search V90", () => {
     expect(renderedTitles()).toEqual(["Legacy Alteration", "Sage"]);
     expect(document.querySelector("#sp-status")?.textContent).toBe("2 results");
   });
+
+  it("HTML-escapes untrusted metadata, supports active/empty reset buttons, and loads more on button click", async () => {
+    document.body.innerHTML = `
+      <input id="sp-input" />
+      <div id="sp-data" data-spheres='["Spellhacking"]' data-tags='[]'></div>
+      <div id="sp-status"></div>
+      <div id="sp-active-bar" hidden><button id="sp-active-reset" type="button">Reset filters</button></div>
+      <div id="sp-results"></div>
+      <button id="sp-load-more" type="button" hidden>Load more results</button>
+      <select id="sp-system-select"></select><select id="sp-type-select"></select>
+      <select id="sp-sphere-select"></select><select id="sp-tag-select"></select>`;
+
+    const page1 = handles(40, { system: "Spheres of Power" });
+    const page2 = handles(5, { system: "Spheres of Power" });
+    nativeSearch.mockResolvedValue({
+      results: [
+        {
+          data: async () =>
+            result("A <script>alert(1)</script> Talent", {
+              system: "Spheres of Power",
+              type: "talent",
+              sphere: "Blood <Magic>",
+              tags: "evil<tag>",
+            }),
+        },
+        ...page1.slice(1),
+        ...page2,
+      ],
+    });
+
+    history.replaceState({}, "", "?q=alert");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const resultsEl = document.querySelector("#sp-results") as HTMLElement;
+    expect(resultsEl.querySelector("script")).toBeNull();
+    expect(resultsEl.querySelector(".talent-name")?.textContent).toBe(
+      "A <script>alert(1)</script> Talent",
+    );
+    expect(
+      resultsEl.querySelector('[data-tag="sphere-name"]')?.textContent,
+    ).toBe("Blood <Magic>");
+    expect(resultsEl.querySelector('[data-tag="evil<tag>"]')?.textContent).toBe(
+      "evil<tag>",
+    );
+
+    const activeBar = document.querySelector<HTMLElement>("#sp-active-bar");
+    expect(activeBar?.hidden).toBe(false);
+
+    const loadMoreBtn = document.querySelector<HTMLButtonElement>(
+      "#sp-load-more",
+    ) as HTMLButtonElement;
+    expect(loadMoreBtn.hidden).toBe(false);
+    loadMoreBtn.click();
+    await flush();
+    expect(document.querySelectorAll(".sp-result")).toHaveLength(45);
+    expect(loadMoreBtn.hidden).toBe(true);
+
+    // Empty state renders a working Reset filters button
+    nativeSearch.mockResolvedValueOnce({ results: [] });
+    input("zzznomatch");
+    await vi.advanceTimersByTimeAsync(220);
+    await flush();
+    const emptyReset =
+      resultsEl.querySelector<HTMLButtonElement>("[data-sp-reset]");
+    expect(emptyReset).not.toBeNull();
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => [
+          {
+            url: "/spheres-wiki/power/alteration/",
+            title: "Alteration",
+            system: "Spheres of Power",
+            type: "sphere",
+            sphere: "",
+            tags: "",
+            provenance: "",
+          },
+        ],
+      }),
+    );
+    emptyReset?.click();
+    await flush();
+    expect(
+      (document.querySelector("#sp-input") as HTMLInputElement).value,
+    ).toBe("");
+    expect(activeBar?.hidden).toBe(true);
+    expect(resultsEl.textContent).toContain("Alteration");
+  });
 });

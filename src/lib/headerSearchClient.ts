@@ -2,6 +2,7 @@
 // Header search bar and quick-search panel client logic.
 
 import { SYSTEMS } from "@/config/site";
+import { escapeHtml } from "@/lib/html";
 import { getSphereSubtitle } from "@/lib/searchData";
 import { url } from "@/lib/url";
 
@@ -30,13 +31,15 @@ const CATEGORY_CONFIG: Array<{ key: string; label: string; max: number }> = [
   { key: "other", label: "OTHER", max: 2 },
 ];
 
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+const TIER_LABELS: Record<string, string> = {
+  base: "Base Ability",
+  basic: "Basic",
+  advanced: "Advanced",
+};
+
+function formatTierLabel(tier: string): string {
+  const lower = tier.trim().toLowerCase();
+  return TIER_LABELS[lower] ?? tier;
 }
 
 function relativeUrlSegments(itemUrl: string): string[] {
@@ -324,7 +327,7 @@ function renderItemIcon(
 function renderBadges(item: HeaderSearchItem): string {
   let out = "";
   if (item.tier) {
-    out += `<span class="search-badge">${escapeHtml(item.tier)}</span>`;
+    out += `<span class="search-badge">${escapeHtml(formatTierLabel(item.tier))}</span>`;
   }
   if (item.tags && item.tags.length > 0) {
     const mainTag =
@@ -338,7 +341,7 @@ function renderBadges(item: HeaderSearchItem): string {
         );
       }) || item.tags[0];
     if (mainTag && mainTag.toLowerCase() !== (item.tier || "").toLowerCase()) {
-      const label = mainTag.toLowerCase() === "base" ? "Base Ability" : mainTag;
+      const label = formatTierLabel(mainTag);
       out += `<span class="search-badge">${escapeHtml(label)}</span>`;
     }
   }
@@ -393,9 +396,9 @@ export function renderResultsPanel(
   if (totalRendered === 0) {
     html = `
       <div class="search-panel-empty">No results found for "${escapeHtml(query)}"</div>
-      <div class="search-panel-footer">
+      <div class="search-panel-footer" style="flex-wrap:wrap;gap:6px 12px">
         <span class="search-panel-see-all-spacer"></span>
-        <div class="search-panel-hints">
+        <div class="search-panel-hints" style="flex-wrap:wrap;gap:4px 10px">
           <span class="search-panel-hint">esc close</span>
           <span class="search-panel-hint">/ to focus</span>
         </div>
@@ -410,9 +413,9 @@ export function renderResultsPanel(
       : `<span class="search-panel-see-all-spacer"></span>`;
 
   html += `
-    <div class="search-panel-footer">
+    <div class="search-panel-footer" style="flex-wrap:wrap;gap:6px 12px">
       ${seeAllLink}
-      <div class="search-panel-hints">
+      <div class="search-panel-hints" style="flex-wrap:wrap;gap:4px 10px">
         <span class="search-panel-hint">↑ ↓ navigate</span>
         <span class="search-panel-hint">↵ open</span>
         <span class="search-panel-hint">esc close</span>

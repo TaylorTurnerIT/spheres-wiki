@@ -1154,4 +1154,82 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(status.dataset.state).toBe("done");
   });
+
+  it("shows live visible counts and resets sort back to asc on resetFilters", async () => {
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.removeAttribute("data-tail-url");
+    const tbody = document.querySelector(".browse-letter-group");
+    if (!tbody) throw new Error("Missing tbody");
+    tbody.innerHTML = `
+      <tr class="browse-row power" data-name="alpha" data-search="alpha" data-system="power" data-category="general" data-tags="" data-href="/power/feats/general/alpha/"><td>Alpha</td></tr>
+      <tr class="browse-row power" data-name="beta" data-search="beta" data-system="power" data-category="general" data-tags="" data-href="/power/feats/general/beta/"><td>Beta</td></tr>
+    `;
+    document.querySelector("#feats-table")?.insertAdjacentHTML(
+      "beforebegin",
+      `<p id="feats-count"></p>
+       <div id="feats-active-bar" hidden>
+         <span id="feats-active-text"></span>
+         <button id="feats-active-reset" type="button">Reset filters</button>
+       </div>`,
+    );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const countEl = document.getElementById("feats-count") as HTMLElement;
+    const activeBar = document.getElementById(
+      "feats-active-bar",
+    ) as HTMLElement;
+    const activeText = document.getElementById(
+      "feats-active-text",
+    ) as HTMLElement;
+    const sort = document.getElementById("feats-sort") as HTMLSelectElement;
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+
+    expect(countEl.hidden).toBe(false);
+    expect(countEl.textContent).toBe("Showing 2 feats");
+    expect(activeBar.hidden).toBe(true);
+
+    sort.value = "desc";
+    sort.dispatchEvent(new Event("change"));
+    await flush();
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(".browse-row"),
+        (r) => r.dataset.name,
+      ),
+    ).toEqual(["beta", "alpha"]);
+
+    search.value = "alpha";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    expect(countEl.hidden).toBe(true);
+    expect(activeBar.hidden).toBe(false);
+    expect(activeText.textContent).toBe("Showing 1 of 2 feats");
+
+    document.getElementById("feats-active-reset")?.click();
+    expect(sort.value).toBe("asc");
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(".browse-row"),
+        (r) => r.dataset.name,
+      ),
+    ).toEqual(["alpha", "beta"]);
+    expect(countEl.hidden).toBe(false);
+    expect(countEl.textContent).toBe("Showing 2 feats");
+  });
+
+  it("keeps static headings intact when data-static-heading is set", async () => {
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.removeAttribute("data-tail-url");
+    root?.setAttribute("data-browse-noun", "Entries");
+    const heading = document.getElementById("feats-heading") as HTMLElement;
+    heading.removeAttribute("data-browse-noun");
+    heading.setAttribute("data-static-heading", "true");
+    heading.textContent = "Combat";
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(heading.textContent).toBe("Combat");
+  });
 });

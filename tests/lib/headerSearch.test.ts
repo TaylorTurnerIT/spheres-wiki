@@ -359,4 +359,41 @@ describe("Header Search Client: magic items", () => {
     expect(html).toContain("MAGIC ITEMS");
     expect(html).not.toContain("not-a-sphere");
   });
+
+  it("formats tier badges cleanly and wraps footer hints for narrow panels", () => {
+    const items: HeaderSearchItem[] = [
+      {
+        url: "/power/alteration/shapeshift/",
+        title: "Shapeshift",
+        type: "talent",
+        sphere: "Alteration",
+        tier: "base",
+      },
+      {
+        url: "/power/alteration/size-change/",
+        title: "Size Change",
+        type: "talent",
+        sphere: "Alteration",
+        tier: "basic",
+      },
+      {
+        url: "/power/alteration/permanent-transformation/",
+        title: "Permanent Transformation",
+        type: "feat",
+        sphere: "Alteration",
+        tier: "advanced",
+      },
+    ];
+
+    const { html } = renderResultsPanel(
+      groupSearchResults(items),
+      {},
+      "shape",
+      5,
+    );
+    expect(html).toContain('<span class="search-badge">Base Ability</span>');
+    expect(html).toContain('<span class="search-badge">Basic</span>');
+    expect(html).toContain('<span class="search-badge">Advanced</span>');
+    expect(html).toContain("flex-wrap:wrap");
+  });
 });
