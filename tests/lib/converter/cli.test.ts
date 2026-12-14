@@ -45,6 +45,21 @@ describe("converter/core/cli", () => {
           "--dry-run",
         ]),
       ).toBe(0);
+
+      fs.writeFileSync(
+        path.join(tmpArchive, "sample-sphere.txt"),
+        "title:Sample Sphere\nBend space.\n++ Warp Step\nTeleport 10 ft.\n++ Sample Sphere Talents\n++++ Quick Step [utility]\nMove fast.\n[[include sop-template]]\n",
+        "utf8",
+      );
+      expect(
+        runCli([
+          "--page",
+          "sample-sphere",
+          "--archive-dir",
+          tmpArchive,
+          "--dry-run",
+        ]),
+      ).toBe(0);
     } finally {
       fs.rmSync(tmpArchive, { recursive: true, force: true });
     }
