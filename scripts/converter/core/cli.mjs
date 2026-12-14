@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { parseArticlePage } from "../parsers/article.mjs";
+import { parseClassPage } from "../parsers/class.mjs";
 import { classifyArchivePage } from "./classifier.mjs";
 import { loadBookLexicon } from "./lexicon.mjs";
 import { buildRepoLinkResolver } from "./markup.mjs";
@@ -41,6 +42,12 @@ const INVENTORY_CATEGORY_MAP = new Map([
 ]);
 
 const SKIPPED_CATEGORIES = new Set(["meta", "out-of-scope"]);
+
+const CATEGORY_PARSERS = {
+  article: parseArticlePage,
+  class: parseClassPage,
+  "prestige-class": parseClassPage,
+};
 
 function resolveArchiveDir(explicitDir) {
   if (explicitDir) return path.resolve(explicitDir);
@@ -286,7 +293,7 @@ function handleNonArticleCategory(slug, cls, state) {
       console.log(`[${slug}] skipped (${cls.category})`);
     return true;
   }
-  if (cls.category !== "article") {
+  if (!Object.hasOwn(CATEGORY_PARSERS, cls.category)) {
     state.pageStats.pending++;
     if (state.totalSlugs <= 5) {
       console.log(
@@ -317,7 +324,8 @@ function processArchiveSlug(slug, state) {
   if (handleNonArticleCategory(slug, cls, state)) return true;
 
   state.pageStats.parsed++;
-  const parsed = parseArticlePage({
+  const parser = CATEGORY_PARSERS[cls.category];
+  const parsed = parser({
     slug,
     rawText,
     classification: cls,
