@@ -9,6 +9,7 @@ import type { PowerEdition } from "./types.js";
 interface Options {
   base?: string;
   edition?: PowerEdition;
+  system?: string;
 }
 
 const ENTRY_TYPES =
@@ -61,19 +62,32 @@ export interface EntryResolvers {
     sphereUrl?: string,
   ) => string | null;
   resolveFeat: (name: string, base: string) => string | null;
+  resolveClass?: (name: string, base: string) => string | null;
 }
 
-function createDefaultResolvers(edition?: PowerEdition): EntryResolvers {
+function createDefaultResolvers(
+  edition?: PowerEdition,
+  system?: string,
+): EntryResolvers {
   return {
     resolveSphere: (name, base) =>
-      getEntryUrlByName("sphere", name, base, undefined, undefined, edition),
+      getEntryUrlByName("sphere", name, base, system, undefined, edition),
     resolveTalent: (name, base, sphereUrl) => {
-      const [system, sphere] =
+      const [urlSystem, sphere] =
         sphereUrl?.split("/").filter(Boolean).slice(-2) ?? [];
-      return getEntryUrlByName("talent", name, base, system, sphere, edition);
+      return getEntryUrlByName(
+        "talent",
+        name,
+        base,
+        urlSystem ?? system,
+        sphere,
+        edition,
+      );
     },
     resolveFeat: (name, base) =>
-      getEntryUrlByName("feat", name, base, undefined, undefined, edition),
+      getEntryUrlByName("feat", name, base, system, undefined, edition),
+    resolveClass: (name, base) =>
+      getEntryUrlByName("class", name, base, system, undefined, edition),
   };
 }
 
@@ -86,9 +100,10 @@ export default function remarkEntryLinks(options: Options = {}) {
     const edition =
       options.edition ??
       resolveEditionForFile(file?.path ?? file?.history?.[0]);
-    const resolvers = edition
-      ? createDefaultResolvers(edition)
-      : defaultResolvers;
+    const resolvers =
+      edition || options.system
+        ? createDefaultResolvers(edition, options.system)
+        : defaultResolvers;
 
     // Pass 1: resolve explicit @type:id links
     visit(tree, "link", (node: any) => {
@@ -333,9 +348,19 @@ export function parsePrerequisiteText(
     }
   }
 
-  // Find bare talent/feat names in unclaimed text
+  // Find bare talent/feat/class names and class-level refs in unclaimed text
   for (const range of buildUnclaimedRanges(text, claimed)) {
     findBareTalents(
+      text.slice(range.start, range.end),
+      range.start,
+      segments,
+      claimed,
+      base,
+      resolvers,
+    );
+  }
+  for (const range of buildUnclaimedRanges(text, claimed)) {
+    findClassLevelRefs(
       text.slice(range.start, range.end),
       range.start,
       segments,
@@ -424,6 +449,80 @@ const STOPWORDS = new Set([
   "both",
 ]);
 
+function isRangeClaimed(
+  claimed: Set<number>,
+  start: number,
+  end: number,
+): boolean {
+  for (let i = start; i < end; i++) {
+    if (claimed.has(i)) return true;
+  }
+  return false;
+}
+
+function claimSegment(
+  segments: TextSegment[],
+  claimed: Set<number>,
+  start: number,
+  end: number,
+  url: string,
+  text: string,
+): void {
+  for (let i = start; i < end; i++) claimed.add(i);
+  segments.push({ start, end, type: "talent", url, text });
+}
+
+function matchClassCandidate(
+  phrase: string,
+  phraseStart: number,
+  base: string,
+  resolvers: EntryResolvers,
+): { name: string; start: number; url: string } | null {
+  if (!resolvers.resolveClass) return null;
+  const words = phrase.split(/\s+/);
+  for (let i = 0; i < words.length; i++) {
+    const candidate = words.slice(i).join(" ");
+    if (STOPWORDS.has(candidate.toLowerCase())) continue;
+    const url = resolvers.resolveClass(candidate, base);
+    if (!url) continue;
+    const relOffset = i === 0 ? 0 : phrase.indexOf(candidate, words[0].length);
+    return { name: candidate, start: phraseStart + relOffset, url };
+  }
+  return null;
+}
+
+function findClassLevelRefs(
+  text: string,
+  offset: number,
+  segments: TextSegment[],
+  claimed: Set<number>,
+  base: string,
+  resolvers: EntryResolvers,
+): void {
+  if (!resolvers.resolveClass) return;
+  const classLevelRe =
+    /([A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){0,2})\s+\d+(?:st|nd|rd|th)?(?:\s+level)?\b/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = classLevelRe.exec(text)) !== null) {
+    const matched = matchClassCandidate(match[1], match.index, base, resolvers);
+    if (!matched) continue;
+
+    const absStart = offset + matched.start;
+    const absEnd = absStart + matched.name.length;
+    if (isRangeClaimed(claimed, absStart, absEnd)) continue;
+
+    claimSegment(
+      segments,
+      claimed,
+      absStart,
+      absEnd,
+      matched.url,
+      matched.name,
+    );
+  }
+}
+
 // fallow-ignore-next-line complexity
 function findBareTalents(
   text: string,
@@ -452,29 +551,16 @@ function findBareTalents(
     if (STOPWORDS.has(name.toLowerCase())) continue;
 
     const entryUrl =
-      resolvers.resolveTalent(name, base) ?? resolvers.resolveFeat(name, base);
+      resolvers.resolveTalent(name, base) ??
+      resolvers.resolveFeat(name, base) ??
+      resolvers.resolveClass?.(name, base);
     if (!entryUrl) continue;
 
     const absStart = offset + matchStart;
     const absEnd = absStart + name.length;
+    if (isRangeClaimed(claimed, absStart, absEnd)) continue;
 
-    let alreadyClaimed = false;
-    for (let i = absStart; i < absEnd; i++) {
-      if (claimed.has(i)) {
-        alreadyClaimed = true;
-        break;
-      }
-    }
-    if (alreadyClaimed) continue;
-
-    for (let i = absStart; i < absEnd; i++) claimed.add(i);
-    segments.push({
-      start: absStart,
-      end: absEnd,
-      type: "talent",
-      url: entryUrl,
-      text: name,
-    });
+    claimSegment(segments, claimed, absStart, absEnd, entryUrl, name);
   }
 }
 

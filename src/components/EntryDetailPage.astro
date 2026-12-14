@@ -11,13 +11,17 @@ import SourceBookCallout from "@/components/SourceBookCallout.astro";
 import TagBadge from "@/components/TagBadge.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import EditionSwitcher from "@/components/EditionSwitcher.astro";
+import ErrataNotice from "@/components/ErrataNotice.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
+import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/lib/articleToc";
 import type { EditionInfo } from "@/lib/editionCounterparts";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
+import { extractEntrySummary } from "@/lib/entrySummary";
+import { renderPrerequisitesHtml } from "@/lib/renderBody";
 import { resolveSystem } from "@/lib/systems";
 import type { BookMeta, PowerEdition, TagEntry } from "@/lib/types";
 
@@ -41,6 +45,16 @@ interface Props {
   /** A Polished rework replaces this entry (adds `superseded:polished`) */
   supersededByPolished?: boolean;
   Content?: any;
+  /** Pre-rendered body HTML when a route formats/renders Markdown directly */
+  bodyHtml?: string;
+  /** Rendered headings for the right-rail "On This Page" TOC */
+  headings?: RenderedHeading[];
+  /** Explicit 1-line summary for SEO meta description */
+  summary?: string;
+  /** Raw Markdown body fallback for SEO meta description extraction */
+  body?: string;
+  /** Book slugs that patched this entry via `modifies` (SPEC V21–V23) */
+  patchBooks?: string[];
   /** data-pagefind-filter values, e.g. ["type:talent", "system:Spheres of Power"] */
   pagefindFilters?: string[];
   /** data-pagefind-meta pairs, e.g. { title, sphere, tier, tags, type } */
@@ -63,6 +77,11 @@ const {
   edition,
   supersededByPolished = false,
   Content,
+  bodyHtml,
+  headings = [],
+  summary,
+  body,
+  patchBooks = [],
   pagefindFilters = [],
   pagefindMeta = {},
   prerequisites,
@@ -76,13 +95,32 @@ const resolvedPagefindMeta = provenance
   ? { ...pagefindMeta, provenance }
   : pagefindMeta;
 const hasSourceBook = isDisplayableSourceBook(sourceBook);
+const visibleHeadings = headings.filter((h) => !h.text.includes(EXCLUDE_SENTINEL));
+const hasDetailToc = visibleHeadings.length >= 2;
+const minHeadingDepth = hasDetailToc
+  ? Math.min(...visibleHeadings.map((h) => h.depth))
+  : 2;
+const patchBookTitles = [
+  ...new Set(
+    patchBooks
+      .map((slug) => bookMetaMap.get(slug)?.title ?? slug)
+      .filter(Boolean),
+  ),
+];
+const hasErrata = patchBookTitles.length > 0;
+const hasRailTop = Astro.slots.has("rail-top");
+const hasRail = hasSourceBook || hasRailTop || hasDetailToc || hasErrata;
+const pageDescription = summary || extractEntrySummary(body) || undefined;
+const prerequisitesHtml = prerequisites
+  ? await renderPrerequisitesHtml(prerequisites, { edition: entryEdition, system })
+  : "";
 ---
 
-<WikiPage title={title} activeNamespace={system}>
+<WikiPage title={title} description={pageDescription} activeNamespace={system}>
 
   <Breadcrumb crumbs={crumbs} />
 
-  <div class="content-columns">
+  <div class:list={["content-columns", !hasRail && "content-columns--single"]}>
     <div class="content-main">
       <PagefindMetadata meta={resolvedPagefindMeta} filters={pagefindFilters} />
       <h1
@@ -100,21 +138,51 @@ const hasSourceBook = isDisplayableSourceBook(sourceBook);
       {edition && <EditionSwitcher edition={edition} label="Entry edition" />}
       <hr class="page-title-rule" />
 
-      {prerequisites && (
+      {prerequisitesHtml && (
         <p class="entry-prerequisites-note">
-          <strong>Prerequisites:</strong> {prerequisites}
+          <strong>Prerequisites:</strong>{" "}
+          <Fragment set:html={prerequisitesHtml} />
         </p>
       )}
 
       {Content
         ? <div class="entry-description"><Content /></div>
-        : <p class="entry-description"><em>Description coming soon.</em></p>
+        : bodyHtml
+          ? <div class="entry-description" set:html={bodyHtml} />
+          : <p class="entry-description"><em>Description coming soon.</em></p>
       }
     </div>
 
-    {(hasSourceBook || Astro.slots.has("rail-top")) && (
+    {hasRail && (
       <aside class="right-rail" aria-label="Page contents">
         <slot name="rail-top" />
+        {hasDetailToc && (
+          <nav class="toc detail-toc" aria-label="On this page">
+            <p class="toc-title">On This Page</p>
+            <ul class="toc-list">
+              {visibleHeadings.map((heading) => {
+                const indentLevel = Math.min(
+                  Math.max(0, heading.depth - minHeadingDepth),
+                  3,
+                );
+                return (
+                  <li>
+                    <a
+                      href={`#${heading.slug}`}
+                      class="detail-toc-link"
+                      style={`--toc-depth: ${indentLevel}`}
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
+        {patchBookTitles.map((bookTitle) => (
+          <ErrataNotice bookTitle={bookTitle} />
+        ))}
         <SourceBookCallout book={sourceBook} />
       </aside>
     )}
@@ -123,10 +191,45 @@ const hasSourceBook = isDisplayableSourceBook(sourceBook);
 </WikiPage>
 
 <style>
+  .content-columns--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .entry-prerequisites-note {
     font-size: 0.9em;
     font-style: italic;
     color: var(--clr-muted);
     margin: 0 0 1rem;
+  }
+  .entry-prerequisites-note :global(a) {
+    color: var(--clr-active);
+    font-weight: 500;
+  }
+  .right-rail :global(.detail-rail-links) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+  .right-rail :global(.detail-rail-links a) {
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+  .right-rail :global(.detail-rail-links a:hover) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .detail-toc {
+    width: 100%;
+  }
+  .detail-toc-link {
+    display: block;
+    color: var(--clr-muted);
+    text-decoration: none;
+    font-size: var(--fs-xs);
+    line-height: 1.35;
+    padding: 2px 0 2px calc(var(--toc-depth, 0) * 10px);
+  }
+  .detail-toc-link:hover {
+    color: var(--clr-active);
   }
 </style>
