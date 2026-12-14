@@ -5,8 +5,10 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
+import { EXCLUDE_SENTINEL, type RenderedHeading } from "./articleToc";
 import rehypeTableScroll from "./rehypeTableScroll";
 import remarkEntryLinks from "./remarkEntryLinks";
+import remarkStripTocFlags from "./remarkStripTocFlags";
 import type { PowerEdition } from "./types";
 
 export interface FragmentHeading {
@@ -43,12 +45,16 @@ export function findBaseAbilityByMarker<T extends { id: string; name: string }>(
 }
 
 /**
- * Strips a trailing `*Source: Book*` line from a markdown body (V42).
+ * Strips trailing `*Source: Book*` / `**Source:** Book` lines (and unlinked
+ * inline `**Source:** Book` tails) from a markdown body (V42).
  * Source attribution renders via metadata labels and sidebar callouts,
  * never inline in body text.
  */
 export function stripBodySource(body: string): string {
-  return body.replace(/\n\*Source:.+$/m, "").trimEnd();
+  return body
+    .replace(/(?:^|\r?\n)[ \t]*\*{1,2}Source:\*{0,2}[^\r\n]*/g, "")
+    .replace(/[ \t]+\*{1,2}Source:\*{0,2}[ \t]+[^\r\n[]+$/gm, "")
+    .trimEnd();
 }
 
 export function splitBodyOnMarkers(body: string | undefined): BodySegment[] {
@@ -74,7 +80,11 @@ export function splitBodyOnMarkers(body: string | undefined): BodySegment[] {
   return segments;
 }
 
-function extractHastText(node: any): string {
+function extractHastText(node: {
+  type?: string;
+  value?: string;
+  children?: any[];
+}): string {
   if (node?.type === "text" && typeof node.value === "string") {
     return node.value;
   }
@@ -82,7 +92,7 @@ function extractHastText(node: any): string {
   return node.children.map(extractHastText).join("");
 }
 
-function slugifyFragmentHeading(text: string): string {
+function slugifyHeading(text: string): string {
   const slug = text
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -109,11 +119,10 @@ function nextHeadingSlug(baseSlug: string, usedSlugs: Set<string>): string {
 }
 
 function rehypeFragmentHeadings(
-  headings?: FragmentHeading[],
+  headings: FragmentHeading[],
   usedSlugs: Set<string> = new Set(),
 ) {
-  return (tree: any) => {
-    if (!headings) return;
+  return () => (tree: any) => {
     visit(tree, "element", (node: any) => {
       const tag = node.tagName?.toLowerCase();
       if (tag !== "h2" && tag !== "h3") return;
@@ -122,7 +131,7 @@ function rehypeFragmentHeadings(
       const existingId =
         typeof node.properties?.id === "string" ? node.properties.id : "";
       const id =
-        existingId || nextHeadingSlug(slugifyFragmentHeading(label), usedSlugs);
+        existingId || nextHeadingSlug(slugifyHeading(label), usedSlugs);
       node.properties ??= {};
       node.properties.id = id;
       headings.push({ id, label, depth: tag === "h2" ? 2 : 3 });
@@ -130,36 +139,133 @@ function rehypeFragmentHeadings(
   };
 }
 
-const processor = (
-  base: string,
-  edition?: PowerEdition,
-  headings?: FragmentHeading[],
-  usedSlugs?: Set<string>,
-) =>
-  unified()
+function headingDepth(node: { tagName?: unknown }): number | null {
+  if (typeof node.tagName !== "string") return null;
+  const match = node.tagName.toLowerCase().match(/^h([1-6])$/);
+  return match ? Number(match[1]) : null;
+}
+
+function resolveHeadingId(
+  node: { properties?: Record<string, unknown> },
+  cleanText: string,
+  counts: Map<string, number>,
+): string {
+  const existingId = node.properties?.id;
+  if (typeof existingId === "string" && existingId) return existingId;
+
+  const baseSlug = slugifyHeading(cleanText);
+  const count = counts.get(baseSlug) ?? 0;
+  counts.set(baseSlug, count + 1);
+  return count === 0 ? baseSlug : `${baseSlug}-${count}`;
+}
+
+function rehypeCollectHeadings(headings: RenderedHeading[]) {
+  return () => (tree: any) => {
+    const counts = new Map<string, number>();
+    visit(tree, "element", (node: any) => {
+      const depth = headingDepth(node);
+      if (depth === null) return;
+
+      const rawText = extractHastText(node);
+      const cleanText = rawText.replaceAll(EXCLUDE_SENTINEL, "").trim();
+      const slug = resolveHeadingId(node, cleanText, counts);
+
+      node.properties ??= {};
+      node.properties.id = slug;
+
+      if (!rawText.includes(EXCLUDE_SENTINEL) && cleanText) {
+        headings.push({ depth, slug, text: cleanText });
+      }
+    });
+  };
+}
+
+interface ProcessorOptions {
+  edition?: PowerEdition;
+  system?: string;
+  fragmentHeadings?: FragmentHeading[];
+  usedSlugs?: Set<string>;
+  renderedHeadings?: RenderedHeading[];
+}
+
+const processor = (base: string, options: ProcessorOptions = {}) => {
+  const chain = unified()
     .use(remarkParse)
-    .use(remarkEntryLinks, { base, edition })
+    .use(remarkEntryLinks, {
+      base,
+      edition: options.edition,
+      system: options.system,
+    })
+    .use(remarkStripTocFlags)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeRaw)
-    .use(rehypeFragmentHeadings, headings, usedSlugs)
-    .use(rehypeTableScroll)
-    .use(rehypeStringify, { allowDangerousHtml: true });
+    .use(rehypeRaw);
+
+  if (options.fragmentHeadings) {
+    chain.use(
+      rehypeFragmentHeadings(options.fragmentHeadings, options.usedSlugs),
+    );
+  }
+  chain.use(rehypeTableScroll);
+  if (options.renderedHeadings) {
+    chain.use(rehypeCollectHeadings(options.renderedHeadings));
+  }
+
+  return chain.use(rehypeStringify, { allowDangerousHtml: true });
+};
 
 export async function renderMarkdownFragment(
   md: string,
   options?: {
     edition?: PowerEdition;
+    system?: string;
     headings?: FragmentHeading[];
     usedSlugs?: Set<string>;
   },
 ): Promise<string> {
   const base = import.meta.env.BASE_URL;
-  const file = await processor(
-    base,
-    options?.edition,
-    options?.headings,
-    options?.usedSlugs,
-  ).process(md);
+  const file = await processor(base, {
+    edition: options?.edition,
+    system: options?.system,
+    fragmentHeadings: options?.headings,
+    usedSlugs: options?.usedSlugs,
+  }).process(md);
   return String(file);
+}
+
+export async function renderMarkdownWithHeadings(
+  md: string,
+  options?: { edition?: PowerEdition; system?: string },
+): Promise<{ html: string; headings: RenderedHeading[] }> {
+  const base = import.meta.env.BASE_URL;
+  const headings: RenderedHeading[] = [];
+  const file = await processor(base, {
+    edition: options?.edition,
+    system: options?.system,
+    renderedHeadings: headings,
+  }).process(md);
+  return { html: String(file), headings };
+}
+
+/**
+ * Renders a plain-text prerequisite string through the entry-links pipeline
+ * and strips the outer `<p>` and synthetic `<strong>Prerequisites:</strong>`
+ * prefix so `EntryDetailPage` can inline linked sphere/class/talent refs.
+ */
+export async function renderPrerequisitesHtml(
+  prerequisites: string,
+  options?: { edition?: PowerEdition; system?: string },
+): Promise<string> {
+  const trimmed = prerequisites.trim();
+  if (!trimmed) return "";
+  const html = await renderMarkdownFragment(`**Prerequisites:** ${trimmed}`, {
+    edition: options?.edition,
+    system: options?.system,
+  });
+  return html
+    .trim()
+    .replace(/^<p>/i, "")
+    .replace(/<\/p>$/i, "")
+    .replace(/^<strong>Prerequisites:<\/strong>\s*/i, "")
+    .trim();
 }

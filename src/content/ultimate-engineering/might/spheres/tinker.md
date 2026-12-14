@@ -17,8 +17,6 @@ sectionDefinitions:
         tiers: ["advanced"]
 ---
 
-*Training in the Tinker sphere teaches you how to quickly and efficiently use and build gizmos.*
-
 **Author’s Note**: Full rules for how the Tinker sphere, gizmos, and the associated effects function can be found on the Ultimate Engineering page.
 
 You gain the following benefits when you gain the Tinker sphere:

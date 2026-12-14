@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import { url } from "@/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
-import { stripBodySource } from '@/lib/renderBody';
+import { renderMarkdownWithHeadings, stripBodySource } from '@/lib/renderBody';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import type { ClassTraitEntry, ClassEntry, BookMeta, TagEntry } from '@/lib/types';
@@ -20,19 +20,30 @@ import {
 interface Props {
   trait: ClassTraitEntry;
   cls: ClassEntry;
+  featureId?: string;
+  featureName?: string;
   collEntry: any;
   sourceBook: BookMeta | undefined;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
   supersededByPolished: boolean;
+  patchBooks: string[];
 }
 
 export async function getStaticPaths() {
-  const { classTraitMap, classMap, bookMetaMap, tagMap } = await resolveEntries();
+  const {
+    classTraitMap,
+    classFeatureMap,
+    classMap,
+    bookMetaMap,
+    tagMap,
+    entryPatchSourceBooks,
+  } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
   const classIndex = buildSystemIdIndex(classMap.values());
+  const featureIndex = buildSystemIdIndex(classFeatureMap.values());
   const routable = getSystemPaths().flatMap(({ params: { system } }) =>
     [...classTraitMap.values()]
       .filter((trait) => trait.system === system)
@@ -53,22 +64,34 @@ export async function getStaticPaths() {
     CLASS_TRAIT_PAIRING.scopeOf,
   );
 
-  return routable.map(({ trait, cls }) => {
-    const collEntry = allCollEntries.get(
-      contentEntryKey('class-trait', trait.system, trait.id),
+  const resolveParentFeature = (
+    trait: ClassTraitEntry,
+    cls: ClassEntry,
+  ): { featureId?: string; featureName?: string } => {
+    const matched = featureIndex.get(
+      systemIdKey(trait.system, trait.featureId),
     );
+    if (!matched || matched.className !== cls.id) return {};
+    return { featureId: matched.id, featureName: matched.name };
+  };
+
+  return routable.map(({ trait, cls }) => {
+    const entryKey = contentEntryKey('class-trait', trait.system, trait.id);
+    const collEntry = allCollEntries.get(entryKey);
     const edition = getEditionInfo(editions, trait);
     return {
       params: { system: trait.system, class: cls.id, trait: trait.id },
       props: {
         trait,
         cls,
+        ...resolveParentFeature(trait, cls),
         collEntry,
         sourceBook: bookMetaMap.get(trait.sourceBook),
         tagMap,
         bookMetaMap,
         edition,
         supersededByPolished: isSuperseded(trait),
+        patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
       },
       ...editionCacheKey(collEntry, edition?.counterparts),
     };
@@ -76,13 +99,38 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { trait, cls, collEntry, sourceBook, tagMap, bookMetaMap, edition, supersededByPolished } = Astro.props;
+const {
+  trait,
+  cls,
+  featureId,
+  featureName,
+  collEntry,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
 
-const cleanBody = collEntry ? stripBodySource(collEntry.body || '') : null;
-const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...collEntry, body: cleanBody })).Content : null;
+const rawBody = collEntry?.body || '';
+const cleanBody = collEntry ? stripBodySource(rawBody) : null;
+const bodyChanged = cleanBody !== null && cleanBody !== rawBody.trimEnd();
+const rendered = collEntry && !bodyChanged ? await render(collEntry) : null;
+const formatted =
+  collEntry && bodyChanged && cleanBody
+    ? await renderMarkdownWithHeadings(cleanBody, {
+        edition: edition?.currentEdition ?? trait.edition,
+        system: trait.system,
+      })
+    : null;
+const TraitContent = rendered?.Content ?? null;
+const traitHtml = formatted?.html;
+const headings = rendered?.headings ?? formatted?.headings ?? [];
+const classHref = url(`/${system}/classes/${cls.id}/`);
 ---
 <EntryDetailPage
   system={system!}
@@ -90,7 +138,7 @@ const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...coll
   crumbs={[
     { label: "Home", href: url("/") },
     { label: sysConfig.label, href: url(`/${system}/`) },
-    { label: cls.name, href: url(`/${system}/classes/${cls.id}/`) },
+    { label: cls.name, href: classHref },
     { label: trait.name },
   ]}
   name={trait.name}
@@ -102,6 +150,10 @@ const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...coll
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={TraitContent}
+  bodyHtml={traitHtml}
+  headings={headings}
+  body={cleanBody ?? undefined}
+  patchBooks={patchBooks}
   prerequisites={trait.requires}
   pagefindFilters={["type:class-trait", searchFilter]}
   pagefindMeta={{
@@ -111,4 +163,11 @@ const TraitContent = (collEntry && cleanBody !== null) ? (await render({ ...coll
     type: "class-trait",
     system: sysConfig.label,
   }}
-/>
+>
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
+    <a href={classHref}>← {cls.name} class</a>
+    {featureId && featureName && (
+      <a href={`${classHref}#${featureId}`}>Class feature: {featureName}</a>
+    )}
+  </nav>
+</EntryDetailPage>

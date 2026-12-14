@@ -4,7 +4,7 @@ import { url } from "@/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildOrderedTagIds } from '@/lib/tags';
-import { buildSystemIdIndex, getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
+import { buildSystemIdIndex, getSystemPaths, resolveSystem, getSystemSearchFilter, systemIdKey } from '@/lib/systems';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
   buildTalentEditionIndex,
@@ -21,16 +21,19 @@ import type { TalentEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
 interface Props {
   talent: TalentEntry;
   sphere: SphereEntry;
+  dualSphere?: SphereEntry;
   collEntry: any;
   sourceBook: BookMeta | undefined;
   tagMap: Map<string, TagEntry>;
   bookMetaMap: Map<string, BookMeta>;
   edition?: EditionInfo;
   supersededByPolished: boolean;
+  patchBooks: string[];
 }
 
 export async function getStaticPaths() {
-  const { talentMap, sphereMap, bookMetaMap, tagMap } = await resolveEntries();
+  const { talentMap, sphereMap, bookMetaMap, tagMap, entryPatchSourceBooks } =
+    await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
 
   const spheres = [...sphereMap.values()];
@@ -43,16 +46,50 @@ export async function getStaticPaths() {
     supersededSphereIdsByPolished(spheres, bookMetaMap),
   );
 
+  function resolveOtherSphere(
+    talent: TalentEntry,
+    routeSphere: SphereEntry,
+    dualSphereEntry: SphereEntry | undefined,
+    system: string,
+  ): SphereEntry | undefined {
+    if (dualSphereEntry && dualSphereEntry.id !== routeSphere.id) {
+      return dualSphereEntry;
+    }
+    if (routeSphere.id !== talent.sphere) {
+      return sphereIndex.get(systemIdKey(system, talent.sphere));
+    }
+    return undefined;
+  }
+
   return getSystemPaths().flatMap(({ params: { system } }) =>
     [...talentMap.values()]
       .filter((talent) => talent.system === system)
       .flatMap((talent) => {
         const collEntry = allCollEntries.get(contentEntryKey('talent', talent.system, talent.id));
+        const dualSphereEntry =
+          talent.dualSphere && talent.dualSphere !== 'any'
+            ? sphereIndex.get(systemIdKey(system, talent.dualSphere))
+            : undefined;
+        const patchBooks =
+          entryPatchSourceBooks.get(
+            contentEntryKey('talent', talent.system, talent.id),
+          ) ?? [];
         return talentRouteSpheres(talent, spheres, sphereIndex).map((sphere) => {
           const edition = talentEditionInfo(talent, sphere, editionIndex);
           return {
             params: { system, sphere: sphere.id, talent: talent.id },
-            props: { talent, sphere, collEntry, sourceBook: bookMetaMap.get(talent.sourceBook), tagMap, bookMetaMap, edition, supersededByPolished: isSuperseded(talent) },
+            props: {
+              talent,
+              sphere,
+              dualSphere: resolveOtherSphere(talent, sphere, dualSphereEntry, system),
+              collEntry,
+              sourceBook: bookMetaMap.get(talent.sourceBook),
+              tagMap,
+              bookMetaMap,
+              edition,
+              supersededByPolished: isSuperseded(talent),
+              patchBooks,
+            },
             ...editionCacheKey(collEntry, edition?.counterparts),
           };
         });
@@ -61,12 +98,25 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { talent, sphere, collEntry, sourceBook, tagMap, bookMetaMap, edition, supersededByPolished } = Astro.props;
+const {
+  talent,
+  sphere,
+  dualSphere,
+  collEntry,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
 
-const TalentContent = collEntry ? (await render(collEntry)).Content : null;
+const rendered = collEntry ? await render(collEntry) : null;
+const TalentContent = rendered?.Content ?? null;
+const headings = rendered?.headings ?? [];
 ---
 <EntryDetailPage
   system={system!}
@@ -87,6 +137,9 @@ const TalentContent = collEntry ? (await render(collEntry)).Content : null;
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={TalentContent}
+  headings={headings}
+  body={collEntry?.body}
+  patchBooks={patchBooks}
   pagefindFilters={[searchFilter, "type:talent"]}
   pagefindMeta={{
     title: talent.name,
@@ -96,4 +149,12 @@ const TalentContent = collEntry ? (await render(collEntry)).Content : null;
     type: "talent",
     system: sysConfig.label,
   }}
-/>
+>
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
+    <a href={url(`/${system}/${sphere.id}/`)}>← {sphere.name} sphere</a>
+    {dualSphere && dualSphere.id !== sphere.id && (
+      <a href={url(`/${system}/${dualSphere.id}/`)}>← {dualSphere.name} sphere</a>
+    )}
+    <a href={url(sysConfig.route)}>Browse all {sysConfig.label} spheres</a>
+  </nav>
+</EntryDetailPage>

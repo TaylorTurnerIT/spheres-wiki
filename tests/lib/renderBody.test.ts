@@ -3,6 +3,8 @@ import {
   type FragmentHeading,
   findBaseAbilityByMarker,
   renderMarkdownFragment,
+  renderMarkdownWithHeadings,
+  renderPrerequisitesHtml,
   splitBodyOnMarkers,
   stripBodySource,
 } from "../../src/lib/renderBody";
@@ -247,6 +249,94 @@ describe("stripBodySource", () => {
 
   it("trims trailing whitespace after stripping", () => {
     expect(stripBodySource("Body text.\n\n*Source: Book*")).toBe("Body text.");
+  });
+
+  it("strips standalone bold **Source:** lines and plain inline **Source:** tails", () => {
+    expect(stripBodySource("Body text.\n**Source:** PPC:SpyHB")).toBe(
+      "Body text.",
+    );
+    expect(stripBodySource("Body text. **Source:** PPC:SpyHB")).toBe(
+      "Body text.",
+    );
+  });
+
+  it("preserves explicit markdown links inside **Source:** citations", () => {
+    const linked =
+      "Ability text. **Source:** [Diamond Polished Spheres](https://example.com)";
+    expect(stripBodySource(linked)).toBe(linked);
+  });
+});
+
+describe("renderMarkdownWithHeadings", () => {
+  it("assigns unique heading ids and collects heading metadata", async () => {
+    const md = [
+      "### Description",
+      "First section.",
+      "### Construction Requirements",
+      "Second section.",
+      "### Description",
+      "Repeated heading.",
+    ].join("\n\n");
+
+    const { html, headings } = await renderMarkdownWithHeadings(md);
+    expect(headings).toEqual([
+      { depth: 3, slug: "description", text: "Description" },
+      {
+        depth: 3,
+        slug: "construction-requirements",
+        text: "Construction Requirements",
+      },
+      { depth: 3, slug: "description-1", text: "Description" },
+    ]);
+    expect(html).toContain('<h3 id="description">Description</h3>');
+    expect(html).toContain(
+      '<h3 id="construction-requirements">Construction Requirements</h3>',
+    );
+    expect(html).toContain('<h3 id="description-1">Description</h3>');
+  });
+
+  it("excludes headings marked with {.toc-exclude}", async () => {
+    const md = "## Visible Heading\n\n## Hidden Heading {.toc-exclude}";
+    const { headings } = await renderMarkdownWithHeadings(md);
+    expect(headings).toEqual([
+      { depth: 2, slug: "visible-heading", text: "Visible Heading" },
+    ]);
+  });
+});
+
+describe("renderPrerequisitesHtml", () => {
+  it("links sphere and class names in class-trait requires strings", async () => {
+    const html = await renderPrerequisitesHtml(
+      "Blood sphere, crimson dancer 9",
+      { system: "champions" },
+    );
+    expect(html).not.toMatch(/^<p>/);
+    expect(html).not.toContain("Prerequisites:");
+    expect(html).toContain("/power/blood/");
+    expect(html).toContain("/champions/classes/crimson-dancer/");
+    expect(html).toContain(">crimson dancer</a> 9");
+  });
+
+  it("preserves non-linkable prerequisites cleanly", async () => {
+    const html = await renderPrerequisitesHtml("or Kingking 3rd level", {
+      system: "guile",
+    });
+    expect(html).toContain("/guile/classes/kingking/");
+    expect(html).toContain("or <a ");
+    expect(html).toContain(">Kingking</a> 3rd level");
+  });
+
+  it("does not emit broken /pf1e/classes/ links or strip archetype prefixes", async () => {
+    const html = await renderPrerequisitesHtml(
+      "Paladin 3rd level, monk 3, Animal Companion class feature, Mechanized brawler 20th level, Arcane scholar 5th level",
+      { system: "power" },
+    );
+    expect(html).not.toContain("/pf1e/classes/");
+    expect(html).not.toContain("/classes/scholar/");
+    expect(html).toContain("Paladin 3rd level");
+    expect(html).toContain("monk 3");
+    expect(html).toContain("Mechanized brawler 20th level");
+    expect(html).toContain("Arcane scholar 5th level");
   });
 });
 

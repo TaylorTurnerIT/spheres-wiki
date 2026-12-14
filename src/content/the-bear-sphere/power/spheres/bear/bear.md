@@ -19,8 +19,6 @@ sectionDefinitions:
 
 **Wiki Note:** The Bear Sphere was released as an April Fool's product in 2019. While not part of the core options, it is nevertheless a fully-functional sphere.
 
-You channel the frightening power of the bear.
-
 ## Bear Spirit
 
 As a swift action, you may channel the spirit of the bear into yourself. This lasts for 1 minute per caster level. While you are thus channeling the spirit of the bear, you are considered to have the animal creature type in addition to your own creature type, and gain the benefits of the Endurance feat. If you already possess the Endurance feat, double all of its numerical benefits.

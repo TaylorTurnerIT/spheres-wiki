@@ -2,6 +2,7 @@
 id: "artifice"
 name: "Artifice"
 icon: "artifice"
+description: "Operatives of the Artifice sphere are adept at creating, fixing, and augmenting objects to fit their needs."
 tags: []
 sectionDefinitions:
   - label: "Talents"

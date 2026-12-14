@@ -2,6 +2,7 @@
 id: "body-control"
 name: "Body Control"
 icon: "body-control"
+description: "Operatives of the Body Control sphere unlock the limits of their internal physiology through meditation and extraordinary physical control."
 tags: []
 sectionDefinitions:
   - label: "Talents"

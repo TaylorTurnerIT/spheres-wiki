@@ -9,6 +9,7 @@ import { systemCssKey } from "@/lib/systems";
 export type HomeLinkIcon =
   | "archetypes"
   | "feats"
+  | "magic-items"
   | "tags"
   | "prestige"
   | "community"
@@ -46,6 +47,12 @@ export const HOME_INDEX_BOX: HomeLinkBox = {
       description: "Every feat, every system",
       href: "/feats/",
       icon: "feats",
+    },
+    {
+      label: "Magic Items",
+      description: "Enchanted gear & implements",
+      href: "/magic-items/",
+      icon: "magic-items",
     },
     {
       label: "Tags",

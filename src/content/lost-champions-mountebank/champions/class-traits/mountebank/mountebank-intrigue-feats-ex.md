@@ -5,4 +5,4 @@ featureId: "mountebank-social-talent"
 tags: ["extraordinary"]
 ---
 
-The vigilante gains one of the following feats as a bonus feat: Blustering Bluff, But a Scratch, Call Truce, Confabulist, Criminal Reputation, Cutting Humiliation, Esoteric Linguistics, Intoxicating Flattery, Ironclad Logic, Nerve-Racking Negotiator, Orator, Persuasive Bribery, Play to the Crowd, Quick Favor, Rhetorical Flourish, Sense Assumptions, Sense Relationships, or Street Smarts. He must meet the feat’s prerequisites. This talent can be selected multiple times; each time, the vigilante gains a new feat from the above list. **Source:** PPC:SpyHB
+The vigilante gains one of the following feats as a bonus feat: Blustering Bluff, But a Scratch, Call Truce, Confabulist, Criminal Reputation, Cutting Humiliation, Esoteric Linguistics, Intoxicating Flattery, Ironclad Logic, Nerve-Racking Negotiator, Orator, Persuasive Bribery, Play to the Crowd, Quick Favor, Rhetorical Flourish, Sense Assumptions, Sense Relationships, or Street Smarts. He must meet the feat’s prerequisites. This talent can be selected multiple times; each time, the vigilante gains a new feat from the above list.

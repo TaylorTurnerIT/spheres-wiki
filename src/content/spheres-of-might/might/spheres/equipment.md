@@ -2,6 +2,7 @@
 id: "equipment"
 name: "Equipment"
 icon: "equipment"
+description: "The Equipment sphere governs weapon and armor proficiencies and specialized techniques for using gear."
 tags: []
 sectionDefinitions:
   - label: "Talents"

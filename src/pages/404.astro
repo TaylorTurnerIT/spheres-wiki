@@ -1,4 +1,5 @@
 ---
+import Breadcrumb from "@/components/Breadcrumb.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
 import { SYSTEMS } from "@/config/site";
 import { url } from "@/lib/url";
@@ -12,6 +13,8 @@ const systems = Object.values(SYSTEMS);
   noindex={true}
   pagefindIgnore={true}
 >
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Page Not Found" }]} />
+
   <section class="not-found-shell">
     <p class="not-found-code">404</p>
     <h1 class="page-title">Page Not Found</h1>
@@ -30,15 +33,21 @@ const systems = Object.values(SYSTEMS);
         placeholder="Search spheres, talents, feats, classes…"
         autocomplete="off"
       />
-      <button type="submit">Search</button>
+      <button type="submit" class="btn btn--solid">Search</button>
     </form>
 
     <div class="not-found-links">
-      <a href={url("/")} class="not-found-home" data-astro-prefetch="hover">
+      <a href={url("/")} class="btn" data-astro-prefetch="hover">
         Back to Home
       </a>
-      <a href={url("/search/")} class="not-found-browse" data-astro-prefetch="hover">
+      <a href={url("/search/")} class="btn" data-astro-prefetch="hover">
         Open Full Search
+      </a>
+      <a href={url("/pages/")} class="btn" data-astro-prefetch="hover">
+        All Pages
+      </a>
+      <a href={url("/contact/")} class="btn" data-astro-prefetch="hover">
+        Contact
       </a>
     </div>
 
@@ -97,27 +106,13 @@ const systems = Object.values(SYSTEMS);
     padding: 8px 12px;
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-    background: var(--clr-surface);
+    background: var(--clr-bg);
     color: var(--clr-text);
     font: inherit;
   }
 
   .not-found-search button {
     padding: 8px 16px;
-    border: 1px solid var(--clr-brand);
-    border-radius: var(--radius);
-    background: var(--clr-brand);
-    color: var(--clr-bg);
-    font-family: var(--font-display);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .not-found-search button:hover {
-    opacity: 0.92;
   }
 
   .not-found-links {
@@ -128,21 +123,8 @@ const systems = Object.values(SYSTEMS);
   }
 
   .not-found-links a {
-    display: inline-flex;
-    align-items: center;
+    background: var(--clr-bg);
     padding: 6px 12px;
-    border: 1px solid var(--clr-border);
-    border-radius: var(--radius);
-    background: var(--clr-surface);
-    color: var(--clr-text);
-    text-decoration: none;
-    font-family: var(--font-display);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-  }
-
-  .not-found-links a:hover {
-    border-color: var(--clr-brand);
   }
 
   .not-found-systems h2 {
@@ -171,7 +153,7 @@ const systems = Object.values(SYSTEMS);
     border: 1px solid var(--clr-border);
     border-left: 3px solid var(--clr-ns, var(--clr-brand));
     border-radius: var(--radius);
-    background: var(--clr-surface);
+    background: var(--clr-bg);
     text-decoration: none;
   }
 

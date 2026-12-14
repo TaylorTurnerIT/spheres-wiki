@@ -49,22 +49,36 @@ if (book.coverImage) {
   }
   <div class="store-title">{book.title}</div>
   <div class="store-publisher">{book.publisher}</div>
-  {book.price && !comingSoon && (
+  {(book.price || buyHref) && !comingSoon && (
     <div class="store-buy">
-      <span class="store-price">{book.price}</span>
-      <div class="shop-btn">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 2h2l2.5 8h6l1.5-5H6.5"/>
-          <circle cx="8.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
-          <circle cx="12" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
-        </svg>
-        Buy
-      </div>
+      {book.price && <span class="store-price">{book.price}</span>}
+      {buyHref && (
+        <div class="shop-btn">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 2h2l2.5 8h6l1.5-5H6.5"/>
+            <circle cx="8.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+          Buy
+        </div>
+      )}
     </div>
   )}
 </CardTag>
 
 <style>
+  .store-card .store-title {
+    height: auto;
+    min-height: 2.4em;
+  }
+  @container showcase-card (max-width: 124px) {
+    .store-card .store-title {
+      min-height: 3.6em;
+    }
+  }
+  .store-buy .shop-btn {
+    margin-left: auto;
+  }
   .coming-soon-card {
     opacity: 0.6;
     cursor: default;

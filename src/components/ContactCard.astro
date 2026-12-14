@@ -2,23 +2,24 @@
 /**
  * ContactCard — icon + heading + description + action block used by the
  * contact page. icon="discord" renders the shared si-discord sprite with
- * its service color; icon="info" renders the muted info circle used by
+ * theme accent color; icon="info" renders the muted info circle used by
  * the note variant.
  */
 interface Props {
+  id?: string;
   heading: string;
   icon?: "discord" | "info";
 }
 
-const { heading, icon = "info" } = Astro.props;
+const { id, heading, icon = "info" } = Astro.props;
 const isNote = icon === "info";
 ---
-<div class:list={["contact-card", { "contact-card--note": isNote }]}>
+<div id={id} class:list={["contact-card", { "contact-card--note": isNote }]}>
   <div class:list={["contact-card-icon", icon === "discord" && "contact-card-icon--discord"]} aria-hidden="true">
     {icon === "discord" ? (
-      <svg class="si" aria-hidden="true"><use href="#si-discord" /></svg>
+      <svg class="si" width="28" height="28" aria-hidden="true"><use href="#si-discord" /></svg>
     ) : (
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="28" height="28" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="8" cy="8" r="6.5"/>
         <path d="M8 7v4M8 5.5v.5"/>
       </svg>
@@ -40,12 +41,10 @@ const isNote = icon === "info";
     display: flex;
     gap: 16px;
     padding: 20px;
+    background: var(--clr-bg);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-  }
-
-  .contact-card--note {
-    background: color-mix(in srgb, var(--clr-border) 30%, transparent);
+    scroll-margin-top: calc(var(--header-h) + 20px);
   }
 
   .contact-card :global(.contact-card-icon) {
@@ -66,7 +65,7 @@ const isNote = icon === "info";
   }
 
   .contact-card :global(.contact-card-icon--discord) {
-    color: #5865F2;
+    color: var(--clr-active);
   }
 
   .contact-card-body {

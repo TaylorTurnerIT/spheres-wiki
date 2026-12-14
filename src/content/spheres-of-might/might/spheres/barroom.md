@@ -2,6 +2,7 @@
 id: "barroom"
 name: "Barroom"
 icon: "barroom"
+description: "Barroom practitioners specialize in improvised weapons and hard-drinking brawling."
 tags: []
 sectionDefinitions:
   - label: "Talents"

@@ -1280,4 +1280,63 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
       ),
     ).toEqual(["zeta talent", "alpha"]);
   });
+
+  it("keeps the # letter group at the end when tail letters append in asc mode", async () => {
+    const table = document.querySelector("#feats-table table");
+    if (!table) throw new Error("Missing table");
+    const hashGroup = document.createElement("tbody");
+    hashGroup.className = "browse-letter-group";
+    hashGroup.dataset.letter = "#";
+    hashGroup.innerHTML = `<tr class="browse-row might" data-name="100,000 arrows" data-search="100,000 arrows" data-system="might" data-category="talent" data-tags="" data-href="/might/barrage/100-000-arrows/"><td>100,000 Arrows</td></tr>`;
+    table.appendChild(hashGroup);
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        cap: 2,
+        total: 4,
+        labels: {},
+        tail: [
+          {
+            n: "Delta Strike",
+            u: "/might/duelist/delta/",
+            sys: "might",
+            k: "might",
+            sl: "Spheres of Might",
+            cat: "talent",
+            cl: "Talent",
+            t: [],
+            p: "Duelist",
+            m: "Spheres of Might",
+            q: "delta strike",
+          },
+          {
+            n: "Zeta Strike",
+            u: "/might/duelist/zeta/",
+            sys: "might",
+            k: "might",
+            sl: "Spheres of Might",
+            cat: "talent",
+            cl: "Talent",
+            t: [],
+            p: "Duelist",
+            m: "Spheres of Might",
+            q: "zeta strike",
+          },
+        ],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(".browse-letter-group"),
+        (g) => g.dataset.letter,
+      ),
+    ).toEqual(["A", "D", "Z", "#"]);
+  });
 });

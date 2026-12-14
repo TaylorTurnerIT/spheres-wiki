@@ -2,6 +2,7 @@
 id: "herbalism"
 name: "Herbalism"
 icon: "herbalism"
+description: "Operatives of the Herbalism sphere use herbal lore and remedies to bolster allies and restore them from afflictions."
 tags: []
 sectionDefinitions:
   - label: "Talents"

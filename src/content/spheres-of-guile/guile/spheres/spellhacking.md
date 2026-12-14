@@ -2,6 +2,7 @@
 id: "spellhacking"
 name: "Spellhacking"
 icon: "spellhacking"
+description: "Operatives of the Spellhacking sphere bend spells and magic items beyond their normal limits."
 tags: []
 sectionDefinitions:
   - label: "Talents"

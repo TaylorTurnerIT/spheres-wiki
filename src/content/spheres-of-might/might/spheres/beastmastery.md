@@ -2,6 +2,7 @@
 id: "beastmastery"
 name: "Beastmastery"
 icon: "beastmastery"
+description: "The Beastmastery sphere focuses on animal handling, riding, and coordinating with animal allies."
 tags: []
 sectionDefinitions:
   - label: "Talents"
