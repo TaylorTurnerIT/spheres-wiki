@@ -1,0 +1,447 @@
+/**
+ * CLI runner logic for `scripts/convert-wikidot.mjs`.
+ */
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { parseArticlePage } from "../parsers/article.mjs";
+import { classifyArchivePage } from "./classifier.mjs";
+import { loadBookLexicon } from "./lexicon.mjs";
+import { buildRepoLinkResolver } from "./markup.mjs";
+import { runConversionPipeline } from "./pipeline.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../..");
+const DEFAULT_CONTENT_DIR = path.join(REPO_ROOT, "src/content");
+const DEFAULT_INVENTORY_PATH = path.join(
+  REPO_ROOT,
+  "docs/wikidot-inventory.json",
+);
+const ARCHIVE_CANDIDATES = [
+  "/Users/taylor/Projects/spheresofpower-wikidot-archive/pages",
+  path.resolve(REPO_ROOT, "../spheresofpower-wikidot-archive/pages"),
+  "/tmp/spheresofpower-wikidot-archive/pages",
+];
+
+const INVENTORY_CATEGORY_MAP = new Map([
+  ["rules", "article"],
+  ["guide", "article"],
+  ["races", "article"],
+  ["example-build", "article"],
+  ["class-options", "article"],
+  ["fcb", "article"],
+  ["oaths", "article"],
+  ["other", "article"],
+  ["bestiary", "article"],
+  ["templates", "article"],
+  ["items", "magic-items"],
+  ["class-subpage", "archetype"],
+]);
+
+const SKIPPED_CATEGORIES = new Set(["meta", "out-of-scope"]);
+
+function resolveArchiveDir(explicitDir) {
+  if (explicitDir) return path.resolve(explicitDir);
+  return (
+    ARCHIVE_CANDIDATES.find((c) => fs.existsSync(c)) ?? ARCHIVE_CANDIDATES[0]
+  );
+}
+
+function listArchiveSlugs(archiveDir) {
+  if (!fs.existsSync(archiveDir)) {
+    throw new Error(`Archive directory not found: ${archiveDir}`);
+  }
+  return fs
+    .readdirSync(archiveDir)
+    .filter((f) => f.endsWith(".txt"))
+    .map((f) => f.slice(0, -4))
+    .sort();
+}
+
+function parseDiffLine(line) {
+  const parts = line.split("\t");
+  const status = parts[0] ?? "";
+  const filePath = parts.at(-1) ?? "";
+  if (status.startsWith("D") || !filePath.endsWith(".txt")) return null;
+  return path.basename(filePath, ".txt");
+}
+
+function listChangedSlugsSince(archiveDir, gitRef) {
+  const archiveRepo =
+    path.basename(archiveDir) === "pages"
+      ? path.dirname(archiveDir)
+      : archiveDir;
+  const output = execFileSync(
+    "git",
+    [
+      "-C",
+      archiveRepo,
+      "diff",
+      "--name-status",
+      `${gitRef}..HEAD`,
+      "--",
+      "pages/",
+    ],
+    { encoding: "utf8" },
+  );
+  const slugs = output
+    .split(/\r?\n/)
+    .map((l) => parseDiffLine(l.trim()))
+    .filter(Boolean);
+  return [...new Set(slugs)].sort();
+}
+
+function expectedInventoryCategory(invPage) {
+  if (invPage.status === "out-of-scope") return "out-of-scope";
+  return INVENTORY_CATEGORY_MAP.get(invPage.category) ?? invPage.category;
+}
+
+function scoreSystemMatch(row, invPage, stats) {
+  const hasExactSystem =
+    invPage.system && invPage.system !== "multi" && invPage.system !== "meta";
+  if (!hasExactSystem) return;
+  stats.sysTotal++;
+  if (row.system === invPage.system) stats.sysMatch++;
+}
+
+function scoreInventoryRow(row, invPage, stats) {
+  const expectedCat = expectedInventoryCategory(invPage);
+  const catOk = row.category === expectedCat;
+  stats.allTotal++;
+  if (catOk) stats.allCatMatch++;
+
+  const isInScope =
+    invPage.status !== "out-of-scope" && invPage.status !== "meta";
+  if (isInScope) {
+    stats.inScopeTotal++;
+    if (catOk) stats.inScopeCatMatch++;
+    scoreSystemMatch(row, invPage, stats);
+  }
+  if (!catOk) {
+    stats.mismatches.push({
+      slug: row.slug,
+      expectedCat,
+      actualCat: row.category,
+      invCategory: invPage.category,
+      invSystem: invPage.system,
+      actualSystem: row.system,
+    });
+  }
+}
+
+export function evaluateInventoryAccuracy(
+  results,
+  inventoryPath = DEFAULT_INVENTORY_PATH,
+) {
+  if (!fs.existsSync(inventoryPath)) return null;
+  const inv = JSON.parse(fs.readFileSync(inventoryPath, "utf8"));
+  const invMap = new Map(inv.pages.map((p) => [p.slug, p]));
+  const stats = {
+    inScopeTotal: 0,
+    inScopeCatMatch: 0,
+    allTotal: 0,
+    allCatMatch: 0,
+    sysTotal: 0,
+    sysMatch: 0,
+    mismatches: [],
+  };
+  for (const row of results) {
+    const invPage = invMap.get(row.slug);
+    if (invPage) scoreInventoryRow(row, invPage, stats);
+  }
+  return stats;
+}
+
+function formatPct(num, den) {
+  return den ? ((num / den) * 100).toFixed(2) : "0.00";
+}
+
+function printAccuracyReport(results) {
+  const accuracy = evaluateInventoryAccuracy(results);
+  if (!accuracy) return;
+  const inScopePct = formatPct(accuracy.inScopeCatMatch, accuracy.inScopeTotal);
+  const allPct = formatPct(accuracy.allCatMatch, accuracy.allTotal);
+  const sysPct = formatPct(accuracy.sysMatch, accuracy.sysTotal);
+  console.log(
+    `Inventory accuracy (709 in-scope): ${accuracy.inScopeCatMatch}/${accuracy.inScopeTotal} (${inScopePct}%) | all=${accuracy.allCatMatch}/${accuracy.allTotal} (${allPct}%) | system=${accuracy.sysMatch}/${accuracy.sysTotal} (${sysPct}%)`,
+  );
+  if (accuracy.mismatches.length === 0) return;
+  console.log(`Sample mismatches (${accuracy.mismatches.length} total):`);
+  for (const m of accuracy.mismatches.slice(0, 20)) {
+    console.log(
+      `  ${m.slug}: expected=${m.expectedCat}(${m.invCategory}/${m.invSystem}) got=${m.actualCat}(${m.actualSystem ?? "none"})`,
+    );
+  }
+}
+
+function classifySingleSlug(slug, opts, lexicon) {
+  const filePath = path.join(opts.archiveDir, `${slug}.txt`);
+  if (!fs.existsSync(filePath)) return null;
+  const rawText = fs.readFileSync(filePath, "utf8");
+  return {
+    slug,
+    ...classifyArchivePage({
+      slug,
+      rawText,
+      lexicon,
+      contentDir: opts.contentDir,
+    }),
+  };
+}
+
+function printClassificationOutput(results, byCategory, bySystem, opts) {
+  if (opts.json) {
+    console.log(
+      JSON.stringify(
+        { count: results.length, byCategory, bySystem, results },
+        null,
+        2,
+      ),
+    );
+    return;
+  }
+  if (results.length <= 10) {
+    for (const r of results) {
+      console.log(
+        `${r.slug}: category=${r.category} system=${r.system ?? "none"} edition=${r.edition ?? "none"} book=${r.defaultBook ?? "none"} (${r.signals.join(", ")})`,
+      );
+    }
+    return;
+  }
+  console.log(`Classified ${results.length} archive pages.`);
+  console.log(`By category: ${JSON.stringify(byCategory)}`);
+  console.log(`By system:   ${JSON.stringify(bySystem)}`);
+  printAccuracyReport(results);
+}
+
+function runClassifyMode(slugs, opts, lexicon) {
+  const results = [];
+  const byCategory = {};
+  const bySystem = {};
+
+  for (const slug of slugs) {
+    const cls = classifySingleSlug(slug, opts, lexicon);
+    if (!cls) {
+      console.error(`Missing archive file for slug: ${slug}`);
+      return 1;
+    }
+    results.push(cls);
+    byCategory[cls.category] = (byCategory[cls.category] ?? 0) + 1;
+    const sysKey = cls.system ?? "none";
+    bySystem[sysKey] = (bySystem[sysKey] ?? 0) + 1;
+  }
+  printClassificationOutput(results, byCategory, bySystem, opts);
+  return 0;
+}
+
+function summarizeBenchmark(pipelineResult, pageStats) {
+  const recalls = pipelineResult.metrics.map((m) => m.recall);
+  const avgRecall = recalls.length
+    ? recalls.reduce((a, b) => a + b, 0) / recalls.length
+    : 1;
+  const minRecall = recalls.length ? Math.min(...recalls) : 1;
+  const leaks = pipelineResult.planned.filter(
+    (p) => p.artifacts.length > 0,
+  ).length;
+  const numDrifts = pipelineResult.metrics.filter(
+    (m) => m.changedNumbers.length > 0,
+  ).length;
+  const negDrifts = pipelineResult.metrics.filter(
+    (m) => m.changedNegations.length > 0,
+  ).length;
+
+  console.log(
+    `Benchmark summary: pages=${pageStats.parsed} emitted=${pipelineResult.planned.length} pending=${pageStats.pending} skipped=${pageStats.skipped}`,
+  );
+  console.log(
+    `Validation: errors=${pipelineResult.errors.length} warnings=${pipelineResult.warnings.length} markupLeaks=${leaks}`,
+  );
+  console.log(
+    `Token conservation: avgRecall=${(avgRecall * 100).toFixed(2)}% minRecall=${(minRecall * 100).toFixed(2)}% numberDrifts=${numDrifts} negationDrifts=${negDrifts}`,
+  );
+  for (const err of pipelineResult.errors.slice(0, 20)) {
+    console.error(`  ERROR: ${err}`);
+  }
+  for (const w of pipelineResult.warnings.slice(0, 15)) {
+    console.log(`  WARN:  ${w}`);
+  }
+}
+
+function orderSlugsNonOldFirst(slugs) {
+  return [...slugs].sort((a, b) => {
+    const aOld = a.startsWith("old-") ? 1 : 0;
+    const bOld = b.startsWith("old-") ? 1 : 0;
+    return aOld - bOld || a.localeCompare(b);
+  });
+}
+
+function handleNonArticleCategory(slug, cls, state) {
+  if (SKIPPED_CATEGORIES.has(cls.category)) {
+    state.pageStats.skipped++;
+    if (state.totalSlugs <= 5)
+      console.log(`[${slug}] skipped (${cls.category})`);
+    return true;
+  }
+  if (cls.category !== "article") {
+    state.pageStats.pending++;
+    if (state.totalSlugs <= 5) {
+      console.log(
+        `[${slug}] parser-pending (category=${cls.category}, system=${cls.system ?? "none"}, book=${cls.defaultBook ?? "none"})`,
+      );
+    }
+    return true;
+  }
+  return false;
+}
+
+function processArchiveSlug(slug, state) {
+  const { opts, lexicon, linkResolver, seenPaths, planned, quarantined } =
+    state;
+  const filePath = path.join(opts.archiveDir, `${slug}.txt`);
+  if (!fs.existsSync(filePath)) {
+    console.error(`Missing archive file: ${filePath}`);
+    return false;
+  }
+  const rawText = fs.readFileSync(filePath, "utf8");
+  const cls = classifyArchivePage({
+    slug,
+    rawText,
+    lexicon,
+    contentDir: opts.contentDir,
+  });
+  if (opts.category && cls.category !== opts.category) return true;
+  if (handleNonArticleCategory(slug, cls, state)) return true;
+
+  state.pageStats.parsed++;
+  const parsed = parseArticlePage({
+    slug,
+    rawText,
+    classification: cls,
+    lexicon,
+    contentDir: opts.contentDir,
+    linkResolver,
+  });
+  for (const item of parsed.items) {
+    if (slug.startsWith("old-") && seenPaths.has(item.relPath)) continue;
+    seenPaths.add(item.relPath);
+    planned.push(item);
+  }
+  quarantined.push(...parsed.quarantined);
+  return true;
+}
+
+function printShortRunReport(pipelineResult, opts) {
+  for (const item of pipelineResult.planned) {
+    const recallStr = item.diff
+      ? ` recall=${(item.diff.recall * 100).toFixed(1)}%`
+      : "";
+    console.log(
+      `[${item.relPath}] ok=${item.artifacts.length === 0}${recallStr}`,
+    );
+  }
+  console.log(
+    `Done (${opts.write ? "write" : "dry-run"}): planned=${pipelineResult.planned.length} written=${pipelineResult.written} unchanged=${pipelineResult.unchanged} errors=${pipelineResult.errors.length}`,
+  );
+}
+
+function runConvertMode(slugs, opts, lexicon) {
+  const state = {
+    opts,
+    lexicon,
+    linkResolver: buildRepoLinkResolver(opts.contentDir),
+    seenPaths: new Set(),
+    planned: [],
+    quarantined: [],
+    pageStats: { parsed: 0, pending: 0, skipped: 0 },
+    totalSlugs: slugs.length,
+  };
+  for (const slug of orderSlugsNonOldFirst(slugs)) {
+    if (!processArchiveSlug(slug, state)) return 1;
+  }
+  const pipelineResult = runConversionPipeline(state.planned, {
+    write: opts.write,
+    contentDir: opts.contentDir,
+    quarantined: state.quarantined,
+  });
+
+  if (opts.benchmark || opts.verify || state.planned.length > 3) {
+    summarizeBenchmark(pipelineResult, state.pageStats);
+  } else {
+    printShortRunReport(pipelineResult, opts);
+  }
+
+  const passed =
+    pipelineResult.ok || (!opts.strict && pipelineResult.errors.length === 0);
+  return passed ? 0 : 1;
+}
+
+/** Parse CLI flags into structured converter options. */
+export function parseCli(argv) {
+  const { values, positionals } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    options: {
+      page: { type: "string", multiple: true },
+      category: { type: "string" },
+      since: { type: "string" },
+      classify: { type: "boolean", default: false },
+      all: { type: "boolean", default: false },
+      "archive-dir": { type: "string" },
+      "content-dir": { type: "string" },
+      "dry-run": { type: "boolean", default: false },
+      write: { type: "boolean", default: false },
+      verify: { type: "boolean", default: false },
+      benchmark: { type: "boolean", default: false },
+      strict: { type: "boolean", default: false },
+      json: { type: "boolean", default: false },
+    },
+  });
+
+  const explicitPages = [
+    ...(values.page ?? []).flatMap((p) => p.split(",").map((s) => s.trim())),
+    ...positionals,
+  ]
+    .filter(Boolean)
+    .map((s) => s.replace(/\.txt$/i, ""));
+
+  return {
+    pages: explicitPages,
+    category: values.category ?? null,
+    since: values.since ?? null,
+    classify: values.classify,
+    all: values.all,
+    archiveDir: resolveArchiveDir(values["archive-dir"]),
+    contentDir: path.resolve(values["content-dir"] ?? DEFAULT_CONTENT_DIR),
+    write: values.write && !values["dry-run"],
+    verify: values.verify,
+    benchmark: values.benchmark,
+    strict: values.strict,
+    json: values.json,
+  };
+}
+
+function selectTargetSlugs(opts) {
+  if (opts.since) return listChangedSlugsSince(opts.archiveDir, opts.since);
+  if (opts.all || (opts.category && opts.pages.length === 0)) {
+    return listArchiveSlugs(opts.archiveDir);
+  }
+  return opts.pages;
+}
+
+/** Execute the CLI workflow and return a process exit code. */
+export function runCli(argv) {
+  const opts = parseCli(argv);
+  const slugs = selectTargetSlugs(opts);
+  if (slugs.length === 0) {
+    console.error(
+      "Usage: convert-wikidot.mjs (--page <slug> | --category <cat> | --since <ref> | --classify [<slug> | --all])",
+    );
+    return 1;
+  }
+  const lexicon = loadBookLexicon(opts.contentDir);
+  return opts.classify
+    ? runClassifyMode(slugs, opts, lexicon)
+    : runConvertMode(slugs, opts, lexicon);
+}
