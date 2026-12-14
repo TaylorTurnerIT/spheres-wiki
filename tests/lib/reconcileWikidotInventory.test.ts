@@ -1655,6 +1655,10 @@ describe("reconcile-wikidot-inventory", () => {
         "src/content/ultimate-spheres-of-power/power/spheres/protection/talents/resistance.md";
       const origRes =
         "src/content/spheres-of-power/power/spheres/protection/talents/resistance-protection.md";
+      const usopAlterTime =
+        "src/content/ultimate-spheres-of-power/power/spheres/time/talents/alter-time.md";
+      const hbSlowTime =
+        "src/content/chronomancers-handbook/power/spheres/time/talents/slow-time.md";
       const usopConjHeal =
         "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/greater-healing.md";
       const origLifeHeal =
@@ -1671,6 +1675,14 @@ describe("reconcile-wikidot-inventory", () => {
         [
           origRes.slice(12),
           "---\nid: resistance-protection\nname: Resistance\ntier: basic\ntags: []\n---\n\nOriginal.\n",
+        ],
+        [
+          usopAlterTime.slice(12),
+          "---\nid: alter-time\nname: Alter Time\ntier: base\ntags: []\n---\n\n#### Slow\n\nTarget is slowed.\n",
+        ],
+        [
+          hbSlowTime.slice(12),
+          "---\nid: slow-time\nname: Slow Time\ntier: basic\ntags: []\n---\n\nDecelerate burst.\n",
         ],
         [
           usopConjHeal.slice(12),
@@ -1691,7 +1703,7 @@ describe("reconcile-wikidot-inventory", () => {
       ]);
 
       const inv = {
-        meta: { archive_pages_total: 3, merged_prs_included: [] },
+        meta: { archive_pages_total: 4, merged_prs_included: [] },
         summary: {
           out_of_scope_sibling_systems: {},
           out_of_scope_discovered_in_audited_shards: [],
@@ -1706,7 +1718,7 @@ describe("reconcile-wikidot-inventory", () => {
             status: "ported",
             shard: "02_power_spheres",
             source_books: ["Ultimate Spheres of Power"],
-            repo_paths: [usopRes],
+            repo_paths: [origRes],
             items: [
               {
                 id: "resistance",
@@ -1714,7 +1726,36 @@ describe("reconcile-wikidot-inventory", () => {
                 kind: "talent",
                 source_book: "Ultimate Spheres of Power",
                 status: "ported",
-                repo_path: usopRes,
+                repo_path: origRes,
+              },
+              {
+                id: "resistance",
+                name: "Resistance",
+                kind: "talent",
+                source_book: "Ultimate Spheres of Power",
+                status: "missing",
+                repo_path: null,
+              },
+            ],
+          },
+          {
+            slug: "time",
+            title: "Time",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            shard: "02_power_spheres",
+            source_books: ["Ultimate Spheres of Power"],
+            repo_paths: [hbSlowTime],
+            items: [
+              {
+                id: "slow",
+                name: "Slow",
+                section: "Alter Time",
+                kind: "talent",
+                source_book: "Ultimate Spheres of Power",
+                status: "ported",
+                repo_path: hbSlowTime,
               },
             ],
           },
@@ -1765,6 +1806,8 @@ describe("reconcile-wikidot-inventory", () => {
         res.pages.map((p: any) => [p.slug, p]),
       );
       expect(bySlug.get("protection").items[0].repo_path).toBe(usopRes);
+      expect(bySlug.get("protection").items[1].repo_path).toBe(usopRes);
+      expect(bySlug.get("time").items[0].repo_path).toBe(usopAlterTime);
       expect(bySlug.get("advanced-talents").items[0].repo_path).toBe(
         usopConjHeal,
       );

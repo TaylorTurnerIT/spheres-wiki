@@ -1,10 +1,10 @@
 # Original Wikidot Self-Conflicts Report
 
-This report lists all **235** rule-altering `mismatch` self-conflicts across **102** page pairs in `docs/entry-validation-proof.jsonl`.
+This report lists all **237** rule-altering `mismatch` self-conflicts across **102** page pairs in `docs/entry-validation-proof.jsonl`.
 
 In each entry below, the mismatching Wikidot archive page (`page`) conflicts with another Wikidot archive page (`exactOnPage`) whose text matches our validated repository Markdown (`exact` or `equivalent`). Page pairs are sorted by conflict count descending.
 
-> **Note on `minor-drift`:** An additional **158** `minor-drift` entries across **67** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
+> **Note on `minor-drift`:** An additional **159** `minor-drift` entries across **67** page pairs also set `exactOnPage`. Those entries differ only in minor wording, punctuation, or whitespace without changed numbers, negations, or large omissions, and are omitted from the sections below.
 
 ## Page Pair Summary
 
@@ -26,38 +26,38 @@ In each entry below, the mismatching Wikidot archive page (`page`) conflicts wit
 | 14 | [`advanced-talents`](#advanced-talents-vs-telekinesis-5) | `telekinesis` | 5 | 1 | 1 | `affix`, `choking-grasp`, `disperse-force`, … |
 | 15 | [`necrosis-feats`](#necrosis-feats-vs-death-5) | `death` | 5 | 5 | 0 | `cold-heart`, `deadened-flesh`, `hemomancy`, … |
 | 16 | [`advanced-talents`](#advanced-talents-vs-enhancement-4) | `enhancement` | 4 | 2 | 2 | `antimagic-aegis`, `ascetic-control`, `give-magic-life`, … |
-| 17 | [`advanced-talents`](#advanced-talents-vs-nature-2-4) | `nature-2` | 4 | 2 | 2 | `eternal-steel`, `materials-of-legend`, `phoenix-resurgence`, … |
-| 18 | [`sphere-focused-feats`](#sphere-focused-feats-vs-alteration-4) | `alteration` | 4 | 2 | 1 | `cursed-form`, `favored-form`, `shifting-disguise`, … |
-| 19 | [`sphere-focused-feats`](#sphere-focused-feats-vs-enhancement-4) | `enhancement` | 4 | 3 | 1 | `complex-animations`, `enchanted-animation`, `solid-illusions`, … |
-| 20 | [`sphere-focused-feats`](#sphere-focused-feats-vs-general-feats-4) | `general-feats` | 4 | 3 | 2 | `transformation-hybrid`, `transformation-improved`, `transformation`, … |
-| 21 | [`advanced-talents`](#advanced-talents-vs-dark-3) | `dark` | 3 | 1 | 1 | `lightless-penumbra`, `pitch-black`, `shadow-double` |
-| 22 | [`advanced-talents`](#advanced-talents-vs-death-3) | `death` | 3 | 2 | 2 | `corpse-forge`, `create-haunt`, `soul-drain` |
-| 23 | [`advanced-talents`](#advanced-talents-vs-fate-3) | `fate` | 3 | 0 | 0 | `compel-possessor`, `consecrated-ground`, `execration` |
-| 24 | [`advanced-talents`](#advanced-talents-vs-light-3) | `light` | 3 | 1 | 1 | `prismatic-radiance`, `radiation`, `star-genesis` |
+| 17 | [`advanced-talents`](#advanced-talents-vs-light-4) | `light` | 4 | 1 | 1 | `daylight`, `prismatic-radiance`, `radiation`, … |
+| 18 | [`advanced-talents`](#advanced-talents-vs-nature-2-4) | `nature-2` | 4 | 2 | 2 | `eternal-steel`, `materials-of-legend`, `phoenix-resurgence`, … |
+| 19 | [`sphere-focused-feats`](#sphere-focused-feats-vs-alteration-4) | `alteration` | 4 | 2 | 1 | `cursed-form`, `favored-form`, `shifting-disguise`, … |
+| 20 | [`sphere-focused-feats`](#sphere-focused-feats-vs-enhancement-4) | `enhancement` | 4 | 3 | 1 | `complex-animations`, `enchanted-animation`, `solid-illusions`, … |
+| 21 | [`sphere-focused-feats`](#sphere-focused-feats-vs-general-feats-4) | `general-feats` | 4 | 3 | 2 | `transformation-hybrid`, `transformation-improved`, `transformation`, … |
+| 22 | [`advanced-talents`](#advanced-talents-vs-dark-3) | `dark` | 3 | 1 | 1 | `lightless-penumbra`, `pitch-black`, `shadow-double` |
+| 23 | [`advanced-talents`](#advanced-talents-vs-death-3) | `death` | 3 | 2 | 2 | `corpse-forge`, `create-haunt`, `soul-drain` |
+| 24 | [`advanced-talents`](#advanced-talents-vs-fate-3) | `fate` | 3 | 0 | 0 | `compel-possessor`, `consecrated-ground`, `execration` |
 | 25 | [`combat-feats`](#combat-feats-vs-destruction-3) | `destruction` | 3 | 1 | 2 | `energy-snake`, `improved-chain-blast`, `perpetual-sphere` |
 | 26 | [`dual-sphere-feats`](#dual-sphere-feats-vs-alteration-3) | `alteration` | 3 | 1 | 1 | `deep-cover`, `spirit-form`, `wound-manipulator` |
 | 27 | [`dual-sphere-feats`](#dual-sphere-feats-vs-creation-3) | `creation` | 3 | 1 | 0 | `enhanced-creation`, `forceful-creation`, `surreinforcement` |
 | 28 | [`protokinesis-feats`](#protokinesis-feats-vs-telekinesis-3) | `telekinesis` | 3 | 2 | 2 | `force-shield`, `kinetic-drift`, `telekinetic-exoskeleton` |
 | 29 | [`sphere-focused-feats`](#sphere-focused-feats-vs-blood-3) | `blood` | 3 | 2 | 0 | `blood-potion`, `construct-armor`, `reservoir` |
 | 30 | [`sphere-focused-feats`](#sphere-focused-feats-vs-light-3) | `light` | 3 | 2 | 1 | `defiant-radiance`, `lightshow`, `searing-brilliance` |
-| 31 | [`advanced-talents`](#advanced-talents-vs-time-2) | `time` | 2 | 2 | 1 | `improved-eject`, `past-sight` |
-| 32 | [`companion-feats`](#companion-feats-vs-conjuration-2) | `conjuration` | 2 | 1 | 0 | `armory`, `hungry` |
-| 33 | [`dual-sphere-feats`](#dual-sphere-feats-vs-conjuration-2) | `conjuration` | 2 | 0 | 0 | `exceptional-ally`, `invisible-friend` |
-| 34 | [`dual-sphere-feats`](#dual-sphere-feats-vs-death-2) | `death` | 2 | 1 | 0 | `sylvan-necromancy`, `vudu` |
-| 35 | [`dual-sphere-feats`](#dual-sphere-feats-vs-destruction-2) | `destruction` | 2 | 2 | 2 | `illusionary-blast`, `primal-blast` |
-| 36 | [`dual-sphere-feats`](#dual-sphere-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 1 | `natures-enhancement`, `tribal-mark` |
-| 37 | [`dual-sphere-feats`](#dual-sphere-feats-vs-illusion-2) | `illusion` | 2 | 2 | 0 | `implausible-deniability`, `superpositioned` |
-| 38 | [`dual-sphere-feats`](#dual-sphere-feats-vs-life-2) | `life` | 2 | 0 | 0 | `benevolence`, `vampiric-disruption` |
-| 39 | [`mageknight`](#mageknight-vs-combat-feats-2) | `combat-feats` | 2 | 1 | 1 | `mystic-assault`, `mystic-assault-improved` |
-| 40 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
-| 41 | [`rituals`](#rituals-vs-ritual-feats-2) | `ritual-feats` | 2 | 1 | 0 | `ritual-master`, `spell-dabbler` |
-| 42 | [`soul-weaver`](#soul-weaver-vs-channeling-feats-2) | `channeling-feats` | 2 | 1 | 1 | `channel-destruction`, `channel-life` |
-| 43 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
-| 44 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
-| 45 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
-| 46 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
-| 47 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
-| 48 | [`technomancy`](#technomancy-vs-casting-traditions-2) | `casting-traditions` | 2 | 1 | 1 | `machine-gremlin`, `volatile-sprites` |
+| 31 | [`technomancy`](#technomancy-vs-casting-traditions-3) | `casting-traditions` | 3 | 2 | 2 | `incompatible-energies`, `machine-gremlin`, `volatile-sprites` |
+| 32 | [`advanced-talents`](#advanced-talents-vs-time-2) | `time` | 2 | 2 | 1 | `improved-eject`, `past-sight` |
+| 33 | [`companion-feats`](#companion-feats-vs-conjuration-2) | `conjuration` | 2 | 1 | 0 | `armory`, `hungry` |
+| 34 | [`dual-sphere-feats`](#dual-sphere-feats-vs-conjuration-2) | `conjuration` | 2 | 0 | 0 | `exceptional-ally`, `invisible-friend` |
+| 35 | [`dual-sphere-feats`](#dual-sphere-feats-vs-death-2) | `death` | 2 | 1 | 0 | `sylvan-necromancy`, `vudu` |
+| 36 | [`dual-sphere-feats`](#dual-sphere-feats-vs-destruction-2) | `destruction` | 2 | 2 | 2 | `illusionary-blast`, `primal-blast` |
+| 37 | [`dual-sphere-feats`](#dual-sphere-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 1 | `natures-enhancement`, `tribal-mark` |
+| 38 | [`dual-sphere-feats`](#dual-sphere-feats-vs-illusion-2) | `illusion` | 2 | 2 | 0 | `implausible-deniability`, `superpositioned` |
+| 39 | [`dual-sphere-feats`](#dual-sphere-feats-vs-life-2) | `life` | 2 | 0 | 0 | `benevolence`, `vampiric-disruption` |
+| 40 | [`mageknight`](#mageknight-vs-combat-feats-2) | `combat-feats` | 2 | 1 | 1 | `mystic-assault`, `mystic-assault-improved` |
+| 41 | [`proxy-feats`](#proxy-feats-vs-enhancement-2) | `enhancement` | 2 | 0 | 0 | `spell-proxy`, `spell-proxy-extended` |
+| 42 | [`rituals`](#rituals-vs-ritual-feats-2) | `ritual-feats` | 2 | 1 | 0 | `ritual-master`, `spell-dabbler` |
+| 43 | [`soul-weaver`](#soul-weaver-vs-channeling-feats-2) | `channeling-feats` | 2 | 1 | 1 | `channel-destruction`, `channel-life` |
+| 44 | [`sphere-focused-feats`](#sphere-focused-feats-vs-dark-2) | `dark` | 2 | 0 | 1 | `hypnotic-darkness`, `shadow-feast` |
+| 45 | [`sphere-focused-feats`](#sphere-focused-feats-vs-divination-2) | `divination` | 2 | 1 | 1 | `practiced-seer`, `tabulated-mind` |
+| 46 | [`sphere-focused-feats`](#sphere-focused-feats-vs-protection-2) | `protection` | 2 | 1 | 0 | `companionship`, `energy-reflection` |
+| 47 | [`sphere-focused-feats`](#sphere-focused-feats-vs-war-2) | `war` | 2 | 1 | 1 | `hail`, `totem-of-undoing` |
+| 48 | [`sphere-focused-feats`](#sphere-focused-feats-vs-weather-2) | `weather` | 2 | 2 | 1 | `mantled-caster`, `tornado-companion` |
 | 49 | [`admixture-feats`](#admixture-feats-vs-destruction-1) | `destruction` | 1 | 0 | 0 | `generative-admixture` |
 | 50 | [`advanced-talents`](#advanced-talents-vs-blood-1) | `blood` | 1 | 0 | 0 | `puppet-master` |
 | 51 | [`advanced-talents`](#advanced-talents-vs-life-1) | `life` | 1 | 0 | 0 | `hypervitalize` |
@@ -1336,6 +1336,56 @@ Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `en
 |---|---|
 | … **Prerequisites:** Enhancement sphere, Deep Enhancement, Mass Enhancement, 15th CL or higher.<br>Whenever you use Mass Enhancement, you may spend 2 additional spell points to have the enhancement affect a 30 ft. burst instead. … | … **Prerequisites:** Enhancement sphere (Deep Enhancement, Mass Enhancement [mass]), caster level 15th.<br>Whenever you use Mass Enhancement, you may spend 2 additional spell points to have the enhancement affect a 30-foot burst instead. … |
 
+## `advanced-talents` vs `light` (4)
+
+Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `light.txt`
+
+### Daylight (light) (`daylight`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1125) vs `light` (`light.txt`, L334, exact)
+- **Token match:** recall `0.9302`, precision `0.9524` (43 vs 42 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`
+- **On canonical page only (missing from mismatching):** `caster level`
+
+| `advanced-talents` (L1125) | `light` (L334, exact) |
+|---|---|
+| ++++ ##000000\|Daylight (light)## [Core]<br>**Prerequisites:** Light sphere, 10th CL or higher.<br>When causing an object to shed bright light, you may spend 2 additional spell points to cause the object to shed bright light for a 2 mile radius and normal light for 5 miles beyond that. | ++++ Daylight (light)<br>**Prerequisites:** Light sphere, caster level 10th.<br>When causing an object to shed bright light, you may spend 2 additional spell points to cause the object to shed bright light for a 2 mile radius and normal light for 5 miles beyond that. |
+
+### Prismatic Radiance (light) (`prismatic-radiance`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1163) vs `light` (`light.txt`, L372, exact)
+- **Token match:** recall `0.9247`, precision `0.8882` (146 vs 152 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `cl`
+- **On canonical page only (missing from mismatching):** `light`, `caster level`, `table prismatic radiance`
+
+| `advanced-talents` (L1163) | `light` (L372, exact) |
+|---|---|
+| … **Prerequisites:** Light sphere, Searing Light, Style, 15th CL or higher.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … | … **Prerequisites:** Light sphere (Searing Light (light), Style), caster level 15th.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>**Table: Prismatic Radiance**<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … |
+
+### Radiation (light) (`radiation`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1179) vs `light` (`light.txt`, L389, exact)
+- **Token match:** recall `0.5051`, precision `0.6494` (99 vs 77 words)
+- **Changed numbers/dice/levels:** `-1d2`, `-1`, `-one`, `-two`
+- **Changed negations:** `no -> cannot`
+- **On mismatching page only (missing from canonical):** `cl or higher`, `sickness which functions`, `a poison that deals 1d2 constitution damage and 1 constitution ...`
+- **On canonical page only (missing from mismatching):** `light caster level`, `low`, `described in the radiation blast advanced destruction talent this cannot ...`
+
+| `advanced-talents` (L1179) | `light` (L389, exact) |
+|---|---|
+| … **Prerequisites:** Light sphere, Irradiance, 10th CL or higher.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation. … | … **Prerequisites:** Light sphere (Irradiance (light)), caster level 10th.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation.<br>Creatures in the area who fail the Fortitude save against nausea also contract low radiation, as described in the Radiation Blast advanced Destruction talent. … |
+
+### Star Genesis (`star-genesis`)
+
+- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1185) vs `light` (`light.txt`, L395, exact)
+- **Token match:** recall `0.9074`, precision `0.9159` (108 vs 107 words)
+- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `ft`
+- **On canonical page only (missing from mismatching):** `caster level`, `feet`, `feet`
+
+| `advanced-talents` (L1185) | `light` (L395, exact) |
+|---|---|
+| … **Prerequisites:** Light sphere, Intensity Control, 10th CL or higher.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 ft. + 5 ft. per 2 levels instead of just by 10 ft. … | … **Prerequisites:** Light sphere (Intensity Control), caster level 10th.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 feet + 5 feet per 2 levels instead of just by 10 feet. … |
+
 ## `advanced-talents` vs `nature-2` (4)
 
 Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `nature-2.txt`
@@ -1661,45 +1711,6 @@ Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `fa
 |---|---|
 | … **Prerequisites:** Fate sphere, at least one curse (word) talent, 10th CL or higher.<br>When you spend a spell point to allow a curse (word) talent to continue without concentration, you may spend an additional 2 spell points to increase the duration to permanent. … | … **Prerequisites:** Fate sphere (at least one [curse] (word) talent), caster level 10th.<br>When you spend a spell point to allow a word with the [curse] descriptor to continue without concentration, you may spend an additional 2 spell points to increase the duration to permanent. … |
 
-## `advanced-talents` vs `light` (3)
-
-Mismatching archive file: `advanced-talents.txt` — Canonical archive file: `light.txt`
-
-### Prismatic Radiance (light) (`prismatic-radiance`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1163) vs `light` (`light.txt`, L372, exact)
-- **Token match:** recall `0.9247`, precision `0.8882` (146 vs 152 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `cl`, `cl`
-- **On canonical page only (missing from mismatching):** `light`, `caster level`, `table prismatic radiance`
-
-| `advanced-talents` (L1163) | `light` (L372, exact) |
-|---|---|
-| … **Prerequisites:** Light sphere, Searing Light, Style, 15th CL or higher.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … | … **Prerequisites:** Light sphere (Searing Light (light), Style), caster level 15th.<br>By spending three spell points to create bright light, you cause your glow to shed a dazzling array of beautiful and deadly colors.<br>Each round a creature is within the area of this bright light, roll 1d8 to determine what effect the light has on them.<br>**Table: Prismatic Radiance**<br>\|\|~ 1d8 \|\|~ Color \|\|~ Effect \|\| … |
-
-### Radiation (light) (`radiation`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1179) vs `light` (`light.txt`, L389, exact)
-- **Token match:** recall `0.5051`, precision `0.6494` (99 vs 77 words)
-- **Changed numbers/dice/levels:** `-1d2`, `-1`, `-one`, `-two`
-- **Changed negations:** `no -> cannot`
-- **On mismatching page only (missing from canonical):** `cl or higher`, `sickness which functions`, `a poison that deals 1d2 constitution damage and 1 constitution ...`
-- **On canonical page only (missing from mismatching):** `light caster level`, `low`, `described in the radiation blast advanced destruction talent this cannot ...`
-
-| `advanced-talents` (L1179) | `light` (L389, exact) |
-|---|---|
-| … **Prerequisites:** Light sphere, Irradiance, 10th CL or higher.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation. … | … **Prerequisites:** Light sphere (Irradiance (light)), caster level 10th.<br>When you spend a spell point to create bright light with the Irradiance talent, you may spend an additional spell point to create higher energy radiation.<br>Creatures in the area who fail the Fortitude save against nausea also contract low radiation, as described in the Radiation Blast advanced Destruction talent. … |
-
-### Star Genesis (`star-genesis`)
-
-- **Pages:** `advanced-talents` (`advanced-talents.txt`, L1185) vs `light` (`light.txt`, L395, exact)
-- **Token match:** recall `0.9074`, precision `0.9159` (108 vs 107 words)
-- **On mismatching page only (missing from canonical):** `cl or higher`, `ft`, `ft`
-- **On canonical page only (missing from mismatching):** `caster level`, `feet`, `feet`
-
-| `advanced-talents` (L1185) | `light` (L395, exact) |
-|---|---|
-| … **Prerequisites:** Light sphere, Intensity Control, 10th CL or higher.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 ft. + 5 ft. per 2 levels instead of just by 10 ft. … | … **Prerequisites:** Light sphere (Intensity Control), caster level 10th.<br>When you use the Intensity Control talent you may spend a spell point to increase the radius of your normal and bright light (as well as the distance at which light is increased by one step) by 25 feet + 5 feet per 2 levels instead of just by 10 feet. … |
-
 ## `combat-feats` vs `destruction` (3)
 
 Mismatching archive file: `combat-feats.txt` — Canonical archive file: `destruction.txt`
@@ -1933,6 +1944,47 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 | `sphere-focused-feats` (L838) | `light` (L536, exact) |
 |---|---|
 | ++++ Searing Brilliance<br>**Prerequisites:** Caster level 5th, Light sphere, Searing Light.<br>**Benefit:** Your Searing Light now deals 1 point of untyped damage per caster level per round in addition to its fire damage. Undead, oozes, and creatures harmed by daylight take 2 additional points of untyped damage per caster level per round instead. | ++++ Searing Brilliance<br>**Prerequisites:** Light sphere (Searing Light (light)), caster level 5th.<br>**Benefit:** Your Searing Light now deals 1 point of untyped damage per caster level per round in addition to its fire damage. Undead, oozes, and creatures harmed by daylight take 2 additional points of untyped damage per caster level per round instead. |
+
+## `technomancy` vs `casting-traditions` (3)
+
+Mismatching archive file: `technomancy.txt` — Canonical archive file: `casting-traditions.txt`
+
+### Incompatible Energies (`incompatible-energies`)
+
+- **Pages:** `technomancy` (`technomancy.txt`, L776) vs `casting-traditions` (`casting-traditions.txt`, L392, exact)
+- **Token match:** recall `0.1786`, precision `0.1389` (56 vs 72 words)
+- **Changed numbers/dice/levels:** `+half`, `+1`
+- **Changed negations:** `+instead`, `-not`, `-unless`, `+not`
+- **On mismatching page only (missing from canonical):** `technology fueled abilities mean that`, `obstruct magic`, `the way most others can`
+- **On canonical page only (missing from mismatching):** `the magic of`, `foes adversely affects yours to an extreme degree when calculating ...`, `use half your casting class levels instead of your full ...`
+
+| `technomancy` (L776) | `casting-traditions` (L392, exact) |
+|---|---|
+| ++++* Incompatible Energies<br>Your technology-fueled abilities mean that you cannot obstruct magic in the way most others can.<br>You automatically fail at attempts made to dispel or counterspell the abilities of casters who do not possess the Techno-Miraculous boon unless you possess the Harmonic Counter feat.<br>You must possess the Techno-Miraculous boon to select this drawback. | ++++ Incompatible Energies [S&P]<br>The magic of your foes adversely affects yours to an extreme degree.<br>When calculating your MSD, you use half your casting class levels instead of your full casting class levels.<br>Whenever a spell you create is successfully dispelled, you cannot spend spell points for 1 round. … |
+
+### Machine Gremlin [ACS:SLB] (`machine-gremlin`)
+
+- **Pages:** `technomancy` (`technomancy.txt`, L787) vs `casting-traditions` (`casting-traditions.txt`, L1187, exact)
+- **Token match:** recall `0.9412`, precision `0.9412` (17 vs 17 words)
+- **On mismatching page only (missing from canonical):** `power`
+- **On canonical page only (missing from mismatching):** `boost`
+
+| `technomancy` (L787) | `casting-traditions` (L1187, exact) |
+|---|---|
+| ++++* Machine Gremlin [ACS:SLB]<br>Your sprites cannot be used to enhance machinery. You cannot use the power program with your sprites. | ++++ Machine Gremlin<br>Your sprites cannot be used to enhance machinery. You cannot use the Boost program with your sprites. |
+
+### Volatile Sprites [ACS:SLB] (`volatile-sprites`)
+
+- **Pages:** `technomancy` (`technomancy.txt`, L803) vs `casting-traditions` (`casting-traditions.txt`, L1196, exact)
+- **Token match:** recall `0.3095`, precision `0.3171` (42 vs 41 words)
+- **Changed numbers/dice/levels:** `-one`
+- **Changed negations:** `+not`
+- **On mismatching page only (missing from canonical):** `whenever someone attempts to use`, `piece`, `equipment that contains one or more of`
+- **On canonical page only (missing from mismatching):** `you gain glitch prone sprites as`, `bonus talent but all`, `sprite hosts are always considered`
+
+| `technomancy` (L803) | `casting-traditions` (L1196, exact) |
+|---|---|
+| ++++* Volatile Sprites [ACS:SLB]<br>Your sprites cause machines to act erratically. Whenever someone attempts to use a piece of equipment that contains one or more of your sprites, the equipment triggers a glitch as if it was timeworn (see the tables below for timeworn technology glitches). | ++++ Volatile Sprites<br>Your sprites cause machines to act erratically. You gain Glitch-Prone Sprites as a bonus talent, but all of your sprite hosts are always considered timeworn for the purpose of triggering glitches. This drawback does not grant any additional bonus talents. |
 
 ## `advanced-talents` vs `time` (2)
 
@@ -2394,34 +2446,6 @@ Mismatching archive file: `sphere-focused-feats.txt` — Canonical archive file:
 | `sphere-focused-feats` (L1234) | `weather` (L719, exact) |
 |---|---|
 | … **Prerequisites:** Weather sphere; class feature that functions as the druid animal companion ability (including animal companion, divine bond (mount), hunter’s bond (animal companion), nature’s bond (animal companion), and the mount class feature) with an effective druid level of 7.<br>**Benefit:** You can select a tornado to serve as your companion. … | … **Prerequisites:** Weather sphere; animal companion with an effective druid level of 7.<br>**Benefit:** You can select a tornado to serve as your companion.<br>You acquire and advance this creature in the same way as the companion detailed in the class feature used as a prerequisite for this feat.<br>You can also dismiss the creature as dictated by your class feature.<br>+++++ Tornado (companion) … |
-
-## `technomancy` vs `casting-traditions` (2)
-
-Mismatching archive file: `technomancy.txt` — Canonical archive file: `casting-traditions.txt`
-
-### Machine Gremlin [ACS:SLB] (`machine-gremlin`)
-
-- **Pages:** `technomancy` (`technomancy.txt`, L787) vs `casting-traditions` (`casting-traditions.txt`, L1187, exact)
-- **Token match:** recall `0.9412`, precision `0.9412` (17 vs 17 words)
-- **On mismatching page only (missing from canonical):** `power`
-- **On canonical page only (missing from mismatching):** `boost`
-
-| `technomancy` (L787) | `casting-traditions` (L1187, exact) |
-|---|---|
-| ++++* Machine Gremlin [ACS:SLB]<br>Your sprites cannot be used to enhance machinery. You cannot use the power program with your sprites. | ++++ Machine Gremlin<br>Your sprites cannot be used to enhance machinery. You cannot use the Boost program with your sprites. |
-
-### Volatile Sprites [ACS:SLB] (`volatile-sprites`)
-
-- **Pages:** `technomancy` (`technomancy.txt`, L803) vs `casting-traditions` (`casting-traditions.txt`, L1196, exact)
-- **Token match:** recall `0.3095`, precision `0.3171` (42 vs 41 words)
-- **Changed numbers/dice/levels:** `-one`
-- **Changed negations:** `+not`
-- **On mismatching page only (missing from canonical):** `whenever someone attempts to use`, `piece`, `equipment that contains one or more of`
-- **On canonical page only (missing from mismatching):** `you gain glitch prone sprites as`, `bonus talent but all`, `sprite hosts are always considered`
-
-| `technomancy` (L803) | `casting-traditions` (L1196, exact) |
-|---|---|
-| ++++* Volatile Sprites [ACS:SLB]<br>Your sprites cause machines to act erratically. Whenever someone attempts to use a piece of equipment that contains one or more of your sprites, the equipment triggers a glitch as if it was timeworn (see the tables below for timeworn technology glitches). | ++++ Volatile Sprites<br>Your sprites cause machines to act erratically. You gain Glitch-Prone Sprites as a bonus talent, but all of your sprite hosts are always considered timeworn for the purpose of triggering glitches. This drawback does not grant any additional bonus talents. |
 
 ## `admixture-feats` vs `destruction` (1)
 
