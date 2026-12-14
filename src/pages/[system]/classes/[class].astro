@@ -416,13 +416,13 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
 const archetypeOptions = archetypes.map(buildArchetypeOption);
 const optionById = new Map(archetypeOptions.map((opt) => [opt.id, opt]));
 const archetypeLinks = archetypes
-  .filter((arc) => !(arc as any)._acfReplacesDesc)
+  .filter((arc) => !("_acfReplacesDesc" in arc))
   .map((arc) => {
     const opt = optionById.get(arc.id);
     return {
       id: arc.id,
       name: arc.name,
-      href: url(`/${system}/classes/${cls.id}/${arc.id}/`),
+      href: url(`/${arc.system}/classes/${arc.className}/${arc.id}/`),
       prefSystem: opt?.prefSystem,
       provenance: opt?.provenance,
     };
