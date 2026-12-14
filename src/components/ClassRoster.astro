@@ -49,25 +49,39 @@ const items = classes.map((c) => {
 });
 ---
 
-<div class="class-roster">
-  {items.map((item) => (
-    <a
-      href={item.href}
-      class="class-item"
-      data-astro-prefetch="hover"
-      data-pref-system={item.provenance ? system : undefined}
-      data-pref-provenance={item.provenance}
-    >
-      <div class="class-item-header">
-        <span class="class-item-name">{item.name}</span>
-        {item.bookTitle && <span class="talent-source">{item.bookTitle}</span>}
-      </div>
-      {item.desc && <p class="class-item-desc">{item.desc}</p>}
-    </a>
-  ))}
+<div class="class-roster-wrap">
+  <div class="class-roster">
+    {items.map((item) => (
+      <a
+        href={item.href}
+        class="class-item"
+        data-astro-prefetch="hover"
+        data-pref-system={item.provenance ? system : undefined}
+        data-pref-provenance={item.provenance}
+      >
+        <div class="class-item-header">
+          <span class="class-item-name">{item.name}</span>
+          {item.bookTitle && <span class="talent-source">{item.bookTitle}</span>}
+        </div>
+        {item.desc && <p class="class-item-desc">{item.desc}</p>}
+      </a>
+    ))}
+  </div>
 </div>
 
 <style>
+  .class-roster-wrap {
+    container: roster / inline-size;
+    min-width: 0;
+  }
+  .class-roster {
+    grid-template-columns: 1fr;
+  }
+  @container roster (min-width: 430px) {
+    .class-roster {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
   .class-roster:has(> :only-child) {
     grid-template-columns: 1fr;
   }

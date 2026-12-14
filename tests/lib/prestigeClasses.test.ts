@@ -59,7 +59,7 @@ describe("Prestige classes browsing (#92)", () => {
     expect(systemIndex).toContain("isPrestigeClass(c)");
     expect(systemIndex).toContain("prestigeClasses");
     expect(systemIndex).toContain('label="Prestige Classes"');
-    expect(systemIndex).toContain('href: "/prestige-classes/"');
+    expect(systemIndex).toContain("/prestige-classes/");
   });
 
   it("wires /prestige-classes/ into Sidebar and SiteFooter navigation", () => {

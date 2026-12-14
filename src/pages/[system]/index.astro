@@ -12,10 +12,17 @@ import {
   classifyEntryProvenance,
   compactProvenance,
 } from '@/lib/contentPreferences';
+import { buildPagesIndex } from '@/lib/pagesIndex';
 import {
   selectSystemCollageBooks,
   summarizeSystemEntriesByBook,
 } from '@/lib/systemBookCovers';
+import {
+  buildSystemIndexLinks,
+  buildSystemRulesGroups,
+  type SystemIndexLink,
+  type SystemRulesGroup,
+} from '@/lib/systemLanding';
 import { editionLinks, getSystemPaths, resolveSystem } from '@/lib/systems';
 import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
 
@@ -28,9 +35,12 @@ interface Props {
   /** Ids of Ultimate spheres and classes that a Polished rework replaces */
   supersededSphereIds: Set<string>;
   supersededClassIds: Set<string>;
+  indexLinks: SystemIndexLink[];
+  rulesGroups: SystemRulesGroup[];
 }
 
 export async function getStaticPaths() {
+  const maps = await resolveEntries();
   const {
     sphereMap,
     classMap,
@@ -40,8 +50,9 @@ export async function getStaticPaths() {
     articleMap,
     magicItemMap,
     bookMetaMap,
-  } = await resolveEntries();
+  } = maps;
 
+  const pagesIndex = buildPagesIndex(maps);
   const bookStats = summarizeSystemEntriesByBook({
     sphereMap,
     classMap,
@@ -89,6 +100,8 @@ export async function getStaticPaths() {
           [...classes, ...prestigeClasses],
           bookMetaMap,
         ),
+        indexLinks: buildSystemIndexLinks(system, maps, pagesIndex),
+        rulesGroups: buildSystemRulesGroups(system, maps, sysCfg, pagesIndex),
       },
     });
   }
@@ -105,6 +118,8 @@ const {
   collageBooks,
   supersededSphereIds,
   supersededClassIds,
+  indexLinks,
+  rulesGroups,
 } = Astro.props;
 const sphereItems = spheres.map((s) => ({
   id: s.id,
@@ -157,30 +172,7 @@ const systemContent: Record<string, { intro: string }> = {
 
 const content = systemContent[system]!;
 const cards = sysConfig.guides;
-
-const quickLinksBySystem: Record<string, Array<{ href: string; label: string }>> = {
-  might: [
-    { href: "/pages/?system=might", label: "All Spheres of Might pages" },
-    { href: "/prestige-classes/", label: "Prestige classes" },
-    { href: "/feats/", label: "Browse all feats" },
-    { href: "/magic-items/", label: "Browse all magic items" },
-    { href: "/archetypes/", label: "Browse all archetypes" },
-  ],
-  guile: [
-    { href: "/pages/?system=guile", label: "All Spheres of Guile pages" },
-    { href: "/prestige-classes/", label: "Prestige classes" },
-    { href: "/feats/", label: "Browse all feats" },
-    { href: "/archetypes/", label: "Browse all archetypes" },
-  ],
-  champions: [
-    { href: "/pages/?system=champions", label: "All Champions pages" },
-    { href: "/prestige-classes/", label: "Prestige classes" },
-    { href: "/feats/", label: "Browse all feats" },
-    { href: "/magic-items/?system=champions", label: "Browse all magic items" },
-    { href: "/archetypes/", label: "Browse all archetypes" },
-  ],
-};
-const systemQuickLinks = quickLinksBySystem[system];
+const useEvenSplit = system === 'champions';
 ---
 <!-- fallow-ignore-next-line complexity -->
 <WikiPage title={`${sysConfig.label} — Spheres Wiki`} description={sysConfig.description} activeNamespace={system} pagefindIgnore={true}>
@@ -215,105 +207,353 @@ const systemQuickLinks = quickLinksBySystem[system];
   {sphereItems.length > 0 && (
     <>
       <SectionHeading level="eyebrow" label={sysConfig.subtitle} />
-      <SphereBadgeGrid spheres={sphereItems} system={system} style={system !== 'power' ? 'margin-bottom: 24px;' : undefined} />
+      <SphereBadgeGrid spheres={sphereItems} system={system} style="margin-bottom: 24px;" />
     </>
   )}
 
-  <div class="classes-and-links">
-    <div class="class-column">
-
-      {system === 'power' && (
-        <>
-          <SectionHeading level="eyebrow" label={sysConfig.classLabel} />
-          <div class="class-lists">
-            {powerTierGroups.map(group => (
-              <div class="class-tier-group">
-                <div class="class-tier-label">{group.label}</div>
-                <ClassRoster system={system} classes={group.classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
-      {system !== 'power' && classes.length > 0 && (
-        <>
-          <SectionHeading level="eyebrow" label={sysConfig.classLabel} />
-          <div class="class-lists">
-            <div class="class-tier-group">
-              <ClassRoster system={system} classes={classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
-            </div>
-          </div>
-        </>
-      )}
-
-      {prestigeClasses.length > 0 && (
-        <div class="prestige-classes-section">
-          <SectionHeading level="eyebrow" label="Prestige Classes" />
-          <div class="class-lists">
-            <div class="class-tier-group">
-              <ClassRoster system={system} classes={prestigeClasses} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
-            </div>
-          </div>
+  {indexLinks.length > 0 && (
+    <section class="indexes-section" aria-label="Indexes">
+      <SectionHeading level="eyebrow" label="Indexes" />
+      <div class="ledger-wrap">
+        <div class="ledger">
+          {indexLinks.map((ix) => (
+            <a
+              href={url(ix.href)}
+              class="ix"
+              data-astro-prefetch="hover"
+              data-pref-system={ix.provenance ? system : undefined}
+              data-pref-provenance={ix.provenance}
+            >
+              <span class="ix-body">
+                <span class="ix-title">{ix.title}</span>
+                <span class="ix-desc">{ix.desc}</span>
+              </span>
+            </a>
+          ))}
         </div>
-      )}
+      </div>
+    </section>
+  )}
 
-    </div>
-
-    <div class="quick-links-column">
-      <SectionHeading level="eyebrow" label="Quick Links" />
-      <div class="quick-links-grid">
+  <div class="split-wrap">
+    <div class:list={["landing-split", { "landing-split--even": useEvenSplit }]}>
+      <div class="col">
 
         {system === 'power' && (
           <>
-            <div class="quick-links-group">
-              <h3 class="quick-links-heading">Feats</h3>
-              <ul class="quick-links-list">
-                <li><a href={url("/feats/")}>Browse all feats</a></li>
-              </ul>
-            </div>
-            <div class="quick-links-group">
-              <h3 class="quick-links-heading">Equipment</h3>
-              <ul class="quick-links-list">
-                <li data-provenance="edition:ultimate"><a href={url("/power/how-to-build-spherecaster/#what-about-equipment")}>Equipment guidance</a></li>
-                <li data-provenance="edition:original"><a href={url("/power/articles/how-to-build-spherecaster-sop/#what-about-equipment")}>Equipment guidance</a></li>
-                <li><a href={url("/magic-items/")}>Browse all magic items</a></li>
-              </ul>
-            </div>
-            <div class="quick-links-group">
-              <h3 class="quick-links-heading">Rules</h3>
-              <ul class="quick-links-list">
-                <li><a href={url("/power/casting-traditions/")}>Casting Traditions</a></li>
-                <li data-provenance="edition:ultimate"><a href={url("/power/using-spheres-of-power/#stacking-oaths")}>Stacking Oaths</a></li>
-                <li data-provenance="edition:ultimate"><a href={url("/power/articles/about-advanced-magic/#wild-magic")}>Wild Magic</a></li>
-                <li data-provenance="edition:original"><a href={url("/power/articles/about-advanced-magic-sop/#wild-magic")}>Wild Magic</a></li>
-                <li><a href={url("/pages/?system=power")}>All Spheres of Power pages</a></li>
-                <li><a href={url("/prestige-classes/")}>Prestige classes</a></li>
-                <li><a href={url("/archetypes/?system=power")}>Browse all archetypes</a></li>
-              </ul>
+            <SectionHeading level="eyebrow" label={sysConfig.classLabel} />
+            <div class="class-lists">
+              {powerTierGroups.map(group => (
+                <div class="class-tier-group">
+                  <div class="class-tier-label">{group.label}</div>
+                  <ClassRoster system={system} classes={group.classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
+                </div>
+              ))}
             </div>
           </>
         )}
 
-        {systemQuickLinks && (
-          <div class="quick-links-group">
-            <h3 class="quick-links-heading">Rules</h3>
-            <ul class="quick-links-list">
-              {systemQuickLinks.map((item) => (
-                <li><a href={url(item.href)}>{item.label}</a></li>
-              ))}
-            </ul>
+        {system !== 'power' && classes.length > 0 && (
+          <>
+            <SectionHeading level="eyebrow" label={sysConfig.classLabel} />
+            <div class="class-lists">
+              <div class="class-tier-group">
+                <ClassRoster system={system} classes={classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
+              </div>
+            </div>
+          </>
+        )}
+
+        {prestigeClasses.length > 0 && (
+          <div class="prestige-classes-section">
+            <SectionHeading
+              level="eyebrow"
+              label="Prestige Classes"
+              href={url(`/prestige-classes/?system=${system}`)}
+            />
+            <div class="class-lists">
+              <div class="class-tier-group">
+                <ClassRoster system={system} classes={prestigeClasses} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
+              </div>
+            </div>
           </div>
         )}
 
       </div>
+
+      {rulesGroups.length > 0 && (
+        <div class="col">
+          <SectionHeading level="eyebrow" label="Rules & Subsystems" />
+          <div class="class-lists rules-panel">
+            {rulesGroups.map((group) => (
+              <div class="class-tier-group">
+                {group.href ? (
+                  <a class="class-tier-label rules-group-link" href={url(group.href)} data-astro-prefetch="hover">
+                    {group.label}
+                  </a>
+                ) : (
+                  <div class="class-tier-label">{group.label}</div>
+                )}
+                <ul class="ql-list">
+                  {group.items.map((item) => (
+                    <li
+                      class="ql-item"
+                      data-pref-system={item.provenance ? system : undefined}
+                      data-pref-provenance={item.provenance}
+                    >
+                      <a class="ql-link" href={url(item.href)} data-astro-prefetch="hover">
+                        <span>
+                          {item.label}
+                          {item.gloss && <> <span class="ql-gloss">{item.gloss}</span></>}
+                        </span>
+                      </a>
+                      {item.parts && item.parts.length > 1 && (
+                        <span class="ql-parts" aria-label="Parts">
+                          {item.parts.map((part, idx) => (
+                            <>
+                              {idx > 0 && <span class="dot" aria-hidden="true">·</span>}
+                              <a
+                                href={url(part.href)}
+                                data-astro-prefetch="hover"
+                                aria-label={`${item.label} (Part ${part.partNumber} of ${item.parts!.length})`}
+                              >
+                                {part.label}
+                              </a>
+                            </>
+                          ))}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   </div>
 
 </WikiPage>
 
 <style>
+  .ledger-wrap {
+    container: ledger / inline-size;
+    margin-bottom: var(--sp-7, 30px);
+  }
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--clr-border);
+    border: 1px solid var(--clr-border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .ledger > .ix:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  @container ledger (max-width: 300px) {
+    .ledger {
+      grid-template-columns: 1fr;
+    }
+  }
+  @container ledger (min-width: 600px) {
+    .ledger {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+    .ledger > .ix:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+  }
+  .ix {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 10px 12px 11px;
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .ix::before {
+    content: "›";
+    font-size: 1.1em;
+    color: var(--clr-muted);
+    opacity: 0.55;
+    flex-shrink: 0;
+    line-height: 1.4;
+    transform: translateY(-0.08em);
+    transition: color 0.12s, opacity 0.12s, transform 0.15s;
+  }
+  .ix:hover {
+    background: color-mix(in srgb, var(--clr-ns) 8%, var(--clr-bg));
+    text-decoration: none;
+  }
+  .ix:focus-visible {
+    outline-offset: -2px;
+  }
+  .ix:hover::before {
+    color: var(--clr-ns);
+    opacity: 1;
+    transform: translate(3px, -0.08em);
+  }
+  .ix-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .ix-title {
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--clr-ns);
+    line-height: 1.35;
+  }
+  .ix:hover .ix-title {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--clr-ns) 35%, transparent);
+    text-underline-offset: 3px;
+  }
+  .ix-desc {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .split-wrap {
+    container: split / inline-size;
+    margin-bottom: var(--sp-8);
+  }
+  .landing-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  @container split (min-width: 620px) {
+    .landing-split {
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 24px;
+    }
+    .landing-split--even {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .rules-panel {
+      position: sticky;
+      top: calc(var(--header-h) + 16px);
+    }
+  }
+  .col {
+    min-width: 0;
+  }
   .prestige-classes-section {
     margin-top: 24px;
+  }
+
+  .rules-panel {
+    container: rp / inline-size;
+  }
+  .rules-panel .class-tier-group:not(:has(.ql-item:not([hidden]):not([data-pref-hidden="true"]))) {
+    display: none;
+  }
+  .rules-group-link {
+    text-decoration: none;
+    width: fit-content;
+    transition: color 0.12s ease;
+  }
+  .rules-group-link:hover {
+    color: var(--clr-ns);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--clr-ns) 35%, transparent);
+    text-underline-offset: 3px;
+  }
+  .ql-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px 12px;
+  }
+  @container rp (min-width: 400px) {
+    .ql-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ql-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0 4px;
+    min-width: 0;
+  }
+  .ql-link {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 4px 6px;
+    min-width: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--clr-ns);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.15s ease, padding-left 0.15s ease;
+  }
+  .ql-link::before {
+    content: "›";
+    font-size: 1.2em;
+    line-height: 1;
+    opacity: 0.4;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .ql-link:hover {
+    background: color-mix(in srgb, var(--clr-ns) 8%, transparent);
+    padding-left: 10px;
+    text-decoration: none;
+  }
+  .ql-link:hover::before {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+  .ql-gloss {
+    font-weight: 400;
+    font-style: italic;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+  }
+  .ql-parts {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1px;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--clr-muted);
+  }
+  .ql-parts a {
+    color: inherit;
+    text-decoration: none;
+    padding: 2px 3px;
+    border-radius: 3px;
+  }
+  .ql-parts a:hover {
+    color: var(--clr-ns);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ql-parts .dot {
+    opacity: 0.5;
   }
 </style>

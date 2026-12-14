@@ -74,6 +74,50 @@ describe("classifyArticleTopic", () => {
     ).toBe("other");
   });
 
+  it("classifies reclassified Champions subsystems, bestiary, class-options, and tech/reliance articles", () => {
+    for (const id of [
+      "oaths",
+      "virtues",
+      "techniques",
+      "accrual",
+      "aristeia",
+      "organizations",
+      "strain",
+      "mythic-rules",
+      "mythic-spheres",
+      "mythic-spheres-2",
+      "origins",
+      "origins-part-2",
+      "spheres-of-origin",
+      "developing-fantastic-nations",
+      "optional-rules-for-obedience-feats",
+      "variant-rules",
+      "reliance",
+      "running-the-tech-sphere",
+      "tech-sphere-drones",
+      "tech-technological-options",
+    ]) {
+      expect(classifyArticleTopic(id)).toBe("rules");
+    }
+
+    for (const id of [
+      "using-champions-of-the-spheres",
+      "how-to-build-a-champion",
+      "unified-traditions",
+      "character-roles",
+      "tricks-and-strategies",
+    ]) {
+      expect(classifyArticleTopic(id)).toBe("getting-started");
+    }
+
+    expect(classifyArticleTopic("half-aberration")).toBe("bestiary");
+    expect(classifyArticleTopic("warpriest-blessings")).toBe("class-options");
+    expect(classifyArticleTopic("mountebank-skill-unlocks")).toBe(
+      "class-options",
+    );
+    expect(classifyArticleTopic("spell-engines")).toBe("equipment");
+  });
+
   it("classifies all 22 community example-build articles under example-builds", () => {
     const exampleBuildIds = [
       "assassin-sample-character",
@@ -198,10 +242,10 @@ describe("buildPagesIndex", () => {
 
     const result = buildPagesIndex({ articleMap, classMap, bookMetaMap });
 
-    expect(result.entries).toHaveLength(10);
+    expect(result.entries).toHaveLength(9);
     expect(
       result.entries.filter((entry) => entry.kind === "article"),
-    ).toHaveLength(8);
+    ).toHaveLength(7);
     expect(
       result.entries.filter((entry) => entry.kind === "prestige-class"),
     ).toHaveLength(2);
@@ -209,6 +253,7 @@ describe("buildPagesIndex", () => {
     const byId = new Map(
       result.entries.map((entry) => [`${entry.system}/${entry.id}`, entry]),
     );
+    expect(byId.get("champions/oaths")?.topicId).toBe("rules");
     expect(byId.get("power/using-spheres-of-power")?.href).toBe(
       "/power/using-spheres-of-power/",
     );
@@ -231,6 +276,7 @@ describe("buildPagesIndex", () => {
       "power/general-drawbacks",
       "power/sphere-drawbacks",
       "power/boons",
+      "champions/bb-code-profile-template",
       "undefined/about",
       "akashic/veilweaving-rules",
       "power/incanter",
