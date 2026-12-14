@@ -36,7 +36,7 @@ function filterBy(value: string): void {
 }
 
 beforeEach(() => {
-  history.replaceState(null, "", "/spheres-wiki/power/classes/shifter/");
+  history.replaceState(null, "", "/power/classes/shifter/");
   document.body.innerHTML = `
     <details class="sphere-mobile-toc" open>
       <summary>On this page</summary>

@@ -371,7 +371,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   it("filters quick-search results by active content preferences", async () => {
     const manifest = [
       {
-        url: "/spheres-wiki/power/alteration/core-talent/",
+        url: "/power/alteration/core-talent/",
         title: "Alpha Core Talent",
         system: "Spheres of Power",
         type: "talent",
@@ -380,7 +380,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
         provenance: "pub:drop-dead-studios edition:ultimate",
       },
       {
-        url: "/spheres-wiki/power/alteration/studio-m-talent/",
+        url: "/power/alteration/studio-m-talent/",
         title: "Alpha Studio M Talent",
         system: "Spheres of Power",
         type: "talent",
@@ -389,7 +389,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
         provenance: "pub:studio-m",
       },
       {
-        url: "/spheres-wiki/might/athletics/april-fools-talent/",
+        url: "/might/athletics/april-fools-talent/",
         title: "Alpha April Fools Talent",
         system: "Spheres of Might",
         type: "talent",
@@ -398,7 +398,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
         provenance: "pub:drop-dead-studios april-fools",
       },
       {
-        url: "/spheres-wiki/power/alteration/original-edition-talent/",
+        url: "/power/alteration/original-edition-talent/",
         title: "Alpha Original Talent",
         system: "Spheres of Power",
         type: "talent",
@@ -407,7 +407,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
         provenance: "pub:drop-dead-studios edition:original",
       },
       {
-        url: "/spheres-wiki/champions/classes/sage/",
+        url: "/champions/classes/sage/",
         title: "Alpha Champions Sage",
         system: "Champions of the Spheres",
         type: "class",
@@ -517,7 +517,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
       ok: true,
       json: async () => [
         {
-          url: "/spheres-wiki/power/alteration/",
+          url: "/power/alteration/",
           title: "Alteration",
           system: "Spheres of Power",
           type: "sphere",

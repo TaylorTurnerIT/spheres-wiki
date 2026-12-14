@@ -28,7 +28,7 @@ afterEach(() => {
 
 describe("buildSearchManifest article URLs", () => {
   it("uses canonical routes for authored power articles and generic routes for other articles", async () => {
-    vi.stubEnv("BASE_URL", "/spheres-wiki/");
+    vi.stubEnv("BASE_URL", "/");
 
     const articles: ArticleEntry[] = [
       makeArticle("casting-traditions", "Casting Traditions", "power"),
@@ -59,24 +59,20 @@ describe("buildSearchManifest article URLs", () => {
     );
 
     expect(urlsByTitle.get("Casting Traditions")).toBe(
-      "/spheres-wiki/power/casting-traditions/",
+      "/power/casting-traditions/",
     );
     expect(urlsByTitle.get("Using Spheres of Power")).toBe(
-      "/spheres-wiki/power/using-spheres-of-power/",
+      "/power/using-spheres-of-power/",
     );
     expect(urlsByTitle.get("How to Build a Spherecaster")).toBe(
-      "/spheres-wiki/power/how-to-build-spherecaster/",
+      "/power/how-to-build-spherecaster/",
     );
-    expect(urlsByTitle.get("Wild Magic")).toBe(
-      "/spheres-wiki/power/articles/wild-magic/",
-    );
-    expect(urlsByTitle.get("Glossary")).toBe(
-      "/spheres-wiki/articles/glossary/",
-    );
+    expect(urlsByTitle.get("Wild Magic")).toBe("/power/articles/wild-magic/");
+    expect(urlsByTitle.get("Glossary")).toBe("/articles/glossary/");
   });
 
   it("emits edition provenance only for Power entries and not Champions entries from the same book", async () => {
-    vi.stubEnv("BASE_URL", "/spheres-wiki/");
+    vi.stubEnv("BASE_URL", "/");
 
     const usopBook: BookMeta = {
       ...powerBook,
