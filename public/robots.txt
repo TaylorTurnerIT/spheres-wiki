@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 # Explicitly allow AI scrapers and crawlers to learn the content
 User-agent: GPTBot

@@ -26,6 +26,7 @@ export interface ContentPreferences {
   powerEdition: PowerEdition;
   contentScale: number;
   sphereCardView: SphereCardView;
+  showUnverifiedImports: boolean;
 }
 
 const PREF_STORAGE_PREFIX = "pref:";
@@ -36,6 +37,7 @@ export const PREF_KEYS = {
   powerEdition: `${PREF_STORAGE_PREFIX}power-edition`,
   contentScale: `${PREF_STORAGE_PREFIX}content-scale`,
   sphereCardView: `${PREF_STORAGE_PREFIX}sphere-card-view`,
+  showUnverifiedImports: `${PREF_STORAGE_PREFIX}show-unverified-imports`,
 } as const;
 
 export const CONTENT_SCALE_STEPS = [
@@ -224,7 +226,7 @@ export function classifyBookProvenance(
   return classifyEntryProvenance(book);
 }
 
-/** Build the default content preferences (all publishers visible, Polished Power, 100% scale, full sphere cards). */
+/** Build the default content preferences (all publishers visible, Polished Power, 100% scale, full sphere cards, unverified imports off). */
 export function buildDefaultPreferences(): ContentPreferences {
   return {
     hiddenPublishers: [],
@@ -232,6 +234,7 @@ export function buildDefaultPreferences(): ContentPreferences {
     powerEdition: DEFAULT_POWER_EDITION,
     contentScale: DEFAULT_CONTENT_SCALE,
     sphereCardView: DEFAULT_SPHERE_CARD_VIEW,
+    showUnverifiedImports: false,
   };
 }
 
@@ -377,6 +380,8 @@ export function readPreferences(
     prefs.sphereCardView = normalizeSphereCardView(
       store.getItem(PREF_KEYS.sphereCardView),
     );
+    prefs.showUnverifiedImports =
+      store.getItem(PREF_KEYS.showUnverifiedImports) === "true";
     migrateLegacyPreferences(store, prefs);
   } catch {
     // Ignore storage access failures in restricted environments.
@@ -427,6 +432,12 @@ export function savePreferences(
       store.removeItem(PREF_KEYS.sphereCardView);
     } else {
       store.setItem(PREF_KEYS.sphereCardView, sphereCardView);
+    }
+
+    if (prefs.showUnverifiedImports) {
+      store.setItem(PREF_KEYS.showUnverifiedImports, "true");
+    } else {
+      store.removeItem(PREF_KEYS.showUnverifiedImports);
     }
   } catch {
     // Ignore storage access failures in restricted environments.

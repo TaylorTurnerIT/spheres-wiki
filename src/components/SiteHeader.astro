@@ -168,6 +168,15 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
       {HEADER_NAV.map(({ label, href }) => (
         <a href={url(href)} data-astro-prefetch="hover">{label}</a>
       ))}
+      <a
+        href={url("/import-queue/")}
+        class="header-nav-queue"
+        data-unverified-imports-nav
+        data-import-queue-manifest={url("/import-queue/manifest.json")}
+        data-import-queue-href={url("/import-queue/")}
+        hidden
+        data-astro-prefetch="hover"
+      >Import Queue<span class="header-queue-count" data-unverified-imports-count hidden></span></a>
     </nav>
     <a href={url("/search/")} class="header-search-link" aria-label="Search" data-astro-prefetch="hover">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">

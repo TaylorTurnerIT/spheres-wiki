@@ -10,6 +10,10 @@ import {
   type SphereCardView,
   savePreferences,
 } from "@/lib/contentPreferences";
+import {
+  dispatchUnverifiedImportsChanged,
+  syncUnverifiedImportsAttribute,
+} from "@/lib/importQueueNavClient";
 import { themeSwatchHtml } from "@/lib/themeSwatch";
 import {
   CUSTOM_THEME_EVENT,
@@ -365,6 +369,26 @@ const bindAprilFools: Binder = (page) => {
   };
 };
 
+const bindUnverifiedImports: Binder = (page) => {
+  const checkbox = find<HTMLInputElement>(
+    page,
+    "#pref-show-unverified-imports",
+  );
+  const sync = () => {
+    if (checkbox) checkbox.checked = page.prefs.showUnverifiedImports;
+    syncUnverifiedImportsAttribute(page.prefs.showUnverifiedImports);
+  };
+  if (checkbox) {
+    onEvent(page, checkbox, "change", () => {
+      page.prefs.showUnverifiedImports = checkbox.checked;
+      savePreferences(page.prefs);
+      syncUnverifiedImportsAttribute(page.prefs.showUnverifiedImports);
+      dispatchUnverifiedImportsChanged(page.prefs.showUnverifiedImports);
+    });
+  }
+  return sync;
+};
+
 const BINDERS: readonly Binder[] = [
   bindTheme,
   bindScale,
@@ -372,6 +396,7 @@ const BINDERS: readonly Binder[] = [
   bindPublishers,
   bindEdition,
   bindAprilFools,
+  bindUnverifiedImports,
 ];
 
 let cleanupPreferencesPage = () => {};
@@ -400,6 +425,7 @@ export function initPreferencesPage(): () => void {
   onEvent(page, find(page, "#resetPrefsBtn"), "click", () => {
     page.prefs = resetAllPreferences();
     renderAll();
+    dispatchUnverifiedImportsChanged(page.prefs.showUnverifiedImports);
   });
   renderAll();
 

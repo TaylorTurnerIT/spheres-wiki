@@ -806,4 +806,34 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     );
     expect(css.slice(lastPrint)).toContain("break-inside: avoid;");
   });
+
+  it("wires opt-in Unverified Imports SEO, privacy, preferences, and zero-flash contracts", () => {
+    const base = readSrc("src/layouts/Base.astro");
+    const prefsPage = readSrc("src/pages/preferences/index.astro");
+    const queuePage = readSrc("src/pages/import-queue/index.astro");
+    const queueClient = readSrc("src/lib/importQueueClient.ts");
+    const navClient = readSrc("src/lib/importQueueNavClient.ts");
+    const robots = readSrc("public/robots.txt");
+    const astroConfig = readSrc("astro.config.mjs");
+
+    expect(queuePage).toContain('name="robots" content="noindex, nofollow"');
+    expect(robots).toContain("Disallow: /import-queue/");
+    expect(astroConfig).toContain("/\\/import-queue(?:\\/|$)/");
+
+    expect(prefsPage).toContain('id="pref-show-unverified-imports"');
+    expect(prefsPage).toContain("Show unverified auto-imports");
+    expect(prefsPage).toMatch(
+      /<div class="pref-check-row pref-check-row--standalone">\s*<input type="checkbox" id="pref-show-unverified-imports"/,
+    );
+
+    expect(base).toContain("applyStoredUnverifiedImports");
+    expect(base).toContain("pref:show-unverified-imports");
+    expect(base).toContain(
+      ':root:not([data-unverified-imports="on"]) [data-unverified-imports-nav]',
+    );
+
+    for (const src of [queuePage, queueClient, navClient]) {
+      expect(src.toLowerCase()).not.toContain("beta");
+    }
+  });
 });

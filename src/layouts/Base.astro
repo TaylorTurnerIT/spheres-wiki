@@ -102,6 +102,9 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
       :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body {
         display: none;
       }
+      :root:not([data-unverified-imports="on"]) [data-unverified-imports-nav] {
+        display: none !important;
+      }
     </style>
     <script
       is:inline
@@ -237,6 +240,21 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
       if (!window.__spheresSphereCardViewRuntime) {
         window.__spheresSphereCardViewRuntime = true;
         document.addEventListener('astro:after-swap', applyStoredSphereCardView);
+      }
+      function applyStoredUnverifiedImports() {
+        try {
+          var root = document.documentElement;
+          if (localStorage.getItem('pref:show-unverified-imports') === 'true') {
+            root.dataset.unverifiedImports = 'on';
+          } else {
+            delete root.dataset.unverifiedImports;
+          }
+        } catch {}
+      }
+      applyStoredUnverifiedImports();
+      if (!window.__spheresUnverifiedImportsRuntime) {
+        window.__spheresUnverifiedImportsRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredUnverifiedImports);
       }
       function readsDrsHidden() {
         try {
