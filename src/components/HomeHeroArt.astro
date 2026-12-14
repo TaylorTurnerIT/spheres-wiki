@@ -143,6 +143,26 @@ const { maskSrc } = Astro.props;
         <circle r="1" fill="url(#hero-sph-core)" />
         <ellipse cx="-0.3" cy="-0.36" rx="0.34" ry="0.29" fill="#fff" opacity="0.92" filter="url(#hero-sph-soft)" />
       </g>
+      <path
+        id="hero-axe-head"
+        d="M8.4,-38.36 L7.15,-39.68 L-2.5,-39.68 L-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 Q-7.32,-28.78 -2.32,-28.59 L8.4,-28.59 Z"
+      />
+      <g id="hero-might-axe">
+        <path
+          d="M3.8,-33.58 C2.9,-12 2.45,14 2.58,34.82 L3.48,36.42 C2.98,38.62 -3.78,39.72 -5.78,39.02 C-5.98,37.22 -3.78,36.42 -2.58,34.82 C-2.45,14 -2.9,-12 -3.8,-33.58 Z"
+          fill="#f2a571"
+          stroke="#fcd3ad"
+          stroke-width="0.7"
+          stroke-linejoin="round"
+        />
+        <use href="#hero-axe-head" fill="#e36b22" />
+        <path d="M8.4,-38.36 L7.15,-39.68 L2.86,-39.68 L2.86,-28.59 L8.4,-28.59 Z" fill="#c9561a" />
+        <path
+          d="M-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 L-10.18,-25.96 Q-13.4,-32.91 -11.08,-40.05 Z"
+          fill="#f6965a"
+        />
+        <use href="#hero-axe-head" fill="none" stroke="#fcd3ad" stroke-width="1.1" stroke-linejoin="round" />
+      </g>
     </defs>
 
     <g class="hero-dark-stars" fill="var(--hero-arc)">
@@ -237,56 +257,8 @@ const { maskSrc } = Astro.props;
         </g>
         <circle r="47.4" fill="none" stroke="#f9bd92" stroke-width="1.2" opacity="0.22" />
         <g filter="url(#hero-glow-soft)">
-          <g transform="translate(0,3.5) rotate(-40)">
-            <path
-              d="M3.8,-33.58 C2.9,-12 2.45,14 2.58,34.82 L3.48,36.42 C2.98,38.62 -3.78,39.72 -5.78,39.02 C-5.98,37.22 -3.78,36.42 -2.58,34.82 C-2.45,14 -2.9,-12 -3.8,-33.58 Z"
-              fill="#f2a571"
-              stroke="#fcd3ad"
-              stroke-width="0.7"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M8.4,-38.36 L7.15,-39.68 L-2.5,-39.68 L-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 Q-7.32,-28.78 -2.32,-28.59 L8.4,-28.59 Z"
-              fill="#e36b22"
-            />
-            <path d="M8.4,-38.36 L7.15,-39.68 L2.86,-39.68 L2.86,-28.59 L8.4,-28.59 Z" fill="#c9561a" />
-            <path
-              d="M-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 L-10.18,-25.96 Q-13.4,-32.91 -11.08,-40.05 Z"
-              fill="#f6965a"
-            />
-            <path
-              d="M8.4,-38.36 L7.15,-39.68 L-2.5,-39.68 L-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 Q-7.32,-28.78 -2.32,-28.59 L8.4,-28.59 Z"
-              fill="none"
-              stroke="#fcd3ad"
-              stroke-width="1.1"
-              stroke-linejoin="round"
-            />
-          </g>
-          <g transform="translate(0,3.5) scale(-1,1) rotate(-40)">
-            <path
-              d="M3.8,-33.58 C2.9,-12 2.45,14 2.58,34.82 L3.48,36.42 C2.98,38.62 -3.78,39.72 -5.78,39.02 C-5.98,37.22 -3.78,36.42 -2.58,34.82 C-2.45,14 -2.9,-12 -3.8,-33.58 Z"
-              fill="#f2a571"
-              stroke="#fcd3ad"
-              stroke-width="0.7"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M8.4,-38.36 L7.15,-39.68 L-2.5,-39.68 L-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 Q-7.32,-28.78 -2.32,-28.59 L8.4,-28.59 Z"
-              fill="#e36b22"
-            />
-            <path d="M8.4,-38.36 L7.15,-39.68 L2.86,-39.68 L2.86,-28.59 L8.4,-28.59 Z" fill="#c9561a" />
-            <path
-              d="M-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 L-10.18,-25.96 Q-13.4,-32.91 -11.08,-40.05 Z"
-              fill="#f6965a"
-            />
-            <path
-              d="M8.4,-38.36 L7.15,-39.68 L-2.5,-39.68 L-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 Q-7.32,-28.78 -2.32,-28.59 L8.4,-28.59 Z"
-              fill="none"
-              stroke="#fcd3ad"
-              stroke-width="1.1"
-              stroke-linejoin="round"
-            />
-          </g>
+          <use href="#hero-might-axe" transform="translate(0,3.5) rotate(-40)" />
+          <use href="#hero-might-axe" transform="translate(0,3.5) scale(-1,1) rotate(-40)" />
         </g>
         <g>
           <use href="#hero-halo-master" color="#f0843f" transform="scale(14.2)" />
