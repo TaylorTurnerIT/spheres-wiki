@@ -62,10 +62,11 @@ describe("Prestige classes browsing (#92)", () => {
     expect(systemIndex).toContain("/prestige-classes/");
   });
 
-  it("wires /prestige-classes/ into Sidebar and SiteFooter navigation", () => {
+  it("wires /prestige-classes/ into Sidebar navigation and excludes it and /store/ from SiteFooter", () => {
     const sidebar = readSrc("src/components/Sidebar.astro");
     const footer = readSrc("src/components/SiteFooter.astro");
     expect(sidebar).toContain('url("/prestige-classes/")');
-    expect(footer).toContain("url('/prestige-classes/')");
+    expect(footer).not.toContain("/prestige-classes/");
+    expect(footer).not.toContain("/store/");
   });
 });
