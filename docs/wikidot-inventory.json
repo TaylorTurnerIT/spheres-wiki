@@ -23,14 +23,14 @@
     "pages_by_status": {
       "meta": 33,
       "out-of-scope": 1122,
-      "partial": 22,
-      "ported": 687
+      "partial": 21,
+      "ported": 688
     },
     "audited_pages_by_status": {
       "meta": 33,
       "out-of-scope": 18,
-      "partial": 22,
-      "ported": 687
+      "partial": 21,
+      "ported": 688
     },
     "pages_by_system": {
       "champions": 136,
@@ -62,8 +62,8 @@
         "ported": 131
       },
       "multi": {
-        "partial": 2,
-        "ported": 39
+        "partial": 1,
+        "ported": 40
       },
       "out-of-scope": {
         "out-of-scope": 1120
@@ -170,8 +170,7 @@
         "ported": 393
       },
       "bestiary": {
-        "partial": 1,
-        "ported": 2
+        "ported": 3
       },
       "class": {
         "out-of-scope": 1,
@@ -239,10 +238,10 @@
     },
     "items_total": 20067,
     "items_by_status": {
-      "missing": 11,
+      "missing": 10,
       "out-of-scope": 476,
       "partial": 33,
-      "ported": 19546,
+      "ported": 19547,
       "unverified": 1
     },
     "items_by_system_status": {
@@ -263,8 +262,8 @@
         "ported": 3867
       },
       "multi": {
-        "missing": 7,
-        "ported": 2359
+        "missing": 6,
+        "ported": 2360
       },
       "out-of-scope": {
         "out-of-scope": 339
@@ -310,9 +309,8 @@
         "ported": 2072
       },
       "creature": {
-        "missing": 1,
         "out-of-scope": 1,
-        "ported": 88
+        "ported": 89
       },
       "drawback": {
         "partial": 4,
@@ -932,34 +930,7 @@
       }
     ],
     "p2_prestige_classes": [],
-    "p3_items_races_fcb_class_options_bestiary": [
-      {
-        "slug": "sphere-bestiary",
-        "title": "Sphere Bestiary",
-        "system": "multi",
-        "category": "bestiary",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres Bestiary: Undead and the Immortal Forlorn",
-          "Ultimate Spheres of Power",
-          "The Cataclysm Handbook",
-          "Baron's Imposing Mausoleum",
-          "Arcforge Players Compendium",
-          "Spheres Bestiary: Dragons (Chromatics)",
-          "Spheres Bestiary: Aberrations",
-          "Baron's Uncanny Gateway",
-          "Spheres Bestiary: Fiends of the Cosmos",
-          "Spheres of Origin",
-          "Catgirl Handbook"
-        ],
-        "items_total": 83,
-        "items_ported": 82,
-        "items_partial": 0,
-        "items_missing": 1,
-        "notes": "Reconciled against src/content/: 82/83 extracted item(s) ported (1 missing)."
-      }
-    ],
+    "p3_items_races_fcb_class_options_bestiary": [],
     "p3_3pp_and_variant_spheres": [
       {
         "slug": "technomancy",
@@ -3064,6 +3035,7 @@
         "src/content/ultimate-spheres-of-power/power/spheres/creation/talents/state-shift.md",
         "src/content/ultimate-spheres-of-power/power/spheres/mind/talents/subtlety.md",
         "src/content/spheres-of-power/power/spheres/mind/talents/subtlety.md",
+        "src/content/abjurers-handbook/power/spheres/protection/talents/subtlety-protection.md",
         "src/content/ultimate-spheres-of-power/power/spheres/death/talents/summon-spirit.md",
         "src/content/spheres-of-power/power/spheres/death/talents/summon-spirit.md",
         "src/content/spheres-of-power/power/spheres/conjuration/talents/summoning.md",
@@ -3271,7 +3243,7 @@
           "section": "Advanced Conjuration Talents",
           "source_book": "Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/spheres/life/talents/greater-healing.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/greater-healing.md"
         },
         {
           "name": "Mass Summon",
@@ -4234,7 +4206,7 @@
           "section": "Advanced Light Talents",
           "source_book": "Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/spheres/illusion/talents/daylight.md"
+          "repo_path": "src/content/ultimate-spheres-of-power/power/spheres/light/talents/daylight.md"
         },
         {
           "name": "Diffuse Body",
@@ -4531,7 +4503,7 @@
           "section": "Advanced Protection Talents",
           "source_book": "Spheres of Power",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-power/power/spheres/mind/talents/subtlety.md"
+          "repo_path": "src/content/abjurers-handbook/power/spheres/protection/talents/subtlety-protection.md"
         },
         {
           "name": "True Protection",
@@ -18549,8 +18521,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         },
         {
           "name": "Adept Strike",
@@ -30328,8 +30299,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         },
         {
           "name": "Blade Augmentation",
@@ -31299,8 +31269,7 @@
           "section": "Blood Sphere Feats",
           "source_book": "Crimson Dancer's Handbook",
           "status": "ported",
-          "repo_path": "src/content/crimson-dancers-handbook/might/feats/practitioner/bloodrunner.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/crimson-dancers-handbook/might/feats/practitioner/bloodrunner.md"
         },
         {
           "name": "Bonds Of Blood And Power",
@@ -46330,8 +46299,7 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Champions of the Spheres: Study and Practice",
           "status": "ported",
-          "repo_path": "src/content/champions-of-the-spheres-study-and-practice/champions/feats/champion/improved-assistance.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/champions-of-the-spheres-study-and-practice/champions/feats/champion/improved-assistance.md"
         },
         {
           "name": "Improved Chain Blast",
@@ -46610,8 +46578,7 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Champions of the Spheres: Study and Practice",
           "status": "ported",
-          "repo_path": "src/content/champions-of-the-spheres-study-and-practice/champions/feats/champion/ready-initiation.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/champions-of-the-spheres-study-and-practice/champions/feats/champion/ready-initiation.md"
         },
         {
           "name": "Rebuff, Improved",
@@ -54354,8 +54321,7 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/champions/feats/champion/disabling-dastard.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/champions/feats/champion/disabling-dastard.md"
         },
         {
           "name": "Dispelling Admixture",
@@ -64618,8 +64584,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         }
       ],
       "shard": "12_pf1e_archetypes_power",
@@ -65787,8 +65752,7 @@
           "section": "Class Feats",
           "source_book": "Legends of the Spheres",
           "status": "ported",
-          "repo_path": "src/content/legends-of-the-spheres/guile/feats/operative/extra-nuance.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/legends-of-the-spheres/guile/feats/operative/extra-nuance.md"
         },
         {
           "name": "Dichotomous Strife",
@@ -76150,8 +76114,7 @@
           "section": "Eliciter Feats",
           "source_book": "Spheres of Might",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-might/might/feats/practitioner/emotional-conduit.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/spheres-of-might/might/feats/practitioner/emotional-conduit.md"
         },
         {
           "name": "Extra Emotion",
@@ -82677,8 +82640,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         }
       ],
       "shard": "12_pf1e_archetypes_power",
@@ -89750,6 +89712,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/general/transformation-improved.md",
         "src/content/ultimate-spheres-of-power/power/feats/general/triage.md",
         "src/content/champions-of-the-spheres-study-and-practice/power/feats/general/versed-student.md",
+        "src/content/spheres-of-origin/might/feats/practitioner/versed-student.md",
         "src/content/ultimate-spheres-of-power/power/feats/general/vigilant-skeptic.md",
         "src/content/ultimate-spheres-of-power/power/feats/general/vital-magic.md",
         "src/content/ultimate-spheres-of-power/power/feats/general/wand-charger.md",
@@ -90289,8 +90252,7 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Spheres of Origin",
           "status": "ported",
-          "repo_path": "src/content/spheres-of-origin/might/feats/practitioner/rigorous-student.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/spheres-of-origin/might/feats/practitioner/rigorous-student.md"
         },
         {
           "name": "Ritualistic Perseverance",
@@ -90506,7 +90468,7 @@
           "section": "Ultimate Spheres of Power",
           "source_book": "Spheres of Origin",
           "status": "ported",
-          "repo_path": "src/content/champions-of-the-spheres-study-and-practice/power/feats/general/versed-student.md"
+          "repo_path": "src/content/spheres-of-origin/might/feats/practitioner/versed-student.md"
         },
         {
           "name": "Vigilant Skeptic",
@@ -99830,8 +99792,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         }
       ],
       "shard": "12_pf1e_archetypes_power",
@@ -102006,8 +101967,7 @@
           "section": "Incanter Feats",
           "source_book": "Baron’s Glorious Arena",
           "status": "ported",
-          "repo_path": "src/content/barons-glorious-arena/might/feats/practitioner/hybridized-specialty.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/barons-glorious-arena/might/feats/practitioner/hybridized-specialty.md"
         }
       ],
       "shard": "08_power_classes",
@@ -127543,8 +127503,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         },
         {
           "name": "Blended Training",
@@ -150054,8 +150013,7 @@
           "section": "Advanced Fate Talents",
           "source_book": "Champions of the Spheres",
           "status": "ported",
-          "repo_path": "src/content/champions-of-the-spheres/power/spheres/fate/talents/oathbind.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/champions-of-the-spheres/power/spheres/fate/talents/oathbind.md"
         },
         {
           "name": "Absolute Poverty",
@@ -170449,8 +170407,7 @@
           "section": "Professional Feats",
           "source_book": "Baron’s Glorious Arena",
           "status": "ported",
-          "repo_path": "src/content/barons-glorious-arena/might/feats/practitioner/hybridized-specialty.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/barons-glorious-arena/might/feats/practitioner/hybridized-specialty.md"
         }
       ],
       "shard": "09_might_guile_champions_classes",
@@ -181962,8 +181919,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         },
         {
           "name": "Bonus Feats",
@@ -193779,14 +193735,14 @@
         "Spheres of Origin",
         "Catgirl Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary.md",
         "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
         "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md"
       ],
-      "notes": "Reconciled against src/content/: 82/83 extracted item(s) ported (1 missing).",
+      "notes": "Reconciled against src/content/: 83/83 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Creating Monsters for Spheres of Might and Power",
@@ -194607,8 +194563,9 @@
           "kind": "creature",
           "section": "New Monsters",
           "source_book": "Baron's Uncanny Gateway",
-          "status": "missing",
-          "repo_path": null
+          "status": "ported",
+          "repo_path": "src/content/ultimate-spheres-of-power/power/articles/sphere-bestiary-part-2.md",
+          "evidence": "source-text"
         },
         {
           "name": "Treant, Wyrgrove (CR 10)",
@@ -201491,6 +201448,7 @@
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/arcforge-players-compendium/champions/archetypes/stellar-echo.md",
+        "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
         "src/content/arcforge-players-compendium/champions/archetype-features/stellar-echo/stellar-echo-casting.md",
         "src/content/arcforge-players-compendium/champions/archetype-features/stellar-echo/stellar-echo-condemnation.md",
         "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetype-features/stellar-echo-gleam-of-eternity/stellar-echo-gleam-of-eternity-condemnation.md",
@@ -201812,8 +201770,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/champions/archetype-features/stellar-echo/stellar-echo-stellar-echo-condemnations.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         }
       ],
       "shard": "12_pf1e_archetypes_power",
@@ -201948,8 +201905,7 @@
           "section": "Feats",
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
-          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/arcforge-players-compendium/might/feats/combat/sages-focus.md"
         },
         {
           "name": "Master Gunner (Ex)",
@@ -216213,8 +216169,7 @@
           "section": "Thaumaturge Feats",
           "source_book": "Baron's Uncanny Gateway",
           "status": "ported",
-          "repo_path": "src/content/barons-uncanny-gateway/guile/feats/operative/occult-aptitude.md",
-          "evidence": "source-text"
+          "repo_path": "src/content/barons-uncanny-gateway/guile/feats/operative/occult-aptitude.md"
         },
         {
           "name": "Occult Savant",

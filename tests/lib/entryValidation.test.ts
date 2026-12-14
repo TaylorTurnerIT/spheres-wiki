@@ -1835,5 +1835,30 @@ describe("runValidation and renderValidationReport", () => {
     const md = renderValidationReport(run);
     expect(md).toContain("**1** of **1** Wikidot-sourced live Markdown files");
     expect(md).toContain("**3** non-Wikidot files");
+
+    const inlineSourceParsed = parseSourcePage(
+      "++++ Blackened Sclera\nYou gain darkvision 60 feet. ^^**Source:** Diamond Polished Spheres^^\n",
+    );
+    expect(
+      validateInventoryItem({
+        page: makePage({
+          slug: "drs-alternate-racial-traits",
+          category: "races",
+          system: "power",
+        }),
+        item: {
+          id: "tiefling-blackened-sclera",
+          name: "Blackened Sclera",
+          kind: "option",
+          status: "ported",
+          repo_path:
+            "src/content/dps/power/articles/drs-alternate-racial-traits.md",
+        },
+        parsedSource: inlineSourceParsed,
+        rawMarkdown:
+          "---\nid: drs-alternate-racial-traits\nname: DRS Traits\n---\n\n#### Blackened Sclera\n\nYou gain darkvision 60 feet. **Source:** [Diamond Polished Spheres](https://example.com)\n",
+        isSharedFile: true,
+      }).verdict,
+    ).toBe("exact");
   });
 });

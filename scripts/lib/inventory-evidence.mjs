@@ -137,13 +137,13 @@ function tableCells(line) {
 /** `**Sentinel, Siccatite (CR 8)**` opens a stat block with bold field lines. */
 const STAT_BLOCK_TITLE_RE = /\(CR [^)]*\)\s*$/;
 
-function leadLevel(marker, delim, rest) {
+function leadLevel(marker, delim, title, rest) {
   if (marker || delim === "//" || rest.replace(/[\s\u00a0:]+/g, "")) return 8;
-  return 6;
+  return STAT_BLOCK_TITLE_RE.test(title) ? 6 : 7;
 }
 
 function leadAnchor([, marker, delim, title, rest]) {
-  const level = leadLevel(marker, delim, rest);
+  const level = leadLevel(marker, delim, title, rest);
   return { kind: "bold", level, listItem: Boolean(marker), title, rest };
 }
 

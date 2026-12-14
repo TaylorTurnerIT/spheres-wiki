@@ -530,9 +530,21 @@ function hasExplicitOwnership(rec, page) {
 }
 
 function itemSectionSphere(item) {
-  const sec = String(item?.section ?? "");
-  const match = sec.match(/\b([A-Za-z][A-Za-z -]{2,30})\s+Sphere\b/i);
-  return match ? slugifyArchiveId(match[1]) : null;
+  const sec = String(item?.section ?? "").trim();
+  const sphereMatch = sec.match(/\b([A-Za-z][A-Za-z -]{2,30})\s+Sphere\b/i);
+  if (sphereMatch) return slugifyArchiveId(sphereMatch[1]);
+  const advMatch = sec.match(
+    /^Advanced\s+([A-Za-z][A-Za-z -]{2,30})\s+Talents?\b/i,
+  );
+  return advMatch ? slugifyArchiveId(advMatch[1]) : null;
+}
+
+function isSourceBookAuthorizedFeat(rec, item) {
+  if (rec.type !== "feat" || !item?.source_book) return false;
+  const raw = String(item.source_book)
+    .trim()
+    .replace(/^\[https?:\/\/\S+\s+([^\]]+)\]$/, "$1");
+  return slugifyArchiveId(raw) === rec.bookSlug;
 }
 
 function isCrossSystemChampionFeat(rec, item) {
@@ -546,6 +558,7 @@ function isCrossSystemChampionFeat(rec, item) {
 function isCrossSystemSphereItem(rec, item) {
   if (!item || !LIVE_SYSTEMS.has(rec.system)) return false;
   if (isCrossSystemChampionFeat(rec, item)) return true;
+  if (isSourceBookAuthorizedFeat(rec, item)) return true;
   return (
     rec.type === "talent" &&
     Boolean(rec.sphere) &&
@@ -563,9 +576,10 @@ function matchesSystemContext(rec, page, item = null) {
 }
 
 function matchesSphereOwnership(rec, page, item = null) {
-  const sphereSlug = canonicalSphereSlug(page);
-  if (!sphereSlug || !rec.sphere || rec.type === "feat") return true;
+  if (!rec.sphere || rec.type === "feat") return true;
   const secSphere = itemSectionSphere(item);
+  const sphereSlug = canonicalSphereSlug(page);
+  if (!sphereSlug) return !secSphere || rec.sphere === secSphere;
   if (secSphere && secSphere === rec.sphere) return true;
   return rec.sphere === sphereSlug;
 }
@@ -1196,8 +1210,13 @@ function isEditionSiblingBook(bookSlug, page, item) {
   );
 }
 
-function hasBetterBookOrOverlapMatch(rec, candRec, item, index) {
+function sharesRecordScope(rec, candRec) {
   if (candRec.type !== rec.type) return false;
+  return !rec.sphere || !candRec.sphere || rec.sphere === candRec.sphere;
+}
+
+function hasBetterBookOrOverlapMatch(rec, candRec, item, index) {
+  if (!sharesRecordScope(rec, candRec)) return false;
   const preferred = preferredBookForItem(item, index);
   if (
     preferred &&
@@ -1223,12 +1242,20 @@ function isHigherEditionRankMatch(rec, candRec, page, item) {
   return editionRankForSlug(candRec.bookSlug, page.slug) < currentRank;
 }
 
+function canPreferPageScoped(rec, candRec, page, item) {
+  const pageScopedId = `${item.id}-${page.slug}`;
+  if (candRec.id !== pageScopedId || rec.id === pageScopedId) return false;
+  return (
+    editionRankForSlug(candRec.bookSlug, page.slug) <=
+    editionRankForSlug(rec.bookSlug, page.slug)
+  );
+}
+
 function rerouteWrongEditionPath(rec, page, item, index) {
   const candidate = findItemMatchGeneric(page, item, index);
   const candRec = candidate ? index.byRelRepo.get(candidate) : null;
   if (!candRec) return null;
-  const pageScopedId = `${item.id}-${page.slug}`;
-  if (candRec.id === pageScopedId && rec.id !== pageScopedId) return candidate;
+  if (canPreferPageScoped(rec, candRec, page, item)) return candidate;
   if (hasBetterBookOrOverlapMatch(rec, candRec, item, index)) return candidate;
   return isHigherEditionRankMatch(rec, candRec, page, item) ? candidate : null;
 }
