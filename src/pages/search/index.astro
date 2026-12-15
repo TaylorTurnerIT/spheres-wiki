@@ -4,6 +4,7 @@ import TagBadge from '@/core/components/TagBadge.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import { url } from '@/core/lib/url';
 import { escapeHtml } from '@/core/lib/html';
+import { mdLinksToHtml } from '@/core/lib/mdLinks';
 import { resolveEntries } from '@/lib/resolveEntries';
 import { SYSTEMS } from '@/config/site';
 import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from '@/lib/searchData';
@@ -50,7 +51,7 @@ function tagTooltipAttrs(tagId: string): string {
     source = bookMetaMap.get(tag.sourceBook)?.title ?? tag.sourceBook;
   }
   return ` data-tt-name="${escapeHtml(label)}"`
-    + ` data-tt-desc="${escapeHtml(tag.description)}"`
+    + ` data-tt-desc="${escapeHtml(mdLinksToHtml(tag.description, { stripLinks: true }))}"`
     + ` data-tt-source="${escapeHtml(source)}"`;
 }
 
