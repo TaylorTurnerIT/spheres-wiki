@@ -1,7 +1,7 @@
 ---
 id: "ascendant-vanguard-ascension-unto-mechanism"
 name: "Ascension Unto Mechanism"
-featureId: "ascendant-vanguard-ascension-boon"
+featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
 ---
 

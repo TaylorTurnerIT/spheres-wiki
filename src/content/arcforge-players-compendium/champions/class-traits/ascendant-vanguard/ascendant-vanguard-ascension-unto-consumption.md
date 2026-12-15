@@ -1,7 +1,7 @@
 ---
 id: "ascendant-vanguard-ascension-unto-consumption"
 name: "Ascension Unto Consumption"
-featureId: "ascendant-vanguard-ascension-boon"
+featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
 ---
 

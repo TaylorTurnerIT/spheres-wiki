@@ -38,6 +38,7 @@ import {
   extractTabSlices,
   populatePageSiblings,
 } from "./lib/inventory-siblings.mjs";
+import { resolveValidatedPartials } from "./lib/inventory-validate-partials.mjs";
 import { slugifyArchiveId } from "./lib/wikidot-archive.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -2757,6 +2758,11 @@ export function reconcileInventoryData(
   }
 
   if (context) {
+    for (const page of resolveValidatedPartials(inv.pages, context)) {
+      const prevStatus = page.status;
+      page.status = derivePageStatus(page, page.repo_paths ?? []);
+      updatePortedPageNotes(page, prevStatus, page.status);
+    }
     inv.alternate_versions = collectAlternateVersions(inv.pages, context);
     inv.text_gaps = collectTextGaps(inv.pages, context);
     inv.edition_gaps = collectEditionGaps(inv.pages, context);

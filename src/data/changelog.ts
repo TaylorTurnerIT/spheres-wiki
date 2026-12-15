@@ -22,9 +22,9 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-12-14",
     title: "Wikidot Parity Burndown: Missing Entries & Rules Fixes",
     bannerText:
-      "Restored Oneiric Assault, Cecaelia race, 6 Kineticist/Akashic archetypes, Guile tables, and Author's Notes",
+      "Achieved 100% Wikidot Spheres coverage: restored 6 carrier archetypes, 3 Braggart archetypes, 10 feats, 5 class magic items, and Purring rules",
     summary:
-      "Closed remaining non-self-conflict Wikidot validation gaps by adding the missing Oneiric Assault general feat, Cecaelia race article, Wraith appendix, and the final 6 carrier archetypes (Scion, Aeshmic, Sipahi, Sphere Daevic, Sphere Guru, and Sphere Vizier), splitting Technician's Independent Invention feature, restoring missing Guile Skill Leverage tables, Associated Feats, Author's Notes, and feat-category tag rules, and cleaning Pilot superscripts and minor text drift.",
+      "Reached 100% coverage across all 1,234 in-scope Wikidot archive pages (0 missing, 0 partial) by adding Oneiric Assault, Cecaelia, Wraith Appendix, the 6 Kineticist/Akashic carrier archetypes, 8 Braggart combat feats and 3 Braggart archetypes (Cheer Sergeant, Foreboding Renegade, Unyielding Contender), 2 Barista feats, 5 Savant/Warden magic items, full Purring Feats rules, Guile Skill Leverage tables, Associated Feats, Author's Notes, and feat-category tag rules.",
     links: [
       {
         label: "Oneiric Assault",

@@ -893,6 +893,14 @@
       "sourceDescription": "imperator.txt"
     },
     {
+      "key": "arcforge-players-compendium:power:energy-soldier",
+      "sourceDescription": "combat-feats.txt#tab:Ultimate"
+    },
+    {
+      "key": "arcforge-players-compendium:power:mind-rending-fear",
+      "sourceDescription": "combat-feats.txt#tab:Ultimate"
+    },
+    {
       "key": "barons-glorious-arena:might:amateur-striker",
       "sourceDescription": "practitioner-feats.txt"
     },
@@ -927,6 +935,10 @@
     {
       "key": "barons-imposing-mausoleum:might:dice-shape-advantage",
       "sourceDescription": "playpiece-feats.txt"
+    },
+    {
+      "key": "barons-imposing-mausoleum:power:chambered-set",
+      "sourceDescription": "combat-feats.txt#tab:Ultimate"
     },
     {
       "key": "barons-otherworldly-citadel:champions:rapier-wit",
@@ -1125,6 +1137,14 @@
       "sourceDescription": "combat-feats.txt#tab:Ultimate | counterspell-feats.txt#tab:Ultimate"
     },
     {
+      "key": "diamond-polished-spheres-dark-sphere:power:shadow-boxer",
+      "sourceDescription": "polished-dark.txt"
+    },
+    {
+      "key": "diamond-polished-spheres-dark-sphere:power:shadow-defender",
+      "sourceDescription": "polished-dark.txt"
+    },
+    {
       "key": "diamond-spheres-expanded-tinker-and-silverminds:might:creator-initiative",
       "sourceDescription": "silvermind.txt"
     },
@@ -1195,6 +1215,38 @@
     {
       "key": "legends-of-the-spheres:guile:skill-sphere-focus",
       "sourceDescription": "operative-feats.txt#tab:Spheres of Guile"
+    },
+    {
+      "key": "lost-might-the-braggart:might:coordinated-effort",
+      "sourceDescription": "braggart.txt"
+    },
+    {
+      "key": "lost-might-the-braggart:might:deploy-the-toy",
+      "sourceDescription": "braggart.txt"
+    },
+    {
+      "key": "lost-might-the-braggart:might:distinct-effort",
+      "sourceDescription": "braggart.txt"
+    },
+    {
+      "key": "lost-might-the-braggart:might:eerie-tremors",
+      "sourceDescription": "braggart.txt"
+    },
+    {
+      "key": "lost-might-the-braggart:might:expansive-style",
+      "sourceDescription": "braggart.txt"
+    },
+    {
+      "key": "lost-might-the-braggart:might:memorable-technique",
+      "sourceDescription": "braggart.txt"
+    },
+    {
+      "key": "lost-might-the-braggart:might:signature-suite",
+      "sourceDescription": "braggart.txt"
+    },
+    {
+      "key": "lost-might-the-braggart:might:talented-tempo",
+      "sourceDescription": "braggart.txt"
     },
     {
       "key": "spheres-apocrypha-monster-traditions:might:tricky-underlings",
@@ -1707,26 +1759,6 @@
     {
       "key": "youxia-handbook:might:style-synthesis",
       "sourceDescription": "practitioner-feats.txt"
-    },
-    {
-      "key": "diamond-polished-spheres-dark-sphere:power:shadow-boxer",
-      "sourceDescription": "polished-dark.txt"
-    },
-    {
-      "key": "diamond-polished-spheres-dark-sphere:power:shadow-defender",
-      "sourceDescription": "polished-dark.txt"
-    },
-    {
-      "key": "arcforge-players-compendium:power:energy-soldier",
-      "sourceDescription": "combat-feats.txt#tab:Ultimate"
-    },
-    {
-      "key": "arcforge-players-compendium:power:mind-rending-fear",
-      "sourceDescription": "combat-feats.txt#tab:Ultimate"
-    },
-    {
-      "key": "barons-imposing-mausoleum:power:chambered-set",
-      "sourceDescription": "combat-feats.txt#tab:Ultimate"
     }
   ],
   "drawback": [
@@ -4247,6 +4279,10 @@
     {
       "key": "spheres-of-might:might:overwatch",
       "sourceDescription": "practitioner-feats.txt"
+    },
+    {
+      "key": "spheres-of-might:might:part-time-barista",
+      "sourceDescription": "barista.txt"
     },
     {
       "key": "spheres-of-might:might:petrifying-pennant",

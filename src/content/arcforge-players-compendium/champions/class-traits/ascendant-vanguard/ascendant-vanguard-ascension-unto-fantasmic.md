@@ -1,7 +1,7 @@
 ---
 id: "ascendant-vanguard-ascension-unto-fantasmic"
 name: "Ascension Unto Fantasmic"
-featureId: "ascendant-vanguard-ascension-boon"
+featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
 ---
 

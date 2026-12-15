@@ -1,7 +1,7 @@
 ---
 id: "ascendant-vanguard-ascension-unto-boundless"
 name: "Ascension Unto Boundless"
-featureId: "ascendant-vanguard-ascension-boon"
+featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
 ---
 

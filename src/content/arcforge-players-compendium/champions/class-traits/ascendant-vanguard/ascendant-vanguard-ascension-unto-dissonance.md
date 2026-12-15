@@ -1,7 +1,7 @@
 ---
 id: "ascendant-vanguard-ascension-unto-dissonance"
 name: "Ascension Unto Dissonance"
-featureId: "ascendant-vanguard-ascension-boon"
+featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
 ---
 

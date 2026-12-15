@@ -296,19 +296,27 @@ export function parseSourcePage(text) {
   };
 }
 
-/** The words of each alternate book version on a page, one entry per tab. */
-export function alternateVersionText(text) {
+/** Alternate book versions with raw lines preserved for paragraph chunking. */
+export function alternateVersionBlocks(text) {
   const versions = new Map();
   let tab = null;
   for (const line of String(text).split(/\r?\n/)) {
     tab = trackTab(line, tab);
     if (!ALTERNATE_VERSION_TABS.includes(tab) || TAB_RE.test(line)) continue;
-    versions.set(tab, `${versions.get(tab) ?? ""}${line}\n`);
+    const list = versions.get(tab) ?? [];
+    list.push(line);
+    versions.set(tab, list);
   }
-  return [...versions].map(([name, body]) => ({
+  return [...versions].map(([name, lines]) => ({
     tab: name,
-    words: normalizeText(body),
+    lines,
+    words: normalizeText(lines.join("\n")),
   }));
+}
+
+/** The words of each alternate book version on a page, one entry per tab. */
+export function alternateVersionText(text) {
+  return alternateVersionBlocks(text).map(({ tab, words }) => ({ tab, words }));
 }
 
 // ─── Item blocks ─────────────────────────────────────────────────────────────
@@ -969,10 +977,20 @@ export function losesRulesText(allBlocks, name, runs, own = { words: "" }) {
 }
 
 /** Share of a long text found in the page files, ignoring item boundaries. */
-export function textCoverage(words, docs) {
+function textCoverage(words, docs) {
   const chunks = chunkWords(words);
   const found = chunks.filter((chunk) =>
     docs.some((doc) => doc.words.includes(` ${chunk} `)),
   );
+  return found.length / chunks.length;
+}
+
+/** Share of a tab's paragraph chunks found in the page files (split-file safe). */
+export function paragraphTextCoverage(lines, docs) {
+  const chunks = paragraphsOf(lines).flatMap(chunkWords);
+  if (chunks.length === 0) {
+    return textCoverage(normalizeText(lines.join("\n")), docs);
+  }
+  const found = chunks.filter((chunk) => inDocs(docs, chunk));
   return found.length / chunks.length;
 }

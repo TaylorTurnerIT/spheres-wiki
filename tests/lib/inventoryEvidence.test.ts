@@ -7,10 +7,12 @@ import {
   markOtherEditions,
 } from "../../scripts/lib/inventory-editions.mjs";
 import {
+  alternateVersionBlocks,
   alternateVersionText,
   findSourceBlocks,
   losesRulesText,
   normalizeText,
+  paragraphTextCoverage,
   parseSourcePage,
   titleKeys,
   toEvidenceDocument,
@@ -631,5 +633,86 @@ describe("reconciliation with the archive", () => {
     );
     expect(res.usedStructured).toBe(true);
     expect(res.ok).toBe(true);
+  });
+
+  it("scores split multi-file Gleam of Eternity tabs per paragraph without cross-file boundary loss", () => {
+    const source = [
+      "[[tabview]]",
+      "[[tab Gleam of Eternity]]",
+      "++ Proficiencies",
+      "You are proficient with simple weapons, light armor, and bucklers when starting this class.",
+      "++ Casting",
+      "You combine spheres and talents to create magical effects as a low-caster.",
+      "[[/tab]]",
+      "[[/tabview]]",
+    ].join("\n");
+    const [block] = alternateVersionBlocks(source);
+    const docs = [
+      toEvidenceDocument(
+        "prof.md",
+        "You are proficient with simple weapons, light armor, and bucklers when starting this class.",
+      ),
+      toEvidenceDocument(
+        "cast.md",
+        "You combine spheres and talents to create magical effects as a low-caster.",
+      ),
+    ];
+    expect(paragraphTextCoverage(block.lines, docs)).toBe(1);
+  });
+
+  it("promotes validated canonical-page self-conflicts to ported while keeping genuine partial drops open", () => {
+    const featPath = "book/power/feats/general/shared-feat.md";
+    writeFiles(root, {
+      [`src/content/${featPath}`]: `---\nid: shared-feat\nname: Shared Feat\n---\n\n${RAGE}\n`,
+      "archive/canonical-feats.txt": `++++ Shared Feat\n${RAGE}\n`,
+      "archive/duplicate-class.txt": `++++ Shared Feat\n${RAGE}\nAlso grants a completely different secondary benefit that lets you reroll two failed saving throws against fear before the end of your next turn.\n`,
+    });
+    const inv = {
+      ...structuredClone(INVENTORY),
+      pages: [
+        {
+          slug: "canonical-feats",
+          file: "canonical-feats.txt",
+          category: "feats",
+          system: "power",
+          status: "ported",
+          items: [
+            {
+              id: "shared-feat",
+              name: "Shared Feat",
+              kind: "feat",
+              status: "ported",
+              repo_path: `src/content/${featPath}`,
+            },
+          ],
+        },
+        {
+          slug: "duplicate-class",
+          file: "duplicate-class.txt",
+          category: "class",
+          system: "power",
+          status: "ported",
+          items: [
+            {
+              id: "shared-feat",
+              name: "Shared Feat",
+              kind: "feat",
+              status: "ported",
+              repo_path: `src/content/${featPath}`,
+            },
+          ],
+        },
+      ],
+    };
+    const reconciled = reconcileInventoryData(inv, contentDir, { archiveDir });
+    const dupPage = reconciled.pages.find(
+      (p: { slug: string }) => p.slug === "duplicate-class",
+    );
+    expect(dupPage.status).toBe("ported");
+    expect(dupPage.items[0].status).toBe("ported");
+    expect(dupPage.items[0].evidence).toBe("canonical-page");
+    expect(
+      reconcileInventoryData(reconciled, contentDir, { archiveDir }).pages,
+    ).toEqual(reconciled.pages);
   });
 });

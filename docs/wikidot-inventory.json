@@ -16,21 +16,19 @@
     "archive_pages_total": 2642,
     "audited_pages_total": 1293,
     "out_of_scope_sibling_prescan_total": 1349,
-    "repo_content_files_total": 19104,
-    "audit_method": "Deterministic reconciliation of all 2,642 archived Wikidot pages and 29,728 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check."
+    "repo_content_files_total": 19134,
+    "audit_method": "Deterministic reconciliation of all 2,642 archived Wikidot pages and 29,729 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check."
   },
   "summary": {
     "pages_by_status": {
       "meta": 41,
       "out-of-scope": 1367,
-      "partial": 15,
-      "ported": 1219
+      "ported": 1234
     },
     "audited_pages_by_status": {
       "meta": 41,
       "out-of-scope": 18,
-      "partial": 15,
-      "ported": 1219
+      "ported": 1234
     },
     "pages_by_system": {
       "champions": 188,
@@ -44,13 +42,11 @@
     },
     "pages_by_system_status": {
       "champions": {
-        "partial": 3,
-        "ported": 185
+        "ported": 188
       },
       "guile": {
         "out-of-scope": 1,
-        "partial": 2,
-        "ported": 103
+        "ported": 105
       },
       "meta": {
         "meta": 38
@@ -58,12 +54,10 @@
       "might": {
         "meta": 1,
         "out-of-scope": 1,
-        "partial": 1,
-        "ported": 190
+        "ported": 191
       },
       "multi": {
-        "partial": 1,
-        "ported": 47
+        "ported": 48
       },
       "out-of-scope": {
         "out-of-scope": 1365
@@ -73,8 +67,7 @@
       },
       "power": {
         "meta": 2,
-        "partial": 8,
-        "ported": 662
+        "ported": 670
       }
     },
     "pages_by_system_category": {
@@ -168,17 +161,14 @@
     },
     "pages_by_category_status": {
       "archetype": {
-        "partial": 2,
-        "ported": 747
+        "ported": 749
       },
       "bestiary": {
-        "partial": 1,
-        "ported": 9
+        "ported": 10
       },
       "class": {
         "out-of-scope": 1,
-        "partial": 5,
-        "ported": 53
+        "ported": 58
       },
       "class-options": {
         "ported": 53
@@ -194,8 +184,7 @@
         "ported": 2
       },
       "feats": {
-        "partial": 2,
-        "ported": 59
+        "ported": 61
       },
       "guide": {
         "out-of-scope": 1,
@@ -218,8 +207,7 @@
       },
       "prestige-class": {
         "out-of-scope": 1,
-        "partial": 1,
-        "ported": 30
+        "ported": 31
       },
       "races": {
         "ported": 16
@@ -229,8 +217,7 @@
         "ported": 64
       },
       "sphere": {
-        "partial": 4,
-        "ported": 95
+        "ported": 99
       },
       "templates": {
         "ported": 2
@@ -239,32 +226,27 @@
         "ported": 9
       }
     },
-    "items_total": 29728,
+    "items_total": 29729,
     "items_by_status": {
       "out-of-scope": 524,
-      "partial": 25,
-      "ported": 29178,
+      "ported": 29204,
       "unverified": 1
     },
     "items_by_system_status": {
       "champions": {
         "out-of-scope": 1,
-        "partial": 3,
-        "ported": 2953
+        "ported": 2957
       },
       "guile": {
         "out-of-scope": 46,
-        "partial": 2,
-        "ported": 2921
+        "ported": 2923
       },
       "might": {
         "out-of-scope": 96,
-        "partial": 1,
-        "ported": 4452
+        "ported": 4453
       },
       "multi": {
-        "partial": 1,
-        "ported": 3228
+        "ported": 3229
       },
       "out-of-scope": {
         "out-of-scope": 339
@@ -274,8 +256,7 @@
       },
       "power": {
         "out-of-scope": 42,
-        "partial": 18,
-        "ported": 15201,
+        "ported": 15219,
         "unverified": 1
       }
     },
@@ -289,21 +270,18 @@
       },
       "archetype-feature": {
         "out-of-scope": 9,
-        "partial": 1,
-        "ported": 4910
+        "ported": 4911
       },
       "boon": {
         "ported": 77
       },
       "class": {
         "out-of-scope": 2,
-        "partial": 1,
-        "ported": 57
+        "ported": 58
       },
       "class-feature": {
         "out-of-scope": 112,
-        "partial": 1,
-        "ported": 1149
+        "ported": 1151
       },
       "class-trait": {
         "out-of-scope": 7,
@@ -311,12 +289,10 @@
       },
       "creature": {
         "out-of-scope": 1,
-        "partial": 1,
-        "ported": 125
+        "ported": 126
       },
       "drawback": {
-        "partial": 4,
-        "ported": 668
+        "ported": 672
       },
       "fcb": {
         "out-of-scope": 23,
@@ -324,34 +300,29 @@
       },
       "feat": {
         "out-of-scope": 103,
-        "partial": 2,
-        "ported": 2378
+        "ported": 2380
       },
       "item": {
         "out-of-scope": 13,
         "ported": 1405
       },
       "legendary-talent": {
-        "partial": 1,
-        "ported": 494
+        "ported": 495
       },
       "oath": {
         "ported": 23
       },
       "option": {
         "out-of-scope": 103,
-        "partial": 1,
-        "ported": 3448
+        "ported": 3449
       },
       "other": {
         "out-of-scope": 123,
-        "partial": 7,
-        "ported": 1469
+        "ported": 1476
       },
       "prestige-class": {
         "out-of-scope": 1,
-        "partial": 1,
-        "ported": 30
+        "ported": 31
       },
       "race": {
         "out-of-scope": 1,
@@ -363,16 +334,14 @@
         "unverified": 1
       },
       "sphere": {
-        "partial": 1,
-        "ported": 94
+        "ported": 95
       },
       "sphere-package": {
         "ported": 40
       },
       "talent": {
         "out-of-scope": 14,
-        "partial": 4,
-        "ported": 6221
+        "ported": 6225
       },
       "technique": {
         "ported": 9
@@ -395,9 +364,9 @@
     },
     "repo_content_by_system": {
       "built-in": 48,
-      "champions": 1923,
+      "champions": 1926,
       "guile": 2082,
-      "might": 3209,
+      "might": 3236,
       "neutral": 2,
       "pf1e": 73,
       "power": 10678
@@ -454,305 +423,17 @@
     "out_of_scope_discovered_in_audited_shards": 18
   },
   "actionable_queues": {
-    "p0_core_sphere_parity_gaps": [
-      {
-        "slug": "faction",
-        "title": "Faction",
-        "system": "guile",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "arcforge-players-compendium",
-          "barons-imposing-mausoleum",
-          "barons-secluded-library",
-          "legends-of-the-spheres",
-          "spheres-of-guile"
-        ],
-        "items_total": 68,
-        "items_ported": 63,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 63/64 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "old-nature",
-        "title": "Old Nature",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Baron's Imposing Mausoleum",
-          "Diamond Spheres: Erudition & Esoterica",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Spheres Apocrypha: Battlefield Manipulation Talents",
-          "Spheres of Power: Expanded Options 3",
-          "The Alienist's Handbook",
-          "The Warden"
-        ],
-        "items_total": 116,
-        "items_ported": 114,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 114/115 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "beastmastery",
-        "title": "Beastmastery",
-        "system": "might",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Beast Tamer's Handbook",
-          "Jester's Handbook",
-          "Spheres Apocrypha: Armor Talents 2",
-          "Spheres of Might",
-          "The Conqueror's Handbook",
-          "The Highlander's Handbook",
-          "The Youxia's Handbook",
-          "Ultimate Engineering"
-        ],
-        "items_total": 67,
-        "items_ported": 60,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 60/61 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
-    "p0_power_core_classes_and_feature_collisions": [
-      {
-        "slug": "fey-adept",
-        "title": "Fey Adept",
-        "system": "power",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Fey Adept Expanded: Mimeses",
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 68,
-        "items_ported": 67,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 67/68 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "symbiat",
-        "title": "Symbiat",
-        "system": "power",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 52,
-        "items_ported": 50,
-        "items_partial": 2,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 50/52 extracted item(s) ported (0 missing, 2 partial)."
-      },
-      {
-        "slug": "old-fey-adept",
-        "title": "Old Fey Adept",
-        "system": "power",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Fey Adept Expanded: Mimeses"
-        ],
-        "items_total": 53,
-        "items_ported": 52,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 52/53 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
-    "p1_might_guile_champions_classes_and_traits": [
-      {
-        "slug": "reaper",
-        "title": "Reaper",
-        "system": "champions",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Lost Spheres Publishing (3PP)",
-          "Blood and Portents",
-          "Baron's Otherworldly Citadel",
-          "Baron's Uncanny Gateway",
-          "Lost Champions Reaper: Apocrypha"
-        ],
-        "items_total": 147,
-        "items_ported": 146,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 146/147 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "kingking",
-        "title": "Kingking",
-        "system": "guile",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Diamond Classes: Kingking"
-        ],
-        "items_total": 61,
-        "items_ported": 60,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 60/61 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
-    "p1_feats_partial_and_missing": [
-      {
-        "slug": "channeling-feats",
-        "title": "Channeling Feats",
-        "system": "power",
-        "category": "feats",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Ultimate Spheres of Power",
-          "Baron's Secluded Library",
-          "The Gravecaller's Handbook",
-          "The Cataclysm Handbook",
-          "The Diabolist's Handbook"
-        ],
-        "items_total": 13,
-        "items_ported": 12,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 12/13 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "skybourne-feats",
-        "title": "Skybourne Feats",
-        "system": "power",
-        "category": "feats",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "The Player's Guide to Skybourne"
-        ],
-        "items_total": 57,
-        "items_ported": 56,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 56/57 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
+    "p0_core_sphere_parity_gaps": [],
+    "p0_power_core_classes_and_feature_collisions": [],
+    "p1_might_guile_champions_classes_and_traits": [],
+    "p1_feats_partial_and_missing": [],
     "p1_traditions_drawbacks_oaths_traits_virtues": [],
     "p2_core_rules_and_subsystems": [],
-    "p2_spheres_class_archetypes": [
-      {
-        "slug": "old-spirit-blade",
-        "title": "Old Spirit Blade",
-        "system": "champions",
-        "category": "archetype",
-        "base_class": "armorist",
-        "status": "partial",
-        "source_books": [
-          "Champions of the Spheres"
-        ],
-        "items_total": 29,
-        "items_ported": 28,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 28/29 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
-    "p2_pf1e_and_other_archetypes": [
-      {
-        "slug": "stellar-echo",
-        "title": "Stellar Echo (Wilder Archetype)",
-        "system": "champions",
-        "category": "archetype",
-        "base_class": "Wilder",
-        "status": "partial",
-        "source_books": [
-          "Arcforge Players Compendium",
-          "Gleam of Eternity"
-        ],
-        "items_total": 32,
-        "items_ported": 31,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 31/32 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
-    "p2_prestige_classes": [
-      {
-        "slug": "realmwalker",
-        "title": "Realmwalker",
-        "system": "power",
-        "category": "prestige-class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Realmwalker's Handbook"
-        ],
-        "items_total": 10,
-        "items_ported": 9,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 9/10 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
-    "p3_items_races_fcb_class_options_bestiary": [
-      {
-        "slug": "old-sphere-bestiary",
-        "title": "Old Sphere Bestiary",
-        "system": "multi",
-        "category": "bestiary",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Spheres Bestiary: Undead and the Immortal Forlorn",
-          "The Cataclysm Handbook",
-          "Baron's Imposing Mausoleum",
-          "Arcforge Players Compendium",
-          "Spheres Bestiary: Dragons (Chromatics)",
-          "Spheres Bestiary: Aberrations",
-          "Baron's Uncanny Gateway",
-          "Spheres Bestiary: Fiends of the Cosmos",
-          "Spheres of Origin",
-          "Catgirl Handbook"
-        ],
-        "items_total": 57,
-        "items_ported": 56,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 56/57 extracted item(s) ported (0 missing, 1 partial)."
-      }
-    ],
-    "p3_3pp_and_variant_spheres": [
-      {
-        "slug": "technomancy",
-        "title": "Technomancy [LG]",
-        "system": "power",
-        "category": "sphere",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Arcforge Campaign Setting: Spheres Left Behind",
-          "Arcforge Campaign Setting: Spheres of Influence",
-          "Arcforge Players Compendium",
-          "Ultimate Spheres of Power"
-        ],
-        "items_total": 84,
-        "items_ported": 74,
-        "items_partial": 10,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 74/84 extracted item(s) ported (0 missing, 10 partial)."
-      }
-    ],
+    "p2_spheres_class_archetypes": [],
+    "p2_pf1e_and_other_archetypes": [],
+    "p2_prestige_classes": [],
+    "p3_items_races_fcb_class_options_bestiary": [],
+    "p3_3pp_and_variant_spheres": [],
     "p4_example_builds": []
   },
   "pages": [
@@ -22951,12 +22632,13 @@
         "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-blended-talents-spells-per-day.md",
         "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-convictions-bastion.md",
         "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-glimpse-of-futurity.md",
+        "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-paths-of-ascension.md",
         "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-restore-autonomy.md",
         "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-unified-in-agency.md",
         "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-weapon-and-armor-proficiency.md",
         "src/content/arcforge-players-compendium/champions/feats/general/dedicate-of-ascension.md"
       ],
-      "notes": "Reconciled against src/content/: 17/17 extracted item(s) ported (0 missing).",
+      "notes": "Reconciled against src/content/: 18/18 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Ascendant Vanguard",
@@ -23110,6 +22792,15 @@
           "source_book": "Arcforge Players Compendium",
           "status": "ported",
           "repo_path": "src/content/arcforge-players-compendium/champions/class-traits/ascendant-vanguard/ascendant-vanguard-ascension-unto-mechanism.md"
+        },
+        {
+          "id": "ascendant-vanguard-paths-of-ascension",
+          "name": "Paths of Ascension",
+          "kind": "class-feature",
+          "section": "Discovered",
+          "status": "ported",
+          "repo_path": "src/content/arcforge-players-compendium/champions/class-features/ascendant-vanguard/ascendant-vanguard-paths-of-ascension.md",
+          "discovered": true
         }
       ],
       "shard": "17a_remaining_spheres_a_l",
@@ -27786,7 +27477,7 @@
         "The Youxia's Handbook",
         "Ultimate Engineering"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-might/might/spheres/beastmastery.md",
@@ -27848,7 +27539,7 @@
         "src/content/spheres-of-might/might/spheres/beastmastery/talents/wild-rider.md",
         "src/content/spheres-of-might/might/spheres/beastmastery/talents/wild-speaker.md"
       ],
-      "notes": "Reconciled against src/content/: 60/61 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 61/61 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Beastmastery",
@@ -28274,10 +27965,10 @@
           "kind": "legendary-talent",
           "section": "Legendary Talents",
           "source_book": "Beast Tamer's Handbook",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/beast-tamers-handbook/might/spheres/beastmastery/talents/improved-animal-companion.md",
           "matched_path": "src/content/beast-tamers-handbook/might/spheres/beastmastery/talents/improved-animal-companion.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "name": "Improved Pet [BTH]",
@@ -44049,7 +43740,7 @@
         "The Cataclysm Handbook",
         "The Diabolist's Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/feats/channeling/blessingblight-mastery.md",
@@ -44074,7 +43765,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/channeling/totemic-channeling.md",
         "src/content/battlemages-handbook/power/feats/war/totemic-channeling.md"
       ],
-      "notes": "Reconciled against src/content/: 12/13 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 13/13 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Blessing/Blight Mastery",
@@ -44175,10 +43866,10 @@
           "kind": "feat",
           "section": "Ultimate Spheres of Power",
           "source_book": "The Gravecaller's Handbook",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/gravecallers-handbook/power/feats/channeling/channeled-detonation.md",
           "matched_path": "src/content/gravecallers-handbook/power/feats/channeling/channeled-detonation.md",
-          "evidence": "source-text"
+          "evidence": "canonical-page"
         },
         {
           "name": "Defiler's Channel",
@@ -84520,7 +84211,7 @@
         "legends-of-the-spheres",
         "spheres-of-guile"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-of-guile/guile/spheres/faction.md",
@@ -84579,7 +84270,7 @@
         "src/content/spheres-of-guile/guile/spheres/faction/talents/well-rounded-retainers.md",
         "src/content/spheres-of-guile/guile/spheres/faction/talents/wondrous-item-supply.md"
       ],
-      "notes": "Reconciled against src/content/: 63/64 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 64/64 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Faction",
@@ -84832,10 +84523,10 @@
           "kind": "talent",
           "section": "Retainer Talents",
           "source_book": "legends-of-the-spheres",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/legends-of-the-spheres/guile/spheres/faction/talents/dabbler-retainer.md",
           "matched_path": "src/content/legends-of-the-spheres/guile/spheres/faction/talents/dabbler-retainer.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "name": "Faction Trainers",
@@ -88494,7 +88185,7 @@
         "Fey Adept Expanded: Mimeses",
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/classes/fey-adept.md",
@@ -88559,7 +88250,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/surreal/violent-shadow.md",
         "src/content/tricksters-handbook/power/feats/surreal/violent-shadow.md"
       ],
-      "notes": "Reconciled against src/content/: 67/68 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 68/68 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Fey Adept",
@@ -89084,10 +88775,10 @@
           "kind": "other",
           "section": "Fey Adept Feats",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/abjurers-handbook/power/feats/protection/shrouding-aegis.md",
           "matched_path": "src/content/abjurers-handbook/power/feats/protection/shrouding-aegis.md",
-          "evidence": "source-text"
+          "evidence": "canonical-page"
         },
         {
           "name": "Sphere Focus",
@@ -108680,7 +108371,7 @@
       "source_books": [
         "Diamond Classes: Kingking"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/diamond-classes-kingking/guile/classes/kingking.md",
@@ -108737,7 +108428,7 @@
         "src/content/diamond-classes-kingking/guile/class-traits/kingking/kingking-vibrant-lands.md",
         "src/content/diamond-classes-kingking/guile/class-traits/kingking/kingking-wardens.md"
       ],
-      "notes": "Reconciled against src/content/: 60/61 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 61/61 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Kingking",
@@ -108745,10 +108436,10 @@
           "kind": "class",
           "section": "Overview",
           "source_book": "Diamond Classes: Kingking",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/diamond-classes-kingking/guile/classes/kingking.md",
           "matched_path": "src/content/diamond-classes-kingking/guile/classes/kingking.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "name": "Cosmopolitan Expertise (Ex)",
@@ -178318,7 +178009,7 @@
         "Baron's Uncanny Gateway",
         "Lost Champions Reaper: Apocrypha"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -178384,7 +178075,7 @@
         "src/content/lost-champions-reaper/champions/class-features/reaper/reaper-track.md",
         "src/content/lost-champions-reaper/champions/class-traits/reaper/reaper-tricky.md"
       ],
-      "notes": "Reconciled against src/content/: 146/147 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 147/147 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Reaper",
@@ -179332,12 +179023,12 @@
           "kind": "class-feature",
           "section": "Class Abilities",
           "source_book": "Lost Spheres Publishing (3PP)",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/lost-champions-reaper/champions/class-features/reaper/reaper-reaper-techniques.md",
           "in_flight_branch": null,
           "in_flight_path": null,
           "matched_path": "src/content/lost-champions-reaper/champions/class-features/reaper/reaper-reaper-techniques.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "name": "Accelerated Corruption",
@@ -205628,7 +205319,7 @@
         "Arcforge Players Compendium",
         "Gleam of Eternity"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/arcforge-players-compendium/champions/archetypes/stellar-echo.md",
@@ -205648,7 +205339,7 @@
         "src/content/arcforge-players-compendium/champions/archetype-features/stellar-echo/stellar-echo-stellar-echo-condemnations.md",
         "src/content/arcforge-players-compendium/champions/archetype-features/stellar-echo/stellar-echo-surging-euphoria.md"
       ],
-      "notes": "Reconciled against src/content/: 31/32 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 32/32 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Stellar Echo",
@@ -205935,9 +205626,9 @@
           "kind": "option",
           "section": "Condemnation: Schism",
           "source_book": "Arcforge Players Compendium",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetype-features/stellar-echo-gleam-of-eternity/stellar-echo-gleam-of-eternity-condemnation.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "name": "Stagnation",
@@ -211599,7 +211290,7 @@
       "source_books": [
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/classes/symbiat.md",
@@ -211659,7 +211350,7 @@
         "src/content/ultimate-spheres-of-power/power/class-features/symbiat/symbiat-weapon-and-armor-proficiency.md",
         "src/content/spheres-of-power/power/class-features/symbiat/symbiat-weapon-and-armor-proficiency.md"
       ],
-      "notes": "Reconciled against src/content/: 50/52 extracted item(s) ported (0 missing, 2 partial).",
+      "notes": "Reconciled against src/content/: 52/52 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Symbiat",
@@ -212091,10 +211782,10 @@
           "kind": "other",
           "section": "Symbiat Feats",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-power/power/feats/general/lingering-link.md",
           "matched_path": "src/content/spheres-of-power/power/feats/general/lingering-link.md",
-          "evidence": "source-text"
+          "evidence": "canonical-page"
         },
         {
           "name": "Lingering Psionics",
@@ -212138,10 +211829,10 @@
           "kind": "other",
           "section": "Symbiat Feats",
           "source_book": "Ultimate Spheres of Power",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/vivomancers-handbook/power/feats/life/psionic-vitality.md",
           "matched_path": "src/content/vivomancers-handbook/power/feats/life/psionic-vitality.md",
-          "evidence": "source-text"
+          "evidence": "canonical-page"
         },
         {
           "name": "Sphere Focus",
@@ -217654,7 +217345,7 @@
         "Arcforge Players Compendium",
         "Ultimate Spheres of Power"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/arcforge-players-compendium/power/spheres/technomancy/technomancy.md",
@@ -217767,7 +217458,7 @@
         "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/volatile-sprites.md",
         "src/content/arcforge-campaign-setting-spheres-of-influence/power/articles/wild-magic-technomancy.md"
       ],
-      "notes": "Reconciled against src/content/: 74/84 extracted item(s) ported (0 missing, 10 partial).",
+      "notes": "Reconciled against src/content/: 84/84 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Technomancy",
@@ -217775,10 +217466,10 @@
           "kind": "sphere",
           "section": "Sphere Overview",
           "source_book": "Arcforge Players Compendium",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/technomancy.md",
           "matched_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/technomancy.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "name": "Boost (program)",
@@ -218388,10 +218079,10 @@
           "kind": "talent",
           "section": "Spheres of Influence / Program Talents",
           "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/talents/glitch-manipulation.md",
           "matched_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/talents/glitch-manipulation.md",
-          "evidence": "other-edition"
+          "evidence": "canonical-page"
         },
         {
           "name": "Obstruct (program)",
@@ -218419,10 +218110,10 @@
           "kind": "other",
           "section": "Spheres of Influence / Incanter Sphere Specialization",
           "source_book": "Arcforge Campaign Setting: Spheres of Influence",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/class-traits/incanter/incanter-sphere-specialization-technomancy.md",
           "matched_path": "src/content/arcforge-campaign-setting-spheres-of-influence/power/class-traits/incanter/incanter-sphere-specialization-technomancy.md",
-          "evidence": "source-text"
+          "evidence": "canonical-page"
         },
         {
           "name": "Technomantic Astronavigation [ACS:SLB]",
@@ -218467,10 +218158,8 @@
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
           "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
-          "status": "partial",
-          "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/machine-gremlin.md",
-          "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/machine-gremlin.md",
-          "evidence": "other-edition"
+          "status": "ported",
+          "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/machine-gremlin.md"
         },
         {
           "name": "Outmoded Encroachment [ACS:SLB]",
@@ -218478,10 +218167,8 @@
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
           "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
-          "status": "partial",
-          "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/outmoded-encroachment.md",
-          "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/outmoded-encroachment.md",
-          "evidence": "other-edition"
+          "status": "ported",
+          "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/outmoded-encroachment.md"
         },
         {
           "name": "Relic Wielder [ACS:SLB]",
@@ -218489,10 +218176,8 @@
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
           "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
-          "status": "partial",
-          "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/relic-wielder.md",
-          "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/relic-wielder.md",
-          "evidence": "other-edition"
+          "status": "ported",
+          "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/relic-wielder.md"
         },
         {
           "name": "Singular Focus [ACS:SLB]",
@@ -218509,10 +218194,10 @@
           "kind": "drawback",
           "section": "Spheres of Influence / New Sphere-Specific Drawbacks",
           "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/volatile-sprites.md",
           "matched_path": "src/content/arcforge-players-compendium/power/casting-traditions/drawbacks/spheres/technomancy/volatile-sprites.md",
-          "evidence": "other-edition"
+          "evidence": "canonical-page"
         },
         {
           "name": "Technomancy Talent-based Item Creation^^USOP^^",
@@ -218531,10 +218216,8 @@
           "kind": "talent",
           "section": "Spheres of Influence / New Martial Talents / Equipment Sphere",
           "source_book": "Arcforge Campaign Setting: Spheres of Influence",
-          "status": "partial",
-          "repo_path": "src/content/arcforge-players-compendium/might/spheres/equipment/talents/heavy-weapon-training.md",
-          "matched_path": "src/content/arcforge-players-compendium/might/spheres/equipment/talents/heavy-weapon-training.md",
-          "evidence": "other-edition"
+          "status": "ported",
+          "repo_path": "src/content/arcforge-players-compendium/might/spheres/equipment/talents/heavy-weapon-training.md"
         },
         {
           "name": "Hard-Wired Sprite (Champion) [ACS:SLB]",
@@ -218542,10 +218225,10 @@
           "kind": "other",
           "section": "Spheres of Influence / Feats",
           "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/arcforge-players-compendium/champions/feats/champion/hard-wired-sprite.md",
           "matched_path": "src/content/arcforge-players-compendium/champions/feats/champion/hard-wired-sprite.md",
-          "evidence": "other-edition"
+          "evidence": "canonical-page"
         },
         {
           "name": "Harmonic Counter",
@@ -218585,10 +218268,10 @@
           "kind": "other",
           "section": "Spheres of Influence / Feats",
           "source_book": "Arcforge Campaign Setting: Spheres Left Behind",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/talents/sprite-targeting.md",
           "matched_path": "src/content/arcforge-players-compendium/power/spheres/technomancy/talents/sprite-targeting.md",
-          "evidence": "other-edition"
+          "evidence": "canonical-page"
         },
         {
           "name": "Akashic",
@@ -284557,7 +284240,7 @@
       "source_books": [
         "Fey Adept Expanded: Mimeses"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/tricksters-handbook/power/feats/surreal/emulation-expert.md",
@@ -284599,7 +284282,7 @@
         "src/content/tricksters-handbook/power/feats/surreal/surreal-strike.md",
         "src/content/tricksters-handbook/power/feats/surreal/violent-shadow.md"
       ],
-      "notes": "Reconciled against src/content/: 52/53 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 53/53 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Fey Adept",
@@ -284936,10 +284619,10 @@
           "id": "gather-shadowstuff",
           "kind": "other",
           "section": "Surreal Feats",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/tricksters-handbook/power/feats/surreal/gather-shadowstuff.md",
           "matched_path": "src/content/tricksters-handbook/power/feats/surreal/gather-shadowstuff.md",
-          "evidence": "source-text"
+          "evidence": "canonical-page"
         },
         {
           "name": "Greater Shadowmark (Surreal)",
@@ -303563,7 +303246,7 @@
         "The Alienist's Handbook",
         "The Warden"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/spheres-apocrypha-nature-package-air/power/spheres/nature/talents/absorbing-inhalation.md",
@@ -303655,7 +303338,7 @@
         "src/content/spheres-apocrypha-nature-package-air/power/spheres/nature/talents/wind-blades.md",
         "src/content/spheres-apocrypha-nature-talents-fire/power/spheres/nature/talents/wreath-of-flames.md"
       ],
-      "notes": "Reconciled against src/content/: 114/115 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 115/115 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Nature",
@@ -303934,10 +303617,10 @@
           "name": "Spirit",
           "kind": "talent",
           "section": "Old Nature",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-power/power/spheres/nature/nature.md",
           "matched_path": "src/content/spheres-of-power/power/spheres/nature/nature.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "id": "greater-range",
@@ -314321,14 +314004,14 @@
         "Spheres of Origin",
         "Catgirl Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/alienists-handbook/power/feats/combat/extradimensional-gullet.md",
         "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
         "src/content/tempestarians-handbook/power/feats/weather/tornado-companion.md"
       ],
-      "notes": "Reconciled against src/content/: 56/57 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 57/57 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Blood Construct, Tiny (CR 1/3)",
@@ -314535,10 +314218,10 @@
           "id": "omnimental-large-cr-6",
           "kind": "creature",
           "section": "New Monsters",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
           "matched_path": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "name": "Omnimental, Huge (CR 8)",
@@ -318777,7 +318460,7 @@
       "source_books": [
         "Champions of the Spheres"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/champions-of-the-spheres/power/archetypes/spirit-blade.md",
@@ -318797,7 +318480,7 @@
         "src/content/champions-of-the-spheres/power/archetype-features/spirit-blade/spirit-blade-weapon-form.md",
         "src/content/champions-of-the-spheres/power/archetype-features/spirit-blade/spirit-blade-willful.md"
       ],
-      "notes": "Reconciled against src/content/: 28/29 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 29/29 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Spirit Blade",
@@ -318895,10 +318578,10 @@
           "kind": "archetype-feature",
           "section": "Archetype Features",
           "source_book": "Champions of the Spheres",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/champions-of-the-spheres/power/archetype-features/spirit-blade/spirit-blade-coordinate-opening.md",
           "matched_path": "src/content/champions-of-the-spheres/power/archetype-features/spirit-blade/spirit-blade-coordinate-opening.md",
-          "evidence": "source-text"
+          "evidence": "canonical-page"
         },
         {
           "name": "Teamwork",
@@ -351624,7 +351307,7 @@
       "source_books": [
         "Realmwalker's Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/realmwalkers-handbook/power/classes/realmwalker.md",
@@ -351638,7 +351321,7 @@
         "src/content/realmwalkers-handbook/power/class-features/realmwalker/realmwalker-weapons-and-armor-proficiency.md",
         "src/content/realmwalkers-handbook/power/class-features/realmwalker/realmwalker-well-traveled-ex.md"
       ],
-      "notes": "Reconciled against src/content/: 9/10 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 10/10 extracted item(s) ported (0 missing).",
       "items": [
         {
           "id": "realmwalker",
@@ -351646,10 +351329,10 @@
           "kind": "prestige-class",
           "section": "Realmwalker",
           "source_book": "Realmwalker's Handbook",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/realmwalkers-handbook/power/classes/realmwalker.md",
           "matched_path": "src/content/realmwalkers-handbook/power/classes/realmwalker.md",
-          "evidence": "source-text"
+          "evidence": "validated-text"
         },
         {
           "id": "realmwalker-weapons-and-armor-proficiency",
@@ -353712,7 +353395,7 @@
       "source_books": [
         "The Player's Guide to Skybourne"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/ultimate-spheres-of-power/power/feats/racial/abundant-adrenaline.md",
@@ -353827,7 +353510,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/racial/vined-limbs.md",
         "src/content/players-guide-to-skybourne/power/feats/racial/vined-limbs.md"
       ],
-      "notes": "Reconciled against src/content/: 56/57 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 57/57 extracted item(s) ported (0 missing).",
       "items": [
         {
           "id": "abundant-adrenaline",
@@ -354532,10 +354215,10 @@
           "kind": "feat",
           "section": "Skybourne Feats",
           "source_book": "The Player's Guide to Skybourne",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-grappler.md",
           "matched_path": "src/content/players-guide-to-skybourne/power/feats/combat/tentacle-grappler.md",
-          "evidence": "source-text",
+          "evidence": "validated-text",
           "sibling_paths": [
             {
               "repo_path": "src/content/spheres-of-power-expanded-options/power/feats/combat/tentacle-grappler.md"
@@ -359942,23 +359625,12 @@
       "in_flight_paths": []
     }
   ],
-  "alternate_versions": [
-    {
-      "slug": "mekanikos",
-      "version": "Gleam of Eternity",
-      "coverage": 0.85
-    },
-    {
-      "slug": "stellar-shadow",
-      "version": "Gleam of Eternity",
-      "coverage": 0.83
-    }
-  ],
+  "alternate_versions": [],
   "text_gaps": {
     "by_kind": {
-      "rules": 40,
+      "rules": 22,
       "favored-class": 2,
-      "archetype-summary": 261,
+      "archetype-summary": 258,
       "role-flavor": 0,
       "tradition": 31,
       "level-header": 18
@@ -360177,18 +359849,6 @@
             "kind": "rules",
             "section": "Artifice Sphere Class Options > Other > ] (Grandeur or Improvisation Whims)",
             "excerpt": "Some bravo's thrive on the runway, whereas others thrive in a tavern; the only similarity is both make great u"
-          }
-        ]
-      },
-      {
-        "slug": "ascendant-vanguard",
-        "category": "prestige-class",
-        "paragraphs": [
-          {
-            "line": 97,
-            "kind": "rules",
-            "section": "Paths of Ascension",
-            "excerpt": "Paths of ascension represent unique benefits akin to Deific Obediences gained through the Dedicate Of Ascensio"
           }
         ]
       },
@@ -362569,144 +362229,6 @@
         ]
       },
       {
-        "slug": "barista",
-        "category": "archetype",
-        "paragraphs": [
-          {
-            "line": 132,
-            "kind": "rules",
-            "section": "New Feats > I’ll Sleep When I’m Dead (Aristeia)",
-            "excerpt": "In addition, you may activate Aristeia even while unconscious (and even if your unconsciousness would make you"
-          }
-        ]
-      },
-      {
-        "slug": "braggart",
-        "category": "class",
-        "paragraphs": [
-          {
-            "line": 189,
-            "kind": "rules",
-            "section": "New Feats > Distinct Effort (Combat)",
-            "excerpt": "**Benefits:** Choose one flair you know to be your signature move. When you hit a creature and apply a flair b"
-          },
-          {
-            "line": 197,
-            "kind": "rules",
-            "section": "New Feats > Expansive Style (Combat)",
-            "excerpt": "**Prerequisites:** Any aura from a class feature, Sphere talent, or supernatural ability, succeed with flair"
-          },
-          {
-            "line": 199,
-            "kind": "rules",
-            "section": "New Feats > Expansive Style (Combat)",
-            "excerpt": "**Benefits:** When you apply at least one flair to an attack you make, you can choose to forgo gaining the ben"
-          },
-          {
-            "line": 204,
-            "kind": "rules",
-            "section": "New Feats > Memorable Technique (Combat)",
-            "excerpt": "**Benefits:** Choose one flair you know to be your signature move. When you beat a target’s AC by enough to ap"
-          },
-          {
-            "line": 209,
-            "kind": "rules",
-            "section": "New Feats > Signature Suite (Combat)",
-            "excerpt": "**Benefits:** Choose another signature move, in addition to any you already possess."
-          },
-          {
-            "line": 214,
-            "kind": "rules",
-            "section": "New Feats > Talented Tempo (Combat)",
-            "excerpt": "**Prerequisites:** Frenetic Fanfare, ability or class feature that requires a Perform skill."
-          },
-          {
-            "line": 220,
-            "kind": "archetype-summary",
-            "section": "Braggart Archetypes > Cheer Sergeant",
-            "excerpt": "A tradition rooted in the spectators at gladiator matches, a cheer sergeant is skilled in battle but shines wh"
-          },
-          {
-            "line": 230,
-            "kind": "archetype-summary",
-            "section": "Braggart Archetypes > Foreboding Renegade (Champion Archetype)",
-            "excerpt": "When a warrior strives to show off, many succeed through intense effort. However, those known as foreboding re"
-          },
-          {
-            "line": 251,
-            "kind": "archetype-summary",
-            "section": "Braggart Archetypes > Unyielding Contender",
-            "excerpt": "Some of those who succeed with flair do so not through overwhelming success, but by simply refusing to fail. T"
-          }
-        ]
-      },
-      {
-        "slug": "purring-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 27,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Catfolk display much of their mood through purring – affection, calming, comfort, content, happiness, hunger, "
-          },
-          {
-            "line": 29,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Purring feats are not exclusive to catfolk and may be taken by creatures of any race or type. Non-catfolk coul"
-          },
-          {
-            "line": 34,
-            "kind": "rules",
-            "section": "Purring Feat Mechanics",
-            "excerpt": "Purring is a physical action and may be performed so long as the character is not paralyzed or otherwise incap"
-          },
-          {
-            "line": 36,
-            "kind": "rules",
-            "section": "Purring Feat Mechanics",
-            "excerpt": "A character with a purring feat may begin purring as a swift action, and may maintain their purring each round"
-          },
-          {
-            "line": 39,
-            "kind": "rules",
-            "section": "Powerful Purring",
-            "excerpt": "As a character gains additional purring feats, the character’s ability to purr increases:"
-          },
-          {
-            "line": 41,
-            "kind": "rules",
-            "section": "Powerful Purring",
-            "excerpt": "* **Complex Purring:** For every two purring feats a character possesses past the 1st, whenever that character"
-          },
-          {
-            "line": 45,
-            "kind": "rules",
-            "section": "Qualifying for Purring Feats",
-            "excerpt": "Purring feats may be freely selected by creatures with 2 or less Intelligence (such as an animal companion). C"
-          },
-          {
-            "line": 48,
-            "kind": "rules",
-            "section": "Selecting Purring Feats with Class Features",
-            "excerpt": "Many classes may select a purring feat with their appropriate class features (subject to GM discretion). Sugge"
-          }
-        ]
-      },
-      {
-        "slug": "savant-class",
-        "category": "class",
-        "paragraphs": [
-          {
-            "line": 135,
-            "kind": "rules",
-            "section": "Class Equipment > Rapid Preparation Bracers",
-            "excerpt": "These bracers are etched with symbols depicting dozens of combat styles. Whenever a creature with the flexible"
-          }
-        ]
-      },
-      {
         "slug": "skybourne-feats",
         "category": "feats",
         "paragraphs": [
@@ -362727,137 +362249,10 @@
             "kind": "archetype-summary",
             "section": "Archetypes > ]",
             "excerpt": "Keepers focus somewhat more on the magical side of their abilities as Wardens."
-          },
-          {
-            "line": 691,
-            "kind": "rules",
-            "section": "Class Equipment > Reinforcing Wraps",
-            "excerpt": "This long cloth strip can be wrapped around the torso and gently cushion the user. When worn by a creature wit"
           }
         ]
       }
     ]
   },
-  "edition_gaps": [
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Compound Hacking [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Lingering Sprite [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Slicer’s Strike [strike] [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Sprite Sustenance [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Broadcast (program) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Glitch Manipulation (program) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Relic Manipulation [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Machine Gremlin [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Outmoded Encroachment [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Relic Wielder [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Volatile Sprites [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-of-influence",
-      "name": "Heavy Weapon Training (Discipline)",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres of Influence"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Hard-Wired Sprite (Champion) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Sacrosanct Firewall (Dual Sphere) [ACS:SLB]",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    },
-    {
-      "slug": "technomancy",
-      "tab": "Spheres of Influence",
-      "book": "arcforge-campaign-setting-spheres-left-behind",
-      "name": "Sprite Targeting",
-      "other_book": "arcforge-players-compendium",
-      "book_title": "Arcforge Campaign Setting: Spheres Left Behind"
-    }
-  ]
+  "edition_gaps": []
 }

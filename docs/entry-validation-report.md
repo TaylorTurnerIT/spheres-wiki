@@ -6,18 +6,18 @@ Deterministic single-core comparison of every in-scope item in `docs/wikidot-inv
 
 | Verdict | Items | Share | Meaning |
 |---|---:|---:|---|
-| **exact** | 27987 | 94.7% | 100% ordered token match, zero number/negation/markup issues |
+| **exact** | 27988 | 94.7% | 100% ordered token match, zero number/negation/markup issues |
 | **equivalent** | 769 | 2.6% | 100% rules match after moved frontmatter metadata or structured check |
 | **minor-drift** | 400 | 1.4% | >=95% recall (>=90% standalone precision), zero number/negation/markup issues |
 | **mismatch** | 395 | 1.3% | Missing/extra text, changed number/dice/level, changed negation, or raw markup leak |
 | **missing** | 0 | 0.0% | No matched file on disk |
 | **unlocated** | 0 | 0.0% | Archive source block could not be located cleanly for automated diff |
-| **Total evaluated** | **29551** | **100.0%** | Across **1234** in-scope Wikidot archive pages |
+| **Total evaluated** | **29552** | **100.0%** | Across **1234** in-scope Wikidot archive pages |
 
-- **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **29156** of **29551** (98.7%).
+- **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **29157** of **29552** (98.7%).
 - **Original Wikidot self-conflicts (`exactOnPage` set):** **395** `mismatch` and **238** `minor-drift` entries already match another Wikidot archive page `exact`/`equivalent`. Those entries reflect conflicting text between two pages on the original Wikidot site.
 - **True repo/converter drift (excluding original-wiki self-conflicts):** **0** `mismatch` (0.0%) and **162** `minor-drift` (0.5%).
-- **Coverage boundary:** `docs/wikidot-inventory.json` maps **17605** of **17667** Wikidot-sourced live Markdown files (**18015** total live files in `src/content/`, including **348** non-Wikidot files: `*/tags/*.md`, `*/pf1e/classes/*.md`, and the 4 site editorial articles). The remaining **62** unreferenced Wikidot-sourced live files remain outside this per-item proof file.
+- **Coverage boundary:** `docs/wikidot-inventory.json` maps **17606** of **17697** Wikidot-sourced live Markdown files (**18045** total live files in `src/content/`, including **348** non-Wikidot files: `*/tags/*.md`, `*/pf1e/classes/*.md`, and the 4 site editorial articles). The remaining **91** unreferenced Wikidot-sourced live files remain outside this per-item proof file.
 
 ## Mismatch Breakdown by Cause
 
@@ -38,7 +38,7 @@ A single mismatch entry can trigger more than one cause.
 | `page-root` | 38 | 267 | 0 | 1 | 0 | 0 | **306** |
 | `shared-section` | 9192 | 30 | 46 | 13 | 0 | 0 | **9281** |
 | `shared-window` | 2376 | 50 | 27 | 21 | 0 | 0 | **2474** |
-| `standalone` | 16381 | 255 | 324 | 359 | 0 | 0 | **17319** |
+| `standalone` | 16382 | 255 | 324 | 359 | 0 | 0 | **17320** |
 | `structured` | 0 | 163 | 3 | 1 | 0 | 0 | **167** |
 | `trait-container` | 0 | 4 | 0 | 0 | 0 | 0 | **4** |
 
@@ -46,7 +46,7 @@ A single mismatch entry can trigger more than one cause.
 
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `champions` | 2956 | 94 | 8 | 2 | 0 | 0 | **3060** |
+| `champions` | 2957 | 94 | 8 | 2 | 0 | 0 | **3061** |
 | `guile` | 2858 | 47 | 18 | 0 | 0 | 0 | **2923** |
 | `might` | 4346 | 67 | 28 | 15 | 0 | 0 | **4456** |
 | `multi` | 3208 | 5 | 9 | 10 | 0 | 0 | **3232** |
@@ -69,7 +69,7 @@ A single mismatch entry can trigger more than one cause.
 | `items` | 1586 | 3 | 6 | 19 | 0 | 0 | **1614** |
 | `oaths` | 63 | 0 | 0 | 0 | 0 | 0 | **63** |
 | `other` | 4 | 0 | 0 | 0 | 0 | 0 | **4** |
-| `prestige-class` | 349 | 32 | 2 | 10 | 0 | 0 | **393** |
+| `prestige-class` | 350 | 32 | 2 | 10 | 0 | 0 | **394** |
 | `races` | 514 | 2 | 1 | 0 | 0 | 0 | **517** |
 | `rules` | 3550 | 6 | 74 | 87 | 0 | 0 | **3717** |
 | `sphere` | 7293 | 60 | 95 | 113 | 0 | 0 | **7561** |
