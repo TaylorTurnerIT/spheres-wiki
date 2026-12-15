@@ -1,0 +1,167 @@
+---
+import { render } from "astro:content";
+import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import {
+  boonDetailPath,
+  buildTraditionDetailEntryLists,
+  buildTraditionMetadata,
+  drawbackDetailPath,
+  traditionCategoryLabel,
+  traditionTabSlug,
+} from "@/lib/castingTraditions/routes";
+import {
+  buildEditionInfo,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+  supersededByPolishedChecker,
+  TRADITION_PAIRING,
+} from "@/lib/editionCounterparts";
+import { contentEntryKey } from "@/lib/entryIdentity";
+import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import { getSystemSearchFilter, resolveSystem } from "@/lib/systems";
+import { buildOrderedTagIds } from "@/lib/tags";
+import type { BookMeta, TagEntry, TraditionEntry } from "@/lib/types";
+import { url } from "@/core/lib/url";
+
+interface Props {
+  tradition: TraditionEntry;
+  collEntry: any;
+  sourceBook: BookMeta | undefined;
+  entryLists: { label: string; items: { name: string; href?: string }[] }[];
+  tagMap: Map<string, TagEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
+  supersededByPolished: boolean;
+  patchBooks: string[];
+}
+
+export async function getStaticPaths() {
+  const {
+    traditionMap,
+    drawbackMap,
+    boonMap,
+    bookMetaMap,
+    tagMap,
+    entryPatchSourceBooks,
+  } = await resolveEntries();
+  const allCollEntries = await getCollEntriesMap();
+
+  const powerTraditions = [...traditionMap.values()].filter(
+    (entry) => entry.system === "power",
+  );
+  const drawbackRefs = new Map(
+    [...drawbackMap.values()]
+      .filter((entry) => entry.system === "power")
+      .map((entry) => [
+        entry.id,
+        { name: entry.name, href: url(drawbackDetailPath(entry)) },
+      ]),
+  );
+  const boonRefs = new Map(
+    [...boonMap.values()]
+      .filter((entry) => entry.system === "power")
+      .map((entry) => [
+        entry.id,
+        { name: entry.name, href: url(boonDetailPath(entry)) },
+      ]),
+  );
+
+  const editions = buildEditionInfo(
+    powerTraditions,
+    bookMetaMap,
+    TRADITION_PAIRING,
+  );
+  const isSuperseded = supersededByPolishedChecker(
+    powerTraditions,
+    bookMetaMap,
+  );
+
+  return powerTraditions.map((tradition) => {
+    const entryKey = contentEntryKey("tradition", tradition.system, tradition.id);
+    const collEntry = allCollEntries.get(entryKey);
+    const edition = getEditionInfo(editions, tradition);
+    return {
+      params: { tradition: tradition.id },
+      props: {
+        tradition,
+        collEntry,
+        sourceBook: bookMetaMap.get(tradition.sourceBook),
+        entryLists: buildTraditionDetailEntryLists(
+          tradition,
+          drawbackRefs,
+          boonRefs,
+        ),
+        tagMap,
+        bookMetaMap,
+        edition,
+        supersededByPolished: isSuperseded(tradition),
+        patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
+      },
+      ...editionCacheKey(collEntry, edition?.counterparts),
+    };
+  });
+}
+
+const {
+  tradition,
+  collEntry,
+  sourceBook,
+  entryLists,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
+
+const sysConfig = resolveSystem("power")!;
+const rendered = collEntry ? await render(collEntry) : null;
+const TraditionContent = rendered?.Content ?? null;
+const headings = rendered?.headings ?? [];
+const orderedTagIds = buildOrderedTagIds(tradition, bookMetaMap, tagMap);
+const categoryLabel = traditionCategoryLabel(tradition);
+const tabHref = url(`/power/casting-traditions/#${traditionTabSlug(tradition)}`);
+const metadata = {
+  Type: categoryLabel,
+  ...buildTraditionMetadata(tradition, true),
+};
+---
+
+<EntryDetailPage
+  system="power"
+  title={`${tradition.name} — ${categoryLabel} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url("/power/") },
+    { label: "Casting Traditions", href: url("/power/casting-traditions/") },
+    { label: tradition.name },
+  ]}
+  name={tradition.name}
+  transitionName={`entry-title-${tradition.id}`}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? tradition.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={TraditionContent}
+  headings={headings}
+  body={collEntry?.body}
+  patchBooks={patchBooks}
+  metadata={metadata}
+  entryLists={entryLists}
+  pagefindFilters={[getSystemSearchFilter("power"), "type:tradition"]}
+  pagefindMeta={{
+    title: tradition.name,
+    tags: orderedTagIds.join(", "),
+    type: "tradition",
+    system: sysConfig.label,
+  }}
+>
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
+    <a href={tabHref}>← {tradition.traditionKind === "standard" ? "Standard Traditions" : "Custom Traditions"}</a>
+    <a href={url("/power/casting-traditions/")}>Casting Traditions</a>
+  </nav>
+</EntryDetailPage>

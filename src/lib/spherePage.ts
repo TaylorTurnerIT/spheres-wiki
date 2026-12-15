@@ -1,5 +1,6 @@
 import { SYSTEMS } from "@/config/site";
 import { url } from "@/core/lib/url";
+import { drawbackDetailPath } from "@/lib/castingTraditions/routes";
 import type { SectionResult } from "@/lib/categorize";
 import {
   classifyEntryProvenance,
@@ -446,7 +447,7 @@ export function buildRenderedSphereDrawbacks(
       id: d.id,
       anchorId: `drawback-${d.id}`,
       name: d.name,
-      href: url(`/power/casting-traditions/#${d.id}`),
+      href: url(drawbackDetailPath(d)),
       sourceBookTitle: entryBook?.title,
       tagIds: buildOrderedTagIds(d, bookMetaMap, tagMap),
       Content: drawbackContentMap.get(d.id),

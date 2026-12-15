@@ -6,8 +6,10 @@ import {
   type BrowseRow,
   browseCategoryOptions,
 } from "@/lib/browseRow";
+import { drawbackDetailPath } from "@/lib/castingTraditions/routes";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import {
+  DRAWBACK_PAIRING,
   type EditionScope,
   supersededByPolishedChecker,
   supersededSphereIdsByPolished,
@@ -162,7 +164,7 @@ function buildSupersededCheckers(maps: TagDetailMaps): SupersededCheckers {
     "magic-item": checker(magicItemMap),
     sphere: checker(sphereMap),
     class: checker(classMap),
-    drawback: checker(drawbackMap, undefined, sphereIds),
+    drawback: checker(drawbackMap, DRAWBACK_PAIRING.scopeOf, sphereIds),
   };
 }
 
@@ -205,7 +207,7 @@ function entrySources(maps: TagDetailMaps): EntrySourceSpec[] {
     {
       entries: maps.drawbackMap,
       entryType: "drawback",
-      href: (d) => `/${d.system}/casting-traditions/#${d.id}`,
+      href: (d) => drawbackDetailPath(d),
       sphereOf: (d) => d.sphere ?? d.spheres?.[0],
     },
   ];

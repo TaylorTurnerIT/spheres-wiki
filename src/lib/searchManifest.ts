@@ -2,6 +2,11 @@ import { SYSTEMS } from "@/config/site";
 import { url } from "@/core/lib/url";
 import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import {
+  boonDetailPath,
+  drawbackDetailPath,
+  traditionDetailPath,
+} from "@/lib/castingTraditions/routes";
+import {
   archetypeDetailPath,
   classTraitDetailPath,
 } from "@/lib/classAttachments";
@@ -13,6 +18,7 @@ import {
 import {
   ARCHETYPE_PAIRING,
   CLASS_TRAIT_PAIRING,
+  DRAWBACK_PAIRING,
   type EditionScope,
   supersededByPolishedChecker,
   supersededSphereIdsByPolished,
@@ -252,7 +258,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
     (d) => {
       if (d.system !== "power") return null;
       return {
-        url: url(`/power/casting-traditions/#${d.id}`),
+        url: url(drawbackDetailPath(d)),
         title: d.name,
         system: SYSTEMS.power.label,
         type: "drawback",
@@ -260,7 +266,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
       };
     },
     maps,
-    undefined,
+    DRAWBACK_PAIRING.scopeOf,
     supersededSphereIds,
   );
 
@@ -270,7 +276,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
     (b) => {
       if (b.system !== "power") return null;
       return {
-        url: url(`/power/casting-traditions/#${b.id}`),
+        url: url(boonDetailPath(b)),
         title: b.name,
         system: SYSTEMS.power.label,
         type: "boon",
@@ -286,7 +292,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
     (t) => {
       if (t.system !== "power") return null;
       return {
-        url: url(`/power/casting-traditions/#${t.id}`),
+        url: url(traditionDetailPath(t)),
         title: t.name,
         system: SYSTEMS.power.label,
         type: "tradition",

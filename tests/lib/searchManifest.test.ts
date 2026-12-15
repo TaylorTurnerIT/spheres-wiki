@@ -71,6 +71,68 @@ describe("buildSearchManifest article URLs", () => {
     expect(urlsByTitle.get("Glossary")).toBe("/articles/glossary/");
   });
 
+  it("emits standalone detail URLs for Power drawbacks, boons, and traditions", async () => {
+    vi.stubEnv("BASE_URL", "/");
+
+    const maps = resolution.buildResolvedMaps([
+      {
+        slug: powerBook.slug,
+        publishedDate: powerBook.publishedDate,
+        sourceBookTitle: powerBook.title,
+        entries: [
+          {
+            type: "drawback",
+            id: "somatic-casting",
+            name: "Somatic Casting",
+            system: "power",
+            drawbackKind: "general",
+            drawbackValue: 1,
+            sourceBook: powerBook.slug,
+            tags: [],
+          },
+          {
+            type: "boon",
+            id: "easy-focus",
+            name: "Easy Focus",
+            system: "power",
+            boonCost: 1,
+            sourceBook: powerBook.slug,
+            tags: [],
+          },
+          {
+            type: "tradition",
+            id: "traditional-magic",
+            name: "Traditional Magic",
+            system: "power",
+            traditionKind: "standard",
+            cam: { mode: "fixed", abilities: ["int"] },
+            drawbacks: [{ id: "somatic-casting" }],
+            boons: [{ id: "easy-focus" }],
+            sourceBook: powerBook.slug,
+            tags: [],
+          },
+        ],
+      },
+    ]);
+    maps.bookMetaMap.set(powerBook.slug, powerBook);
+    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+
+    const manifest = await buildSearchManifest();
+    const urlsByTitle = new Map(
+      manifest.map((entry) => [entry.title, entry.url]),
+    );
+
+    expect(urlsByTitle.get("Somatic Casting")).toBe(
+      "/power/casting-traditions/drawbacks/somatic-casting/",
+    );
+    expect(urlsByTitle.get("Easy Focus")).toBe(
+      "/power/casting-traditions/boons/easy-focus/",
+    );
+    expect(urlsByTitle.get("Traditional Magic")).toBe(
+      "/power/casting-traditions/traditions/traditional-magic/",
+    );
+  });
+
   it("emits edition provenance only for Power entries and not Champions entries from the same book", async () => {
     vi.stubEnv("BASE_URL", "/");
 

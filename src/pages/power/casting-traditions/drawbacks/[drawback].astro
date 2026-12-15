@@ -1,0 +1,212 @@
+---
+import { render } from "astro:content";
+import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import {
+  boonDetailPath,
+  buildDrawbackMetadata,
+  drawbackCategoryLabel,
+  drawbackDetailPath,
+  drawbackTabSlug,
+} from "@/lib/castingTraditions/routes";
+import {
+  buildEditionInfo,
+  DRAWBACK_PAIRING,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+  supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
+} from "@/lib/editionCounterparts";
+import { canonicalSphereId, contentEntryKey } from "@/lib/entryIdentity";
+import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import { getSystemSearchFilter, resolveSystem } from "@/lib/systems";
+import { buildOrderedTagIds } from "@/lib/tags";
+import type { BookMeta, DrawbackEntry, SphereEntry, TagEntry } from "@/lib/types";
+import { url } from "@/core/lib/url";
+
+interface Props {
+  drawback: DrawbackEntry;
+  collEntry: any;
+  sourceBook: BookMeta | undefined;
+  spheres: { id: string; name: string }[];
+  incompatibleItems: { name: string; href?: string }[];
+  tagMap: Map<string, TagEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
+  supersededByPolished: boolean;
+  patchBooks: string[];
+}
+
+export async function getStaticPaths() {
+  const {
+    drawbackMap,
+    boonMap,
+    sphereMap,
+    bookMetaMap,
+    tagMap,
+    entryPatchSourceBooks,
+  } = await resolveEntries();
+  const allCollEntries = await getCollEntriesMap();
+
+  const powerDrawbacks = [...drawbackMap.values()].filter(
+    (entry) => entry.system === "power",
+  );
+  const powerSpheres = [...sphereMap.values()].filter(
+    (entry) => entry.system === "power",
+  );
+  const sphereById = new Map<string, SphereEntry>(
+    powerSpheres.map((s) => [s.id, s]),
+  );
+  const incompatibleIndex = new Map<string, { name: string; href: string }>();
+  for (const boon of boonMap.values()) {
+    if (boon.system !== "power") continue;
+    incompatibleIndex.set(boon.id, {
+      name: boon.name,
+      href: url(boonDetailPath(boon)),
+    });
+  }
+  for (const drawback of powerDrawbacks) {
+    incompatibleIndex.set(drawback.id, {
+      name: drawback.name,
+      href: url(drawbackDetailPath(drawback)),
+    });
+  }
+
+  const editions = buildEditionInfo(
+    powerDrawbacks,
+    bookMetaMap,
+    DRAWBACK_PAIRING,
+  );
+  const supersededSpheres = supersededSphereIdsByPolished(
+    sphereMap.values(),
+    bookMetaMap,
+  );
+  const isSuperseded = supersededByPolishedChecker(
+    powerDrawbacks,
+    bookMetaMap,
+    DRAWBACK_PAIRING.scopeOf,
+    supersededSpheres,
+  );
+
+  const resolveSphereLinks = (entry: DrawbackEntry) => {
+    const rawIds =
+      entry.drawbackKind === "dual-sphere"
+        ? (entry.spheres ?? [])
+        : entry.sphere
+          ? [entry.sphere]
+          : [];
+    const seen = new Set<string>();
+    return rawIds.flatMap((rawId) => {
+      const matched =
+        sphereById.get(rawId) ?? sphereById.get(canonicalSphereId(rawId));
+      if (!matched || seen.has(matched.id)) return [];
+      seen.add(matched.id);
+      return [{ id: matched.id, name: matched.name }];
+    });
+  };
+
+  return powerDrawbacks.map((drawback) => {
+    const entryKey = contentEntryKey("drawback", drawback.system, drawback.id);
+    const collEntry = allCollEntries.get(entryKey);
+    const edition = getEditionInfo(editions, drawback);
+    const incompatibleItems = (drawback.incompatible ?? []).map((id) => {
+      const ref = incompatibleIndex.get(id);
+      return ref ? { name: ref.name, href: ref.href } : { name: id };
+    });
+    return {
+      params: { drawback: drawback.id },
+      props: {
+        drawback,
+        collEntry,
+        sourceBook: bookMetaMap.get(drawback.sourceBook),
+        spheres: resolveSphereLinks(drawback),
+        incompatibleItems,
+        tagMap,
+        bookMetaMap,
+        edition,
+        supersededByPolished: isSuperseded(drawback),
+        patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
+      },
+      ...editionCacheKey(collEntry, edition?.counterparts),
+    };
+  });
+}
+
+const {
+  drawback,
+  collEntry,
+  sourceBook,
+  spheres,
+  incompatibleItems,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
+
+const sysConfig = resolveSystem("power")!;
+const rendered = collEntry ? await render(collEntry) : null;
+const DrawbackContent = rendered?.Content ?? null;
+const headings = rendered?.headings ?? [];
+const orderedTagIds = buildOrderedTagIds(drawback, bookMetaMap, tagMap);
+const tabHref = url(`/power/casting-traditions/#${drawbackTabSlug(drawback)}`);
+const categoryLabel = drawbackCategoryLabel(drawback);
+const entryLists = [
+  ...(spheres.length > 0
+    ? [
+        {
+          label: spheres.length === 1 ? "Sphere" : "Spheres",
+          items: spheres.map((s) => ({
+            name: s.name,
+            href: url(`/power/${s.id}/`),
+          })),
+        },
+      ]
+    : []),
+  ...(incompatibleItems.length > 0
+    ? [{ label: "Incompatible", items: incompatibleItems }]
+    : []),
+];
+---
+
+<EntryDetailPage
+  system="power"
+  title={`${drawback.name} — ${categoryLabel} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url("/power/") },
+    { label: "Casting Traditions", href: url("/power/casting-traditions/") },
+    { label: drawback.name },
+  ]}
+  name={drawback.name}
+  transitionName={`entry-title-${drawback.id}`}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? drawback.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={DrawbackContent}
+  headings={headings}
+  body={collEntry?.body}
+  patchBooks={patchBooks}
+  metadata={buildDrawbackMetadata(drawback)}
+  entryLists={entryLists}
+  pagefindFilters={[getSystemSearchFilter("power"), "type:drawback"]}
+  pagefindMeta={{
+    title: drawback.name,
+    ...(spheres[0] ? { sphere: spheres[0].name } : {}),
+    tags: orderedTagIds.join(", "),
+    type: "drawback",
+    system: sysConfig.label,
+  }}
+>
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
+    <a href={tabHref}>← {categoryLabel}s</a>
+    {spheres.map((s) => (
+      <a href={url(`/power/${s.id}/`)}>← {s.name} sphere</a>
+    ))}
+  </nav>
+</EntryDetailPage>

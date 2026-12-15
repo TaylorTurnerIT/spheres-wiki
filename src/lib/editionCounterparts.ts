@@ -9,6 +9,11 @@
  * another parent. An Ultimate entry that has a Polished counterpart is
  * "superseded by Polished": Polished mode hides it behind that rework.
  */
+import {
+  boonDetailPath,
+  drawbackDetailPath,
+  traditionDetailPath,
+} from "./castingTraditions/routes";
 import { resolveEffectivePowerEdition } from "./contentPreferences";
 import { canonicalClassId, canonicalSphereId } from "./entryIdentity";
 import { getFeatUrl } from "./featCategories";
@@ -16,17 +21,20 @@ import { systemIdKey } from "./systems";
 import type {
   ArchetypeEntry,
   BookMeta,
+  BoonEntry,
   ClassEntry,
   ClassTraitEntry,
+  DrawbackEntry,
   FeatEntry,
   PowerEdition,
   SphereEntry,
   TagEntry,
   TalentEntry,
+  TraditionEntry,
 } from "./types";
 
 /** The same entry in the other edition. */
-export type EditionCounterpart = {
+type EditionCounterpart = {
   edition: PowerEdition;
   label: string;
   /** Root-relative route; pass through `url()` before rendering. */
@@ -34,7 +42,7 @@ export type EditionCounterpart = {
 };
 
 /** One pill of an edition switcher. The current edition has no `href`. */
-export type EditionOption = {
+type EditionOption = {
   edition: string;
   label: string;
   href?: string;
@@ -93,7 +101,7 @@ export function makeEditionInfo(
 }
 
 /** A reading-mode notice: viewing one edition while another mode is active. */
-export type EditionMismatchNotice = {
+type EditionMismatchNotice = {
   /** The reading preference that makes the notice show. */
   mode: PowerEdition;
   /** The page to switch to. */
@@ -132,7 +140,7 @@ export function hasEditionUi(info: EditionInfo | undefined): boolean {
 }
 
 /** The entry fields that Polished, Ultimate and Original pairing reads. */
-export type EditionEntry = {
+type EditionEntry = {
   id: string;
   canonicalId?: string;
   sourceBook: string;
@@ -151,7 +159,7 @@ export type EditionEntry = {
 export type EditionScope<T> = (entry: T) => string | undefined;
 
 /** How one entry type routes and scopes its edition pairing. */
-export type EditionPairing<T> = {
+type EditionPairing<T> = {
   /** Root-relative route of the entry; pass through `url()`. */
   hrefOf: (entry: T) => string;
   scopeOf?: EditionScope<T>;
@@ -485,6 +493,31 @@ export const ARCHETYPE_PAIRING: EditionPairing<ArchetypeEntry> = {
     `/${archetype.system}/classes/${archetype.className}/${archetype.id}/`,
 };
 
+/** Drawbacks pair within their kind/sphere scope so general and sphere drawbacks never cross-pair. */
+export const DRAWBACK_PAIRING: EditionPairing<DrawbackEntry> = {
+  scopeOf: (drawback) => {
+    if (drawback.drawbackKind === "sphere" && drawback.sphere) {
+      return canonicalSphereId(drawback.sphere, drawback.canonicalSphere);
+    }
+    if (drawback.drawbackKind === "dual-sphere") {
+      return (drawback.spheres ?? [])
+        .map((s) => canonicalSphereId(s))
+        .sort()
+        .join("+");
+    }
+    return "general";
+  },
+  hrefOf: drawbackDetailPath,
+};
+
+export const BOON_PAIRING: EditionPairing<BoonEntry> = {
+  hrefOf: boonDetailPath,
+};
+
+export const TRADITION_PAIRING: EditionPairing<TraditionEntry> = {
+  hrefOf: traditionDetailPath,
+};
+
 /** Feats pair by canonical id alone; the feat route comes from its category. */
 export function featPairing(
   tagMap: Map<string, TagEntry>,
@@ -531,7 +564,7 @@ export function talentRouteSpheres(
   );
 }
 
-export type TalentEditionIndex = {
+type TalentEditionIndex = {
   bookMetaMap: Map<string, BookMeta>;
   /** Talents by edition, canonical sphere, and canonical id. */
   talents: Map<string, TalentEntry>;

@@ -6,6 +6,11 @@ import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { SITE_ORIGIN, SYSTEMS } from "../src/config/site.ts";
 import { CANONICAL_ARTICLE_ROUTES } from "../src/lib/articleRoutes.ts";
+import {
+  boonDetailPath,
+  drawbackDetailPath,
+  traditionDetailPath,
+} from "../src/lib/castingTraditions/routes.ts";
 import { assignSystemUniqueIds } from "../src/lib/entryIdentity.ts";
 import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
 import { getCanonicalFeatCategory } from "../src/lib/featCategories.ts";
@@ -19,7 +24,6 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.resolve(scriptDir, "../src/content");
 const distDir = path.resolve(scriptDir, "../dist");
 const NON_PUBLIC_TYPES = new Set(["class-feature", "archetype-feature"]);
-const EMBEDDED_TYPES = new Set(["drawback", "boon", "tradition"]);
 
 function readFrontmatter(filePath) {
   const source = fs.readFileSync(filePath, "utf8");
@@ -129,6 +133,10 @@ function routeTag(entry) {
   return `/tags/${entry.id}/`;
 }
 
+function routePowerOnly(builder) {
+  return (entry) => (entry.system === "power" ? builder(entry) : null);
+}
+
 function systemRoute(builder) {
   return (entry, tagMap) => {
     if (!SYSTEMS[entry.system]) return null;
@@ -146,6 +154,9 @@ const ROUTE_BUILDERS = new Map([
   ["class", systemRoute(routeClass)],
   ["class-trait", systemRoute(routeClassTrait)],
   ["archetype", systemRoute(routeArchetype)],
+  ["drawback", routePowerOnly(drawbackDetailPath)],
+  ["boon", routePowerOnly(boonDetailPath)],
+  ["tradition", routePowerOnly(traditionDetailPath)],
 ]);
 
 function routeFor(entry, tagMap) {
@@ -158,11 +169,7 @@ function isHiddenSystemEntry(entry) {
 }
 
 function isEmbeddedEntry(entry) {
-  return (
-    NON_PUBLIC_TYPES.has(entry.type) ||
-    EMBEDDED_TYPES.has(entry.type) ||
-    isHiddenSystemEntry(entry)
-  );
+  return NON_PUBLIC_TYPES.has(entry.type) || isHiddenSystemEntry(entry);
 }
 
 function outputPath(route) {

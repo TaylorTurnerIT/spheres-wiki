@@ -381,7 +381,7 @@ describe("spherePage data helpers", () => {
     ]);
     expect(renderedDrawbacks[1].tagIds).toEqual(["sphere-specific-drawback"]);
     expect(renderedDrawbacks[0].href).toContain(
-      "/power/casting-traditions/#dual-one",
+      "/power/casting-traditions/drawbacks/dual-one/",
     );
   });
 
