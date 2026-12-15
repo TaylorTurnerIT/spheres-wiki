@@ -16,7 +16,7 @@
     "archive_pages_total": 2160,
     "audited_pages_total": 1056,
     "out_of_scope_sibling_prescan_total": 1104,
-    "repo_content_files_total": 19058,
+    "repo_content_files_total": 19059,
     "audit_method": "Deterministic reconciliation of all 2,160 archived Wikidot pages and 28,265 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check."
   },
   "summary": {
@@ -396,7 +396,7 @@
       "might": 3204,
       "neutral": 2,
       "pf1e": 69,
-      "power": 10648
+      "power": 10649
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -335999,7 +335999,7 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 29,
+      "rules": 22,
       "favored-class": 2,
       "archetype-summary": 257,
       "role-flavor": 0,
@@ -336496,12 +336496,6 @@
             "kind": "rules",
             "section": "General Feats",
             "excerpt": "These new general and extra feats were introduced in Champions of the Spheres and subsequent products. For eas"
-          },
-          {
-            "line": 888,
-            "kind": "rules",
-            "section": "Dual Sphere Feats",
-            "excerpt": "**Note:** When Dual Sphere feats were originally written, they offered new ways to use two magical spheres in "
           }
         ]
       },
@@ -338240,18 +338234,6 @@
         ]
       },
       {
-        "slug": "old-item-creation-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 4,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "All actual item creation feats are tagged (item creation). Some feats that are not actually crafting feats, bu"
-          }
-        ]
-      },
-      {
         "slug": "old-life",
         "category": "sphere",
         "paragraphs": [
@@ -338291,12 +338273,6 @@
         "slug": "old-metamagic-feats",
         "category": "feats",
         "paragraphs": [
-          {
-            "line": 4,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "//Example:// A Thaumaturge uses a powerful destructive blast with the explosive orb talent (2 spell points) au"
-          },
           {
             "line": 8,
             "kind": "rules",
@@ -338632,30 +338608,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
             "excerpt": "The Unbodied is permanently locked into their Wraith Form, and must spend a great deal of time possessing crea"
-          },
-          {
-            "line": 532,
-            "kind": "rules",
-            "section": "Appendix > Incorporeal",
-            "excerpt": "An incorporeal creature can enter or pass through solid objects, but must remain adjacent to the object’s exte"
-          },
-          {
-            "line": 534,
-            "kind": "rules",
-            "section": "Appendix > Incorporeal",
-            "excerpt": "An incorporeal creature’s attacks pass through (ignore) natural armor, armor, and shields, although deflection"
-          },
-          {
-            "line": 538,
-            "kind": "rules",
-            "section": "Appendix > Incorporeal",
-            "excerpt": "An incorporeal creature moves silently and cannot be heard with Perception checks if it doesn’t wish to be. It"
-          },
-          {
-            "line": 545,
-            "kind": "rules",
-            "section": "Appendix > Swarm Subtype",
-            "excerpt": "A swarm of Tiny creatures consists of 300 nonflying creatures or 1,000 flying creatures. A swarm of Diminutive"
           }
         ]
       }

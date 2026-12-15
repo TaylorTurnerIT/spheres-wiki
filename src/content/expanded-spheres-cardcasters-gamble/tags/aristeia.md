@@ -1,7 +1,7 @@
 ---
 id: aristeia
 label: Aristeia
-priority: 0
+priority: 280
 description: A feat associated with the Aristeia subsystem.
 ---
 

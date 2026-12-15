@@ -6,9 +6,9 @@ Deterministic single-core comparison of every in-scope item in `docs/wikidot-inv
 
 | Verdict | Items | Share | Meaning |
 |---|---:|---:|---|
-| **exact** | 26563 | 94.8% | 100% ordered token match, zero number/negation/markup issues |
-| **equivalent** | 676 | 2.4% | 100% rules match after moved frontmatter metadata or structured check |
-| **minor-drift** | 389 | 1.4% | >=95% recall (>=90% standalone precision), zero number/negation/markup issues |
+| **exact** | 26565 | 94.8% | 100% ordered token match, zero number/negation/markup issues |
+| **equivalent** | 677 | 2.4% | 100% rules match after moved frontmatter metadata or structured check |
+| **minor-drift** | 386 | 1.4% | >=95% recall (>=90% standalone precision), zero number/negation/markup issues |
 | **mismatch** | 393 | 1.4% | Missing/extra text, changed number/dice/level, changed negation, or raw markup leak |
 | **missing** | 0 | 0.0% | No matched file on disk |
 | **unlocated** | 0 | 0.0% | Archive source block could not be located cleanly for automated diff |
@@ -16,8 +16,8 @@ Deterministic single-core comparison of every in-scope item in `docs/wikidot-inv
 
 - **Validated without rule-altering defects (`exact` + `equivalent` + `minor-drift`):** **27628** of **28021** (98.6%).
 - **Original Wikidot self-conflicts (`exactOnPage` set):** **393** `mismatch` and **231** `minor-drift` entries already match another Wikidot archive page `exact`/`equivalent`. Those entries reflect conflicting text between two pages on the original Wikidot site.
-- **True repo/converter drift (excluding original-wiki self-conflicts):** **0** `mismatch` (0.0%) and **158** `minor-drift` (0.6%).
-- **Coverage boundary:** `docs/wikidot-inventory.json` maps **16236** of **17625** Wikidot-sourced live Markdown files (**17969** total live files in `src/content/`, including **344** non-Wikidot files: `*/tags/*.md`, `*/pf1e/classes/*.md`, and the 4 site editorial articles). The remaining **1389** unreferenced Wikidot-sourced live files remain outside this per-item proof file.
+- **True repo/converter drift (excluding original-wiki self-conflicts):** **0** `mismatch` (0.0%) and **155** `minor-drift` (0.6%).
+- **Coverage boundary:** `docs/wikidot-inventory.json` maps **16236** of **17626** Wikidot-sourced live Markdown files (**17970** total live files in `src/content/`, including **344** non-Wikidot files: `*/tags/*.md`, `*/pf1e/classes/*.md`, and the 4 site editorial articles). The remaining **1390** unreferenced Wikidot-sourced live files remain outside this per-item proof file.
 
 ## Mismatch Breakdown by Cause
 
@@ -38,7 +38,7 @@ A single mismatch entry can trigger more than one cause.
 | `page-root` | 38 | 215 | 0 | 1 | 0 | 0 | **254** |
 | `shared-section` | 9192 | 30 | 46 | 13 | 0 | 0 | **9281** |
 | `shared-window` | 2331 | 50 | 27 | 21 | 0 | 0 | **2429** |
-| `standalone` | 15002 | 215 | 313 | 357 | 0 | 0 | **15887** |
+| `standalone` | 15004 | 216 | 310 | 357 | 0 | 0 | **15887** |
 | `structured` | 0 | 163 | 3 | 1 | 0 | 0 | **167** |
 | `trait-container` | 0 | 3 | 0 | 0 | 0 | 0 | **3** |
 
@@ -47,11 +47,11 @@ A single mismatch entry can trigger more than one cause.
 | Group | Exact | Equivalent | Minor Drift | Mismatch | Missing | Unlocated | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `champions` | 2637 | 73 | 8 | 2 | 0 | 0 | **2720** |
-| `guile` | 2694 | 45 | 18 | 0 | 0 | 0 | **2757** |
+| `guile` | 2694 | 46 | 17 | 0 | 0 | 0 | **2757** |
 | `might` | 4002 | 33 | 27 | 15 | 0 | 0 | **4077** |
 | `multi` | 3208 | 5 | 9 | 10 | 0 | 0 | **3232** |
 | `pf1e` | 411 | 11 | 0 | 0 | 0 | 0 | **422** |
-| `power` | 13611 | 509 | 327 | 366 | 0 | 0 | **14813** |
+| `power` | 13613 | 509 | 325 | 366 | 0 | 0 | **14813** |
 
 ## Breakdown by Category
 
@@ -59,12 +59,12 @@ A single mismatch entry can trigger more than one cause.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `archetype` | 5361 | 283 | 31 | 3 | 0 | 0 | **5678** |
 | `bestiary` | 230 | 0 | 6 | 2 | 0 | 0 | **238** |
-| `class` | 4067 | 90 | 26 | 27 | 0 | 0 | **4210** |
+| `class` | 4067 | 91 | 25 | 27 | 0 | 0 | **4210** |
 | `class-options` | 571 | 1 | 1 | 0 | 0 | 0 | **573** |
 | `class-subpage` | 38 | 0 | 0 | 0 | 0 | 0 | **38** |
 | `example-build` | 16 | 2 | 0 | 0 | 0 | 0 | **18** |
 | `fcb` | 107 | 0 | 0 | 2 | 0 | 0 | **109** |
-| `feats` | 1999 | 3 | 131 | 129 | 0 | 0 | **2262** |
+| `feats` | 2000 | 3 | 130 | 129 | 0 | 0 | **2262** |
 | `guide` | 100 | 1 | 5 | 0 | 0 | 0 | **106** |
 | `items` | 1583 | 3 | 6 | 19 | 0 | 0 | **1611** |
 | `oaths` | 63 | 0 | 0 | 0 | 0 | 0 | **63** |
@@ -72,7 +72,7 @@ A single mismatch entry can trigger more than one cause.
 | `prestige-class` | 269 | 24 | 1 | 10 | 0 | 0 | **304** |
 | `races` | 504 | 1 | 1 | 0 | 0 | 0 | **506** |
 | `rules` | 3538 | 6 | 73 | 87 | 0 | 0 | **3704** |
-| `sphere` | 7292 | 60 | 96 | 113 | 0 | 0 | **7561** |
+| `sphere` | 7293 | 60 | 95 | 113 | 0 | 0 | **7561** |
 | `templates` | 98 | 0 | 0 | 0 | 0 | 0 | **98** |
 | `traditions` | 723 | 202 | 12 | 1 | 0 | 0 | **938** |
 

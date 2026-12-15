@@ -1320,7 +1320,7 @@ function pushFcbLineVariants(out, block, sliced, offset) {
 }
 
 function extractFcbClassKeys(item) {
-  if (!item || item.kind !== "fcb") return null;
+  if (item?.kind !== "fcb") return null;
   const cls = String(item.name ?? "").match(/^.+?\s*\(([^)]+)\)$/)?.[1];
   return cls ? new Set(titleKeys(cls)) : null;
 }

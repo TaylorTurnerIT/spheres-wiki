@@ -3,7 +3,6 @@ id: damnation
 label: Damnation
 priority: 30
 description: Feats tied to fiendish or planar patrons that scale in power with the number of Damnation feats possessed.
-system: champions
 ---
 
 Damnation feats are available to those with particular ties to fiendish forces. Characters can gain additional benefits if they have more Damnation feats, as specified in each feat's description.

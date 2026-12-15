@@ -1,7 +1,7 @@
 ---
 id: theurge
 label: Theurge
-priority: 0
+priority: 290
 description: A feat associated with blending multiple forms of magic.
 ---
 

@@ -28,6 +28,6 @@ Empathic and strong-willed, envoys are adept at conversation in most forms, and 
 
 **Role:** Envoys thrive the most in social situations. Using their ability to form bonds with others, they can use this to gain important information or to hinder those that wish to harm them. In the throes of battle, the envoy tears at the spirit of their enemies while keeping the spirits of their allies high, pushing them to continue fighting no matter what.
 
-**Class Skills:** The envoy’s class skills are Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). In addition, if this is the character’s first level, he chooses a trade tradition. His trade rank is adroit. If this is not the character’s first level, he instead choose one trade talent from the Vocation sphere as a bonus talent.
+**Class Skills:** The envoy’s class skills are Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). In addition, if this is the character’s first level, he chooses a trade tradition. His trade rank is adroit. If this is not the character’s first level, he instead chooses one trade talent from the Vocation sphere as a bonus talent.
 
 **Without Trade Traditions:** The envoy’s class skills are Artistry (Int), Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Intimidate (Cha), Knowledge (local) (Int), Knowledge (nobility) (Int), Lore (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), and Stealth (Dex).

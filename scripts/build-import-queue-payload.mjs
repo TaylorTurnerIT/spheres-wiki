@@ -143,7 +143,7 @@ function resolveBookTitle(bookSlug, repoDir, queueRef, bookTitleCache) {
   return title;
 }
 
-const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9._-]*$/i;
+const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9._-]*$/;
 
 function assertSafeSlug(slug) {
   if (

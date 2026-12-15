@@ -1,6 +1,6 @@
 # Wikidot Archive Master Inventory
 
-This document compares all **2,160** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**19,058** Markdown files total: **17,969** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
+This document compares all **2,160** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**19,059** Markdown files total: **17,970** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
 
 The full machine-readable inventory with all 2,160 pages and 28,265 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
 
@@ -68,10 +68,10 @@ The full machine-readable inventory with all 2,160 pages and 28,265 extracted it
 | `might` | 3,204 | Live Spheres / carrier content |
 | `neutral` | 2 | Live Spheres / carrier content |
 | `pf1e` | 69 | Live Spheres / carrier content |
-| `power` | 10,648 | Live Spheres / carrier content |
-| **Live subtotal** | **17,969** | Indexed & routed |
+| `power` | 10,649 | Live Spheres / carrier content |
+| **Live subtotal** | **17,970** | Indexed & routed |
 | **Staged sibling systems (9 archives)** | **1,089** | Staged only — parked under `#170` (SPEC V92/V94) |
-| **Total `src/content/` Markdown files** | **19,058** | Verified by `scripts/validate.mjs` |
+| **Total `src/content/` Markdown files** | **19,059** | Verified by `scripts/validate.mjs` |
 
 ## Sample Character Builds (22 of 22 Ported)
 
@@ -118,7 +118,7 @@ These source paragraphs are candidate gaps: fewer than 30% of their four-word ru
 
 | Kind | Paragraphs |
 |---|---:|
-| rules | 29 |
+| rules | 22 |
 | favored-class | 2 |
 | archetype-summary | 257 |
 | role-flavor | 0 |
@@ -127,13 +127,11 @@ These source paragraphs are candidate gaps: fewer than 30% of their four-word ru
 
 | Page with missing rules paragraphs | Category | Paragraphs |
 |---|---|---:|
-| `old-wraith` | class | 4 |
-| `champion-feats` | feats | 2 |
 | `mountebank` | class | 2 |
-| `old-metamagic-feats` | feats | 2 |
 | `artifice` | sphere | 1 |
 | `ascendant-vanguard` | prestige-class | 1 |
 | `card-and-deck-feats` | feats | 1 |
+| `champion-feats` | feats | 1 |
 | `crimson-dancer` | class | 1 |
 | `dragoon-class` | class | 1 |
 | `dual-sphere-feats` | feats | 1 |
@@ -144,7 +142,7 @@ These source paragraphs are candidate gaps: fewer than 30% of their four-word ru
 | `old-elementalist` | class | 1 |
 | `old-hedgewitch` | class | 1 |
 | `old-incanter` | class | 1 |
-| `old-item-creation-feats` | feats | 1 |
+| `old-metamagic-feats` | feats | 1 |
 | `old-sphere-focused-feats` | feats | 1 |
 | `old-technomancy` | sphere | 1 |
 | `sphere-focused-feats` | feats | 1 |

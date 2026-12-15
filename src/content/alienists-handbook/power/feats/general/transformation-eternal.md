@@ -10,4 +10,4 @@ summary: "Remain permanently in a Transformation form that cannot be suppressed 
 
 **Special:** This counts as Transformation for the purpose of meeting prerequisites. Abilities that modify the Transformation feat (such as Improved Transformation) may also affect this feat. Whenever you would receive Transformation as a bonus feat, you may instead select Eternal Transformation.
 
-**Note:** This doesn't make you immune to other (overriding) polymorphs, it is meant to prevent dispel magic/antimagic/true form/etc from forcing your back to your original form. See the Transformation and Improved Transformation feats for how you can  stack a Blank Form effect on top.
+**Note:** This doesn't make you immune to other (overriding) polymorphs. It is meant to prevent dispel magic/antimagic/true form/etc from forcing you back to your original form. See the Transformation and Improved Transformation feats for how you can stack a Blank Form effect on top.
