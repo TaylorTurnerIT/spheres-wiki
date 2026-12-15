@@ -747,21 +747,40 @@ describe("unified tooltip contract", () => {
 });
 
 describe("collapsible EntryCard accessibility contract", () => {
-  it("keeps interactive links out of <HeaderTag> when collapsible", () => {
+  it("uses a stretched disclosure button so tag links and detail links stay real clickable <a> elements without nested interactive controls", () => {
     const entryCard = readSrc("src/components/EntryCard.astro");
+    const css = readSrc("src/styles/global.css");
+
     expect(entryCard).toContain(
       "const showTitleLink = Boolean(href) && !collapsible;",
     );
     expect(entryCard).toContain(
       "const showInlineAnchor = Boolean(anchorCopyId) && !collapsible;",
     );
-    expect(entryCard).toContain("asSpan={collapsible}");
-    expect(entryCard).toContain("<EntryCardShell");
-    const headerMatch = entryCard.match(
-      /<HeaderTag[^>]*>([\s\S]*?)<\/HeaderTag>/,
+    expect(entryCard).not.toContain("asSpan={collapsible}");
+    expect(entryCard).not.toContain("<EntryCardShell");
+    expect(entryCard).not.toContain('collapsible ? "details"');
+    expect(entryCard).not.toContain('collapsible ? "summary"');
+    expect(entryCard).toContain('class="entry-card-toggle"');
+    expect(entryCard).toContain(
+      'aria-expanded={defaultOpen ? "true" : "false"}',
     );
-    expect(headerMatch?.[1]).toBeTruthy();
-    expect(headerMatch?.[1]).not.toContain("entry-header-detail-link");
+    expect(entryCard).toContain("aria-controls={bodyId}");
+    expect(entryCard).toContain('("until-found" as const)');
+
+    const toggleMatch = entryCard.match(
+      /<button[^>]*class="entry-card-toggle"[^>]*>([\s\S]*?)<\/button>/,
+    );
+    expect(toggleMatch?.[1]).toBeTruthy();
+    expect(toggleMatch?.[1]).not.toContain("<a ");
+    expect(toggleMatch?.[1]).not.toContain("<TagBadge");
+    expect(toggleMatch?.[1]).not.toContain("entry-header-detail-link");
+
+    expect(css).toContain(
+      ".entry-card--collapsible .talent-header-bottom .talent-tag",
+    );
+    expect(css).toContain(".entry-card-toggle::after");
+    expect(css).toContain("@supports (content-visibility: hidden)");
   });
 });
 
