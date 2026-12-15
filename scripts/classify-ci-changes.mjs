@@ -86,6 +86,7 @@ const ASTRO_CACHE_INPUTS = [
   "HEAD:src/lib/remarkEntryLinks.ts",
   "HEAD:src/lib/remarkStripTocFlags.ts",
   "HEAD:src/lib/remarkArticleHeadings.ts",
+  "HEAD:src/lib/rehypeSanitizeContent.ts",
   "HEAD:src/lib/rehypeScopeSubentryHeadingIds.ts",
   "HEAD:src/lib/rehypeTableScroll.ts",
 ];

@@ -5,9 +5,11 @@ import { fileURLToPath } from "node:url";
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import rehypeRaw from "rehype-raw";
 import { parse as parseYaml } from "yaml";
 import { wikiConfigIntegration } from "./src/core/astro/wikiConfigIntegration.ts";
 import { CANONICAL_ARTICLE_ROUTES } from "./src/lib/articleRoutes.ts";
+import rehypeSanitizeContent from "./src/lib/rehypeSanitizeContent.ts";
 import rehypeScopeSubentryHeadingIds from "./src/lib/rehypeScopeSubentryHeadingIds.ts";
 import rehypeTableScroll from "./src/lib/rehypeTableScroll.ts";
 import remarkArticleHeadings from "./src/lib/remarkArticleHeadings.ts";
@@ -66,7 +68,12 @@ export default defineConfig({
         remarkStripTocFlags,
         remarkArticleHeadings,
       ],
-      rehypePlugins: [rehypeScopeSubentryHeadingIds, rehypeTableScroll],
+      rehypePlugins: [
+        rehypeRaw,
+        rehypeSanitizeContent,
+        rehypeScopeSubentryHeadingIds,
+        rehypeTableScroll,
+      ],
     }),
   },
   integrations: [

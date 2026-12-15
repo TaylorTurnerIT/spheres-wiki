@@ -237,4 +237,20 @@ describe("CI build contract", () => {
       expect(astroCache.with["restore-keys"]).toBeUndefined();
     }
   });
+
+  it("gates the checks job on bun audit --audit-level=high without continue-on-error", () => {
+    const steps = workflow.jobs.checks.steps as Array<Record<string, any>>;
+    const installIndex = steps.findIndex(
+      (step) => step.run === "bun install --frozen-lockfile",
+    );
+    const auditIndex = steps.findIndex(
+      (step) =>
+        typeof step.run === "string" &&
+        step.run.includes("bun audit --audit-level=high"),
+    );
+
+    expect(installIndex).toBeGreaterThanOrEqual(0);
+    expect(auditIndex).toBeGreaterThan(installIndex);
+    expect(steps[auditIndex]["continue-on-error"]).toBeUndefined();
+  });
 });

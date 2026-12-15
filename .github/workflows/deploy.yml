@@ -78,6 +78,8 @@ jobs:
           name: vitest-results
           path: test-results/
       - run: bun run check:static
+      - name: Dependency security audit
+        run: bun audit --audit-level=high
 
   content:
     name: Content Validation
