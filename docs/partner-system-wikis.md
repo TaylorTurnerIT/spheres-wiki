@@ -1,0 +1,140 @@
+# Partner System Wikis — Post-v1.0.0 Architecture Plan
+
+> **Status:** Planned (post-v1.0.0, after January release). Do not implement before v1.0.0 ships.
+
+## Goal
+
+Run focused mini-wikis for partner publishers and sibling Pathfinder 1e subsystems on `*.spheres.wiki` subdomains (for example, `kineticist.spheres.wiki` and `arcforge.spheres.wiki`). Each partner wiki gets its own themed home page, scoped Pagefind search, and contributor permissions, while importing one shared package so shared layouts, components, styles, and validators stay consistent across every site.
+
+---
+
+## Core Design Principles
+
+1. **One importable core package, separate content repositories.**
+   Shared UI, styling, markdown processing, and build checks live in a single versioned package (working name: `@spheres-wiki/core`). Each partner wiki lives in its own repository containing only its site configuration, content, art assets, and site-specific tools. Outside authors and maintainers receive write or PR access only to their own repository.
+
+2. **Clear content ownership with no duplicate canonical entries.**
+   - **Spheres mechanics stay on `spheres.wiki`.** Third-party Spheres talents, spheres, feats, and sphere archetypes (including Arcforge's Spheres support) remain canonical on `spheres.wiki`.
+   - **Non-Spheres PF1e rules and standalone systems live on partner subdomains.** Partner wikis host their own base systems, classes, subsystems, and setting rules, and link back to `spheres.wiki` for Spheres crossovers.
+
+3. **Strict separation of OGL mechanics and protected artwork.**
+   - Rules text published as Open Game Content is covered by the OGL, provided `_book.yaml` `oglNotice` / Section 15 attribution is complete.
+   - Official artwork, logos, and trade dress are Product Identity (and Paizo artwork is subject to separate Community Use Policy terms). Every partner wiki ships with a clean non-Product-Identity default hero (similar to the sculpted mask on `spheres.wiki`) and swaps in official art only after written author or publisher approval.
+
+4. **Clear network attribution.**
+   Partner wikis for non-Drop Dead Studios systems display a visible header or footer label (for example, *"Hosted on the Spheres Wiki network — independent PF1e reference"*) so readers and publishers do not confuse system ownership with Drop Dead Studios.
+
+---
+
+## Modular Package Architecture (`@spheres-wiki/core`)
+
+No shared UI or build logic should be copy-pasted across partner repositories.
+
+| Layer | Lives in `@spheres-wiki/core` | Lives in each partner wiki repo |
+| --- | --- | --- |
+| **Layouts & chrome** | `Base.astro`, `WikiPage.astro`, `ArticlePage.astro`, `SiteHeader.astro`, `SiteFooter.astro`, `Sidebar.astro`, `Breadcrumb.astro`, `PagefindMetadata.astro` | `site.config.ts` (title, origin, network badge, nav links, footer metadata) |
+| **UI primitives** | `EntryCard.astro`, `EntryDetailPage.astro`, `BrowseTable.astro`, `BrowseControls.astro`, `TabbedContent.astro`, `SectionHeading.astro`, `CollapsibleSectionHeading.astro`, `HomeHeroArt.astro`, `HomeIndexBox.astro`, `RefCard.astro`, `TagBadge.astro`, `SourceBookCallout.astro`, `ErrataNotice.astro`, `StoreBar.astro`, `ClassProgressionTable.astro`, `ArchetypeSwapper.astro`, `ThemeSwitcher.astro`, `ThemePresetPicker.astro`, `ThemeBuilder.astro` | Partner-specific pages and interactive tools (for example, Casting Traditions builder on `spheres.wiki`, Kineticist builder on `kineticist.spheres.wiki`) |
+| **Styling & fonts** | `global.css` (`--clr-ns` theming tokens), `fonts.css`, `home-directory.css` | Per-site palette overrides, custom accents, and hero art |
+| **Content engine** | `entryNormalization.ts`, `entryIdentity.ts`, `renderBody.ts`, `remarkEntryLinks.ts`, `tocEngine.ts`, `collapseClient.ts`, `sidebarSemantics.ts`, `browseRow.ts`, `levelLabel.ts`, `ogl.ts`, `contentPreferences.ts` | `src/content/` book folders (`_book.yaml` + markdown entries), `src/assets/` covers and icons, optional subsystem-specific Zod schema extensions |
+| **Quality gates** | Shared validators and checks (`validate.mjs`, `check-idioms.mjs`, `check-links.mjs`, `check-toc.mjs`, `check-performance.mjs`) plus a reusable GitHub Actions workflow | Repo-local workflow calling the shared CI workflow |
+
+### Keeping sites in sync
+
+- Publish `@spheres-wiki/core` as a versioned package (npm or GitHub Packages) consumed by `spheres.wiki` and every partner repository.
+- Use Renovate or Dependabot across partner repositories so core bug fixes, accessibility improvements, and styling updates roll out via automated dependency PRs without manual edits in each repo.
+- Parameterize `SITE_ORIGIN`, `SITE_TITLE`, `SYSTEMS` (generalized to a site's subsystem registry), and navigation so core components never hardcode `spheres.wiki` or Drop Dead Studios strings.
+
+---
+
+## Cross-Wiki Integration
+
+### Cross-wiki markdown links
+
+Partner wikis need reliable links back to core Spheres pages without duplicating Spheres content:
+
+1. `spheres.wiki` generates a static `link-index.json` manifest at build time mapping `system/type/id` to canonical paths.
+2. `remarkEntryLinks` accepts optional external site manifests alongside local entries.
+3. Local entries resolve to relative URLs. External references resolve to `https://spheres.wiki/...` and fail CI if a referenced target does not exist.
+
+### Shared user preferences across `*.spheres.wiki`
+
+`localStorage` is isolated per origin, so preferences do not carry from `spheres.wiki` to `kineticist.spheres.wiki`. Because all subdomains share the `.spheres.wiki` root domain, universal display preferences can share state via a minimal first-party cookie:
+
+- **Shared first-party cookie (`Domain=.spheres.wiki; Path=/; SameSite=Lax; Secure`):** Store only universal UI settings such as light/dark theme mode, `contentScale`, and card view density. Each partner wiki still defines its own brand accent palette while dark mode follows the reader automatically across subdomains. Keep the payload small and client-side only.
+- **Per-subdomain `localStorage`:** Store wiki-specific settings that do not generalize across sites (such as `hiddenPublishers` and `powerEdition`).
+- **Privacy documentation:** Document this single functional cookie on `/privacy/` and keep a clear reset control in `/preferences/`. No tracking, analytics, or external requests.
+
+### Network navigation, search, and scaffolding
+
+- **Network Switcher in `SiteHeader`:** Place a compact dropdown next to the site title listing active sites in the network (`Spheres`, `Kineticist`, `Arcforge`, and future additions) with each site's accent dot. Drive the list from a single registry in `@spheres-wiki/core` so launching a new partner wiki updates every site automatically on the next package bump.
+- **Zero-result cross-wiki search handoff:** Keep each subdomain's Pagefind index small and focused, and render a fallback link when a query returns few or zero matches (for example, *"Not found here? Search Spheres Wiki for `<query>` →"*). This prevents dead ends across systems without adding cross-origin runtime fetches.
+- **Publisher storefront showcase:** Reuse `StoreBar.astro` and `_book.yaml` storefront metadata (`coverImage`, `price`, `buyUrl`) prominently on each partner home page so partner books link directly to DriveThruRPG or the publisher's store. Showing an author a working preview of their themed site with direct purchase links supports official art and errata agreements.
+- **Partner starter template (`partner-wiki-template`):** Maintain a GitHub template repository pre-wired with `@spheres-wiki/core`, a sample `site.config.ts`, example `_book.yaml`, and the reusable GitHub Actions workflow so launching partner #3 or #4 takes minutes.
+- **Automated OGL compliance in core:** Move `src/lib/ogl.ts` and its Section 15 checks into `@spheres-wiki/core` so every partner repository enforces `oglNotice` attribution in CI when outside contributors open PRs for new books.
+- **Shared builder helpers:** Standardize URL-persisted build state, plain-text/Markdown copy output, and print-friendly summaries in `@spheres-wiki/core` so the Casting Traditions builder, the planned Kineticist builder, and future subsystem builders share one export UX.
+
+### Hosting and deployment
+
+- **Cloudflare Pages (preferred):** Connect each partner repository to its own Cloudflare Pages project with a custom subdomain (`<partner>.spheres.wiki`). Authors get automatic per-PR preview URLs, generous static bandwidth, and easy redirect rules.
+- **GitHub Pages (viable alternative):** Works with the same one-repository-per-subdomain layout (GitHub Pages allows one custom domain per repository).
+
+---
+
+## Candidate Content Currently in `src/content/`
+
+The repository already holds standalone archive directories outside `SYSTEMS` (currently filtered out of `src/pages/[system]/articles/[article].astro`), plus Spheres-linked third-party settings:
+
+| Content group | Current directory | Current entries | Notes |
+| --- | --- | ---: | --- |
+| **Other Options (Kineticist + misc)** | `other-options-archive/other-options/` | 81 | Contains core Kineticist elements, blasts, defenses, infusions, utility wild talents across 12 elements, Legendary Kineticist, and 18+ kineticist archetypes/articles |
+| **Mythic Rules** | `mythic-rules-archive/mythic/` | 394 | Standalone mythic rules archive |
+| **Strange Magic** | `strange-magic-archive/strange-magic/` | 132 | Interjection Games subsystems |
+| **Cthulhu Mythos** | `sandy-petersens-cthulhu-mythos/cthulhu-mythos/` | 124 | Petersen Games supplement |
+| **Creature Templates** | `creature-templates-compendium/creature-templates/` | 103 | Standalone template reference |
+| **Pact Magic** | `grimoire-of-lost-souls/pact-magic/` | 99 | Radiance House pact magic |
+| **Gonzo** | `gonzo-archive/gonzo/` | 71 | Little Red Goblin Games archive |
+| **Akashic Mysteries** | `akashic-mysteries-archive/akashic/` | 45 | Akashic subsystem archive |
+| **Heroes of the Jade Oath** | `heroes-of-the-jade-oath/jade-oath/` | 40 | Rite Publishing archive |
+| **Arcforge (hybrid)** | `arcforge-*` (5 books) | 695 (Spheres) | Spheres talents stay on `spheres.wiki`; PF1e / non-Spheres Arcforge rules can live on `arcforge.spheres.wiki` |
+
+---
+
+## Pilot Plan: `kineticist.spheres.wiki`
+
+### Why Kineticist first
+
+- **Strong user need:** Third-party Pathfinder 1e Kineticist supplements are widely scattered and currently served through rough interfaces such as Library of Metzofitz or buried under "Other" pages.
+- **Existing content head start:** Much of the baseline Kineticist material already sits in `src/content/other-options-archive/other-options/articles/` (`elements.md`, `simple-blasts.md`, `composite-blasts.md`, `elemental-defenses.md`, `infusion-wild-talents.md`, 12 per-element utility talent files, `legendary-kineticist.md`, and 18+ kineticist archetypes). Milestone 1 is primarily structured repurposing rather than greenfield transcription.
+- **High structural reuse:**
+  - Elements map to the Sphere model (accent color, icon, base blast, defense talent, grouped wild talents).
+  - Form infusions, substance infusions, and utility wild talents map to tagged talent entries with burn cost, level, and prerequisites.
+  - Composite blasts map to cross-element relationships.
+  - Kineticist archetypes map to the existing `ClassProgressionTable` and `ArchetypeSwapper` UI.
+  - A streamlined Kineticist builder follows the same static JSON + URL-persisted client architecture as the Casting Traditions builder.
+
+### Phased milestones
+
+1. **Milestone 0 — Pre-v1.0.0 guardrail (now through January)**
+   - Do not extract packages or add subdomain infrastructure before v1.0.0 ships.
+   - Avoid adding new hardcoded `https://spheres.wiki` URLs or Drop Dead Studios strings inside reusable components under `src/components/` and `src/layouts/`.
+
+2. **Milestone 1 — Core package extraction + Kineticist MVP**
+   - Extract `@spheres-wiki/core` from `spheres-wiki` and migrate `spheres.wiki` to consume it with zero visual or functional regressions.
+   - Stand up the `kineticist-wiki` repository on `kineticist.spheres.wiki`.
+   - Repurpose the existing Kineticist articles from `other-options-archive` into structured element, wild talent, infusion, blast, and archetype entries with fast browse filtering (element, talent type, level, burn, publisher) and Pagefind search.
+
+3. **Milestone 2 — Streamlined Kineticist Builder**
+   - Add a static client-side Kineticist builder on `kineticist.spheres.wiki`: pick primary and expanded elements, compute legal composite blasts, filter valid form/substance infusions and utility wild talents by level and prerequisites, track burn and internal buffer, and persist builds in URL query params.
+
+4. **Milestone 3 — 3PP Expansion & Next Partner Wikis**
+   - Reach out to third-party Kineticist authors and publishers for official art agreements and optional repo contributor access.
+   - Expand coverage across major 3PP Kineticist supplements (*Kineticists of Porphyra*, *Legendary Kineticists*, *Expanded Kineticist*, etc.).
+   - Reuse the proven `@spheres-wiki/core` template to roll out subsequent partner wikis (`arcforge.spheres.wiki`, `strange-magic.spheres.wiki`, `pact-magic.spheres.wiki`, `akashic.spheres.wiki`, and others) one by one.
+
+---
+
+## Open Decisions (Defer Until Milestone 1)
+
+- **Package distribution:** Choose between public npm (`@spheres-wiki/core`), GitHub Packages, or version-tagged git dependencies for consuming `@spheres-wiki/core` in partner repos.
+- **Root hosting timing:** Decide whether `spheres.wiki` migrates to Cloudflare Pages alongside `kineticist.spheres.wiki` or remains on GitHub Pages while partner wikis deploy to Cloudflare Pages.
+- **Archive handoff:** Decide how retired archive folders in `src/content/other-options-archive/` are removed or linked out once their content goes live on a partner subdomain.
