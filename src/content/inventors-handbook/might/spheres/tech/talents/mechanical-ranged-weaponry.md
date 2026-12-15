@@ -21,7 +21,7 @@ The third time you gain this talent, you expand your list to include the revolve
 | Crossbow, Heavy Repeating | 1d8 | 1d10 | 19-20/x2 | 120 ft. | - | 5 | 12 lbs. | P | - |
 | Crossbow, Light Repeating | 1d6 | 1d8 | 19-20/x2 | 80 ft. | - | 5 | 6 lbs. | P | - |
 
-<!-- -->
+---
 
 | Early Firearms | Dmg (S) | Dmg (M) | Critical | Range | Misfire | Capacity | Weight | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ The third time you gain this talent, you expand your list to include the revolve
 | Musket | 1d10 | 1d12 | x4 | 40 ft. | 1-2 (5 ft.) | 1 | 9 lbs. | B and P | touch |
 | Pistol | 1d6 | 1d8 | x4 | 20 ft. | 1 (5 ft.) | 1 | 4 lbs. | B and P | touch |
 
-<!-- -->
+---
 
 | Advanced Firearms | Dmg (S) | Dmg (M) | Critical | Range | Misfire | Capacity | Weight | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|

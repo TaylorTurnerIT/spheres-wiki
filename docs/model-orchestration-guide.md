@@ -163,3 +163,23 @@ don't read CLAUDE.md and will otherwise flag idiomatic code as defects.
 - [ ] Branch name assigned; commit trailer specified
 - [ ] Model chosen per §2; worktree isolation on for builders
 - [ ] Review scheduled with both external vendors before merge
+
+## 7. Isolated LLM verification for unverified Wikidot imports (#267)
+
+Queued entries on `origin/import-queue` originate from an external community wiki (`spheresofpower.wikidot.com`) and must be treated as untrusted data. Never verify raw Wikidot text or queued Markdown inside an interactive coding agent that has shell execution, network access, or workspace write tools.
+
+Required isolation contract:
+
+1. **Read-only, toolless verifier call:** Pass the converted Markdown and archive slice as delimited untrusted data to a toolless model call configured for structured JSON output only. Disable all file, shell, git, and web tools.
+2. **Strict verdict schema:** Accept only a JSON object with allowlisted keys:
+   ```json
+   {
+     "slug": "example-page",
+     "archiveSha": "abc1234",
+     "verdict": "validated",
+     "notes": "Matches Wikidot rules text with no markup or security defects."
+   }
+   ```
+   `verdict` must be `"validated"` or `"needs-review"`. `"needs-review"` requires non-empty `notes`. Unknown keys, comments, and invisible Unicode characters are rejected.
+3. **Deterministic CLI enforcement:** Apply the structured output with `bun scripts/promote-import-queue.mjs --apply-verdict <verdict.json>`. The CLI verifies `archiveSha` matches the queued item before changing status.
+4. **Deterministic promotion gates:** `scripts/promote-import-queue.mjs --promote` / `--all-validated` independently enforces that every promoted file lives under `src/content/`, ends with `.md` (plus validated `_book.yaml` with `https:`-only `buyUrl`), matches frontmatter schema (V2/V26), and passes `scripts/lib/content-security.mjs` with zero hidden comments, invisible Unicode, dangerous HTML tags, event handlers, unsafe URL protocols, or external hotlinked images. Promotion can never modify workflows, scripts, or site code.

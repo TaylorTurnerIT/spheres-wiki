@@ -225,6 +225,7 @@ When extracting the next shared primitive: migrate **all** call sites in the sam
 - shared script helpers live in `scripts/lib/` (`content-files.mjs` `getMarkdownFilesRecursively`, `render.mjs`, `wikidot-markup.mjs`) — reuse before writing a new file walker or renderer
 - Fallow entrypoints are the `entry` array in `.fallowrc.json`; register any standalone script you touch there. Keep ETL helpers small to avoid complexity findings, and see the `--gate all` warning under "Fallow local gate" before editing the legacy parsers.
 - See `scripts/PARSE-WIKI.md` for parsing workflow.
+- See `docs/model-orchestration-guide.md` §7 for the isolated, toolless LLM verification contract when reviewing `origin/import-queue` entries (`--apply-verdict <json-file>` in `scripts/promote-import-queue.mjs`).
 - See `docs/lessons-learned.md` for operational lessons from performance, Biome, Fallow fixes.
 
 ## Might sphere migration (Wikidot → Markdown)

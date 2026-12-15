@@ -10,6 +10,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { stringify as stringifyYaml } from "yaml";
 import {
+  CONTENT_SECURITY_RULES,
+  stripHiddenPromptContent,
+} from "../../lib/content-security.mjs";
+import {
   analyzeTokenDiff,
   tokenizeRules,
 } from "../../lib/entry-validation-diff.mjs";
@@ -58,7 +62,7 @@ const BODY_ARTIFACT_RULES = [
     name: "Glued GFM table",
     re: /^\*\*[^\n]+\*\*\r?\n\|[^\n]+\|\r?\n\|[\s:|-]+\|/m,
   },
-  { name: "Raw iframe/script/style", re: /<(?:iframe|script|style)\b/i },
+  ...CONTENT_SECURITY_RULES,
   { name: "Body Source line", re: /^\s*(?:\*{1,2})?Source:\s+\S/im },
 ];
 
@@ -79,7 +83,9 @@ function stripDiffCitations(text) {
 }
 
 function stripSourceBoilerplateForDiff(rawSource) {
-  const normalized = normalizeQuotes(String(rawSource ?? ""))
+  const normalized = stripHiddenPromptContent(
+    normalizeQuotes(String(rawSource ?? "")),
+  )
     .replace(/\r\n?/g, "\n")
     .replace(/^(?:(?:title|parent|tags):[^\n]*\n)+/i, "")
     .replace(/\[\[module\b[^\]]*\]\][\s\S]*?\[\[\/module\]\]\n?/gi, "")

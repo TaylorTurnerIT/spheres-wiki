@@ -8,6 +8,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  escapeHtmlText,
+  sanitizeWikidotRawHtml,
+  stripDangerousHtmlBlocks,
+  stripHiddenPromptContent,
+} from "../../lib/content-security.mjs";
 import { isKnownCitationToken, listSubdirectories } from "./lexicon.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -86,7 +92,7 @@ export function stripWikidotColor(text) {
  * Parse leading archive metadata (`title:`, `parent:`, `tags:`, etc.).
  */
 export function parseArchiveHeader(rawText) {
-  const lines = String(rawText ?? "")
+  const lines = stripHiddenPromptContent(rawText)
     .replace(/\r\n?/g, "\n")
     .split("\n");
   const meta = {};
@@ -359,7 +365,9 @@ function stripPromoDivsFromLine(line, divStack) {
 }
 
 function stripDivsAndBoilerplate(rawText) {
-  const text = normalizeQuotes(rawText)
+  const text = stripDangerousHtmlBlocks(
+    stripHiddenPromptContent(normalizeQuotes(rawText)),
+  )
     .replace(/\r\n?/g, "\n")
     .replace(/[\u00a0\u202f\u2060]/g, " ")
     .replace(/<INCLUDED-PAGE\b[^>]*>/gi, "")
@@ -546,11 +554,16 @@ function applyEmphasisRules(masked) {
 /** Convert inline Wikidot syntax into clean Markdown with URL protection. */
 export function cleanInlineMarkdown(rawLine, options = {}) {
   const linkResolver = options.linkResolver ?? null;
-  let line = normalizeQuotes(stripWikidotColor(rawLine))
+  let line = stripHiddenPromptContent(
+    normalizeQuotes(stripWikidotColor(rawLine)),
+  )
     .replace(/[\u00a0\u202f\u2060]/g, " ")
     .replace(/\[\[\/?(?:span|size|a|f<|f>|div_?)\b[^\]]*\]\]/gi, "")
-    .replace(/\[\[footnote\]\]([\s\S]*?)\[\[\/footnote\]\]/g, " ($1)");
+    .replace(/\[\[footnote\]\]([\s\S]*?)\[\[\/footnote\]\]/g, " ($1)")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<\/?(?:span|font|b|i|u|strong|em)\b[^>]*>/gi, "");
 
+  line = sanitizeWikidotRawHtml(line);
   line = stripCitationBrackets(line);
   line = convertSuperscripts(line);
 
@@ -569,8 +582,6 @@ export function cleanInlineMarkdown(rawLine, options = {}) {
   line = unmaskUrls(applyEmphasisRules(masked), urls);
 
   return line
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<\/?(?:span|font|b|i|u|strong|em)\b[^>]*>/gi, "")
     .replace(/\s*\*\*Source:\*\*\s*(?:\[[^\]]+\]\([^)]+\)|[^\n]+)$/i, "")
     .replace(/(\*\*[^*\n]+:\*\*)([A-Za-z])/g, "$1 $2")
     .replace(/[ \t]+_[ \t]*$/, "")
@@ -783,7 +794,9 @@ function flushTable(tableBuffer, out, options, state) {
 }
 
 function pushCodeLine(rawLine, out) {
-  const cleaned = stripWikidotColor(normalizeQuotes(rawLine));
+  const cleaned = sanitizeWikidotRawHtml(
+    stripHiddenPromptContent(stripWikidotColor(normalizeQuotes(rawLine))),
+  );
   if (/^(?:-{4,}|~{4,})[ \t]*$/.test(cleaned.trim())) {
     ensureBlankLine(out);
     out.push("---");
@@ -803,11 +816,14 @@ function pushCodeLine(rawLine, out) {
 function handleCollapsibleOrNote(trimmed, state, out) {
   if (/^\[\[collapsible\b/i.test(trimmed)) {
     const showMatch = trimmed.match(/show\s*=\s*"([^"]*)"/i);
-    const label = normalizeQuotes(showMatch?.[1] ?? "Details")
+    const rawLabel = stripHiddenPromptContent(
+      normalizeQuotes(showMatch?.[1] ?? "Details"),
+    )
       .replace(/^\+\s*/, "")
       .trim();
+    const label = escapeHtmlText(rawLabel || "Details");
     ensureBlankLine(out);
-    out.push("<details>", `<summary>${label || "Details"}</summary>`, "");
+    out.push("<details>", `<summary>${label}</summary>`, "");
     return true;
   }
   if (/^\[\[\/collapsible\]\]$/i.test(trimmed)) {

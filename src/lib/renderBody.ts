@@ -6,6 +6,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { EXCLUDE_SENTINEL, type RenderedHeading } from "./articleToc";
+import rehypeSanitizeContent from "./rehypeSanitizeContent";
 import rehypeTableScroll from "./rehypeTableScroll";
 import remarkEntryLinks from "./remarkEntryLinks";
 import remarkStripTocFlags from "./remarkStripTocFlags";
@@ -17,7 +18,7 @@ export interface FragmentHeading {
   depth: 2 | 3;
 }
 
-export type BodySegment =
+type BodySegment =
   | { type: "markdown"; text: string }
   | { type: "base-ability"; id: string };
 
@@ -199,7 +200,8 @@ const processor = (base: string, options: ProcessorOptions = {}) => {
     .use(remarkStripTocFlags)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeRaw);
+    .use(rehypeRaw)
+    .use(rehypeSanitizeContent);
 
   if (options.fragmentHeadings) {
     chain.use(
@@ -211,7 +213,7 @@ const processor = (base: string, options: ProcessorOptions = {}) => {
     chain.use(rehypeCollectHeadings(options.renderedHeadings));
   }
 
-  return chain.use(rehypeStringify, { allowDangerousHtml: true });
+  return chain.use(rehypeStringify);
 };
 
 export async function renderMarkdownFragment(

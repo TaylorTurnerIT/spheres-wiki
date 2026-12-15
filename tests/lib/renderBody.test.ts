@@ -384,3 +384,67 @@ describe("remarkStripBodySource", () => {
     expect(String(singleNewline)).toBe("<p>Body rules.</p>");
   });
 });
+
+describe("rehypeSanitizeContent (#268)", () => {
+  it("strips executable tags, event handlers, unsafe URLs, and external images", async () => {
+    const md = [
+      "Safe **rules** text.",
+      "<script>alert(1)</script>",
+      '<iframe src="https://evil.example"></iframe>',
+      "<style>body { display: none; }</style>",
+      '<div onclick="alert(1)" onmouseover="alert(2)">Hover</div>',
+      '<a href="javascript:alert(1)">Bad JS</a>',
+      "[Bad MD](javascript:alert(1))",
+      '<img src="https://tracker.example/pixel.png" onerror="alert(1)" />',
+      "![tracker](https://tracker.example/pixel.png)",
+      '<svg onload="alert(1)"><script>alert(2)</script><use href="https://evil.example/s.svg#x" /></svg>',
+    ].join("\n\n");
+
+    const html = await renderMarkdownFragment(md);
+    expect(html).toContain("<strong>rules</strong>");
+    expect(html).toContain("<div>Hover</div>");
+    expect(html).not.toContain("<script");
+    expect(html).not.toContain("alert(1)");
+    expect(html).not.toContain("<iframe");
+    expect(html).not.toContain("<style");
+    expect(html).not.toContain("display: none");
+    expect(html).not.toContain("onclick");
+    expect(html).not.toContain("onmouseover");
+    expect(html).not.toContain("javascript:");
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("tracker.example");
+    expect(html).not.toContain("onload");
+    expect(html).not.toContain("evil.example");
+  });
+
+  it("preserves safe rules formatting, heading IDs without clobber prefix, and built-in static SVG icons", async () => {
+    const md = [
+      "## Safe Section",
+      "",
+      '<details class="legal-accordion"><summary>License</summary><p class="table-footnote">Note<sup>1</sup> and H<sub>2</sub>O.</p></details>',
+      "",
+      '<table class="wiki-table"><thead><tr><th>Col</th></tr></thead><tbody><tr><td>Val</td></tr></tbody></table>',
+      "",
+      '<div class="community-resources-list"><a href="https://example.com" class="resource-card" target="_blank" rel="noopener noreferrer"><span class="resource-icon" aria-hidden="true"><svg class="si" width="15" height="15" aria-hidden="true"><use href="#si-discord" /></svg></span></a></div>',
+    ].join("\n");
+
+    const { html, headings } = await renderMarkdownWithHeadings(md);
+    expect(headings).toEqual([
+      { depth: 2, slug: "safe-section", text: "Safe Section" },
+    ]);
+    expect(html).toContain('<h2 id="safe-section">Safe Section</h2>');
+    expect(html).not.toContain("user-content-");
+    expect(html).toContain('<details class="legal-accordion">');
+    expect(html).toContain("<summary>License</summary>");
+    expect(html).toContain('<p class="table-footnote">Note<sup>1</sup>');
+    expect(html).toContain("<sub>2</sub>");
+    expect(html).toContain('<table class="wiki-table">');
+    expect(html).toContain('<div class="table-scroll">');
+    expect(html).toContain(
+      '<a href="https://example.com" class="resource-card" target="_blank" rel="noopener noreferrer">',
+    );
+    expect(html).toContain(
+      '<svg class="si" width="15" height="15" aria-hidden="true"><use href="#si-discord"></use></svg>',
+    );
+  });
+});
