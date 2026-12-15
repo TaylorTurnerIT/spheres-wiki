@@ -57,6 +57,16 @@ const SPHERE_NAMES = new Set([
 const TRADITION_TYPO_ALIASES = new Map([
   ["rigorous concentrating", "rigorous concentration"],
   ["delinquent enhancements", "delinquent enhancement"],
+  ["addictive magic", "addictive casting"],
+  ["skillful casting", "skilled casting"],
+  ["personal magic", "personal magics"],
+  ["fortified magic", "fortified casting"],
+  ["painful casting", "painful magic"],
+  ["variant wild magic", "wild magic variant"],
+  ["obvious enhancement", "obvious enhancements"],
+  ["focused casting", "focus casting"],
+  ["prepared casting", "prepared caster"],
+  ["magic signs", "magical signs"],
 ]);
 
 const WORD_TO_DIGIT = new Map([
@@ -272,7 +282,7 @@ function parseEntryItem(rawText) {
     name,
     count,
     sphere: state.sphere,
-    optionText: state.optionParts.join(" "),
+    optionText: state.optionParts.join(", "),
   };
 }
 

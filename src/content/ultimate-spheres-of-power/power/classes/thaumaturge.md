@@ -31,3 +31,5 @@ classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Casting, forbidden 
 ---
 
 The Thaumaturge is willing to go places most other casters wouldn't dare to tread. Their agreements give them access to ancient and forbidden knowledge, and they're capable of using it to great effect. Each Thaumaturge chooses their own pursuit, and they often specialize in a handful of potent powers.
+
+**Role:** A thaumaturge is a focused caster, often choosing at most one or two specialty spheres and using those specialties in ways no other caster could.

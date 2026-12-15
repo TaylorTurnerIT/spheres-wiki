@@ -98,7 +98,31 @@ function recordPathUsage(
   ids.add(String(itemId));
 }
 
+const ROOT_CONTAINER_KINDS = new Set([
+  "archetype",
+  "class",
+  "prestige-class",
+  "sphere",
+]);
+
+const SUBSECTION_CONTAINER_PATH_RE =
+  /\/(?:articles\/|archetypes\/[^/]+\.md$|classes\/[^/]+\.md$|spheres\/(?:[^/]+\.md$|[^/]+\/(?!talents\/|feats\/)[^/]+\.md$))/;
+
+function isContainerSubSectionItem(repoPath, page, item) {
+  if (!SUBSECTION_CONTAINER_PATH_RE.test(repoPath)) {
+    return false;
+  }
+  if (ROOT_CONTAINER_KINDS.has(item.kind)) return false;
+  const baseSlug = String(page.slug ?? "").replace(/^(?:old|polished)-/, "");
+  if (item.id === page.slug || item.id === baseSlug) return false;
+  const sec = String(item.section ?? "")
+    .trim()
+    .toLowerCase();
+  return !["root", "overview", "base sphere", "sphere overview"].includes(sec);
+}
+
 function recordItemAndSiblings(
+  page,
   item,
   perPageCounts,
   distinctItems,
@@ -109,6 +133,7 @@ function recordItemAndSiblings(
     ...(item.sibling_paths ?? []).map((sib) => sib.repo_path),
   ];
   for (const p of paths) {
+    if (p && isContainerSubSectionItem(p, page, item)) sharedFiles.add(p);
     recordPathUsage(p, item.id, perPageCounts, distinctItems, sharedFiles);
   }
 }
@@ -117,7 +142,13 @@ function recordPageUsage(page, distinctItems, sharedFiles, pageRepoPaths) {
   const perPageCounts = new Map();
   for (const item of page.items ?? []) {
     if (!SKIP_ITEM_STATUS.has(item.status)) {
-      recordItemAndSiblings(item, perPageCounts, distinctItems, sharedFiles);
+      recordItemAndSiblings(
+        page,
+        item,
+        perPageCounts,
+        distinctItems,
+        sharedFiles,
+      );
     }
   }
   for (const relPath of page.repo_paths ?? []) {
@@ -197,32 +228,54 @@ function createEntryReader(rootDir) {
   };
 }
 
-function conflictLookupKey(row) {
-  if (!row.repoPath) return null;
-  return `${row.repoPath}::${row.id}`;
+function fcbConflictKey(row) {
+  if (row.kind !== "fcb" || !row.repoPath) return null;
+  const fcbMatch = String(row.id ?? "").match(
+    /^([a-z0-9-]+)-fcb-([a-z0-9-]+)$/,
+  );
+  if (fcbMatch) {
+    return `${row.repoPath}::fcb:${[fcbMatch[1], fcbMatch[2]].sort().join(":")}`;
+  }
+  const pairMatch = String(row.id ?? "").match(/^([a-z0-9-]+)-([a-z0-9-]+)$/);
+  if (!pairMatch) return null;
+  return `${row.repoPath}::fcb:${[pairMatch[1], pairMatch[2]].sort().join(":")}`;
 }
 
-function buildExactPageIndex(results) {
+function conflictLookupKeys(row, sharedFiles) {
+  if (!row.repoPath) return [];
+  const keys = [`${row.repoPath}::${row.id}`];
+  const fcb = fcbConflictKey(row);
+  if (fcb) keys.push(fcb);
+  if (sharedFiles && !sharedFiles.has(row.repoPath)) {
+    keys.push(`${row.repoPath}::*`);
+  }
+  return keys;
+}
+
+function buildExactPageIndex(results, sharedFiles) {
   const exactPages = new Map();
   for (const row of results) {
     if (row.verdict !== "exact" && row.verdict !== "equivalent") continue;
-    const key = conflictLookupKey(row);
-    if (!key) continue;
-    const pages = exactPages.get(key) ?? [];
-    if (!pages.includes(row.page)) pages.push(row.page);
-    exactPages.set(key, pages);
+    for (const key of conflictLookupKeys(row, sharedFiles)) {
+      const pages = exactPages.get(key) ?? [];
+      if (!pages.includes(row.page)) pages.push(row.page);
+      exactPages.set(key, pages);
+    }
   }
   return exactPages;
 }
 
-function annotateSourceWikiConflicts(results) {
-  const exactPages = buildExactPageIndex(results);
+function annotateSourceWikiConflicts(results, sharedFiles) {
+  const exactPages = buildExactPageIndex(results, sharedFiles);
   for (const row of results) {
     if (row.verdict !== "mismatch" && row.verdict !== "minor-drift") continue;
-    const key = conflictLookupKey(row);
-    const other = key
-      ? exactPages.get(key)?.find((slug) => slug !== row.page)
-      : null;
+    const keys = conflictLookupKeys(row, sharedFiles);
+    const other =
+      keys
+        .flatMap((key) => exactPages.get(key) ?? [])
+        .find((slug) => slug !== row.page) ??
+      exactPages.get(keys[0])?.[0] ??
+      null;
     if (other) row.exactOnPage = other;
   }
 }
@@ -342,7 +395,7 @@ export function runValidation({
   }
 
   results.sort(compareRecords);
-  annotateSourceWikiConflicts(results);
+  annotateSourceWikiConflicts(results, sharedFiles);
   const coverage = countUnreferencedLiveFiles(referencedPaths, repoRoot);
   return {
     results,

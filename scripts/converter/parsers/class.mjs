@@ -8,7 +8,11 @@
  * via `resolveBookFromSource`, and emits FCB articles cleanly under V26 rules.
  */
 import { validateClassTable } from "../../lib/class-table-validation.mjs";
-import { prepareParserInput, resolveEditionField } from "../core/edition.mjs";
+import {
+  prepareParserInput,
+  resolveEditionField,
+  resolveUniqueExistingBook,
+} from "../core/edition.mjs";
 import {
   extractDtrpgIds,
   isKnownCitationToken,
@@ -1074,6 +1078,24 @@ function recordTraitOrQuarantine(
   });
 }
 
+function resolveExistingTraitBook(resolved, parsed, opts, ctx) {
+  if (
+    resolved.matchedBy !== "quarantine" ||
+    !/^Delegating citation\b/.test(resolved.warning ?? "")
+  ) {
+    return resolved;
+  }
+  const traitSlug = opts.slugFn ? opts.slugFn(parsed.slug) : parsed.slug;
+  const baseSubpath = `${ctx.systemDir}/class-traits/${ctx.classId}/${ctx.classId}-${traitSlug}.md`;
+  const scopedSubpath = opts.scopePrefix
+    ? `${ctx.systemDir}/class-traits/${ctx.classId}/${ctx.classId}-${opts.scopePrefix}-${traitSlug}.md`
+    : null;
+  const hit =
+    resolveUniqueExistingBook(ctx.contentDir, baseSubpath) ??
+    resolveUniqueExistingBook(ctx.contentDir, scopedSubpath);
+  return hit ? { slug: hit, matchedBy: "existing-book" } : resolved;
+}
+
 function buildTraitRecord(rawTitle, rawLines, featureId, opts, ctx) {
   const parsed = parseTraitHeading(rawTitle, ctx.lexicon);
   const rawName = opts.displayNameFn
@@ -1081,13 +1103,18 @@ function buildTraitRecord(rawTitle, rawLines, featureId, opts, ctx) {
     : parsed.name;
   const { sourceLine, dtrpgIds, requiresFromBody, cleanLines } =
     extractBodySourceInfo(rawLines);
-  const resolved = resolveItemBook({
-    citationKeys: [...parsed.citationKeys, ...(opts.extraCitations ?? [])],
-    sourceLine: sourceLine || opts.parentSourceLine || "",
-    dtrpgIds,
-    defaultBook: ctx.primaryBook,
-    lexicon: ctx.lexicon,
-  });
+  const resolved = resolveExistingTraitBook(
+    resolveItemBook({
+      citationKeys: [...parsed.citationKeys, ...(opts.extraCitations ?? [])],
+      sourceLine: sourceLine || opts.parentSourceLine || "",
+      dtrpgIds,
+      defaultBook: ctx.primaryBook,
+      lexicon: ctx.lexicon,
+    }),
+    parsed,
+    opts,
+    ctx,
+  );
   recordTraitOrQuarantine(
     resolved,
     parsed,
@@ -2045,6 +2072,7 @@ function parseClassSegment({
   edition,
   lexicon,
   linkResolver,
+  contentDir,
 }) {
   const cleanedText = stripPromoLinesCleanly(rawSegment);
   const { introLines, h1Sections } = splitTopSections(cleanedText);
@@ -2086,6 +2114,8 @@ function parseClassSegment({
   const ctx = {
     classId,
     primaryBook: defaultBook,
+    systemDir,
+    contentDir,
     lexicon,
     linkResolver,
     features: [],
@@ -2192,6 +2222,7 @@ export function parseClassPage(input = {}) {
       defaultBook,
       lexicon: activeLexicon,
       linkResolver: activeResolver,
+      contentDir: input.contentDir,
     });
   }
   return parseClassSegment({
@@ -2203,5 +2234,6 @@ export function parseClassPage(input = {}) {
     edition: input.classification?.edition ?? null,
     lexicon: activeLexicon,
     linkResolver: activeResolver,
+    contentDir: input.contentDir,
   });
 }

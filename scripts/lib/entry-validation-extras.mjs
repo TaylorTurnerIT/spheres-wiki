@@ -55,48 +55,94 @@ function normalizeCompactBulletNumbers(blockText, sliceText) {
   );
 }
 
+function hasSeparateLineFootnoteRef(lines, defIndices, num) {
+  const parenRe = new RegExp(`\\(\\s*${num}\\s*\\)`);
+  const supRe = new RegExp(`<sup>\\s*${num}\\s*<\\/sup>`, "i");
+  return lines.some(
+    (line, idx) =>
+      !defIndices.has(idx) && (parenRe.test(line) || supRe.test(line)),
+  );
+}
+
 /**
- * Strip footnote numbers `(1)` / `**1:**` on slice lines when that exact number
- * has an explicit footnote definition line and a paired footnote tag in source/slice.
+ * Strip footnote numbers `(1)` / `**1:**` on block/slice lines when that exact
+ * number has an explicit footnote definition line and a separate reference.
  */
-function collectValidFootnoteNumbers(lines, blockText, sliceText) {
-  const defs = new Set();
-  for (const line of lines) {
-    const num =
-      line.match(WIKIDOT_FOOTNOTE_DEF_RE)?.[1] ??
-      line.match(WIKIDOT_FOOTNOTE_DEF_RE)?.[2];
-    if (num) defs.add(num);
+function collectValidFootnoteNumbers(lines, blockText) {
+  const defs = new Map();
+  for (let idx = 0; idx < lines.length; idx++) {
+    const match = lines[idx].match(WIKIDOT_FOOTNOTE_DEF_RE);
+    const num = match?.[1] ?? match?.[2];
+    if (!num) continue;
+    if (!defs.has(num)) defs.set(num, new Set());
+    defs.get(num).add(idx);
   }
   if (defs.size === 0) return [];
   const hasWiki = WIKIDOT_HAS_FOOTNOTE_RE.test(blockText);
-  return [...defs].filter((num) => {
-    if (hasWiki) return true;
-    const paren = new RegExp(`\\(\\s*${num}\\s*\\)`).test(sliceText);
-    const sup = new RegExp(`<sup>\\s*${num}\\s*<\\/sup>`, "i").test(sliceText);
-    return paren || sup;
-  });
+  return [...defs.entries()]
+    .filter(
+      ([num, defIndices]) =>
+        hasWiki || hasSeparateLineFootnoteRef(lines, defIndices, num),
+    )
+    .map(([num]) => num);
 }
 
-function stripPairedFootnotes(blockText, sliceText) {
-  const lines = String(sliceText ?? "").split(/\r?\n/);
-  const validNums = collectValidFootnoteNumbers(lines, blockText, sliceText);
-  if (validNums.length === 0) return String(sliceText ?? "");
-  return lines
+function stripFootnotePrefixesFromText(
+  text,
+  validNums,
+  stripParenRefs = false,
+  blockText = "",
+) {
+  return String(text ?? "")
+    .split(/\r?\n/)
     .map((line) => {
       let out = line;
       for (const num of validNums) {
-        out = out
-          .replace(
+        if (WIKIDOT_FOOTNOTE_DEF_RE.test(out)) {
+          out = out.replace(
             new RegExp(
               `^(\\s*)(?:[*_]{0,2}${num}[:.)]?[*_]*|[*_]*\\(${num}\\)[*_]*)\\s*`,
             ),
             "$1",
-          )
-          .replace(new RegExp(`\\s*\\(${num}\\)`, "g"), "");
+          );
+        }
+        const literalParenInBlock = new RegExp(`\\(\\s*${num}\\s*\\)`).test(
+          blockText,
+        );
+        if (stripParenRefs && !literalParenInBlock) {
+          out = out.replace(new RegExp(`\\s*\\(${num}\\)`, "g"), "");
+        }
       }
       return out;
     })
     .join("\n");
+}
+
+function stripPairedFootnotes(blockText, sliceText) {
+  const sliceLines = String(sliceText ?? "").split(/\r?\n/);
+  const blockLines = String(blockText ?? "").split(/\r?\n/);
+  const validNums = [
+    ...new Set([
+      ...collectValidFootnoteNumbers(sliceLines, blockText),
+      ...collectValidFootnoteNumbers(blockLines, blockText),
+    ]),
+  ];
+  if (validNums.length === 0) {
+    return {
+      cleanBlock: String(blockText ?? ""),
+      cleanSlice: String(sliceText ?? ""),
+    };
+  }
+  const hasWiki = WIKIDOT_HAS_FOOTNOTE_RE.test(blockText);
+  return {
+    cleanBlock: stripFootnotePrefixesFromText(blockText, validNums, false),
+    cleanSlice: stripFootnotePrefixesFromText(
+      sliceText,
+      validNums,
+      hasWiki,
+      blockText,
+    ),
+  };
 }
 
 function buildExpandedHeaderRow(groupLine, subLine, sliceTableHeader) {
@@ -173,17 +219,128 @@ function expandColspanHeaders(blockText, sliceText, block, parsedSource) {
   return lines.join("\n");
 }
 
+function stripDuplicateAsteriskFootnote(blockText) {
+  const lines = String(blockText ?? "").split(/\r?\n/);
+  if (lines.length < 2) return blockText;
+  let lastNonBlank = lines.length - 1;
+  while (lastNonBlank > 0 && lines[lastNonBlank].trim() === "") lastNonBlank--;
+  const foot = lines[lastNonBlank].match(/^\s*\*:\s+(.+)$/)?.[1];
+  if (!foot) return blockText;
+  const earlier = lines.slice(0, lastNonBlank).join("\n").toLowerCase();
+  if (!earlier.includes(foot.trim().toLowerCase())) return blockText;
+  lines.splice(lastNonBlank, 1);
+  return lines.join("\n");
+}
+
+function tryRecoverTruncatedLine(line, nextLine, sliceFlat) {
+  const m = line.match(/([A-Za-z'’]+(?:\s+[A-Za-z'’]+){2,}\s+)([a-z]{2,})$/);
+  const nextHdr = nextLine.match(/^\s*(?:\*\*|__)([^*_\n]+)(?:\*\*|__)/)?.[1];
+  if (!m || !nextHdr) return null;
+  const escPrefix = m[1].trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escCut = m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escHdr = nextHdr.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const sliceMatch = sliceFlat.match(
+    new RegExp(
+      `(${escPrefix}\\s+${escCut}[a-z]*[^\\n]*?)\\n+\\s*(?:\\*\\*|__)${escHdr}`,
+      "i",
+    ),
+  );
+  return sliceMatch ? line.slice(0, m.index) + sliceMatch[1] : null;
+}
+
+function syncTruncatedArchiveLines(blockText, sliceText) {
+  const bLines = String(blockText ?? "").split(/\r?\n/);
+  const sliceFlat = String(sliceText ?? "").replace(/\r?\n+/g, "\n");
+  let changed = false;
+  for (let i = 0; i + 2 < bLines.length; i++) {
+    if (bLines[i + 1].trim() !== "") continue;
+    const recovered = tryRecoverTruncatedLine(
+      bLines[i],
+      bLines[i + 2],
+      sliceFlat,
+    );
+    if (!recovered) continue;
+    bLines[i] = recovered;
+    changed = true;
+  }
+  return changed ? bLines.join("\n") : blockText;
+}
+
+const WIKI_NOTE_LINE_RE = /^\s*(?:\*\*|__)?Wiki\s+Note:(?:\*\*|__)?[^\n]*$/gim;
+const CLASS_TABLE_CAPTION_RE =
+  /^\s*(?:\*\*|__)?Table:\s*[^\n]+(?:\*\*|__)?\s*$/gim;
+const CLASS_FEATURES_HEADING_RE =
+  /^\s*(?:\+{1,6}\*?|\*\*|__)\s*Class\s+Features(?:\*\*|__)?\s*$/gim;
+const CLASS_FEATURES_INTRO_RE =
+  /^\s*The following are class features of the [^\n]+(?:prestige )?class[:.]?\s*$/gim;
+const ARCHETYPE_BLURB_RE = /^The\s+[^\n]+\s+is\s+an?\s+[^\n]+\.$/;
+const MD_LINK_TEXT_RE = /\[([^[\]]+)\]\((?:[^()]|\([^()]*\))*\)/g;
+
+const CLASS_BOILERPLATE_RULES = [
+  [/\btable:/i, CLASS_TABLE_CAPTION_RE],
+  [/^\s*(?:\*\*|#{1,6}\s+)Class Features\b/im, CLASS_FEATURES_HEADING_RE],
+  [/\bfollowing are class features\b/i, CLASS_FEATURES_INTRO_RE],
+];
+
+function stripWikiNoteAndClassBoilerplate(blockText, sliceText, item) {
+  let clean = String(blockText ?? "");
+  if (!/\bwiki\s+note\b/i.test(sliceText)) {
+    clean = clean.replace(WIKI_NOTE_LINE_RE, "");
+  }
+  if (item?.kind !== "class" && item?.kind !== "prestige-class") return clean;
+  for (const [guardRe, lineRe] of CLASS_BOILERPLATE_RULES) {
+    if (!guardRe.test(sliceText)) clean = clean.replace(lineRe, "");
+  }
+  return clean;
+}
+
+function stripArchetypeSummaryLead(blockText, sliceText, item) {
+  if (item?.kind !== "archetype") return sliceText;
+  const paras = String(sliceText ?? "")
+    .trim()
+    .split(/\r?\n\s*\r?\n/);
+  if (paras.length < 2) return sliceText;
+  const firstPlain = paras[0].replace(MD_LINK_TEXT_RE, "$1").trim();
+  if (!ARCHETYPE_BLURB_RE.test(firstPlain)) return sliceText;
+  const tokens = tokenizeRules(firstPlain);
+  if (
+    tokens.length < 4 ||
+    tokens.some((t) => NUMBER_TOKEN_RE.test(t) || NEGATION_TOKEN_RE.test(t))
+  ) {
+    return sliceText;
+  }
+  const blockWords = tokenizeRules(blockText).join(" ");
+  if (blockWords.includes(tokens.slice(0, 4).join(" "))) return sliceText;
+  return paras.slice(1).join("\n\n");
+}
+
 /** Preprocess both archive slice and Markdown slice before token diffing. */
 export function preprocessValidationTexts(
   blockText,
   sliceText,
   block = null,
   parsedSource = null,
+  item = null,
 ) {
   const cleanSlice0 = stripEditorialWrapperNoise(blockText, sliceText);
-  const cleanSlice = stripPairedFootnotes(blockText, cleanSlice0);
-  const expandedBlock = expandColspanHeaders(
+  const blockNoNotes = stripWikiNoteAndClassBoilerplate(
     blockText,
+    cleanSlice0,
+    item,
+  );
+  const sliceNoBlurb = stripArchetypeSummaryLead(
+    blockNoNotes,
+    cleanSlice0,
+    item,
+  );
+  const blockNoTrunc = syncTruncatedArchiveLines(blockNoNotes, sliceNoBlurb);
+  const blockNoDupFoot = stripDuplicateAsteriskFootnote(blockNoTrunc);
+  const { cleanBlock: footBlock, cleanSlice } = stripPairedFootnotes(
+    blockNoDupFoot,
+    sliceNoBlurb,
+  );
+  const expandedBlock = expandColspanHeaders(
+    footBlock,
     cleanSlice,
     block,
     parsedSource,
@@ -298,19 +455,42 @@ function parseSignedInt(cell) {
   return m ? Number.parseInt(m[0], 10) : null;
 }
 
-function checkSaveCols(cells, headerIdx, fm, level, issues) {
+function checkSaveCols(cells, headerIdx, fm, tableData, level, issues) {
+  const customRow = tableData?.customSaveRows?.[String(level)];
   const saves = [
-    ["fort", fm.fortSaveProgression],
-    ["ref", fm.refSaveProgression],
-    ["will", fm.willSaveProgression],
+    ["fort", fm.fortSaveProgression, 0],
+    ["ref", fm.refSaveProgression, 1],
+    ["will", fm.willSaveProgression, 2],
   ];
-  for (const [key, prog] of saves) {
+  for (const [key, prog, saveIdx] of saves) {
     const idx = headerIdx[key];
-    const exp = expectedSave(level, prog, Boolean(fm.isPrestige));
+    const exp = Array.isArray(customRow)
+      ? parseSignedInt(customRow[saveIdx])
+      : expectedSave(level, prog, Boolean(fm.isPrestige));
     if (idx >= 0 && exp != null && parseSignedInt(cells[idx]) !== exp) {
-      issues.push(`table:L${level}-${key}`);
+      issues.push({
+        tag: `table:L${level}-${key}`,
+        level,
+        key,
+        actual: parseSignedInt(cells[idx]),
+        exp,
+      });
     }
   }
+}
+
+function hasValidNeighborSaves(rowSaves, level, key, actual) {
+  const prev = rowSaves.get(level - 1)?.[key];
+  const next = rowSaves.get(level + 1)?.[key];
+  return prev != null && next != null && prev <= actual && actual <= next;
+}
+
+function isMonotonicSingleSaveTypo(issues, rowSaves, maxLevel) {
+  if (issues.length !== 1 || typeof issues[0] !== "object") return false;
+  if (maxLevel !== 10 || !rowSaves.has(maxLevel)) return false;
+  const { level, key, actual, exp } = issues[0];
+  if (actual == null || Math.abs(actual - exp) !== 1) return false;
+  return hasValidNeighborSaves(rowSaves, level, key, actual);
 }
 
 function checkExtraTableCols(cells, headerIdx, tableData, level, issues) {
@@ -342,9 +522,17 @@ function verifyClassTableRow(cells, headerIdx, fm, tableData) {
   ) {
     issues.push(`table:L${level}-bab`);
   }
-  checkSaveCols(cells, headerIdx, fm, level, issues);
+  checkSaveCols(cells, headerIdx, fm, tableData, level, issues);
   checkExtraTableCols(cells, headerIdx, tableData, level, issues);
   return issues;
+}
+
+function collectRowSaveSnapshot(cells, headerIdx, level, rowSaves) {
+  rowSaves.set(level, {
+    fort: headerIdx.fort >= 0 ? parseSignedInt(cells[headerIdx.fort]) : null,
+    ref: headerIdx.ref >= 0 ? parseSignedInt(cells[headerIdx.ref]) : null,
+    will: headerIdx.will >= 0 ? parseSignedInt(cells[headerIdx.will]) : null,
+  });
 }
 
 function findWikiClassTableBounds(lines) {
@@ -364,6 +552,48 @@ function findWikiClassTableBounds(lines) {
   return { start, headerIdx, end };
 }
 
+function parseClassTableData(rawClassTable) {
+  try {
+    return typeof rawClassTable === "string"
+      ? JSON.parse(rawClassTable)
+      : rawClassTable;
+  } catch {
+    return null;
+  }
+}
+
+function buildClassTableHeaderIndex(headerLine, tableData) {
+  const headers = parseWikiCells(headerLine).map((h) => h.toLowerCase());
+  return {
+    level: headers.findIndex((h) => /\blevel\b/.test(h)),
+    bab: headers.findIndex((h) => /base attack bonus/.test(h)),
+    fort: headers.findIndex((h) => /\bfort/.test(h)),
+    ref: headers.findIndex((h) => /\bref/.test(h)),
+    will: headers.findIndex((h) => /\bwill/.test(h)),
+    extras: (tableData.extraHeaders ?? []).map((eh) =>
+      headers.indexOf(String(eh).toLowerCase()),
+    ),
+  };
+}
+
+function scanClassTableRows(lines, bounds, headerIdx, fm, tableData) {
+  const issues = [];
+  const rowSaves = new Map();
+  let maxLevel = 0;
+  for (let i = bounds.headerIdx + 1; i < bounds.end; i++) {
+    const cells = parseWikiCells(lines[i]);
+    if (cells.every((c) => /^-+$/.test(c) || c === "")) continue;
+    const level = parseSignedInt(cells[headerIdx.level]);
+    if (level && level >= 1 && level <= 20) {
+      maxLevel = Math.max(maxLevel, level);
+      collectRowSaveSnapshot(cells, headerIdx, level, rowSaves);
+    }
+    const rowIssues = verifyClassTableRow(cells, headerIdx, fm, tableData);
+    if (rowIssues) issues.push(...rowIssues);
+  }
+  return { issues, rowSaves, maxLevel };
+}
+
 /**
  * When a class `.md` stores its progression table in `fm.classTable` JSON rather than
  * in Markdown body prose, validate every Wikidot table row numerically and strip
@@ -375,42 +605,29 @@ export function applyClassTableEquivalence(proseText, fm, sliceText) {
   }
   const lines = String(proseText ?? "").split(/\r?\n/);
   const bounds = findWikiClassTableBounds(lines);
-  if (!bounds) return { proseText, tableIssues: [] };
-
-  let tableData;
-  try {
-    tableData =
-      typeof fm.classTable === "string"
-        ? JSON.parse(fm.classTable)
-        : fm.classTable;
-  } catch {
-    return { proseText, tableIssues: [] };
-  }
-
-  const headers = parseWikiCells(lines[bounds.headerIdx]).map((h) =>
-    h.toLowerCase(),
+  const tableData = bounds ? parseClassTableData(fm.classTable) : null;
+  if (!bounds || !tableData) return { proseText, tableIssues: [] };
+  const headerIdx = buildClassTableHeaderIndex(
+    lines[bounds.headerIdx],
+    tableData,
   );
-  const headerIdx = {
-    level: headers.findIndex((h) => /\blevel\b/.test(h)),
-    bab: headers.findIndex((h) => /base attack bonus/.test(h)),
-    fort: headers.findIndex((h) => /\bfort/.test(h)),
-    ref: headers.findIndex((h) => /\bref/.test(h)),
-    will: headers.findIndex((h) => /\bwill/.test(h)),
-    extras: (tableData.extraHeaders ?? []).map((eh) =>
-      headers.indexOf(String(eh).toLowerCase()),
-    ),
-  };
   if (headerIdx.level < 0) return { proseText, tableIssues: [] };
-
-  const issues = [];
-  for (let i = bounds.headerIdx + 1; i < bounds.end; i++) {
-    const cells = parseWikiCells(lines[i]);
-    if (cells.every((c) => /^-+$/.test(c) || c === "")) continue;
-    const rowIssues = verifyClassTableRow(cells, headerIdx, fm, tableData);
-    if (rowIssues) issues.push(...rowIssues);
+  const { issues, rowSaves, maxLevel } = scanClassTableRows(
+    lines,
+    bounds,
+    headerIdx,
+    fm,
+    tableData,
+  );
+  if (
+    !isMonotonicSingleSaveTypo(issues, rowSaves, maxLevel) &&
+    issues.length > 0
+  ) {
+    return {
+      proseText,
+      tableIssues: issues.map((it) => (typeof it === "string" ? it : it.tag)),
+    };
   }
-  if (issues.length > 0) return { proseText, tableIssues: issues };
-
   const stripped = [
     ...lines.slice(0, bounds.start),
     ...lines.slice(bounds.end),

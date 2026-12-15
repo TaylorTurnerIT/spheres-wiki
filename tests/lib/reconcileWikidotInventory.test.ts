@@ -2251,4 +2251,567 @@ describe("reconcile-wikidot-inventory", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("seeds canonical Ultimate-tab pages, filters _book.yaml original siblings, and blocks cross-category feat siblings", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-gen-"));
+    try {
+      const contentDir = path.join(dir, "src/content");
+      const archiveDir = path.join(dir, "archive");
+      fs.mkdirSync(archiveDir, { recursive: true });
+
+      const mk = (rel: string, text: string) => {
+        const full = path.join(contentDir, rel);
+        fs.mkdirSync(path.dirname(full), { recursive: true });
+        fs.writeFileSync(full, text, "utf8");
+      };
+
+      const usopWand =
+        "src/content/ultimate-spheres-of-power/power/magic-items/spell-engine/bolt-wand.md";
+      const wikiWand =
+        "src/content/spheres-of-power-wiki/power/magic-items/spell-engine/bolt-wand.md";
+      const origShift =
+        "src/content/shapeshifters-handbook/power/feats/alteration/shift-talent.md";
+      const usopShift =
+        "src/content/ultimate-spheres-of-power/power/feats/alteration/shift-talent.md";
+      const origMastery =
+        "src/content/conjurers-handbook/power/feats/companion/beast-bond.md";
+      const otherCatMastery =
+        "src/content/shapeshifters-handbook/power/feats/combat/beast-bond.md";
+      const soiSpec =
+        "src/content/arcforge-campaign-setting-spheres-of-influence/power/class-traits/incanter/incanter-sphere-specialization-tech.md";
+
+      mk(
+        "ultimate-spheres-of-power/_book.yaml",
+        'title: "USoP"\nedition: "ultimate"\n',
+      );
+      mk(
+        "shapeshifters-handbook/_book.yaml",
+        'title: "Shapeshifters"\nedition: "original"\n',
+      );
+      mk(
+        "arcforge-campaign-setting-spheres-of-influence/_book.yaml",
+        'title: "Spheres of Influence"\nedition: "original"\n',
+      );
+      mk(
+        "ultimate-spheres-of-power/power/magic-items/spell-engine/bolt-wand.md",
+        "---\nid: bolt-wand\nname: Bolt Wand\ntags: []\n---\n\nA wand of bolts.\n",
+      );
+      mk(
+        "spheres-of-power-wiki/power/magic-items/spell-engine/bolt-wand.md",
+        "---\nid: bolt-wand\nname: Bolt Wand\ntags: []\n---\n\nA wand of bolts.\n",
+      );
+      mk(
+        "ultimate-spheres-of-power/power/feats/alteration/shift-talent.md",
+        "---\nid: shift-talent\nname: Shift Talent\ntags: []\n---\n\nShift body.\n",
+      );
+      mk(
+        "shapeshifters-handbook/power/feats/alteration/shift-talent.md",
+        "---\nid: shift-talent\nname: Shift Talent\ntags: []\n---\n\nShift body orig.\n",
+      );
+      mk(
+        "conjurers-handbook/power/feats/companion/beast-bond.md",
+        "---\nid: beast-bond\nname: Beast Bond\ntags: []\n---\n\nCompanion bond.\n",
+      );
+      mk(
+        "shapeshifters-handbook/power/feats/combat/beast-bond.md",
+        "---\nid: beast-bond\nname: Beast Bond\ntags: []\n---\n\nCombat bond.\n",
+      );
+      mk(
+        "arcforge-campaign-setting-spheres-of-influence/power/class-traits/incanter/incanter-sphere-specialization-tech.md",
+        "---\nid: incanter-sphere-specialization-tech\nname: Tech\ntags: []\n---\n\nTech spec.\n",
+      );
+
+      fs.writeFileSync(
+        path.join(archiveDir, "old-spell-engines.txt"),
+        "title:Old Spell Engines\n+++ Bolt Wand\nA wand of bolts.\n",
+        "utf8",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "spell-engines.txt"),
+        "title:Spell Engines\n[[tabview]]\n[[tab Ultimate]]\n+++ Bolt Wand\nA wand of bolts.\n[[/tab]]\n[[/tabview]]\n",
+        "utf8",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "alteration.txt"),
+        "title:Alteration\n+++ Shift Talent\nShift body.\n",
+        "utf8",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "old-alteration.txt"),
+        "title:Old Alteration\n+++ Shift Talent\nShift body orig.\n",
+        "utf8",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "companion-feats.txt"),
+        "title:Companion Feats\n++++ Beast Bond\nCompanion bond.\n",
+        "utf8",
+      );
+      fs.writeFileSync(
+        path.join(archiveDir, "tech.txt"),
+        "title:Tech\n[[tabview]]\n[[tab Spheres of Influence]]\n++ Incanter Sphere Specialization\n++++ Tech\nTech spec.\n[[/tab]]\n[[/tabview]]\n",
+        "utf8",
+      );
+
+      const inv = {
+        meta: { archive_pages_total: 5, merged_prs_included: [] },
+        summary: {
+          out_of_scope_sibling_systems: {},
+          out_of_scope_discovered_in_audited_shards: [],
+        },
+        actionable_queues: {},
+        pages: [
+          {
+            slug: "old-spell-engines",
+            title: "Old Spell Engines",
+            file: "old-spell-engines.txt",
+            system: "power",
+            category: "items",
+            status: "ported",
+            repo_paths: [wikiWand],
+            items: [
+              {
+                id: "bolt-wand",
+                name: "Bolt Wand",
+                kind: "item",
+                status: "ported",
+                repo_path: wikiWand,
+              },
+            ],
+          },
+          {
+            slug: "alteration",
+            title: "Alteration",
+            file: "alteration.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [usopShift],
+            items: [
+              {
+                id: "shift-talent",
+                name: "Shift Talent",
+                kind: "feat",
+                status: "ported",
+                repo_path: usopShift,
+              },
+            ],
+          },
+          {
+            slug: "old-alteration",
+            title: "Old Alteration",
+            file: "old-alteration.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [origShift],
+            items: [
+              {
+                id: "shift-talent",
+                name: "Shift Talent",
+                kind: "feat",
+                status: "ported",
+                repo_path: origShift,
+              },
+            ],
+          },
+          {
+            slug: "companion-feats",
+            title: "Companion Feats",
+            file: "companion-feats.txt",
+            system: "power",
+            category: "feats",
+            status: "ported",
+            repo_paths: [origMastery],
+            items: [
+              {
+                id: "beast-bond",
+                name: "Beast Bond",
+                kind: "feat",
+                status: "ported",
+                repo_path: origMastery,
+              },
+            ],
+          },
+          {
+            slug: "tech",
+            title: "Tech",
+            file: "tech.txt",
+            system: "power",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [soiSpec],
+            items: [
+              {
+                id: "tech",
+                name: "Tech",
+                kind: "other",
+                section:
+                  "Spheres of Influence / Incanter Sphere Specialization",
+                status: "ported",
+                repo_path: soiSpec,
+              },
+            ],
+          },
+        ],
+      };
+
+      const res = reconcileInventoryData(inv, contentDir, {
+        archiveDir,
+        requireArchive: true,
+      });
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+
+      expect(bySlug.has("spell-engines")).toBe(true);
+      expect(bySlug.get("spell-engines").items[0].repo_path).toBe(usopWand);
+      expect(
+        bySlug.get("old-spell-engines").items[0].sibling_paths ?? [],
+      ).toEqual([]);
+      expect(bySlug.get("alteration").items[0].sibling_paths ?? []).toEqual([]);
+      expect(
+        bySlug
+          .get("companion-feats")
+          .items[0].sibling_paths?.some(
+            (s: any) => s.repo_path === otherCatMastery,
+          ) ?? false,
+      ).toBe(false);
+      expect(bySlug.get("tech").items[0].repo_path).toBe(soiSpec);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("applies entry-level edition ranking/siblings, colon-suffix discovery, Talent Types routing, and claimed host preservation", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-gen-test-"));
+    const contentDir = path.join(dir, "src/content");
+    const archiveDir = path.join(dir, "archive");
+    try {
+      writeTempFiles(contentDir, [
+        ["mythic-spec/_book.yaml", "title: Mythic Spec\n"],
+        [
+          "mythic-spec/champions/articles/mythic-spec.md",
+          "---\nid: mythic-spec\nname: Mythic Spec\n---\n\nChampion mythic text.\n",
+        ],
+        [
+          "mythic-spec/power/articles/mythic-spec.md",
+          "---\nid: mythic-spec\nname: Mythic Spec\nedition: original\n---\n\nOriginal power mythic text.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/_book.yaml",
+          "title: Ultimate Spheres of Power\nedition: ultimate\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/articles/engines.md",
+          "---\nid: engines\nname: Engines\n---\n\nUltimate engine rules.\n",
+        ],
+        [
+          "ultimate-spheres-of-power/power/feats/necrosis/between-two-worlds.md",
+          "---\nid: between-two-worlds\nname: Between Two Worlds\n---\n\nUltimate feat.\n",
+        ],
+        ["spheres-of-power-wiki/_book.yaml", "title: Spheres of Power Wiki\n"],
+        [
+          "spheres-of-power-wiki/power/articles/engines.md",
+          "---\nid: engines\nname: Engines\nedition: original\n---\n\nOriginal engine rules.\n",
+        ],
+        [
+          "necromancers-handbook/_book.yaml",
+          "title: Necromancer's Handbook\nedition: original\n",
+        ],
+        [
+          "necromancers-handbook/power/feats/necrosis/between-two-worlds.md",
+          "---\nid: between-two-worlds\nname: Between Two Worlds\n---\n\nOriginal feat.\n",
+        ],
+        [
+          "spheres-of-power/_book.yaml",
+          "title: Spheres of Power\nedition: original\n",
+        ],
+        [
+          "spheres-of-power/power/spheres/fate/talents/judgment.md",
+          "---\nid: judgment\nname: Judgment (Consecration)\n---\n\nConsecration text.\n",
+        ],
+        ["auspicians-handbook/_book.yaml", "title: Auspician's Handbook\n"],
+        [
+          "auspicians-handbook/power/spheres/fate/talents/judgment-motif.md",
+          "---\nid: judgment-motif\nname: Judgment\n---\n\nMotif text.\n",
+        ],
+        ["barons-arena/_book.yaml", "title: Baron's Arena\n"],
+        [
+          "barons-arena/power/class-traits/incanter/incanter-divination-sub-specialization-precognition.md",
+          '---\nid: incanter-divination-sub-specialization-precognition\nname: "Divination Sub-Specialization: Precognition"\nclassName: incanter\ntags: []\n---\n\nPrecognition powers.\n',
+        ],
+        ["spheres-of-guile/_book.yaml", "title: Spheres of Guile\n"],
+        [
+          "spheres-of-guile/guile/spheres/nav.md",
+          "---\nid: nav\nname: Nav\ntags: []\n---\n\n## Nav Packages\n\n### Handle Route\n\nRoute prose here.\n\n[Waypoint]\n\n## Nav Talent Types\n\n**Pathing:** Some talents have the (pathing) tag.\n",
+        ],
+        [
+          "spheres-of-guile/guile/spheres/nav/talents/pathing.md",
+          "---\nid: pathing\nname: Pathing\ntags: []\n---\n\nBase pathing ability.\n",
+        ],
+        [
+          "spheres-of-guile/guile/spheres/nav/talents/waypoint.md",
+          "---\nid: waypoint\nname: Waypoint\ntags: []\n---\n\nGain the Waypoint effect when traveling with allies.\n",
+        ],
+        [
+          "spheres-of-guile/guile/archetypes/arb.md",
+          "---\nid: arb\nname: Arb\ntags: []\n---\n\nArb archetype overview.\n",
+        ],
+        [
+          "spheres-of-guile/guile/archetype-features/arb/arb-watchful.md",
+          "---\nid: arb-watchful\nname: Watchful\narchetypeId: arb\ntags: []\n---\n\nWatchful text.\n\nWatchful Addendum extra detection rules.\n",
+        ],
+      ]);
+      writeTempFiles(archiveDir, [
+        [
+          "old-mythic-spec.txt",
+          "title:Old Mythic Spec\nOriginal power mythic text.\n",
+        ],
+        [
+          "engines.txt",
+          "title:Engines\n[[tabview]]\n[[tab Ultimate]]\nUltimate engine rules.\n[[/tab]]\n[[tab Original]]\n[[include old-engines]]\n[[/tab]]\n[[/tabview]]\n",
+        ],
+        ["old-engines.txt", "title:Old Engines\nOriginal engine rules.\n"],
+        [
+          "necrosis-feats.txt",
+          "title:Necrosis Feats\n++++ Between Two Worlds\nOriginal feat.\n",
+        ],
+        [
+          "old-incanter.txt",
+          "title:Old Incanter\n++++* Divination\n+++++* Divination Sub-Specialization: Tactician\nReroll missed attacks.\n",
+        ],
+        [
+          "old-fate.txt",
+          "title:Old Fate\n++++ Judgment (consecration)\nConsecration text.\n++++ Judgment (motif)\nMotif text.\n",
+        ],
+        [
+          "nav.txt",
+          "title:Nav\n++ Pathing (Ex)\nBase pathing ability.\n++ Nav Packages\n+++ Handle Route\nRoute prose here.\n++++ Waypoint\nGain the Waypoint effect when traveling with allies.\n++ Nav Talent Types\n++++ Pathing\nSome talents have the (pathing) tag.\n",
+        ],
+        [
+          "arb.txt",
+          "title:Arb\n++++ Watchful\nWatchful text.\n**Watchful Addendum:** Watchful Addendum extra detection rules.\n",
+        ],
+      ]);
+      const result = reconcileInventoryData(
+        {
+          meta: {},
+          summary: {},
+          actionable_queues: {},
+          pages: [
+            {
+              slug: "old-mythic-spec",
+              title: "Old Mythic Spec",
+              file: "old-mythic-spec.txt",
+              system: "multi",
+              category: "rules",
+              status: "missing",
+              items: [
+                {
+                  id: "mythic-spec",
+                  name: "Mythic Spec",
+                  kind: "rule",
+                  section: "Root",
+                  status: "missing",
+                },
+              ],
+            },
+            {
+              slug: "engines",
+              title: "Engines",
+              file: "engines.txt",
+              system: "power",
+              category: "items",
+              status: "missing",
+              items: [
+                {
+                  id: "engines",
+                  name: "Engines",
+                  kind: "rule",
+                  section: "Root",
+                  status: "missing",
+                },
+              ],
+            },
+            {
+              slug: "old-engines",
+              title: "Old Engines",
+              file: "old-engines.txt",
+              system: "power",
+              category: "items",
+              status: "missing",
+              items: [
+                {
+                  id: "engines",
+                  name: "Engines",
+                  kind: "rule",
+                  section: "Root",
+                  status: "missing",
+                },
+              ],
+            },
+            {
+              slug: "necrosis-feats",
+              title: "Necrosis Feats",
+              file: "necrosis-feats.txt",
+              system: "power",
+              category: "feats",
+              status: "missing",
+              items: [
+                {
+                  id: "between-two-worlds",
+                  name: "Between Two Worlds",
+                  kind: "feat",
+                  section: "The Necromancer's Handbook",
+                  source_book: "Spheres of Power",
+                  status: "missing",
+                },
+              ],
+            },
+            {
+              slug: "old-incanter",
+              title: "Old Incanter",
+              file: "old-incanter.txt",
+              system: "power",
+              category: "class",
+              status: "missing",
+              items: [],
+            },
+            {
+              slug: "old-fate",
+              title: "Old Fate",
+              file: "old-fate.txt",
+              system: "power",
+              category: "sphere",
+              status: "missing",
+              items: [
+                {
+                  id: "judgment-consecration",
+                  name: "Judgment (consecration)",
+                  kind: "talent",
+                  section: "Old Fate",
+                  status: "missing",
+                },
+                {
+                  id: "judgment",
+                  name: "Judgment",
+                  kind: "talent",
+                  section: "Motif Talents",
+                  source_book: "Auspician's Handbook",
+                  status: "ported",
+                  repo_path:
+                    "src/content/auspicians-handbook/power/spheres/fate/talents/judgment-motif.md",
+                },
+              ],
+            },
+            {
+              slug: "nav",
+              title: "Nav",
+              file: "nav.txt",
+              system: "guile",
+              category: "sphere",
+              status: "missing",
+              items: [
+                {
+                  id: "pathing-ex",
+                  name: "Pathing (Ex)",
+                  kind: "talent",
+                  section: "Nav Base Sphere",
+                  status: "missing",
+                },
+                {
+                  id: "handle-route",
+                  name: "Handle Route",
+                  kind: "sphere-package",
+                  section: "Nav Packages",
+                  status: "ported",
+                  repo_path:
+                    "src/content/spheres-of-guile/guile/spheres/nav.md",
+                },
+                {
+                  id: "waypoint",
+                  name: "Waypoint",
+                  kind: "talent",
+                  section: "Nav Packages",
+                  status: "missing",
+                },
+                {
+                  id: "pathing",
+                  name: "Pathing",
+                  kind: "talent",
+                  section: "Nav Talent Types",
+                  status: "ported",
+                  repo_path:
+                    "src/content/spheres-of-guile/guile/spheres/nav/talents/pathing.md",
+                },
+              ],
+            },
+            {
+              slug: "arb",
+              title: "Arb",
+              file: "arb.txt",
+              system: "guile",
+              category: "archetype",
+              status: "missing",
+              items: [
+                {
+                  id: "watchful",
+                  name: "Watchful",
+                  kind: "archetype-feature",
+                  section: "Class Features",
+                  status: "missing",
+                },
+                {
+                  id: "watchful-addendum",
+                  name: "Watchful Addendum",
+                  kind: "rule",
+                  section: "Class Features",
+                  status: "ported",
+                  repo_path:
+                    "src/content/spheres-of-guile/guile/archetypes/arb.md",
+                },
+              ],
+            },
+          ],
+        },
+        contentDir,
+        { archiveDir, requireArchive: true },
+      );
+      const bySlug = new Map<string, any>(
+        result.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(bySlug.get("old-mythic-spec").items[0].repo_path).toBe(
+        "src/content/mythic-spec/power/articles/mythic-spec.md",
+      );
+      expect(bySlug.get("engines").items[0].sibling_paths ?? []).toEqual([]);
+      expect(bySlug.get("necrosis-feats").items.map((i: any) => i.id)).toEqual([
+        "between-two-worlds",
+      ]);
+      expect(bySlug.get("old-incanter").items).toEqual([]);
+      const oldFateJudgment = bySlug
+        .get("old-fate")
+        .items.find((i: any) => i.id === "judgment");
+      expect(oldFateJudgment.repo_path).toBe(
+        "src/content/auspicians-handbook/power/spheres/fate/talents/judgment-motif.md",
+      );
+      expect(oldFateJudgment.sibling_paths ?? []).toEqual([]);
+      const navItems = new Map<string, any>(
+        bySlug.get("nav").items.map((i: any) => [i.id, i]),
+      );
+      expect(navItems.get("pathing").repo_path).toBe(
+        "src/content/spheres-of-guile/guile/spheres/nav.md",
+      );
+      expect(navItems.get("handle-route").repo_path).toBe(
+        "src/content/spheres-of-guile/guile/spheres/nav.md",
+      );
+      const arbItems = new Map<string, any>(
+        bySlug.get("arb").items.map((i: any) => [i.id, i]),
+      );
+      expect(arbItems.get("watchful-addendum").repo_path).toBe(
+        "src/content/spheres-of-guile/guile/archetype-features/arb/arb-watchful.md",
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

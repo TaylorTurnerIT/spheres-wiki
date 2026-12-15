@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { classifyArchivePage } from "../../../scripts/converter/core/classifier.mjs";
@@ -396,4 +397,57 @@ describe("converter/parsers/sphere — inline fixtures", () => {
       assertGoldenSpheres(new Map(result.planned.map((p) => [p.relPath, p])));
     },
   );
+
+  it("routes delegating [Apoc] citations to a unique existing book on disk while still quarantining unported ones", () => {
+    const tmpDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "spheres-apoc-fallback-"),
+    );
+    try {
+      const write = (rel: string, text: string) => {
+        const fp = path.join(tmpDir, rel);
+        fs.mkdirSync(path.dirname(fp), { recursive: true });
+        fs.writeFileSync(fp, text, "utf8");
+      };
+      write("spheres-of-might/_book.yaml", 'title: "Spheres of Might"\n');
+      write(
+        "spheres-apocrypha-racial-martial-talents/_book.yaml",
+        'title: "Spheres Apocrypha: Racial Martial Talents"\n',
+      );
+      write(
+        "spheres-apocrypha-racial-martial-talents/might/spheres/open-hand/talents/aquatic-stalker.md",
+        '---\nid: "aquatic-stalker"\nname: "Aquatic Stalker"\ntier: "basic"\ntags: []\n---\n\nOld text.\n',
+      );
+      const tmpLexicon = loadBookLexicon(tmpDir);
+      const parsed = parseSpherePage({
+        slug: "open-hand",
+        rawText: [
+          "title:Open Hand",
+          "+ Open Hand Talents",
+          "++++ Aquatic Stalker [Apoc]",
+          "You may trip swimming creatures. **Associated Feat:** Sea Hunter.",
+          "++++ Brand New Talent [Apoc]",
+          "No file on disk should quarantine.",
+          "[[include som-template]]",
+        ].join("\n"),
+        classification: {
+          category: "sphere",
+          system: "might",
+          edition: null,
+          defaultBook: "spheres-of-might",
+        },
+        lexicon: tmpLexicon,
+        contentDir: tmpDir,
+        linkResolver: buildRepoLinkResolver(tmpDir),
+      });
+      expect(parsed.quarantined).toHaveLength(1);
+      expect(parsed.quarantined[0].id).toBe("brand-new-talent");
+      const ported = findById(parsed.items, "aquatic-stalker");
+      expect(ported?.relPath).toBe(
+        "spheres-apocrypha-racial-martial-talents/might/spheres/open-hand/talents/aquatic-stalker.md",
+      );
+      expect(ported?.body).toContain("**Associated Feat:** Sea Hunter.");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

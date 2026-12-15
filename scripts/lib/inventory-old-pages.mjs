@@ -5,7 +5,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { findSourceBlocks, parseSourcePage } from "./inventory-evidence.mjs";
+import { extractTabSlices } from "./inventory-siblings.mjs";
 import { slugifyArchiveId } from "./wikidot-archive.mjs";
+
+const ORIGINAL_SOURCE_BOOKS = new Set([
+  "Spheres of Power",
+  "Spheres of Power Wiki",
+]);
 
 const SKIP_STATUSES = new Set(["meta", "out-of-scope"]);
 const BOLD_ENABLED_CATEGORIES = new Set([
@@ -115,7 +121,7 @@ function buildOriginalSourceBooks(canonPage) {
   return filtered.length > 0 ? filtered : ["Spheres of Power"];
 }
 
-function toClonedItem(item) {
+function toClonedItem(item, stripBooks) {
   const copy = {
     name: item.name,
     id: item.id,
@@ -124,22 +130,31 @@ function toClonedItem(item) {
     repo_path: null,
   };
   if (item.section) copy.section = item.section;
-  if (item.source_book && item.source_book !== "Ultimate Spheres of Power") {
+  if (item.source_book && !stripBooks.has(item.source_book)) {
     copy.source_book = item.source_book;
   }
   return copy;
 }
 
-function cloneMatchingCanonicalItems(canonPage, canonSlug, parsedOld, helpers) {
-  return (canonPage.items ?? [])
+function cloneMatchingItems(
+  sourcePage,
+  targetSlug,
+  parsedSlice,
+  helpers,
+  canonical = false,
+) {
+  const stripBooks = canonical
+    ? ORIGINAL_SOURCE_BOOKS
+    : new Set(["Ultimate Spheres of Power"]);
+  return (sourcePage.items ?? [])
     .filter((item) => {
       if (SKIP_STATUSES.has(item.status)) return false;
-      if (item.id === canonSlug || helpers.isRootItem(canonPage, item)) {
+      if (item.id === targetSlug || helpers.isRootItem(sourcePage, item)) {
         return true;
       }
-      return findSourceBlocks(parsedOld, item).length > 0;
+      return findSourceBlocks(parsedSlice, item).length > 0;
     })
-    .map(toClonedItem);
+    .map((item) => toClonedItem(item, stripBooks));
 }
 
 const ANCHOR_KIND_BY_CATEGORY = {
@@ -292,7 +307,7 @@ function buildSeededOldPage(file, raw, canonPage, index, helpers) {
   }
   const parsedOld = parseSourcePage(raw);
   const items = canonPage
-    ? cloneMatchingCanonicalItems(canonPage, canonSlug, parsedOld, helpers)
+    ? cloneMatchingItems(canonPage, canonSlug, parsedOld, helpers, false)
     : [];
   const seededPage = {
     slug,
@@ -337,6 +352,63 @@ export function seedMissingOldPages(inv, index, archiveDir, helpers) {
     const raw = fs.readFileSync(path.join(archiveDir, file), "utf8");
     const canonPage = bySlug.get(slug.slice(4)) ?? null;
     const seeded = buildSeededOldPage(file, raw, canonPage, index, helpers);
+    inv.pages.push(seeded);
+    bySlug.set(slug, seeded);
+    added++;
+  }
+  return added;
+}
+
+function buildSeededCanonicalPage(file, raw, oldPage, index, helpers) {
+  if (SKIP_STATUSES.has(oldPage.status)) return null;
+  const ultRaw = extractTabSlices(raw).get("Ultimate");
+  if (!ultRaw) return null;
+  const slug = file.slice(0, -4);
+  const parsedUlt = parseSourcePage(ultRaw);
+  const items = cloneMatchingItems(oldPage, slug, parsedUlt, helpers, true);
+  const seededPage = {
+    slug,
+    file,
+    title: extractArchiveTitle(raw, slug),
+    system: oldPage.system,
+    category: oldPage.category,
+    parent: oldPage.parent ?? null,
+    source_books: [],
+    status: "missing",
+    in_flight_branch: null,
+    repo_paths: [],
+    notes: "",
+    items,
+    shard: oldPage.shard ?? "canonical_seeded",
+    in_flight_paths: [],
+  };
+  seededPage.items.push(
+    ...extractAdditionalOldItems(seededPage, slug, parsedUlt, index, helpers),
+  );
+  return seededPage;
+}
+
+/**
+ * Seed any canonical `<slug>.txt` archive pages that have a `[[tab Ultimate]]`
+ * edition and an existing `old-<slug>` page in `inv.pages`.
+ */
+export function seedMissingCanonicalPages(inv, index, archiveDir, helpers) {
+  if (!archiveDir || !fs.existsSync(archiveDir)) return 0;
+  const bySlug = new Map(inv.pages.map((p) => [p.slug, p]));
+  const oldPages = inv.pages
+    .filter((p) => p.slug.startsWith("old-"))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+
+  let added = 0;
+  for (const oldPage of oldPages) {
+    const slug = oldPage.slug.slice(4);
+    if (bySlug.has(slug)) continue;
+    const file = `${slug}.txt`;
+    const fullPath = path.join(archiveDir, file);
+    if (!fs.existsSync(fullPath)) continue;
+    const raw = fs.readFileSync(fullPath, "utf8");
+    const seeded = buildSeededCanonicalPage(file, raw, oldPage, index, helpers);
+    if (!seeded) continue;
     inv.pages.push(seeded);
     bySlug.set(slug, seeded);
     added++;

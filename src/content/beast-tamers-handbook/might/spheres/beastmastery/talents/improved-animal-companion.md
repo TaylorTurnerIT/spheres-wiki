@@ -14,5 +14,3 @@ You can also dismiss an improved companion, as dictated by your class feature. S
 An improved companion chosen with this talent gains additional abilities and bonuses listed in the mastery entry in its stat block when your effective druid level is equal to or higher than that companion’s indicated mastery level. If you dismiss an improved companion and gain a new creature of a different type, your effective druid levels may not be a sufficient level to gain that creature’s mastery benefits.
 
 **Associated Feats:** Beast Speaker, Beast Speaker Mastery, Monstrous Mount, Monstrous Mount Mastery.
-
-**Wiki Note:** Some improved animal companions can be found in the Sphere Bestiary, including in the Monster Collections. That legacy collection is not mirrored in this wiki yet.

@@ -1,8 +1,7 @@
 ---
-id: oneiric-assault
-name: Oneiric Assault
+id: oneiric-assault-mythic
+name: Oneiric Assault (Mythic)
 tags:
-  - general
   - mythic
 tier: feat
 summary: "After using Oneiric Assault, move directly between known dreamscapes to target additional creatures without elapsed time."

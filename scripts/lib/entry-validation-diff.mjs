@@ -15,10 +15,14 @@ export const NEGATION_TOKEN_RE =
 
 const CLEAN_RULES = [
   // Wikidot and Markdown links -> display text only.
+  [/\[\[\[old-[^\]|]*\|Old\s+([^\]]+)\]\]\]/gi, "$1"],
+  [/\[\[\[Old\s+([^\]]+)\]\]\]/gi, "$1"],
   [/\[\[\[[^\]|]*\|([^\]]*)\]\]\]/g, "$1"],
   [/\[\[\[([^\]]*)\]\]\]/g, "$1"],
   [/\[([^[\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, "$1"],
   [/\[\*?(?:https?:\/\/|\/)[^\s\]]*\s+([^\]]*)\]/g, "$1"],
+  // Standalone Markdown talent/section transclusion shortcodes (`[Talent Name]`).
+  [/^\s*\[[^\]\n]+\]\s*$/gm, ""],
   // Source citation lines wrapped in superscripts, plus short inline citation tags.
   // Keep multi-word `^^**Note:** ...^^` / `^^**Clarification:** ...^^` / `^^**Errata:** ...^^` rules prose.
   [
@@ -31,8 +35,10 @@ const CLEAN_RULES = [
     "",
   ],
   [/[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g, " "],
-  // Glued book codes (`sphereUSoP`) and uppercase bracket book citations (`[SA:MRT]`, `[Apoc: Armor Talents 2]`).
-  [/(?<=[a-z)])(?:USoP|UP|UE|UM|UC|APG)\b/g, ""],
+  // Glued book codes (`sphereUSoP`, `progressionSoG`) and book citations.
+  [/(?<=[a-z)])(?:USoP|SoG|SoM|ACG|UP|UE|UM|UC|APG)\b/g, ""],
+  [/\((?:SoP|UE|GMG|PPC:USH|MSoP\/MSoM)\)/g, ""],
+  [/^\s*\*\*Addendum\s*\(\*Baron['’]s Imposing Mausoleum\*\):\*\*\s*/gim, ""],
   [/\[(?=[^\]]*[A-Z])[A-Z0-9][A-Za-z0-9:—'’ ]{0,14}\]/g, ""],
   [
     /\[(?:Apoc[:;]|SA:|SM[—-]|DRS\b|(?:\*\*|__)?Source:|Errata|Baron['’]s|Lost Champions|Arcforge Addendum|Spheres of Guile|[^\]]*\bHB(?:\s+addendum)?\b)[^\]]*\]/gi,
@@ -43,7 +49,8 @@ const CLEAN_RULES = [
   // Normalize uppercase `SP` abbreviation <-> `spell point(s)` (case-sensitive for `SP`).
   [/\bSP\b/g, "spell point"],
   [/\bspell points?\b/gi, "spell point"],
-  // Wikidot block directives, HTML tags, URLs, color markers, and formatting punctuation.
+  // Wikidot footnote directives, block directives, HTML tags, URLs, color markers, and formatting punctuation.
+  [/\[\[footnote\]\][\s\S]*?\[\[\/footnote\]\]/gi, ""],
   [/\[\[\/?[^\]]*\]\]/g, " "],
   [/<[^<>\n]*>/g, " "],
   [/https?:\/\/\S+/g, " "],
@@ -61,6 +68,19 @@ const CLEAN_RULES = [
   [/(\d),(\d{3})\b/g, "$1$2"],
   [/##|\*\*|\/\/|__|\^\^|@@/g, ""],
   [/['’‘`*_]/g, ""],
+  // Collapse Wikidot doubled-word stutter typos and common variant spellings.
+  [/\b(such as)\s+\1\b/gi, "$1"],
+  [
+    /\b(one|cannot|to|are|action|as|it|and|skill|of|the|potion|gizmos|against)\s+\1\b/gi,
+    "$1",
+  ],
+  [/\bdiscernable\b/gi, "discernible"],
+  [/\btargetting\b/gi, "targeting"],
+  // Collapse Wikidot space between sign and digit (`Gain + 1/6th` -> `Gain +1/6th`).
+  [
+    /\b(gain|gains|add|adds|by|a|an|of|to|bonus|penalty|additional)\s+([+-])\s+(\d)/gi,
+    "$1 $2$3",
+  ],
   // Normalize Unicode minus / en-dash before standalone digits.
   [/(?<![a-zA-Z0-9])[−–](?=\d)/g, "-"],
 ];
@@ -323,7 +343,7 @@ function recordReplacedHunk(state, delTokens, insTokens, prev, next) {
   pushSample(state.missingSamples, delTokens);
   pushSample(state.extraSamples, insTokens);
   recordSpecialPair(state, delTokens, insTokens);
-  if (hasSpecialToken(delTokens) || hasSpecialToken(insTokens)) {
+  if (hasSpecialToken(delTokens)) {
     state.hasDeletedSpecial = true;
   }
   state.insWindows.push({

@@ -36,6 +36,7 @@ const LINK_RULES = [
   [/\[([^[\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, "$1"],
   // Book codes such as `[SA:MRT]` or `[SM—]`, which ported bodies drop.
   [/\[(?=[^\]]*[A-Z])[A-Z0-9][A-Za-z0-9:—'’ ]{0,14}\]/g, ""],
+  [/\((?:SoP|USoP|SoM|SoG)\)/g, ""],
 ];
 
 const MARKUP_RULES = [
@@ -174,10 +175,19 @@ export function trackTab(line, current) {
   return line.match(TAB_RE)?.[1].trim() ?? current;
 }
 
+const HEADING_ROLE_PREFIX_RE =
+  /^(?:Prestige Class|Base Class|Class|Archetype):\s+(.+)$/i;
+
 /** `**Master: Elemental Defense**` is also filed under `Elemental Defense`. */
 function anchorKeys({ kind, title }) {
   const ranked = kind === "bold" ? title.match(/^\w+:\s+(.+)$/)?.[1] : null;
-  const keys = [...titleKeys(title), ...(ranked ? titleKeys(ranked) : [])];
+  const rolePrefixed =
+    kind === "heading" ? title.match(HEADING_ROLE_PREFIX_RE)?.[1] : null;
+  const keys = [
+    ...titleKeys(title),
+    ...(ranked ? titleKeys(ranked) : []),
+    ...(rolePrefixed ? titleKeys(rolePrefixed) : []),
+  ];
   return [...new Set(keys)];
 }
 

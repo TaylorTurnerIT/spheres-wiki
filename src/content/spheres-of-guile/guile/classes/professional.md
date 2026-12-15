@@ -24,4 +24,10 @@ classTable: "{\"extraHeaders\":[\"Any\",\"Utility\"],\"specialSource\":{\"1\":\"
 
 Professionals are resourceful experts in their chosen line of work, however unorthodox or specialized that work might be. Whether from training or dogged trial and error, they find whatever combination of methods will keep their work successful and their reputations thriving. Perhaps the most popular career for professional adventurers is simply mercenary or adventurer (earning money from a variety of quests in dangerous circumstances), but a professional can be anything from a brewer to a taxidermist.
 
+**Starting Age:** Trained
+
 **Role:** The multiple methods and many skills that professionals cultivate allow them to contribute in many different circumstances. In combat, they generally define their tactics around their methodical edge. They really thrive in settlements or other areas where they can practice their trade, which they can use to achieve far more than income.
+
+**Class Skills:** The professional’s class skills are Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Perform (Cha), and Profession (Wis). In addition, if this is the character’s first level, she chooses a trade tradition. Her trade rank is adroit. If this is not the character’s first level, she instead chooses one trade talent from the Vocation sphere as a bonus talent.
+
+**Without Trade Traditions:** If not using a trade tradition, the professional has the following class skills: Artistry (Int), Craft (Int), Lore (Int), Perception (Wis), Profession (Wis), and ten other class skills of the Professional’s choice, chosen at her first level.

@@ -287,3 +287,24 @@ export function resolveExistingBookOnWeakFallback({
   );
   return match ? match.book : bookSlug;
 }
+
+/**
+ * Find the sole existing book owning `relativeSubpath` under `contentDir`.
+ * Returns `null` when zero or multiple books match so new or ambiguous
+ * entries still quarantine safely.
+ * @param {string | null | undefined} contentDir
+ * @param {string | null | undefined} relativeSubpath
+ * @returns {string | null}
+ */
+export function resolveUniqueExistingBook(contentDir, relativeSubpath) {
+  if (!contentDir || !relativeSubpath) return null;
+  const resolved = path.resolve(contentDir);
+  if (!fs.existsSync(resolved)) return null;
+  let foundBook = null;
+  for (const book of listSubdirectories(resolved)) {
+    if (!fs.existsSync(path.join(resolved, book, relativeSubpath))) continue;
+    if (foundBook) return null;
+    foundBook = book;
+  }
+  return foundBook;
+}

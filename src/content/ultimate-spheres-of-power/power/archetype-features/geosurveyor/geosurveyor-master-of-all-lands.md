@@ -12,6 +12,4 @@ replaces:
 
 This replaces the master hunter class feature.
 
-**Recommended Casting Tradition:** The classic feel of the ranger can be recreated through taking the verbal casting, prepared caster, and animal shaman (Mind) drawbacks.
-
 ---

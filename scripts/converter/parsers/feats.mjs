@@ -272,15 +272,41 @@ function normalizeFeatRawLines(rawLines, replaces) {
     .replace(/^Benefit:\s+/gm, "**Benefit:** ")
     .replace(/^Benefits:\s+/gm, "**Benefits:** ")
     .replace(/^Prerequisites?:\s+/gm, "**Prerequisites:** ")
+    .replace(/^Normal:\s+/gm, "**Normal:** ")
+    .replace(/^Special:\s+/gm, "**Special:** ")
     .trim();
   return replaces ? `*${replaces}.*\n\n${normalized}` : normalized;
 }
 
-function resolveFeatCategory(headingMeta, bookSlug, systemDir, context) {
+function isMythicFeatContext(headingMeta, context) {
+  return (
+    headingMeta.tagTokens.includes("mythic") ||
+    context.baseCategory === "mythic" ||
+    context.sectionCategory === "mythic"
+  );
+}
+
+function resolveFeatIdentity(headingMeta, bookSlug, systemDir, context) {
+  const isMythic = isMythicFeatContext(headingMeta, context);
   const existing = context.existingFeatCategories?.get(
     `${bookSlug}:${systemDir}:${headingMeta.id}`,
   );
-  if (existing) return existing;
+  if (isMythic && existing && existing !== "mythic") {
+    const featId = headingMeta.id.endsWith("-mythic")
+      ? headingMeta.id
+      : `${headingMeta.id}-mythic`;
+    return { category: "mythic", featId };
+  }
+  if (existing && (isMythic ? existing === "mythic" : existing !== "mythic")) {
+    return { category: existing, featId: headingMeta.id };
+  }
+  return {
+    category: resolveFallbackFeatCategory(headingMeta, context),
+    featId: headingMeta.id,
+  };
+}
+
+function resolveFallbackFeatCategory(headingMeta, context) {
   if (context.baseCategory === "dual-sphere") return "dual-sphere";
   if (
     context.sectionCategory &&
@@ -291,6 +317,7 @@ function resolveFeatCategory(headingMeta, bookSlug, systemDir, context) {
   const tagTokens = headingMeta.tagTokens.filter(
     (t) => !NON_TAG_FEAT_PARENS.has(t),
   );
+  if (tagTokens.includes("mythic")) return "mythic";
   if (tagTokens.includes("racial")) return "racial";
   if (context.baseCategory === "skybourne") {
     const typedCat = tagTokens.find(
@@ -317,7 +344,7 @@ function buildFeatTags(headingMeta, category, isRacialPage) {
 function buildFeatItem(node, headingMeta, bookSlug, context) {
   const { baseCategory, sectionSphere, systemDir, edition } = context;
   const allLines = collectSubtreeLines(node, false);
-  const category = resolveFeatCategory(
+  const { category, featId } = resolveFeatIdentity(
     headingMeta,
     bookSlug,
     systemDir,
@@ -343,9 +370,9 @@ function buildFeatItem(node, headingMeta, bookSlug, context) {
   );
 
   return {
-    relPath: `${bookSlug}/${systemDir}/feats/${category}/${headingMeta.id}.md`,
+    relPath: `${bookSlug}/${systemDir}/feats/${category}/${featId}.md`,
     frontmatter: {
-      id: headingMeta.id,
+      id: featId,
       name: headingMeta.name,
       ...(editionField ? { edition: editionField } : {}),
       ...(sphere ? { sphere } : {}),

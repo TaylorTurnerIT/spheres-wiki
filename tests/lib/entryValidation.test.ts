@@ -2364,4 +2364,173 @@ describe("runValidation and renderValidationReport", () => {
     });
     expect(replacedRes.verdict).toBe("mismatch");
   });
+
+  it("handles footnotes, spaced signs, boilerplate, FCB bullets, bold-italic headings, and container sub-sections", () => {
+    expect(
+      tokenizeRules(
+        "Gain + 1/6th on foo[[footnote]]ignored note[[/footnote]]\n[Transcluded Talent]",
+      ),
+    ).toEqual(tokenizeRules("Gain +1/6th on foo"));
+
+    const srcBoilerplate = parseSourcePage(
+      [
+        "+ Prestige Class: Royal Lead",
+        "**Class Features**",
+        "**Table: Royal Lead**",
+        "The following are class features of the royal lead prestige class:",
+        "Gain +1 bonus.",
+        "",
+        "++++ Improved Trick",
+        "You gain a +2 bonus.",
+        "**Wiki Note:** Cross-reference note only.",
+        "***Sub-Header:*** Applies once(1) per day.",
+        "1: Only during combat.",
+        "Some Sample talents are marked (sample). These talents grant you additional sample abilities.",
+        "*: You gain a +2 bonus.",
+        "",
+        "+++ Aasimar",
+        "* **Sage:** +1/3 to CMD.",
+        "* **Troubadour:** Reduce arcane spell failure by +1%.",
+      ].join("\n"),
+    );
+
+    const clsRes = validateInventoryItem({
+      page: makePage({
+        slug: "royal-lead",
+        system: "guile",
+        category: "class",
+      }),
+      item: {
+        id: "royal-lead",
+        name: "Royal Lead",
+        kind: "class",
+        repo_path: "c.md",
+      },
+      parsedSource: srcBoilerplate,
+      rawMarkdown:
+        "---\nid: royal-lead\nname: Royal Lead\n---\n\nGain +1 bonus.\n",
+      isSharedFile: false,
+    });
+    expect(clsRes.verdict).toBe("exact");
+
+    const talentRes = validateInventoryItem({
+      page: makePage({ slug: "sample", system: "might", category: "sphere" }),
+      item: {
+        id: "improved-trick",
+        name: "Improved Trick",
+        kind: "talent",
+        repo_path: "t.md",
+      },
+      parsedSource: srcBoilerplate,
+      rawMarkdown:
+        "---\nid: improved-trick\nname: Improved Trick\n---\n\nYou gain a +2 bonus.\n\n**Sub-Header:** Applies once (1) per day.\n\n1: Only during combat.\n",
+      isSharedFile: false,
+      hasSiblingFiles: true,
+    });
+    expect(talentRes.verdict).toBe("exact");
+
+    const fcbRes = validateInventoryItem({
+      page: makePage({
+        slug: "champion-fcbs",
+        system: "champions",
+        category: "fcb",
+      }),
+      item: {
+        id: "aasimar-sage",
+        name: "Aasimar (Sage)",
+        kind: "fcb",
+        repo_path: "f.md",
+      },
+      parsedSource: srcBoilerplate,
+      rawMarkdown:
+        "---\nid: champion-fcbs\nname: Champion FCBs\n---\n\n#### Aasimar\n\n- **Sage:** +1/3 to CMD.\n- **Troubadour:** Reduce arcane spell failure by +1%.\n",
+      isSharedFile: true,
+    });
+    expect(fcbRes.verdict).toBe("exact");
+
+    const archSrc = parseSourcePage(
+      [
+        "+* Broadcast Sample",
+        "**Author's Note:** Take Personal Warp.",
+        "----",
+      ].join("\n"),
+    );
+    const archRes = validateInventoryItem({
+      page: makePage({
+        slug: "old-broadcast-sample",
+        system: "power",
+        category: "archetype",
+      }),
+      item: {
+        id: "broadcast-sample",
+        name: "Broadcast Sample",
+        kind: "archetype",
+        repo_path: "a.md",
+      },
+      parsedSource: archSrc,
+      rawMarkdown:
+        "---\nid: broadcast-sample\nname: Broadcast Sample\n---\n\nThe Broadcast Sample is an archetype for the [Mageknight](@power:class:mageknight) class.\n\n**Author's Note:** Take Personal Warp.\n",
+      isSharedFile: false,
+    });
+    expect(archRes.verdict).toBe("exact");
+
+    const insNegDiff = analyzeTokenDiff(
+      tokenizeRules("You can use this ability freely."),
+      tokenizeRules("You can not use this ability freely."),
+    );
+    expect(insNegDiff.changedNegations).toContain("+not");
+
+    const tmpDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "spheres-val-archetype-"),
+    );
+    tempDirs.push(tmpDir);
+    const contentDir = path.join(tmpDir, "src/content");
+    const archiveDir = path.join(tmpDir, "archive");
+    fs.mkdirSync(path.join(contentDir, "book/power/archetypes"), {
+      recursive: true,
+    });
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(contentDir, "book/power/archetypes/sphere-tester.md"),
+      "---\nid: sphere-tester\nname: Sphere Tester\nclassName: tester\ntags: []\n---\n\nThe Sphere Tester adapts the Tester class.\n\n**Recommended Casting Tradition:** Traditional magic works well.\n",
+    );
+    fs.writeFileSync(
+      path.join(archiveDir, "sphere-tester.txt"),
+      "+* Features\n**Recommended Casting Tradition:** Traditional magic works well.\n",
+    );
+    const invPath = path.join(tmpDir, "inv.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "sphere-tester",
+            title: "Sphere Tester",
+            file: "sphere-tester.txt",
+            system: "power",
+            category: "archetype",
+            status: "ported",
+            repo_paths: ["src/content/book/power/archetypes/sphere-tester.md"],
+            items: [
+              {
+                id: "recommended-casting-tradition",
+                name: "Recommended Casting Tradition",
+                kind: "archetype-feature",
+                section: "Features",
+                status: "ported",
+                repo_path: "src/content/book/power/archetypes/sphere-tester.md",
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    const report = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: tmpDir,
+    });
+    expect(report.results[0].mode).toBe("shared-section");
+    expect(report.results[0].verdict).toBe("exact");
+  });
 });
