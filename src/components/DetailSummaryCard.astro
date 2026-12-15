@@ -1,0 +1,97 @@
+---
+export type DetailMetaValue = string | { text: string; href?: string };
+
+interface Props {
+  metadata?: Record<string, DetailMetaValue>;
+  entryLists?: { label: string; items: { name: string; href?: string }[] }[];
+}
+
+const { metadata, entryLists = [] } = Astro.props;
+
+const facts = Object.entries(metadata ?? {}).map(([label, raw]) => ({
+  label,
+  ...(typeof raw === "string" ? { text: raw } : raw),
+}));
+const hasSummary = facts.length > 0 || entryLists.length > 0;
+---
+
+{hasSummary && (
+  <dl class="detail-summary">
+    {facts.map((fact) => (
+      <div class="detail-summary-fact">
+        <dt>{fact.label}</dt>
+        <dd>
+          {fact.href ? <a href={fact.href}>{fact.text}</a> : fact.text}
+        </dd>
+      </div>
+    ))}
+    {entryLists.map((list) => (
+      <div class="detail-summary-list">
+        <dt>{list.label}</dt>
+        <dd>
+          {list.items.map((item) => (
+            <span class="detail-meta-item">
+              {item.href ? <a href={item.href}>{item.name}</a> : item.name}
+            </span>
+          ))}
+        </dd>
+      </div>
+    ))}
+  </dl>
+)}
+
+<style>
+  .detail-summary {
+    margin: 0 0 var(--sp-4);
+    padding: 0.7rem 0.95rem;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.45rem 1.5rem;
+  }
+  .detail-summary-fact {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  .detail-summary-list {
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.4rem;
+  }
+  .detail-summary dt {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .detail-summary dt::after {
+    content: ":";
+  }
+  .detail-summary dd {
+    margin: 0;
+    color: var(--clr-text);
+  }
+  .detail-summary a {
+    color: var(--clr-active);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .detail-summary a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .detail-meta-item + .detail-meta-item::before {
+    content: ", ";
+  }
+</style>

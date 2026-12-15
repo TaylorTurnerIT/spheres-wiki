@@ -143,6 +143,18 @@ const orderedTagIds = buildOrderedTagIds(talent, bookMetaMap, tagMap, {
   headings={headings}
   body={collEntry?.body}
   patchBooks={patchBooks}
+  entryLists={
+    dualSphere && dualSphere.id !== sphere.id
+      ? [
+          {
+            label: "Paired Sphere",
+            items: [
+              { name: dualSphere.name, href: url(`/${system}/${dualSphere.id}/`) },
+            ],
+          },
+        ]
+      : undefined
+  }
   pagefindFilters={[searchFilter, "type:talent"]}
   pagefindMeta={{
     title: talent.name,
@@ -152,12 +164,4 @@ const orderedTagIds = buildOrderedTagIds(talent, bookMetaMap, tagMap, {
     type: "talent",
     system: sysConfig.label,
   }}
->
-  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-    <a href={url(`/${system}/${sphere.id}/`)}>← {sphere.name} sphere</a>
-    {dualSphere && dualSphere.id !== sphere.id && (
-      <a href={url(`/${system}/${dualSphere.id}/`)}>← {dualSphere.name} sphere</a>
-    )}
-    <a href={url(sysConfig.route)}>Browse all {sysConfig.label} spheres</a>
-  </nav>
-</EntryDetailPage>
+/>

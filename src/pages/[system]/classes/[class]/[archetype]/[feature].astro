@@ -54,7 +54,6 @@ const {
   metadata,
   entryLists,
   crumbs,
-  railLinks,
   subtitleLabel,
 } = Astro.props;
 
@@ -91,12 +90,4 @@ const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});
   metadata={metadata}
   entryLists={entryLists}
   pagefindIgnore={true}
->
-  {railLinks.length > 0 && (
-    <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-      {railLinks.map((link) => (
-        <a href={link.href}>{link.label}</a>
-      ))}
-    </nav>
-  )}
-</EntryDetailPage>
+/>

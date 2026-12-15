@@ -145,6 +145,9 @@ const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {});
     { label: "Home", href: url("/") },
     { label: sysConfig.label, href: url(`/${system}/`) },
     { label: cls.name, href: classHref },
+    ...(featureHref && featureName
+      ? [{ label: featureName, href: featureHref }]
+      : []),
     { label: trait.name },
   ]}
   name={trait.name}
@@ -169,11 +172,4 @@ const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {});
     type: "class-trait",
     system: sysConfig.label,
   }}
->
-  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-    <a href={classHref}>← {cls.name} class</a>
-    {featureHref && featureName && (
-      <a href={featureHref}>Class feature: {featureName}</a>
-    )}
-  </nav>
-</EntryDetailPage>
+/>

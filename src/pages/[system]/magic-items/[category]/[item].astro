@@ -135,6 +135,16 @@ const orderedTagIds = buildOrderedTagIds(item, bookMetaMap, tagMap);
   summary={item.summary}
   body={formattedBody}
   patchBooks={patchBooks}
+  entryLists={
+    rulesHref
+      ? [
+          {
+            label: "Rules",
+            items: [{ name: `${categoryPlural} Rules`, href: url(rulesHref) }],
+          },
+        ]
+      : undefined
+  }
   pagefindFilters={[getSystemSearchFilter(item.system), "type:magic-item"]}
   pagefindMeta={{
     title: item.name,
@@ -144,10 +154,6 @@ const orderedTagIds = buildOrderedTagIds(item, bookMetaMap, tagMap);
     system: sysConfig.label,
   }}
 >
-  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-    {rulesHref && <a href={url(rulesHref)}>{categoryPlural} rules</a>}
-    <a href={categoryHref}>Browse all {categoryPlural.toLowerCase()}</a>
-  </nav>
   {bonusPricingTip && (
     <p slot="after-meta" class="magic-item-price-note browse-detail-wrap">
       <span><strong>Price:</strong> {item.price}</span>

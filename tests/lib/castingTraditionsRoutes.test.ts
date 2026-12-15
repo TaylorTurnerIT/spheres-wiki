@@ -127,7 +127,7 @@ describe("castingTraditions detail routes & metadata helpers", () => {
       }),
     ).toEqual({
       Type: "General Drawback",
-      Buyoff: "feat",
+      Buyoff: "Feat",
       "Max Repeat": "2",
     });
 
@@ -140,7 +140,7 @@ describe("castingTraditions detail routes & metadata helpers", () => {
         true,
       ),
     ).toEqual({
-      "Magic Type": "arcane",
+      "Magic Type": "Arcane",
       "Casting Ability Modifier": "INT",
     });
 

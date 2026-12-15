@@ -34,7 +34,7 @@ import type {
 } from "@/lib/types";
 
 type Crumb = { label: string; href?: string };
-type RailLink = { label: string; href: string };
+type DetailMetaValue = string | { text: string; href?: string };
 type EntryListSection = {
   label: string;
   items: { name: string; href?: string }[];
@@ -51,7 +51,7 @@ export interface ClassFeaturePageProps {
   edition?: EditionInfo;
   supersededByPolished: boolean;
   patchBooks: string[];
-  metadata: Record<string, string>;
+  metadata: Record<string, DetailMetaValue>;
 }
 
 export interface ArchetypeFeaturePageProps {
@@ -65,10 +65,9 @@ export interface ArchetypeFeaturePageProps {
   edition?: EditionInfo;
   supersededByPolished: boolean;
   patchBooks: string[];
-  metadata: Record<string, string>;
+  metadata: Record<string, DetailMetaValue>;
   entryLists: EntryListSection[];
   crumbs: Crumb[];
-  railLinks: RailLink[];
   subtitleLabel: string;
 }
 
@@ -203,7 +202,10 @@ export function buildClassFeatureStaticPaths(
         supersededByPolished: isSuperseded(feature),
         patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
         metadata: {
-          Class: cls.name,
+          Class: {
+            text: cls.name,
+            href: urlFn(`/${feature.system}/classes/${cls.id}/`),
+          },
           Level: levelLabel(feature.level),
         },
       } satisfies ClassFeaturePageProps,
@@ -246,7 +248,12 @@ function buildArchetypeFeatureNav(
   owner: ResolvedArchetypeFeatureOwner,
   systemLabel: string,
   urlFn: (path: string) => string,
-): { crumbs: Crumb[]; railLinks: RailLink[]; subtitleLabel: string } {
+): {
+  crumbs: Crumb[];
+  subtitleLabel: string;
+  classHref?: string;
+  archetypeHref?: string;
+} {
   const { feature, cls, archetype } = owner;
   const isSpheresClass = cls.system === feature.system;
   const classHref = isSpheresClass
@@ -265,25 +272,21 @@ function buildArchetypeFeatureNav(
         { label: "Alternate Class Features" },
         { label: feature.name },
       ],
-      railLinks: classHref
-        ? [{ label: `← ${cls.name} class`, href: classHref }]
-        : [],
       subtitleLabel: `${cls.name} Alternate Class Feature`,
+      classHref,
     };
   }
 
-  const arcHref = urlFn(archetypeDetailPath(archetype));
+  const archetypeHref = urlFn(archetypeDetailPath(archetype));
   return {
     crumbs: [
       ...baseCrumbs,
-      { label: archetype.name, href: arcHref },
+      { label: archetype.name, href: archetypeHref },
       { label: feature.name },
     ],
-    railLinks: [
-      { label: `← ${archetype.name}`, href: `${arcHref}#${feature.id}` },
-      ...(classHref ? [{ label: `← ${cls.name} class`, href: classHref }] : []),
-    ],
     subtitleLabel: `${archetype.name} (${cls.name})`,
+    classHref,
+    archetypeHref,
   };
 }
 
@@ -347,16 +350,20 @@ export function buildArchetypeFeatureStaticPaths(
     const collEntry = allCollEntries.get(entryKey);
     const edition = getEditionInfo(editions, pairingRecord);
     const lookup = lookupForClass(baseFeatureLookups, cls);
-    const { crumbs, railLinks, subtitleLabel } = buildArchetypeFeatureNav(
-      owner,
-      systemLabelOf(feature.system),
-      urlFn,
-    );
-    const metadata = buildArchetypeFeatureMetadata(feature, cls, lookup, {
+    const { crumbs, subtitleLabel, classHref, archetypeHref } =
+      buildArchetypeFeatureNav(owner, systemLabelOf(feature.system), urlFn);
+    const baseMetadata = buildArchetypeFeatureMetadata(feature, cls, lookup, {
       includeReplacesAlters: false,
-      includeClass: true,
-      archetypeLabel: archetype?.name ?? "Alternate Class Feature",
+      includeClass: false,
     });
+    const metadata: Record<string, DetailMetaValue> = {
+      Class: classHref ? { text: cls.name, href: classHref } : cls.name,
+      Archetype:
+        archetype && archetypeHref
+          ? { text: archetype.name, href: archetypeHref }
+          : "Alternate Class Feature",
+      ...baseMetadata,
+    };
     const entryLists = buildArchetypeFeatureEntryLists(
       feature,
       cls,
@@ -385,7 +392,6 @@ export function buildArchetypeFeatureStaticPaths(
         metadata,
         entryLists,
         crumbs,
-        railLinks,
         subtitleLabel,
       } satisfies ArchetypeFeaturePageProps,
       ...editionCacheKey(collEntry, edition?.counterparts),
