@@ -1,6 +1,6 @@
 # Architecture Modularization Plan — Three-Layer Core, PF1e, and Site Split
 
-> **Status:** Architecture specification (scouted 2026-12-15). Execute Option A inside `src/` first; promote to external packages when launching Partner Wiki #1 (see [partner-system-wikis.md](./partner-system-wikis.md)).
+> **Status:** Active January 2027 release gate (Gates 1–4). Execute Option A inside `src/` before `v1.0.0` ships; keep CSS migration on a separate track and promote to external packages when launching Partner Wiki #1 (see [partner-system-wikis.md](./partner-system-wikis.md)).
 
 ## Goal
 
@@ -16,7 +16,7 @@ Separate Spheres Wiki's flat `src/` codebase into three explicit layers connecte
 
 - **Option A (first):** Reorganize inside `src/` (`src/core/`, `src/pf1e/`, `src/spheres/`) with automated import-boundary enforcement (`core` imports nothing from `pf1e` or `spheres`; `pf1e` imports nothing from `spheres`). Preserves a single `tsconfig.json`, `astro check`, Vitest, `classify-ci-changes.mjs`, and `deploy.yml` while proving every public API contract against the live site.
 - **Option B (when Partner Wiki #1 starts):** Promote `src/core/` and `src/pf1e/` to Bun workspace packages (`packages/core`, `packages/pf1e`) or published npm/GitHub packages with explicit subpath `exports` and `"sideEffects": false`.
-- **Timing relative to January `v1.0.0`:** All P0 and P1 items in [january-release-plan.md](./january-release-plan.md) are complete. Avoid mass file moves right before the January launch cutover; land non-moving contract prep or start PR 1 immediately after `v1.0.0` tags.
+- **Timing relative to January `v1.0.0`:** All original P0 and P1 items in [january-release-plan.md](./january-release-plan.md) are complete, so **Option A (Gates 1–4)** is promoted to the new January `v1.0.0` release gate. Keep the CSS migration separate from Gates 1–4, and keep Option B (external workspaces/packages) deferred until Partner Wiki #1 starts.
 
 ---
 
@@ -88,9 +88,9 @@ The scouts surfaced three performance bottlenecks that currently pass under Sphe
 
 ---
 
-## CSS Architecture Decision (Resolve Before PR 2)
+## CSS Architecture Decision (Separate Track After Gates 1–4)
 
-`src/styles/global.css` (~5,300 lines) currently couples base layout, 21 `:root[data-theme=...]` blocks, hardcoded `--clr-power/might/guile/champ` accents, and order-sensitive `@media` overrides. Two viable paths exist when extracting `src/core/`:
+`src/styles/global.css` (~5,300 lines) currently couples base layout, 21 `:root[data-theme=...]` blocks, hardcoded `--clr-power/might/guile/champ` accents, and order-sensitive `@media` overrides. **Keep CSS migration separate from Gates 1–4** so visual diffs stay isolated from JS/Astro structural refactors. Two viable paths exist for the follow-up CSS track:
 
 - **Option 1 — Modular Vanilla CSS with native `@layer` + Astro scoped styles (lowest risk):**
   Split `global.css` into explicit cascade layers (`@layer reset, tokens, base, components, utilities, overrides`), generate system-accent CSS rules from `wiki.config.ts`, and keep LightningCSS + zero new framework dependencies. Preserves the 21-theme runtime customizer (`ThemeBuilder`), `--clr-ns` cascading, `designTokens.test.ts`, and small CSS payloads without rewriting ~100 templates.
@@ -109,12 +109,19 @@ The scouts surfaced three performance bottlenecks that currently pass under Sphe
 
 ---
 
-## Incremental 5-PR Rollout Sequence
+## Incremental Gate Sequence
 
-Each PR keeps `bun run build` green without breaking `spheres.wiki`:
+Gates 1–4 are the January `v1.0.0` modularization gate; Phase 5 runs post-launch when Partner Wiki #1 begins. Each PR keeps `bun run build` green without breaking `spheres.wiki`:
 
-1. **PR 1 — Boundary guards & interface seams (no file moves):** Configure layer boundary rules (`core` / `pf1e` / `spheres`), parameterize `check-links.mjs` and `check-performance.mjs`, and introduce the `WikiConfig`, `EntryPolicy`, and `ClassProgressionProvider` interfaces.
-2. **PR 2 — Extract `src/core/`:** Move domain-agnostic layouts, UI primitives (`EntryCard`, `EntryDetailPage`, `Browse*`, TOC, collapse, theme engine, split UI/DOM preferences, generalized Catalog Hub, search engine) and core validator runners into `src/core/` behind subpath entrypoints. Land the 3 search/icon efficiency fixes here or in a dedicated companion PR.
-3. **PR 3 — Extract `src/pf1e/`:** Move `classProgression`, `classAttachments`, `ArchetypeSwapper`, `favoredClassBonuses`, base feat/magic-item/archetype/prestige modules, `ogl.ts`, and PF1e validators into `src/pf1e/`.
-4. **PR 4 — Isolate `src/spheres/` & invert content loaders:** Move spheres, talents, editions, casting traditions, and Spheres-only validators into `src/spheres/`. Inject `getCollection` and `import.meta.glob` inputs into `resolveEntries` and `contentDir` into `entryDatabase` so `src/core/` has zero `astro:content` or `/src/content/` dependencies.
-5. **PR 5 — Workspace/package extraction (when starting `kineticist.spheres.wiki`):** Promote `src/core/` and `src/pf1e/` to `@spheres-wiki/core` and `@spheres-wiki/pf1e` with subpath `exports`, `"sideEffects": false`, per-package `tsconfig.json`, and updated `.fallowrc.json` (`publicPackages`), `vitest.config.ts`, `classify-ci-changes.mjs`, and `deploy.yml`.
+1. **Gate 1 — Boundary guards & interface seams (no file moves):** Configure Fallow `boundaries` (`core` ⊥ `pf1e`/`spheres`; `pf1e` ⊥ `spheres`) plus `check-idioms.mjs` guards, parameterize `check-links.mjs` and `check-performance.mjs`, and introduce the `WikiConfig`, `EntryTypeDef`, `EntryPolicy`, `ClassProgressionProvider`, and `EntryKindRegistry` interfaces.
+2. **Gate 2 — Extract `src/core/` & fix the 3 search/icon bottlenecks:** Move domain-agnostic layouts, UI primitives (`EntryCard`, `EntryDetailPage`, `Browse*`, TOC, collapse, theme engine, split UI/DOM preferences, generalized Catalog Hub, search engine) and core validator runners into `src/core/` behind narrow subpath entrypoints, and land the three AoN-scale efficiency fixes (`quick-manifest.json` + lazy thumbnails, removing global `<template>` icon injection in `Base.astro`, and native Pagefind preference filtering).
+3. **Gate 3 — Extract `src/pf1e/`:** Move `classProgression`, `classAttachments`, `ArchetypeSwapper`, `favoredClassBonuses`, base feat/magic-item/archetype/prestige modules, `ogl.ts`, and PF1e validators into `src/pf1e/`. Wire `ClassProgressionProvider` for Spheres columns, replace `pf1e` carrier special-casing with `routableClasses`, move `APEX_SHIFTER_TRAIT_IDS` / `PROTEAN_FEAT_IDS` into generic frontmatter, and remove direct `PowerEdition` imports from PF1e components.
+4. **Gate 4 — Isolate `src/spheres/` & invert content loaders:** Move spheres, talents, editions, casting traditions, and Spheres-only validators into `src/spheres/`. Inject `getCollection` and `import.meta.glob` inputs into `resolveEntries` and `contentDir` into `entryDatabase` so `src/core/` has zero `astro:content` or `/src/content/` dependencies.
+5. **Phase 5 (post-v1.0.0) — Workspace/package extraction (when starting `kineticist.spheres.wiki`):** Promote `src/core/` and `src/pf1e/` to `@spheres-wiki/core` and `@spheres-wiki/pf1e` with subpath `exports`, per-package `tsconfig.json`, and updated `.fallowrc.json` (`publicPackages`), `vitest.config.ts`, `classify-ci-changes.mjs`, and `deploy.yml`.
+
+### January Gate Exit Criteria
+
+- Zero Fallow `boundaries`, `circular-dependencies`, or `mixed-client-server-barrel` violations across `.ts` and `.astro`.
+- Zero `SYSTEMS`, `"power"|"might"|"guile"|"champions"`, or `PowerEdition` references inside `src/core/` or `src/pf1e/`.
+- Zero `astro:content` or `/src/content/` references inside `src/core/`.
+- Full `bun run build` green (Vitest, Biome, `check-idioms`, `fallow-audit`, `astro check`, Pagefind, route/link/TOC/performance budgets, and 200 KB Vite chunk limit).
