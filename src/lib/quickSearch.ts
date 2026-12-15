@@ -3,7 +3,10 @@
 // Features categorized results, 32px icon/avatar alignment, relevance scoring,
 // full keyboard navigation, and global '/' shortcut.
 
+import { escapeHtml } from "@/core/lib/html";
+import { loadPagefind, type PagefindClient } from "@/core/lib/pagefindClient";
 import {
+  buildPagefindPreferenceFilters,
   type ContentPreferences,
   isEntryVisibleForPreferences,
   readPreferences,
@@ -15,24 +18,67 @@ import {
   renderResultsPanel,
   renderSearchErrorPanel,
 } from "@/lib/headerSearchClient";
-import { loadPagefind, type PagefindClient } from "@/lib/pagefindClient";
 
-const classImages = import.meta.glob<{ default: { src: string } }>(
-  "../assets/class-images/*.png",
-  { eager: true },
-);
-const classImageMap: Record<string, string> = Object.fromEntries(
-  Object.entries(classImages).map(([p, mod]) => [
-    p.split("/").pop()?.split(".")[0] ?? "",
-    mod.default.src,
-  ]),
-);
+interface QuickSphereIconEntry {
+  src: string;
+  inset?: boolean;
+}
+
+interface QuickManifestPayload {
+  entries: any[];
+  sphereIcons?: Record<string, QuickSphereIconEntry>;
+  vectorIcons?: string[];
+  classImages?: Record<string, string>;
+}
 
 const QUICK_SEARCH_DEBOUNCE_MS = 180;
 let pagefindReady = false;
 let browseManifest: any[] = [];
+let classImageMap: Record<string, string> = {};
+let manifestSphereIconTemplates: Record<string, string> = {};
 let browseManifestPromise: Promise<boolean> | null = null;
 let searchSerial = 0;
+
+function buildSphereIconTemplatesFromPayload(
+  payload: QuickManifestPayload,
+): Record<string, string> {
+  const templates: Record<string, string> = {};
+  for (const [name, icon] of Object.entries(payload.sphereIcons ?? {})) {
+    if (!icon?.src) continue;
+    const cls = icon.inset
+      ? "search-panel-sphere-icon sphere-icon-img--inset"
+      : "search-panel-sphere-icon";
+    templates[name] =
+      `<img class="${cls}" src="${escapeHtml(icon.src)}" alt="" width="32" height="32" loading="lazy" decoding="async" />`;
+  }
+  for (const name of payload.vectorIcons ?? []) {
+    if (!name || Object.hasOwn(templates, name)) continue;
+    templates[name] =
+      `<svg class="search-panel-sphere-icon" width="32" height="32" aria-hidden="true"><use href="#si-${escapeHtml(name)}"/></svg>`;
+  }
+  return templates;
+}
+
+function applyQuickManifestPayload(payload: unknown): void {
+  if (Array.isArray(payload)) {
+    browseManifest = payload;
+    return;
+  }
+  if (
+    payload &&
+    typeof payload === "object" &&
+    Array.isArray((payload as QuickManifestPayload).entries)
+  ) {
+    const typed = payload as QuickManifestPayload;
+    browseManifest = typed.entries;
+    if (typed.classImages && typeof typed.classImages === "object") {
+      classImageMap = typed.classImages;
+    }
+    manifestSphereIconTemplates = buildSphereIconTemplatesFromPayload(typed);
+    return;
+  }
+  throw new Error("Invalid search manifest payload");
+}
 
 function ensureNarrowSearchStyles(): void {
   if (
@@ -65,18 +111,17 @@ async function fetchPagefind(): Promise<{
 async function loadBrowseManifest(): Promise<boolean> {
   if (browseManifest.length > 0) return true;
   if (!browseManifestPromise) {
-    browseManifestPromise = fetch(`${import.meta.env.BASE_URL}search/data.json`)
+    browseManifestPromise = fetch(
+      `${import.meta.env.BASE_URL}search/quick-manifest.json`,
+    )
       .then((r) => {
         if (!r.ok) {
           throw new Error(`Search manifest request failed: ${r.status}`);
         }
         return r.json();
       })
-      .then((entries: unknown) => {
-        if (!Array.isArray(entries)) {
-          throw new Error("Invalid search manifest payload");
-        }
-        browseManifest = entries;
+      .then((payload: unknown) => {
+        applyQuickManifestPayload(payload);
         return true;
       })
       .catch(() => {
@@ -87,7 +132,6 @@ async function loadBrowseManifest(): Promise<boolean> {
   return browseManifestPromise;
 }
 
-// fallow-ignore-next-line complexity
 function handleSearchKeydown(
   e: KeyboardEvent,
   input: HTMLInputElement,
@@ -162,7 +206,6 @@ function toManifestSearchItem(entry: any): HeaderSearchItem {
   };
 }
 
-// fallow-ignore-next-line complexity
 function queryBrowseManifest(
   query: string,
   seenUrls: Set<string>,
@@ -185,7 +228,6 @@ function queryBrowseManifest(
   return items;
 }
 
-// fallow-ignore-next-line complexity
 function toPagefindSearchItem(r: any): HeaderSearchItem {
   const meta = r.meta || {};
   const type = detectEntryType(meta.type, r.url);
@@ -209,7 +251,6 @@ function toPagefindSearchItem(r: any): HeaderSearchItem {
   };
 }
 
-// fallow-ignore-next-line complexity
 async function queryPagefind(
   query: string,
   seenUrls: Set<string>,
@@ -222,7 +263,8 @@ async function queryPagefind(
     return { items: [], total: 0, ok };
   }
   try {
-    const search = await pf.search(query);
+    const filters = buildPagefindPreferenceFilters(prefs);
+    const search = await pf.search(query, { filters });
     if (signal.aborted || serial !== searchSerial) {
       return { items: [], total: 0, ok: true };
     }
@@ -292,14 +334,13 @@ function isFocusInsideSearch(
   );
 }
 
-export interface QuickSearchOptions {
+interface QuickSearchOptions {
   input: HTMLInputElement;
   resultsDiv: HTMLElement;
   iconBtn?: HTMLButtonElement | null;
   signal: AbortSignal;
 }
 
-// fallow-ignore-next-line complexity
 export function attachQuickSearch({
   input,
   resultsDiv,
@@ -409,7 +450,7 @@ export function attachQuickSearch({
       classImageMap,
       query,
       totalCount,
-      sphereIconTemplates,
+      { ...manifestSphereIconTemplates, ...sphereIconTemplates },
       optionIdPrefix,
     );
     showQuickSearchPanel(html, totalRendered);

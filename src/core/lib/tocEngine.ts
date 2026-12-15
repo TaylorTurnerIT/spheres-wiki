@@ -155,7 +155,7 @@ function isNavHidden(nav: HTMLElement): boolean {
   return window.getComputedStyle(nav).display === "none";
 }
 
-export interface TocEngineOptions {
+interface TocEngineOptions {
   nav: HTMLElement;
   /** Applies the active-section state. Default: toggle `is-active` on categories. */
   applyActive?: (categories: HTMLElement[], active: HTMLElement | null) => void;

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { CHANGELOG_ENTRIES } from "../../src/data/changelog";
 import {
   buildBreadcrumbJsonLd,
   serializeBreadcrumbJsonLd,
-} from "../../src/lib/breadcrumbJsonLd";
+} from "../../src/core/lib/breadcrumbJsonLd";
+import { CHANGELOG_ENTRIES } from "../../src/data/changelog";
 import { buildRssXml, changelogEntryId } from "../../src/lib/rssFeed";
 
 const SITE = new URL("https://spheres.wiki");

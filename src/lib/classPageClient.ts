@@ -7,7 +7,10 @@
  * - mobile outline auto-close
  * - AbortController teardown on Astro View Transition swap (SPEC V25/V77)
  */
-import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
+import {
+  bindCollapseToggle,
+  setCollapsibleState,
+} from "@/core/lib/collapseClient";
 import { applyDomPreferenceFilters } from "@/lib/preferencesDomClient";
 
 /** ArchetypeSwapper fires this after it rebuilds the class feature cards. */

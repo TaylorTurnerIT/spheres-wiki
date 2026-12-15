@@ -1,8 +1,8 @@
 ---
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
-import { url } from '@/lib/url';
+import Breadcrumb from '@/core/components/Breadcrumb.astro';
+import { url } from '@/core/lib/url';
 import type { BookMeta } from '@/lib/types';
 
 interface Props {
@@ -86,7 +86,7 @@ const covers = coverResults.filter(
 </header>
 
 <script>
-  import { initSystemCollageShuffle } from "@/lib/systemCollageShuffle";
+  import { initSystemCollageShuffle } from "@/core/lib/systemCollageShuffle";
 
   initSystemCollageShuffle();
 </script>

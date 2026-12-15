@@ -609,4 +609,73 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
       resultsDiv.querySelector(".search-panel-item.is-selected"),
     ).toBeNull();
   });
+
+  it("fetches quick-manifest.json and lazily renders sphere icons and class thumbnails without DOM icon templates", async () => {
+    vi.resetModules();
+    const { attachQuickSearch: attachFreshQuickSearch } = await import(
+      "../../src/lib/quickSearch"
+    );
+
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        entries: [
+          {
+            url: "/power/alteration/",
+            title: "Alteration",
+            system: "Spheres of Power",
+            type: "sphere",
+            icon: "alteration",
+            tags: "",
+          },
+          {
+            url: "/power/classes/shifter/",
+            title: "Shifter",
+            system: "Spheres of Power",
+            type: "class",
+            subtitle: "Alteration specialist",
+            tags: "class",
+          },
+        ],
+        sphereIcons: {
+          alteration: { src: "/_astro/alteration.webp", inset: true },
+        },
+        vectorIcons: ["fallback-sphere"],
+        classImages: {
+          shifter: "/_astro/shifter.png",
+        },
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.body.innerHTML = `
+      <input id="page-search" type="search" />
+      <div id="search-results" role="listbox" hidden></div>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+
+    attachFreshQuickSearch({ input, resultsDiv, signal: controller.signal });
+
+    input.value = "alter";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+
+    await vi.waitFor(() => {
+      expect(resultsDiv.querySelectorAll(".search-panel-item")).toHaveLength(2);
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith("/search/quick-manifest.json");
+    const sphereImg = resultsDiv.querySelector<HTMLImageElement>(
+      'img[src="/_astro/alteration.webp"]',
+    );
+    expect(sphereImg).not.toBeNull();
+    expect(sphereImg?.classList.contains("sphere-icon-img--inset")).toBe(true);
+    expect(sphereImg?.getAttribute("loading")).toBe("lazy");
+
+    const classImg = resultsDiv.querySelector<HTMLImageElement>(
+      'img[src="/_astro/shifter.png"]',
+    );
+    expect(classImg).not.toBeNull();
+    expect(classImg?.classList.contains("search-panel-class-img")).toBe(true);
+  });
 });

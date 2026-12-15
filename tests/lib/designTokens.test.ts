@@ -7,7 +7,7 @@ import {
   THEME_TOKEN_KEYS,
   THEMES,
 } from "@/config/themes";
-import { parseHex, wcagContrast } from "@/lib/colorMath";
+import { parseHex, wcagContrast } from "@/core/lib/colorMath";
 import {
   DEFAULT_TIER_MIXES,
   deriveTagTiers,
@@ -184,8 +184,8 @@ describe("design tokens and theme contrast", () => {
       "src/styles/global.css",
       "src/pages/tags/[tag].astro",
       "src/pages/recent-changes/index.astro",
-      "src/components/ArticleTOC.astro",
-      "src/components/TableOfContents.astro",
+      "src/core/components/ArticleTOC.astro",
+      "src/core/components/TableOfContents.astro",
     ].map(readSrc);
     for (const source of sources) {
       expect(source).not.toMatch(/--clr-(link|heading|system)\b/);
@@ -213,7 +213,7 @@ describe("navigation and layout contracts", () => {
   });
 
   it("toggles carousel arrows by class so the mobile CSS can hide them", () => {
-    const carousel = readSrc("src/components/StoreCarousel.astro");
+    const carousel = readSrc("src/core/components/StoreCarousel.astro");
     expect(carousel).not.toContain(".style.display");
     expect(carousel.match(/<button type="button"/g)).toHaveLength(2);
   });

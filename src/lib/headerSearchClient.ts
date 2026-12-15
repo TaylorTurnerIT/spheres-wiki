@@ -2,9 +2,9 @@
 // Header search bar and quick-search panel client logic.
 
 import { SYSTEMS } from "@/config/site";
-import { escapeHtml } from "@/lib/html";
+import { escapeHtml } from "@/core/lib/html";
+import { url } from "@/core/lib/url";
 import { getSphereSubtitle } from "@/lib/searchData";
-import { url } from "@/lib/url";
 
 export interface HeaderSearchItem {
   url: string;
@@ -81,7 +81,6 @@ function extractClassName(itemUrl: string): string {
   return "";
 }
 
-// fallow-ignore-next-line complexity
 export function detectEntryType(rawType?: string, itemUrl?: string): string {
   const type = (rawType || "")
     .replace(/^type:/, "")
@@ -110,85 +109,89 @@ function formatMagicItemSubtitle({
   return system ? `${system} · Magic Item` : "Magic Item";
 }
 
-// fallow-ignore-next-line complexity
-export function formatSubtitle(item: HeaderSearchItem): string {
-  const { type, system, sphere, url: itemUrl } = item;
-
-  if (type === "sphere") {
-    return getSphereSubtitle(system);
-  }
-
-  if (type === "talent" || type === "feat") {
-    const parent = extractSphere(itemUrl, sphere);
-    if (parent) return `${parent} · ${type}`;
-    if (system) return `${system} · ${type}`;
-    return type === "talent" ? "Talent" : "Feat";
-  }
-
-  if (type === "class") {
-    const sub = item.subtitle;
-    if (sub) return `Class · ${sub}`;
-    return system ? `Class · ${system}` : "Class";
-  }
-
-  if (type === "archetype" || type === "class-trait") {
-    const cls = extractClassName(itemUrl);
-    const label = type === "archetype" ? "Archetype" : "Trait";
-    return cls ? `${label} · ${cls}` : label;
-  }
-
-  if (type === "article") {
-    return system ? `Article · ${system}` : "Article";
-  }
-
-  if (type === "magic-item") return formatMagicItemSubtitle(item);
-
-  return system ? `${system} · ${type}` : type;
+function formatTalentOrFeatSubtitle(item: HeaderSearchItem): string {
+  const parent = extractSphere(item.url, item.sphere);
+  if (parent) return `${parent} · ${item.type}`;
+  if (item.system) return `${item.system} · ${item.type}`;
+  return item.type === "talent" ? "Talent" : "Feat";
 }
 
-// fallow-ignore-next-line complexity
+function formatClassSubtitle(item: HeaderSearchItem): string {
+  if (item.subtitle) return `Class · ${item.subtitle}`;
+  return item.system ? `Class · ${item.system}` : "Class";
+}
+
+function formatClassAttachmentSubtitle(item: HeaderSearchItem): string {
+  const cls = extractClassName(item.url);
+  const label = item.type === "archetype" ? "Archetype" : "Trait";
+  return cls ? `${label} · ${cls}` : label;
+}
+
+export function formatSubtitle(item: HeaderSearchItem): string {
+  switch (item.type) {
+    case "sphere":
+      return getSphereSubtitle(item.system);
+    case "talent":
+    case "feat":
+      return formatTalentOrFeatSubtitle(item);
+    case "class":
+      return formatClassSubtitle(item);
+    case "archetype":
+    case "class-trait":
+      return formatClassAttachmentSubtitle(item);
+    case "article":
+      return item.system ? `Article · ${item.system}` : "Article";
+    case "magic-item":
+      return formatMagicItemSubtitle(item);
+    default:
+      return item.system ? `${item.system} · ${item.type}` : item.type;
+  }
+}
+
+function scoreTitleMatch(title: string, q: string): number {
+  if (title === q) return 1000;
+  if (title.startsWith(q)) return 600;
+  if (
+    title.includes(` ${q}`) ||
+    title.includes(`(${q}`) ||
+    title.includes(`- ${q}`)
+  ) {
+    return 400;
+  }
+  return title.includes(q) ? 200 : 0;
+}
+
+function scoreEntityBoost(
+  item: HeaderSearchItem,
+  title: string,
+  sphere: string,
+  subtitle: string,
+  q: string,
+): number {
+  let boost = 0;
+  if (item.type === "sphere" && (title === q || title.startsWith(q))) {
+    boost += 800;
+  }
+  if (sphere && (sphere === q || sphere.startsWith(q))) {
+    boost += 350;
+  }
+  if (item.type === "class") {
+    if (title.startsWith(q)) boost += 500;
+    else if (subtitle.includes(q)) boost += 450;
+  }
+  return boost;
+}
+
 export function scoreSearchItem(item: HeaderSearchItem, query: string): number {
   const q = query.trim().toLowerCase();
   if (!q) return 0;
   const title = (item.title || "").toLowerCase();
   const sphere = (item.sphere || "").toLowerCase();
   const subtitle = (item.subtitle || "").toLowerCase();
-  const type = item.type;
 
-  let score = 0;
-
-  // Title matching
-  if (title === q) {
-    score += 1000;
-  } else if (title.startsWith(q)) {
-    score += 600;
-  } else if (
-    title.includes(` ${q}`) ||
-    title.includes(`(${q}`) ||
-    title.includes(`- ${q}`)
-  ) {
-    score += 400;
-  } else if (title.includes(q)) {
-    score += 200;
-  }
-
-  // Primary entity boosts when matching query prefix
-  if (type === "sphere" && (title === q || title.startsWith(q))) {
-    score += 800;
-  }
-
-  // Associated sphere items (talents/feats in matched sphere)
-  if (sphere && (sphere === q || sphere.startsWith(q))) {
-    score += 350;
-  }
-
-  // Class subtitle association (e.g. "Alteration specialist")
-  if (type === "class") {
-    if (title.startsWith(q)) score += 500;
-    else if (subtitle.toLowerCase().includes(q)) score += 450;
-  }
-
-  // Tag matches
+  let score =
+    scoreTitleMatch(title, q) +
+    scoreEntityBoost(item, title, sphere, subtitle, q);
   if (
     item.tags?.some(
       (t) => t.toLowerCase() === q || t.toLowerCase().startsWith(q),
@@ -196,7 +199,6 @@ export function scoreSearchItem(item: HeaderSearchItem, query: string): number {
   ) {
     score += 100;
   }
-
   return score;
 }
 
@@ -301,7 +303,6 @@ function resolveSystemLogo(item: HeaderSearchItem): string {
   return sys ? `system-${sys}` : "system-wiki";
 }
 
-// fallow-ignore-next-line complexity
 function renderItemIcon(
   item: HeaderSearchItem,
   classImageMap: Record<string, string>,
@@ -361,7 +362,6 @@ export function renderSearchErrorPanel(query: string): string {
     `;
 }
 
-// fallow-ignore-next-line complexity
 export function renderResultsPanel(
   groups: Map<string, HeaderSearchItem[]>,
   classImageMap: Record<string, string>,

@@ -3,6 +3,8 @@
  * progression table and both page outlines from a `SwapPlan`, in place (SPEC
  * V52), and restores the server markup before the next selection.
  */
+
+import { levelLabel, ordinal } from "@/core/lib/levelLabel";
 import {
   minLevel,
   partlyReplaced,
@@ -18,7 +20,6 @@ import {
   applyTableSwap,
   tableLevels,
 } from "@/lib/archetypeSwapTable";
-import { levelLabel, ordinal } from "@/lib/levelLabel";
 
 export interface RenderedSwapFeature extends SwapFeature {
   /** Compiled markdown body */

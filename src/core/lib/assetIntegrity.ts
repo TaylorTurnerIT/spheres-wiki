@@ -1,4 +1,4 @@
-export type AssetContent = {
+type AssetContent = {
   path: string;
   contents: string;
 };

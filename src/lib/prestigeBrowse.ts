@@ -2,6 +2,7 @@
  * Prestige class browse manifest builder for `/prestige-classes/`.
  */
 import { SYSTEMS } from "@/config/site";
+import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
@@ -15,7 +16,6 @@ import { contentEntryKey } from "@/lib/entryIdentity";
 import { extractEntrySummary } from "@/lib/entrySummary";
 import { systemCssKey } from "@/lib/systems";
 import type { BookMeta, ClassEntry } from "@/lib/types";
-import { url } from "@/lib/url";
 
 export { browseSystemOptions as prestigeSystemOptions } from "@/lib/browseRow";
 

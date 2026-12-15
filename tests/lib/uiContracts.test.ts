@@ -43,7 +43,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("renders store md SectionHeading instances with the eyebrow variant (#20)", () => {
-    const heading = readSrc("src/components/SectionHeading.astro");
+    const heading = readSrc("src/core/components/SectionHeading.astro");
     const store = readSrc("src/pages/store/index.astro");
     expect(heading).toContain('level ?? (size === "md" ? "eyebrow" : "group")');
     const mdCalls = store.match(/<SectionHeading[^>]*size="md"[^>]*\/>/g) ?? [];
@@ -257,7 +257,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("renders every mobile outline through the shared MobileToc (V49)", () => {
-    const shared = readSrc("src/components/MobileToc.astro");
+    const shared = readSrc("src/core/components/MobileToc.astro");
     expect(shared).toContain('<summary class="sphere-mobile-toc-summary">');
     for (const consumerPath of [
       "src/layouts/ArticlePage.astro",
@@ -267,7 +267,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     ]) {
       const consumer = readSrc(consumerPath);
       expect(consumer).toMatch(
-        /import MobileToc from ["']@\/components\/MobileToc\.astro["'];/,
+        /import MobileToc from ["']@\/core\/components\/MobileToc\.astro["'];/,
       );
       expect(consumer).toContain("<MobileToc");
       expect(consumer).not.toContain("sphere-mobile-toc-summary");
@@ -276,7 +276,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("keeps the feat catalog a continuous table under two control rows", () => {
     const table = readSrc("src/components/BrowseTable.astro");
-    const controls = readSrc("src/components/BrowseControls.astro");
+    const controls = readSrc("src/core/components/BrowseControls.astro");
     const client = readSrc("src/lib/browseFilterClient.ts");
     const feats = readSrc("src/pages/feats/index.astro");
 
@@ -302,7 +302,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("keeps summary content valid and the closed archetype selector under the outline", () => {
-    const card = readSrc("src/components/EntryCard.astro");
+    const card = readSrc("src/core/components/EntryCard.astro");
     const swapper = readSrc("src/components/ArchetypeSwapper.astro");
 
     // <summary> allows phrasing content only.
@@ -416,7 +416,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(prefsPage).not.toContain("pref-toggle-track");
     expect(prefsPage).not.toContain("pref-toggle-thumb");
     expect(prefsPage).toContain(
-      'import InfoTooltip from "@/components/InfoTooltip.astro"',
+      'import InfoTooltip from "@/core/components/InfoTooltip.astro"',
     );
     expect(prefsPage).toContain("Not sure? Stick with Polished.");
     const editionGroup =
@@ -567,7 +567,7 @@ describe("tag pill box model", () => {
   });
 
   it("keeps TagBadge free of scoped pill overrides", () => {
-    const badge = readSrc("src/components/TagBadge.astro");
+    const badge = readSrc("src/core/components/TagBadge.astro");
     const style = badge.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? "";
     expect(style).toContain(".talent-tag-system");
     expect(style).not.toMatch(/\.talent-tag(?![\w-])/);
@@ -712,7 +712,7 @@ describe("unified tooltip contract", () => {
   it("uses InfoTooltip in casting-traditions builder instead of raw title= builder-catalog-info", () => {
     const page = readSrc("src/pages/power/casting-traditions/index.astro");
     expect(page).toContain(
-      'import InfoTooltip from "@/components/InfoTooltip.astro"',
+      'import InfoTooltip from "@/core/components/InfoTooltip.astro"',
     );
     expect(page).toContain('id="builder-catalog-backup-tip"');
     expect(page).not.toContain("builder-catalog-info");
@@ -720,11 +720,11 @@ describe("unified tooltip contract", () => {
 
   it("drives both .tag-wrapper[data-tt-name] and [data-tooltip] through #global-tag-tooltip with unified styling", () => {
     const base = readSrc("src/layouts/Base.astro");
-    const client = readSrc("src/lib/globalTooltipClient.ts");
+    const client = readSrc("src/core/lib/globalTooltipClient.ts");
     const css = readSrc("src/styles/global.css");
 
     expect(base).toContain(
-      'import { initGlobalTooltipRuntime } from "@/lib/globalTooltipClient"',
+      'import { initGlobalTooltipRuntime } from "@/core/lib/globalTooltipClient"',
     );
     expect(base).toContain("initGlobalTooltipRuntime()");
     expect(client).toContain(".tag-wrapper[data-tt-name], [data-tooltip]");
@@ -748,7 +748,7 @@ describe("unified tooltip contract", () => {
 
 describe("collapsible EntryCard accessibility contract", () => {
   it("uses a stretched disclosure button so tag links and detail links stay real clickable <a> elements without nested interactive controls", () => {
-    const entryCard = readSrc("src/components/EntryCard.astro");
+    const entryCard = readSrc("src/core/components/EntryCard.astro");
     const css = readSrc("src/styles/global.css");
 
     expect(entryCard).toContain(
@@ -806,7 +806,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("sets accessible tablist/button/breadcrumb semantics", () => {
     const tabs = readSrc("src/components/TabbedContent.astro");
-    const crumb = readSrc("src/components/Breadcrumb.astro");
+    const crumb = readSrc("src/core/components/Breadcrumb.astro");
     expect(tabs).toContain('role="tablist" aria-label={tabListLabel}');
     expect(tabs).toContain('type="button"');
     expect(crumb).toContain('aria-current={isLast ? "page" : undefined}');

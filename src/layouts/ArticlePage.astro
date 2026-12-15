@@ -1,15 +1,15 @@
 ---
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 import WikiPage from "@/layouts/WikiPage.astro";
 import BookCard from "@/components/BookCard.astro";
-import ArticleTOC from "@/components/ArticleTOC.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
+import ArticleTOC from "@/core/components/ArticleTOC.astro";
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import EditionSwitcher from "@/components/EditionSwitcher.astro";
-import MobileToc from "@/components/MobileToc.astro";
-import PagefindMetadata from "@/components/PagefindMetadata.astro";
+import MobileToc from "@/core/components/MobileToc.astro";
+import PagefindMetadata from "@/core/components/PagefindMetadata.astro";
 import { SYSTEMS } from "@/config/site";
 import type { EditionInfo } from "@/lib/editionCounterparts";
-import { buildTocTree, type RenderedHeading } from "@/lib/articleToc";
+import { buildTocTree, type RenderedHeading } from "@/core/lib/articleToc";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import {
   classifyEntryProvenance,
@@ -122,5 +122,5 @@ const pageDescription =
 <script>
   // Must load here (not in ArticleTOC.astro) because ArticleTOC can be rendered
   // inside <template> tags by TabbedContent, where scripts are inert.
-  import '@/lib/articleTocClient';
+  import '@/core/lib/articleTocClient';
 </script>

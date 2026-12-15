@@ -8,12 +8,21 @@ export interface PagefindResultHandle {
   data(): Promise<SearchResult>;
 }
 
+interface PagefindCompoundFilter {
+  none?: string[];
+  any?: string[];
+  all?: string[];
+  not?: string[];
+}
+
+export type PagefindFilterValue = string | string[] | PagefindCompoundFilter;
+
 export interface PagefindClient {
   options(options: { excerptLength: number }): Promise<void>;
   init(): Promise<void>;
   search(
     query: string,
-    options?: { filters?: Record<string, string> },
+    options?: { filters?: Record<string, PagefindFilterValue> },
   ): Promise<{ results: PagefindResultHandle[] }>;
 }
 

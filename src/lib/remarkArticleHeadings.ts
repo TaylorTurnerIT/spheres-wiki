@@ -1,5 +1,5 @@
 import { visit } from "unist-util-visit";
-import { EXCLUDE_SENTINEL } from "./articleToc";
+import { EXCLUDE_SENTINEL } from "@/core/lib/articleToc";
 
 const ARTICLE_FILE_RE = /(?:^|\/)articles\/[^/]+\.md$/;
 const SOURCE_EMPHASIS_RE = /^\(Source:\s*([^)]+)\)\s*$/i;

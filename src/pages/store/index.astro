@@ -1,10 +1,10 @@
 ---
 import WikiPage from '@/layouts/WikiPage.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
+import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import BookCard from '@/components/BookCard.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import SectionHeading from '@/core/components/SectionHeading.astro';
 import StoreBar from '@/components/StoreBar.astro';
-import StoreCarousel from '@/components/StoreCarousel.astro';
+import StoreCarousel from '@/core/components/StoreCarousel.astro';
 import { getCollEntriesMap, resolveEntries } from '@/lib/resolveEntries';
 import {
   CORE_BOOK_SLUGS,
@@ -13,7 +13,7 @@ import {
   latestReleases,
   publisherSlug,
 } from '@/lib/bookCuration';
-import { url } from '@/lib/url';
+import { url } from '@/core/lib/url';
 import type { BookMeta } from '@/lib/types';
 
 const { bookMetaMap } = await resolveEntries();

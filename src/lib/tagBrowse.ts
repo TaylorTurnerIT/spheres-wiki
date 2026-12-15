@@ -2,17 +2,17 @@
  * Tag browse manifest builder for `/tags/`.
  */
 import { SYSTEMS } from "@/config/site";
+import { mdLinksToHtml } from "@/core/lib/mdLinks";
+import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   stripMarkdownInline,
 } from "@/lib/browseRow";
-import { mdLinksToHtml } from "@/lib/mdLinks";
 import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { ResolvedMaps, TagEntry } from "@/lib/types";
-import { url } from "@/lib/url";
 
 export { browseSystemOptions as tagSystemOptions } from "@/lib/browseRow";
 

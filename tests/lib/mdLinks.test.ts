@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mdLinksToHtml } from "@/lib/mdLinks";
+import { mdLinksToHtml } from "@/core/lib/mdLinks";
 
 describe("mdLinksToHtml", () => {
   it("converts markdown links to anchors", () => {

@@ -12,7 +12,7 @@
  * selects without JS; the shared client module (`browseFilterClient.ts`)
  * enhances them via `createTomSelect()` on `astro:page-load` (SPEC §5, V25).
  */
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 
 type Option = { value: string; text: string };
 

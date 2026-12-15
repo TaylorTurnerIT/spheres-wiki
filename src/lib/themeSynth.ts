@@ -16,7 +16,7 @@ import {
   rgbToOklch,
   simulateCvd,
   wcagContrast,
-} from "./colorMath";
+} from "@/core/lib/colorMath";
 import {
   AUDIT_ACCENTS,
   type AuditAccent,
@@ -54,7 +54,7 @@ export interface ThemeSpec {
   roleHueOverrides?: RoleHueOverrides;
 }
 
-export interface ThemeRecipe extends ThemeSpec {
+interface ThemeRecipe extends ThemeSpec {
   id: string;
   name: string;
   description: string;
@@ -63,7 +63,7 @@ export interface ThemeRecipe extends ThemeSpec {
   minContrast: number;
 }
 
-export interface NeutralTokens {
+interface NeutralTokens {
   "--clr-bg": string;
   "--clr-surface": string;
   "--clr-border": string;
@@ -71,7 +71,7 @@ export interface NeutralTokens {
   "--clr-muted": string;
 }
 
-export interface ThemeTokens extends NeutralTokens {
+interface ThemeTokens extends NeutralTokens {
   "--clr-brand": string;
   "--clr-power": string;
   "--clr-might": string;
@@ -82,7 +82,7 @@ export interface ThemeTokens extends NeutralTokens {
   "--clr-tag-rules": string;
 }
 
-export interface AccentAuditEntry {
+interface AccentAuditEntry {
   name: AuditAccent;
   hex: string;
   oklch: OklchColor;
@@ -91,7 +91,7 @@ export interface AccentAuditEntry {
   passes: boolean;
 }
 
-export interface PairwiseDeltaEntry {
+interface PairwiseDeltaEntry {
   pair: [AuditAccent, AuditAccent];
   deltaE: number;
 }
@@ -135,7 +135,7 @@ export interface ThemeAuditReport {
   };
 }
 
-export interface SynthesizedTheme {
+interface SynthesizedTheme {
   id: string;
   name: string;
   description: string;

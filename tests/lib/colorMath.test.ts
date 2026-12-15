@@ -20,7 +20,7 @@ import {
   simulateCvd,
   srgbToLinear,
   wcagContrast,
-} from "@/lib/colorMath";
+} from "@/core/lib/colorMath";
 import {
   buildEvaluationContext,
   computeParetoFrontier,

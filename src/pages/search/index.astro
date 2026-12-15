@@ -1,9 +1,9 @@
 ---
 import WikiPage from '@/layouts/WikiPage.astro';
-import TagBadge from '@/components/TagBadge.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
-import { url } from '@/lib/url';
-import { escapeHtml } from '@/lib/html';
+import TagBadge from '@/core/components/TagBadge.astro';
+import Breadcrumb from '@/core/components/Breadcrumb.astro';
+import { url } from '@/core/lib/url';
+import { escapeHtml } from '@/core/lib/html';
 import { resolveEntries } from '@/lib/resolveEntries';
 import { SYSTEMS } from '@/config/site';
 import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from '@/lib/searchData';
@@ -41,7 +41,6 @@ const SYSTEM_META_BY_LABEL: Record<string, { label: string; cssKey: string }> = 
 
 // Tag badges: the client resolves them from #sp-tag-templates (TagBadge asSpan
 // with tooltip data). Render the identical span server-side.
-// fallow-ignore-next-line complexity
 function tagTooltipAttrs(tagId: string): string {
   const tag = tagMap.get(tagId);
   if (!tag) return '';
@@ -62,7 +61,6 @@ function tagBadgeHtml(tagId: string): string {
   return `<span class="tag-wrapper talent-tag" data-tag="${escapeHtml(tagId)}"${attrs}>${escapeHtml(label)}</span>`;
 }
 
-// fallow-ignore-next-line complexity
 function cardSourceLabel(entry: ManifestEntry, typeLabel: string): string {
   const sysEntry = SYSTEM_META_BY_LABEL[entry.system ?? ''];
   if (entry.type === 'sphere') return sysEntry?.label ?? '';
@@ -71,7 +69,6 @@ function cardSourceLabel(entry: ManifestEntry, typeLabel: string): string {
   return typeLabel;
 }
 
-// fallow-ignore-next-line complexity
 function cardTagRowHtml(entry: ManifestEntry, type: string): string {
   let html = '';
   if (entry.sphere && type !== 'sphere') {
@@ -83,7 +80,6 @@ function cardTagRowHtml(entry: ManifestEntry, type: string): string {
   return `<div class="talent-header-bottom">${html}</div>`;
 }
 
-// fallow-ignore-next-line complexity
 function renderSsrCard(entry: ManifestEntry): string {
   const title = entry.title ?? 'Untitled';
   const type = entry.type ?? '';
@@ -115,7 +111,6 @@ function renderSsrCard(entry: ManifestEntry): string {
 
 const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).join(' ');
 ---
-<!-- fallow-ignore-next-line complexity -->
 <WikiPage
   title="Search — Spheres Wiki"
   description="Search spheres, talents, feats, classes, archetypes, and rules articles across Spheres of Power, Might, Guile, and Champions."

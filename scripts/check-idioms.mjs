@@ -8,7 +8,7 @@
 //   c) per-system `var(--clr-power|might|guile|champ)` rules in page styles —
 //      theme through --clr-ns / --clr-active set by global.css (V10).
 //   d) bare `new TomSelect(` construction in pages/components — every dropdown
-//      must go through createTomSelect() in src/lib/tomSelectInit.ts (SPEC §5).
+//      must go through createTomSelect() in src/core/lib/tomSelectInit.ts (SPEC §5).
 //   e) inline `.section-heading` markup in pages — use SectionHeading /
 //      CollapsibleSectionHeading (V70–V72).
 //   f) retired per-site button classes — compose the shared .btn utility
@@ -28,7 +28,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
 const ENTRY_CARD_ALLOWLIST = new Set([
-  "src/components/EntryCard.astro",
+  "src/core/components/EntryCard.astro",
   "src/pages/search/index.astro",
   "src/lib/searchClient.ts",
   "src/styles/global.css",
@@ -36,7 +36,7 @@ const ENTRY_CARD_ALLOWLIST = new Set([
 
 // The sole home for `new TomSelect(...)`. Every dropdown constructs its
 // instance through createTomSelect() (SPEC §5); the helper itself is exempt.
-const TOM_SELECT_ALLOWLIST = new Set(["src/lib/tomSelectInit.ts"]);
+const TOM_SELECT_ALLOWLIST = new Set(["src/core/lib/tomSelectInit.ts"]);
 
 function listSourceFiles(dir) {
   const results = [];
@@ -93,7 +93,7 @@ const sphereImageBypasses = findMatches(
   new Set([
     "src/lib/sphereIconAssets.ts",
     "src/components/SphereIcon.astro",
-    "src/components/SphereIconTemplates.astro",
+    "src/pages/search/quick-manifest.json.ts",
   ]),
 );
 const svgRasterImages = findMatches(
@@ -149,7 +149,7 @@ const tomSelectReimpl = findMatches(
 );
 if (tomSelectReimpl.length > 0) {
   failures.push(
-    "SPEC §5: bare `new TomSelect(` — construct dropdowns via createTomSelect() from src/lib/tomSelectInit.ts:",
+    "SPEC §5: bare `new TomSelect(` — construct dropdowns via createTomSelect() from src/core/lib/tomSelectInit.ts:",
     ...tomSelectReimpl,
   );
 }
@@ -182,7 +182,7 @@ if (retiredBtnClasses.length > 0) {
 // Matches the summary class in any attribute form (class, class:list, a prop)
 // and a hand-rolled <details> outline whose attributes span several lines.
 const astroFiles = srcFiles.filter((f) => f.endsWith(".astro"));
-const MOBILE_TOC_HOME = new Set(["src/components/MobileToc.astro"]);
+const MOBILE_TOC_HOME = new Set(["src/core/components/MobileToc.astro"]);
 const mobileTocReimpl = [
   ...findMatches(astroFiles, /sphere-mobile-toc-summary/, MOBILE_TOC_HOME),
   ...findFileMatches(

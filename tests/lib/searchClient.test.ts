@@ -8,13 +8,16 @@ import {
   it,
   vi,
 } from "vitest";
-import { loadPagefind, type SearchResult } from "../../src/lib/pagefindClient";
+import {
+  loadPagefind,
+  type SearchResult,
+} from "../../src/core/lib/pagefindClient";
 
 const widgets = vi.hoisted(
   () => new Map<string, { onChange(value: string): void }>(),
 );
-vi.mock("../../src/lib/pagefindClient", () => ({ loadPagefind: vi.fn() }));
-vi.mock("../../src/lib/tomSelectInit", () => ({
+vi.mock("../../src/core/lib/pagefindClient", () => ({ loadPagefind: vi.fn() }));
+vi.mock("../../src/core/lib/tomSelectInit", () => ({
   createTomSelect: (
     id: string,
     settings: { onChange(value: string): void },
@@ -198,10 +201,14 @@ describe("complete bounded search V90", () => {
     expect(
       power.filter((handle) => handle.data.mock.calls.length),
     ).toHaveLength(40);
+    const defaultPrefFilters = {
+      edition: { none: ["original"] },
+      superseded: { none: ["polished"] },
+    };
     changeFilter("system", "guile");
     await flush();
     expect(nativeSearch).toHaveBeenLastCalledWith("spell", {
-      filters: { system: "Spheres of Guile" },
+      filters: { ...defaultPrefFilters, system: "Spheres of Guile" },
     });
     expect(document.querySelector("#sp-status")?.textContent).toBe(
       "118 results",
@@ -223,7 +230,9 @@ describe("complete bounded search V90", () => {
     );
     changeFilter("system", "");
     await flush();
-    expect(nativeSearch).toHaveBeenLastCalledWith("spell", { filters: {} });
+    expect(nativeSearch).toHaveBeenLastCalledWith("spell", {
+      filters: defaultPrefFilters,
+    });
     for (let page = 0; page < 13; page++) {
       nextPage();
       await flush();
@@ -242,8 +251,13 @@ describe("complete bounded search V90", () => {
     );
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
+    const defaultPrefFilters = {
+      edition: { none: ["original"] },
+      superseded: { none: ["polished"] },
+    };
     expect(nativeSearch).toHaveBeenLastCalledWith("spell", {
       filters: {
+        ...defaultPrefFilters,
         system: "Spheres of Guile",
         type: "talent",
         sphere: "Spellhacking",
@@ -254,6 +268,7 @@ describe("complete bounded search V90", () => {
     await flush();
     expect(nativeSearch).toHaveBeenLastCalledWith("spell", {
       filters: {
+        ...defaultPrefFilters,
         system: "Spheres of Guile",
         type: "talent",
         sphere: "Spellhacking",

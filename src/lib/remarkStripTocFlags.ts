@@ -1,5 +1,5 @@
 import { visit } from "unist-util-visit";
-import { EXCLUDE_SENTINEL } from "./articleToc";
+import { EXCLUDE_SENTINEL } from "@/core/lib/articleToc";
 
 export default function remarkStripTocFlags() {
   return (tree: any) => {

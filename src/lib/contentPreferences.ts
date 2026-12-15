@@ -1,4 +1,13 @@
 import { SYSTEMS } from "@/config/site";
+import type { PagefindFilterValue } from "@/core/lib/pagefindClient";
+import {
+  type CardView,
+  CONTENT_SCALE_STEPS,
+  DEFAULT_CARD_VIEW,
+  DEFAULT_CONTENT_SCALE,
+  normalizeCardView,
+  normalizeContentScale,
+} from "@/core/lib/preferencesUi";
 import { publisherSlug } from "@/lib/bookCuration";
 import type { BookMeta, PowerEdition } from "@/lib/types";
 
@@ -18,7 +27,7 @@ import type { BookMeta, PowerEdition } from "@/lib/types";
  */
 export type ContentProvenance = string;
 
-export type SphereCardView = "full" | "compact";
+export type SphereCardView = CardView;
 
 export interface ContentPreferences {
   hiddenPublishers: string[];
@@ -40,14 +49,13 @@ export const PREF_KEYS = {
   showUnverifiedImports: `${PREF_STORAGE_PREFIX}show-unverified-imports`,
 } as const;
 
-export const CONTENT_SCALE_STEPS = [
-  85, 90, 95, 100, 105, 110, 115, 120, 125,
-] as const;
-
-export const DEFAULT_CONTENT_SCALE = 100;
+export { CONTENT_SCALE_STEPS, DEFAULT_CONTENT_SCALE, normalizeContentScale };
 
 /** Default initial state for collapsible talent and feat cards on sphere pages. */
-export const DEFAULT_SPHERE_CARD_VIEW: SphereCardView = "full";
+export const DEFAULT_SPHERE_CARD_VIEW: SphereCardView = DEFAULT_CARD_VIEW;
+
+/** Validate a stored or requested sphere card view (`"compact"` or default `"full"`). */
+export const normalizeSphereCardView = normalizeCardView;
 
 /** Edition shown when no `pref:power-edition` key is stored. */
 export const DEFAULT_POWER_EDITION: PowerEdition = "polished";
@@ -82,21 +90,6 @@ interface LegacyPreferenceSummary {
   hideDrs: boolean;
   hideThirdParty: boolean;
   powerOriginal: boolean;
-}
-
-/** Validate a stored or requested content scale percentage (85..125 step 5). */
-export function normalizeContentScale(raw: unknown): number {
-  const str = typeof raw === "number" ? String(raw) : String(raw ?? "").trim();
-  if (!/^\d+$/.test(str)) return DEFAULT_CONTENT_SCALE;
-  const parsed = Number.parseInt(str, 10);
-  return (CONTENT_SCALE_STEPS as readonly number[]).includes(parsed)
-    ? parsed
-    : DEFAULT_CONTENT_SCALE;
-}
-
-/** Validate a stored or requested sphere card view (`"compact"` or default `"full"`). */
-export function normalizeSphereCardView(raw: unknown): SphereCardView {
-  return String(raw ?? "").trim() === "compact" ? "compact" : "full";
 }
 
 const SYSTEM_ID_BY_ALIAS = new Map<string, string>(
@@ -562,6 +555,33 @@ export function isEntryVisibleForPreferences(
   return trimmed
     .split(/\s+/)
     .every((token) => isTokenVisible(token, prefs, ignoreEdition));
+}
+
+/**
+ * Build native Pagefind compound visibility filters matching the active
+ * content preferences so excluded publishers, April Fools items, and inactive
+ * Power editions are pruned before fetching result chunks.
+ */
+export function buildPagefindPreferenceFilters(
+  prefs: ContentPreferences,
+): Record<string, PagefindFilterValue> {
+  const filters: Record<string, PagefindFilterValue> = {};
+  if (prefs.hiddenPublishers.length > 0) {
+    filters.publisher = { none: [...prefs.hiddenPublishers] };
+  }
+  if (!prefs.showAprilFools) {
+    filters.aprilFools = { none: ["true"] };
+  }
+  const drsHidden = prefs.hiddenPublishers.includes(DRS_PUBLISHER_SLUG);
+  if (prefs.powerEdition === "original") {
+    filters.edition = { none: ["ultimate", "polished"] };
+  } else if (prefs.powerEdition === "ultimate" || drsHidden) {
+    filters.edition = { none: ["original", "polished"] };
+  } else {
+    filters.edition = { none: ["original"] };
+    filters.superseded = { none: ["polished"] };
+  }
+  return filters;
 }
 
 /** Compact filter token for serialized payloads (omits `"core"` / empty). */

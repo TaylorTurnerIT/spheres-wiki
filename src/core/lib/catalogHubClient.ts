@@ -8,21 +8,24 @@
  * - Mobile TOC drawer auto-close
  * - Clean AbortController teardown on Astro View Transition swap (SPEC V25/V77)
  */
-import { scrollToAnchor } from "@/lib/anchorScroll";
-import { bindCollapseToggle, setCollapsibleState } from "@/lib/collapseClient";
+import { scrollToAnchor } from "@/core/lib/anchorScroll";
 import {
-  DEFAULT_SPHERE_CARD_VIEW,
-  readPreferences,
-  type SphereCardView,
-} from "@/lib/contentPreferences";
-import { url } from "@/lib/url";
+  bindCollapseToggle,
+  setCollapsibleState,
+} from "@/core/lib/collapseClient";
+import {
+  type CardView,
+  DEFAULT_CARD_VIEW,
+  readStoredCardView,
+} from "@/core/lib/preferencesUi";
+import { url } from "@/core/lib/url";
 
-export interface SphereFilterState {
+interface SphereFilterState {
   q: string;
   tier: string;
   tag: string;
   book: string;
-  view: SphereCardView;
+  view: CardView;
 }
 
 interface SphereCatalogDom {
@@ -52,7 +55,7 @@ const DEFAULT_STATE: SphereFilterState = {
   tier: "all",
   tag: "all",
   book: "all",
-  view: DEFAULT_SPHERE_CARD_VIEW,
+  view: DEFAULT_CARD_VIEW,
 };
 
 const cardSearchCache = new WeakMap<HTMLElement, string>();
@@ -108,8 +111,8 @@ export function matchesSphereCard(
 
 function parseView(
   raw: string | null | undefined,
-  fallback: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
-): SphereCardView {
+  fallback: CardView = DEFAULT_CARD_VIEW,
+): CardView {
   if (raw === "compact") return "compact";
   if (raw === "full") return "full";
   return fallback;
@@ -120,7 +123,7 @@ export function readStateFromUrl(
   validTiers: Set<string>,
   validTags: Set<string>,
   validBooks: Set<string>,
-  defaultView: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
+  defaultView: CardView = DEFAULT_CARD_VIEW,
 ): SphereFilterState {
   const params = new URLSearchParams(search);
   const q = normalizeQuery(params.get("q") ?? "");
@@ -140,7 +143,7 @@ export function readStateFromUrl(
 
 function syncUrlWithState(
   state: SphereFilterState,
-  defaultView: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
+  defaultView: CardView = DEFAULT_CARD_VIEW,
 ): void {
   if (typeof window === "undefined") return;
   const params = new URLSearchParams();
@@ -173,12 +176,16 @@ function indexTocItemLinks(): Map<string, HTMLElement[]> {
 }
 
 function querySphereDom(): SphereCatalogDom | null {
-  const root = document.querySelector<HTMLElement>("[data-sphere-page]");
+  const root = document.querySelector<HTMLElement>(
+    "[data-catalog-page], [data-sphere-page]",
+  );
   if (!root) return null;
 
   return {
     root,
-    catalog: root.querySelector<HTMLElement>("[data-sphere-catalog]"),
+    catalog: root.querySelector<HTMLElement>(
+      "[data-catalog-root], [data-sphere-catalog]",
+    ),
     searchInput: document.getElementById(
       "sphere-filter-search",
     ) as HTMLInputElement | null,
@@ -208,16 +215,18 @@ function querySphereDom(): SphereCatalogDom | null {
     ) as HTMLButtonElement | null,
     mobileToc: root.querySelector<HTMLDetailsElement>(".sphere-mobile-toc"),
     cards: Array.from(
-      root.querySelectorAll<HTMLElement>("[data-sphere-catalog-card]"),
+      root.querySelectorAll<HTMLElement>(
+        "[data-catalog-card], [data-sphere-catalog-card]",
+      ),
     ),
     sections: Array.from(
       root.querySelectorAll<HTMLElement>(
-        "[data-sphere-catalog] .section-block",
+        "[data-catalog-root] .section-block, [data-sphere-catalog] .section-block",
       ),
     ),
     groups: Array.from(
       root.querySelectorAll<HTMLElement>(
-        "[data-sphere-catalog] .section-group",
+        "[data-catalog-root] .section-group, [data-sphere-catalog] .section-group",
       ),
     ),
     toggles: Array.from(
@@ -875,7 +884,7 @@ function syncStatusUi(
 function applySphereFilters(
   dom: SphereCatalogDom,
   state: SphereFilterState,
-  defaultView: SphereCardView = DEFAULT_SPHERE_CARD_VIEW,
+  defaultView: CardView = DEFAULT_CARD_VIEW,
 ): void {
   const filtered = hasActiveFilters(state);
   let eligibleTotal = 0;
@@ -925,7 +934,7 @@ export function initializeSpherePage(): void {
   validTags.add("all");
   validBooks.add("all");
 
-  const defaultView = readPreferences().sphereCardView;
+  const defaultView = readStoredCardView();
   const state = readStateFromUrl(
     window.location.search,
     validTiers,

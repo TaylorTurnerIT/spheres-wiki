@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { findLfsPointerAssets } from "../src/lib/assetIntegrity.ts";
+import { findLfsPointerAssets } from "../src/core/lib/assetIntegrity.ts";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const assetsDir = path.resolve(scriptDir, "../src/assets");
