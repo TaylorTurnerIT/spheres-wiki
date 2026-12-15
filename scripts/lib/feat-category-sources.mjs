@@ -377,17 +377,8 @@ export function loadAllTagIds() {
   );
 }
 
-// Repository-wide content scan over mixed book metadata layouts.
-// fallow-ignore-next-line complexity
 export function loadBookMetaMap() {
   const meta = new Map();
-  for (const filePath of walkMarkdownFiles(CONTENT_DIR)) {
-    if (
-      !filePath.endsWith("_book.yaml") &&
-      path.basename(filePath) !== "_book.yaml"
-    ) {
-    }
-  }
   for (const entry of fs.readdirSync(CONTENT_DIR, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const yamlPath = path.join(CONTENT_DIR, entry.name, "_book.yaml");

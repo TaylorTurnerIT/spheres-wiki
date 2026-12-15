@@ -93,6 +93,19 @@ Items marked `[x]` are targeted for the initial P0 remediation pass on `t3/pre-r
    - Pinned all `.github/workflows/deploy.yml` actions to commit SHAs and added `nodejs_22` to `flake.nix`.
    - Removed the 7 obsolete repo hygiene files and rendered `tag.sphere` on `/tags/[tag]/` (`SPEC T43`).
 
+### January Modularization Gate (Active Pre-Launch Target)
+
+With all original P0 and P1 items above complete, internal 3-layer modularization (`src/core/` → `src/pf1e/` → `src/spheres/`) is promoted to the new January `v1.0.0` release gate. Full contracts and file inventories live in [docs/architecture-modularization.md](./architecture-modularization.md).
+
+- [ ] **Gate 1 — Layer boundaries & public API seams (no file moves):** Enable Fallow `boundaries` (`core` ⊥ `pf1e`/`spheres`; `pf1e` ⊥ `spheres`) plus `check-idioms.mjs` guards, parameterize `check-links.mjs` and `check-performance.mjs`, and define `WikiConfig` (`virtual:wiki-config/theme` + `virtual:wiki-config/site`), `EntryTypeDef`/`WikiPlugin`, `EntryPolicy`, `ClassProgressionProvider`, and `EntryKindRegistry`/`SearchClientConfig`.
+- [ ] **Gate 2 — Extract `src/core/` & fix 3 search/icon bottlenecks:** Move domain-agnostic layouts, UI primitives (`EntryCard`, `EntryDetailPage`, `Browse*`, TOC, collapse, theme engine, split preferences, generalized Catalog Hub, search engine), and core validators into `src/core/` behind narrow subpath entrypoints (no fat barrels; preserve 200 KB Vite chunk limit). Split `quick-manifest.json` from `/search/data.json` with lazy thumbnails, remove global `SphereIconTemplates.astro` `<template>` injection from `Base.astro`, and move coarse preference filtering into native Pagefind filters.
+- [ ] **Gate 3 — Extract `src/pf1e/`:** Move `classProgression`, `classAttachments`, `ArchetypeSwapper`, `favoredClassBonuses`, base feat/magic-item/archetype/prestige modules, `ogl.ts`, and PF1e validators into `src/pf1e/`. Wire `ClassProgressionProvider` for Spheres columns, replace `pf1e` carrier special-casing with `routableClasses`, move `APEX_SHIFTER_TRAIT_IDS`/`PROTEAN_FEAT_IDS` to generic frontmatter, and remove direct `PowerEdition` imports from PF1e components.
+- [ ] **Gate 4 — Isolate `src/spheres/` & invert content loaders:** Move spheres, talents, Power editions, Casting Traditions, and Spheres-only validators into `src/spheres/`. Inject `import.meta.glob` maps and `getCollection` into `resolveEntries`, and `contentDir` into `entryDatabase` so `src/core/` has zero `astro:content` or `/src/content/` references.
+- **Explicitly deferred (separate tracks):** CSS migration (modular `@layer` vanilla CSS or Tailwind v4), Phase 5 external workspace/npm package extraction, and `#170` Partner Mini-Wikis ([docs/partner-system-wikis.md](./partner-system-wikis.md)).
+- **Exit criteria:** Zero `boundaries`, `circular-dependencies`, or `mixed-client-server-barrel` findings; zero `SYSTEMS` or `PowerEdition` references in `src/core/` or `src/pf1e/`; zero `astro:content` references in `src/core/`; full `bun run build` green.
+
+---
+
 ### P2 — Post-Launch / Nice-to-Have
 - Add stronger `--clr-control-border` token for WCAG 1.4.11 `3.0:1` border contrast across themes and normalize sequential heading hierarchy (`h1 -> h2 -> h3`).
 - Optimize client JSON payloads (`search/data.json` lazy load, deduplicating `bodyPlain` / precomputed `q` fields) and profile `rerenderEntries()` build time.
