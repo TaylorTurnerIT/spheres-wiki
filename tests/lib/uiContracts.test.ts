@@ -34,6 +34,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(banner).not.toMatch(/var\(--clr-(power|might|guile|champ)\)/);
     expect(banner).not.toContain("pill");
     expect(banner).not.toContain("data-sphere-image");
+    expect(banner).toContain("initSystemCollageShuffle");
 
     const globalCss = readSrc("src/styles/global.css");
     expect(globalCss).toMatch(

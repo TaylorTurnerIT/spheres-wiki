@@ -1,5 +1,6 @@
 import { SYSTEMS } from "../config/site";
 import { bookPublisher, isVisiblePublisherBook } from "./bookCuration";
+import { fillAntiAdjacentGrid } from "./collageGrid";
 import type { BookMeta } from "./types";
 
 const APRIL_FOOLS_DATE_RE = /-04-01$/;
@@ -203,48 +204,6 @@ function compareQualifyingBooks(
   return a.slug.localeCompare(b.slug);
 }
 
-type PlacementScore = {
-  used: number;
-  orthogonalMatches: number;
-  diagonalMatches: number;
-};
-
-function countMatches(slug: string, neighbors: ReadonlyArray<string>): number {
-  let matches = 0;
-  for (const neighbor of neighbors) {
-    if (neighbor === slug) matches += 1;
-  }
-  return matches;
-}
-
-function getNeighbors(
-  grid: ReadonlyArray<BookMeta>,
-  slot: number,
-  cols: number,
-): { orthogonal: string[]; diagonal: string[] } {
-  const row = Math.floor(slot / cols);
-  const col = slot % cols;
-  const orthogonal: string[] = [];
-  const diagonal: string[] = [];
-
-  if (col > 0) orthogonal.push(grid[slot - 1].slug);
-  if (row > 0) {
-    orthogonal.push(grid[(row - 1) * cols + col].slug);
-    if (col > 0) diagonal.push(grid[(row - 1) * cols + (col - 1)].slug);
-    if (col + 1 < cols) diagonal.push(grid[(row - 1) * cols + (col + 1)].slug);
-  }
-
-  return { orthogonal, diagonal };
-}
-
-function isBetterScore(a: PlacementScore, b: PlacementScore): boolean {
-  if (a.used !== b.used) return a.used < b.used;
-  if (a.orthogonalMatches !== b.orthogonalMatches) {
-    return a.orthogonalMatches < b.orthogonalMatches;
-  }
-  return a.diagonalMatches < b.diagonalMatches;
-}
-
 /**
  * Fills `totalSlots` collage positions across a `cols`-wide grid without
  * placing identical covers orthogonally or diagonally adjacent whenever
@@ -255,53 +214,12 @@ export function fillCollageGrid(
   totalSlots = 10,
   cols = 5,
 ): BookMeta[] {
-  if (totalSlots <= 0 || uniqueBooks.length === 0) return [];
-  if (uniqueBooks.length >= totalSlots) {
-    return uniqueBooks.slice(0, totalSlots);
-  }
-  if (uniqueBooks.length === 1) {
-    return Array.from({ length: totalSlots }, () => uniqueBooks[0]);
-  }
-
-  const safeCols = Math.max(1, cols);
-  const grid: BookMeta[] = [];
-  const usedCounts = new Map<string, number>(
-    uniqueBooks.map((book) => [book.slug, 0]),
+  return fillAntiAdjacentGrid(
+    uniqueBooks,
+    (book) => book.slug,
+    totalSlots,
+    cols,
   );
-
-  for (let slot = 0; slot < totalSlots; slot++) {
-    const { orthogonal, diagonal } = getNeighbors(grid, slot, safeCols);
-    const nonNeighbors = uniqueBooks.filter(
-      (book) =>
-        !orthogonal.includes(book.slug) && !diagonal.includes(book.slug),
-    );
-    const pool = nonNeighbors.length > 0 ? nonNeighbors : uniqueBooks;
-
-    let bestBook = pool[0];
-    let bestScore: PlacementScore = {
-      used: usedCounts.get(bestBook.slug) ?? 0,
-      orthogonalMatches: countMatches(bestBook.slug, orthogonal),
-      diagonalMatches: countMatches(bestBook.slug, diagonal),
-    };
-
-    for (let i = 1; i < pool.length; i++) {
-      const candidate = pool[i];
-      const score: PlacementScore = {
-        used: usedCounts.get(candidate.slug) ?? 0,
-        orthogonalMatches: countMatches(candidate.slug, orthogonal),
-        diagonalMatches: countMatches(candidate.slug, diagonal),
-      };
-      if (isBetterScore(score, bestScore)) {
-        bestBook = candidate;
-        bestScore = score;
-      }
-    }
-
-    grid.push(bestBook);
-    usedCounts.set(bestBook.slug, (usedCounts.get(bestBook.slug) ?? 0) + 1);
-  }
-
-  return grid;
 }
 
 /**
