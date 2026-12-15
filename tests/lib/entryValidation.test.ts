@@ -2583,3 +2583,228 @@ describe("runValidation and renderValidationReport", () => {
     expect(res.precision).toBe(1);
   });
 });
+
+describe("approved minor-drift manifest", () => {
+  function setupMinorDriftFixture(mdWord: string, srcWord = "compactible") {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "entry-approval-"));
+    tempDirs.push(tmpDir);
+    const archiveDir = path.join(tmpDir, "archive");
+    const repoRel = "src/content/book/guile/spheres/artifice/talents/test.md";
+    const repoFile = path.join(tmpDir, repoRel);
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.mkdirSync(path.dirname(repoFile), { recursive: true });
+
+    const filler =
+      "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi";
+    fs.writeFileSync(
+      path.join(archiveDir, "artifice.txt"),
+      `++++ Convenient Designs\nYou may create a ${srcWord} object with ${filler}.\n`,
+    );
+    fs.writeFileSync(
+      repoFile,
+      [
+        "---",
+        "id: convenient-designs",
+        "name: Convenient Designs",
+        "tier: basic",
+        "---",
+        "",
+        `You may create a ${mdWord} object with ${filler}.`,
+        "",
+      ].join("\n"),
+    );
+
+    const invPath = path.join(tmpDir, "inv.json");
+    fs.writeFileSync(
+      invPath,
+      JSON.stringify({
+        pages: [
+          {
+            slug: "artifice",
+            title: "Artifice",
+            file: "artifice.txt",
+            system: "guile",
+            category: "sphere",
+            status: "ported",
+            repo_paths: [repoRel],
+            items: [
+              {
+                id: "convenient-designs",
+                name: "Convenient Designs",
+                kind: "talent",
+                section: "Talents",
+                status: "ported",
+                repo_path: repoRel,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    return { tmpDir, archiveDir, invPath, repoRel, repoFile };
+  }
+
+  it("marks hash-pinned minor-drift items approved and excludes them from unreviewed drift", () => {
+    const { tmpDir, archiveDir, invPath, repoRel } =
+      setupMinorDriftFixture("compactable");
+    const baseline = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: tmpDir,
+    });
+    expect(baseline.results[0].verdict).toBe("minor-drift");
+    expect(baseline.results[0].approved).toBeUndefined();
+    expect(baseline.approvals.approvedCount).toBe(0);
+
+    const approvalsPath = path.join(
+      tmpDir,
+      "src/config/approved-entry-drifts.json",
+    );
+    fs.mkdirSync(path.dirname(approvalsPath), { recursive: true });
+    fs.writeFileSync(
+      approvalsPath,
+      JSON.stringify({
+        version: 1,
+        entries: [
+          {
+            page: "artifice",
+            id: "convenient-designs",
+            repoPath: repoRel,
+            sourceHash: baseline.results[0].sourceHash,
+            entryHash: baseline.results[0].entryHash,
+            category: "wikidot-typo-fix",
+            reason: "Fixes Wikidot spelling compactible -> compactable.",
+          },
+        ],
+      }),
+    );
+
+    const approvedRun = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: tmpDir,
+    });
+    expect(approvedRun.results[0].verdict).toBe("minor-drift");
+    expect(approvedRun.results[0].approved).toEqual({
+      category: "wikidot-typo-fix",
+      reason: "Fixes Wikidot spelling compactible -> compactable.",
+    });
+    expect(approvedRun.approvals.approvedCount).toBe(1);
+    expect(approvedRun.approvals.staleApprovals).toEqual([]);
+
+    const report = renderValidationReport(approvedRun);
+    expect(report).toContain("Approved minor-drift");
+    expect(report).toContain("**0** `minor-drift`");
+    expect(report).toContain("## Approved Minor-Drift Breakdown");
+    expect(report).toContain("| `wikidot-typo-fix` |");
+  });
+
+  it("expires approvals automatically when entryHash or sourceHash changes or drift resolves", () => {
+    const { tmpDir, archiveDir, invPath, repoRel, repoFile } =
+      setupMinorDriftFixture("compactable");
+    const baseline = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: tmpDir,
+    });
+    const approvalsPath = path.join(
+      tmpDir,
+      "src/config/approved-entry-drifts.json",
+    );
+    fs.mkdirSync(path.dirname(approvalsPath), { recursive: true });
+    fs.writeFileSync(
+      approvalsPath,
+      JSON.stringify({
+        version: 1,
+        entries: [
+          {
+            page: "artifice",
+            id: "convenient-designs",
+            repoPath: repoRel,
+            sourceHash: baseline.results[0].sourceHash,
+            entryHash: baseline.results[0].entryHash,
+            category: "wikidot-typo-fix",
+            reason: "Fixes Wikidot spelling compactible -> compactable.",
+          },
+        ],
+      }),
+    );
+
+    // Editing the repo entry changes entryHash -> approval expires
+    fs.writeFileSync(
+      repoFile,
+      fs.readFileSync(repoFile, "utf8").replace("compactable", "foldable"),
+    );
+    const mutatedRun = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: tmpDir,
+    });
+    expect(mutatedRun.results[0].verdict).toBe("minor-drift");
+    expect(mutatedRun.results[0].approved).toBeUndefined();
+    expect(mutatedRun.approvals.approvedCount).toBe(0);
+    expect(mutatedRun.approvals.staleApprovals).toEqual([
+      {
+        page: "artifice",
+        id: "convenient-designs",
+        status: "hash-changed",
+      },
+    ]);
+    expect(renderValidationReport(mutatedRun)).toContain(
+      "**1** stale approval(s) detected",
+    );
+
+    // Resolving the drift back to exact marks approval resolved-or-missing
+    fs.writeFileSync(
+      repoFile,
+      fs.readFileSync(repoFile, "utf8").replace("foldable", "compactible"),
+    );
+    const exactRun = runValidation({
+      inventoryPath: invPath,
+      archiveDir,
+      repoRoot: tmpDir,
+    });
+    expect(exactRun.results[0].verdict).toBe("exact");
+    expect(exactRun.approvals.staleApprovals).toEqual([
+      {
+        page: "artifice",
+        id: "convenient-designs",
+        status: "resolved-or-missing",
+      },
+    ]);
+  });
+
+  it("keeps src/config/approved-entry-drifts.json well-formed with unique hash-pinned entries", () => {
+    const manifestPath = path.resolve(
+      process.cwd(),
+      "src/config/approved-entry-drifts.json",
+    );
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    expect(manifest.version).toBe(1);
+    expect(Array.isArray(manifest.entries)).toBe(true);
+    expect(manifest.entries.length).toBeGreaterThan(0);
+
+    const seen = new Set<string>();
+    const allowedCategories = new Set([
+      "wikidot-typo-fix",
+      "editorial-or-citation",
+      "table-or-layout-formatting",
+      "edition-or-tab-variant",
+      "validator-slicing-artifact",
+    ]);
+    for (const entry of manifest.entries) {
+      const key = `${entry.page}::${entry.id}::${entry.repoPath ?? ""}::${entry.tab ?? ""}`;
+      expect(seen.has(key)).toBe(false);
+      seen.add(key);
+      expect(entry.sourceHash).toMatch(/^[0-9a-f]{16}$/);
+      expect(entry.entryHash).toMatch(/^[0-9a-f]{16}$/);
+      expect(allowedCategories.has(entry.category)).toBe(true);
+      expect(typeof entry.reason).toBe("string");
+      expect(entry.reason.trim().length).toBeGreaterThan(5);
+      expect(fs.existsSync(path.resolve(process.cwd(), entry.repoPath))).toBe(
+        true,
+      );
+    }
+  });
+});

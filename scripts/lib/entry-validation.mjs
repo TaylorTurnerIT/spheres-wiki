@@ -1984,6 +1984,7 @@ function makeEmptyResult(verdict, sourceLine = null) {
  *   extraSamples?: string[],
  *   exactOnPage?: string,
  *   tab?: string,
+ *   approved?: { category: string, reason: string },
  * }} ValidationRecord
  */
 

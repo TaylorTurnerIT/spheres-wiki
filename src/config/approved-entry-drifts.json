@@ -1,0 +1,1413 @@
+{
+  "version": 1,
+  "description": "Hash-pinned approvals for reviewed non-rule minor-drift items in docs/entry-validation-proof.jsonl. Each approval automatically expires if either the Wikidot archive source block (sourceHash) or the repo Markdown entry (entryHash) changes.",
+  "entries": [
+    {
+      "page": "adroit-warden",
+      "id": "adroit-warden",
+      "repoPath": "src/content/spheres-of-might/might/archetypes/adroit-warden.md",
+      "sourceHash": "de64c1f1f7f9ddee",
+      "entryHash": "a3e0543e847948d6",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Wikidot deprecation NOTICE heading."
+    },
+    {
+      "page": "alternate-racial-traits",
+      "id": "alternate-heritage-reachspawn",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/alternate-racial-traits.md",
+      "sourceHash": "a354c2727fdbc8c2",
+      "entryHash": "aadc171511b67b45",
+      "category": "table-or-layout-formatting",
+      "reason": "Includes explicit Reachspawn heading prefix in shared article."
+    },
+    {
+      "page": "apparatuses",
+      "id": "amulet-of-channeled-might",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/magic-items/apparatus/amulet-of-channeled-might.md",
+      "sourceHash": "13977509d00bad3f",
+      "entryHash": "7a8300d2d09a2a46",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder sourcebook code (PPC:C&C) in Markdown instead of stripped Wikidot superscript."
+    },
+    {
+      "page": "aristeia-feats",
+      "id": "heroic-senses",
+      "repoPath": "src/content/diamond-polished-subsystems-aristeia-and-accrual/power/feats/aristeia/heroic-senses.md",
+      "sourceHash": "b0001cddf4563493",
+      "entryHash": "4f611647a0c54236",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit Sidebar heading title from archive.",
+      "tab": "Diamond-Polished"
+    },
+    {
+      "page": "artifice",
+      "id": "convenient-designs",
+      "repoPath": "src/content/spheres-of-guile/guile/spheres/artifice/talents/convenient-designs.md",
+      "sourceHash": "f17009d2bf3a4992",
+      "entryHash": "4ec0a9cc243553f0",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling compactible -> compactable."
+    },
+    {
+      "page": "artifice",
+      "id": "fixer",
+      "repoPath": "src/content/arcforge-players-compendium/guile/spheres/artifice/talents/mender.md",
+      "sourceHash": "1c7d1392c09c86d4",
+      "entryHash": "533718308139263a",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot grammar with other Fixer -> with the other Fixer."
+    },
+    {
+      "page": "artifice",
+      "id": "spatial-storage",
+      "repoPath": "src/content/legends-of-the-spheres/champions/feats/champion/spatial-storage.md",
+      "sourceHash": "5b2d71943c22a0c3",
+      "entryHash": "183ac40cde7b52a8",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling compactible -> compactable."
+    },
+    {
+      "page": "athletics",
+      "id": "knockdown-tumble",
+      "repoPath": "src/content/spheres-apocrypha-debilitating-talents/might/spheres/athletics/talents/knockdown-tumble.md",
+      "sourceHash": "0d7a02640fb328ec",
+      "entryHash": "20a7f8a5d9237bc8",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot grammar a opponent -> an opponent."
+    },
+    {
+      "page": "barroom",
+      "id": "barroom",
+      "repoPath": "src/content/spheres-of-might/might/spheres/barroom.md",
+      "sourceHash": "65a4ee41fb115128",
+      "entryHash": "574433d3f61a95bc",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes singular ability -> plural abilities for multiple base abilities."
+    },
+    {
+      "page": "beacon-of-intolerance",
+      "id": "alternate-fervor-and-channeling-options",
+      "repoPath": "src/content/barons-imposing-mausoleum/guile/archetype-features/beacon-of-intolerance/beacon-of-intolerance-swordpoint-conversion.md",
+      "sourceHash": "0ae29c5e271c3fb3",
+      "entryHash": "ab9600f2bf9e5509",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word normal normal."
+    },
+    {
+      "page": "beastmastery",
+      "id": "multiple-animal-companions-and-alternatives",
+      "repoPath": "src/content/beast-tamers-handbook/might/articles/multiple-animal-companions-and-alternatives.md",
+      "sourceHash": "bfa9c990b56bd8a6",
+      "entryHash": "af7f35b45b7dd449",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling inqiusitor -> inquisitor."
+    },
+    {
+      "page": "berserker",
+      "id": "atavism",
+      "repoPath": "src/content/spheres-apocrypha-the-inheritor-and-improved-atavism-heritages/might/spheres/berserker/talents/atavism.md",
+      "sourceHash": "c46e98fa8293a2d9",
+      "entryHash": "d35d26034f1723ef",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word artist artist."
+    },
+    {
+      "page": "bladeshaper",
+      "id": "bladeshaper",
+      "repoPath": "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetypes/bladeshaper-gleam-of-eternity.md",
+      "sourceHash": "e30d415634a2ef12",
+      "entryHash": "d04b9fae4413fcdf",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Wikidot note heading on high psionics soulknives.",
+      "tab": "Gleam of Eternity"
+    },
+    {
+      "page": "blaster",
+      "id": "arm-cannon-su",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetype-features/blaster/blaster-arm-cannon.md",
+      "sourceHash": "52fd5d340e150831",
+      "entryHash": "0005695a2e5db749",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word blaster blaster."
+    },
+    {
+      "page": "blood",
+      "id": "blood-control",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/blood/talents/blood-control.md",
+      "sourceHash": "b4ce99c541eeeabf",
+      "entryHash": "29aae1d1f4f04c31",
+      "category": "validator-slicing-artifact",
+      "reason": "Links split base abilities Bleed and Coagulate via internal talent references."
+    },
+    {
+      "page": "card-and-deck-feats",
+      "id": "control-caster",
+      "repoPath": "src/content/expanded-spheres-cardcasters-gamble/power/feats/deck/control-caster.md",
+      "sourceHash": "c80a7eb322ca560c",
+      "entryHash": "d5bce2c4766ac6ec",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typo you my -> you may."
+    },
+    {
+      "page": "casting-traditions",
+      "id": "burdened-magic",
+      "repoPath": "src/content/archmagis-handbook/power/casting-traditions/drawbacks/general/burdened-magic.md",
+      "sourceHash": "488c8fe35b03d5ce",
+      "entryHash": "656f336ac09326a8",
+      "category": "editorial-or-citation",
+      "reason": "Formats Baron's Imposing Mausoleum addendum heading stripped by validator clean rule."
+    },
+    {
+      "page": "casting-traditions",
+      "id": "charged-spells",
+      "repoPath": "src/content/spheres-apocrypha-casting-traditions/power/casting-traditions/drawbacks/general/charged-spells.md",
+      "sourceHash": "b4c9d91630798d2a",
+      "entryHash": "1bebf3892da7e772",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit sourcebook attribution (Baron's Imposing Mausoleum) for addendum."
+    },
+    {
+      "page": "casting-traditions",
+      "id": "singular-pool",
+      "repoPath": "src/content/barons-imposing-mausoleum/power/casting-traditions/drawbacks/general/singular-pool.md",
+      "sourceHash": "5aa4e25c49d48ca4",
+      "entryHash": "bd9969c30cdb350f",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot list grammar grit points, ki points -> grit points, or ki points."
+    },
+    {
+      "page": "casting-traditions",
+      "id": "skilled-casting",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/casting-traditions/drawbacks/general/skilled-casting.md",
+      "sourceHash": "a8a6c205904363f8",
+      "entryHash": "ae0883bd346d996c",
+      "category": "editorial-or-citation",
+      "reason": "Formats Baron's Imposing Mausoleum addendum heading stripped by validator clean rule."
+    },
+    {
+      "page": "casting-traditions",
+      "id": "substantial-magic",
+      "repoPath": "src/content/expanded-options-3/power/casting-traditions/drawbacks/general/substantial-magic.md",
+      "sourceHash": "d1f971174c2e7a6e",
+      "entryHash": "72d3a028bbff97e2",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot missing hyphen tinysized -> tiny-sized."
+    },
+    {
+      "page": "casting-traditions-2",
+      "id": "bardic-magic",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/custom/bardic-magic.md",
+      "sourceHash": "c4be1263e7e0db72",
+      "entryHash": "4c5d10227b7324a2",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling practioner -> practitioner."
+    },
+    {
+      "page": "casting-traditions-2",
+      "id": "bloodletting",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/casting-traditions/traditions/custom/bloodletting.md",
+      "sourceHash": "33308e3d5d0cbb2f",
+      "entryHash": "244a8be8e5a3a070",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot subject-verb agreement trickles ... that is -> that are."
+    },
+    {
+      "page": "casting-traditions-2",
+      "id": "sin-wizard",
+      "repoPath": "src/content/cataclysm-handbook/power/casting-traditions/traditions/custom/sin-wizard.md",
+      "sourceHash": "cbdc4f24d886b0b9",
+      "entryHash": "f6f0d0eeb6f2c3ee",
+      "category": "table-or-layout-formatting",
+      "reason": "Adds Boon by Sin label for structured tradition boon table."
+    },
+    {
+      "page": "champion-feats",
+      "id": "spatial-storage",
+      "repoPath": "src/content/legends-of-the-spheres/champions/feats/champion/spatial-storage.md",
+      "sourceHash": "5b2d71943c22a0c3",
+      "entryHash": "183ac40cde7b52a8",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling compactible -> compactable."
+    },
+    {
+      "page": "chance-feats",
+      "id": "channel-luck",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/chance/channel-luck.md",
+      "sourceHash": "6b8b55b5471e2b59",
+      "entryHash": "df4ea58a7feb810e",
+      "category": "table-or-layout-formatting",
+      "reason": "Uses consistent Prerequisites label."
+    },
+    {
+      "page": "chance-feats",
+      "id": "defy-fate",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/chance/defy-fate.md",
+      "sourceHash": "4b527ced304c99ba",
+      "entryHash": "8c909c2180e4fbac",
+      "category": "table-or-layout-formatting",
+      "reason": "Uses consistent Prerequisites label."
+    },
+    {
+      "page": "channeling-feats",
+      "id": "channel-luck",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/chance/channel-luck.md",
+      "sourceHash": "6b8b55b5471e2b59",
+      "entryHash": "df4ea58a7feb810e",
+      "category": "table-or-layout-formatting",
+      "reason": "Uses consistent Prerequisites label."
+    },
+    {
+      "page": "conjuration",
+      "id": "guileful-companion",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/summon.md",
+      "sourceHash": "a6cf66066ce227e3",
+      "entryHash": "0a3bf64bf550a111",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit sourcebook attribution (Legends of the Spheres)."
+    },
+    {
+      "page": "conjuration",
+      "id": "unwilling",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/conjuration/talents/summon.md",
+      "sourceHash": "b1edcf1adc2a7c5f",
+      "entryHash": "0a3bf64bf550a111",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit sourcebook attribution (Spheres Apocrypha: Cohorts and Companions)."
+    },
+    {
+      "page": "conscript",
+      "id": "conscript-sphere-beastmastery",
+      "repoPath": "src/content/spheres-of-might/might/class-traits/conscript/conscript-sphere-specialization-beastmastery.md",
+      "sourceHash": "15f5f24d6a29597f",
+      "entryHash": "40b04d1ae97afd6f",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word gains gains."
+    },
+    {
+      "page": "creation",
+      "id": "corp-criadhach",
+      "repoPath": "src/content/diabolists-handbook/power/spheres/creation/talents/corp-criadhach.md",
+      "sourceHash": "1f2c47bb537c8178",
+      "entryHash": "9f733e534ce7eef0",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit sourcebook attribution (Baron's Imposing Mausoleum) for addendum."
+    },
+    {
+      "page": "darkshaper",
+      "id": "shadow-limb-su",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetype-features/darkshaper/darkshaper-shadow-limb.md",
+      "sourceHash": "250b66bf10fe679a",
+      "entryHash": "15a4016a417f82e2",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word with with."
+    },
+    {
+      "page": "death",
+      "id": "between-two-worlds",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/necrosis/between-two-worlds.md",
+      "sourceHash": "9590861ef67a1ec7",
+      "entryHash": "12639c265b004a8d",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word be be."
+    },
+    {
+      "page": "death",
+      "id": "curse-death",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/death/talents/curse-death.md",
+      "sourceHash": "f6df3903777a602b",
+      "entryHash": "40961d3ebff82d48",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit sourcebook attributions (Gravecaller's Handbook, Baron's Secluded Library) for addenda."
+    },
+    {
+      "page": "death",
+      "id": "superior-reanimation",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/death/superior-reanimation.md",
+      "sourceHash": "e37173680fbdbc38",
+      "entryHash": "42efa7310ecfa042",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling supercede -> supersede."
+    },
+    {
+      "page": "dirt-spattered-angel",
+      "id": "dirt-spattered-angel-heavens-hand",
+      "repoPath": "src/content/spheres-of-might/might/archetype-features/dirt-spattered-angel/dirt-spattered-angel-heavens-hand.md",
+      "sourceHash": "721b8b9bb4336f99",
+      "entryHash": "dace3510a78e53a7",
+      "category": "validator-slicing-artifact",
+      "reason": "Preserves trailing Special archetype compatibility note from page footer."
+    },
+    {
+      "page": "divination",
+      "id": "detect-thoughts",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/divination/talents/detect-thoughts.md",
+      "sourceHash": "8ed58a42a58a57b7",
+      "entryHash": "ed3e8ac22a07ebf3",
+      "category": "editorial-or-citation",
+      "reason": "Formats Baron's Imposing Mausoleum addendum heading stripped by validator clean rule."
+    },
+    {
+      "page": "drawback-feats",
+      "id": "rerouted-costs",
+      "repoPath": "src/content/barons-imposing-mausoleum/power/feats/drawback/rerouted-costs.md",
+      "sourceHash": "0d6aa9937d5c3f83",
+      "entryHash": "99f9e18188fdfd95",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot grammar chosen by randomly -> chosen randomly."
+    },
+    {
+      "page": "duelist",
+      "id": "defensive-slice",
+      "repoPath": "src/content/spheres-of-might/might/spheres/duelist/talents/defensive-slice.md",
+      "sourceHash": "d2ad9918ffc635d3",
+      "entryHash": "2710f0d8c5272702",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit sourcebook attribution (Spheres Apocrypha: Swashbucklers) for addendum."
+    },
+    {
+      "page": "enhancement",
+      "id": "construction-flaws",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/enhancement/talents/special-abilities.md",
+      "sourceHash": "405149eca4da3fcf",
+      "entryHash": "2a291a8f06d14c3e",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling bypassesses -> bypasses."
+    },
+    {
+      "page": "extra-feats",
+      "id": "extra-breadth-of-form",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/extra/extra-breadth-of-form.md",
+      "sourceHash": "96a57928c5e1a61c",
+      "entryHash": "d2ce5227507ee944",
+      "category": "table-or-layout-formatting",
+      "reason": "Uses singular Prerequisite label for single prerequisite."
+    },
+    {
+      "page": "faction",
+      "id": "dabbler-retainer",
+      "repoPath": "src/content/legends-of-the-spheres/guile/spheres/faction/talents/dabbler-retainer.md",
+      "sourceHash": "96e3fd5f251c8389",
+      "entryHash": "4f51a883d936572f",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling spelhacking -> spellhacking."
+    },
+    {
+      "page": "faction",
+      "id": "roguish-retainer",
+      "repoPath": "src/content/spheres-of-guile/guile/spheres/faction/talents/roguish-retainer.md",
+      "sourceHash": "8f5daffd2a7dc074",
+      "entryHash": "42ec743de9ca7351",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot hyphenation lowrisk -> low-risk and parallel verb creating -> create."
+    },
+    {
+      "page": "faction",
+      "id": "supply-package",
+      "repoPath": "src/content/spheres-of-guile/guile/spheres/faction.md",
+      "sourceHash": "744669a27dd4857f",
+      "entryHash": "a1ff550e8bca831b",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Legends of the Spheres (LotS) addition label."
+    },
+    {
+      "page": "fallen-fey",
+      "id": "beastward",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/fallen-fey/talents/beastward.md",
+      "sourceHash": "18a6d8dc652a1f6b",
+      "entryHash": "d1cfe6d52c593a89",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes two Wikidot doubled words than than."
+    },
+    {
+      "page": "fallen-fey",
+      "id": "fallen-fey-wild-magic-table",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-fallen-fey.md",
+      "sourceHash": "82bb050959452e46",
+      "entryHash": "c6ba2ed1c632ebd4",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word is is in wild magic row 61."
+    },
+    {
+      "page": "fey-feyfolk",
+      "id": "fey-feyfolk",
+      "repoPath": "src/content/spheres-bestiary-fey-and-feyfolk/power/articles/fey-feyfolk.md",
+      "sourceHash": "034ee7155f07e26b",
+      "entryHash": "e7d650e2064202f5",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Spheres Bestiary book title subtitle in article intro."
+    },
+    {
+      "page": "fiends-of-the-cosmos",
+      "id": "fiends-of-the-cosmos",
+      "repoPath": "src/content/spheres-bestiary-fiends-of-the-cosmos/power/articles/fiends-of-the-cosmos.md",
+      "sourceHash": "ae7f51732f33f439",
+      "entryHash": "f94444fc586a822c",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Spheres Bestiary book title subtitle in article intro."
+    },
+    {
+      "page": "general-feats",
+      "id": "contingency-tampering",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/general/contingency-tampering.md",
+      "sourceHash": "9c10868587295332",
+      "entryHash": "20c2ff16ee30731d",
+      "category": "edition-or-tab-variant",
+      "reason": "Matches canonical feat title Contingency, Enhanced in repository."
+    },
+    {
+      "page": "ghost-sovereign",
+      "id": "summon-twilight-courtier",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetype-features/ghost-sovereign/ghost-sovereign-summon-twilight-courtier.md",
+      "sourceHash": "07ebd5be44020463",
+      "entryHash": "7e8bb077c3d7bc95",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word they they."
+    },
+    {
+      "page": "how-to-build-a-spherecaster",
+      "id": "step-two",
+      "repoPath": "src/content/spheres-of-power/power/articles/how-to-build-spherecaster.md",
+      "sourceHash": "2e4871e45cb06c18",
+      "entryHash": "9a112a5ee2aa8d61",
+      "category": "table-or-layout-formatting",
+      "reason": "Flattens three Wikidot caster-tier tables into one Markdown table."
+    },
+    {
+      "page": "incantations",
+      "id": "summit-the-chains-of-flesh",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/incantations.md",
+      "sourceHash": "800dfcad2f8578a2",
+      "entryHash": "b1963846cca02d0c",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word lich lich."
+    },
+    {
+      "page": "incanter",
+      "id": "incanter-divination-sub-specialization-precognition",
+      "repoPath": "src/content/barons-glorious-arena/power/class-traits/incanter/incanter-divination-sub-specialization-precognition.md",
+      "sourceHash": "d5c749cf1c0f902c",
+      "entryHash": "8e452942f6995a5d",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot missing word At 20th -> At 20th level."
+    },
+    {
+      "page": "invidian",
+      "id": "blackened-psyche-su",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetype-features/invidian/invidian-blackened-psyche.md",
+      "sourceHash": "630cdf6123666837",
+      "entryHash": "628396c729774e29",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word is is."
+    },
+    {
+      "page": "iron-mage",
+      "id": "iron-mage",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetypes/iron-mage.md",
+      "sourceHash": "434297e854d0701e",
+      "entryHash": "16e9469335b1536a",
+      "category": "table-or-layout-formatting",
+      "reason": "Adds bold Skills lead-in label on archetype overview."
+    },
+    {
+      "page": "leadership",
+      "id": "advanced-cohorts",
+      "repoPath": "src/content/generals-handbook/might/spheres/leadership/talents/advanced-cohorts.md",
+      "sourceHash": "adbafc7c757960cd",
+      "entryHash": "2253a8cd84ff89bd",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling seperate -> separate."
+    },
+    {
+      "page": "leadership",
+      "id": "ground-team",
+      "repoPath": "src/content/generals-handbook/might/spheres/leadership/talents/ground-team.md",
+      "sourceHash": "b08eb4a79b9cc5a5",
+      "entryHash": "1a2c2d3f8bffbd15",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder sourcebook citation (Ultimate Intrigue)."
+    },
+    {
+      "page": "leadership",
+      "id": "magic-cohort",
+      "repoPath": "src/content/generals-handbook/might/spheres/leadership/talents/magic-cohort.md",
+      "sourceHash": "66eec5b6400b1604",
+      "entryHash": "21d991309fb7a270",
+      "category": "editorial-or-citation",
+      "reason": "Preserves sourcebook citation (Champions of the Spheres) for Spell Attack."
+    },
+    {
+      "page": "life",
+      "id": "life",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/life/life.md",
+      "sourceHash": "7228e583f1a6dc6c",
+      "entryHash": "0e0197d01cec3994",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typo because they it may be -> because it may be."
+    },
+    {
+      "page": "light",
+      "id": "inner-sun",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/light/talents/inner-sun.md",
+      "sourceHash": "088007ed73257ab7",
+      "entryHash": "6727192b9909fd1d",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling invisibile -> invisible."
+    },
+    {
+      "page": "mageknight",
+      "id": "mageknight-shifted-karma",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/class-traits/mageknight/mageknight-shifted-karma.md",
+      "sourceHash": "a4edbb4b1da542aa",
+      "entryHash": "0f10d838e047ce00",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot missing space spellpoint -> spell point."
+    },
+    {
+      "page": "magical-beasts-and-climactic-encounters",
+      "id": "magical-beasts-and-climactic-encounters",
+      "repoPath": "src/content/spheres-bestiary-magical-beasts-and-climactic-encounters/power/articles/magical-beasts-and-climactic-encounters.md",
+      "sourceHash": "e8146227e3128ae8",
+      "entryHash": "8d54827d2e55a21b",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Spheres Bestiary book title subtitle in article intro."
+    },
+    {
+      "page": "magical-items",
+      "id": "imbued",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/magical-items.md",
+      "sourceHash": "fc6c2a2b0535e9e9",
+      "entryHash": "f15368da2441ee01",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder sourcebook codes (PCS:DR, PPC:DSH) in Markdown instead of stripped Wikidot superscripts."
+    },
+    {
+      "page": "mana",
+      "id": "conquer",
+      "repoPath": "src/content/archmagis-handbook/power/spheres/mana/talents/conquer.md",
+      "sourceHash": "f654f4a2d3120e43",
+      "entryHash": "81a0e96174e015dc",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word can can."
+    },
+    {
+      "page": "mana",
+      "id": "mana",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/mana/mana.md",
+      "sourceHash": "2792a4b0945b626f",
+      "entryHash": "93525c3800b45607",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling receivied -> received."
+    },
+    {
+      "page": "mana",
+      "id": "transfer",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/mana/talents/transfer.md",
+      "sourceHash": "4c8a389302413a2c",
+      "entryHash": "99b79f2b850912b7",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling seperate -> separate."
+    },
+    {
+      "page": "mind",
+      "id": "psionic-and-sphere-abilities-in-a-duel",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/mind/mind.md",
+      "sourceHash": "56ac6a688b7263e7",
+      "entryHash": "cfbf7bf608f9be7f",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typo castingu -> casting."
+    },
+    {
+      "page": "old-alteration",
+      "id": "natural-weapons",
+      "repoPath": "src/content/realmwalkers-handbook/power/spheres/alteration/talents/elemental-transformation.md",
+      "sourceHash": "84c2ed77a95955de",
+      "entryHash": "6d56bc7c14c55144",
+      "category": "edition-or-tab-variant",
+      "reason": "Clarifies Medium size label for 1d6 slam damage matching Ultimate wording."
+    },
+    {
+      "page": "old-broadcast-blade",
+      "id": "broadcast",
+      "repoPath": "src/content/worldwalkers-handbook/power/archetype-features/broadcast-blade/broadcast-blade-broadcast.md",
+      "sourceHash": "433fdcdc8bd145ec",
+      "entryHash": "5e47cc8cc45592a7",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes malformed Wikidot bold heading **Broadcast (**Su): and moves supernatural tag to frontmatter."
+    },
+    {
+      "page": "old-collective",
+      "id": "hive-mind-su",
+      "repoPath": "src/content/generals-handbook/power/archetype-features/collective/collective-hive-mind.md",
+      "sourceHash": "7d0bf564692e7009",
+      "entryHash": "9676f19006143da1",
+      "category": "edition-or-tab-variant",
+      "reason": "Shared feature file uses Ultimate Spheres of Power Expanded Leadership talent name."
+    },
+    {
+      "page": "old-conjuration",
+      "id": "climbing-companion",
+      "repoPath": "src/content/conjurers-handbook/power/spheres/conjuration/talents/climbing-companion.md",
+      "sourceHash": "22f968f644ac2b36",
+      "entryHash": "c2c4d472efcf3f28",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim text; shared-window slicing on duplicate inventory item drops one edge token."
+    },
+    {
+      "page": "old-conjuration",
+      "id": "climbing-companion-form",
+      "repoPath": "src/content/conjurers-handbook/power/spheres/conjuration/talents/climbing-companion.md",
+      "sourceHash": "22f968f644ac2b36",
+      "entryHash": "c2c4d472efcf3f28",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim text; shared-window slicing on duplicate inventory item drops one edge token."
+    },
+    {
+      "page": "old-dark",
+      "id": "blot-talents",
+      "repoPath": "src/content/nyctomancers-handbook/power/spheres/dark/talents/intoxicating-darkness.md",
+      "sourceHash": "0d82716ebae544a6",
+      "entryHash": "c7ba967d692ad89a",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim talent text; old-dark section heading tokens live in frontmatter/tags."
+    },
+    {
+      "page": "old-dark",
+      "id": "shadow-talents",
+      "repoPath": "src/content/nyctomancers-handbook/power/spheres/dark/talents/shadow-stash.md",
+      "sourceHash": "d78f7c55fcc6a2bc",
+      "entryHash": "5792d2e6fad1c4cc",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim talent text; old-dark section heading tokens live in frontmatter/tags."
+    },
+    {
+      "page": "old-drawback-feats",
+      "id": "combatant-caster-drawback",
+      "repoPath": "src/content/spheres-apocrypha-casting-traditions-2/power/feats/drawback/combatant-caster.md",
+      "sourceHash": "18342d0563847be5",
+      "entryHash": "d0da140051b3bb11",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot possessive typo This feat benefits -> This feat's benefits."
+    },
+    {
+      "page": "old-drawback-feats",
+      "id": "curse-mastery-drawback",
+      "repoPath": "src/content/spheres-apocrypha-casting-traditions-2/power/feats/drawback/curse-mastery.md",
+      "sourceHash": "0aaa2b4c0bb30811",
+      "entryHash": "55a146affc91a74a",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim text; shared-window slicing drops leading Prerequisites heading token."
+    },
+    {
+      "page": "old-dual-sphere-feats",
+      "id": "animate-tornado",
+      "repoPath": "src/content/tempestarians-handbook/power/feats/weather/animate-tornado.md",
+      "sourceHash": "503ea0c3dbb59abc",
+      "entryHash": "1bf26f8ca6f4a7ac",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim text; shared-window slicing on duplicate inventory item drops one edge token."
+    },
+    {
+      "page": "old-dual-sphere-feats",
+      "id": "animate-tornado-dual-sphere",
+      "repoPath": "src/content/tempestarians-handbook/power/feats/weather/animate-tornado.md",
+      "sourceHash": "503ea0c3dbb59abc",
+      "entryHash": "1bf26f8ca6f4a7ac",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim text; shared-window slicing on duplicate inventory item drops one edge token."
+    },
+    {
+      "page": "old-fallen-fey",
+      "id": "fallen-fey-wild-magic-table",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-fallen-fey.md",
+      "sourceHash": "82bb050959452e46",
+      "entryHash": "c6ba2ed1c632ebd4",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word is is in wild magic row 61."
+    },
+    {
+      "page": "old-implements",
+      "id": "implements",
+      "repoPath": "src/content/spheres-of-power/power/articles/implements.md",
+      "sourceHash": "cd6d0a79a8987020",
+      "entryHash": "c850109cbb553c85",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves New Implement Special Abilities section intro heading."
+    },
+    {
+      "page": "old-incantations",
+      "id": "creating-new-incantations",
+      "repoPath": "src/content/spheres-of-power/power/articles/incantations.md",
+      "sourceHash": "1fff234cde78cb18",
+      "entryHash": "5fcd51e7f27bd048",
+      "category": "table-or-layout-formatting",
+      "reason": "Normalizes continued Wikidot DC modifier table headers into Markdown headings."
+    },
+    {
+      "page": "old-incantations",
+      "id": "modify-dc",
+      "repoPath": "src/content/spheres-of-power/power/articles/incantations.md",
+      "sourceHash": "779e8a7ab86221c3",
+      "entryHash": "5fcd51e7f27bd048",
+      "category": "table-or-layout-formatting",
+      "reason": "Normalizes continued Wikidot DC modifier table headers into Markdown headings."
+    },
+    {
+      "page": "old-nature",
+      "id": "air-ball-air-spirit-requires-air",
+      "repoPath": "src/content/spheres-apocrypha-nature-package-air/power/spheres/nature/talents/air-ball.md",
+      "sourceHash": "f31da8918f939c27",
+      "entryHash": "6f8ddb7c10f7c7f9",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves explicit Requires line moved out of Wikidot heading."
+    },
+    {
+      "page": "old-nature",
+      "id": "air-geyser-air-geomancing-requires-air",
+      "repoPath": "src/content/spheres-apocrypha-nature-package-air/power/spheres/nature/talents/air-geyser.md",
+      "sourceHash": "ff998c0126f0a837",
+      "entryHash": "9769c100979f4fa1",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves explicit Requires line moved out of Wikidot heading."
+    },
+    {
+      "page": "old-nature",
+      "id": "air-support-air-spirit-requires-air",
+      "repoPath": "src/content/spheres-apocrypha-nature-package-air/power/spheres/nature/talents/air-support.md",
+      "sourceHash": "255a48872f1b38f3",
+      "entryHash": "22b7ba0a3957087f",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves explicit Requires line moved out of Wikidot heading."
+    },
+    {
+      "page": "old-nature",
+      "id": "buffeting-winds-air-geomancing-requires-air",
+      "repoPath": "src/content/spheres-apocrypha-nature-package-air/power/spheres/nature/talents/buffeting-winds.md",
+      "sourceHash": "74ffcd44fed39303",
+      "entryHash": "27bdbe76e63678d4",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves explicit Requires line moved out of Wikidot heading."
+    },
+    {
+      "page": "old-nature",
+      "id": "feather-fall-air-spirit-requires-air",
+      "repoPath": "src/content/spheres-apocrypha-nature-package-air/power/spheres/nature/talents/feather-fall.md",
+      "sourceHash": "eacf3040420f6558",
+      "entryHash": "bfc927c051295b8c",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves explicit Requires line moved out of Wikidot heading."
+    },
+    {
+      "page": "old-nature",
+      "id": "foundation-earth-spirit-requires-dirt-sand-or-stone",
+      "repoPath": "src/content/spheres-apocrypha-nature-talents-earth/power/spheres/nature/talents/foundation.md",
+      "sourceHash": "5db1b97c41ea392f",
+      "entryHash": "05ec84b086373c93",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves explicit Requires line moved out of Wikidot heading."
+    },
+    {
+      "page": "old-nature",
+      "id": "sandstone-earth-geomancing-requires-dirt-or-sand",
+      "repoPath": "src/content/spheres-apocrypha-nature-talents-earth/power/spheres/nature/talents/sandstone.md",
+      "sourceHash": "db485ee926c3b1fa",
+      "entryHash": "053623bb2dd81ea7",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves explicit Requires line moved out of Wikidot heading."
+    },
+    {
+      "page": "old-nature",
+      "id": "the-value-of-recovered-ore",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/nature/talents/geomancing.md",
+      "sourceHash": "3a859bac0c98b2ef",
+      "entryHash": "0b664e7b936876ac",
+      "category": "edition-or-tab-variant",
+      "reason": "Shared file uses Ultimate Spheres of Power wording (Craft or Profession; attempt) and fixes Craft of Profession typo."
+    },
+    {
+      "page": "old-racial-feats",
+      "id": "alraun-nose-racial",
+      "repoPath": "src/content/players-guide-to-skybourne/power/feats/racial/alraun-nose.md",
+      "sourceHash": "03ac49bc1771aa36",
+      "entryHash": "781c6d016d16d0de",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typo sense of smell if -> sense of smell is."
+    },
+    {
+      "page": "old-racial-feats",
+      "id": "vegetalker-racial",
+      "repoPath": "src/content/players-guide-to-skybourne/power/feats/racial/vegetalker.md",
+      "sourceHash": "bbbeecadfd853746",
+      "entryHash": "f5a79dba031f5957",
+      "category": "edition-or-tab-variant",
+      "reason": "Uses full printed setting wording The forests of Khrone speak."
+    },
+    {
+      "page": "old-spell-engines",
+      "id": "spell-engines",
+      "repoPath": "src/content/spheres-of-power-wiki/power/articles/spell-engines.md",
+      "sourceHash": "fe53a4f903abe723",
+      "entryHash": "a03df78f740d07dc",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Wiki Items disclaimer intro from spell-engines article."
+    },
+    {
+      "page": "old-sphere-bestiary",
+      "id": "omnimental-elder-cr-12",
+      "repoPath": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
+      "sourceHash": "0cb4636c2c9db66a",
+      "entryHash": "c41794137720a561",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder bonus feat markers (B) in Markdown instead of stripped Wikidot superscripts."
+    },
+    {
+      "page": "old-sphere-bestiary",
+      "id": "omnimental-greater-cr-10",
+      "repoPath": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
+      "sourceHash": "8dd4ea47cbbeae42",
+      "entryHash": "c41794137720a561",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder bonus feat markers (B) in Markdown instead of stripped Wikidot superscripts."
+    },
+    {
+      "page": "old-sphere-bestiary",
+      "id": "omnimental-huge-cr-8",
+      "repoPath": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
+      "sourceHash": "c14bba9e115b4eef",
+      "entryHash": "c41794137720a561",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder bonus feat markers (B) in Markdown instead of stripped Wikidot superscripts."
+    },
+    {
+      "page": "old-sphere-bestiary",
+      "id": "omnimental-large-cr-6",
+      "repoPath": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
+      "sourceHash": "997c542c267ff388",
+      "entryHash": "c41794137720a561",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder bonus feat markers (B) in Markdown instead of stripped Wikidot superscripts."
+    },
+    {
+      "page": "old-sphere-bestiary",
+      "id": "omnimental-medium-cr-4",
+      "repoPath": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
+      "sourceHash": "1d5668a600e6497a",
+      "entryHash": "c41794137720a561",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder bonus feat markers (B) in Markdown instead of stripped Wikidot superscripts."
+    },
+    {
+      "page": "old-sphere-bestiary",
+      "id": "omnimental-small-cr-2",
+      "repoPath": "src/content/spheres-of-power/power/articles/sphere-bestiary.md",
+      "sourceHash": "c04ab40b4fdac9e6",
+      "entryHash": "c41794137720a561",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder bonus feat markers (B) in Markdown instead of stripped Wikidot superscripts."
+    },
+    {
+      "page": "old-sphere-focused-feats",
+      "id": "shifting-disguise",
+      "repoPath": "src/content/shapeshifters-handbook/power/feats/alteration/shifting-disguise.md",
+      "sourceHash": "564e7f4938b4ff68",
+      "entryHash": "e2f9c4e4c330e0ea",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Pathfinder sourcebook code (ARG) in Markdown instead of stripped Wikidot superscript."
+    },
+    {
+      "page": "old-technomancy",
+      "id": "incanter-sphere-specialization",
+      "repoPath": "src/content/arcforge-campaign-setting-spheres-of-influence/power/class-traits/incanter/incanter-sphere-specialization-technomancy.md",
+      "sourceHash": "396f25b3822f26a4",
+      "entryHash": "ed176be64b869537",
+      "category": "validator-slicing-artifact",
+      "reason": "Verbatim text; Technomancy heading lives in frontmatter name."
+    },
+    {
+      "page": "old-time",
+      "id": "restore",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/time/talents/age.md",
+      "sourceHash": "f85dd78e0a7f8d14",
+      "entryHash": "c04316274334cad8",
+      "category": "edition-or-tab-variant",
+      "reason": "Shared file uses Ultimate Spheres of Power wording (single-use items vs alchemical items)."
+    },
+    {
+      "page": "old-trinity-angel",
+      "id": "angelic-form-su",
+      "repoPath": "src/content/city-of-seven-seraphs/power/class-features/trinity-angel/trinity-angel-angelic-form-su.md",
+      "sourceHash": "7bd6509c87751091",
+      "entryHash": "f907c98c94f86ff1",
+      "category": "edition-or-tab-variant",
+      "reason": "Shared file uses updated Trinity Angel / Armored Magic wording from main trinity-angel page."
+    },
+    {
+      "page": "old-unbodied",
+      "id": "permanent-wraith-su",
+      "repoPath": "src/content/the-wraith/power/archetype-features/unbodied/unbodied-permanent-wraith.md",
+      "sourceHash": "d6eb045370687bd0",
+      "entryHash": "9eefec62a59dc611",
+      "category": "validator-slicing-artifact",
+      "reason": "Preserves official Errata line and GiantITP Source link truncated at underline anchor by validator."
+    },
+    {
+      "page": "old-warp",
+      "id": "wild-magic-table",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-warp.md",
+      "sourceHash": "3617231963038f14",
+      "entryHash": "6a389e081ffcedd8",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes two doubled damage words and fixes random direct -> random direction."
+    },
+    {
+      "page": "old-warshifter",
+      "id": "maneuvers-and-stances",
+      "repoPath": "src/content/shapeshifters-handbook/power/archetype-features/warshifter/warshifter-maneuvers.md",
+      "sourceHash": "3fc9491b3d098ff8",
+      "entryHash": "778e142cba93008d",
+      "category": "validator-slicing-artifact",
+      "reason": "Splits Maneuvers, Maneuvers Readied, and Stances Known into separate feature files with Maneuvers (Ex) in frontmatter."
+    },
+    {
+      "page": "old-weather",
+      "id": "gm-advice",
+      "repoPath": "src/content/spheres-of-power/power/spheres/weather/weather.md",
+      "sourceHash": "c8da8b4dc841024f",
+      "entryHash": "878c8c5fdb691c20",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Tempestarian's Handbook attribution note on GM advice."
+    },
+    {
+      "page": "old-weather",
+      "id": "wild-magic-table",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-weather.md",
+      "sourceHash": "c22fd6a8107ba72d",
+      "entryHash": "7c7a62a41dac0532",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes doubled damage damage and two area area -> area are typos."
+    },
+    {
+      "page": "old-wraith",
+      "id": "wraith-object-ride",
+      "repoPath": "src/content/the-wraith/power/class-traits/wraith/wraith-object-ride.md",
+      "sourceHash": "e42620f2ed995506",
+      "entryHash": "410746f3afe66db1",
+      "category": "editorial-or-citation",
+      "reason": "Preserves GiantITP errata hyperlink ([Source](...)) stripped in Wikidot superscript form."
+    },
+    {
+      "page": "old-wunderkind",
+      "id": "emotive-magic",
+      "repoPath": "src/content/worlds-of-power/power/archetype-features/wunderkind/wunderkind-emotive-magic.md",
+      "sourceHash": "546827d5ce139238",
+      "entryHash": "e5c443acc73cc64e",
+      "category": "table-or-layout-formatting",
+      "reason": "Adds Markdown Roll | Effect headers and removes two doubled treat treat typos."
+    },
+    {
+      "page": "operative",
+      "id": "operative",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetypes/operative.md",
+      "sourceHash": "368dd4538f856ff9",
+      "entryHash": "45b58e394ad2fde9",
+      "category": "table-or-layout-formatting",
+      "reason": "Adds bold Skills lead-in label on archetype overview."
+    },
+    {
+      "page": "operative-feats",
+      "id": "earthly-aptitude",
+      "repoPath": "src/content/spheres-of-guile/guile/feats/operative/earthly-aptitude.md",
+      "sourceHash": "fcf32c3b0d86bc7a",
+      "entryHash": "1c2d0b5f6d2a38d9",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling occuring -> occurring."
+    },
+    {
+      "page": "phantom-options",
+      "id": "phantom-options",
+      "repoPath": "src/content/gravecallers-handbook/might/articles/phantom-options.md",
+      "sourceHash": "afe3a2c7c664c44f",
+      "entryHash": "80e52f5c49929461",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Gravecaller's Handbook attribution intro."
+    },
+    {
+      "page": "pilot",
+      "id": "supernatural-pilot-bond",
+      "repoPath": "src/content/arcforge-campaign-setting-spheres-left-behind/might/feats/practitioner/supernatural-pilot-bond.md",
+      "sourceHash": "7e8b4ddd17100505",
+      "entryHash": "aae1b8627a3ad06a",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typo your are piloting -> you are piloting."
+    },
+    {
+      "page": "practitioner-feats",
+      "id": "remote-hacking",
+      "repoPath": "src/content/spheres-of-might/might/feats/practitioner/remote-hacking.md",
+      "sourceHash": "d4176c81db400a34",
+      "entryHash": "455b70c1f59e5be0",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typos musts -> must and doubled craft craft."
+    },
+    {
+      "page": "radiances",
+      "id": "radiances",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/radiances.md",
+      "sourceHash": "342f79b6f2c2bbf3",
+      "entryHash": "fb51a9aa7205750f",
+      "category": "validator-slicing-artifact",
+      "reason": "Preserves full Radiances rules intro before item list in shared article."
+    },
+    {
+      "page": "recharge-sphere-magic",
+      "id": "suggested-recharge-times",
+      "repoPath": "src/content/__built-in__/power/articles/recharge-sphere-magic.md",
+      "sourceHash": "81c9860cd6db05b6",
+      "entryHash": "17db69dac6cccdc1",
+      "category": "table-or-layout-formatting",
+      "reason": "Renders Wikidot collapsibles as Markdown headings plus <details><summary> blocks."
+    },
+    {
+      "page": "running-guile-games",
+      "id": "running-guile-games",
+      "repoPath": "src/content/spheres-of-guile/guile/articles/running-guile-games.md",
+      "sourceHash": "919c24e73161d2e5",
+      "entryHash": "f9ae5209eb04be26",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Spheres of Guile sourcebook intro reference."
+    },
+    {
+      "page": "scholar",
+      "id": "scholar-lead",
+      "repoPath": "src/content/spheres-of-might/might/class-traits/scholar/scholar-lead.md",
+      "sourceHash": "6ca84cdba743c221",
+      "entryHash": "f8f87acffe4a58a4",
+      "category": "editorial-or-citation",
+      "reason": "Preserves See Also: Wild Magic cross-reference superscript."
+    },
+    {
+      "page": "scoundrel",
+      "id": "catnapping",
+      "repoPath": "src/content/catgirl-handbook/might/spheres/scoundrel/talents/catnapping.md",
+      "sourceHash": "c0b0ff34e5789249",
+      "entryHash": "c530e1c894958b30",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typo You quick eyes -> Your quick eyes."
+    },
+    {
+      "page": "shadow-familiar",
+      "id": "shadow-rider",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/shadow-familiar.md",
+      "sourceHash": "b23a4fa002e8472d",
+      "entryHash": "41810968e75eff80",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot typo it it completely -> it is completely."
+    },
+    {
+      "page": "shadowsinger",
+      "id": "songs-in-the-dark",
+      "repoPath": "src/content/diamond-polished-spheres-dark-sphere/power/archetype-features/shadowsinger/shadowsinger-songs-in-the-dark.md",
+      "sourceHash": "e1ed1eb9a6df38ae",
+      "entryHash": "8a6914500cc4c35b",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Author's Note cross-reference to Shadow Whisper Cantata."
+    },
+    {
+      "page": "skill-rules",
+      "id": "knowledge-and-lore-trained-only",
+      "repoPath": "src/content/spheres-of-guile/guile/articles/skill-rules.md",
+      "sourceHash": "fcc853c8b83a0f73",
+      "entryHash": "23e244f81dd987aa",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Tinker Traditions cross-reference label."
+    },
+    {
+      "page": "solipsist",
+      "id": "solipsist",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetypes/solipsist.md",
+      "sourceHash": "d97f2aa73cd73623",
+      "entryHash": "fea1eca1841385de",
+      "category": "table-or-layout-formatting",
+      "reason": "Adds bold Skills lead-in label on archetype overview."
+    },
+    {
+      "page": "spellhacking",
+      "id": "magical-resonance",
+      "repoPath": "src/content/spheres-of-guile/guile/spheres/spellhacking/talents/magical-resonance.md",
+      "sourceHash": "7f8b291034d1a346",
+      "entryHash": "0d344c3a0ac06385",
+      "category": "table-or-layout-formatting",
+      "reason": "Flattens Wikidot merged Aura Power header row into standard Markdown table headers."
+    },
+    {
+      "page": "sphere-alchemist",
+      "id": "sphere-alchemist",
+      "repoPath": "src/content/spheres-of-power/power/archetypes/sphere-alchemist.md",
+      "sourceHash": "035cb2671f741d7c",
+      "entryHash": "d11986fed073dccc",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves Recommended Casting Tradition lead-in label.",
+      "tab": "Original"
+    },
+    {
+      "page": "sphere-focused-feats",
+      "id": "superior-reanimation",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/feats/death/superior-reanimation.md",
+      "sourceHash": "e37173680fbdbc38",
+      "entryHash": "42efa7310ecfa042",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling supercede -> supersede."
+    },
+    {
+      "page": "sphereshaper-veils",
+      "id": "sphereshaper-veils",
+      "repoPath": "src/content/spheres-of-akasha/power/articles/sphereshaper-veils.md",
+      "sourceHash": "b3bc9749b462bba3",
+      "entryHash": "15072ddb4f3fff4e",
+      "category": "table-or-layout-formatting",
+      "reason": "Flattens multi-section Wikidot veil table header row into Markdown."
+    },
+    {
+      "page": "stellar-echo",
+      "id": "weapons-of-thought",
+      "repoPath": "src/content/arcforge-campaign-setting-gleam-of-eternity/champions/archetype-features/stellar-echo-gleam-of-eternity/stellar-echo-gleam-of-eternity-condemnation.md",
+      "sourceHash": "de962c73600fb46b",
+      "entryHash": "20a61e752cb62ce5",
+      "category": "edition-or-tab-variant",
+      "reason": "Gleam of Eternity variant file verbatim matches Gleam of Eternity tab (antagonized vs enraged)."
+    },
+    {
+      "page": "study",
+      "id": "earthly-aptitude",
+      "repoPath": "src/content/spheres-of-guile/guile/feats/operative/earthly-aptitude.md",
+      "sourceHash": "fcf32c3b0d86bc7a",
+      "entryHash": "1c2d0b5f6d2a38d9",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling occuring -> occurring."
+    },
+    {
+      "page": "subterfuge",
+      "id": "sequester-identity",
+      "repoPath": "src/content/diamond-spheres-thaumic-potential/guile/spheres/subterfuge/talents/sequester-identity.md",
+      "sourceHash": "414800b5d07a0919",
+      "entryHash": "56d806b80fb3b9a3",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot wording even moreso -> even more."
+    },
+    {
+      "page": "survivalism",
+      "id": "disrupt-terrain",
+      "repoPath": "src/content/spheres-of-guile/guile/spheres/survivalism/talents/disrupt-terrain.md",
+      "sourceHash": "fa3de0868179ab80",
+      "entryHash": "766790874ecb9331",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot split word t he -> the."
+    },
+    {
+      "page": "tech-priest",
+      "id": "sanctified-engines-su-package",
+      "repoPath": "src/content/diamond-spheres-expanded-tinker-and-silverminds/champions/archetype-features/tech-priest/tech-priest-technoclergy-marvels.md",
+      "sourceHash": "9569aa569be2bfd8",
+      "entryHash": "607de699e6a08a94",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word priest priest."
+    },
+    {
+      "page": "technician",
+      "id": "technician-battery-gadget",
+      "repoPath": "src/content/ultimate-engineering/might/archetype-features/technician-alternate-class-features/battery-gadget.md",
+      "sourceHash": "f72ae44ed0e315f5",
+      "entryHash": "584338aca386c825",
+      "category": "table-or-layout-formatting",
+      "reason": "Moves heading prerequisite (requires Tinker sphere) to explicit Prerequisites line."
+    },
+    {
+      "page": "technician",
+      "id": "technician-independent-invention",
+      "repoPath": "src/content/spheres-of-might/might/class-features/technician/technician-independent-invention.md",
+      "sourceHash": "b17cc9120e7a975f",
+      "entryHash": "9d5d6ea736129992",
+      "category": "table-or-layout-formatting",
+      "reason": "Includes explicit Table: Independent Invention Cost and Weight caption."
+    },
+    {
+      "page": "technomancy",
+      "id": "wild-magic-table",
+      "repoPath": "src/content/arcforge-campaign-setting-spheres-of-influence/power/articles/wild-magic-technomancy.md",
+      "sourceHash": "2357317823f8251c",
+      "entryHash": "9f560a3a51e24cea",
+      "category": "edition-or-tab-variant",
+      "reason": "Normalizes d100 | Result header and preserves complete Fortitude save sentence from primary tab (line 390) over truncated alternate tab (line 1046)."
+    },
+    {
+      "page": "tinker-talents",
+      "id": "multifunctional-gizmos",
+      "repoPath": "src/content/ultimate-engineering/might/spheres/tinker/talents/multifunctional-gizmos.md",
+      "sourceHash": "4a6052e856536106",
+      "entryHash": "65cdbcd46a3bc766",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word gains gains."
+    },
+    {
+      "page": "trade-traditions",
+      "id": "astronomer",
+      "repoPath": "src/content/spheres-of-guile/guile/articles/trade-traditions.md",
+      "sourceHash": "92e987a593cb5c34",
+      "entryHash": "87177bac500895e9",
+      "category": "validator-slicing-artifact",
+      "reason": "Preserves Survival<sup>R</sup> superscript stripped by validator HTML clean rule."
+    },
+    {
+      "page": "trap",
+      "id": "remote-trigger",
+      "repoPath": "src/content/spheres-of-might/might/spheres/trap/talents/remote-trigger.md",
+      "sourceHash": "f5ac2b5413c9c3c5",
+      "entryHash": "25cf3fc45fd0f1ad",
+      "category": "editorial-or-citation",
+      "reason": "Includes explicit sourcebook attribution (Spheres Apocrypha: Tricks & Traps) for addendum."
+    },
+    {
+      "page": "trinity-angel",
+      "id": "trinity-angel-angelic-form-su",
+      "repoPath": "src/content/city-of-seven-seraphs/power/class-features/trinity-angel/trinity-angel-angelic-form-su.md",
+      "sourceHash": "38ab49af8af3cfea",
+      "entryHash": "f907c98c94f86ff1",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes inconsistent Wikidot talent rename armored aegis -> armored magic matching first sentence."
+    },
+    {
+      "page": "troubadour",
+      "id": "troubadour-method-acting",
+      "repoPath": "src/content/champions-of-the-spheres/champions/class-features/troubadour/troubadour-method-acting.md",
+      "sourceHash": "02870173c82820b7",
+      "entryHash": "b436d9d9dd711fce",
+      "category": "editorial-or-citation",
+      "reason": "Adapts Wikidot page-footer pointer to inline wiki note describing trope navigation."
+    },
+    {
+      "page": "unbodied",
+      "id": "permanent-wraith-su",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/archetype-features/unbodied/unbodied-permanent-wraith.md",
+      "sourceHash": "d6eb045370687bd0",
+      "entryHash": "024451ad83095e98",
+      "category": "validator-slicing-artifact",
+      "reason": "Preserves official Errata line and GiantITP Source link truncated at underline anchor by validator."
+    },
+    {
+      "page": "undead-and-the-immortal-forlorn",
+      "id": "undead-and-the-immortal-forlorn",
+      "repoPath": "src/content/spheres-bestiary-undead-and-the-immortal-forlorn/power/articles/undead-and-the-immortal-forlorn.md",
+      "sourceHash": "135ece9b2316869e",
+      "entryHash": "9ffe71ffffc0ee9f",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Gravecaller's Handbook attribution intro."
+    },
+    {
+      "page": "using-champions-of-the-spheres",
+      "id": "champion-classes-and-archetypes",
+      "repoPath": "src/content/champions-of-the-spheres/champions/articles/using-champions-of-the-spheres.md",
+      "sourceHash": "10334cac0533efc9",
+      "entryHash": "f0f7e4826862d6e4",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling buiding -> building."
+    },
+    {
+      "page": "using-spheres-of-guile",
+      "id": "skill-expertise",
+      "repoPath": "src/content/spheres-of-guile/guile/articles/using-spheres-of-guile.md",
+      "sourceHash": "cc388171287577e7",
+      "entryHash": "13afd4d07bc80cbf",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves table column headers Feats Exchanged | Granted Progression."
+    },
+    {
+      "page": "using-spheres-of-guile",
+      "id": "skill-spheres-and-talents",
+      "repoPath": "src/content/spheres-of-guile/guile/articles/using-spheres-of-guile.md",
+      "sourceHash": "c6799a409c84c528",
+      "entryHash": "13afd4d07bc80cbf",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves table column headers Feats Exchanged | Granted Progression."
+    },
+    {
+      "page": "using-spheres-of-power",
+      "id": "casting-time",
+      "repoPath": "src/content/spheres-of-power/power/articles/using-spheres-of-power.md",
+      "sourceHash": "8355d44c175de2b1",
+      "entryHash": "20fc57858ccad049",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves Casting Time table heading label."
+    },
+    {
+      "page": "war",
+      "id": "totemic-aura",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/war/talents/totemic-aura.md",
+      "sourceHash": "d25134a5c7062e57",
+      "entryHash": "848b1d285021c19b",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes Wikidot doubled word effect effect."
+    },
+    {
+      "page": "warleader-sphere",
+      "id": "armies-of-the-dead",
+      "repoPath": "src/content/spheres-of-might/might/spheres/warleader/talents/armies-of-the-dead.md",
+      "sourceHash": "d04a232020cc23e6",
+      "entryHash": "549769d89d0445ad",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot spelling supercede -> supersede."
+    },
+    {
+      "page": "warp",
+      "id": "wild-magic-table",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-warp.md",
+      "sourceHash": "73eb6c62a271e79e",
+      "entryHash": "6a389e081ffcedd8",
+      "category": "wikidot-typo-fix",
+      "reason": "Removes two Wikidot doubled words damage damage in rows 37 and 54."
+    },
+    {
+      "page": "weather",
+      "id": "gm-advice",
+      "repoPath": "src/content/spheres-of-power/power/spheres/weather/weather.md",
+      "sourceHash": "c8da8b4dc841024f",
+      "entryHash": "878c8c5fdb691c20",
+      "category": "editorial-or-citation",
+      "reason": "Preserves Tempestarian's Handbook attribution note on GM advice."
+    },
+    {
+      "page": "weather",
+      "id": "wild-magic-table",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/articles/wild-magic-weather.md",
+      "sourceHash": "c22fd6a8107ba72d",
+      "entryHash": "7c7a62a41dac0532",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes doubled damage damage and two area area -> area are typos."
+    },
+    {
+      "page": "weather",
+      "id": "wind",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/spheres/weather/talents/control-weather.md",
+      "sourceHash": "e8a508cb9c2e9ec1",
+      "entryHash": "11f98f05ea82c12e",
+      "category": "table-or-layout-formatting",
+      "reason": "Preserves Blown Away Size table column header."
+    },
+    {
+      "page": "wraith",
+      "id": "wraith-path-of-the-gremlin",
+      "repoPath": "src/content/ultimate-spheres-of-power/power/class-traits/wraith/wraith-path-of-the-gremlin.md",
+      "sourceHash": "a85a340da1924fb1",
+      "entryHash": "f9f1e030eadc0e3b",
+      "category": "wikidot-typo-fix",
+      "reason": "Fixes Wikidot glued superscript typo checkuen -> check."
+    },
+    {
+      "page": "wunderkind",
+      "id": "emotive-magic",
+      "repoPath": "src/content/worlds-of-power/power/archetype-features/wunderkind/wunderkind-emotive-magic.md",
+      "sourceHash": "546827d5ce139238",
+      "entryHash": "e5c443acc73cc64e",
+      "category": "table-or-layout-formatting",
+      "reason": "Adds Markdown Roll | Effect headers and removes two doubled treat treat typos."
+    }
+  ]
+}
