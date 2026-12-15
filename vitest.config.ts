@@ -1,11 +1,22 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+import { createWikiConfigVitePlugin } from "./src/core/astro/wikiConfigIntegration";
 
 const isCi = Boolean(
   process.env.CI && process.env.CI !== "false" && process.env.CI !== "0",
 );
 
 export default defineConfig({
+  plugins: [
+    createWikiConfigVitePlugin({
+      siteConfigPath: fileURLToPath(
+        new URL("./src/config/wiki.site.config.ts", import.meta.url),
+      ),
+      themeConfigPath: fileURLToPath(
+        new URL("./src/config/wiki.theme.config.ts", import.meta.url),
+      ),
+    }),
+  ],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

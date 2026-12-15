@@ -6,6 +6,8 @@
     "src/pages/**/*.astro",
     "src/pages/**/*.ts",
     "src/components/TabbedContent.astro",
+    "src/config/wiki.site.config.ts",
+    "src/config/wiki.theme.config.ts",
     "scripts/*.mjs"
   ],
   "ignoreDependencies": [
@@ -24,6 +26,19 @@
   "rules": {
     "mixed-client-server-barrel": "error",
     "require-suppression-reason": "warn"
+  },
+  "boundaries": {
+    "zones": [
+      { "name": "core", "patterns": ["src/core/**"] },
+      { "name": "pf1e", "patterns": ["src/pf1e/**"] },
+      { "name": "spheres", "patterns": ["src/spheres/**"] },
+      { "name": "site-config", "patterns": ["src/config/**"] }
+    ],
+    "rules": [
+      { "from": "core", "allow": ["core"] },
+      { "from": "pf1e", "allow": ["core", "pf1e"] },
+      { "from": "spheres", "allow": ["core", "pf1e", "spheres", "site-config"] }
+    ]
   },
   "duplicates": {
     "minOccurrences": 3,

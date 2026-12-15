@@ -1,3 +1,4 @@
+import { mergeNormalizedEntry } from "@/core/contracts/entryPlugin";
 import { inferFromPath } from "./inferFromPath";
 
 /**
@@ -14,16 +15,5 @@ export function normalizeEntryData(
   fileId: string,
   bookSystem?: string,
 ): Record<string, unknown> {
-  const inferred = inferFromPath(fileId);
-  const type = inferred.type ?? raw.type;
-  const id = inferred.id ?? raw.id;
-  const system = inferred.system ?? raw.system ?? bookSystem;
-
-  return {
-    ...raw,
-    ...inferred,
-    ...(type !== undefined ? { type } : {}),
-    ...(id !== undefined ? { id } : {}),
-    ...(system !== undefined ? { system } : {}),
-  };
+  return mergeNormalizedEntry(raw, inferFromPath(fileId), bookSystem);
 }

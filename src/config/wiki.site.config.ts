@@ -1,0 +1,27 @@
+import { defineWikiSiteConfig } from "@/core/contracts/wikiConfig";
+import {
+  HEADER_NAV,
+  SITE_ORIGIN,
+  SITE_TITLE,
+  SYSTEM_DEFAULT,
+  SYSTEMS,
+} from "./site";
+
+export const wikiSiteConfig = defineWikiSiteConfig({
+  title: SITE_TITLE,
+  origin: SITE_ORIGIN,
+  defaultDescription:
+    "Fast, searchable reference wiki for Drop Dead Studios' Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres.",
+  searchPlaceholder: "Search spheres, classes, talents…",
+  headerNav: HEADER_NAV,
+  systems: SYSTEMS,
+  defaultSystem: SYSTEM_DEFAULT,
+  networkSites: [
+    {
+      id: "spheres",
+      label: "Spheres Wiki",
+      origin: SITE_ORIGIN,
+      accentColor: SYSTEMS.power.color,
+    },
+  ],
+});

@@ -1,0 +1,157 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  checkLayerBoundaries,
+  findLayerBoundaryViolations,
+  verifyBoundaryStateMachine,
+} from "../../scripts/lib/layer-boundaries.mjs";
+
+function collectSrcFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectSrcFiles(full));
+    } else if (/\.(astro|ts|tsx|css)$/.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+describe("layer-boundaries state machine (Gate 1)", () => {
+  it("allows src/core files to import other core modules, packages, and virtual wiki config", () => {
+    const source = `
+      import { z } from "zod";
+      import { wikiSiteConfig } from "virtual:wiki-config/site";
+      import { defineWikiSiteConfig } from "./wikiConfig";
+      import type { EntryPolicy } from "@/core/contracts/entryPolicy";
+    `;
+    expect(
+      findLayerBoundaryViolations("src/core/contracts/example.ts", source),
+    ).toEqual([]);
+  });
+
+  it("blocks src/core from importing pf1e, spheres, site config, legacy src, or astro:content", () => {
+    const source = `
+      import { getCollection } from "astro:content";
+      import { SYSTEMS } from "@/config/site";
+      import { foo } from "../../pf1e/contracts/classProgression";
+      import { bar } from "@/spheres/entryPolicy";
+      import { baz } from "../../lib/resolveEntries";
+    `;
+    const violations = findLayerBoundaryViolations(
+      "src/core/contracts/bad.ts",
+      source,
+    );
+    expect(violations).toHaveLength(5);
+    expect(violations.some((v) => v.includes("core-no-content"))).toBe(true);
+    expect(violations.some((v) => v.includes("site-config"))).toBe(true);
+    expect(violations.some((v) => v.includes("pf1e"))).toBe(true);
+    expect(violations.some((v) => v.includes("spheres"))).toBe(true);
+    expect(violations.some((v) => v.includes("legacy"))).toBe(true);
+  });
+
+  it("blocks src/core from referencing /src/content/ glob paths via AST", () => {
+    const source = `const files = import.meta.glob("/src/content/**/*.md");`;
+    const violations = findLayerBoundaryViolations(
+      "src/core/loader.ts",
+      source,
+    );
+    expect(violations).toHaveLength(1);
+    expect(violations[0]).toContain("core-no-content");
+  });
+
+  it("ignores HTML template prose while checking Astro frontmatter and bundled scripts", () => {
+    const astroSource = `---
+import { SYSTEMS } from "@/config/site";
+import { helper } from "@/spheres/classProgressionProvider";
+---
+<p>Example: import { x } from "@/spheres/fake";</p>`;
+    const violations = findLayerBoundaryViolations(
+      "src/pf1e/components/ClassTable.astro",
+      astroSource,
+    );
+    expect(violations).toHaveLength(2);
+    expect(violations.some((v) => v.includes("site-config"))).toBe(true);
+    expect(violations.some((v) => v.includes("spheres"))).toBe(true);
+  });
+
+  it("catches multi-hop transitive layer leaks with shortest counterexample trace", () => {
+    const violations = verifyBoundaryStateMachine({
+      "src/pf1e/entry.ts": `import { helper } from "@/lib/bridge"; export const x = helper;`,
+      "src/lib/bridge.ts": `import { spheresOnly } from "@/spheres/policy"; export const helper = spheresOnly;`,
+      "src/spheres/policy.ts": `export const spheresOnly = 1;`,
+    });
+    expect(violations).toHaveLength(1);
+    expect(violations[0]).toContain("pf1e-layer-isolation");
+    expect(violations[0]).toContain("src/pf1e/entry.ts");
+    expect(violations[0]).toContain("src/lib/bridge.ts");
+    expect(violations[0]).toContain("src/spheres/policy.ts");
+  });
+
+  it("enforces client runtime isolation while permitting erased type-only imports", () => {
+    const safeGraph = verifyBoundaryStateMachine({
+      "src/components/SiteHeader.astro": `---
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+---
+<header>{wikiSiteConfig.title}</header>
+<script>
+  import { wikiThemeConfig } from "virtual:wiki-config/theme";
+  import { initHeader } from "@/lib/headerClient";
+  initHeader(wikiThemeConfig.defaultLightTheme);
+</script>`,
+      "src/lib/headerClient.ts": `import type { ThemePolarity } from "@/lib/themeSynth";
+export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
+      "src/lib/themeSynth.ts": `export type ThemePolarity = "light" | "dark"; export const synth = () => {};`,
+    });
+    expect(safeGraph).toEqual([]);
+
+    const leakyGraph = verifyBoundaryStateMachine({
+      "src/components/SiteHeader.astro": `---
+---
+<script>
+  import { initHeader } from "@/lib/headerClient";
+  initHeader();
+</script>`,
+      "src/lib/headerClient.ts": `import { synth } from "@/lib/themeSynth"; export const initHeader = synth;`,
+      "src/lib/themeSynth.ts": `export const synth = () => {};`,
+    });
+    expect(leakyGraph).toHaveLength(1);
+    expect(leakyGraph[0]).toContain("client-chunk-budget");
+    expect(leakyGraph[0]).toContain("src/components/SiteHeader.astro [client]");
+    expect(leakyGraph[0]).toContain("src/lib/headerClient.ts");
+    expect(leakyGraph[0]).toContain("src/lib/themeSynth.ts");
+  });
+
+  it("allows preferences client scripts to import themeSynth while blocking server-only imports", () => {
+    const prefsOk = verifyBoundaryStateMachine({
+      "src/pages/preferences/index.astro": `---
+---
+<script>
+  import { synth } from "@/lib/themeSynth";
+  synth();
+</script>`,
+      "src/lib/themeSynth.ts": `export const synth = () => {};`,
+    });
+    expect(prefsOk).toEqual([]);
+
+    const prefsServerLeak = verifyBoundaryStateMachine({
+      "src/pages/preferences/index.astro": `---
+---
+<script>
+  import { wikiSiteConfig } from "virtual:wiki-config/site";
+  console.log(wikiSiteConfig.title);
+</script>`,
+    });
+    expect(prefsServerLeak).toHaveLength(1);
+    expect(prefsServerLeak[0]).toContain("client-no-site-config");
+  });
+
+  it("passes with zero transitive or client-env violations across the entire live src/ tree", () => {
+    const rootDir = path.resolve(process.cwd());
+    const srcFiles = collectSrcFiles(path.join(rootDir, "src"));
+    expect(checkLayerBoundaries(srcFiles, rootDir)).toEqual([]);
+  });
+});

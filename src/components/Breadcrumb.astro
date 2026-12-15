@@ -1,5 +1,5 @@
 ---
-import { SITE_ORIGIN } from "@/config/site";
+import { wikiSiteConfig } from "virtual:wiki-config/site";
 import {
   buildBreadcrumbJsonLd,
   serializeBreadcrumbJsonLd,
@@ -22,7 +22,7 @@ const {
   prefetch = true,
 } = Astro.props;
 
-const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
+const siteOrigin = Astro.site ?? new URL(wikiSiteConfig.origin);
 const serializedJsonLd =
   crumbs.length > 0
     ? serializeBreadcrumbJsonLd(

@@ -1,10 +1,12 @@
 // astro.config.mjs
 
 import { EventEmitter } from "node:events";
+import { fileURLToPath } from "node:url";
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { parse as parseYaml } from "yaml";
+import { wikiConfigIntegration } from "./src/core/astro/wikiConfigIntegration.ts";
 import { CANONICAL_ARTICLE_ROUTES } from "./src/lib/articleRoutes.ts";
 import rehypeScopeSubentryHeadingIds from "./src/lib/rehypeScopeSubentryHeadingIds.ts";
 import rehypeTableScroll from "./src/lib/rehypeTableScroll.ts";
@@ -68,6 +70,14 @@ export default defineConfig({
     }),
   },
   integrations: [
+    wikiConfigIntegration({
+      siteConfigPath: fileURLToPath(
+        new URL("./src/config/wiki.site.config.ts", import.meta.url),
+      ),
+      themeConfigPath: fileURLToPath(
+        new URL("./src/config/wiki.theme.config.ts", import.meta.url),
+      ),
+    }),
     sitemap({
       filter: (page) =>
         !SITEMAP_EXCLUDED_PATTERNS.some((pattern) => pattern.test(page)),

@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkLayerBoundaries } from "./lib/layer-boundaries.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -229,6 +230,14 @@ if (fakeTagBadges.length > 0) {
   failures.push(
     "V49: fake tag pills (`browse-meta-badge` / `metaBadges`) are forbidden — use separate table columns or real <TagBadge> tags:",
     ...fakeTagBadges,
+  );
+}
+
+const layerBoundaryViolations = checkLayerBoundaries(srcFiles, rootDir);
+if (layerBoundaryViolations.length > 0) {
+  failures.push(
+    "Modularization boundary violation (`core` ⊥ `pf1e`/`spheres`/`config`; `pf1e` ⊥ `spheres`/`config`):",
+    ...layerBoundaryViolations,
   );
 }
 

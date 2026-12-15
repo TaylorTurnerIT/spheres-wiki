@@ -1,18 +1,10 @@
 // src/lib/types.ts
+import type { CoreBookMeta } from "@/core/contracts/entryPlugin";
 
 export type PowerEdition = "polished" | "ultimate" | "original";
 
-export type BookMeta = {
-  slug: string;
-  title: string;
-  publisher: string;
-  publishedDate: string;
+export type BookMeta = CoreBookMeta & {
   system?: "power" | "might" | "guile" | "champions";
-  price?: string;
-  buyUrl?: string;
-  coverImage?: string;
-  oglNotice?: string;
-  staged?: boolean;
   edition?: PowerEdition;
 };
 
