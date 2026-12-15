@@ -453,6 +453,8 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
           "",
           "Safe prose paragraph with <script>alert(1)</script> inline.",
           "",
+          "![tracker](https://tracker.example/pixel.png) [bad](javascript:alert(1))",
+          "",
           "*Source: New Apocrypha Book*",
           "",
         ].join("\n"),
@@ -573,6 +575,9 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
       );
       expect(itemPayload.entries).toHaveLength(1);
       expect(itemPayload.entries[0].bodyHtml).not.toContain("<script>");
+      expect(itemPayload.entries[0].bodyHtml).not.toContain("<img");
+      expect(itemPayload.entries[0].bodyHtml).not.toContain("tracker.example");
+      expect(itemPayload.entries[0].bodyHtml).not.toContain("javascript:");
       expect(itemPayload.entries[0].bodyHtml).not.toContain("Source:");
       expect(itemPayload.entries[0].bodyHtml).toContain("Safe prose paragraph");
       expect(
