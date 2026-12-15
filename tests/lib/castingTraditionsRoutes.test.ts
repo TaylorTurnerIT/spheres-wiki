@@ -6,12 +6,12 @@ import {
   buildTraditionMetadata,
   drawbackCategoryLabel,
   drawbackDetailPath,
-  drawbackTabSlug,
+  drawbackTabAnchor,
   formatBoonCost,
   formatTraditionCam,
   traditionCategoryLabel,
   traditionDetailPath,
-  traditionTabSlug,
+  traditionTabAnchor,
 } from "../../src/lib/castingTraditions/routes";
 import {
   BOON_PAIRING,
@@ -73,14 +73,14 @@ describe("castingTraditions detail routes & metadata helpers", () => {
       traditionDetailPath({ system: "power", id: "traditional-magic" }),
     ).toBe("/power/casting-traditions/traditions/traditional-magic/");
 
-    expect(drawbackTabSlug({ drawbackKind: "general" })).toBe(
+    expect(drawbackTabAnchor({ drawbackKind: "general" })).toBe(
       "general-drawbacks",
     );
-    expect(drawbackTabSlug({ drawbackKind: "sphere" })).toBe(
-      "sphere-drawbacks",
+    expect(drawbackTabAnchor({ drawbackKind: "sphere" })).toBe(
+      "sphere-specific-drawbacks",
     );
-    expect(drawbackTabSlug({ drawbackKind: "dual-sphere" })).toBe(
-      "sphere-drawbacks",
+    expect(drawbackTabAnchor({ drawbackKind: "dual-sphere" })).toBe(
+      "sphere-specific-drawbacks",
     );
     expect(drawbackCategoryLabel({ drawbackKind: "general" })).toBe(
       "General Drawback",
@@ -92,9 +92,15 @@ describe("castingTraditions detail routes & metadata helpers", () => {
       "Dual-Sphere Drawback",
     );
 
-    expect(traditionTabSlug({ traditionKind: "standard" })).toBe("standard");
-    expect(traditionTabSlug({ traditionKind: "custom" })).toBe("custom");
-    expect(traditionTabSlug({ traditionKind: "card" })).toBe("custom");
+    expect(traditionTabAnchor({ traditionKind: "standard" })).toBe(
+      "standard-traditions",
+    );
+    expect(traditionTabAnchor({ traditionKind: "custom" })).toBe(
+      "custom-traditions",
+    );
+    expect(traditionTabAnchor({ traditionKind: "card" })).toBe(
+      "custom-traditions",
+    );
     expect(traditionCategoryLabel({ traditionKind: "standard" })).toBe(
       "Standard Tradition",
     );
@@ -227,6 +233,29 @@ describe("castingTraditions detail routes & metadata helpers", () => {
         drawbackKind: "general",
         drawbackValue: 1,
       },
+      {
+        type: "drawback",
+        id: "twilight-bound",
+        system: "power",
+        name: "Twilight Bound",
+        sourceBook: "diamond-polished-spheres-dark-sphere",
+        tags: [],
+        drawbackKind: "dual-sphere",
+        drawbackValue: 1,
+        spheres: ["light", "dark"],
+      },
+      {
+        type: "drawback",
+        id: "twilight-bound-usop",
+        canonicalId: "twilight-bound",
+        system: "power",
+        name: "Twilight Bound",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+        drawbackKind: "dual-sphere",
+        drawbackValue: 1,
+        spheres: ["dark-usop", "light"],
+      },
     ];
     const drawbackEditions = buildEditionInfo(
       drawbacks,
@@ -246,6 +275,16 @@ describe("castingTraditions detail routes & metadata helpers", () => {
     expect(
       getEditionInfo(drawbackEditions, drawbacks[2])?.counterparts,
     ).toEqual([]);
+    // Dual-sphere drawbacks pair regardless of sphere ordering or edition suffix
+    expect(
+      getEditionInfo(drawbackEditions, drawbacks[3])?.counterparts,
+    ).toEqual([
+      {
+        edition: "ultimate",
+        label: "Ultimate",
+        href: "/power/casting-traditions/drawbacks/twilight-bound-usop/",
+      },
+    ]);
 
     const boons: BoonEntry[] = [
       {

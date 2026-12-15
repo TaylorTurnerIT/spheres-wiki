@@ -6,7 +6,7 @@ import {
   buildDrawbackMetadata,
   drawbackCategoryLabel,
   drawbackDetailPath,
-  drawbackTabSlug,
+  drawbackTabAnchor,
 } from "@/lib/castingTraditions/routes";
 import {
   buildEditionInfo,
@@ -150,7 +150,7 @@ const rendered = collEntry ? await render(collEntry) : null;
 const DrawbackContent = rendered?.Content ?? null;
 const headings = rendered?.headings ?? [];
 const orderedTagIds = buildOrderedTagIds(drawback, bookMetaMap, tagMap);
-const tabHref = url(`/power/casting-traditions/#${drawbackTabSlug(drawback)}`);
+const tabHref = url(`/power/casting-traditions/#${drawbackTabAnchor(drawback)}`);
 const categoryLabel = drawbackCategoryLabel(drawback);
 const entryLists = [
   ...(spheres.length > 0

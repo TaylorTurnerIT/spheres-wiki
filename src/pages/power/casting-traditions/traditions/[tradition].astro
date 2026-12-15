@@ -7,7 +7,7 @@ import {
   buildTraditionMetadata,
   drawbackDetailPath,
   traditionCategoryLabel,
-  traditionTabSlug,
+  traditionTabAnchor,
 } from "@/lib/castingTraditions/routes";
 import {
   buildEditionInfo,
@@ -121,7 +121,7 @@ const TraditionContent = rendered?.Content ?? null;
 const headings = rendered?.headings ?? [];
 const orderedTagIds = buildOrderedTagIds(tradition, bookMetaMap, tagMap);
 const categoryLabel = traditionCategoryLabel(tradition);
-const tabHref = url(`/power/casting-traditions/#${traditionTabSlug(tradition)}`);
+const tabHref = url(`/power/casting-traditions/#${traditionTabAnchor(tradition)}`);
 const metadata = {
   Type: categoryLabel,
   ...buildTraditionMetadata(tradition, true),

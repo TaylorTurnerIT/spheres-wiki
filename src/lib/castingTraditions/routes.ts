@@ -1,7 +1,7 @@
 import type { BoonEntry, DrawbackEntry, TraditionEntry } from "@/lib/types";
 
-type DrawbackTabSlug = "general-drawbacks" | "sphere-drawbacks";
-type TraditionTabSlug = "standard" | "custom";
+type DrawbackTabAnchor = "general-drawbacks" | "sphere-specific-drawbacks";
+type TraditionTabAnchor = "standard-traditions" | "custom-traditions";
 
 const DRAWBACK_KIND_LABELS: Record<DrawbackEntry["drawbackKind"], string> = {
   general: "General Drawback",
@@ -37,13 +37,13 @@ export function traditionDetailPath(
   return `/${entry.system}/casting-traditions/traditions/${entry.id}/`;
 }
 
-/** Tab anchor slug on `/power/casting-traditions/` for a drawback. */
-export function drawbackTabSlug(
+/** Deferred heading anchor on `/power/casting-traditions/` for a drawback. */
+export function drawbackTabAnchor(
   entry: Pick<DrawbackEntry, "drawbackKind">,
-): DrawbackTabSlug {
+): DrawbackTabAnchor {
   return entry.drawbackKind === "general"
     ? "general-drawbacks"
-    : "sphere-drawbacks";
+    : "sphere-specific-drawbacks";
 }
 
 /** Human-readable category label for a drawback kind. */
@@ -53,11 +53,13 @@ export function drawbackCategoryLabel(
   return DRAWBACK_KIND_LABELS[entry.drawbackKind];
 }
 
-/** Tab anchor slug on `/power/casting-traditions/` for a tradition. */
-export function traditionTabSlug(
+/** Deferred heading anchor on `/power/casting-traditions/` for a tradition. */
+export function traditionTabAnchor(
   entry: Pick<TraditionEntry, "traditionKind">,
-): TraditionTabSlug {
-  return entry.traditionKind === "standard" ? "standard" : "custom";
+): TraditionTabAnchor {
+  return entry.traditionKind === "standard"
+    ? "standard-traditions"
+    : "custom-traditions";
 }
 
 /** Human-readable category label for a tradition kind. */
@@ -106,27 +108,30 @@ export function buildDrawbackMetadata(
 
 type RefLink = { name: string; href: string };
 
-/** Build clickable Drawbacks / Sphere Drawbacks / Boons lists for one tradition detail page. */
+/** Resolve entry IDs against a `{ name, href }` index, preserving unknown IDs as plain labels. */
+export function resolveEntryRefLinks(
+  refs: readonly { id: string }[] | undefined,
+  index: ReadonlyMap<string, RefLink>,
+): { name: string; href?: string }[] {
+  return (refs ?? []).map((ref) => {
+    const target = index.get(ref.id);
+    return target ? { name: target.name, href: target.href } : { name: ref.id };
+  });
+}
+
+/** Build clickable Drawbacks / Sphere Drawbacks / Boons lists for a casting tradition. */
 export function buildTraditionDetailEntryLists(
   tradition: Pick<TraditionEntry, "drawbacks" | "sphereDrawbacks" | "boons">,
   drawbackRefs: ReadonlyMap<string, RefLink>,
   boonRefs: ReadonlyMap<string, RefLink>,
 ): { label: string; items: { name: string; href?: string }[] }[] {
-  const resolve = (
-    refs: { id: string }[] | undefined,
-    index: ReadonlyMap<string, RefLink>,
-  ) =>
-    (refs ?? []).map((ref) => {
-      const target = index.get(ref.id);
-      return target
-        ? { name: target.name, href: target.href }
-        : { name: ref.id };
-    });
-
   const sections: [string, { name: string; href?: string }[]][] = [
-    ["Drawbacks", resolve(tradition.drawbacks, drawbackRefs)],
-    ["Sphere Drawbacks", resolve(tradition.sphereDrawbacks, drawbackRefs)],
-    ["Boons", resolve(tradition.boons, boonRefs)],
+    ["Drawbacks", resolveEntryRefLinks(tradition.drawbacks, drawbackRefs)],
+    [
+      "Sphere Drawbacks",
+      resolveEntryRefLinks(tradition.sphereDrawbacks, drawbackRefs),
+    ],
+    ["Boons", resolveEntryRefLinks(tradition.boons, boonRefs)],
   ];
   return sections
     .filter(([, items]) => items.length > 0)

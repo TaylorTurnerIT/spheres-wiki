@@ -2,9 +2,11 @@ import { render } from "astro:content";
 import { url } from "@/core/lib/url";
 import {
   boonDetailPath,
+  buildTraditionDetailEntryLists,
   buildTraditionMetadata,
   drawbackDetailPath,
   formatBoonCost,
+  resolveEntryRefLinks,
   traditionDetailPath,
 } from "@/lib/castingTraditions/routes";
 import {
@@ -45,8 +47,9 @@ type RawCollectionEntry = { body?: string };
 
 /**
  * `{system}:{id}` keys of the Ultimate drawbacks, boons, and traditions that a
- * Polished rework replaces. Unscoped pairing (canonical id alone), matching the
- * search manifest, so static cards and builder entries agree.
+ * Polished rework replaces. Drawbacks scope pairing by kind/canonical sphere
+ * (`DRAWBACK_PAIRING.scopeOf`) plus superseded spheres, while boons and
+ * traditions pair by canonical id alone — matching detail pages and search.
  */
 function buildSupersededSets({
   drawbackMap,
@@ -139,52 +142,11 @@ async function renderBodies(
 
 type RefTarget = { name: string; href: string };
 
-function resolveNames(
-  ids: { id: string }[] | undefined,
-  map: Map<string, RefTarget>,
-): { name: string; href?: string }[] {
-  return (
-    ids?.map((ref) => {
-      const target = map.get(ref.id);
-      return target
-        ? { name: target.name, href: target.href }
-        : { name: ref.id };
-    }) ?? []
-  );
-}
-
-function buildEntryLists(
-  tradition: {
-    drawbacks?: { id: string }[];
-    sphereDrawbacks?: { id: string }[];
-    boons?: { id: string }[];
-  },
-  drawbackRefMap: Map<string, RefTarget>,
-  boonRefMap: Map<string, RefTarget>,
-): { label: string; items: { name: string; href?: string }[] }[] {
-  const lists: {
-    label: string;
-    items: { name: string; href?: string }[];
-  }[] = [];
-  const drawbacks = resolveNames(tradition.drawbacks, drawbackRefMap);
-  if (drawbacks.length) lists.push({ label: "Drawbacks", items: drawbacks });
-  const sphereDrawbacks = resolveNames(
-    tradition.sphereDrawbacks,
-    drawbackRefMap,
-  );
-  if (sphereDrawbacks.length) {
-    lists.push({ label: "Sphere Drawbacks", items: sphereDrawbacks });
-  }
-  const boons = resolveNames(tradition.boons, boonRefMap);
-  if (boons.length) lists.push({ label: "Boons", items: boons });
-  return lists;
-}
-
 function buildIncompatibles(
   incompatible: string[] | undefined,
   incompatibleRefMap: Map<string, RefTarget>,
 ) {
-  return resolveNames(
+  return resolveEntryRefLinks(
     incompatible?.map((id) => ({ id })),
     incompatibleRefMap,
   );
@@ -368,7 +330,11 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       tagIds: tradition.tags ?? [],
       Content: traditionContentMap.get(tradition.id),
       metadata: buildTraditionMetadata(tradition, true),
-      entryLists: buildEntryLists(tradition, drawbackRefMap, boonRefMap),
+      entryLists: buildTraditionDetailEntryLists(
+        tradition,
+        drawbackRefMap,
+        boonRefMap,
+      ),
       system: "power",
       provenance: entryProvenance(tradition, supersededTraditions),
     }),
@@ -382,7 +348,11 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       tagIds: tradition.tags ?? [],
       Content: traditionContentMap.get(tradition.id),
       metadata: buildTraditionMetadata(tradition),
-      entryLists: buildEntryLists(tradition, drawbackRefMap, boonRefMap),
+      entryLists: buildTraditionDetailEntryLists(
+        tradition,
+        drawbackRefMap,
+        boonRefMap,
+      ),
       system: "power",
       provenance: entryProvenance(tradition, supersededTraditions),
     }),
