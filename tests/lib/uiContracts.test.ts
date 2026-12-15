@@ -514,6 +514,8 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(entryDetail).toContain("content-columns--single");
     expect(entryDetail).toContain("<DetailSummaryCard");
     expect(summaryCard).toContain("detail-summary");
+    expect(summaryCard).toContain("font-size: var(--fs-body);");
+    expect(summaryCard).not.toContain("border-left:");
     expect(summaryCard).not.toContain("detail-summary-facts");
     expect(entryDetail).not.toContain("detail-rail-links");
     expect(entryDetail).not.toContain('slot name="rail-top"');
