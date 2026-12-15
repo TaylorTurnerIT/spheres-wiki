@@ -49,7 +49,11 @@ import {
   supersededKeysByPolished,
 } from '@/lib/editionCounterparts';
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
-import { resolveClassAttachments } from '@/lib/classAttachments';
+import {
+  acfClassName,
+  archetypeFeatureDetailPath,
+  resolveClassAttachments,
+} from '@/lib/classAttachments';
 import {
   buildFavoredClassBonusIndex,
   FCB_SECTION_ID,
@@ -151,7 +155,7 @@ export async function getStaticPaths() {
       const acfArchetypes = acfFeatures.map(af => ({
         id: af.id,
         name: `Alternate Class Feature: ${af.name}`,
-        className: cls.id,
+        className: acfClassName(af.archetypeId) ?? cls.id,
         system: cls.system,
         sourceBook: af.sourceBook,
         ...(af.edition ? { edition: af.edition } : {}),
@@ -434,6 +438,17 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
 // Pre-compute archetype selector options for ArchetypeSwapper
 const archetypeOptions = archetypes.map(buildArchetypeOption);
 const optionById = new Map(archetypeOptions.map((opt) => [opt.id, opt]));
+const archetypeClassById = new Map(
+  archetypes.map((arc) => [arc.id, arc.className]),
+);
+const archetypeFeatureHrefs = new Map(
+  archetypeFeatures.map((af) => {
+    const ownerClass = af.isAlternateClassFeature
+      ? (acfClassName(af.archetypeId) ?? cls.id)
+      : (archetypeClassById.get(af.archetypeId) ?? cls.id);
+    return [af.id, url(archetypeFeatureDetailPath(af, ownerClass))];
+  }),
+);
 const archetypeLinks = archetypes
   .filter((arc) => !("_acfDesc" in arc))
   .map((arc) => {
@@ -442,6 +457,30 @@ const archetypeLinks = archetypes
       id: arc.id,
       name: arc.name,
       href: url(`/${arc.system}/classes/${arc.className}/${arc.id}/`),
+      prefSystem: opt?.prefSystem,
+      provenance: opt?.provenance,
+    };
+  });
+const acfLinks = archetypes
+  .filter((arc) => "_acfDesc" in arc)
+  .map((arc) => {
+    const opt = optionById.get(arc.id);
+    return {
+      id: arc.id,
+      name: arc.name.replace(/^Alternate Class Feature:\s*/, ""),
+      href:
+        archetypeFeatureHrefs.get(arc.id) ??
+        url(
+          archetypeFeatureDetailPath(
+            {
+              system: arc.system,
+              archetypeId: `${arc.className}-alternate-class-features`,
+              id: arc.id,
+              isAlternateClassFeature: true,
+            },
+            arc.className,
+          ),
+        ),
       prefSystem: opt?.prefSystem,
       provenance: opt?.provenance,
     };
@@ -475,6 +514,7 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
           options={archetypeOptions}
           archetypeFeatures={archetypeFeatures}
           archetypeFeatureCollEntries={archetypeFeatureCollEntries}
+          archetypeFeatureHrefs={archetypeFeatureHrefs}
         />
       </div>
       {edition && <EditionSwitcher edition={edition} label="Class edition" />}
@@ -489,19 +529,44 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
 
       <ClassInfoBlock cls={cls} />
 
-      {archetypeLinks.length > 0 && (
+      {(archetypeLinks.length > 0 || acfLinks.length > 0) && (
         <details class="class-archetypes-links">
-          <summary>Archetypes</summary>
-          <ul class="class-archetypes-list">
-            {archetypeLinks.map((arc) => (
-              <li
-                data-pref-system={arc.prefSystem}
-                data-pref-provenance={arc.provenance}
-              >
-                <a href={arc.href}>{arc.name}</a>
-              </li>
-            ))}
-          </ul>
+          <summary>
+            {acfLinks.length > 0
+              ? archetypeLinks.length > 0
+                ? "Archetypes & Alternate Class Features"
+                : "Alternate Class Features"
+              : "Archetypes"}
+          </summary>
+          {archetypeLinks.length > 0 && (
+            <ul class="class-archetypes-list">
+              {archetypeLinks.map((arc) => (
+                <li
+                  data-pref-system={arc.prefSystem}
+                  data-pref-provenance={arc.provenance}
+                >
+                  <a href={arc.href}>{arc.name}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {acfLinks.length > 0 && (
+            <div class="class-acf-links">
+              {archetypeLinks.length > 0 && (
+                <p class="class-acf-links-label">Alternate Class Features</p>
+              )}
+              <ul class="class-archetypes-list">
+                {acfLinks.map((acf) => (
+                  <li
+                    data-pref-system={acf.prefSystem}
+                    data-pref-provenance={acf.provenance}
+                  >
+                    <a href={acf.href}>{acf.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </details>
       )}
 
@@ -599,6 +664,22 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
 
   .class-archetypes-list a:hover {
     text-decoration: underline;
+  }
+
+  .class-acf-links {
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .class-acf-links-label {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--clr-muted);
   }
 
   :global(.class-feature .entry-description table) {

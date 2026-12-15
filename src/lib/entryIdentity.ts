@@ -9,7 +9,7 @@
 
 import type { PowerEdition } from "./types";
 
-export type IdentityEntry = {
+type IdentityEntry = {
   type: string;
   id: string;
   system?: string;
@@ -31,7 +31,7 @@ export type AssignedIdentityRecord<T extends IdentityEntry = IdentityEntry> =
     originalId: string;
   };
 
-export type IdentityCollision = {
+type IdentityCollision = {
   legacyKey: string;
   scopedKey: string;
   entries: Array<{
@@ -512,7 +512,14 @@ function rewriteArchetypeFeatureTarget(
     }
     return rewritten;
   }
-  return rewrite("archetype", entry.archetypeId);
+  const rewritten = rewrite("archetype", entry.archetypeId);
+  if (
+    typeof entry.archetypeId === "string" &&
+    rewritten !== entry.archetypeId
+  ) {
+    entry.canonicalArchetypeId = entry.archetypeId;
+  }
+  return rewritten;
 }
 
 const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
@@ -525,7 +532,7 @@ const RELATIONSHIP_REWRITERS: Record<string, RelationshipRewriter> = {
     rewriteSphereField(entry, "dualSphere", "canonicalDualSphere", rewrite);
   },
   "class-feature": (entry, rewrite) => {
-    entry.className = rewrite("class", entry.className);
+    rewriteClassField(entry, rewrite);
   },
   "class-trait": (entry, rewrite) => {
     rewriteClassField(entry, rewrite);

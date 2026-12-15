@@ -15,7 +15,7 @@ export type TalentCategory = {
   excludeTags?: string[];
 };
 
-export type SectionDefinition = {
+type SectionDefinition = {
   label: string;
   categories?: TalentCategory[];
 };
@@ -92,7 +92,7 @@ export type TraditionChoice = {
   options: TraditionChoiceOption[];
 };
 
-export type RepeatRule = {
+type RepeatRule = {
   min?: number;
   max?: number;
   valueMode?: "flat" | "per-selection" | "scaling";
@@ -175,7 +175,7 @@ export type TalentEntry = BaseEntry & {
   hasPrerequisites?: boolean;
 };
 
-export type ClassTableData = {
+type ClassTableData = {
   /** Column headers for class-specific (non-standard) columns */
   extraHeaders: string[];
   /** Source "Special" column text per level (1-20), for dynamic table rendering */
@@ -215,6 +215,7 @@ export type ClassFeatureEntry = BaseEntry & {
   type: "class-feature";
   system: string;
   className: string;
+  canonicalClassName?: string;
   level: number | number[];
   isTraitContainer?: boolean;
 };

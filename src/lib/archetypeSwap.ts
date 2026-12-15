@@ -6,6 +6,8 @@
 export interface SwapFeature {
   featureId: string;
   name: string;
+  /** Optional standalone detail URL for this archetype feature or ACF */
+  href?: string;
   archetypeId: string;
   level: number | number[];
   replaces: string[];
@@ -36,9 +38,9 @@ export function classOverrideLabel(key: string): string {
   return CLASS_OVERRIDE_LABELS[key] ?? key;
 }
 
-export type ConflictKind = "replace" | "replace-alter" | "alter" | "override";
+type ConflictKind = "replace" | "replace-alter" | "alter" | "override";
 
-export interface ArchetypeConflict {
+interface ArchetypeConflict {
   kind: ConflictKind;
   /** Base feature id, or the class property for `override` */
   target: string;

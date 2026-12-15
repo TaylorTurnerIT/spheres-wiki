@@ -11,6 +11,11 @@ import {
   traditionDetailPath,
 } from "./castingTraditions/routes";
 import {
+  acfClassName,
+  archetypeFeatureDetailPath,
+  classFeatureDetailPath,
+} from "./classAttachments";
+import {
   assignSystemUniqueIds,
   canonicalSphereId,
   contentEntryKey,
@@ -42,6 +47,8 @@ const ENTRY_FRONTMATTER_KEYS = new Set([
   "modifies",
   "category",
   "className",
+  "archetypeId",
+  "isAlternateClassFeature",
 ]);
 
 interface EditionBucket {
@@ -145,6 +152,8 @@ function parseEntryScalarFrontmatter(
 
     const [, key, rawValue = ""] = match;
     if (!ENTRY_FRONTMATTER_KEYS.has(key)) continue;
+    // Let boolean frontmatter keys use the full YAML parser so types stay accurate.
+    if (key === "isAlternateClassFeature") return null;
 
     const value = parseSimpleScalar(rawValue);
     if (value === null) return null;
@@ -231,13 +240,43 @@ function createCache(contentDir: string): EntryCache {
     records.push({ ...scanned, sourceIndex });
   }
 
-  for (const record of assignSystemUniqueIds(records)) {
+  const assigned = assignSystemUniqueIds(records);
+  const archetypeClassMap = new Map<string, string>();
+  for (const record of assigned) {
+    const entry = record.entry as Record<string, unknown>;
+    if (
+      !entry.modifies &&
+      entry.type === "archetype" &&
+      typeof entry.system === "string" &&
+      typeof entry.id === "string" &&
+      typeof entry.className === "string"
+    ) {
+      archetypeClassMap.set(`${entry.system}:${entry.id}`, entry.className);
+    }
+  }
+
+  for (const record of assigned) {
     if (!record.entry.modifies) {
-      addEntryToCache(cache, record.entry, record.edition, record.originalId);
+      const entry = enrichArchetypeFeatureClass(
+        record.entry,
+        archetypeClassMap,
+      );
+      addEntryToCache(cache, entry, record.edition, record.originalId);
     }
   }
 
   return cache;
+}
+
+function enrichArchetypeFeatureClass(
+  entry: any,
+  archetypeClassMap: ReadonlyMap<string, string>,
+): any {
+  if (entry.type !== "archetype-feature" || !entry.archetypeId) return entry;
+  const resolvedClassName = entry.isAlternateClassFeature
+    ? acfClassName(entry.archetypeId)
+    : archetypeClassMap.get(`${entry.system}:${entry.archetypeId}`);
+  return resolvedClassName ? { ...entry, resolvedClassName } : entry;
 }
 
 function resolveEntryEdition(
@@ -557,8 +596,10 @@ const ENTRY_URL_BUILDERS: Record<
   feat: buildFeatUrl,
   sphere: buildSphereUrl,
   class: buildClassUrl,
+  "class-feature": buildClassFeatureUrl,
   article: buildArticleUrl,
   archetype: buildArchetypeUrl,
+  "archetype-feature": buildArchetypeFeatureUrl,
   "class-trait": buildClassTraitUrl,
   tag: buildTagUrl,
   "magic-item": buildMagicItemUrl,
@@ -597,6 +638,12 @@ function buildClassUrl(entry: any, basePath: string): string | null {
   return `${basePath}/${entry.system}/classes/${entry.id}/`;
 }
 
+function buildClassFeatureUrl(entry: any, basePath: string): string | null {
+  if (!hasFields(entry, ["system", "className", "id"])) return null;
+  if (!ROUTABLE_CLASS_SYSTEMS.has(entry.system)) return null;
+  return `${basePath}${classFeatureDetailPath(entry)}`;
+}
+
 function buildArticleUrl(entry: any, basePath: string): string | null {
   if (!hasFields(entry, ["id"])) return null;
   const canonical = getCanonicalArticleHref(entry.system, entry.id);
@@ -609,6 +656,14 @@ function buildArticleUrl(entry: any, basePath: string): string | null {
 function buildArchetypeUrl(entry: any, basePath: string): string | null {
   if (!hasFields(entry, ["system", "className", "id"])) return null;
   return `${basePath}/${entry.system}/classes/${entry.className}/${entry.id}/`;
+}
+
+function buildArchetypeFeatureUrl(entry: any, basePath: string): string | null {
+  if (!hasFields(entry, ["system", "archetypeId", "id", "resolvedClassName"])) {
+    return null;
+  }
+  if (!ROUTABLE_CLASS_SYSTEMS.has(entry.system)) return null;
+  return `${basePath}${archetypeFeatureDetailPath(entry, entry.resolvedClassName)}`;
 }
 
 function buildClassTraitUrl(entry: any, basePath: string): string | null {

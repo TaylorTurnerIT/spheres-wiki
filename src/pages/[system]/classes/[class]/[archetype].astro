@@ -31,18 +31,26 @@ import {
   supersededKeysByPolished,
 } from '@/lib/editionCounterparts';
 import EditionSwitcher from '@/components/EditionSwitcher.astro';
-import { classOverrideLabel } from '@/lib/archetypeSwap';
-import { classTraitDetailPath } from '@/lib/classAttachments';
+import {
+  buildArchetypeFeatureMetadata,
+  buildClassFeatureLookups,
+  type ClassFeatureLookup,
+  lookupForClass,
+} from '@/lib/archetypeFeatureMeta';
+import {
+  archetypeFeatureDetailPath,
+  classTraitDetailPath,
+} from '@/lib/classAttachments';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
 import type { ClassEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition } from '@/lib/types';
-import { compareByLevel, levelLabel, ordinal } from '@/core/lib/levelLabel';
+import { compareByLevel, ordinal } from '@/core/lib/levelLabel';
 
 interface Props {
   archetype: ArchetypeEntry;
   archetypeCollEntry: any;
   cls: ClassEntry;
-  baseFeatureNames: Map<string, string>;
+  baseFeatureLookup: ClassFeatureLookup;
   compatiblePartners: { id: string; name: string; href: string }[];
   features: ArchetypeFeatureEntry[];
   featureCollEntries: Map<string, any>;
@@ -113,19 +121,7 @@ export async function getStaticPaths() {
     list.push(arc);
     archetypesByClass.set(clsKey, list);
   }
-  const classFeatureNamesByClass = new Map<string, Map<string, string>>();
-  for (const feature of classFeatureMap.values()) {
-    const key = systemIdKey(feature.system, feature.className);
-    let names = classFeatureNamesByClass.get(key);
-    if (!names) {
-      names = new Map<string, string>();
-      classFeatureNamesByClass.set(key, names);
-    }
-    names.set(feature.id, feature.name);
-    if (feature.canonicalId && !names.has(feature.canonicalId)) {
-      names.set(feature.canonicalId, feature.name);
-    }
-  }
+  const baseFeatureLookups = buildClassFeatureLookups(classFeatureMap.values());
 
   const paths = [];
   const hasClass = (archetype: ArchetypeEntry) =>
@@ -238,9 +234,7 @@ export async function getStaticPaths() {
         edition?.counterparts,
       );
 
-      const baseFeatureNames =
-        classFeatureNamesByClass.get(systemIdKey(cls.system, cls.id)) ??
-        new Map<string, string>();
+      const baseFeatureLookup = lookupForClass(baseFeatureLookups, cls);
 
       const classPeers =
         archetypesByClass.get(systemIdKey(system, cls.canonicalId ?? cls.id)) ??
@@ -270,7 +264,7 @@ export async function getStaticPaths() {
           archetype,
           archetypeCollEntry,
           cls,
-          baseFeatureNames,
+          baseFeatureLookup,
           compatiblePartners,
           features,
           featureCollEntries,
@@ -301,7 +295,7 @@ const {
   archetype,
   archetypeCollEntry,
   cls,
-  baseFeatureNames,
+  baseFeatureLookup,
   compatiblePartners,
   features,
   featureCollEntries,
@@ -409,87 +403,8 @@ const outlineItems = [
 ];
 const hasOutline = outlineItems.length > 1;
 
-const strippedBaseFeatureNames = new Map<string, string>();
-for (const [key, name] of baseFeatureNames) {
-  const stripped = key.replace(/-(?:ex|su|sp)$/, '');
-  if (!strippedBaseFeatureNames.has(stripped)) {
-    strippedBaseFeatureNames.set(stripped, name);
-  }
-}
-
-const LOWERCASE_WORDS = new Set([
-  'a', 'an', 'and', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with',
-]);
-
-function fallbackBaseFeatureName(id: string): string {
-  const classPrefix = `${cls.canonicalId ?? cls.id}-`;
-  const withoutPrefix = id.startsWith(classPrefix)
-    ? id.slice(classPrefix.length)
-    : id.replace(/^pf1e-/, '');
-  const clean = withoutPrefix.replace(/-(?:ex|su|sp)$/, '').replace(/-/g, ' ');
-  return clean
-    .split(' ')
-    .map((w, idx) =>
-      idx > 0 && LOWERCASE_WORDS.has(w)
-        ? w
-        : w.charAt(0).toUpperCase() + w.slice(1),
-    )
-    .join(' ');
-}
-
-const formatBaseFeatureName = (id: string) =>
-  baseFeatureNames.get(id) ??
-  strippedBaseFeatureNames.get(id.replace(/-(?:ex|su|sp)$/, '')) ??
-  fallbackBaseFeatureName(id);
-
-const TOKEN_DISPLAY_VALUES: Record<string, string> = {
-  full: 'Full',
-  half: 'Half',
-  good: 'Good',
-  poor: 'Poor',
-};
-
-const OVERRIDE_FORMATTERS: Record<string, (value: string) => string> = {
-  hitDie: (value) => `d${value.replace(/^d/i, '')}`,
-  skillRanks: (value) =>
-    /int/i.test(value) ? value : `${value} + Int modifier`,
-};
-
-function formatOverrideDisplay(key: string, value: string): string {
-  const formatter = OVERRIDE_FORMATTERS[key];
-  return formatter ? formatter(value) : (TOKEN_DISPLAY_VALUES[value] ?? value);
-}
-
-function stackabilityMetadata(feature: ArchetypeFeatureEntry): string | undefined {
-  if (feature.nonExclusiveTargets?.length) {
-    return `Stackable for ${feature.nonExclusiveTargets.map(formatBaseFeatureName).join(', ')}`;
-  }
-  if (feature.mutuallyExclusive === false) {
-    return 'May combine with other archetypes affecting the same feature';
-  }
-  return undefined;
-}
-
-function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string> {
-  const overrides = Object.entries(feature.classOverrides ?? {})
-    .map(([key, value]) => {
-      const label = classOverrideLabel(key);
-      return `${label.charAt(0).toUpperCase() + label.slice(1)}: ${formatOverrideDisplay(key, value)}`;
-    })
-    .join('; ');
-  const stacking = stackabilityMetadata(feature);
-  return {
-    Level: levelLabel(feature.level),
-    ...(feature.replaces?.length
-      ? { Replaces: feature.replaces.map(formatBaseFeatureName).join(', ') }
-      : {}),
-    ...(feature.alters?.length
-      ? { Alters: feature.alters.map(formatBaseFeatureName).join(', ') }
-      : {}),
-    ...(overrides ? { Overrides: overrides } : {}),
-    ...(stacking ? { Stacking: stacking } : {}),
-  };
-}
+const featureMetadata = (feature: ArchetypeFeatureEntry) =>
+  buildArchetypeFeatureMetadata(feature, cls, baseFeatureLookup);
 const archetypeProvenance = compactProvenance(
   classifyEntryProvenance(sourceBook, archetype.edition, archetype.system, {
     supersededByPolished: superseded.archetype,
@@ -588,6 +503,7 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
         <EntryCard
           id={feature.id}
           name={feature.name}
+          href={url(archetypeFeatureDetailPath(feature, cls.id))}
           sourceBookTitle={bookMetaMap.get(feature.sourceBook)?.title}
           tagIds={buildOrderedTagIds(feature, bookMetaMap, tagMap, {})}
           Content={FeatureContent}

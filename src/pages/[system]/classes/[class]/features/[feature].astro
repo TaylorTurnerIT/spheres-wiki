@@ -1,0 +1,144 @@
+---
+import { render } from "astro:content";
+import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import { url } from "@/core/lib/url";
+import {
+  buildClassFeatureStaticPaths,
+  type ClassFeaturePageProps,
+} from "@/lib/classFeatureRoutes";
+import { renderEntryDetailBody } from "@/lib/renderBody";
+import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import { resolveSystem } from "@/lib/systems";
+import { buildOrderedTagIds } from "@/lib/tags";
+
+type Props = ClassFeaturePageProps;
+
+export async function getStaticPaths() {
+  const {
+    classMap,
+    classFeatureMap,
+    classTraitMap,
+    bookMetaMap,
+    tagMap,
+    entryPatchSourceBooks,
+  } = await resolveEntries();
+  const allCollEntries = await getCollEntriesMap();
+
+  return buildClassFeatureStaticPaths({
+    classMap,
+    classFeatureMap,
+    classTraitMap,
+    bookMetaMap,
+    tagMap,
+    entryPatchSourceBooks,
+    allCollEntries,
+    urlFn: url,
+  });
+}
+
+const { system } = Astro.params;
+const {
+  feature,
+  cls,
+  collEntry,
+  sourceBook,
+  childTraits,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+  metadata,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system!)!;
+const {
+  Content: FeatureContent,
+  bodyHtml: featureHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? feature.edition,
+  system: feature.system,
+});
+const classHref = url(`/${system}/classes/${cls.id}/`);
+const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});
+---
+
+<EntryDetailPage
+  system={system!}
+  title={`${feature.name} — ${cls.name} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url(`/${system}/`) },
+    { label: cls.name, href: classHref },
+    { label: feature.name },
+  ]}
+  name={feature.name}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? feature.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={FeatureContent}
+  bodyHtml={featureHtml}
+  headings={headings}
+  body={cleanBody}
+  patchBooks={patchBooks}
+  metadata={metadata}
+  pagefindIgnore={true}
+>
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
+    <a href={`${classHref}#${feature.id}`}>← {cls.name} class</a>
+  </nav>
+  {childTraits.length > 0 && (
+    <section
+      slot="after-body"
+      class="feature-options-section"
+      aria-labelledby="feature-options-heading"
+    >
+      <h2 id="feature-options-heading" class="feature-options-heading">
+        {feature.name} Options ({childTraits.length})
+      </h2>
+      <ul class="feature-options-list">
+        {childTraits.map((trait) => (
+          <li><a href={trait.href}>{trait.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</EntryDetailPage>
+
+<style>
+  .feature-options-section {
+    margin-top: var(--sp-5);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--clr-border);
+  }
+  .feature-options-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--clr-active);
+    margin: 0 0 var(--sp-3);
+  }
+  .feature-options-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: var(--sp-1) var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+  .feature-options-list a {
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+  .feature-options-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

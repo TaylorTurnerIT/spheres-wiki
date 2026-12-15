@@ -3,7 +3,8 @@ import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
-import { renderMarkdownWithHeadings, stripBodySource } from '@/lib/renderBody';
+import { renderEntryDetailBody } from '@/lib/renderBody';
+import { classFeatureDetailPath } from '@/lib/classAttachments';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
 import type { ClassTraitEntry, ClassEntry, BookMeta, TagEntry } from '@/lib/types';
@@ -116,21 +117,25 @@ const {
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
 
-const rawBody = collEntry?.body || '';
-const cleanBody = collEntry ? stripBodySource(rawBody) : null;
-const bodyChanged = cleanBody !== null && cleanBody !== rawBody.trimEnd();
-const rendered = collEntry && !bodyChanged ? await render(collEntry) : null;
-const formatted =
-  collEntry && bodyChanged && cleanBody
-    ? await renderMarkdownWithHeadings(cleanBody, {
-        edition: edition?.currentEdition ?? trait.edition,
-        system: trait.system,
-      })
-    : null;
-const TraitContent = rendered?.Content ?? null;
-const traitHtml = formatted?.html;
-const headings = rendered?.headings ?? formatted?.headings ?? [];
+const {
+  Content: TraitContent,
+  bodyHtml: traitHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? trait.edition,
+  system: trait.system,
+});
 const classHref = url(`/${system}/classes/${cls.id}/`);
+const featureHref = featureId
+  ? url(
+      classFeatureDetailPath({
+        system: trait.system,
+        className: cls.id,
+        id: featureId,
+      }),
+    )
+  : undefined;
 const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {});
 ---
 <EntryDetailPage
@@ -153,7 +158,7 @@ const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {});
   Content={TraitContent}
   bodyHtml={traitHtml}
   headings={headings}
-  body={cleanBody ?? undefined}
+  body={cleanBody}
   patchBooks={patchBooks}
   prerequisites={trait.requires}
   pagefindFilters={["type:class-trait", searchFilter]}
@@ -167,8 +172,8 @@ const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {});
 >
   <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
     <a href={classHref}>← {cls.name} class</a>
-    {featureId && featureName && (
-      <a href={`${classHref}#${featureId}`}>Class feature: {featureName}</a>
+    {featureHref && featureName && (
+      <a href={featureHref}>Class feature: {featureName}</a>
     )}
   </nav>
 </EntryDetailPage>

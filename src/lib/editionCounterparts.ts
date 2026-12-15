@@ -14,6 +14,10 @@ import {
   drawbackDetailPath,
   traditionDetailPath,
 } from "./castingTraditions/routes";
+import {
+  archetypeFeatureDetailPath,
+  classFeatureDetailPath,
+} from "./classAttachments";
 import { resolveEffectivePowerEdition } from "./contentPreferences";
 import { canonicalClassId, canonicalSphereId } from "./entryIdentity";
 import { getFeatUrl } from "./featCategories";
@@ -23,6 +27,7 @@ import type {
   BookMeta,
   BoonEntry,
   ClassEntry,
+  ClassFeatureEntry,
   ClassTraitEntry,
   DrawbackEntry,
   FeatEntry,
@@ -479,6 +484,12 @@ export const CLASS_PAIRING: EditionPairing<ClassEntry> = {
   hrefOf: (cls) => `/${cls.system}/classes/${cls.id}/`,
 };
 
+export const CLASS_FEATURE_PAIRING: EditionPairing<ClassFeatureEntry> = {
+  scopeOf: (feature) =>
+    canonicalClassId(feature.className, feature.canonicalClassName),
+  hrefOf: classFeatureDetailPath,
+};
+
 export const CLASS_TRAIT_PAIRING: EditionPairing<ClassTraitEntry> = {
   scopeOf: (trait) =>
     canonicalClassId(trait.className, trait.canonicalClassName),
@@ -492,6 +503,37 @@ export const ARCHETYPE_PAIRING: EditionPairing<ArchetypeEntry> = {
   hrefOf: (archetype) =>
     `/${archetype.system}/classes/${archetype.className}/${archetype.id}/`,
 };
+
+type ArchetypeFeaturePairingRecord = {
+  id: string;
+  canonicalId?: string;
+  system: string;
+  sourceBook: string;
+  edition?: PowerEdition;
+  className: string;
+  canonicalClassName?: string;
+  archetypeId: string;
+  canonicalArchetypeId?: string;
+  isAlternateClassFeature?: boolean;
+};
+
+/** Archetype features pair within their canonical class and archetype (or ACF) scope. */
+export const ARCHETYPE_FEATURE_PAIRING: EditionPairing<ArchetypeFeaturePairingRecord> =
+  {
+    scopeOf: (feature) => {
+      const cls = canonicalClassId(
+        feature.className,
+        feature.canonicalClassName,
+      );
+      if (feature.isAlternateClassFeature) return `${cls}:acf`;
+      const arc = canonicalClassId(
+        feature.archetypeId,
+        feature.canonicalArchetypeId,
+      );
+      return `${cls}:${arc}`;
+    },
+    hrefOf: (feature) => archetypeFeatureDetailPath(feature, feature.className),
+  };
 
 /** Drawbacks pair within their kind/sphere scope so general and sphere drawbacks never cross-pair. */
 export const DRAWBACK_PAIRING: EditionPairing<DrawbackEntry> = {
