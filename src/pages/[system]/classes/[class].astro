@@ -27,8 +27,6 @@ import { compareByLevel, ordinal } from '@/lib/levelLabel';
 import {
   buildFeaturesByLevel,
   computeBAB,
-  computeCasterLevel,
-  computeMagicTalents,
   computeSave,
   formatBAB,
   formatSave,
@@ -36,6 +34,7 @@ import {
   levelOrdinal,
   parseClassTable,
 } from '@/lib/classProgression';
+import { spheresClassProgressionProvider } from '@/spheres/classProgressionProvider';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
   buildEditionInfo,
@@ -80,7 +79,7 @@ interface Props {
   favoredClassBonuses: FcbSource[];
 }
 
-// fallow-ignore-next-line complexity
+// fallow-ignore-next-line complexity -- legacy getStaticPaths scheduled for Gate 3 PF1e extraction
 export async function getStaticPaths() {
   const { classMap, classFeatureMap, classTraitMap, archetypeMap, archetypeFeatureMap, articleMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
@@ -294,20 +293,16 @@ const featureRendered: RenderedFeature[] = await Promise.all(
 const classTable = parseClassTable(cls.classTable as string | undefined);
 const featuresByLevel = buildFeaturesByLevel(featureEntries);
 
-const hasCasting = cls.casterTier && cls.casterTier !== "none";
+const progression = spheresClassProgressionProvider.getProgression(cls);
 const maxLevel = cls.maxLevel ?? 20;
 const isPrestige = isPrestigeClass(cls);
 const saveHeaders = classTable?.customSaveHeaders ?? ["Fort Save", "Ref Save", "Will Save"];
 
 const allHeaders: string[] = [
   "Level", "Base Attack Bonus", ...saveHeaders, "Special",
-  ...(hasCasting ? ["Caster Level", "Magic Talents", "Spell Pool"] : []),
+  ...progression.headers,
   ...(classTable?.extraHeaders || []),
 ];
-
-const BONUS_TALENTS_DESC =
-  "All characters gain two bonus magic talents the first time they gain a level in a class with the casting class feature, regardless of which class is chosen.";
-const CAM_DESC = "Casting Ability Modifier";
 
 const baseFeatureNameMap = new Map(featureEntries.map((f) => [f.id, f.name]));
 
@@ -330,21 +325,11 @@ for (let lvl = 1; lvl <= maxLevel; lvl++) {
 
   const extraVals = classTable?.extraRowData?.[lvl] || [];
   const paddedExtras = (classTable?.extraHeaders || []).map((_, i) => extraVals[i] || "—");
-
-  const rawMt = computeMagicTalents(lvl, cls.casterTier!);
-  const mtDisplay = lvl === 1
-    ? `${rawMt - 2} <span class="tt" tabindex="0" data-tooltip="${BONUS_TALENTS_DESC}" aria-describedby="class-table-bonus-talents-desc">(+2)</span>`
-    : String(rawMt - 2);
-
-  const castingCells = hasCasting ? [
-    String(computeCasterLevel(lvl, cls.casterTier!)),
-    mtDisplay,
-    `${lvl} + <span class="tt" tabindex="0" data-tooltip="${CAM_DESC}" aria-describedby="class-table-cam-desc">CAM</span>`,
-  ] : [];
+  const providerCells = progression.cellsAtLevel(lvl);
 
   tableRows.push({
     level: lvl,
-    cells: [levelOrdinal(lvl), formatBAB(bab), ...saveCells, special, ...castingCells, ...paddedExtras],
+    cells: [levelOrdinal(lvl), formatBAB(bab), ...saveCells, special, ...providerCells, ...paddedExtras],
   });
 }
 
@@ -523,12 +508,9 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
       {tableRows.length > 0 && (
         <>
           <ClassProgressionTable clsName={cls.name} allHeaders={allHeaders} tableRows={tableRows} isPrestige={isPrestige} />
-          {hasCasting && (
-            <>
-              <span id="class-table-bonus-talents-desc" class="sr-only">{BONUS_TALENTS_DESC}</span>
-              <span id="class-table-cam-desc" class="sr-only">{CAM_DESC}</span>
-            </>
-          )}
+          {progression.tooltips.map((tip) => (
+            <span id={tip.id} class="sr-only">{tip.text}</span>
+          ))}
         </>
       )}
 

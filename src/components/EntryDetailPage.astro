@@ -13,17 +13,15 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import EditionSwitcher from "@/components/EditionSwitcher.astro";
 import ErrataNotice from "@/components/ErrataNotice.astro";
 import PagefindMetadata from "@/components/PagefindMetadata.astro";
+import type { EntryPolicy } from "@/core/contracts/entryPolicy";
 import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/lib/articleToc";
 import type { EditionInfo } from "@/lib/editionCounterparts";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
-import {
-  classifyEntryProvenance,
-  compactProvenance,
-} from "@/lib/contentPreferences";
 import { extractEntrySummary } from "@/lib/entrySummary";
 import { renderPrerequisitesHtml } from "@/lib/renderBody";
 import { resolveSystem } from "@/lib/systems";
 import type { BookMeta, PowerEdition, TagEntry } from "@/lib/types";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 
 interface Props {
   system: string;
@@ -61,6 +59,8 @@ interface Props {
   pagefindMeta?: Record<string, string>;
   /** Renders as a "Prerequisites:" line below the title rule (V43) */
   prerequisites?: string;
+  /** Optional site provenance/edition policy; defaults to Spheres Wiki policy */
+  entryPolicy?: EntryPolicy;
 }
 
 const {
@@ -85,12 +85,16 @@ const {
   pagefindFilters = [],
   pagefindMeta = {},
   prerequisites,
+  entryPolicy = spheresEntryPolicy,
 } = Astro.props;
 
 const sysConfig = resolveSystem(system)!;
-const provenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, entryEdition, system, { supersededByPolished }),
-);
+const provenance = entryPolicy.classifyProvenance({
+  sourceBook,
+  entryEdition,
+  system,
+  superseded: supersededByPolished,
+});
 const resolvedPagefindMeta = provenance
   ? { ...pagefindMeta, provenance }
   : pagefindMeta;

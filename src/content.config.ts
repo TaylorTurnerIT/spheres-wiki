@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { EventEmitter } from "node:events";
 import { glob } from "astro/loaders";
 import { z } from "zod";
+import { createCoreBaseFields } from "./core/contracts/entryPlugin";
 import { normalizeEntryData } from "./lib/entryNormalization";
 
 // Increase listener limit because Astro creates a watcher per book collection
@@ -59,13 +60,8 @@ async function rerenderEntries(context: any): Promise<void> {
 }
 
 const baseFields = {
-  id: z.string().regex(/^[a-z0-9-]+$/, "id must be lowercase kebab-case"),
-  name: z.string(),
-  system: z.string().optional(),
-  sourceBook: z.string().optional(),
+  ...createCoreBaseFields(),
   edition: z.enum(["polished", "ultimate", "original"]).optional(),
-  tags: z.array(z.string()).default([]),
-  modifies: z.string().optional(),
 };
 
 const abilityScoreSchema = z.enum(["str", "dex", "con", "int", "wis", "cha"]);

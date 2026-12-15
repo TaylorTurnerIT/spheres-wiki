@@ -699,14 +699,14 @@ describe("unified tooltip contract", () => {
 
   it("wires static aria-describedby and sr-only descriptions on class progression table tooltips", () => {
     const clsPage = readSrc("src/pages/[system]/classes/[class].astro");
+    const provider = readSrc("src/spheres/classProgressionProvider.ts");
+    expect(clsPage).toContain("spheresClassProgressionProvider.getProgression");
     expect(clsPage).toContain(
-      'aria-describedby="class-table-bonus-talents-desc"',
+      '<span id={tip.id} class="sr-only">{tip.text}</span>',
     );
-    expect(clsPage).toContain('aria-describedby="class-table-cam-desc"');
-    expect(clsPage).toContain(
-      'id="class-table-bonus-talents-desc" class="sr-only"',
-    );
-    expect(clsPage).toContain('id="class-table-cam-desc" class="sr-only"');
+    expect(provider).toContain("class-table-bonus-talents-desc");
+    expect(provider).toContain("class-table-cam-desc");
+    expect(provider).toContain("aria-describedby=");
   });
 
   it("uses InfoTooltip in casting-traditions builder instead of raw title= builder-catalog-info", () => {
