@@ -1,12 +1,12 @@
 ---
-import EntryCard from "@/components/EntryCard.astro";
+import EntryCard from "@/core/components/EntryCard.astro";
 import { classTraitDetailPath } from "@/lib/classAttachments";
 import {
   classifyChildCardProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
 import { supersededEntryKey } from "@/lib/editionCounterparts";
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type {
   BookMeta,

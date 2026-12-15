@@ -6,7 +6,7 @@ import {
   type ThemeTokenKey,
   type ThemeTokenRecord,
 } from "@/config/themes";
-import { parseHex, rgbToOklch } from "@/lib/colorMath";
+import { parseHex, rgbToOklch } from "@/core/lib/colorMath";
 import { DEFAULT_TIER_MIXES } from "@/lib/colorPareto";
 import { type CustomThemeRecord, sanitizeHex } from "@/lib/themeRuntime";
 import {
@@ -42,7 +42,7 @@ export type SliderKey =
   | "bgLightness"
   | "brandHue";
 
-export type BuilderSpec = ThemeSpec &
+type BuilderSpec = ThemeSpec &
   Required<Pick<ThemeSpec, SliderKey | "minContrast">>;
 
 export interface BuilderDraft {
@@ -202,7 +202,7 @@ export function auditDraft(draft: BuilderDraft): ThemeAuditReport {
   );
 }
 
-export interface ScoreRow {
+interface ScoreRow {
   id: "wcag" | "ratio" | "apca" | "pair" | "cvd" | "spread";
   value: string;
   tone: "pass" | "warn" | "info";

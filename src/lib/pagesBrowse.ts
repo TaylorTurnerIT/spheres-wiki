@@ -2,6 +2,8 @@
  * Browse manifest builder for the `/pages/` index of live rules articles and
  * prestige classes, built on top of `buildPagesIndex()`.
  */
+
+import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
@@ -13,7 +15,6 @@ import { extractEntrySummary } from "@/lib/entrySummary";
 import { buildPagesIndex, TOPIC_META } from "@/lib/pagesIndex";
 import { systemIdKey } from "@/lib/systems";
 import type { ResolvedMaps } from "@/lib/types";
-import { url } from "@/lib/url";
 
 export { browseSystemOptions as pagesSystemOptions } from "@/lib/browseRow";
 

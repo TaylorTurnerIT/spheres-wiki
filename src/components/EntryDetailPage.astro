@@ -8,13 +8,13 @@
  */
 import WikiPage from "@/layouts/WikiPage.astro";
 import SourceBookCallout from "@/components/SourceBookCallout.astro";
-import TagBadge from "@/components/TagBadge.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
+import TagBadge from "@/core/components/TagBadge.astro";
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import EditionSwitcher from "@/components/EditionSwitcher.astro";
-import ErrataNotice from "@/components/ErrataNotice.astro";
-import PagefindMetadata from "@/components/PagefindMetadata.astro";
+import ErrataNotice from "@/core/components/ErrataNotice.astro";
+import PagefindMetadata from "@/core/components/PagefindMetadata.astro";
 import type { EntryPolicy } from "@/core/contracts/entryPolicy";
-import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/lib/articleToc";
+import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/core/lib/articleToc";
 import type { EditionInfo } from "@/lib/editionCounterparts";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
 import { extractEntrySummary } from "@/lib/entrySummary";

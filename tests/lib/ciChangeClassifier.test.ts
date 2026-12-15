@@ -218,7 +218,7 @@ describe("computeAstroCacheKey", () => {
     const key3 = computeAstroCacheKey(revParse);
     expect(key3).not.toBe(key1);
 
-    shas.set("HEAD:src/lib/articleToc.ts", "updated-article-toc");
+    shas.set("HEAD:src/core/lib/articleToc.ts", "updated-article-toc");
     const key4 = computeAstroCacheKey(revParse);
     expect(key4).not.toBe(key3);
   });

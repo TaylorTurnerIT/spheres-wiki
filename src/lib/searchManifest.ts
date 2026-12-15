@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { url } from "@/core/lib/url";
 import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import {
   archetypeDetailPath,
@@ -26,7 +27,6 @@ import { resolveEntries } from "@/lib/resolveEntries";
 import { systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { PowerEdition } from "@/lib/types";
-import { url } from "@/lib/url";
 
 export type ManifestEntry = {
   url: string;
@@ -144,7 +144,6 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
   add(
     manifest,
     maps.featMap.values(),
-    // fallow-ignore-next-line complexity
     (f, m) => {
       if (!SYSTEMS[f.system]) return null;
       const sph = m.sphereMap.get(systemIdKey(f.system, f.sphere ?? ""));

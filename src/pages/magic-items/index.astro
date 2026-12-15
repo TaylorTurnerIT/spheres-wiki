@@ -1,7 +1,7 @@
 ---
-import BrowseControls from "@/components/BrowseControls.astro";
+import BrowseControls from "@/core/components/BrowseControls.astro";
 import BrowseTable from "@/components/BrowseTable.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
 import { BROWSE_SSR_CAP } from "@/lib/browseRow";
 import {
@@ -12,7 +12,7 @@ import {
   magicItemTagOptions,
 } from "@/lib/magicItemBrowse";
 import { resolveEntries } from "@/lib/resolveEntries";
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 
 const description =
   "Search and browse magic items on the Spheres Wiki — filter by system, category, or tag, and sort by name or price.";

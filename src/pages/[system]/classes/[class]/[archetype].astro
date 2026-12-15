@@ -1,14 +1,14 @@
 ---
 import { render } from 'astro:content';
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 import WikiPage from '@/layouts/WikiPage.astro';
 import SourceBookCallout from '@/components/SourceBookCallout.astro';
-import TableOfContents from '@/components/TableOfContents.astro';
-import type { TocItem, TocGroup } from '@/components/TableOfContents.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
+import TableOfContents from '@/core/components/TableOfContents.astro';
+import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
+import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
-import EntryCard from '@/components/EntryCard.astro';
-import MobileToc from '@/components/MobileToc.astro';
+import EntryCard from '@/core/components/EntryCard.astro';
+import MobileToc from '@/core/components/MobileToc.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import {
   classifyChildCardProvenance,
@@ -36,7 +36,7 @@ import { classTraitDetailPath } from '@/lib/classAttachments';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
 import type { ClassEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition } from '@/lib/types';
-import { compareByLevel, levelLabel, ordinal } from '@/lib/levelLabel';
+import { compareByLevel, levelLabel, ordinal } from '@/core/lib/levelLabel';
 
 interface Props {
   archetype: ArchetypeEntry;
@@ -58,7 +58,7 @@ interface Props {
   superseded: { archetype: boolean; traits: Set<string>; feats: Set<string> };
 }
 
-// fallow-ignore-next-line complexity
+// fallow-ignore-next-line complexity -- Astro static route assembly across classes, archetypes, and editions
 export async function getStaticPaths() {
   const APEX_SHIFTER_TRAIT_IDS = new Set([
     'shifter-accommodating-form',
@@ -470,7 +470,6 @@ function stackabilityMetadata(feature: ArchetypeFeatureEntry): string | undefine
   return undefined;
 }
 
-// fallow-ignore-next-line complexity
 function featureMetadata(feature: ArchetypeFeatureEntry): Record<string, string> {
   const overrides = Object.entries(feature.classOverrides ?? {})
     .map(([key, value]) => {

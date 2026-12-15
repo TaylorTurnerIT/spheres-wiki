@@ -1,7 +1,7 @@
 ---
-import TagBadge from "@/components/TagBadge.astro";
-import EntryCardDetails from "@/components/EntryCardDetails.astro";
-import type { TagEntry, BookMeta } from "@/lib/types";
+import TagBadge from "@/core/components/TagBadge.astro";
+import EntryCardDetails from "@/core/components/EntryCardDetails.astro";
+import type { CoreBookMeta, CoreTagMeta } from "@/core/contracts/entryPlugin";
 
 interface Props {
   name: string;
@@ -12,8 +12,8 @@ interface Props {
   metadata?: Record<string, string>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
   id?: string;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: Map<string, CoreTagMeta>;
+  bookMetaMap: Map<string, CoreBookMeta>;
   builderActions?: { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" }[];
   pagefindWeight?: string;
   anchorOn?: "heading" | "block";

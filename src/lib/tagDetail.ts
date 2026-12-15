@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
@@ -23,7 +24,6 @@ import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { ResolvedMaps, TagEntry } from "@/lib/types";
-import { url } from "@/lib/url";
 
 /** Build clean non-redundant columns for one `/tags/[tag]/` table. */
 export function tagDetailColumns(

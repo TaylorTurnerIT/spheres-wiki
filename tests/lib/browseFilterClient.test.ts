@@ -15,7 +15,7 @@ import {
   browseTailResponse,
 } from "../../src/lib/browseRow";
 
-vi.mock("../../src/lib/tomSelectInit", () => ({
+vi.mock("../../src/core/lib/tomSelectInit", () => ({
   createTomSelect: () => ({ destroy: vi.fn(), setValue: vi.fn() }),
 }));
 

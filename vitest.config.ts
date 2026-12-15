@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
-import { createWikiConfigVitePlugin } from "./src/core/astro/wikiConfigIntegration";
+import { createWikiConfigVitePlugin } from "./src/core/astro/wikiConfigIntegration.ts";
 
 const isCi = Boolean(
   process.env.CI && process.env.CI !== "false" && process.env.CI !== "0",

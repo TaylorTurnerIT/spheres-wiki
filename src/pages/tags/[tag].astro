@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import BrowseControls from "@/components/BrowseControls.astro";
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
+import BrowseControls from "@/core/components/BrowseControls.astro";
 import BrowseTable from "@/components/BrowseTable.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
 import {
@@ -20,7 +20,7 @@ import {
   tagDetailTypeOptions,
 } from "@/lib/tagDetail";
 import type { BookMeta, TagEntry } from "@/lib/types";
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 
 interface Props {
   tag: TagEntry;

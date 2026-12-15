@@ -9,7 +9,7 @@ import {
   buildArticlePaths,
   getCanonicalArticleHref,
 } from "@/lib/articleRoutes";
-import type { RenderedHeading } from "@/lib/articleToc";
+import type { RenderedHeading } from "@/core/lib/articleToc";
 import { MAGIC_ITEM_CATALOG_HEADING } from "@/lib/magicItemCatalog";
 import {
   buildArticleMagicItemsIndex,
@@ -21,7 +21,7 @@ import {
   type WildMagicSphereTableLink,
 } from "@/lib/systemLanding";
 import type { MagicItemEntry } from "@/lib/types";
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 
 const WILD_MAGIC_TABLES_HEADING: RenderedHeading = {
   depth: 2,

@@ -11,6 +11,7 @@
  * `browseRow.ts`.
  */
 import { SYSTEMS } from "@/config/site";
+import { url } from "@/core/lib/url";
 import {
   type BrowseOption,
   type BrowseRow,
@@ -28,7 +29,6 @@ import { getCanonicalFeatCategory, getFeatUrl } from "@/lib/featCategories";
 import { systemCssKey, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { BookMeta, FeatEntry, SphereEntry, TagEntry } from "@/lib/types";
-import { url } from "@/lib/url";
 
 export {
   BROWSE_SSR_CAP,
@@ -39,7 +39,7 @@ export {
   stripMarkdownInline,
 } from "@/lib/browseRow";
 
-export interface FeatBrowseRow extends Omit<BrowseRow, "detail"> {
+interface FeatBrowseRow extends Omit<BrowseRow, "detail"> {
   sphere: string;
   sphereLabel: string;
   prerequisites: string;

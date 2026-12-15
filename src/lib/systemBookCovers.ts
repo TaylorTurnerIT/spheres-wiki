@@ -1,6 +1,6 @@
+import { fillAntiAdjacentGrid } from "@/core/lib/collageGrid";
 import { SYSTEMS } from "../config/site";
 import { bookPublisher, isVisiblePublisherBook } from "./bookCuration";
-import { fillAntiAdjacentGrid } from "./collageGrid";
 import type { BookMeta } from "./types";
 
 const APRIL_FOOLS_DATE_RE = /-04-01$/;
@@ -8,7 +8,7 @@ const DROP_DEAD_STUDIOS = "Drop Dead Studios";
 const LEGACY_POWER_CORE_BOOK = "spheres-of-power";
 const LIVE_SYSTEMS: ReadonlySet<string> = new Set(Object.keys(SYSTEMS));
 
-export type CountableSystemEntry = {
+type CountableSystemEntry = {
   id?: string;
   type?: string;
   system?: string;

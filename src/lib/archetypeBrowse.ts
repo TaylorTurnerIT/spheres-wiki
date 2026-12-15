@@ -3,6 +3,7 @@
  * description text behind `/archetypes/`.
  */
 import { SYSTEMS } from "@/config/site";
+import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
@@ -24,7 +25,6 @@ import type {
   ClassEntry,
   SphereEntry,
 } from "@/lib/types";
-import { url } from "@/lib/url";
 
 export { browseSystemOptions as archetypeSystemOptions } from "@/lib/browseRow";
 

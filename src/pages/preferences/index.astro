@@ -1,8 +1,8 @@
 ---
 import WikiPage from "@/layouts/WikiPage.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import InfoTooltip from "@/components/InfoTooltip.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
+import InfoTooltip from "@/core/components/InfoTooltip.astro";
+import SectionHeading from "@/core/components/SectionHeading.astro";
 import ThemeBuilder from "@/components/ThemeBuilder.astro";
 import ThemePresetPicker from "@/components/ThemePresetPicker.astro";
 import {
@@ -11,7 +11,7 @@ import {
   publisherSlug,
 } from "@/lib/bookCuration";
 import { resolveEntries } from "@/lib/resolveEntries";
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 
 const { bookMetaMap } = await resolveEntries();
 const visibleBooks = [...bookMetaMap.values()].filter(

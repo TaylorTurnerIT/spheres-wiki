@@ -1,0 +1,61 @@
+import { buildSearchManifest, type ManifestEntry } from "@/lib/searchManifest";
+import { sphereIcons, vectorSphereIcons } from "@/lib/sphereIconAssets";
+
+const QUICK_MANIFEST_TYPES = new Set([
+  "sphere",
+  "class",
+  "article",
+  "drawback",
+  "boon",
+  "tradition",
+]);
+
+const classImageModules = import.meta.glob<{ default: { src: string } }>(
+  "../../assets/class-images/*.png",
+  { eager: true },
+);
+
+const classImages: Record<string, string> = Object.fromEntries(
+  Object.entries(classImageModules)
+    .map(([filePath, mod]) => [
+      filePath.split("/").pop()?.split(".")[0] ?? "",
+      mod.default.src,
+    ])
+    .filter(([slug]) => Boolean(slug)),
+);
+
+const compactSphereIcons: Record<string, { src: string; inset?: boolean }> =
+  Object.fromEntries(
+    Object.entries(
+      sphereIcons as Record<string, { src: string; inset?: boolean }>,
+    ).map(([name, icon]) => [
+      name,
+      icon.inset ? { src: icon.src, inset: true } : { src: icon.src },
+    ]),
+  );
+
+const fallbackVectorIcons = vectorSphereIcons.filter(
+  (name) => !Object.hasOwn(compactSphereIcons, name),
+);
+
+interface QuickSearchManifestPayload {
+  entries: ManifestEntry[];
+  sphereIcons: Record<string, { src: string; inset?: boolean }>;
+  vectorIcons: string[];
+  classImages: Record<string, string>;
+}
+
+export const GET = async () => {
+  const fullManifest = await buildSearchManifest();
+  const payload: QuickSearchManifestPayload = {
+    entries: fullManifest.filter((entry) =>
+      QUICK_MANIFEST_TYPES.has(entry.type),
+    ),
+    sphereIcons: compactSphereIcons,
+    vectorIcons: fallbackVectorIcons,
+    classImages,
+  };
+  return new Response(JSON.stringify(payload), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+};

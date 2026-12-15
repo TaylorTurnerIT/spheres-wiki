@@ -2,20 +2,22 @@
 // filters, and URL param sync. Loaded by pages/search/index.astro.
 
 import { SYSTEMS } from "@/config/site";
+import { escapeHtml } from "@/core/lib/html";
 import {
+  loadPagefind,
+  type PagefindFilterValue,
+  type PagefindResultHandle,
+  type SearchResult,
+} from "@/core/lib/pagefindClient";
+import { createTomSelect } from "@/core/lib/tomSelectInit";
+import {
+  buildPagefindPreferenceFilters,
   type ContentPreferences,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
   readPreferences,
 } from "@/lib/contentPreferences";
-import { escapeHtml } from "@/lib/html";
-import {
-  loadPagefind,
-  type PagefindResultHandle,
-  type SearchResult,
-} from "@/lib/pagefindClient";
 import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from "@/lib/searchData";
-import { createTomSelect } from "@/lib/tomSelectInit";
 
 const PAGE_SIZE = 40;
 const MANIFEST_ONLY_TYPES = new Set(["drawback", "boon", "tradition"]);
@@ -99,7 +101,6 @@ async function loadBrowseManifest() {
   await browseManifestPromise;
 }
 
-// fallow-ignore-next-line complexity
 function getParams() {
   const p = new URLSearchParams(window.location.search);
   return {
@@ -111,7 +112,6 @@ function getParams() {
   };
 }
 
-// fallow-ignore-next-line complexity
 function pushParams(
   q: string,
   system: string,
@@ -155,7 +155,6 @@ function isAllowedByPrefs(r: SearchResult): boolean {
 }
 
 function filtered() {
-  // fallow-ignore-next-line complexity
   return allData.filter((r) => {
     if (!isAllowedByPrefs(r)) return false;
     if (
@@ -228,7 +227,79 @@ function resetAllFilters(): void {
   input?.focus();
 }
 
-// fallow-ignore-next-line complexity
+function formatSearchSourceLabel(
+  type: string,
+  sphere: string,
+  typeLabel: string,
+  sysLabel?: string,
+): string {
+  if (type === "sphere") return sysLabel ?? "";
+  if (sphere) return typeLabel;
+  return sysLabel ? `${sysLabel} · ${typeLabel}` : typeLabel;
+}
+
+function buildSearchResultTagHtml(
+  metaTags: string,
+  type: string,
+  tier: string,
+  sphere: string,
+): string {
+  let tags = parseTags(metaTags);
+  if (type && type !== "sphere" && !tags.includes(type)) {
+    tags = [type, ...tags];
+  }
+  if (tier && !tags.includes(tier)) tags = [tier, ...tags];
+
+  const tagHtml = tags
+    .map((t) => {
+      const templateHtml = tagTemplates[t];
+      if (templateHtml) return templateHtml;
+      return `<span class="tag-wrapper talent-tag" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`;
+    })
+    .join("");
+  const sphereTagHtml =
+    sphere && type !== "sphere"
+      ? `<span class="tag-wrapper talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${escapeHtml(sphere)}</span>`
+      : "";
+  return `${sphereTagHtml}${tagHtml}`;
+}
+
+function renderSearchResultCard(r: SearchResult): string {
+  const title = r.meta?.title ?? "Untitled";
+  const system = r.meta?.system ?? "";
+  const type = r.meta?.type ?? "";
+  const sphere = r.meta?.sphere ?? "";
+  const sysEntry = SYSTEM_MAP[system];
+  const typeLabel = SEARCH_TYPE_LABELS[type] ?? type;
+  const tier = r.meta?.tier ?? "";
+  const cssColor = sysEntry
+    ? `var(--clr-${sysEntry.cssKey})`
+    : "var(--clr-brand)";
+  const sourceLabel = formatSearchSourceLabel(
+    type,
+    sphere,
+    typeLabel,
+    sysEntry?.label,
+  );
+  const headerTagHtml = buildSearchResultTagHtml(
+    r.meta?.tags ?? "",
+    type,
+    tier,
+    sphere,
+  );
+
+  return `<a href="${escapeHtml(r.url)}" class="sp-result accent-card" style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
+      <div class="talent-header">
+        <div class="talent-header-top">
+          <span class="talent-name">${escapeHtml(title)}</span>
+          ${sourceLabel ? `<span class="talent-source">${escapeHtml(sourceLabel)}</span>` : ""}
+        </div>
+        ${headerTagHtml ? `<div class="talent-header-bottom">${headerTagHtml}</div>` : ""}
+      </div>
+      ${r.excerpt ? `<div class="sp-result-excerpt">${r.excerpt}</div>` : ""}
+    </a>`;
+}
+
 function renderResults(appendFrom = 0) {
   const results = browseAll ? filtered() : allData;
   const resultsEl = requireSearchElement<HTMLElement>("sp-results");
@@ -238,8 +309,7 @@ function renderResults(appendFrom = 0) {
   const hasMore = browseAll
     ? results.length > displayCount
     : resultCursor < resultHandles.length;
-  const prefsRestricted =
-    hasActivePreferenceExclusions(activePrefs) || pagefindFilteredAny;
+  const prefsRestricted = pagefindFilteredAny;
   const total = browseAll
     ? allData.filter(isAllowedByPrefs).length
     : prefsRestricted
@@ -267,66 +337,7 @@ function renderResults(appendFrom = 0) {
     return;
   }
 
-  const html = showing
-    .slice(appendFrom)
-    // fallow-ignore-next-line complexity
-    .map((r) => {
-      const title = r.meta?.title ?? "Untitled";
-      const system = r.meta?.system ?? "";
-      const type = r.meta?.type ?? "";
-      const sphere = r.meta?.sphere ?? "";
-      const sysEntry = SYSTEM_MAP[system];
-      const typeLabel = SEARCH_TYPE_LABELS[type] ?? type;
-      const tier = r.meta?.tier ?? "";
-
-      // Per-card system color — cascades to .talent-name (--clr-active) and tier tags (--clr-ns)
-      const cssColor = sysEntry
-        ? `var(--clr-${sysEntry.cssKey})`
-        : "var(--clr-brand)";
-
-      // Source label: keep sphere names in the tag row so they can share system color.
-      let sourceLabel = "";
-      if (type === "sphere") {
-        sourceLabel = sysEntry?.label ?? "";
-      } else if (sphere) {
-        sourceLabel = typeLabel;
-      } else {
-        sourceLabel = sysEntry ? `${sysEntry.label} · ${typeLabel}` : typeLabel;
-      }
-
-      // Build tag list with real tag IDs for both pagefind and browse-all results.
-      // browse-all: buildOrderedTagIds already includes type + tier tags.
-      // pagefind:   r.meta.tags has raw frontmatter tags only; inject type + tier by ID.
-      let tags = parseTags(r.meta?.tags ?? "");
-      if (type && type !== "sphere" && !tags.includes(type))
-        tags = [type, ...tags];
-      if (tier && !tags.includes(tier)) tags = [tier, ...tags];
-
-      const tagHtml = tags
-        .map((t) => {
-          const templateHtml = tagTemplates[t];
-          if (templateHtml) return templateHtml;
-          return `<span class="tag-wrapper talent-tag" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`;
-        })
-        .join("");
-      const sphereTagHtml =
-        sphere && type !== "sphere"
-          ? `<span class="tag-wrapper talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${escapeHtml(sphere)}</span>`
-          : "";
-      const headerTagHtml = `${sphereTagHtml}${tagHtml}`;
-
-      return `<a href="${escapeHtml(r.url)}" class="sp-result accent-card" style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
-      <div class="talent-header">
-        <div class="talent-header-top">
-          <span class="talent-name">${escapeHtml(title)}</span>
-          ${sourceLabel ? `<span class="talent-source">${escapeHtml(sourceLabel)}</span>` : ""}
-        </div>
-        ${headerTagHtml ? `<div class="talent-header-bottom">${headerTagHtml}</div>` : ""}
-      </div>
-      ${r.excerpt ? `<div class="sp-result-excerpt">${r.excerpt}</div>` : ""}
-    </a>`;
-    })
-    .join("");
+  const html = showing.slice(appendFrom).map(renderSearchResultCard).join("");
 
   if (appendFrom > 0) resultsEl.insertAdjacentHTML("beforeend", html);
   else resultsEl.innerHTML = html;
@@ -334,9 +345,7 @@ function renderResults(appendFrom = 0) {
   loadMoreEl.hidden = !hasMore;
 }
 
-// fallow-ignore-next-line complexity
 function makeOnChange(key: string) {
-  // fallow-ignore-next-line complexity
   return (val: string) => {
     const input = document.getElementById("sp-input") as HTMLInputElement;
     if (key === "system") activeSystem = val || null;
@@ -420,8 +429,9 @@ function isCurrentSearch(serial: number, signal: AbortSignal): boolean {
   return !signal.aborted && serial === searchSerial;
 }
 
-function nativeFilters(): Record<string, string> {
-  const filters: Record<string, string> = {};
+function nativeFilters(): Record<string, PagefindFilterValue> {
+  const filters: Record<string, PagefindFilterValue> =
+    buildPagefindPreferenceFilters(activePrefs);
   if (activeSystem) filters.system = systemKeyToMeta(activeSystem);
   if (activeType) filters.type = activeType;
   if (activeSphere) filters.sphere = activeSphere;
@@ -542,7 +552,6 @@ async function runManifestSearch(
   renderResults();
 }
 
-// fallow-ignore-next-line complexity
 async function search(query: string | null, signal: AbortSignal) {
   const requestSerial = ++searchSerial;
   if (signal.aborted) return;
@@ -594,7 +603,6 @@ document.addEventListener("astro:before-swap", () => {
   cleanupSearchPage = () => {};
 });
 
-// fallow-ignore-next-line complexity
 document.addEventListener("astro:page-load", () => {
   cleanupSearchPage();
   const input = document.getElementById("sp-input") as HTMLInputElement;
@@ -726,7 +734,6 @@ document.addEventListener("astro:page-load", () => {
 
   input.addEventListener(
     "input",
-    // fallow-ignore-next-line complexity
     () => {
       const val = input.value.trim();
       pushParams(
@@ -776,7 +783,6 @@ document.addEventListener("astro:page-load", () => {
 
   resultsEl.addEventListener(
     "keydown",
-    // fallow-ignore-next-line complexity
     (e) => {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       const items = [

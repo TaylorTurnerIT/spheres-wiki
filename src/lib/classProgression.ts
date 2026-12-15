@@ -1,4 +1,4 @@
-import { ordinal } from "./levelLabel";
+import { ordinal } from "@/core/lib/levelLabel";
 import type { ClassEntry, ClassFeatureEntry } from "./types";
 
 export function isPrestigeClass(
@@ -7,7 +7,7 @@ export function isPrestigeClass(
   return Boolean(cls.isPrestige || cls.tags?.includes("prestige"));
 }
 
-export type ParsedClassTable = {
+type ParsedClassTable = {
   extraHeaders: string[];
   specialSource: Record<number, string>;
   extraRowData: Record<number, string[]>;

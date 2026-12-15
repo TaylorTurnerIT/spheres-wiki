@@ -18,7 +18,7 @@ import {
   rgbToOklch,
   simulateCvd,
   wcagContrast,
-} from "./colorMath";
+} from "@/core/lib/colorMath";
 
 export const SYSTEM_ACCENTS = ["power", "might", "guile", "champ"] as const;
 
@@ -49,20 +49,20 @@ export const DEFAULT_TIER_MIXES: readonly TierMixSpec[] = [
 
 export type CssTokenRecord = Record<string, string>;
 
-export interface ParsedThemePalettes {
+interface ParsedThemePalettes {
   themes: Record<string, CssTokenRecord>;
   themePolarity: Record<string, "light" | "dark">;
   isDark: Record<string, boolean>;
   tierMixes: TierMixSpec[];
 }
 
-export interface TagTiersRgb {
+interface TagTiersRgb {
   basic: RgbTuple;
   base: RgbTuple;
   adv: RgbTuple;
 }
 
-export interface EvaluationOptions {
+interface EvaluationOptions {
   theme?: string;
   token?: string;
   complementToken?: string | null;
@@ -70,7 +70,7 @@ export interface EvaluationOptions {
   minContrast?: number;
 }
 
-export interface EvaluationContext {
+interface EvaluationContext {
   theme: string;
   token: string;
   tokens: CssTokenRecord;
@@ -92,7 +92,7 @@ export interface EvaluationContext {
   complementHue: number | null;
 }
 
-export interface CandidateEvaluation {
+interface CandidateEvaluation {
   hex: string;
   rgb: RgbTuple;
   oklch: OklchColor;
@@ -138,26 +138,26 @@ export interface CandidateEvaluation {
   hueGaps: Record<string, number>;
 }
 
-export interface ParetoObjective<T> {
+interface ParetoObjective<T> {
   name: string;
   get: (item: T) => number;
 }
 
-export interface RankedFrontierEntry<T> {
+interface RankedFrontierEntry<T> {
   item: T;
   minNorm: number;
   idealDist: number;
   normalized: number[];
 }
 
-export interface RankedFrontierResult<T> {
+interface RankedFrontierResult<T> {
   byMaxMin: RankedFrontierEntry<T>[];
   byIdealDist: RankedFrontierEntry<T>[];
   extremes: Record<string, { item: T; value: number }>;
   bounds: { lo: number[]; hi: number[] };
 }
 
-export interface SweepBounds {
+interface SweepBounds {
   hueMin: number;
   hueMax: number;
   chromaMin: number;
@@ -169,12 +169,12 @@ export interface SweepBounds {
   hStep: number;
 }
 
-export interface SweepOptions extends EvaluationOptions, Partial<SweepBounds> {
+interface SweepOptions extends EvaluationOptions, Partial<SweepBounds> {
   objectives?: ParetoObjective<CandidateEvaluation>[];
   extraHexes?: string[];
 }
 
-export interface ExtraCandidateStatus {
+interface ExtraCandidateStatus {
   hex: string;
   inGridFeasible: boolean;
   passesWcag: boolean;
@@ -184,7 +184,7 @@ export interface ExtraCandidateStatus {
   metrics: CandidateEvaluation;
 }
 
-export interface SweepResult {
+interface SweepResult {
   context: {
     theme: string;
     token: string;

@@ -34,10 +34,19 @@ export interface CoreBookMeta {
   readonly staged?: boolean;
 }
 
+export interface CoreTagMeta {
+  readonly label: string;
+  readonly description: string;
+  readonly sourceBook: string;
+  readonly system?: string;
+}
+
+/** @public Path inference context passed to plugin rules. */
 export interface PathInferenceContext {
   readonly knownSystems: ReadonlySet<string>;
 }
 
+/** @public Result returned by a path inference rule. */
 export interface PathInferenceResult {
   readonly type?: string;
   readonly id?: string;
@@ -45,11 +54,13 @@ export interface PathInferenceResult {
   readonly [key: string]: unknown;
 }
 
+/** @public Path inference rule mapping content path segments to entry fields. */
 export type PathInferenceRule = (
   segments: readonly string[],
   ctx: PathInferenceContext,
 ) => PathInferenceResult | null;
 
+/** @public Single linkable entry in a cross-wiki link-index manifest. */
 export interface ExternalLinkIndexEntry {
   readonly type: string;
   readonly id: string;
@@ -65,6 +76,7 @@ export interface ExternalWikiManifest {
   readonly entries: readonly ExternalLinkIndexEntry[];
 }
 
+/** @public Callback that rewrites cross-entry relationship IDs during identity collision resolution. */
 export type RelationshipRewriteFn = (
   entry: Record<string, unknown>,
   rewrite: (
@@ -74,6 +86,7 @@ export type RelationshipRewriteFn = (
   ) => string,
 ) => Record<string, unknown>;
 
+/** @public Entry type descriptor registered by a WikiPlugin. */
 export interface EntryTypeDef<
   TSchema extends z.ZodObject<z.ZodRawShape> = z.ZodObject<z.ZodRawShape>,
 > {

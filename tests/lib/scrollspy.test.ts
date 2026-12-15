@@ -3,18 +3,27 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createTocEngine } from "../../src/lib/tocEngine";
+import { createTocEngine } from "../../src/core/lib/tocEngine";
 
 describe("TOC Scrollspy & Collapsible Section Verification", () => {
   const rootDir = path.resolve(__dirname, "../../");
-  const tocPath = path.join(rootDir, "src/components/TableOfContents.astro");
+  const tocPath = path.join(
+    rootDir,
+    "src/core/components/TableOfContents.astro",
+  );
   const classClientPath = path.join(rootDir, "src/lib/classPageClient.ts");
   const spherePath = path.join(
     rootDir,
     "src/pages/[system]/[sphere]/index.astro",
   );
-  const sphereClientPath = path.join(rootDir, "src/lib/spherePageClient.ts");
-  const collapseClientPath = path.join(rootDir, "src/lib/collapseClient.ts");
+  const sphereClientPath = path.join(
+    rootDir,
+    "src/core/lib/catalogHubClient.ts",
+  );
+  const collapseClientPath = path.join(
+    rootDir,
+    "src/core/lib/collapseClient.ts",
+  );
 
   afterEach(() => {
     document.body.innerHTML = "";
@@ -30,7 +39,7 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
 
   it("verifies that trait catalog toggles pass the feature id through collapseClient", () => {
     const content = fs.readFileSync(classClientPath, "utf8");
-    expect(content).toContain("@/lib/collapseClient");
+    expect(content).toContain("@/core/lib/collapseClient");
     expect(content).toContain(
       "bindCollapseToggle(btn, target, btn.dataset.featureId, signal)",
     );
@@ -39,8 +48,8 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
   it("verifies that [system]/[sphere]/index.astro wires section toggles through collapseClient", () => {
     const pageContent = fs.readFileSync(spherePath, "utf8");
     const clientContent = fs.readFileSync(sphereClientPath, "utf8");
-    expect(pageContent).toContain("@/lib/spherePageClient");
-    expect(clientContent).toContain("@/lib/collapseClient");
+    expect(pageContent).toContain("@/core/lib/catalogHubClient");
+    expect(clientContent).toContain("@/core/lib/collapseClient");
     expect(clientContent).toContain(
       "bindCollapseToggle(btn, entries, btn.dataset.catId, signal)",
     );

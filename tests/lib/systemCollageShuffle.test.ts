@@ -1,12 +1,15 @@
 // @vitest-environment happy-dom
 
 import { afterEach, describe, expect, it } from "vitest";
-import { fillAntiAdjacentGrid, shuffleArray } from "../../src/lib/collageGrid";
+import {
+  fillAntiAdjacentGrid,
+  shuffleArray,
+} from "../../src/core/lib/collageGrid";
 import {
   initSystemCollageShuffle,
   shuffleAllCollageGrids,
   shuffleCollageGrid,
-} from "../../src/lib/systemCollageShuffle";
+} from "../../src/core/lib/systemCollageShuffle";
 
 function seededRng(seed: number): () => number {
   let state = seed >>> 0;

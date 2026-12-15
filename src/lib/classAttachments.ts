@@ -1,5 +1,5 @@
+import { compareByLevel } from "@/core/lib/levelLabel";
 import { resolveEffectivePowerEdition } from "@/lib/contentPreferences";
-import { compareByLevel } from "@/lib/levelLabel";
 import type {
   ArchetypeEntry,
   ArchetypeFeatureEntry,
@@ -38,7 +38,7 @@ export interface ClassAttachmentSources {
   bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
 
-export interface ResolvedClassAttachments {
+interface ResolvedClassAttachments {
   /** Native traits plus attached editionless traits (featureId mapped; className preserved). */
   traits: ClassTraitEntry[];
   /** Native archetypes plus attached editionless archetypes (className preserved). */

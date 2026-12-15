@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { initGlobalTooltipRuntime } from "../../src/lib/globalTooltipClient";
+import { initGlobalTooltipRuntime } from "../../src/core/lib/globalTooltipClient";
 
 const FIXTURE_HTML = `
   <div id="unrelated-scroller"><button id="unrelated-btn" type="button">Other</button></div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { levelLabel, ordinal } from "../../src/lib/levelLabel";
+import { levelLabel, ordinal } from "../../src/core/lib/levelLabel";
 
 describe("ordinal", () => {
   it("handles 1st/2nd/3rd", () => {

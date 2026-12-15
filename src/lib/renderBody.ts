@@ -5,7 +5,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
-import { EXCLUDE_SENTINEL, type RenderedHeading } from "./articleToc";
+import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/core/lib/articleToc";
 import rehypeSanitizeContent from "./rehypeSanitizeContent";
 import rehypeTableScroll from "./rehypeTableScroll";
 import remarkEntryLinks from "./remarkEntryLinks";

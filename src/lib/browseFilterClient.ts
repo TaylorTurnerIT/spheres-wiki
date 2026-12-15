@@ -17,7 +17,9 @@
  */
 
 import { SYSTEMS } from "@/config/site";
-import { scrollToAnchor } from "@/lib/anchorScroll";
+import { scrollToAnchor } from "@/core/lib/anchorScroll";
+import { createTomSelect } from "@/core/lib/tomSelectInit";
+import { url } from "@/core/lib/url";
 import {
   type BrowseRowData,
   type BrowseState,
@@ -43,8 +45,6 @@ import {
 } from "@/lib/contentPreferences";
 import { bindJumpScrubber } from "@/lib/jumpScrubber";
 import { systemCssKey } from "@/lib/systems";
-import { createTomSelect } from "@/lib/tomSelectInit";
-import { url } from "@/lib/url";
 
 const DEBOUNCE_MS = 220;
 const activeSelects = new Set<Selectable>();
@@ -277,7 +277,6 @@ function syncJumpStrip(ctx: Ctx): void {
     });
 }
 
-// fallow-ignore-next-line complexity
 function syncActiveBar(
   ctx: Ctx,
   state: BrowseState,
@@ -1037,7 +1036,6 @@ function appendTailChunk(
 
 /** Fetch and append the tail rows, chunked to keep main-thread tasks short.
     After appending, re-run the active filters over the full table. */
-// fallow-ignore-next-line complexity
 async function fetchBrowseTail(ctx: Ctx): Promise<void> {
   ctx.tailFailed = false;
   const status = document.querySelector<HTMLElement>(

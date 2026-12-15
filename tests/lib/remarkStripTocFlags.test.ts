@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EXCLUDE_SENTINEL } from "../../src/lib/articleToc";
+import { EXCLUDE_SENTINEL } from "../../src/core/lib/articleToc";
 import remarkStripTocFlags from "../../src/lib/remarkStripTocFlags";
 
 function headingTree(text: string) {

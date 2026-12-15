@@ -4,9 +4,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   bindCollapseToggle,
   setCollapsibleState,
-} from "../../src/lib/collapseClient";
-import { setSidebarSemantics } from "../../src/lib/sidebarSemantics";
-import { createTocEngine } from "../../src/lib/tocEngine";
+} from "../../src/core/lib/collapseClient";
+import { setSidebarSemantics } from "../../src/core/lib/sidebarSemantics";
+import { createTocEngine } from "../../src/core/lib/tocEngine";
 
 beforeEach(() => {
   document.body.innerHTML = "";

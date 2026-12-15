@@ -3,6 +3,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  extractCardCopyText,
+  initializeSpherePage,
+  matchesSphereCard,
+  readStateFromUrl,
+  teardownSpherePage,
+} from "../../src/core/lib/catalogHubClient";
 import { attachGlobalSearchShortcut } from "../../src/lib/quickSearch";
 import {
   advancedTierLabel,
@@ -14,13 +21,6 @@ import {
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
 } from "../../src/lib/spherePage";
-import {
-  extractCardCopyText,
-  initializeSpherePage,
-  matchesSphereCard,
-  readStateFromUrl,
-  teardownSpherePage,
-} from "../../src/lib/spherePageClient";
 import type {
   BookMeta,
   DrawbackEntry,
@@ -1630,7 +1630,7 @@ describe("spherePageClient interactions", () => {
     expect(spherePageSrc).toContain("overviewSub");
 
     const entryCardSrc = readFileSync(
-      path.resolve(process.cwd(), "src/components/EntryCard.astro"),
+      path.resolve(process.cwd(), "src/core/components/EntryCard.astro"),
       "utf8",
     );
     expect(entryCardSrc).toContain("entry-header-detail-link");
@@ -1668,7 +1668,7 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
 
   it("shows a preference-specific empty state and hides reset when all cards are preference-hidden", async () => {
     const { initializeSpherePage } = await import(
-      "../../src/lib/spherePageClient"
+      "../../src/core/lib/catalogHubClient"
     );
     const { applyDomPreferenceFilters } = await import(
       "../../src/lib/preferencesDomClient"

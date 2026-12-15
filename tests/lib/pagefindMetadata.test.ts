@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buildPagefindFilters } from "../../src/lib/pagefindMetadata";
+import { buildPagefindFilters } from "../../src/core/lib/pagefindMetadata";
 
 describe("native Pagefind facets V90", () => {
-  it("indexes the exact metadata values and each tag as a separate filter value", () => {
+  it("indexes the exact metadata values, each tag, and explicit visibility facets", () => {
     expect(
       buildPagefindFilters(
         {
@@ -21,6 +21,29 @@ describe("native Pagefind facets V90", () => {
       "sphere:Spellhacking",
       "tags:utility",
       "tags:magic",
+      "publisher:core",
+      "aprilFools:false",
+      "edition:shared",
+      "superseded:none",
+    ]);
+  });
+
+  it("emits publisher, aprilFools, edition, and superseded facets from provenance", () => {
+    expect(
+      buildPagefindFilters({
+        title: "Dark Sphere",
+        system: "Spheres of Power",
+        type: "sphere",
+        provenance:
+          "pub:drop-dead-studios april-fools edition:ultimate superseded:polished",
+      }),
+    ).toEqual([
+      "system:Spheres of Power",
+      "type:sphere",
+      "publisher:drop-dead-studios",
+      "aprilFools:true",
+      "edition:ultimate",
+      "superseded:polished",
     ]);
   });
 

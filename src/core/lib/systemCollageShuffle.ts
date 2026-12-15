@@ -1,4 +1,4 @@
-import { fillAntiAdjacentGrid, shuffleArray } from "@/lib/collageGrid";
+import { fillAntiAdjacentGrid, shuffleArray } from "@/core/lib/collageGrid";
 
 const COLLAGE_GRID_SELECTOR = ".system-collage-grid";
 const MOBILE_MEDIA_QUERY = "(max-width: 768px)";
@@ -10,7 +10,7 @@ interface CoverDescriptor {
   height: string | null;
 }
 
-export interface ShuffleCollageOptions {
+interface ShuffleCollageOptions {
   cols?: number;
   rng?: () => number;
   force?: boolean;

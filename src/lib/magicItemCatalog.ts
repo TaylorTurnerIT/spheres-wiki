@@ -2,7 +2,7 @@
  * The compact item list that a magic item rules article appends below its
  * text: grouping, row text, and the row anchors.
  */
-import type { RenderedHeading } from "./articleToc";
+import type { RenderedHeading } from "@/core/lib/articleToc";
 import { truncateAtWordBoundary } from "./entrySummary";
 import { formatPriceAndCl } from "./magicItemBrowse";
 import {
@@ -22,7 +22,7 @@ export const MAGIC_ITEM_CATALOG_HEADING: RenderedHeading = {
   text: "Magic Item Catalog",
 };
 
-export type MagicItemCatalogRow = {
+type MagicItemCatalogRow = {
   item: MagicItemEntry;
   /** Absent when a heading of the article already owns the anchor. */
   anchor?: string;
@@ -32,7 +32,7 @@ export type MagicItemCatalogRow = {
   summary: string;
 };
 
-export type MagicItemCatalogGroup = {
+type MagicItemCatalogGroup = {
   label: string;
   /** Root-relative; pass through `url()`. */
   browseHref: string;

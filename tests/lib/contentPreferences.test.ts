@@ -4,8 +4,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { buildPagefindFilters } from "../../src/core/lib/pagefindMetadata";
 import {
   buildDefaultPreferences,
+  buildPagefindPreferenceFilters,
   classifyBookProvenance,
   classifyChildCardProvenance,
   classifyEntryProvenance,
@@ -936,5 +938,84 @@ describe("Polished default Power edition", () => {
     expect(globalCss).toMatch(
       /\[data-pref-hidden="true"\][^{]*\.sphere-badge\[hidden\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
     );
+  });
+
+  it("matches isEntryVisibleForPreferences across all Pagefind native visibility filter combinations", () => {
+    const samples: Array<{ system: string; provenance: string }> = [
+      { system: "power", provenance: "core" },
+      { system: "might", provenance: "pub:drop-dead-studios" },
+      { system: "guile", provenance: "pub:studio-m april-fools" },
+      {
+        system: "power",
+        provenance: "pub:diamond-recreational-studios edition:polished",
+      },
+      { system: "power", provenance: "pub:drop-dead-studios edition:ultimate" },
+      {
+        system: "power",
+        provenance:
+          "pub:drop-dead-studios edition:ultimate superseded:polished",
+      },
+      { system: "power", provenance: "pub:drop-dead-studios edition:original" },
+      {
+        system: "power",
+        provenance: "pub:studio-m april-fools edition:ultimate",
+      },
+    ];
+
+    const prefVariants = [
+      buildDefaultPreferences(),
+      { ...buildDefaultPreferences(), powerEdition: "ultimate" as const },
+      { ...buildDefaultPreferences(), powerEdition: "original" as const },
+      { ...buildDefaultPreferences(), hiddenPublishers: [DRS_PUBLISHER_SLUG] },
+      {
+        ...buildDefaultPreferences(),
+        hiddenPublishers: ["studio-m"],
+        showAprilFools: false,
+      },
+      {
+        ...buildDefaultPreferences(),
+        powerEdition: "original" as const,
+        hiddenPublishers: ["drop-dead-studios"],
+        showAprilFools: false,
+      },
+    ];
+
+    const matchesNativeFilters = (
+      pageFilters: string[],
+      queryFilters: ReturnType<typeof buildPagefindPreferenceFilters>,
+    ): boolean => {
+      const byFacet = new Map<string, Set<string>>();
+      for (const pair of pageFilters) {
+        const idx = pair.indexOf(":");
+        const facet = pair.slice(0, idx);
+        const value = pair.slice(idx + 1);
+        if (!byFacet.has(facet)) byFacet.set(facet, new Set());
+        byFacet.get(facet)?.add(value);
+      }
+      for (const [facet, cond] of Object.entries(queryFilters)) {
+        const values = byFacet.get(facet) ?? new Set<string>();
+        if (typeof cond === "string") {
+          if (!values.has(cond)) return false;
+        } else if (!Array.isArray(cond) && cond.none) {
+          if (cond.none.some((disallowed) => values.has(disallowed))) {
+            return false;
+          }
+        }
+      }
+      return true;
+    };
+
+    for (const prefs of prefVariants) {
+      const native = buildPagefindPreferenceFilters(prefs);
+      for (const sample of samples) {
+        const pageFilters = buildPagefindFilters({
+          system: sample.system,
+          provenance: sample.provenance,
+        });
+        expect(matchesNativeFilters(pageFilters, native)).toBe(
+          isEntryVisibleForPreferences(sample.system, sample.provenance, prefs),
+        );
+      }
+    }
   });
 });

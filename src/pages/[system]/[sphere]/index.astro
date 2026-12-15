@@ -1,12 +1,12 @@
 ---
 import { render } from 'astro:content';
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 import WikiPage from '@/layouts/WikiPage.astro';
 import SphereWorkbench from '@/components/SphereWorkbench.astro';
 import SphereMobileToc from '@/components/SphereMobileToc.astro';
 import SphereRightRail from '@/components/SphereRightRail.astro';
 import SphereRelatedSections from '@/components/SphereRelatedSections.astro';
-import type { TocItem, TocGroup } from '@/components/TableOfContents.astro';
+import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { buildSections } from '@/lib/categorize';
 import type { SectionResult } from '@/lib/categorize';
@@ -17,11 +17,11 @@ import {
   type FragmentHeading,
 } from '@/lib/renderBody';
 import { buildOrderedTagIds } from '@/lib/tags';
-import EntryCard from '@/components/EntryCard.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
+import EntryCard from '@/core/components/EntryCard.astro';
+import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
-import CollapsibleSectionHeading from '@/components/CollapsibleSectionHeading.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import CollapsibleSectionHeading from '@/core/components/CollapsibleSectionHeading.astro';
+import SectionHeading from '@/core/components/SectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
 import {
   classifyChildCardProvenance,
@@ -88,7 +88,7 @@ interface Props {
   };
 }
 
-// fallow-ignore-next-line complexity
+// fallow-ignore-next-line complexity -- Astro static route assembly across spheres, talents, feats, and editions
 export async function getStaticPaths() {
   const { sphereMap, talentMap, featMap, drawbackMap, bookMetaMap, tagMap } = await resolveEntries();
   const allCollEntries = await getCollEntriesMap();
@@ -642,7 +642,7 @@ const showGroupEyebrows = groups.length > 1;
 </WikiPage>
 
 <script>
-  import '@/lib/spherePageClient';
+  import '@/core/lib/catalogHubClient';
 </script>
 
 <style>

@@ -1,13 +1,13 @@
 ---
-import { url } from "@/lib/url";
-import { resolveSystem } from "@/lib/systems";
-import { mdLinksToHtml } from "@/lib/mdLinks";
-import type { TagEntry, BookMeta } from "@/lib/types";
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+import type { CoreBookMeta, CoreTagMeta } from "@/core/contracts/entryPlugin";
+import { mdLinksToHtml } from "@/core/lib/mdLinks";
+import { url } from "@/core/lib/url";
 
 interface Props {
   tagId: string;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: Map<string, CoreTagMeta>;
+  bookMetaMap: Map<string, CoreBookMeta>;
   asSpan?: boolean;
   stripLinks?: boolean;
   showSystem?: boolean;
@@ -34,7 +34,9 @@ const bookTitle =
     ? bookMetaMap.get(tag.sourceBook)?.title ?? tag.sourceBook
     : undefined;
 const systemLabel =
-  showSystem && tag?.system ? resolveSystem(tag.system)?.label : undefined;
+  showSystem && tag?.system
+    ? wikiSiteConfig.systems[tag.system]?.label
+    : undefined;
 
 const TagElement = asSpan ? 'span' : 'a';
 

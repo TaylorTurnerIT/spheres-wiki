@@ -1,5 +1,5 @@
 ---
-import EntryCard from "@/components/EntryCard.astro";
+import EntryCard from "@/core/components/EntryCard.astro";
 import TraitCatalogSection from "@/components/TraitCatalogSection.astro";
 import {
   classifyChildCardProvenance,
@@ -14,7 +14,7 @@ import type {
   PowerEdition,
   TagEntry,
 } from "@/lib/types";
-import { levelLabel } from '@/lib/levelLabel';
+import { levelLabel } from '@/core/lib/levelLabel';
 
 interface RenderedTrait {
   trait: ClassTraitEntry;

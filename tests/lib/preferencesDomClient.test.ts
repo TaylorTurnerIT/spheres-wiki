@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { bindCollapseToggle } from "../../src/lib/collapseClient";
+import { bindCollapseToggle } from "../../src/core/lib/collapseClient";
 import {
   buildDefaultPreferences,
   type ContentPreferences,

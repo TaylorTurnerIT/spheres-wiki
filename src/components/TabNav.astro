@@ -1,5 +1,5 @@
 ---
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 import { SYSTEMS } from '@/config/site';
 
 const pathname = Astro.url.pathname;
@@ -41,7 +41,7 @@ const tabs = [
 </nav>
 
 <script>
-  import "@/lib/tabNavClient";
+  import "@/core/lib/tabNavClient";
 </script>
 
 <style>

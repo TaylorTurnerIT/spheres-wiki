@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { url } from "@/core/lib/url";
 import type { SectionResult } from "@/lib/categorize";
 import {
   classifyEntryProvenance,
@@ -19,14 +20,13 @@ import type {
   TagEntry,
   TalentEntry,
 } from "@/lib/types";
-import { url } from "@/lib/url";
 
-export interface SphereTierOption {
+interface SphereTierOption {
   value: "all" | "basic" | "advanced" | "feat";
   label: string;
 }
 
-export interface SphereFilterOption {
+interface SphereFilterOption {
   value: string;
   label: string;
 }
@@ -37,7 +37,7 @@ export interface SphereFilterFacets {
   bookOptions: SphereFilterOption[];
 }
 
-export interface DualSphereEntryLink {
+interface DualSphereEntryLink {
   id: string;
   name: string;
   href: string;
@@ -461,7 +461,7 @@ export function buildRenderedSphereDrawbacks(
   });
 }
 
-export interface RenderedSphereCard {
+interface RenderedSphereCard {
   id: string;
   name: string;
   href: string;
@@ -477,7 +477,7 @@ export interface RenderedSphereCard {
   };
 }
 
-export interface RenderedSphereSection {
+interface RenderedSphereSection {
   label: string;
   categories: Array<{
     id: string;
@@ -486,7 +486,7 @@ export interface RenderedSphereSection {
   }>;
 }
 
-export interface BuildRenderedSectionsInput {
+interface BuildRenderedSectionsInput {
   system: string;
   sphereId: string;
   sections: SectionResult[];

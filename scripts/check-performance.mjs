@@ -89,6 +89,11 @@ const jsonBudgets = [
     matches: (file) => file === "search/data.json",
   },
   {
+    label: "quick-search manifest JSON",
+    max: 450_000,
+    matches: (file) => file === "search/quick-manifest.json",
+  },
+  {
     label: "feats tail JSON",
     max: 1_200_000,
     matches: (file) => file === "feats/data.json",
@@ -134,14 +139,29 @@ const { checkedHtml, checkedJson, failures } = runPerformanceCheck({
   distDir,
   budgets,
   jsonBudgets,
-  resolveImageRoutes: (files, htmlBudgets) =>
-    new Set([
+  resolveImageRoutes: (files, htmlBudgets) => {
+    const sphereBudget = htmlBudgets.find(
+      (budget) => budget.label === "sphere",
+    );
+    const firstSphere = sphereBudget
+      ? files.find(sphereBudget.matches)
+      : undefined;
+    const sphereSystemIndexes = [...PLAYER_SYSTEMS]
+      .filter(
+        (system) =>
+          sphereBudget &&
+          files.some(
+            (file) =>
+              file.startsWith(`${system}/`) && sphereBudget.matches(file),
+          ),
+      )
+      .map((system) => `${system}/index.html`);
+    return new Set([
       "index.html",
-      ...[...PLAYER_SYSTEMS].map((system) => `${system}/index.html`),
-      ...htmlBudgets
-        .map((budget) => files.find(budget.matches))
-        .filter(Boolean),
-    ]),
+      ...sphereSystemIndexes,
+      ...(firstSphere ? [firstSphere] : []),
+    ]);
+  },
   imageBudget: {
     label: "Sphere artwork",
     measure: measureSphereImages,

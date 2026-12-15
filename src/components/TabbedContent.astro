@@ -1,10 +1,10 @@
 ---
 import { getEntry, render } from 'astro:content';
-import ArticleTOC from '@/components/ArticleTOC.astro';
+import ArticleTOC from '@/core/components/ArticleTOC.astro';
 import EntryCardList from '@/components/EntryCardList.astro';
-import MobileToc from '@/components/MobileToc.astro';
-import { buildTocTree, type RenderedHeading } from '@/lib/articleToc';
-import type { TocNode } from '@/lib/articleToc';
+import MobileToc from '@/core/components/MobileToc.astro';
+import { buildTocTree, type RenderedHeading } from '@/core/lib/articleToc';
+import type { TocNode } from '@/core/lib/articleToc';
 import type { BookMeta, TagEntry } from '@/lib/types';
 
 type SystemScope = 'power' | 'might' | 'guile' | 'champions';
@@ -115,7 +115,6 @@ function toMobileTocItems(items: TocNode[]) {
 
 // Pre-render all tabs: article entries plus optional same-named slots.
 const renderedTabs = await Promise.all(
-  // fallow-ignore-next-line complexity
   tabs.map(async (tab) => {
     let Content = null;
     let headings: RenderedHeading[] = [];
@@ -155,7 +154,7 @@ const initialTabTocIds = new Set(collectTocIds(initialTabTocItems));
 const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
 ---
 
-<!-- fallow-ignore-next-line complexity -->
+<!-- fallow-ignore-next-line complexity -- multi-tab panel, TOC template, and mobile drawer template -->
 <div class="tabbed-content" id={id} data-initial-tab={initialTab}>
   <nav class="tab-nav" role="tablist" aria-label={tabListLabel}>
     {tabs.map((tab) => (
@@ -348,84 +347,90 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
       animationFrames.push(requestAnimationFrame(updateSidebarClearance));
       timers.push(setTimeout(updateSidebarClearance, 100));
 
+      function resolveHashTarget(container, hash) {
+        var targetTab = container.querySelector('.tab[data-tab="' + hash + '"]');
+        var targetPanel = container.querySelector('.tab-panel[data-tab-panel="' + hash + '"]');
+        if (targetTab && targetPanel) {
+          return { activeSlug: hash, targetTab: targetTab, targetPanel: targetPanel };
+        }
+        var deferredAnchors = container.querySelectorAll('[data-deferred-anchor-id]');
+        for (var anchorIndex = 0; anchorIndex < deferredAnchors.length; anchorIndex++) {
+          var deferredAnchor = deferredAnchors[anchorIndex];
+          if (deferredAnchor.getAttribute('data-deferred-anchor-id') !== hash) continue;
+          var deferredTabSlug = deferredAnchor.getAttribute('data-deferred-anchor-tab');
+          if (!deferredTabSlug) continue;
+          return {
+            activeSlug: deferredTabSlug,
+            targetTab: container.querySelector('.tab[data-tab="' + deferredTabSlug + '"]'),
+            targetPanel: container.querySelector('.tab-panel[data-tab-panel="' + deferredTabSlug + '"]'),
+          };
+        }
+        return { activeSlug: hash, targetTab: null, targetPanel: null };
+      }
+
+      function activateInitialTab(container, targetTab, targetPanel) {
+        var contentTemplate = targetPanel.querySelector('template[data-tab-content]');
+        if (contentTemplate && !contentTemplate.dataset.tabContentSrc) {
+          targetPanel.appendChild(contentTemplate.content.cloneNode(true));
+          contentTemplate.remove();
+        }
+        var activeTab = container.querySelector('.tab.active');
+        var activePanel = container.querySelector('.tab-panel.active');
+        if (activeTab) {
+          activeTab.classList.remove('active');
+          activeTab.setAttribute('aria-selected', 'false');
+          activeTab.setAttribute('tabindex', '-1');
+        }
+        if (activePanel) {
+          activePanel.classList.remove('active');
+          activePanel.hidden = true;
+        }
+        targetTab.classList.add('active');
+        targetTab.setAttribute('aria-selected', 'true');
+        targetTab.setAttribute('tabindex', '0');
+        targetPanel.classList.add('active');
+        targetPanel.hidden = false;
+      }
+
+      function syncInitialTocs(container, sidebar, activeSlug) {
+        if (sidebar) {
+          var template = container.querySelector('template[data-toc-template="' + activeSlug + '"]');
+          if (template) {
+            var oldToc = sidebar.querySelector('.article-toc');
+            if (oldToc) oldToc.remove();
+            sidebar.prepend(template.content.cloneNode(true));
+          }
+        }
+        var mobileToc = container.querySelector('.tabbed-mobile-toc');
+        if (mobileToc) {
+          var mobileTemplate = container.querySelector('template[data-mobile-toc-template="' + activeSlug + '"]');
+          var mobileBody = mobileToc.querySelector('.sphere-mobile-toc-body');
+          if (mobileTemplate && mobileBody) {
+            mobileBody.replaceChildren(mobileTemplate.content.cloneNode(true));
+            mobileToc.hidden = mobileBody.childElementCount === 0;
+          } else {
+            mobileToc.hidden = true;
+          }
+          mobileToc.open = false;
+        }
+        var targetActivePanel = container.querySelector('.tab-panel[data-tab-panel="' + activeSlug + '"]');
+        var isBuilder = targetActivePanel ? targetActivePanel.getAttribute('data-tab-builder') === 'true' : false;
+        var bookCard = sidebar ? sidebar.querySelector('.store-card') : null;
+        if (bookCard) bookCard.style.display = isBuilder ? 'none' : '';
+      }
+
       var activeSlug = hash || container.getAttribute('data-initial-tab');
       if (!activeSlug) continue;
 
-      var targetTab = null;
-      var targetPanel = null;
       if (hash) {
-        targetTab = container.querySelector('.tab[data-tab="' + hash + '"]');
-        targetPanel = container.querySelector('.tab-panel[data-tab-panel="' + hash + '"]');
-        if (!targetTab || !targetPanel) {
-          var deferredAnchors = container.querySelectorAll('[data-deferred-anchor-id]');
-          for (var anchorIndex = 0; anchorIndex < deferredAnchors.length; anchorIndex++) {
-            var deferredAnchor = deferredAnchors[anchorIndex];
-            if (deferredAnchor.getAttribute('data-deferred-anchor-id') !== hash) continue;
-            var deferredTabSlug = deferredAnchor.getAttribute('data-deferred-anchor-tab');
-            if (!deferredTabSlug) continue;
-            targetTab = container.querySelector('.tab[data-tab="' + deferredTabSlug + '"]');
-            targetPanel = container.querySelector('.tab-panel[data-tab-panel="' + deferredTabSlug + '"]');
-            activeSlug = deferredTabSlug;
-            break;
-          }
-        } else {
-          activeSlug = hash;
-        }
-        if (targetTab && targetPanel) {
-          var contentTemplate = targetPanel.querySelector('template[data-tab-content]');
-          if (contentTemplate && !contentTemplate.dataset.tabContentSrc) {
-            targetPanel.appendChild(contentTemplate.content.cloneNode(true));
-            contentTemplate.remove();
-          }
-          var activeTab = container.querySelector('.tab.active');
-          var activePanel = container.querySelector('.tab-panel.active');
-          if (activeTab) {
-            activeTab.classList.remove('active');
-            activeTab.setAttribute('aria-selected', 'false');
-            activeTab.setAttribute('tabindex', '-1');
-          }
-          if (activePanel) {
-            activePanel.classList.remove('active');
-            activePanel.hidden = true;
-          }
-
-          targetTab.classList.add('active');
-          targetTab.setAttribute('aria-selected', 'true');
-          targetTab.setAttribute('tabindex', '0');
-          targetPanel.classList.add('active');
-          targetPanel.hidden = false;
+        var resolved = resolveHashTarget(container, hash);
+        activeSlug = resolved.activeSlug;
+        if (resolved.targetTab && resolved.targetPanel) {
+          activateInitialTab(container, resolved.targetTab, resolved.targetPanel);
         }
       }
 
-      if (sidebar) {
-        var template = container.querySelector('template[data-toc-template="' + activeSlug + '"]');
-        if (template) {
-          var oldToc = sidebar.querySelector('.article-toc');
-          if (oldToc) oldToc.remove();
-          sidebar.prepend(template.content.cloneNode(true));
-        }
-      }
-
-      var mobileToc = container.querySelector('.tabbed-mobile-toc');
-      if (mobileToc) {
-        var mobileTemplate = container.querySelector('template[data-mobile-toc-template="' + activeSlug + '"]');
-        var mobileBody = mobileToc.querySelector('.sphere-mobile-toc-body');
-        if (mobileTemplate && mobileBody) {
-          mobileBody.replaceChildren(mobileTemplate.content.cloneNode(true));
-          mobileToc.hidden = mobileBody.childElementCount === 0;
-        } else {
-          mobileToc.hidden = true;
-        }
-        mobileToc.open = false;
-      }
-      
-      // Update book card visibility if tab is builder
-      var targetActivePanel = container.querySelector('.tab-panel[data-tab-panel="' + activeSlug + '"]');
-      var isBuilder = targetActivePanel ? targetActivePanel.getAttribute('data-tab-builder') === 'true' : false;
-      var bookCard = sidebar ? sidebar.querySelector('.store-card') : null;
-      if (bookCard) {
-        bookCard.style.display = isBuilder ? 'none' : '';
-      }
+      syncInitialTocs(container, sidebar, activeSlug);
     }
   })();
 </script>

@@ -9,7 +9,6 @@ import { createTocEngine, type TocEngine } from "./tocEngine";
 let engine: TocEngine | null = null;
 
 // ── Sidebar scroll ────────────────────────────────────────────────
-// fallow-ignore-next-line complexity
 function scrollSidebarToActive(nav: HTMLElement) {
   const sidebar = nav.closest<HTMLElement>(".article-sidebar");
   const active =

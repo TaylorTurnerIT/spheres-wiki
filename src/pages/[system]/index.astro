@@ -1,10 +1,10 @@
 ---
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 import WikiPage from '@/layouts/WikiPage.astro';
 import SystemBookCollageBanner from '@/components/SystemBookCollageBanner.astro';
 import { resolveEntries } from '@/lib/resolveEntries';
 import SphereBadgeGrid from '@/components/SphereBadgeGrid.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import SectionHeading from '@/core/components/SectionHeading.astro';
 import ClassRoster from '@/components/ClassRoster.astro';
 import { isPrestigeClass } from '@/lib/classProgression';
 import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
@@ -174,7 +174,7 @@ const content = systemContent[system]!;
 const cards = sysConfig.guides;
 const useEvenSplit = system === 'champions';
 ---
-<!-- fallow-ignore-next-line complexity -->
+<!-- fallow-ignore-next-line complexity -- system hub template with spheres, classes, and guides -->
 <WikiPage title={`${sysConfig.label} — Spheres Wiki`} description={sysConfig.description} activeNamespace={system} pagefindIgnore={true}>
 
   <SystemBookCollageBanner

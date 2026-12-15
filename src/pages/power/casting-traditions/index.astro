@@ -3,10 +3,10 @@ import { getEntry } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import TabbedContent from "@/components/TabbedContent.astro";
 import EntryCardList from "@/components/EntryCardList.astro";
-import InfoTooltip from "@/components/InfoTooltip.astro";
+import InfoTooltip from "@/core/components/InfoTooltip.astro";
 import { resolveArticleEditionProps } from "@/lib/articleRoutes";
 import { resolveEntries } from "@/lib/resolveEntries";
-import { url } from "@/lib/url";
+import { url } from "@/core/lib/url";
 import { getCastingTraditionPageData } from "@/lib/castingTraditions/pageData";
 import {
   buildTraditionState,
@@ -382,7 +382,7 @@ const deferredAnchorTabs = {
     type SavedTraditionRecord,
     type SelectedIds,
   } from "@/lib/castingTraditions/builderHelpers";
-  import { escapeHtml } from "@/lib/html";
+  import { escapeHtml } from "@/core/lib/html";
 
   const SAVED_KEY = "spheres-wiki:saved-casting-traditions";
   const SCHEMA_VERSION = 1;
@@ -543,6 +543,87 @@ const deferredAnchorTabs = {
       onUpdate();
     }
 
+    function formatDiagnosticMessage(d: any): string {
+      if (d.code === "incompatible-selection") {
+        const incompatId = d.sourceIds[1];
+        if (incompatId) {
+          const name = formatIncompatibleName(incompatId, store);
+          const first =
+            store.drawbacks.find((dd) => dd.id === d.sourceIds[0])?.name ??
+            store.boons.find((bb) => bb.id === d.sourceIds[0])?.name ??
+            d.sourceIds[0];
+          return `${first} is incompatible with ${name}.`;
+        }
+      }
+      if (d.code === "missing-prerequisite") {
+        const entryId = d.sourceIds[0];
+        const entry =
+          store.drawbacks.find((dd) => dd.id === entryId) ??
+          store.boons.find((bb) => bb.id === entryId);
+        if (entry) {
+          return `${entry.name} requires ${prerequisiteExcerpt(entry as any, store)}.`;
+        }
+      }
+      return d.message;
+    }
+
+    function applyDiagnosticFix(sourceIds: string[]) {
+      const entry =
+        store.drawbacks.find((d) => d.id === sourceIds[0]) ??
+        store.boons.find((b) => b.id === sourceIds[0]);
+      if (!entry?.requires) return;
+      const requiredIds = collectRequiredIdsForFix(entry.requires as any);
+      const nextIds: SelectedIds = {
+        drawbacks: [...selDrawbacks],
+        sphereDrawbacks: [...selSphereDrawbacks],
+        boons: [...selBoons],
+      };
+      for (const id of requiredIds) {
+        const drawback = store.drawbacks.find((d) => d.id === id);
+        if (drawback) {
+          addDrawbackIdToSelection(nextIds, drawback);
+          continue;
+        }
+        if (store.boons.some((b) => b.id === id) && !nextIds.boons.includes(id)) {
+          nextIds.boons.push(id);
+        }
+      }
+      selDrawbacks = nextIds.drawbacks;
+      selSphereDrawbacks = nextIds.sphereDrawbacks;
+      selBoons = nextIds.boons;
+      onUpdate(true);
+    }
+
+    function renderDiagnosticsPanel(diags: any[]) {
+      const diagEl = document.getElementById("tb-diagnostics");
+      if (!diagEl) return;
+      if (diags.length === 0) {
+        diagEl.hidden = true;
+        diagEl.innerHTML = "";
+        return;
+      }
+      diagEl.hidden = false;
+      const selectedIds = getSelectedIds();
+      diagEl.innerHTML = diags
+        .map((d) => {
+          const message = formatDiagnosticMessage(d);
+          const safeFix = isSafeFix(d, store, selectedIds);
+          const safeSeverity = escapeHtml(d.severity);
+          const safeCode = escapeHtml(d.code);
+          const safeSource = escapeHtml(d.sourceIds.join(","));
+          const fixBtn = safeFix
+            ? `<button type="button" class="builder-diag-fix" data-diag-code="${safeCode}" data-diag-source="${safeSource}">Fix</button>`
+            : "";
+          return `<div class="builder-diag builder-diag--${safeSeverity}">${escapeHtml(message)} ${fixBtn}</div>`;
+        })
+        .join("");
+      diagEl.querySelectorAll<HTMLButtonElement>(".builder-diag-fix").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyDiagnosticFix(btn.dataset.diagSource?.split(",") ?? []);
+        }, { signal });
+      });
+    }
+
     // ── Summary ──────────────────────────────────────────────
     function renderSummary() {
       const selection = getSelection();
@@ -579,83 +660,13 @@ const deferredAnchorTabs = {
         ];
         body.innerHTML = rows.map((r) => `<p class="builder-summary-row">${r}</p>`).join("");
 
-        // Manual adjustments
         const manualEl = document.getElementById("tb-manual-gdv");
         if (manualEl) manualEl.textContent = String(manualGDV);
         const bslotEl = document.getElementById("tb-manual-bslots");
         if (bslotEl) bslotEl.textContent = String(manualBoonSlots);
       }
 
-      // Diagnostics with formatted names and fix buttons
-      const diags = validateTradition(selection as any, data as any);
-      const diagEl = document.getElementById("tb-diagnostics");
-      if (diagEl) {
-        if (diags.length === 0) {
-          diagEl.hidden = true;
-          diagEl.innerHTML = "";
-        } else {
-          diagEl.hidden = false;
-          diagEl.innerHTML = diags
-            .map((d) => {
-              // Format names for incompatibility diagnostics
-              let message = d.message;
-              if (d.code === "incompatible-selection") {
-                const incompatId = d.sourceIds[1];
-                if (incompatId) {
-                  const name = formatIncompatibleName(incompatId, store);
-                  message = `${store.drawbacks.find((dd) => dd.id === d.sourceIds[0])?.name ?? store.boons.find((bb) => bb.id === d.sourceIds[0])?.name ?? d.sourceIds[0]} is incompatible with ${name}.`;
-                }
-              }
-              if (d.code === "missing-prerequisite") {
-                const entryId = d.sourceIds[0];
-                const entry = store.drawbacks.find((dd) => dd.id === entryId) ?? store.boons.find((bb) => bb.id === entryId);
-                if (entry) {
-                  const prereq = prerequisiteExcerpt(entry as any, store);
-                  message = `${entry.name} requires ${prereq}.`;
-                }
-              }
-              const safeFix = isSafeFix(d, store, getSelectedIds());
-              const safeSeverity = escapeHtml(d.severity);
-              const safeCode = escapeHtml(d.code);
-              const safeSource = escapeHtml(d.sourceIds.join(","));
-              const fixBtn = safeFix
-                ? `<button type="button" class="builder-diag-fix" data-diag-code="${safeCode}" data-diag-source="${safeSource}">Fix</button>`
-                : "";
-              return `<div class="builder-diag builder-diag--${safeSeverity}">${escapeHtml(message)} ${fixBtn}</div>`;
-            })
-            .join("");
-          // Wire fix buttons
-          diagEl.querySelectorAll<HTMLButtonElement>(".builder-diag-fix").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const sourceIds = btn.dataset.diagSource?.split(",") ?? [];
-              const entry = store.drawbacks.find((d) => d.id === sourceIds[0]) ?? store.boons.find((b) => b.id === sourceIds[0]);
-              if (!entry?.requires) return;
-              // Collect required ids and add them via shared bucket routing
-              const requiredIds = collectRequiredIdsForFix(entry.requires as any);
-              const nextIds: SelectedIds = {
-                drawbacks: [...selDrawbacks],
-                sphereDrawbacks: [...selSphereDrawbacks],
-                boons: [...selBoons],
-              };
-              for (const id of requiredIds) {
-                const drawback = store.drawbacks.find((d) => d.id === id);
-                if (drawback) {
-                  addDrawbackIdToSelection(nextIds, drawback);
-                  continue;
-                }
-                if (store.boons.some((b) => b.id === id) && !nextIds.boons.includes(id)) {
-                  nextIds.boons.push(id);
-                }
-              }
-              selDrawbacks = nextIds.drawbacks;
-              selSphereDrawbacks = nextIds.sphereDrawbacks;
-              selBoons = nextIds.boons;
-              onUpdate(true);
-            }, { signal });
-          });
-        }
-      }
-
+      renderDiagnosticsPanel(validateTradition(selection as any, data as any));
       updateExport(selection, data);
     }
 
@@ -965,43 +976,8 @@ const deferredAnchorTabs = {
       if (el) el.textContent = saveStatus;
     }
 
-    function manualSave() {
-      const name = (document.getElementById("tb-name") as HTMLInputElement)?.value?.trim() || "Unnamed Tradition";
-      const saved: any[] = loadSavedTraditions();
-      const sel = document.getElementById("tb-saved-traditions") as HTMLSelectElement;
-      const selectedId = sel?.value;
-
-      // If a saved tradition is selected in the dropdown, ask to update vs create new
-      if (selectedId && saved.some((s: any) => s.id === selectedId)) {
-        const update = confirm(`"${name}" is already selected.\n\nOK = Update existing\nCancel = Save as new`);
-        if (update) {
-          const idx = saved.findIndex((s: any) => s.id === selectedId);
-          if (idx !== -1) {
-            saved[idx] = {
-              id: saved[idx].id,
-              name,
-              v: SCHEMA_VERSION,
-              ts: Date.now(),
-              ...(selTraditionId ? { traditionId: selTraditionId } : {}),
-              ...(selChoices ? { choices: selChoices } : {}),
-              drawbacks: selDrawbacks,
-              sphereDrawbacks: selSphereDrawbacks,
-              boons: selBoons,
-              cam: selCam,
-              camOverride,
-              manualGDV,
-              manualBoonSlots,
-            };
-          }
-          try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); saveStatus = "Saved"; } catch { saveStatus = "Save failed"; }
-          updateSaveStatus();
-          populateSavedDropdown(selectedId);
-          return;
-        }
-      }
-
-      const id = crypto.randomUUID();
-      const record = {
+    function buildSavedTraditionRecord(id: string, name: string) {
+      return {
         id,
         name,
         v: SCHEMA_VERSION,
@@ -1016,10 +992,40 @@ const deferredAnchorTabs = {
         manualGDV,
         manualBoonSlots,
       };
-      saved.push(record);
-      try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); saveStatus = "Saved"; } catch { saveStatus = "Save failed"; }
+    }
+
+    function persistSavedTraditions(saved: any[], activeId: string) {
+      try {
+        localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+        saveStatus = "Saved";
+      } catch {
+        saveStatus = "Save failed";
+      }
       updateSaveStatus();
-      populateSavedDropdown(id);
+      populateSavedDropdown(activeId);
+    }
+
+    function manualSave() {
+      const name = (document.getElementById("tb-name") as HTMLInputElement)?.value?.trim() || "Unnamed Tradition";
+      const saved: any[] = loadSavedTraditions();
+      const sel = document.getElementById("tb-saved-traditions") as HTMLSelectElement;
+      const selectedId = sel?.value;
+
+      if (selectedId && saved.some((s: any) => s.id === selectedId)) {
+        const update = confirm(`"${name}" is already selected.\n\nOK = Update existing\nCancel = Save as new`);
+        if (update) {
+          const idx = saved.findIndex((s: any) => s.id === selectedId);
+          if (idx !== -1) {
+            saved[idx] = buildSavedTraditionRecord(saved[idx].id, name);
+          }
+          persistSavedTraditions(saved, selectedId);
+          return;
+        }
+      }
+
+      const id = crypto.randomUUID();
+      saved.push(buildSavedTraditionRecord(id, name));
+      persistSavedTraditions(saved, id);
     }
 
     function loadSavedTraditions(): SavedTraditionRecord[] {

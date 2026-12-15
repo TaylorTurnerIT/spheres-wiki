@@ -48,7 +48,7 @@ import TomSelect from "tom-select";
 import "tom-select/dist/css/tom-select.css";
 
 /** TomSelect settings passthrough — the constructor's own settings type. */
-export type TomSelectSettings = ConstructorParameters<typeof TomSelect>[1];
+type TomSelectSettings = ConstructorParameters<typeof TomSelect>[1];
 
 /** The constructor's input type (`string | TomInput`). */
 type TomSelectTarget = ConstructorParameters<typeof TomSelect>[0];

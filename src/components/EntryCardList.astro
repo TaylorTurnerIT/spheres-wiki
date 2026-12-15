@@ -1,5 +1,5 @@
 ---
-import EntryCard from "@/components/EntryCard.astro";
+import EntryCard from "@/core/components/EntryCard.astro";
 import type { BookMeta, TagEntry } from "@/lib/types";
 
 type BuilderAction = { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" };
@@ -49,7 +49,7 @@ const renderedSections = sections ?? [{ items }];
 const hasItems = renderedSections.some((section) => section.items.length > 0);
 ---
 
-<!-- fallow-ignore-next-line complexity -->
+<!-- fallow-ignore-next-line complexity -- conditional disclosure and sectioned entry list template -->
 {summary ? (
   <details class="entry-listing-toggle" open={open ? true : undefined}>
     <summary>{summary}</summary>

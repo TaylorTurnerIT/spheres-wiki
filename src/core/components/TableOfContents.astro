@@ -67,7 +67,7 @@ const { overview, groups } = Astro.props;
 </nav>
 
 <script>
-import { createTocEngine, type TocEngine, TOC_REFRESH_EVENT } from '@/lib/tocEngine';
+import { createTocEngine, type TocEngine, TOC_REFRESH_EVENT } from '@/core/lib/tocEngine';
 
 let engine: TocEngine | null = null;
 let activeCollapseHandler: ((e: Event) => void) | null = null;
