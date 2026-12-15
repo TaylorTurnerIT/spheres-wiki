@@ -815,6 +815,16 @@ describe("spherePage data helpers", () => {
   });
 });
 
+function isFixtureCardOpen(card: HTMLElement | null): boolean {
+  if (!card) return false;
+  const open = card.dataset.open === "true";
+  const toggle = card.querySelector<HTMLButtonElement>(".entry-card-toggle");
+  const body = card.querySelector<HTMLElement>(".entry-card-body");
+  expect(toggle?.getAttribute("aria-expanded")).toBe(String(open));
+  expect(body?.getAttribute("hidden")).toBe(open ? null : "until-found");
+  return open;
+}
+
 function mountSphereFixture(): void {
   document.body.innerHTML = `
     <div class="sphere-page" data-sphere-page>
@@ -856,23 +866,45 @@ function mountSphereFixture(): void {
               <span class="section-heading-text" id="body-talents">Body Talents</span>
             </button>
             <div class="section-entries" id="body-talents-entries" aria-hidden="false">
-              <details class="entry-card-block entry-card--collapsible" id="aberrant-body" open data-sphere-catalog-card data-entry-tier="basic" data-entry-tags="body" data-entry-book="ultimate-spheres-of-power">
-                <summary>
-                  <span class="talent-name">Aberrant Body</span>
+              <div class="entry-card-block entry-card--collapsible" id="aberrant-body" data-open="true" data-sphere-catalog-card data-entry-tier="basic" data-entry-tags="body" data-entry-book="ultimate-spheres-of-power">
+                <div class="talent-header entry-card-summary">
+                  <div class="entry-header-main">
+                    <div class="talent-header-top">
+                      <h3 class="entry-card-heading">
+                        <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="aberrant-body-card-body">
+                          <span class="talent-name">Aberrant Body</span>
+                        </button>
+                      </h3>
+                    </div>
+                    <div class="talent-header-bottom">
+                      <a href="/tags/body/" class="tag-wrapper talent-tag" data-tag="body">Body</a>
+                    </div>
+                  </div>
                   <span class="talent-source">Ultimate Spheres of Power</span>
-                </summary>
-                <div class="entry-card-body">
+                  <a href="/power/alteration/aberrant-body/" class="entry-header-detail-link">Full page</a>
+                  <span class="entry-chevron" aria-hidden="true"></span>
+                </div>
+                <div class="entry-card-body" id="aberrant-body-card-body">
                   <div class="entry-description"><p>Acid spit and many eyes.</p><ul><li>Cannot be flanked.</li></ul></div>
                   <button type="button" class="entry-copy-btn" data-anchor-copy="aberrant-body" data-anchor-name="Aberrant Body"><svg><use href="#ui-link"></use></svg><span class="entry-copy-label">Copy link</span></button>
                   <button type="button" class="entry-copy-btn" data-text-copy="aberrant-body" data-anchor-name="Aberrant Body"><svg><use href="#ui-copy"></use></svg><span class="entry-copy-label">Copy text</span></button>
                 </div>
-              </details>
-              <details class="entry-card-block entry-card--collapsible" id="cosmic-body" open data-sphere-catalog-card data-entry-tier="advanced" data-entry-tags="body" data-entry-book="alienists-handbook">
-                <summary>Cosmic Body</summary>
-                <div class="entry-card-body">
+              </div>
+              <div class="entry-card-block entry-card--collapsible" id="cosmic-body" data-open="true" data-sphere-catalog-card data-entry-tier="advanced" data-entry-tags="body" data-entry-book="alienists-handbook">
+                <div class="talent-header entry-card-summary">
+                  <div class="entry-header-main">
+                    <h3 class="entry-card-heading">
+                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="cosmic-body-card-body">
+                        <span class="talent-name">Cosmic Body</span>
+                      </button>
+                    </h3>
+                  </div>
+                  <span class="entry-chevron" aria-hidden="true"></span>
+                </div>
+                <div class="entry-card-body" id="cosmic-body-card-body">
                   <div class="entry-description">Starlight cosmic resilience.</div>
                 </div>
-              </details>
+              </div>
             </div>
           </div>
         </div>
@@ -882,12 +914,21 @@ function mountSphereFixture(): void {
               <span class="section-heading-text" id="dual-feats">Dual Sphere Feats</span>
             </button>
             <div class="section-entries" id="dual-feats-entries" aria-hidden="false">
-              <details class="entry-card-block entry-card--collapsible" id="explosive-shape" open data-sphere-catalog-card data-entry-tier="feat" data-entry-tags="dual-sphere" data-entry-book="alienists-handbook">
-                <summary>Explosive Shape</summary>
-                <div class="entry-card-body">
+              <div class="entry-card-block entry-card--collapsible" id="explosive-shape" data-open="true" data-sphere-catalog-card data-entry-tier="feat" data-entry-tags="dual-sphere" data-entry-book="alienists-handbook">
+                <div class="talent-header entry-card-summary">
+                  <div class="entry-header-main">
+                    <h3 class="entry-card-heading">
+                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="explosive-shape-card-body">
+                        <span class="talent-name">Explosive Shape</span>
+                      </button>
+                    </h3>
+                  </div>
+                  <span class="entry-chevron" aria-hidden="true"></span>
+                </div>
+                <div class="entry-card-body" id="explosive-shape-card-body">
                   <div class="entry-description">Explosive shapeshift burst.</div>
                 </div>
-              </details>
+              </div>
             </div>
           </div>
         </div>
@@ -899,12 +940,21 @@ function mountSphereFixture(): void {
               <span class="section-heading-text" id="sphere-drawbacks">Sphere Drawbacks</span>
             </button>
             <div class="section-entries" id="sphere-drawbacks-entries" aria-hidden="false">
-              <details class="entry-card-block entry-card--collapsible" id="drawback-lycanthropic">
-                <summary>Lycanthropic</summary>
-                <div class="entry-card-body">
+              <div class="entry-card-block entry-card--collapsible" id="drawback-lycanthropic" data-open="false">
+                <div class="talent-header entry-card-summary">
+                  <div class="entry-header-main">
+                    <h3 class="entry-card-heading">
+                      <button type="button" class="entry-card-toggle" aria-expanded="false" aria-controls="drawback-lycanthropic-card-body">
+                        <span class="talent-name">Lycanthropic</span>
+                      </button>
+                    </h3>
+                  </div>
+                  <span class="entry-chevron" aria-hidden="true"></span>
+                </div>
+                <div class="entry-card-body" id="drawback-lycanthropic-card-body" hidden="until-found">
                   <div class="entry-description">Shapeshift yourself only.</div>
                 </div>
-              </details>
+              </div>
             </div>
           </div>
           <div class="section-block" id="block-dual-spheres">
@@ -1019,10 +1069,10 @@ describe("spherePageClient interactions", () => {
         'input[name="sphere-view"][value="full"]',
       )?.checked,
     ).toBe(true);
-    for (const card of document.querySelectorAll<HTMLDetailsElement>(
+    for (const card of document.querySelectorAll<HTMLElement>(
       "[data-sphere-catalog-card]",
     )) {
-      expect(card.open).toBe(true);
+      expect(isFixtureCardOpen(card)).toBe(true);
     }
     expect(window.location.search).toBe("");
   });
@@ -1041,10 +1091,10 @@ describe("spherePageClient interactions", () => {
         'input[name="sphere-view"][value="compact"]',
       )?.checked,
     ).toBe(true);
-    for (const card of document.querySelectorAll<HTMLDetailsElement>(
+    for (const card of document.querySelectorAll<HTMLElement>(
       "[data-sphere-catalog-card]",
     )) {
-      expect(card.open).toBe(false);
+      expect(isFixtureCardOpen(card)).toBe(false);
     }
     expect(window.location.search).toBe("?view=compact");
   });
@@ -1063,10 +1113,10 @@ describe("spherePageClient interactions", () => {
         'input[name="sphere-view"][value="compact"]',
       )?.checked,
     ).toBe(true);
-    for (const card of document.querySelectorAll<HTMLDetailsElement>(
+    for (const card of document.querySelectorAll<HTMLElement>(
       "[data-sphere-catalog-card]",
     )) {
-      expect(card.open).toBe(false);
+      expect(isFixtureCardOpen(card)).toBe(false);
     }
     expect(window.location.search).toBe("");
 
@@ -1093,10 +1143,10 @@ describe("spherePageClient interactions", () => {
         'input[name="sphere-view"][value="full"]',
       )?.checked,
     ).toBe(true);
-    for (const card of document.querySelectorAll<HTMLDetailsElement>(
+    for (const card of document.querySelectorAll<HTMLElement>(
       "[data-sphere-catalog-card]",
     )) {
-      expect(card.open).toBe(true);
+      expect(isFixtureCardOpen(card)).toBe(true);
     }
     expect(window.location.search).toBe("?view=full");
   });
@@ -1110,12 +1160,45 @@ describe("spherePageClient interactions", () => {
       document.querySelector<HTMLElement>("[data-sphere-catalog]")?.dataset
         .sphereReady,
     ).toBe("true");
-    expect(
-      (document.getElementById("cosmic-body") as HTMLDetailsElement).open,
-    ).toBe(true);
-    expect(
-      (document.getElementById("aberrant-body") as HTMLDetailsElement).open,
-    ).toBe(false);
+    expect(isFixtureCardOpen(document.getElementById("cosmic-body"))).toBe(
+      true,
+    );
+    expect(isFixtureCardOpen(document.getElementById("aberrant-body"))).toBe(
+      false,
+    );
+  });
+
+  it("toggles cards on disclosure button click without hijacking tag or detail links, and opens on beforematch", () => {
+    initializeSpherePage();
+    const card = document.getElementById("aberrant-body") as HTMLElement;
+    const toggle = card.querySelector<HTMLButtonElement>(".entry-card-toggle");
+    const tagLink = card.querySelector<HTMLAnchorElement>("a.talent-tag");
+    const detailLink = card.querySelector<HTMLAnchorElement>(
+      "a.entry-header-detail-link",
+    );
+    const body = card.querySelector<HTMLElement>(".entry-card-body");
+
+    expect(isFixtureCardOpen(card)).toBe(true);
+
+    // Clicking a tag pill or Full page link must not toggle the card.
+    tagLink?.addEventListener("click", (event) => event.preventDefault());
+    detailLink?.addEventListener("click", (event) => event.preventDefault());
+    tagLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(true);
+    detailLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(true);
+
+    // Clicking the disclosure toggle collapses and re-expands the card.
+    toggle?.click();
+    expect(isFixtureCardOpen(card)).toBe(false);
+
+    // Clicking a tag pill on a collapsed card keeps it collapsed instead of opening it.
+    tagLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(false);
+
+    // Browser Find-in-page (`beforematch`) expands a collapsed card cleanly.
+    body?.dispatchEvent(new Event("beforematch", { bubbles: true }));
+    expect(isFixtureCardOpen(card)).toBe(true);
   });
 
   it("hides active bar at rest, filters cards by search query, and syncs TOC + URL", () => {
@@ -1205,7 +1288,7 @@ describe("spherePageClient interactions", () => {
     expect(window.location.search).toBe("");
   });
 
-  it("toggles native details cards via Summaries/Full text and supports tier filtering", () => {
+  it("toggles collapsible cards via Summaries/Full text and supports tier filtering", () => {
     initializeSpherePage();
     const catalog = document.querySelector<HTMLElement>(
       "[data-sphere-catalog]",
@@ -1216,15 +1299,15 @@ describe("spherePageClient interactions", () => {
     const fullRadio = document.querySelector<HTMLInputElement>(
       'input[name="sphere-view"][value="full"]',
     );
-    const card = document.getElementById("aberrant-body") as HTMLDetailsElement;
+    const card = document.getElementById("aberrant-body") as HTMLElement;
 
-    expect(card.open).toBe(true);
+    expect(isFixtureCardOpen(card)).toBe(true);
     if (compactRadio) {
       compactRadio.checked = true;
       compactRadio.dispatchEvent(new Event("change"));
     }
     expect(catalog?.dataset.density).toBe("compact");
-    expect(card.open).toBe(false);
+    expect(isFixtureCardOpen(card)).toBe(false);
     expect(window.location.search).toBe("?view=compact");
 
     // Returning to Full text expands cards and drops the URL parameter
@@ -1233,7 +1316,7 @@ describe("spherePageClient interactions", () => {
       fullRadio.dispatchEvent(new Event("change"));
     }
     expect(catalog?.dataset.density).toBe("full");
-    expect(card.open).toBe(true);
+    expect(isFixtureCardOpen(card)).toBe(true);
     expect(window.location.search).toBe("");
 
     const tierRadio = document.querySelector<HTMLInputElement>(
@@ -1258,8 +1341,9 @@ describe("spherePageClient interactions", () => {
     const toggles = Array.from(
       document.querySelectorAll<HTMLButtonElement>(".section-heading-toggle"),
     );
-    const card = document.getElementById("aberrant-body") as HTMLDetailsElement;
-    card.open = false;
+    const card = document.getElementById("aberrant-body") as HTMLElement;
+    card.querySelector<HTMLButtonElement>(".entry-card-toggle")?.click();
+    expect(isFixtureCardOpen(card)).toBe(false);
 
     // Collapse all categories individually
     for (const btn of toggles) btn.click();
@@ -1267,25 +1351,24 @@ describe("spherePageClient interactions", () => {
       expect(btn.getAttribute("aria-expanded")).toBe("false");
     }
 
-    // Clicking an anchor inside mobile TOC opens collapsed section + collapsed details card
+    // Clicking an anchor inside mobile TOC opens collapsed section + collapsed card
     const mobileLink = document.querySelector<HTMLAnchorElement>(
       '.sphere-mobile-toc a[href="#aberrant-body"]',
     );
     mobileLink?.click();
     expect(toggles[0].getAttribute("aria-expanded")).toBe("true");
-    expect(card.open).toBe(true);
+    expect(isFixtureCardOpen(card)).toBe(true);
     expect(
       document.querySelector<HTMLDetailsElement>(".sphere-mobile-toc")?.open,
     ).toBe(false);
 
-    // Clicking a TOC link to a collapsed drawback opens both its section and <details> card
+    // Clicking a TOC link to a collapsed drawback opens both its section and card
     const drawbackLink = document.querySelector(
       '[data-toc-item="drawback-lycanthropic"]',
     ) as HTMLAnchorElement;
     drawbackLink.click();
     expect(
-      (document.getElementById("drawback-lycanthropic") as HTMLDetailsElement)
-        .open,
+      isFixtureCardOpen(document.getElementById("drawback-lycanthropic")),
     ).toBe(true);
 
     // Clicking a collapsed section heading anchor expands that section
@@ -1423,8 +1506,8 @@ describe("spherePageClient interactions", () => {
     );
 
     initializeSpherePage();
-    const card = document.getElementById("aberrant-body") as HTMLDetailsElement;
-    card.open = false;
+    const card = document.getElementById("aberrant-body") as HTMLElement;
+    card.querySelector<HTMLButtonElement>(".entry-card-toggle")?.click();
     const scrollSpy = vi.fn();
     card.scrollIntoView = scrollSpy;
 
@@ -1433,7 +1516,7 @@ describe("spherePageClient interactions", () => {
     );
     mobileLink?.click();
 
-    expect(card.open).toBe(true);
+    expect(isFixtureCardOpen(card)).toBe(true);
     expect(rafCallbacks).toHaveLength(1);
     expect(scrollSpy).not.toHaveBeenCalled();
 
@@ -1447,37 +1530,38 @@ describe("spherePageClient interactions", () => {
     vi.unstubAllGlobals();
   });
 
-  it("expands collapsed details cards on beforeprint and restores only script-opened cards on afterprint", () => {
+  it("expands collapsed cards on beforeprint and restores only script-opened cards on afterprint", () => {
     initializeSpherePage();
-    const openCard = document.getElementById(
-      "aberrant-body",
-    ) as HTMLDetailsElement;
+    const openCard = document.getElementById("aberrant-body") as HTMLElement;
     const closedCatalogCard = document.getElementById(
       "cosmic-body",
-    ) as HTMLDetailsElement;
+    ) as HTMLElement;
     const closedDrawbackCard = document.getElementById(
       "drawback-lycanthropic",
-    ) as HTMLDetailsElement;
+    ) as HTMLElement;
 
-    openCard.open = true;
-    closedCatalogCard.open = false;
-    closedDrawbackCard.open = false;
+    closedCatalogCard
+      .querySelector<HTMLButtonElement>(".entry-card-toggle")
+      ?.click();
+    expect(isFixtureCardOpen(openCard)).toBe(true);
+    expect(isFixtureCardOpen(closedCatalogCard)).toBe(false);
+    expect(isFixtureCardOpen(closedDrawbackCard)).toBe(false);
 
     window.dispatchEvent(new Event("beforeprint"));
-    expect(openCard.open).toBe(true);
-    expect(closedCatalogCard.open).toBe(true);
-    expect(closedDrawbackCard.open).toBe(true);
+    expect(isFixtureCardOpen(openCard)).toBe(true);
+    expect(isFixtureCardOpen(closedCatalogCard)).toBe(true);
+    expect(isFixtureCardOpen(closedDrawbackCard)).toBe(true);
 
     window.dispatchEvent(new Event("afterprint"));
-    expect(openCard.open).toBe(true);
-    expect(closedCatalogCard.open).toBe(false);
-    expect(closedDrawbackCard.open).toBe(false);
+    expect(isFixtureCardOpen(openCard)).toBe(true);
+    expect(isFixtureCardOpen(closedCatalogCard)).toBe(false);
+    expect(isFixtureCardOpen(closedDrawbackCard)).toBe(false);
 
     // Listeners detach cleanly on teardown
     teardownSpherePage();
     window.dispatchEvent(new Event("beforeprint"));
-    expect(closedCatalogCard.open).toBe(false);
-    expect(closedDrawbackCard.open).toBe(false);
+    expect(isFixtureCardOpen(closedCatalogCard)).toBe(false);
+    expect(isFixtureCardOpen(closedDrawbackCard)).toBe(false);
   });
 
   it("omits masthead jump links from sphere mastheads while keeping TOC and related sections", () => {

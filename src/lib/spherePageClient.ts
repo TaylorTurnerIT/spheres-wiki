@@ -1,7 +1,7 @@
 /**
  * Client controller for `/{system}/{sphere}/` pages:
  * - Instant client-side filtering (keyword search, tier segment, tag, book)
- * - Native <details> card expand/collapse synced with Summaries/Full text control
+ * - Accessible collapsible EntryCard expand/collapse synced with Summaries/Full text control and Ctrl+F beforematch
  * - URL query synchronization (reads saved pref:sphere-card-view default; zero localStorage writes — SPEC V14)
  * - Synchronized category collapse/expand + hash target auto-expand
  * - One-click entry anchor link copy with accessible feedback
@@ -383,6 +383,39 @@ function highlightHashTarget(
   );
 }
 
+function findDirectCardChild(
+  card: HTMLElement,
+  className: string,
+): HTMLElement | null {
+  for (const child of Array.from(card.children)) {
+    if (child instanceof HTMLElement && child.classList.contains(className)) {
+      return child;
+    }
+  }
+  return null;
+}
+
+function isCollapsibleCardOpen(card: HTMLElement): boolean {
+  if (card instanceof HTMLDetailsElement) return card.open;
+  return card.dataset.open !== "false";
+}
+
+function setCollapsibleCardOpen(card: HTMLElement, open: boolean): void {
+  if (card instanceof HTMLDetailsElement) {
+    card.open = open;
+    return;
+  }
+  card.dataset.open = String(open);
+  const summary = findDirectCardChild(card, "entry-card-summary");
+  const toggle =
+    summary?.querySelector<HTMLButtonElement>(".entry-card-toggle");
+  toggle?.setAttribute("aria-expanded", String(open));
+  const body = findDirectCardChild(card, "entry-card-body");
+  if (!body) return;
+  if (open) body.removeAttribute("hidden");
+  else body.setAttribute("hidden", "until-found");
+}
+
 function revealAnchorById(
   id: string,
   timers: ReturnType<typeof setTimeout>[],
@@ -393,10 +426,10 @@ function revealAnchorById(
   if (!target) return null;
   if (target.dataset.filterHidden === "true") onRevealFiltered?.();
   expandCollapsedAncestor(target);
-  const detailsCard = target.closest<HTMLDetailsElement>(
-    "details.entry-card--collapsible",
+  const collapsibleCard = target.closest<HTMLElement>(
+    ".entry-card--collapsible",
   );
-  if (detailsCard) detailsCard.open = true;
+  if (collapsibleCard) setCollapsibleCardOpen(collapsibleCard, true);
   scrollToAnchor(target);
   highlightHashTarget(target, timers);
   return target;
@@ -495,6 +528,14 @@ function bindCardInteractions(
     "click",
     (event) => {
       const target = event.target as HTMLElement | null;
+      const toggleBtn =
+        target?.closest<HTMLButtonElement>(".entry-card-toggle");
+      if (toggleBtn) {
+        const card = toggleBtn.closest<HTMLElement>(".entry-card--collapsible");
+        if (card) setCollapsibleCardOpen(card, !isCollapsibleCardOpen(card));
+        return;
+      }
+
       const anchorBtn =
         target?.closest<HTMLButtonElement>("[data-anchor-copy]");
       if (anchorBtn) {
@@ -517,6 +558,19 @@ function bindCardInteractions(
       showCopiedFeedback(textBtn, "text", timers);
     },
     { signal },
+  );
+
+  dom.root.addEventListener(
+    "beforematch",
+    (event) => {
+      const target = event.target as HTMLElement | null;
+      const body = target?.closest<HTMLElement>(".entry-card-body");
+      const card = body?.closest<HTMLElement>(".entry-card--collapsible");
+      if (card && !isCollapsibleCardOpen(card)) {
+        setCollapsibleCardOpen(card, true);
+      }
+    },
+    { signal, capture: true },
   );
 }
 
@@ -591,17 +645,17 @@ function bindNavigationAndShortcuts(
 }
 
 function bindPrintExpansion(dom: SphereCatalogDom, signal: AbortSignal): void {
-  const openedForPrint = new Set<HTMLDetailsElement>();
+  const openedForPrint = new Set<HTMLElement>();
 
   window.addEventListener(
     "beforeprint",
     () => {
-      const detailsCards = dom.root.querySelectorAll<HTMLDetailsElement>(
-        "details.entry-card--collapsible",
+      const collapsibleCards = dom.root.querySelectorAll<HTMLElement>(
+        ".entry-card--collapsible",
       );
-      for (const card of detailsCards) {
-        if (!card.open) {
-          card.open = true;
+      for (const card of collapsibleCards) {
+        if (!isCollapsibleCardOpen(card)) {
+          setCollapsibleCardOpen(card, true);
           openedForPrint.add(card);
         }
       }
@@ -613,7 +667,7 @@ function bindPrintExpansion(dom: SphereCatalogDom, signal: AbortSignal): void {
     "afterprint",
     () => {
       for (const card of openedForPrint) {
-        card.open = false;
+        setCollapsibleCardOpen(card, false);
       }
       openedForPrint.clear();
     },
@@ -621,10 +675,13 @@ function bindPrintExpansion(dom: SphereCatalogDom, signal: AbortSignal): void {
   );
 }
 
-function setAllDetailsCardsOpen(dom: SphereCatalogDom, open: boolean): void {
+function setAllCollapsibleCardsOpen(
+  dom: SphereCatalogDom,
+  open: boolean,
+): void {
   for (const card of dom.cards) {
-    if (card instanceof HTMLDetailsElement) {
-      card.open = open;
+    if (card.classList.contains("entry-card--collapsible")) {
+      setCollapsibleCardOpen(card, open);
     }
   }
 }
@@ -688,7 +745,7 @@ function bindFilterControls(
       () => {
         if (!input.checked) return;
         state.view = parseView(input.value);
-        setAllDetailsCardsOpen(dom, state.view === "full");
+        setAllCollapsibleCardsOpen(dom, state.view === "full");
         apply();
       },
       { signal },
@@ -907,7 +964,7 @@ export function initializeSpherePage(): void {
   const hasPrefHidden = dom.cards.some(
     (card) => card.dataset.prefHidden === "true",
   );
-  setAllDetailsCardsOpen(dom, state.view === "full");
+  setAllCollapsibleCardsOpen(dom, state.view === "full");
   if (dom.catalog) dom.catalog.dataset.sphereReady = "true";
   if (hasActiveFilters(state) || state.view !== "full" || hasPrefHidden) {
     applyFilters();
