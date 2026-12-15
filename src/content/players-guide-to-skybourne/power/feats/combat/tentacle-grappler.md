@@ -14,4 +14,4 @@ Enemies quickly learn to fear your tentacles— even being grazed by your many a
 
 **Normal:** Making a grapple combat maneuver check is a standard action.
 
-**Special:** Though this has a stance feat as a requirement, Tentacle Grappler is not a stance feat.
+**Special:** Though this has a style feat as a requirement, Tentacle Grappler is not a style feat.

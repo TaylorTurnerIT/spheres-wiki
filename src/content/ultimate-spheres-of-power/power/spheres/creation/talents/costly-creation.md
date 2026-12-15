@@ -5,7 +5,7 @@ tier: advanced
 tags: []
 ---
 
-**Prerequisites:** Creation sphere (Expanded Materials (material), Lengthened Creation; (Change Material (alter), Forge (alter), Permanent Change (advanced)) or Create Materials (advanced)), caster level 15th.
+**Prerequisites:** Creation sphere (Expanded Materials (material), Lengthened Creation, either [Change Material (alter), Forge (alter), and Permanent Change (advanced)] or [Create Materials (advanced)]), caster level 15th.
 
 You may spend 5 additional spell points when using Create Materials or Permanent Change to permanently create valuable raw materials, including gems, precious metals (such as gold or silver), and rare metals (such as cold iron or mithral). When using this talent your caster level is halved for determining the quantity of material that can be created.
 

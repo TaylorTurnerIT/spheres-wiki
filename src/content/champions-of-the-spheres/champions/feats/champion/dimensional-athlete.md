@@ -10,4 +10,6 @@ summary: "Treat teleportation as movement for Athletics (motion) talents and app
 
 **Prerequisites:** Athletics sphere, Warp sphere.
 
-**Benefit:** Your movements transcends space itself. You may apply talents with the (motion) tag to teleporting as if it were movement, treating distance teleported as distance moved. In addition, the AC bonus from the Mobility talent applies to any attacks of opportunity provoked by casting teleport. Teleporting is treated as its own unique movement mode, and does not work with abilities that require a different movement mode to function.
+**Benefit:** Your movements transcends space itself. You may apply talents with the (motion) tag to teleportation as if it were movement, treating distance teleported as distance moved. In addition, the AC bonus from the Mobility talent applies to any attacks of opportunity provoked by casting teleport. Teleportation is treated as its own unique movement mode, and does not work with abilities that require a different movement mode to function.
+
+**Author's Note:** This feat only refers to the Warp sphere teleportation sphere effect, not any source of teleportation.

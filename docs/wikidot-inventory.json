@@ -16,21 +16,21 @@
     "archive_pages_total": 2160,
     "audited_pages_total": 1056,
     "out_of_scope_sibling_prescan_total": 1104,
-    "repo_content_files_total": 19057,
+    "repo_content_files_total": 19058,
     "audit_method": "Deterministic reconciliation of all 2,160 archived Wikidot pages and 28,265 extracted items against src/content/ via scripts/reconcile-wikidot-inventory.mjs: entry matches, then source-text evidence from the archive for open and page-level items, then multi-edition siblings, sub-item discovery, and a dropped-paragraph check."
   },
   "summary": {
     "pages_by_status": {
       "meta": 34,
       "out-of-scope": 1122,
-      "partial": 16,
-      "ported": 988
+      "partial": 13,
+      "ported": 991
     },
     "audited_pages_by_status": {
       "meta": 34,
       "out-of-scope": 18,
-      "partial": 16,
-      "ported": 988
+      "partial": 13,
+      "ported": 991
     },
     "pages_by_system": {
       "champions": 148,
@@ -44,13 +44,13 @@
     },
     "pages_by_system_status": {
       "champions": {
-        "partial": 4,
-        "ported": 144
+        "partial": 3,
+        "ported": 145
       },
       "guile": {
         "out-of-scope": 1,
-        "partial": 3,
-        "ported": 72
+        "partial": 2,
+        "ported": 73
       },
       "meta": {
         "meta": 31
@@ -73,8 +73,8 @@
       },
       "power": {
         "meta": 2,
-        "partial": 7,
-        "ported": 557
+        "partial": 6,
+        "ported": 558
       }
     },
     "pages_by_system_category": {
@@ -175,8 +175,8 @@
       },
       "class": {
         "out-of-scope": 1,
-        "partial": 6,
-        "ported": 48
+        "partial": 5,
+        "ported": 49
       },
       "class-options": {
         "ported": 42
@@ -192,8 +192,8 @@
         "ported": 2
       },
       "feats": {
-        "partial": 3,
-        "ported": 55
+        "partial": 1,
+        "ported": 57
       },
       "guide": {
         "out-of-scope": 1,
@@ -239,20 +239,20 @@
     "items_total": 28265,
     "items_by_status": {
       "out-of-scope": 524,
-      "partial": 26,
-      "ported": 27714,
+      "partial": 23,
+      "ported": 27717,
       "unverified": 1
     },
     "items_by_system_status": {
       "champions": {
         "out-of-scope": 1,
-        "partial": 4,
-        "ported": 2621
+        "partial": 3,
+        "ported": 2622
       },
       "guile": {
         "out-of-scope": 46,
-        "partial": 3,
-        "ported": 2754
+        "partial": 2,
+        "ported": 2755
       },
       "might": {
         "out-of-scope": 96,
@@ -271,8 +271,8 @@
       },
       "power": {
         "out-of-scope": 42,
-        "partial": 17,
-        "ported": 14616,
+        "partial": 16,
+        "ported": 14617,
         "unverified": 1
       }
     },
@@ -299,8 +299,8 @@
       },
       "class-feature": {
         "out-of-scope": 112,
-        "partial": 2,
-        "ported": 1025
+        "partial": 1,
+        "ported": 1026
       },
       "class-trait": {
         "out-of-scope": 7,
@@ -321,8 +321,8 @@
       },
       "feat": {
         "out-of-scope": 103,
-        "partial": 3,
-        "ported": 2304
+        "partial": 1,
+        "ported": 2306
       },
       "item": {
         "out-of-scope": 13,
@@ -396,7 +396,7 @@
       "might": 3204,
       "neutral": 2,
       "pf1e": 69,
-      "power": 10647
+      "power": 10648
     },
     "staged_sibling_content_by_system": {
       "akashic": 45,
@@ -590,24 +590,6 @@
         "notes": "Reconciled against src/content/: 146/147 extracted item(s) ported (0 missing, 1 partial)."
       },
       {
-        "slug": "advisor",
-        "title": "Advisor",
-        "system": "guile",
-        "category": "class",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Diamond Spheres: Harmony & Discord",
-          "Diamond Spheres: Hustle & Bustle",
-          "Diamond Spheres: Erudition & Esoterica"
-        ],
-        "items_total": 63,
-        "items_ported": 62,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 62/63 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
         "slug": "kingking",
         "title": "Kingking",
         "system": "guile",
@@ -625,49 +607,6 @@
       }
     ],
     "p1_feats_partial_and_missing": [
-      {
-        "slug": "champion-feats",
-        "title": "Champion Feats",
-        "system": "champions",
-        "category": "feats",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Diamond Spheres: Erudition & Esoterica",
-          "Champions of the Spheres",
-          "The Jester's Handbook",
-          "The Warden",
-          "Baron's Secluded Library",
-          "Spheres Apocrypha: Alchemy Poisons 2",
-          "Legends of the Spheres",
-          "Baron's Uncanny Gateway",
-          "The Alienist's Handbook",
-          "Diamond Spheres: Hustle & Bustle",
-          "Card Casting 2: Counters and Control",
-          "Baron's Glorious Arena",
-          "The Crimson Dancer's Handbook",
-          "Blood and Portents",
-          "The Youxia's Handbook",
-          "The Gravecaller's Handbook",
-          "Spheres Apocrypha: Radiant and Righteous",
-          "The Diabolist's Handbook",
-          "Arcforge Players Compendium",
-          "The Beast Tamer's Handbook",
-          "Champions of the Spheres: Study and Practice",
-          "Spheres Apocrypha: Banshee's Gasp",
-          "Expanded Spheres: Baron's Lost Apocrypha",
-          "Baron's Otherworldly Citadel",
-          "Expanded Spheres: Weaves of War",
-          "Spheres of Origin",
-          "Diamond Spheres: Invention & Ingenuity",
-          "Diamond Spheres: Harmony & Discord"
-        ],
-        "items_total": 128,
-        "items_ported": 127,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 127/128 extracted item(s) ported (0 missing, 1 partial)."
-      },
       {
         "slug": "channeling-feats",
         "title": "Channeling Feats",
@@ -687,27 +626,6 @@
         "items_partial": 1,
         "items_missing": 0,
         "notes": "Reconciled against src/content/: 12/13 extracted item(s) ported (0 missing, 1 partial)."
-      },
-      {
-        "slug": "squadron-feats",
-        "title": "Squadron Feats",
-        "system": "power",
-        "category": "feats",
-        "base_class": null,
-        "status": "partial",
-        "source_books": [
-          "Legends of the Spheres",
-          "Ultimate Spheres of Power",
-          "Baron's Glorious Arena",
-          "Baron's Secluded Library",
-          "The Alienist's Handbook",
-          "The Highlander's Handbook"
-        ],
-        "items_total": 30,
-        "items_ported": 29,
-        "items_partial": 1,
-        "items_missing": 0,
-        "notes": "Reconciled against src/content/: 29/30 extracted item(s) ported (0 missing, 1 partial)."
       }
     ],
     "p1_traditions_drawbacks_oaths_traits_virtues": [],
@@ -5336,7 +5254,7 @@
         "Diamond Spheres: Hustle & Bustle",
         "Diamond Spheres: Erudition & Esoterica"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "in_flight_paths": [],
       "repo_paths": [
@@ -5401,7 +5319,7 @@
         "src/content/diamond-spheres-harmony-and-discord/guile/class-traits/advisor/advisor-vocational-development.md",
         "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-weapon-and-armor-proficiencies.md"
       ],
-      "notes": "Reconciled against src/content/: 62/63 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 63/63 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Advisor",
@@ -5486,12 +5404,10 @@
           "kind": "class-feature",
           "section": "Class Features",
           "source_book": "Diamond Spheres: Harmony & Discord",
-          "status": "partial",
+          "status": "ported",
           "repo_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-advisor-lessons.md",
           "in_flight_branch": null,
-          "in_flight_path": null,
-          "matched_path": "src/content/diamond-spheres-harmony-and-discord/guile/class-features/advisor/advisor-advisor-lessons.md",
-          "evidence": "source-text"
+          "in_flight_path": null
         },
         {
           "name": "Extensive Aid",
@@ -42166,7 +42082,7 @@
         "Diamond Spheres: Invention & Ingenuity",
         "Diamond Spheres: Harmony & Discord"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/barons-secluded-library/champions/feats/champion/amplifying-adjustment.md",
@@ -42298,7 +42214,7 @@
         "src/content/champions-of-the-spheres/champions/feats/champion/wardlord.md",
         "src/content/legends-of-the-spheres/champions/feats/champion/winded-by-words.md"
       ],
-      "notes": "Reconciled against src/content/: 127/128 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 128/128 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "Biochemical Brews",
@@ -42531,10 +42447,8 @@
           "kind": "feat",
           "section": "Champion Feats",
           "source_book": "Champions of the Spheres",
-          "status": "partial",
-          "repo_path": "src/content/champions-of-the-spheres/champions/feats/champion/dimensional-athlete.md",
-          "matched_path": "src/content/champions-of-the-spheres/champions/feats/champion/dimensional-athlete.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/champions-of-the-spheres/champions/feats/champion/dimensional-athlete.md"
         },
         {
           "name": "Disciplined Casting",
@@ -204735,7 +204649,7 @@
         "The Alienist's Handbook",
         "The Highlander's Handbook"
       ],
-      "status": "partial",
+      "status": "ported",
       "in_flight_branch": null,
       "repo_paths": [
         "src/content/legends-of-the-spheres/power/feats/squadron/all-together-now.md",
@@ -204786,7 +204700,7 @@
         "src/content/ultimate-spheres-of-power/power/feats/squadron/vigilant-command.md",
         "src/content/battlemages-handbook/power/feats/squadron/vigilant-command.md"
       ],
-      "notes": "Reconciled against src/content/: 29/30 extracted item(s) ported (0 missing, 1 partial).",
+      "notes": "Reconciled against src/content/: 30/30 extracted item(s) ported (0 missing).",
       "items": [
         {
           "name": "All Together Now",
@@ -205019,10 +204933,8 @@
           "kind": "feat",
           "section": "Ultimate Spheres of Power",
           "source_book": "The Alienist's Handbook",
-          "status": "partial",
-          "repo_path": "src/content/alienists-handbook/power/feats/squadron/squad-triangulation.md",
-          "matched_path": "src/content/alienists-handbook/power/feats/squadron/squad-triangulation.md",
-          "evidence": "source-text"
+          "status": "ported",
+          "repo_path": "src/content/alienists-handbook/power/feats/squadron/squad-triangulation.md"
         },
         {
           "name": "Squadron Commander",
@@ -336087,7 +335999,7 @@
   ],
   "text_gaps": {
     "by_kind": {
-      "rules": 47,
+      "rules": 29,
       "favored-class": 2,
       "archetype-summary": 257,
       "role-flavor": 0,
@@ -336099,12 +336011,6 @@
         "slug": "advisor",
         "category": "class",
         "paragraphs": [
-          {
-            "line": 328,
-            "kind": "rules",
-            "section": "Class Features > Advisor Lessons",
-            "excerpt": "Lessons marked with an asterisk (*) provide additional synergy benefits to those that have synergy with one an"
-          },
           {
             "line": 356,
             "kind": "level-header",
@@ -336218,18 +336124,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes Specializing in Alteration > ]",
             "excerpt": "Champions of the Cause are Paladins who can gain powerful, unique bonds or transformations."
-          }
-        ]
-      },
-      {
-        "slug": "aristeia-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 27,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "For the purposes of granting new activations and increasing the character’s maximum possible level of Aristeia"
           }
         ]
       },
@@ -336604,12 +336498,6 @@
             "excerpt": "These new general and extra feats were introduced in Champions of the Spheres and subsequent products. For eas"
           },
           {
-            "line": 213,
-            "kind": "rules",
-            "section": "Champion Feats > Dimensional Athlete (Champion)",
-            "excerpt": "**Author's Note:** This feat only refers to the Warp sphere teleportation sphere effect, not any source of tel"
-          },
-          {
             "line": 888,
             "kind": "rules",
             "section": "Dual Sphere Feats",
@@ -336822,36 +336710,6 @@
         ]
       },
       {
-        "slug": "damnation-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 31,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Damnation feats are available to those with particular ties to fiendish forces. Characters can gain additional"
-          },
-          {
-            "line": 33,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Feats related to Obediences are also listed here due to them interfacing with some of the Damnation feats."
-          },
-          {
-            "line": 35,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Non-Evil Damnation Feats:** Although many of the Damnation feats have thematic ties to evil outsiders specif"
-          },
-          {
-            "line": 37,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Alternate Damnation Feats:** Although they are not officially listed as Damnation feats, the following feats"
-          }
-        ]
-      },
-      {
         "slug": "dark",
         "category": "sphere",
         "paragraphs": [
@@ -336956,18 +336814,6 @@
             "kind": "rules",
             "section": "New Magical Items",
             "excerpt": "The following magic items are intended for drakes or to assist drakes."
-          }
-        ]
-      },
-      {
-        "slug": "drawback-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 912,
-            "kind": "rules",
-            "section": "Union Feats",
-            "excerpt": "Union feats are a special variety of drawback feats whose benefits only apply between creatures who have selec"
           }
         ]
       },
@@ -337167,36 +337013,6 @@
         "slug": "gizmo-feats",
         "category": "feats",
         "paragraphs": [
-          {
-            "line": 31,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Gizmo Feats**: Feats with the (gizmo) tag increase the character’s gizmo limit by +1 (as though they possess"
-          },
-          {
-            "line": 33,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Gizmo feats may be selected in place of certain class features, so long as they meet all of that feat’s normal"
-          },
-          {
-            "line": 38,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "A dual sphere feat is an ability or set of abilities that meshes two different spheres. Using a dual sphere fe"
-          },
-          {
-            "line": 40,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Instead of a dual sphere feat’s options being fully exclusive to other dual sphere options, certain options or"
-          },
-          {
-            "line": 42,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "In the case of the Tinker sphere (and certain other spheres that craft or prepare objects), a (dual sphere) op"
-          },
           {
             "line": 260,
             "kind": "rules",
@@ -337400,24 +337216,6 @@
             "kind": "favored-class",
             "section": "Favored Class Bonuses",
             "excerpt": "* +1 ignored damage reduction on expose vulnerability (for each time a mastermind takes this favored class ben"
-          }
-        ]
-      },
-      {
-        "slug": "metamagic-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 28,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "For the most part, any metamagic feat (except for Heighten Spell) can be applied to a sphere effect, although "
-          },
-          {
-            "line": 32,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "**Note:** Most of the metamagic feats on this page have been updated for compatibility with Spheres of Power, "
           }
         ]
       },
@@ -337716,18 +337514,6 @@
         ]
       },
       {
-        "slug": "squadron-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 186,
-            "kind": "rules",
-            "section": "Squad Triangulation (Squadron)",
-            "excerpt": "**Author's Note:** The ability to ignore line of sight and targeting restrictions only extends to other squadr"
-          }
-        ]
-      },
-      {
         "slug": "striker",
         "category": "class",
         "paragraphs": [
@@ -337892,18 +337678,6 @@
             "kind": "rules",
             "section": "Class Equipment",
             "excerpt": "The following magical items are especially appropriate for thaumaturges. The savant archetype is functionally "
-          }
-        ]
-      },
-      {
-        "slug": "theurge-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 5,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Theurge feats are a new category of feat designed for characters who utilize multiple casting traditions. Most"
           }
         ]
       },
@@ -338750,18 +338524,6 @@
             "kind": "archetype-summary",
             "section": "Archetypes > -]",
             "excerpt": "The Wild Mage realizes that raw magic is difficult to control without risk - so they throw caution to the wind"
-          }
-        ]
-      },
-      {
-        "slug": "old-theurge-feats",
-        "category": "feats",
-        "paragraphs": [
-          {
-            "line": 2,
-            "kind": "rules",
-            "section": "",
-            "excerpt": "Theurge feats are a new category of feat designed for characters who utilize multiple casting traditions. Most"
           }
         ]
       },

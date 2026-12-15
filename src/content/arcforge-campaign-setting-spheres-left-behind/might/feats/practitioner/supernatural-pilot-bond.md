@@ -11,4 +11,4 @@ summary: Grant any mech or vehicle you pilot the share spells ability of a
 
 Your magic power flows through your vessel
 
-**Benefit:** Any mech or vehicle your are piloting gains the share spells ability of a familiar as well as the share powers ability of a psicrystalᵁᴾ.
+**Benefit:** Any mech or vehicle you are piloting gains the share spells ability of a familiar as well as the share powers ability of a psicrystal<sup>UP</sup>.

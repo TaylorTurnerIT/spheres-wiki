@@ -17,3 +17,5 @@ At 5 ranks in Sleight of Hand, you may expend your martial focus as a free actio
 | Fatigued | As fatigued, but -4 penalty to Strength and Dexterity. |
 | Shaken | Frightened |
 | Sickened | Staggered |
+
+**Associated Feat:** Dirty Trick Master.

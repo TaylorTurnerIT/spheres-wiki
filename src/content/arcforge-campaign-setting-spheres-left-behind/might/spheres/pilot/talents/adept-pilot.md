@@ -7,7 +7,7 @@ tags: []
 
 When piloting a vehicle, you may benefit from any movement-related sphere abilities you possess, substituting your package's associated skill for any skill checks called for by those abilities. The piloted vehicle must still possess movements modes appropriate to the packages you possess.
 
-**Special:** Animal companions, Conjuration sphere companions, drake companionsᴸᴿᵂ, eidolons (ACG), familiars, and other similar companion creatures cannot gain this sphere or talents from this sphere.
+**Special:** Animal companions, Conjuration sphere companions, drake companions<sup>LRW</sup>, eidolons (ACG), familiars, and other similar companion creatures cannot gain this sphere or talents from this sphere.
 
 #### The Disrupted Condition
 
