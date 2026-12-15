@@ -140,13 +140,25 @@ function cardBody(
   return note ? [note, body] : [body];
 }
 
-/** Write a feature's name and level into a class feature heading. */
+/** Write a feature's name, link target, and level into a class feature heading. */
 function setHeading(heading: HTMLElement, feature: SwapFeature): void {
   const title = heading.querySelector(":scope > span:not(.talent-source)");
-  const name = Array.from(title?.childNodes ?? []).find(
-    (node) => node.nodeType === Node.TEXT_NODE,
+  const nameLink = title?.querySelector<HTMLAnchorElement>(
+    ".class-feature-name-link",
   );
-  if (name) name.textContent = `${feature.name} `;
+  if (nameLink) {
+    if (feature.href) {
+      nameLink.textContent = feature.name;
+      nameLink.setAttribute("href", feature.href);
+    } else {
+      nameLink.replaceWith(document.createTextNode(feature.name));
+    }
+  } else {
+    const name = Array.from(title?.childNodes ?? []).find(
+      (node) => node.nodeType === Node.TEXT_NODE,
+    );
+    if (name) name.textContent = `${feature.name} `;
+  }
   const level = heading.querySelector(".class-feature-level");
   if (level) level.textContent = ` ${levelLabel(feature.level)}`;
 }

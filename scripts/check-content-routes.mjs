@@ -11,6 +11,11 @@ import {
   drawbackDetailPath,
   traditionDetailPath,
 } from "../src/lib/castingTraditions/routes.ts";
+import {
+  acfClassName,
+  archetypeFeatureDetailPath,
+  classFeatureDetailPath,
+} from "../src/lib/classAttachments.ts";
 import { assignSystemUniqueIds } from "../src/lib/entryIdentity.ts";
 import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
 import { getCanonicalFeatCategory } from "../src/lib/featCategories.ts";
@@ -23,7 +28,6 @@ import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.resolve(scriptDir, "../src/content");
 const distDir = path.resolve(scriptDir, "../dist");
-const NON_PUBLIC_TYPES = new Set(["class-feature", "archetype-feature"]);
 
 function readFrontmatter(filePath) {
   const source = fs.readFileSync(filePath, "utf8");
@@ -117,6 +121,10 @@ function routeClass(entry) {
   return `/${entry.system}/classes/${entry.id}/`;
 }
 
+function routeClassFeature(entry) {
+  return entry.className ? classFeatureDetailPath(entry) : null;
+}
+
 function routeClassTrait(entry) {
   return entry.className
     ? `/${entry.system}/classes/${entry.className}/traits/${entry.id}/`
@@ -129,6 +137,14 @@ function routeArchetype(entry) {
     : null;
 }
 
+function routeArchetypeFeature(entry, _tagMap, archetypeClassMap) {
+  if (!entry.archetypeId) return null;
+  const ownerClass = entry.isAlternateClassFeature
+    ? acfClassName(entry.archetypeId)
+    : archetypeClassMap.get(`${entry.system}:${entry.archetypeId}`);
+  return ownerClass ? archetypeFeatureDetailPath(entry, ownerClass) : null;
+}
+
 function routeTag(entry) {
   return `/tags/${entry.id}/`;
 }
@@ -138,9 +154,9 @@ function routePowerOnly(builder) {
 }
 
 function systemRoute(builder) {
-  return (entry, tagMap) => {
+  return (entry, tagMap, archetypeClassMap) => {
     if (!SYSTEMS[entry.system]) return null;
-    return builder(entry, tagMap);
+    return builder(entry, tagMap, archetypeClassMap);
   };
 }
 
@@ -152,15 +168,19 @@ const ROUTE_BUILDERS = new Map([
   ["feat", systemRoute(routeFeat)],
   ["magic-item", systemRoute(getMagicItemUrl)],
   ["class", systemRoute(routeClass)],
+  ["class-feature", systemRoute(routeClassFeature)],
   ["class-trait", systemRoute(routeClassTrait)],
   ["archetype", systemRoute(routeArchetype)],
+  ["archetype-feature", systemRoute(routeArchetypeFeature)],
   ["drawback", routePowerOnly(drawbackDetailPath)],
   ["boon", routePowerOnly(boonDetailPath)],
   ["tradition", routePowerOnly(traditionDetailPath)],
 ]);
 
-function routeFor(entry, tagMap) {
-  return ROUTE_BUILDERS.get(entry.type)?.(entry, tagMap) ?? null;
+function routeFor(entry, tagMap, archetypeClassMap) {
+  return (
+    ROUTE_BUILDERS.get(entry.type)?.(entry, tagMap, archetypeClassMap) ?? null
+  );
 }
 
 function isHiddenSystemEntry(entry) {
@@ -169,7 +189,7 @@ function isHiddenSystemEntry(entry) {
 }
 
 function isEmbeddedEntry(entry) {
-  return NON_PUBLIC_TYPES.has(entry.type) || isHiddenSystemEntry(entry);
+  return isHiddenSystemEntry(entry);
 }
 
 function outputPath(route) {
@@ -278,10 +298,17 @@ if (!fs.existsSync(distDir)) {
 }
 
 const { records, tagMap } = collectEntries();
+const assigned = assignSystemUniqueIds(records);
+const archetypeClassMap = new Map();
+for (const { entry } of assigned) {
+  if (!entry.modifies && entry.type === "archetype" && entry.className) {
+    archetypeClassMap.set(`${entry.system}:${entry.id}`, entry.className);
+  }
+}
 const missing = [];
-for (const { entry } of assignSystemUniqueIds(records)) {
+for (const { entry } of assigned) {
   if (entry.modifies || isEmbeddedEntry(entry)) continue;
-  const route = routeFor(entry, tagMap);
+  const route = routeFor(entry, tagMap, archetypeClassMap);
   if (!route) {
     missing.push(
       `${entry.type}:${entry.system ?? "_"}:${entry.id} has no public route`,

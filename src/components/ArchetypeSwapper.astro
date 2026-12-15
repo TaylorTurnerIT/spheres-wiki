@@ -18,9 +18,16 @@ interface Props {
   /** Archetype features rendered as hidden <template> elements for the swap engine */
   archetypeFeatures: ArchetypeFeatureEntry[];
   archetypeFeatureCollEntries: Map<string, any>;
+  /** Standalone detail URLs keyed by archetype feature ID */
+  archetypeFeatureHrefs?: Map<string, string>;
 }
 
-const { options, archetypeFeatures, archetypeFeatureCollEntries } = Astro.props;
+const {
+  options,
+  archetypeFeatures,
+  archetypeFeatureCollEntries,
+  archetypeFeatureHrefs,
+} = Astro.props;
 
 async function renderFeatureContent(collEntry: any) {
   return collEntry ? (await render(collEntry)).Content : null;
@@ -48,6 +55,7 @@ function serializeFeature(feature: ArchetypeFeatureEntry) {
   return {
     id: feature.id,
     name: feature.name,
+    href: archetypeFeatureHrefs?.get(feature.id),
     archetypeId,
     level: JSON.stringify(feature.level),
     replaces: toJson(feature.replaces, []),
@@ -85,6 +93,7 @@ const renderedFeatures = await Promise.all(
     class="archetype-feature-template"
     data-feature-id={feature.id}
     data-name={feature.name}
+    data-href={feature.href}
     data-archetype-id={feature.archetypeId}
     data-level={feature.level}
     data-replaces={feature.replaces}
@@ -235,6 +244,7 @@ function readTemplateFeature(t: HTMLTemplateElement): RenderedSwapFeature {
   return {
     featureId: t.dataset.featureId!,
     name: t.dataset.name!,
+    ...(t.dataset.href ? { href: t.dataset.href } : {}),
     archetypeId: t.dataset.archetypeId!,
     level: JSON.parse(t.dataset.level!),
     replaces: JSON.parse(t.dataset.replaces!),

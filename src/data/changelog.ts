@@ -4,7 +4,7 @@
  * additions or rules corrections. `LATEST_ANNOUNCEMENT` derives from the top entry
  * so the announcement banner and `/recent-changes/` stay synchronized.
  */
-export interface ChangelogLink {
+interface ChangelogLink {
   label: string;
   href: string;
 }
@@ -18,6 +18,40 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
+  {
+    date: "2026-12-15",
+    title: "Standalone Shareable Pages for Casting Traditions & Class Features",
+    bannerText:
+      "Every Casting Tradition drawback, boon, tradition, class feature, and archetype feature now has its own shareable detail page",
+    summary:
+      "Added 5,609 standalone detail pages so individual abilities can be shared directly without linking to whole category or class pages: 602 Casting Traditions entries (414 drawbacks, 149 traditions, 39 boons — indexed in search) plus 5,007 class features, archetype features, and alternate class features (linked from class and archetype pages and excluded from search clutter).",
+    links: [
+      {
+        label: "Draining Casting",
+        href: "/power/casting-traditions/drawbacks/draining-casting/",
+      },
+      {
+        label: "Easy Focus",
+        href: "/power/casting-traditions/boons/easy-focus/",
+      },
+      {
+        label: "Traditional Magic",
+        href: "/power/casting-traditions/traditions/traditional-magic/",
+      },
+      {
+        label: "Bestial Trait (Shifter)",
+        href: "/power/classes/shifter/features/shifter-bestial-trait/",
+      },
+      {
+        label: "Combat Training (Martial Elementalist)",
+        href: "/power/classes/elementalist/martial-elementalist/martial-elementalist-combat-training/",
+      },
+      {
+        label: "Skilled Tinkerer (Blacksmith ACF)",
+        href: "/might/classes/blacksmith/alternate-class-features/skilled-tinkerer/",
+      },
+    ],
+  },
   {
     date: "2026-12-14",
     title: "Wikidot Parity Burndown: Missing Entries & Rules Fixes",

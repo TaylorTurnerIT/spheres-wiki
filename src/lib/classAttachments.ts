@@ -11,6 +11,8 @@ import type {
 } from "@/lib/types";
 
 const ACF_ARCHETYPE_SUFFIX = "-alternate-class-features";
+/** Route segment used for Alternate Class Features under `/{system}/classes/{class}/`. */
+export const ACF_ROUTE_SEGMENT = "alternate-class-features";
 const ABILITY_TYPE_SUFFIX_RE = /-(?:ex|su|sp)$/;
 /** Base class features renamed between editions of the same Spheres class. */
 const CROSS_EDITION_FEATURE_ALIASES: Record<string, readonly string[]> = {
@@ -49,6 +51,13 @@ interface ResolvedClassAttachments {
   archetypeFeatures: ArchetypeFeatureEntry[];
 }
 
+/** Build the canonical detail route path for a class feature using its owning class. */
+export function classFeatureDetailPath(
+  feature: Pick<ClassFeatureEntry, "system" | "className" | "id">,
+): string {
+  return `/${feature.system}/classes/${feature.className}/features/${feature.id}/`;
+}
+
 /** Build the canonical detail route path for a class trait using its owning class. */
 export function classTraitDetailPath(
   trait: Pick<ClassTraitEntry, "system" | "className" | "id">,
@@ -61,6 +70,30 @@ export function archetypeDetailPath(
   archetype: Pick<ArchetypeEntry, "system" | "className" | "id">,
 ): string {
   return `/${archetype.system}/classes/${archetype.className}/${archetype.id}/`;
+}
+
+/** Extract the owning class ID from an ACF virtual `archetypeId` (`{class}-alternate-class-features`). */
+export function acfClassName(archetypeId: string): string | undefined {
+  if (!archetypeId.endsWith(ACF_ARCHETYPE_SUFFIX)) return undefined;
+  const className = archetypeId.slice(0, -ACF_ARCHETYPE_SUFFIX.length);
+  return className || undefined;
+}
+
+/**
+ * Build the canonical detail route path for an archetype feature or Alternate
+ * Class Feature under its owning class.
+ */
+export function archetypeFeatureDetailPath(
+  feature: Pick<
+    ArchetypeFeatureEntry,
+    "system" | "archetypeId" | "id" | "isAlternateClassFeature"
+  >,
+  className: string,
+): string {
+  const segment = feature.isAlternateClassFeature
+    ? ACF_ROUTE_SEGMENT
+    : feature.archetypeId;
+  return `/${feature.system}/classes/${className}/${segment}/${feature.id}/`;
 }
 
 function canonicalIdOf(entry: { id: string; canonicalId?: string }): string {

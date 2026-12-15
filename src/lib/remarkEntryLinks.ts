@@ -13,7 +13,7 @@ interface Options {
 }
 
 const ENTRY_TYPES =
-  "talent|feat|sphere|class|ability|article|archetype|class-trait|tag|magic-item|drawback|boon|tradition";
+  "talent|feat|sphere|class|class-feature|ability|article|archetype|archetype-feature|class-trait|tag|magic-item|drawback|boon|tradition";
 
 function prefixInternalPath(value: string, base: string): string {
   if (!value.startsWith("/") || value.startsWith(base)) return value;

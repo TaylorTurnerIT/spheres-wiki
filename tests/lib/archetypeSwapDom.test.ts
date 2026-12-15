@@ -620,4 +620,62 @@ describe("plain table cells", () => {
     expect(special()[0]).toBe("Bonus Feats");
     expect(special()[3]).toBe("Deckmaster, trick");
   });
+
+  it("updates linked class feature headings on swap and restores the original base link", () => {
+    document.body.innerHTML = `
+      <main>
+        <div class="class-feature" id="bond-su" data-name="Bond (Su)" data-level="1">
+          <h2 class="class-feature-heading">
+            <span><a class="class-feature-name-link" href="/power/classes/shifter/features/bond-su/">Bond (Su)</a> <span class="class-feature-sep">|</span><span class="class-feature-level"> 1st</span></span>
+            <span class="talent-source">Core</span>
+          </h2>
+          <div class="entry-description"><p>Base Bond rules.</p></div>
+        </div>
+      </main>
+    `;
+    const restore = snapshotClassPage(document);
+
+    applyArchetypeSwap(
+      document,
+      [
+        feature("shadow-bond", "Shadow Bond", {
+          archetypeId: "shadow-arc",
+          level: 1,
+          replaces: ["bond-su"],
+          href: "/power/classes/shifter/shadow-arc/shadow-bond/",
+        }),
+        feature("extra-gift", "Extra Gift", {
+          archetypeId: "shadow-arc",
+          level: 2,
+          replaces: ["bond-su"],
+        }),
+      ],
+      () => "Shadow Arc",
+    );
+
+    const swappedLink = document.querySelector<HTMLAnchorElement>(
+      "#shadow-bond .class-feature-name-link",
+    );
+    expect(swappedLink?.textContent).toBe("Shadow Bond");
+    expect(swappedLink?.getAttribute("href")).toBe(
+      "/power/classes/shifter/shadow-arc/shadow-bond/",
+    );
+
+    // Features without an href replace the anchor cleanly with plain text
+    expect(
+      document.querySelector("#extra-gift .class-feature-name-link"),
+    ).toBeNull();
+    expect(
+      texts("#extra-gift .class-feature-heading > span:first-child"),
+    ).toEqual(["Extra Gift | 2nd"]);
+
+    restore();
+    const restoredLink = document.querySelector<HTMLAnchorElement>(
+      "#bond-su .class-feature-name-link",
+    );
+    expect(restoredLink?.textContent).toBe("Bond (Su)");
+    expect(restoredLink?.getAttribute("href")).toBe(
+      "/power/classes/shifter/features/bond-su/",
+    );
+  });
 });

@@ -250,6 +250,49 @@ export async function renderMarkdownWithHeadings(
 }
 
 /**
+ * Render a detail-page collection entry while stripping any legacy inline
+ * `*Source: ...*` lines (SPEC V42). Uses Astro's compiled `render()` when the
+ * body is unchanged, and falls back to `renderMarkdownWithHeadings()` only when
+ * source stripping altered the body.
+ */
+export async function renderEntryDetailBody(
+  collEntry: { body?: string } | null | undefined,
+  renderEntry: (
+    entry: any,
+  ) => Promise<{ Content: any; headings: RenderedHeading[] }>,
+  options?: { edition?: PowerEdition; system?: string },
+): Promise<{
+  Content: any;
+  bodyHtml?: string;
+  headings: RenderedHeading[];
+  cleanBody?: string;
+}> {
+  if (!collEntry) {
+    return { Content: null, headings: [] };
+  }
+  const rawBody = collEntry.body ?? "";
+  const cleanBody = stripBodySource(rawBody);
+  if (cleanBody === rawBody.trimEnd()) {
+    const rendered = await renderEntry(collEntry);
+    return {
+      Content: rendered.Content,
+      headings: rendered.headings,
+      cleanBody,
+    };
+  }
+  if (!cleanBody) {
+    return { Content: null, headings: [], cleanBody: "" };
+  }
+  const formatted = await renderMarkdownWithHeadings(cleanBody, options);
+  return {
+    Content: null,
+    bodyHtml: formatted.html,
+    headings: formatted.headings,
+    cleanBody,
+  };
+}
+
+/**
  * Renders a plain-text prerequisite string through the entry-links pipeline
  * and strips the outer `<p>` and synthetic `<strong>Prerequisites:</strong>`
  * prefix so `EntryDetailPage` can inline linked sphere/class/talent refs.
