@@ -17,18 +17,14 @@ const hasSummary = facts.length > 0 || entryLists.length > 0;
 
 {hasSummary && (
   <dl class="detail-summary">
-    {facts.length > 0 && (
-      <div class="detail-summary-facts">
-        {facts.map((fact) => (
-          <div class="detail-summary-fact">
-            <dt>{fact.label}</dt>
-            <dd>
-              {fact.href ? <a href={fact.href}>{fact.text}</a> : fact.text}
-            </dd>
-          </div>
-        ))}
+    {facts.map((fact) => (
+      <div class="detail-summary-fact">
+        <dt>{fact.label}</dt>
+        <dd>
+          {fact.href ? <a href={fact.href}>{fact.text}</a> : fact.text}
+        </dd>
       </div>
-    )}
+    ))}
     {entryLists.map((list) => (
       <div class="detail-summary-list">
         <dt>{list.label}</dt>
@@ -54,13 +50,8 @@ const hasSummary = facts.length > 0 || entryLists.length > 0;
     border-radius: var(--radius);
     font-size: var(--fs-sm);
     display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-  .detail-summary-facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.5rem;
+    flex-flow: row wrap;
+    gap: 0.45rem 1.5rem;
   }
   .detail-summary-fact {
     display: inline-flex;
@@ -68,6 +59,7 @@ const hasSummary = facts.length > 0 || entryLists.length > 0;
     gap: 0.35rem;
   }
   .detail-summary-list {
+    flex: 1 0 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;

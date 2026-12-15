@@ -510,11 +510,11 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(callout).not.toContain('style="display: flex;');
     expect(callout).toContain(".source-callout-wrapper {");
 
+    const summaryCard = readSrc("src/components/DetailSummaryCard.astro");
     expect(entryDetail).toContain("content-columns--single");
     expect(entryDetail).toContain("<DetailSummaryCard");
-    expect(readSrc("src/components/DetailSummaryCard.astro")).toContain(
-      "detail-summary",
-    );
+    expect(summaryCard).toContain("detail-summary");
+    expect(summaryCard).not.toContain("detail-summary-facts");
     expect(entryDetail).not.toContain("detail-rail-links");
     expect(entryDetail).not.toContain('slot name="rail-top"');
     expect(entryDetail).toContain("detail-toc");
