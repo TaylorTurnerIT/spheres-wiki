@@ -9,15 +9,15 @@ import { STAGED_SYSTEMS } from "../../src/lib/inferFromPath.ts";
 import { editionKey, findEditionGaps } from "./inventory-editions.mjs";
 import {
   ALTERNATE_VERSION_TABS,
-  alternateVersionText,
+  alternateVersionBlocks,
   CHUNK_WORDS,
   findSourceBlocks,
   itemNameKeys,
   losesRulesText,
   normalizeText,
   PRESENT_COVERAGE,
+  paragraphTextCoverage,
   parseSourcePage,
-  textCoverage,
   toEvidenceDocument,
   weighEvidence,
 } from "./inventory-evidence.mjs";
@@ -141,13 +141,27 @@ function bookTitles(slugs, repoRoot) {
   return { byTitle, bySlug };
 }
 
+/** Superseded Arcforge printings consolidated into Arcforge Players Compendium. */
+const SUPERSEDED_EDITION_PAIRS = new Map([
+  [
+    "arcforge-campaign-setting-spheres-left-behind",
+    "arcforge-players-compendium",
+  ],
+  [
+    "arcforge-campaign-setting-spheres-of-influence",
+    "arcforge-players-compendium",
+  ],
+]);
+
 /** Names on one page that only another book edition of the page holds. */
 export function pageEditionGaps(page, context) {
   return findEditionGaps(
     context.readSource(page.file),
     context.books.byTitle,
     context.namesByBook,
-  ).map((gap) => ({ ...gap, book_title: context.books.bySlug.get(gap.book) }));
+  )
+    .filter((gap) => SUPERSEDED_EDITION_PAIRS.get(gap.book) !== gap.other_book)
+    .map((gap) => ({ ...gap, book_title: context.books.bySlug.get(gap.book) }));
 }
 
 /** Read archive pages and repo files once, for one reconciliation run. */
@@ -165,6 +179,7 @@ export function createEvidenceContext(index, { repoRoot, archiveDir }) {
   const namesByBook = bookNames(index.byRelRepo.values());
   return {
     index,
+    repoRoot,
     archiveDir,
     maps: indexContextRecords(index.byRelRepo.values()),
     readDocument,
@@ -607,10 +622,13 @@ export function checkNameMatches(page, context) {
 
 /** Alternate book versions on a page whose text is not in the page's files. */
 export function missingAlternateVersions(page, repoPaths, context) {
-  const versions = alternateVersionText(context.readSource(page.file));
+  const versions = alternateVersionBlocks(context.readSource(page.file));
   if (versions.length === 0) return [];
   const docs = pageDocuments(page, repoPaths, context);
   return versions
-    .map(({ tab, words }) => ({ tab, coverage: textCoverage(words, docs) }))
+    .map(({ tab, lines }) => ({
+      tab,
+      coverage: paragraphTextCoverage(lines, docs),
+    }))
     .filter((version) => version.coverage < PRESENT_COVERAGE);
 }

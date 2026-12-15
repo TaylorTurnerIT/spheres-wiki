@@ -21,8 +21,9 @@ The dissident's struggle can only be shifted once per minute (unless otherwise s
 
 **Table: Dissident Struggle Shifts (once/minute)**
 
-| Struggle invoked as motivation (once/2 hours) | 2 steps towards invoker’s choice |
+| Trigger | Struggle Impact |
 | --- | --- |
+| Struggle invoked as motivation (once/2 hours) | 2 steps towards invoker’s choice |
 | Dissident faces significant individual/challenge/event | 2 steps towards GM’s choice |
 | Unique Conflict of Strife | 1 step towards triggered side |
 | Dissident spends skill leverage during shift (requires Commit to Change, level 10) | +1 step |

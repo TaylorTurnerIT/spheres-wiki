@@ -1,7 +1,7 @@
 ---
 id: "ascendant-vanguard-ascension-unto-imperative"
 name: "Ascension Unto Imperative"
-featureId: "ascendant-vanguard-ascension-boon"
+featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
 ---
 

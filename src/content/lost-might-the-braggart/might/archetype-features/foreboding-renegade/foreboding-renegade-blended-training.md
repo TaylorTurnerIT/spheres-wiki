@@ -1,0 +1,11 @@
+---
+id: foreboding-renegade-blended-training
+name: Blended Training
+archetypeId: foreboding-renegade
+level: 1
+replaces:
+  - braggart-combat-training
+tags: []
+---
+
+The foreboding renegade gains a combat or magic talent every time they gain a class level. They use their casting ability modifier as their practitioner modifier. This replaces combat training.

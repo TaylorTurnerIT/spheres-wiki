@@ -22,14 +22,17 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-12-14",
     title: "Wikidot Parity Burndown: Missing Entries & Rules Fixes",
     bannerText:
-      "Restored missing Oneiric Assault and Independent Invention entries, Guile class tables, and rules text across Power, Might, and Guile",
+      "Achieved 100% Wikidot Spheres coverage: restored 6 carrier archetypes, 3 Braggart archetypes, 10 feats, 5 class magic items, and Purring rules",
     summary:
-      "Closed all remaining non-self-conflict Wikidot archive validation gaps by adding the missing Oneiric Assault general feat, splitting Technician's Independent Invention feature, restoring missing Guile Skill Leverage tables on Courser, Envoy, and Professional, and correcting rules text and headings across Power, Might, and Guile.",
+      "Reached 100% coverage across all 1,234 in-scope Wikidot archive pages (0 missing, 0 partial) by adding Oneiric Assault, Cecaelia, Wraith Appendix, the 6 Kineticist/Akashic carrier archetypes, 8 Braggart combat feats and 3 Braggart archetypes (Cheer Sergeant, Foreboding Renegade, Unyielding Contender), 2 Barista feats, 5 Savant/Warden magic items, full Purring Feats rules, Guile Skill Leverage tables, Associated Feats, Author's Notes, and feat-category tag rules.",
     links: [
       {
         label: "Oneiric Assault",
         href: "/power/feats/general/oneiric-assault/",
       },
+      { label: "Cecaelia", href: "/power/articles/cecaelia/" },
+      { label: "Scion Archetype", href: "/power/classes/kineticist/scion/" },
+      { label: "Sipahi Archetype", href: "/might/classes/guru/sipahi/" },
       { label: "Technician Class", href: "/might/classes/technician/" },
       { label: "Courser Class", href: "/guile/classes/courser/" },
       {

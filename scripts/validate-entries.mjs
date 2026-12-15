@@ -20,6 +20,11 @@ import {
   RECALL_THRESHOLD,
   validateInventoryItem,
 } from "./lib/entry-validation.mjs";
+import {
+  applyApprovedDrifts,
+  formatApprovedDriftSection,
+  summarizeApprovedDrifts,
+} from "./lib/entry-validation-approvals.mjs";
 import { parseSourcePage } from "./lib/inventory-evidence.mjs";
 import { extractTabSlices } from "./lib/inventory-siblings.mjs";
 
@@ -332,13 +337,24 @@ function validateSiblingEntries({
   return rows;
 }
 
-/** Run single-core validation over all matching inventory items. */
+/**
+ * Run single-core validation over all matching inventory items.
+ * @param {{
+ *   inventoryPath?: string,
+ *   archiveDir: string,
+ *   repoRoot?: string,
+ *   pageFilter?: string | null,
+ *   systemFilter?: string | null,
+ *   approvedDriftsPath?: string | null,
+ * }} options
+ */
 export function runValidation({
   inventoryPath = INVENTORY_PATH,
   archiveDir,
   repoRoot = REPO_ROOT,
   pageFilter = null,
   systemFilter = null,
+  approvedDriftsPath = undefined,
 }) {
   const startedAt = Date.now();
   const inventory = JSON.parse(fs.readFileSync(inventoryPath, "utf8"));
@@ -396,12 +412,20 @@ export function runValidation({
 
   results.sort(compareRecords);
   annotateSourceWikiConflicts(results, sharedFiles);
+  const resolvedApprovalsPath =
+    approvedDriftsPath === undefined
+      ? path.join(repoRoot, "src/config/approved-entry-drifts.json")
+      : approvedDriftsPath;
+  const approvals = applyApprovedDrifts(results, resolvedApprovalsPath, {
+    checkStale: !pageFilter && !systemFilter,
+  });
   const coverage = countUnreferencedLiveFiles(referencedPaths, repoRoot);
   return {
     results,
     pagesChecked: pages.length,
     elapsedMs: Date.now() - startedAt,
     coverage,
+    approvals,
   };
 }
 
@@ -547,8 +571,21 @@ function formatMismatchPageTable(title, results, pageCounts, onlyConflicts) {
   return lines.join("\n");
 }
 
-/** Render the Markdown summary report from validation results. */
-export function renderValidationReport({ results, pagesChecked, coverage }) {
+/**
+ * Render the Markdown summary report from validation results.
+ * @param {{
+ *   results: any[],
+ *   pagesChecked: number,
+ *   coverage: any,
+ *   approvals?: { approvedCount: number, staleApprovals: Array<{ page: string, id: string, status: string }> },
+ * }} data
+ */
+export function renderValidationReport({
+  results,
+  pagesChecked,
+  coverage,
+  approvals = undefined,
+}) {
   const {
     totals,
     byMode,
@@ -559,12 +596,24 @@ export function renderValidationReport({ results, pagesChecked, coverage }) {
     conflicts,
     causes,
   } = summarizeResults(results);
+  const { approvedCount, byCategory: approvedByCategory } =
+    summarizeApprovedDrifts(results);
+  const staleApprovals = approvals?.staleApprovals ?? [];
   const total = results.length;
   const validated = totals.exact + totals.equivalent + totals["minor-drift"];
   const repoDriftMismatches = totals.mismatch - conflicts.mismatch;
   const repoDriftMinor = totals["minor-drift"] - conflicts.minorDrift;
+  const unreviewedMinor = repoDriftMinor - approvedCount;
   const pct = (n) =>
     total > 0 ? `${((n / total) * 100).toFixed(1)}%` : "0.0%";
+  const staleNote =
+    staleApprovals.length > 0
+      ? ` (**${staleApprovals.length}** stale approval(s) detected)`
+      : "";
+  const approvedSection = formatApprovedDriftSection(
+    approvedByCategory,
+    staleApprovals,
+  );
 
   return [
     "# Per-Entry Wikidot Archive Validation Report",
@@ -585,7 +634,8 @@ export function renderValidationReport({ results, pagesChecked, coverage }) {
     "",
     `- **Validated without rule-altering defects (\`exact\` + \`equivalent\` + \`minor-drift\`):** **${validated}** of **${total}** (${pct(validated)}).`,
     `- **Original Wikidot self-conflicts (\`exactOnPage\` set):** **${conflicts.mismatch}** \`mismatch\` and **${conflicts.minorDrift}** \`minor-drift\` entries already match another Wikidot archive page \`exact\`/\`equivalent\`. Those entries reflect conflicting text between two pages on the original Wikidot site.`,
-    `- **True repo/converter drift (excluding original-wiki self-conflicts):** **${repoDriftMismatches}** \`mismatch\` (${pct(repoDriftMismatches)}) and **${repoDriftMinor}** \`minor-drift\` (${pct(repoDriftMinor)}).`,
+    `- **Approved minor-drift (reviewed & hash-pinned in \`src/config/approved-entry-drifts.json\`):** **${approvedCount}** (${pct(approvedCount)})${staleNote}.`,
+    `- **Unreviewed repo/converter drift (excluding original-wiki self-conflicts & approved drifts):** **${repoDriftMismatches}** \`mismatch\` (${pct(repoDriftMismatches)}) and **${unreviewedMinor}** \`minor-drift\` (${pct(unreviewedMinor)}).`,
     `- **Coverage boundary:** \`docs/wikidot-inventory.json\` maps **${coverage.wikidotTotal - coverage.wikidotUnreferenced}** of **${coverage.wikidotTotal}** Wikidot-sourced live Markdown files (**${coverage.liveTotal}** total live files in \`src/content/\`, including **${coverage.nonWikidotTotal}** non-Wikidot files: \`*/tags/*.md\`, \`*/pf1e/classes/*.md\`, and the 4 site editorial articles). The remaining **${coverage.wikidotUnreferenced}** unreferenced Wikidot-sourced live files remain outside this per-item proof file.`,
     "",
     "## Mismatch Breakdown by Cause",
@@ -600,6 +650,7 @@ export function renderValidationReport({ results, pagesChecked, coverage }) {
     `| Changed or dropped negation / polarity words | ${causes.changedNegations} |`,
     `| Raw Wikidot markup or \`*Source:*\` leaks in body | ${causes.rawMarkupLeaks} |`,
     "",
+    ...(approvedSection ? [approvedSection] : []),
     formatBucketTable("Breakdown by Comparison Mode", byMode),
     formatBucketTable("Breakdown by System", bySystem),
     formatBucketTable("Breakdown by Category", byCategory),
@@ -652,6 +703,9 @@ function main() {
   );
   console.log(
     `Mismatch causes: lowRecall=${causes.lowRecall} lowPrecision=${causes.lowPrecision} changedNumbers=${causes.changedNumbers} changedNegations=${causes.changedNegations} leaks=${causes.rawMarkupLeaks}`,
+  );
+  console.log(
+    `Approved minor-drift: ${run.approvals.approvedCount} (stale=${run.approvals.staleApprovals.length})`,
   );
 
   if (!values.write || values["dry-run"]) return;

@@ -1,7 +1,7 @@
 ---
 id: "ascendant-vanguard-ascension-unto-aggregate"
 name: "Ascension Unto Aggregate"
-featureId: "ascendant-vanguard-ascension-boon"
+featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
 ---
 

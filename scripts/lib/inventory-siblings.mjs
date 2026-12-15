@@ -9,7 +9,7 @@ import {
 } from "./inventory-evidence.mjs";
 import { slugifyArchiveId } from "./wikidot-archive.mjs";
 
-const TAB_OPEN_RE = /^\s*\[\[tab\s+([^\]]+)\]\]\s*$/i;
+const TAB_OPEN_RE = /^\s*\[\[tab\s+([^\]]+)\]\](.*)$/i;
 const TAB_CLOSE_RE = /^\s*\[\[\/tab\]\]\s*$/i;
 const INCLUDE_ONLY_RE = /^\s*\[\[include\b[^\]]*\]\]\s*$/i;
 const GLEAM_BOOK = "arcforge-campaign-setting-gleam-of-eternity";
@@ -64,7 +64,8 @@ export function extractTabSlices(sourceRaw) {
     const openMatch = line.match(TAB_OPEN_RE);
     if (openMatch) {
       currentTab = openMatch[1].trim();
-      buf = [];
+      const tail = openMatch[2].trim();
+      buf = tail ? [tail] : [];
       continue;
     }
     if (!TAB_CLOSE_RE.test(line)) {

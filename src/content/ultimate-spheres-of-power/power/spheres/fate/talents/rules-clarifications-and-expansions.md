@@ -5,6 +5,8 @@ tier: base
 tags: []
 ---
 
+### Descriptors
+
 Unlike spells, talents in various Spheres of Power releases mostly lack descriptor tags. While in most cases the appropriate tag can be inferred for a given talent or entire sphere, for several options it is helpful to explicitly specify which talents bear the curse descriptor.
 
 **Death**
@@ -21,6 +23,8 @@ Unlike spells, talents in various Spheres of Power releases mostly lack descript
 - Pain (word)
 - Serendipity (consecration), when used with Greater Serendipity
 - Truth (word)
+
+### Alignment and Spheres of Power
 
 Unlike the core magic system, Spheres of Power mostly avoids associating alignment with magic—Fate, the sphere that actually has alignment as a core theme, being the notable exception. The reanimate ability of the Death sphere is not given the evil descriptor like animate undead, nor is applying the hallow word to protect against evil creatures good like protection from evil even though you must be good to do so. This is intentional. Spheres of Power was designed to be setting-agnostic, allowing GMs to have the magic in their game fit the feel of their world. Undead are not evil in all possible settings and in some warding against evil is more prudent than good. It is simple enough for a GM to add alignment descriptors to Spheres of Power, or to allow special abilities like the touch of evil granted power from the evil domain to function with sphere abilities as if they had alignment descriptors. They are most easily applied to alignment- dependent talents in Fate, the reanimate ability of the Death sphere (which would be evil in most settings), and the Summoning advanced talent of the Conjuration sphere (which would have the alignment descriptors, and possibly the elemental descriptors, of whatever is called).
 

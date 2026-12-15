@@ -13,5 +13,3 @@ At 20th level, the dirt spattered angel has worked long and hard in service to h
 This replaces holy champion.
 
 **Special:** Paladins also have access to the Warrior of Blind Faith archetype.
-
----
