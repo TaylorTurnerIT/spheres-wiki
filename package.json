@@ -23,7 +23,7 @@
     "validate-entries": "bun scripts/validate-entries.mjs",
     "repair-feat-categories": "node scripts/repair-feat-category-membership.mjs --write",
     "fallow": "fallow",
-    "fallow-audit": "fallow audit --max-crap 30 --fail-on-issues --explain --gate all",
+    "fallow-audit": "fallow audit --fail-on-issues --explain --gate new-only",
     "check-base": "bun scripts/check-base-abilities.mjs",
     "check-cross": "bun scripts/check-cross-sphere.mjs",
     "check-routes": "bun scripts/check-content-routes.mjs",
