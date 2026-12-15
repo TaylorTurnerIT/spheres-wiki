@@ -1,16 +1,16 @@
 # Wikidot Archive Master Inventory
 
-This document compares all **2,160** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**19,059** Markdown files total: **17,970** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
+This document compares all **2,642** top-level `.txt` pages in the Spheres of Power Wikidot archive against `src/content/` at the last reconciliation (**19,104** Markdown files total: **18,015** live Spheres & PF1e entries + **1,089** staged non-Spheres sibling entries).
 
-The full machine-readable inventory with all 2,160 pages and 28,265 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
+The full machine-readable inventory with all 2,642 pages and 29,728 extracted items lives in [`docs/wikidot-inventory.json`](./wikidot-inventory.json).
 
 ## Executive Summary
 
 | Metric | Ported | Partial | Missing | Unverified | Meta / Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| **All archive pages** | 991 | 13 | 0 | - | 1,156 | **2,160** |
-| **Audited shard pages (1,056)** | 991 | 13 | 0 | - | 52 | **1,056** |
-| **Extracted Spheres items** | 27,717 | 23 | 0 | 1 | 524 | **28,265** |
+| **All archive pages** | 1,219 | 15 | 0 | - | 1,408 | **2,642** |
+| **Audited shard pages (1,293)** | 1,219 | 15 | 0 | - | 59 | **1,293** |
+| **Extracted Spheres items** | 29,178 | 25 | 0 | 1 | 524 | **29,728** |
 
 ### How an Item Gets Its Status
 
@@ -24,54 +24,54 @@ The full machine-readable inventory with all 2,160 pages and 28,265 extracted it
 
 | System | Ported | Partial | Missing | Meta | Out-of-Scope | Total Pages |
 |---|---:|---:|---:|---:|---:|---:|
-| Spheres of Power (`power`) | 558 | 6 | 0 | 2 | 0 | **566** |
-| Spheres of Might (`might`) | 137 | 1 | 0 | 1 | 1 | **140** |
-| Spheres of Guile (`guile`) | 73 | 2 | 0 | 0 | 1 | **76** |
-| Champions of the Spheres (`champions`) | 145 | 3 | 0 | 0 | 0 | **148** |
-| PF1e Carrier / Non-Sphere (`pf1e`) | 31 | 0 | 0 | 0 | 0 | **31** |
+| Spheres of Power (`power`) | 662 | 8 | 0 | 2 | 0 | **672** |
+| Spheres of Might (`might`) | 190 | 1 | 0 | 1 | 1 | **193** |
+| Spheres of Guile (`guile`) | 103 | 2 | 0 | 0 | 1 | **106** |
+| Champions of the Spheres (`champions`) | 185 | 3 | 0 | 0 | 0 | **188** |
+| PF1e Carrier / Non-Sphere (`pf1e`) | 32 | 0 | 0 | 0 | 0 | **32** |
 | Multi-System Spheres (`multi`) | 47 | 1 | 0 | 0 | 0 | **48** |
-| Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 31 | 0 | **31** |
-| Non-Spheres Sibling Systems (`out-of-scope`) | 0 | 0 | 0 | 0 | 1,120 | **1,120** |
+| Wiki Meta & Templates (`meta`) | 0 | 0 | 0 | 38 | 0 | **38** |
+| Non-Spheres Sibling Systems (`out-of-scope`) | 0 | 0 | 0 | 0 | 1,365 | **1,365** |
 
 ## Rollup by Content Category
 
 | Category | Ported | Partial | Missing | Meta | Out-of-Scope | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | `sphere` | 95 | 4 | 0 | 0 | 0 | **99** |
-| `class` | 49 | 5 | 0 | 0 | 1 | **55** |
+| `class` | 53 | 5 | 0 | 0 | 1 | **59** |
 | `class-subpage` | 2 | 0 | 0 | 0 | 1 | **3** |
-| `archetype` | 577 | 2 | 0 | 0 | 0 | **579** |
-| `prestige-class` | 23 | 0 | 0 | 0 | 1 | **24** |
-| `feats` | 57 | 1 | 0 | 0 | 0 | **58** |
-| `traditions` | 8 | 0 | 0 | 0 | 0 | **8** |
+| `archetype` | 747 | 2 | 0 | 0 | 0 | **749** |
+| `prestige-class` | 30 | 1 | 0 | 0 | 1 | **32** |
+| `feats` | 59 | 2 | 0 | 0 | 0 | **61** |
+| `traditions` | 9 | 0 | 0 | 0 | 0 | **9** |
 | `oaths` | 1 | 0 | 0 | 0 | 0 | **1** |
-| `rules` | 51 | 0 | 0 | 0 | 1 | **52** |
-| `guide` | 13 | 0 | 0 | 0 | 1 | **14** |
+| `rules` | 64 | 0 | 0 | 0 | 1 | **65** |
+| `guide` | 15 | 0 | 0 | 0 | 1 | **16** |
 | `templates` | 2 | 0 | 0 | 0 | 0 | **2** |
-| `items` | 38 | 0 | 0 | 0 | 0 | **38** |
-| `class-options` | 42 | 0 | 0 | 0 | 0 | **42** |
-| `races` | 5 | 0 | 0 | 0 | 0 | **5** |
+| `items` | 39 | 0 | 0 | 0 | 0 | **39** |
+| `class-options` | 53 | 0 | 0 | 0 | 0 | **53** |
+| `races` | 16 | 0 | 0 | 0 | 0 | **16** |
 | `fcb` | 2 | 0 | 0 | 0 | 0 | **2** |
-| `bestiary` | 3 | 1 | 0 | 0 | 0 | **4** |
+| `bestiary` | 9 | 1 | 0 | 0 | 0 | **10** |
 | `example-build` | 22 | 0 | 0 | 0 | 0 | **22** |
 | `other` | 1 | 0 | 0 | 0 | 0 | **1** |
-| `meta` | 0 | 0 | 0 | 34 | 0 | **34** |
-| `out-of-scope` | 0 | 0 | 0 | 0 | 1,117 | **1,117** |
+| `meta` | 0 | 0 | 0 | 41 | 0 | **41** |
+| `out-of-scope` | 0 | 0 | 0 | 0 | 1,362 | **1,362** |
 
 ## Live vs. Staged Content Inventory (`src/content/`)
 
 | System Bucket | Markdown Files | Live Search / Routes |
 |---|---:|---|
 | `built-in` | 48 | Live Spheres / carrier content |
-| `champions` | 1,916 | Live Spheres / carrier content |
+| `champions` | 1,923 | Live Spheres / carrier content |
 | `guile` | 2,082 | Live Spheres / carrier content |
-| `might` | 3,204 | Live Spheres / carrier content |
+| `might` | 3,209 | Live Spheres / carrier content |
 | `neutral` | 2 | Live Spheres / carrier content |
-| `pf1e` | 69 | Live Spheres / carrier content |
-| `power` | 10,649 | Live Spheres / carrier content |
-| **Live subtotal** | **17,970** | Indexed & routed |
+| `pf1e` | 73 | Live Spheres / carrier content |
+| `power` | 10,678 | Live Spheres / carrier content |
+| **Live subtotal** | **18,015** | Indexed & routed |
 | **Staged sibling systems (9 archives)** | **1,089** | Staged only — parked under `#170` (SPEC V92/V94) |
-| **Total `src/content/` Markdown files** | **19,059** | Verified by `scripts/validate.mjs` |
+| **Total `src/content/` Markdown files** | **19,104** | Verified by `scripts/validate.mjs` |
 
 ## Sample Character Builds (22 of 22 Ported)
 
@@ -108,9 +108,10 @@ Open means `missing` or `partial`. The favored class bonus column counts items w
 |---|---:|---:|---:|---:|---|
 | sphere | 13 | 0 | 13 | 4 | beastmastery (1), faction (1), technomancy (10), old-nature (1) |
 | class | 6 | 0 | 6 | 5 | fey-adept (1), kingking (1), reaper (1), symbiat (2), old-fey-adept (1) |
+| feats | 2 | 0 | 2 | 2 | channeling-feats (1), skybourne-feats (1) |
 | archetype | 2 | 0 | 2 | 2 | stellar-echo (1), old-spirit-blade (1) |
-| feats | 1 | 0 | 1 | 1 | channeling-feats (1) |
 | bestiary | 1 | 0 | 1 | 1 | old-sphere-bestiary (1) |
+| prestige-class | 1 | 0 | 1 | 1 | realmwalker (1) |
 
 ## Missing Source Paragraphs
 
@@ -118,18 +119,21 @@ These source paragraphs are candidate gaps: fewer than 30% of their four-word ru
 
 | Kind | Paragraphs |
 |---|---:|
-| rules | 22 |
+| rules | 40 |
 | favored-class | 2 |
-| archetype-summary | 257 |
+| archetype-summary | 261 |
 | role-flavor | 0 |
 | tradition | 31 |
 | level-header | 18 |
 
 | Page with missing rules paragraphs | Category | Paragraphs |
 |---|---|---:|
+| `purring-feats` | feats | 8 |
+| `braggart` | class | 6 |
 | `mountebank` | class | 2 |
 | `artifice` | sphere | 1 |
 | `ascendant-vanguard` | prestige-class | 1 |
+| `barista` | archetype | 1 |
 | `card-and-deck-feats` | feats | 1 |
 | `champion-feats` | feats | 1 |
 | `crimson-dancer` | class | 1 |
@@ -145,9 +149,12 @@ These source paragraphs are candidate gaps: fewer than 30% of their four-word ru
 | `old-metamagic-feats` | feats | 1 |
 | `old-sphere-focused-feats` | feats | 1 |
 | `old-technomancy` | sphere | 1 |
+| `savant-class` | class | 1 |
+| `skybourne-feats` | feats | 1 |
 | `sphere-focused-feats` | feats | 1 |
 | `technomancy` | sphere | 1 |
 | `thaumaturge` | class | 1 |
+| `warden-class` | class | 1 |
 
 ## Editions Without an Entry
 
@@ -223,12 +230,12 @@ These items are on hub (`meta`) pages, which repeat other pages, on pages outsid
 | **P0: Core Sphere Parity Fixes** | 3 | 3 | `faction`, `old-nature`, `beastmastery` |
 | **P0: Power Class-Feature Collisions & Gaps** | 3 | 4 | `fey-adept`, `symbiat`, `old-fey-adept` |
 | **P1: Might, Guile & Champions Classes & Traits** | 2 | 2 | `reaper`, `kingking` |
-| **P1: Partial & Missing Feat Categories** | 1 | 1 | `channeling-feats` |
+| **P1: Partial & Missing Feat Categories** | 2 | 2 | `channeling-feats`, `skybourne-feats` |
 | **P1: Traditions, Oaths, Traits & Virtues** | 0 | 0 | Cleared |
 | **P2: Core Rules & Subsystems** | 0 | 0 | Cleared |
 | **P2: Spheres Class Archetypes** | 1 | 1 | `old-spirit-blade` |
 | **P2: PF1e Carrier Archetypes** | 1 | 1 | `stellar-echo` |
-| **P2: Prestige Classes** | 0 | 0 | Cleared |
+| **P2: Prestige Classes** | 1 | 1 | `realmwalker` |
 | **P3: Items, Races, FCBs, Class Options & Bestiary** | 1 | 1 | `old-sphere-bestiary` |
 | **P3: 3PP & Variant Spheres** | 1 | 10 | `technomancy` |
 | **P4: Sample Character Builds** | 0 | 0 | Cleared |

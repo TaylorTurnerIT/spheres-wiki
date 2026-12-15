@@ -1087,7 +1087,7 @@ function buildPageBlock(
 ) {
   const { text, line } = stripWikidotChrome(lines);
   if (!stopAtHeading) {
-    const words = normalizeText(text);
+    const words = normalizeText(text) || tokenizeRules(text).join(" ");
     return words ? { line, nameKeys, words, title: "", text } : null;
   }
   const cleanLines = text.split("\n");
@@ -1097,7 +1097,8 @@ function buildPageBlock(
   const preambleText = (
     stopIdx >= 0 ? cleanLines.slice(0, stopIdx) : cleanLines
   ).join("\n");
-  const words = normalizeText(preambleText);
+  const words =
+    normalizeText(preambleText) || tokenizeRules(preambleText).join(" ");
   return words
     ? { line, nameKeys, words, title: "", text: preambleText }
     : null;

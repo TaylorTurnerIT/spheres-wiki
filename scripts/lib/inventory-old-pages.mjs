@@ -4,6 +4,15 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { classifyArchivePage } from "../converter/core/classifier.mjs";
+import { loadBookLexicon } from "../converter/core/lexicon.mjs";
+import { parseArchetypePage } from "../converter/parsers/archetype.mjs";
+import { parseArticlePage } from "../converter/parsers/article.mjs";
+import { parseClassPage } from "../converter/parsers/class.mjs";
+import { parseFeatsPage } from "../converter/parsers/feats.mjs";
+import { parseMagicItemsPage } from "../converter/parsers/magicItems.mjs";
+import { parseSpherePage } from "../converter/parsers/sphere.mjs";
+import { parseTraditionsPage } from "../converter/parsers/traditions.mjs";
 import { findSourceBlocks, parseSourcePage } from "./inventory-evidence.mjs";
 import { extractTabSlices } from "./inventory-siblings.mjs";
 import { slugifyArchiveId } from "./wikidot-archive.mjs";
@@ -409,6 +418,351 @@ export function seedMissingCanonicalPages(inv, index, archiveDir, helpers) {
     const raw = fs.readFileSync(fullPath, "utf8");
     const seeded = buildSeededCanonicalPage(file, raw, oldPage, index, helpers);
     if (!seeded) continue;
+    inv.pages.push(seeded);
+    bySlug.set(slug, seeded);
+    added++;
+  }
+  return added;
+}
+
+const CONVERTER_PARSERS = {
+  archetype: parseArchetypePage,
+  article: parseArticlePage,
+  class: parseClassPage,
+  feats: parseFeatsPage,
+  "magic-items": parseMagicItemsPage,
+  "prestige-class": parseClassPage,
+  sphere: parseSpherePage,
+  traditions: parseTraditionsPage,
+};
+
+const SKYBOURNE_RACE_SLUGS = new Set([
+  "alraun",
+  "cecaelia",
+  "cherufe",
+  "created",
+  "cuazaj",
+  "fenghuang",
+  "leshy",
+  "sidhier",
+  "sphere-races",
+  "standard-races",
+  "tatulani",
+]);
+
+const CLASS_OPTION_SLUGS = new Set([
+  "casting-packages",
+  "inquisitor-inquisitions",
+  "phantom-options",
+  "sorcerer-bloodlines",
+]);
+
+const SEGMENT_KIND_MAP = new Map([
+  ["class-features", "class-feature"],
+  ["class-traits", "class-trait"],
+  ["archetypes", "archetype"],
+  ["archetype-features", "archetype-feature"],
+  ["feats", "feat"],
+  ["magic-items", "item"],
+  ["boons", "boon"],
+  ["drawbacks", "drawback"],
+  ["traditions", "tradition"],
+]);
+
+const ARTICLE_KIND_BY_CAT = {
+  races: "race",
+  bestiary: "creature",
+  items: "item",
+  oaths: "oath",
+  templates: "template",
+};
+
+const NOOP_LINK_RESOLVER = () => null;
+
+function extractArchiveParent(raw) {
+  const match = String(raw).match(/^parent:\s*(.+)$/im);
+  return match?.[1]?.trim() || null;
+}
+
+function isSkybourneRaceArchive(slug, raw) {
+  return (
+    SKYBOURNE_RACE_SLUGS.has(slug) || /^parent:\s*sphere-races$/im.test(raw)
+  );
+}
+
+function isBestiaryArchive(cls, raw) {
+  return (
+    Boolean(cls.defaultBook?.startsWith("spheres-bestiary-")) ||
+    /\bSpheres Bestiary\b/i.test(raw)
+  );
+}
+
+function isClassOptionArticle(cls, slug, raw) {
+  return (
+    cls.system === "pf1e" ||
+    CLASS_OPTION_SLUGS.has(slug) ||
+    /-(?:specializations|sequences|veils)$/.test(slug) ||
+    /\(Familiar Archetype\)/i.test(raw)
+  );
+}
+
+const ARTICLE_SUBCAT_RULES = [
+  [(_cls, slug, raw) => isSkybourneRaceArchive(slug, raw), "races"],
+  [(cls, _slug, raw) => isBestiaryArchive(cls, raw), "bestiary"],
+  [(_cls, slug) => /^(?:how-to-build-|running-)/i.test(slug), "guide"],
+  [(_cls, slug) => /-(?:fcbs|fcb-s)$/.test(slug), "fcb"],
+  [(_cls, slug) => /sample-character$/.test(slug), "example-build"],
+  [(cls, slug, raw) => isClassOptionArticle(cls, slug, raw), "class-options"],
+];
+
+function resolveInventoryCategory(cls, slug, raw) {
+  if (cls.category === "magic-items") return "items";
+  if (cls.category !== "article") return cls.category;
+  const hit = ARTICLE_SUBCAT_RULES.find(([pred]) => pred(cls, slug, raw));
+  return hit ? hit[1] : "rules";
+}
+
+function resolveTalentKind(fm) {
+  if (fm?.tier === "advanced") return "advanced-talent";
+  if (fm?.tier === "legendary") return "legendary-talent";
+  return "talent";
+}
+
+function resolveItemKindFromRelPath(relPath, fm, invCat) {
+  const parts = relPath.split("/");
+  if (parts.includes("classes")) {
+    return invCat === "prestige-class" ? "prestige-class" : "class";
+  }
+  for (const [seg, kind] of SEGMENT_KIND_MAP) {
+    if (parts.includes(seg)) return kind;
+  }
+  if (parts.includes("talents")) return resolveTalentKind(fm);
+  if (parts.includes("spheres")) return "sphere";
+  return ARTICLE_KIND_BY_CAT[invCat] ?? "rule";
+}
+
+function toSeededConverterItem(item, pageTitle, invCat, lexicon) {
+  const id = item.frontmatter.id;
+  const bookSlug = item.relPath.split("/")[0];
+  const sourceBook = lexicon.bookMeta.get(bookSlug)?.title;
+  const isFcbArticle = id.endsWith("-fcbs");
+  return {
+    id,
+    name: isFcbArticle ? "Favored Class Bonuses" : item.frontmatter.name,
+    kind: isFcbArticle
+      ? "rule"
+      : resolveItemKindFromRelPath(item.relPath, item.frontmatter, invCat),
+    section: pageTitle,
+    ...(sourceBook ? { source_book: sourceBook } : {}),
+    status: "missing",
+    repo_path: null,
+  };
+}
+
+const VALID_SYSTEM_DIRS = new Set(["power", "might", "guile", "champions"]);
+
+function inferUniformArchetypeSystem(cls, parsedItems) {
+  if (cls.category !== "archetype") return null;
+  const systems = new Set();
+  for (const item of parsedItems ?? []) {
+    const sys = item?.relPath?.split("/")[1];
+    if (sys) systems.add(sys);
+  }
+  if (systems.size !== 1) return null;
+  const only = [...systems][0];
+  return VALID_SYSTEM_DIRS.has(only) ? only : null;
+}
+
+function extractConverterItems(
+  slug,
+  raw,
+  cls,
+  invCat,
+  title,
+  lexicon,
+  contentDir,
+) {
+  const parserKey = cls.category === "items" ? "magic-items" : cls.category;
+  const parser = CONVERTER_PARSERS[parserKey];
+  if (!parser) return { items: [], parsedSystem: null };
+  const parsed = parser({
+    slug,
+    rawText: raw,
+    classification: cls,
+    lexicon,
+    contentDir,
+    linkResolver: NOOP_LINK_RESOLVER,
+  });
+  const dedup = new Map();
+  for (const item of parsed.items ?? []) {
+    const id = item?.frontmatter?.id;
+    if (!id || dedup.has(id)) continue;
+    dedup.set(id, toSeededConverterItem(item, title, invCat, lexicon));
+  }
+  return {
+    items: [...dedup.values()],
+    parsedSystem: inferUniformArchetypeSystem(cls, parsed.items),
+  };
+}
+
+function extractFallbackAnchorItems(slug, raw, invCat, title) {
+  const items = [
+    {
+      id: slug,
+      name: title,
+      kind: rootKindForCategory(invCat),
+      section: "Root",
+      status: "missing",
+      repo_path: null,
+    },
+  ];
+  const seen = new Set([slug]);
+  const parsed = parseSourcePage(raw);
+  for (const anchor of parsed.anchors) {
+    if (anchor.kind !== "heading" || anchor.level < 2 || anchor.level > 6) {
+      continue;
+    }
+    const cleanName = stripQualifiersFromTitle(anchor.title);
+    const id = slugifyArchiveId(cleanName);
+    if (!id || id === "untitled" || IGNORED_ANCHOR_NAMES.has(id)) continue;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    items.push({
+      id,
+      name: cleanName,
+      kind: inferAnchorKind({ category: invCat }, anchor),
+      section: title,
+      status: "missing",
+      repo_path: null,
+    });
+  }
+  return items;
+}
+
+function resolveSeededClassification(slug, raw, oldPage, lexicon, contentDir) {
+  const cls = classifyArchivePage({
+    slug,
+    rawText: raw,
+    lexicon,
+    contentDir,
+  });
+  if (oldPage && !SKIP_STATUSES.has(oldPage.status)) {
+    return {
+      ...cls,
+      category: oldPage.category,
+      system: oldPage.system,
+      baseClass: oldPage.base_class ?? null,
+    };
+  }
+  return { ...cls, baseClass: null };
+}
+
+function buildExcludedArchivePage(slug, file, title, parent, status) {
+  const isMeta = status === "meta";
+  return {
+    slug,
+    file,
+    title,
+    system: status,
+    category: status,
+    parent,
+    source_books: [],
+    status,
+    in_flight_branch: null,
+    repo_paths: [],
+    notes: isMeta
+      ? "Auto-classified meta/template/redirect archive page."
+      : "Auto-classified non-Spheres sibling/out-of-scope archive page.",
+    items: [],
+    shard: isMeta ? "18_meta_and_unclassified" : "out_of_scope_prescan",
+    in_flight_paths: [],
+  };
+}
+
+function collectSeededSourceBooks(items, defaultBook, lexicon) {
+  const books = new Set(items.map((it) => it.source_book).filter(Boolean));
+  if (books.size === 0 && defaultBook) {
+    const title = lexicon.bookMeta.get(defaultBook)?.title;
+    if (title) books.add(title);
+  }
+  return [...books];
+}
+
+function buildSeededArchivePage(file, raw, oldPage, lexicon, contentDir) {
+  const slug = file.slice(0, -4);
+  const title = extractArchiveTitle(raw, slug);
+  const parent = extractArchiveParent(raw);
+  const cls = resolveSeededClassification(
+    slug,
+    raw,
+    oldPage,
+    lexicon,
+    contentDir,
+  );
+  if (SKIP_STATUSES.has(cls.category)) {
+    return buildExcludedArchivePage(slug, file, title, parent, cls.category);
+  }
+  const invCat = resolveInventoryCategory(cls, slug, raw);
+  const { items: converterItems, parsedSystem } = extractConverterItems(
+    slug,
+    raw,
+    cls,
+    invCat,
+    title,
+    lexicon,
+    contentDir,
+  );
+  const items =
+    converterItems.length > 0
+      ? converterItems
+      : extractFallbackAnchorItems(slug, raw, invCat, title);
+  return {
+    slug,
+    file,
+    title,
+    system: parsedSystem || cls.system || "power",
+    category: invCat,
+    parent,
+    shard: "auto_seeded_archive",
+    base_class: cls.baseClass,
+    source_books: collectSeededSourceBooks(items, cls.defaultBook, lexicon),
+    status: "missing",
+    in_flight_branch: null,
+    repo_paths: [],
+    notes: "",
+    items,
+    in_flight_paths: [],
+  };
+}
+
+/**
+ * Seed any remaining `pages/<slug>.txt` files from `archiveDir` that are not
+ * yet listed in `inv.pages`. Classifies meta/out-of-scope pages cleanly and
+ * extracts items for in-scope Spheres pages.
+ */
+export function seedMissingArchivePages(inv, _index, archiveDir, helpers = {}) {
+  if (!archiveDir || !fs.existsSync(archiveDir)) return 0;
+  const contentDir = helpers.contentDir;
+  const lexicon = loadBookLexicon(contentDir);
+  const bySlug = new Map(inv.pages.map((p) => [p.slug, p]));
+  const files = fs
+    .readdirSync(archiveDir)
+    .filter((f) => f.endsWith(".txt"))
+    .sort();
+
+  let added = 0;
+  for (const file of files) {
+    const slug = file.slice(0, -4);
+    if (bySlug.has(slug)) continue;
+    const raw = fs.readFileSync(path.join(archiveDir, file), "utf8");
+    const oldPage = bySlug.get(`old-${slug}`) ?? null;
+    const seeded = buildSeededArchivePage(
+      file,
+      raw,
+      oldPage,
+      lexicon,
+      contentDir,
+    );
     inv.pages.push(seeded);
     bySlug.set(slug, seeded);
     added++;

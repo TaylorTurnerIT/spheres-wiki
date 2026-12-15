@@ -2533,4 +2533,53 @@ describe("runValidation and renderValidationReport", () => {
     expect(report.results[0].mode).toBe("shared-section");
     expect(report.results[0].verdict).toBe("exact");
   });
+
+  it("validates archetype preambles containing only superscript Wiki Note lines as exact", () => {
+    const parsedSource = parseSourcePage(
+      [
+        "^^**Wiki Note:** The Bear Sphere was released as an April Fool's product in 2019.^^",
+        "----",
+        "**Bear? (Su):** The barbearian gains Basic Magical Training as a bonus feat.",
+      ].join("\n"),
+    );
+    const rawMarkdown = [
+      "---",
+      "id: barbearian",
+      "name: Barbearian",
+      "className: barbarian",
+      "tags: []",
+      "---",
+      "",
+      "**Wiki Note:** The Bear Sphere was released as an April Fool's product in 2019.",
+      "",
+      "---",
+    ].join("\n");
+
+    const res = validateInventoryItem({
+      page: makePage({
+        slug: "barbearian",
+        title: "Barbearian (Barbarian Archetype)",
+        system: "power",
+        category: "archetype",
+        items: [
+          { id: "barbearian", name: "Barbearian", kind: "archetype" },
+          { id: "bear-su", name: "Bear?", kind: "archetype-feature" },
+        ],
+      }),
+      item: {
+        id: "barbearian",
+        name: "Barbearian",
+        kind: "archetype",
+        status: "ported",
+        repo_path: "src/content/the-bear-sphere/power/archetypes/barbearian.md",
+      },
+      parsedSource,
+      rawMarkdown,
+      isSharedFile: false,
+    });
+
+    expect(res.verdict).toBe("exact");
+    expect(res.recall).toBe(1);
+    expect(res.precision).toBe(1);
+  });
 });

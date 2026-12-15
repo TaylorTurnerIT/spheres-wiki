@@ -22,15 +22,17 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-12-14",
     title: "Wikidot Parity Burndown: Missing Entries & Rules Fixes",
     bannerText:
-      "Restored Oneiric Assault, Cecaelia race, Independent Invention, Guile class tables, tag rules, and Author's Notes",
+      "Restored Oneiric Assault, Cecaelia race, 6 Kineticist/Akashic archetypes, Guile tables, and Author's Notes",
     summary:
-      "Closed remaining non-self-conflict Wikidot validation gaps by adding the missing Oneiric Assault general feat and Cecaelia race article, splitting Technician's Independent Invention feature, restoring missing Guile Skill Leverage tables, Associated Feats, Author's Notes, and feat-category tag rules, and cleaning Pilot superscripts and minor text drift.",
+      "Closed remaining non-self-conflict Wikidot validation gaps by adding the missing Oneiric Assault general feat, Cecaelia race article, Wraith appendix, and the final 6 carrier archetypes (Scion, Aeshmic, Sipahi, Sphere Daevic, Sphere Guru, and Sphere Vizier), splitting Technician's Independent Invention feature, restoring missing Guile Skill Leverage tables, Associated Feats, Author's Notes, and feat-category tag rules, and cleaning Pilot superscripts and minor text drift.",
     links: [
       {
         label: "Oneiric Assault",
         href: "/power/feats/general/oneiric-assault/",
       },
       { label: "Cecaelia", href: "/power/articles/cecaelia/" },
+      { label: "Scion Archetype", href: "/power/classes/kineticist/scion/" },
+      { label: "Sipahi Archetype", href: "/might/classes/guru/sipahi/" },
       { label: "Technician Class", href: "/might/classes/technician/" },
       { label: "Courser Class", href: "/guile/classes/courser/" },
       {

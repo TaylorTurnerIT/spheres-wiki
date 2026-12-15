@@ -655,7 +655,7 @@ describe("converter/parsers/archetype — archive golden benchmark", () => {
     },
   );
 
-  it("quarantines unmatched sphere-<class> slugs (sphere-daevic, sphere-guru, sphere-vizier) instead of misbinding to extraClasses", () => {
+  it("quarantines unmatched sphere-<class> slugs (sphere-harbinger, sphere-stalker, sphere-warder) instead of misbinding to extraClasses", () => {
     const extraClasses = {
       classes: [
         {
@@ -679,9 +679,9 @@ describe("converter/parsers/archetype — archive golden benchmark", () => {
       ],
     };
     for (const [slug, title, baseClass] of [
-      ["sphere-daevic", "Sphere Daevic", "daevic"],
-      ["sphere-guru", "Sphere Guru", "guru"],
-      ["sphere-vizier", "Sphere Vizier", "vizier"],
+      ["sphere-harbinger", "Sphere Harbinger", "harbinger"],
+      ["sphere-stalker", "Sphere Stalker", "stalker"],
+      ["sphere-warder", "Sphere Warder", "warder"],
     ]) {
       const raw = [
         `title:${title}`,

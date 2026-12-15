@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { extractTabSlices } from "../../scripts/lib/inventory-siblings.mjs";
 import {
   buildContentIndex,
   reconcileInventoryData,
@@ -2813,5 +2814,192 @@ describe("reconcile-wikidot-inventory", () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("auto-seeds missing meta, out-of-scope, in-scope, fallback, and old-backed archive pages", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-inv-autoseed-"));
+    const contentDir = path.join(dir, "src/content");
+    const archiveDir = path.join(dir, "archive");
+    try {
+      const cecaeliaPath =
+        "src/content/players-guide-to-skybourne/power/articles/cecaelia.md";
+      const adamantPath =
+        "src/content/spheres-of-guile/guile/archetypes/adamant-disciple.md";
+      const adamantFeatPath =
+        "src/content/spheres-of-guile/guile/archetype-features/adamant-disciple/adamant-disciple-inner-tranquility.md";
+      const movPath =
+        "src/content/city-of-seven-seraphs/power/classes/master-of-vagueries.md";
+
+      writeTempFiles(contentDir, [
+        [
+          "players-guide-to-skybourne/_book.yaml",
+          "title: Player's Guide to Skybourne\n",
+        ],
+        [
+          cecaeliaPath.slice(12),
+          "---\nid: cecaelia\nname: Cecaelia\ntags: []\n---\n\nCecaelia traits.\n",
+        ],
+        ["spheres-of-guile/_book.yaml", "title: Spheres of Guile\n"],
+        [
+          adamantPath.slice(12),
+          "---\nid: adamant-disciple\nname: Adamant Disciple\nclassName: monk\ntags: []\n---\n\nAdamant intro.\n",
+        ],
+        [
+          adamantFeatPath.slice(12),
+          "---\nid: adamant-disciple-inner-tranquility\nname: Inner Tranquility\narchetypeId: adamant-disciple\ntags: []\n---\n\nGain tranquility.\n",
+        ],
+        [
+          movPath.slice(12),
+          "---\nid: master-of-vagueries\nname: Master of Vagueries\nisPrestige: true\ntags: []\n---\n\nShadow illusionist.\n",
+        ],
+      ]);
+
+      writeTempFiles(archiveDir, [
+        ["_template.txt", "title:Template\n[[module Pages]]\n"],
+        [
+          "1st-level-spirits.txt",
+          "title:1st Level Spirits\nparent:pact-magic\n",
+        ],
+        [
+          "cecaelia.txt",
+          "title:Cecaelia\n[[tabview]]\n[[tab Player's Guide to Skybourne]]Cecaelia traits.[[/tab]]\n[[/tabview]]\n",
+        ],
+        [
+          "adamant-disciple.txt",
+          "title:Adamant Disciple\nparent:monk\nAdamant intro.\n++ ##4B0092|Inner Tranquility##\nGain tranquility.\n[[include sog-template]]\n",
+        ],
+        [
+          "scion.txt",
+          "title:Scion\n[[include sop-template]]\n++ Casting\nThis replaces elemental defense.\n",
+        ],
+        [
+          "master-of-vagueries.txt",
+          "title:Master Of Vagueries (Prestige Class)\nparent:shadow-fey\n**Hit Dice:** d6\nShadow illusionist.\n[[include coss]]\n",
+        ],
+        [
+          "old-master-of-vagueries.txt",
+          "title:Old Master Of Vagueries\nShadow illusionist.\n",
+        ],
+      ]);
+
+      const res = reconcileInventoryData(
+        {
+          meta: {
+            archive_pages_total: 1,
+            out_of_scope_sibling_prescan_total: 0,
+            merged_prs_included: [],
+          },
+          summary: {
+            out_of_scope_sibling_systems: {},
+            out_of_scope_discovered_in_audited_shards: [],
+          },
+          actionable_queues: {},
+          pages: [
+            {
+              slug: "old-master-of-vagueries",
+              title: "Old Master Of Vagueries",
+              file: "old-master-of-vagueries.txt",
+              system: "power",
+              category: "prestige-class",
+              status: "ported",
+              shard: "old_sop_seeded",
+              repo_paths: [movPath],
+              items: [
+                {
+                  id: "master-of-vagueries",
+                  name: "Master Of Vagueries",
+                  kind: "prestige-class",
+                  section: "Root",
+                  status: "ported",
+                  repo_path: movPath,
+                },
+              ],
+            },
+          ],
+        },
+        contentDir,
+        { archiveDir, requireArchive: true },
+      );
+
+      const bySlug = new Map<string, any>(
+        res.pages.map((p: any) => [p.slug, p]),
+      );
+      expect(res.meta.archive_pages_total).toBe(7);
+      expect(res.meta.out_of_scope_sibling_prescan_total).toBe(1);
+      expect(res.summary.pages_by_status).toEqual({
+        meta: 1,
+        missing: 1,
+        "out-of-scope": 1,
+        ported: 4,
+      });
+
+      expect(bySlug.get("_template")).toMatchObject({
+        system: "meta",
+        category: "meta",
+        status: "meta",
+        items: [],
+      });
+      expect(bySlug.get("1st-level-spirits")).toMatchObject({
+        system: "out-of-scope",
+        category: "out-of-scope",
+        status: "out-of-scope",
+        shard: "out_of_scope_prescan",
+        items: [],
+      });
+      expect(bySlug.get("cecaelia")).toMatchObject({
+        system: "power",
+        category: "races",
+        status: "ported",
+        repo_paths: [cecaeliaPath],
+      });
+      expect(bySlug.get("adamant-disciple")).toMatchObject({
+        system: "guile",
+        category: "archetype",
+        status: "ported",
+      });
+      expect(bySlug.get("adamant-disciple").repo_paths).toEqual([
+        adamantPath,
+        adamantFeatPath,
+      ]);
+      expect(bySlug.get("scion")).toMatchObject({
+        system: "power",
+        category: "archetype",
+        status: "missing",
+      });
+      expect(bySlug.get("scion").items.map((i: any) => i.id)).toEqual([
+        "scion",
+        "casting",
+      ]);
+      expect(bySlug.get("master-of-vagueries")).toMatchObject({
+        system: "power",
+        category: "prestige-class",
+        status: "ported",
+        repo_paths: [movPath],
+      });
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("preserves inline text immediately after [[tab Name]] in extractTabSlices", () => {
+    const raw = [
+      "[[tabview]]",
+      "[[tab Ultimate]]",
+      "+++ Casting",
+      "A sphere alchemist is a Mid-Caster.",
+      "[[/tab]]",
+      "[[tab Original]]**Casting:** An archaic alchemist may combine spheres.",
+      "",
+      "**Magic Talents:** Gains 1 per caster level.",
+      "[[/tab]]",
+      "[[/tabview]]",
+    ].join("\n");
+    const slices = extractTabSlices(raw);
+    expect(slices.get("Original")).toContain(
+      "**Casting:** An archaic alchemist may combine spheres.",
+    );
+    expect(slices.get("Original")).toContain(
+      "**Magic Talents:** Gains 1 per caster level.",
+    );
   });
 });

@@ -28,6 +28,7 @@ import {
 import { markOtherEditions } from "./lib/inventory-editions.mjs";
 import { parseSourcePage } from "./lib/inventory-evidence.mjs";
 import {
+  seedMissingArchivePages,
   seedMissingCanonicalPages,
   seedMissingOldPages,
 } from "./lib/inventory-old-pages.mjs";
@@ -2524,6 +2525,13 @@ function buildUpdatedMeta(prevMeta, totalFiles, pages, summary) {
     repo_base_ref: "origin/main",
     archive_pages_total: pages.length,
     audited_pages_total: sumValues(summary.audited_pages_by_status),
+    ...(prevMeta.out_of_scope_sibling_prescan_total != null
+      ? {
+          out_of_scope_sibling_prescan_total: pages.filter(
+            (p) => p.shard === OUT_OF_SCOPE_PRESCAN_SHARD,
+          ).length,
+        }
+      : {}),
     repo_content_files_total: totalFiles,
     merged_prs_included: [
       ...new Set([
@@ -2724,9 +2732,11 @@ export function reconcileInventoryData(
     const seedHelpers = {
       isRootItem: isRootPageItem,
       resolveCandidate: resolveItemPath,
+      contentDir,
     };
     seedMissingOldPages(inv, index, context.archiveDir, seedHelpers);
     seedMissingCanonicalPages(inv, index, context.archiveDir, seedHelpers);
+    seedMissingArchivePages(inv, index, context.archiveDir, seedHelpers);
   }
   const pageSlugs = new Set(inv.pages.map((p) => p.slug));
   const primaryStates = new Map();
