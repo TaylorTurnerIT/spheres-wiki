@@ -1,0 +1,152 @@
+---
+import { render } from "astro:content";
+import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import {
+  boonDetailPath,
+  drawbackDetailPath,
+  formatBoonCost,
+} from "@/lib/castingTraditions/routes";
+import {
+  BOON_PAIRING,
+  buildEditionInfo,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+  supersededByPolishedChecker,
+} from "@/lib/editionCounterparts";
+import { contentEntryKey } from "@/lib/entryIdentity";
+import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import { getSystemSearchFilter, resolveSystem } from "@/lib/systems";
+import { buildOrderedTagIds } from "@/lib/tags";
+import type { BookMeta, BoonEntry, TagEntry } from "@/lib/types";
+import { url } from "@/core/lib/url";
+
+interface Props {
+  boon: BoonEntry;
+  collEntry: any;
+  sourceBook: BookMeta | undefined;
+  incompatibleItems: { name: string; href?: string }[];
+  tagMap: Map<string, TagEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+  edition?: EditionInfo;
+  supersededByPolished: boolean;
+  patchBooks: string[];
+}
+
+export async function getStaticPaths() {
+  const {
+    boonMap,
+    drawbackMap,
+    bookMetaMap,
+    tagMap,
+    entryPatchSourceBooks,
+  } = await resolveEntries();
+  const allCollEntries = await getCollEntriesMap();
+
+  const powerBoons = [...boonMap.values()].filter(
+    (entry) => entry.system === "power",
+  );
+  const incompatibleIndex = new Map<string, { name: string; href: string }>();
+  for (const boon of powerBoons) {
+    incompatibleIndex.set(boon.id, {
+      name: boon.name,
+      href: url(boonDetailPath(boon)),
+    });
+  }
+  for (const drawback of drawbackMap.values()) {
+    if (drawback.system !== "power") continue;
+    incompatibleIndex.set(drawback.id, {
+      name: drawback.name,
+      href: url(drawbackDetailPath(drawback)),
+    });
+  }
+
+  const editions = buildEditionInfo(powerBoons, bookMetaMap, BOON_PAIRING);
+  const isSuperseded = supersededByPolishedChecker(powerBoons, bookMetaMap);
+
+  return powerBoons.map((boon) => {
+    const entryKey = contentEntryKey("boon", boon.system, boon.id);
+    const collEntry = allCollEntries.get(entryKey);
+    const edition = getEditionInfo(editions, boon);
+    const incompatibleItems = (boon.incompatible ?? []).map((id) => {
+      const ref = incompatibleIndex.get(id);
+      return ref ? { name: ref.name, href: ref.href } : { name: id };
+    });
+    return {
+      params: { boon: boon.id },
+      props: {
+        boon,
+        collEntry,
+        sourceBook: bookMetaMap.get(boon.sourceBook),
+        incompatibleItems,
+        tagMap,
+        bookMetaMap,
+        edition,
+        supersededByPolished: isSuperseded(boon),
+        patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
+      },
+      ...editionCacheKey(collEntry, edition?.counterparts),
+    };
+  });
+}
+
+const {
+  boon,
+  collEntry,
+  sourceBook,
+  incompatibleItems,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
+
+const sysConfig = resolveSystem("power")!;
+const rendered = collEntry ? await render(collEntry) : null;
+const BoonContent = rendered?.Content ?? null;
+const headings = rendered?.headings ?? [];
+const orderedTagIds = buildOrderedTagIds(boon, bookMetaMap, tagMap);
+const entryLists =
+  incompatibleItems.length > 0
+    ? [{ label: "Incompatible", items: incompatibleItems }]
+    : [];
+---
+
+<EntryDetailPage
+  system="power"
+  title={`${boon.name} — Casting Boon — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url("/power/") },
+    { label: "Casting Traditions", href: url("/power/casting-traditions/") },
+    { label: boon.name },
+  ]}
+  name={boon.name}
+  transitionName={`entry-title-${boon.id}`}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? boon.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={BoonContent}
+  headings={headings}
+  body={collEntry?.body}
+  patchBooks={patchBooks}
+  metadata={{ "Boon Cost": formatBoonCost(boon.boonCost) }}
+  entryLists={entryLists}
+  pagefindFilters={[getSystemSearchFilter("power"), "type:boon"]}
+  pagefindMeta={{
+    title: boon.name,
+    tags: orderedTagIds.join(", "),
+    type: "boon",
+    system: sysConfig.label,
+  }}
+>
+  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
+    <a href={url("/power/casting-traditions/#boons")}>← Boons</a>
+    <a href={url("/power/casting-traditions/")}>Casting Traditions</a>
+  </nav>
+</EntryDetailPage>

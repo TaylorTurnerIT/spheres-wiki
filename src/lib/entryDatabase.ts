@@ -6,6 +6,11 @@ import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../config/site";
 import { getCanonicalArticleHref } from "./articleRoutes";
 import {
+  boonDetailPath,
+  drawbackDetailPath,
+  traditionDetailPath,
+} from "./castingTraditions/routes";
+import {
   assignSystemUniqueIds,
   canonicalSphereId,
   contentEntryKey,
@@ -557,6 +562,9 @@ const ENTRY_URL_BUILDERS: Record<
   "class-trait": buildClassTraitUrl,
   tag: buildTagUrl,
   "magic-item": buildMagicItemUrl,
+  drawback: buildDrawbackUrl,
+  boon: buildBoonUrl,
+  tradition: buildTraditionUrl,
 };
 
 function hasFields(entry: any, fields: string[]): boolean {
@@ -611,4 +619,25 @@ function buildClassTraitUrl(entry: any, basePath: string): string | null {
 function buildTagUrl(entry: any, basePath: string): string | null {
   if (!hasFields(entry, ["id"])) return null;
   return `${basePath}/tags/${entry.id}/`;
+}
+
+function buildDrawbackUrl(entry: any, basePath: string): string | null {
+  if (!hasFields(entry, ["system", "id"]) || entry.system !== "power") {
+    return null;
+  }
+  return `${basePath}${drawbackDetailPath(entry)}`;
+}
+
+function buildBoonUrl(entry: any, basePath: string): string | null {
+  if (!hasFields(entry, ["system", "id"]) || entry.system !== "power") {
+    return null;
+  }
+  return `${basePath}${boonDetailPath(entry)}`;
+}
+
+function buildTraditionUrl(entry: any, basePath: string): string | null {
+  if (!hasFields(entry, ["system", "id"]) || entry.system !== "power") {
+    return null;
+  }
+  return `${basePath}${traditionDetailPath(entry)}`;
 }

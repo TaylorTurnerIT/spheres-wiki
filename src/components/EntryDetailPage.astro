@@ -59,6 +59,12 @@ interface Props {
   pagefindMeta?: Record<string, string>;
   /** Renders as a "Prerequisites:" line below the title rule (V43) */
   prerequisites?: string;
+  /** Structured key/value metadata rows rendered above the body */
+  metadata?: Record<string, string>;
+  /** Linked entry lists (e.g. Drawbacks, Boons, Incompatible, Replaces) rendered below the body */
+  entryLists?: { label: string; items: { name: string; href?: string }[] }[];
+  /** Exclude this detail page from Pagefind search indexing */
+  pagefindIgnore?: boolean;
   /** Optional site provenance/edition policy; defaults to Spheres Wiki policy */
   entryPolicy?: EntryPolicy;
 }
@@ -85,8 +91,13 @@ const {
   pagefindFilters = [],
   pagefindMeta = {},
   prerequisites,
+  metadata,
+  entryLists = [],
+  pagefindIgnore = false,
   entryPolicy = spheresEntryPolicy,
 } = Astro.props;
+
+const metaEntries = metadata ? Object.entries(metadata) : [];
 
 const sysConfig = resolveSystem(system)!;
 const provenance = entryPolicy.classifyProvenance({
@@ -120,13 +131,20 @@ const prerequisitesHtml = prerequisites
   : "";
 ---
 
-<WikiPage title={title} description={pageDescription} activeNamespace={system}>
+<WikiPage
+  title={title}
+  description={pageDescription}
+  activeNamespace={system}
+  pagefindIgnore={pagefindIgnore}
+>
 
   <Breadcrumb crumbs={crumbs} />
 
   <div class:list={["content-columns", !hasRail && "content-columns--single"]}>
     <div class="content-main">
-      <PagefindMetadata meta={resolvedPagefindMeta} filters={pagefindFilters} />
+      {!pagefindIgnore && (
+        <PagefindMetadata meta={resolvedPagefindMeta} filters={pagefindFilters} />
+      )}
       <h1
         class={`page-title ${sysConfig.cssKey}`}
         id="overview"
@@ -135,9 +153,11 @@ const prerequisitesHtml = prerequisites
       >
         {name}
       </h1>
-      <div class="talent-page-meta">
-        {tagIds.map(tagId => <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />)}
-      </div>
+      {tagIds.length > 0 && (
+        <div class="talent-page-meta">
+          {tagIds.map(tagId => <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />)}
+        </div>
+      )}
       <slot name="after-meta" />
       {edition && <EditionSwitcher edition={edition} label="Entry edition" />}
       <hr class="page-title-rule" />
@@ -149,12 +169,39 @@ const prerequisitesHtml = prerequisites
         </p>
       )}
 
+      {metaEntries.length > 0 && (
+        <div class="detail-meta-block">
+          {metaEntries.map(([label, value]) => (
+            <div class="detail-meta-row">
+              <strong>{label}:</strong> {value}
+            </div>
+          ))}
+        </div>
+      )}
+
       {Content
         ? <div class="entry-description"><Content /></div>
         : bodyHtml
           ? <div class="entry-description" set:html={bodyHtml} />
           : <p class="entry-description"><em>Description coming soon.</em></p>
       }
+
+      {entryLists.length > 0 && (
+        <div class="detail-meta-block detail-meta-block--after">
+          {entryLists.map((list) => (
+            <div class="detail-meta-row">
+              <strong>{list.label}:</strong>{" "}
+              {list.items.map((item) => (
+                <span class="detail-meta-item">
+                  {item.href ? <a href={item.href}>{item.name}</a> : item.name}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <slot name="after-body" />
     </div>
 
     {hasRail && (
@@ -207,6 +254,35 @@ const prerequisitesHtml = prerequisites
   .entry-prerequisites-note :global(a) {
     color: var(--clr-active);
     font-weight: 500;
+  }
+  .detail-meta-block {
+    font-size: var(--fs-sm);
+    margin: 0 0 var(--sp-4);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--clr-border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .detail-meta-block--after {
+    margin: var(--sp-4) 0 0;
+    padding: var(--sp-3) 0 0;
+    border-bottom: none;
+    border-top: 1px solid var(--clr-border);
+  }
+  .detail-meta-row strong {
+    font-weight: 600;
+  }
+  .detail-meta-row a {
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+  .detail-meta-row a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .detail-meta-item + .detail-meta-item::before {
+    content: ", ";
   }
   .right-rail :global(.detail-rail-links) {
     display: flex;

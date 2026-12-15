@@ -1,9 +1,20 @@
 import { render } from "astro:content";
+import { url } from "@/core/lib/url";
+import {
+  boonDetailPath,
+  buildTraditionDetailEntryLists,
+  buildTraditionMetadata,
+  drawbackDetailPath,
+  formatBoonCost,
+  resolveEntryRefLinks,
+  traditionDetailPath,
+} from "@/lib/castingTraditions/routes";
 import {
   classifyEntryProvenance,
   compactProvenance,
 } from "@/lib/contentPreferences";
 import {
+  DRAWBACK_PAIRING,
   supersededEntryKey,
   supersededKeysByPolished,
   supersededSphereIdsByPolished,
@@ -36,8 +47,9 @@ type RawCollectionEntry = { body?: string };
 
 /**
  * `{system}:{id}` keys of the Ultimate drawbacks, boons, and traditions that a
- * Polished rework replaces. Unscoped pairing (canonical id alone), matching the
- * search manifest, so static cards and builder entries agree.
+ * Polished rework replaces. Drawbacks scope pairing by kind/canonical sphere
+ * (`DRAWBACK_PAIRING.scopeOf`) plus superseded spheres, while boons and
+ * traditions pair by canonical id alone — matching detail pages and search.
  */
 function buildSupersededSets({
   drawbackMap,
@@ -57,7 +69,7 @@ function buildSupersededSets({
     supersededDrawbacks: supersededKeysByPolished(
       drawbackMap.values(),
       bookMetaMap,
-      undefined,
+      DRAWBACK_PAIRING.scopeOf,
       supersededSphereIds,
     ),
     supersededBoons: supersededKeysByPolished(boonMap.values(), bookMetaMap),
@@ -71,6 +83,7 @@ function buildSupersededSets({
 export type CastingTraditionCard = {
   id: string;
   name: string;
+  href?: string;
   sourceBookTitle: string;
   tagIds: string[];
   Content?: any;
@@ -84,7 +97,7 @@ export type CastingTraditionCard = {
   provenance?: string;
 };
 
-export type CastingTraditionSection = {
+type CastingTraditionSection = {
   heading: string;
   items: CastingTraditionCard[];
 };
@@ -127,52 +140,15 @@ async function renderBodies(
   );
 }
 
-function resolveNames(
-  ids: { id: string }[] | undefined,
-  map: Map<string, string>,
-): { name: string; href?: string }[] {
-  return (
-    ids?.map((ref) => ({
-      name: map.get(ref.id) ?? ref.id,
-      ...(map.has(ref.id) ? { href: `#${ref.id}` } : {}),
-    })) ?? []
-  );
-}
-
-function buildEntryLists(
-  tradition: {
-    drawbacks?: { id: string }[];
-    sphereDrawbacks?: { id: string }[];
-    boons?: { id: string }[];
-  },
-  drawbackNameMap: Map<string, string>,
-  boonNameMap: Map<string, string>,
-): { label: string; items: { name: string; href?: string }[] }[] {
-  const lists: {
-    label: string;
-    items: { name: string; href?: string }[];
-  }[] = [];
-  const drawbacks = resolveNames(tradition.drawbacks, drawbackNameMap);
-  if (drawbacks.length) lists.push({ label: "Drawbacks", items: drawbacks });
-  const sphereDrawbacks = resolveNames(
-    tradition.sphereDrawbacks,
-    drawbackNameMap,
-  );
-  if (sphereDrawbacks.length) {
-    lists.push({ label: "Sphere Drawbacks", items: sphereDrawbacks });
-  }
-  const boons = resolveNames(tradition.boons, boonNameMap);
-  if (boons.length) lists.push({ label: "Boons", items: boons });
-  return lists;
-}
+type RefTarget = { name: string; href: string };
 
 function buildIncompatibles(
   incompatible: string[] | undefined,
-  drawbackNameMap: Map<string, string>,
+  incompatibleRefMap: Map<string, RefTarget>,
 ) {
-  return resolveNames(
+  return resolveEntryRefLinks(
     incompatible?.map((id) => ({ id })),
-    drawbackNameMap,
+    incompatibleRefMap,
   );
 }
 
@@ -187,7 +163,6 @@ async function getRenderedContent(
   return Content;
 }
 
-// fallow-ignore-next-line complexity
 export async function getCastingTraditionPageData(): Promise<CastingTraditionPageData> {
   const maps = await resolveEntries();
   const collEntries = await getCollEntriesMap();
@@ -234,13 +209,22 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   const allPowerBoons = [...boonMap.values()].filter(
     (entry) => entry.system === "power",
   );
-  const drawbackNameMap = new Map(
-    allPowerDrawbacks.map((entry) => [entry.id, entry.name]),
+  const drawbackRefMap = new Map<string, RefTarget>(
+    allPowerDrawbacks.map((entry) => [
+      entry.id,
+      { name: entry.name, href: url(drawbackDetailPath(entry)) },
+    ]),
   );
-  const boonNameMap = new Map(
-    allPowerBoons.map((entry) => [entry.id, entry.name]),
+  const boonRefMap = new Map<string, RefTarget>(
+    allPowerBoons.map((entry) => [
+      entry.id,
+      { name: entry.name, href: url(boonDetailPath(entry)) },
+    ]),
   );
-  const incompatibleNameMap = new Map([...boonNameMap, ...drawbackNameMap]);
+  const incompatibleRefMap = new Map<string, RefTarget>([
+    ...boonRefMap,
+    ...drawbackRefMap,
+  ]);
   const powerSpheres = powerEntries(sphereMap.values());
   const sphereById = new Map(powerSpheres.map((entry) => [entry.id, entry]));
   const sphereNameMap = new Map(
@@ -260,7 +244,6 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       sphereNameMap.get(sphereId) ?? sphereNameMap.get(normalized) ?? normalized
     );
   };
-  // fallow-ignore-next-line complexity
   const sphereDrawbackGroups = (() => {
     const groups = new Map<string, typeof sphereDrawbacks>();
     for (const entry of sphereDrawbacks) {
@@ -338,29 +321,20 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       ),
     );
 
-  const traditionCardMeta = (
-    tradition: TraditionEntry,
-    includeMagicType = false,
-  ): Record<string, string> => ({
-    ...(includeMagicType && tradition.magicType
-      ? { "Magic Type": tradition.magicType }
-      : {}),
-    "Casting Ability Modifier":
-      tradition.cam.mode === "fixed"
-        ? tradition.cam.abilities
-            .map((ability) => ability.toUpperCase())
-            .join("/")
-        : `Choose: ${tradition.cam.abilities.map((ability) => ability.toUpperCase()).join("/")}`,
-  });
   const standardTraditionCards: CastingTraditionCard[] = standardTraditions.map(
     (tradition) => ({
       id: tradition.id,
       name: tradition.name,
+      href: url(traditionDetailPath(tradition)),
       sourceBookTitle: sourceTitle(tradition.sourceBook),
       tagIds: tradition.tags ?? [],
       Content: traditionContentMap.get(tradition.id),
-      metadata: traditionCardMeta(tradition, true),
-      entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
+      metadata: buildTraditionMetadata(tradition, true),
+      entryLists: buildTraditionDetailEntryLists(
+        tradition,
+        drawbackRefMap,
+        boonRefMap,
+      ),
       system: "power",
       provenance: entryProvenance(tradition, supersededTraditions),
     }),
@@ -369,11 +343,16 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
     (tradition) => ({
       id: tradition.id,
       name: tradition.name,
+      href: url(traditionDetailPath(tradition)),
       sourceBookTitle: sourceTitle(tradition.sourceBook),
       tagIds: tradition.tags ?? [],
       Content: traditionContentMap.get(tradition.id),
-      metadata: traditionCardMeta(tradition),
-      entryLists: buildEntryLists(tradition, drawbackNameMap, boonNameMap),
+      metadata: buildTraditionMetadata(tradition),
+      entryLists: buildTraditionDetailEntryLists(
+        tradition,
+        drawbackRefMap,
+        boonRefMap,
+      ),
       system: "power",
       provenance: entryProvenance(tradition, supersededTraditions),
     }),
@@ -385,6 +364,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   ): CastingTraditionCard => ({
     id: entry.id,
     name: entry.name,
+    href: url(drawbackDetailPath(entry)),
     sourceBookTitle: sourceTitle(entry.sourceBook),
     tagIds: entry.tags ?? [],
     Content: drawbackContentMap.get(entry.id),
@@ -393,7 +373,7 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       ? [
           {
             label: "Incompatible",
-            items: buildIncompatibles(entry.incompatible, incompatibleNameMap),
+            items: buildIncompatibles(entry.incompatible, incompatibleRefMap),
           },
         ]
       : [],
@@ -401,7 +381,6 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
     system: "power",
     provenance: entryProvenance(entry, supersededDrawbacks),
   });
-  // fallow-ignore-next-line complexity
   const generalDrawbackCards = generalDrawbacks.map((entry) =>
     drawbackCard(entry, "drawback", {
       ...(entry.buyoff ? { Buyoff: entry.buyoff } : {}),
@@ -437,11 +416,12 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   const boonCards: CastingTraditionCard[] = boons.map((entry) => ({
     id: entry.id,
     name: entry.name,
+    href: url(boonDetailPath(entry)),
     sourceBookTitle: sourceTitle(entry.sourceBook),
     tagIds: entry.tags ?? [],
     Content: boonContentMap.get(entry.id),
     metadata: {
-      "Boon Cost": `${entry.boonCost} slot${entry.boonCost !== 1 ? "s" : ""}`,
+      "Boon Cost": formatBoonCost(entry.boonCost),
     },
     builderActions: [{ entryId: entry.id, kind: "boon" as const }],
     system: "power",

@@ -32,6 +32,7 @@ import {
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
   buildEditionInfo,
+  DRAWBACK_PAIRING,
   editionCacheKey,
   type EditionInfo,
   getEditionInfo,
@@ -102,7 +103,7 @@ export async function getStaticPaths() {
   const noSuperseded = new Set<string>();
   const cascadedTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE, supersededSphereIds);
   const cascadedFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap, undefined, supersededSphereIds);
-  const cascadedDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap, undefined, supersededSphereIds);
+  const cascadedDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap, DRAWBACK_PAIRING.scopeOf, supersededSphereIds);
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, sphere] of sphereMap) {

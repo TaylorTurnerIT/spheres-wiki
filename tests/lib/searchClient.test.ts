@@ -580,7 +580,7 @@ describe("complete bounded search V90", () => {
           ok: true,
           json: async () => [
             {
-              url: "/power/casting-traditions/#wild-magic",
+              url: "/power/casting-traditions/drawbacks/wild-magic/",
               title: "Wild Magic",
               system: "Spheres of Power",
               type: "drawback",
@@ -590,7 +590,7 @@ describe("complete bounded search V90", () => {
               provenance: "pub:drop-dead-studios",
             },
             {
-              url: "/power/casting-traditions/#overcharge",
+              url: "/power/casting-traditions/boons/overcharge/",
               title: "Overcharge",
               system: "Spheres of Power",
               type: "boon",
@@ -600,7 +600,7 @@ describe("complete bounded search V90", () => {
               provenance: "pub:drop-dead-studios",
             },
             {
-              url: "/power/casting-traditions/#druidic",
+              url: "/power/casting-traditions/traditions/druidic/",
               title: "Druidic",
               system: "Spheres of Power",
               type: "tradition",
