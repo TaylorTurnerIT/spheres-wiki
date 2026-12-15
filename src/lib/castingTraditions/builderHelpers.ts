@@ -86,9 +86,16 @@ export type SelectedIds = {
   boons: string[];
 };
 
+export const SAVED_TRADITIONS_STORAGE_KEY =
+  "spheres-wiki:saved-casting-traditions";
+export const SAVED_TRADITIONS_SCHEMA_VERSION = 1;
+export const MAX_TRADITION_NAME_LENGTH = 200;
+const MAX_TRADITION_NOTES_LENGTH = 1000;
+
 export type SavedTraditionRecord = {
   id: string;
   name: string;
+  notes?: string;
   v: number;
   ts: number;
   traditionId?: string;
@@ -162,10 +169,18 @@ function finiteNumberOr(value: unknown, fallback: number): number {
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;
 }
 
+export function sanitizeTraditionNotes(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.replace(/\r\n?/g, "\n").trim();
+  return trimmed ? trimmed.slice(0, MAX_TRADITION_NOTES_LENGTH) : undefined;
+}
+
 function sanitizeSavedName(raw: unknown): string {
   if (typeof raw !== "string") return "Unnamed Tradition";
   const trimmed = raw.trim();
-  return trimmed ? trimmed.slice(0, 200) : "Unnamed Tradition";
+  return trimmed
+    ? trimmed.slice(0, MAX_TRADITION_NAME_LENGTH)
+    : "Unnamed Tradition";
 }
 
 export function sanitizeSavedTraditionRecord(
@@ -183,13 +198,15 @@ export function sanitizeSavedTraditionRecord(
   };
   const selected = store ? pruneSelectionForStore(rawIds, store) : rawIds;
   const cam = parseValidCam(rec.cam);
+  const notes = sanitizeTraditionNotes(rec.notes);
   const traditionId = resolveSavedTraditionId(rec.traditionId, store);
   const choices = sanitizeChoices(rec.choices);
 
   return {
     id: rec.id.trim().slice(0, 128),
     name: sanitizeSavedName(rec.name),
-    v: finiteNumberOr(rec.v, 1),
+    ...(notes ? { notes } : {}),
+    v: finiteNumberOr(rec.v, SAVED_TRADITIONS_SCHEMA_VERSION),
     ts: finiteNumberOr(rec.ts, Date.now()),
     ...(traditionId ? { traditionId } : {}),
     ...(choices ? { choices } : {}),
@@ -201,6 +218,33 @@ export function sanitizeSavedTraditionRecord(
     manualGDV: toNonNegativeInt(rec.manualGDV),
     manualBoonSlots: toNonNegativeInt(rec.manualBoonSlots),
   };
+}
+
+export function loadSavedTraditionsFromStorage(
+  storage: Pick<Storage, "getItem"> = localStorage,
+): SavedTraditionRecord[] {
+  try {
+    const raw = storage.getItem(SAVED_TRADITIONS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((item) => sanitizeSavedTraditionRecord(item))
+      .filter((item): item is SavedTraditionRecord => item !== null);
+  } catch {
+    return [];
+  }
+}
+
+export function saveSavedTraditionsToStorage(
+  records: SavedTraditionRecord[],
+  storage: Pick<Storage, "setItem"> = localStorage,
+): boolean {
+  try {
+    storage.setItem(SAVED_TRADITIONS_STORAGE_KEY, JSON.stringify(records));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // ── Serialization ───────────────────────────────────────────────────────────
@@ -269,7 +313,6 @@ function normalizeDrawbackSpheres(
   return { sphere, spheres };
 }
 
-// fallow-ignore-next-line complexity
 export function serializeDrawback(
   entry: DrawbackEntry,
   bodyHtml: string,
@@ -304,7 +347,6 @@ export function serializeDrawback(
   };
 }
 
-// fallow-ignore-next-line complexity
 export function serializeBoon(
   entry: BoonEntry,
   bodyHtml: string,
@@ -333,7 +375,6 @@ export function serializeBoon(
   };
 }
 
-// fallow-ignore-next-line complexity
 export function serializeTradition(
   entry: TraditionEntry,
   bookMetaMap: Map<string, BookMeta>,

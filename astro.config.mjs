@@ -41,6 +41,7 @@ const siteBase = "/";
 
 const SITEMAP_EXCLUDED_PATTERNS = [
   /\/casting-traditions\/tabs\//,
+  /\/casting-traditions\/share(?:\/|$)/,
   /\/import-queue(?:\/|$)/,
   /\/404(?:\.html|\/)?$/,
   ...Object.keys(CANONICAL_ARTICLE_ROUTES).map((key) => {

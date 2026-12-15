@@ -212,18 +212,25 @@ const deferredAnchorTabs = {
 
     <!-- Builder -->
     <div
+      id="builder"
       slot="builder"
       class="tradition-builder"
       data-builder-data-src={url("/power/casting-traditions/builder-data.json")}
+      data-base-url={url("/")}
     >
       <h2 class="builder-heading">Casting Tradition Builder</h2>
-      <p class="builder-intro">Build and export a custom casting tradition. Changes update in real time.</p>
+      <p class="builder-intro">Build, share, and export a custom casting tradition. Changes update in real time.</p>
 
       <div class="builder-layout">
         <div class="builder-controls">
           <div class="builder-section">
             <label class="builder-label" for="tb-name">Tradition Name</label>
-            <input id="tb-name" type="text" class="builder-input" placeholder="My Tradition" />
+            <input id="tb-name" type="text" class="builder-input" maxlength="200" placeholder="My Tradition" />
+          </div>
+
+          <div class="builder-section">
+            <label class="builder-label" for="tb-notes">Description / GM Notes <span class="builder-label-optional">(optional)</span></label>
+            <textarea id="tb-notes" class="builder-input builder-textarea" rows="3" maxlength="1000" placeholder="Campaign notes, flavor, or table rules included in share links and exports…"></textarea>
           </div>
 
           <div class="builder-section">
@@ -321,6 +328,11 @@ const deferredAnchorTabs = {
               <button id="tb-copy-btn" type="button" class="btn btn--solid">Copy</button>
               <button id="tb-reset-btn" type="button" class="btn">Reset to Defaults</button>
             </div>
+            <div class="builder-save-row builder-share-row">
+              <button id="tb-share-btn" type="button" class="btn btn--solid">Copy Share Link</button>
+              <button id="tb-preview-share-btn" type="button" class="btn">Open Share Preview</button>
+            </div>
+            <div id="tb-share-status" class="builder-share-status" role="status" aria-live="polite" hidden></div>
             <div class="builder-save-row builder-save-row--divider">
               <select id="tb-saved-traditions" class="builder-select" aria-label="Load saved tradition">
                 <option value="">— Load saved tradition —</option>
@@ -367,25 +379,34 @@ const deferredAnchorTabs = {
     readPreferences,
   } from "@/lib/contentPreferences";
   import {
+    SAVED_TRADITIONS_SCHEMA_VERSION,
     addDrawbackIdToSelection,
     filterBuilderStoreForPreferences,
     filterByText,
     groupBySphere,
     formatIncompatibleName,
+    loadSavedTraditionsFromStorage,
     parseValidCam,
     prerequisiteExcerpt,
     pruneSelectionForStore,
     sanitizeSavedTraditionRecord,
+    sanitizeTraditionNotes,
+    saveSavedTraditionsToStorage,
     isSafeFix,
     type BuilderStore,
     type ClientDrawback,
     type SavedTraditionRecord,
     type SelectedIds,
   } from "@/lib/castingTraditions/builderHelpers";
+  import {
+    type SharedTraditionPayload,
+    buildTraditionShareUrl,
+    decodeTraditionShareToken,
+    encodeTraditionShareToken,
+    extractShareTokenFromLocation,
+  } from "@/lib/castingTraditions/shareLink";
   import { escapeHtml } from "@/core/lib/html";
 
-  const SAVED_KEY = "spheres-wiki:saved-casting-traditions";
-  const SCHEMA_VERSION = 1;
   let cleanupTraditionBuilderPage = () => {};
   let cleanupBuilderActivation = () => {};
 
@@ -466,10 +487,41 @@ const deferredAnchorTabs = {
       return { drawbacks: selDrawbacks, sphereDrawbacks: selSphereDrawbacks, boons: selBoons };
     }
 
+    function getNotesValue(): string | undefined {
+      const notesEl = document.getElementById("tb-notes") as HTMLTextAreaElement | null;
+      return sanitizeTraditionNotes(notesEl?.value);
+    }
+
+    function getSharePayload(): SharedTraditionPayload {
+      const name = (document.getElementById("tb-name") as HTMLInputElement)?.value?.trim() || undefined;
+      const notes = getNotesValue();
+      return {
+        ...(name ? { name } : {}),
+        ...(notes ? { notes } : {}),
+        ...(selCam ? { cam: parseValidCam(selCam) } : {}),
+        camOverride,
+        manualGDV,
+        manualBoonSlots,
+        ...(selTraditionId ? { traditionId: selTraditionId } : {}),
+        ...(selChoices ? { choices: selChoices } : {}),
+        drawbacks: [...selDrawbacks],
+        sphereDrawbacks: [...selSphereDrawbacks],
+        boons: [...selBoons],
+      };
+    }
+
+    function showShareStatus(message: string) {
+      const el = document.getElementById("tb-share-status");
+      if (!el) return;
+      el.textContent = message;
+      el.hidden = !message;
+    }
+
     function getSelection() {
       return {
         traditionId: selTraditionId,
         name: (document.getElementById("tb-name") as HTMLInputElement)?.value || undefined,
+        notes: getNotesValue(),
         cam: selCam as any,
         camOverride: camOverride || undefined,
         manualGeneralDrawbackValue: manualGDV || undefined,
@@ -976,31 +1028,28 @@ const deferredAnchorTabs = {
       if (el) el.textContent = saveStatus;
     }
 
-    function buildSavedTraditionRecord(id: string, name: string) {
+    function buildSavedTraditionRecord(id: string, name: string): SavedTraditionRecord {
+      const notes = getNotesValue();
       return {
         id,
         name,
-        v: SCHEMA_VERSION,
+        ...(notes ? { notes } : {}),
+        v: SAVED_TRADITIONS_SCHEMA_VERSION,
         ts: Date.now(),
         ...(selTraditionId ? { traditionId: selTraditionId } : {}),
         ...(selChoices ? { choices: selChoices } : {}),
         drawbacks: selDrawbacks,
         sphereDrawbacks: selSphereDrawbacks,
         boons: selBoons,
-        cam: selCam,
+        cam: parseValidCam(selCam),
         camOverride,
         manualGDV,
         manualBoonSlots,
       };
     }
 
-    function persistSavedTraditions(saved: any[], activeId: string) {
-      try {
-        localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
-        saveStatus = "Saved";
-      } catch {
-        saveStatus = "Save failed";
-      }
+    function persistSavedTraditions(saved: SavedTraditionRecord[], activeId: string) {
+      saveStatus = saveSavedTraditionsToStorage(saved) ? "Saved" : "Save failed";
       updateSaveStatus();
       populateSavedDropdown(activeId);
     }
@@ -1029,16 +1078,7 @@ const deferredAnchorTabs = {
     }
 
     function loadSavedTraditions(): SavedTraditionRecord[] {
-      try {
-        const raw = localStorage.getItem(SAVED_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(parsed)) return [];
-        return parsed
-          .map((item) => sanitizeSavedTraditionRecord(item))
-          .filter((item): item is SavedTraditionRecord => item !== null);
-      } catch {
-        return [];
-      }
+      return loadSavedTraditionsFromStorage();
     }
 
     function populateSavedDropdown(selectId?: string) {
@@ -1086,13 +1126,15 @@ const deferredAnchorTabs = {
       if (loadTradSel) loadTradSel.value = selTraditionId ?? "";
       const nameInput = document.getElementById("tb-name") as HTMLInputElement;
       if (nameInput) nameInput.value = record.name;
+      const notesInput = document.getElementById("tb-notes") as HTMLTextAreaElement | null;
+      if (notesInput) notesInput.value = record.notes ?? "";
       onUpdate(true);
     }
 
     function deleteSavedTradition(id: string) {
       if (!confirm("Delete this saved tradition? This cannot be undone.")) return;
-      const saved = loadSavedTraditions().filter((s: any) => s.id !== id);
-      try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); } catch {}
+      const saved = loadSavedTraditions().filter((s) => s.id !== id);
+      saveSavedTraditionsToStorage(saved);
       populateSavedDropdown();
     }
 
@@ -1114,17 +1156,20 @@ const deferredAnchorTabs = {
       if (loadTradSel) loadTradSel.value = "";
       const nameInput = document.getElementById("tb-name") as HTMLInputElement;
       if (nameInput) nameInput.value = "";
+      const notesInput = document.getElementById("tb-notes") as HTMLTextAreaElement | null;
+      if (notesInput) notesInput.value = "";
       const detCheck = document.getElementById("tb-detailed-export") as HTMLInputElement;
       if (detCheck) detCheck.checked = false;
       const savedSel = document.getElementById("tb-saved-traditions") as HTMLSelectElement;
       if (savedSel) savedSel.value = "";
+      showShareStatus("");
       onUpdate(true);
     }
 
     function exportCatalog() {
       const saved = loadSavedTraditions();
       if (saved.length === 0) { alert("No saved traditions to export."); return; }
-      const blob = new Blob([JSON.stringify({ schemaVersion: SCHEMA_VERSION, traditions: saved }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ schemaVersion: SAVED_TRADITIONS_SCHEMA_VERSION, traditions: saved }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1156,7 +1201,7 @@ const deferredAnchorTabs = {
             existing.push(sanitized);
             existingIds.add(sanitized.id);
           }
-          try { localStorage.setItem(SAVED_KEY, JSON.stringify(existing)); saveStatus = "Imported"; } catch { saveStatus = "Import failed"; }
+          saveStatus = saveSavedTraditionsToStorage(existing) ? "Imported" : "Import failed";
           updateSaveStatus();
           populateSavedDropdown();
         } catch {
@@ -1197,6 +1242,7 @@ const deferredAnchorTabs = {
     }, { signal });
 
     document.getElementById("tb-name")?.addEventListener("input", () => onUpdate(), { signal });
+    document.getElementById("tb-notes")?.addEventListener("input", () => onUpdate(), { signal });
 
     document.getElementById("tb-load-tradition")?.addEventListener("change", (event) => {
       applySelectedTradition((event.target as HTMLSelectElement).value);
@@ -1237,6 +1283,43 @@ const deferredAnchorTabs = {
 
     document.getElementById("tb-save-btn")?.addEventListener("click", () => { manualSave(); }, { signal });
     document.getElementById("tb-reset-btn")?.addEventListener("click", () => resetDefaults(), { signal });
+
+    document.getElementById("tb-share-btn")?.addEventListener("click", async () => {
+      const btn = document.getElementById("tb-share-btn") as HTMLButtonElement | null;
+      const token = await encodeTraditionShareToken(getSharePayload());
+      if (signal.aborted) return;
+      const shareUrl = buildTraditionShareUrl(
+        token,
+        window.location.origin,
+        root.dataset.baseUrl ?? "/",
+      );
+      const copied = await navigator.clipboard
+        ?.writeText(shareUrl)
+        .then(() => true)
+        .catch(() => false);
+      if (signal.aborted) return;
+      if (copied) {
+        if (btn) {
+          btn.textContent = "Link Copied!";
+          schedule(() => { btn.textContent = "Copy Share Link"; }, 1800);
+        }
+        showShareStatus(`Share link copied (${shareUrl.length} chars).`);
+      } else {
+        showShareStatus(`Share link ready: ${shareUrl}`);
+      }
+    }, { signal });
+
+    document.getElementById("tb-preview-share-btn")?.addEventListener("click", async () => {
+      const token = await encodeTraditionShareToken(getSharePayload());
+      if (signal.aborted) return;
+      window.location.assign(
+        buildTraditionShareUrl(
+          token,
+          window.location.origin,
+          root.dataset.baseUrl ?? "/",
+        ),
+      );
+    }, { signal });
 
     document.getElementById("tb-saved-traditions")?.addEventListener("change", () => {
       const id = (document.getElementById("tb-saved-traditions") as HTMLSelectElement)?.value;
@@ -1302,7 +1385,7 @@ const deferredAnchorTabs = {
       if (selBoons.length) params.set("b", selBoons.join(","));
       if (selCam) params.set("cam", selCam);
       const url = new URL(window.location.href);
-      for (const key of ["d", "sd", "b", "cam"]) url.searchParams.delete(key);
+      for (const key of ["d", "sd", "b", "cam", "share", "t"]) url.searchParams.delete(key);
       for (const [k, v] of params) url.searchParams.set(k, v);
       const builderPanel = root.closest<HTMLElement>(".tab-panel");
       if (builderPanel && !builderPanel.hidden) {
@@ -1311,19 +1394,57 @@ const deferredAnchorTabs = {
       window.history.replaceState(window.history.state, "", url);
     }
 
-    function loadFromUrl() {
+    function applySharedPayload(decoded: SharedTraditionPayload) {
+      const hasTradition =
+        decoded.traditionId &&
+        store.traditions.some((t) => t.id === decoded.traditionId);
+      selTraditionId = hasTradition ? decoded.traditionId : undefined;
+      selChoices = decoded.choices
+        ? Object.fromEntries(
+            Object.entries(decoded.choices).map(([k, v]) => [k, [...v]]),
+          )
+        : undefined;
+      selDrawbacks = [...decoded.drawbacks];
+      selSphereDrawbacks = [...decoded.sphereDrawbacks];
+      selBoons = [...decoded.boons];
+      selCam = decoded.cam;
+      camOverride = decoded.camOverride;
+      manualGDV = decoded.manualGDV;
+      manualBoonSlots = decoded.manualBoonSlots;
+      const nameInput = document.getElementById("tb-name") as HTMLInputElement | null;
+      if (nameInput) nameInput.value = decoded.name ?? "";
+      const notesInput = document.getElementById("tb-notes") as HTMLTextAreaElement | null;
+      if (notesInput) notesInput.value = decoded.notes ?? "";
+    }
+
+    function loadLegacyUrlParams(): boolean {
       const params = new URLSearchParams(window.location.search);
       const d = params.get("d");
       const sd = params.get("sd");
       const b = params.get("b");
       const cam = params.get("cam");
-      // Only load from URL if there are actual parameters
       if (!d && !sd && !b && !cam) return false;
       if (d) selDrawbacks = d.split(",").filter(Boolean);
       if (sd) selSphereDrawbacks = sd.split(",").filter(Boolean);
       if (b) selBoons = b.split(",").filter(Boolean);
       if (cam) selCam = parseValidCam(cam);
       return true;
+    }
+
+    async function loadFromUrl(): Promise<"share" | "legacy" | false> {
+      const shareToken = extractShareTokenFromLocation({
+        search: window.location.search,
+      });
+      if (shareToken) {
+        const decoded = await decodeTraditionShareToken(shareToken);
+        if (signal.aborted) return false;
+        if (decoded) {
+          applySharedPayload(decoded);
+          return "share";
+        }
+        showShareStatus("The shared tradition link could not be decoded.");
+      }
+      return loadLegacyUrlParams() ? "legacy" : false;
     }
 
     document.addEventListener(
@@ -1350,7 +1471,8 @@ const deferredAnchorTabs = {
     });
 
     // ── Init ──────────────────────────────────────────────
-    loadFromUrl();
+    const loadedSource = await loadFromUrl();
+    if (signal.aborted) return null;
     const initialRaw = getSelectedIds();
     const initialPruned = pruneSelectionForStore(initialRaw, store);
     const prunedOnInit =
@@ -1360,17 +1482,22 @@ const deferredAnchorTabs = {
     selDrawbacks = initialPruned.drawbacks;
     selSphereDrawbacks = initialPruned.sphereDrawbacks;
     selBoons = initialPruned.boons;
+    if (loadedSource === "share" && prunedOnInit) {
+      showShareStatus(
+        "Some entries from this shared link are hidden by your Content Preferences and were omitted from the Builder.",
+      );
+    }
 
     populateTraditionDropdown();
     populateSphereFilter();
     populateSavedDropdown();
-    onUpdate(true, prunedOnInit);
+    onUpdate(true, prunedOnInit && loadedSource !== "share");
     return { toggleEntry, syncActionButtons };
   }
 
   function hasBuilderUrlState(): boolean {
     const params = new URLSearchParams(window.location.search);
-    return ["d", "sd", "b", "cam"].some((key) => Boolean(params.get(key)));
+    return ["share", "t", "d", "sd", "b", "cam"].some((key) => Boolean(params.get(key)));
   }
 
   function initializeBuilderPage() {
@@ -1486,6 +1613,10 @@ const deferredAnchorTabs = {
     }, { signal });
 
     if (hasBuilderUrlState()) {
+      const params = new URLSearchParams(window.location.search);
+      if ((params.get("share") || params.get("t")) && builderTab.getAttribute("aria-selected") !== "true") {
+        builderTab.click();
+      }
       runBuilderInit((api) => api?.syncActionButtons());
     } else {
       initializeWhenVisible();
@@ -1966,9 +2097,32 @@ const deferredAnchorTabs = {
 
   .builder-save-row {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--sp-2);
     align-items: center;
     margin-bottom: var(--sp-2);
+  }
+
+  .builder-label-optional {
+    font-family: var(--font-body);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+
+  .builder-textarea {
+    resize: vertical;
+    min-height: 4.5rem;
+    line-height: 1.45;
+  }
+
+  .builder-share-status {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    margin: 0 0 var(--sp-2);
+    overflow-wrap: anywhere;
   }
 
   .builder-save-row--divider {

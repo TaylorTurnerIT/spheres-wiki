@@ -5,7 +5,7 @@ type: article
 tags: []
 ---
 
-*Last updated: 2026-12-14.*
+*Last updated: 2026-12-15.*
 
 Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts.
 
@@ -80,13 +80,13 @@ This site writes small values to your browser's local and session storage to rem
     <tr>
       <td><code>spheres-wiki:saved-casting-traditions</code></td>
       <td>localStorage</td>
-      <td>Stores named saved casting traditions created via the Save button in the Casting Tradition Builder. Each record includes a stable id, display name, updated timestamp, schema version, and compact selection state</td>
+      <td>Stores named saved casting traditions created via the Save button in the Casting Tradition Builder or the Save to My Traditions button on a shared tradition preview. Each record includes a stable id, display name, optional notes, updated timestamp, schema version, and compact selection state</td>
       <td>Indefinite until deleted via the Builder's Delete button or browser data clear. Users can export saved traditions as a portable JSON backup via the Export Catalog button, and import them via the Import Catalog button. Reset to Defaults clears the active builder state without deleting saved traditions</td>
     </tr>
   </tbody>
 </table>
 
-**Casting Tradition Builder data:** Saved builder storage contains only user-created tradition selections (`spheres-wiki:saved-casting-traditions`). It does not contain rendered HTML, personal information, or analytics data. Active builder selections live in the page URL query string so links remain shareable without writing draft data to browser storage. The Reset to Defaults button in the Builder resets the active form state without deleting saved traditions. The Delete button in the Builder removes a single saved tradition from <code>spheres-wiki:saved-casting-traditions</code> after confirmation. The Export Catalog button downloads all saved traditions as a portable JSON file; the Import Catalog button accepts a JSON backup and offers merge or replace behavior.
+**Casting Tradition Builder data:** Saved builder storage contains only user-created tradition selections (`spheres-wiki:saved-casting-traditions`). It does not contain rendered HTML, personal information, or analytics data. Active builder selections live in the page URL query string, and shareable tradition links encode custom tradition data inside the URL hash fragment (`#v1.…`) so shared payloads stay client-side without being sent to server logs or writing draft data to browser storage. The Reset to Defaults button in the Builder resets the active form state without deleting saved traditions. The Delete button in the Builder removes a single saved tradition from <code>spheres-wiki:saved-casting-traditions</code> after confirmation. The Export Catalog button downloads all saved traditions as a portable JSON file; the Import Catalog button accepts a JSON backup and offers merge or replace behavior.
 
 You can clear all stored values via your browser's developer tools (Application → Storage → Clear site data) or by clearing browser data for this site.
 

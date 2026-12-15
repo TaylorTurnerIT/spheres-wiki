@@ -863,4 +863,25 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       expect(src.toLowerCase()).not.toContain("beta");
     }
   });
+
+  it("wires shareable custom Casting Tradition links, preview SEO, and #builder anchor", () => {
+    const sharePage = readSrc(
+      "src/pages/power/casting-traditions/share/index.astro",
+    );
+    const builderPage = readSrc(
+      "src/pages/power/casting-traditions/index.astro",
+    );
+    const astroConfig = readSrc("astro.config.mjs");
+
+    expect(sharePage).toContain("pagefindIgnore={true}");
+    expect(sharePage).toContain("noindex={true}");
+    expect(sharePage).toContain("data-shared-tradition-page");
+    expect(sharePage).toContain('class="detail-summary"');
+    expect(sharePage).not.toContain("border-left:");
+    expect(builderPage).toContain('id="builder"');
+    expect(builderPage).toContain('id="tb-share-btn"');
+    expect(builderPage).toContain('id="tb-preview-share-btn"');
+    expect(builderPage).toContain('id="tb-notes"');
+    expect(astroConfig).toContain("/\\/casting-traditions\\/share(?:\\/|$)/");
+  });
 });

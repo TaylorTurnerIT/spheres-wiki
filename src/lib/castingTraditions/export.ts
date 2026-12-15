@@ -52,8 +52,10 @@ export function exportTraditionMarkdown(
   detailed = false,
 ): string {
   const state = buildTraditionState(selection, data);
+  const notes = selection.notes?.trim();
   const lines = [
     `# ${selection.name || "Custom Tradition"}`,
+    ...(notes ? ["", notes, ""] : []),
     `**Casting Ability Modifier:** ${selection.cam?.toUpperCase() ?? "Choose one"}`,
     `**Drawbacks:** ${formatRefs(state.drawbacks)}`,
   ];
@@ -93,9 +95,11 @@ export function exportTraditionJson(
   data: TraditionData,
 ): string {
   const state = buildTraditionState(selection, data);
+  const notes = selection.notes?.trim();
   return JSON.stringify(
     {
       name: selection.name ?? "Custom Tradition",
+      ...(notes ? { notes } : {}),
       cam: selection.cam,
       camOverride: selection.camOverride ?? false,
       manualDrawbackOverride: selection.manualGeneralDrawbackValue ?? 0,
