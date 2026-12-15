@@ -15,6 +15,13 @@ import {
   updateQueueEntryStatus,
   writeImportQueue,
 } from "./lib/import-queue.mjs";
+import {
+  assertCleanReviewNotes,
+  assertSafePromotedEntryPath,
+  parseVerificationVerdict,
+  validatePromotedBookYaml,
+  validatePromotedMarkdown,
+} from "./lib/import-queue-guards.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -160,6 +167,7 @@ function maybeCopyBookYaml({
   const gitBookPath = `src/content/${bookSlug}/_book.yaml`;
   const rawYaml = gitShow(repoDir, queueRef, gitBookPath);
   if (rawYaml === null) return;
+  validatePromotedBookYaml(rawYaml, gitBookPath);
 
   if (!dryRun) {
     fs.mkdirSync(path.dirname(localPath), { recursive: true });
@@ -203,11 +211,13 @@ function handleMarkStatusMode(opts, status, slugs, reviewNotes) {
   if (slugs.length === 0) {
     throw new Error(`No slugs specified for status "${status}".`);
   }
+  const cleanNotes =
+    reviewNotes !== undefined ? assertCleanReviewNotes(reviewNotes) : undefined;
   let queue = readImportQueue(opts.queueFile);
   for (const slug of slugs) {
     queue = updateQueueEntryStatus(queue, slug, {
       status,
-      ...(reviewNotes !== undefined ? { reviewNotes } : {}),
+      ...(cleanNotes !== undefined ? { reviewNotes: cleanNotes } : {}),
     });
   }
   if (!opts.dryRun) {
@@ -218,6 +228,41 @@ function handleMarkStatusMode(opts, status, slugs, reviewNotes) {
     dryRun: opts.dryRun,
     updatedSlugs: slugs,
     counts: summarizeCounts(queue.items),
+  };
+}
+
+function handleApplyVerdictMode(opts) {
+  const rawJson = fs.readFileSync(opts.applyVerdict, "utf8");
+  const verdict = parseVerificationVerdict(rawJson);
+  const slug = opts.verdictSlug ?? verdict.slug;
+  if (!slug) {
+    throw new Error(
+      "--apply-verdict requires a slug in the verdict JSON or via --slug <slug>.",
+    );
+  }
+  const queue = readImportQueue(opts.queueFile);
+  const existing = queue.items.find((item) => item.slug === slug);
+  if (!existing) {
+    throw new Error(`Queue item not found for slug "${slug}".`);
+  }
+  if (verdict.archiveSha && verdict.archiveSha !== existing.archiveSha) {
+    throw new Error(
+      `Stale verification verdict for "${slug}": expected archiveSha "${existing.archiveSha}", got "${verdict.archiveSha}".`,
+    );
+  }
+  const nextQueue = updateQueueEntryStatus(queue, slug, {
+    status: verdict.verdict,
+    reviewNotes: verdict.notes || null,
+  });
+  if (!opts.dryRun) {
+    writeImportQueue(opts.queueFile, nextQueue);
+  }
+  return {
+    mode: "apply-verdict",
+    dryRun: opts.dryRun,
+    updatedSlugs: [slug],
+    verdict: verdict.verdict,
+    counts: summarizeCounts(nextQueue.items),
   };
 }
 
@@ -233,7 +278,7 @@ function promoteEntryFiles(entry, ctx) {
   } = ctx;
 
   for (const rawRel of entry.files ?? []) {
-    const { contentRel, gitPath } = toGitAndContentPaths(rawRel);
+    const { contentRel, gitPath } = assertSafePromotedEntryPath(rawRel);
     const destPath = resolveSafeContentDest(
       contentDir,
       contentRel,
@@ -256,6 +301,7 @@ function promoteEntryFiles(entry, ctx) {
         `Missing file "${gitPath}" on ref "${queueRef}" for slug "${entry.slug}".`,
       );
     }
+    validatePromotedMarkdown(content, gitPath);
     if (!dryRun) {
       fs.mkdirSync(path.dirname(destPath), { recursive: true });
       fs.writeFileSync(destPath, content, "utf8");
@@ -401,6 +447,7 @@ function handleReconcileMainMode(opts) {
 /**
  * @typedef {{ mode: "list", archiveHead: string | null, updatedAt: string | null, counts: { pending: number, needsReview: number, validated: number, total: number }, items: import("./lib/import-queue.mjs").ImportQueueItem[] }} PromoteListResult
  * @typedef {{ mode: "mark-needs-review" | "mark-validated", dryRun: boolean, updatedSlugs: string[], counts: { pending: number, needsReview: number, validated: number, total: number } }} PromoteMarkResult
+ * @typedef {{ mode: "apply-verdict", dryRun: boolean, updatedSlugs: string[], verdict: "validated" | "needs-review", counts: { pending: number, needsReview: number, validated: number, total: number } }} PromoteVerdictResult
  * @typedef {{ mode: "promote", dryRun: boolean, queueRef: string, promotedSlugs: string[], promotedFiles: string[], copiedBookYamls: string[], queuePruned: boolean, stateUpdated: boolean, advancedStateSha: string | null, remainingCount: number }} PromoteRunResult
  * @typedef {{ mode: "reconcile-main", dryRun: boolean, reconcileRef: string, prunedSlugs: string[], remainingCount: number, queueUpdated: boolean }} PromoteReconcileResult
  */
@@ -408,11 +455,14 @@ function handleReconcileMainMode(opts) {
 /**
  * Execute a queue management / promotion action.
  * @param {ReturnType<typeof parsePromoteCli>} opts
- * @returns {PromoteListResult | PromoteMarkResult | PromoteRunResult | PromoteReconcileResult}
+ * @returns {PromoteListResult | PromoteMarkResult | PromoteVerdictResult | PromoteRunResult | PromoteReconcileResult}
  */
 export function runPromoteCli(opts) {
   if (opts.list) return handleListMode(opts);
   if (opts.reconcileMain) return handleReconcileMainMode(opts);
+  if (opts.applyVerdict) {
+    return handleApplyVerdictMode(opts);
+  }
   if (opts.markNeedsReview) {
     if (opts.notes === undefined) {
       throw new Error("--mark-needs-review requires --notes <text>.");
@@ -431,7 +481,7 @@ export function runPromoteCli(opts) {
     return handlePromoteMode(opts);
   }
   throw new Error(
-    "Usage: promote-import-queue.mjs (--list | --reconcile-main <ref> | --mark-needs-review <slug> --notes <text> | --mark-validated <slugs> | --promote <slugs> | --all-validated)",
+    "Usage: promote-import-queue.mjs (--list | --reconcile-main <ref> | --apply-verdict <json-file> [--slug <slug>] | --mark-needs-review <slug> --notes <text> | --mark-validated <slugs> | --promote <slugs> | --all-validated)",
   );
 }
 
@@ -443,6 +493,8 @@ export function parsePromoteCli(argv) {
     options: {
       list: { type: "boolean", default: false },
       "reconcile-main": { type: "string" },
+      "apply-verdict": { type: "string" },
+      slug: { type: "string" },
       "mark-needs-review": { type: "string" },
       "mark-validated": { type: "string", multiple: true },
       notes: { type: "string" },
@@ -464,6 +516,10 @@ export function parsePromoteCli(argv) {
   return {
     list: Boolean(values.list),
     reconcileMain: values["reconcile-main"]?.trim() || null,
+    applyVerdict: values["apply-verdict"]
+      ? path.resolve(values["apply-verdict"])
+      : null,
+    verdictSlug: values.slug?.trim() || null,
     markNeedsReview: values["mark-needs-review"]?.trim() || null,
     markValidated: splitSlugList(values["mark-validated"]),
     notes: values.notes,

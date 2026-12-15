@@ -620,7 +620,92 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
       expect(promoteRes.queuePruned).toBe(true);
       expect(promoteRes.stateUpdated).toBe(false); // pending-page still remains
 
-      // Promote remaining item -> advances state SHA to arch-1
+      // Promoting pending-page while it still contains raw <script> is blocked deterministically (#267/#268).
+      expect(() =>
+        runPromoteCli(
+          parsePromoteCli([
+            "--promote",
+            "pending-page",
+            "--queue-ref",
+            "import-queue",
+            "--repo-dir",
+            repoDir,
+            "--content-dir",
+            path.join(repoDir, "src/content"),
+            "--queue-file",
+            qFile,
+            "--state-file",
+            path.join(repoDir, "docs/wikidot-sync-state.json"),
+            "--prune-queue",
+          ]),
+        ),
+      ).toThrow(/Security validation failed/);
+
+      // Clean the entry on import-queue, apply an isolated-verifier verdict JSON, then promote -> advances state SHA.
+      git(repoDir, ["add", "."]);
+      git(repoDir, ["commit", "-m", "commit promoted validated-page"]);
+      git(repoDir, ["checkout", "import-queue"]);
+      fs.writeFileSync(
+        path.join(bookDir, "power/articles/pending-page.md"),
+        [
+          "---",
+          "id: pending-page",
+          "name: Pending Page",
+          "tags: []",
+          "---",
+          "",
+          "Safe prose paragraph after review.",
+          "",
+        ].join("\n"),
+      );
+      git(repoDir, ["add", "."]);
+      git(repoDir, ["commit", "-m", "clean pending page"]);
+      git(repoDir, ["checkout", "main"]);
+
+      const verdictFile = path.join(repoDir, "verdict.json");
+      fs.writeFileSync(
+        verdictFile,
+        JSON.stringify({
+          slug: "pending-page",
+          archiveSha: "arch-1",
+          verdict: "validated",
+          notes: "Clean prose verified.",
+        }),
+      );
+      const verdictRes = runPromoteCli(
+        parsePromoteCli([
+          "--apply-verdict",
+          verdictFile,
+          "--queue-file",
+          qFile,
+        ]),
+      );
+      if (verdictRes.mode !== "apply-verdict") {
+        throw new Error(`Expected apply-verdict mode, got ${verdictRes.mode}`);
+      }
+      expect(verdictRes.verdict).toBe("validated");
+
+      // Stale archiveSha verdict must be rejected.
+      fs.writeFileSync(
+        verdictFile,
+        JSON.stringify({
+          slug: "pending-page",
+          archiveSha: "stale-sha",
+          verdict: "validated",
+          notes: "Stale verdict.",
+        }),
+      );
+      expect(() =>
+        runPromoteCli(
+          parsePromoteCli([
+            "--apply-verdict",
+            verdictFile,
+            "--queue-file",
+            qFile,
+          ]),
+        ),
+      ).toThrow(/Stale verification verdict/);
+
       const promoteRest = runPromoteCli(
         parsePromoteCli([
           "--promote",
@@ -696,6 +781,33 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
               files: ["/etc/passwd"],
             },
             {
+              slug: "workflow-entry",
+              title: "Workflow Entry",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-1",
+              files: [".github/workflows/deploy.yml"],
+            },
+            {
+              slug: "script-entry",
+              title: "Script Entry",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-1",
+              files: ["scripts/validate.mjs"],
+            },
+            {
+              slug: "non-md-entry",
+              title: "Non MD Entry",
+              category: "article",
+              system: "power",
+              changeType: "new",
+              archiveSha: "arch-1",
+              files: ["src/content/book/power/articles/evil.mjs"],
+            },
+            {
               slug: ".",
               title: "Single Dot",
               category: "article",
@@ -712,7 +824,14 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
       git(repoDir, ["commit", "-m", "unsafe queue entries"]);
       git(repoDir, ["branch", "-M", "import-queue"]);
 
-      for (const badSlug of ["escape-entry", "dot-book", "abs-entry"]) {
+      for (const badSlug of [
+        "escape-entry",
+        "dot-book",
+        "abs-entry",
+        "workflow-entry",
+        "script-entry",
+        "non-md-entry",
+      ]) {
         expect(() =>
           runPromoteCli(
             parsePromoteCli([

@@ -21,7 +21,7 @@ Technological firearms (such as the plasma pistol, plasma rifle, and plasma thro
 | Rifle, Mosin-Nagant | 1d8 | 1d10 | x4 | 80 ft. | 1 | 5 | 9 lbs. | B and P | touch |
 | Machine Gun, Light | 1d10 | 2d6 | x4 | 100 ft. | 1-2 | 20, 30, or 40 | 20 lbs. | B and P | automatic, touch |
 
-<!-- -->
+---
 
 | Technological Firearms | Dmg (S) | Dmg (M) | Critical | Range | Capacity | Charge Use | Weight | Type | Special |
 |---|---|---|---|---|---|---|---|---|---|

@@ -7,6 +7,7 @@ import { parse as parseYaml } from "yaml";
 import { inferFromPath } from "../src/lib/inferFromPath.ts";
 import { validateClassTable } from "./lib/class-table-validation.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
+import { findContentSecurityViolations } from "./lib/content-security.mjs";
 import {
   validateEntryTags,
   validateTagDefinition,
@@ -205,6 +206,14 @@ function validateBodyMarkup(bodyText, relPath) {
   return failed;
 }
 
+function validateContentSecurity(fullContent, relPath) {
+  const violations = findContentSecurityViolations(fullContent, relPath);
+  for (const violation of violations) {
+    console.error(`${violation.name} in ${relPath} — ${violation.hint}.`);
+  }
+  return violations.length > 0;
+}
+
 if (!fs.existsSync(contentDir)) {
   console.log("Content directory does not exist.");
   process.exit(0);
@@ -252,6 +261,9 @@ for (const filePath of allFiles) {
     inferred.system ?? frontmatter.system ?? bookSystems.get(bookSlug);
 
   if (validateEntryEdition(frontmatter.edition, effectiveSystem, relPath)) {
+    hasError = true;
+  }
+  if (validateContentSecurity(content, relPath)) {
     hasError = true;
   }
 
