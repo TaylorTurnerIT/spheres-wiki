@@ -1,12 +1,15 @@
 ---
 /**
  * Canonical entry detail page shell — breadcrumb, Pagefind meta/filter spans,
- * system-colored page title, tag row, optional edition switcher and
- * prerequisites line, rendered body, and the right rail. Talent, feat,
- * class-trait, and magic item detail routes share it (SPEC V48/V49).
- * Slots: `after-meta` (below the tags), `rail-top` (above the source book).
+ * system-colored page title, tag row, optional edition switcher, unified
+ * metadata summary card, rendered body, and the right rail (TOC, errata,
+ * source book). All entry detail routes share it (SPEC V48/V49).
+ * Slots: `after-meta` (below the tags), `after-body` (below the description).
  */
 import WikiPage from "@/layouts/WikiPage.astro";
+import DetailSummaryCard, {
+  type DetailMetaValue,
+} from "@/components/DetailSummaryCard.astro";
 import SourceBookCallout from "@/components/SourceBookCallout.astro";
 import TagBadge from "@/core/components/TagBadge.astro";
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
@@ -59,9 +62,9 @@ interface Props {
   pagefindMeta?: Record<string, string>;
   /** Renders as a "Prerequisites:" line below the title rule (V43) */
   prerequisites?: string;
-  /** Structured key/value metadata rows rendered above the body */
-  metadata?: Record<string, string>;
-  /** Linked entry lists (e.g. Drawbacks, Boons, Incompatible, Replaces) rendered below the body */
+  /** Structured key/value metadata rows rendered inside the unified top summary card */
+  metadata?: Record<string, DetailMetaValue>;
+  /** Linked entry lists (e.g. Drawbacks, Boons, Incompatible, Replaces, Alters) inside the unified top summary card */
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
   /** Exclude this detail page from Pagefind search indexing */
   pagefindIgnore?: boolean;
@@ -97,8 +100,6 @@ const {
   entryPolicy = spheresEntryPolicy,
 } = Astro.props;
 
-const metaEntries = metadata ? Object.entries(metadata) : [];
-
 const sysConfig = resolveSystem(system)!;
 const provenance = entryPolicy.classifyProvenance({
   sourceBook,
@@ -123,8 +124,7 @@ const patchBookTitles = [
   ),
 ];
 const hasErrata = patchBookTitles.length > 0;
-const hasRailTop = Astro.slots.has("rail-top");
-const hasRail = hasSourceBook || hasRailTop || hasDetailToc || hasErrata;
+const hasRail = hasSourceBook || hasDetailToc || hasErrata;
 const pageDescription = summary || extractEntrySummary(body) || undefined;
 const prerequisitesHtml = prerequisites
   ? await renderPrerequisitesHtml(prerequisites, { edition: entryEdition, system })
@@ -169,15 +169,7 @@ const prerequisitesHtml = prerequisites
         </p>
       )}
 
-      {metaEntries.length > 0 && (
-        <div class="detail-meta-block">
-          {metaEntries.map(([label, value]) => (
-            <div class="detail-meta-row">
-              <strong>{label}:</strong> {value}
-            </div>
-          ))}
-        </div>
-      )}
+      <DetailSummaryCard metadata={metadata} entryLists={entryLists} />
 
       {Content
         ? <div class="entry-description"><Content /></div>
@@ -186,27 +178,11 @@ const prerequisitesHtml = prerequisites
           : <p class="entry-description"><em>Description coming soon.</em></p>
       }
 
-      {entryLists.length > 0 && (
-        <div class="detail-meta-block detail-meta-block--after">
-          {entryLists.map((list) => (
-            <div class="detail-meta-row">
-              <strong>{list.label}:</strong>{" "}
-              {list.items.map((item) => (
-                <span class="detail-meta-item">
-                  {item.href ? <a href={item.href}>{item.name}</a> : item.name}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      )}
-
       <slot name="after-body" />
     </div>
 
     {hasRail && (
       <aside class="right-rail" aria-label="Page contents">
-        <slot name="rail-top" />
         {hasDetailToc && (
           <nav class="toc detail-toc" aria-label="On this page">
             <p class="toc-title">On This Page</p>
@@ -255,48 +231,9 @@ const prerequisitesHtml = prerequisites
     color: var(--clr-active);
     font-weight: 500;
   }
-  .detail-meta-block {
-    font-size: var(--fs-sm);
-    margin: 0 0 var(--sp-4);
-    padding-bottom: var(--sp-3);
-    border-bottom: 1px solid var(--clr-border);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .detail-meta-block--after {
-    margin: var(--sp-4) 0 0;
-    padding: var(--sp-3) 0 0;
-    border-bottom: none;
-    border-top: 1px solid var(--clr-border);
-  }
-  .detail-meta-row strong {
-    font-weight: 600;
-  }
-  .detail-meta-row a {
-    color: var(--clr-active);
-    text-decoration: none;
-  }
-  .detail-meta-row a:hover {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .detail-meta-item + .detail-meta-item::before {
-    content: ", ";
-  }
-  .right-rail :global(.detail-rail-links) {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-    font-size: var(--fs-sm);
-  }
-  .right-rail :global(.detail-rail-links a) {
-    color: var(--clr-active);
-    text-decoration: none;
-  }
-  .right-rail :global(.detail-rail-links a:hover) {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  .entry-description > :global(hr:first-child),
+  .entry-description > :global(hr:last-child) {
+    display: none;
   }
   .detail-toc {
     width: 100%;

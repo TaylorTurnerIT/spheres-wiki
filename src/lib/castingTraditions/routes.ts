@@ -80,6 +80,10 @@ export function formatBoonCost(boonCost: number): string {
   return `${boonCost} slot${boonCost !== 1 ? "s" : ""}`;
 }
 
+function capitalizeLabel(value: string): string {
+  return value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+}
+
 /** Build display metadata rows for a casting tradition card or detail page. */
 export function buildTraditionMetadata(
   tradition: Pick<TraditionEntry, "magicType" | "cam">,
@@ -87,7 +91,7 @@ export function buildTraditionMetadata(
 ): Record<string, string> {
   return {
     ...(includeMagicType && tradition.magicType
-      ? { "Magic Type": tradition.magicType }
+      ? { "Magic Type": capitalizeLabel(tradition.magicType) }
       : {}),
     "Casting Ability Modifier": formatTraditionCam(tradition.cam),
   };
@@ -99,7 +103,7 @@ export function buildDrawbackMetadata(
 ): Record<string, string> {
   return {
     Type: drawbackCategoryLabel(drawback),
-    ...(drawback.buyoff ? { Buyoff: drawback.buyoff } : {}),
+    ...(drawback.buyoff ? { Buyoff: capitalizeLabel(drawback.buyoff) } : {}),
     ...(drawback.repeat?.max && drawback.repeat.max > 1
       ? { "Max Repeat": String(drawback.repeat.max) }
       : {}),

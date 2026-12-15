@@ -484,7 +484,7 @@ describe("class-feature and archetype-feature route helpers", () => {
       feature: "shifter-bestial-trait",
     });
     expect(cfPaths[0].props.metadata).toEqual({
-      Class: "Shifter",
+      Class: { text: "Shifter", href: "/power/classes/shifter/" },
       Level: "1st, 3rd",
     });
     expect(cfPaths[0].props.childTraits).toEqual([
@@ -524,13 +524,14 @@ describe("class-feature and archetype-feature route helpers", () => {
       { label: "Apex Shifter", href: "/power/classes/shifter/apex-shifter/" },
       { label: "Apex Form" },
     ]);
-    expect(apexPath?.props.railLinks).toEqual([
-      {
-        label: "← Apex Shifter",
-        href: "/power/classes/shifter/apex-shifter/#apex-form",
+    expect(apexPath?.props.metadata).toEqual({
+      Class: { text: "Shifter", href: "/power/classes/shifter/" },
+      Archetype: {
+        text: "Apex Shifter",
+        href: "/power/classes/shifter/apex-shifter/",
       },
-      { label: "← Shifter class", href: "/power/classes/shifter/" },
-    ]);
+      Level: "1st",
+    });
     expect(apexPath?.props.entryLists).toEqual([
       {
         label: "Replaces",
@@ -556,12 +557,14 @@ describe("class-feature and archetype-feature route helpers", () => {
       },
       { label: "Combat Training" },
     ]);
-    expect(pf1ePath?.props.railLinks).toEqual([
-      {
-        label: "← Spheres Fighter",
-        href: "/might/classes/fighter/spheres-fighter/#spheres-fighter-combat-training",
+    expect(pf1ePath?.props.metadata).toEqual({
+      Class: "Fighter",
+      Archetype: {
+        text: "Spheres Fighter",
+        href: "/might/classes/fighter/spheres-fighter/",
       },
-    ]);
+      Level: "1st",
+    });
 
     const acfPath = afPaths.find(
       (p) => p.params.feature === "shifter-enhanced-defense",
@@ -579,10 +582,11 @@ describe("class-feature and archetype-feature route helpers", () => {
       { label: "Alternate Class Features" },
       { label: "Enhanced Defense" },
     ]);
-    // ACF back-link points to the class page without a dead hash anchor
-    expect(acfPath?.props.railLinks).toEqual([
-      { label: "← Shifter class", href: "/power/classes/shifter/" },
-    ]);
+    expect(acfPath?.props.metadata).toEqual({
+      Class: { text: "Shifter", href: "/power/classes/shifter/" },
+      Archetype: "Alternate Class Feature",
+      Level: "2nd",
+    });
   });
 
   it("records canonicalClassName on class-feature and canonicalArchetypeId on archetype-feature during identity rewrite", () => {

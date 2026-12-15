@@ -90,9 +90,6 @@ const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});
   metadata={metadata}
   pagefindIgnore={true}
 >
-  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-    <a href={`${classHref}#${feature.id}`}>← {cls.name} class</a>
-  </nav>
   {childTraits.length > 0 && (
     <section
       slot="after-body"
@@ -113,9 +110,7 @@ const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});
 
 <style>
   .feature-options-section {
-    margin-top: var(--sp-5);
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--clr-border);
+    margin-top: var(--sp-6);
   }
   .feature-options-heading {
     font-family: var(--font-display);

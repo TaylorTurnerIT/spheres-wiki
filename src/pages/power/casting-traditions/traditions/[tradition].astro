@@ -122,6 +122,10 @@ const headings = rendered?.headings ?? [];
 const orderedTagIds = buildOrderedTagIds(tradition, bookMetaMap, tagMap);
 const categoryLabel = traditionCategoryLabel(tradition);
 const tabHref = url(`/power/casting-traditions/#${traditionTabAnchor(tradition)}`);
+const tabLabel =
+  tradition.traditionKind === "standard"
+    ? "Standard Traditions"
+    : "Custom Traditions";
 const metadata = {
   Type: categoryLabel,
   ...buildTraditionMetadata(tradition, true),
@@ -135,6 +139,7 @@ const metadata = {
     { label: "Home", href: url("/") },
     { label: sysConfig.label, href: url("/power/") },
     { label: "Casting Traditions", href: url("/power/casting-traditions/") },
+    { label: tabLabel, href: tabHref },
     { label: tradition.name },
   ]}
   name={tradition.name}
@@ -159,9 +164,4 @@ const metadata = {
     type: "tradition",
     system: sysConfig.label,
   }}
->
-  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-    <a href={tabHref}>← {tradition.traditionKind === "standard" ? "Standard Traditions" : "Custom Traditions"}</a>
-    <a href={url("/power/casting-traditions/")}>Casting Traditions</a>
-  </nav>
-</EntryDetailPage>
+/>

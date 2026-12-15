@@ -151,6 +151,10 @@ const DrawbackContent = rendered?.Content ?? null;
 const headings = rendered?.headings ?? [];
 const orderedTagIds = buildOrderedTagIds(drawback, bookMetaMap, tagMap);
 const tabHref = url(`/power/casting-traditions/#${drawbackTabAnchor(drawback)}`);
+const tabLabel =
+  drawback.drawbackKind === "general"
+    ? "General Drawbacks"
+    : "Sphere-Specific Drawbacks";
 const categoryLabel = drawbackCategoryLabel(drawback);
 const entryLists = [
   ...(spheres.length > 0
@@ -177,6 +181,7 @@ const entryLists = [
     { label: "Home", href: url("/") },
     { label: sysConfig.label, href: url("/power/") },
     { label: "Casting Traditions", href: url("/power/casting-traditions/") },
+    { label: tabLabel, href: tabHref },
     { label: drawback.name },
   ]}
   name={drawback.name}
@@ -202,11 +207,4 @@ const entryLists = [
     type: "drawback",
     system: sysConfig.label,
   }}
->
-  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-    <a href={tabHref}>← {categoryLabel}s</a>
-    {spheres.map((s) => (
-      <a href={url(`/power/${s.id}/`)}>← {s.name} sphere</a>
-    ))}
-  </nav>
-</EntryDetailPage>
+/>

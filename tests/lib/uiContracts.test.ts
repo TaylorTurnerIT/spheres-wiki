@@ -498,7 +498,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       "const hasSourceBook = isDisplayableSourceBook(sourceBook);",
     );
     expect(entryDetail).toContain(
-      "const hasRail = hasSourceBook || hasRailTop || hasDetailToc || hasErrata;",
+      "const hasRail = hasSourceBook || hasDetailToc || hasErrata;",
     );
     expect(entryDetail).toMatch(/\{hasRail && \(\s*<aside class="right-rail"/);
     expect(entryDetail).toContain("<SourceBookCallout book={sourceBook} />");
@@ -511,7 +511,12 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(callout).toContain(".source-callout-wrapper {");
 
     expect(entryDetail).toContain("content-columns--single");
-    expect(entryDetail).toContain("detail-rail-links");
+    expect(entryDetail).toContain("<DetailSummaryCard");
+    expect(readSrc("src/components/DetailSummaryCard.astro")).toContain(
+      "detail-summary",
+    );
+    expect(entryDetail).not.toContain("detail-rail-links");
+    expect(entryDetail).not.toContain('slot name="rail-top"');
     expect(entryDetail).toContain("detail-toc");
     expect(entryDetail).toContain("<ErrataNotice");
     expect(entryDetail).toContain("renderPrerequisitesHtml");

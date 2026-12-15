@@ -120,6 +120,7 @@ const entryLists =
     { label: "Home", href: url("/") },
     { label: sysConfig.label, href: url("/power/") },
     { label: "Casting Traditions", href: url("/power/casting-traditions/") },
+    { label: "Boons", href: url("/power/casting-traditions/#boons") },
     { label: boon.name },
   ]}
   name={boon.name}
@@ -144,9 +145,4 @@ const entryLists =
     type: "boon",
     system: sysConfig.label,
   }}
->
-  <nav slot="rail-top" class="detail-rail-links" aria-label="Related pages">
-    <a href={url("/power/casting-traditions/#boons")}>← Boons</a>
-    <a href={url("/power/casting-traditions/")}>Casting Traditions</a>
-  </nav>
-</EntryDetailPage>
+/>
