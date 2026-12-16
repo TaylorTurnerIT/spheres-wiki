@@ -91,7 +91,7 @@ git clone https://github.com/TaylorTurnerIT/spheres-wiki.git
 cd spheres-wiki
 git lfs install && git lfs pull
 bun install
-bun run dev        # → http://localhost:4321/
+bun run dev        # → http://127.0.0.1:4321/
 ```
 
 > [!TIP]
@@ -101,7 +101,7 @@ bun run dev        # → http://localhost:4321/
 
 | Command | What it does |
 | --- | --- |
-| `bun run dev` | Start the dev server on port 4321. |
+| `bun run dev` | Start the dev server on `127.0.0.1:4321` (loopback only). Set `DEV_HOST=0.0.0.0` (and `DEV_ALLOWED_HOSTS=host1,host2` for LAN or Tailscale hostnames) to opt into network access. |
 | `bun run build` | Run the full gate: tests → static checks → content checks → site build and audits. Output goes to `dist/`. |
 | `bun run preview` | Serve the production build from `dist/`. |
 | `bun run test` | Run all Vitest suites, including content audits. |

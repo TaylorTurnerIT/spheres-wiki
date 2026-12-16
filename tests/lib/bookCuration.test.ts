@@ -335,15 +335,27 @@ describe("bookCuration", () => {
     ).toBe("https://www.drivethrurpg.com/product/129448/Spheres-of-Power");
   });
 
-  it("leaves non-DriveThru, spoofed, and invalid store URLs unchanged", () => {
+  it("leaves valid https non-DriveThru URLs unchanged and rejects non-https or malformed URLs", () => {
     for (const url of [
       "https://paizo.com/products/btpy88yj",
       "https://notdrivethrurpg.com/product/12345",
-      "javascript:alert(1)",
-      "not a url",
-      "",
+      "https://drivethrurpg.com.example.com/product/12345",
     ]) {
       expect(formatStoreBuyUrl(url)).toBe(url);
+    }
+
+    for (const rejected of [
+      "http://www.drivethrurpg.com/product/129448/Spheres-of-Power",
+      "http://paizo.com/products/btpy88yj",
+      "javascript:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "ftp://www.drivethrurpg.com/product/1",
+      "//www.drivethrurpg.com/product/1",
+      "not a url",
+      "",
+      "   ",
+    ]) {
+      expect(formatStoreBuyUrl(rejected)).toBeUndefined();
     }
   });
 

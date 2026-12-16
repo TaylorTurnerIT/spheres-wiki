@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
@@ -38,10 +39,39 @@ const ENTRY_DIR_TYPES = new Map([
 
 const LIVE_SYSTEMS = new Set(["power", "might", "guile", "champions", "pf1e"]);
 
+const BLOCKED_QUEUE_TAGS = new Set([
+  "img",
+  "picture",
+  "source",
+  "track",
+  "audio",
+  "video",
+]);
+const SAFE_QUEUE_GLOBAL_ATTRS = (defaultSchema.attributes?.["*"] ?? []).filter(
+  (attr) => attr !== "id" && attr !== "name" && attr !== "className",
+);
+const QUEUE_SANITIZE_SCHEMA = {
+  ...defaultSchema,
+  tagNames: (defaultSchema.tagNames ?? []).filter(
+    (tag) => !BLOCKED_QUEUE_TAGS.has(tag),
+  ),
+  clobber: [],
+  clobberPrefix: "",
+  protocols: {
+    cite: ["http", "https"],
+    href: ["http", "https", "mailto"],
+  },
+  attributes: {
+    ...defaultSchema.attributes,
+    "*": SAFE_QUEUE_GLOBAL_ATTRS,
+  },
+};
+
 const markdownProcessor = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkRehype)
+  .use(rehypeSanitize, QUEUE_SANITIZE_SCHEMA)
   .use(rehypeStringify);
 
 function gitRevParse(repoDir, ref) {

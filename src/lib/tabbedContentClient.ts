@@ -64,14 +64,78 @@ function createTabHydrator(signal: AbortSignal) {
   };
 }
 
+function findTabPanel(
+  container: HTMLElement,
+  slug: string,
+): HTMLElement | undefined {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>("[data-tab-panel]"),
+  ).find((panel) => panel.dataset.tabPanel === slug);
+}
+
+function findTocTemplate(
+  container: HTMLElement,
+  slug: string,
+): HTMLTemplateElement | undefined {
+  return Array.from(
+    container.querySelectorAll<HTMLTemplateElement>(
+      "template[data-toc-template]",
+    ),
+  ).find((tpl) => tpl.dataset.tocTemplate === slug);
+}
+
+function findMobileTocTemplate(
+  container: HTMLElement,
+  slug: string,
+): HTMLTemplateElement | undefined {
+  return Array.from(
+    container.querySelectorAll<HTMLTemplateElement>(
+      "template[data-mobile-toc-template]",
+    ),
+  ).find((tpl) => tpl.dataset.mobileTocTemplate === slug);
+}
+
+function bindSidebarClearance(
+  container: HTMLElement,
+  sidebar: HTMLElement | null,
+  signal: AbortSignal,
+  animationFrames: number[],
+  timers: ReturnType<typeof setTimeout>[],
+): void {
+  if (!sidebar) return;
+  const tabNav = container.querySelector<HTMLElement>(".tab-nav");
+  if (!tabNav) return;
+
+  const updateSidebarClearance = () => {
+    const layout = sidebar.closest(".article-layout");
+    if (!layout) return;
+    const layoutTop = layout.getBoundingClientRect().top;
+    const navBottom = tabNav.getBoundingClientRect().bottom;
+    const clearance = Math.max(0, navBottom - layoutTop);
+    // 24px accounts for the 1.5rem margin-bottom on tab-nav
+    sidebar.style.setProperty("--tab-nav-clearance", `${clearance + 24}px`);
+  };
+
+  updateSidebarClearance();
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(updateSidebarClearance);
+    observer.observe(tabNav);
+    signal.addEventListener("abort", () => observer.disconnect(), {
+      once: true,
+    });
+  } else {
+    window.addEventListener("resize", updateSidebarClearance, { signal });
+  }
+  animationFrames.push(requestAnimationFrame(updateSidebarClearance));
+  timers.push(setTimeout(updateSidebarClearance, 100));
+}
+
 function updateMobileTocForTab(container: HTMLElement, slug: string): void {
   const mobileToc =
     container.querySelector<HTMLDetailsElement>(".tabbed-mobile-toc");
   if (!mobileToc) return;
 
-  const mobileTemplate = container.querySelector<HTMLTemplateElement>(
-    `template[data-mobile-toc-template="${slug}"]`,
-  );
+  const mobileTemplate = findMobileTocTemplate(container, slug);
   const mobileBody = mobileToc.querySelector<HTMLElement>(
     ".sphere-mobile-toc-body",
   );
@@ -143,9 +207,7 @@ function updateSidebarForTab(
     const oldToc = sidebar.querySelector(".article-toc");
     if (oldToc) oldToc.remove();
 
-    const template = container.querySelector<HTMLTemplateElement>(
-      `template[data-toc-template="${slug}"]`,
-    );
+    const template = findTocTemplate(container, slug);
     if (template) {
       sidebar.prepend(template.content.cloneNode(true));
       document.dispatchEvent(new CustomEvent("article-toc:reinit"));
@@ -154,9 +216,7 @@ function updateSidebarForTab(
 
   updateMobileTocForTab(container, slug);
 
-  const activePanel = container.querySelector<HTMLElement>(
-    `[data-tab-panel="${slug}"]`,
-  );
+  const activePanel = findTabPanel(container, slug);
   const isBuilder = activePanel?.dataset.tabBuilder === "true";
   const bookCard = sidebar?.querySelector<HTMLElement>(".store-card");
   if (bookCard) {
@@ -210,12 +270,9 @@ function resolveTargetTabForAnchor(
     .deferredAnchorTab;
   if (deferredTab) return deferredTab;
 
-  const escapedId =
-    typeof CSS !== "undefined" && typeof CSS.escape === "function"
-      ? CSS.escape(targetId)
-      : targetId.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
-  const targetEl = container.querySelector<HTMLElement>(`#${escapedId}`);
-  const owningPanel = targetEl?.closest<HTMLElement>(".tab-panel");
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl || !container.contains(targetEl)) return undefined;
+  const owningPanel = targetEl.closest<HTMLElement>(".tab-panel");
   return owningPanel?.dataset.tabPanel;
 }
 
@@ -278,9 +335,7 @@ function shouldInterceptTabAnchor(
   if (explicitTab) return true;
   const activePanel = container.querySelector<HTMLElement>(".tab-panel.active");
   if (activePanel?.dataset.tabPanel !== targetSlug) return true;
-  const targetPanel = container.querySelector<HTMLElement>(
-    `[data-tab-panel="${targetSlug}"]`,
-  );
+  const targetPanel = findTabPanel(container, targetSlug);
   if (!targetPanel) return false;
   return Boolean(
     targetPanel.querySelector(
@@ -309,7 +364,6 @@ function resolvePendingTabAnchorClick(
     : undefined;
 }
 
-// fallow-ignore-next-line complexity
 function initTabsContainer(
   container: HTMLElement,
   signal: AbortSignal,
@@ -319,15 +373,14 @@ function initTabsContainer(
   const tabs = container.querySelectorAll<HTMLButtonElement>(".tab");
   const panels = container.querySelectorAll<HTMLElement>(".tab-panel");
   const sidebar = document.getElementById("article-sidebar");
+  bindSidebarClearance(container, sidebar, signal, animationFrames, timers);
   const hydrateTabContent = createTabHydrator(signal);
   let hash = window.location.hash.slice(1);
   let selectionSerial = 0;
 
   async function switchTab(slug: string, updateHash = true): Promise<boolean> {
     const currentSerial = ++selectionSerial;
-    const targetPanel = container.querySelector<HTMLElement>(
-      `[data-tab-panel="${slug}"]`,
-    );
+    const targetPanel = findTabPanel(container, slug);
     if (targetPanel) {
       clearTabLoadError(targetPanel);
       try {
@@ -411,7 +464,6 @@ function initTabsContainer(
     );
     tab.addEventListener(
       "keydown",
-      // fallow-ignore-next-line complexity
       (event) => {
         const key = event.key;
         if (

@@ -12,7 +12,7 @@ import {
   UNVERIFIED_IMPORTS_CHANGED_EVENT,
 } from "@/lib/importQueueNavClient";
 
-export interface ImportQueueRenderedEntry {
+interface ImportQueueRenderedEntry {
   relPath: string;
   id: string;
   name: string;
@@ -43,7 +43,7 @@ export interface ImportQueueItemPayload {
   entries: ImportQueueRenderedEntry[];
 }
 
-export interface ImportQueueFilters {
+interface ImportQueueFilters {
   query: string;
   system: string;
   category: string;
@@ -84,22 +84,115 @@ interface ControllerState {
 }
 
 const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9._-]*$/;
-const DANGEROUS_TAGS =
-  "script, iframe, object, embed, base, meta, style, link, form, input, textarea, button, select, svg, math, template, noscript";
-const URL_ATTRS = new Set([
-  "href",
-  "src",
-  "xlink:href",
-  "action",
-  "formaction",
-  "poster",
-  "data",
-  "background",
-  "srcset",
+const XHTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
+const HTTP_SCHEME_RE = /^https?:\/\//i;
+const MAILTO_SCHEME_RE = /^mailto:/i;
+const NON_NEG_INT_RE = /^\d+$/;
+
+const ALLOWED_TAGS = new Set([
+  "a",
+  "abbr",
+  "b",
+  "blockquote",
+  "br",
+  "caption",
   "cite",
-  "ping",
+  "code",
+  "col",
+  "colgroup",
+  "dd",
+  "del",
+  "details",
+  "dfn",
+  "div",
+  "dl",
+  "dt",
+  "em",
+  "figcaption",
+  "figure",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "hr",
+  "i",
+  "ins",
+  "kbd",
+  "li",
+  "mark",
+  "ol",
+  "p",
+  "pre",
+  "q",
+  "s",
+  "samp",
+  "section",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "summary",
+  "sup",
+  "table",
+  "tbody",
+  "td",
+  "tfoot",
+  "th",
+  "thead",
+  "time",
+  "tr",
+  "u",
+  "ul",
+  "var",
+  "wbr",
 ]);
-const DANGEROUS_STYLE_RE = /(?:url\s*\(|expression\s*\(|@import|behavior\s*:)/i;
+
+const DROP_SUBTREE_TAGS = new Set([
+  "applet",
+  "area",
+  "audio",
+  "base",
+  "button",
+  "canvas",
+  "datalist",
+  "embed",
+  "fieldset",
+  "form",
+  "frame",
+  "frameset",
+  "head",
+  "iframe",
+  "img",
+  "input",
+  "label",
+  "legend",
+  "link",
+  "map",
+  "math",
+  "meta",
+  "noscript",
+  "object",
+  "optgroup",
+  "option",
+  "output",
+  "picture",
+  "portal",
+  "script",
+  "select",
+  "source",
+  "style",
+  "svg",
+  "template",
+  "textarea",
+  "title",
+  "track",
+  "video",
+]);
+
+const SAFE_ALIGN_VALUES = new Set(["left", "center", "right", "justify"]);
+const SAFE_SCOPE_VALUES = new Set(["row", "col", "rowgroup", "colgroup"]);
 
 /** Validate a queue item slug before constructing a payload fetch path. */
 export function isSafeQueueSlug(
@@ -110,65 +203,150 @@ export function isSafeQueueSlug(
   );
 }
 
-function isDangerousUrlToken(raw: string): boolean {
-  let cleaned = "";
-  for (let i = 0; i < raw.length; i++) {
-    if (raw.charCodeAt(i) > 32) cleaned += raw[i];
+function hasControlChars(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) return true;
   }
-  const lower = cleaned.toLowerCase();
-  return (
-    lower.startsWith("javascript:") ||
-    lower.startsWith("vbscript:") ||
-    lower.startsWith("data:")
-  );
+  return false;
 }
 
-function isDangerousUrlAttr(attrName: string, rawValue: string): boolean {
-  if (attrName === "srcset") {
-    return rawValue
-      .split(",")
-      .some((entry) => isDangerousUrlToken(entry.trim().split(/\s+/)[0] ?? ""));
+function isSafeHttpUrl(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed || hasControlChars(trimmed) || !HTTP_SCHEME_RE.test(trimmed)) {
+    return false;
   }
-  return isDangerousUrlToken(rawValue);
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
 }
 
-function sanitizeElementAttributes(el: Element): void {
-  for (const attr of Array.from(el.attributes)) {
-    const name = attr.name.toLowerCase();
-    if (name.startsWith("on") || name === "srcdoc") {
-      el.removeAttribute(attr.name);
-    } else if (name === "style" && DANGEROUS_STYLE_RE.test(attr.value)) {
-      el.removeAttribute(attr.name);
-    } else if (URL_ATTRS.has(name) && isDangerousUrlAttr(name, attr.value)) {
-      el.removeAttribute(attr.name);
+function isSafeQueueHref(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed || hasControlChars(trimmed)) return false;
+  if (trimmed.startsWith("#")) return true;
+  if (trimmed.startsWith("/")) {
+    return !trimmed.startsWith("//") && !trimmed.startsWith("/\\");
+  }
+  if (HTTP_SCHEME_RE.test(trimmed)) return isSafeHttpUrl(trimmed);
+  if (MAILTO_SCHEME_RE.test(trimmed)) {
+    try {
+      return new URL(trimmed).protocol === "mailto:";
+    } catch {
+      return false;
     }
+  }
+  return false;
+}
+
+function copySafeEnumAttr(
+  src: Element,
+  dst: Element,
+  attrName: string,
+  allowed: ReadonlySet<string>,
+): void {
+  const val = src.getAttribute(attrName)?.trim().toLowerCase();
+  if (val && allowed.has(val)) dst.setAttribute(attrName, val);
+}
+
+function copySafeIntAttr(src: Element, dst: Element, attrName: string): void {
+  const val = src.getAttribute(attrName)?.trim();
+  if (val && NON_NEG_INT_RE.test(val)) dst.setAttribute(attrName, val);
+}
+
+function copyAnchorAttributes(src: Element, dst: Element): void {
+  const rawHref = src.getAttribute("href");
+  if (!rawHref || !isSafeQueueHref(rawHref)) return;
+  dst.setAttribute("href", rawHref.trim());
+  dst.setAttribute("rel", "noopener noreferrer");
+  if (src.getAttribute("target")?.trim() === "_blank") {
+    dst.setAttribute("target", "_blank");
+  }
+}
+
+function copyTableCellAttributes(src: Element, dst: Element): void {
+  copySafeIntAttr(src, dst, "colspan");
+  copySafeIntAttr(src, dst, "rowspan");
+  copySafeEnumAttr(src, dst, "align", SAFE_ALIGN_VALUES);
+  copySafeEnumAttr(src, dst, "scope", SAFE_SCOPE_VALUES);
+}
+
+function copyAllowedAttributes(src: Element, dst: Element, tag: string): void {
+  const title = src.getAttribute("title");
+  if (title !== null) dst.setAttribute("title", title);
+
+  if (tag === "a") {
+    copyAnchorAttributes(src, dst);
+  } else if (tag === "th" || tag === "td") {
+    copyTableCellAttributes(src, dst);
+  } else if (tag === "col" || tag === "colgroup") {
+    copySafeIntAttr(src, dst, "span");
+    copySafeEnumAttr(src, dst, "align", SAFE_ALIGN_VALUES);
+  } else if (tag === "ol") {
+    copySafeIntAttr(src, dst, "start");
+  } else if (tag === "li") {
+    copySafeIntAttr(src, dst, "value");
+  } else if (tag === "details" && src.hasAttribute("open")) {
+    dst.setAttribute("open", "");
+  } else if (tag === "time") {
+    const dt = src.getAttribute("datetime");
+    if (dt !== null) dst.setAttribute("datetime", dt);
+  } else if (tag === "blockquote" || tag === "q") {
+    const cite = src.getAttribute("cite");
+    if (cite && isSafeHttpUrl(cite)) dst.setAttribute("cite", cite.trim());
+  }
+}
+
+function sanitizeNodeTree(sourceRoot: Node, targetParent: Node): void {
+  for (const node of Array.from(sourceRoot.childNodes)) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      targetParent.appendChild(document.createTextNode(node.nodeValue ?? ""));
+      continue;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) continue;
+    const el = node as Element;
+    if (el.namespaceURI && el.namespaceURI !== XHTML_NAMESPACE) continue;
+    const tag = el.localName.toLowerCase();
+    if (DROP_SUBTREE_TAGS.has(tag)) continue;
+    if (!ALLOWED_TAGS.has(tag)) {
+      sanitizeNodeTree(el, targetParent);
+      continue;
+    }
+    const clean = document.createElement(tag);
+    copyAllowedAttributes(el, clean, tag);
+    sanitizeNodeTree(el, clean);
+    targetParent.appendChild(clean);
   }
 }
 
 function stripAllHtmlFallback(html: string): string {
   return html
     .replace(
-      /<\s*(script|style|iframe|object|embed|svg|math|template|noscript)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
+      /<\s*(script|style|iframe|object|embed|svg|math|template|noscript|audio|video|picture)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
       "",
     )
     .replace(/<[^>]*>/g, "");
 }
 
-/** Defensively strip executable tags, event handlers, and scriptable URLs from pre-rendered HTML. */
+/**
+ * Sanitize pre-rendered import-queue HTML with a strict tag and attribute allowlist.
+ * Blocks all external media (`img`, `picture`, `source`, `track`, `audio`, `video`),
+ * strips DOM-clobbering (`id`, `name`), tracking (`ping`), styling, and handler
+ * attributes, restricts `<a href>` schemes, and enforces `rel="noopener noreferrer"`.
+ */
 export function sanitizeQueueHtml(html: string): string {
   if (!html) return "";
   if (typeof document === "undefined") {
     return stripAllHtmlFallback(html);
   }
-  const template = document.createElement("template");
-  template.innerHTML = html;
-  for (const el of template.content.querySelectorAll(DANGEROUS_TAGS)) {
-    el.remove();
-  }
-  for (const el of template.content.querySelectorAll("*")) {
-    sanitizeElementAttributes(el);
-  }
-  return template.innerHTML;
+  const input = document.createElement("template");
+  input.innerHTML = html;
+  const output = document.createElement("template");
+  sanitizeNodeTree(input.content, output.content);
+  return output.innerHTML;
 }
 
 function matchesSearchQuery(

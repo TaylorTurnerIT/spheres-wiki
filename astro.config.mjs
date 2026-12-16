@@ -39,6 +39,19 @@ const yamlPlugin = {
 
 const siteBase = "/";
 
+const rawDevHost = process.env.DEV_HOST?.trim();
+const devHost = !rawDevHost
+  ? "127.0.0.1"
+  : rawDevHost === "true"
+    ? true
+    : rawDevHost;
+const devAllowedHosts = (process.env.DEV_ALLOWED_HOSTS ?? "")
+  .split(",")
+  .map((host) => host.trim())
+  .filter(Boolean);
+const allowedHostsOption =
+  devAllowedHosts.length > 0 ? { allowedHosts: devAllowedHosts } : {};
+
 const SITEMAP_EXCLUDED_PATTERNS = [
   /\/casting-traditions\/tabs\//,
   /\/casting-traditions\/share(?:\/|$)/,
@@ -100,25 +113,30 @@ export default defineConfig({
     concurrency: 6,
   },
   server: {
-    host: true,
+    host: devHost,
     port: 4321,
-    allowedHosts: true,
+    ...allowedHostsOption,
   },
   vite: {
     build: {
       chunkSizeWarningLimit: 200,
+      // Keep JS module chunks as external files so strict CSP (`script-src`
+      // without `'unsafe-inline'`) works across all routes and `<ClientRouter />`
+      // View Transitions (#273). Non-JS assets keep Vite's 4 KiB inline default.
+      assetsInlineLimit: (filePath) =>
+        /\.(?:m?js)$/.test(filePath) ? false : undefined,
     },
     css: {
       transformer: "lightningcss",
     },
     plugins: [yamlPlugin],
     server: {
-      allowedHosts: true,
+      ...allowedHostsOption,
       watch: {
         ignored: ["**/.claude/**", "**/.cave/**", "**/node_modules/**"],
       },
       fs: {
-        allow: [".", "../.."],
+        allow: ["."],
       },
     },
   },

@@ -100,4 +100,4 @@ This site links to external services including GitHub, Discord, Google Docs, Dro
 
 ## Contact
 
-Questions or concerns about data handling: email **admin@spheres.wiki** (see [Contact](/contact/) for reveal link), reach out on the Drop Dead Studios Discord (**@Chef**), or open an issue on [GitHub](https://github.com/TaylorTurnerIT/spheres-wiki/issues).
+Questions or concerns about data handling: use the [Admin Email](/contact/#email) on the Contact page, reach out on the [Drop Dead Studios Discord](/contact/#dds-discord) (**@Chef**), or open an issue on [GitHub](https://github.com/TaylorTurnerIT/spheres-wiki/issues).

@@ -1,6 +1,7 @@
 ---
 import { SITE_ORIGIN } from "@/config/site";
 import { url } from "@/core/lib/url";
+import { buildContentSecurityPolicy, serializeInlineJson } from "@/lib/csp";
 import {
   CUSTOM_THEME_STORAGE_KEY,
   DARK_THEMES,
@@ -43,81 +44,19 @@ const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
 const ogImageUrl = new URL(url("/og-image.png"), siteOrigin).toString();
 const darkThemeIds = DARK_THEMES.map((theme) => theme.id);
 const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
----
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
-    <link rel="shortcut icon" href={url("/favicon.ico")} />
-    <link rel="apple-touch-icon" sizes="180x180" href={url("/apple-touch-icon.png")} />
-    <link rel="canonical" href={canonicalUrl} />
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Spheres Wiki" />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Spheres Wiki — Reference for Spheres of Power, Might, Guile, and Champions" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={crimson400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={crimson600} as="font" type="font/woff2" crossorigin />
-    <title>{title}</title>
-    <ClientRouter />
-    <style is:inline>
-      .scroll-restoring { opacity: 0; }
-      /* Edition tokens: polished (default) ⊃ ultimate; original is isolated.
-         superseded:polished hides an Ultimate entry once its Polished rework
-         shows, unless the rework publisher is hidden (data-drs-hidden). */
-      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="edition:original"],
-      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="edition:original"],
-      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="original"],
-      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="original"],
-      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-pref-provenance~="superseded:polished"],
-      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-provenance~="superseded:polished"],
-      :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:polished"],
-      :root[data-power-edition="ultimate"] [data-provenance~="edition:polished"],
-      :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:original"],
-      :root[data-power-edition="ultimate"] [data-provenance~="edition:original"],
-      :root[data-power-edition="ultimate"] [data-pref-provenance~="original"],
-      :root[data-power-edition="ultimate"] [data-provenance~="original"],
-      :root[data-power-edition="original"] [data-pref-provenance~="edition:polished"],
-      :root[data-power-edition="original"] [data-provenance~="edition:polished"],
-      :root[data-power-edition="original"] [data-pref-provenance~="edition:ultimate"],
-      :root[data-power-edition="original"] [data-provenance~="edition:ultimate"] {
-        display: none !important;
-      }
-      :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body {
-        display: none;
-      }
-      :root:not([data-unverified-imports="on"]) [data-unverified-imports-nav] {
-        display: none !important;
-      }
-    </style>
-    <script
-      is:inline
-      define:vars={{
-        darkThemeIds,
-        lightThemeIds,
-        legacyThemeAliases: LEGACY_THEME_ALIASES,
-        themeStorageKey: THEME_STORAGE_KEY,
-        customThemeStorageKey: CUSTOM_THEME_STORAGE_KEY,
-        defaultLightTheme: DEFAULT_LIGHT_THEME,
-        defaultDarkTheme: DEFAULT_DARK_THEME,
-        themeTokenKeys: THEME_TOKEN_KEYS,
-      }}
-    >
+
+const earlyBootVars = [
+  `var darkThemeIds = ${serializeInlineJson(darkThemeIds)};`,
+  `var lightThemeIds = ${serializeInlineJson(lightThemeIds)};`,
+  `var legacyThemeAliases = ${serializeInlineJson(LEGACY_THEME_ALIASES)};`,
+  `var themeStorageKey = ${serializeInlineJson(THEME_STORAGE_KEY)};`,
+  `var customThemeStorageKey = ${serializeInlineJson(CUSTOM_THEME_STORAGE_KEY)};`,
+  `var defaultLightTheme = ${serializeInlineJson(DEFAULT_LIGHT_THEME)};`,
+  `var defaultDarkTheme = ${serializeInlineJson(DEFAULT_DARK_THEME)};`,
+  `var themeTokenKeys = ${serializeInlineJson(THEME_TOKEN_KEYS)};`,
+].join("\n");
+
+const earlyBootBody = String.raw`
       var strictHexRe = /^#[0-9a-f]{6}$/i;
       var darkIdSet = new Set(darkThemeIds);
       var lightIdSet = new Set(lightThemeIds);
@@ -302,7 +241,75 @@ const lightThemeIds = LIGHT_THEMES.map((theme) => theme.id);
           document.documentElement.classList.add('scroll-restoring');
         }
       } catch {}
-    </script>
+`;
+
+const earlyBootScript = `(function(){\n${earlyBootVars}\n${earlyBootBody}\n})();`;
+const cspContent = buildContentSecurityPolicy([earlyBootScript], {
+  isDev: import.meta.env.DEV,
+});
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <link rel="shortcut icon" href={url("/favicon.ico")} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url("/apple-touch-icon.png")} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Spheres Wiki" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Spheres Wiki — Reference for Spheres of Power, Might, Guile, and Champions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta http-equiv="Content-Security-Policy" content={cspContent} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson600} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <ClientRouter />
+    <style is:inline>
+      .scroll-restoring { opacity: 0; }
+      /* Edition tokens: polished (default) ⊃ ultimate; original is isolated.
+         superseded:polished hides an Ultimate entry once its Polished rework
+         shows, unless the rework publisher is hidden (data-drs-hidden). */
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="edition:original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="edition:original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="original"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-pref-provenance~="superseded:polished"],
+      :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-provenance~="superseded:polished"],
+      :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:polished"],
+      :root[data-power-edition="ultimate"] [data-provenance~="edition:polished"],
+      :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:original"],
+      :root[data-power-edition="ultimate"] [data-provenance~="edition:original"],
+      :root[data-power-edition="ultimate"] [data-pref-provenance~="original"],
+      :root[data-power-edition="ultimate"] [data-provenance~="original"],
+      :root[data-power-edition="original"] [data-pref-provenance~="edition:polished"],
+      :root[data-power-edition="original"] [data-provenance~="edition:polished"],
+      :root[data-power-edition="original"] [data-pref-provenance~="edition:ultimate"],
+      :root[data-power-edition="original"] [data-provenance~="edition:ultimate"] {
+        display: none !important;
+      }
+      :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body {
+        display: none;
+      }
+      :root:not([data-unverified-imports="on"]) [data-unverified-imports-nav] {
+        display: none !important;
+      }
+    </style>
+    <script is:inline set:html={earlyBootScript} />
     <slot name="head" />
   </head>
   <body>

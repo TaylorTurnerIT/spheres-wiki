@@ -60,7 +60,7 @@ let activeTag: string | null = null;
 let activePrefs: ContentPreferences = readPreferences();
 let tsInstances: Record<string, any> = {};
 let browseAll = false;
-let tagTemplates: Record<string, string> = {};
+let tagTemplates: Record<string, string> = Object.create(null);
 let scheduleSearch: (query: string | null, debounce?: boolean) => void =
   () => {};
 
@@ -252,7 +252,9 @@ function buildSearchResultTagHtml(
 
   const tagHtml = tags
     .map((t) => {
-      const templateHtml = tagTemplates[t];
+      const templateHtml = Object.hasOwn(tagTemplates, t)
+        ? tagTemplates[t]
+        : undefined;
       if (templateHtml) return templateHtml;
       return `<span class="tag-wrapper talent-tag" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`;
     })
@@ -269,8 +271,12 @@ function renderSearchResultCard(r: SearchResult): string {
   const system = r.meta?.system ?? "";
   const type = r.meta?.type ?? "";
   const sphere = r.meta?.sphere ?? "";
-  const sysEntry = SYSTEM_MAP[system];
-  const typeLabel = SEARCH_TYPE_LABELS[type] ?? type;
+  const sysEntry = Object.hasOwn(SYSTEM_MAP, system)
+    ? SYSTEM_MAP[system]
+    : undefined;
+  const typeLabel = Object.hasOwn(SEARCH_TYPE_LABELS, type)
+    ? SEARCH_TYPE_LABELS[type]
+    : type;
   const tier = r.meta?.tier ?? "";
   const cssColor = sysEntry
     ? `var(--clr-${sysEntry.cssKey})`
@@ -650,7 +656,7 @@ document.addEventListener("astro:page-load", () => {
     dataEl?.dataset.tags ?? "[]",
   );
 
-  tagTemplates = {};
+  tagTemplates = Object.create(null);
   document.querySelectorAll("[data-tag-template]").forEach((el) => {
     const key = el.getAttribute("data-tag-template");
     if (key) {

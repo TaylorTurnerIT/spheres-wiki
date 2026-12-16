@@ -1,48 +1,105 @@
 ---
 /**
- * Scrape-proof link component.
+ * Scrape-proof link component using intent-hydrated native `<a>` elements.
  *
- * reveal=false (default): link assembled on page load, span placeholder only in HTML.
- * reveal=true: renders a button; assembly fires only on click — link never in DOM
- *   until a user interaction. Defeats headless bots that execute JS but don't click.
+ * Raw email addresses and Discord invite codes never appear in static HTML or
+ * initial passive DOM dumps. On the first user-intent event (`pointerenter`,
+ * `pointerdown`, `focus`, `contextmenu`, or `click`), the real `href` is
+ * decoded synchronously so visitors open, middle-click, or right-click copy in
+ * a single interaction with zero focus loss.
  *
  * type "email"   — value is full address ("user@domain.com")
  * type "discord" — value is invite code only ("EfDKxcH")
  */
 
+import {
+  buildDeterministicScrapeProofId,
+  encodeScrapeProofPayload,
+  formatNoScriptHint,
+  serializeScrapeProofConfig,
+} from '@/lib/scrapeProof';
+
 interface Props {
   type: 'email' | 'discord';
   value: string;
-  label?: string;       // link text after reveal (discord); email uses assembled address
-  revealLabel?: string; // button text (reveal mode only)
+  label?: string;
+  fallbackHref?: string;
   class?: string;
-  reveal?: boolean;
+  showCopy?: boolean;
 }
 
-const { type, value, label, revealLabel, class: cls, reveal = false } = Astro.props;
+const {
+  type,
+  value,
+  label,
+  fallbackHref = '#',
+  class: cls,
+  showCopy = false,
+} = Astro.props;
 
-const uid = `sp-${Math.random().toString(36).slice(2, 9)}`;
-const KEY = [...uid].reduce((a, c) => (a ^ c.charCodeAt(0)) & 0xff, 0x42);
-const enc = [...value].map(c => c.charCodeAt(0) ^ KEY);
-const payload = Buffer.from(enc).toString('base64');
+const uid = buildDeterministicScrapeProofId(type, value);
+const copyButtonId = showCopy ? `${uid}-copy` : undefined;
+const statusId = showCopy ? `${uid}-status` : undefined;
+const payload = encodeScrapeProofPayload(uid, value);
+const serializedConfig = serializeScrapeProofConfig({
+  id: uid,
+  type,
+  payload,
+  ...(copyButtonId ? { copyButtonId } : {}),
+  ...(statusId ? { statusId } : {}),
+});
 
-const linkSetup = type === 'email'
-  ? `_4.href='ma'+'il'+'to:'+_3;_4.textContent=_3;`
-  : `_4.href='ht'+'tps://'+'di'+'sc'+'or'+'d.gg/'+_3;_4.textContent=${JSON.stringify(label ?? 'Join Discord')};_4.target='_blank';_4.rel='noopener noreferrer';`;
-
-const clsSetup = cls ? `_4.className=${JSON.stringify(cls)};` : '';
-
-const buildLink = `var _k=[..._e.id].reduce(function(a,c){return(a^c.charCodeAt(0))&255},66);var _p=atob(${JSON.stringify(payload)});var _3=[..._p].map(function(c){return String.fromCharCode(c.charCodeAt(0)^_k)}).join('');var _4=document.createElement('a');${clsSetup}${linkSetup}_e.replaceWith(_4);`;
-
-const script = reveal
-  ? `(function(){function _i(){var _e=document.getElementById(${JSON.stringify(uid)});if(!_e||_e.tagName==='A')return;_e.addEventListener('click',function(){${buildLink}});}document.addEventListener('astro:page-load',_i);if(document.readyState!=='loading')_i();})();`
-  : `(function(){function _r(){var _e=document.getElementById(${JSON.stringify(uid)});if(!_e||_e.tagName==='A')return;${buildLink}}document.addEventListener('astro:page-load',_r);if(document.readyState!=='loading')_r();})();`;
-
-const defaultRevealLabel = type === 'email' ? 'Show email address' : `Show invite link`;
+const defaultLabel = type === 'email' ? 'Email site admin →' : 'Join Discord →';
+const noScriptHint = formatNoScriptHint(type, value);
 ---
 
-{reveal
-  ? <button id={uid} class={`btn sp-reveal-btn${cls ? ' ' + cls : ''}`}>{revealLabel ?? defaultRevealLabel}</button>
-  : <span id={uid}></span>
-}
-<script is:inline set:html={script}></script>
+<div class="sp-action-row">
+  <a id={uid} href={fallbackHref} class={cls} data-scrape-proof-link>
+    {label ?? defaultLabel}
+  </a>
+  {showCopy && (
+    <button id={copyButtonId} type="button" class="btn sp-copy-btn">
+      Copy email
+    </button>
+  )}
+  {showCopy && (
+    <span id={statusId} class="sp-copy-status" role="status" aria-live="polite"></span>
+  )}
+  <noscript>
+    <span class="sp-noscript">{noScriptHint}</span>
+  </noscript>
+</div>
+<script is:inline type="application/json" data-scrape-proof-for={uid} set:html={serializedConfig} />
+<script>
+  import { initScrapeProofLinks } from "@/lib/scrapeProofClient";
+
+  initScrapeProofLinks();
+</script>
+
+<style>
+  .sp-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sp-action-row :global(.sp-email-hydrated) {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .sp-copy-status {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+  }
+
+  .sp-noscript {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+</style>
