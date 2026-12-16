@@ -1,0 +1,268 @@
+/**
+ * Portable core idiom guard engine (V49, V53, V70–V72, V91, SPEC §5, partner isolation).
+ *
+ * Extracted from `scripts/check-idioms.mjs` so partner wikis can invoke
+ * `runCoreIdiomChecks()` directly with custom allowlists or brand patterns.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { checkLayerBoundaries } from "./layer-boundaries.mjs";
+
+const DEFAULT_ENTRY_CARD_ALLOWLIST = new Set([
+  "src/core/components/EntryCard.astro",
+  "src/pages/search/index.astro",
+  "src/core/lib/searchClient.ts",
+  "src/styles/components/entry-cards.css",
+  "src/styles/components/sphere-page.css",
+  "src/styles/overrides.css",
+  "src/styles/print.css",
+]);
+
+const DEFAULT_TOM_SELECT_ALLOWLIST = new Set(["src/core/lib/tomSelectInit.ts"]);
+
+const DEFAULT_SPHERE_ARTWORK_ALLOWLIST = new Set([
+  "src/spheres/lib/sphereIconAssets.ts",
+  "src/spheres/components/SphereIcon.astro",
+  "src/pages/search/quick-manifest.json.ts",
+]);
+
+const DEFAULT_SITE_BRAND_PATTERN =
+  /Drop Dead Studios|Diamond Recreational|Shop the Spheres|Spheres Wiki — Recent Changes/;
+
+function listSourceFiles(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...listSourceFiles(fullPath));
+    } else if (/\.(astro|ts|tsx|css)$/.test(entry.name)) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+function findMatches(rootDir, files, pattern, exclude = new Set()) {
+  const violations = [];
+  for (const file of files) {
+    const rel = path.relative(rootDir, file).replaceAll(path.sep, "/");
+    if (exclude.has(rel)) continue;
+    const lines = fs.readFileSync(file, "utf8").split("\n");
+    lines.forEach((line, i) => {
+      if (pattern.test(line)) {
+        violations.push(`${rel}:${i + 1}: ${line.trim()}`);
+      }
+    });
+  }
+  return violations;
+}
+
+function findFileMatches(rootDir, files, pattern, exclude = new Set()) {
+  return files
+    .map((file) => ({
+      file,
+      rel: path.relative(rootDir, file).replaceAll(path.sep, "/"),
+    }))
+    .filter(({ file, rel }) => {
+      return !exclude.has(rel) && pattern.test(fs.readFileSync(file, "utf8"));
+    })
+    .map(({ rel }) => rel);
+}
+
+function pushGroup(failures, heading, matches) {
+  if (matches.length > 0) failures.push(heading, ...matches);
+}
+
+function checkComponentIdioms(rootDir, scopes, opts, failures) {
+  const { srcFiles, pageAndComponentFiles, pageFiles, astroFiles } = scopes;
+
+  const sphereImageBypasses = findMatches(
+    rootDir,
+    srcFiles,
+    /sphereIconAssets|spheres-icons\//,
+    opts.sphereArtworkAllowlist,
+  );
+  const svgRasterImages = findMatches(
+    rootDir,
+    srcFiles.filter((file) => /SvgSprite\.astro$/i.test(file)),
+    /<image\b/,
+  );
+  pushGroup(
+    failures,
+    "V91: render sphere artwork through SphereIcon.astro; keep raster images out of SVG sprites:",
+    [...sphereImageBypasses, ...svgRasterImages],
+  );
+
+  pushGroup(
+    failures,
+    "V70: `.talent-header-top` markup outside EntryCard.astro — use the EntryCard component:",
+    findMatches(
+      rootDir,
+      srcFiles,
+      /talent-header-top/,
+      opts.entryCardAllowlist,
+    ),
+  );
+
+  pushGroup(
+    failures,
+    "V53: inline champions→champ cssKey ternary — use systemCssKey() from src/core/lib/systems.ts:",
+    findMatches(
+      rootDir,
+      pageAndComponentFiles,
+      /['"]champions['"]\s*\?\s*['"]champ['"]/,
+    ),
+  );
+
+  pushGroup(
+    failures,
+    "V10: per-system color var in page styles — theme via --clr-ns/--clr-active:",
+    findMatches(rootDir, pageFiles, /var\(--clr-(power|might|guile|champ)\)/),
+  );
+
+  pushGroup(
+    failures,
+    "SPEC §5: bare `new TomSelect(` — construct dropdowns via createTomSelect() from src/core/lib/tomSelectInit.ts:",
+    findMatches(
+      rootDir,
+      srcFiles,
+      /new\s+TomSelect\s*\(/,
+      opts.tomSelectAllowlist,
+    ),
+  );
+
+  pushGroup(
+    failures,
+    "V72: inline .section-heading markup in a page — use SectionHeading.astro (CollapsibleSectionHeading for toggles):",
+    findMatches(
+      rootDir,
+      pageFiles,
+      /class="section-heading[ "]|class=\{?\[`?section-heading/,
+    ),
+  );
+
+  pushGroup(
+    failures,
+    "V72: retired button class — use the shared .btn/.btn--solid utilities:",
+    findMatches(
+      rootDir,
+      pageAndComponentFiles,
+      /class=["'{`=]*(?:[^"'`]*\s)?(toggle-all-btn|builder-save-btn|builder-copy-btn|builder-reset-btn|builder-catalog-btn)\b/,
+    ),
+  );
+
+  const mobileTocHome = new Set(["src/core/components/MobileToc.astro"]);
+  pushGroup(
+    failures,
+    "V49: inline mobile outline markup — use MobileToc.astro:",
+    [
+      ...findMatches(
+        rootDir,
+        astroFiles,
+        /sphere-mobile-toc-summary/,
+        mobileTocHome,
+      ),
+      ...findFileMatches(
+        rootDir,
+        astroFiles,
+        /<details\b[^>]*?\bsphere-mobile-toc(?![\w-])/,
+        mobileTocHome,
+      ),
+    ],
+  );
+}
+
+function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
+  const { srcFiles, astroFiles } = scopes;
+
+  pushGroup(
+    failures,
+    "V49: inline class roster markup — use ClassRoster.astro:",
+    findMatches(
+      rootDir,
+      astroFiles,
+      /class(?::list)?=[^>]*\bclass-(?:roster|item)(?![\w-])/,
+      new Set(["src/pf1e/components/ClassRoster.astro"]),
+    ),
+  );
+
+  pushGroup(
+    failures,
+    "V49: standalone .tag-wrapper — put `tag-wrapper talent-tag` on one element (or use TagBadge.astro):",
+    findMatches(
+      rootDir,
+      srcFiles,
+      /class=(["'])(?![^"']*(?<![\w-])talent-tag(?![\w-]))[^"']*(?<![\w-])tag-wrapper(?![\w-])[^"']*\1/,
+    ),
+  );
+
+  pushGroup(
+    failures,
+    "V49: fake tag pills (`browse-meta-badge` / `metaBadges`) are forbidden — use separate table columns or real <TagBadge> tags:",
+    findMatches(rootDir, srcFiles, /\b(?:browse-meta-badge|metaBadges)\b/),
+  );
+
+  const coreAndPf1eFiles = srcFiles.filter((f) =>
+    /^src\/(?:core|pf1e)\//.test(
+      path.relative(rootDir, f).replaceAll(path.sep, "/"),
+    ),
+  );
+  pushGroup(
+    failures,
+    "Partner-wiki isolation: site-specific brand/publisher strings are forbidden inside src/core/ and src/pf1e/ — inject via WikiSiteConfig / WikiThemeConfig:",
+    findMatches(rootDir, coreAndPf1eFiles, opts.siteBrandPattern),
+  );
+
+  pushGroup(
+    failures,
+    "Modularization boundary violation (`core` ⊥ `pf1e`/`spheres`/`config`; `pf1e` ⊥ `spheres`/`config`):",
+    checkLayerBoundaries(srcFiles, rootDir),
+  );
+}
+
+/**
+ * Run all portable core idiom checks against `rootDir/src`.
+ *
+ * @public
+ * @param {string} rootDir
+ * @param {{
+ *   entryCardAllowlist?: Set<string>,
+ *   tomSelectAllowlist?: Set<string>,
+ *   sphereArtworkAllowlist?: Set<string>,
+ *   siteBrandPattern?: RegExp,
+ * }} [options]
+ * @returns {{ passed: boolean, failures: string[] }}
+ */
+export function runCoreIdiomChecks(rootDir, options = {}) {
+  const opts = {
+    entryCardAllowlist:
+      options.entryCardAllowlist ?? DEFAULT_ENTRY_CARD_ALLOWLIST,
+    tomSelectAllowlist:
+      options.tomSelectAllowlist ?? DEFAULT_TOM_SELECT_ALLOWLIST,
+    sphereArtworkAllowlist:
+      options.sphereArtworkAllowlist ?? DEFAULT_SPHERE_ARTWORK_ALLOWLIST,
+    siteBrandPattern: options.siteBrandPattern ?? DEFAULT_SITE_BRAND_PATTERN,
+  };
+
+  const srcFiles = listSourceFiles(path.join(rootDir, "src"));
+  const scopes = {
+    srcFiles,
+    pageAndComponentFiles: srcFiles.filter((f) =>
+      /src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts))\//.test(
+        path.relative(rootDir, f).replaceAll(path.sep, "/"),
+      ),
+    ),
+    pageFiles: srcFiles.filter((f) =>
+      /src\/pages\//.test(path.relative(rootDir, f).replaceAll(path.sep, "/")),
+    ),
+    astroFiles: srcFiles.filter((f) => f.endsWith(".astro")),
+  };
+
+  const failures = [];
+  checkComponentIdioms(rootDir, scopes, opts, failures);
+  checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures);
+
+  return { passed: failures.length === 0, failures };
+}
