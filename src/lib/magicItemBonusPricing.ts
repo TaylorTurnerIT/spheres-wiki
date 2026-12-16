@@ -1,13 +1,9 @@
 import type { BrowseDetailTooltip } from "./browseRow";
 import type { MagicItemEntry } from "./types";
 
-export type BonusPricingTrackKey =
-  | "weapon"
-  | "implement"
-  | "armor"
-  | "card-sleeve";
+type BonusPricingTrackKey = "weapon" | "implement" | "armor" | "card-sleeve";
 
-export type BonusPricingTrack = {
+type BonusPricingTrack = {
   key: BonusPricingTrackKey;
   title: string;
   multiplier: number;

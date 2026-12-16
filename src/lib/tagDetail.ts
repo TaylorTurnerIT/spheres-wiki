@@ -64,12 +64,7 @@ export function tagDetailColumns(
 }
 
 type TagDetailEntryType =
-  | "talent"
-  | "feat"
-  | "magic-item"
-  | "sphere"
-  | "class"
-  | "drawback";
+  "talent" | "feat" | "magic-item" | "sphere" | "class" | "drawback";
 
 export interface TagSphereLink {
   name: string;
