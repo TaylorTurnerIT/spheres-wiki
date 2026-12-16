@@ -7,31 +7,24 @@ import {
   type ClassFeaturePageProps,
 } from "@/lib/classFeatureRoutes";
 import { renderEntryDetailBody } from "@/lib/renderBody";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { resolveSystem } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
+import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 
 type Props = ClassFeaturePageProps;
 
 export async function getStaticPaths() {
-  const {
-    classMap,
-    classFeatureMap,
-    classTraitMap,
-    bookMetaMap,
-    tagMap,
-    entryPatchSourceBooks,
-  } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
 
   return buildClassFeatureStaticPaths({
-    classMap,
-    classFeatureMap,
-    classTraitMap,
-    bookMetaMap,
-    tagMap,
-    entryPatchSourceBooks,
-    allCollEntries,
+    classMap: store.of<ClassEntry>("class"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
     urlFn: url,
   });
 }

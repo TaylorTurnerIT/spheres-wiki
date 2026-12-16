@@ -2,39 +2,35 @@
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
-import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
+import {
+  type EntryDetailRouteProps,
+  resolveEntryStore,
+} from '@/spheres/entryStore';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { buildSystemIdIndex, getSystemPaths, resolveSystem, getSystemSearchFilter, systemIdKey } from '@/lib/systems';
-import { contentEntryKey } from '@/lib/entryIdentity';
 import {
   buildTalentEditionIndex,
   editionCacheKey,
-  type EditionInfo,
   supersededByPolishedChecker,
   supersededSphereIdsByPolished,
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
 } from '@/lib/editionCounterparts';
-import type { TalentEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
+import type { TalentEntry, SphereEntry } from '@/lib/types';
 
-interface Props {
+interface Props extends EntryDetailRouteProps {
   talent: TalentEntry;
   sphere: SphereEntry;
   dualSphere?: SphereEntry;
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  edition?: EditionInfo;
-  supersededByPolished: boolean;
-  patchBooks: string[];
 }
 
 export async function getStaticPaths() {
-  const { talentMap, sphereMap, bookMetaMap, tagMap, entryPatchSourceBooks } =
-    await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const talentMap = store.of<TalentEntry>('talent');
+  const sphereMap = store.of<SphereEntry>('sphere');
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
 
   const spheres = [...sphereMap.values()];
   const sphereIndex = buildSystemIdIndex(spheres);
@@ -65,15 +61,12 @@ export async function getStaticPaths() {
     [...talentMap.values()]
       .filter((talent) => talent.system === system)
       .flatMap((talent) => {
-        const collEntry = allCollEntries.get(contentEntryKey('talent', talent.system, talent.id));
+        const collEntry = store.rawEntryOf('talent', talent.system, talent.id);
         const dualSphereEntry =
           talent.dualSphere && talent.dualSphere !== 'any'
             ? sphereIndex.get(systemIdKey(system, talent.dualSphere))
             : undefined;
-        const patchBooks =
-          entryPatchSourceBooks.get(
-            contentEntryKey('talent', talent.system, talent.id),
-          ) ?? [];
+        const patchBooks = store.patchBooksOf('talent', talent.system, talent.id);
         return talentRouteSpheres(talent, spheres, sphereIndex).map((sphere) => {
           const edition = talentEditionInfo(talent, sphere, editionIndex);
           return {

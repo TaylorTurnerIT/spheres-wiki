@@ -1,7 +1,7 @@
 import { BROWSE_SSR_CAP, browseTailResponse } from "@/core/lib/browseRow";
-import { resolveEntries } from "@/lib/resolveEntries";
 import { buildTagDetails, type TagDetail } from "@/lib/tagDetail";
 import type { TagEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 
 /**
  * Tail rows for tag detail pages with > BROWSE_SSR_CAP entries, served via
@@ -11,19 +11,19 @@ import type { TagEntry } from "@/lib/types";
  */
 export async function getStaticPaths() {
   const details = await buildTagDetails();
-  const { tagMap } = await resolveEntries();
+  const store = await resolveEntryStore();
   return [...details.values()]
     .filter((detail) => detail.rows.length > BROWSE_SSR_CAP)
     .map((detail) => ({
       params: { tag: detail.tag.id },
-      props: { detail, tagMap },
+      props: { detail, tagMap: store.tags },
     }));
 }
 
 export const GET = async ({
   props,
 }: {
-  props: { detail: TagDetail; tagMap: Map<string, TagEntry> };
+  props: { detail: TagDetail; tagMap: ReadonlyMap<string, TagEntry> };
 }) => {
   return browseTailResponse(props.detail.rows, props.tagMap);
 };

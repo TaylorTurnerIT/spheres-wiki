@@ -2,16 +2,17 @@
 import { getCollection } from "astro:content";
 import BuiltInArticlePage from "@/components/BuiltInArticlePage.astro";
 import { buildAutoOglGroups } from "@/pf1e/lib/ogl";
-import { resolveEntries } from "@/lib/resolveEntries";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import type { RenderedHeading } from "@/core/lib/articleToc";
 
 const description =
   "Legal information and Open Game License (OGL) for the Spheres Wiki.";
 
-const [{ bookMetaMap }, builtInEntries] = await Promise.all([
-  resolveEntries(),
+const [store, builtInEntries] = await Promise.all([
+  resolveEntryStore(),
   getCollection("__built-in__"),
 ]);
+const bookMetaMap = store.books;
 
 const legalEntry = builtInEntries.find(
   (entry) =>

@@ -46,11 +46,11 @@ export interface ClassFeaturePageProps {
   collEntry: any;
   sourceBook: BookMeta | undefined;
   childTraits: { name: string; href: string }[];
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   edition?: EditionInfo;
   supersededByPolished: boolean;
-  patchBooks: string[];
+  patchBooks: readonly string[];
   metadata: Record<string, DetailMetaValue>;
 }
 
@@ -60,11 +60,11 @@ export interface ArchetypeFeaturePageProps {
   archetype?: ArchetypeEntry;
   collEntry: any;
   sourceBook: BookMeta | undefined;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   edition?: EditionInfo;
   supersededByPolished: boolean;
-  patchBooks: string[];
+  patchBooks: readonly string[];
   metadata: Record<string, DetailMetaValue>;
   entryLists: EntryListSection[];
   crumbs: Crumb[];
@@ -72,25 +72,25 @@ export interface ArchetypeFeaturePageProps {
 }
 
 interface ClassFeatureStaticSources {
-  classMap: Map<string, ClassEntry>;
-  classFeatureMap: Map<string, ClassFeatureEntry>;
-  classTraitMap: Map<string, ClassTraitEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  tagMap: Map<string, TagEntry>;
-  entryPatchSourceBooks: Map<string, string[]>;
-  allCollEntries: Map<string, any>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+  classFeatureMap: ReadonlyMap<string, ClassFeatureEntry>;
+  classTraitMap: ReadonlyMap<string, ClassTraitEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
+  allCollEntries: ReadonlyMap<string, any>;
   urlFn: (path: string) => string;
 }
 
 interface ArchetypeFeatureStaticSources {
-  classMap: Map<string, ClassEntry>;
-  classFeatureMap: Map<string, ClassFeatureEntry>;
-  archetypeMap: Map<string, ArchetypeEntry>;
-  archetypeFeatureMap: Map<string, ArchetypeFeatureEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  tagMap: Map<string, TagEntry>;
-  entryPatchSourceBooks: Map<string, string[]>;
-  allCollEntries: Map<string, any>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+  classFeatureMap: ReadonlyMap<string, ClassFeatureEntry>;
+  archetypeMap: ReadonlyMap<string, ArchetypeEntry>;
+  archetypeFeatureMap: ReadonlyMap<string, ArchetypeFeatureEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
+  allCollEntries: ReadonlyMap<string, any>;
   urlFn: (path: string) => string;
 }
 

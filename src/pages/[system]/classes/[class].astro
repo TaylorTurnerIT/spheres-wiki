@@ -14,7 +14,7 @@ import PageHeading from '@/components/PageHeading.astro';
 import ClassInfoBlock from '@/pf1e/components/ClassInfoBlock.astro';
 import MobileToc from '@/core/components/MobileToc.astro';
 import FavoredClassBonuses from '@/components/FavoredClassBonuses.astro';
-import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
+import { resolveEntryStore } from '@/spheres/entryStore';
 import {
   classifyChildCardProvenance,
   classifyEntryProvenance,
@@ -27,7 +27,7 @@ import {
   isRoutableClassSystem,
   resolveSystem,
 } from '@/lib/systems';
-import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry, ArchetypeEntry, ArchetypeFeatureEntry, BookMeta, TagEntry } from '@/lib/types';
+import type { ArticleEntry, ClassEntry, ClassFeatureEntry, ClassTraitEntry, ArchetypeEntry, ArchetypeFeatureEntry, BookMeta, TagEntry } from '@/lib/types';
 import { compareByLevel, ordinal } from '@/core/lib/levelLabel';
 import {
   buildFeaturesByLevel,
@@ -80,8 +80,8 @@ interface Props {
   archetypeFeatures: ArchetypeFeatureEntry[];
   archetypeFeatureCollEntries: Map<string, any>;
   archetypeCollEntries: Map<string, any>;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   edition?: EditionInfo;
   /** Polished reworks replace the Ultimate class, traits, or archetypes */
   superseded: { cls: boolean; traits: Set<string>; archetypes: Set<string> };
@@ -90,8 +90,16 @@ interface Props {
 
 // fallow-ignore-next-line complexity -- legacy getStaticPaths scheduled for Gate 3 PF1e extraction
 export async function getStaticPaths() {
-  const { classMap, classFeatureMap, classTraitMap, archetypeMap, archetypeFeatureMap, articleMap, bookMetaMap, tagMap } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const classMap = store.of<ClassEntry>('class');
+  const classFeatureMap = store.of<ClassFeatureEntry>('class-feature');
+  const classTraitMap = store.of<ClassTraitEntry>('class-trait');
+  const archetypeMap = store.of<ArchetypeEntry>('archetype');
+  const archetypeFeatureMap = store.of<ArchetypeFeatureEntry>('archetype-feature');
+  const articleMap = store.of<ArticleEntry>('article');
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
+  const allCollEntries = store.rawEntries;
 
   const allClassTraits = [...classTraitMap.values()];
   const allArchetypesList = [...archetypeMap.values()];

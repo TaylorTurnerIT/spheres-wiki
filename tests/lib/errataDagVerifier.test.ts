@@ -16,8 +16,11 @@ import {
   type IdentityRecord,
 } from "@/lib/entryIdentity";
 import { inferFromPath } from "@/lib/inferFromPath";
-import { buildResolvedMaps } from "@/lib/resolveEntries";
 import type { AnyEntry, TalentEntry } from "@/lib/types";
+import {
+  buildSpheresEntryStore,
+  type SpheresEntryStore,
+} from "@/spheres/entryStore";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
 
@@ -51,35 +54,18 @@ function recordOf(
   };
 }
 
-function toApplyResult(
-  maps: ReturnType<typeof buildResolvedMaps>,
-): PatchApplyResult {
+function toApplyResult(store: SpheresEntryStore): PatchApplyResult {
   const resolvedEntries = new Map<string, PatchableEntry>();
-  const allMaps = [
-    maps.sphereMap,
-    maps.talentMap,
-    maps.featMap,
-    maps.classMap,
-    maps.classFeatureMap,
-    maps.classTraitMap,
-    maps.articleMap,
-    maps.archetypeMap,
-    maps.archetypeFeatureMap,
-    maps.drawbackMap,
-    maps.boonMap,
-    maps.traditionMap,
-    maps.magicItemMap,
-  ];
-  for (const map of allMaps) {
-    for (const entry of map.values()) {
+  for (const type of store.types()) {
+    for (const entry of store.values(type)) {
       const key = contentEntryKey(entry.type, entry.system, entry.id);
       resolvedEntries.set(key, entry as unknown as PatchableEntry);
     }
   }
   return {
     resolvedEntries,
-    entrySourceBook: maps.entrySourceBook,
-    entryPatchSourceBooks: maps.entryPatchSourceBooks,
+    entrySourceBook: store.entrySourceBook,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
   };
 }
 
@@ -104,7 +90,7 @@ function parseFrontmatter(filePath: string): Record<string, unknown> {
 }
 
 describe("Errata / Patch DAG Verifier (#281)", () => {
-  it("proves all five invariants on a valid chronological multi-patch chain and matches buildResolvedMaps", () => {
+  it("proves all five invariants on a valid chronological multi-patch chain and matches buildSpheresEntryStore", () => {
     const base = talent({
       id: "energy-blade",
       name: "Energy Blade",
@@ -150,7 +136,7 @@ describe("Errata / Patch DAG Verifier (#281)", () => {
       },
     ];
 
-    const resolved = buildResolvedMaps(books);
+    const resolved = buildSpheresEntryStore(books);
     const records: PatchRecord[] = [
       recordOf(patch2 as unknown as PatchableEntry, "2023-05-01", 0),
       recordOf(base as unknown as PatchableEntry, "2020-01-01", 0),

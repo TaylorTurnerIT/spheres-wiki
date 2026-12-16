@@ -45,12 +45,12 @@ interface FeatBrowseRow extends Omit<BrowseRow, "detail"> {
   prerequisites: string;
 }
 
-/** Maps this builder reads — a structural subset of `ResolvedMaps`. */
+/** Maps this builder reads from `CoreEntryStore`. */
 interface BrowseMaps {
-  featMap: Map<string, FeatEntry>;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  sphereMap: Map<string, SphereEntry>;
+  featMap: ReadonlyMap<string, FeatEntry>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  sphereMap: ReadonlyMap<string, SphereEntry>;
 }
 
 /**
@@ -68,7 +68,7 @@ export function extractPrerequisites(body: string | undefined): string {
 
 function collEntryFor(
   feat: FeatEntry,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): { body?: string } | undefined {
   return collEntriesMap.get(contentEntryKey("feat", feat.system, feat.id));
 }
@@ -104,7 +104,7 @@ function sphereLabelFor(
 function featToBrowseRow(
   feat: FeatEntry,
   maps: BrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
   supersededByPolished: boolean,
 ): FeatBrowseRow {
   const category = getCanonicalFeatCategory(feat, maps.tagMap);
@@ -143,7 +143,7 @@ function featToBrowseRow(
 /** Build the deterministic, body-free browse manifest for every routed feat. */
 export function buildFeatBrowseRows(
   maps: BrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): FeatBrowseRow[] {
   const isSuperseded = supersededByPolishedChecker(
     maps.featMap.values(),
@@ -163,7 +163,7 @@ export function buildFeatBrowseRows(
  */
 export function buildFeatSearchText(
   maps: BrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): Record<string, string> {
   const out: Record<string, string> = {};
   for (const feat of browsableFeats(maps)) {
@@ -176,7 +176,7 @@ export function buildFeatSearchText(
 /** Distinct category options, ordered by tag priority then label. */
 export function featCategoryOptions(
   rows: FeatBrowseRow[],
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, TagEntry>,
 ): BrowseOption[] {
   const seen = new Map<string, string>();
   for (const row of rows) {

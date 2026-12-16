@@ -20,7 +20,19 @@ import {
   type PageTopicId,
 } from "@/lib/pagesIndex";
 import { systemIdKey } from "@/lib/systems";
-import type { ArticleEntry, PowerEdition, ResolvedMaps } from "@/lib/types";
+import type {
+  ArchetypeEntry,
+  ArticleEntry,
+  BookMeta,
+  BoonEntry,
+  ClassEntry,
+  DrawbackEntry,
+  FeatEntry,
+  MagicItemEntry,
+  PowerEdition,
+  SphereEntry,
+  TagEntry,
+} from "@/lib/types";
 
 export interface SystemIndexLink {
   id: string;
@@ -30,14 +42,14 @@ export interface SystemIndexLink {
   provenance?: string;
 }
 
-export interface SystemRulePart {
+interface SystemRulePart {
   label: string;
   partNumber: number;
   href: string;
   provenance?: string;
 }
 
-export interface SystemRuleItem {
+interface SystemRuleItem {
   id: string;
   canonicalId: string;
   label: string;
@@ -61,19 +73,18 @@ export interface WildMagicSphereTableLink {
   provenance?: string;
 }
 
-export type SystemLandingMaps = Pick<
-  ResolvedMaps,
-  | "archetypeMap"
-  | "articleMap"
-  | "bookMetaMap"
-  | "boonMap"
-  | "classMap"
-  | "drawbackMap"
-  | "featMap"
-  | "magicItemMap"
-  | "sphereMap"
-  | "tagMap"
->;
+interface SystemLandingMaps {
+  archetypeMap: ReadonlyMap<string, ArchetypeEntry>;
+  articleMap: ReadonlyMap<string, ArticleEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  boonMap: ReadonlyMap<string, BoonEntry>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+  drawbackMap: ReadonlyMap<string, DrawbackEntry>;
+  featMap: ReadonlyMap<string, FeatEntry>;
+  magicItemMap: ReadonlyMap<string, MagicItemEntry>;
+  sphereMap: ReadonlyMap<string, SphereEntry>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+}
 
 const MAGIC_ITEM_CATEGORY_ARTICLE_IDS = new Set(
   MAGIC_ITEM_CATEGORIES.map((category) => category.defaultArticle),

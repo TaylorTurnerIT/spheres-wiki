@@ -122,7 +122,7 @@ function getSphereIdentityTags(
  */
 export function getSystemAutoTags(
   entry: AnyEntry,
-  _bookMetaMap: Map<string, BookMeta>,
+  _bookMetaMap: ReadonlyMap<string, BookMeta>,
   options?: SphereTagOptions,
 ): Set<string> {
   const tags = new Set<string>();
@@ -154,7 +154,7 @@ export function getSystemAutoTags(
  */
 export function sortTagsByPriority(
   tagIds: string[],
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, TagEntry>,
   userTags: string[],
   options?: Pick<SphereTagOptions, "showHidden" | "includeSphere">,
 ): string[] {
@@ -178,8 +178,8 @@ export function sortTagsByPriority(
 
 export function buildOrderedTagIds(
   entry: AnyEntry,
-  bookMetaMap: Map<string, BookMeta>,
-  tagMap: Map<string, TagEntry>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+  tagMap: ReadonlyMap<string, TagEntry>,
   options?: SphereTagOptions,
 ): string[] {
   const userTags = lowerUserTags(entry);

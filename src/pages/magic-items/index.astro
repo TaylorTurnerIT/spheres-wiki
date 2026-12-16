@@ -11,14 +11,19 @@ import {
   magicItemSystemOptions,
   magicItemTagOptions,
 } from "@/lib/magicItemBrowse";
-import { resolveEntries } from "@/lib/resolveEntries";
+import type { MagicItemEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
 const description =
   "Search and browse magic items on the Spheres Wiki — filter by system, category, or tag, and sort by name or price.";
 
-const maps = await resolveEntries();
-const allRows = buildMagicItemBrowseRows(maps);
+const store = await resolveEntryStore();
+const allRows = buildMagicItemBrowseRows({
+  magicItemMap: store.of<MagicItemEntry>("magic-item"),
+  tagMap: store.tags,
+  bookMetaMap: store.books,
+});
 // Server-render the first rows; the tail comes from magic-items/data.json.
 const rows = allRows.slice(0, BROWSE_SSR_CAP);
 const tailCount = allRows.length - rows.length;
@@ -51,7 +56,7 @@ const sortOptions = [
           searchPlaceholder="Search magic items, slots, tags, or text…"
           systemOptions={magicItemSystemOptions(allRows)}
           categoryOptions={magicItemCategoryOptions(allRows)}
-          tagOptions={magicItemTagOptions(allRows, maps.tagMap)}
+          tagOptions={magicItemTagOptions(allRows, store.tags)}
           tailUrl="/magic-items/data.json"
           searchTextUrl="/magic-items/search-text.json"
           sortOptions={sortOptions}
@@ -59,8 +64,8 @@ const sortOptions = [
 
         <BrowseTable
           rows={rows}
-          tagMap={maps.tagMap}
-          bookMetaMap={maps.bookMetaMap}
+          tagMap={store.tags}
+          bookMetaMap={store.books}
           idPrefix="magic-items"
           allNames={allRows.map((row) => row.name)}
           columns={MAGIC_ITEM_BROWSE_COLUMNS}

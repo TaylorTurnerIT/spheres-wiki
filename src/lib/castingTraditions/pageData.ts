@@ -21,16 +21,16 @@ import {
 } from "@/lib/editionCounterparts";
 import { canonicalSphereId, contentEntryKey } from "@/lib/entryIdentity";
 import { renderMarkdownFragment } from "@/lib/renderBody";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import type {
   BookMeta,
   BoonEntry,
   DrawbackEntry,
   PowerEdition,
-  ResolvedMaps,
+  SphereEntry,
   TagEntry,
   TraditionEntry,
 } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   type BuilderStore,
   serializeBoon,
@@ -38,10 +38,13 @@ import {
   serializeTradition,
 } from "./builderHelpers";
 
-type BuilderMaps = Pick<
-  ResolvedMaps,
-  "drawbackMap" | "boonMap" | "traditionMap" | "sphereMap" | "bookMetaMap"
->;
+interface BuilderMaps {
+  drawbackMap: Map<string, DrawbackEntry>;
+  boonMap: Map<string, BoonEntry>;
+  traditionMap: Map<string, TraditionEntry>;
+  sphereMap: Map<string, SphereEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+}
 
 type RawCollectionEntry = { body?: string };
 
@@ -164,10 +167,20 @@ async function getRenderedContent(
 }
 
 export async function getCastingTraditionPageData(): Promise<CastingTraditionPageData> {
-  const maps = await resolveEntries();
-  const collEntries = await getCollEntriesMap();
-  const { drawbackMap, boonMap, traditionMap, sphereMap, bookMetaMap, tagMap } =
-    maps;
+  const store = await resolveEntryStore();
+  const collEntries = store.rawEntries as Map<string, any>;
+  const drawbackMap = store.of<DrawbackEntry>("drawback") as Map<
+    string,
+    DrawbackEntry
+  >;
+  const boonMap = store.of<BoonEntry>("boon") as Map<string, BoonEntry>;
+  const traditionMap = store.of<TraditionEntry>("tradition") as Map<
+    string,
+    TraditionEntry
+  >;
+  const sphereMap = store.of<SphereEntry>("sphere") as Map<string, SphereEntry>;
+  const bookMetaMap = store.books as Map<string, BookMeta>;
+  const tagMap = store.tags as Map<string, TagEntry>;
   const byName = <T extends { name: string }>(a: T, b: T) =>
     a.name.localeCompare(b.name);
 
@@ -495,7 +508,22 @@ async function buildCastingTraditionBuilderStore(
 }
 
 export async function buildCastingTraditionBuilderStoreFromContent(): Promise<BuilderStore> {
-  const maps = await resolveEntries();
-  const collEntries = await getCollEntriesMap();
-  return buildCastingTraditionBuilderStore(maps, collEntries);
+  const store = await resolveEntryStore();
+  const maps: BuilderMaps = {
+    drawbackMap: store.of<DrawbackEntry>("drawback") as Map<
+      string,
+      DrawbackEntry
+    >,
+    boonMap: store.of<BoonEntry>("boon") as Map<string, BoonEntry>,
+    traditionMap: store.of<TraditionEntry>("tradition") as Map<
+      string,
+      TraditionEntry
+    >,
+    sphereMap: store.of<SphereEntry>("sphere") as Map<string, SphereEntry>,
+    bookMetaMap: store.books as Map<string, BookMeta>,
+  };
+  return buildCastingTraditionBuilderStore(
+    maps,
+    store.rawEntries as Map<string, RawCollectionEntry>,
+  );
 }

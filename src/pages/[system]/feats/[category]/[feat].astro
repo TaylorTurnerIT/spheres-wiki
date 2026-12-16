@@ -2,39 +2,35 @@
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
-import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
+import {
+  type EntryDetailRouteProps,
+  resolveEntryStore,
+} from '@/spheres/entryStore';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getCanonicalFeatCategory } from '@/lib/featCategories';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
-import { contentEntryKey } from '@/lib/entryIdentity';
 import {
   buildEditionInfo,
   editionCacheKey,
-  type EditionInfo,
   featPairing,
   getEditionInfo,
   supersededByPolishedChecker,
   supersededSphereIdsByPolished,
 } from '@/lib/editionCounterparts';
-import type { FeatEntry, SphereEntry, BookMeta, TagEntry } from '@/lib/types';
+import type { FeatEntry, SphereEntry } from '@/lib/types';
 
-interface Props {
+interface Props extends EntryDetailRouteProps {
   feat: FeatEntry;
   category: string;
   sphere?: SphereEntry;
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  edition?: EditionInfo;
-  supersededByPolished: boolean;
-  patchBooks: string[];
 }
 
 export async function getStaticPaths() {
-  const { featMap, sphereMap, bookMetaMap, tagMap, entryPatchSourceBooks } =
-    await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const featMap = store.of<FeatEntry>('feat');
+  const sphereMap = store.of<SphereEntry>('sphere');
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
 
   const paths = [];
   const editions = buildEditionInfo(featMap.values(), bookMetaMap, featPairing(tagMap));
@@ -55,13 +51,9 @@ export async function getStaticPaths() {
         ? sphereIndex.get(systemIdKey(system, feat.sphere))
         : undefined;
 
-      const collEntry = allCollEntries.get(
-        contentEntryKey('feat', feat.system, feat.id),
-      );
+      const collEntry = store.rawEntryOf('feat', feat.system, feat.id);
       const edition = getEditionInfo(editions, feat);
-      const patchBooks =
-        entryPatchSourceBooks.get(contentEntryKey('feat', feat.system, feat.id)) ??
-        [];
+      const patchBooks = store.patchBooksOf('feat', feat.system, feat.id);
 
       paths.push({
         params: { system, category, feat: feat.id },

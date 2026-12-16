@@ -208,7 +208,7 @@ export function editionLabels(edition: PowerEdition): {
 /** The Power edition of an entry; `undefined` for shared and non-Power ones. */
 export function powerEntryEdition(
   entry: EditionEntry,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): PowerEdition | undefined {
   if (entry.system !== "power") return undefined;
   return resolveEffectivePowerEdition(
@@ -252,7 +252,7 @@ function compareCounterparts(
 /** Index one preferred Power entry for each (edition, scope, canonical id). */
 export function indexPowerEditions<T extends EditionEntry>(
   entries: Iterable<T>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   scopeOf?: EditionScope<T>,
 ): Map<string, T> {
   const index = new Map<string, T>();
@@ -273,7 +273,7 @@ export function indexPowerEditions<T extends EditionEntry>(
 export function preferredEditionEntry<T extends EditionEntry>(
   candidates: T[],
   edition: PowerEdition,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): T | undefined {
   const { coreBook } = EDITIONS[edition];
   return candidates
@@ -318,7 +318,7 @@ function findEditionCounterparts<T extends EditionEntry>(
  */
 export function buildEditionInfo<T extends EditionEntry & { system: string }>(
   entries: Iterable<T>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   { hrefOf, scopeOf }: EditionPairing<T>,
 ): Map<string, EditionInfo> {
   const all = Array.from(entries);
@@ -344,7 +344,7 @@ export function buildEditionInfo<T extends EditionEntry & { system: string }>(
  */
 export function buildSupersededByPolishedKeys<T extends EditionEntry>(
   entries: Iterable<T>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   scopeOf?: EditionScope<T>,
 ): Set<string> {
   const keys = new Set<string>();
@@ -370,7 +370,7 @@ const SPHERE_CHILD_TYPES: ReadonlySet<string> = new Set([
  */
 export function supersededSphereIdsByPolished(
   spheres: Iterable<SphereEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): Set<string> {
   const all = Array.from(spheres);
   const isSuperseded = supersededByPolishedChecker(all, bookMetaMap);
@@ -404,7 +404,7 @@ function hasSupersededParentSphere(
 function isSupersededByPolished<T extends EditionEntry>(
   entry: T,
   keys: ReadonlySet<string>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   scopeOf?: EditionScope<T>,
   supersededSphereIds?: ReadonlySet<string>,
 ): boolean {
@@ -425,7 +425,7 @@ function isSupersededByPolished<T extends EditionEntry>(
  */
 export function supersededByPolishedChecker<T extends EditionEntry>(
   entries: Iterable<T>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   scopeOf?: EditionScope<T>,
   supersededSphereIds?: ReadonlySet<string>,
 ): (entry: T) => boolean {
@@ -446,7 +446,7 @@ export function supersededByPolishedChecker<T extends EditionEntry>(
  */
 export function supersededKeysByPolished<T extends EditionEntry>(
   entries: Iterable<T>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   scopeOf?: EditionScope<T>,
   supersededSphereIds?: ReadonlySet<string>,
 ): Set<string> {
@@ -562,7 +562,7 @@ export const TRADITION_PAIRING: EditionPairing<TraditionEntry> = {
 
 /** Feats pair by canonical id alone; the feat route comes from its category. */
 export function featPairing(
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, TagEntry>,
 ): EditionPairing<FeatEntry> {
   return { hrefOf: (feat) => getFeatUrl(feat, tagMap) };
 }
@@ -589,7 +589,7 @@ function talentRoutesTo(talent: TalentEntry, sphereId: string): boolean {
 export function talentRouteSpheres(
   talent: TalentEntry,
   spheres: Iterable<SphereEntry>,
-  sphereIndex?: Map<string, SphereEntry>,
+  sphereIndex?: ReadonlyMap<string, SphereEntry>,
 ): SphereEntry[] {
   if (sphereIndex && talent.dualSphere !== "any") {
     const named = new Set([talent.sphere, talent.dualSphere]);
@@ -607,7 +607,7 @@ export function talentRouteSpheres(
 }
 
 type TalentEditionIndex = {
-  bookMetaMap: Map<string, BookMeta>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   /** Talents by edition, canonical sphere, and canonical id. */
   talents: Map<string, TalentEntry>;
   /** Spheres by edition and canonical id. */
@@ -624,7 +624,7 @@ export const TALENT_SCOPE: EditionScope<TalentEntry> = (talent) =>
 export function buildTalentEditionIndex(
   talents: Iterable<TalentEntry>,
   spheres: Iterable<SphereEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): TalentEditionIndex {
   const sphereList = Array.from(spheres);
   return {

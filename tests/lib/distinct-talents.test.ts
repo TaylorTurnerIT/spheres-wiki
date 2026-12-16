@@ -2,12 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { contentEntryKey } from "../../src/lib/entryIdentity";
 import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import * as resolution from "../../src/lib/resolveEntries";
 import { buildSearchManifest } from "../../src/lib/searchManifest";
-import { systemIdKey } from "../../src/lib/systems";
-import type { TalentEntry } from "../../src/lib/types";
+import type { BookMeta, TalentEntry } from "../../src/lib/types";
+import * as entryStore from "../../src/spheres/entryStore";
 
 const contentRoot = path.resolve("src/content");
 const cases = [
@@ -65,20 +63,21 @@ function readTalent(testCase: (typeof cases)[number]) {
   return { entry, body, meta };
 }
 
-function realMaps() {
+function realStore() {
   const talents = cases.map(readTalent);
-  const maps = resolution.buildResolvedMaps(
+  const bookMetaMap = new Map<string, BookMeta>();
+  for (const { entry, meta } of talents) {
+    bookMetaMap.set(entry.sourceBook, { ...meta, slug: entry.sourceBook });
+  }
+  return entryStore.buildSpheresEntryStore(
     talents.map(({ entry, meta }) => ({
       slug: entry.sourceBook,
       publishedDate: meta.publishedDate,
       sourceBookTitle: meta.title,
       entries: [entry],
     })),
+    { bookMetaMap },
   );
-  for (const { entry, meta } of talents) {
-    maps.bookMetaMap.set(entry.sourceBook, { ...meta, slug: entry.sourceBook });
-  }
-  return maps;
 }
 
 afterEach(() => {
@@ -106,19 +105,19 @@ describe("V85 — real same-name talent content", () => {
   );
 
   it("resolves all four entries without identity loss or source changes", () => {
-    const maps = realMaps();
-    expect(maps.talentMap.size).toBe(4);
+    const store = realStore();
+    expect(store.of<TalentEntry>("talent").size).toBe(4);
     for (const { id, sphere, book } of cases) {
-      expect(maps.talentMap.get(systemIdKey("power", id))?.sphere).toBe(sphere);
-      expect(
-        maps.entrySourceBook.get(contentEntryKey("talent", "power", id)),
-      ).toBe(book);
+      expect(store.get<TalentEntry>("talent", "power", id)?.sphere).toBe(
+        sphere,
+      );
+      expect(store.sourceBookOf("talent", "power", id)).toBe(book);
     }
   });
 
   it("exposes both same-name pairs as separate search results", async () => {
     vi.stubEnv("BASE_URL", "/");
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(realMaps());
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(realStore());
     const manifest = await buildSearchManifest();
     expect(manifest).toHaveLength(4);
     for (const { id, sphere, name } of cases) {

@@ -38,7 +38,6 @@ import {
 } from "../../src/lib/editionCounterparts";
 import { canonicalClassId } from "../../src/lib/entryIdentity";
 import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
 import { buildSystemIdIndex, editionLinks } from "../../src/lib/systems";
 import type {
   ArchetypeEntry,
@@ -52,6 +51,7 @@ import type {
   TagEntry,
   TalentEntry,
 } from "../../src/lib/types";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 
 function book(slug: string, edition?: BookMeta["edition"]): BookMeta {
   return {
@@ -818,18 +818,19 @@ describe("V67 — canonicalClassName from real resolved content", () => {
       bookEntries("ultimate-spheres-of-power"),
       bookEntries("spheres-of-power"),
     ];
-    const maps = buildResolvedMaps(books as never);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, { ...book.meta, slug: book.slug });
-    }
-    const traits = [...maps.classTraitMap.values()];
+    const store = buildSpheresEntryStore(books as never, {
+      bookMetaMap: new Map(
+        books.map((book) => [book.slug, { ...book.meta, slug: book.slug }]),
+      ),
+    });
+    const traits = [...store.values<ClassTraitEntry>("class-trait")];
     return {
       original: requireTrait(traits, "spheres-of-power"),
       ultimate: requireTrait(traits, "ultimate-spheres-of-power"),
-      info: buildEditionInfo(traits, maps.bookMetaMap, CLASS_TRAIT_PAIRING),
+      info: buildEditionInfo(traits, store.books, CLASS_TRAIT_PAIRING),
       classInfo: buildEditionInfo(
-        maps.classMap.values(),
-        maps.bookMetaMap,
+        store.values<ClassEntry>("class"),
+        store.books,
         CLASS_PAIRING,
       ),
     };
@@ -1179,11 +1180,18 @@ describe("V67 — parent-sphere supersession from real resolved content", () => 
 
   const resolveReal = () => {
     const books = BOOKS.map(loadBook);
-    const maps = buildResolvedMaps(books as never);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, { ...book.meta, slug: book.slug });
-    }
-    return maps;
+    const store = buildSpheresEntryStore(books as never, {
+      bookMetaMap: new Map(
+        books.map((book) => [book.slug, { ...book.meta, slug: book.slug }]),
+      ),
+    });
+    return {
+      sphereMap: store.of<SphereEntry>("sphere"),
+      talentMap: store.of<TalentEntry>("talent"),
+      featMap: store.of<FeatEntry>("feat"),
+      drawbackMap: store.of<DrawbackEntry>("drawback"),
+      bookMetaMap: store.books,
+    };
   };
 
   it("marks Ultimate Dark talents, dual-sphere feats and drawbacks superseded", () => {

@@ -471,16 +471,19 @@ function resolveCanonicalSphereId(
   return baseSphere ? baseSphere.id : stripEditionSuffix(sphere.id);
 }
 
-function injectSphereTagsIntoStore(store: MutableCoreEntryStore): void {
+export function injectSphereTags(
+  sphereMap: ReadonlyMap<string, CoreBaseEntry>,
+  tagMap: Map<string, any>,
+): void {
   const existingLabels = new Set(
-    [...store.tags.values()].map((tag) => tag.label.toLowerCase()),
+    [...tagMap.values()].map((tag) => tag.label.toLowerCase()),
   );
-  const allSpheres = [...store.of("sphere").values()];
+  const allSpheres = [...sphereMap.values()];
   for (const sphere of allSpheres) {
     const sphereTagId = `${resolveCanonicalSphereId(sphere, allSpheres)}-sphere`;
-    if (!store.tags.has(sphereTagId)) {
+    if (!tagMap.has(sphereTagId)) {
       const collides = existingLabels.has(sphere.name.toLowerCase());
-      store.tags.set(sphereTagId, {
+      tagMap.set(sphereTagId, {
         type: "tag",
         id: sphereTagId,
         label: collides ? `${sphere.name} (Sphere)` : sphere.name,
@@ -490,6 +493,10 @@ function injectSphereTagsIntoStore(store: MutableCoreEntryStore): void {
       });
     }
   }
+}
+
+function injectSphereTagsIntoStore(store: MutableCoreEntryStore): void {
+  injectSphereTags(store.of("sphere"), store.tags);
 }
 
 function hasStrings(entry: Record<string, unknown>, fields: string[]): boolean {

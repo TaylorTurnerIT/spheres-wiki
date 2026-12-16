@@ -6,7 +6,6 @@ import {
   editionCacheKey,
   supersededByPolishedChecker,
 } from "@/lib/editionCounterparts";
-import { contentEntryKey } from "@/lib/entryIdentity";
 import { formatMagicItemBody } from "@/lib/formatMagicItemBody";
 import { getBonusPricingTooltip } from "@/pf1e/lib/magicItemBonusPricing";
 import {
@@ -19,10 +18,10 @@ import {
   type MagicItemEdition,
 } from "@/lib/magicItemCategories";
 import { renderMarkdownWithHeadings } from "@/lib/renderBody";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { BookMeta, MagicItemEntry, TagEntry } from "@/lib/types";
+import type { ArticleEntry, BookMeta, MagicItemEntry, TagEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
 interface Props {
@@ -31,15 +30,17 @@ interface Props {
   supersededByPolished: boolean;
   rulesHref?: string;
   collEntry: any;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  patchBooks: string[];
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  patchBooks: readonly string[];
 }
 
 export async function getStaticPaths() {
-  const { magicItemMap, articleMap, bookMetaMap, tagMap, entryPatchSourceBooks } =
-    await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const magicItemMap = store.of<MagicItemEntry>("magic-item");
+  const articleMap = store.of<ArticleEntry>("article");
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
   const items = Array.from(magicItemMap.values());
   const editions = buildMagicItemEditionCounterparts(items, bookMetaMap);
   const isSuperseded = supersededByPolishedChecker(items, bookMetaMap);
@@ -52,9 +53,7 @@ export async function getStaticPaths() {
     .filter((item) => item.system in SYSTEMS)
     .map((item) => {
       const edition = editions.get(systemIdKey(item.system, item.id));
-      const collEntry = allCollEntries.get(
-        contentEntryKey("magic-item", item.system, item.id),
-      );
+      const collEntry = store.rawEntryOf("magic-item", item.system, item.id);
       return {
         params: {
           system: item.system,
@@ -69,10 +68,7 @@ export async function getStaticPaths() {
           collEntry,
           tagMap,
           bookMetaMap,
-          patchBooks:
-            entryPatchSourceBooks.get(
-              contentEntryKey("magic-item", item.system, item.id),
-            ) ?? [],
+          patchBooks: store.patchBooksOf("magic-item", item.system, item.id),
         },
         ...editionCacheKey(collEntry, edition?.counterparts),
       };

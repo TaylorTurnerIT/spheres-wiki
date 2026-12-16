@@ -6,7 +6,8 @@ import HomeIndexBox from '@/components/HomeIndexBox.astro';
 import HomeTopicDirectory from '@/components/HomeTopicDirectory.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
 import { isPrestigeClass } from '@/pf1e/lib/classProgression';
-import { resolveEntries } from '@/lib/resolveEntries';
+import { resolveEntryStore } from '@/spheres/entryStore';
+import type { ArticleEntry, ClassEntry, SphereEntry } from '@/lib/types';
 import { SYSTEMS } from '@/config/site';
 import { CHANGELOG_ENTRIES } from '@/data/changelog';
 import {
@@ -25,7 +26,11 @@ import {
   latestReleases,
 } from '@/lib/bookCuration';
 
-const { sphereMap, classMap, articleMap, bookMetaMap } = await resolveEntries();
+const store = await resolveEntryStore();
+const sphereMap = store.of<SphereEntry>('sphere');
+const classMap = store.of<ClassEntry>('class');
+const articleMap = store.of<ArticleEntry>('article');
+const bookMetaMap = store.books;
 
 const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
 const EXCLUDED = new Set([...CORE_BOOK_SLUGS, 'unknown-source']);

@@ -1,13 +1,21 @@
 import { browseTailResponse } from "@/core/lib/browseRow";
 import { buildFeatBrowseRows } from "@/lib/featBrowse";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import type { FeatEntry, SphereEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 
 /** Tail rows for the feats catalog (see `browseTailResponse`). */
 export const GET = async () => {
-  const maps = await resolveEntries();
-  const collEntriesMap = await getCollEntriesMap();
+  const store = await resolveEntryStore();
   return browseTailResponse(
-    buildFeatBrowseRows(maps, collEntriesMap),
-    maps.tagMap,
+    buildFeatBrowseRows(
+      {
+        featMap: store.of<FeatEntry>("feat"),
+        tagMap: store.tags,
+        bookMetaMap: store.books,
+        sphereMap: store.of<SphereEntry>("sphere"),
+      },
+      store.rawEntries,
+    ),
+    store.tags,
   );
 };

@@ -59,11 +59,11 @@ export const MAGIC_ITEM_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   },
 ];
 
-/** Maps this builder reads — a structural subset of `ResolvedMaps`. */
+/** Maps this builder reads from `CoreEntryStore`. */
 interface MagicItemBrowseMaps {
-  magicItemMap: Map<string, MagicItemEntry>;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  magicItemMap: ReadonlyMap<string, MagicItemEntry>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
 
 /** Slot values that mean "no slot". */
@@ -176,7 +176,7 @@ export function buildMagicItemBrowseRows(
 /** href → lowercase plain body, fetched only for description search. */
 export function buildMagicItemSearchText(
   maps: MagicItemBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): Record<string, string> {
   return Object.fromEntries(
     browsableMagicItems(maps).map((item) => [

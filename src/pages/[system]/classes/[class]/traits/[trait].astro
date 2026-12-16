@@ -2,46 +2,37 @@
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
 import EntryDetailPage from '@/components/EntryDetailPage.astro';
-import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
 import { renderEntryDetailBody } from '@/lib/renderBody';
 import { classFeatureDetailPath } from '@/lib/classAttachments';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
-import type { ClassTraitEntry, ClassEntry, BookMeta, TagEntry } from '@/lib/types';
-import { contentEntryKey } from '@/lib/entryIdentity';
+import type { ClassFeatureEntry, ClassTraitEntry, ClassEntry } from '@/lib/types';
+import {
+  type EntryDetailRouteProps,
+  resolveEntryStore,
+} from '@/spheres/entryStore';
 import {
   buildEditionInfo,
   CLASS_TRAIT_PAIRING,
   editionCacheKey,
-  type EditionInfo,
   getEditionInfo,
   supersededByPolishedChecker,
 } from '@/lib/editionCounterparts';
 
-interface Props {
+interface Props extends EntryDetailRouteProps {
   trait: ClassTraitEntry;
   cls: ClassEntry;
   featureId?: string;
   featureName?: string;
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  edition?: EditionInfo;
-  supersededByPolished: boolean;
-  patchBooks: string[];
 }
 
 export async function getStaticPaths() {
-  const {
-    classTraitMap,
-    classFeatureMap,
-    classMap,
-    bookMetaMap,
-    tagMap,
-    entryPatchSourceBooks,
-  } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const classTraitMap = store.of<ClassTraitEntry>('class-trait');
+  const classFeatureMap = store.of<ClassFeatureEntry>('class-feature');
+  const classMap = store.of<ClassEntry>('class');
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
 
   const classIndex = buildSystemIdIndex(classMap.values());
   const featureIndex = buildSystemIdIndex(classFeatureMap.values());
@@ -77,8 +68,7 @@ export async function getStaticPaths() {
   };
 
   return routable.map(({ trait, cls }) => {
-    const entryKey = contentEntryKey('class-trait', trait.system, trait.id);
-    const collEntry = allCollEntries.get(entryKey);
+    const collEntry = store.rawEntryOf('class-trait', trait.system, trait.id);
     const edition = getEditionInfo(editions, trait);
     return {
       params: { system: trait.system, class: cls.id, trait: trait.id },
@@ -92,7 +82,7 @@ export async function getStaticPaths() {
         bookMetaMap,
         edition,
         supersededByPolished: isSuperseded(trait),
-        patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
+        patchBooks: store.patchBooksOf('class-trait', trait.system, trait.id),
       },
       ...editionCacheKey(collEntry, edition?.counterparts),
     };

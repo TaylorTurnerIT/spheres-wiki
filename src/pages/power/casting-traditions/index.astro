@@ -5,7 +5,7 @@ import TabbedContent from "@/components/TabbedContent.astro";
 import EntryCardList from "@/core/components/EntryCardList.astro";
 import InfoTooltip from "@/core/components/InfoTooltip.astro";
 import { resolveArticleEditionProps } from "@/lib/articleRoutes";
-import { resolveEntries } from "@/lib/resolveEntries";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 import { getCastingTraditionPageData } from "@/lib/castingTraditions/pageData";
 import {
@@ -43,9 +43,9 @@ const {
   boonCards,
 } = await getCastingTraditionPageData();
 
-const { articleMap } = await resolveEntries();
+const store = await resolveEntryStore();
 const { edition, supersededByPolished } = resolveArticleEditionProps(
-  articleMap,
+  store.of<ArticleEntry>("article"),
   bookMetaMap,
   article.system,
   article.id,

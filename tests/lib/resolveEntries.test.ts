@@ -1,20 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { contentEntryKey } from "../../src/lib/entryIdentity";
 import {
-  buildResolvedMaps,
-  buildTagMap,
+  buildCoreTagMap,
   fetchBookCollections,
-  injectSphereTags,
-} from "../../src/lib/resolveEntries";
+} from "../../src/core/content/entryStore";
+import { contentEntryKey } from "../../src/core/lib/entryKey";
 import { systemIdKey } from "../../src/lib/systems";
 import type {
   AnyEntry,
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  ArticleEntry,
   BoonEntry,
+  ClassEntry,
   ClassFeatureEntry,
   ClassTraitEntry,
   DrawbackEntry,
+  FeatEntry,
+  SphereEntry,
+  TalentEntry,
   TraditionEntry,
 } from "../../src/lib/types";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { injectSphereTags } from "../../src/spheres/plugins/spheresPlugin";
 
 type BookInput = { slug: string; publishedDate: string; entries: AnyEntry[] };
 
@@ -79,68 +86,70 @@ const errataBook: BookInput = {
   ],
 };
 
-describe("buildResolvedMaps", () => {
+describe("buildSpheresEntryStore", () => {
   it("adds sphere entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([baseBook]);
+    const store = buildSpheresEntryStore([baseBook]);
     const key = systemIdKey("power", "alteration");
-    expect(maps.sphereMap.has(key)).toBe(true);
-    expect(maps.sphereMap.get(key)?.name).toBe("Alteration");
+    expect(store.of<SphereEntry>("sphere").has(key)).toBe(true);
+    expect(store.of<SphereEntry>("sphere").get(key)?.name).toBe("Alteration");
   });
 
   it("adds talent entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([baseBook]);
+    const store = buildSpheresEntryStore([baseBook]);
     const key = systemIdKey("power", "alter-shape");
-    expect(maps.talentMap.has(key)).toBe(true);
-    expect(maps.talentMap.get(key)?.name).toBe("Alter Shape");
+    expect(store.of<TalentEntry>("talent").has(key)).toBe(true);
+    expect(store.of<TalentEntry>("talent").get(key)?.name).toBe("Alter Shape");
   });
 
   it("adds class entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([baseBook]);
+    const store = buildSpheresEntryStore([baseBook]);
     const key = systemIdKey("power", "shifter");
-    expect(maps.classMap.has(key)).toBe(true);
-    expect(maps.classMap.get(key)?.name).toBe("Shifter");
+    expect(store.of<ClassEntry>("class").has(key)).toBe(true);
+    expect(store.of<ClassEntry>("class").get(key)?.name).toBe("Shifter");
   });
 
   it("records the source book for each entry", () => {
-    const maps = buildResolvedMaps([baseBook]);
+    const store = buildSpheresEntryStore([baseBook]);
     expect(
-      maps.entrySourceBook.get(
+      store.entrySourceBook.get(
         contentEntryKey("talent", "power", "alter-shape"),
       ),
     ).toBe("spheres-of-power-core");
   });
 
   it("applies errata patch: later book replaces name", () => {
-    const maps = buildResolvedMaps([baseBook, errataBook]);
-    expect(maps.talentMap.get(systemIdKey("power", "alter-shape"))?.name).toBe(
-      "Alter Shape (Corrected)",
-    );
+    const store = buildSpheresEntryStore([baseBook, errataBook]);
+    expect(
+      store.of<TalentEntry>("talent").get(systemIdKey("power", "alter-shape"))
+        ?.name,
+    ).toBe("Alter Shape (Corrected)");
   });
 
   it("errata does not change the source book attribution", () => {
-    const maps = buildResolvedMaps([baseBook, errataBook]);
+    const store = buildSpheresEntryStore([baseBook, errataBook]);
     expect(
-      maps.entrySourceBook.get(
+      store.entrySourceBook.get(
         contentEntryKey("talent", "power", "alter-shape"),
       ),
     ).toBe("spheres-of-power-core");
   });
 
   it("retains errata provenance separately from the resolved source", () => {
-    const maps = buildResolvedMaps([baseBook, errataBook]);
+    const store = buildSpheresEntryStore([baseBook, errataBook]);
 
     expect(
-      maps.entryPatchSourceBooks.get(
+      store.entryPatchSourceBooks.get(
         contentEntryKey("talent", "power", "alter-shape"),
       ),
     ).toEqual(["errata-2024-01"]);
   });
 
   it("errata applied in publishedDate order regardless of array order", () => {
-    const maps = buildResolvedMaps([errataBook, baseBook]);
-    expect(maps.talentMap.get(systemIdKey("power", "alter-shape"))?.name).toBe(
-      "Alter Shape (Corrected)",
-    );
+    const store = buildSpheresEntryStore([errataBook, baseBook]);
+    expect(
+      store.of<TalentEntry>("talent").get(systemIdKey("power", "alter-shape"))
+        ?.name,
+    ).toBe("Alter Shape (Corrected)");
   });
 
   it("applies errata patches strictly in chronological publishedDate order even across editions (SPEC V21)", () => {
@@ -181,24 +190,27 @@ describe("buildResolvedMaps", () => {
       ],
     };
 
-    const maps = buildResolvedMaps([
+    const store = buildSpheresEntryStore([
       newerUltimatePatch,
       baseBook,
       olderOriginalPatch,
     ]);
-    expect(maps.talentMap.get(systemIdKey("power", "alter-shape"))?.name).toBe(
-      "Alter Shape (2020 Ultimate Errata)",
-    );
     expect(
-      maps.entryPatchSourceBooks.get(
+      store.of<TalentEntry>("talent").get(systemIdKey("power", "alter-shape"))
+        ?.name,
+    ).toBe("Alter Shape (2020 Ultimate Errata)");
+    expect(
+      store.entryPatchSourceBooks.get(
         contentEntryKey("talent", "power", "alter-shape"),
       ),
     ).toEqual(["errata-original-2016", "errata-ultimate-2020"]);
   });
 
   it("errata patch does not leak modifies field onto resolved entry", () => {
-    const maps = buildResolvedMaps([baseBook, errataBook]);
-    const resolved = maps.talentMap.get(systemIdKey("power", "alter-shape"));
+    const store = buildSpheresEntryStore([baseBook, errataBook]);
+    const resolved = store
+      .of<TalentEntry>("talent")
+      .get(systemIdKey("power", "alter-shape"));
     expect(resolved).toBeDefined();
     expect(
       (resolved as Record<string, unknown> | undefined)?.modifies,
@@ -224,7 +236,7 @@ describe("buildResolvedMaps", () => {
         },
       ],
     };
-    expect(() => buildResolvedMaps([orphanErrata])).toThrow(
+    expect(() => buildSpheresEntryStore([orphanErrata])).toThrow(
       "Patch target not found",
     );
   });
@@ -245,13 +257,15 @@ describe("buildResolvedMaps", () => {
         },
       ],
     };
-    const maps = buildResolvedMaps([bookWithCollision]);
-    expect(maps.talentMap.get(systemIdKey("power", "alter-shape"))?.name).toBe(
-      "Alter Shape",
-    );
-    expect(maps.sphereMap.get(systemIdKey("power", "alter-shape"))?.name).toBe(
-      "Should Not Patch",
-    );
+    const store = buildSpheresEntryStore([bookWithCollision]);
+    expect(
+      store.of<TalentEntry>("talent").get(systemIdKey("power", "alter-shape"))
+        ?.name,
+    ).toBe("Alter Shape");
+    expect(
+      store.of<SphereEntry>("sphere").get(systemIdKey("power", "alter-shape"))
+        ?.name,
+    ).toBe("Should Not Patch");
   });
 
   it("uses the slug as a deterministic tie-breaker for equal book dates", () => {
@@ -265,7 +279,7 @@ describe("buildResolvedMaps", () => {
       sourceBook,
       tags: [],
     });
-    const maps = buildResolvedMaps([
+    const store = buildSpheresEntryStore([
       {
         slug: "book-z",
         publishedDate: "1970-01-01",
@@ -278,12 +292,14 @@ describe("buildResolvedMaps", () => {
       },
     ]);
 
-    expect(maps.talentMap.get(systemIdKey("power", "same-name"))?.name).toBe(
-      "Earlier by slug",
-    );
-    expect(maps.talentMap.get(systemIdKey("power", "same-name-bz"))?.name).toBe(
-      "Later by slug",
-    );
+    expect(
+      store.of<TalentEntry>("talent").get(systemIdKey("power", "same-name"))
+        ?.name,
+    ).toBe("Earlier by slug");
+    expect(
+      store.of<TalentEntry>("talent").get(systemIdKey("power", "same-name-bz"))
+        ?.name,
+    ).toBe("Later by slug");
   });
 
   it("excludes staged sibling-system entries from live resolved maps", () => {
@@ -310,16 +326,22 @@ describe("buildResolvedMaps", () => {
       ],
     };
 
-    const maps = buildResolvedMaps([baseBook, stagedBook]);
-    expect(maps.articleMap.has(systemIdKey("mythic", "archmage"))).toBe(false);
-    expect(maps.featMap.has(systemIdKey("mythic", "mythic-power-attack"))).toBe(
-      false,
-    );
-    expect(maps.sphereMap.has(systemIdKey("power", "alteration"))).toBe(true);
+    const store = buildSpheresEntryStore([baseBook, stagedBook]);
+    expect(
+      store.of<ArticleEntry>("article").has(systemIdKey("mythic", "archmage")),
+    ).toBe(false);
+    expect(
+      store
+        .of<FeatEntry>("feat")
+        .has(systemIdKey("mythic", "mythic-power-attack")),
+    ).toBe(false);
+    expect(
+      store.of<SphereEntry>("sphere").has(systemIdKey("power", "alteration")),
+    ).toBe(true);
   });
 });
 
-describe("classFeatureMap and classTraitMap", () => {
+describe("class-feature and class-trait resolution", () => {
   const featureEntry: ClassFeatureEntry = {
     type: "class-feature",
     id: "shifter-bestial-trait",
@@ -349,55 +371,56 @@ describe("classFeatureMap and classTraitMap", () => {
   };
 
   it("adds class-feature entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([bookWithFeatures]);
+    const store = buildSpheresEntryStore([bookWithFeatures]);
+    const classFeatureMap = store.of<ClassFeatureEntry>("class-feature");
     expect(
-      maps.classFeatureMap.has(systemIdKey("power", "shifter-bestial-trait")),
+      classFeatureMap.has(systemIdKey("power", "shifter-bestial-trait")),
     ).toBe(true);
     expect(
-      maps.classFeatureMap.get(systemIdKey("power", "shifter-bestial-trait"))
+      classFeatureMap.get(systemIdKey("power", "shifter-bestial-trait"))
         ?.className,
     ).toBe("shifter");
   });
 
   it("stores level as array when provided as array", () => {
-    const maps = buildResolvedMaps([bookWithFeatures]);
-    const feature = maps.classFeatureMap.get(
-      systemIdKey("power", "shifter-bestial-trait"),
-    );
+    const store = buildSpheresEntryStore([bookWithFeatures]);
+    const feature = store
+      .of<ClassFeatureEntry>("class-feature")
+      .get(systemIdKey("power", "shifter-bestial-trait"));
     const level = feature?.level;
     expect(Array.isArray(level)).toBe(true);
     expect((level as number[])[0]).toBe(2);
   });
 
   it("adds class-trait entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([bookWithFeatures]);
+    const store = buildSpheresEntryStore([bookWithFeatures]);
+    const classTraitMap = store.of<ClassTraitEntry>("class-trait");
+    expect(classTraitMap.has(systemIdKey("power", "shifter-adaptation"))).toBe(
+      true,
+    );
     expect(
-      maps.classTraitMap.has(systemIdKey("power", "shifter-adaptation")),
-    ).toBe(true);
-    expect(
-      maps.classTraitMap.get(systemIdKey("power", "shifter-adaptation"))
-        ?.featureId,
+      classTraitMap.get(systemIdKey("power", "shifter-adaptation"))?.featureId,
     ).toBe("shifter-bestial-trait");
   });
 
   it("class-feature and class-trait recorded in entrySourceBook", () => {
-    const maps = buildResolvedMaps([bookWithFeatures]);
+    const store = buildSpheresEntryStore([bookWithFeatures]);
     expect(
-      maps.entrySourceBook.get(
+      store.entrySourceBook.get(
         contentEntryKey("class-feature", "power", "shifter-bestial-trait"),
       ),
     ).toBe("spheres-of-power-core");
     expect(
-      maps.entrySourceBook.get(
+      store.entrySourceBook.get(
         contentEntryKey("class-trait", "power", "shifter-adaptation"),
       ),
     ).toBe("spheres-of-power-core");
   });
 });
 
-describe("buildTagMap", () => {
+describe("buildCoreTagMap", () => {
   it("stores a tag by its id", () => {
-    const result = buildTagMap([
+    const result = buildCoreTagMap([
       {
         slug: "spheres-of-power-core",
         rawTagEntries: [
@@ -416,7 +439,7 @@ describe("buildTagMap", () => {
   });
 
   it("injects sourceBook from book slug, overriding any value in the raw entry", () => {
-    const result = buildTagMap([
+    const result = buildCoreTagMap([
       {
         slug: "spheres-of-power-core",
         rawTagEntries: [
@@ -433,7 +456,7 @@ describe("buildTagMap", () => {
   });
 
   it('sets type to "tag" on the stored entry', () => {
-    const result = buildTagMap([
+    const result = buildCoreTagMap([
       {
         slug: "book-a",
         rawTagEntries: [
@@ -451,7 +474,7 @@ describe("buildTagMap", () => {
 
   it("throws on duplicate tag id across books", () => {
     expect(() =>
-      buildTagMap([
+      buildCoreTagMap([
         {
           slug: "book-a",
           rawTagEntries: [
@@ -470,7 +493,7 @@ describe("buildTagMap", () => {
 
   it("error message names both books", () => {
     expect(() =>
-      buildTagMap([
+      buildCoreTagMap([
         {
           slug: "book-a",
           rawTagEntries: [
@@ -488,12 +511,12 @@ describe("buildTagMap", () => {
   });
 
   it("returns empty map when no tag entries", () => {
-    const result = buildTagMap([{ slug: "book-a", rawTagEntries: [] }]);
+    const result = buildCoreTagMap([{ slug: "book-a", rawTagEntries: [] }]);
     expect(result.size).toBe(0);
   });
 
   it("collects tags from multiple books without conflict", () => {
-    const result = buildTagMap([
+    const result = buildCoreTagMap([
       {
         slug: "book-a",
         rawTagEntries: [
@@ -513,7 +536,7 @@ describe("buildTagMap", () => {
 
   it("throws with clear message on duplicate tag id within the same book", () => {
     expect(() =>
-      buildTagMap([
+      buildCoreTagMap([
         {
           slug: "book-a",
           rawTagEntries: [
@@ -531,7 +554,7 @@ describe("buildTagMap", () => {
   });
 });
 
-describe("archetypeMap and archetypeFeatureMap", () => {
+describe("archetype and archetype-feature resolution", () => {
   const archetypeEntry = {
     type: "archetype",
     id: "apex-shifter",
@@ -562,31 +585,29 @@ describe("archetypeMap and archetypeFeatureMap", () => {
   };
 
   it("adds archetype entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([bookWithArchetypes]);
-    expect(maps.archetypeMap.has(systemIdKey("power", "apex-shifter"))).toBe(
-      true,
-    );
+    const store = buildSpheresEntryStore([bookWithArchetypes]);
+    const archetypeMap = store.of<ArchetypeEntry>("archetype");
+    expect(archetypeMap.has(systemIdKey("power", "apex-shifter"))).toBe(true);
     expect(
-      maps.archetypeMap.get(systemIdKey("power", "apex-shifter"))?.className,
+      archetypeMap.get(systemIdKey("power", "apex-shifter"))?.className,
     ).toBe("shifter");
   });
 
   it("adds archetype-feature entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([bookWithArchetypes]);
+    const store = buildSpheresEntryStore([bookWithArchetypes]);
+    const archetypeFeatureMap =
+      store.of<ArchetypeFeatureEntry>("archetype-feature");
     expect(
-      maps.archetypeFeatureMap.has(
-        systemIdKey("power", "apex-shifter-knowledge"),
-      ),
+      archetypeFeatureMap.has(systemIdKey("power", "apex-shifter-knowledge")),
     ).toBe(true);
     expect(
-      maps.archetypeFeatureMap.get(
-        systemIdKey("power", "apex-shifter-knowledge"),
-      )?.replaces,
+      archetypeFeatureMap.get(systemIdKey("power", "apex-shifter-knowledge"))
+        ?.replaces,
     ).toContain("shifter-endurance");
   });
 });
 
-describe("casting tradition maps", () => {
+describe("casting tradition resolution", () => {
   const drainingCasting: DrawbackEntry = {
     type: "drawback",
     id: "draining-casting",
@@ -659,22 +680,22 @@ describe("casting tradition maps", () => {
   };
 
   it("adds drawback entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([bookWithTraditions]);
-    expect(maps.drawbackMap.has(systemIdKey("power", "draining-casting"))).toBe(
+    const store = buildSpheresEntryStore([bookWithTraditions]);
+    const drawbackMap = store.of<DrawbackEntry>("drawback");
+    expect(drawbackMap.has(systemIdKey("power", "draining-casting"))).toBe(
       true,
     );
-    expect(
-      maps.drawbackMap.get(systemIdKey("power", "lycanthropic"))?.sphere,
-    ).toBe("alteration");
+    expect(drawbackMap.get(systemIdKey("power", "lycanthropic"))?.sphere).toBe(
+      "alteration",
+    );
   });
 
   it("adds boon entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([bookWithTraditions]);
-    expect(maps.boonMap.has(systemIdKey("power", "fortified-casting"))).toBe(
-      true,
-    );
+    const store = buildSpheresEntryStore([bookWithTraditions]);
+    const boonMap = store.of<BoonEntry>("boon");
+    expect(boonMap.has(systemIdKey("power", "fortified-casting"))).toBe(true);
     expect(
-      maps.boonMap.get(systemIdKey("power", "fortified-casting"))?.rules?.[0],
+      boonMap.get(systemIdKey("power", "fortified-casting"))?.rules?.[0],
     ).toEqual({
       op: "allow-cam",
       ability: "con",
@@ -683,41 +704,38 @@ describe("casting tradition maps", () => {
   });
 
   it("adds tradition entries under a system-scoped key", () => {
-    const maps = buildResolvedMaps([bookWithTraditions]);
-    expect(maps.traditionMap.has(systemIdKey("power", "blood-magic"))).toBe(
-      true,
-    );
-    expect(
-      maps.traditionMap.get(systemIdKey("power", "blood-magic"))?.cam,
-    ).toEqual({
+    const store = buildSpheresEntryStore([bookWithTraditions]);
+    const traditionMap = store.of<TraditionEntry>("tradition");
+    expect(traditionMap.has(systemIdKey("power", "blood-magic"))).toBe(true);
+    expect(traditionMap.get(systemIdKey("power", "blood-magic"))?.cam).toEqual({
       mode: "fixed",
       abilities: ["con"],
     });
   });
 
   it("records casting tradition entries in entrySourceBook", () => {
-    const maps = buildResolvedMaps([bookWithTraditions]);
+    const store = buildSpheresEntryStore([bookWithTraditions]);
     expect(
-      maps.entrySourceBook.get(
+      store.entrySourceBook.get(
         contentEntryKey("drawback", "power", "draining-casting"),
       ),
     ).toBe("ultimate-spheres-of-power");
     expect(
-      maps.entrySourceBook.get(
+      store.entrySourceBook.get(
         contentEntryKey("boon", "power", "fortified-casting"),
       ),
     ).toBe("ultimate-spheres-of-power");
     expect(
-      maps.entrySourceBook.get(
+      store.entrySourceBook.get(
         contentEntryKey("tradition", "power", "blood-magic"),
       ),
     ).toBe("ultimate-spheres-of-power");
   });
 });
 
-describe("buildTagMap — negative priorities", () => {
+describe("buildCoreTagMap — negative priorities", () => {
   it("accepts tags with negative priority values", () => {
-    const map = buildTagMap([
+    const map = buildCoreTagMap([
       {
         slug: "__built-in__",
         rawTagEntries: [
@@ -734,7 +752,7 @@ describe("buildTagMap — negative priorities", () => {
   });
 
   it("omits (Sphere) on non-colliding sphere tags and keeps it only on label collisions", () => {
-    const tagMap = buildTagMap([
+    const tagMap = buildCoreTagMap([
       {
         slug: "ultimate-spheres-of-power",
         rawTagEntries: [
@@ -781,7 +799,7 @@ describe("buildTagMap — negative priorities", () => {
   });
 
   it("maps suffixed Original spheres to canonical sphere tags without creating duplicate -sop-sphere tags", () => {
-    const resolved = buildResolvedMaps([
+    const store = buildSpheresEntryStore([
       {
         slug: "spheres-of-power",
         sourceBookTitle: "Spheres of Power",
@@ -854,15 +872,13 @@ describe("buildTagMap — negative priorities", () => {
       },
     ]);
 
-    const origAlteration = resolved.sphereMap.get(
+    const sphereMap = store.of<SphereEntry>("sphere");
+    const talentMap = store.of<TalentEntry>("talent");
+    const origAlteration = sphereMap.get(
       systemIdKey("power", "alteration-sop"),
     );
-    const origBlood = resolved.sphereMap.get(
-      systemIdKey("power", "blood-tbsh"),
-    );
-    const origTalent = resolved.talentMap.get(
-      systemIdKey("power", "size-change"),
-    );
+    const origBlood = sphereMap.get(systemIdKey("power", "blood-tbsh"));
+    const origTalent = talentMap.get(systemIdKey("power", "size-change"));
 
     expect(origAlteration?.canonicalId).toBe("alteration");
     expect(origBlood?.canonicalId).toBe("blood");
@@ -870,7 +886,7 @@ describe("buildTagMap — negative priorities", () => {
     expect(origTalent?.canonicalSphere).toBe("alteration");
 
     const tagMap = new Map();
-    injectSphereTags(resolved.sphereMap, tagMap);
+    injectSphereTags(sphereMap, tagMap);
     expect([...tagMap.keys()].sort()).toEqual([
       "alteration-sphere",
       "blood-sphere",

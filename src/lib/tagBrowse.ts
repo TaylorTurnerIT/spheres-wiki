@@ -12,7 +12,15 @@ import { mdLinksToHtml } from "@/core/lib/mdLinks";
 import { url } from "@/core/lib/url";
 import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { ResolvedMaps, TagEntry } from "@/lib/types";
+import type {
+  BookMeta,
+  ClassEntry,
+  FeatEntry,
+  MagicItemEntry,
+  SphereEntry,
+  TagEntry,
+  TalentEntry,
+} from "@/lib/types";
 
 export { browseSystemOptions as tagSystemOptions } from "@/core/lib/browseRow";
 
@@ -36,16 +44,15 @@ export const TAG_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   },
 ];
 
-type TagBrowseMaps = Pick<
-  ResolvedMaps,
-  | "tagMap"
-  | "bookMetaMap"
-  | "talentMap"
-  | "featMap"
-  | "magicItemMap"
-  | "sphereMap"
-  | "classMap"
->;
+interface TagBrowseMaps {
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  talentMap: ReadonlyMap<string, TalentEntry>;
+  featMap: ReadonlyMap<string, FeatEntry>;
+  magicItemMap: ReadonlyMap<string, MagicItemEntry>;
+  sphereMap: ReadonlyMap<string, SphereEntry>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+}
 
 function collectSystemsByTag(maps: TagBrowseMaps): Map<string, Set<string>> {
   const systemsByTag = new Map<string, Set<string>>();
@@ -95,11 +102,7 @@ function collectSystemsByTag(maps: TagBrowseMaps): Map<string, Set<string>> {
 
 function resolveTagGroup(
   tag: TagEntry,
-  sphereIndex: ReturnType<
-    typeof buildSystemIdIndex<
-      ResolvedMaps["sphereMap"] extends Map<string, infer V> ? V : never
-    >
-  >,
+  sphereIndex: ReturnType<typeof buildSystemIdIndex<SphereEntry>>,
 ): { category: string; categoryLabel: string; groupBadge: string } {
   if (tag.sourceBook === "__built-in__") {
     return {

@@ -14,7 +14,7 @@ import { url } from "@/core/lib/url";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { buildPagesIndex, TOPIC_META } from "@/lib/pagesIndex";
 import { systemIdKey } from "@/lib/systems";
-import type { ResolvedMaps } from "@/lib/types";
+import type { ArticleEntry, BookMeta, ClassEntry } from "@/lib/types";
 
 export { browseSystemOptions as pagesSystemOptions } from "@/core/lib/browseRow";
 
@@ -38,10 +38,11 @@ export const PAGES_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   },
 ];
 
-type PagesBrowseMaps = Pick<
-  ResolvedMaps,
-  "articleMap" | "classMap" | "bookMetaMap"
->;
+interface PagesBrowseMaps {
+  articleMap: ReadonlyMap<string, ArticleEntry>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+}
 
 const TOPIC_PRIORITY = new Map<string, number>(
   TOPIC_META.map((topic, index) => [topic.id, index]),
@@ -50,7 +51,7 @@ const TOPIC_PRIORITY = new Map<string, number>(
 function resolvePrestigeSummary(
   entry: ReturnType<typeof buildPagesIndex>["entries"][number],
   maps: PagesBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): string {
   const cls = maps.classMap.get(systemIdKey(entry.system, entry.id));
   if (cls?.description) return cls.description;
@@ -64,7 +65,7 @@ function resolvePrestigeSummary(
 function resolvePageSummary(
   entry: ReturnType<typeof buildPagesIndex>["entries"][number],
   maps: PagesBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): string {
   if (entry.kind === "prestige-class") {
     return resolvePrestigeSummary(entry, maps, collEntriesMap);
@@ -78,7 +79,7 @@ function resolvePageSummary(
 /** Build deterministic `BrowseRow[]` for every live article and prestige class. */
 export function buildPagesBrowseRows(
   maps: PagesBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): BrowseRow[] {
   const { entries } = buildPagesIndex(maps);
   return entries.map((entry) => {

@@ -11,7 +11,7 @@ import {
   type BrowseRow,
 } from "@/core/lib/browseRow";
 import { renderMarkdownFragment } from "@/lib/renderBody";
-import { resolveEntries } from "@/lib/resolveEntries";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   buildTagDetails,
   type TagSphereLink,
@@ -33,13 +33,15 @@ interface Props {
   collEntry: any;
   bookTitle: string;
   sphereLink?: TagSphereLink;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
 
 export async function getStaticPaths() {
   const details = await buildTagDetails();
-  const { tagMap, bookMetaMap } = await resolveEntries();
+  const store = await resolveEntryStore();
+  const tagMap = store.tags;
+  const bookMetaMap = store.books;
   return [...details.values()].map((detail) => ({
     params: { tag: detail.tag.id },
     props: {

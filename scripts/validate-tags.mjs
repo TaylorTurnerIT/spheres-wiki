@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const contentDir = path.resolve(__dirname, "../src/content");
 
-// Built-in synthetic tags from resolveEntries.ts — no definition file required.
+// Built-in synthetic tags from spheresPlugin.ts — no definition file required.
 const BUILTIN_TAGS = new Set(["ex", "su", "sp", "advanced", "sphere"]);
 
 if (!fs.existsSync(contentDir)) {

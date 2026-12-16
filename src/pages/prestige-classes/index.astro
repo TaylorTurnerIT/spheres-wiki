@@ -9,13 +9,19 @@ import {
   prestigeBabOptions,
   prestigeSystemOptions,
 } from "@/lib/prestigeBrowse";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import type { ClassEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
-const maps = await resolveEntries();
-const collEntriesMap = await getCollEntriesMap();
+const store = await resolveEntryStore();
 
-const allRows = buildPrestigeBrowseRows(maps, collEntriesMap);
+const allRows = buildPrestigeBrowseRows(
+  {
+    classMap: store.of<ClassEntry>("class"),
+    bookMetaMap: store.books,
+  },
+  store.rawEntries,
+);
 const systemOptions = prestigeSystemOptions(allRows);
 const babOptions = prestigeBabOptions(allRows);
 
@@ -44,8 +50,8 @@ const description =
 
   <BrowseTable
     rows={allRows}
-    tagMap={maps.tagMap}
-    bookMetaMap={maps.bookMetaMap}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
     idPrefix="prestige"
     columns={PRESTIGE_BROWSE_COLUMNS}
     showDescToggle={false}

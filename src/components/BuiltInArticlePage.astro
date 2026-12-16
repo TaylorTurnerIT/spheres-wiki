@@ -2,13 +2,12 @@
 import { getCollection, render } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import { buildArticleEditionCounterparts } from "@/lib/articleRoutes";
-import { resolveEntries } from "@/lib/resolveEntries";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   getEditionInfo,
   hasEditionUi,
   supersededByPolishedChecker,
 } from "@/lib/editionCounterparts";
-import { systemIdKey } from "@/lib/systems";
 import type { RenderedHeading } from "@/core/lib/articleToc";
 import type { ArticleEntry } from "@/lib/types";
 
@@ -36,13 +35,15 @@ const { Content, headings } = await render(entry);
 const allHeadings = [...headings, ...extraHeadings];
 const article = entry.data as ArticleEntry;
 
-const { bookMetaMap, articleMap } = await resolveEntries();
-const book = bookMetaMap.get(collection);
+const store = await resolveEntryStore();
+const bookMetaMap = store.books as Map<string, any>;
+const articleMap = store.of<ArticleEntry>("article");
+const book = store.books.get(collection);
 
 // Built-in guides pair with their other-edition article like generic articles.
 const articleSystem = article.system;
 const resolvedArticle = articleSystem
-  ? articleMap.get(systemIdKey(articleSystem, id))
+  ? store.get<ArticleEntry>("article", articleSystem, id)
   : undefined;
 const editions = buildArticleEditionCounterparts(articleMap.values(), bookMetaMap);
 const edition = resolvedArticle?.system

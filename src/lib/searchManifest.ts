@@ -29,10 +29,27 @@ import {
   getMagicItemCategoryLabel,
   getMagicItemUrl,
 } from "@/lib/magicItemCategories";
-import { resolveEntries } from "@/lib/resolveEntries";
-import { systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { PowerEdition } from "@/lib/types";
+import type {
+  ArchetypeEntry,
+  ArticleEntry,
+  BookMeta,
+  BoonEntry,
+  ClassEntry,
+  ClassTraitEntry,
+  DrawbackEntry,
+  FeatEntry,
+  MagicItemEntry,
+  PowerEdition,
+  SphereEntry,
+  TagEntry,
+  TalentEntry,
+  TraditionEntry,
+} from "@/lib/types";
+import {
+  resolveEntryStore,
+  type SpheresEntryStore,
+} from "@/spheres/entryStore";
 
 export type ManifestEntry = {
   url: string;
@@ -47,7 +64,7 @@ export type ManifestEntry = {
   image?: string;
 };
 
-type ManifestMaps = Awaited<ReturnType<typeof resolveEntries>>;
+type ManifestStore = SpheresEntryStore;
 
 type ManifestSource = {
   id: string;
@@ -60,24 +77,25 @@ type ManifestSource = {
 function add<T extends ManifestSource>(
   manifest: ManifestEntry[],
   entries: Iterable<T>,
-  build: (entry: T, maps: ManifestMaps) => ManifestEntry | null,
-  maps: ManifestMaps,
+  build: (entry: T, store: ManifestStore) => ManifestEntry | null,
+  store: ManifestStore,
   scopeOf?: EditionScope<T>,
   supersededSphereIds?: ReadonlySet<string>,
 ): void {
   const all = Array.from(entries);
+  const bookMetaMap = store.books as Map<string, BookMeta>;
   const isSuperseded = supersededByPolishedChecker(
     all,
-    maps.bookMetaMap,
+    bookMetaMap,
     scopeOf,
     supersededSphereIds,
   );
   for (const entry of all) {
-    const item = build(entry, maps);
+    const item = build(entry, store);
     if (!item) continue;
     const provenance = compactProvenance(
       classifyEntryProvenance(
-        maps.bookMetaMap.get(entry.sourceBook),
+        store.books.get(entry.sourceBook),
         entry.edition,
         entry.system,
         { supersededByPolished: isSuperseded(entry) },
@@ -100,11 +118,12 @@ function resolveArticleUrl(system: string | undefined, id: string): string {
  * search/data.json endpoint the client fetches on load.
  */
 export async function buildSearchManifest(): Promise<ManifestEntry[]> {
-  const maps = await resolveEntries();
-  const { sphereMap, tagMap, bookMetaMap } = maps;
+  const store = await resolveEntryStore();
+  const bookMetaMap = store.books as Map<string, BookMeta>;
+  const tagMap = store.tags as Map<string, TagEntry>;
   const manifest: ManifestEntry[] = [];
   const supersededSphereIds = supersededSphereIdsByPolished(
-    sphereMap.values(),
+    store.values<SphereEntry>("sphere"),
     bookMetaMap,
   );
   const tags = (entry: any) =>
@@ -112,7 +131,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
 
   add(
     manifest,
-    sphereMap.values(),
+    store.values<SphereEntry>("sphere"),
     (s) => {
       if (!SYSTEMS[s.system]) return null;
       return {
@@ -124,15 +143,15 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         icon: s.icon,
       };
     },
-    maps,
+    store,
   );
 
   add(
     manifest,
-    maps.talentMap.values(),
-    (t, m) => {
+    store.values<TalentEntry>("talent"),
+    (t, s) => {
       if (!SYSTEMS[t.system]) return null;
-      const sph = m.sphereMap.get(systemIdKey(t.system, t.sphere));
+      const sph = s.get<SphereEntry>("sphere", t.system, t.sphere);
       return {
         url: url(`/${t.system}/${t.sphere}/${t.id}/`),
         title: t.name,
@@ -142,17 +161,19 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(t),
       };
     },
-    maps,
+    store,
     TALENT_SCOPE,
     supersededSphereIds,
   );
 
   add(
     manifest,
-    maps.featMap.values(),
-    (f, m) => {
+    store.values<FeatEntry>("feat"),
+    (f, s) => {
       if (!SYSTEMS[f.system]) return null;
-      const sph = m.sphereMap.get(systemIdKey(f.system, f.sphere ?? ""));
+      const sph = f.sphere
+        ? s.get<SphereEntry>("sphere", f.system, f.sphere)
+        : undefined;
       return {
         url: url(getFeatUrl(f, tagMap)),
         title: f.name,
@@ -162,14 +183,14 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(f),
       };
     },
-    maps,
+    store,
     undefined,
     supersededSphereIds,
   );
 
   add(
     manifest,
-    maps.magicItemMap.values(),
+    store.values<MagicItemEntry>("magic-item"),
     (item) => {
       if (!SYSTEMS[item.system]) return null;
       return {
@@ -181,12 +202,12 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(item),
       };
     },
-    maps,
+    store,
   );
 
   add(
     manifest,
-    maps.classMap.values(),
+    store.values<ClassEntry>("class"),
     (c) => {
       if (!SYSTEMS[c.system]) return null;
       return {
@@ -199,12 +220,12 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         image: c.id,
       };
     },
-    maps,
+    store,
   );
 
   add(
     manifest,
-    maps.archetypeMap.values(),
+    store.values<ArchetypeEntry>("archetype"),
     (a) => {
       if (!SYSTEMS[a.system]) return null;
       return {
@@ -215,13 +236,13 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(a),
       };
     },
-    maps,
+    store,
     ARCHETYPE_PAIRING.scopeOf,
   );
 
   add(
     manifest,
-    maps.articleMap.values(),
+    store.values<ArticleEntry>("article"),
     (a) => {
       return {
         url: resolveArticleUrl(a.system, a.id),
@@ -232,12 +253,12 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(a),
       };
     },
-    maps,
+    store,
   );
 
   add(
     manifest,
-    maps.classTraitMap.values(),
+    store.values<ClassTraitEntry>("class-trait"),
     (t) => {
       if (!SYSTEMS[t.system]) return null;
       return {
@@ -248,13 +269,13 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(t),
       };
     },
-    maps,
+    store,
     CLASS_TRAIT_PAIRING.scopeOf,
   );
 
   add(
     manifest,
-    maps.drawbackMap.values(),
+    store.values<DrawbackEntry>("drawback"),
     (d) => {
       if (d.system !== "power") return null;
       return {
@@ -265,14 +286,14 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(d),
       };
     },
-    maps,
+    store,
     DRAWBACK_PAIRING.scopeOf,
     supersededSphereIds,
   );
 
   add(
     manifest,
-    maps.boonMap.values(),
+    store.values<BoonEntry>("boon"),
     (b) => {
       if (b.system !== "power") return null;
       return {
@@ -283,12 +304,12 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(b),
       };
     },
-    maps,
+    store,
   );
 
   add(
     manifest,
-    maps.traditionMap.values(),
+    store.values<TraditionEntry>("tradition"),
     (t) => {
       if (t.system !== "power") return null;
       return {
@@ -299,7 +320,7 @@ export async function buildSearchManifest(): Promise<ManifestEntry[]> {
         tags: tags(t),
       };
     },
-    maps,
+    store,
   );
 
   return manifest;

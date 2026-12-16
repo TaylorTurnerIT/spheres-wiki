@@ -7,12 +7,7 @@ import {
 } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { systemCssKey } from "@/lib/systems";
-import type {
-  ArticleEntry,
-  BookMeta,
-  ClassEntry,
-  ResolvedMaps,
-} from "@/lib/types";
+import type { ArticleEntry, BookMeta, ClassEntry } from "@/lib/types";
 import { isPrestigeClass } from "@/pf1e/lib/classProgression";
 
 type PageIndexKind = "article" | "prestige-class";
@@ -164,7 +159,7 @@ function isIncludedArticle(article: ArticleEntry): boolean {
 
 function resolveBookTitle(
   sourceBook: string,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): string {
   if (sourceBook.startsWith("__")) return "";
   const book = bookMetaMap.get(sourceBook);
@@ -188,7 +183,7 @@ function buildSearchText(
 
 function toArticleIndexEntry(
   article: ArticleEntry,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   supersededByPolished: boolean,
 ): PageIndexEntry {
   const system = article.system as string;
@@ -231,7 +226,7 @@ function toArticleIndexEntry(
 
 function toPrestigeIndexEntry(
   cls: ClassEntry,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   supersededByPolished: boolean,
 ): PageIndexEntry {
   const topicId: PageTopicId = "prestige-classes";
@@ -325,9 +320,11 @@ function buildPrestigeSection(
 }
 
 /** Build the grouped, sorted `/pages/` index model for live articles and prestige classes. */
-export function buildPagesIndex(
-  maps: Pick<ResolvedMaps, "articleMap" | "classMap" | "bookMetaMap">,
-): PagesIndexResult {
+export function buildPagesIndex(maps: {
+  articleMap: ReadonlyMap<string, ArticleEntry>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+}): PagesIndexResult {
   const articleSuperseded = supersededByPolishedChecker(
     maps.articleMap.values(),
     maps.bookMetaMap,

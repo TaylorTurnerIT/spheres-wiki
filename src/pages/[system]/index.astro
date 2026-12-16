@@ -2,7 +2,7 @@
 import { url } from "@/core/lib/url";
 import WikiPage from '@/layouts/WikiPage.astro';
 import SystemBookCollageBanner from '@/components/SystemBookCollageBanner.astro';
-import { resolveEntries } from '@/lib/resolveEntries';
+import { resolveEntryStore } from '@/spheres/entryStore';
 import SphereBadgeGrid from '@/components/SphereBadgeGrid.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
 import ClassRoster from '@/pf1e/components/ClassRoster.astro';
@@ -24,13 +24,24 @@ import {
   type SystemRulesGroup,
 } from '@/lib/systemLanding';
 import { editionLinks, getSystemPaths, resolveSystem } from '@/lib/systems';
-import type { BookMeta, SphereEntry, ClassEntry } from '@/lib/types';
+import type {
+  ArchetypeEntry,
+  ArticleEntry,
+  BookMeta,
+  BoonEntry,
+  ClassEntry,
+  DrawbackEntry,
+  FeatEntry,
+  MagicItemEntry,
+  SphereEntry,
+  TalentEntry,
+} from '@/lib/types';
 
 interface Props {
   spheres: SphereEntry[];
   classes: ClassEntry[];
   prestigeClasses: ClassEntry[];
-  bookMetaMap: Map<string, BookMeta>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   collageBooks: BookMeta[];
   /** Ids of Ultimate spheres and classes that a Polished rework replaces */
   supersededSphereIds: Set<string>;
@@ -40,17 +51,30 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const maps = await resolveEntries();
-  const {
-    sphereMap,
-    classMap,
+  const store = await resolveEntryStore();
+  const sphereMap = store.of<SphereEntry>('sphere');
+  const classMap = store.of<ClassEntry>('class');
+  const archetypeMap = store.of<ArchetypeEntry>('archetype');
+  const talentMap = store.of<TalentEntry>('talent');
+  const featMap = store.of<FeatEntry>('feat');
+  const articleMap = store.of<ArticleEntry>('article');
+  const magicItemMap = store.of<MagicItemEntry>('magic-item');
+  const drawbackMap = store.of<DrawbackEntry>('drawback');
+  const boonMap = store.of<BoonEntry>('boon');
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
+  const maps = {
     archetypeMap,
-    talentMap,
-    featMap,
     articleMap,
-    magicItemMap,
     bookMetaMap,
-  } = maps;
+    boonMap,
+    classMap,
+    drawbackMap,
+    featMap,
+    magicItemMap,
+    sphereMap,
+    tagMap,
+  };
 
   const pagesIndex = buildPagesIndex(maps);
   const bookStats = summarizeSystemEntriesByBook({

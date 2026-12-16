@@ -10,9 +10,9 @@ import {
   magicItemSystemOptions,
   magicItemTagOptions,
 } from "../../src/lib/magicItemBrowse";
-import * as resolution from "../../src/lib/resolveEntries";
 import type { MagicItemEntry, TagEntry } from "../../src/lib/types";
 import { GET } from "../../src/pages/magic-items/data.json";
+import * as entryStore from "../../src/spheres/entryStore";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id" | "name">,
@@ -38,11 +38,8 @@ function tag(id: string, label: string, priority: number): TagEntry {
   };
 }
 
-function mapsFor(entries: MagicItemEntry[]) {
-  const maps = resolution.buildResolvedMaps([
-    { slug: "core", publishedDate: "2020-01-01", entries },
-  ]);
-  for (const entry of [
+function storeFor(entries: MagicItemEntry[]) {
+  const tags = [
     tag("magic-item", "Magic Item", -10),
     tag("charm-item", "Charm", -5),
     tag("marvelous-item", "Marvelous Item", -5),
@@ -51,10 +48,20 @@ function mapsFor(entries: MagicItemEntry[]) {
     tag("wand", "Wand", -5),
     tag("scaling", "Scaling", 0),
     tag("wiki-item", "Wiki Item", 5),
-  ]) {
-    maps.tagMap.set(entry.id, entry);
-  }
-  return maps;
+  ];
+  return entryStore.buildSpheresEntryStore(
+    [{ slug: "core", publishedDate: "2020-01-01", entries }],
+    { tagMap: new Map(tags.map((entry) => [entry.id, entry])) },
+  );
+}
+
+function mapsFor(entries: MagicItemEntry[]) {
+  const store = storeFor(entries);
+  return {
+    magicItemMap: store.of<MagicItemEntry>("magic-item"),
+    tagMap: store.tags,
+    bookMetaMap: store.books,
+  };
 }
 
 describe("formatPriceAndCl", () => {
@@ -192,7 +199,7 @@ describe("magic-items/data.json GET endpoint", () => {
     const head = Array.from({ length: BROWSE_SSR_CAP }, (_, i) =>
       item({ id: `head-${i}`, name: `A ${String(i).padStart(3, "0")}` }),
     );
-    const maps = mapsFor([
+    const store = storeFor([
       ...head,
       item({
         id: "y-bonus",
@@ -211,7 +218,7 @@ describe("magic-items/data.json GET endpoint", () => {
       }),
       item({ id: "z-artifact", name: "Z Artifact", price: "Artifact" }),
     ]);
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const data = await (await GET()).json();
 

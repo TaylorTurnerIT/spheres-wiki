@@ -3,11 +3,9 @@ import {
   type CoreStoreBookInput,
   resolveCoreEntryStore,
 } from "@/core/content/entryStore";
-import type {
-  CoreBaseEntry,
-  CoreEntryStore,
-} from "@/core/contracts/entryPlugin";
-import type { BookMeta, TagEntry } from "@/lib/types";
+import type { CoreEntryStore } from "@/core/contracts/entryPlugin";
+import type { EditionInfo } from "@/lib/editionCounterparts";
+import type { AnyEntry, BookMeta, TagEntry } from "@/lib/types";
 import {
   SPHERES_KNOWN_SYSTEMS,
   SPHERES_PLUGIN_REGISTRY,
@@ -16,6 +14,16 @@ import {
 } from "@/spheres/wikiPlugins";
 
 export type SpheresEntryStore = CoreEntryStore<BookMeta, TagEntry, any>;
+
+export interface EntryDetailRouteProps {
+  collEntry: any;
+  sourceBook: BookMeta | undefined;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  edition?: EditionInfo;
+  supersededByPolished: boolean;
+  patchBooks: readonly string[];
+}
 
 let cachedStore: SpheresEntryStore | null = null;
 
@@ -49,7 +57,12 @@ export async function resolveEntryStore(): Promise<SpheresEntryStore> {
 
 /** Pure unit-testable `SpheresEntryStore` builder using the Spheres plugin registry. */
 export function buildSpheresEntryStore(
-  books: readonly CoreStoreBookInput<CoreBaseEntry>[],
+  books: readonly CoreStoreBookInput<AnyEntry>[],
+  options?: {
+    readonly bookMetaMap?: Map<string, BookMeta>;
+    readonly tagMap?: Map<string, TagEntry>;
+    readonly rawEntries?: Map<string, any>;
+  },
 ): SpheresEntryStore {
   return buildCoreEntryStore<BookMeta, TagEntry>({
     registry: SPHERES_PLUGIN_REGISTRY,
@@ -57,5 +70,8 @@ export function buildSpheresEntryStore(
     stagedSystems: STAGED_SYSTEMS,
     knownSystems: SPHERES_KNOWN_SYSTEMS,
     routableSystems: SPHERES_ROUTABLE_SYSTEMS,
+    bookMetaMap: options?.bookMetaMap,
+    tagMap: options?.tagMap,
+    rawEntries: options?.rawEntries,
   });
 }

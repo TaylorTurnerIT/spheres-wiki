@@ -9,13 +9,20 @@ import {
   pagesSystemOptions,
   pagesTopicOptions,
 } from "@/lib/pagesBrowse";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import type { ArticleEntry, ClassEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
-const maps = await resolveEntries();
-const collEntriesMap = await getCollEntriesMap();
+const store = await resolveEntryStore();
 
-const allRows = buildPagesBrowseRows(maps, collEntriesMap);
+const allRows = buildPagesBrowseRows(
+  {
+    articleMap: store.of<ArticleEntry>("article"),
+    classMap: store.of<ClassEntry>("class"),
+    bookMetaMap: store.books,
+  },
+  store.rawEntries,
+);
 const systemOptions = pagesSystemOptions(allRows);
 const topicOptions = pagesTopicOptions(allRows);
 
@@ -60,8 +67,8 @@ const description =
 
   <BrowseTable
     rows={allRows}
-    tagMap={maps.tagMap}
-    bookMetaMap={maps.bookMetaMap}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
     idPrefix="pages"
     columns={PAGES_BROWSE_COLUMNS}
     showDescToggle={false}
