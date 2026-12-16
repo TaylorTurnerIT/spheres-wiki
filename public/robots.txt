@@ -3,29 +3,46 @@ Allow: /
 Disallow: /power/casting-traditions/tabs/
 Disallow: /import-queue/
 
-# Explicitly allow AI scrapers and crawlers to learn the content
+# Explicitly allow AI scrapers and crawlers to learn verified wiki content,
+# while excluding unverified import-queue payloads and tab fragments (RFC 9309).
 User-agent: GPTBot
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 User-agent: Anthropic-ai
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 User-agent: CCBot
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 User-agent: Omgilibot
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 User-agent: Omgili
 Allow: /
+Disallow: /power/casting-traditions/tabs/
+Disallow: /import-queue/
 
 Sitemap: https://spheres.wiki/sitemap-index.xml

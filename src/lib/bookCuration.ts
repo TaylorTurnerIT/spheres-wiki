@@ -29,10 +29,15 @@ export function isDriveThruStoreUrl(buyUrl: string): boolean {
 export function formatStoreBuyUrl(
   buyUrl: string,
   affiliateId: string = DRIVETHRU_AFFILIATE_ID,
-): string {
+): string | undefined {
+  const trimmedUrl = buyUrl.trim();
+  if (!trimmedUrl || !URL.canParse(trimmedUrl)) return undefined;
+  const parsed = new URL(trimmedUrl);
+  if (parsed.protocol !== "https:") return undefined;
   const trimmedId = affiliateId.trim();
-  if (!trimmedId || !isDriveThruStoreUrl(buyUrl)) return buyUrl;
-  const parsed = new URL(buyUrl);
+  if (!trimmedId || !DRIVETHRU_HOST_RE.test(parsed.hostname)) {
+    return trimmedUrl;
+  }
   parsed.searchParams.set("affiliate_id", trimmedId);
   return parsed.toString();
 }
@@ -147,7 +152,7 @@ export function groupByPublisher(
     );
 }
 
-export type PublisherTier = "official" | "third-party" | "community";
+type PublisherTier = "official" | "third-party" | "community";
 
 export const PUBLISHER_TIER_LABELS: Record<PublisherTier, string> = {
   official: "Official Publishers",

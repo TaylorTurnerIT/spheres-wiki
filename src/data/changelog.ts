@@ -20,6 +20,24 @@ export interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
     date: "2026-12-15",
+    title: "Shareable Custom Casting Tradition Links & Preview",
+    bannerText:
+      "Share custom Casting Traditions with a compact link so players can preview, save, edit, or export them",
+    summary:
+      "Added compact, reversible shareable links for custom Casting Traditions built in the Casting Tradition Builder, plus optional GM notes. Opening a shared link displays a dedicated preview page with summary stats, linked drawback and boon rules, one-click Save to My Traditions, Open in Builder, and Markdown or JSON export — kept entirely client-side inside the URL fragment.",
+    links: [
+      {
+        label: "Casting Tradition Builder",
+        href: "/power/casting-traditions/#builder",
+      },
+      {
+        label: "Shared Tradition Preview",
+        href: "/power/casting-traditions/share/",
+      },
+    ],
+  },
+  {
+    date: "2026-12-15",
     title: "Standalone Shareable Pages for Casting Traditions & Class Features",
     bannerText:
       "Every Casting Tradition drawback, boon, tradition, class feature, and archetype feature now has its own shareable detail page",

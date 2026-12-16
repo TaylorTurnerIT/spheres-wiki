@@ -229,6 +229,7 @@ function checkSitemapExclusions(failures) {
   );
   const forbidden = [
     "/casting-traditions/tabs/",
+    "/casting-traditions/share/",
     ...canonicalAliasPaths,
     "/404",
   ];
@@ -286,6 +287,18 @@ function checkSeoAndFragmentOutput() {
         ),
       ],
       ["data-tab-fragment container", /data-tab-fragment/],
+    ],
+    failures,
+  );
+  assertHtmlContains(
+    "power/casting-traditions/share/index.html",
+    [
+      [
+        "noindex, follow on shared tradition preview",
+        /<meta name="robots" content="noindex, follow"/,
+      ],
+      ["pagefind ignore on shared tradition preview", /data-pagefind-ignore/],
+      ["shared tradition page container", /data-shared-tradition-page/],
     ],
     failures,
   );

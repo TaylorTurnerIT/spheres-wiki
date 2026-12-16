@@ -2,6 +2,7 @@
 import { getEntry, render } from "astro:content";
 import CastingTraditionTab from "@/components/CastingTraditionTab.astro";
 import { SITE_ORIGIN } from "@/config/site";
+import { buildContentSecurityPolicy } from "@/lib/csp";
 import {
   getCastingTraditionPageData,
   type CastingTraditionPageData,
@@ -58,12 +59,16 @@ const canonicalUrl = new URL(
   `${url("/power/casting-traditions/")}#${slug}`,
   siteOrigin,
 ).toString();
+const cspContent = buildContentSecurityPolicy([], {
+  isDev: import.meta.env.DEV,
+});
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Content-Security-Policy" content={cspContent} />
     <link rel="canonical" href={canonicalUrl} />
     <title>Casting Traditions — {slug}</title>
   </head>

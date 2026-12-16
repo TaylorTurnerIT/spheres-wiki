@@ -379,4 +379,49 @@ describe("tabbedContentClient (#42)", () => {
     ).toBe("true");
     expect(document.getElementById("boon-anchor")?.textContent).toBe("Boon");
   });
+
+  it("handles selector-breaking hashes and in-page heading hashes without throwing or corrupting active tab/TOC (#275)", async () => {
+    const rulesPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="rules"]',
+    );
+    rulesPanel?.insertAdjacentHTML(
+      "beforeend",
+      '<h2 id="casting-basics">Casting Basics</h2>',
+    );
+
+    // 1. Selector-breaking characters (`"`, `\`, `]`) in location.hash must not throw
+    history.replaceState({}, "", '/power/casting-traditions/#bad"\\]selector');
+    expect(() => initializeTabbedContent()).not.toThrow();
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    await flush();
+
+    expect(
+      document
+        .querySelector<HTMLElement>('[data-tab="rules"]')
+        ?.getAttribute("aria-selected"),
+    ).toBe("true");
+    expect(
+      document
+        .querySelector("#article-sidebar .article-toc")
+        ?.getAttribute("data-toc"),
+    ).toBe("rules");
+
+    // 2. Hash targeting an in-page heading keeps the owning tab slug active (not the heading id)
+    teardownTabbedContent();
+    history.replaceState({}, "", "/power/casting-traditions/#casting-basics");
+    initializeTabbedContent();
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    await flush();
+
+    expect(
+      document
+        .querySelector<HTMLElement>('[data-tab="rules"]')
+        ?.getAttribute("aria-selected"),
+    ).toBe("true");
+    expect(
+      document
+        .querySelector("#article-sidebar .article-toc")
+        ?.getAttribute("data-toc"),
+    ).toBe("rules");
+  });
 });

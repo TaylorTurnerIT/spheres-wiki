@@ -25,21 +25,43 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
       <p slot="description">
         Direct contact for legal notices, OGL/Product Identity inquiries, privacy requests, or site administration.
       </p>
-      <ScrapeProof slot="action" type="email" value="admin@spheres.wiki" class="contact-discord-link" reveal={true} revealLabel="Show email address" />
+      <ScrapeProof
+        slot="action"
+        type="email"
+        value="admin@spheres.wiki"
+        label="Email site admin →"
+        fallbackHref="#email"
+        class="btn contact-action-btn"
+        showCopy={true}
+      />
     </ContactCard>
 
     <ContactCard id="dds-discord" heading="Drop Dead Studios Discord" icon="discord">
       <p slot="description">
         Official DDS server. Best place for rules questions, announcements, and community discussion. For technical wiki issues reach out to <strong>@Chef</strong>, or <strong>@Rednal</strong> for content issues.
       </p>
-      <ScrapeProof slot="action" type="discord" value="EfDKxcH" label="Join DDS Discord →" class="contact-discord-link" reveal={true} revealLabel="Show DDS invite link" />
+      <ScrapeProof
+        slot="action"
+        type="discord"
+        value="EfDKxcH"
+        label="Join DDS Discord →"
+        fallbackHref="#dds-discord"
+        class="btn contact-action-btn"
+      />
     </ContactCard>
 
     <ContactCard id="drs-discord" heading="Diamond Recreational Studios Discord" icon="discord">
       <p slot="description">
         The newer server run by the official successors to Drop Dead Studios. Still worth joining both — the communities are active on each.
       </p>
-      <ScrapeProof slot="action" type="discord" value="Q89NBmmK6a" label="Join DRS Discord →" class="contact-discord-link" reveal={true} revealLabel="Show DRS invite link" />
+      <ScrapeProof
+        slot="action"
+        type="discord"
+        value="Q89NBmmK6a"
+        label="Join DRS Discord →"
+        fallbackHref="#drs-discord"
+        class="btn contact-action-btn"
+      />
     </ContactCard>
 
     <ContactCard id="wiki-issues" heading="Wiki Bug Reports & Content Errata" icon="info">
@@ -64,27 +86,17 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
     margin-top: 8px;
   }
 
-  /* :global needed — these classes are applied to <a> tags created by JS at runtime */
-  :global(.contact-discord-link) {
-    font-size: var(--fs-sm);
-    color: var(--clr-active);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  :global(.contact-discord-link:hover) {
-    text-decoration: underline;
-  }
-
-  /* Accent reveal buttons — compose over the shared .btn utility */
-  :global(.sp-reveal-btn.contact-discord-link) {
+  /* Accent contact action links — compose over the shared .btn utility */
+  :global(.contact-action-btn) {
     color: var(--clr-active);
     border-color: color-mix(in srgb, var(--clr-active) 40%, transparent);
+    text-decoration: none;
   }
 
-  :global(.sp-reveal-btn.contact-discord-link:hover) {
+  :global(.contact-action-btn:hover) {
     background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
     border-color: var(--clr-brand);
     color: var(--clr-brand);
+    text-decoration: none;
   }
 </style>

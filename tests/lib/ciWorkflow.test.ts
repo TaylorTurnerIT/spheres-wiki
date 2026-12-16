@@ -253,4 +253,18 @@ describe("CI build contract", () => {
     expect(auditIndex).toBeGreaterThan(installIndex);
     expect(steps[auditIndex]["continue-on-error"]).toBeUndefined();
   });
+
+  it("passes untrusted GitHub event and ref expressions through env: in the classify step (#275)", () => {
+    const steps = workflow.jobs.changes.steps as Array<Record<string, any>>;
+    const classify = steps.find((step) => step.id === "classify");
+    expect(classify).toBeDefined();
+    expect(classify?.run).not.toContain(`\${{`);
+    expect(classify?.env?.CI_EVENT_NAME).toBe(`\${{ github.event_name }}`);
+    expect(classify?.env?.CI_BASE_REF).toBe(
+      `\${{ github.base_ref || 'main' }}`,
+    );
+    expect(classify?.env?.CI_WORKFLOW_CONCLUSION).toBe(
+      `\${{ github.event.workflow_run.conclusion || '' }}`,
+    );
+  });
 });

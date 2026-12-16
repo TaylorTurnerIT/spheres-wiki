@@ -214,9 +214,9 @@ describe("themeRuntime", () => {
       path.resolve(process.cwd(), "src/layouts/Base.astro"),
       "utf8",
     );
-    expect(baseAstro).toContain("legacyThemeAliases: LEGACY_THEME_ALIASES");
+    expect(baseAstro).toContain("LEGACY_THEME_ALIASES");
     const scriptMatch = baseAstro.match(
-      /<script\s+is:inline[\s\S]*?>([\s\S]*?)<\/script>/,
+      /const earlyBootBody = String\.raw`([\s\S]*?)`;/,
     );
     expect(scriptMatch).not.toBeNull();
     const inlineScript = scriptMatch?.[1] ?? "";

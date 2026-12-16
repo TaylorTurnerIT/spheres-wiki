@@ -130,6 +130,21 @@ describe("_book.yaml validation", () => {
     }
   });
 
+  it("every non-empty buyUrl in _book.yaml is a valid https: URL", () => {
+    const violations: string[] = [];
+    for (const book of sourceBooks) {
+      const raw = loadBookYaml(book)?.buyUrl;
+      if (raw === undefined || String(raw).trim() === "") continue;
+      const buyUrl = String(raw).trim();
+      if (!URL.canParse(buyUrl) || new URL(buyUrl).protocol !== "https:") {
+        violations.push(`${book}: buyUrl="${buyUrl}" (must be an https: URL)`);
+      }
+    }
+    if (violations.length > 0) {
+      expect.fail(`Invalid buyUrl in:\n  ${violations.join("\n  ")}`);
+    }
+  });
+
   it("coverImage must be a local file and must exist in src/assets/covers/", () => {
     const coversDir = path.resolve(__dirname, "../../src/assets/covers");
     const violations = sourceBooks

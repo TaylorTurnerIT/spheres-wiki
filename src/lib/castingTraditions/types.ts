@@ -10,6 +10,7 @@ import type {
 export type TraditionSelection = {
   traditionId?: string;
   name?: string;
+  notes?: string;
   cam?: AbilityScore;
   camOverride?: boolean;
   manualGeneralDrawbackValue?: number;

@@ -34,7 +34,7 @@ All agents and contributors **MUST** use git worktrees for development isolation
 
 ```bash
 bun install            # setup
-bun run dev            # dev server → http://localhost:4321
+bun run dev            # dev server → http://127.0.0.1:4321 (opt-in LAN: DEV_HOST=0.0.0.0 DEV_ALLOWED_HOSTS=host1,host2)
 bun run build          # test → lint → validate → identity/cross-sphere checks → Fallow → Astro → Pagefind → route/link/TOC/performance audits
 bun run preview        # serve the production build locally
 bun run validate       # content validation only (scripts/validate.mjs)

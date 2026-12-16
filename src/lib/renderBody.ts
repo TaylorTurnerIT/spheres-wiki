@@ -19,8 +19,7 @@ export interface FragmentHeading {
 }
 
 type BodySegment =
-  | { type: "markdown"; text: string }
-  | { type: "base-ability"; id: string };
+  { type: "markdown"; text: string } | { type: "base-ability"; id: string };
 
 // Matches a standalone paragraph that is only [SomeName] — the base ability marker.
 // Legacy migrated spheres can place an H2 immediately after the marker
