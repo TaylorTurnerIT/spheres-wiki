@@ -37,10 +37,7 @@ export const CANVAS_DEPTH: Record<
 };
 
 export type SliderKey =
-  | "surfaceHue"
-  | "surfaceChroma"
-  | "bgLightness"
-  | "brandHue";
+  "surfaceHue" | "surfaceChroma" | "bgLightness" | "brandHue";
 
 type BuilderSpec = ThemeSpec &
   Required<Pick<ThemeSpec, SliderKey | "minContrast">>;
