@@ -1,29 +1,30 @@
 ---
 import { url } from "@/core/lib/url";
-import WikiPage from '@/layouts/WikiPage.astro';
-import SystemBookCollageBanner from '@/components/SystemBookCollageBanner.astro';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import SystemBookCollageBanner from '@/core/components/SystemBookCollageBanner.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
-import SphereBadgeGrid from '@/components/SphereBadgeGrid.astro';
+import SphereBadgeGrid from '@/spheres/components/SphereBadgeGrid.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
 import ClassRoster from '@/pf1e/components/ClassRoster.astro';
 import { isPrestigeClass } from '@/pf1e/lib/classProgression';
-import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
+import { supersededEntryKey, supersededKeysByPolished } from '@/spheres/lib/editionCounterparts';
 import {
   classifyEntryProvenance,
   compactProvenance,
-} from '@/lib/contentPreferences';
-import { buildPagesIndex } from '@/lib/pagesIndex';
+} from '@/spheres/lib/contentPreferences';
+import { buildPagesIndex } from '@/spheres/lib/pagesIndex';
 import {
   selectSystemCollageBooks,
   summarizeSystemEntriesByBook,
-} from '@/lib/systemBookCovers';
+} from '@/spheres/lib/systemBookCovers';
 import {
   buildSystemIndexLinks,
   buildSystemRulesGroups,
   type SystemIndexLink,
   type SystemRulesGroup,
-} from '@/lib/systemLanding';
-import { editionLinks, getSystemPaths, resolveSystem } from '@/lib/systems';
+} from '@/spheres/lib/systemLanding';
+import { getSystemPaths, resolveSystem } from '@/core/lib/systems';
+import { editionLinks } from '@/spheres/lib/systems';
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -35,7 +36,7 @@ import type {
   MagicItemEntry,
   SphereEntry,
   TalentEntry,
-} from '@/lib/types';
+} from '@/spheres/types';
 
 interface Props {
   spheres: SphereEntry[];

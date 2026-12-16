@@ -35,7 +35,7 @@ export type SystemConfig = {
   introLinkText: string;
   buildText: string;
   buildHref: string;
-  guides: SystemGuide[];
+  guides: readonly SystemGuide[];
   /** Whether classes under this system generate public routes and index rows. */
   routableClasses?: boolean;
 };

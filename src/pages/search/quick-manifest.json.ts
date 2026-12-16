@@ -1,14 +1,11 @@
-import { buildSearchManifest, type ManifestEntry } from "@/lib/searchManifest";
-import { sphereIcons, vectorSphereIcons } from "@/lib/sphereIconAssets";
+import {
+  buildSearchManifest,
+  type ManifestEntry,
+} from "@/spheres/lib/searchManifest";
+import { sphereIcons, vectorSphereIcons } from "@/spheres/lib/sphereIconAssets";
+import { SPHERES_QUICK_MANIFEST_TYPES } from "@/spheres/searchConfig";
 
-const QUICK_MANIFEST_TYPES = new Set([
-  "sphere",
-  "class",
-  "article",
-  "drawback",
-  "boon",
-  "tradition",
-]);
+const QUICK_MANIFEST_TYPES = SPHERES_QUICK_MANIFEST_TYPES;
 
 const classImageModules = import.meta.glob<{ default: { src: string } }>(
   "../../assets/class-images/*.png",

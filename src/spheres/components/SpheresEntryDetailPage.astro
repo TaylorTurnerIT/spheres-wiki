@@ -1,0 +1,77 @@
+---
+import type { DetailMetaValue } from "@/core/components/DetailSummaryCard.astro";
+import CoreEntryDetailPage from "@/core/components/EntryDetailPage.astro";
+import type { RenderedHeading } from "@/core/lib/articleToc";
+import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
+import Sidebar from "@/spheres/components/Sidebar.astro";
+import SiteHeader from "@/spheres/components/SiteHeader.astro";
+import SpheresHeadStyle from "@/spheres/components/SpheresHeadStyle.astro";
+import SpheresSvgSprite from "@/spheres/components/SpheresSvgSprite.astro";
+import { SPHERES_EARLY_BOOT_SCRIPT } from "@/spheres/earlyBoot";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
+import { renderPrerequisitesHtml } from "@/spheres/lib/renderBody";
+import type { BookMeta, PowerEdition, TagEntry } from "@/spheres/types";
+
+interface Props {
+  system: string;
+  title: string;
+  crumbs: { label: string; href?: string }[];
+  name: string;
+  transitionName?: string;
+  tagIds: string[];
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  sourceBook?: BookMeta;
+  entryEdition?: PowerEdition;
+  edition?: EditionInfo;
+  supersededByPolished?: boolean;
+  Content?: any;
+  bodyHtml?: string;
+  headings?: RenderedHeading[];
+  summary?: string;
+  body?: string;
+  patchBooks?: readonly string[];
+  pagefindFilters?: string[];
+  pagefindMeta?: Record<string, string>;
+  prerequisites?: string;
+  metadata?: Record<string, DetailMetaValue>;
+  entryLists?: { label: string; items: { name: string; href?: string }[] }[];
+  pagefindIgnore?: boolean;
+}
+
+const {
+  edition,
+  supersededByPolished = false,
+  prerequisites,
+  entryEdition,
+  system,
+  ...rest
+} = Astro.props;
+
+const prerequisitesHtml = prerequisites
+  ? await renderPrerequisitesHtml(prerequisites, { edition: entryEdition, system })
+  : "";
+---
+<CoreEntryDetailPage
+  {...rest}
+  system={system}
+  entryEdition={entryEdition}
+  superseded={supersededByPolished}
+  prerequisitesHtml={prerequisitesHtml}
+  entryPolicy={spheresEntryPolicy}
+  extraEarlyBootScripts={[SPHERES_EARLY_BOOT_SCRIPT]}
+>
+  <slot name="head" slot="head" />
+  <SpheresHeadStyle slot="head-style" />
+  <SpheresSvgSprite slot="sprite" />
+  <SiteHeader slot="header" />
+  <Sidebar slot="sidebar" />
+  <slot name="after-meta" slot="after-meta" />
+  {edition && <EditionSwitcher slot="header-extra" edition={edition} label="Entry edition" />}
+  <slot name="after-body" slot="after-body" />
+</CoreEntryDetailPage>
+
+<script>
+  import "@/spheres/clientBoot";
+</script>

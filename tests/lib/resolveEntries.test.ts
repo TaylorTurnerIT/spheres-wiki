@@ -4,7 +4,9 @@ import {
   fetchBookCollections,
 } from "../../src/core/content/entryStore";
 import { contentEntryKey } from "../../src/core/lib/entryKey";
-import { systemIdKey } from "../../src/lib/systems";
+import { systemIdKey } from "../../src/core/lib/systems";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { injectSphereTags } from "../../src/spheres/plugins/spheresPlugin";
 import type {
   AnyEntry,
   ArchetypeEntry,
@@ -19,9 +21,7 @@ import type {
   SphereEntry,
   TalentEntry,
   TraditionEntry,
-} from "../../src/lib/types";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
-import { injectSphereTags } from "../../src/spheres/plugins/spheresPlugin";
+} from "../../src/spheres/types";
 
 type BookInput = { slug: string; publishedDate: string; entries: AnyEntry[] };
 

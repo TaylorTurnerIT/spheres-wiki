@@ -1,0 +1,49 @@
+---
+import CoreWikiPage from "@/core/layouts/WikiPage.astro";
+import Sidebar from "@/spheres/components/Sidebar.astro";
+import SiteHeader from "@/spheres/components/SiteHeader.astro";
+import SpheresHeadStyle from "@/spheres/components/SpheresHeadStyle.astro";
+import SpheresSvgSprite from "@/spheres/components/SpheresSvgSprite.astro";
+import { SPHERES_EARLY_BOOT_SCRIPT } from "@/spheres/earlyBoot";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  activeNamespace?: string;
+  pagefindIgnore?: boolean;
+  mobileFlush?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex,
+  activeNamespace,
+  pagefindIgnore,
+  mobileFlush,
+} = Astro.props;
+---
+<CoreWikiPage
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  noindex={noindex}
+  activeNamespace={activeNamespace}
+  pagefindIgnore={pagefindIgnore}
+  mobileFlush={mobileFlush}
+  extraEarlyBootScripts={[SPHERES_EARLY_BOOT_SCRIPT]}
+>
+  <slot name="head" slot="head" />
+  <SpheresHeadStyle slot="head-style" />
+  <SpheresSvgSprite slot="sprite" />
+  <SiteHeader slot="header" />
+  <Sidebar slot="sidebar" />
+  <slot />
+</CoreWikiPage>
+
+<script>
+  import "@/spheres/clientBoot";
+</script>

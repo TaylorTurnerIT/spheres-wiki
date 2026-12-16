@@ -37,7 +37,7 @@ describe("ArticleTOC rename", () => {
   });
 
   it("TabbedContent.astro uses the shared buildTocTree and ArticleTOC, not the old per-tab depth-2/3 loop", () => {
-    const content = read("src/components/TabbedContent.astro");
+    const content = read("src/core/components/TabbedContent.astro");
     expect(content).toContain("import { buildTocTree");
     expect(content).toContain("<ArticleTOC");
     expect(content).not.toContain("LocalToc");
@@ -46,7 +46,7 @@ describe("ArticleTOC rename", () => {
   });
 
   it("ArticlePage.astro accepts headings/showToc props and auto-renders ArticleTOC into the sidebar", () => {
-    const content = read("src/layouts/ArticlePage.astro");
+    const content = read("src/core/layouts/ArticlePage.astro");
     expect(content).toContain("headings?: RenderedHeading[]");
     expect(content).toContain("showToc?: boolean");
     expect(content).toContain("buildTocTree");
@@ -58,7 +58,7 @@ describe("ArticleTOC rename", () => {
   });
 
   it("BuiltInArticlePage renders articles with headings passed through to ArticlePage", () => {
-    const content = read("src/components/BuiltInArticlePage.astro");
+    const content = read("src/spheres/components/BuiltInArticlePage.astro");
     expect(content).toContain(
       "const { Content, headings } = await render(entry);",
     );

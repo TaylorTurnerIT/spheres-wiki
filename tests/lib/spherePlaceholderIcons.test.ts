@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const spriteSource = readFileSync(
-  path.join(ROOT, "src/components/SVGSprite.astro"),
+  path.join(ROOT, "src/spheres/components/SpheresSvgSprite.astro"),
   "utf8",
 );
 const legalSource = readFileSync(
@@ -102,20 +102,22 @@ describe("Game-icons.net placeholder sphere medallions", () => {
   });
 
   it("wires SphereIcon and its sphere-rendering callers to pass system", () => {
-    const sphereIconSource = readComponent("src/components/SphereIcon.astro");
+    const sphereIconSource = readComponent(
+      "src/spheres/components/SphereIcon.astro",
+    );
     expect(sphereIconSource).toContain("system?: string;");
     expect(sphereIconSource).toMatch(
       /fallback-\$\{system\.toLowerCase\(\)\.trim\(\)\}/,
     );
 
     for (const relPath of [
-      "src/components/RefCard.astro",
-      "src/components/SphereBadge.astro",
-      "src/components/PageHeading.astro",
-      "src/components/SphereRelatedSections.astro",
+      "src/spheres/components/RefCard.astro",
+      "src/spheres/components/SphereBadge.astro",
+      "src/pages/[system]/[sphere]/index.astro",
+      "src/spheres/components/SphereRelatedSections.astro",
     ]) {
       const source = readComponent(relPath);
-      expect(source).toMatch(/<SphereIcon\b[^>]*\bsystem=\{system\}/);
+      expect(source).toMatch(/<SphereIcon\b[^>]*\bsystem=\{system!?\}/);
     }
   });
 
@@ -213,7 +215,9 @@ describe("Game-icons.net placeholder sphere medallions", () => {
   });
 
   it("preserves SiteHeader orb animation classes and self-contained favicons", () => {
-    const siteHeaderSource = readComponent("src/components/SiteHeader.astro");
+    const siteHeaderSource = readComponent(
+      "src/spheres/components/SiteHeader.astro",
+    );
     for (const cls of [
       "logo-orb-power",
       "logo-orb-might",

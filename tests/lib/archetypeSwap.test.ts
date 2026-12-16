@@ -2,13 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { resolveClassAttachments } from "../../src/lib/classAttachments";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import type {
-  AnyEntry,
-  ArchetypeFeatureEntry,
-  BookMeta,
-} from "../../src/lib/types";
 import {
   boundLevels,
   describeConflict,
@@ -18,7 +11,14 @@ import {
   planArchetypeSwap,
   type SwapFeature,
 } from "../../src/pf1e/lib/archetypeSwap";
+import { resolveClassAttachments } from "../../src/pf1e/lib/classAttachments";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
+import type {
+  AnyEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+} from "../../src/spheres/types";
 
 function feature(
   featureId: string,

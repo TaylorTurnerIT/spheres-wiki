@@ -15,10 +15,11 @@ import {
   serializeBoon,
   serializeDrawback,
   serializeTradition,
-} from "../../src/lib/castingTraditions/builderHelpers";
-import { buildCastingTraditionBuilderStoreFromContent } from "../../src/lib/castingTraditions/pageData";
-import { buildDefaultPreferences } from "../../src/lib/contentPreferences";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
+} from "../../src/spheres/castingTraditions/builderHelpers";
+import { buildCastingTraditionBuilderStoreFromContent } from "../../src/spheres/castingTraditions/pageData";
+import * as entryStore from "../../src/spheres/entryStore";
+import { buildDefaultPreferences } from "../../src/spheres/lib/contentPreferences";
+import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   BookMeta,
@@ -27,8 +28,7 @@ import type {
   PowerEdition,
   SphereEntry,
   TraditionEntry,
-} from "../../src/lib/types";
-import * as entryStore from "../../src/spheres/entryStore";
+} from "../../src/spheres/types";
 
 vi.mock("astro:content", () => ({
   render: vi.fn(),

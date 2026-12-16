@@ -1,12 +1,12 @@
 ---
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
-import WikiPage from '@/layouts/WikiPage.astro';
-import SourceBookCallout from '@/components/SourceBookCallout.astro';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import SourceBookCallout from '@/core/components/SourceBookCallout.astro';
 import TableOfContents from '@/core/components/TableOfContents.astro';
 import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
-import PageHeading from '@/components/PageHeading.astro';
+import PageHeading from '@/core/components/PageHeading.astro';
 import EntryCard from '@/core/components/EntryCard.astro';
 import MobileToc from '@/core/components/MobileToc.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
@@ -15,10 +15,10 @@ import {
   classifyEntryProvenance,
   compactProvenance,
   resolveEffectivePowerEdition,
-} from '@/lib/contentPreferences';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
-import { buildSystemIdIndex, systemIdKey } from '@/lib/systems';
-import { canonicalClassId, contentEntryKey } from '@/lib/entryIdentity';
+} from '@/spheres/lib/contentPreferences';
+import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/core/lib/systems';
+import { buildSystemIdIndex, systemIdKey } from '@/core/lib/systems';
+import { canonicalClassId, contentEntryKey } from '@/spheres/lib/entryIdentity';
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
@@ -29,21 +29,21 @@ import {
   supersededByPolishedChecker,
   supersededEntryKey,
   supersededKeysByPolished,
-} from '@/lib/editionCounterparts';
-import EditionSwitcher from '@/components/EditionSwitcher.astro';
+} from '@/spheres/lib/editionCounterparts';
+import EditionSwitcher from '@/spheres/components/EditionSwitcher.astro';
 import {
   buildArchetypeFeatureMetadata,
   buildClassFeatureLookups,
   type ClassFeatureLookup,
   lookupForClass,
-} from '@/lib/archetypeFeatureMeta';
+} from '@/pf1e/lib/archetypeFeatureMeta';
 import {
   archetypeFeatureDetailPath,
   classTraitDetailPath,
-} from '@/lib/classAttachments';
-import { buildOrderedTagIds } from '@/lib/tags';
-import { getFeatUrl } from '@/lib/featCategories';
-import type { ClassEntry, ClassFeatureEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition, TagEntry } from '@/lib/types';
+} from '@/pf1e/lib/classAttachments';
+import { buildOrderedTagIds } from '@/spheres/lib/tags';
+import { getFeatUrl } from '@/pf1e/lib/featCategories';
+import type { ClassEntry, ClassFeatureEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition, TagEntry } from '@/spheres/types';
 import { compareByLevel, ordinal } from '@/core/lib/levelLabel';
 
 interface Props {
@@ -576,7 +576,7 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
 </WikiPage>
 
 <script>
-  import '@/lib/classPageClient';
+  import '@/pf1e/lib/classPageClient';
 </script>
 
 <style>

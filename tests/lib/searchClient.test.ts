@@ -8,10 +8,16 @@ import {
   it,
   vi,
 } from "vitest";
+import { registerSearchClientConfig } from "../../src/core/contracts/searchRegistry";
 import {
   loadPagefind,
   type SearchResult,
 } from "../../src/core/lib/pagefindClient";
+import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
+import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
+
+initSpheresClientEntryPolicy();
+registerSearchClientConfig(SPHERES_SEARCH_CLIENT_CONFIG);
 
 const widgets = vi.hoisted(
   () => new Map<string, { onChange(value: string): void }>(),
@@ -72,7 +78,7 @@ function nextPage() {
 }
 
 beforeAll(async () => {
-  await import("../../src/lib/searchClient");
+  await import("../../src/core/lib/searchClient");
 });
 
 beforeEach(() => {
@@ -106,7 +112,7 @@ beforeEach(() => {
   history.replaceState({}, "", "/search/");
   document.body.innerHTML = `
     <input id="sp-input" />
-    <div id="sp-data" data-spheres='["Spellhacking"]' data-tags='[]'></div>
+    <div id="sp-data" data-spheres='["Spellhacking"]' data-tags='[]' data-config='${JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG)}'></div>
     <div id="sp-status"></div><div id="sp-results"></div><div id="sp-load-more" hidden></div>
     <select id="sp-system-select"></select><select id="sp-type-select"></select>
     <select id="sp-sphere-select"></select><select id="sp-tag-select"></select>`;
@@ -613,7 +619,7 @@ describe("complete bounded search V90", () => {
         }),
     );
 
-    await import("../../src/lib/searchClient");
+    await import("../../src/core/lib/searchClient");
 
     const resultsEl = document.querySelector("#sp-results") as HTMLElement;
     resultsEl.innerHTML = `<a class="sp-result">Stale SSR Card</a>`;

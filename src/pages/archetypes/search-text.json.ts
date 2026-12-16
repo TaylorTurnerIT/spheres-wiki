@@ -2,9 +2,10 @@
  * Lazy description-search text for the archetypes catalog, keyed by the
  * `data-href` of each row. Fetched only when "Match description text" is on.
  */
-import { buildArchetypeSearchText } from "@/lib/archetypeBrowse";
-import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/lib/types";
+
 import { resolveEntryStore } from "@/spheres/entryStore";
+import { buildArchetypeSearchText } from "@/spheres/lib/archetypeBrowse";
+import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/spheres/types";
 
 export async function GET() {
   const store = await resolveEntryStore();

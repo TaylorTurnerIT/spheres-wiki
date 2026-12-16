@@ -7,8 +7,8 @@ import {
   saveCustomTheme,
 } from "../../src/core/theme/themeRuntime";
 import { CUSTOM_THEME_EVENT } from "../../src/core/theme/themeSwitch";
-import { PREF_KEYS } from "../../src/lib/contentPreferences";
-import { initPreferencesPage } from "../../src/lib/preferencesPageClient";
+import { PREF_KEYS } from "../../src/spheres/lib/contentPreferences";
+import { initPreferencesPage } from "../../src/spheres/lib/preferencesPageClient";
 
 function q<T extends HTMLElement>(selector: string): T {
   const node = document.querySelector<T>(selector);

@@ -24,4 +24,7 @@ export const wikiSiteConfig = defineWikiSiteConfig({
       accentColor: SYSTEMS.power.color,
     },
   ],
+  affiliateId: "549120",
+  ogImageAlt:
+    "Spheres Wiki — Reference for Spheres of Power, Might, Guile, and Champions",
 });

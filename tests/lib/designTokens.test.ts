@@ -195,7 +195,7 @@ describe("design tokens and theme contrast", () => {
 
 describe("navigation and layout contracts", () => {
   it("scopes every ArchetypeSwapper TomSelect override to its selector group", () => {
-    const swapper = readSrc("src/components/ArchetypeSwapper.astro");
+    const swapper = readSrc("src/pf1e/components/ArchetypeSwapper.astro");
     const tomSelectRules = swapper.match(/:global\([^{]*\.ts-[^{]*\{/g) ?? [];
     expect(tomSelectRules.length).toBeGreaterThan(0);
     for (const rule of tomSelectRules) {
@@ -219,7 +219,7 @@ describe("navigation and layout contracts", () => {
   });
 
   it("keeps .entry-description off the article layout container", () => {
-    const page = readSrc("src/layouts/ArticlePage.astro");
+    const page = readSrc("src/core/layouts/ArticlePage.astro");
     expect(page).toContain('class="content-body entry-description"');
     expect(page).not.toContain("article-content entry-description");
     expect(page).not.toContain('separator="/"');

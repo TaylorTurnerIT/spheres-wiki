@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
+import { STAGED_SYSTEMS } from "../src/spheres/lib/inferFromPath.ts";
 import { FEAT_CATEGORY_SOURCE_MANIFEST } from "./lib/feat-category-sources.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

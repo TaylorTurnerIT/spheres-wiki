@@ -30,7 +30,7 @@ const rootDir = path.resolve(__dirname, "..");
 const ENTRY_CARD_ALLOWLIST = new Set([
   "src/core/components/EntryCard.astro",
   "src/pages/search/index.astro",
-  "src/lib/searchClient.ts",
+  "src/core/lib/searchClient.ts",
   "src/styles/global.css",
 ]);
 
@@ -91,13 +91,13 @@ const sphereImageBypasses = findMatches(
   srcFiles,
   /sphereIconAssets|spheres-icons\//,
   new Set([
-    "src/lib/sphereIconAssets.ts",
-    "src/components/SphereIcon.astro",
+    "src/spheres/lib/sphereIconAssets.ts",
+    "src/spheres/components/SphereIcon.astro",
     "src/pages/search/quick-manifest.json.ts",
   ]),
 );
 const svgRasterImages = findMatches(
-  srcFiles.filter((file) => file.endsWith("/SVGSprite.astro")),
+  srcFiles.filter((file) => /SvgSprite\.astro$/i.test(file)),
   /<image\b/,
 );
 if (sphereImageBypasses.length || svgRasterImages.length) {

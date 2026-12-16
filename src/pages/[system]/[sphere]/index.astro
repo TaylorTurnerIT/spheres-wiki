@@ -1,35 +1,36 @@
 ---
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
-import WikiPage from '@/layouts/WikiPage.astro';
-import SphereWorkbench from '@/components/SphereWorkbench.astro';
-import SphereMobileToc from '@/components/SphereMobileToc.astro';
-import SphereRightRail from '@/components/SphereRightRail.astro';
-import SphereRelatedSections from '@/components/SphereRelatedSections.astro';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import SphereWorkbench from '@/spheres/components/SphereWorkbench.astro';
+import SphereMobileToc from '@/spheres/components/SphereMobileToc.astro';
+import SphereRightRail from '@/spheres/components/SphereRightRail.astro';
+import SphereRelatedSections from '@/spheres/components/SphereRelatedSections.astro';
 import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
-import { buildSections } from '@/lib/categorize';
-import type { SectionResult } from '@/lib/categorize';
+import { buildSections } from '@/spheres/lib/categorize';
+import type { SectionResult } from '@/spheres/lib/categorize';
 import {
   splitBodyOnMarkers,
   renderMarkdownFragment,
   findBaseAbilityByMarker,
   type FragmentHeading,
-} from '@/lib/renderBody';
-import { buildOrderedTagIds } from '@/lib/tags';
+} from '@/spheres/lib/renderBody';
+import { buildOrderedTagIds } from '@/spheres/lib/tags';
 import EntryCard from '@/core/components/EntryCard.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
-import PageHeading from '@/components/PageHeading.astro';
+import PageHeading from '@/core/components/PageHeading.astro';
+import SphereIcon from '@/spheres/components/SphereIcon.astro';
 import CollapsibleSectionHeading from '@/core/components/CollapsibleSectionHeading.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
+import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/core/lib/systems';
 import {
   classifyChildCardProvenance,
   classifyEntryProvenance,
   compactProvenance,
   resolveEffectivePowerEdition,
-} from '@/lib/contentPreferences';
-import { contentEntryKey } from '@/lib/entryIdentity';
+} from '@/spheres/lib/contentPreferences';
+import { contentEntryKey } from '@/spheres/lib/entryIdentity';
 import {
   buildEditionInfo,
   DRAWBACK_PAIRING,
@@ -42,8 +43,8 @@ import {
   supersededEntryKey,
   supersededSphereIdsByPolished,
   TALENT_SCOPE,
-} from '@/lib/editionCounterparts';
-import EditionSwitcher from '@/components/EditionSwitcher.astro';
+} from '@/spheres/lib/editionCounterparts';
+import EditionSwitcher from '@/spheres/components/EditionSwitcher.astro';
 import {
   buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
@@ -53,7 +54,7 @@ import {
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
   type DualSphereGroup,
-} from '@/lib/spherePage';
+} from '@/spheres/lib/spherePage';
 import type {
   SphereEntry,
   TalentEntry,
@@ -62,7 +63,7 @@ import type {
   BookMeta,
   PowerEdition,
   TagEntry,
-} from '@/lib/types';
+} from '@/spheres/types';
 
 interface Props {
   sphere: SphereEntry;
@@ -508,7 +509,17 @@ const showGroupEyebrows = groups.length > 1;
             searchFilter={searchFilter}
             icon={sphere.icon}
             provenance={sphereProvenance}
-          />
+          >
+            {sphere.icon && (
+              <SphereIcon
+                slot="icon"
+                icon={sphere.icon}
+                system={system!}
+                class="page-title-icon"
+                loading="eager"
+              />
+            )}
+          </PageHeading>
           {edition && <EditionSwitcher edition={edition} label="Sphere edition" />}
           {rawDescription && (
             <p class="sphere-description">{rawDescription}</p>

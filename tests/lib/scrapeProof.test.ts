@@ -7,8 +7,8 @@ import {
   encodeScrapeProofPayload,
   formatNoScriptHint,
   serializeScrapeProofConfig,
-} from "@/lib/scrapeProof";
-import { initScrapeProofLinks } from "@/lib/scrapeProofClient";
+} from "@/core/lib/scrapeProof";
+import { initScrapeProofLinks } from "@/core/lib/scrapeProofClient";
 
 describe("ScrapeProof intent-hydrated links and serialization (#273, #275)", () => {
   let cleanup = () => {};

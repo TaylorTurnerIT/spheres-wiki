@@ -1,4 +1,4 @@
-import { buildCastingTraditionBuilderStoreFromContent } from "@/lib/castingTraditions/pageData";
+import { buildCastingTraditionBuilderStoreFromContent } from "@/spheres/castingTraditions/pageData";
 
 export const GET = async () => {
   const store = await buildCastingTraditionBuilderStoreFromContent();

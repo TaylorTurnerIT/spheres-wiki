@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
 import {
   boonDetailPath,
   buildTraditionDetailEntryLists,
@@ -8,7 +8,7 @@ import {
   drawbackDetailPath,
   traditionCategoryLabel,
   traditionTabAnchor,
-} from "@/lib/castingTraditions/routes";
+} from "@/spheres/castingTraditions/routes";
 import {
   buildEditionInfo,
   editionCacheKey,
@@ -16,10 +16,10 @@ import {
   getEditionInfo,
   supersededByPolishedChecker,
   TRADITION_PAIRING,
-} from "@/lib/editionCounterparts";
-import { getSystemSearchFilter, resolveSystem } from "@/lib/systems";
-import { buildOrderedTagIds } from "@/lib/tags";
-import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry, TraditionEntry } from "@/lib/types";
+} from "@/spheres/lib/editionCounterparts";
+import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry, TraditionEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 

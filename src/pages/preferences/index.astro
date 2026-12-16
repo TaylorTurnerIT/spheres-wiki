@@ -1,5 +1,5 @@
 ---
-import WikiPage from "@/layouts/WikiPage.astro";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import InfoTooltip from "@/core/components/InfoTooltip.astro";
 import SectionHeading from "@/core/components/SectionHeading.astro";
@@ -9,7 +9,7 @@ import {
   groupByPublisher,
   isVisiblePublisherBook,
   publisherSlug,
-} from "@/lib/bookCuration";
+} from "@/spheres/lib/bookCuration";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
@@ -236,7 +236,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
 </WikiPage>
 
 <script>
-  import "@/lib/preferencesPageClient";
+  import "@/spheres/lib/preferencesPageClient";
   import "@/core/theme/themeBuilderClient";
 </script>
 

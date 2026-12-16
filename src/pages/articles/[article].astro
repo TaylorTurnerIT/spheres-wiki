@@ -1,9 +1,9 @@
 ---
 import { render } from "astro:content";
-import ArticlePage from "@/layouts/ArticlePage.astro";
+import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
 import { resolveEntryStore } from "@/spheres/entryStore";
-import { buildArticlePaths } from "@/lib/articleRoutes";
-import type { ArticleEntry } from "@/lib/types";
+import { buildArticlePaths } from "@/spheres/lib/articleRoutes";
+import type { ArticleEntry } from "@/spheres/types";
 
 interface Props {
   article: ArticleEntry;

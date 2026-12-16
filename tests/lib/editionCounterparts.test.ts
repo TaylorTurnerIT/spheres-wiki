@@ -3,15 +3,17 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../../src/config/site";
+import { buildSystemIdIndex } from "../../src/core/lib/systems";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import {
   buildArticleEditionCounterparts,
   resolveArticleEditionProps,
-} from "../../src/lib/articleRoutes";
+} from "../../src/spheres/lib/articleRoutes";
 import {
   buildDefaultPreferences,
   classifyEntryProvenance,
   isEntryVisibleForPreferences,
-} from "../../src/lib/contentPreferences";
+} from "../../src/spheres/lib/contentPreferences";
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
@@ -35,10 +37,10 @@ import {
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
-} from "../../src/lib/editionCounterparts";
-import { canonicalClassId } from "../../src/lib/entryIdentity";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import { buildSystemIdIndex, editionLinks } from "../../src/lib/systems";
+} from "../../src/spheres/lib/editionCounterparts";
+import { canonicalClassId } from "../../src/spheres/lib/entryIdentity";
+import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
+import { editionLinks } from "../../src/spheres/lib/systems";
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -50,8 +52,7 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/lib/types";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+} from "../../src/spheres/types";
 
 function book(slug: string, edition?: BookMeta["edition"]): BookMeta {
   return {
@@ -686,7 +687,7 @@ describe("editionLinks", () => {
 
 describe("EditionSwitcher contract", () => {
   const source = readFileSync(
-    path.resolve(process.cwd(), "src/components/EditionSwitcher.astro"),
+    path.resolve(process.cwd(), "src/spheres/components/EditionSwitcher.astro"),
     "utf8",
   );
 

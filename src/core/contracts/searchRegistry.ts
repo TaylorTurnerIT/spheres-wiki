@@ -3,11 +3,12 @@
 // tag detail, and /pages/ indexes with one serializable descriptor registry.
 import type { WikiSystemConfig } from "./wikiConfig";
 
-export type EntryKindIndexMode = "page" | "manifest-only";
+type EntryKindIndexMode = "page" | "manifest-only";
 
-export interface SearchClientSystemMeta {
+interface SearchClientSystemMeta {
   readonly id: string;
   readonly label: string;
+  readonly cardLabel: string;
   readonly shortLabel: string;
   readonly cssKey: string;
   readonly route: string;
@@ -18,9 +19,18 @@ export interface SearchClientKindMeta {
   readonly id: string;
   readonly label: string;
   readonly pluralLabel?: string;
+  /** Uppercase quick-search dropdown section heading (e.g. "SPHERES"). */
+  readonly quickLabel?: string;
   readonly order: number;
   readonly indexMode: EntryKindIndexMode;
+  /** Maximum results shown in the quick-search dropdown (omit to hide from quick groups). */
   readonly quickMax?: number;
+  /** Include this entry kind in the quick-search JSON manifest. */
+  readonly includeInQuickManifest?: boolean;
+  /** Include this entry kind in `/tags/` system collection. */
+  readonly includeInTagBrowse?: boolean;
+  /** Include this entry kind in `/tags/[tag]/` detail tables. */
+  readonly includeInTagDetail?: boolean;
 }
 
 export interface SearchClientFacetMeta {
@@ -38,25 +48,42 @@ export interface SearchClientConfig {
   readonly facets: readonly SearchClientFacetMeta[];
 }
 
-/** @public Build-time entry-kind descriptor contract for Gate 2 search/tag extraction. */
-export interface EntryKindDescriptor<
-  TEntry = Record<string, unknown>,
-  TMaps = unknown,
-> {
-  readonly id: string;
-  readonly label: string;
-  readonly pluralLabel?: string;
-  readonly order: number;
-  readonly indexMode: EntryKindIndexMode;
-  readonly quickMax?: number;
-  readonly getEntries: (maps: TMaps) => Iterable<TEntry>;
-  readonly getHref: (entry: TEntry, maps: TMaps) => string;
+interface EntryManifestFields {
+  readonly url: string;
+  readonly title: string;
+  readonly system: string;
+  readonly sphere?: string;
+  readonly tags?: string;
+  readonly icon?: string;
+  readonly subtitle?: string;
+  readonly image?: string;
+}
+
+/** @public Build-time entry-kind descriptor contract for Gate 2/4 search & tag extraction. */
+export interface EntryKindDescriptor<TEntry = any, TStore = any>
+  extends SearchClientKindMeta {
+  readonly getEntries: (store: TStore) => Iterable<TEntry>;
+  readonly getHref: (entry: TEntry, store: TStore) => string;
+  readonly getSystem?: (entry: TEntry) => string | undefined;
+  readonly getScopeKey?: (entry: TEntry) => string | undefined;
+  readonly getCascadeIds?: (store: TStore) => ReadonlySet<string> | undefined;
+  readonly getManifestFields?: (
+    entry: TEntry,
+    store: TStore,
+  ) => EntryManifestFields | null;
+  readonly getSphereId?: (entry: TEntry) => string | undefined;
+  readonly getItemCategory?: (
+    entry: TEntry,
+  ) => { readonly label: string; readonly tagId: string } | undefined;
 }
 
 export function buildSearchClientConfig(
   systems: Readonly<Record<string, WikiSystemConfig>>,
   kinds: readonly SearchClientKindMeta[],
   facets: readonly SearchClientFacetMeta[] = [],
+  options?: {
+    readonly cardLabelOverrides?: Readonly<Record<string, string>>;
+  },
 ): SearchClientConfig {
   const sortedKinds = [...kinds].sort((a, b) => a.order - b.order);
   const systemMeta: Record<string, SearchClientSystemMeta> = {};
@@ -64,6 +91,7 @@ export function buildSearchClientConfig(
     systemMeta[id] = {
       id,
       label: cfg.label,
+      cardLabel: options?.cardLabelOverrides?.[id] ?? cfg.label,
       shortLabel: cfg.shortLabel,
       cssKey: cfg.cssKey,
       route: cfg.route,
@@ -103,4 +131,23 @@ export function resolveSystemGroupLabel(
     (cfg) => sysKey.includes(cfg.id) || sysKey.includes(cfg.cssKey),
   );
   return match?.sphereLabel ?? fallback;
+}
+
+const EMPTY_SEARCH_CLIENT_CONFIG: SearchClientConfig = {
+  systems: {},
+  kinds: [],
+  kindLabels: {},
+  kindOrder: [],
+  manifestOnlyTypes: [],
+  facets: [],
+};
+
+let activeSearchClientConfig: SearchClientConfig = EMPTY_SEARCH_CLIENT_CONFIG;
+
+export function registerSearchClientConfig(config: SearchClientConfig): void {
+  activeSearchClientConfig = config;
+}
+
+export function getSearchClientConfig(): SearchClientConfig {
+  return activeSearchClientConfig;
 }

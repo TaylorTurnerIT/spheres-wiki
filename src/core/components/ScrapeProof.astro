@@ -1,0 +1,92 @@
+---
+import {
+  buildDeterministicScrapeProofId,
+  encodeScrapeProofPayload,
+  formatNoScriptHint,
+  serializeScrapeProofConfig,
+} from '@/core/lib/scrapeProof';
+
+interface Props {
+  type: 'email' | 'discord';
+  value: string;
+  label?: string;
+  fallbackHref?: string;
+  class?: string;
+  showCopy?: boolean;
+}
+
+const {
+  type,
+  value,
+  label,
+  fallbackHref = '#',
+  class: cls,
+  showCopy = false,
+} = Astro.props;
+
+const uid = buildDeterministicScrapeProofId(type, value);
+const copyButtonId = showCopy ? `${uid}-copy` : undefined;
+const statusId = showCopy ? `${uid}-status` : undefined;
+const payload = encodeScrapeProofPayload(uid, value);
+const serializedConfig = serializeScrapeProofConfig({
+  id: uid,
+  type,
+  payload,
+  ...(copyButtonId ? { copyButtonId } : {}),
+  ...(statusId ? { statusId } : {}),
+});
+
+const defaultLabel = type === 'email' ? 'Email site admin →' : 'Join Discord →';
+const noScriptHint = formatNoScriptHint(type, value);
+---
+
+<div class="sp-action-row">
+  <a id={uid} href={fallbackHref} class={cls} data-scrape-proof-link>
+    {label ?? defaultLabel}
+  </a>
+  {showCopy && (
+    <button id={copyButtonId} type="button" class="btn sp-copy-btn">
+      Copy email
+    </button>
+  )}
+  {showCopy && (
+    <span id={statusId} class="sp-copy-status" role="status" aria-live="polite"></span>
+  )}
+  <noscript>
+    <span class="sp-noscript">{noScriptHint}</span>
+  </noscript>
+</div>
+<script is:inline type="application/json" data-scrape-proof-for={uid} set:html={serializedConfig} />
+<script>
+  import { initScrapeProofLinks } from "@/core/lib/scrapeProofClient";
+
+  initScrapeProofLinks();
+</script>
+
+<style>
+  .sp-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sp-action-row :global(.sp-email-hydrated) {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .sp-copy-status {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+  }
+
+  .sp-noscript {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+</style>

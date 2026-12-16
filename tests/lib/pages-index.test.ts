@@ -3,8 +3,12 @@ import { SYSTEMS } from "../../src/config/site";
 import {
   buildPagesIndex,
   classifyArticleTopic,
-} from "../../src/lib/pagesIndex";
-import type { ArticleEntry, BookMeta, ClassEntry } from "../../src/lib/types";
+} from "../../src/spheres/lib/pagesIndex";
+import type {
+  ArticleEntry,
+  BookMeta,
+  ClassEntry,
+} from "../../src/spheres/types";
 
 function makeArticle(
   id: string,

@@ -2,9 +2,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { inferFromPath } from "../../src/lib/inferFromPath";
 import type { SwapFeature } from "../../src/pf1e/lib/archetypeSwap";
 import { verifyArchetypeSwapInvariants } from "../../src/pf1e/lib/archetypeSwapInvariants";
+import { inferFromPath } from "../../src/spheres/lib/inferFromPath";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
 
@@ -54,6 +54,55 @@ interface PendingArchetypeFeature {
   inferred: ReturnType<typeof inferFromPath>;
 }
 
+function toOptionalStringList(raw: unknown): string[] | undefined {
+  return Array.isArray(raw) ? toStringList(raw) : undefined;
+}
+
+function toClassOverrides(raw: unknown): Record<string, string> {
+  return raw && typeof raw === "object" ? (raw as Record<string, string>) : {};
+}
+
+function buildPendingSwapFeature(
+  entry: PendingArchetypeFeature,
+  archetypeClassByKey: ReadonlyMap<string, string>,
+  archetypeClassById: ReadonlyMap<string, string>,
+): { className: string; feature: SwapFeature & { html: string } } | null {
+  const { bookSlug, data, body, inferred } = entry;
+  const id = String(data.id ?? inferred.id ?? "");
+  const rawArchetypeId = String(data.archetypeId ?? "");
+  const className = String(
+    data.className ??
+      inferred.className ??
+      archetypeClassByKey.get(`${bookSlug}:${rawArchetypeId}`) ??
+      archetypeClassById.get(rawArchetypeId) ??
+      "",
+  );
+  if (!id || !className || !rawArchetypeId) return null;
+  const levels = normalizeLevels(data.level);
+  return {
+    className,
+    feature: {
+      featureId: `${bookSlug}:${id}`,
+      name: String(data.name ?? id),
+      archetypeId: `${bookSlug}:${rawArchetypeId}`,
+      level: levels.length === 1 ? levels[0] : levels,
+      replaces: toStringList(data.replaces),
+      alters: toStringList(data.alters),
+      mutuallyExclusive: data.mutuallyExclusive !== false,
+      nonExclusiveTargets: toOptionalStringList(data.nonExclusiveTargets),
+      compatibleWith: toOptionalStringList(data.compatibleWith),
+      classOverrides: toClassOverrides(data.classOverrides),
+      html: body,
+    },
+  };
+}
+
+function appendToMap<T>(map: Map<string, T[]>, key: string, item: T): void {
+  const list = map.get(key) ?? [];
+  list.push(item);
+  map.set(key, list);
+}
+
 function loadLiveClassCorpus() {
   const classFeaturesByClass = new Map<
     string,
@@ -81,62 +130,33 @@ function loadLiveClassCorpus() {
     const { data, body } = parseFrontmatter(filePath);
     const id = String(data.id ?? inferred.id ?? "");
     if (!id) continue;
+    const className = String(data.className ?? inferred.className ?? "");
 
     if (inferred.type === "class-feature") {
-      const className = String(data.className ?? inferred.className ?? "");
       if (!className) continue;
-      const list = classFeaturesByClass.get(className) ?? [];
-      list.push({
+      appendToMap(classFeaturesByClass, className, {
         id,
         name: String(data.name ?? id),
         levels: normalizeLevels(data.level),
       });
-      classFeaturesByClass.set(className, list);
     } else if (inferred.type === "archetype") {
-      const className = String(data.className ?? inferred.className ?? "");
-      if (className) {
-        archetypeClassByKey.set(`${bookSlug}:${id}`, className);
-        archetypeClassById.set(id, className);
-      }
+      if (!className) continue;
+      archetypeClassByKey.set(`${bookSlug}:${id}`, className);
+      archetypeClassById.set(id, className);
     } else {
       pending.push({ bookSlug, data, body, inferred });
     }
   }
 
-  for (const { bookSlug, data, body, inferred } of pending) {
-    const id = String(data.id ?? inferred.id ?? "");
-    const rawArchetypeId = String(data.archetypeId ?? "");
-    const className = String(
-      data.className ??
-        inferred.className ??
-        archetypeClassByKey.get(`${bookSlug}:${rawArchetypeId}`) ??
-        archetypeClassById.get(rawArchetypeId) ??
-        "",
+  for (const entry of pending) {
+    const built = buildPendingSwapFeature(
+      entry,
+      archetypeClassByKey,
+      archetypeClassById,
     );
-    if (!id || !className || !rawArchetypeId) continue;
-    const levels = normalizeLevels(data.level);
-    const list = archetypeFeaturesByClass.get(className) ?? [];
-    list.push({
-      featureId: `${bookSlug}:${id}`,
-      name: String(data.name ?? id),
-      archetypeId: `${bookSlug}:${rawArchetypeId}`,
-      level: levels.length === 1 ? levels[0] : levels,
-      replaces: toStringList(data.replaces),
-      alters: toStringList(data.alters),
-      mutuallyExclusive: data.mutuallyExclusive !== false,
-      nonExclusiveTargets: Array.isArray(data.nonExclusiveTargets)
-        ? toStringList(data.nonExclusiveTargets)
-        : undefined,
-      compatibleWith: Array.isArray(data.compatibleWith)
-        ? toStringList(data.compatibleWith)
-        : undefined,
-      classOverrides:
-        data.classOverrides && typeof data.classOverrides === "object"
-          ? (data.classOverrides as Record<string, string>)
-          : {},
-      html: body,
-    });
-    archetypeFeaturesByClass.set(className, list);
+    if (built) {
+      appendToMap(archetypeFeaturesByClass, built.className, built.feature);
+    }
   }
 
   return { classFeaturesByClass, archetypeFeaturesByClass };

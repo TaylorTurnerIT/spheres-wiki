@@ -3,7 +3,7 @@ import {
   buildSystemIdIndex,
   systemCssKey,
   systemIdKey,
-} from "../../src/lib/systems";
+} from "../../src/core/lib/systems";
 
 describe("systemIdKey", () => {
   it("builds a system-scoped key", () => {

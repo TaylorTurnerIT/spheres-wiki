@@ -1,14 +1,15 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import {
   supersededEntryKey,
   supersededKeysByPolished,
-} from "../../src/lib/editionCounterparts";
+} from "../../src/spheres/lib/editionCounterparts";
 import {
   groupMagicItemsForCatalog,
   MAGIC_ITEM_CATALOG_HEADING,
-} from "../../src/lib/magicItemCatalog";
+} from "../../src/spheres/lib/magicItemCatalog";
 import {
   buildArticleMagicItemsIndex,
   buildMagicItemEditionCounterparts,
@@ -23,13 +24,12 @@ import {
   getMagicItemsForArticle,
   getMagicItemUrl,
   MAGIC_ITEM_CATEGORIES,
-} from "../../src/lib/magicItemCategories";
+} from "../../src/spheres/lib/magicItemCategories";
 import type {
   ArticleEntry,
   BookMeta,
   MagicItemEntry,
-} from "../../src/lib/types";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+} from "../../src/spheres/types";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id">,

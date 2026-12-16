@@ -7,9 +7,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { resolveClassAttachments } from "../src/lib/classAttachments.ts";
-import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
+import { resolveClassAttachments } from "../src/pf1e/lib/classAttachments.ts";
 import { buildSpheresEntryStore } from "../src/spheres/entryStore.ts";
+import { normalizeEntryData } from "../src/spheres/lib/entryNormalization.ts";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const contentRoot = path.resolve(scriptDir, "../src/content");

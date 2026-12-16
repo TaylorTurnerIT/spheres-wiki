@@ -2,20 +2,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
 import {
   buildFavoredClassBonusIndex,
   type FcbArticle,
   isFcbArticle,
   parseFcbBody,
-} from "../../src/lib/favoredClassBonuses";
+} from "../../src/pf1e/lib/favoredClassBonuses";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   ArticleEntry,
   BookMeta,
   ClassEntry,
-} from "../../src/lib/types";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+} from "../../src/spheres/types";
 
 const contentRoot = path.resolve("src/content");
 

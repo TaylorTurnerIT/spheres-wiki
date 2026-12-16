@@ -1,0 +1,20 @@
+---
+import TableOfContents from "@/core/components/TableOfContents.astro";
+import SourceBookCallout from "@/core/components/SourceBookCallout.astro";
+import type { TocItem, TocGroup } from "@/core/components/TableOfContents.astro";
+import type { BookMeta } from "@/spheres/types";
+
+interface Props {
+  overview: TocItem;
+  groups: TocGroup[];
+  sourceBook: BookMeta | undefined;
+}
+
+const { overview, groups, sourceBook } = Astro.props;
+---
+
+<aside class="right-rail sphere-right-rail" aria-label="Page contents">
+  <TableOfContents overview={overview} groups={groups} />
+
+  <SourceBookCallout book={sourceBook} />
+</aside>

@@ -1,22 +1,22 @@
 ---
-import { getEntry } from "astro:content";
-import ArticlePage from "@/layouts/ArticlePage.astro";
-import TabbedContent from "@/components/TabbedContent.astro";
+import { getEntry, render } from "astro:content";
+import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
+import TabbedContent from "@/core/components/TabbedContent.astro";
 import EntryCardList from "@/core/components/EntryCardList.astro";
 import InfoTooltip from "@/core/components/InfoTooltip.astro";
-import { resolveArticleEditionProps } from "@/lib/articleRoutes";
+import { resolveArticleEditionProps } from "@/spheres/lib/articleRoutes";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
-import { getCastingTraditionPageData } from "@/lib/castingTraditions/pageData";
+import { getCastingTraditionPageData } from "@/spheres/castingTraditions/pageData";
 import {
   buildTraditionState,
   selectionFromTradition,
   validateTradition,
-} from "@/lib/castingTraditions/rules";
+} from "@/spheres/castingTraditions/rules";
 import {
   exportTraditionMarkdown,
-} from "@/lib/castingTraditions/export";
-import type { ArticleEntry } from "@/lib/types";
+} from "@/spheres/castingTraditions/export";
+import type { ArticleEntry } from "@/spheres/types";
 
 const entry = await getEntry(
   "ultimate-spheres-of-power",
@@ -141,6 +141,12 @@ const deferredAnchorTabs = {
   boons: boonCards.map((card) => card.id),
 };
 
+const renderTabEntry = async (collection: string, articleId: string) => {
+  const tabEntry = await getEntry(collection as any, articleId);
+  if (!tabEntry) return null;
+  const rendered = await render(tabEntry);
+  return { Content: rendered.Content, headings: rendered.headings };
+};
 ---
 
 <ArticlePage
@@ -152,6 +158,7 @@ const deferredAnchorTabs = {
 >
   <TabbedContent
     tabs={tabs}
+    renderTabEntry={renderTabEntry}
     deferInactive
     deferredContentBase={url("/power/casting-traditions/tabs")}
     deferredTabs={[
@@ -369,15 +376,15 @@ const deferredAnchorTabs = {
     getAllowedCastingAbilities,
     selectionFromTradition,
     validateTradition,
-  } from "@/lib/castingTraditions/rules";
+  } from "@/spheres/castingTraditions/rules";
   import {
     exportTraditionMarkdown,
     exportTraditionJson,
-  } from "@/lib/castingTraditions/export";
+  } from "@/spheres/castingTraditions/export";
   import {
     type ContentPreferences,
     readPreferences,
-  } from "@/lib/contentPreferences";
+  } from "@/spheres/lib/contentPreferences";
   import {
     SAVED_TRADITIONS_SCHEMA_VERSION,
     addDrawbackIdToSelection,
@@ -397,14 +404,14 @@ const deferredAnchorTabs = {
     type ClientDrawback,
     type SavedTraditionRecord,
     type SelectedIds,
-  } from "@/lib/castingTraditions/builderHelpers";
+  } from "@/spheres/castingTraditions/builderHelpers";
   import {
     type SharedTraditionPayload,
     buildTraditionShareUrl,
     decodeTraditionShareToken,
     encodeTraditionShareToken,
     extractShareTokenFromLocation,
-  } from "@/lib/castingTraditions/shareLink";
+  } from "@/spheres/castingTraditions/shareLink";
   import { escapeHtml } from "@/core/lib/html";
 
   let cleanupTraditionBuilderPage = () => {};

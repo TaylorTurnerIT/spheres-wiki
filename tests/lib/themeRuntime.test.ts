@@ -211,12 +211,12 @@ describe("themeRuntime", () => {
 
   it("migrates legacy Dark Night variant preferences in Base.astro inline script", () => {
     const baseAstro = readFileSync(
-      path.resolve(process.cwd(), "src/layouts/Base.astro"),
+      path.resolve(process.cwd(), "src/core/layouts/Base.astro"),
       "utf8",
     );
-    expect(baseAstro).toContain("LEGACY_THEME_ALIASES");
+    expect(baseAstro).toContain("wikiThemeConfig.legacyAliases");
     const scriptMatch = baseAstro.match(
-      /const earlyBootBody = String\.raw`([\s\S]*?)`;/,
+      /const coreEarlyBootBody = String\.raw`([\s\S]*?)`;/,
     );
     expect(scriptMatch).not.toBeNull();
     const inlineScript = scriptMatch?.[1] ?? "";

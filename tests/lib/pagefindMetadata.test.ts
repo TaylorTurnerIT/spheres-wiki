@@ -49,9 +49,9 @@ describe("native Pagefind facets V90", () => {
 
   it("uses the shared emitter on every existing Pagefind metadata owner", () => {
     for (const path of [
-      "components/EntryDetailPage.astro",
-      "components/PageHeading.astro",
-      "layouts/ArticlePage.astro",
+      "core/components/EntryDetailPage.astro",
+      "core/components/PageHeading.astro",
+      "core/layouts/ArticlePage.astro",
     ]) {
       const source = readFileSync(
         new URL(`../../src/${path}`, import.meta.url),

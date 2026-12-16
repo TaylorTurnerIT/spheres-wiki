@@ -1,15 +1,18 @@
 ---
-import WikiPage from '@/layouts/WikiPage.astro';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
 import TagBadge from '@/core/components/TagBadge.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import { url } from '@/core/lib/url';
 import { escapeHtml } from '@/core/lib/html';
 import { mdLinksToHtml } from '@/core/lib/mdLinks';
 import { resolveEntryStore } from '@/spheres/entryStore';
-import type { SphereEntry } from '@/lib/types';
+import type { SphereEntry } from '@/spheres/types';
 import { SYSTEMS } from '@/config/site';
-import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from '@/lib/searchData';
-import { buildSearchManifest, type ManifestEntry } from '@/lib/searchManifest';
+import { SPHERES_SEARCH_CLIENT_CONFIG } from '@/spheres/searchConfig';
+import { buildSearchManifest, type ManifestEntry } from '@/spheres/lib/searchManifest';
+
+const SEARCH_TYPE_LABELS = SPHERES_SEARCH_CLIENT_CONFIG.kindLabels;
+const SEARCH_TYPE_ORDER = SPHERES_SEARCH_CLIENT_CONFIG.kindOrder;
 
 const store = await resolveEntryStore();
 const sphereMap = store.of<SphereEntry>('sphere');
@@ -90,8 +93,7 @@ function renderSsrCard(entry: ManifestEntry): string {
   const type = entry.type ?? '';
   const sysEntry = SYSTEM_META_BY_LABEL[entry.system ?? ''];
   const typeLabel = SEARCH_TYPE_LABELS[type] ?? type;
-  let cssColor = 'var(--clr-brand)';
-  if (sysEntry?.cssKey) cssColor = `var(--clr-${sysEntry.cssKey})`;
+  const sysClass = sysEntry?.cssKey ? ` ${sysEntry.cssKey}` : '';
 
   const sourceLabel = cardSourceLabel(entry, typeLabel);
   const sourceHtml = sourceLabel
@@ -103,7 +105,7 @@ function renderSsrCard(entry: ManifestEntry): string {
     ? ` data-pref-system="${escapeHtml(entry.system)}" data-pref-provenance="${escapeHtml(entry.provenance)}"`
     : '';
 
-  return `<a href="${entry.url}" class="sp-result accent-card"${prefAttrs} style="--clr-active: ${cssColor}; --clr-ns: ${cssColor}">
+  return `<a href="${entry.url}" class="sp-result accent-card${sysClass}"${prefAttrs}>
     <div class="talent-header">
       <div class="talent-header-top">
         <span class="talent-name">${escapeHtml(title)}</span>
@@ -181,6 +183,7 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
 
     <div
       id="sp-data"
+      data-config={JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG)}
       data-spheres={JSON.stringify(staticSpheres)}
       data-tags={JSON.stringify(staticTags)}
       hidden
@@ -213,6 +216,9 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
 </WikiPage>
 
 <style is:global>
+  .sp-result {
+    --clr-active: var(--clr-ns, var(--clr-brand));
+  }
   .search-page {
     width: 100%;
   }
@@ -484,5 +490,5 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
 </style>
 
 <script>
-  import "@/lib/searchClient";
+  import "@/core/lib/searchClient";
 </script>

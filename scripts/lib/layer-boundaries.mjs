@@ -53,6 +53,7 @@ function classifyLayer(relPath) {
   if (normalized.startsWith("src/pf1e/")) return "pf1e";
   if (normalized.startsWith("src/spheres/")) return "spheres";
   if (normalized.startsWith("src/config/")) return "site-config";
+  if (normalized.startsWith("src/styles/")) return "styles";
   if (normalized.startsWith("src/")) return "legacy";
   return "external";
 }

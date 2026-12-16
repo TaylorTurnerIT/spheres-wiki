@@ -5,7 +5,7 @@ import { parse as parseYaml } from "yaml";
 import {
   exportTraditionJson,
   exportTraditionMarkdown,
-} from "../../src/lib/castingTraditions/export";
+} from "../../src/spheres/castingTraditions/export";
 import {
   buildTraditionState,
   calculateAvailableBoonSlots,
@@ -13,12 +13,12 @@ import {
   getAllowedCastingAbilities,
   selectionFromTradition,
   validateTradition,
-} from "../../src/lib/castingTraditions/rules";
+} from "../../src/spheres/castingTraditions/rules";
 import type {
   TraditionData,
   TraditionSelection,
-} from "../../src/lib/castingTraditions/types";
-import type { TraditionEntry } from "../../src/lib/types";
+} from "../../src/spheres/castingTraditions/types";
+import type { TraditionEntry } from "../../src/spheres/types";
 
 function allowedAbilityIds(
   selection: TraditionSelection,
@@ -750,7 +750,7 @@ describe("casting tradition integration (real content)", () => {
 import type {
   BuilderStore,
   SelectedIds,
-} from "../../src/lib/castingTraditions/builderHelpers";
+} from "../../src/spheres/castingTraditions/builderHelpers";
 // Phase 1-5 tests: builderHelpers, detailed export, manual adjustments, CAM override
 import {
   canSelectEntry,
@@ -759,7 +759,7 @@ import {
   groupBySphere,
   isSafeFix,
   prerequisiteExcerpt,
-} from "../../src/lib/castingTraditions/builderHelpers";
+} from "../../src/spheres/castingTraditions/builderHelpers";
 
 describe("builderHelpers", () => {
   const mockStore: BuilderStore = {

@@ -20,8 +20,8 @@ import {
   publisherSlug,
   publisherTier,
   storeHost,
-} from "@/lib/bookCuration";
-import type { BookMeta } from "@/lib/types";
+} from "@/spheres/lib/bookCuration";
+import type { BookMeta } from "@/spheres/types";
 
 const book = (over: Partial<BookMeta>): BookMeta => ({
   slug: "b",

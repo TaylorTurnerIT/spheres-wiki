@@ -1,12 +1,12 @@
 ---
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
-import EntryDetailPage from '@/components/EntryDetailPage.astro';
-import { renderEntryDetailBody } from '@/lib/renderBody';
-import { classFeatureDetailPath } from '@/lib/classAttachments';
-import { buildOrderedTagIds } from '@/lib/tags';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/lib/systems';
-import type { ClassFeatureEntry, ClassTraitEntry, ClassEntry } from '@/lib/types';
+import EntryDetailPage from '@/spheres/components/SpheresEntryDetailPage.astro';
+import { renderEntryDetailBody } from '@/spheres/lib/renderBody';
+import { classFeatureDetailPath } from '@/pf1e/lib/classAttachments';
+import { buildOrderedTagIds } from '@/spheres/lib/tags';
+import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/core/lib/systems';
+import type { ClassFeatureEntry, ClassTraitEntry, ClassEntry } from '@/spheres/types';
 import {
   type EntryDetailRouteProps,
   resolveEntryStore,
@@ -17,7 +17,7 @@ import {
   editionCacheKey,
   getEditionInfo,
   supersededByPolishedChecker,
-} from '@/lib/editionCounterparts';
+} from '@/spheres/lib/editionCounterparts';
 
 interface Props extends EntryDetailRouteProps {
   trait: ClassTraitEntry;

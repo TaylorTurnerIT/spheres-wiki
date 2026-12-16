@@ -2,13 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { findArchetypeConflict } from "../../src/pf1e/lib/archetypeSwap";
 import {
   archetypeDetailPath,
   type ClassAttachmentSources,
   classTraitDetailPath,
   resolveClassAttachments,
-} from "../../src/lib/classAttachments";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
+} from "../../src/pf1e/lib/classAttachments";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   ArchetypeEntry,
@@ -18,9 +20,7 @@ import type {
   ClassFeatureEntry,
   ClassTraitEntry,
   PowerEdition,
-} from "../../src/lib/types";
-import { findArchetypeConflict } from "../../src/pf1e/lib/archetypeSwap";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+} from "../../src/spheres/types";
 
 function requireDefined<T>(value: T | undefined, label: string): T {
   if (value === undefined) {

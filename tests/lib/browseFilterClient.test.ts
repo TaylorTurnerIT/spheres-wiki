@@ -14,6 +14,7 @@ import {
   type BrowseRow,
   browseTailResponse,
 } from "../../src/core/lib/browseRow";
+import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
 
 vi.mock("../../src/core/lib/tomSelectInit", () => ({
   createTomSelect: () => ({ destroy: vi.fn(), setValue: vi.fn() }),
@@ -26,7 +27,8 @@ const flush = async () => {
 let idleCallback: IdleRequestCallback = () => {};
 
 beforeAll(async () => {
-  await import("../../src/lib/browseFilterClient");
+  initSpheresClientEntryPolicy();
+  await import("../../src/core/lib/browseFilterClient");
 });
 
 beforeEach(() => {

@@ -1,13 +1,13 @@
 ---
-import WikiPage from '@/layouts/WikiPage.astro';
-import StoreBar from '@/components/StoreBar.astro';
-import RefCard from '@/components/RefCard.astro';
-import HomeIndexBox from '@/components/HomeIndexBox.astro';
-import HomeTopicDirectory from '@/components/HomeTopicDirectory.astro';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import StoreBar from '@/core/components/StoreBar.astro';
+import RefCard from '@/spheres/components/RefCard.astro';
+import HomeIndexBox from '@/spheres/components/HomeIndexBox.astro';
+import HomeTopicDirectory from '@/spheres/components/HomeTopicDirectory.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
 import { isPrestigeClass } from '@/pf1e/lib/classProgression';
 import { resolveEntryStore } from '@/spheres/entryStore';
-import type { ArticleEntry, ClassEntry, SphereEntry } from '@/lib/types';
+import type { ArticleEntry, ClassEntry, SphereEntry } from '@/spheres/types';
 import { SYSTEMS } from '@/config/site';
 import { CHANGELOG_ENTRIES } from '@/data/changelog';
 import {
@@ -15,16 +15,16 @@ import {
   formatChangelogDate,
   HOME_INDEX_BOX,
   HOME_WIKI_BOX,
-} from '@/lib/homeDirectory';
+} from '@/spheres/lib/homeDirectory';
 import '@/styles/home-directory.css';
-import HomeHeroArt from '@/components/HomeHeroArt.astro';
+import HomeHeroArt from '@/spheres/components/HomeHeroArt.astro';
 import heroLandscapeMask from '@/assets/hero/hero-landscape-shaded-sculpted.webp';
 import heroLandscapeMask2x from '@/assets/hero/hero-landscape-shaded-sculpted-2x.webp';
 import {
   CORE_BOOK_SLUGS,
   coreBooksOf,
   latestReleases,
-} from '@/lib/bookCuration';
+} from '@/spheres/lib/bookCuration';
 
 const store = await resolveEntryStore();
 const sphereMap = store.of<SphereEntry>('sphere');
@@ -135,7 +135,7 @@ const wikiSubtitle = latestChange
 </WikiPage>
 
 <script>
-  import { attachQuickSearch, attachHomeTypeToSearch } from '@/lib/quickSearch';
+  import { attachQuickSearch, attachHomeTypeToSearch } from '@/core/lib/quickSearch';
 
   let cleanupHeroSearch = () => {};
 

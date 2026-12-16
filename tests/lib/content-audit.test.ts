@@ -16,8 +16,8 @@ vi.mock("astro/loaders", () => ({
 
 // Now import entrySchema safely
 import { entrySchema } from "../../src/content.config";
-import { inferFromPath } from "../../src/lib/inferFromPath";
-import { classifyArticleTopic } from "../../src/lib/pagesIndex";
+import { inferFromPath } from "../../src/spheres/lib/inferFromPath";
+import { classifyArticleTopic } from "../../src/spheres/lib/pagesIndex";
 
 interface AuditedMarkdownFile {
   filePath: string;
@@ -246,7 +246,7 @@ function collectSphereIconViolations(
 const contentDir = path.resolve(__dirname, "../../src/content");
 const spritePath = path.resolve(
   __dirname,
-  "../../src/components/SVGSprite.astro",
+  "../../src/spheres/components/SpheresSvgSprite.astro",
 );
 const iconDirectory = path.resolve(__dirname, "../../src/assets/spheres-icons");
 const symbolIds = loadSymbolIds(spritePath, iconDirectory);

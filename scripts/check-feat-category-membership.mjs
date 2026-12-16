@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
+import { STAGED_SYSTEMS } from "../src/spheres/lib/inferFromPath.ts";
 import {
   loadBookMetaMap,
   loadFeatCategoryTagMeta,

@@ -5,11 +5,10 @@ import {
 } from "../../src/core/lib/browseRow";
 import {
   buildTagDetailsFromMaps,
-  type TagDetailMaps,
   tagDetailColumns,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
-} from "../../src/lib/tagDetail";
+} from "../../src/spheres/lib/tagDetail";
 import type {
   BookMeta,
   ClassEntry,
@@ -19,9 +18,9 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/lib/types";
+} from "../../src/spheres/types";
 
-function makeFixtureMaps(): TagDetailMaps {
+function makeFixtureMaps() {
   const bookMetaMap = new Map<string, BookMeta>([
     [
       "__built-in__",
@@ -225,7 +224,10 @@ function makeFixtureMaps(): TagDetailMaps {
   };
 }
 
-function seedExtraTalents(maps: TagDetailMaps, count: number): void {
+function seedExtraTalents(
+  maps: ReturnType<typeof makeFixtureMaps>,
+  count: number,
+): void {
   for (let i = 0; i < count; i += 1) {
     const id = `talent-${String(i).padStart(3, "0")}`;
     maps.talentMap.set(`power:${id}`, {

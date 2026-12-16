@@ -1,7 +1,7 @@
 import { browseTailResponse } from "@/core/lib/browseRow";
-import { buildArchetypeBrowseRows } from "@/lib/archetypeBrowse";
-import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/lib/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
+import { buildArchetypeBrowseRows } from "@/spheres/lib/archetypeBrowse";
+import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/spheres/types";
 
 /** Tail rows for the archetypes catalog (see `browseTailResponse`). */
 export const GET = async () => {
