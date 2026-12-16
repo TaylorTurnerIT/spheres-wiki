@@ -1,52 +1,105 @@
 ---
 /**
- * Scrape-proof link component.
+ * Scrape-proof link component using intent-hydrated native `<a>` elements.
  *
- * reveal=false (default): link assembled on page load, span placeholder only in HTML.
- * reveal=true: renders a button; assembly fires only on click — link never in DOM
- *   until a user interaction. Defeats headless bots that execute JS but don't click.
+ * Raw email addresses and Discord invite codes never appear in static HTML or
+ * initial passive DOM dumps. On the first user-intent event (`pointerenter`,
+ * `pointerdown`, `focus`, `contextmenu`, or `click`), the real `href` is
+ * decoded synchronously so visitors open, middle-click, or right-click copy in
+ * a single interaction with zero focus loss.
  *
  * type "email"   — value is full address ("user@domain.com")
  * type "discord" — value is invite code only ("EfDKxcH")
  */
 
 import {
+  buildDeterministicScrapeProofId,
   encodeScrapeProofPayload,
+  formatNoScriptHint,
   serializeScrapeProofConfig,
 } from '@/lib/scrapeProof';
 
 interface Props {
   type: 'email' | 'discord';
   value: string;
-  label?: string;       // link text after reveal (discord); email uses assembled address
-  revealLabel?: string; // button text (reveal mode only)
+  label?: string;
+  fallbackHref?: string;
   class?: string;
-  reveal?: boolean;
+  showCopy?: boolean;
 }
 
-const { type, value, label, revealLabel, class: cls, reveal = false } = Astro.props;
+const {
+  type,
+  value,
+  label,
+  fallbackHref = '#',
+  class: cls,
+  showCopy = false,
+} = Astro.props;
 
-const uid = `sp-${Math.random().toString(36).slice(2, 9)}`;
+const uid = buildDeterministicScrapeProofId(type, value);
+const copyButtonId = showCopy ? `${uid}-copy` : undefined;
+const statusId = showCopy ? `${uid}-status` : undefined;
 const payload = encodeScrapeProofPayload(uid, value);
 const serializedConfig = serializeScrapeProofConfig({
   id: uid,
   type,
   payload,
-  ...(label ? { label } : {}),
-  ...(cls ? { className: cls } : {}),
-  reveal,
+  ...(copyButtonId ? { copyButtonId } : {}),
+  ...(statusId ? { statusId } : {}),
 });
 
-const defaultRevealLabel = type === 'email' ? 'Show email address' : `Show invite link`;
+const defaultLabel = type === 'email' ? 'Email site admin →' : 'Join Discord →';
+const noScriptHint = formatNoScriptHint(type, value);
 ---
 
-{reveal
-  ? <button id={uid} type="button" class={`btn sp-reveal-btn${cls ? ' ' + cls : ''}`}>{revealLabel ?? defaultRevealLabel}</button>
-  : <span id={uid}></span>
-}
+<div class="sp-action-row">
+  <a id={uid} href={fallbackHref} class={cls} data-scrape-proof-link>
+    {label ?? defaultLabel}
+  </a>
+  {showCopy && (
+    <button id={copyButtonId} type="button" class="btn sp-copy-btn">
+      Copy email
+    </button>
+  )}
+  {showCopy && (
+    <span id={statusId} class="sp-copy-status" role="status" aria-live="polite"></span>
+  )}
+  <noscript>
+    <span class="sp-noscript">{noScriptHint}</span>
+  </noscript>
+</div>
 <script is:inline type="application/json" data-scrape-proof-for={uid} set:html={serializedConfig} />
 <script>
   import { initScrapeProofLinks } from "@/lib/scrapeProofClient";
 
   initScrapeProofLinks();
 </script>
+
+<style>
+  .sp-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sp-action-row :global(.sp-email-hydrated) {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .sp-copy-status {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+  }
+
+  .sp-noscript {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+</style>

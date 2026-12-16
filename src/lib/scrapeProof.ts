@@ -2,9 +2,8 @@ export interface ScrapeProofConfig {
   id: string;
   type: "email" | "discord";
   payload: string;
-  label?: string;
-  className?: string;
-  reveal: boolean;
+  copyButtonId?: string;
+  statusId?: string;
 }
 
 function xorKey(uid: string): number {
@@ -13,6 +12,20 @@ function xorKey(uid: string): number {
     key = (key ^ uid.charCodeAt(i)) & 0xff;
   }
   return key;
+}
+
+/** Deterministic element id derived from props so static builds stay stable across runs. */
+export function buildDeterministicScrapeProofId(
+  type: "email" | "discord",
+  value: string,
+): string {
+  let hash = 0x811c9dc5;
+  const input = `${type}:${value}`;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return `sp-${type}-${hash.toString(36)}`;
 }
 
 /** XOR-obfuscate a contact value using the element id as key and base64-encode it. */
@@ -34,6 +47,17 @@ export function decodeScrapeProofPayload(uid: string, payload: string): string {
     out += String.fromCharCode(decoded.charCodeAt(i) ^ key);
   }
   return out;
+}
+
+/** Human-readable JavaScript-off hint that never emits a raw `@` email address or invite code. */
+export function formatNoScriptHint(
+  type: "email" | "discord",
+  value: string,
+): string {
+  if (type === "email") {
+    return value.replaceAll("@", " [at] ").replaceAll(".", " [dot] ");
+  }
+  return "Enable JavaScript to open this invite link.";
 }
 
 /**
