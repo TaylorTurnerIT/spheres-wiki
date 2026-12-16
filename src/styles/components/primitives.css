@@ -1,0 +1,226 @@
+@layer components {
+  /* ── Sphere icon ────────────────────────────────────────── */
+  .si {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    opacity: 1;
+    overflow: visible;
+    filter: drop-shadow(0px 1.5px 2px rgba(0, 0, 0, 0.35));
+  }
+
+  /* ── Utility: section heading with rule ─────────────────── */
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--clr-border);
+  }
+  .section-heading-text {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    white-space: nowrap;
+  }
+  .section-heading-rule {
+    display: none;
+  }
+  /* Larger page-section eyebrow (SectionHeading size="md") */
+  .section-heading-md {
+    border-bottom-width: 2px;
+  }
+  .section-heading-md .section-heading-text {
+    color: var(--clr-text);
+    font-size: var(--fs-base);
+  }
+  .section-heading-toggle::after {
+    display: none;
+  }
+
+  /* ── Hierarchical section group (page) ─────────────────── */
+  .section-group {
+    margin-top: var(--sp-7);
+  }
+  .section-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-group-label {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    color: var(--clr-text);
+  }
+  .section-group-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--clr-border);
+  }
+  .section-block {
+    margin-top: 18px;
+  }
+  .section-heading-wrap {
+    margin: 0;
+    line-height: inherit;
+  }
+  .section-empty {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+    margin: 8px 0;
+  }
+  button.feats-tail-status {
+    display: block;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    text-align: left;
+    cursor: default;
+  }
+  button.feats-tail-status[hidden] {
+    display: none;
+  }
+  button.feats-tail-status[data-state="error"] {
+    cursor: pointer;
+    color: var(--clr-active);
+    text-decoration: underline;
+    font-style: normal;
+  }
+  .section-heading-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid var(--clr-border);
+    cursor: pointer;
+    padding: 6px 4px 6px 2px;
+    text-align: left;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .section-heading-toggle:hover {
+    border-bottom-color: color-mix(
+      in srgb,
+      var(--clr-active) 55%,
+      var(--clr-border)
+    );
+  }
+  .section-heading-toggle:hover .section-heading-text {
+    color: var(--clr-active);
+  }
+  .section-heading-toggle:hover .section-heading-rule {
+    background: var(--clr-active);
+  }
+  .section-heading-chevron {
+    display: inline-block;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+  }
+  .section-heading-toggle:hover .section-heading-chevron {
+    color: var(--clr-active);
+  }
+  .section-heading-toggle.is-collapsed .section-heading-chevron {
+    transform: rotate(-90deg);
+  }
+  .section-entries {
+    transition: max-height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ── Utility: system-tinted pill (label + count/status) ── */
+  /* One home for the tiny uppercase system pill (tag-sys-pip, arc-sys-badge,
+   and friends). Color comes from --clr-ns via the system cssKey class. */
+  .sys-pill {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--clr-ns) 12%, transparent);
+    color: var(--clr-ns);
+  }
+
+  /* ── Utility: eyebrow micro-label ───────────────────────── */
+  /* One home for the tiny uppercase display-font label (filter labels,
+   group headers, toc titles). Pages previously re-styled this recipe
+   per site. */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    white-space: nowrap;
+  }
+
+  /* ── Page actions bar (expand/collapse all, etc.) ───────── */
+  .page-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+
+  /* ── Button utilities: shared small-button family ───────── */
+  /* One home for the ghost/solid small buttons that pages previously
+   re-styled per site (.toggle-all-btn, .browse-reset, .reset-btn,
+   .builder-save/copy/reset/catalog-btn, .sp-reveal-btn). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    color: var(--clr-muted);
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      opacity 0.15s;
+  }
+  .btn:hover {
+    background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
+    color: var(--clr-brand);
+    border-color: var(--clr-brand);
+  }
+  .btn--solid {
+    background: var(--clr-active);
+    border-color: var(--clr-active);
+    color: var(--clr-bg);
+  }
+  .btn--solid:hover {
+    background: var(--clr-active);
+    border-color: var(--clr-active);
+    color: var(--clr-bg);
+    opacity: 0.85;
+  }
+}

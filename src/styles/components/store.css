@@ -1,0 +1,249 @@
+@layer components {
+  /* ── Store page ─────────────────────────────────────────── */
+  .store-carousel {
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    gap: var(--sp-3);
+    padding: 12px 0 16px 0;
+    margin-top: -12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+  }
+  .carousel-wrapper {
+    position: relative;
+    margin: 0px 0 0px;
+  }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: var(--z-raised);
+    box-shadow: var(--shadow-floating);
+    transition: all 0.2s ease;
+  }
+  .carousel-btn:hover {
+    background: var(--clr-brand);
+    color: var(--clr-bg);
+    border-color: var(--clr-brand);
+  }
+  .carousel-btn.is-hidden {
+    display: none;
+  }
+  .carousel-btn.prev {
+    left: -16px;
+  }
+  .carousel-btn.next {
+    right: -16px;
+  }
+  .carousel-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  @media (max-width: 768px) {
+    .carousel-btn {
+      display: none;
+    }
+  }
+
+  .store-carousel::-webkit-scrollbar {
+    height: 6px;
+  }
+  .store-carousel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .store-carousel::-webkit-scrollbar-thumb {
+    background-color: var(--clr-border);
+    border-radius: 10px;
+  }
+
+  .store-card {
+    flex: none;
+    max-width: 180px;
+    width: 180px;
+    scroll-snap-align: start;
+    background: var(--clr-bg);
+    border: 0.5px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.25s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  /* The showcase grid sets the card width. */
+  .home-store .store-card {
+    width: auto;
+    max-width: none;
+    container: showcase-card / inline-size;
+  }
+  /* Cards under about 140px wide: give titles a third line, and keep only the
+   title on a fallback cover (the publisher is printed below it anyway). */
+  @container showcase-card (max-width: 124px) {
+    .home-store .store-title {
+      -webkit-line-clamp: 3;
+      height: 3.6em;
+    }
+    .home-store .store-card-cover-placeholder {
+      padding: var(--sp-2);
+    }
+    .home-store .store-cover-rule,
+    .home-store .store-cover-publisher {
+      display: none;
+    }
+  }
+  .store-card.is-link {
+    cursor: pointer;
+  }
+  .store-card.is-link:hover {
+    text-decoration: none;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lifted);
+    border-color: var(--clr-brand);
+  }
+  .store-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lifted);
+  }
+  .store-card-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 17 / 22;
+    object-fit: cover;
+    border-radius: calc(var(--radius) - 2px);
+    border: 0.5px solid var(--clr-border);
+  }
+  .store-card-cover-placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 17 / 22;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    padding: var(--sp-3);
+    overflow: hidden;
+    text-align: center;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: calc(var(--radius) - 2px);
+    outline: 1px solid var(--clr-border);
+    outline-offset: -6px;
+  }
+  .store-cover-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--clr-text);
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .store-cover-rule {
+    width: 40%;
+    border-top: 1px solid var(--clr-border);
+  }
+  .store-cover-publisher {
+    font-size: var(--fs-3xs);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--clr-muted);
+  }
+  .source-callout-wrapper .store-card {
+    flex: none;
+    max-width: 180px;
+    width: 180px;
+  }
+  .store-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--clr-brand);
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 2.4em;
+  }
+  .store-publisher {
+    font-size: var(--fs-3xs);
+    color: var(--clr-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .store-buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 0.5px solid var(--clr-border);
+  }
+  .store-price {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    color: var(--clr-text);
+  }
+  .shop-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    font-family: var(--font-body);
+    font-size: var(--fs-3xs);
+    font-weight: 600;
+    border-radius: 12px;
+    background: var(--clr-cta);
+    color: var(--clr-bg);
+    border: 0.5px solid var(--clr-cta);
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .shop-btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+  .store-card.is-link:hover .shop-btn {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-floating);
+  }
+
+  @media (max-width: 768px) {
+    .entry-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* BookCard fills sidebar width */
+  .article-sidebar .store-card {
+    width: 100%;
+    max-width: none;
+  }
+}

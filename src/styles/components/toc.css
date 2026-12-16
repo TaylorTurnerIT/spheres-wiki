@@ -1,0 +1,145 @@
+@layer components {
+  /* ── TableOfContents ────────────────────────────────────── */
+  .toc {
+    width: 100%;
+    background: var(--clr-surface);
+    border: 0.5px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: var(--fs-sm);
+  }
+  .toc-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--clr-muted);
+    margin-bottom: 8px;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    padding-inline-start: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .toc-list li {
+    padding-left: 0;
+    padding-inline-start: 0;
+    margin-left: 0;
+    margin-inline-start: 0;
+  }
+  .toc-cat-link {
+    color: var(--clr-text);
+    text-decoration: none;
+    line-height: 1.35;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .toc-cat-level {
+    font-size: var(--fs-xs);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+    font-weight: normal;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .toc-cat-link:hover {
+    color: var(--clr-active);
+  }
+  .toc-category.is-active > .toc-cat-link {
+    color: var(--clr-active);
+    font-weight: 600;
+  }
+  .toc-sub-list {
+    list-style: none;
+    padding: 0 0 0 10px;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* .entry-description ul (0,1,1) beats .toc-list (0,1,0) — override with .toc context */
+  .toc .toc-list {
+    padding: 0;
+    padding-inline-start: 0;
+  }
+  /* Article TOC: only the section tocEngine marks active (or the one holding
+   keyboard focus) is expanded. visibility keeps collapsed links untabbable. */
+  .article-toc .toc-sub-list {
+    visibility: hidden;
+    transition: none;
+  }
+  .article-toc .toc-category:is(.is-active, :focus-within) > .toc-sub-list {
+    max-height: none;
+    visibility: visible;
+  }
+  .toc-sub-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 3px;
+  }
+  .toc-sub-list a {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    text-decoration: none;
+    line-height: 1.35;
+    display: block;
+    padding: 1px 0 1px calc((var(--toc-depth, 1) - 1) * 10px);
+  }
+  .toc-sub-list a:hover {
+    color: var(--clr-active);
+  }
+  .toc-sub-list a.is-current {
+    color: var(--clr-active);
+    font-weight: 600;
+  }
+
+  /* ── TOC hierarchy: group labels ───────────────────────── */
+  .toc-group {
+    margin-top: 8px;
+  }
+  .toc-group-label {
+    display: block;
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--clr-muted);
+    margin-bottom: 4px;
+  }
+  .toc-group-categories {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  /* ── SourceBookCallout ──────────────────────────────────── */
+  .source-callout-label {
+    font-size: var(--fs-3xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--clr-muted);
+    font-family: var(--font-display);
+  }
+
+  /* ── ErrataNotice ───────────────────────────────────────── */
+  .errata-notice {
+    background: color-mix(in srgb, var(--clr-might) 8%, transparent);
+    border-left: 3px solid var(--clr-might);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: var(--fs-xs);
+    color: var(--clr-might);
+    margin-bottom: 8px;
+  }
+}

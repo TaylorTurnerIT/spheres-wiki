@@ -1,0 +1,140 @@
+@layer base {
+  /* ── View Transition compositing ───────────────────────── */
+  /*
+ * Chrome's default root transition uses an animated `plus-lighter` blend mode.
+ * That brightens the overlap when routes use different system surfaces, which
+ * reads as a brief flash even though both documents are styled. Replace the
+ * root animation with an ordinary alpha crossfade instead.
+ */
+  @keyframes spheres-view-transition-fade-out {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes spheres-view-transition-fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  ::view-transition-old(root) {
+    animation-name: spheres-view-transition-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation-name: spheres-view-transition-fade-in;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    mix-blend-mode: normal;
+  }
+
+  /* ── Skip navigation ────────────────────────────────────── */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--sp-4);
+    z-index: var(--z-skip);
+    background: var(--clr-surface);
+    color: var(--clr-brand);
+    border: 2px solid var(--clr-brand);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.1s;
+  }
+  .skip-link:focus {
+    top: var(--sp-4);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ── Anchor scroll clearance for sticky site header (#107) ─ */
+  #overview,
+  #theme-builder,
+  #sphere-catalog,
+  #sphere-filter-search,
+  .section-heading-text[id],
+  .entry-card-block[id],
+  .entry-card-heading[id],
+  .class-feature[id],
+  .archetype-modification-block[id],
+  .class-table-heading[id],
+  h2[id^="associated-"],
+  .entry-description :is(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: calc(
+      var(--header-h) +
+      20px +
+      var(--sticky-outline-h, 0px)
+    );
+  }
+
+  /* ── Focus styles ───────────────────────────────────────── */
+  :focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 2px;
+  }
+
+  /* Keep opaque content imagery legible on dark surfaces without boxing transparent artwork. */
+  :root[data-polarity="dark"] img:not([data-sphere-image], .pub-logo) {
+    background: var(--clr-surface);
+  }
+
+  /* ── Base typography ────────────────────────────────────── */
+  html,
+  ::view-transition {
+    background-color: var(--clr-bg);
+  }
+  body {
+    background: var(--clr-bg);
+    font-family: var(--font-body);
+    color: var(--clr-text);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* ── Heading reset ─────────────────────────────────────────── */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+}

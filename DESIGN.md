@@ -290,16 +290,28 @@ Base: background `--clr-bg`, border `0.5px solid --clr-border`, radius `--radius
 Shell: `.site-header` (3.5rem / 56px tall) → `.layout` (flex: sidebar + main) → `.content-area` (raised `--clr-surface` panel, tab-joined corner radius `0 4px 4px 4px`). Inner pages add a sticky right rail (TOC) collapsing at 1024px.
 
 ### Border Radius
-| Token / value | Usage |
-|---------------|-------|
-| `--radius` (4px) | Default — cards, panels, inputs, buttons |
-| 2px | Search badges (`calc(--radius - 2px)` for nested covers) |
-| 3px | Tags, small CTAs |
-| 6px | Entry cards, class-list panels |
-| 12px | Store-card pill buttons |
-| 50% | Circular icon buttons, logo orbs |
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--radius-sm` | 3px | Tags, small CTAs, inline code |
+| `--radius-md` / `--radius` | 4px | Default — cards, panels, inputs, buttons |
+| `--radius-lg` | 6px | Entry cards, class-list panels |
+| `--radius-xl` | 10px | Tooltips, modals |
+| `--radius-pill` | 999px | Pill buttons and counters |
 
-Only `--radius` is a token; the others are literal. Treat 4px as default; reach for larger only matching the patterns above.
+Treat `--radius` (`var(--radius-md)`, 4px) as default; reach for the other scale tokens when matching the patterns above.
+
+### Z-Index Scale
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--z-base` | 0 | Default stacking plane |
+| `--z-raised` | 10 | Hover-elevated cards, closed dropdown controls |
+| `--z-sticky` | 20 | Sticky mobile outline, jump rails (`calc(var(--z-sticky) + 5)`) |
+| `--z-dropdown` | 40 | Open dropdown controls |
+| `--z-header` | 50 | Sticky site header, inline tooltips |
+| `--z-modal` | 100 | Open mobile sidebar, modal overlays |
+| `--z-floating` | 200 | Floating scroll-to-top button |
+| `--z-skip` | 9999 | Skip navigation link |
+| `--z-tooltip` | 10000 | Fallback `#global-tag-tooltip` when Popover API is unavailable |
 
 ---
 

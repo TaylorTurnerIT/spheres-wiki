@@ -109,8 +109,10 @@ Gates are ordered so the **equivalence harness lands BEFORE any CSS refactoring*
 
 ---
 
-### Gate C2 — Native `@layer` Split, Z-Index/Radius Scales & TomSelect Replacement (Proven by Equivalence)
-**Objective:** Split `src/styles/global.css` into explicit cascade layers, add `--z-*` and `--radius-*` scales, and replace `tom-select.css` with one clean shared stylesheet — **all proven visually equivalent via Gate C1's harness**.
+### Gate C2 — Native `@layer` Split, Z-Index/Radius Scales & TomSelect Replacement (Proven by Equivalence — Complete on `feat/gate-c2-layers-and-tomselect`)
+**Objective:** Split `src/styles/global.css` into explicit cascade layers, add `--z-*` and `--radius-*` scales, and replace `tom-select.css` with one clean shared stylesheet — **all proven visually equivalent via Gate C1's harness (`50/50` cells, `0` computed-style diffs, `0` pixel diffs)**.
+
+> **Implementation note:** Because Astro can emit or inline component `@layer components` styles before `Base.astro`'s main stylesheet chunk (and LightningCSS folds away standalone `@layer` order statements when all layers appear sequentially inside one bundle), `Base.astro`'s first `<style is:inline>` declares `@layer reset, tokens, base, prose, layout, components, utilities, overrides;` synchronously before any `<link rel="stylesheet">` or inlined component `<style>`. Visual fixes discovered during Gate C2 (`.errata-notice` `--clr-might`, `ArchetypeSwapper` dark-mode `.ts-control` text color, `.bcl-anchor` muted tint, `.builder-summary-row` spacing) were intentionally deferred for explicit user approval to keep Gate C2 `0`-diff.
 
 1. **Deterministic `@layer` order & modular split:**
    - Create `src/styles/layers.css` containing **only**:

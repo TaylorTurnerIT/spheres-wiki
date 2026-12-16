@@ -216,6 +216,7 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
 </WikiPage>
 
 <style is:global>
+  @layer components {
   .sp-result {
     --clr-active: var(--clr-ns, var(--clr-brand));
   }
@@ -282,105 +283,6 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
   #sp-sphere-group .ts-wrapper,
   #sp-sphere-group select {
     width: 155px;
-  }
-  .sp-filter-group .ts-control {
-    border-radius: var(--radius) !important;
-    border-color: var(--clr-border) !important;
-    background: var(--clr-bg) !important;
-    font-family: var(--font-body) !important;
-    font-size: var(--fs-xs) !important;
-    padding: 4px 28px 4px 8px !important;
-    min-height: unset !important;
-    box-shadow: none !important;
-    cursor: pointer;
-    color: var(--clr-text);
-  }
-  .sp-filter-group .ts-control.focus {
-    border-color: var(--clr-brand) !important;
-    box-shadow: 0 0 0 1px var(--clr-brand) !important;
-    outline: none !important;
-  }
-  .sp-filter-group .ts-control input {
-    font-family: var(--font-body) !important;
-    font-size: var(--fs-xs) !important;
-    color: var(--clr-text) !important;
-    min-width: 0 !important;
-  }
-  .sp-filter-group .ts-control input::placeholder {
-    color: var(--clr-muted) !important;
-  }
-  .sp-filter-group .ts-wrapper.has-items .ts-control input::placeholder {
-    color: transparent !important;
-  }
-  /* Selected value text */
-  .sp-filter-group .ts-control .item {
-    color: var(--clr-text) !important;
-    font-size: var(--fs-xs) !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: none !important;
-    border: none !important;
-  }
-  /* Dropdown arrow */
-  .sp-filter-group .ts-wrapper::after {
-    content: '▾';
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 10px;
-    color: var(--clr-muted);
-    pointer-events: none;
-  }
-  /* Clear button */
-  .sp-filter-group .ts-control .clear-button {
-    position: absolute;
-    right: 6px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 12px;
-    color: var(--clr-muted) !important;
-    opacity: 0.7;
-    background: none !important;
-    border: none !important;
-    padding: 0 !important;
-    cursor: pointer;
-  }
-  .sp-filter-group .ts-control .clear-button:hover {
-    color: var(--clr-text) !important;
-    opacity: 1;
-  }
-  .sp-filter-group .ts-wrapper.has-items::after {
-    display: none;
-  }
-  /* Dropdown */
-  .sp-filter-group .ts-dropdown {
-    border-radius: var(--radius) !important;
-    border-color: var(--clr-border) !important;
-    background: var(--clr-surface) !important;
-    box-shadow: var(--shadow-floating) !important;
-    font-family: var(--font-body) !important;
-    font-size: var(--fs-xs) !important;
-    color: var(--clr-text) !important;
-    margin-top: 2px !important;
-  }
-  .sp-filter-group .ts-dropdown .ts-dropdown-content {
-    padding: 4px 0 !important;
-    max-height: 240px;
-  }
-  .sp-filter-group .ts-dropdown .option {
-    padding: 6px 10px !important;
-    color: var(--clr-text) !important;
-  }
-  .sp-filter-group .ts-dropdown .option:hover,
-  .sp-filter-group .ts-dropdown .option.active {
-    background: color-mix(in srgb, var(--clr-brand) 10%, transparent) !important;
-    color: var(--clr-text) !important;
-  }
-  .sp-filter-group .ts-dropdown .option.selected {
-    background: color-mix(in srgb, var(--clr-brand) 16%, transparent) !important;
-    color: var(--clr-brand) !important;
-    font-weight: 600;
   }
 
   /* Status */
@@ -486,6 +388,7 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
       width: 100%;
       min-width: 0;
     }
+  }
   }
 </style>
 

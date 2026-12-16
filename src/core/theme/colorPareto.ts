@@ -222,8 +222,9 @@ interface SweepResult {
   extras: ExtraCandidateStatus[];
 }
 
-const ROOT_BLOCK_REGEX = /^:root \{([^}]*)\}/m;
-const DATA_THEME_BLOCK_REGEX = /^:root\[data-theme="([^"]+)"\] \{([^}]*)\}/gm;
+const ROOT_BLOCK_REGEX = /^[ \t]*:root \{([^}]*)\}/m;
+const DATA_THEME_BLOCK_REGEX =
+  /^[ \t]*:root\[data-theme="([^"]+)"\] \{([^}]*)\}/gm;
 
 const DEFAULT_SWEEP_BOUNDS: SweepBounds = {
   hueMin: 0,
@@ -271,18 +272,43 @@ function mergeThemeBlock(
   themePolarity[id] = detectBlockPolarity(body, themePolarity[id] ?? "light");
 }
 
+function stripAtMediaPrint(css: string): string {
+  let out = "";
+  let i = 0;
+  while (i < css.length) {
+    const idx = css.indexOf("@media print", i);
+    if (idx === -1) {
+      out += css.slice(i);
+      break;
+    }
+    out += css.slice(i, idx);
+    const openBrace = css.indexOf("{", idx);
+    if (openBrace === -1) break;
+    let depth = 1;
+    let j = openBrace + 1;
+    while (j < css.length && depth > 0) {
+      if (css[j] === "{") depth++;
+      else if (css[j] === "}") depth--;
+      j++;
+    }
+    i = j;
+  }
+  return out;
+}
+
 function parseRootThemeBlocks(css: string): {
   themes: Record<string, CssTokenRecord>;
   themePolarity: Record<string, "light" | "dark">;
   isDark: Record<string, boolean>;
 } {
-  const rootBody = css.match(ROOT_BLOCK_REGEX)?.[1] ?? "";
+  const screenCss = stripAtMediaPrint(css);
+  const rootBody = screenCss.match(ROOT_BLOCK_REGEX)?.[1] ?? "";
   const lightTokens = extractHexTokensFromBlock(rootBody);
   const themes: Record<string, CssTokenRecord> = { light: lightTokens };
   const themePolarity: Record<string, "light" | "dark"> = {
     light: detectBlockPolarity(rootBody, "light"),
   };
-  for (const [, id, body] of css.matchAll(DATA_THEME_BLOCK_REGEX)) {
+  for (const [, id, body] of screenCss.matchAll(DATA_THEME_BLOCK_REGEX)) {
     mergeThemeBlock(themes, themePolarity, lightTokens, id, body);
   }
   const isDark = Object.fromEntries(
@@ -303,7 +329,8 @@ function parseTierMixes(flatCss: string): TierMixSpec[] {
 
 /**
  * Parse all top-level theme palettes, their light/dark polarity, and tag-tier
- * color-mix definitions directly from global.css.
+ * color-mix definitions directly from the layered site CSS (`tokens.css` +
+ * `components.css`, or legacy single-file CSS).
  */
 export function parseThemePalettes(cssText: string): ParsedThemePalettes {
   const css = cssText.replace(/\/\*[\s\S]*?\*\//g, "");

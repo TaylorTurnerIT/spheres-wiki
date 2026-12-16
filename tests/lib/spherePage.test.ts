@@ -29,6 +29,7 @@ import type {
   TagEntry,
   TalentEntry,
 } from "../../src/spheres/types";
+import { readLayeredCss } from "./readLayeredCss";
 
 const books = new Map<string, BookMeta>([
   [
@@ -1576,10 +1577,7 @@ describe("spherePageClient interactions", () => {
       ),
       "utf8",
     );
-    const globalCssSrc = readFileSync(
-      path.resolve(process.cwd(), "src/styles/global.css"),
-      "utf8",
-    );
+    const globalCssSrc = readLayeredCss();
     expect(spherePageSrc).not.toContain("mastheadLinks");
     expect(spherePageSrc).not.toContain("sphere-masthead-meta");
     expect(spherePageSrc).not.toContain("sphere-meta-link");
@@ -1601,11 +1599,8 @@ describe("spherePageClient interactions", () => {
     expect(globalCssSrc).not.toContain(".rail-filter-jump");
   });
 
-  it("does not impose ch-based max-width prose line-length caps in global.css", () => {
-    const globalCssSrc = readFileSync(
-      path.resolve(process.cwd(), "src/styles/global.css"),
-      "utf8",
-    );
+  it("does not impose ch-based max-width prose line-length caps in layered styles", () => {
+    const globalCssSrc = readLayeredCss();
     expect(globalCssSrc).not.toMatch(/max-width:\s*\d+ch\b/);
   });
 

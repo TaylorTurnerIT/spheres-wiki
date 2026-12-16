@@ -7,7 +7,7 @@ import ScrollToTop from "@/core/components/ScrollToTop.astro";
 import { buildContentSecurityPolicy, serializeInlineJson } from "@/core/lib/csp";
 import { url } from "@/core/lib/url";
 import "@/styles/fonts.css";
-import "@/styles/global.css";
+import "@/styles/index.css";
 
 import cinzel700 from "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?url";
 import crimson400 from "@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2?url";
@@ -269,6 +269,7 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
     <title>{title}</title>
     <ClientRouter />
     <style is:inline>
+      @layer reset, tokens, base, prose, layout, components, utilities, overrides;
       .scroll-restoring { opacity: 0; }
       :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body {
         display: none;

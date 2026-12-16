@@ -229,6 +229,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 </div>
 
 <style is:global>
+  @layer components {
   .browse-table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -664,5 +665,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     body:has(.browse-jump) #scroll-to-top {
       right: 36px;
     }
+  }
   }
 </style>

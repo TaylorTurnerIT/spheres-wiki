@@ -261,6 +261,8 @@ async function stabilizeForCapture(page, keepFocus) {
     if (!preserveFocus && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
+    window.scrollTo(0, 0);
+    await new Promise((r) => setTimeout(r, 50));
     await new Promise((r) =>
       requestAnimationFrame(() => requestAnimationFrame(r)),
     );
