@@ -1,7 +1,5 @@
 import { SYSTEMS, type SystemConfig } from "@/config/site";
 
-export type { SystemConfig };
-
 /** Returns getStaticPaths-compatible params for every registered system. */
 export function getSystemPaths(): Array<{ params: { system: string } }> {
   return Object.keys(SYSTEMS).map((id) => ({ params: { system: id } }));
@@ -10,6 +8,11 @@ export function getSystemPaths(): Array<{ params: { system: string } }> {
 /** Resolves a system id to its registry entry, or undefined if unknown. */
 export function resolveSystem(id: string): SystemConfig | undefined {
   return SYSTEMS[id];
+}
+
+/** Whether classes under `id` generate public routes (false for carrier-only systems like `pf1e`). */
+export function isRoutableClassSystem(id: string): boolean {
+  return SYSTEMS[id]?.routableClasses === true;
 }
 
 /**
@@ -57,7 +60,7 @@ export function buildSystemIdIndex<T extends { id: string; system: string }>(
 }
 
 /** A link whose `provenance` token hides it outside its reading edition. */
-export type EditionLink = { href: string; provenance?: string };
+type EditionLink = { href: string; provenance?: string };
 
 /**
  * The links for a page that exists in both Power editions. A page with an

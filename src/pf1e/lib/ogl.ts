@@ -1,12 +1,12 @@
-import type { BookMeta } from "@/lib/types";
+import type { CoreBookMeta as BookMeta } from "@/core/contracts/entryPlugin";
 
-export interface AutoOglNotice {
+interface AutoOglNotice {
   slug: string;
   title: string;
   notice: string;
 }
 
-export interface AutoOglGroup {
+interface AutoOglGroup {
   publisher: string;
   slug: string;
   notices: AutoOglNotice[];

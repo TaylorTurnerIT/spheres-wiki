@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
+import type { ClassFeatureEntry } from "../../src/lib/types";
 import {
   buildFeaturesByLevel,
   computeBAB,
-  computeCasterLevel,
-  computeMagicTalents,
   computeSave,
   formatBAB,
   isPrestigeClass,
   parseClassTable,
-} from "../../src/lib/classProgression";
-import type { ClassFeatureEntry } from "../../src/lib/types";
+} from "../../src/pf1e/lib/classProgression";
+import {
+  computeCasterLevel,
+  computeMagicTalents,
+} from "../../src/spheres/classProgressionProvider";
 
 describe("class progression", () => {
   it("calculates attack and save progressions", () => {

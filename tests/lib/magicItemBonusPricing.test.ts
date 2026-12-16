@@ -3,7 +3,7 @@ import {
   BONUS_PRICING_TRACKS,
   getBonusPricingTooltip,
   hasBonusEquivalentPrice,
-} from "../../src/lib/magicItemBonusPricing";
+} from "../../src/pf1e/lib/magicItemBonusPricing";
 
 describe("hasBonusEquivalentPrice", () => {
   it("matches simple and compound bonus-equivalent prices case-insensitively", () => {

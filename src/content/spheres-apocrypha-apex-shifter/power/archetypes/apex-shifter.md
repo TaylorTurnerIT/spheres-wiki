@@ -5,6 +5,12 @@ className: shifter
 edition: "original"
 spheres:
   - alteration
+associatedTraits:
+  - shifter-accommodating-form
+  - shifter-defensive-shift
+  - shifter-feinting-shift
+  - shifter-resistant-shift
+  - shifter-shifting-style
 tags: []
 ---
 

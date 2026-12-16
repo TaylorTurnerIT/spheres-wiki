@@ -3,6 +3,7 @@ id: "protean"
 name: "Protean"
 className: "shifter"
 spheres: ["alteration"]
+associatedFeats: ["extra-breadth-of-form"]
 tags: []
 ---
 

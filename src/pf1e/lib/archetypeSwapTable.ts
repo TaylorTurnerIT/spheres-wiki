@@ -9,13 +9,13 @@ import {
   SHORT_BASE_ALIASES,
   type SwapFeature,
   type SwapPlan,
-} from "@/lib/archetypeSwap";
+} from "@/pf1e/lib/archetypeSwap";
 import {
   computeBAB,
   computeSave,
   formatBAB,
   formatSave,
-} from "@/lib/classProgression";
+} from "@/pf1e/lib/classProgression";
 
 interface CellNames {
   archetype: (id: string) => string;

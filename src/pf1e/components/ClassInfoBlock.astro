@@ -4,10 +4,10 @@
  * (alignment, hit die, wealth, skills, ranks). The `class-val-*` spans are
  * ArchetypeSwapper's live-update hooks and must keep their ids.
  */
-import type { ClassEntry } from "@/lib/types";
+import type { Pf1eClassEntry } from "@/pf1e/types";
 
 interface Props {
-  cls: ClassEntry;
+  cls: Pf1eClassEntry;
 }
 
 const { cls } = Astro.props;

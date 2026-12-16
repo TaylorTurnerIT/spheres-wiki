@@ -460,7 +460,9 @@ export function planArchetypeSwap<F extends SwapFeature>(
   baseLevels?: ReadonlyMap<string, number>,
 ): SwapPlan<F> {
   const ordered = [...features].sort(
-    (a, b) => minLevel(a.level) - minLevel(b.level),
+    (a, b) =>
+      minLevel(a.level) - minLevel(b.level) ||
+      a.featureId.localeCompare(b.featureId),
   );
   const replaced = groupByBase(ordered, baseIds, (f) => f.replaces);
   const cards = planCards(ordered, baseIds, kept, baseLevels);

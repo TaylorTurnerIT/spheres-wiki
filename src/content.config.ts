@@ -260,6 +260,8 @@ export const entrySchema = z.discriminatedUnion("type", [
     className: z.string(),
     spheres: z.array(z.string()).optional(),
     compatibleWith: z.array(z.string()).optional(),
+    associatedTraits: z.array(z.string()).optional(),
+    associatedFeats: z.array(z.string()).optional(),
   }),
   z.object({
     type: z.literal("archetype-feature"),

@@ -68,15 +68,6 @@ interface Props {
 
 // fallow-ignore-next-line complexity -- Astro static route assembly across classes, archetypes, and editions
 export async function getStaticPaths() {
-  const APEX_SHIFTER_TRAIT_IDS = new Set([
-    'shifter-accommodating-form',
-    'shifter-defensive-shift',
-    'shifter-feinting-shift',
-    'shifter-resistant-shift',
-    'shifter-shifting-style',
-  ]);
-  const PROTEAN_FEAT_IDS = new Set(['extra-breadth-of-form']);
-
   function matchesAssociatedEdition(
     entryEdition: PowerEdition | undefined,
     archetypeEdition: PowerEdition | undefined,
@@ -166,20 +157,20 @@ export async function getStaticPaths() {
         if (entry) featureCollEntries.set(f.id, entry);
       }
 
-      const canonicalArchetypeId = archetype.canonicalId ?? archetype.id;
       const archetypeEdition = resolveEffectivePowerEdition(
         bookMetaMap.get(archetype.sourceBook),
         archetype.edition,
         archetype.system,
       );
 
+      const associatedTraitIds = new Set(archetype.associatedTraits ?? []);
       const associatedTraits =
-        canonicalArchetypeId === 'apex-shifter'
+        associatedTraitIds.size > 0
           ? [...classTraitMap.values()]
               .filter((t) =>
                 matchesAssociatedEntry(
                   t,
-                  APEX_SHIFTER_TRAIT_IDS,
+                  associatedTraitIds,
                   system,
                   archetypeEdition,
                   bookMetaMap,
@@ -196,13 +187,14 @@ export async function getStaticPaths() {
         if (entry) associatedTraitsColl.set(t.id, entry);
       }
 
+      const associatedFeatIds = new Set(archetype.associatedFeats ?? []);
       const associatedFeats =
-        canonicalArchetypeId === 'protean'
+        associatedFeatIds.size > 0
           ? [...featMap.values()]
               .filter((f) =>
                 matchesAssociatedEntry(
                   f,
-                  PROTEAN_FEAT_IDS,
+                  associatedFeatIds,
                   system,
                   archetypeEdition,
                   bookMetaMap,

@@ -201,7 +201,7 @@ if (mobileTocReimpl.length > 0) {
 const classRosterReimpl = findMatches(
   astroFiles,
   /class(?::list)?=[^>]*\bclass-(?:roster|item)(?![\w-])/,
-  new Set(["src/components/ClassRoster.astro"]),
+  new Set(["src/pf1e/components/ClassRoster.astro"]),
 );
 if (classRosterReimpl.length > 0) {
   failures.push(

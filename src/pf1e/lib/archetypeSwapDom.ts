@@ -13,13 +13,13 @@ import {
   type SwapCard,
   type SwapFeature,
   type SwapPlan,
-} from "@/lib/archetypeSwap";
+} from "@/pf1e/lib/archetypeSwap";
 import {
   applyBabOverride,
   applySaveOverride,
   applyTableSwap,
   tableLevels,
-} from "@/lib/archetypeSwapTable";
+} from "@/pf1e/lib/archetypeSwapTable";
 
 export interface RenderedSwapFeature extends SwapFeature {
   /** Compiled markdown body */

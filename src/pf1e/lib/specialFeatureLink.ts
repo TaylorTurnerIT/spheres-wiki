@@ -2,7 +2,7 @@ import {
   matchBaseFeature,
   sourceSubAbility,
   splitCellText,
-} from "@/lib/archetypeSwapTable";
+} from "@/pf1e/lib/archetypeSwapTable";
 
 function escapeHtml(value: string): string {
   return value

@@ -1,5 +1,5 @@
-import type { BrowseDetailTooltip } from "@/core/lib/browseRow";
-import type { MagicItemEntry } from "./types";
+import type { BrowseDetailTooltip } from "@/core/lib/browseColumns";
+import type { Pf1eMagicItemEntry as MagicItemEntry } from "@/pf1e/types";
 
 type BonusPricingTrackKey = "weapon" | "implement" | "armor" | "card-sleeve";
 

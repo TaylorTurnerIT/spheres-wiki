@@ -5,8 +5,8 @@ import SystemBookCollageBanner from '@/components/SystemBookCollageBanner.astro'
 import { resolveEntries } from '@/lib/resolveEntries';
 import SphereBadgeGrid from '@/components/SphereBadgeGrid.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
-import ClassRoster from '@/components/ClassRoster.astro';
-import { isPrestigeClass } from '@/lib/classProgression';
+import ClassRoster from '@/pf1e/components/ClassRoster.astro';
+import { isPrestigeClass } from '@/pf1e/lib/classProgression';
 import { supersededEntryKey, supersededKeysByPolished } from '@/lib/editionCounterparts';
 import {
   classifyEntryProvenance,
@@ -173,6 +173,13 @@ const systemContent: Record<string, { intro: string }> = {
 const content = systemContent[system]!;
 const cards = sysConfig.guides;
 const useEvenSplit = system === 'champions';
+const classProvenanceOf = (cls: ClassEntry) =>
+  classifyEntryProvenance(
+    bookMetaMap.get(cls.sourceBook),
+    cls.edition,
+    cls.system,
+    { supersededByPolished: supersededClassIds.has(supersededEntryKey(cls)) },
+  );
 ---
 <!-- fallow-ignore-next-line complexity -- system hub template with spheres, classes, and guides -->
 <WikiPage title={`${sysConfig.label} — Spheres Wiki`} description={sysConfig.description} activeNamespace={system} pagefindIgnore={true}>
@@ -245,7 +252,7 @@ const useEvenSplit = system === 'champions';
               {powerTierGroups.map(group => (
                 <div class="class-tier-group">
                   <div class="class-tier-label">{group.label}</div>
-                  <ClassRoster system={system} classes={group.classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
+                  <ClassRoster system={system} classes={group.classes} provenanceOf={classProvenanceOf} />
                 </div>
               ))}
             </div>
@@ -257,7 +264,7 @@ const useEvenSplit = system === 'champions';
             <SectionHeading level="eyebrow" label={sysConfig.classLabel} />
             <div class="class-lists">
               <div class="class-tier-group">
-                <ClassRoster system={system} classes={classes} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
+                <ClassRoster system={system} classes={classes} provenanceOf={classProvenanceOf} />
               </div>
             </div>
           </>
@@ -272,7 +279,7 @@ const useEvenSplit = system === 'champions';
             />
             <div class="class-lists">
               <div class="class-tier-group">
-                <ClassRoster system={system} classes={prestigeClasses} provenanceBooks={bookMetaMap} supersededIds={supersededClassIds} />
+                <ClassRoster system={system} classes={prestigeClasses} provenanceOf={classProvenanceOf} />
               </div>
             </div>
           </div>

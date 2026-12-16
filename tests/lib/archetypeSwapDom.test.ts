@@ -5,13 +5,13 @@ import {
   applyArchetypeSwap,
   type RenderedSwapFeature,
   snapshotClassPage,
-} from "../../src/lib/archetypeSwapDom";
+} from "../../src/pf1e/lib/archetypeSwapDom";
 import {
   matchBaseFeature,
   sourceSubAbility,
   splitCellText,
-} from "../../src/lib/archetypeSwapTable";
-import { buildSpecialCell } from "../../src/lib/specialFeatureLink";
+} from "../../src/pf1e/lib/archetypeSwapTable";
+import { buildSpecialCell } from "../../src/pf1e/lib/specialFeatureLink";
 
 const BASE = [
   { id: "bond-su", name: "Bond (Su)", level: 1 },

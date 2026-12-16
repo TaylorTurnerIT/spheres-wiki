@@ -22,7 +22,7 @@ const CORE_FORBIDDEN_LAYERS = new Set([
   "legacy",
 ]);
 
-const PF1E_FORBIDDEN_LAYERS = new Set(["spheres", "site-config"]);
+const PF1E_FORBIDDEN_LAYERS = new Set(["spheres", "site-config", "legacy"]);
 
 const PREFERENCES_ONLY_MODULES = new Set([
   "src/core/theme/themeSynth.ts",
