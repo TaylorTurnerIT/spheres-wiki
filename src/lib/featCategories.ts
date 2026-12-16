@@ -34,10 +34,3 @@ export function getFeatUrl(
   const category = getCanonicalFeatCategory(feat, tagMap);
   return `/${feat.system}/feats/${category}/${feat.id}/`;
 }
-
-export function getPathDerivedFeatUrl(
-  feat: Pick<FeatEntry, "category" | "id" | "sphere" | "system">,
-): string {
-  const category = feat.category ?? feat.sphere ?? "general";
-  return `/${feat.system}/feats/${category}/${feat.id}/`;
-}

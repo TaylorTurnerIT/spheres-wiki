@@ -1,5 +1,5 @@
-// Public content-pipeline, schema-composition, path-inference, and cross-wiki
-// markdown linking contracts for @spheres-wiki/core.
+// Public content-pipeline, schema-composition, path-inference, plugin-driven
+// CoreEntryStore, and cross-wiki markdown linking contracts for @spheres-wiki/core.
 import { z } from "zod";
 
 const CORE_ENTRY_ID_REGEX = /^[a-z0-9-]+$/;
@@ -32,6 +32,8 @@ export interface CoreBookMeta {
   readonly coverImage?: string;
   readonly oglNotice?: string;
   readonly staged?: boolean;
+  readonly system?: string;
+  readonly edition?: string;
 }
 
 export interface CoreTagMeta {
@@ -39,6 +41,66 @@ export interface CoreTagMeta {
   readonly description: string;
   readonly sourceBook: string;
   readonly system?: string;
+}
+
+export interface CoreBaseEntry {
+  readonly type: string;
+  readonly id: string;
+  readonly name: string;
+  readonly system?: string;
+  readonly sourceBook: string;
+  readonly tags: readonly string[];
+  readonly modifies?: string;
+  readonly canonicalId?: string;
+}
+
+export interface CoreTagEntry extends CoreTagMeta {
+  readonly type: "tag";
+  readonly id: string;
+  readonly priority: number;
+  readonly color?: string;
+  readonly sphere?: string;
+  readonly hidden?: boolean;
+  readonly featCategory?: boolean;
+}
+
+export interface RawCollectionEntry<TData = Record<string, unknown>> {
+  readonly id: string;
+  readonly collection?: string;
+  readonly body?: string;
+  readonly digest?: string;
+  readonly data: TData;
+}
+
+/** Key inside per-type maps: `${system ?? ""}:${id}`. */
+export type ScopedEntryKey = string;
+
+/** Key for provenance and raw entries: `${type}:${system ?? "_"}:${id}`. */
+export type GlobalEntryKey = string;
+
+export interface CoreIdentityEntry {
+  readonly type: string;
+  readonly id: string;
+  readonly system?: string;
+  readonly modifies?: string;
+  readonly edition?: string;
+}
+
+export interface CoreIdentityRecord<
+  T extends CoreIdentityEntry = CoreIdentityEntry,
+> {
+  readonly sourceBook: string;
+  readonly sourceBookTitle?: string;
+  readonly publishedDate: string;
+  readonly sourceIndex: number;
+  readonly edition?: string;
+  readonly entry: T;
+}
+
+export interface CoreAssignedRecord<
+  T extends CoreIdentityEntry = CoreIdentityEntry,
+> extends CoreIdentityRecord<T> {
+  readonly originalId: string;
 }
 
 /** @public Path inference context passed to plugin rules. */
@@ -76,15 +138,130 @@ export interface ExternalWikiManifest {
   readonly entries: readonly ExternalLinkIndexEntry[];
 }
 
+/** @public Rewriter callback passed to plugin relationship rewriters during identity assignment. */
+export type RelatedIdRewriteCallback = (
+  type: string,
+  id: unknown,
+  pinnedSourceBook?: string,
+) => unknown;
+
 /** @public Callback that rewrites cross-entry relationship IDs during identity collision resolution. */
 export type RelationshipRewriteFn = (
   entry: Record<string, unknown>,
-  rewrite: (
+  rewrite: RelatedIdRewriteCallback,
+) => Record<string, unknown>;
+
+export interface EntryResolveContext {
+  readonly books: ReadonlyMap<string, CoreBookMeta>;
+  readonly tags: ReadonlyMap<string, CoreTagEntry>;
+  readonly knownSystems: ReadonlySet<string>;
+  readonly routableSystems: ReadonlySet<string>;
+  of<T extends CoreBaseEntry = CoreBaseEntry>(
+    type: string,
+  ): ReadonlyMap<ScopedEntryKey, T>;
+  get<T extends CoreBaseEntry = CoreBaseEntry>(
     type: string,
     system: string | undefined,
-    targetId: string,
-  ) => string,
-) => Record<string, unknown>;
+    id: string,
+  ): T | undefined;
+}
+
+export interface CoreEntryStore<
+  TBook extends CoreBookMeta = CoreBookMeta,
+  TTag extends CoreTagEntry = CoreTagEntry,
+  TRaw extends RawCollectionEntry = RawCollectionEntry,
+> {
+  readonly books: ReadonlyMap<string, TBook>;
+  readonly tags: ReadonlyMap<string, TTag>;
+  readonly rawEntries: ReadonlyMap<GlobalEntryKey, TRaw>;
+
+  /** Returns the `"${system ?? ""}:${id}"` map for one registered entry type. */
+  of<T extends CoreBaseEntry = CoreBaseEntry>(
+    type: string,
+  ): ReadonlyMap<ScopedEntryKey, T>;
+
+  /** O(1) lookup by `(type, system, id)`. */
+  get<T extends CoreBaseEntry = CoreBaseEntry>(
+    type: string,
+    system: string | undefined,
+    id: string,
+  ): T | undefined;
+
+  values<T extends CoreBaseEntry = CoreBaseEntry>(
+    type: string,
+  ): IterableIterator<T>;
+
+  hasType(type: string): boolean;
+  types(): readonly string[];
+
+  /** Original source book slug (invariant under errata patches, SPEC V21-V23). */
+  sourceBookOf(
+    type: string,
+    system: string | undefined,
+    id: string,
+  ): string | undefined;
+
+  /** Chronologically ordered patch source book slugs applied to an entry. */
+  patchBooksOf(
+    type: string,
+    system: string | undefined,
+    id: string,
+  ): readonly string[];
+
+  /** Full source-book provenance map keyed by `contentEntryKey(type, system, id)`. */
+  readonly entrySourceBook: ReadonlyMap<GlobalEntryKey, string>;
+
+  /** Full patch-book provenance map keyed by `contentEntryKey(type, system, id)`. */
+  readonly entryPatchSourceBooks: ReadonlyMap<
+    GlobalEntryKey,
+    readonly string[]
+  >;
+
+  /** Raw collection entry for `render(collEntry)` and `.body` extraction. */
+  rawEntryOf(
+    type: string,
+    system: string | undefined,
+    id: string,
+  ): TRaw | undefined;
+
+  /** Resolve a canonical detail URL through the owning plugin's `EntryTypeDef.urlOf`. */
+  urlOf(entry: CoreBaseEntry): string | null;
+}
+
+export interface MutableCoreEntryStore<
+  TBook extends CoreBookMeta = CoreBookMeta,
+  TTag extends CoreTagEntry = CoreTagEntry,
+> {
+  readonly books: ReadonlyMap<string, TBook>;
+  readonly tags: Map<string, TTag>;
+  of<T extends CoreBaseEntry = CoreBaseEntry>(
+    type: string,
+  ): ReadonlyMap<ScopedEntryKey, T>;
+  get<T extends CoreBaseEntry = CoreBaseEntry>(
+    type: string,
+    system: string | undefined,
+    id: string,
+  ): T | undefined;
+}
+
+export interface EditionOrderingPolicy {
+  compareRecords(a: CoreIdentityRecord, b: CoreIdentityRecord): number;
+  effectiveEdition(
+    entry: Record<string, unknown>,
+    book: CoreBookMeta | undefined,
+  ): string | undefined;
+  relatedPredicates(
+    sourceBook: string,
+    edition: string | undefined,
+  ): ReadonlyArray<(record: CoreAssignedRecord) => boolean>;
+  /** Optional fallback slot order used by sync link indexes. */
+  readonly bucketFallbackOrder?: Readonly<Record<string, readonly string[]>>;
+  readonly defaultBucketFallbackOrder?: readonly string[];
+  effectiveLookupEdition?(
+    system: string | undefined,
+    edition: string | undefined,
+  ): string | undefined;
+}
 
 /** @public Entry type descriptor registered by a WikiPlugin. */
 export interface EntryTypeDef<
@@ -92,35 +269,77 @@ export interface EntryTypeDef<
 > {
   readonly type: string;
   readonly schema: TSchema;
+  /** Whether plugin `baseFieldExtensions` merge onto this schema (default true; false for `tag`). */
+  readonly inheritBaseFields?: boolean;
+  /** Lower numbers run first during path inference (resolves overlapping directory trees). */
+  readonly pathPriority?: number;
   readonly inferFromPath?: PathInferenceRule;
-  readonly urlOf?: (entry: Record<string, unknown>) => string | null;
+  /** Optional body-derived enrichment before identity assignment (e.g. `hasPrerequisites`). */
+  readonly enrichNormalized?: (
+    entry: Record<string, unknown>,
+    body: string | undefined,
+  ) => Record<string, unknown>;
+  /** Optional cross-entry enrichment after identity assignment (e.g. `resolvedClassName`). */
+  readonly enrichResolved?: (
+    entry: Record<string, unknown>,
+    ctx: EntryResolveContext,
+  ) => Record<string, unknown>;
+  readonly urlOf?: (
+    entry: Record<string, unknown>,
+    ctx?: EntryResolveContext,
+  ) => string | null;
   readonly rewriteRelationships?: RelationshipRewriteFn;
-  readonly autoTags?: (entry: Record<string, unknown>) => readonly string[];
+  readonly autoTags?: (
+    entry: Record<string, unknown>,
+    ctx?: EntryResolveContext,
+  ) => readonly string[];
 }
 
-/** @public Plugin registration contract for Gate 2+ entry-type composition. */
+/** @public Plugin registration contract for Gate 4+ entry-type composition. */
 export interface WikiPlugin {
   readonly name: string;
   readonly entryTypes: readonly EntryTypeDef[];
+  /** Extends base fields on every composed schema with `inheritBaseFields !== false`. */
+  readonly baseFieldExtensions?: z.ZodRawShape;
+  /** Extends another plugin's type schema by `type` (e.g. `casterTier` on `class`). */
+  readonly schemaExtensions?: Readonly<Record<string, z.ZodRawShape>>;
+  /** Optional body-derived enrichment extensions keyed by entry `type`. */
+  readonly enrichNormalizedExtensions?: Readonly<
+    Record<
+      string,
+      (
+        entry: Record<string, unknown>,
+        body: string | undefined,
+      ) => Record<string, unknown>
+    >
+  >;
+  readonly editionPolicy?: EditionOrderingPolicy;
+  readonly postResolve?: (store: MutableCoreEntryStore) => void;
 }
 
 /**
  * Merge raw frontmatter with path-derived identity fields.
  * Path inference wins for fields encoded by the directory (`type`, `id`,
- * `system`, and relationship fields).
+ * `system`, and relationship fields). Undefined keys in `inferred` are stripped
+ * so inference never wipes explicit frontmatter values.
  */
 export function mergeNormalizedEntry(
   raw: Record<string, unknown>,
   inferred: PathInferenceResult,
   bookSystem?: string,
 ): Record<string, unknown> {
-  const type = inferred.type ?? raw.type;
-  const id = inferred.id ?? raw.id;
-  const system = inferred.system ?? raw.system ?? bookSystem;
+  const cleanInferred: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(inferred)) {
+    if (value !== undefined) cleanInferred[key] = value;
+  }
+
+  const type = cleanInferred.type ?? raw.type;
+  const id = cleanInferred.id ?? raw.id;
+  const system = cleanInferred.system ?? raw.system ?? bookSystem;
 
   return {
     ...raw,
-    ...inferred,
+    ...cleanInferred,
     ...(type !== undefined ? { type } : {}),
     ...(id !== undefined ? { id } : {}),
     ...(system !== undefined ? { system } : {}),

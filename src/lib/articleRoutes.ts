@@ -1,3 +1,4 @@
+import { SPHERES_CANONICAL_ARTICLE_ROUTES } from "@/spheres/wikiPlugins";
 import {
   buildEditionInfo,
   type EditionInfo,
@@ -9,11 +10,8 @@ import { contentEntryKey } from "./entryIdentity";
 import { systemIdKey } from "./systems";
 import type { ArticleEntry, BookMeta } from "./types";
 
-export const CANONICAL_ARTICLE_ROUTES: Record<string, string> = {
-  "power/using-spheres-of-power": "/power/using-spheres-of-power/",
-  "power/how-to-build-spherecaster": "/power/how-to-build-spherecaster/",
-  "power/casting-traditions": "/power/casting-traditions/",
-};
+export const CANONICAL_ARTICLE_ROUTES: Readonly<Record<string, string>> =
+  SPHERES_CANONICAL_ARTICLE_ROUTES;
 
 export function getCanonicalArticleHref(
   system: string | undefined,
