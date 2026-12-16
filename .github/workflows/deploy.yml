@@ -142,7 +142,7 @@ jobs:
         run: node --input-type=module -e 'import { appendFileSync } from "node:fs"; import { PUPPETEER_REVISIONS } from "puppeteer-core"; appendFileSync(process.env.GITHUB_OUTPUT, `version=${PUPPETEER_REVISIONS.chrome}\n`);'
       - name: Install Chrome
         id: chrome
-        uses: browser-actions/setup-chrome@48483d551c22a1fe6154c6a195ccc6d5773dc8c4 # v2
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2
         with:
           chrome-version: ${{ steps.chrome-version.outputs.version }}
           install-dependencies: true
