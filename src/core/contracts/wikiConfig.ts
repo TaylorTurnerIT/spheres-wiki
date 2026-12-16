@@ -101,6 +101,8 @@ export interface WikiSiteConfig {
   };
   readonly networkSites?: readonly WikiNetworkSite[];
   readonly networkLabel?: string;
+  readonly affiliateId?: string;
+  readonly ogImageAlt?: string;
 }
 
 export function defineWikiThemeConfig<T extends WikiThemeConfig>(config: T): T {

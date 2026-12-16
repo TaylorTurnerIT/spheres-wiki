@@ -5,8 +5,8 @@ import { bindCollapseToggle } from "../../src/core/lib/collapseClient";
 import {
   buildDefaultPreferences,
   type ContentPreferences,
-} from "../../src/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../src/lib/preferencesDomClient";
+} from "../../src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../src/spheres/lib/preferencesDomClient";
 
 const ARCHETYPE_GROUPS_HTML = `
   <div class="arc-class-group" id="group-ult-only">

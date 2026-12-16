@@ -8,12 +8,12 @@ import {
   getEntryUrl,
   getEntryUrlByName,
   resolveEditionForFile,
-} from "../../src/lib/entryDatabase";
+} from "../../src/spheres/lib/entryDatabase";
 import remarkEntryLinks, {
   autoLinkPrerequisites,
   type EntryResolvers,
   parsePrerequisiteText,
-} from "../../src/lib/remarkEntryLinks";
+} from "../../src/spheres/lib/remarkEntryLinks";
 
 // ---------------------------------------------------------------------------
 // Stub resolvers — no filesystem, instant, deterministic

@@ -3,8 +3,8 @@ import {
   buildBreadcrumbJsonLd,
   serializeBreadcrumbJsonLd,
 } from "../../src/core/lib/breadcrumbJsonLd";
+import { buildRssXml, changelogEntryId } from "../../src/core/lib/rssFeed";
 import { CHANGELOG_ENTRIES } from "../../src/data/changelog";
-import { buildRssXml, changelogEntryId } from "../../src/lib/rssFeed";
 
 const SITE = new URL("https://spheres.wiki");
 

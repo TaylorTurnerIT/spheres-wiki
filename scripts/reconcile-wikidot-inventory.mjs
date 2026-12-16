@@ -14,7 +14,10 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
-import { inferFromPath, STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
+import {
+  inferFromPath,
+  STAGED_SYSTEMS,
+} from "../src/spheres/lib/inferFromPath.ts";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 import {
   applySourceEvidence,

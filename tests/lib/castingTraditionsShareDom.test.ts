@@ -3,9 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type BuilderStore,
   SAVED_TRADITIONS_STORAGE_KEY,
-} from "../../src/lib/castingTraditions/builderHelpers";
-import { encodeTraditionShareToken } from "../../src/lib/castingTraditions/shareLink";
-import { initSharedTraditionPage } from "../../src/lib/castingTraditions/sharePreviewClient";
+} from "../../src/spheres/castingTraditions/builderHelpers";
+import { encodeTraditionShareToken } from "../../src/spheres/castingTraditions/shareLink";
+import { initSharedTraditionPage } from "../../src/spheres/castingTraditions/sharePreviewClient";
 
 function makeStore(): BuilderStore {
   return {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatMagicItemBody } from "../../src/lib/formatMagicItemBody";
+import { formatMagicItemBody } from "../../src/pf1e/lib/formatMagicItemBody";
 
 describe("formatMagicItemBody", () => {
   it("keeps consecutive stat lines stacked with hard breaks and promotes Description / Construction Requirements", () => {

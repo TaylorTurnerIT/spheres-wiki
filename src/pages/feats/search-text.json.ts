@@ -6,9 +6,10 @@
  * feat body text ships in the initial `/feats/` HTML (spec §4.3). Keyed by the
  * canonical feat href, matching the `data-href` on each browse row.
  */
-import { buildFeatSearchText } from "@/lib/featBrowse";
-import type { FeatEntry, SphereEntry } from "@/lib/types";
+
 import { resolveEntryStore } from "@/spheres/entryStore";
+import { buildFeatSearchText } from "@/spheres/lib/featBrowse";
+import type { FeatEntry, SphereEntry } from "@/spheres/types";
 
 export async function GET() {
   const store = await resolveEntryStore();

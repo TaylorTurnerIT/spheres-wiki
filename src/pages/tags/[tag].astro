@@ -2,15 +2,15 @@
 import { render } from "astro:content";
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import BrowseControls from "@/core/components/BrowseControls.astro";
-import BrowseTable from "@/components/BrowseTable.astro";
-import WikiPage from "@/layouts/WikiPage.astro";
+import BrowseTable from "@/core/components/BrowseTable.astro";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import {
   BROWSE_SSR_CAP,
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
 } from "@/core/lib/browseRow";
-import { renderMarkdownFragment } from "@/lib/renderBody";
+import { renderMarkdownFragment } from "@/spheres/lib/renderBody";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   buildTagDetails,
@@ -18,8 +18,8 @@ import {
   tagDetailColumns,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
-} from "@/lib/tagDetail";
-import type { BookMeta, TagEntry } from "@/lib/types";
+} from "@/spheres/lib/tagDetail";
+import type { BookMeta, TagEntry } from "@/spheres/types";
 import { url } from "@/core/lib/url";
 
 interface Props {
@@ -179,7 +179,7 @@ const tailStatusText = deferTail
 </WikiPage>
 
 <script>
-  import "@/lib/browseFilterClient";
+  import "@/core/lib/browseFilterClient";
 </script>
 
 <style>

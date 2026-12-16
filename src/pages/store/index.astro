@@ -1,9 +1,9 @@
 ---
-import WikiPage from '@/layouts/WikiPage.astro';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
-import BookCard from '@/components/BookCard.astro';
+import BookCard from '@/core/components/BookCard.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
-import StoreBar from '@/components/StoreBar.astro';
+import StoreBar from '@/core/components/StoreBar.astro';
 import StoreCarousel from '@/core/components/StoreCarousel.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import {
@@ -12,9 +12,9 @@ import {
   isStoreBook,
   latestReleases,
   publisherSlug,
-} from '@/lib/bookCuration';
+} from '@/spheres/lib/bookCuration';
 import { url } from '@/core/lib/url';
-import type { BookMeta } from '@/lib/types';
+import type { BookMeta } from '@/spheres/types';
 
 const store = await resolveEntryStore();
 const bookMetaMap = store.books;

@@ -15,9 +15,9 @@ describe("Prestige classes browsing (#92)", () => {
     expect(existsSync(pagePath)).toBe(true);
 
     const page = readSrc("src/pages/prestige-classes/index.astro");
-    const browse = readSrc("src/lib/prestigeBrowse.ts");
+    const browse = readSrc("src/pf1e/lib/prestigeBrowse.ts");
     expect(browse).toContain("isPrestigeClass");
-    expect(browse).toContain("SYSTEMS");
+    expect(browse).toContain("wikiSiteConfig");
     expect(page).toContain("BrowseControls");
     expect(page).toContain("BrowseTable");
     expect(page).toContain("browseFilterClient");
@@ -63,7 +63,7 @@ describe("Prestige classes browsing (#92)", () => {
   });
 
   it("wires /prestige-classes/ into Sidebar navigation and excludes it and /store/ from SiteFooter", () => {
-    const sidebar = readSrc("src/components/Sidebar.astro");
+    const sidebar = readSrc("src/spheres/components/Sidebar.astro");
     const footer = readSrc("src/core/components/SiteFooter.astro");
     expect(sidebar).toContain('url("/prestige-classes/")');
     expect(footer).not.toContain("/prestige-classes/");

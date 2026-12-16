@@ -5,26 +5,26 @@ import {
   buildClassFeatureLookups,
   formatBaseFeatureName,
   lookupForClass,
-} from "../../src/lib/archetypeFeatureMeta";
+} from "../../src/pf1e/lib/archetypeFeatureMeta";
 import {
   ACF_ROUTE_SEGMENT,
   acfClassName,
   archetypeFeatureDetailPath,
   classFeatureDetailPath,
-} from "../../src/lib/classAttachments";
+} from "../../src/pf1e/lib/classAttachments";
 import {
   buildArchetypeFeatureStaticPaths,
   buildClassFeatureStaticPaths,
-} from "../../src/lib/classFeatureRoutes";
+} from "../../src/spheres/lib/classFeatureRoutes";
 import {
   ARCHETYPE_FEATURE_PAIRING,
   buildEditionInfo,
   CLASS_FEATURE_PAIRING,
   getEditionInfo,
-} from "../../src/lib/editionCounterparts";
-import { getEntryUrl } from "../../src/lib/entryDatabase";
-import { assignSystemUniqueIds } from "../../src/lib/entryIdentity";
-import { renderEntryDetailBody } from "../../src/lib/renderBody";
+} from "../../src/spheres/lib/editionCounterparts";
+import { getEntryUrl } from "../../src/spheres/lib/entryDatabase";
+import { assignSystemUniqueIds } from "../../src/spheres/lib/entryIdentity";
+import { renderEntryDetailBody } from "../../src/spheres/lib/renderBody";
 import type {
   ArchetypeEntry,
   ArchetypeFeatureEntry,
@@ -33,7 +33,7 @@ import type {
   ClassFeatureEntry,
   ClassTraitEntry,
   TagEntry,
-} from "../../src/lib/types";
+} from "../../src/spheres/types";
 
 const books = new Map<string, BookMeta>([
   [

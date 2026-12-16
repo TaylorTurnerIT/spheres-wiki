@@ -1,12 +1,12 @@
 ---
 import DetailTooltipButton from "@/core/components/DetailTooltipButton.astro";
-import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
 import { SYSTEMS } from "@/config/site";
 import {
   editionCacheKey,
   supersededByPolishedChecker,
-} from "@/lib/editionCounterparts";
-import { formatMagicItemBody } from "@/lib/formatMagicItemBody";
+} from "@/spheres/lib/editionCounterparts";
+import { formatMagicItemBody } from "@/pf1e/lib/formatMagicItemBody";
 import { getBonusPricingTooltip } from "@/pf1e/lib/magicItemBonusPricing";
 import {
   buildMagicItemEditionCounterparts,
@@ -16,11 +16,11 @@ import {
   getMagicItemCategoryLabel,
   getMagicItemRulesArticleHref,
   type MagicItemEdition,
-} from "@/lib/magicItemCategories";
-import { renderMarkdownWithHeadings } from "@/lib/renderBody";
-import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@/lib/systems";
-import { buildOrderedTagIds } from "@/lib/tags";
-import type { ArticleEntry, BookMeta, MagicItemEntry, TagEntry } from "@/lib/types";
+} from "@/spheres/lib/magicItemCategories";
+import { renderMarkdownWithHeadings } from "@/spheres/lib/renderBody";
+import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@/core/lib/systems";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type { ArticleEntry, BookMeta, MagicItemEntry, TagEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 

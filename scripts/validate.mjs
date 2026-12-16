@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { inferFromPath } from "../src/lib/inferFromPath.ts";
+import { inferFromPath } from "../src/spheres/lib/inferFromPath.ts";
 import { validateClassTable } from "./lib/class-table-validation.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 import { findContentSecurityViolations } from "./lib/content-security.mjs";

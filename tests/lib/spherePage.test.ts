@@ -10,7 +10,7 @@ import {
   readStateFromUrl,
   teardownSpherePage,
 } from "../../src/core/lib/catalogHubClient";
-import { attachGlobalSearchShortcut } from "../../src/lib/quickSearch";
+import { attachGlobalSearchShortcut } from "../../src/core/lib/quickSearch";
 import {
   advancedTierLabel,
   buildRenderedSphereDrawbacks,
@@ -20,7 +20,7 @@ import {
   collectDualSpheres,
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
-} from "../../src/lib/spherePage";
+} from "../../src/spheres/lib/spherePage";
 import type {
   BookMeta,
   DrawbackEntry,
@@ -28,7 +28,7 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/lib/types";
+} from "../../src/spheres/types";
 
 const books = new Map<string, BookMeta>([
   [
@@ -1570,7 +1570,10 @@ describe("spherePageClient interactions", () => {
       "utf8",
     );
     const sphereRightRailSrc = readFileSync(
-      path.resolve(process.cwd(), "src/components/SphereRightRail.astro"),
+      path.resolve(
+        process.cwd(),
+        "src/spheres/components/SphereRightRail.astro",
+      ),
       "utf8",
     );
     const globalCssSrc = readFileSync(
@@ -1608,7 +1611,10 @@ describe("spherePageClient interactions", () => {
 
   it("renders visible #sphere-filter-status inside #sphere-filter-active-bar and fixes missing-marker base TOC", () => {
     const workbenchSrc = readFileSync(
-      path.resolve(process.cwd(), "src/components/SphereWorkbench.astro"),
+      path.resolve(
+        process.cwd(),
+        "src/spheres/components/SphereWorkbench.astro",
+      ),
       "utf8",
     );
     expect(workbenchSrc).toMatch(
@@ -1671,7 +1677,7 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
       "../../src/core/lib/catalogHubClient"
     );
     const { applyDomPreferenceFilters } = await import(
-      "../../src/lib/preferencesDomClient"
+      "../../src/spheres/lib/preferencesDomClient"
     );
     document.body.innerHTML = `
       <div class="sphere-page" data-sphere-page>

@@ -1,11 +1,27 @@
 // @vitest-environment happy-dom
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+import { registerSearchClientConfig } from "../../src/core/contracts/searchRegistry";
 import {
   attachGlobalSearchShortcut,
   attachHomeTypeToSearch,
   attachQuickSearch,
-} from "../../src/lib/quickSearch";
+} from "../../src/core/lib/quickSearch";
+import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
+import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
+
+beforeAll(() => {
+  initSpheresClientEntryPolicy();
+  registerSearchClientConfig(SPHERES_SEARCH_CLIENT_CONFIG);
+});
 
 function mountHomeSearchDom(): {
   heroInput: HTMLInputElement;
@@ -483,7 +499,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   it("shows a Searching… row while the search manifest is still fetching", async () => {
     vi.resetModules();
     const { attachQuickSearch: attachFreshQuickSearch } = await import(
-      "../../src/lib/quickSearch"
+      "../../src/core/lib/quickSearch"
     );
     let resolveManifest: (v: unknown) => void = () => {};
     vi.stubGlobal(
@@ -533,7 +549,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   it("syncs aria-activedescendant, clears selection on close/focusout, and reports unavailable errors", async () => {
     vi.resetModules();
     const { attachQuickSearch: attachFreshQuickSearch } = await import(
-      "../../src/lib/quickSearch"
+      "../../src/core/lib/quickSearch"
     );
 
     vi.stubGlobal(
@@ -613,7 +629,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   it("fetches quick-manifest.json and lazily renders sphere icons and class thumbnails without DOM icon templates", async () => {
     vi.resetModules();
     const { attachQuickSearch: attachFreshQuickSearch } = await import(
-      "../../src/lib/quickSearch"
+      "../../src/core/lib/quickSearch"
     );
 
     const fetchMock = vi.fn().mockResolvedValue({

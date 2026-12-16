@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
-const refCard = readSrc("src/components/RefCard.astro");
+const refCard = readSrc("src/spheres/components/RefCard.astro");
 const home = readSrc("src/pages/index.astro");
 const css = readSrc("src/styles/global.css");
 

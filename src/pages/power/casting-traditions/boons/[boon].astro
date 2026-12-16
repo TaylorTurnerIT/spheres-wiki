@@ -1,11 +1,11 @@
 ---
 import { render } from "astro:content";
-import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
 import {
   boonDetailPath,
   drawbackDetailPath,
   formatBoonCost,
-} from "@/lib/castingTraditions/routes";
+} from "@/spheres/castingTraditions/routes";
 import {
   BOON_PAIRING,
   buildEditionInfo,
@@ -13,10 +13,10 @@ import {
   type EditionInfo,
   getEditionInfo,
   supersededByPolishedChecker,
-} from "@/lib/editionCounterparts";
-import { getSystemSearchFilter, resolveSystem } from "@/lib/systems";
-import { buildOrderedTagIds } from "@/lib/tags";
-import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry } from "@/lib/types";
+} from "@/spheres/lib/editionCounterparts";
+import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 

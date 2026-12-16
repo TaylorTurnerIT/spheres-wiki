@@ -1,13 +1,13 @@
 ---
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
-import EntryDetailPage from '@/components/EntryDetailPage.astro';
+import EntryDetailPage from '@/spheres/components/SpheresEntryDetailPage.astro';
 import {
   type EntryDetailRouteProps,
   resolveEntryStore,
 } from '@/spheres/entryStore';
-import { buildOrderedTagIds } from '@/lib/tags';
-import { buildSystemIdIndex, getSystemPaths, resolveSystem, getSystemSearchFilter, systemIdKey } from '@/lib/systems';
+import { buildOrderedTagIds } from '@/spheres/lib/tags';
+import { buildSystemIdIndex, getSystemPaths, resolveSystem, getSystemSearchFilter, systemIdKey } from '@/core/lib/systems';
 import {
   buildTalentEditionIndex,
   editionCacheKey,
@@ -16,8 +16,8 @@ import {
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
-} from '@/lib/editionCounterparts';
-import type { TalentEntry, SphereEntry } from '@/lib/types';
+} from '@/spheres/lib/editionCounterparts';
+import type { TalentEntry, SphereEntry } from '@/spheres/types';
 
 interface Props extends EntryDetailRouteProps {
   talent: TalentEntry;

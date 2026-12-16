@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { SITE_ORIGIN } from "@/config/site";
+import { buildRssXml } from "@/core/lib/rssFeed";
 import { CHANGELOG_ENTRIES } from "@/data/changelog";
-import { buildRssXml } from "@/lib/rssFeed";
 
 export const GET: APIRoute = ({ site }) => {
   const xml = buildRssXml({

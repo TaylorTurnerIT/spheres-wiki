@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   initializeTabbedContent,
   teardownTabbedContent,
-} from "../../src/lib/tabbedContentClient";
+} from "../../src/core/lib/tabbedContentClient";
 
 const flush = async () => {
   for (let i = 0; i < 10; i++) await Promise.resolve();

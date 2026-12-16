@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import type { BookMeta } from "@/lib/types";
 import { findMissingOglBooks } from "@/pf1e/lib/ogl";
+import type { BookMeta } from "@/spheres/types";
 
 const REQUIRED_FIELDS = [
   "title",

@@ -24,9 +24,9 @@ import {
   resetAllPreferences,
   resolveEffectivePowerEdition,
   savePreferences,
-} from "../../src/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../src/lib/preferencesDomClient";
-import type { PowerEdition } from "../../src/lib/types";
+} from "../../src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../src/spheres/lib/preferencesDomClient";
+import type { PowerEdition } from "../../src/spheres/types";
 
 function loadBook(slug: string) {
   const file = path.resolve(process.cwd(), "src/content", slug, "_book.yaml");

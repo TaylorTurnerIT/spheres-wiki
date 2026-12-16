@@ -12,15 +12,15 @@ import {
   verifyErrataDag,
 } from "@/core/lib/errataDagVerifier";
 import {
-  assignSystemUniqueIds,
-  type IdentityRecord,
-} from "@/lib/entryIdentity";
-import { inferFromPath } from "@/lib/inferFromPath";
-import type { AnyEntry, TalentEntry } from "@/lib/types";
-import {
   buildSpheresEntryStore,
   type SpheresEntryStore,
 } from "@/spheres/entryStore";
+import {
+  assignSystemUniqueIds,
+  type IdentityRecord,
+} from "@/spheres/lib/entryIdentity";
+import { inferFromPath } from "@/spheres/lib/inferFromPath";
+import type { AnyEntry, TalentEntry } from "@/spheres/types";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { buildSearchManifest } from "../../src/lib/searchManifest";
-import type { ArticleEntry, BookMeta } from "../../src/lib/types";
 import * as entryStore from "../../src/spheres/entryStore";
+import { buildSearchManifest } from "../../src/spheres/lib/searchManifest";
+import type { ArticleEntry, BookMeta } from "../../src/spheres/types";
 
 const powerBook: BookMeta = {
   slug: "ultimate-spheres-of-power",

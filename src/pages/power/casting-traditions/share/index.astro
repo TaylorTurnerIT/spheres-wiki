@@ -1,6 +1,6 @@
 ---
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import WikiPage from "@/layouts/WikiPage.astro";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import { url } from "@/core/lib/url";
 ---
 
@@ -145,7 +145,7 @@ import { url } from "@/core/lib/url";
 </WikiPage>
 
 <script>
-  import { initSharedTraditionPage } from "@/lib/castingTraditions/sharePreviewClient";
+  import { initSharedTraditionPage } from "@/spheres/castingTraditions/sharePreviewClient";
 
   let cleanupSharedPage = () => {};
 

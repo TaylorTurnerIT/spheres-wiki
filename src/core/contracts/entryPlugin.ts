@@ -49,6 +49,7 @@ export interface CoreBaseEntry {
   readonly name: string;
   readonly system?: string;
   readonly sourceBook: string;
+  readonly edition?: string;
   readonly tags: readonly string[];
   readonly modifies?: string;
   readonly canonicalId?: string;

@@ -1,16 +1,16 @@
 ---
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import BrowseControls from "@/core/components/BrowseControls.astro";
-import BrowseTable from "@/components/BrowseTable.astro";
-import WikiPage from "@/layouts/WikiPage.astro";
+import BrowseTable from "@/core/components/BrowseTable.astro";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import {
   ARCHETYPE_BROWSE_COLUMNS,
   archetypeClassOptions,
   archetypeSystemOptions,
   buildArchetypeBrowseRows,
-} from "@/lib/archetypeBrowse";
+} from "@/spheres/lib/archetypeBrowse";
 import { BROWSE_SSR_CAP } from "@/core/lib/browseRow";
-import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/lib/types";
+import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
@@ -79,7 +79,7 @@ const classOptions = archetypeClassOptions(allRows);
 </WikiPage>
 
 <script>
-  import "@/lib/browseFilterClient";
+  import "@/core/lib/browseFilterClient";
 </script>
 
 <style>

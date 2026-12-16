@@ -6,22 +6,22 @@ import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { SITE_ORIGIN, SYSTEMS } from "../src/config/site.ts";
 import { buildCoreTagMap } from "../src/core/content/entryStore.ts";
-import { CANONICAL_ARTICLE_ROUTES } from "../src/lib/articleRoutes.ts";
-import {
-  boonDetailPath,
-  drawbackDetailPath,
-  traditionDetailPath,
-} from "../src/lib/castingTraditions/routes.ts";
 import {
   acfClassName,
   archetypeFeatureDetailPath,
   classFeatureDetailPath,
-} from "../src/lib/classAttachments.ts";
-import { assignSystemUniqueIds } from "../src/lib/entryIdentity.ts";
-import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
-import { getCanonicalFeatCategory } from "../src/lib/featCategories.ts";
-import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
-import { getMagicItemUrl } from "../src/lib/magicItemCategories.ts";
+} from "../src/pf1e/lib/classAttachments.ts";
+import { getCanonicalFeatCategory } from "../src/pf1e/lib/featCategories.ts";
+import {
+  boonDetailPath,
+  drawbackDetailPath,
+  traditionDetailPath,
+} from "../src/spheres/castingTraditions/routes.ts";
+import { CANONICAL_ARTICLE_ROUTES } from "../src/spheres/lib/articleRoutes.ts";
+import { assignSystemUniqueIds } from "../src/spheres/lib/entryIdentity.ts";
+import { normalizeEntryData } from "../src/spheres/lib/entryNormalization.ts";
+import { STAGED_SYSTEMS } from "../src/spheres/lib/inferFromPath.ts";
+import { getMagicItemUrl } from "../src/spheres/lib/magicItemCategories.ts";
 import { loadBookMeta } from "./lib/book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 

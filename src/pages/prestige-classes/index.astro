@@ -1,15 +1,16 @@
 ---
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import BrowseControls from "@/core/components/BrowseControls.astro";
-import BrowseTable from "@/components/BrowseTable.astro";
-import WikiPage from "@/layouts/WikiPage.astro";
+import BrowseTable from "@/core/components/BrowseTable.astro";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import {
   buildPrestigeBrowseRows,
   PRESTIGE_BROWSE_COLUMNS,
   prestigeBabOptions,
   prestigeSystemOptions,
-} from "@/lib/prestigeBrowse";
-import type { ClassEntry } from "@/lib/types";
+} from "@/pf1e/lib/prestigeBrowse";
+import type { ClassEntry } from "@/spheres/types";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
@@ -21,6 +22,7 @@ const allRows = buildPrestigeBrowseRows(
     bookMetaMap: store.books,
   },
   store.rawEntries,
+  spheresEntryPolicy,
 );
 const systemOptions = prestigeSystemOptions(allRows);
 const babOptions = prestigeBabOptions(allRows);
@@ -59,7 +61,7 @@ const description =
 </WikiPage>
 
 <script>
-  import "@/lib/browseFilterClient";
+  import "@/core/lib/browseFilterClient";
 </script>
 
 <style>

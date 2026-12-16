@@ -4,8 +4,8 @@ import {
   resolveCoreEntryStore,
 } from "@/core/content/entryStore";
 import type { CoreEntryStore } from "@/core/contracts/entryPlugin";
-import type { EditionInfo } from "@/lib/editionCounterparts";
-import type { AnyEntry, BookMeta, TagEntry } from "@/lib/types";
+import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
+import type { AnyEntry, BookMeta, TagEntry } from "@/spheres/types";
 import {
   SPHERES_KNOWN_SYSTEMS,
   SPHERES_PLUGIN_REGISTRY,

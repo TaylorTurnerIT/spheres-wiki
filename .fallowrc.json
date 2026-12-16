@@ -5,7 +5,7 @@
     "src/main.{ts,tsx,js,jsx}",
     "src/pages/**/*.astro",
     "src/pages/**/*.ts",
-    "src/components/TabbedContent.astro",
+    "src/core/components/TabbedContent.astro",
     "src/config/wiki.site.config.ts",
     "src/config/wiki.theme.config.ts",
     "scripts/*.mjs"

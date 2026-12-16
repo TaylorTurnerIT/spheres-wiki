@@ -2,32 +2,35 @@
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
 import { buildSpecialCell } from "@/pf1e/lib/specialFeatureLink";
-import WikiPage from '@/layouts/WikiPage.astro';
-import SourceBookCallout from '@/components/SourceBookCallout.astro';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import SourceBookCallout from '@/core/components/SourceBookCallout.astro';
 import TableOfContents from '@/core/components/TableOfContents.astro';
 import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
 import ClassProgressionTable from '@/pf1e/components/ClassProgressionTable.astro';
-import ClassFeatureBlock from '@/components/ClassFeatureBlock.astro';
-import ArchetypeSwapper from '@/components/ArchetypeSwapper.astro';
+import { spheresEntryPolicy } from '@/spheres/entryPolicy';
+import { getArticleHref } from '@/spheres/lib/articleRoutes';
+import { renderMarkdownFragment } from '@/spheres/lib/renderBody';
+import ClassFeatureBlock from '@/pf1e/components/ClassFeatureBlock.astro';
+import ArchetypeSwapper from '@/pf1e/components/ArchetypeSwapper.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
-import PageHeading from '@/components/PageHeading.astro';
+import PageHeading from '@/core/components/PageHeading.astro';
 import ClassInfoBlock from '@/pf1e/components/ClassInfoBlock.astro';
 import MobileToc from '@/core/components/MobileToc.astro';
-import FavoredClassBonuses from '@/components/FavoredClassBonuses.astro';
+import FavoredClassBonuses from '@/pf1e/components/FavoredClassBonuses.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import {
   classifyChildCardProvenance,
   classifyEntryProvenance,
   compactProvenance,
   resolveEffectivePowerEdition,
-} from '@/lib/contentPreferences';
+} from '@/spheres/lib/contentPreferences';
 import {
   getSystemPaths,
   getSystemSearchFilter,
   isRoutableClassSystem,
   resolveSystem,
-} from '@/lib/systems';
-import type { ArticleEntry, ClassEntry, ClassFeatureEntry, ClassTraitEntry, ArchetypeEntry, ArchetypeFeatureEntry, BookMeta, TagEntry } from '@/lib/types';
+} from '@/core/lib/systems';
+import type { ArticleEntry, ClassEntry, ClassFeatureEntry, ClassTraitEntry, ArchetypeEntry, ArchetypeFeatureEntry, BookMeta, TagEntry } from '@/spheres/types';
 import { compareByLevel, ordinal } from '@/core/lib/levelLabel';
 import {
   buildFeaturesByLevel,
@@ -40,7 +43,7 @@ import {
   parseClassTable,
 } from '@/pf1e/lib/classProgression';
 import { spheresClassProgressionProvider } from '@/spheres/classProgressionProvider';
-import { contentEntryKey } from '@/lib/entryIdentity';
+import { contentEntryKey } from '@/spheres/lib/entryIdentity';
 import {
   buildEditionInfo,
   CLASS_PAIRING,
@@ -52,21 +55,21 @@ import {
   supersededByPolishedChecker,
   supersededEntryKey,
   supersededKeysByPolished,
-} from '@/lib/editionCounterparts';
-import EditionSwitcher from '@/components/EditionSwitcher.astro';
+} from '@/spheres/lib/editionCounterparts';
+import EditionSwitcher from '@/spheres/components/EditionSwitcher.astro';
 import {
   acfClassName,
   archetypeFeatureDetailPath,
   resolveClassAttachments,
-} from '@/lib/classAttachments';
+} from '@/pf1e/lib/classAttachments';
 import {
   buildFavoredClassBonusIndex,
   FCB_SECTION_ID,
   FCB_SECTION_LABEL,
   type FcbSource,
   isFcbArticle,
-} from '@/lib/favoredClassBonuses';
-import { systemIdKey } from '@/lib/systems';
+} from '@/pf1e/lib/favoredClassBonuses';
+import { systemIdKey } from '@/core/lib/systems';
 
 interface Props {
   cls: ClassEntry;
@@ -114,7 +117,12 @@ export async function getStaticPaths() {
     article,
     body: allCollEntries.get(contentEntryKey('article', article.system, article.id))?.body ?? '',
   }));
-  const fcbIndex = buildFavoredClassBonusIndex(fcbArticles, classMap.values(), bookMetaMap);
+  const fcbIndex = buildFavoredClassBonusIndex(
+    fcbArticles,
+    classMap.values(),
+    bookMetaMap,
+    spheresEntryPolicy,
+  );
 
   for (const { params: { system } } of getSystemPaths()) {
     if (!isRoutableClassSystem(system)) continue;
@@ -135,6 +143,7 @@ export async function getStaticPaths() {
         archetypes: allArchetypesList,
         archetypeFeatures: allArchetypeFeatures,
         bookMetaMap,
+        entryPolicy: spheresEntryPolicy,
       });
 
       const featureCollEntries = new Map<string, any>();
@@ -603,11 +612,19 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
           bookMetaMap={bookMetaMap}
           ownerEdition={classEdition}
           supersededTraitIds={superseded.traits}
+          entryPolicy={spheresEntryPolicy}
         />
       ))}
 
       {hasFcb && (
-        <FavoredClassBonuses cls={cls} sources={favoredClassBonuses} bookMetaMap={bookMetaMap} />
+        <FavoredClassBonuses
+          cls={cls}
+          sources={favoredClassBonuses}
+          bookMetaMap={bookMetaMap}
+          renderMarkdown={renderMarkdownFragment}
+          articleHrefOf={getArticleHref}
+          entryPolicy={spheresEntryPolicy}
+        />
       )}
 
     </div>
@@ -621,7 +638,7 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
 </WikiPage>
 
 <script>
-  import '@/lib/classPageClient';
+  import '@/pf1e/lib/classPageClient';
 </script>
 
 <style>

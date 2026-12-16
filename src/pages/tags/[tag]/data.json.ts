@@ -1,7 +1,7 @@
 import { BROWSE_SSR_CAP, browseTailResponse } from "@/core/lib/browseRow";
-import { buildTagDetails, type TagDetail } from "@/lib/tagDetail";
-import type { TagEntry } from "@/lib/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
+import { buildTagDetails, type TagDetail } from "@/spheres/lib/tagDetail";
+import type { TagEntry } from "@/spheres/types";
 
 /**
  * Tail rows for tag detail pages with > BROWSE_SSR_CAP entries, served via

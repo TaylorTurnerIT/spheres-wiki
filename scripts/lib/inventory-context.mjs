@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { STAGED_SYSTEMS } from "../../src/lib/inferFromPath.ts";
+import { STAGED_SYSTEMS } from "../../src/spheres/lib/inferFromPath.ts";
 import { editionKey, findEditionGaps } from "./inventory-editions.mjs";
 import {
   ALTERNATE_VERSION_TABS,

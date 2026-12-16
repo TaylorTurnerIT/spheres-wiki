@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "@/config/site";
 import { buildPagefindFilters } from "@/core/lib/pagefindMetadata";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import {
   buildDefaultPreferences,
   buildPagefindPreferenceFilters,
@@ -14,11 +15,10 @@ import {
   compactProvenance,
   DRS_PUBLISHER_SLUG,
   isEntryVisibleForPreferences,
-} from "@/lib/contentPreferences";
-import { inferFromPath } from "@/lib/inferFromPath";
-import { applyDomPreferenceFilters } from "@/lib/preferencesDomClient";
-import type { BookMeta, PowerEdition } from "@/lib/types";
-import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+} from "@/spheres/lib/contentPreferences";
+import { inferFromPath } from "@/spheres/lib/inferFromPath";
+import { applyDomPreferenceFilters } from "@/spheres/lib/preferencesDomClient";
+import type { BookMeta, PowerEdition } from "@/spheres/types";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
 

@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SYSTEMS } from "../../src/config/site";
-import { contentEntryKey } from "../../src/lib/entryIdentity";
+import { GET } from "../../src/pages/feats/data.json";
+import * as entryStore from "../../src/spheres/entryStore";
+import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";
 import {
   BROWSE_SSR_CAP,
   bodyToSearchText,
@@ -11,15 +13,13 @@ import {
   featSystemOptions,
   featTagOptions,
   stripMarkdownInline,
-} from "../../src/lib/featBrowse";
+} from "../../src/spheres/lib/featBrowse";
 import type {
   BookMeta,
   FeatEntry,
   SphereEntry,
   TagEntry,
-} from "../../src/lib/types";
-import { GET } from "../../src/pages/feats/data.json";
-import * as entryStore from "../../src/spheres/entryStore";
+} from "../../src/spheres/types";
 
 function feat(
   partial: Partial<FeatEntry> & Pick<FeatEntry, "id" | "name" | "system">,

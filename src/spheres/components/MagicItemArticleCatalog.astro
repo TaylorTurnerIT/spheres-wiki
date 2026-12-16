@@ -1,0 +1,207 @@
+---
+/**
+ * Compact list of the magic items that belong to a rules article. Global
+ * styles keep each row small: long articles list hundreds of items.
+ */
+import {
+  classifyChildCardProvenance,
+  compactProvenance,
+} from "@/spheres/lib/contentPreferences";
+import { supersededEntryKey } from "@/spheres/lib/editionCounterparts";
+import {
+  groupMagicItemsForCatalog,
+  MAGIC_ITEM_CATALOG_HEADING,
+} from "@/spheres/lib/magicItemCatalog";
+import type { BookMeta, MagicItemEntry, PowerEdition } from "@/spheres/types";
+import { url } from "@/core/lib/url";
+
+interface Props {
+  items: MagicItemEntry[];
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  articleEdition?: PowerEdition;
+  /** `{system}:{id}` keys of items that a Polished rework replaces */
+  supersededKeys?: ReadonlySet<string>;
+  /** Heading ids the article already uses */
+  takenIds: string[];
+}
+
+const { items, bookMetaMap, articleEdition, supersededKeys, takenIds } =
+  Astro.props;
+const groups = groupMagicItemsForCatalog(items, takenIds);
+const multipleCategories = groups.length > 1;
+const FILTER_THRESHOLD = 12;
+const showFilter = items.length >= FILTER_THRESHOLD;
+const provenanceOf = (item: MagicItemEntry) =>
+  compactProvenance(
+    classifyChildCardProvenance(
+      bookMetaMap.get(item.sourceBook),
+      item.edition,
+      item.system,
+      articleEdition,
+      supersededKeys?.has(supersededEntryKey(item)) ?? false,
+    ),
+  );
+---
+
+<section class="magic-item-catalog" data-pagefind-ignore>
+  <h2 id={MAGIC_ITEM_CATALOG_HEADING.slug}>{MAGIC_ITEM_CATALOG_HEADING.text}</h2>
+  {showFilter && (
+    <div class="mic-filter">
+      <input
+        type="search"
+        class="mic-filter-input"
+        placeholder="Filter items by name"
+        aria-label="Filter items by name"
+        autocomplete="off"
+        data-mic-filter
+      />
+      <span class="sr-only" aria-live="polite" data-mic-filter-status></span>
+    </div>
+  )}
+  {groups.map((group) => (
+    <div class="mic-group-block">
+      {multipleCategories ? (
+        <>
+          <h3 class="mic-group-heading">{group.label}</h3>
+          <p class="mic-group">
+            <a href={url(group.browseHref)}>Browse and filter</a>
+          </p>
+        </>
+      ) : (
+        <p class="mic-group">
+          <strong>{group.label}</strong> · <a href={url(group.browseHref)}>Browse and filter</a>
+        </p>
+      )}
+      <ul>
+        {group.rows.map(({ item, anchor, href, meta, summary }) => (
+          <li
+            id={anchor}
+            data-item-name={item.name.toLowerCase()}
+            data-pref-system={item.system}
+            data-pref-provenance={provenanceOf(item)}
+          >
+            <a href={url(href)}>{item.name}</a>
+            {meta && <small> · {meta}</small>}
+            {summary && <div>{summary}</div>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  {showFilter && (
+    <p class="section-empty" data-mic-filter-empty hidden>No items match that filter.</p>
+  )}
+</section>
+
+<script>
+  let micController: AbortController | null = null;
+
+  function applyCatalogFilter(input: HTMLInputElement): void {
+    const catalog = input.closest<HTMLElement>(".magic-item-catalog");
+    if (!catalog) return;
+    const query = input.value.trim().toLowerCase();
+    let eligible = 0;
+    let visible = 0;
+
+    catalog.querySelectorAll<HTMLElement>(".mic-group-block").forEach((block) => {
+      let blockVisible = 0;
+      block.querySelectorAll<HTMLElement>("li[data-item-name]").forEach((row) => {
+        const prefHidden = row.dataset.prefHidden === "true";
+        const name = row.dataset.itemName ?? (row.querySelector("a")?.textContent ?? "").toLowerCase();
+        const filterHidden = !prefHidden && Boolean(query) && !name.includes(query);
+        row.dataset.filterHidden = String(filterHidden);
+        row.hidden = prefHidden || filterHidden;
+        if (!prefHidden) eligible += 1;
+        if (!row.hidden) {
+          visible += 1;
+          blockVisible += 1;
+        }
+      });
+      block.hidden = blockVisible === 0;
+    });
+
+    const empty = catalog.querySelector<HTMLElement>("[data-mic-filter-empty]");
+    if (empty) empty.hidden = visible > 0 || eligible === 0;
+    const status = catalog.querySelector("[data-mic-filter-status]");
+    if (status) {
+      status.textContent = query ? `${visible} of ${eligible} match` : "";
+    }
+  }
+
+  function teardownMagicItemCatalog(): void {
+    micController?.abort();
+    micController = null;
+  }
+
+  function initMagicItemCatalog(): void {
+    teardownMagicItemCatalog();
+    const inputs = document.querySelectorAll<HTMLInputElement>("[data-mic-filter]");
+    if (inputs.length === 0) return;
+
+    micController = new AbortController();
+    const { signal } = micController;
+    inputs.forEach((input) => {
+      input.addEventListener("input", () => applyCatalogFilter(input), { signal });
+      if (input.value.trim()) applyCatalogFilter(input);
+    });
+    document.addEventListener(
+      "spheres:preferences-applied",
+      () => inputs.forEach((input) => applyCatalogFilter(input)),
+      { signal },
+    );
+  }
+
+  document.addEventListener("astro:before-swap", teardownMagicItemCatalog);
+  document.addEventListener("astro:page-load", initMagicItemCatalog);
+</script>
+
+<style is:global>
+  .magic-item-catalog .mic-filter {
+    margin: var(--sp-3) 0;
+  }
+  .magic-item-catalog .mic-filter-input {
+    width: 100%;
+    max-width: 24rem;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--clr-text);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+  .magic-item-catalog .mic-filter-input::placeholder {
+    color: var(--clr-muted);
+  }
+  @media (max-width: 768px) {
+    .magic-item-catalog .mic-filter-input {
+      max-width: none;
+      min-height: 44px;
+      font-size: 1rem;
+    }
+  }
+  .magic-item-catalog .mic-group-heading {
+    margin-top: var(--sp-4);
+    margin-bottom: var(--sp-1);
+  }
+  .magic-item-catalog .mic-group {
+    margin-top: 0;
+  }
+  .magic-item-catalog ul {
+    list-style: none;
+    margin: 0 0 var(--sp-4);
+    padding: 0;
+  }
+  .magic-item-catalog li {
+    padding: var(--sp-1) 0;
+    border-bottom: 1px solid var(--clr-border);
+    scroll-margin-top: calc(var(--header-h) + 8px);
+  }
+  .magic-item-catalog li small {
+    color: var(--clr-muted);
+  }
+  .magic-item-catalog li div {
+    font-size: var(--fs-sm);
+  }
+</style>

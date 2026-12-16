@@ -5,7 +5,7 @@ import {
   CLASS_FEATURES_RESET_EVENT,
   initializeClassPage,
   teardownClassPage,
-} from "../../src/lib/classPageClient";
+} from "../../src/pf1e/lib/classPageClient";
 
 const FEATURE = `
   <button type="button" class="trait-catalog-toggle is-collapsed" data-feature-id="bestial-trait" aria-expanded="false" aria-controls="bestial-trait-traits">Bestial Trait</button>

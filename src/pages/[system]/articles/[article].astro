@@ -1,26 +1,26 @@
 ---
 import { render } from "astro:content";
-import MagicItemArticleCatalog from "@/components/MagicItemArticleCatalog.astro";
-import ArticlePage from "@/layouts/ArticlePage.astro";
+import MagicItemArticleCatalog from "@/spheres/components/MagicItemArticleCatalog.astro";
+import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
 import { SYSTEMS } from "@/config/site";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   type ArticlePath,
   buildArticlePaths,
   getCanonicalArticleHref,
-} from "@/lib/articleRoutes";
+} from "@/spheres/lib/articleRoutes";
 import type { RenderedHeading } from "@/core/lib/articleToc";
-import { MAGIC_ITEM_CATALOG_HEADING } from "@/lib/magicItemCatalog";
+import { MAGIC_ITEM_CATALOG_HEADING } from "@/spheres/lib/magicItemCatalog";
 import {
   buildArticleMagicItemsIndex,
   getMagicItemsForArticle,
-} from "@/lib/magicItemCategories";
-import { supersededKeysByPolished } from "@/lib/editionCounterparts";
+} from "@/spheres/lib/magicItemCategories";
+import { supersededKeysByPolished } from "@/spheres/lib/editionCounterparts";
 import {
   buildWildMagicSphereTables,
   type WildMagicSphereTableLink,
-} from "@/lib/systemLanding";
-import type { ArticleEntry, MagicItemEntry, SphereEntry } from "@/lib/types";
+} from "@/spheres/lib/systemLanding";
+import type { ArticleEntry, MagicItemEntry, SphereEntry } from "@/spheres/types";
 import { url } from "@/core/lib/url";
 
 const WILD_MAGIC_TABLES_HEADING: RenderedHeading = {

@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BROWSE_SSR_CAP, browseSearchText } from "../../src/core/lib/browseRow";
-import { contentEntryKey } from "../../src/lib/entryIdentity";
-import { browseSearchText as featReExport } from "../../src/lib/featBrowse";
+import { GET } from "../../src/pages/magic-items/data.json";
+import * as entryStore from "../../src/spheres/entryStore";
+import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";
+import { browseSearchText as featReExport } from "../../src/spheres/lib/featBrowse";
 import {
   buildMagicItemBrowseRows,
   buildMagicItemSearchText,
@@ -9,10 +11,8 @@ import {
   magicItemCategoryOptions,
   magicItemSystemOptions,
   magicItemTagOptions,
-} from "../../src/lib/magicItemBrowse";
-import type { MagicItemEntry, TagEntry } from "../../src/lib/types";
-import { GET } from "../../src/pages/magic-items/data.json";
-import * as entryStore from "../../src/spheres/entryStore";
+} from "../../src/spheres/lib/magicItemBrowse";
+import type { MagicItemEntry, TagEntry } from "../../src/spheres/types";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id" | "name">,

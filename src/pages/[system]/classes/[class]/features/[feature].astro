@@ -1,15 +1,15 @@
 ---
 import { render } from "astro:content";
-import EntryDetailPage from "@/components/EntryDetailPage.astro";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
 import { url } from "@/core/lib/url";
 import {
   buildClassFeatureStaticPaths,
   type ClassFeaturePageProps,
-} from "@/lib/classFeatureRoutes";
-import { renderEntryDetailBody } from "@/lib/renderBody";
-import { resolveSystem } from "@/lib/systems";
-import { buildOrderedTagIds } from "@/lib/tags";
-import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry } from "@/lib/types";
+} from "@/spheres/lib/classFeatureRoutes";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { resolveSystem } from "@/core/lib/systems";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
 
 type Props = ClassFeaturePageProps;

@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { EventEmitter } from "node:events";
 import { glob } from "astro/loaders";
 import { createWikiLoader } from "@/core/content/wikiLoader";
-import { normalizeEntryData } from "@/lib/entryNormalization";
+import { normalizeEntryData } from "@/spheres/lib/entryNormalization";
 import { SPHERES_PLUGIN_REGISTRY } from "@/spheres/wikiPlugins";
 
 // Increase listener limit because Astro creates a watcher per book collection

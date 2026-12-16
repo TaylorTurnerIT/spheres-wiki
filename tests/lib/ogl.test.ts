@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import type { BookMeta } from "@/lib/types";
 import {
   buildAutoOglGroups,
   findMissingOglBooks,
@@ -10,6 +9,7 @@ import {
   isCommercialOglBook,
   normalizeOglTitle,
 } from "@/pf1e/lib/ogl";
+import type { BookMeta } from "@/spheres/types";
 
 const CONTENT_DIR = path.resolve(__dirname, "../../src/content");
 

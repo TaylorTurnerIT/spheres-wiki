@@ -1,7 +1,7 @@
 import { browseTailResponse } from "@/core/lib/browseRow";
-import { buildFeatBrowseRows } from "@/lib/featBrowse";
-import type { FeatEntry, SphereEntry } from "@/lib/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
+import { buildFeatBrowseRows } from "@/spheres/lib/featBrowse";
+import type { FeatEntry, SphereEntry } from "@/spheres/types";
 
 /** Tail rows for the feats catalog (see `browseTailResponse`). */
 export const GET = async () => {

@@ -3,13 +3,13 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import yaml from "yaml";
 import { SYSTEMS } from "../../src/config/site";
-import { inferFromPath } from "../../src/lib/inferFromPath";
+import { inferFromPath } from "../../src/spheres/lib/inferFromPath";
 import {
   buildSystemIndexLinks,
   buildSystemRulesGroups,
   buildWildMagicSphereTables,
   FLAGSHIP_ARTICLE_IDS,
-} from "../../src/lib/systemLanding";
+} from "../../src/spheres/lib/systemLanding";
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -22,7 +22,7 @@ import type {
   PowerEdition,
   SphereEntry,
   TagEntry,
-} from "../../src/lib/types";
+} from "../../src/spheres/types";
 
 const USOP_BOOK: BookMeta = {
   slug: "ultimate-spheres-of-power",

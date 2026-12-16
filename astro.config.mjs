@@ -14,8 +14,8 @@ import rehypeTableScroll from "./src/core/lib/rehypeTableScroll.ts";
 import remarkArticleHeadings from "./src/core/lib/remarkArticleHeadings.ts";
 import remarkStripBodySource from "./src/core/lib/remarkStripBodySource.ts";
 import remarkStripTocFlags from "./src/core/lib/remarkStripTocFlags.ts";
-import { CANONICAL_ARTICLE_ROUTES } from "./src/lib/articleRoutes.ts";
-import remarkEntryLinks from "./src/lib/remarkEntryLinks.ts";
+import { CANONICAL_ARTICLE_ROUTES } from "./src/spheres/lib/articleRoutes.ts";
+import remarkEntryLinks from "./src/spheres/lib/remarkEntryLinks.ts";
 
 // Astro/Vite legitimately attach many listeners to one dev FSWatcher in this
 // content-heavy repo. Raise the cap early so dev startup stays warning-free.
