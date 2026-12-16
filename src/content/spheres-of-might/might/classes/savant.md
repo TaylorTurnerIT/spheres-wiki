@@ -1,6 +1,6 @@
 ---
 id: savant
-name: Savant (Class Version)
+name: Savant
 tags: []
 casterTier: none
 babProgression: full

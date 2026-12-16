@@ -43,6 +43,7 @@ interface SphereCatalogDom {
   emptyEl: HTMLElement | null;
   emptyResetBtn: HTMLButtonElement | null;
   mobileToc: HTMLDetailsElement | null;
+  overviewCards: HTMLElement[];
   cards: HTMLElement[];
   sections: HTMLElement[];
   groups: HTMLElement[];
@@ -214,6 +215,11 @@ function querySphereDom(): SphereCatalogDom | null {
       "sphere-empty-reset",
     ) as HTMLButtonElement | null,
     mobileToc: root.querySelector<HTMLDetailsElement>(".sphere-mobile-toc"),
+    overviewCards: Array.from(
+      root.querySelectorAll<HTMLElement>(
+        ".sphere-overview .entry-card--collapsible",
+      ),
+    ),
     cards: Array.from(
       root.querySelectorAll<HTMLElement>(
         "[data-catalog-card], [data-sphere-catalog-card]",
@@ -688,7 +694,7 @@ function setAllCollapsibleCardsOpen(
   dom: SphereCatalogDom,
   open: boolean,
 ): void {
-  for (const card of dom.cards) {
+  for (const card of [...dom.overviewCards, ...dom.cards]) {
     if (card.classList.contains("entry-card--collapsible")) {
       setCollapsibleCardOpen(card, open);
     }
@@ -974,6 +980,7 @@ export function initializeSpherePage(): void {
     (card) => card.dataset.prefHidden === "true",
   );
   setAllCollapsibleCardsOpen(dom, state.view === "full");
+  dom.root.dataset.sphereReady = "true";
   if (dom.catalog) dom.catalog.dataset.sphereReady = "true";
   if (hasActiveFilters(state) || state.view !== "full" || hasPrefHidden) {
     applyFilters();

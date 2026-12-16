@@ -271,7 +271,8 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
     <style is:inline>
       @layer reset, tokens, base, prose, layout, components, utilities, overrides;
       .scroll-restoring { opacity: 0; }
-      :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body {
+      :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body,
+      :root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body {
         display: none;
       }
     </style>

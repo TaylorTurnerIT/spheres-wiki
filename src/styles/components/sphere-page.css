@@ -134,11 +134,6 @@
   .sphere-overview {
     margin-bottom: var(--sp-6);
   }
-  /* The tint is reserved for Base Abilities so they outrank catalog entries. */
-  .entry-card--base {
-    background: color-mix(in srgb, var(--clr-active) 6%, var(--clr-bg));
-    padding: var(--sp-4) var(--sp-5);
-  }
 
   /* Reference workbench bar */
   .sphere-workbench {

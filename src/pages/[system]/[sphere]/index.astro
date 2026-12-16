@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { extractEntrySummary } from '@/core/lib/entrySummary';
 import { url } from "@/core/lib/url";
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
 import SphereWorkbench from '@/spheres/components/SphereWorkbench.astro';
@@ -268,6 +269,7 @@ type RenderedOverviewItem =
       sourceBookTitle?: string;
       tagIds: string[];
       Content: any;
+      summary?: string;
       provenance?: string;
     };
 
@@ -332,6 +334,7 @@ const drawbackContentMap = new Map(drawbackRenderedList);
 
 const buildBaseAbilityItem = (t: TalentEntry): RenderedOverviewItem => {
   const tBook = bookMetaMap.get(t.sourceBook);
+  const summary = extractEntrySummary(talentBodyMap.get(t.id)) ?? undefined;
   return {
     kind: 'base-ability',
     id: t.id,
@@ -340,6 +343,7 @@ const buildBaseAbilityItem = (t: TalentEntry): RenderedOverviewItem => {
     sourceBookTitle: tBook?.title,
     tagIds: buildOrderedTagIds(t, bookMetaMap, tagMap, { currentSphereId: sphere.id }),
     Content: talentContentMap.get(t.id),
+    ...(summary ? { summary } : {}),
     provenance: compactProvenance(
       classifyChildCardProvenance(
         tBook,
@@ -546,23 +550,24 @@ const showGroupEyebrows = groups.length > 1;
               item.kind === 'markdown' ? (
                 <div class="entry-description" set:html={item.html} />
               ) : (
-                <div data-pagefind-weight="0.5">
-                  <EntryCard
-                    id={item.id}
-                    anchorOn="block"
-                    variant="base"
-                    showAnchorLink={true}
-                    name={item.name}
-                    sourceBookTitle={item.sourceBookTitle}
-                    tagIds={item.tagIds}
-                    Content={item.Content}
-                    href={item.href}
-                    tagMap={tagMap}
-                    bookMetaMap={bookMetaMap}
-                    system={system}
-                    provenance={item.provenance}
-                  />
-                </div>
+                <EntryCard
+                  id={item.id}
+                  anchorOn="block"
+                  showAnchorLink={true}
+                  collapsible={true}
+                  defaultOpen={true}
+                  summary={item.summary}
+                  pagefindWeight="0.5"
+                  name={item.name}
+                  sourceBookTitle={item.sourceBookTitle}
+                  tagIds={item.tagIds}
+                  Content={item.Content}
+                  href={item.href}
+                  tagMap={tagMap}
+                  bookMetaMap={bookMetaMap}
+                  system={system}
+                  provenance={item.provenance}
+                />
               ),
             )}
           </section>
