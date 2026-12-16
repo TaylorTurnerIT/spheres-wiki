@@ -15,11 +15,12 @@ import {
   worstPillContrast,
 } from "@/core/theme/colorPareto";
 import { auditThemePalette } from "@/core/theme/themeSynth";
+import { readLayeredCss } from "./readLayeredCss";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
-const rawGlobalCss = readSrc("src/styles/global.css");
+const rawGlobalCss = readLayeredCss();
 const css = rawGlobalCss.replace(/\/\*[\s\S]*?\*\//g, "");
 const flatCss = css.replace(/\s+/g, " ").replace(/\( /g, "(");
 
@@ -31,7 +32,7 @@ const AAA_THEMES = new Set(["light-high-contrast", "dark-high-contrast"]);
 const minContrastFor = (id: string) => (AAA_THEMES.has(id) ? 7.0 : 4.5);
 
 describe("design tokens and theme contrast", () => {
-  it("matches every built-in theme 1:1 between src/styles/global.css and src/config/themes.ts", () => {
+  it("matches every built-in theme 1:1 between src/styles/tokens.css and src/config/themes.ts", () => {
     expect(LIGHT_THEMES.map((t) => t.id)).toEqual([
       "light",
       "light-vellum",
@@ -71,7 +72,7 @@ describe("design tokens and theme contrast", () => {
     expect(Object.hasOwn(cssThemes, "dark-night-d")).toBe(false);
   });
 
-  it("keeps DEFAULT_TIER_MIXES identical to the tag-tier mixes in global.css", () => {
+  it("keeps DEFAULT_TIER_MIXES identical to the tag-tier mixes in layered stylesheets", () => {
     // The Theme Builder audits drafts with these mixes, so they must not drift
     // from what the tag pills actually render.
     expect(DEFAULT_TIER_MIXES).toHaveLength(4);
@@ -181,12 +182,12 @@ describe("design tokens and theme contrast", () => {
 
   it("does not reference the removed undefined colour tokens", () => {
     const sources = [
-      "src/styles/global.css",
-      "src/pages/tags/[tag].astro",
-      "src/pages/recent-changes/index.astro",
-      "src/core/components/ArticleTOC.astro",
-      "src/core/components/TableOfContents.astro",
-    ].map(readSrc);
+      rawGlobalCss,
+      readSrc("src/pages/tags/[tag].astro"),
+      readSrc("src/pages/recent-changes/index.astro"),
+      readSrc("src/core/components/ArticleTOC.astro"),
+      readSrc("src/core/components/TableOfContents.astro"),
+    ];
     for (const source of sources) {
       expect(source).not.toMatch(/--clr-(link|heading|system)\b/);
     }

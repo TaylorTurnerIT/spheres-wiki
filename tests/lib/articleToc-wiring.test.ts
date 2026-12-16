@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { readLayeredCss } from "./readLayeredCss";
 
 const rootDir = path.resolve(__dirname, "../../");
 const read = (p: string) => fs.readFileSync(path.join(rootDir, p), "utf8");
@@ -31,8 +32,8 @@ describe("ArticleTOC rename", () => {
     );
   });
 
-  it("global.css no longer references .local-toc", () => {
-    const content = read("src/styles/global.css");
+  it("layered styles no longer reference .local-toc", () => {
+    const content = readLayeredCss();
     expect(content).not.toContain(".local-toc");
   });
 

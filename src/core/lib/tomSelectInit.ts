@@ -9,7 +9,8 @@
  * fails the build on any bare `new TomSelect(` outside this file.
  *
  * What it centralizes:
- *  - the `import TomSelect` + `tom-select` CSS import (one home, not per page)
+ *  - the `import TomSelect` binding (one home, not per page; styles live in
+ *    `src/core/styles/tomSelect.css` imported from `src/styles/index.css`)
  *  - safe re-init: if the target element already carries a live TomSelect
  *    instance, it is destroyed before a new one is constructed. This makes the
  *    helper idempotent when a page re-runs its init on View Transitions.
@@ -45,7 +46,6 @@
  *   });
  */
 import TomSelect from "tom-select";
-import "tom-select/dist/css/tom-select.css";
 
 /** TomSelect settings passthrough — the constructor's own settings type. */
 type TomSelectSettings = ConstructorParameters<typeof TomSelect>[1];

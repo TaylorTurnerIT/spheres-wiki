@@ -6,6 +6,7 @@ import {
   CHANGELOG_ENTRIES,
   LATEST_ANNOUNCEMENT,
 } from "../../src/data/changelog";
+import { readLayeredCss } from "./readLayeredCss";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
@@ -36,7 +37,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(banner).not.toContain("data-sphere-image");
     expect(banner).toContain("initSystemCollageShuffle");
 
-    const globalCss = readSrc("src/styles/global.css");
+    const globalCss = readLayeredCss();
     expect(globalCss).toMatch(
       /\.gs-grid\s*\{[^}]*margin:\s*0 calc\(var\(--sp-5\) \* -1\) var\(--sp-5\);[^}]*padding:\s*0 var\(--sp-5\) var\(--sp-5\);[^}]*border-bottom:\s*1px solid var\(--clr-border\);/s,
     );
@@ -58,7 +59,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("allows entry header rows and source titles to wrap on mobile (#43)", () => {
-    const css = readSrc("src/styles/global.css");
+    const css = readLayeredCss();
     const headerTop = css.match(/\.talent-header-top\s*\{[^}]+\}/)?.[0] ?? "";
     const sourceRule = css.match(/\.talent-source\s*\{[^}]+\}/)?.[0] ?? "";
     expect(headerTop).toContain("flex-wrap: wrap");
@@ -86,7 +87,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const pkg = readSrc("package.json");
     const base = readSrc("src/core/layouts/Base.astro");
     const fonts = readSrc("src/styles/fonts.css");
-    const globalCss = readSrc("src/styles/global.css");
+    const globalCss = readLayeredCss();
     expect(pkg).not.toContain("patch-fontsource");
     expect(
       existsSync(
@@ -190,7 +191,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("coordinates theme transitions via View Transitions with reduced-motion fallback (#56)", () => {
     const switcher = readSrc("src/core/theme/themeSwitch.ts");
-    const css = readSrc("src/styles/global.css");
+    const css = readLayeredCss();
     expect(switcher).toContain("startViewTransition");
     expect(switcher).toContain("prefers-reduced-motion: reduce");
     expect(switcher).toContain("theme-switching");
@@ -199,7 +200,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("avoids unnecessary named heading transitions and isolates view-transition blend modes (#62)", () => {
     const heading = readSrc("src/core/components/PageHeading.astro");
-    const css = readSrc("src/styles/global.css");
+    const css = readLayeredCss();
     expect(heading).not.toContain("transition:name");
     expect(css).toContain("::view-transition-old(*)");
     expect(css).toContain("::view-transition-new(*)");
@@ -551,7 +552,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 });
 
 describe("tag pill box model", () => {
-  const css = readSrc("src/styles/global.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = readLayeredCss().replace(/\/\*[\s\S]*?\*\//g, "");
   /** Bodies of every rule whose selector is exactly `selector`. */
   const rules = (source: string, selector: string) =>
     [...source.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
@@ -591,7 +592,7 @@ describe("three-edition Power CSS contract", () => {
     "src/spheres/components/SpheresHeadStyle.astro",
   );
   // Biome wraps long selectors, so compare with collapsed whitespace.
-  const css = readSrc("src/styles/global.css")
+  const css = readLayeredCss()
     .replace(/\s+/g, " ")
     .replace(/\( /g, "(")
     .replace(/ \)/g, ")");
@@ -737,7 +738,7 @@ describe("unified tooltip contract", () => {
   it("drives both .tag-wrapper[data-tt-name] and [data-tooltip] through #global-tag-tooltip with unified styling", () => {
     const base = readSrc("src/core/layouts/Base.astro");
     const client = readSrc("src/core/lib/globalTooltipClient.ts");
-    const css = readSrc("src/styles/global.css");
+    const css = readLayeredCss();
 
     expect(base).toContain(
       'import { initGlobalTooltipRuntime } from "@/core/lib/globalTooltipClient"',
@@ -765,7 +766,7 @@ describe("unified tooltip contract", () => {
 describe("collapsible EntryCard accessibility contract", () => {
   it("uses a stretched disclosure button so tag links and detail links stay real clickable <a> elements without nested interactive controls", () => {
     const entryCard = readSrc("src/core/components/EntryCard.astro");
-    const css = readSrc("src/styles/global.css");
+    const css = readLayeredCss();
 
     expect(entryCard).toContain(
       "const showTitleLink = Boolean(href) && !collapsible;",
@@ -833,11 +834,15 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(crumb).toContain('aria-hidden="true"');
   });
 
-  it("isolates view-transition canvas background and keeps extended @media print at end of global.css", () => {
-    const css = readSrc("src/styles/global.css");
-    expect(css).toContain(
-      "html,\n::view-transition {\n  background-color: var(--clr-bg);",
+  it("isolates view-transition canvas background and keeps unlayered @media print last in styles/index.css", () => {
+    const indexCss = readSrc("src/styles/index.css");
+    const printCss = readSrc("src/styles/print.css");
+    const css = readLayeredCss();
+    expect(css).toMatch(
+      /html,\s*::view-transition\s*\{\s*background-color:\s*var\(--clr-bg\);/,
     );
+    expect(printCss).not.toContain("@layer ");
+    expect(indexCss.trim().endsWith('@import "./print.css";')).toBe(true);
     const lastPrint = css.lastIndexOf("@media print {");
     const lastMobile = css.lastIndexOf("@media (max-width: 360px)");
     expect(lastPrint).toBeGreaterThan(lastMobile);

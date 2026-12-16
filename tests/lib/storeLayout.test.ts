@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { readLayeredCss } from "./readLayeredCss";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
@@ -7,7 +8,7 @@ const readSrc = (relPath: string) =>
 const store = readSrc("src/pages/store/index.astro");
 const home = readSrc("src/pages/index.astro");
 const storeBar = readSrc("src/core/components/StoreBar.astro");
-const css = readSrc("src/styles/global.css");
+const css = readLayeredCss();
 
 describe("Store top showcase", () => {
   it("reuses the Home StoreBar without its header", () => {

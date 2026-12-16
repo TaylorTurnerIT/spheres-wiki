@@ -199,6 +199,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
 </div>
 
 <style is:global>
+  @layer components {
   .browse-controls {
     margin-bottom: var(--sp-3);
   }
@@ -320,67 +321,6 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
   .browse-filter-group-tags .ts-wrapper {
     width: 220px;
   }
-  .browse-filter-group .ts-control {
-    border-radius: var(--radius) !important;
-    border-color: var(--clr-border) !important;
-    background: var(--clr-bg) !important;
-    font-family: var(--font-body) !important;
-    font-size: var(--fs-xs) !important;
-    padding: 4px 28px 4px 8px !important;
-    min-height: unset !important;
-    box-shadow: none !important;
-    cursor: pointer;
-    color: var(--clr-text);
-  }
-  .browse-filter-group .ts-control.focus {
-    border-color: var(--clr-brand) !important;
-    box-shadow: 0 0 0 1px var(--clr-brand) !important;
-    outline: none !important;
-  }
-  .browse-filter-group .ts-control input {
-    font-family: var(--font-body) !important;
-    font-size: var(--fs-xs) !important;
-    color: var(--clr-text) !important;
-    min-width: 0 !important;
-  }
-  .browse-filter-group .ts-control input::placeholder {
-    color: var(--clr-muted) !important;
-  }
-  .browse-filter-group .ts-control .item {
-    color: var(--clr-text) !important;
-    font-size: var(--fs-xs) !important;
-  }
-  .browse-filter-group-tags .ts-control .item {
-    background: color-mix(in srgb, var(--clr-brand) 10%, transparent) !important;
-    border: 1px solid var(--clr-border) !important;
-    border-radius: 3px !important;
-    padding: 0 4px !important;
-    margin: 1px !important;
-  }
-  .browse-filter-group .ts-dropdown {
-    border-radius: var(--radius) !important;
-    border-color: var(--clr-border) !important;
-    background: var(--clr-surface) !important;
-    box-shadow: var(--shadow-floating) !important;
-    font-family: var(--font-body) !important;
-    font-size: var(--fs-xs) !important;
-    color: var(--clr-text) !important;
-    margin-top: 2px !important;
-  }
-  .browse-filter-group .ts-dropdown .option {
-    padding: 6px 10px !important;
-    color: var(--clr-text) !important;
-  }
-  .browse-filter-group .ts-dropdown .option:hover,
-  .browse-filter-group .ts-dropdown .option.active {
-    background: color-mix(in srgb, var(--clr-brand) 10%, transparent) !important;
-    color: var(--clr-text) !important;
-  }
-  .browse-filter-group .ts-dropdown .option.selected {
-    background: color-mix(in srgb, var(--clr-brand) 16%, transparent) !important;
-    color: var(--clr-brand) !important;
-    font-weight: 600;
-  }
 
   @media (max-width: 768px) {
     .browse-filters {
@@ -399,5 +339,6 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
     .browse-filter-group {
       width: 100%;
     }
+  }
   }
 </style>

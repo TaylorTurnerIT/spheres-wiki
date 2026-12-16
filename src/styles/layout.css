@@ -1,0 +1,644 @@
+@layer layout {
+  /* ── Layout shells ──────────────────────────────────────── */
+  .site-header-wrap {
+    background: var(--clr-bg);
+    border-bottom: 1px solid var(--clr-border);
+    position: sticky;
+    top: 0;
+    z-index: var(
+      --z-header
+    ); /* above page hover content (max 10); tooltip at 10000 sits above this */
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 0 var(--sp-6);
+    height: var(--header-h);
+    max-width: var(--max-w);
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .layout {
+    display: flex;
+    padding: 0 var(--sp-6) var(--sp-6);
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  /* ── Sidebar ────────────────────────────────────────────── */
+  .sidebar {
+    display: none; /* hidden by default — media queries show it where needed */
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    padding: var(--sp-3) var(--sp-2) var(--sp-3) 0;
+  }
+
+  @media (min-width: 1025px) {
+    .sidebar {
+      display: block;
+    }
+  }
+
+  .sidebar-inner {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+
+  /* ── Main ───────────────────────────────────────────────── */
+  .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Tab nav ────────────────────────────────────────────── */
+  .tab-nav {
+    display: flex;
+    gap: 3px;
+    padding: var(--sp-3) 0 0;
+    flex-wrap: wrap;
+  }
+  .tab {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    padding: 5px 12px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    border: 1px solid var(--clr-border);
+    border-bottom: none;
+    cursor: pointer;
+    background: var(--clr-bg);
+    color: var(--clr-ns, inherit);
+    transition: background 0.13s ease;
+    text-decoration: none;
+  }
+  .tab:hover:not(.active) {
+    background: color-mix(in srgb, var(--clr-text) 4%, var(--clr-bg));
+    text-decoration: none;
+  }
+  .tab.active {
+    background: var(--clr-surface);
+    z-index: 2;
+    margin-bottom: -1px;
+  }
+  .tab.active:hover {
+    text-decoration: underline;
+  }
+  /* Keep site tabs on one crisp row across desktop/tablet/mobile without awkward 2-row wrapping. */
+  .main > .tab-nav {
+    position: relative;
+    z-index: 1;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    /* Room for the active tab's overlap, which overflow-y would clip. */
+    padding-bottom: 1px;
+    margin-bottom: -1px;
+  }
+  .main > .tab-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .main > .tab-nav > .tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .main > .tab-nav > .tab:focus-visible {
+    outline-offset: -2px;
+  }
+  @media (min-width: 769px) and (max-width: 1260px) {
+    .main > .tab-nav > .tab {
+      padding: 5px 9px;
+    }
+  }
+
+  /* ── Content area ───────────────────────────────────────── */
+  .content-area {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
+    padding: var(--sp-4) var(--sp-5) var(--sp-5);
+    flex: 1;
+  }
+
+  /* ── Three-column inner layout ──────────────────────────── */
+  .inner-layout {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .inner-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  }
+
+  .inner-rail {
+    width: var(--rail-w);
+    flex-shrink: 0;
+    border-left: 1px solid var(--clr-border);
+    padding: var(--sp-4) var(--sp-3) var(--sp-5);
+    background: var(--clr-surface);
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .sidebar.open {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-modal);
+      width: 100%;
+      padding: var(--sp-4);
+      background: var(--clr-bg);
+      overflow-y: auto;
+    }
+    .inner-rail {
+      width: 140px;
+    }
+    /* NOTE: .hamburger/.sidebar-close/grid overrides live at the end of this
+     file — same-specificity base rules below would otherwise beat them. */
+  }
+
+  @media (max-width: 768px) {
+    .layout {
+      flex-direction: column;
+      padding: 0 var(--sp-3) var(--sp-3);
+    }
+    .inner-rail {
+      display: none;
+    }
+    .inner-content {
+      padding: var(--sp-3);
+    }
+    .tab-nav {
+      gap: 2px;
+    }
+    .tab-nav > .tab,
+    .main > .tab-nav > .tab {
+      font-size: var(--fs-2xs);
+      padding: 4px 8px;
+    }
+    .main > .tab-nav.has-overflow-right {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        #000 0,
+        #000 calc(100% - 24px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        #000 0,
+        #000 calc(100% - 24px),
+        transparent 100%
+      );
+    }
+    /* NOTE: .header-nav/grid overrides live at the end of
+     this file — same-specificity base rules below would otherwise beat them. */
+    .header-search-anchor {
+      display: none;
+    }
+  }
+
+  /* ── Header extras ──────────────────────────────────────── */
+  .site-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+  .site-title:hover {
+    text-decoration: none;
+  }
+  .site-logo-svg {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .site-title:hover .site-logo-svg {
+    transform: scale(1.06);
+  }
+  .logo-orb {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .logo-orb-power {
+    transition-delay: 0ms;
+  }
+  .logo-orb-might {
+    transition-delay: 55ms;
+  }
+  .logo-orb-guile {
+    transition-delay: 110ms;
+  }
+  .logo-orb-champ {
+    transition-delay: 165ms;
+  }
+  .site-title:hover .logo-orb-power {
+    transform: translate(4px, 4px) scale(1.2);
+  }
+  .site-title:hover .logo-orb-might {
+    transform: translate(-4px, 4px) scale(1.2);
+  }
+  .site-title:hover .logo-orb-guile {
+    transform: translate(4px, -4px) scale(1.2);
+  }
+  .site-title:hover .logo-orb-champ {
+    transform: translate(-4px, -4px) scale(1.2);
+  }
+  .site-title-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .site-title .name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--clr-brand);
+    letter-spacing: 0.02em;
+    display: block;
+    white-space: nowrap;
+  }
+  .header-search-anchor {
+    flex: 1 1 240px;
+    max-width: 560px;
+    min-width: 0;
+    margin: 0 auto;
+    position: relative;
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+  .header-search-anchor.header-search--fade {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .header-search-anchor.header-search--fade.is-scrolled-in {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 0 16px 0 14px;
+    height: 38px;
+    width: 100%;
+    pointer-events: all;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .search-bar:focus-within {
+    border-color: var(--clr-brand);
+    box-shadow: 0 0 0 2px var(--clr-brand);
+    background: var(--clr-surface);
+  }
+  .search-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--clr-muted);
+    flex-shrink: 0;
+    transition:
+      color 0.15s ease,
+      transform 0.1s ease;
+  }
+  .search-icon-btn:hover {
+    color: var(--clr-brand);
+  }
+  .search-bar input {
+    border: none;
+    background: none;
+    outline: none; /* focus handled by parent .search-bar:focus-within */
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--clr-text);
+    width: 100%;
+    padding: 0;
+  }
+  .search-bar input::placeholder {
+    color: var(--clr-muted);
+    opacity: 0.75;
+    font-style: italic;
+  }
+  .header-nav {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--fs-base);
+  }
+  .header-nav a {
+    color: var(--clr-brand);
+    white-space: nowrap;
+  }
+  .header-nav-queue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header-nav-queue[hidden],
+  .header-queue-count[hidden] {
+    display: none;
+  }
+  .header-queue-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.3em;
+    padding: 1px 6px;
+    border: 1px solid var(--clr-border);
+    border-radius: 999px;
+    background: var(--clr-surface);
+    color: var(--clr-active);
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  .unverified-import-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-3);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+  }
+  .unverified-import-banner a {
+    font-weight: 700;
+    color: var(--clr-active);
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+  .header-search-link {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--clr-brand);
+  }
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--clr-text);
+  }
+  .hamburger svg {
+    display: block;
+  }
+  .a11y-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--clr-brand);
+    padding: 0;
+    transform: translateY(-3px);
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
+  }
+  .a11y-trigger:hover {
+    border-color: var(--clr-brand);
+    background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
+  }
+  .a11y-trigger:focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 2px;
+  }
+
+  /* ── Sidebar Link Reset ────────────────────────────────── */
+  .article-sidebar a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ── Sidebar extras ─────────────────────────────────────── */
+  .sidebar-section {
+    margin-bottom: 16px;
+  }
+  .sidebar-section:last-child {
+    margin-bottom: 0;
+  }
+  .sidebar-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .sidebar-heading.nav {
+    color: var(--clr-brand);
+  }
+  .sidebar-heading:not(.nav) {
+    color: var(--clr-ns, inherit);
+  }
+  .sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidebar-links a {
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    padding: 1px 0;
+  }
+  .sidebar-links a.nav {
+    color: var(--clr-brand);
+  }
+  .sidebar-links a:not(.nav) {
+    color: var(--clr-ns, inherit);
+  }
+  /* Re-allow components like .article-toc to use their own hover styles */
+  .article-sidebar a:hover {
+    text-decoration: none;
+  }
+  a.sidebar-heading:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .sidebar-divider {
+    border: none;
+    border-top: 0.5px solid var(--clr-border);
+    margin: 10px 0;
+  }
+  .sidebar-close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    float: right;
+    margin: -6px -6px 0 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--clr-muted);
+  }
+  .sidebar-close:hover {
+    color: var(--clr-brand);
+    border-color: var(--clr-border);
+  }
+
+  /* ── Three-column layout ────────────────────────────────── */
+  .content-columns {
+    display: grid;
+    grid-template-columns: 1fr var(--rail-w);
+    gap: 24px;
+    align-items: start;
+  }
+  .content-main {
+    min-width: 0;
+  }
+  .content-main,
+  .article-content .content-body,
+  .pref-preview-card,
+  .browse-table-wrap,
+  .sp-results {
+    --fs-xl: calc(var(--fs-xl-base) * var(--content-scale));
+    --fs-lg: calc(var(--fs-lg-base) * var(--content-scale));
+    --fs-body: calc(var(--fs-body-base) * var(--content-scale));
+    --fs-md: calc(var(--fs-md-base) * var(--content-scale));
+    --fs-base: calc(var(--fs-base-base) * var(--content-scale));
+    --fs-sm: calc(var(--fs-sm-base) * var(--content-scale));
+    --fs-xs: max(0.75rem, calc(var(--fs-xs-base) * var(--content-scale)));
+    font-size: var(--fs-body);
+  }
+  .sphere-workbench,
+  .sphere-mobile-toc,
+  .archetypes-selector-group,
+  .tabbed-content > .tab-nav {
+    --fs-xl: var(--fs-xl-base);
+    --fs-lg: var(--fs-lg-base);
+    --fs-body: var(--fs-body-base);
+    --fs-md: var(--fs-md-base);
+    --fs-base: var(--fs-base-base);
+    --fs-sm: var(--fs-sm-base);
+    --fs-xs: var(--fs-xs-base);
+    font-size: var(--fs-body);
+  }
+  .right-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: start;
+    align-self: stretch;
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+    max-height: calc(100vh - var(--header-h) - 32px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1024px) {
+    .content-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ── Builder-active layout ─────────────────────────────── */
+  .builder-active .article-sidebar {
+    display: none;
+  }
+
+  /* ── Article Layout ────────────────────────────────────────── */
+  .article-layout {
+    display: flex;
+    gap: var(--content-gap, 2rem);
+    align-items: flex-start;
+    margin-top: 1.5rem;
+  }
+
+  .article-content .content-body {
+    flex: 1;
+    min-width: 0;
+    /* .entry-description scrolls horizontally elsewhere. Here that would clip
+     the full-width tab rule; tables scroll on their own, and long URLs wrap. */
+    overflow-x: visible;
+    overflow-wrap: break-word;
+  }
+
+  .article-content {
+    --rail-w: 200px;
+    --content-gap: 2rem;
+  }
+
+  .article-content .article-sidebar {
+    width: var(--rail-w);
+    flex-shrink: 0;
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    max-height: calc(100vh - var(--header-h) - 2rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+  }
+
+  /* rehypeTableScroll wraps Markdown and standalone raw HTML tables, so wide
+   tables scroll inside the wrapper and narrow tables still fill it. */
+  .table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    margin: 1em 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+  }
+  .table-scroll > table {
+    margin: 0;
+  }
+}

@@ -31,7 +31,10 @@ const ENTRY_CARD_ALLOWLIST = new Set([
   "src/core/components/EntryCard.astro",
   "src/pages/search/index.astro",
   "src/core/lib/searchClient.ts",
-  "src/styles/global.css",
+  "src/styles/components/entry-cards.css",
+  "src/styles/components/sphere-page.css",
+  "src/styles/overrides.css",
+  "src/styles/print.css",
 ]);
 
 // The sole home for `new TomSelect(...)`. Every dropdown constructs its

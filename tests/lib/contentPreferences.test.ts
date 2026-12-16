@@ -27,6 +27,7 @@ import {
 } from "../../src/spheres/lib/contentPreferences";
 import { applyDomPreferenceFilters } from "../../src/spheres/lib/preferencesDomClient";
 import type { PowerEdition } from "../../src/spheres/types";
+import { readLayeredCss } from "./readLayeredCss";
 
 function loadBook(slug: string) {
   const file = path.resolve(process.cwd(), "src/content", slug, "_book.yaml");
@@ -930,11 +931,8 @@ describe("Polished default Power edition", () => {
     expect(privacy).toContain("default Polished mode");
   });
 
-  it('ensures global.css hides [data-pref-hidden="true"] and .sphere-badge[hidden] cards', () => {
-    const globalCss = readFileSync(
-      path.resolve(process.cwd(), "src/styles/global.css"),
-      "utf8",
-    );
+  it('ensures layered styles hide [data-pref-hidden="true"] and .sphere-badge[hidden] cards', () => {
+    const globalCss = readLayeredCss();
     expect(globalCss).toMatch(
       /\[data-pref-hidden="true"\][^{]*\.sphere-badge\[hidden\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
     );

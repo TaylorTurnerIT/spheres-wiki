@@ -227,6 +227,7 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
 </WikiPage>
 
 <style>
+  @layer components {
   .content-columns--single {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -257,5 +258,6 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
   }
   .detail-toc-link:hover {
     color: var(--clr-active);
+  }
   }
 </style>

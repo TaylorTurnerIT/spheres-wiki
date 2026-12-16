@@ -1,0 +1,292 @@
+@layer prose {
+  /* ── Markdown prose base ──────────────────────────────── */
+  :is(.entry-description, .talent-body, .article-content) hr {
+    border: 0;
+    border-top: 1px solid var(--clr-border);
+    margin: var(--sp-4) 0;
+  }
+  :is(.entry-description, .talent-body, .article-content) code {
+    background: color-mix(in srgb, var(--clr-text) 7%, transparent);
+    border: 0.5px solid var(--clr-border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 0.9em;
+  }
+  :is(.entry-description, .talent-body, .article-content) pre {
+    background: color-mix(in srgb, var(--clr-text) 7%, transparent);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: var(--sp-3) var(--sp-4);
+    margin: var(--sp-3) 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+  :is(.entry-description, .talent-body, .article-content) pre code {
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    font-size: inherit;
+  }
+  details.legal-accordion,
+  :is(.entry-description, .talent-body, .article-content) details:not([class]) {
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    margin: var(--sp-3) 0;
+    padding: var(--sp-2) var(--sp-3);
+  }
+  details.legal-accordion > summary,
+  :is(.entry-description, .talent-body, .article-content)
+    details:not([class])
+    > summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--clr-text);
+  }
+  details.legal-accordion[open] > summary,
+  :is(.entry-description, .talent-body, .article-content)
+    details:not([class])[open]
+    > summary {
+    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid var(--clr-border);
+  }
+  :is(.entry-description, .talent-body, .article-content)
+    table
+    tbody
+    tr:nth-child(even) {
+    background: color-mix(in srgb, var(--clr-text) 3%, transparent);
+  }
+  .article-content .table-footnote {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    margin-top: var(--sp-2);
+  }
+
+  /* ── Entry description ──────────────────────────────────── */
+  .entry-description {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    margin-bottom: 18px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+  }
+  .entry-description p,
+  .talent-body p {
+    margin-bottom: 0.75em;
+  }
+  .entry-description p:last-child,
+  .talent-body p:last-child {
+    margin-bottom: 0;
+  }
+  .entry-description ul,
+  .entry-description ol,
+  .talent-body ul,
+  .talent-body ol {
+    padding-left: 1.4em;
+    margin-bottom: 0.75em;
+  }
+  .entry-description li,
+  .talent-body li {
+    margin-bottom: 0.25em;
+  }
+  .entry-description a:not(.talent-tag),
+  .talent-body a:not(.talent-tag),
+  .tag-tooltip-desc a:not(.talent-tag),
+  .browse-cell-summary a:not(.talent-tag) {
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+  .entry-description a:not(.talent-tag):hover,
+  .talent-body a:not(.talent-tag):hover,
+  .tag-tooltip-desc a:not(.talent-tag):hover,
+  .browse-cell-summary a:not(.talent-tag):hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .talent-body {
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    color: var(--clr-text);
+  }
+
+  /* ── Class page table headings ──────────────────────────── */
+  .class-table-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--clr-active);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--clr-border);
+  }
+
+  /* ── Markdown prose tables ──────────────────────────────── */
+  .entry-description table,
+  .talent-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-md);
+    margin: 12px 0;
+  }
+  .entry-description th,
+  .talent-body th {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    background: var(--clr-bg);
+    padding: 6px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--clr-border);
+  }
+  .entry-description td,
+  .talent-body td {
+    padding: 5px 10px;
+    border-bottom: 0.5px solid var(--clr-border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .entry-description tbody tr:last-child td,
+  .talent-body tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* ── Prose headings (rendered markdown) ─────────────────── */
+  .entry-description h1,
+  .entry-description h2,
+  .entry-description h3,
+  .entry-description h4,
+  .talent-body h1,
+  .talent-body h2,
+  .talent-body h3,
+  .talent-body h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--clr-active);
+    letter-spacing: 0.02em;
+    margin-top: 1.1em;
+    margin-bottom: 0.4em;
+    line-height: 1.2;
+  }
+  .entry-description h1,
+  .talent-body h1 {
+    font-size: var(--fs-xl);
+  }
+  .entry-description h2,
+  .talent-body h2 {
+    font-size: var(--fs-lg);
+  }
+  .entry-description h3,
+  .talent-body h3 {
+    font-size: var(--fs-md);
+  }
+  .entry-description h4,
+  .talent-body h4 {
+    font-size: var(--fs-base);
+  }
+
+  /* Markdown headings carry no class; component headings keep their own size. */
+  .article-content .content-body :is(h1, h2, h3, h4, h5, h6):not([class]) {
+    line-height: 1.25;
+  }
+  .article-content .content-body h1:not([class]) {
+    font-size: calc(1.65rem * var(--content-scale));
+  }
+  .article-content .content-body h2:not([class]) {
+    font-size: calc(1.45rem * var(--content-scale));
+    margin-top: var(--sp-7);
+  }
+  .article-content .content-body h3:not([class]) {
+    font-size: calc(1.2rem * var(--content-scale));
+    margin-top: var(--sp-6);
+  }
+  .article-content .content-body h4:not([class]) {
+    font-size: var(--fs-body);
+  }
+  .article-content .content-body h5:not([class]) {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    color: var(--clr-text);
+    margin: 1em 0 0.35em;
+  }
+  .article-content .content-body h6:not([class]) {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    margin: 1em 0 0.35em;
+  }
+  .article-content .content-body h1:not([class]),
+  .article-content .content-body h2:not([class]) {
+    border-bottom: 1px solid var(--clr-border);
+    padding-bottom: 0.35rem;
+  }
+
+  .article-content .content-body > :is(h1, h2, h3):first-child,
+  .article-content .tab-panel > :is(h1, h2, h3):first-child {
+    margin-top: 0;
+  }
+
+  /* ── Note boxes ──────────────────────────────────────────── */
+  .article-content blockquote,
+  .entry-description blockquote,
+  .talent-body blockquote,
+  .article-content .wiki-note,
+  .entry-description .wiki-note {
+    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
+    border-left: 3px solid var(--clr-active);
+    border-radius: 0 4px 4px 0;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    font-size: var(--fs-body);
+    font-weight: 400;
+  }
+
+  .article-content blockquote > :first-child,
+  .entry-description blockquote > :first-child,
+  .talent-body blockquote > :first-child,
+  .article-content .wiki-note > :first-child,
+  .entry-description .wiki-note > :first-child {
+    margin-top: 0;
+  }
+
+  .article-content blockquote > :last-child,
+  .entry-description blockquote > :last-child,
+  .talent-body blockquote > :last-child,
+  .article-content .wiki-note p:last-child,
+  .entry-description .wiki-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .entry-description blockquote :is(h1, h2, h3, h4):not([class]),
+  .talent-body blockquote :is(h1, h2, h3, h4):not([class]),
+  .article-content .content-body blockquote :is(h1, h2, h3, h4):not([class]) {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+  }
+  .entry-description
+    blockquote
+    :is(h1, h2, h3, h4):not([class]):not(:first-child),
+  .talent-body blockquote :is(h1, h2, h3, h4):not([class]):not(:first-child),
+  .article-content
+    .content-body
+    blockquote
+    :is(h1, h2, h3, h4):not([class]):not(:first-child) {
+    margin-top: 0.75em;
+  }
+}

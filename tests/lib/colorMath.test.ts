@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "@/config/themes";
 import {
@@ -42,11 +41,9 @@ import {
   synthesizeNeutrals,
   synthesizeTheme,
 } from "@/core/theme/themeSynth";
+import { readLayeredCss } from "./readLayeredCss";
 
-const GLOBAL_CSS = readFileSync(
-  new URL("../../src/styles/global.css", import.meta.url),
-  "utf8",
-);
+const GLOBAL_CSS = readLayeredCss();
 
 describe("colorMath.ts", () => {
   it("parses 3- and 6-digit hex colors and formats normalized #rrggbb", () => {
@@ -121,7 +118,7 @@ describe("colorMath.ts", () => {
 });
 
 describe("colorPareto.ts", () => {
-  it("parses every theme and four tag-tier mixes from src/styles/global.css", () => {
+  it("parses every theme and four tag-tier mixes from layered site CSS", () => {
     const { themes, themePolarity, isDark, tierMixes } =
       parseThemePalettes(GLOBAL_CSS);
     expect(Object.keys(themes)).toEqual(THEMES.map((t) => t.id));

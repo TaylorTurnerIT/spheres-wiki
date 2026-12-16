@@ -22,7 +22,7 @@ import {
 } from "../src/core/theme/themeSynth.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const GLOBAL_CSS_PATH = path.resolve(__dirname, "../src/styles/global.css");
+const STYLES_INDEX_PATH = path.resolve(__dirname, "../src/styles/index.css");
 
 const HELP_TEXT = `Spheres Wiki Palette Tool
 
@@ -30,7 +30,7 @@ Usage:
   bun scripts/palette-tool.mjs <command> [options]
 
 Commands:
-  audit       Audit live accent tokens in src/styles/global.css
+  audit       Audit live accent tokens in src/styles/tokens.css
               [--theme <theme-id|all>] [--json]
 
   eval        Evaluate one or more candidate hexes against live theme tokens
@@ -58,7 +58,13 @@ Examples:
 `;
 
 function loadGlobalCss() {
-  return readFileSync(GLOBAL_CSS_PATH, "utf8");
+  const indexDir = path.dirname(STYLES_INDEX_PATH);
+  const indexSrc = readFileSync(STYLES_INDEX_PATH, "utf8");
+  const chunks = [];
+  for (const match of indexSrc.matchAll(/@import\s+["']([^"']+)["']\s*;/g)) {
+    chunks.push(readFileSync(path.resolve(indexDir, match[1]), "utf8"));
+  }
+  return chunks.join("\n");
 }
 
 function fmt(value, digits = 2) {

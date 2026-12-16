@@ -1,0 +1,513 @@
+@layer tokens {
+  /* ── Design tokens ──────────────────────────────────────── */
+  :root {
+    /* Surface */
+    --clr-bg: #e3ddd6;
+    --clr-surface: #ede8df;
+    --clr-border: #c0b9b0;
+
+    /* Text */
+    --clr-text: #1c1c1c;
+    --clr-muted: #5c524d;
+
+    /* Brand */
+    --clr-brand: #990000;
+
+    /* Namespace accents */
+    --clr-power: #174b93;
+    --clr-might: #8f2d00;
+    --clr-guile: #5a2d96;
+    --clr-champ: #165a1c;
+
+    /* Typography */
+    --font-display: "Cinzel", "Cinzel Fallback", Georgia, serif;
+    --font-body: "Crimson Text", "Crimson Text Fallback", Georgia, serif;
+
+    /* Type scale */
+    --content-scale: 1;
+    --fs-xl-base: 1.3rem; /* 20px        — site title              */
+    --fs-lg-base: 1.125rem; /* 18px        — prose h2                */
+    --fs-body-base: clamp(
+      1rem,
+      0.95rem +
+      0.25vw,
+      1.125rem
+    ); /* 16→18px fluid — body prose      */
+    --fs-md-base: clamp(
+      0.9375rem,
+      0.9rem +
+      0.25vw,
+      1rem
+    ); /* 15→16px fluid — talent, nav     */
+    --fs-base-base: 0.875rem; /* 14px        — compact nav links       */
+    --fs-sm-base: 0.8125rem; /* 13px        — sidebar, tabs           */
+    --fs-xs-base: 0.75rem; /* 12px        — metadata, callouts      */
+
+    --fs-xl: var(--fs-xl-base);
+    --fs-lg: var(--fs-lg-base);
+    --fs-body: var(--fs-body-base);
+    --fs-md: var(--fs-md-base);
+    --fs-base: var(--fs-base-base);
+    --fs-sm: var(--fs-sm-base);
+    --fs-xs: var(--fs-xs-base);
+    --fs-2xs: 0.75rem; /* 12px        — small labels (was 11px) */
+    --fs-3xs: 0.75rem; /* 12px        — micro caps (was 10px)   */
+
+    /* Radius scale */
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --radius: var(--radius-md);
+    --radius-lg: 6px;
+    --radius-xl: 10px;
+    --radius-pill: 999px;
+
+    /* Z-index scale */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-sticky: 20;
+    --z-dropdown: 40;
+    --z-header: 50;
+    --z-modal: 100;
+    --z-floating: 200;
+    --z-skip: 9999;
+    --z-tooltip: 10000;
+
+    /* Layout */
+    --sidebar-w: 210px;
+    --rail-w: 180px;
+    --max-w: 1440px;
+    --header-h: 3.5rem; /* sticky offsets reference this, not a hardcoded value */
+
+    /* Active system color — defaults to brand, overridden per-page by [data-system] */
+    --clr-active: #990000;
+
+    /* CTA */
+    --clr-cta: #196424;
+
+    /* Tag semantic color buckets. Bucket 1 (entry type) borrows the system
+     accents. Bucket 2 (tier) is declared on .talent-tag, because it derives
+     from the element's own --clr-ns. Bucket 3 is the PF1e rules descriptor. */
+    --clr-tag-rules: #8c1d40; /* crimson: Ex / Su / Sp */
+    /* Bucket 4: sphere cross-reference → auto-gen uses var(--clr-{system}) */
+
+    /* Spacing scale */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-7: 32px; /* section-group rhythm */
+    --sp-8: 48px; /* major section break  */
+
+    /* Elevation — shadow only on hover/floating; rest state is border-defined */
+    --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.1); /* card hover            */
+    --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.15); /* dropdowns, popovers   */
+    --shadow-lifted: 0 12px 24px -8px rgba(0, 0, 0, 0.2); /* store-card hover    */
+  }
+
+  /* ── Color themes ─────────────────────────────────────────
+   Light (default) uses :root tokens above.
+   Built-in presets match src/config/themes.ts 1:1 (enforced by tests).
+   All text pairs target WCAG AA (≥4.5:1 body, ≥3:1 large/border UI;
+   the High-Contrast presets target WCAG AAA ≥7.0:1). */
+  :root,
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="light-vellum"] {
+    color-scheme: light;
+    --clr-bg: #e5dfd6;
+    --clr-surface: #f1ebe1;
+    --clr-border: #c4bdb2;
+    --clr-text: #1b1814;
+    --clr-muted: #59554e;
+    --clr-brand: #7d0419;
+    --clr-power: #0c559e;
+    --clr-might: #844007;
+    --clr-guile: #643d7f;
+    --clr-champ: #04613b;
+    --clr-active: #7d0419;
+    --clr-cta: #04613b;
+    --clr-tag-rules: #6e0d42;
+  }
+  :root[data-theme="light-sage"] {
+    color-scheme: light;
+    --clr-bg: #d7dfd7;
+    --clr-surface: #e2ebe2;
+    --clr-border: #b4beb4;
+    --clr-text: #000100;
+    --clr-muted: #2a2f2a;
+    --clr-brand: #07494c;
+    --clr-power: #0c559e;
+    --clr-might: #903208;
+    --clr-guile: #6d377d;
+    --clr-champ: #106221;
+    --clr-active: #07494c;
+    --clr-cta: #106221;
+    --clr-tag-rules: #67212d;
+  }
+  :root[data-theme="light-slate"] {
+    color-scheme: light;
+    --clr-bg: #dbe4ed;
+    --clr-surface: #e6f0fa;
+    --clr-border: #b7c3cd;
+    --clr-text: #1b2024;
+    --clr-muted: #545c63;
+    --clr-brand: #1a2c95;
+    --clr-power: #085b87;
+    --clr-might: #844007;
+    --clr-guile: #763c74;
+    --clr-champ: #00672d;
+    --clr-active: #1a2c95;
+    --clr-cta: #00672d;
+    --clr-tag-rules: #730927;
+  }
+  :root[data-theme="light-linen"] {
+    color-scheme: light;
+    --clr-bg: #ede1d4;
+    --clr-surface: #faecdf;
+    --clr-border: #cdbeb0;
+    --clr-text: #231e19;
+    --clr-muted: #645a50;
+    --clr-brand: #6b2005;
+    --clr-power: #08598f;
+    --clr-might: #7a4800;
+    --clr-guile: #6f3f7d;
+    --clr-champ: #046737;
+    --clr-active: #6b2005;
+    --clr-cta: #046737;
+    --clr-tag-rules: #742e3f;
+  }
+  :root[data-theme="light-lavender"] {
+    color-scheme: light;
+    --clr-bg: #e5e2ed;
+    --clr-surface: #f1edfa;
+    --clr-border: #c1bdcb;
+    --clr-text: #201e24;
+    --clr-muted: #5d5a63;
+    --clr-brand: #671353;
+    --clr-power: #0a5292;
+    --clr-might: #774200;
+    --clr-guile: #53407d;
+    --clr-champ: #04613b;
+    --clr-active: #671353;
+    --clr-cta: #04613b;
+    --clr-tag-rules: #9a1b39;
+  }
+  :root[data-theme="light-moss"] {
+    color-scheme: light;
+    --clr-bg: #e3e5d4;
+    --clr-surface: #eff1df;
+    --clr-border: #c1c3b0;
+    --clr-text: #1f2019;
+    --clr-muted: #5c5d51;
+    --clr-brand: #056641;
+    --clr-power: #00558a;
+    --clr-might: #803a05;
+    --clr-guile: #6a3a78;
+    --clr-champ: #425607;
+    --clr-active: #056641;
+    --clr-cta: #425607;
+    --clr-tag-rules: #73092c;
+  }
+  :root[data-theme="light-rose"] {
+    color-scheme: light;
+    --clr-bg: #efdede;
+    --clr-surface: #fbeaea;
+    --clr-border: #cfbcbc;
+    --clr-text: #251d1d;
+    --clr-muted: #645757;
+    --clr-brand: #64223f;
+    --clr-power: #08598f;
+    --clr-might: #844007;
+    --clr-guile: #6b4080;
+    --clr-champ: #046737;
+    --clr-active: #64223f;
+    --clr-cta: #046737;
+    --clr-tag-rules: #740c15;
+  }
+  :root[data-theme="light-high-contrast"] {
+    color-scheme: light;
+    --clr-bg: #ece9e4;
+    --clr-surface: #f6f3ed;
+    --clr-border: #ada9a3;
+    --clr-text: #161512;
+    --clr-muted: #4c4a46;
+    --clr-brand: #100475;
+    --clr-power: #053c59;
+    --clr-might: #5f2108;
+    --clr-guile: #4f1d4a;
+    --clr-champ: #1a4216;
+    --clr-active: #100475;
+    --clr-cta: #1a4216;
+    --clr-tag-rules: #38010e;
+  }
+  :root[data-theme="light-aon"] {
+    color-scheme: light;
+    --clr-bg: #e7e8e9;
+    --clr-surface: #f2f3f5;
+    --clr-border: #c2c3c5;
+    --clr-text: #1f1f20;
+    --clr-muted: #5d5e5e;
+    --clr-brand: #7d0515;
+    --clr-power: #08598f;
+    --clr-might: #7b4704;
+    --clr-guile: #6b4080;
+    --clr-champ: #046737;
+    --clr-active: #7d0515;
+    --clr-cta: #046737;
+    --clr-tag-rules: #6e0d42;
+  }
+  :root[data-theme="dark-night"] {
+    color-scheme: dark;
+    --clr-bg: #131a2b;
+    --clr-surface: #1e2942;
+    --clr-border: #3a4a6e;
+    --clr-text: #e6ecf8;
+    --clr-muted: #aebbd8;
+    --clr-brand: #8fb0ff;
+    --clr-power: #19dae3;
+    --clr-might: #f0934e;
+    --clr-guile: #c09bf5;
+    --clr-champ: #6fd27d;
+    --clr-active: #8fb0ff;
+    --clr-cta: #6fd27d;
+    --clr-tag-rules: #f08ba0;
+    --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.5);
+    --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.6);
+    --shadow-lifted: 0 12px 24px -8px rgba(0, 0, 0, 0.65);
+  }
+  :root[data-theme="dark-parchment"] {
+    color-scheme: dark;
+    --clr-bg: #1f1410;
+    --clr-surface: #2b1f1a;
+    --clr-border: #53443d;
+    --clr-text: #eee6dc;
+    --clr-muted: #c1b3a9;
+    --clr-brand: #f8b955;
+    --clr-power: #5dbbff;
+    --clr-might: #f58f6e;
+    --clr-guile: #bf9adf;
+    --clr-champ: #78c38e;
+    --clr-active: #f8b955;
+    --clr-cta: #78c38e;
+    --clr-tag-rules: #ff8dac;
+  }
+  :root[data-theme="dark-smoked-umber"] {
+    color-scheme: dark;
+    --clr-bg: #1c1613;
+    --clr-surface: #26201d;
+    --clr-border: #4e443d;
+    --clr-text: #eee6de;
+    --clr-muted: #bfb3aa;
+    --clr-brand: #eec265;
+    --clr-power: #64bbff;
+    --clr-might: #ef9164;
+    --clr-guile: #c19ade;
+    --clr-champ: #61c58a;
+    --clr-active: #eec265;
+    --clr-cta: #61c58a;
+    --clr-tag-rules: #fd8aa0;
+  }
+  :root[data-theme="dark-mahogany"] {
+    color-scheme: dark;
+    --clr-bg: #1e1312;
+    --clr-surface: #2a1e1c;
+    --clr-border: #52423f;
+    --clr-text: #ede6e0;
+    --clr-muted: #c1b2ac;
+    --clr-brand: #f4d578;
+    --clr-power: #68baff;
+    --clr-might: #ed9260;
+    --clr-guile: #c199de;
+    --clr-champ: #71c988;
+    --clr-active: #f4d578;
+    --clr-cta: #71c988;
+    --clr-tag-rules: #f98699;
+  }
+  :root[data-theme="dark-vellum-slate"] {
+    color-scheme: dark;
+    --clr-bg: #1a1715;
+    --clr-surface: #25211e;
+    --clr-border: #4a443f;
+    --clr-text: #f2eae0;
+    --clr-muted: #beb5ac;
+    --clr-brand: #f0ce7c;
+    --clr-power: #54b9ff;
+    --clr-might: #f19059;
+    --clr-guile: #c298e3;
+    --clr-champ: #57c689;
+    --clr-active: #f0ce7c;
+    --clr-cta: #57c689;
+    --clr-tag-rules: #ffa3af;
+  }
+  :root[data-theme="dark-obsidian"] {
+    color-scheme: dark;
+    --clr-bg: #13181d;
+    --clr-surface: #1e2328;
+    --clr-border: #3c4249;
+    --clr-text: #dde2e6;
+    --clr-muted: #a9afb5;
+    --clr-brand: #e3b835;
+    --clr-power: #35c8e4;
+    --clr-might: #f79068;
+    --clr-guile: #b0a7ff;
+    --clr-champ: #76ca8a;
+    --clr-active: #e3b835;
+    --clr-cta: #76ca8a;
+    --clr-tag-rules: #f89fbd;
+  }
+  :root[data-theme="dark-forest"] {
+    color-scheme: dark;
+    --clr-bg: #0d1b14;
+    --clr-surface: #17261f;
+    --clr-border: #34473d;
+    --clr-text: #d9e5de;
+    --clr-muted: #a3b3aa;
+    --clr-brand: #deac27;
+    --clr-power: #35c8e4;
+    --clr-might: #fc956d;
+    --clr-guile: #b0a7ff;
+    --clr-champ: #76ca8a;
+    --clr-active: #deac27;
+    --clr-cta: #76ca8a;
+    --clr-tag-rules: #f89fbd;
+  }
+  :root[data-theme="dark-plum"] {
+    color-scheme: dark;
+    --clr-bg: #191526;
+    --clr-surface: #242133;
+    --clr-border: #433f56;
+    --clr-text: #e3e1f0;
+    --clr-muted: #b0adc1;
+    --clr-brand: #15d9d1;
+    --clr-power: #6dbbfe;
+    --clr-might: #eca15c;
+    --clr-guile: #c5a0f4;
+    --clr-champ: #8cc778;
+    --clr-active: #15d9d1;
+    --clr-cta: #8cc778;
+    --clr-tag-rules: #fe849a;
+  }
+  :root[data-theme="dark-high-contrast"] {
+    color-scheme: dark;
+    --clr-bg: #060b10;
+    --clr-surface: #0f151b;
+    --clr-border: #444c54;
+    --clr-text: #e3e9ee;
+    --clr-muted: #aeb6bc;
+    --clr-brand: #f7d856;
+    --clr-power: #51c9e8;
+    --clr-might: #f99d70;
+    --clr-guile: #b4acfc;
+    --clr-champ: #79cd96;
+    --clr-active: #f7d856;
+    --clr-cta: #79cd96;
+    --clr-tag-rules: #fcb2ca;
+  }
+  :root[data-theme="dark-aon"] {
+    color-scheme: dark;
+    --clr-bg: #131517;
+    --clr-surface: #1e2022;
+    --clr-border: #3f4143;
+    --clr-text: #e0e1e3;
+    --clr-muted: #acaeb0;
+    --clr-brand: #fa8180;
+    --clr-power: #3bc7e9;
+    --clr-might: #eca15c;
+    --clr-guile: #b0a7ff;
+    --clr-champ: #6fcb90;
+    --clr-active: #fa8180;
+    --clr-cta: #6fcb90;
+    --clr-tag-rules: #f991d3;
+  }
+  :root[data-theme="dark-orc"] {
+    color-scheme: dark;
+    --clr-bg: #070f06;
+    --clr-surface: #111910;
+    --clr-border: #313c30;
+    --clr-text: #d9e1d8;
+    --clr-muted: #a4afa3;
+    --clr-brand: #bdc84a;
+    --clr-power: #49c4f0;
+    --clr-might: #f39c69;
+    --clr-guile: #b0a7ff;
+    --clr-champ: #58cda2;
+    --clr-active: #bdc84a;
+    --clr-cta: #58cda2;
+    --clr-tag-rules: #f89fbd;
+  }
+  /* Dark elevation shadows shared by all dark presets and dark custom themes. */
+  :root[data-polarity="dark"],
+  :root[data-theme="custom"][data-polarity="dark"] {
+    --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.5);
+    --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.6);
+    --shadow-lifted: 0 12px 24px -8px rgba(0, 0, 0, 0.65);
+  }
+
+  /* ── Namespace custom property ─────────────────────────── */
+  .power {
+    --clr-ns: var(--clr-power);
+  }
+  .might {
+    --clr-ns: var(--clr-might);
+  }
+  .guile {
+    --clr-ns: var(--clr-guile);
+  }
+  .champ {
+    --clr-ns: var(--clr-champ);
+  }
+
+  /* ── Active system color overrides ─────────────────────── */
+  [data-system="power"] {
+    --clr-active: var(--clr-power);
+    --clr-ns: var(--clr-power);
+  }
+  [data-system="might"] {
+    --clr-active: var(--clr-might);
+    --clr-ns: var(--clr-might);
+  }
+  [data-system="guile"] {
+    --clr-active: var(--clr-guile);
+    --clr-ns: var(--clr-guile);
+  }
+  [data-system="champions"] {
+    --clr-active: var(--clr-champ);
+    --clr-ns: var(--clr-champ);
+  }
+
+  /* Tag-tier derived tokens. The .theme-preview aliases keep the Theme Builder
+   preview on its own polarity, whatever polarity the page has. */
+  .talent-tag,
+  :root .theme-preview[data-polarity="light"] .talent-tag {
+    --clr-tag-tier-base: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 55%,
+      #000 45%
+    ); /* Base Ability — dark system */
+    --clr-tag-tier-basic: var(--clr-ns, var(--clr-brand)); /* Basic talent */
+    --clr-tag-tier-adv: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 60%,
+      #152 40%
+    ); /* Advanced talent — muted system */
+  }
+  /* Dark accents are pastels: lighten the tiers instead of mixing in black. */
+  @media screen {
+    :root[data-polarity="dark"] .talent-tag,
+    :root .theme-preview[data-polarity="dark"] .talent-tag {
+      --clr-tag-tier-base: color-mix(
+        in srgb,
+        var(--clr-ns, var(--clr-brand)) 55%,
+        var(--clr-text) 45%
+      );
+      --clr-tag-tier-adv: color-mix(
+        in srgb,
+        var(--clr-ns, var(--clr-brand)) 70%,
+        #cfe8d8 30%
+      );
+    }
+  }
+}

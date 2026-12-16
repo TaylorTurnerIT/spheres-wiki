@@ -1,0 +1,108 @@
+/* ── Print: always render on clean white paper (SPEC T28) ───────
+   Keep after responsive rules so print layout overrides mobile rules cleanly. */
+/* biome-ignore-start lint/complexity/noImportantStyles: print must override inline custom dark theme tokens and mobile media rules */
+/* biome-ignore-start lint/style/noDescendingSpecificity: print reset intentionally overrides earlier component and prose selectors */
+@media print {
+  :root,
+  :root[data-polarity="dark"],
+  :root[data-theme="custom"][data-polarity="dark"] {
+    color-scheme: light !important;
+    --clr-bg: #fff !important;
+    --clr-surface: #fff !important;
+    --clr-border: #c0b9b0 !important;
+    --clr-text: #1c1c1c !important;
+    --clr-muted: #5c524d !important;
+    --clr-brand: #990000 !important;
+    --clr-power: #174b93 !important;
+    --clr-might: #8f2d00 !important;
+    --clr-guile: #5a2d96 !important;
+    --clr-champ: #165a1c !important;
+    --clr-active: #990000 !important;
+    --clr-cta: #196424 !important;
+    --clr-tag-rules: #8c1d40 !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .theme-cycle-btn,
+  .site-header-wrap,
+  .sidebar,
+  .sidebar-toggle,
+  #sidebar-toggle,
+  .mobile-search-btn,
+  .tab-nav,
+  #scroll-to-top,
+  .skip-link,
+  .browse-controls,
+  .browse-jump-row,
+  .browse-table-bar,
+  .browse-active-bar,
+  .feats-tail-status,
+  .sphere-workbench,
+  .mobile-toc,
+  .article-mobile-toc,
+  .sphere-mobile-toc,
+  .archetype-swapper,
+  .edition-switcher,
+  .entry-card-actions,
+  .entry-copy-btn,
+  .entry-header-detail-link,
+  .right-rail,
+  .article-sidebar,
+  .site-footer {
+    display: none !important;
+  }
+  .layout,
+  .content-columns {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .sphere-columns {
+    grid-template-columns: 1fr !important;
+  }
+  .content-area {
+    background: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .entry-card--collapsible > .entry-card-body,
+  .entry-card--collapsible > .entry-card-body[hidden] {
+    display: block !important;
+    content-visibility: visible !important;
+    padding: var(--sp-4) var(--sp-5) !important;
+  }
+  .section-entries {
+    display: block !important;
+    grid-template-rows: none !important;
+    opacity: 1 !important;
+  }
+  .class-table-wrapper,
+  .browse-table-wrap {
+    overflow: visible !important;
+  }
+  table {
+    break-inside: auto;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr,
+  thead,
+  .entry-card-block,
+  .callout {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .section-heading {
+    break-after: avoid;
+  }
+}
+/* biome-ignore-end lint/style/noDescendingSpecificity: print reset intentionally overrides earlier component and prose selectors */
+/* biome-ignore-end lint/complexity/noImportantStyles: print must override inline custom dark theme tokens and mobile media rules */
