@@ -3,11 +3,13 @@
 // and an SSR/SSG site contract (virtual:wiki-config/site) so global client bundles
 // never pull full site descriptions or navigation trees.
 
+/** @public Top-level navigation link descriptor. */
 export interface WikiNavItem {
   readonly label: string;
   readonly href: string;
 }
 
+/** @public Getting-started guide card descriptor for a game system. */
 export interface WikiSystemGuide {
   readonly title: string;
   readonly sidebarLabel?: string;
@@ -39,6 +41,7 @@ export interface WikiSystemConfig {
   readonly routableClasses?: boolean;
 }
 
+/** @public Per-system accent token definition for theme synthesis and swatches. */
 export interface WikiSystemAccent {
   readonly id: string;
   readonly cssKey: string;
@@ -47,11 +50,26 @@ export interface WikiSystemAccent {
   readonly linkedToken?: string;
 }
 
+/** @public Cross-subdomain partner wiki descriptor. */
 export interface WikiNetworkSite {
   readonly id: string;
   readonly label: string;
   readonly origin: string;
   readonly accentColor: string;
+}
+
+/** @public Light or dark polarity of a theme preset or custom palette. */
+export type WikiThemePolarity = "light" | "dark";
+
+/** @public Single built-in theme preset definition. */
+export interface WikiThemeDefinition {
+  readonly id: string;
+  readonly label: string;
+  readonly description: string;
+  readonly polarity: WikiThemePolarity;
+  readonly isDefault?: boolean;
+  readonly heroVariant: string;
+  readonly tokens: Readonly<Record<string, string>>;
 }
 
 export interface WikiThemeConfig {
@@ -62,6 +80,11 @@ export interface WikiThemeConfig {
   readonly builderHref: string;
   readonly tokenKeys: readonly string[];
   readonly systemAccents: readonly WikiSystemAccent[];
+  readonly themes: readonly WikiThemeDefinition[];
+  readonly lightThemes: readonly WikiThemeDefinition[];
+  readonly darkThemes: readonly WikiThemeDefinition[];
+  readonly themeById: Readonly<Record<string, WikiThemeDefinition>>;
+  readonly legacyAliases: Readonly<Record<string, string>>;
 }
 
 export interface WikiSiteConfig {

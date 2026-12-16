@@ -1,5 +1,5 @@
 ---
-import EntryCardList from "@/components/EntryCardList.astro";
+import EntryCardList from "@/core/components/EntryCardList.astro";
 import type {
   CastingTraditionCard,
   CastingTraditionPageData,
@@ -55,7 +55,6 @@ const sphereDrawbackSections = data.sphereDrawbackSections.map((section) => ({
 const boonCards = prefixCardLinks(data.boonCards);
 ---
 
-<!-- fallow-ignore-next-line complexity -->
 {slug === "standard" && (
   <EntryCardList
     items={standardTraditionCards}

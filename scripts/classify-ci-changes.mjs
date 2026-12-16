@@ -85,11 +85,11 @@ const ASTRO_CACHE_INPUTS = [
   "HEAD:src/core/lib/articleToc.ts",
   "HEAD:src/core/lib/pagefindMetadata.ts",
   "HEAD:src/lib/remarkEntryLinks.ts",
-  "HEAD:src/lib/remarkStripTocFlags.ts",
-  "HEAD:src/lib/remarkArticleHeadings.ts",
-  "HEAD:src/lib/rehypeSanitizeContent.ts",
-  "HEAD:src/lib/rehypeScopeSubentryHeadingIds.ts",
-  "HEAD:src/lib/rehypeTableScroll.ts",
+  "HEAD:src/core/lib/remarkStripTocFlags.ts",
+  "HEAD:src/core/lib/remarkArticleHeadings.ts",
+  "HEAD:src/core/lib/rehypeSanitizeContent.ts",
+  "HEAD:src/core/lib/rehypeScopeSubentryHeadingIds.ts",
+  "HEAD:src/core/lib/rehypeTableScroll.ts",
 ];
 
 const DEFAULT_QUEUE_REF = "origin/import-queue";

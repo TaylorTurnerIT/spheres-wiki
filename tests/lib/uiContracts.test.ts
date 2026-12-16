@@ -189,7 +189,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("coordinates theme transitions via View Transitions with reduced-motion fallback (#56)", () => {
-    const switcher = readSrc("src/lib/themeSwitch.ts");
+    const switcher = readSrc("src/core/theme/themeSwitch.ts");
     const css = readSrc("src/styles/global.css");
     expect(switcher).toContain("startViewTransition");
     expect(switcher).toContain("prefers-reduced-motion: reduce");
@@ -314,7 +314,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("uses separate declarative browse columns with zero fake meta badge pills", () => {
     const table = readSrc("src/components/BrowseTable.astro");
-    const rowLib = readSrc("src/lib/browseRow.ts");
+    const rowLib = readSrc("src/core/lib/browseRow.ts");
     const client = readSrc("src/lib/browseFilterClient.ts");
     for (const src of [table, rowLib, client]) {
       expect(src).not.toContain("browse-meta-badge");

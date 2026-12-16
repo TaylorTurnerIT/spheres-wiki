@@ -1,4 +1,4 @@
-import { BROWSE_SSR_CAP, browseTailResponse } from "@/lib/browseRow";
+import { BROWSE_SSR_CAP, browseTailResponse } from "@/core/lib/browseRow";
 import { resolveEntries } from "@/lib/resolveEntries";
 import { buildTagDetails, type TagDetail } from "@/lib/tagDetail";
 import type { TagEntry } from "@/lib/types";

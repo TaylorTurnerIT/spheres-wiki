@@ -1,16 +1,16 @@
 ---
-// Theme Builder for /preferences/. Behavior: src/lib/themeBuilderClient.ts.
+// Theme Builder for /preferences/. Behavior: src/core/theme/themeBuilderClient.ts.
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
 import SectionHeading from "@/core/components/SectionHeading.astro";
-import { DARK_THEMES, LIGHT_THEMES } from "@/config/themes";
 import {
   CANVAS_DEPTH,
   DEFAULT_THEME_NAME,
   EDITABLE_TOKENS,
-} from "@/lib/themeBuilderModel";
+} from "@/core/theme/themeBuilderModel";
 
 const presetGroups = [
-  { label: "Light", themes: LIGHT_THEMES },
-  { label: "Dark", themes: DARK_THEMES },
+  { label: "Light", themes: wikiThemeConfig.lightThemes },
+  { label: "Dark", themes: wikiThemeConfig.darkThemes },
 ];
 
 const sliders = [
@@ -45,12 +45,10 @@ const choices = [
   },
 ];
 
-const systems = [
-  { cssClass: "power", label: "Power" },
-  { cssClass: "might", label: "Might" },
-  { cssClass: "guile", label: "Guile" },
-  { cssClass: "champ", label: "Champions" },
-];
+const systems = wikiThemeConfig.systemAccents.map((accent) => ({
+  cssClass: accent.cssKey,
+  label: accent.label,
+}));
 
 const scores = [
   { id: "wcag", label: "Contrast checks passed" },

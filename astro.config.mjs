@@ -8,14 +8,14 @@ import { defineConfig } from "astro/config";
 import rehypeRaw from "rehype-raw";
 import { parse as parseYaml } from "yaml";
 import { wikiConfigIntegration } from "./src/core/astro/wikiConfigIntegration.ts";
+import rehypeSanitizeContent from "./src/core/lib/rehypeSanitizeContent.ts";
+import rehypeScopeSubentryHeadingIds from "./src/core/lib/rehypeScopeSubentryHeadingIds.ts";
+import rehypeTableScroll from "./src/core/lib/rehypeTableScroll.ts";
+import remarkArticleHeadings from "./src/core/lib/remarkArticleHeadings.ts";
+import remarkStripBodySource from "./src/core/lib/remarkStripBodySource.ts";
+import remarkStripTocFlags from "./src/core/lib/remarkStripTocFlags.ts";
 import { CANONICAL_ARTICLE_ROUTES } from "./src/lib/articleRoutes.ts";
-import rehypeSanitizeContent from "./src/lib/rehypeSanitizeContent.ts";
-import rehypeScopeSubentryHeadingIds from "./src/lib/rehypeScopeSubentryHeadingIds.ts";
-import rehypeTableScroll from "./src/lib/rehypeTableScroll.ts";
-import remarkArticleHeadings from "./src/lib/remarkArticleHeadings.ts";
 import remarkEntryLinks from "./src/lib/remarkEntryLinks.ts";
-import remarkStripBodySource from "./src/lib/remarkStripBodySource.ts";
-import remarkStripTocFlags from "./src/lib/remarkStripTocFlags.ts";
 
 // Astro/Vite legitimately attach many listeners to one dev FSWatcher in this
 // content-heavy repo. Raise the cap early so dev startup stays warning-free.

@@ -3,13 +3,14 @@
  * description text behind `/archetypes/`.
  */
 import { SYSTEMS } from "@/config/site";
-import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
+import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { url } from "@/core/lib/url";
 import { archetypeDetailPath } from "@/lib/classAttachments";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import {
@@ -17,7 +18,6 @@ import {
   supersededByPolishedChecker,
 } from "@/lib/editionCounterparts";
 import { canonicalClassId, contentEntryKey } from "@/lib/entryIdentity";
-import { extractEntrySummary } from "@/lib/entrySummary";
 import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import type {
   ArchetypeEntry,
@@ -26,7 +26,7 @@ import type {
   SphereEntry,
 } from "@/lib/types";
 
-export { browseSystemOptions as archetypeSystemOptions } from "@/lib/browseRow";
+export { browseSystemOptions as archetypeSystemOptions } from "@/core/lib/browseRow";
 
 export const ARCHETYPE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {

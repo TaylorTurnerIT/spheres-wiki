@@ -1,11 +1,7 @@
 // Page-level theme switching shared by the header modal, /preferences/, and the
 // Theme Builder. Keep this free of the color-math modules: it ships on every page.
 
-import {
-  DEFAULT_DARK_THEME,
-  DEFAULT_LIGHT_THEME,
-  THEME_BY_ID,
-} from "@/config/themes";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
 import {
   applyThemeToDocument,
   type CustomThemeRecord,
@@ -14,12 +10,12 @@ import {
   readSavedThemePreference,
   resolveThemeMode,
   saveThemePreference,
-} from "@/lib/themeRuntime";
+} from "@/core/theme/themeRuntime";
 
 export const THEME_CHANGE_EVENT = "spheres:theme-change";
 export const CUSTOM_THEME_EVENT = "spheres:custom-theme-change";
 
-export interface ThemeState {
+interface ThemeState {
   selection: ResolvedThemeSelection;
   customRecord: CustomThemeRecord | null;
 }
@@ -58,24 +54,28 @@ export function isThemeChoice(value: string): boolean {
   return (
     value === "system" ||
     value === "custom" ||
-    Object.hasOwn(THEME_BY_ID, value)
+    Object.hasOwn(wikiThemeConfig.themeById, value)
   );
 }
 
 /** Label for the "Match System" control, such as "System (Dark Night)". */
 export function systemThemeLabel(): string {
-  const id = prefersDarkMode() ? DEFAULT_DARK_THEME : DEFAULT_LIGHT_THEME;
-  return `System (${THEME_BY_ID[id].label})`;
+  const id = prefersDarkMode()
+    ? wikiThemeConfig.defaultDarkTheme
+    : wikiThemeConfig.defaultLightTheme;
+  return `System (${wikiThemeConfig.themeById[id].label})`;
 }
 
 export function themeLabel({ selection, customRecord }: ThemeState): string {
   if (selection.themeId === "custom") return customRecord?.name ?? "Custom";
-  return THEME_BY_ID[selection.themeId]?.label ?? selection.themeId;
+  return (
+    wikiThemeConfig.themeById[selection.themeId]?.label ?? selection.themeId
+  );
 }
 
 function headerIconClass({ selection }: ThemeState): string {
   if (selection.polarity === "light") return "theme-icon-light";
-  const variant = THEME_BY_ID[selection.themeId]?.heroVariant;
+  const variant = wikiThemeConfig.themeById[selection.themeId]?.heroVariant;
   return variant === "parchment" ? "theme-icon-parchment" : "theme-icon-night";
 }
 

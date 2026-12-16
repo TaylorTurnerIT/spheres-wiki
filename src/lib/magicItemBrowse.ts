@@ -3,14 +3,14 @@
  * description text behind the `/magic-items/` catalog.
  */
 import { SYSTEMS } from "@/config/site";
-import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
   browseCategoryOptions,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
+import { url } from "@/core/lib/url";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
@@ -29,7 +29,7 @@ import type { BookMeta, MagicItemEntry, TagEntry } from "@/lib/types";
 export {
   browseSystemOptions as magicItemSystemOptions,
   browseTagOptions as magicItemTagOptions,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
 
 export const MAGIC_ITEM_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {

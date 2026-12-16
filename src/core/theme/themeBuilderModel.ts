@@ -1,14 +1,15 @@
 // DOM-free Theme Builder state and operations. Imported by /preferences/ only:
 // it pulls in the color-math engine.
 
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { parseHex, rgbToOklch } from "@/core/lib/colorMath";
+import { DEFAULT_TIER_MIXES } from "@/core/theme/colorPareto";
 import {
-  THEME_BY_ID,
+  type CustomThemeRecord,
+  sanitizeHex,
   type ThemeTokenKey,
   type ThemeTokenRecord,
-} from "@/config/themes";
-import { parseHex, rgbToOklch } from "@/core/lib/colorMath";
-import { DEFAULT_TIER_MIXES } from "@/lib/colorPareto";
-import { type CustomThemeRecord, sanitizeHex } from "@/lib/themeRuntime";
+} from "@/core/theme/themeRuntime";
 import {
   auditThemePalette,
   BUILT_IN_THEME_RECIPES,
@@ -18,7 +19,7 @@ import {
   type ThemeAuditReport,
   type ThemePolarity,
   type ThemeSpec,
-} from "@/lib/themeSynth";
+} from "@/core/theme/themeSynth";
 
 export const DEFAULT_THEME_NAME = "My Custom Theme";
 const DEFAULT_CONTRAST = 4.5;
@@ -59,16 +60,20 @@ export const EDITABLE_TOKENS: readonly {
   { key: "--clr-text", label: "Text" },
   { key: "--clr-muted", label: "Muted text" },
   { key: "--clr-brand", label: "Brand" },
-  { key: "--clr-power", label: "Power" },
-  { key: "--clr-might", label: "Might" },
-  { key: "--clr-guile", label: "Guile" },
-  { key: "--clr-champ", label: "Champions" },
+  ...wikiThemeConfig.systemAccents.map((accent) => ({
+    key: accent.cssVar,
+    label: accent.label,
+  })),
   { key: "--clr-tag-rules", label: "Rules tags" },
 ];
 
-const LINKED_TOKENS: Partial<Record<ThemeTokenKey, ThemeTokenKey>> = {
+const LINKED_TOKENS: Record<string, string> = {
   "--clr-brand": "--clr-active",
-  "--clr-champ": "--clr-cta",
+  ...Object.fromEntries(
+    wikiThemeConfig.systemAccents
+      .filter((accent) => Boolean(accent.linkedToken))
+      .map((accent) => [accent.cssVar, accent.linkedToken as string]),
+  ),
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -101,7 +106,9 @@ export function draftFromPreset(
   id: string,
   name = DEFAULT_THEME_NAME,
 ): BuilderDraft {
-  const preset = THEME_BY_ID[id] ?? THEME_BY_ID.light;
+  const preset =
+    wikiThemeConfig.themeById[id] ??
+    wikiThemeConfig.themeById[wikiThemeConfig.defaultLightTheme];
   const recipe = BUILT_IN_THEME_RECIPES.find((item) => item.id === preset.id);
   return {
     name,
@@ -138,14 +145,19 @@ export function setDraftToken(
 
 export function synthesizeDraft(draft: BuilderDraft): BuilderDraft {
   const { tokens } = synthesizeTheme(draft.spec, DEFAULT_TIER_MIXES);
-  return { ...draft, tokens };
+  return { ...draft, tokens: { ...tokens } };
 }
 
 /** Re-solve the accents while keeping the current neutrals. */
 export function harmonizeDraft(draft: BuilderDraft): BuilderDraft {
+  const harmonized = harmonizeAccents(
+    draft.tokens as unknown as Parameters<typeof harmonizeAccents>[0],
+    draft.spec,
+    DEFAULT_TIER_MIXES,
+  );
   return {
     ...draft,
-    tokens: harmonizeAccents(draft.tokens, draft.spec, DEFAULT_TIER_MIXES),
+    tokens: { ...harmonized },
   };
 }
 
@@ -186,7 +198,9 @@ export function draftCss(draft: BuilderDraft): string {
   return formatThemeCss({
     id: themeSlug(draft.name),
     polarity: draft.spec.polarity,
-    tokens: draft.tokens,
+    tokens: draft.tokens as unknown as Parameters<
+      typeof formatThemeCss
+    >[0]["tokens"],
   });
 }
 

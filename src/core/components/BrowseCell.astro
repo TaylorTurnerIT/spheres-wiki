@@ -1,13 +1,13 @@
 ---
-import DetailTooltipButton from "@/components/DetailTooltipButton.astro";
+import DetailTooltipButton from "@/core/components/DetailTooltipButton.astro";
 import TagBadge from "@/core/components/TagBadge.astro";
+import type { CoreBookMeta, CoreTagMeta } from "@/core/contracts/entryPlugin";
 import {
   type BrowseColumn,
   type BrowseDetailTooltip,
   type BrowseTableRow,
   browseColumnClass,
-} from "@/lib/browseRow";
-import type { BookMeta, TagEntry } from "@/lib/types";
+} from "@/core/lib/browseColumns";
 
 export interface PreparedTextCell {
   text: string;
@@ -22,8 +22,8 @@ interface Props {
   displayTags: string[];
   textCell: PreparedTextCell | undefined;
   hasPlainSummary: boolean;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, CoreTagMeta>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
 }
 
 const {

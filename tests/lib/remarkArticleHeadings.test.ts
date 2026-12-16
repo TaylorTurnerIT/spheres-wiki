@@ -6,8 +6,8 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import rehypeTableScroll from "../../src/lib/rehypeTableScroll";
-import remarkArticleHeadings from "../../src/lib/remarkArticleHeadings";
+import rehypeTableScroll from "../../src/core/lib/rehypeTableScroll";
+import remarkArticleHeadings from "../../src/core/lib/remarkArticleHeadings";
 
 async function renderArticleMarkdown(
   markdown: string,

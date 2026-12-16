@@ -15,7 +15,7 @@ import {
   rowPassesFilters,
   rowPassesQuery,
   serializeBrowseParams,
-} from "../../src/lib/browseFilter";
+} from "../../src/core/lib/browseFilter";
 
 const row: BrowseRowData = {
   name: "counterspell ability",

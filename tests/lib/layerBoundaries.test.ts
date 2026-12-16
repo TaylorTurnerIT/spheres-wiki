@@ -102,9 +102,9 @@ import { wikiSiteConfig } from "virtual:wiki-config/site";
   import { initHeader } from "@/lib/headerClient";
   initHeader(wikiThemeConfig.defaultLightTheme);
 </script>`,
-      "src/lib/headerClient.ts": `import type { ThemePolarity } from "@/lib/themeSynth";
+      "src/lib/headerClient.ts": `import type { ThemePolarity } from "@/core/theme/themeSynth";
 export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
-      "src/lib/themeSynth.ts": `export type ThemePolarity = "light" | "dark"; export const synth = () => {};`,
+      "src/core/theme/themeSynth.ts": `export type ThemePolarity = "light" | "dark"; export const synth = () => {};`,
     });
     expect(safeGraph).toEqual([]);
 
@@ -115,14 +115,14 @@ export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
   import { initHeader } from "@/lib/headerClient";
   initHeader();
 </script>`,
-      "src/lib/headerClient.ts": `import { synth } from "@/lib/themeSynth"; export const initHeader = synth;`,
-      "src/lib/themeSynth.ts": `export const synth = () => {};`,
+      "src/lib/headerClient.ts": `import { synth } from "@/core/theme/themeSynth"; export const initHeader = synth;`,
+      "src/core/theme/themeSynth.ts": `export const synth = () => {};`,
     });
     expect(leakyGraph).toHaveLength(1);
     expect(leakyGraph[0]).toContain("client-chunk-budget");
     expect(leakyGraph[0]).toContain("src/components/SiteHeader.astro [client]");
     expect(leakyGraph[0]).toContain("src/lib/headerClient.ts");
-    expect(leakyGraph[0]).toContain("src/lib/themeSynth.ts");
+    expect(leakyGraph[0]).toContain("src/core/theme/themeSynth.ts");
   });
 
   it("allows preferences client scripts to import themeSynth while blocking server-only imports", () => {
@@ -130,10 +130,10 @@ export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
       "src/pages/preferences/index.astro": `---
 ---
 <script>
-  import { synth } from "@/lib/themeSynth";
+  import { synth } from "@/core/theme/themeSynth";
   synth();
 </script>`,
-      "src/lib/themeSynth.ts": `export const synth = () => {};`,
+      "src/core/theme/themeSynth.ts": `export const synth = () => {};`,
     });
     expect(prefsOk).toEqual([]);
 

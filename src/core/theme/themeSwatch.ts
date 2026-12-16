@@ -2,24 +2,26 @@
 // the /preferences/ picker (server-rendered). Colors come only from theme
 // tokens, passed to global.css through --sw-* custom properties.
 
-import type { ThemeTokenKey, ThemeTokenRecord } from "@/config/themes";
-import { sanitizeHex } from "@/lib/themeRuntime";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { sanitizeHex, type ThemeTokenRecord } from "@/core/theme/themeRuntime";
 
-const SWATCH_VARS: readonly (readonly [string, ThemeTokenKey])[] = [
+const SWATCH_VARS: readonly (readonly [string, string])[] = [
   ["--sw-bg", "--clr-bg"],
   ["--sw-surface", "--clr-surface"],
   ["--sw-border", "--clr-border"],
   ["--sw-brand", "--clr-brand"],
-  ["--sw-power", "--clr-power"],
-  ["--sw-might", "--clr-might"],
-  ["--sw-guile", "--clr-guile"],
-  ["--sw-champ", "--clr-champ"],
+  ...wikiThemeConfig.systemAccents.map(
+    (accent) => [`--sw-${accent.cssKey}`, accent.cssVar] as const,
+  ),
 ];
+
+const SWATCH_DOTS = wikiThemeConfig.systemAccents
+  .map((accent) => `<i class="sw-${accent.cssKey}"></i>`)
+  .join("");
 
 const SWATCH_BODY =
   '<span class="theme-swatch-panel"><span class="theme-swatch-brand"></span>' +
-  '<span class="theme-swatch-dots"><i class="sw-power"></i><i class="sw-might"></i>' +
-  '<i class="sw-guile"></i><i class="sw-champ"></i></span></span>';
+  `<span class="theme-swatch-dots">${SWATCH_DOTS}</span></span>`;
 
 /** Safe HTML for one swatch: every interpolated value is a validated hex. */
 export function themeSwatchHtml(tokens: Readonly<ThemeTokenRecord>): string {

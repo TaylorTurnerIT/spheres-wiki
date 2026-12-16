@@ -1,10 +1,15 @@
 import { defineWikiThemeConfig } from "@/core/contracts/wikiConfig";
 import {
   CUSTOM_THEME_STORAGE_KEY,
+  DARK_THEMES,
   DEFAULT_DARK_THEME,
   DEFAULT_LIGHT_THEME,
+  LEGACY_THEME_ALIASES,
+  LIGHT_THEMES,
+  THEME_BY_ID,
   THEME_STORAGE_KEY,
   THEME_TOKEN_KEYS,
+  THEMES,
 } from "./themes";
 
 export const wikiThemeConfig = defineWikiThemeConfig({
@@ -26,4 +31,9 @@ export const wikiThemeConfig = defineWikiThemeConfig({
       linkedToken: "--clr-cta",
     },
   ],
+  themes: THEMES,
+  lightThemes: LIGHT_THEMES,
+  darkThemes: DARK_THEMES,
+  themeById: THEME_BY_ID,
+  legacyAliases: LEGACY_THEME_ALIASES,
 });

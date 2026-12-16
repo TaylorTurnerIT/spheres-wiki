@@ -6,8 +6,8 @@ import { url } from "@/core/lib/url";
 
 interface Props {
   tagId: string;
-  tagMap: Map<string, CoreTagMeta>;
-  bookMetaMap: Map<string, CoreBookMeta>;
+  tagMap: ReadonlyMap<string, CoreTagMeta>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
   asSpan?: boolean;
   stripLinks?: boolean;
   showSystem?: boolean;

@@ -6,7 +6,11 @@
  * that reads these decisions off the live DOM.
  */
 
-import { SYSTEMS } from "@/config/site";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
+
+const DEFAULT_SYSTEM_IDS = wikiThemeConfig.systemAccents.map(
+  (accent) => accent.id,
+);
 
 export interface BrowseState {
   q: string;
@@ -52,14 +56,17 @@ export function parseBrowseParams(search: string): BrowseState {
 }
 
 /** Parse legacy `/pages/` hash deep links (`#power`, `#prestige-classes`, `#pages-power-rules`). */
-export function parsePagesHash(hash: string): Partial<BrowseState> {
+export function parsePagesHash(
+  hash: string,
+  systemIds: readonly string[] = DEFAULT_SYSTEM_IDS,
+): Partial<BrowseState> {
   const raw = hash.startsWith("#") ? hash.slice(1) : hash;
   if (!raw) return {};
   if (raw === "prestige-classes") return { category: "prestige-classes" };
-  if (raw in SYSTEMS) return { system: raw };
+  if (systemIds.includes(raw)) return { system: raw };
   if (raw.startsWith("pages-")) {
     const rest = raw.slice("pages-".length);
-    for (const sys of Object.keys(SYSTEMS)) {
+    for (const sys of systemIds) {
       const prefix = `${sys}-`;
       if (rest.startsWith(prefix) && rest.length > prefix.length) {
         return { system: sys, category: rest.slice(prefix.length) };

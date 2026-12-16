@@ -12,8 +12,8 @@ interface Props {
   metadata?: Record<string, string>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
   id?: string;
-  tagMap: Map<string, CoreTagMeta>;
-  bookMetaMap: Map<string, CoreBookMeta>;
+  tagMap: ReadonlyMap<string, CoreTagMeta>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
   builderActions?: { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" }[];
   pagefindWeight?: string;
   anchorOn?: "heading" | "block";

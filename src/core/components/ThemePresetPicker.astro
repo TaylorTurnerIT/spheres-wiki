@@ -1,14 +1,15 @@
 ---
 // "Match System" plus the Light / Dark preset radios on /preferences/.
 // preferencesPageClient.ts keeps the checked state and custom card in sync.
-import { DARK_THEMES, LIGHT_THEMES } from "@/config/themes";
-import { themeSwatchHtml } from "@/lib/themeSwatch";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { themeSwatchHtml } from "@/core/theme/themeSwatch";
 
 const columns = [
-  { title: "Light", themes: LIGHT_THEMES },
-  { title: "Dark", themes: DARK_THEMES },
+  { title: "Light", themes: wikiThemeConfig.lightThemes },
+  { title: "Dark", themes: wikiThemeConfig.darkThemes },
 ];
-const totalPresets = LIGHT_THEMES.length + DARK_THEMES.length;
+const totalPresets =
+  wikiThemeConfig.lightThemes.length + wikiThemeConfig.darkThemes.length;
 ---
 <div class="theme-picker" role="radiogroup" aria-labelledby="pref-theme-label">
   <label class="theme-card">

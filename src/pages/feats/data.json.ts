@@ -1,4 +1,4 @@
-import { browseTailResponse } from "@/lib/browseRow";
+import { browseTailResponse } from "@/core/lib/browseRow";
 import { buildFeatBrowseRows } from "@/lib/featBrowse";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 

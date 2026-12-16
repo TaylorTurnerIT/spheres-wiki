@@ -3,20 +3,20 @@
  * prestige classes, built on top of `buildPagesIndex()`.
  */
 
-import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
+import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { url } from "@/core/lib/url";
 import { contentEntryKey } from "@/lib/entryIdentity";
-import { extractEntrySummary } from "@/lib/entrySummary";
 import { buildPagesIndex, TOPIC_META } from "@/lib/pagesIndex";
 import { systemIdKey } from "@/lib/systems";
 import type { ResolvedMaps } from "@/lib/types";
 
-export { browseSystemOptions as pagesSystemOptions } from "@/lib/browseRow";
+export { browseSystemOptions as pagesSystemOptions } from "@/core/lib/browseRow";
 
 export const PAGES_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {

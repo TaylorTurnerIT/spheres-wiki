@@ -1,11 +1,11 @@
 import { SYSTEMS } from "@/config/site";
-import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
+import { url } from "@/core/lib/url";
 import { drawbackDetailPath } from "@/lib/castingTraditions/routes";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import {
@@ -91,7 +91,7 @@ export type TagDetailMaps = Pick<
   | "tagMap"
 >;
 
-export { browseSystemOptions as tagDetailSystemOptions } from "@/lib/browseRow";
+export { browseSystemOptions as tagDetailSystemOptions } from "@/core/lib/browseRow";
 
 const ENTRY_TYPE_LABELS: Record<TagDetailEntryType, string> = {
   talent: "Talent",

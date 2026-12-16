@@ -3,6 +3,7 @@ import type { PagefindFilterValue } from "@/core/lib/pagefindClient";
 import {
   type CardView,
   CONTENT_SCALE_STEPS,
+  compactProvenance,
   DEFAULT_CARD_VIEW,
   DEFAULT_CONTENT_SCALE,
   normalizeCardView,
@@ -49,7 +50,12 @@ export const PREF_KEYS = {
   showUnverifiedImports: `${PREF_STORAGE_PREFIX}show-unverified-imports`,
 } as const;
 
-export { CONTENT_SCALE_STEPS, DEFAULT_CONTENT_SCALE, normalizeContentScale };
+export {
+  CONTENT_SCALE_STEPS,
+  compactProvenance,
+  DEFAULT_CONTENT_SCALE,
+  normalizeContentScale,
+};
 
 /** Default initial state for collapsible talent and feat cards on sphere pages. */
 export const DEFAULT_SPHERE_CARD_VIEW: SphereCardView = DEFAULT_CARD_VIEW;
@@ -582,12 +588,4 @@ export function buildPagefindPreferenceFilters(
     filters.superseded = { none: ["polished"] };
   }
   return filters;
-}
-
-/** Compact filter token for serialized payloads (omits `"core"` / empty). */
-export function compactProvenance(
-  provenance: string | null | undefined,
-): string | undefined {
-  const trimmed = provenance?.trim() ?? "";
-  return !trimmed || trimmed === "core" ? undefined : trimmed;
 }
