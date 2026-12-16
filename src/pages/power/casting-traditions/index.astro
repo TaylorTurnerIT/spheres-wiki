@@ -1658,14 +1658,19 @@ const renderTabEntry = async (collection: string, articleId: string) => {
 
   .builder-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--sp-6);
     align-items: start;
   }
 
+  .builder-controls,
+  .builder-summary {
+    min-width: 0;
+  }
+
   @media (max-width: 800px) {
     .builder-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -2167,6 +2172,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
 
   .builder-catalog-row {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--sp-2);
     align-items: center;
     margin-top: var(--sp-2);
