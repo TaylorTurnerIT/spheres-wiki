@@ -1,9 +1,12 @@
+import { hasEntryPrerequisites } from "@/core/lib/entrySummary";
 import { canonicalSphereId } from "./entryIdentity";
 import {
   getCanonicalMagicItemCategory,
   getMagicItemCategoryTagId,
 } from "./magicItemCategories";
 import type { AnyEntry, BookMeta, TagEntry } from "./types";
+
+export { hasEntryPrerequisites };
 
 type SphereTagOptions = {
   currentSphereId?: string;
@@ -23,14 +26,6 @@ const ENTRY_TYPE_AUTO_TAGS: Partial<Record<AnyEntry["type"], string>> = {
 };
 
 const TALENT_TIER_TAGS = new Set(["base", "basic", "advanced"]);
-
-const PREREQ_MARKER_RE =
-  /^\s*(?:\*\*|__)?Prerequisites?(?:\(s\))?(?::(?:\*\*|__)?|(?:\*\*|__)\s*:)/im;
-
-/** Detect whether an entry's markdown body declares a Prerequisites line. */
-export function hasEntryPrerequisites(body: string | undefined): boolean {
-  return typeof body === "string" && PREREQ_MARKER_RE.test(body);
-}
 
 function hasPrerequisitesFlag(entry: AnyEntry): boolean {
   return "hasPrerequisites" in entry && entry.hasPrerequisites === true;

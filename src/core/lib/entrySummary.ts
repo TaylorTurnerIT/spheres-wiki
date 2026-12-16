@@ -23,6 +23,14 @@ const SOURCE_LINE_RE = /^(?:\*{1,2}|_{1,2})?Source\s*:/i;
 const PREREQ_LINE_RE =
   /^(?:\*{1,2}|_{1,2})?Prerequisites?(?:\*{1,2}|_{1,2})?\s*:/i;
 
+const PREREQ_MARKER_RE =
+  /^\s*(?:\*\*|__)?Prerequisites?(?:\(s\))?(?::(?:\*\*|__)?|(?:\*\*|__)\s*:)/im;
+
+/** Detect whether an entry's markdown body declares a Prerequisites line. */
+export function hasEntryPrerequisites(body: string | undefined): boolean {
+  return typeof body === "string" && PREREQ_MARKER_RE.test(body);
+}
+
 const LEADING_LABEL_RE =
   /^(?:\*{1,2}|_{1,2})?(?:Benefits?|Normal|Special|Effect|Note)(?:\*{1,2}|_{1,2})?\s*:\s*(?:\*{1,2}|_{1,2})?\s*/i;
 
