@@ -4,7 +4,7 @@
 //   a) `.talent-header-top` markup outside EntryCard.astro / the search
 //      client's result renderer / global.css (V70).
 //   b) `'champions' ? 'champ'`-style cssKey ternaries — use systemCssKey()
-//      from src/lib/systems.ts (V53).
+//      from src/core/lib/systems.ts (V53).
 //   c) per-system `var(--clr-power|might|guile|champ)` rules in page styles —
 //      theme through --clr-ns / --clr-active set by global.css (V10).
 //   d) bare `new TomSelect(` construction in pages/components — every dropdown
@@ -77,7 +77,7 @@ function findFileMatches(files, pattern, exclude = new Set()) {
 
 const srcFiles = listSourceFiles(path.join(rootDir, "src"));
 const pageAndComponentFiles = srcFiles.filter((f) =>
-  /src\/(pages|components)\//.test(
+  /src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts))\//.test(
     path.relative(rootDir, f).replaceAll(path.sep, "/"),
   ),
 );
@@ -126,7 +126,7 @@ const cssKeyTernaries = findMatches(
 );
 if (cssKeyTernaries.length > 0) {
   failures.push(
-    "V53: inline champions→champ cssKey ternary — use systemCssKey() from src/lib/systems.ts:",
+    "V53: inline champions→champ cssKey ternary — use systemCssKey() from src/core/lib/systems.ts:",
     ...cssKeyTernaries,
   );
 }

@@ -1,5 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  ASTRO_CACHE_INPUTS,
   classifyChangedFiles,
   computeAstroCacheKey,
   shouldDeployWorkflowRun,
@@ -40,13 +43,18 @@ describe("classifyChangedFiles", () => {
       "src/content/spheres-of-power/power/spheres/warp/warp.md",
       "src/content.config.ts",
       "src/config/site.ts",
-      "src/lib/inferFromPath.ts",
-      "src/lib/entryIdentity.ts",
-      "src/lib/entryNormalization.ts",
-      "src/lib/featCategories.ts",
-      "src/lib/pagesIndex.ts",
+      "src/spheres/lib/inferFromPath.ts",
+      "src/spheres/lib/entryIdentity.ts",
+      "src/spheres/lib/entryNormalization.ts",
+      "src/core/content/entryStore.ts",
+      "src/core/content/identity.ts",
+      "src/spheres/entryStore.ts",
+      "src/spheres/wikiPlugins.ts",
+      "src/pf1e/lib/featCategories.ts",
+      "src/spheres/lib/pagesIndex.ts",
       "src/config/expected-dual-spheres.json",
-      "src/components/SVGSprite.astro",
+      "src/core/components/CoreSvgSprite.astro",
+      "src/spheres/components/SpheresSvgSprite.astro",
       "src/assets/spheres-icons/warp.webp",
       "src/assets/covers/sop.webp",
       "scripts/run-parallel.mjs",
@@ -221,6 +229,15 @@ describe("computeAstroCacheKey", () => {
     shas.set("HEAD:src/core/lib/articleToc.ts", "updated-article-toc");
     const key4 = computeAstroCacheKey(revParse);
     expect(key4).not.toBe(key3);
+  });
+
+  it("references only existing repo files and directories in ASTRO_CACHE_INPUTS", () => {
+    const rootDir = process.cwd();
+    for (const spec of ASTRO_CACHE_INPUTS) {
+      expect(spec.startsWith("HEAD:")).toBe(true);
+      const rel = spec.slice("HEAD:".length);
+      expect(fs.existsSync(path.join(rootDir, rel)), spec).toBe(true);
+    }
   });
 });
 

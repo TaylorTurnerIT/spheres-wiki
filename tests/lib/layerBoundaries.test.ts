@@ -20,7 +20,7 @@ function collectSrcFiles(dir: string): string[] {
   return results;
 }
 
-describe("layer-boundaries state machine (Gate 1)", () => {
+describe("layer-boundaries state machine (Gate 4)", () => {
   it("allows src/core files to import other core modules, packages, and virtual wiki config", () => {
     const source = `
       import { z } from "zod";
@@ -97,42 +97,59 @@ import { helper } from "@/spheres/classProgressionProvider";
       "src/pf1e/entry.ts": `import { legacyThing } from "@/lib/oldHelper"; export const y = legacyThing;`,
       "src/lib/oldHelper.ts": `export const legacyThing = 1;`,
     });
-    expect(legacyViolations).toHaveLength(1);
-    expect(legacyViolations[0]).toContain("pf1e-layer-isolation");
-    expect(legacyViolations[0]).toContain("legacy");
+    expect(
+      legacyViolations.some((v) => v.includes("no-legacy-directories")),
+    ).toBe(true);
+    expect(
+      legacyViolations.some((v) => v.includes("pf1e-layer-isolation")),
+    ).toBe(true);
+  });
+
+  it("forbids any files under retired src/lib/, src/components/, and src/layouts/ directories", () => {
+    const violations = verifyBoundaryStateMachine({
+      "src/lib/stray.ts": "export const x = 1;",
+      "src/components/Stray.astro": "---\n---\n<div></div>",
+      "src/layouts/Stray.astro": "---\n---\n<slot />",
+    });
+    expect(violations).toHaveLength(3);
+    expect(violations.every((v) => v.includes("no-legacy-directories"))).toBe(
+      true,
+    );
   });
 
   it("enforces client runtime isolation while permitting erased type-only imports", () => {
     const safeGraph = verifyBoundaryStateMachine({
-      "src/components/SiteHeader.astro": `---
+      "src/spheres/components/SiteHeader.astro": `---
 import { wikiSiteConfig } from "virtual:wiki-config/site";
 ---
 <header>{wikiSiteConfig.title}</header>
 <script>
   import { wikiThemeConfig } from "virtual:wiki-config/theme";
-  import { initHeader } from "@/lib/headerClient";
+  import { initHeader } from "@/spheres/lib/headerClient";
   initHeader(wikiThemeConfig.defaultLightTheme);
 </script>`,
-      "src/lib/headerClient.ts": `import type { ThemePolarity } from "@/core/theme/themeSynth";
+      "src/spheres/lib/headerClient.ts": `import type { ThemePolarity } from "@/core/theme/themeSynth";
 export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
       "src/core/theme/themeSynth.ts": `export type ThemePolarity = "light" | "dark"; export const synth = () => {};`,
     });
     expect(safeGraph).toEqual([]);
 
     const leakyGraph = verifyBoundaryStateMachine({
-      "src/components/SiteHeader.astro": `---
+      "src/spheres/components/SiteHeader.astro": `---
 ---
 <script>
-  import { initHeader } from "@/lib/headerClient";
+  import { initHeader } from "@/spheres/lib/headerClient";
   initHeader();
 </script>`,
-      "src/lib/headerClient.ts": `import { synth } from "@/core/theme/themeSynth"; export const initHeader = synth;`,
+      "src/spheres/lib/headerClient.ts": `import { synth } from "@/core/theme/themeSynth"; export const initHeader = synth;`,
       "src/core/theme/themeSynth.ts": `export const synth = () => {};`,
     });
     expect(leakyGraph).toHaveLength(1);
     expect(leakyGraph[0]).toContain("client-chunk-budget");
-    expect(leakyGraph[0]).toContain("src/components/SiteHeader.astro [client]");
-    expect(leakyGraph[0]).toContain("src/lib/headerClient.ts");
+    expect(leakyGraph[0]).toContain(
+      "src/spheres/components/SiteHeader.astro [client]",
+    );
+    expect(leakyGraph[0]).toContain("src/spheres/lib/headerClient.ts");
     expect(leakyGraph[0]).toContain("src/core/theme/themeSynth.ts");
   });
 
