@@ -882,6 +882,9 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(builderPage).toContain('id="tb-share-btn"');
     expect(builderPage).toContain('id="tb-preview-share-btn"');
     expect(builderPage).toContain('id="tb-notes"');
+    expect(builderPage).toMatch(
+      /\.builder-save-row--divider\s*\{[^}]*flex-wrap:\s*nowrap;/,
+    );
     expect(astroConfig).toContain("/\\/casting-traditions\\/share(?:\\/|$)/");
   });
 });
