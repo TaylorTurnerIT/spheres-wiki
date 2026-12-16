@@ -40,7 +40,11 @@ jobs:
         if: github.event_name == 'workflow_run'
         run: git fetch --no-tags --depth=1 origin +refs/heads/import-queue:refs/remotes/origin/import-queue || true
       - id: classify
-        run: node scripts/classify-ci-changes.mjs --event "${{ github.event_name }}" --base "origin/${{ github.base_ref || 'main' }}" --workflow-conclusion "${{ github.event.workflow_run.conclusion || '' }}"
+        env:
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_BASE_REF: ${{ github.base_ref || 'main' }}
+          CI_WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion || '' }}
+        run: node scripts/classify-ci-changes.mjs --event "$CI_EVENT_NAME" --base "origin/$CI_BASE_REF" --workflow-conclusion "$CI_WORKFLOW_CONCLUSION"
 
   checks:
     name: Unit & Static Checks

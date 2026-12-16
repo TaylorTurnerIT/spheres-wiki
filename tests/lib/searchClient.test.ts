@@ -647,4 +647,44 @@ describe("complete bounded search V90", () => {
     expect(resultsEl.textContent).toContain("Druidic");
     expect(nativeSearch).not.toHaveBeenCalled();
   });
+
+  it("ignores Object.prototype keys like __proto__, constructor, and toString in tag templates and maps (#275)", async () => {
+    nativeSearch.mockResolvedValue({
+      results: [
+        {
+          data: vi.fn().mockResolvedValue(
+            result("Prototype Edge Entry", {
+              system: "constructor",
+              type: "toString",
+              tags: "__proto__,constructor,toString,basic",
+            }),
+          ),
+        },
+      ],
+    });
+
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<span data-tag-template="basic"><span class="tag-wrapper talent-tag" data-tag="basic">Basic</span></span>',
+    );
+    document.dispatchEvent(new Event("astro:page-load"));
+    input("proto");
+    await vi.advanceTimersByTimeAsync(220);
+    await flush();
+
+    const resultsEl = document.querySelector("#sp-results") as HTMLElement;
+    expect(resultsEl.textContent).toContain("Prototype Edge Entry");
+    expect(resultsEl.innerHTML).not.toContain("function Object");
+    expect(resultsEl.innerHTML).not.toContain("function toString");
+    expect(resultsEl.innerHTML).not.toContain("[object Object]");
+    expect(
+      resultsEl.querySelector('[data-tag="constructor"]')?.textContent,
+    ).toBe("constructor");
+    expect(resultsEl.querySelector('[data-tag="__proto__"]')?.textContent).toBe(
+      "__proto__",
+    );
+    expect(resultsEl.querySelector('[data-tag="basic"]')?.textContent).toBe(
+      "Basic",
+    );
+  });
 });

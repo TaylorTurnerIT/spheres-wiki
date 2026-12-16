@@ -10,6 +10,11 @@
  * type "discord" — value is invite code only ("EfDKxcH")
  */
 
+import {
+  encodeScrapeProofPayload,
+  serializeScrapeProofConfig,
+} from '@/lib/scrapeProof';
+
 interface Props {
   type: 'email' | 'discord';
   value: string;
@@ -22,27 +27,26 @@ interface Props {
 const { type, value, label, revealLabel, class: cls, reveal = false } = Astro.props;
 
 const uid = `sp-${Math.random().toString(36).slice(2, 9)}`;
-const KEY = [...uid].reduce((a, c) => (a ^ c.charCodeAt(0)) & 0xff, 0x42);
-const enc = [...value].map(c => c.charCodeAt(0) ^ KEY);
-const payload = Buffer.from(enc).toString('base64');
-
-const linkSetup = type === 'email'
-  ? `_4.href='ma'+'il'+'to:'+_3;_4.textContent=_3;`
-  : `_4.href='ht'+'tps://'+'di'+'sc'+'or'+'d.gg/'+_3;_4.textContent=${JSON.stringify(label ?? 'Join Discord')};_4.target='_blank';_4.rel='noopener noreferrer';`;
-
-const clsSetup = cls ? `_4.className=${JSON.stringify(cls)};` : '';
-
-const buildLink = `var _k=[..._e.id].reduce(function(a,c){return(a^c.charCodeAt(0))&255},66);var _p=atob(${JSON.stringify(payload)});var _3=[..._p].map(function(c){return String.fromCharCode(c.charCodeAt(0)^_k)}).join('');var _4=document.createElement('a');${clsSetup}${linkSetup}_e.replaceWith(_4);`;
-
-const script = reveal
-  ? `(function(){function _i(){var _e=document.getElementById(${JSON.stringify(uid)});if(!_e||_e.tagName==='A')return;_e.addEventListener('click',function(){${buildLink}});}document.addEventListener('astro:page-load',_i);if(document.readyState!=='loading')_i();})();`
-  : `(function(){function _r(){var _e=document.getElementById(${JSON.stringify(uid)});if(!_e||_e.tagName==='A')return;${buildLink}}document.addEventListener('astro:page-load',_r);if(document.readyState!=='loading')_r();})();`;
+const payload = encodeScrapeProofPayload(uid, value);
+const serializedConfig = serializeScrapeProofConfig({
+  id: uid,
+  type,
+  payload,
+  ...(label ? { label } : {}),
+  ...(cls ? { className: cls } : {}),
+  reveal,
+});
 
 const defaultRevealLabel = type === 'email' ? 'Show email address' : `Show invite link`;
 ---
 
 {reveal
-  ? <button id={uid} class={`btn sp-reveal-btn${cls ? ' ' + cls : ''}`}>{revealLabel ?? defaultRevealLabel}</button>
+  ? <button id={uid} type="button" class={`btn sp-reveal-btn${cls ? ' ' + cls : ''}`}>{revealLabel ?? defaultRevealLabel}</button>
   : <span id={uid}></span>
 }
-<script is:inline set:html={script}></script>
+<script is:inline type="application/json" data-scrape-proof-for={uid} set:html={serializedConfig} />
+<script>
+  import { initScrapeProofLinks } from "@/lib/scrapeProofClient";
+
+  initScrapeProofLinks();
+</script>
