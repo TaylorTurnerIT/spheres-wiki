@@ -18,11 +18,11 @@ Run focused mini-wikis for partner publishers and sibling Pathfinder 1e subsyste
    - **Non-Spheres PF1e rules and standalone systems live on partner subdomains.** Partner wikis host their own base systems, classes, subsystems, and setting rules, and link back to `spheres.wiki` for Spheres crossovers.
 
 3. **Strict separation of OGL mechanics and protected artwork.**
-   - Rules text published as Open Game Content is covered by the OGL, provided `_book.yaml` `oglNotice` / Section 15 attribution is complete.
-   - Official artwork, logos, and trade dress are Product Identity (and Paizo artwork is subject to separate Community Use Policy terms). Every partner wiki ships with a clean non-Product-Identity default hero (similar to the sculpted mask on `spheres.wiki`) and swaps in official art only after written author or publisher approval.
+   - Rules text published as Open Game Content is covered by the OGL, provided `_book.yaml` `oglNotice` / Section 15 attribution is complete (including non-commercial/community OGL books).
+   - Official artwork, logos, and trade dress are Product Identity (and Paizo Community Use Policy artwork prohibits commercial/affiliate monetization—**never mix Paizo CUP artwork with `StoreBar` `affiliate_id` links**; rely on OGL + Pathfinder Compatibility License + clean default hero art). Every partner wiki ships with a clean non-Product-Identity default hero (similar to the sculpted mask on `spheres.wiki`) and swaps in official art only after written author or publisher approval.
 
 4. **Clear network attribution.**
-   Partner wikis for non-Drop Dead Studios systems display a visible header or footer label (for example, *"Hosted on the Spheres Wiki network — independent PF1e reference"*) so readers and publishers do not confuse system ownership with Drop Dead Studios.
+   Partner wikis for non-Drop Dead Studios systems display parameterized per-site footer and header attribution via `WikiSiteConfig` (removing the hardcoded Drop Dead Studios string in `src/core/components/SiteFooter.astro:22`), for example: *"Hosted on the Spheres Wiki Network — independent fan-maintained PF1e reference, not affiliated with Drop Dead Studios, Diamond Recreational Studios, or Paizo."*
 
 ---
 
@@ -32,8 +32,8 @@ No shared UI or build logic should be copy-pasted across partner repositories.
 
 | Layer | Lives in `@spheres-wiki/core` | Lives in each partner wiki repo |
 | --- | --- | --- |
-| **Layouts & chrome** | `Base.astro`, `WikiPage.astro`, `ArticlePage.astro`, `SiteHeader.astro`, `SiteFooter.astro`, `Sidebar.astro`, `Breadcrumb.astro`, `PagefindMetadata.astro` | `site.config.ts` (title, origin, network badge, nav links, footer metadata) |
-| **UI primitives** | `EntryCard.astro`, `EntryDetailPage.astro`, `BrowseTable.astro`, `BrowseControls.astro`, `TabbedContent.astro`, `SectionHeading.astro`, `CollapsibleSectionHeading.astro`, `HomeHeroArt.astro`, `HomeIndexBox.astro`, `RefCard.astro`, `TagBadge.astro`, `SourceBookCallout.astro`, `ErrataNotice.astro`, `StoreBar.astro`, `ClassProgressionTable.astro`, `ArchetypeSwapper.astro`, `ThemeSwitcher.astro`, `ThemePresetPicker.astro`, `ThemeBuilder.astro` | Partner-specific pages and interactive tools (for example, Casting Traditions builder on `spheres.wiki`, Kineticist builder on `kineticist.spheres.wiki`) |
+| **Layouts & chrome** | `Base.astro`, `WikiPage.astro`, `ArticlePage.astro`, `SiteFooter.astro` (parameterized disclaimers), `Breadcrumb.astro`, `PagefindMetadata.astro`; extract `SiteHeader.astro` and `Sidebar.astro` from `src/spheres/components/` in Option B | `site.config.ts` (title, origin, network badge, nav links, per-site legal/footer metadata) |
+| **UI primitives** | `EntryCard.astro`, `EntryDetailPage.astro`, `BrowseTable.astro`, `BrowseControls.astro`, `TabbedContent.astro`, `SectionHeading.astro`, `CollapsibleSectionHeading.astro`, `TagBadge.astro`, `SourceBookCallout.astro`, `ErrataNotice.astro`, `StoreBar.astro`, `ClassProgressionTable.astro`, `ArchetypeSwapper.astro`, `ThemeSwitcher.astro`, `ThemePresetPicker.astro`, `ThemeBuilder.astro`; extract `HomeHeroArt.astro`, `HomeIndexBox.astro`, and `RefCard.astro` from `src/spheres/components/` in Option B | Partner-specific pages and interactive tools (for example, Casting Traditions builder on `spheres.wiki`, Kineticist builder on `kineticist.spheres.wiki`) |
 | **Styling & fonts** | `global.css` (`--clr-ns` theming tokens), `fonts.css`, `home-directory.css` | Per-site palette overrides, custom accents, and hero art |
 | **Content engine** | `entryNormalization.ts`, `entryIdentity.ts`, `renderBody.ts`, `remarkEntryLinks.ts`, `tocEngine.ts`, `collapseClient.ts`, `sidebarSemantics.ts`, `browseRow.ts`, `levelLabel.ts`, `ogl.ts`, `contentPreferences.ts` | `src/content/` book folders (`_book.yaml` + markdown entries), `src/assets/` covers and icons, optional subsystem-specific Zod schema extensions |
 | **Quality gates** | Shared validators and checks (`validate.mjs`, `check-idioms.mjs`, `check-links.mjs`, `check-toc.mjs`, `check-performance.mjs`) plus a reusable GitHub Actions workflow | Repo-local workflow calling the shared CI workflow |
@@ -50,11 +50,11 @@ No shared UI or build logic should be copy-pasted across partner repositories.
 
 ### Cross-wiki markdown links
 
-Partner wikis need reliable links back to core Spheres pages without duplicating Spheres content:
+Partner wikis need reliable links back to core Spheres pages without duplicating Spheres content (see Issue `#302` Phase 4 and [wiki-federation-plan.md](./wiki-federation-plan.md#primitive-d--build-time-cross-wiki-links--backlinks)):
 
-1. `spheres.wiki` generates a static `link-index.json` manifest at build time mapping `system/type/id` to canonical paths.
-2. `remarkEntryLinks` accepts optional external site manifests alongside local entries.
-3. Local entries resolve to relative URLs. External references resolve to `https://spheres.wiki/...` and fail CI if a referenced target does not exist.
+1. Each wiki publishes a versioned `link-index.sqlite.zst` artifact outside `dist/` (with `schema_version`, `git_sha`, and pinned SHA-256 lock manifests), retiring the earlier `link-index.json` / `ExternalWikiManifest` draft.
+2. `entryLinkIndex` opens one read-only SQLite handle per pinned upstream wiki (or merges them into `.cache/external-links.sqlite`, avoiding SQLite's `ATTACH` limit) and `remarkEntryLinks` parses hyphen-safe `@wiki:type:id` / `@wiki:system:type:id` references.
+3. Local entries resolve to relative URLs. External references resolve to pinned `https://...` origins and fail CI if a referenced target does not exist.
 
 ### Shared user preferences across `*.spheres.wiki`
 
@@ -66,8 +66,8 @@ Partner wikis need reliable links back to core Spheres pages without duplicating
 
 ### Network navigation, search, and scaffolding
 
-- **Network Switcher in `SiteHeader`:** Place a compact dropdown next to the site title listing active sites in the network (`Spheres`, `Kineticist`, `Arcforge`, and future additions) with each site's accent dot. Drive the list from a single registry in `@spheres-wiki/core` so launching a new partner wiki updates every site automatically on the next package bump.
-- **Zero-result cross-wiki search handoff:** Keep each subdomain's Pagefind index small and focused, and render a fallback link when a query returns few or zero matches (for example, *"Not found here? Search Spheres Wiki for `<query>` →"*). This prevents dead ends across systems without adding cross-origin runtime fetches.
+- **Network Switcher & Footer WebRing Bar:** Place a compact dropdown next to the site title and a static WebRing bar (`← Prev · Spheres Wiki Network · Random · Next →`) in `SiteFooter`. Drive the pinned Tier 1 allowlist and ring order from `WikiConfig.networkSites`, overlaid with live metadata/health status from pull-only CI `network-snapshot.json` aggregation (see [wiki-federation-plan.md](./wiki-federation-plan.md)).
+- **Opt-in decentralized search & zero-result handoff:** Keep each subdomain's Pagefind index small and focused by default (`SPEC` V11–V12), offer an opt-in **"Search Spheres Wiki Network"** toggle backed by an isolated `pagefind.createInstance()` + `mergeIndex()` flow, and render a zero-result fallback link (*"Not found here? Search Spheres Wiki Network for `<query>` →"*).
 - **Publisher storefront showcase:** Reuse `StoreBar.astro` and `_book.yaml` storefront metadata (`coverImage`, `price`, `buyUrl`) prominently on each partner home page so partner books link directly to DriveThruRPG or the publisher's store. Showing an author a working preview of their themed site with direct purchase links supports official art and errata agreements.
 - **Partner starter template (`partner-wiki-template`):** Maintain a GitHub template repository pre-wired with `@spheres-wiki/core`, a sample `site.config.ts`, example `_book.yaml`, and the reusable GitHub Actions workflow so launching partner #3 or #4 takes minutes.
 - **Automated OGL compliance in core:** Move `src/lib/ogl.ts` and its Section 15 checks into `@spheres-wiki/core` so every partner repository enforces `oglNotice` attribution in CI when outside contributors open PRs for new books.
@@ -75,8 +75,10 @@ Partner wikis need reliable links back to core Spheres pages without duplicating
 
 ### Hosting and deployment
 
-- **Cloudflare Pages (preferred):** Connect each partner repository to its own Cloudflare Pages project with a custom subdomain (`<partner>.spheres.wiki`). Authors get automatic per-PR preview URLs, generous static bandwidth, and easy redirect rules.
-- **GitHub Pages (viable alternative):** Works with the same one-repository-per-subdomain layout (GitHub Pages allows one custom domain per repository).
+See [wiki-federation-plan.md](./wiki-federation-plan.md#4-zero-cost-cloudflare-hosting--migration-plan) for the full `$0/month` Cloudflare hosting and federation setup:
+
+- **Partner wikis (`<20,000` files) — Cloudflare Workers Static Assets Free (`$0`, recommended) or Cloudflare Pages Free (`$0` fallback):** Connect each partner repository to its own project with a custom subdomain (`<partner>.spheres.wiki`), Pagefind `max_fragments` enabled, and `public/_headers` CORS rules for `/.well-known/wiki-federation.json`, `/pagefind/*`, and `/rss.xml` (omitting `default-src`/`script-src` so per-page `<meta>` CSP remains authoritative). Cloudflare recommends Workers Static Assets over Pages (maintenance mode) for new projects (`20,000` files/version, `25 MiB`/file, unlimited static asset requests, PR preview URLs, `3,000` build min/mo).
+- **Root `spheres.wiki` (`>30,780` files today) — GitHub Pages Free now, R2 Free or Workers Paid later:** Monolithic `spheres.wiki` already exceeds Cloudflare's `20,000`-file free cap (`18,075` HTML + `12,705` Pagefind pages). Keep it on GitHub Pages Free near term (adding `include-hidden-files: true` on `upload-pages-artifact@v3` for `/.well-known/`, and tracking uncompressed `dist/` size alongside the `378 MiB` uploaded artifact against GitHub Pages' `1 GB` published-site limit). When it outgrows GitHub Pages or needs custom headers, migrate either to **Cloudflare Workers Paid (`$5/mo`, `100,000` files, native `404.html`, Spend Management auto-shutoff)** or **Cloudflare R2 Free + Cache/WAF/Transform Rules + atomic incremental `scripts/deploy-r2.mjs`** (`$0/month`, card on file, no file-count cap, no hard spend cap, generic cached R2 404s).
 
 ---
 
@@ -136,5 +138,5 @@ The repository already holds standalone archive directories outside `SYSTEMS` (c
 ## Open Decisions (Defer Until Milestone 1)
 
 - **Package distribution:** Choose between public npm (`@spheres-wiki/core`), GitHub Packages, or version-tagged git dependencies for consuming `@spheres-wiki/core` in partner repos.
-- **Root hosting timing:** Decide whether `spheres.wiki` migrates to Cloudflare Pages alongside `kineticist.spheres.wiki` or remains on GitHub Pages while partner wikis deploy to Cloudflare Pages.
+- **Root hosting migration trigger:** Keep `spheres.wiki` on GitHub Pages Free while partner wikis launch on Cloudflare Workers Static Assets Free (or Pages Free); when `spheres.wiki` outgrows GitHub Pages' `1 GB` limit or needs custom headers, choose between **Cloudflare Workers Paid (`$5/mo`, `100k` files, native `404.html`, Spend Management cap)** and **Cloudflare R2 Free + Cache/WAF/Transform Rules + atomic `scripts/deploy-r2.mjs`** (`$0/month`, no file-count cap, no spend auto-shutoff; see [wiki-federation-plan.md](./wiki-federation-plan.md#4-zero-cost-cloudflare-hosting--migration-plan)).
 - **Archive handoff:** Decide how retired archive folders in `src/content/other-options-archive/` are removed or linked out once their content goes live on a partner subdomain.
