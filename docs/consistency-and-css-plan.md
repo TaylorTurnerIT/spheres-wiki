@@ -11,7 +11,8 @@
 ### Goal
 Enforce visual, structural, accessibility, legal (OGL), and performance consistency automatically through **types, AST linters, contrast proofs, and computed-style/pixel equivalence gates** — packaged so Spheres Wiki and every partner wiki inherit the exact same guarantees without copy-pasting scripts or CSS.
 
-### Non-Goals
+### Non-Goals & Strict Visual Freeze Rule
+- **Zero unapproved visual changes (hard rule):** Never add, remove, relabel, or visually alter any button, label, badge, chrome element, or layout during Gates C1–C5 without asking the user first. Every structural refactor must render pixel-for-pixel identically to `origin/main` (enforced by `verify-css-equivalence.mjs`). Any intentional visual tweak (for example: `.errata-notice` color fix, `9px`/`10px` font bumps, or adding a `NetworkSwitcher` UI control in Gate C5) must be proposed explicitly and approved before implementation.
 - Do **not** migrate to Tailwind CSS v4 during this track.
 - Do **not** adopt Shadow DOM / Web Components for static Astro content (Astro `<slot>` + Vanilla Extract achieves the same encapsulation without SSR/FOUC friction).
 - Do **not** extract external Bun workspace packages (`packages/core`, `packages/pf1e`, Option B) until Partner Wiki #1 begins; keep all modules cleanly inside `src/` and `scripts/lib/` with zero cross-layer leaks so promotion to packages is mechanical.
