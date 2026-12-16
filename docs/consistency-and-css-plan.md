@@ -1,6 +1,6 @@
 # Consistency & CSS Architecture Plan — Spheres Wiki & Partner Wikis
 
-> **Status:** Validated by a 4-reviewer `gemini-4-hydrogen` (`high`) review swarm (2026-12-16) against `origin/main` (`1b4f19696`). Ready for Gate C1 execution.
+> **Status:** Validated by a 4-reviewer `gemini-4-hydrogen` (`high`) review swarm (2026-12-16). **Gate C1 Complete** (`50/50` CSS equivalence self-test, `N = 0, 2, 4, 8` accent engine, `core`/`pf1e` brand isolation, `data-contrast="high"`, `sw_ui` cookie wiring); ready for Gate C2.
 > **Scope:** Cross-site design, token, component, legal (OGL), accessibility, and build-gate consistency across `spheres.wiki` and every future partner wiki (`kineticist.spheres.wiki`, `arcforge.spheres.wiki`, full PF1e wiki).
 > **Prerequisite complete:** Option A modularization Gates 1–4 (`src/core/`, `src/pf1e/`, `src/spheres/`, zero legacy directories) merged on `main` (`1b4f19696`).
 

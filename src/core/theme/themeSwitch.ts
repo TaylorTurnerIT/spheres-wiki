@@ -2,6 +2,7 @@
 // Theme Builder. Keep this free of the color-math modules: it ships on every page.
 
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { syncSharedUiCookie } from "@/core/lib/preferencesUi";
 import {
   applyThemeToDocument,
   type CustomThemeRecord,
@@ -108,6 +109,7 @@ export function syncCurrentTheme(): void {
 
 function commitThemeChoice(value: string): void {
   saveThemePreference(value);
+  syncSharedUiCookie({ theme: value }, wikiThemeConfig.sharedCookieDomain);
   const customRecord = readSavedCustomTheme();
   applyState({
     selection: resolveThemeMode(value, prefersDarkMode(), customRecord),

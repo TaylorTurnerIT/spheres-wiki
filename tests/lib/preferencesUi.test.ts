@@ -32,10 +32,16 @@ describe("core preferencesUi", () => {
   });
 
   it("formats and parses the shared first-party UI cookie", () => {
-    const domain = resolveSharedCookieDomain("kineticist.spheres.wiki");
+    const domain = resolveSharedCookieDomain(
+      "kineticist.spheres.wiki",
+      "spheres.wiki",
+    );
     expect(domain).toBe(".spheres.wiki");
-    expect(resolveSharedCookieDomain("spheres.wiki")).toBe(".spheres.wiki");
-    expect(resolveSharedCookieDomain("localhost")).toBeNull();
+    expect(resolveSharedCookieDomain("spheres.wiki", "spheres.wiki")).toBe(
+      ".spheres.wiki",
+    );
+    expect(resolveSharedCookieDomain("localhost", "spheres.wiki")).toBeNull();
+    expect(resolveSharedCookieDomain("spheres.wiki")).toBeNull();
 
     const header = formatSharedUiCookie(
       { scale: 115, cardView: "compact", theme: "parchment" },

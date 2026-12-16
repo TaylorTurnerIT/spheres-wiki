@@ -32,6 +32,8 @@ interface Tab {
   items?: TabCardItem[];
   emptyMessage?: string;
   sphereFilterOptions?: { id: string; label: string }[];
+  filterLabel?: string;
+  allFilterLabel?: string;
 }
 
 interface Props {
@@ -62,7 +64,7 @@ const {
   tabs,
   defaultTab,
   id = "tab-container",
-  system = 'power',
+  system,
   renderTabEntry,
   deferInactive = false,
   deferredContentBase,
@@ -246,9 +248,9 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
           )}
           {tab.sphereFilterOptions && tab.sphereFilterOptions.length > 0 && (
             <label class="sphere-filter">
-              <span>Sphere</span>
+              <span>{tab.filterLabel ?? "Category"}</span>
               <select data-sphere-feat-filter>
-                <option value="all">All spheres</option>
+                <option value="all">{tab.allFilterLabel ?? "All"}</option>
                 {tab.sphereFilterOptions.map((sphere) => (
                   <option value={sphere.id}>{sphere.label}</option>
                 ))}

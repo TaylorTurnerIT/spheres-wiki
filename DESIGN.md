@@ -44,13 +44,13 @@ A reader always knows which system they're in by color alone.
 | Token | Hex | Role |
 |-------|-----|------|
 | `--clr-text` | #1c1c1c | Primary body text, headings on neutral |
-| `--clr-muted` | #6b5f58 | Secondary text, captions, metadata, source labels, section eyebrows |
+| `--clr-muted` | #5c524d | Secondary text, captions, metadata, source labels, section eyebrows |
 
 ### Brand & Action
 | Token | Hex | Role |
 |-------|-----|------|
 | `--clr-brand` | #990000 | Crimson brand anchor — logo, home nav links, focus rings, default `--clr-active` |
-| `--clr-cta` | #2c8738 | Green call-to-action. `.shop-btn` fills with `--clr-champ` instead, for contrast (§4) |
+| `--clr-cta` | #196424 | Green call-to-action. `.shop-btn` fills with `--clr-champ` instead, for contrast (§4) |
 
 ### System Accents (the swap set)
 | Token | Hex | System | Notes |

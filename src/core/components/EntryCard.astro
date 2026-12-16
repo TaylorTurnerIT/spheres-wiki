@@ -14,7 +14,7 @@ interface Props {
   id?: string;
   tagMap: ReadonlyMap<string, CoreTagMeta>;
   bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
-  builderActions?: { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" }[];
+  builderActions?: { entryId: string; kind: string }[];
   pagefindWeight?: string;
   anchorOn?: "heading" | "block";
   system?: string;

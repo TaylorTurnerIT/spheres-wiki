@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
 import { findMissingOglBooks } from "@/pf1e/lib/ogl";
 import type { BookMeta } from "@/spheres/types";
 
@@ -199,7 +200,10 @@ describe("_book.yaml validation", () => {
       }
     }
 
-    const missing = findMissingOglBooks(bookMetaMap, legalMd, liveSlugs);
+    const missing = findMissingOglBooks(bookMetaMap, legalMd, liveSlugs, {
+      publisherOrder: wikiSiteConfig.publisherOrder,
+      legalTitleAliases: wikiSiteConfig.legalTitleAliases,
+    });
     if (missing.length > 0) {
       expect.fail(
         `Live commercial books missing from OGL Section 15 (add oglNotice in _book.yaml or notice in legal.md):\n  ${missing.map((b) => `${b.slug} (${b.title})`).join("\n  ")}`,

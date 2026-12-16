@@ -288,9 +288,20 @@ function applyCustomInlineTokens(
   }
 }
 
+function isHighContrastSelection(
+  selection: ResolvedThemeSelection,
+  customRecord: CustomThemeRecord | null,
+): boolean {
+  if (selection.themeId === "custom") {
+    return (customRecord?.spec?.minContrast ?? 0) >= 7;
+  }
+  return wikiThemeConfig.themeById[selection.themeId]?.contrast === "aaa";
+}
+
 /**
- * Stamp data-theme, data-polarity, and (only for custom themes) validated
- * inline --clr-* CSS properties and color-scheme on the document root.
+ * Stamp data-theme, data-polarity, data-contrast (for AAA themes), and
+ * (only for custom themes) validated inline --clr-* CSS properties and
+ * color-scheme on the document root.
  */
 export function applyThemeToDocument(
   root: HTMLElement,
@@ -299,6 +310,11 @@ export function applyThemeToDocument(
 ): void {
   root.dataset.theme = selection.themeId;
   root.dataset.polarity = selection.polarity;
+  if (isHighContrastSelection(selection, customRecord)) {
+    root.dataset.contrast = "high";
+  } else {
+    delete root.dataset.contrast;
+  }
   if (selection.themeId === "custom" && customRecord) {
     applyCustomInlineTokens(root, selection.polarity, customRecord.tokens);
     return;

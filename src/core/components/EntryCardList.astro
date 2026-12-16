@@ -2,7 +2,7 @@
 import EntryCard from "@/core/components/EntryCard.astro";
 import type { CoreBookMeta, CoreTagMeta } from "@/core/contracts/entryPlugin";
 
-type BuilderAction = { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" };
+type BuilderAction = { entryId: string; kind: string };
 
 type EntryCardListItem = {
   id: string;

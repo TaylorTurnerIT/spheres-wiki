@@ -4,7 +4,7 @@ interface Props {
   entryLists: Array<{ label: string; items: { name: string; href?: string }[] }>;
   builderActions: Array<{
     entryId: string;
-    kind: "drawback" | "sphere-drawback" | "boon";
+    kind: string;
   }>;
   showFooter: boolean;
   href?: string;

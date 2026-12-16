@@ -1,19 +1,49 @@
+// fallow-ignore-file duplicate-export -- site-layer wrappers bind wikiSiteConfig.excludedCorePublishers onto core bookCuration helpers
 // Spheres Wiki book curation policies (core book list, Drop Dead Studios affiliate ID & official tier).
 import { SYSTEMS } from "@/config/site";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
 import {
   bookPublisher,
   byNewestFirst,
+  latestReleases as coreLatestReleases,
   formatAffiliateBuyUrl,
   groupByPublisher,
+  isStoreBook as isCoreStoreBook,
+  isVisiblePublisherBook as isCoreVisiblePublisherBook,
   isDisplayableSourceBook,
   isDriveThruStoreUrl,
-  isStoreBook,
-  isVisiblePublisherBook,
-  latestReleases,
   publisherSlug,
   storeHost,
 } from "@/core/lib/bookCuration";
 import type { BookMeta } from "@/spheres/types";
+
+const EXCLUDED_CORE_PUBLISHERS = wikiSiteConfig.excludedCorePublishers ?? [];
+
+export function isVisiblePublisherBook(
+  book: Pick<BookMeta, "publisher">,
+): boolean {
+  return isCoreVisiblePublisherBook(book, EXCLUDED_CORE_PUBLISHERS);
+}
+
+export function isStoreBook(
+  book: Pick<BookMeta, "publisher" | "buyUrl" | "price">,
+): boolean {
+  return isCoreStoreBook(book, EXCLUDED_CORE_PUBLISHERS);
+}
+
+export function latestReleases<TBook extends BookMeta>(
+  books: readonly TBook[],
+  count: number,
+  excludeSlugs?: ReadonlySet<string>,
+  options?: { preferCover?: boolean },
+): TBook[] {
+  return coreLatestReleases(
+    books.filter((b) => isVisiblePublisherBook(b)),
+    count,
+    excludeSlugs,
+    options,
+  );
+}
 
 export {
   bookPublisher,
@@ -21,9 +51,6 @@ export {
   groupByPublisher,
   isDisplayableSourceBook,
   isDriveThruStoreUrl,
-  isStoreBook,
-  isVisiblePublisherBook,
-  latestReleases,
   publisherSlug,
   storeHost,
 };

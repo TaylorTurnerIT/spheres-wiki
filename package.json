@@ -32,6 +32,7 @@
     "check-performance": "bun scripts/check-performance.mjs",
     "test:browser": "node tests/e2e/view-transition-smoke.mjs",
     "test:ux-fuzz": "node scripts/fuzz-ux.mjs",
+    "verify:css-equivalence": "node scripts/verify-css-equivalence.mjs",
     "check-toc": "bun scripts/check-toc.mjs",
     "palette": "bun scripts/palette-tool.mjs",
     "convert": "bun scripts/convert-wikidot.mjs",
@@ -65,6 +66,8 @@
     "happy-dom": "^21.0.4",
     "lightningcss": "^1.33.0",
     "pagefind": "^1.6.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "puppeteer-core": "^26.2.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"

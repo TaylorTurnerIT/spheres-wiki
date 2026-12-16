@@ -39,10 +39,14 @@ const ogImageUrl = new URL(url("/og-image.png"), siteOrigin).toString();
 const ogImageAlt = wikiSiteConfig.ogImageAlt ?? wikiSiteConfig.title;
 const darkThemeIds = wikiThemeConfig.darkThemes.map((theme) => theme.id);
 const lightThemeIds = wikiThemeConfig.lightThemes.map((theme) => theme.id);
+const highContrastThemeIds = wikiThemeConfig.themes
+  .filter((theme) => theme.contrast === "aaa")
+  .map((theme) => theme.id);
 
 const earlyBootVars = [
   `var darkThemeIds = ${serializeInlineJson(darkThemeIds)};`,
   `var lightThemeIds = ${serializeInlineJson(lightThemeIds)};`,
+  `var highContrastThemeIds = ${serializeInlineJson(highContrastThemeIds)};`,
   `var legacyThemeAliases = ${serializeInlineJson(wikiThemeConfig.legacyAliases)};`,
   `var themeStorageKey = ${serializeInlineJson(wikiThemeConfig.storageKey)};`,
   `var customThemeStorageKey = ${serializeInlineJson(wikiThemeConfig.customStorageKey)};`,
@@ -55,6 +59,28 @@ const coreEarlyBootBody = String.raw`
       var strictHexRe = /^#[0-9a-f]{6}$/i;
       var darkIdSet = new Set(darkThemeIds);
       var lightIdSet = new Set(lightThemeIds);
+      var highContrastIdSet = new Set(highContrastThemeIds);
+      function readSharedUiCookie() {
+        try {
+          var rawCookie = document.cookie || '';
+          var parts = rawCookie.split(';');
+          for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim();
+            if (part.indexOf('sw_ui=') === 0) {
+              var parsed = JSON.parse(decodeURIComponent(part.slice(6)));
+              return parsed && typeof parsed === 'object' ? parsed : {};
+            }
+          }
+        } catch {}
+        return {};
+      }
+      function applyContrastAttr(root, isHigh) {
+        if (isHigh) {
+          root.dataset.contrast = 'high';
+        } else {
+          delete root.dataset.contrast;
+        }
+      }
       function clearInlineTheme(root) {
         root.style.removeProperty('color-scheme');
         for (var i = 0; i < themeTokenKeys.length; i++) {
@@ -87,7 +113,13 @@ const coreEarlyBootBody = String.raw`
             }
             cleanTokens[key] = val.trim().toLowerCase();
           }
-          return { polarity: parsed.polarity, tokens: cleanTokens };
+          var highContrast = !!(
+            parsed.spec &&
+            typeof parsed.spec === 'object' &&
+            typeof parsed.spec.minContrast === 'number' &&
+            parsed.spec.minContrast >= 7
+          );
+          return { polarity: parsed.polarity, tokens: cleanTokens, highContrast: highContrast };
         } catch {
           return null;
         }
@@ -96,7 +128,9 @@ const coreEarlyBootBody = String.raw`
         try {
           var root = document.documentElement;
           var stored = localStorage.getItem(themeStorageKey);
-          var trimmed = typeof stored === 'string' ? stored.trim() : '';
+          var cookieUi = stored ? null : readSharedUiCookie();
+          var rawTheme = stored || (cookieUi && typeof cookieUi.theme === 'string' ? cookieUi.theme : '');
+          var trimmed = typeof rawTheme === 'string' ? rawTheme.trim() : '';
           var prefersDark = !!(
             window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -106,6 +140,7 @@ const coreEarlyBootBody = String.raw`
             if (custom) {
               root.dataset.theme = 'custom';
               root.dataset.polarity = custom.polarity;
+              applyContrastAttr(root, custom.highContrast);
               root.style.colorScheme = custom.polarity;
               for (var i = 0; i < themeTokenKeys.length; i++) {
                 var key = themeTokenKeys[i];
@@ -123,17 +158,21 @@ const coreEarlyBootBody = String.raw`
           if (normalized && darkIdSet.has(normalized)) {
             root.dataset.theme = normalized;
             root.dataset.polarity = 'dark';
+            applyContrastAttr(root, highContrastIdSet.has(normalized));
             clearInlineTheme(root);
             return;
           }
           if (normalized && lightIdSet.has(normalized)) {
             root.dataset.theme = normalized;
             root.dataset.polarity = 'light';
+            applyContrastAttr(root, highContrastIdSet.has(normalized));
             clearInlineTheme(root);
             return;
           }
-          root.dataset.theme = prefersDark ? defaultDarkTheme : defaultLightTheme;
+          var fallbackId = prefersDark ? defaultDarkTheme : defaultLightTheme;
+          root.dataset.theme = fallbackId;
           root.dataset.polarity = prefersDark ? 'dark' : 'light';
+          applyContrastAttr(root, highContrastIdSet.has(fallbackId));
           clearInlineTheme(root);
         } catch {}
       }
@@ -145,6 +184,10 @@ const coreEarlyBootBody = String.raw`
       function applyStoredContentScale() {
         try {
           var rawScale = localStorage.getItem('pref:content-scale');
+          if (!rawScale) {
+            var cookieScale = readSharedUiCookie().scale;
+            if (typeof cookieScale === 'number') rawScale = String(cookieScale);
+          }
           var n = rawScale && /^\d+$/.test(rawScale.trim()) ? parseInt(rawScale, 10) : 100;
           if (n >= 85 && n <= 125 && n % 5 === 0 && n !== 100) {
             document.documentElement.style.setProperty('--content-scale', String(n / 100));
@@ -162,6 +205,10 @@ const coreEarlyBootBody = String.raw`
         try {
           var root = document.documentElement;
           var storedView = localStorage.getItem('pref:sphere-card-view');
+          if (!storedView) {
+            var cookieView = readSharedUiCookie().cardView;
+            if (typeof cookieView === 'string') storedView = cookieView;
+          }
           if (storedView && storedView.trim() === 'compact') {
             root.dataset.sphereCardView = 'compact';
           } else {

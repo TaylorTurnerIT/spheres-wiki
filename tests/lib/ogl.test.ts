@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
 import {
   buildAutoOglGroups,
   findMissingOglBooks,
@@ -123,7 +124,11 @@ describe("ogl Section 15 automation", () => {
     expect(isBookCoveredInLegalMd(sop, legalMd)).toBe(true);
     expect(isBookCoveredInLegalMd(soo, legalMd)).toBe(false);
 
-    const groups = buildAutoOglGroups(map, legalMd, live);
+    const oglOptions = {
+      publisherOrder: wikiSiteConfig.publisherOrder,
+      legalTitleAliases: wikiSiteConfig.legalTitleAliases,
+    };
+    const groups = buildAutoOglGroups(map, legalMd, live, oglOptions);
     expect(groups).toEqual([
       {
         publisher: "Drop Dead Studios",
@@ -173,12 +178,48 @@ describe("ogl Section 15 automation", () => {
       }
     }
 
-    expect(findMissingOglBooks(map, legalMd, liveSlugs)).toEqual([]);
-    const groups = buildAutoOglGroups(map, legalMd, liveSlugs);
+    const oglOptions = {
+      publisherOrder: wikiSiteConfig.publisherOrder,
+      legalTitleAliases: wikiSiteConfig.legalTitleAliases,
+    };
+    expect(findMissingOglBooks(map, legalMd, liveSlugs, oglOptions)).toEqual(
+      [],
+    );
+    const groups = buildAutoOglGroups(map, legalMd, liveSlugs, oglOptions);
     const totalAutoNotices = groups.reduce(
       (sum, group) => sum + group.notices.length,
       0,
     );
     expect(totalAutoNotices).toBe(16);
+  });
+
+  it("sorts publishers alphabetically by default when no publisherOrder is provided", () => {
+    const map = new Map<string, BookMeta>([
+      [
+        "zeta-book",
+        {
+          slug: "zeta-book",
+          title: "Zeta Book",
+          publisher: "Zeta Press",
+          publishedDate: "2026-01-01",
+          oglNotice: "Zeta Book, © 2026, Zeta Press",
+        },
+      ],
+      [
+        "alpha-book",
+        {
+          slug: "alpha-book",
+          title: "Alpha Book",
+          publisher: "Alpha Games",
+          publishedDate: "2026-01-01",
+          oglNotice: "Alpha Book, © 2026, Alpha Games",
+        },
+      ],
+    ]);
+    const groups = buildAutoOglGroups(map, "", new Set(map.keys()));
+    expect(groups.map((g) => g.publisher)).toEqual([
+      "Alpha Games",
+      "Zeta Press",
+    ]);
   });
 });

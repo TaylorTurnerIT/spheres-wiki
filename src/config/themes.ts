@@ -57,6 +57,7 @@ interface ThemeDefinition {
   readonly label: string;
   readonly description: string;
   readonly polarity: ThemePolarity;
+  readonly contrast?: "aa" | "aaa";
   readonly isDefault?: boolean;
   readonly heroVariant: HeroVariant;
   readonly tokens: Readonly<ThemeTokenRecord>;
@@ -248,6 +249,7 @@ export const THEMES: readonly ThemeDefinition[] = [
     description:
       "Crisp off-white paper with ultramarine ink targeting WCAG AAA (>= 7.0:1).",
     polarity: "light",
+    contrast: "aaa",
     heroVariant: "light",
     tokens: {
       "--clr-bg": "#ece9e4",
@@ -473,6 +475,7 @@ export const THEMES: readonly ThemeDefinition[] = [
     description:
       "Ultra-legible dark slate with bright gold brand targeting WCAG AAA (>= 7.0:1).",
     polarity: "dark",
+    contrast: "aaa",
     heroVariant: "night",
     tokens: {
       "--clr-bg": "#060b10",

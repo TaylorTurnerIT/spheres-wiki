@@ -30,7 +30,14 @@ export const AUDIT_ACCENTS = [
   "champ",
   "tag-rules",
 ] as const;
-export type AuditAccent = (typeof AUDIT_ACCENTS)[number];
+export type AuditAccent = string;
+
+/** Build the ordered audit-accent list (`brand`, each system key, `tag-rules`). */
+export function buildAuditAccents(
+  systemAccents: readonly string[],
+): readonly string[] {
+  return ["brand", ...systemAccents, "tag-rules"];
+}
 
 export const CVD_TYPES = Object.keys(CVD_MATRICES) as CvdType[];
 
@@ -477,8 +484,14 @@ export function buildEvaluationContext(
     refLab,
     refOklch,
     cvdRef: buildCvdReferenceTable(tokens, cvdTargets),
-    sibL: meanOf(siblingStats.map((s) => s.L)),
-    sibC: meanOf(siblingStats.map((s) => s.C)),
+    sibL:
+      siblingStats.length > 0
+        ? meanOf(siblingStats.map((s) => s.L))
+        : refOklch[tokenName].L,
+    sibC:
+      siblingStats.length > 0
+        ? meanOf(siblingStats.map((s) => s.C))
+        : refOklch[tokenName].C,
     anchorHex: tokens[`--clr-${tokenName}`],
     anchorHue: refOklch[tokenName].H,
     complementToken: compName,
@@ -535,8 +548,10 @@ function evaluateSiblingDistances(
       deltaE2000(advLab, context.refLab[sib]),
     ]),
   );
-  const minSiblingDe = Math.min(...Object.values(deSiblings));
-  const advMinSiblingDe = Math.min(...Object.values(advSiblings));
+  const deValues = Object.values(deSiblings);
+  const advValues = Object.values(advSiblings);
+  const minSiblingDe = deValues.length > 0 ? Math.min(...deValues) : 0;
+  const advMinSiblingDe = advValues.length > 0 ? Math.min(...advValues) : 0;
   const advChamp = advSiblings.champ ?? advMinSiblingDe;
   const champSep =
     deSiblings.champ !== undefined

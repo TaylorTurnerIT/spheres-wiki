@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { wikiSiteConfig } from "virtual:wiki-config/site";
 import BuiltInArticlePage from "@/spheres/components/BuiltInArticlePage.astro";
 import { buildAutoOglGroups } from "@/pf1e/lib/ogl";
 import { resolveEntryStore } from "@/spheres/entryStore";
@@ -29,6 +30,10 @@ const autoOglGroups = buildAutoOglGroups(
   bookMetaMap,
   legalEntry?.body ?? "",
   liveSlugs,
+  {
+    publisherOrder: wikiSiteConfig.publisherOrder,
+    legalTitleAliases: wikiSiteConfig.legalTitleAliases,
+  },
 );
 const extraHeadings: RenderedHeading[] =
   autoOglGroups.length > 0

@@ -76,6 +76,7 @@ function collectSystemsByTag<TStore>(
 function resolveTagGroup(
   tag: CoreTagEntry,
   groupIndex: Map<string, { id: string; system: string; name: string }>,
+  defaultSystemId: string,
 ): { category: string; categoryLabel: string; groupBadge: string } {
   if (tag.sourceBook === "__built-in__") {
     return {
@@ -85,10 +86,9 @@ function resolveTagGroup(
     };
   }
   if (tag.sphere) {
-    const groupEntry = groupIndex.get(
-      systemIdKey(tag.system ?? "power", tag.sphere),
-    );
-    const groupSystem = groupEntry?.system ?? tag.system ?? "power";
+    const fallbackSystem = tag.system ?? defaultSystemId;
+    const groupEntry = groupIndex.get(systemIdKey(fallbackSystem, tag.sphere));
+    const groupSystem = groupEntry?.system ?? fallbackSystem;
     const groupName = groupEntry?.name ?? tag.sphere;
     return {
       category: `${groupSystem}:${tag.sphere}`,
@@ -125,6 +125,7 @@ export function buildCoreTagBrowseRows<TStore>(
       const { category, categoryLabel, groupBadge } = resolveTagGroup(
         tag,
         groupIndex,
+        systemOrder[0] ?? "general",
       );
       const bookTitle =
         !tag.sourceBook || tag.sourceBook.startsWith("__")

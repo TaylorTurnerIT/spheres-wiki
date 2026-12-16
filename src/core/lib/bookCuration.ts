@@ -48,14 +48,15 @@ export function isDisplayableSourceBook<
   return !book.slug.startsWith("__") && !bookPublisher(book).startsWith("__");
 }
 
-/** Visible publisher books: named, not Paizo base rules, not internal slugs. */
+/** Visible publisher books: named, not excluded base publishers, not internal slugs. */
 export function isVisiblePublisherBook(
   book: Pick<CoreBookMeta, "publisher">,
+  excludedPublishers: readonly string[] = [],
 ): boolean {
   const publisher = bookPublisher(book);
   return (
     publisher !== "Unknown" &&
-    publisher !== "Paizo" &&
+    !excludedPublishers.includes(publisher) &&
     !publisher.startsWith("__")
   );
 }
@@ -67,9 +68,10 @@ export function isVisiblePublisherBook(
  */
 export function isStoreBook(
   book: Pick<CoreBookMeta, "publisher" | "buyUrl" | "price">,
+  excludedPublishers: readonly string[] = [],
 ): boolean {
   return (
-    isVisiblePublisherBook(book) &&
+    isVisiblePublisherBook(book, excludedPublishers) &&
     Boolean(book.buyUrl?.trim() || book.price?.trim())
   );
 }

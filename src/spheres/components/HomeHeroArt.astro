@@ -423,8 +423,7 @@ const artStyle = maskSrc2x
       radial-gradient(ellipse 75% 90% at 50% 52%, color-mix(in srgb, var(--clr-surface) 72%, transparent), transparent 76%);
   }
 
-  :global(:root[data-theme="light-high-contrast"]) .hero-art,
-  :global(:root[data-theme="dark-high-contrast"]) .hero-art {
+  :global(:root[data-contrast="high"]) .hero-art {
     --hero-ink-op: 0.22;
   }
 
