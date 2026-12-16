@@ -7,7 +7,10 @@
  * source-book suffix (for example `ability-sop`).
  */
 
+import { contentEntryKey } from "@/core/lib/entryKey";
 import type { PowerEdition } from "./types";
+
+export { contentEntryKey };
 
 type IdentityEntry = {
   type: string;
@@ -44,15 +47,6 @@ type IdentityCollision = {
     assignedId: string;
   }>;
 };
-
-/** Key used by typed resolved maps and raw collection-entry caches. */
-export function contentEntryKey(
-  type: string,
-  system: string | undefined,
-  id: string,
-): string {
-  return `${type}:${system ?? "_"}:${id}`;
-}
 
 /**
  * Resolve a sphere's canonical un-suffixed id for shared tags and icons.
