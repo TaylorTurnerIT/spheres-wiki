@@ -120,6 +120,11 @@ export default defineConfig({
   vite: {
     build: {
       chunkSizeWarningLimit: 200,
+      // Keep JS module chunks as external files so strict CSP (`script-src`
+      // without `'unsafe-inline'`) works across all routes and `<ClientRouter />`
+      // View Transitions (#273). Non-JS assets keep Vite's 4 KiB inline default.
+      assetsInlineLimit: (filePath) =>
+        /\.(?:m?js)$/.test(filePath) ? false : undefined,
     },
     css: {
       transformer: "lightningcss",
