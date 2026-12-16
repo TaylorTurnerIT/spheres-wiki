@@ -1,13 +1,15 @@
-// Extended state-machine architecture & bundle boundary verifier (Gate 1).
+// Extended state-machine architecture & bundle boundary verifier (Gate 4).
 //
 // Uses the TypeScript compiler AST (plus Astro frontmatter / <script> section
 // extraction) to build a typed module graph with exact `runtime-import` vs
 // `type-import` edges, then runs a guarded state machine over all reachable
 // paths via BFS:
 //   State = (originLayer, env)
+//   - Retired legacy directories invariant:
+//       no files may exist under src/lib/, src/components/, or src/layouts/
 //   - Transitive layer isolation:
-//       core  -> cannot reach pf1e, spheres, site-config, legacy, astro:content, /src/content/
-//       pf1e  -> cannot reach spheres or site-config
+//       core  -> cannot reach pf1e, spheres, site-config, pages, data, legacy, astro:content, /src/content/
+//       pf1e  -> cannot reach spheres, site-config, pages, data, or legacy
 //   - Transitive client runtime isolation (runtime-import edges only):
 //       client / preferences-client -> cannot reach node:*, astro:content, virtual:wiki-config/site
 //       client (non-preferences)    -> cannot reach heavy theme-builder modules (themeSynth, colorPareto)
@@ -15,14 +17,24 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
+const RETIRED_LEGACY_PREFIXES = ["src/lib/", "src/components/", "src/layouts/"];
+
 const CORE_FORBIDDEN_LAYERS = new Set([
   "pf1e",
   "spheres",
   "site-config",
+  "pages",
+  "data",
   "legacy",
 ]);
 
-const PF1E_FORBIDDEN_LAYERS = new Set(["spheres", "site-config", "legacy"]);
+const PF1E_FORBIDDEN_LAYERS = new Set([
+  "spheres",
+  "site-config",
+  "pages",
+  "data",
+  "legacy",
+]);
 
 const PREFERENCES_ONLY_MODULES = new Set([
   "src/core/theme/themeSynth.ts",
@@ -47,13 +59,26 @@ function normalizePosix(filePath) {
   return filePath.replaceAll("\\", "/").replace(/^\.\//, "");
 }
 
+function isRetiredLegacyPath(relPath) {
+  const normalized = normalizePosix(relPath);
+  return RETIRED_LEGACY_PREFIXES.some((prefix) =>
+    normalized.startsWith(prefix),
+  );
+}
+
 function classifyLayer(relPath) {
   const normalized = normalizePosix(relPath);
   if (normalized.startsWith("src/core/")) return "core";
   if (normalized.startsWith("src/pf1e/")) return "pf1e";
   if (normalized.startsWith("src/spheres/")) return "spheres";
   if (normalized.startsWith("src/config/")) return "site-config";
+  if (normalized.startsWith("src/pages/")) return "pages";
+  if (normalized.startsWith("src/data/")) return "data";
   if (normalized.startsWith("src/styles/")) return "styles";
+  if (normalized === "src/content.config.ts" || normalized === "src/env.d.ts") {
+    return "root-entry";
+  }
+  if (isRetiredLegacyPath(normalized)) return "legacy";
   if (normalized.startsWith("src/")) return "legacy";
   return "external";
 }
@@ -483,6 +508,11 @@ export function verifyBoundaryStateMachine(fileSources) {
 
   const violations = [];
   for (const relPath of knownFiles) {
+    if (isRetiredLegacyPath(relPath)) {
+      violations.push(
+        `${relPath}: [no-legacy-directories] src/lib/, src/components/, and src/layouts/ are retired; move modules to src/core/, src/pf1e/, or src/spheres/`,
+      );
+    }
     const layer = classifyLayer(relPath);
     if (layer === "core" || layer === "pf1e") {
       violations.push(...runLayerReachability(relPath, layer, graph));
