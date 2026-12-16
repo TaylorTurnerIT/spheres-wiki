@@ -1,5 +1,4 @@
 import { levelLabel } from "@/core/lib/levelLabel";
-import { classOverrideLabel } from "@/lib/archetypeSwap";
 import { classFeatureDetailPath } from "@/lib/classAttachments";
 import { systemIdKey } from "@/lib/systems";
 import type {
@@ -7,6 +6,7 @@ import type {
   ClassEntry,
   ClassFeatureEntry,
 } from "@/lib/types";
+import { classOverrideLabel } from "@/pf1e/lib/archetypeSwap";
 
 const ABILITY_TYPE_SUFFIX_RE = /-(?:ex|su|sp)$/;
 

@@ -2,15 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import {
-  boundLevels,
-  describeConflict,
-  findArchetypeConflict,
-  isArchetypeCompatible,
-  pickReplacers,
-  planArchetypeSwap,
-  type SwapFeature,
-} from "../../src/lib/archetypeSwap";
 import { resolveClassAttachments } from "../../src/lib/classAttachments";
 import { normalizeEntryData } from "../../src/lib/entryNormalization";
 import { buildResolvedMaps } from "../../src/lib/resolveEntries";
@@ -19,6 +10,15 @@ import type {
   ArchetypeFeatureEntry,
   BookMeta,
 } from "../../src/lib/types";
+import {
+  boundLevels,
+  describeConflict,
+  findArchetypeConflict,
+  isArchetypeCompatible,
+  pickReplacers,
+  planArchetypeSwap,
+  type SwapFeature,
+} from "../../src/pf1e/lib/archetypeSwap";
 
 function feature(
   featureId: string,

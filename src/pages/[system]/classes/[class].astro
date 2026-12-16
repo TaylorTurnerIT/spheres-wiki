@@ -1,17 +1,17 @@
 ---
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
-import { buildSpecialCell } from "@/lib/specialFeatureLink";
+import { buildSpecialCell } from "@/pf1e/lib/specialFeatureLink";
 import WikiPage from '@/layouts/WikiPage.astro';
 import SourceBookCallout from '@/components/SourceBookCallout.astro';
 import TableOfContents from '@/core/components/TableOfContents.astro';
 import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
-import ClassProgressionTable from '@/components/ClassProgressionTable.astro';
+import ClassProgressionTable from '@/pf1e/components/ClassProgressionTable.astro';
 import ClassFeatureBlock from '@/components/ClassFeatureBlock.astro';
 import ArchetypeSwapper from '@/components/ArchetypeSwapper.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
-import ClassInfoBlock from '@/components/ClassInfoBlock.astro';
+import ClassInfoBlock from '@/pf1e/components/ClassInfoBlock.astro';
 import MobileToc from '@/core/components/MobileToc.astro';
 import FavoredClassBonuses from '@/components/FavoredClassBonuses.astro';
 import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
@@ -21,7 +21,12 @@ import {
   compactProvenance,
   resolveEffectivePowerEdition,
 } from '@/lib/contentPreferences';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/lib/systems';
+import {
+  getSystemPaths,
+  getSystemSearchFilter,
+  isRoutableClassSystem,
+  resolveSystem,
+} from '@/lib/systems';
 import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry, ArchetypeEntry, ArchetypeFeatureEntry, BookMeta, TagEntry } from '@/lib/types';
 import { compareByLevel, ordinal } from '@/core/lib/levelLabel';
 import {
@@ -33,7 +38,7 @@ import {
   isPrestigeClass,
   levelOrdinal,
   parseClassTable,
-} from '@/lib/classProgression';
+} from '@/pf1e/lib/classProgression';
 import { spheresClassProgressionProvider } from '@/spheres/classProgressionProvider';
 import { contentEntryKey } from '@/lib/entryIdentity';
 import {
@@ -104,6 +109,7 @@ export async function getStaticPaths() {
   const fcbIndex = buildFavoredClassBonusIndex(fcbArticles, classMap.values(), bookMetaMap);
 
   for (const { params: { system } } of getSystemPaths()) {
+    if (!isRoutableClassSystem(system)) continue;
     for (const [, cls] of classMap) {
       if (cls.system !== system) continue;
 

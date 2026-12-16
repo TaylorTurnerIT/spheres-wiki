@@ -10,12 +10,12 @@ import {
 } from "@/core/lib/browseRow";
 import { extractEntrySummary } from "@/core/lib/entrySummary";
 import { url } from "@/core/lib/url";
-import { isPrestigeClass } from "@/lib/classProgression";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
 import { systemCssKey } from "@/lib/systems";
 import type { BookMeta, ClassEntry } from "@/lib/types";
+import { isPrestigeClass } from "@/pf1e/lib/classProgression";
 
 export { browseSystemOptions as prestigeSystemOptions } from "@/core/lib/browseRow";
 

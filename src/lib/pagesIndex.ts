@@ -1,7 +1,6 @@
 import { SYSTEMS } from "@/config/site";
 import { getCanonicalArticleHref } from "@/lib/articleRoutes";
 import { isDisplayableSourceBook } from "@/lib/bookCuration";
-import { isPrestigeClass } from "@/lib/classProgression";
 import {
   classifyEntryProvenance,
   compactProvenance,
@@ -14,8 +13,9 @@ import type {
   ClassEntry,
   ResolvedMaps,
 } from "@/lib/types";
+import { isPrestigeClass } from "@/pf1e/lib/classProgression";
 
-export type PageIndexKind = "article" | "prestige-class";
+type PageIndexKind = "article" | "prestige-class";
 
 export type PageTopicId =
   | "getting-started"
@@ -43,13 +43,13 @@ export interface PageIndexEntry {
   searchText: string;
 }
 
-export interface PageTopicGroup {
+interface PageTopicGroup {
   topicId: PageTopicId;
   label: string;
   entries: PageIndexEntry[];
 }
 
-export interface PageSystemSection {
+interface PageSystemSection {
   id: string;
   system: string | null;
   label: string;

@@ -242,6 +242,8 @@ export type ArchetypeEntry = BaseEntry & {
   canonicalClassName?: string;
   spheres?: string[];
   compatibleWith?: string[];
+  associatedTraits?: string[];
+  associatedFeats?: string[];
 };
 
 export type ArchetypeFeatureEntry = BaseEntry & {

@@ -2,14 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import type { BookMeta } from "@/lib/types";
 import {
   buildAutoOglGroups,
   findMissingOglBooks,
   isBookCoveredInLegalMd,
   isCommercialOglBook,
   normalizeOglTitle,
-} from "@/lib/ogl";
-import type { BookMeta } from "@/lib/types";
+} from "@/pf1e/lib/ogl";
 
 const CONTENT_DIR = path.resolve(__dirname, "../../src/content");
 

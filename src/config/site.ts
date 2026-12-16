@@ -9,7 +9,7 @@ export const HEADER_NAV = [
   { label: "Recent Changes", href: "/recent-changes/" },
 ] as const;
 
-export type SystemGuide = {
+type SystemGuide = {
   title: string;
   sidebarLabel?: string;
   desc: string;
@@ -36,10 +36,13 @@ export type SystemConfig = {
   buildText: string;
   buildHref: string;
   guides: SystemGuide[];
+  /** Whether classes under this system generate public routes and index rows. */
+  routableClasses?: boolean;
 };
 
 export const SYSTEMS: Record<string, SystemConfig> = {
   power: {
+    routableClasses: true,
     label: "Spheres of Power",
     shortLabel: "Power",
     color: "#174B93",
@@ -78,6 +81,7 @@ export const SYSTEMS: Record<string, SystemConfig> = {
     ],
   },
   might: {
+    routableClasses: true,
     label: "Spheres of Might",
     shortLabel: "Might",
     color: "#8f2d00",
@@ -113,6 +117,7 @@ export const SYSTEMS: Record<string, SystemConfig> = {
     ],
   },
   guile: {
+    routableClasses: true,
     label: "Spheres of Guile",
     shortLabel: "Guile",
     color: "#5A2D96",
@@ -148,6 +153,7 @@ export const SYSTEMS: Record<string, SystemConfig> = {
     ],
   },
   champions: {
+    routableClasses: true,
     label: "Champions of the Spheres",
     shortLabel: "Champions",
     sidebarLabel: "Champions",

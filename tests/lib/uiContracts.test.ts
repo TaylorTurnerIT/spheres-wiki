@@ -527,7 +527,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("renders dynamic v2 system landing Indexes, Rules & Subsystems, container-queried ClassRoster, and Wild Magic sphere table hub", () => {
     const systemIndex = readSrc("src/pages/[system]/index.astro");
-    const classRoster = readSrc("src/components/ClassRoster.astro");
+    const classRoster = readSrc("src/pf1e/components/ClassRoster.astro");
     const articleDetail = readSrc(
       "src/pages/[system]/articles/[article].astro",
     );

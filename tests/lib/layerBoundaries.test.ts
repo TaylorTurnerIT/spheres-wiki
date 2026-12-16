@@ -80,15 +80,26 @@ import { helper } from "@/spheres/classProgressionProvider";
 
   it("catches multi-hop transitive layer leaks with shortest counterexample trace", () => {
     const violations = verifyBoundaryStateMachine({
-      "src/pf1e/entry.ts": `import { helper } from "@/lib/bridge"; export const x = helper;`,
-      "src/lib/bridge.ts": `import { spheresOnly } from "@/spheres/policy"; export const helper = spheresOnly;`,
+      "src/pf1e/entry.ts": `import { helper } from "@/pf1e/bridge"; export const x = helper;`,
+      "src/pf1e/bridge.ts": `import { spheresOnly } from "@/spheres/policy"; export const helper = spheresOnly;`,
       "src/spheres/policy.ts": `export const spheresOnly = 1;`,
     });
-    expect(violations).toHaveLength(1);
-    expect(violations[0]).toContain("pf1e-layer-isolation");
-    expect(violations[0]).toContain("src/pf1e/entry.ts");
-    expect(violations[0]).toContain("src/lib/bridge.ts");
-    expect(violations[0]).toContain("src/spheres/policy.ts");
+    expect(
+      violations.some(
+        (v) =>
+          v.includes("src/pf1e/entry.ts") &&
+          v.includes("src/pf1e/bridge.ts") &&
+          v.includes("src/spheres/policy.ts"),
+      ),
+    ).toBe(true);
+
+    const legacyViolations = verifyBoundaryStateMachine({
+      "src/pf1e/entry.ts": `import { legacyThing } from "@/lib/oldHelper"; export const y = legacyThing;`,
+      "src/lib/oldHelper.ts": `export const legacyThing = 1;`,
+    });
+    expect(legacyViolations).toHaveLength(1);
+    expect(legacyViolations[0]).toContain("pf1e-layer-isolation");
+    expect(legacyViolations[0]).toContain("legacy");
   });
 
   it("enforces client runtime isolation while permitting erased type-only imports", () => {

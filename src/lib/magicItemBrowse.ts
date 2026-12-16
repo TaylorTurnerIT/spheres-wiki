@@ -14,7 +14,6 @@ import { url } from "@/core/lib/url";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
-import { getBonusPricingTooltip } from "@/lib/magicItemBonusPricing";
 import {
   getCanonicalMagicItemCategory,
   getMagicItemCategoryLabel,
@@ -25,6 +24,7 @@ import {
 import { systemCssKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type { BookMeta, MagicItemEntry, TagEntry } from "@/lib/types";
+import { getBonusPricingTooltip } from "@/pf1e/lib/magicItemBonusPricing";
 
 export {
   browseSystemOptions as magicItemSystemOptions,

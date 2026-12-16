@@ -4,26 +4,20 @@
  * shared by system index pages and the prestige class index (SPEC V49).
  * Pass `bookMetaMap` to label each class with its source book.
  */
-import {
-  classifyEntryProvenance,
-  compactProvenance,
-} from "@/lib/contentPreferences";
-import { supersededEntryKey } from "@/lib/editionCounterparts";
-import type { BookMeta, ClassEntry } from "@/lib/types";
+import type { CoreBookMeta } from "@/core/contracts/entryPlugin";
+import { compactProvenance } from "@/core/lib/preferencesUi";
 import { url } from "@/core/lib/url";
+import type { Pf1eClassEntry } from "@/pf1e/types";
 
 interface Props {
   system: string;
-  classes: ClassEntry[];
-  bookMetaMap?: Map<string, BookMeta>;
-  /** Optional book map used only for preference provenance when source labels are hidden */
-  provenanceBooks?: Map<string, BookMeta>;
-  /** `{system}:{id}` keys of Ultimate classes that a Polished rework replaces */
-  supersededIds?: ReadonlySet<string>;
+  classes: readonly Pf1eClassEntry[];
+  bookMetaMap?: ReadonlyMap<string, CoreBookMeta>;
+  /** Optional site-supplied provenance classifier for client preference filtering */
+  provenanceOf?: (cls: any) => string | undefined;
 }
 
-const { system, classes, bookMetaMap, provenanceBooks, supersededIds } = Astro.props;
-const effectiveBooks = bookMetaMap ?? provenanceBooks;
+const { system, classes, bookMetaMap, provenanceOf } = Astro.props;
 
 function bookTitle(sourceBook: string): string | undefined {
   if (!bookMetaMap) return undefined;
@@ -31,14 +25,7 @@ function bookTitle(sourceBook: string): string | undefined {
 }
 
 const items = classes.map((c) => {
-  const provenance = compactProvenance(
-    classifyEntryProvenance(
-      effectiveBooks?.get(c.sourceBook),
-      c.edition,
-      c.system,
-      { supersededByPolished: supersededIds?.has(supersededEntryKey(c)) ?? false },
-    ),
-  );
+  const provenance = compactProvenance(provenanceOf?.(c));
   return {
     href: url(`/${system}/classes/${c.id}/`),
     name: c.name,

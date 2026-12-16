@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { findArchetypeConflict } from "../../src/lib/archetypeSwap";
 import {
   archetypeDetailPath,
   type ClassAttachmentSources,
@@ -21,6 +20,7 @@ import type {
   ClassTraitEntry,
   PowerEdition,
 } from "../../src/lib/types";
+import { findArchetypeConflict } from "../../src/pf1e/lib/archetypeSwap";
 
 function requireDefined<T>(value: T | undefined, label: string): T {
   if (value === undefined) {
