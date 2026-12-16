@@ -320,28 +320,3 @@ export type AnyEntry =
   | BoonEntry
   | TraditionEntry
   | MagicItemEntry;
-
-/** Key used by a typed map: "system:id" (the map supplies the type). */
-export type EntryKey = string;
-
-export type ResolvedMaps = {
-  sphereMap: Map<EntryKey, SphereEntry>;
-  talentMap: Map<EntryKey, TalentEntry>;
-  featMap: Map<EntryKey, FeatEntry>;
-  classMap: Map<EntryKey, ClassEntry>;
-  classFeatureMap: Map<EntryKey, ClassFeatureEntry>;
-  classTraitMap: Map<EntryKey, ClassTraitEntry>;
-  articleMap: Map<EntryKey, ArticleEntry>;
-  archetypeMap: Map<EntryKey, ArchetypeEntry>;
-  archetypeFeatureMap: Map<EntryKey, ArchetypeFeatureEntry>;
-  drawbackMap: Map<EntryKey, DrawbackEntry>;
-  boonMap: Map<EntryKey, BoonEntry>;
-  traditionMap: Map<EntryKey, TraditionEntry>;
-  magicItemMap: Map<EntryKey, MagicItemEntry>;
-  /** Keyed by "type:system:id" so source provenance cannot collide. */
-  entrySourceBook: Map<string, string>;
-  /** Patch books are retained separately from the resolved entry's source. */
-  entryPatchSourceBooks: Map<string, string[]>;
-  bookMetaMap: Map<string, BookMeta>;
-  tagMap: Map<string, TagEntry>;
-};

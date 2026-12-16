@@ -10,10 +10,11 @@ import {
   isVisiblePublisherBook,
   publisherSlug,
 } from "@/lib/bookCuration";
-import { resolveEntries } from "@/lib/resolveEntries";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
-const { bookMetaMap } = await resolveEntries();
+const store = await resolveEntryStore();
+const bookMetaMap = store.books;
 const visibleBooks = [...bookMetaMap.values()].filter(
   (book) => !book.staged && isVisiblePublisherBook(book),
 );

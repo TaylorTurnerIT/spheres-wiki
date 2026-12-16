@@ -9,7 +9,7 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import PageHeading from '@/components/PageHeading.astro';
 import EntryCard from '@/core/components/EntryCard.astro';
 import MobileToc from '@/core/components/MobileToc.astro';
-import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
+import { resolveEntryStore } from '@/spheres/entryStore';
 import {
   classifyChildCardProvenance,
   classifyEntryProvenance,
@@ -43,7 +43,7 @@ import {
 } from '@/lib/classAttachments';
 import { buildOrderedTagIds } from '@/lib/tags';
 import { getFeatUrl } from '@/lib/featCategories';
-import type { ClassEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition } from '@/lib/types';
+import type { ClassEntry, ClassFeatureEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition, TagEntry } from '@/lib/types';
 import { compareByLevel, ordinal } from '@/core/lib/levelLabel';
 
 interface Props {
@@ -59,8 +59,8 @@ interface Props {
   associatedFeats: FeatEntry[];
   associatedFeatsColl: Map<string, any>;
   sourceBook: BookMeta | undefined;
-  tagMap: Map<string, import('@/lib/types').TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   edition?: EditionInfo;
   /** Polished reworks replace this archetype, its traits, or its feats */
   superseded: { archetype: boolean; traits: Set<string>; feats: Set<string> };
@@ -90,7 +90,7 @@ export async function getStaticPaths() {
     allowedIds: Set<string>,
     system: string,
     archetypeEdition: PowerEdition | undefined,
-    bookMetaMap: Map<string, BookMeta>,
+    bookMetaMap: ReadonlyMap<string, BookMeta>,
   ): boolean {
     const canonicalId = entry.canonicalId ?? entry.id;
     if (entry.system !== system || !allowedIds.has(canonicalId)) return false;
@@ -102,8 +102,16 @@ export async function getStaticPaths() {
     return matchesAssociatedEdition(entryEdition, archetypeEdition);
   }
 
-  const { classMap, classFeatureMap, archetypeMap, archetypeFeatureMap, classTraitMap, featMap, bookMetaMap, tagMap } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const classMap = store.of<ClassEntry>('class');
+  const classFeatureMap = store.of<ClassFeatureEntry>('class-feature');
+  const archetypeMap = store.of<ArchetypeEntry>('archetype');
+  const archetypeFeatureMap = store.of<ArchetypeFeatureEntry>('archetype-feature');
+  const classTraitMap = store.of<ClassTraitEntry>('class-trait');
+  const featMap = store.of<FeatEntry>('feat');
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
+  const allCollEntries = store.rawEntries;
   const classIndex = buildSystemIdIndex(classMap.values());
   const archetypesByClass = new Map<string, ArchetypeEntry[]>();
   for (const arc of archetypeMap.values()) {

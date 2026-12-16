@@ -107,7 +107,7 @@ function comparePublishers(a: string, b: string): number {
 }
 
 export function buildAutoOglGroups(
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   legalMd: string,
   liveSlugs: Set<string>,
 ): AutoOglGroup[] {
@@ -135,7 +135,7 @@ export function buildAutoOglGroups(
 }
 
 export function findMissingOglBooks(
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   legalMd: string,
   liveSlugs: Set<string>,
 ): BookMeta[] {

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { resolveClassAttachments } from "../src/lib/classAttachments.ts";
 import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
-import { buildResolvedMaps } from "../src/lib/resolveEntries.ts";
+import { buildSpheresEntryStore } from "../src/spheres/entryStore.ts";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const contentRoot = path.resolve(scriptDir, "../src/content");
@@ -81,7 +81,14 @@ function loadCorpus() {
       entries: loadBookEntries(slug, bodyByKey),
     });
   }
-  return { bookMetaMap, bodyByKey, maps: buildResolvedMaps(books) };
+  const store = buildSpheresEntryStore(books);
+  const maps = {
+    archetypeMap: store.of("archetype"),
+    archetypeFeatureMap: store.of("archetype-feature"),
+    classMap: store.of("class"),
+    classFeatureMap: store.of("class-feature"),
+  };
+  return { bookMetaMap, bodyByKey, maps };
 }
 
 function allTargetsOf(feature) {

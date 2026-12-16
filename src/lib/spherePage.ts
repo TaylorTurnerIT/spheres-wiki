@@ -164,7 +164,7 @@ function entryPowerEdition(
     SphereEntry | TalentEntry | FeatEntry | DrawbackEntry,
     "sourceBook" | "edition" | "system"
   >,
-  bookMetaMap?: Map<string, BookMeta>,
+  bookMetaMap?: ReadonlyMap<string, BookMeta>,
 ): PowerEdition | undefined {
   return resolveEffectivePowerEdition(
     bookMetaMap?.get(entry.sourceBook),
@@ -175,8 +175,8 @@ function entryPowerEdition(
 
 function collectFilterTagsForEntry(
   entry: TalentEntry | FeatEntry,
-  bookMetaMap: Map<string, BookMeta>,
-  tagMap: Map<string, TagEntry>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+  tagMap: ReadonlyMap<string, TagEntry>,
   sphere: SphereEntry,
 ): string[] {
   const currentSphereTag = `${sphere.id}-sphere`;
@@ -197,8 +197,8 @@ export function buildSphereFilterFacets(
   sphere: SphereEntry,
   sectionTalents: TalentEntry[],
   feats: FeatEntry[],
-  tagMap: Map<string, TagEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  tagMap: ReadonlyMap<string, TagEntry>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): { facets: SphereFilterFacets; entryFilterTags: Map<string, string[]> } {
   const allEntries: Array<TalentEntry | FeatEntry> = [
     ...sectionTalents,
@@ -264,7 +264,7 @@ function dualEntryProvenance(
     edition?: PowerEdition;
     system: string;
   },
-  bookMetaMap: Map<string, BookMeta> | undefined,
+  bookMetaMap: ReadonlyMap<string, BookMeta> | undefined,
   supersededByPolished: boolean,
 ): string | undefined {
   if (!bookMetaMap && !entry.edition && !supersededByPolished) {
@@ -282,10 +282,10 @@ function dualEntryProvenance(
 }
 
 function compatibleSystemSpheres(
-  sphereMap: Map<string, SphereEntry>,
+  sphereMap: ReadonlyMap<string, SphereEntry>,
   system: string,
   currentEdition: PowerEdition | undefined,
-  bookMetaMap?: Map<string, BookMeta>,
+  bookMetaMap?: ReadonlyMap<string, BookMeta>,
 ): Map<string, SphereEntry> {
   const systemSpheres = new Map<string, SphereEntry>();
   for (const s of sphereMap.values()) {
@@ -337,9 +337,9 @@ function addDualEntryLinks(
 export function collectDualSpheres(
   talents: TalentEntry[],
   feats: FeatEntry[],
-  sphereMap: Map<string, SphereEntry>,
+  sphereMap: ReadonlyMap<string, SphereEntry>,
   currentSphere: SphereEntry,
-  bookMetaMap?: Map<string, BookMeta>,
+  bookMetaMap?: ReadonlyMap<string, BookMeta>,
   superseded?: SupersededDualSets,
 ): DualSphereGroup[] {
   const currentEdition = entryPowerEdition(currentSphere, bookMetaMap);
@@ -398,11 +398,11 @@ export function collectDualSpheres(
 
 /** Collect Power sphere-specific drawbacks that apply to this sphere. */
 export function collectSphereDrawbacks(
-  drawbackMap: Map<string, DrawbackEntry>,
+  drawbackMap: ReadonlyMap<string, DrawbackEntry>,
   system: string,
   sphereId: string,
   sphereEdition?: PowerEdition,
-  bookMetaMap?: Map<string, BookMeta>,
+  bookMetaMap?: ReadonlyMap<string, BookMeta>,
 ): DrawbackEntry[] {
   if (system !== "power") return [];
   const matches: DrawbackEntry[] = [];
@@ -434,8 +434,8 @@ export function collectSphereDrawbacks(
 export function buildRenderedSphereDrawbacks(
   drawbacks: DrawbackEntry[],
   drawbackContentMap: Map<string, unknown>,
-  bookMetaMap: Map<string, BookMeta>,
-  tagMap: Map<string, TagEntry>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+  tagMap: ReadonlyMap<string, TagEntry>,
   drawbackBodyMap?: Map<string, string>,
   supersededDrawbacks?: ReadonlySet<string>,
 ): RenderedSphereDrawback[] {
@@ -498,8 +498,8 @@ interface BuildRenderedSectionsInput {
   talentBodyMap?: Map<string, string>;
   featBodyMap?: Map<string, string>;
   entryFilterTags: Map<string, string[]>;
-  bookMetaMap: Map<string, BookMeta>;
-  tagMap: Map<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
   /** `{system}:{id}` keys of talents and feats that a Polished rework replaces. */
   supersededTalents?: ReadonlySet<string>;
   supersededFeats?: ReadonlySet<string>;

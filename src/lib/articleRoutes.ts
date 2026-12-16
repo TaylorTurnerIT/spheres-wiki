@@ -40,7 +40,7 @@ export type ArticlePath = {
 
 function requireArticleEntry(
   article: ArticleEntry,
-  collEntries: Map<string, any>,
+  collEntries: ReadonlyMap<string, any>,
 ): any {
   const collEntry = collEntries.get(
     contentEntryKey("article", article.system, article.id),
@@ -78,7 +78,7 @@ export function getArticleHref(
  */
 export function buildArticleEditionCounterparts(
   articles: Iterable<ArticleEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): Map<string, EditionInfo> {
   const systemArticles = Array.from(articles).filter(
     (article): article is ArticleEntry & { system: string } =>
@@ -105,8 +105,8 @@ function articleEditionProps(
 
 function buildArticlePath(
   article: ArticleEntry,
-  collEntries: Map<string, any>,
-  bookMetaMap: Map<string, BookMeta>,
+  collEntries: ReadonlyMap<string, any>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   editions: Map<string, EditionInfo>,
   isSuperseded: (article: ArticleEntry) => boolean,
 ): ArticlePath {
@@ -126,8 +126,8 @@ function buildArticlePath(
 
 /** Resolve edition switcher + Polished suppression props for a standalone article page. */
 export function resolveArticleEditionProps(
-  articleMap: Map<string, ArticleEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  articleMap: ReadonlyMap<string, ArticleEntry>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
   system: string | undefined,
   id: string,
 ): ArticleEditionProps {
@@ -147,8 +147,8 @@ export function resolveArticleEditionProps(
 /** Build every article detail path from the resolved, collision-safe ids. */
 export function buildArticlePaths(
   articles: Iterable<ArticleEntry>,
-  collEntries: Map<string, any>,
-  bookMetaMap: Map<string, BookMeta>,
+  collEntries: ReadonlyMap<string, any>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): ArticlePath[] {
   const all = Array.from(articles);
   const editions = buildArticleEditionCounterparts(all, bookMetaMap);

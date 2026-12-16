@@ -22,10 +22,19 @@ import {
   getMagicItemCategoryTagId,
   getMagicItemUrl,
 } from "@/lib/magicItemCategories";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { buildSystemIdIndex, systemCssKey, systemIdKey } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { ResolvedMaps, TagEntry } from "@/lib/types";
+import type {
+  BookMeta,
+  ClassEntry,
+  DrawbackEntry,
+  FeatEntry,
+  MagicItemEntry,
+  SphereEntry,
+  TagEntry,
+  TalentEntry,
+} from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 
 /** Build clean non-redundant columns for one `/tags/[tag]/` table. */
 export function tagDetailColumns(
@@ -79,17 +88,16 @@ export interface TagDetail {
   sphereLink?: TagSphereLink;
 }
 
-export type TagDetailMaps = Pick<
-  ResolvedMaps,
-  | "talentMap"
-  | "featMap"
-  | "magicItemMap"
-  | "sphereMap"
-  | "classMap"
-  | "drawbackMap"
-  | "bookMetaMap"
-  | "tagMap"
->;
+export interface TagDetailMaps {
+  talentMap: Map<string, TalentEntry>;
+  featMap: Map<string, FeatEntry>;
+  magicItemMap: Map<string, MagicItemEntry>;
+  sphereMap: Map<string, SphereEntry>;
+  classMap: Map<string, ClassEntry>;
+  drawbackMap: Map<string, DrawbackEntry>;
+  bookMetaMap: Map<string, BookMeta>;
+  tagMap: Map<string, TagEntry>;
+}
 
 export { browseSystemOptions as tagDetailSystemOptions } from "@/core/lib/browseRow";
 
@@ -405,8 +413,23 @@ let cache: Map<string, TagDetail> | null = null;
  */
 export async function buildTagDetails(): Promise<Map<string, TagDetail>> {
   if (cache) return cache;
-  const maps = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
-  cache = buildTagDetailsFromMaps(maps, allCollEntries);
+  const store = await resolveEntryStore();
+  const maps: TagDetailMaps = {
+    talentMap: store.of<TalentEntry>("talent") as Map<string, TalentEntry>,
+    featMap: store.of<FeatEntry>("feat") as Map<string, FeatEntry>,
+    magicItemMap: store.of<MagicItemEntry>("magic-item") as Map<
+      string,
+      MagicItemEntry
+    >,
+    sphereMap: store.of<SphereEntry>("sphere") as Map<string, SphereEntry>,
+    classMap: store.of<ClassEntry>("class") as Map<string, ClassEntry>,
+    drawbackMap: store.of<DrawbackEntry>("drawback") as Map<
+      string,
+      DrawbackEntry
+    >,
+    bookMetaMap: store.books as Map<string, BookMeta>,
+    tagMap: store.tags as Map<string, TagEntry>,
+  };
+  cache = buildTagDetailsFromMaps(maps, store.rawEntries as Map<string, any>);
   return cache;
 }

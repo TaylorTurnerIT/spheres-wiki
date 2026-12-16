@@ -7,34 +7,31 @@ import {
   buildArchetypeFeatureStaticPaths,
 } from "@/lib/classFeatureRoutes";
 import { renderEntryDetailBody } from "@/lib/renderBody";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { resolveSystem } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
+import type {
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  ClassEntry,
+  ClassFeatureEntry,
+} from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 
 type Props = ArchetypeFeaturePageProps;
 
 export async function getStaticPaths() {
-  const {
-    classMap,
-    classFeatureMap,
-    archetypeMap,
-    archetypeFeatureMap,
-    bookMetaMap,
-    tagMap,
-    entryPatchSourceBooks,
-  } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
 
   return buildArchetypeFeatureStaticPaths(
     {
-      classMap,
-      classFeatureMap,
-      archetypeMap,
-      archetypeFeatureMap,
-      bookMetaMap,
-      tagMap,
-      entryPatchSourceBooks,
-      allCollEntries,
+      classMap: store.of<ClassEntry>("class"),
+      classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+      archetypeMap: store.of<ArchetypeEntry>("archetype"),
+      archetypeFeatureMap: store.of<ArchetypeFeatureEntry>("archetype-feature"),
+      bookMetaMap: store.books,
+      tagMap: store.tags,
+      entryPatchSourceBooks: store.entryPatchSourceBooks,
+      allCollEntries: store.rawEntries,
       urlFn: url,
     },
     (sys) => resolveSystem(sys)!.label,

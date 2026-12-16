@@ -7,7 +7,7 @@ import SphereMobileToc from '@/components/SphereMobileToc.astro';
 import SphereRightRail from '@/components/SphereRightRail.astro';
 import SphereRelatedSections from '@/components/SphereRelatedSections.astro';
 import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
-import { resolveEntries, getCollEntriesMap } from '@/lib/resolveEntries';
+import { resolveEntryStore } from '@/spheres/entryStore';
 import { buildSections } from '@/lib/categorize';
 import type { SectionResult } from '@/lib/categorize';
 import {
@@ -77,8 +77,8 @@ interface Props {
   featCollEntries: Map<string, any>;
   drawbackCollEntries: Map<string, any>;
   sourceBook: BookMeta | undefined;
-  bookMetaMap: Map<string, BookMeta>;
-  tagMap: Map<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
   edition?: EditionInfo;
   /** Polished reworks replace the Ultimate sphere, talents, feats, or drawbacks */
   superseded: {
@@ -91,8 +91,14 @@ interface Props {
 
 // fallow-ignore-next-line complexity -- Astro static route assembly across spheres, talents, feats, and editions
 export async function getStaticPaths() {
-  const { sphereMap, talentMap, featMap, drawbackMap, bookMetaMap, tagMap } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const sphereMap = store.of<SphereEntry>('sphere');
+  const talentMap = store.of<TalentEntry>('talent');
+  const featMap = store.of<FeatEntry>('feat');
+  const drawbackMap = store.of<DrawbackEntry>('drawback');
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
+  const allCollEntries = store.rawEntries;
 
   const paths = [];
   const editions = buildEditionInfo(sphereMap.values(), bookMetaMap, SPHERE_PAIRING);

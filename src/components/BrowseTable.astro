@@ -40,8 +40,8 @@ import { url } from "@/core/lib/url";
 
 interface Props {
   rows: BrowseTableRow[];
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   idPrefix?: string;
   /** Names of the full catalog, so the jump strip covers rows loaded later */
   allNames?: string[];

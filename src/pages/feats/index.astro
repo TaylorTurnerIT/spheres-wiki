@@ -10,24 +10,32 @@ import {
   featTagOptions,
 } from "@/lib/featBrowse";
 import { BROWSE_SSR_CAP } from "@/lib/featBrowse";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import type { FeatEntry, SphereEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
 const description =
   "Search and browse every feat on the Spheres Wiki — filter by system, category, or tag, and jump straight to the canonical feat page.";
 
-const maps = await resolveEntries();
-const collEntriesMap = await getCollEntriesMap();
+const store = await resolveEntryStore();
 
-const allRows = buildFeatBrowseRows(maps, collEntriesMap);
+const allRows = buildFeatBrowseRows(
+  {
+    featMap: store.of<FeatEntry>("feat"),
+    tagMap: store.tags,
+    bookMetaMap: store.books,
+    sphereMap: store.of<SphereEntry>("sphere"),
+  },
+  store.rawEntries,
+);
 // Server-render the first BROWSE_SSR_CAP rows; the tail is fetched from
 // feats/data.json and appended on idle (see lib/browseFilterClient) so the
 // catalog HTML stays light. Rows arrive pre-sorted by name.
 const rows = allRows.slice(0, BROWSE_SSR_CAP);
 const tailCount = allRows.length - rows.length;
 const systemOptions = featSystemOptions(allRows);
-const categoryOptions = featCategoryOptions(allRows, maps.tagMap);
-const tagOptions = featTagOptions(allRows, maps.tagMap);
+const categoryOptions = featCategoryOptions(allRows, store.tags);
+const tagOptions = featTagOptions(allRows, store.tags);
 ---
 
 <WikiPage title="Feats Index — Spheres Wiki" description={description}>
@@ -46,8 +54,8 @@ const tagOptions = featTagOptions(allRows, maps.tagMap);
 
   <BrowseTable
     rows={rows}
-    tagMap={maps.tagMap}
-    bookMetaMap={maps.bookMetaMap}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
     allNames={allRows.map((row) => row.name)}
   />
 

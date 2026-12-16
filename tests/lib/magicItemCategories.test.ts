@@ -24,12 +24,12 @@ import {
   getMagicItemUrl,
   MAGIC_ITEM_CATEGORIES,
 } from "../../src/lib/magicItemCategories";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
 import type {
   ArticleEntry,
   BookMeta,
   MagicItemEntry,
 } from "../../src/lib/types";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id">,
@@ -167,7 +167,7 @@ describe("magic item category registry", () => {
 });
 
 describe("buildMagicItemEditionCounterparts", () => {
-  const maps = buildResolvedMaps([
+  const store = buildSpheresEntryStore([
     {
       slug: "ultimate-spheres-of-power",
       publishedDate: "2017-01-01",
@@ -199,7 +199,7 @@ describe("buildMagicItemEditionCounterparts", () => {
     },
   ]);
   const editions = buildMagicItemEditionCounterparts(
-    maps.magicItemMap.values(),
+    store.values<MagicItemEntry>("magic-item"),
     bookMetaMap,
   );
 

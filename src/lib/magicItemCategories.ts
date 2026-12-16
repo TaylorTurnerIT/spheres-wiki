@@ -17,7 +17,7 @@ import type {
   PowerEdition,
 } from "./types";
 
-export type MagicItemCategory = {
+type MagicItemCategory = {
   slug: string;
   singular: string;
   plural: string;
@@ -137,7 +137,7 @@ export type MagicItemEdition = EditionInfo;
  */
 export function buildMagicItemEditionCounterparts(
   items: Iterable<MagicItemEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): Map<string, MagicItemEdition> {
   return buildEditionInfo(items, bookMetaMap, { hrefOf: getMagicItemUrl });
 }
@@ -176,16 +176,16 @@ function articleKeys({ system, id, canonicalId }: ArticleEntry): string[] {
   );
 }
 
-export type MagicItemRulesArticleIndex = {
+type MagicItemRulesArticleIndex = {
   /** Keyed "system:id", for every id that an article answers to. */
   articles: Map<string, ArticleEntry[]>;
-  bookMetaMap: Map<string, BookMeta>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 };
 
 /** Build once per `getStaticPaths()`; each item then looks up its article. */
 export function buildMagicItemRulesArticleIndex(
   articles: Iterable<ArticleEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): MagicItemRulesArticleIndex {
   const byId = new Map<string, ArticleEntry[]>();
   for (const article of articles) {
@@ -231,16 +231,16 @@ function compareMagicItems(a: MagicItemEntry, b: MagicItemEntry): number {
   );
 }
 
-export type ArticleMagicItemsIndex = {
+type ArticleMagicItemsIndex = {
   /** Keyed "system:rules article id". */
   items: Map<string, MagicItemEntry[]>;
-  bookMetaMap: Map<string, BookMeta>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 };
 
 /** Build once per `getStaticPaths()`; each article then looks up its items. */
 export function buildArticleMagicItemsIndex(
   magicItems: Iterable<MagicItemEntry>,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): ArticleMagicItemsIndex {
   const items = new Map<string, MagicItemEntry[]>();
   for (const item of magicItems) {

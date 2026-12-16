@@ -125,7 +125,9 @@ export function latestReleases(
 }
 
 /** Core system books in canonical order (missing slugs omitted). */
-export function coreBooksOf(bookMetaMap: Map<string, BookMeta>): BookMeta[] {
+export function coreBooksOf(
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+): BookMeta[] {
   return CORE_BOOK_SLUGS.map((slug) => bookMetaMap.get(slug)).filter(
     (b): b is BookMeta => b !== undefined,
   );

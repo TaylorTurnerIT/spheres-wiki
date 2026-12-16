@@ -391,6 +391,7 @@ export function buildCoreEntryStore<
   readonly routableSystems?: ReadonlySet<string>;
   readonly bookMetaMap?: Map<string, TBook>;
   readonly tagMap?: Map<string, TTag>;
+  readonly rawEntries?: Map<GlobalEntryKey, RawCollectionEntry>;
 }): CoreEntryStore<TBook, TTag> {
   const staged = options.stagedSystems ?? new Set<string>();
   const policy = options.registry.editionPolicy;
@@ -431,7 +432,7 @@ export function buildCoreEntryStore<
     mapsByType,
     books: options.bookMetaMap ?? new Map<string, TBook>(),
     tags: options.tagMap ?? new Map<string, TTag>(),
-    rawEntries: new Map(),
+    rawEntries: options.rawEntries ?? new Map(),
     entrySourceBook,
     entryPatchSourceBooks,
     knownSystems: options.knownSystems ?? new Set<string>(),

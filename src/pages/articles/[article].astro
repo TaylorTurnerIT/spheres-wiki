@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import ArticlePage from "@/layouts/ArticlePage.astro";
-import { resolveEntries, getCollEntriesMap } from "@/lib/resolveEntries";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { buildArticlePaths } from "@/lib/articleRoutes";
 import type { ArticleEntry } from "@/lib/types";
 
@@ -12,10 +12,12 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const { articleMap, bookMetaMap } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
-  return buildArticlePaths(articleMap.values(), allCollEntries, bookMetaMap)
-    .filter((path) => !path.params.system);
+  const store = await resolveEntryStore();
+  return buildArticlePaths(
+    store.values<ArticleEntry>("article"),
+    store.rawEntries,
+    store.books,
+  ).filter((path) => !path.params.system);
 }
 
 const { article, collEntry, book } = Astro.props as Props;

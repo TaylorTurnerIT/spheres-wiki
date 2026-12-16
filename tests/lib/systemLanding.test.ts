@@ -9,7 +9,6 @@ import {
   buildSystemRulesGroups,
   buildWildMagicSphereTables,
   FLAGSHIP_ARTICLE_IDS,
-  type SystemLandingMaps,
 } from "../../src/lib/systemLanding";
 import type {
   ArchetypeEntry,
@@ -90,7 +89,7 @@ function makeArticle(
   };
 }
 
-function makeBaseMaps(): SystemLandingMaps {
+function makeBaseMaps() {
   const tagMap = new Map<string, TagEntry>([
     [
       "combat",

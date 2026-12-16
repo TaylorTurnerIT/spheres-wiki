@@ -12,7 +12,6 @@ import {
   featTagOptions,
   stripMarkdownInline,
 } from "../../src/lib/featBrowse";
-import * as resolution from "../../src/lib/resolveEntries";
 import type {
   BookMeta,
   FeatEntry,
@@ -20,6 +19,7 @@ import type {
   TagEntry,
 } from "../../src/lib/types";
 import { GET } from "../../src/pages/feats/data.json";
+import * as entryStore from "../../src/spheres/entryStore";
 
 function feat(
   partial: Partial<FeatEntry> & Pick<FeatEntry, "id" | "name" | "system">,
@@ -331,22 +331,25 @@ describe("feats/data.json GET endpoint", () => {
       },
     ];
 
-    const maps = resolution.buildResolvedMaps([
-      {
-        slug: "spheres-of-power-core",
-        publishedDate: "2017-01-01",
-        sourceBookTitle: "Ultimate Spheres of Power",
-        entries: [...headFeats, ...tailFeats],
-      },
-    ]);
-    for (const tag of endpointTags) {
-      maps.tagMap.set(tag.id, tag);
-    }
     const coreBook = bookMetaMap.get("spheres-of-power-core");
-    if (coreBook) maps.bookMetaMap.set("spheres-of-power-core", coreBook);
+    const store = entryStore.buildSpheresEntryStore(
+      [
+        {
+          slug: "spheres-of-power-core",
+          publishedDate: "2017-01-01",
+          sourceBookTitle: "Ultimate Spheres of Power",
+          entries: [...headFeats, ...tailFeats],
+        },
+      ],
+      {
+        tagMap: new Map(endpointTags.map((tag) => [tag.id, tag])),
+        bookMetaMap: coreBook
+          ? new Map([["spheres-of-power-core", coreBook]])
+          : new Map(),
+      },
+    );
 
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
-    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const res = await GET();
     expect(res.status).toBe(200);

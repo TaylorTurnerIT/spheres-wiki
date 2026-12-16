@@ -9,13 +9,13 @@ import {
   isFcbArticle,
   parseFcbBody,
 } from "../../src/lib/favoredClassBonuses";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
 import type {
   AnyEntry,
   ArticleEntry,
   BookMeta,
   ClassEntry,
 } from "../../src/lib/types";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 
 const contentRoot = path.resolve("src/content");
 
@@ -23,7 +23,7 @@ const contentRoot = path.resolve("src/content");
 function loadContent() {
   const bodies = new Map<string, string>();
   const bookMetaMap = new Map<string, BookMeta>();
-  const books: Parameters<typeof buildResolvedMaps>[0] = [];
+  const books: Parameters<typeof buildSpheresEntryStore>[0][number][] = [];
   for (const slug of fs.readdirSync(contentRoot)) {
     const bookFile = path.join(contentRoot, slug, "_book.yaml");
     if (!fs.existsSync(bookFile)) continue;
@@ -44,17 +44,23 @@ function loadContent() {
     });
     books.push({ ...meta, slug, sourceBookTitle: meta.title, entries });
   }
-  const { classMap, articleMap } = buildResolvedMaps(books);
-  const articles = [...articleMap.values()].filter(isFcbArticle).map(
-    (article): FcbArticle => ({
-      article,
-      body:
-        bodies.get(
-          `${article.sourceBook}/article/${article.canonicalId ?? article.id}`,
-        ) ?? "",
-    }),
-  );
-  return { articles, classes: [...classMap.values()], bookMetaMap };
+  const store = buildSpheresEntryStore(books);
+  const articles = [...store.values<ArticleEntry>("article")]
+    .filter(isFcbArticle)
+    .map(
+      (article): FcbArticle => ({
+        article,
+        body:
+          bodies.get(
+            `${article.sourceBook}/article/${article.canonicalId ?? article.id}`,
+          ) ?? "",
+      }),
+    );
+  return {
+    articles,
+    classes: [...store.values<ClassEntry>("class")],
+    bookMetaMap,
+  };
 }
 
 const content = loadContent();

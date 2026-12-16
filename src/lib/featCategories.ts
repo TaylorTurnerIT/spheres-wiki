@@ -4,7 +4,7 @@ type FeatCategoryInput = Pick<FeatEntry, "category" | "id" | "sphere" | "tags">;
 
 function getFeatCategoryTagIds(
   feat: FeatCategoryInput,
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, TagEntry>,
 ): string[] {
   return (feat.tags ?? [])
     .filter((tagId) => tagMap.get(tagId)?.featCategory === true)
@@ -17,7 +17,7 @@ function getFeatCategoryTagIds(
 
 export function getCanonicalFeatCategory(
   feat: FeatCategoryInput,
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, TagEntry>,
 ): string {
   return (
     feat.category ??
@@ -29,7 +29,7 @@ export function getCanonicalFeatCategory(
 
 export function getFeatUrl(
   feat: FeatCategoryInput & { system: string },
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, TagEntry>,
 ): string {
   const category = getCanonicalFeatCategory(feat, tagMap);
   return `/${feat.system}/feats/${category}/${feat.id}/`;

@@ -21,7 +21,7 @@ describe("Prestige classes browsing (#92)", () => {
     expect(page).toContain("BrowseControls");
     expect(page).toContain("BrowseTable");
     expect(page).toContain("browseFilterClient");
-    expect(page).toContain("bookMetaMap={maps.bookMetaMap}");
+    expect(page).toContain("bookMetaMap={store.books}");
     expect(page).toContain('idPrefix="prestige"');
     expect(page).toContain('headingTag="h1"');
     expect(page).toContain("showDescToggle={false}");

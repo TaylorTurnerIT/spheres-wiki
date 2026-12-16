@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import * as resolution from "../../src/lib/resolveEntries";
 import { buildSearchManifest } from "../../src/lib/searchManifest";
 import type { ArticleEntry, BookMeta } from "../../src/lib/types";
+import * as entryStore from "../../src/spheres/entryStore";
 
 const powerBook: BookMeta = {
   slug: "ultimate-spheres-of-power",
@@ -42,16 +42,18 @@ describe("buildSearchManifest article URLs", () => {
       makeArticle("glossary", "Glossary"),
     ];
 
-    const maps = resolution.buildResolvedMaps([
-      {
-        slug: powerBook.slug,
-        publishedDate: powerBook.publishedDate,
-        sourceBookTitle: powerBook.title,
-        entries: articles,
-      },
-    ]);
-    maps.bookMetaMap.set(powerBook.slug, powerBook);
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    const store = entryStore.buildSpheresEntryStore(
+      [
+        {
+          slug: powerBook.slug,
+          publishedDate: powerBook.publishedDate,
+          sourceBookTitle: powerBook.title,
+          entries: articles,
+        },
+      ],
+      { bookMetaMap: new Map([[powerBook.slug, powerBook]]) },
+    );
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const manifest = await buildSearchManifest();
     const urlsByTitle = new Map(
@@ -74,48 +76,50 @@ describe("buildSearchManifest article URLs", () => {
   it("emits standalone detail URLs for Power drawbacks, boons, and traditions", async () => {
     vi.stubEnv("BASE_URL", "/");
 
-    const maps = resolution.buildResolvedMaps([
-      {
-        slug: powerBook.slug,
-        publishedDate: powerBook.publishedDate,
-        sourceBookTitle: powerBook.title,
-        entries: [
-          {
-            type: "drawback",
-            id: "somatic-casting",
-            name: "Somatic Casting",
-            system: "power",
-            drawbackKind: "general",
-            drawbackValue: 1,
-            sourceBook: powerBook.slug,
-            tags: [],
-          },
-          {
-            type: "boon",
-            id: "easy-focus",
-            name: "Easy Focus",
-            system: "power",
-            boonCost: 1,
-            sourceBook: powerBook.slug,
-            tags: [],
-          },
-          {
-            type: "tradition",
-            id: "traditional-magic",
-            name: "Traditional Magic",
-            system: "power",
-            traditionKind: "standard",
-            cam: { mode: "fixed", abilities: ["int"] },
-            drawbacks: [{ id: "somatic-casting" }],
-            boons: [{ id: "easy-focus" }],
-            sourceBook: powerBook.slug,
-            tags: [],
-          },
-        ],
-      },
-    ]);
-    maps.bookMetaMap.set(powerBook.slug, powerBook);
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    const store = entryStore.buildSpheresEntryStore(
+      [
+        {
+          slug: powerBook.slug,
+          publishedDate: powerBook.publishedDate,
+          sourceBookTitle: powerBook.title,
+          entries: [
+            {
+              type: "drawback",
+              id: "somatic-casting",
+              name: "Somatic Casting",
+              system: "power",
+              drawbackKind: "general",
+              drawbackValue: 1,
+              sourceBook: powerBook.slug,
+              tags: [],
+            },
+            {
+              type: "boon",
+              id: "easy-focus",
+              name: "Easy Focus",
+              system: "power",
+              boonCost: 1,
+              sourceBook: powerBook.slug,
+              tags: [],
+            },
+            {
+              type: "tradition",
+              id: "traditional-magic",
+              name: "Traditional Magic",
+              system: "power",
+              traditionKind: "standard",
+              cam: { mode: "fixed", abilities: ["int"] },
+              drawbacks: [{ id: "somatic-casting" }],
+              boons: [{ id: "easy-focus" }],
+              sourceBook: powerBook.slug,
+              tags: [],
+            },
+          ] as any,
+        },
+      ],
+      { bookMetaMap: new Map([[powerBook.slug, powerBook]]) },
+    );
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const manifest = await buildSearchManifest();
     const urlsByTitle = new Map(
@@ -148,51 +152,57 @@ describe("buildSearchManifest article URLs", () => {
       edition: "original",
     };
 
-    const maps = resolution.buildResolvedMaps([
+    const store = entryStore.buildSpheresEntryStore(
+      [
+        {
+          slug: usopBook.slug,
+          publishedDate: usopBook.publishedDate,
+          sourceBookTitle: usopBook.title,
+          edition: usopBook.edition,
+          entries: [
+            {
+              type: "feat",
+              id: "power-ult-feat",
+              name: "Power Ultimate Feat",
+              system: "power",
+              sourceBook: usopBook.slug,
+              tags: [],
+            },
+            {
+              type: "feat",
+              id: "champ-usop-feat",
+              name: "Champions USoP Feat",
+              system: "champions",
+              sourceBook: usopBook.slug,
+              tags: [],
+            },
+          ],
+        },
+        {
+          slug: origBook.slug,
+          publishedDate: origBook.publishedDate,
+          sourceBookTitle: origBook.title,
+          edition: origBook.edition,
+          entries: [
+            {
+              type: "feat",
+              id: "power-orig-feat",
+              name: "Power Original Feat",
+              system: "power",
+              sourceBook: origBook.slug,
+              tags: [],
+            },
+          ],
+        },
+      ],
       {
-        slug: usopBook.slug,
-        publishedDate: usopBook.publishedDate,
-        sourceBookTitle: usopBook.title,
-        edition: usopBook.edition,
-        entries: [
-          {
-            type: "feat",
-            id: "power-ult-feat",
-            name: "Power Ultimate Feat",
-            system: "power",
-            sourceBook: usopBook.slug,
-            tags: [],
-          },
-          {
-            type: "feat",
-            id: "champ-usop-feat",
-            name: "Champions USoP Feat",
-            system: "champions",
-            sourceBook: usopBook.slug,
-            tags: [],
-          },
-        ],
+        bookMetaMap: new Map([
+          [usopBook.slug, usopBook],
+          [origBook.slug, origBook],
+        ]),
       },
-      {
-        slug: origBook.slug,
-        publishedDate: origBook.publishedDate,
-        sourceBookTitle: origBook.title,
-        edition: origBook.edition,
-        entries: [
-          {
-            type: "feat",
-            id: "power-orig-feat",
-            name: "Power Original Feat",
-            system: "power",
-            sourceBook: origBook.slug,
-            tags: [],
-          },
-        ],
-      },
-    ]);
-    maps.bookMetaMap.set(usopBook.slug, usopBook);
-    maps.bookMetaMap.set(origBook.slug, origBook);
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    );
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const manifest = await buildSearchManifest();
     const provByTitle = new Map(

@@ -34,8 +34,8 @@ interface Props {
   sourceBookTitle: string | null;
   /** All traits attached to this feature (container and non-container) */
   traits: RenderedTrait[];
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   /** Effective Power edition of the owning class, if any */
   ownerEdition?: PowerEdition;
   /** `{system}:{id}` keys of traits that a Polished rework replaces */

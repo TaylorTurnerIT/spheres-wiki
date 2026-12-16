@@ -36,8 +36,8 @@ interface Props {
   /** View-transition name for the title (pairs with EntryCard transitionName) */
   transitionName?: string;
   tagIds: string[];
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   sourceBook?: BookMeta;
   /** Optional per-entry edition override (falls back to sourceBook.edition) */
   entryEdition?: PowerEdition;
@@ -55,7 +55,7 @@ interface Props {
   /** Raw Markdown body fallback for SEO meta description extraction */
   body?: string;
   /** Book slugs that patched this entry via `modifies` (SPEC V21–V23) */
-  patchBooks?: string[];
+  patchBooks?: readonly string[];
   /** data-pagefind-filter values, e.g. ["type:talent", "system:Spheres of Power"] */
   pagefindFilters?: string[];
   /** data-pagefind-meta pairs, e.g. { title, sphere, tier, tags, type } */

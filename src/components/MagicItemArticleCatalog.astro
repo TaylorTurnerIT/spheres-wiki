@@ -17,7 +17,7 @@ import { url } from "@/core/lib/url";
 
 interface Props {
   items: MagicItemEntry[];
-  bookMetaMap: Map<string, BookMeta>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   articleEdition?: PowerEdition;
   /** `{system}:{id}` keys of items that a Polished rework replaces */
   supersededKeys?: ReadonlySet<string>;

@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { resolveClassAttachments } from "../../src/lib/classAttachments";
 import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
 import type {
   AnyEntry,
   ArchetypeFeatureEntry,
@@ -19,6 +18,7 @@ import {
   planArchetypeSwap,
   type SwapFeature,
 } from "../../src/pf1e/lib/archetypeSwap";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 
 function feature(
   featureId: string,
@@ -252,7 +252,7 @@ const contentRoot = path.resolve("src/content");
 
 function loadClassArchetypes() {
   const bookMetaMap = new Map<string, BookMeta>();
-  const books: Parameters<typeof buildResolvedMaps>[0] = [];
+  const books: Parameters<typeof buildSpheresEntryStore>[0][number][] = [];
   for (const slug of fs.readdirSync(contentRoot)) {
     const bookFile = path.join(contentRoot, slug, "_book.yaml");
     if (!fs.existsSync(bookFile)) continue;
@@ -272,18 +272,18 @@ function loadClassArchetypes() {
     });
     books.push({ ...meta, slug, sourceBookTitle: meta.title, entries });
   }
-  const maps = buildResolvedMaps(books);
+  const store = buildSpheresEntryStore(books);
   const sources = {
     classTraits: [],
-    archetypes: [...maps.archetypeMap.values()],
-    archetypeFeatures: [...maps.archetypeFeatureMap.values()],
+    archetypes: [...store.values<any>("archetype")],
+    archetypeFeatures: [...store.values<any>("archetype-feature")],
     bookMetaMap,
   };
   const systems = new Set(["power", "might", "guile", "champions"]);
-  return [...maps.classMap.values()]
+  return [...store.values<any>("class")]
     .filter((cls) => systems.has(cls.system))
     .flatMap((cls) => {
-      const classFeatures = [...maps.classFeatureMap.values()].filter(
+      const classFeatures = [...store.values<any>("class-feature")].filter(
         (f) => f.system === cls.system && f.className === cls.id,
       );
       const attached = resolveClassAttachments(cls, classFeatures, sources);

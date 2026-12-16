@@ -17,7 +17,7 @@ import { url } from '@/core/lib/url';
 interface Props {
   cls: ClassEntry;
   sources: FcbSource[];
-  bookMetaMap: Map<string, BookMeta>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
 
 const { cls, sources, bookMetaMap } = Astro.props;

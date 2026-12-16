@@ -17,11 +17,10 @@ import {
   supersededByPolishedChecker,
   TRADITION_PAIRING,
 } from "@/lib/editionCounterparts";
-import { contentEntryKey } from "@/lib/entryIdentity";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 import { getSystemSearchFilter, resolveSystem } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { BookMeta, TagEntry, TraditionEntry } from "@/lib/types";
+import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry, TraditionEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
 interface Props {
@@ -29,23 +28,20 @@ interface Props {
   collEntry: any;
   sourceBook: BookMeta | undefined;
   entryLists: { label: string; items: { name: string; href?: string }[] }[];
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   edition?: EditionInfo;
   supersededByPolished: boolean;
-  patchBooks: string[];
+  patchBooks: readonly string[];
 }
 
 export async function getStaticPaths() {
-  const {
-    traditionMap,
-    drawbackMap,
-    boonMap,
-    bookMetaMap,
-    tagMap,
-    entryPatchSourceBooks,
-  } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const traditionMap = store.of<TraditionEntry>("tradition");
+  const drawbackMap = store.of<DrawbackEntry>("drawback");
+  const boonMap = store.of<BoonEntry>("boon");
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
 
   const powerTraditions = [...traditionMap.values()].filter(
     (entry) => entry.system === "power",
@@ -78,8 +74,7 @@ export async function getStaticPaths() {
   );
 
   return powerTraditions.map((tradition) => {
-    const entryKey = contentEntryKey("tradition", tradition.system, tradition.id);
-    const collEntry = allCollEntries.get(entryKey);
+    const collEntry = store.rawEntryOf("tradition", tradition.system, tradition.id);
     const edition = getEditionInfo(editions, tradition);
     return {
       params: { tradition: tradition.id },
@@ -96,7 +91,7 @@ export async function getStaticPaths() {
         bookMetaMap,
         edition,
         supersededByPolished: isSuperseded(tradition),
-        patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
+        patchBooks: store.patchBooksOf("tradition", tradition.system, tradition.id),
       },
       ...editionCacheKey(collEntry, edition?.counterparts),
     };

@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { SITE_ORIGIN, SYSTEMS } from "../src/config/site.ts";
+import { buildCoreTagMap } from "../src/core/content/entryStore.ts";
 import { CANONICAL_ARTICLE_ROUTES } from "../src/lib/articleRoutes.ts";
 import {
   boonDetailPath,
@@ -21,7 +22,6 @@ import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
 import { getCanonicalFeatCategory } from "../src/lib/featCategories.ts";
 import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
 import { getMagicItemUrl } from "../src/lib/magicItemCategories.ts";
-import { buildTagMap } from "../src/lib/resolveEntries.ts";
 import { loadBookMeta } from "./lib/book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 
@@ -95,7 +95,7 @@ function collectEntries() {
   const tagBooks = parsed
     .filter((entry) => entry.tagBook)
     .map((entry) => entry.tagBook);
-  return { records, tagMap: buildTagMap(tagBooks), bookMeta };
+  return { records, tagMap: buildCoreTagMap(tagBooks), bookMeta };
 }
 
 function routeArticle(entry) {

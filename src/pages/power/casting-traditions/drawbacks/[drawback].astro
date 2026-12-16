@@ -17,11 +17,11 @@ import {
   supersededByPolishedChecker,
   supersededSphereIdsByPolished,
 } from "@/lib/editionCounterparts";
-import { canonicalSphereId, contentEntryKey } from "@/lib/entryIdentity";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import { canonicalSphereId } from "@/lib/entryIdentity";
 import { getSystemSearchFilter, resolveSystem } from "@/lib/systems";
 import { buildOrderedTagIds } from "@/lib/tags";
-import type { BookMeta, DrawbackEntry, SphereEntry, TagEntry } from "@/lib/types";
+import type { BookMeta, BoonEntry, DrawbackEntry, SphereEntry, TagEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
 interface Props {
@@ -30,23 +30,20 @@ interface Props {
   sourceBook: BookMeta | undefined;
   spheres: { id: string; name: string }[];
   incompatibleItems: { name: string; href?: string }[];
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
   edition?: EditionInfo;
   supersededByPolished: boolean;
-  patchBooks: string[];
+  patchBooks: readonly string[];
 }
 
 export async function getStaticPaths() {
-  const {
-    drawbackMap,
-    boonMap,
-    sphereMap,
-    bookMetaMap,
-    tagMap,
-    entryPatchSourceBooks,
-  } = await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const drawbackMap = store.of<DrawbackEntry>("drawback");
+  const boonMap = store.of<BoonEntry>("boon");
+  const sphereMap = store.of<SphereEntry>("sphere");
+  const bookMetaMap = store.books;
+  const tagMap = store.tags;
 
   const powerDrawbacks = [...drawbackMap.values()].filter(
     (entry) => entry.system === "power",
@@ -106,8 +103,7 @@ export async function getStaticPaths() {
   };
 
   return powerDrawbacks.map((drawback) => {
-    const entryKey = contentEntryKey("drawback", drawback.system, drawback.id);
-    const collEntry = allCollEntries.get(entryKey);
+    const collEntry = store.rawEntryOf("drawback", drawback.system, drawback.id);
     const edition = getEditionInfo(editions, drawback);
     const incompatibleItems = (drawback.incompatible ?? []).map((id) => {
       const ref = incompatibleIndex.get(id);
@@ -125,7 +121,7 @@ export async function getStaticPaths() {
         bookMetaMap,
         edition,
         supersededByPolished: isSuperseded(drawback),
-        patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
+        patchBooks: store.patchBooksOf("drawback", drawback.system, drawback.id),
       },
       ...editionCacheKey(collEntry, edition?.counterparts),
     };

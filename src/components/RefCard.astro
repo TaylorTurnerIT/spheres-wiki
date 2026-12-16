@@ -10,7 +10,7 @@ interface Props {
   system: string;
   spheres: SphereEntry[];
   classes: ClassEntry[];
-  bookMetaMap: Map<string, BookMeta>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
 
 const { system, spheres, classes, bookMetaMap } = Astro.props;

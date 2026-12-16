@@ -52,7 +52,7 @@ interface ErrataVerificationReport {
 interface VerifyErrataDagOptions {
   /** Allow patch -> patch -> base chains instead of requiring direct base targets. */
   readonly allowChainedPatches?: boolean;
-  /** Optional external resolution result (e.g., from buildResolvedMaps) to cross-check. */
+  /** Optional external resolution result (e.g., from buildSpheresEntryStore) to cross-check. */
   readonly applyResult?: PatchApplyResult;
 }
 

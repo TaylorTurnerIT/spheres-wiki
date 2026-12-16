@@ -3,17 +3,32 @@ import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import BrowseControls from "@/core/components/BrowseControls.astro";
 import BrowseTable from "@/components/BrowseTable.astro";
 import WikiPage from "@/layouts/WikiPage.astro";
-import { resolveEntries } from "@/lib/resolveEntries";
 import {
   buildTagBrowseRows,
   TAG_BROWSE_COLUMNS,
   tagCategoryOptions,
   tagSystemOptions,
 } from "@/lib/tagBrowse";
+import type {
+  ClassEntry,
+  FeatEntry,
+  MagicItemEntry,
+  SphereEntry,
+  TalentEntry,
+} from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
-const maps = await resolveEntries();
-const allRows = buildTagBrowseRows(maps);
+const store = await resolveEntryStore();
+const allRows = buildTagBrowseRows({
+  tagMap: store.tags,
+  bookMetaMap: store.books,
+  talentMap: store.of<TalentEntry>("talent"),
+  featMap: store.of<FeatEntry>("feat"),
+  magicItemMap: store.of<MagicItemEntry>("magic-item"),
+  sphereMap: store.of<SphereEntry>("sphere"),
+  classMap: store.of<ClassEntry>("class"),
+});
 const systemOptions = tagSystemOptions(allRows);
 const groupOptions = tagCategoryOptions(allRows);
 
@@ -56,8 +71,8 @@ const description =
 
   <BrowseTable
     rows={allRows}
-    tagMap={maps.tagMap}
-    bookMetaMap={maps.bookMetaMap}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
     idPrefix="tags"
     columns={TAG_BROWSE_COLUMNS}
     showDescToggle={false}

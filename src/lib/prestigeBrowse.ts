@@ -42,8 +42,8 @@ export const PRESTIGE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
 ];
 
 interface PrestigeBrowseMaps {
-  classMap: Map<string, ClassEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
 
 const BAB_LABELS: Record<NonNullable<ClassEntry["babProgression"]>, string> = {
@@ -88,7 +88,7 @@ function profileCells(
 /** Build deterministic `BrowseRow[]` for every live prestige class. */
 export function buildPrestigeBrowseRows(
   maps: PrestigeBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): BrowseRow[] {
   const isSuperseded = supersededByPolishedChecker(
     maps.classMap.values(),

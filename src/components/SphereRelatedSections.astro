@@ -16,8 +16,8 @@ interface Props {
   drawbacks: RenderedSphereDrawback[];
   dualSpheres: DualSphereGroup[];
   showGroupEyebrow?: boolean;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
 
 const {

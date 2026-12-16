@@ -19,7 +19,6 @@ import {
 import { buildCastingTraditionBuilderStoreFromContent } from "../../src/lib/castingTraditions/pageData";
 import { buildDefaultPreferences } from "../../src/lib/contentPreferences";
 import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import * as resolution from "../../src/lib/resolveEntries";
 import type {
   AnyEntry,
   BookMeta,
@@ -29,6 +28,7 @@ import type {
   SphereEntry,
   TraditionEntry,
 } from "../../src/lib/types";
+import * as entryStore from "../../src/spheres/entryStore";
 
 vi.mock("astro:content", () => ({
   render: vi.fn(),
@@ -643,13 +643,11 @@ function loadRealPowerTraditionBooks() {
 describe("real content builder store filtering", () => {
   it("preserves all non-Original presets in Ultimate mode and hides traditions with filtered-out refs in Original mode", async () => {
     const books = loadRealPowerTraditionBooks();
-    const maps = resolution.buildResolvedMaps(books);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, book.meta);
-    }
+    const store = entryStore.buildSpheresEntryStore(books, {
+      bookMetaMap: new Map(books.map((book) => [book.slug, book.meta])),
+    });
 
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
-    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const rawStore = await buildCastingTraditionBuilderStoreFromContent();
     expect(rawStore.drawbacks.length).toBeGreaterThan(0);
@@ -698,12 +696,10 @@ describe("real content builder store filtering", () => {
   });
   const loadRealRawStore = async () => {
     const books = loadRealPowerTraditionBooks();
-    const maps = resolution.buildResolvedMaps(books);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, book.meta);
-    }
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
-    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+    const store = entryStore.buildSpheresEntryStore(books, {
+      bookMetaMap: new Map(books.map((book) => [book.slug, book.meta])),
+    });
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
     return buildCastingTraditionBuilderStoreFromContent();
   };
   const sphereRefIds = (store: BuilderStore, id: string): string[] =>

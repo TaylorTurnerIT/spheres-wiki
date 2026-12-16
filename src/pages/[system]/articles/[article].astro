@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import MagicItemArticleCatalog from "@/components/MagicItemArticleCatalog.astro";
 import ArticlePage from "@/layouts/ArticlePage.astro";
 import { SYSTEMS } from "@/config/site";
-import { resolveEntries, getCollEntriesMap } from "@/lib/resolveEntries";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   type ArticlePath,
   buildArticlePaths,
@@ -20,7 +20,7 @@ import {
   buildWildMagicSphereTables,
   type WildMagicSphereTableLink,
 } from "@/lib/systemLanding";
-import type { MagicItemEntry } from "@/lib/types";
+import type { ArticleEntry, MagicItemEntry, SphereEntry } from "@/lib/types";
 import { url } from "@/core/lib/url";
 
 const WILD_MAGIC_TABLES_HEADING: RenderedHeading = {
@@ -36,9 +36,12 @@ type Props = ArticlePath["props"] & {
 };
 
 export async function getStaticPaths() {
-  const { articleMap, bookMetaMap, magicItemMap, sphereMap } =
-    await resolveEntries();
-  const allCollEntries = await getCollEntriesMap();
+  const store = await resolveEntryStore();
+  const articleMap = store.of<ArticleEntry>("article");
+  const magicItemMap = store.of<MagicItemEntry>("magic-item");
+  const sphereMap = store.of<SphereEntry>("sphere");
+  const bookMetaMap = store.books;
+  const allCollEntries = store.rawEntries;
   const magicItemsIndex = buildArticleMagicItemsIndex(
     magicItemMap.values(),
     bookMetaMap,
@@ -79,7 +82,7 @@ const {
 } =
   Astro.props as Props;
 const { Content, headings } = await render(collEntry);
-const { bookMetaMap } = await resolveEntries();
+const { books: bookMetaMap } = await resolveEntryStore();
 const takenSlugs = new Set(headings.map((heading) => heading.slug));
 const tocHeadings = [
   ...headings,

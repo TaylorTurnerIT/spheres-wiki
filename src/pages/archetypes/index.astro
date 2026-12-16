@@ -10,16 +10,24 @@ import {
   buildArchetypeBrowseRows,
 } from "@/lib/archetypeBrowse";
 import { BROWSE_SSR_CAP } from "@/core/lib/browseRow";
-import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
+import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/lib/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 
 const description =
   "Browse every sphere class archetype and Pathfinder 1e crossover archetype across Spheres of Power, Might, Guile, and Champions.";
 
-const maps = await resolveEntries();
-const collEntriesMap = await getCollEntriesMap();
+const store = await resolveEntryStore();
 
-const allRows = buildArchetypeBrowseRows(maps, collEntriesMap);
+const allRows = buildArchetypeBrowseRows(
+  {
+    archetypeMap: store.of<ArchetypeEntry>("archetype"),
+    classMap: store.of<ClassEntry>("class"),
+    bookMetaMap: store.books,
+    sphereMap: store.of<SphereEntry>("sphere"),
+  },
+  store.rawEntries,
+);
 const rows = allRows.slice(0, BROWSE_SSR_CAP);
 const tailCount = allRows.length - rows.length;
 const systemOptions = archetypeSystemOptions(allRows);
@@ -49,8 +57,8 @@ const classOptions = archetypeClassOptions(allRows);
 
   <BrowseTable
     rows={rows}
-    tagMap={maps.tagMap}
-    bookMetaMap={maps.bookMetaMap}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
     idPrefix="archetypes"
     allNames={allRows.map((row) => row.name)}
     columns={ARCHETYPE_BROWSE_COLUMNS}

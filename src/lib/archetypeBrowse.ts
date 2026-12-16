@@ -50,10 +50,10 @@ export const ARCHETYPE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
 ];
 
 interface ArchetypeBrowseMaps {
-  archetypeMap: Map<string, ArchetypeEntry>;
-  classMap: Map<string, ClassEntry>;
-  bookMetaMap: Map<string, BookMeta>;
-  sphereMap: Map<string, SphereEntry>;
+  archetypeMap: ReadonlyMap<string, ArchetypeEntry>;
+  classMap: ReadonlyMap<string, ClassEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  sphereMap: ReadonlyMap<string, SphereEntry>;
 }
 
 function resolveClassForArchetype(
@@ -96,14 +96,14 @@ function browsableArchetypes(
 
 function collEntryFor(
   arc: ArchetypeEntry,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): { body?: string } | undefined {
   return collEntriesMap.get(contentEntryKey("archetype", arc.system, arc.id));
 }
 
 function sphereSearchExtras(
   arc: ArchetypeEntry,
-  sphereMap: Map<string, SphereEntry>,
+  sphereMap: ReadonlyMap<string, SphereEntry>,
 ): string {
   if (!arc.spheres?.length) return "";
   return arc.spheres
@@ -117,7 +117,7 @@ function originLabelFor(cls: ClassEntry | undefined): string {
 
 function resolveBookTitle(
   sourceBook: string,
-  bookMetaMap: Map<string, BookMeta>,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
 ): string {
   return bookMetaMap.get(sourceBook)?.title ?? sourceBook;
 }
@@ -126,7 +126,7 @@ function toBrowseRow(
   arc: ArchetypeEntry,
   cls: ClassEntry | undefined,
   maps: ArchetypeBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
   supersededByPolished: boolean,
 ): BrowseRow {
   const className = cls?.name ?? arc.className;
@@ -171,7 +171,7 @@ function toBrowseRow(
 /** Build the deterministic, body-free browse manifest for every routed archetype. */
 export function buildArchetypeBrowseRows(
   maps: ArchetypeBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): BrowseRow[] {
   const isSuperseded = supersededByPolishedChecker(
     maps.archetypeMap.values(),
@@ -187,7 +187,7 @@ export function buildArchetypeBrowseRows(
 /** href → lowercase plain body, fetched only for description search. */
 export function buildArchetypeSearchText(
   maps: ArchetypeBrowseMaps,
-  collEntriesMap: Map<string, { body?: string }>,
+  collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): Record<string, string> {
   const classIndex = buildSystemIdIndex(maps.classMap.values());
   return Object.fromEntries(

@@ -9,7 +9,6 @@ import {
   resolveClassAttachments,
 } from "../../src/lib/classAttachments";
 import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
 import type {
   AnyEntry,
   ArchetypeEntry,
@@ -21,6 +20,7 @@ import type {
   PowerEdition,
 } from "../../src/lib/types";
 import { findArchetypeConflict } from "../../src/pf1e/lib/archetypeSwap";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 
 function requireDefined<T>(value: T | undefined, label: string): T {
   if (value === undefined) {
@@ -162,7 +162,8 @@ function buildTestCorpus(
     entries: AnyEntry[];
   }>,
 ) {
-  const maps = buildResolvedMaps(
+  const bookMetaMap = new Map(books.map(({ meta }) => [meta.slug, meta]));
+  const store = buildSpheresEntryStore(
     books.map(({ meta, entries }) => ({
       slug: meta.slug,
       sourceBookTitle: meta.title,
@@ -170,8 +171,16 @@ function buildTestCorpus(
       edition: meta.edition,
       entries,
     })),
+    { bookMetaMap },
   );
-  const bookMetaMap = new Map(books.map(({ meta }) => [meta.slug, meta]));
+  const maps = {
+    classMap: store.of<ClassEntry>("class"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    archetypeMap: store.of<ArchetypeEntry>("archetype"),
+    archetypeFeatureMap: store.of<ArchetypeFeatureEntry>("archetype-feature"),
+    bookMetaMap: store.books,
+  };
   const sources: ClassAttachmentSources = {
     classTraits: [...maps.classTraitMap.values()],
     archetypes: [...maps.archetypeMap.values()],
@@ -182,7 +191,7 @@ function buildTestCorpus(
 }
 
 function featuresForClass(
-  classFeatureMap: Map<string, ClassFeatureEntry>,
+  classFeatureMap: ReadonlyMap<string, ClassFeatureEntry>,
   cls: ClassEntry,
 ): ClassFeatureEntry[] {
   return [...classFeatureMap.values()].filter(
@@ -1699,10 +1708,15 @@ function loadRealPowerClassCorpus() {
     });
   }
 
-  const maps = buildResolvedMaps(books);
-  for (const [slug, meta] of bookMetaMap) {
-    maps.bookMetaMap.set(slug, meta);
-  }
+  const store = buildSpheresEntryStore(books, { bookMetaMap });
+  const maps = {
+    classMap: store.of<ClassEntry>("class"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    archetypeMap: store.of<ArchetypeEntry>("archetype"),
+    archetypeFeatureMap: store.of<ArchetypeFeatureEntry>("archetype-feature"),
+    bookMetaMap: store.books,
+  };
   const sources: ClassAttachmentSources = {
     classTraits: [...maps.classTraitMap.values()],
     archetypes: [...maps.archetypeMap.values()],

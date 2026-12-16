@@ -5,12 +5,16 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import { url } from '@/core/lib/url';
 import { escapeHtml } from '@/core/lib/html';
 import { mdLinksToHtml } from '@/core/lib/mdLinks';
-import { resolveEntries } from '@/lib/resolveEntries';
+import { resolveEntryStore } from '@/spheres/entryStore';
+import type { SphereEntry } from '@/lib/types';
 import { SYSTEMS } from '@/config/site';
 import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from '@/lib/searchData';
 import { buildSearchManifest, type ManifestEntry } from '@/lib/searchManifest';
 
-const { sphereMap, tagMap, bookMetaMap } = await resolveEntries();
+const store = await resolveEntryStore();
+const sphereMap = store.of<SphereEntry>('sphere');
+const tagMap = store.tags;
+const bookMetaMap = store.books;
 
 const manifest = await buildSearchManifest();
 
