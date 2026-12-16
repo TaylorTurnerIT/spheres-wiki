@@ -107,6 +107,9 @@ function validateFragment(target, targetUrl, href, fragmentIdCache) {
 }
 
 function validateHref(href, sourceUrl, ctx) {
+  if (/^https?:(?!\/\/)/i.test(href)) {
+    return `malformed external URL (missing //): ${href}`;
+  }
   const parsed = parseInternalUrl(href, sourceUrl, ctx.origin);
   if (!parsed) return null;
   if (parsed.error) return parsed.error;

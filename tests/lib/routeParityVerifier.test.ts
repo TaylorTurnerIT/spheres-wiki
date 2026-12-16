@@ -12,7 +12,7 @@ import {
   resolveEditionForFile,
 } from "@/spheres/lib/entryDatabase";
 import { SPHERES_EDITION_POLICY } from "@/spheres/plugins/spheresPlugin";
-import type { AnyEntry, PowerEdition } from "@/spheres/types";
+import type { AnyEntry, PowerEdition, TagEntry } from "@/spheres/types";
 import {
   SPHERES_KNOWN_SYSTEMS,
   SPHERES_PLUGIN_REGISTRY,
@@ -22,6 +22,62 @@ import { loadLiveSpheresStore } from "./_liveCorpusStore";
 
 function normalizeRootPath(href: string): string {
   return href.startsWith("/") ? href : `/${href}`;
+}
+
+function isSyntheticSphereTag(
+  type: string,
+  entry: AnyEntry | TagEntry,
+): boolean {
+  if (
+    type !== "tag" ||
+    !entry.id.endsWith("-sphere") ||
+    entry.sourceBook !== "__built-in__"
+  ) {
+    return false;
+  }
+  const desc = (entry as { description?: string }).description;
+  return typeof desc === "string" && desc.startsWith("Associated with the ");
+}
+
+function checkSingleEntryParity(
+  type: string,
+  entry: AnyEntry | TagEntry,
+  pluginUrl: string,
+  kind: (typeof SPHERES_ENTRY_KINDS)[number] | undefined,
+  store: ReturnType<typeof loadLiveSpheresStore>,
+  mismatches: string[],
+): void {
+  const system = "system" in entry ? entry.system : undefined;
+  const label = `${type}:${system ?? ""}:${entry.id}`;
+  if (!pluginUrl.startsWith("/") || !pluginUrl.endsWith("/")) {
+    mismatches.push(`Non-canonical plugin URL for ${label} -> ${pluginUrl}`);
+  }
+  if (kind) {
+    const kindHref = normalizeRootPath(kind.getHref(entry as never, store));
+    if (kindHref !== pluginUrl) {
+      mismatches.push(
+        `EntryKind mismatch for ${label}: plugin=${pluginUrl} vs kind=${kindHref}`,
+      );
+    }
+  }
+  if (isSyntheticSphereTag(type, entry)) return;
+
+  const edition = SPHERES_EDITION_POLICY.effectiveEdition(
+    entry as unknown as Record<string, unknown>,
+    store.books.get(entry.sourceBook),
+  ) as PowerEdition | undefined;
+  const dbUrl = getEntryUrl(
+    type,
+    entry.id,
+    "/",
+    type === "tag" ? undefined : system,
+    edition,
+  );
+  if (dbUrl !== pluginUrl) {
+    mismatches.push(
+      `entryDatabase mismatch for ${label} (edition=${edition ?? "none"}): plugin=${pluginUrl} vs db=${String(dbUrl)}`,
+    );
+  }
 }
 
 describe("Single-source route & URL parity verifier (#277)", () => {
@@ -58,52 +114,15 @@ describe("Single-source route & URL parity verifier (#277)", () => {
       for (const entry of entries) {
         const pluginUrl = typeDef.urlOf?.(entry, resolveCtx);
         if (!pluginUrl) continue;
-
         checkedEntries++;
-        if (!pluginUrl.startsWith("/") || !pluginUrl.endsWith("/")) {
-          mismatches.push(
-            `Non-canonical plugin URL for ${typeDef.type}:${entry.system ?? ""}:${entry.id} -> ${pluginUrl}`,
-          );
-        }
-
-        if (kind) {
-          const kindHref = normalizeRootPath(
-            kind.getHref(entry as never, store),
-          );
-          if (kindHref !== pluginUrl) {
-            mismatches.push(
-              `EntryKind mismatch for ${typeDef.type}:${entry.system ?? ""}:${entry.id}: plugin=${pluginUrl} vs kind=${kindHref}`,
-            );
-          }
-        }
-
-        const isSyntheticSphereTag =
-          typeDef.type === "tag" &&
-          entry.id.endsWith("-sphere") &&
-          entry.sourceBook === "__built-in__" &&
-          typeof (entry as { description?: string }).description === "string" &&
-          (entry as { description: string }).description.startsWith(
-            "Associated with the ",
-          );
-        if (isSyntheticSphereTag) continue;
-
-        const bookMeta = store.books.get(entry.sourceBook);
-        const edition = SPHERES_EDITION_POLICY.effectiveEdition(
-          entry as unknown as Record<string, unknown>,
-          bookMeta,
-        ) as PowerEdition | undefined;
-        const dbUrl = getEntryUrl(
+        checkSingleEntryParity(
           typeDef.type,
-          entry.id,
-          "/",
-          typeDef.type === "tag" ? undefined : entry.system,
-          edition,
+          entry,
+          pluginUrl,
+          kind,
+          store,
+          mismatches,
         );
-        if (dbUrl !== pluginUrl) {
-          mismatches.push(
-            `entryDatabase mismatch for ${typeDef.type}:${entry.system ?? ""}:${entry.id} (edition=${edition ?? "none"}): plugin=${pluginUrl} vs db=${String(dbUrl)}`,
-          );
-        }
       }
     }
 

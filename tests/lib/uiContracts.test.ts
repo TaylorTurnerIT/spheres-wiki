@@ -901,6 +901,10 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(builderPage).toMatch(
       /\.builder-save-row--divider\s*\{[^}]*flex-wrap:\s*nowrap;/,
     );
+    expect(builderPage).toMatch(
+      /\.builder-catalog-row\s*\{[^}]*flex-wrap:\s*wrap;/,
+    );
+    expect(builderPage).toContain("minmax(0, 1fr)");
     expect(astroConfig).toContain("/\\/casting-traditions\\/share(?:\\/|$)/");
   });
 });

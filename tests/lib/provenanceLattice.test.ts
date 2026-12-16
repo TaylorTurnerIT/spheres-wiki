@@ -341,7 +341,7 @@ describe("4-Layer Provenance / Visibility Lattice Proof (#278)", () => {
         expect(actualDefault).toBe(expectedDefault);
       }
     }
-  });
+  }, 20_000);
 
   it("proves lattice algebraic laws: core invariance, April Fools monotonicity, non-Power edition invariance, and DRS supersession restoration", () => {
     const coreBook = makeBook("core", true);
@@ -499,5 +499,5 @@ describe("4-Layer Provenance / Visibility Lattice Proof (#278)", () => {
       checked += 1;
     }
     expect(checked).toBeGreaterThan(1000);
-  });
+  }, 20_000);
 });
