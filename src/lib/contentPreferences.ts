@@ -181,7 +181,13 @@ export function classifyEntryProvenance(
       tokens.push(`edition:${effectiveEdition}`);
     }
   }
-  if (options?.supersededByPolished) tokens.push(SUPERSEDED_POLISHED_TOKEN);
+  const normalizedSystem = normalizeSystemId(system);
+  if (
+    options?.supersededByPolished &&
+    (normalizedSystem === undefined || normalizedSystem === "power")
+  ) {
+    tokens.push(SUPERSEDED_POLISHED_TOKEN);
+  }
   return tokens.join(" ");
 }
 
@@ -581,11 +587,13 @@ export function buildPagefindPreferenceFilters(
   const drsHidden = prefs.hiddenPublishers.includes(DRS_PUBLISHER_SLUG);
   if (prefs.powerEdition === "original") {
     filters.edition = { none: ["ultimate", "polished"] };
-  } else if (prefs.powerEdition === "ultimate" || drsHidden) {
+  } else if (prefs.powerEdition === "ultimate") {
     filters.edition = { none: ["original", "polished"] };
   } else {
     filters.edition = { none: ["original"] };
-    filters.superseded = { none: ["polished"] };
+    if (!drsHidden) {
+      filters.superseded = { none: ["polished"] };
+    }
   }
   return filters;
 }
