@@ -21,6 +21,17 @@ const CONTENT_PREFIXES = [
   ".github/workflows/",
 ];
 
+const NON_CONTENT_EXACT = new Set([
+  "scripts/lib/css-conformance.mjs",
+  "scripts/lib/css-equivalence.mjs",
+  "scripts/lib/idiom-checks.mjs",
+  "scripts/lib/layer-boundaries.mjs",
+  "scripts/lib/ux-fuzzer-checks.mjs",
+  "scripts/css-conformance-budget.json",
+  "scripts/verify-css-equivalence.mjs",
+  "scripts/spheres-verify.mjs",
+]);
+
 const CONTENT_EXACT = new Set([
   "src/content.config.ts",
   "src/config/site.ts",
@@ -114,6 +125,7 @@ function normalizeRepoPath(filePath) {
 }
 
 function isContentTrigger(filePath) {
+  if (NON_CONTENT_EXACT.has(filePath)) return false;
   if (CONTENT_EXACT.has(filePath)) return true;
   return CONTENT_PREFIXES.some((prefix) => filePath.startsWith(prefix));
 }

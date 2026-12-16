@@ -151,8 +151,10 @@ Gates are ordered so the **equivalence harness lands BEFORE any CSS refactoring*
 
 ---
 
-### Gate C3 — LightningCSS AST Conformance Guard & Portable Idiom Engine
+### Gate C3 — LightningCSS AST Conformance Guard & Portable Idiom Engine (Complete on `feat/gate-c3-css-conformance`)
 **Objective:** Close the `5,929`-line `.astro` CSS linting blind spot right after `global.css` is split (zero baseline churn!) and make conformance checks portable to partner wikis.
+
+> **Implementation note:** Legacy `.astro` font/color/inline-style items (`BrowseTable.astro` `9px`/`10px`, static inline `style="..."`, etc.) were ratcheted into `scripts/css-conformance-budget.json` rather than visually modified without explicit user approval.
 
 1. **Build `scripts/lib/css-conformance.mjs` (using LightningCSS `StyleSheet.rules` recursive walker):**
    - Extract `<style>` blocks from `.astro` files (recording the `<style>` tag line offset for accurate diagnostics) plus all `.css` files under `src/styles/` and `src/core/styles/`.

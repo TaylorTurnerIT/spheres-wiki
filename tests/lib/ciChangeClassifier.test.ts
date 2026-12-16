@@ -83,7 +83,28 @@ describe("classifyChangedFiles", () => {
   it("skips content validation on UI/CSS-only PRs while still building site", () => {
     expect(
       classifyChangedFiles(
-        ["src/styles/global.css", "src/pages/index.astro"],
+        ["src/styles/index.css", "src/pages/index.astro"],
+        "pull_request",
+      ),
+    ).toEqual({
+      content: false,
+      site: true,
+      lhciRuns: 1,
+    });
+  });
+
+  it("does not over-trigger content validation on CSS conformance, idiom, or equivalence helpers", () => {
+    expect(
+      classifyChangedFiles(
+        [
+          "scripts/lib/css-conformance.mjs",
+          "scripts/lib/idiom-checks.mjs",
+          "scripts/lib/css-equivalence.mjs",
+          "scripts/lib/layer-boundaries.mjs",
+          "scripts/css-conformance-budget.json",
+          "scripts/verify-css-equivalence.mjs",
+          "scripts/spheres-verify.mjs",
+        ],
         "pull_request",
       ),
     ).toEqual({
