@@ -1,23 +1,16 @@
 // Strictly typed, browser-safe theme resolution, storage, validation, and DOM stamping.
 
-import {
-  CUSTOM_THEME_STORAGE_KEY,
-  DEFAULT_DARK_THEME,
-  DEFAULT_LIGHT_THEME,
-  LEGACY_THEME_ALIASES,
-  THEME_BY_ID,
-  THEME_STORAGE_KEY,
-  THEME_TOKEN_KEYS,
-  type ThemeTokenKey,
-  type ThemeTokenRecord,
-} from "@/config/themes";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
 import type {
   NonBrandAccent,
   RoleHueOverride,
   RoleHueOverrides,
   ThemePolarity,
   ThemeSpec,
-} from "@/lib/themeSynth";
+} from "@/core/theme/themeSynth";
+
+export type ThemeTokenKey = string;
+export type ThemeTokenRecord = Record<string, string>;
 
 export interface CustomThemeRecord {
   version: 1;
@@ -27,7 +20,7 @@ export interface CustomThemeRecord {
   spec?: ThemeSpec;
 }
 
-export type ThemeMode = "system" | "preset" | "custom";
+type ThemeMode = "system" | "preset" | "custom";
 
 export interface ResolvedThemeSelection {
   mode: ThemeMode;
@@ -38,10 +31,9 @@ export interface ResolvedThemeSelection {
 const STRICT_HEX_REGEX = /^#[0-9a-f]{6}$/i;
 const MAX_CUSTOM_NAME_LENGTH = 80;
 const OVERRIDE_ACCENTS: readonly NonBrandAccent[] = [
-  "power",
-  "might",
-  "guile",
-  "champ",
+  ...wikiThemeConfig.systemAccents.map(
+    (accent) => accent.cssKey as NonBrandAccent,
+  ),
   "tag-rules",
 ];
 
@@ -58,7 +50,7 @@ function isThemePolarity(value: unknown): value is ThemePolarity {
 }
 
 function hasOwnThemeId(id: string): boolean {
-  return Object.hasOwn(THEME_BY_ID, id);
+  return Object.hasOwn(wikiThemeConfig.themeById, id);
 }
 
 /**
@@ -127,8 +119,8 @@ function sanitizeSpec(value: unknown): ThemeSpec | undefined {
 
 function sanitizeTokenMap(rawTokens: unknown): ThemeTokenRecord | null {
   if (!isRecord(rawTokens)) return null;
-  const clean = {} as ThemeTokenRecord;
-  for (const key of THEME_TOKEN_KEYS) {
+  const clean: ThemeTokenRecord = {};
+  for (const key of wikiThemeConfig.tokenKeys) {
     const hex = sanitizeHex(rawTokens[key]);
     if (!hex) return null;
     clean[key] = hex;
@@ -176,7 +168,9 @@ export function parseCustomTheme(raw: unknown): CustomThemeRecord | null {
 function systemFallback(prefersDark: boolean): ResolvedThemeSelection {
   return {
     mode: "system",
-    themeId: prefersDark ? DEFAULT_DARK_THEME : DEFAULT_LIGHT_THEME,
+    themeId: prefersDark
+      ? wikiThemeConfig.defaultDarkTheme
+      : wikiThemeConfig.defaultLightTheme,
     polarity: prefersDark ? "dark" : "light",
   };
 }
@@ -199,11 +193,11 @@ export function resolveThemeMode(
       ? { mode: "custom", themeId: "custom", polarity: customRecord.polarity }
       : systemFallback(prefersDark);
   }
-  const normalized = Object.hasOwn(LEGACY_THEME_ALIASES, trimmed)
-    ? LEGACY_THEME_ALIASES[trimmed]
+  const normalized = Object.hasOwn(wikiThemeConfig.legacyAliases, trimmed)
+    ? wikiThemeConfig.legacyAliases[trimmed]
     : trimmed;
   if (hasOwnThemeId(normalized)) {
-    const preset = THEME_BY_ID[normalized];
+    const preset = wikiThemeConfig.themeById[normalized];
     return {
       mode: "preset",
       themeId: preset.id,
@@ -216,7 +210,7 @@ export function resolveThemeMode(
 /** Read raw saved theme preference from localStorage (null if unset or unavailable). */
 export function readSavedThemePreference(): string | null {
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY);
+    return localStorage.getItem(wikiThemeConfig.storageKey);
   } catch {
     return null;
   }
@@ -225,7 +219,9 @@ export function readSavedThemePreference(): string | null {
 /** Read and validate the saved custom theme record from localStorage. */
 export function readSavedCustomTheme(): CustomThemeRecord | null {
   try {
-    return parseCustomTheme(localStorage.getItem(CUSTOM_THEME_STORAGE_KEY));
+    return parseCustomTheme(
+      localStorage.getItem(wikiThemeConfig.customStorageKey),
+    );
   } catch {
     return null;
   }
@@ -236,11 +232,11 @@ export function saveThemePreference(value: string): void {
   const trimmed = value.trim();
   try {
     if (!trimmed || trimmed === "system") {
-      localStorage.removeItem(THEME_STORAGE_KEY);
+      localStorage.removeItem(wikiThemeConfig.storageKey);
       return;
     }
     if (trimmed === "custom" || hasOwnThemeId(trimmed)) {
-      localStorage.setItem(THEME_STORAGE_KEY, trimmed);
+      localStorage.setItem(wikiThemeConfig.storageKey, trimmed);
     }
   } catch {
     // Ignore storage access failures.
@@ -252,7 +248,10 @@ export function saveCustomTheme(record: CustomThemeRecord): boolean {
   const clean = parseCustomTheme(record);
   if (!clean) return false;
   try {
-    localStorage.setItem(CUSTOM_THEME_STORAGE_KEY, JSON.stringify(clean));
+    localStorage.setItem(
+      wikiThemeConfig.customStorageKey,
+      JSON.stringify(clean),
+    );
     return true;
   } catch {
     return false;
@@ -262,7 +261,7 @@ export function saveCustomTheme(record: CustomThemeRecord): boolean {
 /** Remove any saved custom theme record from localStorage. */
 export function clearCustomTheme(): void {
   try {
-    localStorage.removeItem(CUSTOM_THEME_STORAGE_KEY);
+    localStorage.removeItem(wikiThemeConfig.customStorageKey);
   } catch {
     // Ignore storage access failures.
   }
@@ -270,7 +269,7 @@ export function clearCustomTheme(): void {
 
 function clearInlineThemeStyles(root: HTMLElement): void {
   root.style.removeProperty("color-scheme");
-  for (const key of THEME_TOKEN_KEYS) {
+  for (const key of wikiThemeConfig.tokenKeys) {
     root.style.removeProperty(key);
   }
 }
@@ -281,7 +280,7 @@ function applyCustomInlineTokens(
   tokens: Readonly<Record<ThemeTokenKey, string>>,
 ): void {
   root.style.colorScheme = polarity;
-  for (const key of THEME_TOKEN_KEYS) {
+  for (const key of wikiThemeConfig.tokenKeys) {
     const clean = sanitizeHex(tokens[key]);
     if (clean) {
       root.style.setProperty(key, clean);

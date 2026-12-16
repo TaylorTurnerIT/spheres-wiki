@@ -2,10 +2,13 @@
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { THEME_BY_ID, THEMES } from "../../src/config/themes";
+import {
+  clearCustomTheme,
+  saveCustomTheme,
+} from "../../src/core/theme/themeRuntime";
+import { CUSTOM_THEME_EVENT } from "../../src/core/theme/themeSwitch";
 import { PREF_KEYS } from "../../src/lib/contentPreferences";
 import { initPreferencesPage } from "../../src/lib/preferencesPageClient";
-import { clearCustomTheme, saveCustomTheme } from "../../src/lib/themeRuntime";
-import { CUSTOM_THEME_EVENT } from "../../src/lib/themeSwitch";
 
 function q<T extends HTMLElement>(selector: string): T {
   const node = document.querySelector<T>(selector);

@@ -2,7 +2,7 @@
 // Every token record here matches its corresponding block in src/styles/global.css
 // (enforced by tests/lib/designTokens.test.ts).
 
-import type { ThemePolarity } from "@/lib/themeSynth";
+import type { ThemePolarity } from "@/core/theme/themeSynth";
 
 export const THEME_STORAGE_KEY = "spheres-wiki-theme";
 export const CUSTOM_THEME_STORAGE_KEY = "spheres-wiki-custom-theme";
@@ -25,11 +25,11 @@ export const THEME_TOKEN_KEYS = [
   "--clr-tag-rules",
 ] as const;
 
-export type ThemeTokenKey = (typeof THEME_TOKEN_KEYS)[number];
-export type ThemeTokenRecord = Record<ThemeTokenKey, string>;
-export type HeroVariant = "light" | "night" | "parchment";
+type ThemeTokenKey = (typeof THEME_TOKEN_KEYS)[number];
+type ThemeTokenRecord = Record<ThemeTokenKey, string>;
+type HeroVariant = "light" | "night" | "parchment";
 
-export type BuiltInThemeId =
+type BuiltInThemeId =
   | "light"
   | "light-vellum"
   | "light-sage"
@@ -52,7 +52,7 @@ export type BuiltInThemeId =
   | "dark-aon"
   | "dark-orc";
 
-export interface ThemeDefinition {
+interface ThemeDefinition {
   readonly id: BuiltInThemeId;
   readonly label: string;
   readonly description: string;

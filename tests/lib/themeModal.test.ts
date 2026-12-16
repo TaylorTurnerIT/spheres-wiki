@@ -11,8 +11,8 @@ import {
 import {
   initThemeModal,
   startThemeRuntime,
-} from "../../src/lib/themeModalClient";
-import { saveCustomTheme } from "../../src/lib/themeRuntime";
+} from "../../src/core/theme/themeModalClient";
+import { saveCustomTheme } from "../../src/core/theme/themeRuntime";
 
 const BUILDER_HREF = "/preferences/#theme-builder";
 
@@ -232,20 +232,28 @@ describe("theme modal payload budget", () => {
   const MATH_MODULES = /(themeSynth|colorMath|colorPareto)\.ts$/;
 
   it("keeps the color-math engine out of the site-wide header bundle", () => {
-    const graph = [...runtimeImportGraph("src/lib/themeModalClient.ts")];
+    const graph = [...runtimeImportGraph("src/core/theme/themeModalClient.ts")];
     expect(graph.length).toBeGreaterThan(3);
     expect(graph.filter((file) => MATH_MODULES.test(file))).toEqual([]);
-    const switcher = readFileSync("src/components/ThemeSwitcher.astro", "utf8");
+    const switcher = readFileSync(
+      "src/core/components/ThemeSwitcher.astro",
+      "utf8",
+    );
     expect(switcher).not.toMatch(/themeSynth|colorMath|colorPareto/);
   });
 
   it("detects the engine from the builder, so the guard above is meaningful", () => {
-    const graph = [...runtimeImportGraph("src/lib/themeBuilderClient.ts")];
+    const graph = [
+      ...runtimeImportGraph("src/core/theme/themeBuilderClient.ts"),
+    ];
     expect(graph.some((file) => MATH_MODULES.test(file))).toBe(true);
   });
 
   it("keeps the static dialog shell under 250 bytes", () => {
-    const switcher = readFileSync("src/components/ThemeSwitcher.astro", "utf8");
+    const switcher = readFileSync(
+      "src/core/components/ThemeSwitcher.astro",
+      "utf8",
+    );
     const shell = switcher.match(/<dialog[^\n]*<\/dialog>/)?.[0] ?? "";
     const rendered = shell.replace(
       /\{url\([^)]*\)\}/,

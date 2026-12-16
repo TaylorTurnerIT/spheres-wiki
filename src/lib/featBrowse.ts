@@ -11,14 +11,14 @@
  * `browseRow.ts`.
  */
 import { SYSTEMS } from "@/config/site";
-import { url } from "@/core/lib/url";
 import {
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
   sortOptionsByPriority,
   stripMarkdownInline,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
+import { url } from "@/core/lib/url";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import {
   supersededByPolishedChecker,
@@ -37,7 +37,7 @@ export {
   browseSystemOptions as featSystemOptions,
   browseTagOptions as featTagOptions,
   stripMarkdownInline,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
 
 interface FeatBrowseRow extends Omit<BrowseRow, "detail"> {
   sphere: string;

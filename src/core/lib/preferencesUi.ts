@@ -109,6 +109,14 @@ export function formatSharedUiCookie(
   return `${SHARED_UI_COOKIE_NAME}=${encoded}; Path=/${domainPart}; Max-Age=${maxAgeSeconds}; SameSite=Lax${securePart}`;
 }
 
+/** Compact filter token for serialized payloads (omits `"core"` / empty). */
+export function compactProvenance(
+  provenance: string | null | undefined,
+): string | undefined {
+  const trimmed = provenance?.trim() ?? "";
+  return !trimmed || trimmed === "core" ? undefined : trimmed;
+}
+
 /** Read default card view from storage with optional shared-cookie fallback. */
 export function readStoredCardView(
   storage?: ReadableStorage | null,

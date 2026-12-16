@@ -1,4 +1,4 @@
-import type { BrowseDetailTooltip } from "./browseRow";
+import type { BrowseDetailTooltip } from "@/core/lib/browseRow";
 import type { MagicItemEntry } from "./types";
 
 type BonusPricingTrackKey = "weapon" | "implement" | "armor" | "card-sleeve";

@@ -3,7 +3,7 @@
  * text: grouping, row text, and the row anchors.
  */
 import type { RenderedHeading } from "@/core/lib/articleToc";
-import { truncateAtWordBoundary } from "./entrySummary";
+import { truncateAtWordBoundary } from "@/core/lib/entrySummary";
 import { formatPriceAndCl } from "./magicItemBrowse";
 import {
   getCanonicalMagicItemCategory,

@@ -13,8 +13,8 @@ import {
   deriveTagTiers,
   parseThemePalettes,
   worstPillContrast,
-} from "@/lib/colorPareto";
-import { auditThemePalette } from "@/lib/themeSynth";
+} from "@/core/theme/colorPareto";
+import { auditThemePalette } from "@/core/theme/themeSynth";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
@@ -207,7 +207,7 @@ describe("navigation and layout contracts", () => {
   });
 
   it("marks Home current only on the home page", () => {
-    const tabNav = readSrc("src/components/TabNav.astro");
+    const tabNav = readSrc("src/core/components/TabNav.astro");
     expect(tabNav).toContain("function currentTab(): string | null");
     expect(tabNav).not.toContain("return 'home';");
   });

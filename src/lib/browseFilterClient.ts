@@ -18,8 +18,11 @@
 
 import { SYSTEMS } from "@/config/site";
 import { scrollToAnchor } from "@/core/lib/anchorScroll";
-import { createTomSelect } from "@/core/lib/tomSelectInit";
-import { url } from "@/core/lib/url";
+import {
+  type BrowseColumn,
+  browseColumnClass,
+  DEFAULT_BROWSE_COLUMNS,
+} from "@/core/lib/browseColumns";
 import {
   type BrowseRowData,
   type BrowseState,
@@ -32,18 +35,15 @@ import {
   parsePagesHash,
   rowMatches,
   serializeBrowseParams,
-} from "@/lib/browseFilter";
-import {
-  type BrowseColumn,
-  browseColumnClass,
-  DEFAULT_BROWSE_COLUMNS,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseFilter";
+import { bindJumpScrubber } from "@/core/lib/jumpScrubber";
+import { createTomSelect } from "@/core/lib/tomSelectInit";
+import { url } from "@/core/lib/url";
 import {
   type ContentPreferences,
   isEntryVisibleForPreferences,
   readPreferences,
 } from "@/lib/contentPreferences";
-import { bindJumpScrubber } from "@/lib/jumpScrubber";
 import { systemCssKey } from "@/lib/systems";
 
 const DEBOUNCE_MS = 220;

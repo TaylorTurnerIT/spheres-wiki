@@ -1,4 +1,5 @@
 ---
+import { wikiSiteConfig } from "virtual:wiki-config/site";
 import { url } from '@/core/lib/url';
 ---
 
@@ -17,7 +18,7 @@ import { url } from '@/core/lib/url';
     <a href={url('/contact/')}>Contact</a>
   </nav>
   <p class="site-footer-copy">
-    Spheres Wiki is a fan site. Content under <a href={url('/legal/')}>OGL</a>.
+    {wikiSiteConfig.title} is a fan site. Content under <a href={url('/legal/')}>OGL</a>.
     Not affiliated with Drop Dead Studios.
   </p>
 </footer>

@@ -2,9 +2,9 @@
 // first open so every other page pays almost no HTML for it. Do not import
 // the color-math modules here — they belong to /preferences/ only.
 
-import { DARK_THEMES, LIGHT_THEMES } from "@/config/themes";
-import type { CustomThemeRecord } from "@/lib/themeRuntime";
-import { themeSwatchHtml } from "@/lib/themeSwatch";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import type { CustomThemeRecord } from "@/core/theme/themeRuntime";
+import { themeSwatchHtml } from "@/core/theme/themeSwatch";
 import {
   isThemeChoice,
   readThemeState,
@@ -13,7 +13,7 @@ import {
   systemThemeLabel,
   THEME_CHANGE_EVENT,
   themeChoice,
-} from "@/lib/themeSwitch";
+} from "@/core/theme/themeSwitch";
 
 interface ThemeCardModel {
   id: string;
@@ -104,8 +104,8 @@ function renderShell(dialog: HTMLDialogElement): void {
   if (dialog.firstElementChild) return;
   const columns = element("div", "theme-columns");
   columns.append(
-    createColumn("Light", LIGHT_THEMES),
-    createColumn("Dark", DARK_THEMES),
+    createColumn("Light", wikiThemeConfig.lightThemes),
+    createColumn("Dark", wikiThemeConfig.darkThemes),
   );
   const custom = element("div", "theme-custom-slot");
   const body = element("div", "theme-modal-body");

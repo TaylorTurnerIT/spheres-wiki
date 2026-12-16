@@ -1,12 +1,13 @@
 ---
+import { wikiSiteConfig } from "virtual:wiki-config/site";
 import { url } from "@/core/lib/url";
-import { SYSTEMS } from '@/config/site';
 
 const pathname = Astro.url.pathname;
+const systems = wikiSiteConfig.systems;
 
 /** `null` on cross-system pages (feats, tags, search, …): no tab owns them. */
 function currentTab(): string | null {
-  const match = Object.entries(SYSTEMS).find(([, sys]) => pathname.startsWith(url(sys.route)));
+  const match = Object.entries(systems).find(([, sys]) => pathname.startsWith(url(sys.route)));
   if (match) return match[0];
   if (pathname.startsWith(url('/store'))) return 'store';
   if (pathname.startsWith(url('/preferences'))) return 'preferences';
@@ -17,7 +18,7 @@ const active = currentTab();
 
 const tabs = [
   { slug: 'home',  label: 'Home',  href: url('/'),      cls: '' },
-  ...Object.entries(SYSTEMS).map(([id, sys]) => ({
+  ...Object.entries(systems).map(([id, sys]) => ({
     slug: id,
     label: sys.label,
     href: url(sys.route),

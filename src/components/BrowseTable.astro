@@ -20,9 +20,9 @@
  * communicates the exact column contract to `browseFilterClient.ts`. A price
  * sort moves the rows into one flat `<tbody>`.
  */
-import BrowseCell, { type PreparedTextCell } from "@/components/BrowseCell.astro";
+import BrowseCell, { type PreparedTextCell } from "@/core/components/BrowseCell.astro";
 import { SYSTEMS } from "@/config/site";
-import { compareLetters, letterOf } from "@/lib/browseFilter";
+import { compareLetters, letterOf } from "@/core/lib/browseFilter";
 import {
   type BrowseColumn,
   type BrowseTableRow,
@@ -32,7 +32,7 @@ import {
   rowCellText,
   rowCellTooltip,
   serializeBrowseColumns,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
 import { compactProvenance } from "@/lib/contentPreferences";
 import { systemCssKey } from "@/lib/systems";
 import type { BookMeta, TagEntry } from "@/lib/types";

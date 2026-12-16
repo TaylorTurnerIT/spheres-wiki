@@ -6,10 +6,10 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/core/lib/articleToc";
-import rehypeSanitizeContent from "./rehypeSanitizeContent";
-import rehypeTableScroll from "./rehypeTableScroll";
+import rehypeSanitizeContent from "@/core/lib/rehypeSanitizeContent";
+import rehypeTableScroll from "@/core/lib/rehypeTableScroll";
+import remarkStripTocFlags from "@/core/lib/remarkStripTocFlags";
 import remarkEntryLinks from "./remarkEntryLinks";
-import remarkStripTocFlags from "./remarkStripTocFlags";
 import type { PowerEdition } from "./types";
 
 export interface FragmentHeading {

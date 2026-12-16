@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { extractEntrySummary } from "@/core/lib/entrySummary";
 import { url } from "@/core/lib/url";
 import { drawbackDetailPath } from "@/lib/castingTraditions/routes";
 import type { SectionResult } from "@/lib/categorize";
@@ -9,7 +10,6 @@ import {
 } from "@/lib/contentPreferences";
 import { supersededEntryKey } from "@/lib/editionCounterparts";
 import { canonicalSphereId } from "@/lib/entryIdentity";
-import { extractEntrySummary } from "@/lib/entrySummary";
 import { getFeatUrl } from "@/lib/featCategories";
 import { buildOrderedTagIds } from "@/lib/tags";
 import type {

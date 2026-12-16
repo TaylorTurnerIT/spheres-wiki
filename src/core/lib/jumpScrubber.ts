@@ -3,14 +3,14 @@
  * gesture, the loupe, and the active-letter highlight. The caller decides what
  * a letter means through `onLetter`.
  */
-import { pickScrubLetter, type ScrubItem } from "@/lib/browseFilter";
+import { pickScrubLetter, type ScrubItem } from "@/core/lib/browseFilter";
 
 /** Must match the breakpoint where `BrowseTable.astro` turns the rail upright. */
 const RAIL_QUERY = "(max-width: 768px)";
 /** Half the loupe height, so the loupe stays inside the rail's ends. */
 const LOUPE_HALF = 22;
 
-export interface JumpScrubberOptions {
+interface JumpScrubberOptions {
   rail: HTMLElement;
   loupe: HTMLElement;
   /** Aborting removes every listener (SPEC V77). */
@@ -19,7 +19,7 @@ export interface JumpScrubberOptions {
   onLetter: (letter: string) => void;
 }
 
-export interface JumpScrubber {
+interface JumpScrubber {
   /** True for the click the browser sends after a gesture already handled. */
   swallowsClick(event: MouseEvent): boolean;
 }

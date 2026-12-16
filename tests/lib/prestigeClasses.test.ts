@@ -64,7 +64,7 @@ describe("Prestige classes browsing (#92)", () => {
 
   it("wires /prestige-classes/ into Sidebar navigation and excludes it and /store/ from SiteFooter", () => {
     const sidebar = readSrc("src/components/Sidebar.astro");
-    const footer = readSrc("src/components/SiteFooter.astro");
+    const footer = readSrc("src/core/components/SiteFooter.astro");
     expect(sidebar).toContain('url("/prestige-classes/")');
     expect(footer).not.toContain("/prestige-classes/");
     expect(footer).not.toContain("/store/");

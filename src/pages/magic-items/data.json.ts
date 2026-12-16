@@ -1,4 +1,4 @@
-import { browseTailResponse } from "@/lib/browseRow";
+import { browseTailResponse } from "@/core/lib/browseRow";
 import { buildMagicItemBrowseRows } from "@/lib/magicItemBrowse";
 import { resolveEntries } from "@/lib/resolveEntries";
 

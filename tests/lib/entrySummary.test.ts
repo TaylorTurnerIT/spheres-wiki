@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractEntrySummary } from "../../src/lib/entrySummary";
+import { extractEntrySummary } from "../../src/core/lib/entrySummary";
 
 describe("extractEntrySummary", () => {
   it("returns null for empty, undefined, or non-prose bodies", () => {

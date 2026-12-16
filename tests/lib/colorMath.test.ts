@@ -33,7 +33,7 @@ import {
   rankFrontierKnees,
   sweepAccentPareto,
   worstPillContrast,
-} from "@/lib/colorPareto";
+} from "@/core/theme/colorPareto";
 import {
   auditThemePalette,
   BUILT_IN_THEME_RECIPES,
@@ -41,7 +41,7 @@ import {
   renderThemePreviewHtml,
   synthesizeNeutrals,
   synthesizeTheme,
-} from "@/lib/themeSynth";
+} from "@/core/theme/themeSynth";
 
 const GLOBAL_CSS = readFileSync(
   new URL("../../src/styles/global.css", import.meta.url),

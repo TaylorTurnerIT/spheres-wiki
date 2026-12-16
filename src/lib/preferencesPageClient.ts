@@ -1,3 +1,13 @@
+import { themeSwatchHtml } from "@/core/theme/themeSwatch";
+import {
+  CUSTOM_THEME_EVENT,
+  isThemeChoice,
+  readThemeState,
+  requestThemeChange,
+  systemThemeLabel,
+  themeChoice,
+  themeLabel,
+} from "@/core/theme/themeSwitch";
 import {
   CONTENT_SCALE_STEPS,
   type ContentPreferences,
@@ -14,16 +24,6 @@ import {
   dispatchUnverifiedImportsChanged,
   syncUnverifiedImportsAttribute,
 } from "@/lib/importQueueNavClient";
-import { themeSwatchHtml } from "@/lib/themeSwatch";
-import {
-  CUSTOM_THEME_EVENT,
-  isThemeChoice,
-  readThemeState,
-  requestThemeChange,
-  systemThemeLabel,
-  themeChoice,
-  themeLabel,
-} from "@/lib/themeSwitch";
 import type { PowerEdition } from "@/lib/types";
 
 interface PageContext {

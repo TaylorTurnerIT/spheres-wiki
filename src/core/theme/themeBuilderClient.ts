@@ -1,7 +1,6 @@
 // Theme Builder DOM binding for /preferences/. All state lives in a draft; the
 // page theme changes only on Apply.
 
-import type { ThemeTokenKey } from "@/config/themes";
 import {
   auditDraft,
   type BuilderDraft,
@@ -17,20 +16,21 @@ import {
   setDraftToken,
   synthesizeDraft,
   themeSlug,
-} from "@/lib/themeBuilderModel";
+} from "@/core/theme/themeBuilderModel";
 import {
   clearCustomTheme,
   parseCustomTheme,
   readSavedCustomTheme,
   readSavedThemePreference,
   saveCustomTheme,
-} from "@/lib/themeRuntime";
+  type ThemeTokenKey,
+} from "@/core/theme/themeRuntime";
 import {
   CUSTOM_THEME_EVENT,
   readThemeState,
   requestThemeChange,
-} from "@/lib/themeSwitch";
-import type { ThemePolarity } from "@/lib/themeSynth";
+} from "@/core/theme/themeSwitch";
+import type { ThemePolarity } from "@/core/theme/themeSynth";
 
 const DEBOUNCE_MS = 120;
 const UNSOLVABLE_WARNING =

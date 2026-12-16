@@ -25,8 +25,8 @@ const CORE_FORBIDDEN_LAYERS = new Set([
 const PF1E_FORBIDDEN_LAYERS = new Set(["spheres", "site-config"]);
 
 const PREFERENCES_ONLY_MODULES = new Set([
-  "src/lib/themeSynth.ts",
-  "src/lib/colorPareto.ts",
+  "src/core/theme/themeSynth.ts",
+  "src/core/theme/colorPareto.ts",
 ]);
 
 const RESOLVE_EXTENSIONS = [

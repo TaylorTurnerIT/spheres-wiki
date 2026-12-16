@@ -1,6 +1,6 @@
 ---
 import EntryCard from "@/core/components/EntryCard.astro";
-import type { BookMeta, TagEntry } from "@/lib/types";
+import type { CoreBookMeta, CoreTagMeta } from "@/core/contracts/entryPlugin";
 
 type BuilderAction = { entryId: string; kind: "drawback" | "sphere-drawback" | "boon" };
 
@@ -14,7 +14,7 @@ type EntryCardListItem = {
   metadata?: Record<string, string>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
   builderActions?: BuilderAction[];
-  system?: "power" | "might" | "guile" | "champions";
+  system?: string;
   provenance?: string;
   filterKey?: string;
 };
@@ -22,7 +22,7 @@ type EntryCardListItem = {
 type EntryCardListSection = {
   heading?: string;
   items: EntryCardListItem[];
-  system?: "power" | "might" | "guile" | "champions";
+  system?: string;
 };
 
 interface Props {
@@ -30,8 +30,8 @@ interface Props {
   items?: EntryCardListItem[];
   sections?: EntryCardListSection[];
   emptyMessage?: string;
-  tagMap: Map<string, TagEntry>;
-  bookMetaMap: Map<string, BookMeta>;
+  tagMap: ReadonlyMap<string, CoreTagMeta>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
   open?: boolean;
 }
 

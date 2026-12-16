@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BROWSE_SSR_CAP, browseSearchText } from "../../src/lib/browseRow";
+import { BROWSE_SSR_CAP, browseSearchText } from "../../src/core/lib/browseRow";
 import { contentEntryKey } from "../../src/lib/entryIdentity";
 import { browseSearchText as featReExport } from "../../src/lib/featBrowse";
 import {

@@ -3,7 +3,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import rehypeScopeSubentryHeadingIds from "../../src/lib/rehypeScopeSubentryHeadingIds";
+import rehypeScopeSubentryHeadingIds from "../../src/core/lib/rehypeScopeSubentryHeadingIds";
 
 async function renderWithFile(
   markdown: string,

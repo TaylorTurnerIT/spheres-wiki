@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { BROWSE_SSR_CAP, browseTailResponse } from "../../src/lib/browseRow";
+import {
+  BROWSE_SSR_CAP,
+  browseTailResponse,
+} from "../../src/core/lib/browseRow";
 import {
   buildTagDetailsFromMaps,
   type TagDetailMaps,

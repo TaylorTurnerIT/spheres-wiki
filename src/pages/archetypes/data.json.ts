@@ -1,5 +1,5 @@
+import { browseTailResponse } from "@/core/lib/browseRow";
 import { buildArchetypeBrowseRows } from "@/lib/archetypeBrowse";
-import { browseTailResponse } from "@/lib/browseRow";
 import { getCollEntriesMap, resolveEntries } from "@/lib/resolveEntries";
 
 /** Tail rows for the archetypes catalog (see `browseTailResponse`). */

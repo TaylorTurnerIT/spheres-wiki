@@ -25,7 +25,7 @@ import {
   sanitizeHex,
   saveCustomTheme,
   saveThemePreference,
-} from "@/lib/themeRuntime";
+} from "@/core/theme/themeRuntime";
 
 function makeValidCustomTheme(
   overrides: Partial<CustomThemeRecord> = {},

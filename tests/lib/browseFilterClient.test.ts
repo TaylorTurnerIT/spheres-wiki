@@ -13,7 +13,7 @@ import {
   BROWSE_SSR_CAP,
   type BrowseRow,
   browseTailResponse,
-} from "../../src/lib/browseRow";
+} from "../../src/core/lib/browseRow";
 
 vi.mock("../../src/core/lib/tomSelectInit", () => ({
   createTomSelect: () => ({ destroy: vi.fn(), setValue: vi.fn() }),

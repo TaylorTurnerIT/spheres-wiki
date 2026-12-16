@@ -12,14 +12,14 @@ import {
   evaluateCandidate,
   parseThemePalettes,
   sweepAccentPareto,
-} from "../src/lib/colorPareto.ts";
+} from "../src/core/theme/colorPareto.ts";
 import {
   auditThemePalette,
   BUILT_IN_THEME_RECIPES,
   formatThemeCss,
   renderThemePreviewHtml,
   synthesizeTheme,
-} from "../src/lib/themeSynth.ts";
+} from "../src/core/theme/themeSynth.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GLOBAL_CSS_PATH = path.resolve(__dirname, "../src/styles/global.css");

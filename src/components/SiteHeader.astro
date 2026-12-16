@@ -1,7 +1,7 @@
 ---
 import { url } from "@/core/lib/url";
 import { SITE_TITLE, HEADER_NAV } from '@/config/site';
-import ThemeSwitcher from '@/components/ThemeSwitcher.astro';
+import ThemeSwitcher from '@/core/components/ThemeSwitcher.astro';
 
 const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
 ---

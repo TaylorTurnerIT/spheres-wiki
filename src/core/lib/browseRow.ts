@@ -3,123 +3,32 @@
  * `/archetypes/`, `/prestige-classes/`, `/pages/`, `/tags/`), with the search
  * text, filter options, column descriptors, and tail payload built from it.
  */
-import { SYSTEMS } from "@/config/site";
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+import type { CoreTagMeta } from "@/core/contracts/entryPlugin";
 import {
-  type ContentProvenance,
-  compactProvenance,
-} from "@/lib/contentPreferences";
-import type { TagEntry } from "@/lib/types";
+  BROWSE_SSR_CAP,
+  type BrowseColumn,
+  type BrowseDetailTooltip,
+  type BrowseOption,
+  type BrowseRow,
+  type BrowseTableRow,
+  browseColumnClass,
+  DEFAULT_BROWSE_COLUMNS,
+} from "@/core/lib/browseColumns";
+import { compactProvenance } from "@/core/lib/preferencesUi";
 
-/** Rows rendered into the static HTML; the tail is served by the catalog's
-    data.json and rendered client-side (lib/browseFilterClient). */
-export const BROWSE_SSR_CAP = 300;
-
-export type BrowseOption = { value: string; text: string };
-
-export type BrowseDetailTooltip = {
-  key: string;
-  title: string;
-  text: string;
-  ariaLabel?: string;
+export {
+  BROWSE_SSR_CAP,
+  type BrowseColumn,
+  type BrowseDetailTooltip,
+  type BrowseOption,
+  type BrowseRow,
+  type BrowseTableRow,
+  browseColumnClass,
+  DEFAULT_BROWSE_COLUMNS,
 };
 
-export type BrowseColumnKind = "name" | "tags" | "system" | "text" | "summary";
-
-export interface BrowseColumn {
-  key: string;
-  label: string;
-  kind: BrowseColumnKind;
-  width?: string;
-  className?: string;
-}
-
-export const DEFAULT_BROWSE_COLUMNS: readonly BrowseColumn[] = [
-  {
-    key: "name",
-    label: "Name",
-    kind: "name",
-    width: "20%",
-    className: "browse-cell-name",
-  },
-  {
-    key: "tags",
-    label: "Tags",
-    kind: "tags",
-    width: "20%",
-    className: "browse-cell-tags",
-  },
-  {
-    key: "prerequisites",
-    label: "Prerequisites",
-    kind: "text",
-    width: "25%",
-    className: "browse-cell-prereq",
-  },
-  {
-    key: "summary",
-    label: "Summary",
-    kind: "summary",
-    width: "35%",
-    className: "browse-cell-summary",
-  },
-];
-
-export function browseColumnClass(
-  col: Pick<BrowseColumn, "key" | "kind" | "className">,
-): string {
-  if (col.className) return col.className;
-  if (col.kind === "name") return "browse-cell-name";
-  if (col.kind === "tags") return "browse-cell-tags";
-  if (col.kind === "system") return "browse-cell-system";
-  if (col.kind === "summary") return "browse-cell-summary";
-  return `browse-cell-${col.key}`;
-}
-
-export interface BrowseRow {
-  /** Unique row key — the canonical href. */
-  key: string;
-  id: string;
-  name: string;
-  /** Optional tag id when column 1 renders as a TagBadge instead of plain link text. */
-  nameTagId?: string;
-  system: string;
-  /** Multi-system entries (e.g. `/tags/`): overrides single `system` badge + filter data. */
-  systems?: string[];
-  /** CSS namespace key (power|might|guile|champ) for `--clr-ns` coloring. */
-  cssKey: string;
-  category: string;
-  categoryLabel: string;
-  sphere?: string;
-  sphereLabel?: string;
-  sourceBook: string;
-  sourceBookTitle: string;
-  provenance: ContentProvenance;
-  /** Full tag ids carried for filtering (`data-tags`) and filter option lists. */
-  tags: string[];
-  /** Optional subset of `tags` rendered in the Tags column; defaults to `tags`. */
-  displayTags?: string[];
-  /** Per-column plain-text cell values keyed by `BrowseColumn.key`. */
-  cells?: Record<string, string>;
-  /** Optional per-column hrefs keyed by `BrowseColumn.key` (rendered as plain text links). */
-  cellLinks?: Record<string, string>;
-  /** Optional per-column tooltips keyed by `BrowseColumn.key`. */
-  cellTooltips?: Record<string, BrowseDetailTooltip>;
-  /** Fallback detail text for default 4-column tables. */
-  detail?: string;
-  /** Optional portal tooltip attached to the fallback detail text. */
-  detailTooltip?: BrowseDetailTooltip;
-  summary: string;
-  /** Optional trusted HTML summary (rendered via `set:html`, falls back to `summary`). */
-  summaryHtml?: string;
-  href: string;
-  /** Sort key for price ordering; absent when the price is not a number. */
-  priceValue?: number;
-  /** More text that the search box matches. */
-  extraSearch?: string;
-}
-
-/** A row that names its third column `detail`, `prerequisites` (feats), or uses `cells`. */
-export type BrowseTableRow = BrowseRow & { prerequisites?: string };
+type BrowseTagMeta = Pick<CoreTagMeta, "label"> & { priority?: number };
 
 function browseRowDetail(row: BrowseTableRow): string {
   return "prerequisites" in row && row.prerequisites !== undefined
@@ -188,11 +97,12 @@ export function browseSearchText(
     | "cells"
     | "extraSearch"
   >,
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, BrowseTagMeta>,
 ): string {
+  const systems = wikiSiteConfig.systems;
   const systemText = row.systems?.length
-    ? row.systems.map((s) => SYSTEMS[s]?.label ?? s).join(" ")
-    : (SYSTEMS[row.system]?.label ?? row.system);
+    ? row.systems.map((s) => systems[s]?.label ?? s).join(" ")
+    : (systems[row.system]?.label ?? row.system);
   const parts = [
     row.tags.map((t) => tagMap.get(t)?.label ?? t).join(" "),
     row.sphereLabel ?? "",
@@ -221,7 +131,7 @@ export function browseSystemOptions(
       present.add(r.system);
     }
   }
-  return Object.entries(SYSTEMS)
+  return Object.entries(wikiSiteConfig.systems)
     .filter(([id]) => present.has(id))
     .map(([id, sys]) => ({ value: id, text: sys.label }));
 }
@@ -252,7 +162,7 @@ export function browseCategoryOptions(
 /** Distinct tag options carried by the rows, ordered by tag priority. */
 export function browseTagOptions(
   rows: ReadonlyArray<{ tags: string[] }>,
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, BrowseTagMeta>,
 ): BrowseOption[] {
   const seen = new Set(rows.flatMap((row) => row.tags));
   return sortOptionsByPriority(
@@ -304,13 +214,16 @@ function optionalTailFields(row: BrowseTableRow): Record<string, unknown> {
   return out;
 }
 
-function toTailRow(row: BrowseTableRow, tagMap: Map<string, TagEntry>) {
+function toTailRow(
+  row: BrowseTableRow,
+  tagMap: ReadonlyMap<string, BrowseTagMeta>,
+) {
   return {
     n: row.name,
     u: row.href,
     sys: row.system,
     k: row.cssKey,
-    sl: SYSTEMS[row.system]?.shortLabel ?? row.system,
+    sl: wikiSiteConfig.systems[row.system]?.shortLabel ?? row.system,
     cat: row.category,
     cl: row.categoryLabel,
     t: row.tags,
@@ -371,7 +284,7 @@ function collectTailTooltips(
  */
 export function browseTailResponse(
   rows: ReadonlyArray<BrowseTableRow>,
-  tagMap: Map<string, TagEntry>,
+  tagMap: ReadonlyMap<string, BrowseTagMeta>,
 ): Response {
   const tailRows = rows.slice(BROWSE_SSR_CAP);
   const tail = tailRows.map((row) => toTailRow(row, tagMap));

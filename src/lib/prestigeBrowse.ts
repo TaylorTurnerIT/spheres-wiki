@@ -2,22 +2,22 @@
  * Prestige class browse manifest builder for `/prestige-classes/`.
  */
 import { SYSTEMS } from "@/config/site";
-import { url } from "@/core/lib/url";
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
-} from "@/lib/browseRow";
+} from "@/core/lib/browseRow";
+import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { url } from "@/core/lib/url";
 import { isPrestigeClass } from "@/lib/classProgression";
 import { classifyEntryProvenance } from "@/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/lib/editionCounterparts";
 import { contentEntryKey } from "@/lib/entryIdentity";
-import { extractEntrySummary } from "@/lib/entrySummary";
 import { systemCssKey } from "@/lib/systems";
 import type { BookMeta, ClassEntry } from "@/lib/types";
 
-export { browseSystemOptions as prestigeSystemOptions } from "@/lib/browseRow";
+export { browseSystemOptions as prestigeSystemOptions } from "@/core/lib/browseRow";
 
 export const PRESTIGE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {
