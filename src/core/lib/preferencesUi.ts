@@ -1,7 +1,7 @@
 // Universal display preferences for @spheres-wiki/core.
 // Owns reading scale and collapsible card density, with optional first-party
 // root-domain cookie mirroring so display settings stay synchronized across
-// subdomains (for example, `spheres.wiki` and `kineticist.spheres.wiki`).
+// partner subdomains.
 
 import type { CoreCardView } from "@/core/contracts/entryPolicy";
 
@@ -47,7 +47,7 @@ export function normalizeCardView(raw: unknown): CardView {
   return String(raw ?? "").trim() === "compact" ? "compact" : "full";
 }
 
-/** @public Parse the lightweight first-party `.spheres.wiki` UI cookie if present. */
+/** @public Parse the lightweight first-party shared UI cookie if present. */
 export function readSharedUiCookie(
   cookieString: string | undefined = typeof document !== "undefined"
     ? document.cookie
@@ -87,12 +87,13 @@ export function resolveSharedCookieDomain(
   hostname: string | undefined = typeof location !== "undefined"
     ? location.hostname
     : undefined,
-  rootDomain = "spheres.wiki",
+  rootDomain?: string,
 ): string | null {
-  if (!hostname) return null;
+  const cleanRoot = rootDomain?.trim().toLowerCase();
+  if (!hostname || !cleanRoot) return null;
   const host = hostname.toLowerCase();
-  if (host === rootDomain || host.endsWith(`.${rootDomain}`)) {
-    return `.${rootDomain}`;
+  if (host === cleanRoot || host.endsWith(`.${cleanRoot}`)) {
+    return `.${cleanRoot}`;
   }
   return null;
 }
@@ -107,6 +108,27 @@ export function formatSharedUiCookie(
   const domainPart = domain ? `; Domain=${domain}` : "";
   const securePart = domain ? "; Secure" : "";
   return `${SHARED_UI_COOKIE_NAME}=${encoded}; Path=/${domainPart}; Max-Age=${maxAgeSeconds}; SameSite=Lax${securePart}`;
+}
+
+/**
+ * Merge a partial UI preference update into the shared first-party cookie when
+ * running on a host matching `rootDomain`. No-op on localhost or when unset.
+ */
+export function syncSharedUiCookie(
+  patch: Partial<SharedUiCookiePayload>,
+  rootDomain?: string,
+): void {
+  if (typeof document === "undefined") return;
+  const domain = resolveSharedCookieDomain(undefined, rootDomain);
+  if (!domain) return;
+  const merged: SharedUiCookiePayload = {
+    ...readSharedUiCookie(document.cookie),
+    ...patch,
+  };
+  if (patch.scale === DEFAULT_CONTENT_SCALE) delete merged.scale;
+  if (patch.cardView === DEFAULT_CARD_VIEW) delete merged.cardView;
+  if (patch.theme === "system" || patch.theme === "") delete merged.theme;
+  document.cookie = formatSharedUiCookie(merged, domain);
 }
 
 /** Compact filter token for serialized payloads (omits `"core"` / empty). */

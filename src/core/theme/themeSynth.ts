@@ -1,6 +1,10 @@
 // Whole-theme mathematical palette synthesis, full-theme harmony auditing,
 // CSS emission, and self-contained HTML preview rendering (browser- and CLI-safe).
 
+import type {
+  WikiAccentHueWindow,
+  WikiSystemAccent,
+} from "@/core/contracts/wikiConfig";
 import {
   apcaContrast,
   type CvdType,
@@ -18,8 +22,8 @@ import {
   wcagContrast,
 } from "@/core/lib/colorMath";
 import {
-  AUDIT_ACCENTS,
   type AuditAccent,
+  buildAuditAccents,
   type CssTokenRecord,
   CVD_TYPES,
   DEFAULT_TIER_MIXES,
@@ -31,7 +35,17 @@ import {
 } from "./colorPareto";
 
 export type ThemePolarity = "light" | "dark";
-export type NonBrandAccent = Exclude<AuditAccent, "brand">;
+export type NonBrandAccent = string;
+
+/** @public Optional site accent configuration for N-accent theme synthesis & auditing. */
+export interface AccentSynthesisConfig {
+  readonly systemAccents?: readonly Pick<
+    WikiSystemAccent,
+    "cssKey" | "cssVar" | "linkedToken" | "hueWindow"
+  >[];
+  readonly ctaToken?: string;
+  readonly tagRulesHueWindow?: WikiAccentHueWindow;
+}
 
 export interface RoleHueOverride {
   min: number;
@@ -73,13 +87,10 @@ interface NeutralTokens {
 
 interface ThemeTokens extends NeutralTokens {
   "--clr-brand": string;
-  "--clr-power": string;
-  "--clr-might": string;
-  "--clr-guile": string;
-  "--clr-champ": string;
   "--clr-active": string;
   "--clr-cta": string;
   "--clr-tag-rules": string;
+  [key: `--clr-${string}`]: string;
 }
 
 interface AccentAuditEntry {
@@ -171,29 +182,116 @@ interface AccentCandidate {
   targetHue: number;
 }
 
-const ROLE_HUE_WINDOWS: Record<NonBrandAccent, RoleHueWindow> = {
+const DEFAULT_TAG_RULES_HUE_WINDOW: RoleHueWindow = {
+  light: [338, 14],
+  dark: [342, 18],
+  target: 358,
+};
+
+const DEFAULT_ROLE_HUE_WINDOWS: Record<string, RoleHueWindow> = {
   power: { light: [218, 256], dark: [214, 248], target: 232 },
   might: { light: [36, 60], dark: [42, 62], target: 50 },
   guile: { light: [286, 318], dark: [288, 318], target: 300 },
   champ: { light: [138, 166], dark: [138, 166], target: 150 },
-  "tag-rules": { light: [338, 14], dark: [342, 18], target: 358 },
+  "tag-rules": DEFAULT_TAG_RULES_HUE_WINDOW,
 };
 
-const CSS_TOKEN_ORDER: readonly (keyof ThemeTokens)[] = [
-  "--clr-bg",
-  "--clr-surface",
-  "--clr-border",
-  "--clr-text",
-  "--clr-muted",
-  "--clr-brand",
-  "--clr-power",
-  "--clr-might",
-  "--clr-guile",
-  "--clr-champ",
-  "--clr-active",
-  "--clr-cta",
-  "--clr-tag-rules",
-];
+interface ResolvedAccentPlan {
+  readonly systemKeys: readonly string[];
+  readonly auditRoles: readonly string[];
+  readonly hueWindows: Readonly<Record<string, RoleHueWindow>>;
+  readonly ctaSourceRole: string;
+  readonly cssTokenOrder: readonly string[];
+}
+
+function defaultHueWindowForIndex(
+  index: number,
+  total: number,
+  brandHue: number,
+): RoleHueWindow {
+  const step = 360 / Math.max(1, total + 1);
+  const center = wrapHue(brandHue + step * (index + 1));
+  const span = Math.min(18, Math.max(10, Math.round(step * 0.35)));
+  const minH = wrapHue(center - span);
+  const maxH = wrapHue(center + span);
+  return { light: [minH, maxH], dark: [minH, maxH], target: center };
+}
+
+function resolveCtaSourceRole(
+  systemAccents: readonly Pick<
+    WikiSystemAccent,
+    "cssKey" | "cssVar" | "linkedToken"
+  >[],
+  ctaToken?: string,
+): string {
+  const linked = systemAccents.find((a) => a.linkedToken === "--clr-cta");
+  if (linked) return linked.cssKey;
+  if (ctaToken) {
+    const normalized = ctaToken.replace(/^--clr-/, "");
+    if (systemAccents.some((a) => a.cssKey === normalized)) return normalized;
+  }
+  return "brand";
+}
+
+function resolveAccentPlan(
+  config?: AccentSynthesisConfig,
+  brandHue = 22,
+): ResolvedAccentPlan {
+  if (!config?.systemAccents) {
+    const systemKeys = [...SYSTEM_ACCENTS];
+    return {
+      systemKeys,
+      auditRoles: buildAuditAccents(systemKeys),
+      hueWindows: {
+        ...DEFAULT_ROLE_HUE_WINDOWS,
+        "tag-rules": config?.tagRulesHueWindow ?? DEFAULT_TAG_RULES_HUE_WINDOW,
+      },
+      ctaSourceRole: (config?.ctaToken ?? "--clr-champ").replace(/^--clr-/, ""),
+      cssTokenOrder: [
+        "--clr-bg",
+        "--clr-surface",
+        "--clr-border",
+        "--clr-text",
+        "--clr-muted",
+        "--clr-brand",
+        ...systemKeys.map((k) => `--clr-${k}`),
+        "--clr-active",
+        "--clr-cta",
+        "--clr-tag-rules",
+      ],
+    };
+  }
+
+  const systemKeys = config.systemAccents.map((a) => a.cssKey);
+  const hueWindows: Record<string, RoleHueWindow> = {
+    "tag-rules": config.tagRulesHueWindow ?? DEFAULT_TAG_RULES_HUE_WINDOW,
+  };
+  config.systemAccents.forEach((accent, index) => {
+    hueWindows[accent.cssKey] =
+      accent.hueWindow ??
+      DEFAULT_ROLE_HUE_WINDOWS[accent.cssKey] ??
+      defaultHueWindowForIndex(index, config.systemAccents!.length, brandHue);
+  });
+
+  return {
+    systemKeys,
+    auditRoles: buildAuditAccents(systemKeys),
+    hueWindows,
+    ctaSourceRole: resolveCtaSourceRole(config.systemAccents, config.ctaToken),
+    cssTokenOrder: [
+      "--clr-bg",
+      "--clr-surface",
+      "--clr-border",
+      "--clr-text",
+      "--clr-muted",
+      "--clr-brand",
+      ...systemKeys.map((k) => `--clr-${k}`),
+      "--clr-active",
+      "--clr-cta",
+      "--clr-tag-rules",
+    ],
+  };
+}
 
 /**
  * Starter theme recipes expressed solely as mood/constraint parameters.
@@ -628,6 +726,7 @@ function hueWindowForRole(
   role: AuditAccent,
   isDark: boolean,
   brandHue: number,
+  plan: ResolvedAccentPlan,
   overrides?: RoleHueOverrides,
 ): { hues: number[]; targetHue: number } {
   if (role === "brand") {
@@ -643,7 +742,7 @@ function hueWindowForRole(
       targetHue: wrapHue(override.target),
     };
   }
-  const spec = ROLE_HUE_WINDOWS[role];
+  const spec = plan.hueWindows[role] ?? DEFAULT_TAG_RULES_HUE_WINDOW;
   const [minH, maxH] = isDark ? spec.dark : spec.light;
   return {
     hues: expandHueSamples(minH, maxH, 4),
@@ -722,11 +821,13 @@ function sampleRoleCandidates(
   tierMixes: readonly TierMixSpec[],
   spec: ThemeSpec,
   band: AccentBand,
+  plan: ResolvedAccentPlan,
 ): AccentCandidate[] {
   const { hues, targetHue } = hueWindowForRole(
     role,
     isDark,
     spec.brandHue,
+    plan,
     spec.roleHueOverrides,
   );
   const minContrast = spec.minContrast ?? 4.5;
@@ -746,6 +847,7 @@ function buildSingleRolePool(
   tierMixes: readonly TierMixSpec[],
   spec: ThemeSpec,
   band: AccentBand,
+  plan: ResolvedAccentPlan,
 ): AccentCandidate[] {
   const primary = sampleRoleCandidates(
     role,
@@ -754,6 +856,7 @@ function buildSingleRolePool(
     tierMixes,
     spec,
     band,
+    plan,
   );
   if (primary.length > 0) return primary;
   const fallbackBand: AccentBand = isDark
@@ -766,6 +869,7 @@ function buildSingleRolePool(
     tierMixes,
     spec,
     fallbackBand,
+    plan,
   );
   if (fallback.length === 0) {
     throw new Error(`No WCAG-passing candidates found for role "${role}"`);
@@ -778,17 +882,27 @@ function buildRolePools(
   isDark: boolean,
   tierMixes: readonly TierMixSpec[],
   spec: ThemeSpec,
+  plan: ResolvedAccentPlan,
 ): Record<AuditAccent, AccentCandidate[]> {
   const band = accentBand(isDark, spec.minContrast ?? 4.5);
   return Object.fromEntries(
-    AUDIT_ACCENTS.map((role) => [
+    plan.auditRoles.map((role) => [
       role,
-      buildSingleRolePool(role, neutralTokens, isDark, tierMixes, spec, band),
+      buildSingleRolePool(
+        role,
+        neutralTokens,
+        isDark,
+        tierMixes,
+        spec,
+        band,
+        plan,
+      ),
     ]),
   ) as Record<AuditAccent, AccentCandidate[]>;
 }
 
 function meanStat<T>(list: readonly T[], getter: (item: T) => number): number {
+  if (list.length === 0) return 0;
   return list.reduce((sum, item) => sum + getter(item), 0) / list.length;
 }
 
@@ -806,17 +920,15 @@ function pickClosestToTarget(
 
 function initialSelection(
   pools: Record<AuditAccent, AccentCandidate[]>,
+  plan: ResolvedAccentPlan,
 ): Record<AuditAccent, AccentCandidate> {
-  const sysMeansL = SYSTEM_ACCENTS.map((r) =>
-    meanStat(pools[r], (c) => c.oklch.L),
-  );
-  const sysMeansC = SYSTEM_ACCENTS.map((r) =>
-    meanStat(pools[r], (c) => c.oklch.C),
-  );
+  const basisRoles = plan.systemKeys.length > 0 ? plan.systemKeys : ["brand"];
+  const sysMeansL = basisRoles.map((r) => meanStat(pools[r], (c) => c.oklch.L));
+  const sysMeansC = basisRoles.map((r) => meanStat(pools[r], (c) => c.oklch.C));
   const targetL = meanStat(sysMeansL, (x) => x);
   const targetC = meanStat(sysMeansC, (x) => x);
   return Object.fromEntries(
-    AUDIT_ACCENTS.map((role) => [
+    plan.auditRoles.map((role) => [
       role,
       pickClosestToTarget(pools[role], targetL, targetC),
     ]),
@@ -857,21 +969,24 @@ function scoreRoleCandidate(
   cand: AccentCandidate,
   selected: Record<AuditAccent, AccentCandidate>,
   surfaceLab: LabTuple,
+  plan: ResolvedAccentPlan,
 ): number {
-  const others = AUDIT_ACCENTS.filter((r) => r !== role).map(
-    (r) => selected[r],
-  );
+  const others = plan.auditRoles
+    .filter((r) => r !== role)
+    .map((r) => selected[r]);
   const { minDe, minCvd } = minPairMetrics(cand, others);
-  const otherSystems = SYSTEM_ACCENTS.filter((r) => r !== role).map(
-    (r) => selected[r],
-  );
-  const meanSysL = meanStat(otherSystems, (c) => c.oklch.L);
-  const meanSysC = meanStat(otherSystems, (c) => c.oklch.C);
+  const otherSystems = plan.systemKeys
+    .filter((r) => r !== role)
+    .map((r) => selected[r]);
   const parityDist =
-    100 * Math.hypot(cand.oklch.L - meanSysL, cand.oklch.C - meanSysC);
-  const parityWeight = (SYSTEM_ACCENTS as readonly string[]).includes(role)
-    ? 1.8
-    : 0.45;
+    otherSystems.length > 0
+      ? 100 *
+        Math.hypot(
+          cand.oklch.L - meanStat(otherSystems, (c) => c.oklch.L),
+          cand.oklch.C - meanStat(otherSystems, (c) => c.oklch.C),
+        )
+      : 0;
+  const parityWeight = plan.systemKeys.includes(role) ? 1.8 : 0.45;
   const hueWeight = role === "brand" ? 0.55 : 0.16;
   const surfaceSep = Math.min(deltaE2000(cand.lab, surfaceLab), 58);
 
@@ -890,10 +1005,11 @@ function pickBestForRole(
   pool: AccentCandidate[],
   selected: Record<AuditAccent, AccentCandidate>,
   surfaceLab: LabTuple,
+  plan: ResolvedAccentPlan,
 ): AccentCandidate {
   return pool.reduce(
     (best, cand) => {
-      const score = scoreRoleCandidate(role, cand, selected, surfaceLab);
+      const score = scoreRoleCandidate(role, cand, selected, surfaceLab, plan);
       return score > best.score ? { cand, score } : best;
     },
     { cand: selected[role], score: Number.NEGATIVE_INFINITY },
@@ -903,48 +1019,57 @@ function pickBestForRole(
 function optimizeAccentSet(
   pools: Record<AuditAccent, AccentCandidate[]>,
   surfaceLab: LabTuple,
+  plan: ResolvedAccentPlan,
 ): Record<AuditAccent, AccentCandidate> {
-  const selected = initialSelection(pools);
+  const selected = initialSelection(pools, plan);
   for (let round = 0; round < 4; round++) {
-    for (const role of AUDIT_ACCENTS) {
-      selected[role] = pickBestForRole(role, pools[role], selected, surfaceLab);
+    for (const role of plan.auditRoles) {
+      selected[role] = pickBestForRole(
+        role,
+        pools[role],
+        selected,
+        surfaceLab,
+        plan,
+      );
     }
   }
   return selected;
 }
 
-function uniqueAccentPairs(): [AuditAccent, AuditAccent][] {
+function uniqueAccentPairs(
+  auditRoles: readonly AuditAccent[],
+): [AuditAccent, AuditAccent][] {
   const pairs: [AuditAccent, AuditAccent][] = [];
-  for (let i = 0; i < AUDIT_ACCENTS.length; i++) {
-    for (let j = i + 1; j < AUDIT_ACCENTS.length; j++) {
-      pairs.push([AUDIT_ACCENTS[i], AUDIT_ACCENTS[j]]);
+  for (let i = 0; i < auditRoles.length; i++) {
+    for (let j = i + 1; j < auditRoles.length; j++) {
+      pairs.push([auditRoles[i], auditRoles[j]]);
     }
   }
   return pairs;
 }
 
-function computePairwiseDe(tokens: CssTokenRecord): {
+function computePairwiseDe(
+  tokens: CssTokenRecord,
+  auditRoles: readonly AuditAccent[],
+): {
   matrix: Record<AuditAccent, Record<AuditAccent, number>>;
   weakestPair: PairwiseDeltaEntry;
 } {
   const labs = Object.fromEntries(
-    AUDIT_ACCENTS.map((name) => [
+    auditRoles.map((name) => [
       name,
       rgbToLab(parseHex(tokens[`--clr-${name}`])),
     ]),
   ) as Record<AuditAccent, LabTuple>;
   const matrix = Object.fromEntries(
-    AUDIT_ACCENTS.map((a) => [
+    auditRoles.map((a) => [
       a,
       Object.fromEntries(
-        AUDIT_ACCENTS.map((b) => [
-          b,
-          a === b ? 0 : deltaE2000(labs[a], labs[b]),
-        ]),
+        auditRoles.map((b) => [b, a === b ? 0 : deltaE2000(labs[a], labs[b])]),
       ),
     ]),
   ) as Record<AuditAccent, Record<AuditAccent, number>>;
-  const weakestPair = uniqueAccentPairs()
+  const weakestPair = uniqueAccentPairs(auditRoles)
     .map(
       ([a, b]): PairwiseDeltaEntry => ({ pair: [a, b], deltaE: matrix[a][b] }),
     )
@@ -955,14 +1080,15 @@ function computePairwiseDe(tokens: CssTokenRecord): {
 function worstCvdPairForType(
   tokens: CssTokenRecord,
   type: CvdType,
+  auditRoles: readonly AuditAccent[],
 ): PairwiseDeltaEntry {
   const labs = Object.fromEntries(
-    AUDIT_ACCENTS.map((name) => [
+    auditRoles.map((name) => [
       name,
       rgbToLab(simulateCvd(parseHex(tokens[`--clr-${name}`]), type)),
     ]),
   ) as Record<AuditAccent, LabTuple>;
-  return uniqueAccentPairs()
+  return uniqueAccentPairs(auditRoles)
     .map(
       ([a, b]): PairwiseDeltaEntry => ({
         pair: [a, b],
@@ -972,12 +1098,15 @@ function worstCvdPairForType(
     .reduce((best, item) => (item.deltaE < best.deltaE ? item : best));
 }
 
-function computeCvdWorstPairs(tokens: CssTokenRecord): {
+function computeCvdWorstPairs(
+  tokens: CssTokenRecord,
+  auditRoles: readonly AuditAccent[],
+): {
   byType: Record<CvdType, PairwiseDeltaEntry>;
   worstOverall: PairwiseDeltaEntry & { type: CvdType };
 } {
   const entries = CVD_TYPES.map(
-    (type) => [type, worstCvdPairForType(tokens, type)] as const,
+    (type) => [type, worstCvdPairForType(tokens, type, auditRoles)] as const,
   );
   const byType = Object.fromEntries(entries) as Record<
     CvdType,
@@ -989,7 +1118,10 @@ function computeCvdWorstPairs(tokens: CssTokenRecord): {
   return { byType, worstOverall };
 }
 
-function computeSystemSpread(tokens: CssTokenRecord): {
+function computeSystemSpread(
+  tokens: CssTokenRecord,
+  systemKeys: readonly string[],
+): {
   lMin: number;
   lMax: number;
   lSpread: number;
@@ -999,7 +1131,19 @@ function computeSystemSpread(tokens: CssTokenRecord): {
   meanL: number;
   meanC: number;
 } {
-  const stats = SYSTEM_ACCENTS.map((name) =>
+  if (systemKeys.length === 0) {
+    return {
+      lMin: 0,
+      lMax: 0,
+      lSpread: 0,
+      cMin: 0,
+      cMax: 0,
+      cSpread: 0,
+      meanL: 0,
+      meanC: 0,
+    };
+  }
+  const stats = systemKeys.map((name) =>
     rgbToOklch(parseHex(tokens[`--clr-${name}`])),
   );
   const ls = stats.map((s) => s.L);
@@ -1053,8 +1197,9 @@ function auditAccentChecks(
   isDark: boolean,
   tierMixes: readonly TierMixSpec[],
   minContrast: number,
+  auditRoles: readonly AuditAccent[],
 ): { checks: AccentAuditEntry[]; minWcag: number; minApca: number } {
-  const checks = AUDIT_ACCENTS.map((accent) =>
+  const checks = auditRoles.map((accent) =>
     auditSingleAccent(accent, tokens, isDark, tierMixes, minContrast),
   );
   return {
@@ -1073,7 +1218,9 @@ export function auditThemePalette(
   isDark: boolean,
   tierMixes: readonly TierMixSpec[] = DEFAULT_TIER_MIXES,
   minContrast = 4.5,
+  accentConfig?: AccentSynthesisConfig,
 ): ThemeAuditReport {
+  const plan = resolveAccentPlan(accentConfig);
   const bgRgb = parseHex(tokens["--clr-bg"]);
   const surfaceRgb = parseHex(tokens["--clr-surface"]);
   const textRgb = parseHex(tokens["--clr-text"]);
@@ -1085,6 +1232,7 @@ export function auditThemePalette(
     isDark,
     tierMixes,
     minContrast,
+    plan.auditRoles,
   );
   const textMinWcag = minSurfaceWcag(textRgb, bgRgb, surfaceRgb);
   const textMinApca = minSurfaceApca(textRgb, bgRgb, surfaceRgb);
@@ -1120,25 +1268,27 @@ export function auditThemePalette(
       borderSurfaceWcag,
     },
     accents: checks,
-    pairwiseDe: computePairwiseDe(tokens),
-    cvd: computeCvdWorstPairs(tokens),
-    systemSpread: computeSystemSpread(tokens),
+    pairwiseDe: computePairwiseDe(tokens, plan.auditRoles),
+    cvd: computeCvdWorstPairs(tokens, plan.auditRoles),
+    systemSpread: computeSystemSpread(tokens, plan.systemKeys),
   };
 }
 
 function assembleThemeTokens(
   neutrals: NeutralTokens,
   chosen: Record<AuditAccent, AccentCandidate>,
+  plan: ResolvedAccentPlan,
 ): ThemeTokens {
+  const systemEntries = Object.fromEntries(
+    plan.systemKeys.map((key) => [`--clr-${key}`, chosen[key].hex]),
+  );
+  const ctaCandidate = chosen[plan.ctaSourceRole] ?? chosen.brand;
   return {
     ...neutrals,
     "--clr-brand": chosen.brand.hex,
-    "--clr-power": chosen.power.hex,
-    "--clr-might": chosen.might.hex,
-    "--clr-guile": chosen.guile.hex,
-    "--clr-champ": chosen.champ.hex,
+    ...systemEntries,
     "--clr-active": chosen.brand.hex,
-    "--clr-cta": chosen.champ.hex,
+    "--clr-cta": ctaCandidate.hex,
     "--clr-tag-rules": chosen["tag-rules"].hex,
   };
 }
@@ -1152,19 +1302,26 @@ export function harmonizeAccents(
   neutrals: NeutralTokens,
   spec: ThemeSpec,
   tierMixes: readonly TierMixSpec[] = DEFAULT_TIER_MIXES,
+  accentConfig?: AccentSynthesisConfig,
 ): ThemeTokens {
   const isDark = spec.polarity === "dark";
+  const plan = resolveAccentPlan(accentConfig, spec.brandHue);
   const surfaceLab = rgbToLab(parseHex(neutrals["--clr-surface"]));
-  const pools = buildRolePools({ ...neutrals }, isDark, tierMixes, spec);
-  return assembleThemeTokens(neutrals, optimizeAccentSet(pools, surfaceLab));
+  const pools = buildRolePools({ ...neutrals }, isDark, tierMixes, spec, plan);
+  return assembleThemeTokens(
+    neutrals,
+    optimizeAccentSet(pools, surfaceLab, plan),
+    plan,
+  );
 }
 
 /**
- * Mathematically synthesize a complete 12-token (13-property) theme palette.
+ * Mathematically synthesize a complete theme palette for any N configured system accents.
  */
 export function synthesizeTheme(
   spec: ThemeSpec,
   tierMixes: readonly TierMixSpec[] = DEFAULT_TIER_MIXES,
+  accentConfig?: AccentSynthesisConfig,
 ): SynthesizedTheme {
   const resolved = {
     id: "custom-theme",
@@ -1177,6 +1334,7 @@ export function synthesizeTheme(
     synthesizeNeutrals(resolved),
     resolved,
     tierMixes,
+    accentConfig,
   );
 
   return {
@@ -1192,20 +1350,25 @@ export function synthesizeTheme(
       isDark,
       tierMixes,
       resolved.minContrast,
+      accentConfig,
     ),
   };
 }
 
 /**
- * Emit a ready-to-paste CSS block matching src/styles/global.css conventions.
+ * Emit a ready-to-paste CSS block matching site theme conventions.
  */
 export function formatThemeCss(
   theme: Pick<SynthesizedTheme, "id" | "polarity" | "tokens">,
+  accentConfig?: AccentSynthesisConfig,
 ): string {
+  const plan = resolveAccentPlan(accentConfig);
   const lines = [
     `:root[data-theme="${theme.id}"] {`,
     `  color-scheme: ${theme.polarity};`,
-    ...CSS_TOKEN_ORDER.map((key) => `  ${key}: ${theme.tokens[key]};`),
+    ...plan.cssTokenOrder
+      .filter((key) => theme.tokens[key as keyof ThemeTokens] !== undefined)
+      .map((key) => `  ${key}: ${theme.tokens[key as keyof ThemeTokens]};`),
     "}",
   ];
   return lines.join("\n");
@@ -1220,7 +1383,7 @@ function escapeHtml(text: string): string {
 }
 
 function renderSystemRowHtml(
-  systemName: (typeof SYSTEM_ACCENTS)[number],
+  systemName: string,
   theme: SynthesizedTheme,
 ): string {
   const hex = theme.tokens[`--clr-${systemName}`];
@@ -1236,13 +1399,19 @@ function renderSystemRowHtml(
     </div>`;
 }
 
-function renderThemeCardHtml(theme: SynthesizedTheme): string {
+function renderThemeCardHtml(
+  theme: SynthesizedTheme,
+  plan: ResolvedAccentPlan,
+): string {
   const t = theme.tokens;
   const a = theme.audit;
-  const vars = CSS_TOKEN_ORDER.map((k) => `${k}:${t[k]}`).join(";");
-  const rows = SYSTEM_ACCENTS.map((s) => renderSystemRowHtml(s, theme)).join(
-    "",
-  );
+  const vars = plan.cssTokenOrder
+    .filter((k) => t[k as keyof ThemeTokens] !== undefined)
+    .map((k) => `${k}:${t[k as keyof ThemeTokens]}`)
+    .join(";");
+  const rows = plan.systemKeys
+    .map((s) => renderSystemRowHtml(s, theme))
+    .join("");
   const weakPair = a.pairwiseDe.weakestPair;
   const worstCvd = a.cvd.worstOverall;
 
@@ -1255,7 +1424,7 @@ function renderThemeCardHtml(theme: SynthesizedTheme): string {
       </div>
       <div class="btn-group">
         <span class="btn-solid" style="background:var(--clr-brand)">Brand CTA</span>
-        <span class="btn-solid" style="background:var(--clr-champ)">Shop CTA</span>
+        <span class="btn-solid" style="background:var(--clr-cta)">Shop CTA</span>
       </div>
     </header>
     <div class="surface-box">
@@ -1276,14 +1445,19 @@ function renderThemeCardHtml(theme: SynthesizedTheme): string {
 /**
  * Generate a self-contained HTML comparison sheet with zero external assets.
  */
-export function renderThemePreviewHtml(themes: SynthesizedTheme[]): string {
-  const cards = themes.map(renderThemeCardHtml).join("\n");
+export function renderThemePreviewHtml(
+  themes: SynthesizedTheme[],
+  accentConfig?: AccentSynthesisConfig,
+  title = "Synthesized Theme Palette Comparison",
+): string {
+  const plan = resolveAccentPlan(accentConfig);
+  const cards = themes.map((t) => renderThemeCardHtml(t, plan)).join("\n");
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spheres Wiki — Synthesized Theme Comparison</title>
+<title>${escapeHtml(title)}</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #101319; color: #e8edf5; font-family: Georgia, "Times New Roman", serif; padding: 24px; line-height: 1.45; }
@@ -1315,7 +1489,7 @@ export function renderThemePreviewHtml(themes: SynthesizedTheme[]): string {
 </style>
 </head>
 <body>
-  <h1>Spheres Wiki — Synthesized Theme Palette Comparison</h1>
+  <h1>${escapeHtml(title)}</h1>
   <p class="lead">Self-contained local comparison sheet generated by <code>scripts/palette-tool.mjs</code> (zero external assets).</p>
   <main class="grid">${cards}
   </main>

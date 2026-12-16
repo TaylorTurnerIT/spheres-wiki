@@ -8,9 +8,9 @@ interface BuildRssOptions {
   description?: string;
 }
 
-const DEFAULT_FEED_TITLE = "Spheres Wiki — Recent Changes";
+const DEFAULT_FEED_TITLE = "Recent Changes";
 const DEFAULT_FEED_DESCRIPTION =
-  "Dated history of Spheres Wiki content additions, rules restorations, and site improvements.";
+  "Dated history of content additions, rules restorations, and site improvements.";
 
 function escapeXml(value: string): string {
   return value

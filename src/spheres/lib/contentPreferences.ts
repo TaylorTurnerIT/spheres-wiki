@@ -1,4 +1,5 @@
 import { SYSTEMS } from "@/config/site";
+import { wikiThemeConfig } from "@/config/wiki.theme.config";
 import type { PagefindFilterValue } from "@/core/lib/pagefindClient";
 import {
   type CardView,
@@ -8,6 +9,7 @@ import {
   DEFAULT_CONTENT_SCALE,
   normalizeCardView,
   normalizeContentScale,
+  syncSharedUiCookie,
 } from "@/core/lib/preferencesUi";
 import { publisherSlug } from "@/spheres/lib/bookCuration";
 import type { BookMeta, PowerEdition } from "@/spheres/types";
@@ -443,6 +445,13 @@ export function savePreferences(
       store.setItem(PREF_KEYS.showUnverifiedImports, "true");
     } else {
       store.removeItem(PREF_KEYS.showUnverifiedImports);
+    }
+
+    if (storage === undefined) {
+      syncSharedUiCookie(
+        { scale, cardView: sphereCardView },
+        wikiThemeConfig.sharedCookieDomain,
+      );
     }
   } catch {
     // Ignore storage access failures in restricted environments.

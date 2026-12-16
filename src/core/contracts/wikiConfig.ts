@@ -41,6 +41,13 @@ export interface WikiSystemConfig {
   readonly routableClasses?: boolean;
 }
 
+/** @public Per-accent OKLCH hue window for algorithmic theme synthesis. */
+export interface WikiAccentHueWindow {
+  readonly light: readonly [number, number];
+  readonly dark: readonly [number, number];
+  readonly target: number;
+}
+
 /** @public Per-system accent token definition for theme synthesis and swatches. */
 export interface WikiSystemAccent {
   readonly id: string;
@@ -48,6 +55,7 @@ export interface WikiSystemAccent {
   readonly label: string;
   readonly cssVar: string;
   readonly linkedToken?: string;
+  readonly hueWindow?: WikiAccentHueWindow;
 }
 
 /** @public Cross-subdomain partner wiki descriptor. */
@@ -67,6 +75,7 @@ export interface WikiThemeDefinition {
   readonly label: string;
   readonly description: string;
   readonly polarity: WikiThemePolarity;
+  readonly contrast?: "aa" | "aaa";
   readonly isDefault?: boolean;
   readonly heroVariant: string;
   readonly tokens: Readonly<Record<string, string>>;
@@ -78,6 +87,12 @@ export interface WikiThemeConfig {
   readonly defaultLightTheme: string;
   readonly defaultDarkTheme: string;
   readonly builderHref: string;
+  /** Optional root domain (e.g. "spheres.wiki") for cross-subdomain UI cookie mirroring. */
+  readonly sharedCookieDomain?: string;
+  /** Optional storage key prefix for site-scoped client preferences. */
+  readonly storagePrefix?: string;
+  /** CSS variable backing primary CTA buttons (defaults to "--clr-cta"). */
+  readonly ctaToken?: string;
   readonly tokenKeys: readonly string[];
   readonly systemAccents: readonly WikiSystemAccent[];
   readonly themes: readonly WikiThemeDefinition[];
@@ -101,6 +116,14 @@ export interface WikiSiteConfig {
   };
   readonly networkSites?: readonly WikiNetworkSite[];
   readonly networkLabel?: string;
+  /** Required footer disclaimer (e.g. non-affiliation notice). */
+  readonly footerDisclaimer: string;
+  /** Canonical publisher ordering for OGL Section 15 grouping. */
+  readonly publisherOrder?: readonly string[];
+  /** Book slug -> alternate Section 15 title strings recognized in legal.md. */
+  readonly legalTitleAliases?: Readonly<Record<string, readonly string[]>>;
+  /** Base-game publishers excluded from third-party storefront/preference lists. */
+  readonly excludedCorePublishers?: readonly string[];
   readonly affiliateId?: string;
   readonly ogImageAlt?: string;
 }

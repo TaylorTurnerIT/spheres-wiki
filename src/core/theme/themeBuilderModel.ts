@@ -143,8 +143,17 @@ export function setDraftToken(
   return { ...draft, tokens };
 }
 
+const SITE_ACCENT_CONFIG = {
+  systemAccents: wikiThemeConfig.systemAccents,
+  ctaToken: wikiThemeConfig.ctaToken,
+};
+
 export function synthesizeDraft(draft: BuilderDraft): BuilderDraft {
-  const { tokens } = synthesizeTheme(draft.spec, DEFAULT_TIER_MIXES);
+  const { tokens } = synthesizeTheme(
+    draft.spec,
+    DEFAULT_TIER_MIXES,
+    SITE_ACCENT_CONFIG,
+  );
   return { ...draft, tokens: { ...tokens } };
 }
 
@@ -154,6 +163,7 @@ export function harmonizeDraft(draft: BuilderDraft): BuilderDraft {
     draft.tokens as unknown as Parameters<typeof harmonizeAccents>[0],
     draft.spec,
     DEFAULT_TIER_MIXES,
+    SITE_ACCENT_CONFIG,
   );
   return {
     ...draft,
@@ -195,13 +205,16 @@ export function themeSlug(name: string): string {
 }
 
 export function draftCss(draft: BuilderDraft): string {
-  return formatThemeCss({
-    id: themeSlug(draft.name),
-    polarity: draft.spec.polarity,
-    tokens: draft.tokens as unknown as Parameters<
-      typeof formatThemeCss
-    >[0]["tokens"],
-  });
+  return formatThemeCss(
+    {
+      id: themeSlug(draft.name),
+      polarity: draft.spec.polarity,
+      tokens: draft.tokens as unknown as Parameters<
+        typeof formatThemeCss
+      >[0]["tokens"],
+    },
+    SITE_ACCENT_CONFIG,
+  );
 }
 
 export function auditDraft(draft: BuilderDraft): ThemeAuditReport {
@@ -210,6 +223,7 @@ export function auditDraft(draft: BuilderDraft): ThemeAuditReport {
     draft.spec.polarity === "dark",
     DEFAULT_TIER_MIXES,
     draft.spec.minContrast,
+    SITE_ACCENT_CONFIG,
   );
 }
 

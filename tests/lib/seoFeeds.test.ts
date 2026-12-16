@@ -124,6 +124,7 @@ describe("buildRssXml", () => {
       entries: CHANGELOG_ENTRIES,
       site: SITE,
       baseUrl: "/",
+      title: "Spheres Wiki — Recent Changes",
     });
 
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');

@@ -233,6 +233,22 @@ if (fakeTagBadges.length > 0) {
   );
 }
 
+const coreAndPf1eFiles = srcFiles.filter((f) =>
+  /^src\/(?:core|pf1e)\//.test(
+    path.relative(rootDir, f).replaceAll(path.sep, "/"),
+  ),
+);
+const siteBrandLeaks = findMatches(
+  coreAndPf1eFiles,
+  /Drop Dead Studios|Diamond Recreational|Shop the Spheres|Spheres Wiki — Recent Changes/,
+);
+if (siteBrandLeaks.length > 0) {
+  failures.push(
+    "Partner-wiki isolation: Spheres-specific brand/publisher strings are forbidden inside src/core/ and src/pf1e/ — inject via WikiSiteConfig / WikiThemeConfig:",
+    ...siteBrandLeaks,
+  );
+}
+
 const layerBoundaryViolations = checkLayerBoundaries(srcFiles, rootDir);
 if (layerBoundaryViolations.length > 0) {
   failures.push(

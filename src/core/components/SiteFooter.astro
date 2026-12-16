@@ -19,7 +19,8 @@ import { url } from '@/core/lib/url';
   </nav>
   <p class="site-footer-copy">
     {wikiSiteConfig.title} is a fan site. Content under <a href={url('/legal/')}>OGL</a>.
-    Not affiliated with Drop Dead Studios.
+    {wikiSiteConfig.footerDisclaimer && <> {wikiSiteConfig.footerDisclaimer}</>}
+    {wikiSiteConfig.networkLabel && <> {wikiSiteConfig.networkLabel}</>}
   </p>
 </footer>
 

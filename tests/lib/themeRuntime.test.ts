@@ -235,6 +235,7 @@ describe("themeRuntime", () => {
         const fn = new Function(
           "darkThemeIds",
           "lightThemeIds",
+          "highContrastThemeIds",
           "legacyThemeAliases",
           "themeStorageKey",
           "customThemeStorageKey",
@@ -249,6 +250,7 @@ describe("themeRuntime", () => {
         fn(
           DARK_THEMES.map((t) => t.id),
           LIGHT_THEMES.map((t) => t.id),
+          ["light-high-contrast", "dark-high-contrast"],
           LEGACY_THEME_ALIASES,
           THEME_STORAGE_KEY,
           CUSTOM_THEME_STORAGE_KEY,
@@ -261,10 +263,18 @@ describe("themeRuntime", () => {
       runApplyStoredTheme("dark-night-d");
       expect(document.documentElement.dataset.theme).toBe("dark-night");
       expect(document.documentElement.dataset.polarity).toBe("dark");
+      expect(document.documentElement.dataset.contrast).toBeUndefined();
+
+      runApplyStoredTheme("light-high-contrast");
+      expect(document.documentElement.dataset.theme).toBe(
+        "light-high-contrast",
+      );
+      expect(document.documentElement.dataset.contrast).toBe("high");
 
       runApplyStoredTheme("dark-night-glacier");
       expect(document.documentElement.dataset.theme).toBe("dark-night");
       expect(document.documentElement.dataset.polarity).toBe("dark");
+      expect(document.documentElement.dataset.contrast).toBeUndefined();
 
       runApplyStoredTheme("constructor");
       expect(document.documentElement.dataset.theme).toBe(DEFAULT_LIGHT_THEME);

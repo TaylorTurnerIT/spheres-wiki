@@ -24,6 +24,25 @@ export const wikiSiteConfig = defineWikiSiteConfig({
       accentColor: SYSTEMS.power.color,
     },
   ],
+  footerDisclaimer: "Not affiliated with Drop Dead Studios.",
+  publisherOrder: [
+    "Drop Dead Studios",
+    "Diamond Recreational Studios",
+    "Studio M—",
+    "Lost Spheres Publishing",
+  ],
+  legalTitleAliases: {
+    "crimson-dancers-handbook": ["The Crimson Dancer"],
+    "inventors-handbook": ["The Inventor's Handbook"],
+    "pathfinder-core-rulebook": ["Pathfinder RPG Core Rulebook"],
+    "spheres-apocrypha-alchemy-poisons-2": [
+      "Spheres Apocrypha: Alchemical Poisons 2",
+    ],
+    "spheres-apocrypha-radiant-and-righteous": [
+      "Spheres Apocrypha: Radiant and Righteous",
+    ],
+  },
+  excludedCorePublishers: ["Paizo"],
   affiliateId: "549120",
   ogImageAlt:
     "Spheres Wiki — Reference for Spheres of Power, Might, Guile, and Champions",
