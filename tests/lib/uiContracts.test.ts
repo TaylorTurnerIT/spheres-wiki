@@ -1038,6 +1038,6 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(css).toContain(
       ".sphere-catalog-group:not([hidden]) ~ .sphere-catalog-group,",
     );
-    expect(css).toContain(".sphere-related-group");
+    expect(css).toContain(".sphere-page .sphere-related-group");
   });
 });

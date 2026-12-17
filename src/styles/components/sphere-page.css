@@ -382,7 +382,7 @@
      (Talents -> Feats -> Related). Only appears after a visible preceding
      group so single-category filter views never show a stray rule on top. */
   .sphere-catalog-group:not([hidden]) ~ .sphere-catalog-group,
-  .sphere-related-group {
+  .sphere-page .sphere-related-group {
     position: relative;
     margin-top: var(--sp-7);
     padding-top: var(--sp-7);
