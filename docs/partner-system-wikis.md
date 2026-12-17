@@ -4,7 +4,7 @@
 
 ## Goal
 
-Run focused mini-wikis for partner publishers and sibling Pathfinder 1e subsystems on `*.spheres.wiki` subdomains (for example, `kineticist.spheres.wiki` and `arcforge.spheres.wiki`). Each partner wiki gets its own themed home page, scoped Pagefind search, and contributor permissions, while importing one shared package so shared layouts, components, styles, and validators stay consistent across every site.
+Run focused sister and partner wikis for sibling rulesets (starting with **Spheres 5e** at `5e.spheres.wiki`) and Pathfinder 1e subsystems/publishers on `*.spheres.wiki` subdomains (for example, `kineticist.spheres.wiki`, `arcforge.spheres.wiki`, `mythic.spheres.wiki`, and `strange-magic.spheres.wiki`). Each wiki gets its own themed home page, scoped Pagefind search, and contributor permissions, while importing shared packages so layouts, components, styles, and validators stay consistent across every site.
 
 ---
 
@@ -26,23 +26,32 @@ Run focused mini-wikis for partner publishers and sibling Pathfinder 1e subsyste
 
 ---
 
-## Modular Package Architecture (`@spheres-wiki/core`)
+## Modular Package Architecture (4-Package 2×2 Layout)
 
-No shared UI or build logic should be copy-pasted across partner repositories.
+Supporting both PF1e Spheres (`spheres.wiki`), D&D 5e Spheres (`5e.spheres.wiki`), and non-Spheres PF1e partner wikis (`kineticist.spheres.wiki`, `arcforge.spheres.wiki`, etc.) separates cleanly across two orthogonal axes — **base ruleset** (`pf1e` vs `dnd5e`) and **subsystem** (`spheres` vs site-local):
 
-| Layer | Lives in `@spheres-wiki/core` | Lives in each partner wiki repo |
+| Site | Ruleset Package | Subsystem Package |
 | --- | --- | --- |
-| **Layouts & chrome** | `Base.astro`, `WikiPage.astro`, `ArticlePage.astro`, `SiteFooter.astro` (parameterized disclaimers), `Breadcrumb.astro`, `PagefindMetadata.astro`; extract `SiteHeader.astro` and `Sidebar.astro` from `src/spheres/components/` in Option B | `site.config.ts` (title, origin, network badge, nav links, per-site legal/footer metadata) |
-| **UI primitives** | `EntryCard.astro`, `EntryDetailPage.astro`, `BrowseTable.astro`, `BrowseControls.astro`, `TabbedContent.astro`, `SectionHeading.astro`, `CollapsibleSectionHeading.astro`, `TagBadge.astro`, `SourceBookCallout.astro`, `ErrataNotice.astro`, `StoreBar.astro`, `ClassProgressionTable.astro`, `ArchetypeSwapper.astro`, `ThemeSwitcher.astro`, `ThemePresetPicker.astro`, `ThemeBuilder.astro`; extract `HomeHeroArt.astro`, `HomeIndexBox.astro`, and `RefCard.astro` from `src/spheres/components/` in Option B | Partner-specific pages and interactive tools (for example, Casting Traditions builder on `spheres.wiki`, Kineticist builder on `kineticist.spheres.wiki`) |
-| **Styling & fonts** | `global.css` (`--clr-ns` theming tokens), `fonts.css`, `home-directory.css` | Per-site palette overrides, custom accents, and hero art |
-| **Content engine** | `entryNormalization.ts`, `entryIdentity.ts`, `renderBody.ts`, `remarkEntryLinks.ts`, `tocEngine.ts`, `collapseClient.ts`, `sidebarSemantics.ts`, `browseRow.ts`, `levelLabel.ts`, `ogl.ts`, `contentPreferences.ts` | `src/content/` book folders (`_book.yaml` + markdown entries), `src/assets/` covers and icons, optional subsystem-specific Zod schema extensions |
-| **Quality gates** | Shared validators and checks (`validate.mjs`, `check-idioms.mjs`, `check-links.mjs`, `check-toc.mjs`, `check-performance.mjs`) plus a reusable GitHub Actions workflow | Repo-local workflow calling the shared CI workflow |
+| **`spheres.wiki`** | `@spheres-wiki/pf1e` | `@spheres-wiki/spheres` |
+| **`5e.spheres.wiki`** | `@spheres-wiki/dnd5e` | `@spheres-wiki/spheres` |
+| **`kineticist.spheres.wiki`** | `@spheres-wiki/pf1e` | Kineticist (site-local) |
+| **`arcforge.spheres.wiki`** | `@spheres-wiki/pf1e` | Arcforge (site-local + cross-links to `spheres.wiki`) |
+
+No shared UI or build logic should be copy-pasted across repositories.
+
+| Package | Owns | Does NOT Own |
+| --- | --- | --- |
+| **`@spheres-wiki/core`** | Layouts (`Base`, `WikiPage`, `ArticlePage`, `SiteFooter`, `SiteHeader`, `Sidebar`, `Breadcrumb`), generic UI primitives (`EntryCard`, `EntryDetailPage`, `BrowseTable`, `BrowseControls`, `TabbedContent`, `SectionHeading`, `TagBadge`, `SourceBookCallout`, `ErrataNotice`, `StoreBar`, `RecentJumpStrip`, `ClassProgressionTable`), 21-theme OKLCH engine + `ThemeBuilder` + `sw_ui` cookie, content engine (`entryNormalization`, `entryIdentity`, `renderBody`, `remarkEntryLinks`, `searchManifest` compact v2, `ogl.ts` supporting `license: "ogl-1.0a" \| "cc-by-4.0"`), and shared CI validators (`spheres-verify.mjs`, `fuzz-ux.mjs`, `check-idioms.mjs`, `verify-wiki.yml`) | PF1e math, 5e math, Spheres terminology, or Drop Dead Studios branding |
+| **`@spheres-wiki/spheres`** | Shared Spheres UI & assets reused by both PF1e `spheres.wiki` and `5e.spheres.wiki`: `SphereIcon.astro` + `src/assets/spheres-icons/` medallions, sphere talent/variant/drawback grouping (`categorize.ts`), `SphereRightRail.astro`, `SphereRelatedSections.astro`, system accent presets (`power`, `might`, `guile`, `champions`), and the parameterized Tradition Builder shell (PF1e Casting Traditions + 5e Casting & Martial Traditions with URL state + Markdown/JSON export) | PF1e-only BAB/archetype math or 5e-only proficiency/subclass math |
+| **`@spheres-wiki/pf1e`** | PF1e BAB/Fort/Ref/Will progression (`classProgression.ts`), `ArchetypeSwapper` + Bron-Kerbosch conflict algebra (`archetypeSwap.ts`, `archetypeSwapInvariants.ts`), Favored Class Bonuses, PF1e feat categories, PF1e magic item slots/CL/gp | Spheres talents, 5e rules, or site-specific routes |
+| **`@spheres-wiki/dnd5e`** | 5e Proficiency Bonus (`+2`–`+6`), 5e class table formatting, additive **Subclass Picker** (pick 1 at level 1/2/3), Backgrounds, 5e Feats, 5e Magic Items (rarity + attunement), and 5e action/concentration/rest tag helpers | PF1e BAB/saves/archetype swaps |
+| **Each site repo (`sites/spheres`, `5e-spheres-wiki`, `kineticist-wiki`, …)** | `site.config.ts`, `theme.config.ts`, `src/content/` book folders (`_book.yaml` + `.md`), site-specific cover art & hero art, custom site tools (e.g., Kineticist builder), and a thin CI caller for `verify-wiki.yml` | Duplicated core/ruleset/spheres components |
 
 ### Keeping sites in sync
 
-- Publish `@spheres-wiki/core` as a versioned package (npm or GitHub Packages) consumed by `spheres.wiki` and every partner repository.
-- Use Renovate or Dependabot across partner repositories so core bug fixes, accessibility improvements, and styling updates roll out via automated dependency PRs without manual edits in each repo.
-- Parameterize `SITE_ORIGIN`, `SITE_TITLE`, `SYSTEMS` (generalized to a site's subsystem registry), and navigation so core components never hardcode `spheres.wiki` or Drop Dead Studios strings.
+- Publish `@spheres-wiki/core`, `@spheres-wiki/spheres`, `@spheres-wiki/pf1e`, and `@spheres-wiki/dnd5e` as versioned packages (npm or GitHub Packages) consumed by `spheres.wiki`, `5e.spheres.wiki`, and every partner repository.
+- Use Renovate or Dependabot across repositories so bug fixes, accessibility improvements, and styling updates roll out via automated dependency PRs gated by `verify-wiki.yml`.
+- Parameterize `SITE_ORIGIN`, `SITE_TITLE`, `SYSTEMS` (generalized to a site's subsystem registry), and navigation so shared packages never hardcode `spheres.wiki` or Drop Dead Studios strings.
 
 ---
 
@@ -82,22 +91,48 @@ See [wiki-federation-plan.md](./wiki-federation-plan.md#4-zero-cost-cloudflare-h
 
 ---
 
-## Candidate Content Currently in `src/content/`
+## Proposed Partner & Sister Wikis (Complete Catalog from Original Wiki Content)
 
-The repository already holds standalone archive directories outside `SYSTEMS` (currently filtered out of `src/pages/[system]/articles/[article].astro`), plus Spheres-linked third-party settings:
+Beyond the core PF1e Spheres wiki (`spheres.wiki`), the existing original Wikidot content and Drop Dead Studios' sibling 5e Wikidot map directly onto **12 proposed partner and sister wikis**:
 
-| Content group | Current directory | Current entries | Notes |
-| --- | --- | ---: | --- |
-| **Other Options (Kineticist + misc)** | `other-options-archive/other-options/` | 81 | Contains core Kineticist elements, blasts, defenses, infusions, utility wild talents across 12 elements, Legendary Kineticist, and 18+ kineticist archetypes/articles |
-| **Mythic Rules** | `mythic-rules-archive/mythic/` | 394 | Standalone mythic rules archive |
-| **Strange Magic** | `strange-magic-archive/strange-magic/` | 132 | Interjection Games subsystems |
-| **Cthulhu Mythos** | `sandy-petersens-cthulhu-mythos/cthulhu-mythos/` | 124 | Petersen Games supplement |
-| **Creature Templates** | `creature-templates-compendium/creature-templates/` | 103 | Standalone template reference |
-| **Pact Magic** | `grimoire-of-lost-souls/pact-magic/` | 99 | Radiance House pact magic |
-| **Gonzo** | `gonzo-archive/gonzo/` | 71 | Little Red Goblin Games archive |
-| **Akashic Mysteries** | `akashic-mysteries-archive/akashic/` | 45 | Akashic subsystem archive |
-| **Heroes of the Jade Oath** | `heroes-of-the-jade-oath/jade-oath/` | 40 | Rite Publishing archive |
-| **Arcforge (hybrid)** | `arcforge-*` (5 books) | 695 (Spheres) | Spheres talents stay on `spheres.wiki`; PF1e / non-Spheres Arcforge rules can live on `arcforge.spheres.wiki` |
+### Tier A — Flagship Sister Edition & Pilot Partner Wikis
+
+| Proposed Subdomain | Wiki Name | Base Ruleset & Packages | Source / Existing Archive | Scope & Notes |
+| --- | --- | --- | --- | --- |
+| **`5e.spheres.wiki`** | **Spheres 5e Wiki** | D&D 5e (`core` + `spheres` + `dnd5e`) | `spheres5e.wikidot.com` (same Wikidot markup as PF1e) | Drop Dead Studios *Spheres of Power 5e*, *Spheres of Might 5e*, *Spheres of Guile 5e* / expansions. Reuses Sphere icons, talent grouping, and Tradition Builder (for both Casting & Martial Traditions); adds 5e Subclass Picker, Proficiency Bonus tables, Backgrounds, Variants, and `ogl-1.0a` / `cc-by-4.0` license checks. At ~3,000–5,000 pages, fits easily inside Cloudflare Workers Static Assets Free (`< 20,000` files, `$0/mo`). |
+| **`kineticist.spheres.wiki`** | **Kineticist Wiki** *(Pilot #1)* | PF1e (`core` + `pf1e`) | `other-options-archive/other-options/` (58+ Kineticist articles already archived) | *Kineticists of Porphyra I–IV* and *Legendary Kineticists I–II*: 12 elements, simple/composite blasts, elemental defenses, infusions, utility wild talents, 30+ archetypes, feats, spells, magic items, plus a streamlined Kineticist Builder. |
+| **`arcforge.spheres.wiki`** | **Arcforge Wiki** | PF1e (`core` + `pf1e`) | Legendary Games *Arcforge* line (695 Spheres entries stay canonical on `spheres.wiki`) | Non-Spheres PF1e Arcforge tech, psionics, classes, and campaign setting rules, cross-linking to `spheres.wiki` via `@spheres:...` for *Arcforge: Players Compendium*, *Gleam of Eternity*, *Spheres Left Behind*, *Spheres of Influence*, and *Universe Cyclopedia*. |
+
+### Tier B — Dedicated PF1e Subsystem Partner Wikis (Already Archived in `src/content/`)
+
+| Proposed Subdomain | Wiki Name | Current Archive Directory | Entries | Publisher / Source | Notes & Cross-Links |
+| --- | --- | --- | ---: | --- | --- |
+| **`mythic.spheres.wiki`** | **Mythic Rules Wiki** | `mythic-rules-archive/mythic/` | 394 | Paizo / 3PP Wikidot Archive | Mythic paths, path abilities, mythic spells, feats, and mythic monsters/templates; cross-links to *Mythic Spheres of Power/Might/Guile/Champions* on `spheres.wiki`. |
+| **`strange-magic.spheres.wiki`** | **Strange Magic Wiki** | `strange-magic-archive/strange-magic/` | 132 | Interjection Games | Ethermagic (Ethermancer/Ethermagus), Truenaming, Composition/Cantor, Cartomancy, Herbalism, Breakdancer, Runesmithing, and manifestations. |
+| **`cthulhu.spheres.wiki`** | **Cthulhu Mythos PF1e Wiki** | `sandy-petersens-cthulhu-mythos/cthulhu-mythos/` | 124 | Petersen Games | *Sandy Petersen's Cthulhu Mythos for Pathfinder*: races, cults, Great Old Ones/Outer Gods, dread/insanity, Mythos spells, rituals, and alchemical/magic items. |
+| **`templates.spheres.wiki`** | **Creature Templates Compendium** | `creature-templates-compendium/creature-templates/` | 103 | Wikidot Archive | Standalone PF1e creature templates reference with CR adjustments, type changes, and traits. |
+| **`pact-magic.spheres.wiki`** | **Pact Magic Wiki** | `grimoire-of-lost-souls/pact-magic/` | 99 | Radiance House | *Grimoire of Lost Souls*: Pactmaker classes, constellations, spirits, seals, rituals, feats, and occult pact rules. |
+| **`gonzo.spheres.wiki`** | **Gonzo Wiki** | `gonzo-archive/gonzo/` | 71 | Little Red Goblin Games | Gonzo classes, archetypes, races, feats, and genre-mashup PF1e options. |
+| **`akashic.spheres.wiki`** | **Akashic Mysteries Wiki** | `akashic-mysteries-archive/akashic/` | 45 | Dreamscarred Press / Studio M— | Veilweaving rules, Vizier/Guru/Daevic/Rajah/Zodiac/Nexus/Eclipse classes, veils, and investitures; cross-links to *Akashic Spheres: Unwoven Magic* (77 entries on `spheres.wiki`). |
+| **`jade-oath.spheres.wiki`** | **Heroes of the Jade Oath Wiki** | `heroes-of-the-jade-oath/jade-oath/` | 40 | Rite Publishing | Jade Oath setting classes, archetypes, races, feats, spells, and martial/ki traditions. |
+
+### Tier C — Remaining Small Original-Wiki Archives
+
+| Proposed Home | Current Archive / Books | Entries | Publisher / Source | Notes |
+| --- | --- | ---: | --- | --- |
+| **`extras.spheres.wiki`** *(or bundled misc PF1e hub)* | Remaining non-Kineticist files in `other-options-archive/other-options/` | ~23 | Various 3PP | Skill Challenges (Chase Challenges, Contests, Influence Challenges, Verbal Duels), *Justicar* Prestige Class, *Dark Schools*, *Sutra Magic*, *Cantor Hymns*, *Critical Hit/Fumble Deck Tables*, and *Random Motivation Generator*. |
+| **`seraphs.spheres.wiki`** *(optional publisher partner)* | `city-of-seven-seraphs/` (35 Spheres entries remain on `spheres.wiki`) | 35 (Spheres) | Lost Spheres Publishing | Optional companion setting wiki if Lost Spheres Publishing wants non-Spheres *City of Seven Seraphs* material hosted alongside cross-links to `spheres.wiki`. |
+
+---
+
+## Sister Site Plan: `5e.spheres.wiki` (Spheres 5e Port, `#340`)
+
+- **Why it is high-leverage:** `spheres5e.wikidot.com` runs on the exact same Wikidot markup as `spheresofpower.wikidot.com` and shares the same Spheres mental model (Power, Might, Guile, Champions, Talents, Drawbacks, Boons, Traditions, Sphere icons). Splitting `@spheres-wiki/spheres` out of `sites/spheres` in Option B (`#324`) lets both wikis share ~80% of their UI, theming, icons, and Tradition Builder code.
+- **5e-specific differences isolated in `@spheres-wiki/dnd5e`:**
+  1. **Classes & Subclasses:** 5e classes use Proficiency Bonus (`+2`–`+6`) and additive Subclasses (pick 1 at level 1/2/3) rather than PF1e BAB/Fort/Ref/Will and multi-archetype replacement conflict graphs.
+  2. **Traditions & Variants:** Both *Spheres of Power 5e* and *Spheres of Might 5e* have Traditions (Casting Traditions + Martial Traditions, each with Boons & Drawbacks), plus Variants, Spell Points, Martial Focus, and 5e action/concentration/rest tags.
+  3. **Licensing (`ogl.ts`):** Support `license: "ogl-1.0a" | "cc-by-4.0"` in `_book.yaml` so both OGL 1.0a Spheres 5e books and any CC-BY-4.0 SRD 5.1/5.2 material pass automated CI attribution checks.
+  4. **Search & Domain Separation:** Keep `5e.spheres.wiki` on its own subdomain and Pagefind index so PF1e and 5e rules never bleed into each other by default, while sharing dark/light theme and reading scale via `.spheres.wiki`'s `sw_ui` cookie and `<NetworkSwitcher />`.
 
 ---
 
