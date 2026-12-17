@@ -162,7 +162,7 @@ function handleSearchKeydown(
     if (resultsDiv.hidden) {
       if (input.value.trim().length === 0 && onOpenEmpty?.()) {
         updateSelection(0);
-      } else {
+      } else if (resultsDiv.children.length > 0) {
         setExpanded(true);
       }
     } else {
@@ -397,7 +397,10 @@ export function attachQuickSearch({
       debounceTimer = null;
     }
   };
-  signal.addEventListener("abort", clearDebounce);
+  signal.addEventListener("abort", () => {
+    clearDebounce();
+    setExpanded(false);
+  });
 
   function setExpanded(expanded: boolean) {
     input.setAttribute("aria-expanded", String(expanded));
@@ -476,6 +479,8 @@ export function attachQuickSearch({
     }
     return true;
   }
+
+  setExpanded(!resultsDiv.hidden);
 
   async function runQuickSearch(query: string, serial: number): Promise<void> {
     const [{ ok: pfInitOk }, manifestOk] = await Promise.all([

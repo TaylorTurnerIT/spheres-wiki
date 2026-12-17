@@ -5,6 +5,7 @@ import TabbedContent from "@/core/components/TabbedContent.astro";
 import EntryCardList from "@/core/components/EntryCardList.astro";
 import InfoTooltip from "@/core/components/InfoTooltip.astro";
 import { resolveArticleEditionProps } from "@/spheres/lib/articleRoutes";
+import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 import { getCastingTraditionPageData } from "@/spheres/castingTraditions/pageData";
@@ -49,6 +50,10 @@ const { edition, supersededByPolished } = resolveArticleEditionProps(
   bookMetaMap,
   article.system,
   article.id,
+);
+const patchBookTitles = resolvePatchBookTitles(
+  store.patchBooksOf("article", article.system, article.id),
+  bookMetaMap,
 );
 
 const description =
@@ -155,6 +160,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
   description={description}
   edition={edition}
   supersededByPolished={supersededByPolished}
+  patchBookTitles={patchBookTitles}
 >
   <TabbedContent
     tabs={tabs}
@@ -320,7 +326,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
         <div class="builder-summary" id="tb-summary">
           <h3 class="builder-summary-title">Summary <span id="tb-save-status" class="builder-save-status">Unsaved changes</span></h3>
           <div class="builder-summary-separator" aria-hidden="true"></div>
-          <h2 id="tb-summary-name" class="builder-summary-name">Unnamed Tradition</h2>
+          <h4 id="tb-summary-name" class="builder-summary-name">Unnamed Tradition</h4>
           <div id="tb-diagnostics" class="builder-diagnostics" hidden></div>
           <div id="tb-summary-content" class="builder-summary-body"></div>
           <div class="builder-export">
@@ -1698,7 +1704,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
   .builder-input {
     width: 100%;
     background: var(--clr-surface);
-    border: 0.5px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     padding: 6px 10px;
     font-family: var(--font-body);
@@ -1723,7 +1729,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
   .builder-select {
     width: 100%;
     background: var(--clr-surface);
-    border: 0.5px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     padding: 6px 28px 6px 10px;
     font-family: var(--font-body);
@@ -2040,11 +2046,20 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     justify-content: center;
     padding: 0;
     flex-shrink: 0;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      transform 0.1s ease;
   }
 
   .builder-icon-btn:hover {
     color: var(--clr-active);
     border-color: var(--clr-active);
+  }
+
+  .builder-icon-btn:active {
+    transform: scale(0.94);
   }
 
   .builder-icon-btn.is-unlocked {
@@ -2089,6 +2104,10 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     color: var(--clr-active);
   }
 
+  .builder-export-tab:active {
+    opacity: 0.82;
+  }
+
   .builder-export-detailed {
     display: flex;
     align-items: center;
@@ -2106,7 +2125,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     font-family: monospace;
     font-size: var(--fs-xs);
     background: var(--clr-bg);
-    border: 0.5px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: 0 var(--radius) var(--radius) var(--radius);
     padding: var(--sp-3);
     color: var(--clr-text);

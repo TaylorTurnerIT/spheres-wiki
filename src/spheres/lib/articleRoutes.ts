@@ -1,3 +1,4 @@
+import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
 import { systemIdKey } from "@/core/lib/systemKey";
 import {
   buildEditionInfo,
@@ -34,6 +35,7 @@ export type ArticlePath = {
     article: ArticleEntry;
     collEntry: any;
     book: BookMeta | undefined;
+    patchBookTitles?: readonly string[];
   };
   cacheKey?: string;
 };
@@ -109,9 +111,18 @@ function buildArticlePath(
   bookMetaMap: ReadonlyMap<string, BookMeta>,
   editions: Map<string, EditionInfo>,
   isSuperseded: (article: ArticleEntry) => boolean,
+  patchBooksOf?: (
+    type: string,
+    system: string | undefined,
+    id: string,
+  ) => readonly string[],
 ): ArticlePath {
   const collEntry = requireArticleEntry(article, collEntries);
   const editionProps = articleEditionProps(article, editions, isSuperseded);
+  const patchBookTitles = resolvePatchBookTitles(
+    patchBooksOf?.("article", article.system, article.id),
+    bookMetaMap,
+  );
   return {
     params: articleParams(article),
     props: {
@@ -119,6 +130,7 @@ function buildArticlePath(
       collEntry,
       book: bookMetaMap.get(article.sourceBook),
       ...editionProps,
+      ...(patchBookTitles.length > 0 ? { patchBookTitles } : {}),
     },
     ...editionCacheKey(collEntry, editionProps.edition?.counterparts),
   };
@@ -149,11 +161,23 @@ export function buildArticlePaths(
   articles: Iterable<ArticleEntry>,
   collEntries: ReadonlyMap<string, any>,
   bookMetaMap: ReadonlyMap<string, BookMeta>,
+  patchBooksOf?: (
+    type: string,
+    system: string | undefined,
+    id: string,
+  ) => readonly string[],
 ): ArticlePath[] {
   const all = Array.from(articles);
   const editions = buildArticleEditionCounterparts(all, bookMetaMap);
   const isSuperseded = supersededByPolishedChecker(all, bookMetaMap);
   return all.map((article) =>
-    buildArticlePath(article, collEntries, bookMetaMap, editions, isSuperseded),
+    buildArticlePath(
+      article,
+      collEntries,
+      bookMetaMap,
+      editions,
+      isSuperseded,
+      patchBooksOf,
+    ),
   );
 }

@@ -65,7 +65,7 @@ const scores = [
   data-theme-builder
   aria-labelledby="tb-heading"
 >
-  <SectionHeading id="tb-heading" label="Theme Builder" level="eyebrow" size="md" />
+  <SectionHeading id="tb-heading" label="Theme Builder" level="eyebrow" size="md" as="h2" />
 
   <div class="tb-panel">
     <div class="tb-block">
@@ -292,6 +292,9 @@ const scores = [
     min-height: 28px;
     list-style: none;
     user-select: none;
+    transition:
+      color 0.15s ease,
+      opacity 0.15s ease;
   }
 
   summary.tb-title::-webkit-details-marker {
@@ -311,6 +314,10 @@ const scores = [
   summary.tb-title:hover .tb-chevron,
   summary.tb-title:hover {
     color: var(--clr-active);
+  }
+
+  summary.tb-title:active {
+    opacity: 0.78;
   }
 
   .tb-label {
@@ -337,7 +344,7 @@ const scores = [
     padding: var(--sp-1) var(--sp-2);
     background: var(--clr-surface);
     color: var(--clr-text);
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     font-family: var(--font-body);
     font-size: var(--fs-md);
@@ -462,7 +469,7 @@ const scores = [
     height: 36px;
     padding: 2px;
     background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     cursor: pointer;
   }

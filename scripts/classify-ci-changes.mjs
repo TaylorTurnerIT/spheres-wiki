@@ -35,6 +35,7 @@ const NON_CONTENT_EXACT = new Set([
   "scripts/lib/view-transition-smoke.mjs",
   "scripts/check-compiled-themes.mjs",
   "scripts/css-conformance-budget.json",
+  "scripts/ux-fuzzer-budget.json",
   "scripts/verify-css-equivalence.mjs",
   "scripts/spheres-verify.mjs",
 ]);
@@ -74,7 +75,6 @@ const NON_SITE_EXACT = new Set([
   "scripts/reconcile-wikidot-inventory.mjs",
   "scripts/validate-entries.mjs",
   "scripts/palette-tool.mjs",
-  "scripts/fuzz-ux.mjs",
   "tests/lib/selfConflictsReport.test.ts",
   "tests/lib/reconcileWikidotInventory.test.ts",
   "tests/lib/entryValidation.test.ts",

@@ -81,6 +81,7 @@ interface NeutralTokens {
   "--clr-bg": string;
   "--clr-surface": string;
   "--clr-border": string;
+  "--clr-control-border": string;
   "--clr-text": string;
   "--clr-muted": string;
 }
@@ -124,6 +125,7 @@ export interface ThemeAuditReport {
     textMinApca: number;
     mutedMinWcag: number;
     borderSurfaceWcag: number;
+    controlBorderMinWcag: number;
   };
   accents: AccentAuditEntry[];
   pairwiseDe: {
@@ -251,6 +253,7 @@ function resolveAccentPlan(
         "--clr-bg",
         "--clr-surface",
         "--clr-border",
+        "--clr-control-border",
         "--clr-text",
         "--clr-muted",
         "--clr-brand",
@@ -282,6 +285,7 @@ function resolveAccentPlan(
       "--clr-bg",
       "--clr-surface",
       "--clr-border",
+      "--clr-control-border",
       "--clr-text",
       "--clr-muted",
       "--clr-brand",
@@ -618,6 +622,27 @@ function solveBorderRgb(
   );
 }
 
+function solveControlBorderRgb(
+  isDark: boolean,
+  hue: number,
+  chroma: number,
+  bgRgb: RgbTuple,
+  surfaceRgb: RgbTuple,
+  bgL: number,
+  surfaceL: number,
+  minRatio: number,
+): RgbTuple {
+  const startL = isDark ? surfaceL + 0.14 : Math.min(bgL, surfaceL) - 0.14;
+  const endL = isDark ? 0.85 : 0.22;
+  return searchLightness(
+    startL,
+    endL,
+    0.004,
+    (L) => inGamutRgb(L, chroma, hue),
+    (rgb) => minSurfaceWcag(rgb, bgRgb, surfaceRgb) >= minRatio,
+  );
+}
+
 function neutralTargets(
   isDark: boolean,
   minContrast: number,
@@ -625,6 +650,7 @@ function neutralTargets(
   textTargetWcag: number;
   mutedTargetWcag: number;
   borderTargetWcag: number;
+  controlBorderTargetWcag: number;
   textChromaCap: number;
 } {
   const isHighContrast = minContrast >= 7;
@@ -632,6 +658,7 @@ function neutralTargets(
     textTargetWcag: isHighContrast ? 12.5 : 10.5,
     mutedTargetWcag: Math.max(5.2, minContrast + 0.2),
     borderTargetWcag: isHighContrast ? 2.1 : 1.55,
+    controlBorderTargetWcag: isHighContrast ? 4.5 : 3.15,
     textChromaCap: isDark ? 0.022 : 0.012,
   };
 }
@@ -683,19 +710,31 @@ export function synthesizeNeutrals(
     targets.mutedTargetWcag,
     rgbToOklch(textRgb).L,
   );
+  const borderChroma = Math.min(surfaceChroma * 1.2, 0.04);
   const borderRgb = solveBorderRgb(
     isDark,
     surfaceHue,
-    Math.min(surfaceChroma * 1.2, 0.04),
+    borderChroma,
     surfaceRgb,
     surfaceL,
     targets.borderTargetWcag,
+  );
+  const controlBorderRgb = solveControlBorderRgb(
+    isDark,
+    surfaceHue,
+    borderChroma,
+    bgRgb,
+    surfaceRgb,
+    bgL,
+    surfaceL,
+    targets.controlBorderTargetWcag,
   );
 
   return {
     "--clr-bg": formatHex(bgRgb),
     "--clr-surface": formatHex(surfaceRgb),
     "--clr-border": formatHex(borderRgb),
+    "--clr-control-border": formatHex(controlBorderRgb),
     "--clr-text": formatHex(textRgb),
     "--clr-muted": formatHex(mutedRgb),
   };
@@ -1238,6 +1277,10 @@ export function auditThemePalette(
   const textMinApca = minSurfaceApca(textRgb, bgRgb, surfaceRgb);
   const mutedMinWcag = minSurfaceWcag(mutedRgb, bgRgb, surfaceRgb);
   const borderSurfaceWcag = wcagContrast(borderRgb, surfaceRgb);
+  const controlBorderHex = tokens["--clr-control-border"];
+  const controlBorderMinWcag = controlBorderHex
+    ? minSurfaceWcag(parseHex(controlBorderHex), bgRgb, surfaceRgb)
+    : borderSurfaceWcag;
   const bgSurfaceDeltaL = Math.abs(
     rgbToOklch(surfaceRgb).L - rgbToOklch(bgRgb).L,
   );
@@ -1266,6 +1309,7 @@ export function auditThemePalette(
       textMinApca,
       mutedMinWcag,
       borderSurfaceWcag,
+      controlBorderMinWcag,
     },
     accents: checks,
     pairwiseDe: computePairwiseDe(tokens, plan.auditRoles),

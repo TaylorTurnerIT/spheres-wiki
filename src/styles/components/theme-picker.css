@@ -15,11 +15,23 @@
     padding: 0;
     transition:
       border-color 0.15s ease,
-      color 0.15s ease;
+      color 0.15s ease,
+      transform 0.1s ease;
   }
   .theme-cycle-btn:hover {
     border-color: var(--clr-brand);
     color: var(--clr-text);
+  }
+  .theme-cycle-btn:active {
+    border-color: var(--clr-brand);
+    transform: scale(0.93);
+  }
+  @media (max-width: 768px) {
+    /* Meet 44x44 touch target for header theme switcher on mobile (#313). */
+    .theme-cycle-btn {
+      width: 44px;
+      height: 44px;
+    }
   }
   .theme-modal {
     margin: auto; /* the global reset removes the UA centering margin */
@@ -101,10 +113,17 @@
     border: 1px solid transparent;
     border-radius: var(--radius);
     cursor: pointer;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.1s ease;
   }
   .theme-modal-close:hover {
     color: var(--clr-brand);
     border-color: var(--clr-border);
+  }
+  .theme-modal-close:active {
+    transform: scale(0.92);
   }
   .theme-modal-body {
     display: flex;
@@ -170,9 +189,15 @@
   .theme-system-btn:hover {
     border-color: var(--clr-brand);
   }
+  .theme-card:active,
+  .theme-system-btn:active {
+    transform: scale(0.99);
+  }
   .theme-card input {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     margin: 0;
     opacity: 0;
     cursor: pointer;

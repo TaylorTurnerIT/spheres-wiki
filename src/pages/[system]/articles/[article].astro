@@ -50,7 +50,12 @@ export async function getStaticPaths() {
     magicItemMap.values(),
     bookMetaMap,
   );
-  return buildArticlePaths(articleMap.values(), allCollEntries, bookMetaMap)
+  return buildArticlePaths(
+    articleMap.values(),
+    allCollEntries,
+    bookMetaMap,
+    store.patchBooksOf.bind(store),
+  )
     .filter((path) => Boolean(path.params.system && path.params.system in SYSTEMS))
     .map((path) => ({
       ...path,
@@ -76,6 +81,7 @@ const {
   book,
   edition,
   supersededByPolished,
+  patchBookTitles,
   magicItems,
   supersededMagicItems,
   wildMagicTables,
@@ -103,6 +109,7 @@ const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
   book={book}
   edition={edition}
   supersededByPolished={supersededByPolished}
+  patchBookTitles={patchBookTitles}
   headings={tocHeadings}
   canonicalPath={canonicalAlias}
   noindex={Boolean(canonicalAlias)}

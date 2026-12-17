@@ -57,6 +57,7 @@ export const EDITABLE_TOKENS: readonly {
   { key: "--clr-bg", label: "Canvas" },
   { key: "--clr-surface", label: "Surface" },
   { key: "--clr-border", label: "Border" },
+  { key: "--clr-control-border", label: "Control border" },
   { key: "--clr-text", label: "Text" },
   { key: "--clr-muted", label: "Muted text" },
   { key: "--clr-brand", label: "Brand" },
