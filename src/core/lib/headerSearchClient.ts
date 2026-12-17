@@ -7,6 +7,10 @@ import {
   type SearchClientConfig,
 } from "@/core/contracts/searchRegistry";
 import { escapeHtml } from "@/core/lib/html";
+import {
+  formatRecentKindLabel,
+  type RecentPageItem,
+} from "@/core/lib/recentPages";
 import { url } from "@/core/lib/url";
 
 export interface HeaderSearchItem {
@@ -504,4 +508,126 @@ export function renderResultsPanel(
   `;
 
   return { html, totalRendered };
+}
+
+function toRecentSearchItem(
+  item: RecentPageItem,
+  config: SearchClientConfig,
+): HeaderSearchItem {
+  const sysLabel = item.system ? config.systems[item.system]?.label : undefined;
+  return {
+    url: item.path,
+    title: item.title,
+    type: item.kind || detectEntryType(undefined, item.path, config),
+    system: sysLabel ?? item.system,
+  };
+}
+
+function formatRecentSubtitle(
+  item: RecentPageItem,
+  searchItem: HeaderSearchItem,
+  config: SearchClientConfig,
+): string {
+  if (item.kind === "system") {
+    return (item.system && config.systems[item.system]?.label) || "System";
+  }
+  if (item.kind === "hub") return "Index";
+  if (item.kind === "tag") return "Tag";
+  if (
+    item.kind &&
+    ![
+      "sphere",
+      "talent",
+      "feat",
+      "class",
+      "archetype",
+      "class-trait",
+      "article",
+      "magic-item",
+    ].includes(item.kind)
+  ) {
+    const label = formatRecentKindLabel(item.kind, config);
+    const sysLabel = item.system && config.systems[item.system]?.label;
+    return sysLabel ? `${sysLabel} · ${label}` : label;
+  }
+  return formatSubtitle(searchItem, config);
+}
+
+/**
+ * Renders the empty-query "Pinned & Recent" quick-jump section inside the
+ * quick-search dropdown with pin/unpin toggles and a Clear button.
+ */
+export function renderRecentResultsPanel(
+  items: readonly RecentPageItem[],
+  classImageMap: Record<string, string>,
+  sphereIconTemplates: Record<string, string> = {},
+  optionIdPrefix = "qs",
+  config: SearchClientConfig = getSearchClientConfig(),
+): { html: string; totalRendered: number } {
+  if (items.length === 0) return { html: "", totalRendered: 0 };
+
+  const headingId = `${optionIdPrefix}-recent-heading`;
+  let html = `<div class="search-panel-group search-panel-recent-group" role="group" aria-labelledby="${escapeHtml(headingId)}">`;
+  html += `<div class="search-panel-group-header search-panel-recent-header" id="${escapeHtml(headingId)}" role="presentation">`;
+  html += `<span class="search-panel-recent-heading-text">Pinned &amp; Recent</span>`;
+  html += `<button type="button" class="search-panel-clear-btn" data-recent-clear aria-label="Clear recent and pinned pages">Clear</button>`;
+  html += `</div>`;
+  html += `<div class="search-panel-group-items" role="presentation">`;
+
+  items.forEach((item, idx) => {
+    const optionId = `${optionIdPrefix}-recent-${idx}`;
+    const searchItem = toRecentSearchItem(item, config);
+    const subtitle = formatRecentSubtitle(item, searchItem, config);
+    const iconHtml = renderItemIcon(
+      searchItem,
+      classImageMap,
+      sphereIconTemplates,
+      config,
+    );
+    const sysId = resolveSystemId(searchItem.system, item.path, config);
+    const dataSys = sysId ? ` data-system="${escapeHtml(sysId)}"` : "";
+    const pinLabel = item.pinned ? `Unpin ${item.title}` : `Pin ${item.title}`;
+    const pinnedBadge = item.pinned
+      ? `<span class="search-badge search-badge--pinned">Pinned</span>`
+      : "";
+
+    html += `
+      <div class="search-panel-recent-row"${dataSys}>
+        <a id="${escapeHtml(optionId)}" href="${escapeHtml(item.path)}" class="search-panel-item search-panel-recent-link" role="option" data-idx="${idx}" aria-selected="false"${dataSys}>
+          ${iconHtml}
+          <div class="search-panel-item-text">
+            <span class="search-panel-item-title">${escapeHtml(item.title)}</span>
+            <div class="search-panel-item-sub-row">
+              <span class="search-panel-item-sub">${escapeHtml(subtitle)}</span>
+              ${pinnedBadge}
+            </div>
+          </div>
+        </a>
+        <button
+          type="button"
+          class="search-panel-pin-btn${item.pinned ? " is-pinned" : ""}"
+          data-recent-pin="${escapeHtml(item.path)}"
+          aria-pressed="${item.pinned ? "true" : "false"}"
+          aria-label="${escapeHtml(pinLabel)}"
+          title="${item.pinned ? "Unpin page" : "Pin page"}"
+        >
+          <svg class="search-panel-pin-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-pin"/></svg>
+        </button>
+      </div>
+    `;
+  });
+
+  html += `</div></div>`;
+  html += `
+    <div class="search-panel-footer" role="presentation">
+      <span class="search-panel-see-all-spacer"></span>
+      <div class="search-panel-hints">
+        <span class="search-panel-hint">↑ ↓ navigate</span>
+        <span class="search-panel-hint">↵ open</span>
+        <span class="search-panel-hint">esc close</span>
+      </div>
+    </div>
+  `;
+
+  return { html, totalRendered: items.length };
 }

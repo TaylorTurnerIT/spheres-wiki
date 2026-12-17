@@ -210,6 +210,7 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
 
 <script>
   import { attachQuickSearch, attachGlobalSearchShortcut } from "@/core/lib/quickSearch";
+  import { recordCurrentPageVisit } from "@/core/lib/recentPages";
 
   let cleanupHeaderPage = () => {};
 
@@ -236,5 +237,6 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
       signal: controller.signal,
     });
     attachGlobalSearchShortcut(controller.signal);
+    recordCurrentPageVisit();
   });
 </script>

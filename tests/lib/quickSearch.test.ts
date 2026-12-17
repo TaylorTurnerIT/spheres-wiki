@@ -15,6 +15,11 @@ import {
   attachHomeTypeToSearch,
   attachQuickSearch,
 } from "../../src/core/lib/quickSearch";
+import {
+  RECENT_PAGES_STORAGE_KEY,
+  readRecentPages,
+  recordVisitInStorage,
+} from "../../src/core/lib/recentPages";
 import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
 import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
 
@@ -693,5 +698,182 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
     );
     expect(classImg).not.toBeNull();
     expect(classImg?.classList.contains("search-panel-class-img")).toBe(true);
+  });
+
+  it("focuses active search input on Cmd+K / Ctrl+K unless a modal is open", () => {
+    const { heroInput } = mountHomeSearchDom();
+    attachGlobalSearchShortcut(controller.signal);
+
+    const cmdK = new KeyboardEvent("keydown", {
+      key: "k",
+      metaKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(cmdK);
+    expect(cmdK.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(heroInput);
+
+    heroInput.blur();
+    const ctrlK = new KeyboardEvent("keydown", {
+      key: "k",
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(ctrlK);
+    expect(ctrlK.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(heroInput);
+
+    // Respect open modal
+    heroInput.blur();
+    const modal = document.createElement("aside");
+    modal.setAttribute("aria-modal", "true");
+    document.body.appendChild(modal);
+    const blockedCmdK = new KeyboardEvent("keydown", {
+      key: "k",
+      metaKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    window.dispatchEvent(blockedCmdK);
+    expect(blockedCmdK.defaultPrevented).toBe(false);
+    expect(document.activeElement).not.toBe(heroInput);
+  });
+
+  it("shows Pinned & Recent on empty-query focus/shortcut only when >= 1 item exists, supports pin/clear and keyboard navigation, and does not interfere with typing", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          entries: [
+            {
+              url: "/power/alteration/",
+              title: "Alteration",
+              system: "Spheres of Power",
+              type: "sphere",
+              icon: "alteration",
+              tags: "",
+            },
+          ],
+          sphereIcons: {},
+          vectorIcons: [],
+          classImages: {},
+        }),
+      }),
+    );
+
+    document.body.innerHTML = `
+      <header>
+        <div class="header-search-anchor">
+          <input id="page-search" type="search" />
+          <div id="search-results" role="listbox" hidden></div>
+        </div>
+      </header>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+
+    attachQuickSearch({ input, resultsDiv, signal: controller.signal });
+    attachGlobalSearchShortcut(controller.signal);
+
+    // With 0 items, empty focus keeps dropdown hidden
+    input.focus();
+    expect(resultsDiv.hidden).toBe(true);
+
+    // Add 2 recent visits
+    recordVisitInStorage({
+      path: "/power/alteration/",
+      title: "Alteration",
+      system: "power",
+      cssKey: "power",
+      kind: "sphere",
+      visitedAt: 1000,
+    });
+    recordVisitInStorage({
+      path: "/might/athletics/",
+      title: "Athletics",
+      system: "might",
+      cssKey: "might",
+      kind: "sphere",
+      visitedAt: 2000,
+    });
+
+    // Trigger Cmd+K -> opens Pinned & Recent with Athletics first (most recent)
+    input.blur();
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "k",
+        metaKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(resultsDiv.hidden).toBe(false);
+    expect(resultsDiv.textContent).toContain("Pinned & Recent");
+    const items =
+      resultsDiv.querySelectorAll<HTMLAnchorElement>(".search-panel-item");
+    expect(items).toHaveLength(2);
+    expect(items[0].textContent).toContain("Athletics");
+    expect(items[1].textContent).toContain("Alteration");
+
+    // Keyboard arrow navigation works on empty-query Pinned & Recent items
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", cancelable: true }),
+    );
+    expect(input.getAttribute("aria-activedescendant")).toBe(
+      "search-results-recent-0",
+    );
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", cancelable: true }),
+    );
+    expect(input.getAttribute("aria-activedescendant")).toBe(
+      "search-results-recent-1",
+    );
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowUp", cancelable: true }),
+    );
+    expect(input.getAttribute("aria-activedescendant")).toBe(
+      "search-results-recent-0",
+    );
+
+    // Clicking pin button on Alteration pins it and moves it first while keeping dropdown open
+    const pinAlterationBtn = resultsDiv.querySelector<HTMLButtonElement>(
+      '[data-recent-pin="/power/alteration/"]',
+    );
+    expect(pinAlterationBtn).not.toBeNull();
+    pinAlterationBtn?.click();
+
+    expect(readRecentPages()[0].path).toBe("/power/alteration/");
+    expect(readRecentPages()[0].pinned).toBe(true);
+    expect(resultsDiv.hidden).toBe(false);
+    const reorderedItems =
+      resultsDiv.querySelectorAll<HTMLAnchorElement>(".search-panel-item");
+    expect(reorderedItems[0].textContent).toContain("Alteration");
+    expect(resultsDiv.textContent).toContain("Pinned");
+
+    // Typing a query replaces Pinned & Recent with search results (zero interference)
+    input.value = "al";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await vi.waitFor(() => {
+      expect(resultsDiv.textContent).not.toContain("Pinned & Recent");
+      expect(resultsDiv.textContent).toContain("Alteration");
+    });
+
+    // Clearing the query back to empty restores Pinned & Recent when focused
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(resultsDiv.hidden).toBe(false);
+    expect(resultsDiv.textContent).toContain("Pinned & Recent");
+
+    // Clicking Clear removes storage key and closes dropdown
+    const clearBtn = resultsDiv.querySelector<HTMLButtonElement>(
+      "[data-recent-clear]",
+    );
+    expect(clearBtn).not.toBeNull();
+    clearBtn?.click();
+    expect(localStorage.getItem(RECENT_PAGES_STORAGE_KEY)).toBeNull();
+    expect(resultsDiv.hidden).toBe(true);
   });
 });
