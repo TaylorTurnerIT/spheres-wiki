@@ -76,22 +76,30 @@ import { url } from "@/core/lib/url";
             placeholder="Filter by title, slug, book…"
             aria-label="Search unverified imports"
           />
-          <select id="iq-filter-system" class="iq-select" aria-label="Filter by system">
-            <option value="">All systems</option>
-          </select>
-          <select id="iq-filter-category" class="iq-select" aria-label="Filter by category">
-            <option value="">All categories</option>
-          </select>
-          <select id="iq-filter-status" class="iq-select" aria-label="Filter by status">
-            <option value="">All statuses</option>
-            <option value="pending">Pending</option>
-            <option value="needs-review">Needs Review</option>
-          </select>
-          <select id="iq-filter-change" class="iq-select" aria-label="Filter by change type">
-            <option value="">All changes</option>
-            <option value="new">New</option>
-            <option value="updated">Updated</option>
-          </select>
+          <div class="select-wrap">
+            <select id="iq-filter-system" class="iq-select" aria-label="Filter by system">
+              <option value="">All systems</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="iq-filter-category" class="iq-select" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="iq-filter-status" class="iq-select" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="needs-review">Needs Review</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="iq-filter-change" class="iq-select" aria-label="Filter by change type">
+              <option value="">All changes</option>
+              <option value="new">New</option>
+              <option value="updated">Updated</option>
+            </select>
+          </div>
         </div>
 
         <div class="iq-list" data-iq-list></div>
@@ -235,6 +243,10 @@ import { url } from "@/core/lib/url";
     color: var(--clr-text);
     font-family: var(--font-body);
     font-size: var(--fs-sm);
+  }
+
+  .iq-select {
+    padding-right: 28px;
   }
 
   .iq-search-input:focus,

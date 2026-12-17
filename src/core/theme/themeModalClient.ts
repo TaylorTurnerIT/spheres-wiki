@@ -79,10 +79,24 @@ function createHeader(): HTMLElement {
     element("span", "theme-system-value"),
   );
 
-  const close = element("button", "theme-modal-close", "×");
+  const close = element("button", "theme-modal-close");
   close.type = "button";
   close.dataset.themeClose = "";
   close.setAttribute("aria-label", "Close theme picker");
+  const svgNs = "http://www.w3.org/2000/svg";
+  const closeIcon = document.createElementNS(svgNs, "svg");
+  closeIcon.setAttribute("width", "16");
+  closeIcon.setAttribute("height", "16");
+  closeIcon.setAttribute("viewBox", "0 0 16 16");
+  closeIcon.setAttribute("fill", "none");
+  closeIcon.setAttribute("stroke", "currentColor");
+  closeIcon.setAttribute("stroke-width", "2");
+  closeIcon.setAttribute("stroke-linecap", "round");
+  closeIcon.setAttribute("aria-hidden", "true");
+  const closePath = document.createElementNS(svgNs, "path");
+  closePath.setAttribute("d", "M4 4l8 8M12 4l-8 8");
+  closeIcon.append(closePath);
+  close.append(closeIcon);
 
   header.append(title, system, close);
   return header;

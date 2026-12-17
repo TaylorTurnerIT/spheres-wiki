@@ -278,7 +278,7 @@
     .sphere-wb-select {
       min-height: 44px;
       font-size: var(--fs-input-mobile);
-      padding: 8px 12px;
+      padding: 8px 28px 8px 12px;
     }
     .sphere-wb-reset {
       display: inline-flex;

@@ -249,12 +249,14 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
           {tab.sphereFilterOptions && tab.sphereFilterOptions.length > 0 && (
             <label class="sphere-filter">
               <span>{tab.filterLabel ?? "Category"}</span>
-              <select data-sphere-feat-filter>
-                <option value="all">{tab.allFilterLabel ?? "All"}</option>
-                {tab.sphereFilterOptions.map((sphere) => (
-                  <option value={sphere.id}>{sphere.label}</option>
-                ))}
-              </select>
+              <span class="select-wrap">
+                <select data-sphere-feat-filter>
+                  <option value="all">{tab.allFilterLabel ?? "All"}</option>
+                  {tab.sphereFilterOptions.map((sphere) => (
+                    <option value={sphere.id}>{sphere.label}</option>
+                  ))}
+                </select>
+              </span>
             </label>
           )}
           {tab.items && tagMap && bookMetaMap && (
@@ -391,7 +393,7 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
 
   .sphere-filter select {
     max-width: min(100%, 18rem);
-    padding: 0.35rem 0.5rem;
+    padding: 0.35rem 1.75rem 0.35rem 0.5rem;
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
     background: var(--clr-bg);

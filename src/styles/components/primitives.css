@@ -223,4 +223,30 @@
     color: var(--clr-bg);
     opacity: 0.85;
   }
+
+  /* Canonical native <select> wrapper with inset floating chevron */
+  .select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .select-wrap > select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 28px;
+    cursor: pointer;
+  }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 1.6px solid var(--clr-muted);
+    border-bottom: 1.6px solid var(--clr-muted);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
 }

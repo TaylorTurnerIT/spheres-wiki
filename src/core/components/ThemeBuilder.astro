@@ -75,16 +75,18 @@ const scores = [
       <div class="tb-basics">
         <label class="tb-field">
           <span class="tb-label">Start from preset</span>
-          <select class="tb-input" data-tb-preset>
-            <option value="">Choose a preset…</option>
-            {presetGroups.map((group) => (
-              <optgroup label={group.label}>
-                {group.themes.map((theme) => (
-                  <option value={theme.id}>{theme.label}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
+          <span class="select-wrap tb-select-wrap">
+            <select class="tb-input" data-tb-preset>
+              <option value="">Choose a preset…</option>
+              {presetGroups.map((group) => (
+                <optgroup label={group.label}>
+                  {group.themes.map((theme) => (
+                    <option value={theme.id}>{theme.label}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </span>
         </label>
         <label class="tb-field">
           <span class="tb-label">Theme name</span>
@@ -339,6 +341,16 @@ const scores = [
     border-radius: var(--radius);
     font-family: var(--font-body);
     font-size: var(--fs-md);
+  }
+
+  .tb-select-wrap {
+    display: flex;
+    width: 100%;
+  }
+
+  select.tb-input {
+    width: 100%;
+    padding-right: 28px;
   }
 
   .tb-input[aria-invalid="true"] {

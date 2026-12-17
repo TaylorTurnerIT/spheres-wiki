@@ -260,7 +260,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
             <div class="builder-subsection-header">
               <label class="builder-label" for="tb-load-tradition">Start From Tradition</label>
             </div>
-            <div class="builder-select-wrap">
+            <div class="select-wrap builder-select-wrap">
               <select id="tb-load-tradition" class="builder-select">
                 <option value="">None</option>
               </select>
@@ -306,7 +306,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
               <span class="builder-label">Sphere-Specific Drawbacks</span>
             </div>
             <div class="builder-filter-row">
-              <div class="builder-select-wrap builder-filter-half">
+              <div class="select-wrap builder-select-wrap builder-filter-half">
                 <select id="tb-sphere-filter" class="builder-select" aria-label="Filter sphere drawbacks by sphere">
                   <option value="">All Spheres</option>
                 </select>
@@ -345,7 +345,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
             </div>
             <div id="tb-share-status" class="builder-share-status" role="status" aria-live="polite" hidden></div>
             <div class="builder-save-row builder-save-row--divider">
-              <div class="builder-select-wrap">
+              <div class="select-wrap builder-select-wrap">
                 <select id="tb-saved-traditions" class="builder-select" aria-label="Load saved tradition">
                   <option value="">— Load saved tradition —</option>
                 </select>
@@ -1716,15 +1716,11 @@ const renderTabEntry = async (collection: string, articleId: string) => {
   }
 
   .builder-select-wrap {
-    position: relative;
     display: flex;
-    align-items: center;
     width: 100%;
   }
 
   .builder-select {
-    appearance: none;
-    -webkit-appearance: none;
     width: 100%;
     background: var(--clr-surface);
     border: 0.5px solid var(--clr-border);
@@ -1733,20 +1729,6 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     font-family: var(--font-body);
     font-size: var(--fs-md);
     color: var(--clr-text);
-    cursor: pointer;
-  }
-
-  .builder-select-wrap::after {
-    content: "";
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    width: 6px;
-    height: 6px;
-    border-right: 1.6px solid var(--clr-muted);
-    border-bottom: 1.6px solid var(--clr-muted);
-    transform: translateY(-65%) rotate(45deg);
-    pointer-events: none;
   }
 
   .builder-filter-row {
