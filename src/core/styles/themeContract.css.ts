@@ -6,11 +6,21 @@ import { createGlobalThemeContract } from "@vanilla-extract/css";
  * Vanilla Extract modules, and `@vanilla-extract/dynamic` live previews share
  * one compile-time checked contract.
  */
+const COLOR_VAR_KEBAB: Record<string, string> = {
+  controlBorder: "control-border",
+  tagRules: "tag-rules",
+};
+
+function colorVarName(key: string): string {
+  return `clr-${COLOR_VAR_KEBAB[key] ?? key}`;
+}
+
 export const coreColorVars = createGlobalThemeContract(
   {
     bg: null,
     surface: null,
     border: null,
+    controlBorder: null,
     text: null,
     muted: null,
     brand: null,
@@ -18,10 +28,7 @@ export const coreColorVars = createGlobalThemeContract(
     cta: null,
     tagRules: null,
   },
-  (_value, path) => {
-    const key = path[0] === "tagRules" ? "tag-rules" : path.join("-");
-    return `clr-${key}`;
-  },
+  (_value, path) => colorVarName(path[0]),
 );
 
 /**
@@ -34,6 +41,7 @@ export const themeVars = createGlobalThemeContract(
       bg: null,
       surface: null,
       border: null,
+      controlBorder: null,
       text: null,
       muted: null,
       brand: null,
@@ -95,7 +103,7 @@ export const themeVars = createGlobalThemeContract(
   (_value, path) => {
     const [group, key] = path;
     if (group === "color") {
-      return key === "tagRules" ? "clr-tag-rules" : `clr-${key}`;
+      return colorVarName(key);
     }
     if (group === "font") return `font-${key}`;
     if (group === "fontSize") return `fs-${key}`;

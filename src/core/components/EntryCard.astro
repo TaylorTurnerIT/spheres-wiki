@@ -9,7 +9,9 @@ interface Props {
   sourceBookTitle?: string | null;
   tagIds?: string[];
   Content?: any;
+  bodyHtml?: string;
   href?: string;
+  headingTag?: "h2" | "h3" | "h4";
   metadata?: Record<string, string>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
   id?: string;
@@ -38,7 +40,9 @@ const {
   sourceBookTitle,
   tagIds = [],
   Content,
+  bodyHtml,
   href,
+  headingTag = "h3",
   metadata,
   id,
   tagMap,
@@ -79,6 +83,7 @@ const entryTagsAttr = catalogData?.tags?.length
   ? catalogData.tags.join(",")
   : undefined;
 const anchorCopyId = showAnchorLink && id ? id : undefined;
+const HeadingTag = headingTag;
 const showTitleLink = Boolean(href) && !collapsible;
 const showInlineAnchor = Boolean(anchorCopyId) && !collapsible;
 const showCollapsibleFooter = collapsible && Boolean(href || anchorCopyId);
@@ -103,7 +108,7 @@ const preview = collapsible ? summary : undefined;
   <div class={headerClass}>
     <div class="entry-header-main">
       <div class="talent-header-top">
-        <h3 class="entry-card-heading" id={headingId}>
+        <HeadingTag class="entry-card-heading" id={headingId}>
           {collapsible ? (
             <button
               type="button"
@@ -142,7 +147,7 @@ const preview = collapsible ? summary : undefined;
               </button>
             </span>
           )}
-        </h3>
+        </HeadingTag>
         {inlineSource && <span class="talent-source">{inlineSource}</span>}
       </div>
       {tagIds.length > 0 && (
@@ -152,7 +157,6 @@ const preview = collapsible ? summary : undefined;
           ))}
         </div>
       )}
-      {preview && <span class="entry-card-preview" data-pagefind-ignore>{preview}</span>}
     </div>
     {summarySource && <span class="talent-source">{summarySource}</span>}
     {showHeaderDetailLink && (
@@ -170,6 +174,10 @@ const preview = collapsible ? summary : undefined;
     {collapsible && <span class="entry-chevron" aria-hidden="true"></span>}
   </div>
 
+  {preview && (
+    <span class="entry-card-preview" data-pagefind-ignore>{preview}</span>
+  )}
+
   <div class="entry-card-body" id={bodyId} hidden={bodyHiddenAttr}>
     <slot />
     <EntryCardDetails
@@ -182,7 +190,10 @@ const preview = collapsible ? summary : undefined;
       anchorCopyId={anchorCopyId}
       name={name}
     >
-      {Content && <div class="entry-description"><Content /></div>}
+      {Content
+        ? <div class="entry-description"><Content /></div>
+        : bodyHtml && <div class="entry-description" set:html={bodyHtml} />
+      }
     </EntryCardDetails>
   </div>
 </div>
@@ -245,6 +256,11 @@ const preview = collapsible ? summary : undefined;
     color: var(--clr-active);
     border-color: color-mix(in srgb, var(--clr-active) 35%, var(--clr-border));
     background: color-mix(in srgb, var(--clr-active) 10%, transparent);
+  }
+
+  .entry-icon-btn:active {
+    opacity: 1;
+    transform: scale(0.92);
   }
 
   .entry-icon-btn[data-copied="true"] {
@@ -385,13 +401,19 @@ const preview = collapsible ? summary : undefined;
     transition:
       color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   :global(.entry-copy-btn:hover) {
     color: var(--clr-active);
     border-color: var(--clr-active);
     background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-surface));
+  }
+
+  :global(.entry-copy-btn:active) {
+    transform: scale(0.96);
+    background: color-mix(in srgb, var(--clr-active) 16%, var(--clr-surface));
   }
 
   :global(.entry-copy-btn[data-copied="true"]) {

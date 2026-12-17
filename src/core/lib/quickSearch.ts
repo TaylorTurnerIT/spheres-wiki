@@ -168,7 +168,7 @@ function handleSearchKeydown(
   if (e.key === "ArrowDown") {
     e.preventDefault();
     if (resultsDiv.hidden) {
-      setExpanded(true);
+      if (resultsDiv.children.length > 0) setExpanded(true);
     } else {
       updateSelection(selectedIndex + 1);
     }
@@ -401,7 +401,10 @@ export function attachQuickSearch({
       debounceTimer = null;
     }
   };
-  signal.addEventListener("abort", clearDebounce);
+  signal.addEventListener("abort", () => {
+    clearDebounce();
+    setExpanded(false);
+  });
 
   function setExpanded(expanded: boolean) {
     input.setAttribute("aria-expanded", String(expanded));
@@ -452,6 +455,8 @@ export function attachQuickSearch({
     selectedIndex = renderedCount > 0 ? 0 : -1;
     setExpanded(true);
   }
+
+  setExpanded(!resultsDiv.hidden);
 
   async function runQuickSearch(query: string, serial: number): Promise<void> {
     const [{ ok: pfInitOk }, manifestOk] = await Promise.all([

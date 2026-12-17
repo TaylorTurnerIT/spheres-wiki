@@ -1,4 +1,5 @@
 ---
+import ErrataNotice from "@/core/components/ErrataNotice.astro";
 import TableOfContents from "@/core/components/TableOfContents.astro";
 import SourceBookCallout from "@/core/components/SourceBookCallout.astro";
 import type { TocItem, TocGroup } from "@/core/components/TableOfContents.astro";
@@ -8,13 +9,17 @@ interface Props {
   overview: TocItem;
   groups: TocGroup[];
   sourceBook: BookMeta | undefined;
+  patchBookTitles?: readonly string[];
 }
 
-const { overview, groups, sourceBook } = Astro.props;
+const { overview, groups, sourceBook, patchBookTitles = [] } = Astro.props;
 ---
 
 <aside class="right-rail sphere-right-rail" aria-label="Page contents">
   <TableOfContents overview={overview} groups={groups} />
 
+  {patchBookTitles.map((bookTitle) => (
+    <ErrataNotice bookTitle={bookTitle} />
+  ))}
   <SourceBookCallout book={sourceBook} />
 </aside>

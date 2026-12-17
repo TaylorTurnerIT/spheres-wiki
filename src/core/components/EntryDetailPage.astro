@@ -21,7 +21,10 @@ import {
 } from "@/core/contracts/entryPolicy";
 import WikiPage from "@/core/layouts/WikiPage.astro";
 import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/core/lib/articleToc";
-import { isDisplayableSourceBook } from "@/core/lib/bookCuration";
+import {
+  isDisplayableSourceBook,
+  resolvePatchBookTitles,
+} from "@/core/lib/bookCuration";
 import { extractEntrySummary } from "@/core/lib/entrySummary";
 import { resolveSystem } from "@/core/lib/systems";
 
@@ -112,13 +115,7 @@ const hasDetailToc = visibleHeadings.length >= 2;
 const minHeadingDepth = hasDetailToc
   ? Math.min(...visibleHeadings.map((h) => h.depth))
   : 2;
-const patchBookTitles = [
-  ...new Set(
-    patchBooks
-      .map((slug) => bookMetaMap.get(slug)?.title ?? slug)
-      .filter(Boolean),
-  ),
-];
+const patchBookTitles = resolvePatchBookTitles(patchBooks, bookMetaMap);
 const hasErrata = patchBookTitles.length > 0;
 const hasRail =
   hasSourceBook ||

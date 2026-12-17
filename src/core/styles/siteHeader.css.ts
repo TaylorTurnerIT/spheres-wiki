@@ -61,7 +61,7 @@ export const searchBarClass = style({
       alignItems: "center",
       gap: "10px",
       background: themeVars.color.bg,
-      border: `1px solid ${themeVars.color.border}`,
+      border: `1px solid ${themeVars.color.controlBorder}`,
       borderRadius: themeVars.radius.default,
       padding: "0 16px 0 14px",
       height: "38px",

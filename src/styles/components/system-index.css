@@ -50,6 +50,9 @@
     color: var(--clr-ns);
     text-decoration: none;
   }
+  .gs-card:not(:disabled):active {
+    opacity: 0.78;
+  }
   .gs-card:not(:disabled):hover::before {
     color: var(--clr-ns);
     opacity: 1;
@@ -129,6 +132,9 @@
       var(--shadow-raised);
     transform: translateY(-1px);
     text-decoration: none;
+  }
+  .sphere-badge:active {
+    transform: scale(0.98);
   }
   .sphere-badge-tag {
     position: absolute;

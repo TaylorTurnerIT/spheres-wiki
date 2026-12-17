@@ -1,4 +1,5 @@
 import { visit } from "unist-util-visit";
+import { normalizeVFilePath } from "@/core/lib/rehypeNormalizeHeadings";
 
 const SUBENTRY_FILE_RE =
   /(?:^|\/)(?:class-traits|archetype-features|class-features|talents|feats)\/(?:.+\/)?([^/]+)\.md$/;
@@ -17,23 +18,10 @@ interface VFileLike {
   history?: (string | URL)[];
 }
 
-function normalizeFilePath(raw: string | URL | undefined): string {
-  if (!raw) return "";
-  if (raw instanceof URL) return raw.pathname.replace(/\\/g, "/");
-  if (raw.startsWith("file://")) {
-    try {
-      return new URL(raw).pathname.replace(/\\/g, "/");
-    } catch {
-      return raw.replace(/\\/g, "/");
-    }
-  }
-  return raw.replace(/\\/g, "/");
-}
-
 function extractSubentrySlug(file: VFileLike | undefined): string | null {
   const candidates = [file?.path, file?.history?.[0]];
   for (const candidate of candidates) {
-    const normalized = normalizeFilePath(candidate);
+    const normalized = normalizeVFilePath(candidate);
     if (!normalized) continue;
     const match = SUBENTRY_FILE_RE.exec(normalized);
     if (match) return match[1];

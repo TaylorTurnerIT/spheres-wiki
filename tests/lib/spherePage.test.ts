@@ -850,12 +850,12 @@ function mountSphereFixture(): void {
               <div class="talent-header-bottom">
                 <a href="/tags/base-ability/" class="tag-wrapper talent-tag" data-tag="base-ability">Base Ability</a>
               </div>
-              <span class="entry-card-preview">Change a creature into a new form.</span>
             </div>
             <span class="talent-source">Ultimate Spheres of Power</span>
             <a href="/power/alteration/shapeshift/" class="entry-header-detail-link">Full page</a>
             <span class="entry-chevron" aria-hidden="true"></span>
           </div>
+          <span class="entry-card-preview">Change a creature into a new form.</span>
           <div class="entry-card-body" id="shapeshift-card-body">
             <div class="entry-description"><p>Change a creature into a new form.</p></div>
           </div>
@@ -913,6 +913,7 @@ function mountSphereFixture(): void {
                   <a href="/power/alteration/aberrant-body/" class="entry-header-detail-link">Full page</a>
                   <span class="entry-chevron" aria-hidden="true"></span>
                 </div>
+                <span class="entry-card-preview">Acid spit and many eyes.</span>
                 <div class="entry-card-body" id="aberrant-body-card-body">
                   <div class="entry-description"><p>Acid spit and many eyes.</p><ul><li>Cannot be flanked.</li></ul></div>
                   <button type="button" class="entry-copy-btn" data-anchor-copy="aberrant-body" data-anchor-name="Aberrant Body"><svg><use href="#ui-link"></use></svg><span class="entry-copy-label">Copy link</span></button>
@@ -1803,6 +1804,50 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
     fullRadio.dispatchEvent(new Event("change"));
     expect(isFixtureCardOpen(baseCard)).toBe(true);
     expect(isFixtureCardOpen(drawbackCard)).toBe(false);
+  });
+
+  it("toggles cards from the sibling preview strip and summary bar while ensuring sphere-ready on open", () => {
+    localStorage.setItem("pref:sphere-card-view", "compact");
+    mountSphereFixture();
+    initializeSpherePage();
+
+    const pageRoot = document.querySelector<HTMLElement>("[data-sphere-page]");
+    const baseCard = document.getElementById("shapeshift") as HTMLElement;
+    const basePreview = baseCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-preview",
+    );
+    const catalogCard = document.getElementById("aberrant-body") as HTMLElement;
+    const catalogPreview = catalogCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-preview",
+    );
+    const catalogSummary = catalogCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-summary",
+    );
+
+    expect(basePreview).not.toBeNull();
+    expect(catalogPreview).not.toBeNull();
+    expect(isFixtureCardOpen(baseCard)).toBe(false);
+    expect(isFixtureCardOpen(catalogCard)).toBe(false);
+
+    // Clicking the sibling preview strip opens an inline base ability card and ensures sphereReady.
+    delete pageRoot?.dataset.sphereReady;
+    basePreview?.click();
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+    expect(pageRoot?.dataset.sphereReady).toBe("true");
+
+    // Clicking the sibling preview opens a catalog card; clicking the summary bar collapses it.
+    catalogPreview?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+    catalogSummary?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(false);
+
+    // Clicking the closed card frame padding around the preview opens it cleanly.
+    catalogCard.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+
+    // Clicking body prose inside an open card must not collapse it.
+    catalogCard.querySelector<HTMLElement>(".entry-description")?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
   });
 });
 

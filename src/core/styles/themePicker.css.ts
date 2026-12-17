@@ -37,6 +37,12 @@ export const presetsSummaryClass = style({
       cursor: "pointer",
       listStyle: "none",
       userSelect: "none",
+      transition: "color 0.15s ease, opacity 0.15s ease",
+      selectors: {
+        "&:active": {
+          opacity: 0.78,
+        },
+      },
       "@media": {
         "(max-width: 768px)": {
           minHeight: "44px",

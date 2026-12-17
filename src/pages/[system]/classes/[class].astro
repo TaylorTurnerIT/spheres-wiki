@@ -3,13 +3,15 @@ import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
 import { buildSpecialCell } from "@/pf1e/lib/specialFeatureLink";
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import ErrataNotice from '@/core/components/ErrataNotice.astro';
 import SourceBookCallout from '@/core/components/SourceBookCallout.astro';
 import TableOfContents from '@/core/components/TableOfContents.astro';
 import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
 import ClassProgressionTable from '@/pf1e/components/ClassProgressionTable.astro';
+import { resolvePatchBookTitles } from '@/core/lib/bookCuration';
 import { spheresEntryPolicy } from '@/spheres/entryPolicy';
 import { getArticleHref } from '@/spheres/lib/articleRoutes';
-import { renderMarkdownFragment } from '@/spheres/lib/renderBody';
+import { renderEmbeddedMarkdownBody, renderMarkdownFragment } from '@/spheres/lib/renderBody';
 import ClassFeatureBlock from '@/pf1e/components/ClassFeatureBlock.astro';
 import ArchetypeSwapper from '@/pf1e/components/ArchetypeSwapper.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
@@ -88,6 +90,7 @@ interface Props {
   archetypeCollEntries: Map<string, any>;
   tagMap: ReadonlyMap<string, TagEntry>;
   bookMetaMap: ReadonlyMap<string, BookMeta>;
+  patchBooks: readonly string[];
   edition?: EditionInfo;
   /** Polished reworks replace the Ultimate class, traits, or archetypes */
   superseded: { cls: boolean; traits: Set<string>; archetypes: Set<string> };
@@ -241,6 +244,7 @@ export async function getStaticPaths() {
           sourceBook: bookMetaMap.get(cls.sourceBook),
           bookMetaMap,
           tagMap,
+          patchBooks: store.patchBooksOf('class', cls.system, cls.id),
           archetypes: allArchetypes,
           archetypeCollEntries,
           archetypeFeatures: classArchetypeFeatures,
@@ -272,6 +276,7 @@ const {
   sourceBook,
   bookMetaMap,
   tagMap,
+  patchBooks,
   archetypes = [],
   archetypeCollEntries = new Map(),
   archetypeFeatures = [],
@@ -290,27 +295,57 @@ function sourceTitle(sb: string): string | null {
   return bookMetaMap.get(sb)?.title ?? null;
 }
 
-type RenderedTrait = { trait: ClassTraitEntry; Content: any; sourceBookTitle: string | null };
-type RenderedFeature = { feature: ClassFeatureEntry; Content: any; traits: RenderedTrait[]; sourceBookTitle: string | null };
+const classEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  cls.edition,
+  cls.system,
+);
+
+type RenderedTrait = { trait: ClassTraitEntry; Content: any; bodyHtml?: string; sourceBookTitle: string | null };
+type RenderedFeature = { feature: ClassFeatureEntry; Content: any; bodyHtml?: string; traits: RenderedTrait[]; sourceBookTitle: string | null };
 
 async function renderEntryContent(collEntry: any): Promise<any> {
   return collEntry ? (await render(collEntry)).Content : null;
 }
 
 async function renderClassTrait(trait: ClassTraitEntry): Promise<RenderedTrait> {
+  const rendered = await renderEmbeddedMarkdownBody(
+    traitCollEntries.get(trait.id),
+    render,
+    {
+      edition: trait.edition ?? classEdition,
+      system: trait.system,
+      minHeadingDepth: 4,
+      headingIdPrefix: trait.id,
+    },
+  );
   return {
     trait,
-    Content: await renderEntryContent(traitCollEntries.get(trait.id)),
+    Content: rendered.Content,
+    bodyHtml: rendered.bodyHtml,
     sourceBookTitle: sourceTitle(trait.sourceBook),
   };
 }
 
 async function renderClassFeature(feature: ClassFeatureEntry): Promise<RenderedFeature> {
   const featureTraits = traitEntries.filter((trait) => trait.featureId === feature.id);
-  const traits = await Promise.all(featureTraits.map(renderClassTrait));
+  const [rendered, traits] = await Promise.all([
+    renderEmbeddedMarkdownBody(
+      featureCollEntries.get(feature.id),
+      render,
+      {
+        edition: feature.edition ?? classEdition,
+        system: feature.system,
+        minHeadingDepth: 3,
+        headingIdPrefix: feature.id,
+      },
+    ),
+    Promise.all(featureTraits.map(renderClassTrait)),
+  ]);
   return {
     feature,
-    Content: await renderEntryContent(featureCollEntries.get(feature.id)),
+    Content: rendered.Content,
+    bodyHtml: rendered.bodyHtml,
     traits,
     sourceBookTitle: sourceTitle(feature.sourceBook),
   };
@@ -368,11 +403,7 @@ const classProvenance = compactProvenance(
     supersededByPolished: superseded.cls,
   }),
 );
-const classEdition = resolveEffectivePowerEdition(
-  sourceBook,
-  cls.edition,
-  cls.system,
-);
+const patchBookTitles = resolvePatchBookTitles(patchBooks, bookMetaMap);
 
 const {
   archetypeLinks,
@@ -555,10 +586,11 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
         </>
       )}
 
-      {featureRendered.map(({ feature, Content, traits, sourceBookTitle }) => (
+      {featureRendered.map(({ feature, Content, bodyHtml, traits, sourceBookTitle }) => (
         <ClassFeatureBlock
           feature={feature}
           Content={Content}
+          bodyHtml={bodyHtml}
           sourceBookTitle={sourceBookTitle}
           traits={traits}
           tagMap={tagMap}
@@ -592,6 +624,9 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
 
     <aside class:list={["right-rail", hasOutline && "has-mobile-outline"]} aria-label="Page contents">
       <TableOfContents overview={tocOverview} groups={tocGroups} />
+      {patchBookTitles.map((bookTitle) => (
+        <ErrataNotice bookTitle={bookTitle} />
+      ))}
       <SourceBookCallout book={sourceBook} />
     </aside>
   </div>

@@ -163,7 +163,7 @@
     display: flex;
     align-items: center;
     background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     padding: 0 10px;
     min-height: 38px;
@@ -240,7 +240,7 @@
     display: inline-flex;
     align-items: stretch;
     flex-wrap: nowrap;
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     background: var(--clr-surface);
     overflow: hidden;
@@ -255,12 +255,14 @@
     cursor: pointer;
   }
   .sphere-seg-option + .sphere-seg-option {
-    border-left: 1px solid var(--clr-border);
+    border-left: 1px solid var(--clr-control-border);
   }
   .sphere-seg-option input {
     position: absolute;
     opacity: 0;
     inset: 0;
+    width: 100%;
+    height: 100%;
     margin: 0;
     cursor: pointer;
   }
@@ -293,6 +295,9 @@
     outline: 2px solid var(--clr-brand);
     outline-offset: -2px;
   }
+  .sphere-seg-option:hover > input:checked + span {
+    opacity: 0.9;
+  }
 
   .sphere-wb-selects {
     display: flex;
@@ -310,7 +315,7 @@
     font-weight: 600;
     color: var(--clr-text);
     background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     padding: 6px 28px 6px 10px;
     min-height: 36px;
@@ -436,13 +441,16 @@
   }
   .sphere-catalog .entry-card--collapsible[data-open="false"],
   .sphere-related .entry-card--collapsible[data-open="false"] {
-    contain-intrinsic-size: auto 76px;
+    contain-intrinsic-size: auto 84px;
   }
   @media (max-width: 768px) {
     .sphere-catalog .entry-card--collapsible[data-open="false"],
     .sphere-related .entry-card--collapsible[data-open="false"] {
-      contain-intrinsic-size: auto 152px;
+      contain-intrinsic-size: auto 160px;
     }
+  }
+  .sphere-page .entry-card--collapsible[data-open="false"] {
+    cursor: pointer;
   }
   .sphere-page .entry-card--collapsible:hover {
     border-color: color-mix(in srgb, var(--clr-active) 44%, var(--clr-border));
@@ -460,11 +468,14 @@
     gap: var(--sp-3);
     margin-bottom: 0;
     padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid transparent;
     user-select: none;
-    transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .entry-card--collapsible[data-open="true"] > .entry-card-summary {
-    border-bottom: 1px solid var(--clr-border);
+    border-bottom-color: var(--clr-border);
   }
   .entry-card-toggle {
     appearance: none;
@@ -566,13 +577,23 @@
   }
   .entry-card--collapsible
     > .entry-card-summary:has(.entry-card-toggle:hover)
+    .entry-chevron,
+  .entry-card--collapsible[data-open="false"]:has(> .entry-card-preview:hover)
+    > .entry-card-summary
     .entry-chevron {
     color: var(--clr-active);
   }
-  /* One-line preview of a closed card; the open body replaces it. */
+  .entry-card--collapsible[data-open="false"]:has(> .entry-card-preview:hover)
+    > .entry-card-summary
+    .entry-card-toggle::after {
+    background: color-mix(in srgb, var(--clr-active) 5%, transparent);
+  }
+  /* One-line preview of a closed card; rendered below the fixed-height header
+     so opening and closing never resizes .entry-card-summary. Uses margin
+     instead of bottom padding so -webkit-line-clamp cannot bleed into padding. */
   .entry-card-preview {
-    flex-basis: 100%;
-    margin: 0;
+    margin: 0 var(--sp-4) var(--sp-3);
+    padding: 0;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
@@ -584,11 +605,10 @@
     font-weight: 400;
     line-height: 1.4;
     color: var(--clr-muted);
+    cursor: pointer;
+    user-select: none;
   }
-  .entry-card--collapsible .entry-card-preview {
-    pointer-events: none;
-  }
-  .entry-card--collapsible[data-open="true"] .entry-card-preview {
+  .entry-card--collapsible[data-open="true"] > .entry-card-preview {
     display: none;
   }
   .entry-card-body {
@@ -597,6 +617,7 @@
   .entry-card--collapsible > .entry-card-body:not([hidden]) {
     display: block;
     padding: var(--sp-4) var(--sp-5);
+    content-visibility: visible;
   }
   .entry-card--collapsible > .entry-card-body[hidden] {
     display: none;

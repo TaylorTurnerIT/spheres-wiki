@@ -1,5 +1,6 @@
 import { visit } from "unist-util-visit";
 import { EXCLUDE_SENTINEL } from "@/core/lib/articleToc";
+import { normalizeVFilePath } from "@/core/lib/rehypeNormalizeHeadings";
 
 const ARTICLE_FILE_RE = /(?:^|\/)articles\/[^/]+\.md$/;
 const SOURCE_EMPHASIS_RE = /^\(Source:\s*([^)]+)\)\s*$/i;
@@ -26,23 +27,10 @@ interface VFileLike {
   history?: (string | URL)[];
 }
 
-function normalizeFilePath(raw: string | URL | undefined): string {
-  if (!raw) return "";
-  if (raw instanceof URL) return raw.pathname.replace(/\\/g, "/");
-  if (raw.startsWith("file://")) {
-    try {
-      return new URL(raw).pathname.replace(/\\/g, "/");
-    } catch {
-      return raw.replace(/\\/g, "/");
-    }
-  }
-  return raw.replace(/\\/g, "/");
-}
-
 function isArticleFile(file: VFileLike | undefined): boolean {
   const candidates = [file?.path, file?.history?.[0]];
   return candidates.some((candidate) =>
-    ARTICLE_FILE_RE.test(normalizeFilePath(candidate)),
+    ARTICLE_FILE_RE.test(normalizeVFilePath(candidate)),
   );
 }
 

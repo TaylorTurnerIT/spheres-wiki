@@ -85,6 +85,7 @@ export interface RenderedSphereDrawback {
   sourceBookTitle?: string;
   tagIds: string[];
   Content: unknown;
+  bodyHtml?: string;
   provenance?: string;
   summary?: string;
 }
@@ -593,11 +594,13 @@ export function buildRenderedSphereDrawbacks(
   tagMap: ReadonlyMap<string, TagEntry>,
   drawbackBodyMap?: Map<string, string>,
   supersededDrawbacks?: ReadonlySet<string>,
+  drawbackHtmlMap?: Map<string, string>,
 ): RenderedSphereDrawback[] {
   return drawbacks.map((d) => {
     const entryBook = bookMetaMap.get(d.sourceBook);
     const summary =
       extractEntrySummary(drawbackBodyMap?.get(d.id)) ?? undefined;
+    const bodyHtml = drawbackHtmlMap?.get(d.id);
     return {
       id: d.id,
       anchorId: `drawback-${d.id}`,
@@ -606,6 +609,7 @@ export function buildRenderedSphereDrawbacks(
       sourceBookTitle: entryBook?.title,
       tagIds: buildOrderedTagIds(d, bookMetaMap, tagMap),
       Content: drawbackContentMap.get(d.id),
+      ...(bodyHtml ? { bodyHtml } : {}),
       provenance: compactProvenance(
         classifyEntryProvenance(entryBook, d.edition, d.system, {
           supersededByPolished:
@@ -624,6 +628,7 @@ interface RenderedSphereCard {
   sourceBookTitle?: string;
   tagIds: string[];
   Content: unknown;
+  bodyHtml?: string;
   provenance?: string;
   summary?: string;
   catalogData: {
@@ -650,6 +655,8 @@ interface BuildRenderedSectionsInput {
   featById: Map<string, FeatEntry>;
   talentContentMap: Map<string, unknown>;
   featContentMap: Map<string, unknown>;
+  talentHtmlMap?: Map<string, string>;
+  featHtmlMap?: Map<string, string>;
   talentBodyMap?: Map<string, string>;
   featBodyMap?: Map<string, string>;
   entryFilterTags: Map<string, string[]>;
@@ -667,6 +674,7 @@ function resolveCardTarget(
   entry: TalentEntry | FeatEntry;
   href: string;
   content: unknown;
+  bodyHtml?: string;
   body?: string;
   tier: string;
 } | null {
@@ -677,6 +685,7 @@ function resolveCardTarget(
       entry: talent,
       href: url(`/${input.system}/${input.sphereId}/${talent.id}/`),
       content: input.talentContentMap.get(entryRef.id),
+      bodyHtml: input.talentHtmlMap?.get(entryRef.id),
       body: input.talentBodyMap?.get(entryRef.id),
       tier: talent.tier,
     };
@@ -687,6 +696,7 @@ function resolveCardTarget(
     entry: feat,
     href: url(getFeatUrl(feat, input.tagMap)),
     content: input.featContentMap.get(entryRef.id),
+    bodyHtml: input.featHtmlMap?.get(entryRef.id),
     body: input.featBodyMap?.get(entryRef.id),
     tier: "feat",
   };
@@ -709,7 +719,7 @@ function buildRenderedCard(
   const resolved = resolveCardTarget(entryRef, input);
   if (!resolved) return null;
 
-  const { entry, href, content, body, tier } = resolved;
+  const { entry, href, content, bodyHtml, body, tier } = resolved;
   const entryBook = input.bookMetaMap.get(entry.sourceBook);
   const summary = resolveCardSummary(entry, body);
   const superseded =
@@ -726,6 +736,7 @@ function buildRenderedCard(
       currentSphereId: input.sphereId,
     }),
     Content: content,
+    ...(bodyHtml ? { bodyHtml } : {}),
     provenance: compactProvenance(
       classifyEntryProvenance(entryBook, entry.edition, entry.system, {
         supersededByPolished:
