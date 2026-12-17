@@ -4,11 +4,16 @@ import {
   type BrowseState,
   compareLetters,
   compareNames,
+  compareRowsByNumber,
   compareRowsByPrice,
+  compareRowsByText,
+  DEFAULT_SORT,
   EMPTY_STATE,
   hasActiveBrowseFilters,
   letterOf,
+  nextSortState,
   parseBrowseParams,
+  parseNumericSortValue,
   parsePagesHash,
   pickScrubLetter,
   rowMatches,
@@ -244,6 +249,99 @@ describe("compareRowsByPrice", () => {
       "free",
       "artifact",
       "bonus",
+    ]);
+  });
+});
+
+describe("column sort state and comparators", () => {
+  it("toggles active column direction and starts new columns ascending", () => {
+    const nameDesc = nextSortState(DEFAULT_SORT, "name");
+    expect(nameDesc).toEqual({ column: "name", direction: "desc" });
+    expect(nextSortState(nameDesc, "name")).toEqual({
+      column: "name",
+      direction: "asc",
+    });
+
+    const priceAsc = nextSortState(nameDesc, "price");
+    expect(priceAsc).toEqual({ column: "price", direction: "asc" });
+    expect(nextSortState(priceAsc, "price")).toEqual({
+      column: "price",
+      direction: "desc",
+    });
+  });
+
+  it("extracts leading numeric sort values from CL, Hit Die, and numbers", () => {
+    expect(parseNumericSortValue("3rd")).toBe(3);
+    expect(parseNumericSortValue("18th")).toBe(18);
+    expect(parseNumericSortValue("1st or higher")).toBe(1);
+    expect(parseNumericSortValue("d6")).toBe(6);
+    expect(parseNumericSortValue("d12")).toBe(12);
+    expect(parseNumericSortValue("1,500")).toBe(1500);
+    expect(parseNumericSortValue("Varies")).toBeNull();
+    expect(parseNumericSortValue("—")).toBeNull();
+    expect(parseNumericSortValue("")).toBeNull();
+  });
+
+  it("sorts numeric values ascending and descending with missing values last", () => {
+    const rows = [
+      { name: "unknown", value: null },
+      { name: "ten", value: 10 },
+      { name: "three b", value: 3 },
+      { name: "three a", value: 3 },
+      { name: "one", value: 1 },
+    ];
+    const order = (direction: "asc" | "desc") =>
+      [...rows]
+        .sort((a, b) =>
+          compareRowsByNumber(a.value, b.value, a.name, b.name, direction),
+        )
+        .map((r) => r.name);
+    expect(order("asc")).toEqual([
+      "one",
+      "three a",
+      "three b",
+      "ten",
+      "unknown",
+    ]);
+    expect(order("desc")).toEqual([
+      "ten",
+      "three a",
+      "three b",
+      "one",
+      "unknown",
+    ]);
+  });
+
+  it("sorts text values naturally and keeps blanks last in both directions", () => {
+    const rows = [
+      { name: "no slot", text: "—" },
+      { name: "neck", text: "Neck" },
+      { name: "belt b", text: "Belt" },
+      { name: "belt a", text: "belt" },
+      { name: "empty", text: "" },
+      { name: "wrists", text: "Wrists" },
+    ];
+    const order = (direction: "asc" | "desc") =>
+      [...rows]
+        .sort((a, b) =>
+          compareRowsByText(a.text, b.text, a.name, b.name, direction),
+        )
+        .map((r) => r.name);
+    expect(order("asc")).toEqual([
+      "belt a",
+      "belt b",
+      "neck",
+      "wrists",
+      "empty",
+      "no slot",
+    ]);
+    expect(order("desc")).toEqual([
+      "wrists",
+      "neck",
+      "belt a",
+      "belt b",
+      "empty",
+      "no slot",
     ]);
   });
 });

@@ -41,10 +41,6 @@ beforeEach(() => {
     <div data-browse-root="feats" data-tail-url="/feats/data.json" data-search-text-url="/feats/search-text.json">
       <h1 id="feats-heading" data-browse-noun="Feats">Browse All Feats</h1>
       <input id="feats-search" />
-      <select id="feats-sort">
-        <option value="asc">A-Z</option>
-        <option value="desc">Z-A</option>
-      </select>
       <input id="feats-desc" type="checkbox" />
       <select id="feats-system"><option value=""></option></select>
       <select id="feats-category"><option value=""></option></select>
@@ -53,6 +49,13 @@ beforeEach(() => {
       <div id="feats-empty" hidden><span class="browse-empty-msg"></span></div>
       <div id="feats-table">
         <table>
+          <thead>
+            <tr>
+              <th data-sort-col="name" data-sort-type="text" aria-sort="ascending">
+                <button type="button" data-sort-trigger="name">Name</button>
+              </th>
+            </tr>
+          </thead>
           <tbody class="browse-letter-group" data-letter="A">
             <tr class="browse-row power" data-name="alpha" data-search="alpha" data-system="power" data-category="general" data-tags="" data-href="/power/feats/general/alpha/">
               <td>Alpha</td>
@@ -295,10 +298,11 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     await flush();
 
     // User switches to descending sort before the tail finishes loading
-    const sort = document.querySelector<HTMLSelectElement>("#feats-sort");
-    if (!sort) throw new Error("Missing sort select");
-    sort.value = "desc";
-    sort.dispatchEvent(new Event("change"));
+    const nameSort = document.querySelector<HTMLButtonElement>(
+      '[data-sort-trigger="name"]',
+    );
+    if (!nameSort) throw new Error("Missing name sort button");
+    nameSort.click();
 
     idleCallback({ didTimeout: false, timeRemaining: () => 50 });
     await new Promise((resolve) => setTimeout(resolve, 20));
@@ -312,6 +316,11 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
 
     expect(letters).toEqual(["Z", "A"]);
     expect(names).toEqual(["zebra feat", "alpha", "aardvark feat"]);
+    expect(
+      document
+        .querySelector('[data-sort-col="name"]')
+        ?.getAttribute("aria-sort"),
+    ).toBe("descending");
   });
 });
 
@@ -688,18 +697,22 @@ describe("browseFilterClient mobile A–Z scrubbing", () => {
   });
 });
 
-describe("browseFilterClient catalog endpoints and price sort", () => {
+describe("browseFilterClient catalog endpoints and column sort", () => {
   const columns = [
     { key: "name", label: "Name", kind: "name" },
     { key: "category", label: "Category", kind: "text" },
     { key: "tags", label: "Tags", kind: "tags" },
     { key: "slot", label: "Slot", kind: "text" },
-    { key: "price", label: "Price", kind: "text" },
-    { key: "cl", label: "CL", kind: "text" },
+    { key: "price", label: "Price", kind: "text", sortType: "price" },
+    { key: "cl", label: "CL", kind: "text", sortType: "number" },
     { key: "summary", label: "Summary", kind: "summary" },
   ];
 
-  const tailRow = (name: string, price?: number) => ({
+  const tailRow = (
+    name: string,
+    price?: number,
+    overrides: Partial<{ slot: string; cl: string; category: string }> = {},
+  ) => ({
     n: name,
     u: `/power/magic-items/charm/${name.toLowerCase()}/`,
     sys: "power",
@@ -710,10 +723,10 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     t: ["magic-item", "charm-item", "scaling"],
     dtg: ["magic-item", "scaling"],
     c: {
-      category: "Charm",
-      slot: "Neck <tag>",
+      category: overrides.category ?? "Charm",
+      slot: overrides.slot ?? "Neck <tag>",
       price: price === undefined ? "Artifact" : `${price} gp`,
-      cl: "3rd",
+      cl: overrides.cl ?? "3rd",
     },
     p: "",
     m: "",
@@ -732,13 +745,38 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     document
       .getElementById("feats-table")
       ?.setAttribute("data-columns", JSON.stringify(columns));
-    document.querySelector(".browse-row")?.setAttribute("data-price", "500");
-    document
-      .getElementById("feats-sort")
-      ?.insertAdjacentHTML(
-        "beforeend",
-        '<option value="price-asc">Low</option><option value="price-desc">High</option>',
-      );
+    const table = document.querySelector("#feats-table table");
+    if (table) {
+      table.querySelector("thead")?.remove();
+      const thead = document.createElement("thead");
+      const tr = document.createElement("tr");
+      for (const col of columns) {
+        const th = document.createElement("th");
+        th.dataset.sortCol = col.key;
+        th.dataset.sortType = col.sortType ?? "text";
+        th.setAttribute("aria-sort", col.key === "name" ? "ascending" : "none");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.sortTrigger = col.key;
+        btn.textContent = col.label;
+        th.appendChild(btn);
+        tr.appendChild(th);
+      }
+      thead.appendChild(tr);
+      table.prepend(thead);
+    }
+    const alphaRow = document.querySelector<HTMLElement>(".browse-row");
+    if (alphaRow) {
+      alphaRow.setAttribute("data-price", "500");
+      alphaRow.innerHTML =
+        '<td class="browse-cell browse-cell-name"><span class="browse-cell-label">Name</span>Alpha</td>' +
+        '<td class="browse-cell browse-cell-category"><span class="browse-cell-label">Category</span>Wondrous</td>' +
+        '<td class="browse-cell browse-cell-tags"><span class="browse-cell-label">Tags</span><span class="browse-tag-list"><a class="talent-tag">Power</a></span></td>' +
+        '<td class="browse-cell browse-cell-slot"><span class="browse-cell-label">Slot</span>Belt</td>' +
+        '<td class="browse-cell browse-cell-price"><span class="browse-cell-label">Price</span>500 gp</td>' +
+        '<td class="browse-cell browse-cell-cl"><span class="browse-cell-label">CL</span>10th</td>' +
+        '<td class="browse-cell browse-cell-summary"><span class="browse-cell-label">Summary</span><span class="browse-blank">—</span></td>';
+    }
     document
       .getElementById("feats-table")
       ?.insertAdjacentHTML(
@@ -751,7 +789,11 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
         cap: 1,
         total: 4,
         labels: {},
-        tail: [tailRow("Bauble", 900), tailRow("Crown"), tailRow("Dice", 100)],
+        tail: [
+          tailRow("Bauble", 900, { slot: "Wrists", cl: "18th" }),
+          tailRow("Crown", undefined, { slot: "", cl: "Varies" }),
+          tailRow("Dice", 100, { slot: "Neck <tag>", cl: "3rd" }),
+        ],
       }),
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -765,19 +807,30 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
       document.querySelectorAll<HTMLElement>(".browse-row"),
       (row) => row.dataset.name,
     );
+  const ariaSort = (colKey: string) =>
+    document
+      .querySelector(`[data-sort-col="${colKey}"]`)
+      ?.getAttribute("aria-sort");
 
-  async function sortBy(value: string): Promise<void> {
-    const sort = document.getElementById("feats-sort") as HTMLSelectElement;
-    sort.value = value;
-    sort.dispatchEvent(new Event("change"));
+  async function clickSort(colKey: string): Promise<void> {
+    const btn = document.querySelector<HTMLButtonElement>(
+      `[data-sort-trigger="${colKey}"]`,
+    );
+    if (!btn) throw new Error(`Missing sort trigger for ${colKey}`);
+    btn.click();
     await settle();
   }
 
-  it("loads the whole tail from the catalog's URL before a price sort", async () => {
-    await sortBy("price-asc");
+  it("loads the whole tail from the catalog's URL before a price column sort", async () => {
+    expect(ariaSort("name")).toBe("ascending");
+    expect(ariaSort("price")).toBe("none");
+
+    await clickSort("price");
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/items/data.json");
     expect(names()).toEqual(["dice", "alpha", "bauble", "crown"]);
+    expect(ariaSort("price")).toBe("ascending");
+    expect(ariaSort("name")).toBe("none");
     expect(
       document.querySelectorAll(".browse-flat-group .browse-row"),
     ).toHaveLength(4);
@@ -791,8 +844,29 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
       document.querySelector<HTMLButtonElement>("[data-letter-jump]")?.disabled,
     ).toBe(true);
 
-    await sortBy("price-desc");
+    await clickSort("price");
     expect(names()).toEqual(["bauble", "alpha", "dice", "crown"]);
+    expect(ariaSort("price")).toBe("descending");
+  });
+
+  it("sorts text and numeric columns with blanks last and updates aria-sort", async () => {
+    await clickSort("slot");
+    expect(names()).toEqual(["alpha", "dice", "bauble", "crown"]);
+    expect(ariaSort("slot")).toBe("ascending");
+    expect(ariaSort("name")).toBe("none");
+
+    await clickSort("slot");
+    expect(names()).toEqual(["bauble", "dice", "alpha", "crown"]);
+    expect(ariaSort("slot")).toBe("descending");
+
+    await clickSort("cl");
+    expect(names()).toEqual(["dice", "alpha", "bauble", "crown"]);
+    expect(ariaSort("cl")).toBe("ascending");
+    expect(ariaSort("slot")).toBe("none");
+
+    await clickSort("cl");
+    expect(names()).toEqual(["bauble", "alpha", "dice", "crown"]);
+    expect(ariaSort("cl")).toBe("descending");
   });
 
   /** Whether each letter group was hidden when it first entered the table. */
@@ -814,7 +888,7 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
 
   it("keeps new letter groups hidden while a price sort loads the tail", async () => {
     const added = watchNewLetterGroups();
-    await sortBy("price-asc");
+    await clickSort("price");
 
     expect(added).toEqual({ B: true, C: true, D: true });
   });
@@ -828,7 +902,7 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
   });
 
   it("filters the price order and restores the letter groups afterwards", async () => {
-    await sortBy("price-asc");
+    await clickSort("price");
     const search = document.getElementById("feats-search") as HTMLInputElement;
     search.value = "dice";
     search.dispatchEvent(new Event("input"));
@@ -840,18 +914,20 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     search.value = "";
     search.dispatchEvent(new Event("input"));
     await new Promise((resolve) => setTimeout(resolve, 260));
-    await sortBy("asc");
+    await clickSort("name");
 
     expect(flat?.hidden).toBe(true);
     expect(flat?.children).toHaveLength(0);
     expect(names()).toEqual(["alpha", "bauble", "crown", "dice"]);
+    expect(ariaSort("name")).toBe("ascending");
+    expect(ariaSort("price")).toBe("none");
     expect(
       document.querySelector<HTMLButtonElement>("[data-letter-jump]")?.disabled,
     ).toBe(false);
   });
 
   it("renders tail rows with declarative columns, escaped cells, and zero fake tag pills", async () => {
-    await sortBy("price-asc");
+    await clickSort("price");
     const row = document.querySelector<HTMLElement>('[data-name="dice"]');
     expect(row?.dataset.price).toBe("100");
     expect(row?.dataset.tags).toBe("magic-item charm-item scaling");
@@ -917,7 +993,7 @@ describe("browseFilterClient catalog endpoints and price sort", () => {
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
 
-    await sortBy("price-asc");
+    await clickSort("price");
     const vorpalTip = document.querySelector<HTMLButtonElement>(
       '[data-name="vorpal"] .browse-detail-tip',
     );
@@ -1003,7 +1079,6 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
       <div data-browse-root="tags">
         <h1 id="tags-heading" data-browse-noun="Tags">Browse All Tags</h1>
         <input id="tags-search" />
-        <select id="tags-sort"><option value="asc">A-Z</option></select>
         <button id="tags-reset" type="button">Reset</button>
         <div id="tags-empty" hidden><span class="browse-empty-msg"></span></div>
         <div id="tags-table">
@@ -1041,7 +1116,6 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
           <option value="rules">Rules &amp; Subsystems</option>
           <option value="prestige-classes">Prestige Classes</option>
         </select>
-        <select id="pages-sort"><option value="asc">A-Z</option></select>
         <button id="pages-reset" type="button">Reset</button>
         <div id="pages-empty" hidden><span class="browse-empty-msg"></span></div>
         <div id="pages-table">
@@ -1216,15 +1290,16 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     const activeText = document.getElementById(
       "feats-active-text",
     ) as HTMLElement;
-    const sort = document.getElementById("feats-sort") as HTMLSelectElement;
+    const nameSort = document.querySelector<HTMLButtonElement>(
+      '[data-sort-trigger="name"]',
+    ) as HTMLButtonElement;
     const search = document.getElementById("feats-search") as HTMLInputElement;
 
     expect(countEl.hidden).toBe(false);
     expect(countEl.textContent).toBe("Showing 2 feats");
     expect(activeBar.hidden).toBe(true);
 
-    sort.value = "desc";
-    sort.dispatchEvent(new Event("change"));
+    nameSort.click();
     await flush();
     expect(
       Array.from(
@@ -1232,6 +1307,11 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
         (r) => r.dataset.name,
       ),
     ).toEqual(["beta", "alpha"]);
+    expect(
+      document
+        .querySelector('[data-sort-col="name"]')
+        ?.getAttribute("aria-sort"),
+    ).toBe("descending");
 
     search.value = "alpha";
     search.dispatchEvent(new Event("input"));
@@ -1241,7 +1321,11 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(activeText.textContent).toBe("Showing 1 of 2 feats");
 
     document.getElementById("feats-active-reset")?.click();
-    expect(sort.value).toBe("asc");
+    expect(
+      document
+        .querySelector('[data-sort-col="name"]')
+        ?.getAttribute("aria-sort"),
+    ).toBe("ascending");
     expect(
       Array.from(
         document.querySelectorAll<HTMLElement>(".browse-row"),
@@ -1300,9 +1384,10 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     await flush();
     expect(fetchMock).not.toHaveBeenCalled();
 
-    const sort = document.getElementById("feats-sort") as HTMLSelectElement;
-    sort.value = "desc";
-    sort.dispatchEvent(new Event("change"));
+    const nameSort = document.querySelector<HTMLButtonElement>(
+      '[data-sort-trigger="name"]',
+    ) as HTMLButtonElement;
+    nameSort.click();
     await new Promise((resolve) => setTimeout(resolve, 30));
 
     expect(fetchMock).toHaveBeenCalledTimes(1);

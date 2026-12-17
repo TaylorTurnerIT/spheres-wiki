@@ -17,8 +17,8 @@
  * attribute on rows and letter groups — no scoped-CSS class is injected by JS,
  * so no `:global()` gymnastics are needed (V50). Callers pass an explicit
  * `columns` array (defaulting to the 4-column `/feats/` layout); `data-columns`
- * communicates the exact column contract to `browseFilterClient.ts`. A price
- * sort moves the rows into one flat `<tbody>`.
+ * communicates the exact column contract to `browseFilterClient.ts`. Sorting
+ * by any column other than Name moves the rows into one flat `<tbody>`.
  */
 import { wikiSiteConfig } from "virtual:wiki-config/site";
 import BrowseCell, { type PreparedTextCell } from "@/core/components/BrowseCell.astro";
@@ -32,8 +32,11 @@ import {
   type BrowseColumn,
   type BrowseTableRow,
   browseColumnClass,
-  browseSearchText,
   DEFAULT_BROWSE_COLUMNS,
+  resolveColumnSortType,
+} from "@/core/lib/browseColumns";
+import {
+  browseSearchText,
   rowCellText,
   rowCellTooltip,
   serializeBrowseColumns,
@@ -69,6 +72,31 @@ const textColumns = columns.filter((col) => col.kind === "text");
 const serializedColumns = JSON.stringify(serializeBrowseColumns(columns));
 const serializedSystems = JSON.stringify(buildClientSystemsMap());
 const isDense = columns.length >= 6;
+const countText =
+  rows.length < allNames.length
+    ? `Showing ${rows.length}+ of ${allNames.length} entries`
+    : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`;
+
+const headerColumns = columns.map((col) => {
+  const isSortable = col.sortable !== false;
+  const ariaSort = isSortable
+    ? col.kind === "name"
+      ? ("ascending" as const)
+      : ("none" as const)
+    : undefined;
+  return {
+    key: col.key,
+    label: col.label,
+    isSortable,
+    thClass: isSortable
+      ? `${browseColumnClass(col)} browse-th-sortable`
+      : browseColumnClass(col),
+    style: col.width ? `--col-w:${col.width}` : undefined,
+    sortCol: isSortable ? col.key : undefined,
+    sortType: isSortable ? resolveColumnSortType(col) : undefined,
+    ariaSort,
+  };
+});
 
 type PreparedRow = {
   row: BrowseTableRow;
@@ -136,9 +164,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   </nav>
   {!showDescToggle && (
     <p class={`browse-count-summary ${browseCountSummaryClass}`} id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
-      {rows.length < allNames.length
-        ? `Showing ${rows.length}+ of ${allNames.length} entries`
-        : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
+      {countText}
     </p>
   )}
 </div>
@@ -147,9 +173,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 {showDescToggle && (
   <div class="browse-table-bar" data-pagefind-ignore>
     <p class={`browse-count-summary ${browseCountSummaryClass}`} id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
-      {rows.length < allNames.length
-        ? `Showing ${rows.length}+ of ${allNames.length} entries`
-        : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
+      {countText}
     </p>
     <div class="browse-desc-wrap">
       <label class="browse-desc-toggle">
@@ -178,12 +202,33 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   <table class:list={["browse-table", isDense && "browse-table--dense"]}>
     <thead>
       <tr>
-        {columns.map((col) => (
+        {headerColumns.map((col) => (
           <th
             scope="col"
-            class={browseColumnClass(col)}
-            style={col.width ? `width:${col.width}` : undefined}
-          >{col.label}</th>
+            class={col.thClass}
+            style={col.style}
+            data-sort-col={col.sortCol}
+            data-sort-type={col.sortType}
+            aria-sort={col.ariaSort}
+          >
+            {col.isSortable ? (
+              <button
+                type="button"
+                class="browse-sort-btn"
+                data-sort-trigger={col.key}
+                aria-label={`Sort by ${col.label}`}
+              >
+                <span class="browse-sort-label">{col.label}</span>
+                <span class="browse-sort-icon" aria-hidden="true">
+                  <svg class="browse-sort-arrow browse-sort-arrow--both" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 4.5L6 1.75L8.75 4.5" /><path d="M3.25 7.5L6 10.25L8.75 7.5" /></svg>
+                  <svg class="browse-sort-arrow browse-sort-arrow--asc" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V2.25" /><path d="M3 5.25L6 2.25L9 5.25" /></svg>
+                  <svg class="browse-sort-arrow browse-sort-arrow--desc" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v7.75" /><path d="M3 6.75L6 9.75L9 6.75" /></svg>
+                </span>
+              </button>
+            ) : (
+              col.label
+            )}
+          </th>
         ))}
       </tr>
     </thead>
@@ -255,9 +300,88 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     top: 0;
     background: var(--clr-bg);
     z-index: 1;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
   }
   .browse-table thead th:first-child {
     border-left: 3px solid var(--clr-border);
+  }
+  .browse-table thead th.browse-th-sortable {
+    padding: 0;
+  }
+  .browse-sort-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    padding: 8px 12px;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .browse-sort-btn:hover,
+  .browse-sort-btn:focus-visible {
+    background: color-mix(in srgb, var(--clr-active) 13%, var(--clr-bg));
+    color: var(--clr-active);
+    box-shadow: inset 0 -2px 0 var(--clr-active);
+  }
+  .browse-sort-btn:active {
+    background: color-mix(in srgb, var(--clr-active) 22%, var(--clr-bg));
+    color: var(--clr-active);
+    box-shadow: inset 0 -2px 0 var(--clr-active);
+  }
+  .browse-sort-btn:focus-visible {
+    outline: 2px solid var(--clr-active);
+    outline-offset: -2px;
+  }
+  .browse-sort-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--clr-muted);
+    opacity: 0.55;
+    transition:
+      color 0.15s ease,
+      opacity 0.15s ease;
+  }
+  .browse-sort-arrow {
+    display: none;
+  }
+  .browse-th-sortable[aria-sort="none"] .browse-sort-arrow--both,
+  .browse-th-sortable[aria-sort="ascending"] .browse-sort-arrow--asc,
+  .browse-th-sortable[aria-sort="descending"] .browse-sort-arrow--desc {
+    display: block;
+  }
+  .browse-table thead th.browse-th-sortable[aria-sort="ascending"],
+  .browse-table thead th.browse-th-sortable[aria-sort="descending"] {
+    background: color-mix(in srgb, var(--clr-active) 7%, var(--clr-bg));
+    color: var(--clr-active);
+    border-bottom-color: var(--clr-active);
+  }
+  .browse-th-sortable[aria-sort="ascending"] .browse-sort-icon,
+  .browse-th-sortable[aria-sort="descending"] .browse-sort-icon {
+    color: var(--clr-active);
+    opacity: 1;
+  }
+  .browse-sort-btn:hover .browse-sort-icon,
+  .browse-sort-btn:active .browse-sort-icon,
+  .browse-sort-btn:focus-visible .browse-sort-icon {
+    color: var(--clr-active);
+    opacity: 1;
   }
   .browse-row {
     transition: background-color 0.15s ease;
@@ -286,6 +410,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   /* Desktop & tablet layout: vertical column borders + sticky header below site header */
   @media (min-width: 769px) {
     .browse-table thead th {
+      width: var(--col-w, auto);
       top: var(--header-h);
       border-right: 1px solid var(--clr-border);
     }
@@ -293,7 +418,8 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       border-right: 1px solid var(--clr-border);
       overflow-wrap: break-word;
     }
-    .browse-table--dense thead th,
+    .browse-table--dense thead th:not(.browse-th-sortable),
+    .browse-table--dense .browse-sort-btn,
     .browse-table--dense .browse-cell {
       padding: 8px 9px;
     }
@@ -488,9 +614,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       /* Keeps the cards clear of the fixed index rail. */
       padding-right: 28px;
     }
-    .browse-table thead {
-      display: none;
-    }
     .browse-table,
     .browse-table tbody,
     .browse-table tr,
@@ -498,6 +621,46 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     .browse-table td {
       display: block;
       width: 100%;
+    }
+    .browse-table thead {
+      display: block;
+      margin-bottom: var(--sp-2);
+    }
+    .browse-table thead tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .browse-table thead th {
+      display: none;
+      width: auto;
+      position: static;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .browse-table thead th:first-child {
+      border-left: 0;
+    }
+    .browse-table thead th.browse-th-sortable {
+      display: inline-flex;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      background: var(--clr-bg);
+      overflow: hidden;
+    }
+    .browse-table thead th.browse-th-sortable[aria-sort="ascending"],
+    .browse-table thead th.browse-th-sortable[aria-sort="descending"] {
+      border-color: var(--clr-active);
+      background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-bg));
+    }
+    .browse-sort-btn {
+      width: auto;
+      height: auto;
+      padding: 6px 10px;
+      min-width: 44px;
+      min-height: 44px;
     }
     .browse-jump-row {
       flex-direction: column;

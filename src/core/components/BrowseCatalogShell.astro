@@ -35,7 +35,6 @@ interface Props {
   deferTail?: boolean;
   tailStatusText?: string;
   searchTextUrl?: string;
-  sortOptions?: BrowseOption[];
   rows: BrowseTableRow[];
   ssrCap?: number;
   allNames?: string[];
@@ -67,7 +66,6 @@ const {
   deferTail = false,
   tailStatusText,
   searchTextUrl,
-  sortOptions,
   rows,
   ssrCap,
   allNames: allNamesProp,
@@ -114,7 +112,6 @@ const Heading = headingTag;
         tailUrl={tailUrl}
         deferTail={deferTail}
         searchTextUrl={searchTextUrl}
-        sortOptions={sortOptions}
       >
         <Fragment slot="heading">
           {Astro.slots.has("heading") ? (

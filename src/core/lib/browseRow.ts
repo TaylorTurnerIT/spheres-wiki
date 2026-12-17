@@ -12,20 +12,15 @@ import {
   type BrowseOption,
   type BrowseRow,
   type BrowseTableRow,
-  browseColumnClass,
-  DEFAULT_BROWSE_COLUMNS,
 } from "@/core/lib/browseColumns";
 import { compactProvenance } from "@/core/lib/preferencesUi";
 
 export {
   BROWSE_SSR_CAP,
   type BrowseColumn,
-  type BrowseDetailTooltip,
   type BrowseOption,
   type BrowseRow,
   type BrowseTableRow,
-  browseColumnClass,
-  DEFAULT_BROWSE_COLUMNS,
 };
 
 type BrowseTagMeta = Pick<CoreTagMeta, "label"> & { priority?: number };
@@ -73,12 +68,19 @@ export function bodyToSearchText(body: string | undefined): string {
 
 export function serializeBrowseColumns(
   columns: readonly BrowseColumn[],
-): Array<Pick<BrowseColumn, "key" | "label" | "kind" | "className">> {
-  return columns.map(({ key, label, kind, className }) => ({
+): Array<
+  Pick<
+    BrowseColumn,
+    "key" | "label" | "kind" | "className" | "sortType" | "sortable"
+  >
+> {
+  return columns.map(({ key, label, kind, className, sortType, sortable }) => ({
     key,
     label,
     kind,
     ...(className ? { className } : {}),
+    ...(sortType ? { sortType } : {}),
+    ...(sortable === false ? { sortable: false } : {}),
   }));
 }
 

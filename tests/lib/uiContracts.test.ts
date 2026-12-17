@@ -323,6 +323,11 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       /browse-jump-row[\s\S]*-jump`[\s\S]*<\/nav>[\s\S]*class="browse-table-bar"[\s\S]*browse-count-summary[\s\S]*<label class="browse-desc-toggle">/,
     );
     expect(controls).not.toContain("-desc`");
+    expect(controls).not.toContain("-sort`");
+    expect(table).toContain("data-sort-col={col.sortCol}");
+    expect(table).toContain("browse-sort-arrow--both");
+    expect(table).toContain("browse-sort-arrow--asc");
+    expect(table).toContain("browse-sort-arrow--desc");
     expect(feats).not.toContain("feats-intro");
     // The browse heading is the page's only title.
     expect(feats).not.toContain('<h1 class="page-title"');
