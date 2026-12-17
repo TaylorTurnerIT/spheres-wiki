@@ -177,6 +177,19 @@ function checkComponentIdioms(rootDir, scopes, opts, failures) {
 function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
   const { srcFiles, astroFiles } = scopes;
 
+  const cssAndAstroFiles = srcFiles.filter((f) =>
+    /\.(css|css\.ts|astro)$/.test(f),
+  );
+  pushGroup(
+    failures,
+    "Pill border-radius (`var(--radius-pill)` / `999px`) is banned — use var(--radius-sm) / var(--radius-md) for controls or 50% for circles:",
+    findMatches(
+      rootDir,
+      cssAndAstroFiles,
+      /border-radius:\s*(?:var\(--radius-pill\)|999\d*px)/,
+    ),
+  );
+
   pushGroup(
     failures,
     "V49: inline class roster markup — use ClassRoster.astro:",
