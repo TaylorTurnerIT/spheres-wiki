@@ -34,8 +34,8 @@ Supporting both PF1e Spheres (`spheres.wiki`), D&D 5e Spheres (`5e.spheres.wiki`
 | --- | --- | --- |
 | **`spheres.wiki`** | `@spheres-wiki/pf1e` | `@spheres-wiki/spheres` |
 | **`5e.spheres.wiki`** | `@spheres-wiki/dnd5e` | `@spheres-wiki/spheres` |
+| **`mythic.spheres.wiki`** *(Priority PF1e Partner)* | `@spheres-wiki/pf1e` | Mythic (site-local + cross-links to `spheres.wiki`) |
 | **`kineticist.spheres.wiki`** | `@spheres-wiki/pf1e` | Kineticist (site-local) |
-| **`arcforge.spheres.wiki`** | `@spheres-wiki/pf1e` | Arcforge (site-local + cross-links to `spheres.wiki`) |
 
 No shared UI or build logic should be copy-pasted across repositories.
 
@@ -95,19 +95,18 @@ See [wiki-federation-plan.md](./wiki-federation-plan.md#4-zero-cost-cloudflare-h
 
 Beyond the core PF1e Spheres wiki (`spheres.wiki`), the existing original Wikidot content and Drop Dead Studios' sibling 5e Wikidot map directly onto **12 proposed partner and sister wikis**:
 
-### Tier A — Flagship Sister Edition & Pilot Partner Wikis
+### Tier A — Priority Sister Edition & First Partner Wikis
 
 | Proposed Subdomain | Wiki Name | Base Ruleset & Packages | Source / Existing Archive | Scope & Notes |
 | --- | --- | --- | --- | --- |
-| **`5e.spheres.wiki`** | **Spheres 5e Wiki** | D&D 5e (`core` + `spheres` + `dnd5e`) | `spheres5e.wikidot.com` (same Wikidot markup as PF1e) | Drop Dead Studios *Spheres of Power 5e*, *Spheres of Might 5e*, *Spheres of Guile 5e* / expansions. Reuses Sphere icons, talent grouping, and Tradition Builder (for both Casting & Martial Traditions); adds 5e Subclass Picker, Proficiency Bonus tables, Backgrounds, Variants, and `ogl-1.0a` / `cc-by-4.0` license checks. At ~3,000–5,000 pages, fits easily inside Cloudflare Workers Static Assets Free (`< 20,000` files, `$0/mo`). |
-| **`kineticist.spheres.wiki`** | **Kineticist Wiki** *(Pilot #1)* | PF1e (`core` + `pf1e`) | `other-options-archive/other-options/` (58+ Kineticist articles already archived) | *Kineticists of Porphyra I–IV* and *Legendary Kineticists I–II*: 12 elements, simple/composite blasts, elemental defenses, infusions, utility wild talents, 30+ archetypes, feats, spells, magic items, plus a streamlined Kineticist Builder. |
-| **`arcforge.spheres.wiki`** | **Arcforge Wiki** | PF1e (`core` + `pf1e`) | Legendary Games *Arcforge* line (695 Spheres entries stay canonical on `spheres.wiki`) | Non-Spheres PF1e Arcforge tech, psionics, classes, and campaign setting rules, cross-linking to `spheres.wiki` via `@spheres:...` for *Arcforge: Players Compendium*, *Gleam of Eternity*, *Spheres Left Behind*, *Spheres of Influence*, and *Universe Cyclopedia*. |
+| **`mythic.spheres.wiki`** | **Mythic Rules Wiki** *(Priority PF1e Partner, `#342`)* | PF1e (`core` + `pf1e`) | `mythic-rules-archive/mythic/articles/` (**394 files** already archived) | 11 Mythic Paths (6 core + Universal + Psionic + Genius, Living Saint, Overmind, Stranger), 28+ Mythic Class Options pages, 19 Mythic Feat collections, 14 Mythic Spell & Psionic Power collections, Mythic Magic Items/Curses/Traps/Rules, and **296 Mythic Monsters (`CR`/`MR`)**; cross-links to the 4 *Mythic Spheres* books on `spheres.wiki`. |
+| **`5e.spheres.wiki`** | **Spheres 5e Wiki** (`#340`) | D&D 5e (`core` + `spheres` + `dnd5e`) | `spheres5e.wikidot.com` (same Wikidot markup as PF1e) | Drop Dead Studios *Spheres of Power 5e*, *Spheres of Might 5e*, *Spheres of Guile 5e* / expansions. Reuses Sphere icons, talent grouping, and Tradition Builder (for both Casting & Martial Traditions); adds 5e Subclass Picker, Proficiency Bonus tables, Backgrounds, Variants, and `ogl-1.0a` / `cc-by-4.0` license checks. At ~3,000–5,000 pages, fits easily inside Cloudflare Workers Static Assets Free (`< 20,000` files, `$0/mo`). |
+| **`kineticist.spheres.wiki`** | **Kineticist Wiki** | PF1e (`core` + `pf1e`) | `other-options-archive/other-options/` (58+ Kineticist articles already archived) | *Kineticists of Porphyra I–IV* and *Legendary Kineticists I–II*: 12 elements, simple/composite blasts, elemental defenses, infusions, utility wild talents, 30+ archetypes, feats, spells, magic items, plus a streamlined Kineticist Builder. |
 
-### Tier B — Dedicated PF1e Subsystem Partner Wikis (Already Archived in `src/content/`)
+### Tier B — Dedicated PF1e Subsystem & Publisher Partner Wikis (Lower Priority)
 
 | Proposed Subdomain | Wiki Name | Current Archive Directory | Entries | Publisher / Source | Notes & Cross-Links |
 | --- | --- | --- | ---: | --- | --- |
-| **`mythic.spheres.wiki`** | **Mythic Rules Wiki** | `mythic-rules-archive/mythic/` | 394 | Paizo / 3PP Wikidot Archive | Mythic paths, path abilities, mythic spells, feats, and mythic monsters/templates; cross-links to *Mythic Spheres of Power/Might/Guile/Champions* on `spheres.wiki`. |
 | **`strange-magic.spheres.wiki`** | **Strange Magic Wiki** | `strange-magic-archive/strange-magic/` | 132 | Interjection Games | Ethermagic (Ethermancer/Ethermagus), Truenaming, Composition/Cantor, Cartomancy, Herbalism, Breakdancer, Runesmithing, and manifestations. |
 | **`cthulhu.spheres.wiki`** | **Cthulhu Mythos PF1e Wiki** | `sandy-petersens-cthulhu-mythos/cthulhu-mythos/` | 124 | Petersen Games | *Sandy Petersen's Cthulhu Mythos for Pathfinder*: races, cults, Great Old Ones/Outer Gods, dread/insanity, Mythos spells, rituals, and alchemical/magic items. |
 | **`templates.spheres.wiki`** | **Creature Templates Compendium** | `creature-templates-compendium/creature-templates/` | 103 | Wikidot Archive | Standalone PF1e creature templates reference with CR adjustments, type changes, and traits. |
@@ -115,6 +114,7 @@ Beyond the core PF1e Spheres wiki (`spheres.wiki`), the existing original Wikido
 | **`gonzo.spheres.wiki`** | **Gonzo Wiki** | `gonzo-archive/gonzo/` | 71 | Little Red Goblin Games | Gonzo classes, archetypes, races, feats, and genre-mashup PF1e options. |
 | **`akashic.spheres.wiki`** | **Akashic Mysteries Wiki** | `akashic-mysteries-archive/akashic/` | 45 | Dreamscarred Press / Studio M— | Veilweaving rules, Vizier/Guru/Daevic/Rajah/Zodiac/Nexus/Eclipse classes, veils, and investitures; cross-links to *Akashic Spheres: Unwoven Magic* (77 entries on `spheres.wiki`). |
 | **`jade-oath.spheres.wiki`** | **Heroes of the Jade Oath Wiki** | `heroes-of-the-jade-oath/jade-oath/` | 40 | Rite Publishing | Jade Oath setting classes, archetypes, races, feats, spells, and martial/ki traditions. |
+| **`arcforge.spheres.wiki`** | **Arcforge Wiki** *(lower priority)* | Legendary Games *Arcforge* line (695 Spheres entries stay canonical on `spheres.wiki`) | 695 (Spheres) | Legendary Games | Non-Spheres PF1e Arcforge tech, psionics, classes, and setting rules; cross-links to `spheres.wiki` via `@spheres:...`. |
 
 ### Tier C — Remaining Small Original-Wiki Archives
 
