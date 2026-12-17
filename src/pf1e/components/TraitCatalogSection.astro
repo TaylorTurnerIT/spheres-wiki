@@ -138,6 +138,9 @@ const filterLabel = `Filter ${featureName} options`;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     margin-top: 0.5rem;
+    transition:
+      color 0.15s ease,
+      opacity 0.15s ease;
   }
 
   .trait-catalog-toggle::before,
@@ -151,6 +154,16 @@ const filterLabel = `Filter ${featureName} options`;
 
   .trait-catalog-toggle:hover {
     color: var(--clr-brand);
+  }
+
+  .trait-catalog-toggle:active {
+    opacity: 0.78;
+  }
+
+  @media (max-width: 768px) {
+    .trait-catalog-toggle {
+      min-height: 44px;
+    }
   }
 
   .trait-catalog-toggle:hover::before,

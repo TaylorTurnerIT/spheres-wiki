@@ -44,6 +44,10 @@
     background: color-mix(in srgb, var(--clr-ns) 4%, var(--clr-surface));
     text-decoration: none;
   }
+  .entry-card:active {
+    background: color-mix(in srgb, var(--clr-ns) 8%, var(--clr-surface));
+    transform: scale(0.99);
+  }
   .entry-card-header {
     display: flex;
     align-items: center;

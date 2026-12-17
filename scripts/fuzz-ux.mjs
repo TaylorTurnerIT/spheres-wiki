@@ -1,29 +1,40 @@
 #!/usr/bin/env node
 /**
- * Automated UX & micro-interaction browser fuzzer (Issue #110).
+ * Automated UX & micro-interaction browser fuzzer (Issues #110, #313).
  *
  * Uses puppeteer-core + CDP CSS.forcePseudoState against a built site served at
  * UX_FUZZ_BASE_URL (default http://127.0.0.1:4321).
  *
  * Usage:
- *   node scripts/fuzz-ux.mjs            # baseline/report mode (writes report, exits 0)
- *   node scripts/fuzz-ux.mjs --strict   # exits 1 when any UX finding is detected
+ *   node scripts/fuzz-ux.mjs                # enforces 0 errors + scripts/ux-fuzzer-budget.json
+ *   node scripts/fuzz-ux.mjs --strict       # exits 1 when any finding (error or warn) exists
+ *   node scripts/fuzz-ux.mjs --report-only  # writes report and exits 0 regardless of findings
+ *   node scripts/fuzz-ux.mjs --write-budget # updates scripts/ux-fuzzer-budget.json from current warnings
  */
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { PNG } from "pngjs";
 import puppeteer from "puppeteer-core";
 import {
+  checkAnchorScrollMargin,
   checkControlClipping,
+  checkCrossTabBannerDrift,
+  checkDarkModeContrast,
   checkMobileInputFontSize,
+  checkNativeSelectAppearance,
+  checkPaintedInkCentering,
   checkReducedMotionSuppression,
+  checkSvgUseTarget,
+  checkToolbarRowHeights,
   checkTouchTarget,
   checkTransitionPolicy,
   checkViewportOverflow,
   DEFAULT_DIFF_PROPS,
   diffComputedStyles,
+  evaluateUxFuzzerBudget,
   summarizeFindings,
 } from "./lib/ux-fuzzer-checks.mjs";
 
@@ -33,8 +44,34 @@ const BASE_URL = (
 const REPORT_PATH = path.resolve(
   process.env.UX_FUZZ_REPORT_PATH ?? "test-results/ux-fuzz-report.json",
 );
+const BUDGET_PATH = path.resolve(
+  process.env.UX_FUZZ_BUDGET_PATH ?? "scripts/ux-fuzzer-budget.json",
+);
 const STRICT = process.argv.includes("--strict");
+const REPORT_ONLY = process.argv.includes("--report-only");
+const WRITE_BUDGET = process.argv.includes("--write-budget");
 const MAX_SAMPLES_PER_SIGNATURE = 4;
+
+const SYSTEM_BANNER_ROUTES = ["/power/", "/might/", "/guile/", "/champions/"];
+
+const TOOLBAR_ROW_SELECTORS = [
+  ".builder-save-row",
+  ".builder-catalog-row",
+  ".builder-export-tabs",
+  ".tb-buttons",
+  ".sphere-wb-row",
+  ".sphere-wb-selects",
+  ".browse-filters",
+  ".search-page-filters",
+  ".iq-toolbar",
+  ".iq-summary-actions",
+  ".iq-preview-actions",
+  ".sp-action-row",
+  ".pref-actions",
+  ".browse-empty-actions",
+  ".sphere-empty-actions",
+  ".pages-other-links",
+];
 
 const ROUTES = [
   "/",
@@ -175,6 +212,12 @@ async function installDomHelpers(page) {
 
     function isDisabledControl(el) {
       if (el.closest("[hidden]") || el.matches(":disabled")) return true;
+      if (
+        el.classList.contains("ts-hidden-accessible") ||
+        el.classList.contains("ts-hidden-select")
+      ) {
+        return true;
+      }
       return el.getAttribute("aria-disabled") === "true";
     }
 
@@ -185,6 +228,11 @@ async function installDomHelpers(page) {
 
     function isVisibleControl(el) {
       if (isDisabledControl(el)) return false;
+      return hasVisibleStyles(el) && hasPositiveRect(el);
+    }
+
+    function isVisibleElement(el) {
+      if (el.closest("[hidden]")) return false;
       return hasVisibleStyles(el) && hasPositiveRect(el);
     }
 
@@ -223,6 +271,7 @@ async function installDomHelpers(page) {
       describe,
       hasHorizontalScrollAncestor,
       isVisibleControl,
+      isVisibleElement,
       pickProps,
     };
   });
@@ -527,7 +576,291 @@ async function runDesktopSweep(page, cdp, route) {
   }
 
   findings.push(...(await checkReducedMotionOnPage(page, route, prepared)));
+  findings.push(
+    ...(await runDesktopVisualChecks(page, route, DESKTOP_VIEWPORT.name)),
+  );
+  if (route === "/power/casting-traditions/") {
+    const builderTab = await page.$("#tab-container-tab-builder");
+    if (builderTab) {
+      await builderTab.click();
+      await delay(200);
+      findings.push(
+        ...(await runDesktopVisualChecks(
+          page,
+          `${route}#builder`,
+          DESKTOP_VIEWPORT.name,
+        )),
+      );
+    }
+  }
   return findings;
+}
+
+async function collectDesktopVisualSnapshot(page, toolbarSelectors) {
+  return page.evaluate((sels) => {
+    const helpers = window.__uxFuzzDom;
+
+    function resolveToolbarTarget(child) {
+      if (!helpers.isVisibleElement(child)) return null;
+      if (child.matches(".info-tooltip, .sphere-wb-status-text")) return null;
+      if (child.matches(".browse-filter-group, .sp-filter-group")) {
+        return (
+          child.querySelector(".ts-wrapper .ts-control") ||
+          child.querySelector(
+            "select:not(.ts-hidden-select):not(.ts-hidden-accessible)",
+          ) ||
+          child.querySelector("input")
+        );
+      }
+      if (child.matches(".select-wrap, .browse-sort-wrap, .ts-wrapper")) {
+        return child.querySelector(".ts-control, select") || child;
+      }
+      return child;
+    }
+
+    function collectToolbarItems(container) {
+      const items = [];
+      for (const child of container.children) {
+        const target = resolveToolbarTarget(child);
+        if (!target || !helpers.isVisibleElement(target)) continue;
+        const rect = target.getBoundingClientRect();
+        items.push({
+          selector: helpers.describe(target),
+          top: rect.top,
+          left: rect.left,
+          height: rect.height,
+        });
+      }
+      return items;
+    }
+
+    const selects = [...document.querySelectorAll("select")]
+      .filter((el) => helpers.isVisibleElement(el))
+      .map((el) => {
+        const s = getComputedStyle(el);
+        return {
+          selector: helpers.describe(el),
+          tagName: "select",
+          classList: [...el.classList],
+          appearance: s.appearance,
+          webkitAppearance: s.getPropertyValue("-webkit-appearance"),
+        };
+      });
+
+    const definedIds = [...document.querySelectorAll("[id]")]
+      .map((el) => el.id)
+      .filter(Boolean);
+    const svgUses = [...document.querySelectorAll("svg use")].map((el) => ({
+      selector: helpers.describe(el.closest("svg") || el),
+      href: el.getAttribute("href") ?? el.getAttribute("xlink:href") ?? "",
+    }));
+
+    const headerBottom = [...document.querySelectorAll(".site-header-wrap")]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.height > 0 && r.top <= 10)
+      .reduce((max, r) => Math.max(max, r.bottom), 0);
+
+    const anchorHeadings = [
+      ...document.querySelectorAll(
+        "h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]",
+      ),
+    ]
+      .filter(
+        (el) =>
+          !el.closest(".site-header-wrap") && helpers.isVisibleElement(el),
+      )
+      .map((el) => ({
+        selector: helpers.describe(el),
+        scrollMarginTopPx:
+          Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0,
+      }));
+
+    const toolbars = [...document.querySelectorAll(sels.join(", "))]
+      .filter((c) => helpers.isVisibleElement(c))
+      .map((c) => ({
+        container: helpers.describe(c),
+        items: collectToolbarItems(c),
+      }))
+      .filter((t) => t.items.length >= 2);
+
+    return {
+      selects,
+      definedIds,
+      svgUses,
+      headerBottom,
+      anchorHeadings,
+      toolbars,
+    };
+  }, toolbarSelectors);
+}
+
+async function collectDarkNightControls(page) {
+  return page.evaluate(() => {
+    const helpers = window.__uxFuzzDom;
+    const root = document.documentElement;
+    const prevTheme = root.getAttribute("data-theme");
+    const prevPolarity = root.getAttribute("data-polarity");
+    root.setAttribute("data-theme", "dark-night");
+    root.setAttribute("data-polarity", "dark");
+
+    try {
+      const sel =
+        'button, a.btn, input, select, textarea, .ts-control, [role="button"], [role="tab"], summary';
+      const controls = [...document.querySelectorAll(sel)].filter((el) =>
+        helpers.isVisibleControl(el),
+      );
+      return controls.map((el) => {
+        const s = getComputedStyle(el);
+        const bgChain = [];
+        for (let cur = el; cur; cur = cur.parentElement) {
+          bgChain.push(getComputedStyle(cur).backgroundColor);
+        }
+        const hasPh =
+          el.matches("input[placeholder], textarea[placeholder]") &&
+          (el.getAttribute("placeholder") || "").length > 0;
+        const ph = hasPh ? getComputedStyle(el, "::placeholder") : null;
+        return {
+          selector: helpers.describe(el),
+          color: s.color,
+          opacity: Number.parseFloat(s.opacity) || 1,
+          bgChain,
+          phColor: ph ? ph.color : null,
+          phOpacity: ph ? Number.parseFloat(ph.opacity) || 1 : 1,
+        };
+      });
+    } finally {
+      if (prevTheme === null) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", prevTheme);
+      if (prevPolarity === null) root.removeAttribute("data-polarity");
+      else root.setAttribute("data-polarity", prevPolarity);
+    }
+  });
+}
+
+function evaluateDesktopSnapshotFindings(route, viewportName, snapshot) {
+  const findings = [];
+  const definedIds = new Set(snapshot.definedIds);
+
+  for (const sel of snapshot.selects) {
+    const res = checkNativeSelectAppearance(sel);
+    if (!res.ok) {
+      findings.push(
+        makeFinding(
+          route,
+          viewportName,
+          "native-select-arrow",
+          "error",
+          sel.selector,
+          `Visible <select> has appearance="${res.appearance}" instead of "none"`,
+        ),
+      );
+    }
+  }
+
+  for (const use of snapshot.svgUses) {
+    const res = checkSvgUseTarget(use.href, definedIds);
+    if (!res.ok) {
+      findings.push(
+        makeFinding(
+          route,
+          viewportName,
+          "broken-svg-use",
+          "error",
+          use.selector,
+          `SVG <use> references missing symbol "${use.href}"`,
+        ),
+      );
+    }
+  }
+
+  for (const heading of snapshot.anchorHeadings) {
+    const res = checkAnchorScrollMargin(
+      heading.scrollMarginTopPx,
+      snapshot.headerBottom,
+    );
+    if (!res.ok) {
+      findings.push(
+        makeFinding(
+          route,
+          viewportName,
+          "anchor-under-sticky-header",
+          "error",
+          heading.selector,
+          `Anchored heading scroll-margin-top (${res.scrollMarginTopPx}px) < header clearance (${res.minClearancePx}px)`,
+        ),
+      );
+    }
+  }
+
+  for (const toolbar of snapshot.toolbars) {
+    const res = checkToolbarRowHeights(toolbar.items);
+    for (const v of res.violations) {
+      findings.push(
+        makeFinding(
+          route,
+          viewportName,
+          "toolbar-height-mismatch",
+          "error",
+          toolbar.container,
+          `Toolbar row height mismatch of ${v.diffPx.toFixed(1)}px (${v.minHeight.toFixed(1)}px..${v.maxHeight.toFixed(1)}px) across [${v.selectors.join(", ")}]`,
+        ),
+      );
+    }
+  }
+  return findings;
+}
+
+function evaluateDarkContrastFindings(route, viewportName, controls) {
+  const findings = [];
+  for (const ctrl of controls) {
+    const ctrlContrast = checkDarkModeContrast(ctrl.color, ctrl.bgChain, {
+      kind: "control",
+      opacity: ctrl.opacity,
+    });
+    if (!ctrlContrast.ok && !ctrlContrast.exempt) {
+      findings.push(
+        makeFinding(
+          route,
+          viewportName,
+          "dark-mode-control-contrast",
+          "error",
+          ctrl.selector,
+          `Control contrast in dark-night is ${ctrlContrast.ratio.toFixed(2)}:1 (< ${ctrlContrast.minRatio}:1)`,
+        ),
+      );
+    }
+    if (ctrl.phColor) {
+      const phContrast = checkDarkModeContrast(ctrl.phColor, ctrl.bgChain, {
+        kind: "placeholder",
+        opacity: ctrl.phOpacity,
+      });
+      if (!phContrast.ok && !phContrast.exempt) {
+        findings.push(
+          makeFinding(
+            route,
+            viewportName,
+            "dark-mode-placeholder-contrast",
+            "error",
+            ctrl.selector,
+            `Placeholder contrast in dark-night is ${phContrast.ratio.toFixed(2)}:1 (< ${phContrast.minRatio}:1)`,
+          ),
+        );
+      }
+    }
+  }
+  return findings;
+}
+
+async function runDesktopVisualChecks(page, route, viewportName) {
+  const snapshot = await collectDesktopVisualSnapshot(
+    page,
+    TOOLBAR_ROW_SELECTORS,
+  );
+  const darkControls = await collectDarkNightControls(page);
+  return [
+    ...evaluateDesktopSnapshotFindings(route, viewportName, snapshot),
+    ...evaluateDarkContrastFindings(route, viewportName, darkControls),
+  ];
 }
 
 async function readOverflowAndSticky(page) {
@@ -637,6 +970,30 @@ function evaluateMobileControl(route, viewport, control, stickyBottom) {
   return findings;
 }
 
+async function collectMobileAnchors(page) {
+  return page.evaluate(() => {
+    const helpers = window.__uxFuzzDom;
+    const stickyOutlineH = [...document.querySelectorAll(".mobile-toc--sticky")]
+      .filter((el) => helpers.isVisibleElement(el))
+      .reduce((max, el) => Math.max(max, el.getBoundingClientRect().height), 0);
+    const headings = [
+      ...document.querySelectorAll(
+        "h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]",
+      ),
+    ]
+      .filter(
+        (el) =>
+          !el.closest(".site-header-wrap") && helpers.isVisibleElement(el),
+      )
+      .map((el) => ({
+        selector: helpers.describe(el),
+        scrollMarginTopPx:
+          Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0,
+      }));
+    return { stickyOutlineH, headings };
+  });
+}
+
 async function runMobileSweep(page, route, viewport) {
   await page.setViewport(viewport);
   await gotoRoute(page, route, viewport.name);
@@ -644,6 +1001,7 @@ async function runMobileSweep(page, route, viewport) {
 
   const metrics = await readOverflowAndSticky(page);
   const controls = await collectMobileControls(page);
+  const anchors = await collectMobileAnchors(page);
   const findings = [];
   const overflow = checkViewportOverflow(
     metrics.scrollWidth,
@@ -662,11 +1020,182 @@ async function runMobileSweep(page, route, viewport) {
     );
   }
 
+  for (const heading of anchors.headings) {
+    const res = checkAnchorScrollMargin(
+      heading.scrollMarginTopPx,
+      metrics.stickyBottom,
+      { extraClearancePx: anchors.stickyOutlineH },
+    );
+    if (!res.ok) {
+      findings.push(
+        makeFinding(
+          route,
+          viewport.name,
+          "anchor-under-sticky-header",
+          "error",
+          heading.selector,
+          `Anchored heading scroll-margin-top (${res.scrollMarginTopPx}px) < header + outline clearance (${res.minClearancePx}px)`,
+        ),
+      );
+    }
+  }
+
   for (const control of controls) {
     findings.push(
       ...evaluateMobileControl(route, viewport, control, metrics.stickyBottom),
     );
   }
+  return findings;
+}
+
+async function runCrossTabBannerCheck(page) {
+  await page.setViewport(DESKTOP_VIEWPORT);
+  const samples = [];
+  for (const route of SYSTEM_BANNER_ROUTES) {
+    await gotoRoute(page, route, DESKTOP_VIEWPORT.name);
+    await delay(100);
+    const coords = await page.evaluate(() => {
+      const bc = document.querySelector(
+        ".system-collage-copy .breadcrumb, .breadcrumb",
+      );
+      const h1 = document.querySelector(".system-collage-copy h1, main h1, h1");
+      return {
+        breadcrumbTop: bc ? bc.getBoundingClientRect().top : Number.NaN,
+        h1Top: h1 ? h1.getBoundingClientRect().top : Number.NaN,
+      };
+    });
+    samples.push({ route, ...coords });
+  }
+  const res = checkCrossTabBannerDrift(samples);
+  if (res.ok) return [];
+  const detail = samples
+    .map(
+      (s) =>
+        `${s.route}(bc=${s.breadcrumbTop.toFixed(1)}, h1=${s.h1Top.toFixed(1)})`,
+    )
+    .join(", ");
+  return [
+    makeFinding(
+      "/power/",
+      DESKTOP_VIEWPORT.name,
+      "cross-tab-banner-drift",
+      "error",
+      ".system-collage-banner",
+      `Banner vertical drift (${res.reasons.join(", ")}): bcDrift=${res.breadcrumbDriftPx.toFixed(2)}px, h1Drift=${res.h1DriftPx.toFixed(2)}px [${detail}]`,
+    ),
+  ];
+}
+
+async function measureSingleButtonInk(page, route, selector) {
+  const handle = await page.$(selector);
+  if (!handle) {
+    return makeFinding(
+      route,
+      DESKTOP_VIEWPORT.name,
+      "icon-not-centered",
+      "error",
+      selector,
+      `Icon-only button "${selector}" was not found for centering check`,
+    );
+  }
+  const meta = await page.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return {
+      width: r.width,
+      height: r.height,
+      borderRadius: cs.borderRadius,
+      borderLeft: Number.parseFloat(cs.borderLeftWidth) || 0,
+      borderTop: Number.parseFloat(cs.borderTopWidth) || 0,
+    };
+  }, handle);
+
+  if (meta.width <= 0 || meta.height <= 0) {
+    return makeFinding(
+      route,
+      DESKTOP_VIEWPORT.name,
+      "icon-not-centered",
+      "error",
+      selector,
+      `Icon-only button "${selector}" is not visible (${meta.width}x${meta.height})`,
+    );
+  }
+
+  const buf = await handle.screenshot();
+  const png = PNG.sync.read(buf);
+  const insetPx = Math.max(
+    2,
+    Math.ceil(Math.max(meta.borderLeft, meta.borderTop)) + 2,
+  );
+  const isCircle =
+    meta.borderRadius.includes("50%") ||
+    Number.parseFloat(meta.borderRadius) >=
+      Math.min(meta.width, meta.height) / 2;
+
+  const check = checkPaintedInkCentering(png.data, png.width, png.height, {
+    insetPx,
+    isCircle,
+  });
+  if (check.ok) return null;
+  return makeFinding(
+    route,
+    DESKTOP_VIEWPORT.name,
+    "icon-not-centered",
+    "error",
+    selector,
+    `Icon painted ink off-center (${check.reason}): dx=${Number(check.dx).toFixed(2)}px, dy=${Number(check.dy).toFixed(2)}px`,
+  );
+}
+
+async function runIconCenteringChecks(page) {
+  const findings = [];
+  await page.setViewport(DESKTOP_VIEWPORT);
+
+  await gotoRoute(page, "/power/", DESKTOP_VIEWPORT.name);
+  await delay(150);
+  const themeBtnFinding = await measureSingleButtonInk(
+    page,
+    "/power/",
+    "#theme-cycle-btn",
+  );
+  if (themeBtnFinding) findings.push(themeBtnFinding);
+
+  await page.click("#theme-cycle-btn");
+  await delay(150);
+  const modalCloseFinding = await measureSingleButtonInk(
+    page,
+    "/power/",
+    ".theme-modal-close",
+  );
+  if (modalCloseFinding) findings.push(modalCloseFinding);
+  await page.click(".theme-modal-close");
+
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await delay(400);
+  const scrollTopFinding = await measureSingleButtonInk(
+    page,
+    "/power/",
+    "#scroll-to-top",
+  );
+  if (scrollTopFinding) findings.push(scrollTopFinding);
+
+  await gotoRoute(page, "/power/casting-traditions/", DESKTOP_VIEWPORT.name);
+  await delay(150);
+  await page.click("#tab-container-tab-builder");
+  await delay(250);
+  await page.evaluate(() =>
+    document
+      .querySelector("#tb-delete-saved")
+      ?.scrollIntoView({ block: "center" }),
+  );
+  await delay(150);
+  const tbDeleteFinding = await measureSingleButtonInk(
+    page,
+    "/power/casting-traditions/#builder",
+    "#tb-delete-saved",
+  );
+  if (tbDeleteFinding) findings.push(tbDeleteFinding);
+
   return findings;
 }
 
@@ -682,6 +1211,7 @@ function createInitialReport() {
     status: "starting",
     browser: { executablePath: null, version: null },
     summary: null,
+    ratchet: null,
   };
 }
 
@@ -693,6 +1223,8 @@ async function runAuditRoutes(page, cdp) {
       allFindings.push(...(await runMobileSweep(page, route, viewport)));
     }
   }
+  allFindings.push(...(await runCrossTabBannerCheck(page)));
+  allFindings.push(...(await runIconCenteringChecks(page)));
   return allFindings;
 }
 
@@ -701,15 +1233,55 @@ async function closeBrowserSession(cdp, browser) {
   if (browser) await browser.close().catch(() => {});
 }
 
-function recordReportResult(report, findings) {
+function loadBudget() {
+  if (!existsSync(BUDGET_PATH)) {
+    return { warnings: {} };
+  }
+  return JSON.parse(readFileSync(BUDGET_PATH, "utf8"));
+}
+
+async function writeBudgetFile(warningCounts) {
+  const payload = {
+    $comment:
+      "Conflict-free UX fuzzer warning ratchet (Issues #110, #313). Errors must always be 0. CI fails if any warning category exceeds its ceiling; lower ceilings as warnings are burned down.",
+    warnings: warningCounts,
+  };
+  await writeFile(BUDGET_PATH, `${JSON.stringify(payload, null, 2)}\n`);
+  console.log(
+    `Updated UX fuzzer budget at ${path.relative(process.cwd(), BUDGET_PATH)}`,
+  );
+}
+
+async function recordReportResult(report, findings) {
   report.summary = summarizeFindings(findings);
+  const budget = loadBudget();
+  const ratchet = evaluateUxFuzzerBudget(report.summary, budget);
+  report.ratchet = ratchet;
+
+  if (WRITE_BUDGET) {
+    await writeBudgetFile(ratchet.warningCounts);
+  }
+
   const failedStrict = STRICT && report.summary.total > 0;
-  report.status = failedStrict ? "failed" : "completed";
+  const failedRatchet = !REPORT_ONLY && !WRITE_BUDGET && !ratchet.passed;
+  const failed = failedStrict || failedRatchet;
+  report.status = failed ? "failed" : "completed";
+
   console.log(`\n${report.summary.text}`);
+  if (ratchet.reductions.length > 0) {
+    console.log(
+      "\nUX fuzzer budget can be tightened (lower scripts/ux-fuzzer-budget.json):",
+    );
+    for (const line of ratchet.reductions) console.log(`  ${line}`);
+  }
+  if (failedRatchet) {
+    console.error("\nUX fuzzer ratchet failed:");
+    for (const line of ratchet.violations) console.error(`  ${line}`);
+  }
   console.log(
     `\nUX fuzz report written to ${path.relative(process.cwd(), REPORT_PATH)}`,
   );
-  if (failedStrict) process.exitCode = 1;
+  if (failed) process.exitCode = 1;
 }
 
 async function openAuditSession(report) {
@@ -749,7 +1321,7 @@ async function main() {
   try {
     session = await openAuditSession(report);
     const findings = await runAuditRoutes(session.page, session.cdp);
-    recordReportResult(report, findings);
+    await recordReportResult(report, findings);
   } catch (error) {
     report.status = "error";
     report.error = error instanceof Error ? error.stack : String(error);

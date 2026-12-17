@@ -247,6 +247,11 @@ const preview = collapsible ? summary : undefined;
     background: color-mix(in srgb, var(--clr-active) 10%, transparent);
   }
 
+  .entry-icon-btn:active {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+
   .entry-icon-btn[data-copied="true"] {
     color: var(--clr-active);
     background: color-mix(in srgb, var(--clr-active) 12%, transparent);
@@ -385,13 +390,19 @@ const preview = collapsible ? summary : undefined;
     transition:
       color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   :global(.entry-copy-btn:hover) {
     color: var(--clr-active);
     border-color: var(--clr-active);
     background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-surface));
+  }
+
+  :global(.entry-copy-btn:active) {
+    transform: scale(0.96);
+    background: color-mix(in srgb, var(--clr-active) 16%, var(--clr-surface));
   }
 
   :global(.entry-copy-btn[data-copied="true"]) {

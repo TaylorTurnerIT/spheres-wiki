@@ -2040,11 +2040,20 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     justify-content: center;
     padding: 0;
     flex-shrink: 0;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      transform 0.1s ease;
   }
 
   .builder-icon-btn:hover {
     color: var(--clr-active);
     border-color: var(--clr-active);
+  }
+
+  .builder-icon-btn:active {
+    transform: scale(0.94);
   }
 
   .builder-icon-btn.is-unlocked {
@@ -2087,6 +2096,10 @@ const renderTabEntry = async (collection: string, articleId: string) => {
   .builder-export-tab.active {
     background: var(--clr-surface);
     color: var(--clr-active);
+  }
+
+  .builder-export-tab:active {
+    opacity: 0.82;
   }
 
   .builder-export-detailed {

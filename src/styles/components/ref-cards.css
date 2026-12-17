@@ -223,7 +223,8 @@
     white-space: nowrap;
     transition:
       background 0.15s ease,
-      color 0.15s ease;
+      color 0.15s ease,
+      transform 0.1s ease;
   }
   .ref-card-btn {
     color: var(--clr-ns, inherit);
@@ -233,6 +234,18 @@
     background: var(--clr-ns, transparent);
     color: var(--clr-bg);
     text-decoration: none;
+  }
+  .ref-card-btn:active {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+  @media (max-width: 768px) {
+    .ref-card-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 16px;
+    }
   }
 
   /* ── Sphere cols (full-width two-column icon list in ref cards) ── */
