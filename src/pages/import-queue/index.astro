@@ -134,7 +134,7 @@ import { url } from "@/core/lib/url";
   import "@/spheres/lib/importQueueClient";
 </script>
 
-<style>
+<style is:global>
   .iq-page {
     max-width: 960px;
   }
@@ -142,8 +142,8 @@ import { url } from "@/core/lib/url";
   .iq-gate,
   .iq-summary-bar,
   .iq-preview-header,
-  .iq-page :global(.iq-card),
-  .iq-page :global(.iq-preview-entry) {
+  .iq-page .iq-card,
+  .iq-page .iq-preview-entry {
     background: var(--clr-bg);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
@@ -253,7 +253,7 @@ import { url } from "@/core/lib/url";
     font-size: var(--fs-sm);
   }
 
-  .iq-page :global(.iq-status--error) {
+  .iq-page .iq-status--error {
     border-left: 3px solid var(--clr-active);
     color: var(--clr-text);
   }
@@ -265,12 +265,12 @@ import { url } from "@/core/lib/url";
     gap: var(--sp-3);
   }
 
-  .iq-page :global(.iq-card) {
+  .iq-page .iq-card {
     padding: var(--sp-4);
     border-left: 3px solid var(--clr-active);
   }
 
-  .iq-page :global(.iq-card-head) {
+  .iq-page .iq-card-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -279,7 +279,7 @@ import { url } from "@/core/lib/url";
     margin-bottom: var(--sp-1);
   }
 
-  .iq-page :global(.iq-card-title) {
+  .iq-page .iq-card-title {
     font-family: var(--font-display);
     font-size: var(--fs-md);
     font-weight: 700;
@@ -287,17 +287,17 @@ import { url } from "@/core/lib/url";
     text-decoration: none;
   }
 
-  .iq-page :global(.iq-card-title:hover) {
+  .iq-page .iq-card-title:hover {
     text-decoration: underline;
   }
 
-  .iq-page :global(.iq-card-badges) {
+  .iq-page .iq-card-badges {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
 
-  .iq-page :global(.iq-badge) {
+  .iq-page .iq-badge {
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
@@ -311,24 +311,24 @@ import { url } from "@/core/lib/url";
     letter-spacing: 0.03em;
   }
 
-  .iq-page :global(.iq-badge--needs-review) {
+  .iq-page .iq-badge--needs-review {
     border-color: var(--clr-active);
     color: var(--clr-active);
   }
 
-  .iq-page :global(.iq-card-meta) {
+  .iq-page .iq-card-meta {
     font-size: var(--fs-xs);
     color: var(--clr-muted);
     margin-bottom: var(--sp-2);
   }
 
-  .iq-page :global(.iq-card-summary) {
+  .iq-page .iq-card-summary {
     font-size: var(--fs-sm);
     color: var(--clr-text);
     line-height: 1.5;
   }
 
-  .iq-page :global(.iq-card-notes) {
+  .iq-page .iq-card-notes {
     margin-top: var(--sp-2);
     padding-top: var(--sp-2);
     border-top: 1px solid var(--clr-border);
@@ -383,7 +383,7 @@ import { url } from "@/core/lib/url";
     gap: var(--sp-2) var(--sp-3);
   }
 
-  .iq-page :global(.iq-meta-item) {
+  .iq-page .iq-meta-item {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -393,7 +393,7 @@ import { url } from "@/core/lib/url";
     background: var(--clr-surface);
   }
 
-  .iq-page :global(.iq-meta-label) {
+  .iq-page .iq-meta-label {
     font-family: var(--font-display);
     font-size: var(--fs-2xs);
     font-weight: 700;
@@ -402,16 +402,16 @@ import { url } from "@/core/lib/url";
     color: var(--clr-muted);
   }
 
-  .iq-page :global(.iq-meta-value) {
+  .iq-page .iq-meta-value {
     font-size: var(--fs-sm);
     color: var(--clr-text);
   }
 
-  .iq-page :global(.iq-preview-entry) {
+  .iq-page .iq-preview-entry {
     padding: var(--sp-4);
   }
 
-  .iq-page :global(.iq-preview-entry-head) {
+  .iq-page .iq-preview-entry-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -422,19 +422,19 @@ import { url } from "@/core/lib/url";
     border-bottom: 1px solid var(--clr-border);
   }
 
-  .iq-page :global(.iq-preview-entry-title) {
+  .iq-page .iq-preview-entry-title {
     font-family: var(--font-display);
     font-size: var(--fs-md);
     font-weight: 700;
     color: var(--clr-active);
   }
 
-  .iq-page :global(.iq-preview-entry-meta) {
+  .iq-page .iq-preview-entry-meta {
     font-size: var(--fs-xs);
     color: var(--clr-muted);
   }
 
-  .iq-page :global(.iq-empty) {
+  .iq-page .iq-empty {
     color: var(--clr-muted);
     font-style: italic;
   }

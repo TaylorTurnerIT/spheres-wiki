@@ -74,6 +74,13 @@
     border: 0;
   }
 
+  .svg-sprite-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
   /* ── Anchor scroll clearance for sticky site header (#107) ─ */
   #overview,
   #theme-builder,

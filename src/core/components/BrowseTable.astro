@@ -240,10 +240,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     border-spacing: 0;
     font-family: var(--font-body);
   }
-  .browse-table tr[hidden],
-  .browse-table tbody[hidden] {
-    display: none !important;
-  }
   .browse-table thead th {
     font-family: var(--font-display);
     font-size: var(--fs-3xs);
@@ -514,7 +510,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       right: 2px;
       top: calc(var(--header-h) + 56px);
       bottom: 74px;
-      z-index: 25;
+      z-index: var(--z-jump);
       width: 26px;
       flex-direction: column;
       justify-content: space-between;
@@ -575,7 +571,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       right: 36px;
       top: var(--loupe-y, 50%);
       transform: translateY(-50%);
-      z-index: 26;
+      z-index: var(--z-jump-loupe);
       display: flex;
       align-items: center;
       justify-content: center;

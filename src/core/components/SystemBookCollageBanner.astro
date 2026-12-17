@@ -93,7 +93,7 @@ const covers = coverResults.filter(
   initSystemCollageShuffle();
 </script>
 
-<style>
+<style is:global>
   .system-collage-banner {
     position: relative;
     margin: calc(var(--sp-4) * -1) calc(var(--sp-5) * -1) var(--sp-5);
@@ -160,7 +160,7 @@ const covers = coverResults.filter(
     max-width: 66%;
   }
 
-  .system-collage-copy :global(.breadcrumb) {
+  .system-collage-copy .breadcrumb {
     margin-bottom: 6px;
   }
 
@@ -175,7 +175,7 @@ const covers = coverResults.filter(
     width: 36px;
     height: 36px;
     flex-shrink: 0;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+    filter: drop-shadow(var(--shadow-drop-collage));
   }
 
   .system-collage-copy .page-title {

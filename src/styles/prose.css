@@ -201,14 +201,14 @@
     line-height: 1.25;
   }
   .article-content .content-body h1:not([class]) {
-    font-size: calc(1.65rem * var(--content-scale));
+    font-size: calc(var(--fs-h1) * var(--content-scale));
   }
   .article-content .content-body h2:not([class]) {
-    font-size: calc(1.45rem * var(--content-scale));
+    font-size: calc(var(--fs-h2) * var(--content-scale));
     margin-top: var(--sp-7);
   }
   .article-content .content-body h3:not([class]) {
-    font-size: calc(1.2rem * var(--content-scale));
+    font-size: calc(var(--fs-h3) * var(--content-scale));
     margin-top: var(--sp-6);
   }
   .article-content .content-body h4:not([class]) {

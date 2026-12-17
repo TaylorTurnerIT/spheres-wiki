@@ -17,4 +17,5 @@
 @import "./components/sphere-page.css";
 @import "../core/styles/tomSelect.css";
 @import "./overrides.css";
+@import "./reduced-motion.css";
 @import "./print.css";

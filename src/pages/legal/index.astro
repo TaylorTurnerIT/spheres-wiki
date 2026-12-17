@@ -76,8 +76,8 @@ const extraHeadings: RenderedHeading[] =
   )}
 </BuiltInArticlePage>
 
-<style>
-  :global(.legal-accordion) {
+<style is:global>
+  .legal-accordion {
     background: var(--clr-bg);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
@@ -85,7 +85,7 @@ const extraHeadings: RenderedHeading[] =
     margin: var(--sp-3) 0 var(--sp-5);
   }
 
-  :global(.legal-accordion > summary) {
+  .legal-accordion > summary {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -99,11 +99,11 @@ const extraHeadings: RenderedHeading[] =
     user-select: none;
   }
 
-  :global(.legal-accordion > summary::-webkit-details-marker) {
+  .legal-accordion > summary::-webkit-details-marker {
     display: none;
   }
 
-  :global(.legal-accordion > summary::before) {
+  .legal-accordion > summary::before {
     content: "▸";
     display: inline-block;
     font-size: var(--fs-xs);
@@ -111,22 +111,22 @@ const extraHeadings: RenderedHeading[] =
     transition: transform 0.15s ease;
   }
 
-  :global(.legal-accordion[open] > summary::before) {
+  .legal-accordion[open] > summary::before {
     transform: rotate(90deg);
   }
 
-  :global(.legal-accordion[open] > summary) {
+  .legal-accordion[open] > summary {
     border-bottom: 1px solid var(--clr-border);
     margin-bottom: var(--sp-3);
   }
 
-  :global(.legal-accordion > p) {
+  .legal-accordion > p {
     font-size: var(--fs-sm);
     line-height: 1.5;
     margin-bottom: 0.55em;
   }
 
-  :global(.legal-accordion > p:last-child) {
+  .legal-accordion > p:last-child {
     margin-bottom: var(--sp-4);
   }
 </style>

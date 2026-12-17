@@ -1,4 +1,16 @@
 @layer overrides {
+  /* Hidden state overrides — live in @layer overrides so they beat component
+     flex/grid/table display rules without !important. */
+  [data-pref-hidden="true"],
+  .sphere-badge[hidden],
+  .class-item[hidden],
+  .toc-sub-list a[hidden],
+  .browse-table tr[hidden],
+  .browse-table tbody[hidden],
+  .theme-icon[hidden] {
+    display: none;
+  }
+
   /* Synchronize theme switches so no element lags behind on hover/focus transitions (#56) */
   html[data-theme].theme-switching,
   html[data-theme].theme-switching *,
@@ -224,7 +236,7 @@
     }
     .sphere-wb-input {
       min-height: 44px;
-      font-size: 1rem;
+      font-size: var(--fs-input-mobile);
     }
     .sphere-wb-clear:not([hidden]) {
       min-width: 44px;
@@ -265,7 +277,7 @@
     }
     .sphere-wb-select {
       min-height: 44px;
-      font-size: 1rem;
+      font-size: var(--fs-input-mobile);
       padding: 8px 12px;
     }
     .sphere-wb-reset {
@@ -402,7 +414,7 @@
       gap: var(--sp-2);
     }
     .site-title .name {
-      font-size: 1rem;
+      font-size: var(--fs-input-mobile);
     }
   }
 }

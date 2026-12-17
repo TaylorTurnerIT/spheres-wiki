@@ -38,7 +38,7 @@
     flex-direction: column;
   }
   .theme-modal::backdrop {
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--backdrop-modal);
   }
   :root:has(.theme-modal[open]) {
     overflow: hidden;

@@ -1,0 +1,14 @@
+/* Unlayered reduced-motion safety net — must outrank both layered stylesheets
+   and Astro scoped component <style> blocks without violating cascade rules. */
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion safety net must override unlayered component transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion safety net ends */

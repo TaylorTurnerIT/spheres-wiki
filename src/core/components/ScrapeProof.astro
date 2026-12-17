@@ -63,7 +63,7 @@ const noScriptHint = formatNoScriptHint(type, value);
   initScrapeProofLinks();
 </script>
 
-<style>
+<style is:global>
   .sp-action-row {
     display: flex;
     flex-wrap: wrap;
@@ -71,7 +71,7 @@ const noScriptHint = formatNoScriptHint(type, value);
     gap: 8px;
   }
 
-  .sp-action-row :global(.sp-email-hydrated) {
+  .sp-action-row .sp-email-hydrated {
     text-transform: none;
     letter-spacing: 0.01em;
     font-family: var(--font-body);

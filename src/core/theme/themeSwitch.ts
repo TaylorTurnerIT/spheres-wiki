@@ -89,7 +89,7 @@ function syncHeaderButton(state: ThemeState): void {
   );
   const iconClass = headerIconClass(state);
   for (const icon of button.querySelectorAll<SVGElement>(".theme-icon")) {
-    icon.style.display = icon.classList.contains(iconClass) ? "" : "none";
+    icon.toggleAttribute("hidden", !icon.classList.contains(iconClass));
   }
 }
 

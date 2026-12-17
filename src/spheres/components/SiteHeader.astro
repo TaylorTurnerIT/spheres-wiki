@@ -18,7 +18,7 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
 const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
 ---
 <div class="site-header-wrap">
-  <header class="site-header" style="position:relative;">
+  <header class="site-header">
     <button type="button" class="hamburger" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <path d="M3 5h14M3 10h14M3 15h14"/>
