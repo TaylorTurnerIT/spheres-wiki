@@ -25,6 +25,7 @@ import {
   checkDarkModeContrast,
   checkMobileInputFontSize,
   checkNativeSelectAppearance,
+  checkNoPillShapedControl,
   checkPaintedInkCentering,
   checkReducedMotionSuppression,
   checkSvgUseTarget,
@@ -685,6 +686,28 @@ async function collectDesktopVisualSnapshot(page, toolbarSelectors) {
       }))
       .filter((t) => t.items.length >= 2);
 
+    const pillControlSelector =
+      'a, button, input, select, [role="button"], [role="tab"], summary';
+    const pillControls = [...document.querySelectorAll(pillControlSelector)]
+      .filter((el) => helpers.isVisibleControl(el))
+      .map((el) => {
+        const rect = el.getBoundingClientRect();
+        const s = getComputedStyle(el);
+        return {
+          selector: helpers.describe(el),
+          tagName: el.tagName.toLowerCase(),
+          inputType: el.getAttribute("type") ?? "",
+          role: el.getAttribute("role") ?? "",
+          rect: { width: rect.width, height: rect.height },
+          radii: {
+            borderTopLeftRadius: s.borderTopLeftRadius,
+            borderTopRightRadius: s.borderTopRightRadius,
+            borderBottomRightRadius: s.borderBottomRightRadius,
+            borderBottomLeftRadius: s.borderBottomLeftRadius,
+          },
+        };
+      });
+
     return {
       selects,
       definedIds,
@@ -692,6 +715,7 @@ async function collectDesktopVisualSnapshot(page, toolbarSelectors) {
       headerBottom,
       anchorHeadings,
       toolbars,
+      pillControls,
     };
   }, toolbarSelectors);
 }
@@ -813,6 +837,26 @@ function evaluateDesktopSnapshotFindings(route, viewportName, snapshot) {
           "error",
           toolbar.container,
           `Toolbar row height mismatch of ${v.diffPx.toFixed(1)}px (${v.minHeight.toFixed(1)}px..${v.maxHeight.toFixed(1)}px) across [${v.selectors.join(", ")}]`,
+        ),
+      );
+    }
+  }
+
+  for (const ctrl of snapshot.pillControls ?? []) {
+    const res = checkNoPillShapedControl(ctrl.rect, ctrl.radii, {
+      tagName: ctrl.tagName,
+      inputType: ctrl.inputType,
+      role: ctrl.role,
+    });
+    if (!res.ok) {
+      findings.push(
+        makeFinding(
+          route,
+          viewportName,
+          "pill-shaped-control",
+          "error",
+          ctrl.selector,
+          `Rectangular control (${Math.round(res.width)}x${Math.round(res.height)}px) has pill border-radius (${res.maxCornerRadius.toFixed(1)}px >= ${res.threshold.toFixed(1)}px)`,
         ),
       );
     }
@@ -1008,6 +1052,17 @@ async function runMobileSweep(page, route, viewport) {
   await page.setViewport(viewport);
   await gotoRoute(page, route, viewport.name);
   await delay(150);
+  if (route === "/feats/") {
+    await page
+      .waitForFunction(
+        () => {
+          const el = document.querySelector(".feats-tail-status");
+          return !el || el.hidden || getComputedStyle(el).display === "none";
+        },
+        { timeout: 3000 },
+      )
+      .catch(() => {});
+  }
 
   const metrics = await readOverflowAndSticky(page);
   const controls = await collectMobileControls(page);

@@ -32,6 +32,18 @@ const MIN_DARK_PLACEHOLDER_CONTRAST = 2.6;
 const MAX_TOOLBAR_HEIGHT_DIFF_PX = 3;
 const MAX_BANNER_DRIFT_PX = 1;
 const MAX_ICON_INK_OFFSET_PX = 2;
+const PILL_ASPECT_RATIO = 1.25;
+const PILL_MAX_RADIUS_PX = 14;
+
+const PILL_CONTROL_TAGS = new Set([
+  "a",
+  "button",
+  "input",
+  "select",
+  "summary",
+]);
+const PILL_CONTROL_ROLES = new Set(["button", "tab"]);
+const PILL_EXEMPT_INPUT_TYPES = new Set(["radio", "checkbox"]);
 
 const NON_ZOOM_INPUT_TYPES = new Set([
   "checkbox",
@@ -1031,5 +1043,103 @@ export function evaluateUxFuzzerBudget(summary = {}, budget = {}) {
     warningCounts,
     violations,
     reductions,
+  };
+}
+
+function parseRadiusToken(raw) {
+  if (typeof raw === "number") {
+    return Number.isFinite(raw) ? Math.max(0, raw) : 0;
+  }
+  if (typeof raw !== "string") return 0;
+  let maxVal = 0;
+  for (const part of raw.trim().split(/\s+/)) {
+    if (!part) continue;
+    const parsed = Number.parseFloat(part);
+    if (Number.isFinite(parsed)) {
+      maxVal = Math.max(maxVal, parsed);
+    }
+  }
+  return maxVal;
+}
+
+function resolveMaxCornerRadius(borderRadiusPx) {
+  if (Array.isArray(borderRadiusPx)) {
+    return Math.max(0, ...borderRadiusPx.map(parseRadiusToken));
+  }
+  if (borderRadiusPx && typeof borderRadiusPx === "object") {
+    const corners = [
+      borderRadiusPx.borderTopLeftRadius ?? borderRadiusPx.topLeft ?? 0,
+      borderRadiusPx.borderTopRightRadius ?? borderRadiusPx.topRight ?? 0,
+      borderRadiusPx.borderBottomRightRadius ?? borderRadiusPx.bottomRight ?? 0,
+      borderRadiusPx.borderBottomLeftRadius ?? borderRadiusPx.bottomLeft ?? 0,
+    ];
+    return Math.max(0, ...corners.map(parseRadiusToken));
+  }
+  return parseRadiusToken(borderRadiusPx);
+}
+
+function getPillControlExemption(width, height, meta) {
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width <= 0 ||
+    height <= 0
+  ) {
+    return "non-visible";
+  }
+  const tag = String(meta?.tagName ?? "")
+    .trim()
+    .toLowerCase();
+  const inputType = String(meta?.inputType ?? "")
+    .trim()
+    .toLowerCase();
+  const role = String(meta?.role ?? "")
+    .trim()
+    .toLowerCase();
+
+  if (tag === "input" && PILL_EXEMPT_INPUT_TYPES.has(inputType)) {
+    return "checkbox-or-radio";
+  }
+  if (tag && !PILL_CONTROL_TAGS.has(tag) && !PILL_CONTROL_ROLES.has(role)) {
+    return "non-control";
+  }
+  if (!(width > height * PILL_ASPECT_RATIO)) {
+    return "square-or-circle";
+  }
+  return null;
+}
+
+/**
+ * Flags visible rectangular interactive controls (`width > height * 1.25`) whose
+ * computed corner radius forms a pill silhouette (`maxCornerRadius >= min(height / 2 - 1, 14)`).
+ */
+export function checkNoPillShapedControl(rect, borderRadiusPx, meta = {}) {
+  const width = Number(rect?.width ?? 0);
+  const height = Number(rect?.height ?? 0);
+  const maxCornerRadius = resolveMaxCornerRadius(borderRadiusPx);
+  const threshold = Math.min(height / 2 - 1, PILL_MAX_RADIUS_PX);
+  const exemption = getPillControlExemption(width, height, meta);
+
+  if (exemption) {
+    return {
+      ok: true,
+      exempt: true,
+      reason: exemption,
+      width,
+      height,
+      maxCornerRadius,
+      threshold,
+    };
+  }
+
+  const isPill = maxCornerRadius > 0 && maxCornerRadius >= threshold;
+  return {
+    ok: !isPill,
+    exempt: false,
+    reason: isPill ? "pill-shaped-control" : null,
+    width,
+    height,
+    maxCornerRadius,
+    threshold,
   };
 }

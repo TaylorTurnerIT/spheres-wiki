@@ -4,6 +4,7 @@ import {
   checkCrossTabBannerDrift,
   checkDarkModeContrast,
   checkNativeSelectAppearance,
+  checkNoPillShapedControl,
   checkPaintedInkCentering,
   checkSvgUseTarget,
   checkToolbarRowHeights,
@@ -332,5 +333,95 @@ describe("evaluateUxFuzzerBudget", () => {
       "UX fuzzer errors must be 0 (found 1)",
       'Warning category "touch-target-small" exceeded budget: 12 > 10',
     ]);
+  });
+});
+
+describe("checkNoPillShapedControl", () => {
+  it("flags rectangular interactive controls with pill-like corner radii", () => {
+    const pill999 = checkNoPillShapedControl({ width: 120, height: 32 }, 999, {
+      tagName: "button",
+    });
+    expect(pill999).toMatchObject({
+      ok: false,
+      exempt: false,
+      reason: "pill-shaped-control",
+    });
+
+    const pillObject = checkNoPillShapedControl(
+      { width: 96, height: 32 },
+      {
+        borderTopLeftRadius: "20px",
+        borderTopRightRadius: "20px",
+        borderBottomRightRadius: "20px",
+        borderBottomLeftRadius: "20px",
+      },
+      { tagName: "a" },
+    );
+    expect(pillObject).toMatchObject({
+      ok: false,
+      exempt: false,
+      reason: "pill-shaped-control",
+      maxCornerRadius: 20,
+    });
+
+    const ellipticalHalf = checkNoPillShapedControl(
+      { width: 120, height: 32 },
+      {
+        borderTopLeftRadius: "60px 16px",
+        borderTopRightRadius: "60px 16px",
+        borderBottomRightRadius: "60px 16px",
+        borderBottomLeftRadius: "60px 16px",
+      },
+      { tagName: "a" },
+    );
+    expect(ellipticalHalf).toMatchObject({
+      ok: false,
+      reason: "pill-shaped-control",
+    });
+  });
+
+  it("passes rectangular controls with normal 4px corner radius", () => {
+    const res = checkNoPillShapedControl({ width: 120, height: 32 }, 4, {
+      tagName: "button",
+    });
+    expect(res).toMatchObject({
+      ok: true,
+      exempt: false,
+      reason: null,
+      maxCornerRadius: 4,
+    });
+  });
+
+  it("exempts square/circular icon buttons and radio/checkbox inputs", () => {
+    const circleBtn = checkNoPillShapedControl({ width: 40, height: 40 }, 20, {
+      tagName: "button",
+    });
+    expect(circleBtn).toMatchObject({
+      ok: true,
+      exempt: true,
+      reason: "square-or-circle",
+    });
+
+    const radioInput = checkNoPillShapedControl(
+      { width: 32, height: 16 },
+      999,
+      { tagName: "input", inputType: "radio" },
+    );
+    expect(radioInput).toMatchObject({
+      ok: true,
+      exempt: true,
+      reason: "checkbox-or-radio",
+    });
+
+    const checkboxInput = checkNoPillShapedControl(
+      { width: 32, height: 16 },
+      999,
+      { tagName: "input", inputType: "checkbox" },
+    );
+    expect(checkboxInput).toMatchObject({
+      ok: true,
+      exempt: true,
+      reason: "checkbox-or-radio",
+    });
   });
 });

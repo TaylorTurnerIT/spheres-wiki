@@ -377,7 +377,7 @@
     min-width: 1.3em;
     padding: 1px 6px;
     border: 1px solid var(--clr-border);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--clr-surface);
     color: var(--clr-active);
     font-family: var(--font-display);
