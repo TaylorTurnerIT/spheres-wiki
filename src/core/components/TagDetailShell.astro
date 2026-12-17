@@ -1,0 +1,180 @@
+---
+/**
+ * TagDetailShell — reusable `/tags/[tag]/` detail catalog shell over
+ * BrowseCatalogShell with tag intro metadata, empty-tag fallback, and
+ * deferred tail configuration for large tags.
+ */
+import BrowseCatalogShell from "@/core/components/BrowseCatalogShell.astro";
+import type { CoreBookMeta, CoreTagEntry } from "@/core/contracts/entryPlugin";
+import type {
+  BrowseColumn,
+  BrowseOption,
+  BrowseTableRow,
+} from "@/core/lib/browseRow";
+import type { TagSphereLink } from "@/core/lib/tagDetail";
+import { url } from "@/core/lib/url";
+import { browseHeadingClass } from "@/core/styles/browse.css";
+
+interface Props {
+  tag: CoreTagEntry;
+  rows: BrowseTableRow[];
+  columns: BrowseColumn[];
+  allNames: string[];
+  totalRows: number;
+  systemOptions: BrowseOption[];
+  typeOptions: BrowseOption[];
+  descriptionHtml: string;
+  TagBody?: any;
+  bookTitle?: string;
+  sphereLink?: TagSphereLink;
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  crumbs?: { label: string; href?: string }[];
+  idPrefix?: string;
+}
+
+const {
+  tag,
+  rows,
+  columns,
+  allNames,
+  totalRows,
+  systemOptions,
+  typeOptions,
+  descriptionHtml,
+  TagBody,
+  bookTitle = "",
+  sphereLink,
+  tagMap,
+  bookMetaMap,
+  crumbs = [
+    { label: "Home", href: url("/") },
+    { label: "Tags", href: url("/tags/") },
+    { label: tag.label },
+  ],
+  idPrefix = "tag-detail",
+} = Astro.props;
+
+const safeDescriptionHtml = descriptionHtml.replace(
+  /<a href="(https?:[^"]+)"/g,
+  '<a href="$1" target="_blank" rel="noopener noreferrer"',
+);
+const headingText = /\btag$/i.test(tag.label) ? tag.label : `${tag.label} Tag`;
+const tailCount = totalRows - rows.length;
+const deferTail = tailCount > 1000;
+const hasIntro = Boolean(
+  safeDescriptionHtml || bookTitle || sphereLink || TagBody,
+);
+const filterTypeOptions = typeOptions.length > 1 ? typeOptions : [];
+const tailUrl = tailCount > 0 ? `/tags/${tag.id}/data.json` : undefined;
+const tailStatusText = deferTail
+  ? "Scroll or filter to load all remaining entries…"
+  : "Loading remaining entries…";
+---
+
+<BrowseCatalogShell
+  crumbs={crumbs}
+  noun="Entries"
+  headingTag="h1"
+  idPrefix={idPrefix}
+  searchPlaceholder={`Search ${tag.label} entries, spheres, or books…`}
+  systemOptions={systemOptions}
+  categoryLabel="Type"
+  categoryPlaceholder="All types…"
+  categoryOptions={filterTypeOptions}
+  tagOptions={[]}
+  tailUrl={tailUrl}
+  deferTail={deferTail}
+  tailStatusText={tailStatusText}
+  rows={rows}
+  allNames={allNames}
+  totalRows={totalRows}
+  columns={columns}
+  showDescToggle={false}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+>
+  {totalRows === 0 && (
+    <div slot="empty" class="content-main">
+      <h1 class={`browse-heading ${browseHeadingClass}`} id={`${idPrefix}-heading`}>{headingText}</h1>
+      {hasIntro && (
+        <div class="tag-detail-intro">
+          {safeDescriptionHtml && <div class="entry-description tag-detail-desc" set:html={safeDescriptionHtml} />}
+          {sphereLink && (
+            <p class="tag-detail-sphere">Sphere: <a href={sphereLink.href}>{sphereLink.name}</a></p>
+          )}
+          {bookTitle && <p class="tag-detail-source">Source: {bookTitle}</p>}
+          {TagBody && (
+            <div class="entry-description tag-detail-body">
+              <TagBody />
+            </div>
+          )}
+        </div>
+      )}
+      <p class="section-empty">No content with this tag yet.</p>
+    </div>
+  )}
+  {totalRows > 0 && (
+    <h1 slot="heading" class={`browse-heading ${browseHeadingClass}`} id={`${idPrefix}-heading`} data-static-heading="true">
+      {headingText}
+    </h1>
+  )}
+  {totalRows > 0 && hasIntro && (
+    <div slot="intro" class="tag-detail-intro">
+      {safeDescriptionHtml && <div class="entry-description tag-detail-desc" set:html={safeDescriptionHtml} />}
+      {sphereLink && (
+        <p class="tag-detail-sphere">Sphere: <a href={sphereLink.href}>{sphereLink.name}</a></p>
+      )}
+      {bookTitle && <p class="tag-detail-source">Source: {bookTitle}</p>}
+      {TagBody && (
+        <div class="entry-description tag-detail-body">
+          <TagBody />
+        </div>
+      )}
+    </div>
+  )}
+</BrowseCatalogShell>
+
+<style is:global>
+  .tag-detail-intro {
+    max-width: 720px;
+    margin: 0 auto var(--sp-3);
+    text-align: center;
+  }
+  .tag-detail-desc {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .tag-detail-desc p:last-child {
+    margin-bottom: 0;
+  }
+  .tag-detail-sphere {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    margin: 6px 0 0;
+  }
+  .tag-detail-sphere a {
+    color: var(--clr-active);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .tag-detail-source {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+    margin: 4px 0 0;
+  }
+  .tag-detail-body {
+    text-align: left;
+    font-size: var(--fs-sm);
+    color: var(--clr-text);
+    line-height: 1.55;
+    margin-top: var(--sp-3);
+  }
+  .tag-detail-body p:last-child {
+    margin-bottom: 0;
+  }
+</style>

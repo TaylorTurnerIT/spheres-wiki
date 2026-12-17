@@ -291,8 +291,8 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     for (const consumerPath of [
       "src/core/layouts/ArticlePage.astro",
       "src/spheres/components/SphereMobileToc.astro",
-      "src/pages/[system]/classes/[class].astro",
-      "src/pages/[system]/classes/[class]/[archetype].astro",
+      "src/pf1e/components/ClassDetailContent.astro",
+      "src/pf1e/components/ArchetypeDetailContent.astro",
     ]) {
       const consumer = readSrc(consumerPath);
       expect(consumer).toMatch(
@@ -308,6 +308,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const controls = readSrc("src/core/components/BrowseControls.astro");
     const client = readSrc("src/core/lib/browseFilterClient.ts");
     const feats = readSrc("src/pages/feats/index.astro");
+    const browseShell = readSrc("src/core/components/BrowseCatalogShell.astro");
 
     for (const src of [table, client]) {
       expect(src).not.toContain("data-letter-header");
@@ -326,7 +327,8 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     // The browse heading is the page's only title.
     expect(feats).not.toContain('<h1 class="page-title"');
     expect(feats).not.toContain("page-title-rule");
-    expect(feats).toContain('headingTag="h1"');
+    expect(feats).toContain("<BrowseCatalogShell");
+    expect(browseShell).toContain('headingTag = "h1"');
     expect(feats).not.toContain("A searchable catalog of every feat");
   });
 
@@ -749,9 +751,12 @@ describe("unified tooltip contract", () => {
 
   it("wires static aria-describedby and sr-only descriptions on class progression table tooltips", () => {
     const clsPage = readSrc("src/pages/[system]/classes/[class].astro");
+    const clsContent = readSrc("src/pf1e/components/ClassDetailContent.astro");
+    const clsRoutes = readSrc("src/pf1e/lib/classPageRoutes.ts");
     const provider = readSrc("src/spheres/classProgressionProvider.ts");
-    expect(clsPage).toContain("spheresClassProgressionProvider.getProgression");
-    expect(clsPage).toContain(
+    expect(clsPage).toContain("spheresClassProgressionProvider");
+    expect(clsRoutes).toContain("progressionProvider.getProgression");
+    expect(clsContent).toContain(
       '<span id={tip.id} class="sr-only">{tip.text}</span>',
     );
     expect(provider).toContain("class-table-bonus-talents-desc");
@@ -854,8 +859,10 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("provides unique descriptions on class routes and Prestige Classes nav link on /pages/", () => {
     const cls = readSrc("src/pages/[system]/classes/[class].astro");
+    const clsRoutes = readSrc("src/pf1e/lib/classPageRoutes.ts");
     const pages = readSrc("src/pages/pages/index.astro");
-    expect(cls).toContain("description={classDescription}");
+    expect(cls).toContain("description={renderData.pageDescription}");
+    expect(clsRoutes).toContain("pageDescription:");
     expect(pages).toContain('href: "/prestige-classes/"');
     expect(pages).toMatch(/<nav[^>]+class="pages-other-indexes"/);
   });
@@ -1024,8 +1031,14 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   it("wires ErrataNotice across sphere, class, archetype, and article routes (T13)", () => {
     const sphereRail = readSrc("src/spheres/components/SphereRightRail.astro");
     const classPage = readSrc("src/pages/[system]/classes/[class].astro");
+    const classContent = readSrc(
+      "src/pf1e/components/ClassDetailContent.astro",
+    );
     const archetypePage = readSrc(
       "src/pages/[system]/classes/[class]/[archetype].astro",
+    );
+    const archetypeContent = readSrc(
+      "src/pf1e/components/ArchetypeDetailContent.astro",
     );
     const articlePage = readSrc("src/core/layouts/ArticlePage.astro");
     const spheresArticlePage = readSrc(
@@ -1037,8 +1050,10 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     const articleRoutes = readSrc("src/spheres/lib/articleRoutes.ts");
 
     expect(sphereRail).toContain("<ErrataNotice bookTitle={bookTitle}");
-    expect(classPage).toContain("<ErrataNotice bookTitle={bookTitle}");
-    expect(archetypePage).toContain("<ErrataNotice bookTitle={bookTitle}");
+    expect(classPage).toContain("<ClassDetailContent");
+    expect(classContent).toContain("<ErrataNotice bookTitle={bookTitle}");
+    expect(archetypePage).toContain("<ArchetypeDetailContent");
+    expect(archetypeContent).toContain("<ErrataNotice bookTitle={bookTitle}");
     expect(articlePage).toContain("<ErrataNotice bookTitle={bookTitle}");
     expect(spheresArticlePage).toContain("patchBookTitles = []");
     expect(builtInArticlePage).toContain("patchBookTitles");
@@ -1085,14 +1100,16 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("applies the Vanilla Extract browseHeadingClass on tag detail headings", () => {
-    const tagDetail = readSrc("src/pages/tags/[tag].astro");
+    const tagDetailPage = readSrc("src/pages/tags/[tag].astro");
+    const tagDetailShell = readSrc("src/core/components/TagDetailShell.astro");
 
-    expect(tagDetail).toContain(
+    expect(tagDetailPage).toContain("<TagDetailShell");
+    expect(tagDetailShell).toContain(
       'import { browseHeadingClass } from "@/core/styles/browse.css";',
     );
-    expect(tagDetail).not.toContain('class="browse-heading"');
+    expect(tagDetailShell).not.toContain('class="browse-heading"');
     expect(
-      tagDetail.match(/browse-heading \$\{browseHeadingClass\}/g),
+      tagDetailShell.match(/browse-heading \$\{browseHeadingClass\}/g),
     ).toHaveLength(2);
   });
 });

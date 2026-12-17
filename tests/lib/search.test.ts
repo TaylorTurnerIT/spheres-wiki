@@ -52,15 +52,27 @@ describe("Search Weight Verification", () => {
     expect(fs.readFileSync(pageHeadingPath(), "utf8")).toContain(
       'weight = "10"',
     );
-    const primaryFiles = [
-      "[system]/[sphere]/index.astro",
-      "[system]/classes/[class].astro",
-    ];
-    for (const f of primaryFiles) {
-      const p = path.join(pagesDir, f);
-      const content = fs.readFileSync(p, "utf8");
-      expect(content).toContain("<PageHeading");
-    }
+    expect(
+      fs.readFileSync(
+        path.join(pagesDir, "[system]/[sphere]/index.astro"),
+        "utf8",
+      ),
+    ).toContain("<PageHeading");
+    expect(
+      fs.readFileSync(
+        path.join(pagesDir, "[system]/classes/[class].astro"),
+        "utf8",
+      ),
+    ).toContain("<ClassDetailContent");
+    expect(
+      fs.readFileSync(
+        path.resolve(
+          __dirname,
+          "../../src/pf1e/components/ClassDetailContent.astro",
+        ),
+        "utf8",
+      ),
+    ).toContain("<PageHeading");
   });
 
   it("verifies that tag detail pages are ignored by pagefind", () => {

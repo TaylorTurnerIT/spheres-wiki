@@ -1,18 +1,15 @@
 ---
 import { render } from "astro:content";
-import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import BrowseControls from "@/core/components/BrowseControls.astro";
-import BrowseTable from "@/core/components/BrowseTable.astro";
-import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import TagDetailShell from "@/core/components/TagDetailShell.astro";
 import {
   BROWSE_SSR_CAP,
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
 } from "@/core/lib/browseRow";
-import { browseHeadingClass } from "@/core/styles/browse.css";
-import { renderMarkdownFragment } from "@/spheres/lib/renderBody";
 import { resolveEntryStore } from "@/spheres/entryStore";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import { renderMarkdownFragment } from "@/spheres/lib/renderBody";
 import {
   buildTagDetails,
   type TagSphereLink,
@@ -21,7 +18,6 @@ import {
   tagDetailTypeOptions,
 } from "@/spheres/lib/tagDetail";
 import type { BookMeta, TagEntry } from "@/spheres/types";
-import { url } from "@/core/lib/url";
 
 interface Props {
   tag: TagEntry;
@@ -77,23 +73,8 @@ const {
   bookMetaMap,
 } = Astro.props as Props;
 const TagBody = collEntry?.body ? (await render(collEntry)).Content : null;
-
-// Tag descriptions go through the shared markdown pipeline; external links
-// keep the previous new-tab behavior.
-const descriptionHtml = (await renderMarkdownFragment(tag.description)).replace(
-  /<a href="(https?:[^"]+)"/g,
-  '<a href="$1" target="_blank" rel="noopener noreferrer"',
-);
-
+const descriptionHtml = await renderMarkdownFragment(tag.description);
 const headingText = /\btag$/i.test(tag.label) ? tag.label : `${tag.label} Tag`;
-const tailCount = totalRows - rows.length;
-const deferTail = tailCount > 1000;
-const hasIntro = Boolean(descriptionHtml || bookTitle || sphereLink || TagBody);
-const filterTypeOptions = typeOptions.length > 1 ? typeOptions : [];
-const tailUrl = tailCount > 0 ? `/tags/${tag.id}/data.json` : undefined;
-const tailStatusText = deferTail
-  ? "Scroll or filter to load all remaining entries…"
-  : "Loading remaining entries…";
 ---
 
 <WikiPage
@@ -101,128 +82,19 @@ const tailStatusText = deferTail
   description={`Entries tagged ${tag.label} on Spheres Wiki.`}
   pagefindIgnore={true}
 >
-  <Breadcrumb crumbs={[
-    { label: "Home", href: url("/") },
-    { label: "Tags", href: url("/tags/") },
-    { label: tag.label },
-  ]} />
-
-  {totalRows === 0 ? (
-    <div class="content-main">
-      <h1 class={`browse-heading ${browseHeadingClass}`} id="tag-detail-heading">{headingText}</h1>
-      {hasIntro && (
-        <div class="tag-detail-intro">
-          {descriptionHtml && <div class="entry-description tag-detail-desc" set:html={descriptionHtml} />}
-          {sphereLink && (
-            <p class="tag-detail-sphere">Sphere: <a href={sphereLink.href}>{sphereLink.name}</a></p>
-          )}
-          {bookTitle && <p class="tag-detail-source">Source: {bookTitle}</p>}
-          {TagBody && (
-            <div class="entry-description tag-detail-body">
-              <TagBody />
-            </div>
-          )}
-        </div>
-      )}
-      <p class="section-empty">No content with this tag yet.</p>
-    </div>
-  ) : (
-    <>
-      <BrowseControls
-        noun="Entries"
-        headingTag="h1"
-        idPrefix="tag-detail"
-        searchPlaceholder={`Search ${tag.label} entries, spheres, or books…`}
-        systemOptions={systemOptions}
-        categoryLabel="Type"
-        categoryPlaceholder="All types…"
-        categoryOptions={filterTypeOptions}
-        tagOptions={[]}
-        tailUrl={tailUrl}
-        deferTail={deferTail}
-      >
-        <h1 slot="heading" class={`browse-heading ${browseHeadingClass}`} id="tag-detail-heading" data-static-heading="true">
-          {headingText}
-        </h1>
-        {hasIntro && (
-          <div slot="intro" class="tag-detail-intro">
-            {descriptionHtml && <div class="entry-description tag-detail-desc" set:html={descriptionHtml} />}
-            {sphereLink && (
-              <p class="tag-detail-sphere">Sphere: <a href={sphereLink.href}>{sphereLink.name}</a></p>
-            )}
-            {bookTitle && <p class="tag-detail-source">Source: {bookTitle}</p>}
-            {TagBody && (
-              <div class="entry-description tag-detail-body">
-                <TagBody />
-              </div>
-            )}
-          </div>
-        )}
-      </BrowseControls>
-
-      <BrowseTable
-        rows={rows}
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-        idPrefix="tag-detail"
-        allNames={allNames}
-        columns={columns}
-        showDescToggle={false}
-      />
-
-      {tailCount > 0 && (
-        <button type="button" class="feats-tail-status section-empty" data-browse-tail-status>
-          {tailStatusText}
-        </button>
-      )}
-    </>
-  )}
+  <TagDetailShell
+    tag={tag}
+    rows={rows}
+    columns={columns}
+    allNames={allNames}
+    totalRows={totalRows}
+    systemOptions={systemOptions}
+    typeOptions={typeOptions}
+    descriptionHtml={descriptionHtml}
+    TagBody={TagBody}
+    bookTitle={bookTitle}
+    sphereLink={sphereLink}
+    tagMap={tagMap}
+    bookMetaMap={bookMetaMap}
+  />
 </WikiPage>
-
-<script>
-  import "@/core/lib/browseFilterClient";
-</script>
-
-<style is:global>
-  .tag-detail-intro {
-    max-width: 720px;
-    margin: 0 auto var(--sp-3);
-    text-align: center;
-  }
-  .tag-detail-desc {
-    font-size: var(--fs-sm);
-    color: var(--clr-muted);
-    line-height: 1.55;
-    margin: 0;
-  }
-  .tag-detail-desc p:last-child {
-    margin-bottom: 0;
-  }
-  .tag-detail-sphere {
-    font-size: var(--fs-xs);
-    color: var(--clr-muted);
-    margin: 6px 0 0;
-  }
-  .tag-detail-sphere a {
-    color: var(--clr-active);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .tag-detail-source {
-    font-size: var(--fs-xs);
-    color: var(--clr-muted);
-    font-style: italic;
-    margin: 4px 0 0;
-  }
-  .tag-detail-body {
-    text-align: left;
-    font-size: var(--fs-sm);
-    color: var(--clr-text);
-    line-height: 1.55;
-    margin-top: var(--sp-3);
-  }
-  .tag-detail-body p:last-child {
-    margin-bottom: 0;
-  }
-</style>

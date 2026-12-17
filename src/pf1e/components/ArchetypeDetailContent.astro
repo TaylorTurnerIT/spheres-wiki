@@ -1,0 +1,190 @@
+---
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
+import EntryCard from "@/core/components/EntryCard.astro";
+import ErrataNotice from "@/core/components/ErrataNotice.astro";
+import MobileToc from "@/core/components/MobileToc.astro";
+import PageHeading from "@/core/components/PageHeading.astro";
+import SourceBookCallout from "@/core/components/SourceBookCallout.astro";
+import TableOfContents from "@/core/components/TableOfContents.astro";
+import type {
+  CoreBookMeta as BookMeta,
+  CoreTagEntry as TagEntry,
+} from "@/core/contracts/entryPlugin";
+import type { Pf1eArchetypeRenderData } from "@/pf1e/lib/archetypePageRoutes";
+import type {
+  Pf1eArchetypeEntry as ArchetypeEntry,
+  Pf1eClassEntry as ClassEntry,
+} from "@/pf1e/types";
+
+interface Props {
+  system: string;
+  archetype: ArchetypeEntry;
+  cls: ClassEntry;
+  renderData: Pf1eArchetypeRenderData;
+  compatiblePartners: { id: string; name: string; href: string }[];
+  sourceBook: BookMeta | undefined;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+}
+
+const {
+  system,
+  archetype,
+  cls,
+  renderData,
+  compatiblePartners,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+} = Astro.props;
+
+const ArchetypeContent = renderData.ArchetypeContent;
+---
+
+<Breadcrumb crumbs={renderData.crumbs} />
+
+<div class="content-columns">
+  <div class="content-main">
+
+    <PageHeading
+      name={archetype.name}
+      system={system}
+      type="type:archetype"
+      searchFilter={renderData.searchFilter}
+      provenance={renderData.archetypeProvenance}
+    />
+    <slot name="header-extra" />
+    {renderData.browseClassArchetypesHref && (
+      <p class="archetype-class-browse">
+        <a href={renderData.browseClassArchetypesHref}>Browse all {cls.name} archetypes</a>
+      </p>
+    )}
+    <hr class="page-title-rule" />
+
+    {renderData.hasOutline && <MobileToc items={renderData.outlineItems} sticky pagefindIgnore />}
+
+    {ArchetypeContent
+      ? <div class="entry-description"><ArchetypeContent /></div>
+      : <p class="entry-description"><em>Description coming soon.</em></p>
+    }
+
+    {compatiblePartners.length > 0 && (
+      <p class="archetype-compatible-note">
+        <strong>Compatible with:</strong>{' '}
+        {compatiblePartners.map((partner, idx) => (
+          <>
+            {idx > 0 && ', '}
+            <a href={partner.href}>{partner.name}</a>
+          </>
+        ))}
+      </p>
+    )}
+
+    {renderData.featureCards.length > 0 && (
+      <h2 class="section-title">Archetype Features</h2>
+    )}
+
+    {renderData.featureCards.map((card) => (
+      <EntryCard
+        id={card.feature.id}
+        name={card.feature.name}
+        href={card.href}
+        sourceBookTitle={card.sourceBookTitle}
+        tagIds={card.tagIds}
+        Content={card.Content}
+        bodyHtml={card.bodyHtml}
+        metadata={card.metadata}
+        tagMap={tagMap}
+        bookMetaMap={bookMetaMap}
+      />
+    ))}
+
+    {renderData.traitCards.length > 0 && (
+      <div class="section-group">
+        <h2 class="section-title" id="associated-traits">Associated Bestial Traits</h2>
+        <div class="associated-section">
+          {renderData.traitCards.map((card) => (
+            <EntryCard
+              id={card.trait.id}
+              name={card.trait.name}
+              href={card.href}
+              sourceBookTitle={card.sourceBookTitle}
+              tagIds={card.tagIds}
+              Content={card.Content}
+              bodyHtml={card.bodyHtml}
+              metadata={card.metadata}
+              tagMap={tagMap}
+              bookMetaMap={bookMetaMap}
+              system={card.trait.system}
+              provenance={card.provenance}
+            />
+          ))}
+        </div>
+      </div>
+    )}
+
+    {renderData.featCards.length > 0 && (
+      <div class="section-group">
+        <h2 class="section-title" id="associated-feats">Associated Feats</h2>
+        <div class="associated-section">
+          {renderData.featCards.map((card) => (
+            <EntryCard
+              id={card.feat.id}
+              name={card.feat.name}
+              href={card.href}
+              sourceBookTitle={card.sourceBookTitle}
+              tagIds={card.tagIds}
+              Content={card.Content}
+              bodyHtml={card.bodyHtml}
+              tagMap={tagMap}
+              bookMetaMap={bookMetaMap}
+              system={card.feat.system}
+              provenance={card.provenance}
+            />
+          ))}
+        </div>
+      </div>
+    )}
+
+  </div>
+
+  <aside class:list={["right-rail", renderData.hasOutline && "has-mobile-outline"]} aria-label="Page contents">
+    <TableOfContents overview={renderData.tocOverview} groups={renderData.tocGroups} />
+    {renderData.patchBookTitles.map((bookTitle) => (
+      <ErrataNotice bookTitle={bookTitle} />
+    ))}
+    <SourceBookCallout book={sourceBook} />
+  </aside>
+</div>
+
+<script>
+  import "@/pf1e/lib/classPageClient";
+</script>
+
+<style>
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--clr-active);
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--clr-border);
+    padding-bottom: 0.5rem;
+  }
+
+  .associated-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .archetype-class-browse {
+    margin: var(--sp-1) 0 var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+
+  .archetype-class-browse a {
+    color: var(--clr-active);
+  }
+</style>

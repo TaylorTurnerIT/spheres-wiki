@@ -1,88 +1,86 @@
 ---
-import { render } from 'astro:content';
-import { url } from "@/core/lib/url";
-import EntryDetailPage from '@/spheres/components/SpheresEntryDetailPage.astro';
+import { render } from "astro:content";
 import {
-  type EntryDetailRouteProps,
-  resolveEntryStore,
-} from '@/spheres/entryStore';
-import { buildOrderedTagIds } from '@/spheres/lib/tags';
-import { renderEntryDetailBody } from '@/spheres/lib/renderBody';
-import { getCanonicalFeatCategory } from '@/pf1e/lib/featCategories';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/core/lib/systems';
+  buildSystemIdIndex,
+  getSystemSearchFilter,
+  resolveSystem,
+  systemIdKey,
+} from "@/core/lib/systems";
+import { url } from "@/core/lib/url";
+import {
+  buildPf1eFeatStaticPaths,
+  type Pf1eFeatPageProps,
+} from "@/pf1e/lib/entryDetailRoutes";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   buildEditionInfo,
+  type EditionInfo,
   editionCacheKey,
   featPairing,
   getEditionInfo,
   supersededByPolishedChecker,
   supersededSphereIdsByPolished,
-} from '@/spheres/lib/editionCounterparts';
-import type { FeatEntry, SphereEntry } from '@/spheres/types';
+} from "@/spheres/lib/editionCounterparts";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type { BookMeta, FeatEntry, SphereEntry, TagEntry } from "@/spheres/types";
 
-interface Props extends EntryDetailRouteProps {
+type Props = Omit<
+  Pf1eFeatPageProps<EditionInfo, SphereEntry>,
+  "feat" | "sourceBook" | "tagMap" | "bookMetaMap"
+> & {
   feat: FeatEntry;
-  category: string;
-  sphere?: SphereEntry;
-}
+  sourceBook: BookMeta | undefined;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+};
 
 export async function getStaticPaths() {
   const store = await resolveEntryStore();
-  const featMap = store.of<FeatEntry>('feat');
-  const sphereMap = store.of<SphereEntry>('sphere');
-  const bookMetaMap = store.books;
+  const sphereMap = store.of<SphereEntry>("sphere");
+  const sphereIndex = buildSystemIdIndex(sphereMap.values());
   const tagMap = store.tags;
 
-  const paths = [];
-  const editions = buildEditionInfo(featMap.values(), bookMetaMap, featPairing(tagMap));
-  const sphereIndex = buildSystemIdIndex(sphereMap.values());
-  const isSuperseded = supersededByPolishedChecker(
-    featMap.values(),
-    bookMetaMap,
-    undefined,
-    supersededSphereIdsByPolished(sphereMap.values(), bookMetaMap),
-  );
-
-  for (const { params: { system } } of getSystemPaths()) {
-    for (const [, feat] of featMap) {
-      if (feat.system !== system) continue;
-
-      const category = getCanonicalFeatCategory(feat, tagMap);
-      const sphere = feat.sphere
-        ? sphereIndex.get(systemIdKey(system, feat.sphere))
-        : undefined;
-
-      const collEntry = store.rawEntryOf('feat', feat.system, feat.id);
-      const edition = getEditionInfo(editions, feat);
-      const patchBooks = store.patchBooksOf('feat', feat.system, feat.id);
-
-      paths.push({
-        params: { system, category, feat: feat.id },
-        props: {
-          feat,
-          category,
-          sphere,
-          collEntry,
-          sourceBook: bookMetaMap.get(feat.sourceBook),
-          tagMap,
-          bookMetaMap,
-          edition,
-          supersededByPolished: isSuperseded(feat),
-          patchBooks,
-        },
-        ...editionCacheKey(collEntry, edition?.counterparts),
-      });
-    }
-  }
-
-  return paths;
+  return buildPf1eFeatStaticPaths<EditionInfo, SphereEntry>({
+    featMap: store.of<FeatEntry>("feat"),
+    bookMetaMap: store.books,
+    tagMap,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    resolveGroup: (feat) =>
+      feat.sphere
+        ? sphereIndex.get(systemIdKey(feat.system, feat.sphere))
+        : undefined,
+    editionHooks: {
+      buildEdition(_routable, allFeats, bookMetaMap) {
+        const editions = buildEditionInfo(
+          allFeats as readonly FeatEntry[],
+          bookMetaMap as any,
+          featPairing(tagMap as ReadonlyMap<string, TagEntry>),
+        );
+        const isSuperseded = supersededByPolishedChecker(
+          allFeats as readonly FeatEntry[],
+          bookMetaMap as any,
+          undefined,
+          supersededSphereIdsByPolished(sphereMap.values(), bookMetaMap as any),
+        );
+        return {
+          getEdition: (feat) => getEditionInfo(editions, feat),
+          isSuperseded: (feat) => isSuperseded(feat as FeatEntry),
+        };
+      },
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
+  });
 }
 
 const { system } = Astro.params;
 const {
   feat,
   category,
-  sphere,
+  group: sphere,
   collEntry,
   sourceBook,
   tagMap,
@@ -109,11 +107,12 @@ const {
   system: feat.system,
   minHeadingDepth: 2,
 });
-const orderedTagIds = buildOrderedTagIds(feat, bookMetaMap, tagMap, {
+const orderedTagIds = buildOrderedTagIds(feat as any, bookMetaMap as any, tagMap as any, {
   showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"),
   currentSphereId: sphere?.id,
 });
 ---
+
 <EntryDetailPage
   system={system!}
   title={`${feat.name} — ${categoryLabel} — ${sysConfig.label} Wiki`}
