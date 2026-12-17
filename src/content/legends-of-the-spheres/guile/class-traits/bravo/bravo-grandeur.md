@@ -3,6 +3,7 @@ id: "bravo-grandeur"
 name: "Grandeur"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Artifice (artwork) and Guardian (challenge), swift worn artworks, challenge distraction/obliviousness, stunning outfit reveals, and mind-affecting immunity."
 ---
 
 Your fashion sense is as sharp as your tongue.

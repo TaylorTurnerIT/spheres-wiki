@@ -3,6 +3,7 @@ id: "wraith-path-of-the-gremlin"
 name: "Path of the Gremlin"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Animate unattended objects, possess constructs/attended objects + programs (Improved), and passively possess sprite hosts (Will) with takeover teleport (Greater)."
 ---
 
 A gremlin interferes with technology and machinery, often by seizing direct control.

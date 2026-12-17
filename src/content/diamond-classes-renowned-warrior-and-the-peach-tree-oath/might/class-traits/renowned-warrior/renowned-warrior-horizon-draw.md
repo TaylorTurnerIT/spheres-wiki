@@ -4,6 +4,7 @@ name: Horizon Draw
 featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
+summary: "Make composite bows adaptive, add +10 ft range increment, and spend a swift action for 1 (2 at 10th) ranged buff: cover reduction, atk/AC trade, wake, or +1d4-1d10."
 ---
 
 The renowned warrior treats any composite bow they wield as having the *adaptive* special weapon ability (*Ultimate Equipment*). In addition, the renowned warrior adds +10 feet to the range increment of any ranged weapon they wield (this increased range is added after any other increases to range, such as the *distance* special weapon ability).

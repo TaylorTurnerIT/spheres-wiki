@@ -4,6 +4,7 @@ name: "Ploy"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Selects a ploy at 1st level granting a bonus skill sphere and special ability, plus upgrades at 2nd, 6th, and 14th levels using operative modifier."
 ---
 
 The agent is trained in special techniques by their organization to move unnoticed wherever they are needed. At 1st level, the agent chooses a ploy from the options at the end of the class description. The agent’s ploy grants a bonus skill sphere and a new ability.

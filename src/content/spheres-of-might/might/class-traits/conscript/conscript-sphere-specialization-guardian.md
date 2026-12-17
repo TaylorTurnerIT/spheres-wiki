@@ -4,6 +4,7 @@ name: "Guardian Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Gain 3 HP (+1 per level after 3rd) at 3rd, expand delayed damage pool to 4 x BAB at 8th, and hold pooled damage up to 5 rounds while healing drains it at 20th."
 ---
 
 **Increased Toughness (Ex):** At 3rd level, a conscript gains 3 hit points. At every following level, he gains an additional hit point; these hit points stack with those granted by the Toughness feat.

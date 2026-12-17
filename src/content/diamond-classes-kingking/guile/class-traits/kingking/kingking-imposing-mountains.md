@@ -4,6 +4,7 @@ name: "Imposing Mountains"
 featureId: "kingking-realm-ability"
 tags: []
 requires: "The kingking’s realm contains mountain hexes (or otherwise areas located in high or extreme altitudes, subject to GM discretion)."
+summary: "Grants subjects a climb speed (1/2 land speed), 5+5/5 levels difficult terrain ignored, altitude immunity, and lets mountain hexes develop as hills."
 ---
 
 *Your people are well adapted to the high mountains, and as such, are able to develop and live in the highest parts of the mountains with ease.*

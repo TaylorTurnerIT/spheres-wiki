@@ -3,6 +3,7 @@ id: "wraith-path-of-the-revenant"
 name: "Path of the Revenant"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Penalize possession saves by -2 in your totem, deal continuous level damage to hostile active hosts (Improved), and ignore mind immunity in totems (Greater)."
 ---
 
 Angry and consumed, revenants are hateful spirits that are fuelled by death and revenge.

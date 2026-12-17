@@ -3,6 +3,7 @@ id: "raveler-constructive-loops"
 name: "Constructive Loops"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven creates scaling masterwork weapons, shields, or tools as a swift action; unwoven creates a movable debris cloud dealing 1d6 (+1d6/3 CL) damage (Ref negates)."
 ---
 
 **Associated School/Sphere:** Conjuration/Creation

@@ -92,6 +92,7 @@ choices:
             - choice: mana-pool
             - not:
                 drawback: prepared-caster
+summary: "Replaces normal SP-spending with drawing and playing effects from a 20+ card deck, with optional Cooldown, Mana Pool, and additional modifications."
 ---
 You cannot use abilities that cost 1 or more spell points through normal means. Instead, your magical abilities are allocated to you at random, limiting what you are capable of doing at any given moment.
 

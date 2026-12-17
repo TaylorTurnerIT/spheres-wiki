@@ -5,6 +5,7 @@ featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
 requires: subordinate
+summary: "Stack renowned warrior levels for one subordinate's progression and grant it a +1 (+2/+3 at 5th/9th) morale bonus to attacks, damage, saves, and skills."
 ---
 
 Choose one subordinate the renowned warrior possesses. The renowned warrior's class levels count as (and stack with) their non-renowned warrior class levels when determining the abilities and statistics of the chosen subordinate (this is in addition to any additional effective levels granted by the aligned class class feature). When determining their effective class level for the chosen subordinate, the renowned warrior's effective class level cannot exceed their total character level.

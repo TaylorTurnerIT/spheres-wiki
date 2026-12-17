@@ -4,6 +4,7 @@ name: "Tinker Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Maintain 3 + mod extra batteries at 3rd, expend focus to save gizmos or deplete 1 battery (swift) for +2 gizmo level at 8th, and craft a magnum opus at 20th."
 ---
 
 **Power Storage (Ex)**: At 3rd level, the conscript can maintain an additional number of battery gizmos equal to 3 + their practitioner modifier; batteries maintained this way do not count against the conscript's gizmo limit.

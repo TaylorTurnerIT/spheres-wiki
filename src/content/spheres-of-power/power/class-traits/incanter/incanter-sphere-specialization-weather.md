@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-weather"
 name: "Weather Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Reduce weather severity by 1-3 steps, hurl objects as a standard action 3 + mod/day, and gain element resistance plus -4 attack aura at 8th level."
 ---
 
 **Untouched (Su):** Treat all weather effects as being 1 step lesser in severity. This improves to 2 steps at 11th level, and 3 steps at 20th level.

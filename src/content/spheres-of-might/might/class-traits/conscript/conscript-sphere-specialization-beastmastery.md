@@ -4,6 +4,7 @@ name: "Beastmastery Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Gain a full animal companion at 3rd, better animal attitudes and skill bonuses at 8th, and natural 20s on animal checks plus mount/companion combat buffs at 20th."
 ---
 
 **Companion Creature (Ex):** At 3rd level, a conscript gains the Beastmastery sphere Animal Companion talent twice, giving the conscript a full progression animal companion. In addition, the conscript can use Handle Animal in place of Knowledge (nature) to identify creatures with the animal type, or use Ride if the animal would be a suitable mount.

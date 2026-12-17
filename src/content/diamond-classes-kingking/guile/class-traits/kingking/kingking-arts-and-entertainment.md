@@ -3,6 +3,7 @@ id: "kingking-arts-and-entertainment"
 name: "Arts and Entertainment"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Lets realm subjects use a non-exceptional Performance sphere ability 1 + 1/3 levels per day and grants entertainment-event kingdom rerolls (auto-pass at 6th)."
 ---
 
 *Your realm benefits from the arts and funding of entertainment.*

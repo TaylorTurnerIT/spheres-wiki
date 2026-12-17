@@ -4,6 +4,7 @@ name: "List of Technical Insights"
 level: 2
 tags: []
 isTraitContainer: true
+summary: "Selects a technical insight at 2nd level and every 2 levels thereafter, and grants inventions 1 improvement (+1 at 5th and every 4 levels)."
 ---
 
 At 2nd level and every two levels thereafter, the technician gains additional insights that expand his knowledge and capacity. He may choose one of the technical insights below. Unless otherwise noted, a technical insight may only be selected once.

@@ -1,6 +1,7 @@
 ---
 id: death-to-the-living
 name: "Death to the Living"
+summary: "Limits reanimated undead to basic commands or confusion, bars communication talents, and grants Reanimated Warriors."
 ---
 
 *Requires reanimate.*

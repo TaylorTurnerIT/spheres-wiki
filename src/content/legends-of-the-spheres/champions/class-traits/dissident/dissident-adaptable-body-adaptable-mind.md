@@ -4,6 +4,7 @@ name: "Adaptable Body, Adaptable Mind"
 featureId: "dissident-nuance"
 tags: []
 requires: "Logic and Instinct strife"
+summary: "Grants 60/120-ft. telepathy while attuned to logic, a free Alteration trait while attuned to instinct, and +2 vs mind-affecting while balanced."
 ---
 
 As long as the dissident is attuned to logic, she gains the ability to communicate telepathically with creatures within 60 feet, as long as the creature can understand her. If she is strongly attuned to logic, this range increases to 120 feet, and said creatures can respond back.

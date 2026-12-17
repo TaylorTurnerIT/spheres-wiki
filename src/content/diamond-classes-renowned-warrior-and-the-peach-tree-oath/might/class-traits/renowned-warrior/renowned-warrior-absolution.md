@@ -5,6 +5,7 @@ featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
 requires: 5th level
+summary: "Roll twice on saves vs curse, death, disease, mind-affecting, pain, or poison effects, gaining 1-minute immunity to that source's effect on a success."
 ---
 
 The renowned warrior wades through impurities and emerges unscathed. Whenever the renowned warrior would attempt a saving throw against a curse, death, disease, mind-affecting, pain, or poison effect, the renowned warrior may roll twice and take the better result. If the renowned warrior succeeds on their saving throw against such an effect, they are immune to that effect (from that source) for 1 minute. If an effect would have reduced effects on a successful saving throw, this immunity also protects against such reduced effects.

@@ -3,6 +3,7 @@ id: "mastermind-stratagem"
 name: "Stratagem (Ex)"
 level: 8
 tags: []
+summary: "Exposes vulnerability as a standard action to apply Reckless Hubris (Will ends) or Your Secret Weakness after meeting target prerequisites."
 ---
 
 At 8th level, the mastermind can expose vulnerability as a standard action to apply a stratagem. They can also apply a stratagem by using expose vulnerability with deadly expertise. The stratagem only takes effect if the creature meets the requirements before the mastermind exposes the vulnerability and the mastermind successfully uses the listed skill to expose the vulnerability. If the requirements cease to be met, the stratagem has no further effect. If a stratagem allows a saving throw, the DC is 10 + 1/2 mastermind level + key ability modifier.

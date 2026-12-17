@@ -3,6 +3,7 @@ id: "cyborg-agent"
 name: "Agent"
 featureId: "cyborg-cybernetic-path"
 tags: []
+summary: "Grant Fort/Ref saves, Stealth, +1 gizmo limit/level, slayer studied target (stacking sneak attack), and Disguised Gizmo with 1/day faster outwit or feint at 3rd."
 ---
 
 **Good saves:** Fortitude, Reflex

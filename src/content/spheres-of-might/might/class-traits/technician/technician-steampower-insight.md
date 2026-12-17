@@ -4,6 +4,7 @@ name: "Steampower Insight"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Unlocks steampower options, the steampowered subtype (+2+ Str, cold vulnerability), and Grapple Gun (1d6 piercing + drag) and Steam Release (1d6/2 levels) gadgets."
 ---
 
 The technician unlocks special options for his inventions, as detailed under that section. He may also give his independent inventions the steampowered subtype by adding the following properties (a construct or independent invention cannot possess more than one subtype):

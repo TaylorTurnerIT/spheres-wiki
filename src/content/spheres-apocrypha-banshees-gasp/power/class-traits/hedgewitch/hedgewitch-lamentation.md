@@ -3,6 +3,7 @@ id: "hedgewitch-lamentation"
 name: "Lamentation"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Banshee's Sotto Voce, sonic saves/resistance, a scaling standard-action sonic wail cone (1d6+1d6/5 levels), and 3 + 1/2 level daily miseries."
 ---
 
 Lamenters glorify the passing of the dead, often holding strong feelings for those who have passed, or will soon pass. They have close relationships with banshees, gaining many of their powers in a unique form.

@@ -4,6 +4,7 @@ name: "Barbarian Training (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Gain the Berserker sphere and barbarian rage powers usable as adrenaline talents (2 + level + practitioner mod rounds/day), gaining bonus powers at 3rd, 6th, and 16th."
 ---
 
 At 1st level, the conscript gains the Berserker sphere as a bonus sphere. If he already possesses a drawback that would remove berserking, he instead buys off that drawback.

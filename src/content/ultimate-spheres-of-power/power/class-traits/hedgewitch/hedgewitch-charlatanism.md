@@ -3,6 +3,7 @@ id: "hedgewitch-charlatanism"
 name: "Charlatanism"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants versatile performance and a 3 + 1/2 level guile pool to add +2/+4 to skill checks or deal sneak attack damage within 30 ft."
 ---
 
 The charlatan learned to use showmanship to enhance her magic and magic to enhance her showmanship, until few can tell where one ends and the other begins.

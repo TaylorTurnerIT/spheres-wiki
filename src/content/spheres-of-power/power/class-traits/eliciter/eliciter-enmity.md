@@ -3,6 +3,7 @@ id: "eliciter-enmity"
 name: "Enmity"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants standard-action touch forcing an ally AoO (+1/2 level attack/damage, Will negates) and swift-action 30-ft. aura turning allies into AoO-provoking foes."
 ---
 
 **Minor: Touch of Enmity (Su):** As a standard action, you may make a touch attack against a creature to force that creature to immediately make an attack of opportunity against one of its allies (Will negates). The ally designated must be within the touched creature's threatened area.

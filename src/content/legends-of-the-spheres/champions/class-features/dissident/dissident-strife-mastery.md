@@ -3,6 +3,7 @@ id: "dissident-strife-mastery"
 name: "Strife Mastery (Ex)"
 level: 20
 tags: []
+summary: "Upgrades weak/moderate attunement to strong, adds strife benefits when completely attuned, and grants fast healing 5, +2 CL/BAB, and +2 leverage balanced."
 ---
 
 *The dissident commits herself to her struggle wholeheartedly, as she embraces her diversity of mind, heart, and soul.*

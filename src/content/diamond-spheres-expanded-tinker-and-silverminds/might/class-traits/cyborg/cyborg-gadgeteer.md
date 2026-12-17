@@ -3,6 +3,7 @@ id: "cyborg-gadgeteer"
 name: "Gadgeteer"
 featureId: "cyborg-cybernetic-path"
 tags: []
+summary: "Grant Ref/Will saves, 3 class skills, +2 skill ranks/level, investigator inspiration, and Tinker Savvy with a 1-battery/min skill-swap ability at 3rd."
 ---
 
 **Good saves:** Reflex, Will

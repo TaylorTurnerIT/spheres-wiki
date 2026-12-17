@@ -3,6 +3,7 @@ id: "cyborg-cyberware"
 name: "Cyberware (Ex)"
 level: [1, 2, 3, 4, 5]
 tags: []
+summary: "Crafts and implants 1 advanced cyberware per level in 8 hours (bypassing gizmo limits and Heal checks), using all Tinker talents (advanced at 3rd)."
 ---
 
 At 1st level, the cyborg gains the ability to craft and upgrade themselves with specialized *augmentations*, referred to as “**cyberware**”. The cyborg may maintain 1 cyberware per cyborg class level.

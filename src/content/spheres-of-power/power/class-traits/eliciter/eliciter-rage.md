@@ -3,6 +3,7 @@ id: "eliciter-rage"
 name: "Rage"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + Cha/day standard-action touch (+1/2 level morale to attack/damage/Will for 1-3 rounds) and level rounds/day barbarian rage with rage powers."
 ---
 
 **Minor: Touch of Rage (Su):** You can touch a willing creature as a standard action, giving it a morale bonus on attack rolls, damage rolls, and Will saving throws equal to 1/2 your eliciter level (minimum 1) for 1 round. You can use this ability a number of times per day equal to 3 + your Charisma modifier.

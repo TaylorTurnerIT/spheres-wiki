@@ -3,6 +3,7 @@ id: child-of-hope
 name: Child Of Hope
 className: druid
 tags: []
+summary: "Replaces spells, wild shape, and nature sense with High-Caster blended training, a bear companion, Bear talents, and familiars."
 ---
 
 **Wiki Note:** The Bear Sphere was released as an April Fool's product in 2019. While not part of the core options, it is nevertheless a fully-functional sphere.

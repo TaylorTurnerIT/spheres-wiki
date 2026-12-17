@@ -3,6 +3,7 @@ id: "hedgewitch-charlatanism"
 name: "Charlatanism"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants versatile performance and a 3 + 1/2 level guile pool to add +2/+4 to skill checks or deal swift-action sneak attack within 30 ft."
 ---
 
 **Class skills:** Sleight of Hand, Disable Device, Disguise.

@@ -3,6 +3,7 @@ id: "cyborg-juggernaut"
 name: "Juggernaut"
 featureId: "cyborg-cybernetic-path"
 tags: []
+summary: "Grant Fort/Will saves, 5 class skills, +2 HP/level, unchained barbarian rage, and Security Measures with a 1/round retribution attack countermeasure at 3rd."
 ---
 
 **Good saves:** Fortitude, Will

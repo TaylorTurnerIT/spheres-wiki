@@ -4,6 +4,7 @@ name: "Duelist Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Fatigue/exhaust/sleep bleeding foes (Fort negates) at 3rd, disarm bleeding attackers as an immediate action at 8th, and ignore bleed immunity with scaling bleed at 20th."
 ---
 
 **Death By A Thousand Cuts (Ex):** Starting at 3rd level, a conscript's attacks slowly sap away his foe's strength. Whenever the conscript deals bleed damage to a creature, it must make a Fortitude save (DC = 10 + the amount of bleed damage the target is suffering due to talents from the Duelist sphere (treat bleed damage in form of dice as their minimum roll)) or become fatigued; creatures who are already fatigued become exhausted, and exhausted creatures who fail their save lose consciousness and fall asleep.

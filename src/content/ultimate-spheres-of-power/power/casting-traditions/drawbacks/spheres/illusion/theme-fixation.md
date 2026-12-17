@@ -4,6 +4,7 @@ name: Theme Fixation
 incompatible:
   - disappearance
   - glamered-brew
+summary: "Restricts figments and glamers to one GM-approved narrow theme and grants a (sensory) bonus talent."
 ---
 You may only create figments and glamers within a specific and narrow theme such as dragons, cubes, insects, cards, weapons, hands, etc.
 

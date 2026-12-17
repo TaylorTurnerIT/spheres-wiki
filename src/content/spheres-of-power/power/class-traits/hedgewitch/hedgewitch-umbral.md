@@ -3,6 +3,7 @@ id: "hedgewitch-umbral"
 name: "Umbral"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Adds 1/2 level to Stealth and Disguise, grants a CAM + 1/2 level shadowstuff pool, and grants a bonus surreal feat plus shadow-focused secrets."
 ---
 
 **Class Skills:** Disguise, Intimidate, Knowledge (planes) (Int)

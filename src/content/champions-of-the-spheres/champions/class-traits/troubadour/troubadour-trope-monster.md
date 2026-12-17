@@ -4,6 +4,7 @@ name: "Monster Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Gain 1d6 bite, darkvision 60 ft., and scaling scent/crit, or full-level CL/BAB on Fortitude abilities and failed-Fort targets."
 ---
 
 Less human than the villain, the monster is a bloodthirsty creature of darkness, stalking the shadows in search of his prey.

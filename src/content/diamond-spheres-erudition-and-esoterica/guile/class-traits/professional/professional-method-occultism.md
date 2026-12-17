@@ -4,6 +4,7 @@ name: "Occultism"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Occultism as a bonus sphere with level+1 ranks, daily backlash-free rituals, 30-ft (60-ft interest) see invisibility, and Sixth Sense (+4 AC/Ref)."
 ---
 
 The professional is a practitioner of something occult or mystical. She might be a shaman, soothsayer, or witch.

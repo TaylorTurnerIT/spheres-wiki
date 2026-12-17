@@ -3,6 +3,7 @@ id: "wraith-path-of-the-wisp"
 name: "Path of the Wisp"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Make hosts glow or possess unattended light sources, and grant hosts 1 (Improved) or 2 (Greater) Light or lens talents at -1 SP each."
 ---
 
 Bringers of pale light and hope, wisps lead the way and guide the lost.

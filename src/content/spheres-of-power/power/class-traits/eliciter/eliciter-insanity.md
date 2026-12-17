@@ -3,6 +3,7 @@ id: "eliciter-insanity"
 name: "Insanity"
 tags: []
 featureId: "eliciter-hypnotism-su"
+summary: "Plants compulsions via hypnotism at 13th level for Cha mod rounds, forcing a Will save each round against random d6 debilitating behaviors."
 ---
 
 At 13th level, the eliciter may plant compulsions into the target's mind to distract them. For a number of rounds equal to the eliciter's Charisma modifier, the target must pass a Will save each round or suffer one of the following effects:

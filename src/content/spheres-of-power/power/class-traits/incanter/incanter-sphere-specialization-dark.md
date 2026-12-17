@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-dark"
 name: "Dark Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain blindsense in darkness, entangle foes within 30 ft via ranged touch 3 + mod/day, and Shadow Step 30 ft/level per day at 8th level."
 ---
 
 **Home in the Dark (Su):** You gain Blindsense 10 ft when within an area of dim light or darkness. This bonus increases by 5 ft per 5 incanter levels you possess, to a maximum 30 ft at 20th level. At 20th level, this becomes Blindsight.

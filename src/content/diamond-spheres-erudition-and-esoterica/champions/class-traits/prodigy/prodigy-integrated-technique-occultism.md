@@ -4,6 +4,7 @@ name: "Occultism Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open by quelling a haunt, exorcising, or enacting a standard+ ritual, or spend a standard action to finish with an operative-mod-per-link positive energy pulse."
 ---
 
 **Purge (opener):** Successfully quell a haunt or exorcise a creature (new skill uses)

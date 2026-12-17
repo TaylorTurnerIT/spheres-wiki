@@ -4,6 +4,7 @@ name: "Card Casting Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Draw a card when adding a link as an imbue, or spend a 6-link finisher and SP up to sequence length to play a magic effect card as an immediate action."
 ---
 
 A prodigy that possesses the card casting drawback may select card casting instead of a magic sphere when activating her imbue sequence ability. Doing so grants the following abilities:

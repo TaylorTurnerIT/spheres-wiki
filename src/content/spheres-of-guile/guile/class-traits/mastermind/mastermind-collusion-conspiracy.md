@@ -3,6 +3,7 @@ id: "mastermind-collusion-conspiracy"
 name: "Collusion Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Uses Diplomacy to expose vulnerability as a swift action after social checks, lowers target attack rolls by 2 to 4, and turns enemies against allies on a failed Will save."
 ---
 
 The mastermind can assess tactical and social vulnerabilities at the same time. A collusion mastermind might be a noble or advisor to one, a seneschal, or even a business mogul.

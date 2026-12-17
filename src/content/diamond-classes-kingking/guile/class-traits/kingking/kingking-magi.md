@@ -3,6 +3,7 @@ id: "kingking-magi"
 name: "Magi"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants a wizard arcane school (or specialization) and a 1/encounter arcane circle granting +1+1/5 levels CL, swift at-will school powers, and counterspell defense."
 ---
 
 *The careful and methodical chanting of wizened magi, weaving spells through arcane runes and foci, can be heard through the stone halls. A powerful and loyal court mage is never to be underestimated.*

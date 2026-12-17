@@ -3,6 +3,7 @@ id: "hedgewitch-academia"
 name: "Academia"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Counts class level as CL for item creation and rituals, grants +1 SP per 2 levels, 1 bonus secret at 1st level, and +2 mental score mastery."
 ---
 
 The academian understands the theory behind magic, letting her accomplish feats akin to those of the greatest of wizards.

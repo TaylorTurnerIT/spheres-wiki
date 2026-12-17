@@ -3,6 +3,7 @@ id: "hedgewitch-transmuter"
 name: "Transmuter"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Counts class level as Creation create CL and grants 3 + 1/2 level daily standard-action touch transmutations (Fort negates) scaling from objects to humanoids."
 ---
 
 **Class Skills:** Knowledge (engineering), Knowledge (nature), Intimidate

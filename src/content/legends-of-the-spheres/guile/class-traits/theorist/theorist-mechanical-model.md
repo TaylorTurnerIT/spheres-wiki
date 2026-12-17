@@ -3,6 +3,7 @@ id: "theorist-mechanical-model"
 name: "Mechanical Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 2s, 4s, or 6s; reduce 4+ SP magic effects by 1 SP (+1/10 levels, min 2 SP), and add theory bonus to Int checks."
 ---
 
 The universe is a machine, with magic operating by patterns which can be measured and calculated.

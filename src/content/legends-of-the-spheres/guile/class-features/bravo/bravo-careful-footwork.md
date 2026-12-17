@@ -3,6 +3,7 @@ id: "bravo-careful-footwork"
 name: "Careful Footwork (Ex)"
 level: 3
 tags: []
+summary: "Prevents AoOs from seen foes when leaving the first square of movement and allows a swift-action 5-foot step that does not count as movement at 3rd level."
 ---
 
 At 3rd level, whenever the bravo moves from his space, the first square he moves from is not considered threatened by any opponent he can see (invisible creatures still get attacks of opportunity against him).

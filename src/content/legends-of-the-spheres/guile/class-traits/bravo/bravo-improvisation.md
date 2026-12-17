@@ -3,6 +3,7 @@ id: "bravo-improvisation"
 name: "Improvisation"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Artifice (gear) and Barroom, faster trinket creation, immediate trinket attacks, larger improvised weapons, and +5 DR-bypassing improvised weapons."
 ---
 
 You create and destroy in a matter of moments.

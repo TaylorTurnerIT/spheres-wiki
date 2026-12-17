@@ -4,6 +4,7 @@ name: "Mount (1 point)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Gain Ride as a class skill and a combat-trained animal companion mount with Light Armor Proficiency using your conscript level as druid level."
 ---
 
 The conscript gains Ride as a class skill.

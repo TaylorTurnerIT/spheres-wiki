@@ -3,6 +3,7 @@ id: "superintelligence-deus-ex-machina"
 name: "Deus Ex Machina (Ex)"
 level: 10
 tags: []
+summary: "Fabricates and activates any gizmo within signal range 1/day as a standard action at 10th level (lasting 1 hr if lacking materials, or 24 hr until maintained)."
 ---
 
 At 10th level, once per day as a standard action, the superintelligence can instantly fabricate a single gizmo they could create at any location within signal range, and may immediately activate and use it as with Mass Interface’s remote control option. The superintelligence may orient the gizmo, equip it to a willing ally, install it into a suitable gizmo, attach it to an appropriate object (that is not attended by an unwilling creature), and so on, as part of activating this ability. A gizmo used this way must be usable as a full-round action (or faster).

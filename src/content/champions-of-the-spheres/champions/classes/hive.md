@@ -26,6 +26,7 @@ classSkills:
   - Knowledge (nature)
   - Knowledge (planes)
   - Spellcraft
+description: "Beastmastery and Warp prestige specialist who folds space to store, release, and warp swarms inside their own body."
 ---
 
 Many people keep pets and use animals for labor or recreation. Some go to great lengths to train them for more complex tasks. A few learn how to handle and command swarms of creatures... and then there are the hives. Hives go so far as to fold space to store their pet swarms inside their bodies, releasing them to do their bidding and warping, enhancing, and even creating them as needed.

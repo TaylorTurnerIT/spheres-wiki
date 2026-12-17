@@ -3,6 +3,7 @@ id: "advisor-subterfuge-tailored-advice"
 name: "Subterfuge (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Upgrades disguise kits in your base to +5 (+10 at 11th) in 1 minute, and grants undermined allies +3+ to Sleight of Hand, steal maneuvers, and Disguise DCs."
 ---
 
 **Base of Operations:** If a creature within the advisor’s base of operations uses a disguise kit, its granted bonus increases to +5, and the disguise can be made in only 1 minute. Additionally, the base of operations possesses a disguise kit with 10 uses, with any spent uses being renewed every day.

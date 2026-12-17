@@ -3,6 +3,7 @@ id: "kingking-good-host"
 name: "Good Host"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Grants 1/day heroes' feast SLA (10 creatures/CL, scaling Charisma bonus vs guests) and 1/day mage's magnificent mansion SLA granting double rest recovery."
 ---
 
 *The king is known far and wide for providing the most extravagant meals, the most lavish lodgings, and being the most charming host.*

@@ -3,6 +3,7 @@ id: "dissident-confront-motives"
 name: "Confront Motives (Ex)"
 level: 8
 tags: []
+summary: "Invokes a motive as a standard action to reinforce (1 min +2 morale saves/skills, level temp HP) or undermine (Will partial); 24h immunity (1 SP bypass)."
 ---
 
 *The dissident has come to terms with her struggle in a way that offers her unique insights into the ordeals of others.*

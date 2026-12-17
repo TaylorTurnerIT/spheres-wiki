@@ -4,6 +4,7 @@ name: Poison Essence (Su)
 className: sphere-black-templar
 level: 4
 tags: []
+summary: "Takes 5 essence burn (immediate) on draining a foe to 0 essence at 4th to give level poisoned essence for CAM rds (2x HP dmg, 1x Str dmg, -1x nat AC)."
 ---
 
 Starting at 4th level, whenever the black templar reduces an opponent's essence pool to 0 with their drain essence ability, they may take 5 points of essence burn as an immediate action to poison the target's essence. The target regains an amount of essence equal to the sphere black templar's class level, but this essence has been twisted and corrupted by the sphere black templar's influence.

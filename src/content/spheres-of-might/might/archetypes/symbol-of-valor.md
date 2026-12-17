@@ -6,6 +6,7 @@ spheres:
   - leadership
   - warleader
 tags: []
+summary: "Replaces specialization and seamless guise with Charisma Proficient combat training, heroic cape auras, and fear immunity."
 ---
 
 ---

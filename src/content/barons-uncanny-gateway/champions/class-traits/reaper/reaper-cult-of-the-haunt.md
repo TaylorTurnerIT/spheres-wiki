@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-haunt"
 name: "Cult of the Haunt"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain incorporeal prey, haunt channeling, 1-SP spirit sight, spirit consumption, wraith form, possession, and ghost or prana ghost apotheosis."
 ---
 
 Incorporeal undead, malevolent haunts, possessing outsiders, and other forces from beyond the tangible pale strike at mortalkind from vectors that cannot be easily defended. Crossing into this ephemeral reality allows a reaper to confront such threats in their own domain, but returning to the physical world and its limitations can prove challenging.

@@ -4,6 +4,7 @@ name: "Connoisseur"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain courser forage, gourmand meal prep, iron chef recipes, barista brews, 3x contingency income, and expanded meal/brew customization."
 ---
 
 The professional understands the deceptively intricate methodologies behind food and drink preparation, and may be a professional cook, bartender, or housekeeper.

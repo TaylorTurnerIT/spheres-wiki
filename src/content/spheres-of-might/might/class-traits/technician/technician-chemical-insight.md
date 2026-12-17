@@ -4,6 +4,7 @@ name: "Chemical Insight"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Unlocks chemical options, the alchemical construct subtype (+1d6 acid, fire vulnerability), and Powerful, Foam, Flare, Incendiary, or Smoke detonators."
 ---
 
 The technician unlocks special options for his inventions, as detailed under that section. Whenever he creates an independent invention, he may give it the alchemical subtype by adding the following properties (a construct or independent invention cannot possess more than one subtype):

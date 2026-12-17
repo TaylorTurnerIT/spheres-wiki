@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-primordial"
 name: "Cult of the Primordial"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain elemental outsider prey, 1-SP swift weapon imbuement, energy resistance, 1-SP Titan Form, resistance bypass, and elemental-infused apotheosis."
 ---
 
 The powers of the elemental planes are privy to many secrets, some of which are said to have created reality and others which may be capable of rewriting it. While others may traffic among these beings for power, you strive to protect the world from their ancient and inscrutable whims.

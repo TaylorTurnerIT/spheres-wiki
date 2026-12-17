@@ -3,6 +3,7 @@ id: "wraith-wraith-form-su"
 name: "Wraith Form (Su)"
 level: 1
 tags: []
+summary: "Grants modified incorporeal subtype for level + casting modifier rounds/day as a move action (free to end), with 20% non-damage fail chance."
 ---
 
 At 1st level, for a number of rounds per day equal to his class level plus his casting ability modifier, the wraith may gain the incorporeal subtype, with the following modifications:

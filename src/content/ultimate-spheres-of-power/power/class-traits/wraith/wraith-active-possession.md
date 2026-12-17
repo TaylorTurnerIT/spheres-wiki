@@ -3,6 +3,7 @@ id: "wraith-active-possession"
 name: "Active Possession"
 tags: []
 featureId: "wraith-possession-su"
+summary: "Control a host for 1 SP, unlocking Ex (6th), Su (12th), SLA (16th), and talents/spells (18th; 1-4 SP/spell slot); switch active/passive as a move action."
 ---
 
 Active possession involves taking control of the possessed creature. Attempting active possession requires a spell point. The wraith maintains his abilities as in passive possession. The body retains its Strength, Dexterity, Constitution, hit points, natural abilities, and automatic abilities. A body with extra limbs does not allow the wraith to make more attacks (or more advantageous two-weapon or two-handed attacks) than normal.

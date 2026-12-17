@@ -3,6 +3,7 @@ id: "technician-trapmaster"
 name: "Trapmaster (Ex)"
 level: [7, 11, 15, 19]
 tags: []
+summary: "Reduces Disable Device time by 2 steps at 7th level and hijacks Trap sphere or magic traps when beating the DC by 10 or more."
 ---
 
 At 7th level, all uses of the Disable Device skill have their required time decreased by 2 steps instead of 1.

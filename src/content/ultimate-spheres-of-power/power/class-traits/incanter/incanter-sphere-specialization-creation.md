@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-creation"
 name: "Creation Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Extend concentrated creations by 1/2 level rounds (3rd), reduce 1 creation's SP cost by 1 (8th), and gain +2 natural armor and +10 hardness (20th)."
 ---
 
 **Creator's Focus (Su):** At 3rd level, whenever the incanter maintains an object he has created with the Creation sphere through concentration, that object remains a number of additional rounds equal to 1/2 his incanter level (minimum 1 round) after he ceases concentrating before disappearing.

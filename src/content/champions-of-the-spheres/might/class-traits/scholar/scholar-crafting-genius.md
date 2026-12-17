@@ -4,6 +4,7 @@ name: "Crafting Genius"
 className: "scholar"
 featureId: "scholar-scholars-knack"
 tags: []
+summary: "Grants a magic item crafting feat using class level as CL, +1/2 level on crafting checks, and DC +3+spell level to bypass prerequisites."
 ---
 
 The scholar gains one of the following crafting feats: Brew Potion, Craft Rod, Craft Staff, Craft Wand, Craft Wondrous Item, or Forge Ring. The scholar uses her class level as her caster level but must otherwise meet the prerequisites of the chosen feat (so a 4th level scholar could take Brew Potion or Craft Wondrous Item with this knack, but not take Craft Rod until she was at least 9th level).

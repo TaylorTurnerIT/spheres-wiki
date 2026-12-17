@@ -3,6 +3,7 @@ id: "hedgewitch-academia"
 name: "Academia"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Counts class level as caster level for item creation and rituals, grants +1 SP per 2 levels, allows binding a masterwork fetish, and grants +2 mental score mastery."
 ---
 
 **Class Skills:** Knowledge (Geography), Knowledge (Nature), Knowledge (Planes)

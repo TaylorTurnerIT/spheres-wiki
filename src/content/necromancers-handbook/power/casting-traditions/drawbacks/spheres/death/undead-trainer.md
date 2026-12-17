@@ -1,6 +1,7 @@
 ---
 id: undead-trainer
 name: "Undead Trainer"
+summary: "Limits reanimate to one creature type (+1 per 5 caster levels) and grants Undead Whisperer as the bonus talent."
 ---
 
 *Requires reanimate.*

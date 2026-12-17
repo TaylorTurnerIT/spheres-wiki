@@ -3,6 +3,7 @@ id: "conduit-unravel-arcana"
 name: "Unravel Arcana (Su)"
 level: 3
 tags: []
+summary: "Dismisses a non-utility hack within close range at 3rd level to deal 1d8 + 1d8/3 levels force damage on a hit (suppression) or reduce damage at 5th."
 ---
 
 At 3rd level, the conduit learns how to unravel their own arcane meddling, often with great effect. The conduit can dismiss a non-utility (hack) talent they have applied to an attended object, affecting the creature attending it with an effect of the conduit’s choice, chosen from below. Unless otherwise specified, the object must be within close range (using their Spellhacking range) of the conduit to unravel arcana. If such an effect has a saving throw, it uses their Spellhacking save DC.

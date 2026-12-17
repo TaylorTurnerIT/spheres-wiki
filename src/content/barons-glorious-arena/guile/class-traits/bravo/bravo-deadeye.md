@@ -3,6 +3,7 @@ id: "bravo-deadeye"
 name: "Deadeye"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Navigation and Sniper, outwit via Stealth/pathing, reduce miss chance/penalties, chain ricochet shots as AoOs, and use Covering Fire as move/swift."
 ---
 
 You can read the environment and pick out any target for your shot

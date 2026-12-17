@@ -423,7 +423,9 @@ const browseClassArchetypesHref =
         )}`,
       )
     : undefined;
-const pageDescription = `${archetype.name} — ${cls.name} archetype for ${sysConfig.label}${sourceBook?.title ? ` (${sourceBook.title})` : ''}.`;
+const pageDescription =
+  archetype.summary ??
+  `${archetype.name} — ${cls.name} archetype for ${sysConfig.label}${sourceBook?.title ? ` (${sourceBook.title})` : ''}.`;
 const crumbs = [
   { label: 'Home', href: url('/') },
   { label: sysConfig.label, href: url(`/${system}/`) },

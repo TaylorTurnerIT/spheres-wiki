@@ -3,6 +3,7 @@ id: "mastermind-skill-expertise"
 name: "Skill Expertise (Ex)"
 level: 1
 tags: []
+summary: "Grants Virtuoso operative skill talent progression using Intelligence, Wisdom, or Charisma as the operative ability modifier."
 ---
 
 A mastermind may combine skill spheres and talents to perform incredible acts of guile. Whenever the mastermind gains a skill talent, they must choose a skill sphere to spend it on. The first time a character spends a skill talent on a sphere, they gain that sphere’s base abilities instead of gaining a talent within the sphere.

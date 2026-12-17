@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "War vigil granting attack morale bonuses, totem sharing, floor-3 damage, focus+1-SP auto-confirm crits, fear immunity, and 1-round death delay."
 ---
 
 A warden of courage is a fearless and brave leader, always standing to attention and ensuring their allies follow suit. These wardens make great warriors and leaders, and tend to prefer offense over the typical defense.

@@ -4,6 +4,7 @@ name: "Body Control"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Body Control as a bonus sphere, +1 to +5 physical ability bonus or rank boost, daily fast healing/restoration, alter self, and timeless body."
 ---
 
 The professional knows how to use her body in ways that defy conventional expectations. She might be an acrobat, an ascetic guru, or an especially self-aware laborer.

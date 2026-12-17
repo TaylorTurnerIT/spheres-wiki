@@ -10,6 +10,7 @@ level:
   - 14
   - 18
 tags: []
+summary: "Bonds an ally within 30 ft as a standard action (swift for 1 SP) to grant +1 AC (+1 at 6th and every 4 levels) until replaced or unconscious."
 ---
 
 At 2nd level, as a standard action (or as a swift action by spending a spell point), the warden can form a mystical bond with a single ally within 30 feet, making them the warden's guarded ally. A guarded ally gains a +1 bonus to their AC. This bonus increases by 1 at 6th level and every four levels thereafter. The ally retains these benefits until the warden chooses a new guarded ally, or when he would fall unconscious or be killed.

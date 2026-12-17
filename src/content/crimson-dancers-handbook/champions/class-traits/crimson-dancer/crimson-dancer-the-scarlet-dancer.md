@@ -3,6 +3,7 @@ id: "crimson-dancer-the-scarlet-dancer"
 name: "The Scarlet Dancer"
 featureId: "crimson-dancer-crimson-path"
 tags: []
+summary: "Set bloodletting bleed to Cha mod, gain 10-ft free movement and 1-vitae swift teleports around bleeding foes, and 1/day drain all vitae for 60-ft dashes (1/6 vitae)."
 ---
 
 **Initiation:** The scarlet dancer increases the amount of bleed damage she deals when applying bloodletting to her Charisma modifier.

@@ -4,6 +4,7 @@ name: "Authority Forte"
 className: "envoy"
 featureId: "envoy-envoy-fortes"
 tags: []
+summary: "Grants Warleader forte sphere with immediate-action save sharing, focus-regain temp hp, Raucous Words shout phrase, and a 30-foot passive tactic."
 ---
 
 These envoys utilize respect, honor, force, or some other form of visible strength to exert authority and leadership with those around them.

@@ -1,6 +1,7 @@
 ---
 id: blatant-side-effects
 name: Blatant Side-Effects
+summary: "Leaves obvious traits on mind-affected targets, revealing mental control via DC 10 Perception/Spellcraft or DC 15 Sense Motive (DC 5 if blatant)."
 ---
 Your mind-affecting magic acts more like a hammer than a scalpel, and produces odd, unintended changes in your target, effectively giving your mind-affecting effects a signature, recognizable trait. Deadpan speech patterns accompanied by an echo and a change in vocabulary, strange glowing halos, curious tremors in the earth whenever the target draws near, the temporary growth of horns or antlers, or even inexplicably vibrant, sometimes swirling, eyes are just some of the traces that your magical mind-affecting effects might leave on their targets.
 

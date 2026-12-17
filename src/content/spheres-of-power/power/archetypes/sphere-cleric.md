@@ -3,6 +3,7 @@ id: "sphere-cleric"
 name: "Sphere Cleric"
 className: "cleric"
 tags: []
+summary: "Replaces cleric spellcasting and spontaneous casting with High-Caster Spheres magic, domain sphere talents, and Life or Death access."
 ---
 
 The Sphere Cleric is a Spheres of Power archetype for the Cleric class.

@@ -4,6 +4,7 @@ name: "Swashbuckler Training (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Gain the Fencing sphere at 1st, a stacking panache pool with deeds (spend 1 panache for Parry And Riposte) at 3rd, precision damage at 6th, and more deeds at 16th."
 ---
 
 At 1st level, the conscript gains the Fencing sphere as a bonus sphere.

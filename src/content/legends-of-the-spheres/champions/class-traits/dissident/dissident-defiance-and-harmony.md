@@ -3,6 +3,7 @@ id: "dissident-defiance-and-harmony"
 name: "Defiance and Harmony"
 featureId: "dissident-strife"
 tags: []
+summary: "Grants defiance (Intimidate, crit confirm, 1 SP/focus sacred weapon) vs harmony (no nonlethal penalty, Diplomacy/CMB, 1 SP/focus evasion+speed) strife powers."
 ---
 
 A struggle as old as time, this strife shows the difficult choice of how to resolve violence or similar kinds of conflict, and the merits of either side. This strife could also represent struggles such as war versus peace, force versus care, justice versus mercy, etc.

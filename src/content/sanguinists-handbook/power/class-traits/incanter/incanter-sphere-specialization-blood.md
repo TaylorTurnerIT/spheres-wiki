@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-blood"
 name: "Blood Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Add 1/2 level to sphere bleed, gain a scaling blood construct (3rd), and emit a 30-ft aura dealing 1d2 Con damage to bleeding foes (Fort negates, 8th)."
 ---
 
 **Hemorrhagic Magic (Su):** Whenever you deal bleed damage to hit points with a sphere effect, add 1/2 your incanter level to the damage dealt (minimum +1). This bonus bleed damage is not increased by Empower Spell or similar effects. At 20th level, whenever you use blood control, you can roll twice to penetrate a creature's spell resistance and take the better result.

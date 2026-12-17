@@ -4,6 +4,7 @@ name: "Psionics (Su)"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Activates one psionic effect at a time for 4 + Int mod (+2/level after 1st) rounds/day as a standard action (move at 7th, swift at 13th), free to maintain."
 ---
 
 A symbiat's alien mind empowers the symbiat with strength and subtlety far beyond what most casters can achieve. A symbiat may create psionic effects from the list below for a total number of rounds per day equal to 4 + his Int modifier. Every level gained beyond 1st grants him an additional 2 rounds he may create psionic effects.

@@ -4,6 +4,7 @@ name: "Allure Forte"
 className: "envoy"
 featureId: "envoy-envoy-fortes"
 tags: []
+summary: "Grants Mind forte sphere with influence-based charm upgrades, temporary hp on influence, Enchanting Words phrase, and a 1-round/1-minute beguile."
 ---
 
 These envoys are often found to be the 'queen bee' of a group, acting as a source of inspiration in many forms to those around them.

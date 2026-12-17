@@ -3,6 +3,7 @@ id: "frostweaver"
 name: "Frostweaver"
 className: incanter
 tags: []
+summary: "Trades odd-level bonus talents and 3 specialization points for Nature water magic, frost motes, spellrimes, ice charms, and winter blessings."
 ---
 
 The frostweaver knows the cold is one of his closest allies and harnesses it to achieve beautiful and terrible things.

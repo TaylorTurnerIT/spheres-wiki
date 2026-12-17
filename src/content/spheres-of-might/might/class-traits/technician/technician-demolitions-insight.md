@@ -4,6 +4,7 @@ name: "Demolitions Insight"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Deals full detonator damage to objects plus 3/level to unattended objects and terrain, and lets detonators use a 15-foot (or 3x radius) cone."
 ---
 
 The technician's detonators deal full damage to objects rather than half, and deals an additional 3 damage per technician level to unattended objects, walls, and terrain.

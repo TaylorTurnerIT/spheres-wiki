@@ -4,6 +4,7 @@ name: "Spell Drain (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["supernatural"]
+summary: "At 3rd, expend focus (immediate) on an attack action hit to drain magic (Will negates) for deflection AC, ending it to boost (6th) or reduce (9th) damage."
 ---
 
 Starting at 3rd level, when the conscript deals damage to a spellcaster using an attack action, he may expend martial focus as an immediate action to drain a portion of the caster's magical energy. The target must succeed at a Will save (DC 10 + 1/2 the conscript's level + his practitioner modifier) or lose one of the following of the conscript's choice: a spell slot of the highest level they can cast, a number of power points equal to their manifester level, one use of their highest-level spell-like or psi-like ability, or a number of spell points equal to 1/3 their MSB (minimum one). If a target fails their saving throw, the conscript gains a deflection bonus to AC equal to 1/3 his conscript level for a number of rounds equal to his practitioner modifier. Once a target has been affected by spell drain, they cannot be affected again for 24 hours.

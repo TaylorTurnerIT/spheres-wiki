@@ -3,6 +3,7 @@ id: hexblade
 name: Hexblade
 className: witch
 tags: []
+summary: "Adapts the witch into a frontline sentinel combining cruel hexcraft with martial weapon combat."
 ---
 
 *Blood and hair are some of the strongest reagents we have at our disposal—yet no one is willing to get their hands dirty getting it!*

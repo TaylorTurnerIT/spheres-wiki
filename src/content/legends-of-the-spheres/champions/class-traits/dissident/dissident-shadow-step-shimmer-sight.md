@@ -4,6 +4,7 @@ name: "Shadow Step, Shimmer Sight"
 featureId: "dissident-nuance"
 tags: []
 requires: "Light and Darkness strife, dissident 6"
+summary: "Uses a standard action (or move action for 1 SP) to project a light sensor while attuned to light or teleport between dim/dark areas while attuned to darkness."
 ---
 
 The dissident can use the following abilities as a standard action (or as a move action by spending 1 spell point) to activate one of the following abilities, which do not require line of sight. The effects of this ability are dependent on her current attunement:

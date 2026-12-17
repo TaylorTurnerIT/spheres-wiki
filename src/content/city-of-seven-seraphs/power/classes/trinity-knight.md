@@ -30,6 +30,7 @@ classSkills:
   - Knowledge (arcana)
   - Perception
   - Spellcraft
+description: "Everlasting Dawn prestige warrior who blends martial prowess with psychic, akashic, or spherecasting power."
 ---
 
 **Note:** This content is from Lost Spheres Publishing and is not official Spheres content. It is intended to be used within the framework of the City of 7 Seraphs.

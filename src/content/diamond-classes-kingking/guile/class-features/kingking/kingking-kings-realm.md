@@ -3,6 +3,7 @@ id: "kingking-kings-realm"
 name: "King’s Realm (Ex)"
 level: 1
 tags: []
+summary: "Establishes your rightful realm for realm abilities, adding 2 + level to kingdom Loyalty and using nobility modifier for ruler benefits."
 ---
 
 *The kingking is lord of their realm, with a divine right to its rule.*

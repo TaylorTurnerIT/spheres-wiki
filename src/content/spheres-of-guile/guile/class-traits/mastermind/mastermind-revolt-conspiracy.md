@@ -3,6 +3,7 @@ id: "mastermind-revolt-conspiracy"
 name: "Revolt Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Uses Intimidate to expose vulnerability, spreads rumors (Will save or angry) that summon damaging crowds, demoralizes foes, and inflicts frenzied or panicked."
 ---
 
 The mastermind knows just what to say to make people angry and ready to rise up. A revolt mastermind might organize cells of rebel agents, teach exploited workers to fight their bosses, or sow discord as a socialite in the highest circles of power.

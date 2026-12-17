@@ -4,6 +4,7 @@ name: "Creativity Forte"
 className: "envoy"
 featureId: "envoy-envoy-fortes"
 tags: []
+summary: "Grants Artifice (artwork) forte sphere with expressive artworks, personalized presence trinket, Narrowing Words phrase, and a 3-leverage facsimile."
 ---
 
 These envoys are driven through self-expression, allowing them to connect to many individuals through their creativity.

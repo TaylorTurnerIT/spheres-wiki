@@ -4,6 +4,7 @@ name: "Investigation"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Investigation as a bonus sphere, associated interests, no flawed analysis, miss chance reduction, 60-ft see invisibility, and take 20 on analyze."
 ---
 
 The professional has a keen sense for discovering inconsistencies, hidden connections, and deception, and may be a detective, guild leader, or even a scholar.

@@ -5,6 +5,7 @@ className: "technician"
 featureId: "technician-improved-backpack"
 tags: []
 requires: "Steampower Insight"
+summary: "Activates as a move action to grant a 20-foot average fly speed for 1 round/level after 1 round, with extra selections adding +10 feet and duration steps."
 ---
 
 The improved backpack possesses a propeller that can be activated as a move action. One round later, the wearer gains a 20 ft. fly speed with a maneuverability of average.

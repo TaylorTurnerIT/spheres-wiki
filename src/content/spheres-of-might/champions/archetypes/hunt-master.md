@@ -5,6 +5,7 @@ className: reaper
 spheres:
   - beastmastery
 tags: []
+summary: "Trades casting, blended training, and prey casting bonuses for Expert martial training, banners, and shared prey bonuses."
 ---
 
 ---

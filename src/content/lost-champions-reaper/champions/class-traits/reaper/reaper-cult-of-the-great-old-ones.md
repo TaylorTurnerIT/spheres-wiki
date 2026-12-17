@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-great-old-ones"
 name: "Cult of the Great Old Ones"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain aberration prey, 1-SP Psychic Tendril, 1-SP crit negation, 1-SP Warped Terrain, 2-SP Forbidden Utterance, and half-aberration apotheosis."
 ---
 
 In a world of magic and monsters, the most terrible of foes are those which mortal minds cannot comprehend. You have chosen the most perilous of paths, for interfering with the affairs of aberrations and their progenitors can lead to unfathomable consequences.

@@ -4,6 +4,7 @@ name: "Realm Ability"
 level: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 tags: []
 isTraitContainer: true
+summary: "Grants a realm ability at each kingking level, conferring 24-hour policy benefits to chosen non-hostile subjects within your realm."
 ---
 
 *The kingking gains many privileges and powers while within their realm, the fruits and rewards of their diligent rule.*

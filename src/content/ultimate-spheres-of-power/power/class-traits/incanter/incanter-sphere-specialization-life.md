@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-life"
 name: "Life Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Grant temp hp equal to level as a free action 3 + mod/day (3rd), gain 10-30 ft living/undead blindsight (8th), and death immunity plus fast healing 1 (20th)."
 ---
 
 **Bolstering Essence (Sp):** At 3rd level, the incanter may grant himself temporary hit points equal to his incanter level as a free action. These hit points last for 1 round. He can use this ability a number of times per day equal to 3 + his casting ability modifier.

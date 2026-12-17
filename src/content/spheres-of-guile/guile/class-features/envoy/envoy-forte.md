@@ -3,6 +3,7 @@ id: "envoy-forte"
 name: "Forte"
 level: [1, 4, 6, 10, 14, 18]
 tags: []
+summary: "Grants a forte's associated sphere, bonus talent, and abilities at 1st, 4th, 6th, and every 4 levels, using operative modifier for checks."
 ---
 
 Adept at persuasion and discussion, envoys generally have a specialty in a certain aspect of conversation or personability. At 1st level, the envoy chooses a single forte, gaining the sphere associated with his forte and a talent from that sphere as bonus skill talents. The envoy also gains a forte ability at 1st level, plus an additional ability from his chosen forte at 4th level, 6th level and every four levels thereafter. If a forte ability would call for a saving throw, it is equal to the forte sphere's DC.

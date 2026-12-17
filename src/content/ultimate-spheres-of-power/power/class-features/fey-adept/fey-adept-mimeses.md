@@ -3,6 +3,7 @@ id: "fey-adept-mimeses"
 name: "Mimeses"
 level: 3
 tags: []
+summary: "Selects a mimesis at 3rd level for a bonus sphere, shared Illusion DC/CL boosts, and unique powers at 7th, 11th, 15th, and 19th."
 ---
 
 Fey Adepts are not the only magicians to wield complex illusions or even the only ones to weave shadows into semipresent realities. A certain level of artistry is foundational to a fey adept's expertise, this refined expression manifesting in a unique path known as a mimesis.

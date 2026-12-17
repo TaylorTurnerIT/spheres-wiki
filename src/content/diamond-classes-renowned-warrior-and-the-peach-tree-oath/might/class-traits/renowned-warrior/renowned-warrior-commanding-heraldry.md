@@ -4,6 +4,7 @@ name: Commanding Heraldry
 featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
+summary: "Gain cavalier banner (greater banner at effective 14th) using twice your renowned warrior level, granting two distinct banner benefits."
 ---
 
 The renowned warrior gains the cavalier's banner class feature, treating twice their renowned warrior class level as their cavalier level when determining its effects. When the renowned warrior's effective cavalier level is 14, the renowned warrior also gains the greater banner class feature. The renowned warrior can exchange the banner and greater banner features for a battle standard as normal.

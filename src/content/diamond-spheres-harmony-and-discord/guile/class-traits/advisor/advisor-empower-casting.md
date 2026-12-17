@@ -4,6 +4,7 @@ name: "Empower Casting"
 featureId: "advisor-advisor-lessons"
 tags: []
 requires: "advisor 6"
+summary: "Lets a synergized ally spend a standard action for +1 CL and +30 ft range, or take a synergized standard action (and optional 1 SP) for +2 CL and a shared talent."
 ---
 
 As a synergy benefit, a synergised ally can spend a standard action to grant the other synergised ally as a +1 temporary bonus to their caster level and treat each other as being 30 feet closer for the purposes of spells and magical sphere effects for 1 round.

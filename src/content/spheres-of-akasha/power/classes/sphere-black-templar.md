@@ -27,6 +27,7 @@ classSkills:
   - Knowledge (arcana)
   - Knowledge (religion)
   - Spellcraft
+description: "Akashic prestige class entered via ritual sacrifice of a sentient creature, requiring Knowledge (Arcana) 5 ranks, Veilweaving, Draining Touch, and 3 essence."
 ---
 
 **Requirements:** To qualify to become a sphere black templar, a character must fulfill all the following criteria.

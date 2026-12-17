@@ -4,6 +4,7 @@ name: "Cordyceps Mycelium"
 className: "scholar"
 featureId: "scholar-material-imposition"
 tags: []
+summary: "Raises a corpse (HD <= level) as a controlled yellow musk zombie (10 min/level/day); flashbangs entangle and confuse failed targets for 1d6 rounds."
 ---
 
 The scholar learns how to cultivate and distill the cordyceps-family of fungus, that have been studied to override the nervous systems of living or dead creatures to create a zombie-like state.

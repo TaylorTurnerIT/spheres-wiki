@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-wolf"
 name: "Cult of the Wolf"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain shapechanger prey, DR 5/magic and silver, a tripping bite, 1-SP Rending Howl, 2-SP Wolf Heart Surge, and lycanthrope apotheosis."
 ---
 
 The great wolf spirit is the embodiment of hunger, and its influence corrupts humanoids into terrible beasts. You have chosen to stand against lycanthropes, who prey on civilized folk like wolves stalking sheep. Remain vigilant, shepherd, lest the moon-lit hunger sets in.

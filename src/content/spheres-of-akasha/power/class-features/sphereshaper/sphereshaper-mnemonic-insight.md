@@ -4,6 +4,7 @@ name: Mnemonic Insight
 className: sphereshaper
 level: 1
 tags: []
+summary: "Grants Arcane, Martial (fighter level, Weapon Focus, essence damage), or Spiritual (cleric domain, essence boost) insight at 1st level."
 ---
 
 At 1st level the sphereshaper begins to accrue lasting insights from the manifest memories they channel over time. Each sphereshaper displays one of the following aptitudes for recollection, chosen at 1st level.

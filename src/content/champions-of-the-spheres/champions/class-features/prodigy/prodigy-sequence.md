@@ -3,6 +3,7 @@ id: "prodigy-sequence"
 name: "Sequence (Ex)"
 level: [1, 2, 3, 4, 6, 9, 12, 14, 15, 18]
 tags: []
+summary: "Chains combat openers and links up to 4 + 1 per 3 levels (decaying 1/turn if idle) to fuel finishers that end the sequence for burst effects."
 ---
 
 A prodigy may string together actions in combat, building momentum, setting her position, and unbalancing enemies to be able to execute powerful offensive and defensive techniques. Sequences have three parts: openers, link components, and finishers. The maximum length of a sequence is 4 links plus 1 link per 3 class levels. Attempts to add additional links have no effect and anything that would cause the sequence to lose a link acts normally. A prodigy may only have one sequence active at a time; any actions affect the currently active sequence. Any time a prodigy begins her turn without having added a link to her sequence since the beginning of her last turn, her active sequence loses one link. Should this reduce the sequence to 0 links, the sequence ends and must be started again. If the prodigy becomes dazed, dead, helpless, paralyzed, stunned, or unconscious, the sequence immediately ends.

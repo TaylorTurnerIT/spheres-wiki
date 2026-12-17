@@ -3,6 +3,7 @@ id: "raveler-bloodied-hem"
 name: "Bloodied Hem"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven deals 1/2 CL (min 1) blood loss as a free action on nearby slashing/piercing/bleed hits; unwoven grants 60-foot blindsense and reduces miss chance."
 ---
 
 **Associated School/Sphere:** Necromancy/Blood

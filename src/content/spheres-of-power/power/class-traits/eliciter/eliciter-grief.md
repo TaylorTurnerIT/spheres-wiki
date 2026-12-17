@@ -3,6 +3,7 @@ id: "eliciter-grief"
 name: "Grief"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + Cha/day standard-action touch (1d6 + 1/2 levels nonlethal, sickened/nauseated, Will partial) and swift-action 30-ft. -2 penalty aura."
 ---
 
 **Minor: Touch of Grief (Su):** As a standard action, you may make a touch attack against a target to fill it with crushing sadness. This inflicts 1d6 points of nonlethal damage + 1 for every two eliciter levels you possess and sickens the target for 1 round. You can use this ability a number of times per day equal to 3 + your Charisma modifier.

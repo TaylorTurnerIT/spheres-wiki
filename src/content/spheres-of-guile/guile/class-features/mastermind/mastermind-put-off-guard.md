@@ -3,6 +3,7 @@ id: "mastermind-put-off-guard"
 name: "Put Off-Guard (Ex)"
 level: 4
 tags: []
+summary: "Adds Predictable (party-wide practical advice) or Uncertain (assess tactics) to expose vulnerability, scaling bonuses at 10th and 16th levels."
 ---
 
 Starting at 4th level, the mastermind can get around a target’s defenses when exposing its vulnerability. When they successfully expose vulnerability on a creature using a move, standard, or full-round action, the mastermind can choose one of the following options or an option granted by their conspiracy. The mastermind cannot put the same creature off-guard more than once per round. If the option allows a skill check, the mastermind can reuse the d20 roll from expose vulnerability.

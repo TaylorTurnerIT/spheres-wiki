@@ -4,6 +4,7 @@ name: "Armament of Ambition"
 featureId: "dissident-nuance"
 tags: []
 requires: "Fantasy and Reality strife, dissident 9, manifest equilibrium"
+summary: "Replaces manifest equilibrium bonuses with fantasy, reality, or balance weapon/armor qualities and increases summoned armament bonus to +1 + 1/5 levels."
 ---
 
 In place of the normal bonus granted by the manifest equilibrium nuance, she can grant the imbued armament the following special abilities:

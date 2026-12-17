@@ -4,6 +4,7 @@ name: "Challenge Perpetuity (Su)"
 featureId: "dissident-nuance"
 tags: ["supernatural"]
 requires: "Mortality and Eternity strife, dissident 9"
+summary: "Grants positively impacted confront motives targets your strife benefit, or inflicts -4 AC/MSB/concentration (mortality) or -4 attack/Reflex (eternity) on foes."
 ---
 
 Whenever the dissident positively impacts a creature with confront motives, they also gain the benefits of the dissident's current strife benefit (using her current strife bonus) for the duration.

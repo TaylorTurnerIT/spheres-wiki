@@ -3,6 +3,7 @@ id: "theorist-moral-model"
 name: "Moral Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 3s or 6s; mark magic targets with weal (-theory bonus next damage in 1 hr) or woe (+bonus in 1 min), and add bonus to concentration."
 ---
 
 Magic is guided by some intelligence with a higher understanding of morality, guiding the universe towards ends they deem virtuous.

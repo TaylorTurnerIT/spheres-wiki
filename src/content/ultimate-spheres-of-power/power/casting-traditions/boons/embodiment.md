@@ -1,6 +1,7 @@
 ---
 id: embodiment
 name: Embodiment
+summary: "Choose a substance so magic restricted to affecting or working through that material can target or move you when you allow it."
 ---
 
 You have come to mentally embody some substance in spirit. Select some substance to which you have a mental or philosophical kinship. Magic that can only affect that substance or work through that substance can still affect you if you wish to be so affected.

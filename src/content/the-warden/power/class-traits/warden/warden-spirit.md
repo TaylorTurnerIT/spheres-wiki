@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Nature vigil granting CMD bonuses, shared spirit talents, swift temp HP, 1-SP elemental bulwarks, patrol buffs, and Zoetic Geomancy."
 ---
 
 A warden of spirit is a fierce individual of passion and heart, typically with an incredible connection to nature itself. These wardens command the essence of nature around them, calling brilliant flame and chilling currents to their allies' aid.

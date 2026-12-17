@@ -4,6 +4,7 @@ name: "Courtier"
 level: [2, 4, 6, 8, 10]
 tags: []
 isTraitContainer: true
+summary: "Grants a royal courtier at 2nd level and every even level thereafter, adding court abilities and stacking kingking levels with background class features."
 ---
 
 *The courts of nobility attract many – the cunning, the powerful, the skilled, the great and terrible and wise and renowned. The royal courts are a place of meeting, ideas, and ideals, each of which shape the kingking in kind.*

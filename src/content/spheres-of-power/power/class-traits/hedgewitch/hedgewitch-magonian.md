@@ -3,6 +3,7 @@ id: "hedgewitch-magonian"
 name: "Magonian"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Reduces weather severity by 1 step and grants a 3 + 1/2 level attunement pool for standard-action obscuring/damaging clouds and air-vehicle investments."
 ---
 
 **Class Skills:** Knowledge (geography), Knowledge (nature), Survival

@@ -4,6 +4,7 @@ name: "Broadcast Blade"
 className: "mageknight"
 spheres: ["warp"]
 tags: []
+summary: "Alters starting talent and replaces stalwart and mystic combat with Warp area attacks and quick teleports."
 ---
 
 The Broadcast Blade is a [Mageknight](@power:class:mageknight) who uses mastery of space to move themselves and attack large areas.

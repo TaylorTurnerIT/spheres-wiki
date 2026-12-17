@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-soulhoarder"
 name: "Cult of the Soulhoarder"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain evil outsider prey, 1-SP telepathy, 1-SP Nether Brand, 1-SP Hellraiser smoke, 1-SP Soul Rending, and half-fiend apotheosis."
 ---
 
 Fiends prey on the souls of mortals for their own ends, scheming and deceiving to spread evil across the planes. The temptation to use their own tactics against them is alluring, and the corruption you receive is surely a fair price for the ability to eliminate them.

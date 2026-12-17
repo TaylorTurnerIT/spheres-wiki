@@ -3,6 +3,7 @@ id: "raveler-mending-hitch"
 name: "Mending Hitch"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven heals 1d8/2 CL + ravel mod as a standard action; unwoven grants immunity to 1 (+1/8 CL) chosen condition or ability damage/drain penalties."
 ---
 
 **Associated School/Sphere:** Conjuration/Life

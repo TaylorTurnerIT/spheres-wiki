@@ -4,6 +4,7 @@ name: "Shared Perception (Su)"
 featureId: "advisor-advisor-lessons"
 tags: ["supernatural"]
 requires: "advisor 10"
+summary: "Grants telepathy within 1 mile (same plane at 15th) between synergized allies, and lets greater synergy partners concentrate as a move action to share senses."
 ---
 
 As a synergy benefit, both synergised allies can telepathically communicate with one another, as long as they are within 1 mile of each other. At 15th level, this ability’s range (and the subsequent greater synergy benefit) can function at an unlimited range, as long as both allies are on the same plane.

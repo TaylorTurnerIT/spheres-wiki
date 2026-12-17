@@ -3,6 +3,7 @@ id: "theorist-narrative-model"
 name: "Narrative Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign dice summing to multiples of 7; expend all remaining dice for +1 (+1/10 levels) insight CL, and add theory bonus to SR MSC."
 ---
 
 The meaning of the supernatural, and thus the power of magic, comes from the narratives which are constructed and shared.

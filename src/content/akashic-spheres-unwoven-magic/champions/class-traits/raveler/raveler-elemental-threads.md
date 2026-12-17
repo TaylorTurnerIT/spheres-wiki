@@ -3,6 +3,7 @@ id: "raveler-elemental-threads"
 name: "Elemental Threads"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants 5 + CL resistance to one chosen energy type (swift to swap); unwoven adds CL bonus energy damage to spells, spheres, strikes, or powers."
 ---
 
 **Associated School/Sphere:** Evocation/Destruction

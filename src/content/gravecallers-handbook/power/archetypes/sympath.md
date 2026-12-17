@@ -3,6 +3,7 @@ id: sympath
 name: Sympath
 className: eliciter
 tags: []
+summary: "Trades hypnotism and convincing for a spiritualist phantom companion whose emotional focus can shift after resting."
 ---
 
 "Cultivate. Understand. Sympathize and Embrace." - Rhaz Al'ai, Emotion Ascendant

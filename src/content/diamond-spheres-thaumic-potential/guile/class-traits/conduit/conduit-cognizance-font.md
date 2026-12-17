@@ -3,6 +3,7 @@ id: "conduit-cognizance-font"
 name: "Cognizance Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Divination esoterica, swift-action DR/AC/save analysis, doubled eye-item senses, pure-thought protoarcanum, +2 Int/Wis, and Mind/Light/Divination wonders."
 ---
 
 A font of cognizance is not only tied to their sensory functions, but their very perception of self. This potent flow of magic through these facets of understanding grants them unique and expanded insights into the world around them.

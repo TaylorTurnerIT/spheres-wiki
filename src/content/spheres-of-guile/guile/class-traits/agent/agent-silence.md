@@ -3,6 +3,7 @@ id: "agent-silence"
 name: "Silence"
 featureId: "agent-ploy"
 tags: []
+summary: "Gain Infiltration, soft-cover Stealth, -10/-15 ft speed lock, swift/free 5-ft hide or sabotage, quiet combat (DC 10+ranks), and 1-leverage trap clue."
 ---
 
 The agent specializes in being unheard and unseen.

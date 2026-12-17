@@ -4,6 +4,7 @@ name: "Nuance"
 level: 3
 tags: []
 isTraitContainer: true
+summary: "Grants a strife-associated or general nuance at 3rd level and every 3 levels thereafter, with save DC 10 + 1/2 level + casting modifier."
 ---
 
 At 3rd level, and every 3 levels thereafter, the dissident's struggles gain more depth and intricacies in the form of choosing a nuance that is associated with her strife. Unless otherwise noted, an individual nuance cannot be selected more than once.

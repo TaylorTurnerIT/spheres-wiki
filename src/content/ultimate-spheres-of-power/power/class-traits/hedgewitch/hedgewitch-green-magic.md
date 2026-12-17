@@ -3,6 +3,7 @@ id: "hedgewitch-green-magic"
 name: "Green Magic"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants wild empathy, woodland stride, an intelligent animal companion (Int 6+) using hedgewitch level as druid level, and nature-focused secrets."
 ---
 
 The green magician's magic comes from communion with nature.

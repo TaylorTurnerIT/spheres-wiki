@@ -3,6 +3,7 @@ id: "theorist-foundational-model"
 name: "Foundational Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 4s or 6s; 0-SP magic effects gain +1 (+1/6 levels) insight CL, and add 1/2 theory bonus (min 1) to effect MSD."
 ---
 
 Magic is best understood when the basics are mastered first—one must understand the rules well before they begin to break them.

@@ -5,6 +5,7 @@ className: braggart
 featureId: braggart-flairs
 tags:
   - extraordinary
+summary: "Regain your martial focus when this flair is applied (limit once per round)."
 ---
 
 When this flair is applied, you regain martial focus.

@@ -3,6 +3,7 @@ id: "genius-eureka"
 name: "Eureka (Ex)"
 level: [1, 5, 9, 13, 17]
 tags: []
+summary: "Increases effective skill ranks by +2 (+1 at 5th and every 4 levels, max +6) for a check or craft, with a 15% backlash risk of 0 ranks and cumulative -1 penalty."
 ---
 
 At 1st level, as part of attempting a skill check, crafting an item (such as an Herbalism sphere concoction or Alchemy sphere formulae), or using an ability whose effects could be altered based on the number of skill ranks the user possesses (such as a Bluster sphere quip or a Warleader Sphere shout), the genius may increase his effective skill ranks in a single skill by 2 for the purpose of the skill check or item.

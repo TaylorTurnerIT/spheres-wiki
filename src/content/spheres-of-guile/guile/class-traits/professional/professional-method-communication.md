@@ -4,6 +4,7 @@ name: "Communication"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Communication as a bonus sphere with weighty words or rank boost, rapport AC/skill buffs, battle shouts (+2/+3 atk/dmg), and daily double-roll."
 ---
 
 The professional is a masterful communicator, perhaps a translator, diplomat, or trader.

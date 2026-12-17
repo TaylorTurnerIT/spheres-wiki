@@ -3,6 +3,7 @@ id: "ascendant-vanguard-ascension-unto-aggregate"
 name: "Ascension Unto Aggregate"
 featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
+summary: "Grants +1 on ability checks, daily spell-like boons, +2/-2 save modifiers on hit or aid another, and double targets for multi-target abilities."
 ---
 
 Meditation: Establish a vision of a world without imperfection or conflict, where every being and force occupies a comfortable place within a grand scheme, where all minds understand their interconnectedness and codependence within a unified cosmos.

@@ -3,6 +3,7 @@ id: "mastermind-censorship-conspiracy"
 name: "Censorship Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Uses Spellcraft to expose vulnerability, hacks magic as an immediate action on damage, limits speech to a whisper (20% verbal failure), and imposes a -2+ CL penalty."
 ---
 
 The mastermind knows that language is dangerous, especially words of magical power, and trains to silence those that are too dangerous. Censorship masterminds lead factions trying to contain evil magic, secret cabals of magical researchers, and inquisitions on overzealous crusades.

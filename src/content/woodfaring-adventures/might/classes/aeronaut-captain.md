@@ -28,6 +28,7 @@ classSkills:
   - "Profession"
   - "Survival"
 classTable: "{\"extraHeaders\":[\"Martial Talents\"],\"specialSource\":{\"1\":\"Air of command, siege engineer, veteran sailor\",\"2\":\"Inspire crew\",\"3\":\"Aura of command\",\"4\":\"Advanced crew leadership\",\"5\":\"Master commander\"},\"extraRowData\":{\"1\":[\"1\"],\"2\":[\"2\"],\"3\":[\"3\"],\"4\":[\"4\"],\"5\":[\"5\"]}}"
+description: "Veteran airship prestige commander whose presence bolsters crew morale and pushes vessels to peak performance."
 ---
 
 Many creatures may command ships, but a true aeronaut captain is something else entirely. These are the veterans of a hundred voyages and a thousand dangers, who are far more at home on a ship deck than they ever could be at home. An aeronaut captain is a beacon of hope for his crew, and his presence alone seems to push his ship to unfathomable heights.

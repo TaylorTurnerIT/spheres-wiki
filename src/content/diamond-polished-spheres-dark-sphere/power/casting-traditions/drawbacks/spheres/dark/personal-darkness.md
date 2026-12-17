@@ -1,6 +1,7 @@
 ---
 id: personal-darkness
 name: Personal Darkness
+summary: "Restricts cloak and targeted Dark abilities to yourself only and grants a meld or shadow talent (or Clinging Darkness if taken with Contact Dark)."
 ---
 
 You cannot target creatures other than yourself with your *cloak* sphere ability (or other Dark sphere abilities, if they can target, i.e. the following darkness option to center an effect on a target other than yourself). You gain a bonus Dark sphere talent that grants a (meld) or (shadow) option.

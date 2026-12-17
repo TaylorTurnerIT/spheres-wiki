@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-war"
 name: "War Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain Weapon Focus/Specialization feats, grant initiative rerolls within 30 ft 3 + mod/day, and share saves as an immediate action at 8th level."
 ---
 
 **War Mage (Ex):** You gain proficiency and Weapon Focus with one martial weapon of your choice. At 5th level, you gain Weapon Specialization with that weapon. At 10th level, you gain Greater Weapon Focus with that weapon. At 15th level you gain Greater Weapon Specialization with that weapon. At 20th level, you may roll all your attack rolls with that weapon twice, taking the higher result.

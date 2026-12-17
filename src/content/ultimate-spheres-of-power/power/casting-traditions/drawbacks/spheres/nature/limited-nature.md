@@ -1,6 +1,7 @@
 ---
 id: limited-nature
 name: Limited Nature
+summary: "Limits starting Nature to one geomancing ability (plus a geomancing talent), or bars geomancing and grants Master Of Elements and a spirit talent if taken twice."
 ---
 You gain only a single geomancing ability of your starting Nature package. For example, if you have the (plant) package, you gain only Entangle, Harvest, or Pummel. You must take a (geomancing) talent with the bonus talent gained from this drawback.
 

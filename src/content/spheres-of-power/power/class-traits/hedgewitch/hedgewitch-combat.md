@@ -3,6 +3,7 @@ id: "hedgewitch-combat"
 name: "Combat"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants medium armor, shield, and 1 martial weapon proficiency, 1/2 level as fighter for feats, and a 3 + 1/2 level arcane pool to swift-enhance weapons."
 ---
 
 **Class skills:** Swim, Climb, Intimidate.

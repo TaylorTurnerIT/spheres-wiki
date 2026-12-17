@@ -4,6 +4,7 @@ name: "Cleverness"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain an investigator inspiration pool (1/2 lvl + operative mod uses/day), free interest inspiration, three inspiration talents, and 2d6 inspiration dice."
 ---
 
 The professional is highly skilled in a number of areas, lending her to be a brilliant professor, detective, or similarly skilled individual.

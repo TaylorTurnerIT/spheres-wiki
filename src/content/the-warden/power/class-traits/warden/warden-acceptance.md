@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Death vigil granting auto-stabilize, death-threshold Con bonus, grave sight, patrol movement denial, death rerolls, and 2-SP incorporeality."
 ---
 
 A warden of acceptance is aware of the inevitability of death, and despite coming to terms with it, still defends his allies to ensure that they come to death naturally. These wardens are the bane of undead, and commonly protect their allies from the brink of death.

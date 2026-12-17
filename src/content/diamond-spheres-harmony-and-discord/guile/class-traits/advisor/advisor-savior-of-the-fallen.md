@@ -4,6 +4,7 @@ name: "Savior of the Fallen"
 featureId: "advisor-advisor-lessons"
 tags: []
 requires: "advisor 4"
+summary: "Grants No One Left Behind, +10 ft speed toward fallen allies while carrying them at full speed, and lets a synergized ally heal a 0-hp partner as an immediate action."
 ---
 
 The advisor gains the No One Left Behind Communication sphere talent as a bonus talent. Creatures that share the advisor’s rapport gain a +10-foot morale bonus to all speeds when the movement is made in the direction of an unconscious or dead ally. This bonus also applies when carrying or dragging such creatures, and they can do so at full speed.

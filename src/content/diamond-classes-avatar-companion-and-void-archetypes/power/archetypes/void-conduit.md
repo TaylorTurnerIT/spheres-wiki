@@ -3,6 +3,7 @@ id: void-conduit
 name: Void Conduit
 className: summoner
 tags: []
+summary: "Requires sphere or champion summoner and trades summon mastery and aspects for an avatar companion and shared form talents."
 ---
 
 This archetype requires sphere summoner or champion summoner.

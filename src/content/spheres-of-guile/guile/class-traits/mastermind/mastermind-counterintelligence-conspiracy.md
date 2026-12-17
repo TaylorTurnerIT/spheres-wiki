@@ -3,6 +3,7 @@ id: "mastermind-counterintelligence-conspiracy"
 name: "Counterintelligence Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Exposes vulnerability as a swift action after Sense Motive analysis, applies Investigation effects, and stuns or staggers targets (Will partial) on damage."
 ---
 
 The mastermind can read any opponent like an open book. A counterintelligence mastermind might be a spymaster, a rebel, or a blackmailer.

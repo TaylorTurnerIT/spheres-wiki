@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-light"
 name: "Light Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Add 1/2 level to Perception (full vs. invisible, 3rd), turn invisible as a swift action (8th), and see in any darkness plus invisible/ethereal (20th)."
 ---
 
 **Lighteyes (Su):** At 3rd level, the incanter gains Perception as a class skill and he gains an insight bonus equal to 1/2 his incanter level on all Perception checks. This bonus increases to being equal to his incanter level when detecting invisible or incorporeal creatures.

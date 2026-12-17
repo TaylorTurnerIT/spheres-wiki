@@ -4,6 +4,7 @@ name: "Gladiator Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open with standard-action strike fear or an untriggered standard-action boast, or link by performing a boast or succeeding at a demoralize check."
 ---
 
 **Braggadocio (link):** Perform a boast.

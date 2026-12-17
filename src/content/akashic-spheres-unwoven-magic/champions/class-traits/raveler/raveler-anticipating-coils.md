@@ -3,6 +3,7 @@ id: "raveler-anticipating-coils"
 name: "Anticipating Coils"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants +2 (+1/4 CL) insight to Perception and initiative; unwoven grants +1 (+1/4 CL past 5th) AC, and attack/damage vs a target failing Will."
 ---
 
 **Associated School/Sphere:** Divination/Divination

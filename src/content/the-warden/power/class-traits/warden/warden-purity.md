@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Light vigil granting light aura, Perception/Sense Motive, +1d6 damage, 1-SP smite, patrol extra saves, and 2-SP condition immunities."
 ---
 
 A warden of purity is one of zealous belief and vigilance, acting as a guiding beacon of morality. These wardens are fiercely dedicated, and focus around the swift slaying of those who would dare pose a threat to themselves or their allies.

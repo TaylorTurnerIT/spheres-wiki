@@ -3,6 +3,7 @@ id: "raveler-walking-stitch"
 name: "Walking Stitch"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants an extra 5-foot step and +2 (+1/4 CL) defensive casting and AoO AC; unwoven moves 5 (+5/8 CL) feet without provoking as an immediate action."
 ---
 
 **Associated School/Sphere:** Abjuration/Time

@@ -3,6 +3,7 @@ id: "envoy-confident-presence"
 name: "Confident Presence (Ex)"
 level: 3
 tags: []
+summary: "Emits a 30-ft aura at 3rd level holding 3x level + Cha mod temp HP for allies to spend on damage, refilling 3 + Cha (1/hour) on leverage or status triggers."
 ---
 
 At 3rd level, an envoy can instill vigor and resolve into those around him, emitting a 30-foot aura of palpable confidence.

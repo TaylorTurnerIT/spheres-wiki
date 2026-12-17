@@ -3,6 +3,7 @@ id: "bravo-showmanship"
 name: "Showmanship"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Performance (act) and Wrestling, disorientation-scaled battering, grapple attack redirects, free-action finales, and AoO grapples on dodged attacks."
 ---
 
 Who doesn’t love a good show?

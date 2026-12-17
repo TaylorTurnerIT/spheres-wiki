@@ -3,6 +3,7 @@ id: "eliciter-joy"
 name: "Joy"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + CAM/day standard-action touch giving d20 advantage for 1-3 rounds and 8th-level swift-action 30-ft. +2 morale aura."
 ---
 
 **Minor: Touch of Joy (Su):** The eliciter can touch a willing creature as a standard action, filling it with elation and confidence in all it undertakes. For the next round, any time the target rolls a d20, he may roll twice and take the more favorable result. He can use this ability a number of times per day equal to 3 + his casting ability modifier.

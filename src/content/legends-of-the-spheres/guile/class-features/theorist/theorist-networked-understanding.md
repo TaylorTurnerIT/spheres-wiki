@@ -3,6 +3,7 @@ id: "theorist-networked-understanding"
 name: "Networked Understanding (Ex)"
 level: 6
 tags: []
+summary: "Grants a bonus (complication) talent at 6th level and stacks the same complication 2x on a plan (3x at 12th, 4x at 18th) with +5 DC and +2 bonus/stack."
 ---
 
 At 6th level, the theorist learns to tie together many disparate ideas into cohesive understanding. They gain a single (complication) talent as a bonus talent, and may apply the same (complication) talent up to twice on a single plan. This increases to applying the talent three times at 12th level and four times at 18th level.

@@ -49,6 +49,7 @@ classSkills:
   - Survival
   - Swim
   - Use Magic Device
+description: "Performative martial specialist who turns stylish combat success into demoralizing flourishes and creative flairs."
 ---
 
 Many warriors are recognized for their skill with a weapon or a suit of armor, but it takes a special kind of guts to be renowned not only for their martial ability, but how good they look doing it.

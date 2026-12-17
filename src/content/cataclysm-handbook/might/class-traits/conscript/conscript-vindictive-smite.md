@@ -4,6 +4,7 @@ name: "Vindictive Smite (3 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Smite a foe who harmed or killed you or an ally (swift, 1/day +1 at 4th and every 3 levels) for AC and damage, sharing at 11th and Fort-or-daze at 20th."
 ---
 
 You can unleash your unbridled fury on those who harm your allies. Once per day as a swift action, you can smite one target within sight who has dealt hit point damage to you or an ally within the last 24 hours or who has ever killed you or an ally.

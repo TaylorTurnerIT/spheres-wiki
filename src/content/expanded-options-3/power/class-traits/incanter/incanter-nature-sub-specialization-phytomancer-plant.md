@@ -3,6 +3,7 @@ id: "incanter-nature-sub-specialization-phytomancer-plant"
 name: "Nature Sub-Specialization: Phytomancer (plant)"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Detonate Pummel branches (1d6/3 levels, Ref half) or spend 1 SP to add Entangle bleed (3rd), ignore undergrowth (8th), and gain mind/poison immunity (20th)."
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

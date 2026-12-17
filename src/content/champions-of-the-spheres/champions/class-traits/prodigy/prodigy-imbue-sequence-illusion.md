@@ -4,6 +4,7 @@ name: "Illusion Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Gain a 20% miss chance against attacks as an imbue, or spend a swift action to finish with invisibility for rounds equal to your sequence length."
 ---
 
 **Blurred (imbue):** The prodigy gains a 20% miss chance against all attacks.

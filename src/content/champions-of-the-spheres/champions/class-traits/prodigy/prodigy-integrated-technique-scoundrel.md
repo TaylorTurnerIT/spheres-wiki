@@ -4,6 +4,7 @@ name: "Scoundrel Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Link by using marked target on a foe, or finish as a standard action (or full-round with half move) to make 1 steal maneuver per link."
 ---
 
 **Mark (link):** The prodigy successfully uses marked target against a hostile creature.

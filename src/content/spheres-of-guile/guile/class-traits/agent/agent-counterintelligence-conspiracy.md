@@ -3,6 +3,7 @@ id: "agent-counterintelligence-conspiracy"
 name: "Counterintelligence Conspiracy"
 featureId: "agent-conspiracy"
 tags: []
+summary: "Gain Investigation, spend 1 skill leverage for free Sense Motive hunches, and trigger coordinated combat on foes analyzed or spotted by allies."
 ---
 
 The agent can read any opponent like an open book. A counterintelligence conspiracy might be part of a government’s shadier side, a network of especially clever criminals, or aspiring revolutionaries.

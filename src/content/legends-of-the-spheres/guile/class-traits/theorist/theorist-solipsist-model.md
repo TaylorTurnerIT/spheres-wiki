@@ -3,6 +3,7 @@ id: "theorist-solipsist-model"
 name: "Solipsist Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 1s or 6s; gain +2 (+2/5 levels) on magic/skill sphere die rerolls, and apply 2x theory bonus to damage rolls."
 ---
 
 The phenomenal is an extension of one’s own will upon the universe, and so resolve and dedication prove the key to magic’s mastery.

@@ -3,6 +3,7 @@ id: "incanter-nature-sub-specialization-pyromancer-fire"
 name: "Nature Sub-Specialization: Pyromancer (fire)"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain stacking fire resistance equal to level (3rd), 30-ft fire vulnerability aura (Fort negates, 8th), and fire/condition immunity plus a 2-SP heat spirit (20th)."
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

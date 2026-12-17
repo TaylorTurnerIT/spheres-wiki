@@ -3,6 +3,7 @@ id: "necros-corpse-puppet"
 name: "Corpse Puppet (Ex)"
 level: 1
 tags: []
+summary: "Creates an intelligent undead companion from a humanoid or animal corpse (replacing other companions) that scales with HD, evolutions, and combat talents."
 ---
 
 At 1st level, a necros may create a corpse puppet (see below) from the corpse of a deceased Medium or Small humanoid or a four legged animal (other animal corpses may be allowed upon GM approval). A necros cannot have an animal companion, familiar, or drake companion as long as they possess a corpse puppet. Unlike most undead, this corpse puppet is not mindless, retaining a spark of its former intelligence. As such, they are not limited to basic orders. Corpse puppets are perfectly preserved at the point at which they are created, although they can be allowed to rot if the necros desires.

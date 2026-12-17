@@ -4,6 +4,7 @@ name: "Chakra Disruptor"
 className: "sage"
 featureId: "sage-esoteric-training"
 tags: []
+summary: "Inflict -chi gong dice CMD for 1 round (Fort negates, spend 1 ki for 2x) on chi gong damage, plus swift bull rush, trip, or reposition on fail."
 ---
 
 The sage trains to wield his chi gong touch with incredible precision, stabbing it into his foe's chakra points to cripple and disable them. Whenever the sage deals damage to an opponent using his chi gong ability, he may slam his ki into the opponent's body, disrupting their natural processes and ruining their coordination.

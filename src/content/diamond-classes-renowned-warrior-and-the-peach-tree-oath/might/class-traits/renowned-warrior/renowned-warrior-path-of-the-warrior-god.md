@@ -3,6 +3,7 @@ id: renowned-warrior-path-of-the-warrior-god
 name: Path of the Warrior God
 featureId: renowned-warrior-warriors-path
 tags: []
+summary: "Gain +1/2 lvl Intimidate and declare a +2 (+3 at 8th) circumstance bonus at turn end (two at 10th), extending duration by 1 rd per matching success at 4th."
 ---
 
 *"What is battle if not the culmination of your great work and effort, displayed in artful carnage to those who are not worthy, and a glorious clash of steel to those which might yet give you a new challenge. Take each new battle as a moment to reflect and polish yourself, the diamond in the rough, to shine brilliantly amongst the pantheon when you finally join them."*

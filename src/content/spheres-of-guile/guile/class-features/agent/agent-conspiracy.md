@@ -4,6 +4,7 @@ name: "Conspiracy"
 level: 2
 tags: []
 isTraitContainer: true
+summary: "Selects an agent conspiracy at 2nd level that grants a skill sphere and determines 3rd-level web of secrets and 5th-level coordinated combat benefits."
 ---
 
 By 2nd level, the agent becomes trusted with some of their organization’s collected secrets. The agent chooses an agent conspiracy (listed at the end of the class description), which grants them another skill sphere and unlocks other abilities at later levels.

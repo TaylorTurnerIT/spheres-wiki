@@ -4,6 +4,7 @@ name: "Aspect Infusion"
 className: "scholar"
 featureId: "scholar-material-imposition"
 tags: []
+summary: "Grows a controllable elemental (scales from Small to Greater at 5th/10th/15th/20th); adjacent flashbangs deal 1d6/level elemental damage (Ref half)."
 ---
 
 The scholar learns how to combine a small sample of a chosen element with other materials to grow a living elemental that they can keep in a small container, such as a bottle or potion vial. When this imposition is chosen, the scholar selects one of the following: air, earth, fire, or water.

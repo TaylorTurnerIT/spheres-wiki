@@ -4,6 +4,7 @@ name: "Brute Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Trigger free grapple/trip attacks of opportunity on Brute maneuvers with focus at 3rd, ignore size bonuses at 8th, and gain +4 CMB/CMD plus critical maneuvers at 20th."
 ---
 
 **Mighty Flex (Ex):** At 3rd level, whenever a conscript successfully executes a bull rush, drag, reposition, or overrun combat maneuver while he has martial focus, he may attempt a grapple or trip combat maneuver as an attack of opportunity (this attempt does not provoke an attack of opportunity itself). The conscript cannot attempt a grapple check in this manner unless the opponent is within his natural reach (for example, if the conscript triggered this ability by making a bull rush attempt against a target he chose not to move with, he could only use the trip option of this ability).

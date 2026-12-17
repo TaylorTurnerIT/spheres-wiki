@@ -3,6 +3,7 @@ id: "kingking-oracles"
 name: "Oracles"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants 1/day commune SLA, swift-action d20 pre-rolling stored for 2 + level rounds, and an oracle mystery with +2 class skills and revelations at 1st/8th."
 ---
 
 *The gifts of soothsaying and prophecy are well regarded even amongst those with no belief in the supernatural. Having an eye forward to the future is a boon, even if it is loosely discerned from tea leaves, scattered bones, or the mad ravings of a confined*

@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-blight"
 name: "Cult of the Blight"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain plants and oozes as favored prey, a detachable plant servitor, disease immunity, mindless plant/ooze control, living plague, and ooze apotheosis."
 ---
 
 In your battle against contaminating forces which seem to subsume the world in their mindless hunger, you straddle the line between a reasoning being and an unthinking plague. In forsaking the constituency that oozes and plants feed upon, you hope to starve our or even consume such threats yourself.

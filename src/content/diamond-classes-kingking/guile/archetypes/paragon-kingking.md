@@ -3,6 +3,7 @@ id: paragon-kingking
 name: Paragon
 className: kingking
 tags: []
+summary: "Replaces the kingking's landed-kingdom prerequisite with recognized leadership over a scattered or oppressed people."
 ---
 
 *The paragon is the respected paragon of their people, a leader, an icon, and a unifying force for those which may be scattered to the winds. Rulers of the clans of a crumbled empire, the binding regent over oppressed tribes, or simply the ruler by ancient right.*

@@ -4,6 +4,7 @@ name: "Time Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Gain +1 (+1 per 6 levels) dodge AC and competence Reflex as an imbue, or spend a swift action (3+ links) to finish with a time-frozen duel (Will negates)."
 ---
 
 **Time Slip (imbue):** The prodigy's personal time speeds up, allowing her to easily sidestep attacks. The prodigy gains a +1 dodge bonus to AC and a +1 competence bonus to Reflex saves. This bonus increases by +1 per 6 class levels.

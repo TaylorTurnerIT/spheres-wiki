@@ -3,6 +3,7 @@ id: "advisor-spellhacking-tailored-advice"
 name: "Spellhacking (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Blocks divinations (and teleportation/damage at 11th) in your base unless beating MSD, and auto-identifies undermined foes' spells while granting allies +2+ to saves."
 ---
 
 **Base of Operations:** The base of operations is lined with obstructing materials, causing any divination effects attempting to learn about anything about or within the base of operations to fail unless the caster succeeds against a magic skill check against a DC equal to 11 + his advisor level. The advisor can choose any number of creatures as part of establishing his base of operations (or by spending 1 hour within it) to have the chosen creatures ignore this effect.

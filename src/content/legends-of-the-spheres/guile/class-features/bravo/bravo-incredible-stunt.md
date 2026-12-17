@@ -3,6 +3,7 @@ id: "bravo-incredible-stunt"
 name: "Incredible Stunt (Ex)"
 level: 10
 tags: []
+summary: "Performs a 2-round stunt 1/day (+1 per 2 levels after 10th) as a standard action that leaves you fatigued afterward, including addling assault."
 ---
 
 *The bravo can strain himself to pull off truly extraordinary feats of skill.*

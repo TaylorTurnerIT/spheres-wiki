@@ -3,6 +3,7 @@ id: "dissident-light-and-darkness"
 name: "Light and Darkness"
 featureId: "dissident-strife"
 tags: []
+summary: "Grants light (Wis checks, bright light, 1 SP healing/undead touch at 4th) vs darkness (Dex checks, dim light, sneak attack at 4th) strife powers."
 ---
 
 This strife shows the dichotomy between the various interpretations of light and darkness; light being a pure, revealing, hopeful force, whilst darkness’ nature represents a more ominous, murky, or enigmatic force. This strife can represent other things, such as good versus evil, hope versus despair, life versus death, etc.

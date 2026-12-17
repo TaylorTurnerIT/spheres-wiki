@@ -3,6 +3,7 @@ id: inheritor
 name: Inheritor
 className: sorcerer
 tags: []
+summary: "Requires sphere sorcerer and trades magic-only talents and sorcerous blood for d8 Hit Dice, 3/4 BAB, blended training, and martial flexibility."
 ---
 
 ---

@@ -4,6 +4,7 @@ name: "Ki Cultivator (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["supernatural"]
+summary: "Gain a 1/2 level + mod ki pool at 3rd level for scaling ki strike (magic to adamantine at 16th) and swap odd-level bonus talents for unchained monk ki powers."
 ---
 
 At 3rd level, a conscript gains a pool of ki points, supernatural energy they can use to accomplish amazing feats. The number of points in a conscript's ki pool is equal to 1/2 their conscript level + their practitioner modifier. As long as they have at least 1 point in their ki pool, they can make a ki strike.

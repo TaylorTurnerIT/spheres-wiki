@@ -5,6 +5,7 @@ className: "envoy"
 featureId: "envoy-envoy-flairs"
 tags: []
 requires: "Inquiry forte, envoy 5"
+summary: "Spends 1 skill leverage or 1 hour when gathering information to learn spread, opinions, and who knows it (or expend influence to confirm)."
 ---
 
 The envoy can spend 1 use of skill leverage or an additional hour whenever he gathers information to learn how far the information spreads. The envoy learns the prevalence of the learned information within the settlement, if it is focused within a certain area or demographic, and the opinions that the area or demographic (or other areas or demographics of the envoy's choice) have on the information.

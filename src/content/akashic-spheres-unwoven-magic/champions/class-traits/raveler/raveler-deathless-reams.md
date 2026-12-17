@@ -3,6 +3,7 @@ id: "raveler-deathless-reams"
 name: "Deathless Reams"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven deals 1d6 (+1d6/3 CL) melee touch damage ignoring DR/resistance and grants equal temp HP for 1 min; unwoven grants 1d10 (+1d10/8 CL) + CL temp HP."
 ---
 
 **Associated School/Sphere:** Necromancy/Death

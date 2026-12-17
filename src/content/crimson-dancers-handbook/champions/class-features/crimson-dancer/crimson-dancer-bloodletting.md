@@ -3,6 +3,7 @@ id: "crimson-dancer-bloodletting"
 name: "Bloodletting (Ex)"
 level: 1
 tags: []
+summary: "Inflicts stacking bleed damage equal to 1/2 Cha mod (min 1, max class level) on melee attack actions/AoOs or sphere attacks/failed saves."
 ---
 
 At 1st level, when the crimson dancer uses an attack action or attack of opportunity to deal damage with a melee weapon, she inflicts her bloodletting on that creature.

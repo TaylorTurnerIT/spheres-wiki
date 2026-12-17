@@ -4,6 +4,7 @@ name: "Spell Echo"
 edition: "original"
 level: 4
 tags: []
+summary: "Applies Echoing Spell without extra casting time or spell points once per 2 archwizard levels daily starting at 4th level."
 ---
 
 A 4th level archwizard holds on to some of the arcane energy in a cast spell. One spell per 2 archwizard levels/day, is treated as if under the Echoing Spell feat, with no increase in casting time or spell point cost.

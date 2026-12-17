@@ -3,6 +3,7 @@ id: "hedgewitch-umbral"
 name: "Umbral"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Adds 1/2 level to Stealth and Disguise and grants fey adept shadowstuff with a 3 + 1/2 level shadow pool plus shadow-focused secrets."
 ---
 
 Umbrals draw their power from study and emulation of the beings of the shadow realms.

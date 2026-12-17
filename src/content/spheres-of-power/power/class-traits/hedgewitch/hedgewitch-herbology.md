@@ -3,6 +3,7 @@ id: "hedgewitch-herbology"
 name: "Herbology"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants Brew Potion, poison use, and 3 + 1/2 level daily 1-minute concoctions (Fort negates) that buff abilities/saves, heal 1d6/2 levels, or create poison."
 ---
 
 **Class skills:** Survival, Knowledge (Nature), Knowledge (Geography).

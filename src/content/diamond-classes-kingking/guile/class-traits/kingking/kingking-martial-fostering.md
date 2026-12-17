@@ -3,6 +3,7 @@ id: "kingking-martial-fostering"
 name: "Martial Fostering"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Grants realm subjects 2 martial + 1 exotic weapon proficiency (or martial tradition), Toughness, and doubles hostile army/bandit action times in your realm."
 ---
 
 *Your realm fosters and develops the martial talent of its people, teaching them to use arms in their own aid and defense.*

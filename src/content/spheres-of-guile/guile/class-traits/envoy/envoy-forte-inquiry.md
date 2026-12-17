@@ -4,6 +4,7 @@ name: "Inquiry Forte"
 className: "envoy"
 featureId: "envoy-envoy-fortes"
 tags: []
+summary: "Grants Investigation forte sphere with simultaneous analyze/assess tactics, motivation-based influence, Revealing Words, and truth compulsion."
 ---
 
 These envoys rely on careful observation and information when they form connections with people, although any bond or connection they may form is often a way of discovering deeper truths or information the envoy needs.

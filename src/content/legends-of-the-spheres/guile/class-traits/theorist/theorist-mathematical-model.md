@@ -3,6 +3,7 @@ id: "theorist-mathematical-model"
 name: "Mathematical Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign matching dice; max-roll magic damage/drain/negative-level dice deal +1/2 max (or +1 drain/level) up to level dice, and add bonus to attacks."
 ---
 
 The fundamental, verifiable patterns of the universe provide guidelines by which magic may be guided and harnessed.

@@ -4,6 +4,7 @@ name: "Artifice"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Artifice as a bonus sphere, +1 masterwork equipment scaling, Craft-based sunder, item creation feat/speedup, and a +5/+7 magnum opus."
 ---
 
 The professional is particularly good at creating and destroying objects.

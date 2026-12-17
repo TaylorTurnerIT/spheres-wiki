@@ -4,6 +4,7 @@ name: "Assassination"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain 1d6-5d6 sneak attack, associated interests, rogue/slayer talents, 3-round study death attack (Fort save), and sneak attack die rerolls/upgrades."
 ---
 
 The professional knows how to injure and kill with deadly efficiency, and is often a bounty hunter or mercenary.

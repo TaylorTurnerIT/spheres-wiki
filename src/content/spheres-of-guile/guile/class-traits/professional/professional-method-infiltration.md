@@ -4,6 +4,7 @@ name: "Infiltration"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Infiltration as a bonus sphere, 1d6-5d6 saboteur precision damage or rank boost, silent Disable Device, leverage fast disable, and nondetection/invis."
 ---
 
 The professional is a burglar, saboteur, or other expert in going unseen where she is not welcome.

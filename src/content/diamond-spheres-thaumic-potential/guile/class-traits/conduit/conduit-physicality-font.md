@@ -3,6 +3,7 @@ id: "conduit-physicality-font"
 name: "Physicality Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Alteration esoterica, swift-action temp hp, +1 item enhancement and Shift Enchantment, Gargantuan Overclock protoarcanum, and Death/Blood/Alteration wonders."
 ---
 
 A font of physicality is mostly tied to the flesh and bone of the conduit; drawing upon it feels as though lightning was surging through their veins. Deeply sensual and visceral (sometimes literally), these conduits tend to be drawn to darker paths.

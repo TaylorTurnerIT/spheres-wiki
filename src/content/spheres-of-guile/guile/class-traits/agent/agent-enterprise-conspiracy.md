@@ -3,6 +3,7 @@ id: "agent-enterprise-conspiracy"
 name: "Enterprise Conspiracy"
 featureId: "agent-conspiracy"
 tags: []
+summary: "Gain Faction, spend 1 skill leverage to take 20 on Appraise/Knowledge (local) info, and trigger coordinated combat on foes assessed or robbed by allies."
 ---
 
 The agent is out for profitable treasure and valuable information. An enterprise conspiracy might be a cartel of ambitious traders, a front for a criminal organization, or agents of a mercantile government with dreams of economic alliance or conquest.

@@ -3,6 +3,7 @@ id: "theorist-biological-model"
 name: "Biological Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 5s or 6s; heal theorist level hp 1/round when spending SP on magic, and apply theory bonus to Fortitude saves."
 ---
 
 Magic follows the patterns of life-forms and can thus be interpreted and guided as if it were a sapient, growing entity.

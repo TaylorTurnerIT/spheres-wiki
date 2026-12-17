@@ -3,6 +3,7 @@ id: "agent-revolt-conspiracy"
 name: "Revolt Conspiracy"
 featureId: "agent-conspiracy"
 tags: []
+summary: "Gain Bluster (Intimidate), free gather info or revolt rumors with a 1d8/2d8 mob (Will negates anger; 1 leverage does both), and trigger on mind-affected foes."
 ---
 
 The agent knows just what to say to make people angry and ready to rise up. A revolt conspiracy is often composed of freedom fighters against a hostile government, but could also be a labor movement against cruel employers, an organized crime ring that uses emotion as a smokescreen, or warmongering political operatives.

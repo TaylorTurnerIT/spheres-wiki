@@ -4,6 +4,7 @@ name: "Hero Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Gain full-level BAB and count levels as fighter for feats, or gain a bonus combat sphere at level + 1 BAB."
 ---
 
 The hero is the driving force of a story; They're the one who makes the decisions, and often the story is told from their perspective. No matter how large the odds may loom, it is the hero's job to find a way to surmount them.

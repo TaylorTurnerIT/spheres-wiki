@@ -3,6 +3,7 @@ id: small-unit-strategist
 name: "Small Unit Strategist"
 incompatible:
   - battle-manipulation
+summary: "You lose Totem of War and must select a mandate or momentum talent with the bonus talent gained from this drawback."
 ---
 
 You do not gain Totem of War. You must select a (mandate) talent or a (momentum) talent with the bonus talent gained through this drawback.

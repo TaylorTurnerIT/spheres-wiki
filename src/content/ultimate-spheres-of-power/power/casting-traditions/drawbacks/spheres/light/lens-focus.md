@@ -7,6 +7,7 @@ incompatible:
   - roving-glow
   - subtle-light
   - touch-of-light
+summary: "Prevents creating glow effects with the Light sphere."
 ---
 You cannot create glow effects.
 

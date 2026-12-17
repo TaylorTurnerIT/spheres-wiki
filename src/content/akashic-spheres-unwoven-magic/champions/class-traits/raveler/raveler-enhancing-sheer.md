@@ -3,6 +3,7 @@ id: "raveler-enhancing-sheer"
 name: "Enhancing Sheer"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants a 15-foot ally aura of +1 attack and +1 (+1/3 CL) weapon damage insight; unwoven inflicts -1 attack and -1 (-1/3 CL) weapon damage on foes."
 ---
 
 **Associated School/Sphere:** Transmutation/Enhancement

@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-chimera"
 name: "Cult of the Chimera"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain magical beast prey, +2 natural armor, monstrous limbs, 1-SP Overwhelming Might, DR 5/— with 1-SP save retries, and animal lord apotheosis."
 ---
 
 The beasts of this world rampage and crush the powerless. The reaper has chosen to stand against beasts of magic, abominations of nature.

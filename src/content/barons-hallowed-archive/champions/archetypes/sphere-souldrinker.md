@@ -3,6 +3,7 @@ id: "sphere-souldrinker"
 name: "Sphere Souldrinker"
 className: "souldrinker"
 tags: []
+summary: "Adapts the Pathfinder 1e souldrinker prestige class with Death sphere Drain prerequisites to advance Spheres talents."
 ---
 
 The sphere souldrinker adapts the Pathfinder 1e souldrinker prestige class to advance Spheres talent progression.

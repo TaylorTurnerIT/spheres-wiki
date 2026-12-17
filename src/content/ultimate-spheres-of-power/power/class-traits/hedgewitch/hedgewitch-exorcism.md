@@ -3,6 +3,7 @@ id: "hedgewitch-exorcism"
 name: "Exorcism"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants creature-ID Knowledge bonuses and standard-action supernatural sanctions (30-50 ft., Will negates) that hinder movement and impair specific creature types."
 ---
 
 The exorcist battles monsters on behalf of those who cannot do so themselves.

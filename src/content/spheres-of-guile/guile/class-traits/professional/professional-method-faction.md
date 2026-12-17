@@ -4,6 +4,7 @@ name: "Faction"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Faction as a bonus sphere, extra daily authorizations, daily recalled feats/talents (or 1 skill leverage), friendly NPC odds, and telepathic bond."
 ---
 
 The professional is an organizer, seneschal, guildmaster, or other expert administrator.

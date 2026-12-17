@@ -3,6 +3,7 @@ id: "bravo-elegance"
 name: "Elegance"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Guardian (patrol) and Performance (dance), ally cunning celerity, forced outwit movement, dodge-pool patrol recovery, and 50% base capricious save."
 ---
 
 Your every step is filled with poise and grace.

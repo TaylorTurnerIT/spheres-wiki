@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-fang"
 name: "Cult of the Fang"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain undead prey, bleed-fueled temp HP, 1-SP Crimson Cloud, 1-SP Vampiric Charm, DR 10/magic and silver, and vampire apotheosis."
 ---
 
 Vampirism is a disease of the body and soul, deadening flesh and twisting hearts to evil. Ancient undead look beyond their thirst to higher meaning in the essential properties of blood. The promise of a purer existence can tempt anyone to embrace this horrible curse.

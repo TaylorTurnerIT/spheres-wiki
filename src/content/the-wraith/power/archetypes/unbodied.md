@@ -3,6 +3,7 @@ id: "unbodied"
 name: "Unbodied"
 className: "wraith"
 tags: []
+summary: "Locks the wraith permanently out of phase, trading magic talents for passive possession and brief manifestation."
 ---
 
 While most wraiths can step out of phase with the material world, others are so estranged from it by death, trauma, or powerful magic that they require great effort to return to it.

@@ -3,6 +3,7 @@ id: "wraith-greater-possession"
 name: "Greater Possession"
 level: 10
 tags: []
+summary: "Allows exiting and controlling up to casting modifier (min 2) actively possessed hosts simultaneously, dividing actions between them and the wraith."
 ---
 
 At 10th level, when the wraith succeeds in actively possessing a target, he may chose to maintain control of that target while moving on to another. The wraith may choose to exit the creature, appearing in an adjacent square or the nearest available square. The wraith may act normally, dividing his actions between the actively possessed creature and himself. Multiple creatures may be actively possessed; actions are divided between all possessed creatures and the wraith.

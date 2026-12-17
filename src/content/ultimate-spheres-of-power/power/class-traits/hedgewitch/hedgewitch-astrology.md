@@ -3,6 +3,7 @@ id: "hedgewitch-astrology"
 name: "Astrology"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Light sphere and swift-action 30-ft. celestial auras (2 chosen from Moon, Planet, Star, Sun) that raise light level and buff allies."
 ---
 
 The astrologer draws power and inspiration from the stars and heavens, channeling their light and interpreting their movements.

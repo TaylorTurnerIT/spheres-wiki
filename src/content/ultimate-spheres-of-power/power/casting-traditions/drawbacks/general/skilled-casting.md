@@ -3,6 +3,7 @@ id: skilled-casting
 name: Skilled Casting
 repeat:
   max: 2
+summary: "Requires a Perform, Profession, or Craft check (DC 15 + CL) to cast, reducing CL by 1 per 2 missed; if taken twice, uses three skills evenly split across spheres."
 ---
 You must create your magic through singing, drawing, or performing some other activity. Your magic is tied to a particular Perform, Profession, or Craft skill (although with GM permission another skill may be substituted). You must succeed at a skill check to use any sphere ability. The DC of this skill check is 15 + the ability's caster level. For every 2 points by which this skill check falls short of this DC, the ability manifests at -1 caster level. If this reduces the ability to a caster level below 0, the manifested ability fails and any spell points used are lost.
 

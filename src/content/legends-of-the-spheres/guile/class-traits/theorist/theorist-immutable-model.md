@@ -3,6 +3,7 @@ id: "theorist-immutable-model"
 name: "Immutable Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 2s or 5s; gain +2 (+2/5 levels) CL for magic sphere durations, plus free 1/round 2x theory bonus temp hp for 1 round."
 ---
 
 Magic relies upon fundamental constants of the universe which remain true no matter what other factors might change.

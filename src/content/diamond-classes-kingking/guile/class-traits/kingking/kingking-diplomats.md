@@ -3,6 +3,7 @@ id: "kingking-diplomats"
 name: "Diplomats"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants a plan talent, +1 plan per 3 levels, an extra move action whenever revealing a plan, and mastermind schemer/tricks."
 ---
 
 *A diplomat is patient and discreet, welcomed in the halls of rulers, sultans, and warlords alike. These trusted diplomats speak words carefully planned and worth their cadence in gold to the benefit of your realm, spun from well laid plans or fortunate spontaneity.*

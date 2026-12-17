@@ -3,6 +3,7 @@ id: "theorist-social-model"
 name: "Social Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign consecutive dice; treat CL as +2 (+2/5 levels) for mass talent target caps, and add theory bonus to Cha checks."
 ---
 
 The meaning and form of magic can be understood through the actions and developments of the communities which are shaped by it.

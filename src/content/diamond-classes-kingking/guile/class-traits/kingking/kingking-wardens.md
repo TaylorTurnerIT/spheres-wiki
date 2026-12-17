@@ -3,6 +3,7 @@ id: "kingking-wardens"
 name: "Wardens"
 featureId: "kingking-courtier"
 tags: []
+summary: "Reduces lethal HP damage taken by nobility mod (max kingking level, min 1 damage) after other mitigations, and grants fighter bravery and armor training."
 ---
 
 *“Courage and bravery arm and arm with steel. What good would be a kingdom if not the strength to protect its subjects? What good is conviction without the strength to hold it?” –a guardian’s oath and pledge to their lord*

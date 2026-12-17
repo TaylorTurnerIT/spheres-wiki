@@ -4,6 +4,7 @@ name: "Bear Sphere Specialization"
 edition: "original"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain an Int 6 bear companion as a druid, speak with bears, and call it as a full-round action 1-4/day at 8th level (advanced at 11th, SR at 15th)."
 ---
 
 **Bear Companion (Su):** You gain an animal companion, as the druid class feature, treating your incanter levels as druid levels for this purpose. This companion must be a bear, and begins with an Intelligence of 6.

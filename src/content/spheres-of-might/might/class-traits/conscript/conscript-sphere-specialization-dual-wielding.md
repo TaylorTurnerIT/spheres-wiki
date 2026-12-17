@@ -4,6 +4,7 @@ name: "Dual Wielding Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Reduce dual-wielding penalties by 1 at 3rd, gain Two-Weapon Rend that sickens on max dice at 8th, and make off-hand hits auto-threaten after main-hand hits at 20th."
 ---
 
 **Perfect Ambidexterity (Ex):** From 3rd level on, the conscript reduces all penalties taken for two-weapon fighting or attacking with a main hand and off-hand weapon using the Dual Wielding sphere by 1 (so a conscript wielding at least one light weapon will only take a -1 penalty for dual wielding, and a conscript wielding two one-handed weapons would take a -3 penalty for dual wielding). This reduction applies after any other effects that reduce the conscript's dual wielding penalties, such as the Balanced Blows talent.

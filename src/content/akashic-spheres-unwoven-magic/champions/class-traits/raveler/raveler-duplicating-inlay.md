@@ -3,6 +3,7 @@ id: "raveler-duplicating-inlay"
 name: "Duplicating Inlay"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants 1 (+1/4 CL) mirror image on initiative; unwoven grants 20% (+5%/4 CL, max 50%) miss chance."
 ---
 
 **Associated School/Sphere:** Illusion/Illusion

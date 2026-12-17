@@ -4,6 +4,7 @@ name: Revelry
 featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
+summary: "Drink beverages as a swift action without provoking to gain 5 + level temp HP for 1 min, plus free-action movement/stand/draw at 5th or an attack at 9th."
 ---
 
 The renowned warrior may retrieve and consume potions, elixirs, and other consumables as a swift action that does not provoke an attack of opportunity. Whenever the renowned warrior consumes a beverage (potion, elixir, alcoholic drink, etc.), the renowned warrior gains a number of temporary hit points equal to 5 + their renowned warrior level. These temporary hit points last for 1 minute.

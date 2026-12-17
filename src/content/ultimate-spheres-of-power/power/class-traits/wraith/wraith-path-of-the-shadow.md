@@ -3,6 +3,7 @@ id: "wraith-path-of-the-shadow"
 name: "Path of the Shadow"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Penalize possession saves by -2 in your darkness, bypass wards via MSB check (Improved), and ignore mind-affecting immunity in darkness (Greater)."
 ---
 
 A shadow lurks in darkness, seizing those foolish enough to enter their penumbra.

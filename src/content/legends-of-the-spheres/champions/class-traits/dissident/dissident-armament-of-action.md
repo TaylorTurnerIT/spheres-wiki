@@ -4,6 +4,7 @@ name: "Armament of Action"
 featureId: "dissident-nuance"
 tags: []
 requires: "Unity and Independence strife, dissident 9, manifest equilibrium"
+summary: "Replaces manifest equilibrium bonuses with unity, independence, or balanced weapon/armor qualities and increases summoned armament bonus to +1 + 1/5 levels."
 ---
 
 In place of the normal bonus granted by the manifest equilibrium nuance, she can grant the imbued armament the following special abilities:

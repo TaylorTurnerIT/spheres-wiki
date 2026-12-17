@@ -6,6 +6,7 @@ repeat:
   min: 1
   max: 5
   valueMode: scaling
+summary: "Exchange 1 to 5 general drawbacks to gain an essence pool scaling from 1 plus 1 per 6 casting levels at 1 drawback to 1 per casting level at 5."
 ---
 Your magic gathers within your body, allowing you to utilize it to fuel your akashic abilities. Rather than the normal cost of exchanging 2 general drawbacks, you may exchange between 1 and 5 general drawbacks for this boon, gaining a pool of essence based on the number of general drawbacks exchanged (see Table: Essence Pool Boon). If you have the Advanced Magic Training feat, treat half your combined total racial Hit Dice not granting spherecasting and levels in non-spherecasting classes as levels in casting classes for the purposes of this boon (rounded down, minimum 1).
 

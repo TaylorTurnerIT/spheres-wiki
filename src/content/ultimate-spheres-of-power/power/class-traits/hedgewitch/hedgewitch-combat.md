@@ -3,6 +3,7 @@ id: "hedgewitch-combat"
 name: "Combat"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants armor/weapon proficiencies (or martial tradition), 1/2 level as fighter for feats, and a 3 + 1/2 level arcane pool to swift-enhance weapons."
 ---
 
 The combatant has studied martial disciplines and knows how to implement magic on a battlefield.

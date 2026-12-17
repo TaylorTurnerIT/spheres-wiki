@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-life"
 name: "Life Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain +1/2 level hp and death/stabilize saves, deal 1d4+ nonlethal on touch for temp hp 3 + mod/day, and gain 10+ ft blindsight at 8th level."
 ---
 
 **Life Essence (Su):** Add half your incanter level (minimum: 1) to your hit points, Fortitude saves to stabilize when dying, and to saving throws against Death effects. At 20th level, you become immune to death effects and gain Fast Healing 1.

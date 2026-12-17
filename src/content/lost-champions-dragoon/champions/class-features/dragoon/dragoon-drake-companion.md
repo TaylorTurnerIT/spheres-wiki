@@ -4,6 +4,7 @@ name: "Drake Companion"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Grants a loyal legendary drake companion with d12 HD, full BAB, scaling natural armor, size increases at 6th/13th/20th, and drake powers."
 ---
 
 At 1st level, a dragoon forms a close bond. A dragoon gains a legendary drake companion (see below).

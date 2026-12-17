@@ -3,6 +3,7 @@ id: "bokor-spells-per-day"
 name: "Spells per Day"
 level: 1
 tags: []
+summary: "Advances spells per day, spells known, and caster level of one prior spellcasting class at each bokor level without granting other class features."
 ---
 
 When a new bokor level is gained, the character gains new spells per day as if he had also gained a level in any one spellcasting class he belonged to before he added the prestige class. He does not, however, gain other benefits a character of that class would have gained, such as domain spells, bloodline spells, or new spells for his spell book.

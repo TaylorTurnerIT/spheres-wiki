@@ -3,6 +3,7 @@ id: "kingking-magical-fostering"
 name: "Magical Fostering"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Grants realm subjects 3 at-will cantrips and a 1/day 1st-level SLA (or Cantrips/Basic Magic Training), and increases settlement magic item availability."
 ---
 
 *Your realm fosters and develops the latent magical talent of its people, teaching them simple magics to make their lives easier and safer.*

@@ -3,6 +3,7 @@ id: "kingking-master-communicator-ex"
 name: "Master Communicator (Ex)"
 featureId: "kingking-realm-ability"
 tags: ["extraordinary"]
+summary: "Grants Communication sphere, 1 utility talent, and lets build rapport form a kingly rapport with any number of willing subjects; may be taken multiple times."
 ---
 
 *It is the kingking’s privilege alone to hold a audience with their subjects, and the kingking’s privilege alone.*

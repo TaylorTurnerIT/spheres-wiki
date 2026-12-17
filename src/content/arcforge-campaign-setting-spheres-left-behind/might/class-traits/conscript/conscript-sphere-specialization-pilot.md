@@ -4,6 +4,7 @@ name: Pilot Sphere Specialization
 className: conscript
 featureId: conscript-list-of-sphere-specializations
 tags: []
+summary: "Gain a companion vessel at 3rd, reallocate scaling vessel bonuses (standard or swift with focus) at 8th, and auto-20 piloting checks (+4 all bonuses) at 20th."
 ---
 
 **Companion Vessel (Ex):** At 3rd level, the conscript gains a mech or companion vehicle using his conscript level as his pilot level

@@ -4,6 +4,7 @@ name: Veilweaving
 className: sphereshaper
 level: 1
 tags: []
+summary: "Shapes sphereshaper veils (DC 10 + essence + Int) after 1 hour meditation, reallocating essence as a swift action each round."
 ---
 
 A sphereshaper's primary ability is shaping the magical essence known as akasha into powerful veils, which are drawn from the sphereshaper veil list. The sphereshaper knows and can shape any veil from this list. The DC for a saving throw against a veil's abilities is 10 + the number of points of essence invested in the veil + their Intelligence modifier. They can only shape a certain number of veils per day (see veilweaving table below). Veils are constructs of pure magic and, as such, are suppressed while in the area of an antimagic field or similar phenomena.

@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-raven"
 name: "Cult of the Raven"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain fey prey, a swift-action bleed bite, Shatter Loyalties aura, 1-SP Corvid Curse, Heart Eater, and fey creature apotheosis."
 ---
 
 Vilderavn are fey creatures of immense power and malice. Their attempts to sow chaos in the lives of mortals must be resisted. However, their terrible nature is anathema to mortal meddlers, and hunting them and their minions comes at a price.

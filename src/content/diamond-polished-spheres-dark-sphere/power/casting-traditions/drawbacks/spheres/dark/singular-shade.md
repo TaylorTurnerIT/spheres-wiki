@@ -4,6 +4,7 @@ name: Singular Shade
 incompatible:
   - light-fearing
   - shadowed-brew
+summary: "Limits you to one active gloom (suppressing your own shadow while active) and grants a blot, darkness, meld, shadow, or Darkness Mastery talent."
 ---
 
 *You draw upon your own shadow to produce magics, manipulating and stretching your own shadow*.

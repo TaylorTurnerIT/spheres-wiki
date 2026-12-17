@@ -4,6 +4,7 @@ name: "Spur Faction Retainer (Ex)"
 featureId: "mastermind-mastermind-trick"
 tags: ["extraordinary"]
 requires: "Faction sphere ((retainer) package and a (retainer) talent with a combatant role)"
+summary: "Grants spur action for your faction retainer, scaling from a move or standard action at 5th level to a full-round action or two-ally 5-foot steps at higher levels."
 ---
 
 You gain the spur action ability if you did not have it already, but until you gain it normally you can only use it to spur your faction retainer.

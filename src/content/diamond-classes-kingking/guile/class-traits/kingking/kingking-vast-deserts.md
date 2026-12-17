@@ -4,6 +4,7 @@ name: "Vast Deserts"
 featureId: "kingking-realm-ability"
 tags: []
 requires: "The kingking’s realm contains desert hexes or hexes in a hot environment or terrain (such as rainforests, prairies, tropical islands, etc., subject go GM discretion; “hot” is not a kingdom hex type, this would be determined by the world’s geography and weather)."
+summary: "Grants realm subjects constant endure elements vs heat, stacking fire resistance (5 + level, 10 + level at 6th), halved aqueduct BP cost, and drought protection."
 ---
 
 *Your rule over the vast deserts has gifted your subjects with tolerance against the harsh sun. Lost techniques have been uncovered to maintain vibrant and thriving oases, and the creation of wells across the realm.*

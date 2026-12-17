@@ -4,6 +4,7 @@ name: "Generalist"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain a weapon/armor/shield proficiency, five bonus skill/general feats, and three bonus skill spheres or talents (selectable up to twice)."
 ---
 
 The professional practices a wide array of skills and trades. This method can be selected up to twice.

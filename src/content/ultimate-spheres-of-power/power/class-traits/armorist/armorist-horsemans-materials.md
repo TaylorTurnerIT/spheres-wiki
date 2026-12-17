@@ -3,6 +3,7 @@ id: "armorist-horsemans-materials"
 name: "Horseman's Materials"
 tags: []
 featureId: "armorist-arsenal-trick"
+summary: "Grant jousting and hosteling to armor, and summon, boost, or bind barding for your mount at your normal speed."
 ---
 
 The armorist's bound and summoned armor gains the jousting and hosteling special abilities. Creatures contained within hosteling equipment are harmlessly ejected when the equipment is dismissed.

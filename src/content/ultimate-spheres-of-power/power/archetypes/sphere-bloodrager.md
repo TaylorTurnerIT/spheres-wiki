@@ -3,6 +3,7 @@ id: "sphere-bloodrager"
 name: "Sphere Bloodrager"
 className: "bloodrager"
 tags: []
+summary: "Replaces bloodrager spellcasting at 4th level with Charisma-based Low-Caster spherecasting and a spell pool."
 ---
 
 The sphere bloodrager adapts the Pathfinder 1e bloodrager class to use Spheres of Power magic.

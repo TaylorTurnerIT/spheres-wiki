@@ -4,6 +4,7 @@ name: "Spectacle Forte"
 className: "envoy"
 featureId: "envoy-envoy-fortes"
 tags: []
+summary: "Grants Performance forte sphere with immediate flat-footing, nat 1/20 temp hp, package-based Entertaining Words, and passive impress aura."
 ---
 
 These envoys specialize in grand shows that connect them to their audiences.

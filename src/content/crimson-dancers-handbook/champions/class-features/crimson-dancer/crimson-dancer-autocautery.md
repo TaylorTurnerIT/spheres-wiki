@@ -3,6 +3,7 @@ id: "crimson-dancer-autocautery"
 name: "Autocautery (Ex)"
 level: [1, 4, 8, 12, 16, 20]
 tags: []
+summary: "Spends 1 vitae to negate bleed, gives +1 (+1 per 4 levels) vs Blood/Duelist effects, and grants poison/disease/bleed/Blood-sphere immunity at 14th."
 ---
 
 At 1st level, the crimson dancer's body is conditioned against the manipulation or shedding of blood; rarely bleeding, even when severely wounded. As long as the crimson dancer has at least 1 vitae, whenever she would suffer hit point damage due to a bleed of any type, she reduces the damage it would deal to 0 and instead loses one point of vitae.

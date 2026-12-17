@@ -3,6 +3,7 @@ id: "hedgewitch-temporal-traveler"
 name: "Temporal Traveler"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants Time sphere and a CAM insight pool (regains 1 on 2+ SP abilities) usable as grit/panache for deeds like +1d6 Knowledge/Disable Device and swift actions."
 ---
 
 **Class Skills:** Disguise, Knowledge (planes), Knowledge (history).

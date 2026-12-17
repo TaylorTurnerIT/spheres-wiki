@@ -3,6 +3,7 @@ id: "theorist-interdisciplinarity-model"
 name: "Interdisciplinarity Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign dice matching tradition drawback counts; duplicate multi-pick theurge feats (2x, 3x at 10th) and swap drawbacks via theory bonus."
 ---
 
 Different traditions of magic each offer partial understanding of the greater whole

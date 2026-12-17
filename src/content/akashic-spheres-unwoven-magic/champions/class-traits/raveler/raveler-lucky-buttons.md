@@ -3,6 +3,7 @@ id: "raveler-lucky-buttons"
 name: "Lucky Buttons"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants +1 (+1/8 CL) luck to an ally's d20 roll within close range as an immediate action; unwoven imposes -1 (-1/8 CL) on a foe's d20 roll."
 ---
 
 **Associated School/Sphere:** Divination/Fate

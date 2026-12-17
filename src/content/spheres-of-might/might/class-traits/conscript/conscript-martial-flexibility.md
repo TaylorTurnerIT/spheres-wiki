@@ -4,6 +4,7 @@ name: "Martial Flexibility (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Spend a move action (3 + 1/2 level/day) at 2nd level to gain a combat feat for 1 minute, scaling to two feats at 8th (swift for one) and three at 16th (free for one)."
 ---
 
 Starting at 2nd level, the conscript can take a move action to gain the benefit of a combat feat he doesn't possess. This effect lasts for 1 minute. The conscript must meet all the feat's prerequisites. He may use this ability a number of times per day equal to 3 + 1/2 his conscript level (minimum 4 times per day).

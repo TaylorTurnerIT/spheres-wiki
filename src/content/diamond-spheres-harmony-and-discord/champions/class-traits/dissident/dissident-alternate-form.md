@@ -4,6 +4,7 @@ name: "Alternate Form"
 featureId: "dissident-nuance"
 tags: []
 requires: "dissident 6"
+summary: "Grants Transformation and Improved Transformation as bonus feats, automatically transforming (staggered 1 round) when moderately/strongly attuned to one side."
 ---
 
 The dissident gains the Transformation and Improved Transformation feats as bonus feats, except she cannot willingly transform. When the dissident gains this nuance, she chooses one side of her struggle.

@@ -3,6 +3,7 @@ id: "incanter-alteration-sub-specialization-bioreaver"
 name: "Alteration Sub-Specialization: Bioreaver"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain Twisted Shapeshift at -1 SP (min 1, Blank only) (3rd), Fleshwarp Adept and ability damage (8th), and 2 SP immediate Fort-or-B/P/S vulnerability (20th)."
 ---
 
 The following abilities replace battleshaping, change shape, and shapeshifter's renewal.

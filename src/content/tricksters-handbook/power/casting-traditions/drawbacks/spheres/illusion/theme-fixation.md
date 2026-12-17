@@ -1,6 +1,7 @@
 ---
 id: theme-fixation
 name: "Theme Fixation"
+summary: "Restricts figments and glamers to one GM-approved theme and grants Artisan Figments, Artisan Glamers, or a (sensory) talent."
 ---
 
 Your may only create figments and glamers within a specific and narrow theme such as dragons, cubes, insects, cards, weapons, hands, etc.

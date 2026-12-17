@@ -5,6 +5,7 @@ className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
 requires: "Mysterious Protector trope"
+summary: "Count reserve as samurai resolve and spend 1 reserve to clear conditions (standard), roll Fort/Will twice (immediate), or stay conscious below 0 hp."
 ---
 
 You are treated as possessing the samurai resolve class feature for the purposes of other effects (treating your troubadour level as your samurai level for this purpose) and may spend reserve points as though they were a samurai's resolve for the purposes of other effects. In addition, you gain the following abilities which you may spend reserve points to activate:

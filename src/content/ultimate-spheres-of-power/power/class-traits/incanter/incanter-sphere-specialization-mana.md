@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-mana"
 name: "Mana Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain +2+ Spellcraft/Arcana and +1+ MSB/MSD (3rd), share bonus with allies 3 + mod/day (8th), and spend up to 10 SP to resist antimagic (20th)."
 ---
 
 **Mana Master:** The incanter's mastery over magic is unmatched by any other. At 3rd level, he gains a +2 bonus on all Spellcraft and Knowledge (arcana) checks, increasing by +1 at 7th level and every 4 levels thereafter. Additionally, he gains a +1 bonus to all magic skill checks, and his magic skill defense.

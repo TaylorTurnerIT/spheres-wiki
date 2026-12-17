@@ -3,6 +3,7 @@ id: "conduit-imagination-font"
 name: "Imagination Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Illusion esoterica, swift/immediate 30%+ miss chance and hide in plain sight, divination ward plus swift teleport, maze protoarcanum, and Dark/Warp/Mind/Illusion wonders."
 ---
 
 A font of imagination is grand and near limitless, but with it comes great volatility. Grand, intoxicating and demanding, these fonts eventually become difficult to sustain, and become destructive unless inhibited or released.

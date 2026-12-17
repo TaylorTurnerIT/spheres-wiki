@@ -3,6 +3,7 @@ id: "bravo-impulse"
 name: "Impulse"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Alchemy (poison) and Body Control, +2 potent mutagens (permanent at 20th), outwit temp HP, evasion/stalwart stunts, and poison/ability drain immunity."
 ---
 
 Your body and mind are set free.

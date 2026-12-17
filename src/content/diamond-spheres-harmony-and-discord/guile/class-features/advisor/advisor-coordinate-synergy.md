@@ -3,6 +3,7 @@ id: "advisor-coordinate-synergy"
 name: "Coordinate Synergy"
 level: 1
 tags: []
+summary: "Links two perceiving allies as a standard action (1 min) or 1 min (24 hr) to share flanking, saves, skills, or talents (4th), upgrading at 7th."
 ---
 
 At 1st level, the advisor can spend a standard action and choose two allies that can perceive him, granting them synergy for 1 minute. Alternatively, the advisor can spend 1 minute to have the synergy persist for 24 hours.

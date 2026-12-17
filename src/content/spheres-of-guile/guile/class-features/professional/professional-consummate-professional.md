@@ -3,6 +3,7 @@ id: "professional-consummate-professional"
 name: "Consummate Professional (Ex)"
 level: [1, 11]
 tags: []
+summary: "Unlocks skill leverage, operative ability modifier, and level bonus ranks for one Profession, plus skill leverage and that modifier for a paired skill."
 ---
 
 At 1st level a professional chooses one Profession skill. She unlocks skill leverage with that skill and may use her operative ability modifier instead of the usual one for this skill.

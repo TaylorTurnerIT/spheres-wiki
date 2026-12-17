@@ -4,6 +4,7 @@ name: "Gunpowder Insight"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Grants non-siege firearm proficiency, Gunsmithing, and a Firework splash gadget (100-foot range, 1d6/2 levels fire damage, Fortitude or blinded/dazzled)."
 ---
 
 The technician gains proficiency with all firearms (except siege weapons) and gains the Gunsmithing feat. If the technician already possesses these abilities via feats or martial talents, he may immediately retrain them.

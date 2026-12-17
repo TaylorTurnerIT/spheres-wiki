@@ -5,6 +5,7 @@ edition: ultimate
 className: spheres-archwizard
 level: 4
 tags: []
+summary: "Applies Echoing Spell without extra casting time or spell points once per 2 archwizard levels daily starting at 4th level."
 ---
 
 A 4th-level archwizard holds on to some of the arcane energy in a cast spell. Once per day for every two archwizard levels, the archwizard can treat a spell as if it were cast with the Echoing Spell metamagic, with no increase in casting time or spell point cost.

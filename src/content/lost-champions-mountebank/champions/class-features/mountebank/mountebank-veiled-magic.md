@@ -3,6 +3,7 @@ id: "mountebank-veiled-magic"
 name: "Veiled Magic (Ex)"
 level: 2
 tags: []
+summary: "Increases casting time 1 step 1/round to conceal casting vs Perception/Spellcraft (DC 15 + Stealth ranks + casting mod), avoiding AoOs on failure."
 ---
 
 At 2nd level, once per round a mountebank can decide to attempt to hide her spell’s manifestations from others, making it appear as though she is doing nothing at all. The attempt to hide the spell slows her casting slightly, such that spells that normally take a swift action now take a move action, spells that take a move action now take a standard action, and spells that take a standard action now take a full-round action, and spells that normally take longer than a standard action take twice as long (free action spells still take a free action).

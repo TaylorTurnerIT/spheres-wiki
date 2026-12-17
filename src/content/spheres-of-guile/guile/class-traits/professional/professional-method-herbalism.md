@@ -4,6 +4,7 @@ name: "Herbalism"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Herbalism as a bonus sphere with level+1 ranks, enhanced herb/remedy effects, swift herb use or 50% kit save, potent herbs, and reusable concoctions."
 ---
 
 The professional has a deep understanding of how plants interact with the physiology of living creatures, and uses this knowledge to great benefit. These professionals are usually physicians, herbalists, or alchemists.

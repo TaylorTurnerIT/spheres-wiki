@@ -9,6 +9,7 @@ level:
   - 9
 tags: []
 isTraitContainer: true
+summary: "Grants a warrior prowess at 1st level and every odd level thereafter, with save DC 10 + class level + highest mental modifier."
 ---
 
 As the renowned warrior gains experience, they learn a number of talents to bear themselves better into combat, lead, and accomplish great deeds. The renowned warrior gains a warrior prowess at 1st level and every odd level thereafter. A renowned warrior cannot select an individual warrior prowess more than once.

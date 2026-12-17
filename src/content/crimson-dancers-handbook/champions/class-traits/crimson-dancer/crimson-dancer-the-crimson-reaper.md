@@ -3,6 +3,7 @@ id: "crimson-dancer-the-crimson-reaper"
 name: "The Crimson Reaper"
 featureId: "crimson-dancer-crimson-path"
 tags: []
+summary: "Boost burst by +1d8 (+1d8/3 lvls from 6th) and mark foes via burst as an immediate action for DR 5/-, stolen stats, and vitae-fueled decapitations."
 ---
 
 **Initiation:** The crimson reaper increases the damage her burst ability deals by 1d8, plus an additional 1d8 at 6th level and every 3 levels thereafter.

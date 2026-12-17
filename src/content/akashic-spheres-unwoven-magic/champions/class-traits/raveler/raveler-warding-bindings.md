@@ -3,6 +3,7 @@ id: "raveler-warding-bindings"
 name: "Warding Bindings"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants +1 (+1/3 CL) force AC and Reflex; unwoven creates a 10-foot (+5 ft/6 CL) enemy difficult terrain aura granting allies evasion."
 ---
 
 **Associated School/Sphere:** Abjuration/Protection

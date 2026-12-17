@@ -4,6 +4,7 @@ name: "Arcsilver"
 className: "scholar"
 featureId: "scholar-material-imposition"
 tags: []
+summary: "Grants electricity resistance 5 (+5 per 5 levels past 5th) for practitioner mod rounds; flashbangs add 1d6/2 levels electricity (Fort half) plus adjacent Ref arc."
 ---
 
 The scholar learns how to use arcsilver to disperse and manipulate electricity to her advantage. The scholar may activate this imposition to apply arcsilver coils strategically upon her person, granting her electricity resistance 5 for a number of rounds equal to her practitioner modifier (minimum 1). This electricity resistance increases by 5 for every 5 class levels the scholar possesses beyond 5th.

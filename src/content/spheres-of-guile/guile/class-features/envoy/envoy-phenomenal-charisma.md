@@ -3,6 +3,7 @@ id: "envoy-phenomenal-charisma"
 name: "Phenomenal Charisma (Ex)"
 level: 20
 tags: []
+summary: "Blocks Cha skill penalties, damage, and drain at 20th level, adding Dire Request (influence + major motivation, no save) inflicting 2 negative levels/day disobeyed."
 ---
 
 At 20th level, the envoy cannot suffer penalties to his Charisma-based skill checks, nor can he suffer from Charisma damage or drain. Finally, the envoy gains the following influence use:

@@ -3,6 +3,7 @@ id: "eliciter-resolve"
 name: "Resolve"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + CAM/day standard-action touch building competence bonus on failed rolls (plus mental/condition immunity) and 1+/day immediate close-range reroll."
 ---
 
 **Minor: Touch of Determination (Su):** The eliciter can touch a willing creature as a standard action, filling it with courage and the will to do what needs to be done. The creature gains a competence bonus to attack rolls, skill rolls, and saving throws that starts at 0, but increases by 1 any time they fail an attack roll, skill roll, or saving throw, up to a maximum equal to his casting ability modifier. The effect disappears after 1 minute. He may do this a number of times per day equal to 3 + his casting ability modifier.

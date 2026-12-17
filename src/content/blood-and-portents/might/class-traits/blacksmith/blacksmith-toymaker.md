@@ -4,6 +4,7 @@ name: "Toymaker"
 className: "blacksmith"
 featureId: "blacksmith-smithing-insight"
 tags: ["extraordinary"]
+summary: "Gain a Tiny animated object familiar using blacksmith level and Object Familiar, changeable via 1-hour reforge."
 ---
 
 The blacksmith gains a familiar, as the wizard's arcane bond option, using his blacksmith levels as wizard levels for this purpose, as well as Object Familiar (Ultimate Spheres of Power pg. 481) as a bonus feat, even if he does not meet the prerequisites.

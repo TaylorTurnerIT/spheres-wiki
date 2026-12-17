@@ -4,6 +4,7 @@ name: "Performance"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Performance as a bonus sphere with level+1 ranks, Perform skill substitution, ally save aid, take 10 in combat (or 20 for 1 leverage), and immunities."
 ---
 
 The professional is an incredible performer easily able to build a reputation for her shows.

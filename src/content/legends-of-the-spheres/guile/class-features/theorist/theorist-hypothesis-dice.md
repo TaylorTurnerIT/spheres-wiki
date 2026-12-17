@@ -3,6 +3,7 @@ id: "theorist-hypothesis-dice"
 name: "Hypothesis Dice (Ex)"
 level: 1
 tags: []
+summary: "Spends 1 SP as a free action on initiative, leverage, or Study (or full-round) 1/round to roll 2d6 (+2d6 per odd level after 1st) and assign to models."
 ---
 
 The theorist’s knowledge of magic allows them to procure a variety of minor advantages after evaluating their environment.

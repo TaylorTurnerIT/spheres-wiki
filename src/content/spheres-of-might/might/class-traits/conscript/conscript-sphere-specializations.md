@@ -4,6 +4,7 @@ name: "Sphere Specializations (3 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: []
+summary: "Gain a combat sphere (or talent) with +1 effective BAB/HD for its effects and 3rd/8th/20th-level abilities, or buy extras with delayed progression via bonus talents."
 ---
 
 The conscript specializes in a combat sphere of his choice. When specializing in a sphere, the conscript gains that sphere as a bonus sphere at 1st level (or a combat talent belonging to that sphere if he already possesses that base sphere) and may treat his base attack bonus as being equal to his conscript level +1 when determining the benefits and effects of that sphere<sup>1</sup>; if a sphere would grant effects based on the user's Hit Dice instead of their base attack bonus, the conscript may treat his total Hit Dice as being equal to his conscript level +1 for the purposes of determining what benefits he receives. In addition, he gains a series of abilities associated with that sphere as detailed at the end of the class.

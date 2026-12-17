@@ -4,6 +4,7 @@ name: Planar Foraging
 featureId: courser-ventures
 tags: []
 requires: "courser 6"
+summary: "Treat planes as terrains for resourceful foraging, granting plane-specific meal buffs (gravity, ethereal, fey, aligned, elemental, or shadow) scaling at 10th/20th."
 ---
 
 The courser is adept at gathering various ingredients from locales outside the normal planar boundaries, granting different effects depending on the plane the courser forages from. For the purposes of their resourceful foraging class feature, a plane is treated as a terrain, and can be chosen from normally:

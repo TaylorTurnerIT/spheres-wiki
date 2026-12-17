@@ -1,6 +1,7 @@
 ---
 id: object-bound
 name: "Object Bound"
+summary: "Ties each companion to a dropped/thrown magic item that glows on it, transfers damage to it, and dismisses it if broken, destroyed, or suppressed."
 ---
 
 Choose an object for each companion you possess (for example: a small oil lamp, a ring, or a sword). Such objects count as magic items of the Conjuration sphere using your caster level for the item's caster level, though you may still enchant them with other effects normally. If enchanted separately, the other effects on the item may be suppressed using dispel effects separately from the magic property granted by this drawback, using the caster level of those enchantments for determining the MSD of those effects.

@@ -4,6 +4,7 @@ name: Unbroken
 featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
+summary: "Gain stacking DR 1/- (+1 at 5th/9th, +1 in armor, +2 in heavy) and Endurance feats at 1st/5th/9th, ignoring ability/racial prerequisites."
 ---
 
 The renowned warrior gains DR 1 / –, increasing by +1 at 5th level and again at 9th level. If the renowned warrior is wearing armor, this damage reduction increases by +1, and if wearing heavy armor, this damage reduction increases by a further +1. This damage reduction stacks with other sources of damage reduction (such as the barbarian's damage reduction class feature, the damage reduction granted by the adamantine special material, or typed damage reduction such as a lycanthrope's DR / silver).

@@ -3,6 +3,7 @@ id: "hedgewitch-spiritualism"
 name: "Spiritualism"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Rolls twice on Knowledge checks (usable untrained) and channels spirits 3 + 1/2 level/day (standard action, 1 min/level) to gain temporary magic talents."
 ---
 
 The spiritualist's allies are not from the mortal world, and whisper secrets in her ear.

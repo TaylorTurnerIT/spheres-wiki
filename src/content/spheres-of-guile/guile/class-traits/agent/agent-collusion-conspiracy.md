@@ -3,6 +3,7 @@ id: "agent-collusion-conspiracy"
 name: "Collusion Conspiracy"
 featureId: "agent-conspiracy"
 tags: []
+summary: "Gain Communication, make free Diplomacy checks to gather info on local creatures, and trigger coordinated combat after allies' language-dependent effects."
 ---
 
 The agent interferes with diplomatic ventures and arranges clandestine alliances. A collusion conspiracy might be tied to a political movement, a noble house, or even a business.

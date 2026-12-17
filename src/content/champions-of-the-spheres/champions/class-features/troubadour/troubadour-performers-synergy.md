@@ -3,6 +3,7 @@ id: "troubadour-performers-synergy"
 name: "Performer's Synergy (Ex)"
 level: [1, 10, 20]
 tags: []
+summary: "Grants +1 morale bonus on saves in base persona (+1 at 5th and every 4 levels), plus 1 trope benefit as a move action at 10th (2 at 20th)."
 ---
 
 A troubadour has played so many parts in his life that he can pull expertise from them at a moment's notice to give himself insight and resilience of mind and heart. Whenever the troubadour is in his base persona, he gains a +1 morale bonus to all saving throws. This bonus increases by 1 at 5th level and every 4 levels thereafter.

@@ -3,6 +3,7 @@ id: "scholar-expert-medical-training"
 name: "Expert Medical Training (Ex)"
 level: 9
 tags: []
+summary: "Cures confusion/curse/disease or revives recent dead (11+ ranks; standard, 10 kit uses, DC 25 Heal); makes HP healing swift 3+3/exceed and medical training AoO-free."
 ---
 
 At 9th level, the scholar's research has taught her rare and little known techniques for treating even the most virulent and uncommon ailments; the scholar may expend 10 uses of a healer's kit as a standard action that provokes attacks of opportunity and make a DC 25 Heal check to cure any one of the following conditions affecting a creature: confusion, cursed, or disease (including magical diseases).

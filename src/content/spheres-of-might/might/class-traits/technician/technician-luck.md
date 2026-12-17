@@ -4,6 +4,7 @@ name: "Luck"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Grants 1 + Cha mod (min 1) luck points/day to spend on standard-action ranged Uncanny Disarm (-5 Disable Device) or move-action Quick Fix for 1 minute."
 ---
 
 The technician's plans and creations are often halfbaked and highly improvised, yet somehow always seem to work out.

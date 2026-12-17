@@ -4,6 +4,7 @@ name: "Scoundrel Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Deal 1/2 level + practitioner mod on dirty trick/steal at 3rd, stagger (Fort negates, stripping focus at 16th) at 8th, and force disadvantage on a save at 20th."
 ---
 
 **Easy Mark (Ex):** At 3rd level, a conscript deals damage equal to 1/2 his level + his practitioner modifier whenever he successfully resolves a dirty trick or steal combat maneuver.

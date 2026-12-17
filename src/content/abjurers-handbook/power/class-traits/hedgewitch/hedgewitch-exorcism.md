@@ -4,6 +4,7 @@ name: "Exorcism"
 edition: "original"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants creature-ID Knowledge bonuses and standard-action supernatural sanctions (30-50 ft., Will negates) that hinder movement and impair specific creature types."
 ---
 
 The exorcist is schooled in the many creatures of the world, and in how to fight them.

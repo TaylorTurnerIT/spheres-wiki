@@ -4,6 +4,7 @@ name: "Resilience and Virtue"
 featureId: "dissident-nuance"
 tags: []
 requires: "Unity and Independence strife, dissident 9"
+summary: "Spends an immediate action for Fort/Will rerolls (+stalwart if strong) during an independent duel, and allows 2 or 3 allies blessed with unity."
 ---
 
 While the dissident is attuned towards independence and has an active duel, she can spend an immediate action whenever she must attempt a Fortitude or Will saving throw. If she does, she can roll the saving throw twice, taking the highest result.

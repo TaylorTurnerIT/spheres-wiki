@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-divination"
 name: "Divination Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Act in surprise rounds with +1/2 level initiative (3rd), emit a +/-2 fortune aura as a free action (8th), and take 20 on initiative/Knowledge (20th)."
 ---
 
 **Forewarned (Su):** At 3rd level, the incanter can always act in the surprise round even if he fails to attempt a Perception roll to notice a foe, but he is still considered flat-footed until he takes an action. In addition, he receives a bonus on initiative checks equal to 1/2 his incanter level (minimum +1).

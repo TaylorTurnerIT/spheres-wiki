@@ -3,6 +3,7 @@ id: "incanter-fey-servant-2-specialization-points"
 name: "Fey Servant (2 Specialization Points)"
 tags: []
 featureId: "incanter-incanter-specializations"
+summary: "Gain a fey animal familiar with DR/cold iron at 4th, fey Improved Familiar at 8th, and free shared fey-blessings within 30 ft at 10th level."
 ---
 
 You gain a familiar, as the wizard's arcane bond option, using your incanter level in place of your wizard level to determine its bonuses. This stacks with levels gained from other sources. This familiar must be an animal. Its type becomes fey (granting low-light vision if not already possessed) and its fey nature is obvious from its unusual coloring and features.

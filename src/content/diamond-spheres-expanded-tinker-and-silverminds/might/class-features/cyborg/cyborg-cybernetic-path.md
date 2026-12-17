@@ -4,6 +4,7 @@ name: "Cybernetic Path"
 level: [1, 3]
 tags: []
 isTraitContainer: true
+summary: "Selects a cybernetic path at 1st level determining extra class skills, good saves, and stacking class features."
 ---
 
 At 1st level, the cyborg chooses one of the following paths and gains its features. The cyborg’s cybernetic path determines their additional class skills, good saving throws, and one or more class features that the cyborg gains. A class feature granted this way stacks with other sources of that class feature.

@@ -3,6 +3,7 @@ id: "hedgewitch-poppet"
 name: "Poppet"
 tags: []
 featureId: "hedgewitch-secret"
+summary: "Crafts a 1-minute sympathetic poppet from a creature's specimen (max CAM) to target them on the same plane regardless of distance before it crumbles."
 ---
 
 You can create a poppet that possesses a sympathetic link to a creature, allowing you to affect them with your magic regardless of distance. To create a poppet, you must personally collect a specimen directly from the creature body, such as a hair, a nail cutting, or drop of blood. Within 24 hours of collection, you must create a small poppet that incorporates the entire specimen, a process that takes 1 full minute and requires common materials of negligible cost (such as a handful of straw, mud, or wood). The poppet lasts indefinitely once created.

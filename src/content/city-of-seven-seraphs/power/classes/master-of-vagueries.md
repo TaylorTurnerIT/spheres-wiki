@@ -21,6 +21,7 @@ fortSaveProgression: poor
 refSaveProgression: poor
 willSaveProgression: good
 classTable: "{\"extraHeaders\":[\"Spells per Day\"],\"specialSource\":{\"1\":\"augmented reality I\",\"2\":\"diminish I\",\"3\":\"augmented reality II\",\"4\":\"diminish II\",\"5\":\"augmented reality III\",\"6\":\"ignore reality I\",\"7\":\"augmented reality IV\",\"8\":\"diminish III\",\"9\":\"augmented reality V\",\"10\":\"ignore reality II\"},\"extraRowData\":{\"1\":[\"-\"],\"2\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"],\"3\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"],\"4\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"],\"5\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"],\"6\":[\"-\"],\"7\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"],\"8\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"],\"9\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"],\"10\":[\"+1 level of existing arcane class/+1 level of existing umbral class\"]}}"
+description: "Shadow-fey prestige caster who blends arcane or Dark sphere magic with umbral power to weave real illusions."
 ---
 
 **Note:** This content is from Lost Spheres Publishing and is not official Spheres content. It is intended to be used within the framework of the City of 7 Seraphs.

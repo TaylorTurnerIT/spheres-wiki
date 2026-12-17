@@ -4,6 +4,7 @@ name: "Ambush"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain a +1 to +5 attack bonus vs flat-footed/flanked foes, vigilante talents, startling appearance, full-speed stealth/charge, and DR/hardness bypass."
 ---
 
 The professional is a respected expert at the use of force, perhaps as a bounty hunter or guard.

@@ -4,6 +4,7 @@ name: "Architectural Insight"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: ["extraordinary"]
+summary: "Expends a gadget and 10 minutes with cloth, wood, or stone to build huts, platforms, or walls lasting 24 hours (5 hp/level, extra gadget for stairs)."
 ---
 
 With 10 minutes of work, the technician can expend a gadget to create quick, artificial structures that last for 24 hours.

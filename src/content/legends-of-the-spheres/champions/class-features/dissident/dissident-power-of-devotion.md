@@ -3,6 +3,7 @@ id: "dissident-power-of-devotion"
 name: "Power of Devotion (Su)"
 level: 5
 tags: []
+summary: "Adds strife bonus to CL or BAB (up to character level) for divided skill set magic or combat spheres while attuned to that side."
 ---
 
 At 5th level, as long as she is attuned to a side of her struggle that grants her a magic sphere or talent through her divided skill set ability, the dissident adds her strife bonus as a bonus to her caster level to the associated spheres.

@@ -3,6 +3,7 @@ id: renowned-warrior-path-of-the-imperious-leader
 name: Path of the Imperious Leader
 featureId: renowned-warrior-warriors-path
 tags: []
+summary: "Gain +1/2 lvl Diplomacy and grant an ally (two at 10th) lvl+mental temp HP, +2 circumstance buff at 4th, and double-roll mark at 8th as a free action."
 ---
 
 *"The road to success is paved by those who walked beside us, brothers in arms, comrades, and those loyal to our cause. Do not let your lofty heights and luxuries let you forget the dirt where this road began. Continue to lead those that would follow you with dignity and honor."*

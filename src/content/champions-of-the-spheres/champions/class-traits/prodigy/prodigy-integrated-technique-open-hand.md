@@ -4,6 +4,7 @@ name: "Open Hand Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Link by pausing to focus as a move action, or finish as a standard action (or full-round with half move) to make 1 trip maneuver per link."
 ---
 
 **Focus (link):** As a move action, the prodigy pauses to focus himself. If she possesses the Focusing Breath talent, she completes this link by using that talent.

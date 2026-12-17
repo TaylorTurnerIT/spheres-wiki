@@ -3,6 +3,7 @@ id: "sphere-inquisitor"
 name: "Sphere Inquisitor"
 className: "inquisitor"
 tags: []
+summary: "Replaces inquisitor spellcasting with Wisdom-based Mid-Caster spherecasting, magic talents, and a spell pool."
 ---
 
 The Sphere Inquisitor is a Spheres of Power archetype for the Inquisitor class.

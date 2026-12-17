@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Gladiator vigil granting guarded allies fear morale bonuses, AoO boasts, 1-SP attack/AC/boast sharing, and patrol fear immunity."
 ---
 
 A warden of confidence is incredibly secure and confident, or at least, shows enough confidence to be inspirational to his allies. These wardens are more focused on themselves than most wardens, but always act as a source of inspiration and assurance for their allies, even if they do get in the way sometimes.

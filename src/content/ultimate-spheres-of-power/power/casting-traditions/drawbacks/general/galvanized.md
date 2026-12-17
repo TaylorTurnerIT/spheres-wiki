@@ -4,6 +4,7 @@ name: Galvanized
 incompatible:
   - center-of-power
   - focus-casting
+summary: "Requires wielding a proficient, unbroken martial or exotic weapon with metal components to cast or maintain magic; disarming or sundering counters it."
 ---
 Your magic was forged by war, and is integrated with your fighting abilities. To use or concentrate on your abilities, you must be wielding a martial or exotic weapon with at least some metal components (even some metal decorations on a wooden weapon are sufficient). You must be able to attack with the weapon (it cannot be tied down or otherwise unusable), and you must have proficiency with it. The weapon itself does not need to have any special abilities, but cannot have the broken condition.
 

@@ -4,6 +4,7 @@ name: "Psychic Medium"
 className: "medium"
 spheres: ["divination"]
 tags: []
+summary: "Trades archmage and hierophant spirits for Low-Caster Divination magic and a spherecaster spirit."
 ---
 
 The Psychic Medium is a Medium who trades access to two of their spirits for a Spherecaster spirit and proficiency at divining for information.

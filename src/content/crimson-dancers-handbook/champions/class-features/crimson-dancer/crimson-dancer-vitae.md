@@ -3,6 +3,7 @@ id: "crimson-dancer-vitae"
 name: "Vitae (Ex)"
 level: 1
 tags: []
+summary: "Gains a decaying pool of class level + Cha mod vitae (min 1) from combat bloodletting to fuel healing, focus, skill, and caster boosts."
 ---
 
 At 1st level, the crimson dancer can hold a small pool of collected life force that she can use to power her abilities, known as vitae. A crimson dancer's maximum vitae is equal to her class level + her Charisma modifier (minimum 1). She begins the day with no vitae, but this amount changes throughout the day. If the crimson dancer spends over 1 minute without gaining a point of vitae, she begins to lose points at a rate of one per round. Vitae cannot be gained through any source from a creature that has less than half the crimson dancer's class level in Hit Dice, and cannot be gained if the crimson dancer is not in combat.

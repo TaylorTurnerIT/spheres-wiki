@@ -1,6 +1,7 @@
 ---
 id: expensive-locus
 name: Expensive Locus
+summary: "Resting to regain SP requires a dedicated, non-equipment locus worth 50 gp (100 gp at MSB 10+) times MSB squared, or casting needs a DC 20 + 1/2 CL check."
 ---
 Resting to regain your magic requires an increasingly expensive locus, requiring you to dedicate more and more of your wealth to sustaining your magical power. This locus, and the way you gain power from it can take multiple different forms depending on what is appropriate for the character concept; from setting up expensive runes and talismans to calibrate your astral self, requiring an expensive laboratory to process your material components, or simply sleeping on a dedicated pile of gold to get in touch with your draconic side.
 

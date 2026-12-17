@@ -4,6 +4,7 @@ name: "Incanter Specializations"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Trades bonus feats for 1-3 point specializations (max 5) at 1st level; multiple specializations unlock one at 1st and another each odd level."
 ---
 
 At 1st level, the incanter may choose a series of specializations, gaining additional abilities at the cost of some versatility. Every specialization costs a number of the incanter's bonus feats, as indicated by the chart below. Each specialization costs either 1, 2, or 3 specialization points. The incanter cannot have more than 5 points worth of specializations.

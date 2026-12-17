@@ -8,6 +8,7 @@ level:
   - 10
 tags: []
 isTraitContainer: true
+summary: "Selects a permanent warrior's path at 1st level granting abilities at 1st, 4th, 8th, and 10th level (DC 10 + level + highest mental modifier)."
 ---
 
 The renowned warrior walks in the footsteps of those legendary heroes which walked before them. A renowned hero often mirrors an archetypal hero, lord, or leader from the distant past. A renowned warrior who walks one of these paths is one who emulates those archetypal characteristics, but because no path is walked the same, each renowned warrior blazes their own trail from that archetypal foundation they bear resemblance towards.

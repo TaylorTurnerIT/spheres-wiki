@@ -3,6 +3,7 @@ id: "incanter-death-sub-specialization-guide-of-the-dead"
 name: "Death Sub-Specialization: Guide of the Dead"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Raise a permanent intelligent housed soul skeleton/zombie outside HD limits (3rd), expedite to 1 hr or 1 min for 1 SP (8th), and Greater Undead (20th)."
 ---
 
 The following abilities replace power over undead, bolster, and spirit touch.

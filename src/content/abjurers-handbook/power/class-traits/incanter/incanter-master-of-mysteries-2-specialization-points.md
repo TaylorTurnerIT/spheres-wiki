@@ -4,6 +4,7 @@ name: "Master of Mysteries (2 Specialization Points)"
 edition: "original"
 tags: []
 featureId: "incanter-incanter-specializations"
+summary: "Maintain via standard action each round (level + mod/day) to force enemy MSC vs. MSD within 60 ft or weaken, counter (6th), redirect (11th), or store (16th)."
 ---
 
 The incanter has training in the deep mysteries in magic, and his influence can be felt by all spell casters. As a standard action, he may tune himself to the environment, so that all magic flows through him. He must spend a standard action every round to maintain the attunement, and he can only be attuned for a maximum number of rounds per day equal to his class level + his casting ability modifier. These rounds do not need to be consecutive.

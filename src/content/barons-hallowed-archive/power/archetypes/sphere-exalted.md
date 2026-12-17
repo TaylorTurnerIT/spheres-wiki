@@ -3,6 +3,7 @@ id: "sphere-exalted"
 name: "Sphere Exalted"
 className: "exalted"
 tags: []
+summary: "Replaces Pathfinder exalted prestige prerequisites and casting to advance Spheres of Power."
 ---
 
 The sphere exalted adapts the Pathfinder 1e exalted prestige class to advance Spheres of Power casting progression.

@@ -3,6 +3,7 @@ id: "armorist-summon-equipment-su"
 name: "Summon Equipment (Su)"
 level: 1
 tags: []
+summary: "Spends 1 SP as a move action to conjure a masterwork weapon/shield (armor at 5th, standard on allies) for 1 min/level with +1/3 levels enhancement."
 ---
 
 An armorist may spend a spell point as a move action to conjure a weapon or shield into her hands, which stays for 1 minute per level before disappearing.

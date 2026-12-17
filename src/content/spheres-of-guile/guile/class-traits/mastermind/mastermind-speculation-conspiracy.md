@@ -3,6 +3,7 @@ id: "mastermind-speculation-conspiracy"
 name: "Speculation Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Uses Study theorize as a free action on Knowledge-exposed foes, boosts two Knowledge/Lore skills, shares theories, and imposes -4 AC and Reflex vs traps."
 ---
 
 The mastermind knows that knowledge is power, and wields it with deadly precision. A speculation mastermind might be a well-connected academic, an information broker, or a reckless independent researcher.

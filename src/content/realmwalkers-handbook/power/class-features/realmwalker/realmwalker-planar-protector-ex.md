@@ -6,6 +6,7 @@ level:
   - 3
   - 5
 tags: []
+summary: "Grants +1 (+2 at 5th) on attacks, damage, saves, dodge AC, CL, MSB, and MSD against creatures not native to your favored plane at 3rd level."
 ---
 
 The realmwalker's training has honed their combat knowledge against incursions and invaders. At 3rd level, when fighting creatures not native to the realmwalker's favored plane, the realmwalker gains a +1 bonus on attack and damage rolls against such creatures. This bonus also applies to saving throws made against the abilities and effects from such creatures, and the realmwalker gains a +1 dodge bonus to AC against their attacks. If the realmwalker possesses magic, this bonus also applies to the realmwalker's caster level, magic skill bonus, and magic skill defense with magic effects against invaders. The bonuses granted by this ability increase to +2 at 5th level.

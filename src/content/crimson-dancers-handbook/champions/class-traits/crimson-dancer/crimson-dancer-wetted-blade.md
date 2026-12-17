@@ -4,6 +4,7 @@ name: "Wetted Blade"
 featureId: "crimson-dancer-hemolytic-arts"
 tags: []
 requires: "crimson dancer 9"
+summary: "Spend 3 vitae as a swift action (1/rd maintain) and take level damage to coat a weapon, attacking all foes in a 15-ft line (scaling to 60-ft line/30-ft cone)."
 ---
 
 As a swift action, the crimson dancer may spend 3 points of vitae in order to rend her body with a single manufactured melee weapon she has in hand, coating it in vitae and dealing untyped damage to herself equal to her level. While her weapon is coated in vitae, all melee attack actions with the coated weapon affect all enemies in a 15-foot line originating from her (make a single attack roll and compare it to the armor class of all enemies in the line).

@@ -4,6 +4,7 @@ name: "Steward"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain advisor base of operations, envoy influence, skill leverage aid, +2/+4 rest training buffs, and charm/compulsion immunity."
 ---
 
 The professional is dedicated to the assistance of others, and may be a maid, parent, valet, or a housekeeper.

@@ -4,6 +4,7 @@ name: Reputation
 level: 6
 tags:
   - extraordinary
+summary: "Grants vigilante renown social talent at 6th level (or swap if owned), treating any settlement where you did a heroic task as an uncapped area of renown."
 ---
 
 The renowned warrior has accomplished great deeds and word has begun to spread, whether by leading armies, slaying mythical beasts, or through their great acts of philanthropy.

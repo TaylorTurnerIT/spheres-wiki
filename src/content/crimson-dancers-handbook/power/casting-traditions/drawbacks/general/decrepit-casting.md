@@ -1,6 +1,7 @@
 ---
 id: decrepit-casting
 name: Decrepit Casting
+summary: "Once per round when spending SP, you must pass a Fortitude save (DC 10 + 1/2 CL) or suffer aging penalties (or -1 physical stats if venerable) until rest."
 ---
 Your magic uses your own body as fuel, rapidly withering your form the more you utilize it. The first time each round you spend one or more spell points, you must succeed at a Fortitude save against a DC of 10 + 1/2 your caster level or have your body temporarily age. When you age, you suffer the penalties (but not the benefits) as if you had aged one age category.
 

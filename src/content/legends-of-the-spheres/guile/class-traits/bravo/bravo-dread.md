@@ -3,6 +3,7 @@ id: "bravo-dread"
 name: "Dread"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Gladiator and Subterfuge, fear-reducing outwit, swift demoralize disguise, panicked/cowering stunts, fear-immunity bypass, and 20-HP skirt death."
 ---
 
 A mask is the best thing to separate action and consequence.

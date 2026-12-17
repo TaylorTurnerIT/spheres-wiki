@@ -3,6 +3,7 @@ id: "kingking-cosmopolitan-expertise"
 name: "Cosmopolitan Expertise (Ex)"
 level: 1
 tags: []
+summary: "Grants operative skill/utility talents using nobility modifier, or blended training with combat/magic talents and mid-casting if already a practitioner/caster."
 ---
 
 The kingking may combine skill spheres and talents to wield their lordly prowess in the field and in their own royal court. The kingking gains skill talents and utility talents at the levels indicated in **Table: Kingking**. A kingking is an operative and uses their nobility ability modifier as their operative ability modifier.

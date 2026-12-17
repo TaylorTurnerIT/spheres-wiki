@@ -3,6 +3,7 @@ id: "kingking-confluence"
 name: "Confluence"
 featureId: "kingking-noble-assent"
 tags: []
+summary: "Grants swift-action elemental forms (scaling physical bonuses, +3d6+1d6/2 levels strike, resistance, movement) and at-will gate plus death recovery at 10th."
 ---
 
 *The coronation of stars chose you, the highest court of spirits, the great halls of heaven, the lords of hell, the imperial golden regent upon their throne. Whomever, they shone their light and blessings upon you, incontrovertible proof of your right and a welcome invitation to their inner circle should you prove worthy of it.*

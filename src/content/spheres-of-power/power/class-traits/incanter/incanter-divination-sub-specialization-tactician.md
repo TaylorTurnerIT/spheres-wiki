@@ -3,6 +3,7 @@ id: "incanter-divination-sub-specialization-tactician"
 name: "Divination Sub-Specialization: Tactician"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Force a reroll on a missed attack or failed save within 60 ft as a non-action and share divine talent info with allies 3 + casting mod/day."
 ---
 
 Incanters that specialize in the Divination sphere can instead choose to focus their studies still further. Incanters who choose a sub-specialization retain the bonus sphere and the caster level increase when using that sphere as normal, but the sub-specialization changes one or more of the powers granted by their sphere specialization. An incanter must take all of the replacement powers associated with his sub-specialization. Once a sub-specialization is chosen, it cannot be changed.

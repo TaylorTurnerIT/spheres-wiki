@@ -4,6 +4,7 @@ name: "Any Skill Sphere Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open your sequence by revealing a plan, changing an approach as at least a move action, or outwitting a target once per round."
 ---
 
 **All Coming Together (opener):** Reveal a plan

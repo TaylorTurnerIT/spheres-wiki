@@ -4,6 +4,7 @@ name: "Fallen Fey Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Gain 1 fey blessing as an imbue, or spend a standard action to finish by blinding (Reflex negates) or frightening (Will negates) 1 creature per link."
 ---
 
 **Fey Manner (imbue):** The prodigy gains the benefit of one (fey blessing) talent she possesses.

@@ -3,6 +3,7 @@ id: "raveler-summoners-seams"
 name: "Summoner’s Seams"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants a regenerating magic familiar (CL as arcane CL); unwoven creates a 5-foot aura granting +2 (+1/4 CL) concentration and +1 (+1/8 CL) MSD."
 ---
 
 **Associated School/Sphere:** Conjuration/Conjuration

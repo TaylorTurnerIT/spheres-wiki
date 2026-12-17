@@ -3,6 +3,7 @@ id: "determined-stalker"
 name: Determined Stalker
 level: 3
 tags: []
+summary: "Expends an attack of opportunity provoked by movement to move up to full speed after the foe (or make the AoO and move half speed at 8th level)."
 ---
 
 At 3rd level, whenever the courser would make an attack of opportunity provoked by an enemy's movement, they can instead expend the attack of opportunity and move up to their speed (after the provoking creature completes their movement).

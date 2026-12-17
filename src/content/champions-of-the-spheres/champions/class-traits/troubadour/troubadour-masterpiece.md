@@ -4,6 +4,7 @@ name: "Masterpiece"
 className: "troubadour"
 featureId: "troubadour-actor-training"
 tags: []
+summary: "Gain a qualifying bardic masterpiece usable 1/2 level + Cha mod rounds/day; repeatable for +1 masterpiece and +2 rounds."
 ---
 
 The troubadour gains the use of a bardic masterpiece for which he meets the prerequisites. The troubadour is considered to possess a number of rounds of bardic performance equal to 1/2 his troubadour level + his Charisma modifier when determining how many times per day this masterpiece may be performed.

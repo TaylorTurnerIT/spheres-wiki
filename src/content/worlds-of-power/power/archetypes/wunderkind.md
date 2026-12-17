@@ -3,6 +3,7 @@ id: "wunderkind"
 name: "Wunderkind"
 className: fey-adept
 tags: []
+summary: "Overhauls the fey adept into an alternate class fueled by fey aura, emotion powers, and mingling realities."
 ---
 
 **Wiki Note:** This archetype is from Worlds of Power, and is not part of the normal options available to Spherecasters. Some of its formatting has been updated for consistency. In addition, it is different enough from the base version that it is effectively an Alternate Class, rather than an Archetype, so GMs are encouraged to thoroughly read it and ensure they know how it works prior to permitting it in their games.

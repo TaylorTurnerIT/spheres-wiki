@@ -4,6 +4,7 @@ name: "Second Heart (Ex)"
 featureId: "crimson-dancer-hemolytic-arts"
 tags: ["extraordinary"]
 requires: "crimson dancer 15, vitality"
+summary: "Remove vitality's 1-hour vitae lock, rupture storage on lethal/death effects to revive after 1 min, or consume storage as a move action for 1/2 lvl vitae."
 ---
 
 The crimson dancer's vitae storage grows so large and powerful that it acts as a secondary heart. Whenever she is healed by the vitality art, she does not need to wait an hour before being able to gain vitae again, and may gain vitae normally. If she would die to a death effect, or would still die to hit point damage after being healed by her vitality art, her vitae storage instead ruptures.

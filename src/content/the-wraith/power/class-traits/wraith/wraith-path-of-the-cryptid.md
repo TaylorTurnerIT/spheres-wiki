@@ -3,6 +3,7 @@ id: "wraith-path-of-the-cryptid"
 name: "Path of the Cryptid"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Make indifferent+ animals willing (-2 save for animals/magical beasts), speed host shapeshift and possess animal swarms (Improved), and bypass wards (Greater)."
 ---
 
 Able to unlock the primal wrath of wild beasts, cryptids can be fearsome warriors.

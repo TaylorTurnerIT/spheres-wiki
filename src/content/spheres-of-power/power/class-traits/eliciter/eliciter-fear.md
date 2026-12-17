@@ -3,6 +3,7 @@ id: "eliciter-fear"
 name: "Fear"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + Cha/day standard-action frightening/shaken touch (Will partial, panicked at master) and 1+/day immediate-action +2d6 damage/temp HP vs feared foes."
 ---
 
 **Minor: Touch of Fear (Su):** You can make a melee touch attack as a standard action to make a target frightened for 1 round (Will negates). A successful save still leaves the target shaken for 1 round. This does not stack with other shaken effects. You can use this ability a number of times per day equal to 3 + your Charisma modifier.

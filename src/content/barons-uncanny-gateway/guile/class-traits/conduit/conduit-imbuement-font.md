@@ -3,6 +3,7 @@ id: "conduit-imbuement-font"
 name: "Imbuement Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Technomancy sprite esoterica, off-turn maneuver/MSB disadvantage, tech charge rerouting, 100-hp force field, and Veilweaving/Fallen Fey wonders."
 ---
 
 The font of imbuement is built upon the values and meanings imposed upon inanimate objects, and tapping into it allows the conduit to construct narratives and metaphysical throughlines that bring new applications to the mundane.

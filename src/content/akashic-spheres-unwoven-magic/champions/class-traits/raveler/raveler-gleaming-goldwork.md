@@ -3,6 +3,7 @@ id: "raveler-gleaming-goldwork"
 name: "Gleaming Goldwork"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven emits a 30-foot (+5 ft/2 CL) bright light aura countering darkness via MSC; unwoven spawns up to 4 movable light orbs that outline foes (Will negates)."
 ---
 
 **Associated School/Sphere:** Evocation/Light

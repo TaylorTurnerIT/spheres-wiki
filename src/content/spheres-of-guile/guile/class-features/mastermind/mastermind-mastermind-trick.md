@@ -4,6 +4,7 @@ name: "Mastermind Trick"
 level: 2
 tags: []
 isTraitContainer: true
+summary: "Grants a mastermind trick at 2nd level and every 3 levels thereafter, with plan tricks counting toward prepared plans."
 ---
 
 At 2nd level and every three levels thereafter, the mastermind gains a mastermind trick from the list at the end of this class description.

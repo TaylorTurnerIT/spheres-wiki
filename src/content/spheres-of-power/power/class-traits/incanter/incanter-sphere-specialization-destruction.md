@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-destruction"
 name: "Destruction Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Add 1/2 level damage to destructive blasts, propel 20+ ft as a swift action 3 + mod/day, and create an energy wall at 8th level."
 ---
 
 **Intense Magic (Su):** Whenever you create a destructive blast that deals hit point damage, add 1/2 your incanter level to the damage dealt (minimum: +1). This bonus damage is not increased by Empower Spell or similar effects. This damage is of the same type as the destructive blast. At 20th level, whenever you create a destructive blast you can roll twice to penetrate a creature's spell resistance and take the better result.

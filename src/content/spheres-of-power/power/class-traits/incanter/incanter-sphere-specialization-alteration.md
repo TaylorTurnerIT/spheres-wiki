@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-alteration"
 name: "Alteration Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Heal 1 hp/2 levels on SP self-shapeshifts, grow swift-action natural weapons 3 + mod/day, and change shape with a bonus talent at 8th level."
 ---
 
 **Shapeshifter's Renewal (Su):** Whenever you apply a shapeshift to yourself and spend a spell point to maintain it without concentration, you heal 1 hit point per 2 incanter levels (minimum: 1) and may make a new saving throw against any poison or non-magical disease you are suffering from. At 11th level, you may choose to grant these bonuses to your allies when you place a shapeshift on them and spend a spell point to maintain it without concentration. At 20th level, you remove any poison and non-magical disease without the need for a roll and heal 1 hit point per incanter level when using this ability.

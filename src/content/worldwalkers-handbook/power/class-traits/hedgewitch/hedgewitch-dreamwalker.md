@@ -3,6 +3,7 @@ id: "hedgewitch-dreamwalker"
 name: "Dreamwalker"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants Dreamspace feat and lets you merge with 1 + 1/2 level sleepers' dreams for 1 SP (free at touch, Will negates), affecting awake targets at 5th level."
 ---
 
 **Class Skills:** Knowledge (planes), Knowledge (religion), Perception

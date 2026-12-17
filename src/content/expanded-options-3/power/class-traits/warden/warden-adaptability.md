@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Alteration vigil granting 10-ft 5-foot steps, Belated Shift, patrol adaptation, persistent traits, guard swaps, and 2-SP halving/save boosts."
 ---
 
 A warden of adaptability is incredibly versatile, changing and shifting their strategies in a moment's notice. These wardens are resourceful and skilled, tending to adapt their allies to dangerous situations and environments.

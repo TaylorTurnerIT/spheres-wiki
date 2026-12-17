@@ -4,6 +4,7 @@ name: "Interwoven Weave (Su)"
 featureId: "advisor-advisor-lessons"
 tags: ["supernatural"]
 requires: "advisor 8"
+summary: "Halves a magical buff's duration to share it with a synergized ally, redirects magical healing as an off-turn free action, and counts both as one target for buffs."
 ---
 
 As a synergy benefit, whenever one synergized ally gains the benefits of a duration-based magical effect that lasts longer than 1 round, they can choose to halve the effect’s duration to grant it to the other synergized ally with the same halved duration.

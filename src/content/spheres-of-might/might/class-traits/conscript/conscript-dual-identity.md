@@ -4,6 +4,7 @@ name: "Dual Identity (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Maintain two identities with separate alignments (within one step) and scrying protection, switching between them in 1 minute out of sight."
 ---
 
 From 1st level on, the conscript is trained in techniques to hide his true identity, allowing him to move about disparate social circles without carrying the stigma of his actions or acquaintances. In effect, the conscript has two identities: one is a polite member of society while the other is a skilled and cunning warrior. To keep up this charade, the conscript usually has two names: his true name, used in polite company, and his secret identity name, used to strike fear in the hearts of those who oppose him. Knowledge checks about one do not reveal information about the other, unless the conscript's true identity is revealed to the world at large.

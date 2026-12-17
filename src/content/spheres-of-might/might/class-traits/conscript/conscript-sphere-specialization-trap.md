@@ -4,6 +4,7 @@ name: "Trap Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Flat-foot targets failing trap saves at 3rd, extend dart range and double snare area at 8th, and make traps reset after 1 round (costing 5 rounds/minutes) at 20th."
 ---
 
 **Surprising Activation (Ex):** At 3rd level, whenever a creature fails a save against a conscript's trap, they are flat-footed until the beginning of their next turn.

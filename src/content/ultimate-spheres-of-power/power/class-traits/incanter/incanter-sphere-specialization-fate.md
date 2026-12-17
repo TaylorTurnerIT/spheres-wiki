@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-fate"
 name: "Fate Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Pre-roll a d20 each turn 3 + mod/day (3rd), force a reroll as a non-action 1+/day (8th), and roll twice on magic saving throws (20th)."
 ---
 
 **Prescience (Su):** At 3rd level, the incanter may, at the beginning of his turn, spend a free action to roll a single d20. At any point before his next turn, he may use the result of this roll as the result of any d20 roll he is required to make. If he does not use the d20 result before his next turn, it is lost. He can use this ability a number of times per day equal to 3 + his casting ability modifier.

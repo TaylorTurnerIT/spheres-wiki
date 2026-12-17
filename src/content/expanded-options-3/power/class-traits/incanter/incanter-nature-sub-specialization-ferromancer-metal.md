@@ -3,6 +3,7 @@ id: "incanter-nature-sub-specialization-ferromancer-metal"
 name: "Nature Sub-Specialization: Ferromancer (metal)"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain Metal Infusion and +1 SP unwilling Magnetize (Will negates) at 3rd, stalwart on metal effects at 8th, and crit/precision immunity with upgrades at 20th."
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

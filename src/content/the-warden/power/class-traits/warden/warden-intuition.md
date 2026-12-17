@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Divination vigil granting Reflex bonuses, surprise action, shared senses, patrol d20 replacement, 1-SP crit negation, and True Seeing."
 ---
 
 A warden of intuition is able to see danger before it becomes an issue, and uses this to protect their allies from potentially fatal attacks. These wardens attempt to prove as much information to their allies as they can, from dangerous traps to critical blows.

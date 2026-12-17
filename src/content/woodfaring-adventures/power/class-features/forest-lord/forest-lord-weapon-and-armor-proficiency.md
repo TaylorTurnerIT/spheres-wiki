@@ -3,6 +3,7 @@ id: "forest-lord-weapon-and-armor-proficiency"
 name: "Weapon and Armor Proficiency"
 level: 1
 tags: []
+summary: "Grants the Tribal Training martial talent for proficiency with listed tribal weapons and treating them as fragile for feats and talents."
 ---
 
 A forest lord gains the Tribal Training martial talent.

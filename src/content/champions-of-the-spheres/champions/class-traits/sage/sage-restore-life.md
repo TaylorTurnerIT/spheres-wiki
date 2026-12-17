@@ -5,6 +5,7 @@ className: "sage"
 featureId: "sage-esotery"
 tags: []
 requires: "Chakra Disruptor, Infuser, or Ki Blaster"
+summary: "Requires 10th level; spend 3 ki (standard, touch or close for Ki Blaster) to raise dead up to 1 hr/level with 2 negative levels or 2 Con drain."
 ---
 
 As a standard action, the sage may touch a creature that has been dead no longer than 1 hour per sage level, and spend 3 ki points to raise them from the dead. The subject's soul must be free and willing to return, otherwise they simply do not return to life. Coming back from the dead is an ordeal. The subject gains two permanent negative levels when it is raised, just as if it had been hit by an energy-draining creature. If the subject is 1st or 2nd level, it takes 2 points of Constitution drain instead (if this would reduce its Con to 0 or less, it can't be raised).

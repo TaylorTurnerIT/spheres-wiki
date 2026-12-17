@@ -3,6 +3,7 @@ id: "hedgewitch-spiritualism"
 name: "Spiritualism"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Rolls twice on Knowledge checks (usable untrained) and channels spirits 3 + 1/2 level/day (standard action, 1 min) to gain temporary magic talents or combat feats."
 ---
 
 **Class Skills:** Knowledge (Religion), Knowledge (History), Knowledge (Local).

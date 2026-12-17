@@ -3,6 +3,7 @@ id: "kingking-kings-stride-su"
 name: "King’s Stride (Su)"
 featureId: "kingking-realm-ability"
 tags: ["supernatural"]
+summary: "Lets you hover 6 inches off the ground ignoring ground terrain/traps, or stand to make adjacent squares difficult terrain for foes and AoO-free for allies."
 ---
 
 *The kingking’s stride is no longer stained by the dirt and mud of the land, reaching ever slowly to the heavens. When their feet do touch the ground, their presence is palpable.*

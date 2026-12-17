@@ -3,6 +3,7 @@ id: "kingking-kind-hearted-good-king-ex"
 name: "Kind-Hearted Good King (Ex)"
 featureId: "kingking-realm-ability"
 tags: ["extraordinary"]
+summary: "Allows an immediate Diplomacy check upon meeting creatures (even at initiative) and grants friendly/helpful creatures in your presence +1 attack and skills."
 ---
 
 *The king’s kindness radiates from their dignified bearing–from their smile, their mannerisms, their very presence–each of which assured their subjects that they would do good.*

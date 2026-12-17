@@ -3,6 +3,7 @@ id: administrator
 name: Administrator
 className: commander
 tags: []
+summary: "Alters combat training and commands to mix skill talents, a trade tradition, and Communication sphere rapport tactics."
 ---
 
 Administrators take an active role in understanding and shaping their situation, viewing conflict as a struggle that expands far beyond the battlefield.

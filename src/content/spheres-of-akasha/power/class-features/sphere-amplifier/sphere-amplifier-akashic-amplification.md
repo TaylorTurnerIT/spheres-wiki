@@ -9,6 +9,7 @@ level:
   - 7
   - 9
 tags: []
+summary: "Augments spell-point spheres matching a shaped veil via Amplify (+1 CL, +1 at 5th/9th, move), Energize (+1 essence, swift), or Vivify (5x SP heal, full-round)."
 ---
 
 Whenever the sphere amplifier uses a magic sphere effect that costs at least 1 spell point whose sphere effect matches the descriptor of any of their shaped veils (see [Using Spheres of Power](@power:article:using-spheres-of-power)), they can utilize that veil to amplify the power of the sphere effect in one of the following ways. Each of these effects are in addition to the normal effects of the sphere effect.

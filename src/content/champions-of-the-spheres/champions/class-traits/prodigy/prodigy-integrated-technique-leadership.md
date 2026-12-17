@@ -4,6 +4,7 @@ name: "Leadership Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open when your cohort hits or lands a maneuver in a joint action, or spend a move action to finish by granting a cohort an attack at +sequence morale."
 ---
 
 **Directing the Charge (opener):** The prodigy's cohort deals damage to or succeeds on a combat maneuver against a hostile creature as part of a joint action.

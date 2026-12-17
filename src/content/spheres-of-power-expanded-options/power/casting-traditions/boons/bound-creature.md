@@ -3,6 +3,7 @@ id: bound-creature
 name: "Bound Creature"
 requires:
   drawback: focus-casting
+summary: "Requires Focus; gain Conjuration and a permanent companion that prevents focus spell failure within Long range on your plane (4 drawbacks for dragon)."
 ---
 
 Your magic is tied to a magical creature, who shares essence and power with you.

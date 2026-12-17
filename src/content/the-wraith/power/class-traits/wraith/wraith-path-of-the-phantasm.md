@@ -3,6 +3,7 @@ id: "wraith-path-of-the-phantasm"
 name: "Path of the Phantasm"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Penalize possession saves by -2 in your illusions, bypass wards via MSB check (Improved), and ignore mind-affecting immunity in illusions (Greater)."
 ---
 
 Hunters that hide inside their illusion, deceiving their prey into a false security.

@@ -4,6 +4,7 @@ name: "Study"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Study as a bonus sphere with level+1 ranks, Knowledge skill substitution, leverage topic of research, notion save bonuses, and Int/Wis drain immunity."
 ---
 
 The professional is an accomplished scholar. She might be a sage, and tenured academic, or a librarian eager to add to her beloved collection.

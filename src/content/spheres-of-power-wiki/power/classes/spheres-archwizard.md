@@ -23,6 +23,7 @@ fortSaveProgression: poor
 refSaveProgression: poor
 willSaveProgression: good
 classTable: "{\"extraHeaders\":[\"Magic Talents\"],\"specialSource\":{\"1\":\"Casting Progression, Forgo Materials, Metamagic Enhancement\",\"2\":\"Spellcasting Master, Arcane Servant\",\"3\":\"Detect Expertise\",\"4\":\"Spell Echo\",\"5\":\"Spell-Like Ability, Epic Crafter\",\"6\":\"Overcome Drawback\",\"7\":\"Shaped Area\",\"8\":\"Selective Targets\",\"9\":\"Bypass Spell Resistance\",\"10\":\"Archwizardry\"},\"extraRowData\":{\"1\":[\"+1 level of spherecasting class\"],\"2\":[\"+1 level of spherecasting class\"],\"3\":[\"+1 level of spherecasting class\"],\"4\":[\"+1 level of spherecasting class\"],\"5\":[\"+1 level of spherecasting class\"],\"6\":[\"+1 level of spherecasting class\"],\"7\":[\"+1 level of spherecasting class\"],\"8\":[\"+1 level of spherecasting class\"],\"9\":[\"+1 level of spherecasting class\"],\"10\":[\"+1 level of spherecasting class\"]}}"
+description: "Epic-tier master spherecaster prestige class wielding unmatched magical power across attack, defense, and utility."
 ---
 
 **Wiki Note:** This is an alternate version of the Archwizard Prestige Class previously published in products like Rappan Athuk from Frog God Games. Unlike most prestige classes, this prestige class requires playing into epic levels (level 21+) to reach its cap. If your game doesn't use epic levels, you may want to reduce the requirements of this class so that it can be entered starting from 11th level. This prestige class should never be available before 11th level.

@@ -3,6 +3,7 @@ id: "hedgewitch-black-magic"
 name: "Black Magic"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants an oracle curse and 3 + 1/2 level daily standard-action curses within 30 ft. (Will negates) inflicting penalties, rerolls, 6 ability drain, or conditions."
 ---
 
 **Class Skills:** Knowledge (Planes), Intimidate, Disguise

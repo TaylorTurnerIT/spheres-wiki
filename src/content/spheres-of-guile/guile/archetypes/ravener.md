@@ -3,6 +3,7 @@ id: "ravener"
 name: "Ravener"
 className: courser
 tags: []
+summary: "Replaces culinary meal prep with visceral devouring of fallen foes to absorb their strength and abilities."
 ---
 
 Incredibly spiritual (or sadistic), raveners are not as careful with the preparation of their meals, tending to devour a part of a creature in an attempt to draw upon their strength and ability. Brutal and visceral, raveners do not have the usual acumen for meal preparation, yet remain steadfast and relentless chasers of the wilderness.

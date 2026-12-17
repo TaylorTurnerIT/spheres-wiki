@@ -3,6 +3,7 @@ id: "dissident-manifest-equilibrium-sp"
 name: "Manifest Equilibrium (Sp)"
 featureId: "dissident-nuance"
 tags: ["spell-like"]
+summary: "Imbues gear in 1 hour for +1 enhancement when balanced/moderately attuned, or spends 1 SP (standard action) to summon +1+1/10 levels proficient gear for 10 min."
 ---
 
 The dissident’s touch is all that is needed to imbue an armament with her dissonant heart. The dissident can spend 1 hour with a single set of armor, implement, shield, or weapon (or one end of the weapon if it is a double weapon) to imbue it with equilibrium, granting it a +1 enhancement bonus that stacks with other existing enhancement bonuses (maximum +5 enhancement bonus) when she is moderately attuned or balanced in her struggle.

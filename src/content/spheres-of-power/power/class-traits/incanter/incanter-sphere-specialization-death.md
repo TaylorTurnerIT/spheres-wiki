@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-death"
 name: "Death Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain Command/Turn Undead 3 + mod/day, bolster touched undead as a standard action, and gain ghost touch vs. incorporeals at 8th level."
 ---
 
 **Power over Undead (Su):** You receive command undead or turn undead as a bonus feat. You can channel energy a number of times per day equal to 3 + your casting ability modifier, but only to use the selected feat. You can take other feats to add to this ability, such as Extra Channel and Improved Channel, but not feats that alter this ability, such as Elemental Channel and Alignment Channel. The DC to save against these feats is equal to 10 + 1/2 your incanter level + your casting ability modifier. At 20th level, undead cannot add their channel resistance to the save against this ability.

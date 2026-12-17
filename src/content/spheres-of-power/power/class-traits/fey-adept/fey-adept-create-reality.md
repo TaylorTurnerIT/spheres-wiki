@@ -3,6 +3,7 @@ id: "fey-adept-create-reality"
 name: "Create Reality"
 tags: []
 featureId: "fey-adept-shadowstuff"
+summary: "Spends 1 shadow point with an illusion at 6th level to make quasi-real objects, 1/5-hp companions, Alteration disguises, blasts, weather, or Nature effects (Will half/disbelieve)."
 ---
 
 At 6th level, the fey adept may spend a shadow point in conjunction with creating an illusion with the Illusion sphere to weave reality into the illusion. This follows all the usual rules for creating and maintaining illusions, except the illusion gains an additional benefit depending on what illusion is created. Many of these benefits improve at 12th and 18th levels.

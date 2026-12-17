@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Protection vigil granting DR/-, AoO succor, patrol delayed damage pools, 1-SP energy resistance, Will-save AC penalties, and damage transfer."
 ---
 
 A warden of selflessness puts the safety of their allies first, and themselves second. Whereas most believe these wardens to be foolhardy and careless, these wardens merely wish to protect their allies in any way they can; a wound can be healed and armour can be mended. These wardens are the embodiment of defense, usually making even a normally devastating attack not worthwhile.

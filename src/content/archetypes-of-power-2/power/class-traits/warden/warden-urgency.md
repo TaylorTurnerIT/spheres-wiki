@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Warp vigil granting guarded allies miss chance, teleportation, patrol spell-range reduction and Will-save warps, and 1-SP damage interception."
 ---
 
 A warden of urgency is a manipulator of space and reality, commonly in an attempt to ensure that they are always by their allies' side. These wardens are experts in manipulating and distorting the battlefield, teleporting into battle and distorting reality around them.

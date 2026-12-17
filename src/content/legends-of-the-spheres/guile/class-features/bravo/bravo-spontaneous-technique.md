@@ -3,6 +3,7 @@ id: "bravo-spontaneous-technique"
 name: "Spontaneous Technique (Ex)"
 level: 4
 tags: []
+summary: "Prepares operative mod (+1 per 3 levels after 4th) talents in 1 hour, activating 1+ (move, swift at 8th, free/immediate at 14th) 3 + 1/2 level/day."
 ---
 
 *The bravo embraces the innate chaos of conflict, allowing him to think of new ways of handling such exchanges.*

@@ -3,6 +3,7 @@ id: "incanter-protection-sub-specialization-lattice-weaver"
 name: "Protection Sub-Specialization: Lattice Weaver"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Trade Protection abilities for a force lattice creating barriers (3rd), critical-negating aegises (6th), force prisons (10th), and spheres (20th)."
 ---
 
 This following ability replaces resistance, energy absorption, and protected life.

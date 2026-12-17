@@ -3,6 +3,7 @@ id: "advisor-herbalism-tailored-advice"
 name: "Herbalism (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Triples ability damage healed and doubles herbs gathered in your base (curing drain/negative levels at 11th), while bypassing poison immunity (+5 save) or imposing -3+."
 ---
 
 **Base of Operations:** Whenever a creature rests within the advisor's base of operations, they gain the benefits of long-term care (effectively tripling the ability damage healed). Also, creatures that gather herbs within the base of operations collect two batches instead of one.

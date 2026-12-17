@@ -3,6 +3,7 @@ id: "eliciter-love"
 name: "Love"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + CAM/day charming touch (Will negates, friendly/helpful) and 1+/day 30-ft. standard-action compulsion to attack foes, gift items, or grovel (Will)."
 ---
 
 **Minor: Charming Touch (Su):** The eliciter can charm a living humanoid by touching it. Creatures in combat and those with a hostile attitude toward him are unaffected. Creatures receive a Will saving throw to negate the effect. Creatures that fail their save change their attitude toward him to friendly for 1 round per eliciter level. The target views him and his words in favorable ways (although this does not grant the ability to communicate with the target if it cannot already understand him).

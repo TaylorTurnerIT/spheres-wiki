@@ -3,6 +3,7 @@ id: bladeshaper-gleam-of-eternity
 name: Bladeshaper (Gleam of Eternity)
 className: soulknife
 tags: []
+summary: "Focuses on a single mind blade forged from magic or psionics, pushing it beyond conventional weapon limits."
 ---
 
 #### Note: Bladeshaper and High Psionics Soulknives

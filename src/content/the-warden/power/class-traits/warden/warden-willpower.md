@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Mind vigil granting Will bonuses, 100-ft telepathy, 1-SP charms, patrol -4 concentration/Fort sicken, redirects, and SP/focus sharing."
 ---
 
 A warden of willpower is incredibly resolute and willful, typically protecting the minds of their allies whilst opening them to a world of clarity and calm. These wardens focus around unity and prevention, granting their allies connection and calm when within their presence.

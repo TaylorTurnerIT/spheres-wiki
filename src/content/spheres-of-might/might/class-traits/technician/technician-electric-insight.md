@@ -4,6 +4,7 @@ name: "Electric Insight"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Unlocks electric options, the robot construct subtype (intelligent, electricity vulnerability), and Shocker (1d8 nonlethal/round) and Taser (1d8/level) gadgets."
 ---
 
 The technician gains many new options for inventions, as detailed under that section.

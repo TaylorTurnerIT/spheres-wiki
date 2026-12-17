@@ -3,6 +3,7 @@ id: "theorist-holistic-model"
 name: "Holistic Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 2s, 3s, or 5s; gain +1 d20 per dice-spending instance (max theory bonus), and spend 2 holistic dice per +1 theory bonus."
 ---
 
 A model of existence cannot be compartmentalized or divided, and one achieves understanding by seeing the synthesis of all things.

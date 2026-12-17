@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Fate vigil granting save bonuses, 1-SP patrol consecrations, d20 roll absorption, luck save bonuses, and 1+ SP d% damage negation."
 ---
 
 A warden of luck usually finds their allies stumbling into fortunate situations around them, subtly weaving chance and fate around them to benefit themselves and their allies. These wardens typically take great chances for great rewards, and usually meddle with fate just enough to ensure their allies' survival.

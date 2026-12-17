@@ -3,6 +3,7 @@ id: "theorist-relativist-model"
 name: "Relativist Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 2s or 3s; failed saves inflict -2 (-2/5 levels) MSB/MSD until end of next turn, and add theory bonus to Dex checks."
 ---
 
 Magic’s functions may be inconsistent between practitioners and phenomena. Understanding how different patterns might interact can be the key to success.

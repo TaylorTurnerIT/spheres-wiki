@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Time vigil granting initiative bonuses, +1 round durations, patrol duration shifts, +4 retry, double-roll attacks, and 2-SP 80% ablation."
 ---
 
 A warden of sentimentality is one of nostalgia and time, usually showing fragments of the future, present and past to their allies, allowing them to prepare accordingly. These wardens are just as focused on preparing their allies as they are hindering their enemies, dilating and hastening time when required.

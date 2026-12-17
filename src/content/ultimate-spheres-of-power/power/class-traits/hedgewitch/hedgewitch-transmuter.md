@@ -3,6 +3,7 @@ id: "hedgewitch-transmuter"
 name: "Transmuter"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Counts class level as Creation create CL and grants 3 + 1/2 level daily standard-action touch transmutations (Fort negates) scaling from objects to humanoids."
 ---
 
 Famous for turning troublesome adventurers into toads, transmuters practice a special form of witchcraft wherein they can transform objects, animals, and even people into whatever they desire.

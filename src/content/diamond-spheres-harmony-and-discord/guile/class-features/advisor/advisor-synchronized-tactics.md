@@ -3,6 +3,7 @@ id: "advisor-synchronized-tactics"
 name: "Synchronized Tactics"
 level: 1
 tags: []
+summary: "Lets synergized allies perform simultaneous move, immediate, or standard/full-round actions by trading next-turn actions, lasting 2-3 uses at 13th/19th level."
 ---
 
 The advisor’s coordination does not end with simple drills and routines; he trains them in ways of acting in pure sync with one another. At 1st level, allies who are synergised with one another can take a ‘synergised action’ from the list below, acting as a culmination of their teamwork so far. A synergised action allows both allies to take an action at the same time; the ally not acting at the time cannot take the same type of action on their next turn (unless it requires an immediate action). The advisor can choose to lose the same type of action on their next turn instead of the other ally.

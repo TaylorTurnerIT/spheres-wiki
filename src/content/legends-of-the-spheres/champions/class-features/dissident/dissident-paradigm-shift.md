@@ -3,6 +3,7 @@ id: "dissident-paradigm-shift"
 name: "Paradigm Shift (Ex)"
 level: 16
 tags: []
+summary: "Shifts 1 step during confront motives to boost reinforce (attack morale, rerolls) or permanently alter undermined motives (Will negates/partial)."
 ---
 
 *The dissident can shake the very foundations of people’s beliefs.*

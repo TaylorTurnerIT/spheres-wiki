@@ -3,6 +3,7 @@ id: "conduit-concordance-font"
 name: "Concordance Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Nature esoterica, swift/immediate SR 16+level, extra ring slot and charge boost, 60-ft magic aura with +1d4 temp SP, and Mana/Nature/Weather wonders."
 ---
 
 A font of concordance speaks more to the innate, primal connection that the soul and body possesses to the natural world and the leylines that course throughout it.
