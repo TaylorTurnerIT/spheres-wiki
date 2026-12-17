@@ -11,6 +11,10 @@
  */
 
 const activeCleanup = new WeakMap<HTMLElement, () => void>();
+const boundButtonControllers = new WeakMap<
+  HTMLButtonElement,
+  AbortController
+>();
 
 function prefersReducedMotion(): boolean {
   return (
@@ -38,12 +42,16 @@ function animateCollapse(target: HTMLElement): void {
   target.style.maxHeight = `${target.scrollHeight}px`;
   // Force style flush so collapsing transitions smoothly from current height.
   void target.offsetHeight;
+  const cancel = () => {
+    cancelAnimationFrame(frameId);
+  };
   const frameId = requestAnimationFrame(() => {
+    if (activeCleanup.get(target) === cancel) {
+      activeCleanup.delete(target);
+    }
     target.style.maxHeight = "0";
   });
-  activeCleanup.set(target, () => {
-    cancelAnimationFrame(frameId);
-  });
+  activeCleanup.set(target, cancel);
 }
 
 function animateExpand(target: HTMLElement): void {
@@ -115,11 +123,22 @@ function applyExpandedMetadata(
   }
 }
 
+function isPreferenceHidden(
+  btn: HTMLButtonElement,
+  target: HTMLElement,
+): boolean {
+  return (
+    btn.hidden ||
+    (target.hidden && target.getAttribute("hidden") !== "until-found")
+  );
+}
+
 function expandForBeforeMatch(
   btn: HTMLButtonElement,
   target: HTMLElement,
   sectionId?: string,
 ): void {
+  if (isPreferenceHidden(btn, target)) return;
   const alreadyExpanded =
     btn.getAttribute("aria-expanded") === "true" &&
     target.getAttribute("hidden") !== "until-found" &&
@@ -145,28 +164,56 @@ export function setCollapsibleState(
   applyExpandedMetadata(btn, target, expand, sectionId);
 }
 
+function createButtonBindingSignal(
+  btn: HTMLButtonElement,
+  externalSignal?: AbortSignal,
+): AbortSignal {
+  boundButtonControllers.get(btn)?.abort();
+  const bindingController = new AbortController();
+  boundButtonControllers.set(btn, bindingController);
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      bindingController.abort();
+    } else {
+      externalSignal.addEventListener(
+        "abort",
+        () => bindingController.abort(),
+        {
+          once: true,
+          signal: bindingController.signal,
+        },
+      );
+    }
+  }
+  return bindingController.signal;
+}
+
 export function bindCollapseToggle(
   btn: HTMLButtonElement,
   target: HTMLElement,
   sectionId?: string,
   signal?: AbortSignal,
 ): void {
+  const bindingSignal = createButtonBindingSignal(btn, signal);
+  const prefHidden = isPreferenceHidden(btn, target);
   const isCollapsed =
+    prefHidden ||
+    btn.getAttribute("aria-expanded") === "false" ||
     target.getAttribute("aria-hidden") === "true" ||
     target.getAttribute("hidden") === "until-found";
-  const prefHidden =
-    btn.hidden ||
-    (target.hidden && target.getAttribute("hidden") !== "until-found");
   if (!prefHidden) {
     setHiddenUntilFound(target, isCollapsed);
-  }
-  if (isCollapsed) {
+    btn.setAttribute("aria-expanded", String(!isCollapsed));
+    btn.classList.toggle("is-collapsed", isCollapsed);
+    target.setAttribute("aria-hidden", String(isCollapsed));
+    applyImmediateState(target, !isCollapsed);
+  } else {
     btn.setAttribute("aria-expanded", "false");
     btn.classList.add("is-collapsed");
     target.setAttribute("aria-hidden", "true");
     applyImmediateState(target, false);
   }
-  const listenerOptions = signal ? { signal } : undefined;
+  const listenerOptions = { signal: bindingSignal };
   btn.addEventListener(
     "click",
     () => {
