@@ -177,3 +177,32 @@ export function registerSearchClientConfig(config: SearchClientConfig): void {
 export function getSearchClientConfig(): SearchClientConfig {
   return activeSearchClientConfig;
 }
+
+/**
+ * Resolves `SearchClientConfig` from the nearest or document `[data-search-config]`
+ * attribute, registering it as the active client config when present.
+ *
+ * @public
+ */
+export function resolveSearchClientConfig(
+  anchor?: HTMLElement | null,
+): SearchClientConfig {
+  if (typeof document !== "undefined") {
+    const host =
+      anchor?.closest<HTMLElement>("[data-search-config]") ??
+      document.querySelector<HTMLElement>("[data-search-config]");
+    const raw = host?.dataset.searchConfig;
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as SearchClientConfig;
+        if (parsed && typeof parsed === "object" && parsed.systems) {
+          registerSearchClientConfig(parsed);
+          return parsed;
+        }
+      } catch {
+        // Ignore malformed config attribute.
+      }
+    }
+  }
+  return getSearchClientConfig();
+}

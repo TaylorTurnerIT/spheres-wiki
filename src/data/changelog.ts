@@ -20,6 +20,19 @@ interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
     date: "2026-12-16",
+    title: "Local Recent & Pinned Quick-Jump Bar and Quick-Search History",
+    bannerText:
+      "Jump straight back to recent and pinned spheres, classes, and talents below search or via / and Cmd+K",
+    summary:
+      "Added a local-only Quick-Jump bar below the Home and Search bars showing your top 2–6 pinned and recently visited pages based on screen width, plus an empty-query Pinned & Recent list inside Quick-Search (opened with click, /, or Cmd+K) with pin/unpin toggles, Clear control, and full keyboard navigation. All history stays in browser localStorage with zero tracking.",
+    links: [
+      { label: "Home Search", href: "/" },
+      { label: "Full Search", href: "/search/" },
+      { label: "Privacy Policy", href: "/privacy/" },
+    ],
+  },
+  {
+    date: "2026-12-16",
     title: "Neutral Publisher Browsing, 6 Core Books & Reading Scale Controls",
     bannerText:
       "Updated Preferences with reading scale reset and neutral publisher filters, and grouped Store books directly by publisher",

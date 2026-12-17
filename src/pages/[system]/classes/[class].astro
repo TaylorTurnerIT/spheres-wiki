@@ -18,6 +18,7 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import PageHeading from '@/core/components/PageHeading.astro';
 import ClassInfoBlock from '@/pf1e/components/ClassInfoBlock.astro';
 import MobileToc from '@/core/components/MobileToc.astro';
+import ClassArchetypesSection from '@/pf1e/components/ClassArchetypesSection.astro';
 import FavoredClassBonuses from '@/pf1e/components/FavoredClassBonuses.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import {
@@ -61,7 +62,9 @@ import {
 import EditionSwitcher from '@/spheres/components/EditionSwitcher.astro';
 import {
   acfClassName,
+  ARCHETYPES_SECTION_ID,
   archetypeFeatureDetailPath,
+  buildClassArchetypeLists,
   resolveClassAttachments,
 } from '@/pf1e/lib/classAttachments';
 import {
@@ -395,6 +398,29 @@ for (let lvl = 1; lvl <= maxLevel; lvl++) {
   });
 }
 
+const classProvenance = compactProvenance(
+  classifyEntryProvenance(sourceBook, cls.edition, cls.system, {
+    supersededByPolished: superseded.cls,
+  }),
+);
+const patchBookTitles = resolvePatchBookTitles(patchBooks, bookMetaMap);
+
+const {
+  archetypeLinks,
+  acfLinks,
+  sectionLabel: archetypesSectionLabel,
+  tocLabel: archetypesTocLabel,
+} = buildClassArchetypeLists({
+  classSystem: cls.system,
+  classId: cls.id,
+  classEdition,
+  archetypes: archetypes.filter((arc) => !('_acfDesc' in arc)),
+  acfFeatures: archetypeFeatures.filter((af) => af.isAlternateClassFeature === true),
+  bookMetaMap,
+  supersededArchetypeKeys: superseded.archetypes,
+  entryPolicy: spheresEntryPolicy,
+});
+
 const hasClassTable = tableRows.length > 0;
 const tocOverview: TocItem = { id: 'overview', label: 'Overview' };
 const tableTocItem: TocItem = { id: 'class-table', label: 'Class Table' };
@@ -417,15 +443,27 @@ if (featureRendered.length > 0) {
   });
 }
 
+const hasArchetypes = archetypeLinks.length > 0 || acfLinks.length > 0;
+const archetypesTocItem: TocItem = {
+  id: ARCHETYPES_SECTION_ID,
+  label: archetypesTocLabel,
+};
 const hasFcb = favoredClassBonuses.length > 0;
 const fcbTocItem: TocItem = { id: FCB_SECTION_ID, label: FCB_SECTION_LABEL };
-if (hasFcb) tocGroups.push({ label: 'Class Options', categories: [fcbTocItem] });
+const classOptionsCategories: TocItem[] = [
+  ...(hasArchetypes ? [archetypesTocItem] : []),
+  ...(hasFcb ? [fcbTocItem] : []),
+];
+if (classOptionsCategories.length > 0) {
+  tocGroups.push({ label: 'Class Options', categories: classOptionsCategories });
+}
 
-const hasOutline = hasClassTable || featureRendered.length > 0 || hasFcb;
+const hasOutline = hasClassTable || featureRendered.length > 0 || hasArchetypes || hasFcb;
 const outlineItems = [
   tocOverview,
   ...(hasClassTable ? [tableTocItem] : []),
   ...featureRendered.map(({ feature }) => ({ id: feature.id, label: feature.name })),
+  ...(hasArchetypes ? [archetypesTocItem] : []),
   ...(hasFcb ? [fcbTocItem] : []),
 ];
 
@@ -448,13 +486,6 @@ function getArchetypeDescription(acfDesc: string | undefined, rawText: string, f
   if (acfDesc) return acfDesc;
   return cleanArchetypeDescription(rawText) || fallback;
 }
-
-const classProvenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, cls.edition, cls.system, {
-    supersededByPolished: superseded.cls,
-  }),
-);
-const patchBookTitles = resolvePatchBookTitles(patchBooks, bookMetaMap);
 
 function optionDescription(arc: ArchetypeEntry, collEntry: any): string {
   const { _acfDesc: acfDesc, _acfBody: acfBody } = arc as ArchetypeEntry & {
@@ -491,7 +522,6 @@ function buildArchetypeOption(arc: ArchetypeEntry) {
 
 // Pre-compute archetype selector options for ArchetypeSwapper
 const archetypeOptions = archetypes.map(buildArchetypeOption);
-const optionById = new Map(archetypeOptions.map((opt) => [opt.id, opt]));
 const archetypeClassById = new Map(
   archetypes.map((arc) => [arc.id, arc.className]),
 );
@@ -503,42 +533,6 @@ const archetypeFeatureHrefs = new Map(
     return [af.id, url(archetypeFeatureDetailPath(af, ownerClass))];
   }),
 );
-const archetypeLinks = archetypes
-  .filter((arc) => !("_acfDesc" in arc))
-  .map((arc) => {
-    const opt = optionById.get(arc.id);
-    return {
-      id: arc.id,
-      name: arc.name,
-      href: url(`/${arc.system}/classes/${arc.className}/${arc.id}/`),
-      prefSystem: opt?.prefSystem,
-      provenance: opt?.provenance,
-    };
-  });
-const acfLinks = archetypes
-  .filter((arc) => "_acfDesc" in arc)
-  .map((arc) => {
-    const opt = optionById.get(arc.id);
-    return {
-      id: arc.id,
-      name: arc.name.replace(/^Alternate Class Feature:\s*/, ""),
-      href:
-        archetypeFeatureHrefs.get(arc.id) ??
-        url(
-          archetypeFeatureDetailPath(
-            {
-              system: arc.system,
-              archetypeId: `${arc.className}-alternate-class-features`,
-              id: arc.id,
-              isAlternateClassFeature: true,
-            },
-            arc.className,
-          ),
-        ),
-      prefSystem: opt?.prefSystem,
-      provenance: opt?.provenance,
-    };
-  });
 const classRole = isPrestige ? "prestige class" : "class";
 const classSubtitle = cls.subtitle ? ` — ${cls.subtitle}` : "";
 const classSourceNote = sourceBook?.title ? ` Source: ${sourceBook.title}.` : "";
@@ -583,47 +577,6 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
 
       <ClassInfoBlock cls={cls} />
 
-      {(archetypeLinks.length > 0 || acfLinks.length > 0) && (
-        <details class="class-archetypes-links">
-          <summary>
-            {acfLinks.length > 0
-              ? archetypeLinks.length > 0
-                ? "Archetypes & Alternate Class Features"
-                : "Alternate Class Features"
-              : "Archetypes"}
-          </summary>
-          {archetypeLinks.length > 0 && (
-            <ul class="class-archetypes-list">
-              {archetypeLinks.map((arc) => (
-                <li
-                  data-pref-system={arc.prefSystem}
-                  data-pref-provenance={arc.provenance}
-                >
-                  <a href={arc.href}>{arc.name}</a>
-                </li>
-              ))}
-            </ul>
-          )}
-          {acfLinks.length > 0 && (
-            <div class="class-acf-links">
-              {archetypeLinks.length > 0 && (
-                <p class="class-acf-links-label">Alternate Class Features</p>
-              )}
-              <ul class="class-archetypes-list">
-                {acfLinks.map((acf) => (
-                  <li
-                    data-pref-system={acf.prefSystem}
-                    data-pref-provenance={acf.provenance}
-                  >
-                    <a href={acf.href}>{acf.name}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </details>
-      )}
-
       {tableRows.length > 0 && (
         <>
           <ClassProgressionTable clsName={cls.name} allHeaders={allHeaders} tableRows={tableRows} isPrestige={isPrestige} />
@@ -647,6 +600,14 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
           entryPolicy={spheresEntryPolicy}
         />
       ))}
+
+      {hasArchetypes && (
+        <ClassArchetypesSection
+          sectionLabel={archetypesSectionLabel}
+          archetypeLinks={archetypeLinks}
+          acfLinks={acfLinks}
+        />
+      )}
 
       {hasFcb && (
         <FavoredClassBonuses
@@ -695,57 +656,6 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
   .class-header-row .archetype-warning-banner {
     flex: 0 0 100%;
     order: 3;
-  }
-
-  .class-archetypes-links {
-    margin-bottom: 1.5rem;
-    padding: var(--sp-3) var(--sp-4);
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
-    border-radius: 8px;
-  }
-
-  .class-archetypes-links summary {
-    cursor: pointer;
-    font-family: var(--font-display);
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--clr-active);
-  }
-
-  .class-archetypes-list {
-    list-style: none;
-    margin: var(--sp-3) 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2) var(--sp-4);
-  }
-
-  .class-archetypes-list a {
-    font-size: var(--fs-sm);
-    color: var(--clr-active);
-    text-decoration: none;
-  }
-
-  .class-archetypes-list a:hover {
-    text-decoration: underline;
-  }
-
-  .class-acf-links {
-    margin-top: var(--sp-3);
-    padding-top: var(--sp-2);
-    border-top: 1px solid var(--clr-border);
-  }
-
-  .class-acf-links-label {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--fs-2xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--clr-muted);
   }
 
   .class-feature .entry-description table {
