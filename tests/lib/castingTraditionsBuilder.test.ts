@@ -910,23 +910,29 @@ describe("Casting Tradition Builder XSS sanitization & accessibility contracts",
   });
 
   it("keeps Builder dropdowns free of innerHTML and keeps checklist anchors outside labels", () => {
-    const src = fs.readFileSync(
-      path.resolve("src/pages/power/casting-traditions/index.astro"),
+    const componentSrc = fs.readFileSync(
+      path.resolve("src/spheres/castingTraditions/TraditionBuilder.astro"),
       "utf8",
     );
-    expect(src).not.toContain("sel.innerHTML =");
-    expect(src).toContain("if (cam) selCam = parseValidCam(cam);");
-    expect(src).toContain("addDrawbackIdToSelection");
-    expect(src).toContain("withPreservedFocusAndScroll");
-    expect(src).toContain("syncChecklistSelections");
-    expect(src).toContain("let selTraditionId: string | undefined;");
-    expect(src).toContain(
-      "let selChoices: Record<string, string[]> | undefined;",
+    const clientSrc = fs.readFileSync(
+      path.resolve("src/spheres/castingTraditions/traditionBuilderClient.ts"),
+      "utf8",
     );
-    expect(src).toContain('aria-label="Filter general drawbacks"');
-    expect(src).toContain('aria-label="Decrease GM drawback adjustment"');
-    expect(src).toContain('aria-label="Delete selected saved tradition"');
-    expect(src).not.toMatch(
+    expect(clientSrc).not.toContain("sel.innerHTML =");
+    expect(clientSrc).toContain("if (cam) state.cam = parseValidCam(cam);");
+    expect(clientSrc).toContain("addDrawbackIdToSelection");
+    expect(clientSrc).toContain("withPreservedFocusAndScroll");
+    expect(clientSrc).toContain("syncChecklistSelections");
+    expect(clientSrc).toContain("traditionId?: string;");
+    expect(clientSrc).toContain("choices?: Record<string, string[]>;");
+    expect(componentSrc).toContain('aria-label="Filter general drawbacks"');
+    expect(componentSrc).toContain(
+      'aria-label="Decrease GM drawback adjustment"',
+    );
+    expect(componentSrc).toContain(
+      'aria-label="Delete selected saved tradition"',
+    );
+    expect(componentSrc).not.toMatch(
       /<label class="builder-check-item"[\s\S]*?<a href="#/,
     );
   });

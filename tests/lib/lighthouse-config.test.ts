@@ -44,6 +44,20 @@ const castingTraditionsPage = readFileSync(
   ),
   "utf8",
 );
+const traditionBuilderComponent = readFileSync(
+  new URL(
+    "../../src/spheres/castingTraditions/TraditionBuilder.astro",
+    import.meta.url,
+  ),
+  "utf8",
+);
+const traditionBuilderClient = readFileSync(
+  new URL(
+    "../../src/spheres/castingTraditions/traditionBuilderClient.ts",
+    import.meta.url,
+  ),
+  "utf8",
+);
 
 describe("Lighthouse CI deployment-path configuration", () => {
   it("targets Astro Preview under the deployed base path", () => {
@@ -113,12 +127,16 @@ describe("Lighthouse CI deployment-path configuration", () => {
       'deferredContentBase={url("/power/casting-traditions/tabs")}',
     );
     expect(castingTraditionsPage).toContain(
-      'data-builder-data-src={url("/power/casting-traditions/builder-data.json")}',
+      'builderDataSrc={url("/power/casting-traditions/builder-data.json")}',
     );
-    expect(castingTraditionsPage).toContain("DOMContentLoaded");
-    expect(castingTraditionsPage).toContain(
+    expect(traditionBuilderComponent).toContain(
+      "data-builder-data-src={builderDataSrc}",
+    );
+    expect(traditionBuilderClient).toContain("DOMContentLoaded");
+    expect(traditionBuilderClient).toContain(
       'document.readyState !== "loading"',
     );
     expect(castingTraditionsPage).not.toContain("tradition-builder-data");
+    expect(traditionBuilderComponent).not.toContain("tradition-builder-data");
   });
 });

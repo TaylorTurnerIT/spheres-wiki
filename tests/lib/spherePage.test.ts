@@ -1597,6 +1597,17 @@ describe("spherePageClient interactions", () => {
       path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
       "utf8",
     );
+    const sphereShellSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "src/spheres/components/SpherePageShell.astro",
+      ),
+      "utf8",
+    );
+    const sphereRoutesSrc = readFileSync(
+      path.resolve(process.cwd(), "src/spheres/lib/spherePageRoutes.ts"),
+      "utf8",
+    );
     const sphereRightRailSrc = readFileSync(
       path.resolve(
         process.cwd(),
@@ -1605,19 +1616,21 @@ describe("spherePageClient interactions", () => {
       "utf8",
     );
     const globalCssSrc = readLayeredCss();
-    expect(spherePageSrc).not.toContain("mastheadLinks");
-    expect(spherePageSrc).not.toContain("sphere-masthead-meta");
-    expect(spherePageSrc).not.toContain("sphere-meta-link");
-    expect(spherePageSrc).not.toContain("Browse talents and feats");
-    expect(spherePageSrc).not.toContain("showBrowseJump");
-    expect(spherePageSrc).not.toContain("Sphere drawbacks");
-    expect(spherePageSrc).not.toContain("Dual-spheres");
-    expect(spherePageSrc).not.toContain("sphere-switcher");
-    expect(spherePageSrc).not.toContain("systemSpheres");
-    expect(spherePageSrc).toContain("relatedTocCategories");
-    expect(spherePageSrc).toContain("Sphere Drawbacks");
-    expect(spherePageSrc).toContain("Dual-Spheres");
-    expect(spherePageSrc).toContain("<SphereRelatedSections");
+    for (const src of [spherePageSrc, sphereShellSrc]) {
+      expect(src).not.toContain("mastheadLinks");
+      expect(src).not.toContain("sphere-masthead-meta");
+      expect(src).not.toContain("sphere-meta-link");
+      expect(src).not.toContain("Browse talents and feats");
+      expect(src).not.toContain("showBrowseJump");
+      expect(src).not.toContain("Sphere drawbacks");
+      expect(src).not.toContain("Dual-spheres");
+      expect(src).not.toContain("sphere-switcher");
+      expect(src).not.toContain("systemSpheres");
+    }
+    expect(sphereRoutesSrc).toContain("relatedTocCategories");
+    expect(sphereRoutesSrc).toContain("Sphere Drawbacks");
+    expect(sphereRoutesSrc).toContain("Dual-Spheres");
+    expect(sphereShellSrc).toContain("<SphereRelatedSections");
     expect(sphereRightRailSrc).not.toContain("Filter and jump");
     expect(sphereRightRailSrc).not.toContain("rail-filter-jump");
     expect(globalCssSrc).not.toContain(".sphere-masthead-meta");
@@ -1647,15 +1660,22 @@ describe("spherePageClient interactions", () => {
     );
     expect(workbenchSrc).toContain("justify-content: space-between;");
 
-    const spherePageSrc = readFileSync(
-      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+    const sphereShellSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "src/spheres/components/SpherePageShell.astro",
+      ),
       "utf8",
     );
-    expect(spherePageSrc).toContain("Jump to Talents &amp; Feats");
-    expect(spherePageSrc).toContain(
-      "overviewItems.push(buildBaseAbilityItem(t))",
+    const sphereRoutesSrc = readFileSync(
+      path.resolve(process.cwd(), "src/spheres/lib/spherePageRoutes.ts"),
+      "utf8",
     );
-    expect(spherePageSrc).toContain("overviewSub");
+    expect(sphereShellSrc).toContain("Jump to Talents &amp; Feats");
+    expect(sphereRoutesSrc).toContain(
+      "overviewItems.push(input.buildBaseAbilityItem(talent))",
+    );
+    expect(sphereShellSrc).toContain("overviewSub");
 
     const entryCardSrc = readFileSync(
       path.resolve(process.cwd(), "src/core/components/EntryCard.astro"),
@@ -2112,6 +2132,10 @@ describe("collectSphereArchetypes", () => {
       path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
       "utf8",
     );
+    const sphereRoutesSrc = readFileSync(
+      path.resolve(process.cwd(), "src/spheres/lib/spherePageRoutes.ts"),
+      "utf8",
+    );
     const relatedSrc = readFileSync(
       path.resolve(
         process.cwd(),
@@ -2120,8 +2144,8 @@ describe("collectSphereArchetypes", () => {
       "utf8",
     );
     expect(spherePageSrc).toContain("collectSphereArchetypes");
-    expect(spherePageSrc).toContain("associated-archetypes");
-    expect(spherePageSrc).toContain("Associated Archetypes");
+    expect(sphereRoutesSrc).toContain("associated-archetypes");
+    expect(sphereRoutesSrc).toContain("Associated Archetypes");
     expect(relatedSrc).toContain('id="associated-archetypes"');
     expect(relatedSrc).toContain("data-pref-system=");
     expect(relatedSrc).toContain("data-pref-provenance=");

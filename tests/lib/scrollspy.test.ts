@@ -12,6 +12,10 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
     "src/core/components/TableOfContents.astro",
   );
   const classClientPath = path.join(rootDir, "src/pf1e/lib/classPageClient.ts");
+  const sphereShellPath = path.join(
+    rootDir,
+    "src/spheres/components/SpherePageShell.astro",
+  );
   const spherePath = path.join(
     rootDir,
     "src/pages/[system]/[sphere]/index.astro",
@@ -47,8 +51,10 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
 
   it("verifies that [system]/[sphere]/index.astro wires section toggles through collapseClient", () => {
     const pageContent = fs.readFileSync(spherePath, "utf8");
+    const shellContent = fs.readFileSync(sphereShellPath, "utf8");
     const clientContent = fs.readFileSync(sphereClientPath, "utf8");
-    expect(pageContent).toContain("@/core/lib/catalogHubClient");
+    expect(pageContent).toContain("SpherePageShell");
+    expect(shellContent).toContain("@/core/lib/catalogHubClient");
     expect(clientContent).toContain("@/core/lib/collapseClient");
     expect(clientContent).toContain(
       "bindCollapseToggle(btn, entries, btn.dataset.catId, signal)",
