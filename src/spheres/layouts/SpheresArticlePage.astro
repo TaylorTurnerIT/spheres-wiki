@@ -22,6 +22,7 @@ interface Props {
   noindex?: boolean;
   headings?: RenderedHeading[];
   showToc?: boolean;
+  patchBookTitles?: readonly string[];
 }
 
 const {
@@ -34,6 +35,7 @@ const {
   noindex = false,
   headings = [],
   showToc = true,
+  patchBookTitles = [],
 } = Astro.props;
 ---
 <CoreArticlePage
@@ -46,6 +48,7 @@ const {
   noindex={noindex}
   headings={headings}
   showToc={showToc}
+  patchBookTitles={patchBookTitles}
   extraEarlyBootScripts={[SPHERES_EARLY_BOOT_SCRIPT]}
 >
   <slot name="head" slot="head" />

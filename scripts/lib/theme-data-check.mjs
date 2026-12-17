@@ -69,6 +69,22 @@ function checkThemeContrast(theme, accentVars, errors) {
       errors,
     );
   }
+  if (tokens["--clr-control-border"]) {
+    checkContrastPair(
+      tokens["--clr-control-border"],
+      tokens["--clr-bg"],
+      3.0,
+      `Theme "${theme.id}" --clr-control-border on --clr-bg`,
+      errors,
+    );
+    checkContrastPair(
+      tokens["--clr-control-border"],
+      tokens["--clr-surface"],
+      3.0,
+      `Theme "${theme.id}" --clr-control-border on --clr-surface`,
+      errors,
+    );
+  }
   if (tokens["--clr-cta"] && tokens["--clr-cta-text"]) {
     checkContrastPair(
       tokens["--clr-cta-text"],

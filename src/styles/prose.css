@@ -31,6 +31,18 @@
     padding: 0;
     font-size: inherit;
   }
+  /* ── Interactive disclosure summaries (#110) ────────────── */
+  details > summary {
+    transition:
+      color 0.15s ease,
+      opacity 0.15s ease;
+  }
+  details > summary:hover {
+    color: var(--clr-active);
+  }
+  details > summary:active {
+    opacity: 0.78;
+  }
   details.legal-accordion,
   :is(.entry-description, .talent-body, .article-content) details:not([class]) {
     background: var(--clr-bg);
@@ -167,6 +179,8 @@
   .entry-description h2,
   .entry-description h3,
   .entry-description h4,
+  .entry-description
+    :is(.prose-heading-as-h2, .prose-heading-as-h3, .prose-heading-as-h4),
   .talent-body h1,
   .talent-body h2,
   .talent-body h3,
@@ -184,44 +198,67 @@
     font-size: var(--fs-xl);
   }
   .entry-description h2,
+  .entry-description .prose-heading-as-h2,
   .talent-body h2 {
     font-size: var(--fs-lg);
   }
   .entry-description h3,
+  .entry-description .prose-heading-as-h3,
   .talent-body h3 {
     font-size: var(--fs-md);
   }
   .entry-description h4,
+  .entry-description .prose-heading-as-h4,
   .talent-body h4 {
     font-size: var(--fs-base);
   }
+  .entry-description :is(.prose-heading-as-h5, .prose-heading-as-h6) {
+    font-family: var(--font-body);
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    letter-spacing: normal;
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: inherit;
+  }
 
-  /* Markdown headings carry no class; component headings keep their own size. */
-  .article-content .content-body :is(h1, h2, h3, h4, h5, h6):not([class]) {
+  /* Markdown headings carry no class (except normalized visual-size classes); component headings keep their own size. */
+  .article-content .content-body :is(h1, h2, h3, h4, h5, h6):not([class]),
+  .article-content
+    .content-body
+    :is(
+      .prose-heading-as-h2,
+      .prose-heading-as-h3,
+      .prose-heading-as-h4,
+      .prose-heading-as-h5,
+      .prose-heading-as-h6
+    ) {
     line-height: 1.25;
   }
   .article-content .content-body h1:not([class]) {
     font-size: calc(var(--fs-h1) * var(--content-scale));
   }
-  .article-content .content-body h2:not([class]) {
+  .article-content .content-body :is(h2:not([class]), .prose-heading-as-h2) {
     font-size: calc(var(--fs-h2) * var(--content-scale));
     margin-top: var(--sp-7);
   }
-  .article-content .content-body h3:not([class]) {
+  .article-content .content-body :is(h3:not([class]), .prose-heading-as-h3) {
     font-size: calc(var(--fs-h3) * var(--content-scale));
     margin-top: var(--sp-6);
   }
-  .article-content .content-body h4:not([class]) {
+  .article-content .content-body :is(h4:not([class]), .prose-heading-as-h4) {
     font-size: var(--fs-body);
   }
-  .article-content .content-body h5:not([class]) {
+  .article-content .content-body :is(h5:not([class]), .prose-heading-as-h5) {
     font-family: var(--font-body);
     font-size: var(--fs-body);
     font-weight: 600;
     color: var(--clr-text);
+    letter-spacing: normal;
     margin: 1em 0 0.35em;
   }
-  .article-content .content-body h6:not([class]) {
+  .article-content .content-body :is(h6:not([class]), .prose-heading-as-h6) {
     font-family: var(--font-display);
     font-size: var(--fs-sm);
     font-weight: 700;
@@ -231,7 +268,7 @@
     margin: 1em 0 0.35em;
   }
   .article-content .content-body h1:not([class]),
-  .article-content .content-body h2:not([class]) {
+  .article-content .content-body :is(h2:not([class]), .prose-heading-as-h2) {
     border-bottom: 1px solid var(--clr-border);
     padding-bottom: 0.35rem;
   }

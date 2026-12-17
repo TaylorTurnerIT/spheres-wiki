@@ -9,6 +9,8 @@ import {
   DEFAULT_CONTENT_SCALE,
   normalizeCardView,
   normalizeContentScale,
+  readStoredCardView,
+  readStoredContentScale,
   syncSharedUiCookie,
 } from "@/core/lib/preferencesUi";
 import { publisherSlug } from "@/spheres/lib/bookCuration";
@@ -362,9 +364,20 @@ function parseHiddenPublishers(raw: string | null): string[] {
   }
 }
 
+/** Options for {@link readPreferences}. */
+interface ReadPreferencesOptions {
+  /**
+   * Whether to fall back to the cross-subdomain `sw_ui` cookie (`document.cookie`)
+   * for UI layout prefs (`contentScale`, `sphereCardView`). Disable on hot filter
+   * paths that only inspect content visibility rules to avoid repeated cookie IPC.
+   */
+  includeUiCookie?: boolean;
+}
+
 /** Read the active preference state from storage, migrating legacy `pref:*` keys if present. */
 export function readPreferences(
   storage?: ReadableStorage | null,
+  options: ReadPreferencesOptions = {},
 ): ContentPreferences {
   const prefs = buildDefaultPreferences();
   const store = resolveStorage<ReadableStorage>(storage);
@@ -381,12 +394,18 @@ export function readPreferences(
     if (storedEdition === "original" || storedEdition === "ultimate") {
       prefs.powerEdition = storedEdition;
     }
-    prefs.contentScale = normalizeContentScale(
-      store.getItem(PREF_KEYS.contentScale),
-    );
-    prefs.sphereCardView = normalizeSphereCardView(
-      store.getItem(PREF_KEYS.sphereCardView),
-    );
+    const includeUiCookie =
+      options.includeUiCookie !== false && storage === undefined;
+    const needsCookieFallback =
+      includeUiCookie &&
+      (store.getItem(PREF_KEYS.contentScale) === null ||
+        store.getItem(PREF_KEYS.sphereCardView) === null);
+    const cookieString =
+      needsCookieFallback && typeof document !== "undefined"
+        ? document.cookie
+        : "";
+    prefs.contentScale = readStoredContentScale(store, cookieString);
+    prefs.sphereCardView = readStoredCardView(store, cookieString);
     prefs.showUnverifiedImports =
       store.getItem(PREF_KEYS.showUnverifiedImports) === "true";
     migrateLegacyPreferences(store, prefs);
@@ -495,6 +514,12 @@ export function resetAllPreferences(
     } catch {
       // Ignore storage access failures in restricted environments.
     }
+  }
+  if (storage === undefined) {
+    syncSharedUiCookie(
+      { scale: DEFAULT_CONTENT_SCALE, cardView: DEFAULT_CARD_VIEW },
+      wikiThemeConfig.sharedCookieDomain,
+    );
   }
   return buildDefaultPreferences();
 }

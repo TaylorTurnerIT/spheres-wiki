@@ -11,10 +11,11 @@ import {
   sourceBookInitials,
 } from "@/core/content/identity";
 import { contentEntryKey } from "@/core/lib/entryKey";
+import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
 import type { PowerEdition } from "@/spheres/types";
 import { SPHERES_PLUGIN_REGISTRY } from "@/spheres/wikiPlugins";
 
-export { contentEntryKey, sourceBookInitials };
+export { canonicalSphereId, contentEntryKey, sourceBookInitials };
 
 type IdentityEntry = {
   type: string;
@@ -37,18 +38,6 @@ type AssignedIdentityRecord<T extends IdentityEntry = IdentityEntry> =
   IdentityRecord<T> & {
     originalId: string;
   };
-
-/**
- * Resolve a sphere's canonical un-suffixed id for shared tags and icons.
- * Uses an explicit canonical id recorded at identity assignment when present,
- * and falls back to stripping `-sop` suffixes for direct callers/tests.
- */
-export function canonicalSphereId(
-  sphereId: string,
-  canonical?: string,
-): string {
-  return canonical || sphereId.replace(/-(?:sop|usop)(?:-\d+)?$/, "");
-}
 
 /**
  * Resolve a class's canonical un-suffixed id for pairing across editions.

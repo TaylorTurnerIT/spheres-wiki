@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
 import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
 import { buildArticleEditionCounterparts } from "@/spheres/lib/articleRoutes";
 import { resolveEntryStore } from "@/spheres/entryStore";
@@ -53,6 +54,10 @@ const supersededByPolished = supersededByPolishedChecker(
   articleMap.values(),
   bookMetaMap,
 )(article);
+const patchBookTitles = resolvePatchBookTitles(
+  store.patchBooksOf("article", article.system, article.id),
+  bookMetaMap,
+);
 ---
 
 <ArticlePage
@@ -62,6 +67,7 @@ const supersededByPolished = supersededByPolishedChecker(
   headings={allHeadings}
   edition={hasEditionUi(edition) ? edition : undefined}
   supersededByPolished={supersededByPolished}
+  patchBookTitles={patchBookTitles}
 >
   <Content />
   <slot />

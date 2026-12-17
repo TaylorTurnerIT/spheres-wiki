@@ -8,6 +8,7 @@ import {
   normalizeContentScale,
   readSharedUiCookie,
   readStoredCardView,
+  readStoredContentScale,
   resolveSharedCookieDomain,
   SHARED_UI_COOKIE_NAME,
   UI_PREF_KEYS,
@@ -74,5 +75,18 @@ describe("core preferencesUi", () => {
     )[0];
     expect(readStoredCardView(emptyStore, cookie)).toBe("compact");
     expect(readStoredCardView(emptyStore, "")).toBe("full");
+  });
+
+  it("reads stored content scale from localStorage first and falls back to cookie", () => {
+    const store = {
+      getItem: (key: string) =>
+        key === UI_PREF_KEYS.contentScale ? "115" : null,
+    };
+    expect(readStoredContentScale(store, "")).toBe(115);
+
+    const emptyStore = { getItem: () => null };
+    const cookie = formatSharedUiCookie({ scale: 120 }, null).split(";")[0];
+    expect(readStoredContentScale(emptyStore, cookie)).toBe(120);
+    expect(readStoredContentScale(emptyStore, "")).toBe(100);
   });
 });

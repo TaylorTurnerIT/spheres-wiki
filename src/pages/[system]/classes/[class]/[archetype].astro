@@ -2,7 +2,10 @@
 import { render } from 'astro:content';
 import { url } from "@/core/lib/url";
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import ErrataNotice from '@/core/components/ErrataNotice.astro';
 import SourceBookCallout from '@/core/components/SourceBookCallout.astro';
+import { resolvePatchBookTitles } from '@/core/lib/bookCuration';
+import { renderEmbeddedMarkdownBody } from '@/spheres/lib/renderBody';
 import TableOfContents from '@/core/components/TableOfContents.astro';
 import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
@@ -61,6 +64,7 @@ interface Props {
   sourceBook: BookMeta | undefined;
   tagMap: ReadonlyMap<string, TagEntry>;
   bookMetaMap: ReadonlyMap<string, BookMeta>;
+  patchBooks: readonly string[];
   edition?: EditionInfo;
   /** Polished reworks replace this archetype, its traits, or its feats */
   superseded: { archetype: boolean; traits: Set<string>; feats: Set<string> };
@@ -275,6 +279,7 @@ export async function getStaticPaths() {
           sourceBook: bookMetaMap.get(archetype.sourceBook),
           tagMap,
           bookMetaMap,
+          patchBooks: store.patchBooksOf('archetype', archetype.system, archetype.id),
           edition,
           superseded: {
             archetype: isArchetypeSuperseded(archetype),
@@ -306,6 +311,7 @@ const {
   sourceBook,
   tagMap,
   bookMetaMap,
+  patchBooks,
   edition,
   superseded,
 } = Astro.props;
@@ -317,31 +323,66 @@ async function renderEntryContent(collEntry: any): Promise<any> {
   return collEntry ? (await render(collEntry)).Content : null;
 }
 
-const ArchetypeContent = await renderEntryContent(archetypeCollEntry);
-
-type RenderedFeature = { feature: ArchetypeFeatureEntry; Content: any };
-const featureRendered: RenderedFeature[] = await Promise.all(
-  features.map(async (feature) => ({
-    feature,
-    Content: await renderEntryContent(featureCollEntries.get(feature.id)),
-  })),
+const archetypeEdition = resolveEffectivePowerEdition(
+  sourceBook,
+  archetype.edition,
+  archetype.system,
 );
 
-type RenderedTrait = { trait: ClassTraitEntry; Content: any };
-const traitsRendered: RenderedTrait[] = await Promise.all(
-  associatedTraits.map(async (trait) => {
-    const collEntry = associatedTraitsColl.get(trait.id);
-    const { Content } = collEntry ? await render(collEntry) : { Content: null };
-    return { trait, Content };
+const ArchetypeContent = await renderEntryContent(archetypeCollEntry);
+
+type RenderedFeature = { feature: ArchetypeFeatureEntry; Content: any; bodyHtml?: string };
+const featureRendered: RenderedFeature[] = await Promise.all(
+  features.map(async (feature) => {
+    const rendered = await renderEmbeddedMarkdownBody(
+      featureCollEntries.get(feature.id),
+      render,
+      {
+        edition: feature.edition ?? archetypeEdition,
+        system: feature.system,
+        minHeadingDepth: 4,
+        headingIdPrefix: feature.id,
+      },
+    );
+    return {
+      feature,
+      Content: rendered.Content,
+      bodyHtml: rendered.bodyHtml,
+    };
   }),
 );
 
-type RenderedFeat = { feat: FeatEntry; Content: any };
+type RenderedTrait = { trait: ClassTraitEntry; Content: any; bodyHtml?: string };
+const traitsRendered: RenderedTrait[] = await Promise.all(
+  associatedTraits.map(async (trait) => {
+    const rendered = await renderEmbeddedMarkdownBody(
+      associatedTraitsColl.get(trait.id),
+      render,
+      {
+        edition: trait.edition ?? archetypeEdition,
+        system: trait.system,
+        minHeadingDepth: 4,
+        headingIdPrefix: trait.id,
+      },
+    );
+    return { trait, Content: rendered.Content, bodyHtml: rendered.bodyHtml };
+  }),
+);
+
+type RenderedFeat = { feat: FeatEntry; Content: any; bodyHtml?: string };
 const featsRendered: RenderedFeat[] = await Promise.all(
   associatedFeats.map(async (feat) => {
-    const collEntry = associatedFeatsColl.get(feat.id);
-    const { Content } = collEntry ? await render(collEntry) : { Content: null };
-    return { feat, Content };
+    const rendered = await renderEmbeddedMarkdownBody(
+      associatedFeatsColl.get(feat.id),
+      render,
+      {
+        edition: feat.edition ?? archetypeEdition,
+        system: feat.system,
+        minHeadingDepth: 4,
+        headingIdPrefix: feat.id,
+      },
+    );
+    return { feat, Content: rendered.Content, bodyHtml: rendered.bodyHtml };
   }),
 );
 
@@ -410,11 +451,7 @@ const archetypeProvenance = compactProvenance(
     supersededByPolished: superseded.archetype,
   }),
 );
-const archetypeEdition = resolveEffectivePowerEdition(
-  sourceBook,
-  archetype.edition,
-  archetype.system,
-);
+const patchBookTitles = resolvePatchBookTitles(patchBooks, bookMetaMap);
 const browseClassArchetypesHref =
   cls.system === 'pf1e'
     ? url(
@@ -434,9 +471,10 @@ const crumbs = [
     : { label: cls.name },
   { label: archetype.name },
 ];
-const traitCards = traitsRendered.map(({ trait, Content }) => ({
+const traitCards = traitsRendered.map(({ trait, Content, bodyHtml }) => ({
   trait,
   Content,
+  bodyHtml,
   href: url(classTraitDetailPath(trait)),
   sourceBookTitle: bookMetaMap.get(trait.sourceBook)?.title,
   tagIds: buildOrderedTagIds(trait, bookMetaMap, tagMap, {}),
@@ -501,7 +539,7 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
         <h2 class="section-title">Archetype Features</h2>
       )}
 
-      {featureRendered.map(({ feature, Content: FeatureContent }) => (
+      {featureRendered.map(({ feature, Content: FeatureContent, bodyHtml }) => (
         <EntryCard
           id={feature.id}
           name={feature.name}
@@ -509,6 +547,7 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
           sourceBookTitle={bookMetaMap.get(feature.sourceBook)?.title}
           tagIds={buildOrderedTagIds(feature, bookMetaMap, tagMap, {})}
           Content={FeatureContent}
+          bodyHtml={bodyHtml}
           metadata={featureMetadata(feature)}
           tagMap={tagMap}
           bookMetaMap={bookMetaMap}
@@ -527,6 +566,7 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
                 sourceBookTitle={card.sourceBookTitle}
                 tagIds={card.tagIds}
                 Content={card.Content}
+                bodyHtml={card.bodyHtml}
                 metadata={card.metadata}
                 tagMap={tagMap}
                 bookMetaMap={bookMetaMap}
@@ -542,7 +582,7 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
         <div class="section-group">
           <h2 class="section-title" id="associated-feats">Associated Feats</h2>
           <div class="associated-section">
-            {featsRendered.map(({ feat, Content: FeatContent }) => (
+            {featsRendered.map(({ feat, Content: FeatContent, bodyHtml }) => (
               <EntryCard
                 id={feat.id}
                 name={feat.name}
@@ -550,6 +590,7 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
                 sourceBookTitle={bookMetaMap.get(feat.sourceBook)?.title}
                 tagIds={buildOrderedTagIds(feat, bookMetaMap, tagMap, {})}
                 Content={FeatContent}
+                bodyHtml={bodyHtml}
                 tagMap={tagMap}
                 bookMetaMap={bookMetaMap}
                 system={feat.system}
@@ -571,6 +612,9 @@ const traitCards = traitsRendered.map(({ trait, Content }) => ({
 
     <aside class:list={["right-rail", hasOutline && "has-mobile-outline"]} aria-label="Page contents">
       <TableOfContents overview={tocOverview} groups={tocGroups} />
+      {patchBookTitles.map((bookTitle) => (
+        <ErrataNotice bookTitle={bookTitle} />
+      ))}
       <SourceBookCallout book={sourceBook} />
     </aside>
   </div>

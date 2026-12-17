@@ -5,6 +5,7 @@ import RefCard from '@/spheres/components/RefCard.astro';
 import HomeIndexBox from '@/spheres/components/HomeIndexBox.astro';
 import HomeTopicDirectory from '@/spheres/components/HomeTopicDirectory.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
+import RecentJumpStrip from '@/core/components/RecentJumpStrip.astro';
 import { isPrestigeClass } from '@/pf1e/lib/classProgression';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import type { ArticleEntry, ClassEntry, SphereEntry } from '@/spheres/types';
@@ -111,6 +112,7 @@ const wikiSubtitle = latestChange
       </div>
       <div id="hero-search-results" class="search-results-dropdown hero-results-dropdown" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
     </div>
+    <RecentJumpStrip id="hero-recent-jump" variant="hero" />
   </div>
 
   <SectionHeading label="Quick Reference — All Spheres" />
@@ -237,7 +239,7 @@ const wikiSubtitle = latestChange
     align-items: center;
     gap: 12px;
     background: var(--clr-bg);
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     padding: 0 14px 0 18px;
     height: 52px;
@@ -324,8 +326,15 @@ const wikiSubtitle = latestChange
       padding: 0 12px 0 14px;
     }
 
+    .hero-search-icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      margin-left: -10px;
+    }
+
     .hero-search-bar input {
       font-size: var(--fs-input-mobile);
+      min-height: 44px;
     }
   }
 </style>

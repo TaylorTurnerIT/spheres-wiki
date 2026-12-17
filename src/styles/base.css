@@ -145,4 +145,68 @@
     font-size: inherit;
     font-weight: inherit;
   }
+
+  /* ── Form controls: checkboxes & radios (WCAG 1.4.11 >= 3.0:1) ─ */
+  input:where([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    background: var(--clr-surface);
+    border: 1.5px solid var(--clr-control-border);
+    cursor: pointer;
+    vertical-align: middle;
+    transition:
+      background-color 0.12s ease,
+      border-color 0.12s ease;
+  }
+  input:where([type="checkbox"]) {
+    border-radius: var(--radius-sm);
+  }
+  input:where([type="radio"]) {
+    border-radius: var(--radius-pill);
+  }
+  input:where([type="checkbox"])::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.35rem;
+    border-left: 2px solid var(--clr-bg);
+    border-bottom: 2px solid var(--clr-bg);
+    transform: translateY(-0.05rem) rotate(-45deg) scale(0);
+    transition: transform 0.1s ease;
+  }
+  input:where([type="radio"])::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--clr-bg);
+    transform: scale(0);
+    transition: transform 0.1s ease;
+  }
+  input:where([type="checkbox"], [type="radio"]):checked {
+    background: var(--clr-active);
+    border-color: var(--clr-active);
+    color: var(--clr-bg);
+  }
+  input:where([type="checkbox"]):checked::before {
+    transform: translateY(-0.05rem) rotate(-45deg) scale(1);
+  }
+  input:where([type="radio"]):checked::before {
+    transform: scale(1);
+  }
+  input:where([type="checkbox"], [type="radio"]):disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    input:where([type="checkbox"], [type="radio"]) {
+      appearance: auto;
+      -webkit-appearance: auto;
+    }
+  }
 }

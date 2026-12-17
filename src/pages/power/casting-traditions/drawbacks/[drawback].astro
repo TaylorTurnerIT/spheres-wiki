@@ -18,6 +18,7 @@ import {
   supersededSphereIdsByPolished,
 } from "@/spheres/lib/editionCounterparts";
 import { canonicalSphereId } from "@/spheres/lib/entryIdentity";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
 import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type { BookMeta, BoonEntry, DrawbackEntry, SphereEntry, TagEntry } from "@/spheres/types";
@@ -142,9 +143,16 @@ const {
 } = Astro.props;
 
 const sysConfig = resolveSystem("power")!;
-const rendered = collEntry ? await render(collEntry) : null;
-const DrawbackContent = rendered?.Content ?? null;
-const headings = rendered?.headings ?? [];
+const {
+  Content: DrawbackContent,
+  bodyHtml: drawbackHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? drawback.edition,
+  system: drawback.system,
+  minHeadingDepth: 2,
+});
 const orderedTagIds = buildOrderedTagIds(drawback, bookMetaMap, tagMap);
 const tabHref = url(`/power/casting-traditions/#${drawbackTabAnchor(drawback)}`);
 const tabLabel =
@@ -190,9 +198,10 @@ const entryLists = [
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={DrawbackContent}
+  bodyHtml={drawbackHtml}
   headings={headings}
   summary={drawback.summary}
-  body={collEntry?.body}
+  body={cleanBody}
   patchBooks={patchBooks}
   metadata={buildDrawbackMetadata(drawback)}
   entryLists={entryLists}

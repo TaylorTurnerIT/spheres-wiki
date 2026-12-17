@@ -9,6 +9,7 @@ import rehypeRaw from "rehype-raw";
 import { parse as parseYaml } from "yaml";
 import { vanillaExtractIntegration } from "./src/core/astro/vanillaExtractIntegration.ts";
 import { wikiConfigIntegration } from "./src/core/astro/wikiConfigIntegration.ts";
+import rehypeNormalizeHeadings from "./src/core/lib/rehypeNormalizeHeadings.ts";
 import rehypeSanitizeContent from "./src/core/lib/rehypeSanitizeContent.ts";
 import rehypeScopeSubentryHeadingIds from "./src/core/lib/rehypeScopeSubentryHeadingIds.ts";
 import rehypeTableScroll from "./src/core/lib/rehypeTableScroll.ts";
@@ -39,6 +40,9 @@ const yamlPlugin = {
 };
 
 const siteBase = "/";
+
+const TOP_LEVEL_H2_CONTENT_RE =
+  /(?:^|\/)(?:articles\/(?:.+\/)?[^/]+|spheres\/[^/]+|classes\/[^/]+|archetypes\/[^/]+|tags\/[^/]+)\.md$/;
 
 const rawDevHost = process.env.DEV_HOST?.trim();
 const devHost = !rawDevHost
@@ -86,6 +90,13 @@ export default defineConfig({
       rehypePlugins: [
         rehypeRaw,
         rehypeSanitizeContent,
+        [
+          rehypeNormalizeHeadings,
+          {
+            resolveMinDepth: (filePath) =>
+              TOP_LEVEL_H2_CONTENT_RE.test(filePath) ? 2 : null,
+          },
+        ],
         rehypeScopeSubentryHeadingIds,
         rehypeTableScroll,
       ],
@@ -100,6 +111,7 @@ export default defineConfig({
       themeConfigPath: fileURLToPath(
         new URL("./src/config/wiki.theme.config.ts", import.meta.url),
       ),
+      coversDir: fileURLToPath(new URL("./src/assets/covers", import.meta.url)),
     }),
     sitemap({
       filter: (page) =>

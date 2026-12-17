@@ -124,11 +124,18 @@ const DRS_DISCORD_DESC =
     color: var(--clr-text);
     text-decoration: none;
     position: relative;
-    transition: border-color 0.2s, background 0.2s;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      transform 0.1s ease;
   }
   .pub-btn:hover {
     border-color: var(--clr-brand);
     background: color-mix(in srgb, var(--clr-brand) 5%, var(--clr-surface));
+  }
+  .pub-btn:active {
+    transform: scale(0.98);
+    border-color: var(--clr-brand);
   }
   .pub-logo {
     width: 32px;

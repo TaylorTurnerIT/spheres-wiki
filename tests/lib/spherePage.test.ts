@@ -18,11 +18,14 @@ import {
   buildSphereFilterFacets,
   buildSphereMetaDescription,
   collectDualSpheres,
+  collectSphereArchetypes,
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
 } from "../../src/spheres/lib/spherePage";
 import type {
+  ArchetypeEntry,
   BookMeta,
+  ClassEntry,
   DrawbackEntry,
   FeatEntry,
   SphereEntry,
@@ -839,20 +842,19 @@ function mountSphereFixture(): void {
             <div class="entry-header-main">
               <div class="talent-header-top">
                 <h3 class="entry-card-heading">
-                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="shapeshift-card-body">
-                    <span class="talent-name">Shapeshift</span>
-                  </button>
+                  <a href="/power/alteration/shapeshift/" class="talent-name">Shapeshift</a>
                 </h3>
               </div>
               <div class="talent-header-bottom">
                 <a href="/tags/base-ability/" class="tag-wrapper talent-tag" data-tag="base-ability">Base Ability</a>
               </div>
-              <span class="entry-card-preview">Change a creature into a new form.</span>
             </div>
             <span class="talent-source">Ultimate Spheres of Power</span>
-            <a href="/power/alteration/shapeshift/" class="entry-header-detail-link">Full page</a>
-            <span class="entry-chevron" aria-hidden="true"></span>
+            <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="shapeshift-card-body" aria-label="Toggle Shapeshift">
+              <span class="entry-chevron" aria-hidden="true"></span>
+            </button>
           </div>
+          <span class="entry-card-preview">Change a creature into a new form.</span>
           <div class="entry-card-body" id="shapeshift-card-body">
             <div class="entry-description"><p>Change a creature into a new form.</p></div>
           </div>
@@ -897,9 +899,7 @@ function mountSphereFixture(): void {
                   <div class="entry-header-main">
                     <div class="talent-header-top">
                       <h3 class="entry-card-heading">
-                        <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="aberrant-body-card-body">
-                          <span class="talent-name">Aberrant Body</span>
-                        </button>
+                        <a href="/power/alteration/aberrant-body/" class="talent-name">Aberrant Body</a>
                       </h3>
                     </div>
                     <div class="talent-header-bottom">
@@ -907,9 +907,11 @@ function mountSphereFixture(): void {
                     </div>
                   </div>
                   <span class="talent-source">Ultimate Spheres of Power</span>
-                  <a href="/power/alteration/aberrant-body/" class="entry-header-detail-link">Full page</a>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="aberrant-body-card-body" aria-label="Toggle Aberrant Body">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
+                <span class="entry-card-preview">Acid spit and many eyes.</span>
                 <div class="entry-card-body" id="aberrant-body-card-body">
                   <div class="entry-description"><p>Acid spit and many eyes.</p><ul><li>Cannot be flanked.</li></ul></div>
                   <button type="button" class="entry-copy-btn" data-anchor-copy="aberrant-body" data-anchor-name="Aberrant Body"><svg><use href="#ui-link"></use></svg><span class="entry-copy-label">Copy link</span></button>
@@ -920,12 +922,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="cosmic-body-card-body">
-                        <span class="talent-name">Cosmic Body</span>
-                      </button>
+                      <a href="/power/alteration/cosmic-body/" class="talent-name">Cosmic Body</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="cosmic-body-card-body" aria-label="Toggle Cosmic Body">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="cosmic-body-card-body">
                   <div class="entry-description">Starlight cosmic resilience.</div>
@@ -944,12 +946,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="explosive-shape-card-body">
-                        <span class="talent-name">Explosive Shape</span>
-                      </button>
+                      <a href="/power/alteration/explosive-shape/" class="talent-name">Explosive Shape</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="explosive-shape-card-body" aria-label="Toggle Explosive Shape">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="explosive-shape-card-body">
                   <div class="entry-description">Explosive shapeshift burst.</div>
@@ -970,12 +972,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="false" aria-controls="drawback-lycanthropic-card-body">
-                        <span class="talent-name">Lycanthropic</span>
-                      </button>
+                      <a href="/power/casting-traditions/drawbacks/lycanthropic/" class="talent-name">Lycanthropic</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="false" aria-controls="drawback-lycanthropic-card-body" aria-label="Toggle Lycanthropic">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="drawback-lycanthropic-card-body" hidden="until-found">
                   <div class="entry-description">Shapeshift yourself only.</div>
@@ -1194,31 +1196,31 @@ describe("spherePageClient interactions", () => {
     );
   });
 
-  it("toggles cards on disclosure button click without hijacking tag or detail links, and opens on beforematch", () => {
+  it("toggles cards on disclosure button click without hijacking title or tag links, and opens on beforematch", () => {
     initializeSpherePage();
     const card = document.getElementById("aberrant-body") as HTMLElement;
     const toggle = card.querySelector<HTMLButtonElement>(".entry-card-toggle");
+    const titleLink = card.querySelector<HTMLAnchorElement>("a.talent-name");
     const tagLink = card.querySelector<HTMLAnchorElement>("a.talent-tag");
-    const detailLink = card.querySelector<HTMLAnchorElement>(
-      "a.entry-header-detail-link",
-    );
     const body = card.querySelector<HTMLElement>(".entry-card-body");
 
     expect(isFixtureCardOpen(card)).toBe(true);
 
-    // Clicking a tag pill or Full page link must not toggle the card.
+    // Clicking the title link or a tag pill must not toggle the card.
+    titleLink?.addEventListener("click", (event) => event.preventDefault());
     tagLink?.addEventListener("click", (event) => event.preventDefault());
-    detailLink?.addEventListener("click", (event) => event.preventDefault());
+    titleLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(true);
     tagLink?.click();
     expect(isFixtureCardOpen(card)).toBe(true);
-    detailLink?.click();
-    expect(isFixtureCardOpen(card)).toBe(true);
 
-    // Clicking the disclosure toggle collapses and re-expands the card.
+    // Clicking the disclosure toggle collapses the card.
     toggle?.click();
     expect(isFixtureCardOpen(card)).toBe(false);
 
-    // Clicking a tag pill on a collapsed card keeps it collapsed instead of opening it.
+    // Clicking the title link or a tag pill on a collapsed card keeps it collapsed so navigation runs cleanly.
+    titleLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(false);
     tagLink?.click();
     expect(isFixtureCardOpen(card)).toBe(false);
 
@@ -1659,8 +1661,9 @@ describe("spherePageClient interactions", () => {
       path.resolve(process.cwd(), "src/core/components/EntryCard.astro"),
       "utf8",
     );
-    expect(entryCardSrc).toContain("entry-header-detail-link");
-    expect(entryCardSrc).toContain("Full page");
+    expect(entryCardSrc).not.toContain("entry-header-detail-link");
+    expect(entryCardSrc).toContain("const showTitleLink = Boolean(href);");
+    expect(entryCardSrc).toContain(":global(.entry-detail-link)");
   });
 });
 
@@ -1800,5 +1803,327 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
     fullRadio.dispatchEvent(new Event("change"));
     expect(isFixtureCardOpen(baseCard)).toBe(true);
     expect(isFixtureCardOpen(drawbackCard)).toBe(false);
+  });
+
+  it("toggles cards from the sibling preview strip and summary bar while ensuring sphere-ready on open", () => {
+    localStorage.setItem("pref:sphere-card-view", "compact");
+    mountSphereFixture();
+    initializeSpherePage();
+
+    const pageRoot = document.querySelector<HTMLElement>("[data-sphere-page]");
+    const baseCard = document.getElementById("shapeshift") as HTMLElement;
+    const basePreview = baseCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-preview",
+    );
+    const catalogCard = document.getElementById("aberrant-body") as HTMLElement;
+    const catalogPreview = catalogCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-preview",
+    );
+    const catalogSummary = catalogCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-summary",
+    );
+
+    expect(basePreview).not.toBeNull();
+    expect(catalogPreview).not.toBeNull();
+    expect(isFixtureCardOpen(baseCard)).toBe(false);
+    expect(isFixtureCardOpen(catalogCard)).toBe(false);
+
+    // Clicking the sibling preview strip opens an inline base ability card and ensures sphereReady.
+    delete pageRoot?.dataset.sphereReady;
+    basePreview?.click();
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+    expect(pageRoot?.dataset.sphereReady).toBe("true");
+
+    // Clicking the sibling preview opens a catalog card; clicking the summary bar collapses it.
+    catalogPreview?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+    catalogSummary?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(false);
+
+    // Clicking the closed card frame padding around the preview opens it cleanly.
+    catalogCard.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+
+    // Clicking body prose inside an open card must not collapse it.
+    catalogCard.querySelector<HTMLElement>(".entry-description")?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+  });
+});
+
+describe("collectSphereArchetypes", () => {
+  const testBooks = new Map<string, BookMeta>([
+    [
+      "ultimate-spheres-of-power",
+      {
+        slug: "ultimate-spheres-of-power",
+        title: "Ultimate Spheres of Power",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2019-12-12",
+        edition: "ultimate",
+      },
+    ],
+    [
+      "shapeshifters-handbook",
+      {
+        slug: "shapeshifters-handbook",
+        title: "The Shapeshifter's Handbook",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2016-01-01",
+        edition: "original",
+      },
+    ],
+    [
+      "worldwalkers-handbook",
+      {
+        slug: "worldwalkers-handbook",
+        title: "Worldwalker's Handbook",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2018-01-01",
+        edition: "original",
+      },
+    ],
+    [
+      "spheres-of-might",
+      {
+        slug: "spheres-of-might",
+        title: "Spheres of Might",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2017-01-01",
+      },
+    ],
+    [
+      "diamond-polished-spheres-dark-sphere",
+      {
+        slug: "diamond-polished-spheres-dark-sphere",
+        title: "Diamond-Polished Spheres: Dark Sphere",
+        publisher: "Diamond Recreational Studios",
+        publishedDate: "2024-10-06",
+        edition: "polished",
+      },
+    ],
+  ]);
+
+  const altSphere: SphereEntry = {
+    ...alterationSphere,
+    sourceBook: "ultimate-spheres-of-power",
+  };
+  const altSopSphere: SphereEntry = {
+    type: "sphere",
+    id: "alteration-sop",
+    canonicalId: "alteration",
+    system: "power",
+    name: "Alteration",
+    icon: "alteration",
+    sourceBook: "shapeshifters-handbook",
+    tags: [],
+  };
+  const openHandSphere: SphereEntry = {
+    type: "sphere",
+    id: "open-hand",
+    system: "might",
+    name: "Open Hand",
+    icon: "open-hand",
+    sourceBook: "spheres-of-might",
+    tags: [],
+  };
+
+  const testSpheres = new Map<string, SphereEntry>([
+    ["power:alteration", altSphere],
+    ["power:alteration-sop", altSopSphere],
+    ["might:open-hand", openHandSphere],
+  ]);
+
+  const testClasses = new Map<string, ClassEntry>([
+    [
+      "power:shifter",
+      {
+        type: "class",
+        id: "shifter",
+        system: "power",
+        name: "Shifter",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+    ],
+    [
+      "power:shifter-sop",
+      {
+        type: "class",
+        id: "shifter-sop",
+        canonicalId: "shifter",
+        system: "power",
+        name: "Shifter",
+        sourceBook: "shapeshifters-handbook",
+        tags: [],
+      },
+    ],
+    [
+      "champions:sage",
+      {
+        type: "class",
+        id: "sage",
+        system: "champions",
+        name: "Sage",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+    ],
+    [
+      "pf1e:unchained-monk",
+      {
+        type: "class",
+        id: "unchained-monk",
+        system: "pf1e",
+        name: "Unchained Monk",
+        sourceBook: "pathfinder-unchained",
+        tags: [],
+      },
+    ],
+  ]);
+
+  it("matches cross-system archetypes, filters incompatible Power editions, and preserves provenance", () => {
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "warshifter",
+        name: "Warshifter",
+        system: "power",
+        className: "shifter",
+        spheres: ["alteration", "alteration"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "warshifter-tssh",
+        canonicalId: "warshifter",
+        name: "Warshifter",
+        system: "power",
+        className: "shifter-sop",
+        canonicalClassName: "shifter",
+        spheres: ["alteration-sop"],
+        sourceBook: "shapeshifters-handbook",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "battleshifter",
+        name: "Battleshifter",
+        system: "champions",
+        className: "sage",
+        spheres: ["alteration"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "polished-shifter",
+        canonicalId: "warshifter",
+        name: "Polished Warshifter",
+        system: "power",
+        className: "shifter",
+        spheres: ["alteration"],
+        sourceBook: "diamond-polished-spheres-dark-sphere",
+        tags: [],
+      },
+    ];
+
+    const ultResults = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      altSphere,
+      testClasses,
+      testBooks,
+      new Set(["power:warshifter"]),
+    );
+    expect(
+      ultResults.map((r) => [r.id, r.className, r.system, r.provenance]),
+    ).toEqual([
+      ["battleshifter", "Sage", "champions", "pub:drop-dead-studios"],
+      [
+        "polished-shifter",
+        "Shifter",
+        "power",
+        "pub:diamond-recreational-studios edition:polished",
+      ],
+      [
+        "warshifter",
+        "Shifter",
+        "power",
+        "pub:drop-dead-studios edition:ultimate superseded:polished",
+      ],
+    ]);
+
+    const origResults = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      altSopSphere,
+      testClasses,
+      testBooks,
+    );
+    expect(origResults.map((r) => [r.id, r.provenance])).toEqual([
+      ["battleshifter", "pub:drop-dead-studios"],
+      ["warshifter-tssh", "pub:drop-dead-studios edition:original"],
+    ]);
+  });
+
+  it("deduplicates same-edition canonical archetype reprints on edition-neutral spheres", () => {
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "drifting-lotus-usop",
+        canonicalId: "drifting-lotus",
+        name: "Drifting Lotus",
+        system: "champions",
+        className: "unchained-monk",
+        spheres: ["open-hand"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "drifting-lotus",
+        name: "Drifting Lotus",
+        system: "champions",
+        className: "unchained-monk",
+        spheres: ["open-hand"],
+        sourceBook: "worldwalkers-handbook",
+        tags: [],
+      },
+    ];
+
+    const results = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      openHandSphere,
+      testClasses,
+      testBooks,
+    );
+    expect(results).toHaveLength(1);
+    expect(results[0].id).toBe("drifting-lotus");
+    expect(results[0].href).toBe(
+      "/champions/classes/unchained-monk/drifting-lotus/",
+    );
+    expect(results[0].className).toBe("Unchained Monk");
+  });
+
+  it("wires Associated Archetypes into SphereRelatedSections and sphere TOC", () => {
+    const spherePageSrc = readFileSync(
+      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+      "utf8",
+    );
+    const relatedSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "src/spheres/components/SphereRelatedSections.astro",
+      ),
+      "utf8",
+    );
+    expect(spherePageSrc).toContain("collectSphereArchetypes");
+    expect(spherePageSrc).toContain("associated-archetypes");
+    expect(spherePageSrc).toContain("Associated Archetypes");
+    expect(relatedSrc).toContain('id="associated-archetypes"');
+    expect(relatedSrc).toContain("data-pref-system=");
+    expect(relatedSrc).toContain("data-pref-provenance=");
   });
 });

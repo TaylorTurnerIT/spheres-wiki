@@ -1,0 +1,173 @@
+// Client-safe decoder for the compact /search/data.json payload.
+// Kept separate from `searchManifest.ts` so client scripts never pull build-time code.
+
+export interface CompactSearchManifestEntry {
+  url: string;
+  title: string;
+  system: string;
+  type: string;
+  sphere?: string;
+  tags?: string;
+  provenance?: string;
+  subtitle?: string;
+}
+
+export interface CompactSearchManifest {
+  readonly v: 2;
+  readonly sys: readonly string[];
+  readonly tp: readonly string[];
+  readonly sph: readonly string[];
+  readonly prov: readonly string[];
+  readonly sub: readonly string[];
+  readonly pfx: readonly string[];
+  readonly tagIds: readonly string[];
+  readonly tagCombos: readonly (readonly number[])[];
+  readonly ctx: readonly (readonly [number, number, number, number, number])[];
+  readonly c: {
+    readonly ctx: readonly number[];
+    readonly tag: readonly number[];
+    readonly sub: readonly number[];
+    readonly title: readonly string[];
+    readonly slug: readonly (string | 0)[];
+  };
+}
+
+/** Canonical slug derived from an entry title for URL elision. */
+export function slugifyManifestTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function hasCompactDicts(p: Record<string, unknown>): boolean {
+  return (
+    Array.isArray(p.sys) &&
+    Array.isArray(p.tp) &&
+    Array.isArray(p.sph) &&
+    Array.isArray(p.prov) &&
+    Array.isArray(p.sub) &&
+    Array.isArray(p.pfx) &&
+    Array.isArray(p.tagIds) &&
+    Array.isArray(p.tagCombos) &&
+    Array.isArray(p.ctx)
+  );
+}
+
+/** Type guard verifying the structural integrity of a v2 compact manifest payload. */
+export function isCompactSearchManifest(
+  payload: unknown,
+): payload is CompactSearchManifest {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return false;
+  }
+  const p = payload as Record<string, unknown>;
+  if (p.v !== 2 || !hasCompactDicts(p)) return false;
+  if (!p.c || typeof p.c !== "object" || Array.isArray(p.c)) return false;
+  const c = p.c as Record<string, unknown>;
+  if (
+    !Array.isArray(c.ctx) ||
+    !Array.isArray(c.tag) ||
+    !Array.isArray(c.sub) ||
+    !Array.isArray(c.title) ||
+    !Array.isArray(c.slug)
+  ) {
+    return false;
+  }
+  const len = c.title.length;
+  return (
+    c.ctx.length === len &&
+    c.tag.length === len &&
+    c.slug.length === len &&
+    c.sub.length % 2 === 0
+  );
+}
+
+function resolveTagCombos(
+  tagIds: readonly string[],
+  tagCombos: readonly (readonly number[])[],
+): string[] {
+  return tagCombos.map((combo) =>
+    combo
+      .map((idx) => tagIds[idx] ?? "")
+      .filter(Boolean)
+      .join(", "),
+  );
+}
+
+function resolveSparseSubtitles(
+  subDict: readonly string[],
+  sparsePairs: readonly number[],
+): Map<number, string> {
+  const out = new Map<number, string>();
+  for (let i = 0; i < sparsePairs.length; i += 2) {
+    const rowIdx = sparsePairs[i];
+    const subIdx = sparsePairs[i + 1];
+    const value = subDict[subIdx];
+    if (value !== undefined) out.set(rowIdx, value);
+  }
+  return out;
+}
+
+function decodeRow(
+  index: number,
+  manifest: CompactSearchManifest,
+  tagComboStrings: readonly string[],
+  subtitles: ReadonlyMap<number, string>,
+): CompactSearchManifestEntry {
+  const tuple = manifest.ctx[manifest.c.ctx[index]];
+  if (!tuple) throw new Error("Invalid search manifest payload");
+  const [pfxIdx, sysIdx, tpIdx, sphIdx, provIdx] = tuple;
+  const title = manifest.c.title[index];
+  const system = manifest.sys[sysIdx];
+  const type = manifest.tp[tpIdx];
+  if (
+    typeof title !== "string" ||
+    typeof system !== "string" ||
+    typeof type !== "string"
+  ) {
+    throw new Error("Invalid search manifest payload");
+  }
+  const rawSlug = manifest.c.slug[index];
+  if (rawSlug !== 0 && typeof rawSlug !== "string") {
+    throw new Error("Invalid search manifest payload");
+  }
+  const pfx = pfxIdx >= 0 ? (manifest.pfx[pfxIdx] ?? "") : "";
+  const slug = rawSlug === 0 ? slugifyManifestTitle(title) : rawSlug;
+  const url = pfx ? `${pfx}${slug}/` : slug;
+  const entry: CompactSearchManifestEntry = { url, title, system, type };
+
+  const sphere = sphIdx >= 0 ? manifest.sph[sphIdx] : undefined;
+  if (sphere) entry.sphere = sphere;
+
+  const tagIdx = manifest.c.tag[index];
+  const tags = tagIdx >= 0 ? tagComboStrings[tagIdx] : "";
+  if (tags) entry.tags = tags;
+
+  const provenance = provIdx >= 0 ? manifest.prov[provIdx] : undefined;
+  if (provenance) entry.provenance = provenance;
+
+  const subtitle = subtitles.get(index);
+  if (subtitle) entry.subtitle = subtitle;
+
+  return entry;
+}
+
+/** Decode a v2 compact manifest payload back into standard manifest entries. */
+export function decodeCompactSearchManifest(
+  payload: unknown,
+): CompactSearchManifestEntry[] {
+  if (!isCompactSearchManifest(payload)) {
+    throw new Error("Invalid search manifest payload");
+  }
+  const tagComboStrings = resolveTagCombos(payload.tagIds, payload.tagCombos);
+  const subtitles = resolveSparseSubtitles(payload.sub, payload.c.sub);
+  const len = payload.c.title.length;
+  const entries = new Array<CompactSearchManifestEntry>(len);
+  for (let i = 0; i < len; i++) {
+    entries[i] = decodeRow(i, payload, tagComboStrings, subtitles);
+  }
+  return entries;
+}

@@ -2479,7 +2479,7 @@ We, the Operators of this Website, provide it as a public service to our users.
 
 ### Icon Attribution
 
-Placeholder sphere icons (Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism) use artwork (with minor modifications) from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): Icons made by [Delapouite](https://delapouite.com), [Lorc](http://lorcblog.blogspot.com), Skoll, and [Sparker](http://citizenparker.com).
+Placeholder sphere icons (Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism) and the Quick-Jump clear broom icon use artwork (with minor modifications) from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): Icons made by [Delapouite](https://delapouite.com), [Lorc](https://lorcblog.blogspot.com), Skoll, and [Sparker](http://citizenparker.com).
 
 The Spheres of Might crossed axes emblem incorporates [Crossed Axes](https://thenounproject.com/icon/crossed-axes-240658/) by Guvnor Co. from [The Noun Project](https://thenounproject.com/), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 

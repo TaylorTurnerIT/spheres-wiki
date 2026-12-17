@@ -31,6 +31,9 @@ export interface CoreBookMeta {
   readonly price?: string;
   readonly buyUrl?: string;
   readonly coverImage?: string;
+  readonly license?: "ogl-1.0a" | "cc-by-4.0";
+  readonly attribution?: string;
+  readonly licenseUrl?: string;
   readonly oglNotice?: string;
   readonly staged?: boolean;
   readonly system?: string;

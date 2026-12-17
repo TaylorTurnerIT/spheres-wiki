@@ -1,182 +1,313 @@
-import { readdirSync, readFileSync } from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { Window } from "happy-dom";
+import { describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import type { SwapFeature } from "../../src/pf1e/lib/archetypeSwap";
-import { verifyArchetypeSwapInvariants } from "../../src/pf1e/lib/archetypeSwapInvariants";
-import { inferFromPath } from "../../src/spheres/lib/inferFromPath";
+import {
+  verifyArchetypeSwapDomInvariants,
+  verifyArchetypeSwapInvariants,
+} from "../../src/pf1e/lib/archetypeSwapInvariants";
+import { resolveClassAttachments } from "../../src/pf1e/lib/classAttachments";
+import type {
+  Pf1eArchetypeEntry,
+  Pf1eArchetypeFeatureEntry,
+  Pf1eClassEntry,
+  Pf1eClassFeatureEntry,
+} from "../../src/pf1e/types";
+import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
+import type { AnyEntry, BookMeta } from "../../src/spheres/types";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const ACF_SUFFIX = "-alternate-class-features";
 
-function listMarkdownFiles(dir: string): string[] {
-  const out: string[] = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      out.push(...listMarkdownFiles(full));
-    } else if (entry.name.endsWith(".md")) {
-      out.push(full);
+interface LoadedCorpus {
+  store: ReturnType<typeof buildSpheresEntryStore>;
+  bookMetaMap: Map<string, BookMeta>;
+  bodyByKey: Map<string, string>;
+}
+
+let cachedCorpus: LoadedCorpus | null = null;
+
+function loadLiveCorpus(): LoadedCorpus {
+  if (cachedCorpus) return cachedCorpus;
+  const bookMetaMap = new Map<string, BookMeta>();
+  const bodyByKey = new Map<string, string>();
+  const books: Parameters<typeof buildSpheresEntryStore>[0][number][] = [];
+
+  for (const slug of fs.readdirSync(CONTENT_DIR).sort()) {
+    const bookFile = path.join(CONTENT_DIR, slug, "_book.yaml");
+    if (!fs.existsSync(bookFile)) continue;
+    const meta = parseYaml(fs.readFileSync(bookFile, "utf8"));
+    bookMetaMap.set(slug, { slug, ...meta });
+
+    const files = fs.globSync(
+      "*/{classes,class-features,archetypes,archetype-features}/**/*.md",
+      { cwd: path.join(CONTENT_DIR, slug) },
+    );
+    const entries = files.sort().map((file) => {
+      const text = fs.readFileSync(path.join(CONTENT_DIR, slug, file), "utf8");
+      const parts = text.split(/^---\r?$/m);
+      const frontmatter = parts[1] ?? "";
+      const body = parts.slice(2).join("---");
+      const entry = {
+        ...normalizeEntryData(parseYaml(frontmatter) ?? {}, file),
+        sourceBook: slug,
+      } as AnyEntry;
+      if (entry.type === "archetype-feature") {
+        bodyByKey.set(`${slug}:${entry.system}:${entry.id}`, body);
+      }
+      return entry;
+    });
+    books.push({ ...meta, slug, sourceBookTitle: meta.title, entries });
+  }
+
+  cachedCorpus = {
+    store: buildSpheresEntryStore(books),
+    bookMetaMap,
+    bodyByKey,
+  };
+  return cachedCorpus;
+}
+
+function toSwapFeatures(
+  archetypes: readonly Pf1eArchetypeEntry[],
+  archetypeFeatures: readonly Pf1eArchetypeFeatureEntry[],
+  bodyByKey: ReadonlyMap<string, string>,
+  scopeBySystem = false,
+): Array<SwapFeature & { html: string }> {
+  const keyOf = (system: string, id: string) =>
+    scopeBySystem ? `${system}:${id}` : id;
+  const actualByCanonical = new Map(
+    archetypes.map((arc) => [
+      keyOf(arc.system, arc.canonicalId ?? arc.id),
+      keyOf(arc.system, arc.id),
+    ]),
+  );
+  const compatByArchetype = new Map(
+    archetypes
+      .filter((arc) => arc.compatibleWith && arc.compatibleWith.length > 0)
+      .map((arc) => [
+        keyOf(arc.system, arc.id),
+        (arc.compatibleWith ?? []).map(
+          (partner) =>
+            actualByCanonical.get(keyOf(arc.system, partner)) ??
+            keyOf(arc.system, partner),
+        ),
+      ]),
+  );
+
+  return archetypeFeatures.map((entry) => {
+    const rawArcId = entry.isAlternateClassFeature
+      ? entry.id
+      : entry.archetypeId;
+    const swapArchetypeId = keyOf(entry.system, rawArcId);
+    const rawId = entry.canonicalId ?? entry.id;
+    const html =
+      bodyByKey.get(`${entry.sourceBook}:${entry.system}:${rawId}`) ?? "";
+    const compat = compatByArchetype.get(swapArchetypeId);
+    return {
+      featureId: keyOf(entry.system, entry.id),
+      name: entry.name,
+      archetypeId: swapArchetypeId,
+      level: entry.level,
+      replaces: entry.replaces ?? [],
+      alters: entry.alters ?? [],
+      mutuallyExclusive: entry.mutuallyExclusive !== false,
+      ...(entry.nonExclusiveTargets?.length
+        ? { nonExclusiveTargets: entry.nonExclusiveTargets }
+        : {}),
+      ...(compat?.length ? { compatibleWith: compat } : {}),
+      classOverrides: entry.classOverrides ?? {},
+      html,
+    };
+  });
+}
+
+function normalizeLevels(level: number | number[]): number[] {
+  return Array.isArray(level) ? level : [level];
+}
+
+function mountDomGlobals(): () => void {
+  const win = new Window({ url: "https://spheres.wiki/" });
+  vi.stubGlobal("window", win);
+  vi.stubGlobal("document", win.document);
+  vi.stubGlobal("Element", win.Element);
+  vi.stubGlobal("HTMLElement", win.HTMLElement);
+  vi.stubGlobal("Node", win.Node);
+  return () => {
+    vi.unstubAllGlobals();
+    win.close();
+  };
+}
+
+function renderSyntheticClassDom(
+  baseFeatures: Array<{ id: string; name: string; levels: number[] }>,
+  progressionRows: Array<{
+    levelLabel: string;
+    bab: string;
+    fort: string;
+    specialHtml: string;
+  }>,
+): HTMLElement {
+  const root = document.createElement("div");
+  root.innerHTML = `
+    <span id="class-val-hitDie">10</span>
+    <span id="class-val-skillRanks">4</span>
+    <span id="class-val-classSkills">Acrobatics, Bluff, Spellcraft</span>
+    <nav class="sphere-mobile-toc-body">${baseFeatures
+      .map(
+        (f) =>
+          `<div><a href="#${f.id}" class="sphere-mobile-toc-link">${f.name}</a></div>`,
+      )
+      .join("")}</nav>
+    <table class="class-progression-table">
+      <thead><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Special</th></tr></thead>
+      <tbody>
+        ${progressionRows
+          .map(
+            (r) =>
+              `<tr><td>${r.levelLabel}</td><td>${r.bab}</td><td>${r.fort}</td><td>${r.specialHtml}</td></tr>`,
+          )
+          .join("")}
+      </tbody>
+    </table>
+    <main>${baseFeatures
+      .map(
+        (f) =>
+          `<div class="class-feature" id="${f.id}" data-name="${f.name}" data-level='${JSON.stringify(f.levels)}' data-astro-cid-x><h2 class="class-feature-heading" data-astro-cid-x><span>${f.name} <span>|</span><span class="class-feature-level"> ${Math.min(...f.levels)}</span></span><span class="talent-source">Core</span></h2><div class="entry-description"><p>Base ${f.name} rules.</p></div></div>`,
+      )
+      .join("")}</main>
+    <ul class="toc-list">${baseFeatures
+      .map(
+        (f) =>
+          `<li class="toc-category" data-toc-section="${f.id}"><a href="#${f.id}" class="toc-cat-link"><span>${f.name}</span><span class="toc-cat-level">${Math.min(...f.levels)}th</span></a></li>`,
+      )
+      .join("")}</ul>
+  `;
+  return root;
+}
+
+function featureTargetIds(af: Pf1eArchetypeFeatureEntry): string[] {
+  return [
+    ...(af.replaces ?? []),
+    ...(af.alters ?? []),
+    ...(af.nonExclusiveTargets ?? []),
+  ];
+}
+
+function collectSphereGraphErrors(
+  classMap: ReadonlyMap<string, Pf1eClassEntry>,
+  featuresByClass: ReadonlyMap<string, Pf1eClassFeatureEntry[]>,
+  sources: Parameters<typeof resolveClassAttachments>[2],
+): { checkedClasses: number; errors: string[] } {
+  const errors: string[] = [];
+  let checkedClasses = 0;
+
+  for (const cls of classMap.values()) {
+    if (cls.system === "pf1e") continue;
+    checkedClasses += 1;
+    const base = featuresByClass.get(`${cls.system}:${cls.id}`) ?? [];
+    const baseIds = new Set(base.map((f) => f.id));
+    const attached = resolveClassAttachments(cls, base, sources);
+    for (const af of attached.archetypeFeatures) {
+      for (const target of featureTargetIds(af)) {
+        if (!baseIds.has(target)) {
+          errors.push(
+            `${cls.system}:${cls.id} (${af.id}) -> unresolved target "${target}"`,
+          );
+        }
+      }
     }
   }
-  return out;
+  return { checkedClasses, errors };
 }
 
-function parseFrontmatter(filePath: string): {
-  data: Record<string, unknown>;
-  body: string;
-} {
-  const raw = readFileSync(filePath, "utf8");
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!match) return { data: {}, body: raw };
-  return {
-    data: (parseYaml(match[1]) as Record<string, unknown>) ?? {},
-    body: match[2] ?? "",
-  };
-}
-
-function normalizeLevels(raw: unknown): number[] {
-  if (Array.isArray(raw)) {
-    const nums = raw.map(Number).filter(Number.isFinite);
-    return nums.length > 0 ? nums : [1];
+function checkAcfTargetRef(
+  af: Pf1eArchetypeFeatureEntry,
+  classMap: ReadonlyMap<string, Pf1eClassEntry>,
+  errors: string[],
+): void {
+  if (!af.archetypeId.endsWith(ACF_SUFFIX)) {
+    errors.push(`ACF ${af.system}:${af.id} missing ${ACF_SUFFIX} suffix`);
+    return;
   }
-  const single = Number(raw);
-  return Number.isFinite(single) ? [single] : [1];
+  const classId = af.archetypeId.slice(0, -ACF_SUFFIX.length);
+  if (
+    !classMap.has(`${af.system}:${classId}`) &&
+    !classMap.has(`pf1e:${classId}`)
+  ) {
+    errors.push(
+      `ACF ${af.system}:${af.id} references unknown class "${classId}"`,
+    );
+  }
 }
 
-function toStringList(raw: unknown): string[] {
-  return Array.isArray(raw) ? raw.map(String) : [];
-}
+function collectPf1eGraphErrors(
+  classMap: ReadonlyMap<string, Pf1eClassEntry>,
+  archetypeMap: ReadonlyMap<string, Pf1eArchetypeEntry>,
+  archetypeFeatureMap: ReadonlyMap<string, Pf1eArchetypeFeatureEntry>,
+): { checkedFeatures: number; errors: string[] } {
+  const errors: string[] = [];
+  let checkedFeatures = 0;
 
-interface PendingArchetypeFeature {
-  bookSlug: string;
-  data: Record<string, unknown>;
-  body: string;
-  inferred: ReturnType<typeof inferFromPath>;
-}
-
-function toOptionalStringList(raw: unknown): string[] | undefined {
-  return Array.isArray(raw) ? toStringList(raw) : undefined;
-}
-
-function toClassOverrides(raw: unknown): Record<string, string> {
-  return raw && typeof raw === "object" ? (raw as Record<string, string>) : {};
-}
-
-function buildPendingSwapFeature(
-  entry: PendingArchetypeFeature,
-  archetypeClassByKey: ReadonlyMap<string, string>,
-  archetypeClassById: ReadonlyMap<string, string>,
-): { className: string; feature: SwapFeature & { html: string } } | null {
-  const { bookSlug, data, body, inferred } = entry;
-  const id = String(data.id ?? inferred.id ?? "");
-  const rawArchetypeId = String(data.archetypeId ?? "");
-  const className = String(
-    data.className ??
-      inferred.className ??
-      archetypeClassByKey.get(`${bookSlug}:${rawArchetypeId}`) ??
-      archetypeClassById.get(rawArchetypeId) ??
-      "",
-  );
-  if (!id || !className || !rawArchetypeId) return null;
-  const levels = normalizeLevels(data.level);
-  return {
-    className,
-    feature: {
-      featureId: `${bookSlug}:${id}`,
-      name: String(data.name ?? id),
-      archetypeId: `${bookSlug}:${rawArchetypeId}`,
-      level: levels.length === 1 ? levels[0] : levels,
-      replaces: toStringList(data.replaces),
-      alters: toStringList(data.alters),
-      mutuallyExclusive: data.mutuallyExclusive !== false,
-      nonExclusiveTargets: toOptionalStringList(data.nonExclusiveTargets),
-      compatibleWith: toOptionalStringList(data.compatibleWith),
-      classOverrides: toClassOverrides(data.classOverrides),
-      html: body,
-    },
-  };
-}
-
-function appendToMap<T>(map: Map<string, T[]>, key: string, item: T): void {
-  const list = map.get(key) ?? [];
-  list.push(item);
-  map.set(key, list);
-}
-
-function loadLiveClassCorpus() {
-  const classFeaturesByClass = new Map<
-    string,
-    Array<{ id: string; name: string; levels: number[] }>
-  >();
-  const archetypeClassByKey = new Map<string, string>();
-  const archetypeClassById = new Map<string, string>();
-  const archetypeFeaturesByClass = new Map<
-    string,
-    Array<SwapFeature & { html: string }>
-  >();
-  const pending: PendingArchetypeFeature[] = [];
-
-  for (const filePath of listMarkdownFiles(CONTENT_DIR)) {
-    const rel = path.relative(CONTENT_DIR, filePath).replaceAll("\\", "/");
-    const [bookSlug, ...rest] = rel.split("/");
-    const inferred = inferFromPath(rest.join("/"));
-    if (
-      inferred.type !== "class-feature" &&
-      inferred.type !== "archetype" &&
-      inferred.type !== "archetype-feature"
-    ) {
+  for (const af of archetypeFeatureMap.values()) {
+    if (af.isAlternateClassFeature) {
+      checkAcfTargetRef(af, classMap, errors);
       continue;
     }
-    const { data, body } = parseFrontmatter(filePath);
-    const id = String(data.id ?? inferred.id ?? "");
-    if (!id) continue;
-    const className = String(data.className ?? inferred.className ?? "");
-
-    if (inferred.type === "class-feature") {
-      if (!className) continue;
-      appendToMap(classFeaturesByClass, className, {
-        id,
-        name: String(data.name ?? id),
-        levels: normalizeLevels(data.level),
-      });
-    } else if (inferred.type === "archetype") {
-      if (!className) continue;
-      archetypeClassByKey.set(`${bookSlug}:${id}`, className);
-      archetypeClassById.set(id, className);
-    } else {
-      pending.push({ bookSlug, data, body, inferred });
+    const arc = archetypeMap.get(`${af.system}:${af.archetypeId}`);
+    if (!arc) {
+      errors.push(
+        `Feature ${af.system}:${af.id} references unknown archetype "${af.archetypeId}"`,
+      );
+      continue;
+    }
+    const isPf1eOwner =
+      !classMap.has(`${arc.system}:${arc.className}`) &&
+      classMap.has(`pf1e:${arc.className}`);
+    if (!isPf1eOwner) continue;
+    checkedFeatures += 1;
+    for (const target of featureTargetIds(af)) {
+      if (!target.startsWith("pf1e-")) {
+        errors.push(
+          `PF1e feature ${af.system}:${af.id} targets non-pf1e id "${target}"`,
+        );
+      }
     }
   }
-
-  for (const entry of pending) {
-    const built = buildPendingSwapFeature(
-      entry,
-      archetypeClassByKey,
-      archetypeClassById,
-    );
-    if (built) {
-      appendToMap(archetypeFeaturesByClass, built.className, built.feature);
-    }
-  }
-
-  return { classFeaturesByClass, archetypeFeaturesByClass };
+  return { checkedFeatures, errors };
 }
 
-describe("PF1e archetype swap formal invariants (#279)", () => {
-  it("verifies symmetry, conflict-free subsets, slot uniqueness, feature conservation, and permutation invariance on synthetic classes", () => {
-    const baseIds = new Set(["bonus-feat", "sneak-attack", "evasion"]);
+describe("PF1e archetype swap formal invariants (#277, #279)", () => {
+  it("verifies symmetry, MIS, downward closure, idempotence, associativity, commutativity, and DOM invertibility on synthetic classes", () => {
+    const baseIds = new Set([
+      "bonus-feat",
+      "sneak-attack",
+      "evasion",
+      "trap-sense",
+    ]);
     const baseNames = new Map([
       ["bonus-feat", "Bonus Feat"],
       ["sneak-attack", "Sneak Attack"],
       ["evasion", "Evasion"],
+      ["trap-sense", "Trap Sense"],
     ]);
     const baseLevels = new Map([
       ["bonus-feat", 2],
       ["sneak-attack", 1],
       ["evasion", 2],
+      ["trap-sense", 3],
     ]);
     const grantLevels = (id: string) =>
-      id === "bonus-feat" ? [2, 4, 8] : id === "sneak-attack" ? [1, 3, 5] : [2];
+      id === "bonus-feat"
+        ? [2, 4, 8]
+        : id === "sneak-attack"
+          ? [1, 3, 5]
+          : id === "trap-sense"
+            ? [3, 6]
+            : [2];
 
     const features: Array<SwapFeature & { html: string }> = [
       {
@@ -187,7 +318,10 @@ describe("PF1e archetype swap formal invariants (#279)", () => {
         replaces: ["bonus-feat"],
         alters: [],
         mutuallyExclusive: true,
-        classOverrides: {},
+        classOverrides: {
+          classSkills: "Arc A adds Diplomacy as a class skill.",
+          hitDie: "d8",
+        },
         html: "<p>This replaces the bonus feat gained at 4th level.</p>",
       },
       {
@@ -198,7 +332,9 @@ describe("PF1e archetype swap formal invariants (#279)", () => {
         replaces: ["bonus-feat"],
         alters: [],
         mutuallyExclusive: true,
-        classOverrides: {},
+        classOverrides: {
+          babProgression: "full",
+        },
         html: "<p>This replaces the bonus feat gained at 8th level.</p>",
       },
       {
@@ -209,7 +345,9 @@ describe("PF1e archetype swap formal invariants (#279)", () => {
         replaces: ["evasion"],
         alters: ["sneak-attack"],
         mutuallyExclusive: true,
-        classOverrides: {},
+        classOverrides: {
+          fortSaveProgression: "good",
+        },
         html: "<p>This replaces evasion and alters sneak attack.</p>",
       },
       {
@@ -223,6 +361,19 @@ describe("PF1e archetype swap formal invariants (#279)", () => {
         classOverrides: {},
         html: "<p>This replaces evasion.</p>",
       },
+      {
+        featureId: "e-non-excl",
+        name: "Arc E Non-Exclusive",
+        archetypeId: "arc-e",
+        level: 3,
+        replaces: [],
+        alters: ["trap-sense"],
+        mutuallyExclusive: false,
+        classOverrides: {
+          classSkills: "Arc E removes Bluff as a class skill.",
+        },
+        html: "<p>This alters trap sense without exclusivity.</p>",
+      },
     ];
 
     const report = verifyArchetypeSwapInvariants({
@@ -231,52 +382,403 @@ describe("PF1e archetype swap formal invariants (#279)", () => {
       baseNames,
       baseLevels,
       grantLevels,
-      archetypeIds: ["arc-a", "arc-b", "arc-c", "arc-d"],
+      archetypeIds: ["arc-a", "arc-b", "arc-c", "arc-d", "arc-e"],
       features,
+      maxSubsetSize: 4,
     });
 
-    expect(report.checkedPairs).toBe(6);
-    expect(report.checkedSubsets).toBeGreaterThanOrEqual(7);
+    expect(report.checkedPairs).toBe(10);
+    expect(report.checkedMaximalSets).toBe(2);
+    expect(report.checkedSubsets).toBeGreaterThanOrEqual(15);
     expect(report.violations).toEqual([]);
+
+    const restoreGlobals = mountDomGlobals();
+    try {
+      const domRoot = renderSyntheticClassDom(
+        [
+          { id: "sneak-attack", name: "Sneak Attack", levels: [1, 3, 5] },
+          { id: "bonus-feat", name: "Bonus Feat", levels: [2, 4, 8] },
+          { id: "evasion", name: "Evasion", levels: [2] },
+          { id: "trap-sense", name: "Trap Sense", levels: [3, 6] },
+        ],
+        [
+          {
+            levelLabel: "1st",
+            bab: "+0",
+            fort: "+0",
+            specialHtml:
+              '<a href="#sneak-attack" class="table-feature-link">Sneak Attack</a>',
+          },
+          {
+            levelLabel: "2nd",
+            bab: "+1",
+            fort: "+0",
+            specialHtml:
+              '<a href="#bonus-feat" class="table-feature-link">Bonus Feat</a>, <a href="#evasion" class="table-feature-link">Evasion</a>',
+          },
+          {
+            levelLabel: "3rd",
+            bab: "+2",
+            fort: "+1",
+            specialHtml:
+              '<a href="#sneak-attack" class="table-feature-link">Sneak Attack</a>, <a href="#trap-sense" class="table-feature-link">Trap Sense</a>',
+          },
+          {
+            levelLabel: "4th",
+            bab: "+3",
+            fort: "+1",
+            specialHtml: "Bonus feat",
+          },
+          {
+            levelLabel: "5th",
+            bab: "+3",
+            fort: "+1",
+            specialHtml: "Sneak attack",
+          },
+          {
+            levelLabel: "6th",
+            bab: "+4",
+            fort: "+2",
+            specialHtml: "Trap sense",
+          },
+          {
+            levelLabel: "7th",
+            bab: "+5",
+            fort: "+2",
+            specialHtml: "—",
+          },
+          {
+            levelLabel: "8th",
+            bab: "+6/+1",
+            fort: "+2",
+            specialHtml: "Bonus feat",
+          },
+        ],
+      );
+
+      const domViolations = verifyArchetypeSwapDomInvariants({
+        classId: "synthetic-rogue",
+        root: domRoot,
+        features,
+        archetypeName: (id) => id.toUpperCase(),
+        subsets: [
+          ["arc-a"],
+          ["arc-a", "arc-b"],
+          ["arc-a", "arc-b", "arc-c"],
+          ["arc-a", "arc-b", "arc-c", "arc-e"],
+        ],
+      });
+      expect(domViolations).toEqual([]);
+    } finally {
+      restoreGlobals();
+    }
   });
 
-  it("proves all swap invariants across every live class and archetype in src/content/", () => {
-    const { classFeaturesByClass, archetypeFeaturesByClass } =
-      loadLiveClassCorpus();
-    let totalClasses = 0;
+  it("enforces referential graph integrity across every live class, archetype, and ACF in src/content/", () => {
+    const { store, bookMetaMap } = loadLiveCorpus();
+    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
+    const classFeatureMap = store.of("class-feature") as Map<
+      string,
+      Pf1eClassFeatureEntry
+    >;
+    const archetypeMap = store.of("archetype") as Map<
+      string,
+      Pf1eArchetypeEntry
+    >;
+    const archetypeFeatureMap = store.of("archetype-feature") as Map<
+      string,
+      Pf1eArchetypeFeatureEntry
+    >;
+
+    const sources = {
+      classTraits: [],
+      archetypes: [...archetypeMap.values()],
+      archetypeFeatures: [...archetypeFeatureMap.values()],
+      bookMetaMap,
+    };
+
+    const featuresByClass = new Map<string, Pf1eClassFeatureEntry[]>();
+    for (const cf of classFeatureMap.values()) {
+      const key = `${cf.system}:${cf.className}`;
+      const list = featuresByClass.get(key) ?? [];
+      list.push(cf);
+      featuresByClass.set(key, list);
+    }
+
+    const sphereResult = collectSphereGraphErrors(
+      classMap,
+      featuresByClass,
+      sources,
+    );
+    const pf1eResult = collectPf1eGraphErrors(
+      classMap,
+      archetypeMap,
+      archetypeFeatureMap,
+    );
+
+    expect(sphereResult.checkedClasses).toBeGreaterThan(20);
+    expect(pf1eResult.checkedFeatures).toBeGreaterThan(1000);
+    expect([...sphereResult.errors, ...pf1eResult.errors]).toEqual([]);
+  });
+
+  it("proves symmetry, MIS, downward closure, idempotence, associativity, and commutativity across every live Spheres class in src/content/", () => {
+    const { store, bookMetaMap, bodyByKey } = loadLiveCorpus();
+    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
+    const classFeatureMap = store.of("class-feature") as Map<
+      string,
+      Pf1eClassFeatureEntry
+    >;
+    const archetypeMap = store.of("archetype") as Map<
+      string,
+      Pf1eArchetypeEntry
+    >;
+    const archetypeFeatureMap = store.of("archetype-feature") as Map<
+      string,
+      Pf1eArchetypeFeatureEntry
+    >;
+
+    const sources = {
+      classTraits: [],
+      archetypes: [...archetypeMap.values()],
+      archetypeFeatures: [...archetypeFeatureMap.values()],
+      bookMetaMap,
+    };
+
+    const featuresByClass = new Map<string, Pf1eClassFeatureEntry[]>();
+    for (const cf of classFeatureMap.values()) {
+      const key = `${cf.system}:${cf.className}`;
+      const list = featuresByClass.get(key) ?? [];
+      list.push(cf);
+      featuresByClass.set(key, list);
+    }
+
+    let totalSphereClasses = 0;
     let totalSubsets = 0;
+    let totalMaximalSets = 0;
     const allViolations = [];
 
-    for (const [classId, features] of archetypeFeaturesByClass) {
-      const baseFeatures = classFeaturesByClass.get(classId) ?? [];
-      if (baseFeatures.length === 0) continue;
+    for (const cls of classMap.values()) {
+      if (cls.system === "pf1e") continue;
+      const baseFeatures = featuresByClass.get(`${cls.system}:${cls.id}`) ?? [];
+      const attached = resolveClassAttachments(cls, baseFeatures, sources);
+      if (attached.archetypeFeatures.length === 0) continue;
+
+      const swapFeatures = toSwapFeatures(
+        attached.archetypes,
+        attached.archetypeFeatures,
+        bodyByKey,
+      );
       const baseIds = new Set(baseFeatures.map((f) => f.id));
       const baseNames = new Map(baseFeatures.map((f) => [f.id, f.name]));
       const baseLevels = new Map(
-        baseFeatures.map((f) => [f.id, Math.min(...f.levels)]),
+        baseFeatures.map((f) => [f.id, Math.min(...normalizeLevels(f.level))]),
       );
-      const levelMap = new Map(baseFeatures.map((f) => [f.id, f.levels]));
-      const archetypeIds = [...new Set(features.map((f) => f.archetypeId))];
+      const levelMap = new Map(
+        baseFeatures.map((f) => [f.id, normalizeLevels(f.level)]),
+      );
+      const archetypeIds = [...new Set(swapFeatures.map((f) => f.archetypeId))];
 
       const report = verifyArchetypeSwapInvariants({
-        classId,
+        classId: `${cls.system}:${cls.id}`,
         baseIds,
         baseNames,
         baseLevels,
         grantLevels: (id) => levelMap.get(id) ?? [],
         archetypeIds,
-        features,
+        features: swapFeatures,
         maxSubsetSize: 3,
-        maxSubsets: 150,
+        maxSubsets: 300,
+        maxMaximalSets: 500,
       });
 
-      totalClasses += 1;
+      totalSphereClasses += 1;
       totalSubsets += report.checkedSubsets;
+      totalMaximalSets += report.checkedMaximalSets;
       allViolations.push(...report.violations);
     }
 
-    expect(totalClasses).toBeGreaterThan(20);
-    expect(totalSubsets).toBeGreaterThan(250);
+    expect(totalSphereClasses).toBeGreaterThan(25);
+    expect(totalSubsets).toBeGreaterThan(500);
+    expect(totalMaximalSets).toBeGreaterThan(200);
     expect(allViolations).toEqual([]);
+  }, 15_000);
+
+  it("proves symmetry, MIS, downward closure, idempotence, associativity, and commutativity across every live PF1e class in src/content/", () => {
+    const { store, bodyByKey } = loadLiveCorpus();
+    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
+    const archetypeMap = store.of("archetype") as Map<
+      string,
+      Pf1eArchetypeEntry
+    >;
+    const archetypeFeatureMap = store.of("archetype-feature") as Map<
+      string,
+      Pf1eArchetypeFeatureEntry
+    >;
+
+    let totalPf1eClasses = 0;
+    let totalSubsets = 0;
+    let totalMaximalSets = 0;
+    const allViolations = [];
+
+    const pf1eClasses = new Set(
+      [...classMap.values()]
+        .filter((c) => c.system === "pf1e")
+        .map((c) => c.id),
+    );
+    const pf1eArchetypesByClass = new Map<string, Pf1eArchetypeEntry[]>();
+    for (const arc of archetypeMap.values()) {
+      if (
+        !pf1eClasses.has(arc.className) ||
+        classMap.has(`${arc.system}:${arc.className}`)
+      ) {
+        continue;
+      }
+      const list = pf1eArchetypesByClass.get(arc.className) ?? [];
+      list.push(arc);
+      pf1eArchetypesByClass.set(arc.className, list);
+    }
+
+    for (const [pf1eClassId, arcs] of pf1eArchetypesByClass) {
+      const arcKeySet = new Set(arcs.map((a) => `${a.system}:${a.id}`));
+      const acfTarget = `${pf1eClassId}${ACF_SUFFIX}`;
+      const afs = [...archetypeFeatureMap.values()].filter((af) =>
+        af.isAlternateClassFeature
+          ? af.archetypeId === acfTarget
+          : arcKeySet.has(`${af.system}:${af.archetypeId}`),
+      );
+      if (afs.length === 0) continue;
+
+      const swapFeatures = toSwapFeatures(arcs, afs, bodyByKey, true);
+      const targetIds = new Set<string>();
+      for (const f of swapFeatures) {
+        for (const id of [...f.replaces, ...f.alters]) {
+          targetIds.add(id);
+        }
+      }
+      const baseNames = new Map([...targetIds].map((id) => [id, id]));
+      const baseLevels = new Map([...targetIds].map((id) => [id, 1]));
+      const archetypeIds = [...new Set(swapFeatures.map((f) => f.archetypeId))];
+
+      const report = verifyArchetypeSwapInvariants({
+        classId: `pf1e:${pf1eClassId}`,
+        baseIds: targetIds,
+        baseNames,
+        baseLevels,
+        grantLevels: () => [1],
+        archetypeIds,
+        features: swapFeatures,
+        maxSubsetSize: 3,
+        maxSubsets: 300,
+        maxMaximalSets: 500,
+      });
+
+      totalPf1eClasses += 1;
+      totalSubsets += report.checkedSubsets;
+      totalMaximalSets += report.checkedMaximalSets;
+      allViolations.push(...report.violations);
+    }
+
+    expect(totalPf1eClasses).toBeGreaterThan(50);
+    expect(totalSubsets).toBeGreaterThan(500);
+    expect(totalMaximalSets).toBeGreaterThan(200);
+    expect(allViolations).toEqual([]);
+  }, 15_000);
+
+  it("verifies DOM invertibility, idempotence, commutativity, and associativity on live classes (Hedgewitch 6-clique, Shifter ACFs, Raveler)", () => {
+    const { store, bookMetaMap, bodyByKey } = loadLiveCorpus();
+    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
+    const classFeatureMap = store.of("class-feature") as Map<
+      string,
+      Pf1eClassFeatureEntry
+    >;
+    const archetypeMap = store.of("archetype") as Map<
+      string,
+      Pf1eArchetypeEntry
+    >;
+    const archetypeFeatureMap = store.of("archetype-feature") as Map<
+      string,
+      Pf1eArchetypeFeatureEntry
+    >;
+    const sources = {
+      classTraits: [],
+      archetypes: [...archetypeMap.values()],
+      archetypeFeatures: [...archetypeFeatureMap.values()],
+      bookMetaMap,
+    };
+
+    const targetClasses: Array<{
+      key: string;
+      subsets: string[][];
+    }> = [
+      {
+        key: "power:hedgewitch",
+        subsets: [
+          ["dragonblooded-mortal", "entropic-sage", "iron-mage"],
+          ["martial-hedgewitch", "triple-goddess", "dragonblooded-mortal"],
+        ],
+      },
+      {
+        key: "champions:raveler",
+        subsets: [["card-caster", "casting-raveler"]],
+      },
+      {
+        key: "power:shifter",
+        subsets: [
+          ["shifter-enhanced-defense"],
+          ["shifter-enhanced-defense", "beastmind"],
+        ],
+      },
+    ];
+
+    const restoreGlobals = mountDomGlobals();
+    try {
+      for (const { key, subsets } of targetClasses) {
+        const cls = classMap.get(key);
+        if (!cls) throw new Error(`Missing live class ${key}`);
+        const baseFeatures = [...classFeatureMap.values()].filter(
+          (cf) => cf.system === cls.system && cf.className === cls.id,
+        );
+        const attached = resolveClassAttachments(cls, baseFeatures, sources);
+        const swapFeatures = toSwapFeatures(
+          attached.archetypes,
+          attached.archetypeFeatures,
+          bodyByKey,
+        );
+        const domRoot = renderSyntheticClassDom(
+          baseFeatures.map((f) => ({
+            id: f.id,
+            name: f.name,
+            levels: normalizeLevels(f.level),
+          })),
+          [1, 2, 3, 4, 5].map((lvl) => ({
+            levelLabel: `${lvl}`,
+            bab: `+${lvl}`,
+            fort: `+${Math.floor(lvl / 2)}`,
+            specialHtml:
+              baseFeatures
+                .filter((f) => normalizeLevels(f.level).includes(lvl))
+                .map(
+                  (f) =>
+                    `<a href="#${f.id}" class="table-feature-link">${f.name}</a>`,
+                )
+                .join(", ") || "—",
+          })),
+        );
+        const nameById = new Map(
+          attached.archetypes.map((a) => [a.id, a.name]),
+        );
+
+        const violations = verifyArchetypeSwapDomInvariants({
+          classId: key,
+          root: domRoot,
+          features: swapFeatures,
+          archetypeName: (id) => nameById.get(id) ?? id,
+          subsets,
+        });
+        expect(violations).toEqual([]);
+      }
+    } finally {
+      restoreGlobals();
+    }
   });
 });

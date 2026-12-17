@@ -29,7 +29,6 @@ import {
   DEFAULT_TIER_MIXES,
   deriveTagTiers,
   passesWcagGate,
-  SYSTEM_ACCENTS,
   type TierMixSpec,
   worstPillContrast,
 } from "./colorPareto";
@@ -68,19 +67,11 @@ export interface ThemeSpec {
   roleHueOverrides?: RoleHueOverrides;
 }
 
-interface ThemeRecipe extends ThemeSpec {
-  id: string;
-  name: string;
-  description: string;
-  surfaceChroma: number;
-  bgLightness: number;
-  minContrast: number;
-}
-
 interface NeutralTokens {
   "--clr-bg": string;
   "--clr-surface": string;
   "--clr-border": string;
+  "--clr-control-border": string;
   "--clr-text": string;
   "--clr-muted": string;
 }
@@ -124,6 +115,7 @@ export interface ThemeAuditReport {
     textMinApca: number;
     mutedMinWcag: number;
     borderSurfaceWcag: number;
+    controlBorderMinWcag: number;
   };
   accents: AccentAuditEntry[];
   pairwiseDe: {
@@ -189,10 +181,6 @@ const DEFAULT_TAG_RULES_HUE_WINDOW: RoleHueWindow = {
 };
 
 const DEFAULT_ROLE_HUE_WINDOWS: Record<string, RoleHueWindow> = {
-  power: { light: [218, 256], dark: [214, 248], target: 232 },
-  might: { light: [36, 60], dark: [42, 62], target: 50 },
-  guile: { light: [286, 318], dark: [288, 318], target: 300 },
-  champ: { light: [138, 166], dark: [138, 166], target: 150 },
   "tag-rules": DEFAULT_TAG_RULES_HUE_WINDOW,
 };
 
@@ -238,23 +226,22 @@ function resolveAccentPlan(
   brandHue = 22,
 ): ResolvedAccentPlan {
   if (!config?.systemAccents) {
-    const systemKeys = [...SYSTEM_ACCENTS];
     return {
-      systemKeys,
-      auditRoles: buildAuditAccents(systemKeys),
+      systemKeys: [],
+      auditRoles: buildAuditAccents([]),
       hueWindows: {
         ...DEFAULT_ROLE_HUE_WINDOWS,
         "tag-rules": config?.tagRulesHueWindow ?? DEFAULT_TAG_RULES_HUE_WINDOW,
       },
-      ctaSourceRole: (config?.ctaToken ?? "--clr-champ").replace(/^--clr-/, ""),
+      ctaSourceRole: "brand",
       cssTokenOrder: [
         "--clr-bg",
         "--clr-surface",
         "--clr-border",
+        "--clr-control-border",
         "--clr-text",
         "--clr-muted",
         "--clr-brand",
-        ...systemKeys.map((k) => `--clr-${k}`),
         "--clr-active",
         "--clr-cta",
         "--clr-tag-rules",
@@ -262,15 +249,16 @@ function resolveAccentPlan(
     };
   }
 
-  const systemKeys = config.systemAccents.map((a) => a.cssKey);
+  const systemAccents = config.systemAccents;
+  const systemKeys = systemAccents.map((a) => a.cssKey);
   const hueWindows: Record<string, RoleHueWindow> = {
     "tag-rules": config.tagRulesHueWindow ?? DEFAULT_TAG_RULES_HUE_WINDOW,
   };
-  config.systemAccents.forEach((accent, index) => {
+  systemAccents.forEach((accent, index) => {
     hueWindows[accent.cssKey] =
       accent.hueWindow ??
       DEFAULT_ROLE_HUE_WINDOWS[accent.cssKey] ??
-      defaultHueWindowForIndex(index, config.systemAccents!.length, brandHue);
+      defaultHueWindowForIndex(index, systemAccents.length, brandHue);
   });
 
   return {
@@ -282,6 +270,7 @@ function resolveAccentPlan(
       "--clr-bg",
       "--clr-surface",
       "--clr-border",
+      "--clr-control-border",
       "--clr-text",
       "--clr-muted",
       "--clr-brand",
@@ -292,217 +281,6 @@ function resolveAccentPlan(
     ],
   };
 }
-
-/**
- * Starter theme recipes expressed solely as mood/constraint parameters.
- * Hex tokens are solved mathematically by synthesizeTheme().
- */
-export const BUILT_IN_THEME_RECIPES: readonly ThemeRecipe[] = [
-  {
-    id: "light-vellum",
-    name: "Ivory Vellum",
-    description: "Warm archival ivory paper with deep garnet brand.",
-    polarity: "light",
-    surfaceHue: 78,
-    surfaceChroma: 0.014,
-    bgLightness: 0.905,
-    brandHue: 22,
-    minContrast: 4.5,
-  },
-  {
-    id: "light-sage",
-    name: "Botanical Folio",
-    description: "Muted sage-stone low-glare daylight paper.",
-    polarity: "light",
-    surfaceHue: 145,
-    surfaceChroma: 0.014,
-    bgLightness: 0.895,
-    brandHue: 200,
-    minContrast: 4.5,
-  },
-  {
-    id: "light-slate",
-    name: "Glacier Ledger",
-    description:
-      "Cool blue-slate archival paper with deep sapphire-indigo brand.",
-    polarity: "light",
-    surfaceHue: 245,
-    surfaceChroma: 0.016,
-    bgLightness: 0.915,
-    brandHue: 268,
-    minContrast: 4.5,
-    roleHueOverrides: {
-      power: { min: 220, max: 240, target: 230 },
-      guile: { min: 308, max: 328, target: 318 },
-    },
-  },
-  {
-    id: "light-linen",
-    name: "Warm Linen",
-    description: "Sun-bleached linen-sandstone paper with burnt-sienna brand.",
-    polarity: "light",
-    surfaceHue: 68,
-    surfaceChroma: 0.022,
-    bgLightness: 0.915,
-    brandHue: 38,
-    minContrast: 4.5,
-    roleHueOverrides: {
-      might: { min: 66, max: 84, target: 74 },
-      "tag-rules": { min: 4, max: 18, target: 10 },
-    },
-  },
-  {
-    id: "light-lavender",
-    name: "Arcane Folio",
-    description: "Soft lavender-stone paper with rich imperial plum brand.",
-    polarity: "light",
-    surfaceHue: 300,
-    surfaceChroma: 0.016,
-    bgLightness: 0.918,
-    brandHue: 332,
-    minContrast: 4.5,
-    roleHueOverrides: {
-      power: { min: 240, max: 256, target: 248 },
-      might: { min: 50, max: 66, target: 58 },
-      guile: { min: 284, max: 298, target: 292 },
-    },
-  },
-  {
-    id: "light-moss",
-    name: "Herbarium",
-    description:
-      "Warm sage-parchment daylight paper with deep emerald-forest brand.",
-    polarity: "light",
-    surfaceHue: 112,
-    surfaceChroma: 0.022,
-    bgLightness: 0.915,
-    brandHue: 164,
-    minContrast: 4.5,
-    roleHueOverrides: {
-      might: { min: 50, max: 66, target: 58 },
-      champ: { min: 116, max: 132, target: 124 },
-    },
-  },
-  {
-    id: "light-rose",
-    name: "Wax & Vellum",
-    description: "Dusty-rose parchment with deep burgundy-mulberry brand.",
-    polarity: "light",
-    surfaceHue: 18,
-    surfaceChroma: 0.018,
-    bgLightness: 0.915,
-    brandHue: 356,
-    minContrast: 4.5,
-    roleHueOverrides: {
-      might: { min: 52, max: 68, target: 60 },
-      "tag-rules": { min: 20, max: 34, target: 28 },
-    },
-  },
-  {
-    id: "light-high-contrast",
-    name: "High-Contrast Parchment",
-    description:
-      "Crisp off-white paper with ultramarine ink targeting WCAG AAA (>= 7.0:1).",
-    polarity: "light",
-    surfaceHue: 85,
-    surfaceChroma: 0.008,
-    bgLightness: 0.935,
-    brandHue: 270,
-    minContrast: 7.0,
-    roleHueOverrides: {
-      power: { min: 218, max: 238, target: 228 },
-      guile: { min: 316, max: 332, target: 324 },
-    },
-  },
-  {
-    id: "light-aon",
-    name: "Classic Reference",
-    description:
-      "Neutral alabaster reference sheet with classic ruby-crimson brand.",
-    polarity: "light",
-    surfaceHue: 250,
-    surfaceChroma: 0.002,
-    bgLightness: 0.93,
-    brandHue: 20,
-    minContrast: 4.5,
-    roleHueOverrides: {
-      might: { min: 56, max: 72, target: 62 },
-    },
-  },
-  {
-    id: "dark-obsidian",
-    name: "Obsidian & Brass",
-    description: "Neutral charcoal dark slate with warm antique brass brand.",
-    polarity: "dark",
-    surfaceHue: 250,
-    surfaceChroma: 0.012,
-    bgLightness: 0.205,
-    brandHue: 86,
-    minContrast: 4.5,
-  },
-  {
-    id: "dark-forest",
-    name: "Verdant Library",
-    description: "Deep pine-slate study hall with warm honey-amber brand.",
-    polarity: "dark",
-    surfaceHue: 162,
-    surfaceChroma: 0.024,
-    bgLightness: 0.205,
-    brandHue: 74,
-    minContrast: 4.5,
-  },
-  {
-    id: "dark-plum",
-    name: "Arcane Twilight",
-    description:
-      "Muted aubergine-indigo dark surface with celestial aqua-silver brand.",
-    polarity: "dark",
-    surfaceHue: 292,
-    surfaceChroma: 0.032,
-    bgLightness: 0.21,
-    brandHue: 186,
-    minContrast: 4.5,
-  },
-  {
-    id: "dark-high-contrast",
-    name: "High-Contrast Ink",
-    description:
-      "Ultra-legible dark slate with bright gold brand targeting WCAG AAA (>= 7.0:1).",
-    polarity: "dark",
-    surfaceHue: 245,
-    surfaceChroma: 0.014,
-    bgLightness: 0.145,
-    brandHue: 92,
-    minContrast: 7.0,
-  },
-  {
-    id: "dark-aon",
-    name: "Archives of Nethys",
-    description:
-      "Classic AoNPRD neutral dark charcoal with luminous Nethys crimson-ruby brand.",
-    polarity: "dark",
-    surfaceHue: 240,
-    surfaceChroma: 0.004,
-    bgLightness: 0.195,
-    brandHue: 18,
-    minContrast: 4.5,
-  },
-  {
-    id: "dark-orc",
-    name: "Orchives",
-    description:
-      "Deep war-paint obsidian-green dark with vibrant Orc neon-lime brand.",
-    polarity: "dark",
-    surfaceHue: 142,
-    surfaceChroma: 0.022,
-    bgLightness: 0.155,
-    brandHue: 126,
-    minContrast: 4.5,
-    roleHueOverrides: {
-      champ: { min: 158, max: 170, target: 164 },
-    },
-  },
-];
 
 function wrapHue(h: number): number {
   return ((h % 360) + 360) % 360;
@@ -618,6 +396,27 @@ function solveBorderRgb(
   );
 }
 
+function solveControlBorderRgb(
+  isDark: boolean,
+  hue: number,
+  chroma: number,
+  bgRgb: RgbTuple,
+  surfaceRgb: RgbTuple,
+  bgL: number,
+  surfaceL: number,
+  minRatio: number,
+): RgbTuple {
+  const startL = isDark ? surfaceL + 0.14 : Math.min(bgL, surfaceL) - 0.14;
+  const endL = isDark ? 0.85 : 0.22;
+  return searchLightness(
+    startL,
+    endL,
+    0.004,
+    (L) => inGamutRgb(L, chroma, hue),
+    (rgb) => minSurfaceWcag(rgb, bgRgb, surfaceRgb) >= minRatio,
+  );
+}
+
 function neutralTargets(
   isDark: boolean,
   minContrast: number,
@@ -625,6 +424,7 @@ function neutralTargets(
   textTargetWcag: number;
   mutedTargetWcag: number;
   borderTargetWcag: number;
+  controlBorderTargetWcag: number;
   textChromaCap: number;
 } {
   const isHighContrast = minContrast >= 7;
@@ -632,6 +432,7 @@ function neutralTargets(
     textTargetWcag: isHighContrast ? 12.5 : 10.5,
     mutedTargetWcag: Math.max(5.2, minContrast + 0.2),
     borderTargetWcag: isHighContrast ? 2.1 : 1.55,
+    controlBorderTargetWcag: isHighContrast ? 4.5 : 3.15,
     textChromaCap: isDark ? 0.022 : 0.012,
   };
 }
@@ -683,19 +484,31 @@ export function synthesizeNeutrals(
     targets.mutedTargetWcag,
     rgbToOklch(textRgb).L,
   );
+  const borderChroma = Math.min(surfaceChroma * 1.2, 0.04);
   const borderRgb = solveBorderRgb(
     isDark,
     surfaceHue,
-    Math.min(surfaceChroma * 1.2, 0.04),
+    borderChroma,
     surfaceRgb,
     surfaceL,
     targets.borderTargetWcag,
+  );
+  const controlBorderRgb = solveControlBorderRgb(
+    isDark,
+    surfaceHue,
+    borderChroma,
+    bgRgb,
+    surfaceRgb,
+    bgL,
+    surfaceL,
+    targets.controlBorderTargetWcag,
   );
 
   return {
     "--clr-bg": formatHex(bgRgb),
     "--clr-surface": formatHex(surfaceRgb),
     "--clr-border": formatHex(borderRgb),
+    "--clr-control-border": formatHex(controlBorderRgb),
     "--clr-text": formatHex(textRgb),
     "--clr-muted": formatHex(mutedRgb),
   };
@@ -1238,6 +1051,10 @@ export function auditThemePalette(
   const textMinApca = minSurfaceApca(textRgb, bgRgb, surfaceRgb);
   const mutedMinWcag = minSurfaceWcag(mutedRgb, bgRgb, surfaceRgb);
   const borderSurfaceWcag = wcagContrast(borderRgb, surfaceRgb);
+  const controlBorderHex = tokens["--clr-control-border"];
+  const controlBorderMinWcag = controlBorderHex
+    ? minSurfaceWcag(parseHex(controlBorderHex), bgRgb, surfaceRgb)
+    : borderSurfaceWcag;
   const bgSurfaceDeltaL = Math.abs(
     rgbToOklch(surfaceRgb).L - rgbToOklch(bgRgb).L,
   );
@@ -1266,6 +1083,7 @@ export function auditThemePalette(
       textMinApca,
       mutedMinWcag,
       borderSurfaceWcag,
+      controlBorderMinWcag,
     },
     accents: checks,
     pairwiseDe: computePairwiseDe(tokens, plan.auditRoles),

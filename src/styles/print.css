@@ -10,6 +10,7 @@
     --clr-bg: #fff !important;
     --clr-surface: #fff !important;
     --clr-border: #c0b9b0 !important;
+    --clr-control-border: #807971 !important;
     --clr-text: #1c1c1c !important;
     --clr-muted: #5c524d !important;
     --clr-brand: #990000 !important;
@@ -46,7 +47,7 @@
   .edition-switcher,
   .entry-card-actions,
   .entry-copy-btn,
-  .entry-header-detail-link,
+  .entry-detail-link,
   .right-rail,
   .article-sidebar,
   .site-footer {

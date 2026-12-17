@@ -1,9 +1,9 @@
 import type {
-  FeatEntry,
-  SphereEntry,
-  TalentCategory,
-  TalentEntry,
-} from "@/spheres/types";
+  SphereEntryLike,
+  SphereFeatLike,
+  SphereTalentCategory,
+  TalentEntryLike,
+} from "@/spheres/lib/sphereTypes";
 
 type CategoryResult = {
   label: string;
@@ -23,7 +23,9 @@ export type SectionResult = {
  * dualSphere field). This mirrors tags.ts buildOrderedTagIds logic so
  * sectionDefinitions can filter on auto-injected tags.
  */
-function getEffectiveTags(entry: TalentEntry | FeatEntry): Set<string> {
+function getEffectiveTags(
+  entry: TalentEntryLike | SphereFeatLike,
+): Set<string> {
   const tags = new Set(entry.tags.map((t) => t.toLowerCase()));
   // dualSphere: "any" is still a dual-sphere feat (universal pairing) — it gets
   // the "dual-sphere" tag for TOC grouping, just no concrete {sphere}-sphere identity.
@@ -38,8 +40,8 @@ function claimedKey(type: "talent" | "feat", id: string): string {
 }
 
 function claimMatching(
-  def: TalentCategory,
-  pool: Array<TalentEntry | FeatEntry>,
+  def: SphereTalentCategory,
+  pool: ReadonlyArray<TalentEntryLike | SphereFeatLike>,
   tier: "basic" | "advanced" | "feat",
   type: "talent" | "feat",
   usedIds: Set<string>,
@@ -62,10 +64,10 @@ function claimMatching(
 }
 
 function filterEntries(
-  def: TalentCategory,
-  basicTalents: TalentEntry[],
-  advancedTalents: TalentEntry[],
-  feats: FeatEntry[],
+  def: SphereTalentCategory,
+  basicTalents: readonly TalentEntryLike[],
+  advancedTalents: readonly TalentEntryLike[],
+  feats: readonly SphereFeatLike[],
   usedIds: Set<string>,
 ): Array<{ id: string; type: "talent" | "feat" }> {
   const entries: Array<{ id: string; type: "talent" | "feat" }> = [];
@@ -80,10 +82,10 @@ function slugifyLabel(label: string): string {
 }
 
 function buildDefinedSections(
-  sphere: SphereEntry,
-  basicTalents: TalentEntry[],
-  advancedTalents: TalentEntry[],
-  feats: FeatEntry[],
+  sphere: SphereEntryLike,
+  basicTalents: readonly TalentEntryLike[],
+  advancedTalents: readonly TalentEntryLike[],
+  feats: readonly SphereFeatLike[],
   usedIds: Set<string>,
 ): SectionResult[] {
   const sections: SectionResult[] = [];
@@ -114,7 +116,7 @@ function buildDefinedSections(
 
 function toOtherCategory(
   label: string,
-  entries: Array<TalentEntry | FeatEntry>,
+  entries: ReadonlyArray<TalentEntryLike | SphereFeatLike>,
   type: "talent" | "feat",
 ): CategoryResult | null {
   if (entries.length === 0) return null;
@@ -129,9 +131,9 @@ function toOtherCategory(
 
 /** Catch-all: unmatched entries → "Other" section */
 function buildOtherSection(
-  basicTalents: TalentEntry[],
-  advancedTalents: TalentEntry[],
-  feats: FeatEntry[],
+  basicTalents: readonly TalentEntryLike[],
+  advancedTalents: readonly TalentEntryLike[],
+  feats: readonly SphereFeatLike[],
   usedIds: Set<string>,
 ): SectionResult | null {
   const categories = [
@@ -157,9 +159,9 @@ function buildOtherSection(
 }
 
 export function buildSections(
-  sphere: SphereEntry,
-  talents: TalentEntry[],
-  feats: FeatEntry[],
+  sphere: SphereEntryLike,
+  talents: readonly TalentEntryLike[],
+  feats: readonly SphereFeatLike[],
 ): SectionResult[] {
   const usedIds = new Set<string>();
   const basicTalents = talents.filter((t) => t.tier === "basic");

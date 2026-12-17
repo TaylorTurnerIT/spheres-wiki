@@ -201,4 +201,101 @@ describe("preferencesDomClient", () => {
     expect(wrapper?.getAttribute("hidden")).toBe("");
     expect(wrapper?.hidden).toBe(true);
   });
+
+  it("hides .class-archetypes and its desktop/mobile TOC links when all archetypes are filtered out", () => {
+    document.body.innerHTML = `
+      <nav class="toc">
+        <ul class="toc-list">
+          <li class="toc-group" id="toc-options-group">
+            <ul class="toc-group-categories">
+              <li class="toc-category" id="toc-cat-archetypes" data-toc-section="archetypes">
+                <a href="#archetypes" class="toc-cat-link">Archetypes</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <details class="sphere-mobile-toc">
+        <div class="sphere-mobile-toc-group" id="mobile-options-group">
+          <a href="#archetypes" id="mobile-link-archetypes" class="sphere-mobile-toc-link">Archetypes</a>
+        </div>
+      </details>
+      <section class="class-archetypes" id="class-archetypes-sec">
+        <h2 id="archetypes" class="class-table-heading">Archetypes</h2>
+        <div class="class-archetypes-group" id="arc-group-main">
+          <ul class="class-archetypes-list">
+            <li id="arc-ult" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate">Warshifter</li>
+          </ul>
+        </div>
+      </section>
+    `;
+
+    applyDomPreferenceFilters({
+      ...buildDefaultPreferences(),
+      powerEdition: "original",
+    });
+    expect(document.getElementById("arc-ult")?.hidden).toBe(true);
+    expect(document.getElementById("arc-group-main")?.hidden).toBe(true);
+    expect(document.getElementById("class-archetypes-sec")?.hidden).toBe(true);
+    expect(document.getElementById("toc-cat-archetypes")?.hidden).toBe(true);
+    expect(document.getElementById("toc-options-group")?.hidden).toBe(true);
+    expect(document.getElementById("mobile-link-archetypes")?.hidden).toBe(
+      true,
+    );
+    expect(document.getElementById("mobile-options-group")?.hidden).toBe(true);
+
+    applyDomPreferenceFilters(buildDefaultPreferences());
+    expect(document.getElementById("class-archetypes-sec")?.hidden).toBe(false);
+    expect(document.getElementById("toc-cat-archetypes")?.hidden).toBe(false);
+    expect(document.getElementById("toc-options-group")?.hidden).toBe(false);
+    expect(document.getElementById("mobile-link-archetypes")?.hidden).toBe(
+      false,
+    );
+    expect(document.getElementById("mobile-options-group")?.hidden).toBe(false);
+  });
+
+  it("hides sphere Associated Archetypes section and TOC category when all cards are filtered out", () => {
+    document.body.innerHTML = `
+      <nav class="toc">
+        <ul class="toc-list">
+          <li class="toc-group" id="toc-related-group">
+            <ul class="toc-group-categories">
+              <li class="toc-category" id="toc-cat-associated" data-toc-section="associated-archetypes">
+                <a href="#associated-archetypes" class="toc-cat-link">Associated Archetypes</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="sphere-related" id="sphere-related-wrap" data-sphere-related>
+        <div class="section-group" id="related-group">
+          <div class="section-block" id="associated-block" data-associated-archetypes>
+            <h2><span id="associated-archetypes">Associated Archetypes</span></h2>
+            <div class="section-entries" id="associated-archetypes-entries">
+              <ul class="associated-archetypes-grid">
+                <li class="associated-archetype-card" id="assoc-card" data-pref-system="power" data-pref-provenance="pub:diamond-recreational-studios edition:polished">Polished</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    applyDomPreferenceFilters({
+      ...buildDefaultPreferences(),
+      hiddenPublishers: ["diamond-recreational-studios"],
+    });
+    expect(document.getElementById("assoc-card")?.hidden).toBe(true);
+    expect(document.getElementById("associated-block")?.hidden).toBe(true);
+    expect(document.getElementById("related-group")?.hidden).toBe(true);
+    expect(document.getElementById("sphere-related-wrap")?.hidden).toBe(true);
+    expect(document.getElementById("toc-cat-associated")?.hidden).toBe(true);
+    expect(document.getElementById("toc-related-group")?.hidden).toBe(true);
+
+    applyDomPreferenceFilters(buildDefaultPreferences());
+    expect(document.getElementById("associated-block")?.hidden).toBe(false);
+    expect(document.getElementById("sphere-related-wrap")?.hidden).toBe(false);
+    expect(document.getElementById("toc-cat-associated")?.hidden).toBe(false);
+    expect(document.getElementById("toc-related-group")?.hidden).toBe(false);
+  });
 });

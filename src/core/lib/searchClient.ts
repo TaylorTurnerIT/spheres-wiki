@@ -15,6 +15,11 @@ import {
   type PagefindResultHandle,
   type SearchResult,
 } from "@/core/lib/pagefindClient";
+import {
+  type CompactSearchManifestEntry,
+  decodeCompactSearchManifest,
+  isCompactSearchManifest,
+} from "@/core/lib/searchManifestDecoder";
 import { createTomSelect } from "@/core/lib/tomSelectInit";
 
 const PAGE_SIZE = 40;
@@ -99,6 +104,22 @@ function ensureTagTemplates(): void {
   });
 }
 
+function toManifestSearchResult(e: CompactSearchManifestEntry): SearchResult {
+  return {
+    url: e.url,
+    meta: {
+      title: e.title,
+      system: e.system,
+      type: e.type,
+      sphere: e.sphere ?? "",
+      tags: e.tags ?? "",
+      subtitle: e.subtitle ?? "",
+      provenance: e.provenance ?? "",
+    },
+    excerpt: "",
+  };
+}
+
 async function normalizeManifestEntries(
   entries: unknown[],
 ): Promise<SearchResult[]> {
@@ -107,20 +128,7 @@ async function normalizeManifestEntries(
   for (let i = 0; i < entries.length; i += CHUNK_SIZE) {
     const end = Math.min(i + CHUNK_SIZE, entries.length);
     for (let j = i; j < end; j++) {
-      const e = entries[j] as any;
-      out[j] = {
-        url: e.url,
-        meta: {
-          title: e.title,
-          system: e.system,
-          type: e.type,
-          sphere: e.sphere ?? "",
-          tags: e.tags ?? "",
-          subtitle: e.subtitle ?? "",
-          provenance: e.provenance ?? "",
-        },
-        excerpt: "",
-      };
+      out[j] = toManifestSearchResult(entries[j] as CompactSearchManifestEntry);
     }
     if (end < entries.length) await yieldToMain();
   }
@@ -136,12 +144,19 @@ async function loadBrowseManifest() {
           throw new Error(`Search manifest request failed: ${r.status}`);
         return r.json();
       })
-      .then(async (entries: unknown) => {
-        if (!Array.isArray(entries)) {
-          throw new Error("Invalid search manifest payload");
+      .then(async (payload: unknown) => {
+        if (Array.isArray(payload)) {
+          if (payload.length > 4000) await yieldToMain();
+          browseManifest = await normalizeManifestEntries(payload);
+          return;
         }
-        if (entries.length > 4000) await yieldToMain();
-        browseManifest = await normalizeManifestEntries(entries);
+        if (isCompactSearchManifest(payload)) {
+          browseManifest = decodeCompactSearchManifest(payload).map(
+            toManifestSearchResult,
+          );
+          return;
+        }
+        throw new Error("Invalid search manifest payload");
       })
       .catch((error: unknown) => {
         browseManifestPromise = null;
@@ -205,20 +220,62 @@ function isAllowedByPrefs(r: SearchResult): boolean {
   );
 }
 
-function filtered() {
-  return allData.filter((r) => {
-    if (!isAllowedByPrefs(r)) return false;
-    if (
-      activeSystem &&
-      systemKeyToMeta(activeSystem) !== (r.meta?.system ?? "")
-    )
-      return false;
-    if (activeType && (r.meta?.type ?? "") !== activeType) return false;
-    if (activeSphere && (r.meta?.sphere ?? "") !== activeSphere) return false;
-    if (activeTag && !parseTags(r.meta?.tags ?? "").includes(activeTag))
-      return false;
-    return true;
-  });
+const parsedTagSetCache = new Map<string, Set<string>>();
+
+function hasManifestTag(rawTags: string, tag: string): boolean {
+  if (!rawTags) return false;
+  let set = parsedTagSetCache.get(rawTags);
+  if (!set) {
+    set = new Set(parseTags(rawTags));
+    parsedTagSetCache.set(rawTags, set);
+  }
+  return set.has(tag);
+}
+
+function createPrefVisibilityCache(): (sys: string, prov: string) => boolean {
+  const policy = getClientEntryPolicy();
+  const cache = new Map<string, boolean>();
+  return (sys, prov) => {
+    const key = `${sys}\0${prov}`;
+    let allowed = cache.get(key);
+    if (allowed === undefined) {
+      allowed = policy.isEntryVisible(sys, prov);
+      cache.set(key, allowed);
+    }
+    return allowed;
+  };
+}
+
+function matchesActiveFacets(
+  meta: SearchResult["meta"],
+  targetSystem: string,
+): boolean {
+  if (targetSystem && targetSystem !== (meta?.system ?? "")) return false;
+  if (activeType && (meta?.type ?? "") !== activeType) return false;
+  if (activeSphere && (meta?.sphere ?? "") !== activeSphere) return false;
+  if (activeTag && !hasManifestTag(meta?.tags ?? "", activeTag)) return false;
+  return true;
+}
+
+function filterBrowseResults(): {
+  results: SearchResult[];
+  allowedCount: number;
+} {
+  const targetSystem = activeSystem ? systemKeyToMeta(activeSystem) : "";
+  const isVisible = createPrefVisibilityCache();
+  const results: SearchResult[] = [];
+  let allowedCount = 0;
+
+  for (const r of allData) {
+    const meta = r.meta;
+    if (!isVisible(meta?.system ?? "", meta?.provenance ?? "")) continue;
+    allowedCount += 1;
+    if (matchesActiveFacets(meta, targetSystem)) {
+      results.push(r);
+    }
+  }
+
+  return { results, allowedCount };
 }
 
 function formatResultCount(
@@ -372,7 +429,8 @@ function renderSearchResultCard(r: SearchResult): string {
 }
 
 function renderResults(appendFrom = 0) {
-  const results = browseAll ? filtered() : allData;
+  const browseFiltered = browseAll ? filterBrowseResults() : null;
+  const results = browseFiltered ? browseFiltered.results : allData;
   const resultsEl = requireSearchElement<HTMLElement>("sp-results");
   const statusEl = requireSearchElement<HTMLElement>("sp-status");
   const loadMoreEl = requireSearchElement<HTMLButtonElement>("sp-load-more");
@@ -381,10 +439,8 @@ function renderResults(appendFrom = 0) {
     ? results.length > displayCount
     : resultCursor < resultHandles.length;
   const prefsRestricted = pagefindFilteredAny;
-  const total = browseAll
-    ? hasActiveSearchFilters()
-      ? allData.filter(isAllowedByPrefs).length
-      : results.length
+  const total = browseFiltered
+    ? browseFiltered.allowedCount
     : prefsRestricted
       ? allData.length
       : resultHandles.length;

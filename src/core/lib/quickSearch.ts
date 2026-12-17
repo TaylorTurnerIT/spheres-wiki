@@ -3,14 +3,14 @@
 
 import { getClientEntryPolicy } from "@/core/contracts/entryPolicy";
 import {
-  getSearchClientConfig,
-  registerSearchClientConfig,
+  resolveSearchClientConfig,
   type SearchClientConfig,
 } from "@/core/contracts/searchRegistry";
 import {
   detectEntryType,
   groupSearchResults,
   type HeaderSearchItem,
+  renderRecentResultsPanel,
   renderResultsPanel,
   renderSearchErrorPanel,
 } from "@/core/lib/headerSearchClient";
@@ -20,6 +20,12 @@ import {
   type PagefindClient,
   type PagefindFilterValue,
 } from "@/core/lib/pagefindClient";
+import {
+  clearRecentInStorage,
+  RECENT_PAGES_CHANGED_EVENT,
+  readRecentPages,
+  togglePinInStorage,
+} from "@/core/lib/recentPages";
 
 interface QuickSphereIconEntry {
   src: string;
@@ -42,22 +48,7 @@ let browseManifestPromise: Promise<boolean> | null = null;
 let searchSerial = 0;
 
 function readSearchConfigFromDom(input: HTMLInputElement): SearchClientConfig {
-  const host =
-    input.closest<HTMLElement>("[data-search-config]") ??
-    document.querySelector<HTMLElement>("[data-search-config]");
-  const raw = host?.dataset.searchConfig;
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw) as SearchClientConfig;
-      if (parsed && typeof parsed === "object" && parsed.systems) {
-        registerSearchClientConfig(parsed);
-        return parsed;
-      }
-    } catch {
-      // Ignore malformed config attribute.
-    }
-  }
-  return getSearchClientConfig();
+  return resolveSearchClientConfig(input);
 }
 
 function buildSphereIconTemplatesFromPayload(
@@ -160,6 +151,7 @@ function handleSearchKeydown(
   selectedIndex: number,
   updateSelection: (idx: number) => void,
   setExpanded: (expanded: boolean) => void,
+  onOpenEmpty?: () => boolean,
 ): void {
   if (e.key === "Escape") {
     setExpanded(false);
@@ -168,7 +160,11 @@ function handleSearchKeydown(
   if (e.key === "ArrowDown") {
     e.preventDefault();
     if (resultsDiv.hidden) {
-      setExpanded(true);
+      if (input.value.trim().length === 0 && onOpenEmpty?.()) {
+        updateSelection(0);
+      } else if (resultsDiv.children.length > 0) {
+        setExpanded(true);
+      }
     } else {
       updateSelection(selectedIndex + 1);
     }
@@ -401,7 +397,10 @@ export function attachQuickSearch({
       debounceTimer = null;
     }
   };
-  signal.addEventListener("abort", clearDebounce);
+  signal.addEventListener("abort", () => {
+    clearDebounce();
+    setExpanded(false);
+  });
 
   function setExpanded(expanded: boolean) {
     input.setAttribute("aria-expanded", String(expanded));
@@ -452,6 +451,36 @@ export function attachQuickSearch({
     selectedIndex = renderedCount > 0 ? 0 : -1;
     setExpanded(true);
   }
+
+  function showEmptyRecentPanel(preserveSelection = false): boolean {
+    if (input.value.trim().length > 0) return false;
+    const recentItems = readRecentPages();
+    if (recentItems.length === 0) {
+      resultsDiv.innerHTML = "";
+      totalItems = 0;
+      selectedIndex = -1;
+      setExpanded(false);
+      return false;
+    }
+    const prevIdx = preserveSelection ? selectedIndex : -1;
+    const { html, totalRendered } = renderRecentResultsPanel(
+      recentItems,
+      classImageMap,
+      { ...manifestSphereIconTemplates, ...sphereIconTemplates },
+      optionIdPrefix,
+      resolveConfig(),
+    );
+    resultsDiv.innerHTML = html;
+    totalItems = totalRendered;
+    selectedIndex = prevIdx >= 0 && prevIdx < totalRendered ? prevIdx : -1;
+    setExpanded(true);
+    if (selectedIndex >= 0) {
+      updateSelection(selectedIndex);
+    }
+    return true;
+  }
+
+  setExpanded(!resultsDiv.hidden);
 
   async function runQuickSearch(query: string, serial: number): Promise<void> {
     const [{ ok: pfInitOk }, manifestOk] = await Promise.all([
@@ -504,14 +533,52 @@ export function attachQuickSearch({
     "focus",
     () => {
       void fetchPagefind();
-      void loadBrowseManifest();
-      if (input.value.trim().length >= 2) {
+      void loadBrowseManifest().then((loaded) => {
+        if (
+          loaded &&
+          !signal.aborted &&
+          !resultsDiv.hidden &&
+          input.value.trim().length === 0
+        ) {
+          showEmptyRecentPanel(true);
+        }
+      });
+      const trimmed = input.value.trim();
+      if (trimmed.length >= 2) {
         if (
           selectedIndex < 0 &&
           resultsDiv.querySelector(".search-panel-item")
         ) {
           updateSelection(0);
         }
+        setExpanded(true);
+      } else if (trimmed.length === 0) {
+        showEmptyRecentPanel(false);
+      }
+    },
+    { signal },
+  );
+
+  input.addEventListener(
+    "click",
+    () => {
+      if (resultsDiv.hidden && input.value.trim().length === 0) {
+        showEmptyRecentPanel(false);
+      }
+    },
+    { signal },
+  );
+
+  input.addEventListener(
+    "spheres:quick-search-open",
+    () => {
+      const trimmed = input.value.trim();
+      if (trimmed.length === 0) {
+        showEmptyRecentPanel(false);
+      } else if (
+        trimmed.length >= 2 &&
+        resultsDiv.querySelector(".search-panel-item")
+      ) {
         setExpanded(true);
       }
     },
@@ -528,6 +595,7 @@ export function attachQuickSearch({
         selectedIndex,
         updateSelection,
         setExpanded,
+        () => showEmptyRecentPanel(false),
       );
     },
     { signal },
@@ -539,6 +607,17 @@ export function attachQuickSearch({
       const query = (e.target as HTMLInputElement).value.trim();
       const serial = ++searchSerial;
       clearDebounce();
+      if (query.length === 0) {
+        if (document.activeElement === input) {
+          showEmptyRecentPanel(false);
+        } else {
+          resultsDiv.innerHTML = "";
+          totalItems = 0;
+          selectedIndex = -1;
+          setExpanded(false);
+        }
+        return;
+      }
       if (query.length < 2) {
         resultsDiv.innerHTML = "";
         totalItems = 0;
@@ -598,6 +677,47 @@ export function attachQuickSearch({
       const idx = parseInt(item.dataset.idx || "-1", 10);
       if (idx >= 0 && idx !== selectedIndex) {
         updateSelection(idx);
+      }
+    },
+    { signal },
+  );
+
+  resultsDiv.addEventListener(
+    "click",
+    (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest("[data-recent-clear]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        clearRecentInStorage();
+        resultsDiv.innerHTML = "";
+        totalItems = 0;
+        selectedIndex = -1;
+        setExpanded(false);
+        input.focus({ preventScroll: true });
+        return;
+      }
+      const pinBtn = target.closest<HTMLElement>("[data-recent-pin]");
+      if (pinBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const path = pinBtn.dataset.recentPin;
+        if (path) {
+          togglePinInStorage(path);
+          showEmptyRecentPanel(true);
+          input.focus({ preventScroll: true });
+        }
+      }
+    },
+    { signal },
+  );
+
+  document.addEventListener(
+    RECENT_PAGES_CHANGED_EVENT,
+    () => {
+      if (!resultsDiv.hidden && input.value.trim().length === 0) {
+        showEmptyRecentPanel(true);
       }
     },
     { signal },
@@ -699,6 +819,15 @@ function isPlainSlashKey(e: KeyboardEvent): boolean {
   return e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
 }
 
+function isSearchPaletteShortcut(e: KeyboardEvent): boolean {
+  return (
+    (e.metaKey || e.ctrlKey) &&
+    !e.altKey &&
+    !e.shiftKey &&
+    e.key.toLowerCase() === "k"
+  );
+}
+
 function isGlobalShortcutBlocked(e: KeyboardEvent): boolean {
   if (e.defaultPrevented) return true;
   if (document.querySelector('[aria-modal="true"]') !== null) return true;
@@ -732,12 +861,18 @@ export function attachGlobalSearchShortcut(signal: AbortSignal): void {
   window.addEventListener(
     "keydown",
     (e: KeyboardEvent) => {
-      if (!isPlainSlashKey(e) || isGlobalShortcutBlocked(e)) return;
+      const isSlash = isPlainSlashKey(e) && !isGlobalShortcutBlocked(e);
+      const isPalette =
+        isSearchPaletteShortcut(e) &&
+        !e.defaultPrevented &&
+        document.querySelector('[aria-modal="true"]') === null;
+      if (!isSlash && !isPalette) return;
       const targetInput = getActiveSearchInput();
       if (!targetInput) return;
       e.preventDefault();
       targetInput.focus();
       targetInput.select();
+      targetInput.dispatchEvent(new CustomEvent("spheres:quick-search-open"));
     },
     { signal },
   );

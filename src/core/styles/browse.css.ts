@@ -50,7 +50,7 @@ export const browseSearchInputWrapClass = style({
       alignItems: "center",
       gap: "10px",
       background: themeVars.color.surface,
-      border: `1px solid ${themeVars.color.border}`,
+      border: `1px solid ${themeVars.color.controlBorder}`,
       borderRadius: themeVars.radius.default,
       padding: "10px 14px",
       transition: "border-color 0.2s ease, box-shadow 0.2s ease",

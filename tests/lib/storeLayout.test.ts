@@ -51,9 +51,11 @@ describe("Store top showcase", () => {
     expect(storeBar).not.toContain("--home-store-cols");
   });
 
-  it("uses cover preference for New Arrivals, groups publishers by tier, and hides 0-entry store placeholders", () => {
+  it("uses cover preference for New Arrivals, groups publishers neutrally, and hides 0-entry store placeholders", () => {
     expect(store).toContain("{ preferCover: true }");
-    expect(store).toContain("groupPublishersByTier");
+    expect(store).toContain("groupByPublisher(storeBooks)");
+    expect(store).not.toContain("groupPublishersByTier");
+    expect(store).not.toContain("data-publisher-tier");
     expect(store).toContain("activeBookSlugs");
   });
 });

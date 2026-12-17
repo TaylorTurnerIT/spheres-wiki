@@ -9,6 +9,7 @@ interface Props {
   article: ArticleEntry;
   collEntry: any;
   book: any;
+  patchBookTitles?: readonly string[];
 }
 
 export async function getStaticPaths() {
@@ -17,13 +18,19 @@ export async function getStaticPaths() {
     store.values<ArticleEntry>("article"),
     store.rawEntries,
     store.books,
+    store.patchBooksOf.bind(store),
   ).filter((path) => !path.params.system);
 }
 
-const { article, collEntry, book } = Astro.props as Props;
+const { article, collEntry, book, patchBookTitles } = Astro.props as Props;
 const { Content, headings } = await render(collEntry);
 ---
 
-<ArticlePage article={article} book={book} headings={headings}>
+<ArticlePage
+  article={article}
+  book={book}
+  headings={headings}
+  patchBookTitles={patchBookTitles}
+>
   <Content />
 </ArticlePage>

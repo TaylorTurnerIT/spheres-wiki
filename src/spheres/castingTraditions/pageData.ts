@@ -30,7 +30,10 @@ import {
   canonicalSphereId,
   contentEntryKey,
 } from "@/spheres/lib/entryIdentity";
-import { renderMarkdownFragment } from "@/spheres/lib/renderBody";
+import {
+  renderEmbeddedMarkdownBody,
+  renderMarkdownFragment,
+} from "@/spheres/lib/renderBody";
 import type {
   BookMeta,
   BoonEntry,
@@ -93,6 +96,7 @@ export type CastingTraditionCard = {
   sourceBookTitle: string;
   tagIds: string[];
   Content?: any;
+  bodyHtml?: string;
   metadata?: Record<string, string>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
   builderActions?: {
@@ -160,13 +164,20 @@ function buildIncompatibles(
 
 async function getRenderedContent(
   type: string,
-  id: string,
+  entry: { id: string; edition?: PowerEdition; sourceBook: string },
   collEntries: Map<string, RawCollectionEntry>,
-) {
-  const collEntry = collEntries.get(contentEntryKey(type, "power", id));
-  if (!collEntry) return null;
-  const { Content } = await render(collEntry as any);
-  return Content;
+  bookMetaMap: Map<string, BookMeta>,
+  minHeadingDepth = 4,
+): Promise<{ Content: any; bodyHtml?: string }> {
+  const collEntry = collEntries.get(contentEntryKey(type, "power", entry.id));
+  if (!collEntry) return { Content: null };
+  const edition = entry.edition ?? bookMetaMap.get(entry.sourceBook)?.edition;
+  return renderEmbeddedMarkdownBody(collEntry as any, render as any, {
+    edition,
+    system: "power",
+    minHeadingDepth,
+    headingIdPrefix: entry.id,
+  });
 }
 
 export async function getCastingTraditionPageData(): Promise<CastingTraditionPageData> {
@@ -281,15 +292,23 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
     [
       Promise.all(
         allDrawbacksForRender.map((entry) =>
-          getRenderedContent("drawback", entry.id, collEntries),
+          getRenderedContent(
+            "drawback",
+            entry,
+            collEntries,
+            bookMetaMap,
+            entry.drawbackKind === "general" ? 4 : 5,
+          ),
         ),
       ),
       Promise.all(
-        boons.map((entry) => getRenderedContent("boon", entry.id, collEntries)),
+        boons.map((entry) =>
+          getRenderedContent("boon", entry, collEntries, bookMetaMap, 4),
+        ),
       ),
       Promise.all(
         traditionsForRender.map((entry) =>
-          getRenderedContent("tradition", entry.id, collEntries),
+          getRenderedContent("tradition", entry, collEntries, bookMetaMap, 4),
         ),
       ),
     ],
@@ -344,7 +363,8 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       href: url(traditionDetailPath(tradition)),
       sourceBookTitle: sourceTitle(tradition.sourceBook),
       tagIds: tradition.tags ?? [],
-      Content: traditionContentMap.get(tradition.id),
+      Content: traditionContentMap.get(tradition.id)?.Content,
+      bodyHtml: traditionContentMap.get(tradition.id)?.bodyHtml,
       metadata: buildTraditionMetadata(tradition, true),
       entryLists: buildTraditionDetailEntryLists(
         tradition,
@@ -362,7 +382,8 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
       href: url(traditionDetailPath(tradition)),
       sourceBookTitle: sourceTitle(tradition.sourceBook),
       tagIds: tradition.tags ?? [],
-      Content: traditionContentMap.get(tradition.id),
+      Content: traditionContentMap.get(tradition.id)?.Content,
+      bodyHtml: traditionContentMap.get(tradition.id)?.bodyHtml,
       metadata: buildTraditionMetadata(tradition),
       entryLists: buildTraditionDetailEntryLists(
         tradition,
@@ -383,7 +404,8 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
     href: url(drawbackDetailPath(entry)),
     sourceBookTitle: sourceTitle(entry.sourceBook),
     tagIds: entry.tags ?? [],
-    Content: drawbackContentMap.get(entry.id),
+    Content: drawbackContentMap.get(entry.id)?.Content,
+    bodyHtml: drawbackContentMap.get(entry.id)?.bodyHtml,
     metadata,
     entryLists: entry.incompatible?.length
       ? [
@@ -435,7 +457,8 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
     href: url(boonDetailPath(entry)),
     sourceBookTitle: sourceTitle(entry.sourceBook),
     tagIds: entry.tags ?? [],
-    Content: boonContentMap.get(entry.id),
+    Content: boonContentMap.get(entry.id)?.Content,
+    bodyHtml: boonContentMap.get(entry.id)?.bodyHtml,
     metadata: {
       "Boon Cost": formatBoonCost(entry.boonCost),
     },

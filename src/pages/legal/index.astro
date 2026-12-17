@@ -2,7 +2,10 @@
 import { getCollection } from "astro:content";
 import { wikiSiteConfig } from "virtual:wiki-config/site";
 import BuiltInArticlePage from "@/spheres/components/BuiltInArticlePage.astro";
-import { buildAutoOglGroups } from "@/pf1e/lib/ogl";
+import {
+  buildAutoOglGroups,
+  buildCcByAttributionGroups,
+} from "@/pf1e/lib/ogl";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import type { RenderedHeading } from "@/core/lib/articleToc";
 
@@ -35,8 +38,11 @@ const autoOglGroups = buildAutoOglGroups(
     legalTitleAliases: wikiSiteConfig.legalTitleAliases,
   },
 );
-const extraHeadings: RenderedHeading[] =
-  autoOglGroups.length > 0
+const ccByGroups = buildCcByAttributionGroups(bookMetaMap, liveSlugs, {
+  publisherOrder: wikiSiteConfig.publisherOrder,
+});
+const extraHeadings: RenderedHeading[] = [
+  ...(autoOglGroups.length > 0
     ? [
         {
           depth: 2,
@@ -49,7 +55,22 @@ const extraHeadings: RenderedHeading[] =
           text: group.publisher,
         })),
       ]
-    : [];
+    : []),
+  ...(ccByGroups.length > 0
+    ? [
+        {
+          depth: 2,
+          slug: "creative-commons-attribution-4-0",
+          text: "Creative Commons Attribution 4.0",
+        },
+        ...ccByGroups.map((group) => ({
+          depth: 3,
+          slug: group.slug,
+          text: group.publisher,
+        })),
+      ]
+    : []),
+];
 ---
 <BuiltInArticlePage
   collection="__built-in__"
@@ -69,6 +90,35 @@ const extraHeadings: RenderedHeading[] =
           <h3 id={group.slug}>{group.publisher}</h3>
           {group.notices.map((item) => (
             <p>{item.notice}</p>
+          ))}
+        </Fragment>
+      ))}
+    </section>
+  )}
+  {ccByGroups.length > 0 && (
+    <section
+      class="auto-cc-by-section"
+      aria-labelledby="creative-commons-attribution-4-0"
+    >
+      <h2 id="creative-commons-attribution-4-0">
+        Creative Commons Attribution 4.0
+      </h2>
+      <p>
+        The following source books are licensed under the{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">
+          Creative Commons Attribution 4.0 International License
+        </a>{" "}
+        with attribution notices generated automatically from live source book
+        metadata in <code>_book.yaml</code>.
+      </p>
+      {ccByGroups.map((group) => (
+        <Fragment>
+          <h3 id={group.slug}>{group.publisher}</h3>
+          {group.notices.map((item) => (
+            <p>
+              {item.attribution}{" "}
+              (<a href={item.licenseUrl}>CC BY 4.0</a>)
+            </p>
           ))}
         </Fragment>
       ))}

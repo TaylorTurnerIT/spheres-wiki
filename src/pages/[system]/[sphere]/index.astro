@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { resolvePatchBookTitles } from '@/core/lib/bookCuration';
 import { resolveEntrySummary } from '@/core/lib/entrySummary';
 import { url } from "@/core/lib/url";
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
@@ -13,6 +14,7 @@ import { buildSections } from '@/spheres/lib/categorize';
 import type { SectionResult } from '@/spheres/lib/categorize';
 import {
   splitBodyOnMarkers,
+  renderEmbeddedMarkdownBody,
   renderMarkdownFragment,
   findBaseAbilityByMarker,
   type FragmentHeading,
@@ -23,7 +25,6 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import PageHeading from '@/core/components/PageHeading.astro';
 import SphereIcon from '@/spheres/components/SphereIcon.astro';
 import CollapsibleSectionHeading from '@/core/components/CollapsibleSectionHeading.astro';
-import SectionHeading from '@/core/components/SectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/core/lib/systems';
 import {
   classifyChildCardProvenance,
@@ -33,6 +34,7 @@ import {
 } from '@/spheres/lib/contentPreferences';
 import { contentEntryKey } from '@/spheres/lib/entryIdentity';
 import {
+  ARCHETYPE_PAIRING,
   buildEditionInfo,
   DRAWBACK_PAIRING,
   editionCacheKey,
@@ -47,16 +49,20 @@ import {
 } from '@/spheres/lib/editionCounterparts';
 import EditionSwitcher from '@/spheres/components/EditionSwitcher.astro';
 import {
+  type AssociatedArchetypeLink,
   buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
   buildSphereFilterFacets,
   buildSphereMetaDescription,
   collectDualSpheres,
+  collectSphereArchetypes,
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
   type DualSphereGroup,
 } from '@/spheres/lib/spherePage';
 import type {
+  ArchetypeEntry,
+  ClassEntry,
   SphereEntry,
   TalentEntry,
   FeatEntry,
@@ -73,6 +79,7 @@ interface Props {
   feats: FeatEntry[];
   sections: SectionResult[];
   dualSpheres: DualSphereGroup[];
+  associatedArchetypes: AssociatedArchetypeLink[];
   sphereDrawbacks: DrawbackEntry[];
   mainCollEntry: any;
   talentCollEntries: Map<string, any>;
@@ -81,6 +88,7 @@ interface Props {
   sourceBook: BookMeta | undefined;
   bookMetaMap: ReadonlyMap<string, BookMeta>;
   tagMap: ReadonlyMap<string, TagEntry>;
+  patchBooks: readonly string[];
   edition?: EditionInfo;
   /** Polished reworks replace the Ultimate sphere, talents, feats, or drawbacks */
   superseded: {
@@ -98,6 +106,8 @@ export async function getStaticPaths() {
   const talentMap = store.of<TalentEntry>('talent');
   const featMap = store.of<FeatEntry>('feat');
   const drawbackMap = store.of<DrawbackEntry>('drawback');
+  const archetypeMap = store.of<ArchetypeEntry>('archetype');
+  const classMap = store.of<ClassEntry>('class');
   const bookMetaMap = store.books;
   const tagMap = store.tags;
   const allCollEntries = store.rawEntries;
@@ -112,6 +122,10 @@ export async function getStaticPaths() {
   const cascadedTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE, supersededSphereIds);
   const cascadedFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap, undefined, supersededSphereIds);
   const cascadedDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap, DRAWBACK_PAIRING.scopeOf, supersededSphereIds);
+  const supersededArchetypeIds = supersededKeysByPolished(archetypeMap.values(), bookMetaMap, ARCHETYPE_PAIRING.scopeOf);
+  const sphereLinkedArchetypes = [...archetypeMap.values()].filter(
+    (arc) => arc.spheres && arc.spheres.length > 0,
+  );
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, sphere] of sphereMap) {
@@ -167,6 +181,14 @@ export async function getStaticPaths() {
         },
       );
       const sphereDrawbacks = collectSphereDrawbacks(drawbackMap, system, sphere.id, sphereEdition, bookMetaMap);
+      const associatedArchetypes = collectSphereArchetypes(
+        sphereLinkedArchetypes,
+        sphereMap,
+        sphere,
+        classMap,
+        bookMetaMap,
+        ownPageOfReplacedSphere ? noSuperseded : supersededArchetypeIds,
+      );
 
       const talentCollEntries = new Map<string, any>();
       for (const t of allTalents) {
@@ -192,6 +214,7 @@ export async function getStaticPaths() {
         ...allTalents.map(t => talentCollEntries.get(t.id)?.digest),
         ...feats.map(f => featCollEntries.get(f.id)?.digest),
         ...sphereDrawbacks.map(d => drawbackCollEntries.get(d.id)?.digest),
+        ...associatedArchetypes.map(a => allCollEntries.get(contentEntryKey('archetype', a.system, a.id))?.digest),
       ].filter(Boolean);
       const edition = getEditionInfo(editions, sphere);
       const { cacheKey } = editionCacheKey(
@@ -208,6 +231,7 @@ export async function getStaticPaths() {
           feats,
           sections,
           dualSpheres,
+          associatedArchetypes,
           sphereDrawbacks,
           mainCollEntry,
           talentCollEntries,
@@ -216,6 +240,7 @@ export async function getStaticPaths() {
           sourceBook: bookMetaMap.get(sphere.sourceBook),
           bookMetaMap,
           tagMap,
+          patchBooks: store.patchBooksOf('sphere', sphere.system, sphere.id),
           edition,
           superseded: {
             sphere: isSphereSuperseded(sphere),
@@ -240,6 +265,7 @@ const {
   feats,
   sections,
   dualSpheres,
+  associatedArchetypes,
   sphereDrawbacks,
   mainCollEntry,
   talentCollEntries,
@@ -248,6 +274,7 @@ const {
   sourceBook,
   bookMetaMap,
   tagMap,
+  patchBooks,
   edition,
   superseded,
 } = Astro.props;
@@ -269,6 +296,7 @@ type RenderedOverviewItem =
       sourceBookTitle?: string;
       tagIds: string[];
       Content: any;
+      bodyHtml?: string;
       summary?: string;
       provenance?: string;
     };
@@ -285,6 +313,7 @@ const reservedSlugs = new Set<string>([
   'sphere-catalog',
   'sphere-drawbacks',
   'dual-spheres',
+  'associated-archetypes',
   ...allTalents.map((t) => t.id),
   ...feats.map((f) => f.id),
   ...sections.flatMap((sec) => sec.categories.map((cat) => cat.id)),
@@ -301,23 +330,42 @@ const [
       seg.type === 'markdown'
         ? await renderMarkdownFragment(seg.text, {
             edition: sphereEdition,
+            system: sphere.system,
             headings: segmentHeadings[index],
             usedSlugs: new Set(reservedSlugs),
+            minHeadingDepth: 2,
           })
         : '',
     ),
   ),
   Promise.all([...talentCollEntries].map(async ([id, entry]) => {
-    const { Content } = await render(entry);
-    return [id, Content] as const;
+    const t = talentById.get(id);
+    const rendered = await renderEmbeddedMarkdownBody(entry, render, {
+      edition: t?.edition ?? sphereEdition,
+      system: t?.system ?? sphere.system,
+      minHeadingDepth: t?.tier === 'base' ? 3 : 4,
+      headingIdPrefix: id,
+    });
+    return [id, rendered] as const;
   })),
   Promise.all([...featCollEntries].map(async ([id, entry]) => {
-    const { Content } = await render(entry);
-    return [id, Content] as const;
+    const f = featById.get(id);
+    const rendered = await renderEmbeddedMarkdownBody(entry, render, {
+      edition: f?.edition ?? sphereEdition,
+      system: f?.system ?? sphere.system,
+      minHeadingDepth: 4,
+      headingIdPrefix: id,
+    });
+    return [id, rendered] as const;
   })),
   Promise.all([...drawbackCollEntries].map(async ([id, entry]) => {
-    const { Content } = await render(entry);
-    return [id, Content] as const;
+    const rendered = await renderEmbeddedMarkdownBody(entry, render, {
+      edition: sphereEdition,
+      system: sphere.system,
+      minHeadingDepth: 4,
+      headingIdPrefix: id,
+    });
+    return [id, rendered] as const;
   })),
 ]);
 const bodyMapOf = (entries: Map<string, any>) =>
@@ -328,9 +376,20 @@ const talentBodyMap = bodyMapOf(talentCollEntries);
 const featBodyMap = bodyMapOf(featCollEntries);
 const drawbackBodyMap = bodyMapOf(drawbackCollEntries);
 
-const talentContentMap = new Map(talentRenderedList);
-const featContentMap = new Map(featRenderedList);
-const drawbackContentMap = new Map(drawbackRenderedList);
+const splitRendered = (
+  entries: ReadonlyArray<readonly [string, { Content: any; bodyHtml?: string }]>,
+) => {
+  const contentMap = new Map<string, any>();
+  const htmlMap = new Map<string, string>();
+  for (const [id, rendered] of entries) {
+    if (rendered.Content) contentMap.set(id, rendered.Content);
+    if (rendered.bodyHtml) htmlMap.set(id, rendered.bodyHtml);
+  }
+  return { contentMap, htmlMap };
+};
+const { contentMap: talentContentMap, htmlMap: talentHtmlMap } = splitRendered(talentRenderedList);
+const { contentMap: featContentMap, htmlMap: featHtmlMap } = splitRendered(featRenderedList);
+const { contentMap: drawbackContentMap, htmlMap: drawbackHtmlMap } = splitRendered(drawbackRenderedList);
 
 const buildBaseAbilityItem = (t: TalentEntry): RenderedOverviewItem => {
   const tBook = bookMetaMap.get(t.sourceBook);
@@ -343,6 +402,7 @@ const buildBaseAbilityItem = (t: TalentEntry): RenderedOverviewItem => {
     sourceBookTitle: tBook?.title,
     tagIds: buildOrderedTagIds(t, bookMetaMap, tagMap, { currentSphereId: sphere.id }),
     Content: talentContentMap.get(t.id),
+    bodyHtml: talentHtmlMap.get(t.id),
     ...(summary ? { summary } : {}),
     provenance: compactProvenance(
       classifyChildCardProvenance(
@@ -426,6 +486,8 @@ const renderedSections = buildRenderedSphereSections({
   featById,
   talentContentMap,
   featContentMap,
+  talentHtmlMap,
+  featHtmlMap,
   talentBodyMap,
   featBodyMap,
   entryFilterTags,
@@ -442,6 +504,7 @@ const renderedDrawbacks = buildRenderedSphereDrawbacks(
   tagMap,
   drawbackBodyMap,
   superseded.drawbacks,
+  drawbackHtmlMap,
 );
 
 const overview: TocItem = {
@@ -476,6 +539,12 @@ if (dualSpheres.length > 0) {
     label: 'Dual-Spheres',
   });
 }
+if (associatedArchetypes.length > 0) {
+  relatedTocCategories.push({
+    id: 'associated-archetypes',
+    label: 'Associated Archetypes',
+  });
+}
 if (relatedTocCategories.length > 0) {
   groups.push({ label: 'Related', categories: relatedTocCategories });
 }
@@ -484,8 +553,6 @@ const sphereProvenance = compactProvenance(
     supersededByPolished: superseded.sphere,
   }),
 );
-// Eyebrows only help when the reader has more than one group to tell apart.
-const showGroupEyebrows = groups.length > 1;
 ---
 <WikiPage
   title={`${sphere.name} — ${sysConfig.label} Wiki`}
@@ -552,6 +619,7 @@ const showGroupEyebrows = groups.length > 1;
               ) : (
                 <EntryCard
                   id={item.id}
+                  headingTag="h2"
                   anchorOn="block"
                   showAnchorLink={true}
                   collapsible={true}
@@ -562,6 +630,7 @@ const showGroupEyebrows = groups.length > 1;
                   sourceBookTitle={item.sourceBookTitle}
                   tagIds={item.tagIds}
                   Content={item.Content}
+                  bodyHtml={item.bodyHtml}
                   href={item.href}
                   tagMap={tagMap}
                   bookMetaMap={bookMetaMap}
@@ -591,10 +660,7 @@ const showGroupEyebrows = groups.length > 1;
           </div>
 
           {renderedSections.map((sec) => (
-            <div class="section-group">
-              {showGroupEyebrows && (
-                <SectionHeading level="eyebrow" label={sec.label} class="sphere-group-eyebrow" />
-              )}
+            <div class="section-group sphere-catalog-group">
               {sec.categories.map((cat) => (
                 <div class="section-block">
                   <CollapsibleSectionHeading
@@ -624,6 +690,7 @@ const showGroupEyebrows = groups.length > 1;
                             sourceBookTitle={card.sourceBookTitle}
                             tagIds={card.tagIds}
                             Content={card.Content}
+                            bodyHtml={card.bodyHtml}
                             tagMap={tagMap}
                             bookMetaMap={bookMetaMap}
                             system={system}
@@ -648,9 +715,11 @@ const showGroupEyebrows = groups.length > 1;
           sphereName={sphere.name}
           drawbacks={renderedDrawbacks}
           dualSpheres={dualSpheres}
-          showGroupEyebrow={showGroupEyebrows}
+          associatedArchetypes={associatedArchetypes}
           tagMap={tagMap}
           bookMetaMap={bookMetaMap}
+          drawbacksHref="/power/casting-traditions/#sphere-specific-drawbacks"
+          archetypesHref="/archetypes/"
         />
 
       </div>
@@ -659,6 +728,7 @@ const showGroupEyebrows = groups.length > 1;
         overview={overview}
         groups={groups}
         sourceBook={sourceBook}
+        patchBookTitles={resolvePatchBookTitles(patchBooks, bookMetaMap)}
       />
     </div>
   </div>
@@ -692,5 +762,11 @@ const showGroupEyebrows = groups.length > 1;
     border-color: var(--clr-active);
     background: color-mix(in srgb, var(--clr-active) 12%, var(--clr-surface));
     text-decoration: none;
+  }
+  @media (max-width: 768px) {
+    .sphere-overview-jump {
+      min-height: 44px;
+      padding: 8px 12px;
+    }
   }
 </style>

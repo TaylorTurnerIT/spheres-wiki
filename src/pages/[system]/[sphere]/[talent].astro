@@ -7,6 +7,7 @@ import {
   resolveEntryStore,
 } from '@/spheres/entryStore';
 import { buildOrderedTagIds } from '@/spheres/lib/tags';
+import { renderEntryDetailBody } from '@/spheres/lib/renderBody';
 import { buildSystemIdIndex, getSystemPaths, resolveSystem, getSystemSearchFilter, systemIdKey } from '@/core/lib/systems';
 import {
   buildTalentEditionIndex,
@@ -107,9 +108,16 @@ const {
 const sysConfig = resolveSystem(system)!;
 const searchFilter = getSystemSearchFilter(system);
 
-const rendered = collEntry ? await render(collEntry) : null;
-const TalentContent = rendered?.Content ?? null;
-const headings = rendered?.headings ?? [];
+const {
+  Content: TalentContent,
+  bodyHtml: talentHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? talent.edition,
+  system: talent.system,
+  minHeadingDepth: 2,
+});
 const orderedTagIds = buildOrderedTagIds(talent, bookMetaMap, tagMap, {
   currentSphereId: sphere.id,
 });
@@ -133,9 +141,10 @@ const orderedTagIds = buildOrderedTagIds(talent, bookMetaMap, tagMap, {
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={TalentContent}
+  bodyHtml={talentHtml}
   headings={headings}
   summary={talent.summary}
-  body={collEntry?.body}
+  body={cleanBody}
   patchBooks={patchBooks}
   entryLists={
     dualSphere && dualSphere.id !== sphere.id

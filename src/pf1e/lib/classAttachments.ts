@@ -4,6 +4,8 @@ import {
   type EntryPolicy,
 } from "@/core/contracts/entryPolicy";
 import { compareByLevel } from "@/core/lib/levelLabel";
+import { compactProvenance } from "@/core/lib/preferencesUi";
+import { systemIdKey } from "@/core/lib/systemKey";
 import type {
   Pf1eArchetypeEntry as ArchetypeEntry,
   Pf1eArchetypeFeatureEntry as ArchetypeFeatureEntry,
@@ -491,5 +493,154 @@ export function resolveClassAttachments<
     archetypes: archetypes as TArchetype[],
     acfFeatures,
     archetypeFeatures,
+  };
+}
+
+export const ARCHETYPES_SECTION_ID = "archetypes";
+const ARCHETYPES_SECTION_LABEL = "Archetypes";
+export const ACFS_SECTION_LABEL = "Alternate Class Features";
+const ARCHETYPES_AND_ACFS_LABEL = "Archetypes & Alternate Class Features";
+
+export interface ClassArchetypeLinkItem {
+  id: string;
+  name: string;
+  path: string;
+  sourceBookTitle?: string;
+  prefSystem?: string;
+  provenance?: string;
+}
+
+interface ClassArchetypeLists {
+  archetypeLinks: ClassArchetypeLinkItem[];
+  acfLinks: ClassArchetypeLinkItem[];
+  sectionLabel: string;
+  tocLabel: string;
+}
+
+interface BuildClassArchetypeListsInput {
+  classSystem: string;
+  classId: string;
+  classEdition?: string;
+  archetypes: readonly ArchetypeEntry[];
+  acfFeatures: readonly ArchetypeFeatureEntry[];
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  supersededArchetypeKeys?: ReadonlySet<string>;
+  entryPolicy?: EntryPolicy;
+}
+
+function classifyClassChildProvenance(
+  entry: {
+    id: string;
+    system: string;
+    sourceBook: string;
+    edition?: string;
+  },
+  classEdition: string | undefined,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+  supersededKeys: ReadonlySet<string> | undefined,
+  entryPolicy: EntryPolicy,
+): string | undefined {
+  const superseded = supersededKeys?.has(systemIdKey(entry.system, entry.id));
+  const raw = entryPolicy.classifyChildProvenance
+    ? entryPolicy.classifyChildProvenance({
+        sourceBook: bookMetaMap.get(entry.sourceBook),
+        entryEdition: entry.edition,
+        system: entry.system,
+        ownerEdition: classEdition,
+        superseded: Boolean(superseded),
+      })
+    : entryPolicy.classifyProvenance({
+        sourceBook: bookMetaMap.get(entry.sourceBook),
+        entryEdition: entry.edition,
+        system: entry.system,
+        superseded: Boolean(superseded),
+      });
+  return compactProvenance(raw);
+}
+
+function compareLinkItems(
+  a: ClassArchetypeLinkItem,
+  b: ClassArchetypeLinkItem,
+): number {
+  return a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+}
+
+/**
+ * Build sorted, deduplicated archetype and Alternate Class Feature link lists
+ * for the bottom section of a class page, preserving publisher/edition
+ * provenance tokens for client-side preference filtering.
+ */
+export function buildClassArchetypeLists(
+  input: BuildClassArchetypeListsInput,
+): ClassArchetypeLists {
+  const policy = input.entryPolicy ?? DEFAULT_ENTRY_POLICY;
+  const archetypeById = new Map<string, ClassArchetypeLinkItem>();
+  for (const arc of input.archetypes) {
+    if (archetypeById.has(arc.id)) continue;
+    const provenance = classifyClassChildProvenance(
+      arc,
+      input.classEdition,
+      input.bookMetaMap,
+      input.supersededArchetypeKeys,
+      policy,
+    );
+    archetypeById.set(arc.id, {
+      id: arc.id,
+      name: arc.name,
+      path: archetypeDetailPath(arc),
+      sourceBookTitle: input.bookMetaMap.get(arc.sourceBook)?.title,
+      prefSystem: provenance ? arc.system : undefined,
+      provenance,
+    });
+  }
+
+  const acfById = new Map<string, ClassArchetypeLinkItem>();
+  for (const af of input.acfFeatures) {
+    if (acfById.has(af.id)) continue;
+    const provenance = classifyClassChildProvenance(
+      af,
+      input.classEdition,
+      input.bookMetaMap,
+      undefined,
+      policy,
+    );
+    const ownerClass = acfClassName(af.archetypeId) ?? input.classId;
+    acfById.set(af.id, {
+      id: af.id,
+      name: af.name.replace(/^Alternate Class Feature:\s*/, ""),
+      path: archetypeFeatureDetailPath(
+        {
+          system: af.system,
+          archetypeId: af.archetypeId,
+          id: af.id,
+          isAlternateClassFeature: true,
+        },
+        ownerClass,
+      ),
+      sourceBookTitle: input.bookMetaMap.get(af.sourceBook)?.title,
+      prefSystem: provenance ? af.system : undefined,
+      provenance,
+    });
+  }
+
+  const archetypeLinks = [...archetypeById.values()].sort(compareLinkItems);
+  const acfLinks = [...acfById.values()].sort(compareLinkItems);
+
+  const hasArcs = archetypeLinks.length > 0;
+  const hasAcfs = acfLinks.length > 0;
+  const sectionLabel =
+    hasArcs && hasAcfs
+      ? ARCHETYPES_AND_ACFS_LABEL
+      : hasAcfs
+        ? ACFS_SECTION_LABEL
+        : ARCHETYPES_SECTION_LABEL;
+  const tocLabel =
+    !hasArcs && hasAcfs ? ACFS_SECTION_LABEL : ARCHETYPES_SECTION_LABEL;
+
+  return {
+    archetypeLinks,
+    acfLinks,
+    sectionLabel,
+    tocLabel,
   };
 }

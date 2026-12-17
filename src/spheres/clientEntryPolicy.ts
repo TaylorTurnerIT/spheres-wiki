@@ -13,15 +13,25 @@ import {
 } from "@/spheres/lib/contentPreferences";
 import { applyDomPreferenceFilters } from "@/spheres/lib/preferencesDomClient";
 
+const CONTENT_ONLY_PREF_OPTIONS = { includeUiCookie: false } as const;
+
 const spheresClientEntryPolicy: ClientEntryPolicy = {
   isEntryVisible(system?: string, provenance?: string): boolean {
-    return isEntryVisibleForPreferences(system, provenance, readPreferences());
+    return isEntryVisibleForPreferences(
+      system,
+      provenance,
+      readPreferences(undefined, CONTENT_ONLY_PREF_OPTIONS),
+    );
   },
   hasActiveContentFilters(): boolean {
-    return hasActivePreferenceExclusions(readPreferences());
+    return hasActivePreferenceExclusions(
+      readPreferences(undefined, CONTENT_ONLY_PREF_OPTIONS),
+    );
   },
   buildSearchFilters(): Record<string, unknown> {
-    return buildPagefindPreferenceFilters(readPreferences());
+    return buildPagefindPreferenceFilters(
+      readPreferences(undefined, CONTENT_ONLY_PREF_OPTIONS),
+    );
   },
   applyDomFilters(_root?: ParentNode, options?: { notify?: boolean }): void {
     applyDomPreferenceFilters(undefined, options);

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "@/config/themes";
+import {
+  THEME_BY_ID,
+  THEME_RECIPES,
+  THEME_TOKEN_KEYS,
+  THEMES,
+} from "@/config/themes";
+import { wikiThemeConfig } from "@/config/wiki.theme.config";
 import {
   apcaContrast,
   apcaLuminance,
@@ -35,7 +41,6 @@ import {
 } from "@/core/theme/colorPareto";
 import {
   auditThemePalette,
-  BUILT_IN_THEME_RECIPES,
   formatThemeCss,
   renderThemePreviewHtml,
   synthesizeNeutrals,
@@ -297,6 +302,7 @@ describe("themeSynth.ts", () => {
       const text = parseHex(neutrals["--clr-text"]);
       const muted = parseHex(neutrals["--clr-muted"]);
       const border = parseHex(neutrals["--clr-border"]);
+      const controlBorder = parseHex(neutrals["--clr-control-border"]);
 
       expect(
         Math.abs(rgbToOklch(surface).L - rgbToOklch(bg).L),
@@ -314,11 +320,21 @@ describe("themeSynth.ts", () => {
         Math.min(wcagContrast(muted, bg), wcagContrast(muted, surface)),
       ).toBeGreaterThanOrEqual(5);
       expect(wcagContrast(border, surface)).toBeGreaterThanOrEqual(1.4);
+      expect(
+        Math.min(
+          wcagContrast(controlBorder, bg),
+          wcagContrast(controlBorder, surface),
+        ),
+      ).toBeGreaterThanOrEqual(3.0);
     }
   });
 
   it("synthesizes every built-in starter theme recipe passing 100% WCAG, separation, and registry parity", () => {
-    expect(BUILT_IN_THEME_RECIPES.map((r) => r.id)).toEqual([
+    const accentConfig = {
+      systemAccents: wikiThemeConfig.systemAccents,
+      ctaToken: wikiThemeConfig.ctaToken,
+    };
+    expect(THEME_RECIPES.map((r) => r.id)).toEqual([
       "light-vellum",
       "light-sage",
       "light-slate",
@@ -335,8 +351,8 @@ describe("themeSynth.ts", () => {
       "dark-aon",
       "dark-orc",
     ]);
-    const themes = BUILT_IN_THEME_RECIPES.map((recipe) =>
-      synthesizeTheme(recipe, tierMixes),
+    const themes = THEME_RECIPES.map((recipe) =>
+      synthesizeTheme(recipe, tierMixes, accentConfig),
     );
 
     for (const theme of themes) {
@@ -360,10 +376,11 @@ describe("themeSynth.ts", () => {
         theme.polarity === "dark",
         tierMixes,
         theme.minContrast,
+        accentConfig,
       );
       expect(reAudit.wcagSummary.allPass).toBe(true);
 
-      const css = formatThemeCss(theme);
+      const css = formatThemeCss(theme, accentConfig);
       expect(css).toContain(`:root[data-theme="${theme.id}"]`);
       expect(css).toContain(`color-scheme: ${theme.polarity};`);
       expect(css).toContain(`--clr-brand: ${tokens["--clr-brand"]};`);
@@ -392,7 +409,7 @@ describe("themeSynth.ts", () => {
     expect(orc?.audit.wcagSummary.allPass).toBe(true);
     expect(orc?.audit.pairwiseDe.matrix.brand.champ).toBeGreaterThanOrEqual(16);
 
-    const html = renderThemePreviewHtml(themes);
+    const html = renderThemePreviewHtml(themes, accentConfig);
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("Ivory Vellum");
     expect(html).toContain("High-Contrast Ink");

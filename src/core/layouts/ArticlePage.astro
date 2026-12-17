@@ -3,6 +3,7 @@ import { wikiSiteConfig } from "virtual:wiki-config/site";
 import ArticleTOC from "@/core/components/ArticleTOC.astro";
 import BookCard from "@/core/components/BookCard.astro";
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
+import ErrataNotice from "@/core/components/ErrataNotice.astro";
 import MobileToc from "@/core/components/MobileToc.astro";
 import PagefindMetadata from "@/core/components/PagefindMetadata.astro";
 import type { CoreBookMeta } from "@/core/contracts/entryPlugin";
@@ -29,6 +30,7 @@ interface Props {
   noindex?: boolean;
   headings?: RenderedHeading[];
   showToc?: boolean;
+  patchBookTitles?: readonly string[];
   extraEarlyBootScripts?: readonly string[];
 }
 
@@ -43,8 +45,10 @@ const {
   noindex = false,
   headings = [],
   showToc = true,
+  patchBookTitles = [],
   extraEarlyBootScripts,
 } = Astro.props;
+const hasErrata = patchBookTitles.length > 0;
 
 const sys = article.system;
 const sysLabel = sys ? wikiSiteConfig.systems[sys]?.label : undefined;
@@ -126,10 +130,13 @@ const pageDescription =
         <slot />
       </div>
 
-      {(displayBook || Astro.slots.has('sidebar') || hasToc) && (
+      {(displayBook || Astro.slots.has('sidebar') || hasToc || hasErrata) && (
         <aside class="article-sidebar" id="article-sidebar">
           {hasToc && <ArticleTOC items={tocItems} system={sys} />}
           <slot name="sidebar" />
+          {patchBookTitles.map((bookTitle) => (
+            <ErrataNotice bookTitle={bookTitle} />
+          ))}
           {displayBook && <BookCard book={displayBook} />}
         </aside>
       )}

@@ -18,6 +18,7 @@ import {
   TRADITION_PAIRING,
 } from "@/spheres/lib/editionCounterparts";
 import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry, TraditionEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
@@ -111,9 +112,16 @@ const {
 } = Astro.props;
 
 const sysConfig = resolveSystem("power")!;
-const rendered = collEntry ? await render(collEntry) : null;
-const TraditionContent = rendered?.Content ?? null;
-const headings = rendered?.headings ?? [];
+const {
+  Content: TraditionContent,
+  bodyHtml: traditionHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? tradition.edition,
+  system: tradition.system,
+  minHeadingDepth: 2,
+});
 const orderedTagIds = buildOrderedTagIds(tradition, bookMetaMap, tagMap);
 const categoryLabel = traditionCategoryLabel(tradition);
 const tabHref = url(`/power/casting-traditions/#${traditionTabAnchor(tradition)}`);
@@ -147,9 +155,10 @@ const metadata = {
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={TraditionContent}
+  bodyHtml={traditionHtml}
   headings={headings}
   summary={tradition.summary}
-  body={collEntry?.body}
+  body={cleanBody}
   patchBooks={patchBooks}
   metadata={metadata}
   entryLists={entryLists}

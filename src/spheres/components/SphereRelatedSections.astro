@@ -2,22 +2,24 @@
 import { url } from "@/core/lib/url";
 import EntryCard from "@/core/components/EntryCard.astro";
 import CollapsibleSectionHeading from "@/core/components/CollapsibleSectionHeading.astro";
-import SectionHeading from "@/core/components/SectionHeading.astro";
 import SphereIcon from "@/spheres/components/SphereIcon.astro";
 import type {
+  AssociatedArchetypeLink,
   DualSphereGroup,
   RenderedSphereDrawback,
-} from "@/spheres/lib/spherePage";
-import type { BookMeta, TagEntry } from "@/spheres/types";
+} from "@/spheres/lib/sphereCatalog";
+import type { CoreBookMeta, CoreTagEntry } from "@/spheres/lib/sphereTypes";
 
 interface Props {
   system: string;
   sphereName: string;
   drawbacks: RenderedSphereDrawback[];
   dualSpheres: DualSphereGroup[];
-  showGroupEyebrow?: boolean;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  associatedArchetypes?: AssociatedArchetypeLink[];
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  drawbacksHref?: string;
+  archetypesHref?: string;
 }
 
 const {
@@ -25,19 +27,21 @@ const {
   sphereName,
   drawbacks,
   dualSpheres,
-  showGroupEyebrow = false,
+  associatedArchetypes = [],
   tagMap,
   bookMetaMap,
+  drawbacksHref,
+  archetypesHref,
 } = Astro.props;
-const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
+const hasRelated =
+  drawbacks.length > 0 ||
+  dualSpheres.length > 0 ||
+  associatedArchetypes.length > 0;
 ---
 
 {hasRelated && (
   <div class="sphere-related" data-sphere-related>
-    <div class="section-group">
-      {showGroupEyebrow && (
-        <SectionHeading level="eyebrow" label="Related" class="sphere-group-eyebrow" />
-      )}
+    <div class="section-group sphere-related-group">
       {drawbacks.length > 0 && (
         <div class="section-block">
           <CollapsibleSectionHeading
@@ -50,8 +54,12 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
           <div class="section-entries" id="sphere-drawbacks-entries" aria-hidden="false">
             <p class="sphere-section-blurb">
               Sphere-specific drawbacks restrict how you use the {sphereName} sphere in exchange for a bonus talent from this sphere.
-              Browse all drawbacks and build a tradition on{" "}
-              <a href={url("/power/casting-traditions/#sphere-specific-drawbacks")}>Casting Traditions</a>.
+              {drawbacksHref && (
+                <>
+                  {" "}Browse all drawbacks and build a tradition on{" "}
+                  <a href={url(drawbacksHref)}>Casting Traditions</a>.
+                </>
+              )}
             </p>
             <div class="talent-list">
               {drawbacks.map((drawback) => (
@@ -68,6 +76,7 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
                   sourceBookTitle={drawback.sourceBookTitle}
                   tagIds={drawback.tagIds}
                   Content={drawback.Content}
+                  bodyHtml={drawback.bodyHtml}
                   tagMap={tagMap}
                   bookMetaMap={bookMetaMap}
                   system={system}
@@ -119,6 +128,50 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {associatedArchetypes.length > 0 && (
+        <div class="section-block" data-associated-archetypes>
+          <CollapsibleSectionHeading
+            label="Associated Archetypes"
+            id="associated-archetypes"
+            controls="associated-archetypes-entries"
+            dataKey="catId"
+            dataValue="associated-archetypes"
+          />
+          <div class="section-entries" id="associated-archetypes-entries" aria-hidden="false">
+            <p class="sphere-section-blurb">
+              Archetypes that specialize in or grant access to the {sphereName} sphere.
+              {archetypesHref && (
+                <>
+                  {" "}Browse every archetype on the{" "}
+                  <a href={url(archetypesHref)}>Archetypes index</a>.
+                </>
+              )}
+            </p>
+            <ul class="associated-archetypes-grid">
+              {associatedArchetypes.map((arc) => (
+                <li
+                  class="associated-archetype-card"
+                  data-system={arc.system}
+                  data-pref-system={arc.provenance ? arc.system : undefined}
+                  data-pref-provenance={arc.provenance}
+                >
+                  <a href={arc.href} class="associated-archetype-link" data-astro-prefetch="hover">
+                    <span class="associated-archetype-name">{arc.name}</span>
+                    <span class="associated-archetype-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                  <div class="associated-archetype-meta">
+                    <span class="associated-archetype-class">{arc.className}</span>
+                    {arc.system !== system && (
+                      <span class:list={["sys-pill", arc.systemCssKey]}>{arc.systemLabel}</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       )}

@@ -6,7 +6,7 @@ tags: []
 summary: "Explains the wiki's zero-tracking policy and documents browser local and session storage keys used for preferences."
 ---
 
-*Last updated: 2026-12-15.*
+*Last updated: 2026-12-16.*
 
 Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts.
 
@@ -46,7 +46,13 @@ This site writes small values to your browser's local and session storage to rem
       <td><code>pref:content-scale</code></td>
       <td>localStorage</td>
       <td>Stores reading text and entry-card size percentage from 85 to 125 (removed at 100%)</td>
-      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
+      <td>Indefinite (cleared via Reset on Preferences, Restore Defaults, or browser data clear)</td>
+    </tr>
+    <tr>
+      <td><code>sw_ui</code></td>
+      <td>First-party cookie (<code>.spheres.wiki</code>)</td>
+      <td>Optional cross-subdomain UI sync for color theme, reading text scale, and sphere card density when customized</td>
+      <td>Up to 1 year (reset via Restore Defaults, theme reset, or browser site data clear)</td>
     </tr>
     <tr>
       <td><code>pref:sphere-card-view</code></td>
@@ -83,6 +89,12 @@ This site writes small values to your browser's local and session storage to rem
       <td>localStorage</td>
       <td>Stores named saved casting traditions created via the Save button in the Casting Tradition Builder or the Save to My Traditions button on a shared tradition preview. Each record includes a stable id, display name, optional notes, updated timestamp, schema version, and compact selection state</td>
       <td>Indefinite until deleted via the Builder's Delete button or browser data clear. Users can export saved traditions as a portable JSON backup via the Export Catalog button, and import them via the Import Catalog button. Reset to Defaults clears the active builder state without deleting saved traditions</td>
+    </tr>
+    <tr>
+      <td><code>spheres-wiki-recent-pages</code></td>
+      <td>localStorage</td>
+      <td>Stores up to 12 recently visited and user-pinned page links (normalized path, display title, optional system and entry kind, pin status, and visit timestamp) in browser storage to populate the local Quick-Jump strip and empty-query Quick-Search list</td>
+      <td>Indefinite until cleared via the Clear button in the Quick-Search Pinned &amp; Recent dropdown or by clearing browser site data</td>
     </tr>
   </tbody>
 </table>

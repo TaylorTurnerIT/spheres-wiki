@@ -136,6 +136,7 @@ function nextScaleStep(current: number, delta: -1 | 1): number {
 const bindScale: Binder = (page) => {
   const down = find<HTMLButtonElement>(page, "#pref-scale-down");
   const up = find<HTMLButtonElement>(page, "#pref-scale-up");
+  const reset = find<HTMLButtonElement>(page, "#pref-scale-reset");
   const value = find<HTMLElement>(page, "#pref-scale-value");
   const sync = () => {
     const scale = applyContentScaleToDocument(page.prefs.contentScale);
@@ -149,16 +150,24 @@ const bindScale: Binder = (page) => {
       "aria-disabled",
       String(scale >= CONTENT_SCALE_STEPS[CONTENT_SCALE_STEPS.length - 1]),
     );
+    reset?.setAttribute(
+      "aria-disabled",
+      String(scale === DEFAULT_CONTENT_SCALE),
+    );
   };
-  const step = (delta: -1 | 1) => {
-    const next = nextScaleStep(page.prefs.contentScale, delta);
+  const applyScale = (next: number) => {
     if (next === page.prefs.contentScale) return;
     page.prefs.contentScale = next;
     savePreferences(page.prefs);
     sync();
   };
-  onEvent(page, down, "click", () => step(-1));
-  onEvent(page, up, "click", () => step(1));
+  onEvent(page, down, "click", () =>
+    applyScale(nextScaleStep(page.prefs.contentScale, -1)),
+  );
+  onEvent(page, up, "click", () =>
+    applyScale(nextScaleStep(page.prefs.contentScale, 1)),
+  );
+  onEvent(page, reset, "click", () => applyScale(DEFAULT_CONTENT_SCALE));
   return sync;
 };
 

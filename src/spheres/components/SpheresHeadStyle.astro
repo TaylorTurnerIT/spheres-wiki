@@ -27,4 +27,8 @@ import "@/spheres/styles/themes.css";
   :root:not([data-unverified-imports="on"]) [data-unverified-imports-nav] {
     display: none !important;
   }
+  :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body,
+  :root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body {
+    display: none;
+  }
 </style>
