@@ -2,7 +2,7 @@
 import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import Breadcrumb from "@/core/components/Breadcrumb.astro";
 import InfoTooltip from "@/core/components/InfoTooltip.astro";
-import SectionHeading from "@/core/components/SectionHeading.astro";
+import TabbedContent from "@/core/components/TabbedContent.astro";
 import ThemeBuilder from "@/core/components/ThemeBuilder.astro";
 import ThemePresetPicker from "@/core/components/ThemePresetPicker.astro";
 import {
@@ -22,6 +22,13 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
   name: group.name,
   slug: publisherSlug(group.name),
 }));
+
+const tabs = [
+  { label: "Display", slug: "display" },
+  { label: "Publishers", slug: "publishers" },
+  { label: "Rules & Editions", slug: "rules" },
+  { label: "Theme Builder", slug: "theme-builder" },
+];
 ---
 <WikiPage
   title="Preferences — Spheres Wiki"
@@ -35,20 +42,21 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
   ]} />
 
   <div class="pref-page" data-preferences-page>
-    <h1 class="page-title">Preferences</h1>
-    <p class="page-subtitle">Configure reading display, publishers, and ruleset options.</p>
-    <nav class="pref-jump-nav" aria-label="Preference sections">
-      <a class="pref-jump-pill" href="#pref-heading-display">Display</a>
-      <a class="pref-jump-pill" href="#pref-heading-publishers">Publishers</a>
-      <a class="pref-jump-pill" href="#pref-heading-rules">Rules &amp; Editions</a>
-      <a class="pref-jump-pill" href="#tb-heading">Theme Builder</a>
-    </nav>
-    <hr class="page-title-rule" />
+    <header class="pref-header">
+      <h1 class="page-title">Preferences</h1>
+      <p class="page-subtitle">Configure reading display, publishers, and ruleset options.</p>
+    </header>
 
-    <section class="pref-section" aria-labelledby="pref-heading-display">
-      <SectionHeading id="pref-heading-display" label="Display" level="eyebrow" size="md" as="h2" />
-
-      <div class="pref-panel">
+    <TabbedContent
+      id="pref-tabs"
+      tabs={tabs}
+      defaultTab="display"
+      system=""
+      tabListLabel="Preference sections"
+    >
+      <section slot="display" class="pref-tab-body" aria-labelledby="pref-heading-display">
+        <h2 id="pref-heading-display" class="sr-only">Display</h2>
+        <div class="pref-panel">
         <div class="pref-row pref-row--stack">
           <div class="pref-row-copy">
             <span class="pref-label" id="pref-theme-label">Color Theme</span>
@@ -110,13 +118,12 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
             </label>
           </div>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <section class="pref-section" aria-labelledby="pref-heading-publishers">
-      <SectionHeading id="pref-heading-publishers" label="Publishers" level="eyebrow" size="md" as="h2" />
-
-      <div class="pref-panel">
+      <section slot="publishers" class="pref-tab-body" aria-labelledby="pref-heading-publishers">
+        <h2 id="pref-heading-publishers" class="sr-only">Publishers</h2>
+        <div class="pref-panel">
         <div class="pref-section-bar">
           <p class="pref-desc">Choose which publishers appear across search, feat catalogs, tag indexes, and sphere listings. Built-in and core Pathfinder rules always remain visible. Unchecking <strong>Diamond Recreational Studios</strong> while using Polished automatically restores superseded plain <em>Ultimate Spheres of Power</em> entries.</p>
           <div class="pref-actions">
@@ -138,13 +145,12 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
             </label>
           ))}
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <section class="pref-section" aria-labelledby="pref-heading-rules">
-      <SectionHeading id="pref-heading-rules" label="Rules & Editions" level="eyebrow" size="md" as="h2" />
-
-      <div class="pref-panel">
+      <section slot="rules" class="pref-tab-body" aria-labelledby="pref-heading-rules">
+        <h2 id="pref-heading-rules" class="sr-only">Rules &amp; Editions</h2>
+        <div class="pref-panel">
         <div class="pref-row">
           <div class="pref-row-copy">
             <span class="pref-label">Spheres of Power Edition</span>
@@ -221,10 +227,13 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
             <span class="pref-desc">Preview newly synced Wikidot pages awaiting LLM verification in the <a class="pref-inline-link" href={url("/import-queue/")}>Import Queue</a>. Off by default; never alters verified production pages.</span>
           </div>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <ThemeBuilder />
+      <div slot="theme-builder" class="pref-tab-body">
+        <ThemeBuilder showHeading={false} />
+      </div>
+    </TabbedContent>
 
     <div class="pref-footer">
       <button type="button" id="resetPrefsBtn" class="btn">Restore Defaults</button>
@@ -242,46 +251,20 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
 
 <style>
   .pref-page {
-    max-width: 820px;
+    --rail-w: 0px;
+    --content-gap: 0rem;
   }
 
-  .pref-page .page-subtitle {
-    margin-bottom: var(--sp-3);
-  }
-
-  .pref-jump-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2);
+  .pref-header {
     margin-bottom: var(--sp-4);
   }
 
-  .pref-jump-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 12px;
-    border: 1px solid var(--clr-border);
-    border-radius: 999px;
-    background: var(--clr-surface);
-    color: var(--clr-text);
-    font-family: var(--font-display);
-    font-size: var(--fs-2xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    transition:
-      border-color 0.15s ease,
-      color 0.15s ease;
+  .pref-header .page-subtitle {
+    margin-bottom: 0;
   }
 
-  .pref-jump-pill:hover {
-    border-color: var(--clr-active);
-    color: var(--clr-active);
-    text-decoration: none;
-  }
-
-  .pref-section {
-    margin-top: var(--sp-6);
+  .pref-tab-body {
+    width: 100%;
   }
 
   .pref-panel {
@@ -332,6 +315,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
   }
 
   .pref-desc {
+    max-width: 66ch;
     font-size: var(--fs-sm);
     color: var(--clr-muted);
     line-height: 1.45;
@@ -597,14 +581,18 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
       min-height: 44px;
     }
 
-    .pref-jump-pill {
-      min-height: 44px;
-      padding: 6px 14px;
-    }
-
     .pref-actions .btn,
     .pref-footer .btn {
       min-height: 44px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pref-page :global(.tab-nav) {
+      margin-left: calc(-1 * var(--sp-5));
+      margin-right: calc(-1 * var(--sp-5));
+      padding-left: var(--sp-5);
+      padding-right: var(--sp-5);
     }
   }
 
