@@ -169,6 +169,32 @@ export function compareLetters(a: string, b: string): number {
   return a.localeCompare(b);
 }
 
+type SortDirection = "asc" | "desc";
+
+export interface BrowseSortState {
+  column: string;
+  direction: SortDirection;
+}
+
+export const DEFAULT_SORT: BrowseSortState = {
+  column: "name",
+  direction: "asc",
+};
+
+/** Compute the next sort state when a column header is clicked. */
+export function nextSortState(
+  current: BrowseSortState,
+  clickedColumn: string,
+): BrowseSortState {
+  if (current.column === clickedColumn) {
+    return {
+      column: clickedColumn,
+      direction: current.direction === "asc" ? "desc" : "asc",
+    };
+  }
+  return { column: clickedColumn, direction: "asc" };
+}
+
 /**
  * Direction-aware name comparator for row sorting. Always compares the names
  * themselves (never current DOM order), so switching back to ascending after a
@@ -177,10 +203,42 @@ export function compareLetters(a: string, b: string): number {
 export function compareNames(
   a: string,
   b: string,
-  direction: "asc" | "desc",
+  direction: SortDirection,
 ): number {
   const cmp = a.localeCompare(b);
   return direction === "desc" ? -cmp : cmp;
+}
+
+/**
+ * Extract a leading numeric sort value from cell text such as `"3rd"`, `"18th"`,
+ * `"d10"`, or `"1,500"`. Blank or non-numeric strings return `null`.
+ */
+export function parseNumericSortValue(text: string): number | null {
+  const trimmed = text.trim();
+  if (!trimmed || trimmed === "—" || trimmed === "-") return null;
+  const match = /^[dD]?(\d[\d,]*(?:\.\d+)?)/.exec(trimmed);
+  if (!match) return null;
+  const parsed = Number(match[1].replace(/,/g, ""));
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+/**
+ * Numeric comparator for row sorting. A row without a numeric value sorts after
+ * every numeric row in both directions. Equal values sort by name, A to Z.
+ */
+export function compareRowsByNumber(
+  aValue: number | null,
+  bValue: number | null,
+  aName: string,
+  bName: string,
+  direction: SortDirection,
+): number {
+  if (aValue === null || bValue === null) {
+    const missingLast = Number(aValue === null) - Number(bValue === null);
+    return missingLast || aName.localeCompare(bName);
+  }
+  const difference = direction === "desc" ? bValue - aValue : aValue - bValue;
+  return difference || aName.localeCompare(bName);
 }
 
 /**
@@ -192,12 +250,36 @@ export function compareRowsByPrice(
   bPrice: number | null,
   aName: string,
   bName: string,
-  direction: "asc" | "desc",
+  direction: SortDirection,
 ): number {
-  if (aPrice === null || bPrice === null) {
-    const unpricedLast = Number(aPrice === null) - Number(bPrice === null);
-    return unpricedLast || aName.localeCompare(bName);
+  return compareRowsByNumber(aPrice, bPrice, aName, bName, direction);
+}
+
+function normalizeSortText(value: string): string {
+  const trimmed = value.trim();
+  return trimmed === "—" ? "" : trimmed;
+}
+
+/**
+ * Text comparator for row sorting. Blank cells always sort after populated rows
+ * in both directions. Equal values sort by name, A to Z.
+ */
+export function compareRowsByText(
+  aText: string,
+  bText: string,
+  aName: string,
+  bName: string,
+  direction: SortDirection,
+): number {
+  const aNorm = normalizeSortText(aText);
+  const bNorm = normalizeSortText(bText);
+  if (!aNorm || !bNorm) {
+    const blankLast = Number(!aNorm) - Number(!bNorm);
+    return blankLast || aName.localeCompare(bName);
   }
-  const difference = direction === "desc" ? bPrice - aPrice : aPrice - bPrice;
-  return difference || aName.localeCompare(bName);
+  const cmp = aNorm.localeCompare(bNorm, undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+  return (direction === "desc" ? -cmp : cmp) || aName.localeCompare(bName);
 }

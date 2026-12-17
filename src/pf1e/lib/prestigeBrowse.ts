@@ -31,7 +31,13 @@ export const PRESTIGE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
     className: "browse-cell-name",
   },
   { key: "system", label: "System", kind: "system", width: "10%" },
-  { key: "hitDie", label: "Hit Die", kind: "text", width: "7%" },
+  {
+    key: "hitDie",
+    label: "Hit Die",
+    kind: "text",
+    width: "9%",
+    sortType: "number",
+  },
   { key: "bab", label: "BAB", kind: "text", width: "9%" },
   { key: "caster", label: "Caster", kind: "text", width: "10%" },
   { key: "sourceBook", label: "Source Book", kind: "text", width: "16%" },
@@ -39,7 +45,7 @@ export const PRESTIGE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
     key: "summary",
     label: "Summary",
     kind: "summary",
-    width: "32%",
+    width: "30%",
     className: "browse-cell-summary",
   },
 ];

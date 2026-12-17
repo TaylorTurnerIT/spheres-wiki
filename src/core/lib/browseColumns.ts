@@ -16,12 +16,25 @@ export type BrowseDetailTooltip = {
 
 type BrowseColumnKind = "name" | "tags" | "system" | "text" | "summary";
 
+export type BrowseSortType = "text" | "number" | "price";
+
 export interface BrowseColumn {
   key: string;
   label: string;
   kind: BrowseColumnKind;
   width?: string;
   className?: string;
+  /** How this column sorts when clicked. Defaults to `"price"` for `key === "price"`, otherwise `"text"`. */
+  sortType?: BrowseSortType;
+  /** Whether clicking the column header sorts by this column. Defaults to `true`. */
+  sortable?: boolean;
+}
+
+export function resolveColumnSortType(
+  col: Pick<BrowseColumn, "key" | "sortType">,
+): BrowseSortType {
+  if (col.sortType) return col.sortType;
+  return col.key === "price" ? "price" : "text";
 }
 
 export const DEFAULT_BROWSE_COLUMNS: readonly BrowseColumn[] = [

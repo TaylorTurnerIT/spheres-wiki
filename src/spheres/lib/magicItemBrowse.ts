@@ -48,8 +48,14 @@ export const MAGIC_ITEM_BROWSE_COLUMNS: readonly BrowseColumn[] = [
     className: "browse-cell-tags",
   },
   { key: "slot", label: "Slot", kind: "text", width: "8%" },
-  { key: "price", label: "Price", kind: "text", width: "11%" },
-  { key: "cl", label: "CL", kind: "text", width: "6%" },
+  {
+    key: "price",
+    label: "Price",
+    kind: "text",
+    width: "11%",
+    sortType: "price",
+  },
+  { key: "cl", label: "CL", kind: "text", width: "6%", sortType: "number" },
   {
     key: "summary",
     label: "Summary",

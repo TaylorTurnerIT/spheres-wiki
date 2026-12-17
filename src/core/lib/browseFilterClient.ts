@@ -20,18 +20,26 @@ import { getClientEntryPolicy } from "@/core/contracts/entryPolicy";
 import { scrollToAnchor } from "@/core/lib/anchorScroll";
 import {
   type BrowseColumn,
+  type BrowseSortType,
   browseColumnClass,
   DEFAULT_BROWSE_COLUMNS,
+  resolveColumnSortType,
 } from "@/core/lib/browseColumns";
 import {
   type BrowseRowData,
+  type BrowseSortState,
   type BrowseState,
   compareLetters,
   compareNames,
+  compareRowsByNumber,
   compareRowsByPrice,
+  compareRowsByText,
+  DEFAULT_SORT,
   hasActiveBrowseFilters,
   letterOf,
+  nextSortState,
   parseBrowseParams,
+  parseNumericSortValue,
   parsePagesHash,
   rowMatches,
   serializeBrowseParams,
@@ -53,7 +61,6 @@ type Selectable = {
 interface BrowseEls {
   root: HTMLElement;
   search: HTMLInputElement;
-  sort: HTMLSelectElement;
   desc: HTMLInputElement | null;
   descStatus: HTMLElement | null;
   system: HTMLSelectElement | null;
@@ -76,6 +83,8 @@ interface BrowseEls {
 interface Ctx {
   els: BrowseEls;
   noun: string;
+  columns: readonly BrowseColumn[];
+  sort: BrowseSortState;
   categoryLabels: Map<string, string>;
   instances: Record<string, Selectable | null>;
   descText: { value: Record<string, string> | null };
@@ -133,7 +142,6 @@ function collectEls(): BrowseEls | null {
   const els: BrowseEls = {
     root,
     search: id<HTMLInputElement>("search"),
-    sort: id<HTMLSelectElement>("sort"),
     desc: id<HTMLInputElement>("desc"),
     descStatus: id<HTMLElement>("desc-status"),
     system: id<HTMLSelectElement>("system"),
@@ -252,20 +260,45 @@ function letterGroup(ctx: Ctx, letter: string): HTMLElement | null {
   );
 }
 
-/** Price sorts put every row in one flat group instead of letter groups. */
-function isPriceSort(mode: string): boolean {
-  return mode.startsWith("price-");
+/** Non-name sorts put every row in one flat group instead of letter groups. */
+function isFlatSort(sort: BrowseSortState): boolean {
+  return sort.column !== "name";
+}
+
+function isDefaultSort(sort: BrowseSortState): boolean {
+  return (
+    sort.column === DEFAULT_SORT.column &&
+    sort.direction === DEFAULT_SORT.direction
+  );
+}
+
+/** Reflect active sort column and direction on sortable table headers. */
+function syncSortHeaders(ctx: Ctx): void {
+  ctx.els.table
+    .querySelectorAll<HTMLElement>("thead th[data-sort-col]")
+    .forEach((th) => {
+      const col = th.dataset.sortCol;
+      const ariaSort =
+        col === ctx.sort.column
+          ? ctx.sort.direction === "desc"
+            ? "descending"
+            : "ascending"
+          : "none";
+      if (th.getAttribute("aria-sort") !== ariaSort) {
+        th.setAttribute("aria-sort", ariaSort);
+      }
+    });
 }
 
 /** Disable letters with nothing to show. Unloaded letters stay enabled.
-    A price order has no letters, so it disables them all. */
+    Non-name orders have no letter groups, so they disable the strip. */
 function syncJumpStrip(ctx: Ctx): void {
-  const byPrice = isPriceSort(ctx.els.sort.value);
+  const flat = isFlatSort(ctx.sort);
   ctx.els.jump
     ?.querySelectorAll<HTMLButtonElement>("[data-letter-jump]")
     .forEach((btn) => {
       const group = letterGroup(ctx, btn.dataset.letterJump ?? "");
-      btn.disabled = byPrice || (group ? group.hidden : ctx.tailLoaded);
+      btn.disabled = flat || (group ? group.hidden : ctx.tailLoaded);
     });
 }
 
@@ -425,13 +458,13 @@ function ensureLetterGroup(
   ctx: Ctx,
   table: HTMLElement,
   letter: string,
-  initialHidden = isPriceSort(ctx.els.sort.value),
+  initialHidden = isFlatSort(ctx.sort),
 ): HTMLElement {
   const existing = letterGroup(ctx, letter);
   if (existing) return existing;
   const group = createLetterGroup(letter);
-  // A price order shows only the flat group, and active filters may hide every
-  // row in a newly loaded letter group before `applySort`/`apply` finish.
+  // A flat column order shows only the flat group, and active filters may hide
+  // every row in a newly loaded letter group before `applySort`/`apply` finish.
   group.hidden = initialHidden;
   const hash = letter !== "#" ? letterGroup(ctx, "#") : null;
   return hash ? table.insertBefore(group, hash) : table.appendChild(group);
@@ -451,22 +484,136 @@ function priceOf(row: HTMLElement): number | null {
   return raw ? Number(raw) : null;
 }
 
-function sortByPrice(table: HTMLElement, direction: "asc" | "desc"): void {
-  const rows = Array.from(table.querySelectorAll<HTMLElement>(".browse-row"));
-  rows.sort((a, b) =>
-    compareRowsByPrice(
-      priceOf(a),
-      priceOf(b),
-      ds(a, "name"),
-      ds(b, "name"),
-      direction,
-    ),
-  );
-  const flat = flatGroup(table);
-  for (const row of rows) flat.appendChild(row);
+function detailWrapText(el: HTMLElement): string {
+  let out = "";
+  for (const child of el.childNodes) {
+    if (
+      child.nodeType === 1 &&
+      (child as HTMLElement).classList.contains("browse-detail-tip")
+    ) {
+      continue;
+    }
+    out += child.textContent ?? "";
+  }
+  return out;
 }
 
-function sortByName(ctx: Ctx, table: HTMLElement, mode: string): void {
+function tagListText(el: HTMLElement): string {
+  const pills: string[] = [];
+  for (const child of el.children) {
+    const text = child.textContent?.trim();
+    if (text) pills.push(text);
+  }
+  return pills.join(" ");
+}
+
+function cellNodeText(node: ChildNode): string {
+  if (node.nodeType === 3) return node.textContent ?? "";
+  if (node.nodeType !== 1) return "";
+  const el = node as HTMLElement;
+  if (
+    el.classList.contains("browse-cell-label") ||
+    el.classList.contains("browse-blank") ||
+    el.classList.contains("browse-detail-tip")
+  ) {
+    return "";
+  }
+  if (el.classList.contains("browse-detail-wrap")) return detailWrapText(el);
+  if (el.classList.contains("browse-tag-list")) return tagListText(el);
+  return el.textContent ?? "";
+}
+
+/** Extract visible cell text for sorting, skipping mobile labels and tooltips. */
+function cellSortText(td: HTMLElement | undefined): string {
+  if (!td) return "";
+  let out = "";
+  for (const node of td.childNodes) out += cellNodeText(node);
+  const trimmed = out.replace(/\s+/g, " ").trim();
+  return trimmed === "—" ? "" : trimmed;
+}
+
+function parseSortType(raw: string | undefined): BrowseSortType | undefined {
+  if (raw === "price" || raw === "number" || raw === "text") return raw;
+  return undefined;
+}
+
+function resolveSortColumnMeta(
+  ctx: Ctx,
+  table: HTMLElement,
+  colKey: string,
+): { colIndex: number; sortType: BrowseSortType } {
+  const headers = Array.from(table.querySelectorAll<HTMLElement>("thead th"));
+  const headerIndex = headers.findIndex((th) => th.dataset.sortCol === colKey);
+  const col = ctx.columns.find((c) => c.key === colKey);
+  const colIndex =
+    headerIndex >= 0
+      ? headerIndex
+      : ctx.columns.findIndex((c) => c.key === colKey);
+  const headerType =
+    headerIndex >= 0
+      ? parseSortType(headers[headerIndex]?.dataset.sortType)
+      : undefined;
+  const sortType =
+    headerType ??
+    (col ? resolveColumnSortType(col) : colKey === "price" ? "price" : "text");
+  return { colIndex, sortType };
+}
+
+function sortByPrice(table: HTMLElement, direction: "asc" | "desc"): void {
+  const keyed = Array.from(
+    table.querySelectorAll<HTMLElement>(".browse-row"),
+    (row) => ({ row, name: ds(row, "name"), price: priceOf(row) }),
+  );
+  keyed.sort((a, b) =>
+    compareRowsByPrice(a.price, b.price, a.name, b.name, direction),
+  );
+  const flat = flatGroup(table);
+  for (const item of keyed) flat.appendChild(item.row);
+}
+
+function rowCellAt(
+  row: HTMLElement,
+  colIndex: number,
+): HTMLElement | undefined {
+  if (colIndex < 0) return undefined;
+  return (row as HTMLTableRowElement).cells?.[colIndex] as
+    | HTMLElement
+    | undefined;
+}
+
+function sortByColumn(ctx: Ctx, table: HTMLElement): void {
+  const { column, direction } = ctx.sort;
+  const { colIndex, sortType } = resolveSortColumnMeta(ctx, table, column);
+  if (sortType === "price") {
+    sortByPrice(table, direction);
+    return;
+  }
+  const rows = Array.from(table.querySelectorAll<HTMLElement>(".browse-row"));
+  const flat = flatGroup(table);
+  if (sortType === "number") {
+    const keyed = rows.map((row) => ({
+      row,
+      name: ds(row, "name"),
+      value: parseNumericSortValue(cellSortText(rowCellAt(row, colIndex))),
+    }));
+    keyed.sort((a, b) =>
+      compareRowsByNumber(a.value, b.value, a.name, b.name, direction),
+    );
+    for (const item of keyed) flat.appendChild(item.row);
+    return;
+  }
+  const keyed = rows.map((row) => ({
+    row,
+    name: ds(row, "name"),
+    text: cellSortText(rowCellAt(row, colIndex)),
+  }));
+  keyed.sort((a, b) =>
+    compareRowsByText(a.text, b.text, a.name, b.name, direction),
+  );
+  for (const item of keyed) flat.appendChild(item.row);
+}
+
+function sortByName(ctx: Ctx, table: HTMLElement, mode: "asc" | "desc"): void {
   table
     .querySelectorAll<HTMLElement>(".browse-flat-group .browse-row")
     .forEach((row) => {
@@ -478,22 +625,24 @@ function sortByName(ctx: Ctx, table: HTMLElement, mode: string): void {
   }
 }
 
-/** Reorder the rows to match the sort control. */
+/** Reorder the rows to match the active column sort state. */
 function applySort(ctx: Ctx): void {
   const table = ctx.els.table.querySelector("table");
   if (!table) return;
-  const mode = ctx.els.sort.value;
-  if (isPriceSort(mode)) {
-    sortByPrice(table, mode === "price-desc" ? "desc" : "asc");
+  if (isFlatSort(ctx.sort)) {
+    sortByColumn(ctx, table);
   } else {
-    sortByName(ctx, table, mode);
+    sortByName(ctx, table, ctx.sort.direction);
   }
+  syncSortHeaders(ctx);
 }
 
-async function changeSort(ctx: Ctx): Promise<void> {
+async function changeSort(ctx: Ctx, colKey: string): Promise<void> {
   clearDebounce(ctx);
+  ctx.sort = nextSortState(ctx.sort, colKey);
+  syncSortHeaders(ctx);
   // Any non-default order must cover the whole catalog, so load the tail first.
-  if (ctx.els.sort.value !== "asc") await loadBrowseTail(ctx);
+  if (!isDefaultSort(ctx.sort)) await loadBrowseTail(ctx);
   if (ctx.destroyed) return;
   applySort(ctx);
   apply(ctx);
@@ -615,9 +764,8 @@ function resetFilters(ctx: Ctx): void {
   if (ctx.els.desc) ctx.els.desc.checked = false;
   setDescStatus(ctx, null);
   clearSelections(ctx);
-  const defaultSort = ctx.els.sort?.options[0]?.value ?? "asc";
-  if (ctx.els.sort && ctx.els.sort.value !== defaultSort) {
-    ctx.els.sort.value = defaultSort;
+  if (!isDefaultSort(ctx.sort)) {
+    ctx.sort = { ...DEFAULT_SORT };
     applySort(ctx);
   }
   apply(ctx);
@@ -684,6 +832,20 @@ function bindJumpStrip(ctx: Ctx): void {
   );
 }
 
+function bindSortHeaders(ctx: Ctx): void {
+  ctx.els.table.addEventListener(
+    "click",
+    (event) => {
+      const trigger = (event.target as HTMLElement).closest<HTMLElement>(
+        "[data-sort-trigger]",
+      );
+      const colKey = trigger?.dataset.sortTrigger;
+      if (colKey) void changeSort(ctx, colKey);
+    },
+    { signal: ctx.controller.signal },
+  );
+}
+
 function bindEvents(ctx: Ctx): void {
   const { signal } = ctx.controller;
   ctx.els.search.addEventListener(
@@ -694,9 +856,7 @@ function bindEvents(ctx: Ctx): void {
     },
     { signal },
   );
-  ctx.els.sort.addEventListener("change", () => void changeSort(ctx), {
-    signal,
-  });
+  bindSortHeaders(ctx);
   ctx.els.desc?.addEventListener(
     "change",
     async () => {
@@ -1015,7 +1175,7 @@ function appendTailChunk(
     bucket.push(tailRowHtml(row, columns, labels, ctx.systems, tooltips));
   }
   const state = currentState(ctx.els);
-  const priceSorted = isPriceSort(ctx.els.sort.value);
+  const flatSorted = isFlatSort(ctx.sort);
   for (const [letter, rows] of byLetter) {
     const tpl = document.createElement("template");
     tpl.innerHTML = rows.join("");
@@ -1028,9 +1188,9 @@ function appendTailChunk(
     const existing = letterGroup(ctx, letter);
     const group =
       existing ??
-      ensureLetterGroup(ctx, table, letter, priceSorted || !hasVisible);
+      ensureLetterGroup(ctx, table, letter, flatSorted || !hasVisible);
     group.appendChild(tpl.content);
-    if (existing && !priceSorted && hasVisible) {
+    if (existing && !flatSorted && hasVisible) {
       existing.hidden = false;
     }
   }
@@ -1060,7 +1220,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
     const table = ctx.els.table.querySelector("table");
     if (!table) return;
 
-    const columns = parseColumns(ctx.els.table);
+    const { columns } = ctx;
     const labels = data.labels ?? {};
     const tooltips = data.tooltips ?? {};
     const CHUNK = 300;
@@ -1076,7 +1236,7 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
       status.hidden = true;
       status.dataset.state = "done";
     }
-    if (ctx.els.sort.value !== "asc") applySort(ctx);
+    if (!isDefaultSort(ctx.sort)) applySort(ctx);
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
@@ -1119,6 +1279,8 @@ function createBrowseContext(els: BrowseEls): Ctx {
   return {
     els,
     noun,
+    columns: parseColumns(els.table),
+    sort: { ...DEFAULT_SORT },
     categoryLabels: collectCategoryLabels(els.category),
     instances: {},
     descText: { value: null },
@@ -1202,6 +1364,7 @@ function initBrowseFilter(): void {
   }
   restoreSelections(ctx, state);
   removePlaceholders(els);
+  syncSortHeaders(ctx);
   bindEvents(ctx);
 
   const start = async () => {

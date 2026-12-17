@@ -14,7 +14,7 @@ import {
 import type { MagicItemEntry } from "@/spheres/types";
 
 const description =
-  "Search and browse magic items on the Spheres Wiki — filter by system, category, or tag, and sort by name or price.";
+  "Search and browse magic items on the Spheres Wiki — filter by system, category, or tag, and sort by any column.";
 
 const store = await resolveEntryStore();
 const allRows = buildMagicItemBrowseRows({
@@ -22,12 +22,6 @@ const allRows = buildMagicItemBrowseRows({
   tagMap: store.tags,
   bookMetaMap: store.books,
 });
-const sortOptions = [
-  { value: "asc", text: "Name A–Z" },
-  { value: "desc", text: "Name Z–A" },
-  { value: "price-asc", text: "Price: Low–High" },
-  { value: "price-desc", text: "Price: High–Low" },
-];
 ---
 
 <WikiPage title="Magic Items Index — Spheres Wiki" description={description}>
@@ -41,7 +35,6 @@ const sortOptions = [
     tagOptions={magicItemTagOptions(allRows, store.tags)}
     tailUrl="/magic-items/data.json"
     searchTextUrl="/magic-items/search-text.json"
-    sortOptions={sortOptions}
     rows={allRows}
     ssrCap={BROWSE_SSR_CAP}
     columns={MAGIC_ITEM_BROWSE_COLUMNS}

@@ -210,9 +210,6 @@ describe("design tokens and theme contrast", () => {
     expect(readSrc("src/core/styles/tomSelect.css")).toMatch(
       /\.ts-control\s*\{[^}]*var\(--clr-control-border\)/s,
     );
-    expect(readSrc("src/core/components/BrowseControls.astro")).toMatch(
-      /\.browse-sort\s*\{[^}]*var\(--clr-control-border\)/s,
-    );
     expect(readSrc("src/styles/components/sphere-page.css")).toMatch(
       /\.sphere-wb-select\s*\{[^}]*var\(--clr-control-border\)/s,
     );
