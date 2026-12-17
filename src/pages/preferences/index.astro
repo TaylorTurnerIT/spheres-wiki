@@ -218,7 +218,7 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
           <input type="checkbox" id="pref-show-unverified-imports" />
           <div class="pref-check-content">
             <label class="pref-check-title" for="pref-show-unverified-imports">Show unverified auto-imports</label>
-            <span class="pref-desc">Preview newly synced Wikidot pages awaiting LLM verification in the <a class="pref-inline-link" href={url("/import-queue/")}>Import Queue</a>. Off by default; never alters verified production pages.</span>
+            <span class="pref-desc">Preview newly synced Wikidot pages awaiting verification in the <a class="pref-inline-link" href={url("/import-queue/")}>Import Queue</a>. Off by default; never alters verified production pages.</span>
           </div>
         </div>
       </div>

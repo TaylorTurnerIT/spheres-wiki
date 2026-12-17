@@ -581,7 +581,7 @@ describe("importQueueClient & importQueueNavClient", () => {
     const banner = document.getElementById("unverified-import-update-banner");
     expect(banner?.getAttribute("role")).toBe("status");
     expect(banner?.textContent).toContain(
-      "An unverified auto-imported update for this page is awaiting LLM verification.",
+      "An unverified auto-imported update for this page is awaiting verification.",
     );
     const link = banner?.querySelector("a");
     expect(link?.textContent).toBe("Preview in Import Queue");

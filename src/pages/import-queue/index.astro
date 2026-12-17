@@ -5,7 +5,7 @@ import { url } from "@/core/lib/url";
 ---
 <WikiPage
   title="Unverified Imports — Spheres Wiki"
-  description="Opt-in preview queue for newly synced Wikidot pages awaiting LLM verification."
+  description="Opt-in preview queue for newly synced Wikidot pages awaiting verification."
   activeNamespace=""
   pagefindIgnore={true}
 >
@@ -26,14 +26,14 @@ import { url } from "@/core/lib/url";
   >
     <h1 class="page-title">Unverified Imports</h1>
     <p class="page-subtitle">
-      Opt-in preview queue for newly auto-converted Wikidot pages awaiting LLM verification.
+      Opt-in preview queue for newly auto-converted Wikidot pages awaiting verification.
     </p>
     <hr class="page-title-rule" />
 
     <section class="iq-gate" data-iq-gate aria-label="Unverified Imports opt-in">
       <h2 class="iq-gate-title">Preview Queue Disabled</h2>
       <p class="iq-gate-desc">
-        Unverified Imports let you preview newly auto-converted Wikidot pages before LLM verification promotes them to live reference pages. This preview is off by default, makes zero background requests when disabled, and never alters verified production pages.
+        Unverified Imports let you preview newly auto-converted Wikidot pages before verification promotes them to live reference pages. This preview is off by default, makes zero background requests when disabled, and never alters verified production pages.
       </p>
       <div class="iq-gate-actions">
         <button type="button" id="iq-enable-btn" class="btn btn--solid">
@@ -107,7 +107,7 @@ import { url } from "@/core/lib/url";
 
       <div class="iq-preview" data-iq-preview hidden>
         <div class="iq-preview-warning" role="note">
-          <strong>Auto-Converted — Awaiting LLM Verification</strong>
+          <strong>Auto-Converted — Awaiting Verification</strong>
           <span>This preview comes from the unverified sync branch and may contain conversion drift or missing links.</span>
         </div>
 

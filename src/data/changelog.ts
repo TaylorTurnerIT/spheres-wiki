@@ -125,7 +125,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     bannerText:
       "Added an opt-in Import Queue preview and Preferences toggle for newly synced Wikidot pages",
     summary:
-      "Added the opt-in Show unverified auto-imports toggle on Preferences and the /import-queue/ preview viewer for newly synced Wikidot pages awaiting LLM verification, along with header and in-page update indicators when enabled. Off by default with zero network requests for default visitors.",
+      "Added the opt-in Show unverified auto-imports toggle on Preferences and the /import-queue/ preview viewer for newly synced Wikidot pages awaiting verification, along with header and in-page update indicators when enabled. Off by default with zero network requests for default visitors.",
     links: [
       { label: "Preferences", href: "/preferences/" },
       { label: "Unverified Imports", href: "/import-queue/" },
