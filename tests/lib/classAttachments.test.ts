@@ -5,10 +5,12 @@ import { parse as parseYaml } from "yaml";
 import { findArchetypeConflict } from "../../src/pf1e/lib/archetypeSwap";
 import {
   archetypeDetailPath,
+  buildClassArchetypeLists,
   type ClassAttachmentSources,
   classTraitDetailPath,
   resolveClassAttachments,
 } from "../../src/pf1e/lib/classAttachments";
+import { spheresEntryPolicy } from "../../src/spheres/entryPolicy";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
 import type {
@@ -2014,5 +2016,132 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
       "martial-shifter-trait-swap",
     );
     expect(swapFeature.replaces).toEqual(["shifter-bestial-trait-sop"]);
+  });
+
+  it("builds sorted, deduplicated class archetype & ACF link lists with edition provenance", () => {
+    const usop = makeBookMeta(
+      "ultimate-spheres-of-power",
+      "Ultimate Spheres of Power",
+      "2019-12-12",
+      "ultimate",
+    );
+    const drs: BookMeta = {
+      slug: "diamond-polished-spheres-dark-sphere",
+      title: "Diamond-Polished Spheres: Dark Sphere",
+      publisher: "Diamond Recreational Studios",
+      publishedDate: "2024-10-06",
+      edition: "polished",
+    };
+    const origin = makeBookMeta(
+      "spheres-of-origin",
+      "Spheres of Origin",
+      "2020-01-01",
+    );
+    const bookMetaMap = new Map<string, BookMeta>([
+      [usop.slug, usop],
+      [drs.slug, drs],
+      [origin.slug, origin],
+    ]);
+
+    const warshifter = makeArchetype(
+      "warshifter",
+      "Warshifter",
+      "shifter",
+      usop.slug,
+    );
+    const protean = makeArchetype("protean", "Protean", "shifter", usop.slug);
+    const championShifter = makeArchetype(
+      "champion-shifter",
+      "Champion Shifter",
+      "shifter",
+      drs.slug,
+    );
+    const acf = makeArchetypeFeature(
+      "shifter-enhanced-defense",
+      "Alternate Class Feature: Enhanced Defense",
+      "shifter-alternate-class-features",
+      1,
+      origin.slug,
+      { isAlternateClassFeature: true },
+    );
+
+    const lists = buildClassArchetypeLists({
+      classSystem: "power",
+      classId: "shifter",
+      classEdition: "ultimate",
+      archetypes: [warshifter, protean, warshifter, championShifter],
+      acfFeatures: [acf, acf],
+      bookMetaMap,
+      supersededArchetypeKeys: new Set(["power:protean"]),
+      entryPolicy: spheresEntryPolicy,
+    });
+
+    expect(lists.sectionLabel).toBe("Archetypes & Alternate Class Features");
+    expect(lists.tocLabel).toBe("Archetypes");
+    expect(lists.archetypeLinks).toEqual([
+      {
+        id: "champion-shifter",
+        name: "Champion Shifter",
+        path: "/power/classes/shifter/champion-shifter/",
+        sourceBookTitle: "Diamond-Polished Spheres: Dark Sphere",
+        prefSystem: "power",
+        provenance: "pub:diamond-recreational-studios edition:polished",
+      },
+      {
+        id: "protean",
+        name: "Protean",
+        path: "/power/classes/shifter/protean/",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        prefSystem: "power",
+        provenance: "pub:drop-dead-studios superseded:polished",
+      },
+      {
+        id: "warshifter",
+        name: "Warshifter",
+        path: "/power/classes/shifter/warshifter/",
+        sourceBookTitle: "Ultimate Spheres of Power",
+        prefSystem: "power",
+        provenance: "pub:drop-dead-studios",
+      },
+    ]);
+    expect(lists.acfLinks).toEqual([
+      {
+        id: "shifter-enhanced-defense",
+        name: "Enhanced Defense",
+        path: "/power/classes/shifter/alternate-class-features/shifter-enhanced-defense/",
+        sourceBookTitle: "Spheres of Origin",
+        prefSystem: "power",
+        provenance: "pub:drop-dead-studios",
+      },
+    ]);
+
+    const acfOnly = buildClassArchetypeLists({
+      classSystem: "power",
+      classId: "shifter",
+      archetypes: [],
+      acfFeatures: [acf],
+      bookMetaMap,
+      entryPolicy: spheresEntryPolicy,
+    });
+    expect(acfOnly.sectionLabel).toBe("Alternate Class Features");
+    expect(acfOnly.tocLabel).toBe("Alternate Class Features");
+  });
+
+  it("renders ClassArchetypesSection at the bottom of class pages alongside FavoredClassBonuses and in the TOC", () => {
+    const classPageSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/pages/[system]/classes/[class].astro"),
+      "utf8",
+    );
+    expect(classPageSrc).not.toContain('class="class-archetypes-links"');
+    expect(classPageSrc).toContain("<ArchetypeSwapper");
+    expect(classPageSrc).toContain("<ClassArchetypesSection");
+    expect(classPageSrc).toContain("Class Options");
+
+    const archetypesIdx = classPageSrc.indexOf("<ClassArchetypesSection");
+    const fcbIdx = classPageSrc.indexOf("<FavoredClassBonuses");
+    const featuresIdx = classPageSrc.indexOf("<ClassFeatureBlock");
+    expect(featuresIdx).toBeGreaterThan(-1);
+    expect(archetypesIdx).toBeGreaterThan(featuresIdx);
+    expect(fcbIdx).toBeGreaterThan(archetypesIdx);
   });
 });

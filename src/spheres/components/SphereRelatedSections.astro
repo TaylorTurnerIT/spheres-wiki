@@ -5,6 +5,7 @@ import CollapsibleSectionHeading from "@/core/components/CollapsibleSectionHeadi
 import SectionHeading from "@/core/components/SectionHeading.astro";
 import SphereIcon from "@/spheres/components/SphereIcon.astro";
 import type {
+  AssociatedArchetypeLink,
   DualSphereGroup,
   RenderedSphereDrawback,
 } from "@/spheres/lib/spherePage";
@@ -15,6 +16,7 @@ interface Props {
   sphereName: string;
   drawbacks: RenderedSphereDrawback[];
   dualSpheres: DualSphereGroup[];
+  associatedArchetypes?: AssociatedArchetypeLink[];
   showGroupEyebrow?: boolean;
   tagMap: ReadonlyMap<string, TagEntry>;
   bookMetaMap: ReadonlyMap<string, BookMeta>;
@@ -25,11 +27,15 @@ const {
   sphereName,
   drawbacks,
   dualSpheres,
+  associatedArchetypes = [],
   showGroupEyebrow = false,
   tagMap,
   bookMetaMap,
 } = Astro.props;
-const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
+const hasRelated =
+  drawbacks.length > 0 ||
+  dualSpheres.length > 0 ||
+  associatedArchetypes.length > 0;
 ---
 
 {hasRelated && (
@@ -120,6 +126,46 @@ const hasRelated = drawbacks.length > 0 || dualSpheres.length > 0;
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {associatedArchetypes.length > 0 && (
+        <div class="section-block" data-associated-archetypes>
+          <CollapsibleSectionHeading
+            label="Associated Archetypes"
+            id="associated-archetypes"
+            controls="associated-archetypes-entries"
+            dataKey="catId"
+            dataValue="associated-archetypes"
+          />
+          <div class="section-entries" id="associated-archetypes-entries" aria-hidden="false">
+            <p class="sphere-section-blurb">
+              Archetypes that specialize in or grant access to the {sphereName} sphere.
+              Browse every archetype on the{" "}
+              <a href={url("/archetypes/")}>Archetypes index</a>.
+            </p>
+            <ul class="associated-archetypes-grid">
+              {associatedArchetypes.map((arc) => (
+                <li
+                  class="associated-archetype-card"
+                  data-system={arc.system}
+                  data-pref-system={arc.provenance ? arc.system : undefined}
+                  data-pref-provenance={arc.provenance}
+                >
+                  <a href={arc.href} class="associated-archetype-link" data-astro-prefetch="hover">
+                    <span class="associated-archetype-name">{arc.name}</span>
+                    <span class="associated-archetype-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                  <div class="associated-archetype-meta">
+                    <span class="associated-archetype-class">{arc.className}</span>
+                    {arc.system !== system && (
+                      <span class:list={["sys-pill", arc.systemCssKey]}>{arc.systemLabel}</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       )}

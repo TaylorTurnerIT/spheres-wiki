@@ -18,11 +18,14 @@ import {
   buildSphereFilterFacets,
   buildSphereMetaDescription,
   collectDualSpheres,
+  collectSphereArchetypes,
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
 } from "../../src/spheres/lib/spherePage";
 import type {
+  ArchetypeEntry,
   BookMeta,
+  ClassEntry,
   DrawbackEntry,
   FeatEntry,
   SphereEntry,
@@ -1845,5 +1848,283 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
     // Clicking body prose inside an open card must not collapse it.
     catalogCard.querySelector<HTMLElement>(".entry-description")?.click();
     expect(isFixtureCardOpen(catalogCard)).toBe(true);
+  });
+});
+
+describe("collectSphereArchetypes", () => {
+  const testBooks = new Map<string, BookMeta>([
+    [
+      "ultimate-spheres-of-power",
+      {
+        slug: "ultimate-spheres-of-power",
+        title: "Ultimate Spheres of Power",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2019-12-12",
+        edition: "ultimate",
+      },
+    ],
+    [
+      "shapeshifters-handbook",
+      {
+        slug: "shapeshifters-handbook",
+        title: "The Shapeshifter's Handbook",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2016-01-01",
+        edition: "original",
+      },
+    ],
+    [
+      "worldwalkers-handbook",
+      {
+        slug: "worldwalkers-handbook",
+        title: "Worldwalker's Handbook",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2018-01-01",
+        edition: "original",
+      },
+    ],
+    [
+      "spheres-of-might",
+      {
+        slug: "spheres-of-might",
+        title: "Spheres of Might",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2017-01-01",
+      },
+    ],
+    [
+      "diamond-polished-spheres-dark-sphere",
+      {
+        slug: "diamond-polished-spheres-dark-sphere",
+        title: "Diamond-Polished Spheres: Dark Sphere",
+        publisher: "Diamond Recreational Studios",
+        publishedDate: "2024-10-06",
+        edition: "polished",
+      },
+    ],
+  ]);
+
+  const altSphere: SphereEntry = {
+    ...alterationSphere,
+    sourceBook: "ultimate-spheres-of-power",
+  };
+  const altSopSphere: SphereEntry = {
+    type: "sphere",
+    id: "alteration-sop",
+    canonicalId: "alteration",
+    system: "power",
+    name: "Alteration",
+    icon: "alteration",
+    sourceBook: "shapeshifters-handbook",
+    tags: [],
+  };
+  const openHandSphere: SphereEntry = {
+    type: "sphere",
+    id: "open-hand",
+    system: "might",
+    name: "Open Hand",
+    icon: "open-hand",
+    sourceBook: "spheres-of-might",
+    tags: [],
+  };
+
+  const testSpheres = new Map<string, SphereEntry>([
+    ["power:alteration", altSphere],
+    ["power:alteration-sop", altSopSphere],
+    ["might:open-hand", openHandSphere],
+  ]);
+
+  const testClasses = new Map<string, ClassEntry>([
+    [
+      "power:shifter",
+      {
+        type: "class",
+        id: "shifter",
+        system: "power",
+        name: "Shifter",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+    ],
+    [
+      "power:shifter-sop",
+      {
+        type: "class",
+        id: "shifter-sop",
+        canonicalId: "shifter",
+        system: "power",
+        name: "Shifter",
+        sourceBook: "shapeshifters-handbook",
+        tags: [],
+      },
+    ],
+    [
+      "champions:sage",
+      {
+        type: "class",
+        id: "sage",
+        system: "champions",
+        name: "Sage",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+    ],
+    [
+      "pf1e:unchained-monk",
+      {
+        type: "class",
+        id: "unchained-monk",
+        system: "pf1e",
+        name: "Unchained Monk",
+        sourceBook: "pathfinder-unchained",
+        tags: [],
+      },
+    ],
+  ]);
+
+  it("matches cross-system archetypes, filters incompatible Power editions, and preserves provenance", () => {
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "warshifter",
+        name: "Warshifter",
+        system: "power",
+        className: "shifter",
+        spheres: ["alteration", "alteration"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "warshifter-tssh",
+        canonicalId: "warshifter",
+        name: "Warshifter",
+        system: "power",
+        className: "shifter-sop",
+        canonicalClassName: "shifter",
+        spheres: ["alteration-sop"],
+        sourceBook: "shapeshifters-handbook",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "battleshifter",
+        name: "Battleshifter",
+        system: "champions",
+        className: "sage",
+        spheres: ["alteration"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "polished-shifter",
+        canonicalId: "warshifter",
+        name: "Polished Warshifter",
+        system: "power",
+        className: "shifter",
+        spheres: ["alteration"],
+        sourceBook: "diamond-polished-spheres-dark-sphere",
+        tags: [],
+      },
+    ];
+
+    const ultResults = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      altSphere,
+      testClasses,
+      testBooks,
+      new Set(["power:warshifter"]),
+    );
+    expect(
+      ultResults.map((r) => [r.id, r.className, r.system, r.provenance]),
+    ).toEqual([
+      ["battleshifter", "Sage", "champions", "pub:drop-dead-studios"],
+      [
+        "polished-shifter",
+        "Shifter",
+        "power",
+        "pub:diamond-recreational-studios edition:polished",
+      ],
+      [
+        "warshifter",
+        "Shifter",
+        "power",
+        "pub:drop-dead-studios edition:ultimate superseded:polished",
+      ],
+    ]);
+
+    const origResults = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      altSopSphere,
+      testClasses,
+      testBooks,
+    );
+    expect(origResults.map((r) => [r.id, r.provenance])).toEqual([
+      ["battleshifter", "pub:drop-dead-studios"],
+      ["warshifter-tssh", "pub:drop-dead-studios edition:original"],
+    ]);
+  });
+
+  it("deduplicates same-edition canonical archetype reprints on edition-neutral spheres", () => {
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "drifting-lotus-usop",
+        canonicalId: "drifting-lotus",
+        name: "Drifting Lotus",
+        system: "champions",
+        className: "unchained-monk",
+        spheres: ["open-hand"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "drifting-lotus",
+        name: "Drifting Lotus",
+        system: "champions",
+        className: "unchained-monk",
+        spheres: ["open-hand"],
+        sourceBook: "worldwalkers-handbook",
+        tags: [],
+      },
+    ];
+
+    const results = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      openHandSphere,
+      testClasses,
+      testBooks,
+    );
+    expect(results).toHaveLength(1);
+    expect(results[0].id).toBe("drifting-lotus");
+    expect(results[0].href).toBe(
+      "/champions/classes/unchained-monk/drifting-lotus/",
+    );
+    expect(results[0].className).toBe("Unchained Monk");
+  });
+
+  it("wires Associated Archetypes into SphereRelatedSections and sphere TOC", () => {
+    const spherePageSrc = readFileSync(
+      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+      "utf8",
+    );
+    const relatedSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "src/spheres/components/SphereRelatedSections.astro",
+      ),
+      "utf8",
+    );
+    expect(spherePageSrc).toContain("collectSphereArchetypes");
+    expect(spherePageSrc).toContain("associated-archetypes");
+    expect(spherePageSrc).toContain("Associated Archetypes");
+    expect(relatedSrc).toContain('id="associated-archetypes"');
+    expect(relatedSrc).toContain("data-pref-system=");
+    expect(relatedSrc).toContain("data-pref-provenance=");
   });
 });
