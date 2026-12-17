@@ -842,9 +842,7 @@ function mountSphereFixture(): void {
             <div class="entry-header-main">
               <div class="talent-header-top">
                 <h3 class="entry-card-heading">
-                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="shapeshift-card-body">
-                    <span class="talent-name">Shapeshift</span>
-                  </button>
+                  <a href="/power/alteration/shapeshift/" class="talent-name">Shapeshift</a>
                 </h3>
               </div>
               <div class="talent-header-bottom">
@@ -852,8 +850,9 @@ function mountSphereFixture(): void {
               </div>
             </div>
             <span class="talent-source">Ultimate Spheres of Power</span>
-            <a href="/power/alteration/shapeshift/" class="entry-header-detail-link">Full page</a>
-            <span class="entry-chevron" aria-hidden="true"></span>
+            <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="shapeshift-card-body" aria-label="Toggle Shapeshift">
+              <span class="entry-chevron" aria-hidden="true"></span>
+            </button>
           </div>
           <span class="entry-card-preview">Change a creature into a new form.</span>
           <div class="entry-card-body" id="shapeshift-card-body">
@@ -900,9 +899,7 @@ function mountSphereFixture(): void {
                   <div class="entry-header-main">
                     <div class="talent-header-top">
                       <h3 class="entry-card-heading">
-                        <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="aberrant-body-card-body">
-                          <span class="talent-name">Aberrant Body</span>
-                        </button>
+                        <a href="/power/alteration/aberrant-body/" class="talent-name">Aberrant Body</a>
                       </h3>
                     </div>
                     <div class="talent-header-bottom">
@@ -910,8 +907,9 @@ function mountSphereFixture(): void {
                     </div>
                   </div>
                   <span class="talent-source">Ultimate Spheres of Power</span>
-                  <a href="/power/alteration/aberrant-body/" class="entry-header-detail-link">Full page</a>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="aberrant-body-card-body" aria-label="Toggle Aberrant Body">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <span class="entry-card-preview">Acid spit and many eyes.</span>
                 <div class="entry-card-body" id="aberrant-body-card-body">
@@ -924,12 +922,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="cosmic-body-card-body">
-                        <span class="talent-name">Cosmic Body</span>
-                      </button>
+                      <a href="/power/alteration/cosmic-body/" class="talent-name">Cosmic Body</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="cosmic-body-card-body" aria-label="Toggle Cosmic Body">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="cosmic-body-card-body">
                   <div class="entry-description">Starlight cosmic resilience.</div>
@@ -948,12 +946,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="explosive-shape-card-body">
-                        <span class="talent-name">Explosive Shape</span>
-                      </button>
+                      <a href="/power/alteration/explosive-shape/" class="talent-name">Explosive Shape</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="explosive-shape-card-body" aria-label="Toggle Explosive Shape">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="explosive-shape-card-body">
                   <div class="entry-description">Explosive shapeshift burst.</div>
@@ -974,12 +972,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="false" aria-controls="drawback-lycanthropic-card-body">
-                        <span class="talent-name">Lycanthropic</span>
-                      </button>
+                      <a href="/power/casting-traditions/drawbacks/lycanthropic/" class="talent-name">Lycanthropic</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="false" aria-controls="drawback-lycanthropic-card-body" aria-label="Toggle Lycanthropic">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="drawback-lycanthropic-card-body" hidden="until-found">
                   <div class="entry-description">Shapeshift yourself only.</div>
@@ -1198,31 +1196,31 @@ describe("spherePageClient interactions", () => {
     );
   });
 
-  it("toggles cards on disclosure button click without hijacking tag or detail links, and opens on beforematch", () => {
+  it("toggles cards on disclosure button click without hijacking title or tag links, and opens on beforematch", () => {
     initializeSpherePage();
     const card = document.getElementById("aberrant-body") as HTMLElement;
     const toggle = card.querySelector<HTMLButtonElement>(".entry-card-toggle");
+    const titleLink = card.querySelector<HTMLAnchorElement>("a.talent-name");
     const tagLink = card.querySelector<HTMLAnchorElement>("a.talent-tag");
-    const detailLink = card.querySelector<HTMLAnchorElement>(
-      "a.entry-header-detail-link",
-    );
     const body = card.querySelector<HTMLElement>(".entry-card-body");
 
     expect(isFixtureCardOpen(card)).toBe(true);
 
-    // Clicking a tag pill or Full page link must not toggle the card.
+    // Clicking the title link or a tag pill must not toggle the card.
+    titleLink?.addEventListener("click", (event) => event.preventDefault());
     tagLink?.addEventListener("click", (event) => event.preventDefault());
-    detailLink?.addEventListener("click", (event) => event.preventDefault());
+    titleLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(true);
     tagLink?.click();
     expect(isFixtureCardOpen(card)).toBe(true);
-    detailLink?.click();
-    expect(isFixtureCardOpen(card)).toBe(true);
 
-    // Clicking the disclosure toggle collapses and re-expands the card.
+    // Clicking the disclosure toggle collapses the card.
     toggle?.click();
     expect(isFixtureCardOpen(card)).toBe(false);
 
-    // Clicking a tag pill on a collapsed card keeps it collapsed instead of opening it.
+    // Clicking the title link or a tag pill on a collapsed card keeps it collapsed so navigation runs cleanly.
+    titleLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(false);
     tagLink?.click();
     expect(isFixtureCardOpen(card)).toBe(false);
 
@@ -1663,8 +1661,9 @@ describe("spherePageClient interactions", () => {
       path.resolve(process.cwd(), "src/core/components/EntryCard.astro"),
       "utf8",
     );
-    expect(entryCardSrc).toContain("entry-header-detail-link");
-    expect(entryCardSrc).toContain("Full page");
+    expect(entryCardSrc).not.toContain("entry-header-detail-link");
+    expect(entryCardSrc).toContain("const showTitleLink = Boolean(href);");
+    expect(entryCardSrc).toContain(":global(.entry-detail-link)");
   });
 });
 

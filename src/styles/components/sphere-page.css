@@ -375,15 +375,51 @@
   .sphere-page .section-block {
     margin-top: var(--sp-6);
   }
-  .sphere-group-eyebrow + .section-block,
   .sphere-page .section-block:first-of-type {
     margin-top: 0;
   }
-  /* Quiet group label (Talents / Feats / Related) above the large h2 headings. */
-  .sphere-group-eyebrow {
-    border-bottom: 0;
-    margin-bottom: var(--sp-1);
-    padding-bottom: 0;
+  /* Ornamental chapter separator when transitioning between major groups
+     (Talents -> Feats -> Related). Only appears after a visible preceding
+     group so single-category filter views never show a stray rule on top. */
+  .sphere-catalog-group:not([hidden]) ~ .sphere-catalog-group,
+  .sphere-page .sphere-related-group {
+    position: relative;
+    margin-top: var(--sp-7);
+    padding-top: var(--sp-7);
+  }
+  .sphere-catalog-group:not([hidden]) ~ .sphere-catalog-group::before,
+  .sphere-related-group::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--clr-active) 50%, var(--clr-border)) 18%,
+      color-mix(in srgb, var(--clr-active) 78%, var(--clr-border))
+        calc(50% - 21px),
+      transparent calc(50% - 21px),
+      transparent calc(50% + 21px),
+      color-mix(in srgb, var(--clr-active) 78%, var(--clr-border))
+        calc(50% + 21px),
+      color-mix(in srgb, var(--clr-active) 50%, var(--clr-border)) 82%,
+      transparent 100%
+    );
+  }
+  .sphere-catalog-group:not([hidden]) ~ .sphere-catalog-group::after,
+  .sphere-related-group::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--clr-active);
+    outline: 1px solid color-mix(in srgb, var(--clr-active) 58%, transparent);
+    outline-offset: 3px;
   }
   .sphere-page .section-heading-toggle {
     padding: 6px 4px 10px 0;
@@ -430,9 +466,13 @@
       border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .sphere-page .entry-card--collapsible {
+    --entry-card-bg: var(--clr-bg);
+    background: var(--entry-card-bg);
     padding: 0;
     overflow: hidden;
-    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .sphere-catalog .entry-card--collapsible,
   .sphere-related .entry-card--collapsible {
@@ -451,6 +491,14 @@
   }
   .sphere-page .entry-card--collapsible[data-open="false"] {
     cursor: pointer;
+  }
+  .sphere-page
+    .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover)) {
+    background: color-mix(in srgb, var(--clr-active) 5%, var(--entry-card-bg));
+  }
+  .sphere-page
+    .entry-card--collapsible[data-open="false"]:active:not(:has(a:active)) {
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--entry-card-bg));
   }
   .sphere-page .entry-card--collapsible:hover {
     border-color: color-mix(in srgb, var(--clr-active) 44%, var(--clr-border));
@@ -481,22 +529,20 @@
     appearance: none;
     display: inline-flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
+    flex-shrink: 0;
     margin: 0;
     padding: 0;
     border: none;
     background: none;
     color: inherit;
     font: inherit;
-    text-align: left;
     cursor: pointer;
-    min-width: 0;
-    max-width: 100%;
     transition:
       color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .entry-card-toggle > .talent-name {
+  .entry-card-toggle > .entry-chevron {
     position: relative;
     z-index: 1;
   }
@@ -508,18 +554,18 @@
     background: transparent;
     transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .entry-card-toggle:hover::after {
-    background: color-mix(in srgb, var(--clr-active) 5%, transparent);
-  }
-  .entry-card-toggle:active::after {
-    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
-  }
   .entry-card-toggle:focus-visible {
     outline: none;
   }
   .entry-card-toggle:focus-visible::after {
     outline: 2px solid var(--clr-brand);
     outline-offset: -2px;
+  }
+  .entry-card--collapsible[data-open="true"] .entry-card-toggle:hover::after {
+    background: color-mix(in srgb, var(--clr-active) 5%, transparent);
+  }
+  .entry-card--collapsible[data-open="true"] .entry-card-toggle:active::after {
+    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
   }
   .entry-card--collapsible .entry-header-main {
     flex: 1 1 0;
@@ -538,6 +584,52 @@
       var(--content-scale)
     );
     line-height: 1.25;
+  }
+  .entry-card--collapsible a.talent-name {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    padding: 2px 6px;
+    margin: -2px -6px;
+    border-radius: var(--radius-sm);
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      text-decoration-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible a.talent-name::after {
+    content: "↗";
+    display: inline-block;
+    margin-left: 0.28em;
+    font-family: var(--font-body);
+    font-size: 0.78em;
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0.38;
+    text-decoration: none;
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible a.talent-name:hover,
+  .entry-card--collapsible a.talent-name:focus-visible {
+    background: color-mix(in srgb, var(--clr-active) 14%, transparent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--clr-active);
+  }
+  .entry-card--collapsible a.talent-name:active {
+    background: color-mix(in srgb, var(--clr-active) 22%, transparent);
+  }
+  .entry-card--collapsible a.talent-name:focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 1px;
+  }
+  .entry-card--collapsible a.talent-name:hover::after,
+  .entry-card--collapsible a.talent-name:focus-visible::after {
+    opacity: 1;
+    transform: translate(1.5px, -1.5px);
   }
   .entry-card--collapsible .talent-header-bottom {
     align-items: center;
@@ -563,6 +655,9 @@
     color: var(--clr-muted);
     flex-shrink: 0;
     pointer-events: none;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .entry-card--collapsible .entry-chevron::before {
     content: "";
@@ -575,18 +670,19 @@
   .entry-card--collapsible[data-open="true"] .entry-chevron::before {
     transform: translateY(1.5px) rotate(-135deg);
   }
-  .entry-card--collapsible
-    > .entry-card-summary:has(.entry-card-toggle:hover)
-    .entry-chevron,
-  .entry-card--collapsible[data-open="false"]:has(> .entry-card-preview:hover)
-    > .entry-card-summary
+  .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover))
     .entry-chevron {
     color: var(--clr-active);
+    transform: translateY(1.5px);
   }
-  .entry-card--collapsible[data-open="false"]:has(> .entry-card-preview:hover)
-    > .entry-card-summary
-    .entry-card-toggle::after {
-    background: color-mix(in srgb, var(--clr-active) 5%, transparent);
+  .entry-card--collapsible[data-open="false"]:active:not(:has(a:active))
+    .entry-chevron {
+    transform: translateY(2.5px);
+  }
+  .entry-card--collapsible[data-open="true"]
+    > .entry-card-summary:has(.entry-card-toggle:hover)
+    .entry-chevron {
+    color: var(--clr-active);
   }
   /* One-line preview of a closed card; rendered below the fixed-height header
      so opening and closing never resizes .entry-card-summary. Uses margin
@@ -678,7 +774,7 @@
 
   /* Main-page related sections (Sphere Drawbacks & Dual-Spheres) */
   .sphere-related {
-    margin-top: var(--sp-6);
+    margin-top: 0;
   }
   .sphere-section-blurb {
     font-size: var(--fs-base);

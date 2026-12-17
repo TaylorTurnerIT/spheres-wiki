@@ -68,6 +68,9 @@
     .dual-sphere-arrow,
     .sphere-page .entry-card-block,
     .entry-card--collapsible > .entry-card-summary,
+    .entry-card--collapsible a.talent-name,
+    .entry-card--collapsible a.talent-name::after,
+    .entry-card--collapsible .entry-chevron,
     .entry-card-toggle,
     .entry-card-toggle::after,
     .entry-card-block.is-hash-target {
@@ -295,8 +298,9 @@
       min-height: 48px;
       padding: 8px var(--sp-4) 10px;
     }
-    .sphere-group-eyebrow {
-      padding-inline: var(--sp-4);
+    .sphere-catalog-group:not([hidden]) ~ .sphere-catalog-group::before,
+    .sphere-related-group::before {
+      inset-inline: var(--sp-4);
     }
     .sphere-section-blurb {
       padding: 0 var(--sp-4);
@@ -319,10 +323,10 @@
       padding: var(--sp-4);
     }
     .sphere-page .entry-card--collapsible {
+      --entry-card-bg: var(--clr-surface);
       border-right: none;
       border-bottom: none;
       border-radius: 0;
-      background: var(--clr-surface);
     }
     .sphere-overview .entry-card--collapsible {
       border-bottom: 1px solid var(--clr-border);
@@ -335,15 +339,21 @@
       padding: var(--sp-3) var(--sp-4);
       gap: 6px var(--sp-2);
     }
-    .entry-card--collapsible
-      > .entry-card-summary:has(> .entry-header-detail-link) {
-      grid-template-columns: minmax(0, 1fr) auto auto;
-    }
-    .entry-card-toggle {
+    .entry-card--collapsible a.talent-name {
+      display: inline-flex;
+      align-items: center;
       min-width: 44px;
       min-height: 44px;
-      padding: 8px 0;
-      margin: -8px 0;
+      padding: 8px 6px;
+      margin: -8px -6px;
+    }
+    .entry-card--collapsible > .entry-card-summary > .entry-card-toggle {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-self: center;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0 -10px 0 0;
     }
     .entry-card--collapsible > .entry-card-body:not([hidden]) {
       padding: var(--sp-4);
@@ -365,21 +375,6 @@
       padding: 4px 0;
       margin-top: 2px;
       line-height: 1.4;
-    }
-    .entry-card--collapsible > .entry-card-summary > .entry-header-detail-link {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      align-self: center;
-    }
-    .entry-card--collapsible > .entry-card-summary > .entry-chevron {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      align-self: center;
-    }
-    .entry-card--collapsible
-      > .entry-card-summary:has(> .entry-header-detail-link)
-      > .entry-chevron {
-      grid-column: 3;
     }
     .dual-sphere-grid {
       gap: 0;

@@ -2,7 +2,6 @@
 import { url } from "@/core/lib/url";
 import EntryCard from "@/core/components/EntryCard.astro";
 import CollapsibleSectionHeading from "@/core/components/CollapsibleSectionHeading.astro";
-import SectionHeading from "@/core/components/SectionHeading.astro";
 import SphereIcon from "@/spheres/components/SphereIcon.astro";
 import type {
   AssociatedArchetypeLink,
@@ -17,7 +16,6 @@ interface Props {
   drawbacks: RenderedSphereDrawback[];
   dualSpheres: DualSphereGroup[];
   associatedArchetypes?: AssociatedArchetypeLink[];
-  showGroupEyebrow?: boolean;
   tagMap: ReadonlyMap<string, TagEntry>;
   bookMetaMap: ReadonlyMap<string, BookMeta>;
 }
@@ -28,7 +26,6 @@ const {
   drawbacks,
   dualSpheres,
   associatedArchetypes = [],
-  showGroupEyebrow = false,
   tagMap,
   bookMetaMap,
 } = Astro.props;
@@ -40,10 +37,7 @@ const hasRelated =
 
 {hasRelated && (
   <div class="sphere-related" data-sphere-related>
-    <div class="section-group">
-      {showGroupEyebrow && (
-        <SectionHeading level="eyebrow" label="Related" class="sphere-group-eyebrow" />
-      )}
+    <div class="section-group sphere-related-group">
       {drawbacks.length > 0 && (
         <div class="section-block">
           <CollapsibleSectionHeading
