@@ -1,7 +1,7 @@
 import {
   buildCoreSearchManifest,
   type ManifestEntry,
-} from "@/core/lib/searchManifest";
+} from "@spheres-wiki/core/lib/searchManifest";
 import { SPHERES_ENTRY_KINDS } from "@/spheres/entryKinds";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import { resolveEntryStore } from "@/spheres/entryStore";

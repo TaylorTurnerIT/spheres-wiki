@@ -2,16 +2,17 @@
  * Magic item browse manifest builder: the rows, filter options, and lazy
  * description text behind the `/magic-items/` catalog.
  */
-import { SYSTEMS } from "@/config/site";
+
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
   browseCategoryOptions,
-} from "@/core/lib/browseRow";
-import { systemCssKey } from "@/core/lib/systems";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/lib/browseRow";
+import { systemCssKey } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import { SYSTEMS } from "@/config/site";
 import { getBonusPricingTooltip } from "@/pf1e/lib/magicItemBonusPricing";
 import { classifyEntryProvenance } from "@/spheres/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/spheres/lib/editionCounterparts";
@@ -29,7 +30,7 @@ import type { BookMeta, MagicItemEntry, TagEntry } from "@/spheres/types";
 export {
   browseSystemOptions as magicItemSystemOptions,
   browseTagOptions as magicItemTagOptions,
-} from "@/core/lib/browseRow";
+} from "@spheres-wiki/core/lib/browseRow";
 
 export const MAGIC_ITEM_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {

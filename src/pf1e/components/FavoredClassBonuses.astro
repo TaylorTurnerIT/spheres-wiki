@@ -3,14 +3,14 @@
  * The Favored Class Bonuses table at the bottom of a class page. Every row
  * comes from an FCB article (see `lib/favoredClassBonuses`).
  */
-import type { CoreBookMeta as BookMeta } from '@/core/contracts/entryPlugin';
+import type { CoreBookMeta as BookMeta } from '@spheres-wiki/core/contracts/entryPlugin';
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from '@/core/contracts/entryPolicy';
-import { compactProvenance } from '@/core/lib/preferencesUi';
-import { url } from '@/core/lib/url';
-import type { CoreArticleEntry as ArticleEntry } from '@/core/types';
+} from '@spheres-wiki/core/contracts/entryPolicy';
+import { compactProvenance } from '@spheres-wiki/core/lib/preferencesUi';
+import { url } from '@spheres-wiki/core/lib/url';
+import type { CoreArticleEntry as ArticleEntry } from '@spheres-wiki/core/types';
 import { FCB_SECTION_ID, FCB_SECTION_LABEL, type FcbSource } from '@/pf1e/lib/favoredClassBonuses';
 import type { Pf1eClassEntry as ClassEntry } from '@/pf1e/types';
 

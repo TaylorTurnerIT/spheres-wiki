@@ -1,9 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { buildSystemIdIndex } from "@spheres-wiki/core/lib/systems";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "../../src/config/site";
-import { buildSystemIdIndex } from "../../src/core/lib/systems";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import {
   buildArticleEditionCounterparts,

@@ -2,8 +2,8 @@
  * The compact item list that a magic item rules article appends below its
  * text: grouping, row text, and the row anchors.
  */
-import type { RenderedHeading } from "@/core/lib/articleToc";
-import { truncateAtWordBoundary } from "@/core/lib/entrySummary";
+import type { RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
+import { truncateAtWordBoundary } from "@spheres-wiki/core/lib/entrySummary";
 import { formatPriceAndCl } from "@/spheres/lib/magicItemBrowse";
 import {
   getCanonicalMagicItemCategory,

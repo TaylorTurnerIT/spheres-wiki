@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
 import type {
   CoreBaseEntry,
   EntryResolveContext,
-} from "@/core/contracts/entryPlugin";
-import { buildCoreSearchManifest } from "@/core/lib/searchManifest";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import { buildCoreSearchManifest } from "@spheres-wiki/core/lib/searchManifest";
+import { describe, expect, it } from "vitest";
 import { SPHERES_ENTRY_KINDS } from "@/spheres/entryKinds";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import { supersededByPolishedChecker } from "@/spheres/lib/editionCounterparts";

@@ -1,4 +1,4 @@
-import { ordinal } from "@/core/lib/levelLabel";
+import { ordinal } from "@spheres-wiki/core/lib/levelLabel";
 import type { Pf1eClassEntry, Pf1eClassFeatureEntry } from "@/pf1e/types";
 
 export function isPrestigeClass(

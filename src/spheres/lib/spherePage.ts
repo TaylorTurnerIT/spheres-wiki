@@ -1,11 +1,11 @@
-import { SYSTEMS } from "@/config/site";
-import { resolveEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
 import {
   buildSystemIdIndex,
   systemCssKey,
   systemIdKey,
-} from "@/core/lib/systems";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import { SYSTEMS } from "@/config/site";
 import { archetypeDetailPath } from "@/pf1e/lib/classAttachments";
 import { getFeatUrl } from "@/pf1e/lib/featCategories";
 import { drawbackDetailPath } from "@/spheres/castingTraditions/routes";

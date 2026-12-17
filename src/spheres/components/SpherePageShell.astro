@@ -1,20 +1,20 @@
 ---
 import { render } from "astro:content";
-import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import CollapsibleSectionHeading from "@/core/components/CollapsibleSectionHeading.astro";
-import EntryCard from "@/core/components/EntryCard.astro";
-import PageHeading from "@/core/components/PageHeading.astro";
-import type { CoreBaseEntry, RawCollectionEntry } from "@/core/contracts/entryPlugin";
-import { DEFAULT_ENTRY_POLICY, type EntryPolicy } from "@/core/contracts/entryPolicy";
-import WikiPage from "@/core/layouts/WikiPage.astro";
-import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
-import { resolveEntrySummary } from "@/core/lib/entrySummary";
-import { compactProvenance } from "@/core/lib/preferencesUi";
-import { createMarkdownRenderer, type FragmentHeading } from "@/core/lib/renderBody";
-import { systemIdKey } from "@/core/lib/systemKey";
-import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
-import { buildCoreOrderedTagIds } from "@/core/lib/tags";
-import { url } from "@/core/lib/url";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import CollapsibleSectionHeading from "@spheres-wiki/core/components/CollapsibleSectionHeading.astro";
+import EntryCard from "@spheres-wiki/core/components/EntryCard.astro";
+import PageHeading from "@spheres-wiki/core/components/PageHeading.astro";
+import type { CoreBaseEntry, RawCollectionEntry } from "@spheres-wiki/core/contracts/entryPlugin";
+import { DEFAULT_ENTRY_POLICY, type EntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
+import WikiPage from "@spheres-wiki/core/layouts/WikiPage.astro";
+import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
+import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
+import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
+import { createMarkdownRenderer, type FragmentHeading } from "@spheres-wiki/core/lib/renderBody";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
+import { getSystemSearchFilter, resolveSystem } from "@spheres-wiki/core/lib/systems";
+import { buildCoreOrderedTagIds } from "@spheres-wiki/core/lib/tags";
+import { url } from "@spheres-wiki/core/lib/url";
 import SphereIcon from "@/spheres/components/SphereIcon.astro";
 import SphereMobileToc from "@/spheres/components/SphereMobileToc.astro";
 import SphereRelatedSections from "@/spheres/components/SphereRelatedSections.astro";
@@ -583,7 +583,7 @@ const sphereProvenance = compactProvenance(
 </WikiPage>
 
 <script>
-  import "@/core/lib/catalogHubClient";
+  import "@spheres-wiki/core/lib/catalogHubClient";
 </script>
 
 <style>

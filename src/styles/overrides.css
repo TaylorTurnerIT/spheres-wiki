@@ -1,189 +1,34 @@
 @layer overrides {
-  /* Hidden state overrides — live in @layer overrides so they beat component
-     flex/grid/table display rules without !important. */
-  [data-pref-hidden="true"],
   .sphere-badge[hidden],
-  .class-item[hidden],
-  .toc-sub-list a[hidden],
-  .browse-table tr[hidden],
-  .browse-table tbody[hidden],
-  .theme-icon[data-hidden] {
+  .class-item[hidden] {
     display: none;
   }
 
-  /* Synchronize theme switches so no element lags behind on hover/focus transitions (#56) */
-  html[data-theme].theme-switching,
-  html[data-theme].theme-switching *,
-  html[data-theme].theme-switching *::before,
-  html[data-theme].theme-switching *::after {
-    transition: none;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms;
-      animation-iteration-count: 1;
-      transition-duration: 0.01ms;
-      scroll-behavior: auto;
-    }
-  }
-
-  @media (max-width: 1000px) {
-    .article-content {
-      --rail-w: 0px;
-      --content-gap: 0rem;
-    }
-    .article-layout {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .article-content .article-sidebar {
-      width: 100%;
-      margin-top: var(--sp-6);
-      position: static;
-      max-height: none;
-      overflow-y: visible;
-    }
-    .sphere-mobile-toc.article-mobile-toc {
-      display: block;
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius);
-      background: var(--clr-bg);
-    }
-    /* The mobile outline replaces the sidebar TOC. Tabbed pages render no
-     mobile outline, so they keep the per-tab sidebar TOC. */
-    .article-content.has-mobile-toc .article-sidebar .article-toc {
-      display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sphere-mobile-toc-chevron,
-    .sphere-seg-option > span,
     .sphere-wb-clear,
     .sphere-wb-reset,
     .dual-sphere-card,
     .dual-sphere-arrow,
-    .sphere-page .entry-card-block,
-    .entry-card--collapsible > .entry-card-summary,
-    .entry-card--collapsible a.talent-name,
-    .entry-card--collapsible .entry-chevron,
-    .entry-card-toggle,
-    .entry-card-toggle::after,
-    .entry-card-block.is-hash-target {
+    .sphere-page .entry-card-block {
       animation: none;
       transition: none;
     }
   }
 
-  /* ── Relocated responsive overrides ───────────────────────── */
-  /* Must stay last: same-specificity base rules earlier in this file beat
-   media-query rules, so these overrides only apply when defined after
-   them. Do not move responsive overrides for these selectors above. */
   @media (max-width: 1024px) {
-    /* Expand mobile drawer trigger tap area to 44x44 without shifting icon alignment (#313). */
-    .hamburger {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      margin-left: -10px;
-    }
-    .header-nav {
-      display: none;
-    }
-    .sidebar-close {
-      display: inline-flex;
-    }
-    .ref-grid,
-    .resources-row {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .right-rail {
-      position: static;
-      max-height: none;
-      overflow-y: visible;
-      width: 100%;
-    }
     .sphere-columns {
       grid-template-columns: 1fr;
       gap: var(--sp-5);
     }
-    .sphere-mobile-toc {
-      display: block;
-    }
-    .sphere-right-rail .toc,
-    .right-rail.has-mobile-outline .toc {
+    .sphere-right-rail .toc {
       display: none;
-    }
-    html:has(.mobile-toc--sticky) {
-      --sticky-outline-h: 44px;
-    }
-    .sphere-mobile-toc.mobile-toc--sticky {
-      position: sticky;
-      top: var(--header-h);
-      z-index: var(
-        --z-sticky
-      ); /* above card hover (10), below the site header (50) */
-      background: var(--clr-surface);
-    }
-    .mobile-toc--sticky > .sphere-mobile-toc-summary {
-      min-height: 44px;
-      padding-block: 8px;
-    }
-    .mobile-toc--sticky > .sphere-mobile-toc-body {
-      position: absolute;
-      top: 100%;
-      left: -1px;
-      right: -1px;
-      max-height: calc(100dvh - var(--header-h) - 120px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      background: var(--clr-surface);
-      border: 1px solid var(--clr-border);
-      box-shadow: var(--shadow-floating);
     }
     .sphere-wb-selects {
       margin-left: 0;
     }
   }
+
   @media (max-width: 768px) {
-    .site-header {
-      padding: 0 var(--sp-3);
-    }
-    .header-search-link {
-      display: inline-flex;
-    }
-    .section-group-label {
-      white-space: normal;
-    }
-    .resources-row {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .ref-grid {
-      grid-template-columns: 1fr;
-    }
-    .layout--mobile-flush {
-      padding: 0 0 var(--sp-5);
-    }
-    /* The rule is an inset shadow, not a border: the active tab can cover a
-     shadow, but the scrolling nav clips anything that overlaps a border. */
-    .layout--mobile-flush .tab-nav {
-      padding: 8px 12px 1px;
-      box-shadow: inset 0 -1px 0 var(--clr-border);
-    }
-    .layout--mobile-flush .tab-nav > .tab.active {
-      margin-bottom: -1px;
-    }
-    .content-area--mobile-flush {
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      padding: var(--sp-3) 0 var(--sp-4);
-    }
     .sphere-topbar {
       flex-direction: column;
       align-items: stretch;
@@ -193,39 +38,6 @@
     .sphere-masthead {
       padding: var(--sp-1) var(--sp-4) var(--sp-4);
       margin-bottom: var(--sp-4);
-    }
-    .sphere-mobile-toc {
-      border-left: none;
-      border-right: none;
-      border-radius: 0;
-      background: var(--clr-surface);
-    }
-    .sphere-mobile-toc-summary {
-      min-height: 44px;
-      padding: 10px var(--sp-4);
-    }
-    .mobile-toc--sticky > .sphere-mobile-toc-summary {
-      padding-inline: var(--sp-4);
-    }
-    .sphere-mobile-toc-body {
-      padding: 8px var(--sp-4) 12px;
-      gap: 2px;
-    }
-    .mobile-toc--sticky > .sphere-mobile-toc-body {
-      left: 0;
-      right: 0;
-      border-inline: 0;
-    }
-    .sphere-mobile-toc-link {
-      min-height: 44px;
-      align-items: center;
-      padding: 6px 0;
-    }
-    .sphere-mobile-toc-sub a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 4px 2px;
     }
     .sphere-overview > .entry-description {
       padding: 0 var(--sp-4);
@@ -258,19 +70,6 @@
     .sphere-wb-row--filters {
       flex-direction: column;
       align-items: stretch;
-    }
-    .sphere-segmented {
-      width: 100%;
-    }
-    .sphere-seg-option {
-      flex: 1 1 auto;
-    }
-    .sphere-seg-option > span {
-      width: 100%;
-      min-height: 44px;
-      justify-content: center;
-      gap: 4px;
-      padding: 8px 6px;
     }
     .sphere-wb-selects {
       width: 100%;
@@ -330,51 +129,6 @@
     .sphere-overview .entry-card--collapsible {
       border-bottom: 1px solid var(--clr-border);
     }
-    .entry-card--collapsible > .entry-card-summary {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      min-height: 52px;
-      padding: var(--sp-3) var(--sp-4);
-      gap: 6px var(--sp-2);
-    }
-    .entry-card--collapsible a.talent-name {
-      display: inline-flex;
-      align-items: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 8px 6px;
-      margin: -8px -6px;
-    }
-    .entry-card--collapsible > .entry-card-summary > .entry-card-toggle {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      align-self: center;
-      min-width: 44px;
-      min-height: 44px;
-      margin: 0 -10px 0 0;
-    }
-    .entry-card--collapsible > .entry-card-body:not([hidden]) {
-      padding: var(--sp-4);
-    }
-    .entry-card--collapsible .entry-header-main {
-      grid-column: 1;
-      grid-row: 1;
-      gap: 6px 8px;
-    }
-    .entry-card-preview {
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-    }
-    .entry-card--collapsible .talent-source {
-      grid-column: 1;
-      grid-row: 2;
-      max-width: none;
-      text-align: left;
-      padding: 4px 0;
-      margin-top: 2px;
-      line-height: 1.4;
-    }
     .dual-sphere-grid {
       gap: 0;
       border-bottom: 1px solid var(--clr-border);
@@ -400,64 +154,6 @@
     }
     .sphere-right-rail {
       padding: 0 var(--sp-4);
-    }
-    /* Primary mobile nav tabs, search bars, TomSelect filters, and action buttons meet 44px touch targets (#313). */
-    .tab-nav > .tab,
-    .main > .tab-nav > .tab {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 6px 12px;
-    }
-    .browse-search-input-wrap,
-    .search-page-bar {
-      padding: 0 14px;
-    }
-    .browse-search-input,
-    .search-page-input {
-      min-height: 44px;
-      padding: 8px 0;
-    }
-    .ts-control {
-      min-height: 44px;
-      padding: 0 12px 0 8px;
-      align-items: center;
-    }
-    .ts-control > input {
-      min-height: 44px;
-      padding: 8px 0;
-    }
-    #sp-load-more,
-    .pages-other-links .btn,
-    .pref-actions .btn,
-    .pref-scale-btn {
-      min-height: 44px;
-    }
-    /* Prevent iOS Safari auto-zoom on focused form controls on mobile (Issue #313) */
-    input:not([type]),
-    input[type="text"],
-    input[type="search"],
-    input[type="email"],
-    input[type="url"],
-    input[type="number"],
-    textarea,
-    select,
-    .ts-control > input {
-      font-size: var(--fs-input-mobile);
-    }
-  }
-
-  /* The mobile search link leaves too little header room on the narrowest
-   phones, so the title gives some back. */
-  @media (max-width: 360px) {
-    .site-header {
-      gap: var(--sp-2);
-    }
-    .site-title {
-      gap: var(--sp-2);
-    }
-    .site-title .name {
-      font-size: var(--fs-input-mobile);
     }
   }
 }

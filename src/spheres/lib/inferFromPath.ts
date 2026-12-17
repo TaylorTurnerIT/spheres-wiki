@@ -1,7 +1,7 @@
 // src/lib/inferFromPath.ts
 // Thin adapter delegating path inference to the composed WikiPlugin registry.
 
-import { inferEntryFromPath } from "@/core/content/pluginRegistry";
+import { inferEntryFromPath } from "@spheres-wiki/core/content/pluginRegistry";
 import {
   inferArchetypeFeaturePath,
   inferArchetypePath,

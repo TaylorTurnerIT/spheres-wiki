@@ -1,13 +1,13 @@
 import type {
   CoreBookMeta as BookMeta,
   CoreTagEntry as TagEntry,
-} from "@/core/contracts/entryPlugin";
-import { contentEntryKey } from "@/core/lib/entryKey";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
 import {
   buildSystemIdIndex,
   getSystemPaths,
   systemIdKey,
-} from "@/core/lib/systems";
+} from "@spheres-wiki/core/lib/systems";
 import { getCanonicalFeatCategory } from "@/pf1e/lib/featCategories";
 import type {
   Pf1eClassEntry as ClassEntry,

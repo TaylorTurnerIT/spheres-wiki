@@ -1,11 +1,11 @@
-import type { CoreBookMeta as BookMeta } from "@/core/contracts/entryPlugin";
+import type { CoreBookMeta as BookMeta } from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   buildCcByAttributionGroups,
   comparePublishers,
   findMissingCcByBooks,
   isCcByBook,
   publisherAnchorSlug,
-} from "@/core/lib/license";
+} from "@spheres-wiki/core/lib/license";
 
 export { buildCcByAttributionGroups, findMissingCcByBooks, isCcByBook };
 

@@ -1,4 +1,4 @@
-import { stripBodySource } from "@/core/lib/renderBody";
+import { stripBodySource } from "@spheres-wiki/core/lib/renderBody";
 
 const PROMOTED_HEADING_RE =
   /^\*\*(Description|Construction Requirements|Construction|Destruction|Resonance)\*\*\s*:?\s*$/i;

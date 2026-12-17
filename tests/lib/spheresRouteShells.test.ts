@@ -1,16 +1,16 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
 import type {
   CoreBaseEntry,
   CoreBookMeta,
   CoreEntryStore,
   CoreTagEntry,
   RawCollectionEntry,
-} from "@/core/contracts/entryPlugin";
-import { DEFAULT_ENTRY_POLICY } from "@/core/contracts/entryPolicy";
-import { contentEntryKey } from "@/core/lib/entryKey";
-import { systemIdKey } from "@/core/lib/systemKey";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import { DEFAULT_ENTRY_POLICY } from "@spheres-wiki/core/contracts/entryPolicy";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
+import { describe, expect, it } from "vitest";
 import { exportTraditionMarkdown } from "@/spheres/castingTraditions/export";
 import type { TraditionRulesConfig } from "@/spheres/castingTraditions/rules";
 import { buildTraditionShareUrl } from "@/spheres/castingTraditions/shareLink";

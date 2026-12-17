@@ -1,5 +1,5 @@
+import { findLfsPointerAssets } from "@spheres-wiki/core/lib/assetIntegrity";
 import { describe, expect, it } from "vitest";
-import { findLfsPointerAssets } from "../../src/core/lib/assetIntegrity";
 
 describe("asset integrity", () => {
   it("detects Git LFS pointer files before Astro processes them", () => {

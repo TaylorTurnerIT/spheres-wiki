@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
+import { bindCollapseToggle } from "@spheres-wiki/core/lib/collapseClient";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { bindCollapseToggle } from "../../src/core/lib/collapseClient";
 import {
   buildDefaultPreferences,
   type ContentPreferences,

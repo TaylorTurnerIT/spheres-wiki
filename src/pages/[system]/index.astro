@@ -1,10 +1,10 @@
 ---
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
-import SystemBookCollageBanner from '@/core/components/SystemBookCollageBanner.astro';
+import SystemBookCollageBanner from '@spheres-wiki/core/components/SystemBookCollageBanner.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import SphereBadgeGrid from '@/spheres/components/SphereBadgeGrid.astro';
-import SectionHeading from '@/core/components/SectionHeading.astro';
+import SectionHeading from '@spheres-wiki/core/components/SectionHeading.astro';
 import ClassRoster from '@/pf1e/components/ClassRoster.astro';
 import { isPrestigeClass } from '@/pf1e/lib/classProgression';
 import { supersededEntryKey, supersededKeysByPolished } from '@/spheres/lib/editionCounterparts';
@@ -23,7 +23,7 @@ import {
   type SystemIndexLink,
   type SystemRulesGroup,
 } from '@/spheres/lib/systemLanding';
-import { getSystemPaths, resolveSystem } from '@/core/lib/systems';
+import { getSystemPaths, resolveSystem } from '@spheres-wiki/core/lib/systems';
 import { editionLinks } from '@/spheres/lib/systems';
 import type {
   ArchetypeEntry,

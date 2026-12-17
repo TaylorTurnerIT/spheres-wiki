@@ -30,11 +30,17 @@ const verifyWorkflowParsed = parse(verifyWorkflow) as {
   jobs: Record<string, { steps?: Array<Record<string, any>> }>;
 };
 const tabbedContent = readFileSync(
-  new URL("../../src/core/components/TabbedContent.astro", import.meta.url),
+  new URL(
+    "../../packages/core/src/components/TabbedContent.astro",
+    import.meta.url,
+  ),
   "utf8",
 );
 const tabbedContentClient = readFileSync(
-  new URL("../../src/core/lib/tabbedContentClient.ts", import.meta.url),
+  new URL(
+    "../../packages/core/src/lib/tabbedContentClient.ts",
+    import.meta.url,
+  ),
   "utf8",
 );
 const castingTraditionsPage = readFileSync(
@@ -116,7 +122,7 @@ describe("Lighthouse CI deployment-path configuration", () => {
   it("keeps large casting-tradition payloads behind base-path routes", () => {
     expect(tabbedContent).toContain("data-tab-content-src");
     expect(tabbedContent).toContain("deferredTabs");
-    expect(tabbedContent).toContain("@/core/lib/tabbedContentClient");
+    expect(tabbedContent).toContain("../lib/tabbedContentClient");
     expect(tabbedContentClient).toContain("tab-content:loaded");
     expect(tabbedContentClient).toContain("DOMContentLoaded");
     expect(tabbedContentClient).toContain("setTimeout(activateInitialTab, 0)");

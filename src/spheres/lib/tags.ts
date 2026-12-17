@@ -1,9 +1,9 @@
-import { hasEntryPrerequisites } from "@/core/lib/entrySummary";
+import { hasEntryPrerequisites } from "@spheres-wiki/core/lib/entrySummary";
 import {
   buildCoreOrderedTagIds,
   lowerEntryTags,
   sortTagsByPriority,
-} from "@/core/lib/tags";
+} from "@spheres-wiki/core/lib/tags";
 import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
 import {
   getCanonicalMagicItemCategory,

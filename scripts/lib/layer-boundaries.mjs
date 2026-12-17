@@ -25,6 +25,7 @@ const CORE_FORBIDDEN_LAYERS = new Set([
   "site-config",
   "pages",
   "data",
+  "styles",
   "legacy",
 ]);
 
@@ -37,6 +38,8 @@ const PF1E_FORBIDDEN_LAYERS = new Set([
 ]);
 
 const PREFERENCES_ONLY_MODULES = new Set([
+  "packages/core/src/theme/themeSynth.ts",
+  "packages/core/src/theme/colorPareto.ts",
   "src/core/theme/themeSynth.ts",
   "src/core/theme/colorPareto.ts",
 ]);
@@ -69,7 +72,12 @@ function isRetiredLegacyPath(relPath) {
 
 function classifyLayer(relPath) {
   const normalized = normalizePosix(relPath);
-  if (normalized.startsWith("src/core/")) return "core";
+  if (
+    normalized.startsWith("packages/core/src/") ||
+    normalized.startsWith("src/core/")
+  ) {
+    return "core";
+  }
   if (normalized.startsWith("src/pf1e/")) return "pf1e";
   if (normalized.startsWith("src/spheres/")) return "spheres";
   if (normalized.startsWith("src/config/")) return "site-config";
@@ -256,7 +264,9 @@ function extractAstroSections(source) {
 
 function resolveLocalPath(fromRelPath, specifier, knownFiles) {
   let base = null;
-  if (specifier.startsWith("@/")) {
+  if (specifier.startsWith("@spheres-wiki/core/")) {
+    base = `packages/core/src/${specifier.slice("@spheres-wiki/core/".length)}`;
+  } else if (specifier.startsWith("@/")) {
     base = `src/${specifier.slice(2)}`;
   } else if (specifier.startsWith("./") || specifier.startsWith("../")) {
     const fromDir = path.posix.dirname(normalizePosix(fromRelPath));

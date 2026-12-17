@@ -1,9 +1,9 @@
+import remarkStripBodySource from "@spheres-wiki/core/lib/remarkStripBodySource";
 import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import remarkStripBodySource from "../../src/core/lib/remarkStripBodySource";
 import {
   type FragmentHeading,
   findBaseAbilityByMarker,

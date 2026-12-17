@@ -1,5 +1,8 @@
+import {
+  BROWSE_SSR_CAP,
+  browseSearchText,
+} from "@spheres-wiki/core/lib/browseRow";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BROWSE_SSR_CAP, browseSearchText } from "../../src/core/lib/browseRow";
 import { GET } from "../../src/pages/magic-items/data.json";
 import * as entryStore from "../../src/spheres/entryStore";
 import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";

@@ -1,11 +1,11 @@
 ---
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
-import TagBadge from '@/core/components/TagBadge.astro';
-import Breadcrumb from '@/core/components/Breadcrumb.astro';
-import RecentJumpStrip from '@/core/components/RecentJumpStrip.astro';
-import { url } from '@/core/lib/url';
-import { escapeHtml } from '@/core/lib/html';
-import { mdLinksToHtml } from '@/core/lib/mdLinks';
+import TagBadge from '@spheres-wiki/core/components/TagBadge.astro';
+import Breadcrumb from '@spheres-wiki/core/components/Breadcrumb.astro';
+import RecentJumpStrip from '@spheres-wiki/core/components/RecentJumpStrip.astro';
+import { url } from '@spheres-wiki/core/lib/url';
+import { escapeHtml } from '@spheres-wiki/core/lib/html';
+import { mdLinksToHtml } from '@spheres-wiki/core/lib/mdLinks';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import type { SphereEntry } from '@/spheres/types';
 import { SYSTEMS } from '@/config/site';
@@ -396,5 +396,5 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
 </style>
 
 <script>
-  import "@/core/lib/searchClient";
+  import "@spheres-wiki/core/lib/searchClient";
 </script>

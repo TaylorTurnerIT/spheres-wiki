@@ -1,4 +1,4 @@
-import { themeSwatchHtml } from "@/core/theme/themeSwatch";
+import { themeSwatchHtml } from "@spheres-wiki/core/theme/themeSwatch";
 import {
   CUSTOM_THEME_EVENT,
   isThemeChoice,
@@ -7,7 +7,7 @@ import {
   systemThemeLabel,
   themeChoice,
   themeLabel,
-} from "@/core/theme/themeSwitch";
+} from "@spheres-wiki/core/theme/themeSwitch";
 import {
   CONTENT_SCALE_STEPS,
   type ContentPreferences,

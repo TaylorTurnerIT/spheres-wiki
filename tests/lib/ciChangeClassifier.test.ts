@@ -46,14 +46,14 @@ describe("classifyChangedFiles", () => {
       "src/spheres/lib/inferFromPath.ts",
       "src/spheres/lib/entryIdentity.ts",
       "src/spheres/lib/entryNormalization.ts",
-      "src/core/content/entryStore.ts",
-      "src/core/content/identity.ts",
+      "packages/core/src/content/entryStore.ts",
+      "packages/core/src/content/identity.ts",
       "src/spheres/entryStore.ts",
       "src/spheres/wikiPlugins.ts",
       "src/pf1e/lib/featCategories.ts",
       "src/spheres/lib/pagesIndex.ts",
       "src/config/expected-dual-spheres.json",
-      "src/core/components/CoreSvgSprite.astro",
+      "packages/core/src/components/CoreSvgSprite.astro",
       "src/spheres/components/SpheresSvgSprite.astro",
       "src/assets/spheres-icons/warp.webp",
       "src/assets/covers/sop.webp",
@@ -249,7 +249,7 @@ describe("computeAstroCacheKey", () => {
     const key3 = computeAstroCacheKey(revParse);
     expect(key3).not.toBe(key1);
 
-    shas.set("HEAD:src/core/lib/articleToc.ts", "updated-article-toc");
+    shas.set("HEAD:packages/core/src/lib/articleToc.ts", "updated-article-toc");
     const key4 = computeAstroCacheKey(revParse);
     expect(key4).not.toBe(key3);
   });

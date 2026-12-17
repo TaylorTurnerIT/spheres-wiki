@@ -1,4 +1,4 @@
-import { mergeNormalizedEntry } from "@/core/contracts/entryPlugin";
+import { mergeNormalizedEntry } from "@spheres-wiki/core/contracts/entryPlugin";
 import { inferFromPath } from "@/spheres/lib/inferFromPath";
 
 /**

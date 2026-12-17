@@ -1,8 +1,8 @@
-import { describe, expect, it } from "vitest";
 import {
   BROWSE_SSR_CAP,
   browseTailResponse,
-} from "../../src/core/lib/browseRow";
+} from "@spheres-wiki/core/lib/browseRow";
+import { describe, expect, it } from "vitest";
 import {
   buildTagDetailsFromMaps,
   tagDetailColumns,

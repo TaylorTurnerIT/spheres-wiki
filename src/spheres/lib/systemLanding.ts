@@ -1,5 +1,5 @@
+import { systemIdKey } from "@spheres-wiki/core/lib/systems";
 import { SYSTEMS, type SystemConfig } from "@/config/site";
-import { systemIdKey } from "@/core/lib/systems";
 import { getCanonicalFeatCategory } from "@/pf1e/lib/featCategories";
 import { getArticleHref } from "@/spheres/lib/articleRoutes";
 import {

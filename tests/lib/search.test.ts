@@ -5,12 +5,15 @@ import { describe, expect, it } from "vitest";
 describe("Search Weight Verification", () => {
   const pagesDir = path.resolve(__dirname, "../../src/pages");
   const pageHeadingPath = () =>
-    path.resolve(__dirname, "../../src/core/components/PageHeading.astro");
+    path.resolve(
+      __dirname,
+      "../../packages/core/src/components/PageHeading.astro",
+    );
 
   it('verifies that the entry detail shell has data-pagefind-weight="2.0"', () => {
     const shellPath = path.resolve(
       __dirname,
-      "../../src/core/components/EntryDetailPage.astro",
+      "../../packages/core/src/components/EntryDetailPage.astro",
     );
     const content = fs.readFileSync(shellPath, "utf8");
     expect(content).toContain('data-pagefind-weight="2.0"');

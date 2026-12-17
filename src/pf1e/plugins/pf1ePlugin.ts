@@ -1,12 +1,12 @@
-import { z } from "zod";
 import {
   createCoreBaseFields,
   type EntryResolveContext,
   type PathInferenceResult,
   type RelatedIdRewriteCallback,
   type WikiPlugin,
-} from "@/core/contracts/entryPlugin";
-import { hasEntryPrerequisites } from "@/core/lib/entrySummary";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import { hasEntryPrerequisites } from "@spheres-wiki/core/lib/entrySummary";
+import { z } from "zod";
 
 const ACF_ARCHETYPE_SUFFIX = "-alternate-class-features";
 const ACF_ROUTE_SEGMENT = "alternate-class-features";

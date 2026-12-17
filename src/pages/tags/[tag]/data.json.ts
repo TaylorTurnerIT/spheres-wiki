@@ -1,4 +1,7 @@
-import { BROWSE_SSR_CAP, browseTailResponse } from "@/core/lib/browseRow";
+import {
+  BROWSE_SSR_CAP,
+  browseTailResponse,
+} from "@spheres-wiki/core/lib/browseRow";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { buildTagDetails, type TagDetail } from "@/spheres/lib/tagDetail";
 import type { TagEntry } from "@/spheres/types";

@@ -1,4 +1,4 @@
-import type { CoreTagEntry as TagEntry } from "@/core/contracts/entryPlugin";
+import type { CoreTagEntry as TagEntry } from "@spheres-wiki/core/contracts/entryPlugin";
 import type { Pf1eFeatEntry as FeatEntry } from "@/pf1e/types";
 
 type FeatCategoryInput = Pick<FeatEntry, "category" | "id" | "sphere" | "tags">;

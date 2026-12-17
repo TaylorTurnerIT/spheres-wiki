@@ -1,7 +1,7 @@
 ---
-import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import BrowseControls from "@/core/components/BrowseControls.astro";
-import BrowseTable from "@/core/components/BrowseTable.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import BrowseControls from "@spheres-wiki/core/components/BrowseControls.astro";
+import BrowseTable from "@spheres-wiki/core/components/BrowseTable.astro";
 import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import {
   buildPagesBrowseRows,
@@ -11,7 +11,7 @@ import {
 } from "@/spheres/lib/pagesBrowse";
 import type { ArticleEntry, ClassEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 
 const store = await resolveEntryStore();
 
@@ -76,7 +76,7 @@ const description =
 </WikiPage>
 
 <script>
-  import "@/core/lib/browseFilterClient";
+  import "@spheres-wiki/core/lib/browseFilterClient";
 </script>
 
 <style>

@@ -1,0 +1,30 @@
+---
+import ArticleTocNode from './ArticleTocNode.astro';
+import type { TocNode } from '../lib/articleToc';
+
+interface Props {
+  items: TocNode[];
+  /** Scopes --clr-active when a tab belongs to a different system than the page. */
+  system?: string;
+}
+
+const { items, system } = Astro.props;
+---
+<nav class="toc article-toc" aria-label="On this page" data-system={system}>
+  <p class="toc-title">On This Page</p>
+  <ul class="toc-list">
+    {items.map(item => (
+      <ArticleTocNode node={item} isTop rootDepth={item.depth} />
+    ))}
+  </ul>
+</nav>
+
+
+
+<style>
+  .article-toc {
+    margin-bottom: 1.5rem;
+    position: static;
+    width: 100%;
+  }
+</style>

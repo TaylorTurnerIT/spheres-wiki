@@ -1,10 +1,10 @@
 // Ruleset-agnostic Sphere/Talent/Feat domain interfaces for portable sphere packages.
-// Depends solely on `@/core/contracts/entryPlugin` (zero `@/pf1e/` or `PowerEdition`).
+// Depends solely on `@spheres-wiki/core/contracts/entryPlugin` (zero `@/pf1e/` or `PowerEdition`).
 import type {
   CoreBaseEntry,
   CoreBookMeta,
   CoreTagEntry,
-} from "@/core/contracts/entryPlugin";
+} from "@spheres-wiki/core/contracts/entryPlugin";
 
 export type { CoreBookMeta, CoreTagEntry };
 

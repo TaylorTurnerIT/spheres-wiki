@@ -3,7 +3,7 @@ import {
   createMarkdownRenderer,
   type FragmentHeading,
   stripBodySource,
-} from "@/core/lib/renderBody";
+} from "@spheres-wiki/core/lib/renderBody";
 import remarkEntryLinks from "@/spheres/lib/remarkEntryLinks";
 import {
   findBaseAbilityByMarker,

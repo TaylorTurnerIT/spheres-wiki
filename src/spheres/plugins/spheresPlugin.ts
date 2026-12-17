@@ -1,5 +1,4 @@
-import { z } from "zod";
-import { compareRecordsByPublishedDate } from "@/core/content/identity";
+import { compareRecordsByPublishedDate } from "@spheres-wiki/core/content/identity";
 import {
   type CoreAssignedRecord,
   type CoreBaseEntry,
@@ -10,8 +9,9 @@ import {
   type PathInferenceResult,
   type RelatedIdRewriteCallback,
   type WikiPlugin,
-} from "@/core/contracts/entryPlugin";
-import { hasEntryPrerequisites } from "@/core/lib/entrySummary";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import { hasEntryPrerequisites } from "@spheres-wiki/core/lib/entrySummary";
+import { z } from "zod";
 
 const abilityScoreSchema = z.enum(["str", "dex", "con", "int", "wis", "cha"]);
 

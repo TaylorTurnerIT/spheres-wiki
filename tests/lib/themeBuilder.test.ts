@@ -1,10 +1,8 @@
 // @vitest-environment happy-dom
 
 import { readFileSync } from "node:fs";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "../../src/config/themes";
-import { initThemeBuilder } from "../../src/core/theme/themeBuilderClient";
-import * as themeBuilderModel from "../../src/core/theme/themeBuilderModel";
+import { initThemeBuilder } from "@spheres-wiki/core/theme/themeBuilderClient";
+import * as themeBuilderModel from "@spheres-wiki/core/theme/themeBuilderModel";
 import {
   auditDraft,
   CANVAS_DEPTH,
@@ -19,13 +17,15 @@ import {
   setDraftToken,
   synthesizeDraft,
   themeSlug,
-} from "../../src/core/theme/themeBuilderModel";
+} from "@spheres-wiki/core/theme/themeBuilderModel";
 import {
   parseCustomTheme,
   readSavedCustomTheme,
   saveCustomTheme,
-} from "../../src/core/theme/themeRuntime";
-import { CUSTOM_THEME_EVENT } from "../../src/core/theme/themeSwitch";
+} from "@spheres-wiki/core/theme/themeRuntime";
+import { CUSTOM_THEME_EVENT } from "@spheres-wiki/core/theme/themeSwitch";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "../../src/config/themes";
 
 const NEUTRALS = [
   "--clr-bg",
@@ -624,7 +624,7 @@ describe("theme builder page client", () => {
 
   it("matches the data hooks rendered by ThemeBuilder.astro", () => {
     const component = readFileSync(
-      "src/core/components/ThemeBuilder.astro",
+      "packages/core/src/components/ThemeBuilder.astro",
       "utf8",
     );
     for (const hook of [

@@ -2,8 +2,8 @@
 // Every token record here matches its corresponding block in src/styles/global.css
 // (enforced by tests/lib/designTokens.test.ts).
 
-import type { WikiThemeRecipe } from "@/core/contracts/wikiConfig";
-import type { ThemePolarity } from "@/core/theme/themeSynth";
+import type { WikiThemeRecipe } from "@spheres-wiki/core/contracts/wikiConfig";
+import type { ThemePolarity } from "@spheres-wiki/core/theme/themeSynth";
 
 export const THEME_STORAGE_KEY = "spheres-wiki-theme";
 export const CUSTOM_THEME_STORAGE_KEY = "spheres-wiki-custom-theme";

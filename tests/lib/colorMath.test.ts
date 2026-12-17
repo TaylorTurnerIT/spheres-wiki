@@ -1,11 +1,3 @@
-import { describe, expect, it } from "vitest";
-import {
-  THEME_BY_ID,
-  THEME_RECIPES,
-  THEME_TOKEN_KEYS,
-  THEMES,
-} from "@/config/themes";
-import { wikiThemeConfig } from "@/config/wiki.theme.config";
 import {
   apcaContrast,
   apcaLuminance,
@@ -25,7 +17,7 @@ import {
   simulateCvd,
   srgbToLinear,
   wcagContrast,
-} from "@/core/lib/colorMath";
+} from "@spheres-wiki/core/lib/colorMath";
 import {
   buildEvaluationContext,
   computeParetoFrontier,
@@ -38,14 +30,22 @@ import {
   rankFrontierKnees,
   sweepAccentPareto,
   worstPillContrast,
-} from "@/core/theme/colorPareto";
+} from "@spheres-wiki/core/theme/colorPareto";
 import {
   auditThemePalette,
   formatThemeCss,
   renderThemePreviewHtml,
   synthesizeNeutrals,
   synthesizeTheme,
-} from "@/core/theme/themeSynth";
+} from "@spheres-wiki/core/theme/themeSynth";
+import { describe, expect, it } from "vitest";
+import {
+  THEME_BY_ID,
+  THEME_RECIPES,
+  THEME_TOKEN_KEYS,
+  THEMES,
+} from "@/config/themes";
+import { wikiThemeConfig } from "@/config/wiki.theme.config";
 import { readLayeredCss } from "./readLayeredCss";
 
 const GENERATED_THEME_CSS = [

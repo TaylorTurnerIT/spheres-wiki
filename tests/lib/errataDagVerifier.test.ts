@@ -1,8 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { parse as parseYaml } from "yaml";
-import { contentEntryKey } from "@/core/lib/entryKey";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
 import {
   applySinglePatch,
   type PatchApplyResult,
@@ -10,7 +8,9 @@ import {
   type PatchRecord,
   patchModifiedFields,
   verifyErrataDag,
-} from "@/core/lib/errataDagVerifier";
+} from "@spheres-wiki/core/lib/errataDagVerifier";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import {
   buildSpheresEntryStore,
   type SpheresEntryStore,

@@ -26,7 +26,7 @@ describe("layer-boundaries state machine (Gate 4)", () => {
       import { z } from "zod";
       import { wikiSiteConfig } from "virtual:wiki-config/site";
       import { defineWikiSiteConfig } from "./wikiConfig";
-      import type { EntryPolicy } from "@/core/contracts/entryPolicy";
+      import type { EntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
     `;
     expect(
       findLayerBoundaryViolations("src/core/contracts/example.ts", source),
@@ -128,9 +128,9 @@ import { wikiSiteConfig } from "virtual:wiki-config/site";
   import { initHeader } from "@/spheres/lib/headerClient";
   initHeader(wikiThemeConfig.defaultLightTheme);
 </script>`,
-      "src/spheres/lib/headerClient.ts": `import type { ThemePolarity } from "@/core/theme/themeSynth";
+      "src/spheres/lib/headerClient.ts": `import type { ThemePolarity } from "@spheres-wiki/core/theme/themeSynth";
 export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
-      "src/core/theme/themeSynth.ts": `export type ThemePolarity = "light" | "dark"; export const synth = () => {};`,
+      "packages/core/src/theme/themeSynth.ts": `export type ThemePolarity = "light" | "dark"; export const synth = () => {};`,
     });
     expect(safeGraph).toEqual([]);
 
@@ -141,8 +141,8 @@ export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
   import { initHeader } from "@/spheres/lib/headerClient";
   initHeader();
 </script>`,
-      "src/spheres/lib/headerClient.ts": `import { synth } from "@/core/theme/themeSynth"; export const initHeader = synth;`,
-      "src/core/theme/themeSynth.ts": `export const synth = () => {};`,
+      "src/spheres/lib/headerClient.ts": `import { synth } from "@spheres-wiki/core/theme/themeSynth"; export const initHeader = synth;`,
+      "packages/core/src/theme/themeSynth.ts": `export const synth = () => {};`,
     });
     expect(leakyGraph).toHaveLength(1);
     expect(leakyGraph[0]).toContain("client-chunk-budget");
@@ -150,7 +150,7 @@ export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
       "src/spheres/components/SiteHeader.astro [client]",
     );
     expect(leakyGraph[0]).toContain("src/spheres/lib/headerClient.ts");
-    expect(leakyGraph[0]).toContain("src/core/theme/themeSynth.ts");
+    expect(leakyGraph[0]).toContain("packages/core/src/theme/themeSynth.ts");
   });
 
   it("allows preferences client scripts to import themeSynth while blocking server-only imports", () => {
@@ -158,10 +158,10 @@ export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
       "src/pages/preferences/index.astro": `---
 ---
 <script>
-  import { synth } from "@/core/theme/themeSynth";
+  import { synth } from "@spheres-wiki/core/theme/themeSynth";
   synth();
 </script>`,
-      "src/core/theme/themeSynth.ts": `export const synth = () => {};`,
+      "packages/core/src/theme/themeSynth.ts": `export const synth = () => {};`,
     });
     expect(prefsOk).toEqual([]);
 
@@ -179,15 +179,15 @@ export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
 
   it("blocks client reachability to *.recipes.css.ts and detects .css shadowing .css.ts stems", () => {
     const recipeLeak = verifyBoundaryStateMachine({
-      "src/core/components/EntryCard.astro": `---
-import { entryCardRecipe } from "@/core/styles/entryCard.recipes.css";
+      "packages/core/src/components/EntryCard.astro": `---
+import { entryCardRecipe } from "../styles/entryCard.recipes.css";
 ---
 <div class={entryCardRecipe()}></div>
 <script>
-  import { entryCardRecipe } from "@/core/styles/entryCard.recipes.css";
+  import { entryCardRecipe } from "../styles/entryCard.recipes.css";
   console.log(entryCardRecipe);
 </script>`,
-      "src/core/styles/entryCard.recipes.css.ts": `import { recipe } from "@vanilla-extract/recipes"; export const entryCardRecipe = recipe({ base: {} });`,
+      "packages/core/src/styles/entryCard.recipes.css.ts": `import { recipe } from "@vanilla-extract/recipes"; export const entryCardRecipe = recipe({ base: {} });`,
     });
     expect(recipeLeak.some((v) => v.includes("client-no-ve-recipes"))).toBe(
       true,
@@ -202,9 +202,12 @@ import { entryCardRecipe } from "@/core/styles/entryCard.recipes.css";
     );
   });
 
-  it("passes with zero transitive or client-env violations across the entire live src/ tree", () => {
+  it("passes with zero transitive or client-env violations across the entire live src/ and packages/core/ trees", () => {
     const rootDir = path.resolve(process.cwd());
-    const srcFiles = collectSrcFiles(path.join(rootDir, "src"));
+    const srcFiles = [
+      ...collectSrcFiles(path.join(rootDir, "packages/core/src")),
+      ...collectSrcFiles(path.join(rootDir, "src")),
+    ];
     expect(checkLayerBoundaries(srcFiles, rootDir)).toEqual([]);
   });
 });

@@ -19,11 +19,11 @@ import {
 } from "@/spheres/lib/editionCounterparts";
 import { canonicalSphereId } from "@/spheres/lib/entryIdentity";
 import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
-import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
+import { getSystemSearchFilter, resolveSystem } from "@spheres-wiki/core/lib/systems";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type { BookMeta, BoonEntry, DrawbackEntry, SphereEntry, TagEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 
 interface Props {
   drawback: DrawbackEntry;

@@ -1,4 +1,3 @@
-import { describe, expect, it } from "vitest";
 import {
   CONTENT_SCALE_STEPS,
   DEFAULT_CARD_VIEW,
@@ -12,7 +11,8 @@ import {
   resolveSharedCookieDomain,
   SHARED_UI_COOKIE_NAME,
   UI_PREF_KEYS,
-} from "../../src/core/lib/preferencesUi";
+} from "@spheres-wiki/core/lib/preferencesUi";
+import { describe, expect, it } from "vitest";
 
 describe("core preferencesUi", () => {
   it("normalizes content scale values to allowed steps", () => {

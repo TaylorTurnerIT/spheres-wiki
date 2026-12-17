@@ -1,5 +1,5 @@
 import { render } from "astro:content";
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 import {
   type BuilderStore,
   serializeBoon,

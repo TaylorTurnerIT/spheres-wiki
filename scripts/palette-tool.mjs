@@ -6,21 +6,21 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { THEMES } from "../src/config/themes.ts";
-import { wikiThemeConfig } from "../src/config/wiki.theme.config.ts";
 import {
   buildAuditAccents,
   buildEvaluationContext,
   evaluateCandidate,
   parseThemePalettes,
   sweepAccentPareto,
-} from "../src/core/theme/colorPareto.ts";
+} from "@spheres-wiki/core/theme/colorPareto.ts";
 import {
   auditThemePalette,
   formatThemeCss,
   renderThemePreviewHtml,
   synthesizeTheme,
-} from "../src/core/theme/themeSynth.ts";
+} from "@spheres-wiki/core/theme/themeSynth.ts";
+import { THEMES } from "../src/config/themes.ts";
+import { wikiThemeConfig } from "../src/config/wiki.theme.config.ts";
 
 const SYSTEM_ACCENT_KEYS = wikiThemeConfig.systemAccents.map((a) => a.cssKey);
 const AUDIT_ACCENTS = buildAuditAccents(SYSTEM_ACCENT_KEYS);
@@ -31,7 +31,8 @@ const SITE_ACCENT_CONFIG = {
 const BUILT_IN_THEME_RECIPES = wikiThemeConfig.themeRecipes ?? [];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const STYLES_INDEX_PATH = path.resolve(__dirname, "../src/styles/index.css");
+const REPO_ROOT = path.resolve(__dirname, "..");
+const STYLES_INDEX_PATH = path.resolve(REPO_ROOT, "src/styles/index.css");
 
 const HELP_TEXT = `Spheres Wiki Palette Tool
 
@@ -39,7 +40,7 @@ Usage:
   bun scripts/palette-tool.mjs <command> [options]
 
 Commands:
-  audit       Audit live accent tokens in src/styles/tokens.css
+  audit       Audit live accent tokens in packages/core/src/styles/tokens.css
               [--theme <theme-id|all>] [--json]
 
   eval        Evaluate one or more candidate hexes against live theme tokens
@@ -78,7 +79,15 @@ function loadGlobalCss() {
   const indexSrc = readFileSync(STYLES_INDEX_PATH, "utf8");
   const chunks = [...themeBlocks];
   for (const match of indexSrc.matchAll(/@import\s+["']([^"']+)["']\s*;/g)) {
-    chunks.push(readFileSync(path.resolve(indexDir, match[1]), "utf8"));
+    const spec = match[1];
+    const target = spec.startsWith("@spheres-wiki/core/")
+      ? path.resolve(
+          REPO_ROOT,
+          "packages/core/src",
+          spec.slice("@spheres-wiki/core/".length),
+        )
+      : path.resolve(indexDir, spec);
+    chunks.push(readFileSync(target, "utf8"));
   }
   return chunks.join("\n");
 }

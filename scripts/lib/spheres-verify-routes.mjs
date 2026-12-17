@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { buildCoreTagMap } from "@spheres-wiki/core/content/entryStore.ts";
 import { parse as parseYaml } from "yaml";
 import { SITE_ORIGIN, SYSTEMS } from "../../src/config/site.ts";
-import { buildCoreTagMap } from "../../src/core/content/entryStore.ts";
 import {
   acfClassName,
   archetypeFeatureDetailPath,

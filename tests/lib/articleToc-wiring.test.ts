@@ -14,19 +14,19 @@ describe("ArticleTOC rename", () => {
   });
 
   it("ArticleTOC.astro exists and uses the .article-toc class", () => {
-    const content = read("src/core/components/ArticleTOC.astro");
+    const content = read("packages/core/src/components/ArticleTOC.astro");
     expect(content).toContain("article-toc");
     expect(content).not.toContain("local-toc");
   });
 
   it("articleTocClient.ts exposes reinitArticleToc", () => {
-    const content = read("src/core/lib/articleTocClient.ts");
+    const content = read("packages/core/src/lib/articleTocClient.ts");
     expect(content).toContain("reinitArticleToc");
     expect(content).not.toContain("reinitLocalToc");
   });
 
   it("ArticleTocNode.astro recursively imports itself to render nested children", () => {
-    const content = read("src/core/components/ArticleTocNode.astro");
+    const content = read("packages/core/src/components/ArticleTocNode.astro");
     expect(content).toContain(
       "import ArticleTocNode from './ArticleTocNode.astro'",
     );
@@ -38,7 +38,7 @@ describe("ArticleTOC rename", () => {
   });
 
   it("TabbedContent.astro uses the shared buildTocTree and ArticleTOC, not the old per-tab depth-2/3 loop", () => {
-    const content = read("src/core/components/TabbedContent.astro");
+    const content = read("packages/core/src/components/TabbedContent.astro");
     expect(content).toContain("import { buildTocTree");
     expect(content).toContain("<ArticleTOC");
     expect(content).not.toContain("LocalToc");
@@ -47,7 +47,7 @@ describe("ArticleTOC rename", () => {
   });
 
   it("ArticlePage.astro accepts headings/showToc props and auto-renders ArticleTOC into the sidebar", () => {
-    const content = read("src/core/layouts/ArticlePage.astro");
+    const content = read("packages/core/src/layouts/ArticlePage.astro");
     expect(content).toContain("headings?: RenderedHeading[]");
     expect(content).toContain("showToc?: boolean");
     expect(content).toContain("buildTocTree");
@@ -88,7 +88,7 @@ describe("ArticleTOC rename", () => {
   });
 
   it("TableOfContents.astro ignores .article-toc so View Transitions never collapse article TOC sub-lists", () => {
-    const content = read("src/core/components/TableOfContents.astro");
+    const content = read("packages/core/src/components/TableOfContents.astro");
     expect(content).toContain(".toc:not(.article-toc)");
     expect(content).not.toContain("querySelector<HTMLElement>('.toc')");
   });

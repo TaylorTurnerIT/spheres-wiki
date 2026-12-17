@@ -1,4 +1,4 @@
-import type { BrowseDetailTooltip } from "@/core/lib/browseColumns";
+import type { BrowseDetailTooltip } from "@spheres-wiki/core/lib/browseColumns";
 import type { Pf1eMagicItemEntry as MagicItemEntry } from "@/pf1e/types";
 
 type BonusPricingTrackKey = "weapon" | "implement" | "armor" | "card-sleeve";

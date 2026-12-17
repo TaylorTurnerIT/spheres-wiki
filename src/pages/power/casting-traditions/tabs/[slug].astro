@@ -2,12 +2,12 @@
 import { getEntry, render } from "astro:content";
 import CastingTraditionTab from "@/spheres/components/CastingTraditionTab.astro";
 import { SITE_ORIGIN } from "@/config/site";
-import { buildContentSecurityPolicy } from "@/core/lib/csp";
+import { buildContentSecurityPolicy } from "@spheres-wiki/core/lib/csp";
 import {
   getCastingTraditionPageData,
   type CastingTraditionPageData,
 } from "@/spheres/castingTraditions/pageData";
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 
 type TabSlug =
   | "standard"

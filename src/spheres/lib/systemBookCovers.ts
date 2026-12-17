@@ -1,4 +1,4 @@
-import { fillAntiAdjacentGrid } from "@/core/lib/collageGrid";
+import { fillAntiAdjacentGrid } from "@spheres-wiki/core/lib/collageGrid";
 import {
   bookPublisher,
   isVisiblePublisherBook,

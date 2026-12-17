@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { buildPagefindFilters } from "@spheres-wiki/core/lib/pagefindMetadata";
 import { beforeEach, describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { SYSTEMS } from "@/config/site";
-import { buildPagefindFilters } from "@/core/lib/pagefindMetadata";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import {
   buildDefaultPreferences,

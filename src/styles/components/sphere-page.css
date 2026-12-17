@@ -1,4 +1,12 @@
 @layer components {
+  #sphere-catalog,
+  #sphere-filter-search {
+    scroll-margin-top: calc(
+      var(--header-h) +
+      20px +
+      var(--sticky-outline-h, 0px)
+    );
+  }
   /* ── Sphere detail page folio & reference workbench ─────── */
   .sphere-topbar {
     display: flex;

@@ -2,9 +2,9 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { buildPagefindFilters } from "@spheres-wiki/core/lib/pagefindMetadata";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { buildPagefindFilters } from "../../src/core/lib/pagefindMetadata";
 import {
   buildDefaultPreferences,
   buildPagefindPreferenceFilters,
@@ -935,7 +935,10 @@ describe("Polished default Power edition", () => {
   it('ensures layered styles hide [data-pref-hidden="true"] and .sphere-badge[hidden] cards', () => {
     const globalCss = readLayeredCss();
     expect(globalCss).toMatch(
-      /\[data-pref-hidden="true"\][^{]*\.sphere-badge\[hidden\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
+      /\[data-pref-hidden="true"\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
+    );
+    expect(globalCss).toMatch(
+      /\.sphere-badge\[hidden\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
     );
   });
 

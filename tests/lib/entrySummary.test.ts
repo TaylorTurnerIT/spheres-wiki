@@ -1,8 +1,8 @@
-import { describe, expect, it } from "vitest";
 import {
   extractEntrySummary,
   resolveEntrySummary,
-} from "../../src/core/lib/entrySummary";
+} from "@spheres-wiki/core/lib/entrySummary";
+import { describe, expect, it } from "vitest";
 
 describe("extractEntrySummary", () => {
   it("returns null for empty, undefined, or non-prose bodies", () => {

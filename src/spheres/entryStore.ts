@@ -2,9 +2,8 @@ import {
   buildCoreEntryStore,
   type CoreStoreBookInput,
   resolveCoreEntryStore,
-} from "@/core/content/entryStore";
-import type { CoreEntryStore } from "@/core/contracts/entryPlugin";
-import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
+} from "@spheres-wiki/core/content/entryStore";
+import type { CoreEntryStore } from "@spheres-wiki/core/contracts/entryPlugin";
 import type { AnyEntry, BookMeta, TagEntry } from "@/spheres/types";
 import {
   SPHERES_KNOWN_SYSTEMS,
@@ -14,16 +13,6 @@ import {
 } from "@/spheres/wikiPlugins";
 
 export type SpheresEntryStore = CoreEntryStore<BookMeta, TagEntry, any>;
-
-export interface EntryDetailRouteProps {
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  edition?: EditionInfo;
-  supersededByPolished: boolean;
-  patchBooks: readonly string[];
-}
 
 let cachedStore: SpheresEntryStore | null = null;
 

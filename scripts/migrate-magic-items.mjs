@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { extractEntrySummary } from "../src/core/lib/entrySummary.ts";
+import { extractEntrySummary } from "@spheres-wiki/core/lib/entrySummary.ts";
 import { loadBookMeta } from "./lib/book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 import { fmArray } from "./lib/render.mjs";

@@ -1,7 +1,7 @@
 import type {
   EntryPolicy,
   EntryProvenanceInput,
-} from "@/core/contracts/entryPolicy";
+} from "@spheres-wiki/core/contracts/entryPolicy";
 import {
   classifyChildCardProvenance,
   classifyEntryProvenance,

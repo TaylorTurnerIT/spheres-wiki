@@ -4,11 +4,14 @@
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
-import { resolveEntrySummary } from "@/core/lib/entrySummary";
-import { compactProvenance } from "@/core/lib/preferencesUi";
-import { buildCoreOrderedTagIds, lowerEntryTags } from "@/core/lib/tags";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/contracts/entryPolicy";
+import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
+import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
+import {
+  buildCoreOrderedTagIds,
+  lowerEntryTags,
+} from "@spheres-wiki/core/lib/tags";
+import { url } from "@spheres-wiki/core/lib/url";
 import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
 import type { SectionResult } from "@/spheres/lib/categorize";
 import type {

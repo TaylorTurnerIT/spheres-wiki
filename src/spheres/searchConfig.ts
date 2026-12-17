@@ -1,10 +1,10 @@
-import { wikiSiteConfig } from "@/config/wiki.site.config";
 import {
   buildSearchClientConfig,
   resolveSystemGroupLabel,
   type SearchClientFacetMeta,
   type SearchClientKindMeta,
-} from "@/core/contracts/searchRegistry";
+} from "@spheres-wiki/core/contracts/searchRegistry";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
 
 export const SPHERES_SEARCH_KINDS: readonly SearchClientKindMeta[] = [
   {

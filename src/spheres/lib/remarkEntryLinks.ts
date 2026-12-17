@@ -1,13 +1,13 @@
 // Spheres Wiki instantiation of `createRemarkEntryLinks`.
-// Notice relative imports (`./entryDatabase.js`, `../../core/lib/remarkEntryLinks.js`)
-// so `astro.config.mjs` can import this file directly in Node ESM before Vite aliases load.
+// Notice explicit extension / package subpath imports so `astro.config.mjs`
+// can import this file directly in Node ESM before Vite aliases load.
 import {
   autoLinkCorePrerequisites,
   createEntryResolvers,
   createRemarkEntryLinks,
   type EntryResolvers,
   parseCorePrerequisiteText,
-} from "../../core/lib/remarkEntryLinks.js";
+} from "@spheres-wiki/core/lib/remarkEntryLinks.ts";
 import {
   getEntryUrl,
   getEntryUrlByName,

@@ -6,7 +6,7 @@
  */
 
 import fs from "node:fs";
-import { parseHex, wcagContrast } from "../../src/core/lib/colorMath.ts";
+import { parseHex, wcagContrast } from "@spheres-wiki/core/lib/colorMath.ts";
 
 const HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const CORE_REQUIRED_TOKENS = [

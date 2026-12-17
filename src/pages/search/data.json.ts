@@ -1,4 +1,4 @@
-import { encodeCompactSearchManifest } from "@/core/lib/searchManifest";
+import { encodeCompactSearchManifest } from "@spheres-wiki/core/lib/searchManifest";
 import { buildSearchManifest } from "@/spheres/lib/searchManifest";
 
 export const GET = async () => {

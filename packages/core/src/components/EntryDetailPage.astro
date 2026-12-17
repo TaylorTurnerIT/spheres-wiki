@@ -1,0 +1,260 @@
+---
+/**
+ * Core canonical entry detail page shell — breadcrumb, Pagefind meta/filter
+ * spans, system-colored page title, tag row, optional `header-extra` slot,
+ * unified metadata summary card, rendered body, and right rail (TOC, errata,
+ * source book). Site layers wrap this to inject shell chrome, prerequisites
+ * rendering, and edition switchers.
+ */
+import Breadcrumb from "./Breadcrumb.astro";
+import DetailSummaryCard, {
+  type DetailMetaValue,
+} from "./DetailSummaryCard.astro";
+import ErrataNotice from "./ErrataNotice.astro";
+import PagefindMetadata from "./PagefindMetadata.astro";
+import SourceBookCallout from "./SourceBookCallout.astro";
+import TagBadge from "./TagBadge.astro";
+import type { CoreBookMeta, CoreTagEntry } from "../contracts/entryPlugin";
+import {
+  DEFAULT_ENTRY_POLICY,
+  type EntryPolicy,
+} from "../contracts/entryPolicy";
+import WikiPage from "../layouts/WikiPage.astro";
+import { EXCLUDE_SENTINEL, type RenderedHeading } from "../lib/articleToc";
+import {
+  isDisplayableSourceBook,
+  resolvePatchBookTitles,
+} from "../lib/bookCuration";
+import { extractEntrySummary } from "../lib/entrySummary";
+import { resolveSystem } from "../lib/systems";
+
+interface Props {
+  system: string;
+  /** Full document title passed to WikiPage */
+  title: string;
+  crumbs: { label: string; href?: string }[];
+  /** Entry display name (page h1) */
+  name: string;
+  /** View-transition name for the title (pairs with EntryCard transitionName) */
+  transitionName?: string;
+  tagIds: string[];
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  sourceBook?: CoreBookMeta;
+  entryEdition?: string;
+  superseded?: boolean;
+  Content?: any;
+  /** Pre-rendered body HTML when a route formats/renders Markdown directly */
+  bodyHtml?: string;
+  /** Pre-rendered prerequisites HTML (site layer renders via its markdown pipeline) */
+  prerequisitesHtml?: string;
+  /** Rendered headings for the right-rail "On This Page" TOC */
+  headings?: RenderedHeading[];
+  /** Explicit 1-line summary for SEO meta description */
+  summary?: string;
+  /** Raw Markdown body fallback for SEO meta description extraction */
+  body?: string;
+  /** Book slugs that patched this entry via `modifies` (SPEC V21–V23) */
+  patchBooks?: readonly string[];
+  /** data-pagefind-filter values */
+  pagefindFilters?: string[];
+  /** data-pagefind-meta pairs */
+  pagefindMeta?: Record<string, string>;
+  /** Structured key/value metadata rows rendered inside the unified top summary card */
+  metadata?: Record<string, DetailMetaValue>;
+  /** Linked entry lists inside the unified top summary card */
+  entryLists?: { label: string; items: { name: string; href?: string }[] }[];
+  /** Exclude this detail page from Pagefind search indexing */
+  pagefindIgnore?: boolean;
+  /** Optional site provenance/edition policy; defaults to DEFAULT_ENTRY_POLICY */
+  entryPolicy?: EntryPolicy;
+  extraEarlyBootScripts?: readonly string[];
+}
+
+const {
+  system,
+  title,
+  crumbs,
+  name,
+  transitionName,
+  tagIds,
+  tagMap,
+  bookMetaMap,
+  sourceBook,
+  entryEdition,
+  superseded = false,
+  Content,
+  bodyHtml,
+  prerequisitesHtml = "",
+  headings = [],
+  summary,
+  body,
+  patchBooks = [],
+  pagefindFilters = [],
+  pagefindMeta = {},
+  metadata,
+  entryLists = [],
+  pagefindIgnore = false,
+  entryPolicy = DEFAULT_ENTRY_POLICY,
+  extraEarlyBootScripts,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system)!;
+const provenance = entryPolicy.classifyProvenance({
+  sourceBook,
+  entryEdition,
+  system,
+  superseded,
+});
+const resolvedPagefindMeta = provenance
+  ? { ...pagefindMeta, provenance }
+  : pagefindMeta;
+const hasSourceBook = isDisplayableSourceBook(sourceBook);
+const visibleHeadings = headings.filter((h) => !h.text.includes(EXCLUDE_SENTINEL));
+const hasDetailToc = visibleHeadings.length >= 2;
+const minHeadingDepth = hasDetailToc
+  ? Math.min(...visibleHeadings.map((h) => h.depth))
+  : 2;
+const patchBookTitles = resolvePatchBookTitles(patchBooks, bookMetaMap);
+const hasErrata = patchBookTitles.length > 0;
+const hasRail =
+  hasSourceBook ||
+  hasDetailToc ||
+  hasErrata ||
+  Astro.slots.has("rail-before") ||
+  Astro.slots.has("rail-after");
+const pageDescription = summary || extractEntrySummary(body) || undefined;
+---
+
+<WikiPage
+  title={title}
+  description={pageDescription}
+  activeNamespace={system}
+  pagefindIgnore={pagefindIgnore}
+  extraEarlyBootScripts={extraEarlyBootScripts}
+>
+  <slot name="head" slot="head" />
+  <slot name="head-style" slot="head-style" />
+  <slot name="sprite" slot="sprite" />
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot name="footer" slot="footer" />
+
+  <Breadcrumb crumbs={crumbs} />
+
+  <div class:list={["content-columns", !hasRail && "content-columns--single"]}>
+    <div class="content-main">
+      {!pagefindIgnore && (
+        <PagefindMetadata meta={resolvedPagefindMeta} filters={pagefindFilters} />
+      )}
+      <h1
+        class={`page-title ${sysConfig.cssKey}`}
+        id="overview"
+        transition:name={transitionName}
+        data-pagefind-weight="2.0"
+      >
+        {name}
+      </h1>
+      {tagIds.length > 0 && (
+        <div class="talent-page-meta">
+          {tagIds.map(tagId => <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />)}
+        </div>
+      )}
+      <slot name="after-meta" />
+      <slot name="header-extra" />
+      <hr class="page-title-rule" />
+
+      {prerequisitesHtml ? (
+        <p class="entry-prerequisites-note">
+          <strong>Prerequisites:</strong>{" "}
+          <Fragment set:html={prerequisitesHtml} />
+        </p>
+      ) : (
+        <slot name="prerequisites" />
+      )}
+
+      <DetailSummaryCard metadata={metadata} entryLists={entryLists} />
+
+      {Content
+        ? <div class="entry-description"><Content /></div>
+        : bodyHtml
+          ? <div class="entry-description" set:html={bodyHtml} />
+          : <p class="entry-description"><em>Description coming soon.</em></p>
+      }
+
+      <slot name="after-body" />
+    </div>
+
+    {hasRail && (
+      <aside class="right-rail" aria-label="Page contents">
+        <slot name="rail-before" />
+        {hasDetailToc && (
+          <nav class="toc detail-toc" aria-label="On this page">
+            <p class="toc-title">On This Page</p>
+            <ul class="toc-list">
+              {visibleHeadings.map((heading) => {
+                const indentLevel = Math.min(
+                  Math.max(0, heading.depth - minHeadingDepth),
+                  3,
+                );
+                return (
+                  <li>
+                    <a
+                      href={`#${heading.slug}`}
+                      class="detail-toc-link"
+                      style={`--toc-depth: ${indentLevel}`}
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
+        {patchBookTitles.map((bookTitle) => (
+          <ErrataNotice bookTitle={bookTitle} />
+        ))}
+        <SourceBookCallout book={sourceBook} />
+        <slot name="rail-after" />
+      </aside>
+    )}
+  </div>
+
+</WikiPage>
+
+<style>
+  @layer components {
+  .content-columns--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entry-prerequisites-note {
+    font-size: 0.9em;
+    font-style: italic;
+    color: var(--clr-muted);
+    margin: 0 0 1rem;
+  }
+  .entry-prerequisites-note :global(a) {
+    color: var(--clr-active);
+    font-weight: 500;
+  }
+  .entry-description > :global(hr:first-child),
+  .entry-description > :global(hr:last-child) {
+    display: none;
+  }
+  .detail-toc {
+    width: 100%;
+  }
+  .detail-toc-link {
+    display: block;
+    color: var(--clr-muted);
+    text-decoration: none;
+    font-size: var(--fs-xs);
+    line-height: 1.35;
+    padding: 2px 0 2px calc(var(--toc-depth, 0) * 10px);
+  }
+  .detail-toc-link:hover {
+    color: var(--clr-active);
+  }
+  }
+</style>

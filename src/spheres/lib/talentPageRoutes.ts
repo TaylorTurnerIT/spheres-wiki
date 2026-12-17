@@ -7,8 +7,11 @@ import type {
   CoreEntryStore,
   CoreTagEntry,
   RawCollectionEntry,
-} from "@/core/contracts/entryPlugin";
-import { buildSystemIdIndex, systemIdKey } from "@/core/lib/systemKey";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import {
+  buildSystemIdIndex,
+  systemIdKey,
+} from "@spheres-wiki/core/lib/systemKey";
 import type {
   SphereEntryLike,
   TalentEntryLike,

@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
+import { createWikiConfigVitePlugin } from "@spheres-wiki/core/astro/wikiConfigIntegration.ts";
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import { defineConfig } from "vitest/config";
-import { createWikiConfigVitePlugin } from "./src/core/astro/wikiConfigIntegration.ts";
 
 const isCi = Boolean(
   process.env.CI && process.env.CI !== "false" && process.env.CI !== "0",
@@ -23,6 +23,9 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@spheres-wiki/core": fileURLToPath(
+        new URL("./packages/core/src", import.meta.url),
+      ),
     },
   },
   test: {

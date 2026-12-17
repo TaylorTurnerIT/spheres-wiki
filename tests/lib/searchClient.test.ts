@@ -1,4 +1,10 @@
 // @vitest-environment happy-dom
+
+import { registerSearchClientConfig } from "@spheres-wiki/core/contracts/searchRegistry";
+import {
+  loadPagefind,
+  type SearchResult,
+} from "@spheres-wiki/core/lib/pagefindClient";
 import {
   afterEach,
   beforeAll,
@@ -8,11 +14,6 @@ import {
   it,
   vi,
 } from "vitest";
-import { registerSearchClientConfig } from "../../src/core/contracts/searchRegistry";
-import {
-  loadPagefind,
-  type SearchResult,
-} from "../../src/core/lib/pagefindClient";
 import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
 import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
 
@@ -22,8 +23,10 @@ registerSearchClientConfig(SPHERES_SEARCH_CLIENT_CONFIG);
 const widgets = vi.hoisted(
   () => new Map<string, { onChange(value: string): void }>(),
 );
-vi.mock("../../src/core/lib/pagefindClient", () => ({ loadPagefind: vi.fn() }));
-vi.mock("../../src/core/lib/tomSelectInit", () => ({
+vi.mock("@spheres-wiki/core/lib/pagefindClient", () => ({
+  loadPagefind: vi.fn(),
+}));
+vi.mock("@spheres-wiki/core/lib/tomSelectInit", () => ({
   createTomSelect: (
     id: string,
     settings: { onChange(value: string): void },
@@ -78,7 +81,7 @@ function nextPage() {
 }
 
 beforeAll(async () => {
-  await import("../../src/core/lib/searchClient");
+  await import("@spheres-wiki/core/lib/searchClient");
 });
 
 beforeEach(() => {
@@ -619,7 +622,7 @@ describe("complete bounded search V90", () => {
         }),
     );
 
-    await import("../../src/core/lib/searchClient");
+    await import("@spheres-wiki/core/lib/searchClient");
 
     const resultsEl = document.querySelector("#sp-results") as HTMLElement;
     resultsEl.innerHTML = `<a class="sp-result">Stale SSR Card</a>`;

@@ -1,5 +1,5 @@
+import { levelLabel, ordinal } from "@spheres-wiki/core/lib/levelLabel";
 import { describe, expect, it } from "vitest";
-import { levelLabel, ordinal } from "../../src/core/lib/levelLabel";
 
 describe("ordinal", () => {
   it("handles 1st/2nd/3rd", () => {

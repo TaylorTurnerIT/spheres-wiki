@@ -1,0 +1,198 @@
+// Universal display preferences for @spheres-wiki/core.
+// Owns reading scale and collapsible card density, with optional first-party
+// root-domain cookie mirroring so display settings stay synchronized across
+// partner subdomains.
+
+import type { CoreCardView } from "../contracts/entryPolicy";
+
+export type CardView = CoreCardView;
+
+export const CONTENT_SCALE_STEPS = [
+  85, 90, 95, 100, 105, 110, 115, 120, 125,
+] as const;
+
+export const DEFAULT_CONTENT_SCALE = 100;
+export const DEFAULT_CARD_VIEW: CardView = "full";
+
+/** @public Storage keys for universal reading-display preferences. */
+export const UI_PREF_KEYS = {
+  contentScale: "pref:content-scale",
+  cardView: "pref:sphere-card-view",
+} as const;
+
+/** @public First-party shared cookie name for cross-subdomain UI preferences. */
+export const SHARED_UI_COOKIE_NAME = "sw_ui";
+
+/** @public Parsed payload stored in the shared UI cookie. */
+export interface SharedUiCookiePayload {
+  scale?: number;
+  cardView?: CardView;
+  theme?: string;
+}
+
+type ReadableStorage = Pick<Storage, "getItem">;
+
+/** Validate a stored or requested content scale percentage (85..125 step 5). */
+export function normalizeContentScale(raw: unknown): number {
+  const str = typeof raw === "number" ? String(raw) : String(raw ?? "").trim();
+  if (!/^\d+$/.test(str)) return DEFAULT_CONTENT_SCALE;
+  const parsed = Number.parseInt(str, 10);
+  return (CONTENT_SCALE_STEPS as readonly number[]).includes(parsed)
+    ? parsed
+    : DEFAULT_CONTENT_SCALE;
+}
+
+/** Validate a stored or requested collapsible card view (`"compact"` or default `"full"`). */
+export function normalizeCardView(raw: unknown): CardView {
+  return String(raw ?? "").trim() === "compact" ? "compact" : "full";
+}
+
+/** @public Parse the lightweight first-party shared UI cookie if present. */
+export function readSharedUiCookie(
+  cookieString: string | undefined = typeof document !== "undefined"
+    ? document.cookie
+    : undefined,
+): SharedUiCookiePayload {
+  if (!cookieString) return {};
+  const parts = cookieString.split(";");
+  for (const part of parts) {
+    const trimmed = part.trim();
+    if (!trimmed.startsWith(`${SHARED_UI_COOKIE_NAME}=`)) continue;
+    const rawValue = trimmed.slice(SHARED_UI_COOKIE_NAME.length + 1);
+    try {
+      const parsed = JSON.parse(decodeURIComponent(rawValue)) as Record<
+        string,
+        unknown
+      >;
+      const out: SharedUiCookiePayload = {};
+      if (parsed.scale !== undefined) {
+        out.scale = normalizeContentScale(parsed.scale);
+      }
+      if (parsed.cardView !== undefined) {
+        out.cardView = normalizeCardView(parsed.cardView);
+      }
+      if (typeof parsed.theme === "string" && parsed.theme.trim()) {
+        out.theme = parsed.theme.trim();
+      }
+      return out;
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
+
+/** @public Resolve the cookie domain when running on a shared multi-wiki root domain. */
+export function resolveSharedCookieDomain(
+  hostname: string | undefined = typeof location !== "undefined"
+    ? location.hostname
+    : undefined,
+  rootDomain?: string,
+): string | null {
+  const cleanRoot = rootDomain?.trim().toLowerCase();
+  if (!hostname || !cleanRoot) return null;
+  const host = hostname.toLowerCase();
+  if (host === cleanRoot || host.endsWith(`.${cleanRoot}`)) {
+    return `.${cleanRoot}`;
+  }
+  return null;
+}
+
+/** @public Format a Set-Cookie string for universal UI preferences on a shared root domain. */
+export function formatSharedUiCookie(
+  payload: SharedUiCookiePayload,
+  domain: string | null,
+  maxAgeSeconds = 60 * 60 * 24 * 365,
+): string {
+  const encoded = encodeURIComponent(JSON.stringify(payload));
+  const domainPart = domain ? `; Domain=${domain}` : "";
+  const securePart = domain ? "; Secure" : "";
+  return `${SHARED_UI_COOKIE_NAME}=${encoded}; Path=/${domainPart}; Max-Age=${maxAgeSeconds}; SameSite=Lax${securePart}`;
+}
+
+/**
+ * Merge a partial UI preference update into the shared first-party cookie when
+ * running on a host matching `rootDomain`. No-op on localhost or when unset.
+ */
+export function syncSharedUiCookie(
+  patch: Partial<SharedUiCookiePayload>,
+  rootDomain?: string,
+): void {
+  if (typeof document === "undefined") return;
+  const domain = resolveSharedCookieDomain(undefined, rootDomain);
+  if (!domain) return;
+  const merged: SharedUiCookiePayload = {
+    ...readSharedUiCookie(document.cookie),
+    ...patch,
+  };
+  if (patch.scale === DEFAULT_CONTENT_SCALE) delete merged.scale;
+  if (patch.cardView === DEFAULT_CARD_VIEW) delete merged.cardView;
+  if (patch.theme === "system" || patch.theme === "") delete merged.theme;
+  document.cookie = formatSharedUiCookie(merged, domain);
+}
+
+/** Compact filter token for serialized payloads (omits `"core"` / empty). */
+export function compactProvenance(
+  provenance: string | null | undefined,
+): string | undefined {
+  const trimmed = provenance?.trim() ?? "";
+  return !trimmed || trimmed === "core" ? undefined : trimmed;
+}
+
+function readStoredUiPref<T>(
+  key: string,
+  normalize: (raw: unknown) => T,
+  fallbackFromCookie: (cookie: SharedUiCookiePayload) => T | undefined,
+  defaultValue: T,
+  storage?: ReadableStorage | null,
+  cookieString?: string,
+): T {
+  let store = storage;
+  if (store === undefined) {
+    try {
+      store = typeof localStorage !== "undefined" ? localStorage : null;
+    } catch {
+      store = null;
+    }
+  }
+  if (store) {
+    try {
+      const stored = store.getItem(key);
+      if (stored !== null) return normalize(stored);
+    } catch {
+      // Storage unavailable
+    }
+  }
+  const fromCookie = readSharedUiCookie(cookieString);
+  return fallbackFromCookie(fromCookie) ?? defaultValue;
+}
+
+/** Read content scale from storage with optional shared-cookie fallback. */
+export function readStoredContentScale(
+  storage?: ReadableStorage | null,
+  cookieString?: string,
+): number {
+  return readStoredUiPref(
+    UI_PREF_KEYS.contentScale,
+    normalizeContentScale,
+    (cookie) => cookie.scale,
+    DEFAULT_CONTENT_SCALE,
+    storage,
+    cookieString,
+  );
+}
+
+/** Read default card view from storage with optional shared-cookie fallback. */
+export function readStoredCardView(
+  storage?: ReadableStorage | null,
+  cookieString?: string,
+): CardView {
+  return readStoredUiPref(
+    UI_PREF_KEYS.cardView,
+    normalizeCardView,
+    (cookie) => cookie.cardView,
+    DEFAULT_CARD_VIEW,
+    storage,
+    cookieString,
+  );
+}

@@ -5,25 +5,25 @@
 import type {
   TocGroup,
   TocItem,
-} from "@/core/components/TableOfContents.astro";
+} from "@spheres-wiki/core/components/TableOfContents.astro";
 import type {
   CoreBaseEntry,
   CoreBookMeta,
   CoreEntryStore,
   CoreTagEntry,
   RawCollectionEntry,
-} from "@/core/contracts/entryPlugin";
+} from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
-import { contentEntryKey } from "@/core/lib/entryKey";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
-import { compactProvenance } from "@/core/lib/preferencesUi";
-import type { FragmentHeading } from "@/core/lib/renderBody";
-import { systemIdKey } from "@/core/lib/systemKey";
-import { buildCoreOrderedTagIds } from "@/core/lib/tags";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/contracts/entryPolicy";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
+import { extractEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
+import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
+import type { FragmentHeading } from "@spheres-wiki/core/lib/renderBody";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
+import { buildCoreOrderedTagIds } from "@spheres-wiki/core/lib/tags";
+import { url } from "@spheres-wiki/core/lib/url";
 import { buildSections, type SectionResult } from "@/spheres/lib/categorize";
 import {
   type AssociatedArchetypeLink,

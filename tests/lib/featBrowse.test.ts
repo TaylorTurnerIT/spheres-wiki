@@ -228,7 +228,7 @@ describe("option builders", () => {
     );
     const shell = readFileSync(
       new URL(
-        "../../src/core/components/BrowseCatalogShell.astro",
+        "../../packages/core/src/components/BrowseCatalogShell.astro",
         import.meta.url,
       ),
       "utf8",

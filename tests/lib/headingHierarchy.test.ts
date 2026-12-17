@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
+import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
+import rehypeNormalizeHeadings, {
+  hasHeadingHierarchySkip,
+} from "@spheres-wiki/core/lib/rehypeNormalizeHeadings";
 import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
-import rehypeNormalizeHeadings, {
-  hasHeadingHierarchySkip,
-} from "@/core/lib/rehypeNormalizeHeadings";
 import {
   renderEmbeddedMarkdownBody,
   renderEntryDetailBody,

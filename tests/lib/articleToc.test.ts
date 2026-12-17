@@ -1,5 +1,8 @@
+import {
+  buildTocTree,
+  EXCLUDE_SENTINEL,
+} from "@spheres-wiki/core/lib/articleToc";
 import { describe, expect, it } from "vitest";
-import { buildTocTree, EXCLUDE_SENTINEL } from "../../src/core/lib/articleToc";
 
 describe("buildTocTree", () => {
   it("returns an empty array for no headings", () => {

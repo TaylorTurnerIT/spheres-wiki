@@ -1,11 +1,11 @@
 ---
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
-import StoreBar from '@/core/components/StoreBar.astro';
+import StoreBar from '@spheres-wiki/core/components/StoreBar.astro';
 import RefCard from '@/spheres/components/RefCard.astro';
 import HomeIndexBox from '@/spheres/components/HomeIndexBox.astro';
 import HomeTopicDirectory from '@/spheres/components/HomeTopicDirectory.astro';
-import SectionHeading from '@/core/components/SectionHeading.astro';
-import RecentJumpStrip from '@/core/components/RecentJumpStrip.astro';
+import SectionHeading from '@spheres-wiki/core/components/SectionHeading.astro';
+import RecentJumpStrip from '@spheres-wiki/core/components/RecentJumpStrip.astro';
 import { isPrestigeClass } from '@/pf1e/lib/classProgression';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import type { ArticleEntry, ClassEntry, SphereEntry } from '@/spheres/types';
@@ -137,7 +137,7 @@ const wikiSubtitle = latestChange
 </WikiPage>
 
 <script>
-  import { attachQuickSearch, attachHomeTypeToSearch } from '@/core/lib/quickSearch';
+  import { attachQuickSearch, attachHomeTypeToSearch } from '@spheres-wiki/core/lib/quickSearch';
 
   let cleanupHeroSearch = () => {};
 

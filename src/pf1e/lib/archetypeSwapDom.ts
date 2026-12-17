@@ -4,7 +4,7 @@
  * V52), and restores the server markup before the next selection.
  */
 
-import { levelLabel, ordinal } from "@/core/lib/levelLabel";
+import { levelLabel, ordinal } from "@spheres-wiki/core/lib/levelLabel";
 import {
   minLevel,
   orderUniqueSwapFeatures,

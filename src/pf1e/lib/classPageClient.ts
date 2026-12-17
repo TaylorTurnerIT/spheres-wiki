@@ -7,11 +7,11 @@
  * - mobile outline auto-close
  * - AbortController teardown on Astro View Transition swap (SPEC V25/V77)
  */
-import { getClientEntryPolicy } from "@/core/contracts/entryPolicy";
+import { getClientEntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
 import {
   bindCollapseToggle,
   setCollapsibleState,
-} from "@/core/lib/collapseClient";
+} from "@spheres-wiki/core/lib/collapseClient";
 
 /** ArchetypeSwapper fires this after it rebuilds the class feature cards. */
 export const CLASS_FEATURES_RESET_EVENT = "spheres:class-features-reset";
