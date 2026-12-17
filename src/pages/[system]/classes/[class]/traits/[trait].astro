@@ -1,91 +1,74 @@
 ---
-import { render } from 'astro:content';
+import { render } from "astro:content";
+import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
 import { url } from "@/core/lib/url";
-import EntryDetailPage from '@/spheres/components/SpheresEntryDetailPage.astro';
-import { renderEntryDetailBody } from '@/spheres/lib/renderBody';
-import { classFeatureDetailPath } from '@/pf1e/lib/classAttachments';
-import { buildOrderedTagIds } from '@/spheres/lib/tags';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/core/lib/systems';
-import type { ClassFeatureEntry, ClassTraitEntry, ClassEntry } from '@/spheres/types';
+import { classFeatureDetailPath } from "@/pf1e/lib/classAttachments";
 import {
-  type EntryDetailRouteProps,
-  resolveEntryStore,
-} from '@/spheres/entryStore';
+  buildPf1eClassTraitStaticPaths,
+  type Pf1eClassTraitPageProps,
+} from "@/pf1e/lib/entryDetailRoutes";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   buildEditionInfo,
   CLASS_TRAIT_PAIRING,
+  type EditionInfo,
   editionCacheKey,
   getEditionInfo,
   supersededByPolishedChecker,
-} from '@/spheres/lib/editionCounterparts';
+} from "@/spheres/lib/editionCounterparts";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type {
+  BookMeta,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  TagEntry,
+} from "@/spheres/types";
 
-interface Props extends EntryDetailRouteProps {
+type Props = Omit<
+  Pf1eClassTraitPageProps<EditionInfo>,
+  "trait" | "cls" | "sourceBook" | "tagMap" | "bookMetaMap"
+> & {
   trait: ClassTraitEntry;
   cls: ClassEntry;
-  featureId?: string;
-  featureName?: string;
-}
+  sourceBook: BookMeta | undefined;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+};
 
 export async function getStaticPaths() {
   const store = await resolveEntryStore();
-  const classTraitMap = store.of<ClassTraitEntry>('class-trait');
-  const classFeatureMap = store.of<ClassFeatureEntry>('class-feature');
-  const classMap = store.of<ClassEntry>('class');
-  const bookMetaMap = store.books;
-  const tagMap = store.tags;
 
-  const classIndex = buildSystemIdIndex(classMap.values());
-  const featureIndex = buildSystemIdIndex(classFeatureMap.values());
-  const routable = getSystemPaths().flatMap(({ params: { system } }) =>
-    [...classTraitMap.values()]
-      .filter((trait) => trait.system === system)
-      .flatMap((trait) => {
-        const cls = classIndex.get(systemIdKey(system, trait.className ?? ""));
-        return cls ? [{ trait, cls }] : [];
-      }),
-  );
-  const editions = buildEditionInfo(
-    routable.map(({ trait }) => trait),
-    bookMetaMap,
-    CLASS_TRAIT_PAIRING,
-  );
-
-  const isSuperseded = supersededByPolishedChecker(
-    [...classTraitMap.values()],
-    bookMetaMap,
-    CLASS_TRAIT_PAIRING.scopeOf,
-  );
-
-  const resolveParentFeature = (
-    trait: ClassTraitEntry,
-    cls: ClassEntry,
-  ): { featureId?: string; featureName?: string } => {
-    const matched = featureIndex.get(
-      systemIdKey(trait.system, trait.featureId),
-    );
-    if (!matched || matched.className !== cls.id) return {};
-    return { featureId: matched.id, featureName: matched.name };
-  };
-
-  return routable.map(({ trait, cls }) => {
-    const collEntry = store.rawEntryOf('class-trait', trait.system, trait.id);
-    const edition = getEditionInfo(editions, trait);
-    return {
-      params: { system: trait.system, class: cls.id, trait: trait.id },
-      props: {
-        trait,
-        cls,
-        ...resolveParentFeature(trait, cls),
-        collEntry,
-        sourceBook: bookMetaMap.get(trait.sourceBook),
-        tagMap,
-        bookMetaMap,
-        edition,
-        supersededByPolished: isSuperseded(trait),
-        patchBooks: store.patchBooksOf('class-trait', trait.system, trait.id),
+  return buildPf1eClassTraitStaticPaths<EditionInfo>({
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    classMap: store.of<ClassEntry>("class"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    editionHooks: {
+      buildEdition(routableTraits, allTraits, bookMetaMap) {
+        const editions = buildEditionInfo(
+          routableTraits as readonly ClassTraitEntry[],
+          bookMetaMap as any,
+          CLASS_TRAIT_PAIRING,
+        );
+        const isSuperseded = supersededByPolishedChecker(
+          allTraits as readonly ClassTraitEntry[],
+          bookMetaMap as any,
+          CLASS_TRAIT_PAIRING.scopeOf,
+        );
+        return {
+          getEdition: (trait) => getEditionInfo(editions, trait),
+          isSuperseded: (trait) => isSuperseded(trait as ClassTraitEntry),
+        };
       },
-      ...editionCacheKey(collEntry, edition?.counterparts),
-    };
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
   });
 }
 
@@ -104,8 +87,8 @@ const {
   patchBooks,
 } = Astro.props;
 
-const sysConfig = resolveSystem(system)!;
-const searchFilter = getSystemSearchFilter(system);
+const sysConfig = resolveSystem(system!)!;
+const searchFilter = getSystemSearchFilter(system!);
 
 const {
   Content: TraitContent,
@@ -127,8 +110,9 @@ const featureHref = featureId
       }),
     )
   : undefined;
-const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap, tagMap, {});
+const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap as any, tagMap as any, {});
 ---
+
 <EntryDetailPage
   system={system!}
   title={`${trait.name} — ${cls.name} — ${sysConfig.label} Wiki`}

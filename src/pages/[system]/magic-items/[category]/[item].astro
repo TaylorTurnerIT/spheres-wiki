@@ -1,13 +1,19 @@
 ---
 import DetailTooltipButton from "@/core/components/DetailTooltipButton.astro";
+import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@/core/lib/systems";
+import { url } from "@/core/lib/url";
+import {
+  buildPf1eMagicItemStaticPaths,
+  type Pf1eMagicItemPageProps,
+} from "@/pf1e/lib/entryDetailRoutes";
+import { formatMagicItemBody } from "@/pf1e/lib/formatMagicItemBody";
+import { getBonusPricingTooltip } from "@/pf1e/lib/magicItemBonusPricing";
 import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
-import { SYSTEMS } from "@/config/site";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import {
   editionCacheKey,
   supersededByPolishedChecker,
 } from "@/spheres/lib/editionCounterparts";
-import { formatMagicItemBody } from "@/pf1e/lib/formatMagicItemBody";
-import { getBonusPricingTooltip } from "@/pf1e/lib/magicItemBonusPricing";
 import {
   buildMagicItemEditionCounterparts,
   buildMagicItemRulesArticleIndex,
@@ -18,61 +24,60 @@ import {
   type MagicItemEdition,
 } from "@/spheres/lib/magicItemCategories";
 import { renderMarkdownWithHeadings } from "@/spheres/lib/renderBody";
-import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@/core/lib/systems";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
-import type { ArticleEntry, BookMeta, MagicItemEntry, TagEntry } from "@/spheres/types";
-import { resolveEntryStore } from "@/spheres/entryStore";
-import { url } from "@/core/lib/url";
+import type {
+  ArticleEntry,
+  BookMeta,
+  MagicItemEntry,
+  TagEntry,
+} from "@/spheres/types";
 
-interface Props {
+type Props = Omit<
+  Pf1eMagicItemPageProps<MagicItemEdition>,
+  "item" | "tagMap" | "bookMetaMap"
+> & {
   item: MagicItemEntry;
-  edition?: MagicItemEdition;
-  supersededByPolished: boolean;
-  rulesHref?: string;
-  collEntry: any;
   tagMap: ReadonlyMap<string, TagEntry>;
   bookMetaMap: ReadonlyMap<string, BookMeta>;
-  patchBooks: readonly string[];
-}
+};
 
 export async function getStaticPaths() {
   const store = await resolveEntryStore();
-  const magicItemMap = store.of<MagicItemEntry>("magic-item");
   const articleMap = store.of<ArticleEntry>("article");
-  const bookMetaMap = store.books;
-  const tagMap = store.tags;
-  const items = Array.from(magicItemMap.values());
-  const editions = buildMagicItemEditionCounterparts(items, bookMetaMap);
-  const isSuperseded = supersededByPolishedChecker(items, bookMetaMap);
   const rulesArticles = buildMagicItemRulesArticleIndex(
     articleMap.values(),
-    bookMetaMap,
+    store.books,
   );
 
-  return items
-    .filter((item) => item.system in SYSTEMS)
-    .map((item) => {
-      const edition = editions.get(systemIdKey(item.system, item.id));
-      const collEntry = store.rawEntryOf("magic-item", item.system, item.id);
-      return {
-        params: {
-          system: item.system,
-          category: getCanonicalMagicItemCategory(item),
-          item: item.id,
-        },
-        props: {
-          item,
-          edition,
-          supersededByPolished: isSuperseded(item),
-          rulesHref: getMagicItemRulesArticleHref(item, rulesArticles),
-          collEntry,
-          tagMap,
-          bookMetaMap,
-          patchBooks: store.patchBooksOf("magic-item", item.system, item.id),
-        },
-        ...editionCacheKey(collEntry, edition?.counterparts),
-      };
-    });
+  return buildPf1eMagicItemStaticPaths<MagicItemEdition>({
+    magicItemMap: store.of<MagicItemEntry>("magic-item"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    getCategory: getCanonicalMagicItemCategory,
+    resolveRulesHref: (item) =>
+      getMagicItemRulesArticleHref(item as MagicItemEntry, rulesArticles),
+    editionHooks: {
+      buildEdition(_routable, items, bookMetaMap) {
+        const allItems = items as readonly MagicItemEntry[];
+        const editions = buildMagicItemEditionCounterparts(
+          allItems,
+          bookMetaMap as any,
+        );
+        const isSuperseded = supersededByPolishedChecker(
+          allItems,
+          bookMetaMap as any,
+        );
+        return {
+          getEdition: (item) => editions.get(systemIdKey(item.system, item.id)),
+          isSuperseded: (item) => isSuperseded(item as MagicItemEntry),
+        };
+      },
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
+  });
 }
 
 const {
@@ -106,7 +111,7 @@ const { html: itemHtml, headings: itemHeadings } = formattedBody
       minHeadingDepth: 2,
     })
   : { html: "", headings: [] };
-const orderedTagIds = buildOrderedTagIds(item, bookMetaMap, tagMap);
+const orderedTagIds = buildOrderedTagIds(item as any, bookMetaMap as any, tagMap as any);
 ---
 
 <EntryDetailPage

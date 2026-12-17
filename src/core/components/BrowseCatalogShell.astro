@@ -1,0 +1,180 @@
+---
+/**
+ * BrowseCatalogShell — reusable catalog browse shell over Breadcrumb,
+ * BrowseControls, BrowseTable, optional tail status button, and
+ * `browseFilterClient`. Supports optional empty state via `slot="empty"`,
+ * plain `intro` text, and forwarded `heading` and `intro` slots.
+ */
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
+import BrowseControls from "@/core/components/BrowseControls.astro";
+import BrowseTable from "@/core/components/BrowseTable.astro";
+import type { CoreBookMeta, CoreTagEntry } from "@/core/contracts/entryPlugin";
+import type {
+  BrowseColumn,
+  BrowseOption,
+  BrowseTableRow,
+} from "@/core/lib/browseRow";
+import { browseHeadingClass } from "@/core/styles/browse.css";
+
+interface Props {
+  crumbs: { label: string; href?: string }[];
+  noun: string;
+  headingTag?: "h1" | "h2";
+  idPrefix?: string;
+  searchPlaceholder: string;
+  systemOptions: BrowseOption[];
+  systemPlaceholder?: string;
+  categoryOptions: BrowseOption[];
+  categoryLabel?: string;
+  categoryPlaceholder?: string;
+  tagOptions?: BrowseOption[];
+  tagLabel?: string;
+  tagPlaceholder?: string;
+  hashMode?: string;
+  tailUrl?: string;
+  deferTail?: boolean;
+  tailStatusText?: string;
+  searchTextUrl?: string;
+  sortOptions?: BrowseOption[];
+  rows: BrowseTableRow[];
+  ssrCap?: number;
+  allNames?: string[];
+  totalRows?: number;
+  columns?: readonly BrowseColumn[];
+  showDescToggle?: boolean;
+  preferencesHref?: string;
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  intro?: string;
+}
+
+const {
+  crumbs,
+  noun,
+  headingTag = "h1",
+  idPrefix = "browse",
+  searchPlaceholder,
+  systemOptions,
+  systemPlaceholder,
+  categoryOptions,
+  categoryLabel,
+  categoryPlaceholder,
+  tagOptions = [],
+  tagLabel,
+  tagPlaceholder,
+  hashMode,
+  tailUrl,
+  deferTail = false,
+  tailStatusText,
+  searchTextUrl,
+  sortOptions,
+  rows,
+  ssrCap,
+  allNames: allNamesProp,
+  totalRows: totalRowsProp,
+  columns,
+  showDescToggle = true,
+  preferencesHref,
+  tagMap,
+  bookMetaMap,
+  intro,
+} = Astro.props;
+
+const allNames = allNamesProp ?? rows.map((row) => row.name);
+const displayRows = ssrCap !== undefined ? rows.slice(0, ssrCap) : rows;
+const totalRows = totalRowsProp ?? allNames.length;
+const tailCount = totalRows - displayRows.length;
+const resolvedTailStatusText =
+  tailStatusText ?? `Loading remaining ${noun.toLowerCase()}…`;
+const showEmpty = totalRows === 0 && Astro.slots.has("empty");
+const Heading = headingTag;
+---
+
+<Breadcrumb crumbs={crumbs} />
+
+{
+  showEmpty ? (
+    <slot name="empty" />
+  ) : (
+    <>
+      <BrowseControls
+        noun={noun}
+        headingTag={headingTag}
+        idPrefix={idPrefix}
+        searchPlaceholder={searchPlaceholder}
+        systemOptions={systemOptions}
+        systemPlaceholder={systemPlaceholder}
+        categoryOptions={categoryOptions}
+        categoryLabel={categoryLabel}
+        categoryPlaceholder={categoryPlaceholder}
+        tagOptions={tagOptions}
+        tagLabel={tagLabel}
+        tagPlaceholder={tagPlaceholder}
+        hashMode={hashMode}
+        tailUrl={tailUrl}
+        deferTail={deferTail}
+        searchTextUrl={searchTextUrl}
+        sortOptions={sortOptions}
+      >
+        <Fragment slot="heading">
+          {Astro.slots.has("heading") ? (
+            <slot name="heading" />
+          ) : (
+            <Heading
+              class={`browse-heading ${browseHeadingClass}`}
+              id={`${idPrefix}-heading`}
+              data-browse-noun={noun}
+              aria-live="polite"
+            >
+              Browse All {noun}
+            </Heading>
+          )}
+        </Fragment>
+        {intro ? (
+          <p slot="intro" class="browse-intro">{intro}</p>
+        ) : (
+          Astro.slots.has("intro") && (
+            <Fragment slot="intro">
+              <slot name="intro" />
+            </Fragment>
+          )
+        )}
+      </BrowseControls>
+
+      <BrowseTable
+        rows={displayRows}
+        tagMap={tagMap}
+        bookMetaMap={bookMetaMap}
+        idPrefix={idPrefix}
+        allNames={allNames}
+        columns={columns}
+        showDescToggle={showDescToggle}
+        preferencesHref={preferencesHref}
+      />
+
+      {tailCount > 0 && (
+        <button
+          type="button"
+          class="feats-tail-status section-empty"
+          data-browse-tail-status
+        >
+          {resolvedTailStatusText}
+        </button>
+      )}
+    </>
+  )
+}
+
+<script>
+  import "@/core/lib/browseFilterClient";
+</script>
+
+<style>
+  .browse-intro {
+    text-align: center;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    max-width: 720px;
+    margin: 0 auto var(--sp-3);
+  }
+</style>
