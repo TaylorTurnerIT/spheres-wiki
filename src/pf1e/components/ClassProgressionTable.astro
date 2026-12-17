@@ -74,7 +74,7 @@ const specialColIndex = allHeaders.findIndex(
   }
 
   .class-table-outline {
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
@@ -101,11 +101,11 @@ const specialColIndex = allHeaders.findIndex(
     border-collapse: collapse;
     font-size: var(--fs-sm);
     line-height: 1.5;
-    background: var(--clr-surface);
+    background: var(--clr-bg);
   }
 
   .class-progression-table thead {
-    background: color-mix(in srgb, var(--clr-active) 15%, var(--clr-surface));
+    background: color-mix(in srgb, var(--clr-active) 15%, var(--clr-bg));
   }
 
   .class-progression-table th {

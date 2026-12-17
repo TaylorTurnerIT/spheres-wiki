@@ -934,13 +934,25 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     );
   });
 
-  it("uses the dark inset talent-card background token on ClassInfoBlock", () => {
+  it("uses the dark inset talent-card background token on ClassInfoBlock and ClassProgressionTable with a matching Class Details heading", () => {
     const classInfo = readSrc("src/pf1e/components/ClassInfoBlock.astro");
+    const classTable = readSrc(
+      "src/pf1e/components/ClassProgressionTable.astro",
+    );
+    expect(classInfo).toContain(
+      '<h2 id="class-details-heading" class="class-table-heading">Class Details</h2>',
+    );
     expect(classInfo).toMatch(
       /\.class-info-block\s*\{[^}]*background:\s*var\(--clr-bg\);/,
     );
     expect(classInfo).not.toMatch(
       /\.class-info-block\s*\{[^}]*background:\s*var\(--clr-surface\);/,
+    );
+    expect(classTable).toMatch(
+      /\.class-progression-table\s*\{[^}]*background:\s*var\(--clr-bg\);/,
+    );
+    expect(classTable).not.toMatch(
+      /\.class-progression-table\s*\{[^}]*background:\s*var\(--clr-surface\);/,
     );
   });
 });
