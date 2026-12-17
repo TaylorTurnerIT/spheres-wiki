@@ -364,9 +364,20 @@ function parseHiddenPublishers(raw: string | null): string[] {
   }
 }
 
+/** Options for {@link readPreferences}. */
+interface ReadPreferencesOptions {
+  /**
+   * Whether to fall back to the cross-subdomain `sw_ui` cookie (`document.cookie`)
+   * for UI layout prefs (`contentScale`, `sphereCardView`). Disable on hot filter
+   * paths that only inspect content visibility rules to avoid repeated cookie IPC.
+   */
+  includeUiCookie?: boolean;
+}
+
 /** Read the active preference state from storage, migrating legacy `pref:*` keys if present. */
 export function readPreferences(
   storage?: ReadableStorage | null,
+  options: ReadPreferencesOptions = {},
 ): ContentPreferences {
   const prefs = buildDefaultPreferences();
   const store = resolveStorage<ReadableStorage>(storage);
@@ -383,7 +394,16 @@ export function readPreferences(
     if (storedEdition === "original" || storedEdition === "ultimate") {
       prefs.powerEdition = storedEdition;
     }
-    const cookieString = storage === undefined ? undefined : "";
+    const includeUiCookie =
+      options.includeUiCookie !== false && storage === undefined;
+    const needsCookieFallback =
+      includeUiCookie &&
+      (store.getItem(PREF_KEYS.contentScale) === null ||
+        store.getItem(PREF_KEYS.sphereCardView) === null);
+    const cookieString =
+      needsCookieFallback && typeof document !== "undefined"
+        ? document.cookie
+        : "";
     prefs.contentScale = readStoredContentScale(store, cookieString);
     prefs.sphereCardView = readStoredCardView(store, cookieString);
     prefs.showUnverifiedImports =
