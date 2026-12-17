@@ -347,11 +347,13 @@ describe("recentPages persistence and slicing", () => {
     syncRecentJumpStrip(strip, SPHERES_SEARCH_CLIENT_CONFIG, 768);
     expect(strip.querySelectorAll(".recent-jump-chip")).toHaveLength(4);
 
-    // Clicking the hover/focus Clear button clears history and hides the strip
+    // Clicking the hover/focus broom Clear button clears history and hides the strip
+    expect(strip.querySelector(".recent-jump-dot")).toBeNull();
     const clearBtn = strip.querySelector<HTMLButtonElement>(
       "[data-recent-jump-clear]",
     );
     expect(clearBtn).not.toBeNull();
+    expect(clearBtn?.querySelector('use[href="#ui-broom"]')).not.toBeNull();
     clearBtn?.click();
     expect(localStorage.getItem(RECENT_PAGES_STORAGE_KEY)).toBeNull();
     expect(strip.hidden).toBe(true);

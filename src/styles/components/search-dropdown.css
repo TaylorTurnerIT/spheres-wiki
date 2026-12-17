@@ -380,15 +380,15 @@
   }
 
   .recent-jump-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
     background: none;
-    border: 1px solid var(--clr-border);
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    padding: 2px var(--sp-2);
-    font-family: var(--font-display);
-    font-size: var(--fs-3xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--clr-muted);
     cursor: pointer;
     opacity: 0;
@@ -400,9 +400,14 @@
       transform 0.1s ease;
   }
 
+  .recent-jump-clear-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
   .recent-jump-clear-btn:hover {
     color: var(--clr-text);
-    border-color: var(--clr-brand);
+    border-color: var(--clr-border);
     background-color: color-mix(in srgb, var(--clr-text) 6%, transparent);
   }
 
@@ -457,9 +462,9 @@
     max-width: 210px;
     min-width: 0;
     padding: var(--sp-1) var(--sp-3);
-    border-radius: var(--radius-pill);
-    border: 1px solid
-      color-mix(in srgb, var(--clr-ns, var(--clr-brand)) 32%, var(--clr-border));
+    border-radius: var(--radius-md);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-ns, var(--clr-brand));
     background: color-mix(in srgb, var(--clr-bg) 92%, var(--clr-surface));
     color: var(--clr-text);
     font-family: var(--font-body);
@@ -471,14 +476,6 @@
       border-color 0.12s ease,
       color 0.12s ease,
       transform 0.1s ease;
-  }
-
-  .recent-jump-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: var(--radius-pill);
-    background: var(--clr-ns, var(--clr-brand));
-    flex-shrink: 0;
   }
 
   .recent-jump-chip:hover {
@@ -537,11 +534,15 @@
       min-height: 44px;
     }
 
-    .search-panel-clear-btn,
-    .recent-jump-clear-btn {
+    .search-panel-clear-btn {
       min-width: 44px;
       min-height: 44px;
       padding: var(--sp-2) var(--sp-3);
+    }
+
+    .recent-jump-clear-btn {
+      width: 44px;
+      height: 44px;
     }
   }
 }
