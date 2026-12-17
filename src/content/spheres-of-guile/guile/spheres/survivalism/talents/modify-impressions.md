@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "ground"
   - "utility"
+summary: "Dredge Misleading Terrain (false tracks/events, Will negates) or Revealing Terrain (secret marker, -5 - 1/4 ranks track DC); spend 1 skill leverage for 2x area."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

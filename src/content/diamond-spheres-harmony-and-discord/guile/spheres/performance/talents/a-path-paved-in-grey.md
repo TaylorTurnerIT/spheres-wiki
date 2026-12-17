@@ -4,6 +4,7 @@ name: "A Path Paved in Grey"
 tier: "basic"
 tags:
   - "act"
+summary: "Act trading -2 vs emotion for halved duration and -1 severity step, delaying disabling conditions 1 round, and limiting foes to 1 action (finale, Will; staggered on save)."
 ---
 
 Consumed by inaction and lethargy after a tragic loss, an individual’s apathy and rage fuses into a twisted nihilism.

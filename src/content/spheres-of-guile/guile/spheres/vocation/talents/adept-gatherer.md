@@ -4,6 +4,7 @@ name: "Adept Gatherer"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain +2 (+1 per 5 ranks) sunder and hardness bypass on trade materials, plus flay natural armor, blaze magical terrain (standard), or stonework Perception."
 ---
 
 **Specialty Skills:** Profession (miner, tanner, farmer, gardener, miller, woodcutter).

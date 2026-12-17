@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "assist"
   - "rapport"
+summary: "Increase aid another AC bonus to +3 (+1/10 ranks) and prevent the aided ally from provoking or being flanked or flat-footed vs that foe."
 ---
 
 Whenever you improve an ally’s AC using aid another, the bonus granted increases to +3. This increases by 1 per 10 ranks in the associated skill you possess.

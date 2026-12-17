@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tincture (2 herbs, 1 round/rank) reduces anger, disorientation, and fear severity by 1 step, plus twists."
 ---
 
 **Cost:** 2 herbs

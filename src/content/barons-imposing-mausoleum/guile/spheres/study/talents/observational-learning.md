@@ -4,6 +4,7 @@ name: "Observational Learning"
 tier: "advanced"
 tags:
   - "theory"
+summary: "Theory lets Knowledge ID observed feats/talents (DC 10+HD); spend 2-5 notions to mimic 1 observed skill, feat, or talent for 1 round or 1 min/rank."
 ---
 
 **Prerequisites:** Study Sphere.

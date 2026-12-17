@@ -4,6 +4,7 @@ name: "Natural Artifice"
 tier: "advanced"
 tags:
   - "flourish"
+summary: "Unlock skill leverage, reduce matching material crafting costs by 10%, and apply material flourishes improving durability (+2/+4 steps) and combat stats."
 ---
 
 **Prerequisites:** Craft (carpentry, cloth, glass, leather, or stonemasonry) 5 ranks, Artifice sphere.

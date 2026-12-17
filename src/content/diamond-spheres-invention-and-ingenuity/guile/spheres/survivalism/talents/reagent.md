@@ -4,6 +4,7 @@ name: "Reagent"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 25 reagent (+2 uses on Potency) to boost spell range/area, roll concentration twice, or add +1 MSB/MSD, or a talisman boosting concentration/MSB/CL."
 ---
 
 **Prerequisites:** Associated skill 5 ranks

@@ -4,6 +4,7 @@ name: "Iconoclast"
 tier: "base"
 tags:
   - "package"
+summary: "Restrict harvesting to holy symbols instead of body parts and gain Defile the Sacred as a bonus talent."
 ---
 
 **Prerequisites:** Harvest package.

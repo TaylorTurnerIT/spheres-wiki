@@ -4,6 +4,7 @@ name: "The Fortunate Beggar"
 tier: "basic"
 tags:
   - "act"
+summary: "Act enabling move-action first aid and +2 (+1/6 ranks) saves on aid another, preventing natural-1 misses, and granting 1-minute rerolls on natural 3 or lower (finale)."
 ---
 
 You depict a performance of a beggar that, despite their terrible standard of living, is able to turn their situation around with their incredible luck.

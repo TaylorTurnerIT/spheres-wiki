@@ -4,6 +4,7 @@ name: "Reconnaissance"
 tier: "basic"
 tags:
   - "approach"
+summary: "Adopt as a swift action for +2 (+1/5 ranks) Perception and Survival, north sense, 48-hr weather forecast, and exploration Discovery Point benefits."
 ---
 
 Adopting this approach is a swift action. While in this approach, you carefully observe your environment and ready yourself for any oncoming threats. You gain a +2 insight bonus on Perception and Survival checks. For every 5 ranks you possess in a single associated skill, these bonuses increase by 1.

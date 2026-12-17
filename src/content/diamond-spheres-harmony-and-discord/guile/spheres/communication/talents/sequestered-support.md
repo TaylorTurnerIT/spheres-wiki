@@ -4,6 +4,7 @@ name: "Sequestered Support"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Remove roll-type limits on Recall Support, and spend 1 skill leverage to let the aided ally claim it 1/2 associated ranks times over 1 day."
 ---
 
 **Prerequisites:** Associated 5 ranks, Communication sphere (Recall Support).

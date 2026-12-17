@@ -4,6 +4,7 @@ name: "Aerial"
 tier: "base"
 tags:
   - "package"
+summary: "Gain Weatherproofing acclimation lowering weather severity, improving fly maneuverability, and reducing air-current vehicle piloting DCs."
 ---
 
 You gain the following acclimation:

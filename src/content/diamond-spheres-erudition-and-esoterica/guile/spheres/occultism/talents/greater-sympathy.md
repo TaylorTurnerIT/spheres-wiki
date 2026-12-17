@@ -3,6 +3,7 @@ id: "greater-sympathy"
 name: "Greater Sympathy"
 tier: "advanced"
 tags: []
+summary: "Makes Sympathy effigy actions swift actions, adds 2-4 power standard actions to choke, deliver touch spells, or make called shots, and resets duration more."
 ---
 
 **Prerequisites**: Occultism sphere (Sympathy (ritual)), associated ranks 5.

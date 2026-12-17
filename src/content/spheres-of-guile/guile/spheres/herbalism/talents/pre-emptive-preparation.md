@@ -4,6 +4,7 @@ name: "Pre-emptive Preparation"
 tier: "basic"
 tags:
   - "plan"
+summary: "Reveal a concoction as a full-round plan, or spend 1 skill leverage to reveal as a standard action and gain a batch of herbs."
 ---
 
 You can reveal any single concoction you could have created (including twists) as a plan by using a full-round action. You spend the necessary herbs when the plan is revealed.

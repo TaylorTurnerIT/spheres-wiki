@@ -3,6 +3,7 @@ id: "rabble-rouser"
 name: "Rabble-Rouser"
 tier: "basic"
 tags: []
+summary: "Add +1 Diplomacy/Linguistics target per 2 ranks, expand rapport by 1 + 1/7 ranks, and direct crowds as a swift action."
 ---
 
 When you use Diplomacy or Linguistics with a limited number of targets, you can choose another target per 2 ranks in the associated skill you possess. When you increase the number of targets for a skill check, you attempt a single check and compare it to the DC for each target separately. You also increase the number of allies you can include in your rapport by 1 + 1 per 7 ranks you possess in the associated skill.

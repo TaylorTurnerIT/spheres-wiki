@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "analyze"
   - "utility"
+summary: "Analyze a 20-ft cube (+10 ft/5 ranks, Perception/Survival) for escape routes, hidden doors/traps/clues, and key anomalies (+5 check on detailed +5 DC)."
 ---
 
 **Analyze Skills:** Perception or Survival;

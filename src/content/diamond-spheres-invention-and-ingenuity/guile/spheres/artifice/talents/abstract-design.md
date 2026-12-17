@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "artwork"
+summary: "Create artworks that let engagers roll d% miss/confusion checks twice and regain martial focus, or force a Will save or take the worst d% roll and fail focus."
 ---
 
 You gain the following *artworks*:

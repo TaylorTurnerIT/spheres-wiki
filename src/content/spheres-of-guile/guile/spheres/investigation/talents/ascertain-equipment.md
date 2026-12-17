@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "analyze"
   - "utility"
+summary: "Analyze (Appraise/Perception/Sense Motive) gear/containers for visible items and sensory clues, or exact non-extradimensional items/functions on detailed (+5 DC)."
 ---
 
 **Prerequisites:** Sense Motive 5 ranks, Investigation sphere.

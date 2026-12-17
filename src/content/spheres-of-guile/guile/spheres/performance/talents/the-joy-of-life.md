@@ -4,6 +4,7 @@ name: "The Joy Of Life"
 tier: "basic"
 tags:
   - "act"
+summary: "Act granting +2 (+1/4 ranks) Acrobatics/Escape Artist, swift movement scene, and 1-min immediate actions to clear uncertain, heal, escape, stand, or drink potions."
 ---
 
 Your performance follows a group of young, optimistic adolescents struggling with their own issues, eventually persevering with their cheery attitude.

@@ -6,6 +6,7 @@ tags:
   - "theory"
   - "research"
   - "utility"
+summary: "Research on areas/hazards grants +notions insight to hazard saves; spend notions to reroll fall/trap checks, preview DCs, or delay hazard effects."
 ---
 
 As long as your research topic is about an area, survival, or anything pertaining to potential hazards, you can respond better to any threats you may face. This research begins with one notion if your research topic involved underground or natural hazards (using Knowledge (dungeoneering) or (nature) respectively).

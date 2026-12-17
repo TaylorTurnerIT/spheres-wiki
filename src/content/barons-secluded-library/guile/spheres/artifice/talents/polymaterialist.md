@@ -4,6 +4,7 @@ name: "Polymaterialist"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Substitute your ranks in one chosen Craft skill for any other Craft or crafting-related skill check."
 ---
 
 **Prerequisites:** Craft (any 3) 10 ranks, Artifice Sphere (Underwater Basketweaving)

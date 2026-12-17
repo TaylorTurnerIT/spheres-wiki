@@ -4,6 +4,7 @@ name: "Coat"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 15 coat for +2 circumstance (+1/5 ranks) Stealth or social/Perform (Potency: 20% concealment/visual dodge) or a talisman (+1 Reflex, +2 Dex checks)."
 ---
 
 **Refinement DC**: 15

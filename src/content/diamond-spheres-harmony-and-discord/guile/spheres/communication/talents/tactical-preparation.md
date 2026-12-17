@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "assist"
   - "rapport"
+summary: "Aid another mid-movement and grant half the aid bonus as damage bonus or 1/round damage reduction (+2 if the ally shares your rapport)."
 ---
 
 When you move during your turn, you may use the aid another action at any point during your movement, spending actions to do so as normal.

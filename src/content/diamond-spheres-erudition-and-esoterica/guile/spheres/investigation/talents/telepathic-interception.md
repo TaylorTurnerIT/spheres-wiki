@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "utility"
   - "supernatural"
+summary: "Detect telepathy/magical messages in analyze range (Sense Motive DC 20+Will, auto if scrutinized) and eavesdrop 1 min (Will negates; 1 skill leverage bypasses)."
 ---
 
 **Prerequisites:** Sense Motive 5 ranks, Investigation sphere.

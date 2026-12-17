@@ -4,6 +4,7 @@ name: "The Bonds Forged In War"
 tier: "basic"
 tags:
   - "act"
+summary: "Act delaying emotion effects, stacking attack/damage when allies are hit, granting temp HP, and 1-min DR 1 (+1/3 ranks) staying conscious at 0 HP or below."
 ---
 
 You speak of the bonds forged between a small group of soldiers; as the group slowly dwindles, their ferocity and determination grows.

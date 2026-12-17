@@ -3,6 +3,7 @@ id: "foretell"
 name: "Foretell"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony performs automatic writing (commune at 4 power and 10 ranks); rite grants +2 (+1/6 ranks) insight to saves, skills, and AC vs 1 foe for 10 min."
 ---
 
 **Ceremony**: This functions as the automatic writing occult skill unlock (ignoring the normal weekly limit), except that the augury pertains to an event up to 1 hour per associated rank in the future.

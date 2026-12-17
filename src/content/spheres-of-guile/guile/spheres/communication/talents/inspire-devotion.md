@@ -3,6 +3,7 @@ id: "inspire-devotion"
 name: "Inspire Devotion"
 tier: "advanced"
 tags: []
+summary: "Appeal to a major motivation with Diplomacy past helpful to grant a relationship motivation for 1 hr/rank (1 round on Will save; major at 15 ranks)."
 ---
 
 **Prerequisites:** Diplomacy 10 ranks, Communication sphere.

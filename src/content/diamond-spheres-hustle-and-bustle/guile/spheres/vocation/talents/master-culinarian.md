@@ -3,6 +3,7 @@ id: "master-culinarian"
 name: "Master Culinarian"
 tier: "advanced"
 tags: []
+summary: "Increase Expert Culinarian's +2 ability bonus to +4 alchemical, delaying nauseated by 1 round (Hearty Meal) or letting Stimulating Brew be drunk as a standard action."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Culinarian (specialty), Expert Culinarian), Profession (baker, brewer, or cook) 10 ranks.

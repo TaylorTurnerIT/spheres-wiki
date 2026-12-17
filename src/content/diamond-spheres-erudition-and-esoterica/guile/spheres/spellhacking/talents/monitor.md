@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "utility"
   - "hack"
+summary: "Hack a magic item to learn its wielder's direction, distance, and conditions as a swift action, and assess health or sense emotion using associated ranks."
 ---
 
 **Target:** A magic item.

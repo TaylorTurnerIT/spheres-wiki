@@ -3,6 +3,7 @@ id: "spirit-reaver"
 name: "Spirit Reaver"
 tier: "basic"
 tags: []
+summary: "Act in surprise rounds and attack haunts; while attuned, weapons gain ghost touch (and limning vs invisible for 1 leverage with Preternatural Intuition)."
 ---
 
 You can always act in a surprise round against a haunt. You can also spend a standard action to make a single weapon attack against a haunt, although doing so only deals its weapon damage dice plus any enhancement bonus it possesses (if any).

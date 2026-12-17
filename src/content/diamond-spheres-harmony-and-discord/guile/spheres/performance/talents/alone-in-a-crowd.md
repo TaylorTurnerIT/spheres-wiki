@@ -4,6 +4,7 @@ name: "Alone in a Crowd"
 tier: "basic"
 tags:
   - "act"
+summary: "Act granting +1 (+1/10 ranks) attack/damage when isolated, rerolls on ally misses, and a 3-round +2 (or +4 lone wolf) AC, save, attack, and damage finale."
 ---
 
 Usually depicted through the allegory of a wolf pack, you weave a story of the destructively thin line of self-sufficiency and hyper independence.

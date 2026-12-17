@@ -4,6 +4,7 @@ name: "Wilderness"
 tier: "base"
 tags:
   - "package"
+summary: "Gain Conditioning acclimation boosting Con checks, hazard saves, and nonlethal or environmental DR while preventing armor-heat fatigue."
 ---
 
 You gain the following acclimation:

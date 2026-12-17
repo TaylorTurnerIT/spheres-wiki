@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "sabotage"
   - "utility"
+summary: "Sabotage (DC 25) makes a key sabotage locks/portals, a tool produce broken work that looks fine, or an item break interacted objects (if check >= 20 + hardness)."
 ---
 
 **Target:** a tool, key, or other item used to interact with objects

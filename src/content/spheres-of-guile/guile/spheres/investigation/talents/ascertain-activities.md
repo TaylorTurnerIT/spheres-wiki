@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "analyze"
   - "utility"
+summary: "Analyze (Perception/Sense Motive) a creature's past 24 hours (or 1+ hr window) in 6-hr activity tiers, or 4-hr specific activities on detailed (+5 DC)."
 ---
 
 **Analyze Skills:** Perception or Sense Motive;

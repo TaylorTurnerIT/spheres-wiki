@@ -4,6 +4,7 @@ name: "Encouraging Jaunt"
 tier: "basic"
 tags:
   - "dance"
+summary: "Grant dancers +2 (+1/5 ranks) morale to Acrobatics, Perform, and Sleight of Hand, plus sharing morale bonuses 1/round (2 + 1/4 ranks/day per effect)."
 ---
 
 All dancers gain a +2 morale bonus on Acrobatics, Perform, and Sleight of Hand checks, increasing by 1 per 5 ranks in the associated skill you possess.

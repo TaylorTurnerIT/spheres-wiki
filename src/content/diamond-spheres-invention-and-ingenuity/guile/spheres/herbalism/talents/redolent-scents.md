@@ -3,6 +3,7 @@ id: "redolent-scents"
 name: "Redolent Scents"
 tier: "basic"
 tags: []
+summary: "Restrict aromas to allies, enemies, or a creature type, and optionally change Fortitude saves to mind-affecting Will saves."
 ---
 
 *The sense of smell is a powerful yet fine-tuned sense, which can be tailored to allow for greater flexibility.*

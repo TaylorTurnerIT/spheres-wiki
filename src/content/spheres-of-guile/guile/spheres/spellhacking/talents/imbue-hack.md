@@ -4,6 +4,7 @@ name: "Imbue Hack"
 tier: "basic"
 tags:
   - "hack"
+summary: "Implant another hack talent into an activated magic item or bypassed trap, applying it to the next compatible effect produced."
 ---
 
 **Target:** A magic item that can be activated or a magic trap you have bypassed

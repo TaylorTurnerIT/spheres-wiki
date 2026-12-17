@@ -4,6 +4,7 @@ name: "Snapping Implement"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Sabotage (DC 20/25) breaks a weapon or tool on use, dealing 1d4/2 Disable Device ranks damage (Reflex half; -1 die if no damage type) to the wielder."
 ---
 
 **Target:** any weapon or tool

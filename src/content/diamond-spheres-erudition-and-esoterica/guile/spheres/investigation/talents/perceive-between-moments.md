@@ -3,6 +3,7 @@ id: "perceive-between-moments"
 name: "Perceive Between Moments"
 tier: "advanced"
 tags: []
+summary: "Spend 2 skill leverage as a free action to gain 1d3 (+1 at 20 ranks) rounds of mental-only actions and astral movement within analyze range."
 ---
 
 **Prerequisites:** Perception 15 ranks, associated skill 15 ranks, Investigation sphere.

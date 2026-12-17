@@ -7,6 +7,7 @@ tags:
   - "contemplation"
   - "control"
   - "utility"
+summary: "Maintain meditate while asleep to perform a planned physical task for 1 hr + 1 hr/5 ranks (full sleep and 2x craft/profession with Physiological Mastery)."
 ---
 
 You can maintain your meditate approach even after you fall asleep (the only time this talent functions). You are not immobilized while you sleep and can take one planned, methodical physical activity during sleep while still getting the benefits of rest as long as you meditate. You cannot react to unexpected problems, or interact with other creatures beyond simply keeping a casual pace behind someone, or use most Charisma-, Dexterity-, or Intelligence-based skills (other than taking 10 or making prolonged use of Craft, Disable Device, Perform, or Profession you planned out while awake). You could perform simple labor or travel a safe route you are familiar with.

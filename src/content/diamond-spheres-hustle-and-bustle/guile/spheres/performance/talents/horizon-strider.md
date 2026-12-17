@@ -4,6 +4,7 @@ name: "Horizon Strider"
 tier: "advanced"
 tags:
   - "dance"
+summary: "Grant +10 ft to your non-land speeds and share your burrow/fly/swim speeds (or +10 ft if already possessed) with dancers, lingering 1 round outside."
 ---
 
 **Prerequisites:** Performance sphere (dance) package, associated skill 8 ranks.

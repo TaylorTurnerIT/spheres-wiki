@@ -3,6 +3,7 @@ id: "vacuous-respiration"
 name: "Vacuous Respiration"
 tier: "advanced"
 tags: []
+summary: "Inhale 10 ft + 5 ft/5 ranks of an area effect as a standard or endure action, hold it up to 1 min/rank, and exhale it as a close-range cone."
 ---
 
 **Prerequisites:** Body Control sphere (Breath Control), associated skill 5 ranks.

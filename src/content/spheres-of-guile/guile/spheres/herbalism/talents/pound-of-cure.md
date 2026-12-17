@@ -3,6 +3,7 @@ id: "pound-of-cure"
 name: "Pound Of Cure"
 tier: "advanced"
 tags: []
+summary: "Apply 2 tinctures as a standard action, and spend 1 skill leverage when preparing concoctions to make one apply as a swift action."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Herbalism sphere.

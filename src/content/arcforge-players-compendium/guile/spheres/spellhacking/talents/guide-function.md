@@ -4,7 +4,7 @@ name: "Guide Function"
 tier: "basic"
 tags:
   - "hack"
-
+summary: "Hack a magic item so its user rolls d20 twice on the next attack or magic skill check (+1 roll per 5 ranks) and you choose the result."
 ---
 
 **Target:** one magic item

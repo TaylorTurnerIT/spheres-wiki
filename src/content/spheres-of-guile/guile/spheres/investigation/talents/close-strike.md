@@ -4,6 +4,7 @@ name: "Close Strike"
 tier: "basic"
 tags:
   - "apply"
+summary: "Apply +2 (+1/5 ranks) to confirm crits and glancing hits on misses by <=5, or expend as free action (1/round) to reroll an attack until higher."
 ---
 
 You gain a +2 insight bonus to attack rolls made to confirm critical hits against the analyzed creature, increasing by 1 for every 5 ranks you possess in the associated skill.

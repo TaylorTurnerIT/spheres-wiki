@@ -4,6 +4,7 @@ name: "Controlled Descent"
 tier: "basic"
 tags:
   - "pathing"
+summary: "Extend all pathing 1,000 ft (+1,000 ft/5 ranks) vertically, and use as an immediate action so allies shift fall speed 50 ft/rd (+50/2 ranks) and glide."
 ---
 
 The effects of any of your *pathing* effects extend vertically out to 1,000 feet above and below the square you select, plus an additional 1,000 feet for every 5 ranks you possess in an associated skill.

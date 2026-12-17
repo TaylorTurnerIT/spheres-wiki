@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Reveal a plan (full-round action, or free with fast disguise) for a negligible item or minor secret learned in disguise, rolling Sleight of Hand if stolen."
 ---
 
 You can reveal a plan to be a useful item you prepared or stole or a minor secret you learned in disguise. Suitable items include any clothing or equipment for looking the part of a disguise. You can spend one plan to reveal one item of negligible value or piece of information you could have reasonably gained from observing as an ordinary bystander or in a disguise that would not have been studied closely. These might include having a copy of a key you could have stolen from someone in a city street, knowing a password from shadowing a guard talking off-duty, or having a guard uniform stolen from a laundress. If you produce a disguise this way, you can reveal the plan as part of applying it with fast disguise. If you produce any other stolen item, revealing it is a full-round action.

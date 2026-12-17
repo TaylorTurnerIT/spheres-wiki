@@ -4,6 +4,7 @@ name: "Master Socialite"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Upgrade Expert Socialite: free-toggle close gaze charm, first game-of-chance reroll free (no scaling cost), or permanent innkeeper ingratiation and 10-min gossip."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Socialite (specialty), Expert Socialite), Profession (courtesan, innkeeper, or gambler) 10 ranks.

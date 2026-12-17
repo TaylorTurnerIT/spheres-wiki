@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "artwork"
+summary: "Unlock skill leverage and gain specialized flourishes or artworks for jewelry, literature, tattoos, musical instruments, or visual arts."
 ---
 
 You unlock skill leverage with one of the skills listed below. Additionally, you gain the following benefits if you have unlocked skill leverage with the appropriate skill (as listed below):

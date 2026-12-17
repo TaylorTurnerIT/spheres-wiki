@@ -6,6 +6,7 @@ tags:
   - "harvest"
   - "supernatural"
   - "utility"
+summary: "Refine DC 20 entrails (1 min, 70% + 1%/rank, max 90%) for 1-day weal/woe (Potency: 1-week, or 1 leverage for advice) or a divination-boosting talisman."
 ---
 
 **Prerequisites:** Survivalism sphere, associated skill 5 ranks.

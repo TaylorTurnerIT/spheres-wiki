@@ -3,6 +3,7 @@ id: "vivid-creativity"
 name: "Vivid Creativity"
 tier: "advanced"
 tags: []
+summary: "Spend 1 skill leverage to make an artwork work like a gaze attack (Will negates for 1 round), lasting while visible + 1 round (or 1 minute by outwitting)."
 ---
 
 **Prerequisites:** Associated skill 8 ranks, Artifice sphere (artwork) package.

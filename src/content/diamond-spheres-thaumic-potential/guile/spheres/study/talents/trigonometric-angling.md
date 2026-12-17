@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "theory"
   - "research"
+summary: "Research on ranged/siege/physics lowers weather attack penalties by notions; spend notions to bounce ranged shots off surfaces or ignore range/weather."
 ---
 
 As long as your research topic is about ranged or siege weapons or physics, you can work out a way of mitigating any extraneous circumstances. You reduce any penalties to ranged attack rolls you may suffer due to wind (or similar weather conditions, such as rain) by an amount equal to the number of notions this research has.

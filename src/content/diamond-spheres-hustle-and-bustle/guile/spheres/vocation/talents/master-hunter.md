@@ -3,6 +3,7 @@ id: "master-hunter"
 name: "Master Hunter"
 tier: "advanced"
 tags: []
+summary: "Upgrade Expert Hunter: 4x water tremorsense and swift 1-leverage water sense, failed-crit max damage and d8/d10 precision, or +ranks auto-spot DC and +1 trap die step."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Hunter (specialty), Expert Hunter), Profession (butcher, fisherman, or trapper) 10 ranks.

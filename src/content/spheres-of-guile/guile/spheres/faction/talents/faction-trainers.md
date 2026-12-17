@@ -4,6 +4,7 @@ name: "Faction Trainers"
 tier: "basic"
 tags:
   - "retainer"
+summary: "Hire trainers to retrain you, train animals, or spend 1 authorization for a 6-hour (1-hour at 10 ranks) crash course unlocking and granting +1 skill leverage."
 ---
 
 You gain the following requisition options:

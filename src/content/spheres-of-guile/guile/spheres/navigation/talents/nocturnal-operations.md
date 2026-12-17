@@ -4,6 +4,7 @@ name: "Nocturnal Operations"
 tier: "advanced"
 tags:
   - "acclimation"
+summary: "Grant Darkness Preparation (low-light and 30-ft darkvision, +30 ft/5 ranks >5) or Light Rest (no sleep Perception penalty, 6-hr rest down to 2 hrs)."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Navigation sphere.

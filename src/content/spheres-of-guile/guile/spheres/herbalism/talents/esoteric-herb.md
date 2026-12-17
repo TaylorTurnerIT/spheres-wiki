@@ -3,6 +3,7 @@ id: "esoteric-herb"
 name: "Esoteric Herb"
 tier: "advanced"
 tags: []
+summary: "Gather 1 esoteric herb per batch to reroll any d20 within 1 hr as a free action, double a tonic for 1 min, or extend a tincture 10x."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Herbalism sphere.

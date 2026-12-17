@@ -3,6 +3,7 @@ id: "breathtaking-utterance"
 name: "Breathtaking Utterance"
 tier: "advanced"
 tags: []
+summary: "Outwit when inflicting dumbfounded/shocked (Will negates) to force breath-holding (no speech/verbals); spend 2 skill leverage to prevent auto-stabilizing."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Bluster sphere.

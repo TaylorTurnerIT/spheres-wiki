@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tincture (2 herbs/1 intense, 10 min) grants +1 (+1/6 ranks) initiative, removes fatigue/exhaustion once, and grants 8-hr rest benefits, plus twists."
 ---
 
 **Cost:** 2 herbs or 1 intense herb

@@ -4,6 +4,7 @@ name: "Missionary"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Gain the religious conversion bonus every time you convert an NPC (or +2 sacred/profane to a chosen skill if unlisted)."
 ---
 
 **Prerequisites:** Communication Sphere

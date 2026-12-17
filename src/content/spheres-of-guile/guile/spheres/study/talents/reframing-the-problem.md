@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "complication"
   - "utility"
+summary: "Complication on item plans (Knowledge/Lore DC 20+CR) produces a seemingly wrong item with +2 (+1/5 ranks) circumstance bonus on success (useless on fail)."
 ---
 
 You can apply this complication to a plan talent that produces an item. When you reveal the chosen plan talent, you may produce an item that seems wholly inappropriate for the situation (though must still be normally acquired using the plan talent), and attempt a Knowledge or Lore check (related to either the problem or the wrong item) with a DC equal to 20 + the CR of the enemy or hazard most directly related to the problem you are solving.

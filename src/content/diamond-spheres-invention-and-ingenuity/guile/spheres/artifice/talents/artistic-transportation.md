@@ -6,6 +6,7 @@ tags:
   - "artwork"
   - "flourish"
   - "utility"
+summary: "Spend 1 skill leverage (+1 if unfamiliar) and special maintenance to create an artwork with operative modifier uses that teleports engagers to a chosen location."
 ---
 
 **Prerequisites:** Artifice sphere, Craft (books, carpentry, cloth, glass, jewelry, paintings, pottery, sculptures, or stonemasonry) 10 ranks.

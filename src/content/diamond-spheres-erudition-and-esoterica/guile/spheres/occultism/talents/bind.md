@@ -3,6 +3,7 @@ id: "bind"
 name: "Bind"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony traps creatures in difficult terrain for 24 hrs (Will negates, hourly save); rite entangles 1 min and dazes 1 round (stun/paralyze/extend via power)."
 ---
 
 This is a curse effect.

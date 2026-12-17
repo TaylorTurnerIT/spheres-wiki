@@ -6,6 +6,7 @@ tags:
   - "theory"
   - "research"
   - "utility"
+summary: "Research on a group checks local presence in 10 min; spend notions to gauge member HD tiers, learn allied/rival groups, or uncover legends."
 ---
 
 As long as your research topic is a specific group of creatures, such as a notable district, faction, cult, etc., you can try to deduce the movements and methods of the group or area. You can spend 10 minutes either interacting with nearby individuals or by investigating to learn if anyone from the specified group has been within the area, and the rough actions they took.

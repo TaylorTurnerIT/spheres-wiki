@@ -3,6 +3,7 @@ id: "collaborative-performance"
 name: "Collaborative Performance"
 tier: "basic"
 tags: []
+summary: "Let allies trigger act finales, linger a scene (immediate), swap dancer spaces, or maintain your instrumental, and expend inspiring lyrics yourself for any ally in range."
 ---
 
 If you possess the (act) package, an ally within the act’s area can spend the associated action of a finale to activate it. When the effects of an act’s scenes would end (such as by activating the act’s finale), an ally within the act’s area can spend an immediate action to allow the effects of one of the act’s scenes to linger for 1 round after it would normally end.

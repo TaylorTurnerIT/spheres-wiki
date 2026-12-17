@@ -4,6 +4,7 @@ name: "Counterargument"
 tier: "basic"
 tags:
   - "approach"
+summary: "Adopt as a swift action for +2 (+1/5 ranks) vs disorientation/confusion and immediate Will-save shock counter; spend 1 skill leverage for standard perplex."
 ---
 
 You can adopt this approach as a swift action. You gain a +2 insight bonus to saving throws against (or to the DC to affect you with) effects that would give you a disorientation condition or the confused condition, increasing by 1 per 5 ranks in the associated skill.

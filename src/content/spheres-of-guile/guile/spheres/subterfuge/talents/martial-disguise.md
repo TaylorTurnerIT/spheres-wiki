@@ -4,6 +4,7 @@ name: "Martial Disguise"
 tier: "basic"
 tags:
   - "disguise"
+summary: "Use Disguise to pose a menace, disguise armor/weapons, reduce nonproficiency penalties on incorporated gear (+1 weapon/4 ranks), and feint faster at 6/11 Bluff."
 ---
 
 You appear to be a highly trained warrior. You can use Disguise in place of Intimidate to pose a menace (page 51) or to make an opponent overestimate you with their skill check to assess your proficiency. You easily disguise armor you wear so that it appears to be up to one step heavier with no penalty to your Disguise check by incorporating bits of metal and strategically placed tabards or other obfuscation. You can also disguise weapons you wear or carry as other weapons at no penalty as long as they use the same number of hands.

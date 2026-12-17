@@ -4,6 +4,7 @@ name: "Jagged Surface"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Sabotage (DC 15 + hardness) turns 1-4 (+1/5 ranks) 5-ft squares into difficult terrain that attacks touching creatures for 1d6 (+1d6/4 ranks) and slows/penalizes."
 ---
 
 **Target:** A contiguous section of surface with solid components or plants (such as a rock cliff or floor but not sand or snow) with an area of one to four 5-foot squares plus an additional 5-foot square per 5 ranks in an associated skill.

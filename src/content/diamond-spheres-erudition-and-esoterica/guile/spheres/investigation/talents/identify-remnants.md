@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "utility"
   - "analyze"
+summary: "Analyze blood/remains (Heal/Perception/Survival, DC 20+CR) for race, age, gender, and rough actions, or exact time, weapon/spell, and movements on detailed (+5 DC)."
 ---
 
 **Analyze Skills:** Heal, Perception, or Survival

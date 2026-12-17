@@ -4,6 +4,7 @@ name: "Toxicologist"
 tier: "base"
 tags:
   - "package"
+summary: "Create only tainted concoctions, must choose tainted herb with herbal lore, and gain one concoction talent."
 ---
 
 **Prerequisites:** Herbal package.

@@ -4,6 +4,7 @@ name: "Maritime Acclimatization"
 tier: "basic"
 tags:
   - "acclimation"
+summary: "Grant Depth Stalker or Tide Strider acclimations for underwater vision, water saves, Swim speed movement, current control, and nautical bonuses."
 ---
 
 You may select the following acclimation benefits:

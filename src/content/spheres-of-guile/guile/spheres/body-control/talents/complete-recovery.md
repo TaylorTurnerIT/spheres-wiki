@@ -3,6 +3,7 @@ id: "complete-recovery"
 name: "Complete Recovery"
 tier: "advanced"
 tags: []
+summary: "Heal all ability damage and penalties to one score on rest, and remove 1 permanent negative level (or regenerate a body part at 15 ranks) once/week."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Body Control sphere (Optimal Recovery).

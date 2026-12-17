@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "plan"
   - "utility"
+summary: "Spend a plan and 1 skill leverage after contact to know the fastest path to a target within 1 mile/rank for 24 hours (Survival/Knowledge vs secrets)."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Navigation sphere.

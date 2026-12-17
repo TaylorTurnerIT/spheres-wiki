@@ -4,7 +4,7 @@ name: "Arsenal Of Upgrades"
 tier: "advanced"
 tags:
   - "supply"
-
+summary: "Requisition locally available cybertech or grafts, plus a temporary doctor with a retainer's primary Heal modifier to perform the installation."
 ---
 
 **Prerequisite:** Faction sphere.

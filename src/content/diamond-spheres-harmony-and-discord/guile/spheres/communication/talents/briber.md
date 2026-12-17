@@ -4,6 +4,7 @@ name: "Briber"
 tier: "basic"
 tags:
   - "utility"
+summary: "Treat bribe targets as 2 levels lower (+1 + 1/5 ranks with 1 leverage), gain +2 (+1/5 ranks) to bribe or bargain with conjured creatures, and avoid 1st refusal penalty."
 ---
 
 Whenever you bribe a creature, you treat their level as being 2 lower for determining how many gold pieces they expect (see bribes). You can spend 1 use of skill leverage when attempting to bribe a creature to treat their level as being 1 additional lower, plus 1 per 5 ranks in the sphere’s associated skill you possess.

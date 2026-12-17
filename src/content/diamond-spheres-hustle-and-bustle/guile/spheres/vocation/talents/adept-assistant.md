@@ -4,6 +4,7 @@ name: "Adept Assistant"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Use Profession (librarian, shepherd for beasts, or courtesan) to aid another and gain monster-ability loopholes, larger-foe CMB/CMD, or rest/temp HP buffs."
 ---
 
 **Specialty Skills:** Profession (courtesan, librarian, shepherd)

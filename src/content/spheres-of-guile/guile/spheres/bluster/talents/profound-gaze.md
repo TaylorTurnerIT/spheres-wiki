@@ -3,6 +3,7 @@ id: "profound-gaze"
 name: "Profound Gaze"
 tier: "advanced"
 tags: []
+summary: "Bypass language barriers and fear/emotion/mind-affecting immunities (+5 save/DC) for skill talent emotion effects and quip visually via Meaningful Look."
 ---
 
 **Prerequisites:** Associated skill 3 ranks, Bluster sphere (Meaningful Look).

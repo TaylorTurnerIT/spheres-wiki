@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "act"
   - "supernatural"
+summary: "Act trading -4 vs emotion for temp HP, immediate save boosts, emotion-save temp HP refresh, and 1-round all-damage vulnerability (Will) + mind immunity finale."
 ---
 
 **Prerequisites:** Associated skill 8 ranks, Performance sphere (act) package.

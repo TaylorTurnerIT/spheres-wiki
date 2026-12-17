@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "spell-like"
   - "utility"
+summary: "Use a faction token 3/day for whispering wind or animal messenger (sending at 10 ranks) to deliver requisitions within 16 miles (150 with Travel Papers)."
 ---
 
 **Prerequisites:** Associated skill 3 ranks, Faction sphere.

@@ -3,6 +3,7 @@ id: "performance-mastery"
 name: "Performance Mastery"
 tier: "basic"
 tags: []
+summary: "Add a scene and reduce one scene/finale action in acts, swap talents or dual-apply dances and two-handed instrumentals, or dual-target lyrics for +1 action step."
 ---
 
 If you possess the (act) package, whenever you begin an act, you can choose a single scene from a different (act) talent you possess; your act has the chosen scene. You cannot choose a scene that requires a previous scene or the other act’s approach to function (such as the Pity the Weak scene from The Lowly Peasant talent). Additionally, you can choose a single scene or the finale from your act when you begin it (including one you added from this talent); the action cost to complete the scene is reduced by one step (full-round to standard, standard to move, move to swift, swift to free).

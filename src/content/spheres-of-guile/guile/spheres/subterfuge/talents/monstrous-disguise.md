@@ -4,6 +4,7 @@ name: "Monstrous Disguise"
 tier: "basic"
 tags:
   - "disguise"
+summary: "Disguise light/hide armor as natural armor and incorporate weapons as fake natural weapons (extra per 4 ranks), gaining faster feints at 6 and 11 Bluff ranks."
 ---
 
 You appear to be a dangerous creature, typically a particularly bestial humanoid. You can use animal skins or similar material to disguise light armor or hide armor as natural armor at no penalty. You can use animal claws or similar elements so that you appear to have natural weapons. As part of creating the disguise, you can create the appearance of a natural weapon and can include a number of those fake weapons equal to your number of arms. You can attack with any of them, but they are manufactured weapons and not natural weapons. For every 4 ranks in the associated skill you possess, you can create the appearance of an additional natural weapon.

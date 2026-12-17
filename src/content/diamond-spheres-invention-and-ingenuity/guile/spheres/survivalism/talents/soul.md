@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "harvest"
   - "supernatural"
+summary: "Spend 1 leverage and a 1,000 gp/HD gem to harvest a soul (Will negates, DC 25), spending 1 leverage to question/summon it (Potency) or making a life-saving talisman."
 ---
 
 **Prerequisites:** Survivalism sphere (harvest) package, associated skill 15 ranks.

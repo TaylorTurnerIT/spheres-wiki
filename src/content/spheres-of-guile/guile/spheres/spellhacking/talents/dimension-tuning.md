@@ -4,6 +4,7 @@ name: "Dimension Tuning"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack an area effect to +50% dimensions at -25%/-50% duration/numeric effect; at 10 ranks, take twice to double or halve dimensions."
 ---
 
 **Prerequisites:** Associated skill 5 ranks.

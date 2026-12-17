@@ -4,6 +4,7 @@ name: "Stunning Pronouncement"
 tier: "basic"
 tags:
   - "quip"
+summary: "Quip (must outwit; Will negates) stuns 1 round, and an optional motivated Bluff troubling claim staggers 1d4+1 rounds regardless of save."
 ---
 
 **Prerequisite:** Bluff 10 ranks.

@@ -4,6 +4,7 @@ name: "Occult Countermeasures"
 tier: "basic"
 tags:
   - "acclimation"
+summary: "Grant Mental Preparations (+2 + 1/8 ranks vs fear and demoralize) or Tomb Raider (+2 + 1/8 ranks vs curses, haunts, and magic traps)."
 ---
 
 You may select the following acclimation benefits:

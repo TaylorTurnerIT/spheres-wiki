@@ -4,6 +4,7 @@ name: "Expert Administrator"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Adopt a supernatural standard approach: touch to sense guilt (Will negates, 1 leverage bypasses immunity) or talk with texts and 1-leverage restore books."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Administrator (specialty)), Profession (barrister, clerk, scribe, or librarian) 5 ranks.

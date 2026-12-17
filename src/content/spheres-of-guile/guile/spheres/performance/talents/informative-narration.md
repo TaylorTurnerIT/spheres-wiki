@@ -6,6 +6,7 @@ tags:
   - "instrumental"
   - "lyric"
   - "utility"
+summary: "Instrumental grants +3 (+1/5 ranks) vs disorientation, +1 taught bonus, and 1 leverage skill unlock; lyric grants 1 temp leverage (1/day, or spend 1 leverage to bypass)."
 ---
 
 When used as an instrumental, allies within the area gain a +3 morale bonus to saving throws against effects that would give them any disorientation condition (and to the DC to affect them with such effects), increasing by 1 per 5 ranks in this package’s associated skill.

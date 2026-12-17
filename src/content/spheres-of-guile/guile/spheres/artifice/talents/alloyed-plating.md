@@ -4,6 +4,7 @@ name: "Alloyed Plating"
 tier: "basic"
 tags:
   - "flourish"
+summary: "Apply a second material to an object for half its crafting cost, gaining its DR bypass, best hardness/hp, and abilities (if <=500 gp or 10+ ranks)."
 ---
 
 As part of applying this flourish, you plate, reinforce, or otherwise apply a second material to the crafted object—this requires you to spend half the normal cost required to create the object of the chosen material (for example, applying mithral to a chain shirt would cost 500 gp). You can choose a material that would normally be unable to be made into the crafted object (such as adding glass to armor, or bone to a weapon).

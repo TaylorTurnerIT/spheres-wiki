@@ -4,6 +4,7 @@ name: "Aeronautical Adaptation"
 tier: "basic"
 tags:
   - "acclimation"
+summary: "Grant Cyclone-Sturdy or Tempest-tost acclimations for wind fly speed bonuses, free 180-degree turns, wind size scaling, and sonic/electricity saves."
 ---
 
 You may select the following acclimation benefits:

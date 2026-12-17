@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Immediate-action plan reveals a previously held item is actually stored elsewhere or planted on a creature via a Stealth, Sleight of Hand, or Disguise check."
 ---
 
 You can reveal this plan as an immediate action by revealing that an item that you once possessed is no longer in your possession. You decide when the plan is revealed where the item is actually located—this could be a location you generally frequent (such as a personal abode) or an ally, but you must not have used such an object since you last frequented the area.

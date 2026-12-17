@@ -4,6 +4,7 @@ name: "Wild Wit"
 tier: "basic"
 tags:
   - "acclimation"
+summary: "Grant Natural Shroud or Terrain Sense acclimations for terrain Stealth ambush bursts, environmental sight, and wilderness package bonuses."
 ---
 
 You may select the following acclimation benefits:

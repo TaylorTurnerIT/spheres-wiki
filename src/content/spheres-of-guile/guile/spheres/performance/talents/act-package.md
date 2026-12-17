@@ -4,6 +4,7 @@ name: "Act Package"
 tier: "base"
 tags:
   - "package"
+summary: "Start an act as a provoking move-action approach in a 20-ft (+5 ft/5 ranks) radius up to 1 minute, letting allies complete scenes to unlock a finale."
 ---
 
 You can begin an act as a move action by adopting the approach associated with it. Starting an act provokes attacks of opportunity. An act grants its effects to all enemies or allies within a 20-foot radius + 5 feet per 5 ranks in this package’s associated Perform skill for as long as the act is active, up to a maximum of 1 minute.

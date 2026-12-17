@@ -4,6 +4,7 @@ name: "Vestigial Image"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Spend 1 skill leverage when tracking a creature to receive a clear mental image of it at that moment, usable with Investigation analyze."
 ---
 
 **Prerequisites:** Survival 5 ranks, Navigation sphere (Tracking Expert).

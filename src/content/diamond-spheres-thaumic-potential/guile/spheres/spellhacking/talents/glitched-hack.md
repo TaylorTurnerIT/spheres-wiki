@@ -3,6 +3,7 @@ id: "glitched-hack"
 name: "Glitched Hack"
 tier: "basic"
 tags: []
+summary: "Spend 1 skill leverage or take 2 points of ability burn to bypass the 24-hour lockout after failing or targeting an item/effect with hack magic."
 ---
 
 Whenever you attempt to hack magic a target that you have already attempted to target within the last 24 hours, you can either spend 1 use of skill leverage or suffer 2 points of ability burn to your operative ability modifier to ignore the 24 hour limit for the next time they hack the effect or item.

@@ -3,6 +3,7 @@ id: "peaceful-resolution"
 name: "Peaceful Resolution"
 tier: "basic"
 tags: []
+summary: "Make Diplomacy requests as a move or standard action, or spend 1 skill leverage to shift attitude in 1 round and force Will saves to attack for 1 min."
 ---
 
 You can attempt Diplomacy checks to make requests as a move or standard action and can make reasonable requests of hostile creatures even without appealing to motivations. In combat, hostile creatures generally only consider requests to establish rules of battle, such as neither side attacking neutral or helpless targets.

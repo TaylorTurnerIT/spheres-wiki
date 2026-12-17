@@ -4,6 +4,7 @@ name: "Necrotic Suffusion"
 tier: "advanced"
 tags:
   - "tonic"
+summary: "Tonic (2 herbs) reverses the imbiber's reaction to positive and negative energy, plus twists."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Herbalism sphere.

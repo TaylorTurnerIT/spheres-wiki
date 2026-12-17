@@ -5,6 +5,7 @@ tier: "base"
 tags:
   - "package"
   - "harvest"
+summary: "Refine a DC 15 talisman granting +1 luck (+1 per 5 ranks with Potency) to saves and skill checks against creatures of its associated type or subtype."
 ---
 
 **Refinement DC:** 15

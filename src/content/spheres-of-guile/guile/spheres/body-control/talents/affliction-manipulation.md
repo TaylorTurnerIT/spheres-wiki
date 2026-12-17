@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Prolong disease/poison frequency by ranks with +1/2 ranks saves, and as a clarity talent excrete or expel cured doses as a move action."
 ---
 
 While you meditate, as a (control) talent you can prolong the frequency of a disease or poison affecting you by your ranks in the associated skill (measured in the disease or poison’s usual time units). For example, a poison with a frequency of 1 minute would increase its frequency to 4 minutes if you have 3 ranks in Escape Artist. You add half your associated skill ranks as a bonus to your saving throws against disease, drug, and poison effects (minimum +1).

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "hack"
   - "utility"
+summary: "Hack a magic item to auto-resize for its wielder, toggle torchlight/item glow (swift/free), or swap double-weapon enchantments with Shift Enchantment."
 ---
 
 **Target:** A magic item.

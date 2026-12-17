@@ -4,6 +4,7 @@ name: "Instrumental Package"
 tier: "base"
 tags:
   - "package"
+summary: "Play an instrument (standard action, move to maintain) for a 30-ft aura of mind-affecting emotion auditory effects (Will negates 1 round), fatiguing after 10 minutes."
 ---
 
 As a standard action, you can play an instrument to create a 30-foot radius area centered on you that moves as you do, applying a single (instrumental) talent to the area. An instrumental must be maintained each turn as a move action, which does not provoke attacks of opportunity. For every 10 minutes that an instrumental is maintained, you become fatigued; you cannot begin an instrumental while exhausted.

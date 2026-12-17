@@ -6,6 +6,7 @@ tags:
   - "theory"
   - "research"
   - "utility"
+summary: "Research on teleport/planes gives landmark familiarity in 1 min (within 100 mi, -25 mi/notion); spend notions for +CL distance or tighter planar arrival."
 ---
 
 As long as your research topic is about teleportation spells or the planes, you can provide more stability or potency to teleportation attempts. This research begins with one notion if your research topic requires a Knowledge (geography) or Knowledge (planes) check.

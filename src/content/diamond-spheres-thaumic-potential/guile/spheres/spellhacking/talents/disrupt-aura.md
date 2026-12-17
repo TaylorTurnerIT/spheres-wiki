@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "hack"
   - "utility"
+summary: "Hack an object or effect (or creature with Biothaumic Hacking) for 1 day/rank to spoof or hide its magic aura and caster signature (MSC DC 11 + ranks to pierce)."
 ---
 
 **Target:** An object or magical effect.

@@ -4,6 +4,7 @@ name: "Astral Preparation"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Make dredged areas force effects affecting incorporeal foes, or spend 2x harvest time to gather absent or non-corporeal components (harmlessly if Humane)."
 ---
 
 **Prerequisites:** Survivalism sphere, associated skill 5 ranks.

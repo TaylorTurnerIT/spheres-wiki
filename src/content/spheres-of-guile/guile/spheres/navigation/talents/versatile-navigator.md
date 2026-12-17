@@ -3,6 +3,7 @@ id: "versatile-navigator"
 name: "Versatile Navigator"
 tier: "basic"
 tags: []
+summary: "Acclimate ranks + operative modifier targets, swap a touched acclimation as a standard action, and maintain two pathings or apply two as a full-round action."
 ---
 
 *You are adept at preparing a large group for the environments ahead.*

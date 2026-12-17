@@ -4,6 +4,7 @@ name: "Sabotage Item"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack up to operative modifier magic items to trigger one of your mishap talents instead of their normal effect on next or triggered activation."
 ---
 
 **Target:** A magic item

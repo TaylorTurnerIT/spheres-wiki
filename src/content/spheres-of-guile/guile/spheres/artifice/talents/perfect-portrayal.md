@@ -7,6 +7,7 @@ tags:
   - "flourish"
   - "supernatural"
   - "utility"
+summary: "Transfer consciousness into likeness artworks as a standard action (return as immediate) to observe/speak, or bind your soul at 15 ranks with 1 negative level."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Artifice sphere (artwork) package.

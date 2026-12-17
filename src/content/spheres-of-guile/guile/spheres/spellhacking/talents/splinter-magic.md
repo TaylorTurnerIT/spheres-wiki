@@ -4,6 +4,7 @@ name: "Splinter Magic"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a targeted 5+ round effect to add a valid target in range (single-target effects grant +2 save/SR and last 1/5 remaining duration)."
 ---
 
 **Target:** A magical effect with at least one target, a duration of at least 5 rounds, and a range greater than personal

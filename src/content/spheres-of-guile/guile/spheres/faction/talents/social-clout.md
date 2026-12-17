@@ -4,6 +4,7 @@ name: "Social Clout"
 tier: "basic"
 tags:
   - "utility"
+summary: "Improves community starting attitude by 1 step and expands your requisition area by associated ranks, requiring weekly public appearances to maintain."
 ---
 
 Your status in your faction also confers upon you clout in a wider community. Depending on your faction and title, you might be a councilor, a well-established trader, a courtier, a religious leader, or even a noble. Your social clout ensures you are recognized and respected in your community and the surrounding area. The community and area you have clout is determined by your position in your faction and circumstances, but as a rule of thumb, you have clout in an area determined on the table below by the number of ranks in the associated skill you possess. Your community could be the entire settlement, a rural region, or a part of a larger settlement. You must typically be publicly seen serving in your role at least weekly to maintain your clout.

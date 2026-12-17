@@ -4,6 +4,7 @@ name: "Repurpose Defense"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack an AC or DR effect (CL <= ranks) for 1 rd/rank, swapping AC into 1/2 saves or DR/magic (adamantine at 8 ranks), or DR into 1/4 natural armor or saves."
 ---
 
 **Target:** A magic item or magical effect with caster level no greater than your associated skill ranks that grants a continuous bonus to AC (not to AC against certain attacks or for certain purposes) or continuous damage reduction

@@ -3,6 +3,7 @@ id: "expert-handler"
 name: "Expert Handler"
 tier: "advanced"
 tags: []
+summary: "Halve animal training time, Intimidate animals/vermin with Handle Animal, ignore non-animal DC penalties, and calm hostile animals via full-round wild empathy."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Handler (specialty)), Profession (farmer, shepherd, or stablemaster) 5 ranks.

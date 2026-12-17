@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Spend a plan to acquire temporary mounts or vehicles worth up to 100 gp + 20 gp x associated ranks squared until you next prepare plans."
 ---
 
 You are able to secure some manner of vehicular passage for yourself and your companions. Making this plan could involve negotiating with a local patron, taming wild animals, or constructing a transport for yourself. You can spend one plan to obtain some form of vehicle or mount that you could feasibly access, with a value up to 100 gp + 20 gp x your ranks in one of your associated skills squared.

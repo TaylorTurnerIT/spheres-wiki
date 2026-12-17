@@ -6,6 +6,7 @@ tags:
   - "assist"
   - "rapport"
   - "utility"
+summary: "Grant +1 (+1/6 ranks) competence on trained rapport aid another, and spend 1 skill leverage as a free off-turn action to reroll a failed aided check."
 ---
 
 Your allies are quick to view their efforts from another perspective when collaborating with a skill. When any creature that shares your *rapport* successfully uses the aid another action with a skill they are trained in, they grant an additional +1 competence bonus on the aided check. The bonus increases by 1 for every 6 ranks you possess in the associated skill.

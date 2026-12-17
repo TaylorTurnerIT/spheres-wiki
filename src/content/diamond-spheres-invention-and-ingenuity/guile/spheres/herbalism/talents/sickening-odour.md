@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Aroma (2 herbs/1 tainted or sour, 1 min) sickens creatures in area plus 1 min (Fort negates, 24-hr immunity on save), plus twists."
 ---
 
 **Cost:** 2 herbs or 1 tainted or sour herb.

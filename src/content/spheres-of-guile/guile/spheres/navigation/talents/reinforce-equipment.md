@@ -4,6 +4,7 @@ name: "Reinforce Equipment"
 tier: "basic"
 tags:
   - "acclimation"
+summary: "Acclimate 10 lbs/rank of objects with Emergency Backup (temp HP, delayed brokenness) or Secure Provisions (+1 + 1/5 ranks saves and hardness)."
 ---
 
 You may select the following acclimation benefits. You may acclimate up to 10 pounds worth of similar objects per rank you possess in an associated skill (such as a chest full of rations or a barrel of ammunition) as if they were a single object.

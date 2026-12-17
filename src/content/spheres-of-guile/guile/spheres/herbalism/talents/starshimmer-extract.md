@@ -4,6 +4,7 @@ name: "Starshimmer Extract"
 tier: "advanced"
 tags:
   - "tonic"
+summary: "Tonic (2 herbs) raises light level by 1 step (max dim light) in a 15-ft (+5 ft/4 ranks) radius, plus twists."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Herbalism sphere.

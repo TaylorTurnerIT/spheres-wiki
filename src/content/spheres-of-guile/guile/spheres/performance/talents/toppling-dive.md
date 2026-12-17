@@ -4,6 +4,7 @@ name: "Toppling Dive"
 tier: "basic"
 tags:
   - "dance"
+summary: "Use Perform ranks for trip CMB, and immediate action when foes land prone in reach to lift them or deal ranks damage + 1-round exhausted (Fort fatigued)."
 ---
 
 Whenever a dancer attempts a trip combat maneuver, the dancer may use your ranks in this package’s associated skill instead of their base attack bonus when calculating their CMB.

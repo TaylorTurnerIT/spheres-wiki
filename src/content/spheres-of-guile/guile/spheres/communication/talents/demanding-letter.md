@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "utility"
   - "plan"
+summary: "Reveal a plan to deliver a letter up to 100 miles/rank (planet at 7, planar at 10), spending 1-2 skill leverage to carry a Diplomacy or talent effect."
 ---
 
 **Prerequisites:** Associated skill 3 ranks, Communication sphere.

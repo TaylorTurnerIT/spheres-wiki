@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "theory"
   - "utility"
+summary: "Theory doubles orienting time (+1 step if <=1 round) and distracts disoriented targets; spend notions to cut Bluff believability penalties or strip bonuses (Will)."
 ---
 
 As long as the subject of your theory is a creature, you can develop strategies to deceive it more reliably. You can also begin this theory as part of attempting to perplex (new skill use) the subject of your theory.

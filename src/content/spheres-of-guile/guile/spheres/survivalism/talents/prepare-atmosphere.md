@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "ground"
   - "utility"
+summary: "Dredge Relaxing (+2 + 1/4 ranks social/Perform morale, faster disorientation recovery) or Tense Atmosphere (-2 - 1/4 ranks disorientation DC, +spook Perform)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

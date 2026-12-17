@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "hack"
   - "mishap"
+summary: "Hack an effect to pause its duration or delay a cast spell for 1+ min (interacts with Conditional Hack and Prescient Hack for delayed spells)."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Spellhacking sphere.

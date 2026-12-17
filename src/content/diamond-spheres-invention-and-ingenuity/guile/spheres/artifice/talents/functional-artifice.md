@@ -6,6 +6,7 @@ tags:
   - "flourish"
   - "fabrication"
   - "gear"
+summary: "Unlock skill leverage and gain Craft flourishes reinforcing containers, constructs, clothing AC, locks, or shoes against difficult terrain."
 ---
 
 You unlock skill leverage with one of the skills listed below. Additionally, you gain access to the following flourishes if you have unlocked skill leverage with the appropriate Craft skill.

@@ -4,6 +4,7 @@ name: "Range Tuning"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a ranged spell to double range (or touch to close) at -1/-2 CL (mishap if below min), or halve range for +1 CL if CL <= ranks."
 ---
 
 **Target:** A magical effect with a numerical range greater than personal

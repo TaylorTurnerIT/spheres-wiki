@@ -4,6 +4,7 @@ name: "Frightening Threat"
 tier: "basic"
 tags:
   - "quip"
+summary: "Quip (Intimidate demoralize; Will negates) frightens 1+ rounds (panics/frenzies low-HD motivated targets); take twice at 10 ranks to escalate to panic/paralyze."
 ---
 
 You make a threat that chills your target to the bone. Attempt a check to demoralize them with Intimidate. On a success, the target must succeed at a Will saving throw or become frightened until the start of your next turn (or enraged if you threaten its motivation and it chooses to gain an anger condition). If the target has fewer Hit Dice than the number of ranks in Intimidate you possess, it is frightened for a number of additional rounds equal to half your ranks in Intimidate (or panicked or frenzied if you threatened its motivation).

@@ -6,6 +6,7 @@ tags:
   - "specialty"
   - "plan"
   - "utility"
+summary: "Add 1/2 ranks to spot forgeries/discrepancies, detect contract loopholes in 1 min (1 leverage to learn details), and forge/retrieve up to 20 pages as a full-round plan."
 ---
 
 **Specialty Skills:** Profession (barrister, clerk, librarian, scribe)

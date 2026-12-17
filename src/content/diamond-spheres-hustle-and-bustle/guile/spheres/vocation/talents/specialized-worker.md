@@ -4,6 +4,7 @@ name: "Specialized Worker"
 tier: "basic"
 tags:
   - "utility"
+summary: "Gain +50% capital from skilled downtime work in one chosen type, and buy that capital at 75% cost (or 50% if spending 1 full day) under Downtime rules."
 ---
 
 **Note:** This talent requires you to be running the Downtime rules (*Pathfinder Roleplaying Game: Ultimate Campaign*) to be taken.

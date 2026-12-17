@@ -3,6 +3,7 @@ id: "field-repair"
 name: "Field Repair"
 tier: "basic"
 tags: []
+summary: "Repair broken items free, use improvised tools without penalty, and as a standard action grant an object 2x associated ranks in temporary hp for 10 minutes."
 ---
 
 If you are trained in a Craft skill appropriate to a broken item, you can repair that item with no raw material cost. You also take no penalty to Craft checks made using improvised tools.

@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "As a contemplation talent, gain 2 introspection points to spend after rolling for insight bonuses (+2x on ability or skill checks; max 2 + 1/5 ranks)."
 ---
 
 As a (contemplation) talent, you gain 2 points of introspection.

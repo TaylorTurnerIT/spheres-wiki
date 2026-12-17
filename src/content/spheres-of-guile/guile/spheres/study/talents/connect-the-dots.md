@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "complication"
   - "utility"
+summary: "Complication on item/info plans (Knowledge/Lore/Sense Motive, +5 DC) reveals if the result is directly connected to a chosen person or fact."
 ---
 
 You can apply this complication to a plan talent that involves gaining an item or piece of information. When you reveal the chosen plan talent, choose a person or other piece of information and attempt a Knowledge, Lore, or Sense Motive check that has a DC equal to 5 + the DC required to gain the item or information (or as normal for a plan).

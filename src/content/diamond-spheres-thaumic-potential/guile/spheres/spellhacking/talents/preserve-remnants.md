@@ -3,6 +3,7 @@ id: "preserve-remnants"
 name: "Preserve Remnants"
 tier: "advanced"
 tags: []
+summary: "Attempt a DC 20 + CL associated skill check when casting from a scroll (<= 10 gp component) to keep its writing intact for 1 round (+1 round per 5 ranks)."
 ---
 
 **Prerequisites:** Spellhacking sphere.

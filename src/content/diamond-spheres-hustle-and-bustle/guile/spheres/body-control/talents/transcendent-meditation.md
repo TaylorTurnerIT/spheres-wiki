@@ -3,6 +3,7 @@ id: "transcendent-meditation"
 name: "Transcendent Meditation"
 tier: "basic"
 tags: []
+summary: "Abandon meditate as an immediate action for an extra clarity talent, or endure a 1-round-old active effect (standard/swift) to halve or cut its duration by ranks."
 ---
 
 When you abandon the meditate approach, you can do so as an immediate action to apply an additional (clarity) talent.

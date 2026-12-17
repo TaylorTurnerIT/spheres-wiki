@@ -4,6 +4,7 @@ name: "Underwater Basketweaving"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Substitute any trained Craft skill for another Craft skill at a -10 penalty (-5 at 10 associated ranks)."
 ---
 
 **Prerequisites:** Craft (any three) 3 ranks, Artifice sphere.

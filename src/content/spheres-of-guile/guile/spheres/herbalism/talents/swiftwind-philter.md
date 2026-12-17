@@ -7,6 +7,7 @@ tags:
   - "tincture"
   - "tonic"
   - "utility"
+summary: "Tincture (2 herbs, 10 min) grants +3 (+1/4 ranks) Acrobatics (balance/jump/fall/wall hop) and running-start/uncapped jumps, plus twists."
 ---
 
 **Cost:** 2 herbs

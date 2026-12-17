@@ -3,6 +3,7 @@ id: "masterful-juggling"
 name: "Masterful Juggling"
 tier: "advanced"
 tags: []
+summary: "Juggle +operative mod more objects or creatures 1-3 sizes smaller (standard grapple using Perform ranks), imposing grappled/no-Dex and 50% attack redirection."
 ---
 
 **Prerequisites:** Performance sphere (Combat Juggling), Perform (any) ranks 5.

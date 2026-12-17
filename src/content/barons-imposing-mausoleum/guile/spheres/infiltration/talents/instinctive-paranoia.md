@@ -4,6 +4,7 @@ name: "Instinctive Paranoia"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Use your associated skill instead of Knowledge or Spellcraft to identify divinations, traps, and effects that would observe or identify you."
 ---
 
 **Prerequisites:** Infiltration Sphere (Circumvent Magic or Circumvent Technology)

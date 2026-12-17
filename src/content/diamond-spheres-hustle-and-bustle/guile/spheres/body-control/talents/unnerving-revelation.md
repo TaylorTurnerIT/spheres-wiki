@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Endure failed Knowledge or hostile Int/Wis checks, contemplation-retry failed Knowledge checks within 1 hour, and clarity-demoralize with associated skill."
 ---
 
 As a (control) talent, you can endure failed Knowledge checks. Additionally, you can endure an Intelligence- or Wisdom-based skill check that succeeds against you (using the skill check DC for enduring)—this can cause the skill check to fail, but only against you (not other targets).

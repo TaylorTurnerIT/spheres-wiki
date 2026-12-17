@@ -3,6 +3,7 @@ id: "conditional-hack"
 name: "Conditional Hack"
 tier: "advanced"
 tags: []
+summary: "Set an observable visual or audible trigger within 15 feet that automatically removes your hack when met."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Spellhacking sphere.

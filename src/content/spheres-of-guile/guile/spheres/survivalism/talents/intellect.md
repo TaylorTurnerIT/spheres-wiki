@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "harvest"
   - "supernatural"
+summary: "Refine a DC 20 mind for +2 + 1/4 ranks alchemical to recall info (Potency: permanent 25-word answer) or a talisman granting +2 (+4 or both at 10 ranks) Int/Wis."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Survivalism sphere (harvest) package.

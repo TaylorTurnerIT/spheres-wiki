@@ -3,6 +3,7 @@ id: "item-optimization"
 name: "Item Optimization"
 tier: "advanced"
 tags: []
+summary: "Substitute your sphere DC - 4 for a hacked magic item's save DC on activation, or as a swift action for continuous effects until end of next turn."
 ---
 
 **Prerequisites:** Use Magic Device 7 ranks, Spellhacking sphere.

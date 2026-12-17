@@ -3,6 +3,7 @@ id: "unravel-essence"
 name: "Unravel Essence"
 tier: "basic"
 tags: []
+summary: "Exorcise/quell adds positive energy weakness and debuffs undead/summoned/called foes by -1 (+1/5 ranks); spend 1 leverage to break control (Will negates)."
 ---
 
 When you exorcise a creature or quell a haunt (new skill uses), the haunt or creature gains positive energy weakness equal to your operative modifier (minimum 1). You can also attempt to exorcise a creature without outwitting them, although doing so increases the DC by 10.

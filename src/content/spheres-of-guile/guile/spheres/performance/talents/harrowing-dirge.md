@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Impose -3 (-1/5 ranks) vs charm/fear and demoralize DC plus half-penalty to attacks (maintained instrumental or lyric); lyric expends to shaken for operative mod rounds."
 ---
 
 Enemies affected by this instrumental or lyric take -3 penalty on saving throws against charm and fear effects, and to the DC required to demoralize them. These penalties and reductions in DC increase by 1 for every 5 ranks in this package’s associated Perform skill you possess.

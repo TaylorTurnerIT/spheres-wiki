@@ -3,6 +3,7 @@ id: "meticulous-inspection"
 name: "Meticulous Inspection"
 tier: "advanced"
 tags: []
+summary: "Expand Investigate Area to 40-ft radius and 2x time; on detailed analysis, spend 2 skill leverage to view past events and use non-affecting abilities."
 ---
 
 **Prerequisites:** Perception 10 ranks, Investigation sphere (Investigate Area).

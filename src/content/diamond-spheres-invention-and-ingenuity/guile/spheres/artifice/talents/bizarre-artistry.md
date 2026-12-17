@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "artwork"
   - "supernatural"
+summary: "Swap artwork visual/auditory components and bypass type-based emotion/mind-affecting immunities (+4 save); at 10 ranks, trigger automatically in close range."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Artifice sphere (artwork) package.

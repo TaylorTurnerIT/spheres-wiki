@@ -4,6 +4,7 @@ name: "Enduring Terror"
 tier: "advanced"
 tags:
   - "quip"
+summary: "Quip with Intimidate attitude check (Will negates, no rush penalty) to instill a minor fear-of-you motivation for 1 day/rank (permanent major at 15 ranks)."
 ---
 
 **Prerequisites:** Intimidate 10 ranks, Bluster sphere.

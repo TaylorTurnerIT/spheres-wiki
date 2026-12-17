@@ -4,6 +4,7 @@ name: "Armed Retainer"
 tier: "basic"
 tags:
   - "retainer"
+summary: "Requisition a warden retainer (or aristocrat/warrior, plus fighter/ranger at 4 ranks) for noncombatant patrols (1 auth) or combatant roles (2-3 auth)."
 ---
 
 You can requisition a gamekeeper, a bouncer, an off-duty watch officer, or other hireling with weapon training as your retainer using the warden profession.

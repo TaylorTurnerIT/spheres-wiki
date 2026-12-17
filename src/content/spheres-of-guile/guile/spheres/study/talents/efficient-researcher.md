@@ -4,6 +4,7 @@ name: "Efficient Researcher"
 tier: "basic"
 tags:
   - "utility"
+summary: "Read 1 page/round, shrink writing 4x, start research in 30 min, decipher as full-round, and spend 1 skill leverage for +1 research notion or take-10."
 ---
 
 You can read one page (250 words) in 1 round, or reduce the time to read inherently magical texts that require a specific amount of time (such as a manual of gainful exercises) by a quarter. You can also write text in such a way that it occupies a quarter of the space (or pages) that it normally would (including spellbooks).

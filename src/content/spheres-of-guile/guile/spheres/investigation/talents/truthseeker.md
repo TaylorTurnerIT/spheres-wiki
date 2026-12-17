@@ -4,6 +4,7 @@ name: "Truthseeker"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Spend 1 skill leverage when adopting scrutinize to learn exact Gauge Deception modifiers and detect scrutinized targets' deceptions (Will negates)."
 ---
 
 **Prerequisites:** Sense Motive 8 ranks, Investigation sphere (Gauge Deception).

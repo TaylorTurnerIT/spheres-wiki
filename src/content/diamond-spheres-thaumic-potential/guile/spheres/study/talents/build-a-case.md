@@ -6,6 +6,7 @@ tags:
   - "theory"
   - "research"
   - "utility"
+summary: "Research on a creature/event/group checks if new clues matter (1 min) and spots anomalies at 3+ notions; spend notions for importance or +skills/leverage."
 ---
 
 As long as your research topic is of a creature, event, or group, you can begin to speculate about its activities or history. You can spend 1 minute in deep contemplation upon learning a new piece of information or about a creature that appears to have a connection to the subject of your research topic, learning if the piece of information is inconsequential to it.

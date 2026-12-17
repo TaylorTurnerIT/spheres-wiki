@@ -4,6 +4,7 @@ name: "Arcane Proliferation"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack thrown magic weapons to teleport back after attacks, or ranged weapons to conjure basic ammo or preserve missed/hit (at 6+ ranks) magic ammo."
 ---
 
 **Target:** A magical item, see text.

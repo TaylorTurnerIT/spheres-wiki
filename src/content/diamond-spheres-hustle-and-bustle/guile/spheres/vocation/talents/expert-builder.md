@@ -4,6 +4,7 @@ name: "Expert Builder"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Upgrade Adept Builder: stagger on failed hacks and confuse or cleanly control constructs, improve siege aim/reload/crew, or gain building reroll points."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Builder (specialty)), Profession (architect, dungeoneer, engineer, or siege engineer) 5 ranks.

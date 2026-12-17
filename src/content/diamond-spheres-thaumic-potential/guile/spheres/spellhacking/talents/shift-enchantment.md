@@ -4,6 +4,7 @@ name: "Shift Enchantment"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack magic gear to convert +1 (+2 at 5 ranks) enhancement bonuses into special qualities, or convert special qualities into enhancement bonuses."
 ---
 
 **Target:** A magic set of armor, implement, shield, or weapon.

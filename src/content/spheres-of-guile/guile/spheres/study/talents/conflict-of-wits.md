@@ -4,6 +4,7 @@ name: "Conflict Of Wits"
 tier: "advanced"
 tags:
   - "theory"
+summary: "Theory allows standard-action supernatural Will-save confuse/dumbfound (1 round); spend notions to extend 1 round/mod, deal 1d8+ nonlethal, or ability damage."
 ---
 
 **Prerequisites:** Associated skill 7 ranks, Study sphere.

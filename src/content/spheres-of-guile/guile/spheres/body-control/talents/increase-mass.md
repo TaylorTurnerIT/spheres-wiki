@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "clarity"
   - "control"
+summary: "Increase weight 50% while meditating to endure combat maneuvers and forced movement, count as one size larger vs wind/traps, and clarity-trip or bull rush."
 ---
 
 **Prerequisite:** Body Control sphere.

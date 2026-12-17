@@ -3,6 +3,7 @@ id: "overwhelming-suggestion"
 name: "Overwhelming Suggestion"
 tier: "advanced"
 tags: []
+summary: "As a standard action, make a motivation-framed request with no check (Will negates, +5 if costly/dangerous) lasting 1 hour."
 ---
 
 **Prerequisites:** Diplomacy 5 ranks, Communication sphere.

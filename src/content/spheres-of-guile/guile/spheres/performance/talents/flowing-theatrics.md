@@ -3,6 +3,7 @@ id: "flowing-theatrics"
 name: "Flowing Theatrics"
 tier: "basic"
 tags: []
+summary: "Swift-start acts (no slot) or lyrics, swift-maintain instrumentals, free-expend inspiring lyrics, or let allies immediate-step into dances (+1, +1/6 ranks dodge)."
 ---
 
 If you possess the (act) package, whenever you would adopt the approach of an act, it does not count towards your normal limit to the amount of approaches you may adopt at one time (but you may not perform more than one act at a time). Additionally, you can adopt the approach associated with an act as a swift action instead of a move action.

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "analyze"
   - "utility"
+summary: "Analyze (Appraise/Know engineering/Perception) an object or wall for HP, hardness, materials, and thickness, or recent uses and traps on detailed (+5 DC)."
 ---
 
 **Analyze Skills:** Appraise, Knowledge (engineering), or Perception;

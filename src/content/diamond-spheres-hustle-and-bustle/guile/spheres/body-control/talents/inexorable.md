@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Gain Fort saves vs battered, endure battered/confused/dazed/staggered/stunned or action-slowing effects, and clarity-reroll saves at +1/4 ranks."
 ---
 
 As a (control) talent, if you would become battered from a hostile source and the condition does not normally allow a saving throw to negate it, you gain a Fortitude saving throw to negate the condition, using the sphere DC that the sphere ability originates from (for example, the Berserker sphere save DC for a brutal strike). If this is not applicable, the GM determines what the DC is (usually 10 + 1/2 the source’s HD + a relevant ability score modifier).

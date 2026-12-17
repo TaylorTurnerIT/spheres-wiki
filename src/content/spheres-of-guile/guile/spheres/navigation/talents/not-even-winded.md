@@ -4,6 +4,7 @@ name: "Not Even Winded"
 tier: "advanced"
 tags:
   - "acclimation"
+summary: "Grant Indefatigable (ignore fatigue penalties, downgrade exhaustion, immune at 15 ranks) or Unstoppable Trekker (immune to environmental damage)."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Navigation sphere (Resilience Training).

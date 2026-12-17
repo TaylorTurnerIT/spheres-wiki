@@ -4,6 +4,7 @@ name: "Excoriate"
 tier: "basic"
 tags:
   - "quip"
+summary: "Quip (invoke motivation; Will negates) inflicts shocked for 1 round/Intimidate rank and forces roll-twice-take-lower on motivation saves/concealment."
 ---
 
 You cut away the creature’s emotional defenses with your vicious words. You must invoke the target’s motivation to quip. The target must succeed at a Will saving throw or gain the shocked condition for 1 round per rank you possess in the Intimidate skill and become more vulnerable to actions that invoke its motivations while it is disoriented by this quip. If you invoke a major motivation, the target takes a -3 penalty to their saving throw and is affected for 1 round on a successful saving throw.

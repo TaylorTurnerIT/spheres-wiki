@@ -3,6 +3,7 @@ id: "hyperaware-senses"
 name: "Hyperaware Senses"
 tier: "advanced"
 tags: []
+summary: "Use any sense—including taste, smell, touch, blindsight, tremorsense, or plantsight—to analyze targets."
 ---
 
 **Prerequisites:** Perception 5 ranks, Investigation sphere.

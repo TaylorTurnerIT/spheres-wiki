@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "rapport"
   - "utility"
+summary: "Form a rapport with constructs, magic items, or Gargantuan/smaller stone as a move action, spending 1 leverage for recall or 1 for movement."
 ---
 
 **Prerequisites:** Knowledge (dungeoneering) 13 ranks or Linguistics 13 ranks, Communication sphere.

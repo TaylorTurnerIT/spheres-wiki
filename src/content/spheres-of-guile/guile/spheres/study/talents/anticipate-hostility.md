@@ -4,6 +4,7 @@ name: "Anticipate Hostility"
 tier: "basic"
 tags:
   - "theory"
+summary: "Theory grants +2 (+1/10 ranks) insight AC vs subject; spend notions (immediate) to boost AC or redirect missed attacks onto adjacent targets."
 ---
 
 As long as the subject of your theory is a creature, you can establish its methods of attack. You gain an insight bonus to your AC against attacks originating from the subject of your theory equal to 2 + 1 per 10 ranks in the associated skill you possess.

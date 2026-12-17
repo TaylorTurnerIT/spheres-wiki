@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Impose -1 (-1/10 ranks) saves and -2 (-1/5 ranks) first damage; instrumental halves temp HP, lyric blocks rerolls/morale and expends to cancel crits/auto-hit."
 ---
 
 Enemies affected by this instrumental or lyric suffer a -1 penalty to saving throws and a -2 penalty to the first damage roll they make in a turn. These penalties increase by 1 for every 10/5 ranks in the package’s associated skill you possess respectively.

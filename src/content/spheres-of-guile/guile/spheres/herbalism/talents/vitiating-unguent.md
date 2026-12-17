@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tonic (2 herbs) grants energy absorption equal to 3x associated ranks against one chosen energy type, plus twists."
 ---
 
 **Cost:** 2 herbs

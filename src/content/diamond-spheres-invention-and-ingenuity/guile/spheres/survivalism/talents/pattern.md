@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "harvest"
   - "utility"
+summary: "Refine DC 15 disguise hides (operative modifier uses, no body/material penalties; Potency: 2x uses, no size/type penalties) or a +3 (+1/5 ranks) distraction talisman."
 ---
 
 **Refinement DC:** 15

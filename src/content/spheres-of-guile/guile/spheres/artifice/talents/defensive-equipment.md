@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "function"
   - "gear"
+summary: "Add a +10 DC Warding function worn under armor granting DR 2 (+1 per 4 ranks) vs one physical type (or energy resistance) until absorbing 5x ranks damage."
 ---
 
 You can provide the following function to your trinkets:

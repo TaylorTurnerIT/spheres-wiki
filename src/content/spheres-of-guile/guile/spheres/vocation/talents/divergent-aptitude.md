@@ -4,6 +4,7 @@ name: "Divergent Aptitude"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Use any chosen ability score instead of the normal ability and unlock skill leverage for one chosen class skill; selectable multiple times."
 ---
 
 **Prerequisite:** Chosen skill 1 rank.

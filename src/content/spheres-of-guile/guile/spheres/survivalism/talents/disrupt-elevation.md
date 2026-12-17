@@ -4,6 +4,7 @@ name: "Disrupt Elevation"
 tier: "basic"
 tags:
   - "ground"
+summary: "Dredge Elevated Terrain (+5 ft entry cost, +1 + 1/6 ranks high-ground melee/ranged attacks) or Unpredictable Terrain (-1 - 1/6 ranks attacks, Reflex vs charge)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

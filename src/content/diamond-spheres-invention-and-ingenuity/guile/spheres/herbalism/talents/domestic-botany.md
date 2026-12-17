@@ -4,6 +4,7 @@ name: "Domestic Botany"
 tier: "basic"
 tags:
   - "utility"
+summary: "Use each herb type as a single-use kit/tool (adding +2 if paired with real tools) or consume for 1-hour minor utility and Heal bonuses."
 ---
 
 You gain a number of additional uses for herbs–if such a herb use grants a benefit when consumed, it lasts for 1 hour (unless otherwise specified).

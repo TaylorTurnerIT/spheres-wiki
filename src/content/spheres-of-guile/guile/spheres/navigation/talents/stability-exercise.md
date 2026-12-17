@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "acclimation"
   - "utility"
+summary: "Grant Braced Footing (halve Acrobatics/Climb DC bumps, take 10 on Climb) or Rope Swinger (10-ft + 5 ft/5 ranks climb speed on DC <= 20 surfaces, no AoOs)."
 ---
 
 You may select the following acclimation benefits:

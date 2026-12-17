@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "function"
   - "artwork"
+summary: "Add a +10 DC Distinct function to display an artwork as a gaze attack in 30 feet for a standard action, lasting 1 + 1 round per 4 ranks."
 ---
 
 You gain the following function:

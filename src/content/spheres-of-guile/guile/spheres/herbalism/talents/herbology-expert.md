@@ -4,6 +4,7 @@ name: "Herbology Expert"
 tier: "base"
 tags:
   - "package"
+summary: "Lose the Naturalist's Eye approach and gain the Double Dose talent."
 ---
 
 **Prerequisites:** Herbal package.

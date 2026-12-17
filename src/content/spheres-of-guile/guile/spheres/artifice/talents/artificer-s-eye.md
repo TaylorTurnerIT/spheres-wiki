@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "approach"
   - "utility"
+summary: "Adopt as a swift action to inspect locks (swift/standard) or spend 1 skill leverage on adoption to check if two objects are related as a standard action."
 ---
 
 You can adopt this approach as a swift action. While you maintain this approach, you can spend a swift action observing a lock (or an object that includes a lock, such as a chest or door) to automatically determine whether it is open, closed, or jammed; you can instead spend a standard action to observe a lock to also determine the quality of the lock (simple, average, good, or superior).

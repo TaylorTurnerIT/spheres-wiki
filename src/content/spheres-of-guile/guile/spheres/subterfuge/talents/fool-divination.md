@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "approach"
   - "utility"
+summary: "Swift/immediate-action approach lets you roll Disguise or Bluff vs DC 20 + CL to fool divinations about your appearance or mind until abandoned."
 ---
 
 **Prerequisites:** Disguise 10 ranks, Subterfuge sphere.

@@ -4,6 +4,7 @@ name: "Adept Culinarian"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Spend 1 hour to prepare meals/drinks for 3 + 1/2 ranks creatures granting temp HP equal to ranks, +2 vs sickened/nauseated for 8 hours, and +1 ingested poison DC."
 ---
 
 **Specialty Skills:** Profession (baker, brewer, cook)

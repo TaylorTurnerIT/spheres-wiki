@@ -3,6 +3,7 @@ id: "thief-of-names"
 name: "Thief of Names"
 tier: "advanced"
 tags: []
+summary: "Possess names given to you to outwit or invoke minor motivations 1/day, extend Sequester Identity, or immediate-action magic skill check to redirect spells."
 ---
 
 **Prerequisites:** Subterfuge Sphere.

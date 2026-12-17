@@ -4,6 +4,7 @@ name: "Liminal Sight"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Visualize extradimensional spaces within scrutinized areas, creatures, or objects (divination), including Ascertain Equipment detailed reads."
 ---
 
 **Prerequisites:** Sense Motive 5 ranks, Investigation sphere.

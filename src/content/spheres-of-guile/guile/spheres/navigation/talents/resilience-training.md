@@ -4,6 +4,7 @@ name: "Resilience Training"
 tier: "basic"
 tags:
   - "acclimation"
+summary: "Grant Heavy Load (+2 + 1/5 ranks Str checks and carrying capacity) or Tireless Strider (no balance Acrobatics penalties, halve heavy terrain cost)."
 ---
 
 You may select the following acclimation benefits:

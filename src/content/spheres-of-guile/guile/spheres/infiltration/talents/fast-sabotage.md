@@ -3,6 +3,7 @@ id: "fast-sabotage"
 name: "Fast Sabotage"
 tier: "base"
 tags: []
+summary: "Perform Disable Device as a standard action (disastrous in 1d4 rounds) with immediate or triggered effects, including on held gear via dirty trick."
 ---
 
 You can attempt Disable Device on any item that would normally require up to 2d4 rounds in a single standard action (without a penalty for working quickly). You can perform disastrous sabotage (new skill use) in 1d4 rounds (without a penalty for working quickly). If the sabotage allows a saving throw, it is against your sphere DC if that is higher than the usual DC. If the sabotage allows a skill check, the DC is 15 + 150% your ranks in Disable Device + your operative ability modifier. Instead of a common Disable Device sabotage effect, you can apply the effect of a suitable (sabotage) talent to the device, but you cannot apply a talent faster by accepting a Disable Device penalty (as you can with disastrous sabotage).

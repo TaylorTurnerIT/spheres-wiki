@@ -4,6 +4,7 @@ name: "Macerating Remark"
 tier: "basic"
 tags:
   - "quip"
+summary: "Quip deals 1d6 (+1d6/3 ranks, d8s if motivated) nonlethal (Will negates; outwit adds ranks and halves on save), plus +1d12 immediate follow-ups."
 ---
 
 You relentlessly hound the target’s flaws, diminishing their will to fight. If the target fails at its Will save, it suffers 1d6 nonlethal damage, plus 1d6 per 3 ranks you possess in the associated skill you possess. If you invoke the target’s motivation as part of using this quip, the damage die increases to d8s. You can outwit the target as a cost as part of using this quip to add your ranks in this sphere’s associated skill to the damage dealt, as well as halving the damage on a successful save (instead of negating).

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "supply"
   - "utility"
+summary: "Provides housing and attire scaling from average to wealthy (5 ranks) and extravagant (10 ranks), plus 0-1 authorization lodging, gear, or exchange options."
 ---
 
 Your faction provides you with an average lifestyle, including an apartment or modest house. You are given one set of clothing befitting a respectable member of polite society, which is worth up to your permanent resource budget. You also gain the following requisition options:

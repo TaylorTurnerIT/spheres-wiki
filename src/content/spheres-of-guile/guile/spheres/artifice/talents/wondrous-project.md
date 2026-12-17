@@ -4,6 +4,7 @@ name: "Wondrous Project"
 tier: "advanced"
 tags:
   - "plan"
+summary: "Produce a non-scroll, non-wand magic item when revealing Secret Project, increasing set-aside materials to 1,000 gp per associated skill rank."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Artifice sphere (Magical Crafter, Secret Project), any item creation feat.

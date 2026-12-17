@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "harvest"
   - "utility"
+summary: "Refine DC 20 scent granting +1 + 1/4 ranks alchemical to Bluff/Diplomacy/Handle Animal vs its type (Potency: all creatures) or a talisman (+2 adjacent saves vs nausea)."
 ---
 
 **Refinement DC:** 20

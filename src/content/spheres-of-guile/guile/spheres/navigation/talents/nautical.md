@@ -4,6 +4,7 @@ name: "Nautical"
 tier: "base"
 tags:
   - "package"
+summary: "Gain Aquatic Adaptation acclimation removing underwater attack penalties, extending breath holding, boosting Swim, and lowering Profession (sailor) DCs."
 ---
 
 You gain the following acclimation:

@@ -3,6 +3,7 @@ id: "alleviate"
 name: "Alleviate"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony grants area faith/psychic healing; rite heals 3x ranks HP (+2 vs death/negative 1 min), with ritual power for condition removal, extra healing, or AoE."
 ---
 
 **Ceremony**: This functions as the faith healing occult skill unlock (ignoring the normal daily limit), except that its effects are granted to all creatures that remain within the ritual area for the entirety of the ceremony—each creature must gain the same faith healing option. You still attempt a skill check as normal, comparing the check result to each affected creature.

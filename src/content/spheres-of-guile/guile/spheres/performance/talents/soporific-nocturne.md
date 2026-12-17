@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "instrumental"
   - "supernatural"
+summary: "Force enemies in instrumental range to save (Will) each round or become fatigued, escalating to exhausted then asleep, lingering 1 minute after leaving."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Performance sphere (instrumental) package.

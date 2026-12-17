@@ -3,6 +3,7 @@ id: "biothaumic-hacking"
 name: "Biothaumic Hacking"
 tier: "advanced"
 tags: []
+summary: "Target creatures directly with hack magic (DC 11 + HD) to alter their supernatural, extraordinary, or racial qualities."
 ---
 
 **Prerequisites:** Spellhacking sphere.

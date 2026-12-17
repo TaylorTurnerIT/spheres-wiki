@@ -4,6 +4,7 @@ name: "Skittering Steps"
 tier: "advanced"
 tags:
   - "dance"
+summary: "Allow dancers to move 10 ft (+5 ft/5 ranks >10) as a provoking immediate action, avoiding an area effect or out-ranging an attack (attacker may repick)."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Performance sphere (dance) package.

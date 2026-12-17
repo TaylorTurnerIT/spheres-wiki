@@ -3,6 +3,7 @@ id: "ceremonial-preparations"
 name: "Ceremonial Preparations"
 tier: "basic"
 tags: ["plan"]
+summary: "Reveal a prepared ceremony as a plan (1-minute duration, 0 ritual power), or spend 10 minutes to delay a ceremony up to 24 hours for immediate activation."
 ---
 
 When you reveal this plan, you reveal that a ceremony was performed in an area you can see. A ceremony begun this way only lasts 1 minute, and cannot gain ritual power.

@@ -4,6 +4,7 @@ name: "Coraltooth Flux"
 tier: "advanced"
 tags:
   - "tonic"
+summary: "Tonic (2 herbs) grants amphibious special quality and swim speed equal to base speed (polymorph), plus twists."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Herbalism sphere.

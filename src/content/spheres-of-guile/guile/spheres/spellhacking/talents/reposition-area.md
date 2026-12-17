@@ -4,6 +4,7 @@ name: "Reposition Area"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a point-centered area effect to shift it 5 ft (+5 ft/5 ranks; +4 dispel on mobile effects), gaining the mishap tag at 10 ranks."
 ---
 
 **Target:** A magical area effect centered on a point in space (not a targeted spell nor a conjured effect, nor any area centered on or emanating from a creature or object)

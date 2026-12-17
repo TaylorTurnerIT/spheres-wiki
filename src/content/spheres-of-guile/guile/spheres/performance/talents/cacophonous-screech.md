@@ -6,6 +6,7 @@ tags:
   - "instrumental"
   - "lyric"
   - "supernatural"
+summary: "Deal 1d6 (+1d6/5 ranks) sonic/turn (Fort half, d8s/deafen on maintained instrumental), or lyric sonic vulnerability expending for 1d8 (+1d8/4 ranks) + deafen."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Performance sphere (instrumental) package or (lyric) package.

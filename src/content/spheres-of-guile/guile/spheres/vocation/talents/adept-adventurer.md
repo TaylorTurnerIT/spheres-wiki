@@ -4,6 +4,7 @@ name: "Adept Adventurer"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Use Profession (adventurer/monster slayer) to identify creatures (1 leverage to roll twice), or increase and linger positioning bonuses for 1 round as soldier."
 ---
 
 **Specialty Skills:** Profession (adventurer, monster slayer, soldier)

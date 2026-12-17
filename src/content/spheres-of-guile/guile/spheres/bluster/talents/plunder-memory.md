@@ -4,6 +4,7 @@ name: "Plunder Memory"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Fabricate Memory targets recount a brief summary of the original memory, or you deduce its major elements silently with Investigation (10 Sense Motive ranks)."
 ---
 
 **Prerequisites:** Bluff 10 ranks, Bluster sphere (Fabricate Memory).

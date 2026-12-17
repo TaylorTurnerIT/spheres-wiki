@@ -3,6 +3,7 @@ id: "retainer-statistics"
 name: "Retainer Statistics"
 tier: "base"
 tags: []
+summary: "Determines retainer level, skills, trade tradition, equipment, and shared skill/utility talents (costing 1 authorization if prerequisites apply) by associated ranks."
 ---
 
 Your retainer’s statistics are determined by your ranks in the associated skill, their race, and their profession. The retainer’s race is chosen by the GM, although they might decide the faction can accommodate a reasonable request.

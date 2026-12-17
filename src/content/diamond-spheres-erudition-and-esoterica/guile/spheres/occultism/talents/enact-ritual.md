@@ -3,6 +3,7 @@ id: "enact-ritual"
 name: "Enact Ritual"
 tier: "base"
 tags: ["supernatural"]
+summary: "Perform ritual talents as full-round rites (30 ft) or 10-min ceremonies (20-ft radius, 1 hr), optionally empowering for ritual power (1 leverage per extra use/day)."
 ---
 
 You can use a combination of reagents, chants, and esoteric symbology to manifest powerful effects. When you use enact ritual, you choose a (ritual) talent and decide to perform it as a rite or as a ceremony.

@@ -3,6 +3,7 @@ id: "humane-survivalist"
 name: "Humane Survivalist"
 tier: "basic"
 tags: []
+summary: "Deal 1d6 nonlethal/5 ft moved (Fort halves) or convert dredge damage to nonlethal, or harvest living willing/unconscious targets once per week."
 ---
 
 If you possess the (dredge) package, you can dredge in such a way that it wears down those within the area. Any creature that moves through the dredged area suffers 1d6 nonlethal damage for every 5 feet of movement spent entering or moving through the area (this excludes forced movement). A successful Fortitude save made at the end of the total movement halves this damage.

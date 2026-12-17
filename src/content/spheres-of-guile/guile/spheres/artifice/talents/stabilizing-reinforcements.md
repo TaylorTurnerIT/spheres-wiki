@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "gear"
+summary: "Apply hand, feet, or body/shoulder flourishes granting +2 competence (+1 per 5 ranks) to Climb/Sleight/grapple, Acrobatics/CMD/kicks, or Fly/Swim/fall checks."
 ---
 
 You may create items that further reinforce your stature or position. The following options grant the wearer a +2 competence bonus to certain rolls, depending on the flourish chosen. This bonus increases by 1 per 5 ranks in this package’s associated skill you possess.

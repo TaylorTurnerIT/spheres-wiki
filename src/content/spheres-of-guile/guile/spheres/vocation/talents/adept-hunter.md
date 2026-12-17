@@ -4,6 +4,7 @@ name: "Adept Hunter"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain a Profession (fisherman, butcher, or trapper) specialty: water tremorsense, +1d6 precision and crit maximize, or +2 save/+1/2 ranks trap DCs in 1 minute."
 ---
 
 **Specialty Skills:** Profession (butcher, fisherman, trapper)

@@ -5,6 +5,7 @@ tier: "base"
 tags:
   - "package"
   - "alternate-start"
+summary: "Lose Naturalist's Eye, use Handle Animal as associated skill to gather animal herbs, and gain Domestic Botany or Large Batch."
 ---
 
 **Prerequisites:** Herbal package.

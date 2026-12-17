@@ -4,6 +4,7 @@ name: "Unflappable Banter"
 tier: "basic"
 tags:
   - "quip"
+summary: "Quip (Bluff/Intimidate vs ally) grants +2 (+1/5 ranks) morale to saves and take-10 in combat for 1 (+1/5 ranks) round, ending/re-saving emotions."
 ---
 
 You encourage an ally within range by making any challenge or enemies before them seem less impressive.

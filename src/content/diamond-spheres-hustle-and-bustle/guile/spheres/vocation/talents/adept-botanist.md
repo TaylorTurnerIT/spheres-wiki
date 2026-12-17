@@ -4,6 +4,7 @@ name: "Adept Botanist"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain a Profession (midwife, herbalist, or miller) specialty: boost first-aid healing, brew drain-to-damage tea, or attack with and grind powders."
 ---
 
 **Specialty Skills:** Profession (herbalist, midwife, miller).

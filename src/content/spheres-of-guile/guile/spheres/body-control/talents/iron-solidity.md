@@ -4,6 +4,7 @@ name: "Iron Solidity"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Octuple weight with Increase Mass (-10 ft speed) for DR 5/piercing or adamantine (+1 per 2 ranks >10), armed unarmed strikes (+1 die step), and +5 endure."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Body Control sphere (Increase Mass (exceptional)).

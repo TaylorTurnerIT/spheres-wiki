@@ -3,6 +3,7 @@ id: "master-trader"
 name: "Master Trader"
 tier: "advanced"
 tags: []
+summary: "Upgrade Adept Trader: faster driving and +2 vehicle AC/Ref, unlimited 90% discount and +25%/+50% sell price, or keep class features and 1-leverage ignore fatigue/exhaustion."
 ---
 
 **Prerequisites**: Vocation sphere (Adept Trader), Profession (driver, pilot, porter, sailor, or merchant) 10 ranks.

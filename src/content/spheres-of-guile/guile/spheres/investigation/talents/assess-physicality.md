@@ -4,6 +4,7 @@ name: "Assess Physicality"
 tier: "basic"
 tags:
   - "analyze"
+summary: "Analyze (Heal/Perception/Sense Motive) to learn conditions, emotional state, and 1 rounded stat (2 exact + approach on detailed +5 DC)."
 ---
 
 **Analyze Skills:** Heal, Perception, or Sense Motive;

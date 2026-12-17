@@ -4,6 +4,7 @@ name: "Master Administrator"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Extend Crime Sense to close-range move action with crime visions, or grant 30-ft language-free Page Whisperer and permanent text restoration."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Administrator (specialty), Expert Administrator), Profession (barrister, clerk, scribe, or librarian) 10 ranks

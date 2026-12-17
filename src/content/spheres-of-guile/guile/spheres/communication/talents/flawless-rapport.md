@@ -6,6 +6,7 @@ tags:
   - "rapport"
   - "supernatural"
   - "utility"
+summary: "Spend 1 hour in intimate conversation (instant if motivations known) to grant rapport allies unlimited-range language-free telepathy."
 ---
 
 **Prerequisites:** Linguistics 10 ranks, Communication sphere (Veiled Dialogue).

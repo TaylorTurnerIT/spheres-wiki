@@ -4,6 +4,7 @@ name: "The Curtain Call of the Gossamer Veil"
 tier: "advanced"
 tags:
   - "act"
+summary: "Act trading 1d4 Wis burn for fear/confused/dumbfounded immunity, 60-ft 1d6/2 ranks + 1d2 Wis burn glare (Will half), and 0-Wis dominate or divination finale."
 ---
 
 **Prerequisites:** Performance sphere (act) package, Perform (act) ranks 10.

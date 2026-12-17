@@ -4,6 +4,7 @@ name: "Early Hunt"
 tier: "basic"
 tags:
   - "plan"
+summary: "Reveal a plan to produce harvested components from a local CR <= 1 animal/humanoid/vermin, or spend 1 skill leverage at 5 ranks for any creature type."
 ---
 
 You can reveal a plan to be any number of harvested components you could have gathered from a single creature. The creature type of this creature is dependent on your local surroundings, but is generally either an animal, humanoid, or vermin with a CR equal to 1 or lower, as they are usually the most plentiful.

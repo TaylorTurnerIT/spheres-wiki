@@ -5,6 +5,7 @@ tier: "base"
 tags:
   - "package"
   - "alternate-start"
+summary: "Replaces sphere skill ranks with 5 Fame (+5 per Faction talent) or minimum rank 1 sway (+1 per 3 Faction talents, max 4) transferable between factions."
 ---
 
 Your game must use either organizational influence (Pathfinder Roleplaying Game: Ultimate Intrigue) or reputation and fame (Pathfinder Roleplaying Game: Ultimate Campaign) to choose this alternate start.

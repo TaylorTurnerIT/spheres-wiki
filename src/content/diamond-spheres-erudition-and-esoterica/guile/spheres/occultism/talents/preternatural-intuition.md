@@ -3,6 +3,7 @@ id: "preternatural-intuition"
 name: "Preternatural Intuition"
 tier: "basic"
 tags: []
+summary: "Pinpoint adjacent hidden/incorporeal/invisible foes, sense nearby undead/haunts, and while attuned reduce invisibility to concealment and free-action pinpoint."
 ---
 
 You automatically pinpoint the location of any incorporeal, invisible, or hidden creatures that are adjacent to you (even if they are within a solid surface). Additionally, if you come within close range of an undead creature or a haunt, you gain a vague sense that something unnatural is nearby-–this is a divination effect. If you ready an attack to strike an incorporeal creature when it leaves a solid surface, they do not gain cover against your attack. You can also use Perception to pinpoint the location of ethereal creatures.

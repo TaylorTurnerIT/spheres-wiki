@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "harvest"
   - "utility"
+summary: "Refine a DC 15 healer's kit (operative mod uses) restoring 1d4 ability damage or 1 drain on deadly wounds, or a talisman (+2 Con checks, auto long-term care on rest)."
 ---
 
 **Refinement DC:** 15

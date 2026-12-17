@@ -4,6 +4,7 @@ name: "Intermediate Industrialist"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain a Profession (architect, blacksmith, or porter) specialty: flank with walls and +1 AC, fire absorption and heated metal, or +1 size for maneuvers/capacity."
 ---
 
 **Prerequisites:** Profession (architect, blacksmith, or porter) 5 ranks.

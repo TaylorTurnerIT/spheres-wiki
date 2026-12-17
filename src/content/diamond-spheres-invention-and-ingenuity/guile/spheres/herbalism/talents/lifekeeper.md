@@ -4,6 +4,7 @@ name: "Lifekeeper"
 tier: "basic"
 tags:
   - "remedy"
+summary: "Extend resuscitate window (+1/+1 per 4 ranks) with 0 HP and no ability damage, and spend 1 hr (DC 10 Heal) to preserve corpses 24 hours."
 ---
 
 You improve the resuscitate Heal skill use in the following ways:

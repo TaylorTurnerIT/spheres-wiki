@@ -4,6 +4,7 @@ name: "Malfunction Dweomer"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack an item/effect with a 40% (+10%/4 ranks) 1-min suppression chance (standard to reactivate), or outwit as an immediate action to force a roll."
 ---
 
 **Target:** A magic item, or an ongoing magical effect.

@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Aroma (2 herbs/1 intense, 10 min) grants +2 (+1/5 ranks) Str/Wis checks, wakes sleepers, and rolls sleep/alertness saves twice, plus twists."
 ---
 
 **Cost:** 2 herbs or 1 intense herb.

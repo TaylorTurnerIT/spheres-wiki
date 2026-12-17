@@ -4,6 +4,7 @@ name: "Discern Esoterics"
 tier: "basic"
 tags:
   - "analyze"
+summary: "Analyze (Know arcana/Perception/Spellcraft) magic items, spells, portals, or traps to learn CL, uses, and functions (all details on detailed +5 DC)."
 ---
 
 **Analyze Skills:** Knowledge (arcana), Perception, or Spellcraft;

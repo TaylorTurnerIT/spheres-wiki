@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Concentrate 1 minute to suspend 1 (+1/5 ranks) liquid consumable in your body, then activate or excrete it as a move action or clarity effect."
 ---
 
 You can spend 1 minute in deep concentration to store a liquid consumable (such as a potion, ingested poison, Herbalism sphere concoction, etc.) within your body. The effects of the consumable are suspended during this time, although you can only have 1 such consumable suspended this way, +1 per 5 associated ranks—consumables that become inert after a certain amount of time, such as [instill] talents or Alchemy sphere formulae expire as normal.

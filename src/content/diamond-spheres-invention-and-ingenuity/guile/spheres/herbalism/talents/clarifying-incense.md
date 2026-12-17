@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Aroma (2 herbs/1 cool, 1 min) lets creatures take 10 on skills, grants +4 (+1/5 ranks) concentration and 1 martial focus recovery, plus twists."
 ---
 
 **Cost:** 2 herbs or 1 cool herb.

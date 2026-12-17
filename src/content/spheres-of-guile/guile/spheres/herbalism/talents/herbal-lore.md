@@ -5,6 +5,7 @@ tier: "base"
 tags:
   - "package"
   - "extraordinary"
+summary: "Gather 3 chosen herb types (1 hr, ranks + operative mod per batch, 24-hr potency) to consume as a standard action or apply as concoction twists."
 ---
 
 Choose three of the following herb types. You learn the practical applications of these herbs, and where they can be found in the wild. Gathering a batch of herbs requires 1 hour, and may be done during the same period of time required to prepare spells or other daily abilities. You may gather an additional batch of herbs at any time by spending 1 hour gathering herbs. Herbs may be gathered anywhere that plants or fungi grow, including caves or densely packed cities but not a lifeless demiplane.

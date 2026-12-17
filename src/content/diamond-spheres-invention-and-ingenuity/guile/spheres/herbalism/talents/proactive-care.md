@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "remedy"
   - "plan"
+summary: "First aid reduces bleed, deadly wounds overflow grants temp HP (1 hr), disease/poison grants +2 save (8 hr), and reveal any as an immediate plan."
 ---
 
 You improve the following Heal skill uses in the following ways on a successful check:

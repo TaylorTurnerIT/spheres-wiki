@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "control"
   - "supernatural"
+summary: "Move through all creatures' spaces, slip finger-wide gaps (DC 35 Escape Artist, hardness <= ranks), and teleport adjacent to reach as a move action."
 ---
 
 **Prerequisites:** Escape Artist 10 ranks, Body Control sphere (Incredible Flexibility (exceptional)).

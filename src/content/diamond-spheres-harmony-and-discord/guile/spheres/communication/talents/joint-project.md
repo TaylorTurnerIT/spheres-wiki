@@ -6,6 +6,7 @@ tags:
   - "assist"
   - "rapport"
   - "utility"
+summary: "Let rapport allies aid Craft checks at +3 (+1/10 ranks), double daily crafted gp value, and share crafting prerequisites and feats (at 5 ranks)."
 ---
 
 **Prerequisites:** Communication sphere.

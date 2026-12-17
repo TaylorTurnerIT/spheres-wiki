@@ -4,6 +4,7 @@ name: "Ichor"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine DC 25 oil dealing +1d8 aligned/elemental damage for 1 hour (Potency: +1d8 + 1d8/8 ranks, half bypasses) or a talisman granting DR or energy resistance 5."
 ---
 
 **Prerequisites:** Survivalism sphere, associated skill 5 ranks.

@@ -3,6 +3,7 @@ id: "reinforce-material"
 name: "Reinforce Material"
 tier: "basic"
 tags: []
+summary: "Add operative modifier to break DC, hardness, and sunder CMD, plus ranks + modifier hp and rust/aging immunity when maintaining a flourish."
 ---
 
 *You reinforce the object and the materials that make it up, usually by applying certain waxes, lotions, or similar maintenance techniques.*

@@ -3,6 +3,7 @@ id: "envessel"
 name: "Envessel"
 tier: "basic"
 tags: ["ritual"]
+summary: "Invite a spirit for 1 hr (rite) or 4 hrs (ceremony), taking -2 Will to gain ranks equal to associated ranks and leverage in 1 skill (+1 skill/ability via power)."
 ---
 
 You invite a spirit to inhabit your body, soul, and mind. This spirit lasts for 1 hour when performed as a rite, or 4 hours when performed as a ceremony; this ends prematurely if you rest. If you attempt to have a second spirit inhabit you through this ritual, it replaces the first spirit. You can eject such a spirit to end its effects as a free action.

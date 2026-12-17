@@ -4,6 +4,7 @@ name: "Politics of Immortals"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Expand Speculate Affairs for outsiders/fey/gods with planar/alignment/taboo reveals, and spend notions to aid calling negotiations or true-name research."
 ---
 
 **Prerequisites:** Study Sphere (Speculate Affairs)

@@ -4,6 +4,7 @@ name: "Risk Management"
 tier: "basic"
 tags:
   - "utility"
+summary: "Roll twice on Downtime (once/week) or Kingdom event tables for the better result, and adjust gained or lost capital/BP by 1 (min 1)."
 ---
 
 **Note:** This talent requires you to be running the Downtime or Kingdom Building rules (*Pathfinder Roleplaying Game: Ultimate Campaign*) to be taken.

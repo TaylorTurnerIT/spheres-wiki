@@ -4,6 +4,7 @@ name: "Beyonder"
 tier: "advanced"
 tags:
   - "acclimation"
+summary: "Grant Gravity Acclimation (heavy, light, or subjective gravity) or Planar Acclimation (ignore one alignment or magic planar trait for 24 hours)."
 ---
 
 **Prerequisite:** Navigation sphere.

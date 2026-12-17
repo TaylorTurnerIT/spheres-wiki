@@ -3,6 +3,7 @@ id: "lasting-sabotage"
 name: "Lasting Sabotage"
 tier: "advanced"
 tags: []
+summary: "Your (sabotage) talent effects have no maximum duration and require two opposed Craft or Disable Device checks to remove (Perception check to notice the first)."
 ---
 
 **Prerequisites:** Disable Device 5 ranks, Infiltration sphere.

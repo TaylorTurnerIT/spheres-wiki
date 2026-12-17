@@ -4,6 +4,7 @@ name: "Flight"
 tier: "advanced"
 tags:
   - "harvest"
+summary: "Refine DC 20 wings for +4 + 1/4 ranks Fly, +1 maneuverability, and a 15-ft turn-only fly speed (Potency: 30 ft + 10/3 ranks), or a 30-ft average fly talisman."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Survivalism sphere (harvest) package.

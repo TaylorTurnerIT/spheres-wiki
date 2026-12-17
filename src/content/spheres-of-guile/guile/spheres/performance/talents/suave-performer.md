@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "approach"
   - "utility"
+summary: "Swift-action approach allowing swift/immediate Perform displays, covert performances vs Perception/Sense Motive, and regaining 1 skill leverage per performance milestone."
 ---
 
 Adopting this approach is a swift action. While you maintain this approach, whenever you use a Performance sphere ability, you can attempt a Perform check associated with the sphere ability’s package as if it were an impressive display of skill as a swift or immediate action.

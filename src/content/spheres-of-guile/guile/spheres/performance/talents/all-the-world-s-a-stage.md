@@ -3,6 +3,7 @@ id: "all-the-world-s-a-stage"
 name: "All The World's A Stage"
 tier: "advanced"
 tags: []
+summary: "Expand lyric range to medium or act/dance/instrumental radius to close; selectable a second time at 15 ranks to increase range/area one more step."
 ---
 
 **Prerequisites:** Associated skill 7 ranks, Performance sphere.

@@ -4,6 +4,7 @@ name: "Shift Brightness"
 tier: "advanced"
 tags:
   - "ground"
+summary: "Dredge Shaded (-1/-2 light, -2 - 1/4 ranks Perception) or Radiant Terrain (+1/+2 light, +2 + 1/4 ranks Perception), reaching supernatural darkness/daylight at 10 ranks."
 ---
 
 **Prerequisites:** Survivalism sphere (dredge) package.

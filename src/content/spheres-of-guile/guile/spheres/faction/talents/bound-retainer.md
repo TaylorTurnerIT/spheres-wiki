@@ -4,6 +4,7 @@ name: "Bound Retainer"
 tier: "advanced"
 tags:
   - "retainer"
+summary: "Requisition an outsider from the summon monster list (level = half associated ranks) for 1 auth (noncombatant), 3 auth (guard), or 5 auth (combatant)."
 ---
 
 **Prerequisites:** Knowledge (arcana) or Knowledge (religion) 10 ranks, Faction sphere (retainer) package.

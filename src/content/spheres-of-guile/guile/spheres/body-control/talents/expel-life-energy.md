@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "clarity"
   - "supernatural"
+summary: "Abandon meditate spending up to ranks HP (min 1 HP left) to heal living and harm undead (Will half) 1d4/HP within 10 ft (+5 ft/5 ranks), 1/rest."
 ---
 
 **Prerequisites:** Body Control sphere, living or undead creature.

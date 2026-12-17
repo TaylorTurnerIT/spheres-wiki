@@ -4,6 +4,7 @@ name: "Dynamic Crafting Modulation"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Roll twice and choose either result on % tables for perks, quirks, or flaws during dynamic magic item creation."
 ---
 
 **Prerequisites:** Artifice Sphere

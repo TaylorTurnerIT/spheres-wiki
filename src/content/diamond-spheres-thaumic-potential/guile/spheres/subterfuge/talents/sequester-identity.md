@@ -6,6 +6,7 @@ tags:
   - "disguise"
   - "supernatural"
   - "utility"
+summary: "With Mimic Style, spend 1 leverage (Will negates) for a flawless +10 disguise or steal features 1 hr/rank; at 10 ranks, 2 leverage turns a non-hostile target into clothing."
 ---
 
 **Prerequisites:** Associated ranks 5, Subterfuge sphere (Mimic Style).

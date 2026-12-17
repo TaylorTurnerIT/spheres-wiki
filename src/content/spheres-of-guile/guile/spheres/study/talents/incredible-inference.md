@@ -4,6 +4,7 @@ name: "Incredible Inference"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Spend 3 uses of skill leverage and 1 hour to ask a specific question with a 70% (+1%/rank) chance of a true cryptic answer (91%+ misleads)."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Study sphere.

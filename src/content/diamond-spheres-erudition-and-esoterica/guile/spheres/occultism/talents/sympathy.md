@@ -3,6 +3,7 @@ id: "sympathy"
 name: "Sympathy"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony creates an 8-hr effigy for maneuver, 2d6 (+1d6/2 ranks) nonlethal, or condition actions; rite binds a square to share area effects (Will -> 1 rd)."
 ---
 
 **Ceremony**: You create an effigy bound to a creature of your choice. The effigy is often a Diminutive object, and lasts for 8 hours—after this time, the effigy loses its power.

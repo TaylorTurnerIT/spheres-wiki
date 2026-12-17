@@ -4,6 +4,7 @@ name: "Burden Magic"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a magical effect to impose -1 (-1/4 ranks) CL, -4 (-1/4 ranks) concentration, and increase its control/dismissal action cost by one step."
 ---
 
 **Target:** A magical effect.

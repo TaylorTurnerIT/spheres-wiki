@@ -3,6 +3,7 @@ id: "master-adventurer"
 name: "Master Adventurer"
 tier: "advanced"
 tags: []
+summary: "Gain +1 temp leverage (1 hr) on thwarting encounters, plus 1-leverage swift bane on 2 weapons for 1 min (slayer) or temp HP and martial focus on initiative (soldier)."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Adventurer (specialty), Expert Adventurer), Profession (adventurer, monster slayer, or soldier) 10 ranks.

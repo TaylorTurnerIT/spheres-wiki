@@ -4,6 +4,7 @@ name: "Swampslick Flux"
 tier: "advanced"
 tags:
   - "tonic"
+summary: "Tonic (2 herbs) ignores bog/undergrowth penalties, prevents tracking there, and grants 60-ft greensight, plus twists."
 ---
 
 **Prerequisites:** Associated skill 4 ranks, Herbalism sphere.

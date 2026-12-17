@@ -3,6 +3,7 @@ id: "ranged-saboteur"
 name: "Ranged Saboteur"
 tier: "advanced"
 tags: []
+summary: "Apply (sabotage) talents or complex sabotage at range up to full-round actions; concealment adds miss chance and non-total cover adds AC bonus to DC."
 ---
 
 **Prerequisites:** Disable Device 5 ranks, Infiltration sphere (Ranged Disable).

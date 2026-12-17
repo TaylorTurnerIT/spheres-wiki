@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Reduce bleed and convert lethal damage to nonlethal by operative modifier while meditating, and clarity-stabilize or end bleed with an associated check."
 ---
 
 While you meditate, as a (control) talent you reduce any ongoing or new bleed you experience by your operative ability modifier, and convert an amount of lethal damage taken from any given instance into nonlethal damage by the same amount which ignores any resistance or immunity to nonlethal damage you may possess. (Bleed damage returns to its usual value when your approach ends.)

@@ -3,6 +3,7 @@ id: "corral"
 name: "Corral"
 tier: "basic"
 tags: []
+summary: "Corral squares adjacent to operative modifier dredged squares, imposing -1 AC/Reflex (-1 per 3 ranks) unless targets move 5 ft inside."
 ---
 
 When dredging, you can designate a number of squares within the dredged area equal to your operative ability modifier. These squares and all squares adjacent to them become corralled.

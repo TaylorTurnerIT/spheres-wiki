@@ -3,6 +3,7 @@ id: "reactive-disarm"
 name: "Reactive Disarm"
 tier: "basic"
 tags: []
+summary: "Expend an AoO for Sleight of Hand vs CMD to negate a ranged attack (-10 vs firearms unless outwitting), or immediate action to redirect it to another target."
 ---
 
 Whenever a creature would make a ranged attack within your natural reach (excluding siege engines), you can attempt a Sleight of Hand check against the creature’s CMD by expending an attack of opportunity. If you succeed, you pluck the ammunition from the weapon used and negate the attack—if the attack is made with a firearm, you take a -10 penalty to this attempt (although you can negate this penalty by outwitting the creature as a cost), but on a success you also empty all ammunition loaded in the weapon.

@@ -4,6 +4,7 @@ name: "Compensatory Procedures"
 tier: "advanced"
 tags:
   - "remedy"
+summary: "First aid (+5 DC) turns bleed into fast healing, deadly wounds grants 50% temp HP (1 hr), and disease/poison can be harbored harmlessly."
 ---
 
 **Prerequisites:** Herbalism sphere, Heal 5 ranks

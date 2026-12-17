@@ -4,6 +4,7 @@ name: "The Lowly Peasant"
 tier: "basic"
 tags:
   - "act"
+summary: "Act penalizing attacks vs one chosen ally by -2 (-1/5 ranks), forcing Will saves to target them, and letting allies immediate-intercept hits for 1 round (+1/5 ranks)."
 ---
 
 You present the life of a submissive peasant, who draws the sympathy of those around them. The story culminates as the peasant is struck down after attempting to defend themselves, only to have their close friends defend them from the threat.

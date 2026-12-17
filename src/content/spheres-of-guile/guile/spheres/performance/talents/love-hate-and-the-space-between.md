@@ -4,6 +4,7 @@ name: "Love, Hate, And The Space Between"
 tier: "basic"
 tags:
   - "act"
+summary: "Act imposing -2 (-1/5 ranks, Will) on enemy misses, shifting defense/flanking by 1, and shocking enemies while suppressing morale/competence bonuses (finale, Will)."
 ---
 
 The display shows the strength that friends can grant you in the face of adversity, and how to tear down the adversity that only seeks to hurt people.

@@ -3,6 +3,7 @@ id: "guided-meditation"
 name: "Guided Meditation"
 tier: "basic"
 tags: []
+summary: "Teach Escape Artist in 10 minutes, or spend 10 minutes granting up to 1 + operative modifier allies a lesser meditate approach using your ranks."
 ---
 
 Whenever you teach an Escape Artist skill use, you can do so in 10 minutes.

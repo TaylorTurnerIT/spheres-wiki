@@ -4,6 +4,7 @@ name: "Influential Management"
 tier: "basic"
 tags:
   - "utility"
+summary: "Repair broken rooms at half gp/capital cost and delay capital attrition by 1 month of absence (managers delay to once per month) under Downtime rules."
 ---
 
 **Note:** This talent requires you to be running the Downtime rules (*Pathfinder Roleplaying Game: Ultimate Campaign*) to be taken.

@@ -3,6 +3,7 @@ id: "desecrate"
 name: "Desecrate"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony deals ranks + mod negative energy + staggered in area (Will halves); rite deals 1d6/rank negative energy (Will halves), scalable via ritual power."
 ---
 
 **Ceremony**: The ritual area becomes deeply suffused with negative energy. Any creatures normally healed by negative energy gain a +3 circumstance bonus to saving throws against positive energy effects, +1 per 5 associated ranks you possess.

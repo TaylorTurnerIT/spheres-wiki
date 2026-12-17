@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "analyze"
   - "utility"
+summary: "Analyze an object (Appraise/Sense Motive/Spellcraft, +1 past owner/4 ranks) for owner traits and loss, or analyze their last minute on detailed (+10 DC)."
 ---
 
 **Prerequisites:** Appraise 7 ranks or Sense Motive 7 ranks, Investigation sphere.

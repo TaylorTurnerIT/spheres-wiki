@@ -6,6 +6,7 @@ tags:
   - "flourish"
   - "artwork"
   - "utility"
+summary: "Grant engagers basic skill leverage for 24 hours, a +1/2 rank skill competence approach, and storage for up to operative modifier uses of skill leverage."
 ---
 
 Whenever a creature engages with this artwork, they can use the basic uses of skill leverage in skills you have unlocked leverage in for 24 hours.

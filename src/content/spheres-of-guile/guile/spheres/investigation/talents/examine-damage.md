@@ -4,6 +4,7 @@ name: "Examine Damage"
 tier: "basic"
 tags:
   - "analyze"
+summary: "Analyze (Heal/Perception) to learn rounded HP, wound source/age, and time dead (exact HP, weapon/spell, and last actions on detailed +5 DC)."
 ---
 
 **Analyze Skills:** Heal or Perception;

@@ -4,6 +4,7 @@ name: "Fey Retainer"
 tier: "advanced"
 tags:
   - "retainer"
+summary: "Requisition a fey or giant from summon nature's ally (level = half associated ranks) for 1 auth (noncombatant), 3 auth (guard), or 5 auth (combatant)."
 ---
 
 **Prerequisites:** Knowledge (nature) 10 ranks or Perform (any one skill) 10 ranks; Faction sphere (retainer) package.

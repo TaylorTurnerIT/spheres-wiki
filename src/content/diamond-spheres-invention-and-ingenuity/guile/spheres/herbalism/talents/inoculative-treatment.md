@@ -4,6 +4,7 @@ name: "Inoculative Treatment"
 tier: "basic"
 tags:
   - "remedy"
+summary: "Boost treat disease/poison to +6 (+1/4 ranks), swap deadly wounds HP to heal 1d4+ ability damage, and at 5 Heal ranks suppress curses for 1+ days."
 ---
 
 You improve the following Heal skill uses in the following ways:

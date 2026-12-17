@@ -4,6 +4,7 @@ name: "Repurpose Skill"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a continuous skill or ability bonus (CL <= ranks) for 1 rd/rank into a half-value same-category skill/ability bonus or equal-value matching skill bonus."
 ---
 
 **Target:** A magic item or ongoing magical effect that grants a continuous bonus to a skill or ability score with caster level no greater than the ranks in the associated skill you possess

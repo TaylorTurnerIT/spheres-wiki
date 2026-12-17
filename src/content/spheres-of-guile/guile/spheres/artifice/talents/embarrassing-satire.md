@@ -6,6 +6,7 @@ tags:
   - "function"
   - "artwork"
   - "utility"
+summary: "Add a +10 DC Mocking function forcing creatures within 30 feet to save (Will) or become livid or shocked for 1 + 1 round per 5 ranks as a standard action."
 ---
 
 You can add the following function to your trinkets:

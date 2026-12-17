@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Grant 2 + 1/2 ranks temp HP (refreshed on maintain) as instrumental, or 1d4 + operative mod (refreshed on crit) as lyric expendable as an immediate action for 1d8 + ranks."
 ---
 
 When used as an instrumental, allies within the area gain a number of temporary hit points equal to 2 + 1/2 the number of ranks in this package’s associated skill you possess. These temporary hit points are replenished whenever you maintain the instrumental.

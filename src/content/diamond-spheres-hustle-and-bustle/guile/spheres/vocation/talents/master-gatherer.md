@@ -3,6 +3,7 @@ id: "master-gatherer"
 name: "Master Gatherer"
 tier: "advanced"
 tags: []
+summary: "Upgrade Expert Gatherer: full-speed stone burrow and 120-ft ore/gem scent, permanent flay hide on crits, or roll twice/Will negate and destroy plant effects."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Gatherer (specialty), Expert Gatherer), Profession (farmer, gardener, miner, tanner, woodcutter) 10 ranks.

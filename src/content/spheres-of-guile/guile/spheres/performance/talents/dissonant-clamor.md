@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Impose -2 (-1/4 ranks) concentration/hearing/sonic saves and 20% (+5%/4 ranks) verbal failure; lyric inflicts livid and swift-expends to disrupt verbal or force hostile acts."
 ---
 
 Enemies affected by this instrumental or lyric suffer a -2 penalty to concentration checks, saving throws against auditory and sonic effects, and to Perception checks dependent on hearing. Additionally, the target suffers a 20% chance whenever they use an ability with a verbal component (including spells or activating a magic item with a command word) for the action to fail, wasting it and any resources spent; this is cumulative with similar sources (including spell failure chance). These penalties increase by 1 and 5% respectively for every 4 ranks in this package’s associated skill.

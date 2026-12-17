@@ -4,6 +4,7 @@ name: "Torturous Care"
 tier: "base"
 tags:
   - "package"
+summary: "Heal uses deal associated-rank lethal damage (Fort halves); lose Medical Expertise and remedy healing bonus, gaining Inoculative Treatment and Proactive Care."
 ---
 
 **Prerequisites:** Remedy package.

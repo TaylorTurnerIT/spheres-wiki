@@ -3,6 +3,7 @@ id: "anoint"
 name: "Anoint"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony wards an area against possession/compulsion (1 power ejects/damages spirits); rite grants ghost touch +1d6 vs undead/haunts for 1 hr (+qualities via power)."
 ---
 
 **Ceremony**: The ritual's area wards against spirits and external manipulation. Creatures within the area are immune to possession and compulsion effects. If such a creature is already affected by such an effect, they gain a new saving throw against the effect. On a success, the effect is suppressed for as long as they remain within the area, pausing its duration (if any). Otherwise, the effect continues to function as normal.

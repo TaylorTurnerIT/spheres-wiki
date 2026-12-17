@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "supply"
   - "utility"
+summary: "Allows your safe house to take a mobile form (such as a caravan or ship) from Travel Papers while keeping all safe house wards and talent benefits."
 ---
 
 **Prerequisites:** Faction sphere (safe house, travel papers)

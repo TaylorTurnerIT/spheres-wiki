@@ -3,6 +3,7 @@ id: "meditate"
 name: "Meditate"
 tier: "base"
 tags: []
+summary: "Adopt as a swift or move action to apply 1-2 control talents and endure failed checks or saves as a swift or immediate associated skill check."
 ---
 
 Adopting this approach is a swift action or a move action. You may abandon this approach as a free action that can be taken even outside of your turn. While you maintain this approach, you gain some conscious control over your physiological processes and your emotional responses determined by the (control) talent you choose when you adopt the approach. You can endure certain effects listed in the talent when you fail an ability check, skill check, or saving throw against an effect permitted by your current (control) talent. To endure an effect, you attempt an associated skill check as a swift or immediate action. The DC and effect depend on whether it was an ability check, saving throw, or skill check.

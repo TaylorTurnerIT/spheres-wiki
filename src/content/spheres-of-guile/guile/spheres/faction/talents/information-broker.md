@@ -4,6 +4,7 @@ name: "Information Broker"
 tier: "basic"
 tags:
   - "utility"
+summary: "Hire a translator, spend 1 authorization for a 20 + ranks Diplomacy gather check, or spend 1 authorization to spread an isolating rumor using associated skill."
 ---
 
 You gain the following requisition options:

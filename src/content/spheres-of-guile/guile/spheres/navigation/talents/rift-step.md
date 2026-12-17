@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "pathing"
   - "supernatural"
+summary: "Use pathing to link two package-associated objects or surfaces with a teleportation portal sized by squares spent."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Navigation sphere.

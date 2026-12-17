@@ -4,6 +4,7 @@ name: "Scale"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine DC 20 scales for +1 natural armor (+1/5 ranks; Potency: +1 and 20% ray deflection) or a talisman granting +1 (+1/5 ranks on Potency) natural armor."
 ---
 
 **Refinement DC:** 20

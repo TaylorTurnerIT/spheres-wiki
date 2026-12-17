@@ -7,6 +7,7 @@ tags:
   - "tincture"
   - "tonic"
   - "utility"
+summary: "Tincture (2 herbs/1 cool, 1 min) grants +2 (+1/5 ranks) to saves vs illusion/fascinated/impressed and Bluff to lie/claim implausible truths, plus twists."
 ---
 
 **Cost:** 2 herbs or 1 cool herb

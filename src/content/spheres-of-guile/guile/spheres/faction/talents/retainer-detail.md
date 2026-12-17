@@ -4,6 +4,7 @@ name: "Retainer Detail"
 tier: "advanced"
 tags:
   - "retainer"
+summary: "Requisition two combatant retainers at once at -1 max level/HD; taking twice removes the penalty or allows three combatant retainers at -1 max level/HD."
 ---
 
 **Prerequisites:** Associated skill 3 ranks, Faction sphere (retainer) package, any talent granting a retainer profession with a combatant role.

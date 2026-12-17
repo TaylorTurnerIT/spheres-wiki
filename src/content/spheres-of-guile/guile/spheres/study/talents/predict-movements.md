@@ -4,6 +4,7 @@ name: "Predict Movements"
 tier: "basic"
 tags:
   - "theory"
+summary: "Theory grants an immediate 5-ft step when subject 5-ft steps away or flanks; spend 2 notions to move 10 ft freely or gain +5-ft reach vs subject."
 ---
 
 As long as the subject of your theory is a creature, you can attempt to anticipate its next move and respond accordingly.

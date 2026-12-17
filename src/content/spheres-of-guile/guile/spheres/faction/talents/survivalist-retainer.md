@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "retainer"
   - "supply"
+summary: "Requisition an NPC barbarian, druid, hunter, or ranger retainer up to your retainer HD max for 2 auth (overland/settlements) or 3 auth (dungeons/lairs)."
 ---
 
 **Prerequisites:** Associated skill 3 ranks, Faction sphere (retainer) package, (supply) package, Magical Armory.

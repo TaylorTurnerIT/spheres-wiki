@@ -4,6 +4,7 @@ name: "Ventriloquism"
 tier: "basic"
 tags:
   - "utility"
+summary: "Throw voice 10 ft (+5 ft/3 ranks) vs Perception/Sense Motive, letting allies use your ranks (full bonus at 5 ranks) on vocal Bluff/Diplomacy/Intimidate/Perform."
 ---
 
 You can make your voice (or any sound you can normally make vocally) seem to originate from anywhere within 10 feet plus 5 feet per 3 ranks in Perform (comedy, oratory, or sing) you possess.

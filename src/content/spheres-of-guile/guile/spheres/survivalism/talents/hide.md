@@ -4,6 +4,7 @@ name: "Hide"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 20 hide granting DR 1 (+1/5 ranks) or energy resistance 5 (+5/5 ranks) from the creature, or a talisman adding +1 (+1/10 ranks) luck to saves."
 ---
 
 **Refinement DC:** 20

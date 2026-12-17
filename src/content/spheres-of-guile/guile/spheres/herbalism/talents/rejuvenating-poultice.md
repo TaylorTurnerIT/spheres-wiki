@@ -3,6 +3,7 @@ id: "rejuvenating-poultice"
 name: "Rejuvenating Poultice"
 tier: "advanced"
 tags: []
+summary: "Add Healing Poultice twists to regenerate severed limbs (1 bland) or revive creatures dead up to 1 min (1 esoteric, +1 negative level)."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Herbalism sphere (Healing Poultice).

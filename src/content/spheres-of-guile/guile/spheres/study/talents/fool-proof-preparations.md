@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "complication"
   - "utility"
+summary: "Complication on item/info plans (Knowledge/Lore check) lets the GM tell you which of two options is more useful before you choose (fail loses plan)."
 ---
 
 You can apply this complication to a plan talent that involves gaining an item or piece of information. When you reveal the chosen plan talent, attempt a Knowledge or Lore check against the same DC required to gain the item or information (or as normal for a plan).
