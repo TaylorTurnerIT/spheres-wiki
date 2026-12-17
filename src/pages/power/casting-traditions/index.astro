@@ -2150,6 +2150,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
 
   .builder-save-row--divider {
     flex-wrap: nowrap;
+    align-items: stretch;
     padding-top: var(--sp-3);
     border-top: 0.5px solid var(--clr-border);
   }
@@ -2158,6 +2159,12 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     flex: 1;
     min-width: 0;
     width: auto;
+  }
+
+  .builder-save-row--divider .builder-delete-btn {
+    height: auto;
+    width: 36px;
+    border-radius: var(--radius);
   }
 
   .builder-save-status {

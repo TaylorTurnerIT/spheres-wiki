@@ -96,6 +96,9 @@
   .toc-sub-list a:hover {
     color: var(--clr-active);
   }
+  .toc-sub-list a:focus-visible {
+    outline-offset: -2px;
+  }
   .toc-sub-list a.is-current {
     color: var(--clr-active);
     font-weight: 600;

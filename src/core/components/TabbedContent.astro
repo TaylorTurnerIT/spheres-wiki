@@ -340,6 +340,10 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
     background: color-mix(in srgb, var(--clr-text) 4%, var(--clr-bg));
   }
 
+  .tab:focus-visible {
+    outline-offset: -2px;
+  }
+
   .tab.active {
     background: var(--clr-surface);
     color: var(--clr-active);
