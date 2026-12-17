@@ -8,6 +8,12 @@ import {
   EDITABLE_TOKENS,
 } from "@/core/theme/themeBuilderModel";
 
+interface Props {
+  showHeading?: boolean;
+}
+
+const { showHeading = true } = Astro.props;
+
 const presetGroups = [
   { label: "Light", themes: wikiThemeConfig.lightThemes },
   { label: "Dark", themes: wikiThemeConfig.darkThemes },
@@ -61,11 +67,15 @@ const scores = [
 ---
 <section
   id="theme-builder"
-  class="theme-builder"
+  class:list={["theme-builder", !showHeading && "theme-builder--embedded"]}
   data-theme-builder
   aria-labelledby="tb-heading"
 >
-  <SectionHeading id="tb-heading" label="Theme Builder" level="eyebrow" size="md" as="h2" />
+  {showHeading ? (
+    <SectionHeading id="tb-heading" label="Theme Builder" level="eyebrow" size="md" as="h2" />
+  ) : (
+    <h2 id="tb-heading" class="sr-only">Theme Builder</h2>
+  )}
 
   <div class="tb-panel">
     <div class="tb-block">
@@ -231,6 +241,10 @@ const scores = [
 <style>
   .theme-builder {
     margin-top: var(--sp-6);
+  }
+
+  .theme-builder--embedded {
+    margin-top: 0;
   }
 
   .tb-panel {
