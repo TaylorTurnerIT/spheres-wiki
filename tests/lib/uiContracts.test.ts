@@ -773,9 +773,7 @@ describe("collapsible EntryCard accessibility contract", () => {
     const entryCard = readSrc("src/core/components/EntryCard.astro");
     const css = readLayeredCss();
 
-    expect(entryCard).toContain(
-      "const showTitleLink = Boolean(href) && !collapsible;",
-    );
+    expect(entryCard).toContain("const showTitleLink = Boolean(href);");
     expect(entryCard).toContain(
       "const showInlineAnchor = Boolean(anchorCopyId) && !collapsible;",
     );
@@ -783,7 +781,9 @@ describe("collapsible EntryCard accessibility contract", () => {
     expect(entryCard).not.toContain("<EntryCardShell");
     expect(entryCard).not.toContain('collapsible ? "details"');
     expect(entryCard).not.toContain('collapsible ? "summary"');
+    expect(entryCard).not.toContain("entry-header-detail-link");
     expect(entryCard).toContain('class="entry-card-toggle"');
+    expect(entryCard).toMatch(/aria-label=\{`Toggle \$\{name\}`\}/);
     expect(entryCard).toContain(
       'aria-expanded={defaultOpen ? "true" : "false"}',
     );
@@ -796,11 +796,12 @@ describe("collapsible EntryCard accessibility contract", () => {
     expect(toggleMatch?.[1]).toBeTruthy();
     expect(toggleMatch?.[1]).not.toContain("<a ");
     expect(toggleMatch?.[1]).not.toContain("<TagBadge");
-    expect(toggleMatch?.[1]).not.toContain("entry-header-detail-link");
+    expect(toggleMatch?.[1]).toContain('class="entry-chevron"');
 
     expect(css).toContain(
       ".entry-card--collapsible .talent-header-bottom .talent-tag",
     );
+    expect(css).toContain(".entry-card--collapsible a.talent-name");
     expect(css).toContain(".entry-card-toggle::after");
     expect(css).toContain("@supports (content-visibility: hidden)");
   });
@@ -955,6 +956,12 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(css).toContain("border-bottom: 1px solid transparent;");
     expect(css).toContain("border-bottom-color: var(--clr-border);");
     expect(css).toContain("content-visibility: visible;");
+    expect(css).toContain(
+      '.entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover))',
+    );
+    expect(css).toContain(
+      '.entry-card--collapsible[data-open="true"] .entry-card-toggle:hover::after',
+    );
 
     const client = readSrc("src/core/lib/catalogHubClient.ts");
     expect(client).toContain("installSpherePageRuntime");

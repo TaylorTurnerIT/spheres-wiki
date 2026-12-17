@@ -84,10 +84,9 @@ const entryTagsAttr = catalogData?.tags?.length
   : undefined;
 const anchorCopyId = showAnchorLink && id ? id : undefined;
 const HeadingTag = headingTag;
-const showTitleLink = Boolean(href) && !collapsible;
+const showTitleLink = Boolean(href);
 const showInlineAnchor = Boolean(anchorCopyId) && !collapsible;
 const showCollapsibleFooter = collapsible && Boolean(href || anchorCopyId);
-const showHeaderDetailLink = Boolean(collapsible && href);
 const inlineSource = collapsible ? undefined : sourceBookTitle;
 const summarySource = collapsible ? sourceBookTitle : undefined;
 const preview = collapsible ? summary : undefined;
@@ -109,16 +108,7 @@ const preview = collapsible ? summary : undefined;
     <div class="entry-header-main">
       <div class="talent-header-top">
         <HeadingTag class="entry-card-heading" id={headingId}>
-          {collapsible ? (
-            <button
-              type="button"
-              class="entry-card-toggle"
-              aria-expanded={defaultOpen ? "true" : "false"}
-              aria-controls={bodyId}
-            >
-              <span class="talent-name">{name}</span>
-            </button>
-          ) : showTitleLink ? (
+          {showTitleLink ? (
             <a href={href} class="talent-name" data-astro-prefetch="hover">{name}</a>
           ) : (
             <span class="talent-name">{name}</span>
@@ -159,19 +149,17 @@ const preview = collapsible ? summary : undefined;
       )}
     </div>
     {summarySource && <span class="talent-source">{summarySource}</span>}
-    {showHeaderDetailLink && (
-      <a
-        href={href}
-        class="entry-header-detail-link"
-        data-astro-prefetch="hover"
-        aria-label={`Open full page for ${name}`}
-        title="Full page"
+    {collapsible && (
+      <button
+        type="button"
+        class="entry-card-toggle"
+        aria-expanded={defaultOpen ? "true" : "false"}
+        aria-controls={bodyId}
+        aria-label={`Toggle ${name}`}
       >
-        <span class="entry-header-detail-label">Full page</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+        <span class="entry-chevron" aria-hidden="true"></span>
+      </button>
     )}
-    {collapsible && <span class="entry-chevron" aria-hidden="true"></span>}
   </div>
 
   {preview && (
@@ -304,54 +292,9 @@ const preview = collapsible ? summary : undefined;
 
     :global(.entry-detail-link) {
       min-height: 44px;
-      padding: 6px 0;
-    }
-  }
-
-  .entry-header-detail-link {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    flex-shrink: 0;
-    font-family: var(--font-body);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--clr-muted);
-    text-decoration: none;
-    padding: 3px 7px;
-    border: 1px solid var(--clr-border);
-    border-radius: 3px;
-    background: color-mix(in srgb, var(--clr-surface) 75%, transparent);
-    white-space: nowrap;
-    transition:
-      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .entry-header-detail-link:hover,
-  .entry-header-detail-link:focus-visible {
-    color: var(--clr-active);
-    border-color: var(--clr-active);
-    background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-surface));
-    text-decoration: none;
-  }
-
-  .entry-header-detail-link:active {
-    color: var(--clr-active);
-    border-color: var(--clr-active);
-    background: color-mix(in srgb, var(--clr-active) 16%, var(--clr-surface));
-  }
-
-  @media (max-width: 768px) {
-    .entry-header-detail-link {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 8px 10px;
+      padding: 8px 14px;
+      font-size: var(--fs-sm);
+      gap: 6px;
     }
   }
 
@@ -425,24 +368,49 @@ const preview = collapsible ? summary : undefined;
   :global(.entry-detail-link) {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
-    color: var(--clr-active);
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
     font-weight: 600;
+    line-height: 1.3;
+    color: var(--clr-muted);
     text-decoration: none;
+    padding: 3px 8px;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--clr-surface) 75%, transparent);
+    white-space: nowrap;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   :global(.entry-detail-arrow) {
     display: inline-block;
   }
 
-  :global(.entry-detail-link:hover) {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  :global(.entry-detail-link:hover),
+  :global(.entry-detail-link:focus-visible) {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-surface));
+    text-decoration: none;
+  }
+
+  :global(.entry-detail-link:active) {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 16%, var(--clr-surface));
+    transform: scale(0.96);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .entry-icon-btn,
-    .entry-header-detail-link,
+    :global(.entry-detail-link),
     :global(.entry-copy-btn) {
       transition: none;
     }
