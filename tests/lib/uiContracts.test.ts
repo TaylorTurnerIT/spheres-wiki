@@ -579,9 +579,11 @@ describe("tag pill box model", () => {
 
   it("keeps TagBadge free of scoped pill overrides", () => {
     const badge = readSrc("src/core/components/TagBadge.astro");
-    const style = badge.match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? "";
-    expect(style).toContain(".talent-tag-system");
-    expect(style).not.toMatch(/\.talent-tag(?![\w-])/);
+    const badgeVe = readSrc("src/core/styles/tagBadge.css.ts");
+    expect(badge).not.toContain("<style");
+    expect(badge).toContain('from "@/core/styles/tagBadge.css"');
+    expect(badgeVe).toContain("tagSystemClass");
+    expect(badgeVe).not.toMatch(/\.talent-tag(?![\w-])/);
   });
 });
 

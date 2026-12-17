@@ -44,6 +44,7 @@ const PREFERENCES_ONLY_MODULES = new Set([
 const RESOLVE_EXTENSIONS = [
   "",
   ".ts",
+  ".css.ts",
   ".tsx",
   ".mjs",
   ".js",
@@ -265,6 +266,9 @@ function resolveLocalPath(fromRelPath, specifier, knownFiles) {
   }
 
   if (!knownFiles) return base;
+  if (base.endsWith(".css") && knownFiles.has(`${base}.ts`)) {
+    return `${base}.ts`;
+  }
   for (const ext of RESOLVE_EXTENSIONS) {
     const candidate = `${base}${ext}`;
     if (knownFiles.has(candidate)) return candidate;
@@ -379,6 +383,16 @@ function evaluateClientTransition(env, edge) {
       rule: "client-no-site-config",
       reason:
         "client bundle must not import `virtual:wiki-config/site` (use `virtual:wiki-config/theme`)",
+    };
+  }
+  if (
+    edge.specifier === "@vanilla-extract/recipes" ||
+    edge.target?.endsWith(".recipes.css.ts")
+  ) {
+    return {
+      ok: false,
+      rule: "client-no-ve-recipes",
+      reason: `client bundle must not import \`${edge.target ?? edge.specifier}\` (@vanilla-extract/recipes is SSR-only)`,
     };
   }
   if (
@@ -508,6 +522,14 @@ export function verifyBoundaryStateMachine(fileSources) {
 
   const violations = [];
   for (const relPath of knownFiles) {
+    if (relPath.endsWith(".css.ts")) {
+      const shadowedCss = relPath.slice(0, -3);
+      if (knownFiles.has(shadowedCss)) {
+        violations.push(
+          `${shadowedCss}: [ve-css-shadowing] plain stylesheet shadows Vanilla Extract module \`${relPath}\``,
+        );
+      }
+    }
     if (isRetiredLegacyPath(relPath)) {
       violations.push(
         `${relPath}: [no-legacy-directories] src/lib/, src/components/, and src/layouts/ are retired; move modules to src/core/, src/pf1e/, or src/spheres/`,

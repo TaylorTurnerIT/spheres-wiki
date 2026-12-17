@@ -22,11 +22,13 @@ const CONTENT_PREFIXES = [
 ];
 
 const NON_CONTENT_EXACT = new Set([
+  "scripts/lib/compiled-theme-check.mjs",
   "scripts/lib/css-conformance.mjs",
   "scripts/lib/css-equivalence.mjs",
   "scripts/lib/idiom-checks.mjs",
   "scripts/lib/layer-boundaries.mjs",
   "scripts/lib/ux-fuzzer-checks.mjs",
+  "scripts/check-compiled-themes.mjs",
   "scripts/css-conformance-budget.json",
   "scripts/verify-css-equivalence.mjs",
   "scripts/spheres-verify.mjs",
@@ -91,6 +93,7 @@ export const ASTRO_CACHE_INPUTS = [
   "HEAD:src/config/site.ts",
   "HEAD:src/config/wiki.site.config.ts",
   "HEAD:src/config/wiki.theme.config.ts",
+  "HEAD:src/core/astro/vanillaExtractIntegration.ts",
   "HEAD:src/core/astro/wikiConfigIntegration.ts",
   "HEAD:src/core/contracts/entryPlugin.ts",
   "HEAD:src/core/content",

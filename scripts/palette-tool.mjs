@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { THEMES } from "../src/config/themes.ts";
 import {
   AUDIT_ACCENTS,
   buildEvaluationContext,
@@ -58,9 +59,16 @@ Examples:
 `;
 
 function loadGlobalCss() {
+  const themeBlocks = THEMES.map((theme) => {
+    const body = Object.entries(theme.tokens)
+      .map(([k, v]) => `  ${k}: ${v};`)
+      .join("\n");
+    const rootBlock = theme.isDefault ? `:root {\n${body}\n}\n` : "";
+    return `${rootBlock}:root[data-theme="${theme.id}"] {\n  color-scheme: ${theme.polarity};\n${body}\n}`;
+  });
   const indexDir = path.dirname(STYLES_INDEX_PATH);
   const indexSrc = readFileSync(STYLES_INDEX_PATH, "utf8");
-  const chunks = [];
+  const chunks = [...themeBlocks];
   for (const match of indexSrc.matchAll(/@import\s+["']([^"']+)["']\s*;/g)) {
     chunks.push(readFileSync(path.resolve(indexDir, match[1]), "utf8"));
   }

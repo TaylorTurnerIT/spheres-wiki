@@ -177,6 +177,31 @@ export function initHeader(_theme: string): ThemePolarity { return "light"; }`,
     expect(prefsServerLeak[0]).toContain("client-no-site-config");
   });
 
+  it("blocks client reachability to *.recipes.css.ts and detects .css shadowing .css.ts stems", () => {
+    const recipeLeak = verifyBoundaryStateMachine({
+      "src/core/components/EntryCard.astro": `---
+import { entryCardRecipe } from "@/core/styles/entryCard.recipes.css";
+---
+<div class={entryCardRecipe()}></div>
+<script>
+  import { entryCardRecipe } from "@/core/styles/entryCard.recipes.css";
+  console.log(entryCardRecipe);
+</script>`,
+      "src/core/styles/entryCard.recipes.css.ts": `import { recipe } from "@vanilla-extract/recipes"; export const entryCardRecipe = recipe({ base: {} });`,
+    });
+    expect(recipeLeak.some((v) => v.includes("client-no-ve-recipes"))).toBe(
+      true,
+    );
+
+    const shadowViolations = verifyBoundaryStateMachine({
+      "src/core/styles/card.css": ".card { display: block; }",
+      "src/core/styles/card.css.ts": "export const card = 'card';",
+    });
+    expect(shadowViolations.some((v) => v.includes("ve-css-shadowing"))).toBe(
+      true,
+    );
+  });
+
   it("passes with zero transitive or client-env violations across the entire live src/ tree", () => {
     const rootDir = path.resolve(process.cwd());
     const srcFiles = collectSrcFiles(path.join(rootDir, "src"));

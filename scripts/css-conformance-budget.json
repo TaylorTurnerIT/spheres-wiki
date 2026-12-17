@@ -11,9 +11,6 @@
     "src/core/components/BookCard.astro": {
       "no-important": 2
     },
-    "src/core/components/BrowseControls.astro": {
-      "no-raw-font-size": 1
-    },
     "src/core/components/BrowseTable.astro": {
       "no-important": 1,
       "no-magic-z-index": 2,

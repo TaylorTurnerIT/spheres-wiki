@@ -43,7 +43,17 @@ import {
 } from "@/core/theme/themeSynth";
 import { readLayeredCss } from "./readLayeredCss";
 
-const GLOBAL_CSS = readLayeredCss();
+const GENERATED_THEME_CSS = [
+  ...THEMES.map((theme) => {
+    const body = Object.entries(theme.tokens)
+      .map(([k, v]) => `  ${k}: ${v};`)
+      .join("\n");
+    const prefix = theme.isDefault ? `:root {\n${body}\n}\n` : "";
+    return `${prefix}:root[data-theme="${theme.id}"] {\n  color-scheme: ${theme.polarity};\n${body}\n}`;
+  }),
+  readLayeredCss(),
+].join("\n");
+const GLOBAL_CSS = GENERATED_THEME_CSS;
 
 describe("colorMath.ts", () => {
   it("parses 3- and 6-digit hex colors and formats normalized #rrggbb", () => {

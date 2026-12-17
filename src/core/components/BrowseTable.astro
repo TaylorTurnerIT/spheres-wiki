@@ -23,6 +23,10 @@
 import { wikiSiteConfig } from "virtual:wiki-config/site";
 import BrowseCell, { type PreparedTextCell } from "@/core/components/BrowseCell.astro";
 import type { CoreBookMeta, CoreTagEntry } from "@/core/contracts/entryPlugin";
+import {
+  browseCountSummaryClass,
+  browseTableWrapClass,
+} from "@/core/styles/browse.css";
 import { compareLetters, letterOf } from "@/core/lib/browseFilter";
 import {
   type BrowseColumn,
@@ -131,7 +135,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     ))}
   </nav>
   {!showDescToggle && (
-    <p class="browse-count-summary" id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
+    <p class={`browse-count-summary ${browseCountSummaryClass}`} id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
       {rows.length < allNames.length
         ? `Showing ${rows.length}+ of ${allNames.length} entries`
         : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
@@ -142,7 +146,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
 {showDescToggle && (
   <div class="browse-table-bar" data-pagefind-ignore>
-    <p class="browse-count-summary" id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
+    <p class={`browse-count-summary ${browseCountSummaryClass}`} id={`${idPrefix}-count`} data-total-count={allNames.length} aria-live="polite">
       {rows.length < allNames.length
         ? `Showing ${rows.length}+ of ${allNames.length} entries`
         : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`}
@@ -164,7 +168,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
 <slot name="before-table" />
 <div
-  class="browse-table-wrap"
+  class={`browse-table-wrap ${browseTableWrapClass}`}
   id={`${idPrefix}-table`}
   data-columns={serializedColumns}
   data-systems={serializedSystems}
@@ -230,10 +234,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
 <style is:global>
   @layer components {
-  .browse-table-wrap {
-    width: 100%;
-    overflow-x: auto;
-  }
   .browse-table {
     width: 100%;
     border-collapse: separate;
@@ -289,9 +289,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 
   /* Desktop & tablet layout: vertical column borders + sticky header below site header */
   @media (min-width: 769px) {
-    .browse-table-wrap {
-      overflow-x: visible;
-    }
     .browse-table thead th {
       top: var(--header-h);
       border-right: 1px solid var(--clr-border);
@@ -445,15 +442,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     }
   }
 
-  .browse-count-summary {
-    margin: 0;
-    font-size: var(--fs-xs);
-    color: var(--clr-muted);
-    white-space: nowrap;
-  }
-  .browse-count-summary[hidden] {
-    display: none;
-  }
   .browse-active-bar {
     display: flex;
     flex-wrap: wrap;

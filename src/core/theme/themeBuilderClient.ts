@@ -1,6 +1,8 @@
 // Theme Builder DOM binding for /preferences/. All state lives in a draft; the
 // page theme changes only on Apply.
 
+import { setElementVars } from "@vanilla-extract/dynamic";
+import { coreColorVars } from "@/core/styles/themeContract.css";
 import {
   auditDraft,
   type BuilderDraft,
@@ -124,13 +126,37 @@ function renderColorFields(builder: Builder, source?: Element): void {
   }
 }
 
+const CORE_COLOR_TOKEN_KEYS = new Set([
+  "--clr-bg",
+  "--clr-surface",
+  "--clr-border",
+  "--clr-text",
+  "--clr-muted",
+  "--clr-brand",
+  "--clr-active",
+  "--clr-cta",
+  "--clr-tag-rules",
+]);
+
 function renderPreview(builder: Builder): void {
   const preview = find<HTMLElement>(builder, "[data-tb-preview]");
   if (!preview) return;
   const { spec, tokens } = builder.draft;
   preview.dataset.polarity = spec.polarity;
   preview.style.colorScheme = spec.polarity;
+  setElementVars(preview, coreColorVars, {
+    bg: tokens["--clr-bg"],
+    surface: tokens["--clr-surface"],
+    border: tokens["--clr-border"],
+    text: tokens["--clr-text"],
+    muted: tokens["--clr-muted"],
+    brand: tokens["--clr-brand"],
+    active: tokens["--clr-active"],
+    cta: tokens["--clr-cta"],
+    tagRules: tokens["--clr-tag-rules"],
+  });
   for (const [key, value] of Object.entries(tokens)) {
+    if (CORE_COLOR_TOKEN_KEYS.has(key)) continue;
     preview.style.setProperty(key, value);
   }
 }

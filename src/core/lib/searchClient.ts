@@ -77,10 +77,54 @@ let activeTag: string | null = null;
 let tsInstances: Record<string, any> = {};
 let browseAll = false;
 let tagTemplates: Record<string, string> = Object.create(null);
+let tagTemplatesLoaded = false;
 let scheduleSearch: (query: string | null, debounce?: boolean) => void =
   () => {};
 
 let browseManifestPromise: Promise<void> | null = null;
+
+function yieldToMain(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+function ensureTagTemplates(): void {
+  if (tagTemplatesLoaded) return;
+  tagTemplatesLoaded = true;
+  document.querySelectorAll("[data-tag-template]").forEach((el) => {
+    const key = el.getAttribute("data-tag-template");
+    if (key) {
+      tagTemplates[key] = el.innerHTML;
+    }
+  });
+}
+
+async function normalizeManifestEntries(
+  entries: unknown[],
+): Promise<SearchResult[]> {
+  const out = new Array<SearchResult>(entries.length);
+  const CHUNK_SIZE = 4000;
+  for (let i = 0; i < entries.length; i += CHUNK_SIZE) {
+    const end = Math.min(i + CHUNK_SIZE, entries.length);
+    for (let j = i; j < end; j++) {
+      const e = entries[j] as any;
+      out[j] = {
+        url: e.url,
+        meta: {
+          title: e.title,
+          system: e.system,
+          type: e.type,
+          sphere: e.sphere ?? "",
+          tags: e.tags ?? "",
+          subtitle: e.subtitle ?? "",
+          provenance: e.provenance ?? "",
+        },
+        excerpt: "",
+      };
+    }
+    if (end < entries.length) await yieldToMain();
+  }
+  return out;
+}
 
 async function loadBrowseManifest() {
   if (browseManifest.length > 0) return;
@@ -91,23 +135,12 @@ async function loadBrowseManifest() {
           throw new Error(`Search manifest request failed: ${r.status}`);
         return r.json();
       })
-      .then((entries: unknown) => {
+      .then(async (entries: unknown) => {
         if (!Array.isArray(entries)) {
           throw new Error("Invalid search manifest payload");
         }
-        browseManifest = entries.map((e: any) => ({
-          url: e.url,
-          meta: {
-            title: e.title,
-            system: e.system,
-            type: e.type,
-            sphere: e.sphere ?? "",
-            tags: e.tags ?? "",
-            subtitle: e.subtitle ?? "",
-            provenance: e.provenance ?? "",
-          },
-          excerpt: "",
-        }));
+        if (entries.length > 4000) await yieldToMain();
+        browseManifest = await normalizeManifestEntries(entries);
       })
       .catch((error: unknown) => {
         browseManifestPromise = null;
@@ -348,12 +381,16 @@ function renderResults(appendFrom = 0) {
     : resultCursor < resultHandles.length;
   const prefsRestricted = pagefindFilteredAny;
   const total = browseAll
-    ? allData.filter(isAllowedByPrefs).length
+    ? hasActiveSearchFilters()
+      ? allData.filter(isAllowedByPrefs).length
+      : results.length
     : prefsRestricted
       ? allData.length
       : resultHandles.length;
   const filteredTotal = browseAll ? results.length : total;
   const showing = browseAll ? results.slice(0, displayCount) : results;
+
+  ensureTagTemplates();
 
   statusEl.className = "sp-status";
   statusEl.hidden = false;
@@ -717,12 +754,7 @@ document.addEventListener("astro:page-load", () => {
   );
 
   tagTemplates = Object.create(null);
-  document.querySelectorAll("[data-tag-template]").forEach((el) => {
-    const key = el.getAttribute("data-tag-template");
-    if (key) {
-      tagTemplates[key] = el.innerHTML;
-    }
-  });
+  tagTemplatesLoaded = false;
 
   initTomSelects(staticSpheres, staticTags);
 

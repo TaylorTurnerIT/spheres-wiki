@@ -180,8 +180,10 @@ Gates are ordered so the **equivalence harness lands BEFORE any CSS refactoring*
 
 ---
 
-### Gate C4 — Selective Vanilla Extract Contract & Typed SSR↔Client Primitives
+### Gate C4 — Selective Vanilla Extract Contract & Typed SSR↔Client Primitives *(Implemented)*
 **Objective:** Eliminate hand-synced 21-theme CSS blocks and string-coupled SSR↔client class names using compile-time verified Vanilla Extract modules, while preserving stable hooks, HTML byte budgets, and pre-build Vitest speed.
+
+> **Implementation note:** Added `src/core/astro/vanillaExtractIntegration.ts` to defer `@vanilla-extract/vite-plugin`'s `buildEnd()` compiler shutdown until `astro:build:done` so Astro 7 + Vite 8 multi-environment builds (`ssr` followed by `client`) reuse one warm compiler instance cleanly. Verified `50/50` cells with `0` computed-style diffs and `0` pixel diffs against the Gate C1 baseline, `21/21` compiled themes + `4` system accents in `dist/_astro/*.css`, `0` `@vanilla-extract/recipes` references in client JS chunks, `3/3` View Transition smoke runs, and `0` new UX fuzzer regressions.
 
 1. **Toolchain & boundary wiring:**
    - Add `@vanilla-extract/vite-plugin@5.2.6` to `devDependencies`; add `@vanilla-extract/css`, `@vanilla-extract/recipes`, `@vanilla-extract/dynamic` to `dependencies`.

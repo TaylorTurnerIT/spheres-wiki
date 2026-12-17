@@ -1,8 +1,14 @@
 ---
+import { HEADER_NAV, SITE_TITLE } from "@/config/site";
+import ThemeSwitcher from "@/core/components/ThemeSwitcher.astro";
 import { url } from "@/core/lib/url";
-import { SITE_TITLE, HEADER_NAV } from '@/config/site';
-import ThemeSwitcher from '@/core/components/ThemeSwitcher.astro';
-import { SPHERES_SEARCH_CLIENT_CONFIG } from '@/spheres/searchConfig';
+import {
+  headerNavClass,
+  searchBarClass,
+  siteLogoSvgClass,
+  siteTitleClass,
+} from "@/core/styles/siteHeader.css";
+import { SPHERES_SEARCH_CLIENT_CONFIG } from "@/spheres/searchConfig";
 
 const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
 const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
@@ -14,8 +20,8 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
         <path d="M3 5h14M3 10h14M3 15h14"/>
       </svg>
     </button>
-    <a href={url("/")} class="site-title" data-astro-prefetch="hover">
-      <svg class="site-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="36" height="36" aria-hidden="true" focusable="false">
+    <a href={url("/")} class={`site-title ${siteTitleClass}`} data-astro-prefetch="hover">
+      <svg class={`site-logo-svg ${siteLogoSvgClass}`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="36" height="36" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="hdr-crest-clip"><circle cx="64" cy="64" r="54"/></clipPath>
           <radialGradient id="hdr-q-p" cx="34%" cy="34%" r="72%">
@@ -145,7 +151,7 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
       class:list={['header-search-anchor', { 'header-search--fade': isHome }]}
       data-search-config={serializedSearchConfig}
     >
-      <div class="search-bar" id="search-combobox">
+      <div class={`search-bar ${searchBarClass}`} id="search-combobox">
         <button type="button" class="search-icon-btn" id="search-icon-btn" aria-label="Open full search" tabindex="-1">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="7"/>
@@ -169,7 +175,7 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
       </div>
       <div id="search-results" class="search-results-dropdown" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
     </div>
-    <nav class="header-nav" aria-label="Site navigation">
+    <nav class={`header-nav ${headerNavClass}`} aria-label="Site navigation">
       {HEADER_NAV.map(({ label, href }) => (
         <a href={url(href)} data-astro-prefetch="hover">{label}</a>
       ))}

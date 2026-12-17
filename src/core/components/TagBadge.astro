@@ -3,6 +3,7 @@ import { wikiSiteConfig } from "virtual:wiki-config/site";
 import type { CoreBookMeta, CoreTagMeta } from "@/core/contracts/entryPlugin";
 import { mdLinksToHtml } from "@/core/lib/mdLinks";
 import { url } from "@/core/lib/url";
+import { tagSystemClass } from "@/core/styles/tagBadge.css";
 
 interface Props {
   tagId: string;
@@ -53,14 +54,6 @@ const ttDesc = tag ? mdLinksToHtml(tag.description, { stripLinks }) : undefined;
   data-tt-source={showTooltip ? bookTitle : undefined}
 >
   {tag?.label ?? tagId}{systemLabel && (
-    <span class="talent-tag-system"> · {systemLabel}</span>
+    <span class={`talent-tag-system ${tagSystemClass}`}> · {systemLabel}</span>
   )}
 </TagElement>
-
-<style>
-  .talent-tag-system {
-    font-weight: 400;
-    font-style: italic;
-    opacity: 0.75;
-  }
-</style>
