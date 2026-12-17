@@ -149,7 +149,7 @@ const PSEUDO_CHECKS = [
 
 const NO_TRANSITION_STYLE_ID = "__ux-fuzz-no-transition";
 const NO_TRANSITION_CSS =
-  "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; }";
+  "*, *::before, *::after, *::placeholder { transition: none !important; transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; }";
 
 const CHROME_CANDIDATES = [
   "/usr/bin/google-chrome",
@@ -496,6 +496,7 @@ async function checkReducedMotionOnPage(page, route, controls) {
 
   await page.emulateMediaFeatures([
     { name: "prefers-reduced-motion", value: "no-preference" },
+    { name: "prefers-color-scheme", value: "light" },
   ]);
 
   const findings = [];
@@ -535,6 +536,7 @@ async function gotoRoute(page, route, viewportName) {
 async function runDesktopSweep(page, cdp, route) {
   await page.emulateMediaFeatures([
     { name: "prefers-reduced-motion", value: "no-preference" },
+    { name: "prefers-color-scheme", value: "light" },
   ]);
   await page.setViewport(DESKTOP_VIEWPORT);
   await gotoRoute(page, route, DESKTOP_VIEWPORT.name);
@@ -695,46 +697,54 @@ async function collectDesktopVisualSnapshot(page, toolbarSelectors) {
 }
 
 async function collectDarkNightControls(page) {
-  return page.evaluate(() => {
-    const helpers = window.__uxFuzzDom;
-    const root = document.documentElement;
-    const prevTheme = root.getAttribute("data-theme");
-    const prevPolarity = root.getAttribute("data-polarity");
-    root.setAttribute("data-theme", "dark-night");
-    root.setAttribute("data-polarity", "dark");
+  await setNoTransitionOverride(page, true);
+  try {
+    return await page.evaluate(() => {
+      const helpers = window.__uxFuzzDom;
+      const root = document.documentElement;
+      const prevTheme = root.getAttribute("data-theme");
+      const prevPolarity = root.getAttribute("data-polarity");
+      void root.offsetHeight;
+      root.setAttribute("data-theme", "dark-night");
+      root.setAttribute("data-polarity", "dark");
+      void root.offsetHeight;
 
-    try {
-      const sel =
-        'button, a.btn, input, select, textarea, .ts-control, [role="button"], [role="tab"], summary';
-      const controls = [...document.querySelectorAll(sel)].filter((el) =>
-        helpers.isVisibleControl(el),
-      );
-      return controls.map((el) => {
-        const s = getComputedStyle(el);
-        const bgChain = [];
-        for (let cur = el; cur; cur = cur.parentElement) {
-          bgChain.push(getComputedStyle(cur).backgroundColor);
-        }
-        const hasPh =
-          el.matches("input[placeholder], textarea[placeholder]") &&
-          (el.getAttribute("placeholder") || "").length > 0;
-        const ph = hasPh ? getComputedStyle(el, "::placeholder") : null;
-        return {
-          selector: helpers.describe(el),
-          color: s.color,
-          opacity: Number.parseFloat(s.opacity) || 1,
-          bgChain,
-          phColor: ph ? ph.color : null,
-          phOpacity: ph ? Number.parseFloat(ph.opacity) || 1 : 1,
-        };
-      });
-    } finally {
-      if (prevTheme === null) root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", prevTheme);
-      if (prevPolarity === null) root.removeAttribute("data-polarity");
-      else root.setAttribute("data-polarity", prevPolarity);
-    }
-  });
+      try {
+        const sel =
+          'button, a.btn, input, select, textarea, .ts-control, [role="button"], [role="tab"], summary';
+        const controls = [...document.querySelectorAll(sel)].filter((el) =>
+          helpers.isVisibleControl(el),
+        );
+        return controls.map((el) => {
+          const s = getComputedStyle(el);
+          const bgChain = [];
+          for (let cur = el; cur; cur = cur.parentElement) {
+            bgChain.push(getComputedStyle(cur).backgroundColor);
+          }
+          const hasPh =
+            el.matches("input[placeholder], textarea[placeholder]") &&
+            (el.getAttribute("placeholder") || "").length > 0;
+          const ph = hasPh ? getComputedStyle(el, "::placeholder") : null;
+          return {
+            selector: helpers.describe(el),
+            color: s.color,
+            opacity: Number.parseFloat(s.opacity) || 1,
+            bgChain,
+            phColor: ph ? ph.color : null,
+            phOpacity: ph ? Number.parseFloat(ph.opacity) || 1 : 1,
+          };
+        });
+      } finally {
+        if (prevTheme === null) root.removeAttribute("data-theme");
+        else root.setAttribute("data-theme", prevTheme);
+        if (prevPolarity === null) root.removeAttribute("data-polarity");
+        else root.setAttribute("data-polarity", prevPolarity);
+        void root.offsetHeight;
+      }
+    });
+  } finally {
+    await setNoTransitionOverride(page, false);
+  }
 }
 
 function evaluateDesktopSnapshotFindings(route, viewportName, snapshot) {
