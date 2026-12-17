@@ -5,7 +5,7 @@ tags: []
 summary: "Inquisitor archetype serving Occult-domain deities that gains pact magic binding up to 6th-level spirits."
 ---
 
-**Domain:** A pact protector must select the [Occult domain](http://spheresofpower.wikidot.com/pm-cleric-options#toc1) or one of its subdomains at 1st level. If she worships a deity, she must choose a deity who grants access to the Occult domain.
+**Domain:** A pact protector must select the [Occult domain](/pact-magic/articles/pm-cleric-options/#occult-domain) or one of its subdomains at 1st level. If she worships a deity, she must choose a deity who grants access to the Occult domain.
 
 **Bind Spirit:** A pact protector may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the pact protector must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A pact protector begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice.
 

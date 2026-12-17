@@ -3,6 +3,8 @@ id: mekanikos-casting
 name: Casting
 level: 1
 tags: []
+replaces:
+  - "pf1e-power-points"
 summary: "Gain Low-Caster spherecasting with 2 bonus talents and a casting tradition at 1st level."
 ---
 

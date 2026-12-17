@@ -5,6 +5,8 @@ archetypeId: fleshforger
 level: 20
 tags:
   - extraordinary
+replaces:
+  - "blacksmith-smiths-masterpiece"
 summary: "Apply any number of distinct body modifications to a single creature once per day at 20th level, replacing smith's masterpiece."
 ---
 

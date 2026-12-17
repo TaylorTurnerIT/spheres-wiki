@@ -4,6 +4,8 @@ name: Proficiencies
 archetypeId: matagot
 level: 1
 tags: []
+alters:
+  - "wraith-weapon-and-armor-proficiencies"
 summary: "Grants proficiency with simple weapons, light armor, and bucklers, plus a martial tradition at 1st character level."
 ---
 

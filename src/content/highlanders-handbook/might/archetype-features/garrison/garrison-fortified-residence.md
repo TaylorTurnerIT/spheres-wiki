@@ -5,6 +5,8 @@ archetypeId: garrison
 level: 13
 tags:
   - extraordinary
+replaces:
+  - "sentinel-sentinels-poise"
 summary: "Establish a 10-foot-per-level cubed fortified residence in each jurisdiction at 13th level, shielded from scrying and most divinations."
 ---
 

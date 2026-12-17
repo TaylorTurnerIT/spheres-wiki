@@ -4,6 +4,8 @@ name: Customized Gadgets
 archetypeId: machinehead
 level: 1
 tags: []
+alters:
+  - "armiger-customized-weapons"
 summary: "Restricts all customized weapons to technological weapons or non-technological weapons modified by Tech accessory talents."
 ---
 

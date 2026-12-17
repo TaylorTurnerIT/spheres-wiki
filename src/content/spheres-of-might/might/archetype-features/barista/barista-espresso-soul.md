@@ -5,6 +5,8 @@ archetypeId: barista
 level: 20
 tags:
   - extraordinary
+replaces:
+  - "blacksmith-smiths-masterpiece"
 summary: "Removes crash effects from invigorating brews and grants immunity to sleep and no need for sleep at 20th level, replacing smith's masterpiece."
 ---
 

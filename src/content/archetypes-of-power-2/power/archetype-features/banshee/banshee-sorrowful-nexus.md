@@ -4,6 +4,8 @@ name: Sorrowful Nexus
 archetypeId: banshee
 level: 1
 tags: []
+alters:
+  - "soul-weaver-bound-nexus"
 summary: "Gain 4 soul-fueled nexus powers: wraith form, 60-foot lifesense (4th), fear/curse save disadvantage (8th), and temporary resurrection with a 5x level sonic wail."
 ---
 

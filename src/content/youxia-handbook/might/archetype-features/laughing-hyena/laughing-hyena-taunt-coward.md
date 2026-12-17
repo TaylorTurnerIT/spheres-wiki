@@ -5,6 +5,8 @@ archetypeId: laughing-hyena
 level: 4
 tags:
   - extraordinary
+replaces:
+  - "sentinel-sentinels-imposition"
 summary: "Perform a boast as an immediate action at 4th level whenever a challenged creature makes an attack that excludes you."
 ---
 

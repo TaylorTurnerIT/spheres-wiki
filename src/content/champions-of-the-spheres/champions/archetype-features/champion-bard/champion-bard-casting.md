@@ -4,6 +4,8 @@ name: Casting
 archetypeId: champion-bard
 level: 1
 tags: []
+replaces:
+  - "pf1e-spells"
 summary: "Cast magic spheres and talents as a Charisma-based Mid-Caster, gaining 2 bonus talents and a casting tradition, replacing bard spells."
 ---
 

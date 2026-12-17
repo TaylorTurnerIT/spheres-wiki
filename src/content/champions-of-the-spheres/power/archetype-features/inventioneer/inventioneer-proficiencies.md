@@ -5,6 +5,8 @@ archetypeId: inventioneer
 edition: "original"
 level: 1
 tags: []
+alters:
+  - "armorist-weapon-and-armor-proficiency"
 summary: "Gain proficiency with simple weapons, light armor, and bucklers, plus a martial tradition at 1st character level."
 ---
 

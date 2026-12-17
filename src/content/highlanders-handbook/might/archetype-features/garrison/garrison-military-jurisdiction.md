@@ -5,6 +5,8 @@ archetypeId: garrison
 level: 1
 tags:
   - extraordinary
+replaces:
+  - "sentinel-sentinels-reserve"
 summary: "Gain Leadership (followers) and Sedentary at 1st level; improve attitudes and gain +4 Intimidate and +1 recruit Diplomacy within 1 mile/level."
 ---
 

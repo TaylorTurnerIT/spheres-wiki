@@ -4,6 +4,9 @@ name: Casting
 archetypeId: reliquary-keeper
 level: 1
 tags: []
+replaces:
+  - "pf1e-spells"
+  - "pf1e-knacks"
 summary: "Gain Mid-Caster spherecasting with 2 bonus talents and a casting tradition, replacing spellcasting and knacks."
 ---
 

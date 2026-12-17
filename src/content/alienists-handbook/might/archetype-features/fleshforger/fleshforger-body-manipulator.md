@@ -5,6 +5,8 @@ archetypeId: fleshforger
 level: 2
 tags:
   - extraordinary
+replaces:
+  - "blacksmith-skilled-craftsman"
 summary: "Use Heal with +1/2 level competence to craft grafts and cybernetics at 2nd level, plus scholar medical training scaling to 3+3/exceeded DC at 9th."
 ---
 

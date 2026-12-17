@@ -3,6 +3,9 @@ id: stellar-shadow-casting
 name: Casting
 level: 1
 tags: []
+replaces:
+  - "pf1e-powers"
+  - "pf1e-power-points"
 summary: "Grants Low-Caster spherecasting with two bonus talents and a tradition, replacing powers and power points."
 ---
 

@@ -5,6 +5,8 @@ archetypeId: method-actor
 level: 1
 tags:
   - extraordinary
+alters:
+  - "troubadour-method-acting"
 summary: "Assign distinct Oaths and Oath boons to each non-base persona, benefiting only while active while carrying defiance penalties across all personas."
 ---
 

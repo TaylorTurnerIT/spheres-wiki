@@ -4,6 +4,8 @@ name: Propagandist
 archetypeId: auteur
 level: 1
 tags: []
+alters:
+  - "fey-adept-shadowstuff"
 summary: "Extend an Illusion casting time by one step to invoke a target's motivation, forcing two-roll disadvantage (plus -2 to -4 penalty for major motivations)."
 ---
 

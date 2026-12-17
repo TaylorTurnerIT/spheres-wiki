@@ -5,6 +5,8 @@ archetypeId: blackpowder-slayer
 level: 6
 tags:
   - extraordinary
+alters:
+  - "agent-devious-technique"
 summary: "Reduce the misfire value of any wielded firearm by 2 (minimum 0) at 6th level, replacing the 6th-level throat punch improvement."
 ---
 

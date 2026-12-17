@@ -5,6 +5,8 @@ archetypeId: elemental-fist
 level: 1
 tags:
   - extraordinary
+alters:
+  - "striker-combat-training"
 summary: "Choose either a magic talent or a combat talent whenever you gain a combat talent from elemental fist class levels."
 ---
 

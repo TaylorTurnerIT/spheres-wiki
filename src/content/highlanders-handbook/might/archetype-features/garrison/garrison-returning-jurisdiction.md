@@ -5,6 +5,8 @@ archetypeId: garrison
 level: 17
 tags:
   - extraordinary
+replaces:
+  - "sentinel-sentinels-surge"
 summary: "Reduce time to re-establish military jurisdiction in a previously held settlement to 1d4 hours at 17th level."
 ---
 

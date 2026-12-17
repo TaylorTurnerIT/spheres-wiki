@@ -80,7 +80,7 @@ When a ravager binder with this talent casts bestow malady†, a ravager-blighte
 
 #### Binder Secret
 
-A ravage binder can select a [binder secret](http://spheresofpower.wikidot.com/pactmaker#toc10) in place of a ravage talent. His ravage binder levels stack with any pactmaker levels he possesses for the purpose of meeting the prerequisites for binder secrets and determining their benefits.
+A ravage binder can select a [binder secret](/pact-magic/articles/pactmaker/#binder-secrets) in place of a ravage talent. His ravage binder levels stack with any pactmaker levels he possesses for the purpose of meeting the prerequisites for binder secrets and determining their benefits.
 
 #### Command Ravagers (Su)
 

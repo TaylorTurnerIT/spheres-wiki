@@ -62,7 +62,7 @@ A pactmaker's binder level is equal to her level. The DC to resist a pactmaker's
 
 A pactmaker's greatest power is not within the seals she draws or the spirits she summons, but in the esoteric knowledge she unearths in her pursuit of the secrets of pact magic. At 1st level, a pactmaker gains one binder secret. She must meet all of the binder secret's prerequisites, if any. At 2nd level and every 3 levels thereafter, the pactmaker gains access to an additional binder secret. She may not select the same binder secret multiple times unless noted otherwise.
 
-**Wiki Note:** Click [here](http://spheresofpower.wikidot.com/pactmaker#toc10) to jump to the full list of binder secrets.
+**Wiki Note:** Click [here](#binder-secrets) to jump to the full list of binder secrets.
 
 ### Constellation Aspects (Su)
 
@@ -70,7 +70,7 @@ Beginning at 1st level, every time a pactmaker makes a good pact with a spirit, 
 
 A pactmaker may possess one constellation aspect per spirit that she is bound to and has sealed a good pact with. A constellation aspect is considered a minor granted ability for the purpose of how it interacts with all effects, including feats, spells, and magic items. A pactmaker may not select an individual aspect more than once and their benefits don't stack. If a constellation aspect grants the pactmaker a spell-like ability, use the pactmaker's level as the spell's caster level. The saving throw DC against a pactmaker's constellation aspects is equal to 10 + 1/2 of the pactmaker's level + the pactmaker's Charisma modifier.
 
-**Wiki Note:** Click [here](http://spheresofpower.wikidot.com/pactmaker#toc58) to jump to the full list of constellation aspects.
+**Wiki Note:** Click [here](#constellation-aspects) to jump to the full list of constellation aspects.
 
 ### Occult Knowledge (Ex)
 

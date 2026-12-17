@@ -5,6 +5,8 @@ archetypeId: custodian
 edition: ultimate
 level: 20
 tags: []
+replaces:
+  - "warden-warden-of-the-many-su"
 summary: "Teleport to your charge as a swift action, spend 1 SP as an immediate action or AoO to take a hit for them, and fight while disabled below 0 HP at 20th level."
 ---
 

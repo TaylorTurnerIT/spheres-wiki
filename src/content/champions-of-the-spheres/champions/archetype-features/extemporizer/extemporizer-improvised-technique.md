@@ -5,6 +5,8 @@ archetypeId: extemporizer
 level: 1
 tags:
   - extraordinary
+alters:
+  - "prodigy-sequence"
 summary: "Replace normal prodigy finishers to freely craft a technique during a sequence without a check and initiate it as a finisher, reducing complexity by excess links."
 ---
 

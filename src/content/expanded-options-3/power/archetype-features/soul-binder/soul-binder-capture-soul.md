@@ -5,6 +5,8 @@ archetypeId: soul-binder
 level: 1
 tags:
   - spell-like
+replaces:
+  - "pf1e-summon-mastery"
 summary: "Spend 1 SP as a standard action to capture a soul dead for up to 1 minute for a +10 impersonation bonus."
 ---
 

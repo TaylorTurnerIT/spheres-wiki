@@ -9,11 +9,11 @@ The following rogue talents are available to rogues with the ability to bind spi
 
 ## Binder Secret
 
-A rogue who selects this talent gains one [binder secret](http://spheresofpower.wikidot.com/pactmaker#toc10) of her choice. She possesses a pactmaker level equal to half her rogue level when meeting the prerequisites of binder secrets. The rogue can select this talent once at 2nd level, plus one additional time for every four levels she attains thereafter (twice at 6th level, three times at 10th level, and so on). The rogue must possess the bind spirit class feature in order to select this talent.
+A rogue who selects this talent gains one [binder secret](/pact-magic/articles/pactmaker/#binder-secrets) of her choice. She possesses a pactmaker level equal to half her rogue level when meeting the prerequisites of binder secrets. The rogue can select this talent once at 2nd level, plus one additional time for every four levels she attains thereafter (twice at 6th level, three times at 10th level, and so on). The rogue must possess the bind spirit class feature in order to select this talent.
 
 ## Constellation Aspect
 
-When a rogue with this talent makes a good pact with a spirit, she gains one [constellation aspect](http://spheresofpower.wikidot.com/pactmaker#toc58) as a result of her master bartering techniques. The constellation aspects available to each spirit depend upon which constellation that the spirit belongs to. For example, Aza'zati, a Dragon spirit, grants a constellation aspect from the list available to members of the Dragon constellation. Constellation aspects are considered minor granted abilities for all purposes and effects. A fringe binder may possess one constellation aspect per spirit that she has sealed a good pact with, but she may not select the same constellation aspect more than once. The rogue must possess the bind spirit class feature in order to select this talent.
+When a rogue with this talent makes a good pact with a spirit, she gains one [constellation aspect](/pact-magic/articles/pactmaker/#constellation-aspects) as a result of her master bartering techniques. The constellation aspects available to each spirit depend upon which constellation that the spirit belongs to. For example, Aza'zati, a Dragon spirit, grants a constellation aspect from the list available to members of the Dragon constellation. Constellation aspects are considered minor granted abilities for all purposes and effects. A fringe binder may possess one constellation aspect per spirit that she has sealed a good pact with, but she may not select the same constellation aspect more than once. The rogue must possess the bind spirit class feature in order to select this talent.
 
 ## Disrupting Offensive (Ex)*
 

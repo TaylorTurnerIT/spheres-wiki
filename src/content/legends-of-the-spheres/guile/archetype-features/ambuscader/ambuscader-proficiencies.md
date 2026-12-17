@@ -4,8 +4,10 @@ name: Proficiencies
 archetypeId: ambuscader
 level: 1
 replaces:
-  - mastermind-overseer
+  - "mastermind-overseer"
 tags: []
+alters:
+  - "mastermind-weapon-and-armor-proficiencies"
 summary: "Gain simple weapon, light armor, and buckler proficiency, plus a 1st-level martial tradition, replacing overseer."
 ---
 

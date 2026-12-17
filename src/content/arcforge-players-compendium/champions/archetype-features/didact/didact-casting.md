@@ -3,6 +3,10 @@ id: didact-casting
 name: Casting
 level: 1
 tags: []
+replaces:
+  - "pf1e-talents"
+  - "pf1e-powers"
+  - "pf1e-power-points"
 summary: "Gain Mid-Caster spherecasting with 2 bonus talents and a casting tradition, replacing psionic powers and power points."
 ---
 

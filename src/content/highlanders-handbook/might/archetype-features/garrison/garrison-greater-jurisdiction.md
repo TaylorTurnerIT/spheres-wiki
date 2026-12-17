@@ -5,6 +5,8 @@ archetypeId: garrison
 level: 7
 tags:
   - extraordinary
+replaces:
+  - "sentinel-defenders-determination"
 summary: "Reduce Base of Operations settlement time to 1d4 weeks at 7th level and increase jurisdiction bonuses to +6 Intimidate and +2 Diplomacy."
 ---
 

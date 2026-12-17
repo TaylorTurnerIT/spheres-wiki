@@ -5,6 +5,8 @@ archetypeId: malefactor
 level: 1
 tags:
   - supernatural
+alters:
+  - "symbiat-psionics-su"
 summary: "Replace five psionics (3rd-16th level) with misfortune effects that penalize checks, damage on misses/failed saves, suppress abilities, and force max damage."
 ---
 

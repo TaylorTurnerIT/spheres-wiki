@@ -5,6 +5,8 @@ archetypeId: stitcher
 level: 2
 tags:
   - extraordinary
+alters:
+  - "scholar-scholars-knack"
 summary: "Gain a Death talent and Unliving Chemister at 2nd level, extend reanimate duration by 50% on prepared corpses, and count as amateur arcanist at 4th."
 ---
 

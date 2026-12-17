@@ -5,6 +5,8 @@ archetypeId: baobhan-sith
 level: 6
 tags:
   - extraordinary
+replaces:
+  - "wraith-magic-talents"
 summary: "At 6th level, gain Exsanguinating Strike as a bonus talent and a +1 insight bonus (+1 per 4 levels thereafter) on its attack rolls against charmed targets."
 ---
 

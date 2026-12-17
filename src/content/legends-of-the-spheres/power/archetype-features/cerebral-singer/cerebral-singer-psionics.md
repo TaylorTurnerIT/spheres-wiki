@@ -5,6 +5,8 @@ archetypeId: cerebral-singer
 level: 1
 tags:
   - supernatural
+alters:
+  - "symbiat-psionics-su"
 summary: "Use mind-affecting psionics with telepathic lyrics, sonic concentration-disrupting pulses, immediate charm rebukes, and ally Will-sharing fortresses."
 ---
 

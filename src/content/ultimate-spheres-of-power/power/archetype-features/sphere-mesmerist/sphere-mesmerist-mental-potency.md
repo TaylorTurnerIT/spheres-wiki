@@ -4,6 +4,8 @@ name: Mental Potency
 archetypeId: sphere-mesmerist
 level: 5
 tags: []
+alters:
+  - "pf1e-mental-potency"
 summary: "At 5th level, affect +1 creature or Hit Die (+1 per 5 levels thereafter) with multi-target Illusion or Mind sphere effects."
 ---
 

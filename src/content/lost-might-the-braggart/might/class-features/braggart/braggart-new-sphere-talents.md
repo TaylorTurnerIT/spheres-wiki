@@ -8,4 +8,4 @@ isTraitContainer: true
 summary: "Provides a placeholder section for new sphere talents introduced with the braggart class."
 ---
 
-New Sphere Talents
+The following new sphere talents were introduced alongside the braggart class.

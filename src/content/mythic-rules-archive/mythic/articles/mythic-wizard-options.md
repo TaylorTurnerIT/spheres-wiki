@@ -37,7 +37,7 @@ The wizard's familiar is considered a mythic creature with a mythic tier equal t
 
 ## Mythic Scribe Scroll
 
-The wizard gains the [Mythic Scribe Scroll](http://spheresofpower.wikidot.com/mythic-item-creation-feats) feat.
+The wizard gains the [Mythic Scribe Scroll](/mythic/articles/mythic-item-creation-feats/) feat.
 
 ## Mythic Arcane School
 

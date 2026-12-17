@@ -5,6 +5,8 @@ archetypeId: bloodbinder
 edition: ultimate
 level: 2
 tags: []
+alters:
+  - "armorist-arsenal-trick"
 summary: "Select blacksmith insights in place of arsenal tricks at 2nd level, using bloodbinder level as effective blacksmith level."
 ---
 

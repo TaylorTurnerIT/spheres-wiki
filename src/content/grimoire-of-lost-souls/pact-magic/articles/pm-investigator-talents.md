@@ -9,7 +9,7 @@ An investigator can select from the following new talents whenever he gains an i
 
 ## Alchemist Discoveries
 
-An investigator adds the following [pact magic alchemist discoveries](http://spheresofpower.wikidot.com/pm-alchemist-discoveries) to the list of alchemist discoveries that he can select in place of an investigator talent: occult formulae, occult suppressant, and oiled extract. He must meet the discovery's prerequisites, but counts as an alchemist with an effective level equal to his investigator level for this purpose.
+An investigator adds the following [pact magic alchemist discoveries](/pact-magic/articles/pm-alchemist-discoveries/) to the list of alchemist discoveries that he can select in place of an investigator talent: occult formulae, occult suppressant, and oiled extract. He must meet the discovery's prerequisites, but counts as an alchemist with an effective level equal to his investigator level for this purpose.
 
 ## Foiled Attempt (Ex)
 
@@ -25,4 +25,4 @@ Whenever an investigator with this talent uses inspiration to improve his saving
 
 ## Rogue Talents
 
-An investigator adds the following [pact magic rogue talents](http://spheresofpower.wikidot.com/pm-rogue-talents) to the list of rogue talents that he can select in place of an investigator talent: binder secret, constellation aspect, and monstrous aspect. He must meet the talent's prerequisites, but counts as a rogue with an effective level equal to his investigator level for this purpose.
+An investigator adds the following [pact magic rogue talents](/pact-magic/articles/pm-rogue-talents/) to the list of rogue talents that he can select in place of an investigator talent: binder secret, constellation aspect, and monstrous aspect. He must meet the talent's prerequisites, but counts as a rogue with an effective level equal to his investigator level for this purpose.

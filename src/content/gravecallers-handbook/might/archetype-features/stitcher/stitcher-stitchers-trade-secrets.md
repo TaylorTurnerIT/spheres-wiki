@@ -5,6 +5,8 @@ archetypeId: stitcher
 level: 6
 tags:
   - extraordinary
+alters:
+  - "scholar-scholars-knack"
 summary: "Gain a Death talent at 6th level and apply 1 trade secret (+1 per 3 levels) to prepared corpses for undead buffs or shriek attacks."
 ---
 

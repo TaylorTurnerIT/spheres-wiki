@@ -5,6 +5,8 @@ archetypeId: feylord
 level: 7
 tags:
   - spell-like
+alters:
+  - "commander-logistic-specialty"
 summary: "Call fey subjects at 7th level—fairy guide, gremlin plague, gremlin sappers, or menehune builders—for 5-day aid or kingdom bonuses."
 ---
 

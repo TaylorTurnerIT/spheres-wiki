@@ -4,6 +4,8 @@ name: Decay Manifest
 archetypeId: plaguebringer
 level: 1
 tags: []
+alters:
+  - "mageknight-magic-talents"
 summary: "Select either the Blood sphere or Death sphere as your bonus talent gained at 1st level."
 ---
 

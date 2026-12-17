@@ -5,7 +5,7 @@ tags: []
 summary: "Inquisitor archetype dedicated to hunting spirits with the exorcism inquisition, pact lore, and at-will spirit detection."
 ---
 
-**Exorcist:** At 1st level, an occult abolisher must select the [exorcism inquisition](http://spheresofpower.wikidot.com/pm-inquisitor-inquisitions) as her domain.
+**Exorcist:** At 1st level, an occult abolisher must select the [exorcism inquisition](/pact-magic/articles/pm-inquisitor-inquisitions/) as her domain.
 
 **Judgment:** The following occult abolisher judgment works differently than those of a standard inquisitor:
 

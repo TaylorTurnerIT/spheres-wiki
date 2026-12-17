@@ -5,6 +5,8 @@ archetypeId: knightknight
 edition: ultimate
 level: 1
 tags: []
+alters:
+  - "mageknight-weapon-and-armor-proficiency"
 summary: "Grants proficiency with simple weapons, light armor, and bucklers, plus a martial tradition if taken as the first class level."
 ---
 

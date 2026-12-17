@@ -4,6 +4,8 @@ name: Guide to the Lost
 archetypeId: shepherd-of-the-lost
 level: 1
 tags: []
+alters:
+  - "soul-weaver-bound-nexus"
 summary: "Gain the guide of the dead Death sub-specialization at 1st level using soul weaver level, allowing positive energy to heal housed souls."
 ---
 
