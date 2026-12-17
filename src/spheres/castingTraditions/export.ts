@@ -2,6 +2,7 @@ import {
   bonusSpellPointFormula,
   buildTraditionState,
   calculateUnspentDrawbackValue,
+  type TraditionRulesConfig,
 } from "@/spheres/castingTraditions/rules";
 import type {
   TraditionData,
@@ -53,6 +54,7 @@ export function exportTraditionMarkdown(
   selection: TraditionSelection,
   data: TraditionData,
   detailed = false,
+  rulesConfig?: TraditionRulesConfig,
 ): string {
   const state = buildTraditionState(selection, data);
   const notes = selection.notes?.trim();
@@ -70,7 +72,7 @@ export function exportTraditionMarkdown(
   }
 
   const unspent = calculateUnspentDrawbackValue(state);
-  const spellPointBoon = bonusSpellPointFormula(unspent);
+  const spellPointBoon = bonusSpellPointFormula(unspent, rulesConfig);
   const boonDisplay = state.boons.length > 0 ? formatRefs(state.boons) : null;
   lines.push(
     `**Boons:** ${[boonDisplay, spellPointBoon].filter(Boolean).join("; ") || "None"}`,

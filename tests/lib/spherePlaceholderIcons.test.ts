@@ -113,7 +113,7 @@ describe("Game-icons.net placeholder sphere medallions", () => {
     for (const relPath of [
       "src/spheres/components/RefCard.astro",
       "src/spheres/components/SphereBadge.astro",
-      "src/pages/[system]/[sphere]/index.astro",
+      "src/spheres/components/SpherePageShell.astro",
       "src/spheres/components/SphereRelatedSections.astro",
     ]) {
       const source = readComponent(relPath);

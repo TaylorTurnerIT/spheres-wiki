@@ -219,9 +219,9 @@ describe("design tokens and theme contrast", () => {
     expect(readSrc("src/core/components/ThemeBuilder.astro")).toMatch(
       /\.tb-input\s*\{[^}]*var\(--clr-control-border\)/s,
     );
-    expect(readSrc("src/pages/power/casting-traditions/index.astro")).toMatch(
-      /\.builder-select\s*\{[^}]*var\(--clr-control-border\)/s,
-    );
+    expect(
+      readSrc("src/spheres/castingTraditions/TraditionBuilder.astro"),
+    ).toMatch(/\.builder-select\s*\{[^}]*var\(--clr-control-border\)/s);
     expect(readSrc("src/pages/import-queue/index.astro")).toMatch(
       /\.iq-select\s*\{[^}]*var\(--clr-control-border\)/s,
     );
