@@ -292,6 +292,9 @@ const scores = [
     min-height: 28px;
     list-style: none;
     user-select: none;
+    transition:
+      color 0.15s ease,
+      opacity 0.15s ease;
   }
 
   summary.tb-title::-webkit-details-marker {
@@ -311,6 +314,10 @@ const scores = [
   summary.tb-title:hover .tb-chevron,
   summary.tb-title:hover {
     color: var(--clr-active);
+  }
+
+  summary.tb-title:active {
+    opacity: 0.78;
   }
 
   .tb-label {

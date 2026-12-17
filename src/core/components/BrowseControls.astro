@@ -280,6 +280,9 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
     }
     .browse-sort {
       width: 100%;
+      /* Meet 44px mobile touch target on browse sort select (#313). */
+      min-height: 44px;
+      height: auto;
     }
     .browse-filter-group {
       width: 100%;

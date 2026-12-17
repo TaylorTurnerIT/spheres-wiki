@@ -295,6 +295,9 @@
     outline: 2px solid var(--clr-brand);
     outline-offset: -2px;
   }
+  .sphere-seg-option:hover > input:checked + span {
+    opacity: 0.9;
+  }
 
   .sphere-wb-selects {
     display: flex;
