@@ -832,6 +832,7 @@ describe("collapsible EntryCard accessibility contract", () => {
       ".entry-card--collapsible .talent-header-bottom .talent-tag",
     );
     expect(css).toContain(".entry-card--collapsible a.talent-name");
+    expect(css).not.toContain(".entry-card--collapsible a.talent-name::after");
     expect(css).toContain(".entry-card-toggle::after");
     expect(css).toContain("@supports (content-visibility: hidden)");
   });
