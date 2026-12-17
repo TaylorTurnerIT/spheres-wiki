@@ -71,6 +71,15 @@ describe("Search Weight Verification", () => {
         path.join(pagesDir, "[system]/classes/[class].astro"),
         "utf8",
       ),
+    ).toContain("<ClassDetailContent");
+    expect(
+      fs.readFileSync(
+        path.resolve(
+          __dirname,
+          "../../src/pf1e/components/ClassDetailContent.astro",
+        ),
+        "utf8",
+      ),
     ).toContain("<PageHeading");
   });
 

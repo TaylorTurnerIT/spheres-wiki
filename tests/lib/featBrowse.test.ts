@@ -226,7 +226,16 @@ describe("option builders", () => {
       new URL("../../src/pages/feats/index.astro", import.meta.url),
       "utf8",
     );
-    expect(page).toContain("const rows = allRows.slice(0, BROWSE_SSR_CAP)");
+    const shell = readFileSync(
+      new URL(
+        "../../src/core/components/BrowseCatalogShell.astro",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    expect(page).toContain("<BrowseCatalogShell");
+    expect(page).toContain("ssrCap={BROWSE_SSR_CAP}");
+    expect(shell).toContain("rows.slice(0, ssrCap)");
     for (const helper of [
       "featSystemOptions",
       "featCategoryOptions",

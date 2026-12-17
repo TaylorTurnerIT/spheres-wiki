@@ -1,18 +1,16 @@
 ---
-import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import BrowseControls from "@/core/components/BrowseControls.astro";
-import BrowseTable from "@/core/components/BrowseTable.astro";
-import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import BrowseCatalogShell from "@/core/components/BrowseCatalogShell.astro";
+import { url } from "@/core/lib/url";
 import {
   buildPrestigeBrowseRows,
   PRESTIGE_BROWSE_COLUMNS,
   prestigeBabOptions,
   prestigeSystemOptions,
 } from "@/pf1e/lib/prestigeBrowse";
-import type { ClassEntry } from "@/spheres/types";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import { resolveEntryStore } from "@/spheres/entryStore";
-import { url } from "@/core/lib/url";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import type { ClassEntry } from "@/spheres/types";
 
 const store = await resolveEntryStore();
 
@@ -32,44 +30,20 @@ const description =
 ---
 
 <WikiPage title="Prestige Classes — Spheres Wiki" description={description} pagefindIgnore={true}>
-  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Prestige Classes" }]} />
-
-  <BrowseControls
+  <BrowseCatalogShell
+    crumbs={[{ label: "Home", href: url("/") }, { label: "Prestige Classes" }]}
     noun="Prestige Classes"
-    headingTag="h1"
     idPrefix="prestige"
     searchPlaceholder="Search prestige classes, books, or profiles…"
     systemOptions={systemOptions}
     categoryLabel="BAB"
     categoryPlaceholder="All BAB progressions…"
     categoryOptions={babOptions}
-    tagOptions={[]}
-  >
-    <p slot="intro" class="browse-intro">
-      Specialized prestige classes across the Spheres systems.
-    </p>
-  </BrowseControls>
-
-  <BrowseTable
     rows={allRows}
-    tagMap={store.tags}
-    bookMetaMap={store.books}
-    idPrefix="prestige"
     columns={PRESTIGE_BROWSE_COLUMNS}
     showDescToggle={false}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
+    intro="Specialized prestige classes across the Spheres systems."
   />
 </WikiPage>
-
-<script>
-  import "@/core/lib/browseFilterClient";
-</script>
-
-<style>
-  .browse-intro {
-    text-align: center;
-    font-size: var(--fs-sm);
-    color: var(--clr-muted);
-    max-width: 720px;
-    margin: 0 auto var(--sp-3);
-  }
-</style>

@@ -2132,14 +2132,26 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
       path.resolve(process.cwd(), "src/pages/[system]/classes/[class].astro"),
       "utf8",
     );
-    expect(classPageSrc).not.toContain('class="class-archetypes-links"');
-    expect(classPageSrc).toContain("<ArchetypeSwapper");
-    expect(classPageSrc).toContain("<ClassArchetypesSection");
-    expect(classPageSrc).toContain("Class Options");
+    const classDetailSrc = fs.readFileSync(
+      path.resolve(
+        process.cwd(),
+        "src/pf1e/components/ClassDetailContent.astro",
+      ),
+      "utf8",
+    );
+    const classRoutesSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/pf1e/lib/classPageRoutes.ts"),
+      "utf8",
+    );
+    expect(classPageSrc).toContain("<ClassDetailContent");
+    expect(classDetailSrc).not.toContain('class="class-archetypes-links"');
+    expect(classDetailSrc).toContain("<ArchetypeSwapper");
+    expect(classDetailSrc).toContain("<ClassArchetypesSection");
+    expect(classRoutesSrc).toContain("Class Options");
 
-    const archetypesIdx = classPageSrc.indexOf("<ClassArchetypesSection");
-    const fcbIdx = classPageSrc.indexOf("<FavoredClassBonuses");
-    const featuresIdx = classPageSrc.indexOf("<ClassFeatureBlock");
+    const archetypesIdx = classDetailSrc.indexOf("<ClassArchetypesSection");
+    const fcbIdx = classDetailSrc.indexOf("<FavoredClassBonuses");
+    const featuresIdx = classDetailSrc.indexOf("<ClassFeatureBlock");
     expect(featuresIdx).toBeGreaterThan(-1);
     expect(archetypesIdx).toBeGreaterThan(featuresIdx);
     expect(fcbIdx).toBeGreaterThan(archetypesIdx);

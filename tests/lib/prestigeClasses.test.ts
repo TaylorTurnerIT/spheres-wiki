@@ -15,15 +15,17 @@ describe("Prestige classes browsing (#92)", () => {
     expect(existsSync(pagePath)).toBe(true);
 
     const page = readSrc("src/pages/prestige-classes/index.astro");
+    const shell = readSrc("src/core/components/BrowseCatalogShell.astro");
     const browse = readSrc("src/pf1e/lib/prestigeBrowse.ts");
     expect(browse).toContain("isPrestigeClass");
     expect(browse).toContain("wikiSiteConfig");
-    expect(page).toContain("BrowseControls");
-    expect(page).toContain("BrowseTable");
-    expect(page).toContain("browseFilterClient");
+    expect(page).toContain("<BrowseCatalogShell");
+    expect(shell).toContain("BrowseControls");
+    expect(shell).toContain("BrowseTable");
+    expect(shell).toContain("browseFilterClient");
     expect(page).toContain("bookMetaMap={store.books}");
     expect(page).toContain('idPrefix="prestige"');
-    expect(page).toContain('headingTag="h1"');
+    expect(shell).toContain('headingTag = "h1"');
     expect(page).toContain("showDescToggle={false}");
     expect(Object.keys(SYSTEMS)).toEqual([
       "power",

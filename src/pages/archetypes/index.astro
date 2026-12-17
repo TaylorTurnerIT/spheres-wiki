@@ -1,7 +1,8 @@
 ---
-import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import BrowseControls from "@/core/components/BrowseControls.astro";
-import BrowseTable from "@/core/components/BrowseTable.astro";
+import BrowseCatalogShell from "@/core/components/BrowseCatalogShell.astro";
+import { BROWSE_SSR_CAP } from "@/core/lib/browseRow";
+import { url } from "@/core/lib/url";
+import { resolveEntryStore } from "@/spheres/entryStore";
 import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import {
   ARCHETYPE_BROWSE_COLUMNS,
@@ -9,10 +10,7 @@ import {
   archetypeSystemOptions,
   buildArchetypeBrowseRows,
 } from "@/spheres/lib/archetypeBrowse";
-import { BROWSE_SSR_CAP } from "@/core/lib/browseRow";
 import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/spheres/types";
-import { resolveEntryStore } from "@/spheres/entryStore";
-import { url } from "@/core/lib/url";
 
 const description =
   "Browse every sphere class archetype and Pathfinder 1e crossover archetype across Spheres of Power, Might, Guile, and Champions.";
@@ -28,66 +26,27 @@ const allRows = buildArchetypeBrowseRows(
   },
   store.rawEntries,
 );
-const rows = allRows.slice(0, BROWSE_SSR_CAP);
-const tailCount = allRows.length - rows.length;
 const systemOptions = archetypeSystemOptions(allRows);
 const classOptions = archetypeClassOptions(allRows);
 ---
 
 <WikiPage title="Archetypes Index — Spheres Wiki" description={description} pagefindIgnore={true}>
-  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Archetypes" }]} />
-
-  <BrowseControls
+  <BrowseCatalogShell
+    crumbs={[{ label: "Home", href: url("/") }, { label: "Archetypes" }]}
     noun="Archetypes"
-    headingTag="h1"
     idPrefix="archetypes"
     searchPlaceholder="Search archetypes, classes, books, or text…"
     systemOptions={systemOptions}
     categoryLabel="Class"
     categoryPlaceholder="All classes…"
     categoryOptions={classOptions}
-    tagOptions={[]}
     tailUrl="/archetypes/data.json"
     searchTextUrl="/archetypes/search-text.json"
-  >
-    <p slot="intro" class="browse-intro">
-      Sphere class archetypes modify a sphere system class. Pathfinder 1e archetypes adapt base classes to use the Spheres system.
-    </p>
-  </BrowseControls>
-
-  <BrowseTable
-    rows={rows}
+    rows={allRows}
+    ssrCap={BROWSE_SSR_CAP}
+    columns={ARCHETYPE_BROWSE_COLUMNS}
     tagMap={store.tags}
     bookMetaMap={store.books}
-    idPrefix="archetypes"
-    allNames={allRows.map((row) => row.name)}
-    columns={ARCHETYPE_BROWSE_COLUMNS}
-    showDescToggle={true}
+    intro="Sphere class archetypes modify a sphere system class. Pathfinder 1e archetypes adapt base classes to use the Spheres system."
   />
-
-  {
-    tailCount > 0 && (
-      <button
-        type="button"
-        class="feats-tail-status section-empty"
-        data-browse-tail-status
-      >
-        Loading remaining archetypes…
-      </button>
-    )
-  }
 </WikiPage>
-
-<script>
-  import "@/core/lib/browseFilterClient";
-</script>
-
-<style>
-  .browse-intro {
-    text-align: center;
-    font-size: var(--fs-sm);
-    color: var(--clr-muted);
-    max-width: 720px;
-    margin: 0 auto var(--sp-3);
-  }
-</style>

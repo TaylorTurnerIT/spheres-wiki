@@ -1,654 +1,133 @@
 ---
-import { render } from 'astro:content';
+import { render } from "astro:content";
 import { url } from "@/core/lib/url";
-import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
-import ErrataNotice from '@/core/components/ErrataNotice.astro';
-import SourceBookCallout from '@/core/components/SourceBookCallout.astro';
-import { resolvePatchBookTitles } from '@/core/lib/bookCuration';
-import { renderEmbeddedMarkdownBody } from '@/spheres/lib/renderBody';
-import TableOfContents from '@/core/components/TableOfContents.astro';
-import type { TocItem, TocGroup } from '@/core/components/TableOfContents.astro';
-import Breadcrumb from '@/core/components/Breadcrumb.astro';
-import PageHeading from '@/core/components/PageHeading.astro';
-import EntryCard from '@/core/components/EntryCard.astro';
-import MobileToc from '@/core/components/MobileToc.astro';
-import { resolveEntryStore } from '@/spheres/entryStore';
+import ArchetypeDetailContent from "@/pf1e/components/ArchetypeDetailContent.astro";
 import {
-  classifyChildCardProvenance,
-  classifyEntryProvenance,
-  compactProvenance,
-  resolveEffectivePowerEdition,
-} from '@/spheres/lib/contentPreferences';
-import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/core/lib/systems';
-import { buildSystemIdIndex, systemIdKey } from '@/core/lib/systems';
-import { canonicalClassId, contentEntryKey } from '@/spheres/lib/entryIdentity';
+  buildPf1eArchetypeStaticPaths,
+  type Pf1eArchetypePageProps,
+  preparePf1eArchetypeRenderData,
+} from "@/pf1e/lib/archetypePageRoutes";
+import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
   CLASS_TRAIT_PAIRING,
-  editionCacheKey,
   type EditionInfo,
+  editionCacheKey,
   getEditionInfo,
   supersededByPolishedChecker,
-  supersededEntryKey,
   supersededKeysByPolished,
-} from '@/spheres/lib/editionCounterparts';
-import EditionSwitcher from '@/spheres/components/EditionSwitcher.astro';
-import {
-  buildArchetypeFeatureMetadata,
-  buildClassFeatureLookups,
-  type ClassFeatureLookup,
-  lookupForClass,
-} from '@/pf1e/lib/archetypeFeatureMeta';
-import {
-  archetypeFeatureDetailPath,
-  classTraitDetailPath,
-} from '@/pf1e/lib/classAttachments';
-import { buildOrderedTagIds } from '@/spheres/lib/tags';
-import { getFeatUrl } from '@/pf1e/lib/featCategories';
-import type { ClassEntry, ClassFeatureEntry, ArchetypeEntry, ArchetypeFeatureEntry, ClassTraitEntry, FeatEntry, BookMeta, PowerEdition, TagEntry } from '@/spheres/types';
-import { compareByLevel, ordinal } from '@/core/lib/levelLabel';
+} from "@/spheres/lib/editionCounterparts";
+import { canonicalClassId } from "@/spheres/lib/entryIdentity";
+import { renderEmbeddedMarkdownBody } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type {
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  FeatEntry,
+} from "@/spheres/types";
 
-interface Props {
-  archetype: ArchetypeEntry;
-  archetypeCollEntry: any;
-  cls: ClassEntry;
-  baseFeatureLookup: ClassFeatureLookup;
-  compatiblePartners: { id: string; name: string; href: string }[];
-  features: ArchetypeFeatureEntry[];
-  featureCollEntries: Map<string, any>;
-  associatedTraits: ClassTraitEntry[];
-  associatedTraitsColl: Map<string, any>;
-  associatedFeats: FeatEntry[];
-  associatedFeatsColl: Map<string, any>;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  patchBooks: readonly string[];
-  edition?: EditionInfo;
-  /** Polished reworks replace this archetype, its traits, or its feats */
-  superseded: { archetype: boolean; traits: Set<string>; feats: Set<string> };
-}
+type Props = Pf1eArchetypePageProps<EditionInfo>;
 
-// fallow-ignore-next-line complexity -- Astro static route assembly across classes, archetypes, and editions
 export async function getStaticPaths() {
-  function matchesAssociatedEdition(
-    entryEdition: PowerEdition | undefined,
-    archetypeEdition: PowerEdition | undefined,
-  ): boolean {
-    return (
-      entryEdition === archetypeEdition ||
-      entryEdition === undefined ||
-      archetypeEdition === undefined
-    );
-  }
-
-  function matchesAssociatedEntry(
-    entry: {
-      id: string;
-      canonicalId?: string;
-      system: string;
-      sourceBook: string;
-      edition?: PowerEdition;
-    },
-    allowedIds: Set<string>,
-    system: string,
-    archetypeEdition: PowerEdition | undefined,
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
-  ): boolean {
-    const canonicalId = entry.canonicalId ?? entry.id;
-    if (entry.system !== system || !allowedIds.has(canonicalId)) return false;
-    const entryEdition = resolveEffectivePowerEdition(
-      bookMetaMap.get(entry.sourceBook),
-      entry.edition,
-      entry.system,
-    );
-    return matchesAssociatedEdition(entryEdition, archetypeEdition);
-  }
-
   const store = await resolveEntryStore();
-  const classMap = store.of<ClassEntry>('class');
-  const classFeatureMap = store.of<ClassFeatureEntry>('class-feature');
-  const archetypeMap = store.of<ArchetypeEntry>('archetype');
-  const archetypeFeatureMap = store.of<ArchetypeFeatureEntry>('archetype-feature');
-  const classTraitMap = store.of<ClassTraitEntry>('class-trait');
-  const featMap = store.of<FeatEntry>('feat');
-  const bookMetaMap = store.books;
-  const tagMap = store.tags;
-  const allCollEntries = store.rawEntries;
-  const classIndex = buildSystemIdIndex(classMap.values());
-  const archetypesByClass = new Map<string, ArchetypeEntry[]>();
-  for (const arc of archetypeMap.values()) {
-    const clsKey = systemIdKey(arc.system, arc.canonicalClassName ?? arc.className);
-    const list = archetypesByClass.get(clsKey) ?? [];
-    list.push(arc);
-    archetypesByClass.set(clsKey, list);
-  }
-  const baseFeatureLookups = buildClassFeatureLookups(classFeatureMap.values());
 
-  const paths = [];
-  const hasClass = (archetype: ArchetypeEntry) =>
-    classIndex.has(systemIdKey(archetype.system, archetype.className)) ||
-    classIndex.has(systemIdKey('pf1e', archetype.className));
-  const editions = buildEditionInfo(
-    [...archetypeMap.values()].filter(hasClass),
-    bookMetaMap,
-    ARCHETYPE_PAIRING,
-  );
-
-  const isArchetypeSuperseded = supersededByPolishedChecker(
-    archetypeMap.values(),
-    bookMetaMap,
-    ARCHETYPE_PAIRING.scopeOf,
-  );
-  const supersededTraitIds = supersededKeysByPolished(
-    classTraitMap.values(),
-    bookMetaMap,
-    CLASS_TRAIT_PAIRING.scopeOf,
-  );
-  const supersededFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap);
-
-  for (const { params: { system } } of getSystemPaths()) {
-    for (const [, archetype] of archetypeMap) {
-      if (archetype.system !== system) continue;
-
-      const cls =
-        classIndex.get(systemIdKey(system, archetype.className)) ??
-        classIndex.get(systemIdKey('pf1e', archetype.className));
-      if (!cls) continue;
-
-      const features = [...archetypeFeatureMap.values()]
-        .filter(f => f.system === system && f.archetypeId === archetype.id)
-        .sort(compareByLevel);
-
-      const featureCollEntries = new Map<string, any>();
-      for (const f of features) {
-        const entry = allCollEntries.get(
-          contentEntryKey('archetype-feature', f.system, f.id),
+  return buildPf1eArchetypeStaticPaths<EditionInfo>({
+    classMap: store.of<ClassEntry>("class"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    archetypeMap: store.of<ArchetypeEntry>("archetype"),
+    archetypeFeatureMap: store.of<ArchetypeFeatureEntry>("archetype-feature"),
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    featMap: store.of<FeatEntry>("feat"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    urlFn: url,
+    entryPolicy: spheresEntryPolicy,
+    editionHooks: {
+      buildArchetypeEdition(routableArchetypes, allArchetypes, bookMetaMap) {
+        const editions = buildEditionInfo(
+          routableArchetypes as readonly ArchetypeEntry[],
+          bookMetaMap as any,
+          ARCHETYPE_PAIRING,
         );
-        if (entry) featureCollEntries.set(f.id, entry);
-      }
-
-      const archetypeEdition = resolveEffectivePowerEdition(
-        bookMetaMap.get(archetype.sourceBook),
-        archetype.edition,
-        archetype.system,
-      );
-
-      const associatedTraitIds = new Set(archetype.associatedTraits ?? []);
-      const associatedTraits =
-        associatedTraitIds.size > 0
-          ? [...classTraitMap.values()]
-              .filter((t) =>
-                matchesAssociatedEntry(
-                  t,
-                  associatedTraitIds,
-                  system,
-                  archetypeEdition,
-                  bookMetaMap,
-                ),
-              )
-              .sort((a, b) => a.name.localeCompare(b.name))
-          : [];
-
-      const associatedTraitsColl = new Map<string, any>();
-      for (const t of associatedTraits) {
-        const entry = allCollEntries.get(
-          contentEntryKey('class-trait', t.system, t.id),
+        const isSuperseded = supersededByPolishedChecker(
+          allArchetypes as Iterable<ArchetypeEntry>,
+          bookMetaMap as any,
+          ARCHETYPE_PAIRING.scopeOf,
         );
-        if (entry) associatedTraitsColl.set(t.id, entry);
-      }
-
-      const associatedFeatIds = new Set(archetype.associatedFeats ?? []);
-      const associatedFeats =
-        associatedFeatIds.size > 0
-          ? [...featMap.values()]
-              .filter((f) =>
-                matchesAssociatedEntry(
-                  f,
-                  associatedFeatIds,
-                  system,
-                  archetypeEdition,
-                  bookMetaMap,
-                ),
-              )
-              .sort((a, b) => a.name.localeCompare(b.name))
-          : [];
-
-      const associatedFeatsColl = new Map<string, any>();
-      for (const f of associatedFeats) {
-        const entry = allCollEntries.get(
-          contentEntryKey('feat', f.system, f.id),
-        );
-        if (entry) associatedFeatsColl.set(f.id, entry);
-      }
-
-      const archetypeCollEntry = allCollEntries.get(
-        contentEntryKey('archetype', archetype.system, archetype.id),
-      );
-      const digests = [
-        archetypeCollEntry?.digest,
-        ...features.map(f => featureCollEntries.get(f.id)?.digest),
-        ...associatedTraits.map(t => associatedTraitsColl.get(t.id)?.digest),
-        ...associatedFeats.map(f => associatedFeatsColl.get(f.id)?.digest),
-      ].filter(Boolean);
-      const edition = getEditionInfo(editions, archetype);
-      const { cacheKey } = editionCacheKey(
-        { digest: digests.length > 0 ? digests.join(":") : undefined },
-        edition?.counterparts,
-      );
-
-      const baseFeatureLookup = lookupForClass(baseFeatureLookups, cls);
-
-      const classPeers =
-        archetypesByClass.get(systemIdKey(system, cls.canonicalId ?? cls.id)) ??
-        [];
-      const compatiblePartners = (archetype.compatibleWith ?? [])
-        .map((partnerId) => {
-          const sameClass = classPeers.filter((a) => a.className === cls.id);
-          const match =
-            sameClass.find((a) => a.id === partnerId) ??
-            sameClass.find((a) => (a.canonicalId ?? a.id) === partnerId) ??
-            classPeers.find((a) => (a.canonicalId ?? a.id) === partnerId);
-          return match
-            ? {
-                id: match.id,
-                name: match.name,
-                href: url(`/${system}/classes/${match.className}/${match.id}/`),
-              }
-            : null;
-        })
-        .filter((p): p is { id: string; name: string; href: string } =>
-          Boolean(p),
-        );
-
-      paths.push({
-        params: { system, class: cls.id, archetype: archetype.id },
-        props: {
-          archetype,
-          archetypeCollEntry,
-          cls,
-          baseFeatureLookup,
-          compatiblePartners,
-          features,
-          featureCollEntries,
-          associatedTraits,
-          associatedTraitsColl,
-          associatedFeats,
-          associatedFeatsColl,
-          sourceBook: bookMetaMap.get(archetype.sourceBook),
-          tagMap,
-          bookMetaMap,
-          patchBooks: store.patchBooksOf('archetype', archetype.system, archetype.id),
-          edition,
-          superseded: {
-            archetype: isArchetypeSuperseded(archetype),
-            traits: supersededTraitIds,
-            feats: supersededFeatIds,
-          },
-        },
-        ...(cacheKey ? { cacheKey } : {}),
-      });
-    }
-  }
-
-  return paths;
+        return {
+          getEdition: (arc) => getEditionInfo(editions, arc),
+          isSuperseded: (arc) => isSuperseded(arc as ArchetypeEntry),
+        };
+      },
+      getSupersededTraitIds: (traits, bookMetaMap) =>
+        supersededKeysByPolished(
+          traits as Iterable<ClassTraitEntry>,
+          bookMetaMap as any,
+          CLASS_TRAIT_PAIRING.scopeOf,
+        ),
+      getSupersededFeatIds: (feats, bookMetaMap) =>
+        supersededKeysByPolished(
+          feats as Iterable<FeatEntry>,
+          bookMetaMap as any,
+        ),
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
+  });
 }
 
 const { system } = Astro.params;
+const props = Astro.props;
 const {
   archetype,
-  archetypeCollEntry,
   cls,
-  baseFeatureLookup,
   compatiblePartners,
-  features,
-  featureCollEntries,
-  associatedTraits,
-  associatedTraitsColl,
-  associatedFeats,
-  associatedFeatsColl,
   sourceBook,
   tagMap,
   bookMetaMap,
-  patchBooks,
   edition,
-  superseded,
-} = Astro.props;
+} = props;
 
-const sysConfig = resolveSystem(system!)!;
-const searchFilter = getSystemSearchFilter(system!);
-
-async function renderEntryContent(collEntry: any): Promise<any> {
-  return collEntry ? (await render(collEntry)).Content : null;
-}
-
-const archetypeEdition = resolveEffectivePowerEdition(
-  sourceBook,
-  archetype.edition,
-  archetype.system,
-);
-
-const ArchetypeContent = await renderEntryContent(archetypeCollEntry);
-
-type RenderedFeature = { feature: ArchetypeFeatureEntry; Content: any; bodyHtml?: string };
-const featureRendered: RenderedFeature[] = await Promise.all(
-  features.map(async (feature) => {
-    const rendered = await renderEmbeddedMarkdownBody(
-      featureCollEntries.get(feature.id),
-      render,
-      {
-        edition: feature.edition ?? archetypeEdition,
-        system: feature.system,
-        minHeadingDepth: 4,
-        headingIdPrefix: feature.id,
-      },
-    );
-    return {
-      feature,
-      Content: rendered.Content,
-      bodyHtml: rendered.bodyHtml,
-    };
-  }),
-);
-
-type RenderedTrait = { trait: ClassTraitEntry; Content: any; bodyHtml?: string };
-const traitsRendered: RenderedTrait[] = await Promise.all(
-  associatedTraits.map(async (trait) => {
-    const rendered = await renderEmbeddedMarkdownBody(
-      associatedTraitsColl.get(trait.id),
-      render,
-      {
-        edition: trait.edition ?? archetypeEdition,
-        system: trait.system,
-        minHeadingDepth: 4,
-        headingIdPrefix: trait.id,
-      },
-    );
-    return { trait, Content: rendered.Content, bodyHtml: rendered.bodyHtml };
-  }),
-);
-
-type RenderedFeat = { feat: FeatEntry; Content: any; bodyHtml?: string };
-const featsRendered: RenderedFeat[] = await Promise.all(
-  associatedFeats.map(async (feat) => {
-    const rendered = await renderEmbeddedMarkdownBody(
-      associatedFeatsColl.get(feat.id),
-      render,
-      {
-        edition: feat.edition ?? archetypeEdition,
-        system: feat.system,
-        minHeadingDepth: 4,
-        headingIdPrefix: feat.id,
-      },
-    );
-    return { feat, Content: rendered.Content, bodyHtml: rendered.bodyHtml };
-  }),
-);
-
-const tocOverview: TocItem = { id: 'overview', label: 'Overview' };
-const tocGroups: TocGroup[] = [];
-
-if (featureRendered.length > 0) {
-  tocGroups.push({
-    label: 'Archetype Features',
-    categories: featureRendered.map(({ feature }) => {
-      const minLevel = Array.isArray(feature.level) ? Math.min(...feature.level) : feature.level;
-      return {
-        id: feature.id,
-        label: feature.name,
-        meta: `${minLevel}${ordinal(minLevel)}`,
-      };
-    }),
-  });
-}
-
-if (traitsRendered.length > 0) {
-  tocGroups.push({
-    label: 'Associated Traits',
-    categories: traitsRendered.map(({ trait }) => ({
-      id: trait.id,
-      label: trait.name,
-    })),
-  });
-}
-
-if (featsRendered.length > 0) {
-  tocGroups.push({
-    label: 'Associated Feats',
-    categories: featsRendered.map(({ feat }) => ({
-      id: feat.id,
-      label: feat.name,
-    })),
-  });
-}
-
-
-
-const associatedSections = [
+const renderData = await preparePf1eArchetypeRenderData(
+  { ...props, system: system! },
   {
-    id: 'associated-traits',
-    label: 'Associated Bestial Traits',
-    children: traitsRendered.map(({ trait }) => ({ id: trait.id, label: trait.name })),
+    renderEntryContent: async (collEntry) =>
+      collEntry ? (await render(collEntry)).Content : null,
+    renderEmbeddedBody: (collEntry, options) =>
+      renderEmbeddedMarkdownBody(collEntry, render, options),
+    entryPolicy: spheresEntryPolicy,
+    canonicalClassIdOf: canonicalClassId,
+    buildTagIds: (entry, books, tags) =>
+      buildOrderedTagIds(entry as any, books as any, tags as any, {}),
+    urlFn: url,
   },
-  {
-    id: 'associated-feats',
-    label: 'Associated Feats',
-    children: featsRendered.map(({ feat }) => ({ id: feat.id, label: feat.name })),
-  },
-].filter((section) => section.children.length > 0);
-const outlineItems = [
-  tocOverview,
-  ...featureRendered.map(({ feature }) => ({ id: feature.id, label: feature.name })),
-  ...associatedSections,
-];
-const hasOutline = outlineItems.length > 1;
-
-const featureMetadata = (feature: ArchetypeFeatureEntry) =>
-  buildArchetypeFeatureMetadata(feature, cls, baseFeatureLookup);
-const archetypeProvenance = compactProvenance(
-  classifyEntryProvenance(sourceBook, archetype.edition, archetype.system, {
-    supersededByPolished: superseded.archetype,
-  }),
 );
-const patchBookTitles = resolvePatchBookTitles(patchBooks, bookMetaMap);
-const browseClassArchetypesHref =
-  cls.system === 'pf1e'
-    ? url(
-        `/archetypes/?category=${encodeURIComponent(
-          canonicalClassId(archetype.className, archetype.canonicalClassName),
-        )}`,
-      )
-    : undefined;
-const pageDescription =
-  archetype.summary ??
-  `${archetype.name} — ${cls.name} archetype for ${sysConfig.label}${sourceBook?.title ? ` (${sourceBook.title})` : ''}.`;
-const crumbs = [
-  { label: 'Home', href: url('/') },
-  { label: sysConfig.label, href: url(`/${system}/`) },
-  cls.system === system
-    ? { label: cls.name, href: url(`/${system}/classes/${cls.id}/`) }
-    : { label: cls.name },
-  { label: archetype.name },
-];
-const traitCards = traitsRendered.map(({ trait, Content, bodyHtml }) => ({
-  trait,
-  Content,
-  bodyHtml,
-  href: url(classTraitDetailPath(trait)),
-  sourceBookTitle: bookMetaMap.get(trait.sourceBook)?.title,
-  tagIds: buildOrderedTagIds(trait, bookMetaMap, tagMap, {}),
-  metadata: trait.requires ? { Prerequisites: trait.requires } : undefined,
-  provenance: compactProvenance(
-    classifyChildCardProvenance(
-      bookMetaMap.get(trait.sourceBook),
-      trait.edition,
-      trait.system,
-      archetypeEdition,
-      superseded.traits.has(supersededEntryKey(trait)),
-    ),
-  ),
-}));
 ---
+
 <WikiPage
-  title={`${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`}
-  description={pageDescription}
+  title={renderData.pageTitle}
+  description={renderData.pageDescription}
   activeNamespace={system}
 >
-
-  <Breadcrumb crumbs={crumbs} />
-
-  <div class="content-columns">
-    <div class="content-main">
-
-      <PageHeading
-        name={archetype.name}
-        system={system}
-        type="type:archetype"
-        searchFilter={searchFilter}
-        provenance={archetypeProvenance}
-      />
-      {edition && <EditionSwitcher edition={edition} label="Archetype edition" />}
-      {browseClassArchetypesHref && (
-        <p class="archetype-class-browse">
-          <a href={browseClassArchetypesHref}>Browse all {cls.name} archetypes</a>
-        </p>
-      )}
-      <hr class="page-title-rule" />
-
-      {hasOutline && <MobileToc items={outlineItems} sticky pagefindIgnore />}
-
-      {ArchetypeContent
-        ? <div class="entry-description"><ArchetypeContent /></div>
-        : <p class="entry-description"><em>Description coming soon.</em></p>
-      }
-
-      {compatiblePartners.length > 0 && (
-        <p class="archetype-compatible-note">
-          <strong>Compatible with:</strong>{' '}
-          {compatiblePartners.map((partner, idx) => (
-            <>
-              {idx > 0 && ', '}
-              <a href={partner.href}>{partner.name}</a>
-            </>
-          ))}
-        </p>
-      )}
-
-      {featureRendered.length > 0 && (
-        <h2 class="section-title">Archetype Features</h2>
-      )}
-
-      {featureRendered.map(({ feature, Content: FeatureContent, bodyHtml }) => (
-        <EntryCard
-          id={feature.id}
-          name={feature.name}
-          href={url(archetypeFeatureDetailPath(feature, cls.id))}
-          sourceBookTitle={bookMetaMap.get(feature.sourceBook)?.title}
-          tagIds={buildOrderedTagIds(feature, bookMetaMap, tagMap, {})}
-          Content={FeatureContent}
-          bodyHtml={bodyHtml}
-          metadata={featureMetadata(feature)}
-          tagMap={tagMap}
-          bookMetaMap={bookMetaMap}
-        />
-      ))}
-
-      {traitCards.length > 0 && (
-        <div class="section-group">
-          <h2 class="section-title" id="associated-traits">Associated Bestial Traits</h2>
-          <div class="associated-section">
-            {traitCards.map((card) => (
-              <EntryCard
-                id={card.trait.id}
-                name={card.trait.name}
-                href={card.href}
-                sourceBookTitle={card.sourceBookTitle}
-                tagIds={card.tagIds}
-                Content={card.Content}
-                bodyHtml={card.bodyHtml}
-                metadata={card.metadata}
-                tagMap={tagMap}
-                bookMetaMap={bookMetaMap}
-                system={card.trait.system}
-                provenance={card.provenance}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {featsRendered.length > 0 && (
-        <div class="section-group">
-          <h2 class="section-title" id="associated-feats">Associated Feats</h2>
-          <div class="associated-section">
-            {featsRendered.map(({ feat, Content: FeatContent, bodyHtml }) => (
-              <EntryCard
-                id={feat.id}
-                name={feat.name}
-                href={url(getFeatUrl(feat, tagMap))}
-                sourceBookTitle={bookMetaMap.get(feat.sourceBook)?.title}
-                tagIds={buildOrderedTagIds(feat, bookMetaMap, tagMap, {})}
-                Content={FeatContent}
-                bodyHtml={bodyHtml}
-                tagMap={tagMap}
-                bookMetaMap={bookMetaMap}
-                system={feat.system}
-                provenance={compactProvenance(
-                  classifyEntryProvenance(
-                    bookMetaMap.get(feat.sourceBook),
-                    feat.edition,
-                    feat.system,
-                    { supersededByPolished: superseded.feats.has(supersededEntryKey(feat)) },
-                  ),
-                )}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-    </div>
-
-    <aside class:list={["right-rail", hasOutline && "has-mobile-outline"]} aria-label="Page contents">
-      <TableOfContents overview={tocOverview} groups={tocGroups} />
-      {patchBookTitles.map((bookTitle) => (
-        <ErrataNotice bookTitle={bookTitle} />
-      ))}
-      <SourceBookCallout book={sourceBook} />
-    </aside>
-  </div>
-
+  <ArchetypeDetailContent
+    system={system!}
+    archetype={archetype}
+    cls={cls}
+    renderData={renderData}
+    compatiblePartners={compatiblePartners}
+    sourceBook={sourceBook}
+    tagMap={tagMap}
+    bookMetaMap={bookMetaMap}
+  >
+    {edition && <EditionSwitcher slot="header-extra" edition={edition} label="Archetype edition" />}
+  </ArchetypeDetailContent>
 </WikiPage>
-
-<script>
-  import '@/pf1e/lib/classPageClient';
-</script>
-
-<style>
-  .section-title {
-    font-family: var(--font-display);
-    font-size: var(--fs-xl);
-    font-weight: 700;
-    color: var(--clr-active);
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 2px solid var(--clr-border);
-    padding-bottom: 0.5rem;
-  }
-
-  .associated-section {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .archetype-class-browse {
-    margin: var(--sp-1) 0 var(--sp-2);
-    font-size: var(--fs-sm);
-  }
-
-  .archetype-class-browse a {
-    color: var(--clr-active);
-  }
-</style>
