@@ -191,6 +191,7 @@
   input:where([type="checkbox"], [type="radio"]):checked {
     background: var(--clr-active);
     border-color: var(--clr-active);
+    color: var(--clr-bg);
   }
   input:where([type="checkbox"]):checked::before {
     transform: translateY(-0.05rem) rotate(-45deg) scale(1);
