@@ -21,7 +21,7 @@ export type BookMeta = CoreBookMeta & {
   edition?: PowerEdition;
 };
 
-export type TalentCategory = {
+type TalentCategory = {
   label: string;
   tiers?: Array<"base" | "basic" | "advanced" | "feat">;
   tags?: string[];
