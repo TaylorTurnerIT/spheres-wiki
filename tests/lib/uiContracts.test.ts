@@ -57,8 +57,33 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     }
     expect(store).not.toContain("arrival-badge");
     expect(store).not.toContain("Official Publishers");
+    expect(store).not.toContain("Third-Party Publishers");
     expect(store).not.toContain("Third Party Content");
+    expect(store).not.toContain("Community Publishers");
     expect(store).toContain("Browse by Publisher");
+
+    const bookCuration = readSrc("src/spheres/lib/bookCuration.ts");
+    expect(bookCuration).not.toContain("Official Publishers");
+    expect(bookCuration).not.toContain("Third-Party Publishers");
+    expect(bookCuration).not.toContain("groupPublishersByTier");
+    expect(bookCuration).not.toContain("PUBLISHER_TIER_LABELS");
+
+    const aboutMd = readSrc("src/content/__built-in__/articles/about.md");
+    const aboutPage = readSrc("src/pages/about/index.astro");
+    expect(aboutMd).not.toMatch(/third[- ]party|\b3PP\b/i);
+    expect(aboutPage).not.toMatch(/third[- ]party|\b3PP\b/i);
+  });
+
+  it("scales content-main, entry cards, tags, and preview cards via --content-scale (#109)", () => {
+    const css = readLayeredCss();
+    const layoutScaleRule =
+      css.match(
+        /\.content-main,\s*\.entry-card-block[\s\S]*?font-size:\s*var\(--fs-body\);/,
+      )?.[0] ?? "";
+    expect(layoutScaleRule).toContain(".pref-preview-card");
+    expect(layoutScaleRule).toContain("--fs-2xs:");
+    expect(layoutScaleRule).toContain("--fs-3xs:");
+    expect(layoutScaleRule).toContain("var(--content-scale)");
   });
 
   it("allows entry header rows and source titles to wrap on mobile (#43)", () => {

@@ -9,6 +9,8 @@ import {
   DEFAULT_CONTENT_SCALE,
   normalizeCardView,
   normalizeContentScale,
+  readStoredCardView,
+  readStoredContentScale,
   syncSharedUiCookie,
 } from "@/core/lib/preferencesUi";
 import { publisherSlug } from "@/spheres/lib/bookCuration";
@@ -381,12 +383,9 @@ export function readPreferences(
     if (storedEdition === "original" || storedEdition === "ultimate") {
       prefs.powerEdition = storedEdition;
     }
-    prefs.contentScale = normalizeContentScale(
-      store.getItem(PREF_KEYS.contentScale),
-    );
-    prefs.sphereCardView = normalizeSphereCardView(
-      store.getItem(PREF_KEYS.sphereCardView),
-    );
+    const cookieString = storage === undefined ? undefined : "";
+    prefs.contentScale = readStoredContentScale(store, cookieString);
+    prefs.sphereCardView = readStoredCardView(store, cookieString);
     prefs.showUnverifiedImports =
       store.getItem(PREF_KEYS.showUnverifiedImports) === "true";
     migrateLegacyPreferences(store, prefs);
@@ -495,6 +494,12 @@ export function resetAllPreferences(
     } catch {
       // Ignore storage access failures in restricted environments.
     }
+  }
+  if (storage === undefined) {
+    syncSharedUiCookie(
+      { scale: DEFAULT_CONTENT_SCALE, cardView: DEFAULT_CARD_VIEW },
+      wikiThemeConfig.sharedCookieDomain,
+    );
   }
   return buildDefaultPreferences();
 }

@@ -10,15 +10,12 @@ import {
   DRIVETHRU_AFFILIATE_ID,
   formatStoreBuyUrl,
   groupByPublisher,
-  groupPublishersByTier,
   isDisplayableSourceBook,
   isDriveThruStoreUrl,
   isStoreBook,
   isVisiblePublisherBook,
   latestReleases,
-  PUBLISHER_TIER_LABELS,
   publisherSlug,
-  publisherTier,
   storeHost,
 } from "@/spheres/lib/bookCuration";
 import type { BookMeta } from "@/spheres/types";
@@ -399,26 +396,15 @@ describe("bookCuration", () => {
     );
   });
 
-  it("classifies publishers into Official, Third-Party, and Community tiers while omitting empty tiers", () => {
-    expect(publisherTier("Drop Dead Studios")).toBe("official");
-    expect(publisherTier("Studio M—")).toBe("third-party");
-    expect(publisherTier("Spheres of Power Wiki (Community)")).toBe(
-      "community",
-    );
-
-    const tiers = groupPublishersByTier([
-      book({ slug: "dds-1", publisher: "Drop Dead Studios" }),
-      book({ slug: "drs-1", publisher: "Diamond Recreational Studios" }),
+  it("groups all publishers neutrally by catalog size and name without tier hierarchy", () => {
+    const groups = groupByPublisher([
       book({ slug: "sm-1", publisher: "Studio M—" }),
+      book({ slug: "dds-1", publisher: "Drop Dead Studios" }),
+      book({ slug: "dds-2", publisher: "Drop Dead Studios" }),
+      book({ slug: "drs-1", publisher: "Diamond Recreational Studios" }),
     ]);
-    expect(tiers.map((t) => [t.tier, t.label])).toEqual([
-      ["official", PUBLISHER_TIER_LABELS.official],
-      ["third-party", PUBLISHER_TIER_LABELS["third-party"]],
-    ]);
-    expect(tiers[0].publishers.map((p) => p.name)).toEqual([
+    expect(groups.map((g) => g.name)).toEqual([
       "Drop Dead Studios",
-    ]);
-    expect(tiers[1].publishers.map((p) => p.name)).toEqual([
       "Diamond Recreational Studios",
       "Studio M—",
     ]);

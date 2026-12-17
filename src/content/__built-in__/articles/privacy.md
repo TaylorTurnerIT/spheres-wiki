@@ -5,7 +5,7 @@ type: article
 tags: []
 ---
 
-*Last updated: 2026-12-15.*
+*Last updated: 2026-12-16.*
 
 Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts.
 
@@ -45,7 +45,13 @@ This site writes small values to your browser's local and session storage to rem
       <td><code>pref:content-scale</code></td>
       <td>localStorage</td>
       <td>Stores reading text and entry-card size percentage from 85 to 125 (removed at 100%)</td>
-      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
+      <td>Indefinite (cleared via Reset on Preferences, Restore Defaults, or browser data clear)</td>
+    </tr>
+    <tr>
+      <td><code>sw_ui</code></td>
+      <td>First-party cookie (<code>.spheres.wiki</code>)</td>
+      <td>Optional cross-subdomain UI sync for color theme, reading text scale, and sphere card density when customized</td>
+      <td>Up to 1 year (reset via Restore Defaults, theme reset, or browser site data clear)</td>
     </tr>
     <tr>
       <td><code>pref:sphere-card-view</code></td>

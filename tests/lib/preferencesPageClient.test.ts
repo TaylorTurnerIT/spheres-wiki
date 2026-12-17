@@ -34,6 +34,7 @@ function mountPreferencesDom(): void {
         <button type="button" id="pref-scale-down">-</button>
         <span id="pref-scale-value" aria-live="polite">100%</span>
         <button type="button" id="pref-scale-up">+</button>
+        <button type="button" id="pref-scale-reset">Reset</button>
       </div>
 
       <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Sphere Talent Cards">
@@ -199,32 +200,50 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.sphereCardView).toBe("compact");
   });
 
-  it("steps reading scale within 85..125 bounds and updates --content-scale", () => {
+  it("steps reading scale within 85..125 bounds, updates --content-scale, and resets to 100%", () => {
     cleanup = initPreferencesPage();
 
     const down = q<HTMLButtonElement>("#pref-scale-down");
     const up = q<HTMLButtonElement>("#pref-scale-up");
+    const resetScale = q<HTMLButtonElement>("#pref-scale-reset");
     const val = q<HTMLElement>("#pref-scale-value");
 
     expect(val.textContent).toBe("100%");
     expect(down.getAttribute("aria-disabled")).toBe("false");
     expect(up.getAttribute("aria-disabled")).toBe("false");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("true");
+
+    // Clicking reset at 100% is a no-op
+    resetScale.click();
+    expect(val.textContent).toBe("100%");
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
 
     // Step up to 125%
     for (let i = 0; i < 6; i++) up.click();
     expect(val.textContent).toBe("125%");
     expect(up.getAttribute("aria-disabled")).toBe("true");
     expect(down.getAttribute("aria-disabled")).toBe("false");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("false");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("125");
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),
     ).toBe("1.25");
+
+    // Reset button restores 100%
+    resetScale.click();
+    expect(val.textContent).toBe("100%");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("true");
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
+    expect(
+      document.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("");
 
     // Step down to 85%
     for (let i = 0; i < 10; i++) down.click();
     expect(val.textContent).toBe("85%");
     expect(down.getAttribute("aria-disabled")).toBe("true");
     expect(up.getAttribute("aria-disabled")).toBe("false");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("false");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("85");
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),
@@ -233,6 +252,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     // Step back up to 100% -> removes storage key and inline property
     for (let i = 0; i < 3; i++) up.click();
     expect(val.textContent).toBe("100%");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("true");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),

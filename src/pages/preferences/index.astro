@@ -80,6 +80,12 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
                 class="btn pref-scale-btn"
                 aria-label="Increase reading text and card size"
               >+</button>
+              <button
+                type="button"
+                id="pref-scale-reset"
+                class="btn pref-scale-reset"
+                aria-label="Reset reading text and card size to 100%"
+              >Reset</button>
             </div>
           </div>
 
@@ -340,25 +346,32 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
   .pref-stepper {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--sp-2);
     flex-shrink: 0;
   }
 
-  .pref-scale-btn {
-    min-width: 36px;
+  .pref-scale-btn,
+  .pref-scale-reset {
     min-height: 36px;
     justify-content: center;
+  }
+
+  .pref-scale-btn {
+    min-width: 36px;
     padding: 0 var(--sp-2);
     font-size: var(--fs-md);
     line-height: 1;
   }
 
-  .pref-scale-btn[aria-disabled="true"] {
+  .pref-scale-btn[aria-disabled="true"],
+  .pref-scale-reset[aria-disabled="true"] {
     opacity: 0.45;
     cursor: not-allowed;
   }
 
-  .pref-scale-btn[aria-disabled="true"]:hover {
+  .pref-scale-btn[aria-disabled="true"]:hover,
+  .pref-scale-reset[aria-disabled="true"]:hover {
     background: none;
     color: var(--clr-muted);
     border-color: var(--clr-border);
@@ -590,6 +603,10 @@ const publishers = groupByPublisher(visibleBooks).map((group) => ({
 
     .pref-scale-btn {
       min-width: 44px;
+      min-height: 44px;
+    }
+
+    .pref-scale-reset {
       min-height: 44px;
     }
 

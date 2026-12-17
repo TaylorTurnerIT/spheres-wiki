@@ -122,7 +122,7 @@ export interface WikiSiteConfig {
   readonly publisherOrder?: readonly string[];
   /** Book slug -> alternate Section 15 title strings recognized in legal.md. */
   readonly legalTitleAliases?: Readonly<Record<string, readonly string[]>>;
-  /** Base-game publishers excluded from third-party storefront/preference lists. */
+  /** Base-game publishers excluded from storefront and publisher preference lists. */
   readonly excludedCorePublishers?: readonly string[];
   readonly affiliateId?: string;
   readonly ogImageAlt?: string;
