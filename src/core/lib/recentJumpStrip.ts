@@ -8,6 +8,7 @@ import {
 } from "@/core/contracts/searchRegistry";
 import { escapeHtml } from "@/core/lib/html";
 import {
+  clearRecentInStorage,
   formatRecentKindLabel,
   getMaxVisibleRecentPages,
   getVisibleRecentPages,
@@ -44,7 +45,7 @@ function renderRecentJumpStripHtml(
     })
     .join("");
 
-  return `<span class="recent-jump-label eyebrow">Quick Jump</span><div class="recent-jump-list">${chips}</div>`;
+  return `<div class="recent-jump-head"><span class="recent-jump-label eyebrow">Quick Jump</span><button type="button" class="recent-jump-clear-btn" data-recent-jump-clear aria-label="Clear quick jump history">Clear</button></div><div class="recent-jump-list">${chips}</div>`;
 }
 
 export function syncRecentJumpStrip(
@@ -76,6 +77,20 @@ export function attachRecentJumpStrip(
   );
 
   render();
+
+  container.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const clearBtn = target.closest<HTMLButtonElement>(
+        "[data-recent-jump-clear]",
+      );
+      if (!clearBtn) return;
+      clearRecentInStorage();
+    },
+    { signal },
+  );
 
   document.addEventListener(RECENT_PAGES_CHANGED_EVENT, render, { signal });
   window.addEventListener(

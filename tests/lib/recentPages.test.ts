@@ -347,8 +347,13 @@ describe("recentPages persistence and slicing", () => {
     syncRecentJumpStrip(strip, SPHERES_SEARCH_CLIENT_CONFIG, 768);
     expect(strip.querySelectorAll(".recent-jump-chip")).toHaveLength(4);
 
-    // Clear hides strip again
-    clearRecentInStorage();
+    // Clicking the hover/focus Clear button clears history and hides the strip
+    const clearBtn = strip.querySelector<HTMLButtonElement>(
+      "[data-recent-jump-clear]",
+    );
+    expect(clearBtn).not.toBeNull();
+    clearBtn?.click();
+    expect(localStorage.getItem(RECENT_PAGES_STORAGE_KEY)).toBeNull();
     expect(strip.hidden).toBe(true);
     expect(strip.innerHTML).toBe("");
 
